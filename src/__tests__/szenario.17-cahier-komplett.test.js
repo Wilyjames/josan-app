@@ -124,8 +124,13 @@ describe("17C — l'Unterkunft nourrit la table, les statistiques et le Verlauf"
     const liste = await unterkunftRepository.liste();
     expect(liste.find((x) => x.id === a.id).belegungen[0].bis, "déménagée : WG bornée à la veille").toBe("2026-08-15");
     const kosten = kostenAusUnterkunft({ unterkuenfte: liste }, { bisMonat: "2026-08" });
-    expect(kosten.some((k) => k.id === `unterkunft:${a.id}:2026-08` && k.baustelle === "Speyer Bf"),
+    // R3.4 S2 (28.10.2026) : la Belegung d'Anna (01.–15.08) prend SES nuits-
+    // places — 15 sur 3 × 31 — rattachées au chantier de la fiche ; le reste
+    // est Leerstand visible, non réparti.
+    const aug = kosten.filter((k) => k.quelleId === a.id && k.datum === "2026-08-01");
+    expect(aug.some((k) => k.belegung && k.baustelle === "Speyer Bf" && k.betrag === 193.55),
       "le loyer d'août remonte, rattaché au chantier").toBe(true);
+    expect(Math.round(aug.reduce((s, k) => s + k.betrag, 0) * 100) / 100, "et entier").toBe(1200);
     const v = await verlaufListe("unterkunft");
     expect(v.length, "chaque acte est tracé").toBeGreaterThanOrEqual(3);
   });

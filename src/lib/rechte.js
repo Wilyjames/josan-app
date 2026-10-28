@@ -49,22 +49,44 @@ export function rechteVorschau(drole, katalog = rechteKatalog()) {
 //  Lecture + temps réel. Un échec garde l'état d'avant (jamais « personne »).
 // ------------------------------------------------------------
 export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
-  const zeilen = []; for (let ab = 0; ; ab += seite) { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1);
-    if (error) throw error; zeilen.push(...(data || [])); if (!data || data.length < seite) break; }
+  // R3.4 · 28.10.2026 (perf login, Staging 3.4) : les pages partent PAR DEUX, en parallèle — la 2e page
+  // (au-delà de 1000 lignes) attendait la 1re, un aller-retour de plus sur le chemin du menu (2676–3022 puis 3028–3513 ms).
+  const lies = async (ab) => { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1); if (error) throw error; return data || []; };
+  const zeilen = []; for (let ab = 0; ; ab += 2 * seite) { const [a, b] = await Promise.all([lies(ab), lies(ab + seite)]);
+    zeilen.push(...a); if (a.length < seite) break; zeilen.push(...b); if (b.length < seite) break; }
   return setRechteZeilen(zeilen);
 }
 
 let KANAL = null;
 export function starteRechte(supabase) {
   if (!supabase || KANAL) return;
-  const neu = () => rechteLaden(supabase).catch((e) => console.warn("[rechte] lecture", e));
+  // R3.4 · 28.10.2026 (perf boot) — UNE lecture au démarrage, pas deux.
+  // Boot-bank (RTT 250) : `role_permissions` (60 Ko) lu deux fois de suite —
+  // l'événement de session initial ET `getSession` plus bas. Une lecture en
+  // vol sert les deux ; une session déjà lue pour le même compte ne relit pas
+  // (rafraîchissement du jeton). Un changement des droits (temps réel) relit
+  // TOUJOURS, après la lecture en vol.
+  let imFlug = null, gelesenFuer = null;
+  const lesen = (konto) => {
+    const p = rechteLaden(supabase)
+      .then(() => { gelesenFuer = konto; }, (e) => { console.warn("[rechte] lecture", e); })
+      .finally(() => { if (imFlug === p) imFlug = null; });
+    imFlug = p;
+    return p;
+  };
+  const neu = (konto = null) => {
+    if (imFlug) return imFlug;
+    if (konto && gelesenFuer === konto) return Promise.resolve();
+    return lesen(konto);
+  };
+  const geaendert = () => (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer));
   try {
-    supabase.auth.onAuthStateChange((evt, s) => { if (s) neu(); else setRechteZeilen([]); });
+    supabase.auth.onAuthStateChange((evt, s) => { if (s) neu(s.user && s.user.id); else { gelesenFuer = null; setRechteZeilen([]); } });
     KANAL = supabase.channel("rechte_rt")
-      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, neu)
+      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
       .subscribe();
   } catch (e) { console.warn("[rechte] temps réel", e); }
-  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) neu(); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
+  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) neu(r.data.session.user && r.data.session.user.id); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
 }
 
 /** Change des droits côté serveur, en une transaction. `aenderungen` =

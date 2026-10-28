@@ -185,7 +185,7 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
     expect(APP).toMatch(/"bday-"\+me\.id\+"-"\+new Date\(\)\.getFullYear\(\)/);
     // ② il ne peut pas etre pose deux fois — la garde est DANS l'ecriture,
     //    ce qui est plus sur qu'avant, ou elle lisait une boite perimee :
-    expect(APP).toMatch(/setMsgs\(p=>\{const a=p\|\|\[\];if\(a\.some\(m=>m\.id===idb\)\)return a;/);
+    expect(APP).toMatch(/setMsgs\(p=>\{const a=p\|\|\[\];const b=\(!bdMsg\|\|a\.some\(m=>m\.id===idb\)\)\?a:\[\.\.\.a,bdMsg\];/);
     // ③ et il vient bien de l'entreprise :
     expect(APP).toMatch(/from:"dispo",von:"Josan-Bahnbetrieb"/);
   });

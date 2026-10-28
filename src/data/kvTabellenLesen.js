@@ -98,11 +98,39 @@ async function lotAbschicken() {
   }
 }
 
+// ------------------------------------------------------------
+//  R3.4 · PERF P5a (27.10.2026) — LA PORTE NE RENVOIE PAS CE QUE L'ONGLET A
+//  DÉJÀ. Staging (master, CPU×4) : fuelreq, conf2, fuhrpark relus par la
+//  porte à CHAQUE changement de vue (19 à 57 Ko). L'onglet garde la dernière
+//  valeur lue de chaque clé avec sa version ; la porte versionnée
+//  (20261029160300) répond « unveraendert » sans valeur quand la ligne,
+//  LISIBLE pour l'appelant, porte encore cette version. La part (eigen) n'est
+//  jamais gardée : elle se relit toujours. Changement de compte : vidé.
+//  Porte versionnée absente (PGRST202/404) : la porte d'avant, pour la session.
+// ------------------------------------------------------------
+const tuerPuffer = new Map();
+let pufferKonto;
+let kontoVon = null;
+let versioniertFehlt = false;
+/** supabase.js dit qui est connecté (le tampon ne passe pas d'un compte à l'autre). */
+export function tuerKontoSetzen(fn) { kontoVon = typeof fn === "function" ? fn : null; }
+function tuerPufferAktuell() {
+  const k = kontoVon ? kontoVon() : null;
+  if (k !== pufferKonto) { tuerPuffer.clear(); pufferKonto = k; }
+  return tuerPuffer;
+}
+const fehltFunktion = (error, status) => !!error && (error.code === "PGRST202" || error.code === "42883" || status === 404);
+
 async function einmalLesen(supabase, keys, sig) {
   if (porteFehlt) return null;
+  const puffer = tuerPufferAktuell();
+  const versionen = keys.map((k) => { const e = puffer.get(k); return e ? e.version : null; });
+  const versioniert = !versioniertFehlt && versionen.some((v) => v != null);
   let antwort;
   try {
-    let rq = supabase.rpc("kv_tabellen_lesen", { p_keys: keys });
+    let rq = versioniert
+      ? supabase.rpc("kv_tabellen_lesen_versioniert", { p_keys: keys, p_versionen: versionen })
+      : supabase.rpc("kv_tabellen_lesen", { p_keys: keys });
     if (sig && rq && typeof rq.abortSignal === "function") rq = rq.abortSignal(sig);
     antwort = await rq;
   } catch (e) {
@@ -111,6 +139,7 @@ async function einmalLesen(supabase, keys, sig) {
     return null;
   }
   const { data, error, status } = antwort || {};
+  if (versioniert && fehltFunktion(error, status)) { versioniertFehlt = true; return einmalLesen(supabase, keys, sig); }
   if (error) {
     // 27.10.2026 W4 : porte pas encore posée (PGRST202 / 404) → KV pour la session, sans rebond à chaque clé
     if (error.code === "PGRST202" || error.code === "42883" || status === 404) porteFehlt = true;
@@ -120,11 +149,18 @@ async function einmalLesen(supabase, keys, sig) {
   const aus = {};
   for (const z of Array.isArray(data) ? data : []) {
     if (!z || typeof z.key !== "string") continue;
+    if (z.quelle === "unveraendert") {
+      const e = puffer.get(z.key);
+      if (e) aus[z.key] = { value: e.value, version: e.version, da: true, eigen: false };   // sans tampon (ne devrait pas arriver) : absente, l'appelant relit
+      continue;
+    }
     // da faux = clé absente (lisible) ; une clé refusée n'est PAS dans la réponse (l'appelant prend son chemin ordinaire)
     // 27.10.2026 R3.2 : quelle 'eigen' = la PART d'une clé refusée (app_state_eigen_lesen,
     // 20261027070000) ; `eigen` dit à supabase.js d'écrire ensuite sur la part (kvEigen).
     aus[z.key] = z.da === false ? { value: null, version: null, da: false, eigen: false }
       : { value: z.value, version: z.version == null ? null : z.version, da: true, eigen: z.quelle === "eigen" };
+    if (z.da !== false && z.quelle !== "eigen" && typeof z.value === "string" && z.version != null) puffer.set(z.key, { value: z.value, version: z.version });
+    else puffer.delete(z.key);
     if (z.abweichung && z.abweichung !== "keine") {
       const m = z.key + "@" + z.version + ":" + z.abweichung;
       if (!gemeldet.has(m)) {
@@ -137,6 +173,6 @@ async function einmalLesen(supabase, keys, sig) {
 }
 
 /** Banc : remet l'état de module à zéro. */
-export function _fuerBankZuruecksetzen() { gemeldet.clear(); porteFehlt = false; }
+export function _fuerBankZuruecksetzen() { gemeldet.clear(); porteFehlt = false; versioniertFehlt = false; tuerPuffer.clear(); }
 
 export { KV_LESE_QUELLEN };

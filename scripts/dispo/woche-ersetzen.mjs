@@ -54,6 +54,7 @@ import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage
 import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
+import { planTabellenSchreiben } from "./plan-tabellen.mjs";   // R3.4 : le KV seul ne se voit plus (read_from = tables, plus de rapprochement à la lecture)
 
 const APP_STATE = "public.app_state";
 const PHOTO_PREFIX = "backup:woche-ersetzen:";
@@ -94,8 +95,10 @@ async function wiederherstellen(welt, weltKurz, ts) {
   for (const [k, v] of Object.entries(p.schluessel)) {
     const jetzt = await lesen(welt, k);
     if (!jetzt) { console.error(`REFUS : ${k} n'existe plus.`); process.exit(1); }
-    await schreiben(welt, k, typeof v.value === "string" ? v.value : JSON.stringify(v.value), jetzt.version);
+    const wert = typeof v.value === "string" ? v.value : JSON.stringify(v.value);
+    await schreiben(welt, k, wert, jetzt.version);
     console.log(`  · ${k} remis`);
+    if (k.startsWith("plan:week:")) await tabellenNachziehen(welt, k.slice(10), jsonOderNull(wert));
   }
   console.log(`Retour fait depuis ${key}.`);
   process.exit(0);
@@ -234,6 +237,7 @@ async function main() {
   }
   try { await schreiben(welt, key, JSON.stringify(kompakt), jetzt.version); console.log(`  · ${key} remplacée`); }
   catch (e) { console.error(`ÉCHEC : ${e && e.message ? e.message : e}`); process.exit(1); }
+  await tabellenNachziehen(welt, tag, kompakt);
 
   try {
     const log = await lesen(welt, EVENTLOG_KEY);
@@ -262,6 +266,16 @@ async function main() {
   console.log(`\nFait. Rapport : ${rapport}`);
   console.log(`Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);
   process.exit(0);
+}
+
+/** R3.4 — la même semaine dans les tables, par la transaction de l'app (plan-tabellen.mjs).
+ *  Un échec ne défait pas le KV : il est DIT, avec la commande qui le rattrape. */
+async function tabellenNachziehen(welt, tag, gepackt) {
+  try {
+    const r = await planTabellenSchreiben(sql, welt, tag, gepackt);
+    if (r.ok) console.log(`  · plan_wochen/plan_bloecke ${tag} : écrites (plan_woche_schreiben)`);
+    else console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${r.code}). Le KV l'est. Divergence lisible : node scripts/r34/plan-divergenz.mjs --welt=…`);
+  } catch (e) { console.error(`ATTENTION : les tables de ${tag} ne sont PAS écrites (${e && e.message ? e.message : e}). Le KV l'est.`); }
 }
 
 function fiches(namen, art) { return namen.filter((n) => n.art === art).length; }

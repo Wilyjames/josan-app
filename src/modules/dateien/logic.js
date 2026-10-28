@@ -18,7 +18,7 @@
 //
 //  Fonctions pures et testables sans React.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant, tagNachweisbar } from "../../lib/tagMarken.js";
 import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
@@ -97,7 +97,7 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
         // devant un chantier qui est bien au plan. C'est exactement la
         // divergence qui avait fait le n°262, et le commentaire de
         // `postfachLn` la nomme dix lignes plus bas.
-        if (!D || !tagGeplant(D)) continue;
+        if (!D || !tagGeplant(D)) continue;   // R34 · W1 : une CIBLE de dépôt, pas un jour à prouver — tagGeplant reste la règle ici
         // 16.10.2026 · BUGS-947 S101-5 — UNE SEULE BORNE DESARMAIT LE FILTRE
         // ENTIER. `von && bis && monday` : avec un `von` sans `bis` (ou
         // l'inverse), la periode ne filtrait RIEN et tous les jours du
@@ -180,7 +180,7 @@ export function postfachBaustellen(weeks) {
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
         if (tagStorniert(D)) continue;
-        if (tagGeplant(D)) tage.push(d);
+        if (tagNachweisbar(b, d)) tage.push(d);
         if (D.anr) anrs.add(clean(D.anr));
         if (D.pnr) pnrs.add(clean(D.pnr));
         if (D.shareId) shareIds.add(clean(D.shareId));
@@ -217,7 +217,7 @@ export function postfachLn(week, bi, lnState = {}, dokumente = null) {
   const tage = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    if (!(tagGeplant(D))) continue;
+    if (!(tagNachweisbar(b, d))) continue;
     const rec = lnState[`${week.tag}|${bi}|${d}`] || null;
     const abg = abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d));
     const lnVor = isX(D.ln) || (rec && (rec.st === "geprueft" || rec.st === "akzeptiert")) || !!abg;

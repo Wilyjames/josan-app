@@ -113,6 +113,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
   const ausserhalb = [];         // Einsätze hors Zeitraum
   const kw = new Map(), monat = new Map(), jahr = new Map();
   let schichten = 0, gesamtStunden = 0, verbraucht = 0;
+  let ohnePreisStunden = 0;   // R3.4 P1 : les heures que AUCUN prix ne chiffre
 
   // AUDIT 06.08 (JOSAN-P1-044) — `ordnung` : la clé de TRI chronologique.
   // La clé d'une période KW est son LIBELLÉ (« 03.08-09.08.26ˇ»), et le tri
@@ -162,6 +163,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
       if (code) stunden[code] = R2((stunden[code] || 0) + h);
       const eur = R2(h * preisVon(projekt, katalogKunde, code));
       verbraucht = R2(verbraucht + eur);
+      if (!(preisVon(projekt, katalogKunde, code) > 0)) ohnePreisStunden = R2(ohnePreisStunden + h);
       if (iso && !imZeitraum(iso, projekt && projekt.zeitraum))
         ausserhalb.push({ id: e.id, datum: iso, baustelle: e.baustelle, name: e.name, stunden: h,
           betrag: eur });
@@ -231,7 +233,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
   const fertig = (map) => [...map.values()]
     .map((p) => ({ ...p, baustellen: [...p.baustellen.values()] }))
     .sort((a, b) => String(a.ordnung || a.key).localeCompare(String(b.ordnung || b.key)));
-  return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht,
+  return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht, ohnePreisStunden,
     perioden: { kw: fertig(kw), monat: fertig(monat), jahr: fertig(jahr) } };
 }
 
@@ -263,11 +265,15 @@ export function mitIstKorrektur(ist, projekt, katalogKunde = {}) {
   const ohneCodeStunden = R2(((ist && ist.gesamtStunden) || 0) - basisStunden);
   const ohneCodeVerbraucht = R2(((ist && ist.verbraucht) || 0) - basisVerbraucht);
   let gesamtStunden = ohneCodeStunden, verbraucht = ohneCodeVerbraucht;
+  // R3.4 P1 : les heures sans code gardent leur part « sans prix » d'origine.
+  let ohnePreisStunden = R2(Math.max(0, ((ist && ist.ohnePreisStunden) || 0)
+    - Object.entries((ist && ist.stunden) || {}).reduce((s, [c, h]) => s + (preisVon(projekt, katalogKunde, c) > 0 ? 0 : h), 0)));
   for (const [code, h] of Object.entries(stunden)) {
     gesamtStunden = R2(gesamtStunden + h);
     verbraucht = R2(verbraucht + h * preisVon(projekt, katalogKunde, code));
+    if (!(preisVon(projekt, katalogKunde, code) > 0)) ohnePreisStunden = R2(ohnePreisStunden + h);
   }
-  return { ...ist, stunden, gesamtStunden, verbraucht, korrigiert };
+  return { ...ist, stunden, gesamtStunden, verbraucht, ohnePreisStunden, korrigiert };
 }
 
 /** L'état du budget — global d'abord, le détail vit dans le Soll.
@@ -307,9 +313,18 @@ export function budgetStand(projekt, ist, nachtraege = []) {
   const nachtrag = R2((nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0) / 100);
   const gesamt = R2(basis + nachtrag);
   const verbraucht = (ist && ist.verbraucht) || 0;
-  const quote = gesamt > 0 ? verbraucht / gesamt : null;
+  // 28.10.2026 · R3.4 P1 (test d'écran) — « 0 % Budget » sur un projet SANS
+  // Preiskatalog : des heures travaillées, aucune chiffrée. 0 % disait « rien
+  // consommé » ; la vérité est « pas mesurable ». Sans aucun prix pour les
+  // heures faites, la quote se tait et l'état le dit : `ohne_preis`.
+  const stunden = +((ist && ist.gesamtStunden) || 0);
+  const ohnePreisStunden = +((ist && ist.ohnePreisStunden) || 0);
+  const ohnePreis = stunden > 0 && ohnePreisStunden >= stunden;
+  const quote = gesamt > 0 && !ohnePreis ? verbraucht / gesamt : null;
   return { gesamt, basis, nachtrag, verbraucht: R2(verbraucht), rest: R2(gesamt - verbraucht), quote,
-    stufe: quote == null ? "offen" : quote >= 1 ? "ueber" : quote >= 0.8 ? "warnung" : "ok" };
+    ohnePreis, ohnePreisStunden: R2(ohnePreisStunden),
+    stufe: ohnePreis && gesamt > 0 ? "ohne_preis"
+      : quote == null ? "offen" : quote >= 1 ? "ueber" : quote >= 0.8 ? "warnung" : "ok" };
 }
 
 /** LES CANDIDATS — la machine détecte, l'homme décide (règle n°34).

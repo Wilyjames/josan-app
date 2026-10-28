@@ -13,6 +13,8 @@ import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // 05.09.2026 · S54 — la carte encaisse par la porte qui COMPTE : quand une
 // échéance (§5D) tient le mois, le versement entre par elle.
 import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
+import { aufenthaltRepository, aufenthaltKuenftig } from "../aufenthaltEntfernen.js";
+import { unterkunftMitVertragAnlegen, vertragZurFiche } from "../anlegenMitVertrag.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -62,7 +64,7 @@ const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slic
 
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
-  belegungsAnzeige, monatsKostenAm, vertragsZeitraum,
+  belegungsAnzeige, monatsKostenAm, mieteAnzeige, mitVorlaeufigenBelegungen, offeneVorlaeufige, vertragsZeitraum,
   // 04.09.2026, ronde ABC — décision C1 : les lits nommés (B1…Bn par défaut).
   bettenNamen,
   // 05.09.2026 · S98 — la colonne 🛏 lit le conflit de la MÊME autorité que
@@ -241,16 +243,22 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   //  La clef du geste en cours : frappee a la demande par la fabrique du
   //  module, retenue hors du rendu, EFFACEE AU SUCCES SEULEMENT. Vide =
   //  aucun geste en vol.
+  const [vorlaeufige, setVorlaeufige] = useState([]);   // R34 : séjours posés, pas encore relus
   const zahlungRufRef = useRef(""); const belegRufRef = useRef("");   // 26.10 : un double clic sur « Einquartieren » ne pose plus deux séjours
 
   const anlegen = async () => {
     try {
-      await unterkunftRepository.anlegen(form, akteur);
+      // R34 · U4 : la maison ET son bail, quand la fiche en décrit un.
+      const { vertrag, vertragFehler } = await unterkunftMitVertragAnlegen(form, akteur);
+      if (vertragFehler) { toast && toast(`${tt("Unterkunft angelegt — Vertrag NICHT angelegt:")} ${vertragFehler}`, "err"); return; }
       setForm(FORM_LEER);
-      toast && toast(tt("Unterkunft angelegt ✓"));
+      toast && toast(tt("Unterkunft angelegt ✓") + (vertrag ? " · " + tt("Vertrag angelegt ✓") : ""));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const belegen = async () => {
+    // R34 — le séjour se voit tout de suite (provisoire, jusqu'à ce que la
+    // lecture le porte) ; un refus le retire.
+    let ruf = "";
     try {
       // Wortlaut 45 : le nom s'écrit LIBREMENT — s'il correspond à un
       // Mitarbeiter connu, on garde aussi son id (la 🏠 du plan matche par id OU nom).
@@ -263,6 +271,10 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       // compte » — jamais prévenu de son logement, et une cloche
       // `uk-belegt-namenlos` irrétractable posée à sa place.
       const ma = mitarbeiter.find((m) => gleicherName(m.name, beleg.wer)); if (!belegRufRef.current) belegRufRef.current = neuerBelegRuf();
+      ruf = belegRufRef.current;
+      setVorlaeufige((l) => [...l.filter((v) => v.belegung.clientRequestId !== ruf), { unterkunftId: beleg.unterkunftId,
+        belegung: { maId: (ma && ma.id) || null, name: beleg.wer, von: beleg.von, bis: beleg.bis || "", bett: beleg.bett || "",
+          clientRequestId: ruf } }]);
       const { auswirkungen } = await unterkunftZuordnen({
         unterkunftId: beleg.unterkunftId, akteur, drole,
         // C1 : le lit voyage avec le séjour. `unterkunftZuordnen` (befehle.metier)
@@ -302,7 +314,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       if (hdbl) toast && toast(hausKonfliktSatz(hdbl.konflikte), "warn");
       else if (dbl) toast && toast(bettKonfliktSatz(dbl.bett, dbl.konflikte), "warn");
       else toast && toast(tt("Belegt ✓") + (k ? " · " + tt(k.text) : ""));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { if (ruf) setVorlaeufige((l) => l.filter((v) => v.belegung.clientRequestId !== ruf)); toast && toast(e.message, "err"); }
   };
   // R33 — LES CELLULES DE DATE SUIVENT LA DONNÉE. `DatumFeld` non contrôlé
   // ne lit `defaultValue` qu'au montage : après « ↩ auszieht heute » ou
@@ -342,8 +354,11 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     if (!Object.keys(patch).length) { setAendern(null); toast && toast(tt("Nichts geändert")); return; }
     try {
       await unterkunftRepository.aendern(aendern.id, patch, akteur);
+      // R34 · U4′ : la fiche corrigée qui décrit un bail le pose, une fois.
+      const vertrag = await vertragZurFiche(u, aendern, akteur, vertraege);
       setAendern(null);
-      toast && toast(tt("Unterkunft geändert ✓") + " · " + Object.keys(patch).length + " " + tt("Feld(er)"));
+      toast && toast(tt("Unterkunft geändert ✓") + " · " + Object.keys(patch).length + " " + tt("Feld(er)")
+        + (vertrag && !vertraege.some((x) => x && x.id === vertrag.id) ? " · " + tt("Vertrag angelegt ✓") : ""));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   // ============================================================
@@ -385,7 +400,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   // supprimée entre-temps), la liste complète reste : un écran vide sans
   // explication serait un pire mensonge que pas de porte du tout.
   const fokusTreffer = fokusHaus ? unterkuenfte.filter((u) => u.id === fokusHaus) : [];
-  const gezeigt = fokusTreffer.length ? fokusTreffer : unterkuenfte;
+  const gezeigt = mitVorlaeufigenBelegungen(fokusTreffer.length ? fokusTreffer : unterkuenfte, offeneVorlaeufige(unterkuenfte, vorlaeufige));
 
   return (
     <section className="sec" data-anker="unterkunft.haeuser">
@@ -412,7 +427,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           const bilanz = kapazitaetsBilanz(u, zuordnungen, heute());
           // n°99 : la SEULE source de la façon de dire une occupation.
           const anzeige = belegungsAnzeige(u, zuordnungen, heute(), belegt.length);
-          const miete = monatsKostenAm(u, vertraege, heute());
+          const miete = monatsKostenAm(u, vertraege, heute()); const mieteKuenftig = mieteAnzeige(u, vertraege, heute());
           // n°253 : la puce « 📄 Vertrag » recopiait les champs de la FICHE
           // pendant que le loyer juste au-dessus venait du CONTRAT. Mesuré à
           // l'écran : « 1,00 €/MONAT » sur la même carte que « 📄 Vertrag
@@ -452,10 +467,13 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     Zéro tête ⇒ un tiret — la même honnêteté que
                     `unterkunftImpakt`, qui rend déjà `jeKopf: null`, et que le
                     repérage, qui dit « 800,00 €/Monat für niemanden ». */}
-                {miete > 0 && <span className="wchip blue">
+                {miete > 0 && <span className="wchip blue" data-anker="unterkunft.haeuser.karte.miete">
                   {euro(miete)}/{tt("Monat")} · {koepfeAm(u, heute(), zuordnungen) > 0
                     ? <>{euro(kostenJeKopf(u, heute(), zuordnungen, vertraege))} {tt("je Kopf")}</>
                     : "—"}</span>}
+                {/* R34 · U3 — le loyer convenu qui ne court pas encore se DIT. */}
+                {!(miete > 0) && mieteKuenftig && <span className="wchip slate" data-anker="unterkunft.haeuser.karte.miete">
+                  {euro(mieteKuenftig.betrag)}/{tt("Monat")}{mieteKuenftig.ab ? ` · ${tt("ab")} ${mieteKuenftig.ab}` : ""}</span>}
                 {stand.summeOffen > 0 && <span className="wchip red">
                   {euro(stand.summeOffen)} {tt("Miete offen")}</span>}
               </div>
@@ -553,13 +571,26 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                           title={b.bis ? "" : tt("offen — Ende setzen = Auszug")}
                           onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
                         : <span className="tnum">{b.bis || tt("offen")}</span>}</td>
-                      <td className="no-print">{darfIchSchreiben && (!b.bis
+                      <td className="no-print">{b.vorlaeufig ? <span className="dim" data-anker="unterkunft.haeuser.karte.belegung-vorlaeufig">⏳ {tt("Wird gespeichert …")}</span> : darfIchSchreiben && (!b.bis && !aufenthaltKuenftig(b, heute())
                         ? <button className="linkbtn" onClick={async () => {
                           try {
                             await unterkunftRepository.freigeben(u.id, b.id, heute(), akteur);
                             toast && toast(tt("Freigegeben ✓"));
                           } catch (e) { toast && toast(e.message, "err"); }
                         }}>↩ {tt("auszieht heute")}</button>
+                        /* R34 : un séjour À VENIR n'a pas eu d'Auszug — il se retire. */
+                        : aufenthaltKuenftig(b, heute()) ? <button className="linkbtn" data-anker="unterkunft.haeuser.karte.aufenthalt-entfernen"
+                          title={tt("Der Aufenthalt hat noch nicht begonnen — er wird entfernt")}
+                          onClick={async () => {
+                            const a = await frage({ titel: tt("Aufenthalt entfernen — warum? (Pflicht)"),
+                              text: `${b.name || ""} · ${b.von} → ${b.bis || tt("offen")}`,
+                              eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Aufenthalt entfernen") });
+                            if (!a || !a.ok || !String(a.text).trim()) return;
+                            try {
+                              await aufenthaltRepository.aufenthaltEntfernen(u.id, b.id, a.text, akteur);
+                              toast && toast(tt("Aufenthalt entfernt ✓"));
+                            } catch (e) { toast && toast(e.message, "err"); }
+                          }}>✕ {tt("Aufenthalt entfernen")}</button>
                         /* Le retour : nommé, motivé, tracé — plus « vider le champ ». */
                         : <button className="linkbtn" title={tt("Der Auszug war ein Irrtum — die Belegung läuft weiter")}
                           onClick={async () => {

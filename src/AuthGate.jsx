@@ -81,6 +81,13 @@ const pushImSpiel = () => typeof navigator !== "undefined" && !!navigator.servic
 //  racine et l'ecran devient blanc, sans un mot.
 // ============================================================
 const App = faul(() => import("./legacy/App.jsx"));
+// R3.4 · 28.10.2026 (perf boot) — LE MORCEAU `App` PART DÈS QU'UNE SESSION EST
+// CONNUE, en même temps que la lecture du profil. Avant : seulement quand le
+// profil était là (boot-bank RTT 250 : ~200 ms de plus avant le menu, réseau
+// muet pendant le téléchargement). Même module, même import : `faul()` le
+// retrouve chargé. Un échec ici se tait — le rendu le refera, sous sa barrière.
+let appVorgeladen = false;
+const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; import("./legacy/App.jsx").catch(() => {}); };
 
 // 26.10.2026 — la maison ne parle plus qu'allemand : plus de choix de langue ici
 // (ni `langueInitiale`, ni sélecteur). La clé d'appareil `LOGIN_SPRACHE_KEY` reste
@@ -505,6 +512,7 @@ export default function AuthGate() {
     //
     //  Le profil et l'etat suffisent : c'est eux, et eux seuls, que l'app lit
     //  pour decider des droits.
+    appVorladen();
     const werJetzt = (session.user && session.user.id) || null;
     if (profilFuer.current && werJetzt && profilFuer.current !== werJetzt) {
       setProfile(undefined); setZustand("laedt");

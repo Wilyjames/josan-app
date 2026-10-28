@@ -47,7 +47,7 @@ import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 // `lib/pflichten/` ; ce composant ne fait que le montrer.
 import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
-import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js";
+import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
 import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js";
@@ -503,7 +503,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
       {/* --- n°70 : ÜBERSICHT — tous les Mitarbeiter × tous les types.
            Un clic sur la ligne ouvre l'Unterlagenkasten du MA. --- */}
       <MaDokUebersicht vw={vw} mitarbeiter={mitarbeiter} gesperrt={gesperrt}
-        maId={maId} setMaId={setMaId} />
+        maId={maId} setMaId={setMaId} einstellungen={einstellungen} />
 
       {/* --- Dokumenttypen : registre par fonction (Scheine requis) --- */}
       <DokumentTypen vw={vw} toast={toast} einstellungen={einstellungen}
@@ -547,7 +547,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
 //  MA × Dokumenttyp. Chaque cellule dit l'état du document : gültig
 //  (avec date), läuft ab (jours restants), abgelaufen, fehlt.
 // ============================================================
-function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
+function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellungen = null }) {
   const now = new Date();
   // BUGS-947 · S202-5 — LA MATRICE GELAIT SES STATUTS. Le `useMemo` ci-dessous
   // lit `now` pour juger « gültig / läuft ab / abgelaufen », mais `now` n'était
@@ -585,8 +585,8 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
         || (rang(d) === rang(alt) && String(d.ablaufAm || "9999") > String(alt.ablaufAm || "9999")))
         jeTyp.set(d.typId, d);
     }
-    return { ma: m, jeTyp };
-  }), [mitarbeiter, vw.maDokumente, vw.dokumentTypen, heuteTag]); // eslint-disable-line react-hooks/exhaustive-deps
+    return { ma: m, jeTyp, angefragt: angefragteSperrZeile(vw, m.id, now, einstellungen) };   // EXT-10 : ce que la porte du PLAN fermerait, fonction demandée par fonction demandée
+  }), [mitarbeiter, vw.maDokumente, vw.dokumentTypen, heuteTag, einstellungen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const zelle = (d) => {
     if (!d) return <span className="fns" title={tt("fehlt")}>—</span>;
@@ -621,7 +621,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
                 un bouton se déclenche aussi au clavier. Même geste, trois
                 entrées (clic, Entrée, Espace) ; l'Espace ne fait plus défiler la
                 page quand la ligne a le focus. */}
-            {zeilen.map(({ ma, jeTyp }) => (
+            {zeilen.map(({ ma, jeTyp, angefragt }) => (
               <tr key={ma.id} data-anker="verwaltung.uebersicht.zeile" className={"vw-ma-zeile" + (ma.id === maId ? " on" : "")}
                 role="button" tabIndex={0}
                 onClick={() => setMaId(ma.id)}
@@ -633,7 +633,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
                     vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
                 <td className="b"><span className="ma-dok-name"><span>👤 {ma.name}</span>
                   {gesperrtJeMa.has(ma.id)
-                    && <span className="kf-chip rot" data-anker="verwaltung.uebersicht.gesperrt">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span></td>
+                    && <span className="kf-chip rot" data-anker="verwaltung.uebersicht.gesperrt">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span>{angefragt && <div className="kf-item-g" data-testid="uebersicht-angefragt-gesperrt">🔒 {angefragt}</div>}</td>
                 {vw.dokumentTypen.map((t) => <td key={t.id}>{zelle(jeTyp.get(t.id))}</td>)}
               </tr>))}
             {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns">{tt("Keine Mitarbeiter.")}</td></tr>}

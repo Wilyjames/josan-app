@@ -1,0 +1,62 @@
+// ============================================================
+//  R34 · U4 (Écran-Test, 27.10) — « une maison créée avec Vertrag von/bis et
+//  €/Monat ne crée AUCUNE ligne sous „Verträge & Zahlungen“ : pas de Soll
+//  mensuel ». Depuis le n°100 et le n°253, le Vertrag fait foi pour le
+//  montant ET le terme ; le formulaire de création, lui, n'écrivait que la
+//  fiche (`kostenMonat`, `vertragsBeginn`, `vertragsEnde`, le repli legacy).
+//  Le Soll, les rappels de terme et la Statistik lisent la collection : la
+//  maison existait, son bail non.
+//
+//  Le geste de création pose donc AUSSI le contrat, par la porte de l'onglet
+//  Verträge (`unterkunftVertragRepository.anlegen` : validation, mois clos,
+//  Verlauf) — seulement quand la fiche le décrit : un montant ET un début.
+//  Sans début, rien n'est inventé : la fiche garde son repli.
+// ============================================================
+import { clean } from "../../lib/format.js";
+import { unterkunftRepository, unterkunftVertragRepository } from "./repository.js";
+
+/** Une date de fiche en ISO : `2026-11-01`, ou `01.11.2026` tapé à la main. */
+const isoTag = (x) => {
+  const t = clean(x);
+  const de = t.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (de) return `${de[3]}-${de[2].padStart(2, "0")}-${de[1].padStart(2, "0")}`;
+  return t.slice(0, 10);
+};
+
+/** Le contrat que la fiche décrit, ou `null`. */
+export function vertragAusFiche(form) {
+  const f = form || {};
+  const betrag = +String(f.kostenMonat ?? "").replace(",", ".") || 0;
+  const von = isoTag(f.vertragsBeginn);
+  if (!(betrag > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(von)) return null;
+  const bis = isoTag(f.vertragsEnde);
+  return { partner: clean(f.eigentuemer) || clean(f.name), von,
+    bis: /^\d{4}-\d{2}-\d{2}$/.test(bis) ? bis : "", betrag, zyklus: "monatlich" };
+}
+
+/** R34 · U4′ (Retest 3.4) — LE BAIL DE LA FICHE, UNE FOIS. La maison n'a pas
+ *  de contrat vivant et la fiche en décrit un → il est posé, sous la clef
+ *  `uk-anlage:<id>` : un second enregistrement rend le même, jamais un
+ *  second. Rien n'est écrit à l'ouverture : seul un geste appelle ceci.
+ *  Un refus de la porte (mois clos…) REMONTE : la maison existe, le bail non,
+ *  et l'écran le dit. */
+export async function vertragZurFiche(u, form, akteur, vertraege = null) {
+  const v = vertragAusFiche(form);
+  if (!v || !u || !u.id) return null;
+  const liste = Array.isArray(vertraege) ? vertraege : await unterkunftVertragRepository.liste();
+  const lebend = (liste || []).find((x) => x && x.unterkunftId === u.id && !["Storniert", "Beendet"].includes(x.status));
+  if (lebend) return lebend;
+  return unterkunftVertragRepository.anlegen({ ...v, unterkunftId: u.id, clientRequestId: `uk-anlage:${u.id}` }, akteur);
+}
+
+/** Crée la maison, puis son contrat quand la fiche en décrit un. Un rejeu du
+ *  même geste ne double ni l'un ni l'autre (la maison jumelle est rendue, le
+ *  bail porte la clef de la maison). Rend `{ unterkunft, vertrag, vertragFehler }`. */
+export async function unterkunftMitVertragAnlegen(form, akteur) {
+  const u = await unterkunftRepository.anlegen(form, akteur);
+  try {
+    return { unterkunft: u, vertrag: await vertragZurFiche(u, form, akteur), vertragFehler: null };
+  } catch (e) {
+    return { unterkunft: u, vertrag: null, vertragFehler: String((e && e.message) || e) };
+  }
+}

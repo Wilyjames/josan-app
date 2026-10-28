@@ -58,3 +58,12 @@ export function darfNeuLaden({ zuletzt = 0, jetzt = 0, online = true } = {}) {
   if (online === false) return false;
   return jetzt - (+zuletzt || 0) > NEULADEN_ABSTAND_MS;
 }
+
+/** R3.4 · 27.10.2026 (U6) — un module à la demande qui arrive VIDE. Quand le
+ *  gestionnaire `vite:preloadError` a empêché l'erreur (il recharge la page),
+ *  Vite résout l'import à `undefined` : on le dit comme ce qu'il est — un
+ *  fichier périmé — au lieu de laisser React lire `undefined.default`. */
+export function modulGeliefert(m) {
+  if (m && typeof m === "object" && "default" in m) return m;
+  throw new Error("Failed to fetch dynamically imported module (vite:preloadError: Modul nicht geliefert)");
+}

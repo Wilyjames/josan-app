@@ -270,9 +270,10 @@ describe("TRANSVERSAL · concurrence", () => {
     // le meme onglet, au balayage suivant, ne re-ecrit pas CE QU IL A DEJA INSCRIT
     const b = dispoEintragFaellig({ email: "eva@josan.de", drole: "master", dispoProfiles: profiles, zuletzt: "master" });
     expect(b).toMatchObject({ schreiben: false, grund: "fremde_sitzung" });
-    // l absence de fiche, elle, s inscrit toujours
-    const c = dispoEintragFaellig({ email: "neu@josan.de", drole: "lohn", dispoProfiles: profiles, zuletzt: "lohn" });
+    // l absence de fiche s inscrit a chaque session neuve — R3.4 : une fois par session, pas a chaque vue
+    const c = dispoEintragFaellig({ email: "neu@josan.de", drole: "lohn", dispoProfiles: profiles, zuletzt: null });
     expect(c).toMatchObject({ schreiben: true, grund: "neu" });
+    expect(dispoEintragFaellig({ email: "neu@josan.de", drole: "lohn", dispoProfiles: profiles, zuletzt: "lohn" })).toMatchObject({ schreiben: false, grund: "versucht" });
   });
 
   it("deux clotures concurrentes du meme mois : une seule passe, l autre est refusee", async () => {

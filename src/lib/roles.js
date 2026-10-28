@@ -140,17 +140,17 @@ export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]|
 //  à nous de la corriger dans son dos, à son insu, en boucle.
 //
 //  `zuletzt` = le drole que cette session a déjà établi (null quand la
-//  session est neuve). L'ABSENCE de fiche, elle, s'écrit dans tous les cas et
-//  passe avant tout le reste : c'est la raison d'être de l'auto-inscription —
-//  chaque accès apparaît pour la messagerie & le Showroom, même sans être
-//  Master — et c'est aussi ce qui rattrape une inscription refusée.
+//  session est neuve). L'ABSENCE de fiche passe avant tout le reste (raison
+//  d'être de l'auto-inscription : messagerie & Showroom, même sans Master),
+//  mais UNE fois par session — R3.4 : refusée, elle repartait à chaque vue
+//  (Prod 3.3 lesend : 137 ×) ; elle se rattrape à la session suivante.
 // ============================================================
 export function dispoEintragFaellig({email,drole,dispoProfiles,zuletzt}={}){
   const em=emLow(email);
   if(!em)return{schreiben:false,grund:null,schluessel:"",eintrag:null};
   const cur=(dispoProfiles||{})[em];
   const eintrag={...(cur||{}),email,drole};
-  if(!cur)return{schreiben:true,grund:"neu",schluessel:em,eintrag};
+  if(!cur)return zuletzt===drole?{schreiben:false,grund:"versucht",schluessel:em,eintrag}:{schreiben:true,grund:"neu",schluessel:em,eintrag};
   if(cur.drole===drole)return{schreiben:false,grund:null,schluessel:em,eintrag};
   if(zuletzt===drole)return{schreiben:false,grund:"fremde_sitzung",schluessel:em,eintrag};
   return{schreiben:true,grund:"rollenwechsel",schluessel:em,eintrag};}
@@ -567,7 +567,7 @@ export const istProfil = (drole) => PROFIL_NAMEN.has(drole);
  *  copie : une liste recopiée oublie le quinzième profil du jour où il naît. */
 export const ALLE_PROFILE = Object.keys(DISPO_ALLOW);
 /** Les vues d'un profil — [] pour tout ce qui n'en est pas un. */
-export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) : []); const ansichtenLive = (d) => { const hat = (v) => { const o = ansichtOffen(v, d); return o === null ? DISPO_ALLOW[d].includes(v) : o; }; return [...DISPO_ALLOW[d].filter(hat), ...[...new Set(Object.values(DISPO_ALLOW).flat())].filter((v) => !DISPO_ALLOW[d].includes(v) && hat(v))]; };   // W4 · 27.10.2026 : le menu suit `ansicht.<vue>` de role_permissions (réglable dans la matrice) ET les droits que la vue lit (ANSICHT_BRAUCHT : pas de menu sur un refus, Inhaber 27.10) ; sans table, la liste du code. Ordre du code d'abord, les vues accordées en plus ensuite.
+export const ansichtenVon = (drole) => (istProfil(drole) ? ansichtenLive(drole) : []); const ansichtenLive = (d) => { const hat = (v) => { if (v === "konto" && DISPO_ALLOW[d].includes(v)) return true; /* R34 · B1 : « Mein Konto » ne lit aucun droit et ne se retire pas par la matrice — un profil qui se connecte voit toujours une entrée */ const o = ansichtOffen(v, d); return o === null ? DISPO_ALLOW[d].includes(v) : o; }; return [...DISPO_ALLOW[d].filter(hat), ...[...new Set(Object.values(DISPO_ALLOW).flat())].filter((v) => !DISPO_ALLOW[d].includes(v) && hat(v))]; };   // W4 · 27.10.2026 : le menu suit `ansicht.<vue>` de role_permissions (réglable dans la matrice) ET les droits que la vue lit (ANSICHT_BRAUCHT : pas de menu sur un refus, Inhaber 27.10) ; sans table, la liste du code. Ordre du code d'abord, les vues accordées en plus ensuite.
 /** LE SENS INVERSE : quels profils portent CETTE vue dans leur menu.
  *
  *  30.09.2026 · Wortlaut 263 ⑥ — « le LN signé … revient par PDF au

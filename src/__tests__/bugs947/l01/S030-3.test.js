@@ -17,7 +17,8 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
   it("la Bilanz recoit les Fahrtanfragen", () => {
     expect(APP).not.toContain("    {showSec(\"04\")&&<FuelSec week={week} sd={sd}/>}");
     expect(APP).toContain("    {showSec(\"04\")&&<FuelSec week={week} sd={sd} anfragen={anfragen}/>}");
-    expect(APP).toContain("function Bilanz({week,sd,drole,anfragen}){");
+    // R3.4 S5 : la Bilanz reçoit aussi `lnState` (LN accepté = LN).
+    expect(APP).toContain("function Bilanz({week,sd,drole,anfragen,lnState}){");
   });
 
   it("elles arrivent par la MEME clef de requete que l ecran Kraftstoff", () => {

@@ -1217,7 +1217,7 @@ export async function ausstandWiederherstellen(key,akteur){
  *  conditionnel : l'entree ne part que si elle porte encore la meme valeur.
  *  Sans argument, le comportement d'avant (pour les appelants qui retirent une
  *  entree quelle qu'elle soit). */
-function ausstandErledigt(key,gesendetJson=undefined){
+const REJEU_HOERER=new Set();export function aufRejeu(f){REJEU_HOERER.add(f);return()=>REJEU_HOERER.delete(f);}function rejeuMelden(key,json){for(const f of[...REJEU_HOERER]){try{Promise.resolve(f(key,json)).catch((e)=>console.warn("[storage] rejeu",key,e));}catch(e){console.warn("[storage] rejeu",key,e);}}}function ausstandErledigt(key,gesendetJson=undefined){   // R3.4 (27.10.2026) : aufRejeu, à gauche sur cette ligne (storage.js est cité par numéro de ligne)
   const o=ausstandLesen();
   if(!o[key])return;
   if(gesendetJson!==undefined&&o[key].json!==gesendetJson)return;
@@ -1303,7 +1303,7 @@ export function ausstehendeSchreibungen(){
 // humain, ce que R08 §IV interdit nommément. UN SEUL envoi à la fois : celui
 // qui arrive pendant qu'un autre travaille attend son résultat et n'envoie
 // rien — il n'a donc rien envoyé à annoncer (gesendet:0).
-let versandLaeuft=null;
+let versandLaeuft=null;const UEBERHOLT=Symbol("ueberholt");
 /** Rejouer la file. Rendu : { gesendet, offen }. Un échec ne vide jamais la
  *  file — ce qui n'est pas parti reste, et repartira au prochain essai. */
 export async function ausstandSenden(){
@@ -1400,7 +1400,7 @@ async function ausstandSendenIntern(){
       // S085-4 : on retient CE qu'on envoie, pour ne retirer de la file que
       // cela — et pas une saisie arrivee entre-temps.
       const gesendetJson=o[key].json;
-      const r=await seriellSchreiben(key,async()=>await window.storage.set(key,o[key].json,o[key].erw));
+      const r=await seriellSchreiben(key,async()=>{const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;return await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;   // R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
       // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
       // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
       // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour
@@ -1411,7 +1411,7 @@ async function ausstandSendenIntern(){
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
                                // file repartie laissait le garde armé, et la mort
                                // SUIVANTE ne se serait plus dite (trouvé au banc).
-      ausstandErledigt(key,gesendetJson);
+      ausstandErledigt(key,gesendetJson);rejeuMelden(key,gesendetJson);   // R3.4 : ce qui repart de la file se dit (planung : la semaine rejouée rejoint les tables, sans lecture qui répare)
       gesendet++;
     }catch(e){
       // n°339 — marteler une session morte ne renvoie rien : chaque clé
@@ -1572,11 +1572,11 @@ export async function ausstandBeimStart(){
 // gratuit quand personne ne se percute, et ça couvre largement le pire cas réel
 // (deux planificateurs et une tablette de chantier sur la même semaine).
 const KOLLISION_VERSUCHE=10;
-async function mitWiederholung(key,fn){
-  for(let i=0;i<KOLLISION_VERSUCHE;i++){
+async function mitWiederholung(key,fn,versuche=KOLLISION_VERSUCHE){   // R3.4 : `versuche` par magasin (Kraftstoff : 2 = relire une fois, rejouer une fois, jamais de boucle)
+  for(let i=0;i<versuche;i++){
     try{return await fn();}
     catch(e){
-      if(!istKollision(e)||i===KOLLISION_VERSUCHE-1)throw e;
+      if(!istKollision(e)||i===versuche-1)throw e;
       versionen.delete(key);
       // Petit décalage croissant : deux clients qui se percutent ne repartent
       // pas au même instant pour se percuter encore.
@@ -1585,8 +1585,8 @@ async function mitWiederholung(key,fn){
   }
 }
 const schlangen=new Map();
-export function sSeriell(key,fn){
-  const lauf1=()=>mitWiederholung(key,fn);
+export function sSeriell(key,fn){const versuche=arguments[2];   // R3.4 : 3e argument facultatif, le nombre d'essais du magasin (seriellesRepository `versuche`)
+  const lauf1=()=>mitWiederholung(key,fn,versuche);
   const vorher=schlangen.get(key)||Promise.resolve();
   const lauf=vorher.then(lauf1,lauf1); // un échec précédent ne bloque jamais la file
   // La file ne retient que l'ACHÈVEMENT, jamais l'erreur : sinon un rejet
@@ -1616,7 +1616,7 @@ export function sSeriell(key,fn){
  *  le refus lève comme hier : `new Error(fehler)`, même message, même chemin
  *  (banc `storage.serielles-verweigert`). Une valeur qui n'est pas une fonction
  *  est refusée à la construction : une option mal tapée ne doit pas se taire. */
-export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=null,still=[]}={}){   // W4 · 27.10.2026 : `still` = gestes de fond, sautés sans trace sans le droit (torwache.js, fin)
+export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=null,still=[],versuche}={}){   // W4 · 27.10.2026 : `still` = gestes de fond, sautés sans trace sans le droit (torwache.js, fin)
   if(verweigert!=null&&typeof verweigert!=="function")
     throw new TypeError("seriellesRepository: verweigert doit être une fonction ("+key+")");
   const raus={};
@@ -1627,7 +1627,7 @@ export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=
     raus[name]=(...a)=>sSeriell(key,()=>{
       if(wache){if(still.includes(name)&&wache.still&&wache.still(name))return {gesetzt:false,still:true};const fehler=wache(name);if(fehler){if(verweigert)return verweigert(fehler);throw new Error(fehler);}}
       return wert.apply(repo,a);
-    });
+    },versuche);
   }
   return raus;
 }
@@ -2291,7 +2291,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   spiegelStandMerken(key,versionen.get(key));
   nachKollision.delete(key);MEM[key]=wert;spiegel(key,json);
   sitzungWiederDa();
-  ausstandErledigt(key,eintrag.json);basisVergessen(key);
+  ausstandErledigt(key,eintrag.json);basisVergessen(key);if(!h.durch)rejeuMelden(key,json);
   meldeSchreiben(key);
   if(!imVerlauf)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
   return"gesendet";

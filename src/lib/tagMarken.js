@@ -64,3 +64,37 @@ export function markeSetzen(D, name, wert) {
   if (n) D.marken = n; else delete D.marken;
   return D;
 }
+
+// ============================================================
+//  R34 · W1 (Écran-Test, Zwischenbericht 4) — UNE LIGNE VIDE N'EST PAS UN
+//  JOUR À PROUVER. Une Restzeile du plan (KW44, « ECRAN-TEST Mannheim ») :
+//  un titre, un client ou une ANR, mais PERSONNE et AUCUNE heure. `tagGeplant`
+//  la dit planifiée — juste pour le plan (le besoin existe) —, et la chaîne
+//  de preuve (LN/RE), le Postfach et l'audit en faisaient un jour « à
+//  prouver ». La règle vit ICI, une fois : un jour se prouve s'il est
+//  planifié ET qu'il porte une heure ou au moins une personne.
+// ============================================================
+/** Quelqu'un est-il posé sur ce jour du bloc (gemeldet ou abgerechnet) ? */
+export function tagBesetzt(b, d) {
+  return ((b && b.pers) || []).some((p) => {
+    const x = p && p.perDay && p.perDay[d];
+    return !!(x && (String(x.gemeldet || "").trim() || String(x.abgerechnet || "").trim()));
+  });
+}
+/** Le bloc prévoit-il des postes ce jour-là (une fonction posée), occupés ou non ? */
+export function tagHatPositionen(b, d) {
+  return ((b && b.pers) || []).some((p) => {
+    const x = p && p.perDay && p.perDay[d];
+    return !!(x && String(x.funktion || "").trim());
+  });
+}
+/** Le jour `d` du bloc `b` exige-t-il un Nachweis (LN, RE, pièce) ? */
+export function tagNachweisbar(b, d) {
+  const D = (b && b.days && b.days[d]) || null;
+  if (!tagGeplant(D)) return false;
+  if (tagBesetzt(b, d)) return true;
+  // R34 · W1-Rest (Retest 3.4, KW45 « Musterstadt ») : des POSTES prévus
+  // (une fonction posée) mais personne dessus — une demande, pas un travail.
+  if (tagHatPositionen(b, d)) return false;
+  return !!String(D.uhrzeit || "").trim();
+}

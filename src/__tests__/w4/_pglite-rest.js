@@ -15,14 +15,20 @@ let kette = Promise.resolve();
 const reihe = (fn) => { const r = kette.then(fn, fn); kette = r.then(() => {}, () => {}); return r; };
 function sql(text, params) {
   const sub = G.sub;
-  return reihe(async () => {
+  // R3.4 : `G.latenz` (ms) — l'aller-retour du Staging, simulé AVANT la file
+  // (les requêtes d'un même geste se recouvrent comme au réseau).
+  if (G.latenz) return new Promise((r) => setTimeout(r, G.latenz)).then(() => reihe(() => ausfuehren(sub, text, params)));
+  return reihe(() => ausfuehren(sub, text, params));
+}
+function ausfuehren(sub, text, params) {
+  return (async () => {
     const db = G.db;
     await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub, role: "authenticated" })]);
     await db.exec("set role authenticated");
     try { return { rows: (await db.query(text, params)).rows, error: null }; }
     catch (e) { return { rows: null, error: { code: e.code || "XX000", message: String(e.message || e) } }; }
     finally { await db.exec("reset role"); }
-  });
+  })();
 }
 export const status = (e) => (!e ? 200 : e.code === "42501" ? 403 : e.code === "23505" ? 409 : e.code === "42P01" || e.code === "42883" ? 404 : 400);
 function von(tabelle) {
@@ -48,7 +54,7 @@ function von(tabelle) {
       const konflikt = st.op === "upsert" ? ` on conflict (key) do update set ${ks.map((k) => `${ident(k)} = excluded.${ident(k)}`).join(",")}` : "";
       r = await sql(`insert into public.${ident(tabelle)} (${ks.map(ident).join(",")}) values (${vs.join(",")})${konflikt} returning *`, params);
     }
-    G.protokoll.push({ tabelle, op: st.op, key: st.p && st.p.key, status: r.error ? status(r.error) : 200, fehler: r.error && r.error.message, zeilen: r.rows ? r.rows.length : 0 });
+    G.protokoll.push({ tabelle, op: st.op, key: (st.p && st.p.key) || (st.f.find((x) => x[0] === "key") || [])[2], status: r.error ? status(r.error) : 200, fehler: r.error && r.error.message, zeilen: r.rows ? r.rows.length : 0 });
     if (r.error) return { data: null, error: r.error, status: status(r.error) };
     const zeilen = st.op === "select" || st.ret ? r.rows : null;
     return { data: einzeln ? (zeilen && zeilen[0]) || null : zeilen, error: null, status: 200 };
