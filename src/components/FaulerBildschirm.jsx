@@ -143,10 +143,18 @@ class Grenze extends React.Component {
 
 /** Un écran chargé à la demande, protégé. */
 export function faul(lade) {
+  // EXT-08b (28.10.2026) : `F.vorladen()` charge le module SANS le poser. Une
+  // instance montée ensuite le rend tout de suite, sans Suspense — c'est ce
+  // qui permet de le poser PENDANT `beforeprint` (sichtbarDruck.js) : un
+  // Suspense ne montrerait que son gabarit sur le papier. Le chemin se choisit
+  // au montage de chaque instance : une saisie en cours n'est jamais remontée.
+  let fertig = null;
   // R3.4 (U6) : un module livré vide devient une erreur de chunk périmé.
   const L = React.lazy(() => Promise.resolve().then(lade).then(modulGeliefert));
-  const F = (props) => (
-    <Grenze>
+  const F = (props) => {
+    const [direkt] = React.useState(() => fertig);
+    return (
+    <Grenze>{direkt ? React.createElement(direkt, props) : (
       <React.Suspense fallback={
         <div className="skel-karte skel-lade" aria-busy="true">
           <div className="skel skel-z lang" />
@@ -155,9 +163,12 @@ export function faul(lade) {
           <span className="fns">{tt("Wird geladen …")}</span>
         </div>}>
         <L {...props} />
-      </React.Suspense>
+      </React.Suspense>)}
     </Grenze>
-  );
+    );
+  };
+  F.vorladen = () => Promise.resolve().then(lade).then(modulGeliefert)
+    .then((m) => { fertig = m.default; return m; });
   return F;
 }
 
