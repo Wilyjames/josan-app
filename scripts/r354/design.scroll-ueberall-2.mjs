@@ -31,7 +31,7 @@ import { weltBauen, viteStarten, anmelden, telefon, HOST } from "./_harness.mjs"
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const DUMP = arg("dump", "");
-const VP = arg("vp", "1280x800,1920x1080,768x1024,390x844").split(",").map((x) => x.split("x").map(Number));
+const VP = arg("vp", "1280x800,1920x1080,768x1024,390x844,360x800,414x896").split(",").map((x) => x.split("x").map(Number));
 
 const MASTER = { id: "00000000-0000-4000-8000-000003540002", email: "master@r354.test", role: "disposition", drole: "master", maId: null };
 const ma = [];
@@ -80,6 +80,15 @@ const DEMO_ZIELE = [
   { name: "Unterkunft", menue: "unterkunft" },
   { name: "Leistungsnachweise", menue: "ln" },
   { name: "Projekte & Nachträge", menue: "projekte" },
+  // 3.5.5 : Tafeln mit Fußleiste am Telefon (Koordinator #33 6479556219)
+  { name: "Bestätigungen (nur unbestätigte)", menue: "unbest", reiter: "Nur unbestätigte zeigen", optional: "kein Schalter « Nur unbestätigte zeigen »" },
+  { name: "Lohnabrechnungen", menue: "lohn" },
+  { name: "Stammdaten › Funktionen", menue: "stamm", bereich: "[data-anker='stammdaten.funktionen']", hoechstens: 6 },
+];
+// MA-Ansicht (?dev=ma) : der Plan des Mitarbeiters und seine übrigen Reiter, am Telefon.
+const MA_ZIELE = [
+  { name: "MA › Heute", reiter: "ma-tab-heute" }, { name: "MA › Plan", reiter: "ma-tab-plan" },
+  { name: "MA › Stunden", reiter: "ma-tab-stunden" }, { name: "MA › Chat", reiter: "ma-tab-chat" },
 ];
 const nurDiese = (z) => !arg("nur", "") || z.name.includes(arg("nur", ""));
 
@@ -146,8 +155,54 @@ async function rad(page, x, y, n = 3000) {
 }
 const amEnde = (page) => page.evaluate(() => Math.ceil(window.scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4);
 
+// 3.5.5 (Inhaber, Prod 3.5.4.1, Handy, Koordinator #33 6479556219 / 6479588650, 28.10.2026) : am Telefon
+// gilt das Ende erst als erreicht, wenn die LETZTE ZEILE frei über der Fußleiste liegt — elementFromPoint an
+// Mitte und unteren Ecken trifft die Zeile, nicht die Fußleiste (.mobbar) und nicht den J-Knopf — und der
+// Abstand von ihrer Unterkante bis zur Oberkante der Fußleiste ist am Scrollende höchstens 8 px (kein Puffer).
+function telefonEnde() {
+  const fest = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === "fixed" || p === "sticky") return true; } return false; };
+  const leiste = [...document.querySelectorAll(".mobbar")].find((e) => e.getBoundingClientRect().height > 0);
+  const oben = leiste ? leiste.getBoundingClientRect().top : innerHeight;
+  const wurzel = document.querySelector(".macontent") || document.querySelector(".content");
+  if (!wurzel) return { fehlt: "kein Inhalt" };
+  // die letzte Zeile : das Element mit Text, dessen Unterkante am tiefsten liegt (Zeile = nächster Block)
+  let best = null; let bestUnten = -1e9;
+  for (const e of wurzel.querySelectorAll("*")) {
+    if (e.closest("[aria-hidden=true],.mobbar-platz") || fest(e)) continue;
+    if (![...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim()) && !/^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(e.tagName)) continue;
+    const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+    const cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.opacity === "0") continue;
+    if (r.bottom > bestUnten) { bestUnten = r.bottom; best = e; }
+  }
+  if (!best) return { fehlt: "keine Zeile" };
+  const zeile = best.closest("tr,li,.drow,.card,.ln-card,.antrag-row,.kf-item,.psa-row,button,label,[class*=zeile],[class*=row],[class*=item]") || best;
+  const r = zeile.getBoundingClientRect();
+  // Unterkante des tiefsten sichtbaren Kastens im Inhalt (die Karte um die Zeile zählt mit)
+  let unten = r.bottom;
+  for (const e of wurzel.querySelectorAll("*")) { if (e.closest("[aria-hidden=true],.mobbar-platz") || fest(e)) continue; const q = e.getBoundingClientRect(); if (q.height > 0 && q.width > 0 && q.bottom > unten && q.top < r.bottom + 400) unten = q.bottom; }
+  const punkte = [[r.left + r.width / 2, (r.top + r.bottom) / 2], [r.left + 6, r.bottom - 3], [r.right - 6, r.bottom - 3]];
+  const treffer = punkte.map(([x, y]) => { const h = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 1, x)), Math.max(1, Math.min(innerHeight - 1, y)));
+    return !h ? "nichts" : zeile.contains(h) ? "" : (h.tagName.toLowerCase() + "." + String(h.className).trim().split(/\s+/).slice(0, 2).join(".") + (h.dataset.anker ? `[${h.dataset.anker}]` : "")); });
+  const name = zeile.tagName.toLowerCase() + "." + String(zeile.className).trim().split(/\s+/).slice(0, 2).join(".");
+  return { name, abstand: Math.round(oben - unten), verdeckt: treffer.filter(Boolean), amEnde: Math.ceil(scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4 };
+}
+
+async function telefonPruefen(page, vp) {
+  if (vp.width > 620) return [];
+  // ans Seitenende drehen (Maus in der Mitte des Inhalts), dann messen
+  await rad(page, Math.round(vp.width / 2), Math.round(vp.height / 3));
+  for (let k = 0; k < 6 && !(await amEnde(page)); k++) await rad(page, 8, Math.round(vp.height / 3));
+  const t = await page.evaluate(telefonEnde);
+  if (t.fehlt) return [];
+  const aus = [];
+  if (t.verdeckt.length) aus.push(`letzte Zeile ${t.name} am Ende verdeckt von ${[...new Set(t.verdeckt)].join(", ")}`);
+  if (t.abstand > 8) aus.push(`unter der letzten Zeile ${t.name} ${t.abstand} px bis zur Fußleiste (höchstens 8)`);
+  if (t.abstand < -1) aus.push(`letzte Zeile ${t.name} reicht ${-t.abstand} px unter die Fußleiste`);
+  return aus;
+}
+
 async function zielMessen(page, ruhig, z) {
-  const ok = z.menue
+  const ok = !z.menue && !z.nav ? true : z.menue
     ? await page.waitForFunction((id) => { const b = document.querySelector(`[data-anker="menue-eintrag-${id}"]`); if (b) b.click(); return !!b; }, z.menue, { timeout: 15000 }).then(() => true).catch(() => false)
     : await page.evaluate((l) => { const b = [...document.querySelectorAll(".side button")].find((x) => x.innerText.replace(/\s+\d+$/, "").trim() === l); if (b) b.click(); return !!b; }, z.nav);
   if (!ok) return { kaputt: `Menüeintrag « ${z.menue || z.nav} » fehlt` };
@@ -243,6 +298,7 @@ async function zielMessen(page, ruhig, z) {
       }
     }
   }
+  if (!z.ohneTelefon) befunde.push(...await telefonPruefen(page, page.viewportSize()));
   return { befunde, container: liste.length, letzter };
 }
 
@@ -290,6 +346,25 @@ try {
       bericht.push(`${e.befunde.length ? "ROT " : "grün"} ${w}x${h} DEMO ${z.name} : ${e.container} Container, letzter Eintrag ${e.letzter}` + e.befunde.map((b) => "\n       · " + b).join(""));
       if (e.befunde.length) code = Math.max(code, 1);
       if (DUMP) { fs.mkdirSync(DUMP, { recursive: true }); await page.screenshot({ path: path.join(DUMP, `demo-${z.menue}-${w}.png`) }); }
+    }
+    await ctx.close();
+  }
+  // MA-Ansicht am Telefon (?dev=ma, Demo-Welt) : der Mitarbeiter mit seiner Fußleiste.
+  if (!process.argv.includes("--ohne-demo")) for (const [w, h] of VP.filter(([vw]) => vw <= 620)) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin", ...telefon({ width: w }) });
+    await ctx.route("**/*", (r) => (r.request().url().startsWith(`http://${HOST}:${vite.port}`) ? r.continue() : r.abort()));
+    const page = await ctx.newPage();
+    await page.goto(`http://${HOST}:${vite.port}/?dev=ma&mid=milan-alder`, { waitUntil: "domcontentloaded" });
+    const da = await page.waitForSelector("[data-anker^='ma-tab-']", { state: "attached", timeout: 120000 }).catch(() => null);
+    if (!da) { bericht.push(`BANK ${w}x${h} MA : MA-Ansicht erscheint nicht`); code = Math.max(code, 2); await ctx.close(); continue; }
+    await page.waitForTimeout(2500);
+    await page.getByText("Später einrichten", { exact: false }).first().click({ timeout: 2000 }).catch(() => {});
+    for (const z of MA_ZIELE.filter(nurDiese)) {
+      const e = await zielMessen(page, async (ms = 1500) => { await page.waitForTimeout(ms); }, z);
+      if (e.kaputt) { bericht.push(`—    ${w}x${h} ${z.name} : nicht messbar (${e.kaputt})`); continue; }
+      bericht.push(`${e.befunde.length ? "ROT " : "grün"} ${w}x${h} ${z.name} : ${e.container} Container` + e.befunde.map((b) => "\n       · " + b).join(""));
+      if (e.befunde.length) code = Math.max(code, 1);
+      if (DUMP) { fs.mkdirSync(DUMP, { recursive: true }); await page.screenshot({ path: path.join(DUMP, `ma-${z.reiter}-${w}.png`) }); }
     }
     await ctx.close();
   }
