@@ -304,7 +304,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:monatsabschluss",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/abschluss/repository.js:237"
      },
      {
@@ -341,7 +341,7 @@
      "motif": "Monat ist bereits geschlossen",
      "quelle": "src/modules/abschluss/repository.js:204",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:monatsabschluss",
       "clefQuelle": "src/modules/abschluss/repository.js:237"
@@ -651,7 +651,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -686,7 +686,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -991,7 +991,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1026,7 +1026,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -1333,7 +1333,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/lohn/repository.js:848"
      },
      {
@@ -1368,7 +1368,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkonditionen",
       "clefQuelle": "src/modules/lohn/repository.js:848"
@@ -1794,7 +1794,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1829,7 +1829,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -9379,9 +9379,9 @@
     "zrBis": "2026-12-09"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, la Zuordnung d'une facture sur un Kasten de novembre PASSE. Le FAIT à mesurer : l'entrée de la clé porte nach_abschluss: [\"2026-11\"] (l.213) et la ligne de Verlauf rechnung_zugeordnet porte details.nachAbschluss: [\"2026-11\"] et details.vermerk « nach Abschluss zugeordnet » (l.220) ; les cloches GF/Projektmanager partent comme avant",
+    "quelle": "src/modules/ln/rechnungRepository.js:220"
    },
    "lesen": [
     {
@@ -9401,9 +9401,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -9416,7 +9414,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.bestaetigen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.bestaetigen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -9458,9 +9456,9 @@
     "anr": null
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, le lot sur un Leistungszeitraum qui touche novembre PASSE. Le FAIT à mesurer : chaque clé du lot porte nach_abschluss: [\"2026-11\"] (l.265) et la ligne de Verlauf rechnung_zeitraum_zugeordnet porte details.nachAbschluss: [\"2026-11\"] et details.vermerk « nach Abschluss zugeordnet » (l.271) ; une seule paire de cloches pour le lot",
+    "quelle": "src/modules/ln/rechnungRepository.js:271"
    },
    "lesen": [
     {
@@ -9480,9 +9478,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -9495,7 +9491,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.zeitraumZuordnen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.zeitraumZuordnen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -15423,9 +15419,9 @@
     "grund": "Vorschlag passt nicht zum Leistungszeitraum des Kastens"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, le refus motivé d'un Vorschlag de novembre PASSE, sans motif de refus. Le FAIT à mesurer : l'entrée de la clé porte nach_abschluss: [\"2026-11\"] (l.313) et la ligne de Verlauf rechnung_vorschlag_abgelehnt porte details.nachAbschluss: [\"2026-11\"] et details.vermerk « nach Abschluss abgelehnt » (l.318)",
+    "quelle": "src/modules/ln/rechnungRepository.js:318"
    },
    "lesen": [
     {
@@ -15445,9 +15441,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -15460,7 +15454,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.ablehnen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.ablehnen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -15492,9 +15486,9 @@
     "grund": "LAUF 4, essai : attribution de facture detachee apres la cloture de novembre"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, détacher la Rechnung d'un Kasten de novembre PASSE (le motif reste exigé). Le FAIT à mesurer : la clé disparaît de state:rechnungzuordnung et la ligne de Verlauf rechnung_zuordnung_aufgehoben porte details.nachAbschluss (les mois clos du Kasten et du Leistungszeitraum détaché, l.365) et details.vermerk « nach Abschluss aufgehoben » (l.370) ; une clé absente ne s'écrit pas (l.360)",
+    "quelle": "src/modules/ln/rechnungRepository.js:370"
    },
    "lesen": [
     {
@@ -15514,9 +15508,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -15529,7 +15521,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.aufheben daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.aufheben daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -19059,9 +19051,9 @@
     "grund": "LAUF 4, essai : proposition de facture refusee rétablie apres la cloture de novembre"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, rétablir un Vorschlag refusé d'un Kasten de novembre PASSE. Le FAIT à mesurer : la trace abgelehnt de la clé disparaît et la ligne de Verlauf rechnung_vorschlag_wiederhergestellt porte details.nachAbschluss: [\"2026-11\"] et details.vermerk « nach Abschluss wiederhergestellt » (l.345) ; une clé absente ne s'écrit pas (l.334)",
+    "quelle": "src/modules/ln/rechnungRepository.js:345"
    },
    "lesen": [
     {
@@ -19081,9 +19073,7 @@
      "stand": "gruen",
      "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -19096,7 +19086,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.vorschlagWiederherstellen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.vorschlagWiederherstellen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -20094,7 +20084,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:monatsabschluss",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/abschluss/repository.js:361"
      },
      {
@@ -20131,7 +20121,7 @@
      "motif": "Monat ist nicht geschlossen",
      "quelle": "src/modules/abschluss/repository.js:307",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:monatsabschluss",
       "clefQuelle": "src/modules/abschluss/repository.js:361"
@@ -20837,7 +20827,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/lohn/repository.js:893"
      },
      {
@@ -20874,7 +20864,7 @@
      "motif": "Diese Kondition ist bereits zurückgenommen",
      "quelle": "src/modules/lohn/repository.js:882",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkonditionen",
       "clefQuelle": "src/modules/lohn/repository.js:893"
