@@ -1,0 +1,12 @@
+{
+ "rolle": "master",
+ "klicks": {
+  "oeffnen1": true,
+  "weg": true,
+  "oeffnen2": true,
+  "weg2": true,
+  "oeffnen3": true,
+  "oeffnen4_nach_neuladen": true
+ },
+ "je": {}
+}

@@ -1,0 +1,251 @@
+{
+ "rolle": "chefin",
+ "menue": [
+  {
+   "t": [
+    "UD",
+    "Ulrich Dumez Temgoua Koudjou"
+   ],
+   "anker": null,
+   "view": null
+  },
+  {
+   "t": [
+    "VN",
+    "Valery Ngankam"
+   ],
+   "anker": null,
+   "view": null
+  }
+ ],
+ "funde": [
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "boot",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "boot",
+   "stapel": []
+  },
+  {
+   "m": "POST",
+   "p": "/rest/v1/rpc/glocke_unveraendert_lesen",
+   "key": "",
+   "aktion": "boot",
+   "stapel": [
+    "window.fetch @ :5:16",
+    "? @ index-DJD5nVPU.js:12:48418",
+    "? @ index-DJD5nVPU.js:12:48942"
+   ]
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "boot",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "boot",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "boot",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "m": "OPTIONS",
+   "p": "/rest/v1/app_state",
+   "key": "state:dokumente",
+   "aktion": "punkt:UD",
+   "stapel": []
+  },
+  {
+   "aktion": "punkt:UD",
+   "quelle": "seite",
+   "m": "POST",
+   "pfad": "/rest/v1/rpc/dokumente_koepfe_lesen",
+   "stapel": [
+    "at window.fetch (<anonymous>:4:237)",
+    "at index-DJD5nVPU.js:12:48418",
+    "at index-DJD5nVPU.js:12:48942",
+    "at async index-DJD5nVPU.js:2:6186",
+    "at async m8e (geteilt-YxE7VJ1t.js:21471:277106)"
+   ]
+  },
+  {
+   "aktion": "punkt:UD",
+   "quelle": "seite",
+   "m": "POST",
+   "pfad": "/rest/v1/rpc/dokumente_offene_pflicht_zaehlen",
+   "stapel": [
+    "at window.fetch (<anonymous>:4:237)",
+    "at index-DJD5nVPU.js:12:48418",
+    "at index-DJD5nVPU.js:12:48942",
+    "at async index-DJD5nVPU.js:2:6186",
+    "at async Ere (geteilt-YxE7VJ1t.js:8:83861)",
+    "at async Object.xTe (geteilt-YxE7VJ1t.js:73:433776)"
+   ]
+  },
+  {
+   "aktion": "punkt:UD",
+   "quelle": "seite",
+   "m": "POST",
+   "pfad": "/rest/v1/rpc/glocke_unveraendert_lesen",
+   "stapel": [
+    "at window.fetch (<anonymous>:4:237)",
+    "at index-DJD5nVPU.js:12:48418",
+    "at index-DJD5nVPU.js:12:48942",
+    "at async index-DJD5nVPU.js:2:6186",
+    "at async Object.tabelleUnveraendert (geteilt-YxE7VJ1t.js:73:303813)",
+    "at async RSe (geteilt-YxE7VJ1t.js:73:307571)",
+    "at async Object.sendeAlle (geteilt-YxE7VJ1t.js:73:312225)",
+    "at async KH (geteilt-YxE7VJ1t.js:21465:348326)",
+    "at async Object.dokumentAblaufMelden (geteilt-YxE7VJ1t.js:21465:395826)",
+    "at async Zc (index-DJD5nVPU.js:12:102879)"
+   ]
+  },
+  {
+   "aktion": "punkt:UD",
+   "quelle": "seite",
+   "m": "POST",
+   "pfad": "/rest/v1/rpc/dokumente_koepfe_lesen",
+   "stapel": [
+    "at window.fetch (<anonymous>:4:237)",
+    "at index-DJD5nVPU.js:12:48418",
+    "at index-DJD5nVPU.js:12:48942",
+    "at async index-DJD5nVPU.js:2:6186",
+    "at async m8e (geteilt-YxE7VJ1t.js:21471:277106)"
+   ]
+  },
+  {
+   "aktion": "punkt:UD",
+   "quelle": "seite",
+   "m": "POST",
+   "pfad": "/rest/v1/rpc/dokumente_wahlkoepfe_lesen",
+   "stapel": [
+    "at window.fetch (<anonymous>:4:237)",
+    "at index-DJD5nVPU.js:12:48418",
+    "at index-DJD5nVPU.js:12:48942",
+    "at async index-DJD5nVPU.js:2:6186",
+    "at async Module.g (maKatalog-DzTBkts7.js:2:1362)",
+    "at async App-14Y1Cl6a.js:43:2474"
+   ]
+  },
+  {
+   "aktion": "punkt:UD",
+   "quelle": "seite",
+   "m": "POST",
+   "pfad": "/rest/v1/rpc/dokumente_koepfe_lesen",
+   "stapel": [
+    "at window.fetch (<anonymous>:4:237)",
+    "at index-DJD5nVPU.js:12:48418",
+    "at index-DJD5nVPU.js:12:48942",
+    "at async index-DJD5nVPU.js:2:6186",
+    "at async m8e (geteilt-YxE7VJ1t.js:21471:277106)"
+   ]
+  },
+  {
+   "aktion": "punkt:UD",
+   "quelle": "seite",
+   "m": "POST",
+   "pfad": "/rest/v1/rpc/dokumente_koepfe_lesen",
+   "stapel": [
+    "at window.fetch (<anonymous>:4:237)",
+    "at index-DJD5nVPU.js:12:48418",
+    "at index-DJD5nVPU.js:12:48942",
+    "at async index-DJD5nVPU.js:2:6186",
+    "at async m8e (geteilt-YxE7VJ1t.js:21471:277106)"
+   ]
+  }
+ ]
+}
