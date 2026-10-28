@@ -80,6 +80,7 @@ Je Zelle: **Menü s / Ruhe s / MB bis Ruhe**. 0 Schreibungen ohne Geste bei alle
 |---|---|---|
 | MA: Server-RLS von `state:dokumente` auf eigene Ketten einengen | Client liest nur eigene Ketten (`e64f79af9`); RLS bewusst unverändert (Koordination) | D/3.5 (A4/A8) |
 | LN-Profile: erster Start liest Köpfe + Katalog (Bank 16 MB); Budget Dispo ≤ 3 MB | Badge und LN-Menü lesen nicht mehr den Katalog; planFolger nur noch beim ersten Start je Gerät/Planstand | planFolger auf Köpfe + gezielte Volllesung der betroffenen Akten; danach Lesepfad auf `ausgangsdokumente` (Spiegel) |
+| planFolger ohne Plan-Schreibrecht (qm): läuft bei jedem Start und liest den Katalog | gemessen (Bank), nicht behoben | planFolger nur mit Schreibrecht starten, sonst weder Lauf noch Katalog-Lesung; zusammen mit „planFolger/LN auf Köpfe“ |
 | `eventlog_archiv_tag_*` nie beim Boot | nicht in der Bank-Welt (kein Archiv-Seed) → nicht gemessen | Welt um 3 Tage Archiv à 5 MB erweitern, Lesestelle auf Abruf (Verlauf, je Tag) |
 | Dokumente nur über `dokument_setzen` (kein PATCH des ganzen `state:dokumente`) | Hotfix 3.3.2 macht den Spiegel inkrementell (550 Dokumente/4,5 MB: 161 → 72 ms) | verbleibende PATCH-Wege inventarisieren und umstellen |
 | lnb öffnet LNW-Vorbereitung → 10 Schreibungen (Staging 3.3.1) | nicht untersucht | Fall in die Bank (`--rundgang`, Ansicht LNW-Vorbereitung), Ziel 0 Nicht-GET |
@@ -102,3 +103,15 @@ werden die Köpfe aus dem Katalog abgeleitet; dieselbe Lesung teilt sich der pla
 (Sprung, keine Meldung, spätere Lesungen) kommen sie per RPC.
 Test r34-koepfe-teilen-mit-planfolger (5 Fälle; ①③④ rot ohne die Korrektur).
 
+
+## 6. Login: role_permissions in parallelen Seiten (Auftrag Koordination, Staging-Login)
+
+„role_permissions doppelt geladen“ ist keine doppelte Lesung, sondern die Seitenteilung: die Tabelle hat > 1000 Zeilen,
+PostgREST liefert höchstens 1000 je Anfrage, also 2 Anfragen — bisher **nacheinander** (Seite 2 wartete auf Seite 1,
+auf Staging ≈ 2 × RTT vor dem Menü). Jetzt gehen die Seiten **paarweise parallel** (`rechteLaden`, src/lib/rechte.js);
+gleiches Ergebnis, gleiche Reihenfolge, Fehler einer Seite bricht ab wie vorher. Nur Client, keine Migration.
+Tests: r34-rechte-seiten-parallel (3 Fälle; ①② rot ohne die Korrektur), r34-rechte-einmal-beim-start (Zählung je Ladung
+statt je Seite, datiert). Kette, Build grün.
+
+Der Rest des Login-Auftrags (Datenlesungen vor den Chunks, Menü wartet nicht auf große app_state-Schlüssel,
+Chunk-Gruppen, direkte app_state-GETs in kv_tabellen_lesen) geht über fix/r35-perf in 3.5.
