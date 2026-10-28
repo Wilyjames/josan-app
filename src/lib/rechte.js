@@ -57,14 +57,33 @@ export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.
 let KANAL = null;
 export function starteRechte(supabase) {
   if (!supabase || KANAL) return;
-  const neu = () => rechteLaden(supabase).catch((e) => console.warn("[rechte] lecture", e));
+  // R3.4 · 28.10.2026 (perf boot) — UNE lecture au démarrage, pas deux.
+  // Boot-bank (RTT 250) : `role_permissions` (60 Ko) lu deux fois de suite —
+  // l'événement de session initial ET `getSession` plus bas. Une lecture en
+  // vol sert les deux ; une session déjà lue pour le même compte ne relit pas
+  // (rafraîchissement du jeton). Un changement des droits (temps réel) relit
+  // TOUJOURS, après la lecture en vol.
+  let imFlug = null, gelesenFuer = null;
+  const lesen = (konto) => {
+    const p = rechteLaden(supabase)
+      .then(() => { gelesenFuer = konto; }, (e) => { console.warn("[rechte] lecture", e); })
+      .finally(() => { if (imFlug === p) imFlug = null; });
+    imFlug = p;
+    return p;
+  };
+  const neu = (konto = null) => {
+    if (imFlug) return imFlug;
+    if (konto && gelesenFuer === konto) return Promise.resolve();
+    return lesen(konto);
+  };
+  const geaendert = () => (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer));
   try {
-    supabase.auth.onAuthStateChange((evt, s) => { if (s) neu(); else setRechteZeilen([]); });
+    supabase.auth.onAuthStateChange((evt, s) => { if (s) neu(s.user && s.user.id); else { gelesenFuer = null; setRechteZeilen([]); } });
     KANAL = supabase.channel("rechte_rt")
-      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, neu)
+      .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
       .subscribe();
   } catch (e) { console.warn("[rechte] temps réel", e); }
-  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) neu(); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
+  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) neu(r.data.session.user && r.data.session.user.id); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
 }
 
 /** Change des droits côté serveur, en une transaction. `aenderungen` =

@@ -33,9 +33,10 @@ function Horizont({ h }) {
           : <>
             <span className="lma-zahlen">
               <span><b>{h.schichten}</b> {tt(h.schichten === 1 ? "Schicht" : "Schichten")}</span>
-              {h.kompass.gelesen
-                ? <span><b>{h.kompass.punkte.length}</b> {tt("offen")}</span>
-                : <em>{tt("Kompass")} · {tt("nicht gemessen")}</em>}
+              {h.kompass.gelesen || h.unbestaetigt
+                ? <span data-anker="lage-ma-offen"><b>{h.offen ?? h.kompass.punkte.length}</b> {tt("offen")}</span>
+                : null}
+              {h.kompass.gelesen ? null : <em>{tt("Kompass")} · {tt("nicht gemessen")}</em>}
               {h.nachweise.gelesen
                 ? (h.nachweise.liste.length
                   ? <span><b>{h.nachweise.liste.length}</b> {tt(h.nachweise.liste.length === 1 ? "Nachweis läuft ab" : "Nachweise laufen ab")}</span>

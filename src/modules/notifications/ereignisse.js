@@ -632,7 +632,7 @@ export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = 
 //  même mot, deux sens.)
 // ============================================================
 export const VERALTET_BEI_STORNO = ["schicht_zuweisung", "schicht_aenderung",
-  "schicht_problem"];
+  "schicht_problem", "schicht_uhrzeit_geaendert"];
 
 /** Les boîtes de la Disposition qui peuvent porter une consigne devenue
  *  sans objet quand une Schicht est annulée. */

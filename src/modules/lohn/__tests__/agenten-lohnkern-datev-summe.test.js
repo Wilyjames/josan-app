@@ -143,7 +143,7 @@ describe("LOHNKERN · la somme des Lohnarten et le Brutto", () => {
     // maintenant le resultat de cet appel pour le mois affiche. CE QUI EST
     // MESURE ICI NE CHANGE PAS : c'est la porte du Lohn, et le fait qu'elle
     // passe par `kategorienAusDaten` SANS source `buero`. Seul son nom a bouge.
-    const blocModul = fenster(SRC_LOHNBEREICH, "const kategorienJeMaFuer = useCallback(", 700);
+    const blocModul = fenster(SRC_LOHNBEREICH, "export function kategorienJeMaBauer(", 700);
     expect(blocModul, "le bloc kategorienJeMa du module est introuvable").toContain("kategorienAusDaten(");
     expect(blocModul).not.toContain("buero");
     const blocLegacy = fenster(SRC_APP, "const kats=kategorienAusDaten({monat:mk,ma,", 300);

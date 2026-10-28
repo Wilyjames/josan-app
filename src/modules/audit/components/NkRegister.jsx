@@ -33,7 +33,7 @@
 // ============================================================
 import { useCallback, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort } from "../nkGeste.js";   // R3.4 Q1
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
@@ -193,8 +193,8 @@ export default function NkRegister({
         return null;
       }
       if (ruf) delete rufeRef.current[nom];
-      await qc.invalidateQueries({ queryKey: NK_QK });
-      setPanel(null);
+      qc.setQueryData(NK_QK, (alt) => nkListeNachGeste(alt, r)); await Promise.all([qc.invalidateQueries({ queryKey: NK_QK }), qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] })]);   // R3.4 Q1 : la liste prend le dossier écrit TOUT DE SUITE, puis relit (la Mappe aussi)
+      setPanel(null); if (toast && !(r && r.unveraendert)) toast(tt(nkGesteWort(nom)), "ok");   // R3.4 Q1 : chaque geste dit son mot
       return r;
     } catch (e) {
       // Une porte qui LÈVE est un défaut de la porte, pas de l'écran : on le
@@ -204,7 +204,7 @@ export default function NkRegister({
     } finally {
       setBusy(false);
     }
-  }, [qc]);
+  }, [qc, toast]);
 
   const schliessenPanel = useCallback(() => {
     rufeRef.current = {}; // panneau referme : le prochain geste est un envoi neuf
@@ -262,9 +262,9 @@ export default function NkRegister({
         ? <ErfassenPanel
           baustellen={baustellen} mitarbeiter={mitarbeiter} busy={busy}
           onAbbrechen={schliessenPanel}
-          onErfassen={(a) => porte("erfassen", a).then((r) => {
-            if (r && toast) toast(tt("Abweichung erfasst"), "ok");
-          })}
+          onErfassen={(a) => porte("erfassen", a)}   /* R3.4 Q1 : le mot vient de la porte, une fois */
+          /* (deux lignes rendues par le geste : le mot ne se dit plus ici, il se dit à la porte) */
+
         />
         : null}
 

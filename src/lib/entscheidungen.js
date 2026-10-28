@@ -1323,6 +1323,19 @@ export function entscheidungenFuer(profil, welt) {
     .filter((e) => erreichbar.has(e.ziel));
 }
 
+/** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
+ *  sources ? Vrai si une règle qui la lit vise un écran que le profil ATTEINT
+ *  (la même porte que `entscheidungenFuer`). Sert à ne pas tirer au
+ *  démarrage une source que la file de ce profil jetterait (le catalogue des
+ *  documents pour le Postfach LN : 8 Mo au boot-bank). */
+export function brauchtQuelle(profil, quellen) {
+  const p = text(profil);
+  if (!istProfil(p)) return false;
+  const gesucht = new Set(Array.isArray(quellen) ? quellen : []);
+  const erreichbar = new Set(ansichtenVon(p));
+  return ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && erreichbar.has(zielFuer(r.regel, p)));
+}
+
 // ------------------------------------------------------------
 //  LES COMPTEURS DE MENU (section 4A, règle 1 : « un seul chiffre, une seule
 //  source »).

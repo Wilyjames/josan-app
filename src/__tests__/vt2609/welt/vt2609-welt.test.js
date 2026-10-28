@@ -396,7 +396,7 @@ describe("§4 F, §5 H/I/J · Erlös 189 300 · Kosten 130 830 par sept sources 
       expect(E2(z.material), `${key} colonne Material`).toBe(o.material);
       expect(E2(z.unterkunft), `${key} colonne Unterkunft`).toBe(o.unterkunft);
       expect(E2(z.kfz), `${key} colonne Kfz`).toBe(o.kfz);
-      expect(E2(z.lohn + z.kraftstoff + z.material + z.sonstige + z.pauschalUmlage), `${key} : les colonnes font le total`).toBe(E2(z.kosten));
+      expect(E2(z.lohn + z.kraftstoff + z.material + z.unterkunft + z.sonstige + z.pauschalUmlage), `${key} : les colonnes font le total`).toBe(E2(z.kosten));
       expect(z.defizit, key).toBe(key === "B04");
     }
     expect(E2(W.rent.summe.gewinn)).toBe(58470);

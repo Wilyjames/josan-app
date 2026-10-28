@@ -137,6 +137,10 @@ export function zeitWaechter() {
  */
 export function schichtAenderungsPlan({ fakt, bestaetigte, schonGeglockt } = {}) {
   const n = Number(bestaetigte);
-  const glocke = Number.isFinite(n) && n > 0 && !schonGeglockt;
+  // R34 · B5 — l'heure seule ne demande plus de re-signer : sa cloche est une
+  // INFORMATION, une par changement (son identifiant porte la nouvelle heure).
+  // La garde « une cloche par Schicht et par session » ne la retient donc pas.
+  const nurZeit = !!fakt && fakt.feld === "uhrzeit";
+  const glocke = Number.isFinite(n) && n > 0 && (nurZeit || !schonGeglockt);
   return { glocke, verlauf: !!fakt || glocke };
 }

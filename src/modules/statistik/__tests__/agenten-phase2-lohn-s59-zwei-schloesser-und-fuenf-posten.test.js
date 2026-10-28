@@ -148,12 +148,13 @@ describe("S59 · le déficit se décompose avec les mots du cahier", () => {
     expect(quellen("lohn")).toEqual([]);
   });
 
-  it("⑥ la Rentabilität, elle, garde Sonstige et Pauschal-Umlage au centime", () => {
-    // Un seul écran change de vocabulaire ; les colonnes, le CSV et la ligne
-    // Summe ne bougent pas. Unterkunft + Kfz sont un sous-total de Sonstige.
+  it("⑥ la Rentabilität garde Sonstige et Pauschal-Umlage au centime — Unterkunft a sa colonne (R3.4 S2)", () => {
+    // R3.4 S2 (28.10.2026) : l'Unterkunft sort de « Sonstige » pour SA colonne ;
+    // Kfz reste un sous-total de Sonstige.
     const res = RES();
     const row = res.zeilen.find((z) => z.baustelle === BAU);
-    expect(row.sonstige, "800,00 € + 664,00 € restent « Sonstige » côté rentabilité").toBe(1464);
+    expect(row.sonstige, "664,00 € de parc restent « Sonstige »").toBe(664);
+    expect(row.unterkunft, "800,00 € de logement dans leur colonne").toBe(800);
     expect(row.pauschalUmlage).toBe(0);
     expect(res.summe.unterkunft).toBe(800);
     expect(res.summe.kfz).toBe(664);

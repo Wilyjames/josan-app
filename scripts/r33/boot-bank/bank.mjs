@@ -18,6 +18,7 @@
 //
 //    node scripts/r33/boot-bank/bank.mjs [--rollen kraftstoff,lnb,master] [--rtt 250] [--bw 2e6]
 //        [--dist <dir>] [--neu-bauen] [--json <datei>] [--rundgang] [--lesetuer staging] [--blockieren]
+//        [--ma N (Mitarbeiter wie Staging)] [--cpu 4 (longtask je Ansicht)] [--ansichten <regex>] [--profil <dir>]
 // ============================================================
 import fs from "node:fs";
 import http from "node:http";
@@ -58,7 +59,7 @@ const PORT = server.address().port;
 const APP = `http://bank.staging.localhost:${PORT}/`;
 
 const groessen = arg("groessen") ? JSON.parse(fs.readFileSync(arg("groessen"), "utf8")) : {};
-const { db } = await weltBauen({ groessen, log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null });
+const { db } = await weltBauen({ groessen, log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null, ma: Number(arg("ma", 0)) });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 
 // Welche RPCs schreiben? volatile und nicht nach Lesen benannt.
@@ -80,6 +81,8 @@ async function messen(drole) {
   const istMa = drole === "mitarbeiter";
   const ctx = await browser.newContext({ viewport: istMa ? { width: 400, height: 850 } : { width: 1600, height: 1000 }, serviceWorkers: "block" });
   const page = await ctx.newPage();
+  // P5 : longues tâches (> 50 ms) par vue — mesurées seulement avec --cpu N (ralenti comme Staging ×4).
+  await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: "longtask", buffered: true }); } catch { /* pas de longtask */ } });
   const netz = new Netz();
   const reqs = []; const fremd = []; const schreib = []; const geblockt = [];
   let t0 = 0; let aktion = "boot";
@@ -175,6 +178,7 @@ async function messen(drole) {
   // Ruhe je Ansicht: bis 1,2 s ohne neuen Request (höchstens 8 s) — späte Schreiber zählen zur Ansicht, die sie auslöste.
   const ruhig = async () => { const bis = performance.now() + 8000; let n = -1; let seit = performance.now();
     while (performance.now() < bis) { if (reqs.length !== n) { n = reqs.length; seit = performance.now(); } else if (performance.now() - seit > 1200) return; await new Promise((r) => setTimeout(r, 100)); } };
+  if (arg("cpu")) { const cdp = await ctx.newCDPSession(page); await cdp.send("Emulation.setCPUThrottlingRate", { rate: Number(arg("cpu")) }); page.__cdp = cdp; }
   if (flag("rundgang")) {
     const r1 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig, reqs);
     // Der erste Durchgang endet auf irgendeinem Schirm (Mitarbeiter-Ansicht, Vollbild …):
@@ -210,7 +214,10 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
   for (const p of punkte) {
     const n0 = zaehler();
     const r0 = reqs.length;
+    if (arg("ansichten") && !new RegExp(arg("ansichten"), "i").test(p.t)) continue;
     setzeAktion("ansicht:" + p.t);
+    await page.evaluate(() => { window.__lt = []; }).catch(() => {});
+    if (arg("profil") && page.__cdp) { await page.__cdp.send("Profiler.enable"); await page.__cdp.send("Profiler.start"); }
     // per Text, nicht per Index: Menüs mit aufklappenden Gruppen verschieben die Indizes.
     await page.evaluate(({ sel, t, i }) => { const alle = [...document.querySelectorAll(sel)];
       const el = alle.find((x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0] === t) || alle[i]; if (el) el.click(); }, { sel: NAV, t: p.t, i: p.i }).catch(() => {});
@@ -220,7 +227,10 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
     const neu = reqs.slice(r0);
     const proKey = {};
     for (const x of neu) { const k = x.k.replace(/\[.*$/, ""); proKey[k] = (proKey[k] || 0) + x.b; }
-    lesen.push({ ansicht: p.t, req: neu.length, kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 1024),
+    if (arg("profil") && page.__cdp) { const { profile } = await page.__cdp.send("Profiler.stop");
+      fs.mkdirSync(arg("profil"), { recursive: true }); fs.writeFileSync(path.join(arg("profil"), p.t.replace(/[^\wäöüÄÖÜß-]+/g, "_") + "-" + Date.now() + ".cpuprofile"), JSON.stringify(profile)); }
+    const dom = await page.evaluate(() => ({ lt: window.__lt || [], knoten: document.getElementsByTagName("*").length, felder: document.querySelectorAll("input,select,textarea").length })).catch(() => ({ lt: [] }));
+    lesen.push({ ansicht: p.t, lt_max: Math.max(0, ...dom.lt), lt_summe: dom.lt.reduce((a, x) => a + x, 0), lt_n: dom.lt.length, knoten: dom.knoten, felder: dom.felder, req: neu.length, kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 1024),
       top: Object.entries(proKey).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, b]) => k + " " + Math.round(b / 1024) + "KB") });
     if (n1 > n0) je.push({ ansicht: p.t, schreib: schreib.slice(n0, n1).map((x) => `${x.m} ${x.k}`) });
   }
