@@ -40,7 +40,10 @@ Alle drei Migrationen sind rein additiv. Es gibt kein REVOKE auf Bestehendes und
 
 ## OFFEN
 
-- P15: „Mehrfach-PATCH in Folgeansichten (statzuord 2×)“ ist noch nicht untersucht.
-- P15 (b) (KV-Scheibe und Tabelle in einer RPC) ist nicht gebaut. Das berührt die Semantik von `dual` und wäre eine FRAGE.
-- P11 im tables-Backend: weiterhin 2 Abfragen je Konversation. In Prod ist Chat KV.
+- P15 „statzuord 2×“ und P11 im tables-Backend: an EXT-38 abgegeben (#39).
+- P15 (b) (KV-Scheibe und Tabelle in einer RPC): FRAGE auf #39, entschieden **A, nicht bauen** (Koordinator-1).
 - EXT-25 (#34): Die Ausnahmen `lohnkosten_ablage` und `planfolger_geburt` zählen eventlog + eventlog_stand. Liegt der Server-Marker vor, entfällt das PATCH auf eventlog_stand. Abstimmung auf #34.
+
+## Korrektur nach Gegenprobe EXT-45
+
+- eslint `no-useless-assignment` in `src/modules/notifications/repository.js:1195` (`let d = null;`, neu durch `1cbf25377`) → `let d;`. Keine Verhaltensänderung. eslint auf allen geänderten Dateien: vorher 1 Fehler, nachher 0. P14-Bank und lauf4 liens grün. Zeilen unverändert.

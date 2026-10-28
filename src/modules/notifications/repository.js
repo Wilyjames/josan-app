@@ -1192,7 +1192,7 @@ const tables = {
       for (const s of seiten) zeilen.push(...s);
       if (gesamt != null && zeilen.length >= gesamt) return zeilen;
       // On avance de ce qui est revenu et on s'arrête sur une page VIDE : un plafond serveur plus bas que la page ne tronque pas la liste en silence.
-      let d = null;
+      let d;
       for (let von = zeilen.length; (d = pruefen(await seite(von, von + LISTE_SEITE - 1, mitStand, false), mitStand)) !== OHNE_STAND && d.length; von += d.length) zeilen.push(...d);
       if (d !== OHNE_STAND) return zeilen;
     }
