@@ -216,6 +216,9 @@ describe("n°327 · KETTE — du geste qui loge un homme jusqu'à l'argent de la
   // une Belegung legacy prend désormais SES nuits-places (1 lit sur 4 tout le
   // mois = 250 €), le reste est Leerstand VISIBLE, non réparti. Avant, le
   // Soll entier allait au chantier de la fiche. Aucun euro ne se perd.
+  // ENTSCHEID DU PROPRIÉTAIRE (28.10.2026) : coûts par nuits-lits et par
+  // Baustelle ; le Leerstand reste visible et n'est imputé à personne. Le
+  // n°327 ⑩ (Soll entier au chantier de la fiche) est remplacé.
   it("⑩ AVAL · la Statistik ne perd ni ne gagne AUCUN euro — la Belegung prend ses nuits (R3.4 S2)", () => {
     const positions = kostenAusUnterkunft({ unterkuenfte: [TEILBELEGT] },
       { bisMonat: MONAT, unterkunftZuordnungen: [], unterkunftVertraege: [] });
