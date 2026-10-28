@@ -40,9 +40,23 @@ Bank `src/__tests__/r355/ext31-p04-unbekannt-nur-domaene.test.js` mit echtem Que
 Vier alte Zusicherungen „unbekannt → alles“ sind datiert und mit dem Entscheid begründet
 (w2-datenschicht, perf-wp3, cpu-2210 ⑦, wortlaut-531).
 
-## P06-Rest: IndexedDB-Outbox → FRAGE auf dem PR (nicht gebaut)
+## P06-Rest: IndexedDB-Outbox, gebaut (Entscheid Koordinator #20, 19:58Z: F1 Schalter aus, F2 Sicherung eine Release, F3 Staging-Retest)
+
+Schalter `localStorage["v2:outbox_idb"] = "1"`, standardmäßig aus. Er wird einmal je Tab gelesen, synchron wie `v2:write_to`.
+- `src/lib/outboxIdb.js`: IndexedDB `josan-outbox`/`ausstand`, ein Eintrag je Schlüssel; eine Transaktion je Leerung, nur geänderte Schlüssel.
+- `src/lib/storage.js` (+12 Zeilen): Weiche in `ausstandSchreiben`, Depot vor dem Netz in `sSet`, `outboxBereit()` vor `ausstandSenden`/`ausstandBeimStart`. `ausstandCache` bleibt die synchrone Wahrheit.
+- Migration: alle LS-Einträge in einer Transaktion, zurückgelesen und verglichen; erst danach `ausstand:schreiben` → `ausstand:schreiben:migriert` (bleibt, nichts gelöscht). Markierung `ausstand:outbox-idb`.
+- Rückfall: IDB-Fehler → ganze Warteschlange zurück nach localStorage, 0 Verlust. Rückweg bei Schalter aus: IDB → LS, geprüft, danach IDB geleert.
+- Diagnose: `ausstand:schreiben` liegt bei Schalter an in IndexedDB; die Diagnose-Größenliste zeigt dann die Sicherung, nicht die Warteschlange.
+
+Bank `src/__tests__/r355/ext31-p06-outbox-idb.test.js`: ohne Einbau **6/8 rot**, mit Einbau **9/9 grün**.
+- 21. Eingabe bei 20 offenen: vorher **> 40 000 B** (ganze Warteschlange in LS), nachher **< 2 600 B** (ein IDB-Eintrag).
+- Schalter aus: LS-Spur identisch mit storage.js ohne Outbox, IndexedDB nie geöffnet.
+- Migration, Rückfall, Abbruch mitten in der Migration, bereinigte Altlast nach Rückfall, Rückweg, Depot vor dem Netz.
+
+Echtes IndexedDB: `node scripts/r355/ext31-outbox-chromium.cjs` (Chromium, localhost) → Migration 3+1, nach Reload 4, Schalter aus → LS 4, IDB leer, Sicherung bleibt.
 
 Der Cursor-/Versions-Rattrapage (P03-Konzept) ist nicht Teil dieses Loses.
 
 Zeilencheck: App.jsx 22520 · styles.js 21440 · roles.js 1901 — unverändert.
-Keine Artefakte, keine Migration, kein Quellcode geändert.
+Keine Artefakte, keine DB-Migration, kein Deploy.
