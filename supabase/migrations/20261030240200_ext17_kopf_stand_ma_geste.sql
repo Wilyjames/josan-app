@@ -13,9 +13,11 @@
 --     plus, quand la garde ADMET une écriture de state:dokumente venue de
 --     dokument_setzen (fiche remplacée, ligne reçue = empreinte de la porte) :
 --     `josan.dokument_ma_teil` (l'id), `josan.dokument_ma_dok` (cette fiche telle
---     que la garde la rend) et `josan.dokument_ma_md5` (empreinte de la ligne
---     réécrite), locaux à la transaction ;
---   ② dokumente_kopf_stand_folgen (trg_97) : ce raccourci du MA — seulement si
+--     que la garde la rend) et `josan.dokument_ma_hash` (empreinte de la ligne
+--     réécrite, hashtextextended : 2× plus rapide que md5 sur 10 Mo ; elle ne
+--     lie que deux déclencheurs de la même instruction), locaux à la transaction ;
+--   ② dokumente_kopf_stand : + `ids` (l'id de chaque fiche) et `eindeutig` ;
+--   ③ dokumente_kopf_stand_folgen (trg_97) : ce raccourci du MA — seulement si
 --     la ligne écrite porte cette empreinte, que l'id est celui de la porte,
 --     que le stand est celui de l'ancienne ligne et que l'ancienne liste n'a
 --     QUE des fiches-objets à id unique. Alors, par construction de
@@ -24,8 +26,10 @@
 --     sa tête et son drapeau sont remplacés. Sinon : le calcul entier.
 --     (Ids doublés : la garde peut toucher l'autre fiche du même id —
 --     le banc le montre, d'où la condition.)
--- Rejouable : create or replace. ROLLBACK : rejouer app_state_ma_eigene_garde de
--- 20261027110100 et dokumente_kopf_stand_folgen de 20261030240100.
+-- Rejouable : create or replace, add column if not exists ; la reprise recalcule le stand.
+-- ROLLBACK : rejouer app_state_ma_eigene_garde de 20261027110100, et
+-- dokumente_kopf_stand_setzen / dokumente_kopf_stand_folgen de 20261030240100 ;
+-- alter table public.dokumente_kopf_stand drop column if exists ids, drop column if exists eindeutig.
 -- =============================================================================
 
 -- ① ---------------------------------------------------------------------------
@@ -123,16 +127,17 @@ begin
       v_teil := nullif(current_setting('josan.dokument_teil', true), '');
       if v_teil is not null and current_setting('josan.dokument_teil_hat_alt', true) = 't'
          and md5(new.value) = current_setting('josan.dokument_teil_md5', true) then
-        select x.e::text into v_dok
-          from jsonb_array_elements(v_proj -> 'wert') with ordinality x(e, o)
-         where jsonb_typeof(x.e) = 'object' and x.e ->> 'id' = v_teil
-         order by x.o limit 1;
+        begin   -- un indice seulement : rien ici ne peut changer le jugement
+          v_dok := jsonb_path_query_first(v_proj, '$.wert[*] ? (@.id == $i)', jsonb_build_object('i', v_teil))::text;
+        exception when others then
+          v_dok := null;
+        end;
       end if;
     end if;
     if v_grund is null then new.value := (v_proj -> 'wert')::text; end if;
     if v_dok is not null then
       perform set_config('josan.dokument_ma_dok', v_dok, true);
-      perform set_config('josan.dokument_ma_md5', md5(new.value), true);
+      perform set_config('josan.dokument_ma_hash', hashtextextended(new.value, 0)::text, true);
       perform set_config('josan.dokument_ma_teil', v_teil, true);
     end if;
   else
@@ -148,6 +153,59 @@ end $function$;
 revoke all on function public.app_state_ma_eigene_garde() from public, anon, authenticated;
 
 -- ② ---------------------------------------------------------------------------
+-- Le stand garde aussi, par fiche, son id (`ids` : e ->> 'id' d'une fiche-objet,
+-- NULL sinon) et `eindeutig` (que des fiches-objets à id non vide, sans doublon) :
+-- la position d'une fiche se lit sans parcourir les têtes, et la condition du
+-- raccourci du MA ne se recalcule pas à chaque geste.
+alter table public.dokumente_kopf_stand add column if not exists ids text[];
+alter table public.dokumente_kopf_stand add column if not exists eindeutig boolean;
+
+create or replace function public.dokumente_kopf_stand_setzen(p_key text, p_value text, p_version bigint, p_am timestamptz)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_wert  jsonb;
+  v_liste jsonb;
+  v_n     bigint;
+  v_fl    boolean[];
+  v_ids   text[];
+  v_ein   boolean;
+  v_ok    boolean := true;
+begin
+  if p_value is null then
+    delete from public.dokumente_kopf_stand where key = p_key;
+    return;
+  end if;
+  begin
+    v_wert := p_value::jsonb;
+    if jsonb_typeof(v_wert) <> 'array' then
+      v_liste := v_wert; v_n := 0; v_fl := null; v_ids := null; v_ein := false;
+    else
+      select coalesce(jsonb_agg(public.dokument_kopf_aus(d.dok) order by d.o), '[]'::jsonb),
+             count(*) filter (where public.dokument_offene_pflicht(d.dok)),
+             coalesce(array_agg(public.dokument_offene_pflicht(d.dok) order by d.o), '{}'::boolean[]),
+             coalesce(array_agg(case when jsonb_typeof(d.dok) = 'object' then d.dok ->> 'id' end order by d.o), '{}'::text[]),
+             coalesce(bool_and(jsonb_typeof(d.dok) = 'object' and coalesce(d.dok ->> 'id', '') <> ''), true)
+               and count(distinct case when jsonb_typeof(d.dok) = 'object' then d.dok ->> 'id' end) = count(*)
+        into v_liste, v_n, v_fl, v_ids, v_ein
+        from jsonb_array_elements(v_wert) with ordinality d(dok, o);
+    end if;
+  exception when others then
+    v_ok := false; v_liste := null; v_n := null; v_fl := null; v_ids := null; v_ein := false;
+  end;
+  insert into public.dokumente_kopf_stand as s (key, version, am, laenge, gueltig, liste, n, pflicht, ids, eindeutig)
+  values (p_key, p_version, p_am, octet_length(p_value), v_ok, v_liste, v_n, v_fl, v_ids, v_ein)
+  on conflict (key) do update
+    set version = excluded.version, am = excluded.am, laenge = excluded.laenge, gueltig = excluded.gueltig,
+        liste = excluded.liste, n = excluded.n, pflicht = excluded.pflicht, ids = excluded.ids, eindeutig = excluded.eindeutig;
+end;
+$$;
+revoke all on function public.dokumente_kopf_stand_setzen(text, text, bigint, timestamptz) from public, anon, authenticated;
+
+-- ③ ---------------------------------------------------------------------------
 create or replace function public.dokumente_kopf_stand_folgen()
 returns trigger
 language plpgsql
@@ -196,10 +254,10 @@ begin
          and md5(new.value) = current_setting('josan.dokument_teil_md5', true) then
         begin
           v_dok := v_daten::jsonb;
-          select t.o into v_pos
-            from jsonb_array_elements(v_s.liste) with ordinality t(e, o)
-           where jsonb_typeof(t.e) = 'object' and t.e ->> 'id' = v_teil
-           order by t.o limit 1;
+          -- 240200 : la position par la colonne `ids` (même règle : la première fiche-objet de cet id)
+          v_pos := case when v_s.ids is not null then array_position(v_s.ids, v_teil) else (
+            select t.o from jsonb_array_elements(v_s.liste) with ordinality t(e, o)
+             where jsonb_typeof(t.e) = 'object' and t.e ->> 'id' = v_teil order by t.o limit 1) end;
           if (v_pos is not null) = (v_hat_alt = 't') then
             v_flag := public.dokument_offene_pflicht(v_dok);
             if v_pos is not null then
@@ -214,6 +272,7 @@ begin
                  set liste = liste || jsonb_build_array(public.dokument_kopf_aus(v_dok)),
                      n = n + (case when v_flag then 1 else 0 end),
                      pflicht = array_append(pflicht, v_flag),
+                     ids = case when ids is not null then array_append(ids, v_teil) end,
                      version = new.version, am = new.updated_at, laenge = octet_length(new.value)
                where key = new.key;
             end if;
@@ -226,18 +285,13 @@ begin
       -- 240200 : le geste du MA par dokument_setzen — la garde (trg_15) a réécrit
       -- la ligne et nommé la seule fiche qui change (voir l'en-tête).
       v_ma_teil := nullif(current_setting('josan.dokument_ma_teil', true), '');
+      -- `eindeutig` : l'ancienne liste n'a que des fiches-objets, chacune à id non vide et unique.
       if v_ma_teil is not null and v_ma_teil = v_teil and v_hat_alt = 't'
-         and jsonb_typeof(v_s.liste) = 'array'
-         and not exists (select 1 from jsonb_array_elements(v_s.liste) e
-                          where jsonb_typeof(e) <> 'object' or coalesce(e ->> 'id', '') = '')
-         and (select count(*) = count(distinct e ->> 'id') from jsonb_array_elements(v_s.liste) e)
-         and md5(new.value) = current_setting('josan.dokument_ma_md5', true) then
+         and jsonb_typeof(v_s.liste) = 'array' and v_s.eindeutig is true and v_s.ids is not null
+         and hashtextextended(new.value, 0)::text = current_setting('josan.dokument_ma_hash', true) then
         begin
           v_dok := current_setting('josan.dokument_ma_dok', true)::jsonb;
-          select t.o into v_pos
-            from jsonb_array_elements(v_s.liste) with ordinality t(e, o)
-           where t.e ->> 'id' = v_teil
-           order by t.o limit 1;
+          v_pos := array_position(v_s.ids, v_teil);
           if v_pos is not null and jsonb_typeof(v_dok) = 'object' and v_dok ->> 'id' = v_teil then
             v_flag := public.dokument_offene_pflicht(v_dok);
             update public.dokumente_kopf_stand
@@ -260,3 +314,8 @@ begin
 end;
 $$;
 revoke all on function public.dokumente_kopf_stand_folgen() from public, anon, authenticated;
+
+-- reprise (rejouable) : le stand de la ligne présente, avec ids et eindeutig
+select public.dokumente_kopf_stand_setzen(a.key, a.value, a.version, a.updated_at)
+  from public.app_state a
+ where a.key = 'state:dokumente' and a.value is not null;

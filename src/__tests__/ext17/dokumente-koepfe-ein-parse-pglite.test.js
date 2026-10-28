@@ -280,42 +280,47 @@ describe("③ coût : avant (deux portes) contre après (une porte), Prod et Sta
   }, 600000);
 });
 
-/** Le surcoût du stand à l'écriture : déclencheur allumé − éteint, même écriture, paires alternées. */
-async function schreibKosten(n, paare = 5) {
-  const L = katalog(n);
-  const neu = (k) => ({ ...L[(k * 37) % n], umlauf: [{ id: "neu-" + k, art: "geoeffnet", von: "Egon Muster" }] });
-  const wege = {
-    setzen: (k) => setzenAls("teamleiter", neu(k)),
-    patch: (k) => als("teamleiter", () => q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify(L.map((d, i) => (i === (k * 37) % n ? neu(k) : d)))])),
-  };
-  const messen = async (an, weg, k) => {
-    await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_97_dokumente_kopf_stand`);
-    await setzen(db, KEY, L);
-    if (!an) await q("delete from public.dokumente_kopf_stand");
-    const t0 = performance.now();
-    await weg(k);
-    return performance.now() - t0;
-  };
-  const mehr = { setzen: [], patch: [] };
+// 28.10.2026 · MESURE PAR DÉCLENCHEUR (Koordinator → EXT-17, PR #26, 11:09Z : « ≤ +25 ms ») —
+// la différence de deux écritures entières (≈ 600 ms chacune) ne tenait pas sous la suite
+// chargée (PATCH +35 contre setzen +52 : du bruit). EXPLAIN (ANALYZE) d'une écriture rend le
+// temps de CHAQUE déclencheur : le stand (trg_97) et la garde du MA (trg_15) se lisent seuls.
+// L'écriture est celle de dokument_setzen (mêmes réglages josan.*, même ligne cousue), dans
+// une transaction annulée.
+async function triggerZeiten(wer, L, i, dok, { teil = true } = {}) {
+  const neuText = JSON.stringify(L.map((d, j) => (j === i ? dok : d)));
+  await db.exec("begin");
   try {
-    for (const weg of Object.values(wege)) { await messen(true, weg, 0); await messen(false, weg, 0); }
-    for (let k = 1; k <= paare; k++) {
-      for (const [name, weg] of Object.entries(wege)) {
-        const aus = await messen(false, weg, k);
-        const an = await messen(true, weg, k);
-        mehr[name].push(an - aus);
-      }
+    if (teil) {
+      await q(`select set_config('josan.dokument_teil', $1, true), set_config('josan.dokument_teil_daten', $2, true),
+                      set_config('josan.dokument_teil_md5', md5($3), true), set_config('josan.dokument_teil_alt', $4, true),
+                      set_config('josan.dokument_teil_hat_alt', 't', true)`, [dok.id, JSON.stringify(dok), neuText, JSON.stringify(L[i])]);
     }
-  } finally { await db.exec("alter table public.app_state enable trigger trg_97_dokumente_kopf_stand"); }
-  await setzen(db, KEY, L);
-  return { setzen: rund(median(mehr.setzen)), patch: rund(median(mehr.patch)) };
+    const r = await als(wer, () => q("explain (analyze, format json) update public.app_state set value = $2, version = version + 1, updated_at = now() where key = $1", [KEY, neuText]));
+    let plan = r[0]["QUERY PLAN"];
+    if (typeof plan === "string") plan = JSON.parse(plan);
+    const zeit = {};
+    for (const t of plan[0].Triggers || []) zeit[t["Trigger Name"]] = t.Time;
+    return zeit;
+  } finally { await db.exec("rollback"); }
 }
+const STAND = "trg_97_dokumente_kopf_stand";
 
-describe("③b le prix à l'écriture (informatif + ancre)", () => {
-  it("1 160 fiches : le stand par dokument_setzen coûte < 0,5 × le calcul entier (PATCH)", async () => {
-    const k = await schreibKosten(1160);
-    console.log(`EXT-17 Schreibkosten 1160 Dokumente (ms Mehrkosten, Median) : ${JSON.stringify(k)}`);
-    expect(k.setzen, JSON.stringify(k)).toBeLessThan(0.5 * k.patch);
+describe("③b le prix à l'écriture, par déclencheur", () => {
+  it("1 160 fiches, Dispo : le stand par dokument_setzen < 0,25 × le calcul entier (PATCH), médiane de 5", async () => {
+    const L = katalog(1160);
+    await setzen(db, KEY, L);
+    const neu = (k) => ({ ...L[(k * 37) % 1160], umlauf: [{ id: "neu-" + k, art: "geoeffnet", von: "Egon Muster" }] });
+    const setzenZ = [], patchZ = [];
+    for (let k = 0; k <= 5; k++) {
+      const i = (k * 37) % 1160;
+      if (!L[i] || typeof L[i] !== "object" || Array.isArray(L[i])) continue;
+      const a = (await triggerZeiten("teamleiter", L, i, neu(k)))[STAND];
+      const b = (await triggerZeiten("teamleiter", L, i, neu(k), { teil: false }))[STAND];
+      if (k > 0) { setzenZ.push(a); patchZ.push(b); }
+    }
+    const k = { setzen: rund(median(setzenZ)), patch: rund(median(patchZ)) };
+    console.log(`EXT-17 Schreibkosten 1160 Dokumente (ms, trg_97 allein, Median) : ${JSON.stringify(k)}`);
+    expect(k.setzen, JSON.stringify(k)).toBeLessThan(0.25 * k.patch);
     expect(await standAktuell()).toBe(true);
   }, 600000);
 });
@@ -362,11 +367,48 @@ describe("⑥ le geste du Mitarbeiter (20261030240200, variante A)", () => {
     expect(echt.zweiteBeruehrt, "la garde touche l'autre fiche du même id").toBe(true);
     expect(echt.gleich).toBe(true);
     await alleGleich("ids doublés");
-    const ohne = folgen.replace("and (select count(*) = count(distinct e ->> 'id') from jsonb_array_elements(v_s.liste) e)", "");
+    const ohne = folgen.replace("and v_s.eindeutig is true", "");
     expect(ohne).not.toBe(folgen);
     await db.exec(ohne);
     try { expect((await lauf()).gleich, "sabotage : parité rouge").toBe(false); }
     finally { await db.exec(folgen); }
+  }, 300000);
+
+  it("SABOTAGE du hint : id fausse → calcul entier, parité tenue ; fiche non filtrée (reçue) → le raccourci la prend, parité ROUGE", async () => {
+    const ma = readFileSync(MIG + "20261030240200_ext17_kopf_stand_ma_geste.sql", "utf8");
+    const garde = ma.match(/create or replace function public\.app_state_ma_eigene_garde\(\)[\s\S]*?end \$function\$;/)[0];
+    const L = maKatalog(40);
+    // le MA envoie son geste ET une mention obligatoire que la garde ne lui laisse pas poser
+    const versuch = { ...geste(L[6], 7), zuErgaenzen: [{ feld: "x", pflicht: true }] };
+    const lauf = async () => {
+      // ① raccourci pris ? (une marque posée sur une AUTRE fiche survit au raccourci, pas au calcul entier)
+      await setzen(db, KEY, L);
+      let schnell;
+      await db.exec("begin");
+      try {
+        await q("update public.dokumente_kopf_stand set liste = jsonb_set(liste, '{0,marke}', '\"M\"') where key = $1", [KEY]);
+        expect((await setzenAls("anna", versuch)).ok).toBe(true);
+        schnell = (await q("select liste -> 0 ->> 'marke' m from public.dokumente_kopf_stand where key = $1", [KEY]))[0].m === "M";
+      } finally { await db.exec("rollback"); }
+      // ② la parité, sans marque
+      await setzen(db, KEY, L);
+      expect((await setzenAls("anna", versuch)).ok).toBe(true);
+      const v = JSON.parse((await q("select value from public.app_state where key = $1", [KEY]))[0].value);
+      expect(v[6].zuErgaenzen, "la garde a filtré").toBeUndefined();
+      const p = await paritaet("master");
+      return { schnell, gleich: p.stand && p.koepfe && p.pflicht };
+    };
+    try {
+      expect(await lauf(), "garde juste : raccourci, parité").toEqual({ schnell: true, gleich: true });
+      const falscheId = garde.replace("perform set_config('josan.dokument_ma_teil', v_teil, true);", "perform set_config('josan.dokument_ma_teil', 'falsch', true);");
+      expect(falscheId).not.toBe(garde);
+      await db.exec(falscheId);
+      expect(await lauf(), "id fausse : calcul entier, parité").toEqual({ schnell: false, gleich: true });
+      const roh = garde.replace(/v_dok := jsonb_path_query_first\([^;]*;/, "v_dok := current_setting('josan.dokument_teil_daten', true);");
+      expect(roh).not.toBe(garde);
+      await db.exec(roh);
+      expect(await lauf(), "fiche non filtrée : la bank rougit").toEqual({ schnell: true, gleich: false });
+    } finally { await db.exec(garde); }
   }, 300000);
 
   it("un PATCH du MA (sans dokument_setzen) : calcul entier, parité tenue", async () => {
@@ -378,48 +420,32 @@ describe("⑥ le geste du Mitarbeiter (20261030240200, variante A)", () => {
     await alleGleich("PATCH MA");
   }, 120000);
 
-  it("coût, 1 160 fiches : le surcoût du stand au geste du MA < 0,5 × celui du calcul entier (garde sans la mention : 20261027110100)", async () => {
+  it("coût, 1 160 fiches : le geste du MA, tout compris (garde + stand) < 0,5 × le stand en calcul entier ; cible ≤ 25 ms rapportée", async () => {
     const L = maKatalog(1160);
+    await setzen(db, KEY, L);
     const ganz = readFileSync(MIG + "20261027110100_w4_ma_dokumentregister.sql", "utf8")
       .match(/create or replace function public\.app_state_ma_eigene_garde\(\)[\s\S]*?end \$function\$;/)[0];
     const unsere = readFileSync(MIG + "20261030240200_ext17_kopf_stand_ma_geste.sql", "utf8")
       .match(/create or replace function public\.app_state_ma_eigene_garde\(\)[\s\S]*?end \$function\$;/)[0];
-    const messen = async (an, k) => {
-      await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_97_dokumente_kopf_stand`);
-      await setzen(db, KEY, L);
-      const t0 = performance.now();
-      expect((await setzenAls("anna", geste(L[(k * 37) % L.length], k))).ok).toBe(true);
-      return performance.now() - t0;
-    };
-    const mehr = async (paare = 5) => {
-      const l = [];
-      await messen(true, 0); await messen(false, 0);
-      for (let k = 1; k <= paare; k++) { const aus = await messen(false, k); const an = await messen(true, k); l.push(an - aus); }
-      return rund(median(l));
-    };
-    // gesamt : ce que paie le geste du MA, tout compris (la mention de la garde, ses deux empreintes,
-    // et le stand) — garde de 20261027110100 sans stand contre garde 240200 avec stand.
-    const gesamtMessen = async (paare = 5) => {
-      const l = [];
-      const arm = async (neu, k) => { await db.exec(neu ? unsere : ganz); return messen(neu, k); };
-      await arm(true, 0); await arm(false, 0);
-      for (let k = 1; k <= paare; k++) { const aus = await arm(false, k); const an = await arm(true, k); l.push(an - aus); }
-      return rund(median(l));
-    };
-    let schnell, voll, gesamt;
+    const GARDE = "trg_15_app_state_ma_eigene";
+    const zuschlag = [], voll = [], garde = [];
     try {
-      schnell = await mehr();
-      gesamt = await gesamtMessen();
-      await db.exec(ganz);
-      voll = await mehr();
-    } finally {
-      await db.exec(unsere);
-      await db.exec("alter table public.app_state enable trigger trg_97_dokumente_kopf_stand");
-    }
-    console.log(`EXT-17 MA-Geste 1160 Dokumente (ms Mehrkosten, Median) : ${JSON.stringify({ schnell, gesamt, voll })}`);
-    expect(schnell, JSON.stringify({ schnell, gesamt, voll })).toBeLessThan(0.5 * voll);
-    expect(gesamt, JSON.stringify({ schnell, gesamt, voll })).toBeLessThan(voll);
-    await setzen(db, KEY, L);
+      for (let k = 0; k <= 5; k++) {
+        const i = (k * 37) % L.length;
+        await db.exec(unsere);
+        const n = await triggerZeiten("anna", L, i, geste(L[i], k));
+        await db.exec(ganz);
+        const v = await triggerZeiten("anna", L, i, geste(L[i], k));
+        if (k === 0) continue;
+        garde.push(n[GARDE] - v[GARDE]);
+        zuschlag.push(n[GARDE] - v[GARDE] + n[STAND]);
+        voll.push(v[STAND]);
+      }
+    } finally { await db.exec(unsere); }
+    const r = { zuschlag: rund(median(zuschlag)), davonGarde: rund(median(garde)), vollStand: rund(median(voll)) };
+    console.log(`EXT-17 MA-Geste 1160 Dokumente (ms, Median ; Ziel Zuschlag ≤ 25) : ${JSON.stringify(r)}`);
+    expect(r.zuschlag, JSON.stringify(r)).toBeLessThan(0.5 * r.vollStand);
+    expect(r.zuschlag, JSON.stringify(r)).toBeLessThan(250);   // ancre
     expect(await standAktuell()).toBe(true);
   }, 600000);
 });
