@@ -1,0 +1,18 @@
+{
+ "desktop": {
+  "aTraegt": "99935",
+  "hinweis": "DATEV-Personalnummer 99935 ist schon vergeben an <Name Zeile A>.",
+  "nenntNamenA": true,
+  "seitenbreite": 1280
+ },
+ "lohnBereichBox": {
+  "text": "🗑 | DATEV-Export | × | Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. | 15 / 15 — <15 Namen> | Abbrechen | Datei jetzt erstellen",
+  "downloads": 0
+ },
+ "telefon": {
+  "aTraegt": "99935",
+  "hinweis": "DATEV-Personalnummer 99935 ist schon vergeben an <Name Zeile A>.",
+  "nenntNamenA": true,
+  "seitenbreite": 390
+ }
+}

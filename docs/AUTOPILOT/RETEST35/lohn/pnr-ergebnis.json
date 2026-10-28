@@ -1,0 +1,112 @@
+{
+ "lohn": {
+  "ungueltig": {
+   "hinweis": "DATEV-Personalnummer: nur Ziffern, 1–5 Stellen, 1–99999.",
+   "wertNachBlur": "0"
+  },
+  "gueltig": {
+   "wertNachBlur": "99935",
+   "hinweis": "",
+   "nachNeuladen": ""
+  },
+  "doppelt": {
+   "hinweis": "",
+   "nenntNamenA": false,
+   "zeileBNachNeuladen": ""
+  },
+  "export": {
+   "lohnMonat": {
+    "knopf": "geklickt",
+    "box": true,
+    "titel": "🗑",
+    "zeilen": 16,
+    "knoepfe": [
+     "×",
+     "Abbrechen",
+     "Zur Akte: <Name>"
+    ],
+    "keineDatei": true,
+    "toasts": [],
+    "zurAkte": {
+     "titel": "",
+     "sucheGesetzt": true
+    },
+    "downloads": 0
+   },
+   "lohnBereich": {
+    "knopf": "geklickt",
+    "box": true,
+    "titel": "🗑",
+    "zeilen": 0,
+    "knoepfe": [
+     "×",
+     "Abbrechen",
+     "Datei jetzt erstellen"
+    ],
+    "keineDatei": false,
+    "toasts": [],
+    "zurAkte": {
+     "titel": "",
+     "sucheGesetzt": false
+    },
+    "downloads": 0
+   }
+  }
+ },
+ "telefon": {
+  "feldVerdecktVon": "TD.b",
+  "hinweis": false,
+  "nenntNamenA": false,
+  "breite": 390
+ },
+ "chefin": {
+  "siehtWertA": "",
+  "doppelt": {
+   "hinweis": "",
+   "nenntNamenA": false
+  },
+  "export": {
+   "lohnMonat": {
+    "knopf": "geklickt",
+    "box": true,
+    "titel": "🗑",
+    "zeilen": 16,
+    "knoepfe": [
+     "×",
+     "Abbrechen",
+     "Zur Akte: <Name>"
+    ],
+    "keineDatei": true,
+    "toasts": [],
+    "zurAkte": {
+     "titel": "",
+     "sucheGesetzt": true
+    },
+    "downloads": 0
+   },
+   "lohnBereich": {
+    "knopf": "geklickt",
+    "box": true,
+    "titel": "🗑",
+    "zeilen": 0,
+    "knoepfe": [
+     "×",
+     "Abbrechen",
+     "Datei jetzt erstellen"
+    ],
+    "keineDatei": false,
+    "toasts": [
+     "2 Änderungen warten"
+    ],
+    "zurAkte": {
+     "titel": "",
+     "sucheGesetzt": false
+    },
+    "downloads": 0
+   }
+  }
+ },
+ "aufraeumen": {
+  "zeileANachLeeren": ""
+ }
+}

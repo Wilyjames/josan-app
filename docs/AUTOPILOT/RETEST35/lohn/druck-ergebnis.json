@@ -1,0 +1,80 @@
+{
+ "lohn": {
+  "rolle": "lohn",
+  "stundenloehne": {
+   "vor": {
+    "gesetzt": false,
+    "zeilen": 0,
+    "platzhalter": 2
+   },
+   "nach": {
+    "zeilen": 125,
+    "platzhalter": 0
+   },
+   "pdfSeiten": 20,
+   "abschnittImPdf": true,
+   "konditionenImPdf": true,
+   "geruestImPdf": false,
+   "namenFehlenImPdf": 0,
+   "letzterImPdf": true,
+   "schreibungen": []
+  },
+  "zeiterfassung": {
+   "tabGefunden": true,
+   "vor": {
+    "kaesten": 3,
+    "platzhalter": 167,
+    "zeilen": 13
+   },
+   "nach": {
+    "kaesten": 170,
+    "platzhalter": 0,
+    "zeilen": 306
+   },
+   "pdfSeiten": 127,
+   "tageGruppenFehlenImPdf": 0,
+   "ersteZellenFehlenImPdf": 0,
+   "geruestImPdf": false,
+   "schreibungen": []
+  }
+ },
+ "chefin": {
+  "rolle": "chefin",
+  "stundenloehne": {
+   "vor": {
+    "gesetzt": false,
+    "zeilen": 0,
+    "platzhalter": 2
+   },
+   "nach": {
+    "zeilen": 125,
+    "platzhalter": 0
+   },
+   "pdfSeiten": 20,
+   "abschnittImPdf": true,
+   "konditionenImPdf": true,
+   "geruestImPdf": false,
+   "namenFehlenImPdf": 0,
+   "letzterImPdf": true,
+   "schreibungen": []
+  },
+  "zeiterfassung": {
+   "tabGefunden": true,
+   "vor": {
+    "kaesten": 3,
+    "platzhalter": 167,
+    "zeilen": 13
+   },
+   "nach": {
+    "kaesten": 170,
+    "platzhalter": 0,
+    "zeilen": 306
+   },
+   "pdfSeiten": 127,
+   "tageGruppenFehlenImPdf": 0,
+   "ersteZellenFehlenImPdf": 0,
+   "geruestImPdf": false,
+   "schreibungen": []
+  }
+ }
+}

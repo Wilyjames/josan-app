@@ -1,0 +1,67 @@
+{
+ "rolle": "chefin",
+ "vorher": {
+  "A": "",
+  "B": "99935",
+  "belegt": 1
+ },
+ "leerenRest1": {
+  "hinweis": "",
+  "schreibungen": [
+   "PATCH /rest/v1/app_state → 200",
+   "POST /rest/v1/rpc/stammdaten_fiche_schreiben → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "POST /rest/v1/rpc/verlauf_anhaengen → 200"
+  ],
+  "toasts": [
+   "1 Änderung wartet"
+  ],
+  "konsole": [],
+  "nachNeuladen": ""
+ },
+ "setzen": {
+  "hinweis": "",
+  "schreibungen": [
+   "PATCH /rest/v1/app_state → 200",
+   "POST /rest/v1/rpc/stammdaten_fiche_schreiben → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "POST /rest/v1/rpc/verlauf_anhaengen → 200"
+  ],
+  "toasts": [
+   "1 Änderung wartet"
+  ],
+  "konsole": [],
+  "nachNeuladen": "99935"
+ },
+ "doppelt": {
+  "hinweis": "DATEV-Personalnummer 99935 ist schon vergeben an <Name Zeile A>.",
+  "nenntNamenA": true,
+  "zeileBNachNeuladen": ""
+ },
+ "leeren": {
+  "hinweis": "",
+  "schreibungen": [
+   "PATCH /rest/v1/app_state → 200",
+   "POST /rest/v1/rpc/stammdaten_fiche_schreiben → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "POST /rest/v1/rpc/verlauf_anhaengen → 200"
+  ],
+  "toasts": [
+   "1 Änderung wartet"
+  ],
+  "konsole": [],
+  "nachNeuladen": ""
+ }
+}

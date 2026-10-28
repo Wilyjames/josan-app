@@ -1,0 +1,26 @@
+{
+ "rolle": "chefin",
+ "vorher": {
+  "A": "",
+  "B": "",
+  "belegt": 0
+ },
+ "setzen": {
+  "hinweis": "",
+  "schreibungen": [
+   "PATCH /rest/v1/app_state → 200",
+   "POST /rest/v1/rpc/stammdaten_fiche_schreiben → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "PATCH /rest/v1/app_state → 200",
+   "POST /rest/v1/rpc/verlauf_anhaengen → 200"
+  ],
+  "toasts": [
+   "1 Änderung wartet"
+  ],
+  "konsole": [],
+  "nachNeuladen": "99935"
+ }
+}
