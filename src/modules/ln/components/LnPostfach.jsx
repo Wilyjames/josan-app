@@ -87,7 +87,7 @@ import { lnPostfachRepository, LN_POSTFACH_QK, LN_POSTFACH_STAND_QK } from "../p
 import {
   fuerBaustelle, nachZeitraum, filtern,
   deckung, kwSchliessbar, kwVonIso, kwSpanneVonTag,
-  ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN,
+  ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN, quelleStandWort,
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
   AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT,
 } from "../postfach.js";
@@ -573,7 +573,7 @@ export default function LnPostfach({
               : tt("Leistungszeitraum ungeklärt")}
           </span>
           <span className="wchip slate">{d.modellBekannt ? d.modell : tt("Vorlage unbekannt")}</span>
-          <span className="wchip slate">{d.traeger ? tt(traegerWort(d.traeger)) : tt(NICHT_GEMESSEN)}</span>
+          <span className="wchip slate">{d.herkunftText ? tt(d.herkunftText) : d.traeger ? tt(traegerWort(d.traeger)) : tt(NICHT_GEMESSEN)}</span>
           <span className="wchip slate">{tt(d.herkunft === "klassisch" ? "Klassischer Ablauf" : "Dokument")}</span>
           {marke && marke.marke ? <span className="wchip amber">{tt(marke.marke)}</span> : null}
           {marke && marke.bis ? <span className="wchip slate">{tt("bis")} {marke.bis}</span> : null}
@@ -862,7 +862,7 @@ export default function LnPostfach({
       {(!lesung.gemessen || kaesten === null) && (
         <p className="lnp-warn" role="status" data-anker="ln-postfach.quellen">
           {tt("Diese Lesung ist unvollständig")}:
-          {lesung.quellen.dokumente !== "gelesen" ? ` ${tt("Dokumente")} — ${tt(NICHT_GEMESSEN)}.` : ""}
+          {lesung.quellen.dokumente !== "gelesen" ? ` ${tt("Dokumente")} — ${tt(quelleStandWort(lesung.quellen.dokumente, { laedt: dokQ.isFetching, fehler: dokQ.error ? String(dokQ.error.message || dokQ.error) : null }))}.` : ""}
           {lesung.quellen.klassisch !== "gelesen" ? ` ${tt("Klassischer Ablauf")} — ${tt(NICHT_GEMESSEN)}.` : ""}
           {kaesten === null ? ` ${tt("Plan")} — ${tt(NICHT_GEMESSEN)}.` : ""}
         </p>)}
