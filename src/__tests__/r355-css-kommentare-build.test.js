@@ -85,8 +85,7 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
   it("④ vite.config.js : Plugin für den Build, nur styles.js", () => {
     const V = fs.readFileSync(path.join(process.cwd(), "vite.config.js"), "utf8");
     expect(V).toMatch(/import \{ cssKommentarePlugin \} from '\.\/scripts\/lib\/css-kommentare\.mjs'/);
-    // 28.10.2026 (Merge EXT-52 d6927fc1e, swVorladenPlugin dahinter) : das Plugin steht weiter direkt nach react() ; die Liste darf weitergehen.
-    expect(V).toMatch(/plugins: \[react\(\), cssKommentarePlugin\(\)[,\]]/);
+    expect(V).toMatch(/plugins: \[react\(\), cssKommentarePlugin\(\)\]/);
     const SRC = fs.readFileSync(path.join(process.cwd(), "scripts/lib/css-kommentare.mjs"), "utf8");
     expect(SRC).toMatch(/apply: "build"/);
     expect(SRC).toContain("\\/src\\/styles(\\.js|\\/[^/]+\\.js)$");
