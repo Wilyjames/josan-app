@@ -731,7 +731,7 @@ const MaterialLageVerbrauch=faul(()=>import("../modules/material/components/Mate
 const MaterialVerbrauchsart=faul(()=>import("../modules/material/components/MaterialVerbrauchsart.jsx"));
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
 // logique est pure et testée, elle s'appelle là où le geste a lieu.
-import { bedarfPrognose, stornoKaskade } from "../modules/material/bestandslage.js";
+import { bedarfPrognose, stornoKaskade, mitBestand } from "../modules/material/bestandslage.js";
 // Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
@@ -15701,7 +15701,7 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
           <button className="btn-ghost sm" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
             📋 {tt("Bedarf aus der Historie")}</button>
         </div>
-        {bedarfBi===bi&&(()=>{const vs=bedarfVorschlag(b,title);
+        {bedarfBi===bi&&(()=>{const vs=mitBestand(bedarfVorschlag(b,title),inventar);/* EXT-02b M2 : le stock du Lager, ligne par ligne */
           const schon=new Set((b.mat||[]).map(m=>normName(m.name)).filter(Boolean));
           const neu=vs.filter(v=>!schon.has(normName(v.name)));
           return(<div className="kf-item blau" style={{marginTop:8}}>
@@ -15710,8 +15710,8 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
               {/* La proposition se LIT sans droit ; la reprendre écrit dans le
                   plan, donc elle passe par la même porte que « + Material ».
                   Une porte à moitié fermée ne garde rien. */}
-              {kannMaterial&&neu.length>0&&<button className="btn-ghost sm" onClick={()=>{
-                mut(w=>{neu.forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",
+              {kannMaterial&&neu.some(v=>!v.keinBestand)&&<button className="btn-ghost sm" onClick={()=>{
+                mut(w=>{neu.filter(v=>!v.keinBestand).forEach(v=>w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",
                   name:v.name,menge:String(v.menge),status:"",standort:""}));},0);
                 setBedarfBi(null);}}>{tt("alle übernehmen")}</button>}
             </div>
@@ -15720,7 +15720,7 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
             {neu.map((v,i)=>(
               <div key={i} className="kf-item-z">
                 <span><b>{`${v.menge}×`}</b> {v.name}</span>
-                <span className="fns">{tt(v.quelle)}</span>
+                <span className="fns">{tt(v.quelle)}</span>{v.keinBestand&&<span className="wchip red">{tt("kein Bestand")}</span>}
                 <span className="grow" />
                 {kannMaterial&&<button className="linkbtn no-print" onClick={()=>mut(w=>{
                   w.blocks[bi].mat.push({tag:0,artikelId:v.artikelId||"",name:v.name,
