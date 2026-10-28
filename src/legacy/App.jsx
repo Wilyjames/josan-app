@@ -604,7 +604,7 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustellenLoeschplanAlle, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
-  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET } from "../lib/duplikationFrisch.js";
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN } from "../lib/duplikationFrisch.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
@@ -8513,7 +8513,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // moins que l'acte redevient l'étalon n°326 à l'envers.
       details:dupEnde?tt("Die Kopie wird ans Ende der Woche gesetzt: Leistungsnachweise und Checklisten der folgenden Kästen bleiben ihrem Kasten zugeordnet, nichts rückt nach."):tt("Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich."),
       okLabel:tt("Duplizieren")}))return;if(!await wocheNochFrisch(week)){toast(tt(DUPLIZIEREN_VERALTET),"warn");return;}/* EXT-26 3.5.4.1 : changée pendant la question → on ne fait pas autre chose en silence */
-    let abgewiesen=[];
+    let abgewiesen=[];const dupVorher=kastenKennungen(week);/* EXT-26 3.5.5 : la suite AVANT la copie, pour juger l'écriture */
     mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
     cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});
     // La porte, nom par nom, sur le jour où la copie retombe — ici le MÊME
@@ -8553,7 +8553,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(refus)toast(refus,"warn");if(dupEnde)toast(tt(DUPLIKAT_ANS_ENDE_HINWEIS));
     // Les fils de chat portent l'index du bloc : l'insertion décale bi+1…
     // (audit 23.07 — sinon une équipe voit les messages d'une autre Baustelle).
-    if(!dupEnde)chatRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] chat-verschub",e));
+    const dupGespeichert=dupEnde?null:duplikatGespeichert(week.tag,bi,dupVorher);/* EXT-26 3.5.5 : rien ne glisse avant que la semaine soit écrite telle qu'annoncée */if(!dupEnde)dupGespeichert.then(g=>g==="ok"?chatRepository.bloeckeVerschieben(week.tag,bi+1):null).catch(e=>console.warn("[plan] chat-verschub",e));
     // 03.09.2026, agents (rejeu R08) — ET LES BESTÄTIGUNGEN AUSSI. La loi du
     // lieu est écrite trois cents lignes plus bas, dans `delP` : « JAMAIS de
     // splice au milieu : les Bestätigungen (conf2) sont clées par POSITION de
@@ -8565,7 +8565,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // mensonges d'un seul geste : le clone que personne n'a confirmé passait
     // BESTÄTIGT, et le voisin réellement confirmé retombait à « offen ».
     // Même remède que le chat, au même endroit, tracé de la même façon.
-    if(!dupEnde)bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] conf2-verschub",e));
+    if(!dupEnde)dupGespeichert.then(g=>g==="ok"?bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1):null).catch(e=>console.warn("[plan] conf2-verschub",e));
     // ============================================================
     //  F1 · 28.09.2026 (clause 219, décision 16 du concept) — ET LES CINQ
     //  MAGASINS QUE PERSONNE NE DÉPLAÇAIT.
@@ -8591,7 +8591,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     //  perdue laisse le magasin d'un cran en arrière, et l'écran le DIT — un
     //  décalage muet serait exactement la faute qu'on répare.
     // ============================================================
-    (async()=>{if(dupEnde)return;/* ans Ende : nichts rückt, nichts nachzuziehen */
+    (async()=>{if(dupEnde)return;if(await dupGespeichert!=="ok"){toast(tt(DUPLIKAT_NICHT_NACHGEZOGEN),"err");return;}/* ans Ende : nichts rückt, nichts nachzuziehen */
       const namen=["state:hinweise",...DUPLIKATION_PIPE_SPEICHER,
         ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2")];
       try{

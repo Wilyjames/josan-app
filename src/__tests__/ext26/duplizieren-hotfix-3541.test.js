@@ -49,8 +49,11 @@ describe("EXT-26 · 3.5.4.1 · ② la chaîne dupB → enregistrement : chaque m
   it("chat et Bestätigungen : `dupB` décale à partir de bi+1 (+1), exactement la place que la fusion garde", () => {
     // chatRepository / bestaetigungRepository.bloeckeVerschieben(tag, abBi) : bi >= abBi → bi + 1
     const verschieben = (bi, abBi) => (bi >= abBi ? bi + 1 : bi);
-    expect(APP).toMatch(/if\(!dupEnde\)chatRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
-    expect(APP).toMatch(/if\(!dupEnde\)bestaetigungRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
+    // 28.10.2026 · EXT-26 3.5.5 — la forme change, pas la place : le décalage
+    // attend l'écriture confirmée (`dupGespeichert`, banc duplizieren-nach-
+    // speichern) ; il part toujours de bi+1, toujours seulement « daneben ».
+    expect(APP).toMatch(/if\(!dupEnde\)dupGespeichert\.then\(g=>g==="ok"\?chatRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
+    expect(APP).toMatch(/if\(!dupEnde\)dupGespeichert\.then\(g=>g==="ok"\?bestaetigungRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
     for (const [alt, name] of [[0, "Alpha"], [1, "Beta"], [2, "Gamma"], [3, "Delta"]]) expect(titelAn(verschieben(alt, BI + 1))).toBe(name);
     expect(titelAn(BI + 1)).toBe("Beta");   // la copie, là où le dialogue l'a annoncée
   });
@@ -60,7 +63,9 @@ describe("EXT-26 · 3.5.4.1 · ③ un autre poste a changé la semaine : on ne d
   it("wocheNochFrisch : même suite de Kästen → oui ; Kasten inséré/supprimé/déplacé ailleurs → non ; rien au magasin → oui ; lecture tombée → non", async () => {
     const { wocheNochFrisch, kastenKennungen } = await import("../../lib/duplikationFrisch.js");
     const W = woche(["Alpha", "Beta", "Gamma"]);
-    const lies = (x) => ({ lesen: async () => x });
+    // 28.10.2026 · EXT-26 3.5.5 — `warten: 0` : ce cas juge la COMPARAISON ;
+    // l'attente de la propre écriture a son banc (duplizieren-fehlalarm).
+    const lies = (x) => ({ lesen: async () => x, warten: 0 });
     expect(await wocheNochFrisch(W, lies(kopie(W)))).toBe(true);
     const eingefuegt = kopie(W); eingefuegt.blocks.splice(1, 0, kasten("Eilauftrag", 9));
     expect(await wocheNochFrisch(W, lies(eingefuegt))).toBe(false);
@@ -71,7 +76,7 @@ describe("EXT-26 · 3.5.4.1 · ③ un autre poste a changé la semaine : on ne d
     const nurGeaendert = kopie(W); nurGeaendert.blocks[2].days[3].uhrzeit = "06:00 - 14:00";   // une heure changée ne déplace rien
     expect(await wocheNochFrisch(W, lies(nurGeaendert))).toBe(true);
     expect(await wocheNochFrisch(W, lies(null))).toBe(true);
-    expect(await wocheNochFrisch(W, { lesen: async () => { throw new Error("offline"); } })).toBe(false);
+    expect(await wocheNochFrisch(W, { lesen: async () => { throw new Error("offline"); }, warten: 0 })).toBe(false);
     expect(kastenKennungen(W)).toHaveLength(3);
   });
 
@@ -86,7 +91,9 @@ describe("EXT-26 · 3.5.4.1 · ③ un autre poste a changé la semaine : on ne d
     expect(erste).toBeLessThan(f.indexOf("if(!await frage({titel:tt(\"Baustellenkasten duplizieren?\")"));
     expect(zweite).toBeGreaterThan(f.indexOf('okLabel:tt("Duplizieren")}))return;'));
     expect(zweite).toBeLessThan(f.indexOf("mut(w=>{const cp="));
-    expect(zweite).toBeLessThan(f.indexOf("if(!dupEnde)chatRepository.bloeckeVerschieben"));
+    // 28.10.2026 · EXT-26 3.5.5 — ancre suivie (même décalage, voir ②)
+    expect(zweite).toBeLessThan(f.indexOf("const dupGespeichert="));
+    expect(f.indexOf("const dupGespeichert=")).toBeGreaterThan(-1);
     expect(APP.split("\n").length - 1).toBe(22520);
   });
 });

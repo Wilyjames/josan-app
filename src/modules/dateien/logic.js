@@ -127,6 +127,24 @@ export function zielBaustellen(weeks, kriterien) {
   return zielBefund(weeks, kriterien).ziele;
 }
 
+// EXT-26 · 28.10.2026 — Inhaber-Entscheid 18:5xZ (#28 6477775685), option (a).
+// 19-FINAL reste : même nom + même A-Nr. + période = le même LN. Mais deux
+// Kästen de la MÊME semaine qui travaillent le MÊME jour (Original et Kopie
+// d'un « Duplizieren ») le reçoivent tous deux, et le dépôt doit le DIRE avant
+// le clic, avec leur nombre. Rend le plus grand nombre de cibles qui partagent
+// une semaine et un jour (0 quand aucune ne partage).
+export function gleicherTagZiele(ziele) {
+  const zahl = new Map();
+  for (const z of ziele || []) for (const d of (z && z.tage) || []) {
+    const k = `${z.weekTag}|${d}`;
+    zahl.set(k, (zahl.get(k) || 0) + 1);
+  }
+  const max = Math.max(0, ...zahl.values());
+  return max >= 2 ? max : 0;
+}
+export const GLEICHER_TAG_HINWEIS = (n, tt = (x) => x) =>
+  `${n} ${tt("Kästen am selben Tag: Original und Kopie erhalten dasselbe LN")}`;
+
 // ------------------------------------------------------------
 //  Cycle de vie d'un fichier reçu (PLAN-V2 §2.9). L'archivage ne déplace
 //  jamais le binaire (le path est immuable) ; le statut vit dans le sidecar.
