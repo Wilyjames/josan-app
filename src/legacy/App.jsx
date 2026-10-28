@@ -271,7 +271,7 @@ import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
 // états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
 import DossierListe from "../modules/smart/components/DossierListe.jsx";
 import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
-  dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js"; import { planGeschriebenAbonnieren } from "../data/repositories/planung.js";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
+  dossiersAbgleichen, dossierAnzeige, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js"; import { planGeschriebenAbonnieren } from "../data/repositories/planung.js"; import SichtbarZeilen from "../components/SichtbarZeilen.jsx";   // R3.3 P2 : ligne neutre, l.377 reste celle de SIM5 T5
 import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
 import { kettenRepository } from "../lib/ketten/repository.js";
 import { useKoordination } from "../modules/koordination/hooks.js";
@@ -428,7 +428,7 @@ import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istL
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js"; import { istGutschrift, gutschriftBezug } from "../modules/ln/rechnung.js"; /* R3.3 : Gutschrift im LN-Dossier */ import { registerVergleich, registerErsatzFrage } from "../modules/ln/registerErsatz.js"; /* EXT-05 : Vorschau vor dem Register-Ersatz */
 // 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
-import { useLnMenueQuellen } from "../modules/ln/postfachLage.js";
+import { useLnMenueQuellen } from "../modules/ln/postfachLage.js"; import { LN_MENUE_QUELLEN } from "../modules/ln/menueQuellen.js"; import { brauchtQuelle } from "../lib/entscheidungen.js"; import { maPlanSignatur } from "../lib/dokument/maPlanSig.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
 import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/index.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
@@ -1376,9 +1376,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const id=setTimeout(()=>{
       if(planFolgerLauf.current){planFolgerWartet.current=true;return;}
       planFolgerLauf.current=true;
-      import("../lib/dokument/planFolger.js").then(async({planFolgen,planFolgerSatz,planFolgerSignatur})=>{const wer=session.drole+"|"+(account?.email||"");const sig=planFolgerSignatur(data,{ablage:dokumentAblage,wer});if(sig&&planFolgerSigRef.current===sig)return;
+      import("../lib/dokument/planFolger.js").then(async({planFolgenAufGeraet,planFolgerSatz,planFolgerSignatur})=>{const wer=session.drole+"|"+(account?.email||"");const sig=planFolgerSignatur(data,{ablage:dokumentAblage,wer});if(sig&&planFolgerSigRef.current===sig)return;
         const von=verlaufAkteur()?.name||DROLE_LABEL[session.drole]||"Disposition";   // 26.10.2026 · perf WP2 : refresh rebâtit data.weeks à contenu égal ; même plan, Stammdaten, profil et révision du catalogue → aucun passage (mesuré : 104 lectures de state:dokumente en 4 min)
-        const b=await planFolgen(data,{ablage:dokumentAblage,von});planFolgerSigRef.current=planFolgerSignatur(data,{ablage:dokumentAblage,wer,bilanz:b});
+        const b=await planFolgenAufGeraet(data,{ablage:dokumentAblage,von,wer});planFolgerSigRef.current=planFolgerSignatur(data,{ablage:dokumentAblage,wer,bilanz:b});
         const satz=planFolgerSatz(b);
         // La trace de la derivation, lisible dans la console : combien de grappes,
         // ce qui est ne, ce qui s est relie, ce qui a ete passe et pourquoi.
@@ -4421,7 +4421,7 @@ function Dispo(props){
   // CLAUSE 305 — les deux sources du Kraftstoff et celle de l Unterkunft
   // n avaient aucun producteur : le menu portait un tiret permanent.
   // La MÊME clé que `useLeitstand` : React Query ne refait pas la requête.
-  const lnMenue=useLnMenueQuellen({week,lnState:props.lnState});
+  const lnMenue=useLnMenueQuellen({week,lnState:props.lnState,aktiv:brauchtQuelle(drole,LN_MENUE_QUELLEN)});   // R3.4 · 28.10.2026 (perf boot) : le catalogue (8 Mo) seulement pour un profil dont la file lit le Postfach LN
   const nkMenue=useNkQuellen();
   const matMenue=useMaterialMenueQuellen(data?data.weeks:null);
   // 07.10.2026 · SMART v2, lot J partie 1 (clauses 384, 385) — LES SOURCES DE LA
@@ -6509,8 +6509,8 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     window.addEventListener("keydown",taste);return()=>window.removeEventListener("keydown",taste);
   },[gewaehlt,onDuplizieren,week&&week.tag]);
   useEffect(()=>{if(typeof window==="undefined"||!week)return;
-    try{const mb=document.querySelector(".mainbar");if(mb)document.documentElement.style.setProperty("--wm-kopf-oben",mb.offsetHeight+"px");}catch{/* l'en-tête manque : la barre colle en haut */}
-    if(window.innerWidth<=620){const d=tagFuer(week);if(d>0)zuTag(d);}
+    const kopf=()=>{try{const mb=document.querySelector(".mainbar");if(mb){const h=mb.offsetHeight+"px",st=document.documentElement.style;if(st.getPropertyValue("--wm-kopf-oben")!==h)st.setProperty("--wm-kopf-oben",h);}}catch{/* l'en-tête manque : la barre colle en haut */}};const raf=typeof requestAnimationFrame==="function"?requestAnimationFrame(kopf):(kopf(),0);   /* R3.4 : lu au cadre suivant — offsetHeight forçait le layout du plan entier DANS la tâche du rendu (169 ms à CPU×4) */
+    if(window.innerWidth<=620){const d=tagFuer(week);if(d>0)zuTag(d);}return()=>{if(raf&&typeof cancelAnimationFrame==="function")cancelAnimationFrame(raf);};
   },[week&&week.tag]);
   if(!week)return null;
   // n°400 : le mosaique ne decide plus tout seul ce qu'est un jour actif —
@@ -7172,11 +7172,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  vide se lit « non lu » tant que la mission B3 n'a pas donné sa marque à
   //  cette clé.
   // ------------------------------------------------------------
-  const bedarfVorschau=useMemo(()=>bedarfsprognose({
+  const bedarfVorschau=useMemo(()=>()=>bedarfsprognose({
     weeks:data.weeks,sd:data.stammdaten,verf,antraege,schulungen:vw.schulungen,
     maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,
     qualis,projekte:null,jetzt:new Date()}),
-  [data.weeks,data.stammdaten,verf,antraege,vw.schulungen,vw.maDokumente,vw.dokumentTypen,qualis]);
+  [data.weeks,data.stammdaten,verf,antraege,vw.schulungen,vw.maDokumente,vw.dokumentTypen,qualis]);   // R3.4 : une FONCTION — AssistentPanel la calcule après son premier dessin (lib/nachDemZeichnen.js), plus dans le rendu du Wochenplan
   const matCatalog=useMemo(()=>[...new Set([
     ...(planMat.inventar||[]).map(a=>clean(a.name)),
     ...(data.weeks||[]).flatMap(w=>(w.blocks||[]).flatMap(b=>(b.mat||[]).map(m=>clean(m.name)))),
@@ -14115,7 +14115,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
           {FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
         </tr></thead>
         <tbody>{sd.mitarbeiter.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase())).map(m=>{const L=(sd.loehne||{})[m.id]||{};
-          return(<React.Fragment key={m.id}><tr><td className="b">{m.name}
+          return(<SichtbarZeilen key={m.id} spalten={4+FUNKTIONEN.length}><tr><td className="b">{m.name}
             {/* Le barème de CE Mitarbeiter — nommé, plus caché derrière un signe. */}
             <button className="linkbtn no-print" title={tt("Funktions-Zusätze dieses Mitarbeiters einstellen")}
               onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>± {tt("Zusätze")}</button>
@@ -14197,7 +14197,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
                 {...spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
           </tr>}
-          </React.Fragment>);})}</tbody></table></div></Sec>
+          </SichtbarZeilen>);})}</tbody></table></div></Sec>
     {/* R22 · A10 (03.09.2026) — la table du dessus se dessine en parcourant
         `sd.mitarbeiter` : ce qui n'a plus de porteur n'y a JAMAIS de ligne.
         Voici les lignes qu'elle ne peut pas montrer, et le bouton qui manquait. */}
@@ -19582,9 +19582,9 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // `undefined` = PAS ENCORE LU ; `[]` = lu et vide. La distinction voyage
   // jusqu'à la Mappe : un « aucun document » affiché sur une lecture qui n'a pas
   // eu lieu est un inconnu montré comme un fait (n°450).
-  const maDokQ=useQuery({queryKey:DOKUMENTE_QK,queryFn:()=>dokumentAblage.liste()});
+  const[maDokId,setMaDokId]=useState(null);const maPlanSig=useMemo(()=>maPlanSignatur(data,{name,maId:maByName(data.stammdaten,name)?.id}),[data,name]);const maDokQ=useQuery({queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig],queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id}}),frisch:m.maKatalogFrisch()}))});const maDokFehlt=!!(maDokId&&Array.isArray(maDokQ.data?.liste)&&!maDokQ.data.liste.some((d)=>d&&d.id===maDokId));const maDokExtraQ=useQuery({queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig,"auch",maDokId],enabled:maDokFehlt,queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id},auch:[maDokId]}),frisch:m.maKatalogFrisch()}))});const maDokDaten=(maDokFehlt&&maDokExtraQ.data)||maDokQ.data;   // R3.4 perf boot : seulement SES chaînes (maKatalog.js, 20261029160620), plus la fiche ouverte par un lien
   // L6 (01.10.2026) : la Mappe du jour vient de la lecture fraiche, sinon de la copie de l appareil, et le dit.
-  const maAnzeige=anzeigeDokumente({live:maDokQ.data,frisch:frischGelesen(DOKUMENTE_KEY),konto:kontoAktuell(),jetzt:new Date()});
+  const maAnzeige=anzeigeDokumente({live:maDokDaten?maDokDaten.liste:undefined,frisch:maDokDaten?maDokDaten.frisch:frischGelesen(DOKUMENTE_KEY),konto:kontoAktuell(),jetzt:new Date()});
   const maDokumente=maAnzeige.dokumente;
   // QUI SIGNE : le nom du compte, son dossier et son profil. Jamais un
   // libellé de rôle — un rôle ne signe pas (Wortlaut 260).
@@ -19602,7 +19602,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
     qualis:Array.isArray(qualis)?qualis:null}),
     [vwMaLage.maDokumente,vwMaLage.dokumentTypen,data.weeks,data.stammdaten,maPerson,qualis]);
   // Le document ouvert depuis la Mappe. `null` = la Mappe est à l'écran.
-  const[maDokId,setMaDokId]=useState(null);
+  // R3.4 perf boot : `maDokId` est déclaré plus haut (la lecture des documents en dépend).
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const[modal,setModal]=useState(null);
   const[antrOeffne,setAntrOeffne]=useState(null); // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
