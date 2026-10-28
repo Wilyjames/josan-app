@@ -9,6 +9,17 @@
 //                   tient schreiben.dateien (le Bereich de state:dokumente) ;
 //    · restaurer  = sonder.vollzugriff ET schreiben.dateien.
 //  Un profil qui ne lit pas ne voit RIEN (pas de section vide).
+//
+//  LES LOIS QUE CE MODULE SERT (3.5.5, WORTLAUT-ABDECKUNG : « code sans loi ») :
+//    · Wortlaut 40  — la suppression est une cascade automatique, documentée :
+//      ce qui part (fiche, entrée de liste, Kasten du plan) passe d'abord ici ;
+//    · Wortlaut 77  — la suppression manuelle d'une Baustelle, rapide et
+//      fiable : ses Kästen sont déposés par le serveur, rien n'est demandé
+//      de plus à l'écran ;
+//    · Wortlaut 28  — supprimer une Schicht demande confirmation : la boîte
+//      dit désormais où va le jour (le Papierkorb), au lieu de l'irréversible ;
+//    · Wortlaut 99  — le Verlauf : chaque restauration y écrit une ligne
+//      (aktion papierkorb_wiederhergestellt, FRAGE C).
 // ============================================================
 import { hatRecht } from "../../lib/rechte.js";
 import { DROLE_LABEL } from "../../lib/roles.js";

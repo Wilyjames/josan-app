@@ -38,16 +38,22 @@
 --   restauration). Un LN « <semaine>|<bi> » supprimé avec lui (±2 min) attend
 --   le Kasten (kasten_zuerst) puis revient sous le nouvel bi : seule cette
 --   clef change dans son texte (même travail que pipeKeyVerschieben côté client).
+-- ④ LA TRACE : une restauration réussie (toutes domaines) = une ligne event_log.
+-- ⑤ (3.5.5, #30 6479416455) : le matériel du jour suit le jour ; un Kasten
+--   sans sid (Altbestand) se reconnaît à son empreinte (kasten:<hash>) ; le
+--   Grund d'une Personenzeile vient du Verlauf (personenzeile_geloescht),
+--   dans les deux ordres (au dépôt, ou trg_93_event_log_papierkorb_grund).
 --
 -- Rejouable : add column if not exists / drop … if exists / create or replace ;
 -- le renommage ne se fait qu'une fois (to_regprocedure).
 -- ROLLBACK :
 --   drop trigger if exists trg_93_plan_bloecke_papierkorb on public.plan_bloecke;
 --   drop trigger if exists trg_93_schichten_papierkorb on public.schichten;
+--   drop trigger if exists trg_93_event_log_papierkorb_grund on public.event_log;
 --   drop function public.plan_woche_schreiben(text, jsonb, jsonb);
 --   alter function public.plan_woche_schreiben_kern(text, jsonb, jsonb) rename to plan_woche_schreiben;
 --   + grant execute … to authenticated, service_role (comme 20261022130000) ;
---   drop function public.papierkorb_wiederherstellen(uuid);
+--   drop function public.papierkorb_wiederherstellen(uuid), public.papierkorb_wiederherstellen_innen(uuid);
 --   alter function public.papierkorb_wiederherstellen_listen(uuid) rename to papierkorb_wiederherstellen;
 --   + grant execute … to authenticated, service_role ;
 --   drop function papierkorb_plan_* ; colonne bezeichnung et contrainte : peuvent rester.
@@ -101,6 +107,17 @@ revoke all on function public.papierkorb_plan_tag_geplant(jsonb) from public, an
 revoke all on function public.papierkorb_plan_name(jsonb) from public, anon, authenticated;
 revoke all on function public.papierkorb_plan_erste_sid(jsonb) from public, anon, authenticated;
 
+-- L'identité d'un Kasten déposé : sa première sid ; un Kasten d'avant les sid
+-- (Altbestand, avant F1 du 28.09) : « kasten:<empreinte de contenu> ».
+create or replace function public.papierkorb_plan_kasten_id(p_blk jsonb)
+returns text
+language sql stable
+set search_path = public, pg_temp
+as $$
+  select coalesce(public.papierkorb_plan_erste_sid(p_blk), 'kasten:' || public.plan_kasten_hash(p_blk));
+$$;
+revoke all on function public.papierkorb_plan_kasten_id(jsonb) from public, anon, authenticated;
+
 -- Le dépôt d'une entrée « plan » (interne, aucun EXECUTE client).
 create or replace function public.papierkorb_plan_einlegen(p_tag text, p_teil text, p_eintrag text, p_daten jsonb,
                                                           p_bezeichnung text, p_quelle text, p_version bigint,
@@ -111,18 +128,51 @@ security definer set search_path = public, pg_temp
 as $$
 declare
   v_rollen text[];
+  v_grund  text;
 begin
   v_rollen := case when coalesce(current_setting('request.jwt.claims', true), '') = '' then null
                    else public.aktuelle_rollen() end;
+  v_grund := nullif(current_setting('josan.papierkorb_grund', true), '');
+  -- la Personenzeile : le Grund saisi à l'écran voyage par le Verlauf
+  -- (personenzeile_geloescht, details.grund), pas par writeWeek.
+  if v_grund is null and p_teil = 'person' then
+    select nullif(btrim(e.payload #>> '{details,grund}'), '') into v_grund
+      from public.event_log e
+     where e.aktion = 'personenzeile_geloescht' and e.ref_text = p_tag
+       and e.akteur is not distinct from auth.uid() and e.am > now() - interval '2 minutes'
+     order by e.am desc limit 1;
+  end if;
   insert into public.papierkorb (domaene, schluessel, teil, eintrag_id, daten, daten_text, bezeichnung, herkunft,
                                  entfernt_von, rolle, grund, quelle, kv_version_vorher)
   values ('plan', 'plan:week:' || p_tag, p_teil, p_eintrag, p_daten, p_daten::text, p_bezeichnung,
           case when p_bi is not null then jsonb_build_object('tag', p_tag, 'bi', p_bi) end,
           auth.uid(), coalesce(array_to_string(v_rollen, ','), 'service'),
-          nullif(current_setting('josan.papierkorb_grund', true), ''), p_quelle, p_version)
+          v_grund, p_quelle, p_version)
   on conflict do nothing;
 end $$;
 revoke all on function public.papierkorb_plan_einlegen(text, text, text, jsonb, text, text, bigint, int) from public, anon, authenticated;
+
+-- l'autre ordre : le Verlauf arrive APRÈS le dépôt de la Personenzeile.
+create or replace function public.papierkorb_plan_grund_nachtragen()
+returns trigger
+language plpgsql
+security definer set search_path = public, pg_temp
+as $$
+begin
+  update public.papierkorb pk set grund = nullif(btrim(new.payload #>> '{details,grund}'), '')
+   where pk.id = (select k.id from public.papierkorb k
+                   where k.domaene = 'plan' and k.teil = 'person' and k.grund is null
+                     and k.schluessel = 'plan:week:' || new.ref_text
+                     and k.entfernt_von is not distinct from new.akteur
+                     and k.entfernt_am between new.am - interval '2 minutes' and new.am + interval '2 minutes'
+                   order by k.entfernt_am desc limit 1);
+  return null;
+end $$;
+revoke all on function public.papierkorb_plan_grund_nachtragen() from public, anon, authenticated;
+drop trigger if exists trg_93_event_log_papierkorb_grund on public.event_log;
+create trigger trg_93_event_log_papierkorb_grund after insert on public.event_log
+  for each row when (new.aktion = 'personenzeile_geloescht')
+  execute function public.papierkorb_plan_grund_nachtragen();
 
 -- ② LE KASTEN LU DES TABLES (même forme que plan_woche_lesen), déposé une fois
 --    par transaction et par bloc.
@@ -170,7 +220,7 @@ begin
   -- sans aucun jour, le Kasten a déjà été déposé avec ses Schichten
   -- (une suppression des schichten d'abord, dans une autre transaction)
   if v_blk is null or jsonb_array_length(v_blk -> 'd') = 0 then return; end if;
-  perform public.papierkorb_plan_einlegen(v_tag, 'kasten', public.papierkorb_plan_erste_sid(v_blk), v_blk,
+  perform public.papierkorb_plan_einlegen(v_tag, 'kasten', public.papierkorb_plan_kasten_id(v_blk), v_blk,
             public.papierkorb_plan_name(v_blk) || ' · ' || v_tag, p_quelle, v_ver, v_bi);
 end $$;
 revoke all on function public.papierkorb_plan_block_ablegen(uuid, text) from public, anon, authenticated;
@@ -228,6 +278,8 @@ declare
   v_i      int;
   v_k      int;
   v_tagj   jsonb;
+  v_ohne   int[];
+  v_n_alt  int;
 begin
   if not public.authorize('plan.write') or v_tag = '' or p_gelesen is null
      or p_woche is null or jsonb_typeof(p_woche) <> 'object' then
@@ -261,6 +313,20 @@ begin
                       and jsonb_array_length(public.als_array(v_blocks -> nbi -> 'p')) < za), '[]')
     into v_kasten, v_tage, v_pers;
 
+  -- Altbestand sans sid : seulement quand la semaine raccourcit ; un Kasten
+  -- sans sid dont l'empreinte manque dans la nouvelle semaine, au plus autant
+  -- que de Kästen en moins.
+  select count(*) into v_n_alt from public.plan_bloecke pb where pb.woche_id = v_w.id;
+  if jsonb_array_length(v_blocks) < v_n_alt then
+    select coalesce(array_agg(pb.block_index order by pb.block_index), '{}') into v_ohne
+      from public.plan_bloecke pb
+     where pb.woche_id = v_w.id
+       and not exists (select 1 from public.schichten s where s.block_id = pb.id and coalesce(s.sid, '') <> '')
+       and not exists (select 1 from jsonb_array_elements(v_blocks) b
+                        where public.plan_kasten_hash(b.value) is not distinct from pb.inhalt_hash);
+    v_kasten := v_kasten || coalesce(v_ohne[1:greatest(v_n_alt - jsonb_array_length(v_blocks) - cardinality(v_kasten), 0)], '{}');
+  end if;
+
   if cardinality(v_kasten) > 0 or jsonb_array_length(v_tage) > 0 or jsonb_array_length(v_pers) > 0 then
     v_alt := public.plan_woche_lesen(v_tag) -> 'woche' -> 'blocks';
   end if;
@@ -275,7 +341,7 @@ begin
 
   foreach v_i in array v_kasten loop
     v_blk := v_alt -> v_i;
-    perform public.papierkorb_plan_einlegen(v_tag, 'kasten', public.papierkorb_plan_erste_sid(v_blk), v_blk,
+    perform public.papierkorb_plan_einlegen(v_tag, 'kasten', public.papierkorb_plan_kasten_id(v_blk), v_blk,
               public.papierkorb_plan_name(v_blk) || ' · ' || v_tag, 'plan_schreiben', v_w.version, v_i);
   end loop;
   for x in select value from jsonb_array_elements(v_tage) loop
@@ -283,7 +349,11 @@ begin
     v_k := (x ->> 'd')::int;
     v_tagj := jsonb_build_object('d', v_k, 'tag', v_blk -> 'd' -> v_k, 't', v_blk -> 't' -> v_k,
                 'p', coalesce((select jsonb_agg(z.value -> v_k order by z.n)
-                                 from jsonb_array_elements(public.als_array(v_blk -> 'p')) with ordinality z(value, n)), '[]'::jsonb));
+                                 from jsonb_array_elements(public.als_array(v_blk -> 'p')) with ordinality z(value, n)), '[]'::jsonb),
+                -- le matériel du jour (forme compacte : [tag, name, menge, status, standort])
+                'm', coalesce((select jsonb_agg(mm.value order by mm.n)
+                                 from jsonb_array_elements(public.als_array(v_blk -> 'm')) with ordinality mm(value, n)
+                                where mm.value ->> 0 = v_k::text), '[]'::jsonb));
     perform public.papierkorb_plan_einlegen(v_tag, 'tag', x ->> 'sid', v_tagj,
               public.papierkorb_plan_name(v_blk) || ' · ' || v_tag || ' · Tag ' || (v_k + 1), 'plan_schreiben', v_w.version);
   end loop;
@@ -352,7 +422,7 @@ begin
 end $$;
 revoke all on function public.papierkorb_wiederherstellen_listen(uuid) from public, anon, authenticated;
 
-create or replace function public.papierkorb_wiederherstellen(p_id uuid)
+create or replace function public.papierkorb_wiederherstellen_innen(p_id uuid)
 returns jsonb
 language plpgsql volatile
 security definer set search_path = public, pg_temp
@@ -464,6 +534,12 @@ begin
       if jsonb_typeof(v_blocks -> v_bi -> 't') = 'array' and p.daten -> 't' is not null then
         v_blocks := jsonb_set(v_blocks, array[v_bi::text, 't', v_d::text], p.daten -> 't');
       end if;
+      if jsonb_array_length(public.als_array(p.daten -> 'm')) > 0 then
+        v_blocks := jsonb_set(v_blocks, array[v_bi::text, 'm'],
+          public.als_array(v_blocks -> v_bi -> 'm')
+          || coalesce((select jsonb_agg(mm.value) from jsonb_array_elements(p.daten -> 'm') mm
+                        where not (public.als_array(v_blocks -> v_bi -> 'm') @> jsonb_build_array(mm.value))), '[]'::jsonb));
+      end if;
       for v_k in 0 .. least(jsonb_array_length(public.als_array(v_blocks -> v_bi -> 'p')),
                             jsonb_array_length(public.als_array(p.daten -> 'p'))) - 1 loop
         if jsonb_typeof(p.daten -> 'p' -> v_k) = 'array' then
@@ -490,6 +566,50 @@ begin
    where id = p_id;
   return jsonb_build_object('ok', true, 'version', (v_r ->> 'version')::bigint, 'id', p.eintrag_id,
                             'tag', v_tag, 'teil', p.teil, 'bi', v_neu_bi);
+end $$;
+revoke all on function public.papierkorb_wiederherstellen_innen(uuid) from public, anon, authenticated;
+
+-- ④ LA TRACE (Koordinator #20 6478885382, FRAGE C) : la fiche reste à
+--   l'octet ; chaque restauration réussie écrit UNE ligne au Verlauf
+--   (event_log, aktion papierkorb_wiederhergestellt) : « wiederhergestellt von
+--   <Name> am <Zeit>, Grund … », en plus du Vermerk au Papierkorb.
+create or replace function public.papierkorb_wiederherstellen(p_id uuid)
+returns jsonb
+language plpgsql volatile
+security definer set search_path = public, pg_temp
+as $$
+declare
+  v_r     jsonb;
+  p       public.papierkorb%rowtype;
+  v_name  text;
+  v_rolle text;
+  v_text  text;
+begin
+  v_r := public.papierkorb_wiederherstellen_innen(p_id);
+  if not coalesce((v_r ->> 'ok')::boolean, false) then return v_r; end if;
+  select * into p from public.papierkorb where id = p_id;
+  select coalesce(nullif(btrim(m.name), ''), nullif(btrim(pr.name), ''), pr.email) into v_name
+    from public.profiles pr left join public.mitarbeiter m on m.id = pr.mitarbeiter_uuid
+   where pr.id = auth.uid();
+  v_rolle := case when coalesce(current_setting('request.jwt.claims', true), '') = '' then 'service'
+                  else array_to_string(public.aktuelle_rollen(), ',') end;
+  v_text := 'wiederhergestellt von ' || coalesce(v_name, v_rolle, 'System') || ' am '
+            || to_char(now() at time zone 'Europe/Berlin', 'DD.MM.YYYY HH24:MI')
+            || coalesce(', Grund: ' || nullif(btrim(p.grund), ''), '');
+  insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, tabelle, ref_id, ref_text,
+                                nachher, grund, payload, demo)
+  values (now(), 'papierkorb.wiederhergestellt',
+          case p.domaene when 'plan' then 'plan' when 'ln' then 'ln'
+                         when 'antraege' then 'antraege' when 'sonstige_antraege' then 'antraege'
+                         else 'verwaltung' end,
+          'papierkorb_wiederhergestellt', auth.uid(), v_name, v_rolle, 'papierkorb', p.id,
+          p.schluessel || ' · ' || coalesce(v_r ->> 'id', p.eintrag_id, ''),
+          v_text, p.grund,
+          jsonb_strip_nulls(jsonb_build_object('papierkorb_id', p.id, 'domaene', p.domaene, 'teil', p.teil,
+            'schluessel', p.schluessel, 'eintrag_id', p.eintrag_id, 'version', v_r -> 'version',
+            'entfernt_am', p.entfernt_am, 'umgeschluesselt', v_r -> 'umgeschluesselt')),
+          p.schluessel like 'demo:%');
+  return v_r;
 end $$;
 revoke all on function public.papierkorb_wiederherstellen(uuid) from public, anon;
 grant execute on function public.papierkorb_wiederherstellen(uuid) to authenticated, service_role;
