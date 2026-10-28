@@ -14,9 +14,9 @@
 //     (faul) und liest state:lohnkonditionen : Gerüst und Anfrage hielten
 //     die Ansicht bis ~1,3 s offen.
 //  DIE KORREKTUR : beide Blöcke in SichtbarBlock (Wurzel = das Fenster,
-//  Vorlauf 600 px) — gesetzt, wenn die Seite sie annähert ; die Tabelle
-//  sofort, wenn eine Suche steht (Deep-Link des Prüfassistenten, Tippen) ;
-//  beim Drucken alles. Nachher : bereit 287–381 ms, 0 Anfragen beim Öffnen,
+//  Vorlauf 600 px) — gesetzt, wenn die Seite sie annähert ; der Abschnitt
+//  sofort beim Deep-Link des Prüfassistenten (satzZiel) ; beim Drucken alles. Ein neuer Deep-Link (satzZiel.t) setzt ihn neu.
+//  Nachher : bereit 287–381 ms, 0 Anfragen beim Öffnen,
 //  Text je Rolle gleich (texte-vergleich : 3 Ansichten gleich), 0 Schreibungen.
 //  Diese Bank hält die Form ; ohne die Korrektur ist sie rot.
 // ============================================================
@@ -33,12 +33,14 @@ describe("EXT-08b · was unter dem Rand liegt, wird erst beim Annähern gesetzt"
   it("SichtbarBlock ist importiert (auf einer bestehenden Importzeile)", () => {
     expect(APP).toMatch(/^import SichtbarBlock from "\.\.\/components\/SichtbarBlock\.jsx"; import TarifFeld from/m);
   });
-  it("die Tabelle je Mitarbeiter & Funktion steht in SichtbarBlock — sofort bei Suche oder Deep-Link", () => {
-    const auf = LOHN.indexOf('<SichtbarBlock key={q?"mit":"ohne"} hoehe="62vh" sofort={!!q||!!(satzZiel&&satzZiel.name)}><div className="table-scroll tarif-matrix"><table className="tbl loehne">');
+  it("der Abschnitt je Mitarbeiter & Funktion steht in SichtbarBlock — sofort beim Deep-Link", () => {
+    // Der ganze Abschnitt (Kopf, Suche, Tabelle) : so bleibt « …</table></div></Sec> »
+    // unverändert, das r34-loehne-sichtbar-zeilen ④ wörtlich liest.
+    const auf = LOHN.indexOf('<SichtbarBlock key={satzZiel&&satzZiel.t||"-"} hoehe="calc(62vh + 230px)" sofort={!!(satzZiel&&satzZiel.name)}><Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"');
     expect(auf).toBeGreaterThan(0);
-    const zu = LOHN.indexOf("</SichtbarZeilen>);})}</tbody></table></div></SichtbarBlock></Sec>");
+    const zu = LOHN.indexOf("</SichtbarZeilen>);})}</tbody></table></div></Sec></SichtbarBlock>");
     expect(zu).toBeGreaterThan(auf);
-    // genau die Haupttabelle : die SichtbarZeilen-Zeilen liegen dazwischen
+    // genau dieser Abschnitt : die SichtbarZeilen-Zeilen liegen dazwischen
     expect(LOHN.slice(auf, zu)).toContain("<SichtbarZeilen key={m.id}");
     // die drei kleinen Tabellen oben bleiben sofort gesetzt
     expect((LOHN.slice(0, auf).match(/<SichtbarBlock/g) || []).length).toBe(0);
