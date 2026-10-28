@@ -572,6 +572,13 @@ const SUPABASE_SPEICHER = {
     if (error) throw mitStatus(error, status);
     return data ? { version: data.version, am: data.updated_at || null, da: true } : { version: null, am: null, da: false };
   },
+  // EXT-32 (28.10.2026, audit P08) : les métadonnées des pièces file:% sans leurs octets (RPC app_state_datei_meta,
+  // SECURITY INVOKER). Lève si la RPC manque (PGRST202) : sDateiMeta retombe alors sur la lecture groupée.
+  async dateiMeta(keys) {
+    const { data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys });
+    if (error) throw mitStatus(error, status);
+    return Array.isArray(data) ? data : [];
+  },
 };
 
 /** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
