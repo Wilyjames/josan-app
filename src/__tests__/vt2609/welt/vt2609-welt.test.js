@@ -657,7 +657,13 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(v).toEqual(ORAKEL.monatsverriegelung);
     // Les trois faits que la phase F doit savoir avant d'écrire le 16.12.
     expect(v.endetImGeschlossenenMonat.ergebnis, "classe A du 12.10, non corrigée avant le test (décision de Wilfrid)").toBe("accepté");
-    expect(v.beginntImGeschlossenenMonat.ergebnis, "la même porte refuse un DÉBUT dans le mois clos : le verrou ne lit que zrVon").toBe("refusé");
+    // 28.10.2026 · EXT-05b — ASSERTION ADAPTÉE, datée : l'Inhaber a décidé (28.10.2026, Koordinator
+    // PR #6) qu'une facture se rattache AUSSI dans un mois de paie clos — elle ne change aucun
+    // salaire — et que le geste se NOTE. Le témoin ne prouve donc plus un refus : il prouve le
+    // Vermerk. Avant : « la même porte refuse un DÉBUT dans le mois clos » (toBe("refusé")).
+    expect(v.beginntImGeschlossenenMonat.ergebnis, "un DÉBUT dans le mois clos passe (Inhaber-Entscheid 28.10.2026)").toBe("accepté");
+    expect(v.beginntImGeschlossenenMonat.vermerk, "… et la Zuordnung note novembre clos").toEqual(["2026-11"]);
+    expect(v.vermerkImDepot, "le geste 3 (FIN dans novembre clos) est noté de même").toEqual(["2026-11"]);
     expect(v.serverFunktion.monatImText, "classe C : aucun verrou de mois dans la fonction serveur").toBe(0);
     // Et le manque du Drehbuch : son geste 2 attend « ok » là où l'app refuse.
     expect(v.oktoberOeffnenWieImDrehbuch.drehbuchErwartet).toBe("accepté");

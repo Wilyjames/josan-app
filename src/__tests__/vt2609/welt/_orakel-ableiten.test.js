@@ -815,15 +815,20 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // consigné au n°466 (le retour mieux gardé que l'aller : bestaetigen à
     // deux bornes passe encore, décision de Wilfrid — constat tenu ouvert
     // jusqu'à la fin du LAUF 4). Le rattachement du ③ reste donc au dépôt.
-    expect(mv.zuordnungAufheben.ergebnis, "④ le Rückweg d'un Kasten clos refuse (S161-2)").toBe("refusé");
-    expect(mv.zuordnungAufheben.motif, "et il nomme le mois").toMatch(/geschlossen/);
+    // 28.10.2026 · EXT-05b — ASSERTIONS ADAPTÉES, datées : Inhaber-Entscheid du 28.10.2026
+    // (Koordinator PR #6) — « erlauben, aber verfolgen ». Une facture ne change aucun salaire :
+    // la rattacher, la détacher, refuser sa proposition passent aussi dans un mois de paie clos,
+    // et la Zuordnung NOTE le mois (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »).
+    // Avant : ④ toBe("refusé") + motif /geschlossen/, ⑦ toBe("refusé") + motif /geschlossen/.
+    expect(mv.vermerkImDepot, "③ le geste qui FINIT dans novembre clos est noté").toEqual(["2026-11"]);
+    expect(mv.zuordnungAufheben.ergebnis, "④ le Rückweg d'un Kasten clos passe (Inhaber-Entscheid 28.10.2026)").toBe("accepté");
     expect(mv.oktoberSchliessen.ergebnis, "⑤ octobre est reclos").toBe("accepté");
     expect(mv.nachher, "le jour laisse octobre et novembre clos, décembre ouvert")
       .toEqual({ "2026-10": true, "2026-11": true, "2026-12": false });
     expect(mv.serverFunktion.monatImText,
       "⑥ classe C : la fonction serveur du rattachement n'a aucun verrou de mois").toBe(0);
-    expect(mv.beginntImGeschlossenenMonat.ergebnis, "⑦ témoin contraire : un DÉBUT dans le mois clos refuse").toBe("refusé");
-    expect(mv.beginntImGeschlossenenMonat.motif).toMatch(/geschlossen/);
+    expect(mv.beginntImGeschlossenenMonat.ergebnis, "⑦ témoin : un DÉBUT dans le mois clos passe (Inhaber-Entscheid 28.10.2026)").toBe("accepté");
+    expect(mv.beginntImGeschlossenenMonat.vermerk, "⑦ … et il est NOTÉ").toEqual(["2026-11"]);
 
     // 12.10.2026 · LAUF 4 — LES SEPT ÉCHÉANCES DES FICHES ÉTRANGÈRES (J0-WELT.json, mesurées au
     // staging). L'oracle attend leurs sept avis `dokument_ablauf` : sans eux, la phase F les lirait
