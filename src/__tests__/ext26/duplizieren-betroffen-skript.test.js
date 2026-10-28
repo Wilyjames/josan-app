@@ -9,6 +9,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import process from "node:process";
 import { betroffen } from "../../../scripts/r3541/duplizieren-betroffen.mjs";
 import { emptyBlock, packWeek } from "../../lib/woche.js";
 
