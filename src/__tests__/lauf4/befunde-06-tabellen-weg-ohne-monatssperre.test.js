@@ -52,7 +52,7 @@ const S = await import("../../lib/storage.js");
 S.setDemo(true);
 const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/abschluss/repository.js");
-const { rechnungRepository, RECHNUNG_ZUORDNUNG_KEY } = await import("../../modules/ln/rechnungRepository.js");
+const { rechnungRepository } = await import("../../modules/ln/rechnungRepository.js");
 
 const SQL = readFileSync(new URL(
   "../../../supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql", import.meta.url), "utf8");
