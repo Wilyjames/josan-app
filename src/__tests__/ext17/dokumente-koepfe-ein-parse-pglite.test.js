@@ -430,7 +430,10 @@ describe("⑥ le geste du Mitarbeiter (20261030240200, variante A)", () => {
     const GARDE = "trg_15_app_state_ma_eigene";
     const zuschlag = [], voll = [], garde = [];
     try {
-      for (let k = 0; k <= 5; k++) {
+      // 28.10.2026 (EXT-34, 3.5.5) : médiane de 9 paires (5 avant) — la garde (≈ 1 ms) et le stand sont lus
+      // dans EXPLAIN ANALYZE, donc en horloge ; une paire dérangée par la charge ne fait plus la médiane.
+      // Bornes inchangées (0,5 × le calcul entier ; ancre 250 ms).
+      for (let k = 0; k <= 9; k++) {
         const i = (k * 37) % L.length;
         await db.exec(unsere);
         const n = await triggerZeiten("anna", L, i, geste(L[i], k));

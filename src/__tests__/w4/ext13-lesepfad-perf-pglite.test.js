@@ -46,6 +46,7 @@
 //  EXT13_BERICHT=<fichier.json> écrit les
 //  chiffres avant/après (deux bases) pour le RENDU.
 // ============================================================
+import { cpuMs } from "../_zeit.js";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import process from "node:process";
@@ -70,22 +71,21 @@ function geaendert(d, w, n) {
   return c;
 }
 
+// 28.10.2026 (EXT-34, 3.5.5) : les trois temps ci-dessous sont du temps CPU du processus (src/__tests__/_zeit.js),
+// plus l'horloge. Sous charge (plusieurs `npx vitest run` à la fois) fuelreq/ma « max » montait à 131 ms
+// (borne 100) alors que la porte ne coûte pas plus ; seul, vert. Les bornes (Ø < 20, max < 100,
+// < 3 × KV + 3, < 1,5 × part + 5) restent les mêmes ; ce qui change est l'unité.
 /** Le temps de l'appel de la porte, sous le compte, une clé. */
 const tuerZeit = (base, k, key) => als(base, k, async () => {
-  const t0 = performance.now();
-  const r = (await base.query("select quelle, octet_length(value) b from public.kv_tabellen_lesen(array[$1])", [key])).rows[0];
-  return { ms: performance.now() - t0, quelle: r && r.quelle, b: r && r.b };
+  const { ms, r } = await cpuMs(async () => (await base.query("select quelle, octet_length(value) b from public.kv_tabellen_lesen(array[$1])", [key])).rows[0]);
+  return { ms, quelle: r && r.quelle, b: r && r.b };
 });
 /** La référence : la lecture du mode kv (app_state sous la RLS du compte), même clé, même instant. */
 const kvZeit = (base, k, key) => als(base, k, async () => {
-  const t0 = performance.now();
-  await base.query("select value, version from public.app_state where key = $1", [key]);
-  return performance.now() - t0;
+  return (await cpuMs(() => base.query("select value, version from public.app_state where key = $1", [key]))).ms;
 });
 const eigenZeit = (base, k, key) => als(base, k, async () => {
-  const t0 = performance.now();
-  await base.query("select public.app_state_eigen_lesen($1)", [key]);
-  return performance.now() - t0;
+  return (await cpuMs(() => base.query("select public.app_state_eigen_lesen($1)", [key]))).ms;
 });
 
 /** Le geste mesuré, sur une base en tables : { "<d>/<compte>": { avg, max, quelle, n } } (+ la part en mode kv). */

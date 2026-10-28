@@ -30,6 +30,7 @@
 //      sous 0,6 × celui de la comparaison d'avant, MÊME passage ;
 //    · ancre absolue large (< 1 s) seulement contre une catastrophe.
 // ============================================================
+import { cpuMs } from "../_zeit.js";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import process from "node:process";
@@ -55,9 +56,9 @@ const dok = (i, groesse = 8000, extra = {}) => ({
 });
 const katalog = (n, groesse) => Array.from({ length: n }, (_, i) => dok(i, groesse));
 const schreiben = async (liste) => {
-  const t = performance.now();
-  await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(liste), KEY]);
-  return performance.now() - t;
+  // 28.10.2026 (EXT-34, 3.5.5) : temps CPU du processus (_zeit.js), plus l'horloge — sous charge l'horloge
+  // des deux côtés (mit/ohne) dérive ; seuils (0,6 ×, 1000 ms) inchangés, médiane de paires inchangée.
+  return (await cpuMs(() => admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(liste), KEY]))).ms;
 };
 /** Coût du déclencheur : min(UPDATE avec trg_95) − min(UPDATE sans), même valeur produite par `naechste`.
  *  28.10.2026 (suite complète sur integration/r34 : 22,4 ms sous charge, 0 seul) : un tour d'échauffement
