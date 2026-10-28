@@ -33,7 +33,8 @@ Alle drei Migrationen sind rein additiv. Es gibt kein REVOKE auf Bestehendes und
 ## Prüfungen
 
 - `npm run test:db`: 791/791. `node scripts/db-manifest.mjs vergleich`: 0 Abweichungen.
-- `src/__tests__/lauf4` + `design.*`: siehe RENDU-Kommentar.
+- `src/__tests__/lauf4` + `design.*` + 49 Chat-Dateien: 229 Dateien, 2602 Tests grün. `npm run build` grün.
+- Mutationsprobe `scripts/r355/ext32-mutationsprobe.sh`: EXIT=0, 14/14 (6 W2, 8 EXT-32).
 - Gezielt: 92 Dateien Verlauf/Dateien/Storage (1029 Tests); 576 Dateien rund um Notifications (8511 Tests).
 - Zeilen: `src/legacy/App.jsx` 22520, `src/styles.js` 21440, `src/lib/roles.js` 1901, alle unverändert. In Dateien mit LAUF-4-Registerzeilen (`verlauf.js`, `notifications/repository.js`, `chat/*`) sind die Änderungen zeilenneutral oder stehen am Dateiende.
 
