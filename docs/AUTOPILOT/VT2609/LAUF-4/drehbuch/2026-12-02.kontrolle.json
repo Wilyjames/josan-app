@@ -4243,7 +4243,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1008 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
@@ -4322,7 +4322,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1008 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -4426,7 +4426,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1008 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
    },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"

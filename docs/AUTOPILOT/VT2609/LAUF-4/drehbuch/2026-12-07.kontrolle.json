@@ -1115,9 +1115,93 @@
    }
   },
   {
-   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftElMarkeRepository.setzen#kontrolle",
+   "id": "2026-12-07|unterkunft|recht-entzogen|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T18:13",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#aufenthaltRepository.aufenthaltEntfernen (src/modules/unterkunft/aufenthaltEntfernen.js:28)",
+   "tor": "aufenthaltRepository.aufenthaltEntfernen",
+   "torOrt": "src/modules/unterkunft/aufenthaltEntfernen.js:28",
+   "eingabe": {
+    "id": "vt2609-uk-02",
+    "belegungId": "<id de la Belegung de m05 (von 2026-11-30) posée par unterkunftRepository.belegen>",
+    "grund": "LAUF 4, essai : Einsatz verschoben, Aufenthalt entfällt",
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
+     "ort": "Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "aufenthaltRepository.aufenthaltEntfernen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:54",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "unterkunft",
+     "bereich": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "kontrolle:aufenthaltRepository.aufenthaltEntfernen|LIVE RIGHT REMOVED",
+    "tor:aufenthaltRepository.aufenthaltEntfernen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Rita Falk, droit retiré dans la même session, tente aufenthaltRepository.aufenthaltEntfernen : refus",
+   "rezept": {
+    "schirm": "unterkunft",
+    "anker": [
+     "unterkunft.haeuser.karte.aufenthalt-entfernen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:578 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+   },
+   "nach": [
+    "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+    "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "unterkunft"
+    }
+   }
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftElMarkeRepository.setzen#kontrolle",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T18:14",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1201,7 +1285,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:14",
+   "uhr": "2026-12-07T18:15",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1286,7 +1370,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:15",
+   "uhr": "2026-12-07T18:16",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1386,7 +1470,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:16",
+   "uhr": "2026-12-07T18:17",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1472,7 +1556,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:17",
+   "uhr": "2026-12-07T18:18",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1552,7 +1636,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:18",
+   "uhr": "2026-12-07T18:19",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1641,7 +1725,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:19",
+   "uhr": "2026-12-07T18:20",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1726,7 +1810,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:20",
+   "uhr": "2026-12-07T18:21",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1810,7 +1894,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRegelnRepository.setzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:21",
+   "uhr": "2026-12-07T18:22",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1896,7 +1980,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.aendern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:22",
+   "uhr": "2026-12-07T18:23",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1986,7 +2070,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.anlegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:23",
+   "uhr": "2026-12-07T18:24",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2083,7 +2167,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:24",
+   "uhr": "2026-12-07T18:25",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2177,7 +2261,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungAendern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:25",
+   "uhr": "2026-12-07T18:26",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2266,7 +2350,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungWiederOeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:26",
+   "uhr": "2026-12-07T18:27",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2353,7 +2437,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.freigeben#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:27",
+   "uhr": "2026-12-07T18:28",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2439,7 +2523,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.loeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:28",
+   "uhr": "2026-12-07T18:29",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2518,7 +2602,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.nachfassBestaetigen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:29",
+   "uhr": "2026-12-07T18:30",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2604,7 +2688,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.tagSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:30",
+   "uhr": "2026-12-07T18:31",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2685,7 +2769,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungErfassen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:31",
+   "uhr": "2026-12-07T18:32",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2777,7 +2861,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:32",
+   "uhr": "2026-12-07T18:33",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2864,7 +2948,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.aendern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:33",
+   "uhr": "2026-12-07T18:34",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2939,7 +3023,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.anlegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:34",
+   "uhr": "2026-12-07T18:35",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3033,7 +3117,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.beenden#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:35",
+   "uhr": "2026-12-07T18:36",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3120,7 +3204,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.stornieren#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:36",
+   "uhr": "2026-12-07T18:37",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3202,7 +3286,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:37",
+   "uhr": "2026-12-07T18:38",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3288,7 +3372,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.erfassen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:38",
+   "uhr": "2026-12-07T18:39",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3379,7 +3463,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.klaerung#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:39",
+   "uhr": "2026-12-07T18:40",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3462,7 +3546,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.korrigieren#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:40",
+   "uhr": "2026-12-07T18:41",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3550,7 +3634,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.loeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:41",
+   "uhr": "2026-12-07T18:42",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3635,7 +3719,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:42",
+   "uhr": "2026-12-07T18:43",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3723,7 +3807,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planErzeugen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:43",
+   "uhr": "2026-12-07T18:44",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3806,7 +3890,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.aendern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:44",
+   "uhr": "2026-12-07T18:45",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3887,7 +3971,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.anlegen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:45",
+   "uhr": "2026-12-07T18:46",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -3978,7 +4062,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.beenden#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:46",
+   "uhr": "2026-12-07T18:47",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -4064,7 +4148,7 @@
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:47",
+   "uhr": "2026-12-07T18:48",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -4150,7 +4234,7 @@
   {
    "id": "2026-12-07|master|rechte-rueckgabe|unterkunft|unterkunft#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:48",
+   "uhr": "2026-12-07T18:49",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -4197,6 +4281,7 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
+    "2026-12-07|unterkunft|recht-entzogen|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
     "2026-12-07|unterkunft|recht-entzogen|unterkunftElMarkeRepository.setzen#kontrolle",
     "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
     "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
@@ -4237,7 +4322,7 @@
   {
    "id": "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:49",
+   "uhr": "2026-12-07T18:50",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -4287,7 +4372,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|bestaetigungNamenRepository.umhaengen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:50",
+   "uhr": "2026-12-07T18:51",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4355,7 +4440,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenBestaetigen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:51",
+   "uhr": "2026-12-07T18:52",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4446,7 +4531,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenZuruecknehmen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:52",
+   "uhr": "2026-12-07T18:53",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4532,7 +4617,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltung.dokumentRegelSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:53",
+   "uhr": "2026-12-07T18:54",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4612,7 +4697,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:54",
+   "uhr": "2026-12-07T18:55",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4688,7 +4773,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:55",
+   "uhr": "2026-12-07T18:56",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4769,7 +4854,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:56",
+   "uhr": "2026-12-07T18:57",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4855,7 +4940,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentPruefen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:57",
+   "uhr": "2026-12-07T18:58",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -4933,7 +5018,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:58",
+   "uhr": "2026-12-07T18:59",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5018,7 +5103,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T18:59",
+   "uhr": "2026-12-07T19:00",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5105,7 +5190,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:00",
+   "uhr": "2026-12-07T19:01",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5191,7 +5276,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:01",
+   "uhr": "2026-12-07T19:02",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5275,7 +5360,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:02",
+   "uhr": "2026-12-07T19:03",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5363,7 +5448,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:03",
+   "uhr": "2026-12-07T19:04",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5450,7 +5535,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:04",
+   "uhr": "2026-12-07T19:05",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5539,7 +5624,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.funktionenSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:05",
+   "uhr": "2026-12-07T19:06",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5630,7 +5715,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:06",
+   "uhr": "2026-12-07T19:07",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5707,7 +5792,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:07",
+   "uhr": "2026-12-07T19:08",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5799,7 +5884,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:08",
+   "uhr": "2026-12-07T19:09",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5878,7 +5963,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.medizinischOeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:09",
+   "uhr": "2026-12-07T19:10",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -5962,7 +6047,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:10",
+   "uhr": "2026-12-07T19:11",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6049,7 +6134,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:11",
+   "uhr": "2026-12-07T19:12",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6134,7 +6219,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:12",
+   "uhr": "2026-12-07T19:13",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6222,7 +6307,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:13",
+   "uhr": "2026-12-07T19:14",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6308,7 +6393,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLiefern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:14",
+   "uhr": "2026-12-07T19:15",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6391,7 +6476,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:15",
+   "uhr": "2026-12-07T19:16",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6476,7 +6561,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:16",
+   "uhr": "2026-12-07T19:17",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6565,7 +6650,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:17",
+   "uhr": "2026-12-07T19:18",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6651,7 +6736,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:18",
+   "uhr": "2026-12-07T19:19",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6737,7 +6822,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungLoeschen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:19",
+   "uhr": "2026-12-07T19:20",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6822,7 +6907,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:20",
+   "uhr": "2026-12-07T19:21",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6911,7 +6996,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungWiederherstellen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:21",
+   "uhr": "2026-12-07T19:22",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -6997,7 +7082,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:22",
+   "uhr": "2026-12-07T19:23",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7083,7 +7168,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:23",
+   "uhr": "2026-12-07T19:24",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7178,7 +7263,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:24",
+   "uhr": "2026-12-07T19:25",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7257,7 +7342,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:25",
+   "uhr": "2026-12-07T19:26",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7352,7 +7437,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubStornieren#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:26",
+   "uhr": "2026-12-07T19:27",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7438,7 +7523,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVerbuchen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:27",
+   "uhr": "2026-12-07T19:28",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7525,7 +7610,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:28",
+   "uhr": "2026-12-07T19:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7611,7 +7696,7 @@
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:29",
+   "uhr": "2026-12-07T19:30",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7696,7 +7781,7 @@
   {
    "id": "2026-12-07|master|rechte-rueckgabe|verwaltung|verwaltung#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:30",
+   "uhr": "2026-12-07T19:31",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -7788,7 +7873,7 @@
   {
    "id": "2026-12-07|fuhrpark|ohne-v1|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:31",
+   "uhr": "2026-12-07T19:32",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -7865,7 +7950,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-v1|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:32",
+   "uhr": "2026-12-07T19:33",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -7942,7 +8027,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-v1|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:33",
+   "uhr": "2026-12-07T19:34",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8027,7 +8112,7 @@
   {
    "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:34",
+   "uhr": "2026-12-07T19:35",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -8097,7 +8182,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m2|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:35",
+   "uhr": "2026-12-07T19:36",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8165,7 +8250,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:36",
+   "uhr": "2026-12-07T19:37",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8231,7 +8316,7 @@
   {
    "id": "2026-12-07|teamleiter|ohne-m2|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:37",
+   "uhr": "2026-12-07T19:38",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -8303,7 +8388,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-m3|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:38",
+   "uhr": "2026-12-07T19:39",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8362,7 +8447,7 @@
   {
    "id": "2026-12-07|verwaltung|monat-zu|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:39",
+   "uhr": "2026-12-07T19:40",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8430,7 +8515,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-g3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:40",
+   "uhr": "2026-12-07T19:41",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8496,7 +8581,7 @@
   {
    "id": "2026-12-07|gf|veraltet|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:41",
+   "uhr": "2026-12-07T19:42",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8589,7 +8674,7 @@
   {
    "id": "2026-12-07|fuhrpark|ohne-w0|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:42",
+   "uhr": "2026-12-07T19:43",
    "akteur": {
     "profil": "fuhrpark",
     "konto": "p-rolle-fuhrpark"
@@ -8671,7 +8756,7 @@
   {
    "id": "2026-12-07|teamleiter|ohne-grund|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:43",
+   "uhr": "2026-12-07T19:44",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -8746,7 +8831,7 @@
   {
    "id": "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:44",
+   "uhr": "2026-12-07T19:45",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -8833,7 +8918,7 @@
   {
    "id": "2026-12-07|gf|veraltet|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:45",
+   "uhr": "2026-12-07T19:46",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -8930,7 +9015,7 @@
   {
    "id": "2026-12-07|verwaltung|ohne-g3|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:46",
+   "uhr": "2026-12-07T19:47",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -8989,7 +9074,7 @@
   {
    "id": "2026-12-07|gf|veraltet|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:47",
+   "uhr": "2026-12-07T19:48",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9070,7 +9155,7 @@
   {
    "id": "2026-12-07|einsatzleiter|ohne-w0|materialRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:48",
+   "uhr": "2026-12-07T19:49",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -9145,7 +9230,7 @@
   {
    "id": "2026-12-07|gf|veraltet|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:49",
+   "uhr": "2026-12-07T19:50",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -9240,7 +9325,7 @@
   {
    "id": "2026-12-07|einsatzleiter|ohne-w0|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:50",
+   "uhr": "2026-12-07T19:51",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -9323,7 +9408,7 @@
   {
    "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
    "tag": "2026-12-07",
-   "uhr": "2026-12-07T19:51",
+   "uhr": "2026-12-07T19:52",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"

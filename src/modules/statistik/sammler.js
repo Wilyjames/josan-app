@@ -31,7 +31,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
 import { artikelStand } from "../material/logic.js";
-import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben } from "../kraftstoff/logic.js";
+import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
 
 const zahl = (x) => (x == null || x === "" || isNaN(+x) ? 0 : +x);
@@ -316,11 +316,14 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       vorschuss,
       belegBetrag: kontrolliert,
       belegDifferenz: differenz,
-      datum: tag(a.createdAt),
+      datum: tag(anfrageZeitpunkt(a)),   // R3.4 K2 : le jour de la SCHICHT (sinon du dépôt), jamais celui de l'envoi
       // Sans chantier identifié, la dépense est pauschale (Wortlaut §64).
       baustelle,
+      // R3.4 S3 : le chantier est décidé À LA SOURCE (Zuordnung du Tankbeleg libérée, sinon la Schicht de la
+      // demande) — la Kosten-Zuordnung le dit « automatisch zugeordnet » au lieu d'un « Vorschlag offen ».
+      zuordnung: baustelle ? "automatisch" : null,
       anr: clean(a.anr) || null,
-      quelle: "kraftstoff_anfrage", quelleId: a.id,
+      quelle: "kraftstoff_anfrage", quelleId: a.id, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : Flottenkraftstoff sans chantier → réparti par jours du véhicule (fuhrpark/kostenAnteil.js)
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
     // DÉCISION 33 — LA CORRECTION EST UNE POSITION À ELLE, DATÉE DU CONTRÔLE.
@@ -337,8 +340,9 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       belegDifferenz: differenz,
       // LE JOUR DU CONTRÔLE, jamais celui de l'Anfrage : c'est toute la
       // décision 33.
-      datum: pruefTag(a.id) || tag(a.createdAt),
+      datum: pruefTag(a.id) || tag(anfrageZeitpunkt(a)),
       baustelle,
+      zuordnung: baustelle ? "automatisch" : null,   // R3.4 S3
       anr: clean(a.anr) || null,
       quelle: "kraftstoff_belegdifferenz", quelleId: a.id,
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
@@ -444,6 +448,33 @@ function monateImBereich(von, bis, bisMonat) {
   return out;
 }
 
+// R3.4 S2 : import séparé, loin de la ligne 34 que le lot Kraftstoff touche.
+import { naechteImMonat } from "../unterkunft/logic.js";
+
+// ------------------------------------------------------------
+//  28.10.2026 · R3.4 S2 — LE LOYER DE NOVEMBRE N'EXISTAIT PAS.
+//  Test d'écran (Staging) : maison 600 €/Monat, versement de novembre saisi,
+//  Andrei deux nuits sur ECRAN-TEST le 03.11 — et AUCUN euro d'Unterkunft
+//  dans la Rentabilität 2026. `bisMonat` valait le mois COURANT (2026-10) :
+//  un mois futur ne naissait jamais, même documenté. L'horizon s'étend
+//  désormais au dernier mois qu'une Zuordnung (von/bis) ou un versement
+//  touche — un mois futur entre seulement quand une donnée le nomme.
+// ------------------------------------------------------------
+export function unterkunftHorizont({ heute = new Date(), zuordnungen = [], zahlungen = [], unterkunft = null } = {}) {
+  const d = heute instanceof Date ? heute : new Date(heute);
+  let max = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  const nimm = (x) => {
+    const m = clean(x).slice(0, 7);
+    if (/^\d{4}-\d{2}$/.test(m) && m > max) max = m;
+  };
+  for (const z of zuordnungen || []) if (z) { nimm(z.von); nimm(z.bis); }
+  // …et les Belegungen legacy, la forme qu'écrit « + einquartieren ».
+  for (const u of (unterkunft && unterkunft.unterkuenfte) || [])
+    for (const b of (u && u.belegungen) || []) if (b) { nimm(b.von); nimm(b.bis); }
+  for (const z of zahlungen || []) if (z && zahl(z.betragIst) > 0) nimm(z.monat);
+  return max;
+}
+
 export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
   unterkunftZuordnungen = [], unterkunftVertraege = [], unterkunftZahlungen = [] } = {}) {
   if (!bisMonat) return [];
@@ -486,7 +517,11 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     // Konzept 07.08 §14 : des Zuordnungen actives ce mois-ci ? Le coût
     // s'éclate PAR BAUSTELLE (part stable par zuordnungId), et le
     // Leerstand reste une position VISIBLE, jamais répartie en douce.
-    const teilung = aufteilungJeBaustelle({ unterkunft: u,
+    // R3.4 S2 (28.10.2026) : la part de chaque Baustelle suit ses NUITS-
+    // PLACES du mois (têtes × nuits), plus le seul nombre de têtes — deux
+    // nuits sur ECRAN-TEST ne pèsent pas autant qu'un mois plein ailleurs.
+    // La part utilisée (nuits-places ÷ capacité × nuits du mois) ne change pas.
+    const teilung = aufteilungJeBaustelle({ unterkunft: u, methode: "naechte",
       zuordnungen: unterkunftZuordnungen, monat, vertraege, kosten: betrag });
     if (teilung.teile.length) {
       for (const t of teilung.teile) {
@@ -519,7 +554,66 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         });
       return;
     }
-    // Sans Zuordnung : le regard historique — une position par mois,
+    // ------------------------------------------------------------
+    //  28.10.2026 · R3.4 S2 — LES NUITS D'ANDREI ÉTAIENT DES BELEGUNGEN.
+    //  « + einquartieren » / « Haus zuordnen » n'écrivent qu'une Belegung
+    //  legacy {maId, name, von, bis} sur la maison, SANS Baustelle (lot
+    //  Écran-Fixes, 28.10). Le mois partait donc ENTIER sur le chantier de la
+    //  fiche (ou en pauschal). Désormais, un mois qui porte des Belegungen se
+    //  partage comme le §13 le dit pour les Zuordnungen : chaque Belegung
+    //  prend ses NUITS-PLACES (nuits ÷ (places × nuits du mois)), le reste est
+    //  Leerstand, VISIBLE et non réparti. La Baustelle de chaque Belegung se
+    //  déduit des Schichten de la personne dans la période
+    //  (`unterkunftBelegungenAufloesen`, au calcul de la Rentabilität) ; à
+    //  défaut, celle de la fiche ; à défaut, le modèle décide.
+    //  Sans capacité connue, les Belegungen se partagent le loyer entier.
+    // ------------------------------------------------------------
+    const monatsBelegungen = ((u && u.belegungen) || [])
+      .map((b) => ({ b, n: b ? naechteImMonat(b.von, b.bis, monat) : 0 })).filter((x) => x.n > 0);
+    if (monatsBelegungen.length) {
+      const kap = zahl(u.plaetze);
+      const nMonat = naechteImMonat(`${monat}-01`, null, monat) || 30;
+      const summeN = monatsBelegungen.reduce((a, x) => a + x.n, 0);
+      const nenner = kap > 0 ? Math.max(kap * nMonat, summeN) : summeN;
+      const gesamtCt = Math.round(zahl(betrag) * 100);
+      let kumN = 0, verteiltCt = 0;
+      const tageMonat = String(nMonat).padStart(2, "0");
+      for (const { b, n } of monatsBelegungen) {
+        const vorher = Math.round(gesamtCt * kumN / nenner);
+        kumN += n;
+        const teilCt = Math.round(gesamtCt * kumN / nenner) - vorher;
+        verteiltCt += teilCt;
+        if (!(teilCt > 0)) continue;
+        const von = clean(b.von).slice(0, 10), bis = clean(b.bis).slice(0, 10);
+        out.push({
+          id: `${vorsatz}belegung:${clean(b.id) || clean(b.maId) || clean(b.name)}:${monat}`,
+          kategorie: "unterkunft",
+          bezeichnung: `Unterkunft ${name} · ${monat} · ${n} ${n === 1 ? "Nacht" : "Nächte"}${zusatz}`,
+          betrag: teilCt / 100,
+          datum: monat + "-01", monatsposten: true,
+          baustelle: clean(u.baustelle) || null,
+          belegung: { maId: clean(b.maId) || null, name: clean(b.name) || null, naechte: n,
+            von: von && von > `${monat}-01` ? von : `${monat}-01`,
+            bis: bis && bis < `${monat}-${tageMonat}` ? bis : `${monat}-${tageMonat}` },
+          quelle: "unterkunft", quelleId: u.id,
+          erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+        });
+      }
+      const leerCt = gesamtCt - verteiltCt;
+      if (leerCt > 0)
+        out.push({
+          id: `${vorsatz}leerstand:${u.id}:${monat}`,
+          kategorie: "unterkunft",
+          bezeichnung: `Leerstand ${name} · ${monat}${zusatz}`,
+          betrag: leerCt / 100,
+          datum: monat + "-01", monatsposten: true,
+          baustelle: null, leerstand: true, wirkung: "nicht_umlegen",
+          quelle: "unterkunft", quelleId: u.id,
+          erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
+        });
+      return;
+    }
+    // Sans Zuordnung ni Belegung : le regard historique — une position par mois,
     // rattachée au chantier NOMMÉ par le logement (règle du plus précis).
     out.push({
       id: `${vorsatz}${u.id}:${monat}`,
@@ -589,6 +683,54 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
       baustelle: "", belegungen: [], zahlungen: [] });
   }
 
+  return out;
+}
+
+// ------------------------------------------------------------
+//  R3.4 S2 — LA BAUSTELLE D'UNE BELEGUNG, LUE DANS LES SCHICHTEN.
+//  Une position `belegung` (ci-dessus) se partage entre les Baustellen où la
+//  personne a travaillé pendant sa Belegung, au prorata de ses Schichten ;
+//  la position garde son Baustelle de repli quand aucune Schicht ne la nomme.
+//  La part trouvée est `zuordnung: "automatisch"` : la source l'a fixée.
+//  Pur : l'appelant passe les Einsätze (buildGeld().all).
+// ------------------------------------------------------------
+const einsatzTag = (d) => {
+  if (typeof d === "string") return d.slice(0, 10);
+  const x = d instanceof Date ? d : null;
+  return x && !isNaN(x) ? `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}` : "";
+};
+export function unterkunftBelegungenAufloesen(positionen = [], einsaetze = []) {
+  const out = [];
+  for (const kp of positionen || []) {
+    const b = kp && kp.belegung;
+    if (!b) { out.push(kp); continue; }
+    const name = clean(b.name).toLowerCase();
+    const je = new Map();
+    for (const e of einsaetze || []) {
+      if (!e || (e.wirk && e.wirk.zaehlt === false)) continue;
+      const wer = (b.maId && clean(e.maId) === b.maId) || (!b.maId && name && clean(e.name).toLowerCase() === name)
+        || (b.maId && !clean(e.maId) && name && clean(e.name).toLowerCase() === name);
+      if (!wer) continue;
+      const t = einsatzTag(e.date);
+      if (!t || t < b.von || t > b.bis) continue;
+      const bs = clean(e.baustelle);
+      if (!bs || bs === "—") continue;
+      je.set(bs, (je.get(bs) || 0) + 1);
+    }
+    if (!je.size) { out.push(kp); continue; }
+    const ziele = [...je.keys()].sort();
+    const gesamt = ziele.reduce((a, k) => a + je.get(k), 0);
+    const gesamtCt = Math.round(zahl(kp.betrag) * 100);
+    let kum = 0;
+    for (const bs of ziele) {
+      const vorher = Math.round(gesamtCt * kum / gesamt);
+      kum += je.get(bs);
+      const teilCt = Math.round(gesamtCt * kum / gesamt) - vorher;
+      out.push({ ...kp, id: ziele.length > 1 ? `${kp.id}:${bs}` : kp.id, betrag: teilCt / 100,
+        baustelle: bs, zuordnung: "automatisch",
+        bezeichnung: `${kp.bezeichnung} (${bs})` });
+    }
+  }
   return out;
 }
 

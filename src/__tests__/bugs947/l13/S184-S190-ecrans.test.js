@@ -81,7 +81,8 @@ describe("S188-7 / S188-8 — le chantier lu est celui de la LIGNE, partout", ()
     ]) expect(WIRT, String(motif)).toMatch(motif);
     // Et les listes de dependances suivent, sinon le memo garderait l ancien.
     expect(WIRT).toMatch(/\[kostenPositionen, selEff\]/);
-    expect(WIRT).toMatch(/\[forderungen, kostenPositionen, selEff, achse\]/);
+    // R3.4 S1 : la série lit `zeile` (kostenJeTag), plus les seules positions.
+    expect(WIRT).toMatch(/\[forderungen, zeile, selEff, achse\]/);
     expect(WIRT).toMatch(/\[qB\.data, selEff\]/);
     // L ancienne forme a disparu de ces cinq endroits.
     expect(WIRT).not.toMatch(/clean\(k\.baustelle\) === clean\(sel\)\)/);

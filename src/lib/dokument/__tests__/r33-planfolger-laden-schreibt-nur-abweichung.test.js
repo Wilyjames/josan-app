@@ -27,9 +27,10 @@ const { dokumentAblage, DOKUMENTE_KEY } = await import("../ablage.js");
 const { planFolgen } = await import("../planFolger.js");
 const { emptyBlock } = await import("../../woche.js");
 const { demoData } = await import("../../demoData.js");
+const { _einmalJeTabVergessen } = await import("../einmalJeTab.js");
 
 const data = demoData();
-const laden = async (d = data) => { zaehler.geschrieben = 0; const b = await planFolgen(d, { ablage: dokumentAblage, von: "Test" }); return { b, n: zaehler.geschrieben }; };
+const laden = async (d = data) => { zaehler.geschrieben = 0; _einmalJeTabVergessen(); /* R3.4 : un chargement = un onglet neuf */ const b = await planFolgen(d, { ablage: dokumentAblage, von: "Test" }); return { b, n: zaehler.geschrieben }; };
 const katalog = () => { const v = MEM[DOKUMENTE_KEY]; return Array.isArray(v) ? v : (typeof v === "string" ? JSON.parse(v) : []); };
 
 beforeEach(async () => {
@@ -70,7 +71,9 @@ describe("R3.3 P2 · planFolger au chargement : seul un écart réel s'écrit", 
     const w = weeks.find((x) => x && Array.isArray(x.blocks) && x.blocks.some((b) => b && Array.isArray(b.days) && b.days.some((d) => d && d.uhrzeit)));
     const b = w.blocks.find((x) => x && Array.isArray(x.days) && x.days.some((d) => d && d.uhrzeit));
     const i = b.days.findIndex((d) => d && d.uhrzeit);
-    b.days[i] = { ...b.days[i], uhrzeit: "06:00 - 16:30" };
+    // R3.4 · 27.10.2026 : un vrai changement du plan porte sa date (writeWeek, planStandStempeln) ;
+    // sans elle, la dérivation seule n'écrit plus rien.
+    b.days[i] = { ...b.days[i], uhrzeit: "06:00 - 16:30", stand: { am: "2099-01-01T08:00:00.000Z", von: "Petra Plan" } };
     const geaendert = { ...data, weeks };
     const r = await laden(geaendert);
     expect(r.n).toBeGreaterThan(0);

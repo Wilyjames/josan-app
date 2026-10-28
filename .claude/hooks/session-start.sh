@@ -45,6 +45,27 @@ bauen_wenn_noetig() {
   return 0
 }
 
+# Le clone du cloud est SUPERFICIEL (50 commits). Une vingtaine d'essais
+# (harmonie-*, compteurs-neufs, imports-pass, modelle-im-journal,
+# t10-gs-rueckweg) lisent une ancre figée par `git show <sha>:<chemin>` ou
+# cherchent « Wortlaut 548 » au journal : sur un clone superficiel, autant de
+# FAUX rouges (« fatal: invalid object name »). EXT-07, 28.10.2026 : on
+# complète l'histoire une fois par fenêtre ; déjà complète, on ne fait rien.
+# Un échec réseau n'arrête pas la session, il est dit.
+histoire_complete() {
+  if [ "$(git rev-parse --is-shallow-repository 2>/dev/null)" != "true" ]; then
+    return 0
+  fi
+  echo "session-start : git fetch --unshallow (clone superficiel, sinon ~20 faux rouges)…"
+  if git fetch --unshallow --quiet origin; then
+    echo "session-start : histoire complète."
+  else
+    echo "session-start : unshallow en ECHEC — les essais à ancre git seront rouges SANS etre un defaut d'app."
+  fi
+  return 0
+}
+histoire_complete
+
 # Déjà installé et au verrou : rien à faire.
 if [ -f node_modules/.package-lock.json ] && [ -d node_modules/vitest ] \
    && [ ! package-lock.json -nt node_modules/.package-lock.json ]; then

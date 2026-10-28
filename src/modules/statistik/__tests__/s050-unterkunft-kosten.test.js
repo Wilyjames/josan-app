@@ -44,11 +44,17 @@ describe("S-050 · le loyer arrive entier, et une seule fois", () => {
   const ZS = [Z("z1", "FINALTEST-BAU-001", 3, "2026-08-11"),
     Z("z2", "FINALTEST-BAU-002", 2, "2026-08-17")];
 
-  it("① le cas mesuré : 450 · 300 · 2250", () => {
+  // R3.4 S2 (28.10.2026) : la part de chaque Baustelle suit ses NUITS-PLACES
+  // (3 × 21 contre 2 × 15), plus les seules têtes (3 contre 2 → 450 · 300).
+  // La part utilisée (750) et le Leerstand (2250) ne bougent pas.
+  // ENTSCHEID DU PROPRIÉTAIRE (28.10.2026) : coûts par nuits-lits et par
+  // Baustelle ; le Leerstand reste visible et n'est imputé à personne. S-050
+  // (partage par têtes) est remplacé.
+  it("① le cas mesuré : 508,06 · 241,94 · 2250 (nuits-places, R3.4 S2)", () => {
     const p = lauf(ZS);
     const par = Object.fromEntries(p.map((x) => [x.baustelle || "leerstand", x.betrag]));
-    expect(par["FINALTEST-BAU-001"]).toBe(450);
-    expect(par["FINALTEST-BAU-002"]).toBe(300);
+    expect(par["FINALTEST-BAU-001"]).toBe(508.06);
+    expect(par["FINALTEST-BAU-002"]).toBe(241.94);
     expect(par.leerstand).toBe(2250);
   });
 

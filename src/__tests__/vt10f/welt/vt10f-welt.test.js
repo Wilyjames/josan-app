@@ -470,7 +470,7 @@ describe("§2 oracle · Erlös 52 000 · Kosten 36 000 · Ergebnis +16 000", () 
       expect(E2(z.gewinn), `${key} gewinn`).toBe(E2(z.erloes - z.kosten));
       expect(E2(z.gewinn), `${key} gewinn (oracle)`).toBe(o.gewinn);
       expect(z.marge, `${key} marge`).toBe(o.marge);
-      expect(E2(z.lohn + z.kraftstoff + z.material + z.sonstige + z.pauschalUmlage),
+      expect(E2(z.lohn + z.kraftstoff + z.material + z.unterkunft + z.sonstige + z.pauschalUmlage),
         `${key} : les colonnes doivent faire le total`).toBe(E2(z.kosten));
     }
     const s = W.rent.summe;

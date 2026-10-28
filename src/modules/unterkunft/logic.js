@@ -1974,3 +1974,83 @@ export function kuendigungsEmpfehlung(u, zuordnungen = [], vertraege = [],
       + (unnoetigKosten > 0 ? ` · sonst ${euro(unnoetigKosten)} unnötig` : "")
       + (verpasst ? " — Frist bereits verstrichen" : "") };
 }
+
+// ============================================================
+//  R34 · U3 (Écran-Test, 27.10) — « 600 €/Monat gespeichert (sichtbar unter
+//  „Ändern“), aber NICHT auf der Hauskarte ». La carte lisait le loyer
+//  d'AUJOURD'HUI (`monatsKostenAm`, n°150 : hors de sa vie une maison ne
+//  coûte rien) : un bail qui commence en novembre valait 0 le 27.10, et la
+//  pastille se taisait. Le coût du jour reste 0 — c'est juste pour les
+//  alertes — mais la carte DIT le loyer convenu, et depuis quand il court.
+// ============================================================
+/** `{ betrag, ab }` : le loyer à afficher sur la carte. `ab` = null quand il
+ *  court déjà, sinon le premier jour où il courra. `null` sans loyer connu. */
+export function mieteAnzeige(u, vertraege = null, datum = new Date()) {
+  const heute = tag(datum);
+  const jetzt = monatsKostenAm(u, vertraege, heute);
+  if (jetzt > 0) return { betrag: jetzt, ab: null };
+  const kuenftig = (vertraege || []).filter((v) => v && v.unterkunftId === (u && u.id)
+    && !vertragStorniert(v) && tag(v.von) && tag(v.von) > heute)
+    .sort((a, b) => tag(a.von).localeCompare(tag(b.von)))[0];
+  if (kuenftig) {
+    const b = R2((+kuenftig.betrag || 0) + (+kuenftig.nebenkosten || 0));
+    if (b > 0) return { betrag: b, ab: tag(kuenftig.von) };
+  }
+  const legacy = R2(+(u && u.kostenMonat) || 0);
+  if (legacy <= 0) return null;
+  const ab = tag(u && u.vertragsBeginn) || (aktivAb(u) ? `${aktivAb(u)}-01` : "");
+  return { betrag: legacy, ab: ab && ab > heute ? ab : null };
+}
+
+// ============================================================
+//  R34 · U5 (Écran-Test, 27.10) — « le Mitarbeiter ne voit NULLE PART son
+//  logement à venir ». Le profil ne lisait qu'aujourd'hui (`maUnterkunftAm`
+//  au jour J), et la carte de la Schicht en KW45 ne disait ni maison, ni
+//  adresse, ni contact. La même comparaison que `maUnterkunftAm` (id OU nom)
+//  sert les deux lectures ; aucun chiffre d'argent (Konzept 07.08 §10).
+// ============================================================
+/** Les séjours de la personne qui ne sont PAS ceux d'aujourd'hui et ne sont
+ *  pas finis : ceux qui commencent après `heute`, triés par début. */
+export function kommendeAufenthalte(unterkuenfte, { maId = "", name = "" } = {}, heute = new Date()) {
+  const t = tag(heute);
+  const id = clean(maId), nm = clean(name);
+  const aus = [];
+  for (const u of unterkuenfte || []) {
+    for (const b of (u && u.belegungen) || []) {
+      if (!b || !b.von) continue;
+      const meins = (id && b.maId === id) || (nm && gleicherName(b.name, nm));
+      if (meins && tag(b.von) > t) aus.push({ unterkunft: u, belegung: b });
+    }
+  }
+  return aus.sort((a, b) => tag(a.belegung.von).localeCompare(tag(b.belegung.von)));
+}
+
+// ============================================================
+//  R34 · Unterkunft (Écran-Test, 27.10) — « „+ einquartieren“ ne se voit
+//  qu'après rechargement („1 Änderung wartet“) ». L'écran attendait que
+//  l'écriture atteigne le serveur. Le séjour se pose d'abord dans la liste en
+//  cache, marqué `vorlaeufig`, et l'écran le retire si la porte refuse.
+// ============================================================
+/** Les maisons avec les séjours provisoires `vorlaeufige` ([{unterkunftId,
+ *  belegung}]) que le serveur ne porte pas ENCORE — reconnus par leur clef
+ *  de geste (`clientRequestId`). Dès que la lecture les contient, le
+ *  provisoire s'efface de lui-même : pas de doublon, pas de nettoyage. */
+export function mitVorlaeufigenBelegungen(unterkuenfte, vorlaeufige = []) {
+  if (!Array.isArray(unterkuenfte) || !Array.isArray(vorlaeufige) || !vorlaeufige.length) return unterkuenfte;
+  return unterkuenfte.map((u) => {
+    if (!u) return u;
+    const da = new Set((u.belegungen || []).map((b) => b && b.clientRequestId).filter(Boolean));
+    const neu = vorlaeufige.filter((v) => v && v.unterkunftId === u.id && v.belegung
+      && !(v.belegung.clientRequestId && da.has(v.belegung.clientRequestId)));
+    if (!neu.length) return u;
+    return { ...u, belegungen: [...(u.belegungen || []), ...neu.map((v) => ({ ...v.belegung,
+      id: `vorlaeufig:${v.belegung.clientRequestId}`, vorlaeufig: true }))] };
+  });
+}
+
+/** Les provisoires encore utiles : ceux que la lecture ne porte pas encore. */
+export function offeneVorlaeufige(unterkuenfte, vorlaeufige = []) {
+  const da = new Set((unterkuenfte || []).flatMap((u) => ((u && u.belegungen) || [])
+    .map((b) => b && b.clientRequestId)).filter(Boolean));
+  return (vorlaeufige || []).filter((v) => v && v.belegung && !da.has(v.belegung.clientRequestId));
+}

@@ -226,7 +226,7 @@ export const QUELLEN_REGISTER = Object.freeze({
           schreiber: [{ wer: "tables.tabelleSenden", bedingung: "read_from=tables" }],
           // Plan KV étape 3 : la copie tombe quand read_from["notifications:kv"] = "aus" (kvAus).
           kopie: "kv:state:notifv2 (kv.sende) — entfällt bei kvAus(\"notifications\")", topic: [KV_RT, "user:<id>"] },
-        code: [{ datei: "src/modules/notifications/repository.js", muster: "const srv = await tables\\.tabelleSenden\\(\\[n\\]\\);" },
+        code: [{ datei: "src/modules/notifications/repository.js", muster: "const srv = await senden\\(\\[n\\], \\(\\) => tables\\.tabelleSenden\\(\\[n\\]\\)\\);" },
           { datei: "src/modules/notifications/repository.js", muster: "if \\(kvAus\\(\"notifications\"\\)\\) \\{\\n        const m = ohneKvMeldung\\(n\\);" }],
       },
       // Les sentinelles se relisent au magasin (n°266) — sauf sous kvAus, où
