@@ -465,7 +465,7 @@ import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 import { kraftstoffOffenZahl, belegeFehlenZahl, adresseHinweis } from "../modules/kraftstoff/index.js";
 import { unterkunftFehltListe, UnterkunftWaechter } from "../modules/unterkunft/index.js";
 import FgSchichtIndikator from "../modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx";
-import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, fahrtNachPlanaenderungListe, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, fgPlanGeaendert, planEintraegeAm, fahrtNachPlanaenderungListe, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
 import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from "../modules/durchfuehrung/abschluss.js";
@@ -20054,7 +20054,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       {/* Konzept FG 07.08 §12 : le Mitarbeiter voit SA Fahrgemeinschaft —
           Treffpunkt, heure, conducteur/passagers. Jamais les coûts internes
           ni les adresses privées des autres. */}
-      {tab==="profil"&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast} nurLesen={nurLesen}/>}
+      {tab==="profil"&&<MaFahrgemeinschaftPanel me={me} name={name} toast={toast} nurLesen={nurLesen} weeks={data.weeks}/>}
     </div>
     {maSuche&&<MaSearch data={data} name={name} antraege={antraege} onClose={()=>setMaSuche(false)}
       onNavigate={(zielTab,z)=>{if(zielTab)setTab(zielTab);
@@ -20181,7 +20181,7 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
 // véhicule, à quelle heure, où (Treffpunkt — jamais les adresses privées
 // des autres). Signaler ou refuser AVEC MOTIF (§13) ; le refus n'annule
 // jamais la Schicht, seulement la Fahrgemeinschaft.
-function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
+function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
   // n°303 : « Ich komme », le signalement et le refus écrivent tous trois sous
   // SON nom. Le trajet, l'heure et le Treffpunkt restent affichés.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
@@ -20244,7 +20244,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
       //  la pastille rouge « Problem » disait qu'il se passait quelque chose
       //  sans dire quoi, et c'est la moitié du constat qui restait ouverte.
       // ============================================================
-      const lebt=f.status==="Bestätigt"||f.status==="Problem";const eigenerKey=(k)=>!!k&&(k===me?.id||k===String(name||"").trim().toLowerCase());const eigen=(m)=>(Object.entries(m||{}).find(([k])=>eigenerKey(k))||[])[1]||null;const eigeneAbsage=eigen(f.absagen),eigenZurueck=eigen(f.empfangZurueckgezogen);
+      const lebt=f.status==="Bestätigt"||f.status==="Problem";const eigenerKey=(k)=>!!k&&(k===me?.id||k===String(name||"").trim().toLowerCase());const eigen=(m)=>(Object.entries(m||{}).find(([k])=>eigenerKey(k))||[])[1]||null;const eigeneAbsage=eigen(f.absagen),eigenZurueck=eigen(f.empfangZurueckgezogen);const planNeu=fgPlanGeaendert(f,{eintraege:planEintraegeAm(weeks,f.datum),nur:{maId:me?.id,name}}).length>0;/* EXT-02 (PR #11) : umgeplant/entfernt → lecture seule, il juge LUI seul */
       const abgesprungen=[
         ...Object.entries(f.absagen||{}).filter(([,x])=>x!==eigeneAbsage).map(([k,x])=>({...x,art:"absage",eigen:ich({maId:k,name:x&&x.name})})),   // r35 : der Grund nur beim eigenen Eintrag (E9, wie der Server dem MA liefert) ; EXT-02 (train-r35 28.10) : der eigene steht oben, nicht in der Liste
         ...Object.entries(f.empfangZurueckgezogen||{}).filter(([,x])=>x!==eigenZurueck).map(([k,x])=>({...x,art:"zurueck",eigen:ich({maId:k,name:x&&x.name})})),
@@ -20252,8 +20252,8 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
       return(<div key={f.id} className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b>
           <span className="grow"/>
-          <span className={"kf-chip "+(f.status==="Problem"?"rot":"blau")}>
-            {f.status==="Problem"?tt("Problem"):binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div>
+          <span className={"kf-chip "+(f.status==="Problem"?"rot":planNeu?"amber":"blau")}>
+            {f.status==="Problem"?tt("Problem"):planNeu?tt("Plan geändert, Fahrt wird geprüft"):binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div>
         <div className="uk-fakten" style={{marginTop:6}}>
           {(f.abfahrtZeit||f.uhrzeit)&&<span>🕓 {tt("Abfahrt")}: {f.abfahrtZeit||f.uhrzeit}</span>}
           {f.treffpunkt&&(()=>{const t=treffpunktTeile(f.treffpunkt);return(

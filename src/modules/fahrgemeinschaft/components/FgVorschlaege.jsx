@@ -13,7 +13,7 @@ import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../
 import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
-import { fgAnalyse, baustellenMitBedarf, fgNichtDabei } from "../logic.js";
+import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
@@ -420,7 +420,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               // n'est pas un motif de `fgAktualitaet`).
               const nichtDabei = ["Bestätigt", "Problem"].includes(f.status)
                 ? fgNichtDabei(f, { eintraege: tagEintraege, fahrgemeinschaften }) : [];
-              const anBord = 1 + (f.mitfahrer || []).length;
+              const anBord = 1 + (f.mitfahrer || []).length; const planNeu = weeks.length ? fgPlanGeaendert(f, { eintraege: tagEintraege }) : []; // EXT-02 (PR #11) : lecture seule, plan chargé seulement
               return (
               <div key={f.id} className="uk-karte">
                 <div className="uk-kopf">
@@ -435,7 +435,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       ⚠ {tt("nicht dabei")}: {nichtDabei.join(", ")}</span>}
                   {f.durchgefuehrt && <span className="wchip green">✓ {tt("durchgeführt — Ersparnis real")}</span>}
                 </div>
-                {/* R6 : le refus a un MOTIF — il se lit avant de se lever. */}
+                {!!planNeu.length && <div className="warnrow">⚠ {tt("Plan geändert, Fahrt wird geprüft")}: {planNeu.map((p) => p.text).join(" · ")}</div>}{/* R6 : le refus a un MOTIF — il se lit avant de se lever. */}
                 {f.status === "Abgelehnt" && f.ablehnGrund &&
                   <div className="warnrow">✗ {tt("Grund der Ablehnung")}: {f.ablehnGrund}</div>}
                 {f.status === "Änderung erforderlich" && f.bestaetigungAufgehobenGrund &&

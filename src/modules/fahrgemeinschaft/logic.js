@@ -1561,3 +1561,42 @@ function beendetErsparnisZaehlen(st, fg, R2_) {
     topf.betrag = R2_(topf.betrag + (fg.betrag || 0));
   }
 }
+
+// ============================================================
+//  EXT-02 · 28.10.2026 (Koordinator, PR #11 : « (a) + Anzeige ») —
+//  « PLAN GEÄNDERT, FAHRT WIRD GEPRÜFT ».
+//
+//  Seule l'annulation a sa cascade à la porte (`stornoKaskade`). Un homme
+//  UMGEPLANT ou retiré du plan laissait sa Fahrgemeinschaft « Bestätigt »
+//  jusqu'au passage §14 de la Dispo, et les deux cartes (MA, « Entschieden »)
+//  continuaient de dire « du fährst mit ». Ce n'est pas une écriture : une
+//  LECTURE, faite par `fgAktualitaet` restreinte aux motifs du PLAN (ni la
+//  capacité, ni le véhicule, ni le permis, ni la Schicht en « Problem »).
+//  `nur` : la carte du MA ne juge que lui — sa vue du plan peut ne porter
+//  que ses propres Schichten. `eintraege` null = plan pas chargé : on ne
+//  conclut rien (« un trou n'est pas une absence », S132-7).
+// ============================================================
+export function fgPlanGeaendert(fg, { eintraege = null, nur = null } = {}) {
+  if (!fg || !Array.isArray(eintraege) || !["Bestätigt", "Problem"].includes(fg.status)) return [];
+  const gemeint = (p) => !!p && (!nur
+    || (!!nur.maId && p.maId === nur.maId) || (!!clean(nur.name) && gleicherName(p.name, nur.name)));
+  const nurPlan = { ...fg, plaetze: null, fahrzeugId: null,
+    fahrer: gemeint(fg.fahrer) ? fg.fahrer : null,
+    mitfahrer: (fg.mitfahrer || []).filter(gemeint) };
+  return fgAktualitaet(nurPlan, { eintraege })
+    .filter((p) => p.typ === "fahrer_ausgefallen" || p.typ === "passagier_offen");
+}
+
+/** Les Schichten d'un jour, lues dans les semaines du plan (même lecture du
+ *  jour que `baustellenMitBedarf`). `null` tant que les semaines ne sont pas
+ *  là : l'appelant ne doit rien en conclure. */
+export function planEintraegeAm(weeks, datumIso) {
+  if (!Array.isArray(weeks) || !datumIso) return null;
+  const out = [];
+  for (const w of weeks) for (const e of weekEinsaetze(w)) {
+    const d = dayDate(w && w.monday, e.tag);
+    if (!d || berlinTag(d) !== datumIso || !clean(e.name)) continue;
+    out.push({ name: e.name, maId: e.maId || null, baustelle: e.baustelle || "", status: e.status || "" });
+  }
+  return out;
+}
