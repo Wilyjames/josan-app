@@ -1339,7 +1339,7 @@ export function bueroMitFoto(lohn, foto) {
   for (const z of je) {
     if (!z || !z.maId || z.betrag == null) continue;   // unlesbar gegraben : die Rechnung bleibt
     const alt = out[z.maId] || {};
-    out[z.maId] = { stunden: 0, erfasst: 0, eintraege: 0, ...alt, stunden: fr2(z.stunden) || 0, betrag: fr2(z.betrag), fix: !!z.fix, abwesenheit: undefined, ausFoto: true };
+    out[z.maId] = { erfasst: 0, eintraege: 0, ...alt, stunden: fr2(z.stunden) || 0, betrag: fr2(z.betrag), fix: !!z.fix, abwesenheit: undefined, ausFoto: true };
   }
   return out;
 }
