@@ -1,7 +1,7 @@
 // RETEST 3.5.4 · Punkt « Name » (EXT-23, 885299e6c) — der Name einer Büro-Fiche ist korrigierbar,
 // auch bei Dispo-Profilen mit Konto ; leer bleibt abgewiesen.
 // Schreibt NUR an der Test-Fiche ; an einer Profil-Zeile wird nur geschaut (Abbrechen, nichts gespeichert).
-import { sitzung, ende, punkt, pruefe, melde, toasts, beleg, knopf, istHaupt, TEST_FICHE, TEST_FICHE_NEU } from "./tuer.mjs";
+import { sitzung, ende, punkt, pruefe, melde, toasts, meldungen, meldungText, beleg, knopf, istHaupt, TEST_FICHE, TEST_FICHE_NEU } from "./tuer.mjs";
 import { bueroOeffnen, testFicheSicherstellen, testZeile, zeilen, zeileKnopf, fuellen, wert, FORM } from "./buero.mjs";
 
 const P = "Name (EXT-23)";
@@ -13,8 +13,14 @@ export async function lauf(rolle = "chefin") {
     await punkt(P, async () => {
       await bueroOeffnen(page);
       let m = netz.marke();
-      const { zeile, neu } = await testFicheSicherstellen(page);
+      const { zeile, neu, meldung } = await testFicheSicherstellen(page);
       pruefe(!!zeile, P, neu ? "Test-Fiche angelegt (mit Stundenlohn 20 €/h, Soll 8 h/Tag)" : "Test-Fiche vorhanden", rolle, zeile ? zeile.text.slice(0, 160) : "nicht in der Liste · " + netz.text(m));
+      if (neu) {
+        // R3.5.5 : « kein Fehler » nur, wenn weder Fehler-Toast noch [role=alert] im Formular ; dazu muss der Stundenlohn in der Zeile stehen
+        const leer = !meldung.alarm.length && !meldung.toastFehler.length;
+        pruefe(leer && !!zeile && /Stundenlohn\s*20,00/.test(zeile.text), P, "Anlegen: keine Formularmeldung, kein Fehler-Toast, Stundenlohn 20 €/h übernommen", rolle,
+          `${meldungText(meldung)} · ${zeile ? zeile.text.slice(0, 120) : "—"} · ${netz.text(m) || "HTTP ok"}`, meldung);
+      }
       if (!zeile) return;
 
       // ① Umbenennen
@@ -26,11 +32,15 @@ export async function lauf(rolle = "chefin") {
       const ziel = zeile.name === TEST_FICHE_NEU ? TEST_FICHE : TEST_FICHE_NEU;   // Wiederholung : hin und her
       await fuellen(page, /^Name/, ziel);
       await knopf(page, "Speichern", FORM);
-      const t = await toasts(page, 5000);
+      const mS = await meldungen(page, FORM, 3000);   // R3.5.5 : Formularmeldung [role=alert] und Fehler-Toasts, nicht nur der Erfolgs-Toast
+      const t = mS.toasts.length ? mS.toasts : await toasts(page, 3000);
       await page.waitForTimeout(1500);
+      if (await page.$(FORM)) await knopf(page, "Abbrechen", FORM).catch(() => {});
+      await page.waitForTimeout(500);
       const nachher = await testZeile(page);
+      pruefe(!mS.alarm.length && !mS.toastFehler.length, P, "Speichern: keine Formularmeldung, kein Fehler-Toast", rolle, meldungText(mS), mS);
       pruefe(nachher && nachher.name === ziel, P, "Name gespeichert und in der Liste", rolle,
-        `${nachher ? nachher.name : "—"} · Toast: ${t.join(" / ") || "—"} · ${netz.text(m) || "HTTP ok"}`);
+        `${nachher ? nachher.name : "—"} · Toast: ${t.join(" / ") || "—"} · ${netz.text(m) || "HTTP ok"}`, mS);
       if (nachher) { await page.evaluate((k) => { const tr = document.querySelector(`tr[data-buero-key="${CSS.escape(k)}"]`); if (tr) tr.setAttribute("data-retest354", "nm"); }, nachher.key); await beleg(page, "02-name-testzeile", "tr[data-retest354=nm]"); }   // nur die Test-Zeile
 
       // ② Leerer Name wird abgewiesen

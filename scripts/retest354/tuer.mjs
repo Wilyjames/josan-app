@@ -30,14 +30,14 @@ const uhr = () => new Date().toISOString().slice(11, 19) + "Z";
 
 // ---------- Protokoll ----------
 export const ERGEBNIS = [];
-export function melde(status, punkt, pruefung, rolle, extra = "") {
-  const z = { status, punkt, pruefung, rolle, zeit: uhr(), extra: String(extra || "").replace(/\s+/g, " ").slice(0, 300) };
+export function melde(status, punkt, pruefung, rolle, extra = "", felder = null) {   // felder : zusätzliche Spalten für ergebnis.jsonl (z. B. { alarm, toastFehler })
+  const z = { status, punkt, pruefung, rolle, zeit: uhr(), extra: String(extra || "").replace(/\s+/g, " ").slice(0, 300), ...(felder || {}) };
   ERGEBNIS.push(z);
   console.log(`${status.padEnd(13)} · ${punkt} · ${pruefung} · Rolle ${rolle} · ${z.zeit}${z.extra ? " · " + z.extra : ""}`);
   try { fs.appendFileSync(path.join(BELEG, "ergebnis.jsonl"), JSON.stringify({ ziel: ZIEL, ...z }) + "\n"); } catch { /* Protokoll ist Zugabe */ }
   return z;
 }
-export const pruefe = (bed, punkt, pruefung, rolle, extra) => melde(bed ? "OK" : "NICHT OK", punkt, pruefung, rolle, extra);
+export const pruefe = (bed, punkt, pruefung, rolle, extra, felder) => melde(bed ? "OK" : "NICHT OK", punkt, pruefung, rolle, extra, felder);
 
 // ---------- Sitzung ----------
 let LOKALE_WELT = null;   // { db, vite, browser, konten }
@@ -128,6 +128,20 @@ export async function toasts(page, ms = 4000) {
   }
   return t;
 }
+/** Fehler-Toasts (err/warn) und [role=alert]-Meldungen in `wurzel` — wartet bis `ms` auf die erste. */
+export async function meldungen(page, wurzel, ms = 4000) {
+  const lesen = () => page.evaluate((w) => ({
+    alarm: [...document.querySelectorAll(`${w} [role=alert]`)].map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean),
+    toasts: [...document.querySelectorAll("[data-testid=toast]")].map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()),
+    toastFehler: [...document.querySelectorAll("[data-testid=toast]")].filter((e) => /\b(err|warn)\b/.test(e.className) || /^(err|warn)/.test(e.dataset.typ || "")).map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()),
+  }), wurzel);
+  const bis = Date.now() + ms; let m = await lesen();
+  const gesehen = new Set(m.toasts);
+  while (Date.now() < bis && !m.alarm.length && !m.toastFehler.length) { await page.waitForTimeout(250); m = await lesen(); m.toasts.forEach((x) => gesehen.add(x)); }
+  return { alarm: m.alarm, toastFehler: m.toastFehler, toasts: [...gesehen] };   // toasts : alle gesehenen (auch Erfolg), für das Protokoll
+}
+export const meldungText = (m) => [m.alarm.length ? "Formular: " + m.alarm.join(" / ") : "", m.toastFehler.length ? "Fehler-Toast: " + m.toastFehler.join(" / ") : ""].filter(Boolean).join(" · ") || "kein Fehler";
+
 /** Bildbeleg — nur Ausschnitt `sel` (Testdaten), sonst nichts. Name ohne Konto/Person. */
 export async function beleg(page, name, sel) {
   const datei = path.join(BELEG, name.replace(/[^\w.-]+/g, "_") + ".png");

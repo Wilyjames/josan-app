@@ -1,6 +1,6 @@
 // RETEST 3.5.4 · Lohn › Büro › Büro-Personal — gemeinsame Gesten (EXT-15 / EXT-23 / F0).
 // Gearbeitet wird NUR an der eigens angelegten Fiche « RETEST 3.5.4 Büro-Test » (keine Konten, keine echten Personen).
-import { geh, knopf, TEST_FICHE, TEST_FICHE_NEU } from "./tuer.mjs";
+import { geh, knopf, meldungen, TEST_FICHE, TEST_FICHE_NEU } from "./tuer.mjs";
 
 export const BP = "[data-anker='lohn.buero-personal']";
 export const FORM = "[data-anker='lohn.buero-personal.form']";
@@ -54,7 +54,7 @@ export async function modusWaehlen(page, w) {
 }
 
 /** Legt die Test-Fiche an, wenn sie fehlt : Stundenlohn 20 €/h, Soll 8 h/Tag, Eintritt 01.01.2026.
- *  Liefert { zeile, neu }. */
+ *  Liefert { zeile, neu, meldung } ; meldung = { alarm, toastFehler } nach « Anlegen » (nur bei neu). */
 export async function testFicheSicherstellen(page) {
   await schalter(page, "Gelöschte anzeigen", true);
   let z = await testZeile(page);
@@ -70,7 +70,11 @@ export async function testFicheSicherstellen(page) {
   await fuellen(page, "Stundenlohn (€/h)", "20");
   await fuellen(page, "Soll Tag (h)", "8");
   if (!(await knopf(page, "Anlegen", FORM))) throw new Error("Knopf « Anlegen » fehlt oder gesperrt");
-  await page.waitForTimeout(2500);
+  // R3.5.5 (Koordinator #20 6477917720) : nicht nur Toasts — auch die Formularmeldung [role=alert] lesen
+  const meldung = await meldungen(page, FORM, 4000);
+  await page.waitForTimeout(1000);
+  if (await page.$(FORM)) await knopf(page, "Abbrechen", FORM).catch(() => {});   // ein abgewiesenes Formular schließen, sonst stören es die nächsten Schritte
+  await page.waitForTimeout(800);
   z = await testZeile(page);
-  return { zeile: z, neu: true };
+  return { zeile: z, neu: true, meldung };
 }
