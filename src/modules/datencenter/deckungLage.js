@@ -54,9 +54,21 @@ import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js";
  *  (`OEFFNET_ENTSCHEIDUNG` : manquant, échu, refusé ou en conflit), traduits
  *  dans les huit mots du §8 où « refusé » et « en conflit » sont deux. Un
  *  « non évalué » n'ouvre pas d'alarme : la file ne reproche à personne une
- *  source qu'elle n'a pas lue ; « à vérifier » a déjà sa règle
- *  (`kontrolle_offen`). */
+ *  source qu'elle n'a pas lue.
+ *
+ *  « À VÉRIFIER » N'OUVRE PAS DE CAS ICI, ET IL NE SE TAIT PAS NON PLUS
+ *  (28.10.2026 · EXT-10b, ordre Koordinator « ein Grund, ein Fall »). Le texte
+ *  disait « a déjà sa règle (`kontrolle_offen`) » : c'est faux, mesuré —
+ *  `kontrolle_offen` est la règle des BAUSTELLENKONTROLLEN (`audit/qmLage.js`)
+ *  et personne ne produit sa source. La règle qui nomme une pièce non
+ *  contrôlée est `ma_nicht_planbar` (« Nachweis … nicht kontrolliert ») : le
+ *  cas, c'est elle. La lage porte donc ces pièces À PART (`pruefungOffen`) :
+ *  la personne y paraît NON einsatzbereit, comme à la porte du plan, avec le
+ *  renvoi vers ce cas-là, et la file ne reçoit pas de doublon. */
 export const OEFFNET_VOR_EINSATZ = Object.freeze([DECKUNG.FEHLT, DECKUNG.ABGELAUFEN, DECKUNG.ABGELEHNT, DECKUNG.KONFLIKT]);
+
+/** Le cas vers lequel renvoie une pièce non contrôlée (voir au-dessus). */
+export const PRUEFUNG_OFFEN_REGEL = "ma_nicht_planbar";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -153,7 +165,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   if (!Array.isArray(mitarbeiter)) fehlendeQuellen.push("app:stammdaten");
   const stand = { quelle: "deckungsLage", jetzt: jetzt ? String(jetzt instanceof Date ? jetzt.toISOString() : jetzt) : null,
     fehlendeQuellen: fenster ? fehlendeQuellen : null, horizont: fenster };
-  if (!fenster || fehlendeQuellen.length) return { stand, katalog: null, faelle: null, heute: null };
+  if (!fenster || fehlendeQuellen.length) return { stand, katalog: null, faelle: null, pruefungOffen: null, heute: null };
 
   const regime = dokumentRegel(stammdaten);
   const katalog = katalogAusHaus({ dokumentTypen: verwaltung.dokumentTypen, einstellungen: { ...(stammdaten && typeof stammdaten === "object" ? stammdaten : {}), dokumentRegel: regime } });
@@ -163,6 +175,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   });
   const einsaetze = einsaetzeImFenster(weeks, fenster);
   const jeFall = new Map();
+  const jePruefung = new Map();   // EXT-10b : pièce présente, non contrôlée — porte fermée, aucun cas
   let ohnePerson = 0;
   for (const e of einsaetze) {
     const p = personVon(e, mitarbeiter);
@@ -172,6 +185,16 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
         ? katalog.anforderungen.find((a) => a.familie === "dokument").autoritaet : null,
       ziel: { art: "person", id: p.id }, stichtag: e.tag, funktionen: einsatzFunktionen(e, p.ma, verwaltung.maFunktionen), zugriff });
     for (const r of d.ergebnisse) {
+      if (!r.nichtAnwendbar && r.ergebnis === DECKUNG.PRUEFUNG && r.blockierend === true) {
+        const code = r.anforderung.code, key = `${p.id}|${code}`;
+        if (!jePruefung.has(key)) jePruefung.set(key, { maId: p.id, person: p.name, code,
+          bezeichnung: r.anforderung.bezeichnung || code, ergebnis: r.ergebnis, blockierend: true,
+          verweis: PRUEFUNG_OFFEN_REGEL, ersteSchicht: { tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId },
+          schichten: [], belege: Array.isArray(r.belege) ? r.belege.slice() : [] });
+        jePruefung.get(key).schichten.push({ tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId,
+          ergebnis: r.ergebnis, blockierend: true });
+        continue;
+      }
       if (r.nichtAnwendbar || !OEFFNET_VOR_EINSATZ.includes(r.ergebnis)) continue;
       const code = r.anforderung.code;
       const key = `${p.id}|${code}`;
@@ -230,11 +253,13 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
       if (neueFrist && (!f.frist || neueFrist < f.frist)) f.frist = neueFrist;
     }
   }
-  const faelle = [...jeFall.values()].sort((a, b) => a.ersteSchicht.tag.localeCompare(b.ersteSchicht.tag) || a.person.localeCompare(b.person));
+  const nachTag = (a, b) => a.ersteSchicht.tag.localeCompare(b.ersteSchicht.tag) || a.person.localeCompare(b.person);
+  const faelle = [...jeFall.values()].sort(nachTag);
   return {
     stand: { ...stand, einsaetze: einsaetze.length, ohnePerson },
     katalog: regelStand(katalog),
     faelle,
+    pruefungOffen: [...jePruefung.values()].sort(nachTag),
     heute: fenster.vonIso,
   };
 }
@@ -275,7 +300,8 @@ export function pflichtVorEinsatzAusLage(lage) {
 export function radarAusLage(lage) {
   if (!lage || !Array.isArray(lage.faelle) || !lage.heute) return null;
   const heute = new Set();
-  for (const f of lage.faelle) {
+  // EXT-10b : une pièce non contrôlée ferme aussi la porte d'aujourd'hui.
+  for (const f of [...lage.faelle, ...(lage.pruefungOffen || [])]) {
     // 16.10.2026 · BUGS-947 S104-1 — LE RADAR JUGEAIT UN JOUR AVEC UN DRAPEAU
     // DE CAS. Il demandait `f.blockierend` (le cas) PUIS une vacation au jour
     // dit (le jour) : deux mesures de deux objets differents. Comme le cas
