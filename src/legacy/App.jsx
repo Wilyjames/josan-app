@@ -9995,7 +9995,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           value={hinweise[hk]||""} readOnly={nurLesen} onChange={e=>{if(!nurLesen)setHinweise({...hinweise,[hk]:e.target.value});}}/></div>
       <div className="k2-strip"><span className="k2-paar"><span className="k2-ic">📍</span>
         <GeduldigesFeld className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
-          ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>""} onCommit={(v)=>setAddr(bi,v)}/></span>{/* EXT-12 : Hinweis, reine Anzeige (nichts wird geschrieben, blockiert nichts) */kastenHinweise(b).map(h=><span key={h.code} className="wchip amber k2-hinweis" data-anker={"kasten.hinweis-"+h.code} title={tt("Die Kraftstoff-Anfrage verlangt Straße + Ort")}>⚠ {tt(h.text)}</span>)}
+          ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>""} onCommit={(v)=>setAddr(bi,v)}/></span>{/* EXT-12 : Hinweis, reine Anzeige (nichts wird geschrieben, blockiert nichts) */kastenHinweise(b).map(h=><span key={h.code} className="wchip amber k2-hinweis" title={tt("Die Kraftstoff-Anfrage verlangt Straße + Ort")}>⚠ {tt(h.text)}</span>)}
         <span className="k2-paar"><span className="k2-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
         <GeduldigesFeld className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
           ankerName="kasten-rechnr" value={b.rechnr||""} pruefen={()=>{for(let dd0=0;dd0<7;dd0++)if(tagGeplant(b.days[dd0])&&tagGesperrt(dd0))return monatUrteil(dd0);return"";}} onCommit={(v)=>mut(w=>{w.blocks[bi].rechnr=v;})}/></span>
