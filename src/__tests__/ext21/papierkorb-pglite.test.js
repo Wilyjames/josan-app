@@ -83,11 +83,9 @@ async function listeSetzen(fichen) {
 }
 const version = async () => Number((await q("select version from public.app_state where key = $1", [KEY]))[0].version);
 const wert = async () => (await q("select value from public.app_state where key = $1", [KEY]))[0].value;
-const entfernenAls = (rolle, ids, grund = null) => als(rolle, async () => {
-  if (grund) await db.query("select set_config('josan.papierkorb_grund', $1, false)", [grund]);
-  try { return (await q("select public.dokumente_entfernen($1, $2, $3) r", [KEY, ids, await version()]))[0].r; }
-  finally { await db.query("select set_config('josan.papierkorb_grund', '', false)"); }
-});
+/** La geste EXT-19 (20261030250100) : dokumente_entfernen(clé, ids, version, grund). */
+const entfernenAls = (rolle, ids, grund = null) => als(rolle, async () =>
+  (await q("select public.dokumente_entfernen($1, $2, $3, $4) r", [KEY, ids, await version(), grund]))[0].r);
 const korb = (ids) => q("select * from public.papierkorb where eintrag_id = any($1) order by eintrag_id, entfernt_am", [ids]);
 const spiegelZeile = async (id) => (await q("select * from public.ausgangsdokumente where id = $1", [id]))[0] || null;
 
@@ -259,6 +257,29 @@ describe("⑤ les autres chemins de sortie ; l'ordre des déclencheurs", () => {
                         order by tgname`);
     expect(t).toEqual([{ tgname: "trg_93_dokumente_papierkorb", vorher: false },
       { tgname: "trg_95_kv_spiegel", vorher: false }, { tgname: "trg_95_kv_spiegel_weg", vorher: false }]);
+  });
+});
+
+describe("⑤b la Notbremse (EXT-19) refuse : rien au Papierkorb (Koordinator #30)", () => {
+  for (const rolle of ["administrator", "geschaeftsfuehrung", "verwaltung"]) {
+    it(`${rolle} : PATCH partiel refusé (Notbremse) → liste intacte, aucun dépôt`, async () => {
+      const L = Array.from({ length: 4 }, (_, i) => fiche("e5n" + rolle.slice(0, 3), i));
+      await listeSetzen(L);
+      const v = await version(), vorher = await wert();
+      const r = await fehler(als(rolle, () => q("update public.app_state set value = $2, version = $3 + 1 where key = $1 and version = $3",
+        [KEY, "[" + L.slice(0, 2).map(roh).join(",") + "]", v])));
+      expect(r, `${rolle} a retiré deux fiches sans la geste`).not.toBeNull();
+      expect(await wert()).toBe(vorher);
+      expect(await korb(L.map((d) => d.id))).toEqual([]);
+    });
+  }
+  it("DELETE de la ligne entière en session (administrator) : refusé, aucun dépôt", async () => {
+    const L = Array.from({ length: 2 }, (_, i) => fiche("e5x", i));
+    await listeSetzen(L);
+    // refusé par la Notbremse (ou ignoré par la RLS) : dans les deux cas la ligne reste
+    await fehler(als("administrator", () => q("delete from public.app_state where key = $1", [KEY])));
+    expect((await q("select count(*)::int n from public.app_state where key = $1", [KEY]))[0].n).toBe(1);
+    expect(await korb(L.map((d) => d.id))).toEqual([]);
   });
 });
 

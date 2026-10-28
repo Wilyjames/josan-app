@@ -34,7 +34,7 @@
 --     papierkorb_frist_leeren() : ce qui a plus de papierkorb_frist()
 --     (30 jours, constante) — service seul, aucun cron ici.
 --
--- CE QUI N'EST PAS TOUCHÉ : trg_16, trg_94 (EXT-19), trg_95 / kvs_dokumente,
+-- CE QUI N'EST PAS TOUCHÉ : trg_16, trg_19 (Notbremse, EXT-19), trg_95 / kvs_dokumente,
 -- trg_97 (EXT-17). Le miroir efface toujours sa ligne : elle « va au
 -- Papierkorb » (spiegel_zeile + daten), et revient par la restauration.
 --
