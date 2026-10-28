@@ -1686,6 +1686,12 @@
       "koerper:realtime_thema_lesbar(p_topic text)",
       "trigger:app_state.trg_98_realtime_kanal_melden"
     ],
+    "20261030050000": [
+      "funktion:rechnung_nr_zuordnen(p_rechnung_id uuid, p_baustelle_id uuid, p_request_id text)",
+      "funktion:rechnung_zeitraum_zuordnen(p_rechnung_id uuid, p_von date, p_bis date, p_request_id text)",
+      "funktion:rechnung_zuordnen(p_rechnung_id uuid, p_baustelle_id uuid, p_betrag_anteil numeric, p_request_id text)",
+      "funktion:rechnung_zuordnung_bestaetigen(p_id uuid, p_request_id text)"
+    ],
     "20261030130000": [
       "funktion:kvl_quelle_sql(p_domaene text)",
       "funktion:kvl_wert_sql(p_quelle text)",

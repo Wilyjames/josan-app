@@ -21,3 +21,7 @@ Ce fichier n'existe que parce que GitHub refuse un draft PR sans commit : il ne 
   Teilrechnungen nach Leistungszeitraum, Cent je Rechnung über alle Kästen, Dossier deckt Zeitraum gemeinsam,
   Vermerk nach den Tagen des Kastens — Bänke `ext05b-abgleich-zeigt-das-geld-des-kastens` 8/8,
   `ext05b-ende-zu-ende-abgleich-vt2609` 14/14 (13 rot ohne Fix).
+- 2026-10-28 · Nachauftrag (a) des Koordinators (PR #20, 04:37Z) : Migration `20261030050000_ext05_rechnung_rpcs_nur_server.sql`
+  — die 5 RPC `rechnung_*` nur noch für `service_role` (Beleg : kein Aufruf mit Nutzer-JWT), Altbestand
+  `rechnung_zuordnungen`/`agg_kosten_baustelle` in der Migration benannt ; db-manifest « ausstehend » ; `test:db`
+  789/789 (5 rot ohne die Migration).
