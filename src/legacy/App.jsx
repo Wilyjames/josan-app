@@ -126,7 +126,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import SitzungsWache from "../components/SitzungsWache.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
-import { frischGelesen, kontoAktuell } from "../lib/storage.js";
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js";   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
 import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
 // ============================================================
 //  W5 · 30.09.2026 — L'INTÉGRATION DE LA PHASE W (clause 241).
@@ -14530,7 +14530,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     //  PARLE. Une seule décision, un seul chemin.
     // ============================================================
     if(st==="abgelehnt"){ablehnen(r).catch(e=>console.warn("[ln] ablehnen",e));return;}if(lnMonatStop({bi:r.bi,d:r.d}))return;
-    if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,"ln_entfernt");setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
+    if(!st){if(nurLesenStop({bi:r.bi,d:r.d}))return;lnLog(r,"ln_entfernt");entfernenAnkuendigen("state:ln",[lnKey(week.tag,r.bi,r.d)]);setLnState(p=>{const n={...(p||{})};delete n[lnKey(week.tag,r.bi,r.d)];return n;});
       updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln="";});toast(tt("Status gesetzt: fehlt"));return;}
     const rec={...(r.rec&&r.rec.st!=="excel"?r.rec:{}),st,wer:(r.rec&&r.rec.wer)||"",
       ts:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"};
@@ -21075,7 +21075,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                       details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden."),
                       gefahr:true,wort:tt("LÖSCHEN"),okLabel:tt("Ja, löschen")}))return;
                     const mkL=dd?monthKey(dd):null;if(mkL&&await abschlussRepository.istGeschlossen(mkL))return toast(`${monthLabel(mkL)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"warn");
-                    try{if(rec.fileId&&!bleibt.length)await sSet("file:"+rec.fileId,null);}catch(err){return toast(tt(schreibFehlerText(err)),"err");}setLnState(p=>{const nn={...(p||{})};mitgehen.forEach(k=>{delete nn[k];});delete nn[key];return nn;});toast(tt("LN entfernt"));}}>{tt("entfernen")}</button>}
+                    try{if(rec.fileId&&!bleibt.length)await sSet("file:"+rec.fileId,null);}catch(err){return toast(tt(schreibFehlerText(err)),"err");}entfernenAnkuendigen("state:ln",[...mitgehen,key]);setLnState(p=>{const nn={...(p||{})};mitgehen.forEach(k=>{delete nn[k];});delete nn[key];return nn;});toast(tt("LN entfernt"));}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
                     <button className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
                     <button className="linkbtn" {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();const mkL=dd?monthKey(dd):null;const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);setLnState(p=>({...(p||{}),[key]:{st:"digital",wer:name,ts:new Date().toISOString()}}));if(zuL)toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mkL))}`);}}>{tt("digital erfasst ✓")}</button></>}{lnZuGrund&&<span className="fns" data-anker="ma-ln-monat-zu" style={{color:C.amber}}>🔒 {tt(lnZuGrund)}</span>}
