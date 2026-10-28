@@ -62,7 +62,7 @@ describe("A — l'Aufstockung 8 h arrive dans les euros de buildGeld", () => {
       const zeilen1006 = datevZeilen(res, D.stammdaten).filter((z) => z.lohnart === MINDEST_LOHNART);
       expect([m, zeilen1006.reduce((s, z) => s + Math.round(z.betrag * 100), 0)]).toEqual([m, Math.round((res.summe.mindest || 0) * 100)]);
       const datei = csvDatev(res, D.stammdaten, null);
-      for (const z of zeilen1006) expect(datei).toContain(`;${MINDEST_LOHNART};`);
+      if (zeilen1006.length) expect(datei).toContain(`;${MINDEST_LOHNART};`);   // train-r35 28.10.2026 · Lint : la même attente, sans variable de boucle inutilisée
       if (zeilen1006.length) mitMindest++;
     }
     expect(mitMindest, "au moins un mois porte une Aufstockung").toBeGreaterThan(0);
