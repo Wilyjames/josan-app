@@ -250,6 +250,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `schreiben.zeitbefund` Zeiterfassung | schreiben | ✓ | ✓ | ✓ | ✓ | · | · | · | · | ✓ | · | · | · | · | ✓ | · | · |
 | `schreiben.material` Material | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · |
 | `schreiben.akte` Akte anlegen | schreiben | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | · |
+| `schreiben.stammdaten_import` Stammdaten-Import (Excel, SharePoint) | schreiben | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.verwaltung` Personalakte & Verwaltung | schreiben | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `schreiben.einsatz_freigabe` Einsatz-Freigabe zurücknehmen | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
 | `schreiben.notation` Bewertungen & Schuldfrage | schreiben | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
@@ -410,7 +411,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 305 · GF 279 · TL 169 · EL 146 · UK 57 · FG 59 · Stat 77 · PM 57 · Lohn 93 · KS 72 · FP 72 · Verw 109 · Mat 57 · LN 73 · QM 149 · MA 0 (von 305).
+Summe je Rolle: Admin 306 · GF 280 · TL 170 · EL 146 · UK 57 · FG 59 · Stat 77 · PM 57 · Lohn 93 · KS 72 · FP 72 · Verw 109 · Mat 57 · LN 73 · QM 149 · MA 0 (von 306).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“
@@ -538,7 +539,7 @@ Inhaber (über die Koordination, 27.10.2026): Der Administrator stellt je Profil
 | Protokoll | Verlauf (wer hat was getan) (`verlauf`) | `verlauf.select` | — | `schreiben.verlauf` |
 | Projekte | Projekte & Nachträge (`projekte`) | `projekte.select` | — | `schreiben.projekte`, `schreiben.nachtrag`, `schreiben.nachtrag_entscheiden` |
 | System | System-Health (`diagnose`) | — | — | — (nur Lesen) |
-| Verwaltung | Stammdaten (`stamm`) | `mitarbeiter.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung` |
+| Verwaltung | Stammdaten (`stamm`) | `mitarbeiter.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung`, `schreiben.stammdaten_import` |
 | Personal & Kosten | Dokumente & Scheine (`dokumente`) | `dokumente.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung` |
 | Personal & Kosten | Schulungen (`schulungen`) | `schulungen.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung` |
 | Personal & Kosten | Urlaub (`urlaubverw`) | `urlaub.select`, `verwaltung.daten_lesen` | — | `schreiben.verwaltung`, `schreiben.abwesenheit` |

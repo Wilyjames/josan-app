@@ -13,7 +13,10 @@
 --   · eigene_meldungs_kanaele / glocke_profile_des_kontos gaben ihm den Kanal
 --     « dispo:qm », glocke_empfaenger('dispo:qm') zählte es zu den Empfängern
 --     der QM-Glocke — Dispo-Avis an einen MA.
--- Hier lesen alle vier drole/droles nicht, wenn role = 'mitarbeiter'. Sonst
+-- Hier lesen alle vier die Marke drole nicht, wenn role = 'mitarbeiter'.
+-- droles BLEIBT : Entscheid der Koordination vom 22.10 (COORDINATION.md:3659,
+-- Bank sim5-abw-push-zustellung-01 ⑤) — ein MA-Konto mit droles {plan} liest
+-- UND erhält « dispo:plan » ; « les droles sont des droits déjà donnés ». Sonst
 -- unverändert (Fassungen aus 20261016090000, 20260912200000, 20261022223000,
 -- 20261029130200). KEINE Daten : die Marke am Konto entfernt der Deploy-Agent,
 -- getrennt und mit OK des Inhabers. Bank : r35-ma-mit-drole-pglite.
@@ -49,9 +52,9 @@ as $$
       where p.id = auth.uid() and p.email is not null
     union all
     select 'dispo:' || d from public.profiles p,
-      unnest(array[p.drole] || coalesce(p.droles, '{}')) as t(d)
+      unnest(array[case when coalesce(p.role, '') = 'mitarbeiter' then null else p.drole end]
+             || coalesce(p.droles, '{}')) as t(d)
       where p.id = auth.uid() and d is not null and d <> ''
-        and coalesce(p.role, '') <> 'mitarbeiter'
     union all
     select 'ma:' || m.source_key from public.profiles p
       join public.mitarbeiter m on m.id = p.mitarbeiter_uuid
@@ -80,9 +83,8 @@ as $$
        when p_an = 'dispo' then
          p.role = 'disposition'
        when p_an like 'dispo:%' and substr(p_an, 7) <> '' then
-         coalesce(p.role, '') <> 'mitarbeiter'
-         and (p.drole = substr(p_an, 7) or substr(p_an, 7) = any (coalesce(p.droles, '{}'))
-              or p.drole = 'master' or 'master' = any (coalesce(p.droles, '{}')))
+         (coalesce(p.role, '') <> 'mitarbeiter' and (p.drole = substr(p_an, 7) or p.drole = 'master'))
+         or substr(p_an, 7) = any (coalesce(p.droles, '{}')) or 'master' = any (coalesce(p.droles, '{}'))
        else false
      end
 $$;
@@ -97,9 +99,9 @@ as $$
   select coalesce(array_agg(distinct k), '{}'::text[])
   from (
     select 'dispo:' || d as k from public.profiles p,
-      unnest(array[p.drole] || coalesce(p.droles, '{}')) as t(d)
+      unnest(array[case when coalesce(p.role, '') = 'mitarbeiter' then null else p.drole end]
+             || coalesce(p.droles, '{}')) as t(d)
       where p.id = p_uid and d is not null and d <> ''
-        and coalesce(p.role, '') <> 'mitarbeiter'
     union all
     select 'ma:' || coalesce(nullif(p.mitarbeiter_id, ''), m.source_key) from public.profiles p
       left join public.mitarbeiter m on m.id = p.mitarbeiter_uuid

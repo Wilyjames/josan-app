@@ -11,7 +11,8 @@
 //    · eigene_meldungs_kanaele / glocke_profile_des_kontos gaben ihm den Kanal
 //      « dispo:qm », glocke_empfaenger('dispo:qm') nahm es in die Empfänger der
 //      QM-Glocke auf (zu viel : Dispo-Avis an einen MA).
-//  Der Fix (20261029180800) liest drole/droles nicht bei role = mitarbeiter —
+//  Der Fix (20261029180800) liest die Marke drole nicht bei role = mitarbeiter (droles bleibt,
+//  Entscheid 22.10, sim5-abw-push-zustellung-01 ⑤) —
 //  dieselbe Regel, die rollen_von und custom_access_token_hook schon kennen.
 //  Daten werden nicht angefasst : die Marke am Konto entfernt der Deploy-Agent.
 // ============================================================

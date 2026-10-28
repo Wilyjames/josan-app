@@ -41,10 +41,13 @@ const G = {
   loehne: (s) => ({ ...s, loehne: { "anna-a": 99 } }),
   zurueck: (s) => s,
 };
-const PLAN_VW = ["master", "chefin", "einsatzleiter", "verwaltung"];
+//  r35 (28.10.2026, Inhaber, Option A) : schreiben.stammdaten_import (master, chefin, teamleiter)
+//  ouvre la clé et les groupes stamm / mitarbeiter, comme plan et verwaltung — le Teamleiter
+//  garde l'import. La clé ouverte, son mitarbeiter.write (E2) tient aussi l'e-mail.
+const PLAN_VW = ["master", "chefin", "einsatzleiter", "verwaltung", "teamleiter"];
 const HALTEN = {
   maTel: PLAN_VW, maAdd: PLAN_VW, maDel: PLAN_VW, startadresse: PLAN_VW, psa: PLAN_VW, kunde: PLAN_VW,
-  maEmail: ["master", "chefin", "verwaltung"],                       // E2 : mitarbeiter.write
+  maEmail: ["master", "chefin", "verwaltung", "teamleiter"],          // E2 : mitarbeiter.write
   vertrag: ["master", "chefin", "lohn"], konditionen: ["master", "chefin", "lohn"],   // E1 : lohn.write
   fuelParameter: ["master", "chefin", "kraftstoff"], fuelBudget: ["master", "chefin", "kraftstoff"],
   funktionenKatalog: ["master", "chefin", "verwaltung"], maFunktionen: ["master", "chefin", "verwaltung"],
@@ -63,6 +66,9 @@ describe("app:stammdaten — chaque écran, chaque profil", () => {
       it(`${p} · ${geste} → ${soll ? "passe" : "refusé"}`, async () => {
         await setzen(db, "app:stammdaten", SD());
         const r = await aendern(db, p, "app:stammdaten", G[geste]);
+        // r35 : la clé ouverte, la projection garde la base pour la part que le Teamleiter ne
+        // tient pas (schreibrechte → config.write) : le geste passe, RIEN n'est écrit.
+        if (!soll && p === "teamleiter" && geste === "schreibrechte") { ok(r, p); expect((await lesen(db, "app:stammdaten")).value).toEqual(SD()); return; }
         if (!soll) { abgewiesen(r, p); expect((await lesen(db, "app:stammdaten")).value).toEqual(SD()); return; }
         ok(r, p);
         expect((await lesen(db, "app:stammdaten")).value).toEqual(G[geste](SD()));
@@ -111,7 +117,12 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
     const { vertragStunden, pausenregel, absenzRegeln, nachweisSaetze, ...rest } = SD();
     expect((await lesen(db, "app:stammdaten")).value).toEqual(rest);
     await setzen(db, "app:stammdaten", SD());
-    abgewiesen(await upsert(db, "teamleiter", "app:stammdaten", { firma: "X" }), "teamleiter");
+    // r35 (28.10, Inhaber) : le Teamleiter (stammdaten_import) efface ce qu'il tient — stamm,
+    // mitarbeiter —, rien de ce qu'il ne tient pas (lohn, kraftstoff, funktionen, config).
+    ok(await upsert(db, "teamleiter", "app:stammdaten", { firma: "X" }), "teamleiter");
+    const tl = (await lesen(db, "app:stammdaten")).value;
+    for (const f of ["vertragStunden", "pausenregel", "verbrauch", "fuelBudget", "funktionen", "schreibrechte", "dispoPin", "loehne"]) expect(tl[f], f).toEqual(SD()[f]);
+    await setzen(db, "app:stammdaten", SD());
     ok(await upsert(db, "chefin", "app:stammdaten", { firma: "Y" }), "chefin");
     expect((await lesen(db, "app:stammdaten")).value).toEqual({ firma: "Y" });
   });

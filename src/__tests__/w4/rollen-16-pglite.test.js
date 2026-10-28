@@ -131,7 +131,7 @@ const ERWARTET = {
   "Planung (Wochenplan)": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM Ls·",
   // 27.10.2026 (R3.2, RLS-Schreiben) : kraftstoff et lohn écrivent LEURS champs de la fiche
   // (groupes `kraftstoff` et `lohn` de 20261028020400, `oeffnet`), le reste reste projeté (`e`, 3.1 040770/040790).
-  "Stammdaten (Personal-Fiche)": "LSM LSM e–M eSM e–– e–– e–– eS– e–– eSM eS– e–– e–– e–– e–M es·",
+  "Stammdaten (Personal-Fiche)": "LSM LSM eSM eSM e–– e–– e–– eS– e–– eSM eS– e–– e–– e–– e–M es·",   // r35 (28.10.2026, Inhaber) : le Teamleiter écrit (schreiben.stammdaten_import, 20261029180900)
   // 27.10.2026 (R3.2) : qm par projection sans €/santé (personal.akte_lesen 030800, 040820), la ligne entière à personal.select.
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
   // r35 (27.10.2026, 20261029180500) — A4 : sans menu, « e » = la projection Dispo (notation/fuhrpark/verwaltung) ;

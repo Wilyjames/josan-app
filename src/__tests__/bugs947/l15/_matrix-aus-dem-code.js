@@ -66,7 +66,12 @@ export const KASKADE = { "src/lib/baustelleCascade.js": ["plan"] };
  *  domaine à TOUTES les clés de projekte/repository.js). La paire n'entre que si le `beleg` est
  *  dans le fichier — une déclaration que le code ne porte plus tombe d'elle-même. */
 export const HANDGARDE = [{ datei: "src/modules/projekte/repository.js", schluessel: "state:akten",
-  bereich: "checkliste_abzeichnen", beleg: 'darfSchreiben("checkliste_abzeichnen"' }];
+  bereich: "checkliste_abzeichnen", beleg: 'darfSchreiben("checkliste_abzeichnen"' },
+  // r35 (28.10.2026, Inhaber, Option A) : le Stammdaten-Import (Excel, SharePoint) est jugé par
+  // `importDarf` (Stammdaten, App.jsx) ; il écrit app:stammdaten par stammdatenSchreiben, commun à
+  // tous les écrans — la clé reçoit donc le domaine nommé, migration 20261029180900.
+  { datei: "src/legacy/App.jsx", schluessel: "app:stammdaten", bereich: "stammdaten_import",
+    beleg: 'darfSchreiben("stammdaten_import",drole,schreibRechte)' }];
 /** 27.10.2026 (R33, coordination : variante A) — UNE CASCADE HORS PORTE COUVERTE PAR LA PORTE
  *  DE SON APPELANT, déclarée et VÉRIFIÉE. `materialRepository.mitarbeiterEntfernt` (ohneWache)
  *  n'est atteinte que par l'Austritt de la Verwaltung, sous `torWache("verwaltung")` : sa clé
