@@ -8,13 +8,19 @@
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { hausAenderungPatch, lebenderVertrag } from "../anlegenMitVertrag.js";
+import { hausAenderungPatch, lebenderVertrag, vertragsfelderAusVertrag } from "../anlegenMitVertrag.js";
 import { UkFelder } from "../components/UnterkunftHaeuser.jsx";
-import { aendernStart } from "../anlegenMitVertrag.js";
 import { mieteAnzeige } from "../logic.js";
 
 const HAUS = { id: "u2", name: "ECRAN-TEST Haus 2", adresse: "Seckenheimer Str. 12", plaetze: 2,
   kostenMonat: 700, vertragsBeginn: "2026-11-01", vertragsEnde: "2026-11-30", notiz: "" };
+// 28.10 (Shard 8/8, n176 ③) : `felderVon` est revenu dans UnterkunftHaeuser.jsx,
+// où la bank n176 le lit ; le bouton « Ändern » y compose la fiche et le bail.
+// Ici, la même composition, sur la fonction pure du bail (le bouton lui-même :
+// retest35-b2-der-aendern-knopf-oeffnet-den-vertrag.test.jsx).
+const aendernStart = (u, vertraege) => ({ id: u.id, kostenMonat: u.kostenMonat ?? "", vertragsBeginn: u.vertragsBeginn || "",
+  vertragsEnde: u.vertragsEnde || "", name: u.name || "", adresse: u.adresse || "", plaetze: u.plaetze ?? "", notiz: u.notiz || "",
+  ...vertragsfelderAusVertrag(lebenderVertrag(u.id, vertraege)) });
 const VERTRAG = { id: "v2", unterkunftId: "u2", betrag: 650, von: "2026-11-01", bis: "2026-11-30", status: "Aktiv" };
 
 describe("RETEST 3.5 · B2 — le verrou montre le bail", () => {
