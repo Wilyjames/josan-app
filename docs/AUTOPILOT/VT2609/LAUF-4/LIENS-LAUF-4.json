@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-28T02:44:14.310Z",
+  "erzeugtAm": "2026-10-28T03:21:48.109Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -36843,7 +36843,7 @@
     "orte": [
      {
       "datei": "src/AuthGate.jsx",
-      "zeile": 870,
+      "zeile": 871,
       "einheit": "AuthGate"
      },
      {
@@ -36913,17 +36913,17 @@
     "orte": [
      {
       "datei": "src/AuthGate.jsx",
-      "zeile": 126,
+      "zeile": 127,
       "einheit": "weltMerken"
      },
      {
       "datei": "src/AuthGate.jsx",
-      "zeile": 126,
+      "zeile": 127,
       "einheit": "weltMerken"
      },
      {
       "datei": "src/AuthGate.jsx",
-      "zeile": 134,
+      "zeile": 135,
       "einheit": "weltVergessen"
      }
     ]
@@ -36983,7 +36983,7 @@
     "orte": [
      {
       "datei": "src/AuthGate.jsx",
-      "zeile": 859,
+      "zeile": 860,
       "einheit": "AuthGate"
      },
      {
@@ -37043,12 +37043,12 @@
     "orte": [
      {
       "datei": "src/AuthGate.jsx",
-      "zeile": 109,
+      "zeile": 110,
       "einheit": "profilMerken"
      },
      {
       "datei": "src/AuthGate.jsx",
-      "zeile": 117,
+      "zeile": 118,
       "einheit": "profilVergessen"
      }
     ]
@@ -37058,7 +37058,7 @@
     "orte": [
      {
       "datei": "src/AuthGate.jsx",
-      "zeile": 860,
+      "zeile": 861,
       "einheit": "AuthGate"
      }
     ]
@@ -37148,7 +37148,7 @@
     "orte": [
      {
       "datei": "src/lib/dokument/koepfe.js",
-      "zeile": 36,
+      "zeile": 35,
       "einheit": "standardRpc"
      },
      {
@@ -37484,7 +37484,7 @@
     "art": "lokal",
     "modus": "schreibt",
     "datei": "src/AuthGate.jsx",
-    "zeile": 870,
+    "zeile": 871,
     "ausdruck": "k"
    },
    {
@@ -37617,7 +37617,7 @@
     "art": "rpc",
     "modus": "ruft",
     "datei": "src/lib/dokument/koepfe.js",
-    "zeile": 36,
+    "zeile": 35,
     "ausdruck": "name"
    },
    {
