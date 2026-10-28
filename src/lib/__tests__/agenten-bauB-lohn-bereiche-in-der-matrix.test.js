@@ -254,7 +254,7 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
       // change de profil.
       // 27.10.2026 (W4, A14, coordination) : + `checkliste_abzeichnen`, un domaine NEUF (projekte + qm, Note 29).
       // 27.10.2026 R3.3 Inhaber-Entscheid : + `lohnkosten_ablage`, un domaine NEUF (master, chefin, lohn) ; aucun domaine preexistant n a change de profil.
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1 + 1 + 1 + 1);  // 28.10.2026 (r35, Inhaber) : + « stammdaten_import », un domaine NEUF (le Teamleiter garde l import) ; aucun domaine preexistant ne change. 22.10.2026, §0 bis l.280 (Wilfrid, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1);  // 28.10.2026 (Koordinator 13:3x, PR #18) : + « dossier », un domaine NEUF (les quatorze sans qm ; Lücke state:dossiers ohne Matrixzeile geschlossen) ; aucun domaine preexistant ne change. 28.10.2026 (r35, Inhaber) : + « stammdaten_import », un domaine NEUF (le Teamleiter garde l import) ; aucun domaine preexistant ne change. 22.10.2026, §0 bis l.280 (Wilfrid, 21 h 05) : + « nachfassen », un domaine NEUF — le geste du QM qui POINTE sans decider. Aucun domaine preexistant n a change de profil ; la boucle ci-dessus le verifie liste par liste. Terme ajoute SUR CETTE LIGNE : ce fichier est cite l.232.
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

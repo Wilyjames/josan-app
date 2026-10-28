@@ -169,9 +169,9 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
     const ecrit = (profil) =>
       Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, profil, null)).sort();
 
-    expect(ecrit("einsatzleiter"), "les 24 domaines que l'Einsatzleiter ECRIVAIT deja").toEqual([
+    expect(ecrit("einsatzleiter"), "les 24 domaines que l'Einsatzleiter ECRIVAIT deja (+ dossier le 28.10.2026 : 25)").toEqual([
       "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung", "checkliste_abzeichnen", "dateien", // + R34 (27.10.2026, Note 29, Inhaber) : Einsatzleitung zeichnet ab
-      "dokument-senden", "dokumentation", "durchfuehrung", "einsatz_freigabe",
+      "dokument-senden", "dokumentation", "dossier", "durchfuehrung", "einsatz_freigabe", // 28.10.2026 · Koordinator 28.10, 13:3x : neue Domäne `dossier`, qm verpasst vier statt drei Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen (l Einsatzleitung tenait déjà ses dossiers) "durchfuehrung", "einsatz_freigabe",
       "fahrgemeinschaft", "kette", "koordination", "lesequittung", "material",
       "meldungen", "nachrichten", "nichtkonformitaet_massnahme", "nichtkonformitaet_melden",
       "notation", "plan", "sakra", "unterkunft", "zeitbefund",
