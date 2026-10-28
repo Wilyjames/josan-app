@@ -186,6 +186,9 @@ const DYNAMISCHE_STELLEN = [
   "legacy/App.jsx  droleKey",
   "legacy/App.jsx  k",
   "lib/assistent/gedaechtnis.js  key",
+  // 28.10.2026 — R3.4 Perf (planFolgenAufGeraet) : « josan:planfolger:geraet:<wer> »,
+  //  préfixe admis, une signature par personne sur CET appareil — lu, sain.
+  "lib/dokument/planFolger.js  schluessel",
   "lib/sitzungsmagazin.js  k",
   // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
   // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
