@@ -7,7 +7,7 @@
 //  comptes SKR03/SKR04 sont une PROPOSITION qu'on reprend d'un clic et qu'on
 //  corrige avec le Steuerberater — rien n'est posé d'office.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { KAT_LABEL } from "../kostenKategorien.js";
 import { statistikRepository } from "../repository.js";
@@ -19,7 +19,9 @@ const label = (k) => (k === "erloes" ? tt("Erlöse (Rechnungen)") : tt(KAT_LABEL
 export default function DatevEinstellungen({ einstellungen, akteur, drole, darf = true, toast }) {
   const gespeichert = (einstellungen && einstellungen.datev) || null;
   const [d, setD] = useState({ ...LEER, ...(gespeichert || {}) });
-  useEffect(() => { setD({ ...LEER, ...(gespeichert || {}) }); }, [gespeichert]);
+  // Les réglages relus (après un enregistrement) remplacent le brouillon : dérivé au rendu, pas dans un effet.
+  const [quelle, setQuelle] = useState(gespeichert);
+  if (quelle !== gespeichert) { setQuelle(gespeichert); setD({ ...LEER, ...(gespeichert || {}) }); }
   const fehlt = datevKopfFehlt(d);
   const ohneKonto = DATEV_KATEGORIEN.filter((k) => !(d.konten[k] && d.konten[k].konto && d.konten[k].gegenkonto));
   const feld = (name) => ({ value: d[name] ?? "", disabled: !darf,

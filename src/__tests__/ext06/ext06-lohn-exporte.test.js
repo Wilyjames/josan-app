@@ -16,7 +16,7 @@
 //      aussi sur `DATEV_Lohn_*.csv` et `DATEV_Buchungen_*.csv` — contre la
 //      règle du 27.10 (Koordinator, `brand.js#csvMitBom`) : « jamais pour un
 //      fichier DATEV ». Le premier champ de l'en-tête EXTF devenait
-//      « ﻿EXTF » et le Rentabilität-CSV, lui, doit garder son BOM.
+//      « \uFEFFEXTF » et le Rentabilität-CSV, lui, doit garder son BOM.
 // ============================================================
 import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
 import { mondeMitLohn, MONATE } from "../vt2609/welt/messung.js";
