@@ -6,8 +6,8 @@
 //    ① la garde ne compare que les fiches changées (différence par id) —
 //      banc DÉTERMINISTE : jugées = changées (`josan.teilrecht_verglichen`) ;
 //    ② surcoût par écriture, à ≈ 1 200 (taille de la Production) et 2 000
-//      fiches : moyenne < 50 ms, maximum < 150 ms — mesuré garde allumée
-//      contre garde éteinte (teil_scharf), même écriture, même base ;
+//      fiches — mesuré garde allumée contre garde éteinte (teil_scharf),
+//      même écriture, même base (jugement : voir 07:05Z plus bas) ;
 //    ③ l'ordre : la garde (trg_16, AVANT) passe avant le miroir (trg_95,
 //      APRÈS) ; un refus ne laisse aucune trace dans ausgangsdokumente.
 //  Deux chemins d'écriture : dokument_setzen (le chemin du client, R3.3 P3 :
@@ -18,8 +18,25 @@
 //  n'est pris par le client qu'en repli (collision de version, RPC absente,
 //  file hors ligne). Rückfall, akzeptiert Koordinator 28.10 (PR #18, 05:30Z) ;
 //  le budget du PATCH reste écrit en it.fails, comme rappel.
+//
+//  28.10.2026 · ZUSICHERUNG ANGEPASST (Koordinator → EXT-03, PR #18, 07:05Z) —
+//  ② JUGE LA PROPRIÉTÉ, PLUS LA MACHINE (même modèle que Perf, r332,
+//  fix/r35-perf d66152405). Dans le train 3.5, juste après la suite complète,
+//  la borne ABSOLUE « setzen Ø < 50 ms, max < 150 ms » tombait (Ø 90 ms ;
+//  seul : 5 passes sur 6 vertes) : la charge, pas la garde. Même exigence,
+//  jugée autrement :
+//    · DÉTERMINISTE (①, inchangé) : 1 fiche nommée → 1 jugée, k changées → k ;
+//    · RELATIF : le surcoût de dokument_setzen < 0,2 × celui du PATCH entier
+//      de la MÊME liste, médiane de 5 paires alternées dans le MÊME passage
+//      (mesuré ≈ 6 contre ≈ 170–200 ms) ; une garde qui rejuge toute la
+//      liste fait ≈ 1 × et rougit ;
+//    · ANCRE absolue large : setzen Ø < 250 ms, contre une catastrophe ;
+//    · SABOTAGE vérifié dans le banc : le corps W4 (rejuge toutes les
+//      fiches) remis à la place de la garde → ① et le relatif rougissent.
+//  L'it.fails du PATCH (budget 50 / 150 ms) est inchangé.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { readFileSync } from "node:fs";
 import { setzen, lesen, U } from "../w4/_ma-schreiben.js";
 import { r32Base } from "../w4/_r32.js";
 
@@ -90,41 +107,54 @@ describe("① jugées = changées (déterministe)", () => {
 });
 
 const BERICHT = {};
-describe("② le surcoût par écriture, garde allumée contre garde éteinte", () => {
+const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2; };
+const rund = (x) => Math.round(x);
+/** Le surcoût de la garde (allumée − éteinte, même écriture), en PAIRES ALTERNÉES : à chaque tour, une paire
+ *  dokument_setzen PUIS une paire PATCH entier — la charge d'une suite parallèle frappe les deux chemins pareil. */
+async function kosten(n, paare = 5) {
+  const L = liste(n);
+  const messen = async (an, weg, k) => {
+    await db.query("update public.app_state_ma_schalter set teil_scharf = $1", [an]);
+    await setzen(db, KEY, L);
+    const t0 = performance.now();
+    const r = await fehler(weg(k));
+    const dt = performance.now() - t0;
+    expect(r, JSON.stringify(r)).toBeNull();
+    return dt;
+  };
+  const wege = {
+    setzen: (k) => setzenAls("einsatzleiter", geoeffnet(L[(k * 37) % n], k)),
+    patch: (k) => patchAls("einsatzleiter", L.map((d, i) => (i === (k * 37) % n ? geoeffnet(d, k) : d))),
+  };
+  const mehr = { setzen: [], patch: [] };
+  try {
+    for (const weg of Object.values(wege)) { await messen(true, weg, 0); await messen(false, weg, 0); }   // chauffe
+    for (let k = 1; k <= paare; k++) {
+      for (const [name, weg] of Object.entries(wege)) {
+        const aus = await messen(false, weg, k);
+        const an = await messen(true, weg, k);
+        mehr[name].push(an - aus);
+      }
+    }
+  } finally { await db.query("update public.app_state_ma_schalter set teil_scharf = true"); }
+  const b = (l) => ({ median: rund(median(l)), avg: rund(l.reduce((a, x) => a + x, 0) / l.length), max: rund(Math.max(...l)) });
+  return { setzen: b(mehr.setzen), patch: b(mehr.patch) };
+}
+/** Les trois jugements de ② ; rend la liste de ce qui casse (vide = tenu). */
+function urteil(bericht) {
+  const bruch = [];
+  if (!(bericht.setzen.median < 0.2 * bericht.patch.median)) bruch.push(`relatif : setzen ${bericht.setzen.median} ms ≥ 0,2 × PATCH ${bericht.patch.median} ms`);
+  if (!(bericht.setzen.avg < 250)) bruch.push(`ancre : setzen Ø ${bericht.setzen.avg} ms ≥ 250 ms`);
+  return bruch;
+}
+
+describe("② le surcoût par écriture, garde allumée contre garde éteinte — relatif, sous charge", () => {
   for (const n of [1200, 2000]) {
-    it(`${n} fiches : dokument_setzen — moyenne < 50 ms, maximum < 150 ms (PATCH mesuré)`, async () => {
-      const L = liste(n);
-      const messen = async (an, weg, k) => {
-        await db.query("update public.app_state_ma_schalter set teil_scharf = $1", [an]);
-        await setzen(db, KEY, L);
-        const t0 = performance.now();
-        const r = await fehler(weg(k));
-        const dt = performance.now() - t0;
-        expect(r, JSON.stringify(r)).toBeNull();
-        return dt;
-      };
-      const wege = {
-        setzen: (k) => setzenAls("einsatzleiter", geoeffnet(L[(k * 37) % n], k)),
-        patch: (k) => patchAls("einsatzleiter", L.map((d, i) => (i === (k * 37) % n ? geoeffnet(d, k) : d))),
-      };
-      const bericht = {};
-      try {
-        for (const [name, weg] of Object.entries(wege)) {
-          await messen(true, weg, 0); await messen(false, weg, 0);   // chauffe
-          const mehr = [];
-          for (let k = 1; k <= 8; k++) {
-            const aus = await messen(false, weg, k);
-            const an = await messen(true, weg, k);
-            mehr.push(an - aus);
-          }
-          const avg = mehr.reduce((a, b) => a + b, 0) / mehr.length;
-          bericht[name] = { avg: Math.round(avg), max: Math.round(Math.max(...mehr)) };
-        }
-      } finally { await db.query("update public.app_state_ma_schalter set teil_scharf = true"); }
+    it(`${n} fiches : dokument_setzen < 0,2 × PATCH entier (médiane de 5 paires), Ø < 250 ms`, async () => {
+      const bericht = await kosten(n);
       console.log(`EXT-03 Kosten ${n} Dokumente (ms Mehrkosten) : ${JSON.stringify(bericht)}`);
       BERICHT[n] = bericht;
-      expect(bericht.setzen.avg, "setzen Ø").toBeLessThan(50);
-      expect(bericht.setzen.max, "setzen max").toBeLessThan(150);
+      expect(urteil(bericht)).toEqual([]);
     }, 600000);
     // Rückfall, akzeptiert Koordinator 28.10 (PR #18, 05:30Z, réponse (a)) : le PATCH entier
     // (collision, file hors ligne) dépasse le budget ; la marque reste en rappel.
@@ -134,6 +164,24 @@ describe("② le surcoût par écriture, garde allumée contre garde éteinte", 
       expect(BERICHT[n].patch.max, "patch max").toBeLessThan(150);
     });
   }
+  it("SABOTAGE : la garde qui rejuge toute la liste (corps W4, 20261027050000) rougit ① et ②", async () => {
+    const MIG = "supabase/migrations/";
+    const garde = (f) => readFileSync(MIG + f, "utf8").match(/create or replace function public\.app_state_teilrecht_garde\(\)[\s\S]*?end \$function\$;/)[0];
+    const voll = garde("20261027050000_w4_rls_schreiben_teilrechte.sql");
+    const unsere = garde("20261030030300_ext03_dokumente_wache_nur_geaenderte.sql");
+    await db.exec(voll);
+    try {
+      const L = liste(1200);
+      await setzen(db, KEY, L);
+      expect(await verglichen(() => setzenAls("teamleiter", geoeffnet(L[700], 1))), "① : 1 nommée ≠ 1 jugée").not.toBe("1");
+      const bericht = await kosten(1200);
+      console.log(`EXT-03 Kosten SABOTAGE 1200 Dokumente (ms Mehrkosten) : ${JSON.stringify(bericht)}`);
+      expect(urteil(bericht).some((x) => x.startsWith("relatif")), JSON.stringify(bericht)).toBe(true);
+    } finally { await db.exec(unsere); }
+    const L = liste(1200);
+    await setzen(db, KEY, L);
+    expect(await verglichen(() => setzenAls("teamleiter", geoeffnet(L[700], 1))), "garde rétablie").toBe("1");
+  }, 600000);
 });
 
 describe("③ la garde avant le miroir ; un refus ne touche pas ausgangsdokumente", () => {
