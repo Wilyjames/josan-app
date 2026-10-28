@@ -320,6 +320,20 @@ describe("③b le prix à l'écriture (informatif + ancre)", () => {
   }, 600000);
 });
 
+describe("⑤ rejouable", () => {
+  it("les deux migrations rejouées sur une base remplie : stand recalculé, parité tenue", async () => {
+    await setzen(db, KEY, katalog(40));
+    await q("update public.dokumente_kopf_stand set n = 4242 where key = $1", [KEY]);   // stand faux : la reprise le refait
+    for (const f of ["20261030240000_ext17_dokumente_ein_parse.sql", "20261030240100_ext17_dokumente_kopf_stand.sql"]) {
+      await db.exec(readFileSync(MIG + f, "utf8"));
+      await db.exec(readFileSync(MIG + f, "utf8"));
+    }
+    expect(await standAktuell()).toBe(true);
+    expect((await q("select n from public.dokumente_kopf_stand where key = $1", [KEY]))[0].n).not.toBe(4242);
+    await alleGleich("rejoué");
+  }, 120000);
+});
+
 describe("④ l'ordre des déclencheurs", () => {
   it("trg_16 AVANT ; trg_95 et le stand APRÈS ; le stand après le miroir", async () => {
     const t = await q(`select tgname, (tgtype & 2) <> 0 as vorher from pg_trigger
