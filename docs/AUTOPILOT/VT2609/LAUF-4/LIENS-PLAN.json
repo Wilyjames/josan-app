@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-28T02:25:09.046Z",
+ "erzeugtAm": "2026-10-28T03:07:38.795Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 2685,
+  "liens": 2686,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7411,
   "gestesPorteurs": 5497,
-  "liensOuverts": 2685,
+  "liensOuverts": 2686,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -13522,6 +13522,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -13655,6 +13656,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -13864,6 +13866,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -14394,6 +14397,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -17843,6 +17847,7 @@
     "fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:event_log",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:notifications",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -36592,6 +36597,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -43154,6 +43160,7 @@
     "fahrgemeinschaftenRepository.fahrerZurueck>tabelle:event_log",
     "fahrgemeinschaftenRepository.fahrerZurueck>tabelle:notifications",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -51058,6 +51065,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -53573,6 +53581,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -54174,6 +54183,7 @@
     "fahrgemeinschaftenRepository.fahrerZurueck>tabelle:event_log",
     "fahrgemeinschaftenRepository.fahrerZurueck>tabelle:notifications",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -64600,6 +64610,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -64995,6 +65006,7 @@
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:event_log",
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:notifications",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -66164,6 +66176,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -66177,6 +66190,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -67394,6 +67408,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -67873,6 +67888,7 @@
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:event_log",
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:notifications",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -75173,6 +75189,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
@@ -75567,6 +75584,7 @@
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:event_log",
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:notifications",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:verlauf:offen",
