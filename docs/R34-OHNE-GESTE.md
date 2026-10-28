@@ -80,3 +80,25 @@ Inventar und Lücken: `docs/R34-BAUSTELLE-ALLES-INVENTAR.md` (Abschnitte P1–P5
 
 Client: Löschplan über ALLE Wochen (`baustellenLoeschplanAlle`, unlesbare Woche = Stopp vor jeder Schreibung), Tabellen-Branche vor dem Lot, Wochen außerhalb des Fensters werden umnummeriert geschrieben, Dokumente archiviert bzw. folgen ihrem Kasten, 12 weitere Speicher (TIEF_SPEICHER) und markierte Register (Akten, Auditmappen). Banken: r34-kaskade-alle-wochen-nachbar-identisch ①–⑦, r34-kaskade-jede-domaene-null ①–③. Lese-RPCs in `LESE_RPCS`: `baustelle_lohnmonate_gesperrt`, `baustelle_loeschen_vorschau`; `meine_lohnabrechnungen` (MA, STABLE, nur lesend) fällt unter die Hausregel `^meine_` und ist damit benannt.
 
+## Ergebnis (End-RENDU 28.10.2026)
+
+| Lauf | Welt | Schreibversuche ohne Geste |
+|---|---|---|
+| Vorher: b2271c3a4 (Prod 3.3) | Wächter, Prod-Lage, 16 Rollen | **5099** (lohn: dispoprofiles 3983, eventlog 1057, sentinelle 59) |
+| Nachher: b125ac5c4 | Wächter, Prod-Lage (+ notifications = tables), 16 Rollen, Boot + 2 Rundgänge | **0** je Rolle; Vorlauf: nur `erststart` (38), sonstige 0; benannte Ausnahmen 0 → **WÄCHTER GRÜN, exit 0** |
+| Nachher: 17a4a96e1 | Mitarbeiter mit Tabbar-Rundgang (vorher besuchte die Bank 0 MA-Ansichten) | **0** — Heute, Plan, Stunden, Chat, Material, Anträge, Profil, je 2× |
+| Glocken: 407506d38 | 8 Rollen (master, chefin, teamleiter, einsatzleiter, qm, projektmanager, lnb, mitarbeiter), notifications = tables | **0** je Rolle |
+
+Die Ansichten je Rolle (Menüpunkte je Rundgang): teamleiter 64, chefin 107, master 110, einsatzleiter 60, statistiker 42, kraftstoff 46, fuhrpark 48, lohn 43, verwaltung 53, material 34, lnb 36, projektmanager 38, unterkunft 37, mitarbeiter 7, fahrgemeinschaft 41, qm 104 — überall 0.
+
+**Behobene Ansichten / Pfade:** Start (Dispo-Verzeichnis, Kaskaden-Sturm, Brett-Migration, Schlüsselkarten, Ablauf-Glocken, Wächter-Glocken, Sentinelle), Plan (Read-Repair), jede Ansicht mit Geo-Cache, Diagnose › Speicher / Konto / Stamm (Lese-RPCs), MA Heute/Chat (Geburtstag), Lage (Wochenbild), Statistik › Rentabilität (Lohn-Ablage, Wirtschafts-Alarme), Unterkunft (Kandidaten ohne Recht), qm/abweichungen, auditmappe, projekte, postfach, msgs (Glocken der Shell-Wächter), Dispo-FG (Aktualität, benannt).
+
+**Benannte Ausnahmen** (`src/lib/leseAufrufe.js`, Obergrenze je Seitenladung): `cache_fuellung`, `kaskade_wiederaufnahme`, `erststart` (nur Vorlauf), `wochenbild`, `lohnkosten_ablage`, `fg_aktualitaet`.
+
+**Offen → 3.5 (benannt):**
+- `state:dokumente` / `dokument_setzen` und `state:notifv2` (KV-Copy): Perf.
+- MA ~12 s `PATCH state:eventlog` (Perf-Welt): die Sentinelle schreibt nicht mehr beim Laden; die eventlog-Zeile selbst reproduziert die Wächter-Welt nicht (MA 0) — Quelle in Perfs Welt messen.
+- Schreibmatrix: `state:conf`/`state:conf2` bleiben im Code-Abgleich benannte Ausnahme (Lade-Schreibung entfernt, Server-Matrix unverändert — Rechte-Entscheid).
+- Zeitgetriebene Glocken (TÜV-Frist, Rückgabe fällig, AU fehlt …) entstehen weiter im Client-Wächter beim ERSTEN Öffnen nach Eintritt des Fakts (danach 0); die vollständige Lösung ist ein Server-Cron.
+- Bank-Double: `GET notifications` mit Einbettung `notification_gelesen(...)` → 400 im PGlite-Double (nur Lesen; Glocken-Liste im Double leer).
+
