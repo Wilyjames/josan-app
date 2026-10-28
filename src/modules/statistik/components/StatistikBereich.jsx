@@ -11,7 +11,7 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useMemo, useState, useEffect, useRef } from "react";
-import { KAT_LABEL } from "../kostenKategorien.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft
+import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
@@ -1416,7 +1416,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                     <span className="muted">{h.datum || "—"}</span>{" · "}<b>{h.label}</b>
                     {" · "}{tt(KAT_LABEL[h.kategorie] || h.kategorie)}
                     {h.quelle ? " · " + tt("Quelle") + ": " + h.quelle : ""}{h.id ? " · " + h.id : ""}
-                    {" — "}{eur(h.betrag)}
+                    {" — "}{eur(h.betrag)}{h.fahrzeug ? <span className="muted" data-anker="statistik.rentabilitaet.herkunft-fahrzeug">{" · "}{fahrzeugHerkunftText(h.fahrzeug)}</span> : null}
                   </li>))}
               </ul>
             </div>}

@@ -1032,7 +1032,7 @@ export function bucheKostenPosition(zeile, kategorie, betragCt, kp = null) {
     if (!zeile._herkunft) zeile._herkunft = [];
     zeile._herkunft.push({ id: kp.id || null, spalte: spalte.slice(0, -2), kategorie: kat,
       label: kostenPositionLabel(kp), quelle: clean(kp.quelle) || (kp.eigen ? "eigene" : null),
-      datum: clean(kp.datum).slice(0, 10) || null, betrag: eur2(betragCt) });
+      datum: clean(kp.datum).slice(0, 10) || null, betrag: eur2(betragCt), fahrzeug: (kp.fahrzeugAnteil && kp.fahrzeugAnteil.baustelle) ? kp.fahrzeugAnteil : null });   // EXT-01 : la part d'un véhicule dit son véhicule et ses jours (fuhrpark/kostenAnteil.js)
   }
 }
 

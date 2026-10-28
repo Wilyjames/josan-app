@@ -208,3 +208,12 @@ export function fahrzeugAnteilText(kp) {
   if (!a.baustelle) return `${a.kennzeichen} · ${a.monat} · ${a.tageOhneBaustelle} von ${a.tageGeplant} Fahrzeugtagen ohne Baustelle (Umlage)`;
   return `${a.kennzeichen} · ${a.baustelle} · ${a.monat} · Tage: ${(a.tage || []).map((t) => t.slice(8, 10) + "." + t.slice(5, 7) + ".").join(", ")}`;
 }
+
+/** La ligne de la Herkunft (Statistik, R3.4 S4) pour une part de véhicule :
+ *  le véhicule, sa part des jours planifiés du mois, et ces jours. */
+export function fahrzeugHerkunftText(a) {
+  if (!a) return "";
+  const n = String(Math.round((+a.tageBaustelle || 0) * 10) / 10).replace(".", ",");
+  const tage = (a.tage || []).map((t) => t.slice(8, 10) + "." + t.slice(5, 7) + ".").join(", ");
+  return `🚗 ${a.kennzeichen} · ${n} von ${a.tageGeplant} Fahrzeugtagen ${a.monat}${tage ? " · Tage: " + tage : ""}`;
+}

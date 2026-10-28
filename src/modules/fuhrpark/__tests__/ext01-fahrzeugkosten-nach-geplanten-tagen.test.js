@@ -13,7 +13,8 @@
 // Leasing 310 € le 01.10 → A 5/31 = 50 €, B 1/31 = 10 €, Umlage 25/31 = 250 €.
 // Septembre : même Leasing, aucun jour planifié → 310 € restent dans l'Umlage.
 import { describe, it, expect } from "vitest";
-import { fahrzeugTageImMonat, fahrzeugKostenAnteilig, fahrzeugAnteilText } from "../kostenAnteil.js";
+import { readFileSync } from "node:fs";
+import { fahrzeugTageImMonat, fahrzeugKostenAnteilig, fahrzeugAnteilText, fahrzeugHerkunftText } from "../kostenAnteil.js";
 import { kostenAusFuhrpark } from "../../statistik/hooks.js";
 import { kostenAusEreignissen, kostenAusKraftstoff } from "../../statistik/sammler.js";
 import { rentabilitaetGesamt } from "../../statistik/firmenkosten.js";
@@ -119,5 +120,30 @@ describe("EXT-01 — Flottenkraftstoff (FRAGE 1)", () => {
     expect(g.filter((p) => p.quelleId === "bf1").map((p) => [p.baustelle, p.betrag])).toEqual([["A", 5], ["B", 1], [null, 25]]);
     expect(g.filter((p) => p.quelleId === "bf2").map((p) => [p.baustelle, p.betrag])).toEqual([[null, 40]]);
     expect(sum(g)).toBe(71);
+  });
+});
+
+// Koordinator, 28.10 (PR #7, FRAGE 3) : « Die Anzeige (Klick → Fahrzeug + Tage)
+// übernimmst du selbst … die Herkunft-Klicks aus S4 sind dort das Muster. »
+// La Herkunft d'une cellule Sonstige nomme, pour une part de véhicule, le
+// véhicule, le mois et les jours qui la fondent.
+describe("EXT-01 — Klick → Fahrzeug + Tage (Herkunft S4)", () => {
+  const okt = rentabilitaetGesamt({ geld, st, periode: "monat", anker: new Date("2026-10-15T12:00:00") });
+  const A = okt.zeilen.find((z) => z.baustelle === "A");
+  const h = A.herkunft.find((x) => x.id === "fuhrpark:k10:fz:A");
+  it("die Herkunft-Zeile trägt Fahrzeug, Monat und Tage", () => {
+    expect(h.spalte).toBe("sonstige");
+    expect(h.fahrzeug).toMatchObject({ kennzeichen: "MA-VT 2602", monat: "2026-10", tageBaustelle: 5, tageGeplant: 31 });
+    expect(h.fahrzeug.tage).toHaveLength(5);
+  });
+  it("der Text nennt Fahrzeug, Anteil und Tage", () => {
+    expect(fahrzeugHerkunftText(h.fahrzeug)).toBe("🚗 MA-VT 2602 · 5 von 31 Fahrzeugtagen 2026-10 · Tage: 05.10., 06.10., 07.10., 08.10., 09.10.");
+  });
+  it("eine Umlage-Herkunft trägt kein Fahrzeug", () => {
+    expect(A.herkunft.filter((x) => x.fahrzeug && !x.id.includes(":fz:"))).toEqual([]);
+  });
+  it("das Statistik-Fenster zeigt den Text in der Herkunft-Liste", () => {
+    const src = readFileSync(new URL("../../statistik/components/StatistikBereich.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/h\.fahrzeug \? .*fahrzeugHerkunftText\(h\.fahrzeug\)/);
   });
 });
