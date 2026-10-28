@@ -1753,6 +1753,13 @@
       "spalte:kv_lese_teil.stand",
       "spalte:kv_lese_teil.wert",
       "tabelle:kv_lese_teil"
+    ],
+    "20261030260000": [
+      "funktion:app_state_ist_pruefung_garde()",
+      "funktion:app_state_ma_sakra_der_schicht(p_tag text, p_bi integer, p_d integer, p_id text, p_name text)",
+      "koerper:app_state_ist_pruefung_garde()",
+      "koerper:app_state_ma_sakra_der_schicht(p_tag text, p_bi integer, p_d integer, p_id text, p_name text)",
+      "trigger:app_state.trg_15z_app_state_ist_pruefung"
     ]
   }
 }

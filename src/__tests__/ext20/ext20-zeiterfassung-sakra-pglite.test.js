@@ -187,6 +187,24 @@ describe("EXT-20 · ④ der Lohn-Manager prüft und ändert frei", () => {
   });
 });
 
+describe("EXT-20 · ⑥ drei Werte : Soll, Ist von Sakra/Team, Ist des Lohn-Managers (Inhaber 28.10)", () => {
+  const MELDUNG = { von: "07:00", bis: "16:30", wer: "Sami Sakra", ts: "2026-11-02T18:00:00Z" };
+  it("lohn korrigiert daneben — die Meldung bleibt, auch wenn sein Schreiber sie weglässt", async () => {
+    await A.frisch({ ...IST(), KW45_0_0_1: neu("07:00", "16:30", { meldung: MELDUNG }) });
+    ok(await A.ist(KONTO.lohn, "KW45_0_0_1", neu("07:00", "16:00", { st: "ok", geprueft: STEMPEL })), "lohn");
+    expect((await A.voll()).wert.KW45_0_0_1).toMatchObject({ von: "07:00", bis: "16:00", meldung: MELDUNG });
+  });
+  it("ein Profil überschreibt die Meldung nicht → 42501", async () => {
+    await A.frisch({ ...IST(), KW45_0_0_1: neu("07:00", "16:30", { meldung: MELDUNG }) });
+    nein(await A.ist(KONTO.lohn, "KW45_0_0_1", neu("07:00", "16:00", { meldung: { ...MELDUNG, bis: "16:00" } })), "lohn fälscht");
+    nein(await A.ist(KONTO.einsatzleiter, "KW45_1_0_0", neu("06:00", "14:00", { meldung: MELDUNG })), "einsatzleiter erfindet");
+  });
+  it("der Sakra meldet mit « meldung » → ok", async () => {
+    await A.frisch();
+    ok(await A.ist(SAMI, "KW45_0_0_1", neu("07:00", "16:30", { meldung: MELDUNG })), "Sami");
+  });
+});
+
 describe("EXT-20 · ⑤ die 16 Rollen", () => {
   const profile = ROLLEN.filter((r) => r !== "mitarbeiter");
   for (const d of profile) {

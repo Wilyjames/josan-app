@@ -33,6 +33,10 @@
 --    lesend ; das Mitarbeiterkonto setzt « geprueft » nie selbst ; ein
 --    Profil ohne sonder.zeit_abrechnen setzt es auch nicht. Der Client fragt
 --    denselben Namen (abrechnungRolleFehler → rechtOderStandard), eine Quelle.
+--  ④ (Inhaber, 28.10 : « le lohnbuchhalter doit avoir dans son affichage le
+--    soll, le ist remplis par le sakra et son equipe, et le ist que lui-meme
+--    corrige ») : die Meldung von Sakra/Team liegt als « meldung » neben der
+--    Ist-Zeit ; ein Profil ändert sie nicht, ein Schreiber ohne sie behält sie.
 --
 -- Bank : src/__tests__/ext20/ext20-zeiterfassung-sakra-pglite.test.js (rot
 -- ohne diese Datei), Spiegel Client/Server :
@@ -147,6 +151,7 @@ declare
   v_k      text;
   v_a      jsonb;
   v_b      jsonb;
+  v_neu_an boolean := false;
 begin
   if public.app_state_grundschluessel(new.key) <> 'state:ist' then return new; end if;
   -- hors session client (semis, service_role) : rien à juger
@@ -174,13 +179,26 @@ begin
         raise exception 'Keine Berechtigung — die Prüfung setzt nur der Lohn-Manager (%)', v_k
           using errcode = '42501';
       end if;
-    elsif v_b is not null and jsonb_typeof(v_b -> 'geprueft') = 'object'
-          and (v_b -> 'geprueft') is distinct from (v_a -> 'geprueft')
-          and not public.hat_recht('sonder.zeit_abrechnen') then
-      raise exception 'Keine Berechtigung — die Prüfung der Ist-Zeit setzt nur, wer Zeiten abrechnet (%)', v_k
-        using errcode = '42501';
+    else
+      if v_b is not null and jsonb_typeof(v_b -> 'geprueft') = 'object'
+         and (v_b -> 'geprueft') is distinct from (v_a -> 'geprueft')
+         and not public.hat_recht('sonder.zeit_abrechnen') then
+        raise exception 'Keine Berechtigung — die Prüfung der Ist-Zeit setzt nur, wer Zeiten abrechnet (%)', v_k
+          using errcode = '42501';
+      end if;
+      -- La Meldung du Sakra/de l'équipe reste à côté de la correction : un
+      -- profil ne l'écrit ni ne la change ; un écrivain qui l'omet la garde.
+      if v_b is not null and (v_b -> 'meldung') is distinct from (v_a -> 'meldung') then
+        if v_b ? 'meldung' then
+          raise exception 'Keine Berechtigung — die Meldung von Sakra/Team bleibt, korrigiert wird daneben (%)', v_k
+            using errcode = '42501';
+        end if;
+        v_neu := jsonb_set(v_neu, array[v_k], v_b || jsonb_build_object('meldung', v_a -> 'meldung'));
+        v_neu_an := true;
+      end if;
     end if;
   end loop;
+  if v_neu_an then new.value := v_neu::text; end if;
   return new;
 end $function$;
 revoke all on function public.app_state_ist_pruefung_garde() from public, anon, authenticated;
