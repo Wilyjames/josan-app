@@ -5493,7 +5493,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      nommee (--mobbar-raum, bloc ANKER-P3-COQUE) et non recopiee, pour qu une
      barre plus haute ne laisse pas cette regle derriere elle. Le !important
      etait deja la et le reste : le bloc @media(max-width:1020px) en pose un. */
-  .content{padding:10px 10px 0!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */ /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : unten kein eigener Abstand mehr - die Fussleiste reserviert .mobbar-platz (Fussleistenhoehe plus Zone sure), sonst lagen 62 px Leere unter der letzten Zeile. Bank design.scroll-ueberall-2. */
+  .content{padding:10px 10px 0!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */ /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : unten kein eigener Abstand mehr - die Fussleiste reserviert .mobbar-platz (Fussleistenhoehe plus Zone sure), sonst lagen 62 px Leere unter der letzten Zeile. Bank design.scroll-ueberall-2. */ .content>:last-child,.content>:last-child>:last-child,.content>:last-child>:last-child>:last-child{margin-bottom:0}
   .sec{margin-bottom:12px;border-radius:14px;min-width:0}
   .sec-b{padding:11px 12px}
   .sec-sub{padding:9px 12px 0}
@@ -9837,7 +9837,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   gap:var(--sp-2);margin-top:var(--sp-4);
   padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten));
   background:var(--grund);border-top:1px solid var(--linie-weich)}
- .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center}
+ .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center} /* EXT-24, 28.10.2026 (3.5.5) : mit fester Fussleiste (Dispo .mobbar, MA .tabbar) klebt die Aktionsleiste UEBER ihr - bottom:0 legte sie beim Scrollen hinter die Leiste. */ body:has(.mobbar,.maapp>.tabbar) .aktionen-unten{bottom:calc(64px + var(--sicher-unten))}
 }
 /* ---- fin ANKER-P0-SPRACHE ---- */
 /* ============================================================
@@ -17976,7 +17976,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  font-size:var(--t-mikro);font-weight:var(--fw-zahl);font-style:normal;
  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 @media (max-width:430px){
- .jd-knopf{right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-2))} /* EXT-24, 28.10.2026 (3.5.5) : am Seitenende blendet sich der Knopf aus, er liegt nie ueber der letzten Zeile ; reines CSS, ohne Unterstuetzung bleibt er wie bisher. */ @supports (animation-timeline:scroll()){.jd-knopf{animation:jd-ende linear both;animation-timeline:scroll(root block);animation-range:calc(100% - 96px) 100%}} @keyframes jd-ende{to{opacity:0;visibility:hidden;pointer-events:none}}
+ .jd-knopf{right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-2))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : am Telefon mit Fussleiste sitzt der Knopf IN der Leiste, rechts, in einem eigenen Platz (Hoehe der Leiste wie .mobbar-platz 64 px) - er liegt nie ueber einer Zeile, auch auf Seiten ohne Scroll. In der MA-Ansicht (Reiterleiste) blendet er sich am Seitenende aus (reines CSS, ohne Unterstuetzung wie bisher). */ body:has(.mobbar) .jd-knopf{width:var(--tap);height:var(--tap);right:calc(var(--sp-1) + var(--sicher-rechts));bottom:calc((64px - var(--tap)) / 2 + var(--sicher-unten));z-index:41} body:has(.jd-knopf) .mobbar{padding-right:calc(var(--tap) + var(--sp-2) + var(--sicher-rechts))} @supports (animation-timeline:scroll()){.maapp .jd-knopf{animation:jd-ende linear both;animation-timeline:scroll(root block);animation-range:calc(100% - 96px) 100%}} @keyframes jd-ende{to{opacity:0;visibility:hidden;pointer-events:none}}
  .jd-gesten .jd-g{flex:1 1 auto}
 }
 @media print{
@@ -21061,7 +21061,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 
  /* 9 · LE BOUTON FLOTTANT DE JOSAN se range au-dessus de la barre, plus
     petit, pour ne plus recouvrir la derniere ligne d une carte. */
- .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1) : am Telefon kein Puffer unter der letzten Zeile - .macontent haelt unten nur die Reiterleiste frei (64 px wie .mobbar-platz, plus Zone sure) ; die Bestaetigungsleiste .cbar steht im Fluss und klebt nur beim Scrollen ueber der Reiterleiste (sticky), am Ende liegt sie nie ueber dem Notfall-Block. */ .maapp .macontent{padding-bottom:calc(64px + env(safe-area-inset-bottom))} .maapp .cbar{position:sticky;left:auto;transform:none;margin:0 auto}
+ .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1) : am Telefon kein Puffer unter der letzten Zeile - .macontent haelt unten nur die Reiterleiste frei (64 px wie .mobbar-platz, plus Zone sure) ; die Bestaetigungsleiste .cbar steht im Fluss und klebt nur beim Scrollen ueber der Reiterleiste (sticky), am Ende liegt sie nie ueber dem Notfall-Block. */ .maapp .macontent{padding-bottom:calc(64px + env(safe-area-inset-bottom))} .maapp .cbar{position:sticky;left:auto;transform:none;margin:0 auto} .macontent>:last-child,.macontent>:last-child>:last-child{margin-bottom:0}
 
  /* 10 · 17.10.2026, Wilfrid : « la fenetre heute version mobile est trop
     touffu et doit etre premium, rafiner, beau soft ». Les composants de

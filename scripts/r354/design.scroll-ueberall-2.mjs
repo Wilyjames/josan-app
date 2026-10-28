@@ -184,8 +184,9 @@ function telefonEnde() {
   let kasten = zeile;
   for (let a = zeile.parentElement; a && a !== wurzel; a = a.parentElement) if (getComputedStyle(a).display !== "contents") kasten = a;
   const r = kasten.getBoundingClientRect();
-  // Außenabstand der Karte : auch der des letzten Kindes, der durch eine Hülle ohne Polster durchschlägt (collapse)
-  let rand = 0; for (let d = kasten; d; d = d.lastElementChild) rand = Math.max(rand, parseFloat(getComputedStyle(d).marginBottom) || 0);
+  // Gemessen bis zur Unterkante der Karte, ohne Abzug ihres Außenabstands (wie RETEST-355-5, 28.10.2026) :
+  // die Regel des Inhabers ist « Fußleiste + Safe-Area, ≤ 8 px Rest ».
+  const rand = 0;
   // verdeckt : an Mitte und unteren Ecken der sichtbaren Unterkante trifft der Finger ein FEST stehendes Element
   const yu = Math.min(r.bottom, oben) - 3;
   const punkte = [[r.left + r.width / 2, yu], [r.left + 6, yu], [r.right - 6, yu]];
