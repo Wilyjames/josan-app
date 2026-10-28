@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-28T08:25:08.675Z",
+  "erzeugtAm": "2026-10-28T08:31:40.648Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -1139,8 +1139,8 @@
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
    "sites": 1782,
-   "sitesNonResolus": 39,
-   "ecrituresHorsPortes": 94,
+   "sitesNonResolus": 37,
+   "ecrituresHorsPortes": 95,
    "rayesSignes": 1,
    "liensSansEcran": 493,
    "liensSansEcranParHypothese": {
@@ -36370,7 +36370,7 @@
      },
      {
       "datei": "src/lib/geo.js",
-      "zeile": 34,
+      "zeile": 42,
       "einheit": "cacheSchreiben"
      },
      {
@@ -36984,11 +36984,6 @@
       "einheit": "SpeicherView"
      },
      {
-      "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-      "zeile": 57,
-      "einheit": "IN_DIESER_OEFFNUNG"
-     },
-     {
       "datei": "src/modules/kraftstoff/components/TransaktionsChat.jsx",
       "zeile": 50,
       "einheit": "gelesenSchreiben"
@@ -37052,6 +37047,16 @@
       "datei": "src/AuthGate.jsx",
       "zeile": 135,
       "einheit": "weltVergessen"
+     }
+    ]
+   },
+   {
+    "fait": "lokal:josan:geo:cache-verweigert",
+    "orte": [
+     {
+      "datei": "src/lib/geo.js",
+      "zeile": 43,
+      "einheit": "cacheSchreiben"
      }
     ]
    },
@@ -37785,28 +37790,28 @@
     "art": "kv",
     "modus": "schreibt",
     "datei": "src/lib/geo.js",
-    "zeile": 34,
+    "zeile": 42,
     "ausdruck": "key"
    },
    {
     "art": "kv",
     "modus": "liest",
     "datei": "src/lib/geo.js",
-    "zeile": 189,
+    "zeile": 198,
     "ausdruck": "key"
    },
    {
     "art": "kv",
     "modus": "liest",
     "datei": "src/lib/geo.js",
-    "zeile": 324,
+    "zeile": 333,
     "ausdruck": "key"
    },
    {
     "art": "kv",
     "modus": "liest",
     "datei": "src/lib/geo.js",
-    "zeile": 346,
+    "zeile": 355,
     "ausdruck": "key"
    },
    {
@@ -37843,20 +37848,6 @@
     "datei": "src/lib/verlauf.js",
     "zeile": 721,
     "ausdruck": "k.key"
-   },
-   {
-    "art": "lokal",
-    "modus": "liest",
-    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 51,
-    "ausdruck": "marke.schluessel"
-   },
-   {
-    "art": "lokal",
-    "modus": "schreibt",
-    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 57,
-    "ausdruck": "marke.schluessel"
    },
    {
     "art": "kv",
