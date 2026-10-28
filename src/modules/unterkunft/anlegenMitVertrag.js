@@ -111,17 +111,3 @@ export async function unterkunftMitVertragAnlegen(form, akteur) {
     return { unterkunft: u, vertrag: null, vertragFehler: String((e && e.message) || e) };
   }
 }
-
-/** Les champs corrigeables d'un logement, tels qu'on les lui a saisis. */
-export const felderVon = (u) => ({
-  name: u.name || "", typ: u.typ || "", adresse: u.adresse || "",
-  baustelle: u.baustelle || "", entfernungKm: u.entfernungKm ?? "",
-  plaetze: u.plaetze ?? "", kostenMonat: u.kostenMonat ?? "",
-  vertragsBeginn: u.vertragsBeginn || "", vertragsEnde: u.vertragsEnde || "",
-  kontakt: u.kontakt || "", eigentuemer: u.eigentuemer || "", notiz: u.notiz || "",
-});
-
-/** RETEST 3.5 · B2 — ce que « Ändern » ouvre : la fiche, et avec un bail
- *  vivant, les champs verrouillés du BAIL (ce que la carte affiche). */
-export const aendernStart = (u, vertraege = []) =>
-  ({ id: u.id, ...felderVon(u), ...vertragsfelderAusVertrag(lebenderVertrag(u.id, vertraege)) });
