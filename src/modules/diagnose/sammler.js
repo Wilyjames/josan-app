@@ -59,7 +59,7 @@ export const ERLAUBTE_PREFIXE = [
   // Le controle le denoncait parce que la liste ne le connaissait pas ; on
   // ajoute la cle a la liste, jamais l'inverse.
   "josan:wochenplan:",
-  "josan:dateien:", // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY)
+  "josan:dateien:", "josan:checkliste:", // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY) ; 28.10.2026 R35 : le Zeitraum choisi par personne et Akte (lib/dokument/zeitraumKette.js, ZEITRAUM_MERK_PRAEFIX)
   "spiegelstand:", // version du miroir, utilisée par la reprise hors ligne
   "ausstand:",   // file des écritures en attente (hors ligne)
   "diag:",       // journal d'erreurs de l'écran Diagnose

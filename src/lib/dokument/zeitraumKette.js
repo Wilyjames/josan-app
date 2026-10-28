@@ -70,12 +70,12 @@ export const zeitraeumeUeberlappen = (a, b) => !!(a && b && a.von <= b.bis && b.
 //  ou un magasin du navigateur absent, rend la chaîne standard. Préférence de
 //  lecture, par appareil : `localStorage`, toujours sous try/catch.
 // ============================================================
-export const ZEITRAUM_MERK_PRAEFIX = "josan.checkliste.zeitraum";
+export const ZEITRAUM_MERK_PRAEFIX = "josan:checkliste:zeitraum";   // sous le préfixe admis « josan:checkliste: » (diagnose/sammler.js)
 
 /** La clé de la préférence : personne · Akte · A-Nummer. `""` sans personne. */
 export function zeitraumMerkKey({ nutzer = "", akte = "", anr = "" } = {}) {
   const n = String(nutzer || "").trim();
-  return n ? [ZEITRAUM_MERK_PRAEFIX, n, String(akte || "").trim(), String(anr || "").trim()].join("|") : "";
+  return n ? `${ZEITRAUM_MERK_PRAEFIX}|${[n, String(akte || "").trim(), String(anr || "").trim()].join("|")}` : "";
 }
 
 const lager = (speicher) => {

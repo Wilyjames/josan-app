@@ -186,6 +186,10 @@ const DYNAMISCHE_STELLEN = [
   "legacy/App.jsx  droleKey",
   "legacy/App.jsx  k",
   "lib/assistent/gedaechtnis.js  key",
+  // 28.10.2026 (R35, Zeitraum de la Checkliste) : `zeitraumMerken` /
+  //  `zeitraumGemerkt` reçoivent la clé de `zeitraumMerkKey`, toujours sous
+  //  « josan:checkliste:zeitraum| » (préfixe admis « josan:checkliste: ») — lu, sain.
+  "lib/dokument/zeitraumKette.js  key",
   "lib/sitzungsmagazin.js  k",
   // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
   // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
