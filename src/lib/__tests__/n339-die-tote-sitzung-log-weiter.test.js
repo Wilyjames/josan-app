@@ -364,7 +364,9 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // 28.10.2026, EXT-19 (3.5.2) : `entfernen` (RPC dokumente_entfernen, la geste de
       // suppression de state:dokumente) et `dokSetzen` (le rejeu de la file, fiche par fiche)
       // jettent avec leur statut : 15 → 17.
-      "chaque jet de window.storage doit porter son statut").toBe(17);
+      // 28.10.2026, EXT-19 (3.5.4, Listen-Wache) : `setMitEntfernen` (RPC app_state_setzen_mit_entfernen,
+      // l'écriture entière d'une clé gardée qui annonce ses retraits) jette avec son statut : 17 → 18.
+      "chaque jet de window.storage doit porter son statut").toBe(18);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {

@@ -646,7 +646,7 @@ const _lnManagementRepositoryRoh = {
     delete moved.verdachtFalschZugeordnet;
     delete neu[vonKey];
     neu[zielKey] = moved;
-    await sSet(LN_KEY, neu);
+    await sSet(LN_KEY, neu, vonKey !== zielKey ? { entfernen: [vonKey] } : undefined);   // 3.5.4 (Listen-Wache) : le déplacement retire vonKey, annoncé
     await logEreignis({
       aktion: "ln_neu_zugeordnet", akteur, ref: zielKey,
       details: { vonKey, zielKey, vonBaustelle, zielBaustelle, ...lohnVermerk(lz, true) },
@@ -827,7 +827,7 @@ const _lnManagementRepositoryRoh = {
     };
     delete neu[vonBoxKey];
     neu[zielBoxKey] = moved;
-    await sSet(LN_KEY, neu);
+    await sSet(LN_KEY, neu, vonBoxKey !== zielBoxKey ? { entfernen: [vonBoxKey] } : undefined);   // 3.5.4 (Listen-Wache)
     await logEreignis({ aktion: "ln_neu_zugeordnet", akteur, ref: zielBoxKey,
       details: { vonKey: vonBoxKey, zielKey: zielBoxKey, vonBaustelle, zielBaustelle, art: "box", ...lohnVermerk(lz, true) } });
     return { ln: neu, rec: moved, lohnMonatZu: lz || null, nachAbschluss: !!lz };
