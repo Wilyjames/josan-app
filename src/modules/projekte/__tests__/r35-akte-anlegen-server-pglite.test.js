@@ -106,11 +106,31 @@ describe("r35 · Akte anlegen auf dem Server (schreiben.akte)", () => {
     }
   });
 
-  it("Grenze (gemeldet) : eine gewachsene Gruppe ändert eine bestehende Akte — mit nur akte abgelehnt", async () => {
+  //  28.10.2026 · #11 (Inhaber, Freigabe direkt in der Sitzung) : war « Grenze (gemeldet) … abgelehnt ».
+  //  Migration 20261029170200 : eine bestehende Akte WÄCHST um Schlüssel (+ geaendertAm), sonst nichts.
+  it("#11 : eine gewachsene Gruppe erweitert die bestehende Akte — mit nur akte erlaubt", async () => {
+    for (const wer of ["lohn", "einsatzleiter", "lnb"]) {
+      await frisch(db);
+      const k = akteKonsolidieren(aktenRegisterAus(AKTEN(), DOK()), { gruppe: { baustelle: "Alte Baustelle", anrs: ["A-78"] }, jetzt: JETZT });
+      expect(k.neu).toBe(false);
+      ok(await aendern(db, wer, "state:akten", () => aktenRegisterZurueck(k.register, null).akten), `${wer} · Gruppe gewachsen`);
+      const e = (await lesen(db, "state:akten")).value.eintraege[0];
+      expect(e.schluessel).toEqual(expect.arrayContaining(["n:alte baustelle", "a:a-78"]));
+    }
+  });
+
+  it("#11 : nur wachsen — ein Schlüssel weg, ein Titel, ein Kunde, eine Prüfung : abgelehnt", async () => {
+    const mit = (f) => (v) => ({ eintraege: v.eintraege.map(f) });
+    for (const wer of ["lohn", "einsatzleiter"]) {
+      await setzen(db, "state:akten", { eintraege: [{ ...AKTEN().eintraege[0], schluessel: ["a:a-78", "n:alte baustelle"] }] });
+      nein(await aendern(db, wer, "state:akten", mit((e) => ({ ...e, schluessel: ["n:alte baustelle"] }))), `${wer} · Schlüssel weg`);
+      nein(await aendern(db, wer, "state:akten", mit((e) => ({ ...e, schluessel: [...e.schluessel, "a:a-79"], baustelle: "Neu" }))), `${wer} · wachsen + Titel`);
+      nein(await aendern(db, wer, "state:akten", mit((e) => ({ ...e, kunde: "Anderer" }))), `${wer} · Kunde`);
+      nein(await aendern(db, wer, "state:akten", mit((e) => ({ ...e, schluessel: [...e.schluessel, "a:a-79"], ausgegangen: true }))), `${wer} · wachsen + ausgegangen`);
+    }
+    // qm hat akte nicht mehr : auch das Wachsen bleibt ihm verwehrt
     await frisch(db);
-    const k = akteKonsolidieren(aktenRegisterAus(AKTEN(), DOK()), { gruppe: { baustelle: "Alte Baustelle", anrs: ["A-78"] }, jetzt: JETZT });
-    expect(k.neu).toBe(false);
-    nein(await aendern(db, "lohn", "state:akten", () => aktenRegisterZurueck(k.register, null).akten), "lohn · Gruppe gewachsen");
+    nein(await aendern(db, "qm", "state:akten", mit((e) => ({ ...e, schluessel: [...e.schluessel, "a:a-79"] }))), "qm · wachsen");
   });
 
   it("rejouable : ein zweites Einspielen ändert keine Zeile", async () => {
@@ -134,5 +154,16 @@ describe("r35 · ohne die Migration : heute rot", () => {
   it("lnb wird beim Anlegen abgelehnt", async () => {
     await frisch(alt);
     nein(await anlegen(alt, "lnb"), "lnb");
+  });
+});
+
+describe("#11 · ohne 20261029170200 : das Wachsen ist heute rot", () => {
+  let alt;
+  beforeAll(async () => { alt = await baseAufbauen({ ohne: ["20261029170200_r35_akte_gruppe_waechst.sql"] }); await profileAnlegen(alt, 50); }, 300000);
+  afterAll(async () => { if (alt) await alt.close(); });
+  it("einsatzleiter erweitert eine bestehende Akte : abgelehnt", async () => {
+    await frisch(alt);
+    const k = akteKonsolidieren(aktenRegisterAus(AKTEN(), DOK()), { gruppe: { baustelle: "Alte Baustelle", anrs: ["A-78"] }, jetzt: JETZT });
+    nein(await aendern(alt, "einsatzleiter", "state:akten", () => aktenRegisterZurueck(k.register, null).akten), "einsatzleiter · ohne #11");
   });
 });
