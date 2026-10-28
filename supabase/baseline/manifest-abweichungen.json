@@ -1815,6 +1815,46 @@
       "koerper:app_state_ist_pruefung_garde()",
       "koerper:app_state_ma_sakra_der_schicht(p_tag text, p_bi integer, p_d integer, p_id text, p_name text)",
       "trigger:app_state.trg_15z_app_state_ist_pruefung"
+    ],
+    "20261030240000": [
+      "funktion:dokument_kopf_aus(p_dok jsonb)",
+      "funktion:dokument_offene_pflicht(p_dok jsonb)",
+      "funktion:dokumente_koepfe_stand_rechnen()",
+      "koerper:dokument_kopf_aus(p_dok jsonb)",
+      "koerper:dokument_offene_pflicht(p_dok jsonb)",
+      "koerper:dokumente_koepfe_stand_rechnen()",
+      "funktion:dokumente_koepfe_stand_lesen()"
+    ],
+    "20261030240100": [
+      "constraint:dokumente_kopf_stand.dokumente_kopf_stand_pkey",
+      "funktion:dokumente_kopf_stand_folgen()",
+      "funktion:dokumente_kopf_stand_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)",
+      "index:dokumente_kopf_stand_pkey",
+      "koerper:dokumente_koepfe_stand_lesen()",
+      "koerper:dokumente_kopf_stand_folgen()",
+      "koerper:dokumente_kopf_stand_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)",
+      "policy:dokumente_kopf_stand.dokumente_kopf_stand_lesen",
+      "recht:dokumente_kopf_stand anon",
+      "recht:dokumente_kopf_stand authenticated",
+      "recht:dokumente_kopf_stand service_role",
+      "spalte:dokumente_kopf_stand.am",
+      "spalte:dokumente_kopf_stand.gueltig",
+      "spalte:dokumente_kopf_stand.key",
+      "spalte:dokumente_kopf_stand.laenge",
+      "spalte:dokumente_kopf_stand.liste",
+      "spalte:dokumente_kopf_stand.n",
+      "spalte:dokumente_kopf_stand.pflicht",
+      "spalte:dokumente_kopf_stand.version",
+      "tabelle:dokumente_kopf_stand",
+      "trigger:app_state.trg_97_dokumente_kopf_stand",
+      "trigger:app_state.trg_97_dokumente_kopf_stand_weg"
+    ],
+    "20261030240200": [
+      "koerper:app_state_ma_eigene_garde()",
+      "koerper:dokumente_kopf_stand_folgen()",
+      "koerper:dokumente_kopf_stand_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)",
+      "spalte:dokumente_kopf_stand.eindeutig",
+      "spalte:dokumente_kopf_stand.ids"
     ]
   }
 }
