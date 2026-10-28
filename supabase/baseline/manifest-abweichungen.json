@@ -1573,6 +1573,13 @@
       "trigger:notification_gelesen.trg_10_nachfuehren",
       "trigger:notifications.trg_80_lesestand_folgt"
     ],
-    "20261029120200": []
+    "20261029120200": [],
+    "20261030040000": [
+      "funktion:realtime_kanal_melden()",
+      "funktion:realtime_thema_lesbar(p_topic text)",
+      "koerper:realtime_kanal_melden()",
+      "koerper:realtime_thema_lesbar(p_topic text)",
+      "trigger:app_state.trg_98_realtime_kanal_melden"
+    ]
   }
 }
