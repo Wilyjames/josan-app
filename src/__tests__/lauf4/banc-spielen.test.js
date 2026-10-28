@@ -234,7 +234,14 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
       expect(k.mesure.geschrieben).toEqual([]);
     }
     const lr = TAG1.zeilen.flatMap((z) => (z.kontrollen || []).filter((k) => k.kontrolle === "LIVE RIGHT REMOVED"));
-    expect(lr.map((k) => k.verdict)).toEqual(["PASS", "PASS", "PASS"]);
+    // R34 · R1′ (28.10) : la pose M01-B05 rejoue une semaine IDENTIQUE (voir ⑤).
+    // La porte du plan juge désormais le droit contre la semaine relue, APRÈS
+    // la sortie « unveraendert » : un geste qui n'écrit rien ne se refuse plus
+    // (il ne se refusait que parce qu'une différence VIDE valait refus). Le
+    // contrôle est donc non statué ici, comme STALE VERSION/CAS ; les deux
+    // autres portes au droit retiré refusent toujours, et rien n'est écrit.
+    expect(lr.map((k) => k.verdict)).toEqual(["NICHT_SPIELBAR", "PASS", "PASS"]);
+    expect(lr.every((k) => k.mesure.geschrieben.length === 0)).toBe(true);
   });
 
   it("⑦ le balisage de l'écran est rendu et lu par ancre là où le banc sait le rendre", () => {

@@ -81,9 +81,20 @@ export function tagBesetzt(b, d) {
     return !!(x && (String(x.gemeldet || "").trim() || String(x.abgerechnet || "").trim()));
   });
 }
+/** Le bloc prévoit-il des postes ce jour-là (une fonction posée), occupés ou non ? */
+export function tagHatPositionen(b, d) {
+  return ((b && b.pers) || []).some((p) => {
+    const x = p && p.perDay && p.perDay[d];
+    return !!(x && String(x.funktion || "").trim());
+  });
+}
 /** Le jour `d` du bloc `b` exige-t-il un Nachweis (LN, RE, pièce) ? */
 export function tagNachweisbar(b, d) {
   const D = (b && b.days && b.days[d]) || null;
   if (!tagGeplant(D)) return false;
-  return !!String(D.uhrzeit || "").trim() || tagBesetzt(b, d);
+  if (tagBesetzt(b, d)) return true;
+  // R34 · W1-Rest (Retest 3.4, KW45 « Musterstadt ») : des POSTES prévus
+  // (une fonction posée) mais personne dessus — une demande, pas un travail.
+  if (tagHatPositionen(b, d)) return false;
+  return !!String(D.uhrzeit || "").trim();
 }

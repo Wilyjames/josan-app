@@ -19,6 +19,13 @@
 //    node scripts/r33/boot-bank/bank.mjs [--rollen kraftstoff,lnb,master] [--rtt 250] [--bw 2e6]
 //        [--dist <dir>] [--neu-bauen] [--json <datei>] [--rundgang] [--lesetuer staging] [--blockieren]
 //        [--ma N (Mitarbeiter wie Staging)] [--cpu 4 (longtask je Ansicht)] [--ansichten <regex>] [--profil <dir>]
+//
+//  R3.4 · WÄCHTER (27.10.2026) — `--waechter` = `--rundgang --blockieren`, alle
+//  16 Rollen, und die STRENGE Lesart des lesenden Prod-Rundgangs: jeder
+//  Nicht-GET an /rest/v1/ oder /functions/v1/ ist ein Schreibversuch, außer
+//  den benannten Lese-Aufrufen (src/lib/leseAufrufe.js). Zählt Versuche,
+//  nicht Erfolge (gesperrt = 403). Exit 1, sobald eine Ansicht beim Öffnen
+//  schreibt:  node scripts/r33/boot-bank/bank.mjs --waechter
 // ============================================================
 import fs from "node:fs";
 import http from "node:http";
@@ -27,14 +34,18 @@ import { execSync } from "node:child_process";
 import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT, LESETUER_STAGING } from "./welt.mjs";
 import { PgRest } from "./pgrest.mjs";
+import { ROLLE_ZU_DROLE } from "../../../src/lib/rechteSpeicher.js";
+import { istLeseRpc, istLeseFunktion, benannteAusnahme } from "../../../src/lib/leseAufrufe.js";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const flag = (n) => process.argv.includes("--" + n);
-const RTT = Number(arg("rtt", 250));
-const BLOCK = process.argv.includes("--blockieren");
+const WAECHTER = flag("waechter");
+const RTT = Number(arg("rtt", WAECHTER ? 20 : 250));
+const BLOCK = process.argv.includes("--blockieren") || WAECHTER;
+const RUNDGANG = flag("rundgang") || WAECHTER;
 const BW = Number(arg("bw", 2e6));          // Bytes/s
 const VERB = Number(arg("verbindungen", 6));
-const ROLLEN = String(arg("rollen", "kraftstoff,lnb,material,statistiker,master")).split(",");
+const ROLLEN = String(arg("rollen", WAECHTER ? Object.values(ROLLE_ZU_DROLE).join(",") : "kraftstoff,lnb,material,statistiker,master")).split(",");
 const ROOT = process.cwd();
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-bank-dist")));
 const FAKE = "https://bank.supabase.co";
@@ -59,13 +70,20 @@ const PORT = server.address().port;
 const APP = `http://bank.staging.localhost:${PORT}/`;
 
 const groessen = arg("groessen") ? JSON.parse(fs.readFileSync(arg("groessen"), "utf8")) : {};
-const { db } = await weltBauen({ groessen, log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null, ma: Number(arg("ma", 0)) });
+const { db } = await weltBauen({ groessen, prodLage: WAECHTER && arg("prod-lage", "ja") !== "nein", log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null, ma: Number(arg("ma", 0)) });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 
 // Welche RPCs schreiben? volatile und nicht nach Lesen benannt.
 const fnInfo = new Map((await db.query(`select p.proname, p.provolatile from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows.map((r) => [r.proname, r.provolatile]));
 const LESE_RPC = /(lesen|_read|^get_|status|liste|lesbar|hat_recht|darf|pruefen|zaehl|count|stand|abfrage|suche|karte|kopf|praefix|meine|eigene_rechte|rechte_von|sichtbar)/;
-const istSchreibRpc = (name) => fnInfo.get(name) === "v" && !LESE_RPC.test(name);
+const istSchreibRpc = (name) => WAECHTER ? !istLeseRpc(name) : fnInfo.get(name) === "v" && !LESE_RPC.test(name);
+/** Ist dieser Aufruf ein Schreibversuch? Wächter: streng (nur benannte Lese-Aufrufe zählen nicht). */
+function istSchreibAufruf(pfad, methode, body) {
+  if (pfad.startsWith("/rest/v1/rpc/")) return istSchreibRpc(pfad.slice(13));
+  if (pfad.startsWith("/rest/v1/")) return methode !== "GET" && methode !== "HEAD";
+  if (WAECHTER && pfad.startsWith("/functions/v1/")) return methode !== "GET" && methode !== "HEAD" && methode !== "OPTIONS" && !istLeseFunktion(pfad.slice(14), body);
+  return false;
+}
 
 class Netz {
   constructor() { this.frei = VERB; this.warte = []; }
@@ -73,7 +91,7 @@ class Netz {
   los() { const n = this.warte.shift(); if (n) n(); else this.frei++; }
 }
 
-async function messen(drole) {
+async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   const konto = KONTEN.find((k) => k.drole === drole);
   if (!konto) throw new Error("Rolle unbekannt: " + drole);
   const rest = new PgRest(db, nutzer);
@@ -84,7 +102,8 @@ async function messen(drole) {
   // P5 : longues tâches (> 50 ms) par vue — mesurées seulement avec --cpu N (ralenti comme Staging ×4).
   await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push(Math.round(e.duration)); }).observe({ type: "longtask", buffered: true }); } catch { /* pas de longtask */ } });
   const netz = new Netz();
-  const reqs = []; const fremd = []; const schreib = []; const geblockt = [];
+  const reqs = []; const fremd = []; const schreib = []; const geblockt = []; const ausnahmen = [];
+  let ladungsZaehler = new Map();   // Wächter: Obergrenzen der benannten Ausnahmen gelten je Seitenladung
   let t0 = 0; let aktion = "boot";
   // Echtzeit: Phoenix-Beitritt bestätigen (vsn 2.0.0: JSON-Array), sonst schweigen — kein Netz.
   await ctx.routeWebSocket(/.*/, (ws) => {
@@ -108,7 +127,7 @@ async function messen(drole) {
     const tDb = rest.dbMs;
     // --blockieren : wie der lesende Prod-Rundgang — jede Schreibung wird abgewiesen (403), nicht ausgeführt.
     const pfadVorab = new URL(url).pathname;
-    const blockiert = BLOCK && (pfadVorab.startsWith("/rest/v1/rpc/") ? istSchreibRpc(pfadVorab.slice(13)) : pfadVorab.startsWith("/rest/v1/") && r.method() !== "GET" && r.method() !== "HEAD");
+    const blockiert = blockieren && istSchreibAufruf(pfadVorab, r.method(), r.postData());
     if (blockiert) antwort = { status: 403, body: JSON.stringify({ code: "42501", message: "bank: blockiert" }) };
     else try {
       antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() });
@@ -124,11 +143,15 @@ async function messen(drole) {
     let nKeys = 0;
     try { const b = JSON.parse(r.postData() || "null"); const z = Array.isArray(b) ? b[0] : b; nKeys = z && Array.isArray(z.p_keys) ? z.p_keys.length : 0; bodyKey = z ? String(z.key || z.p_key || (Array.isArray(z.p_keys) ? z.p_keys.slice(0, 3).join("+") : "")) : ""; } catch { /* kein JSON */ }
     const m = r.method();
-    const schreibt = u.pathname.startsWith("/rest/v1/rpc/") ? istSchreibRpc(u.pathname.slice(13)) : u.pathname.startsWith("/rest/v1/") && m !== "GET" && m !== "HEAD";
+    const schreibt = istSchreibAufruf(u.pathname, m, r.postData());
     if (process.env.BANK_DEBUG && antwort.status >= 400) console.error("[debug]", antwort.status, m, url.slice(0, 120), String(r.headers().authorization || "").slice(0, 30), String(antwort.body).slice(0, 200));
     const e = { k: (bodyKey && m !== "GET" ? k + "[" + bodyKey + "]" : k).slice(0, 90), m, s: Math.round(s), q: Math.round(q), e: t0 ? Math.round(performance.now() - t0) : -1, b: bytes, up: upBytes, db: Math.round(dbMs), st: antwort.status, schreibt, aktion, n: nKeys };
     reqs.push(e);
-    if (schreibt && antwort.status < 300) schreib.push(e);
+    if (process.env.BANK_KOERPER && schreibt) console.error("[koerper]", aktion, m, e.k, String(r.postData() || "").slice(0, Number(process.env.BANK_KOERPER) || 400));   // R3.4 : was eine Ansicht schreiben will
+    const ausnahme = WAECHTER && schreibt ? benannteAusnahme(u.pathname.startsWith("/rest/v1/rpc/") ? "rpc/" + u.pathname.slice(13) + (bodyKey ? "[" + bodyKey + "]" : "") : (bodyKey || k),
+      { boot: aktion === "boot" || aktion === "neustart", vorlauf, zaehler: ladungsZaehler }) : null;
+    if (ausnahme) ausnahmen.push({ ...e, ausnahme });
+    else if (schreibt && (antwort.status < 300 || WAECHTER)) schreib.push(e);
     if (schreibt && blockiert) geblockt.push(e);
     return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
   });
@@ -174,16 +197,18 @@ async function messen(drole) {
     konsole: konsole.slice(0, 5),
     reqs: bisMenue.sort((a, b) => a.s - b.s).map((x) => `${x.s}-${x.e} ${x.m === "GET" ? "" : x.m + " "}${x.k} ${x.b > 50000 ? Math.round(x.b / 1024) + "KB" : ""}`.trim()),
   };
+  if (arg("cpu")) { const cdp = await ctx.newCDPSession(page); await cdp.send("Emulation.setCPUThrottlingRate", { rate: Number(arg("cpu")) }); page.__cdp = cdp; }
   // Zwei Durchgänge: der erste darf Einmal-Nachzüge (erste Ableitung) tragen, der zweite muss 0 sein.
   // Ruhe je Ansicht: bis 1,2 s ohne neuen Request (höchstens 8 s) — späte Schreiber zählen zur Ansicht, die sie auslöste.
-  const ruhig = async () => { const bis = performance.now() + 8000; let n = -1; let seit = performance.now();
-    while (performance.now() < bis) { if (reqs.length !== n) { n = reqs.length; seit = performance.now(); } else if (performance.now() - seit > 1200) return; await new Promise((r) => setTimeout(r, 100)); } };
-  if (arg("cpu")) { const cdp = await ctx.newCDPSession(page); await cdp.send("Emulation.setCPUThrottlingRate", { rate: Number(arg("cpu")) }); page.__cdp = cdp; }
-  if (flag("rundgang")) {
+  // Wächter : fenêtre plus courte (comme le rundgang Prod : 3,5 s par vue) — 16 rôles × 2 × ~110 vues.
+  const RUHE_MAX = Number(arg("ruhe-max", WAECHTER ? 3500 : 8000)), RUHE_STILL = Number(arg("ruhe-still", WAECHTER ? 800 : 1200));
+  const ruhig = async () => { const bis = performance.now() + RUHE_MAX; let n = -1; let seit = performance.now();
+    while (performance.now() < bis) { if (reqs.length !== n) { n = reqs.length; seit = performance.now(); } else if (performance.now() - seit > RUHE_STILL) return; await new Promise((r) => setTimeout(r, 100)); } };
+  if (RUNDGANG) {
     const r1 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig, reqs);
     // Der erste Durchgang endet auf irgendeinem Schirm (Mitarbeiter-Ansicht, Vollbild …):
     // neu laden — die Sitzung bleibt — und den zweiten Start mitzählen (auch er: 0).
-    const n0 = schreib.length; aktion = "neustart";
+    const n0 = schreib.length; aktion = "neustart"; ladungsZaehler = new Map();
     await page.reload({ waitUntil: "domcontentloaded" }).catch(() => {});
     await page.waitForSelector("nav.side-nav, .ma-nav", { timeout: 60000 }).catch(() => {});
     await ruhig();
@@ -191,7 +216,9 @@ async function messen(drole) {
     const r2 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig, reqs);
     aus.rundgang = [r1, { ...r2, neustart }];
   }
-  if (BLOCK) { const je = {}; for (const x of geblockt) { const t = x.k.replace(/\[.*$/, "").replace(/^(geo|route|plan:praesenz):.*/, "$1:*"); je[t] = (je[t] || 0) + 1; } aus.geblockt = { gesamt: geblockt.length, je }; }
+  aus.ausnahmen = ausnahmen.map((x) => `${x.ausnahme} | ${x.aktion} | ${x.m} ${x.k.replace(/^(geo|route|geoadr):.*/, "$1:*")}`);
+  aus.versuche = schreib.map((x) => `${x.aktion} | ${x.m} ${x.k.replace(/^(geo|route|plan:praesenz):.*/, "$1:*")}`);
+  if (blockieren) { const je = {}; for (const x of geblockt) { const t = x.k.replace(/\[.*$/, "").replace(/^(geo|route|plan:praesenz):.*/, "$1:*"); je[t] = (je[t] || 0) + 1; } aus.geblockt = { gesamt: geblockt.length, je }; }
   // P4 : la porte kv_tabellen_lesen — combien d'appels, combien de clés par appel.
   const tuer = reqs.filter((x) => /kv_tabellen_lesen/.test(x.k));
   aus.tuer = { bis_menue: tuer.filter((x) => x.s >= 0 && x.s <= (ev.menue ?? 1e9)).length, bis_ruhe: tuer.filter((x) => x.s >= 0 && x.s <= (ev.ruhe ?? 1e9)).length,
@@ -201,7 +228,7 @@ async function messen(drole) {
 }
 
 /** P2: alle Menüpunkte der Rolle nacheinander öffnen, ohne etwas anzufassen. */
-const NAV = "nav.side-nav button, nav.side-nav a, .ma-nav button";
+const NAV = "nav.side-nav button, nav.side-nav a, .ma-nav button, nav.tabbar button";   // R3.4 : la tabbar du Mitarbeiter (sans elle, le rundgang MA visitait 0 vue)
 const navPunkte = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)]
   .map((el, i) => ({ i, t: (el.innerText || el.getAttribute("aria-label") || "").trim().split("\n")[0] })).filter((x) => x.t && !/abmelden|logout/i.test(x.t)), NAV).catch(() => []);
 async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
@@ -240,20 +267,55 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
 // VORLAUF: ein ungemessener master-Boot bis zur Ruhe. Die frische Welt trägt
 // Einmal-Nachzüge (Brett→Anschläge, Verzeichnis-Eintrag, Register …), die auf
 // Staging längst gelaufen sind; gemessen wird der Dauerzustand.
+let VORLAUF = null;   // R3.4 : le Vorlauf est jugé (erststart seul), voir plus bas
 if (arg("vorlauf", "master") !== "nein") {
-  const v = await messen(arg("vorlauf", "master"));
+  const v = await messen(arg("vorlauf", "master"), { blockieren: false, vorlauf: true });   // der Vorlauf trägt die Einmal-Nachzüge: nie gesperrt
   console.error(`[vorlauf] ${v.rolle}: Menü ${v.menue_ms} ms, ${v.schreib_ohne_aktion} Schreibvorgänge (Einmal-Nachzüge): ${v.schreib.join(", ")}`);
+  VORLAUF = v;
 }
 const ergebnisse = [];
-for (const r of ROLLEN) {
-  const e = await messen(r);
-  ergebnisse.push(e);
-  const { reqs, ...kurz } = e;
-  console.log(JSON.stringify(kurz));
-  if (flag("verbose")) console.log(reqs.join("\n"));
-}
+// R3.4 · Koordinator : im Wächter zählt der Vorlauf mit — nur die benannte Ausnahme
+// « erststart » (leseAufrufe.js) darf dort schreiben, alles andere ist ein Versuch.
+// R3.4 : --parallel N rôles à la fois (Wächter : 3) ; la base sérialise (pgrest.mjs), l'ordre de sortie reste celui de ROLLEN.
+const PARALLEL = Math.max(1, Number(arg("parallel", WAECHTER ? 3 : 1)));
+const fertig = new Array(ROLLEN.length);
+let naechste = 0;
+await Promise.all(Array.from({ length: Math.min(PARALLEL, ROLLEN.length) }, async () => {
+  while (naechste < ROLLEN.length) {
+    const i = naechste++;
+    const e = await messen(ROLLEN[i]);
+    fertig[i] = e;
+    const { reqs, ...kurz } = e;
+    console.log(JSON.stringify(kurz));
+    if (flag("verbose")) console.log(reqs.join("\n"));
+  }
+}));
+ergebnisse.push(...fertig);
 if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify({ rtt: RTT, bw: BW, verbindungen: VERB, ergebnisse }, null, 1));
 console.log("\nRolle".padEnd(14), "Menü ms".padStart(9), "Req".padStart(5), "KB".padStart(7), "Req Ruhe".padStart(9), "Schreib".padStart(8));
 for (const e of ergebnisse) console.log(e.rolle.padEnd(14), String(e.menue_ms).padStart(9), String(e.req_bis_menue).padStart(5), String(e.kb_bis_menue).padStart(7), String(e.req_bis_ruhe).padStart(9), String(e.schreib_ohne_aktion).padStart(8));
 server.close();
 await db.close();
+if (WAECHTER) {
+  // Ansicht × Rolle: jeder Versuch mit seiner Ansicht ("boot", "ansicht:<Menüpunkt>", "neustart").
+  const zeilen = [];
+  for (const e of ergebnisse) {
+    const je = {};
+    for (const v of e.versuche || []) je[v] = (je[v] || 0) + 1;
+    for (const [v, n] of Object.entries(je)) zeilen.push(`${e.rolle} | ${v} | ${n}`);
+  }
+  const vorlaufRest = VORLAUF ? (VORLAUF.versuche || []).length : 0;
+  if (VORLAUF) {
+    console.log(`\nVORLAUF (${VORLAUF.rolle}, frische Welt): Erststart ${(VORLAUF.ausnahmen || []).length}, sonstige Schreibungen ${vorlaufRest}`);
+    for (const a of VORLAUF.ausnahmen || []) console.log("  " + a);
+    for (const x of VORLAUF.versuche || []) console.log("  NICHT ERSTSTART | " + x);
+  }
+  const summe = ergebnisse.reduce((a, e) => a + (e.versuche || []).length, 0) + vorlaufRest;
+  console.log(`\nWÄCHTER — Schreibversuche ohne Geste (Boot + 2 Rundgänge, ${ergebnisse.length} Rollen): ${summe}`);
+  for (const z of zeilen) console.log("  " + z);
+  const ausn = ergebnisse.reduce((a, e) => a + (e.ausnahmen || []).length, 0);
+  console.log(`Benannte Ausnahmen (src/lib/leseAufrufe.js, innerhalb ihrer Obergrenze): ${ausn}`);
+  for (const e of ergebnisse) for (const a of e.ausnahmen || []) console.log(`  ${e.rolle} | ${a}`);
+  if (summe > 0) { console.error("WÄCHTER ROT: eine Ansicht schreibt beim Öffnen."); process.exit(1); }
+  console.log("WÄCHTER GRÜN: 0 Schreibversuche.");
+}
