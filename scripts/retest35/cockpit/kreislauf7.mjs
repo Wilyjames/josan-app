@@ -58,13 +58,14 @@ async function rolle(browser, drole) {
     netz.push(e);
   });
   await page.goto(STAGING + "/", { waitUntil: "domcontentloaded", timeout: 90000 });
-  const a = await anmeldenVt2609ImFenster(page, { karte: { konto: `p-rolle-${drole}@josan-test.invalid` }, sekunden: 45 });
+  let a = await anmeldenVt2609ImFenster(page, { karte: { konto: `p-rolle-${drole}@josan-test.invalid` }, sekunden: 45 });
+  if (!a.lebt) { await page.reload({ waitUntil: "domcontentloaded" }); a = await anmeldenVt2609ImFenster(page, { karte: { konto: `p-rolle-${drole}@josan-test.invalid` }, sekunden: 60 }); }
   out.anmeldung = { lebt: a.lebt, zustand: a.zustand, grund: a.grund };
   if (!a.lebt) { await ctx.close(); return out; }
   await page.waitForTimeout(4000);
   // Version : die App, der Inhalt, die Kopfzeile
   out.version = await page.evaluate((v) => { const t = document.body.innerText; const m = t.match(/[Vv]ersion[^\n]{0,40}|Build[^\n]{0,40}/); return { ziel_im_text: t.includes(v), zeile: m ? m[0] : null }; }, ZIEL_VERSION);
-  const ruhig = async (ms = 2500) => { let n = -1; for (let i = 0; i < 20 && n !== netz.length; i++) { n = netz.length; await page.waitForTimeout(ms); } };
+  const ruhig = async (ms = 2500, max = 8) => { let n = -1; for (let i = 0; i < max && n !== netz.length; i++) { n = netz.length; await page.waitForTimeout(ms); } };
   const klick = (re) => page.evaluate(({ sel, src }) => { const r = new RegExp(src, "i"); const el = [...document.querySelectorAll(sel)].find((x) => r.test((x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0])); if (el) { el.click(); return true; } return false; }, { sel: NAV, src: re.source });
   await ruhig();
 
@@ -114,11 +115,11 @@ async function rolle(browser, drole) {
     } }
 
   // ③ Rundgang aller Menüs
-  { const punkte = await page.evaluate((sel) => [...document.querySelectorAll(sel)].map((el) => (el.innerText || el.getAttribute("aria-label") || "").trim().split("\n")[0]).filter((t) => t && !/abmelden|logout/i.test(t)), NAV);
+  { const punkte = await page.evaluate((sel) => [...document.querySelectorAll(sel)].map((el) => (el.innerText || el.getAttribute("aria-label") || "").trim().split("\n")[0]).filter((t, i, a) => t && !/abmelden|logout/i.test(t) && a.indexOf(t) === i), NAV);
     const f0 = fehler.length; const n0 = netz.length; const je = [];
     for (const t of punkte) { const nA = netz.length; const fA = fehler.length;
       await page.evaluate(({ sel, t }) => { const el = [...document.querySelectorAll(sel)].find((x) => (x.innerText || x.getAttribute("aria-label") || "").trim().split("\n")[0] === t); if (el) el.click(); }, { sel: NAV, t });
-      await page.waitForTimeout(400); await ruhig(1500);
+      await page.waitForTimeout(400); await ruhig(1200, 3);
       const w = netz.slice(nA).filter((x) => x.w); const c = netz.slice(nA).filter((x) => x.c42501);
       if (w.length || c.length || fehler.length > fA) je.push({ ansicht: t, schreib: w.map((x) => `${x.st} ${x.m} ${x.p}${x.k ? "[" + x.k + "]" : ""}`), c42501: c.map((x) => `${x.st} ${x.m} ${x.p}`), pageerror: fehler.slice(fA) });
     }
