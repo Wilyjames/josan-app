@@ -131,6 +131,11 @@ async function ansEnde(page, vp) {
   await page.waitForTimeout(250);
 }
 
+// EXT-24, 28.10.2026 (Leitstand) : gemessen wird erst an der bereiten Ansicht - kein sichtbares Lade-Skelett (.skel-*) mehr im
+// Inhalt. Unter Last stand « Ansicht diagnose » (360) beim Messen noch als Skelett da und wuchs danach. Gleicher Grenzwert ;
+// bleibt das Skelett 30 s stehen, ist das ROT (Ansicht laedt nicht), nicht « nicht messbar ».
+const bereit = (page) => page.waitForFunction(() => ![...document.querySelectorAll(".content [class*='skel-'],.macontent [class*='skel-']")].some((e) => e.getBoundingClientRect().height > 0), null, { timeout: 30000 }).then(() => true).catch(() => false);
+
 async function tafelMessen(page, ruhig, vp, z) {
   const ok = z.ansicht
     ? await page.waitForFunction((id) => { const b = document.querySelector(`[data-view="${id}"],[data-anker="menue-eintrag-${id}"]`); if (b) b.click(); return !!b; }, z.ansicht, { timeout: 15000 }).then(() => true).catch(() => false)
@@ -142,6 +147,7 @@ async function tafelMessen(page, ruhig, vp, z) {
     if (!hat) return { nicht: `Reiter/Schalter « ${z.reiter} » nicht vorhanden in dieser Welt` };
     await ruhig(900);
   }
+  await bereit(page);
   await page.evaluate(() => window.scrollTo(0, 0));
   // EXT-24, 28.10.2026 (Entscheid B) : unterwegs (oben, eine Rad-Raste) darf keine klebende Leiste unter der Fussleiste stecken
   // (486253912 : .aktionen-unten klebte mit bottom:0 hinter der .mobbar).
@@ -160,9 +166,12 @@ async function tafelMessen(page, ruhig, vp, z) {
     return aus;
   });
   await ansEnde(page, vp);
+  const geladen = await bereit(page);
+  await ansEnde(page, vp);
   const m = await page.evaluate(messen, GRENZE);
   if (m.fehlt) return { nicht: m.fehlt };
   const rot = [...unterwegs];
+  if (!geladen) rot.push("Ansicht lädt nicht (Lade-Skelett nach 30 s noch sichtbar)");
   if (m.verdeckt.length) rot.push(`letzte Zeile ${m.name} verdeckt von ${m.verdeckt.join(", ")}`);
   if (!m.amEnde) rot.push(`Scrollende nicht erreicht (${m.name})`);
   if (m.scrollt && m.abstand > GRENZE) rot.push(`Abstand ${m.abstand} px über der Fußleiste (höchstens ${GRENZE})`);
