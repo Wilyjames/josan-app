@@ -70,7 +70,7 @@ const PORT = server.address().port;
 const APP = `http://bank.staging.localhost:${PORT}/`;
 
 const groessen = arg("groessen") ? JSON.parse(fs.readFileSync(arg("groessen"), "utf8")) : {};
-const { db } = await weltBauen({ groessen, prodLage: WAECHTER && arg("prod-lage", "ja") !== "nein", log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null, ma: Number(arg("ma", 0)) });
+const { db } = await weltBauen({ groessen, prodLage: WAECHTER && arg("prod-lage", "ja") !== "nein", log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null, ma: Number(arg("ma", 0)), geburtstag: process.argv.includes("--geburtstag") });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 
 // Welche RPCs schreiben? volatile und nicht nach Lesen benannt.
@@ -185,6 +185,24 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
   // R3.5 : `--nachlauf <ms>` — après le calme, on reste sur l'écran de départ et on compte encore
   // (Perf : le MA écrivait state:msgs après ~3 s et l'eventlog après ~14 s, hors de la fenêtre).
   if (arg("nachlauf")) await page.waitForTimeout(Number(arg("nachlauf")));
+  // R3.5 (d) : `--griff` — le premier geste du MA sur sa boîte (Chat › Disposition), puis on reste `--griff-ms`
+  // (20 s) et on compte. Avec --blockieren, chaque écriture tombe en 403 (42501) : le vœu d'anniversaire
+  // doit naître au plus UNE fois — pas de cercle relire → réécrire.
+  let griff = null;
+  if (process.argv.includes("--griff")) {
+    const r0 = reqs.length; aktion = "griff";
+    const klick = (sel, t) => page.evaluate(({ sel, t }) => { const el = [...document.querySelectorAll(sel)].find((x) => (x.innerText || "").includes(t)); if (el) el.click(); return !!el; }, { sel, t }).catch(() => false);
+    const chat = await klick("nav.tabbar button, .ma-nav button", "Chat"); await page.waitForTimeout(500);
+    const dispo = await klick(".maapp button", "Disposition");
+    const gruss = await page.evaluate(() => (document.body.innerText || "").includes("Geburtstag")).catch(() => false);
+    await page.waitForTimeout(Number(arg("griff-ms", 20000)));
+    const neu = reqs.slice(r0);
+    griff = { chat, dispo, gruss_sichtbar: gruss, anfragen: neu.length, kb: Math.round(neu.reduce((a, x) => a + x.b, 0) / 1024),
+      schreib: neu.filter((x) => x.schreibt).map((x) => `${x.st} ${x.m} ${x.k}`),
+      msgs_schreib: neu.filter((x) => x.schreibt && /^state:msgs/.test(x.k)).length,
+      msgs_lesen: neu.filter((x) => !x.schreibt && /state:msgs/.test(x.k)).length,
+      ablauf: neu.filter((x) => x.schreibt || /state:msgs|eventlog/.test(x.k)).map((x) => `${x.s} ${x.st} ${x.m} ${x.k}`) };
+  }
   const bisMenue = reqs.filter((x) => x.s >= 0 && x.s <= (ev.menue ?? 1e9));
   const sum = (l, f) => l.reduce((a, x) => a + f(x), 0);
   const aus = {
@@ -200,6 +218,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
     konsole: konsole.slice(0, 5),
     reqs: bisMenue.sort((a, b) => a.s - b.s).map((x) => `${x.s}-${x.e} ${x.m === "GET" ? "" : x.m + " "}${x.k} ${x.b > 50000 ? Math.round(x.b / 1024) + "KB" : ""}`.trim()),
   };
+  if (griff) aus.griff = griff;
   if (arg("cpu")) { const cdp = await ctx.newCDPSession(page); await cdp.send("Emulation.setCPUThrottlingRate", { rate: Number(arg("cpu")) }); page.__cdp = cdp; }
   // Zwei Durchgänge: der erste darf Einmal-Nachzüge (erste Ableitung) tragen, der zweite muss 0 sein.
   // Ruhe je Ansicht: bis 1,2 s ohne neuen Request (höchstens 8 s) — späte Schreiber zählen zur Ansicht, die sie auslöste.
