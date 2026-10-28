@@ -39,6 +39,8 @@
   --fs-3xs:9px;--fs-xxs:10px;--fs-xs:11px;--fs-sm:12px;--fs-md:13px;--fs-lg:15px;--fs-xl:17px;--fs-2xl:19px;--fs-3xl:22px;--fs-4xl:26px;--fs-5xl:30px;
 }
 html,body{margin:0;font-family:var(--jf)}
+/* 28.10.2026 (EXT-51) : APK = TWA, Chrome-Pull-to-refresh aus ab dem ersten Frame (Ladebildschirm inklusive). */
+html,body{overscroll-behavior-y:none}
 /* 04.09.2026 (00 h 30), R24 A9 mesuré par sonde : le voile n'avait qu'un dégradé (fond
    « jamais peint » pour un lecteur de contraste) et son sous-titre gris tombait à 4,25:1 ;
    à 360 px la marque débordait à gauche. Fond plein sous le dégradé, encre relevée, marque
