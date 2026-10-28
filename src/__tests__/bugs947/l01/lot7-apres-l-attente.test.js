@@ -94,9 +94,17 @@ describe("S025-3 — un fichier orphelin ne passe plus pour un retrait reussi", 
 });
 
 describe("S025-4 — le LN d'un mois clos ne change plus d'etat", () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNG ANGEPASST, Inhaber-Entscheid
+  // 28.10 11:40Z (« on doit toujours pouvoir envoyer les Leistungsnachweise à
+  // tout moment … mais un Lohn fermé est fermé ») : « digital erfasst » est un
+  // ENVOI de LN, il passe toujours. Il consulte toujours la clôture (même
+  // autorité), mais pour DIRE « Lohnmonat MM/JJJJ geschlossen — keine
+  // Lohnwirkung », plus pour refuser. Seul « entfernen » refuse encore.
+  // Avant : `expect(n).toBe(2)`.
   it("les DEUX gestes consultent la cloture du mois, comme saveIst", () => {
     const n = APP.split("if(mkL&&await abschlussRepository.istGeschlossen(mkL))return toast(").length - 1;
-    expect(n).toBe(2);
+    expect(n).toBe(1);
+    expect(APP).toContain("const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);");
   });
 
   it("le geste « digital erfasst » est devenu asynchrone pour pouvoir demander", () => {

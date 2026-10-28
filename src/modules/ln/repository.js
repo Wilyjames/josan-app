@@ -22,7 +22,7 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { isSakraFn } from "../../lib/lohn.js";
 import { slug } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { lnLohnMonatZu, lnLohnWirkungText } from "./lnMonatSperre.js"; // R3.5.1 L-B1 : le Lohnmonat clos se note, il ne refuse plus
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — banc SPUR (A10) : `entfernen` retirait un Leistungsnachweis
 // déposé sans une ligne au journal universel. Le module n'appelait pas encore
@@ -86,13 +86,13 @@ const kv = {
     // clos. Le mois d'un Nachweis est celui du JOUR qu'il prouve :
     // `lnMonatAusKey` (logic.js) le calcule par `montagVonWeekTag` + l'index
     // du jour — la seule regle de calendrier de la maison.
-    const monat = lnMonatAusKey(key);
-    if (monat) {
-      let zu;
-      try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
-      catch { zu = false; }
-      if (zu) throw new Error(`Monat ${monat} ist geschlossen — kein Leistungsnachweis mehr. Erst den Monatsabschluss öffnen.`);
-    }
+    // 28.10.2026 · R3.5.1 L-B1 — INHABER-ENTSCHEID 28.10 11:40Z (Wortlaut) :
+    // « on doit toujours pouvoir envoyer les Leistungsnachweise à tout moment
+    // … mais un Lohn fermé est fermé ». Le refus d'ici est RETIRÉ : le LN ne
+    // fait pas le Lohn (la clôture `monatsabschluss` n'est pas écrite ici). Le
+    // mois clos se NOTE au Verlauf (`details.nachAbschluss`) et se dit à
+    // l'écran (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »).
+    const lohnMonatZu = await lnLohnMonatZu([lnMonatAusKey(key)]);
     const alt = ln[key] || null;
     // R3.3 — EIN AKZEPTIERTER NACHWEIS WIRD NICHT ÜBERSCHRIEBEN. Der Sakra sah
     // noch « eingereicht », das LN-Management akzeptierte, der Sakra lud « neu »
@@ -180,8 +180,8 @@ const kv = {
         zeitraum: rec.zeitraum || null,
         // S-085 : DIRE quel contrôle c'est — un refus derrière soi et le
         // Nachweis qui arrive est le deuxième.
-        runde: (+(alt && alt.anzahlAblehnungen) || 0) + 1 } });
-    return { rec, ln: neu };
+        runde: (+(alt && alt.anzahlAblehnungen) || 0) + 1, ...(lohnMonatZu ? { nachAbschluss: lohnMonatZu, vermerk: lnLohnWirkungText(lohnMonatZu) } : {}) } });
+    return { rec, ln: neu, lohnMonatZu: lohnMonatZu || null };
   },
 
   /** Retrait d'un dépôt encore modifiable (Wortlaut : « pouvoir les löschen »).

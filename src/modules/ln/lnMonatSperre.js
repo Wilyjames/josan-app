@@ -1,5 +1,5 @@
 // ============================================================
-//  R3.5.1 · 28.10.2026 — L-B1 (Retest LN, Staging) : UN LN NE SE DÉPOSE
+//  R3.5.1 · 28.10.2026 — L-B1 (Retest LN, Staging) : UN LN NE TOMBE
 //  PLUS EN SILENCE DANS UN MOIS CLOS.
 //
 //  MESURÉ (retest 3.5, m01, KW 40, 01.10.26) : octobre est clos ; le
@@ -12,20 +12,38 @@
 //  par `ersterGesperrterMonat` (lib/bugs947/monatsgarde.js), l'écran lit
 //  l'état une fois par semaine affichée (`useGeschlosseneMonate`).
 //
-//  LE MOT DIT QUI PEUT ROUVRIR, ET RIEN DE FAUX. Le domaine `abschluss`
-//  (roles.js : master, chefin, lohn) rouvre un mois ; l'LN-Management ne le
-//  peut pas. La phrase nomme donc Lohn et la Geschäftsführung.
+//  R3.5.1 · 28.10.2026 — INHABER-ENTSCHEID 28.10 11:40Z (Wortlaut) :
+//  « on doit toujours pouvoir envoyer les Leistungsnachweise à tout moment …
+//  mais un Lohn fermé est fermé ». La sperre au bouton (f79a0d50f) est
+//  RETIRÉE : déposer et accepter un LN passe toujours, même dans un mois clos.
+//  Le LN ne touche pas le Lohn (aucun lecteur du Lohn ne lit `state:ln` ni le
+//  haken `ln`) ; la clôture du Lohn (`monatsabschluss`) reste intacte. Ce qui
+//  change : le LN DIT qu'il tombe dans un Lohnmonat clos — « Lohnmonat
+//  MM/JJJJ geschlossen — keine Lohnwirkung » — au lieu d'un refus ou d'un
+//  « Danke! » muet. Même règle que EXT-05b pour la facture (erlauben, aber
+//  verfolgen) : la porte écrit et le Verlauf note le mois.
 //
-//  Une remise DÉJÀ déposée dans un mois clos reste visible (rien n'est
-//  effacé) et porte la même phrase, chez le Mitarbeiter comme sur la tafel.
+//  Une remise déposée dans un mois clos reste visible et porte la même phrase,
+//  chez le Mitarbeiter comme sur la tafel. Rien n'est effacé.
 // ============================================================
 import { useEffect, useState } from "react";
 import { abschlussRepository } from "../abschluss/repository.js";
 
-/** La phrase du refus, qui nomme le mois (`AAAA-MM`). "" sans mois. */
-export function lnMonatSperrGrund(monat) {
-  const m = String(monat == null ? "" : monat).trim();
-  return m ? `Monat ${m} ist geschlossen — Lohn/Geschäftsführung kann ihn wieder öffnen` : "";
+/** La phrase du LN dans un Lohnmonat clos (`AAAA-MM` → « MM/JJJJ »). "" sans mois. */
+export function lnLohnWirkungText(monat) {
+  const m = /^(\d{4})-(\d{1,2})$/.exec(String(monat == null ? "" : monat).trim());
+  return m ? `Lohnmonat ${m[2].padStart(2, "0")}/${m[1]} geschlossen — keine Lohnwirkung` : "";
+}
+
+/** Le premier mois clos parmi `monate`, demandé à la même autorité que la
+ *  clôture (`abschlussRepository.istGeschlossen`). Le doute ne marque rien :
+ *  une lecture qui jette rend "". */
+export async function lnLohnMonatZu(monate) {
+  for (const m of [...new Set((Array.isArray(monate) ? monate : []).filter(Boolean))]) {
+    try { if (await abschlussRepository.istGeschlossen(m)) return m; }
+    catch (e) { console.warn("[ln] Abschluss-Stand", e); }
+  }
+  return "";
 }
 
 /** Le premier mois clos d'après une lecture déjà faite (`zu` : { mois: bool }).

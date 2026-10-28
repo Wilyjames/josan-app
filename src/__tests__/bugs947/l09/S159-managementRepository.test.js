@@ -70,54 +70,65 @@ describe("S161-1 / S161-4 · le mois d'une clé LN (règle partagée)", () => {
   });
 });
 
-describe("S159-1 · le verrou du mois clos sur TOUTES les portes", () => {
-  it("DÉFAUT · akzeptieren refuse un mois clos, mois lu de la clé", async () => {
+// 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNGEN ANGEPASST, Inhaber-Entscheid
+// 28.10 11:40Z (Wortlaut, PR #19) : « on doit toujours pouvoir envoyer les
+// Leistungsnachweise à tout moment … mais un Lohn fermé est fermé ». Les six
+// portes qui DÉPOSENT et ACCEPTENT un LN ne refusent plus un mois clos : le LN
+// ne fait pas le Lohn. Elles le NOTENT (`lohnMonatZu`, Verlauf
+// `details.nachAbschluss`) — la règle EXT-05b de la facture. Les leçons
+// S159-1 restent mesurées : TOUTES les portes demandent, le mois se lit de la
+// clé, CHAQUE mois d'une période compte. Avant : `.rejects.toThrow(/<mois>/)`
+// et « rien n'est écrit ».
+describe("S159-1 · le mois clos est demandé sur TOUTES les portes (et noté, plus refusé)", () => {
+  it("DÉFAUT · akzeptieren demande un mois clos, mois lu de la clé", async () => {
     schliesse("2026-09");
     MEM[LN_KEY] = { [`${SEPT}|2|3`]: { st: "hochgeladen", fileId: "f1" } };
-    await expect(lnManagementRepository.akzeptieren({ key: `${SEPT}|2|3`,
-      rec: MEM[LN_KEY][`${SEPT}|2|3`], akteur: "Wilfrid", baustelle: "KL", wer: "Sakra" }))
-      .rejects.toThrow(/2026-09/);
-    expect(MEM[LN_KEY][`${SEPT}|2|3`].st).toBe("hochgeladen");
+    const r = await lnManagementRepository.akzeptieren({ key: `${SEPT}|2|3`,
+      rec: MEM[LN_KEY][`${SEPT}|2|3`], akteur: "Wilfrid", baustelle: "KL", wer: "Sakra" });
+    expect(r.lohnMonatZu).toBe("2026-09");
+    expect(MEM[LN_KEY][`${SEPT}|2|3`].st).toBe("geprueft");
   });
 
   it("DÉFAUT · alsErhalten aussi", async () => {
     schliesse("2026-09");
-    await expect(lnManagementRepository.alsErhalten({ key: `${SEPT}|2|3`,
-      rec: null, akteur: "Wilfrid", baustelle: "KL", wer: "Sakra" }))
-      .rejects.toThrow(/2026-09/);
+    const r = await lnManagementRepository.alsErhalten({ key: `${SEPT}|2|3`,
+      rec: null, akteur: "Wilfrid", baustelle: "KL", wer: "Sakra" });
+    expect(r.lohnMonatZu).toBe("2026-09");
   });
 
   it("DÉFAUT · lnHochladen aussi", async () => {
     schliesse("2026-09");
-    await expect(lnManagementRepository.lnHochladen({ key: `${SEPT}|2|3`,
-      fileId: "f9", fname: "ln.pdf", akteur: "Wilfrid", baustelle: "KL" }))
-      .rejects.toThrow(/2026-09/);
-    expect(MEM[LN_KEY]).toBeUndefined();
+    const r = await lnManagementRepository.lnHochladen({ key: `${SEPT}|2|3`,
+      fileId: "f9", fname: "ln.pdf", akteur: "Wilfrid", baustelle: "KL" });
+    expect(r.lohnMonatZu).toBe("2026-09");
+    expect(MEM[LN_KEY][`${SEPT}|2|3`].fileId).toBe("f9");
   });
 
   it("DÉFAUT · boxAkzeptieren regarde CHAQUE mois de la période", async () => {
     // La période court du 29.12.2026 au 04.01.2027 : décembre est clos,
     // janvier ouvert. Le premier jour n'est pas le seul à compter.
     schliesse("2026-12");
-    await expect(lnManagementRepository.boxAkzeptieren({ tag: JAHRESWECHSEL, bi: 0,
+    const r = await lnManagementRepository.boxAkzeptieren({ tag: JAHRESWECHSEL, bi: 0,
       von: "2026-12-29", bis: "2027-01-04", vonD: 0, bisD: 6, tage: [0, 1, 2, 3, 4, 5, 6],
-      baustelle: "KL", akteur: "Wilfrid" })).rejects.toThrow(/2026-12/);
+      baustelle: "KL", akteur: "Wilfrid" });
+    expect(r.lohnMonatZu).toBe("2026-12");
   });
 
   it("DÉFAUT · et quand c'est le mois de FIN qui est clos", async () => {
     schliesse("2027-01");
-    await expect(lnManagementRepository.boxManuellZuordnen({ tag: JAHRESWECHSEL, bi: 0,
+    const r = await lnManagementRepository.boxManuellZuordnen({ tag: JAHRESWECHSEL, bi: 0,
       von: "2026-12-29", bis: "2027-01-04", vonD: 0, bisD: 6, tage: [0, 1, 2, 3, 4, 5, 6],
-      baustelle: "KL", akteur: "Wilfrid" })).rejects.toThrow(/2027-01/);
+      baustelle: "KL", akteur: "Wilfrid" });
+    expect(r.lohnMonatZu).toBe("2027-01");
   });
 
   it("DÉFAUT · zeitraumAlleZuordnen aussi", async () => {
     schliesse("2027-01");
-    await expect(lnManagementRepository.zeitraumAlleZuordnen({ tag: JAHRESWECHSEL,
+    const r = await lnManagementRepository.zeitraumAlleZuordnen({ tag: JAHRESWECHSEL,
       von: "2026-12-29", bis: "2027-01-04",
       boxRecs: [{ key: `${JAHRESWECHSEL}|0|box`, rec: { typ: "manuell", bestaetigt: true } }],
-      baustellen: ["KL"], anzahlTage: 7, akteur: "Wilfrid" })).rejects.toThrow(/2027-01/);
-    expect(MEM[LN_KEY]).toBeUndefined();
+      baustellen: ["KL"], anzahlTage: 7, akteur: "Wilfrid" });
+    expect(r.lohnMonatZu).toBe("2027-01");
   });
 
   it("SAIN · un mois ouvert laisse tout passer", async () => {
