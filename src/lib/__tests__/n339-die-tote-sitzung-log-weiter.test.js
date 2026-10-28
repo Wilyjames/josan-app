@@ -361,7 +361,10 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // fin du fichier) jette avec son statut : 12 → 13.
       // 27.10.2026, R3.3 P3/P5a : `setTeil` (dokument_setzen) et la relecture
       // « seulement si la version a changé » (fin du fichier) jettent avec leur statut : 13 → 15.
-      "chaque jet de window.storage doit porter son statut").toBe(15);
+      // 28.10.2026, EXT-19 (3.5.2) : `entfernen` (RPC dokumente_entfernen, la geste de
+      // suppression de state:dokumente) et `dokSetzen` (le rejeu de la file, fiche par fiche)
+      // jettent avec leur statut : 15 → 17.
+      "chaque jet de window.storage doit porter son statut").toBe(17);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {
@@ -395,7 +398,9 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // fichier). Ils n'attrapent RIEN du fait (seule la collision est lue sur
     // place) : leur erreur remonte au rejeu, qui lit le fait par
     // `istSitzungTot(f)` avant toute autre chose.
-    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(6);
+    // 28.10.2026, EXT-19 (3.5.2) : `dokumenteNachspielen` (le rejeu de state:dokumente fiche par
+    // fiche) relit la clé ; il n'attrape rien, son erreur remonte au rejeu (`istSitzungTot(e)` d'abord).
+    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(7);
     // 26.10.2026, PERF WP3 : `sGetViele` (lecture groupée) est un quatrième
     // attrapeur, et il lit le fait comme les trois autres avant de retomber
     // sur `sGet` clef par clef.

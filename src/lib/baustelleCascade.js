@@ -3,7 +3,7 @@
 // ses occurrences hebdomadaires. Les index de Kasten restants sont reindexes,
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
-import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js";
+import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js";   // EXT-19 (3.5.2)
 import { FILEINDEX_KEY } from "./fileindex.js";
 import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
@@ -1360,7 +1360,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     await schreibe(key, neu);
   }
   await schreibe("state:hinweise", remapHinweise(lese("state:hinweise", {}), plan));
-  await schreibe("state:dokumente", dokumenteNachKasten(lese("state:dokumente", null), plan, { wer, grund, removed }));
+  { const dokAlt = lese("state:dokumente", null); await schreibe("state:dokumente", mitLoeschGeste(dokAlt, dokumenteNachKasten(dokAlt, plan, { wer, grund, removed }))); }   // EXT-19 (3.5.2) : les fiches que la cascade retire passent par la geste de suppression (la Schrumpf-Wache refuse tout autre retrait)
   {
     const sids = entfallendeSids(plan);
     for (const key of KASKADE_TIEF_SPEICHER) await schreibe(key, tiefSpeicherUmbau(key, lese(key, null), plan, sids, removed));
@@ -2518,7 +2518,7 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
 //  valeur ordinaire part comme avant, mot pour mot.
 // ============================================================
 function paarSchreiben(key, wert) {
-  if (typeof wert !== "function") return sSet(key, wert);
+  if (typeof wert !== "function") return sSet(key, wert); if (wert[LOESCH_IDS]) return loeschGesteSchreiben(key, wert);
   return sSeriell(key, async () => {
     const frisch = await sGet(key, null);
     return sSet(key, wert(frisch));

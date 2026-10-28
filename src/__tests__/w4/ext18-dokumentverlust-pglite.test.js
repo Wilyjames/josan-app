@@ -119,7 +119,11 @@ describe("EXT-18 · 578 → 451 : liste de l'onglet périmée, écrite entière 
     const nach = await zeile();
     const spiegelNach = await spiegelZeilen();
     // ROUGE sur 2168e92e2 : la vieille liste a écrasé le catalogue.
-    expect({ gesehen, server: nach.n, spiegelWeg: spiegelVorher - spiegelNach },
-      "l'onglet ne doit jamais écrire une liste plus courte que celle du serveur").toEqual({ gesehen: 578, server: 579, spiegelWeg: 0 });
+    // 28.10.2026 · EXT-19 (3.5.2) — ZUSICHERUNG ANGEPASST : `spiegelWeg: -1`, pas 0. Le miroir GAGNE la
+    // fiche dok-9002 que la file vient de poser (579 lignes pour 579 fiches) ; « 0 » ne pouvait tenir
+    // pour aucune correction qui garde la fiche. Ce qui compte reste : aucune ligne effacée, le miroir
+    // = le serveur.
+    expect({ gesehen, server: nach.n, spiegelWeg: spiegelVorher - spiegelNach, spiegel: spiegelNach },
+      "l'onglet ne doit jamais écrire une liste plus courte que celle du serveur").toEqual({ gesehen: 578, server: 579, spiegelWeg: -1, spiegel: 579 });
   });
 });
