@@ -669,6 +669,23 @@ export default function DiagnoseView(props) {
     setRfBusy(false);
   };
 
+  // 28.10.2026 · EXT-33 · S02 — LE RAPPROCHEMENT EST UN GESTE. La lecture des
+  // Stammdaten et des Stundenlöhne n'écrit plus (quellenRegister.js) ; l'écart
+  // bloc ↔ lignes se rapproche ICI, sur demande, et le bilan (des cas, aucun
+  // nom) s'affiche. Sans effet en lecture KV : rien à rapprocher.
+  const [sdAbgleich, setSdAbgleich] = useState(null);
+  const sdAbgleichen = async () => {
+    if (!await frage({ titel: tt("Stammdaten und Löhne abgleichen?"),
+      text: tt("Der Bestand (KV) wird in die Tabellen übernommen, wo sie abweichen."), okLabel: tt("Abgleichen") })) return;
+    setRfBusy(true);
+    try {
+      const { stammdatenAbgleichen } = await import("../../../lib/lohnsaetze.js");
+      setSdAbgleich(await stammdatenAbgleichen());
+      toast && toast("✓ " + tt("Abgleich ausgeführt"));
+    } catch (e) { toast && toast(tt(e.message || "Abgleich fehlgeschlagen"), "err"); }
+    setRfBusy(false);
+  };
+
   // ---- Datensicherung (Backup / Wiederherstellung) — Wortlaut « restauration » ----
   // 03.09.2026 — WILFRID TRANCHE (Q3) : LE NOM RÉEL, EN UN SEUL ENDROIT.
   // La même chaîne `meta.full_name || meta.name || email` était recopiée à
@@ -1273,6 +1290,11 @@ export default function DiagnoseView(props) {
           ))}
           {rfMap && <div className="fns dg-mono leise">
             {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV = sofortiger Rollback.")}</div>}
+          <div className="fns dg-bereit">
+            <button className="btn-ghost sm" disabled={rfBusy} onClick={sdAbgleichen}>{tt("Stammdaten und Löhne abgleichen")}</button>
+          </div>
+          {sdAbgleich && <div className="fns dg-mono leise">
+            {["verwaltung", "lohn"].map((d) => `${d}: ${Object.entries(sdAbgleich[d] || {}).map(([k, n]) => `${k} ${n}`).join(", ") || "—"}`).join(" · ")}</div>}
         </StatusKarte>
       </div>
 

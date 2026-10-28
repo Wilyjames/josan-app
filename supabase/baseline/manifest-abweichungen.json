@@ -1929,6 +1929,10 @@
       "trigger:event_log.trg_93_event_log_papierkorb_grund",
       "trigger:plan_bloecke.trg_93_plan_bloecke_papierkorb",
       "trigger:schichten.trg_93_schichten_papierkorb"
+    ],
+    "20261030400000": [
+      "funktion:backfill_woche_ersetzen(p_tag text, p_schichten jsonb)",
+      "koerper:backfill_woche_ersetzen(p_tag text, p_schichten jsonb)"
     ]
   }
 }

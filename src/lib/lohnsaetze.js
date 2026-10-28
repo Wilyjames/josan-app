@@ -72,7 +72,7 @@ import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, f
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
+import { backendFuer } from "../data/backendFlag.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
   stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben, bueroZeilenNachziehen,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
@@ -1024,4 +1024,19 @@ async function verworfeneFelderMelden(basis, geschrieben) {
   console.warn("[stammdaten] vom Server nicht übernommen (nur Verwaltung/Administrator):", funde);
   for (const fn of _verworfenHoerer) { try { fn(funde); } catch { /* ein Hörer hält die Tür nie auf */ } }
   return funde;
+}
+
+/** 28.10.2026 · EXT-33 · S02 — LE RAPPROCHEMENT DEVIENT UN PAS EXPLICITE.
+ *  `stammdatenLesen` n'écrit plus (quellenRegister.js : abgleichBeimLesen
+ *  aktiv:false pour verwaltung et lohn). Ce pas-ci fait, sur demande, ce que
+ *  la lecture faisait en silence : en mode `tables`, le bloc gagne et retourne
+ *  aux lignes (fiches, puis taux). Mêmes gardes (droits, rappel des refus),
+ *  même comptage. Rend le bilan des deux domaines — des cas, jamais un nom ni
+ *  une valeur. Appelé par la Diagnose (bloc « Lesequelle »). */
+export async function stammdatenAbgleichen() {
+  const [sd, ls] = await Promise.all([sGet(STAMMDATEN_KEY, null), lohnsaetzeLesen()]);
+  if (stammdatenBackend() === "tables" && sd) await fichenAbgleichen(sd, true);
+  if (lohnBackend() === "tables" && ls) await lohnAbgleichen(ls, true);
+  const d = abgleichBilanz().domaenen || {};
+  return { verwaltung: { ...(d.verwaltung || {}) }, lohn: { ...(d.lohn || {}) } };
 }
