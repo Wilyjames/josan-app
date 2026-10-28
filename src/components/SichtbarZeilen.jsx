@@ -23,11 +23,9 @@
 import { useEffect, useRef, useState } from "react";
 import { sichtbarWurzel } from "./sichtbarWurzel.js";
 
-let druckt = false;
-const aufrufe = new Set();
-if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-  window.addEventListener("beforeprint", () => { druckt = true; for (const f of [...aufrufe]) f(); });
-}
+// EXT-08b (28.10.2026) : l'écouteur d'impression est COMMUN et pose le DOM
+// pendant l'événement (flushSync) — voir sichtbarDruck.js.
+import { druckLaeuft, beimDruck } from "./sichtbarDruck.js";
 
 /** Le premier ancêtre qui défile verticalement, ou null (la fenêtre). Cherché
  *  UNE fois par corps de tableau : chaque getComputedStyle/scrollHeight force
@@ -67,19 +65,19 @@ function beobachten(el, vorlauf, auf) {
 }
 
 export default function SichtbarZeilen({ spalten, hoehe = 54, vorlauf = 250, children }) {
-  const [sichtbar, setSichtbar] = useState(() => druckt || typeof IntersectionObserver === "undefined");
+  const [sichtbar, setSichtbar] = useState(() => druckLaeuft() || typeof IntersectionObserver === "undefined");
   const ref = useRef(null);
   useEffect(() => {
     if (sichtbar) return undefined;
     const auf = () => setSichtbar(true);
-    aufrufe.add(auf);
+    const ausDruck = beimDruck(auf);
     const el = ref.current;
     // Après le premier dessin : chercher la racine force le layout ; posé dans
     // l'effet, il s'ajoutait à la tâche du rendu (152 ms de plus à CPU×4).
     let ab = null, raf = 0, zeit = 0;
     const los = () => { zeit = setTimeout(() => { if (el && el.isConnected !== false) ab = beobachten(el, vorlauf, auf); }, 0); };
     if (typeof requestAnimationFrame === "function") raf = requestAnimationFrame(los); else los();
-    return () => { if (raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(raf); clearTimeout(zeit); if (ab) ab(); aufrufe.delete(auf); };
+    return () => { if (raf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(raf); clearTimeout(zeit); if (ab) ab(); ausDruck(); };
   }, [sichtbar, vorlauf]);
   if (sichtbar) return <>{children}</>;
   return (
