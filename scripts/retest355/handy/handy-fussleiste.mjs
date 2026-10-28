@@ -95,7 +95,8 @@ function messen(grenze) {
     if (q.width > 0 && cs.display !== "none" && cs.visibility !== "hidden" && cs.opacity !== "0" && q.left < r.right && q.right > r.left && q.top < Math.min(r.bottom, oben) && q.bottom > Math.min(r.bottom, oben) - 24) verdeckt.push("J-Knopf (Rechteck)");
   }
   // Leisten im Fluss (sticky an ihrem Platz) nahe der Fussleiste : letzte Karte darueber voll sichtbar, Leiste selbst frei
-  for (const s of [...wurzel.querySelectorAll("*")].filter((a) => getComputedStyle(a).position === "sticky")) {
+  // nur unten klebende Leisten (bottom gesetzt) ; oben/links klebende Tabellenkoepfe und -spalten sind keine Leiste (EXT-24 28.10.2026)
+  for (const s of [...wurzel.querySelectorAll("*")].filter((a) => { const c = getComputedStyle(a); return c.position === "sticky" && c.bottom !== "auto"; })) {
     const q = s.getBoundingClientRect();
     if (q.height === 0 || q.bottom < oben - 400 || q.top > oben || !imFluss(s)) continue;
     if (q.bottom > oben + 1) verdeckt.push(`Fußleiste über Leiste ${beschr(s)} (${Math.round(q.bottom - oben)} px)`);
