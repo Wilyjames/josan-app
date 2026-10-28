@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 28.10.2026 23:26Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 28.10.2026 23:44Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -15,7 +15,7 @@ Letzter Lauf: 28.10.2026 23:26Z. Keine Secrets in dieser Datei.
 ## Offene FRAGEN
 | Seit | Von → an | Punkt | Link |
 |---|---|---|---|
-| 23:11Z | Ersatz → Koordinator | ext13 misst nicht mehr absolut, sondern „Differenz Tür − KV-Referenz“. Bewusst annehmen oder ablehnen? Nicht ausdrücklich beantwortet, `1c3fd8d56` ist aber angenommen | [#20 6483105930](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6483105930) |
+| 23:11Z | Ersatz → Koordinator | ext13 misst nicht mehr absolut, sondern „Differenz Tür − KV-Referenz“. Bewusst annehmen oder ablehnen? Nicht ausdrücklich beantwortet, `1c3fd8d56` ist aber angenommen. Erinnert 23:43Z (6483649286) | [#20 6483105930](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6483105930) |
 
 ## Kreuzungen
 - 20:50Z zwei Besitzer EXT-30…50: **erledigt** um 20:53Z durch [6480429804](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6480429804). 6480356590 ist aufgehoben.
@@ -23,6 +23,7 @@ Letzter Lauf: 28.10.2026 23:26Z. Keine Secrets in dieser Datei.
 - 21:42Z **K3-LUECKE (Konto 3) gegen EXT-33 (Konto 2)**: E01 `587cbf34d` ist schon im Train, S03 `9aa049c5c` liegt auf #41. Der Leitstand hat das gemeldet (6481398901), dem Ersatz um 21:45Z zugestellt. **Erledigt** 22:01Z ([6481765939](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6481765939) Punkt 6): E01 und S03 werden nicht neu gebaut, nur echte „fehlt“-Zeilen aus der Tabelle von K3-AUDIT (#38 6482022365).
 - 22:00Z **O01 doppelt gebaut:** EXT-52 `d6927fc1e` (#35 6481701318) und K3-WARM `abae207f3` (#35 6481696932). Gemeldet 6481736910. **Erledigt** 22:01Z (6481765939 Punkt 1): Der SW-Precache kommt nicht in 3.5.5, K3-WARM baut nur `NETZ_FRIST_MS`. Den Merge `6550b9742` durch EXT-27 hat der Koordinator um 22:02Z zurückgewiesen (#35 6481790337). EXT-27 hat ihn zurückgenommen (`651232438`).
 - 22:01Z R8 ist zu früh gelaufen, auf Staging lag noch 3.5.4.1. Das Ergebnis zählt nur als Vorher-Stand. Regel: Ein Rn startet nur auf „STAGING FREI 3.5.5 <SHA>“ des Deploy-Agenten und prüft zuerst den Build (#19 6481793281).
+- 23:43Z PRÜFER-4 prüft K3-WARM `baa5c70e4` (#35 6483631014), obwohl K3-WARM gestoppt und die Gegenprobe abgesagt ist (6483405441, 6483557874). Gemeldet 6483649286.
 
 ## Entscheide (seit Übergabe 20:45Z)
 - 20:38Z EXT-32 P15 (b): A, nicht bauen ([#39 6480138692](https://github.com/Wilyjames/josan-app/pull/39#issuecomment-6480138692)).
@@ -49,6 +50,8 @@ Letzter Lauf: 28.10.2026 23:26Z. Keine Secrets in dieser Datei.
 - 22:49Z K3-LUECKE P20 `fc76d0401`: **nicht in 3.5.5**, kein Gewinn über das Rauschen hinaus ([6482704046](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482704046)).
 - 23:09Z EXT-34 `1c3fd8d56` ANGENOMMEN mit Vorbehalt ext19 ④. Flake-Regel für die Shards: Ist nur ext19 ④ rot, läuft die Datei einmal allein nach. Ist sie dann grün, wird sie als Flake vermerkt, ist sie rot, stoppt FERTIG ([6483095328](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6483095328)). K3-FIX-EXT34 `0767670b4` kommt nur, wenn PRÜFER-4 bis 23:45Z grün meldet.
 - 23:20Z K3-WARM: (a) nein, (b) ja (`NETZ_FRIST_MS` 1500). RENDU bis 23:45Z, sonst nicht in 3.5.5. **Schluss-Kopf von K3-TRAIN spätestens 23:50Z**, danach 8 Shards ([6483262740](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6483262740)).
+- 23:28Z **Inhaber „lance la version finale“: SCHLUSS-KOPF JETZT.** Es kommen nur EXT-34, EXT-32, EXT-38 und Boot hinein. K3-WARM (b) und K3-FIX-EXT34 sind gestoppt und nicht in 3.5.5 ([#19 6483405175](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483405175)). Der RELAIS hat das um 23:30Z wörtlich an K3-TRAIN und PRÜFER-3 zugestellt.
+- 23:33Z Abkürzung: `fix/r355-k3-ext32` @ `003ee6bb4` ist ein Fast-Forward mit EXT-32 und EXT-38 ([#19 6483504599](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483504599)). 23:39Z ANGENOMMEN, PRÜFER-3 grün, test:db 815/815 ([#19 6483596379](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483596379)). Die Flake-Regel gilt auch für `lauf4/modelle-im-journal`.
 - Ältere Entscheide: siehe `KOORDINATOR-UEBERGABE.md`.
 
 ## Angenommen (21:13Z)
@@ -64,14 +67,12 @@ Letzter Lauf: 28.10.2026 23:26Z. Keine Secrets in dieser Datei.
 - 21:38Z EXT-28 B1 `4eeef5384` ANGENOMMEN (PRÜFER-4 grün, 6481312763). EXT-28 ist archiviert.
 
 ## RENDUs (offen)
-| Los | Stand | Frist |
-|---|---|---|
-| K3-WARM | (b) `NETZ_FRIST_MS` 1500 | 23:45Z |
-| K3-FIX-EXT34 | `0767670b4`, PRÜFER-4 unter N=4 | 23:45Z |
-| K3-TRAIN | muss mergen: EXT-32 `4210bd2f1`, EXT-38, EXT-34 `1c3fd8d56`, Boot `4f1e2e03f` | Schluss-Kopf 23:50Z |
+| Los | Stand |
+|---|---|
+| K3-TRAIN | Vorspulen auf `003ee6bb4`, dann Merge von EXT-34 `1c3fd8d56` und Boot `4f1e2e03f`, Kette, Schluss-Kopf. Danach startet Ersatz die 8 Shards |
 
 ## Train
-- `ext/train-r355` @ `795670db1` (EXT-24 drin), Besitzer **K3-TRAIN**. 7 neue Migrationen seit 3.5.4.1 (#19 6483093435). Danach 8 Shards, dann „3.5.5 FERTIG <SHA>“.
+- `ext/train-r355` @ `795670db1` (23:42Z noch nicht vorgespult). Nächster Kopf: `003ee6bb4` + EXT-34 + Boot = Schluss-Kopf. 8 Shards, dann „3.5.5 FERTIG <SHA>“ mit Migrationen und Schaltern.
 
 ## Zeitplan 3.5.5
 - **Neu** (6482267301): RENDU-Schluss 23:15Z · Schluss-Kopf von K3-TRAIN und 8 Shards ~23:30Z · FERTIG → Staging ~00:00Z · Retest R1–R8 automatisch bis ~00:30Z · Inhaber-OK → Prod ~01:15Z.
