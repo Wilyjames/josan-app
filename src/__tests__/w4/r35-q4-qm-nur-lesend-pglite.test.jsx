@@ -169,6 +169,46 @@ describe("r35 · Inhaber 28.10 — der Teamleiter behält den Stammdaten-Import 
     expect(Array.isArray(tl) ? tl[0].r : tl.message, "Teamleiter importiert").toEqual({ version: 2 });
     expect(JSON.parse(await wert("app:stammdaten"))).toEqual(importiert);
   });
+  it("④ E-Mail (Koordination 28.10) : der TL-Import mit geänderter E-Mail — die E-Mail bleibt, der Rest geht durch ; verwaltung und master dürfen", async () => {
+    const VW = "00000000-0000-4000-8000-0000035e0004";
+    await q("insert into auth.users (id, email) values ($1, 'vw@r35q4.test') on conflict do nothing", [VW]);
+    await q(`insert into public.profiles (id, email, role, drole, aktiv) values ($1, 'vw@r35q4.test', 'disposition', 'verwaltung', true)
+      on conflict (id) do nothing`, [VW]);
+    const basis = { mitarbeiter: [{ id: "m-1", name: "Anna Muster", tel: "0170 1", email: "anna@josan.test" }], baustellen: ["VT-1"] };
+    const mitMail = { mitarbeiter: [{ id: "m-1", name: "Anna Muster", tel: "0170 9", email: "fremd@boese.test" }], baustellen: ["VT-1", "VT-3"] };
+    const setzen = async () => q("update public.app_state set value = $1, version = 1 where key = 'app:stammdaten'", [JSON.stringify(basis)]);
+    const schreiben = (wer) => als(wer, () => q("select public.app_state_eigen_schreiben('app:stammdaten', $1, 1) as r", [JSON.stringify(mitMail)]).catch((e) => e));
+    await setzen();
+    const tl = await schreiben(TL);
+    expect(Array.isArray(tl) ? tl[0].r : tl.message, "der Import geht durch").toEqual({ version: 2 });
+    const v = JSON.parse(await wert("app:stammdaten"));
+    expect(v.mitarbeiter[0].email, "die E-Mail bleibt").toBe("anna@josan.test");
+    expect(v.mitarbeiter[0].tel, "der Rest ist übernommen").toBe("0170 9");
+    expect(v.baustellen).toEqual(["VT-1", "VT-3"]);
+    // eine REINE E-Mail-Änderung durch den TL : verweigert (nichts, was er hält, ändert sich)
+    await setzen();
+    const nurMail = await als(TL, () => fehler(q("select public.app_state_eigen_schreiben('app:stammdaten', $1, 1) as r",
+      [JSON.stringify({ ...basis, mitarbeiter: [{ ...basis.mitarbeiter[0], email: "fremd@boese.test" }] })])));
+    expect(JSON.parse(await wert("app:stammdaten")).mitarbeiter[0].email, `reine E-Mail-Änderung (${nurMail && nurMail.code})`).toBe("anna@josan.test");
+    for (const wer of [VW, ADM]) {
+      await setzen();
+      const r = await schreiben(wer);
+      expect(Array.isArray(r) || r.message, String(wer)).toBe(true);
+      expect(JSON.parse(await wert("app:stammdaten")).mitarbeiter[0].email, `${wer} darf`).toBe("fremd@boese.test");
+    }
+  });
+  it("⑤ der Client sagt es : importEmailBehalten behält die E-Mail und zählt", async () => {
+    const { importEmailBehalten } = await import("../../lib/excel.js");
+    const alt = { mitarbeiter: [{ id: "m-1", name: "A", email: "a@x" }, { id: "m-2", name: "B" }] };
+    const neu = { mitarbeiter: [{ id: "m-1", name: "A2", email: "b@x" }, { id: "m-2", name: "B", email: "neu@x" }, { id: "m-3", name: "C", email: "c@x" }] };
+    const r = importEmailBehalten(alt, neu, false);
+    expect(r.behalten).toBe(3);
+    expect(r.sd.mitarbeiter).toEqual([{ id: "m-1", name: "A2", email: "a@x" }, { id: "m-2", name: "B" }, { id: "m-3", name: "C" }]);
+    expect(importEmailBehalten(alt, neu, true)).toEqual({ sd: neu, behalten: 0 });
+    const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(APP).toContain('importEmailBehalten(oldSd,stammdatenZusammenfuehren(');
+    expect(APP).toContain('tt("E-Mail nicht übernommen (nur Verwaltung)")');
+  });
 });
 
 describe("r35 Q4 · ④ der Schirm bietet QM keine Geste an, die nur scheitern kann", () => {
