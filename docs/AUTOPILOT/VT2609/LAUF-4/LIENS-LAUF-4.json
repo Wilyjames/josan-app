@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-28T01:42:07.674Z",
+  "erzeugtAm": "2026-10-28T02:12:26.641Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -37146,7 +37146,7 @@
     "orte": [
      {
       "datei": "src/lib/dokument/koepfe.js",
-      "zeile": 35,
+      "zeile": 36,
       "einheit": "standardRpc"
      },
      {
@@ -37615,7 +37615,7 @@
     "art": "rpc",
     "modus": "ruft",
     "datei": "src/lib/dokument/koepfe.js",
-    "zeile": 35,
+    "zeile": 36,
     "ausdruck": "name"
    },
    {
