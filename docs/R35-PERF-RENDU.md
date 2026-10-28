@@ -132,3 +132,19 @@ Bank in Prod-Größe; je Zelle Menü s / Ruhe s / MB. „vorher“ = (1) `698f84
   der Lese-Umstellung auf Tabellen (Deploy/EXT).
 - 0 Schreibungen ohne Geste.
 
+
+## (4a) Login-Wasserfall: Chunk-Gruppen
+
+Staging: Menü nach 7–9 s, Bank 2,5 s. Die Bank lud die statischen Dateien ohne Netzmodell; mit Netzmodell
+(250 ms RTT, 2 Mo/s, 6 Verbindungen, gzip) lädt der Standard-Build **134 Chunks vor dem Menü** (177 bis Ruhe,
+4,0 Mo gz) — Menü 8,7–9,6 s, also genau die Staging-Lücke. `vite.config.js` gruppiert jetzt (rolldown
+`codeSplitting.groups`): `start` ($initial) / `vendor` (node_modules, ≥ 2 Nutzer) / `geteilt` (src, ≥ 2 Nutzer).
+
+| Build (master, Netzmodell) | statische Anfragen | statisch gz | Login-Formular | Menü |
+|---|---|---|---|---|
+| Standard | 177 | 4,0 Mo | 0,99 s | 8,7–9,6 s |
+| Gruppen | 13 | 4,0 Mo | 0,99–1,1 s | 2,6 s |
+
+Bildschirme bleiben auf Abruf; `chunkFehler.js` hängt an keinem Dateinamen. `geteilt` lädt während des Logins im
+Hintergrund (AuthGate lädt App ohnehin vor). Test r35-chunk-gruppen (① rot ohne). Volle Suite: 2 Rote, beide schon auf
+der Basis (modelle-im-journal: flacher Klon; s01-quellen-register ②: notifications/repository.js).
