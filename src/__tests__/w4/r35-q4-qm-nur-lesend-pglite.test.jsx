@@ -29,6 +29,7 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 
 const QM = "00000000-0000-4000-8000-0000035e0001";
 const ADM = "00000000-0000-4000-8000-0000035e0002";
+const TL = "00000000-0000-4000-8000-0000035e0003";   // Inhaber 28.10 : der Teamleiter behält den Import
 // Die Ansichten, die 030300 für QM öffnet und die schreibende Gesten tragen.
 const ANSICHTEN = ["stamm", "diagnose", "lohn", "lohnmonat", "speicher", "kosten", "medizinisch", "urlaubverw"];
 // Die Schlüssel, die diese Ansichten über ihre Türen schreiben (Repositories der Module).
@@ -56,9 +57,10 @@ beforeAll(async () => {
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
-  await q("insert into auth.users (id, email) values ($1, 'qm@r35q4.test'), ($2, 'adm@r35q4.test')", [QM, ADM]);
+  await q("insert into auth.users (id, email) values ($1, 'qm@r35q4.test'), ($2, 'adm@r35q4.test'), ($3, 'tl@r35q4.test')", [QM, ADM, TL]);
   await q(`insert into public.profiles (id, email, role, drole, aktiv) values
-    ($1, 'qm@r35q4.test', 'disposition', 'qm', true), ($2, 'adm@r35q4.test', 'disposition', 'master', true)`, [QM, ADM]);
+    ($1, 'qm@r35q4.test', 'disposition', 'qm', true), ($2, 'adm@r35q4.test', 'disposition', 'master', true),
+    ($3, 'tl@r35q4.test', 'disposition', 'teamleiter', true)`, [QM, ADM, TL]);
   for (const k of SCHLUESSEL)
     await q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1",
       [k, JSON.stringify({ r35q4: "vorher" })]);
@@ -127,6 +129,48 @@ describe("r35 Q4 · ③ die Direktaufrufe der Stammdaten und des Plans", () => {
   });
 });
 
+describe("r35 · Inhaber 28.10 — der Teamleiter behält den Stammdaten-Import (schreiben.stammdaten_import), qm nicht", () => {
+  //  Was der Import in app:stammdaten schreibt (stammdatenZusammenfuehren) : neue
+  //  und geänderte Mitarbeiter-Karten (Name, Telefon …), Baustellen, Kunden. Die
+  //  Feldgruppen email / funktionen / lohn bleiben bei ihren eigenen Rechten.
+  const vorher = { mitarbeiter: [{ id: "m-1", name: "Anna Muster", tel: "0170 1" }], baustellen: ["VT-1"] };
+  const importiert = { mitarbeiter: [{ id: "m-1", name: "Anna Muster", tel: "0170 2" }, { id: "m-9", name: "Neu Importiert" }], baustellen: ["VT-1", "VT-2"] };
+  beforeAll(async () => {
+    await q("update public.app_state set value = $1, version = 1 where key = 'app:stammdaten'", [JSON.stringify(vorher)]);
+  });
+  it("① das Recht ist benannt und steht bei master, chefin, teamleiter — nicht bei qm", async () => {
+    const k = await q("select standard from public.rechte_katalog where recht = 'schreiben.stammdaten_import'");
+    expect(k[0].standard).toEqual(["master", "chefin", "teamleiter"]);
+    const r = (await q("select rolle::text as r from public.role_permissions where permission = 'schreiben.stammdaten_import' order by 1")).map((x) => x.r);
+    expect(r).toEqual(["administrator", "geschaeftsfuehrung", "teamleiter"]);
+    const live = await q("select rolle::text as rolle, permission from public.role_permissions");
+    const { setRechteZeilen } = await import("../../lib/rechteSpeicher.js");
+    for (const z of [live, []]) {
+      setRechteZeilen(z);
+      try {
+        expect(R.darfSchreiben("stammdaten_import", "teamleiter")).toBe(true);
+        expect(R.darfSchreiben("stammdaten_import", "qm")).toBe(false);
+      } finally { setRechteZeilen([]); }
+    }
+  });
+  it("② der Server : der Teamleiter schreibt den importierten Blob ; qm wird verweigert (0 Zeilen, Upsert 42501)", async () => {
+    //  Der Client schreibt app:stammdaten über app_state_eigen_schreiben (kvEigen.js) :
+    //  der ganze Wert ist nur mit config.write lesbar, also auch nicht direkt änderbar.
+    const neu = JSON.stringify(importiert);
+    const qmR = await als(QM, () => fehler(q("select public.app_state_eigen_schreiben('app:stammdaten', $1, 1) as r", [neu])));
+    expect(qmR && qmR.code, "qm über die Tür des Clients").toBe("42501");
+    const qmU = await als(QM, () => q("update public.app_state set value = $1 where key = 'app:stammdaten' returning key", [neu]).catch((e) => e));
+    expect(Array.isArray(qmU) ? qmU.length : 0, "qm update").toBe(0);
+    const qmI = await als(QM, () => fehler(q(`insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 2)
+      on conflict (key) do update set value = excluded.value`, [neu])));
+    expect(qmI && qmI.code, "qm upsert").toBe("42501");
+    expect(JSON.parse(await wert("app:stammdaten"))).toEqual(vorher);
+    const tl = await als(TL, () => q("select public.app_state_eigen_schreiben('app:stammdaten', $1, 1) as r", [neu]).catch((e) => e));
+    expect(Array.isArray(tl) ? tl[0].r : tl.message, "Teamleiter importiert").toEqual({ version: 2 });
+    expect(JSON.parse(await wert("app:stammdaten"))).toEqual(importiert);
+  });
+});
+
 describe("r35 Q4 · ④ der Schirm bietet QM keine Geste an, die nur scheitern kann", () => {
   let h, renderToString;
   beforeAll(async () => {
@@ -165,6 +209,13 @@ describe("r35 Q4 · ④ der Schirm bietet QM keine Geste an, die nur scheitern k
     expect(t).not.toContain("SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN");
     expect(t).not.toContain("ALLE RECHTE — LESEN, SCHREIBEN, MENÜS, SONDERRECHTE");
     expect(R.darfRechteAendern("qm")).toBe(false);
+  }, 300000);
+
+  it("Inhaber 28.10 : der Teamleiter sieht Excel- und SharePoint-Import (schreiben.stammdaten_import)", async () => {
+    const t = await stamm("teamleiter");
+    expect(t).toContain("Excel importieren");
+    expect(t).toContain("SharePoint importieren");
+    expect(t).not.toContain("stamm-import-nur-schreiber");
   }, 300000);
 
   it("Gegenprobe : master hat beide Importe", async () => {

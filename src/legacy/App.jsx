@@ -18401,7 +18401,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   //  sans être passé par `schreibRechteFehler` — décocher la dernière rôle d'un
   //  domaine est refusé et DIT, au lieu de retomber en silence sur le standard.
   // ------------------------------------------------------------
-  const schreibRechte=(sd&&sd.schreibrechte)||null; const importDarf=darfSchreiben("plan",drole,schreibRechte)||darfSchreiben("verwaltung",drole,schreibRechte);   // r35 Q4 : le lecteur (QM, Teamleiter) ne reçoit pas un import qui ne peut qu échouer
+  const schreibRechte=(sd&&sd.schreibrechte)||null; const importDarf=darfSchreiben("plan",drole,schreibRechte)||darfSchreiben("verwaltung",drole,schreibRechte)||darfSchreiben("stammdaten_import",drole,schreibRechte);   // r35 Q4 + Inhaber 28.10 : le lecteur (QM) ne reçoit pas un import qui ne peut qu échouer ; le Teamleiter le garde (schreiben.stammdaten_import)
   // 05.09.2026 · S19 — LA LIGNE DE VERLAUF NE DISAIT QUE LA CLE TECHNIQUE.
   // `ref:bereich` (la chaine « lohn_abzuege ») : `bezugText` ne deplie
   // `details` que lorsque `ref` porte un IDENTIFIANT NU (n°136), donc le

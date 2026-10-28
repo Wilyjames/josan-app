@@ -70,7 +70,12 @@ export const HANDGARDE = [{ datei: "src/modules/projekte/repository.js", schlues
 // 27.10.2026 (R35, Koordinator Variante 1) — `konsolidieren` juge `akte` (darfSchreiben) et écrit les
 // deux magasins : l'entrée (state:akten) et le compteur akte|* (state:dokumentationen). 20261029170100.
 { datei: "src/modules/projekte/repository.js", schluessel: "state:akten", bereich: "akte", beleg: 'darfSchreiben("akte"' },
-{ datei: "src/modules/projekte/repository.js", schluessel: "state:dokumentationen", bereich: "akte", beleg: 'darfSchreiben("akte"' }];
+{ datei: "src/modules/projekte/repository.js", schluessel: "state:dokumentationen", bereich: "akte", beleg: 'darfSchreiben("akte"' },
+  // r35 (28.10.2026, Inhaber, Option A) : le Stammdaten-Import (Excel, SharePoint) est jugé par
+  // `importDarf` (Stammdaten, App.jsx) ; il écrit app:stammdaten par stammdatenSchreiben, commun à
+  // tous les écrans — la clé reçoit donc le domaine nommé, migration 20261029180900.
+  { datei: "src/legacy/App.jsx", schluessel: "app:stammdaten", bereich: "stammdaten_import",
+    beleg: 'darfSchreiben("stammdaten_import",drole,schreibRechte)' }];
 /** 27.10.2026 (R33, coordination : variante A) — UNE CASCADE HORS PORTE COUVERTE PAR LA PORTE
  *  DE SON APPELANT, déclarée et VÉRIFIÉE. `materialRepository.mitarbeiterEntfernt` (ohneWache)
  *  n'est atteinte que par l'Austritt de la Verwaltung, sous `torWache("verwaltung")` : sa clé

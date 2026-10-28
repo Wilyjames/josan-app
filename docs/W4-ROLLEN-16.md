@@ -58,7 +58,7 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Domäne (Schlüssel) | master | chefin | teamleiter | einsatzleiter | unterkunft | fahrgemeinschaft | statistiker | kraftstoff | fuhrpark | verwaltung | lohn | material | lnb | projektmanager | qm | MA |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Planung (Wochenplan) <sub>plan:week:x</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSMᵗ | Ls· |
-| Stammdaten (Personal-Fiche) <sub>app:stammdaten</sub> | LSM | LSM | e–M | eSM | e–– | e–– | e–– | e–– | e–– | eSM | e–– | e–– | e–– | e–– | e–– | es· |
+| Stammdaten (Personal-Fiche) <sub>app:stammdaten</sub> | LSM | LSM | eSM | eSM | e–– | e–– | e–– | e–– | e–– | eSM | e–– | e–– | e–– | e–– | e–– | es· |
 | Personalakte <sub>state:personalakte</sub> | LS– | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | ––– | ––– | ––· |
 | Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | LS– | LS– | e–– | e–– | e–– | e–– | e–– | LSM | LS– | e–– | e–– | e–– | L–Mᵗ | e–· |
 | Gesundheit (AU/medizinisch) <sub>–</sub> | L–M | L–M | L–– | L–– | ––– | ––– | ––– | ––– | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––· |
