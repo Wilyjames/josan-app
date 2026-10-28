@@ -19,7 +19,7 @@ Les deux pièces se présentent toutes les deux comme `JOS-QM-CL-BAU-001 | V1.0`
 | Lignes A.4.4 et A.4.5 | intitulé vide | `Weiteres Material` |
 | Ligne B.1.2 | intitulé vide | `Weitere Leistung` |
 
-C est le PDF `TEMPLATE_LEER` qui correspond aux 38 fiches réellement remplies, et c est donc lui qui fait foi ci-dessous. Le DOCX reste utile pour une seule chose : il confirme que les numéros de ligne officiels sont bien `A.1.1` à `A.4.5` et `B.1.1` à `B.4.8`, numéros que le PDF n imprime pas.
+C est le PDF `TEMPLATE_LEER` qui correspond aux 38 fiches réellement remplies, et c est donc lui qui fait foi ci-dessous. Le DOCX reste utile pour une seule chose : il confirme que les numéros de ligne officiels sont bien `A.1.1` à `A.4.5` et `B.1.1` à `B.4.8`, numéros que le PDF n imprime pas. **R35 · 27.10.2026, Inhaber-Entscheid (a) : DOCX `JOS-QM-CL-BAU-001_V1.0_…docx` — nicht geführt (ersetzt durch die PDF-Vorlage, die die App ausfüllt). Nicht gelöscht.**
 
 ## 1. Le gabarit vierge, champ par champ, dans l ordre d apparition
 
@@ -311,7 +311,7 @@ Deux autres conséquences de la maille méritent d être notées. La ligne uniqu
 
 7. **Le lien entre `A.3.3 LN` et le module `ln`.** L application connaît l état du Leistungsnachweis mais pas son numéro, alors que la colonne s appelle `NR. / STAND`. Faut-il y écrire l état, ou bien créer un numéro de LN ?
 
-8. **Quel gabarit fait foi.** Le DOCX et le PDF portent tous deux `V1.0` et ne portent pas les mêmes champs. Il faut une version unique avant d écrire quoi que ce soit qui s y appuie.
+8. **Quel gabarit fait foi.** Le DOCX et le PDF portent tous deux `V1.0` et ne portent pas les mêmes champs. Il faut une version unique avant d écrire quoi que ce soit qui s y appuie. — *Tranché le 27.10.2026 (R35, Inhaber, a) : la version unique est le PDF TEMPLATE_LEER que l'app remplit ; le DOCX est « nicht geführt ».*
 
 9. **La consolidation à la grappe.** Faut-il écrire la fonction qui manque, celle qui rassemble les volets du Baustellen-Postfach de toutes les semaines d une même grappe ? Et que faire de la ligne `SICHERUNGSAUFSICHT (SA)` unique quand plusieurs Sakra se succèdent sur six semaines ?
 

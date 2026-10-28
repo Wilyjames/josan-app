@@ -25,7 +25,7 @@ import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleite
 import { sidFuer } from "../../lib/schichtId.js";
 import { dayDate } from "../../lib/dates.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
-import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js";
+import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
 
 const normTitle = (s) => clean(s).toLowerCase().replace(/\s+/g, " ");
 
@@ -365,7 +365,7 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
 
 /** Volet Ereignisse : timeline dérivée des statuts de Schicht + Stellungnahmen.
  *  `stellungnahmen` = liste déjà filtrée pour cette Baustelle (passée par l'UI). */
-export function postfachEreignisse(week, bi, stellungnahmen = []) {
+export function postfachEreignisse(week, bi, stellungnahmen = [], nks = []) {   // EXT-04 · PF2 : + les Abweichungen (NK) du chantier
   const b = week && week.blocks && week.blocks[bi];
   const out = [];
   if (b) {
@@ -388,7 +388,7 @@ export function postfachEreignisse(week, bi, stellungnahmen = []) {
     out.push({ dd: s.erstellt ? new Date(s.erstellt) : null, art: "warn",
       text: "Stellungnahme: " + (s.text || s.beschreibung || "").slice(0, 120) });
   }
-  return out.sort((a, b2) => ((b2.dd && b2.dd.getTime()) || 0) - ((a.dd && a.dd.getTime()) || 0));
+  return [...out, ...nkEreignisse(nks)].sort((a, b2) => ((b2.dd && b2.dd.getTime()) || 0) - ((a.dd && a.dd.getTime()) || 0));
 }
 
 /** Équipe (dédupliquée) de la Baustelle sur toute la semaine — pour la
@@ -400,4 +400,32 @@ export function postfachTeam(week, bi, einsaetze) {
     if (!seen.has(e.name)) seen.set(e.name, { name: e.name, funktion: e.funktion || "" });
   }
   return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// ------------------------------------------------------------
+//  EXT-04 · PF2 (28.10.2026) — LES ÉCARTS DU CHANTIER SONT DES ÉREIGNISSE.
+//  Écran-Test Staging : le Baustellen-Postfach montrait le statut des jours
+//  et les Stellungnahmen, jamais une Nichtkonformität (Abweichung) pourtant
+//  rangée sous ce chantier. `nks` = les dossiers du registre déjà filtrés
+//  par l'appelant (chantier + ce que le profil a le droit de voir). Un écart
+//  clos ou vérifié efficace se lit « ok », tout autre reste « warn ».
+//  Posé en FIN de fichier : les lignes citées au-dessus ne bougent pas.
+// ------------------------------------------------------------
+const NK_ERLEDIGT = ["geschlossen", "wirksamkeit_geprueft"];
+function nkEreignisse(nks) {
+  return (Array.isArray(nks) ? nks : []).filter((n) => n && n.id).map((n) => {
+    const t = Date.parse(n.erfasstAm || "");
+    const erledigt = NK_ERLEDIGT.includes(n.status);
+    return { dd: Number.isFinite(t) ? new Date(t) : null, art: erledigt ? "ok" : "warn", nk: n.id,
+      text: "Abweichung: " + String(n.titel || "").slice(0, 120) + (erledigt ? " · erledigt" : " · offen") };
+  });
+}
+
+/** Les dossiers NK de CE chantier que CE profil peut voir : la règle de
+ *  visibilité du registre (`nkSichtbarFuer`), puis le chantier
+ *  (`nkFuerBaustellen`, la même autorité que l'Audit-Probe de l'Akte). */
+export function postfachNks(alle, { titel = "", drole = "", person = null, schreibRechte = null } = {}) {
+  const sichtbar = nkSichtbarFuer(Array.isArray(alle) ? alle : [], { drole, person, schreibRechte });
+  const ids = new Set(nkFuerBaustellen(sichtbar, { namen: [titel] }).map((x) => x.id));
+  return sichtbar.filter((n) => n && ids.has(n.id));
 }

@@ -26,8 +26,11 @@ import { bueroLohnMonat, bueroMonat, bueroCsvDatev } from "../buero.js";
 import { scoreBeitraege } from "../../einsatzsteuerung/logic.js";
 import { kandidatScore } from "../../../lib/planungsAssistent.js";
 
-export const MA_A = { id: "e2b-a", name: "P-E2B-Muster", vertrag: "vollzeit_168", steuerklasse: "1", personalnr: "9101" };
-export const MA_B = { id: "e2b-b", name: "Q-E2B-Beispiel", vertrag: "vollzeit_168", steuerklasse: "3", personalnr: "9102" };
+// 28.10.2026 · EXT-06b (Koordinator #23) — le DATEV lit désormais SEULEMENT `datevPersonalnr`
+// (aucun repli sur `personalnr`). Ce monde reçoit le même numéro dans le nouveau champ :
+// les octets de référence d'hier restent identiques, sortie par sortie.
+export const MA_A = { id: "e2b-a", name: "P-E2B-Muster", vertrag: "vollzeit_168", steuerklasse: "1", personalnr: "9101", datevPersonalnr: "9101" };
+export const MA_B = { id: "e2b-b", name: "Q-E2B-Beispiel", vertrag: "vollzeit_168", steuerklasse: "3", personalnr: "9102", datevPersonalnr: "9102" };
 
 /** Le barème des Stammdaten : Grundlohn individuel, un taux fixe, un Zusatz
  *  individuel, un Zusatz global. Les quatre arts de Kondition y ont prise. */

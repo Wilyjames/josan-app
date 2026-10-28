@@ -160,6 +160,16 @@ async function alsServer() {
   await db.query(`reset role`);
   await db.query(`select set_config('request.jwt.claims', '', false)`);
 }
+// EXT-05b (28.10.2026) : les RPC rechnung_* ne sont plus exécutables par
+// authenticated (20261030050000). Leur logique reste jugée ici, appelée par
+// le rôle service_role AU NOM d'un utilisateur (claims sub/user_role), pour
+// que authorize() et bestaetigt_von restent prouvés.
+async function alsDienst(rolle, sub) {
+  await db.query(`reset role`);
+  const claims = JSON.stringify({ sub, user_role: rolle, role: "service_role" });
+  await db.query(`select set_config('request.jwt.claims', $1, false)`, [claims]);
+  await db.query(`set role service_role`);
+}
 
 // ---------------------------------------------------------------------------
 // 0) Application baseline + migrations + seed (prérequis, non compté)
@@ -1819,12 +1829,12 @@ await erwarte(
 );
 
 // --- 7) Confirmation du LN-Manager → le Vorschlag devient définitif ---------
-await als("ln_manager", U.lnman);
+await alsDienst("ln_manager", U.lnman); // EXT-05b 28.10.2026 : RPC réservée à service_role
 await un(`select public.rechnung_zuordnung_bestaetigen($1, 'req-p4-cb1') as r`, [RZ1]);
 await alsServer();
 await erwarte("confirmation → Vorschlag définitif (bestaetigt_von/am posés)", `select bestaetigt_von = $2 and bestaetigt_am is not null from public.rechnung_zuordnungen where id = $1`, [RZ1, U.lnman], "true");
 await erwarte("… la Rechnung passe 'zugeordnet'", `select status from public.rechnungen where id = $1`, [R1], "zugeordnet");
-await als("ln_manager", U.lnman);
+await alsDienst("ln_manager", U.lnman);
 const rCb = js(await un(`select public.rechnung_zuordnung_bestaetigen($1, 'req-p4-cb1') as r`, [RZ1]));
 await alsServer();
 if (rCb.bereits_verarbeitet === true) ok("rejeu de la confirmation → bereits_verarbeitet");
@@ -1835,7 +1845,7 @@ const R2 = await wert(
   `insert into public.rechnungen (nummer, betrag, kunde, quelle) values ('RE-9002', 800.00, 'Sammelkunde', 'manuell') returning id`
 );
 await erwarte("Rechnung manuelle → aucun Vorschlag auto généré", `select count(*) from public.rechnung_zuordnungen where rechnung_id = $1`, [R2], 0);
-await als("ln_manager", U.lnman);
+await alsDienst("ln_manager", U.lnman);
 await un(`select public.rechnung_zuordnen($1, $2, 400.00, 'req-p4-rz1') as r`, [R2, BL]);
 await alsServer();
 await erwarte(
@@ -1845,7 +1855,7 @@ await erwarte(
 );
 await erwarte("… la Rechnung manuelle passe 'zugeordnet'", `select status from public.rechnungen where id = $1`, [R2], "zugeordnet");
 const R3 = await wert(`insert into public.rechnungen (nummer, quelle, storno) values ('RE-STORNO', 'manuell', true) returning id`);
-await als("ln_manager", U.lnman);
+await alsDienst("ln_manager", U.lnman);
 await erwarteFehler("une Rechnung stornierte ne peut pas être zugeordnet", `select public.rechnung_zuordnen('${R3}', '${BL}')`, [], "Stornierte");
 await alsServer();
 
@@ -2057,14 +2067,14 @@ await db.exec(`
 const RED = await wert(`insert into public.rechnungen (nummer, betrag, kunde, quelle, source_ausgang, ausgang_ref) values ('RE-2026-5001', 3200.00, 'Bahn West', 'import', true, 'AUSG#2026-5001') returning id`);
 const REZ = await wert(`insert into public.rechnungen (nummer, betrag, kunde, quelle, source_ausgang, ausgang_ref) values ('RE-2026-5002', 4100.00, 'Bahn West', 'import', true, 'AUSG#2026-5002') returning id`);
 await erwarte("Rechnungsnummer provient DIRECTEMENT de l'Ausgangstabelle (source_ausgang + ausgang_ref)", `select source_ausgang and ausgang_ref = 'AUSG#2026-5001' from public.rechnungen where id = $1`, [RED], "true");
-await als("ln_manager", U.lnman);
+await alsDienst("ln_manager", U.lnman); // EXT-05b 28.10.2026 : RPC réservée à service_role
 const rNr = js(await un(`select public.rechnung_nr_zuordnen($1, $2, 'req-t-nr') as r`, [RED, RBA]));
 await alsServer();
 await erwarte("attribution DIRECTE d'une Rechnungs-Nr à une Baustelle (manuell, confirmée)", `select typ = 'manuell' and bestaetigt_am is not null from public.rechnung_zuordnungen where rechnung_id = $1 and baustelle_id = $2`, [RED, RBA], "true");
 await erwarte("… la Rechnung directe passe 'zugeordnet'", `select status from public.rechnungen where id = $1`, [RED], "zugeordnet");
-await als("mitarbeiter", U.ma1);
+await alsDienst("mitarbeiter", U.ma1); // EXT-05b 28.10.2026 : authorize() reste la seconde porte
 await erwarteFehler("un non-LN-Manager ne zuordnet pas une Rechnung par Zeitraum (ln.bearbeiten)", `select public.rechnung_zeitraum_zuordnen('${REZ}', date '2026-11-10', date '2026-11-11')`, [], "ln.bearbeiten");
-await als("ln_manager", U.lnman);
+await alsDienst("ln_manager", U.lnman);
 const rReZ = js(await un(`select public.rechnung_zeitraum_zuordnen($1, date '2026-11-10', date '2026-11-11', 'req-t-rz') as r`, [REZ]));
 await alsServer();
 if (rReZ.anzahl_baustellen === 2) ok("Rechnung sur Zeitraum [10→11.11] → 2 Baustellen (RBA,RBB) reçoivent la Nr");
@@ -2073,11 +2083,36 @@ await erwarte("… la Baustelle RBA reçoit CE Rechnungsnummer (via la Zuordnung
 await erwarte("… la Baustelle RBB reçoit aussi CE Rechnungsnummer", `select count(*) from public.rechnung_zuordnungen where baustelle_id = $1 and rechnung_id = $2`, [RBB, REZ], 1);
 await erwarte("… la Baustelle RBC (hors période) ne reçoit PAS la Rechnung", `select count(*) from public.rechnung_zuordnungen where baustelle_id = $1 and rechnung_id = $2`, [RBC, REZ], 0);
 await erwarte("… Leistungszeitraum posé sur la Rechnung + status zugeordnet", `select von_datum = date '2026-11-10' and bis_datum = date '2026-11-11' and status = 'zugeordnet' from public.rechnungen where id = $1`, [REZ], "true");
-await als("ln_manager", U.lnman);
+await alsDienst("ln_manager", U.lnman);
 const rReZb = js(await un(`select public.rechnung_zeitraum_zuordnen($1, date '2026-11-10', date '2026-11-11', 'req-t-rz') as r`, [REZ]));
 await alsServer();
 if (rReZb.bereits_verarbeitet === true) ok("rejeu rechnung_zeitraum_zuordnen → bereits_verarbeitet");
 else ko("rejeu rechnung_zeitraum_zuordnen — aurait dû être ignoré");
+
+// --- EXT-05b (28.10.2026) : les 5 RPC rechnung_* sont fermées aux clients ---
+// Aucun appel du frontend ni des Edge Functions ; elles écrivent
+// rechnung_zuordnungen sans Monatssperre (20261030050000). Ids aléatoires :
+// sans la migration, l'appel passe la porte EXECUTE et échoue plus loin
+// (ou ne fait rien), jamais en « permission denied ».
+await als("ln_manager", U.lnman);
+for (const [f, sql] of [
+  ["rechnung_zeitraum_zuordnen", `select public.rechnung_zeitraum_zuordnen(gen_random_uuid(), date '2026-11-10', date '2026-11-11', 'req-ext05')`],
+  ["rechnung_nr_zuordnen", `select public.rechnung_nr_zuordnen(gen_random_uuid(), gen_random_uuid(), 'req-ext05')`],
+  ["rechnung_zuordnen", `select public.rechnung_zuordnen(gen_random_uuid(), gen_random_uuid(), 1.00, 'req-ext05')`],
+  ["rechnung_zuordnung_bestaetigen", `select public.rechnung_zuordnung_bestaetigen(gen_random_uuid(), 'req-ext05')`],
+  ["rechnung_vorschlag_generieren", `select public.rechnung_vorschlag_generieren(gen_random_uuid(), 'req-ext05')`],
+]) {
+  await erwarteFehler(`EXT-05b : authenticated (ln_manager) → permission denied — ${f}`, sql, [], "permission denied");
+}
+await alsServer();
+await erwarte("EXT-05b : les 5 RPC rechnung_* — 0 surcharge ouverte à authenticated/anon, 5 à service_role",
+  `select count(*) filter (where has_function_privilege('authenticated', p.oid, 'EXECUTE')
+                              or has_function_privilege('anon', p.oid, 'EXECUTE')) || '/'
+       || count(*) filter (where has_function_privilege('service_role', p.oid, 'EXECUTE'))
+     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public'
+      and p.proname in ('rechnung_zeitraum_zuordnen', 'rechnung_nr_zuordnen', 'rechnung_zuordnen',
+                        'rechnung_zuordnung_bestaetigen', 'rechnung_vorschlag_generieren')`, [], "0/5");
 
 // --- 6) Tankbeleg : attribuable à un Baustellenkasten, plusieurs + note ------
 const BTK = await wert(`insert into public.baustellen (name, kunde) values ('BS Tank', 'Netz DUS') returning id`);
@@ -2535,7 +2570,8 @@ await db.query(`grant select on public.app_state to anon`);
 await db.query(`insert into public.app_state (key, value) values
    ('state:lohn', '{"geheim":"salaires de tout le monde"}'),
    ('state:nachweis', '{"m1|2026-08":{}}'),
-   ('state:material', '{"bewegungen":[]}')
+   ('state:material', '{"bewegungen":[]}'),
+   ('state:qualis', '[]')
  on conflict (key) do update set value = excluded.value`);
 
 // Le plancher : sans session, rien.
@@ -2602,8 +2638,14 @@ await alsServer();
 
 // CE QUI RESTE OUVERT, et doit le rester : le reste du KV.
 await als("materialwirtschaft", U.ma1);
-await erwarte("… mais il lit toujours state:material (on n'a fermé que la paie)",
-  `select count(*) from public.app_state where key = 'state:material'`, [], "1");
+await erwarte("… mais il lit toujours state:qualis (on n'a fermé que la paie)",
+  `select count(*) from public.app_state where key = 'state:qualis'`, [], "1");
+// r35 (27.10.2026, 20261029180600) : state:material, le MA ne le lit plus en
+// entier — seulement sa projection (ses mouvements ; ceux des autres sans personne).
+await erwarte("r35 — state:material : le MA ne lit plus la ligne entière",
+  `select count(*) from public.app_state where key = 'state:material'`, [], "0");
+await erwarte("r35 — state:material : le MA lit sa projection",
+  `select (public.app_state_eigen_lesen('state:material') ->> 'value') is not null`, [], "true");
 await alsServer();
 
 // LES AUTORISÉS PASSENT — la moitié qu'on oublie en fermant une porte.
@@ -2756,7 +2798,7 @@ await alsServer();
 // Ce qui reste ouvert doit rester ouvert : le KV hors paie, hors Personalakte.
 await als("unterkunft", U.ma1);
 await erwarte("Q15 — … et le reste du KV reste lisible (on n'a fermé que les taux)",
-  `select public.app_state_lesbar('state:material')`, [], "true");
+  `select public.app_state_lesbar('state:qualis')`, [], "true");
 await alsServer();
 
 // --- RENVOI #26 : LA RPC ACCEPTE CE QUE L'APPLICATION ENVOIE --------------

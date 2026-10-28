@@ -56,7 +56,7 @@
 //  la loi de la maison interdit — et c'est ce « P » que Wilfrid a lu à l'écran.
 // ============================================================
 import { useState, useMemo, useCallback, useEffect, useRef, Fragment } from "react";
-import { useKonversation, useSchichtUnread } from "../hooks.js";
+import { useKonversation, useSchichtUnread, eigeneZeigen } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { wochenFaeden, darfDispoChatSchreiben, partnerAus,
   neuerSendeSchluessel, sendeGelungen, todayMitternacht,
@@ -340,7 +340,7 @@ export function DispoFaden({ faden, data, me, tt, toast, drole, schreibRechte, n
         { drole, schreibRechte, nurLesen, empfaenger });
       const verdikt = sendeGelungen(r);
       if (verdikt.gesendet) {
-        setTxt(""); setHinweis(null); schluesselRef.current = null;
+        eigeneZeigen(faden.id, r, { text: t, vonId: michId, vonName: michName || drole, sendeSchluessel: schluesselRef.current }); setTxt(""); setHinweis(null); schluesselRef.current = null;   // EXT-04 · CH1
         konv.refresh();
       } else {
         setHinweis(verdikt.grund);

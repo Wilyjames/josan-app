@@ -31,7 +31,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
-import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenSenden } from "../alarmGlocken.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste } from "../alarmGlocken.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -246,7 +246,7 @@ export default function WirtschaftCockpit({ ctx }) {
           prioritaet: a.prio === "wichtig" ? "wichtig" : "info",
           titel: tt("Wirtschaftlichkeit") + (a.baustelle ? `: ${a.baustelle}` : ""),
           text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
-        }); alarmGlockenSenden(lot, notificationsRepository);   // …partent en UN lot, seulement s'ils ont changé (alarmGlocken.js)
+        }); alarmGlockenVormerken(lot, notificationsRepository);   // …partent en UN lot, au premier geste dans l'écran (R3.5), seulement s'ils ont changé (alarmGlocken.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
   }, [alarme]);
 
@@ -345,7 +345,7 @@ export default function WirtschaftCockpit({ ctx }) {
   }, [springe]);
 
   return (
-    <div className="kf-lt stk">
+    <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>
       {/* ---------- §P : les alertes, d'abord ---------- */}
       {(alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">

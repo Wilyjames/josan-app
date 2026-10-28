@@ -169,7 +169,9 @@ describe("Wortlaut 474 ⑥ — la feuille", () => {
     // que des blocs WORTLAUT de numero superieur, et la feuille se ferme.
     expect(debut).toBeGreaterThan(0);
     expect(fin).toBeGreaterThan(debut);
-    const reste = CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim();
+    // R35 3.5 : la feuille se ferme sur le seul appendice Tablette (src/styles/tablet.js,
+    // garde par r35-tablet-touch-und-satzmatrix.test.js) ; il ne compte pas comme bloc.
+    const reste = CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim().replace(/`\+TABLET_CSS;$/, "`;");
     expect(reste.endsWith("`;")).toBe(true);
     const nummern = [...reste.matchAll(/^\s*WORTLAUT (\d+)\b/gm)].map((m) => Number(m[1]));
     if (reste !== "`;") expect(reste.startsWith("/*")).toBe(true);

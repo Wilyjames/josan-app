@@ -404,8 +404,10 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
     // premier compteur ; il porte désormais le total que le décodage du gabarit
     // lui donne, mot pour mot (docs/VORLAGE-NACHWEIS.md §5) : Grundlohn-Stunden
     // + Zus.-Stunden — ici les 8 h du code 250, qui portent un Funktionszusatz.
+    // 28.10.2026 · Inhaber : « Zulage-Stunden zählen nicht in Ges. Lohn Stunden »
+    // — Ges. Lohn = heures payées (39,5), les 8 h à Zulage gardent leur case.
     expect(n.kopf.zusLohnkStunden).toBe(8);
-    expect(n.kopf.gesLohnStunden).toBe(47.5);
+    expect(n.kopf.gesLohnStunden).toBe(39.5);
   });
 
   it("② la ligne journalière : Tag, Datum, Funktion, von, bis, Pause, Stunden, ÜZ/NZ/SZ/FZ, Baustelle, VMA", () => {

@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  01.10.2026 · MISSION E2b, DEUX LECTEURS DU TAUX QUE LA MISSION NE COMPTAIT
 //  PAS, TROUVÉS EN RECOMPTANT (`rg "\.loehne\b|loehne\?\." src`) :
@@ -50,7 +51,7 @@ describe("E2b ⑨ KETTE : le DATEV du Büro porte l'euro du jour", () => {
     const septAvant = bueroCsvDatev(bueroLohnMonat(BUERO_OKT, SD, "2026-09", {}), SD, "2026-09");
     konditionenAnwenden(VERSION_B);
     expect(bueroCsvDatev(bueroLohnMonat(BUERO_OKT, SD, "2026-09", {}), SD, "2026-09")).toBe(septAvant);
-    expect(bueroCsvDatev(bueroLohnMonat(BUERO_OKT, SD, "2026-10", {}), SD, "2026-10")).toMatch(/;60\.00;/);
+    expect(bueroCsvDatev(bueroLohnMonat(BUERO_OKT, SD, "2026-10", {}), SD, "2026-10")).toMatch(/;60,00;/);
   });
 });
 

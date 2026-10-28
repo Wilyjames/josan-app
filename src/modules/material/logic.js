@@ -774,6 +774,16 @@ export function matCodeMehrdeutig(artikel, inventar = []) {
     .map((a) => clean(a.name) || a.id);
 }
 
+/** r35 M1 (27.10.2026, Écran-Tester) — le motif d'un article dont le code
+ *  court est DÉJÀ porté par un autre, "" sinon. La porte d'écriture le pose à
+ *  la création ; le serveur tient la même règle (trg_18, 20261029180200). */
+export function matCodeVergebenFehler(artikel, inventar = []) {
+  // Les Stammdaten livrées portent elles-mêmes une collision connue (M-MAGNET) :
+  // la règle juge l'article qu'on CRÉE, jamais le réensemencement.
+  const zw = matCodeMehrdeutig(artikel, inventar);
+  return zw.length ? `Artikel-Code ${matArtikelCode(artikel)} ist schon vergeben (${zw.join(" / ")}) — ein Artikel-Code muss eindeutig sein.` : "";
+}
+
 /** Toutes les collisions de l'inventaire : code court → articles. */
 export function matCodeKollisionen(inventar = []) {
   const je = new Map();
@@ -940,6 +950,28 @@ export const MAT_ABGANG = new Set(["rueckgabe", "verlust", "schaden"]);
 /** Les deux types NOMMÉS de la perte — libellés à l'écran, pas des chaînes
  *  libres : `verlust` (disparu) et `schaden` (détruit sur place). */
 export const MAT_VERLUST_ARTEN = ["verlust", "schaden"];
+/** r35 M2 (27.10.2026, Écran-Tester) — LE LAGER SE DIT DÈS LE PLAN.
+ *  Le Kasten proposait « FA Normal × 2 » sur un Lager à 0 et ne disait que
+ *  « FEHLT 2 » : seul le gestionnaire du matériel le voyait. Un avertissement,
+ *  jamais un blocage : `null` quand le Lager suffit (ou qu'on ne sait rien),
+ *  sinon { text, n } — `text` en morceaux de `tt()` déjà assemblés par l'appelant. */
+export function lagerHinweis(imLager, menge) {
+  const lager = Number(imLager);
+  const bedarf = Number(menge);
+  if (!Number.isFinite(lager) || !Number.isFinite(bedarf) || bedarf <= 0 || lager >= bedarf) return null;
+  const rund = (x) => Math.round(x * 100) / 100;
+  return lager <= 0
+    ? { lager: rund(Math.max(0, lager)), fehlt: rund(bedarf), art: "leer" }
+    : { lager: rund(lager), fehlt: rund(bedarf - lager), art: "knapp" };
+}
+/** Le texte allemand (clé de `tt()` par morceaux) du même fait. */
+export function lagerHinweisText(h, tt = (x) => x) {
+  if (!h) return "";
+  return h.art === "leer"
+    ? `${tt("Lager")}: 0 — ${tt("nicht verfügbar")}`
+    : `${tt("Lager")}: ${h.lager} — ${tt("fehlt")} ${h.fehlt}`;
+}
+
 export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}) {
   const id = artikel && artikel.id;
   const bestandRoh = mengeZahl(artikel && artikel.bestand) || 0;

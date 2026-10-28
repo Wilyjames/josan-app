@@ -13,7 +13,8 @@
 // Leasing 310 € le 01.10 → A 5/31 = 50 €, B 1/31 = 10 €, Umlage 25/31 = 250 €.
 // Septembre : même Leasing, aucun jour planifié → 310 € restent dans l'Umlage.
 import { describe, it, expect } from "vitest";
-import { fahrzeugTageImMonat, fahrzeugKostenAnteilig, fahrzeugAnteilText } from "../kostenAnteil.js";
+import { readFileSync } from "node:fs";
+import { fahrzeugTageImMonat, fahrzeugKostenAnteilig, fahrzeugAnteilText, fahrzeugHerkunftText } from "../kostenAnteil.js";
 import { kostenAusFuhrpark } from "../../statistik/hooks.js";
 import { kostenAusEreignissen, kostenAusKraftstoff } from "../../statistik/sammler.js";
 import { rentabilitaetGesamt } from "../../statistik/firmenkosten.js";
@@ -119,5 +120,83 @@ describe("EXT-01 — Flottenkraftstoff (FRAGE 1)", () => {
     expect(g.filter((p) => p.quelleId === "bf1").map((p) => [p.baustelle, p.betrag])).toEqual([["A", 5], ["B", 1], [null, 25]]);
     expect(g.filter((p) => p.quelleId === "bf2").map((p) => [p.baustelle, p.betrag])).toEqual([[null, 40]]);
     expect(sum(g)).toBe(71);
+  });
+});
+
+// Koordinator, 28.10 (PR #7, FRAGE 3) : « Die Anzeige (Klick → Fahrzeug + Tage)
+// übernimmst du selbst … die Herkunft-Klicks aus S4 sind dort das Muster. »
+// La Herkunft d'une cellule Sonstige nomme, pour une part de véhicule, le
+// véhicule, le mois et les jours qui la fondent.
+describe("EXT-01 — Klick → Fahrzeug + Tage (Herkunft S4)", () => {
+  const okt = rentabilitaetGesamt({ geld, st, periode: "monat", anker: new Date("2026-10-15T12:00:00") });
+  const A = okt.zeilen.find((z) => z.baustelle === "A");
+  const h = A.herkunft.find((x) => x.id === "fuhrpark:k10:fz:A");
+  it("die Herkunft-Zeile trägt Fahrzeug, Monat und Tage", () => {
+    expect(h.spalte).toBe("sonstige");
+    expect(h.fahrzeug).toMatchObject({ kennzeichen: "MA-VT 2602", monat: "2026-10", tageBaustelle: 5, tageGeplant: 31 });
+    expect(h.fahrzeug.tage).toHaveLength(5);
+  });
+  it("der Text nennt Fahrzeug, Anteil und Tage", () => {
+    expect(fahrzeugHerkunftText(h.fahrzeug)).toBe("🚗 MA-VT 2602 · 5 von 31 Fahrzeugtagen 2026-10 · Tage: 05.10., 06.10., 07.10., 08.10., 09.10.");
+  });
+  it("eine Umlage-Herkunft trägt kein Fahrzeug", () => {
+    expect(A.herkunft.filter((x) => x.fahrzeug && !x.id.includes(":fz:"))).toEqual([]);
+  });
+  it("das Statistik-Fenster zeigt den Text in der Herkunft-Liste", () => {
+    const src = readFileSync(new URL("../../statistik/components/StatistikBereich.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/h\.fahrzeug \? .*fahrzeugHerkunftText\(h\.fahrzeug\)/);
+  });
+});
+
+// Koordinator, 28.10 02:42Z (PR #7) : « Belegdifferenz und Rückzahlung derselben
+// Anfrage gehen mit (dieselbe fahrzeugId, dieselbe Regel). »
+describe("EXT-01 — Belegdifferenz und Rückzahlung folgen dem Fahrzeug", () => {
+  const fuelreq = {
+    anfragen: [{ id: "bf3", fahrzeugId: "fz2", status: "beleg_erhalten", besonderheit: true, createdAt: "2026-10-21T09:00:00.000Z", betragFreigegeben: 62 }],
+    transaktionen: [{ id: "tx3", anfrageId: "bf3" }],
+    belege: [{ id: "b3", transaktionId: "tx3", status: "geprueft", belegBetrag: 93, geprueftAm: "2026-10-22T10:00:00.000Z" }],
+    rueckzahlungen: [{ id: "r3", anfrageId: "bf3", status: "erledigt", betrag: 31, erledigtAm: "2026-10-23T10:00:00.000Z" }],
+  };
+  const pos = kostenAusKraftstoff(fuelreq);
+  it("die drei Positionen der Anfrage tragen das Fahrzeug", () => {
+    expect(pos.map((p) => [p.quelle, p.fahrzeugId])).toEqual([
+      ["kraftstoff_anfrage", "fz2"], ["kraftstoff_belegdifferenz", "fz2"], ["kraftstoff_rueckzahlung", "fz2"]]);
+  });
+  it("jede wird nach Fahrzeugtagen verteilt, die Summe bleibt (62 + 31 − 31 = 62)", () => {
+    const g = fahrzeugKostenAnteilig(pos, { ...plan, einsaetze });
+    const je = (q) => g.filter((p) => p.quelle === q).map((p) => [p.baustelle, p.betrag]);
+    expect(je("kraftstoff_belegdifferenz")).toEqual([["A", 5], ["B", 1], [null, 25]]);
+    expect(je("kraftstoff_rueckzahlung")).toEqual([["A", -5], ["B", -1], [null, -25]]);
+    expect(sum(g)).toBe(sum(pos));
+  });
+});
+
+// Koordinator, 28.10 03:18Z (PR #7) : « Ja, die Spalte Kraftstoff bekommt den
+// Herkunft-Knopf … Klick zeigt die Tankbelege/Zuordnungen, die die Zelle
+// bilden, und ihre Summe = Zelleninhalt ; ohne Fix rot. » La cellule se
+// remplit de DEUX sources : les positions carburant (payé) ET l'estimation
+// hebdomadaire `fuelBy` là où le réel manque — les deux doivent se nommer.
+describe("EXT-01 — Herkunft der Kraftstoff-Spalte", () => {
+  const geldMitSchaetzung = { ...geld, fuelBy: { [einsaetze[6].id]: 12.34 } };   // B, 13.10, sans Auto : estimation seule
+  const fuel = kostenAusKraftstoff({ anfragen: [{ id: "an9", status: "angenommen", createdAt: "2026-10-06T08:00:00.000Z",
+    betragFreigegeben: 45.5, schichtInfo: { baustelle: "A" } }] });
+  const st2 = { ...st, alleKosten: [...st.alleKosten, ...fuel] };
+  const okt = rentabilitaetGesamt({ geld: geldMitSchaetzung, st: st2, periode: "monat", anker: new Date("2026-10-15T12:00:00") });
+  const summeKraftstoff = (z) => Math.round(z.herkunft.filter((h) => h.spalte === "kraftstoff").reduce((s, h) => s + h.betrag, 0) * 100) / 100;
+  it("A : der bezahlte Kraftstoff (Anfrage) — Summe = Zelle", () => {
+    const A = okt.zeilen.find((z) => z.baustelle === "A");
+    expect(A.kraftstoff).toBe(45.5);
+    expect(summeKraftstoff(A)).toBe(A.kraftstoff);
+  });
+  it("B : die Schätzung nennt sich selbst — Summe = Zelle", () => {
+    const B = okt.zeilen.find((z) => z.baustelle === "B");
+    expect(B.kraftstoff).toBe(12.34);
+    expect(summeKraftstoff(B)).toBe(B.kraftstoff);
+    expect(B.herkunft.find((h) => h.spalte === "kraftstoff").quelle).toBe("schaetzung");
+  });
+  it("die Zelle Kraftstoff ist ein Herkunft-Knopf, und die Liste nennt die Spalte", () => {
+    const src = readFileSync(new URL("../../statistik/components/StatistikBereich.jsx", import.meta.url), "utf8");
+    expect(src).toContain('data-lbl={tt("Kraftstoff")}>{herkunftKnopf(r, "kraftstoff")}</td>');
+    expect(src).toMatch(/herkunftAuf\.endsWith\("\|kraftstoff"\) \? "Kraftstoff"/);
   });
 });

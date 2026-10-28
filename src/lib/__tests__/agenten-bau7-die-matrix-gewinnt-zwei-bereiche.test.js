@@ -159,7 +159,7 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
       expect(ansichtenVon(r), `${r} a PERDU les Stammdaten`).toContain("stamm");
     const mit = PROFILE.filter((d) => ansichtenVon(d).includes("stamm")).sort();
     expect(mit, "exactement les trois d'avant, plus le Teamleiter")
-      .toEqual([...VORHER_STAMM, "teamleiter", "einsatzleiter"].sort());
+      .toEqual([...VORHER_STAMM, "teamleiter", "einsatzleiter", "qm"].sort());   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
 
   it("sa vue d'atterrissage ne bouge PAS (n°156 : allow[0])", () => {
@@ -169,7 +169,7 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
   });
 
   it("AUCUN autre profil ne gagne « stamm » au passage", () => {
-    for (const r of PROFILE.filter((p) => ![...VORHER_STAMM, "teamleiter", "einsatzleiter"].includes(p)))
+    for (const r of PROFILE.filter((p) => ![...VORHER_STAMM, "teamleiter", "einsatzleiter", "qm"].includes(p)))   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
       expect(ansichtenVon(r), `${r} ne doit PAS voir les Stammdaten`).not.toContain("stamm");
   });
 
@@ -214,7 +214,7 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
 
   it("les vues réservées à l'Administrator ne se sont pas ouvertes en même temps", () => {
     // « diagnose » est la seule vue que le Wortlaut 161 réserve nommément.
-    expect(PROFILE.filter((d) => ansichtenVon(d).includes("diagnose"))).toEqual(["master"]);
+    expect(PROFILE.filter((d) => ansichtenVon(d).includes("diagnose"))).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
     // Et le socle du n°156 tient toujours pour tout le monde.
     for (const d of PROFILE) {
       expect(ansichtenVon(d), `${d} sans Wochenplan`).toContain("plan");

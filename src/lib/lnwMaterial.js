@@ -89,6 +89,8 @@
 //  meme frontiere que `lib/lnwVordruck.js`, et pour la meme raison.
 // ============================================================
 
+import { einheitFamilie } from "../modules/material/materialName.js";
+
 // ------------------------------------------------------------
 //  LE VOCABULAIRE DU CONTRAT
 // ------------------------------------------------------------
@@ -431,6 +433,18 @@ export function artikelVon(id) {
   return ARTIKEL_KATALOG.find((a) => a.id === s) || null;
 }
 
+/** R35 · 27.10.2026 — L'UNITE PAR SA FAMILLE. Le selecteur du plan ecrit
+ *  « Meter » ; la regle des metres (`faMengen`, `unterschreitungenAmTag`,
+ *  `postenText`) lit « m ». Mesure en production : la Pflichtangabe
+ *  material.meter restait ouverte et le document imprimait « 100 x FA »
+ *  (cent barrieres) pour cent metres. Toute la famille metre de la maison
+ *  (`einheitFamilie`, materialName.js) se lit donc « m » ; une autre unite
+ *  reste telle qu'ecrite. */
+function einheitLesen(e) {
+  const s = txt(e);
+  return s && einheitFamilie(s) === "meter" ? "m" : s;
+}
+
 /** La lecture d'une ligne de commande, sans aucun repli. Rend `null` quand il
  *  n'y a rien a lire — `null` et `[]` ne se confondent pas. */
 export function bestellungLesen(z) {
@@ -442,7 +456,7 @@ export function bestellungLesen(z) {
     artikel,
     menge: zahlVon(o.menge),
     meter: zahlVon(o.meter),
-    einheit: txt(o.einheit) || (kat ? kat.einheit : ""),
+    einheit: einheitLesen(o.einheit) || (kat ? kat.einheit : ""),
     von: tagVon(o.von),
     bis: tagVon(o.bis),
     modus: MATERIAL_MODI.includes(txt(o.modus)) ? txt(o.modus) : "",

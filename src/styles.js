@@ -3,7 +3,7 @@
 
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
-import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js";
+import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js";
 export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA };
 // 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
 // Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
@@ -168,7 +168,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 /* Lot H3 (Wortlaut 473, U-ZE-04 et U-ZE-05) : au telephone le toast prend toute la largeur en bas
    et couvrait le bouton ze-ruecknahme, que le doigt ne pouvait plus atteindre. Un toast ne porte
    aucun geste : il laisse passer le doigt (pointer-events:none). */
-.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}
+.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}.app-bg:has(.maapp>.tabbar)>.toasts{bottom:calc(80px + env(safe-area-inset-bottom))/* EXT-11 28.10 : a la tablette aussi le toast tombait sur la barre d onglets du Mitarbeiter (banc ext11 2, 768 px) */}
 .toast{background:${C.shell};color:#fff;padding:11px 16px;border-radius:12px;font-size:var(--fs-md);font-weight:700;box-shadow:var(--sh2);animation:tin .18s ease}
 .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
 @keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
@@ -450,7 +450,7 @@ td.r,th.r{white-space:nowrap}
 .drow{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:var(--fs-md);flex-wrap:wrap}
 .drow.warn{background:${C.amberSoft};border-radius:9px;padding:10px;margin-bottom:6px}
 .drow.dim{opacity:.45}
-.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}
+.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}/* R35 Cockpit HEUTE IM EINSATZ (Inhaber, Prod 3.4 ; retour coordination 7510e72b4) : une table calme. Grille aux colonnes FIXES : heure, nom (une ligne, le texte entier au survol), fonction JUSTE apres le nom, puis la Baustelle et le groupe des marques. Les marques (Sakra, presence, voiture, kritisch) forment UN groupe aligne a droite, dans cet ordre, sans trou pour une marque absente. La disposition suit la largeur de la CARTE (requete de conteneur) : une ligne des 700 px ; deux lignes de 380 a 699 px (la carte du Cockpit a 1280 px en fait 476), la Baustelle et les marques sous le nom ; trois en dessous (marques toujours a droite). Sous 1020 px la carte touche le bord droit : marge a droite pour que rien ne passe sous le bouton flottant de l assistant. */.cock-cols .sec-b{container-type:inline-size}.drow.heute-zeile{display:grid;grid-template-columns:6.6rem minmax(0,12rem) 5.2rem minmax(0,1fr);grid-template-areas:"zeit name fn ." ". z2 z2 z2";grid-template-rows:26px 26px;column-gap:10px;row-gap:2px;align-items:center;flex-wrap:nowrap}.drow.heute-zeile>.time-pill{grid-area:zeit;text-align:center;overflow:hidden;text-overflow:ellipsis}.drow.heute-zeile>.w150{grid-area:name;width:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drow.heute-zeile>.tagfn{grid-area:fn;justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis}.heute-z2{grid-area:z2;display:flex;align-items:center;gap:10px;min-width:0}.drow.heute-zeile .heute-z2>.grow{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.heute-marken{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}.heute-marken>*{white-space:nowrap}.heute-marken>.hm-auto{line-height:1}.heute-marken:empty{display:none}@container (min-width:700px){.drow.heute-zeile{grid-template-columns:7rem minmax(0,12rem) 5.2rem minmax(0,1fr);grid-template-areas:"zeit name fn z2";grid-template-rows:30px}}@container (max-width:379px){.drow.heute-zeile{grid-template-columns:6.6rem minmax(0,1fr);grid-template-areas:"zeit name" "fn bst" ". mk";grid-template-rows:26px 22px 26px}.drow.heute-zeile>.tagfn{justify-self:start}.heute-z2{display:contents}.drow.heute-zeile .heute-z2>.grow{grid-area:bst}.heute-z2>.heute-marken{grid-area:mk;margin-left:0;justify-self:end}}@media(max-width:1020px){.drow.heute-zeile{padding-right:3.75rem}}
 /* 01.10.2026 — LE PLANCHER DE LA COLONNE DE TEXTE (Wortlaut 308 : « ca par
    exemple c est une honte », capture du Baustellen-Postfach au telephone).
    CE QUE LE 04.09 VOULAIT, et qui reste vrai : un nom compose ou un nom de
@@ -1305,7 +1305,7 @@ html{scroll-behavior:smooth}
 .modal>.lbl{margin-left:22px;margin-right:22px}
 /* Les champs pleine largeur (width:100%) enfants directs du modal débordaient
    du cadre : 100% + 44px de marges. On retranche les marges pour qu'ils tiennent. */
-.modal>.inp,.modal>.filebtn.full{width:calc(100% - 44px)}
+.modal>.inp,.modal>.jw.inp,.modal>.filebtn.full{width:calc(100% - 44px)/* EXT-11 28.10 : .jw.inp{width:100%} passait devant, la boite Art sortait de 22 px a 768 px (banc ext11 1) */}
 .modal>.m-actions{margin:18px 0 0;padding:14px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid rgba(19,26,38,.07);background:linear-gradient(180deg,rgba(246,247,249,.6),rgba(241,243,246,.9))}
 .m-actions .btn-prim{background:var(--gold);min-width:150px}
 @media(min-width:720px){
@@ -5549,12 +5549,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
   .modal>.m-actions,.modal .m-actions{flex:0 0 auto;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
   .m-actions>button,.m-actions .btn,.m-actions .btn-ghost,.m-actions .btn-prim{width:100%;min-width:0;min-height:44px;justify-content:center}
   .modal .inp,.modal>.inp,.modal textarea.inp{width:100%;max-width:100%}
-  .modal>.inp,.modal>.filebtn.full{width:calc(100% - 24px)}
+  .modal>.inp,.modal>textarea.inp,.modal>.jw.inp,.modal>.filebtn.full,.modal>.lbl{width:calc(100% - 24px)/* EXT-11 28.10 : textarea, choix et libelle sortaient de 12 px a droite de la modale (banc ext11 1) */}
   .modal>.inp,.modal>.row2,.modal>.hint,.modal>.filebtn,.modal>.linkbtn,.modal>.lbl{margin-left:12px;margin-right:12px}
 
   /* 7 · TOASTS — en bas, pleine largeur : sur 390 px une phrase de 60 signes
         collee a droite sortait de l ecran. */
-  .toasts{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));align-items:stretch}
+  .toasts{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));align-items:stretch}.app-bg:has(.maapp>.tabbar)>.toasts{bottom:calc(80px + env(safe-area-inset-bottom))}.app-bg:has(.modal)>.toasts{top:calc(10px + env(safe-area-inset-top));bottom:auto/* EXT-11 28.10 : chez le Mitarbeiter au-dessus de la barre d onglets, modale ouverte en haut, jamais sur Senden (banc ext11 2) */}
   .toast{width:100%;text-align:center}
 
   /* 8 · PROFIL WAEHLEN — une carte par ligne, cibles au pouce. */
@@ -8889,7 +8889,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ckl-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
 .ckl-warn{border-left:3px solid ${C.amber};color:${C.amber}}
 .ckl-klein{font-size:var(--fs-xs);color:${C.slate}}
-.ckl-quelle{font-family:${FONT_MONO};font-size:var(--fs-xs)}
+/* R35 27.10.2026 : la source du bandeau Zwei Vorlagen a quitte l ecran de la Checkliste (Inhaber, Vorlage a) */
 .ckl-leer{font-size:var(--fs-sm)}
 .ckl-mini{margin-left:6px}
 /* La grille de l'en-tete : deux colonnes au bureau, une sous 430 px. */
@@ -10274,7 +10274,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .akt-kopf-sub,.ckl-kopf-sub,.dka-meta,.kvb-meta,.kst-hinweis,.lnwv-hinweis,
 .akt-klein,.ckl-klein,.akt-e-grund,.ckl-e-grund,.dka-e-grund,.kvb-e-grund,
 .akt-leer,.ckl-leer,.dka-leer,.kvb-leer,.kst-leer,.lnwv-leer,
-.akt-quelle,.ckl-quelle,.kst-quelle,.lnwv-quelle{color:var(--tx-muted)}
+.akt-quelle,.kst-quelle,.lnwv-quelle{color:var(--tx-muted)}
 .akt-paar dt,.ckl-paar dt,.dka-label,.kvb-label{
  color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-stark);
  text-transform:uppercase;letter-spacing:.06em;line-height:var(--lh-eng)}
@@ -19588,7 +19588,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 @media (min-width:621px){
  .maapp .tabbar{gap:var(--sp-1)}
- .maapp .tabbar button{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-s);font-size:var(--t-klein)}
+ .maapp .tabbar button{min-height:var(--tap);padding:0 var(--sp-1);border-radius:var(--r-s);font-size:var(--t-klein)/* EXT-11 28.10 : sp-4 de chaque cote laissait 39 px au mot dans une barre de 520 px (621 a 899 px) : Stun..., Mat..., Antr... (banc ext11 5) */}
  .maapp .tabbar button:hover{background:var(--flaeche-tief)}
  .maapp .tabbar button.on{background:none}
  /* Au bureau, la Mappe du jour s alignait 24 px en retrait de la bande
@@ -20226,7 +20226,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     ses pareilles : une liste de faits dans un panneau. */
  .qmu-liste{max-height:min(52vh,520px)}
  .fnl-wahlliste{max-height:min(34vh,300px)}
- .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}.dka-liste:has(.dka-pad){max-height:none;overflow-y:visible;-webkit-mask-image:none;mask-image:none/* EXT-11 28.10 : la meme exception qu au telephone (Ausnahme genehmigt, Koordinator 28.10.2026), a la tablette Unterschrift speichern tombait a 779 sous une borne de 400 px (banc ext11 3, 768 px) */}
  .table-scroll.mv-journal-wrap{max-height:min(64vh,600px)}
  .tbl-wrap{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:auto;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
@@ -20254,7 +20254,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .mat-engpass-grid{max-height:min(52vh,440px)}
  .qmu-liste{max-height:min(64vh,560px)}
  .fnl-wahlliste{max-height:min(40vh,320px)}
- .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}.dka-liste:has(.dka-pad){max-height:none;overflow-y:visible;-webkit-mask-image:none;mask-image:none/* EXT-11 28.10 : pad ouvert, la borne 442 se leve, Unterschrift speichern reste dans la page (banc ext11 3). Ausnahme genehmigt, Koordinator 28.10.2026. Le commentaire vit DANS le bloc : place apres, il collait au selecteur suivant et wortlaut-442 ne lisait plus la borne de .table-scroll.mv-journal-wrap */}
  .table-scroll.mv-journal-wrap{max-height:min(74vh,680px)}
  .tbl-wrap.ts-karten{max-height:min(78vh,720px);overflow-x:hidden;overflow-y:auto;
   overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
@@ -21105,7 +21105,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     « pas de Schicht » parle doucement — un filet, pas une boite. */
  .maapp .sm-kopf{row-gap:2px}
  .maapp .sm-frei{border:0;border-left:2px solid var(--linie-stark);border-radius:0;background:none;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);color:var(--tx-muted)}
-}
+}@media (min-width:621px) and (max-width:1024px){.maapp{--fs-3xs:11px;--fs-xxs:11.5px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--t-display:var(--fs-3xl);--t-titel:var(--fs-2xl);--t-kopf:var(--fs-lg);--t-text:var(--fs-md);--t-klein:var(--fs-sm);--t-mikro:var(--fs-xs)/* EXT-11 28.10 (Koordinator, FRAGE 1) : la typographie du telephone (echelle sous 640 px, roles du bloc 495) etendue au Mitarbeiter jusqu a 1024 px ; a 768 px 56 textes de Heute et 77 du Profil etaient a 9 ou 10 px. Sous .maapp seulement : la Disposition ne bouge pas. Aucune taille nouvelle (banc ext11 6) */}.maapp .macontent :is(small,.fns,.kf-entry small,.ma-mat-meta span,.csk-meta,.ze-funktion,.ze-name,.lbl,.ma-an-item small,.antr-item small){font-size:var(--t-klein)}.maapp .macontent :is(.wchip,.tagfn,.vd-w,.vd-d,.csk-tag,.csk-ini,.st-chip,.kf-chip,.next-kick,.fs-wert,.today-dot,em){font-size:var(--t-mikro)}}
 /* ---- fin WORTLAUT 495 ---- */
 
 /* ============================================================
@@ -21437,4 +21437,4 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 517 ---- */
 
-`;
+`+TABLET_CSS;

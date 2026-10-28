@@ -1046,21 +1046,25 @@ const _planungRepositoryRoh = {
       };
       try { await sSet(praesenzKey(tag), lebend); }
       catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht gesetzt" }; }
-      if (!selberKasten) {
-        // UN SEUL ACTE, et c'est bien un acte : prendre un Kasten en main.
-        // C'est lui qui, plus tard, donne un nom et une heure à la question
-        // « qui a écrit cela ? » quand la présence de 90 s aura expiré.
-        try {
-          await logEreignis({ domaene: "plan", aktion: "plan_kasten_uebernommen", ref: tag,
-            details: { tag, kasten: String(kasten || "") } });
-        } catch (e) { console.warn("[planung] Verlauf der Präsenz", e); }
-      }
+      // UN SEUL ACTE, et c'est bien un acte : prendre un Kasten en main.
+      // R3.5 (28.10.2026, retest 3.4 Stufe 2 : einsatzleiter › Schicht-Details ›
+      // Checkliste → 1× verlauf_anhaengen « plan_kasten_uebernommen ») : OUVRIR un
+      // Kasten n'est pas le prendre en main. L'acte se note au PREMIER enregistrement
+      // de la semaine pendant que ce Kasten est ouvert (`kastenUebernahmeNotieren`,
+      // appelé par `planGeschriebenMelden`) — une fois par Kasten ouvert.
+      // L'acte est ÉCRIT ici (c'est cette porte qui prend le Kasten) et JOUÉ à la première écriture.
+      if (!selberKasten) _kastenOffen.set(tag, { kasten: String(kasten || ""), notiert: false,
+        notieren: () => logEreignis({ domaene: "plan", aktion: "plan_kasten_uebernommen", ref: tag,
+          details: { tag, kasten: String(kasten || "") } }) });
       return { gesetzt: true, sitzung: sz };
     });
   },
 
   /** Je quitte ce tag : ma pastille part tout de suite, sans attendre le TTL. */
   async praesenzVerlassen(tag) {
+    // R3.5 : le Kasten refermé sans écriture ne laisse aucun acte — ni « übernommen » ni « freigegeben ».
+    const offen = _kastenOffen.get(tag); _kastenOffen.delete(tag);
+    const warUebernommen = !!(offen && offen.notiert);
     const sz = sitzungsKennung();
     return sSeriell(praesenzKey(tag), async () => {
       const alt = await sGet(praesenzKey(tag), {}) || {};
@@ -1069,7 +1073,7 @@ const _planungRepositoryRoh = {
       for (const e of praesenzLebend(alt, Date.now())) if (e.sitzung !== sz) rest[e.sitzung] = alt[e.sitzung];
       try { await sSet(praesenzKey(tag), rest); }
       catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht entfernt" }; }
-      try {
+      if (warUebernommen) try {
         await logEreignis({ domaene: "plan", aktion: "plan_kasten_freigegeben", ref: tag, details: { tag } });
       } catch (e) { console.warn("[planung] Verlauf der Präsenz", e); }
       return { gesetzt: true };
@@ -1303,7 +1307,19 @@ export function _wochenTuerFuerBank() { _wochenTuerFehlt = false; }
 //  un abonné qui lève ne casse ni l'écriture ni les autres abonnés.
 // ============================================================
 const _planGeschriebenHoerer = new Set();
+// R3.5 — le Kasten ouvert de CETTE page, par semaine : l'acte « übernommen » attend une écriture.
+const _kastenOffen = new Map();   // tag -> { kasten, notiert }
+function kastenUebernahmeNotieren(tag) {
+  const o = _kastenOffen.get(tag);
+  if (!o || o.notiert || !o.kasten) return;
+  o.notiert = true;
+  Promise.resolve().then(() => o.notieren())
+    .catch((e) => console.warn("[planung] Verlauf der Übernahme", e));
+}
+/** Pour les bancs. */
+export function _kastenOffenLeeren() { _kastenOffen.clear(); }
 function planGeschriebenMelden(tag) {
+  kastenUebernahmeNotieren(tag);
   for (const f of [..._planGeschriebenHoerer]) { try { f(tag); } catch (e) { console.warn("[planung] planGeschrieben", e); } }
 }
 export function planGeschriebenAbonnieren(f) {

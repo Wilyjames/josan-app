@@ -5238,6 +5238,7 @@
     "unterkunft.haeuser.karte.status",
     "unterkunft.haeuser.karte.loeschen",
     "unterkunft.haeuser.aendern.speichern",
+    "unterkunft.haeuser.aendern.vertrag-gesperrt",
     "unterkunft.haeuser.belegen.speichern",
     "unterkunft.haeuser.zahlung.speichern"
    ],

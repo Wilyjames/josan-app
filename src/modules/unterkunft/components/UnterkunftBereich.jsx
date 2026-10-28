@@ -343,7 +343,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           zahlungen={zahlungen}
           mitarbeiter={mitarbeiter} baustellen={baustellen} baustellenAdr={baustellenAdr}
           toast={toast} akteur={akteur} drole={drole}
-          fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} />}
+          fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} zuVertraegen={() => setSeg("vertraege")} />}
       {alleGeladen && seg === "zuordnungen" &&
         <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege}

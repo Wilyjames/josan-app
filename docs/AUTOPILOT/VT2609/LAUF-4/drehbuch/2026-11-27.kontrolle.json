@@ -279,7 +279,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/modules/abwesenheit/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -303,7 +303,7 @@
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
      "quelle": null,
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/abwesenheit/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -336,9 +336,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1740)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1737",
+   "torOrt": "src/modules/antraege/repository.js:1740",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -412,9 +412,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1740)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1737",
+   "torOrt": "src/modules/antraege/repository.js:1740",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -482,7 +482,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwort",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1763",
+     "zeile": "src/modules/antraege/repository.js:1766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -589,9 +589,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1740)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1737",
+   "torOrt": "src/modules/antraege/repository.js:1740",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -627,7 +627,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwort",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1763",
+     "zeile": "src/modules/antraege/repository.js:1766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -677,9 +677,9 @@
     "konto": "p-vt2609-m10"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1737)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1740)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
-   "torOrt": "src/modules/antraege/repository.js:1737",
+   "torOrt": "src/modules/antraege/repository.js:1740",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
@@ -697,7 +697,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/antraege/repository.js:441"
      },
      {
@@ -734,7 +734,7 @@
      "motif": "Diese Anfrage wartet nicht mehr auf dich",
      "quelle": "src/modules/antraege/repository.js:433",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:441"
@@ -1099,7 +1099,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:distanzmatrix",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:315"
      },
      {
@@ -1134,7 +1134,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:distanzmatrix",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:315"
@@ -1473,7 +1473,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:distanzmatrix",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:359"
      },
      {
@@ -1508,7 +1508,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:distanzmatrix",
       "clefQuelle": "src/modules/einsatzsteuerung/repository.js:359"
@@ -1811,7 +1811,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1219"
      },
      {
@@ -1846,7 +1846,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1219"
@@ -2219,7 +2219,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/fuhrpark/repository.js:1160"
      },
      {
@@ -2254,7 +2254,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
       "clefQuelle": "src/modules/fuhrpark/repository.js:1160"
@@ -2569,7 +2569,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuhrpark",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/fuhrpark/repository.js:1425"
      },
      {
@@ -2604,7 +2604,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuhrpark",
       "clefQuelle": "src/modules/fuhrpark/repository.js:1425"
@@ -2911,7 +2911,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/koordination/repository.js:1051"
      },
      {
@@ -2948,7 +2948,7 @@
      "motif": "Rückmeldung liegt bereits vor — sie wartet auf Prüfung",
      "quelle": "src/modules/koordination/repository.js:1042",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:1051"
@@ -3254,7 +3254,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/koordination/repository.js:1151"
      },
      {
@@ -3289,7 +3289,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:1151"
@@ -3621,7 +3621,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/kraftstoff/repository.js:879"
      },
      {
@@ -3658,7 +3658,7 @@
      "motif": "Tankbeleg bereits eingereicht",
      "quelle": "src/modules/kraftstoff/repository.js:705",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:879"
@@ -3977,7 +3977,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1421"
      },
      {
@@ -4012,7 +4012,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
       "clefQuelle": "src/modules/kraftstoff/repository.js:1421"
@@ -4360,7 +4360,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit 6 magasins (state:admin_reset_audit, state:eventlog, state:eventlog_archiv, state:eventlog_archiv_stand, state:eventlog_stand, state:material) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -4395,7 +4395,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 6 magasins (state:admin_reset_audit, state:eventlog, state:eventlog_archiv, state:eventlog_archiv_stand, state:eventlog_stand, state:material) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
@@ -4705,7 +4705,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit par une rpc du serveur (divergenz_setzen) : la requête interdite est cet appel, et ses arguments se lisent à la main"
      },
      {
@@ -4740,7 +4740,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit par une rpc du serveur (divergenz_setzen) : la requête interdite est cet appel, et ses arguments se lisent à la main"
@@ -5095,7 +5095,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit 2 magasins (foto:, state:admin_reset_audit) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -5130,7 +5130,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (foto:, state:admin_reset_audit) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
@@ -5427,7 +5427,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: backup:admin_reset:latest",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/lib/baustelleCascade.js:2484"
      },
      {
@@ -5462,7 +5462,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: backup:admin_reset:latest",
       "clefQuelle": "src/lib/baustelleCascade.js:2484"
@@ -5764,7 +5764,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/lib/dokument/ablage.js:496"
      },
      {
@@ -5786,7 +5786,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
       "clefQuelle": "src/lib/dokument/ablage.js:496"
@@ -5992,7 +5992,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/lib/dokument/ablage.js:1048"
      },
      {
@@ -6027,7 +6027,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
       "clefQuelle": "src/lib/dokument/ablage.js:1048"
@@ -6510,7 +6510,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/lib/dokument/ablage.js:559"
      },
      {
@@ -6545,7 +6545,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
       "clefQuelle": "src/lib/dokument/ablage.js:559"
@@ -6809,7 +6809,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/lib/dokument/ablage.js:609"
      },
      {
@@ -6831,7 +6831,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
       "clefQuelle": "src/lib/dokument/ablage.js:609"
@@ -7032,7 +7032,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -7123,7 +7123,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -7178,7 +7178,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/lib/dokument/ablage.js:1983"
      },
      {
@@ -7213,7 +7213,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
       "clefQuelle": "src/lib/dokument/ablage.js:1983"
@@ -7237,7 +7237,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -7542,7 +7542,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/material/repository.js:433"
      },
      {
@@ -7577,7 +7577,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:433"
@@ -7867,7 +7867,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:akten",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/projekte/repository.js:231"
      },
      {
@@ -7902,7 +7902,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:akten",
       "clefQuelle": "src/modules/projekte/repository.js:231"
@@ -8207,7 +8207,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/projekte/repository.js:390"
      },
      {
@@ -8242,7 +8242,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:projekte",
       "clefQuelle": "src/modules/projekte/repository.js:390"
@@ -8665,7 +8665,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/projekte/repository.js:351"
      },
      {
@@ -8700,7 +8700,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:projekte",
       "clefQuelle": "src/modules/projekte/repository.js:351"
@@ -9000,7 +9000,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:kundenkataloge",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/projekte/repository.js:586"
      },
      {
@@ -9035,7 +9035,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:kundenkataloge",
       "clefQuelle": "src/modules/projekte/repository.js:586"
@@ -9434,7 +9434,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:woerterbuch",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/smart/woerterbuchRepository.js:104"
      },
      {
@@ -9469,7 +9469,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:woerterbuch",
       "clefQuelle": "src/modules/smart/woerterbuchRepository.js:104"
@@ -9747,7 +9747,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:woerterbuch",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/smart/woerterbuchRepository.js:88"
      },
      {
@@ -9769,7 +9769,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:woerterbuch",
       "clefQuelle": "src/modules/smart/woerterbuchRepository.js:88"
@@ -10122,7 +10122,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_entscheidungen",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:165"
      },
      {
@@ -10157,7 +10157,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:statistik_entscheidungen",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:165"
@@ -10462,7 +10462,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik_entscheidungen",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:331"
      },
      {
@@ -10497,7 +10497,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:statistik_entscheidungen",
       "clefQuelle": "src/modules/statistik/entscheidungen.js:331"
@@ -11158,7 +11158,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/unterkunft/repository.js:796"
      },
      {
@@ -11193,7 +11193,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:unterkunft",
       "clefQuelle": "src/modules/unterkunft/repository.js:796"
@@ -11564,7 +11564,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: app:stammdaten",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/funktionenRepository.js:129"
      },
      {
@@ -11599,7 +11599,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: app:stammdaten",
       "clefQuelle": "src/modules/verwaltung/funktionenRepository.js:129"
@@ -12090,12 +12090,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenSpeichern#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.kostenSpeichern#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T19:50",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3552)",
@@ -12122,12 +12122,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "kosten",
      "anker": "verwaltung-kosten-erfassen",
      "ort": "Kosten › ＋ Kostenposition / Verpflegung je Baustelle"
@@ -12144,9 +12144,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -12160,7 +12160,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.kostenSpeichern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.kostenSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -12178,7 +12178,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -12215,7 +12215,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/repository.js:2912"
      },
      {
@@ -12250,7 +12250,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:2912"
@@ -12564,7 +12564,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/repository.js:1877"
      },
      {
@@ -12599,7 +12599,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:1877"
@@ -12795,12 +12795,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubSpeichern#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubSpeichern#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T19:56",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3529)",
@@ -12819,7 +12819,7 @@
       "uebertrag": 1
      }
     },
-    "akteur": "Jonas Reuter",
+    "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -12831,12 +12831,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten",
      "ort": "Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten"
@@ -12853,9 +12853,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -12869,7 +12869,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.urlaubSpeichern : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.urlaubSpeichern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -12886,7 +12886,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -12927,7 +12927,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/repository.js:2119"
      },
      {
@@ -12962,7 +12962,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:2119"
@@ -13142,12 +13142,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T19:59",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3545)",
@@ -13156,7 +13156,7 @@
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
-    "akteur": "Jonas Reuter",
+    "akteur": "Qualitätsmanagement",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -13168,12 +13168,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaub-vorlage",
      "ort": "Urlaub-Verwaltung › 📤 Vorlage hochladen"
@@ -13190,9 +13190,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -13206,7 +13206,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.urlaubVorlageSetzen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.urlaubVorlageSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "ankerVorschlag": [
@@ -13223,7 +13223,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -13254,7 +13254,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/repository.js:2460"
      },
      {
@@ -13289,7 +13289,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:2460"
@@ -13658,7 +13658,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -13693,7 +13693,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -14369,7 +14369,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -15246,9 +15246,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1715)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1712",
+   "torOrt": "src/modules/antraege/repository.js:1715",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "grund": "",
@@ -15316,9 +15316,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1715)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1712",
+   "torOrt": "src/modules/antraege/repository.js:1715",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "grund": "LAUF 4, essai : le collègue reprend sa réponse",
@@ -15387,7 +15387,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1763",
+     "zeile": "src/modules/antraege/repository.js:1766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15487,9 +15487,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1715)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1712",
+   "torOrt": "src/modules/antraege/repository.js:1715",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "grund": "LAUF 4, essai : le collègue reprend sa réponse",
@@ -15525,7 +15525,7 @@
      "porte": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1763",
+     "zeile": "src/modules/antraege/repository.js:1766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -15569,9 +15569,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1712)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1715)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1712",
+   "torOrt": "src/modules/antraege/repository.js:1715",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "grund": "LAUF 4, essai : second onglet, même reprise",
@@ -15589,7 +15589,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/antraege/repository.js:1366"
      },
      {
@@ -15626,7 +15626,7 @@
      "motif": "Dieser Kollege hat noch nicht geantwortet",
      "quelle": "src/modules/antraege/repository.js:1336",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:1366"
@@ -15662,9 +15662,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1720)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1723)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "torOrt": "src/modules/antraege/repository.js:1720",
+   "torOrt": "src/modules/antraege/repository.js:1723",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "akteur": "einsatzleiter",
@@ -15732,9 +15732,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1720)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1723)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "torOrt": "src/modules/antraege/repository.js:1720",
+   "torOrt": "src/modules/antraege/repository.js:1723",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "akteur": "einsatzleiter",
@@ -15770,7 +15770,7 @@
      "porte": "sonstigeAntraegeRepository.tauschZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1763",
+     "zeile": "src/modules/antraege/repository.js:1766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -15814,9 +15814,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1720)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1723)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "torOrt": "src/modules/antraege/repository.js:1720",
+   "torOrt": "src/modules/antraege/repository.js:1723",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "akteur": "m09",
@@ -15832,7 +15832,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/antraege/repository.js:1035"
      },
      {
@@ -15867,7 +15867,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
       "clefQuelle": "src/modules/antraege/repository.js:1035"
@@ -16222,7 +16222,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit 2 magasins (state:steuerfaelle, state:distanzmatrix) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -16257,7 +16257,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:steuerfaelle, state:distanzmatrix) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
@@ -16695,7 +16695,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1269"
      },
      {
@@ -16732,7 +16732,7 @@
      "motif": "Für diese Person liegt keine Zusage vor.",
      "quelle": "src/modules/fahrgemeinschaft/repository.js:1261",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1269"
@@ -17169,7 +17169,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1328"
      },
      {
@@ -17204,7 +17204,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
       "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1328"
@@ -17312,12 +17312,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:45",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1967)",
@@ -17337,12 +17337,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "ziele",
      "anker": "teamleiter-ziel-loeschen",
      "ort": "Ziele › 🗑 Ziel löschen"
@@ -17359,9 +17359,9 @@
      "zeile": "src/modules/koordination/repository.js:2008",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "ziele"
     }
    ],
@@ -17375,7 +17375,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente koordinationRepository.zielLoeschen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente koordinationRepository.zielLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "ziele",
     "ankerVorschlag": [
@@ -17392,7 +17392,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -17422,7 +17422,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/koordination/repository.js:1216"
      },
      {
@@ -17457,7 +17457,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
       "clefQuelle": "src/modules/koordination/repository.js:1216"
@@ -17984,7 +17984,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/material/repository.js:503"
      },
      {
@@ -18019,7 +18019,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:material",
       "clefQuelle": "src/modules/material/repository.js:503"
@@ -18392,7 +18392,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit 2 magasins (state:projekte, state:nachtraege) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -18427,7 +18427,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:projekte, state:nachtraege) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
@@ -18913,7 +18913,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:woerterbuch",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/smart/woerterbuchRepository.js:125"
      },
      {
@@ -18950,7 +18950,7 @@
      "motif": "Dieser Eintrag ist schon entschieden.",
      "quelle": "src/lib/smart/woerterbuch.js:53",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:woerterbuch",
       "clefQuelle": "src/modules/smart/woerterbuchRepository.js:125"
@@ -19304,7 +19304,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: app:stammdaten",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/funktionenRepository.js:200"
      },
      {
@@ -19339,7 +19339,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: app:stammdaten",
       "clefQuelle": "src/modules/verwaltung/funktionenRepository.js:200"
@@ -19598,12 +19598,12 @@
    }
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.kostenLoeschen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:06",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3562)",
@@ -19612,16 +19612,16 @@
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
-    "akteur": "Jonas Reuter"
+    "akteur": "Qualitätsmanagement"
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "kosten",
      "anker": "verwaltung-kosten-loeschen-retour",
      "ort": "Kosten › 🗑 Kostenposition entfernen"
@@ -19638,9 +19638,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -19654,7 +19654,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.kostenLoeschen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.kostenLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -19671,7 +19671,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -19702,7 +19702,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit 2 magasins (state:verwaltung, state:statistik) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -19737,7 +19737,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:verwaltung, state:statistik) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
@@ -20115,7 +20115,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/repository.js:1945"
      },
      {
@@ -20150,7 +20150,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:1945"
@@ -20260,12 +20260,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:13",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3550)",
@@ -20274,8 +20274,8 @@
    "eingabe": {
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
-    "akteur": "Jonas Reuter",
-    "drole": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20287,12 +20287,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "verwaltung-verfall-aufheben",
      "ort": "Urlaub-Verwaltung › ↩ Verfall aufheben"
@@ -20309,9 +20309,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -20325,7 +20325,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.uebertragVerfallAufheben : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.uebertragVerfallAufheben : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "anker": [
@@ -20342,7 +20342,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -20376,7 +20376,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/repository.js:2547"
      },
      {
@@ -20413,7 +20413,7 @@
      "motif": "Für dieses Jahr ist kein Verfall gebucht",
      "quelle": "src/modules/verwaltung/repository.js:2542",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:2547"
@@ -20644,12 +20644,12 @@
    ]
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:17",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3547)",
@@ -20657,8 +20657,8 @@
    "torOrt": "src/modules/verwaltung/repository.js:3547",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
-    "akteur": "Jonas Reuter",
-    "drole": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20671,12 +20671,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaub-vorlage",
      "ort": "Urlaub-Verwaltung › 🗑 Vorlage entfernen"
@@ -20693,9 +20693,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -20709,7 +20709,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.urlaubVorlageEntfernen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.urlaubVorlageEntfernen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "urlaubverw",
     "ankerVorschlag": [
@@ -20726,7 +20726,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -20757,7 +20757,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/repository.js:2495"
      },
      {
@@ -20792,7 +20792,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:2495"
@@ -21213,7 +21213,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -21248,7 +21248,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -21480,7 +21480,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -21515,7 +21515,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -21729,7 +21729,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit 2 magasins (state:personalakte, state:verwaltung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -21764,7 +21764,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:personalakte, state:verwaltung) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
@@ -22028,12 +22028,12 @@
    }
   },
   {
-   "id": "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.kostenWiederherstellen#kontrolle",
+   "id": "2026-11-27|qm|falscher-akteur|verwaltungRepository.kostenWiederherstellen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:31",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3564)",
@@ -22043,17 +22043,17 @@
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "bezeichnung": "Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai",
     "grund": "LAUF 4, essai : position remise",
-    "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "akteur": "Qualitätsmanagement",
+    "drole": "qm"
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "kosten",
      "anker": "verwaltung-kosten-loeschen-retour",
      "ort": "Kosten › Papierkorb › ↩ wiederherstellen"
@@ -22070,9 +22070,9 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "verwaltung"
     }
    ],
@@ -22086,7 +22086,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.kostenWiederherstellen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.kostenWiederherstellen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "kosten",
     "anker": [
@@ -22103,7 +22103,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -22136,7 +22136,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "la porte écrit 2 magasins (state:verwaltung, state:statistik) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
@@ -22171,7 +22171,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "la porte écrit 2 magasins (state:verwaltung, state:statistik) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
@@ -22549,7 +22549,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/verwaltung/repository.js:1980"
      },
      {
@@ -22586,7 +22586,7 @@
      "motif": "Schulung nicht im Papierkorb",
      "quelle": "src/modules/verwaltung/repository.js:1973",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:verwaltung",
       "clefQuelle": "src/modules/verwaltung/repository.js:1980"
@@ -24945,7 +24945,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1655 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",

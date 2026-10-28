@@ -38,7 +38,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
-  kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null }) {
+  kraftstoffVerbrauch = [], konstatOffen = 0, bstStand = null, abschluss = null }) {   // R35 W2′ : le mois clos (abschlussRepository.fuerMonat)
   const [erklaertFuer, setErklaertFuer] = useState(null);
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
   const [nach, setNach] = useState("ursache");
@@ -97,7 +97,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // Tout vient de la logique pure ; l'écran ne compte rien lui-même.
   const punkte = useMemo(() => pruefPunkte(anomalien, res), [anomalien, res]);
   const gruppen = useMemo(() => pruefGruppen(punkte, "ursache"), [punkte]);
-  const kopf = useMemo(() => beifahrerKopf(punkte), [punkte]);
+  const kopf = useMemo(() => beifahrerKopf(punkte, abschluss), [punkte, abschluss]);
   const gedaechtnis = useMemo(() => {
     if (!Array.isArray(vormonate)) return pruefGedaechtnis(null);
     // Les mois passés se lisent par la MÊME porte que le mois courant
@@ -119,8 +119,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
       <div className="sec-h"><span className="sec-n">🔎</span>
         <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monat}` : ""}</span>
         <span className="grow" />
-        <span className={"kf-chip " + (bereit ? "gruen" : "rot")}>
-          {bereit ? "✓ " + tt("abschlussbereit")
+        <span className={"kf-chip " + (kopf.geschlossen ? "blau" : bereit ? "gruen" : "rot")}>
+          {kopf.geschlossen ? "🔒 " + tt("geschlossen") : bereit ? "✓ " + tt("abschlussbereit")
             : `⚠ ${blocker.gesamt} ${tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
@@ -131,7 +131,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             clôture reste le clic de la Lohn. */}
         <div className="pa-kopf" data-anker="lohn-pruef-beifahrer">
           <span className="pa-marke"><JosanMarke /><b>{tt("Assistent")}</b></span>
-          {kopf.abschliessbar
+          {kopf.geschlossen ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-geschlossen">{tt("Monat geschlossen")}{kopf.geschlossen.am ? ` ${tt("am")} ${kopf.geschlossen.am}` : ""}{kopf.geschlossen.von ? ` ${tt("von")} ${kopf.geschlossen.von}` : ""}{kopf.geschlossen.erzwungen ? ` (${tt("erzwungen")})` : ""}.{kopf.punkte.length > 0 && <>{" "}{tt("Beim Abschluss offen (nur zur Info):")}{kopf.punkte.map((p) => (<span key={p.typ} className="pa-punkt"><span className="kf-chip grau">{p.anzahl}</span> {tt(p.satz)}</span>))}</>}</span>
+            : kopf.abschliessbar
             ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-frei">{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span>
             : <span className="pa-satz" data-anker="lohn-pruef-beifahrer-offen">
               {tt("Der Monat ist ohne diese Punkte nicht abschließbar:")}

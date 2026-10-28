@@ -27606,14 +27606,14 @@
       "profil": "lnb",
       "pruefen": "Au banc puis à l'écran, le 07.12 : un Leistungszeitraum qui commence dans un mois ouvert et finit dans un mois clos PASSE bestaetigen et zeitraumZuordnen : l'app l'accepte aujourd'hui, et le test le montre sans le réparer (décision de Wilfrid du 12.10 : traité après le LAUF 4). Témoin : une période qui commence dans le mois clos est refusée avec son motif.",
       "code": [
-        "src/modules/ln/rechnungRepository.js:122",
-        "src/modules/ln/rechnungRepository.js:163",
-        "src/modules/ln/rechnungRepository.js:79"
+        "src/modules/ln/rechnungRepository.js:206",
+        "src/modules/ln/rechnungRepository.js:257",
+        "src/modules/ln/rechnungRepository.js:108"
       ],
       "symbole": [
         {
           "datei": "src/modules/ln/rechnungRepository.js",
-          "symbol": "rechnungMonatVerriegelt"
+          "symbol": "geschlosseneMonate"
         }
       ],
       "kontrolle": {

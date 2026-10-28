@@ -973,7 +973,7 @@ export function lohnStamm(sd,name){
   if(m)return{ma:m,sd,ausgeschieden:false};
   const aus=ausgeschiedenerStamm(sd,name);
   if(!aus||!aus.id)return null;
-  const ma={id:aus.id,name:aus.name,personalnr:aus.personalnr,
+  const ma={id:aus.id,name:aus.name,personalnr:aus.personalnr,datevPersonalnr:aus.datevPersonalnr,
     steuerklasse:aus.steuerklasse,vertrag:aus.vertrag};
   const mitSatz=aus.satz?{...(sd||{}),loehne:{...((sd&&sd.loehne)||{}),[aus.id]:aus.satz}}:(sd||{});
   return{ma,sd:mitSatz,ausgeschieden:true};}

@@ -29,7 +29,7 @@
 //  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
 //  fichier.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js"; import { berlinTag, dayDate } from "../../lib/dates.js";
 import { artikelStand } from "../material/logic.js";
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
@@ -344,7 +344,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       baustelle,
       zuordnung: baustelle ? "automatisch" : null,   // R3.4 S3
       anr: clean(a.anr) || null,
-      quelle: "kraftstoff_belegdifferenz", quelleId: a.id,
+      quelle: "kraftstoff_belegdifferenz", quelleId: a.id, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }
@@ -532,7 +532,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
           bezeichnung: `Unterkunft ${name} · ${monat} (${clean(t.baustelle)})${zusatz}`,
           betrag: t.betrag,
           datum: monat + "-01", monatsposten: true,
-          baustelle: clean(t.baustelle) || null,
+          baustelle: clean(t.baustelle) || null, zuordnung: clean(t.baustelle) ? "automatisch" : null,   // R34 S3 : la Zuordnung nomme la Baustelle
           quelle: "unterkunft", quelleId: u.id,
           erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
         });
@@ -711,7 +711,7 @@ export function unterkunftBelegungenAufloesen(positionen = [], einsaetze = []) {
       const wer = (b.maId && clean(e.maId) === b.maId) || (!b.maId && name && clean(e.name).toLowerCase() === name)
         || (b.maId && !clean(e.maId) && name && clean(e.name).toLowerCase() === name);
       if (!wer) continue;
-      const t = einsatzTag(e.date);
+      const t = einsatzTag(e.date || (e.monday ? dayDate(e.monday, e.tag) : null));   // R34 S3 : aussi allEinsaetze (écran Zuordnung)
       if (!t || t < b.von || t > b.bis) continue;
       const bs = clean(e.baustelle);
       if (!bs || bs === "—") continue;
@@ -780,7 +780,7 @@ function rueckzahlungsPositionen(fuelreq = {}, positionen = []) {
   const jeAnfrage = new Map();
   for (const p of positionen) {
     if (!p || !p.quelleId) continue;
-    const alt = jeAnfrage.get(p.quelleId) || { betrag: 0, baustelle: p.baustelle, anr: p.anr, bezeichnung: p.bezeichnung };
+    const alt = jeAnfrage.get(p.quelleId) || { betrag: 0, baustelle: p.baustelle, anr: p.anr, bezeichnung: p.bezeichnung, fahrzeugId: p.fahrzeugId || null };   // EXT-01 : le véhicule de l'Anfrage
     alt.betrag = r2(alt.betrag + zahl(p.betrag));
     jeAnfrage.set(p.quelleId, alt);
   }
@@ -805,7 +805,7 @@ function rueckzahlungsPositionen(fuelreq = {}, positionen = []) {
       bezeichnung: `Kraftstoff-Rückzahlung${a.bezeichnung ? " — " + String(a.bezeichnung).replace(/^Kraftstoff\s*/, "").replace(/ \(Vorschuss\)$/, "") : ""}`,
       betrag: -betrag, vorlaeufig: false,
       datum: e.tag, baustelle: a.baustelle || null, anr: a.anr || null,
-      quelle: "kraftstoff_rueckzahlung", quelleId: anfrageId, rueckzahlungIds: e.ids,
+      quelle: "kraftstoff_rueckzahlung", quelleId: anfrageId, rueckzahlungIds: e.ids, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }

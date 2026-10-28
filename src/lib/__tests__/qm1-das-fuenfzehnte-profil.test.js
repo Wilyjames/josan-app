@@ -98,6 +98,11 @@ const VUES = [
   // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid lui
   // donne pour « preparer un audit de la DB ». En fin de liste.
   "auditmappe", "antr", "abwesenheiten",  // 22.10.2026 · CONSIGNES-SIM5.md §0 bis l.280 (Wilfrid, 23 h 20) : « le profil QM doit avoir acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; les deux files Urlaub entrent EN FIN DE LISTE (n°156 : allow[0] ne bouge pas). LECTURE seule.
+  // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : les 24 vues de la matrice,
+  // dans son ordre — montants par personne et santé MASQUÉS, aucun droit d'écriture de plus.
+  "cockpit", "gfcockpit", "koord", "todosall", "ziele", "ueberwachung", "finanzen", "rentab", "statzuord",
+  "statkosten", "defizit", "fzpostfach", "matverfolgung", "wa", "unbest", "lohn", "lohnmonat", "speicher",
+  "diagnose", "stamm", "urlaubverw", "kosten", "medizinisch", "notation",
 ];
 
 /** Ce que les quatorze autres avaient AVANT, relevé sur la tête du 01.10 et
@@ -186,8 +191,9 @@ describe("QM1 ③ les vues retirées restent dehors, chacune pour sa raison", ()
     // « durchfuehrung » ferme le trio que le §9 du concept interdit de
     // confondre : le prevu, le constate, le confirme.
     //
-    // CE QUI RESTE FERME, et pour un motif qui tient toujours :
-    medizinisch: "le masque du medical s applique a lui, clause 286 ⑨",
+    // CE QUI RESTAIT FERME (medizinisch, « le masque du medical s applique a
+    // lui, clause 286 ⑨ ») s ouvre EN LECTURE : r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300.
+    // Le masque, lui, reste : la vue s ouvre, les données de santé non.
   };
 
   for (const [vue, raison] of Object.entries(FERMEES)) {
@@ -196,10 +202,12 @@ describe("QM1 ③ les vues retirées restent dehors, chacune pour sa raison", ()
     });
   }
 
-  it("et les trois écrans que le concept nomme fermés le sont aussi", () => {
+  it("les trois écrans que le concept nommait fermés s'ouvrent EN LECTURE, sans un droit d'écriture", () => {
+    // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
     for (const vue of ["medizinisch", "diagnose", "stamm"]) {
-      expect(DISPO_ALLOW[QM], vue).not.toContain(vue);
+      expect(DISPO_ALLOW[QM], vue).toContain(vue);
     }
+    for (const b of ["stammdaten", "verwaltung", "dateien"]) expect(darfSchreiben(b, QM), b).toBe(false);
   });
 
   // 01.10.2026 · QM3 — LA FILE S OUVRE, ET C EST LA CLAUSE 287 QUI L OUVRE.
@@ -232,9 +240,11 @@ describe("QM1 ④ il lit la paie et il ne l'écrit pas", () => {
     expect(DISPO_ALLOW[QM]).toContain("loehne");
   });
 
-  it("et aucune des deux autres : ni les abrechnungen, ni le mois clos", () => {
-    expect(DISPO_ALLOW[QM]).not.toContain("lohn");
-    expect(DISPO_ALLOW[QM]).not.toContain("lohnmonat");
+  it("les deux autres aussi, EN LECTURE : les abrechnungen et le mois clos", () => {
+    // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 — il voit, il n'écrit pas (montants par personne masqués).
+    expect(DISPO_ALLOW[QM]).toContain("lohn");
+    expect(DISPO_ALLOW[QM]).toContain("lohnmonat");
+    expect(darfSchreiben("lohn", QM)).toBe(false);
   });
 
   it("aucun domaine d'écriture de la paie ne le nomme", () => {

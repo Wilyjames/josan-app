@@ -1,14 +1,18 @@
 // ============================================================
-//  R3.4 · 28.10.2026 (perf boot, coordination) — LES TÊTES DU MENU ET LE
-//  CATALOGUE DU planFolger : UNE SEULE LECTURE AU 1er DÉMARRAGE.
-//  Bank : profils LN, 1er démarrage 16,2 Mo (têtes + catalogue) contre 8,4 Mo
-//  avant. La première lecture des têtes attend la décision du planFolger :
-//   ① il passe → têtes dérivées du catalogue (lu une fois), aucun RPC
-//     (ROUGE SANS LE CORRECTIF : RPC + catalogue) ;
-//   ② il saute → RPC, catalogue non lu ;
-//   ③ rien dit dans la borne → RPC ; une décision qui arrive pendant l'attente la débloque ;
-//   ④ les lectures suivantes de la session → RPC, sans attendre ;
-//   ⑤ `planFolgenAufGeraet` dit « passe » avant de lire, « saute » quand il saute.
+//  R3.4 → R3.5 · 28.10.2026 (perf boot, coordination) — LES TÊTES DU MENU ET
+//  CELLES DU planFolger : UNE SEULE LECTURE AU DÉMARRAGE, SANS ATTENDRE.
+//  Historique : R3.4 (fc84600a2) — le menu attendait la décision du planFolger
+//  et dérivait ses têtes du catalogue ; R3.5 (1) — il attendait encore, puis
+//  partageait la lecture des têtes du planFolger ; R3.5 Zusatz (ce banc) — plus
+//  d'attente : chaque lecture se range (TEILEN_MS, effacée par une écriture
+//  locale de state:dokumente) et l'autre côté la reprend.
+//   ① menu d'abord, planFolger ensuite : UN RPC (ROUGE SANS LE CORRECTIF) ;
+//   ② planFolger d'abord, première lecture du menu : UN RPC ;
+//   ③ les relectures du menu relisent (temps réel, invalidation) ;
+//   ④ une écriture locale de state:dokumente entre les deux : le planFolger relit ;
+//   ⑤ au-delà de TEILEN_MS : le planFolger relit ;
+//   ⑥ aucune attente : la première lecture du menu part tout de suite ;
+//   ⑦ la coque lance le planFolger du démarrage sans la pause de 2 s (ROUGE SANS LE CORRECTIF).
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
 
@@ -41,73 +45,77 @@ async function aufbauen() {
   S.setDemo(false);
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "info").mockImplementation(() => {});
-  return { S, K: await import("../dokument/koepfe.js"), E: await import("../dokument/planFolgerEntscheid.js") };
+  return { S, K: await import("../dokument/koepfe.js") };
 }
 const ROH = [{ id: "a", vorlage: "V", tabellen: { t: [1] }, felder: { anr: "A", kunde: "K" } }];
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); rpcLog.aufrufe = []; rpcLog.antwort = null; });
 
 const RPC_OK = { data: { liste: ROH.map((d) => ({ id: d.id, vorlage: d.vorlage, felder: { anr: "A" } })), version: 1 }, error: null };
 const katalogGelesen = () => W.gets.filter((k) => k === "state:dokumente").length;
+const rpcs = () => rpcLog.aufrufe.filter((x) => x === "dokumente_koepfe_lesen").length;
 
-describe("R3.4 · têtes du menu et catalogue du planFolger", () => {
-  it("① le planFolger passe : les têtes viennent du catalogue, pas de RPC", async () => {
-    const { K, E } = await aufbauen();
+describe("R3.5 · têtes du menu et du planFolger : une lecture, sans attendre", () => {
+  it("① menu d'abord, planFolger ensuite : un RPC", async () => {
+    const { K } = await aufbauen();
     W.legen("state:dokumente", ROH); rpcLog.antwort = RPC_OK;
-    E.planFolgerEntscheidMelden(true);
-    const r = await K.dokumenteKoepfe({ warteMs: 50 });
-    expect(r[0].felder).toEqual({ anr: "A" });
-    expect(r[0].tabellen ?? null).toBeNull();
-    expect(rpcLog.aufrufe).toEqual([]);
-    expect(katalogGelesen()).toBe(1);
-  });
-
-  it("② le planFolger saute : RPC, catalogue non lu", async () => {
-    const { K, E } = await aufbauen();
-    W.legen("state:dokumente", ROH); rpcLog.antwort = RPC_OK;
-    E.planFolgerEntscheidMelden(false);
-    await K.dokumenteKoepfe({ warteMs: 50 });
-    expect(rpcLog.aufrufe).toEqual(["dokumente_koepfe_lesen"]);
+    const m = await K.dokumenteKoepfe();
+    const p = await K.koepfeFuerPlanFolger();
+    expect(p).toBe(m);
+    expect(m[0].felder).toEqual({ anr: "A" });
+    expect(rpcs()).toBe(1);
     expect(katalogGelesen()).toBe(0);
   });
 
-  it("③ rien dit : RPC après la borne ; une décision pendant l'attente débloque", async () => {
+  it("② planFolger d'abord, première lecture du menu : un RPC", async () => {
     const { K } = await aufbauen();
     W.legen("state:dokumente", ROH); rpcLog.antwort = RPC_OK;
-    await K.dokumenteKoepfe({ warteMs: 30 });
-    expect(rpcLog.aufrufe).toEqual(["dokumente_koepfe_lesen"]);
-    const b = await aufbauen();
-    W.legen("state:dokumente", ROH); rpcLog.aufrufe = []; rpcLog.antwort = RPC_OK;
-    const p = b.K.dokumenteKoepfe({ warteMs: 10000 });
-    setTimeout(() => b.E.planFolgerEntscheidMelden(true), 20);
-    await p;
-    expect(rpcLog.aufrufe).toEqual([]);
-    expect(katalogGelesen()).toBe(1);
+    const p = K.koepfeFuerPlanFolger();
+    const m = await K.dokumenteKoepfe();
+    expect(m).toBe(await p);
+    expect(rpcs()).toBe(1);
   });
 
-  it("④ les lectures suivantes : RPC, sans attendre", async () => {
-    const { K, E } = await aufbauen();
+  it("③ les relectures du menu relisent", async () => {
+    const { K } = await aufbauen();
     W.legen("state:dokumente", ROH); rpcLog.antwort = RPC_OK;
-    E.planFolgerEntscheidMelden(true);
-    await K.dokumenteKoepfe({ warteMs: 50 });
-    const t0 = Date.now();
-    await K.dokumenteKoepfe({ warteMs: 5000 });
-    expect(Date.now() - t0).toBeLessThan(1000);
-    expect(rpcLog.aufrufe).toEqual(["dokumente_koepfe_lesen"]);
-    expect(katalogGelesen()).toBe(1);
+    await K.koepfeFuerPlanFolger();
+    await K.dokumenteKoepfe();
+    await K.dokumenteKoepfe();
+    expect(rpcs()).toBe(2);
   });
 
-  it("⑤ planFolgenAufGeraet annonce sa décision", async () => {
-    const { S, E } = await aufbauen();
-    S.setDemo(true);
-    const { planFolgenAufGeraet } = await import("../dokument/planFolger.js");
-    const { dokumentAblage } = await import("../dokument/ablage.js");
-    const { demoData } = await import("../demoData.js");
-    const m = new Map(); const lager = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
-    const kopf = () => ({ v: 1, am: "x", da: true });
-    const data = demoData();
-    const gesagt = [];
-    const lauf = async () => { E._planFolgerEntscheidVergessen(); await planFolgenAufGeraet(data, { ablage: dokumentAblage, von: "T", wer: "w", kopf, lager }); gesagt.push(await E.katalogFuerKoepfeTeilen(0)); };
-    await lauf(); await lauf(); await lauf();
-    expect(gesagt).toEqual([true, true, false]);   // naît (écrit) · confirme · saute
-  }, 60000);
+  it("④ une écriture locale de state:dokumente : le planFolger relit", async () => {
+    const { S, K } = await aufbauen();
+    W.legen("state:dokumente", ROH); rpcLog.antwort = RPC_OK;
+    await K.dokumenteKoepfe();
+    await S.sSet("state:dokumente", ROH);
+    await K.koepfeFuerPlanFolger();
+    expect(rpcs()).toBe(2);
+  });
+
+  it("⑤ au-delà de TEILEN_MS : le planFolger relit", async () => {
+    const { K } = await aufbauen();
+    W.legen("state:dokumente", ROH); rpcLog.antwort = RPC_OK;
+    const t = Date.now();
+    const jetzt = vi.spyOn(Date, "now").mockReturnValue(t);
+    await K.dokumenteKoepfe();
+    jetzt.mockReturnValue(t + K.TEILEN_MS + 1);
+    await K.koepfeFuerPlanFolger();
+    expect(rpcs()).toBe(2);
+  });
+
+  it("⑥ la première lecture du menu part tout de suite", async () => {
+    const { K } = await aufbauen();
+    W.legen("state:dokumente", ROH); rpcLog.antwort = RPC_OK;
+    const t0 = Date.now();
+    await K.dokumenteKoepfe();
+    expect(Date.now() - t0).toBeLessThan(1000);
+    expect(rpcs()).toBe(1);
+  });
+
+  it("⑦ la coque : planFolger du démarrage sans pause, ensuite 2 s", async () => {
+    const fs = await import("node:fs"); const path = await import("node:path"); const process = (await import("node:process")).default;
+    const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    expect(APP).toContain("},planFolgerSigRef.current===null?0:2000);");
+  });
 });

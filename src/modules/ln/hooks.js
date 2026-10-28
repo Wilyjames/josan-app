@@ -1084,7 +1084,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const nr = e.vorschlag && e.vorschlag.nr;
       if (!nr) return;
       // BUGS-947 S158-4 (voir le bloc de `zeitraumAufAlleAnwenden`) : la porte
-      // d'abord — `rechnungRepository.bestaetigen` refuse un mois clos.
+      // d'abord, le plan ensuite. 28.10.2026 · Inhaber-Entscheid : la porte ne
+      // refuse plus un mois de paie clos — elle accepte et le note au Verlauf
+      // (« nach Abschluss zugeordnet ») ; elle peut encore refuser (droits).
       // R34 · R1 — la Zuordnung ET le plan, attendus (rechnungInsPlan.js).
       try {
         wocheUebernehmen(e, (await rechnungZuordnenMitPlan({ e, nr, betrag: e.vorschlag.betrag, akteur: ref.current.akteur, manuell: false })).woche);
@@ -1114,11 +1116,12 @@ export function useLnManagement(data, week, wi, opts = {}) {
         eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
       });
       if (!a || !a.ok) return;
-      // R3.3 — der Refus der Porte (Monatssperre, Recht) wird gesagt.
+      // R3.3 — der Refus der Porte (Recht ; die Monatssperre gilt seit dem
+      // 28.10.2026 nicht mehr, Inhaber-Entscheid) wird gesagt.
       try {
         await rechnungRepository.ablehnen({ key: e.key,
           nr: e.vorschlag && e.vorschlag.nr, betrag: e.vorschlag && e.vorschlag.betrag,
-          akteur: ref.current.akteur, baustelle: e.title, grund: String(a.text || "").trim() });
+          akteur: ref.current.akteur, baustelle: e.title, grund: String(a.text || "").trim(), tage: e.tage });
       } catch (err) { toast && toast(String((err && err.message) || err), "err"); return; }
       zuordnungQ.refetch();
       verlaufQ.refetch();
@@ -1126,7 +1129,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
     // Re-proposer un Vorschlag refusé (retire la trace → redevient Vorschlag auto).
     const rechnungVorschlagWiederherstellen = async (e) => {
-      try { await rechnungRepository.vorschlagWiederherstellen({ key: e.key, akteur: ref.current.akteur, baustelle: e.title }); }
+      try { await rechnungRepository.vorschlagWiederherstellen({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, tage: e.tage }); }
       catch (err) { toast && toast(String((err && err.message) || err), "err"); return; }
       zuordnungQ.refetch();
       verlaufQ.refetch();
@@ -1173,7 +1176,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // laissait, sur un refus, un chantier sans facture au plan et une
       // Zuordnung intacte au magasin.
       try {
-        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim() });
+        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), tage: e.tage });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return;
