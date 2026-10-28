@@ -135,3 +135,17 @@ select public.kvs_plan_paritaet();   -- Soll fehlt=abweichend=ueberzaehlig=0
 - `scripts/retest35/db-pruefung.mjs`: die ganze Prüfung (`node scripts/retest35/db-pruefung.mjs`, etwa 105 s). Exit 1 heißt nur, dass der Befunde-Zähler die 33 gewollten Öffnungen mitzählt.
 - `scripts/retest35/soll-werte.mjs`: Soll-Werte der Prüfliste.
 - `docs/AUTOPILOT/RETEST35/db-pruefung.json`: Messwerte, nur Namen, Zahlen und Schlüssel, keine Werte.
+
+## Zusatz (Koordinator, #20 issuecomment-6465638614): alter Seed + 22 == neuer Seed + 22
+`node scripts/retest35/w4-seed-vergleich.mjs` (Exit 0) → `docs/AUTOPILOT/RETEST35/w4-seed-vergleich.json`. Beide Zustände werden in gleicher Reihenfolge gebaut (3.4-Basis + seed + 22). Der einzige Unterschied ist `20261028030000_w4_rechte_einheit.sql`, einmal @ `2168e92e2`, einmal @ HEAD. Verglichen wird **jede Tabelle in `public`**, zeilenweise als Multimenge, dazu das Katalog-Manifest. Ausgeblendet sind uuid-, timestamp- und timestamptz-Spalten sowie Uhrzeiten, die in jsonb eingebettet sind (`event_log.payload.geaendert_am`, `divergenz_marken.tabellen_stand.am`). Diese Werte hängen nur vom Zufall oder von der Uhr beim Aufbau ab.
+
+| Stand | ansicht_rechte | rechte_katalog | role_permissions | event_log (Journal) | Schema |
+|---|---|---|---|---|---|
+| ① nur Basis + seed (der Seed-Unterschied selbst) | +19 neu | 24 alt ↔ 25 neu (24 geänderte Standards + `schreiben.stammdaten_import`) | +3 neu | +3 (Einträge zu den 3 Zeilen) | – |
+| ② **mit den 22** | **0** | **0** | **0** | **0** | **0** |
+| ③ die 22 **ohne** 180300/180900 | 0 | 24 ↔ 25 | +3 | +3 | – |
+
+- **Gleich:** Nach den 22 sind alter und neuer Seed in allen Tabellen und im Schema deckungsgleich. Die Endstände haben role_permissions 1813, rechte_katalog 306, ansicht_rechte 66 Zeilen. Eine **Nachzug-Migration ist nicht nötig**, deshalb gibt es keinen Vorschlag `20261030160000+`.
+- **Wer holt was nach:** `20261029180300` und `20261029180900` holen `rechte_katalog` und `role_permissions` nach, siehe ③: ohne diese zwei bleibt genau dieser Unterschied stehen. Die 19 `ansicht_rechte`-Zeilen (A4-Menüs) holt **`20261029180500_r35_dispo_projektion`** nach, die einzige der 22, die `ansicht_rechte` schreibt. Die Erwartung des Koordinators stimmt also, ergänzt um 180500.
+- Die Tabelle `permissions` gibt es in `public` nicht. Rechte stehen in `rechte_katalog`, `role_permissions` und `ansicht_rechte`. Der Seed schreibt außerdem `tabellen_klassen`, das ist ohne Unterschied.
+- Die Zeilen im Journal `event_log` sind Historie: Auf Staging/Prod tragen sie den Zeitpunkt der 22, nicht den des Seeds. Inhaltlich sind sie gleich.

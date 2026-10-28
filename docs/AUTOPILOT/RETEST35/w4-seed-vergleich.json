@@ -1,0 +1,43 @@
+{
+ "kopf": "020f55102",
+ "neueMigrationen": 22,
+ "ohne22": {
+  "ansicht_rechte": {
+   "nurAlt": 0,
+   "nurNeu": 19
+  },
+  "event_log": {
+   "nurAlt": 0,
+   "nurNeu": 3
+  },
+  "rechte_katalog": {
+   "nurAlt": 24,
+   "nurNeu": 25
+  },
+  "role_permissions": {
+   "nurAlt": 0,
+   "nurNeu": 3
+  }
+ },
+ "mit22": {},
+ "mit22Schema": [],
+ "zeilen": {
+  "role_permissions": 1813,
+  "rechte_katalog": 306,
+  "ansicht_rechte": 66
+ },
+ "mit20OhneDie2": {
+  "event_log": {
+   "nurAlt": 0,
+   "nurNeu": 3
+  },
+  "rechte_katalog": {
+   "nurAlt": 24,
+   "nurNeu": 25
+  },
+  "role_permissions": {
+   "nurAlt": 0,
+   "nurNeu": 3
+  }
+ }
+}
