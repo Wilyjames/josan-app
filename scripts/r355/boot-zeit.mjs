@@ -1,0 +1,255 @@
+#!/usr/bin/env node
+// ============================================================
+//  R3.5.5 · EXT-27 · BOOT-ZEIT (28.10.2026) — Boot ≤ 5 s.
+//
+//  Befund (Login-Sweep Staging 3.5.4, 17:51Z) : Boot 7–9 s für master, lohn,
+//  qm, chefin. Ziel aus dem Perf-Audit 3.3 : ≤ 5 s bis zur ersten bedienbaren
+//  Ansicht.
+//
+//  Die boot-bank (scripts/r33/boot-bank/bank.mjs) misst ab dem Klick auf
+//  « Anmelden » und liefert die STATISCHEN Dateien ungebremst von localhost :
+//  der Download der Chunks (4 MB gz) fällt dort aus der Messung. Hier läuft
+//  alles unter EINEM Netzmodell :
+//    · GEBAUTE App (vite build, Schein-Staging-Adresse) hinter einem
+//      statischen Server mit gzip, RTT je Antwort und einer gemeinsamen
+//      Leitung (Bytes/s, fair geteilt wie TCP) ; der Browser hält selbst die 6 Verbindungen
+//      je Host (HTTP/1.1) ;
+//    · Supabase beantwortet das Double (pgrest.mjs) gegen PGlite mit ALLEN
+//      Migrationen und der Welt der boot-bank (welt.mjs : 17 Wochen,
+//      state:dokumente ≈ 8,6 MB …), über dieselbe Leitung, 6 Verbindungen ;
+//    · kalt : neuer Kontext je Lauf, kein Cache, kein Service Worker ;
+//    · Gerät « desktop » 1280x800, « 390 » 390x844 mit CPU ×4.
+//  Gemessen ab page.goto : Maske (E-Mail-Feld da), Klick (sofort), bedienbar
+//  (kein .boot, Menü da, kein « Lädt … » im Inhalt), Requests je Welle
+//  bis bedienbar, Bytes, lange Tasks.
+//
+//    node scripts/r355/boot-zeit.mjs [--rollen master,lohn,chefin,mitarbeiter] [--geraete desktop,390]
+//        [--laeufe 3] [--rtt 150] [--bw 1.5e6] [--cpu 4] [--schwelle 5000] [--dist <dir>] [--neu-bauen]
+//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein]
+//  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = über der Schwelle (rot) ; 2 = Bank kaputt.
+//  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz : alles außer localhost wird abgebrochen.
+// ============================================================
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import zlib from "node:zlib";
+import { execSync } from "node:child_process";
+import { chromium } from "playwright";
+import { weltBauen, KONTEN, PASSWORT } from "../r33/boot-bank/welt.mjs";
+import { PgRest } from "../r33/boot-bank/pgrest.mjs";
+
+const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
+const flag = (n) => process.argv.includes("--" + n);
+const ROLLEN = String(arg("rollen", "master,lohn,chefin,mitarbeiter")).split(",");
+const GERAETE = String(arg("geraete", "desktop,390")).split(",");
+const LAEUFE = Number(arg("laeufe", 3));
+const RTT = Number(arg("rtt", 150));
+const BW = Number(arg("bw", 1.5e6));          // Bytes/s, gemeinsame Leitung
+const VERB = Number(arg("verbindungen", 6));
+const CPU = Number(arg("cpu", 4));            // nur Gerät 390
+const SCHWELLE = Number(arg("schwelle", 5000));
+const GZ_MAX = Number(arg("gz-max", 5));
+const NACHLAUF = Number(arg("nachlauf", 0));   // ms nach « bedienbar » weiter mitschreiben (Ruhe-Fenster)
+const ROOT = process.cwd();
+const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-bootzeit-dist")));
+const FAKE = "https://bank.supabase.co";
+const HOST = "bank.staging.localhost";
+const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
+const GERAET = { desktop: { viewport: { width: 1280, height: 800 }, cpu: 1 }, 390: { viewport: { width: 390, height: 844 }, cpu: CPU, mobil: true } };
+
+try {
+  if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
+    console.error("vite build → " + DIST);
+    execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
+      env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+  }
+} catch (e) { console.error("BANK KAPUTT (build): " + e.message); process.exit(2); }
+
+// --- die Leitung : gemeinsame Bandbreite, fair geteilt (wie TCP), RTT je Antwort ---
+const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+const aktiv = new Set();
+let takt = null;
+function ticken() {
+  let vorher = performance.now();
+  takt = setInterval(() => {
+    const jetzt = performance.now(); const dt = (jetzt - vorher) / 1000; vorher = jetzt;
+    if (!aktiv.size) { clearInterval(takt); takt = null; return; }
+    const je = (BW * dt) / aktiv.size;
+    for (const t of [...aktiv]) { t.rest -= je; if (t.rest <= 0) { aktiv.delete(t); t.fertig(); } }
+  }, 5);
+}
+async function uebertragen(bytes, abbruch = null) {
+  await warten(RTT);
+  await new Promise((fertig) => { const t = { rest: bytes, fertig }; aktiv.add(t); if (!takt) ticken();
+    if (abbruch) abbruch(() => { if (aktiv.delete(t)) fertig(); }); });
+}
+
+// --- statischer Server (SPA, gzip wie Cloudflare) ---
+const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".pdf": "application/pdf", ".wasm": "application/wasm" };
+const GZ = new Map();
+let statisch = [];   // je Lauf zurückgesetzt
+let t0 = 0;
+const server = http.createServer(async (req, res) => {
+  const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  let f = path.join(DIST, p);
+  if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
+  if (!GZ.has(f)) { const roh = fs.readFileSync(f); GZ.set(f, { roh: roh.length, gz: zlib.gzipSync(roh, { level: 6 }) }); }
+  const { roh, gz } = GZ.get(f);
+  const s = performance.now() - t0;
+  let weg = false;
+  await uebertragen(gz.length, (stop) => res.on("close", () => { if (!res.writableEnded) { weg = true; stop(); } }));
+  if (weg) return;
+  statisch.push({ k: path.relative(DIST, f), s: Math.round(s), e: Math.round(performance.now() - t0), b: gz.length, roh });
+  res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "content-encoding": "gzip", "cache-control": "no-store" });
+  res.end(gz);
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const PORT = server.address().port;
+const APP = `http://${HOST}:${PORT}/`;
+
+let db;
+try { ({ db } = await weltBauen({ log: (s) => console.error("[welt] " + s) })); }
+catch (e) { console.error("BANK KAPUTT (welt): " + e.message); process.exit(2); }
+const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
+
+class Netz {
+  constructor() { this.frei = VERB; this.warte = []; }
+  async slot() { if (this.frei > 0) { this.frei--; return; } await new Promise((r) => this.warte.push(r)); }
+  los() { const n = this.warte.shift(); if (n) n(); else this.frei++; }
+}
+
+/** Im Browser : ist die erste Ansicht bedienbar ? */
+function zustand() {
+  const nav = document.querySelector("nav.side-nav, .ma-nav, nav.tabbar");
+  const boot = !!document.querySelector(".boot");
+  const maske = !!document.querySelector("input[type=email]");
+  const txt = (document.body && document.body.innerText) || "";
+  const laedt = /Lädt …|Lade …|wird geladen/i.test(txt.replace(/⚠ STAGING · TEST/g, ""));
+  return { nav: !!nav, boot, maske, laedt };
+}
+
+async function messen(drole, geraet, browser, nachlauf = NACHLAUF) {
+  const konto = KONTEN.find((k) => k.drole === drole);
+  if (!konto) throw new Error("Rolle unbekannt: " + drole);
+  const g = GERAET[geraet];
+  const rest = new PgRest(db, nutzer);
+  const ctx = await browser.newContext({ viewport: g.viewport, isMobile: !!g.mobil, hasTouch: !!g.mobil, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: "longtask", buffered: true }); } catch { /* kein longtask */ } });
+  if (g.cpu > 1) { const cdp = await ctx.newCDPSession(page); await cdp.send("Emulation.setCPUThrottlingRate", { rate: g.cpu }); }
+  const netz = new Netz();
+  const reqs = []; const fremd = [];
+  await ctx.routeWebSocket(/.*/, (ws) => {
+    ws.onMessage((roh) => {
+      let m; try { m = JSON.parse(String(roh)); } catch { return; }
+      const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
+      const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
+      if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
+      else if (event === "heartbeat" || event === "access_token" || event === "phx_leave") antwort({});
+    });
+  });
+  await ctx.route("**/*", async (route) => {
+    const r = route.request(); const url = r.url();
+    if (url.startsWith(`http://${HOST}:${PORT}`)) return route.continue();
+    if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 100)); return route.abort(); }
+    const s = performance.now() - t0;
+    await netz.slot();
+    let antwort;
+    try { antwort = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); }
+    catch (e) { antwort = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+    const bytes = Buffer.byteLength(antwort.body || "");
+    // PostgREST antwortet gzip. Die Füllwerte der Welt (« x » × 640) packen sich ~100× ; echtes JSON 4–8× :
+    // höchstens Faktor GZ_MAX (Standard 5), sonst wäre ein 8-MB-Schlüssel im Modell gratis.
+    const gz = bytes > 1024 ? Math.max(zlib.gzipSync(antwort.body).length, Math.round(bytes / GZ_MAX)) : bytes;
+    await uebertragen(gz + Buffer.byteLength(r.postData() || ""));
+    netz.los();
+    const u = new URL(url);
+    const k = decodeURIComponent((/key=(?:eq|in)\.([^&]+)/.exec(u.search) || [])[1] || u.pathname.replace(/^\/(rest|auth)\/v1\//, ""));
+    let bodyKey = "";
+    try { const b = JSON.parse(r.postData() || "null"); const z = Array.isArray(b) ? b[0] : b; bodyKey = z ? String(z.key || z.p_key || (Array.isArray(z.p_keys) ? z.p_keys.slice(0, 3).join("+") + (z.p_keys.length > 3 ? "+…" + z.p_keys.length : "") : "")) : ""; } catch { /* kein JSON */ }
+    reqs.push({ k: (bodyKey && r.method() !== "GET" ? k + "[" + bodyKey + "]" : k).slice(0, 110), m: r.method(), s: Math.round(s), e: Math.round(performance.now() - t0), b: gz, roh: bytes, st: antwort.status });
+    return route.fulfill({ status: antwort.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(antwort.headers || {}) }, body: antwort.body });
+  });
+  statisch = [];
+  t0 = performance.now();
+  await page.goto(APP, { waitUntil: "commit" });
+  await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  const maske = Math.round(performance.now() - t0);
+  if (drole !== "mitarbeiter") { await page.getByText("Disposition", { exact: true }).first().click().catch(() => {}); }
+  await page.fill("input[type=email]", konto.email);
+  await page.fill("input[type=password]", PASSWORT);
+  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  const klick = Math.round(performance.now() - t0);
+  const ev = { maske, klick };
+  const ende = performance.now() + 120000;
+  while (performance.now() < ende) {
+    const z = await page.evaluate(zustand).catch(() => null);
+    const dt = Math.round(performance.now() - t0);
+    if (z && !z.maske && !z.boot && z.nav && ev.menue == null) ev.menue = dt;
+    if (z && !z.maske && !z.boot && z.nav && !z.laedt) { ev.bedienbar = dt; break; }
+    await warten(25);
+  }
+  const lt = await page.evaluate(() => window.__lt || []).catch(() => []);
+  if (nachlauf && ev.bedienbar != null) { const bisN = performance.now() + 60000; let n = -1; let seit = performance.now();
+    while (performance.now() < bisN) { const m = reqs.length + statisch.length; if (m !== n) { n = m; seit = performance.now(); } else if (performance.now() - seit > nachlauf) break; await warten(100); } }
+  const nach = [...statisch.filter((x) => x.s > (ev.bedienbar ?? 1e9)).map((x) => ({ ...x, typ: "S" })), ...reqs.filter((x) => x.s > (ev.bedienbar ?? 1e9)).map((x) => ({ ...x, typ: "R" }))]
+    .sort((a, b) => a.s - b.s).map((x) => `${String(x.s).padStart(5)}-${String(x.e).padEnd(5)} ${x.typ} ${x.m && x.m !== "GET" ? x.m + " " : ""}${x.k} ${Math.round(x.b / 1024)}KB gz ${Math.round((x.roh || x.b) / 1024)}KB roh`);
+  await ctx.close();
+  const bis = ev.bedienbar ?? 1e9;
+  const vor = (l) => l.filter((x) => x.s <= bis);
+  const st = vor(statisch); const sb = vor(reqs);
+  const sum = (l) => l.reduce((a, x) => a + x.b, 0);
+  return {
+    rolle: drole, geraet, ...ev, login_bis_bedienbar: ev.bedienbar != null ? ev.bedienbar - klick : null,
+    statisch_n: st.length, statisch_kb_gz: Math.round(sum(st) / 1024), statisch_kb_roh: Math.round(st.reduce((a, x) => a + x.roh, 0) / 1024),
+    supabase_n: sb.length, supabase_kb_gz: Math.round(sum(sb) / 1024), wellen: wellen(sb.filter((x) => x.s >= klick)),
+    lt_summe: lt.filter(([t]) => t <= bis).reduce((a, [, d]) => a + d, 0), lt_max: Math.max(0, ...lt.filter(([t]) => t <= bis).map(([, d]) => d)),
+    fremd: fremd.length, fehler: reqs.filter((x) => x.st >= 400).map((x) => `${x.st} ${x.m} ${x.k}`).slice(0, 8),
+    ablauf: [...st.map((x) => ({ ...x, typ: "S" })), ...sb.map((x) => ({ ...x, typ: "R" }))].sort((a, b) => a.s - b.s)
+      .map((x) => `${String(x.s).padStart(5)}-${String(x.e).padEnd(5)} ${x.typ} ${x.m && x.m !== "GET" ? x.m + " " : ""}${x.k} ${Math.round(x.b / 1024)}KB`),
+    nach,
+  };
+}
+
+/** Wellen : wie viele Requests nacheinander warten (Start nach dem Ende eines früheren). */
+function wellen(l) {
+  let n = 0; let grenze = -1;
+  for (const x of [...l].sort((a, b) => a.s - b.s)) if (x.s >= grenze) { n++; grenze = Math.min(...l.filter((y) => y.s >= x.s).map((y) => y.e)); }
+  return n;
+}
+
+const median = (l) => { const s = l.filter((x) => x != null).sort((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : null; };
+let browser;
+try { browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] }); }
+catch (e) { console.error("BANK KAPUTT (chromium): " + e.message); process.exit(2); }
+// VORLAUF (wie boot-bank) : ein ungemessener master-Boot bis zur Ruhe. Die frische Welt trägt Einmal-Nachzüge
+// (Brett→Anschläge, Eventlog, Dokument-Rejeu …), die auf Staging längst gelaufen sind ; gemessen wird der Dauerzustand.
+if (arg("vorlauf", "master") !== "nein") { const v = await messen(arg("vorlauf", "master"), "desktop", browser, 4000);
+  console.error(`[vorlauf] ${v.rolle}: bedienbar ${v.bedienbar} ms, danach ${v.nach.length} Requests`); }
+const alle = [];
+const zeilen = [];
+for (const geraet of GERAETE) for (const rolle of ROLLEN) {
+  const l = [];
+  for (let i = 0; i < LAEUFE; i++) {
+    const e = await messen(rolle, geraet, browser);
+    l.push(e); alle.push(e);
+    const { ablauf, nach, ...kurz } = e;
+    console.error(JSON.stringify(kurz));
+    if (flag("verbose") && i === 0) console.error(ablauf.join("\n") + (nach.length ? "\n  — nach bedienbar —\n" + nach.join("\n") : ""));
+  }
+  zeilen.push({ rolle, geraet, maske: median(l.map((x) => x.maske)), bedienbar: median(l.map((x) => x.bedienbar)), login: median(l.map((x) => x.login_bis_bedienbar)),
+    statisch_kb_gz: median(l.map((x) => x.statisch_kb_gz)), supabase_n: median(l.map((x) => x.supabase_n)), supabase_kb_gz: median(l.map((x) => x.supabase_kb_gz)),
+    wellen: median(l.map((x) => x.wellen)), lt_summe: median(l.map((x) => x.lt_summe)), fremd: Math.max(...l.map((x) => x.fremd)) });
+}
+await browser.close();
+server.close();
+await db.close();
+if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify({ rtt: RTT, bw: BW, verbindungen: VERB, cpu: CPU, laeufe: LAEUFE, zeilen, alle }, null, 1));
+console.log(`\nBOOT-ZEIT (Median aus ${LAEUFE}, RTT ${RTT} ms, ${BW / 1e6} MB/s, ${VERB} Verb., 390 = CPU ×${CPU}, Schwelle ${SCHWELLE} ms)`);
+console.log("Rolle".padEnd(12), "Gerät".padEnd(8), "Maske".padStart(6), "Login→".padStart(7), "Boot".padStart(6), "JS KB gz".padStart(9), "SB Req".padStart(7), "SB KB".padStart(6), "Wellen".padStart(7), "LT ms".padStart(6));
+for (const z of zeilen) console.log(z.rolle.padEnd(12), z.geraet.padEnd(8), String(z.maske).padStart(6), String(z.login).padStart(7), String(z.bedienbar).padStart(6), String(z.statisch_kb_gz).padStart(9), String(z.supabase_n).padStart(7), String(z.supabase_kb_gz).padStart(6), String(z.wellen).padStart(7), String(z.lt_summe).padStart(6));
+if (zeilen.some((z) => z.fremd > 0)) { console.error("BANK KAPUTT: Anfragen nach außen."); process.exit(2); }
+if (zeilen.some((z) => z.bedienbar == null)) { console.error("ROT: eine Rolle wird nicht bedienbar."); process.exit(1); }
+const rot = zeilen.filter((z) => z.bedienbar > SCHWELLE);
+if (rot.length) { console.error(`ROT: Boot über ${SCHWELLE} ms : ` + rot.map((z) => `${z.rolle}/${z.geraet} ${z.bedienbar}`).join(", ")); process.exit(1); }
+console.log(`GRÜN: alle Mediane ≤ ${SCHWELLE} ms.`);
