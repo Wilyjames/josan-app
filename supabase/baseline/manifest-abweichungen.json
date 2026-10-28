@@ -1962,6 +1962,23 @@
       "spalte:schreib_quittungen.version",
       "tabelle:schreib_quittungen",
       "trigger:app_state.trg_97_schreib_quittung"
+    ],
+    "20261030390000": [
+      "funktion:app_state_datei_meta(p_keys text[])",
+      "koerper:app_state_datei_meta(p_keys text[])"
+    ],
+    "20261030390100": [
+      "funktion:eventlog_stand_nachfuehren()",
+      "funktion:eventlog_stand_setzen()",
+      "koerper:eventlog_stand_nachfuehren()",
+      "koerper:eventlog_stand_setzen()",
+      "trigger:app_state.trg_39_eventlog_stand_neu",
+      "trigger:app_state.trg_39_eventlog_stand_upd",
+      "trigger:app_state.trg_39_eventlog_stand_weg"
+    ],
+    "20261030390200": [
+      "funktion:chat_faden_bilanz(p_gruppen jsonb, p_mich text, p_dedup boolean)",
+      "koerper:chat_faden_bilanz(p_gruppen jsonb, p_mich text, p_dedup boolean)"
     ]
   }
 }
