@@ -1019,7 +1019,7 @@ const istVerlaufKey=(key)=>String(key||"").endsWith(VERLAUF_KEY);
 function ausstandMerken(key,json,grund="netz",erwartung=undefined){
   // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
   // entière, et avec elle tout ce qui attendait.
-  if(SPIEGEL_AUS(key)||CACHE_WARTET_NICHT(key))return true;
+  if(SPIEGEL_AUS(key))return true;if(CACHE_WARTET_NICHT(key))return true;
   // Ronde ABC ② — la ligne qui RACONTE la coupure n'entre pas dans la file
   // qu'elle raconte. Dit, jamais avalé.
   if(spurOhneWarteschlange>0&&istVerlaufKey(key)){
@@ -1265,7 +1265,7 @@ const REJEU_HOERER=new Set();export function aufRejeu(f){REJEU_HOERER.add(f);ret
 export function schreibungVormerken(rohKey,val){
   if(DEMO||!istTeamModus())return false;
   const key=echteKey(rohKey);
-  if(SPIEGEL_AUS(key)||CACHE_WARTET_NICHT(key))return false;          // n°416 : un binaire n'attend pas
+  if(SPIEGEL_AUS(key))return false;if(CACHE_WARTET_NICHT(key))return false;          // n°416 : un binaire n'attend pas
   let json;
   try{json=JSON.stringify(val);}catch{return false;}
   // n°428 — une clé que le serveur a refusée et que rien n'a relue depuis ne

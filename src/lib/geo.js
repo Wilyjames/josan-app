@@ -32,7 +32,7 @@ import { istProfil } from "./roles.js";
 // (sessionStorage). Le cache reste en mémoire (GEO). storage.js ne met plus
 // ces clés en file (CACHE_WARTET_NICHT) : pas de rejeu, pas de tempête.
 export const GEO_VERSUCHT = new Set();
-const GEPARKT_KEY = "josan:geo-cache-verweigert";
+const GEPARKT_KEY = "josan:geo:cache-verweigert";
 const geparkt = () => { try { return sessionStorage.getItem(GEPARKT_KEY) === "1"; } catch { return false; } };
 function cacheSchreiben(key, wert) {
   const akteur = verlaufAkteur();
