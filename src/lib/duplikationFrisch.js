@@ -28,12 +28,31 @@ export function kastenKennungen(week) {
   });
 }
 
-export async function wocheNochFrisch(week, { lesen = (tag) => planungRepository.readWeek(tag, { basis: false }) } = {}) {
+// EXT-26 · 3.5.5 (OFFEN-Liste, fausse alerte) — l'écran porte un geste du
+// MÊME poste pas encore écrit (file à 400 ms) : le magasin est « en retard »,
+// pas « autre ». Avant de refuser, on attend UNE écriture de cette semaine
+// (au plus `warten` ms) et on relit une fois. Un autre poste reste refusé :
+// après l'écriture, son Kasten est au magasin et pas à l'écran.
+export async function wocheNochFrisch(week, {
+  lesen = (tag) => planungRepository.readWeek(tag, { basis: false }),
+  abonnieren = planGeschriebenAbonnieren,
+  warten = 2000,
+} = {}) {
   if (!week || !week.tag) return true;
-  let server;
-  try { server = await lesen(week.tag); } catch { return false; }
-  if (!server) return true;
-  return JSON.stringify(kastenKennungen(server)) === JSON.stringify(kastenKennungen(week));
+  const gleich = async () => {
+    let server;
+    try { server = await lesen(week.tag); } catch { return false; }
+    if (!server) return true;
+    return JSON.stringify(kastenKennungen(server)) === JSON.stringify(kastenKennungen(week));
+  };
+  if (!(warten > 0)) return gleich();
+  let geschrieben = false, wecken = null;
+  const weg = abonnieren((t) => { if (t !== week.tag) return; geschrieben = true; if (wecken) wecken(); }) || (() => {});
+  try {
+    if (await gleich()) return true;
+    if (!geschrieben) await new Promise((r) => { wecken = r; setTimeout(r, warten); });
+    return geschrieben ? await gleich() : false;
+  } finally { weg(); }
 }
 
 // ------------------------------------------------------------
