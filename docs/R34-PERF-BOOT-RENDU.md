@@ -21,6 +21,7 @@ Migration `20261029160500`) sind eigene Branches und hier nur der Vollständigke
 | `ee7761049` | Boot: Postfach-Badge serverseitig gezählt (`dokumente_offene_pflicht_zaehlen`, Migration `20261029160600`); LN-Menüquellen nur für Profile, die sie lesen (master, chefin, teamleiter, lnb, qm); `role_permissions` einmal beim Start; App-Chunk parallel zum Profil | r34-badge-ohne-katalog, r34-ln-menue-nur-wer-braucht, r34-rechte-einmal-beim-start, r34-boot-app-vorladen, r34-dokumente-offene-pflicht-zaehlen-pglite |
 | `c32b044f5` | LN-Menüzähler auf Dokumentköpfen (`dokumente_koepfe_lesen`, Migration `20261029160610`: ohne `tabellen`, `felder` nur anr/lnNr/baustelle); Migrationen auf 160600/160610 verschoben (160500–160599 = Hotfix 3.3.2) | r34-ln-menue-koepfe (Äquivalenz), r34-dokumente-koepfe-* |
 | `af9fd08f6` | planFolger beim Laden pro Gerät übersprungen, wenn Regel, Plan+Stammdaten und Katalog-Version (`sKopf`) seit dem letzten sauberen Lauf ohne Schreiben unverändert sind | r34-planfolger-geraet-ueberspringt (5 Fälle) |
+| `e64f79af9` | Mitarbeiter liest nur seine Dokumentketten: `dokumente_wahlkoepfe_lesen` (8 Felder je Fiche) + `dokumente_ketten_lesen(p_wurzeln)`, Migration `20261029160620`, SECURITY INVOKER, RLS unverändert; Auswahl als Obermenge dessen, was Mappe, „zur Unterschrift“ und `MaDokument` zeigen; per Link geöffnete Fiche wird mitgelesen | r34-ma-katalog (Äquivalenz je Person×Tag), r34-ma-katalog-lesen-pglite |
 
 ## 2. Boot vorher/nachher je Profil
 
@@ -30,7 +31,7 @@ Migration `20261029160500`) sind eigene Branches und hier nur der Vollständigke
 
 | Punkt | Stand | Nächster Schritt |
 |---|---|---|
-| (a) MA liest nur eigene Dokumente (`App.jsx` `maDokQ`, heute ganzer Katalog) | nicht begonnen: drei Leser (Mappe, `sakraMappe`, `MaDokument`) mit je eigener Auswahl; ohne Äquivalenztest je Leser nicht sicher in 3.4 | Server-Lesung `dokumente_fuer_konto` (Einsätze des Kontos → Baustellen/Akte/Zeitraum, plus `sids`), Äquivalenztest wie `r34-ln-menue-koepfe` für alle drei Leser, Budget MA ≤ 1 MB |
+| MA: Server-RLS von `state:dokumente` auf eigene Ketten einengen | Client liest nur eigene Ketten (`e64f79af9`); RLS bewusst unverändert (Koordination) | D/3.5 (A4/A8) |
 | `state:dokumente` für die Disposition beim Boot partiell (Budget Dispo ≤ 3 MB) | Badge und LN-Menü lesen nicht mehr den Katalog; planFolger nur noch beim ersten Start je Gerät/Planstand | planFolger auf Köpfe + gezielte Volllesung der betroffenen Akten; danach Lesepfad auf `ausgangsdokumente` (Spiegel) |
 | `eventlog_archiv_tag_*` nie beim Boot | nicht in der Bank-Welt (kein Archiv-Seed) → nicht gemessen | Welt um 3 Tage Archiv à 5 MB erweitern, Lesestelle auf Abruf (Verlauf, je Tag) |
 | Dokumente nur über `dokument_setzen` (kein PATCH des ganzen `state:dokumente`) | Hotfix 3.3.2 macht den Spiegel inkrementell (550 Dokumente/4,5 MB: 161 → 72 ms) | verbleibende PATCH-Wege inventarisieren und umstellen |
