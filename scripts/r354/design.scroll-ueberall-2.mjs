@@ -158,13 +158,20 @@ async function zielMessen(page, ruhig, z) {
     if (!p.sichtbar) continue;
     if (await amEnde(page)) continue;   // unter dieser Liste liegt keine Seite mehr : nichts zu prüfen
     // Tafeln, die beim Scrollen nachrendern (Zeiterfassung : die Seite wächst), schieben ihr Ende vor sich her :
-    // weiterdrehen, solange sich die Seite noch bewegt (höchstens 6 Runden).
-    for (let runde = 0, y0 = -1; runde < 6 && !(await amEnde(page)); runde++) {
+    // weiterdrehen, solange sich die Seite noch bewegt (höchstens 12 Runden). ROT heißt : die Seite STEHT
+    // vor ihrem Ende (das Rad hängt) ; bewegt sie sich nach 12 Runden noch, hängt nichts.
+    let steht = false;
+    for (let runde = 0, y0 = -1; runde < 12 && !(await amEnde(page)); runde++) {
       const y1 = await page.evaluate(() => window.scrollY);
-      if (y1 === y0) break; y0 = y1;
+      if (y1 === y0) { steht = true; break; } y0 = y1;
       await rad(page, Math.min(Math.max(p.x, 5), vp.width - 5), p.y);
     }
-    if (!(await amEnde(page))) {
+    if (!steht && !(await amEnde(page))) {
+      const y1 = await page.evaluate(() => window.scrollY);
+      await rad(page, Math.min(Math.max(p.x, 5), vp.width - 5), p.y);
+      steht = (await page.evaluate(() => window.scrollY)) === y1 && !(await amEnde(page));
+    }
+    if (steht) {
       // was steht JETZT unter der Maus (die Seite hat sich bewegt, eine andere Liste kann darunter gerutscht sein)
       const st = await page.evaluate(([x, y]) => { let e = document.elementFromPoint(x, y); let fest = "";
         for (; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e); if (/auto|scroll/.test(cs.overflowY) && cs.overscrollBehaviorY !== "auto") { fest = e.tagName.toLowerCase() + "." + String(e.className).trim().split(/\s+/).slice(0, 2).join(".") + " (" + cs.overscrollBehaviorY + ")"; break; } }
