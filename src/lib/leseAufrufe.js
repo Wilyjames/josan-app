@@ -104,6 +104,14 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
   // und state:eventlog_stand, je höchstens so oft wie ein Dépôt dieser Seitenladung gezählt wurde ; ohne Dépôt
   // zählt jede eventlog-Schreibung). Zweimal öffnen ohne Datenänderung : 0, eventlog eingeschlossen.
   Object.freeze({ name: "lohnkosten_ablage", schluessel: /^state:lohnkosten$/, jeSchluessel: 1, nurBoot: false, folge: /^state:eventlog(_stand)?$/ }),
+  // R3.5.5 — Koordinator 28.10.2026 (#34, Nachtrag EXT-25) : `planfolger_geburt`. LN und Checkliste
+  // ENTSTEHEN beim Laden des Plans, ohne Geste — Inhaber-Wortlaut 507/452/516 (lib/dokument/planFolger.js,
+  // App.jsx `planFolgenAufGeraet`). Gedeckt ist NUR die Geburt eines fehlenden Plan-Dokuments :
+  // `rpc/dokument_setzen[state:dokumente]` mit einer Fiche in Version 1 ohne Vorgänger (`detail` = ihre
+  // Wurzel, je Dokument höchstens einmal), plus ihre eine Verlauf-Zeile `ausgangsdokument_erzeugt`
+  // (`folge` : state:eventlog, state:eventlog_stand, je Geburt einmal). Eine neue Version, ein Ganz-Schreiben
+  // von state:dokumente, ein zweites Öffnen : nicht gedeckt.
+  Object.freeze({ name: "planfolger_geburt", schluessel: /^rpc\/dokument_setzen\[state:dokumente\]$/, jeSchluessel: 1, jeDetail: true, nurBoot: false, folge: /^state:eventlog(_stand)?$/ }),
   // R3.4 — Koordinator 28.10.2026 : la vérification d'actualité des FG confirmées à l'ouverture
   // du reiter FG de la Dispo (FgVorschlaege.jsx, concept §14, Inhaber-Entscheid). Seulement avec
   // `fahrgemeinschaft` en écriture, seulement si un problème est RÉELLEMENT constaté (`geaendert`),
@@ -112,7 +120,7 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
 ]);
 
 /** Die Ausnahme, unter die dieser Versuch fällt — oder `null`. `zaehler` = Map je Seitenladung. */
-export function benannteAusnahme(schluessel, { boot = false, vorlauf = false, zaehler = new Map() } = {}) {
+export function benannteAusnahme(schluessel, { boot = false, vorlauf = false, zaehler = new Map(), detail = null } = {}) {   // R3.5.5 : `detail` = die Identität hinter dem Schlüssel (planfolger_geburt : Wurzel der geborenen Fiche)
   const k = String(schluessel || "");
   for (const a of BENANNTE_AUSNAHMEN) {
     if (a.folge && a.folge.test(k)) {   // R3.5.4 : die Folge-Schreibung eines gezählten Dépôts, nie mehr als Dépôts
@@ -120,9 +128,11 @@ export function benannteAusnahme(schluessel, { boot = false, vorlauf = false, za
       if (nf <= (zaehler.get(a.name) || 0)) { zaehler.set(a.name + "|folge|" + k, nf); return a.name; }
     }
     if (!a.schluessel.test(k) || (a.nurBoot && !boot) || (a.nurVorlauf && !vorlauf)) continue;
-    const n = (zaehler.get(a.name + "|" + k) || 0) + 1;
+    if (a.jeDetail && !detail) continue;   // R3.5.5 : ohne Identität (keine Geburt) nicht gedeckt
+    const zk = a.name + "|" + k + (a.jeDetail ? "|" + detail : "");
+    const n = (zaehler.get(zk) || 0) + 1;
     if (n > a.jeSchluessel) return null;
-    zaehler.set(a.name + "|" + k, n);
+    zaehler.set(zk, n);
     zaehler.set(a.name, (zaehler.get(a.name) || 0) + 1);
     return a.name;
   }
