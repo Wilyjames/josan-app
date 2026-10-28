@@ -930,9 +930,9 @@ export function bueroMonat(eintraege, sd, monat) {
  *  FIXE tombe tel quel (les heures restent affichées à titre de suivi) ;
  *  sinon : heures validées × Grundlohn individuel. */
 export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
-  const je = {};
+  const je = {}; const aus = new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && m.nichtAbrechnen).map((m) => m.id));   // EXT-15 (9′, Inhaber 09:33Z) : « nicht über die App abrechnen » — keine Büro-Lohnzeile, keine DATEV-Zeile ; ohne Schalter wie bisher
   for (const e of eintraege || []) {
-    if (String(e.datum || "").slice(0, 7) !== monat) continue;
+    if (String(e.datum || "").slice(0, 7) !== monat || aus.has(e.maId)) continue;
     if (!je[e.maId]) je[e.maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
     je[e.maId].erfasst = Math.round((je[e.maId].erfasst + (+e.stunden || 0)) * 100) / 100;
     je[e.maId].eintraege++;
@@ -943,7 +943,7 @@ export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
   }
   // Le salaire mensuel FIXE écrase le calcul horaire — jamais les deux.
   for (const [maId, k] of Object.entries(konfig || {})) {
-    if (!k || k.modus !== "fix" || !(+k.fixgehalt > 0)) continue;
+    if (!k || k.modus !== "fix" || !(+k.fixgehalt > 0) || aus.has(maId)) continue;
     if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
     je[maId].betrag = Math.round((+k.fixgehalt) * 100) / 100;
     je[maId].fix = true;

@@ -144,3 +144,21 @@ describe.skipIf(OHNE)("Sabotage — die Bank fängt sie", () => {
     expect((await lesen(db, "app:stammdaten")).value.mitarbeiter.find((m) => m.id === "bert-b").name).toBe("Bert Brandt");
   });
 });
+
+describe("Bank 10 : das MA-Konto sieht keine fremde Büro-Fiche ; lohn legt die Fiche eines Dispo-Profils an", () => {
+  it("anna (MA) liest app:stammdaten : Olga (Büro) fehlt, die eigene Fiche und Bert (Baustelle) sind da", async () => {
+    await setzen(db, "app:stammdaten", SD());
+    const { eigenLesen } = await import("../w4/_ma-schreiben.js");
+    const v = (await eigenLesen(db, "anna", "app:stammdaten")).value;
+    const ids = v.mitarbeiter.map((m) => m.id);
+    expect(ids).toContain("anna-a");
+    expect(ids).toContain("bert-b");   // eine Baustellen-Fiche bleibt ({id, name}, wie in E8)
+    expect(ids).not.toContain("olga-o");
+  });
+  it("lohn legt die Fiche eines Dispo-Profils an (kontoId, Funktion, Telefon) — die E-Mail nicht", async () => {
+    await setzen(db, "app:stammdaten", SD());
+    ok(await aendern(db, "lohn", "app:stammdaten", (s) => ({ ...s, mitarbeiter: [...s.mitarbeiter,
+      { id: "k1", kontoId: "lohn@josan.de", name: "Lena Lohn", start: "", tel: "0171", bueroFunktion: "Lohnbuchhaltung", einsatzbereich: "buero", einsatzbereichAb: "2026-10-28" }] })), "lohn");
+    expect((await lesen(db, "app:stammdaten")).value.mitarbeiter.find((m) => m.id === "k1")).toMatchObject({ kontoId: "lohn@josan.de", tel: "0171" });
+  });
+});

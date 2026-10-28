@@ -30,6 +30,12 @@
 --    dans une écriture à part (src/modules/lohn/bueroPersonal.js).
 --    L'e-mail reste à mitarbeiter.write & schreiben.verwaltung (20261029181000).
 --
+--  ④ (Korrektur 10′ / Bank 10 : « MA-Konto sieht keine Büro-Fiches ») — la vue
+--    MA de app:stammdaten (E8, 20261029180600) : une fiche Büro d'un AUTRE
+--    n'arrive plus au compte Mitarbeiter, sauf collègue d'une de ses propres
+--    Schichten (un Einsatz existant reste visible). Fonction reprise MOT POUR
+--    MOT, plus ce seul filtre.
+--
 -- Rejouable (create or replace ; la forme est recalculée depuis sa base
 -- d'hier à chaque passage). Sans la projection des champs, la migration se tait.
 -- ROLLBACK :
@@ -41,6 +47,7 @@
 --                   where c is distinct from '{"g":"lohn","wenn":"in:einsatzbereich=buero","ausser":"praefixe:id=saat-"}'::jsonb))
 --    where grundschluessel = 'app:stammdaten' and form #>> '{teile,mitarbeiter,element,p}' = 'falls';
 --   (le moteur garde « falls » : sans forme qui le nomme, il ne sert à rien)
+--   ④ : rejouer app_state_ma_stammdaten_sicht de 20261029180600.
 -- =============================================================================
 
 -- ① LE MOTEUR : repris de 20261028020000 (LA PROJECTION), + « falls ».
@@ -270,3 +277,43 @@ begin
    where grundschluessel = 'app:stammdaten';
 end
 $ext15$;
+
+-- ④ LA VUE MA : repris de 20261029180600 (E8), + le filtre Büro.
+create or replace function public.app_state_ma_stammdaten_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+begin
+  if jsonb_typeof(p_wert) is distinct from 'object' or jsonb_typeof(p_wert -> 'mitarbeiter') is distinct from 'array' then
+    return p_wert;
+  end if;
+  return p_wert || jsonb_build_object('mitarbeiter', coalesce((
+    with z as (select * from public.app_state_ma_wochen_zellen(p_praefix, public.app_state_ma_nahe_wochen(p_praefix), p_id, p_name)),
+         kollegen as (select k.name, k.maid from z k
+                       where not k.eigen and exists (select 1 from z m where m.eigen and m.tag = k.tag and m.bi = k.bi and m.d = k.d))
+    select jsonb_agg(case
+             when jsonb_typeof(m.e) <> 'object' then null
+             when (p_id is not null and btrim(coalesce(m.e ->> 'id', '')) = p_id)
+               or (p_name is not null and public.app_state_ma_namensschluessel(m.e ->> 'name') = p_name)
+             then m.e
+             when exists (select 1 from kollegen k
+                           where (k.maid is not null and k.maid = btrim(coalesce(m.e ->> 'id', '')))
+                              or public.app_state_ma_namensschluessel(k.name) = public.app_state_ma_namensschluessel(m.e ->> 'name'))
+             then public.app_state_ma_nur(m.e, array['id', 'name', 'tel', 'funktionen'])
+             else public.app_state_ma_nur(m.e, array['id', 'name']) end order by m.n)
+      from jsonb_array_elements(p_wert -> 'mitarbeiter') with ordinality m(e, n)
+      -- EXT-15 : eine FREMDE Büro-Fiche erreicht das MA-Konto nie — außer als
+      -- Kollege einer eigenen Schicht (ein bestehender Einsatz bleibt sichtbar).
+     where not coalesce(jsonb_typeof(m.e) = 'object' and coalesce(m.e ->> 'einsatzbereich', '') = 'buero'
+                and not ((p_id is not null and btrim(coalesce(m.e ->> 'id', '')) = p_id)
+                      or (p_name is not null and public.app_state_ma_namensschluessel(m.e ->> 'name') = p_name))
+                and not exists (select 1 from kollegen k
+                                 where (k.maid is not null and k.maid = btrim(coalesce(m.e ->> 'id', '')))
+                                    or public.app_state_ma_namensschluessel(k.name) = public.app_state_ma_namensschluessel(m.e ->> 'name')), false)),
+      '[]'::jsonb));
+end;
+$$;
+revoke all on function public.app_state_ma_stammdaten_sicht(text, jsonb, text, text) from public, anon, authenticated;

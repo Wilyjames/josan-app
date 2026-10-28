@@ -313,3 +313,111 @@ describe("⑥ Öffnen = 0 Schreibungen ; der Schirm nach Rolle", () => {
     expect(tab).toContain("<BueroHinweis sd={sd} eintraege={liste}");
   });
 });
+
+// ============================================================
+//  Nachtrag 7 + Korrektur 8′–10′ (Inhaber 09:30Z / 09:33Z, PR #20).
+//  Rot ohne Fix : keine Liste aus dem Dispo-Verzeichnis, keine Fiche mit
+//  `kontoId`, kein Schalter « nicht über die App abrechnen ».
+// ============================================================
+describe("⑦ 8′–10′ : jedes Dispo-Profil ist Büro-Personal (live), die Fiche entsteht mit der ersten Geste", async () => {
+  const { bueroPersonalListe, dispoProfile, DISPO_VERZEICHNIS_KEY, ABRECHNUNG_AUS } = await import("../../modules/lohn/bueroPersonal.js");
+  const ROLLEN15 = ["master", ...Object.keys(ROLLEN_DEF)];
+  const VERZ = () => Object.fromEntries([
+    ...ROLLEN15.map((r) => [`${r}@josan.de`, { email: `${r}@josan.de`, drole: r, name: r === "lohn" ? "Lena Lohn" : "" }]),
+    ["anna@josan.de", { email: "anna@josan.de", drole: "mitarbeiter", role: "mitarbeiter" }],   // MA-Konto mit drole-Marke
+    ["leer@josan.de", { email: "leer@josan.de" }],                                              // ohne Rolle
+  ]);
+  const SD3 = () => ({ mitarbeiter: [{ ...BAU }, { id: "o1", name: "Olga Office", einsatzbereich: "buero" }] });
+
+  it("Liste = genau die 15 Dispo-Profile + die Büro-Fiches ohne Konto ; MA-Konto und Baustelle nicht", () => {
+    const z = bueroPersonalListe(SD3(), VERZ());
+    expect(z.filter((x) => x.profil).map((x) => x.profil.drole).sort()).toEqual([...ROLLEN15].sort());
+    expect(z.filter((x) => !x.profil).map((x) => x.fiche.id)).toEqual(["o1"]);
+    expect(z.length).toBe(16);
+    expect(z.some((x) => x.email === "anna@josan.de" || x.email === "leer@josan.de")).toBe(false);
+    expect(z.some((x) => x.fiche && x.fiche.id === "b1")).toBe(false);
+    // Name, E-Mail, Rolle → Funktion aus dem Profil ; fehlender Name = die E-Mail, nichts erfunden
+    expect(z.find((x) => x.kontoId === "lohn@josan.de")).toMatchObject({ name: "Lena Lohn", funktion: "Lohnbuchhaltung", fiche: null });
+    expect(z.find((x) => x.kontoId === "qm@josan.de").name).toBe("qm@josan.de");
+  });
+
+  it("ein neues Dispo-Profil erscheint ohne weiteres Zutun", () => {
+    const v = VERZ();
+    expect(bueroPersonalListe(SD3(), v).some((x) => x.kontoId === "neu@josan.de")).toBe(false);
+    v["neu@josan.de"] = { email: "Neu@Josan.de", drole: "verwaltung" };
+    expect(bueroPersonalListe(SD3(), v).find((x) => x.kontoId === "neu@josan.de")).toMatchObject({ funktion: "Verwaltung", fiche: null });
+  });
+
+  it("Öffnen = 0 Schreibungen : das Verzeichnis lesen und die Liste rendern legt KEINE Fiche an", async () => {
+    MEM[DISPO_VERZEICHNIS_KEY] = VERZ();
+    const storage = await import("../../lib/storage.js");
+    const spy = vi.spyOn(storage, "sSet");
+    const React = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query");
+    const { default: BueroPersonal } = await import("../../modules/lohn/components/BueroPersonal.jsx");
+    const vor = JSON.stringify(MEM);
+    const mut = vi.fn();
+    renderToStaticMarkup(React.createElement(QueryClientProvider, { client: new QueryClient() },
+      React.createElement(BueroPersonal, { sd: SD3(), drole: "lohn", mutiere: mut })));
+    await storage.sGet(DISPO_VERZEICHNIS_KEY, {});
+    expect(mut).not.toHaveBeenCalled();
+    expect(spy).not.toHaveBeenCalled();
+    expect(JSON.stringify(MEM)).toBe(vor);
+  });
+
+  it("erste Bearbeitung → genau EINE Fiche mit kontoId ; Name/E-Mail aus dem Profil ; ein zweites Anlegen nicht", async () => {
+    sd = SD3();
+    const profil = dispoProfile(VERZ()).find((p) => p.kontoId === "lohn@josan.de");
+    const r = await bueroPersonAnlegen({ sd, id: "k1", drole: "lohn", mutiere, profil,
+      felder: { name: "Falsch", email: "x@y.de", tel: "0171 1", datevPersonalnr: "411", geburtstag: "1990-05-01", start: "Mainz" },
+      k: { modus: "fix", fixgehalt: "2900" } });
+    expect(r.ok).toBe(true);
+    const f = sd.mitarbeiter.filter((m) => m.kontoId === "lohn@josan.de");
+    expect(f).toHaveLength(1);
+    expect(f[0]).toMatchObject({ id: "k1", kontoId: "lohn@josan.de", name: "Lena Lohn", einsatzbereich: "buero",
+      bueroFunktion: "Lohnbuchhaltung", tel: "0171 1", datevPersonalnr: "411", geburtstag: "1990-05-01", start: "Mainz" });
+    expect(f[0].email).toBeUndefined();   // das Konto wird nie geändert, die E-Mail bleibt im Profil
+    const zweit = await bueroPersonAnlegen({ sd, id: "k2", drole: "lohn", mutiere, profil, felder: {} });
+    expect(zweit.ok).toBe(false);
+    expect(sd.mitarbeiter.filter((m) => m.kontoId === "lohn@josan.de")).toHaveLength(1);
+    // die Liste zeigt die Zeile jetzt MIT ihrer Fiche, ohne Doppel
+    const z = bueroPersonalListe(sd, VERZ()).filter((x) => x.kontoId === "lohn@josan.de");
+    expect(z).toHaveLength(1);
+    expect(z[0].fiche.id).toBe("k1");
+    // Abrechnung Lohn › Büro + DATEV-Zeile mit seiner PNr.
+    const lohn = bueroLohnMonat([], sd, "2026-10", await bueroRepository.konfigListe());
+    expect(bueroDatevZeilen(lohn, sd, "2026-10")).toEqual([expect.objectContaining({ personalnr: "411", name: "Lena Lohn", betrag: 2900 })]);
+  });
+
+  it("E-Mail einer Fiche ohne Konto : nur mit Verwaltungsrecht (3.5-Regel)", async () => {
+    expect((await bueroPersonAnlegen({ sd, id: "m1", drole: "lohn", mutiere, felder: { name: "Mia", email: "mia@josan.de" } })).ok).toBe(false);
+    expect((await bueroPersonAnlegen({ sd, id: "m2", drole: "verwaltung", mutiere, felder: { name: "Mia", email: "mia@josan.de" } })).ok).toBe(true);
+    expect(sd.mitarbeiter.find((m) => m.id === "m2").email).toBe("mia@josan.de");
+  });
+
+  it("9′ « nicht über die App abrechnen » : Geste + Verlauf ; keine Büro-Lohn- und keine DATEV-Zeile ; zurück = wie vorher", async () => {
+    sd = { mitarbeiter: [{ id: "o1", name: "Olga Office", einsatzbereich: "buero", datevPersonalnr: "205" }] };
+    await bueroRepository.konditionSetzen("o1", { modus: "fix", fixgehalt: 2500 }, "GF");
+    const e = await bueroRepository.eintragen({ maId: "o1", datum: "2026-10-05", stunden: 8, akteur: "GF" });
+    await bueroRepository.pruefen(e.id, "GF");
+    const rechne = async () => bueroLohnMonat(await bueroRepository.liste(), sd, "2026-10", await bueroRepository.konfigListe());
+    expect((await rechne()).o1).toMatchObject({ betrag: 2500 });
+    expect((await bueroFicheAendern({ sd, maId: "o1", felder: { nichtAbrechnen: true }, mutiere, drole: "lohn" })).ok).toBe(true);
+    expect((await rechne()).o1).toBeUndefined();
+    expect(bueroDatevZeilen(await rechne(), sd, "2026-10")).toEqual([]);
+    expect((await verlaufListe("lohn")).some((x) => x.aktion === ABRECHNUNG_AUS && x.ref === "o1")).toBe(true);
+    await bueroFicheAendern({ sd, maId: "o1", felder: { nichtAbrechnen: false }, mutiere, drole: "lohn" });
+    expect((await rechne()).o1).toMatchObject({ betrag: 2500 });
+  });
+
+  it("Bank 10 : fehlende Felder bleiben leer (keine PNr. erfunden)", async () => {
+    sd = SD3();
+    const profil = dispoProfile(VERZ()).find((p) => p.kontoId === "qm@josan.de");
+    await bueroPersonAnlegen({ sd, id: "q1", drole: "chefin", mutiere, profil, felder: {} });
+    const f = sd.mitarbeiter.find((m) => m.id === "q1");
+    expect(f.datevPersonalnr).toBeUndefined();
+    expect(f.geburtstag).toBeUndefined();
+    expect(f.name).toBe("qm@josan.de");
+  });
+});

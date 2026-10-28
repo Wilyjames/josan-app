@@ -15,7 +15,7 @@ import { istTag } from "../../lib/einsatzbereich.js";
 import { datevPnrSpeichern } from "../../lib/datevPersonalnr.js";
 import { tt } from "../../i18n.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
-import { MITARBEITER_WRITE_SERVER, darfSchreiben } from "../../lib/roles.js";
+import { MITARBEITER_WRITE_SERVER, darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
 import { darfLohnsaetze } from "../../lib/lohnsaetze.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern, istBuero as istBueroFiche } from "../../lib/einsatzbereich.js";
@@ -25,38 +25,94 @@ import { abschlussRepository } from "../abschluss/repository.js";
 import { bueroRepository } from "./buero.js";
 import { lohnRepository } from "./repository.js";
 
-/** Prüft die Fiche-Felder. `null` = in Ordnung, sonst der Satz.
- *  `felder` : { name, eintritt, austritt, datevPersonalnr, urlaubTage }. */
+// Die Felder der Büro-Fiche (Nachtrag 7, Inhaber 09:30Z) : Name, Personalnummer
+// (= DATEV-PNr., EXT-06-Prüfung), Telefon, Funktion im Büro (Freitext, Vorschlag
+// aus der Dispo-Rolle), E-Mail (nur ohne Konto, nur mit Verwaltungsrecht),
+// Geburtsdatum, Adresse (`start`, wie die Stammdaten-Maske), Eintritt/Austritt,
+// Urlaub — und der Schalter « nicht über die App abrechnen » (9′).
+export const FICHE_FELDER = Object.freeze(["name", "tel", "bueroFunktion", "email", "geburtstag", "start",
+  "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen"]);
+
+/** Prüft die Fiche-Felder. `null` = in Ordnung, sonst der Satz. */
 export function bueroFicheFehler(sd, maId, felder = {}) {
   if (!clean(felder.name)) return tt("Name ist Pflicht");
-  if (felder.eintritt && !istTag(felder.eintritt)) return tt("Eintritt: kein gültiges Datum");
-  if (felder.austritt && !istTag(felder.austritt)) return tt("Austritt: kein gültiges Datum");
+  for (const [k, w] of [["eintritt", "Eintritt"], ["austritt", "Austritt"], ["geburtstag", "Geburtsdatum"]])
+    if (felder[k] && !istTag(felder[k])) return `${tt(w)}: ${tt("kein gültiges Datum")}`;
   if (felder.eintritt && felder.austritt && felder.austritt < felder.eintritt)
     return tt("Austritt liegt vor dem Eintritt");
   if (felder.urlaubTage != null && felder.urlaubTage !== "") {
     const u = Number(String(felder.urlaubTage).replace(",", "."));
     if (!Number.isFinite(u) || u < 0 || u > 60) return tt("Urlaubsanspruch: 0–60 Tage");
   }
+  if (clean(felder.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(felder.email))) return tt("E-Mail ungültig");
   const p = datevPnrSpeichern(sd, maId, felder.datevPersonalnr);   // gleiches Feld, gleiche Prüfung wie EXT-06b
   if (!p.ok) return p.hinweis;
   return null;
 }
 
-/** Was die Fiche aus den Feldern übernimmt (leere Felder werden nicht erfunden). */
+/** Was die Fiche aus den Feldern übernimmt — nur was übergeben wurde ;
+ *  leere Felder werden nicht erfunden. */
 export function bueroFicheFelder(felder = {}) {
-  const f = { name: clean(felder.name) };
-  for (const k of ["eintritt", "austritt"]) f[k] = istTag(felder[k]) ? String(felder[k]) : "";
-  f.datevPersonalnr = String(felder.datevPersonalnr ?? "").trim();
-  const u = felder.urlaubTage == null || felder.urlaubTage === "" ? null : Number(String(felder.urlaubTage).replace(",", "."));
-  if (u != null && Number.isFinite(u)) f.urlaubTage = u;
+  const f = {};
+  const da = (k) => Object.prototype.hasOwnProperty.call(felder, k);
+  for (const k of ["name", "tel", "bueroFunktion", "start", "email"]) if (da(k)) f[k] = clean(felder[k]);
+  for (const k of ["eintritt", "austritt", "geburtstag"]) if (da(k)) f[k] = istTag(felder[k]) ? String(felder[k]) : "";
+  if (da("datevPersonalnr")) f.datevPersonalnr = String(felder.datevPersonalnr ?? "").trim();
+  if (da("urlaubTage")) {
+    const u = felder.urlaubTage == null || felder.urlaubTage === "" ? null : Number(String(felder.urlaubTage).replace(",", "."));
+    f.urlaubTage = u != null && Number.isFinite(u) ? u : "";
+  }
+  if (da("nichtAbrechnen")) f.nichtAbrechnen = !!felder.nichtAbrechnen;
   return f;
 }
 
-/** Eine neue Büro-Fiche — ohne Konto (kein `email`, kein `pin`) : ein Konto
- *  bleibt über den bestehenden Weg (Einladen) optional. */
-export function bueroFicheNeu(id, felder = {}, ab = heuteIso()) {
-  return { id, ...bueroFicheFelder(felder), start: "", tel: "",
+/** Eine neue Büro-Fiche. Ohne `email` und ohne `pin` : kein Konto nötig. Mit
+ *  `kontoId` (8′) ist sie die Fiche eines Dispo-Profils — Name aus dem Profil. */
+export function bueroFicheNeu(id, felder = {}, ab = heuteIso(), kontoId = null) {
+  const f = bueroFicheFelder(felder);
+  for (const k of Object.keys(f)) if (f[k] === "" || f[k] === false) delete f[k];   // leer bleibt leer, nicht ""
+  return { id, ...f, start: f.start || "", tel: f.tel || "", ...(kontoId ? { kontoId } : {}),
     einsatzbereich: "buero", einsatzbereichAb: istTag(ab) ? ab : heuteIso() };
+}
+
+// ------------------------------------------------------------
+//  8′ (Inhaber 09:33Z) — JEDES DISPO-PROFIL IST BÜRO-PERSONAL, LIVE GELESEN.
+//  Quelle : das Dispo-Verzeichnis `state:dispoprofiles` (der Server legt den
+//  Eintrag in der Transaktion des Profils an, 20261029165000 ; lohn/verwaltung
+//  lesen Name, E-Mail und Rolle über `dispo.kollegen_lesen`). Die Konten werden
+//  nie geändert. `kontoId` = der Schlüssel des Verzeichnisses (E-Mail, klein).
+// ------------------------------------------------------------
+export const DISPO_VERZEICHNIS_KEY = "state:dispoprofiles";
+
+/** Die Dispo-Profile des Verzeichnisses — MA-Konten nie (auch mit drole-Marke). */
+export function dispoProfile(verzeichnis) {
+  const v = verzeichnis && typeof verzeichnis === "object" ? verzeichnis : {};
+  return Object.entries(v)
+    .filter(([k, e]) => k && e && typeof e === "object" && clean(e.drole) && clean(e.drole) !== "mitarbeiter"
+      && clean(e.role || "disposition") !== "mitarbeiter")
+    .map(([k, e]) => ({ kontoId: String(k).toLowerCase(), email: clean(e.email) || k, name: clean(e.name), drole: clean(e.drole) }));
+}
+
+/** Die Büro-Personal-Liste (8′) = alle Dispo-Profile ∪ Büro-Fiches ohne Konto.
+ *  Eine Fiche mit `kontoId`, deren Profil fehlt, bleibt sichtbar (`kontoWeg`). */
+export function bueroPersonalListe(sd, verzeichnis) {
+  const fichen = ((sd && sd.mitarbeiter) || []).filter((m) => m && istBueroFiche(m));
+  const zuKonto = new Map(fichen.filter((m) => m.kontoId).map((m) => [String(m.kontoId).toLowerCase(), m]));
+  const zeilen = [];
+  const gesehen = new Set();
+  for (const p of dispoProfile(verzeichnis)) {
+    const fiche = zuKonto.get(p.kontoId) || null;
+    if (fiche) gesehen.add(fiche.id);
+    zeilen.push({ key: "konto:" + p.kontoId, kontoId: p.kontoId, profil: p, fiche,
+      name: p.name || (fiche && fiche.name) || p.email, email: p.email,
+      funktion: (fiche && fiche.bueroFunktion) || DROLE_LABEL[p.drole] || p.drole });
+  }
+  for (const m of fichen) {
+    if (gesehen.has(m.id)) continue;
+    zeilen.push({ key: "fiche:" + m.id, kontoId: m.kontoId || null, profil: null, fiche: m, kontoWeg: !!m.kontoId,
+      name: m.name || "", email: m.email || "", funktion: m.bueroFunktion || "" });
+  }
+  return zeilen.sort((a, b) => String(a.name).localeCompare(String(b.name), "de"));
 }
 
 /** Die Mutation, die eine neue Fiche anhängt (rejouierbar : dieselbe id kommt nie zweimal). */
@@ -101,6 +157,10 @@ export const darfBueroFiche = darfBueroAnlegen;
 // schreibt sie, wer `lohn.write` hat — nicht über `mitarbeiter.write`.
 export const darfDatevPnr = (drole) => ficheRechtLohn(drole);
 
+/** Die E-MAIL einer Fiche bindet ein Konto : 3.5-Regel (20261029181000) —
+ *  mitarbeiter.write UND schreiben.verwaltung. Profil-Zeilen : nur lesen. */
+export const darfFicheEmail = (drole, schreibRechte = null) => ficheRechtVoll(drole) && darfSchreiben("verwaltung", drole, schreibRechte);
+
 /** Die KONDITIONEN : Fixgehalt/Soll über die Büro-Tür (`buero`), der
  *  Stundenlohn über die Konditionen-Tür (`darfLohnsaetze`). */
 export const darfBueroKonditionen = (drole, schreibRechte = null) => !!drole && drole !== "mitarbeiter"
@@ -108,6 +168,7 @@ export const darfBueroKonditionen = (drole, schreibRechte = null) => !!drole && 
 
 export const FICHE_RECHT_FEHLT = "Fiche-Felder nur mit dem Recht „Mitarbeiter-Stammdaten pflegen“ (mitarbeiter.write) — die Lohnbuchhaltung (lohn.write) nur an Büro-Fiches.";
 export const DATEV_PNR_RECHT_FEHLT = "DATEV-PNr. nur mit dem Lohn-Recht (lohn.write).";
+export const EMAIL_RECHT_FEHLT = "E-Mail nur mit dem Verwaltungsrecht — sie verknüpft ein App-Konto.";
 export const KONDITION_RECHT_FEHLT = "Konditionen nur mit dem Recht „Büro-Stunden“ und den Stundensätzen.";
 
 // ------------------------------------------------------------
@@ -160,19 +221,31 @@ export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), ak
   return patch;
 }
 
-/** Einen Büro-MA anlegen — OHNE Konto. Die Fiche zuerst (Stammdaten-Tür), die
- *  Konditionen danach (Lohn-Türen) ; fehlt ein Recht, bleibt die Hälfte, die
- *  der Profil nicht schreiben darf, ungeschrieben und wird benannt. */
-export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, mutiere, drole, akteur, schreibRechte = null }) {
+/** Einen Büro-MA anlegen — OHNE Konto, oder (8′) die Fiche eines Dispo-Profils
+ *  bei seiner ERSTEN Bearbeitung (`profil` : {kontoId, name, email, drole}).
+ *  Die Fiche zuerst (Stammdaten-Tür), die Konditionen danach (Lohn-Türen) ;
+ *  fehlt ein Recht, bleibt die Hälfte, die der Profil nicht schreiben darf,
+ *  ungeschrieben und wird benannt. */
+export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, profil = null, mutiere, drole, akteur, schreibRechte = null }) {
   if (!darfBueroAnlegen(drole)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
-  if (String(felder.datevPersonalnr ?? "").trim() && !darfDatevPnr(drole)) return { ok: false, fehler: tt(DATEV_PNR_RECHT_FEHLT) };
-  const fehler = bueroFicheFehler(sd, id, felder) || (k ? bueroKonditionFehler(k) : null);
+  const f = { ...felder };
+  if (profil) {   // Name, E-Mail und Rolle kommen aus dem Profil — nur lesen
+    f.name = profil.name || f.name || profil.email;
+    delete f.email;
+    if (!clean(f.bueroFunktion)) f.bueroFunktion = DROLE_LABEL[profil.drole] || profil.drole || "";
+    const schon = ((sd && sd.mitarbeiter) || []).find((m) => m && m.kontoId && String(m.kontoId).toLowerCase() === profil.kontoId);
+    if (schon) return { ok: false, fehler: tt("Für dieses Konto gibt es schon eine Fiche."), fiche: schon };
+  }
+  if (String(f.datevPersonalnr ?? "").trim() && !darfDatevPnr(drole)) return { ok: false, fehler: tt(DATEV_PNR_RECHT_FEHLT) };
+  if (clean(f.email) && !darfFicheEmail(drole, schreibRechte)) return { ok: false, fehler: tt(EMAIL_RECHT_FEHLT) };
+  const fehler = bueroFicheFehler(sd, id, f) || (k ? bueroKonditionFehler(k) : null);
   if (fehler) return { ok: false, fehler };
-  const ab = istTag(felder.eintritt) ? felder.eintritt : heuteIso();
-  const fiche = bueroFicheNeu(id, felder, ab);
+  const ab = istTag(f.eintritt) ? f.eintritt : heuteIso();
+  const fiche = bueroFicheNeu(id, f, ab, profil ? profil.kontoId : null);
   await mutiere(ficheAnhaengen(fiche));
   try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_angelegt", ref: id,
-    vorher: null, nachher: fiche.name, details: { id, einsatzbereich: "buero" } }); } catch { /* journal */ }
+    vorher: null, nachher: fiche.name, details: { id, einsatzbereich: "buero", kontoId: fiche.kontoId || null } }); } catch { /* journal */ }
+  if (fiche.nichtAbrechnen) try { await logEreignis({ domaene: "lohn", aktion: ABRECHNUNG_AUS, ref: id, vorher: "abrechnen", nachher: "nicht abrechnen", details: { name: fiche.name } }); } catch { /* journal */ }
   let konditionen = null, hinweis = "";
   if (k) {
     if (darfBueroKonditionen(drole, schreibRechte)) konditionen = await bueroKonditionenSetzen({ maId: id, k, ab, akteur, drole, schreibRechte });
@@ -181,27 +254,40 @@ export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, mutier
   return { ok: true, fiche, konditionen, hinweis };
 }
 
-/** Felder einer bestehenden Büro-Fiche ändern (Name, Eintritt, Austritt,
- *  DATEV-PNr., Urlaub). Nur geänderte Felder ; Verlauf `mitarbeiter_geaendert`
- *  je Feld, wie die Stammdaten-Maske. Austreten = Austritt-Datum setzen : die
- *  Fiche bleibt, ihr letzter Monat wird noch abgerechnet. */
-export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole }) {
+export const ABRECHNUNG_AUS = "abrechnung_ausgeschlossen";
+export const ABRECHNUNG_EIN = "abrechnung_eingeschlossen";
+
+/** Felder einer bestehenden Büro-Fiche ändern. Nur Geändertes ; Verlauf je Feld
+ *  (`mitarbeiter_geaendert`, wie die Stammdaten-Maske ; der Schalter 9′ als
+ *  `abrechnung_ausgeschlossen` / `abrechnung_eingeschlossen`). Austreten =
+ *  Austritt-Datum setzen : die Fiche bleibt, ihr letzter Monat wird abgerechnet.
+ *  Eine Profil-Fiche (`kontoId`) behält Name und E-Mail aus dem Profil. */
+export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole, schreibRechte = null }) {
   const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
   if (!ma) return { ok: false, fehler: tt("Mitarbeiter nicht gefunden") };
   if (!darfFicheAendern(drole, ma)) return { ok: false, fehler: tt(FICHE_RECHT_FEHLT) };
-  const voll = { name: ma.name, eintritt: ma.eintritt || "", austritt: ma.austritt || "",
-    datevPersonalnr: ma.datevPersonalnr || "", urlaubTage: ma.urlaubTage ?? "", ...felder };
+  const eingabe = { ...felder };
+  if (ma.kontoId) { delete eingabe.name; delete eingabe.email; }
+  const voll = { name: ma.name, eintritt: ma.eintritt || "", austritt: ma.austritt || "", geburtstag: ma.geburtstag || "",
+    datevPersonalnr: ma.datevPersonalnr || "", urlaubTage: ma.urlaubTage ?? "", email: ma.email || "", ...eingabe };
   const fehler = bueroFicheFehler(sd, maId, voll);
   if (fehler) return { ok: false, fehler };
-  const neu = bueroFicheFelder(voll);
+  const neu = bueroFicheFelder(eingabe);
   const patch = {};
-  for (const k of ["name", "eintritt", "austritt", "datevPersonalnr", "urlaubTage"])
-    if (Object.prototype.hasOwnProperty.call(felder, k) && (neu[k] ?? "") !== (ma[k] ?? "")) patch[k] = neu[k] ?? "";
+  for (const k of FICHE_FELDER)
+    if (Object.prototype.hasOwnProperty.call(neu, k) && (neu[k] ?? "") !== (ma[k] ?? (k === "nichtAbrechnen" ? false : ""))) patch[k] = neu[k];
   if (!Object.keys(patch).length) return { ok: true, nichts: true };
   if (Object.prototype.hasOwnProperty.call(patch, "datevPersonalnr") && !darfDatevPnr(drole))
     return { ok: false, fehler: tt(DATEV_PNR_RECHT_FEHLT) };
+  if (Object.prototype.hasOwnProperty.call(patch, "email") && !darfFicheEmail(drole, schreibRechte))
+    return { ok: false, fehler: tt(EMAIL_RECHT_FEHLT) };
   await mutiere(ficheAendern(maId, patch));
   for (const [feld, wert] of Object.entries(patch)) {
+    if (feld === "nichtAbrechnen") {
+      try { await logEreignis({ domaene: "lohn", aktion: wert ? ABRECHNUNG_AUS : ABRECHNUNG_EIN, ref: maId,
+        vorher: wert ? "abrechnen" : "nicht abrechnen", nachher: wert ? "nicht abrechnen" : "abrechnen", details: { name: ma.name || "" } }); } catch { /* journal */ }
+      continue;
+    }
     const a = ma[feld] == null || ma[feld] === "" ? "—" : String(ma[feld]);
     const b = wert == null || wert === "" ? "—" : String(wert);
     try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId,
