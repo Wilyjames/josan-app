@@ -69,14 +69,15 @@ describe("S01 · le registre des sources par domaine et opération", () => {
     ]);
     // S01 : `read_from = tables` en production, et la lecture rend le KV gagnant.
     expect(hinweise.map((x) => `${x.domaene}.${x.operation}`).sort()).toEqual([
-      "lohn.lohnsaetzeLesen", "planung.wocheLesen", "verwaltung.stammdatenLesen",
-    ]);
+      "lohn.lohnsaetzeLesen", "verwaltung.stammdatenLesen",
+    ]);   // R3.4 : planung.wocheLesen — les tables gagnent (rapprochement à la lecture coupé)
   });
 
   it("④ le contrôleur voit ce qu'on lui fabrique", () => {
     const kaputt = JSON.parse(JSON.stringify(QUELLEN_REGISTER));
     delete kaputt.material;
     kaputt.planung.abgleichBeimLesen.aktiv = false;                       // coupé, écrivains KV présents
+    kaputt.planung.abgleichBeimLesen.kvSchreiber = ["ein Werkzeug, nur KV"];   // R3.4 : le vrai registre n en a plus
     kaputt.chat.operationen.nachrichten.tables.schreiber = [{ wer: "x", bedingung: "write_to=tables" }];
     kaputt.chat.operationen.senden.tables.topic = [];
     const arten = registerPruefen(kaputt, { verdrahtet: VERDRAHTETE_DOMAENEN, readFrom: { ...READ_FROM_PRODUKTION_2026_10_26, antraege: "tables" } })
@@ -91,7 +92,8 @@ describe("S01 · le registre des sources par domaine et opération", () => {
   it("⑤ le rapprochement à la lecture reste allumé là où il existe — le comportement d'aujourd'hui", () => {
     spiegelStandSetzen(null);
     const an = READ_FROM_DOMAENEN.filter((d) => abgleichBeimLesen(d));
-    expect(an.sort()).toEqual(["lohn", "planung", "verwaltung"]);
+    expect(an.sort()).toEqual(["lohn", "verwaltung"]);   // R3.4 : planung coupé — Prod 3.3 lesend, plan_woche_schreiben à l ouverture
+    expect(QUELLEN_REGISTER.planung.abgleichBeimLesen.kvSchreiber).toEqual([]);
     for (const d of an) expect(QUELLEN_REGISTER[d].abgleichBeimLesen.kvSchreiber.length, d).toBeGreaterThan(0);
     // R3.3 : allumé ⇔ écrivains KV ET copie serveur coupée — chaque miroir, un à un.
     const spiegel = [...new Set(an.map((d) => QUELLEN_REGISTER[d].abgleichBeimLesen.serverSpiegel).filter(Boolean))];

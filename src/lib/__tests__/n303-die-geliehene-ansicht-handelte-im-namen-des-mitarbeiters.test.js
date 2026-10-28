@@ -264,10 +264,12 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     // boite ». LE FAIT GARDE EST LE MEME, ET C'EST LE SEUL QUI COMPTE ICI :
     // la vue EMPRUNTEE n'ecrit pas a sa place, donc `nurLesen` ferme l'effet.
     // On le derive sans nommer la condition d'anniversaire.
-    const bday = (APP.match(/^.*useEffect\(\(\)=>\{if\(!bd[A-Za-z]*\|\|!me.*$/m) || [""])[0];
-    expect(bday, "l'effet d'anniversaire a disparu").not.toBe("");
-    expect(bday, "la vue empruntee ecrirait de nouveau a sa place")
-      .toMatch(/\|\|nurLesen\)return;/);
+    // R3.4 (27.10.2026) : il n'y a plus d'effet — le vœu s'affiche et naît au
+    // premier geste. La vue empruntée ne le montre ni ne l'écrit : `nurLesen`
+    // ferme son identité même.
+    expect(APP).not.toMatch(/useEffect\(\(\)=>\{if\(!bdNeu/);
+    expect(APP, "la vue empruntee ecrirait de nouveau a sa place")
+      .toMatch(/const idb=\(bdNeu&&me&&!nurLesen\)\?bdId:null;/);
     // …et le seul affichage d'une semaine verte écrivait `state:conf`.
     expect(APP).toMatch(/onLegacy:\(alleGruen\)=>\{[\s\S]{0,400}?if\(nurLesen\)return;/);
     // l'assistant de premier démarrage n'est plus consommé à sa place

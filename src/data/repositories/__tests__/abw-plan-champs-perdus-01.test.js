@@ -200,6 +200,9 @@ async function seite() {
   V.setVerlaufAkteur({ name: "Planer SIM5", rolle: "Einsatzleitung", drole: "einsatzleiter" });
   const W = await import("../../../lib/woche.js");
   const P = await import("../planung.js");
+  // R3.4 : le rapprochement à la lecture est COUPÉ en production ; ce banc joue le
+  // rapprochement lui-même (⑥), donc l'interrupteur de banc est allumé dans le module frais.
+  (await import("../../quellenRegister.js"))._abgleichFuerBank("planung", true);
   return { S, V, W, P, repo: P.planungRepository };
 }
 
