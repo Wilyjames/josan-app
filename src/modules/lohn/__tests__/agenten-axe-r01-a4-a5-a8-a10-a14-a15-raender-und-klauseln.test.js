@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  03.09.2026 · R01 — LA BATTERIE JOUEE EN MACHINE.
 //  RUBRIQUES A4 (les declencheurs), A5 (les bords), A8 (les six langues,
@@ -25,6 +26,7 @@ import { funktionsCode, normFunktion } from "../../../lib/funktionen.js";
 import { kategorienAusDaten } from "../nachweis.js";
 import { bueroDatevZeilen } from "../buero.js";
 import { namensSchluessel } from "../../../lib/format.js";
+import { datevPnrPruefliste } from "../../../lib/datevPersonalnr.js";
 
 const MONAT = "2026-08";
 const NAME = "Max Mustermann";
@@ -106,7 +108,7 @@ describe("R01 · A5 — les bords du mois de paie", () => {
     expect(datevZeilen(res, sd)).toEqual([]);
     // Le CSV existe quand meme : il porte son en-tete et sa ligne « Summe ».
     const csv = csvMonat(res, sd, null);
-    expect(csv.split("\n")[0]).toContain("Mitarbeiter;Steuerklasse");
+    expect(csv.split(/\r?\n/)[0]).toContain("Mitarbeiter;Steuerklasse");
     expect(csv).toContain('"Summe"');
   });
 
@@ -201,7 +203,12 @@ describe("R01 · A10 — orphelins et cascades : ce qui est fige ne bouge pas", 
     // Et le fichier du Steuerberater le nomme quand meme, par son nom faute
     // de Personalnummer — jamais une ligne anonyme.
     const dz = datevZeilen(orph, vide);
-    expect(dz[0].personalnr).toBe(NAME);
+    // 28.10.2026 · EXT-06b (Koordinator #23) — la colonne ne retombe PLUS sur le nom (aucun repli :
+    // seule `datevPersonalnr` y entre). « Jamais une ligne anonyme » se tient autrement : la ligne
+    // porte son nom dans la colonne Name, et la Prüfliste refuse le fichier tant que le numéro manque.
+    expect(dz[0].name).toBe(NAME);
+    expect(dz[0].personalnr).toBe("");
+    expect(datevPnrPruefliste([NAME], vide)).toEqual([expect.objectContaining({ name: NAME, grund: "fehlt" })]);
     expect(dz[0].steuerklasse).toBe("");
   });
 });
@@ -214,14 +221,14 @@ describe("R01 · A8 — le fichier reste dans la langue du Steuerberater", () =>
     const sd = baseSd();
     const res = monat([nachtSonntag()], sd, {}, new Map([[namensSchluessel(NAME), 6.98]]));
     const csv = csvMonat(res, sd, null);
-    expect(csv.split("\n")[0]).toContain("Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;");
+    expect(csv.split(/\r?\n/)[0]).toContain("Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;");
     const dv = csvDatev(res, sd, null);
-    expect(dv.split("\n")[0]).toContain("Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;");
+    expect(dv.split(/\r?\n/)[0]).toContain("Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;");
     expect(dv).toContain("Grundlohn");
     expect(dv).toContain("Abzuege (Vorschuss/Kraftstoff)");
     // Le CSV du Verlauf aussi.
     const v = maVerlauf({ einsaetze: [nachtSonntag()], sd, konfig: {}, name: NAME, periode: "monat" });
-    expect(csvVerlauf(v).split("\n")[0]).toMatch(/^[A-Za-zÄÖÜäöüß;€ ()/.-]+$/);
+    expect(csvVerlauf(v).split(/\r?\n/)[0]).toMatch(/^[A-Za-zÄÖÜäöüß;€ ()/.-]+$/);
   });
 
   it("⑪ AUCUNE porte d'export du module n'importe tt() — un fichier traduit serait un defaut", async () => {
@@ -277,7 +284,7 @@ describe("R01 · A14 — le poids : 69 hommes, douze mois", () => {
     // « une Lohnart 1000 par homme, et pas un homme de plus ».
     expect(zeilen.filter((z) => z.lohnart === 1000)).toHaveLength(69);
     expect(new Set(zeilen.map((z) => z.name)).size).toBe(69);
-    expect(fichier.split("\n").filter(Boolean)).toHaveLength(zeilen.length + 1);
+    expect(fichier.split(/\r?\n/).filter(Boolean)).toHaveLength(zeilen.length + 1);
     // Le fichier reste petit : quelques dizaines de kilo-octets, pas un mega.
     expect(fichier.length).toBeLessThan(200_000);
     // La mesure du temps est un GARDE-FOU large, pas une promesse de vitesse :
@@ -326,7 +333,7 @@ describe("R01 · A15 — les clauses du Wortlaut, jouees une par une", () => {
       const res = monat([e], sd);
       bruttos.add(res.rows[0].brutto);
       expect(datevZeilen(res, sd)[0].steuerklasse, `classe ${k} au fichier`).toBe(k);
-      expect(csvMonat(res, sd, null).split("\n")[1].split(";")[1]).toBe(String(k));
+      expect(csvMonat(res, sd, null).split(/\r?\n/)[1].split(";")[1]).toBe(String(k));
     }
     expect(bruttos.size, "la classe d'imposition ne change aucun Brutto").toBe(1);
   });
@@ -448,15 +455,15 @@ describe("R01 · TRANSVERSAL/frontieres — ma porte LIT juste", () => {
     // fragment de fichier reste lisible seul.
     expect(csv).toContain("geschlossen");
     expect(dv).toContain("geschlossen");
-    expect(dv).toContain("111.11");
+    expect(dv).toContain("111,11");
     // L'ECART est dit, dans les deux fichiers : 220,00 aujourd'hui contre
     // 111,11 a la photo — un mois qui a bouge apres sa cloture le DIT.
-    expect(csv).toContain("+108.89");
-    expect(dv).toContain("+108.89");
+    expect(csv).toContain("+108,89");
+    expect(dv).toContain("+108,89");
     // Et sans cloture, aucune de ces colonnes ne ment : elles restent VIDES.
     const nu = csvMonat(res, sd, null);
     expect(nu).not.toContain("geschlossen");
-    expect(nu.split("\n")[1].endsWith(";;;;;")).toBe(true);
+    expect(nu.split(/\r?\n/)[1].endsWith(";;;;;")).toBe(true);
     // Ma porte ne CLOTURE pas : elle n'a aucune ecriture d'abschluss (R05).
     const { readFileSync } = await import("node:fs");
     expect(readFileSync("src/modules/lohn/logic.js", "utf8"))

@@ -1162,3 +1162,47 @@ export function nkFuerBaustellen(alle, { namen = [], akte = null, zeitraum = nul
   }
   return aus;
 }
+
+// ------------------------------------------------------------
+//  EXT-03 · 28.10.2026 — LES MOTS DU DOSSIER, UNE SEULE FOIS.
+//
+//  « Inhalt = Bildschirm » : le registre (NkRegister.jsx) et le livre de
+//  l'Abteilung Qualität (dokumentation/buecher/qualitaet.js), qui part en PDF,
+//  disaient le même dossier avec deux vocabulaires — le livre écrivait les
+//  clés nues (`korrektur_gemeldet`, `hoch`) et ses propres phrases d'étapes.
+//  Les tables vivent ici, hors de l'écran (un fichier de composant n'exporte
+//  que des composants), et les deux les lisent. `tt` les traduit à la lecture.
+//  Pose en FIN de fichier : les lignes des portes au-dessus ne bougent pas.
+// ------------------------------------------------------------
+/** Le mot de chaque état. Le statut est DÉRIVÉ du dossier. */
+export const NK_STATUS_WORT = Object.freeze({
+  erfasst: "Erfasst",
+  bewertet: "Bewertet",
+  massnahmen: "Maßnahmen festgelegt",
+  korrektur_gemeldet: "Korrektur gemeldet",
+  wirksamkeit_geprueft: "Wirksamkeit bestätigt",
+  wirksamkeit_fehlgeschlagen: "Maßnahme nicht wirksam",
+  geschlossen: "Geschlossen",
+});
+/** Les étapes manquantes, mot à mot ; aucune phrase ne porte de nombre. */
+export const NK_FEHLT_WORT = Object.freeze({
+  bewertung: "Bewertung fehlt",
+  sofortmassnahme: "Sofortmaßnahme fehlt",
+  ursache: "Ursachenanalyse fehlt",
+  ursache_unvollstaendig: "Ursachenanalyse unvollständig",
+  massnahmen: "Maßnahme fehlt",
+  korrektur: "Korrektur noch nicht gemeldet",
+  wirksamkeit: "Wirksamkeit nicht geprüft",
+  abschluss: "Noch nicht geschlossen",
+});
+export const NK_SCHWERE_WORT = Object.freeze({ gering: "Gering", mittel: "Mittel", hoch: "Hoch" });
+export const NK_ART_WORT = Object.freeze({ korrektur: "Korrektur", vorbeugung: "Vorbeugung" });
+/** La Wirksamkeit telle que l'écran la dit. */
+export function nkWirksamkeitWort(n) {
+  if (!n || !n.wirksamkeit) return "Nicht geprüft";
+  return n.wirksamkeit.wirksam === true ? "Bestätigt" : "Nicht wirksam";
+}
+/** Les mesures que l'écran montre : une mesure retirée n'en est plus une. */
+export function nkSichtbareMassnahmen(n) {
+  return (n && Array.isArray(n.massnahmen) ? n.massnahmen : []).filter((m) => m && !m.zurueckgezogenAm);
+}

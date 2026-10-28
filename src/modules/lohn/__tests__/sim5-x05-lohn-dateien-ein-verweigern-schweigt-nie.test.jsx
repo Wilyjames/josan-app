@@ -210,8 +210,10 @@ describe("SIM5 · X05 lohn/dateien (0) — les faits mesures d'abord", () => {
 
   it("⓪c sous la matrice standard, « lohn » n'a PAS de mur — le trou de KlaerungTab est LATENT, et c'est dit", () => {
     const voient = Object.keys(DISPO_ALLOW).filter((r) => ansichtenVon(r).includes("lohn"));
+    // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : QM voit « lohn » et ne l'écrit pas — le seul. KlaerungTab garde
+    // désormais ses gestes (darfSchreibenLohn) : le lecteur n'y trouve pas de bouton.
     expect(voient.filter((r) => !darfSchreiben("lohn", r, null)),
-      "qui voit la vue « lohn » ecrit « lohn »").toEqual([]);
+      "qui voit la vue « lohn » ecrit « lohn » — sauf QM, lecteur").toEqual(["qm"]);
     // Le trou s'ouvre a la premiere surcharge, et c'est ainsi qu'on le mesure.
     setSchreibRechteAktuell({ lohn: ["master", "chefin"] });
     session("lohn");

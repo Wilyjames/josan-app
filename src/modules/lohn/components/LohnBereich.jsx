@@ -91,7 +91,7 @@ import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
 import { darfLohn } from "../rechte.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx";
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
@@ -892,7 +892,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // ============================================================
   const datev = async () => {
    try {
-    const auswahl = freigabeAuswahl(resA, istFreiFuerExport);
+    const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(auswahl.rows.map((A) => A.name), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast });   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei
     if (auswahl.ohneFreigabe.length) {
       const ja = await frage({
         titel: tt("DATEV-Export"),

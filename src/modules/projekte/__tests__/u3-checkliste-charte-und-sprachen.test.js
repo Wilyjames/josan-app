@@ -281,10 +281,12 @@ describe("U3 écran ⑥ · l'écran ne fabrique rien, et il dit ce qu'il ne sait
     expect(JSX).toContain("Lagerausgabe ist kein Verbrauch");
   });
 
-  it("il DIT quelle version de gabarit il suit, et le conflit avec le DOCX", () => {
+  // R35 · 27.10.2026 — INHABER-ENTSCHEID (a) : la Vorlage est le PDF que l'app remplit ;
+  // le DOCX n'est plus suivi, le bandeau « zwei Vorlagen » quitte l'écran.
+  it("il DIT quelle version de gabarit il suit — et plus aucun bandeau de conflit avec le DOCX", () => {
     expect(JSX).toContain("CHECKLISTE_VORLAGE_VERSION");
-    expect(JSX).toContain("CHECKLISTE_QUELLE");
-    expect(JSX).toMatch(/tt\(CHECKLISTE_VERSIONSKONFLIKT\)/);
+    expect(JSX).not.toMatch(/CHECKLISTE_VERSIONSKONFLIKT/);
+    expect(JSX).not.toMatch(/ckl-quelle/);
   });
 
   // 30.09.2026 · Wortlaut 254 — le nombre est celui de CETTE feuille : ses

@@ -344,7 +344,7 @@ export function kostenAusKraftstoff(fuelreq = {}, { tankbelegZuordnung = {} } = 
       baustelle,
       zuordnung: baustelle ? "automatisch" : null,   // R3.4 S3
       anr: clean(a.anr) || null,
-      quelle: "kraftstoff_belegdifferenz", quelleId: a.id,
+      quelle: "kraftstoff_belegdifferenz", quelleId: a.id, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }
@@ -780,7 +780,7 @@ function rueckzahlungsPositionen(fuelreq = {}, positionen = []) {
   const jeAnfrage = new Map();
   for (const p of positionen) {
     if (!p || !p.quelleId) continue;
-    const alt = jeAnfrage.get(p.quelleId) || { betrag: 0, baustelle: p.baustelle, anr: p.anr, bezeichnung: p.bezeichnung };
+    const alt = jeAnfrage.get(p.quelleId) || { betrag: 0, baustelle: p.baustelle, anr: p.anr, bezeichnung: p.bezeichnung, fahrzeugId: p.fahrzeugId || null };   // EXT-01 : le véhicule de l'Anfrage
     alt.betrag = r2(alt.betrag + zahl(p.betrag));
     jeAnfrage.set(p.quelleId, alt);
   }
@@ -805,7 +805,7 @@ function rueckzahlungsPositionen(fuelreq = {}, positionen = []) {
       bezeichnung: `Kraftstoff-Rückzahlung${a.bezeichnung ? " — " + String(a.bezeichnung).replace(/^Kraftstoff\s*/, "").replace(/ \(Vorschuss\)$/, "") : ""}`,
       betrag: -betrag, vorlaeufig: false,
       datum: e.tag, baustelle: a.baustelle || null, anr: a.anr || null,
-      quelle: "kraftstoff_rueckzahlung", quelleId: anfrageId, rueckzahlungIds: e.ids,
+      quelle: "kraftstoff_rueckzahlung", quelleId: anfrageId, rueckzahlungIds: e.ids, fahrzeugId: a.fahrzeugId || null,   // EXT-01 (28.10) : suit le véhicule de son Anfrage
       erstelltRolle: "kraftstoff", eigen: false, abgeleitet: true,
     });
   }

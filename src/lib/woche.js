@@ -770,6 +770,13 @@ export function istLetzteSchicht(block,tag){
 // ============================================================
 /** La personne EFFECTIVE d'une cellule de jour : `{ name, maId, quelle }`.
  *  `quelle` ∈ "abgerechnet" | "gemeldet" | null. */
+/** r35 B3 (27.10.2026, Écran-Tester) — UNE LIGNE SANS NOM EST INCOMPLÈTE.
+ *  Une fonction posée sans personne (ni gemeldet ni abgerechnet) reste au plan
+ *  comme poste à pourvoir — l'écran la marque « unvollständig » — mais elle ne
+ *  COMPTE nulle part : ni au plan (Sakra, effectifs), ni au LN, ni au Lohn
+ *  (`weekEinsaetze` l'écarte déjà : pas de nom, pas d'Einsatz). */
+export const UNVOLLSTAENDIG_TEXT="Unvollständig: Name fehlt — zählt nicht in Plan, LN und Lohn";
+export function zeileUnvollstaendig(pd){return !!clean(pd&&pd.funktion)&&!effektiveZelle(pd).name;}
 export function effektiveZelle(pd){
   const z=pd||{};
   const ab=clean(z.abgerechnet);
@@ -1226,7 +1233,11 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
     // W1 (29.09.2026) : la troisième copie de la règle est retirée — c'est
     // `effektiveZelle` qui la porte, et elle seule.
     const name=effektiveZelle(pd).name;
-    if(!name||!abs||!datum)return true;      // sans nom ni absences connues, la fonction fait foi
+    // r35 B3 (27.10.2026, Écran-Tester) : un poste Sakra SANS NOM est une ligne
+    // incomplète (`zeileUnvollstaendig`) — un poste à pourvoir n'est pas un Sakra
+    // présent. Avant : « sans nom, la fonction fait foi » → « ⭐ Sakra ok » à tort.
+    if(!name)return false;
+    if(!abs||!datum)return true;             // sans absences connues, la fonction fait foi
     return !isAbsent(abs,name,datum);
   });
 }

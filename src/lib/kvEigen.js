@@ -29,10 +29,15 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   // 27.10.2026 — Anträge (MA : les siens, l'absence des autres), dispoprofiles (20261027040770)
   "state:antraege", "state:sonstige_antraege", "state:dispoprofiles",
   // 27.10.2026 — Personalakte pour personal.akte_lesen : sans santé ni € (20261027040820)
-  "state:personalakte"]);
+  "state:personalakte",
+  // r35 27.10.2026 — le Mitarbeiter ne lit que ses lignes ; « * » : toute la famille (20261029180600)
+  "state:msgs", "state:material", "state:anwesen", "state:ln", "state:psaq", "state:fahrgemeinschaften", "plan:week:*",
+  // r35 Nachzug — die drei Schwesterschlüssel der Fahrgemeinschaft (20261029180700)
+  "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme"]);
 
 const grund = (key) => String(key || "").replace(/^demo:/, "");
-export const eigenSchluessel = (key) => EIGEN_SCHLUESSEL.includes(grund(key));
+export const eigenSchluessel = (key) => { const g = grund(key);
+  return EIGEN_SCHLUESSEL.some((k) => (k.endsWith("*") ? g.startsWith(k.slice(0, -1)) : g === k)); };
 
 const OHNE_RPC = (error, status) => !!error && (error.code === "PGRST202" || error.code === "42883" || status === 404);
 
@@ -54,6 +59,7 @@ export async function eigenLesen(client, key, { abbruch = (q) => q, mitStatus = 
   const { data, error, status } = await abbruch(client.rpc("app_state_eigen_lesen", { p_key: key }));
   if (error) { if (OHNE_RPC(error, status)) return null; throw mitStatus(error, status); }
   if (!data || data.value == null) return null;
+  if (data.quelle_fehlt) quelleFehltMelden(key); else quelleWiederDa(key);
   return { value: data.value, version: data.version == null ? null : Number(data.version), da: true };
 }
 
@@ -69,3 +75,26 @@ export async function eigenSchreiben(client, key, json, erwartung, { mitStatus =
   }
   return { version: data && data.version != null ? Number(data.version) : null };
 }
+
+// ============================================================
+//  r35 (27.10.2026) — « QUELLE FEHLT » STATT STILLER LEERE.
+//
+//  Ein Dispo-Profil ohne das Menü eines Schlüssels liest seine benannte
+//  Projektion (app_state_eigen_spec.dispo, 20261029180500). Kommt sie LEER
+//  zurück, obwohl der Schlüssel Daten trägt, setzt der Server `quelle_fehlt` :
+//  das Band (OfflineLeiste) sagt es, statt dass ein Schirm « nichts da » zeigt.
+// ============================================================
+const QUELLE_FEHLT = new Set();
+const QUELLE_HOERER = new Set();
+const quelleMelden = () => { for (const f of QUELLE_HOERER) { try { f([...QUELLE_FEHLT]); } catch { /* ein Hörer bricht nichts */ } } };
+export function quelleFehltMelden(key) {
+  const k = grund(key);
+  if (QUELLE_FEHLT.has(k)) return;
+  QUELLE_FEHLT.add(k);
+  console.warn("[kv] Quelle fehlt : die Projektion von " + k + " ist leer, der Schlüssel trägt Daten");
+  quelleMelden();
+}
+export function quelleWiederDa(key) { if (QUELLE_FEHLT.delete(grund(key))) quelleMelden(); }
+export const quelleFehltListe = () => [...QUELLE_FEHLT];
+/** Hört auf « Quelle fehlt » ; rend la fonction qui se désabonne. */
+export function aufQuelleFehlt(f) { QUELLE_HOERER.add(f); return () => QUELLE_HOERER.delete(f); }

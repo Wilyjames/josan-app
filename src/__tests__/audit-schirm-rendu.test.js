@@ -612,11 +612,11 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum pour le
       // troisieme).
       "lohn/IstzeitFehltHinweis",
-      "ln/IstNachAblageHinweis",
+      "ln/IstNachAblageHinweis", "material/LagerWarnung", // r35 M2 (27.10) : `if (!h) return null` — Bestand reicht (oder keine Menge), nichts zu warnen ; ein leerer Chip hiesse « Engpass ». NOURRI : modules/material/__tests__/r35-m2-lager-im-plan
       // W2 · 26.10.2026 — la liste des Pflichtangaben d'une période et leur
       // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès
       // qu'on la nourrit (modules/ln/__tests__/w2-pflicht-quittung, Q ③).
-      "ln/PflichtOffen",
+      "ln/PflichtOffen", "ln/LnEinreichungen", // R35 N1 (28.10.2026) : `if (!liste.length) return null` — sans remise, la box n'a rien à lister ; elle PEINT nourrie (modules/ln/__tests__/r35-n1-pf1-ein-ln-eine-lesung, N1 ③). Posée sur la ligne de sa voisine : aucune ligne citée ne bouge.
       "verwaltung/SchulungOrtFeld",
       // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
       // du Unterkunft-Manager. `if (!liste.length) return null` : une section

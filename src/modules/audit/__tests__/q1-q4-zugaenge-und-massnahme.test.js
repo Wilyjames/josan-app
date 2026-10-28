@@ -69,10 +69,12 @@ describe("Q1 · les six vues que le concept donnait au Qualitätsmanagement", ()
     expect(SCHREIB_BEREICHE.berichte_lesen.standard).toHaveLength(4);
   });
 
-  it("ce qui reste fermé le reste : médical, diagnose, Stammdaten", () => {
+  it("médical, diagnose, Stammdaten : ouverts EN LECTURE (r35 Q4), aucun droit d'écriture avec", () => {
+    // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 — la vue s'ouvre, l'acte reste fermé.
     for (const vue of ["medizinisch", "diagnose", "stamm"]) {
-      expect(DISPO_ALLOW.qm, `« ${vue} » doit rester hors de sa liste`).not.toContain(vue);
+      expect(DISPO_ALLOW.qm, `« ${vue} » est dans sa liste, en lecture`).toContain(vue);
     }
+    for (const b of ["stammdaten", "verwaltung", "lohn"]) expect(darfSchreiben(b, "qm"), b).toBe(false);
   });
 
   it("aucun AUTRE profil ne gagne ni ne perd une vue dans ce lot", () => {

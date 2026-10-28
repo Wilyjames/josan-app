@@ -19396,6 +19396,14 @@
      ]
     },
     {
+     "view": "gfcockpit",
+     "label": "Zahlen-Cockpit",
+     "gruppe": "GESCHÄFTSFÜHRUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "berichte",
      "label": "Berichte",
      "gruppe": "GESCHÄFTSFÜHRUNG",
@@ -19403,6 +19411,46 @@
      "deckung": [
       "2026-12-02|k10-qm-berichte#deckung"
      ]
+    },
+    {
+     "view": "koord",
+     "label": "Koordination",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "todosall",
+     "label": "Alle Aufgaben",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "ziele",
+     "label": "Ziele",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "ueberwachung",
+     "label": "Überwachung",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "cockpit",
+     "label": "Cockpit",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "monat",
@@ -19418,6 +19466,46 @@
        "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben"
       }
      ]
+    },
+    {
+     "view": "finanzen",
+     "label": "Kosten & Erlöse",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "rentab",
+     "label": "Rentabilität je Baustelle",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "statzuord",
+     "label": "Kosten-Zuordnung",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "statkosten",
+     "label": "Kostenmodell",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "defizit",
+     "label": "Wirtschaft",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "plan",
@@ -19521,6 +19609,14 @@
      ]
     },
     {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "ln",
      "label": "Leistungsnachweise",
      "gruppe": "PLANUNG",
@@ -19534,6 +19630,30 @@
        "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
       }
      ]
+    },
+    {
+     "view": "notation",
+     "label": "Notation & Stellungnahme",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "wa",
+     "label": "WhatsApp",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "unbest",
+     "label": "Bestätigungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "durchfuehrung",
@@ -19644,6 +19764,14 @@
      ]
     },
     {
+     "view": "fzpostfach",
+     "label": "Fahrzeugpostfach",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "fzfuehrerschein",
      "label": "Führerscheine",
      "gruppe": "FUHRPARK",
@@ -19725,6 +19853,14 @@
      ]
     },
     {
+     "view": "urlaubverw",
+     "label": "Urlaub",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "bestaetigungen",
      "label": "Bestätigungen",
      "gruppe": "PERSONAL & KOSTEN",
@@ -19734,6 +19870,14 @@
      ]
     },
     {
+     "view": "kosten",
+     "label": "Kosten",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "psakleidung",
      "label": "PSA & Kleidung",
      "gruppe": "PERSONAL & KOSTEN",
@@ -19741,6 +19885,14 @@
      "deckung": [
       "2026-11-30|k10-qm-psakleidung#deckung"
      ]
+    },
+    {
+     "view": "medizinisch",
+     "label": "Medizin. Unterlagen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "lohnauto",
@@ -19766,6 +19918,22 @@
      ]
     },
     {
+     "view": "lohn",
+     "label": "Lohnabrechnungen",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "lohnmonat",
+     "label": "Lohn-Monat",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
      "view": "loehne",
      "label": "Stundenlöhne",
      "gruppe": "VERWALTUNG",
@@ -19773,6 +19941,22 @@
      "deckung": [
       "2026-12-02|k10-qm-loehne#deckung"
      ]
+    },
+    {
+     "view": "speicher",
+     "label": "Speicher",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
+    },
+    {
+     "view": "stamm",
+     "label": "Stammdaten",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "projekte",
@@ -19849,6 +20033,14 @@
      "deckung": [
       "2026-12-05|k10-qm-verlauf#deckung"
      ]
+    },
+    {
+     "view": "diagnose",
+     "label": "System-Health",
+     "gruppe": "SYSTEM",
+     "v3": [],
+     "deckung": [],
+     "offen": "r35 Q4 (28.10.2026) : lesend seit dem Inhaber-Entscheid 27.10 (20261028030300) — im K10-Relevé noch nicht vermessen"
     },
     {
      "view": "konto",

@@ -97,12 +97,12 @@ describe("(c) chaque profil ouvre l'app sur un écran qu'il a le droit de voir",
 describe("(d) les cloisonnements décidés tiennent", () => {
   it("Diagnose (System-Health) reste EXCLUSIF à l'Administrator", () => {
     const mitDiagnose = PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("diagnose"));
-    expect(mitDiagnose).toEqual(["master"]);
+    expect(mitDiagnose).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
 
   it("les données médicales restent chez Verwaltung (+ Administrator/GF)", () => {
     const mit = PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("medizinisch"));
-    expect(mit.sort()).toEqual(["chefin", "master", "verwaltung"]);
+    expect(mit.sort()).toEqual(["chefin", "master", "qm", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 (Werte maskiert)
   });
 
   it("le Kraftstoff-Manager voit le Fuhrpark (Wortlaut : accès complet en lecture)", () => {

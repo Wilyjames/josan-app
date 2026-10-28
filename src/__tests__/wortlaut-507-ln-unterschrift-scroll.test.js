@@ -40,6 +40,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { css } from "../styles.js";
+import { TABLET_CSS } from "../styles/tablet.js";
 import { resolveur, ohneKommentare } from "./_kaskade.js";
 import { dleVerrouNehmen, dleVerrouZaehler } from "../components/leserVerrou.js";
 import DokumentLeser from "../components/DokumentLeser.jsx";
@@ -186,7 +187,10 @@ describe("⑤ le bloc 507 en fin de feuille, jetons seulement", () => {
     // bloc fermé.
     expect(a).toBeGreaterThan(css.indexOf("fin WORTLAUT 495"));
     expect(z).toBeGreaterThan(a);
-    const reste = css.slice(z + "fin WORTLAUT 507 ---- */".length).trim();
+    // R35 3.5 : l appendice Tablette (src/styles/tablet.js) ferme la feuille ; il est
+    // garde par r35-tablet-touch-und-satzmatrix.test.js et ne compte pas comme bloc.
+    expect(css.endsWith(TABLET_CSS)).toBe(true);
+    const reste = css.slice(z + "fin WORTLAUT 507 ---- */".length, css.length - TABLET_CSS.length).trim();
     if (reste !== "") {
       expect(reste.startsWith("/*")).toBe(true);
       expect(reste).toMatch(/fin WORTLAUT \d+ ---- \*\/$/);

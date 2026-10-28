@@ -7,7 +7,7 @@ export {
   fgProblemRepository, FAHRG_PROBLEM_KEY, FG_PROBLEM_EMPFAENGER,
 } from "./repository.js";
 export {
-  freiePlaetze, ueberbelegt, fahrtenNach, maFahrtAm, doppelFahrer,
+  freiePlaetze, ueberbelegt, fahrtenNach, maFahrtAm, doppelFahrer, fgPlanGeaendert, planEintraegeAm,
   zusammenlegungsVorschlaege, leerfahrten, fahrtFehler,
   FG_STATUS, FG_REGELN_STANDARD, fgRegelnMitStandard,
   startpunktVon, umwegKm, ersparnisRechnen, scoreRechnen, fgAnalyse,

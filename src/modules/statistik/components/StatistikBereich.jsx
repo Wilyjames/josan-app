@@ -11,13 +11,13 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useMemo, useState, useEffect, useRef } from "react";
-import { KAT_LABEL } from "../kostenKategorien.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft
+import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { buildGeld } from "../../../lib/geld.js"; import { mindestAusGeld } from "../../lohn/logic.js";
+import { buildGeld } from "../../../lib/geld.js";
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -34,7 +34,7 @@ import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } fr
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
 import { monatsWache, statistikRepository } from "../repository.js";
 import {
-  PERIODEN, datevLohnZeilenAusGeld, periodeLabel, periodenKey, periodenTitel, inPeriode,
+  PERIODEN, datevLohnZiel, periodeLabel, periodenKey, periodenTitel, inPeriode,
   // S76, bord (3) : la periode choisie se souvient (sessionStorage).
   periodeLesen, periodeSchreiben,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
@@ -73,8 +73,8 @@ import { herkunftText } from "../../../lib/herkunft.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
 import {
-  datevLohnCsv, datevBuchungenCsv, buchungsstapelSaetze, csvDownload,
-} from "../../../lib/export/datev.js";
+  csvDownload,
+} from "../../../lib/export/datev.js"; import { buchungsstapelExtf, extfSaetze } from "../../../lib/export/datevBuchungsstapel.js"; import DatevEinstellungen from "./DatevEinstellungen.jsx";   // EXT-06b · X1
 
 // « Erstellt von » (639) : traçabilité de l'auteur + horodatage sur les exports.
 /** Nom affichable du profil qui agit — utilisé sur toute Zuordnung. */
@@ -1182,24 +1182,24 @@ export function RentabilitaetTab({ ctx, goto }) {
   const lohnJePerson = siehtLohnJePerson(ctx.drole);   // W4 → hatRecht('sonder.verdienst_je_person')
   const datevLohn = () => {
     if (!lohnJePerson) return;
-    try {
-      const G = buildGeld(ctx.data, normFin(ctx.fin), { fuelwk: ctx.fuelwk || {}, rechnreg: ctx.rechnreg, ist: ctx.ist });
-      // EXT-06 · E06-1 : les lignes portent la Personalnummer (statistik/logic.js).
-      // Avant le 28.10, la boucle vivait ici et bâtissait `{ name, stunden,
-      // brutto }` sans numéro : le fichier sortait la colonne vide pour les
-      // quinze hommes du monde VT2609. Le calcul des montants est celui
-      // d'avant, déplacé tel quel hors du JSX pour être testable
-      // (src/__tests__/ext06). Les sept lignes de ce commentaire tiennent le
-      // fichier à sa longueur : le registre des liens (lauf4/liens) cite
-      // les lignes d'en dessous par leur numéro.
-      const rows = datevLohnZeilenAusGeld(G, (ctx.data && ctx.data.stammdaten) || {},
-        { imZeitraum: inP, mindest: mindestAusGeld(G, { imZeitraum: inP }).jeName });
-      if (!rows.length) { ctx.toast && ctx.toast(tt("Keine Lohn-Daten im Zeitraum.")); return; }
-      const g = periodeGrenzen();
-      csvDownload(datevLohnCsv(rows, { von: g.von, bis: g.bis }), `DATEV_Lohn_${res.ankerKey}.csv`);
-      ctx.toast && ctx.toast("✓ " + tt("DATEV-Lohn exportiert") + " (" + rows.length + ")");
-    } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
+    // 28.10.2026 · EXT-06b · E06-3 (Inhaber-Entscheid, Koordinator #23) — UN SEUL DATEV-LOHN.
+    // Ce bouton calculait SA propre paie (le moteur d'argent), sans les absences payées : deux
+    // fichiers « DATEV_Lohn » pour le même mois, à deux Brutto différents (VT2609, Andrei
+    // Popescu, décembre : 3 832,00 € ici contre 5 012,80 € au Lohn-Monat). Il n'en fabrique
+    // plus aucun : il OUVRE Lohn › Monat sur le mois affiché, là où vit l'unique export
+    // (`csvDatev`, avec Freigabe, Abzüge et Abschluss). Hors période « Monat », il ne devine
+    // aucun mois : il le dit (`datevLohnZiel`, statistik/logic.js).
+    const ziel = datevLohnZiel(periode, periodeGrenzen().von);
+    if (!ziel) {
+      ctx.toast && ctx.toast(tt("DATEV Lohn gibt es je Monat — bitte oben die Periode „Monat“ wählen."), "warn");
+      return;
+    }
+    if (typeof goto === "function") goto(ziel.view, { tab: ziel.tab, monat: ziel.monat });
   };
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
+  // (EXT-06b : ligne laissée pour garder le fichier à sa longueur — registre lauf4/liens)
   const datevBuchungen = () => {
     try {
       const fin2 = normFin(ctx.fin);
@@ -1215,10 +1215,10 @@ export function RentabilitaetTab({ ctx, goto }) {
       // et c'est bien la même facture. `buildGeld` interroge le même ensemble.
       const manuelle = (fin2.rechnungen || []).filter((r) => inP(r.datum));
       const lebendeNr = registerNummern((ctx.rechnreg && ctx.rechnreg.rows) || []);
-      const saetze = buchungsstapelSaetze({ regRows, manuelle, usedNr: lebendeNr, ausgaben, positionen });
-      if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; }
-      csvDownload(datevBuchungenCsv(saetze, { bezeichnung: "Josan " + res.ankerKey }), `DATEV_Buchungen_${res.ankerKey}.csv`);
-      ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + saetze.length + ")");
+      const saetze = extfSaetze({ regRows, manuelle, usedNr: lebendeNr, ausgaben, positionen }); const g = periodeGrenzen();   // EXT-06b · X1 : EXTF 700 complet, en-tête et comptes depuis les réglages
+      if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; } const p = buchungsstapelExtf(saetze, ctx.st.einstellungen && ctx.st.einstellungen.datev, { von: g.von, bis: g.bis, bezeichnung: "Josan " + res.ankerKey });
+      if (!p.ok) { ctx.toast && ctx.toast(tt("DATEV-Export gesperrt") + ": " + [...p.kopfFehlt, ...p.fehler].join(" · ") + " — " + tt("bitte die DATEV-Einstellungen ergänzen."), "err"); return; } csvDownload(p.text, `DATEV_Buchungen_${res.ankerKey}.csv`);
+      const oh = p.ohneKonto.map((o) => `${o.kategorie} (${o.anzahl})`).join(", "); ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + p.zeilen.length + ")" + (oh ? " — " + tt("ohne Konto, nicht im Stapel") + ": " + oh : ""), oh ? "warn" : undefined);
     } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
   };
 
@@ -1248,17 +1248,17 @@ export function RentabilitaetTab({ ctx, goto }) {
             <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
             <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
             <button className="btn" onClick={csv}>{tt("CSV")}</button>
-            <button className="btn" onClick={datevBuchungen} title={tt("DATEV Buchungsstapel (EXTF) — Umsätze & Kosten für den Steuerberater")}>{tt("DATEV Buchungen")}</button>
+            <button className="btn" onClick={datevBuchungen} title={tt("DATEV Buchungsstapel (EXTF) — Umsätze & Kosten für den Steuerberater")}>{tt("DATEV Buchungsstapel (FiBu)")}</button>
             {/* 11.09.2026 (audit de l'app, banc audit-sprache-schluessel) — « Récap »
                 est un mot FRANÇAIS dans une infobulle allemande. Une clef i18n EST
                 le texte allemand : c'est donc « Récap » que lisait le Statistiker.
                 Le mot de la maison pour la même chose est « Übersicht », employé
                 partout ailleurs. */}
-            {lohnJePerson && <button className="btn" onClick={datevLohn} title={tt("DATEV Lohn-Übersicht je Mitarbeiter (Stunden & Bruttolohn)")}>{tt("DATEV Lohn")}</button>}
+            {lohnJePerson && <button className="btn" onClick={datevLohn} disabled={periode !== "monat"} title={periode === "monat" ? tt("Öffnet Lohn › Monat für diesen Monat — dort entsteht die einzige DATEV-Lohn-Datei") : tt("DATEV Lohn gibt es je Monat — bitte oben die Periode „Monat“ wählen.")}>{tt("DATEV Lohn → Lohn-Monat")}</button>}
           </div>
         </div>
         <div className="sec-b">
-          <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} />
+          <PeriodSwitch periode={periode} setPeriode={setPeriode} anker={anker} setAnker={setAnker} /><DatevEinstellungen einstellungen={ctx.st.einstellungen} akteur={akteurName(ctx.drole)} drole={ctx.drole} darf={darfSchreiben("kosten", ctx.drole, ctx.schreibRechte)} toast={ctx.toast} />
 
           {/* Bandeau Pauschal-Umlage — traçable (Wortlaut §64). */}
           {res.pauschal.gesamt > 0 && (
@@ -1366,7 +1366,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
                       <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
                       <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? "?" : eur(r.lohn)}</td>
-                      <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(r.kraftstoff)}</td>
+                      <td className="r tnum" data-lbl={tt("Kraftstoff")}>{herkunftKnopf(r, "kraftstoff")}</td>
                       <td className="r tnum" data-lbl={tt("Material")}>{eur(r.material)}</td>
                       <td className="r tnum" data-lbl={tt("Unterkunft")}>{herkunftKnopf(r, "unterkunft")}</td>
                       <td className="r tnum" data-lbl={tt("Sonstige")}>{herkunftKnopf(r, "sonstige")}</td>
@@ -1409,14 +1409,14 @@ export function RentabilitaetTab({ ctx, goto }) {
               position, son jour, sa source et son montant. */}
           {herkunftZeile &&
             <div className="hint" data-anker="statistik.rentabilitaet.herkunft">
-              <b>{herkunftZeile.baustelle} · {tt(herkunftAuf.endsWith("|unterkunft") ? "Unterkunft" : "Sonstige")} — {tt("Herkunft")}</b>
+              <b>{herkunftZeile.baustelle} · {tt(herkunftAuf.endsWith("|unterkunft") ? "Unterkunft" : herkunftAuf.endsWith("|kraftstoff") ? "Kraftstoff" : "Sonstige")} — {tt("Herkunft")}</b>
               <ul className="wis-belege">
                 {(herkunftZeile.herkunft || []).filter((h) => herkunftZeile.baustelle + "|" + h.spalte === herkunftAuf).map((h, i) => (
                   <li key={(h.id || "?") + ":" + i} data-beleg-id={h.id || ""}>
                     <span className="muted">{h.datum || "—"}</span>{" · "}<b>{h.label}</b>
                     {" · "}{tt(KAT_LABEL[h.kategorie] || h.kategorie)}
                     {h.quelle ? " · " + tt("Quelle") + ": " + h.quelle : ""}{h.id ? " · " + h.id : ""}
-                    {" — "}{eur(h.betrag)}
+                    {" — "}{eur(h.betrag)}{h.fahrzeug ? <span className="muted">{" · "}{fahrzeugHerkunftText(h.fahrzeug)}</span> : null}
                   </li>))}
               </ul>
             </div>}

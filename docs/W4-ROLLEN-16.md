@@ -58,9 +58,9 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Domäne (Schlüssel) | master | chefin | teamleiter | einsatzleiter | unterkunft | fahrgemeinschaft | statistiker | kraftstoff | fuhrpark | verwaltung | lohn | material | lnb | projektmanager | qm | MA |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Planung (Wochenplan) <sub>plan:week:x</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSMᵗ | Ls· |
-| Stammdaten (Personal-Fiche) <sub>app:stammdaten</sub> | LSM | LSM | e–M | eSM | e–– | e–– | e–– | e–– | e–– | eSM | e–– | e–– | e–– | e–– | e–– | es· |
+| Stammdaten (Personal-Fiche) <sub>app:stammdaten</sub> | LSM | LSM | eSM | eSM | e–– | e–– | e–– | e–– | e–– | eSM | e–– | e–– | e–– | e–– | e–– | es· |
 | Personalakte <sub>state:personalakte</sub> | LS– | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | ––– | ––– | ––· |
-| Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | LS– | LS– | L–– | L–– | L–– | L–– | L–– | LSM | LS– | L–– | L–– | L–– | L–Mᵗ | e–· |
+| Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | LS– | LS– | e–– | e–– | e–– | e–– | e–– | LSM | LS– | e–– | e–– | e–– | L–Mᵗ | e–· |
 | Gesundheit (AU/medizinisch) <sub>–</sub> | L–M | L–M | L–– | L–– | ––– | ––– | ––– | ––– | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––· |
 | Lohn (Freigabe, Nachweis, Konfig) <sub>state:lohnfreigabe, state:nachweis, state:lohnkonfig</sub> | LSM | LSM | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––– | LSM | ––– | ––– | ––– | L–M | ––· |
 | Lohnsätze (Stundensätze je Person) <sub>state:lohnsaetze, state:lohnkonditionen</sub> | LS– | LS– | ––– | l–– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | L–– | ––· |
@@ -68,20 +68,20 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Lohnkosten (aggregiert) <sub>state:lohnkosten</sub> | LSM | LSM | ––– | L–– | ––– | ––– | L–M | ––– | ––– | ––– | LS– | ––– | ––– | L–– | L–M | ––· |
 | Büro-Stunden <sub>state:buero</sub> | LS– | LS– | ––– | L–– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | L–– | ––· |
 | Kraftstoff <sub>state:fuelreq</sub> | LsM | LsM | esM | es– | e–– | e–– | e–– | LsM | es– | es– | LsMᵗ | e–– | es– | e–– | e–Mᵗ | es· |
-| Fuhrpark (Führerscheine, Protokolle) <sub>state:fuhrpark</sub> | LSM | LSM | L–– | LSMᵗ | L–– | L–M | L–– | L–M | LSM | LSM | L–– | L–– | L–– | L–– | L–Mᵗ | es· |
-| Notation (Bewertungen, Stellungnahmen) <sub>state:notation</sub> | LSM | LSM | LSM | LSM | L–– | L–– | L–– | L–– | L–– | L–– | LS– | L–– | L–– | L–– | L–– | es· |
+| Fuhrpark (Führerscheine, Protokolle) <sub>state:fuhrpark</sub> | LSM | LSM | e–– | LSMᵗ | e–– | L–M | e–– | L–M | LSM | LSM | L–– | e–– | e–– | e–– | L–Mᵗ | es· |
+| Notation (Bewertungen, Stellungnahmen) <sub>state:notation</sub> | LSM | LSM | LSM | LSM | e–– | e–– | e–– | e–– | e–– | e–– | LS– | e–– | e–– | e–– | L–– | es· |
 | Verlauf (Journal) <sub>state:eventlog</sub> | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LSMᵗ | Ls· |
-| Leistungsnachweise <sub>state:ln</sub> | LSM | LSM | LSM | LS– | L–– | L–– | L–– | LS– | LS– | LS– | LS– | L–– | LSM | L–– | L–Mᵗ | Ls· |
-| Material <sub>state:material</sub> | LSM | LSM | L–M | LSM | L–– | L–– | L–– | L–– | L–– | LS– | L–– | LSM | L–– | L–– | L–Mᵗ | Ls· |
-| Unterkunft <sub>state:unterkunft_zuordnungen</sub> | LSM | LSM | L–M | LSM | LSM | L–M | L–– | L–– | L–– | LSM | L–– | L–– | L–– | L–– | L–Mᵗ | L–· |
-| Fahrgemeinschaft <sub>state:fahrgemeinschaft_vorschlaege</sub> | LSM | LSM | L–M | LSM | L–M | LSM | L–– | L–– | LSM | L–– | L–– | L–– | L–– | L–– | L–Mᵗ | L–· |
+| Leistungsnachweise <sub>state:ln</sub> | LSM | LSM | LSM | LS– | L–– | L–– | L–– | LS– | LS– | LS– | LS– | L–– | LSM | L–– | L–Mᵗ | es· |
+| Material <sub>state:material</sub> | LSM | LSM | L–M | LSM | L–– | L–– | L–– | L–– | L–– | LS– | L–– | LSM | L–– | L–– | L–Mᵗ | es· |
+| Unterkunft <sub>state:unterkunft_zuordnungen</sub> | LSM | LSM | L–M | LSM | LSM | L–M | L–– | L–– | L–– | LSM | L–– | L–– | L–– | L–– | L–Mᵗ | e–· |
+| Fahrgemeinschaft <sub>state:fahrgemeinschaft_vorschlaege</sub> | LSM | LSM | L–M | LSM | L–M | LSM | L–– | L–– | LSM | L–– | L–– | L–– | L–– | L–– | L–Mᵗ | e–· |
 | Projekte & Nachträge <sub>state:projekte</sub> | LSM | LSM | L–M | L–– | L–– | L–– | LSM | L–– | L–– | L–– | L–– | L–– | L–– | LSM | L–Mᵗ | ––· |
 | Statistik & Kosten <sub>state:statistik</sub> | LsM | LsM | LsM | Ls– | Ls– | Ls– | LsM | Ls– | Ls– | Ls– | Ls– | Ls– | Ls– | LsMᵗ | Ls– | L–· |
 | Finanzen (Erlöse) <sub>state:finanzen</sub> | LSM | LSM | L–M | LS– | L–– | L–– | L–M | L–– | L–– | L–– | L–– | L–– | L–– | L–– | L–– | ––· |
 | Anträge & Abwesenheiten <sub>state:antraege</sub> | LSM | LSM | eSM | eSM | eSM | eSM | eS– | eS– | eS– | eSM | eSM | eS– | eS– | eS– | eSM | es· |
 | Durchführung <sub>state:durchfuehrung</sub> | LSM | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LSMᵗ | Ls· |
 | WhatsApp-Rückmeldungen <sub>state:wa</sub> | LSM | LSM | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | Ls· |
-| Nachrichten <sub>state:msgs</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | Ls· |
+| Nachrichten <sub>state:msgs</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | es· |
 | Benachrichtigungen (Glocke) <sub>state:notifv2</sub> | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LS– | Ls· |
 | Koordination & Aufgaben <sub>state:koordination</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | L–· |
 | QM (Nichtkonformitäten, Freigaben) <sub>state:nichtkonformitaeten</sub> | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | LsM | Ls· |
@@ -90,6 +90,12 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Dateien & Datencenter <sub>state:datencenter</sub> | LSM | LSM | LSM | LSM | L–M | L–M | L–M | LSM | LSM | LSM | LSM | L–M | LSM | L–M | L–M | L–· |
 | Bestätigungen <sub>state:conf2</sub> | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LS– | LSMᵗ | Ls· |
 | Diagnose / Sicherungen <sub>backup:x</sub> | LSM | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––· |
+
+> r35 (27.10.2026, Migration 20261029180500, Release 3.5) — A4: notation, fuhrpark und verwaltung liest ganz nur, wer das Menü hat (*.daten_lesen auf die Menü-Inhaber zurückgeschnitten, Kopplung Menü ⇒ Recht über `ansicht_rechte`). Ohne Menü: `e` = die benannte Dispo-Projektion (ganzer Wert minus Kosten ohne Statistik-/Cockpit-Menü, Gesundheit, Urlaubskonto, PSA). Benannte Ausnahmen am Recht (Lesezeile `a|b`): `schreiben.durchfuehrung` (bucht Bewertungen in notation) und `schreiben.abschluss` (Monatsabschluss archiviert alle Bücher) — heute nur lohn.
+
+> r35 (27.10.2026, Migration 20261029180600, Release 3.5) — der Mitarbeiter sieht nur sich selbst: plan:week, msgs, material, anwesen, ln, psaq und fahrgemeinschaften liest die MA-Sitzung nur noch als Projektion (`e`), antraege und stammdaten mit enger MA-Teil-Spec. Ausnahmen (Entscheid E1–E9): Kollegen derselben Schicht im Plan, Sakra-Team am selben Block und Tag (Anwesenheit st/grund, Abwesenheit nur „abwesend“), LN-Kasten der eigenen Schicht, eigene Fahrten; andere in stammdaten nur {id, name}. chat:konv:* nur bei Beteiligung. Bank: r35-ma-nur-eigene-zeilen-pglite.
+
+> r35 Nachzug (27.10.2026, Migration 20261029180700, Release 3.5) — die drei Schwesterschlüssel der Fahrgemeinschaft: state:fahrgemeinschaft nur die eigenen Fahrten (Fahrer oder Mitfahrer), state:fahrgemeinschaft_vorschlaege nichts (ungeprüfte Vorschläge), state:fahrgemeinschaft_probleme nur die selbst gemeldeten (Melden hängt an). Bank: r35-fahrgemeinschaft-nachzug-pglite.
 
 Lesart einiger Zeilen:
 

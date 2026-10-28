@@ -62,8 +62,8 @@ const MONAT = "2026-08";
 // 200,00 € de brut, moins 6,98 € de retenue = 193,02 € versés.
 const SD = {
   mitarbeiter: [
-    { id: "e1", name: "P-T53-BAU", personalnr: "PN-E1", steuerklasse: "1" },
-    { id: "b1", name: "P-T53-BUERO", personalnr: "PN-B1", steuerklasse: "3" },
+    { id: "e1", name: "P-T53-BAU", personalnr: "PN-E1", datevPersonalnr: "5301", steuerklasse: "1" },   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
+    { id: "b1", name: "P-T53-BUERO", personalnr: "PN-B1", datevPersonalnr: "5302", steuerklasse: "3" },   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
   ],
   loehne: { e1: { std: 20 }, b1: { std: 15 } },
 };
@@ -213,7 +213,7 @@ describe("n241 KETTE — du calcul de paie jusqu'au dossier du Steuerberater", (
     // du chantier n a pas disparu — il sort sous la Lohnart de sa categorie
     // payee — et il reste etranger au bureau, ce que ce banc mesure.
     expect(hatLohnart(d.get("Josan_DATEV_Lohn_2026-08.csv"), 1000)).toBe(false);
-    expect(d.get("Josan_DATEV_Lohn_2026-08.csv")).toContain("PN-E1");
+    expect(d.get("Josan_DATEV_Lohn_2026-08.csv")).toContain("5301;");   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     expect(hatLohnart(d.get("Josan_DATEV_Lohn_2026-08.csv"), 1010)).toBe(false);
   });
 

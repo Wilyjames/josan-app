@@ -43,7 +43,8 @@ describe("R01 · A1 — qui ouvre, qui lit, qui ecrit, qui cloture", () => {
     // La porte de l'ecran : `ansichtenVon(drole)`. « lohnmonat » est le
     // Lohn-Monat, « loehne » les Stundensaetze, « lohnauto » le suivi.
     const voitLohnMonat = DROLE_ORDER.filter((d) => ansichtenVon(d).includes("lohnmonat"));
-    expect(voitLohnMonat.sort()).toEqual(["chefin", "lohn"]);
+    expect(voitLohnMonat.sort()).toEqual(["chefin", "lohn", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 — il voit, il n'écrit pas :
+    expect(darfSchreiben("lohn", "qm")).toBe(false);
     // L'Einsatzleitung a « lohnauto » et RIEN d'autre du Lohn (Bloc 15).
     expect(ansichtenVon("einsatzleiter")).toContain("lohnauto");
     expect(ansichtenVon("einsatzleiter")).not.toContain("lohnmonat");

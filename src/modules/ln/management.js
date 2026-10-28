@@ -419,11 +419,11 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
     return rt >= boxTs;
   });
   if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || alleGecoched))
-    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || "" };
+    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || ((neuesteZuerst(recs).find((r) => r.fileId) || {}).quelle) || "" }; // R35 N1 : la source de la pièce acceptée (la plus récente)
   // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
-  const eing = recs.find((r) => mapStatus(r) === "eingereicht");
+  const eing = neuesteZuerst(recs).find((r) => mapStatus(r) === "eingereicht"); // R35 N1 : la remise la PLUS RÉCENTE (un dépôt du LN-Management après la pièce du MA)
   if (eing) return { lnStatus: "eingereicht", boxRec, quelle: eing.quelle || "sakra" };
-  const abg = recs.find((r) => r.st === "abgelehnt");
+  const abg = neuesteZuerst(recs).find((r) => r.st === "abgelehnt");
   if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" };
   // 516 : la box dont CHAQUE jour qui compte a sa pièce dérivée l'a aussi.
   const tage = zaehlendTage.length ? zaehlendTage : aktiveTage;
@@ -1110,4 +1110,12 @@ export function verantwortlicheDerBox(week, bi, sd) {
       return { id: m ? m.id : null, name: x.name, funktion: x.funktion };
     }),
   };
+}
+
+/** R35 · 28.10.2026 (N1) — les recs d'une box, le plus récent d'abord (`ts`) ;
+ *  sans horodatage, après les datés, dans leur ordre. */
+function neuesteZuerst(recs) {
+  return (Array.isArray(recs) ? recs : []).map((r, i) => [r, i])
+    .sort(([a, i], [b, j]) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")) || i - j)
+    .map(([r]) => r);
 }

@@ -166,7 +166,7 @@ export default function LnPruefPanel({ liste = [], alleWochen = [], stundensatz 
                   <b className="kf-item-t">{clean(e.title)}</b>
                   <span className="grow" />
                   <span className={"kf-chip " + (STUFE_FARBE[s.stufe] || "grau")}>
-                    {tt(LN_STUFE_WORT[s.stufe])}{s.vergleichbar ? ` · ${s.score}` : ""}</span>
+                    {tt(LN_STUFE_WORT[s.stufe])}{s.vergleichbar ? ` · ${tt("Prüfscore")} ${s.score} %` : ""}</span>
                 </div>
                 {s.unterschiede.map((u, k) => (
                   <div key={k} className="kf-item-z"><span>• {tt(u.text)}</span></div>))}

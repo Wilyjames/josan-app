@@ -130,9 +130,9 @@ describe("R06 · garde-fou du banc — les lignes mesurées sont bien là", () =
     expect(LOHNS).toContain("ansichtenVon(drole).includes(");
     expect(ansichtenVon("controlling")).toEqual([]);
   });
-  it("SAIN — « diagnose » reste la seule exception nommée : master et personne d'autre", () => {
+  it("SAIN — « diagnose » reste la seule exception nommée : master, et QM en lecture", () => {
     const porteurs = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"));
-    expect(porteurs).toEqual(["master"]);
+    expect(porteurs).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
   it("SAIN — « controlling » n'est vraiment plus un profil de la matrice", () => {
     expect(Object.keys(DISPO_ALLOW)).not.toContain(VERALTET);

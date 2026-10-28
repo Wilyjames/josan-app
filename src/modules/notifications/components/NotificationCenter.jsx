@@ -198,7 +198,7 @@ function Eintrag({ n, now, onOeffnen, onAktion, onKorrigieren }) {
       className={"nc-item p-" + prioKlasse(n.prioritaet) + (offen ? "" : " erledigt")}
       role="button" tabIndex={0}
       onClick={() => onOeffnen(n)}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOeffnen(n); } }}>
+      onKeyDown={(e) => { if (e.target !== e.currentTarget) return; /* EXT-04 : une touche d'un champ (motif) ou d'un bouton de la ligne n'ouvre pas l'avis */ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOeffnen(n); } }}>
       <span className="nc-dot" aria-hidden="true" />
       <div className="nc-main">
         <div className="nc-t">

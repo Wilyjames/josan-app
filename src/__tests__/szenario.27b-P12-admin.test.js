@@ -61,7 +61,7 @@ beforeEach(() => {
 describe("A · droits & rôles — la règle standard et ses exceptions", () => {
   it("A1 · le System-Health (Diagnose) n'appartient QU'AU Master", () => {
     const mitDiagnose = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"));
-    expect(mitDiagnose).toEqual(["master"]);
+    expect(mitDiagnose).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
   it("A2 · chaque rôle a SES menus — et le socle commun (plan)", () => {
     for (const r of ["lohn", "verwaltung", "kraftstoff", "fuhrpark", "material"]) {

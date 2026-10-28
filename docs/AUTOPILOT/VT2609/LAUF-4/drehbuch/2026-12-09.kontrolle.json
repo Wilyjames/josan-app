@@ -266,7 +266,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:auditmappen",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/data/repositories/auditMappe.js:190"
      },
      {
@@ -301,7 +301,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:auditmappen",
       "clefQuelle": "src/data/repositories/auditMappe.js:190"
@@ -648,7 +648,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -685,7 +685,7 @@
      "motif": "veraltet",
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -1003,7 +1003,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1040,7 +1040,7 @@
      "motif": "veraltet",
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -1404,7 +1404,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1441,7 +1441,7 @@
      "motif": "veraltet",
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -2844,7 +2844,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -2881,7 +2881,7 @@
      "motif": "veraltet",
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -3173,7 +3173,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -3210,7 +3210,7 @@
      "motif": "veraltet",
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/data/repositories/auditMappe.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"

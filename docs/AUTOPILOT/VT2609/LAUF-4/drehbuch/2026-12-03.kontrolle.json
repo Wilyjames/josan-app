@@ -179,12 +179,12 @@
    ]
   },
   {
-   "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.schliessen#kontrolle",
+   "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.schliessen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T18:01",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#abschlussRepository.schliessen (src/modules/abschluss/repository.js:197)",
@@ -192,8 +192,8 @@
    "torOrt": "src/modules/abschluss/repository.js:197",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Jonas Reuter",
-    "rolle": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "rolle": "qm",
     "erzwungen": false,
     "schnappschuss": {
      "monat": "2026-11",
@@ -213,12 +213,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "lohnmonat",
      "anker": "lohn-abschluss-schliessen",
      "ort": "Lohn-Monat › Monatsabschluss (pied de page)"
@@ -235,9 +235,9 @@
      "zeile": "src/modules/abschluss/repository.js:406",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "abschluss"
     }
    ],
@@ -251,7 +251,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente abschlussRepository.schliessen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente abschlussRepository.schliessen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -270,7 +270,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -304,7 +304,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:monatsabschluss",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/abschluss/repository.js:237"
      },
      {
@@ -341,7 +341,7 @@
      "motif": "Monat ist bereits geschlossen",
      "quelle": "src/modules/abschluss/repository.js:204",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:monatsabschluss",
       "clefQuelle": "src/modules/abschluss/repository.js:237"
@@ -651,7 +651,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -686,7 +686,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -991,7 +991,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1026,7 +1026,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -1333,7 +1333,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/lohn/repository.js:848"
      },
      {
@@ -1368,7 +1368,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkonditionen",
       "clefQuelle": "src/modules/lohn/repository.js:848"
@@ -1651,12 +1651,12 @@
    ]
   },
   {
-   "id": "2026-12-03|statistiker|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle",
+   "id": "2026-12-03|qm|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T18:14",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:780)",
@@ -1681,8 +1681,8 @@
     "beleg": null,
     "vorschlagMinuten": 330,
     "satzCentProStunde": 1800,
-    "akteur": "Jonas Reuter",
-    "rolle": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1694,12 +1694,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "lohnmonat",
      "anker": "ze-abr-speichern",
      "ort": "Lohn-Monat › Zeiterfassung"
@@ -1716,9 +1716,9 @@
      "zeile": "src/modules/zeitbefund/repository.js:1341",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "zeitbefund"
     }
    ],
@@ -1732,7 +1732,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abrechnungSetzen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente zeitbefundRepository.abrechnungSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -1746,7 +1746,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -1794,7 +1794,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -1829,7 +1829,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -6246,9 +6246,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1733)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1736)",
    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
-   "torOrt": "src/modules/antraege/repository.js:1733",
+   "torOrt": "src/modules/antraege/repository.js:1736",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abgezogenVon": "Lohnbuchhaltung",
@@ -8781,7 +8781,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:635 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -8863,7 +8863,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:952 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:953 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -8946,7 +8946,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:955 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -9034,7 +9034,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:622 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -9114,7 +9114,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:941 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -9269,7 +9269,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -9365,9 +9365,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:137)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:184)",
    "tor": "rechnungRepository.bestaetigen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:137",
+   "torOrt": "src/modules/ln/rechnungRepository.js:184",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "nr": "RE-VT2609-9001",
@@ -9379,9 +9379,9 @@
     "zrBis": "2026-12-09"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, la Zuordnung d'une facture sur un Kasten de novembre PASSE. Le FAIT à mesurer : l'entrée de la clé porte nach_abschluss: [\"2026-11\"] (l.213) et la ligne de Verlauf rechnung_zugeordnet porte details.nachAbschluss: [\"2026-11\"] et details.vermerk « nach Abschluss zugeordnet » (l.220) ; les cloches GF/Projektmanager partent comme avant",
+    "quelle": "src/modules/ln/rechnungRepository.js:220"
    },
    "lesen": [
     {
@@ -9399,11 +9399,9 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:85",
+     "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -9416,7 +9414,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.bestaetigen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.bestaetigen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -9438,9 +9436,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:184)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:234)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:184",
+   "torOrt": "src/modules/ln/rechnungRepository.js:234",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -9458,9 +9456,9 @@
     "anr": null
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, le lot sur un Leistungszeitraum qui touche novembre PASSE. Le FAIT à mesurer : chaque clé du lot porte nach_abschluss: [\"2026-11\"] (l.265) et la ligne de Verlauf rechnung_zeitraum_zugeordnet porte details.nachAbschluss: [\"2026-11\"] et details.vermerk « nach Abschluss zugeordnet » (l.271) ; une seule paire de cloches pour le lot",
+    "quelle": "src/modules/ln/rechnungRepository.js:271"
    },
    "lesen": [
     {
@@ -9478,11 +9476,9 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:85",
+     "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -9495,7 +9491,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.zeitraumZuordnen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.zeitraumZuordnen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -13445,9 +13441,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1721)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1724)",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
-   "torOrt": "src/modules/antraege/repository.js:1721",
+   "torOrt": "src/modules/antraege/repository.js:1724",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abzugIndex": 0,
@@ -13515,9 +13511,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1726)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1729)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/antraege/repository.js:1726",
+   "torOrt": "src/modules/antraege/repository.js:1729",
    "eingabe": {
     "checkinId": "{checkinId de M01, rendu par checkinBuchen}",
     "amNeu": "2026-11-26T11:50:00.000Z",
@@ -15158,7 +15154,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:620 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:621 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -15241,7 +15237,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:653 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -15313,7 +15309,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1089 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1090 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -15411,9 +15407,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:234)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:286)",
    "tor": "rechnungRepository.ablehnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:234",
+   "torOrt": "src/modules/ln/rechnungRepository.js:286",
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "nr": "RE-VT2609-9002",
@@ -15423,9 +15419,9 @@
     "grund": "Vorschlag passt nicht zum Leistungszeitraum des Kastens"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, le refus motivé d'un Vorschlag de novembre PASSE, sans motif de refus. Le FAIT à mesurer : l'entrée de la clé porte nach_abschluss: [\"2026-11\"] (l.313) et la ligne de Verlauf rechnung_vorschlag_abgelehnt porte details.nachAbschluss: [\"2026-11\"] et details.vermerk « nach Abschluss abgelehnt » (l.318)",
+    "quelle": "src/modules/ln/rechnungRepository.js:318"
    },
    "lesen": [
     {
@@ -15443,11 +15439,9 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:115",
+     "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -15460,7 +15454,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.ablehnen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.ablehnen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -15481,9 +15475,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:297)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:351)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:297",
+   "torOrt": "src/modules/ln/rechnungRepository.js:351",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "akteur": "<LN-Manager du Drehbuch>",
@@ -15492,9 +15486,9 @@
     "grund": "LAUF 4, essai : attribution de facture detachee apres la cloture de novembre"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, détacher la Rechnung d'un Kasten de novembre PASSE (le motif reste exigé). Le FAIT à mesurer : la clé disparaît de state:rechnungzuordnung et la ligne de Verlauf rechnung_zuordnung_aufgehoben porte details.nachAbschluss (les mois clos du Kasten et du Leistungszeitraum détaché, l.365) et details.vermerk « nach Abschluss aufgehoben » (l.370) ; une clé absente ne s'écrit pas (l.360)",
+    "quelle": "src/modules/ln/rechnungRepository.js:370"
    },
    "lesen": [
     {
@@ -15512,11 +15506,9 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:115",
+     "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -15529,7 +15521,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.aufheben daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.aufheben daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -19048,9 +19040,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:277)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:331)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:277",
+   "torOrt": "src/modules/ln/rechnungRepository.js:331",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "akteur": "<LN-Manager du Drehbuch>",
@@ -19059,9 +19051,9 @@
     "grund": "LAUF 4, essai : proposition de facture refusee rétablie apres la cloture de novembre"
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-    "quelle": "src/modules/ln/rechnungRepository.js:87"
+    "ergebnis": "ok",
+    "zaehlt": "28.10.2026 · Inhaber-Entscheid (EXT-05b, « erlauben, aber verfolgen ») : après la clôture de novembre du 03.12, rétablir un Vorschlag refusé d'un Kasten de novembre PASSE. Le FAIT à mesurer : la trace abgelehnt de la clé disparaît et la ligne de Verlauf rechnung_vorschlag_wiederhergestellt porte details.nachAbschluss: [\"2026-11\"] et details.vermerk « nach Abschluss wiederhergestellt » (l.345) ; une clé absente ne s'écrit pas (l.334)",
+    "quelle": "src/modules/ln/rechnungRepository.js:345"
    },
    "lesen": [
     {
@@ -19079,11 +19071,9 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:115",
+     "zeile": "src/modules/ln/rechnungRepository.js:112",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus",
-     "motif": "Monat {monat} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
-     "quelle": "src/modules/ln/rechnungRepository.js:87"
+     "ergebnis": "ok"
     }
    ],
    "deckt": [
@@ -19096,7 +19086,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit rechnungRepository.vorschlagWiederherstellen daté de novembre après la clôture : refus",
+   "text": "Carla Ihde écrit rechnungRepository.vorschlagWiederherstellen daté de novembre après la clôture : le mois clos est écarté, pas refusé",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -19975,12 +19965,12 @@
    }
   },
   {
-   "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
+   "id": "2026-12-03|qm|falscher-akteur|abschlussRepository.oeffnen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T22:23",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#abschlussRepository.oeffnen (src/modules/abschluss/repository.js:302)",
@@ -19989,8 +19979,8 @@
    "eingabe": {
     "monat": "2026-10",
     "grund": "LAUF 4, essai : réouverture d'octobre, refermé le soir même",
-    "akteur": "Jonas Reuter",
-    "rolle": "statistiker",
+    "akteur": "Qualitätsmanagement",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20003,12 +19993,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "qm",
      "schirm": "lohnmonat",
      "anker": "master-mois-reouvrir",
      "ort": "Lohn-Monat"
@@ -20025,9 +20015,9 @@
      "zeile": "src/modules/abschluss/repository.js:406",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "abschluss"
     }
    ],
@@ -20041,7 +20031,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente abschlussRepository.oeffnen : refus, l'action est absente de son écran",
+   "text": "Qualitätsmanagement (sans le droit) tente abschlussRepository.oeffnen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "lohnmonat",
     "anker": [
@@ -20060,7 +20050,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "qm"
      }
     }
    }
@@ -20094,7 +20084,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:monatsabschluss",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/abschluss/repository.js:361"
      },
      {
@@ -20131,7 +20121,7 @@
      "motif": "Monat ist nicht geschlossen",
      "quelle": "src/modules/abschluss/repository.js:307",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:monatsabschluss",
       "clefQuelle": "src/modules/abschluss/repository.js:361"
@@ -20837,7 +20827,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/lohn/repository.js:893"
      },
      {
@@ -20874,7 +20864,7 @@
      "motif": "Diese Kondition ist bereits zurückgenommen",
      "quelle": "src/modules/lohn/repository.js:882",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkonditionen",
       "clefQuelle": "src/modules/lohn/repository.js:893"
