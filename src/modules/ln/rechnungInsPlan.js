@@ -45,15 +45,15 @@ export async function rechnungImPlanSetzen(e, nr, reOn) {
  *  les deux choses. Rend `{ woche }`. */
 export async function rechnungZuordnenMitPlan({ e, nr, betrag = null, akteur, manuell = false }) {
   const vorher = ((await rechnungRepository.list()) || {})[e.key] || null;
-  await rechnungRepository.bestaetigen({ key: e.key, nr, betrag, akteur, baustelle: e.title, manuell });
+  await rechnungRepository.bestaetigen({ key: e.key, nr, betrag, akteur, baustelle: e.title, manuell, tage: e.tage });
   try {
     return { woche: await rechnungImPlanSetzen(e, nr, true) };
   } catch (err) {
     const grund = String((err && err.message) || err);
     try {
-      if (!vorher) await rechnungRepository.aufheben({ key: e.key, akteur, baustelle: e.title, grund: "Plan nicht gespeichert: " + grund });
+      if (!vorher) await rechnungRepository.aufheben({ key: e.key, akteur, baustelle: e.title, grund: "Plan nicht gespeichert: " + grund, tage: e.tage });
       else if (clean(vorher.nr) !== clean(nr) || String(vorher.betrag) !== String(betrag))
-        await rechnungRepository.bestaetigen({ key: e.key, nr: vorher.nr, betrag: vorher.betrag, akteur, baustelle: e.title, manuell: !!vorher.manuell });
+        await rechnungRepository.bestaetigen({ key: e.key, nr: vorher.nr, betrag: vorher.betrag, akteur, baustelle: e.title, manuell: !!vorher.manuell, tage: e.tage });
     } catch (zurueck) { console.warn("[ln] Zuordnung zurücksetzen", zurueck); }
     throw new Error(`${tt("Rechnung nicht zugeordnet — der Plan wurde nicht gespeichert:")} ${grund}`);
   }

@@ -15,3 +15,9 @@ Ce fichier n'existe que parce que GitHub refuse un draft PR sans commit : il ne 
 ## Ligne d'état
 
 - 2026-10-28 · branche posée sur `integration/r34` (`87e8f555a`).
+- 2026-10-28 · ② Monatssperre « erlauben, aber verfolgen » (`25fb98d91`) — Bank `ext05b-monatssperre-erlauben-und-verfolgen` 15/15.
+- 2026-10-28 · ① Gutschrift mindert den Erlös, nie zweimal (`ee5e91e9b`) — Bank `ext05b-gutschrift-mindert-erloes` 15/15.
+- 2026-10-28 · ③ Abgleich LN ↔ Rechnung : Erlös je Kasten aus `buildGeld` (`nurErloes`, 2,9 ms statt 65 ms auf VT2609),
+  Teilrechnungen nach Leistungszeitraum, Cent je Rechnung über alle Kästen, Dossier deckt Zeitraum gemeinsam,
+  Vermerk nach den Tagen des Kastens — Bänke `ext05b-abgleich-zeigt-das-geld-des-kastens` 8/8,
+  `ext05b-ende-zu-ende-abgleich-vt2609` 14/14 (13 rot ohne Fix).

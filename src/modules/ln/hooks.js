@@ -1121,7 +1121,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try {
         await rechnungRepository.ablehnen({ key: e.key,
           nr: e.vorschlag && e.vorschlag.nr, betrag: e.vorschlag && e.vorschlag.betrag,
-          akteur: ref.current.akteur, baustelle: e.title, grund: String(a.text || "").trim() });
+          akteur: ref.current.akteur, baustelle: e.title, grund: String(a.text || "").trim(), tage: e.tage });
       } catch (err) { toast && toast(String((err && err.message) || err), "err"); return; }
       zuordnungQ.refetch();
       verlaufQ.refetch();
@@ -1129,7 +1129,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     };
     // Re-proposer un Vorschlag refusé (retire la trace → redevient Vorschlag auto).
     const rechnungVorschlagWiederherstellen = async (e) => {
-      try { await rechnungRepository.vorschlagWiederherstellen({ key: e.key, akteur: ref.current.akteur, baustelle: e.title }); }
+      try { await rechnungRepository.vorschlagWiederherstellen({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, tage: e.tage }); }
       catch (err) { toast && toast(String((err && err.message) || err), "err"); return; }
       zuordnungQ.refetch();
       verlaufQ.refetch();
@@ -1176,7 +1176,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // laissait, sur un refus, un chantier sans facture au plan et une
       // Zuordnung intacte au magasin.
       try {
-        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim() });
+        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), tage: e.tage });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return;

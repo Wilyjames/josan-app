@@ -90,7 +90,8 @@ async function meldeZuordnung({ key, nr, betrag, baustelle, akteur }) {
 //
 //  Keine Tür verweigert also mehr ; jede fragt, WELCHE Lohnmonate des Gestes
 //  schon geschlossen sind — der Monat des Leistungszeitraums (von, bis) UND
-//  der des Kastens (Montag der Woche, `tagVonKey`, S161-1) — und schreibt sie
+//  der des Kastens (seine Tage, sonst der Montag der Woche, `tagVonKey`,
+//  S161-1) — und schreibt sie
 //  mit dem Wortlaut in den Verlauf (`details.nachAbschluss`, `details.vermerk`)
 //  und an die Zuordnung (`nach_abschluss`). Eine Antwort, die nicht kommt,
 //  ist kein Abschluss : sie vermerkt nichts.
@@ -133,6 +134,34 @@ function tagVonKey(key) {
   return montag ? isoDay(montag) : null;
 }
 
+// 28.10.2026 · EXT-05b — LES JOURS DU KASTEN, quand l'appelant les connaît
+// (`tage` : indices 0–6 depuis le lundi de la clé, `e.tage` du Abgleich).
+// Mesuré sur VT2609 : la semaine 30.11–06.12 commence en novembre ; un Kasten
+// qui n'y travaille que les 01. et 02.12 recevait « Lohnmonat 2026-11
+// geschlossen ». Sans `tage`, le lundi (`tagVonKey`), comme avant.
+function tageDesKastens(key, tage = null) {
+  const montag = montagVonWeekTag(String(key || "").split("|")[0]);
+  const idx = [...new Set((Array.isArray(tage) ? tage : []).map(Number))]
+    .filter((d) => Number.isInteger(d) && d >= 0 && d <= 6);
+  if (!montag || !idx.length) return [tagVonKey(key)];
+  return idx.map((d) => isoDay(new Date(montag.getFullYear(), montag.getMonth(), montag.getDate() + d)));
+}
+
+/** Chaque mois de [von, bis] (`YYYY-MM-01`) : un Leistungszeitraum sur trois
+ *  mois touche aussi celui du milieu. */
+function monateZwischen(von, bis) {
+  let a = String(von || bis || "").slice(0, 7), b = String(bis || von || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(a) || !/^\d{4}-\d{2}$/.test(b)) return [];
+  if (a > b) [a, b] = [b, a];
+  const out = [];
+  let [j, m] = a.split("-").map(Number);
+  while (`${j}-${String(m).padStart(2, "0")}` <= b && out.length < 120) {
+    out.push(`${j}-${String(m).padStart(2, "0")}-01`);
+    if (++m > 12) { m = 1; j += 1; }
+  }
+  return out;
+}
+
 function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: RECHNUNG_QK }); } catch { /* hors React */ }
 }
@@ -152,7 +181,7 @@ const _rechnungRepositoryRoh = {
    *  attribué au Kasten. La paire était déjà écrite dans la fiche d'ablehnen
    *  (« hin: rechnungRepository.bestaetigen ») ; elle se dit ici, à l'endroit
    *  où l'instrument la lit et la vérifie. Posée le 18.10.2026. */
-  async bestaetigen({ key, nr, betrag, akteur, baustelle, manuell = false, zrVon = null, zrBis = null }) {
+  async bestaetigen({ key, nr, betrag, akteur, baustelle, manuell = false, zrVon = null, zrBis = null, tage = null }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — la même facture, sur le même Kasten, pour le
     // même montant : rien à réécrire, et pas une seconde cloche à la
@@ -174,7 +203,7 @@ const _rechnungRepositoryRoh = {
       && String(altBest.betrag) === String(betrag)) return { zuordnung: z, rec: altBest };
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
     // Der Vorschlag 1:1 trägt keinen Zeitraum : der Kasten nennt den Monat.
-    const zuBest = await geschlosseneMonate(zrVon, zrBis, tagVonKey(key));
+    const zuBest = await geschlosseneMonate(...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage));
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
       bestaetigt: true, manuell: !!manuell,
@@ -224,7 +253,8 @@ const _rechnungRepositoryRoh = {
     });
     if (alleDa) return { zuordnung: z };
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
-    const zuZeitraum = await geschlosseneMonate(von, bis, ...keys.map(tagVonKey));
+    // Les Kästen du lot sont ceux dont un jour tombe dans [von, bis] : ses mois suffisent.
+    const zuZeitraum = await geschlosseneMonate(...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k))));
     const neu = { ...(z || {}) };
     const ts = new Date().toISOString();
     const perAnr = !!clean(anr);
@@ -253,7 +283,7 @@ const _rechnungRepositoryRoh = {
    *  pouvoir refuser »). N'attribue RIEN (ni rechnr ni RE) : marque le Vorschlag
    *  `abgelehnt` avec sa trace (abgelehnt_am/von) + un event_log. Le Vorschlag
    *  refusé peut être ré-attribué manuellement ou re-proposé plus tard. */
-  async ablehnen({ key, nr, betrag, akteur, baustelle, grund = "" }) {
+  async ablehnen({ key, nr, betrag, akteur, baustelle, grund = "", tage = null }) {
     // 17.09.2026 (Gate Sweep ⑤) — REFUSER UNE PROPOSITION SE MOTIVE. C'est la
     // règle de la maison depuis le 09.08 (« un refus exige son motif ») : la
     // proposition refusée reste visible, et celui qui la reprendra doit lire
@@ -273,7 +303,7 @@ const _rechnungRepositoryRoh = {
     if (altAb && altAb.abgelehnt) return { zuordnung: z, rec: altAb };
     // S161-1 : le mois du LUNDI, annee comprise (voir `tagVonKey`).
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
-    const zuAb = await geschlosseneMonate(tagVonKey(key));
+    const zuAb = await geschlosseneMonate(...tageDesKastens(key, tage));
     const ts = new Date().toISOString();
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
@@ -298,7 +328,7 @@ const _rechnungRepositoryRoh = {
   /** Re-proposition d'un Vorschlag refusé (retire la trace abgelehnt → l'entrée
    *  redevient un Vorschlag auto). Ne touche pas au rechnr (l'entrée refusée n'en
    *  a aucun). Le hook n'a rien à écrire côté semaine. */
-  async vorschlagWiederherstellen({ key, akteur, baustelle }) {
+  async vorschlagWiederherstellen({ key, akteur, baustelle, tage = null }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — rien à rétablir deux fois.
     if (!(z || {})[key]) return { zuordnung: z || {} };
@@ -307,7 +337,7 @@ const _rechnungRepositoryRoh = {
     // `ablehnen`.
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt, comme
     // `ablehnen` dont elle est le chemin de retour.
-    const zuWh = await geschlosseneMonate(tagVonKey(key));
+    const zuWh = await geschlosseneMonate(...tageDesKastens(key, tage));
     const neu = { ...(z || {}) };
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
@@ -318,7 +348,7 @@ const _rechnungRepositoryRoh = {
   },
 
   /** Annulation d'une Zuordnung (le hook retire rechnr + RE en parallèle). */
-  async aufheben({ key, akteur, baustelle, grund = "" }) {
+  async aufheben({ key, akteur, baustelle, grund = "", tage = null }) {
     // 17.09.2026 (Gate Sweep ⑤) — DÉTACHER UNE FACTURE SE MOTIVE : la Statistik
     // cesse de compter cet argent sur ce chantier, et le journal doit dire
     // pourquoi. Les trois appelants de la maison le passent (le
@@ -330,7 +360,9 @@ const _rechnungRepositoryRoh = {
     if (!(z || {})[key]) return { zuordnung: z || {} };
     // 16.10.2026 (BUGS-947 S161-2) — puis le verrou du mois (jusqu'au 28.10.2026).
     // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
-    const zuAuf = await geschlosseneMonate(tagVonKey(key));
+    // La Zuordnung qui se détache portait peut-être un Leistungszeitraum : ses mois aussi.
+    const alt = (z || {})[key] || {};
+    const zuAuf = await geschlosseneMonate(...monateZwischen(alt.zr_von, alt.zr_bis), ...tageDesKastens(key, tage));
     const neu = { ...(z || {}) };
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);

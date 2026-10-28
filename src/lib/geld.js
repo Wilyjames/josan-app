@@ -370,6 +370,10 @@ export function buildGeld(data,fin,opts){
       unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id,grund,
         von:r.von||null,bis:r.bis||null,imBereich:imBereich(r.von,r.bis,r.baustelle)});}}
     else forderungen.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",offen:+r.betrag||0,eingNetto:0,kunde:"",faellig:null,datum:r.datum||null,status:"offen",quelle:"manuell",id:r.id});});
+  // 28.10.2026 · EXT-05b — le Rechnungsabgleich ne lit que l'argent des
+  // factures : il s'arrête ici, avant le carburant et le Lohn (le gros du coût).
+  // Mêmes `erloes` et `erloesQuellen` que l'appel complet, au centime.
+  if(O.nurErloes)return{all,valid,erloes,erloesQuellen,unmatched,forderungen,F,rnOf,gutschriften:gut.liste};
   // ------------------------------------------------------------
   //  03.09.2026 (Q23 bis) — LE CARBURANT DE LA SEMAINE SE RÉPARTIT PAR JOUR
   //  DÈS QUE LE JOUR EST CONNU.

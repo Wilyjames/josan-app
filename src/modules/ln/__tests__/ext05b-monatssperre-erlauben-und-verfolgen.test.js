@@ -156,3 +156,39 @@ describe("der Verlauf liest den Vermerk", () => {
     expect(hooks).not.toMatch(/bestaetigen` refuse un mois clos/);
   });
 });
+
+describe("die Tage des Kastens, nicht nur sein Montag (VT2609, gemessen im Ende-zu-Ende-Banc)", () => {
+  // Die Woche 30.11–06.12 beginnt im November. B03 bi 16 arbeitet dort nur am 01. und 02.12.
+  const KEY_WECHSEL = "30.11-06.12.26|16";
+
+  it("⑫ mit `tage` [1, 2] (01.–02.12.) : kein Vermerk — der Kasten berührt den November nicht", async () => {
+    const r = await rechnungRepository.bestaetigen({ key: KEY_WECHSEL, nr: NR, betrag: 1, ...ort, tage: [1, 2] });
+    expect(r.rec.nach_abschluss).toBeUndefined();
+    expect(letztes().details.vermerk).toBeUndefined();
+  });
+
+  it("⑬ mit `tage` [0, 1] (30.11. dabei) : vermerkt ; ohne `tage` gilt der Montag wie bisher", async () => {
+    const r = await rechnungRepository.ablehnen({ key: KEY_WECHSEL, nr: NR, betrag: 1, ...ort, grund: "x", tage: [0, 1] });
+    expect(r.rec.nach_abschluss).toEqual(["2026-11"]);
+    await rechnungRepository.vorschlagWiederherstellen({ key: KEY_WECHSEL, ...ort });
+    expect(letztes().details).toMatchObject({ nachAbschluss: ["2026-11"] });
+  });
+
+  it("⑭ aufheben liest auch den Leistungszeitraum der Zuordnung, die geht ; der Lot liest von–bis, Monat in der Mitte inklusive", async () => {
+    geschlossene = new Set(["2026-10", "2026-11"]);
+    await rechnungRepository.bestaetigen({ key: KEY_DEZ, nr: NR, betrag: 5, ...ort, manuell: true, zrVon: "2026-10-28", zrBis: "2026-12-09", tage: [2] });
+    expect(zuordnung()[KEY_DEZ].nach_abschluss).toEqual(["2026-10", "2026-11"]);
+    await rechnungRepository.aufheben({ key: KEY_DEZ, ...ort, grund: "falsch", tage: [2] });
+    expect(letztes().details).toMatchObject({ nachAbschluss: ["2026-10", "2026-11"] });
+    await rechnungRepository.zeitraumZuordnen({ keys: [KEY_DEZ], nr: NR, betrag: 6, von: "2026-12-07", bis: "2026-12-09",
+      akteur: "LN-Management", baustellen: ["VT2609-B05 Darmstadt"] });
+    expect(zuordnung()[KEY_DEZ].nach_abschluss).toBeUndefined();
+  });
+
+  it("⑮ die Türen des Schirms reichen die Tage weiter (Hook, rechnungInsPlan)", () => {
+    const hooks = readFileSync(new URL("../hooks.js", import.meta.url), "utf8");
+    expect(hooks.match(/tage: e\.tage \}\)/g) || []).toHaveLength(3);
+    const plan = readFileSync(new URL("../rechnungInsPlan.js", import.meta.url), "utf8");
+    expect(plan.match(/tage: e\.tage \}\)/g) || []).toHaveLength(3);
+  });
+});
