@@ -237,7 +237,10 @@ describe("⑤ Ce que le correctif K7 (n°465) change ici", () => {
     const i1 = REPO_SRC.indexOf("if (altBest && altBest.bestaetigt");
     // 28.10.2026 · EXT-05b : la ligne du mois s'écrit `geschlosseneMonate(…)`
     // depuis l'Inhaber-Entscheid (le mois se note, il ne refuse plus).
-    const i2 = REPO_SRC.indexOf("const zuBest = await geschlosseneMonate(zrVon, zrBis, tagVonKey(key));");
+    // 28.10.2026 (2) · EXT-05b, Abgleich : ses arguments ont changé (les mois
+    // de toute la période, les jours du Kasten) — le banc lit le début de la
+    // ligne, l'ORDRE qu'il garde est le même.
+    const i2 = REPO_SRC.indexOf("const zuBest = await geschlosseneMonate(");
     expect(i1).toBeGreaterThan(0);
     expect(i2).toBeGreaterThan(i1);
     expect(REPO_SRC).toMatch(/n°465/);

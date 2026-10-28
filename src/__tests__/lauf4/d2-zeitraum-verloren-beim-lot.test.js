@@ -218,9 +218,13 @@ describe("④ Ce que la correction ne doit PAS changer", () => {
   // cette clause gardait reste vrai : la correction D2 (le Zeitraum du lot)
   // ne touche pas à la règle du mois. Avant : trois appels de
   // `rechnungMonatVerriegelt`, ["tag", "zrVon", "von"].
+  // 28.10.2026 (2) · EXT-05b, Abgleich — ADAPTÉE, datée : le lot donne sa
+  // période (tous ses mois) ; ses Kästen seulement sans période. Ses Kästen
+  // sont ceux dont un jour tombe dans la période (hooks.js#baustellenImZeitraum) :
+  // leur lundi ajoutait un mois que le lot ne touche pas (VT2609, 30.11–06.12).
   it("la règle du mois n'est pas touchée par D2 : le lot donne sa période ET ses Kästen au Vermerk", () => {
-    const appels = [...SRC.matchAll(/await geschlosseneMonate\(([^)]*\)?)\)/g)].map((m) => m[1].trim());
-    expect(appels).toContain("von, bis, ...keys.map(tagVonKey)");
+    const appels = [...SRC.matchAll(/await geschlosseneMonate\((.*)\);$/gm)].map((m) => m[1].trim());
+    expect(appels).toContain("...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k)))");
     expect(SRC).not.toMatch(/rechnungMonatVerriegelt/);
   });
 });

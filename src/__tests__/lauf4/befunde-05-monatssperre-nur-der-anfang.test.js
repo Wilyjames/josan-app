@@ -108,8 +108,12 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
     // n'affirme que l'EXISTENCE et l'ORDRE, qui sont le constat.
     // 28.10.2026 · EXT-05b — les trois lignes d'aujourd'hui : le garde est
     // devenu le lecteur du Vermerk (`geschlosseneMonate`), et il reçoit la FIN.
-    const zBest = l.findIndex((z) => z.includes("const zuBest = await geschlosseneMonate(zrVon, zrBis, tagVonKey(key));"));
-    const zZeit = l.findIndex((z) => z.includes("const zuZeitraum = await geschlosseneMonate(von, bis, ...keys.map(tagVonKey));"));
+    // 28.10.2026 (2) · EXT-05b, Abgleich — les arguments se lisent par
+    // `monateZwischen` (tous les mois de la période) et `tageDesKastens` (les
+    // jours du Kasten) : mesuré sur VT2609, le lundi de la semaine 30.11–06.12
+    // notait novembre pour un Kasten qui ne travaille qu'en décembre.
+    const zBest = l.findIndex((z) => z.includes("const zuBest = await geschlosseneMonate(...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage));"));
+    const zZeit = l.findIndex((z) => z.includes("const zuZeitraum = await geschlosseneMonate(...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k))));"));
     const zMon = l.findIndex((z) => z.includes('tage.map((t) => String(t || "").slice(0, 7))'));
     expect(zMon, "la réduction au mois a disparu").toBeGreaterThanOrEqual(0);
     expect(zBest, "le garde de bestaetigen a disparu").toBeGreaterThan(zMon);
@@ -125,8 +129,10 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
     // 28.10.2026 · EXT-05b — avant : « il ne donne toujours pas la FIN au
     // garde » (not.toMatch zrBis / bis). Depuis l'Inhaber-Entscheid, la FIN
     // est lue — pour le Vermerk, plus pour un refus.
-    expect(SRC).toMatch(/geschlosseneMonate\(zrVon, zrBis,/);
-    expect(SRC).toMatch(/geschlosseneMonate\(von, bis,/);
+    // 28.10.2026 (2) · Abgleich : la FIN passe par `monateZwischen` (le mois du
+    // milieu d'une période sur trois mois compte aussi).
+    expect(SRC).toMatch(/geschlosseneMonate\(\.\.\.monateZwischen\(zrVon, zrBis\)/);
+    expect(SRC).toMatch(/monateZwischen\(von, bis\)/);
     expect(SRC).not.toMatch(/rechnungMonatVerriegelt/);
   });
 
@@ -135,10 +141,21 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
   // ["tag", "zrVon", "von"], aucun `bis`, un seul argument de date. Aujourd'hui
   // le lecteur prend PLUSIEURS jours, et les deux portes de l'aller lui
   // donnent la FIN.
+  //
+  // 28.10.2026 (2) · EXT-05b, Abgleich — CLAUSE ADAPTÉE, datée. Le Kasten se dit
+  // par SES JOURS (`tageDesKastens`, le lundi seulement à défaut) aux quatre
+  // portes d'un Kasten ; le lot par sa période (ses Kästen sont, par
+  // construction, ceux dont un jour y tombe : hooks.js#baustellenImZeitraum),
+  // par ses Kästen sans période. `aufheben` lit aussi la période de la
+  // Zuordnung qui se détache. L'extraction lit l'appel jusqu'à la fin de sa
+  // ligne (les arguments portent eux-mêmes des parenthèses).
   it("le lecteur reçoit la fin de la période aux deux portes de l'aller, et le Kasten partout", () => {
-    const appels = [...SRC.matchAll(/await geschlosseneMonate\(([^)]*\)?)\)/g)].map((m) => m[1].trim());
-    expect(appels).toEqual(["zrVon, zrBis, tagVonKey(key)", "von, bis, ...keys.map(tagVonKey)",
-      "tagVonKey(key)", "tagVonKey(key)", "tagVonKey(key)"]);
+    const appels = [...SRC.matchAll(/await geschlosseneMonate\((.*)\);$/gm)].map((m) => m[1].trim());
+    expect(appels).toEqual([
+      "...monateZwischen(zrVon, zrBis), ...tageDesKastens(key, tage)",
+      "...(von || bis ? monateZwischen(von, bis) : keys.map((k) => tagVonKey(k)))",
+      "...tageDesKastens(key, tage)", "...tageDesKastens(key, tage)",
+      "...monateZwischen(alt.zr_von, alt.zr_bis), ...tageDesKastens(key, tage)"]);
     expect(SRC).toMatch(/async function geschlosseneMonate\(\.\.\.tage\) \{/);
   });
 });
