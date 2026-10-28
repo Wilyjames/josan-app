@@ -160,44 +160,37 @@ const amEnde = (page) => page.evaluate(() => Math.ceil(window.scrollY + innerHei
 // Mitte und unteren Ecken trifft die Zeile, nicht die Fußleiste (.mobbar) und nicht den J-Knopf — und der
 // Abstand von ihrer Unterkante bis zur Oberkante der Fußleiste ist am Scrollende höchstens 8 px (kein Puffer).
 function telefonEnde() {
-  // sichtbar = nicht in einem Vorfahren mit overflow abgeschnitten, nicht in einem zugeklappten details
-  const frei = (e, r) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
-    if (a.tagName === "DETAILS" && !a.open && !(e.closest("summary"))) return false;
-    const oy = getComputedStyle(a).overflowY; if (oy === "visible") continue; const q = a.getBoundingClientRect();
-    if (r.bottom > q.bottom + 1 || r.top < q.top - 1) return false; } return true; };
   const fest = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { const p = getComputedStyle(a).position; if (p === "fixed" || p === "sticky") return true; } return false; };
   // die Fußleiste : .mobbar (Dispo) oder die Reiterleiste der MA-Ansicht (.maapp > .tabbar) ; ohne Leiste nichts zu prüfen
   const leiste = [...document.querySelectorAll(".mobbar,.maapp>.tabbar")].find((e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.bottom >= innerHeight - 2 && getComputedStyle(e).position === "fixed"; });
   if (!leiste) return { fehlt: "keine Fußleiste" };
-  const oben = leiste ? leiste.getBoundingClientRect().top : innerHeight;
+  const oben = leiste.getBoundingClientRect().top;
   const wurzel = document.querySelector(".macontent") || document.querySelector(".content");
   if (!wurzel) return { fehlt: "kein Inhalt" };
-  // die letzte Zeile : das Element mit Text, dessen Unterkante am tiefsten liegt (Zeile = nächster Block)
-  let best = null; let bestUnten = -1e9;
-  for (const e of wurzel.querySelectorAll("*")) {
-    if (e.closest("[aria-hidden=true],.mobbar-platz") || fest(e)) continue;
-    if (![...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim()) && !/^(INPUT|BUTTON|SELECT|TEXTAREA)$/.test(e.tagName)) continue;
-    const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
-    const cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.opacity === "0") continue;
-    if (r.bottom > bestUnten && frei(e, r)) { bestUnten = r.bottom; best = e; }
+  // Was das Auge über der Leiste sieht : von ihrer Oberkante nach oben tasten (drei Spalten), bis ein Kasten
+  // des Inhalts getroffen wird — NICHT die Fläche von .content/.main selbst, NICHT ein fest stehendes Element.
+  const flaeche = (h) => h === wurzel || !wurzel.contains(h) || h.matches(".mobbar-platz");
+  let zeile = null; let y = oben - 1;
+  for (; y > oben - 400 && !zeile; y -= 2) for (const fx of [0.15, 0.5, 0.85]) {
+    const h = document.elementFromPoint(innerWidth * fx, y);
+    if (h && !flaeche(h) && !fest(h)) { zeile = h; break; }
   }
-  if (!best) return { fehlt: "keine Zeile" };
-  const zeile = best.closest("tr,li,.drow,.card,.ln-card,.antrag-row,.kf-item,.psa-row,button,label,[class*=zeile],[class*=row],[class*=item]") || best;
-  const r = zeile.getBoundingClientRect();
-  // Unterkante des tiefsten sichtbaren Kastens im Inhalt (die Karte um die Zeile zählt mit)
-  let unten = r.bottom;
-  for (const e of wurzel.querySelectorAll("*")) { if (e.closest("[aria-hidden=true],.mobbar-platz") || fest(e)) continue; const q = e.getBoundingClientRect(); if (q.height > 0 && q.width > 0 && q.bottom > unten && q.top < r.bottom + 400 && frei(e, q)) unten = q.bottom; }
-  const punkte = [[r.left + r.width / 2, (r.top + r.bottom) / 2], [r.left + 6, r.bottom - 3], [r.right - 6, r.bottom - 3]];
-  const treffer = punkte.map(([x, y]) => { const h = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 1, x)), Math.max(1, Math.min(innerHeight - 1, y)));
-    // verdeckt heißt : ein FEST stehendes Element (Fußleiste, J-Knopf, Leisten, Toasts) liegt darüber
-    return !h ? "nichts" : (zeile.contains(h) || !fest(h)) ? "" : (h.tagName.toLowerCase() + "." + String(h.className).trim().split(/\s+/).slice(0, 2).join(".") + (h.dataset.anker ? `[${h.dataset.anker}]` : "")); });
-  const name = zeile.tagName.toLowerCase() + "." + String(zeile.className).trim().split(/\s+/).slice(0, 2).join(".");
-  // der Außenabstand des tiefsten Kastens (die Karte) ist Layout, kein Puffer : er zählt nicht mit
-  let rand = 0; let tief = null;
-  for (const e of wurzel.querySelectorAll("*")) { if (e.closest("[aria-hidden=true],.mobbar-platz") || fest(e)) continue; const q = e.getBoundingClientRect(); if (q.height > 0 && Math.abs(q.bottom - unten) < 1) { tief = e; break; } }
-  for (let a = tief; a && a !== wurzel; a = a.parentElement) rand = Math.max(rand, parseFloat(getComputedStyle(a).marginBottom) || 0);
+  if (!zeile) return { fehlt: "kein Inhalt über der Leiste" };
+  // der Kasten, dessen Unterkante getroffen wurde : vom Treffer aufwärts der äußerste, der dort endet
+  let kasten = zeile;
+  for (let a = zeile.parentElement; a && a !== wurzel; a = a.parentElement) { const q = a.getBoundingClientRect(); if (Math.abs(q.bottom - kasten.getBoundingClientRect().bottom) < 2) kasten = a; }
+  const r = kasten.getBoundingClientRect();
+  let rand = 0; for (let a = kasten; a && a !== wurzel; a = a.parentElement) rand = Math.max(rand, parseFloat(getComputedStyle(a).marginBottom) || 0);
+  // verdeckt : an Mitte und unteren Ecken der sichtbaren Unterkante trifft der Finger ein FEST stehendes Element
+  const yu = Math.min(r.bottom, oben) - 3;
+  const punkte = [[r.left + r.width / 2, yu], [r.left + 6, yu], [r.right - 6, yu]];
+  const treffer = punkte.map(([x, yy]) => { const h = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 1, x)), Math.max(1, yy));
+    return !h || !fest(h) || h === leiste || leiste.contains(h) && r.bottom <= oben + 1 ? "" : (h.tagName.toLowerCase() + "." + String(h.className).trim().split(/\s+/).slice(0, 2).join(".") + (h.dataset.anker ? `[${h.dataset.anker}]` : "")); });
+  if (r.bottom > oben + 1) treffer.push(`Fußleiste (${Math.round(r.bottom - oben)} px darunter)`);
+  const name = kasten.tagName.toLowerCase() + "." + String(kasten.className).trim().split(/\s+/).slice(0, 2).join(".");
   const scrollt = document.scrollingElement.scrollHeight > innerHeight + 2;
-  return { name, abstand: Math.round(oben - unten - rand), scrollt, verdeckt: treffer.filter(Boolean), amEnde: Math.ceil(scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4 };
+  return { name, abstand: Math.round(oben - Math.min(r.bottom, oben) - rand), scrollt, verdeckt: treffer.filter(Boolean),
+    amEnde: Math.ceil(scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4 };
 }
 
 async function telefonPruefen(page, vp) {
@@ -211,7 +204,6 @@ async function telefonPruefen(page, vp) {
   if (t.verdeckt.length) aus.push(`letzte Zeile ${t.name} am Ende verdeckt von ${[...new Set(t.verdeckt)].join(", ")}`);
   if (!t.amEnde) aus.push(`Seitenende am Telefon nicht erreicht (letzte Zeile ${t.name})`);
   if (t.scrollt && t.abstand > 8) aus.push(`unter der letzten Zeile ${t.name} ${t.abstand} px bis zur Fußleiste (höchstens 8)`);
-  if (t.abstand < -1) aus.push(`letzte Zeile ${t.name} reicht ${-t.abstand} px unter die Fußleiste`);
   return aus;
 }
 
