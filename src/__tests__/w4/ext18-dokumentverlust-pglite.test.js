@@ -6,7 +6,7 @@
 //  `dokumentAblage.nachfuehren` / `versionAnlegen` (ablage.js) :
 //  `sSet(DOKUMENTE_KEY, setze(await lies(), neu), nurDok(neu))`.
 //
-//  LE CHEMIN (Datei:Zeile sur 2168e92e2) :
+//  LE CHEMIN (Datei:Zeile sur 2168e92e2 ; supabase.js +11 sur 7b6f59890) :
 //   ① storage.js:741  `MEM[key]=val` — la mémoire de l'onglet garde la liste
 //      de SA dernière écriture ; une lecture réussie ne la met pas à jour.
 //   ② storage.js:433/437  lecture tombée (réseau, borne de 30 s sur une clé
@@ -15,15 +15,15 @@
 //   ③ storage.js:754  la version garée revient ; supabase.js:803
 //      `dokument_setzen` pose la fiche seule dans la liste DU SERVEUR (aucune
 //      perte ici) …
-//   ④ … mais supabase.js:897 (P5a) range dans le tampon de lecture la liste
+//   ④ … mais supabase.js:894-901 (P5a) range dans le tampon de lecture la liste
 //      DE L'ONGLET sous la version neuve du serveur (« dont la relecture
 //      normalisée est celle du serveur » : faux ici). Le tampon est EMPOISONNÉ :
-//      chaque relecture (`version=neq.<v>`, supabase.js:875) rend 0 ligne et
+//      chaque relecture (`version=neq.<v>`, supabase.js:879) rend 0 ligne et
 //      ressert la vieille liste, tant que personne d'autre n'écrit.
 //   ⑤ la première écriture de la clé ENTIÈRE avec la bonne version — ici le
 //      rejeu de la file (storage.js:1403, `window.storage.set` sans `teil`)
 //      après un échec passager de la porte ; ou le repli setTeil→set
-//      (supabase.js:810) — passe le CAS et écrit la vieille liste. Le
+//      (supabase.js:809) — passe le CAS et écrit la vieille liste. Le
 //      miroir (kvs_dokumente) efface les lignes absentes.
 //  DONNÉES INVENTÉES.
 // ============================================================
