@@ -40,7 +40,12 @@ beforeAll(async () => {
   await roh("insert into auth.users (id, email) values ($1, 'ma1@ext04n.test')", [MA1]);
   await roh("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'ma1@ext04n.test', 'mitarbeiter', 'ma-1', 'Anna Muster')", [MA1]);
   await roh("insert into public.app_state (key, value, version) values ($1, $2, 3)", ["chat:konv:" + KONV,
+    // 28.10.2026 · train-r35 : seit Los D (20261029180600, E3 « chat:konv:* nur bei
+    // Beteiligung ») liest die MA-Sitzung einen Faden nur, wenn sie beteiligt ist. Anna ist es
+    // über eine eigene, frühere Nachricht (c0). Die fremden, UNGELESENEN Nachrichten (c1, c2)
+    // und die Zusicherung „das Netz liest nur“ bleiben gleich.
     JSON.stringify({ messages: [
+      { id: "c0", vonId: "ma-1", vonName: "Anna Muster", text: "Bin unterwegs", ts: "2026-10-28T08:59:00Z", gelesenVon: ["ma-1"] },
       { id: "c1", vonId: "ma-2", vonName: "Bert Beispiel", text: "Wo bist du?", ts: "2026-10-28T09:00:00Z", gelesenVon: [] },
       { id: "c2", vonId: "ma-3", vonName: "Cora Test", text: "Material fehlt", ts: "2026-10-28T09:01:00Z", gelesenVon: [] }] })]);
   const ls = new Map();
@@ -92,7 +97,7 @@ describe("EXT-04 · CH1 · das 3-s-Netz macht nur GET", () => {
     G.protokoll.length = 0;
     for (let i = 0; i < 5; i++) {
       const liste = await CHAT.nachrichten(KONV);
-      expect(liste.map((m) => m.id)).toEqual(["c1", "c2"]);
+      expect(liste.map((m) => m.id)).toEqual(["c0", "c1", "c2"]);
     }
     await ruhe();
     expect(G.protokoll.length, "das Netz hat gar nicht gelesen").toBeGreaterThan(0);
