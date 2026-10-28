@@ -78,3 +78,21 @@ davon ≈ 58 % `tabellen` (Anteil wie Staging), plus **3 Tage `state:eventlog_ar
   ohne-Geste (Sentinelle dort behoben; diese drei stehen noch in dieser Messung).
 - 0 Schreibungen ohne Geste bei allen 15 Dispo-Profilen.
 
+## (3) lnb öffnet LNW-Vorbereitung → 0 Schreibungen
+
+Écran-Test auf Staging **3.3.1**: Öffnen der LNW-Vorbereitung (lnb) ändert „geändert am/von (00:19 · p-rolle-lnb)“,
+10 Schreibungen ohne Geste.
+
+- **Bank** (lokale Kopie mit `--klick "Leistungsnachweise>LNW-Vorbereitung"`: Ansicht öffnen, dann den Reiter;
+  Schreibungen je Schritt, 3 s Ruhe): **0 Schreibungen** beim Boot, beim Öffnen der Ansicht und beim Reiter, für lnb
+  und master, auf der Standard-Welt und auf der Prod-Welt, auf `fix/r35-perf` — und auch auf dem Stand **vor 3.4**
+  (`e170fc895`). Die Komponenten (`LnManagementView`, `LnwTab`, `LnwVorbereitung`) haben keinen schreibenden Effekt.
+- **Deutung**: Das Staging-Muster (Autor = wer schaut, Zeit = Öffnen, eine Version je Dokument) ist das des planFolgers
+  beim Laden (2 s nach dem Plan) vor 3.4: Er legte eine Version an, sobald die Ableitung vom gespeicherten Dokument
+  abwich, im Namen der schauenden Person. Die Bank-Dokumente weichen nicht ab, darum dort 0 auch vor 3.4.
+  Behoben in 3.4 (`64a8f131b`: nur nach echter Planänderung, Autor/Zeit der Änderung; „geöffnet“ einmal je Tab
+  `41057471d`), gehalten von r34-planfolger-nur-planaenderung ① (3 Öffnungen bei abweichender Ableitung: 0
+  Schreibungen, rot ohne Korrektur) und in 3.5 auf Köpfen von r35-planfolger-auf-koepfen ①.
+- **Offen**: Bestätigung auf Staging nach Deploy von 3.4 (Écran-Test: lnb öffnet LNW-Vorbereitung → 0 Nicht-GET).
+  Kein neuer Code in (3).
+
