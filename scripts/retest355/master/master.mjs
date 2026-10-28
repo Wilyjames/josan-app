@@ -1,5 +1,22 @@
 #!/usr/bin/env node
 // ============================================================
+// PHASE A · Konto 3 (Zweig ext/retest355-master-k3) — Stand: Selektoren gegen ext/train-r355 @ ca84a2623 gelesen, Trockenlauf lokal in Worktree dieses Kopfes
+//  Bestätigt im Code: kasten.duplizieren (App.jsx:9982), Dialog « Baustellenkasten duplizieren? » (8507), Garde-Toast DUPLIZIEREN_VERALTET (lib/duplikationFrisch.js:21, App.jsx:8515),
+//   postfach.gleicher-tag (BaustellenPostfach.jsx:562), papierkorb-zeile/-wiederherstellen/-domaene (EXT-21), Aktion papierkorb_wiederhergestellt (modules/papierkorb/logic.js:22),
+//   Knopf « Stammdaten und Löhne abgleichen » (DiagnoseView.jsx:1294).
+//  Trockenlauf lokal: ① NICHT MÖGLICH (PGlite-Double hat keine Testwoche), ② NICHT MÖGLICH (dito), ③ 2/2 GRÜN. Echte Läufe erst mit START auf Staging.
+//  Trockenlauf ④ lokal: NICHT MÖGLICH (Tab « Funktionen » im Double nicht gefunden — Selektor ungeprüft bis START).
+//  Neu: ④ Funktionsliste Stammdaten › Funktionen bei 390 scrollbar bis zum Ende (EXT-24 A) — Selektor der Liste nicht aus dem Code ablesbar, daher allgemein (Tab « Funktionen », scrollbarer Vorfahr).
+//  Kollisions-Garde (ABLAUF, braucht zweite Sitzung/Telefon-Kontext; Skript löst NICHT selbst aus):
+//    1. Sitzung A (Desktop, master) öffnet die Testwoche « RETEST 3.5.5 », Plan sichtbar, noch nichts gedrückt.
+//    2. Sitzung B (zweiter Kontext, 390 × 844, gleiches Konto): gleiche Testwoche, am Test-Kasten eine Kleinigkeit ändern (z. B. Titel-Zusatz « B »), speichern lassen.
+//    3. Sitzung A SOFORT (ohne Neuladen) kasten.duplizieren → « Duplizieren » bestätigen.
+//    4. Erwartet: Toast « Die Woche wurde inzwischen geändert … Es wurde nichts dupliziert. », Kästenzahl unverändert, kein Verlauf-/Schreibaufruf der Kopie.
+//    5. Danach Neuladen in A und erneut duplizieren → Kopie entsteht (Gegenprobe). Titel-Zusatz in B zurücknehmen.
+//  Offen bis START: Testwoche in VT2609 mit Baustellentitel « RETEST 3.5.5 » (#20 6480795172); Schalter (chat:bilanz, outbox_idb, archive_auf_abruf) legt nur der Deploy-Agent um.
+//  UNBERÜHRT/UNGEPRÜFT: Dashboards-Reset, « 🗑 Baustelle ».
+// ============================================================
+// ============================================================
 // OFFEN FÜR START (Vorbereitung Phase A, nur aus dem Code gelesen — Staging nicht berührt)
 //  ① Woche duplizieren = Kasten duplizieren (EXT-26 @ aa7115e17): data-anker kasten.duplizieren, Dialog « Baustellenkasten duplizieren? »,
 //     Kollisions-Garde (Toast « Die Woche wurde inzwischen geändert … Es wurde nichts dupliziert. ») nur mit zweitem Gerät auslösbar → VORSCHLAG, bestätigt START.
@@ -130,6 +147,31 @@ export async function diagnoseLesequelle(s) {
 }
 const geh2 = async (page) => (await gehErsten(page, ["stamm"])) !== null;
 
+// ---------- ④ Funktionsliste bei 390 (EXT-24 Option A) ----------
+export async function funktionslisteTelefon() {
+  const P = "Stammdaten › Funktionen bei 390 (EXT-24 A)";
+  const s = await sitzung(rolle, "telefon");
+  try {
+    const { page } = s;
+    if (!(await geh2(page))) return nichtMoeglich(P, "Stammdaten öffnen", "kein Menüeintrag stamm (bei 390 evtl. hinter dem Menü-Knopf)");
+    await page.waitForTimeout(1500);
+    if (!(await klick(page, /^Funktionen$/i))) return nichtMoeglich(P, "Tab « Funktionen » öffnen", "kein Knopf « Funktionen » sichtbar");
+    await page.waitForTimeout(1200);
+    // Letzter Eintrag der Liste = letztes Listenelement im Hauptbereich; scrolle Seite und alle scrollbaren Vorfahren nach unten, dann prüfe, ob er im Sichtfeld liegt.
+    const r = await page.evaluate(async () => {
+      const kand = [...document.querySelectorAll("main li, main tr, main [data-funktion], [role=main] li, [role=main] tr")].filter((e) => e.offsetParent !== null);
+      const letzter = kand[kand.length - 1];
+      if (!letzter) return { ok: false, grund: "keine Listenelemente gefunden" };
+      const ketten = []; for (let e = letzter.parentElement; e; e = e.parentElement) { const o = getComputedStyle(e).overflowY; if ((o === "auto" || o === "scroll") && e.scrollHeight > e.clientHeight + 2) ketten.push(e); }
+      for (let i = 0; i < 6; i++) { for (const e of ketten) e.scrollTop = e.scrollHeight; window.scrollTo(0, document.documentElement.scrollHeight); await new Promise((r) => setTimeout(r, 250)); }
+      const b = letzter.getBoundingClientRect();
+      return { ok: b.bottom <= innerHeight + 2 && b.top >= 0, n: kand.length, bottom: Math.round(b.bottom), vh: innerHeight, scrollbare: ketten.length };
+    });
+    pruefe(r.ok, P, "Funktionsliste bei 390 bis zum Ende scrollbar (letzter Eintrag im Sichtfeld)", rolle, JSON.stringify(r));
+    await beleg(page, "04-funktionen-390", "body");   // VT2609: Funktionsnamen sind Stammdaten, keine Personendaten
+  } finally { await s.schliessen(); }
+}
+
 export async function lauf() {
   const s = await sitzung(rolle);
   try {
@@ -137,6 +179,7 @@ export async function lauf() {
     await punkt("Papierkorb Wochenplan (EXT-21)", () => papierkorbWochenplan(s));
     await punkt("Diagnose › Lesequelle (EXT-33 S02)", () => diagnoseLesequelle(s));
   } finally { await s.schliessen(); }
+  await punkt("Stammdaten › Funktionen bei 390 (EXT-24 A)", () => funktionslisteTelefon());
 }
 
 if (istHaupt(import.meta.url)) {
