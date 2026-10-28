@@ -33,7 +33,7 @@ describe("EXT-28 · messung.mjs — dokumente_anteile", () => {
       const rows = (await db.query(ABFRAGEN.dokumente_anteile)).rows;
       const z = Object.fromEntries(rows.map((r) => [r.schluessel, r]));
       expect(Object.keys(z).sort()).toEqual(["demo:state:dokumente", "state:dokumente"]);
-      expect(Number(z["state:dokumente"].bytes)).toBe(Buffer.byteLength(wert));
+      expect(Number(z["state:dokumente"].bytes)).toBe(new TextEncoder().encode(wert).length);
       expect(Number(z["state:dokumente"].bilder)).toBe(2);
       expect(Number(z["state:dokumente"].bilder_bytes)).toBe(b1.length + b2.length);
       expect(Number(z["demo:state:dokumente"].bilder)).toBe(0);
