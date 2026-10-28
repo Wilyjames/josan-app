@@ -1031,7 +1031,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined){
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
   o[key]={json,ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
-  if(konto)o[key].konto=konto;if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+  if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
   return ausstandSchreiben(o);
 }function ausstandEntfernenMerken(key,ent){const o={...ausstandLesen()};if(!o[key])return;const alt=o[key].entfernen;o[key]={...o[key],entfernen:{ids:[...new Set([...(alt?alt.ids:[]),...ent.ids])],grund:ent.grund!=null?ent.grund:alt?alt.grund:null}};ausstandSchreiben(o);}   // 3.5.4 (Listen-Wache) : la file garde les entrées annoncées — le rejeu repart par la geste, jamais par une écriture entière qui perd
 // 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
@@ -1386,7 +1386,7 @@ async function ausstandSendenIntern(){
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
     if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
-    try{
+    try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même (fin du fichier)
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
       // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
       // (supabase.js l.113) : l'envoi retombait sur l'`upsert` INCONDITIONNEL
@@ -2499,4 +2499,37 @@ export async function teilErneutSenden(){
   for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0};n=true;}
   if(n)ausstandSchreiben({...o});
   return ausstandSenden();
+}
+
+// ============================================================
+//  28.10.2026 · EXT-33 · S03 (Audit 26.10 ; Koordinator #20, point 6) —
+//  L'INTENTION D'ÉCRITURE ET SA QUITTANCE. Schalter `v2:schreib_quittung`
+//  (localStorage, "1" = allumé), ÉTEINT par défaut : éteint, aucune intention ne naît
+//  (aucun en-tête) et `quittungErledigt` ne demande rien — le chemin
+//  d'aujourd'hui, à l'identique.
+//  Allumé : chaque écriture de la file porte une intention stable (`intent`, née
+//  au dépôt dans `ausstandMerken`), envoyée à `app_state` en en-tête (supabase.js) ; le
+//  serveur pose la quittance DANS LA TRANSACTION de l'écriture
+//  (20261030400100). Une écriture dont la réponse s'est perdue (borne de 30 s,
+//  réseau) reste en file comme aujourd'hui ; AVANT de la rejouer, on demande
+//  « est-elle arrivée ? ». Oui : la version du serveur est reprise, l'entrée
+//  sort de la file — plus de rejeu qui tombe sur SA PROPRE écriture et se dit
+//  « Kollision ». Non, ou question sans réponse : le rejeu d'aujourd'hui.
+//  Banc : __tests__/ext33-s03-schreib-quittung.test.js
+// ============================================================
+const SCHREIB_QUITTUNG_SCHALTER="v2:schreib_quittung";
+function schreibQuittungAn(){try{return typeof localStorage!=="undefined"&&localStorage.getItem(SCHREIB_QUITTUNG_SCHALTER)==="1";}catch{return false;}}
+function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
+// L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
+intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
+import { intentQuelleSetzen } from "./schreibIntent.js";
+async function quittungErledigt(key,e){
+  if(!schreibQuittungAn()||!e||!e.intent||typeof window==="undefined"||!window.storage||typeof window.storage.quittung!=="function")return false;
+  let q;try{q=await window.storage.quittung(e.intent);}catch{return false;}
+  if(!q||q.angekommen!==true||q.key!==key)return false;
+  versionen.set(key,{da:true,v:q.version!=null?Number(q.version):null});
+  if(MEM[key]!==undefined&&JSON.stringify(MEM[key])===e.json)memVersion.set(key,versionen.get(key).v);
+  spiegelStandMerken(key,versionen.get(key));
+  ausstandErledigt(key,e.json);rejeuMelden(key,e.json);
+  return true;
 }
