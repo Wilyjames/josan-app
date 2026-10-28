@@ -74,6 +74,9 @@ const APP = `http://bank.staging.localhost:${PORT}/`;
 const groessen = arg("groessen") ? JSON.parse(fs.readFileSync(arg("groessen"), "utf8")) : {};
 const { db } = await weltBauen({ groessen, prodLage: WAECHTER && arg("prod-lage", "ja") !== "nein", log: (s) => console.error("[welt] " + s), lesetuer: arg("lesetuer", "") === "staging" ? LESETUER_STAGING : null, ma: Number(arg("ma", 0)), geburtstag: process.argv.includes("--geburtstag") });
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
+// R3.5.1 (RETEST B7, kaskade_journal) : `--kaskade` — deux cascades OUVERTES comme en Prod (fsg-bruchsal, test), dernière reprise il y a 2 jours.
+if (flag("kaskade")) { const vor = new Date(Date.now() - 2 * 864e5).toISOString(); const e = (ziel) => ({ id: "baustelle_geloescht:" + ziel, art: "baustelle_geloescht", wer: "bank", drole: "master", grund: null, ziele: [ziel], zweige: ["plan", "tabellen"], erledigt: {}, fehler: {}, offen: true, versuche: 1, begonnenAm: vor, letzterVersuchAm: vor, wiederaufnahmen: 3, letzteWiederaufnahmeAm: vor, details: null });
+  await db.query(`insert into public.app_state (key, value, version) values ('state:kaskade_journal', $1, 9000) on conflict (key) do update set value = excluded.value, version = excluded.version`, [JSON.stringify([e("fsg-bruchsal"), e("test")])]); }
 
 // Welche RPCs schreiben? volatile und nicht nach Lesen benannt.
 const fnInfo = new Map((await db.query(`select p.proname, p.provolatile from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows.map((r) => [r.proname, r.provolatile]));
