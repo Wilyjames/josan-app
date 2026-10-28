@@ -57,6 +57,7 @@ import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
 import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js";
+import { istBuero } from "../einsatzbereich.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -921,7 +922,7 @@ export function tagesAntwort(p, welt) {
   // décidé), et des Anträge non lus ne retirent personne non plus.
   const weg = new Set((abwesend || []).filter((x) => x.genehmigt).map((x) => x.name.toLowerCase()));
   const frei = liste === null ? null : liste
-    .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten)
+    .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten && !istBuero(m))   // EXT-15 : Büro-Personal ist nie « frei für die Baustelle »
     .map((m) => txt(m.name)).filter((n) => !drin.has(n.toLowerCase()) && !weg.has(n.toLowerCase()));
   // Wortlaut 323 (« erweitern les question qu on peut poser ») et
   // Wortlaut 327 — QUI PEUT TRAVAILLER, au-delà de ce qui est planifié : pour

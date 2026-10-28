@@ -53,6 +53,7 @@ import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
 import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
 import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx";
+import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal wohnt nicht auf Montage
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
@@ -311,7 +312,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
       {alleGeladen && seg === "entscheidung" &&
         <UnterkunftEntscheidung faelle={mitElBerechtigung(faelleMitVerbund, { marken: qEl.isSuccess ? qEl.data : null, dossiers: qEnt.isSuccess ? qEnt.data : null })} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
-          mitarbeiterNamen={(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
+          mitarbeiterNamen={baustellenPersonal(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
           baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
           /* Wortlaut 271 : les adresses de BAUSTELLE (jamais un domicile) pour
              dire « près de », le Tank engagé et le plan pour le bilan. */

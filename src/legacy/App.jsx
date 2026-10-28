@@ -291,7 +291,7 @@ import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, se
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
-import { mitarbeiterAlphabetisch } from "../lib/stammdaten.js";
+import { mitarbeiterAlphabetisch } from "../lib/stammdaten.js"; import { baustellenPersonal } from "../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal fehlt in den Baustellen-Auswahlen
 // 03.09.2026, agents — R22 · A10, second volet du n°168 : `verwaisteLohnsaetze`
 // (lib/stammdaten.js:80) savait déjà NOMMER les salaires sans porteur, et son
 // propre commentaire disait servir « à DIRE ce qu'un magasin traîne déjà » —
@@ -7148,7 +7148,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const[loeschtBi,setLoeschtBi]=useState(null);
   const[filters,setFilters]=useState({status:"",kunde:"",ma:"",funktion:"",auto:false});
   const[filterOpen,setFilterOpen]=useState(false);
-  const maNames=data.stammdaten.mitarbeiter.map(m=>m.name);
+  const maNames=baustellenPersonal(data.stammdaten.mitarbeiter).map(m=>m.name);   // EXT-15 : Büro-Personal steht nicht zur Wochenplan-Auswahl (bestehende Einsätze bleiben sichtbar)
   const kundenStamm=useMemo(()=>[...new Set((data.stammdaten.kunden||[]).map(clean).filter(Boolean))],[data.stammdaten.kunden]);
   const kundeMerken=(v)=>{const n=clean(v);if(!n||kundenStamm.some(k=>k.toLowerCase()===n.toLowerCase())||!setStammdaten)return;
     setStammdaten({...data.stammdaten,kunden:[...kundenStamm,n]});toast&&toast(`✓ ${n} · ${tt("Kunde zu Stammdaten hinzugefügt")}`);};
@@ -10156,7 +10156,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               // Depuis l'ordre du CEO, le blocage est pro Funktion : on demande
               // donc a la porte ce que la Schicht a reellement besoin de tenir.
               const schichtFunktionen=[...new Set(personen.map(pp=>clean(pp.funktion)).filter(Boolean))];
-              const ersatz=dd?(data.stammdaten.mitarbeiter||[])
+              const ersatz=dd?baustellenPersonal(data.stammdaten.mitarbeiter||[])   /* EXT-15 : kein Büro-Personal als Ersatz auf der Baustelle */
                 .filter(m=>clean(m&&m.name))
                 .filter(m=>!(dayCount[namensSchluessel(m.name)+"|"+d]>0)
                   &&(schichtFunktionen.length
@@ -16427,7 +16427,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const kfg=useMemo(()=>normLohnKonfig(kf.konfig),[kf.konfig]);
   const katsJeMa=useMemo(()=>{
     const map=new Map();
-    for(const ma of sd.mitarbeiter||[]){
+    for(const ma of baustellenPersonal(sd.mitarbeiter||[])){   /* EXT-15 : Urlaub/Krank/Feiertag des Büro-Personals laufen über Lohn › Büro, nie über den Baustellen-Lohn */
       if(!ma||!ma.name)continue;
       const kats=kategorienAusDaten({monat:mk,ma,antraege:antraege||[],
         schulungen:(vwLohn&&vwLohn.schulungen)||[],

@@ -62,6 +62,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // ============================================================
 const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slice(2, 12); const neuerBelegRuf = () => "r-uk-beleg-" + Math.random().toString(36).slice(2, 12);   // 26.10 : la même garde pour « Einquartieren »
 
+import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm, mieteAnzeige, mitVorlaeufigenBelegungen, offeneVorlaeufige, vertragsZeitraum,
@@ -408,7 +409,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
         <span className="sec-t">{tt("UNTERKÜNFTE")} ({unterkuenfte.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einstellbar, Namen frei schreibbar), und der Miet-Zahlungsstand Monat für Monat. Die 🏠-Spalte der Einsatztabelle zeigt und setzt die Belegung je Tag; die Mieten steigen automatisch zu den Kosten des Statistikers auf.")}</div>
-        <datalist id="uk-manames">{mitarbeiter.map((m) => <option key={m.id} value={m.name} />)}</datalist>
+        <datalist id="uk-manames">{baustellenPersonal(mitarbeiter).map((m) => <option key={m.id} value={m.name} />)}</datalist>
         {/* C-10 — la ligne d'alerte a mené ICI. On le DIT, avec le nom, et
             on laisse la porte de sortie ouverte. Une maison entre-temps
             supprimée ne vide pas l'écran : la liste entière revient. */}

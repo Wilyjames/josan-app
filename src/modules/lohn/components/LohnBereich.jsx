@@ -132,6 +132,7 @@ import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
 import { mitarbeiterVerlaufDokument } from "../export.js";
+import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -331,7 +332,7 @@ export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, ei
     const map = new Map();
     const schulungen = (verwaltung && verwaltung.schulungen) || [];
     const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
-    for (const ma of ((sd && sd.mitarbeiter) || [])) {
+    for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {   // EXT-15 : Büro-Personal → Lohn › Büro
       const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen, feiertage, einsaetze, sd });
       if (kats.length) map.set(namensSchluessel(ma.name), kats);
     }

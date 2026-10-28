@@ -31,7 +31,6 @@
 // ============================================================
 import { clean, gleicherName } from "./format.js";
 import { heuteIso } from "./dates.js";
-import { datevPnrSpeichern } from "./datevPersonalnr.js";
 import { tt } from "../i18n.js";
 
 export const EINSATZBEREICHE = Object.freeze(["baustelle", "buero"]);
@@ -67,52 +66,8 @@ export function istBueroName(sd, name) {
   return !!m && istBuero(m);
 }
 
-const istTag = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ""))
+export const istTag = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ""))
   && !isNaN(new Date(String(v) + "T12:00:00"));
-
-// ------------------------------------------------------------
-//  ANLEGEN / BEARBEITEN — die Fiche des Büro-Personals.
-// ------------------------------------------------------------
-/** Prüft die Fiche-Felder. `null` = in Ordnung, sonst der Satz.
- *  `felder` : { name, eintritt, austritt, datevPersonalnr, urlaubTage }. */
-export function bueroFicheFehler(sd, maId, felder = {}) {
-  if (!clean(felder.name)) return tt("Name ist Pflicht");
-  if (felder.eintritt && !istTag(felder.eintritt)) return tt("Eintritt: kein gültiges Datum");
-  if (felder.austritt && !istTag(felder.austritt)) return tt("Austritt: kein gültiges Datum");
-  if (felder.eintritt && felder.austritt && felder.austritt < felder.eintritt)
-    return tt("Austritt liegt vor dem Eintritt");
-  if (felder.urlaubTage != null && felder.urlaubTage !== "") {
-    const u = Number(String(felder.urlaubTage).replace(",", "."));
-    if (!Number.isFinite(u) || u < 0 || u > 60) return tt("Urlaubsanspruch: 0–60 Tage");
-  }
-  const p = datevPnrSpeichern(sd, maId, felder.datevPersonalnr);   // gleiches Feld, gleiche Prüfung wie EXT-06b
-  if (!p.ok) return p.hinweis;
-  return null;
-}
-
-/** Was die Fiche aus den Feldern übernimmt (leere Felder werden nicht erfunden). */
-export function bueroFicheFelder(felder = {}) {
-  const f = { name: clean(felder.name) };
-  for (const k of ["eintritt", "austritt"]) f[k] = istTag(felder[k]) ? String(felder[k]) : "";
-  f.datevPersonalnr = String(felder.datevPersonalnr ?? "").trim();
-  const u = felder.urlaubTage == null || felder.urlaubTage === "" ? null : Number(String(felder.urlaubTage).replace(",", "."));
-  if (u != null && Number.isFinite(u)) f.urlaubTage = u;
-  return f;
-}
-
-/** Eine neue Büro-Fiche — ohne Konto (kein `email`, kein `pin`) : ein Konto
- *  bleibt über den bestehenden Weg (Einladen) optional. */
-export function bueroFicheNeu(id, felder = {}, ab = heuteIso()) {
-  return { id, ...bueroFicheFelder(felder), start: "", tel: "",
-    einsatzbereich: "buero", einsatzbereichAb: istTag(ab) ? ab : heuteIso() };
-}
-
-/** Die Mutation, die eine neue Fiche anhängt (rejouierbar : dieselbe id kommt nie zweimal). */
-export const ficheAnhaengen = (fiche) => (fr) => {
-  const liste = (fr && fr.mitarbeiter) || [];
-  if (liste.some((x) => x && x.id === fiche.id)) return fr;
-  return { ...fr, mitarbeiter: [...liste, fiche] };
-};
 
 /** Die Mutation, die Felder einer Fiche setzt. */
 export const ficheAendern = (id, patch) => (fr) => ({ ...fr,
@@ -159,4 +114,15 @@ export const einsatzbereichEreignis = (maId, u) => ({ domaene: "stammdaten", akt
 export function bueroHinweisKandidaten(sd, eintraege = []) {
   const ids = new Set((eintraege || []).filter((e) => e && !e.geloescht && e.maId).map((e) => e.maId));
   return ((sd && sd.mitarbeiter) || []).filter((m) => m && ids.has(m.id) && !istBuero(m));
+}
+
+/** Die Auswahl für einen Baustellen-Ablauf, die eine SCHON gewählte Person
+ *  behält : steht in einem bestehenden Eintrag eine Büro-Fiche, bleibt sie in
+ *  ihrer eigenen Auswahl sichtbar (Entscheid 3 : nichts verschwindet still). */
+export function baustellenAuswahl(liste, ...gewaehlt) {
+  const basis = baustellenPersonal(liste);
+  if (!Array.isArray(liste) || basis === liste) return basis;
+  const ids = new Set(gewaehlt.filter(Boolean).map(String));
+  if (!ids.size) return basis;
+  return liste.filter((m) => m && (!istBuero(m) || ids.has(String(m.id))));
 }
