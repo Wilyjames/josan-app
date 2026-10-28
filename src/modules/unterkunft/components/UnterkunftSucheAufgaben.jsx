@@ -37,7 +37,9 @@
 import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
-import { unterkunftZuordnen } from "../../../lib/befehle.metier.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { hausKonflikte, hausKonfliktSatz } from "../logic.js";
+import { hausZuordnenAblauf, schonUntergebrachtText, sucheUnterbringung } from "../sucheUnterbringung.js";   // RETEST 3.5 · B1
 
 /** Le corps déplié d'une tâche : les liens, la fiche — ou ce qui manque. */
 // R34 · U2 — « Haus zuordnen » DEPUIS la ligne : le même Befehl que
@@ -53,12 +55,13 @@ function HausZuordnen({ suche, haeuser, akteur, drole, toast }) {
   if (!suche || !suche.belegung || !darfSchreiben("unterkunft", drole)) return null;
   if (!aktive.length)
     return <span className="hint" data-anker="unterkunft.uebersicht.suche.kein-haus">{tt("Noch kein Haus angelegt — unter „Häuser“ anlegen.")}</span>;
+  const schon = hausKonflikte(haeuser, suche.belegung, haus ? { ausserHaus: haus } : {});
   const zuordnen = async () => {
     if (!haus) return;
     if (!ruf.current) ruf.current = neuerRuf();
     try {
-      await unterkunftZuordnen({ unterkunftId: haus, akteur, drole,
-        belegung: { ...suche.belegung, bett: "", clientRequestId: ruf.current } });
+      const r = await hausZuordnenAblauf({ suche, haus, haeuser, akteur, drole, ruf: ruf.current });
+      if (!r.zugeordnet) return;
       ruf.current = "";
       if (toast) toast(`${tt("Haus zugeordnet")} ✓ · ${suche.belegung.von} → ${suche.belegung.bis}`);
     } catch (e) { ruf.current = ""; if (toast) toast(e.message, "err"); }
@@ -70,9 +73,11 @@ function HausZuordnen({ suche, haeuser, akteur, drole, toast }) {
         <option value="">{tt("Haus wählen …")}</option>
         {aktive.map((u) => <option key={u.id} value={u.id}>{u.name || u.adresse || u.id}</option>)}
       </JosanWahl>
+      {schon.length > 0 && <span className="wchip red" data-anker="unterkunft.uebersicht.suche.schon-untergebracht"
+        title={hausKonfliktSatz(schon)}>⚠ {schonUntergebrachtText(schon)}</span>}
       <button type="button" className="btn-prim sm" disabled={!haus} title={!haus ? tt("Erst ein Haus wählen.") : ""}
         data-anker="unterkunft.uebersicht.suche.haus-zuordnen" onClick={zuordnen}>
-        🏠 {tt("Haus zuordnen")}</button>
+        🏠 {schon.length && haus ? tt("trotzdem zuordnen") : tt("Haus zuordnen")}</button>
     </span>
   );
 }
@@ -119,7 +124,9 @@ export function SucheAufgabenTafel({ aufgaben = [], haeuser = [], akteur = "", d
           // avec les fonctions de l'onglet Entscheidung.
           <details key={a.id} data-anker="unterkunft.uebersicht.suche.eintrag">
           <summary className="drow" data-anker="unterkunft.uebersicht.suche.zeile">
-            <span className="w150"><span className="wchip amber">{tt("suchen")}</span></span>
+            <span className="w150"><span className="wchip amber">{tt("suchen")}</span>
+              {a.suche && sucheUnterbringung(haeuser, a.suche.belegung).voll &&
+                <span className="wchip green" data-anker="unterkunft.uebersicht.suche.untergebracht">{tt("untergebracht")}</span>}</span>
             {/* LE NOM EN TETE, LE LIEU EN DETAIL, LES NUITS DANS LEUR
                 COLONNE — et chacun UNE SEULE FOIS. `text` les porte tous les
                 trois d'un bloc pour la cloche ; l'ecran lit les morceaux que

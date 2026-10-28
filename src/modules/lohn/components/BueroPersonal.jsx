@@ -1,0 +1,234 @@
+// ============================================================
+//  28.10.2026 · EXT-15 · DER SCHIRM « BÜRO-PERSONAL » (Entscheid 2, Nachtrag 7,
+//  Korrektur 8′–10′).
+//
+//  Inhaber 28.10 : « créer un Mitarbeiter-Stammdaten uniquement pour les
+//  mitarbeiter qui travaillent au bureau. Ils n'ont pas nécessairement besoin
+//  de compte dans l'app … mais tout le Lohn du personnel du bureau doit être
+//  abgerechnet dans l'app. » — 09:33Z : « les noms des comptes de disposition
+//  sont les noms de ceux qui ont un rôle dans les profils — ils sont déjà
+//  d'office parmi les Stammdaten du bureau. »
+//
+//  DIE LISTE (8′) = alle Dispo-Profile (Verzeichnis, live gelesen) ∪ Büro-
+//  Fiches ohne Konto. Name, E-Mail, Rolle → Funktion kommen aus dem Profil
+//  (nur lesen). Die Fiche eines Profils entsteht erst beim ersten Speichern
+//  (Geste) — Öffnen schreibt nichts. MA-Konten sind kein Büro-Personal.
+//  Felder (7) : Name, DATEV-PNr., Telefon, Funktion im Büro, E-Mail (nur ohne
+//  Konto, Verwaltungsrecht), Geburtsdatum, Adresse, Eintritt/Austritt,
+//  Konditionen (Fixgehalt oder Stundenlohn), Soll Tag/Woche/Monat, Urlaub ;
+//  Schalter « nicht über die App abrechnen » (9′).
+//  Rechte aus EINER Quelle : `bueroPersonal.js` (wie am Server).
+// ============================================================
+import { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+import { tt } from "../../../i18n.js";
+import { euro, uid } from "../../../lib/format.js";
+import { berlinDatum, heuteIso } from "../../../lib/dates.js";
+import { sGet } from "../../../lib/storage.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { datevPnrEingabe } from "../../../lib/datevPersonalnr.js";
+import { verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
+import { grundlohnAm } from "../../../lib/lohn.js";
+import { bueroRepository, bueroSoll, BUERO_QK } from "../buero.js";
+import {
+  siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
+  bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, istAusgetreten, bueroPersonalListe,
+  DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT,
+} from "../bueroPersonal.js";
+
+const LEER = { name: "", tel: "", bueroFunktion: "", email: "", geburtstag: "", start: "", eintritt: "", austritt: "",
+  datevPersonalnr: "", urlaubTage: "", nichtAbrechnen: false,
+  modus: "fix", fixgehalt: "", stundenlohn: "", stundenTag: "", stundenWoche: "", stundenMonat: "" };
+const FICHE = ["name", "tel", "bueroFunktion", "email", "geburtstag", "start", "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen"];
+const KOND = ["modus", "fixgehalt", "stundenTag", "stundenWoche", "stundenMonat"];
+const FUNKTIONS_VORSCHLAEGE = ["Lohnbuchhaltung", "Verwaltung", "Disposition", "Statistik", "Qualitätsmanagement", "Geschäftsführung", "Buchhaltung", "Empfang"];
+
+const tag = (iso) => (iso ? berlinDatum(iso) : "—");
+
+export default function BueroPersonal({ sd, drole, toast = null, mutiere = null, schreibRechte = null }) {
+  const qc = useQueryClient();
+  const sieht = siehtBueroPersonal(drole);
+  const q = useQuery({ queryKey: [...BUERO_QK, "personal-konfig"], queryFn: () => bueroRepository.konfigListe(), enabled: sieht });
+  const qv = useQuery({ queryKey: [...BUERO_QK, "dispo-verzeichnis"], queryFn: () => sGet(DISPO_VERZEICHNIS_KEY, {}), enabled: sieht });
+  const konfig = q.data || {};
+  const liste = useMemo(() => bueroPersonalListe(sd, qv.data || {}), [sd, qv.data]);
+  const [offen, setOffen] = useState(null);         // null | "neu" | Zeilen-key
+  const [form, setForm] = useState(LEER);
+  const [start, setStart] = useState(LEER);         // was beim Öffnen galt : nur Geändertes wird geschrieben
+  const [fehler, setFehler] = useState("");
+  const [laeuft, setLaeuft] = useState(false);
+  const [ehemalige, setEhemalige] = useState(false);
+
+  if (!sieht) return null;
+  const anlegen = darfBueroAnlegen(drole) && !!mutiere;
+  const konditionen = darfBueroKonditionen(drole, schreibRechte);
+  const pnr = darfDatevPnr(drole);
+  const mail = darfFicheEmail(drole, schreibRechte);
+  const wer = akteurPerson(verlaufAkteur()) || tt("Lohnbüro");
+  const heute = heuteIso();
+  const sichtbar = liste.filter((z) => ehemalige || !(z.fiche && istAusgetreten(z.fiche, heute)));
+  const zeile = offen && offen !== "neu" ? liste.find((z) => z.key === offen) || null : null;
+  const fiche = zeile && zeile.fiche;
+  const ausProfil = !!(zeile && zeile.profil);
+
+  const oeffnen = (z) => {
+    setFehler("");
+    if (!z) { setForm(LEER); setStart(LEER); setOffen("neu"); return; }
+    const m = z.fiche || {};
+    const k = (m.id && konfig[m.id]) || {};
+    const satz = m.id ? grundlohnAm(sd, m.id, heute) : 0;
+    const f = { ...LEER };
+    for (const x of FICHE) if (m[x] != null) f[x] = m[x];
+    f.name = z.name; f.email = z.email || m.email || ""; f.bueroFunktion = m.bueroFunktion || z.funktion || "";
+    Object.assign(f, { modus: k.modus === "stunden" ? "stunden" : k.modus === "fix" ? "fix" : LEER.modus, fixgehalt: k.fixgehalt ?? "",
+      stundenlohn: satz > 0 ? String(satz) : "", stundenTag: k.stundenTag ?? "", stundenWoche: k.stundenWoche ?? "", stundenMonat: k.stundenMonat ?? "" });
+    setForm(f); setStart(f); setOffen(z.key);
+  };
+  const set = (f) => (e) => setForm({ ...form,
+    [f]: f === "datevPersonalnr" ? datevPnrEingabe(e.target.value) : f === "nichtAbrechnen" ? e.target.checked : e.target.value });
+  const geaendert = (f) => String(form[f] ?? "") !== String(start[f] ?? "");
+  const ficheFelder = () => {
+    const out = {};
+    for (const f of FICHE) {
+      if (!geaendert(f)) continue;
+      if (f === "datevPersonalnr" && !pnr) continue;
+      if (f === "email" && (ausProfil || !mail)) continue;
+      if (f === "name" && ausProfil) continue;
+      out[f] = form[f];
+    }
+    return out;
+  };
+  const kWerte = () => ({ modus: form.modus, fixgehalt: form.fixgehalt, stundenlohn: geaendert("stundenlohn") ? form.stundenlohn : "",
+    stundenTag: form.stundenTag, stundenWoche: form.stundenWoche, stundenMonat: form.stundenMonat });
+  const kGeaendert = () => KOND.some(geaendert) || geaendert("stundenlohn");
+
+  const speichern = async () => {
+    setLaeuft(true); setFehler("");
+    try {
+      if (!fiche) {
+        // « neu », oder die ERSTE Bearbeitung eines Dispo-Profils (8′) : jetzt entsteht die Fiche.
+        const felder = ficheFelder();
+        if (!ausProfil) felder.name = form.name;
+        const r = await bueroPersonAnlegen({ sd, id: uid(), felder, profil: ausProfil ? zeile.profil : null,
+          k: konditionen && kGeaendert() ? kWerte() : null, mutiere, drole, akteur: wer, schreibRechte });
+        if (!r.ok) { setFehler(r.fehler); return; }
+        if (r.hinweis) toast && toast(r.hinweis, "warn");
+        toast && toast(`✓ ${r.fiche.name} · ${tt("als Büro-Personal angelegt")}`);
+      } else {
+        if (darfFicheAendern(drole, fiche) && mutiere) {
+          const r = await bueroFicheAendern({ sd, maId: fiche.id, felder: ficheFelder(), mutiere, drole, schreibRechte });
+          if (!r.ok) { setFehler(r.fehler); return; }
+        }
+        if (konditionen && kGeaendert()) await bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
+          ab: form.eintritt && form.eintritt > heute ? form.eintritt : heute, akteur: wer, drole, schreibRechte });
+        toast && toast(`✓ ${form.name} · ${tt("gespeichert")}`);
+      }
+      try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+      setOffen(null);
+    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    finally { setLaeuft(false); }
+  };
+
+  const austreten = async () => {
+    const datum = form.austritt || heute;
+    setLaeuft(true); setFehler("");
+    try {
+      const r = await bueroFicheAendern({ sd, maId: fiche.id, felder: { austritt: datum }, mutiere, drole, schreibRechte });
+      if (!r.ok) { setFehler(r.fehler); return; }
+      toast && toast(`✓ ${fiche.name} · ${tt("Austritt")} ${tag(datum)}`);
+      setOffen(null);
+    } finally { setLaeuft(false); }
+  };
+
+  const ficheGesperrt = fiche ? !(darfFicheAendern(drole, fiche) && mutiere) : !anlegen;
+
+  return (
+    <section className="sec" data-anker="lohn.buero-personal">
+      <div className="sec-h"><span className="sec-n">👥</span>
+        <span className="sec-t">{tt("BÜRO-PERSONAL")} ({sichtbar.length})</span>
+        <span className="grow" />
+        {anlegen && <button className="btn-prim sm no-print" onClick={() => oeffnen(null)}>{tt("+ Büro-Mitarbeiter")}</button>}
+      </div>
+      <div className="sec-b">
+        <div className="hint">{tt("Büro-Personal = jedes Profil mit Dispositions-Rolle (automatisch, aus den Konten gelesen) und Büro-Mitarbeiter ohne Konto. Es erscheint in keinem Baustellen-Ablauf — sein Lohn läuft über Lohn › Büro.")}</div>
+        {!anlegen && <div className="hint" role="note">🔒 {tt(FICHE_RECHT_FEHLT)}</div>}
+        {!konditionen && <div className="hint" role="note">🔒 {tt(KONDITION_RECHT_FEHLT)}</div>}
+        {qv.isError && <div className="hint" role="alert">{tt("Die Dispositions-Konten konnten nicht gelesen werden — die Liste zeigt nur die Büro-Fiches.")}</div>}
+        <label className="lbl no-print"><input type="checkbox" checked={ehemalige} onChange={(e) => setEhemalige(e.target.checked)} /> {tt("Ausgetretene zeigen")}</label>
+        {!sichtbar.length
+          ? <div className="fns" data-anker="lohn.buero-personal.leer">{tt("Noch kein Büro-Personal.")}</div>
+          : <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
+            <thead><tr><th>{tt("Name")}</th><th>{tt("Funktion")}</th><th>{tt("Eintritt")}</th><th>{tt("Austritt")}</th><th>{tt("DATEV-PNr.")}</th>
+              <th>{tt("Konditionen")}</th><th>{tt("Soll")}</th><th>{tt("Urlaub/J.")}</th><th /></tr></thead>
+            <tbody>{sichtbar.map((z) => {
+              const m = z.fiche || {};
+              const k = (m.id && konfig[m.id]) || null;
+              const s = bueroSoll(k);
+              const std = m.id ? grundlohnAm(sd, m.id, heute) : 0;
+              const kText = m.nichtAbrechnen ? tt("nicht über die App abgerechnet")
+                : k && k.modus === "fix" && +k.fixgehalt > 0 ? `${tt("Fixgehalt")} ${euro(+k.fixgehalt)}`
+                : std > 0 ? `${tt("Stundenlohn")} ${euro(+std)}/h` : "—";
+              return (<tr key={z.key} data-buero-key={z.key}>
+                <td data-lbl={tt("Name")}><b>{z.name}</b>{z.profil && <span className="fns"> · {tt("Konto")}</span>}
+                  {!z.fiche && <span className="fns"> · {tt("Fiche noch leer")}</span>}
+                  {z.fiche && istAusgetreten(z.fiche, heute) && <span className="fns"> · {tt("ausgetreten")}</span>}</td>
+                <td data-lbl={tt("Funktion")}>{z.funktion || "—"}</td>
+                <td data-lbl={tt("Eintritt")}>{tag(m.eintritt)}</td>
+                <td data-lbl={tt("Austritt")}>{tag(m.austritt)}</td>
+                <td data-lbl={tt("DATEV-PNr.")}>{m.datevPersonalnr || "—"}</td>
+                <td data-lbl={tt("Konditionen")}>{kText}</td>
+                <td data-lbl={tt("Soll")}>{[s.tag && `${s.tag} h/${tt("Tag")}`, s.woche && `${s.woche} h/${tt("Woche")}`, s.monat && `${s.monat} h/${tt("Monat")}`].filter(Boolean).join(" · ") || "—"}</td>
+                <td data-lbl={tt("Urlaub/J.")}>{m.urlaubTage ?? "—"}</td>
+                <td className="no-print"><button className="btn-ghost sm" onClick={() => oeffnen(z)}>{tt("Bearbeiten")}</button></td>
+              </tr>);
+            })}</tbody></table></div>}
+
+        {offen && <div className="ln-panel no-print" style={{ marginTop: 12 }} data-anker="lohn.buero-personal.form">
+          <div className="ln-panel-t">{offen === "neu" ? tt("Neuer Büro-Mitarbeiter") : `${tt("Büro-Mitarbeiter bearbeiten")} · ${form.name}`}</div>
+          {ausProfil && !fiche && <div className="hint">{tt("Name, E-Mail und Rolle kommen aus dem Konto. Die Fiche entsteht beim ersten Speichern.")}</div>}
+          <div className="fgrid" style={{ marginTop: 8 }}>
+            <label>{tt("Name")} *<input className="inp" value={form.name} disabled={ficheGesperrt || ausProfil} onChange={set("name")} /></label>
+            <label>{tt("Funktion im Büro")}<input className="inp" list="bp-funktionen" value={form.bueroFunktion} disabled={ficheGesperrt} onChange={set("bueroFunktion")} /></label>
+            <datalist id="bp-funktionen">{[...new Set([...(zeile && zeile.profil ? [DROLE_LABEL[zeile.profil.drole] || zeile.profil.drole] : []), ...FUNKTIONS_VORSCHLAEGE])].map((f) => <option key={f} value={f} />)}</datalist>
+            <label>{tt("E-Mail")}<input className="inp" type="email" value={form.email} disabled={ficheGesperrt || ausProfil || !mail}
+              title={ausProfil ? tt("aus dem Konto") : mail ? undefined : tt(EMAIL_RECHT_FEHLT)} onChange={set("email")} /></label>
+            <label>{tt("Telefon")}<input className="inp" inputMode="tel" value={form.tel} disabled={ficheGesperrt} onChange={set("tel")} /></label>
+            <label>{tt("Geburtsdatum")}<DatumFeld className="inp" value={form.geburtstag} disabled={ficheGesperrt} onChange={set("geburtstag")} /></label>
+            <label>{tt("Adresse")}<input className="inp" value={form.start} disabled={ficheGesperrt} onChange={set("start")} /></label>
+            <label>{tt("Eintritt")}<DatumFeld className="inp" value={form.eintritt} disabled={ficheGesperrt} onChange={set("eintritt")} /></label>
+            <label>{tt("Austritt")}<DatumFeld className="inp" value={form.austritt} disabled={ficheGesperrt} onChange={set("austritt")} /></label>
+            <label>{tt("DATEV-PNr.")}<input className="inp" inputMode="numeric" maxLength={5} value={form.datevPersonalnr}
+              disabled={ficheGesperrt || !pnr} title={pnr ? tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig") : tt(DATEV_PNR_RECHT_FEHLT)} onChange={set("datevPersonalnr")} /></label>
+            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<input className="inp" type="number" min="0" max="60" value={form.urlaubTage} disabled={ficheGesperrt} onChange={set("urlaubTage")} /></label>
+          </div>
+          <label className="lbl" style={{ marginTop: 8 }}><input type="checkbox" checked={!!form.nichtAbrechnen} disabled={ficheGesperrt} onChange={set("nichtAbrechnen")} /> {tt("nicht über die App abrechnen (z. B. Test-, System- oder Inhaber-Konto)")}</label>
+          <div className="fgrid" style={{ marginTop: 8 }}>
+            <label>{tt("Modus")}
+              <JosanWahl className="inp" value={form.modus} disabled={!konditionen} onChange={set("modus")}>
+                <option value="fix">{tt("Fixgehalt (monatlich)")}</option>
+                <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
+              </JosanWahl></label>
+            {form.modus === "fix"
+              ? <label>{tt("Fixgehalt (€/Monat)")}<input className="inp" inputMode="decimal" value={form.fixgehalt} disabled={!konditionen} onChange={set("fixgehalt")} /></label>
+              : <label>{tt("Stundenlohn (€/h)")}<input className="inp" inputMode="decimal" value={form.stundenlohn} disabled={!konditionen} onChange={set("stundenlohn")} /></label>}
+            <label>{tt("Soll Tag (h)")}<input className="inp" inputMode="decimal" value={form.stundenTag} disabled={!konditionen} onChange={set("stundenTag")} /></label>
+            <label>{tt("Soll Woche (h)")}<input className="inp" inputMode="decimal" value={form.stundenWoche} disabled={!konditionen} onChange={set("stundenWoche")} /></label>
+            <label>{tt("Soll Monat (h)")}<input className="inp" inputMode="decimal" value={form.stundenMonat} disabled={!konditionen} onChange={set("stundenMonat")} /></label>
+          </div>
+          {fehler && <div className="hint" role="alert">{fehler}</div>}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
+            <button className="btn-prim" disabled={laeuft || (ficheGesperrt && !konditionen)} onClick={speichern}
+              title={ficheGesperrt && !konditionen ? tt(FICHE_RECHT_FEHLT) : ""}>
+              {offen === "neu" ? tt("Anlegen") : tt("Speichern")}</button>
+            {fiche && !ficheGesperrt && <button className="btn-ghost" disabled={laeuft}
+              title={tt("Setzt das Austrittsdatum (leer = heute). Die Fiche bleibt, der letzte Monat wird abgerechnet.")}
+              onClick={austreten}>{tt("Austreten")}</button>}
+            <button className="btn-ghost" disabled={laeuft} onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
+          </div>
+        </div>}
+      </div>
+    </section>
+  );
+}

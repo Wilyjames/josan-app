@@ -46,6 +46,7 @@ export const ECHTZEIT_KARTE = {
   "state:dateien_status": [["anschlaege"],["dateien"],["datencenter"]],
   "state:datencenter": [["dateien"],["datencenter"]],
   "state:dispomsgs": [["abschluss"],["durchfuehrung"]],
+  "state:dispoprofiles": [["lohn"]],
   "state:distanzmatrix": [["einsatzsteuerung"],["sonstige_antraege"]],
   "state:dokumentation_regeln": [["abschluss"],["durchfuehrung"]],
   "state:dokumentationen": [["akten"],["dateien"],["datencenter"],["projekte"]],
@@ -141,7 +142,7 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
   "ln:": [["datencenter"]],
   "lohn:": [["datencenter"]],
   "plan:praesenz:": [["ketten"],["kraftstoff"],["sonstige_antraege"]],
-  "plan:week:": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["fahrgemeinschaft"],["ketten"],["kraftstoff"],["ln"],["sonstige_antraege"],["unterkunft"]],
+  "plan:week:": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["fahrgemeinschaft"],["ketten"],["kraftstoff"],["ln"],["sonstige_antraege"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:eventlog_archiv_tag_": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:eventlog_tag_": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
 };
@@ -150,7 +151,6 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 export const ECHTZEIT_OHNE_LESER = [
   "backup:excel-import:latest",
   "demo:push",
-  "state:dispoprofiles",
   "state:dokumentkatalog",
   "state:msgs",
   "state:nachfassen",

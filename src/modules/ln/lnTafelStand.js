@@ -14,8 +14,19 @@
 //  PUR.
 // ============================================================
 import { lnBaustellenboxen } from "./management.js";
+import { quelleMeta } from "./logic.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
+
+/** R3.5.1 · L-B2 — LA provenance d'une remise, en mots : la tafel
+ *  (LnEinreichungen) et le Postfach (`herkunftText` des dossiers classiques)
+ *  lisent cette seule fonction. Sans `quelle` (rec v1) : Sakra, comme
+ *  `quelleVon`. Le Postfach disait « Papier » de toute remise portant un
+ *  fichier ; la tafel disait « Mitarbeiter » de la même. */
+export function quelleText(quelle) {
+  const m = quelleMeta(txt(quelle) || "sakra");
+  return `Quelle: ${m.ic} ${m.label}`;
+}
 
 /** Les remises (pièces déposées) d'une box de la tafel, la plus récente
  *  d'abord ; sans horodatage, après les datées. Chaque remise porte sa source

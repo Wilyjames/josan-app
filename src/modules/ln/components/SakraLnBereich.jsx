@@ -26,7 +26,7 @@ import { frage } from "../../../lib/frage.js";
 // S88 — un dépôt de Leistungsnachweis en cours interdit la bascule de build.
 import { eingabeBeginnt } from "../../pwa/neue-version.js";
 import { LN_STATUS_META, sakraZeitraum } from "../logic.js";
-import { useSakraLn } from "../hooks.js";
+import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js";
 import SakraKanal from "./SakraKanal.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 
@@ -80,8 +80,8 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       // Et le nom ne juge rien — un `.jpg` renommé `.pdf` arrive ici AVEC le
       // type MIME d'un PDF (voir l'en-tête de `lib/dokument/nurPdf.js`).
       await nurPdfPruefen(fs);
-      await einreichen(ziel, fs, zeitraumVon(ziel));
-      toast && toast(fs.length > 1
+      const ein = await einreichen(ziel, fs, zeitraumVon(ziel)); const zu = ein && ein.lohnMonatZu ? lnLohnWirkungText(ein.lohnMonatZu) : ""; // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → le DIRE, pas de « danke! » sans effet
+      toast && toast(zu ? `${tt("Leistungsnachweis hochgeladen")} · ${tt(zu)}` : fs.length > 1
         ? `${fs.length} ${tt("Dateien hochgeladen — ein Leistungsnachweis")}`
         : tt("Leistungsnachweis hochgeladen — danke!"));
     } catch (err) {

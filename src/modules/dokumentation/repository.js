@@ -60,7 +60,7 @@ import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.j
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js";
-import { liestGesundheit } from "../verwaltung/medizinSicht.js";
+import { liestGesundheit } from "../verwaltung/medizinSicht.js"; import { baustellenPersonal } from "../../lib/einsatzbereich.js";   // EXT-15
 
 export const DOKU_DOMAENE = "dokumentation";
 
@@ -718,7 +718,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
   let m = spanne.von.slice(0, 7); let schutz = 0;
   while (m <= spanne.bis.slice(0, 7) && schutz++ < 400) {
     const kats = new Map();
-    for (const ma of sd.mitarbeiter || []) {
+    for (const ma of baustellenPersonal(sd.mitarbeiter || [])) {   // EXT-15 : das Büro-Personal gehört nicht in den Baustellen-Lohn
       if (!ma || !ma.name) continue;
       try { kats.set(ma.name, kategorienAusDaten({ monat: m, ma, antraege: antraege || [], schulungen: (u && u.schulungen) || [], einsaetze, sd, feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], buero: buero || [] })); } catch { /* sans catégories */ }
     }

@@ -205,14 +205,21 @@ describe("S160-8 / S161-1 / S161-2 — l'argent et le verrou du mois", () => {
 });
 
 // ------------------------------------------------------------
+// 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNGEN ANGEPASST, Inhaber-Entscheid
+// 28.10 11:40Z (« on doit toujours pouvoir envoyer les Leistungsnachweise à
+// tout moment … mais un Lohn fermé est fermé ») : `einreichen` ne REFUSE plus
+// un mois clos, il le NOTE (`lohnMonatZu`, Verlauf `details.nachAbschluss`).
+// La leçon S161-4 — le mois est celui du JOUR, l'année celle du dimanche — se
+// mesure donc sur le mois NOTÉ. Avant : `.rejects.toThrow(/2025-12/)` et
+// `.rejects.toThrow(/2026-09/)`.
 describe("S161-3 / S161-4 — le mois d'un Nachweis, et la pièce que le serveur reçoit", () => {
   it("S161-4 — la semaine à cheval sur deux années se lit juste", async () => {
     await abschlussRepository.schliessen({ monat: "2025-12", akteur: "P-DP-CH Chefin",
       rolle: "chefin", notiz: "BUGS-947 L09 · banc" });
     const { lnRepository } = await import("../../../modules/ln/repository.js");
-    await expect(lnRepository.einreichen({ key: "29.12-04.01.26|0|0", fileId: "f-1",
-      fname: "ln.pdf", wer: "Ben", quelle: "sakra" }),
-    "la porte demandait 2026-12").rejects.toThrow(/2025-12/);
+    const r = await lnRepository.einreichen({ key: "29.12-04.01.26|0|0", fileId: "f-1",
+      fname: "ln.pdf", wer: "Ben", quelle: "sakra" });
+    expect(r.lohnMonatZu, "la porte demandait 2026-12").toBe("2025-12");
   });
 
   it("S161-4 — et le mois est celui du JOUR déposé, pas du lundi", async () => {
@@ -220,12 +227,14 @@ describe("S161-3 / S161-4 — le mois d'un Nachweis, et la pièce que le serveur
       rolle: "chefin", notiz: "BUGS-947 L09 · banc" });
     const { lnRepository, LN_KEY } = await import("../../../modules/ln/repository.js");
     // Lundi 28.09.2026 : le jour 0 est en septembre, clos.
-    await expect(lnRepository.einreichen({ key: "28.09-04.10.26|0|0", fileId: "f-1",
-      fname: "ln.pdf", wer: "Ben", quelle: "sakra" })).rejects.toThrow(/2026-09/);
+    const r0 = await lnRepository.einreichen({ key: "28.09-04.10.26|0|0", fileId: "f-1",
+      fname: "ln.pdf", wer: "Ben", quelle: "sakra" });
+    expect(r0.lohnMonatZu).toBe("2026-09");
     // Le jour 3 est le jeudi 01.10.2026 : octobre est ouvert, et la preuve
     // de ce jour-là n'appartient pas à septembre.
-    await lnRepository.einreichen({ key: "28.09-04.10.26|0|3", fileId: "f-2",
+    const r3 = await lnRepository.einreichen({ key: "28.09-04.10.26|0|3", fileId: "f-2",
       fname: "ln.pdf", wer: "Ben", quelle: "sakra" });
+    expect(r3.lohnMonatZu).toBe(null);
     expect((await sGet(LN_KEY, {}))["28.09-04.10.26|0|3"].fileId).toBe("f-2");
   });
 

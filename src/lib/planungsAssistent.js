@@ -22,7 +22,7 @@ import { istAbgeleiteteSid } from "./schichtId.js";
 import { naehe, NAEHE_BONUS } from "./geo.js";
 import { funktionsCode } from "./funktionen.js"; import { voraussetzungsFunktionen, dokumentPruefung } from "../modules/verwaltung/logic.js";
 // U0.2 : LA porte de la couche A. L'assistant ne rejuge rien — il demande.
-import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js";
+import { darfEingeplantWerden, expiredCerts, notenBeitrag, planungsDistanz, MATRIX_ART } from "../modules/einsatzsteuerung/logic.js"; import { baustellenPersonal } from "./einsatzbereich.js";   // EXT-15
 
 // ------------------------------------------------------------
 //  Avertissements (JAMAIS bloquants) : certificats expirés + ArbZG
@@ -485,7 +485,7 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
   const busy = new Set(E.filter((x) => x.tag === tag && geplanteSchicht(x))
     .map((x) => namensSchluessel(x.name)));
   const datum = week && week.monday ? dayDate(week.monday, tag) : null;
-  const alle = namen || (sd.mitarbeiter || []).map((m) => m.name);
+  const alle = namen || baustellenPersonal(sd.mitarbeiter || []).map((m) => m.name);   // EXT-15
   // U0.2 — LES INTERDITS VIENNENT D'UNE SEULE PORTE.
   // Cette fonction refaisait a la main les conges, les formations et la
   // disponibilite pendant que `setP` les refaisait de son cote : deux codes

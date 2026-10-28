@@ -80,7 +80,7 @@ export function istBrancheVon(roh) {
   return { von: clean(roh.von) || null, bis: clean(roh.bis) || null,
     pause: roh.pause == null ? null : roh.pause,
     abgleich: clean(roh.st) || null, planNetto: roh.plan == null ? null : roh.plan,
-    ts: clean(roh.ts) || null, quelle: null };
+    ts: clean(roh.ts) || null, quelle: null, ...(roh.geprueft && typeof roh.geprueft === "object" ? { geprueft: roh.geprueft } : {}), ...(roh.meldung && typeof roh.meldung === "object" ? { meldung: roh.meldung } : {}) };   // EXT-20 : la Prüfung du Lohn-Manager et la Meldung du Sakra voyagent avec — le miroir les repose
 }
 
 /** Le jour ISO d'un Einsatz dans sa semaine — "" quand la semaine n'a pas de
@@ -447,7 +447,7 @@ export function zurueckInAlteSchluessel(zb) {
       ...(i.abgleich ? { st: i.abgleich } : {}),
       ...(i.ts ? { ts: i.ts } : {}),
       ...(i.planNetto == null ? {} : { plan: i.planNetto }),
-      ...(i.pause == null ? {} : { pause: i.pause }) } };
+      ...(i.pause == null ? {} : { pause: i.pause }), ...(i.geprueft ? { geprueft: i.geprueft } : {}), ...(i.meldung ? { meldung: i.meldung } : {}) } };
 
   // ③ LE CONSTAT. Sa clé a sa propre forme, et le magasin ne range RIEN pour
   //    un `offen` (durchfuehrung/repository.js l. 263 : `delete schichten[…]`).

@@ -8,13 +8,13 @@
 import { useState, useRef } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { euro, gleicherName } from "../../../lib/format.js";
+import { euro, gleicherName } from "../../../lib/format.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal steht nicht zur Belegung
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // 05.09.2026 · S54 — la carte encaisse par la porte qui COMPTE : quand une
 // échéance (§5D) tient le mois, le versement entre par elle.
 import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
 import { aufenthaltRepository, aufenthaltKuenftig } from "../aufenthaltEntfernen.js";
-import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungPatch } from "../anlegenMitVertrag.js";
+import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungPatch, felderVon, aendernStart } from "../anlegenMitVertrag.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -165,14 +165,14 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
   );
 }
 
-/** Les champs corrigeables d'un logement, tels qu'on les lui a saisis. */
-const felderVon = (u) => ({
-  name: u.name || "", typ: u.typ || "", adresse: u.adresse || "",
-  baustelle: u.baustelle || "", entfernungKm: u.entfernungKm ?? "",
-  plaetze: u.plaetze ?? "", kostenMonat: u.kostenMonat ?? "",
-  vertragsBeginn: u.vertragsBeginn || "", vertragsEnde: u.vertragsEnde || "",
-  kontakt: u.kontakt || "", eigentuemer: u.eigentuemer || "", notiz: u.notiz || "",
-});
+// RETEST 3.5 · B2 (28.10) — `felderVon` (les champs corrigeables d'un
+// logement, tels qu'on les lui a saisis) vit désormais dans
+// anlegenMitVertrag.js, à côté de `aendernStart` : « Ändern » s'ouvre sur la
+// fiche ET, quand un bail vit, sur le loyer / von / bis du BAIL — ce que la
+// pastille de la carte affiche. Le verrou montrait 700 (la fiche, reste du
+// défaut U4″) quand le bail disait 650. Rien n'est réécrit : le patch saute
+// toujours ces champs. Ce bloc garde aussi les numéros de ligne cités par les
+// fichiers de jour du LAUF 4 (Gate Sweep) : aucun artefact n'est à refaire.
 
 const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber", Beendet: "red" };
 
@@ -408,7 +408,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
         <span className="sec-t">{tt("UNTERKÜNFTE")} ({unterkuenfte.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einstellbar, Namen frei schreibbar), und der Miet-Zahlungsstand Monat für Monat. Die 🏠-Spalte der Einsatztabelle zeigt und setzt die Belegung je Tag; die Mieten steigen automatisch zu den Kosten des Statistikers auf.")}</div>
-        <datalist id="uk-manames">{mitarbeiter.map((m) => <option key={m.id} value={m.name} />)}</datalist>
+        <datalist id="uk-manames">{baustellenPersonal(mitarbeiter).map((m) => <option key={m.id} value={m.name} />)}</datalist>
         {/* C-10 — la ligne d'alerte a mené ICI. On le DIT, avec le nom, et
             on laisse la porte de sortie ouverte. Une maison entre-temps
             supprimée ne vide pas l'écran : la liste entière revient. */}
@@ -652,7 +652,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {/* n°176 : ce qu'on peut saisir, on doit pouvoir le corriger. */}
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.aendern"
                   title={tt("Adresse, Baustelle, Plätze, Miete … korrigieren")}
-                  onClick={() => setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...felderVon(u) })}>
+                  onClick={() => setAendern(aendern && aendern.id === u.id ? null : aendernStart(u, vertraege))}>
                   ✏️ {tt("Ändern")}</button>
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.einquartieren"
                   onClick={() => { belegRufRef.current = ""; setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" }); }}>

@@ -14,6 +14,7 @@
 import { dokumentAblage, DOKUMENTE_KEY } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 import { DEMO, istTeamModus, ausstehendeSchreibungen, aufSchreiben } from "../storage.js";
+import { kopfStandLesen } from "./kopfStand.js";
 
 export const DOKUMENTE_KOEPFE_QK = ["dokumente", "koepfe"];
 export const KOPF_FELDER = Object.freeze(["anr", "lnNr", "baustelle"]);
@@ -52,11 +53,14 @@ function horchen() {
   try { aufSchreiben((key) => { if (key === DOKUMENTE_KEY) frisch = null; }); } catch { /* hors navigateur */ }
 }
 
-async function lesen(rpc) {
+async function lesen(rpc, teilen = false) {
   const ausServer = !DEMO && istTeamModus() && !tuerFehlt
     && !ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY);
   if (ausServer) {
-    try {
+    // EXT-17 : la porte unique (têtes + nombre du badge, une lecture partagée) ; R3.4 contre un serveur d'avant
+    const s = await kopfStandLesen({ rpc, frischMs: teilen ? TEILEN_MS : 0 });
+    if (s && Array.isArray(s.liste)) return s.liste.map(normDokument).filter(Boolean);
+    if (s === undefined) try {
       const { data, error, status } = await rpc("dokumente_koepfe_lesen");
       if (error) { if (status === 404 || /PGRST202|42883/.test(String(error.code || ""))) tuerFehlt = true; }
       else if (data && Array.isArray(data.liste)) return data.liste.map(normDokument).filter(Boolean);
@@ -71,13 +75,13 @@ export async function dokumenteKoepfe({ rpc = standardRpc } = {}) {
   const erste = !menueGelesen; menueGelesen = true;
   const p = erste ? nochFrisch() : null;
   if (p) { try { return await p; } catch { /* lecture du planFolger tombée : la nôtre */ } }
-  return merken(lesen(rpc));
+  return merken(lesen(rpc, erste));
 }
 
 /** La lecture des têtes du planFolger : reprend une lecture fraîche (menu ou planFolger). */
 export function koepfeFuerPlanFolger({ rpc = standardRpc } = {}) {
   horchen();
-  return nochFrisch() || merken(lesen(rpc));
+  return nochFrisch() || merken(lesen(rpc, true));
 }
 
 /** Pour les bancs. */
