@@ -200,6 +200,13 @@ export function sitzungOertlichSchliessen() {
 // ------------------------------------------------------------
 // W4 (27.10.2026) — la part d'une clé partagée que la RLS cache (lib/kvEigen.js).
 const eigenGelesen = eigenGedaechtnis();
+// R3.5 (EXT-14) : le compte du JETON de la session, lu à la source — un changement
+// de compte sans événement (onAuthStateChange muet) ne doit pas hériter des parts
+// du compte d'avant. Sans session lisible : null, donc pas de raccourci.
+async function sitzungsKonto() {
+  try { const { data } = await supabase.auth.getSession(); return (data && data.session && data.session.user && data.session.user.id) || null; }
+  catch { return null; }
+}
 async function eigenTeil(key, sig) {
   if (!eigenSchluessel(key)) return null;
   const t = await eigenLesen(supabase, key, { abbruch: (q) => mitAbbruch(q, sig), mitStatus });
@@ -215,7 +222,8 @@ const SUPABASE_SPEICHER = {
    *  le note : une part restaurée écraserait la valeur entière (lib/backup.js#sammleBackup). */
   alsTeilGelesen(key) { return eigenGelesen.hat(aktuellesKonto, key); }, teilSchluessel(key) { return eigenSchluessel(key); }, async teilVorlesen(key) { if (eigenSchluessel(key) && !eigenGelesen.hat(aktuellesKonto, key)) await SUPABASE_SPEICHER.get(key); },   // r35 : la file relit la part avant de rejouer (storage.js, fin du fichier)
   // Lire une clé -> { value, version, da } ou null
-  async get(key, _frisch, opts) { const sig = opts && opts.signal; if (eigenGelesen.hat(aktuellesKonto, key)) { const t = await eigenTeil(key, sig); if (t) return t; }   /* R3.5 Lohn-Perf : une clé déjà lue « en part » par ce compte va droit à sa part — la ligne cachée coûtait un aller-retour de plus à chaque lecture ; part absente → le chemin d'avant */ if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée → la part (eigen : on écrira sur elle) ; sans réponse : app_state
+  async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }   // 26.10.2026 W2 S03 — la borne de lecture coupe aussi le fetch ; 27.10.2026 W4 : la porte remplace app_state (même requête, même forme, version du KV → le CAS de set() s'arme) ; refusée → la part (eigen : on écrira sur elle) ; sans réponse : app_state
+    if (aktuellesKonto && eigenGelesen.hat(aktuellesKonto, key) && await sitzungsKonto() === aktuellesKonto) { const t = await eigenTeil(key, sig); if (t) return t; }   // R3.5 Lohn-Perf : une clé hors porte déjà lue « en part » par CE compte (vérifié sur le jeton de la session, pas sur la seule variable) va droit à sa part ; part absente → la ligne, comme avant
     if (versionSpalteDa !== false) {
       const { data, error, status } = await mitAbbruch(supabase
         .from("app_state").select("value,version").eq("key", key), sig).maybeSingle();

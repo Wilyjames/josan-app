@@ -20,7 +20,7 @@ import { EIGEN_SCHLUESSEL, eigenSchluessel } from "../kvEigen.js";
 
 const FUEL = "state:fuelreq";
 const VOLL = { anfragen: [{ id: "a1", maId: "ma-1" }, { id: "a2", maId: "ma-2" }], konten: {} };
-const DB = { rows: new Map(), ma: false, rpc: [], allers: [], ohneRpc: false };
+const DB = { rows: new Map(), ma: false, rpc: [], allers: [], ohneRpc: false, konto: "konto-1" };
 const versteckt = (key) => DB.ma && eigenSchluessel(key);
 
 function abfrage() {
@@ -93,7 +93,7 @@ vi.mock("@supabase/supabase-js", () => ({
     rpc: (n, a) => rpc(n, a),
     auth: {
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
-      getSession: async () => ({ data: { session: null } }),
+      getSession: async () => ({ data: { session: DB.konto ? { user: { id: DB.konto } } : null } }),   // R3.5 : le jeton de la session (DB.konto)
       refreshSession: async () => ({ data: { session: null }, error: null }),
       signOut: async () => ({}),
     },
@@ -105,7 +105,7 @@ vi.mock("@supabase/supabase-js", () => ({
 let S;
 beforeEach(async () => {
   vi.resetModules();
-  DB.rows.clear(); DB.ma = false; DB.rpc.length = 0; DB.allers.length = 0; DB.ohneRpc = false;
+  DB.rows.clear(); DB.ma = false; DB.rpc.length = 0; DB.allers.length = 0; DB.ohneRpc = false; DB.konto = "konto-1";
   const ls = new Map();
   vi.stubGlobal("localStorage", {
     getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)),
@@ -182,6 +182,18 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     // la part disparaît (droits rendus) : le chemin d'avant, la ligne
     DB.ma = false; DB.ohneRpc = true; DB.allers.length = 0;
     expect((await S.sGet(FUEL, null)).anfragen.map((a) => a.id)).toEqual(["a1", "a2"]);
+    expect(DB.allers).toEqual(["select"]);
+  });
+
+  it("⑦b R3.5 (EXT-14) : un autre compte sans événement d'auth n'hérite pas de la part", async () => {
+    DB.ma = true;
+    await S.sGet(FUEL, null);                  // konto-1 lit en part
+    DB.konto = "konto-2"; DB.ma = false;       // le jeton change, onAuthStateChange muet
+    DB.allers.length = 0; DB.rpc.length = 0;
+    expect((await S.sGet(FUEL, null)).anfragen.map((a) => a.id)).toEqual(["a1", "a2"]);
+    expect(DB.allers).toEqual(["select"]);    // la ligne, pas de raccourci
+    DB.konto = null; DB.ma = true; DB.allers.length = 0; DB.rpc.length = 0;
+    await S.sGet(FUEL, null);                  // sans session : jamais de raccourci
     expect(DB.allers).toEqual(["select"]);
   });
 
