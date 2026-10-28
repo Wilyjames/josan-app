@@ -44,9 +44,49 @@ export async function vertragZurFiche(u, form, akteur, vertraege = null) {
   const v = vertragAusFiche(form);
   if (!v || !u || !u.id) return null;
   const liste = Array.isArray(vertraege) ? vertraege : await unterkunftVertragRepository.liste();
-  const lebend = (liste || []).find((x) => x && x.unterkunftId === u.id && !["Storniert", "Beendet"].includes(x.status));
+  const lebend = lebenderVertrag(u.id, liste);
   if (lebend) return lebend;
   return unterkunftVertragRepository.anlegen({ ...v, unterkunftId: u.id, clientRequestId: `uk-anlage:${u.id}` }, akteur);
+}
+
+/** Le contrat VIVANT (ni storniert ni beendet) de la maison, ou `null`. */
+export function lebenderVertrag(unterkunftId, vertraege = []) {
+  return (vertraege || []).find((x) => x && x.unterkunftId === unterkunftId && !["Storniert", "Beendet"].includes(x.status)) || null;
+}
+
+/** R35 · U4″ (Retest Staging S2) — « Ändern » 650 → 700 sur une maison qui a
+ *  un bail vivant : la fiche prenait 700, le bail et la pastille restaient à
+ *  650 (le bail vivant est rendu tel quel). Un bail vivant ne se réécrit PAS
+ *  en silence, rétroactivement : des échéances ont déjà couru. Avec un bail
+ *  vivant, loyer / von / bis de la fiche sont VERROUILLÉS — le loyer se change
+ *  sous « Verträge & Zahlungen » (nouveau contrat à partir d'une date). */
+export const VERTRAGSFELDER = Object.freeze(["kostenMonat", "vertragsBeginn", "vertragsEnde"]);
+
+/** Le patch d'« Ändern » : seulement ce qui a changé ; avec un bail vivant,
+ *  jamais les champs du bail. Pur. */
+export function hausAenderungPatch(alt, neu, { vertragGesperrt = false } = {}) {
+  const ZAHL = ["entfernungKm", "plaetze", "kostenMonat"];
+  const patch = {};
+  for (const k of Object.keys(alt || {})) {
+    if (vertragGesperrt && VERTRAGSFELDER.includes(k)) continue;
+    const n = ZAHL.includes(k) ? (+(neu || {})[k] || 0) : String((neu || {})[k] ?? "").trim();
+    const v = ZAHL.includes(k) ? (+alt[k] || 0) : String(alt[k] ?? "").trim();
+    if (n !== v) patch[k] = n;
+  }
+  return patch;
+}
+
+/** R35 · U4-Altbestand (Retest Staging S2) — LES MAISONS D'AVANT U4′. Une
+ *  maison créée avec un bail dans sa fiche, avant que la création pose aussi
+ *  la ligne de contrat, n'en a aucune ; « enregistrer sans changement » ne
+ *  l'écrit pas (0 écriture, et c'est juste). Rien ne se rattrape tout seul :
+ *  l'écran Verträge montre la ligne DÉDUITE de la fiche, et seul le geste
+ *  « Als Vertrag übernehmen » la pose (`vertragZurFiche`, clef
+ *  `uk-anlage:<id>`). Pur : `[{ unterkunft, vorschlag }]`. */
+export function vertraegeAusHausdaten(unterkuenfte = [], vertraege = []) {
+  const mitVertrag = new Set((vertraege || []).filter(Boolean).map((v) => v.unterkunftId));
+  return (unterkuenfte || []).filter((u) => u && u.id && !mitVertrag.has(u.id))
+    .map((u) => ({ unterkunft: u, vorschlag: vertragAusFiche(u) })).filter((x) => x.vorschlag);
 }
 
 /** Crée la maison, puis son contrat quand la fiche en décrit un. Un rejeu du

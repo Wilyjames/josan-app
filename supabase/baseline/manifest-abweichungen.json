@@ -1573,6 +1573,14 @@
       "trigger:notification_gelesen.trg_10_nachfuehren",
       "trigger:notifications.trg_80_lesestand_folgt"
     ],
-    "20261029120200": []
+    "20261029120200": [],
+    "20261029190000": [
+      "funktion:kvs_monatsabschluss(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_monatsabschluss_paritaet()",
+      "koerper:kvs_monatsabschluss(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_monatsabschluss_paritaet()",
+      "spalte:monatsabschluesse.daten",
+      "spalte:monatsabschluesse.kv_version"
+    ]
   }
 }

@@ -169,7 +169,7 @@ export const UNTERKUNFT_HAEUSER_ANKER = Object.freeze([
   "unterkunft.haeuser.karte.status", // le statut se DÉCIDE (concept §5A)
   "unterkunft.haeuser.karte.loeschen", // supprimer, en nommant la maison (n°124)
   // ET LES TROIS GESTES QUI ÉCRIVENT VRAIMENT, dans leur formulaire.
-  "unterkunft.haeuser.aendern.speichern",
+  "unterkunft.haeuser.aendern.speichern", "unterkunft.haeuser.aendern.vertrag-gesperrt", // R35 U4″ : bail vivant — loyer / von / bis verrouillés
   "unterkunft.haeuser.belegen.speichern",
   "unterkunft.haeuser.zahlung.speichern",
 ]);

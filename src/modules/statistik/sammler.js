@@ -29,7 +29,7 @@
 //  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
 //  fichier.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js"; import { berlinTag, dayDate } from "../../lib/dates.js";
 import { artikelStand } from "../material/logic.js";
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js";
@@ -532,7 +532,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
           bezeichnung: `Unterkunft ${name} · ${monat} (${clean(t.baustelle)})${zusatz}`,
           betrag: t.betrag,
           datum: monat + "-01", monatsposten: true,
-          baustelle: clean(t.baustelle) || null,
+          baustelle: clean(t.baustelle) || null, zuordnung: clean(t.baustelle) ? "automatisch" : null,   // R34 S3 : la Zuordnung nomme la Baustelle
           quelle: "unterkunft", quelleId: u.id,
           erstelltRolle: "verwaltung", eigen: false, abgeleitet: true,
         });
@@ -711,7 +711,7 @@ export function unterkunftBelegungenAufloesen(positionen = [], einsaetze = []) {
       const wer = (b.maId && clean(e.maId) === b.maId) || (!b.maId && name && clean(e.name).toLowerCase() === name)
         || (b.maId && !clean(e.maId) && name && clean(e.name).toLowerCase() === name);
       if (!wer) continue;
-      const t = einsatzTag(e.date);
+      const t = einsatzTag(e.date || (e.monday ? dayDate(e.monday, e.tag) : null));   // R34 S3 : aussi allEinsaetze (écran Zuordnung)
       if (!t || t < b.von || t > b.bis) continue;
       const bs = clean(e.baustelle);
       if (!bs || bs === "—") continue;

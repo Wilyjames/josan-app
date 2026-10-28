@@ -98,3 +98,13 @@ export function tagNachweisbar(b, d) {
   if (tagHatPositionen(b, d)) return false;
   return !!String(D.uhrzeit || "").trim();
 }
+/** R35 · W1-Rest (Retest Staging S2, KW45 « 32 Baustellen-Tage · 1 Schicht ») —
+ *  ce que la Wochenbilanz et la file « ohne LN/RE » COMPTENT : un jour planifié
+ *  où une PERSONNE est posée, ou dont le LN / la RE existe déjà. Ni des postes
+ *  sans personne, ni une heure sans ligne de personne. Plus étroit que
+ *  `tagNachweisbar`, qui garde ses lecteurs (Rechnung, dossiers, Postfach). */
+export function tagZaehltAlsBaustellentag(b, d) {
+  const D = (b && b.days && b.days[d]) || null;
+  if (!tagGeplant(D)) return false;
+  return tagBesetzt(b, d) || !!(String(D.ln || "").trim() || String(D.re || "").trim());
+}
