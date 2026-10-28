@@ -24,6 +24,8 @@ export function maStartVorladen(role, lade = (m) => LADER[m]()) {
   if (gestartet || role !== "mitarbeiter") return false;
   gestartet = true;
   for (const m of MA_START_MODULE) Promise.resolve().then(() => lade(m)).catch(() => {});
+  // H6b : der Katalog der « Heute »-Ansicht und seine Köpfe (dokument/maKatalog.js#kopfVorlesen)
+  Promise.resolve().then(() => import("./dokument/maKatalog.js").then((m) => m.kopfVorlesen())).catch(() => {});
   return true;
 }
 

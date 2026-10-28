@@ -25,7 +25,7 @@
 //
 //    node scripts/r355/boot-zeit.mjs [--rollen master,lohn,chefin,mitarbeiter] [--geraete desktop,390]
 //        [--laeufe 3] [--rtt 150] [--bw 1.5e6] [--cpu 4] [--schwelle 5000] [--dist <dir>] [--neu-bauen]
-//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff]
+//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = über der Schwelle (rot) ; 2 = Bank kaputt.
 //  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz : alles außer localhost wird abgebrochen.
 // ============================================================
@@ -116,6 +116,17 @@ let db;
 try { ({ db } = await weltBauen({ log: (s) => console.error("[welt] " + s) })); }
 catch (e) { console.error("BANK KAPUTT (welt): " + e.message); process.exit(2); }
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
+// --kraftstoff-saat N (Koordinator #35 6478107849) : N erfundene, offene Kraftstoff-Anträge (state:fuelreq), damit
+// « Antrag öffnen » messbar ist. ERFUNDEN : Namen « Bank Person », Beträge, Orte.
+if (Number(arg("kraftstoff-saat", 0)) > 0) {
+  const sd = JSON.parse((await db.query("select value from public.app_state where key = 'app:stammdaten'")).rows[0].value);
+  const ma = (sd.mitarbeiter || []).slice(0, 6);
+  const anfragen = Array.from({ length: Number(arg("kraftstoff-saat")) }, (_, i) => ({ id: "bank-fr-" + i, maId: String(ma[i % ma.length].id), name: ma[i % ma.length].name,
+    status: "eingereicht", createdAt: new Date(Date.now() - (i + 1) * 3600e3).toISOString(), datum: "2026-10-27", baustelle: "Nord", von: "Karlsruhe", nach: "Mannheim",
+    km: 70 + i, betragVorschlag: 40 + i, betragFreigegeben: null }));
+  await db.query(`insert into public.app_state (key, value, version) values ('state:fuelreq', $1, 9100)
+    on conflict (key) do update set value = excluded.value, version = excluded.version`, [JSON.stringify({ anfragen, konten: {} })]);
+}
 
 class Netz {
   constructor() { this.frei = VERB; this.warte = []; }
@@ -247,6 +258,13 @@ async function ansichtMessen(page, name, zaehler) {
     aus.liste = liste ? Math.round(performance.now() - t0a) : null;
     await ruhig(); aus.oeffnen_ruhig = Math.round(performance.now() - t0a - 400);
     aus.anfragen = await page.evaluate(() => document.querySelectorAll('[data-anker="kraftstoff.anfrage"]').length);
+    // « Antrag öffnen » : die Karte steht inline ; « Annehmen » öffnet das Entscheidungsfeld (lokal, schreibt nichts).
+    if (aus.anfragen > 0) {
+      const t2 = performance.now();
+      await page.evaluate(() => { const b = document.querySelector('[data-anker="kraftstoff.anfrage"] [data-anker="kraftstoff.anfrage.annehmen"]'); if (b) b.click(); });
+      aus.antrag = (await warteBis(`document.querySelector('[data-anker="kraftstoff.anfrage"] .kf-lt-akt .bst-ok')`, undefined, 8000)) ? Math.round(performance.now() - t2) : null;
+      await page.evaluate(() => { const b = [...document.querySelectorAll('[data-anker="kraftstoff.anfrage"] .btn-ghost')].find((x) => /Abbrechen/.test(x.innerText)); if (b) b.click(); });
+    }
   }
   return aus;
 }
@@ -279,7 +297,7 @@ for (const geraet of GERAETE) for (const rolle of ROLLEN) {
     if (flag("verbose") && i === 0) console.error(ablauf.join("\n") + (nach.length ? "\n  — nach bedienbar —\n" + nach.join("\n") : ""));
   }
   zeilen.push({ rolle, geraet, maske: median(l.map((x) => x.maske)), bedienbar: median(l.map((x) => x.bedienbar)), login: median(l.map((x) => x.login_bis_bedienbar)), netto: median(l.map((x) => (x.login_bis_bedienbar != null ? x.maske + x.login_bis_bedienbar : null))),
-    ansichten: ANSICHTEN.length ? Object.fromEntries(ANSICHTEN.flatMap((a) => ["oeffnen", "oeffnen_ruhig", "liste", "wechsel", "wechsel_ruhig"].map((k) => [a + "." + k, median(l.map((x) => x.ansichten && x.ansichten[a] && x.ansichten[a][k]))]).filter(([, v]) => v != null))) : undefined,
+    ansichten: ANSICHTEN.length ? Object.fromEntries(ANSICHTEN.flatMap((a) => ["oeffnen", "oeffnen_ruhig", "liste", "antrag", "anfragen", "wechsel", "wechsel_ruhig"].map((k) => [a + "." + k, median(l.map((x) => x.ansichten && x.ansichten[a] && x.ansichten[a][k]))]).filter(([, v]) => v != null))) : undefined,
     statisch_kb_gz: median(l.map((x) => x.statisch_kb_gz)), supabase_n: median(l.map((x) => x.supabase_n)), supabase_kb_gz: median(l.map((x) => x.supabase_kb_gz)),
     wellen: median(l.map((x) => x.wellen)), lt_summe: median(l.map((x) => x.lt_summe)), fremd: Math.max(...l.map((x) => x.fremd)) });
 }
