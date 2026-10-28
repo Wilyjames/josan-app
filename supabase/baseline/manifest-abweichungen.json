@@ -1511,6 +1511,12 @@
       "funktion:dokumente_koepfe_lesen()",
       "koerper:dokumente_koepfe_lesen()"
     ],
+    "20261029160620": [
+      "funktion:dokumente_ketten_lesen(p_wurzeln text[])",
+      "funktion:dokumente_wahlkoepfe_lesen()",
+      "koerper:dokumente_ketten_lesen(p_wurzeln text[])",
+      "koerper:dokumente_wahlkoepfe_lesen()"
+    ],
     "20261029160200": [
       "funktion:dokument_setzen(p_key text, p_dok text, p_version bigint)",
       "koerper:dokument_setzen(p_key text, p_dok text, p_version bigint)",
