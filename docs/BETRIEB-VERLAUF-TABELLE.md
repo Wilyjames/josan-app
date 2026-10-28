@@ -9,7 +9,7 @@ Diese Anleitung ist für den Betrieb, nicht für Entwickler. Sie beschreibt drei
 - Das Journal (Verlauf) liegt heute im KV `state:eventlog*`. Jede Sitzung liest und schreibt diesen Schlüssel ganz (Lesen-Ändern-Schreiben).
 - Seit P15 gibt es die Tabelle `public.event_log` mit den Porten `verlauf_anhaengen` (anhängen) und `verlauf_seite` (lesen).
 - Ziel A4/A8: den KV `state:eventlog*` lesen nur Profile mit dem Menü Verlauf (`ansicht.verlauf`). Alle anderen lesen über `verlauf_seite`, und zwar:
-  - die Domänen ihrer Menüs (`verlauf_domaene_recht`, Migration 20261029130300),
+  - die Domänen ihrer Menüs (`verlauf_domaene_recht`, Migration 20261029180400),
   - ihre eigenen Zeilen,
   - die Zeilen, deren ref ein Profil ihres Kontos ist (Glocken-Lots).
 - Die Lesezeile `state:eventlog*` in `app_state_lesematrix` wird **unscharf** ausgeliefert. Scharf schalten ist Schritt 3.
@@ -29,7 +29,7 @@ Ab r35 liest der Client im tables-Modus den KV des Journals gar nicht mehr:
 
 ## Vorbedingungen
 
-1. Migrationen bis einschließlich 20261029130300 sind eingespielt. Prüfung:
+1. Migrationen bis einschließlich 20261029180400 sind eingespielt. Prüfung:
    ```sql
    select permission, scharf from public.app_state_lesematrix where grundschluessel = 'state:eventlog*';
    -- erwartet: ansicht.verlauf | false

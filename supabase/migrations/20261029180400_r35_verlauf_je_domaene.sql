@@ -1,4 +1,5 @@
 -- =============================================================================
+-- Umbenannt 28.10.2026 (Zug 3.5, Koordination) : vorher 20261029130300 — hinter die 3.4-Migrationen, Reihenfolge der r35-Kette erhalten.
 -- r35 · 27.10.2026 — DER VERLAUF JE DOMÄNE NACH MENÜ (Koordination, Entscheid a,
 -- Frage 2 genehmigt). Lesen folgt Recht und Menü (Inhaber).
 -- =============================================================================

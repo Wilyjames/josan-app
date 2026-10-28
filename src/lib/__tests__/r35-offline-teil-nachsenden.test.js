@@ -1,6 +1,6 @@
 // ============================================================
 //  r35 (27.10.2026) — DIE OFFLINE-EINGABE EINES MA GEHT NICHT VERLOREN
-//  (Koordination, Punkt 2 nach 20261029180000).
+//  (Koordination, Punkt 2 nach 20261029180600).
 //
 //  Seit r35 liest der MA state:msgs (und die anderen Projektions-Schlüssel)
 //  nur noch als TEIL ; schreiben darf er nur über app_state_eigen_schreiben,

@@ -30,9 +30,9 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   "state:antraege", "state:sonstige_antraege", "state:dispoprofiles",
   // 27.10.2026 — Personalakte pour personal.akte_lesen : sans santé ni € (20261027040820)
   "state:personalakte",
-  // r35 27.10.2026 — le Mitarbeiter ne lit que ses lignes ; « * » : toute la famille (20261029180000)
+  // r35 27.10.2026 — le Mitarbeiter ne lit que ses lignes ; « * » : toute la famille (20261029180600)
   "state:msgs", "state:material", "state:anwesen", "state:ln", "state:psaq", "state:fahrgemeinschaften", "plan:week:*",
-  // r35 Nachzug — die drei Schwesterschlüssel der Fahrgemeinschaft (20261029180100)
+  // r35 Nachzug — die drei Schwesterschlüssel der Fahrgemeinschaft (20261029180700)
   "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme"]);
 
 const grund = (key) => String(key || "").replace(/^demo:/, "");
@@ -80,7 +80,7 @@ export async function eigenSchreiben(client, key, json, erwartung, { mitStatus =
 //  r35 (27.10.2026) — « QUELLE FEHLT » STATT STILLER LEERE.
 //
 //  Ein Dispo-Profil ohne das Menü eines Schlüssels liest seine benannte
-//  Projektion (app_state_eigen_spec.dispo, 20261029130400). Kommt sie LEER
+//  Projektion (app_state_eigen_spec.dispo, 20261029180500). Kommt sie LEER
 //  zurück, obwohl der Schlüssel Daten trägt, setzt der Server `quelle_fehlt` :
 //  das Band (OfflineLeiste) sagt es, statt dass ein Schirm « nichts da » zeigt.
 // ============================================================

@@ -1,4 +1,5 @@
 -- =============================================================================
+-- Umbenannt 28.10.2026 (Zug 3.5, Koordination) : vorher 20261029180000 — mitverschoben, damit sie weiter NACH 180500 (vorher 130400) läuft, dessen Funktionen sie erneuert.
 -- r35 (27.10.2026) — DER MITARBEITER SIEHT NUR SICH SELBST, plus das Nötigste,
 -- um mit SEINER Schicht zu arbeiten (Koordinations-Entscheid E1–E9, 27.10).
 -- =============================================================================
@@ -17,7 +18,7 @@
 -- DER GRIFF (nur die MA-Sitzung, app_state_ma_sitzung ; Dispo und viewAsMa
 -- unverändert) :
 --  ① app_state_eigen_spec bekommt eine Teil-Spec « ma » (wie « dispo » in
---    20261029130400) : { "projektor": <art> } — eine benannte Projektion auf
+--    20261029180500) : { "projektor": <art> } — eine benannte Projektion auf
 --    die eigenen Zeilen (app_state_ma_projektion). Präfix-Zeilen (« plan:week:* »)
 --    gelten für die ganze Familie (app_state_eigen_spec_von).
 --  ② app_state_lesbar : eine Zeile der Spec mit « ma » → « verbergen » ⇒ für die
@@ -621,7 +622,7 @@ as $$
    limit 1;
 $$;
 
--- r35 : MA-Sitzung → « ma » ; Dispo-Sitzung → « dispo » (130400) ; sonst die Basis.
+-- r35 : MA-Sitzung → « ma » ; Dispo-Sitzung → « dispo » (180500) ; sonst die Basis.
 create or replace function public.app_state_eigen_spec_fuer(p_spec jsonb)
 returns jsonb
 language plpgsql
@@ -819,7 +820,7 @@ begin
   end if;
   v_spec := public.app_state_eigen_spec_von(public.app_state_grundschluessel(p_key));
   -- r35 : la part de la session (MA : « ma » ; Dispo : la base, comme avant —
-  -- l'écriture Dispo ne passe jamais par la part « dispo », cf. 130400).
+  -- l'écriture Dispo ne passe jamais par la part « dispo », cf. 180500).
   if v_spec is not null and public.app_state_ma_sitzung() and v_spec ? 'ma' then
     v_spec := v_spec -> 'ma';
   elsif v_spec is not null then

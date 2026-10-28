@@ -1,6 +1,6 @@
 // ============================================================
 //  R3.5 · A4 (27.10.2026) — WÄCHTER DER DISPO-PROJEKTION. Die Projektion
-//  (Migration 20261029130400) nimmt Felder WEG ; ein Feld, das niemand
+//  (Migration 20261029180500) nimmt Felder WEG ; ein Feld, das niemand
 //  kennt, bliebe also sichtbar. Diese Bank liest den Code (src, ohne
 //  Bänke) und sammelt jedes Top-Level-Feld, das er in state:verwaltung,
 //  state:fuhrpark und state:notation SCHREIBT (sSet/set/setzen mit dem
@@ -183,7 +183,7 @@ function unklassifiziert(felder) {
 
 // Die Dispo-Spec aus der Migration : Top-Level-Pfade ohne Recht / mit Recht.
 function specAusMigration(schluessel) {
-  const sql = fs.readFileSync(path.join(WURZEL, "supabase/migrations/20261029130400_r35_dispo_projektion.sql"), "utf8");
+  const sql = fs.readFileSync(path.join(WURZEL, "supabase/migrations/20261029180500_r35_dispo_projektion.sql"), "utf8");
   const m = sql.match(new RegExp(`jsonb_build_object\\('dispo', '([^']*)'::jsonb\\)\\s*where grundschluessel = '${schluessel}'`));
   if (!m) throw new Error(`Dispo-Spec für ${schluessel} nicht gefunden`);
   const spec = JSON.parse(m[1]);

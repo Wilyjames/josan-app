@@ -2605,7 +2605,7 @@ await alsServer();
 await als("materialwirtschaft", U.ma1);
 await erwarte("… mais il lit toujours state:qualis (on n'a fermé que la paie)",
   `select count(*) from public.app_state where key = 'state:qualis'`, [], "1");
-// r35 (27.10.2026, 20261029180000) : state:material, le MA ne le lit plus en
+// r35 (27.10.2026, 20261029180600) : state:material, le MA ne le lit plus en
 // entier — seulement sa projection (ses mouvements ; ceux des autres sans personne).
 await erwarte("r35 — state:material : le MA ne lit plus la ligne entière",
   `select count(*) from public.app_state where key = 'state:material'`, [], "0");

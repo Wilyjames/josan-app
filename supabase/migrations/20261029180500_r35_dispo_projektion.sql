@@ -1,4 +1,5 @@
 -- =============================================================================
+-- Umbenannt 28.10.2026 (Zug 3.5, Koordination) : vorher 20261029130400 — hinter die 3.4-Migrationen, Reihenfolge der r35-Kette erhalten.
 -- r35 · 27.10.2026 — A4 : NOTATION, FUHRPARK, VERWALTUNG GANZ NUR MIT MENÜ ;
 -- OHNE MENÜ EINE BENANNTE DISPO-PROJEKTION (Koordination, Frage 1 genehmigt).
 -- =============================================================================

@@ -1,7 +1,7 @@
 // ============================================================
 //  r35 · 27.10.2026 — « QUELLE FEHLT » STATT STILLER LEERE.
 //  Le serveur marque `quelle_fehlt` quand la projection Dispo d'une clé qui a
-//  des données revient vide (20261029130400) ; le client le retient et le dit
+//  des données revient vide (20261029180500) ; le client le retient et le dit
 //  à ses auditeurs (OfflineLeiste), puis l'oublie à la lecture suivante pleine.
 // ============================================================
 import { describe, it, expect } from "vitest";

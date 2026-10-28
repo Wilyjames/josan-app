@@ -178,7 +178,7 @@ describe("W4 · Anträge, Kraftstoff-€, clés hors du monde MA", () => {
     const ma = nachId((await eigen(MA1, "state:antraege")).value);
     expect(ma.a1).toEqual(ANTRAEGE[0]);
     expect(ma.a2).toEqual(ANTRAEGE_JETZT[1]);
-    // r35 (20261029180000, E2) : plus rien des autres — l'absence d'un collègue ne
+    // r35 (20261029180600, E2) : plus rien des autres — l'absence d'un collègue ne
     // se montre qu'au Sakra de son Block-Tag (r35-ma-nur-eigene-zeilen-pglite) ; ici, pas de plan.
     expect(Object.keys(ma).sort()).toEqual(["a1", "a2"]);
     for (const d of DISPO.filter((x) => !["master", "chefin"].includes(x))) {

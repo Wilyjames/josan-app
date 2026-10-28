@@ -1,6 +1,7 @@
 -- ============================================================
+-- Umbenannt 28.10.2026 (Zug 3.5, Koordination) : vorher 20261029180100 — mitverschoben, damit sie weiter NACH 180600 (vorher 180000) läuft, deren Funktionen sie erneuert.
 --  r35 (27.10.2026) — NACHZUG : DIE DREI SCHWESTERSCHLÜSSEL DER
---  FAHRGEMEINSCHAFT (Koordination, Punkt 3 nach 20261029180000).
+--  FAHRGEMEINSCHAFT (Koordination, Punkt 3 nach 20261029180600).
 --
 --  Gemessen (PGlite, MA-Konto ohne role_permissions) : state:fahrgemeinschaft,
 --  state:fahrgemeinschaft_vorschlaege und state:fahrgemeinschaft_probleme
@@ -8,7 +9,7 @@
 --  (Wohnadressen), Problemtexte anderer MA mit deren Namen.
 --
 --  Was der MA davon braucht (App.jsx#MaFahrgemeinschaftPanel liest
---  state:fahrgemeinschaften, schon seit 180000 projiziert) :
+--  state:fahrgemeinschaften, schon seit 180600 projiziert) :
 --   · state:fahrgemeinschaft        — die eigenen Fahrten (Fahrer oder
 --                                     Mitfahrer), ganz ; fremde : nichts ;
 --   · state:fahrgemeinschaft_vorschlaege — nichts (ungeprüfte Rechenergebnisse,
@@ -18,7 +19,7 @@
 --                                     dieselbe Regel wie trg_15, 035900) ; das
 --                                     Melden hängt an (einblenden : die
 --                                     verborgenen Einträge bleiben).
---  Dispo und viewAsMa : unverändert (nur die MA-Sitzung, wie 180000).
+--  Dispo und viewAsMa : unverändert (nur die MA-Sitzung, wie 180600).
 --  Dazu : app_state_lesbar spricht in der MA-Stufe nur mit Urteil (Siegel ③).
 --  Rejouable : create or replace, on conflict.
 -- ============================================================
@@ -54,7 +55,7 @@ begin
 end;
 $$;
 
--- Der Verteiler von 180000, um drei Arten erweitert (alle anderen unverändert).
+-- Der Verteiler von 180600, um drei Arten erweitert (alle anderen unverändert).
 create or replace function public.app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)
 returns jsonb
 language plpgsql
@@ -88,7 +89,7 @@ begin
 end;
 $$;
 
--- Die Schnellprüfung von 180000 kennt ihre Schlüssel beim Namen : die drei kommen dazu.
+-- Die Schnellprüfung von 180600 kennt ihre Schlüssel beim Namen : die drei kommen dazu.
 create or replace function public.app_state_ma_verborgen(p_key text)
 returns boolean
 language plpgsql
@@ -121,7 +122,7 @@ $$;
 -- ------------------------------------------------------------
 -- Siegel (agenten-migrationen-drei-entscheidungen ③) : jede Stufe nach den
 -- vier Schlössern spricht nur mit einem Urteil (« is not null ») ; der
--- trockene Refus von 180000 (« then false ») wird ein Urteil, das sonst
+-- trockene Refus von 180600 (« then false ») wird ein Urteil, das sonst
 -- schweigt. Gleiches Ergebnis : verborgen → false, sonst weiter.
 -- ------------------------------------------------------------
 create or replace function public.app_state_ma_lese_urteil(p_key text)

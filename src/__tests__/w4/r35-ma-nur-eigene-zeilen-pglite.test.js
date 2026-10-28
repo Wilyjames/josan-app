@@ -1,6 +1,6 @@
 // ============================================================
 //  r35 (27.10.2026) — DER MITARBEITER SIEHT NUR SICH SELBST
-//  (Migration 20261029180000, Koordinations-Entscheid E1–E9).
+//  (Migration 20261029180600, Koordinations-Entscheid E1–E9).
 //
 //  Drei MA über zwei Blöcke : Anna (das Konto, Sakra auf Block 0 / Tag 0),
 //  Bert (ihr Kollege auf Block 0 / Tag 0, allein auf Tag 2), Carla (Block 1).
@@ -19,9 +19,9 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
-const MIGRATION = "20261029180000_r35_ma_nur_eigene_zeilen.sql";
+const MIGRATION = "20261029180600_r35_ma_nur_eigene_zeilen.sql";
 // Ohne den Fix : auch der Nachzug (180100) fehlt, er baut auf 180000.
-const NACH_R35 = [MIGRATION, "20261029180100_r35_ma_fahrgemeinschaft_nachzug.sql"];
+const NACH_R35 = [MIGRATION, "20261029180700_r35_ma_fahrgemeinschaft_nachzug.sql"];
 const MA1 = "00000000-0000-4000-8000-0000035a0001";
 const MASTER = "00000000-0000-4000-8000-0000035a0002";
 // Fremde Namen — und Carlas Kontaktdaten : in stammdaten zeigt der alte Stand die

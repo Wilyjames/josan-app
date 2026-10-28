@@ -1,6 +1,6 @@
 // ============================================================
 //  r35 · 27.10.2026 — A4 : NOTATION, FUHRPARK, VERWALTUNG GANZ NUR MIT MENÜ
-//  (20261029130400 ; Koordination, Frage 1 und « Alternative »).
+//  (20261029180500 ; Koordination, Frage 1 und « Alternative »).
 //
 //  Alle Migrationen in PGlite, ein Konto je Dispo-Profil und ein Mitarbeiter,
 //  Rolle `authenticated`, RLS aktiv.
@@ -21,7 +21,7 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 import fs from "node:fs";
 import { ALLE_PROFILE } from "../../lib/roles.js";
 
-const ERSTE = "20261029130400";
+const ERSTE = "20261029180500";
 const SERVER = { master: "administrator", chefin: "geschaeftsfuehrung", material: "materialwirtschaft",
   lnb: "ln_manager", qm: "qualitaetsmanagement" };
 const srv = (d) => SERVER[d] || d;

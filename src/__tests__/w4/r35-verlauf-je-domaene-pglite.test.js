@@ -1,5 +1,5 @@
 // ============================================================
-//  r35 · 27.10.2026 — DER VERLAUF JE DOMÄNE NACH MENÜ (20261029130300).
+//  r35 · 27.10.2026 — DER VERLAUF JE DOMÄNE NACH MENÜ (20261029180400).
 //
 //  Alle Migrationen in PGlite, ein Konto je Dispo-Profil und ein Mitarbeiter,
 //  Rolle `authenticated`, RLS aktiv. Gemessen wird verlauf_seite :

@@ -148,7 +148,7 @@ describe("W4 · lecture des clés personnelles", () => {
     // 27.10.2026 (040780) — state:fuelreq : la ligne au Leitstand et à la paie ;
     // les autres profils la lisent entière par leur part (ganz_mit), sans les € des autres.
     const LEITSTAND = ["master", "chefin", "kraftstoff", "lohn"];
-    // r35 (27.10.2026, 20261029130400, Koordination A4) : notation/fuhrpark/verwaltung ENTIER pour qui porte
+    // r35 (27.10.2026, 20261029180500, Koordination A4) : notation/fuhrpark/verwaltung ENTIER pour qui porte
     // *.daten_lesen — désormais les porteurs du menu (+ master, chefin) — ou une exception nommée de la ligne
     // (schreiben.abschluss ; notation : schreiben.durchfuehrung) ; les autres lisent la projection Dispo (non nulle).
     const RECHT = { "state:notation": "notation.daten_lesen", "state:fuhrpark": "fuhrpark.daten_lesen", "state:verwaltung": "verwaltung.daten_lesen" };
@@ -348,7 +348,7 @@ describe("W4 · lecture des clés personnelles", () => {
   it("⑧ state:eventlog* est posée désarmée ; les autres clés ne bougent pas", async () => {
     expect(await liest(MA1, "state:eventlog")).toBe(true);
     const z = (await q("select permission, scharf from public.app_state_lesematrix where grundschluessel = 'state:eventlog*'"))[0];
-    // r35 (27.10.2026, 20261029130300) : la ligne exige le MENU (ansicht.verlauf) — verlauf.alle_lesen
+    // r35 (27.10.2026, 20261029180400) : la ligne exige le MENU (ansicht.verlauf) — verlauf.alle_lesen
     // est porté par les 15 profils Dispo (040150). Toujours désarmée (docs/BETRIEB-VERLAUF-TABELLE.md, étape 3).
     expect(z).toEqual({ permission: "ansicht.verlauf", scharf: false });
     expect((await q("select public.app_state_lese_urteil('state:material') u"))[0].u).toBeNull();
