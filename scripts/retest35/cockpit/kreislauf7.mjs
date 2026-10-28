@@ -59,6 +59,8 @@ async function rolle(browser, drole) {
   });
   await page.goto(STAGING + "/", { waitUntil: "domcontentloaded", timeout: 90000 });
   let a = await anmeldenVt2609ImFenster(page, { karte: { konto: `p-rolle-${drole}@josan-test.invalid` }, sekunden: 45 });
+  // master bootet am längsten (230 Menüknöpfe) : erst auf die Seitenleiste warten, dann erst neu laden.
+  if (!a.lebt && a.zustand !== "anmeldeformular") { const t0 = Date.now(); while (Date.now() - t0 < 150000) { if (await page.evaluate((s) => document.querySelectorAll(s).length > 0 && !document.querySelector("input[type=password]"), NAV)) { a = { lebt: true, zustand: "seitenleiste", grund: `Seitenleiste nach ${Math.round((Date.now() - t0) / 1000)} s Nachwarten` }; break; } await page.waitForTimeout(2000); } }
   if (!a.lebt) { await page.reload({ waitUntil: "domcontentloaded" }); a = await anmeldenVt2609ImFenster(page, { karte: { konto: `p-rolle-${drole}@josan-test.invalid` }, sekunden: 60 }); }
   out.anmeldung = { lebt: a.lebt, zustand: a.zustand, grund: a.grund };
   if (!a.lebt) { await ctx.close(); return out; }
