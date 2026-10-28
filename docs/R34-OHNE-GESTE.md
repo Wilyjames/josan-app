@@ -102,3 +102,24 @@ Die Ansichten je Rolle (Menüpunkte je Rundgang): teamleiter 64, chefin 107, mas
 - Zeitgetriebene Glocken (TÜV-Frist, Rückgabe fällig, AU fehlt …) entstehen weiter im Client-Wächter beim ERSTEN Öffnen nach Eintritt des Fakts (danach 0); die vollständige Lösung ist ein Server-Cron.
 - Bank-Double: `GET notifications` mit Einbettung `notification_gelesen(...)` → 400 im PGlite-Double (nur Lesen; Glocken-Liste im Double leer).
 
+
+## R3.5 · fix/r35-ohne-geste — Plankasten öffnen schreibt keinen Verlauf
+
+| Retest 3.4 Stufe 2 | Quelle | Fix | Bank |
+|---|---|---|---|
+| einsatzleiter › Schicht-Details › Checkliste öffnen → 1× `POST rpc/verlauf_anhaengen` „plan_kasten_uebernommen“, ref „02.11-08.11.26“ | `planungRepository.praesenzSetzen` (App.jsx, Präsenz-Effekt auf `offenerKasten`): ein GEÖFFNETER Kasten schrieb sofort das Akt „übernommen“ (und beim Schließen „freigegeben“). | Das Akt wird in der Porte FORMULIERT und beim ERSTEN Schreiben der Woche bei offenem Kasten gespielt (`planGeschriebenMelden` → `kastenUebernahmeNotieren`), einmal je geöffnetem Kasten; „freigegeben“ nur, wenn „übernommen“ notiert war. Öffnen/Schließen ohne Schreiben: 0 Verlauf. Die Präsenz-Pastille selbst bleibt (`plan:praesenz:<tag>`). | `src/__tests__/r33-praesenz-nur-mit-kasten.test.js` ② (ohne Fix rot) ③ ④; w2-zwei-planer ④ |
+
+### R3.5 (d) · Geburtstagsgruß nach 403 — kein Kreis (Prod-Sicherheit 3.4)
+
+Perf (Stand OHNE 3.4): PATCH state:msgs → 403 → Relesen 72 KB → bdNeu wahr → PATCH … ≈ 194 PATCH / 605 Anfragen.
+Auf 2168e92e2 (3.4) sind App.jsx, storage.js und sentinelle.js identisch mit diesem Stand (`git diff 2168e92e2 -- …` leer).
+
+Bank: `node scripts/r33/boot-bank/bank.mjs --rollen mitarbeiter --blockieren --geburtstag --griff --griff-ms 60000 --vorlauf nein`
+(`--geburtstag`: der MA des Kontos hat heute Geburtstag; `--griff`: Chat › Disposition antippen, dann zählen.)
+
+| Lauf | Boot (ohne Geste) | Griff Chat › Disposition, 60 s |
+|---|---|---|
+| jede Schreibung 403 (42501) | 0 Schreibungen, Gruß sichtbar | 7,3 s 403 PATCH state:msgs · 7,6 s GET state:msgs · 12,7 s 403 PATCH state:msgs (EIN Rejeu der Ausstand-Datei) · 13,8 s 403 POST eventlog (`ausstand_automatisch_beiseitegelegt`) — danach Ruhe; 84 Anfragen / 181 KB |
+| ohne Sperre (Zeuge) | 0 | 1× 200 PATCH state:msgs; 64 Anfragen / 93 KB |
+
+Warum kein Kreis: der Gruß entsteht nur in `setMsgsSicht` (Geste); der einzige Effekt mit setMsgs (MaChat „gelesen“) hängt an `[seg,msgs.length,quittiert]`, und das Relesen ändert die angezeigte Länge nicht; ein Refus von Rechts wegen wird von der Ausstand-Datei genau einmal wiederholt und dann beiseitegelegt. Höchstens 2 PATCH je Griff (Schreiben + dokumentierter Rejeu), nicht endlos. Anker: `src/__tests__/r35-geburtstagsgruss-ohne-schleife.test.js`.
