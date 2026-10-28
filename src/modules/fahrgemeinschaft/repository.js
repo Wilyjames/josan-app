@@ -628,15 +628,10 @@ function mitfahrTextFuer(fg) {
     + (fg.kennzeichen ? ` · Fahrzeug ${fg.kennzeichen}` : "");
 }
 
-/** ⑦ — le conducteur, chaque passager, l'Einsatzleitung, le Fuhrpark
- *  (véhicule concerné). Personne d'autre (§21).
- *  EXT-02 (28.10.2026) — `ausser` : celui dont le geste est annoncé ne reçoit
- *  pas la cloche de son propre geste. `ohneDispo` : la porte prévient la
- *  Dispo autrement (le cas `fgProblemRepository`), une seule fois. */
+/** ⑦ — le conducteur, chaque passager, l'Einsatzleitung, le Fuhrpark (véhicule concerné). Personne d'autre (§21).
+ *  EXT-02 (28.10.2026) : `ausser` = l'auteur du geste n'a pas la cloche de son geste ; `ohneDispo` = la Dispo l'apprend par le cas. */
 async function meldeTeilnehmer(fg, typ, titel, extra = "", { ausser = null, ohneDispo = false } = {}) {
-  const text = mitfahrTextFuer(fg) + (extra ? ` — ${extra}` : "");
-  const nichtEr = (p) => !ausser || !p
-    || !((ausser.maId && p.maId === ausser.maId) || (clean(ausser.name) && gleicherName(p.name, ausser.name)));
+  const text = mitfahrTextFuer(fg) + (extra ? ` — ${extra}` : ""); const nichtEr = (p) => !ausser || !p || !((ausser.maId && p.maId === ausser.maId) || (clean(ausser.name) && gleicherName(p.name, ausser.name)));
   if (fg.fahrer && fg.fahrer.maId && nichtEr(fg.fahrer))
     await melde({ an: "ma:" + fg.fahrer.maId, typ, prioritaet: "wichtig",
       titel: `${titel} — du fährst`, ziel: { view: "plan" },
@@ -1160,11 +1155,7 @@ const _fahrgemeinschaften = {
       throw new Error("Unbekannter Status.");
     const alt = await _fahrgemeinschaften.liste();
     const fg = alt.find((x) => x.id === id);
-    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
-    // EXT-02 (28.10.2026) — le même statut n'est pas un acte : « Problem » sur
-    // un équipage déjà « Problem » réécrivait le magasin et journalisait
-    // « Problem → Problem ». Le motif nouveau vit dans le cas signalé.
-    if (fg.status === status) return fg;
+    if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden."); if (fg.status === status) return fg; // EXT-02 (28.10.2026) : le même statut n'est pas un acte (ni écriture, ni « Problem → Problem »)
     await monatSperrePruefen(fg.datum, "Status setzen");
     // ============================================================
     //  BUGS-947 S133-4 — UN REFUS NE SE LEVE QUE PAR SA PORTE.
@@ -1338,15 +1329,7 @@ const _fahrgemeinschaften = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "mitfahrt_abgesagt",
       akteur, grund: clean(grund), ref: id, vorher: fg.status, nachher: "Problem",
       details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
-    invalidiereAlles();
-    // EXT-02 (28.10.2026) — UNE GESTE, UN APPEL. L'écran appelait ensuite
-    // `fgProblemRepository.melden` lui-même : deux cloches par profil Dispo
-    // pour un refus, et un second appel manqué laissait l'équipage en
-    // « Problem » sans cas à traiter. La porte pose le cas (au nom du MA :
-    // règle serveur eigen name:von) ; sa cloche est celle de la Dispo, retirée
-    // quand le cas est geklärt. L'équipage, lui, est prévenu sans l'auteur.
-    await fgProblemRepository.melden({ fgId: id, typ: "passagier_offen",
-      text: `${clean(name) || wer} (${fg.baustelle} ${fg.datum}): ${clean(grund)}` }, akteur);
+    invalidiereAlles(); await fgProblemRepository.melden({ fgId: id, typ: "passagier_offen", text: `${clean(name) || wer} (${fg.baustelle} ${fg.datum}): ${clean(grund)}` }, akteur); // EXT-02 (28.10.2026) : UNE GESTE, UN APPEL — la porte pose le cas (von = le MA, eigen name:von), la Dispo a UNE cloche (celle du cas), l'auteur aucune
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Absage — Fahrgemeinschaft zu überarbeiten",
       `${clean(name) || wer} kann nicht mitfahren — ${clean(grund)}`, { ausser: { maId, name }, ohneDispo: true });
     return neu;
