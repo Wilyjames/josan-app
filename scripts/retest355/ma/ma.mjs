@@ -38,7 +38,10 @@ async function sitzungMa() {
   const db = await weltBauen([konto], lokaleWerte(), lokaleSql()); const vite = await viteStarten(); const browser = await starten();
   LW = { browser, vite };
   const s = await anmelden(browser, db, vite.port, konto, [konto], { width: 390, height: 844 }, null);
-  const page = s.page; await page.waitForSelector("nav.tabbar, nav.side-nav", { timeout: 90000 }).catch(() => {});
+  const page = s.page; await page.waitForTimeout(6000);
+  // Das Double meldet an, ohne die Maske auf « Mitarbeiter » zu stellen: Maske umschalten und neu anmelden (nur lokal).
+  if (await page.locator("input[type=email]").count()) { await page.getByText("Mitarbeiter", { exact: true }).first().click(); await page.getByRole("button", { name: "Anmelden" }).click(); }
+  await page.waitForSelector("nav.tabbar", { timeout: 90000 }).catch(() => {});
   const fehler = []; page.on("response", (r) => { if (r.status() >= 400 && /\/(rest|auth|storage|functions)\/v1\//.test(r.url())) fehler.push(`${r.status()} ${new URL(r.url()).pathname}`); });
   return { page, ctx: s.ctx, schliessen: () => s.ctx.close().catch(() => {}), rolle, netz: { marke: () => fehler.length, text: (m) => fehler.slice(m).join(" | ") } };
 }
