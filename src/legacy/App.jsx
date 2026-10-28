@@ -616,7 +616,7 @@ import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
-import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
+import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen, saetzeLesbar } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -1746,7 +1746,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // répondre à cette question-là.
       const gebuendelt=leseBuendel(sGetViele);const lade=async(k,setter,fb,transform=x=>x)=>{   // W2 P03 : les ~30 clés d'une passe partent groupées (une lecture par repli)
         if(!(tout||keys.has(k))||kuerzlichGeschrieben(k))return;
-        const losAm=Date.now();
+        if((k===LOHNSAETZE_KEY||k===LOHN_KONDITIONEN_KEY)&&!saetzeLesbar())return;const losAm=Date.now();   // EXT-02b STAT-L : sans lohn.saetze_lesen, pas de demande
         const wert=await gebuendelt(k,fb);
         if(!antwortAnwenden(k,losAm))return;
         setter(transform(wert));};
