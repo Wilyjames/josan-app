@@ -20,13 +20,17 @@
 //     couverture ne jugeait que les Pflicht.
 //  Rouges sans `einsatzFunktionen`.
 //
-//  CE QUI RESTE, ET POURQUOI CE N'EST PAS CORRIGÉ ICI (⑤) : une pièce
-//  présente mais NON CONTRÔLÉE ferme la porte ; la couverture n'ouvre pas de
-//  cas « Pflicht vor Einsatz » pour elle, par décision écrite
-//  (`OEFFNET_VOR_EINSATZ` : « à vérifier a déjà sa règle, kontrolle_offen »).
-//  C'est une question au coordinateur (FRAGE dans le PR), pas un défaut à
-//  trancher seul ; le banc la fixe telle qu'elle est pour qu'un changement
-//  se voie.
+//  ⑤ UNE PIÈCE PRÉSENTE MAIS NON CONTRÔLÉE (28.10.2026, ordre Koordinator
+//  « ein Grund, ein Fall », PR #21 03:49Z ; Verweisziel par ENTSCHEID 2 du
+//  LEITSTAND, PR #20 04:50Z). La porte la refuse. La couverture n'ouvre pas
+//  de cas « Pflicht vor Einsatz » pour elle (pas de doublon), MAIS le
+//  dossier disait « gedeckt » : la personne doit y paraître NON
+//  einsatzbereit, « Prüfung offen », avec renvoi vers le cas qui la nomme
+//  (`ma_nicht_planbar` — et non `kontrolle_offen`, qui est la règle des
+//  Baustellenkontrollen, sans producteur). Rouge sans `pruefungOffen`.
+//  Jusqu'au 28.10 (a6742c9a), ① et ③ exceptaient ce cas et ⑤ fixait le
+//  silence de la couverture ; ils le mesurent désormais (« nicht
+//  einsatzbereit » = un cas bloquant OU une pièce en attente de contrôle).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { weltBauen, DATENSATZ, AKTEURE, stammdatenLesenNorm } from "../../../__tests__/vt2609/welt/welt.js";
@@ -35,7 +39,11 @@ import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import { darfEingeplantWerden, SPERRE } from "../../einsatzsteuerung/logic.js";
 import { nichtPlanbar, funktionsLage, funktionenVon } from "../../verwaltung/logic.js";
 import { angefragteSperren } from "../../verwaltung/angefragteSperren.js";
-import { personenDeckungsLage, pflichtVorEinsatzAusLage } from "../deckungLage.js";
+import { personenDeckungsLage, pflichtVorEinsatzAusLage, radarAusLage, PRUEFUNG_OFFEN_REGEL } from "../deckungLage.js";
+import { dossiersAus } from "../blicke.js";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import DatencenterDossiers from "../components/DatencenterDossiers.jsx";
 
 const UEBUNG = "SIM5 Übung";            // exigé pour 100 SI, personne ne l'a (sous auch_fehlend : fehlt)
 const HIB = "Prüfungsschein HIB X";     // exigé pour 375 HIB : m02 périmé, m09 non contrôlé
@@ -74,7 +82,9 @@ const woche = (name, funktion, zweitfunktion = "") => ({ tag: "07.12-13.12.26", 
       ? { funktion, zweitfunktion, gemeldet: name, abgerechnet: "", auto: "" }
       : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }], mat: [] }] });
 const lageVon = (w) => personenDeckungsLage({ verwaltung: vw, mitarbeiter: MA, weeks: [w], stammdaten: sd, jetzt: JETZT, horizontTage: 60 });
-const cockpitSperrt = (w) => (lageVon(w).faelle || []).some((f) => f.blockierend);
+/** « nicht einsatzbereit » selon la couverture : un cas bloquant, ou une pièce en attente de contrôle (⑤). */
+const cockpitSperrt = (w) => { const l = lageVon(w);
+  return (l.faelle || []).some((f) => f.blockierend) || (l.pruefungOffen || []).length > 0; };
 const tor = (m, funktion, zweitfunktion = "") => darfEingeplantWerden(m, { datum: D, funktion, zweitfunktion }, ctx);
 const planSperrt = (t) => t.gruende.some((g) => g.code === SPERRE.DOKUMENT);
 /** La porte ferme-t-elle SEULEMENT sur des pièces non contrôlées (cas ⑤) ? */
@@ -97,7 +107,7 @@ describe("EXT-10b · une seule affirmation, je Mitarbeiter × Funktion", () => {
         const P = planSperrt(t);
         if (P) gesperrt++;
         const sagt = { matrix: matrix.funktionen.includes(code) };
-        if (!(P && nurUngeprueft(t))) sagt.cockpit = cockpitSperrt(woche(m.name, `${code} ${kuerzel(code)}`));
+        sagt.cockpit = cockpitSperrt(woche(m.name, `${code} ${kuerzel(code)}`));
         if (fn.some((f) => String(f).startsWith(code))) {
           const r = radar.get(m.id);
           sagt.radar = !!r && (r.alleFunktionen || r.gesperrteFunktionen.includes(code));
@@ -122,7 +132,6 @@ describe("EXT-10b · une seule affirmation, je Mitarbeiter × Funktion", () => {
   it("③ une cellule sans fonction : la couverture juge les fonctions inscrites, comme la porte", () => {
     for (const m of MA) {
       const t = tor(m, "");
-      if (planSperrt(t) && nurUngeprueft(t)) continue;   // le cas ⑤, mesuré à part
       expect(cockpitSperrt(woche(m.name, "")), m.id).toBe(planSperrt(t));
     }
     expect(planSperrt(tor(MA.find((m) => m.id === "m01"), "")), "m01 est inscrit 100 SI").toBe(true);
@@ -143,11 +152,36 @@ describe("EXT-10b · une seule affirmation, je Mitarbeiter × Funktion", () => {
     }
   });
 
-  it("⑤ (FRAGE ouverte) une pièce non contrôlée ferme la porte ; la couverture laisse ce cas à `kontrolle_offen`", () => {
+  it("⑤ une pièce non contrôlée : aucun cas de plus, mais le dossier dit « nicht einsatzbereit · Prüfung offen » et renvoie au cas", () => {
     const m09 = MA.find((m) => m.id === "m09");
     const t = tor(m09, "375");
-    expect(planSperrt(t) && nurUngeprueft(t)).toBe(true);
+    expect(planSperrt(t) && nurUngeprueft(t), "la porte ferme, pour la seule raison du contrôle").toBe(true);
     expect(angefragteSperren(docsVon("m09"), vw.dokumentTypen, D, sd).funktionen).toContain("375");
-    expect(cockpitSperrt(woche(m09.name, "375 HIB")), "état d'aujourd'hui, décision OEFFNET_VOR_EINSATZ").toBe(false);
+    const lage = lageVon(woche(m09.name, "375 HIB"));
+    expect(lage.faelle, "ein Grund, ein Fall : pas de cas « Pflicht vor Einsatz »").toEqual([]);
+    expect(lage.pruefungOffen.map((f) => [f.maId, f.bezeichnung, f.verweis, f.ersteSchicht.tag]))
+      .toEqual([["m09", HIB, PRUEFUNG_OFFEN_REGEL, D_ISO]]);
+    expect(PRUEFUNG_OFFEN_REGEL).toBe("ma_nicht_planbar");
+    // le radar du jour la compte (la Schicht est aujourd'hui pour lui)
+    expect(radarAusLage({ ...lage, heute: D_ISO })).toBe(1);
+    // L'ÉCRAN : la cellule du dossier
+    const dossiers = dossiersAus([], { zielName: () => m09.name, lage });
+    const g = dossiers.gruppen.find((x) => x.id === "m09");
+    expect(g.deckung).toEqual([]);
+    expect(g.pruefungOffen[0].verweis.regel).toBe("ma_nicht_planbar");
+    const html = renderToStaticMarkup(createElement(DatencenterDossiers, { dossiers, onFiche: () => {} }));
+    expect(html).not.toMatch(/>gedeckt</);
+    expect(html).toContain("nicht einsatzbereit · Prüfung offen: 1");
+    expect(html).toContain("Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert");
+    expect(html).toMatch(/wchip red/);
+  });
+
+  it("⑤bis une pièce en attente de contrôle n'apparaît que là où la porte ferme pour cela", () => {
+    for (const m of MA) for (const { code } of FUNKTIONS_KATALOG) {
+      const t = tor(m, code);
+      const offen = lageVon(woche(m.name, `${code} ${kuerzel(code)}`)).pruefungOffen.length > 0;
+      const pruefGrund = t.gruende.some((g) => g.code === SPERRE.DOKUMENT && g.pruef && !g.fehlt && !g.ablaufAm);
+      expect(offen, `${m.id} · ${code}`).toBe(pruefGrund);
+    }
   });
 });
