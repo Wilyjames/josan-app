@@ -138,7 +138,10 @@ export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null
     const w = JSON.parse((await db.query("select value from public.app_state where key = $1", ["plan:week:" + tag])).rows[0].value);
     const extra = JSON.parse(JSON.stringify(w.blocks[0])); extra.t = ["( R34 ) Nur im KV", "", "", "", "", "", ""];
     await kv("plan:week:" + tag, { ...w, blocks: [...w.blocks, extra] });
-    log(`prod-lage: lohn ohne Verzeichniseintrag; ${tag}: Baustelle nur im KV`);
+    // ③ (28.10.2026, ECRAN-TEST (4)) : la cloche comme en Prod — read_from.notifications =
+    // tables, l'émission passe par `glocke_senden` (sinon la bank ne voyait que state:notifv2).
+    await db.query(`update public.app_config set value = value || '{"notifications":"tables"}'::jsonb where key = 'read_from'`);
+    log(`prod-lage: lohn ohne Verzeichniseintrag; ${tag}: Baustelle nur im KV; notifications = tables`);
   }
   await kv("state:dokumente", dokumente());
   await kv("state:msgs", Array.from({ length: 160 }, (_, i) => ({ id: `m-${i}`, von: `ma-${i % 9}`, an: "dispo", text: fueller(360), ts: "2026-10-27T08:00:00Z" })));
