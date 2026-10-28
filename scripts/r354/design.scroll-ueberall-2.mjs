@@ -58,7 +58,10 @@ const ZIELE = [
   // 3.5.5 (Koordinator #20, Befund RETEST-354b #19) : Stammdaten › Funktionen, die lange Funktionsliste mit
   // einer Wahlliste « Von Hand zuordnen » je Zeile — bei 390 hielt das Rad über der Wahlliste.
   { name: "Stammdaten › Funktionen", nav: "Stammdaten", bereich: "[data-anker='stammdaten.funktionen']", hoechstens: 6,
-    letzter: "[data-anker='funktionsliste.liste'] > :last-child" },
+    letzter: "[data-anker='funktionsliste.liste'] > :last-child",
+    // Entscheid A (Koordinator #33 6479014714, 28.10.2026) : am Telefon (bis 620 px) keine Liste in der Liste —
+    // die Funktionsliste ist dort KEINE eigene Scrollfläche, die Seite scrollt ; die Wahllisten bleiben begrenzt.
+    keineScrollflaeche: { bis: 620, sel: "[data-anker='funktionsliste.liste']" } },
 ];
 // Zweiter Durchgang : die Demo-Welt der App (?dev=dispo, Profil Administrator, Daten im Speicher) — dort
 // gibt es geplante Wochen : Planungsassistent (.pa2-koerper), Zeiterfassung in der Durchführung,
@@ -156,6 +159,11 @@ async function zielMessen(page, ruhig, z) {
     await ruhig(800);
   }
   const befunde = [];
+  if (z.keineScrollflaeche && page.viewportSize().width <= z.keineScrollflaeche.bis) {
+    const k = await page.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return "fehlt"; const cs = getComputedStyle(e);
+      return /auto|scroll/.test(cs.overflowY) ? `overflow-y:${cs.overflowY}, max-height:${cs.maxHeight}, ${e.scrollHeight}/${e.clientHeight}` : ""; }, z.keineScrollflaeche.sel);
+    if (k) befunde.push(`${z.keineScrollflaeche.sel} ist am Telefon eine eigene Scrollfläche (Liste in der Liste, Entscheid A) — ${k}`);
+  }
   const alle = await page.evaluate(container, z.bereich || "");
   // viele gleichartige Listen (eine Wahlliste je Zeile) : die ersten, die mittlere und die letzte genügen
   const liste = z.hoechstens && alle.length > z.hoechstens
