@@ -163,8 +163,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // change.
     // 27.10.2026 (R3.2) : seule une session qui écrit `plan` rejoue — la porte
     // est demandée AVANT, sans bruit ; l'acteur arrivé plus tard relance.
-    // R3.5.1 (RETEST B7, kaskade_journal) : ouvrir n'écrit rien — la reprise est mise de côté et part au premier geste, une fois par session (lib/kaskadeNachholen.js).
-    const kaskadenNachholenJetzt = () => (kaskadenNachholenErlaubt() ? baustelleKaskadenWiederaufnehmen() : Promise.resolve([]))
+    const kaskadenNachholenJetzt = () => (kaskadenNachholenErlaubt() ? baustelleKaskadenWiederaufnehmen() : Promise.resolve([]))   // R3.5.1 (RETEST B7, kaskade_journal) : ouvrir n'écrit rien — la reprise est mise de côté et part au premier geste, une fois par session (lib/kaskadeNachholen.js)
       .then((r) => {
         const liste = Array.isArray(r) ? r : [];
         const getan = liste.filter((x) => x && x.wiederaufgenommen).length;
