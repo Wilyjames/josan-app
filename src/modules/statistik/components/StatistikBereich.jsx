@@ -28,7 +28,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen, lohnkostenVormerken, lohnkostenGeste } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -358,14 +358,14 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
   useEffect(() => {
     if (roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
     let vivant = true;
-    // R3.3 Etappe 2 (1) : un dépôt refusé ne casse pas la lecture — mais il se DIT. R3.5.4 (EXT-25) : ouvrir ne dépose plus — le dépôt est mis de côté et part au premier geste réel DANS le contenu (`main.main`, pas le menu qui quitte l'écran).
-    const agregat = agregatVon(roh.res.zeilen, fertig.lohnSeaue);   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
-    lohnkostenVormerken(() => lohnkostenAblegen(ankerKey, agregat)
-      .then((r) => { if (r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK }); if (vivant) setAblageFehler(r.fehler || null); }));
-    const geste = (ev) => { const t = ev && ev.target; if (t && t.closest && t.closest("main.main")) lohnkostenGeste(ev); };
-    document.addEventListener("pointerdown", geste, true);
-    document.addEventListener("keydown", geste, true);
-    return () => { vivant = false; lohnkostenVormerken(null); document.removeEventListener("pointerdown", geste, true); document.removeEventListener("keydown", geste, true); };
+    // R3.3 Etappe 2 (1) : un dépôt refusé ne casse pas la lecture — mais il se DIT.
+    lohnkostenAblegen(ankerKey, agregatVon(roh.res.zeilen, fertig.lohnSeaue))   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
+      .then((r) => {
+        if (!vivant) return;
+        setAblageFehler(r.fehler || null);
+        if (r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK });
+      });
+    return () => { vivant = false; };
   }, [ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
 
   return useMemo(() => ({ ...fertig, ablageFehler }), [fertig, ablageFehler]);
