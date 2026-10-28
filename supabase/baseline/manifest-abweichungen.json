@@ -1937,6 +1937,11 @@
     "20261030400000": [
       "funktion:backfill_woche_ersetzen(p_tag text, p_schichten jsonb)",
       "koerper:backfill_woche_ersetzen(p_tag text, p_schichten jsonb)"
+    ],
+    "20261030360100": [
+      "funktion:kv_dateien_ma_urteil(p_name text)",
+      "koerper:kv_dateien_ma_urteil(p_name text)",
+      "koerper:kv_dateien_schreibbar(p_name text)"
     ]
   }
 }
