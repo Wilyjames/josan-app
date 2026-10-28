@@ -19,7 +19,7 @@
 //  Schalter « nicht über die App abrechnen » (9′).
 //  Rechte aus EINER Quelle : `bueroPersonal.js` (wie am Server).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -59,7 +59,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const [start, setStart] = useState(LEER);         // was beim Öffnen galt : nur Geändertes wird geschrieben
   const [fehler, setFehler] = useState("");
   const [laeuft, setLaeuft] = useState(false);
-  const [ehemalige, setEhemalige] = useState(false); const [loeschGrund, setLoeschGrund] = useState(null);   // R353 (b) : « Gelöschte anzeigen » ; null = keine Lösch-Frage offen
+  const [ehemalige, setEhemalige] = useState(false); const [loeschGrund, setLoeschGrund] = useState(null); useEffect(() => aufFelderVerworfen((funde) => { for (const f of funde || []) toast && toast(`${tt("Nicht übernommen")} · ${f.name || f.ref}: ${(f.felder || []).join(", ")} — ${tt("nur Verwaltung/Administrator")}`, "warn"); }), [toast]);   // R353 (b) : « Gelöschte anzeigen » ; null = keine Lösch-Frage offen
 
   if (!sieht) return null;
   const anlegen = darfBueroAnlegen(drole) && !!mutiere;
@@ -215,7 +215,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
 
         {offen && <div className="ln-panel no-print" style={{ marginTop: 12 }} data-anker="lohn.buero-personal.form">
           <div className="ln-panel-t">{offen === "neu" ? tt("Neuer Büro-Mitarbeiter") : `${tt("Büro-Mitarbeiter bearbeiten")} · ${form.name}`}</div>
-          {ausProfil && !fiche && <div className="hint">{tt("E-Mail und Rolle kommen aus dem Konto, der Name ist korrigierbar (nur in der Büro-Fiche). Die Fiche entsteht beim ersten Speichern.")}</div>}
+          {fiche && ficheGesperrt && mutiere && <div className="hint" data-anker="lohn.buero-personal.nur-verwaltung">{tt("Diese Fiche ist keine Büro-Fiche — ihre Felder ändert nur Verwaltung/Administrator.")}</div>}{ausProfil && !fiche && <div className="hint">{tt("E-Mail und Rolle kommen aus dem Konto, der Name ist korrigierbar (nur in der Büro-Fiche). Die Fiche entsteht beim ersten Speichern.")}</div>}
           <div className="fgrid" style={{ marginTop: 8 }}>
             <label>{tt("Name")} *<input className="inp" value={form.name} disabled={ficheGesperrt} title={tt("Pflichtfeld — eine Person entfernen heißt löschen, nicht den Namen leeren.")} onChange={set("name")} />{zeile && zeile.profil && zeile.profil.name && <span className="fns">{tt("Name im Profil:")} {zeile.profil.name}</span>}</label>
             <label>{tt("Funktion im Büro")}<input className="inp" list="bp-funktionen" value={form.bueroFunktion} disabled={ficheGesperrt} onChange={set("bueroFunktion")} /></label>
