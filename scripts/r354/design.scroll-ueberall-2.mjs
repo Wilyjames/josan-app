@@ -27,7 +27,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
-import { weltBauen, viteStarten, anmelden, HOST } from "./_harness.mjs";
+import { weltBauen, viteStarten, anmelden, telefon, HOST } from "./_harness.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const DUMP = arg("dump", "");
@@ -55,6 +55,10 @@ const ZIELE = [
   { name: "Unterkunft", nav: "Unterkunft" },
   { name: "Leistungsnachweise", nav: "Leistungsnachweise" },
   { name: "Projekte & Nachträge", nav: "Projekte & Nachträge" },
+  // 3.5.5 (Koordinator #20, Befund RETEST-354b #19) : Stammdaten › Funktionen, die lange Funktionsliste mit
+  // einer Wahlliste « Von Hand zuordnen » je Zeile — bei 390 hielt das Rad über der Wahlliste.
+  { name: "Stammdaten › Funktionen", nav: "Stammdaten", bereich: "[data-anker='stammdaten.funktionen']", hoechstens: 6,
+    letzter: "[data-anker='funktionsliste.liste'] > :last-child" },
 ];
 // Zweiter Durchgang : die Demo-Welt der App (?dev=dispo, Profil Administrator, Daten im Speicher) — dort
 // gibt es geplante Wochen : Planungsassistent (.pa2-koerper), Zeiterfassung in der Durchführung,
@@ -87,11 +91,14 @@ async function papierkorbLesen({ method, url }) {
 }
 
 /** Im Browser : alle Scroll-Container des Inhalts (ohne Seitenleiste, Eingabefelder). */
-function container() {
+function container(bereich) {
   const aus = [];
+  const wurzel = (bereich && document.querySelector(bereich)) || document.body;
+  // jede scrollende Box der Seite wird beobachtet (die Bewegung zählt, wo immer die Maus gerade steht)
+  for (const el of document.querySelectorAll("body *")) { const oy = getComputedStyle(el).overflowY; if (oy === "auto" || oy === "scroll") el.dataset.r354s = "1"; }
   const sel = (el) => el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".") : "") + (el.dataset.anker ? `[${el.dataset.anker}]` : "");
   let i = 0;
-  for (const el of document.querySelectorAll("body *")) {
+  for (const el of wurzel.querySelectorAll("*")) {
     if (el.closest(".side,.nbell-panel,.mobbar,[aria-hidden=true]") || /^(TEXTAREA|SELECT|INPUT)$/.test(el.tagName)) continue;
     const cs = getComputedStyle(el);
     if (cs.display === "none" || cs.visibility === "hidden" || el.clientHeight < 90) continue;
@@ -112,15 +119,19 @@ const UNTEN = `(() => { let u = innerHeight - 40; for (const e of document.query
   if (r.height > 0 && r.width > innerWidth / 2 && r.bottom >= innerHeight - 2 && r.top > innerHeight / 2) u = Math.min(u, r.top - 20); } return u; })()`;
 
 async function zumAnfang(page) {
-  await page.evaluate(() => { window.scrollTo(0, 0); for (const el of document.querySelectorAll("[data-r354]")) el.scrollTop = 0; });
+  await page.evaluate(() => { window.scrollTo(0, 0); for (const el of document.querySelectorAll("[data-r354],[data-r354s]")) el.scrollTop = 0; });
   await page.waitForTimeout(60);
 }
-async function rad(page, x, y, n = 60) {
+// 28.10.2026 (3.5.5, RETEST-354b #19 Fußnote 1) : keine feste Rundengrenze mehr. 60 Rucke reichten für
+// innere Listen bis ~73 000 px nicht (Papierkorb, Lohn-Monat › Zeit mit Produktionsdaten) und meldeten
+// falsches ROT. Gedreht wird, solange sich etwas bewegt ; n ist nur noch die Notbremse. Die Zusicherung
+// bleibt : ROT, wenn die Seite vor ihrem Ende STEHT.
+async function rad(page, x, y, n = 3000) {
   // Ein Mensch dreht in Rucken : zwischen zwei Rucken 220 ms Ruhe, damit Chromium die Geste nicht an der
   // inneren Liste festhält (wheel latching) — an ihrem Ende muss das Rad die Seite weiterdrehen
   // (overscroll-behavior:auto) ; contain hält auch dann fest. « Steht » = drei Prüfungen ohne Bewegung.
   await page.mouse.move(x, y);
-  const stand = () => page.evaluate(() => window.scrollY + [...document.querySelectorAll("[data-r354]")].reduce((s, e) => s + e.scrollTop, 0));
+  const stand = () => page.evaluate(() => window.scrollY + [...document.querySelectorAll("[data-r354],[data-r354s]")].reduce((s, e) => s + e.scrollTop, 0));
   let vorher = -1; let still = 0;
   for (let k = 0; k < n && still < 3; k++) {
     await page.mouse.wheel(0, 500);
@@ -145,7 +156,10 @@ async function zielMessen(page, ruhig, z) {
     await ruhig(800);
   }
   const befunde = [];
-  const liste = await page.evaluate(container);
+  const alle = await page.evaluate(container, z.bereich || "");
+  // viele gleichartige Listen (eine Wahlliste je Zeile) : die ersten, die mittlere und die letzte genügen
+  const liste = z.hoechstens && alle.length > z.hoechstens
+    ? [...alle.slice(0, z.hoechstens - 2), alle[Math.floor(alle.length / 2)], alle[alle.length - 1]] : alle;
   const vp = page.viewportSize();
   for (const c of liste) {
     if (c.schneidet) { befunde.push(`${c.sel} schneidet ab (overflow-y:${c.oy}, ${c.sh}/${c.ch})`); continue; }
@@ -188,21 +202,35 @@ async function zielMessen(page, ruhig, z) {
     else {
       // Schritt für Schritt drehen, bis er ganz im Bild steht (und in keinem Vorfahren abgeschnitten) ;
       // steckt er in einer eigenen Liste, steht die Maus ab dann über dieser Liste
+      // Erreicht = das UNTERE ENDE des letzten Eintrags steht im Bild und in keinem Vorfahren abgeschnitten.
+      // 28.10.2026 (3.5.5) : vorher « ganz im Bild » — eine Zeile der Funktionsliste ist bei 390 höher als
+      // das Fenster ihrer Liste (506 px) und konnte nie ganz darin stehen. Das Ende muss weiter erreichbar sein.
       const sichtbar = () => page.evaluate((s) => { const el = document.querySelector(s); const r = el.getBoundingClientRect();
-        let ok = r.bottom <= innerHeight + 1 && r.top >= -1 && r.height > 0;
-        for (let a = el.parentElement; a && ok; a = a.parentElement) { const oy = getComputedStyle(a).overflowY; if (oy === "visible") continue; const q = a.getBoundingClientRect(); if (r.top < q.top - 1 || r.bottom > q.bottom + 1) ok = false; }
+        let ok = r.height > 0 && r.bottom <= innerHeight + 1 && r.bottom >= 1;
+        for (let a = el.parentElement; a && ok; a = a.parentElement) { const oy = getComputedStyle(a).overflowY; if (oy === "visible") continue; const q = a.getBoundingClientRect(); if (r.bottom > q.bottom + 1 || r.bottom < q.top + 1) ok = false; }
         return ok; }, z.letzter);
       let sicht = await sichtbar();
-      for (let k = 0; k < 150 && !sicht; k++) {
+      // wie rad() : drehen, solange sich etwas bewegt (fünf Rucke ohne Bewegung = steht), Notbremse 3000
+      const stand = () => page.evaluate(() => window.scrollY + [...document.querySelectorAll("[data-r354],[data-r354s]")].reduce((a, e) => a + e.scrollTop, 0));
+      for (let k = 0, vorher = -1, still = 0; k < 3000 && !sicht && still < 5; k++) {
         const m = await page.evaluate(({ s, u }) => { const c = document.querySelector(s).closest("[data-r354]"); if (!c) return null; const r = c.getBoundingClientRect();
           if (Math.min(r.bottom, eval(u)) - Math.max(r.top, 0) < 30) return null; return { x: r.left + Math.min(r.width / 2, 200), y: (Math.max(r.top, 0) + Math.min(r.bottom, eval(u))) / 2 }; }, { s: z.letzter, u: UNTEN });
-        await page.mouse.move(m ? m.x : Math.round(vp.width * 0.6), m ? m.y : Math.round(vp.height / 3));
-        await page.mouse.wheel(0, 200);
+        const mx = m ? m.x : Math.round(vp.width * 0.6); const my = m ? m.y : Math.round(vp.height / 3);
+        await page.mouse.move(mx, my);
+        await page.evaluate((q) => { window.__r354maus = q; }, [mx, my]);
+        await page.mouse.wheel(0, 400);
         await page.waitForTimeout(120);
         sicht = await sichtbar();
+        const jetzt = await stand(); still = Math.abs(jetzt - vorher) < 1 ? still + 1 : 0; vorher = jetzt;
       }
       letzter = sicht ? "erreichbar" : "NICHT erreichbar";
-      if (!sicht) befunde.push(`letzter Eintrag (${z.letzter}) per Mausrad nicht erreichbar`);
+      if (!sicht) {
+        const wo = await page.evaluate(() => { const aus = []; const p = window.__r354maus || [0, 0];
+          for (let e = document.elementFromPoint(p[0], p[1]); e && e !== document.documentElement; e = e.parentElement) { const cs = getComputedStyle(e);
+            if (/auto|scroll/.test(cs.overflowY)) aus.push(`${e.tagName.toLowerCase()}.${String(e.className).trim().split(/\s+/)[0]}${e.dataset.anker ? "[" + e.dataset.anker + "]" : ""} ${Math.round(e.scrollTop)}/${e.scrollHeight - e.clientHeight} ob:${cs.overscrollBehaviorY}`); }
+          return `Seite ${Math.round(scrollY + innerHeight)}/${document.scrollingElement.scrollHeight} · unter der Maus : ${aus.join(" < ") || "—"}`; });
+        befunde.push(`letzter Eintrag (${z.letzter}) per Mausrad nicht erreichbar — ${wo}`);
+      }
     }
   }
   return { befunde, container: liste.length, letzter };
@@ -235,7 +263,7 @@ try {
     await s.ctx.close();
   }
   if (!process.argv.includes("--ohne-demo")) for (const [w, h] of VP) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin", ...telefon({ width: w }) });
     const fremd = [];
     await ctx.route("**/*", (r) => { const u = r.request().url(); if (u.startsWith(`http://${HOST}:${vite.port}`)) return r.continue(); fremd.push(u.slice(0, 100)); return r.abort(); });
     const page = await ctx.newPage();

@@ -38,6 +38,9 @@ export async function weltBauen(konten, werte, extraSql = []) {
   return db;
 }
 
+// 3.5.5 : unter 700 px ist es ein Telefon (wie RETEST-354b) : mobile Darstellung, Touch, doppelte Dichte.
+export const telefon = (viewport) => (viewport.width < 700 ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {});
+
 const freierPort = () => new Promise((r) => { const s = net.createServer(); s.listen(0, "127.0.0.1", () => { const p = s.address().port; s.close(() => r(p)); }); });
 
 export async function viteStarten() {
@@ -63,7 +66,7 @@ export async function viteStarten() {
 export async function anmelden(browser, db, port, konto, konten, viewport, vorher = null) {
   const rest = new PgRest(db, new Map(konten.map((k) => [k.email, k])));
   const APP = `http://${HOST}:${port}/`;
-  const ctx = await browser.newContext({ viewport, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+  const ctx = await browser.newContext({ viewport, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin", ...telefon(viewport) });
   const page = await ctx.newPage();
   const fremd = []; const fehler = []; let offen = 0; let letzter = Date.now();
   await ctx.routeWebSocket(/.*/, (ws) => {
