@@ -42,8 +42,10 @@ const freierPort = () => new Promise((r) => { const s = net.createServer(); s.li
 
 export async function viteStarten() {
   const port = await freierPort();
-  const kind = spawn("npx", ["vite", "--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
-    cwd: ROOT, stdio: ["ignore", "pipe", "pipe"],
+  // vite direkt (nicht über npx) und in eigener Prozessgruppe : beenden() trifft die ganze Gruppe — sonst
+  // überlebt der vite-Server unter npx jeden Lauf, und die übrig gebliebenen Server bremsen die nächsten Läufe.
+  const kind = spawn(path.join(ROOT, "node_modules", ".bin", "vite"), ["--host", "127.0.0.1", "--port", String(port), "--strictPort"], {
+    cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true,
     env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", BROWSER: "none" } });
   let log = "";
   kind.stdout.on("data", (d) => { log += d; }); kind.stderr.on("data", (d) => { log += d; });
@@ -53,7 +55,8 @@ export async function viteStarten() {
     await new Promise((r) => setTimeout(r, 200));
   }
   if (!/Local:|ready in/i.test(log)) throw new Error("vite startet nicht: " + log.slice(-400));
-  return { kind, port };
+  const beenden = () => { try { process.kill(-kind.pid, "SIGTERM"); } catch { /* schon weg */ } };
+  return { kind, port, beenden };
 }
 
 /** Kontext mit Double-Routing; meldet an (Dispo-Konto) und liefert page + ruhig(). */
@@ -88,7 +91,11 @@ export async function anmelden(browser, db, port, konto, konten, viewport, vorhe
   const ruhig = async (min = 1200) => { const bis = Date.now() + 30000; await page.waitForTimeout(300);
     while (Date.now() < bis) { if (offen === 0 && Date.now() - letzter > min) return; await page.waitForTimeout(100); } };
   await page.goto(APP, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  // vite optimiert beim ersten Aufruf Abhängigkeiten nach und lädt dann neu : einmal neu laden, wenn die Maske ausbleibt
+  if (!(await page.waitForSelector("input[type=email]", { timeout: 90000 }).catch(() => null))) {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  }
   await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
   await page.waitForTimeout(300);
   await page.fill("input[type=email]", konto.email);
