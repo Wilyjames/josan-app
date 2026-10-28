@@ -1,11 +1,21 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 28.10.2026 22:18Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 28.10.2026 22:36Z. Keine Secrets in dieser Datei.
+
+## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
+- Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
+- Kein Agent von Konto 2 wird weitergeführt oder dupliziert. Konto 3 setzt auf den gepushten Köpfen auf.
+- Neue Agenten auf Konto 3:
+  - **K3-TRAIN** ersetzt EXT-14 und EXT-50 und übernimmt `ext/train-r355` @ `4b34efa37` (#19).
+  - **K3-BOOT** ersetzt EXT-27 und EXT-52, setzt auf `fix/r355-boot` @ `651232438` auf (#35).
+  - **PRÜFER-3/4** übernehmen die Gegenproben von EXT-45.
+- Erinnerungen an den „Leitstand“ gehen jetzt an Ersatz.
+- **Zu beachten:** Wenn Konto 2 zurückkommt, dürfen EXT-14 und EXT-27 nicht parallel zu K3-TRAIN bzw. K3-BOOT pushen.
 
 ## Offene FRAGEN
 | Seit | Von → an | Punkt | Link |
 |---|---|---|---|
-| 22:16Z | Ersatz → Koordinator | PRÜFER-3 meldet EXT-27 `3c713bc71` ROT: Das Warm-Budget der ma-boot-bank wird gerissen, 1706 > 600 KB gz. Vor dem Merge klären. Der Endkopf `651232438` liegt bei EXT-45 | [#20 6482056166](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482056166) |
+| – | – | keine offen. Die FRAGE zu EXT-27 und dem Warm-Budget ist um 22:20Z beantwortet: Die Zahl ist ungültig, nicht rot. EXT-52 korrigiert ([6482135498](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482135498)) | |
 
 ## Kreuzungen
 - 20:50Z zwei Besitzer EXT-30…50: **erledigt** um 20:53Z durch [6480429804](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6480429804). 6480356590 ist aufgehoben.
@@ -32,6 +42,8 @@ Letzter Lauf: 28.10.2026 22:18Z. Keine Secrets in dieser Datei.
 - 21:59Z EXT-51: nur den eigenen Commit cherry-picken, den Zweig nicht mergen (6481731218). Im Train als `b216b8bfb`.
 - 22:01Z `ma_schlank`: EXT-52 baut die MA-Inhalte, K3-MA baut nur die parallelen Lesewellen, kein zweiter Einstieg (6481765939 Punkt 2).
 - 22:10Z Keine halben MA-Inhalte in 3.5.5. In 3.5.5 kommen die Schale hinter `ma_schlank`, der Routen-Fix `d0667ecf3`, die Brotli-Bänke u. a. ([6481945654](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6481945654)).
+- 22:19Z **Inhaber:** Die MA-Oberfläche wird erst **nach 3.5.5** aus `App.jsx` herausgelöst. In 3.5.5 kommen die Schale hinter `ma_schlank` (Prod AUS), der Routen-Fix und die parallelen Lesewellen. Die Zeilenregel 22520 gilt weiter ([6482119818](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482119818)).
+- 22:21Z K3-LUECKE P20 `fc76d0401` wird nur mit gemessenem Gewinn angenommen ([6482162846](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482162846)). Die Gegenprobe macht PRÜFER-3 oder PRÜFER-4.
 - Ältere Entscheide: siehe `KOORDINATOR-UEBERGABE.md`.
 
 ## Angenommen (21:13Z)
@@ -42,19 +54,20 @@ Letzter Lauf: 28.10.2026 22:18Z. Keine Secrets in dieser Datei.
 - 22:16Z EXT-15 `663673d78` ANGENOMMEN (PRÜFER-3 grün). EXT-15 ist archiviert.
 - 21:38Z EXT-28 B1 `4eeef5384` ANGENOMMEN (PRÜFER-4 grün, 6481312763). EXT-28 ist archiviert.
 
-## RENDUs (offen)
-| Los | SHA | Zeit | Prüfer | Link |
-|---|---|---|---|---|
-| EXT-27 | `651232438` Endkopf | 22:11Z | EXT-45; `3c713bc71` ROT bei PRÜFER-3 | [#35 6481968831](https://github.com/Wilyjames/josan-app/pull/35#issuecomment-6481968831) |
-| EXT-52 | `e85657bd6` | 22:07Z | PRÜFER-4 (`8c4caa491` geprüft) | [#35 6481896659](https://github.com/Wilyjames/josan-app/pull/35#issuecomment-6481896659) |
-| K3-MA | `a8a17a8e0` | 22:03Z | Integration über EXT-27 | [#35 6481806913](https://github.com/Wilyjames/josan-app/pull/35#issuecomment-6481806913) |
-| EXT-24 | `95500f029` | 22:05Z | PRÜFER-4 | [#33 6481856262](https://github.com/Wilyjames/josan-app/pull/33#issuecomment-6481856262) |
-| EXT-32 | `c4dbcd7c5` Fix | 22:11Z | EXT-50 | [#39 6481969428](https://github.com/Wilyjames/josan-app/pull/39#issuecomment-6481969428) |
-| EXT-34 | `025ca4fe4` | 21:29Z | EXT-45 | [#42 6481130476](https://github.com/Wilyjames/josan-app/pull/42#issuecomment-6481130476) |
-| K3-WARM | nur `NETZ_FRIST_MS` (b) | – | – | #35 |
+## RENDUs (offen, warten auf Annahme, Merge durch K3-TRAIN)
+| Los | SHA | Prüfer | Link |
+|---|---|---|---|
+| EXT-24 | `95500f029` | PRÜFER-4 läuft | [#33 6481856262](https://github.com/Wilyjames/josan-app/pull/33#issuecomment-6481856262) |
+| EXT-27/52 | Endkopf nach K3-BOOT (Basis `651232438`), RENDU bis 23:15Z | danach PRÜFER-4 | #35 |
+| EXT-32 | `c4dbcd7c5` | PRÜFER-3, breit | [#39 6481969428](https://github.com/Wilyjames/josan-app/pull/39#issuecomment-6481969428) |
+| EXT-38 | `17a835df3` (angenommen, Merge nach EXT-32) | PRÜFER-3 | #39 |
+| EXT-34 | `1c3fd8d56` | PRÜFER-4, Last 2/3/4 | [#42 6482156546](https://github.com/Wilyjames/josan-app/pull/42#issuecomment-6482156546) |
+| K3-WARM | `abae207f3`, RENDU zu (b) fehlt noch | – | #35 |
+| K3-LUECKE | `fc76d0401` P20, nur mit Messgewinn | PRÜFER-3 oder 4 | [#41 6482137196](https://github.com/Wilyjames/josan-app/pull/41#issuecomment-6482137196) |
+| K3-MA | parallele Lesewellen | Integration durch K3-BOOT | #35 |
 
 ## Train
-- `ext/train-r355` @ `313d06ead` (mit EXT-51 `b216b8bfb` und EXT-33 S03 `b5b1d0429`). Die Shards laufen erst auf dem Schluss-Kopf.
+- `ext/train-r355` @ `4b34efa37`, Besitzer jetzt **K3-TRAIN**. Danach 8 Shards auf Konto 3 („SHARD-355 i/8“ auf #19), dann „3.5.5 FERTIG <SHA>“ mit den Migrationen.
 
 ## Zeitplan 3.5.5
-- **Neu** (6481274498): RENDU der späten Lose 23:00Z · Train 16 Shards ~23:15Z · Staging ~23:45Z · Retest R1–R8 bis ~00:30Z · Inhaber-OK, dann Prod ~01:00Z.
+- **Neu** (6482267301): RENDU-Schluss 23:15Z · Schluss-Kopf von K3-TRAIN und 8 Shards ~23:30Z · FERTIG → Staging ~00:00Z · Retest R1–R8 automatisch bis ~00:30Z · Inhaber-OK → Prod ~01:15Z.
