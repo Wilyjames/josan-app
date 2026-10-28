@@ -5549,12 +5549,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
   .modal>.m-actions,.modal .m-actions{flex:0 0 auto;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
   .m-actions>button,.m-actions .btn,.m-actions .btn-ghost,.m-actions .btn-prim{width:100%;min-width:0;min-height:44px;justify-content:center}
   .modal .inp,.modal>.inp,.modal textarea.inp{width:100%;max-width:100%}
-  .modal>.inp,.modal>.filebtn.full{width:calc(100% - 24px)}
+  .modal>.inp,.modal>textarea.inp,.modal>.jw.inp,.modal>.filebtn.full,.modal>.lbl{width:calc(100% - 24px)} /* EXT-11 28.10 : textarea, choix et libelle sortaient de 12 px a droite de la modale (banc ext11 1) */
   .modal>.inp,.modal>.row2,.modal>.hint,.modal>.filebtn,.modal>.linkbtn,.modal>.lbl{margin-left:12px;margin-right:12px}
 
   /* 7 · TOASTS — en bas, pleine largeur : sur 390 px une phrase de 60 signes
         collee a droite sortait de l ecran. */
-  .toasts{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));align-items:stretch}
+  .toasts{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));align-items:stretch}.app-bg:has(.maapp>.tabbar)>.toasts{bottom:calc(80px + env(safe-area-inset-bottom))}.app-bg:has(.modal)>.toasts{top:calc(10px + env(safe-area-inset-top));bottom:auto} /* EXT-11 28.10 : chez le Mitarbeiter au-dessus de la barre d onglets, modale ouverte en haut, jamais sur Senden (banc ext11 2) */
   .toast{width:100%;text-align:center}
 
   /* 8 · PROFIL WAEHLEN — une carte par ligne, cibles au pouce. */
@@ -20254,7 +20254,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .mat-engpass-grid{max-height:min(52vh,440px)}
  .qmu-liste{max-height:min(64vh,560px)}
  .fnl-wahlliste{max-height:min(40vh,320px)}
- .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}.dka-liste:has(.dka-pad){max-height:none;overflow-y:visible;-webkit-mask-image:none;mask-image:none} /* EXT-11 28.10 : pad ouvert, la borne 442 se leve, Unterschrift speichern reste dans la page (banc ext11 3) */
  .table-scroll.mv-journal-wrap{max-height:min(74vh,680px)}
  .tbl-wrap.ts-karten{max-height:min(78vh,720px);overflow-x:hidden;overflow-y:auto;
   overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
