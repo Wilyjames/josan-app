@@ -2722,7 +2722,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const loadFile=(f)=>{const rd=new FileReader();
     rd.onload=async(e)=>{try{
       // Bloc 27b : xlsx + parseur chargés à la demande (hors chunk principal).
-      const {leseWorkbook,parseWorkbook,stammdatenZusammenfuehren,wochenZusammenfuehren,EXCEL_IMPORT_BACKUP_KEY}=await import("../lib/excel.js");
+      const {leseWorkbook,parseWorkbook,stammdatenZusammenfuehren,wochenZusammenfuehren,EXCEL_IMPORT_BACKUP_KEY,importEmailBehalten}=await import("../lib/excel.js");
       const wb=leseWorkbook(e.target.result);
       const fnameRoh=(f&&f.name)||"Import";
       // ============================================================
@@ -2794,7 +2794,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       //  retour qui manquait ce soir.
       // ============================================================
       const oldSd=data?.stammdaten;
-      const merged=stammdatenZusammenfuehren(oldSd,p.stammdaten,{blatt:p.blatt,dateiName:fname,wochen:p.weeks.length});
+      const {sd:merged,behalten:emailBehalten}=importEmailBehalten(oldSd,stammdatenZusammenfuehren(oldSd,p.stammdaten,{blatt:p.blatt,dateiName:fname,wochen:p.weeks.length}),!!session&&darfSchreiben("verwaltung",session.drole,oldSd&&oldSd.schreibrechte));   // r35 (28.10, Koordination) : l e-mail est l identité du compte — seule la Verwaltung la change (excel.js, fin)
       const {weeks:allWeeks,ersetzt,neu}=wochenZusammenfuehren(data?.weeks||[],p.weeks);
       const photo=!!(oldSd||ersetzt.length);
       if(photo){await sSet(EXCEL_IMPORT_BACKUP_KEY,{am:new Date().toISOString(),datei:fname,ersetzt,
@@ -2823,7 +2823,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           wochen_gesamt:nd.weeks.length,mitarbeiter:merged.mitarbeiter.length,
           wochen:p.weeks.map(w=>w.tag),ersetzt,neu,backup:photo?EXCEL_IMPORT_BACKUP_KEY:null}}).catch(()=>{});
       toast(`Import: ${p.weeks.length} Wochen geladen · insgesamt ${nd.weeks.length} Wochen · ${merged.mitarbeiter.length} MA`
-        +(ersetzt.length?` · ${ersetzt.length} ${tt("ersetzt")}: ${ersetzt.join(", ")}`:""));}
+        +(ersetzt.length?` · ${ersetzt.length} ${tt("ersetzt")}: ${ersetzt.join(", ")}`:"")+(emailBehalten?` · ${tt("E-Mail nicht übernommen (nur Verwaltung)")} (${emailBehalten})`:""));}
       catch(err){toast("Import-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);};
   // ============================================================

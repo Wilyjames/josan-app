@@ -43,11 +43,11 @@ const G = {
 };
 //  r35 (28.10.2026, Inhaber, Option A) : schreiben.stammdaten_import (master, chefin, teamleiter)
 //  ouvre la clé et les groupes stamm / mitarbeiter, comme plan et verwaltung — le Teamleiter
-//  garde l'import. La clé ouverte, son mitarbeiter.write (E2) tient aussi l'e-mail.
+//  garde l'import. L'e-mail reste à la Verwaltung (20261029181000) : identité du compte.
 const PLAN_VW = ["master", "chefin", "einsatzleiter", "verwaltung", "teamleiter"];
 const HALTEN = {
   maTel: PLAN_VW, maAdd: PLAN_VW, maDel: PLAN_VW, startadresse: PLAN_VW, psa: PLAN_VW, kunde: PLAN_VW,
-  maEmail: ["master", "chefin", "verwaltung", "teamleiter"],          // E2 : mitarbeiter.write
+  maEmail: ["master", "chefin", "verwaltung"],                       // E2 + r35 (28.10, Koordination) : mitarbeiter.write ET schreiben.verwaltung — le Teamleiter (import) non
   vertrag: ["master", "chefin", "lohn"], konditionen: ["master", "chefin", "lohn"],   // E1 : lohn.write
   fuelParameter: ["master", "chefin", "kraftstoff"], fuelBudget: ["master", "chefin", "kraftstoff"],
   funktionenKatalog: ["master", "chefin", "verwaltung"], maFunktionen: ["master", "chefin", "verwaltung"],
