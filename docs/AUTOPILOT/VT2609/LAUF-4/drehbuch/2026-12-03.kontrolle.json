@@ -9003,7 +9003,7 @@
      "porte": "lnManagementRepository.boxNeuZuordnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:205",
+     "zeile": "src/modules/ln/managementRepository.js:242",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -9158,7 +9158,7 @@
      "porte": "lnManagementRepository.neuZuordnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:205",
+     "zeile": "src/modules/ln/managementRepository.js:242",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -15194,7 +15194,7 @@
      "porte": "lnManagementRepository.akzeptanzZuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:205",
+     "zeile": "src/modules/ln/managementRepository.js:242",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -15264,7 +15264,7 @@
      "porte": "lnManagementRepository.boxZuordnungAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:205",
+     "zeile": "src/modules/ln/managementRepository.js:242",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
@@ -15345,7 +15345,7 @@
      "porte": "lnManagementRepository.entkoppeln",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:205",
+     "zeile": "src/modules/ln/managementRepository.js:242",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "ok"
     }
