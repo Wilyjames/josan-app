@@ -604,7 +604,7 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustellenLoeschplanAlle, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
-  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js";
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
@@ -8602,7 +8602,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         // l'indice supposerait que deux tableaux gardent le même ordre, et cette
         // supposition-là finit toujours par nommer le mauvais magasin.
         const paare=Object.entries(neu);
-        const erg=await Promise.allSettled(paare.map(([k,v])=>sSeriell(k,()=>sSet(k,v))));
+        const erg=await duplikationSchreiben(paare,Object.fromEntries(gelesen));   // EXT-26 3.5.4 (Listen-Wache) : les clés que la réindexation retire (state:ln) s'annoncent
         const gefallen=paare.map(([k],i)=>[k,erg[i]])
           .filter(([,r])=>r&&r.status==="rejected").map(([k])=>k);
         if(gefallen.length){
