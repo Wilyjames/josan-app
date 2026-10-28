@@ -8936,7 +8936,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1541"
+      "clefQuelle": "src/lib/dokument/ablage.js:1561"
      },
      {
       "was": "état final",
@@ -8975,7 +8975,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1541"
+      "clefQuelle": "src/lib/dokument/ablage.js:1561"
      },
      "endzustand": "la fiche est archivée une seule fois, par le premier onglet ; la seconde écriture, rejouée sur l'état frais, voit archiviert et refuse"
     }
@@ -9176,7 +9176,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1632"
+     "quelle": "src/lib/dokument/ablage.js:1652"
     }
    },
    "erwartet": {
@@ -9265,7 +9265,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1632"
+      "clefQuelle": "src/lib/dokument/ablage.js:1652"
      },
      {
       "was": "état final",
@@ -9302,7 +9302,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1632"
+      "clefQuelle": "src/lib/dokument/ablage.js:1652"
      },
      "endzustand": "la fiche porte la ausgabe du second onglet (dernier écrit) ; les deux PDF sont au magasin d'octets et deux lignes exportiert sont au Verlauf, rien de perdu côté liste"
     }
@@ -9552,7 +9552,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:895"
+     "quelle": "src/lib/dokument/ablage.js:915"
     }
    },
    "erwartet": {
@@ -9645,7 +9645,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:895"
+      "clefQuelle": "src/lib/dokument/ablage.js:915"
      },
      {
       "was": "état final",
@@ -9682,7 +9682,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:895"
+      "clefQuelle": "src/lib/dokument/ablage.js:915"
      },
      "endzustand": "une seule décision freigabe, celle du premier onglet ; la seconde écriture, rejouée sur l'état frais, rend unveraendert avec la libération existante et n'écrit rien"
     }
@@ -9988,7 +9988,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1860"
+      "clefQuelle": "src/lib/dokument/ablage.js:1880"
      },
      {
       "was": "état final",
@@ -10025,7 +10025,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1860"
+      "clefQuelle": "src/lib/dokument/ablage.js:1880"
      },
      "endzustand": "umlauf porte deux faits de partage, celui de Marek Wolf et celui de Carla Ihde ; l'état est gesendet et la marque verteilt vient du premier onglet"
     }
@@ -10235,7 +10235,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1126"
+      "clefQuelle": "src/lib/dokument/ablage.js:1146"
      },
      {
       "was": "état final",
@@ -10272,7 +10272,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1126"
+      "clefQuelle": "src/lib/dokument/ablage.js:1146"
      },
      "endzustand": "umlauf porte deux entrées heruntergeladen, celle de Marek Wolf et celle de Carla Ihde ; rien de perdu, la version reste corrigeable en place"
     }
@@ -10324,7 +10324,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1126"
+     "quelle": "src/lib/dokument/ablage.js:1146"
     }
    },
    "erwartet": {
@@ -10720,7 +10720,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1023"
+      "clefQuelle": "src/lib/dokument/ablage.js:1043"
      },
      {
       "was": "état final",
@@ -10757,7 +10757,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1023"
+      "clefQuelle": "src/lib/dokument/ablage.js:1043"
      },
      "endzustand": "deux décisions korrektur_angefordert sont ouvertes sur la version, la première et celle du second onglet (motif différent) : rejouée sur la fiche fraîche, la seconde s'ajoute, rien de perdu"
     }
@@ -10961,7 +10961,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1591"
+     "quelle": "src/lib/dokument/ablage.js:1611"
     }
    },
    "erwartet": {
@@ -11055,7 +11055,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1591"
+      "clefQuelle": "src/lib/dokument/ablage.js:1611"
      },
      {
       "was": "état final",
@@ -11092,7 +11092,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1591"
+      "clefQuelle": "src/lib/dokument/ablage.js:1611"
      },
      "endzustand": "la fiche porte la pièce du second onglet (une autre pièce remplace la précédente) ; l'état reste « zurück erhalten » et la porte rend hinweis gleicher_zustand ; les deux octets sont au magasin et deux lignes rueckgabe au Verlauf"
     }
@@ -11317,7 +11317,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1778"
+     "quelle": "src/lib/dokument/ablage.js:1798"
     }
    },
    "erwartet": {
@@ -11418,7 +11418,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1778"
+      "clefQuelle": "src/lib/dokument/ablage.js:1798"
      },
      {
       "was": "état final",
@@ -11455,7 +11455,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1778"
+      "clefQuelle": "src/lib/dokument/ablage.js:1798"
      },
      "endzustand": "les deux destinataires sont atteints : M01 par le premier onglet, M03 par le second qui, rejoué sur la fiche fraîche, ne sonne que chez les personnes pas encore atteintes ; umlauf porte deux faits app_gesendet et l'état est gesendet une seule fois"
     }
@@ -11813,7 +11813,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1480"
+      "clefQuelle": "src/lib/dokument/ablage.js:1500"
      },
      {
       "was": "état final",
@@ -11852,7 +11852,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1480"
+      "clefQuelle": "src/lib/dokument/ablage.js:1500"
      },
      "endzustand": "la chaîne porte une seule version 2, celle du premier onglet ; la seconde écriture, rejouée sur la liste fraîche, trouve la suite et refuse"
     }
@@ -12211,7 +12211,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1500"
+      "clefQuelle": "src/lib/dokument/ablage.js:1520"
      },
      {
       "was": "état final",
@@ -12248,7 +12248,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1500"
+      "clefQuelle": "src/lib/dokument/ablage.js:1520"
      },
      "endzustand": "le verlauf de la fiche porte les deux étapes, Entwurf vers gesendet puis gesendet vers archiviert, et l'état final est archiviert : la seconde écriture est rejouée sur la fiche fraîche où gesendet permet archiviert"
     }
@@ -20274,7 +20274,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1126"
+     "quelle": "src/lib/dokument/ablage.js:1146"
     }
    },
    "erwartet": {
@@ -22158,7 +22158,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1778"
+     "quelle": "src/lib/dokument/ablage.js:1798"
     }
    },
    "erwartet": {
@@ -24046,7 +24046,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1193"
+     "quelle": "src/lib/dokument/ablage.js:1213"
     }
    },
    "erwartet": {
@@ -30186,7 +30186,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1193"
+      "clefQuelle": "src/lib/dokument/ablage.js:1213"
      },
      {
       "was": "état final",
@@ -30223,7 +30223,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1193"
+      "clefQuelle": "src/lib/dokument/ablage.js:1213"
      },
      "endzustand": "un seul retour, celui du premier onglet ; le second, rejoué sur l'état frais, retrouve la rueckmeldung (wiederholung true) et n'écrit rien ; ses cloches d'id stable remplacent les précédentes, un PDF orphelin peut rester au magasin d'octets"
     }
@@ -30277,7 +30277,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1193"
+     "quelle": "src/lib/dokument/ablage.js:1213"
     }
    },
    "erwartet": {
@@ -30726,7 +30726,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:758"
+      "clefQuelle": "src/lib/dokument/ablage.js:778"
      },
      {
       "was": "état final",
@@ -30763,7 +30763,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:758"
+      "clefQuelle": "src/lib/dokument/ablage.js:778"
      },
      "endzustand": "la fiche porte les deux corrections, baustelle et auftraggeber du premier onglet, anr du second : la porte relit la fiche fraîche et applique le lot sur elle, chaque case garde sa couche befund, son origine ln-manager et sa date, rien de perdu"
     }

@@ -5765,7 +5765,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:513"
+      "clefQuelle": "src/lib/dokument/ablage.js:531"
      },
      {
       "was": "état final",
@@ -5789,7 +5789,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:513"
+      "clefQuelle": "src/lib/dokument/ablage.js:531"
      },
      "endzustand": "les deux brouillons sont au magasin (dok-vt2609-ln-b01-kw48 et dok-vt2609-ln-b02-kw48) : la seconde écriture, rejouée sur la liste fraîche, ajoute sa fiche à côté de la première, rien n'est perdu"
     }
@@ -5993,7 +5993,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1065"
+      "clefQuelle": "src/lib/dokument/ablage.js:1085"
      },
      {
       "was": "état final",
@@ -6030,7 +6030,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1065"
+      "clefQuelle": "src/lib/dokument/ablage.js:1085"
      },
      "endzustand": "umlauf porte deux entrées geoeffnet, celle de M01 et celle de M03 : la seconde écriture, rejouée sur la fiche fraîche, ajoute sa personne à côté de la première, rien de perdu"
     }
@@ -6083,7 +6083,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1065"
+     "quelle": "src/lib/dokument/ablage.js:1085"
     }
    },
    "erwartet": {
@@ -6511,7 +6511,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:576"
+      "clefQuelle": "src/lib/dokument/ablage.js:595"
      },
      {
       "was": "état final",
@@ -6548,7 +6548,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:576"
+      "clefQuelle": "src/lib/dokument/ablage.js:595"
      },
      "endzustand": "les deux chaînes sont au magasin, B01 et B02 : la seconde écriture, rejouée sur la liste fraîche, ajoute sa fiche à côté de la première, rien n'est perdu"
     }
@@ -6810,7 +6810,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:626"
+      "clefQuelle": "src/lib/dokument/ablage.js:646"
      },
      {
       "was": "état final",
@@ -6834,7 +6834,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:626"
+      "clefQuelle": "src/lib/dokument/ablage.js:646"
      },
      "endzustand": "la fiche porte l'écriture du second onglet ENTIÈRE : la porte remplace la fiche passée par l'écran, elle ne la fusionne pas avec la fiche fraîche, donc la modification du premier onglet (baustelle) est perdue ; la liste des autres fiches est, elle, protégée"
     }
@@ -7074,7 +7074,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:2000"
+     "quelle": "src/lib/dokument/ablage.js:2020"
     }
    },
    "erwartet": {
@@ -7179,7 +7179,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:2000"
+      "clefQuelle": "src/lib/dokument/ablage.js:2020"
      },
      {
       "was": "état final",
@@ -7216,7 +7216,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:2000"
+      "clefQuelle": "src/lib/dokument/ablage.js:2020"
      },
      "endzustand": "le LN porte les deux signatures, zone sakra du premier onglet et zone auftraggeber du second : la porte rejuge la zone sur le document frais, la dernière zone rend le LN au manager (retour automatique, cloche chez lnb), rien n'est perdu"
     }
@@ -13745,7 +13745,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1065"
+     "quelle": "src/lib/dokument/ablage.js:1085"
     }
    },
    "erwartet": {
@@ -14318,7 +14318,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:2000"
+     "quelle": "src/lib/dokument/ablage.js:2020"
     }
    },
    "erwartet": {

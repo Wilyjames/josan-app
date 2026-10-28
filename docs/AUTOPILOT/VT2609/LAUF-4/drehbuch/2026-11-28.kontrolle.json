@@ -10233,7 +10233,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1451"
+      "clefQuelle": "src/lib/dokument/ablage.js:1471"
      },
      {
       "was": "état final",
@@ -10272,7 +10272,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1451"
+      "clefQuelle": "src/lib/dokument/ablage.js:1471"
      },
      "endzustand": "une seule décision angenommen, celle du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la décision déjà inscrite et ne l'écrit pas"
     }
@@ -10485,7 +10485,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1394"
+     "quelle": "src/lib/dokument/ablage.js:1414"
     }
    },
    "erwartet": {
@@ -10586,7 +10586,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1394"
+      "clefQuelle": "src/lib/dokument/ablage.js:1414"
      },
      {
       "was": "état final",
@@ -10623,7 +10623,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1394"
+      "clefQuelle": "src/lib/dokument/ablage.js:1414"
      },
      "endzustand": "deux Papier-LN sont au magasin, un par scan : la seconde écriture, rejouée sur la liste fraîche, ajoute sa fiche à côté de la première, rien n'est perdu"
     }
@@ -11017,7 +11017,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1296"
+      "clefQuelle": "src/lib/dokument/ablage.js:1316"
      },
      {
       "was": "état final",
@@ -11056,7 +11056,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1296"
+      "clefQuelle": "src/lib/dokument/ablage.js:1316"
      },
      "endzustand": "le LN reste rangé sous B01, comme l'a écrit le premier onglet ; la seconde écriture, rejouée sur l'état frais, voit que la révision lue n'est plus la sienne et refuse en nommant la révision trouvée, il faut relire"
     }
