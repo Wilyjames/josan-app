@@ -7,7 +7,7 @@ import { anmeldenVt2609ImFenster } from "../../v10/oeil/vt2609-anmeldung.mjs";
 
 export const STAGING = "https://josan-app-staging.josan-cockpit.workers.dev";
 export const BELEG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../docs/AUTOPILOT/RETEST35/lohn");
-export const KONTO = { lohn: "p-rolle-lohn@josan-test.invalid", chefin: "p-rolle-chefin@josan-test.invalid", mitarbeiter: "p-rolle-mitarbeiter@josan-test.invalid" };
+export const KONTO = { lohn: "p-rolle-lohn@josan-test.invalid", chefin: "p-rolle-chefin@josan-test.invalid", mitarbeiter: "p-rolle-mitarbeiter@josan-test.invalid", einsatzleiter: "p-rolle-einsatzleiter@josan-test.invalid", ...Object.fromEntries(Array.from({ length: 15 }, (_, i) => { const n = String(i + 1).padStart(2, "0"); return ["m" + n, `p-vt2609-m${n}@josan-test.invalid`]; })) };
 export const GERAET = { desktop: { width: 1280, height: 900 }, telefon: { width: 390, height: 844 } };
 
 export async function oeffnen(rolle, geraet = "desktop") {

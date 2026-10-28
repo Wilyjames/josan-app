@@ -20,3 +20,15 @@ der laut Wochenplan heute (28.10.) Sakra seines Blocks ist (`sakraHeute`, MaPlan
 
 Keine Fehlermeldung, kein HTTP-Fehler beobachtet; Logins diesmal ohne Hänger.
 Skripte: `scripts/retest35/zeit/`.
+
+---
+
+# RETEST Zeiterfassung (voll) — Freigabe Koordinator PR #20 6473675726 Punkt 2 · 16:10–16:15 UTC
+
+Ziel: als Dispo-Rolle (einsatzleiter) einen Test-Einsatz « RETEST 3.5.2 Sakra » auf einer VT2609-Test-Baustelle, KW 44, heute oder morgen, anlegen.
+- Wochenplan KW 44 (einsatzleiter): 19 Zeilen, keine VT2609-Baustelle darunter.
+- « ＋ Baustelle » am heutigen Tag (Mi 28.10) und am morgigen (Do 29.10): kein Dialog, Hinweis
+  « Oktober 2026 — Monat abgeschlossen: keine Änderung mehr möglich. » (`01-einsatzleiter-wochenplan-heute-gesperrt-desktop.png`, nur der Hinweis).
+- Die Sakra-Ansicht gilt nur für den HEUTIGEN Tag (`sakraHeute`) → ein Einsatz an einem späteren, offenen Tag (ab 01.11.) macht heute niemanden zum Sakra.
+→ Kein Einsatz angelegt; der Monatsabschluss wurde nicht angetastet. (1)–(3) bleiben NICHT MÖGLICH.
+Beobachtung: Beim Öffnen des Wochenplans und den zwei Plus-Klicks gingen `app_state_praefix_marken` ×2 und `PATCH app_state` ×1 heraus (Inhalt nicht gelesen).
