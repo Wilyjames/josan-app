@@ -209,7 +209,10 @@ const DYNAMISCHE_STELLEN = [
   // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
   // 27.10.2026 (R34 · B5) : « Uhrzeit geändert » déjà vu, une marque par
   //  changement (Schicht + nouvelle heure) sous « josan:bestaetigung: » — lu, sain.
-  "modules/bestaetigung/components/SchichtBestaetigung.jsx  marke.schluessel",
+  //  28.10.2026 (EXT-02b · B5) : la MÊME clé, désormais lue et posée dans
+  //  bestaetigung/logic.js (uhrzeitMarkeGesehen / uhrzeitMarkeQuittieren, posée
+  //  au seul geste « Verstanden ») ; elle porte en plus le nom — relu, même préfixe.
+  "modules/bestaetigung/logic.js  marke.schluessel",
   "modules/diagnose/components/DiagnoseView.jsx  k",
   // 16.10.2026 (BUGS-947, L07) : la marque « lu » du fil d une transaction,
   //  par personne et par transaction, dans le localStorage — lu, sain.
