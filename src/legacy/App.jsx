@@ -20266,7 +20266,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
             :<span>👤 {tt("Fahrer")}: {(f.fahrer||{}).name||"—"}</span>}
         </div>
         {/* n°481 : le nom et le motif viennent des portes (absagen, empfangZurueckgezogen) — rien n'est deviné. EXT-02 (28.10) : SON refus à lui, à part. */}
-        {eigeneAbsage&&<div className="warnrow">↩ {tt("Du hast abgesagt")}{eigeneAbsage.grund?` (${eigeneAbsage.grund})`:""} — {tt("Die Einsatzleitung organisiert neu.")}</div>}
+        {eigeneAbsage&&<div className="warnrow">↩ {tt("Du hast abgesagt")}{eigeneAbsage.grund?` (${eigeneAbsage.grund})`:""} — {tt("Die Einsatzleitung organisiert neu.")}</div>}{!eigeneAbsage&&eigenZurueck&&<div className="warnrow">↩ {tt("Du hast deine Zusage zurückgezogen")}{eigenZurueck.grund?` (${eigenZurueck.grund})`:""} — {tt("Die Einsatzleitung organisiert neu.")}</div>/* train-r35 · 28.10.2026 (Komposition EXT-02 × D, Koordinator (a)) : SON retrait aussi, à part, avec son motif — la liste ne le compte plus */}
         {/* la liste ci-dessous ne le compte plus : « deine Zusage gilt weiter » ne s'adresse qu'aux autres. */}
         {!!abgesprungen.length&&
           <div className="warnrow" data-anker="ma-fg-abgesprungen">
