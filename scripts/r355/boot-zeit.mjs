@@ -25,7 +25,7 @@
 //
 //    node scripts/r355/boot-zeit.mjs [--rollen master,lohn,chefin,mitarbeiter] [--geraete desktop,390]
 //        [--laeufe 3] [--rtt 150] [--bw 1.5e6] [--cpu 4] [--schwelle 5000] [--dist <dir>] [--neu-bauen]
-//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt]
+//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt] [--archivwochen 40] [--archiv-schalter an]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = über der Schwelle (rot) ; 2 = Bank kaputt.
 //  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz : alles außer localhost wird abgebrochen.
 // ============================================================
@@ -136,6 +136,27 @@ if (Number(arg("unterschriften", 0)) > 0) {
   for (let i = 0; i < Math.min(liste.length, Number(arg("unterschriften"))); i++) liste[i].unterschriften = [{ zone: "sakra", name: "Bank Person", maId: "ma-" + (i % 4), zeit: "2026-10-27T10:00:00Z", bild: strich(i), geraet: "tablet", von: "lnb" }];
   await db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:dokumente'", [JSON.stringify(liste)]);
 }
+// --archivwochen N (P17) : N erfundene Wochen VOR dem Fenster (Montage ab 02.06.2025, > 240 Tage vor heute),
+// in KV und Tabellen (plan_woche_schreiben als master), vorn im plan:index. --archiv-schalter an : read_from.archive_auf_abruf = true.
+if (Number(arg("archivwochen", 0)) > 0) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const wTag = (m) => { const so = new Date(m.getTime() + 6 * 86400000); return `${pad(m.getDate())}.${pad(m.getMonth() + 1)}-${pad(so.getDate())}.${pad(so.getMonth() + 1)}.${String(so.getFullYear()).slice(2)}`; };
+  const idx = JSON.parse((await db.query("select value from public.app_state where key = 'plan:index'")).rows[0].value);
+  const vorlage = JSON.parse((await db.query("select value from public.app_state where key = $1", ["plan:week:" + idx[idx.length - 1]])).rows[0].value);
+  const master = KONTEN.find((k) => k.drole === "master");
+  const neu = [];
+  for (let i = 0; i < Number(arg("archivwochen")); i++) {
+    const m = new Date(2025, 5, 2 + 7 * i); const tag = wTag(m); neu.push(tag);
+    const w = { ...vorlage, tag, monday: m.toISOString() };
+    await db.query("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", ["plan:week:" + tag, JSON.stringify(w)]);
+    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: master.id, role: "authenticated" })]);
+    await db.exec("set role authenticated");
+    try { await db.query("select public.plan_woche_schreiben($1, $2::jsonb, null)", [tag, JSON.stringify(w)]); } finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+  }
+  await db.query("update public.app_state set value = $1, version = version + 1 where key = 'plan:index'", [JSON.stringify([...neu, ...idx])]);
+  console.error(`[welt] Archivwochen: ${neu.length} (${neu[0]} … ${neu[neu.length - 1]})`);
+}
+if (arg("archiv-schalter", "aus") === "an") await db.query(`update public.app_config set value = value || '{"archive_auf_abruf":true}'::jsonb where key = 'read_from'`);
 // --kopf-alt : die Köpfe nach der Regel VOR 20261030350100 (ihr Rückweg, aus dem Kopf der Migration) — die Vorher-Messung.
 if (flag("kopf-alt")) {
   const mig = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261030350100_ext27_dokument_kopf_ohne_bild.sql"), "utf8");
