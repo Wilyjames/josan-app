@@ -103,6 +103,8 @@ describe("EXT-08 · Charte 4B : Klassen in styles.js, kein festes Weiß, kein !i
   it("der Block steht in der Feuille", () => {
     expect(css).toContain(".table-scroll.tarif-matrix thead th,.table-scroll.tarif-matrix .tbl td.b:first-child{background:var(--flaeche)}");
     expect(css).toContain(".tarif-matrix .tarif-zahl{text-align:right;font-variant-numeric:tabular-nums}");
+    // Die Ecke (oben und links klebend) über den Kopfzellen : .table-scroll thead th hat z-index 2.
+    expect(css).toContain(".table-scroll.tarif-matrix thead th:first-child,.table-scroll .tbl.loehne thead th:first-child{z-index:3}");
     expect(css).toMatch(/@media\(max-width:1024px\)\{\.tarif-matrix \.inp\.cell,\.tarif-matrix \.linkbtn,\.tarif-matrix \.edp-del\{min-height:44px\}/);
   });
   it("keine feste Farbe, kein !important, keine Backticks im Kommentar", () => {

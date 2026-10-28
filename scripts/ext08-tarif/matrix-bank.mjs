@@ -133,6 +133,12 @@ async function messen(sel, breite, mitText) {
         }
         const kopfErste = tbl.querySelector("thead th:first-child");
         if (kopfErste && getComputedStyle(kopfErste).left !== "0px") t.fehler.push("Kopf der ersten Spalte klebt nicht links");
+        // Die Ecke (klebt oben UND links) liegt über den Kopfzellen, die beim waagrechten Rollen unter ihr durchlaufen.
+        const kopfZweite = tbl.querySelector("thead th:nth-child(2)");
+        if (kopfErste && kopfZweite) {
+          const z1 = +getComputedStyle(kopfErste).zIndex || 0; const z2 = +getComputedStyle(kopfZweite).zIndex || 0;
+          if (z1 <= z2) t.fehler.push(`Kopfzellen laufen über die Ecke (z-index Ecke ${z1} ≤ Kopf ${z2})`);
+        }
       }
       // Zahlenfelder : rechtsbündig, Tabellenziffern, Sprache de (Dezimalkomma), feste Breite.
       const felder = [...tbl.querySelectorAll("input[type=number], input[inputmode=decimal]")];
@@ -198,15 +204,22 @@ async function rundgang(name, sel, vorbereiten, mitText) {
       protokoll.push({ name, w, theme, seitenRolle: m.seitenRolle, tabellen: m.tabellen.map(({ anker, felder, komma, kopfFarbe, spalteFarbe, fehler }) => ({ anker, felder, komma, kopfFarbe, spalteFarbe, fehler: fehler.length })) });
       await page.screenshot({ path: path.join(OUT, `${name}-${w}-${theme}.png`), fullPage: false });
       // Desktop : jede Tabellen-Hülle einzeln (unabhängig von Rollstand und Hinweisen) — Pixel-Vergleich vorher/nachher.
-      if (w === 1440) {
+      if (w === 1440 || w === 390) {
         const n = await page.evaluate(({ sel, mitText }) => { let i = 0;
           for (const t of [...document.querySelectorAll(sel)].filter((x) => !mitText || x.textContent.includes(mitText))) { const h = t.closest(".table-scroll"); if (h) h.setAttribute("data-ext08", String(i++)); }
           return i; }, { sel, mitText });
         for (let i = 0; i < n; i++) {
           const h = page.locator(`[data-ext08="${i}"]`);
           await h.scrollIntoViewIfNeeded();
+          await page.mouse.move(1, 1);
+          // Thema-Übergänge und Einblendungen abwarten : sonst misst der Vergleich die Uhr, nicht die Änderung.
+          await page.evaluate(() => Promise.all(document.getAnimations().filter((x) => Number.isFinite(x.effect?.getComputedTiming().iterations)).map((x) => x.finished.catch(() => {}))));
+          await page.waitForTimeout(400);
           await page.evaluate(() => document.querySelectorAll(".toast, [role=status]").forEach((e) => { e.style.visibility = "hidden"; }));
-          await h.screenshot({ path: path.join(OUT, `tabelle-${name}-${theme}-${i}.png`) });
+          // Am Telefon waagrecht gerollt : die erste Spalte muss stehen bleiben.
+          if (w === 390) await h.evaluate((e) => { e.scrollLeft = 160; });
+          await h.screenshot({ path: path.join(OUT, `${w === 390 ? "telefon" : "tabelle"}-${name}-${theme}-${i}.png`) });
+          if (w === 390) await h.evaluate((e) => { e.scrollLeft = 0; });
         }
         await page.evaluate(() => document.querySelectorAll("[data-ext08]").forEach((e) => e.removeAttribute("data-ext08")));
       }
