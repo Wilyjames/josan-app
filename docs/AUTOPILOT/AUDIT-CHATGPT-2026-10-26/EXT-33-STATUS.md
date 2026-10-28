@@ -15,10 +15,10 @@ Lokal gemessen (PGlite, ohne Staging/Produktion):
 | A01 | interne SQL-Helfer für `authenticated` ausführbar | **erledigt** (Kern) | Migration 20261026100000 · Bank „A01 — helpers internes fermés“ (9 negative, 7 positive Zusicherungen, 0 Trigger-Funktionen offen) | Rest: siehe A01-Inventar, **kein REVOKE vorgeschlagen** |
 | A02 | konfig/backfill prüfen `aktiv` nicht | **erledigt im Code** (Deploy außerhalb dieses Loses) | `supabase/functions/konfig/index.ts:37-44`, `backfill/index.ts:98-105` | Rest (Auth-Token bei Deaktivierung widerrufen) = Autorisierungsänderung → nicht in 3.5.5 |
 | A03 | Mehrrollen-Vertrag uneinheitlich | **erledigt** | Migration 20261026200600 · Bank „A03 — rôles additionnés“ | — |
-| A04 | QueryClient-Cache nicht nach Identität getrennt | **offen** | kein `clear/removeQueries/cancelQueries` außerhalb von Tests in `src/` | **ja, klein** → FRAGE F1 |
+| A04 | QueryClient-Cache nicht nach Identität getrennt | **erledigt** (Korrektur 19:58Z: zuerst falsch als offen gemeldet, Grep zu eng) | `src/data/queryClient.js:37-50` `cacheIdentitaet` (cancelQueries + clear nur bei Kontowechsel), `src/AuthGate.jsx:377,387,425` | — (FRAGE F1 zurückgezogen) |
 | S01 | Quellenmatrix KV ↔ Tabellen je Operation | offen (Architektur) | — | nein: Umstellung je Domäne, Risiko leerer Ansichten |
-| S02 | Lesen löst Schreiben aus (readWeek, stammdatenLesen) | offen (Architektur) | — | nein: Trennung Lesen/Abgleich ist Verhaltensänderung |
-| S03 | KV-Timeout per Promise.race ohne AbortSignal | offen | `src/lib/storage.js:1705` | nein: Kern von storage.js am Vorabend; nach 3.5.5 |
+| S02 | Lesen löst Schreiben aus (readWeek, stammdatenLesen) | **teilweise** | `23e20cbad` Lese-Abgleich benannt/abschaltbar, `3140f73c3` „Öffnen schreibt nie“; EXT-25 #34 `d13069b99`/`de90d9f75` | nein: Trennung Lesen/Abgleich ist Verhaltensänderung |
+| S03 | KV-Timeout per Promise.race ohne AbortSignal | **teilweise** | Abbruch per AbortSignal: `src/lib/storage.js:2401-2410`, `src/data/repositories/planung.js:1215-1224`; fehlt: Schreib-Intention mit Quittung | nein: Kern von storage.js am Vorabend; nach 3.5.5 |
 | S04 | 14 aktive Tabellenzeilen ohne KV-Fiche | offen (fachlich) | — | nein: Audit verlangt fachliche Prüfung je Fall, keine Automatik |
 | M01 | Migrationsreihenfolge / Rekonstruktion | **erledigt** | `scripts/lib/migrations-bootstrap.mjs`, `docs/DB-BOOTSTRAP.md` | — |
 | M02 | Manifest der effektiven Rechte | **erledigt** | `scripts/db-manifest.mjs`, vergleich 0 Abweichungen | — |
