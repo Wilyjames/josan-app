@@ -159,8 +159,12 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
     const e = { k: (bodyKey && m !== "GET" ? k + "[" + bodyKey + "]" : k).slice(0, 90), m, s: Math.round(s), q: Math.round(q), e: t0 ? Math.round(performance.now() - t0) : -1, b: bytes, up: upBytes, db: Math.round(dbMs), st: antwort.status, schreibt, aktion, n: nKeys };
     reqs.push(e);
     if (process.env.BANK_KOERPER && schreibt) console.error("[koerper]", aktion, m, e.k, String(r.postData() || "").slice(0, Number(process.env.BANK_KOERPER) || 400));   // R3.4 : was eine Ansicht schreiben will
+    // R3.5.5 (planfolger_geburt) : die Identität einer GEBURT — Fiche in Version 1 ohne Vorgänger (sonst keine).
+    let geburt = null;
+    if (u.pathname === "/rest/v1/rpc/dokument_setzen") { try { const d = JSON.parse(JSON.parse(r.postData() || "{}").p_dok || "null"); if (d && Number(d.version) === 1 && !d.vorgaenger) geburt = String(d.wurzel || d.id); } catch { /* kein Dokument */ } }
+    if (geburt && vorlauf && antwort.status < 300) VORLAUF_GEBURTEN.add(geburt);
     const ausnahme = WAECHTER && schreibt ? benannteAusnahme(u.pathname.startsWith("/rest/v1/rpc/") ? "rpc/" + u.pathname.slice(13) + (bodyKey ? "[" + bodyKey + "]" : "") : (bodyKey || k),
-      { boot: aktion === "boot" || aktion === "neustart", vorlauf, zaehler: ladungsZaehler }) : null;
+      { boot: aktion === "boot" || aktion === "neustart", vorlauf, zaehler: ladungsZaehler, detail: geburt }) : null;
     if (ausnahme) ausnahmen.push({ ...e, ausnahme });
     else if (schreibt && (antwort.status < 300 || WAECHTER)) schreib.push(e);
     if (schreibt && blockiert) geblockt.push(e);
@@ -302,6 +306,7 @@ async function rundgang(page, zaehler, setzeAktion, schreib, ruhig, reqs) {
 // VORLAUF: ein ungemessener master-Boot bis zur Ruhe. Die frische Welt trägt
 // Einmal-Nachzüge (Brett→Anschläge, Verzeichnis-Eintrag, Register …), die auf
 // Staging längst gelaufen sind; gemessen wird der Dauerzustand.
+const VORLAUF_GEBURTEN = new Set();   // R3.5.5 : Plan-Dokumente, die der Vorlauf geboren hat (für --plan-geburt)
 let VORLAUF = null;   // R3.4 : le Vorlauf est jugé (erststart seul), voir plus bas
 if (arg("vorlauf", "master") !== "nein") {
   const v = await messen(arg("vorlauf", "master"), { blockieren: false, vorlauf: true });   // der Vorlauf trägt die Einmal-Nachzüge: nie gesperrt
@@ -319,6 +324,18 @@ if (flag("lohnkosten-veraltet")) {
   if (!Object.keys(veraltet).length) veraltet[String(new Date().getFullYear())] = { "Bank-Altbaustelle": 100, _ts: "2026-10-01T00:00:00.000Z" };
   await db.query(`insert into public.app_state (key, value, version) values ('state:lohnkosten', $1, 9000) on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1`, [JSON.stringify(veraltet)]);
   console.error(`[lohnkosten-veraltet] ${Object.keys(veraltet).length} Perioden zurückgesetzt`);
+}
+// R3.5.5 (Nachtrag EXT-25, planfolger_geburt) : `--plan-geburt` — die vom Vorlauf geborenen Plan-Dokumente
+// verschwinden wieder aus state:dokumente (nur Bank-Welt) : die gemessene Rolle findet sie FEHLEND und gebiert
+// sie beim Öffnen — deterministisch, statt je nach Rennen im Vorlauf. Zweites Öffnen und Neustart : 0.
+if (flag("plan-geburt") && VORLAUF_GEBURTEN.size) {
+  const r = (await db.query(`select value from public.app_state where key = 'state:dokumente'`)).rows[0];
+  const alt = r ? (typeof r.value === "string" ? JSON.parse(r.value) : r.value) : [];
+  const neu = (Array.isArray(alt) ? alt : []).filter((d) => !VORLAUF_GEBURTEN.has(String(d && (d.wurzel || d.id))));
+  await db.exec("set session_replication_role = replica");   // nur Bank-Welt : die Notbremse (kein Schrumpfen von state:dokumente) schützt Echtdaten, nicht diese Fixture
+  try { await db.query(`update public.app_state set value = $1, version = version + 1 where key = 'state:dokumente'`, [JSON.stringify(neu)]); }
+  finally { await db.exec("set session_replication_role = origin"); }
+  console.error(`[plan-geburt] ${alt.length - neu.length} Plan-Dokumente des Vorlaufs entfernt`);
 }
 const ergebnisse = [];
 // R3.4 · Koordinator : im Wächter zählt der Vorlauf mit — nur die benannte Ausnahme
