@@ -71,6 +71,8 @@ describe("R3.5.5 · Geburten : eine Invalidierung je Durchgang", () => {
     })).rejects.toThrow("x");
     expect(dokAufrufe(spy)).toBe(3);
     const src = (await import("node:fs")).readFileSync(new URL("../planFolger.js", import.meta.url), "utf8");
-    expect(src).toMatch(/ablage\.nachfuehren\(auftrag, \{ gebuendelt: true \}\)/);
+    // 28.10.2026 · train-r355 (EXT-14): mit EXT-25 de90d9f75 trägt derselbe Aufruf zusätzlich ohneGeste: true
+    // (verweigerte Geburt wird nie nachgespielt). gebuendelt bleibt Pflicht, nur der Aufruf ist länger.
+    expect(src).toMatch(/ablage\.nachfuehren\(\{ \.\.\.auftrag, ohneGeste: true \}, \{ gebuendelt: true \}\)/);
   });
 });

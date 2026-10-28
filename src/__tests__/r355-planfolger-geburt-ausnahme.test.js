@@ -75,12 +75,16 @@ describe("R3.5.5 · Nachtrag2: verweigerte Geburt ohne Geste wird nie nachgespie
   });
   it("⑤ planFolger markiert, nachfuehren reicht die Marke an sSet weiter", () => {
     const PF = readFileSync("src/lib/dokument/planFolger.js", "utf8");
-    expect(PF).toContain("const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true });");
+    // 28.10.2026 · train-r355 (EXT-14): mit EXT-27 26ab5a1fe trägt derselbe Aufruf zusätzlich { gebuendelt: true }
+    // (eine Invalidierung je Durchgang). Die Marke ohneGeste bleibt Pflicht, nur der Aufruf ist länger.
+    expect(PF).toContain("const r = await ablage.nachfuehren({ ...auftrag, ohneGeste: true }, { gebuendelt: true });");
     const AB = readFileSync("src/lib/dokument/ablage.js", "utf8");
     expect(AB).toContain("const nurDok = (dok, ohneGeste = false) => (ohneGeste ? { dok, ohneGeste: true } : { dok });");
     const i = AB.indexOf("  async nachfuehren({");
-    const block = AB.slice(i, AB.indexOf("invalidateDokumente();", AB.indexOf("nurDok(neu, ohneGeste)", i)));
-    expect(block).toMatch(/ohneGeste = false \} = \{\}\) \{/);
+    // 28.10.2026 · train-r355 (EXT-14): mit EXT-27 26ab5a1fe nimmt nachfuehren ein zweites Argument { gebuendelt }
+    // und invalidiert über invalidierenOderMerken(gebuendelt) ; ohneGeste bleibt im ersten Argument und geht an nurDok.
+    const block = AB.slice(i, AB.indexOf("invalidierenOderMerken(gebuendelt);", AB.indexOf("nurDok(neu, ohneGeste)", i)));
+    expect(block).toMatch(/ohneGeste = false \} = \{\}, \{ gebuendelt = false \} = \{\}\) \{/);
     expect(block).toContain("nurDok(dok, ohneGeste)");
     expect(block).toContain("nurDok(neu, ohneGeste)");
   });
