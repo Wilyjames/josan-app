@@ -230,10 +230,17 @@ async function rundgang(name, sel, vorbereiten, mitText) {
 await oeffnen("Stundenlöhne");
 await page.waitForSelector(".tbl.loehne", { timeout: 30000 });
 // Die Haupttabelle in den Blick : die dritte Sektion (Stundenlöhne je Mitarbeiter).
-const loehneWerte0 = await werte();
-await rundgang("loehne", ".tbl.loehne", async () => {
+const loehneVorbereiten = async () => {
   await page.evaluate(() => { const t = document.querySelectorAll(".tbl.loehne"); const z = t[t.length - 1]; if (z) z.closest(".sec, section")?.scrollIntoView({ block: "start" }); });
-});
+  // EXT-08b (28.10.2026) : la table des Stundenlöhne se pose quand la page l'approche
+  // (SichtbarBlock), ses lignes un cadre plus tard (SichtbarZeilen) — attendre qu'elles soient là.
+  await page.waitForFunction(() => { const t = [...document.querySelectorAll(".tarif-matrix .tbl.loehne")]; const z = t[t.length - 1];
+    return t.length >= 3 && z && z.querySelector("tbody tr:not([data-platzhalter]) input"); }, null, { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(300);
+};
+await loehneVorbereiten();
+const loehneWerte0 = await werte();
+await rundgang("loehne", ".tbl.loehne", loehneVorbereiten);
 const loehneWerte1 = await werte();
 if (loehneWerte0 !== loehneWerte1) befunde.push("loehne: Werte vor/nach dem Rundgang verschieden");
 fs.writeFileSync(path.join(OUT, "loehne-werte.txt"), loehneWerte1);

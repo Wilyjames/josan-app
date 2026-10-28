@@ -6,9 +6,9 @@
 //  et lui n'a rien à justifier) ; bandeau « Geändert — bitte neu
 //  bestätigen » listant ce qui a changé (Datum / Uhrzeit / Ort).
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { farbeFuer, uhrzeitMarke } from "../logic.js";
+import { farbeFuer, uhrzeitMarke, uhrzeitMarkeGesehen, uhrzeitMarkeQuittieren } from "../logic.js";
 import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
 import RueckzugHinweis from "./RueckzugHinweis.jsx"; // T9 : la confirmation défaite se dit au MA
 /** La valeur d'un changement, telle qu'elle se LIT.
@@ -40,22 +40,22 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const [ablehnenOffen, setAblehnenOffen] = useState(false);
   const [grund, setGrund] = useState("");
   // R34 · B5 — « Uhrzeit geändert » sur une Schicht confirmée (ordre du 22.10 :
-  // l'heure ne se re-signe pas, elle se DIT). La marque se montre tant que le
-  // Mitarbeiter n'a pas ouvert la Schicht depuis ce changement : ouvrir suffit,
-  // rien ne s'écrit au serveur — une mémoire locale, par changement. Lue UNE
-  // fois à l'ouverture : elle reste visible pendant cette lecture-ci.
+  // l'heure ne se re-signe pas, elle se DIT). Mémoire locale, rien au serveur.
+  // EXT-02b (28.10) — LA MARQUE RESTE JUSQU'AU GESTE « Verstanden ». Avant, un
+  // `useEffect` posait « déjà vu » au MONTAGE ; or `MaPlan` monte toute la
+  // semaine à la connexion : la marque se consommait avant d'être lue, et la
+  // carte remontée en suivant la cloche ne la montrait plus (test d'écran 3.4,
+  // connexion fraîche). Le rendu ne pose rien ; la mémoire dit QUI a vu.
   const marke = uhrzeitMarke(status, e);
-  const gesehen = useRef(new Map());
-  if (marke && !gesehen.current.has(marke.schluessel)) {
-    let war = false;
-    try { war = typeof localStorage !== "undefined" && localStorage.getItem(marke.schluessel) === "1"; } catch { /* stockage fermé */ }
-    gesehen.current.set(marke.schluessel, war);
-  }
-  const markeZeigen = !!marke && !gesehen.current.get(marke.schluessel);
-  useEffect(() => {
-    if (!marke) return;
-    try { localStorage.setItem(marke.schluessel, "1"); } catch { /* stockage fermé : la marque reviendra, sans dommage */ }
-  }, [marke && marke.schluessel]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [quittiert, setQuittiert] = useState(null); // le changement retiré par le geste, dans cette vue
+  const markeZeigen = !!marke && quittiert !== marke.schluessel && !uhrzeitMarkeGesehen(marke);
+  const markeQuittieren = () => {
+    if (!marke || busy) return;               // vue empruntée, semaine non libérée : on lit, on ne pose rien
+    uhrzeitMarkeQuittieren(marke);            // le seul écrit — au geste, par personne et par changement
+    setQuittiert(marke.schluessel);
+  };
+  // (aucun effet : rien ne s'écrit à l'ouverture)
+  //
   // storniert / ausgefallen : rien à bestätigen. MAIS une Schicht simplement
   // PAS ENCORE confirmée porte aussi zaehlt:false (la porte de confirmation) —
   // cacher son bloc, c'est retirer le seul bouton qui permet de la confirmer.
@@ -93,7 +93,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
         <div className="bst-band" data-anker="bestaetigung.uhrzeit-geaendert">
           <b>🕒 {tt("Uhrzeit geändert")}</b>
           <span className="bst-diff">{tt("Uhrzeit")}: <s>{marke.alt}</s> → <b>{marke.neu || "—"}</b></span>
-          <span className="bst-hint">{tt("Deine Bestätigung bleibt gültig.")}</span>
+          <span className="bst-hint">{tt("Deine Bestätigung bleibt gültig.")}</span><button type="button" className="btn-ghost sm" disabled={busy} onClick={markeQuittieren}>{tt("Verstanden")}</button>
         </div>
       )}
       <div className="bst-row">

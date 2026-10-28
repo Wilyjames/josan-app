@@ -51,7 +51,7 @@ export function baustellenAusWochen(weeks) {
       const alt = vu.get(key);
       if (!alt) {
         vu.set(key, { aNummer: key, name: txt(x.name) || null, kunde: txt(x.kunde) || null,
-          von: tag, bis: tag, quelle: "wochenplan" });
+          von: tag, bis: tag, quelle: "wochenplan", ohneAnr: !txt(x.anr) });
         continue;
       }
       if (!alt.kunde && txt(x.kunde)) alt.kunde = txt(x.kunde);
@@ -63,23 +63,51 @@ export function baustellenAusWochen(weeks) {
 }
 
 /** Q2 — projets d'abord, puis le plan, SANS doublon (même A-Nummer). */
+//  R34 · Q2′ (Retest 3.4) — « A999001 · ECRAN-TEST Mannheim » ET, à côté,
+//  « ECRAN-TEST Mannheim · ECRAN-TEST Mannheim » : le même chantier, une fois
+//  par le projet (A-Nummer), une fois par le plan (sans ANR, clé = titre).
+//  Quand le plan ne porte PAS d'A-Nummer, son titre rejoint le projet du même
+//  nom : une seule ligne, et ses jours de plan se mesurent sous le projet
+//  (`planSchluessel`). Le nom se compare comme partout (`namensSchluessel`).
+const nameKey = (s) => namensSchluessel(txt(s));
 export function mappeBaustellen(ausProjekten, ausWochen) {
   if (!Array.isArray(ausProjekten) && !Array.isArray(ausWochen)) return null;
   const vu = new Map();
-  for (const b of ausProjekten || []) if (b && txt(b.aNummer) && !vu.has(txt(b.aNummer))) vu.set(txt(b.aNummer), b);
-  for (const b of ausWochen || []) if (b && txt(b.aNummer) && !vu.has(txt(b.aNummer))) vu.set(txt(b.aNummer), b);
+  for (const b of ausProjekten || []) if (b && txt(b.aNummer) && !vu.has(txt(b.aNummer))) vu.set(txt(b.aNummer), { ...b });
+  const projektNachName = new Map([...vu.values()].filter((b) => txt(b.name)).map((b) => [nameKey(b.name), b]));
+  for (const b of ausWochen || []) {
+    if (!b || !txt(b.aNummer) || vu.has(txt(b.aNummer))) continue;
+    const projekt = b.ohneAnr ? projektNachName.get(nameKey(b.name || b.aNummer)) : null;
+    if (projekt) { projekt.planSchluessel = [...new Set([...(projekt.planSchluessel || []), txt(b.aNummer)])]; continue; }
+    vu.set(txt(b.aNummer), b);
+  }
   return [...vu.values()];
+}
+
+/** Q2′ — la Mappe DÉJÀ enregistrée qui porte les deux lignes : la ligne du
+ *  plan qui a rejoint un projet de la même Mappe disparaît, le projet porte
+ *  ses clés de plan. Lecture pure, rien n'est réécrit dans la Mappe. */
+export function mappeZusammenfuehren(gewaehlt, baustellen) {
+  const liste = Array.isArray(gewaehlt) ? gewaehlt : [];
+  const alias = new Map();
+  for (const b of baustellen || []) for (const k of (b && b.planSchluessel) || []) alias.set(k, b);
+  const da = new Set(liste.map((b) => txt(b && b.aNummer)));
+  return liste
+    .filter((b) => { const z = alias.get(txt(b && b.aNummer)); return !(z && da.has(txt(z.aNummer))); })
+    .map((b) => { const z = (baustellen || []).find((x) => x && txt(x.aNummer) === txt(b.aNummer));
+      return z && z.planSchluessel ? { ...b, planSchluessel: z.planSchluessel } : b; });
 }
 
 /** Les jours PASSÉS (≤ Stichtag) d'un chantier dans le plan, avec leurs
  *  Schichten. Un jour storniert n'exige rien. */
-function tageDerBaustelle(weeks, aNummer, stichtag) {
+function tageDerBaustelle(weeks, aNummer, stichtag, planSchluessel = []) {
+  const schluessel = new Set([aNummer, ...(planSchluessel || []).map(txt)]);
   const out = [];
   for (const w of weeks || []) {
     if (!w || !w.blocks) continue;
     const einsaetze = weekEinsaetze(w);
     for (const x of blockDays(w)) {
-      if (schluesselVon(x.anr, x.name) !== aNummer) continue;
+      if (!schluessel.has(schluesselVon(x.anr, x.name))) continue;
       if (txt(x.status) === "Storniert") continue;
       const d = dayDate(w.monday, x.tag);
       const tag = d ? isoDay(d) : null;
@@ -96,11 +124,11 @@ const anteil = (n, m, wort) => `${n} von ${m} ${wort}`;
 /** Q3 — les maillons mesurés depuis le plan et ses magasins. Retour : la
  *  forme de `befunde` (code → stand, `code_hinweis`), rien pour un maillon
  *  dont la source manque. */
-export function wochenBefunde({ aNummer, weeks = null, lnState = null, durchfuehrung = null,
+export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnState = null, durchfuehrung = null,
   elkontrolle = null, nks = null, stichtag = null } = {}) {
   const out = {};
   if (!Array.isArray(weeks) || !txt(aNummer)) return out;
-  const tage = tageDerBaustelle(weeks, txt(aNummer), stichtag);
+  const tage = tageDerBaustelle(weeks, txt(aNummer), stichtag, planSchluessel);
   if (!tage.length) return out;
 
   if (lnState && typeof lnState === "object") {
@@ -144,8 +172,17 @@ export function wochenBefunde({ aNummer, weeks = null, lnState = null, durchfueh
     // `nkFuerBaustellen` rend des fiches projetées qui portent DÉJÀ `status`.
     const offen = eigene.filter((n) => !["geschlossen", "wirksamkeit_geprueft"].includes(n.status));
     out.abweichungen = offen.length ? MAILLON_STAND.FEHLT : MAILLON_STAND.DA;
+    // R34 · Q3′ (Retest 3.4) — « fehlt » quand la NK A sa mesure et n'attend
+    // que la vérification d'efficacité : le mot dit CE qui manque, le plus en
+    // amont d'abord (pas de mesure, puis mesure inefficace, puis efficacité).
+    const ohneMassnahme = offen.filter((n) => ["erfasst", "bewertet"].includes(n.status));
+    const unwirksam = offen.filter((n) => n.status === "wirksamkeit_fehlgeschlagen");
+    out.abweichungen_kurz = !offen.length ? null
+      : ohneMassnahme.length ? "Maßnahme fehlt"
+        : unwirksam.length ? "Maßnahme nicht wirksam"
+          : "Wirksamkeit nicht geprüft";
     out.abweichungen_hinweis = !eigene.length ? "Keine Abweichung erfasst"
-      : offen.length ? anteil(offen.length, eigene.length, "Abweichungen ohne Abschluss oder Wirksamkeit")
+      : offen.length ? `${out.abweichungen_kurz} — ${anteil(offen.length, eigene.length, "Abweichungen offen")}`
         : anteil(eigene.length, eigene.length, "Abweichungen abgeschlossen");
   }
   return out;

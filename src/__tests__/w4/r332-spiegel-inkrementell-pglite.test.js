@@ -7,15 +7,28 @@
 //   ① kvs_dokumente_aenderungen = kv_aenderungen(…, 'liste'), cas par cas
 //     (changé, né, retiré, doublons d'id, entrées sans id ou non-objets,
 //     ordre changé, alt/neu absents, valeur qui n'est pas une liste) ;
-//   ② monde Production (550 documents ≈ 4,4 Mo) : 1 document changé → le
-//     déclencheur (UPDATE avec trg_95 moins UPDATE sans) < 100 ms et sous la
-//     moitié du temps d'avant (le même miroir sur kv_aenderungen, ROUGE SANS
-//     LE CORRECTIF) ; 0 changé (même valeur) → < 20 ms ; variante Staging
+//   ② monde Production (550 documents ≈ 4,4 Mo) : 1 document changé → 1
+//     ligne du miroir réécrite, 0 changé → 0 ; le déclencheur (UPDATE avec
+//     trg_95 moins UPDATE sans) sous 0,6 × le même miroir sur kv_aenderungen
+//     (ROUGE SANS LE CORRECTIF) — voir R3.5 plus bas ; variante Staging
 //     (≈ 9,7 Mo) mesurée ;
 //   ③ ajout, retrait, changement : parité 0 ;
 //   ④ le MA écrit la clé entière (PATCH) : la garde filtre, le miroir suit la
 //     ligne écrite (sémantique 160410), parité 0.
 //  DONNÉES INVENTÉES. R332_ZEIT=0 désactive les seuils de temps (machine chargée).
+//
+//  R3.5 · 28.10.2026 (ordre de la coordination 05:10Z) — ② JUGE LA PROPRIÉTÉ,
+//  PLUS LA MACHINE. Dans presque chaque passe complète (tous agents) ②
+//  tombait sur la borne ABSOLUE « < 100 ms » (143, 108, 153, 174 ms) alors que
+//  la référence du même passage montait d'autant : la charge, pas le miroir.
+//  « Incrémentiel au lieu d'entier » se juge maintenant :
+//    · DÉTERMINISTE — les lignes de ausgangsdokumente réécrites (xmin changé,
+//      nées, retirées) = les documents changés : 1 changé → 1 ligne,
+//      0 changé → 0 ligne ; un miroir qui reconstruit tout (sabotage
+//      « voller Neuaufbau ») touche les 550 lignes et rougit ;
+//    · RELATIF — le coût du déclencheur (médiane de 5 paires alternées) est
+//      sous 0,6 × celui de la comparaison d'avant, MÊME passage ;
+//    · ancre absolue large (< 1 s) seulement contre une catastrophe.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -50,6 +63,7 @@ const schreiben = async (liste) => {
  *  28.10.2026 (suite complète sur integration/r34 : 22,4 ms sous charge, 0 seul) : un tour d'échauffement
  *  non compté, puis `laeufe` paires ALTERNÉES — la charge d'une suite parallèle frappe les deux côtés pareil ;
  *  7 paires pour « 0 changé » (une différence de quelques ms, la plus sensible au bruit). */
+const median = (l) => { const s = [...l].sort((a, b) => a - b); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
 const triggerKosten = async (naechste, laeufe = 3) => {
   const mit = [], ohne = [];
   await schreiben(naechste());
@@ -59,7 +73,19 @@ const triggerKosten = async (naechste, laeufe = 3) => {
     try { ohne.push(await schreiben(naechste())); }
     finally { await db.exec("alter table public.app_state enable trigger trg_95_kv_spiegel"); }
   }
-  return { mit: Math.min(...mit), ohne: Math.min(...ohne) };
+  // R3.5 (28.10.2026) : la médiane des différences de PAIRES (même charge des deux côtés), en plus des minima d'avant
+  return { mit: Math.min(...mit), ohne: Math.min(...ohne), paar: median(mit.map((m, i) => m - ohne[i])) };
+};
+/** R3.5 (28.10.2026) : les lignes du miroir qu'une écriture réécrit — xmin changé, nées ou retirées. */
+const stand = async () => new Map((await admin("select id, xmin::text x from public.ausgangsdokumente")).map((r) => [r.id, r.x]));
+const beruehrt = async (schreib) => {
+  const a = await stand();
+  await schreib();
+  const b = await stand();
+  let n = 0;
+  for (const [id, x] of b) if (a.get(id) !== x) n++;
+  for (const id of a.keys()) if (!b.has(id)) n++;
+  return n;
 };
 const paritaet = async () => (await admin("select public.kvs_dokumente_paritaet() p"))[0].p;
 const fehler = async () => (await admin("select count(*)::int n from public.kv_spiegel_fehler where domaene = 'dokumente'"))[0].n;
@@ -121,7 +147,7 @@ describe("3.3.2 · miroir des documents incrémentiel", () => {
     }
   });
 
-  it("② + ③ Production (550 documents ≈ 4,4 Mo) : 1 changé < 100 ms, 0 changé < 20 ms ; parité 0", async () => {
+  it("② + ③ Production (550 documents ≈ 4,4 Mo) : 1 changé → 1 ligne, 0 → 0 ; < 0,6 × la comparaison d'avant ; parité 0", async () => {
     const liste = katalog(Number(process.env.R332_N || 550), 8000);
     const mo = JSON.stringify(liste).length / 1e6;
     await admin("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [KEY, JSON.stringify(liste)]);
@@ -130,22 +156,26 @@ describe("3.3.2 · miroir des documents incrémentiel", () => {
     let aktuell = liste;
     let z = 0;
     const einer = () => { z++; return aktuell.map((d, k) => (k === 10 + (z % 400) ? { ...d, zustand: z % 2 ? "gesendet" : "Entwurf", geaendertAm: "2026-10-28T10:00:" + String(z % 60).padStart(2, "0") + "Z" } : d)); };
-    const ausloeser = async () => { const { mit, ohne } = await triggerKosten(() => (aktuell = einer())); return { mit, ohne, t: Math.max(0, mit - ohne) }; };
     await schreiben(aktuell = einer());   // échauffement
-    const neu = await ausloeser();
+    // DÉTERMINISTE : 1 changé → 1 ligne réécrite ; 0 changé → aucune (miroir aligné, sans faute)
+    await admin("select public.kv_spiegel_angleichen('dokumente', true)");
+    expect(await beruehrt(() => schreiben(aktuell = einer())), "1 document changé → 1 ligne du miroir").toBe(1);
+    expect(await beruehrt(() => schreiben(aktuell)), "0 changé → 0 ligne du miroir").toBe(0);
+    const ausloeser5 = async () => { const k = await triggerKosten(() => (aktuell = einer()), 5); return { ...k, t: Math.max(0, k.paar) }; };
+    const neu = await ausloeser5();
     await admin("update public.kv_spiegel_quellen set funktion = 'kvs_dokumente_r332vorher' where domaene = 'dokumente'");
     let vorher;
-    try { vorher = await ausloeser(); }
+    try { vorher = await ausloeser5(); }
     finally { await admin("update public.kv_spiegel_quellen set funktion = 'kvs_dokumente' where domaene = 'dokumente'"); }
     const tNeu = neu.t, tVorher = vorher.t;
     const gleich = await triggerKosten(() => aktuell, 7);   // mit ET ohne de la MÊME série (avant : deux séries distinctes)
-    const tGleich = gleich.mit - gleich.ohne;
-    process.stderr.write(`R332 Produktion ${mo.toFixed(1)} Mo : Auslöser 1 geändert ${Math.round(tNeu)} ms (vorher ${Math.round(tVorher)} ms ; UPDATE ganz ${Math.round(neu.mit)} ms, ohne Spiegel ${Math.round(neu.ohne)} ms), 0 geändert ${Math.round(Math.max(0, tGleich))} ms\n`);
+    const tGleich = Math.max(0, gleich.paar);
+    process.stderr.write(`R332 Produktion ${mo.toFixed(1)} Mo : Auslöser 1 geändert ${Math.round(tNeu)} ms (vorher ${Math.round(tVorher)} ms, Verhältnis ${(tNeu / Math.max(1, tVorher)).toFixed(2)} ; UPDATE ganz ${Math.round(neu.mit)} ms, ohne Spiegel ${Math.round(neu.ohne)} ms), 0 geändert ${Math.round(tGleich)} ms\n`);
     expect(mo).toBeGreaterThan(4);
     if (ZEIT) {
-      expect(tNeu, `neu ${Math.round(tNeu)} ms, vorher ${Math.round(tVorher)} ms`).toBeLessThan(100);
-      expect(tNeu).toBeLessThan(tVorher / 2);
-      expect(tGleich).toBeLessThan(20);
+      expect(tNeu, `neu ${Math.round(tNeu)} ms, vorher ${Math.round(tVorher)} ms (même passage)`).toBeLessThan(0.6 * tVorher);
+      expect(tNeu, "ancre : catastrophe").toBeLessThan(1000);
+      expect(tGleich, "ancre : catastrophe").toBeLessThan(1000);
     }
     // les UPDATE « sans » ont laissé le miroir en arrière : on le réaligne
     await admin("select public.kv_spiegel_angleichen('dokumente', true)");

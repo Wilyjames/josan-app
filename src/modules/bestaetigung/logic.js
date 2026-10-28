@@ -487,6 +487,23 @@ export function optimistischeAntwort(daten, week, e, status, grund = null, jetzt
 export function uhrzeitMarke(status, e) {
   if (!status || status.st !== "bestaetigt" || !status.uhrzeitAlt) return null;
   const alt = String(status.uhrzeitAlt), neu = String(status.uhrzeitNeu || "");
-  return { alt, neu, text: `Uhrzeit geändert: ${alt} → ${neu || "—"}`,
-    schluessel: `josan:bestaetigung:uz-gesehen:${(e && e.id) || ""}:${normZeit(neu)}` };
+  return { alt, neu, text: `Uhrzeit geändert: ${alt} → ${neu || "—"}`, // EXT-02b : la mémoire dit QUI a vu (appareil partagé, vue empruntée)
+    schluessel: `josan:bestaetigung:uz-gesehen:${namensSchluessel((e && e.name) || "")}:${(e && e.id) || ""}:${normZeit(neu)}` };
+}
+
+// ============================================================
+//  EXT-02b · B5 · 28.10.2026 — « DÉJÀ VU » NE S'ÉCRIT QU'AU GESTE.
+//  La carte posait la mémoire au MONTAGE : `MaPlan` monte toute la semaine à
+//  la connexion, la marque se consommait avant d'être lue. Lire ne pose rien ;
+//  « Verstanden » pose. `speicher` s'injecte (banc) ; fermé ou absent, la
+//  marque revient — sans dommage.
+// ============================================================
+const lokalerSpeicher = () => (typeof localStorage !== "undefined" ? localStorage : null);
+export function uhrzeitMarkeGesehen(marke, speicher = lokalerSpeicher()) {
+  if (!marke || !speicher) return false;
+  try { return speicher.getItem(marke.schluessel) === "1"; } catch { return false; }
+}
+export function uhrzeitMarkeQuittieren(marke, speicher = lokalerSpeicher()) {
+  if (!marke || !speicher) return false;
+  try { speicher.setItem(marke.schluessel, "1"); return true; } catch { return false; }
 }

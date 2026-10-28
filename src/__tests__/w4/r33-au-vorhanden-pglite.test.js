@@ -115,8 +115,10 @@ describe("R3.3 F2 · auVorhanden", () => {
   it("der MA: sein eigener Eintrag ganz, der fremde ohne auVorhanden", async () => {
     const v = nachId((await eigen(MA1, "state:antraege")).value);
     expect(v.k3).toMatchObject({ fileId: "au-a", auVorhanden: true });
-    expect(v.k1.typ).toBe("abwesend");
-    expect(v.k1.auVorhanden).toBeUndefined();
+    // r35 (20261029180600, E2) : der fremde Eintrag erreicht den MA gar nicht mehr
+    // (ohne Plan kein Sakra-Team) — also auch kein auVorhanden.
+    expect(v.k1).toBeUndefined();
+    expect(JSON.stringify(v)).not.toContain("auVorhanden\":true,\"id\":\"k1");
   });
 
   it("rejouable: ein zweiter Lauf ändert weder Spec noch Version", async () => {

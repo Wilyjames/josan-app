@@ -25,6 +25,7 @@ import { oktette, MA_A } from "./e2b-welt.js";
 // BUGS-947 / L12 : l'autorite de la maison sur « quel jour etait-ce a Berlin ».
 import { berlinTag, isoDay } from "../../../lib/dates.js";
 import { konditionenAnwenden } from "../konditionen.js";
+import { csvDeutsch } from "../../../lib/export/brand.js";
 
 const HIER = JSON.parse(readFileSync(new URL("./e2b-octets-hier.json", import.meta.url), "utf8"));
 const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
@@ -37,6 +38,18 @@ const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
 // exactement ceux d'aujourd'hui.
 const ROH = JSON.parse(readFileSync(new URL("./e2b-octets-hier.roh.json", import.meta.url), "utf8"));
 const nachSigleRegel = (s) => String(s).replace(/\b250 BE\b/g, "250 BAE").replace(/\bATWS B\b(?!ED)/g, "ATWS BED");
+// 28.10.2026 — LA DEUXIÈME RÉÉCRITURE ADMISE, même procédé : l'Inhaber-Entscheid
+// « Zulage-Stunden zählen nicht in Ges. Lohn Stunden » (VORLAGE-NACHWEIS.md §5,
+// note datée). Elle ne touche QU'UN champ, celui des deux Stundenzettel :
+// `kopf.gesLohnStunden` prend la valeur de `kopf.grundlohnStunden` d'hier. Pas
+// un euro, pas une autre heure, pas un libellé ; toute autre différence rougit.
+const nachInhaberGesLohn = (s) => {
+  let o; try { o = JSON.parse(s); } catch { return s; }
+  if (!o || !o.kopf || !("gesLohnStunden" in o.kopf)) return s;
+  o.kopf.gesLohnStunden = o.kopf.grundlohnStunden;
+  return JSON.stringify(o);
+};
+const nachRegeln = (roh) => nachInhaberGesLohn(nachSigleRegel(roh));
 // ============================================================
 //  16.10.2026 · BUGS-947 / L12 — CE BANC ÉTAIT ROUGE SUR LA BASE INTACTE
 //  SOUS TZ=UTC, ET VERT SOUS TZ=EUROPE/BERLIN.
@@ -92,6 +105,11 @@ const tageVonBerlin = (s) => String(s).replace(ISO_INSTANT, (g) => berlinTag(g) 
 const tageVonHier = (s) => String(s).replace(ISO_INSTANT,
   (g) => { const d = new Date(g); return Number.isNaN(d.getTime()) ? g : isoDay(d); });
 const MONATE = ["2026-09", "2026-10"];
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers CSV de la paie
+// écrivent Dezimalkomma + CRLF (`brand.js#csvDeutsch`). Ce changement est VOULU et nommé, comme
+// la règle des sigles ci-dessus : la référence d'hier, passée par la MÊME fonction, doit redonner
+// l'octet d'aujourd'hui. Seules les sorties CSV y passent ; tout autre écart reste rouge.
+const nachE064Regel = (k, s) => (["csvMonat", "csvDatev", "csvLohnGesamt", "bueroDatev"].includes(k) ? csvDeutsch(s) : s);
 
 const vergleichen = () => {
   const abweichend = [];
@@ -101,10 +119,11 @@ const vergleichen = () => {
       if (o[k] == null) { abweichend.push(`${monat} ${k} fehlt`); continue; }
       if (sha(o[k]) === ref.sha256 && o[k].length === ref.laenge) continue;
       const roh = ROH[monat] && ROH[monat][k];
-      if (roh != null && nachSigleRegel(roh) === o[k]) continue;
+      if (roh != null && nachRegeln(roh) === o[k]) continue;
+      if (roh != null && nachE064Regel(k, nachRegeln(roh)) === o[k]) continue;   // train-r35 28.10.2026 : les deux réécritures admises (Inhaber Ges. Lohn, E06-4), chacune nommée
       // En dernier : le marqueur de jour, ramene a son jour de Berlin des deux
       // cotes. Voir la note de `nachTagesRegel` ci-dessus.
-      if (roh != null && tageVonBerlin(nachSigleRegel(roh)) === tageVonHier(o[k])) continue;
+      if (roh != null && tageVonBerlin(nachRegeln(roh)) === tageVonHier(o[k])) continue;
       abweichend.push(`${monat} ${k}`);
     }
   }

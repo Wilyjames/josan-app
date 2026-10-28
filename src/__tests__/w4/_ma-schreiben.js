@@ -132,8 +132,8 @@ export async function eigenAendern(db, wer, key, fn) {
 /** 27.10.2026 — la ligne existe mais la RLS la cache à `wer` (clé partagée
  *  lue par sa part : kvEigen.js EIGEN_SCHLUESSEL). */
 export async function verborgen(db, wer, key) {
-  const { EIGEN_SCHLUESSEL } = await import("../../lib/kvEigen.js");
-  if (!EIGEN_SCHLUESSEL.includes(String(key).replace(/^demo:/, ""))) return false;
+  const { eigenSchluessel } = await import("../../lib/kvEigen.js");   // r35 : « plan:week:* », la famille
+  if (!eigenSchluessel(key)) return false;
   return als(db, wer, async () => !(await db.query("select 1 from public.app_state where key = $1", [key])).rows.length);
 }
 async function eigenSetzen(db, wer, key, value, version) {

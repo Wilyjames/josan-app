@@ -297,7 +297,7 @@ export function unionHorcherSetzen({ qc = queryClient, rafaleMs = UNION_RAFALE_M
   return unionHorcher;
 }
 
-export function usePostfach(who) {
+export function usePostfach(who, { offen = true } = {}) {   // EXT-04 : la cloche FERMÉE est la sienne (la boîte étrangère ne survit pas à la fermeture)
   const [box, setBox] = useState(() => postfachId(who));
   const alles = istAllesSeher(who);
   if (alles && !unionHorcher) unionHorcherSetzen();
@@ -314,7 +314,7 @@ export function usePostfach(who) {
   // Une boîte qui disparaît de la liste (le courrier qui la faisait connaître
   // est parti) ne laisse pas l'écran devant une boîte qui n'existe plus : on
   // retombe sur la sienne, celle qui ne peut pas manquer.
-  const gewaehlt = boxen.some((b) => b.id === box) ? String(box) : eigen;
+  if (!offen && eigen && box !== eigen) setBox(eigen); const gewaehlt = offen && boxen.some((b) => b.id === box) ? String(box) : eigen;
   const fremd = istFremdesPostfach(who, gewaehlt);
   return {
     box: gewaehlt, setBox, boxen, eigen, fremd,

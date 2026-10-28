@@ -32,6 +32,7 @@ import { fuerDokument } from "../../lib/dokument/leser.js";
 import { deckungAusLesung } from "../../lib/dokument/deckung.js";
 import { KATEGORIE_SYSTEM_ERZEUGT } from "../../lib/dokument/nurOriginal.js";
 import { dokumentRegel } from "../verwaltung/logic.js";
+import { regelVon } from "../../lib/entscheidungen.js";
 
 /** Les trois regards, dans l'ordre du concept §11. */
 export const BLICKE = Object.freeze(["dokumente", "dossiers", "situationen"]);
@@ -119,6 +120,12 @@ export function zielNamen({ personen = [], weeks = [], fahrzeuge = [] } = {}) {
  *  lacune mais qu'aucune pièce ne vise reçoit quand même son dossier : un
  *  manque sans pièce est précisément ce qu'il faut voir.
  *
+ *  28.10.2026 · EXT-10b — UNE PIÈCE NON CONTRÔLÉE NE SE DIT PAS « gedeckt ».
+ *  La porte du plan la refuse ; la lage la porte à part (`pruefungOffen`,
+ *  aucun cas de plus dans la file : « ein Grund, ein Fall »). Le dossier la
+ *  reçoit sous `pruefungOffen`, chacune avec son renvoi (`verweis`) vers le
+ *  cas qui la nomme déjà (`ma_nicht_planbar`).
+ *
  *  Rend `{ gruppen, ohneZeiger, systemErzeugt, deckungGemessen, fehlendeQuellen }`.
  */
 export function dossiersAus(eintraege, { zielName = () => null, lage = null } = {}) {
@@ -129,7 +136,7 @@ export function dossiersAus(eintraege, { zielName = () => null, lage = null } = 
     const key = `${ziel.art}|${ziel.id}`;
     if (!gruppen.has(key)) {
       gruppen.set(key, { key, art: ziel.art, id: ziel.id, name: zielName(ziel) || null,
-        eintraege: [], vorgeschlagen: 0, luecken: [] });
+        eintraege: [], vorgeschlagen: 0, luecken: [], pruefung: [] });
     }
     return gruppen.get(key);
   };
@@ -160,6 +167,13 @@ export function dossiersAus(eintraege, { zielName = () => null, lage = null } = 
       if (!g.name && f.person) g.name = txt(f.person);
       g.luecken.push(f);
     }
+    for (const f of Array.isArray(lage.pruefungOffen) ? lage.pruefungOffen : []) {
+      if (!f || !txt(f.maId)) continue;
+      const g = gruppe({ art: "person", id: txt(f.maId) });
+      if (!g.name && f.person) g.name = txt(f.person);
+      const regel = regelVon(f.verweis);
+      g.pruefung.push({ ...f, verweis: { regel: f.verweis, text: regel ? regel.text : f.verweis } });
+    }
   }
   const rang = (art) => { const i = ZIEL_ART_REIHENFOLGE.indexOf(art); return i < 0 ? ZIEL_ART_REIHENFOLGE.length : i; };
   const liste = [...gruppen.values()].map((g) => ({
@@ -167,8 +181,9 @@ export function dossiersAus(eintraege, { zielName = () => null, lage = null } = 
     // La couverture n'est mesurée que pour les personnes ; pour un autre objet
     // elle n'est pas « zéro lacune », elle n'est pas lue ici (`undefined`).
     deckung: g.art !== "person" ? undefined : (gemessen ? g.luecken : null),
+    pruefungOffen: g.art !== "person" ? undefined : (gemessen ? g.pruefung : null),
   })).sort((a, b) => rang(a.art) - rang(b.art)
-    || (b.luecken.length - a.luecken.length)
+    || ((b.luecken.length + b.pruefung.length) - (a.luecken.length + a.pruefung.length))
     || txt(a.name || a.id).localeCompare(txt(b.name || b.id)));
   return {
     gruppen: liste,

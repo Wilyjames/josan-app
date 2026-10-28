@@ -30,7 +30,7 @@ import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "..
 // appartient : écrit une seule fois, ici seulement lu.
 import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js"; import { useSchreibWache } from "./schreibWache.js"; import { zeigtSchulungsEuro, SCHULUNG_EURO_VERBORGEN } from "../schulungBetraege.js";
-import { ortMelden } from "../../../lib/navigation/ort.js";
+import { ortMelden } from "../../../lib/navigation/ort.js"; import { pflegeErlaubt } from "../oeffnenPflege.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
@@ -242,14 +242,14 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision
   // de Wilfrid — voir repository.dokumentTypenDublettenZusammenfuehren).
   useEffect(() => {
-    if (!vw.standardTypenSicherstellen) return;
+    if (!vw.standardTypenSicherstellen || !pflegeErlaubt(rolle)) return;   // EXT-03 (28.10.2026) : ranger est écrire — seulement pour qui tient `verwaltung` (oeffnenPflege.js)
     vw.standardTypenSicherstellen().catch(() => {})
       .then(() => vw.dokumentTypenDublettenZusammenfuehren && vw.dokumentTypenDublettenZusammenfuehren())
       .catch(() => {});
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // n°403 : ce que state:verwaltung porte encore de sensible part dans la
   // Personalakte — idempotent, joué par les rôles qui ouvrent cet écran.
-  useEffect(() => { vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!pflegeErlaubt(rolle)) return; vw.personalakteTrennen && vw.personalakteTrennen().catch(() => {}); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- EXT-03 : le QM et les autres lecteurs ouvrent sans écrire
   // Bloc 9 : « Ajoute des alertes avant expiration » — cloche dédupliquée
   // (id déterministe par document + échéance + palier) vers le canal
   // Verwaltung dès qu'un document franchit un palier de `warnungTage`.

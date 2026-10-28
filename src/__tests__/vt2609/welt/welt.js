@@ -306,7 +306,10 @@ export async function weltBauen() {
   // ⑦ l'inventaire — huit articles, les mouvements sont au calendrier.
   await alsAkteur(AKTEURE.material, async () => {
     for (const a of DATENSATZ.material.artikel) {
-      const art = await materialRepository.inventarSpeichern({ rolle: "material", ...a });
+      // r35 M1 : le monde est un inventaire EXISTANT (vt2609-art-signal partage
+      // M-SIGNAL avec std-el6-signal — c'est la collision mesurée sur Staging) :
+      // il se reprend tel quel, `altbestand`, sans rien renommer.
+      const art = await materialRepository.inventarSpeichern({ rolle: "material", ...a }, { altbestand: true });
       ids.artikel[a.id] = art.id;
     }
   });

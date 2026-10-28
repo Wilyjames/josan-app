@@ -132,7 +132,10 @@ describe("EXT-02 · une geste, une écriture", () => {
     expect(PANNEAU).toContain("const eigeneAbsage=");
     expect(PANNEAU, "« Ich komme » se tait tant que son refus est écrit")
       .toContain("{!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&!eigeneAbsage&&");
-    expect(PANNEAU, "la liste des autres ne le compte plus").toContain("Object.values(f.absagen||{}).filter(x=>x!==eigeneAbsage)");
+    // 28.10.2026 · train-r35 : r35 E9 (fix/r34-lesen-a4-a8) lit la liste avec la CLÉ
+    // (`Object.entries`, le motif seulement sur le sien) ; le filtre d'EXT-02 reste le même.
+    expect(PANNEAU, "la liste des autres ne le compte plus").toContain("Object.entries(f.absagen||{}).filter(([,x])=>x!==eigeneAbsage)");
+    expect(PANNEAU, "ni son retrait").toContain("Object.entries(f.empfangZurueckgezogen||{}).filter(([,x])=>x!==eigenZurueck)");
     expect(PANNEAU, "son refus, en clair").toContain('{eigeneAbsage&&<div className="warnrow">↩ {tt("Du hast abgesagt")}');
   });
 });

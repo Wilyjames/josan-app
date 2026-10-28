@@ -106,7 +106,7 @@ describe("⑥ les cloisons — qui voit quoi", () => {
 
   it("176 · seule la Verwaltung ouvre le médical", () => {
     const avec = Object.entries(DISPO_ALLOW).filter(([, v]) => v.includes("medizinisch")).map(([r]) => r);
-    expect(avec.sort()).toEqual(["chefin", "master", "verwaltung"]);
+    expect(avec.sort()).toEqual(["chefin", "master", "qm", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 (Gesundheit maskiert)
   });
 
   it("177 · le master et la GF voient tout — c'est leur rôle", () => {

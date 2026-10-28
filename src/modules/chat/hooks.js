@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { chatRepository, chatQK, chatBackend } from "./repository.js";
-import { maSchichten, maBaustellen, chatBilanz, todayMitternacht } from "./logic.js";
+import { maSchichten, maBaustellen, chatBilanz, todayMitternacht, sendeGelungen } from "./logic.js"; import { mitEigenen } from "./eigeneVorab.js"; import { chatNetzIntervall, eigeneZeigen } from "./fadenNetz.js"; export { chatNetzIntervall, eigeneZeigen };   // EXT-04 · CH1
 
 /** Les Schichten du Mitarbeiter (unité de chat) — dérivés de `data` (mémoire). */
 export function useMaBaustellen(data, name) {
@@ -24,7 +24,7 @@ export function useKonversation(konvId, michId, { michName } = {}) {
   const q = useQuery({
     queryKey: chatQK(konvId || "?"),
     queryFn: () => chatRepository.nachrichten(konvId),
-    enabled: !!konvId,
+    enabled: !!konvId, refetchInterval: () => chatNetzIntervall(konvId), refetchIntervalInBackground: false,   // EXT-04 · CH1 : canal refusé → 3 s
   });
 
   useEffect(() => {
@@ -35,7 +35,7 @@ export function useKonversation(konvId, michId, { michName } = {}) {
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: chatQK(konvId || "?") });
     return {
-      list: q.data || [],
+      list: mitEigenen(konvId, q.data || []),   // EXT-04 · CH1 : l'envoi abouti se voit
       laedt: q.isLoading,
       fehler: q.error || null,
       refresh,
@@ -43,8 +43,8 @@ export function useKonversation(konvId, michId, { michName } = {}) {
       // repository, qui tient désormais la règle « fil archivé = lecture
       // seule » — l'écran n'en est plus le seul gardien.
       senden: async (msg, optionen) => {
-        const r = await chatRepository.senden(konvId, { vonId: michId, vonName: michName, ...msg }, optionen);
-        refresh();
+        const eingabe = { vonId: michId, vonName: michName, ...msg }; const r = await chatRepository.senden(konvId, eingabe, optionen);
+        if (sendeGelungen(r).gesendet) eigeneZeigen(konvId, r, eingabe); refresh();
         return r;
       },
       alsGelesen: async () => { await chatRepository.alsGelesen(konvId, michId); refresh(); },

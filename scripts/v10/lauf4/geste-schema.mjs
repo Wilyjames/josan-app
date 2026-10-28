@@ -114,7 +114,7 @@ export function pruefeGeste(g, ort = "") {
   if (g.akteur && !g.akteur.konto) nenne("akteur.konto absent : le compte qui joue doit être nommé");
   if (g.quelle && !QUELLEN.includes(g.quelle)) nenne(`quelle inconnue : ${g.quelle}`);
   if (g.erwartet) {
-    if (!["ok", "refus"].includes(g.erwartet.ergebnis)) nenne("erwartet.ergebnis vaut « ok » ou « refus »");
+    if (!["ok", "refus", "still"].includes(g.erwartet.ergebnis)) nenne("erwartet.ergebnis vaut « ok », « refus » ou « still » (porte silencieuse, R3.3 P2 : sautée sans le droit, rien écrit — Inhaber 28.10.2026)");
     if (g.erwartet.ergebnis === "refus" && !g.erwartet.motif) nenne("un refus attendu nomme son motif (refus = motif obligatoire)");
   }
   if (g.tor === undefined) nenne("tor absent : la porte appelée, ou null pour une lecture");

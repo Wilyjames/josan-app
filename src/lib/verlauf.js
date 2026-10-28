@@ -26,7 +26,7 @@
 import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
-import { verlaufModus, tabelleAnhaengen, tabelleLesen, vereinigen, liveGrenze } from "./verlaufTabelle.js";
+import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId } from "./verlaufTabelle.js";
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -445,8 +445,8 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
       await zurTabelle(ev);
       try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
       return ev;
-    } catch (err) {
-      console.warn("[verlauf] la table refuse l'entrée — elle part au KV", err);
+    } catch (err) {   // r35 (27.10.2026, Entscheid a) : en 'tables' le KV du journal ne se relit plus — seule une porte ABSENTE (client en avance sur la migration) y renvoie ; tout autre refus lève et l'entrée reste dans la file (verlaufNachholen)
+      if (!tabelleFehlt(err)) throw err; console.warn("[verlauf] la porte du journal manque — l'entrée part au KV", err);
       return kvLauf();
     }
   });
@@ -785,14 +785,14 @@ export async function zugriffVerweigert(
     schluessel = zugriffSchluessel({ domaene, porte, rolle }, jetzt);
     if (ZUGRIFF_GESEHEN.has(schluessel)) return null;
     if (ZUGRIFF_GESEHEN.size >= ZUGRIFF_GESEHEN_MAX) ZUGRIFF_GESEHEN.clear(); ZUGRIFF_GESEHEN.add(schluessel);   // W3 · 27.10 : la marque se pose AVANT l'attente — trente refus simultanés (planFolger d'un profil sans droit « dateien ») passaient tous le `has` pendant la lecture, et la file du Verlauf s'engorgeait plusieurs minutes
-    const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : le doublon se juge sur ce qui est en route aussi
+    const tabellen = verlaufModus() === "tables", log = tabellen ? [] : await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : le doublon se juge sur ce qui est en route aussi · r35 (27.10.2026, Entscheid a) : en 'tables' le KV ne se lit plus, le doublon se juge au SERVEUR (id tirée de la clé, verlauf_anhaengen idempotent)
     const schon = (Array.isArray(log) ? log : []).some((e) =>
       e && e.aktion === ZUGRIFF_VERWEIGERT && e.details && e.details.schluessel === schluessel);
     /* (la marque est posée plus haut ; l'échec la retire toujours, S087-5) */
     if (schon) return null;
     return await logEreignis({
       domaene: domaene || "app", aktion: "zugriff_verweigert",
-      rolle: rolle || null, ref: porte || null, grund: grund || null,
+      rolle: rolle || null, ref: porte || null, grund: grund || null, ...(tabellen ? { id: zugriffId(schluessel) } : {}),
       details: { domaene: domaene || null, porte: porte || null, rolle: rolle || null, schluessel },
     });
   } catch (e) {
@@ -943,69 +943,36 @@ async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-01 : voi
 //  P15 (26.10.2026) — LES DEUX LECTURES, ET CHAQUE ENTRÉE DANS UNE SEULE.
 //
 //  'kv' et 'dual' : exactement la lecture d'avant (en 'dual' le KV est encore
-//  complet : la table n'en est qu'une copie). 'tables' : les trois sources —
-//  la table, la fenêtre vive du KV et l'archive du KV (ancien format, figé
-//  depuis la bascule) — sont unies SANS DOUBLON, et chaque entrée va dans UNE
-//  seule des deux listes selon SON heure : fenêtre vive = les LIVE_TAGE
-//  derniers jours, archive = avant. Quatre lecteurs concatènent les deux
-//  listes (VerlaufView, dokumentation, erfahrung, RichtigstellungMarke) : une
-//  entrée présente dans deux sources ne doit jamais s'y montrer deux fois.
+//  complet : la table n'en est qu'une copie). 'tables' : r35 (27.10.2026,
+//  Entscheid a) — la TABLE SEULE, chaque entrée dans UNE des deux listes
+//  selon SON heure : fenêtre vive = les LIVE_TAGE derniers jours, archive =
+//  avant. Quatre lecteurs concatènent les deux listes (VerlaufView,
+//  dokumentation, erfahrung, RichtigstellungMarke) : la borne est la même des
+//  deux côtés, aucune entrée ne s'y montre deux fois. (Avant r35 la table était
+//  unie au KV figé ; la reprise `verlauf_uebernahme_aus_kv` le rend inutile.)
 // ============================================================
-const jourIso = (iso) => String(iso).slice(0, 10);
-function spanneSchnitt(spanne, von, bis) {
-  const sv = spanne && /^\d{4}-\d{2}-\d{2}$/.test(spanne.von || "") ? spanne.von : von;
-  const sb = spanne && /^\d{4}-\d{2}-\d{2}$/.test(spanne.bis || "") ? spanne.bis : bis;
-  const v = sv > von ? sv : von, b = sb < bis ? sb : bis;
-  return v <= b ? { von: v, bis: b } : null;
-}
 
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
 export async function verlaufListe(domaene = null, spanne = null) {
   if (verlaufModus() !== "tables") return verlaufListeKv(domaene, spanne);
-  const grenze = liveGrenze();
-  const recent = spanneSchnitt(spanne, jourIso(grenze), "9999-12-31");
-  const [live, archivRecent, tabelle] = await Promise.all([
-    verlaufListeKv(domaene, spanne),
-    recent ? archivTranchenKv(domaene, recent) : [],
-    tabellenTeil(domaene, spanne, grenze, null),
-  ]);
-  const istLive = (e) => String((e && e.ts) || "") >= grenze;
-  const nachTs = (a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || ""));
-  const kv = vereinigen(live.filter(istLive), archivRecent.filter(istLive).sort(nachTs));
-  return vereinigen(kv, tabelle);
+  // r35 (27.10.2026, Entscheid a) — en 'tables', LA TABLE SEULE. Le KV
+  // (fenêtre vive, tranches, archive) n'est plus relu : `verlauf_uebernahme_aus_kv`
+  // l'a copié dans la table avant la bascule (docs/BETRIEB-VERLAUF-TABELLE.md),
+  // et la ligne de lecture de `state:eventlog*` peut alors s'armer sans couper
+  // un lecteur. Un profil sans le menu lit par `verlauf_seite` ses propres
+  // lignes ; une table illisible se DIT (`unvollstaendig`), jamais un vide muet.
+  return tabellenTeil(domaene, spanne, liveGrenze(), null);
 }
 
 export async function verlaufArchiv(domaene = null, spanne = null) {
   if (verlaufModus() !== "tables") return verlaufArchivKv(domaene, spanne);
-  const grenze = liveGrenze();
-  const [archiv, live, tabelle] = await Promise.all([
-    verlaufArchivKv(domaene, spanne),
-    verlaufListeKv(domaene, spanne).catch(() => []),
-    tabellenTeil(domaene, spanne, null, grenze),
-  ]);
-  const istAlt = (e) => String((e && e.ts) || "") < grenze;
-  const kv = [...archiv, ...live].filter(istAlt)
-    .sort((a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")));
-  return vereinigen(kv, tabelle);
-}
-
-/** Les seules TRANCHES d'archive du KV d'une période (sans l'ancienne clé
- *  unique, figée avant le 13.10 et donc toujours plus vieille que la fenêtre). */
-async function archivTranchenKv(domaene, spanne) {
-  try {
-    const { zeilen } = await scheibenLesen(EVENTLOG_ARCHIV_TAG_PRAEFIX, spanne);
-    const arr = [];
-    for (const z of zeilen) if (Array.isArray(z.wert)) for (const e of z.wert) arr.push(e);
-    return domaene ? arr.filter((e) => e && e.domaene === domaene) : arr;
-  } catch (e) {
-    console.warn("[verlauf] tranches récentes de l'archive non lues", e);
-    return [];
-  }
+  return tabellenTeil(domaene, spanne, null, liveGrenze());   // r35 : la table seule, comme verlaufListe
 }
 
 /** P15 : la part de la table pour une lecture (fenêtre vive ou archive).
- *  `ab`/`vor` bornent côté table ; une spanne lisible borne en plus. Un échec
- *  de lecture rend [] et le DIT : le KV reste rendu, amputé valant mieux que vide. */
+ *  `ab`/`vor` bornent côté table ; une spanne lisible borne en plus. r35 : la
+ *  table est la seule source en 'tables' — un échec ou une coupe rend ce qui
+ *  a été lu, MARQUÉ `unvollstaendig` (VerlaufView l'affiche). */
 async function tabellenTeil(domaene, spanne, ab, vor) {
   const weit = spanneWeit(spanne);
   let von = ab, bis = vor;
@@ -1019,10 +986,10 @@ async function tabellenTeil(domaene, spanne, ab, vor) {
   try {
     const { eintraege, abgeschnitten } = await tabelleLesen({ domaene, von, bis });
     if (abgeschnitten) console.warn("[verlauf] table du journal tronquée à " + eintraege.length + " entrées");
-    return eintraege;
+    return verlaufMarkiert(eintraege, abgeschnitten);
   } catch (e) {
-    console.warn("[verlauf] table du journal non lue ; seul le KV est rendu", e);
-    return [];
+    console.warn("[verlauf] table du journal non lue — Quelle fehlt", e);
+    return verlaufMarkiert([], true);
   }
 }
 
@@ -1509,6 +1476,7 @@ async function liveScheibenGemerkt(spanne) {
 //  absente, jeton illisible, réseau) retombe sur la lecture ENTIÈRE, filtrée
 //  de la même façon : plus cher, jamais faux.
 // ============================================================
+const TABELLE_ALLEIN = Symbol("verlauf:tabelle-allein");
 const nachTsAbsteigend = (a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || ""));
 /** Les entrées de l'archive dont l'action est dans `aktionen` ou l'id dans
  *  `ids`, comme `verlaufArchiv()` les rendrait, filtrées. Tableau, jamais null. */
@@ -1519,6 +1487,7 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
   const passt = (e) => !!e && (akt.has(e.aktion) || (e.id != null && idSet.has(String(e.id))));
   let arr, luecke = false;
   try {
+    if (verlaufModus() === "tables") throw TABELLE_ALLEIN;   // r35 (Entscheid a) : en 'tables' l'archive est la table — pas de lecture du KV
     const { zeilen, abgeschnitten } = await sGetPraefixMit(EVENTLOG_ARCHIV_KEY, [...akt, ...idSet]);
     if (abgeschnitten) {
       luecke = true;
@@ -1532,7 +1501,7 @@ export async function verlaufArchivGezielt({ aktionen = [], ids = [] } = {}) {
     }
     arr = [...alt, ...scheiben].sort(nachTsAbsteigend);
   } catch (e) {
-    console.warn("[verlauf] lecture ciblée de l'archive impossible ; relecture entière", e);
+    if (e !== TABELLE_ALLEIN) console.warn("[verlauf] lecture ciblée de l'archive impossible ; relecture entière", e);
     arr = await verlaufArchiv();
     luecke = !!arr.unvollstaendig;
   }

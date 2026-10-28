@@ -240,8 +240,8 @@ async function entfallenFolgen(treffer, { grund, akteur = null, demandeurMelden 
 }
 
 const kv = {
-  async uebersicht() {
-    const S = norm(await sGet(SONSTIGE_KEY, null));
+  async uebersicht(gelesen = null) {
+    const S = gelesen || norm(await sGet(SONSTIGE_KEY, null));
     // 04.09.2026 (ronde 7) — LA CORBEILLE. `antragLoeschen` détruisait la
     // ligne (`filter` sec) : une demande de Vorschuss porte un MONTANT et le
     // motif d'un homme, un Schichttausch porte l'accord d'un collègue. La
@@ -1454,8 +1454,8 @@ const kv = {
   //    le passage suivant ne réécrit rien (et ne resonne pas).
   //  Motif, trace n°158 et cloches : ceux de `schichtStorniert`, à l'identique.
   // ------------------------------------------------------------
-  async schichtenAbgleichen({ akteur = null } = {}) {
-    const S = norm(await sGet(SONSTIGE_KEY, null));
+  async schichtenAbgleichen({ akteur = null, gelesen = null } = {}) {
+    const S = norm(await sGet(SONSTIGE_KEY, null)); if (gelesen) gelesen.S = S;   // R3.5 : la lecture, rendue à `uebersicht` (une seule par vue)
     const offene = S.antraege.filter((a) => a && antragOffen(a.status) && a.schichtRef);
     if (!offene.length) return [];
     // Une seule lecture du plan par case : deux demandes sur la même Schicht
@@ -1699,7 +1699,10 @@ const _sonstigeAntraegeRepositoryRoh = {
   // prend que les OUVERTES), donc une course ne peut pas doubler une cloche.
   // Il ne lève JAMAIS : une liste doit s'afficher même si le plan est muet.
   async uebersicht() {
-    try { await kv.schichtenAbgleichen(); }
+    // R3.5 Lohn-Perf : rien fermé → la lecture de l'abgleich EST la vue (avant :
+    // la même clé relue juste après, un aller-retour de plus à chaque ouverture).
+    const gelesen = {};
+    try { const zu = await kv.schichtenAbgleichen({ gelesen }); if (gelesen.S && !(zu && zu.length)) return kv.uebersicht(gelesen.S); }
     catch (e) { console.warn("[antraege] Schicht-Abgleich", e); }
     return kv.uebersicht();
   },

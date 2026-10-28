@@ -13,8 +13,7 @@
 // ============================================================
 import { dokumentAblage, DOKUMENTE_KEY } from "./ablage.js";
 import { normDokument } from "./objekt.js";
-import { DEMO, istTeamModus, ausstehendeSchreibungen } from "../storage.js";
-import { katalogFuerKoepfeTeilen } from "./planFolgerEntscheid.js";
+import { DEMO, istTeamModus, ausstehendeSchreibungen, aufSchreiben } from "../storage.js";
 
 export const DOKUMENTE_KOEPFE_QK = ["dokumente", "koepfe"];
 export const KOPF_FELDER = Object.freeze(["anr", "lnNr", "baustelle"]);
@@ -35,13 +34,28 @@ export function dokumentKopf(d) {
 let tuerFehlt = false;
 const standardRpc = async (name) => (await import("../../supabase.js")).supabase.rpc(name);
 
-/** Les têtes, sous la forme de `dokumentAblage.liste()` (normalisées). */
-export async function dokumenteKoepfe({ rpc = standardRpc, warteMs } = {}) {
+// R3.5 · 28.10.2026 (perf, coordination (1) + Zusatz) — UNE lecture des têtes
+// au démarrage, partagée SANS attendre : chaque lecture se range dans `frisch`
+// (valable `TEILEN_MS`, effacée par toute écriture de `state:dokumente` de ce
+// poste). Le planFolger (`koepfeFuerPlanFolger`) reprend une lecture fraîche ;
+// le menu reprend, à SA PREMIÈRE lecture seulement, celle que le planFolger
+// vient de faire — ses relectures (temps réel, invalidation) relisent.
+// Avant (R3.4 / (1)) : le menu attendait la décision du planFolger (≈ 2 s).
+export const TEILEN_MS = 5000;
+let frisch = null;          // { p, am }
+let menueGelesen = false;
+let horcht = false;
+const merken = (p) => { frisch = { p, am: Date.now() }; p.catch(() => { if (frisch && frisch.p === p) frisch = null; }); return p; };
+const nochFrisch = () => frisch && Date.now() - frisch.am < TEILEN_MS ? frisch.p : null;
+function horchen() {
+  if (horcht) return; horcht = true;
+  try { aufSchreiben((key) => { if (key === DOKUMENTE_KEY) frisch = null; }); } catch { /* hors navigateur */ }
+}
+
+async function lesen(rpc) {
   const ausServer = !DEMO && istTeamModus() && !tuerFehlt
     && !ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY);
-  // R3.4 · 28.10.2026 : le planFolger de cette session lit le catalogue → la
-  // première lecture des têtes en dérive (même lecture, tampon partagé).
-  if (ausServer && !(await katalogFuerKoepfeTeilen(warteMs))) {
+  if (ausServer) {
     try {
       const { data, error, status } = await rpc("dokumente_koepfe_lesen");
       if (error) { if (status === 404 || /PGRST202|42883/.test(String(error.code || ""))) tuerFehlt = true; }
@@ -51,5 +65,20 @@ export async function dokumenteKoepfe({ rpc = standardRpc, warteMs } = {}) {
   return (await dokumentAblage.liste()).map((d) => normDokument(dokumentKopf(d))).filter(Boolean);
 }
 
+/** Les têtes, sous la forme de `dokumentAblage.liste()` (normalisées). */
+export async function dokumenteKoepfe({ rpc = standardRpc } = {}) {
+  horchen();
+  const erste = !menueGelesen; menueGelesen = true;
+  const p = erste ? nochFrisch() : null;
+  if (p) { try { return await p; } catch { /* lecture du planFolger tombée : la nôtre */ } }
+  return merken(lesen(rpc));
+}
+
+/** La lecture des têtes du planFolger : reprend une lecture fraîche (menu ou planFolger). */
+export function koepfeFuerPlanFolger({ rpc = standardRpc } = {}) {
+  horchen();
+  return nochFrisch() || merken(lesen(rpc));
+}
+
 /** Pour les bancs. */
-export function _koepfeVergessen() { tuerFehlt = false; }
+export function _koepfeVergessen() { tuerFehlt = false; frisch = null; menueGelesen = false; }

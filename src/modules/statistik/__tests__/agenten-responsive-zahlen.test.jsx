@@ -168,9 +168,13 @@ describe("(c) les rangees d'actions passent par .kf-lt-akt / .sec-act", () => {
     const st = lire("modules/statistik/components/StatistikBereich.jsx");
     const lo = lire("modules/lohn/components/LohnBereich.jsx");
     // la barre porte les cinq exports : elle DOIT etre dans .sec-act kf-lt-akt
-    const barre = st.slice(st.indexOf('className="sec-act kf-lt-akt"'), st.indexOf("DATEV Lohn") + 40);
-    expect(barre, "les exports vivent dans la barre repliable").toContain("DATEV Buchungen");
-    expect(barre).toContain("DATEV Lohn");
+    // 28.10.2026 · EXT-06b (Koordinator #23, point 1) — les deux boutons portent désormais des
+    // libellés séparés, « DATEV Buchungsstapel (FiBu) » et « DATEV Lohn → Lohn-Monat » ; le toast
+    // du second nomme aussi « DATEV Lohn » plus haut dans le fichier. La barre se borne donc au
+    // libellé du BOUTON. Même zusicherung : les deux exports vivent dans la barre repliable.
+    const barre = st.slice(st.indexOf('className="sec-act kf-lt-akt"'), st.indexOf('{tt("DATEV Lohn → Lohn-Monat")}') + 40);
+    expect(barre, "les exports vivent dans la barre repliable").toContain("DATEV Buchungsstapel (FiBu)");
+    expect(barre).toContain("DATEV Lohn → Lohn-Monat");
     expect(lo).toContain('<div className="sec-act kf-lt-akt">');
   });
 

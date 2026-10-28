@@ -43,7 +43,7 @@ const ANNA = { id: "ma-anna", name: "Anna Muster" };
 const MONAT = "2026-08";
 
 const SD = {
-  mitarbeiter: [{ id: ANNA.id, name: ANNA.name, personalnr: "P-4711",
+  mitarbeiter: [{ id: ANNA.id, name: ANNA.name, personalnr: "P-4711", datevPersonalnr: "4711",   // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     steuerklasse: 1, vertrag: "vollzeit_168" }],
   loehne: { [ANNA.id]: { std: 20 } },
 };
@@ -152,7 +152,7 @@ describe("R03 · A2 — 10,00 EUR du ticket a la ligne 2000, sans jamais etre re
       expect(datev, "la ligne 2000 manque au fichier du Steuerberater").toHaveLength(1);
       expect(datev[0].betrag, "la retenue doit partir en NEGATIF").toBe(-10);
       expect(datev[0].bezeichnung).toBe("Abzuege (Vorschuss/Kraftstoff)");
-      expect(datev[0].personalnr).toBe("P-4711");
+      expect(datev[0].personalnr).toBe("4711");  // 28.10.2026 · EXT-06b (Koordinator #23) : le DATEV lit SEULEMENT datevPersonalnr
     });
 
   it("A11 · pas de ligne 2000 quand rien n'a ete retenu — un fichier relu ne porte pas de zeros",

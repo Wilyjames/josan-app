@@ -568,13 +568,26 @@ export function rechnungAbgleich({ anr, zeitraum } = {}, rechnungen) {
     return Number.isFinite(Number(v));
   };
   const mitBetrag = rechnungsTreffer.filter(hatBetrag);
+  // 28.10.2026 · EXT-05b — LE CENT : 1000,10 + 500,20 rendait 1500,3000000000002.
   const betrag = mitBetrag.length === rechnungsTreffer.length
-    ? mitBetrag.reduce((s, r) => s + Number(r.betrag), 0) : null;
-  const deckt = rechnungsTreffer.some((r) => {
-    const rv = clean(r.von) || clean(r.leistungVon);
-    const rb = clean(r.bis) || clean(r.leistungBis);
-    return von && bis && rv && rb && rv <= von && rb >= bis;
-  });
+    ? mitBetrag.reduce((s, r) => s + Math.round(Number(r.betrag) * 100), 0) / 100 : null;
+  // 28.10.2026 · EXT-05b — DEUX TEILRECHNUNGEN QUI COUVRENT ENSEMBLE. La
+  // période était dite couverte seulement si UNE facture la couvrait seule :
+  // deux Teilrechnungen bout à bout (21.09 puis 22.09) laissaient le dossier
+  // « teilweise ». On réunit les périodes (jours contigus inclus) avant de juger.
+  const deckt = !!(von && bis) && (() => {
+    const tagNach = (iso) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
+    const spannen = rechnungsTreffer.map((r) => [clean(r.von) || clean(r.leistungVon), clean(r.bis) || clean(r.leistungBis)])
+      .filter(([rv, rb]) => rv && rb && rv <= rb && rb >= von).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    let bisHier = null;
+    for (const [rv, rb] of spannen) {
+      if (bisHier == null) { if (rv > von) return false; bisHier = rb; }
+      else if (rv <= tagNach(bisHier)) { if (rb > bisHier) bisHier = rb; }
+      else break;
+      if (bisHier >= bis) return true;
+    }
+    return bisHier != null && bisHier >= bis;
+  })();
   return {
     stand: deckt ? "zugeordnet" : "teilweise", nummern, betrag, gutschriften,
     hinweis: betrag == null

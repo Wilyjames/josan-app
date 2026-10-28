@@ -54,7 +54,8 @@ describe("R3.4 · loehne : lignes posées à l'approche", () => {
   it("④ App.jsx LohnSaetze passe par SichtbarZeilen", () => {
     const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(APP).toContain('import SichtbarZeilen from "../components/SichtbarZeilen.jsx";');
-    expect(APP).toContain('return(<SichtbarZeilen key={m.id} spalten={4+FUNKTIONEN.length}><tr><td className="b">{m.name}');
+    // 28.10.2026 · EXT-06b (Koordinator #23) : la colonne « DATEV-PNr. » s'ajoute — 5 cellules avant les fonctions.
+    expect(APP).toContain('return(<SichtbarZeilen key={m.id} spalten={5+FUNKTIONEN.length}><tr><td className="b">{m.name}');
     expect(APP).toContain("</SichtbarZeilen>);})}</tbody></table></div></Sec>");
     expect(APP).not.toContain('return(<React.Fragment key={m.id}><tr><td className="b">{m.name}');
   });

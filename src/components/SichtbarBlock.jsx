@@ -16,11 +16,9 @@
 import { useEffect, useRef, useState } from "react";
 import { sichtbarWurzel } from "./sichtbarWurzel.js";
 
-let druckt = false;
-const aufrufe = new Set();
-if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
-  window.addEventListener("beforeprint", () => { druckt = true; for (const f of [...aufrufe]) f(); });
-}
+// EXT-08b (28.10.2026) : l'écouteur d'impression est COMMUN et pose le DOM
+// pendant l'événement (flushSync) — voir sichtbarDruck.js.
+import { druckLaeuft, beimDruck } from "./sichtbarDruck.js";
 
 /** Un observateur partagé par racine et marge. */
 const BEOBACHTER = new Map();
@@ -47,14 +45,14 @@ function beobachten(el, vorlauf, auf) {
 }
 
 export default function SichtbarBlock({ hoehe = 200, vorlauf = 600, sofort = false, children }) {
-  const [sichtbar, setSichtbar] = useState(() => sofort || druckt || typeof IntersectionObserver === "undefined");
+  const [sichtbar, setSichtbar] = useState(() => sofort || druckLaeuft() || typeof IntersectionObserver === "undefined");
   const ref = useRef(null);
   useEffect(() => {
     if (sichtbar) return undefined;
     const auf = () => setSichtbar(true);
-    aufrufe.add(auf);
+    const ausDruck = beimDruck(auf);
     const ab = beobachten(ref.current, vorlauf, auf);
-    return () => { ab(); aufrufe.delete(auf); };
+    return () => { ab(); ausDruck(); };
   }, [sichtbar, vorlauf]);
   if (sichtbar) return <>{children}</>;
   return <div ref={ref} className="block-platzhalter" aria-hidden="true" data-platzhalter="1" style={{ height: hoehe }} />;

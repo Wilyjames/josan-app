@@ -27,6 +27,15 @@
 //  CE QUI NE CHANGE PAS, et c'est volontaire : une écriture RÉELLE datée d'un
 //  mois clos reste refusée, avec son motif. Le verrou n'est pas assoupli ; il
 //  passe seulement après la question « y a-t-il quelque chose à écrire ? ».
+//
+//  28.10.2026 · EXT-05b — ASSERTIONS ②–⑥ ADAPTÉES, datées. L'Inhaber a
+//  tranché (28.10.2026, Koordinator PR #6) : « Eine Rechnung darf auch einem
+//  abgeschlossenen Lohnmonat zugeordnet werden, denn die Rechnung ändert keinen
+//  Lohn. Der Vorgang wird im Verlauf vermerkt. ablehnen und aufheben folgen
+//  derselben Regel. » L'écriture réelle d'un mois clos PASSE donc, et elle est
+//  NOTÉE (`nach_abschluss`, Verlauf « nach Abschluss zugeordnet »). Ce que le
+//  n°465 a posé tient intact : la RÉPÉTITION n'écrit rien (① et la première
+//  moitié de ④ et ⑤) — sinon chaque double clic laisserait un second Vermerk.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
@@ -82,25 +91,29 @@ describe("n°465 · la répétition passe devant le verrou du mois", () => {
     expect(glocken.length, "aucune seconde cloche").toBe(glockenZuvor);
   });
 
-  it("② bestaetigen : une écriture RÉELLE datée du mois clos reste refusée, avec son motif", async () => {
+  // 28.10.2026 (Inhaber-Entscheid) — avant : refusée, rien d'écrit.
+  it("② bestaetigen : une écriture RÉELLE datée du mois clos passe, et elle est notée", async () => {
     geschlossene.add("2026-11");
-    await expect(rechnungRepository.bestaetigen({ key: KEY, nr: NR, betrag: 2600,
-      akteur: "LN-Management", baustelle: "VT2609-B03 Karlsruhe", zrVon: "2026-11-26", zrBis: "2026-12-09" }))
-      .rejects.toThrow(/2026-11/);
-    expect(magazin.has(RECHNUNG_ZUORDNUNG_KEY), "rien n'est écrit").toBe(false);
+    await rechnungRepository.bestaetigen({ key: KEY, nr: NR, betrag: 2600,
+      akteur: "LN-Management", baustelle: "VT2609-B03 Karlsruhe", zrVon: "2026-11-26", zrBis: "2026-12-09" });
+    expect(magazin.get(RECHNUNG_ZUORDNUNG_KEY)[KEY]).toMatchObject({ nr: NR, bestaetigt: true, nach_abschluss: ["2026-11"] });
+    expect(ereignisse[ereignisse.length - 1].details).toMatchObject({ vermerk: "nach Abschluss zugeordnet" });
   });
 
-  it("③ bestaetigen : un MONTANT corrigé sur le mois clos est refusé, ce n'est pas une répétition", async () => {
+  // 28.10.2026 (Inhaber-Entscheid) — avant : refusé, le montant d'avant tenait.
+  it("③ bestaetigen : un MONTANT corrigé sur le mois clos n'est pas une répétition — il s'écrit, noté", async () => {
     await rechnungRepository.bestaetigen({ key: KEY, nr: NR, betrag: 2600,
       akteur: "LN-Management", baustelle: "VT2609-B03 Karlsruhe", zrVon: "2026-11-26" });
+    const zuvor = ereignisse.length;
     geschlossene.add("2026-11");
-    await expect(rechnungRepository.bestaetigen({ key: KEY, nr: NR, betrag: 9999,
-      akteur: "LN-Management", baustelle: "VT2609-B03 Karlsruhe", zrVon: "2026-11-26" }))
-      .rejects.toThrow(/2026-11/);
-    expect(magazin.get(RECHNUNG_ZUORDNUNG_KEY)[KEY].betrag, "le montant d'avant tient").toBe(2600);
+    await rechnungRepository.bestaetigen({ key: KEY, nr: NR, betrag: 9999,
+      akteur: "LN-Management", baustelle: "VT2609-B03 Karlsruhe", zrVon: "2026-11-26" });
+    expect(magazin.get(RECHNUNG_ZUORDNUNG_KEY)[KEY]).toMatchObject({ betrag: 9999, nach_abschluss: ["2026-11"] });
+    expect(ereignisse.length, "une écriture, une ligne au Verlauf").toBe(zuvor + 1);
   });
 
-  it("④ zeitraumZuordnen : le lot entier rejoué passe, un lot élargi est refusé", async () => {
+  // 28.10.2026 (Inhaber-Entscheid) — avant : le lot élargi était refusé.
+  it("④ zeitraumZuordnen : le lot entier rejoué n'écrit rien, un lot élargi s'écrit, noté", async () => {
     const keys = [KEY, "26.11-02.12.26|4"];
     await rechnungRepository.zeitraumZuordnen({ keys, nr: NR, betrag: 2600, von: "2026-11-26",
       bis: "2026-12-09", akteur: "LN-Management", baustellen: ["VT2609-B03 Karlsruhe"] });
@@ -111,12 +124,15 @@ describe("n°465 · la répétition passe devant le verrou du mois", () => {
       bis: "2026-12-09", akteur: "LN-Management", baustellen: ["VT2609-B03 Karlsruhe"] })).resolves.toBeTruthy();
     expect(ereignisse.length, "le lot rejoué n'écrit rien").toBe(zuvor);
 
-    await expect(rechnungRepository.zeitraumZuordnen({ keys: [...keys, "26.11-02.12.26|5"],
+    await rechnungRepository.zeitraumZuordnen({ keys: [...keys, "26.11-02.12.26|5"],
       nr: NR, betrag: 2600, von: "2026-11-26", bis: "2026-12-09", akteur: "LN-Management",
-      baustellen: ["VT2609-B03 Karlsruhe"] })).rejects.toThrow(/2026-11/);
+      baustellen: ["VT2609-B03 Karlsruhe"] });
+    expect(ereignisse.length, "le lot élargi écrit").toBe(zuvor + 1);
+    expect(ereignisse[ereignisse.length - 1].details).toMatchObject({ vermerk: "nach Abschluss zugeordnet", nachAbschluss: ["2026-11"] });
   });
 
-  it("⑤ ablehnen : le refus rejoué tel quel passe, un refus nouveau sur le mois clos ne passe pas", async () => {
+  // 28.10.2026 (Inhaber-Entscheid) — avant : le refus nouveau ne passait pas.
+  it("⑤ ablehnen : le refus rejoué tel quel n'écrit rien, un refus nouveau sur le mois clos passe, noté", async () => {
     await rechnungRepository.ablehnen({ key: KEY, nr: NR, betrag: 2600, akteur: "LN-Management",
       baustelle: "VT2609-B03 Karlsruhe", grund: "Vorschlag unpassend" });
     const zuvor = ereignisse.length;
@@ -127,15 +143,19 @@ describe("n°465 · la répétition passe devant le verrou du mois", () => {
     expect(wieder.rec.abgelehnt).toBe(true);
     expect(ereignisse.length, "aucune seconde trace de refus").toBe(zuvor);
 
-    await expect(rechnungRepository.ablehnen({ key: "26.11-02.12.26|9", nr: NR, betrag: 2600,
-      akteur: "LN-Management", baustelle: "VT2609-B03 Karlsruhe", grund: "Vorschlag unpassend" }))
-      .rejects.toThrow(/2026-11/);
+    const neu = await rechnungRepository.ablehnen({ key: "26.11-02.12.26|9", nr: NR, betrag: 2600,
+      akteur: "LN-Management", baustelle: "VT2609-B03 Karlsruhe", grund: "Vorschlag unpassend" });
+    expect(neu.rec).toMatchObject({ abgelehnt: true, nach_abschluss: ["2026-11"] });
+    expect(ereignisse[ereignisse.length - 1].details).toMatchObject({ vermerk: "nach Abschluss abgelehnt" });
   });
 
-  it("⑥ le motif du refus reste celui de la maison, et il nomme le mois et la sortie", async () => {
+  // 28.10.2026 (Inhaber-Entscheid) — avant : le motif du refus nommait le mois
+  // et la sortie (« Erst den Monatsabschluss öffnen »). Il n'y a plus de refus ;
+  // c'est le Vermerk qui nomme le mois, avec le Wortlaut de l'Inhaber.
+  it("⑥ le Vermerk nomme le mois et dit le Wortlaut de l'Inhaber", async () => {
     geschlossene.add("2026-11");
-    await expect(rechnungRepository.bestaetigen({ key: KEY, nr: NR, betrag: 2600,
-      akteur: "LN-Management", baustelle: "VT2609-B03 Karlsruhe", zrVon: "2026-11-26" }))
-      .rejects.toThrow(/Monatsabschluss/);
+    await rechnungRepository.bestaetigen({ key: KEY, nr: NR, betrag: 2600,
+      akteur: "LN-Management", baustelle: "VT2609-B03 Karlsruhe", zrVon: "2026-11-26" });
+    expect(ereignisse[ereignisse.length - 1].details).toMatchObject({ nachAbschluss: ["2026-11"], vermerk: "nach Abschluss zugeordnet" });
   });
 });
