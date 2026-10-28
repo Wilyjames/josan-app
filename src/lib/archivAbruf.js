@@ -20,7 +20,7 @@ let uhr = null;
 /** Das Nachladen `start` einplanen (Schalter AUS : sofort). */
 export function archivPlanen(start, { an = archiveAufAbruf, frist = ARCHIV_SPAETESTENS_MS } = {}) {
   if (typeof start !== "function") return;
-  let schalter = false;
+  let schalter;
   try { schalter = !!an(); } catch { schalter = false; }
   if (!schalter) { start(); return; }
   wartend = start;

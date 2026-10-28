@@ -14,6 +14,9 @@ import { describe, it, expect, vi } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import * as Z from "../ZugVideo.jsx";
+// 28.10.2026 (Gegenprobe EXT-44, eslint react-refresh/only-export-components) : videoLoesen / zugRef
+// stehen jetzt in zugVideoLoesen.js ; dieselben Zusicherungen, nur der Fundort ist neu.
+import * as L from "../zugVideoLoesen.js";
 
 function falschesVideo() {
   const quelle = { removeAttribute: vi.fn() };
@@ -22,9 +25,9 @@ function falschesVideo() {
 
 describe("R3.5.5 · H1 : das Login-Video lädt nach dem Login nicht weiter", () => {
   it("① videoLoesen : pause, Quellen weg, load()", () => {
-    expect(typeof Z.videoLoesen).toBe("function");
+    expect(typeof L.videoLoesen).toBe("function");
     const { el, quelle } = falschesVideo();
-    Z.videoLoesen(el);
+    L.videoLoesen(el);
     expect(el.pause).toHaveBeenCalled();
     expect(el.removeAttribute).toHaveBeenCalledWith("src");
     expect(quelle.removeAttribute).toHaveBeenCalledWith("src");
@@ -33,9 +36,9 @@ describe("R3.5.5 · H1 : das Login-Video lädt nach dem Login nicht weiter", () 
   });
 
   it("② der Ref räumt beim Aushängen auf", () => {
-    expect(typeof Z.zugRef).toBe("function");
+    expect(typeof L.zugRef).toBe("function");
     const { el } = falschesVideo();
-    const aufraeumen = Z.zugRef(el);
+    const aufraeumen = L.zugRef(el);
     expect(typeof aufraeumen).toBe("function");
     expect(el.load).not.toHaveBeenCalled();
     aufraeumen();
@@ -43,8 +46,8 @@ describe("R3.5.5 · H1 : das Login-Video lädt nach dem Login nicht weiter", () 
   });
 
   it("③ null : nichts", () => {
-    expect(Z.zugRef(null)).toBeUndefined();
-    expect(() => Z.videoLoesen(null)).not.toThrow();
+    expect(L.zugRef(null)).toBeUndefined();
+    expect(() => L.videoLoesen(null)).not.toThrow();
   });
 
   it("das Markup bleibt : Video erst nach der Wartezeit, Poster, preload none", () => {

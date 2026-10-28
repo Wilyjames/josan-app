@@ -21,6 +21,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { Buffer } from "node:buffer";
 import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 
 const { MEM, setDemo } = await import("../../lib/storage.js");
@@ -47,7 +48,7 @@ const j = (x) => JSON.parse(JSON.stringify(x));
 // ein erfundener „Strich“ : n Bytes, deterministisch
 const strich = (n, s) => "data:image/png;base64," + Buffer.from(Array.from({ length: n }, (_, i) => (i * 31 + s * 7) % 256)).toString("base64");
 const sig = (i, zone) => ({ zone, name: "Anna Muster " + (i % 3), maId: "ma-" + (i % 4), zeit: "2026-10-27T10:0" + (i % 10) + ":00Z", bild: strich(4000 + (i % 5) * 900, i), geraet: "tablet", von: "lnb" });
-const ohneBild = (d) => (d ? d.unterschriften.map(({ bild: _b, ...r }) => r) : null);
+const ohneBild = (d) => (d ? d.unterschriften.map((u) => { const r = { ...u }; delete r.bild; return r; }) : null);
 
 beforeAll(async () => {
   ({ db } = await weltBauen());
@@ -149,7 +150,7 @@ describe("R3.5.5 · H5 : der Kopf ohne den Strich", () => {
 
   it("④ alte Regel → Migration : state:dokumente bytegleich, n/pflicht/ids gleich, nur das Bild anders ; wiederholbar ; leichter", async () => {
     const sql = fs.readFileSync(MIG, "utf8");
-    const rueck = sql.split("\n").filter((z) => /^--   /.test(z)).map((z) => z.slice(5)).join("\n").replace(/\$f\$/g, "$$$$");
+    const rueck = sql.split("\n").filter((z) => /^-- {3}/.test(z)).map((z) => z.slice(5)).join("\n").replace(/\$f\$/g, "$$$$");
     expect(rueck).toMatch(/create or replace function public\.dokument_kopf_aus/);
     const stand = async () => (await q("select liste, n, pflicht, ids, eindeutig, gueltig, octet_length(liste::text) o from public.dokumente_kopf_stand where key = 'state:dokumente'"))[0];
     const wert = async () => (await q("select value, version from public.app_state where key = 'state:dokumente'"))[0];

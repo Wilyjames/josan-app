@@ -26,6 +26,7 @@ import path from "node:path";
 import process from "node:process";
 import { cssKommentareEntfernen, cssLeerraumKuerzen, cssLeerraumTeil } from "../../scripts/lib/css-kommentare.mjs";
 import { transform } from "lightningcss";
+import { Buffer } from "node:buffer";
 
 /** CSS-bewusst : Kommentare außerhalb von "…"/'…' entfernen. */
 function cssOhneKommentare(s) {

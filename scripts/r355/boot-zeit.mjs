@@ -160,7 +160,7 @@ if (arg("archiv-schalter", "aus") === "an") await db.query(`update public.app_co
 // --kopf-alt : die Köpfe nach der Regel VOR 20261030350100 (ihr Rückweg, aus dem Kopf der Migration) — die Vorher-Messung.
 if (flag("kopf-alt")) {
   const mig = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261030350100_ext27_dokument_kopf_ohne_bild.sql"), "utf8");
-  await db.exec(mig.split("\n").filter((z) => /^--   /.test(z)).map((z) => z.slice(5)).join("\n").replace(/\$f\$/g, "$$$$"));
+  await db.exec(mig.split("\n").filter((z) => /^-- {3}/.test(z)).map((z) => z.slice(5)).join("\n").replace(/\$f\$/g, "$$$$"));
   await db.query("select public.dokumente_kopf_stand_setzen(a.key, a.value, a.version, a.updated_at) from public.app_state a where a.key = 'state:dokumente'");
 }
 
