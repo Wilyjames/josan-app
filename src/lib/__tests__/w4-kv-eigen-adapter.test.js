@@ -102,6 +102,12 @@ vi.mock("@supabase/supabase-js", () => ({
   }),
 }));
 
+// R3.5 · 28.10.2026 (perf login) : state:fuelreq passe d'abord par la porte des tables (IMMER_UEBER_TUER,
+// kvTabellenLesen.js) ; ce monde n'a PAS la porte (404) : une tentative au plus, puis le chemin app_state
+// qu'on juge ici. La route par la porte, part comprise, est jugée par r31-ma-kraftstoff-alltag-pglite (SQL réel).
+const ohneTuer = (l) => l.filter(([n]) => !String(n).startsWith("kv_tabellen_lesen"));
+const tuerVersuche = () => DB.rpc.length - ohneTuer(DB.rpc).length;
+
 let S;
 beforeEach(async () => {
   vi.resetModules();
@@ -129,7 +135,8 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     const v = await S.sGet(FUEL, null);
     expect(v).toEqual(VOLL);
     await S.sSet(FUEL, { ...v, konten: { x: 1 } });
-    expect(DB.rpc).toEqual([]);
+    expect(ohneTuer(DB.rpc)).toEqual([]);
+    expect(tuerVersuche()).toBeLessThanOrEqual(1);
     expect(DB.rows.get(FUEL).version).toBe(4);
   });
 
@@ -168,7 +175,8 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     const o = await S.sGetViele([FUEL, "state:material"], null);
     expect(o[FUEL].anfragen.map((a) => a.id)).toEqual(["a1"]);
     expect(o["state:material"]).toEqual({ inventar: [] });
-    expect(DB.rpc.map(([n, a]) => [n, a.p_key])).toEqual([["app_state_eigen_lesen", FUEL]]);
+    expect(ohneTuer(DB.rpc).map(([n, a]) => [n, a.p_key])).toEqual([["app_state_eigen_lesen", FUEL]]);
+    expect(tuerVersuche()).toBeLessThanOrEqual(1);
   });
 
   it("⑥ la liste du client = les clés de app_state_eigen_spec ; demo: suit son nom réel", () => {
