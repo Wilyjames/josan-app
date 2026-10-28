@@ -13,6 +13,7 @@
 //  DONNÉES INVENTÉES. Rien ne sort de la machine.
 // ============================================================
 import fs from "node:fs";
+import { Buffer } from "node:buffer";
 import { vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";

@@ -25,6 +25,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
+import process from "node:process";
 import path from "node:path";
 import { weltVT2609, prodGroesse, basisBauen, kvSchreiben, modusSetzen, tuer, KONTEN, DOMAENEN, SCHLUESSEL } from "./_ext13-welten.js";
 

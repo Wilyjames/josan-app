@@ -28,6 +28,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
+import process from "node:process";
 import { weltVT2609, prodGroesse, groesse, basisBauen, kvSchreiben, modusSetzen, als, KONTEN, DOMAENEN, SCHLUESSEL } from "./_ext13-welten.js";
 
 const OHNE_FIX = process.env.EXT13_OHNE_FIX === "1";
