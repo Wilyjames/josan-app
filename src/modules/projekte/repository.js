@@ -23,7 +23,6 @@ import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
-import { entfernenAnkuendigen, fehlendeEintraege } from "../../lib/schrumpfRefus.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
 import { nachtragUebergangFehler } from "./nachtrag.js";
@@ -112,10 +111,10 @@ function akteZaehlerSchreiben(zaehler) {
 /** Les deux magasins, dans l'ordre qui ne donne jamais un numéro deux fois.
  *  Appelé DANS la file de `state:akten`, après une lecture faite dans la même
  *  file : une collision rejoue la lecture avec l'écriture (n°428). */
-async function aktenRegisterSchreiben(register) {
+async function aktenRegisterSchreiben(register, teil) {
   const R = normAktenRegister(register);
   const zaehler = await akteZaehlerSchreiben(R.zaehler);
-  await sSet(AKTEN_KEY, { eintraege: R.eintraege });
+  await sSet(AKTEN_KEY, { eintraege: R.eintraege }, teil);   // 3.5.4 : `teil.entfernen` — les dossiers retirés, annoncés
   return { eintraege: R.eintraege, zaehler };
 }
 
@@ -157,11 +156,8 @@ export const aktenRepository = {
     const wer = aktenRolle(drole);
     if (!darfSchreiben("projekte", wer, schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte)) throw aktenRechtFehlt(wer);
     const { alt, neu } = await sSeriell(AKTEN_KEY, async () => {
-      const vorher = await sGet(AKTEN_KEY, null);
-      // EXT-19 · 3.5.4 (Listen-Wache) : le registre ENTIER que la porte reçoit retire peut-être des dossiers —
-      // ils s'annoncent (app_state_setzen_mit_entfernen) ; aucune autre perte ne passe.
-      entfernenAnkuendigen(AKTEN_KEY, fehlendeEintraege(AKTEN_KEY, vorher, { eintraege: normAktenRegister(register).eintraege }), clean(grund) || null);
-      return { alt: vorher, neu: await aktenRegisterSchreiben(register) };
+      const vorher = await sGet(AKTEN_KEY, null); const bleibt = new Set(normAktenRegister(register).eintraege.map((e) => e.nummer)), weg = normAktenRegister(vorher).eintraege.map((e) => e.nummer).filter((n) => n && !bleibt.has(n));   // EXT-19 · 3.5.4 (Listen-Wache) : les dossiers que le registre ENTIER retire s'annoncent (geste) ; aucune autre perte ne passe
+      return { alt: vorher, neu: await aktenRegisterSchreiben(register, weg.length ? { entfernen: weg, grund: clean(grund) || null } : undefined) };
     });
     await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
       grund: clean(grund), vorher: String(zaehlEintraege(alt)), nachher: String(neu.eintraege.length) });
