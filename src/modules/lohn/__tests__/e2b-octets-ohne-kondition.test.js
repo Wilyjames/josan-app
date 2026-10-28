@@ -92,6 +92,25 @@ const tageVonBerlin = (s) => String(s).replace(ISO_INSTANT, (g) => berlinTag(g) 
 const tageVonHier = (s) => String(s).replace(ISO_INSTANT,
   (g) => { const d = new Date(g); return Number.isNaN(d.getTime()) ? g : isoDay(d); });
 const MONATE = ["2026-09", "2026-10"];
+// ============================================================
+//  28.10.2026 · R3.4 G1 — LA TROISIÈME RÈGLE NOMMÉE. Les lignes du Nachweis
+//  s'additionnent au total : une heure d'Urlaub/Krank/UP payée n'est plus
+//  AUSSI dans la ligne Grundlohn, elle ne vit que sur sa ligne de catégorie.
+//  Mesuré ici : seuls `nachweisA` des deux mois bougent, et seulement
+//  `lohnkosten.grundlohn.stunden` / `.summe` (−8 h, −120 € : l'Urlaub du
+//  monde). Le total, les catégories, les CSV, DATEV : pas un octet.
+//  La règle : les octets d'hier d'un Nachweis, relus, la ligne Grundlohn
+//  diminuée des lignes de catégorie payées, réécrits — et rien d'autre.
+// ============================================================
+const nachG1Regel = (s) => {
+  let d; try { d = JSON.parse(s); } catch { return s; }
+  const L = d && d.lohnkosten;
+  if (!L || !L.grundlohn || !L.kategorien) return s;
+  const bez = Object.values(L.kategorien).filter((k) => k && k.bezahlt);
+  L.grundlohn.stunden = Math.round((L.grundlohn.stunden - bez.reduce((x, k) => x + (+k.stunden || 0), 0)) * 100) / 100;
+  L.grundlohn.summe = Math.round((L.grundlohn.summe - bez.reduce((x, k) => x + (+k.summe || 0), 0)) * 100) / 100;
+  return JSON.stringify(d);
+};
 
 const vergleichen = () => {
   const abweichend = [];
@@ -105,6 +124,8 @@ const vergleichen = () => {
       // En dernier : le marqueur de jour, ramene a son jour de Berlin des deux
       // cotes. Voir la note de `nachTagesRegel` ci-dessus.
       if (roh != null && tageVonBerlin(nachSigleRegel(roh)) === tageVonHier(o[k])) continue;
+      // G1 : seulement les Nachweise, seulement la ligne Grundlohn.
+      if (roh != null && /^nachweis/.test(k) && nachG1Regel(nachSigleRegel(roh)) === o[k]) continue;
       abweichend.push(`${monat} ${k}`);
     }
   }

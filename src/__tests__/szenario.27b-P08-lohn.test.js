@@ -257,7 +257,10 @@ describe("C · le Nachweis (damier, Grundlohn nu, Zusatz, VMA)", () => {
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdVoll,
       einsaetze: [nwEinsatz(), nwEinsatz({ tag: 1, funktion: "250 BE" })],
       kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }] });
-    expect(n.lohnkosten.grundlohn.stunden).toBe(23); // 7,5 + 7,5 + 8
+    // G1 (28.10) : le Krank payé vit sur SA ligne, plus dans le Grundlohn.
+    expect(n.lohnkosten.grundlohn.stunden).toBe(15); // 7,5 + 7,5
+    expect(n.lohnkosten.kategorien.krank.stunden).toBe(8);
+    expect(n.lohnkosten.kategorien.krank.summe).toBe(8 * 15);
   });
   it("C6 · le Zusatz de fonction est INDIVIDUEL par code (250 BE +1 €)", () => {
     const sdVoll = normSd({
@@ -419,7 +422,8 @@ describe("F · cohérence, gardes & synchro (n°85)", () => {
       loehne: { m1: { std: 15 } } });
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdVoll,
       einsaetze: [nwEinsatz()], kategorien: [{ datum: "2026-08-12", kuerzel: "Urlaub", stunden: 8 }] });
-    expect(n.lohnkosten.grundlohn.stunden).toBe(15.5);
+    expect(n.lohnkosten.grundlohn.stunden).toBe(7.5);   // G1 : l'Urlaub sur sa ligne
+    expect(n.lohnkosten.kategorien.urlaub.summe).toBe(8 * 15);
   });
   it("F3 · le contrôle lignes = damier tient sur tous les cas mélangés", () => {
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdLili,

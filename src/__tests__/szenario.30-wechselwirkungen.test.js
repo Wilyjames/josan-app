@@ -79,7 +79,8 @@ describe("2 · Urlaub — la chaîne Antrag → solde → Nachweis → paie", ()
     expect(kategorien.filter((k) => k.kuerzel === "Urlaub")).toHaveLength(3);
     const n = nachweisMonat({ monat: "2026-08", name: "Lili", sd, einsaetze: [], kategorien });
     expect(n.zaehler.kategorien.urlaub).toBe(24); // 3 × 8 h
-    expect(n.lohnkosten.grundlohn.summe).toBe(24 * 15); // payé au taux nu
+    expect(n.lohnkosten.kategorien.urlaub.summe).toBe(24 * 15); // payé au taux nu, sur sa ligne (G1)
+    expect(n.lohnkosten.grundlohn.summe).toBe(0);
   });
 
   it("2.3 · un Antrag ABGELEHNT ne touche ni le Nachweis ni le solde", () => {
@@ -166,7 +167,8 @@ describe("8 · le panneau n°104 — quand l'absence est-elle payée, par Vertra
     expect(absenzBezahlt(sdRegel, { vertrag: "teilzeit_80" }, "krank")).toBe(true);
     const n = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdRegel, einsaetze: [],
       kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }] });
-    expect(n.lohnkosten.grundlohn.summe, "8 h Krank × 15 € payées").toBe(120);
+    expect(n.lohnkosten.kategorien.krank.summe, "8 h Krank × 15 € payées (sur sa ligne, G1)").toBe(120);
+    expect(n.lohnkosten.stdUndZulagen).toBe(120);
   });
 
   it("8.3 · l'inverse aussi : Urlaub Vollzeit non payé — documenté, jamais compté", () => {

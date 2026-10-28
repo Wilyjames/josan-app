@@ -89,8 +89,9 @@ describe("le panneau Lohnkosten — Grundlohn nu + lignes de Zusatz", () => {
 
   it("Grundlohn : TOUTES les heures payées au taux nu (15 €)", () => {
     // 7,5 + 7,5 (Einsätze) + 8 (Krank, payée en Vollzeit) = 23 h × 15 € = 345 €
-    expect(n.lohnkosten.grundlohn.stunden).toBe(23);
-    expect(n.lohnkosten.grundlohn.summe).toBe(345);
+    // G1 (28.10) : le Grundlohn ne porte que les Einsätze ; le Krank (8 h, 120 €) a SA ligne, le total ne bouge pas.
+    expect(n.lohnkosten.grundlohn.stunden).toBe(15);
+    expect(n.lohnkosten.grundlohn.summe).toBe(225);
   });
 
   it("la ligne du code ne porte QUE le supplément — jamais le Grundlohn en double", () => {
@@ -343,7 +344,7 @@ describe("n°64 — Krank payé seulement en Vollzeit ; droits 12/24", () => {
     const n = nachweisMonat(basis("vollzeit_168"));
     expect(n.lohnkosten.kategorien.krank.summe).toBe(160);
     expect(n.lohnkosten.kategorien.urlaub.summe).toBe(160);
-    expect(n.lohnkosten.grundlohn.stunden, "16 h payées").toBe(16);
+    expect(n.lohnkosten.grundlohn.stunden, "G1 : les 16 h payées sont sur LEURS lignes, pas au Grundlohn").toBe(0);
   });
 
   it("TEILZEIT (et tout autre contrat) : le Krank est DOCUMENTÉ mais JAMAIS payé", () => {
@@ -353,7 +354,7 @@ describe("n°64 — Krank payé seulement en Vollzeit ; droits 12/24", () => {
       expect(n.lohnkosten.kategorien.krank.summe, `${v || "sans contrat"} → 0 €`).toBe(0);
       expect(n.lohnkosten.kategorien.krank.bezahlt).toBe(false);
       expect(n.lohnkosten.kategorien.urlaub.summe, "l'Urlaub, lui, reste payé").toBe(160);
-      expect(n.lohnkosten.grundlohn.stunden, "seul l'Urlaub entre au Grundlohn").toBe(8);
+      expect(n.lohnkosten.grundlohn.stunden, "G1 : l'Urlaub payé est sur SA ligne, pas au Grundlohn").toBe(0);
     }
   });
 
@@ -424,7 +425,7 @@ describe("Bloc 14 — le Nachweis contient chacun des contenus exigés", () => {
 
   it("③ Grundlohn, Funktionszusatz, UP/Krank/Urlaub/Feiertag — au taux nu, jamais de Zusatz", () => {
     expect(n.lohnkosten.grundlohn.satz).toBe(15);
-    expect(n.lohnkosten.grundlohn.stunden).toBe(39.5);
+    expect(n.lohnkosten.grundlohn.stunden, "G1 : les Einsätze seuls ; UP/Urlaub/Feiertag payés sur leurs lignes").toBe(15.5);
     expect(n.lohnkosten.funktionen["250"].zusatz, "Funktionszusatz BE +1 €").toBe(1);
     expect(n.zaehler.kategorien.up).toBe(8);
     expect(n.zaehler.kategorien.krank).toBe(8);

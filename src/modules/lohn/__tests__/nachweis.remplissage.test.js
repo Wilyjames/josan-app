@@ -127,11 +127,12 @@ describe("Büro au panneau Lohnkosten — présent, à sa place, sans double com
     expect(i("Büro")).toBeLessThan(i("AZK Auf"));
   });
 
-  it("le total ne bouge pas : les heures Büro sont déjà dans le Grundlohn", () => {
+  it("le total = Grundlohn + lignes : les heures Büro ne sont comptées qu'une fois (G1)", () => {
     const zulagen = Object.values(n.lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
       + Object.values(n.lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0);
-    expect(n.lohnkosten.stdUndZulagen).toBe(R2(n.lohnkosten.grundlohn.summe + zulagen));
-    // …et la preuve que Büro n'y est pas ajouté : sa somme est non nulle.
+    const kats = Object.values(n.lohnkosten.kategorien).reduce((s, x) => s + (x.bezahlt ? x.summe : 0), 0);
+    expect(n.lohnkosten.stdUndZulagen).toBe(R2(n.lohnkosten.grundlohn.summe + kats + zulagen));
+    // …et la ligne Büro porte bien son argent : sa somme est non nulle.
     expect(n.lohnkosten.kategorien.buero.summe).toBeGreaterThan(0);
   });
 });

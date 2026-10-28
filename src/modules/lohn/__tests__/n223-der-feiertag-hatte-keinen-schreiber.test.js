@@ -131,7 +131,9 @@ describe("n223 KETTE — des vraies sources jusqu'au vrai document", () => {
     expect(n.zaehler.kategorien.feiertag || 0).toBe(0);
     expect(n.lohnkosten.kategorien.feiertag).toBeUndefined();
     // 3 journées payées (UP + 2 Urlaub) × 8 h × 18 € — et pas la 4ᵉ du n°223.
-    expect(n.lohnkosten.grundlohn.summe).toBe(3 * 8 * 18);
+    // Depuis G1 elles sont sur leurs lignes de catégorie, plus dans le Grundlohn.
+    expect(n.lohnkosten.grundlohn.summe).toBe(0);
+    expect(n.lohnkosten.stdUndZulagen).toBe(3 * 8 * 18);
     expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
   });
 });

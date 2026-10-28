@@ -92,14 +92,17 @@ describe("② deux Nachweise indépendants — rien n'est compté deux fois", ()
   it("le Nachweis Baustelle ne porte AUCUNE heure de bureau", () => {
     expect(nBaustelle.zaehler.kategorien.buero || 0).toBe(0);
     expect(nBaustelle.zeilen.some((z) => z.als === "Büro")).toBe(false);
-    expect(nBaustelle.lohnkosten.grundlohn.stunden, "7,5 chantier + 8 Urlaub").toBe(15.5);
+    expect(nBaustelle.lohnkosten.grundlohn.stunden, "G1 : 7,5 chantier ; les 8 h d'Urlaub sur leur ligne").toBe(7.5);
+    expect(nBaustelle.lohnkosten.kategorien.urlaub.stunden).toBe(8);
   });
 
   it("le Nachweis Büro ne porte AUCUN chantier — c'est ce qui le rend indépendant", () => {
     expect(nBuero.zeilen.every((z) => z.art === "kategorie")).toBe(true);
     expect(nBuero.zaehler.kategorien.buero).toBe(6);
-    expect(nBuero.lohnkosten.grundlohn.stunden).toBe(6);
-    expect(nBuero.lohnkosten.grundlohn.summe, "6 × 18 € au Grundlohn NU").toBe(108);
+    // G1 : les 6 h de bureau sur LEUR ligne (6 × 18 € au taux nu) ; le Grundlohn n'a pas d'Einsatz.
+    expect(nBuero.lohnkosten.grundlohn.stunden).toBe(0);
+    expect(nBuero.lohnkosten.kategorien.buero.summe, "6 × 18 € au taux NU").toBe(108);
+    expect(nBuero.lohnkosten.stdUndZulagen).toBe(108);
   });
 
   it("l'Urlaub ne figure QUE dans un seul des deux documents", () => {

@@ -69,8 +69,10 @@ describe("R3.3 ②/④ Urlaubsentgelt nach 13 Wochen", () => {
     const row = res.rows.find((r) => r.name === MA.name);
     expect(row.katBetrag).toBeCloseTo(lohnMonat, 6);
     const n = nachweisMonat({ monat: "2026-09", name: MA.name, sd, einsaetze, ist: {}, kategorien: kats });
-    // im September keine Schicht: der Grundlohn des Dokuments sind genau die zwei Urlaubstage
-    expect(n.lohnkosten.grundlohn.summe).toBeCloseTo(row.katBetrag, 6);
+    // im September keine Schicht: das Geld des Dokuments sind genau die zwei Urlaubstage
+    // (seit G1 auf der Urlaub-Zeile, nicht im Grundlohn)
+    expect(n.lohnkosten.grundlohn.summe).toBe(0);
+    expect(n.lohnkosten.stdUndZulagen).toBeCloseTo(row.katBetrag, 6);
   });
 
   it("④ eine Lohnerhöhung während des Urlaubs: kein Tag unter dem Grundlohn des Tages", () => {

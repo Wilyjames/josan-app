@@ -409,7 +409,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     .filter((z) => z.art === "kategorie").map((z) => ({ kuerzel: z.als, stunden: z.std, datum: z.datum, satz: z.satz })));
   const kategorieBezahlt = katLohn.stunden;
 
-  // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées).
+  const katLinien = Object.values(katLohn.je).reduce((s, k) => s + (k.bezahlt ? +k.summe || 0 : 0), 0);   // G1 (28.10) : l'argent des lignes de catégorie PAYÉES ; l'en-tête (grundStunden) garde toutes les heures payées
   const grundStunden = R2(einsatzStd + kategorieBezahlt);
   // R02 (03.09.2026) — L'EURO DU GRUNDLOHN SE CALCULAIT SUR L'AFFICHAGE.
   // Mesuré : 06:45–15:20 moins 30 min de pause = 485 min nettes, 18,00 €/h.
@@ -507,10 +507,10 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // R02 (03.09.2026) : `stunden` = ce qui s'imprime ; `summe` = l'euro. Il
     // reste ce que la ligne de Lohnart du mois n'a pas déjà donné aux lignes de
     // code — décomposition d'un seul arrondi, jamais un second calcul.
-    grundlohn: { stunden: grundStunden, satz: grundsatz,
-      summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag) },
+    grundlohn: { stunden: einsatzStd, satz: grundsatz,   // G1 : les heures des Einsätze seules — Urlaub/Krank/UP/Feiertag ont LEUR ligne (comptées deux fois : 1 740,36 € de lignes pour 1 385,16 €)
+      summe: geldLinie(einsatzLohn - zusatzLinien + katLohn.betrag - katLinien) },   // le reste de la ligne de Lohnart, sans les catégories : le total ne bouge pas d'un centime
     funktionen: funktionsLinien,   // par code : la ligne ne porte que le ZUSATZ
-    kategorien: {},   // UP/Krank/Urlaub/Feiertag : mémo des heures (déjà dans grundlohn)
+    kategorien: {},   // UP/Krank/Urlaub/Feiertag : leurs lignes (heures + euro), HORS du Grundlohn depuis G1
     zuschlaege: {},   // ÜZ/NZ/SZ/FZ : heures × taux de leur ligne × % de leur version
     // BEFUND LNS-005 — LA LIGNE VMA, ET D'OÙ ELLE VIENT.
     //  · régime « auszahlung » et la paie fournie (`vmaAusLohn`) : c'est SON
@@ -632,7 +632,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   }
   const zulagenSumme = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
     + Object.values(lohnkosten.zuschlaege).reduce((s, x) => s + x.summe, 0));
-  lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + zulagenSumme);
+  lohnkosten.stdUndZulagen = geldLinie(lohnkosten.grundlohn.summe + katLinien + zulagenSumme);
   // LNS-005 : le total ne dit qu'un montant que la paie VERSE (« hinweis » en sort).
   // 22.10, ordre de Wilfrid (15 h 05) : le PLANCHER DE 8 H entre au total — lu de la
   // paie quand l'appelant l'apporte (`mindestAusLohn`), sinon la MÊME règle (`mindestJeTag`).

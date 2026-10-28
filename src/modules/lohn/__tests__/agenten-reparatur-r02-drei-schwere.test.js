@@ -108,8 +108,10 @@ describe("R02 · non-régression K-1464 — l'euro du Grundlohn suit la vraie du
     // `absenzBezahlt` se prononce sur son contrat (n°64/n°104).
     const kl = kategorienLohn(SD, SD.mitarbeiter[0], kats);
     expect(kl.betrag, "le Krank est payé en Vollzeit (n°64)").toBe(144);
-    expect(nw.lohnkosten.grundlohn.stunden, "8,08 + 8 imprimées").toBe(16.08);
-    expect(nw.lohnkosten.grundlohn.summe).toBe(geldLinie(485 / 60 * 18 + kl.betrag));
+    // G1 (28.10) : le Krank a SA ligne (8 h, 144 €) ; le Grundlohn porte les 8,08 h de l'Einsatz.
+    expect(nw.lohnkosten.grundlohn.stunden, "8,08 imprimées au Grundlohn").toBe(8.08);
+    expect(nw.lohnkosten.grundlohn.summe).toBe(geldLinie(485 / 60 * 18));
+    expect(nw.lohnkosten.kategorien.krank.summe).toBe(kl.betrag);
     const res = berechneLohnMonat({ einsaetze: [e], sd: SD, konfig: KONFIG, monat: MONAT,
       kategorienJeMa: new Map([["P-R02-REPAR", kats]]) });
     expect(nw.lohnkosten.stdUndZulagen, "Zettel = paie, au centime").toBe(res.rows[0].brutto);
@@ -120,8 +122,11 @@ describe("R02 · non-régression K-1464 — l'euro du Grundlohn suit la vraie du
     const nw = nachweisMonat({ monat: MONAT, name: "P-R02-REPAR", sd: SD,
       einsaetze: [], kategorien: kats, sollStunden: 80 });
     expect(Number.isFinite(nw.lohnkosten.grundlohn.summe)).toBe(true);
-    expect(nw.lohnkosten.grundlohn.summe).toBe(135);
-    expect(nw.lohnkosten.grundlohn.stunden).toBe(7.5);
+    // G1 : la journée Büro porte SON euro sur sa ligne ; le Grundlohn (aucun Einsatz) vaut 0.
+    expect(nw.lohnkosten.grundlohn.summe).toBe(0);
+    expect(nw.lohnkosten.grundlohn.stunden).toBe(0);
+    expect(nw.lohnkosten.kategorien.buero.summe).toBe(135);
+    expect(nw.lohnkosten.stdUndZulagen).toBe(135);
   });
 });
 

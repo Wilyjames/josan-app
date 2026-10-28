@@ -184,8 +184,8 @@ describe("§11.A · les heures par fonction du Nachweis SONT le détail du Lohn"
 
   it("l'euro se décompose autrement des deux côtés, et retombe au centime (NW01, NW02 · 09)", () => {
     // La paie range Grundlohn + Funktionszusatz dans UN euro (`A.grund`,
-    // `rateFor`) ; le Nachweis les SÉPARE — Grundlohn nu sur toutes les heures
-    // payées, puis une ligne par code portant le seul Zusatz. Les deux doivent
+    // `rateFor`) ; le Nachweis les SÉPARE — Grundlohn nu sur les heures d.Einsatz (G1),
+    // les absences payées sur leurs lignes, puis une ligne par code portant le seul Zusatz. Les deux doivent
     // se rejoindre : c'est le §20 du cahier (« Lohn → Nachweis : identique »).
     for (const [maId, monat] of [["nw01", "2026-09"], ["nw01", "2026-10"], ["nw02", "2026-09"]]) {
       const n = dok(maId, "baustelle", monat);
@@ -193,7 +193,7 @@ describe("§11.A · les heures par fonction du Nachweis SONT le détail du Lohn"
       const katSum = E2(Object.values(n.lohnkosten.kategorien).reduce((s, k) => s + k.summe, 0));
       const fktSum = E2(Object.values(n.lohnkosten.funktionen).reduce((s, k) => s + k.summe, 0));
       expect(katSum, `${maId} ${monat} · absences payées`).toBe(A.katBetrag);
-      expect(E2(n.lohnkosten.grundlohn.summe - katSum + fktSum),
+      expect(E2(n.lohnkosten.grundlohn.summe + fktSum),
         `${maId} ${monat} · Grundlohn + Zusatz des Einsätze`).toBe(A.grund);
       expect(n.lohnkosten.stdUndZulagen, `${maId} ${monat} · Brutto`).toBe(A.brutto);
     }
@@ -650,9 +650,8 @@ describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
     for (const monat of MONATE) {
       const n = dok("nw03", "baustelle", monat);
       const A = zeile(monat, "nw03");
-      const katSum = E2(Object.values(n.lohnkosten.kategorien).reduce((s, k) => s + k.summe, 0));
       const fktSum = E2(Object.values(n.lohnkosten.funktionen).reduce((s, k) => s + k.summe, 0));
-      expect(E2(n.lohnkosten.grundlohn.summe - katSum + fktSum), `NW03 ${monat}`).toBe(A.grund);
+      expect(E2(n.lohnkosten.grundlohn.summe + fktSum), `NW03 ${monat}`).toBe(A.grund);
     }
   });
 
@@ -680,8 +679,7 @@ describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
       expect(ligne.summe, "…donc aucun euro sur cette ligne").toBe(0);
       // Et le Grundlohn ne les rattrape pas non plus par la bande : le reste de
       // la ligne de Lohnart, ce sont les heures des AUTRES codes.
-      expect(E2(n.lohnkosten.grundlohn.summe
-        - E2(Object.values(n.lohnkosten.kategorien).reduce((s, k) => s + k.summe, 0))),
+      expect(E2(n.lohnkosten.grundlohn.summe),   // G1 : les catégories n'y sont plus
       `NW03 ${monat} · Grundlohn des Einsätze`)
         .not.toBe(E2(n.lohnkosten.grundlohn.stunden * n.lohnkosten.grundlohn.satz));
       expect(A.ohneSatz, "et le compteur de la paie la nomme").toBeGreaterThan(0);
@@ -691,9 +689,8 @@ describe("BEFUNDE — la comparaison §11 et la chaîne §12", () => {
   it("BEFUND LNS-004 (revu depuis §11.A) — le centime de NW02 en octobre", () => {
     const n = dok("nw02", "baustelle", "2026-10");
     const A = zeile("2026-10", "nw02");
-    const katSum = E2(Object.values(n.lohnkosten.kategorien).reduce((s, k) => s + k.summe, 0));
     const fktSum = E2(Object.values(n.lohnkosten.funktionen).reduce((s, k) => s + k.summe, 0));
-    expect(E2(n.lohnkosten.grundlohn.summe - katSum + fktSum)).toBe(A.grund);
+    expect(E2(n.lohnkosten.grundlohn.summe + fktSum)).toBe(A.grund);
   });
 
   it("…et voici où il naissait : la ligne de code se calcule sur les MINUTES, plus sur l'heure imprimée", () => {

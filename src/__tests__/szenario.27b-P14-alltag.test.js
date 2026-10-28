@@ -662,7 +662,9 @@ describe("G · absences & remplacements — la journée qui change", () => {
     const sdVoll = normSd({ mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "vollzeit_168" }], loehne: { m1: { std: 15 } } });
     const n = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdVoll,
       kategorien: [{ datum: "2026-08-13", kuerzel: "Krank", stunden: 8 }] });
-    expect(n.lohnkosten.grundlohn.stunden).toBe(8);
+    expect(n.lohnkosten.grundlohn.stunden).toBe(0);   // G1 : le Krank sur sa ligne
+    expect(n.lohnkosten.kategorien.krank.stunden).toBe(8);
+    expect(n.lohnkosten.kategorien.krank.summe).toBe(8 * 15);
   });
   // DÉCISION DU 11.08 — LE COLLÈGUE ACCEPTE D'ABORD.
   //

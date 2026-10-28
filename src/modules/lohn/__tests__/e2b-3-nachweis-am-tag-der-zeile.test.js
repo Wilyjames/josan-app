@@ -54,8 +54,8 @@ describe("E2b ③ KETTE : le Stundenzettel et la paie, le même euro, mois par m
     const ohne = nw("2026-10");
     konditionenAnwenden(VERSION);
     const mit = nw("2026-10");
-    expect(mit.lohnkosten.grundlohn.summe, "384,50 Einsätze − Zusatz imprimé + 132,00 Urlaub")
-      .toBe(Math.round((384.5 - ohne.lohnkosten.funktionen["100"].summe - ohne.lohnkosten.funktionen["250"].summe + 132) * 100) / 100);
+    expect(mit.lohnkosten.grundlohn.summe, "G1 : 384,50 Einsätze − Zusatz imprimé (l'Urlaub, 132,00, sur sa ligne)")
+      .toBe(Math.round((384.5 - ohne.lohnkosten.funktionen["100"].summe - ohne.lohnkosten.funktionen["250"].summe) * 100) / 100);
     expect(mit.lohnkosten.zuschlaege.sz.summe, "Sonntag 5 h × 18,50 × 50 %").toBe(46.25);
     expect(mit.lohnkosten.zuschlaege.nz.summe, "Nacht au taux d'octobre").toBe(6.31);
     expect(mit.lohnkosten.kategorien.urlaub.summe, "Urlaub du 05.10 × 16,50").toBe(132);

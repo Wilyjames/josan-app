@@ -79,7 +79,8 @@ describe("n224 KETTE — la même somme aux deux bouts, et jusqu'à la porte DAT
 
   it("le Stundenzettel et le Lohn-Monat racontent LE MÊME argent (moteur unique)", () => {
     const n = nachweisMonat({ monat: "2026-08", name: "P-T45-NUR-URLAUB", sd: SD, einsaetze: [], kategorien: kats });
-    expect(n.lohnkosten.grundlohn.summe).toBe(res.rows[0].katBetrag);
+    expect(n.lohnkosten.grundlohn.summe).toBe(0);   // G1 : l'Urlaub vit sur sa ligne
+    expect(n.lohnkosten.stdUndZulagen).toBe(res.rows[0].katBetrag);
     expect(n.lohnkosten.kategorien.urlaub.summe).toBe(res.rows[0].katJe.urlaub.summe);
   });
 
