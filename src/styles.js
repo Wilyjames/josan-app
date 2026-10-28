@@ -9837,7 +9837,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   gap:var(--sp-2);margin-top:var(--sp-4);
   padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten));
   background:var(--grund);border-top:1px solid var(--linie-weich)}
- .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center} /* EXT-24, 28.10.2026 (3.5.5) : mit fester Fussleiste (Dispo .mobbar, MA .tabbar) klebt die Aktionsleiste UEBER ihr - bottom:0 legte sie beim Scrollen hinter die Leiste. */ body:has(.mobbar,.maapp>.tabbar) .aktionen-unten{bottom:calc(64px + var(--sicher-unten))}
+ .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center} /* EXT-24, 28.10.2026 (3.5.5) : mit fester Fussleiste (Dispo .mobbar, MA .tabbar) klebt die Aktionsleiste UEBER ihr - bottom:0 legte sie beim Scrollen hinter die Leiste. */ /* EXT-24 28.10.2026 : auch die klebende Eingabe des Assistenten (.ja-gross .ja-eingabe) steckte unterwegs 62 px unter der Fussleiste ; RETEST-355-5-Bank. */ body:has(.mobbar,.maapp>.tabbar) .aktionen-unten,body:has(.mobbar) .ja-gross .ja-eingabe{bottom:calc(64px + var(--sicher-unten))}
 }
 /* ---- fin ANKER-P0-SPRACHE ---- */
 /* ============================================================
@@ -21061,7 +21061,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 
  /* 9 · LE BOUTON FLOTTANT DE JOSAN se range au-dessus de la barre, plus
     petit, pour ne plus recouvrir la derniere ligne d une carte. */
- .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1) : am Telefon kein Puffer unter der letzten Zeile - .macontent haelt unten nur die Reiterleiste frei (64 px wie .mobbar-platz, plus Zone sure) ; die Bestaetigungsleiste .cbar steht im Fluss und klebt nur beim Scrollen ueber der Reiterleiste (sticky), am Ende liegt sie nie ueber dem Notfall-Block. */ .maapp .macontent{padding-bottom:calc(64px + env(safe-area-inset-bottom))} .maapp .cbar{position:sticky;left:auto;transform:none;margin:0 auto} .macontent>:last-child,.macontent>:last-child>:last-child{margin-bottom:0}
+ .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1) : am Telefon kein Puffer unter der letzten Zeile - .macontent haelt unten nur die Reiterleiste frei (64 px wie .mobbar-platz, plus Zone sure) ; die Bestaetigungsleiste .cbar steht im Fluss und klebt nur beim Scrollen ueber der Reiterleiste (sticky), am Ende liegt sie nie ueber dem Notfall-Block. */ /* EXT-24 28.10.2026 : die Reiterleiste ist 65 px hoch ; .cbar klebte mit 58 px unterwegs 7 px unter ihr ; RETEST-355-5-Bank. */ .maapp .macontent{padding-bottom:calc(65px + env(safe-area-inset-bottom))} .maapp .cbar{position:sticky;bottom:calc(65px + env(safe-area-inset-bottom));left:auto;transform:none;margin:0 auto} .macontent>:last-child,.macontent>:last-child>:last-child{margin-bottom:0}
 
  /* 10 · 17.10.2026, Wilfrid : « la fenetre heute version mobile est trop
     touffu et doit etre premium, rafiner, beau soft ». Les composants de
