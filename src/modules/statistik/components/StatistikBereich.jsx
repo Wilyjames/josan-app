@@ -1416,7 +1416,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                     <span className="muted">{h.datum || "—"}</span>{" · "}<b>{h.label}</b>
                     {" · "}{tt(KAT_LABEL[h.kategorie] || h.kategorie)}
                     {h.quelle ? " · " + tt("Quelle") + ": " + h.quelle : ""}{h.id ? " · " + h.id : ""}
-                    {" — "}{eur(h.betrag)}{h.fahrzeug ? <span className="muted" data-anker="statistik.rentabilitaet.herkunft-fahrzeug">{" · "}{fahrzeugHerkunftText(h.fahrzeug)}</span> : null}
+                    {" — "}{eur(h.betrag)}{h.fahrzeug ? <span className="muted">{" · "}{fahrzeugHerkunftText(h.fahrzeug)}</span> : null}
                   </li>))}
               </ul>
             </div>}
