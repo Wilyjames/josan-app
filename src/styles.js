@@ -1738,8 +1738,8 @@ html{scroll-behavior:smooth}
    n'engage donc jamais. body coupe désormais par overflow-x:clip, qui ne crée
    aucun conteneur de défilement ; html garde hidden (le viewport reste le seul
    à défiler). */
-html{max-width:100vw;overflow-x:hidden}
-body{max-width:100vw;overflow-x:clip}
+html{max-width:100vw;overflow-x:hidden;overscroll-behavior-y:none}
+body{max-width:100vw;overflow-x:clip;overscroll-behavior-y:none}
 img,svg,canvas,video{max-width:100%;height:auto}
 .shell,.content,.login,.lg-brand,.lg-brand-in,.lg-form,.sec,.sec-b,.mainbar,.kpis,.cock-cols,.msgs-layout,.bcard{min-width:0}
 .burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid rgba(19,26,38,.14);background:rgba(255,255,255,.92);font-size:var(--fs-2xl);line-height:1;cursor:pointer;color:#12253D;flex:0 0 auto;padding:0}
