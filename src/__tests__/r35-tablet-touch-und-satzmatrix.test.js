@@ -15,8 +15,12 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { css } from "../styles.js";
 import { TABLET_CSS, TABLET_MEDIA, TABLET_SCHIRME } from "../styles/tablet.js";
+
+// EXT-11 · 28.10.2026 : `__dirname` n existe pas en module ES (ESLint no-undef) ; le dossier vient de import.meta.url.
+const ICI = fileURLToPath(new URL(".", import.meta.url));
 
 const ohneKommentare = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 
@@ -87,7 +91,7 @@ describe("R35 3.5 — Tablett : Touch-Ziele und Satz-Matrix", () => {
   });
 
   it("⑥ styles.js zeilenneutral angeschlossen, keine Backticks im Template", () => {
-    const quelle = readFileSync(join(__dirname, "..", "styles.js"), "utf8").split("\n");
+    const quelle = readFileSync(join(ICI, "..", "styles.js"), "utf8").split("\n");
     expect(quelle[5]).toMatch(/^import \{ C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA \} from "\.\/styles\/tokens\.js"; import \{ TABLET_CSS \} from "\.\/styles\/tablet\.js";$/);
     expect(quelle.filter((z) => z.trim()).pop()).toBe("`+TABLET_CSS;");
     expect(TABLET_CSS).not.toContain("`");
