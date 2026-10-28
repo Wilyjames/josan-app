@@ -133,6 +133,6 @@ describe("EXT-02 · une geste, une écriture", () => {
     expect(PANNEAU, "« Ich komme » se tait tant que son refus est écrit")
       .toContain("{!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&!eigeneAbsage&&");
     expect(PANNEAU, "la liste des autres ne le compte plus").toContain("Object.values(f.absagen||{}).filter(x=>x!==eigeneAbsage)");
-    expect(PANNEAU).toContain('data-anker="ma-fg-eigene-absage"');
+    expect(PANNEAU, "son refus, en clair").toContain('{eigeneAbsage&&<div className="warnrow">↩ {tt("Du hast abgesagt")}');
   });
 });
