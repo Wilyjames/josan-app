@@ -15,7 +15,7 @@
 --   · pose, autour de SON update seulement (local, effacés après) :
 --       `josan.dokumente_schrumpfen_erlaubt = 'ja'`  → la Notbremse (trg_19) laisse passer ;
 --       `josan.dokumente_entfernen = ["id", …]`      → les ids retirés ;
---       `josan.papierkorb_grund = p_grund`            → le motif ;
+--       `josan.papierkorb_grund = p_grund`            → le motif (si donné ; sinon celui de l'appelant) ;
 --   · PAPIERKORB (EXT-21, #30, 12:23Z) : `trg_93_dokumente_papierkorb` (AFTER,
 --     SECURITY DEFINER, avant trg_95) lit `josan.dokumente_entfernen` et
 --     `josan.papierkorb_grund` et dépose ces fiches (texte à l'octet, ligne du
@@ -65,14 +65,14 @@ begin
   end if;
   perform set_config('josan.dokumente_schrumpfen_erlaubt', 'ja', true);
   perform set_config('josan.dokumente_entfernen', to_json(v_weg)::text, true);
-  perform set_config('josan.papierkorb_grund', coalesce(p_grund, ''), true);
+  if p_grund is not null then perform set_config('josan.papierkorb_grund', p_grund, true); end if;   -- sinon : celui que l'appelant a posé
   update public.app_state a
      set value = v_neu, version = p_version + 1, updated_at = now()
    where a.key = p_key and a.version = p_version
   returning a.version into v_ver;
   perform set_config('josan.dokumente_schrumpfen_erlaubt', '', true);
   perform set_config('josan.dokumente_entfernen', '', true);
-  perform set_config('josan.papierkorb_grund', '', true);
+  if p_grund is not null then perform set_config('josan.papierkorb_grund', '', true); end if;
   if v_ver is null then
     raise exception 'dokumente_entfernen : la ligne a bougé pendant la suppression' using errcode = '40001';
   end if;
