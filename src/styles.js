@@ -21061,7 +21061,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 
  /* 9 · LE BOUTON FLOTTANT DE JOSAN se range au-dessus de la barre, plus
     petit, pour ne plus recouvrir la derniere ligne d une carte. */
- .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))}
+ .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1) : am Telefon kein Puffer unter der letzten Zeile - .macontent haelt unten nur die Reiterleiste frei (64 px wie .mobbar-platz, plus Zone sure) ; die Bestaetigungsleiste .cbar steht im Fluss und klebt nur beim Scrollen ueber der Reiterleiste (sticky), am Ende liegt sie nie ueber dem Notfall-Block. */ .maapp .macontent{padding-bottom:calc(64px + env(safe-area-inset-bottom))} .maapp .cbar{position:sticky;left:auto;transform:none;margin:0 auto}
 
  /* 10 · 17.10.2026, Wilfrid : « la fenetre heute version mobile est trop
     touffu et doit etre premium, rafiner, beau soft ». Les composants de

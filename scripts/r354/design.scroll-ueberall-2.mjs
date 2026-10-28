@@ -116,7 +116,9 @@ function container(bereich) {
     if (cs.display === "none" || cs.visibility === "hidden" || el.clientHeight < 90) continue;
     const oy = cs.overflowY;
     const scrollt = oy === "auto" || oy === "scroll";
-    const schneidet = (oy === "hidden" || oy === "clip") && el.scrollHeight - el.clientHeight > 8;
+    // schneidet = Text liegt hinter der unteren Kante (Zierrat, der übersteht, zählt nicht ; wie EXT-22)
+    const schneidet = (oy === "hidden" || oy === "clip") && el.scrollHeight - el.clientHeight > 8 && (() => { const r = el.getBoundingClientRect();
+      return [...el.querySelectorAll("*")].some((k) => [...k.childNodes].some((c) => c.nodeType === 3 && c.nodeValue.trim()) && k.getBoundingClientRect().top >= r.bottom - 1); })();
     if (!scrollt && !schneidet) continue;
     el.dataset.r354 = String(i);
     aus.push({ i: i++, sel: sel(el), sh: el.scrollHeight, ch: el.clientHeight, oy, ob: cs.overscrollBehaviorY, schneidet });
@@ -176,16 +178,17 @@ function telefonEnde() {
     if (h && !flaeche(h) && !fest(h)) { zeile = h; break; }
   }
   if (!zeile) return { fehlt: "kein Inhalt über der Leiste" };
-  // der Kasten, dessen Unterkante getroffen wurde : vom Treffer aufwärts der äußerste, der dort endet
+  // der äußerste Kasten des Inhalts um den Treffer (Karte, Abschnitt) : gemessen wird der Abstand, den die
+  // HÜLLE (.content/.macontent, Platzhalter) unter ihm lässt — Innen- und Außenabstand der Karte sind Layout.
   let kasten = zeile;
-  for (let a = zeile.parentElement; a && a !== wurzel; a = a.parentElement) { const q = a.getBoundingClientRect(); if (Math.abs(q.bottom - kasten.getBoundingClientRect().bottom) < 2) kasten = a; }
+  while (kasten.parentElement && kasten.parentElement !== wurzel) kasten = kasten.parentElement;
   const r = kasten.getBoundingClientRect();
   let rand = 0; for (let a = kasten; a && a !== wurzel; a = a.parentElement) rand = Math.max(rand, parseFloat(getComputedStyle(a).marginBottom) || 0);
   // verdeckt : an Mitte und unteren Ecken der sichtbaren Unterkante trifft der Finger ein FEST stehendes Element
   const yu = Math.min(r.bottom, oben) - 3;
   const punkte = [[r.left + r.width / 2, yu], [r.left + 6, yu], [r.right - 6, yu]];
   const treffer = punkte.map(([x, yy]) => { const h = document.elementFromPoint(Math.max(1, Math.min(innerWidth - 1, x)), Math.max(1, yy));
-    return !h || !fest(h) || h === leiste || leiste.contains(h) && r.bottom <= oben + 1 ? "" : (h.tagName.toLowerCase() + "." + String(h.className).trim().split(/\s+/).slice(0, 2).join(".") + (h.dataset.anker ? `[${h.dataset.anker}]` : "")); });
+    return !h || kasten.contains(h) || !fest(h) || h === leiste || leiste.contains(h) && r.bottom <= oben + 1 ? "" : (h.tagName.toLowerCase() + "." + String(h.className).trim().split(/\s+/).slice(0, 2).join(".") + (h.dataset.anker ? `[${h.dataset.anker}]` : "")); });
   if (r.bottom > oben + 1) treffer.push(`Fußleiste (${Math.round(r.bottom - oben)} px darunter)`);
   const name = kasten.tagName.toLowerCase() + "." + String(kasten.className).trim().split(/\s+/).slice(0, 2).join(".");
   const scrollt = document.scrollingElement.scrollHeight > innerHeight + 2;
