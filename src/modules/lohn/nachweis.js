@@ -678,15 +678,15 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // n°63 : le document Büro imprimait « Vollzeit 168 h » — le contrat de
     // CHANTIER — en tête d'un relevé de bureau. Il dit maintenant ce qui manque.
     standArbeitsvertrag: vertrag ? vertragStand(vertrag) : (ohneEigenenSoll ? "Büro-Soll nicht hinterlegt" : "—"),
-    // 05.09.2026 · BEFUND LNS-N01 — LE TROISIÈME COMPTEUR NE TOTALISAIT RIEN.
-    // Il était écrit comme une COPIE du premier : sur les douze documents du
-    // test allégé, le gabarit imprimait deux fois la même valeur et laissait
-    // croire à un contrôle qui n'existait pas (183 h au lieu de 223,5 ;
-    // 182,5 h au lieu de 341,5). Le décodage du gabarit en donne pourtant la
-    // règle, mot pour mot (docs/VORLAGE-NACHWEIS.md §5) : le total est la
-    // somme des deux compteurs qui le précèdent.
+    // 05.09.2026 · LNS-N01 avait fait du troisième compteur la somme des deux
+    // premiers (Grundlohn + Zus.-Stunden). 28.10.2026 · INHABER-ENTSCHEID :
+    // « Zulage-Stunden zählen nicht in Ges. Lohn Stunden ». Une heure à Zulage
+    // est DÉJÀ une heure payée du Grundlohn : l'ajouter la comptait deux fois.
+    // Ges. Lohn = heures PAYÉES (travaillées + absences payées) = grundStunden ;
+    // les Zus.-Stunden gardent leur propre case, hors total. Écran et PDF lisent
+    // ce même champ (docs/VORLAGE-NACHWEIS.md §5, note datée).
     grundlohnStunden: grundStunden, zusLohnkStunden: zusatzStunden,
-    gesLohnStunden: R2(grundStunden + zusatzStunden),
+    gesLohnStunden: grundStunden,
   };
   const summeZeilen = R2(zeilen.reduce((s, z) => s + z.std, 0));
   const summeZaehler = R2(Object.values(zaehler.funktionen).reduce((a, b) => a + b, 0)

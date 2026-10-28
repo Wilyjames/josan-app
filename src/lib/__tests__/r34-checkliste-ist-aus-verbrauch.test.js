@@ -9,7 +9,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock } from "../woche.js";
-import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, verbrauchIndexFuer, istQuelle } from "../checkliste.js";
+import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit } from "../checkliste.js";
 import { nachfuehrEntscheid, vorbereitungInhalt, NACHFUEHRUNG } from "../dokument/nachfuehrung.js";
 import { nachfuehrenUnveraendert } from "../dokument/ablage.js";
 import { normDokument } from "../dokument/objekt.js";
@@ -132,11 +132,46 @@ describe("R34 · IST ohne Versions-Schleife", () => {
       .toEqual({ verbrauch: [], bewegungen: [], inventar: INVENTAR });
     const phasec = readFileSync("src/modules/phasec/PhaseCSchirme.jsx", "utf8");
     expect(phasec).toContain("const matQuelle = useMemo(() => istQuelle(mat)");
-    expect(phasec).toContain("!checklistenKette.length || !matQuelle) return;");
+    // R35 : la garde est passee dans `checklisteNachfuehrBereit` (meme exigence sur matQuelle, plus le registre)
+    expect(phasec).toContain("if (!checklisteNachfuehrBereit({ darf: kannEntwurfLegen, live: checklisteLive, kette: checklistenKette, matQuelle, aktenRegister })) return;");
   });
   it("ohne Guard: ein Entwurf ohne Verbrauch gegen eine Version mit IST wäre eine neue Version (darum warten)", () => {
     const letzte = gespeichert(entwurfMit([verbrauchAm("2026-08-04", 6)]));
     const ohne = checklisteEntwurf(bund(), { verbrauchIndex: null });
     expect(vorbereitungInhalt(ohne)).not.toBe(vorbereitungInhalt(letzte));
+  });
+});
+
+// ============================================================
+//  R35 · 27.10.2026 — « Lohr Am Main » : quatre versions le même jour,
+//  alternant « zu ergänzen » et « Entwurf ». Le premier rendu calcule le
+//  brouillon SANS Akte (registre pas encore lu) : il diffère de la dernière
+//  version (qui porte l'Akte) → une version ; le registre arrive → une autre.
+//  Le suivi attend désormais le registre comme il attend le Verbrauch.
+// ============================================================
+describe("R35 — le suivi de la Checkliste attend le registre des Akten", () => {
+  const KETTE = [{ id: "d1" }];
+  const MAT = { verbrauch: [], bewegungen: [], inventar: [] };
+  const LIVE = { felder: {} };
+  const gespeichert = (e) => ({ ...e, id: "ckl-1", version: 1, erstelltAm: "2026-08-20T10:00:00.000Z" });
+  it("témoin : un brouillon sans Akte diffère d'une version avec Akte (c'est ce qui créait la version)", () => {
+    const mitAkte = gespeichert(checklisteEntwurf(bund(), { akte: "AK-2026-0042", verbrauchIndex: null }));
+    const ohneAkte = checklisteEntwurf(bund(), { akte: null, verbrauchIndex: null });
+    expect(vorbereitungInhalt(ohneAkte)).not.toBe(vorbereitungInhalt(mitAkte));
+    expect(nachfuehrEntscheid({ letzte: mitAkte, entwurf: ohneAkte, planStaende: [] }).art).toBe(NACHFUEHRUNG.NACHZIEHEN);
+  });
+  it("registre pas encore lu (null/undefined) : pas de suivi", () => {
+    expect(checklisteNachfuehrBereit({ darf: true, live: LIVE, kette: KETTE, matQuelle: MAT, aktenRegister: null })).toBe(false);
+    expect(checklisteNachfuehrBereit({ darf: true, live: LIVE, kette: KETTE, matQuelle: MAT })).toBe(false);
+  });
+  it("registre lu (même vide) et Verbrauch lu : suivi", () => {
+    expect(checklisteNachfuehrBereit({ darf: true, live: LIVE, kette: KETTE, matQuelle: MAT, aktenRegister: { eintraege: [] } })).toBe(true);
+  });
+  it("les autres gardes restent : droit, brouillon, chaîne, Verbrauch", () => {
+    const ok = { darf: true, live: LIVE, kette: KETTE, matQuelle: MAT, aktenRegister: {} };
+    expect(checklisteNachfuehrBereit({ ...ok, darf: false })).toBe(false);
+    expect(checklisteNachfuehrBereit({ ...ok, live: null })).toBe(false);
+    expect(checklisteNachfuehrBereit({ ...ok, kette: [] })).toBe(false);
+    expect(checklisteNachfuehrBereit({ ...ok, matQuelle: null })).toBe(false);
   });
 });

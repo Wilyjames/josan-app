@@ -116,7 +116,7 @@ import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/origina
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js";
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
-import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { werWort } from "../../datencenter/hausWorte.js";
+import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -704,11 +704,24 @@ export default function DokumentAnsicht({
 
   // Wortlaut 260 — une zone signée par sa personne. Le trait vient du pad ;
   // le nom, l'heure et le droit, c'est la porte qui les pose et les juge.
+  //  R35 · 27.10.2026 (Staging, Écran-Tester, L1) — « Unterschrift speichern » :
+  //  RIEN NE SE PASSAIT. Le refus de la porte s'écrivait en tête du panneau
+  //  (dokument.refus), à des écrans au-dessus du pad : au téléphone, le
+  //  Mitarbeiter ne voyait ni refus ni toast, et le compteur restait 0/2.
+  //  Une signature non enregistrée ne se tait plus jamais : le motif se dit
+  //  SOUS le pad (le trait reste), et par un toast ; sans réponse de la
+  //  porte, l'écran le dit aussi.
+  const padNein = (text) => {
+    setZeichnen((alt) => (alt ? { ...alt, fehler: text } : alt));
+    if (toast) toast(text, "warn");
+  };
   const unterschriftSpeichern = () => mitLauf(async () => {
     if (!zeichnen || !zeichnen.bild) { setRefusText(DOKUMENT_REFUS.ohne_strich); return; }
-    const r = onUnterschreiben && await onUnterschreiben(d.id,
-      { zone: zeichnen.zone, bild: zeichnen.bild, kundenName: zeichnen.kundenName });
-    if (melde(r)) return;
+    setZeichnen((alt) => (alt ? { ...alt, fehler: "" } : alt));
+    const { r, nein } = await unterschriftSpeichernAusfuehren(onUnterschreiben, d.id,
+      { zone: zeichnen.zone, bild: zeichnen.bild, kundenName: zeichnen.kundenName }, tt);
+    if (nein) { melde(r); padNein(nein); return; }
+    melde(r);
     setZeichnen(null);
     // L6 — « gespeichert » seulement sur ce que le serveur a pris : un geste en
     // file (appareil sans réseau, ou clé encore dans la file P8) se dit tel.
@@ -1657,6 +1670,8 @@ export default function DokumentAnsicht({
                         <button className="btn-ghost" disabled={laeuft} data-anker="dokument.unterschrift-abbrechen"
                           onClick={() => setZeichnen(null)}>{tt("Abbrechen")}</button>
                       </div>
+                      {zeichnen.fehler &&
+                        <div className="dka-refus" role="alert" data-anker="dokument.unterschrift-fehler">{zeichnen.fehler}</div>}
                     </div>}
                 </li>
               );
