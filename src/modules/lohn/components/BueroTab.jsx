@@ -37,7 +37,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // ne le remplace pas. Les deux écrivent le même `state:buero` par la même
 // porte, et la validation du mois ne change pas d'un octet.
 import BueroKalender from "./BueroKalender.jsx";
-import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
+import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS } from "../buero.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
@@ -57,7 +57,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
-export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null, sonderfaelle = undefined }) {
+export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null, sonderfaelle = undefined, onZiel = null }) {
   const [monat, setMonat] = useState(monthKey(new Date()));
   const [form, setForm] = useState({ maId: "", datum: "", von: "", bis: "", stunden: "", notiz: "" });
   // Wortlaut 227 : les DEUX options de saisie, dans le même onglet. « tag »
@@ -346,6 +346,8 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
   const eintraege = useMemo(() => liste.filter((e) => String(e.datum || "").slice(0, 7) === monat)
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum))), [liste, monat]);
+  // r35 W3 : les écritures du mois que personne n'a jugées — elles bloquent la clôture.
+  const offeneImMonat = useMemo(() => bueroOffeneEintraege(eintraege, monat).length, [eintraege, monat]);
   const korb = useMemo(() => ((q.data && q.data.papierkorb) || [])
     .filter((e) => String(e.datum || "").slice(0, 7) === monat), [q.data, monat]);
 
@@ -522,7 +524,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               let vermerk = null;
               try { vermerk = abschlussVermerk(await abschlussRepository.fuerMonat(monat), baustelle); }
               catch (e) { console.warn("[buero] Abschluss-Vermerk", e); }
-              const csv = bueroCsvDatev(buero, sd, monat, vermerk);
+              const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast });   // EXT-06b : Prüfliste DATEV-Personalnummer
               const zeilen = csv.trim().split("\n").length - 1;
               if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");
               const a = document.createElement("a");
@@ -728,7 +730,8 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                             try { await bueroRepository.pruefen(e.id, wer, drole || null, schreibRechte); toast && toast(tt("Validiert ✓")); }
                             catch (err) { toast && toast(err.message, "err"); }
                           }}>{tt("Validieren")}</button>
-                        : <span className="wchip red">{tt("offen")}</span>}</td>
+                        : <span className="wchip red" data-anker="lohn.buero.offen-nach-abschluss" title={geschlossen ? tt(BUERO_OFFEN_NACH_ABSCHLUSS) : undefined}>
+                            {geschlossen ? `${tt("offen")} — ${tt(BUERO_OFFEN_NACH_ABSCHLUSS)}` : tt("offen")}</span>}</td>
                     {/* ============================================================
                         04.09.2026 — LE « × » QUI DÉTRUISAIT DES HEURES PAYABLES.
                         Aucune confirmation, aucun motif, et un `filter` sec sur
@@ -874,6 +877,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                 <b className="uk-name">🔒 {tt("Monat geschlossen")} · {bAbschluss.von || "—"}
                   {bAbschluss.ts ? " · " + berlinZeit(bAbschluss.ts) : ""}</b>
               </div>
+              {/* r35 W3 : un mois fermé avant la règle peut porter des heures jamais
+                  jugées — elles ne comptent pas (photo = validé), et l'écran le DIT. */}
+              {offeneImMonat > 0 &&
+                <div className="wchip red" data-anker="lohn.buero.offen-nach-abschluss-summe" style={{ marginTop: 6 }}>
+                  ⚠ {offeneImMonat} {tt("Einträge")} {tt(BUERO_OFFEN_NACH_ABSCHLUSS)} — {tt("nicht im Monatslohn gezählt")}</div>}
               {darfSchliessen && !oeffnenOffen &&
                 <button className="linkbtn" onClick={() => setOeffnenOffen(true)}>
                   {tt("Monat wieder öffnen")}</button>}
@@ -909,8 +917,12 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   toast && toast(tt("Validiert") + `: ${n}`); }
                 catch (err) { toast && toast(err.message, "err"); }
               }}>✓ {tt("Alle Einträge des Monats validieren")}</button>
+              {darfSchliessen && offeneImMonat > 0 &&
+                <span className="wchip red" data-anker="lohn.buero.schliessen-offen">
+                  {offeneImMonat} {tt(BUERO_OFFEN_TEXT)}</span>}
               {darfSchliessen &&
-              <button className="btn-mini" onClick={async () => {
+              <button className="btn-mini" disabled={offeneImMonat > 0}
+                title={offeneImMonat > 0 ? `${offeneImMonat} ${tt(BUERO_OFFEN_TEXT)}` : undefined} onClick={async () => {
                 // 03.09.2026, R05/A3 : l'en-tête disait « une clôture de mois ne
                 // se rouvre pas ». Elle se rouvre depuis le 02.09 — avec un
                 // motif, et la porte est juste au-dessus. Le mot reste exigé :

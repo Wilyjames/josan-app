@@ -1076,7 +1076,26 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
     sammelverantwortlicher: null,
     verlauf: [{ von: null, nach: Z_ENTWURF, am: jetzt || null, wer: txt(von) || null, grund: txt(grund) || null }],
   });
+  // R35 · 28.10.2026 (Koordinator, décision 1) — LA LIBÉRATION SUIT QUAND AUCUNE
+  // PFLICHTANGABE N'A BOUGÉ. Une version neuve (le plan a changé) perdait la
+  // libération du LN-Management : le MA retombait sur « pflicht_vor_unterschrift »
+  // devant un LN que personne n'avait à relibérer. Quand les Pflichtangaben
+  // ouvertes de vN et de vN+1 sont EXACTEMENT les mêmes (champ, libellé, motif),
+  // la libération passe sur vN+1, au nom de qui l'a donnée, et le Verlauf le dit.
+  // Une Pflichtangabe changée demande une libération neuve (la phrase du refus
+  // nomme qui libère : unterschriftSpeichern.js#FREIGABE_DURCH_LN).
+  const frei = letzteFreigabe(d);
+  if (frei && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {
+    const text = `Freigabe übernommen aus v${d.version}`;
+    neu.entscheidungen = [{ ...frei, version: neu.version, grund: frei.grund ? `${text} — ${frei.grund}` : text }];
+    neu.verlauf = [...neu.verlauf, { von: Z_ENTWURF, nach: Z_ENTWURF, am: jetzt || null, wer: frei.von, grund: text }];
+  }
   return { dokument: { ...neu, zustand: offenePflicht(neu).length ? Z_ZU_ERGAENZEN : Z_ENTWURF } };
+}
+
+/** Les Pflichtangaben ouvertes d'un document, sous une forme comparable. */
+function pflichtSpur(dok) {
+  return JSON.stringify(offenePflicht(dok).map((z) => [txt(z.feld), txt(z.label), txt(z.grund)]));
 }
 
 /** La chaîne complète d'une racine, de la version 1 à la dernière. */

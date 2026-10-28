@@ -1,5 +1,5 @@
 import { clean, slug } from "./format.js";
-import { sGet, sSet, istKollision } from "./storage.js";
+import { sGet, sSet, istKollision, istVerweigert } from "./storage.js";
 import { verlaufAkteur } from "./verlauf.js";
 import { istProfil } from "./roles.js";
 
@@ -25,13 +25,22 @@ import { istProfil } from "./roles.js";
 // (geo:* = « qui lit écrit » pour un profil Dispo, trg_15 refuse le MA) :
 // une session dont le profil n'est pas un profil Dispo garde la valeur en
 // mémoire ; hors session, la garde se tait (même règle que torWache).
+//
+// R3.5 · 28.10.2026 (Prod-Rundgang 3.4, Schreibsperre : 45 Wiederholungen) —
+// un refus DE DROIT parke la session : plus aucune clé de cache n'est tentée
+// (même règle que `istVerweigerung` des Wächter), rechargement compris
+// (sessionStorage). Le cache reste en mémoire (GEO). storage.js ne met plus
+// ces clés en file (CACHE_WARTET_NICHT) : pas de rejeu, pas de tempête.
 export const GEO_VERSUCHT = new Set();
+const GEPARKT_KEY = "josan:geo:cache-verweigert";
+const geparkt = () => { try { return sessionStorage.getItem(GEPARKT_KEY) === "1"; } catch { return false; } };
 function cacheSchreiben(key, wert) {
   const akteur = verlaufAkteur();
   if (akteur && akteur.drole && (akteur.drole === "mitarbeiter" || !istProfil(akteur.drole))) return;
-  if (GEO_VERSUCHT.has(key)) return;
+  if (GEO_VERSUCHT.has(key) || geparkt()) return;
   GEO_VERSUCHT.add(key);
   sSet(key, wert).catch((e) => {
+    if (istVerweigert(e)) { try { sessionStorage.setItem(GEPARKT_KEY, "1"); } catch { /* sans disque : GEO_VERSUCHT tient la page */ } }
     if (!istKollision(e)) console.warn("[geo] cache", key, e && e.message);
   });
 }

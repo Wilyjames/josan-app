@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  AGENT LOHNKERN · 02.09.2026 — L'ARRONDI « EURO » ROMPT LA SOUSTRACTION.
 //
@@ -48,7 +49,7 @@ const monat = (rundung) => berechneLohnMonat({
 
 /** Les colonnes d'une ligne du CSV du mois, par leur nom d'en-tête. */
 const csvZeile = (csv, i) => {
-  const zeilen = csv.trim().split("\n");
+  const zeilen = csv.trim().split(/\r?\n/);
   const kopf = zeilen[0].split(";");
   const felder = zeilen[i].split(";");
   const o = {};
@@ -81,11 +82,11 @@ describe("LOHNKERN · l'arrondi à l'euro et le montant à virer", () => {
   it("régime euro : sur chaque ligne du CSV, Brutto − Abzuege + Rundung = Auszahlung", () => {
     const csv = csvMonat(mitAbzuegen(monat("euro"), new Map()), SD, null);
     const z = csvZeile(csv, 1);
-    expect(z.Abzuege).toBe("0.00");
-    expect(z.Brutto).toBe("100.50");
-    expect(z.Auszahlung).toBe("101.00");
-    expect(z.Rundung).toBe("0.50");
-    expect(+z.Auszahlung).toBeCloseTo(+z.Brutto - +z.Abzuege + +z.Rundung, 2);
+    expect(z.Abzuege).toBe("0,00");
+    expect(z.Brutto).toBe("100,50");
+    expect(z.Auszahlung).toBe("101,00");
+    expect(z.Rundung).toBe("0,50");
+    expect(+z.Auszahlung.replace(",", ".")).toBeCloseTo(+z.Brutto.replace(",", ".") - +z.Abzuege.replace(",", ".") + +z.Rundung.replace(",", "."), 2);
   });
 
   // SAIN — sans arrondi, la soustraction et la somme tiennent.
@@ -94,7 +95,7 @@ describe("LOHNKERN · l'arrondi à l'euro et le montant à virer", () => {
     const addition = mit.rows.reduce((s, A) => s + A.auszahlung, 0);
     expect(mit.summe.auszahlung).toBeCloseTo(addition, 2);
     const z = csvZeile(csvMonat(mit, SD, null), 1);
-    expect(+z.Auszahlung).toBeCloseTo(+z.Brutto - +z.Abzuege, 2);
+    expect(+z.Auszahlung.replace(",", ".")).toBeCloseTo(+z.Brutto.replace(",", ".") - +z.Abzuege.replace(",", "."), 2);
   });
 
   // SAIN — une retenue plus grande que le mois donne un négatif, et se voit.

@@ -66,6 +66,9 @@ describe("R3.4 · Lese-Aufrufe", () => {
     expect(istLeseFunktion("andere", { action: "list" })).toBe(false);
     expect(istLeseRpc("app_state_eigen_schreiben")).toBe(false);
     expect(istLeseRpc("glocke_senden")).toBe(false);
+    // R3.5 · EXT-13 : le lecteur versionné est nommé (VOLATILE_LESER), le Rundgang ne le compte pas
+    expect(istLeseRpc("kv_tabellen_lesen_versioniert")).toBe(true);
+    expect(rpcsDerApp()).toContain("kv_tabellen_lesen_versioniert");
   });
 
   it("④ benannte Ausnahmen: geo einmal je Schlüssel und Ladung, Kaskade nur beim Start, sonst zählt es", () => {

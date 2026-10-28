@@ -77,11 +77,14 @@ function von(tabelle) {
   };
   return b;
 }
+// R3.5 · 28.10.2026 (perf login) : les paramètres text[]/bigint[] de la porte (kv_tabellen_lesen*) partent en tableau,
+// comme PostgREST les convertit — en texte JSON, Postgres les refusait (« malformed array literal »).
+const TEXT_ARRAYS = new Set(["p_keys", "p_versionen", "p_wurzeln"]);
 function rpc(name, args) {
   const lauf = async () => {
     const ks = Object.keys(args || {});
     const r = await sql(`select * from public.${name.replace(/[^a-z0-9_]/gi, "")}(${ks.map((k, i) => `${k} => $${i + 1}`).join(",")})`,
-      ks.map((k) => (args[k] != null && typeof args[k] === "object" ? JSON.stringify(args[k]) : args[k])));
+      ks.map((k) => (TEXT_ARRAYS.has(k) && Array.isArray(args[k]) ? args[k] : args[k] != null && typeof args[k] === "object" ? JSON.stringify(args[k]) : args[k])));
     G.protokoll.push({ rpc: name, key: args && args.p_key, status: r.error ? status(r.error) : 200, fehler: r.error && r.error.message });
     if (r.error) return { data: null, error: r.error, status: status(r.error) };
     const zeilen = r.rows;

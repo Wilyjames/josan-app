@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  TEST 48 · DÉFAUT n°230 — LE STUNDENZETTEL ET LA PORTE DE PAIE
 //  NE DISAIENT PAS LE MÊME EURO.
@@ -140,8 +141,8 @@ describe("n230 KETTE — le Stundenzettel, la porte de paie et le Verlauf disent
     expect(dz.find((z) => z.bezeichnung === "Sonntagszuschlag").betrag).toBe(SZ_LINIE);
     expect(geldLinie(dz.reduce((s, z) => s + z.betrag, 0))).toBe(row.brutto);
     // le fichier lui-même, tel que le Steuerberater le relit
-    expect(csvDatev(res, SD)).toContain(";Sonntagszuschlag;5.63;50.63");
-    expect(csvMonat(res, SD)).toContain(";67.51;0.00;202.51;");
+    expect(csvDatev(res, SD)).toContain(";Sonntagszuschlag;5,63;50,63");
+    expect(csvMonat(res, SD)).toContain(";67,51;0,00;202,51;");
   });
 
   it("LE DÉFAUT, aux deux bouts : le Nachweis et la paie ne se séparent plus d'un centime", () => {

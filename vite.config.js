@@ -30,6 +30,35 @@ export default defineConfig({
   optimizeDeps: { entries: ['index.html'] },
 
   // ----------------------------------------------------------------
+  //  R3.5 · 28.10.2026 (perf login, Staging : menu à 7–9 s, banc à 2,5 s).
+  //  Mesuré (boot-bank, statiques sous le modèle réseau 250 ms / 2 Mo/s /
+  //  6 connexions) : le découpage par défaut servait 134 morceaux AVANT le
+  //  menu (177 jusqu'au repos, 4,0 Mo gz) — chacun un aller-retour, en
+  //  cascade d'imports. Menu à 8,7–9,6 s. Trois groupes :
+  //    · start   — ce que l'entrée charge d'office ($initial) ;
+  //    · vendor  — node_modules partagés par ≥ 2 morceaux ;
+  //    · geteilt — src partagé par ≥ 2 morceaux (l'app, que AuthGate
+  //                précharge déjà pendant la connexion).
+  //  Mesuré après : 13 requêtes statiques, même 4,0 Mo gz, menu à 2,6 s,
+  //  formulaire de connexion inchangé (0,99 s). Les écrans à la demande
+  //  restent à la demande ; `chunkFehler.js` ne dépend d'aucun nom.
+  //  Banc : src/__tests__/r35-chunk-gruppen.test.js
+  // ----------------------------------------------------------------
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'start', tags: ['$initial'], priority: 30 },
+            { name: 'vendor', test: /node_modules/, priority: 20, minShareCount: 2 },
+            { name: 'geteilt', test: /\/src\//, priority: 10, minShareCount: 2 },
+          ],
+        },
+      },
+    },
+  },
+
+  // ----------------------------------------------------------------
   //  DEFAUT n°271 — le banc rougissait sous contention, sur un fichier
   //  different a chaque course.
   //

@@ -29,7 +29,7 @@
 import { clean } from "../../lib/format.js";
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
-import { LOHNART_GRUNDLOHN, lohnStamm } from "../../lib/lohn.js";
+import { LOHNART_GRUNDLOHN } from "../../lib/lohn.js";
 // BEFUND LNS-005 : le numéro du VMA vient de la table des Lohnarten de la
 // maison — cette porte le LIT, elle ne le décide pas (n°292).
 import { VMA_LOHNART } from "../../lib/lohnarten.js";
@@ -762,7 +762,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     }
     if (!(echt && echt.has(row.baustelle))) {
       row.kraftstoffCt += ct(fuelBy[e.id]);
-      tagBuchen(row, eTag, ct(fuelBy[e.id]));
+      tagBuchen(row, eTag, ct(fuelBy[e.id])); if (ct(fuelBy[e.id])) (row._herkunft = row._herkunft || []).push({ id: "schaetzung:" + e.id, spalte: "kraftstoff", kategorie: "kraftstoff", label: "Kraftstoff-Schätzung (km × Verbrauch × Preis)", quelle: "schaetzung", datum: eTag || null, betrag: eur2(ct(fuelBy[e.id])) });   // EXT-01 : la cellule Kraftstoff nomme aussi son estimation (Herkunft = cellule)
     }
     // BEFUND LNS-001 : la part EXACTE de l'Einsatz s'accumule, elle ne
     // s'arrondit pas ici. L'arrondi tombe une seule fois, plus bas.
@@ -1032,7 +1032,7 @@ export function bucheKostenPosition(zeile, kategorie, betragCt, kp = null) {
     if (!zeile._herkunft) zeile._herkunft = [];
     zeile._herkunft.push({ id: kp.id || null, spalte: spalte.slice(0, -2), kategorie: kat,
       label: kostenPositionLabel(kp), quelle: clean(kp.quelle) || (kp.eigen ? "eigene" : null),
-      datum: clean(kp.datum).slice(0, 10) || null, betrag: eur2(betragCt) });
+      datum: clean(kp.datum).slice(0, 10) || null, betrag: eur2(betragCt), fahrzeug: (kp.fahrzeugAnteil && kp.fahrzeugAnteil.baustelle) ? kp.fahrzeugAnteil : null });   // EXT-01 : la part d'un véhicule dit son véhicule et ses jours (fuhrpark/kostenAnteil.js)
   }
 }
 
@@ -1920,42 +1920,19 @@ export function kostenQuelleLabel(kp) {
 }
 
 // ============================================================
-//  28.10.2026 · EXT-06 · BEFUND E06-1 — LE DATEV-LOHN DE LA STATISTIK SORTAIT
-//  SANS PERSONALNUMMER.
+//  28.10.2026 · EXT-06b · E06-3 (Inhaber-Entscheid, Koordinator #23) — LE
+//  DATEV-LOHN DE LA STATISTIK NE SE FABRIQUE PLUS ICI.
 //
-//  Mesuré sur le monde VT2609 (15 hommes, novembre et décembre) : les lignes
-//  étaient bâties dans `StatistikBereich.jsx` avec `{ name, stunden, brutto }`
-//  et rien d'autre ; `datevLohnCsv` écrivait donc une colonne
-//  « Personalnummer » vide sur les quinze lignes. Le Steuerberater range un
-//  homme sous ce numéro — un fichier qui ne le porte pas ne se rapproche de
-//  rien.
-//
-//  Le numéro est celui que le DATEV du Lohn-Monat écrit déjà
-//  (`lohn/logic.js#datevZeilen`) : `lohnStamm` (fiche vivante, puis registre
-//  des départs), puis `personalnr || id || nom`. Les deux fichiers rangent
-//  donc le même homme sous la même clé. Le calcul des montants, lui, est
-//  celui d'avant, déplacé tel quel hors du JSX pour être testable.
-//  `mindest` = `mindestAusGeld(G, { imZeitraum }).jeName`, apporté par
-//  l'appelant (la paie reste la seule autorité du plancher).
+//  Il recalculait la paie par le moteur d'argent et oubliait les absences
+//  payées (E06-1/E06-3 : 3 832,00 € contre 5 012,80 € au Lohn-Monat). La
+//  maison n'a plus qu'UN export DATEV-Lohn, celui du Lohn-Monat ; le bouton
+//  de la Statistik y conduit. Cette fonction dit OÙ : la vue, l'onglet et le
+//  mois. Hors période « Monat », aucun mois n'est deviné : `null`.
+//  (`datevLohnZeilenAusGeld`, du 28.10 matin, est retirée avec son calcul.)
 // ============================================================
-/** Lignes du DATEV-Lohn de la Statistik : `[{ personalnummer, name, stunden, brutto }]`,
- *  triées par nom. `imZeitraum(date)` borne la période affichée. */
-export function datevLohnZeilenAusGeld(G, sd, { imZeitraum = null, mindest = null } = {}) {
-  const perName = {};
-  const zeile = (n) => perName[n] || (perName[n] = { name: n, stunden: 0, brutto: 0 });
-  for (const e of (G && G.all) || []) {
-    const n = e && e.name; if (!n) continue;
-    if (!(e.wirk && e.wirk.zaehlt)) continue;   // Storniert / Ausfall unbezahlt : 0 h, pas des heures fantômes
-    if (imZeitraum && !imZeitraum(e.date)) continue;   // la période affichée, pas all-time
-    const p = zeile(n);
-    p.stunden += (e.net || 0) / 60;
-    p.brutto += (G.lohnBy && G.lohnBy[e.id]) || 0;
-  }
-  for (const [n, eur] of Object.entries(mindest || {})) zeile(n).brutto += eur;   // A (26.10) : la ligne Mindestlohn de la paie
-  return Object.values(perName)
-    .map((p) => {
-      const ma = (lohnStamm(sd || {}, p.name) || {}).ma || {};
-      return { personalnummer: ma.personalnr || ma.id || p.name, ...p };
-    })
-    .sort((a, b) => a.name.localeCompare(b.name));
+/** La cible du bouton « DATEV Lohn → Lohn-Monat », ou `null` hors période Monat. */
+export function datevLohnZiel(periode, von) {
+  const m = /^(\d{4}-\d{2})-\d{2}$/.exec(String(von || ""));
+  if (periode !== "monat" || !m) return null;
+  return { view: "lohnauto", tab: "monat", monat: m[1] };
 }

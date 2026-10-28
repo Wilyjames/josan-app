@@ -293,12 +293,12 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentationen",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/dokumentation/repository.js:1180"
      },
      {
       "was": "état final",
-      "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:375) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
+      "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:386) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
      }
     ]
    },
@@ -328,12 +328,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumentationen",
       "clefQuelle": "src/modules/dokumentation/repository.js:1180"
      },
-     "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:375) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
+     "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:386) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1552) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
     }
    ],
    "deckt": [
@@ -1777,7 +1777,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentation_regeln",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/dokumentation/repository.js:974"
      },
      {
@@ -1814,7 +1814,7 @@
      "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
      "quelle": "src/lib/storage.js:329",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumentation_regeln",
       "clefQuelle": "src/modules/dokumentation/repository.js:974"
@@ -2423,7 +2423,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -2460,7 +2460,7 @@
      "motif": "Dieses Dossier ist bereits geschlossen.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:113",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -2778,7 +2778,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
@@ -2813,7 +2813,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
@@ -3113,7 +3113,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:qm_freigaben",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
      },
      {
@@ -3148,7 +3148,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:qm_freigaben",
       "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
@@ -6336,7 +6336,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:qm_freigaben",
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"
      },
      {
@@ -6371,7 +6371,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "quelle": "src/supabase.js:375",
+      "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:qm_freigaben",
       "clefQuelle": "src/modules/projekte/qmFreigabe.js:189"

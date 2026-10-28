@@ -1,3 +1,4 @@
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers de paie écrivent désormais Dezimalkomma + CRLF : découpe des lignes (/\r?\n/), littéraux décimaux et lecture des nombres nachgezogen ; aucune zusicherung retirée ni affaiblie.
 // ============================================================
 //  30.09.2026 · PHASE E, MISSION E2 — LE BANC DE CHAÎNE.
 //
@@ -91,9 +92,9 @@ describe("E2 KETTE ① à ⑤ — les mêmes HEURES sur les cinq surfaces", () =
 
   it("l'export porte les mêmes heures décimales", () => {
     // La colonne « Netto-Stunden » du CSV du mois, sur la ligne du salarié.
-    const ligne = m.csv.trim().split("\n").find((l) => l.includes(MA.name));
+    const ligne = m.csv.trim().split(/\r?\n/).find((l) => l.includes(MA.name));
     expect(ligne, "le CSV nomme l'homme").toBeTruthy();
-    expect(ligne, "et ses huit heures").toMatch(/;8\.00;/);
+    expect(ligne, "et ses huit heures").toMatch(/;8,00;/);
   });
 
   it("et le compte-temps se comporte comme un compte-temps : 8 h sur 168 h dues", () => {
@@ -119,8 +120,8 @@ describe("E2 KETTE ① à ⑤ — le MÊME euro sur les cinq surfaces", () => {
 
   it("le DATEV et le CSV portent le même euro, au centime", () => {
     expect(datevSumme, "somme des lignes DATEV").toBe(ATTENDU_EURO);
-    const ligne = m.csv.trim().split("\n").find((l) => l.includes(MA.name));
-    expect(ligne).toMatch(/120\.00/);
+    const ligne = m.csv.trim().split(/\r?\n/).find((l) => l.includes(MA.name));
+    expect(ligne).toMatch(/120,00/);
   });
 
   it("et la divergence, posée entre les cinq, dit « einig »", () => {
@@ -159,8 +160,8 @@ describe("E2 KETTE ⑥ — la Kondition datée traverse les cinq surfaces", () =
     expect(m.res.rows[0].brutto).toBe(132);          // 8 × 16,50
     expect(m.karte.brutto).toBe(132);
     expect(m.nw.lohnkosten.gesamt).toBe(132);
-    const ligne = m.csv.trim().split("\n").find((l) => l.includes(MA.name));
-    expect(ligne).toMatch(/132\.00/);
+    const ligne = m.csv.trim().split(/\r?\n/).find((l) => l.includes(MA.name));
+    expect(ligne).toMatch(/132,00/);
   });
 
   it("et les deux mois lus dans le MÊME tirage ne se contaminent pas", () => {

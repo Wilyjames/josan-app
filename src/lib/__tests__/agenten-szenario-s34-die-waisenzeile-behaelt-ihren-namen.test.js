@@ -61,7 +61,9 @@ describe("S34 ① — le départ inscrit son JOUR, et rien d'autre ne bouge", ()
     // pour que le moindre champ de plus, demain, refasse rougir ce banc.
     expect(austritte(neu)["p-a2-ma2"]).toEqual({
       name: "Grzegorz Wójcik", datum: "2026-09-21",
-      personalnr: "", steuerklasse: "", vertrag: "",
+      // 28.10.2026 · EXT-06b (Koordinator #23) : le champ de plus est VOULU — le numéro DATEV
+      // (`datevPersonalnr`, seul lu par le fichier) part avec l'homme, comme sa Personalnummer.
+      personalnr: "", datevPersonalnr: "", steuerklasse: "", vertrag: "",
       satz: { std: 16.2, zusaetze: { "150 SA": 2 } },
     });
   });

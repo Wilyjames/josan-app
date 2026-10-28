@@ -25,6 +25,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // gestes NEUFS de cet écran touchent des euros : ils s'effacent quand
 // `SCHREIB_BEREICHE.unterkunft` dit non. La lecture, elle, ne change pas.
 import { darfSchreiben } from "../../../lib/roles.js";
+import { vertraegeAusHausdaten, vertragZurFiche } from "../anlegenMitVertrag.js";
 
 const FORM_LEER = { unterkunftId: "", partner: "", von: "", bis: "", betrag: "",
   nebenkosten: "", kaution: "", zyklus: "monatlich", kuendigungsfristTage: "" };
@@ -100,6 +101,15 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
       await unterkunftVertragRepository.stornieren(v.id, a.text, akteur, ruf);
       delete stornoRufRef.current[v.id];
       toast && toast(tt("Vertrag storniert — bleibt dokumentiert."));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  // R35 · U4-Altbestand — le bail de la fiche devient une ligne par CE geste
+  // seulement (clef `uk-anlage:<id>` : un second clic rend la même ligne).
+  const ausHausdaten = vertraegeAusHausdaten(unterkuenfte, vertraege);
+  const uebernehmen = async (u) => {
+    try {
+      await vertragZurFiche(u, u, akteur, vertraege);
+      toast && toast(tt("Vertrag angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const planErzeugen = async (v) => {
@@ -242,6 +252,17 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
           <span className="sec-t">{tt("VERTRÄGE")} ({vertraege.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. Sein Betrag (Miete + Nebenkosten) macht das Soll des Monats; die Kündigungsfrist rechnet die Deadline aus, bevor sie verstreicht.")}</div>
+          {ausHausdaten.map(({ unterkunft: u, vorschlag: x }) => (
+            <div key={"hausdaten-" + u.id} className="uk-karte uk-karte-dim" data-anker="verwaltung-unterkunft-vertrag-aus-hausdaten" data-id={u.id}>
+              <div className="uk-kopf">
+                <b className="uk-name">🏠 {u.name || u.id}</b>
+                <span className="wchip amber">{tt("aus Hausdaten (kein Vertrag angelegt)")}</span>
+              </div>
+              <div className="uk-fakten">{euro(x.betrag)} / {tt("Monat")} · {x.von}{x.bis ? " – " + x.bis : ""}{x.partner ? " · " + x.partner : ""}</div>
+              {darfIchSchreiben && <div className="fakt">
+                <button className="btn" data-anker="verwaltung-unterkunft-vertrag-uebernehmen" onClick={() => uebernehmen(u)}>{tt("Als Vertrag übernehmen")}</button>
+              </div>}
+            </div>))}
           {vertraege.map((v) => {
             const haus = hausVon(v.unterkunftId);
             const deadline = kuendigungsDeadline(v);

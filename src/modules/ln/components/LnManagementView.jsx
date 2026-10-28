@@ -33,7 +33,7 @@ import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
-import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert } from "../logic.js";
+import { LN_STATUS_META, quelleMeta, lnFehltGesamt, lnRecAkzeptiert } from "../logic.js"; import LnEinreichungen from "./LnEinreichungen.jsx"; import { lnEinreichungen } from "../lnTafelStand.js";
 import {
   ABLEHNUNG_GRUENDE, reZuordnungZiele, telHref, mailHref, verlaufMeta, grundLabel,
   wochenTage, boxenImZeitraum, boxenNachAnr, anrDerBoxen,
@@ -47,6 +47,7 @@ import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anha
 import { lnEntscheider } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
+import { verlaufVermerk } from "../rechnung.js";
 import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
 // 29.09.2026 · Z4 (clause 226) — l'onglet « Präsenz » ouvre le MÊME écran que
@@ -159,7 +160,7 @@ export default function LnManagementView(props) {
   //  carte a l'ecran et la marque — un surlignage qui s'eteint tout seul,
   //  pour ne pas rester allume sur une decision deja prise.
   // ------------------------------------------------------------
-  const [fokusKey, setFokusKey] = useState("");
+  const [fokusKey, setFokusKey] = useState(""); const [boxLaeuft, setBoxLaeuft] = useState(null);   // EXT-02b L4 : la box dont la confirmation est en route
   const [zielT, setZielT] = useState(null);
   const fokusRef = useRef(null);
   // AUDIT 06.08 (JOSAN-P1-016) — n°110(b) promet « X Schichten ohne LN » AU
@@ -944,14 +945,14 @@ export default function LnManagementView(props) {
         {box.needsLn && boxHatUpload(box) &&
           <div className="ln-panel" style={{ borderColor: C.prim }}>
             <div className="ln-panel-t">🗓 {tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
-            <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div>
+            <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />
             <div className="rowbtns no-print">
               {/* BUGS-947 S155-1 : le hook toaste déjà son propre refus, mais
                   la porte peut jeter avant lui — sans ce `.catch`, le rejet
                   partait en `unhandledrejection`. */}
-              <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key}
-                onClick={() => Promise.resolve(mgmt.boxAkzeptieren(box))
-                  .catch((err) => toast && toast(err.message, "err"))}>✓ {tt("Vorschlag akzeptieren")}</button>
+              <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
+                disabled={boxLaeuft === box.key} aria-busy={boxLaeuft === box.key} onClick={() => { setBoxLaeuft(box.key); Promise.resolve(mgmt.boxAkzeptieren(box))
+                  .catch((err) => toast && toast(err.message, "err")).finally(() => setBoxLaeuft(null)); }}>{boxLaeuft === box.key ? `⏳ ${tt("Wird bestätigt …")}` : `✓ ${tt("Vorschlag akzeptieren")}`}</button>
               <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}>🗓 {tt("Manuell zuordnen")}</button>
               <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}>🗓 {tt("Zeitraum auf alle Baustellen")}</button>
               <button className="btn-mini" onClick={() => anrStart(box)}>🔑 {tt("Nach A-Nummer")}</button>
@@ -1190,7 +1191,7 @@ export default function LnManagementView(props) {
       <div className="plan-toolbar no-print">
         <div className="seg2 wrap ln-reiter" ref={reiterRef}>
           <button className={seg === "zeitraum" ? "on" : ""} onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
-            {boxBilanz.ohneLn > 0 && <span className="seg-badge">{boxBilanz.ohneLn}</span>}</button>
+            {boxBilanz.ohneLn > 0 && <span className="seg-badge" title={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`} aria-label={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`}>{boxBilanz.ohneLn}</span>}</button>
           <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
           {/* 29.09.2026 · Z4, clause 232 — L'ANCRE, PARCE QUE CETTE PORTE EST
               MESURÉE. Les quatre autres entrées de la Zeiterfassung en portent
@@ -1202,10 +1203,10 @@ export default function LnManagementView(props) {
             onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
           <button className={seg === "rechnung" ? "on" : ""} onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
             {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
-              <span className="seg-badge">{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
+              <span className="seg-badge" title={`${(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)} ${tt("Rechnungen zu bestätigen")}`} aria-label={`${(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)} ${tt("Rechnungen zu bestätigen")}`}>{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
           <button className={seg === "tankbelege" ? "on" : ""} onClick={() => setSeg("tankbelege")}>{tt("Tankbelege")}
             {tankbelege.filter((b) => !b.zugeordnet).length > 0 &&
-              <span className="seg-badge">{tankbelege.filter((b) => !b.zugeordnet).length}</span>}</button>
+              <span className="seg-badge" title={`${tankbelege.filter((b) => !b.zugeordnet).length} ${tt("Tankbelege ohne Zuordnung")}`} aria-label={`${tankbelege.filter((b) => !b.zugeordnet).length} ${tt("Tankbelege ohne Zuordnung")}`}>{tankbelege.filter((b) => !b.zugeordnet).length}</span>}</button>
           {/* UPDATE 5 · 29.09.2026 (clause 219) — l'écran n°6 de la section 5.
               Une entrée NEUVE dans le bandeau de cet écran ; aucune des neuf
               existantes n'est retirée, renommée ni fondue (n°60). */}
@@ -1526,6 +1527,8 @@ export default function LnManagementView(props) {
                   d.sammel && (d.baustellen || []).length && (d.baustellen || []).join(", "),
                   d.sammel && (d.empfaenger || []).length && `→ ${(d.empfaenger || []).join(", ")}`,
                   d.art === "tankbeleg" && "Tankbeleg",
+                  // 28.10.2026 · EXT-05b — « nach Abschluss zugeordnet » (Inhaber).
+                  verlaufVermerk(d),
                 ].filter(Boolean).join(" · ");
                 return (
                   <div key={v.id} className="ln-vrow">

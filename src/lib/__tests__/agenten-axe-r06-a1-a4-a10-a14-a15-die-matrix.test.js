@@ -76,7 +76,7 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       expect(ansichtenVon(p)).toContain("konto");
     }
     const sehenDiagnose = PROFILE.filter((p) => ansichtenVon(p).includes("diagnose"));
-    expect(sehenDiagnose).toEqual(["master"]);
+    expect(sehenDiagnose).toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
     expect(istAdmin("chefin")).toBe(true);           // 161 : voller Zugriff wie Master…
     expect(ansichtenVon("chefin")).not.toContain("diagnose"); // …sauf la limite nommee
   });
@@ -139,7 +139,7 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // avec EXACTEMENT les profils qui ecrivaient deja de fait (les listes
       // DARF_LN/DARF_RECH/DARF_TANK/DARF_FOTO de BaustellenPostfach.jsx et les
       // categories de datencenter/logic.js). Ses deux ecrans d'ecriture :
-      dateien: ["postfach", "datencenter"],
+      dateien: ["postfach", "datencenter"], stammdaten_import: ["stamm"],   // r35 (28.10.2026, Inhaber) : l import Excel/SharePoint vit dans les Stammdaten
       // 04.09.2026, ronde 7 — LES SEIZIEME ET DIX-SEPTIEME DOMAINES. Deux
       // droits vivaient encore en listes ecrites en dur a cote de leur porte,
       // exactement la dette que le §14.2 refuse :
@@ -601,7 +601,7 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // DB ». Le domaine garde la Mappe seule (perimetre, constats a la main,
     // Gleissicherung saisie) et aucun effet ; master, chefin, qm.
     // 27.10.2026 (W4, A14) : cinquante-deux, + `checkliste_abzeichnen` (Note 29, « QM behält seine Kontrollen »).
-    expect(BEREICHE.length).toBe(53);  // 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
+    expect(BEREICHE.length).toBe(54);  // 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
     expect(BEREICHE).toContain("checkliste_abzeichnen");
     expect(BEREICHE).toContain("audit_mappe");
     expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
@@ -696,9 +696,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // du jour : « il les recoit et les bearbeiten sous le controle du
     // Qualitätsmanager. »
     // 08.10.2026, clause 396 : cinquante depuis `audit_mappe` (l Audit-Mappe).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(53);  // +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(54);  // + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
     // Les deux qui ecrivent PARTOUT sont donc a 50, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 53).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 54).map((a) => a.profil)).toEqual(["master", "chefin"]);   // r35 : 54
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois

@@ -250,7 +250,11 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑮ LES TROIS PANNEAUX du profil — Unterkunft, Fahrgemeinschaft, Fahrzeug", () => {
     expect(APP).toMatch(/function MaUnterkunftPanel\(\{me,name,toast,nurLesen=false\}\)/);
-    expect(APP).toMatch(/function MaFahrgemeinschaftPanel\(\{me,name,toast,nurLesen=false\}\)/);
+    // EXT-02 · 28.10.2026 (PR #11) — le panneau reçoit aussi `weeks=null` (le hint
+    // « Plan geändert, Fahrt wird geprüft », lecture seule). Ce qui est gardé ici
+    // ne change pas : `nurLesen` reste là, faux par défaut ; une prop de plus,
+    // défaut `null`, peut le suivre.
+    expect(APP).toMatch(/function MaFahrgemeinschaftPanel\(\{me,name,toast,nurLesen=false(,[A-Za-z]+=null)*\}\)/);
     expect(APP).toMatch(/function MaFahrzeugPanel\(\{me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false\}\)/);
     // le protocole de véhicule se SIGNE : il ne s'ouvre plus par le lien QR non plus
     expect(APP).toMatch(/if\(!fzDeepId\|\|fp\.laedt\|\|nurLesen\)return;/);

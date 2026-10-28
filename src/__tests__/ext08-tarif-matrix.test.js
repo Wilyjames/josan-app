@@ -104,7 +104,10 @@ describe("EXT-08 · Charte 4B : Klassen in styles.js, kein festes Weiß, kein !i
     expect(css).toContain(".table-scroll.tarif-matrix thead th,.table-scroll.tarif-matrix .tbl td.b:first-child{background:var(--flaeche)}");
     expect(css).toContain(".tarif-matrix .tarif-zahl{text-align:right;font-variant-numeric:tabular-nums}");
     // Die Ecke (oben und links klebend) über den Kopfzellen : .table-scroll thead th hat z-index 2.
-    expect(css).toContain(".table-scroll.tarif-matrix thead th:first-child,.table-scroll .tbl.loehne thead th:first-child{z-index:3}");
+    // 28.10.2026 · EXT-06 3.5.1 : le coin monte à 4 — au Tablett (styles/tablet.js) les têtes sont à 3 et ce
+    // sélecteur, plus spécifique, ramenait le coin à leur niveau (matrix-bank : « Kopfzellen laufen über die Ecke »
+    // à 1024/768 px). La promesse reste : le coin au-dessus des têtes.
+    expect(css).toContain(".table-scroll.tarif-matrix thead th:first-child,.table-scroll .tbl.loehne thead th:first-child{z-index:4}");
     expect(css).toMatch(/@media\(max-width:1024px\)\{\.tarif-matrix \.inp\.cell,\.tarif-matrix \.linkbtn,\.tarif-matrix \.edp-del\{min-height:44px\}/);
   });
   it("keine feste Farbe, kein !important, keine Backticks im Kommentar", () => {

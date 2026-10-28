@@ -286,7 +286,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     expect(wa.length).toBeGreaterThanOrEqual(492);
     for (const p of wa) {
       const g = p.geste;
-      expect(g.erwartet.ergebnis, g.id).toBe("refus");
+      expect(g.erwartet.ergebnis, g.id).toBe(g.erwartet.still && /R3\.3 P2/.test(g.erwartet.still.grund) ? "still" : "refus");   // r35 (28.10.2026, Inhaber) : la porte SILENCIEUSE attend « still », rien écrit (kontrollen.mjs, fin) ; le motif de la garde reste exigé ci-dessous
       if (p.bereich && g.akteur.profil !== "mitarbeiter") {
         expect(darfSchreiben(p.bereich, drole(g.akteur.profil)), `${g.id} : ${g.akteur.profil} a le droit ${p.bereich}`).toBe(false);
         expect(g.erwartet.motif).toBe(wacheMotif(drole(g.akteur.profil), bereichVon(p.bereich).label));

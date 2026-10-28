@@ -604,7 +604,7 @@ export const AKTION_LABEL = {
   kosten_geloescht: "Kosten gelöscht",
   kosten_zuordnung: "Kosten zugeordnet",
   kostenmodell_gesetzt: "Kostenmodell gesetzt",
-  kostenmodell_zurueckgesetzt: "Kostenmodell zurückgesetzt",
+  kostenmodell_zurueckgesetzt: "Kostenmodell zurückgesetzt", datev_einstellungen_gesetzt: "DATEV-Einstellungen gesetzt",   // EXT-06b · X1
   legacy_migriert: "Altdaten übernommen",
   ln_abgelehnt: "Leistungsnachweis abgelehnt",
   ln_akzeptiert: "Leistungsnachweis akzeptiert",
@@ -1010,7 +1010,7 @@ export const AKTION_LABEL = {
   pausenregel_standard: "Pausenregel zurückgesetzt",
   pausenregel_stufe_entfernt: "Pausenstufe entfernt",
   pausenregel_stufe_hinzugefuegt: "Pausenstufe hinzugefügt",
-  steuerklasse_geaendert: "Steuerklasse geändert",
+  steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
   vertragsart_geaendert: "Vertragsart geändert",
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
   zuschlag_regel_geaendert: "Zuschlagsregel geändert",

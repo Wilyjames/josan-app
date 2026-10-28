@@ -47,7 +47,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  touche à rien. C'est l'effet plus bas qui retire le paramètre de l'adresse.
   const [open, setOpen] = useState(() => typeof window !== "undefined" && !!window.location
     && !!tieflinkLesen(window.location.href));
-  const wrapRef = useRef(null);const pf = usePostfach(who);const quittiert = quittProp && !pf.fremd;
+  const wrapRef = useRef(null);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
     ablehnungGrundKorrigieren, lesemarkierungOffen } =

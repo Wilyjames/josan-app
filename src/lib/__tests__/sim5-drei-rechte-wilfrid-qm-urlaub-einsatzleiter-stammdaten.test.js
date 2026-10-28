@@ -199,7 +199,7 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
       .toEqual(["chefin", "einsatzleiter", "fahrgemeinschaft", "lohn", "master", "qm",
                 "teamleiter", "unterkunft", "verwaltung"]);
     expect(porteurs("stamm"), "« stamm » : les quatre d'avant, plus l'Einsatzleiter")
-      .toEqual(["chefin", "einsatzleiter", "master", "teamleiter", "verwaltung"]);
+      .toEqual(["chefin", "einsatzleiter", "master", "qm", "teamleiter", "verwaltung"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
 
   it("⑩ LE FAIT A SIGNALER : l'Einsatzleiter ECRIVAIT deja Unterkunft — ce n'est pas ce lot", () => {

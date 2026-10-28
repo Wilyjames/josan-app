@@ -20,12 +20,17 @@ import { EIGEN_SCHLUESSEL, eigenSchluessel } from "../kvEigen.js";
 
 const FUEL = "state:fuelreq";
 const VOLL = { anfragen: [{ id: "a1", maId: "ma-1" }, { id: "a2", maId: "ma-2" }], konten: {} };
-const DB = { rows: new Map(), ma: false, rpc: [], allers: [], ohneRpc: false };
-const versteckt = (key) => DB.ma && EIGEN_SCHLUESSEL.includes(String(key).replace(/^demo:/, ""));
+const DB = { rows: new Map(), ma: false, rpc: [], allers: [], ohneRpc: false, konto: "konto-1" };
+const versteckt = (key) => DB.ma && eigenSchluessel(key);
 
-function abfrage() {
+function abfrage(tabelle = "app_state") {
   const st = { op: "select", f: {}, p: null, sel: "", in: null };
   const lauf = async (einzeln) => {
+    // 28.10.2026 · train-r35 (Komposition Lohn-Perf × r35-perf) : `allers` compte les lectures de la LIGNE
+    // (app_state). La lecture de fond de app_config (backendFlag.ladeKonfig : read_from, kv_spiegel) passait
+    // par le même double et tombait, selon le chargement des modules, dans la fenêtre de ⑦/⑦b (suite : 2 au
+    // lieu de 1). Elle rend toujours zéro ligne, mais ne compte plus comme un aller vers app_state.
+    if (tabelle !== "app_state") return { data: einzeln ? null : [], error: null, status: 200 };
     DB.allers.push(st.op);
     if (st.op === "select") {
       if (st.in) {
@@ -89,11 +94,11 @@ function rpc(name, args) {
 
 vi.mock("@supabase/supabase-js", () => ({
   createClient: () => ({
-    from: () => abfrage(),
+    from: (t) => abfrage(t),
     rpc: (n, a) => rpc(n, a),
     auth: {
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
-      getSession: async () => ({ data: { session: null } }),
+      getSession: async () => ({ data: { session: DB.konto ? { user: { id: DB.konto } } : null } }),   // R3.5 : le jeton de la session (DB.konto)
       refreshSession: async () => ({ data: { session: null }, error: null }),
       signOut: async () => ({}),
     },
@@ -102,10 +107,16 @@ vi.mock("@supabase/supabase-js", () => ({
   }),
 }));
 
+// R3.5 · 28.10.2026 (perf login) : state:fuelreq passe d'abord par la porte des tables (IMMER_UEBER_TUER,
+// kvTabellenLesen.js) ; ce monde n'a PAS la porte (404) : une tentative au plus, puis le chemin app_state
+// qu'on juge ici. La route par la porte, part comprise, est jugée par r31-ma-kraftstoff-alltag-pglite (SQL réel).
+const ohneTuer = (l) => l.filter(([n]) => !String(n).startsWith("kv_tabellen_lesen"));
+const tuerVersuche = () => DB.rpc.length - ohneTuer(DB.rpc).length;
+
 let S;
 beforeEach(async () => {
   vi.resetModules();
-  DB.rows.clear(); DB.ma = false; DB.rpc.length = 0; DB.allers.length = 0; DB.ohneRpc = false;
+  DB.rows.clear(); DB.ma = false; DB.rpc.length = 0; DB.allers.length = 0; DB.ohneRpc = false; DB.konto = "konto-1";
   const ls = new Map();
   vi.stubGlobal("localStorage", {
     getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)),
@@ -120,7 +131,7 @@ beforeEach(async () => {
   S = await import("../storage.js");
   S.setDemo(false);
   DB.rows.set(FUEL, { value: JSON.stringify(VOLL), version: 3, updated_at: "2026-10-27T08:00:00.000Z" });
-  DB.rows.set("state:material", { value: JSON.stringify({ inventar: [] }), version: 1, updated_at: "2026-10-27T08:00:00.000Z" });
+  DB.rows.set("state:qualis", { value: JSON.stringify({ inventar: [] }), version: 1, updated_at: "2026-10-27T08:00:00.000Z" });
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
@@ -129,7 +140,8 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     const v = await S.sGet(FUEL, null);
     expect(v).toEqual(VOLL);
     await S.sSet(FUEL, { ...v, konten: { x: 1 } });
-    expect(DB.rpc).toEqual([]);
+    expect(ohneTuer(DB.rpc)).toEqual([]);
+    expect(tuerVersuche()).toBeLessThanOrEqual(1);
     expect(DB.rows.get(FUEL).version).toBe(4);
   });
 
@@ -158,30 +170,58 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     DB.ma = true; DB.ohneRpc = true;
     expect(await S.sGet(FUEL, { leer: true })).toEqual({ leer: true });
     DB.ohneRpc = false; DB.rpc.length = 0;
-    DB.rows.delete("state:material");
-    expect(await S.sGet("state:material", null)).toBeNull();
+    DB.rows.delete("state:qualis");
+    expect(await S.sGet("state:qualis", null)).toBeNull();
     expect(DB.rpc).toEqual([]);
   });
 
   it("⑤ la lecture groupée demande la part des clés partagées", async () => {
     DB.ma = true;
-    const o = await S.sGetViele([FUEL, "state:material"], null);
+    const o = await S.sGetViele([FUEL, "state:qualis"], null);   // r35 : state:material a désormais une part
     expect(o[FUEL].anfragen.map((a) => a.id)).toEqual(["a1"]);
-    expect(o["state:material"]).toEqual({ inventar: [] });
+    expect(o["state:qualis"]).toEqual({ inventar: [] });
+    expect(ohneTuer(DB.rpc).map(([n, a]) => [n, a.p_key])).toEqual([["app_state_eigen_lesen", FUEL]]);   // train-r35 28.10.2026 : r35-perf (la porte groupée, hors compte) × lohn-perf (state:qualis), les deux gardés
+    expect(tuerVersuche()).toBeLessThanOrEqual(1);
+  });
+
+  it("⑦ R3.5 : une clé déjà lue en part va droit à sa part — un aller-retour, pas deux", async () => {
+    DB.ma = true;
+    await S.sGet(FUEL, null);
+    DB.allers.length = 0; DB.rpc.length = 0;
+    const v = await S.sGet(FUEL, null);
+    expect(v.anfragen.map((a) => a.id)).toEqual(["a1"]);
+    expect(DB.allers).toEqual([]);   // la ligne cachée n'est plus redemandée
     expect(DB.rpc.map(([n, a]) => [n, a.p_key])).toEqual([["app_state_eigen_lesen", FUEL]]);
+    // la part disparaît (droits rendus) : le chemin d'avant, la ligne
+    DB.ma = false; DB.ohneRpc = true; DB.allers.length = 0;
+    expect((await S.sGet(FUEL, null)).anfragen.map((a) => a.id)).toEqual(["a1", "a2"]);
+    expect(DB.allers).toEqual(["select"]);
+  });
+
+  it("⑦b R3.5 (EXT-14) : un autre compte sans événement d'auth n'hérite pas de la part", async () => {
+    DB.ma = true;
+    await S.sGet(FUEL, null);                  // konto-1 lit en part
+    DB.konto = "konto-2"; DB.ma = false;       // le jeton change, onAuthStateChange muet
+    DB.allers.length = 0; DB.rpc.length = 0;
+    expect((await S.sGet(FUEL, null)).anfragen.map((a) => a.id)).toEqual(["a1", "a2"]);
+    expect(DB.allers).toEqual(["select"]);    // la ligne, pas de raccourci
+    DB.konto = null; DB.ma = true; DB.allers.length = 0; DB.rpc.length = 0;
+    await S.sGet(FUEL, null);                  // sans session : jamais de raccourci
+    expect(DB.allers).toEqual(["select"]);
   });
 
   it("⑥ la liste du client = les clés de app_state_eigen_spec ; demo: suit son nom réel", () => {
     // 27.10.2026 — quatre migrations sèment la liste (040100 : les parts, 040400 : sans montants, 040750 : stammdaten, 040770 : Anträge, dispoprofiles, 040820 : Personalakte).
     const keys = readdirSync(new URL("../../../supabase/migrations/", import.meta.url))
-      .filter((f) => ["20261027040100", "20261027040400", "20261027040750", "20261027040770", "20261027040820"].some((v) => f.startsWith(v)))
+      .filter((f) => ["20261027040100", "20261027040400", "20261027040750", "20261027040770", "20261027040820", "20261029180600", "20261029180700"].some((v) => f.startsWith(v)))
       .flatMap((mig) => {
         const sql = readFileSync(new URL("../../../supabase/migrations/" + mig, import.meta.url), "utf8");
         const teil = sql.slice(sql.indexOf("insert into public.app_state_eigen_spec"));
-        return [...teil.matchAll(/^\s*\('((?:state|app):[a-z_]+)', '\{/gm)].map((m) => m[1]);
+        return [...teil.matchAll(/^\s*\('((?:state|app|plan):[a-z_:]+\*?)', '\{/gm)].map((m) => m[1]);
       });
     expect([...keys].sort()).toEqual([...EIGEN_SCHLUESSEL].sort());
     expect(eigenSchluessel("demo:state:notation")).toBe(true);
-    expect(eigenSchluessel("state:material")).toBe(false);
+    expect(eigenSchluessel("state:qualis")).toBe(false);
+    expect(eigenSchluessel("plan:week:KW44")).toBe(true);   // r35 : « plan:week:* », la famille
   });
 });

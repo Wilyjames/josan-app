@@ -63,7 +63,7 @@ export const LESETUER_STAGING = Object.freeze(("akten antraege bareme chat dispo
   "notifstatus personalakte praesenz psaq qualis rechnreg rechnungzuordnung route sonstige_antraege " +
   "unterkunft_entscheidungen verf wa warueck").split(" "));
 
-export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null, ma = 0, prodLage = false } = {}) {
+export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null, ma = 0, prodLage = false, geburtstag = false } = {}) {
   const t0 = performance.now();
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(SUPABASE_DEKOR);
@@ -121,6 +121,8 @@ export async function weltBauen({ groessen = {}, log = () => {}, lesetuer = null
   await db.exec("reset role");
   log(`Wochen: ${tags.length} KV, ${tabOk} Tabellen${tabFehler.length ? " — Fehler: " + tabFehler.slice(0, 2).join(" | ") : ""}`);
 
+  // R3.5 (d) : `--geburtstag` — le premier Mitarbeiter (celui du compte MA) a son anniversaire AUJOURD'HUI (jour local). ERFUNDEN.
+  if (geburtstag) { const h = new Date(); d.stammdaten.mitarbeiter[0].geburtstag = `1990-${String(h.getMonth() + 1).padStart(2, "0")}-${String(h.getDate()).padStart(2, "0")}`; }
   await kv("app:stammdaten", d.stammdaten);
   for (const [k, w] of Object.entries(d.demoStates || {})) await kv("state:" + k, w);
   // L'annuaire Dispo porte déjà chaque compte (comme Staging) : le premier démarrage

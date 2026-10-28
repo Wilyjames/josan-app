@@ -29,5 +29,29 @@ export function alarmGlockenSenden(lot, repo) {
   return liste.length;
 }
 
+// R3.5 · 28.10.2026 (Prod-Rundgang 3.4, écritures bloquées) : l'ouverture de
+// « rentab » envoyait encore UN lot par rôle (master, chefin, teamleiter,
+// projektmanager) — la règle est 0 à l'ouverture. Le lot calculé est
+// MIS DE CÔTÉ (`alarmGlockenVormerken`) et part au premier geste DANS
+// l'écran (`alarmGlockenGeste`, pointerdown/keydown sur le cockpit), par le
+// même `alarmGlockenSenden` — donc par `sendeAlle` et son `serverHatSchon` :
+// un seul mécanisme. Quitter l'écran sans geste : rien ne part.
+let wartend = null;
+
+/** Retient le lot pour le premier geste ; ne parle pas au serveur. */
+export function alarmGlockenVormerken(lot, repo) {
+  const liste = Array.isArray(lot) ? lot.filter(Boolean) : [];
+  wartend = liste.length && repo ? { liste, repo } : null;
+  return liste.length;
+}
+
+/** Le geste : envoie le lot retenu (s'il a changé depuis le dernier envoi). */
+export function alarmGlockenGeste() {
+  if (!wartend) return 0;
+  const { liste, repo } = wartend;
+  wartend = null;
+  return alarmGlockenSenden(liste, repo);
+}
+
 /** Pour les bancs. */
-export function _alarmGlockenVergessen() { zuletzt = ""; }
+export function _alarmGlockenVergessen() { zuletzt = ""; wartend = null; }

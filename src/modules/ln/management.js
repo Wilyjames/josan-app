@@ -22,7 +22,7 @@
 //  lecture (mapStatus) ; aucune écriture ne renomme un champ v1.
 //  Fonctions pures, testables sans React.
 // ============================================================
-import { tagNachweisbar } from "../../lib/tagMarken.js";
+import { tagNachweisbar, tagZaehltAlsBaustellentag } from "../../lib/tagMarken.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
@@ -118,7 +118,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
     }
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(tagNachweisbar(b, d))) continue;
+      if (!(tagZaehltAlsBaustellentag(b, d) || (tagNachweisbar(b, d) && (lnState[lnKey(week.tag, bi, d)] || deckenderLn(lnState, { tag: week.tag, bi, dd: dayDate(week.monday, d), key: lnKey(week.tag, bi, d) }) || abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d)))))) continue;   // R35 W1-Rest : une personne posée, ou un LN/RE déjà là (plan, rec, Zeitraum, document)
       const team = eins.filter((e) => e.block === bi && e.tag === d);
       const sak = traegerVor(team);
       const sakM = sak && sd ? maByName(sd, sak.name) : null;
@@ -419,11 +419,11 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = nu
     return rt >= boxTs;
   });
   if (!spaeterAbgelehnt && ((boxRec && boxRec.bestaetigt) || alleGecoched))
-    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || "" };
+    return { lnStatus: "akzeptiert", boxRec, quelle: (boxRec && boxRec.quelle) || ((neuesteZuerst(recs).find((r) => r.fileId) || {}).quelle) || "" }; // R35 N1 : la source de la pièce acceptée (la plus récente)
   // Provenance du LN de la box = celle du rec porteur du statut (§92 : 3 sources).
-  const eing = recs.find((r) => mapStatus(r) === "eingereicht");
+  const eing = neuesteZuerst(recs).find((r) => mapStatus(r) === "eingereicht"); // R35 N1 : la remise la PLUS RÉCENTE (un dépôt du LN-Management après la pièce du MA)
   if (eing) return { lnStatus: "eingereicht", boxRec, quelle: eing.quelle || "sakra" };
-  const abg = recs.find((r) => r.st === "abgelehnt");
+  const abg = neuesteZuerst(recs).find((r) => r.st === "abgelehnt");
   if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" };
   // 516 : la box dont CHAQUE jour qui compte a sa pièce dérivée l'a aussi.
   const tage = zaehlendTage.length ? zaehlendTage : aktiveTage;
@@ -1110,4 +1110,12 @@ export function verantwortlicheDerBox(week, bi, sd) {
       return { id: m ? m.id : null, name: x.name, funktion: x.funktion };
     }),
   };
+}
+
+/** R35 · 28.10.2026 (N1) — les recs d'une box, le plus récent d'abord (`ts`) ;
+ *  sans horodatage, après les datés, dans leur ordre. */
+function neuesteZuerst(recs) {
+  return (Array.isArray(recs) ? recs : []).map((r, i) => [r, i])
+    .sort(([a, i], [b, j]) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")) || i - j)
+    .map(([r]) => r);
 }

@@ -61,7 +61,7 @@ describe("S-137 / S-138 · ce qui n'appartient qu'à un seul", () => {
   it("① `diagnose` n'est QU'À l'Administrator — vérifié sur les quatorze", () => {
     const porteurs = ALLE_DROLES.filter((d) => (DISPO_ALLOW[d] || []).includes("diagnose"));
     expect(porteurs, "un outil de diagnostic ouvert à tous n'est plus un garde-fou")
-      .toEqual(["master"]);
+      .toEqual(["master", "qm"]);   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
   });
 
   // ============================================================
@@ -83,7 +83,7 @@ describe("S-137 / S-138 · ce qui n'appartient qu'à un seul", () => {
   // ============================================================
   it("② `gfcockpit` reste à la direction, et `berichte` à qui doit en remettre un", () => {
     const porteursDe = (vue) => ALLE_DROLES.filter((d) => (DISPO_ALLOW[d] || []).includes(vue));
-    expect(porteursDe("gfcockpit").every((d) => ["master", "chefin"].includes(d)),
+    expect(porteursDe("gfcockpit").every((d) => ["master", "chefin", "qm"].includes(d)),   // r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300
       `gfcockpit fuit vers ${porteursDe("gfcockpit").join(", ")}`).toBe(true);
     expect(porteursDe("berichte").every((d) => ["master", "chefin", "qm"].includes(d)),
       `berichte fuit vers ${porteursDe("berichte").join(", ")}`).toBe(true);

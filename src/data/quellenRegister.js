@@ -370,7 +370,7 @@ export const KV_SPIEGEL = Object.freeze({
   dossiers: { quelle: "kv:state:dossiers", tabelle: "dossiers", migration: "20261026230500_kvs_dossiers.sql" },
   kaskaden: { quelle: "kv:state:kaskade_journal", tabelle: "kaskaden", migration: "20261026230600_kvs_kaskaden.sql", readFrom: "kaskade" },
   sentinelle: { quelle: "kv:state:sentinelle", tabelle: "sentinelle_konstate", migration: "20261026230700_kvs_sentinelle.sql" },
-  zeitbefunde: { quelle: "kv:state:zeitbefunde", tabelle: "zeitbefunde", migration: "20261026230800_kvs_zeitbefunde.sql" },
+  zeitbefunde: { quelle: "kv:state:zeitbefunde", tabelle: "zeitbefunde", migration: "20261026230800_kvs_zeitbefunde.sql" }, monatsabschluss: { quelle: "kv:state:monatsabschluss", tabelle: "monatsabschluesse", migration: "20261029190000_r35_kvs_monatsabschluss.sql" },   // R35 W2′ : la table n'avait que la reprise du 12.09
   bestaetigungen: { quelle: "kv:state:conf2 + kv:state:conf", tabelle: "wochen_bestaetigungen + schicht_bestaetigungen",
     migration: "20261026230900_kvs_bestaetigungen.sql" },
   // Étapes 8 et 10 : le rapprochement à la lecture RESTE (abgleichBeimLesen) ;
