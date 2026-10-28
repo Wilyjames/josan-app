@@ -616,7 +616,7 @@ import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
-import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
+import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -14097,7 +14097,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
           {...spur(`vol|${v.id}`,"vertragsvolumen_geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
       </table></div></Sec><Sec n="h/W" t="VERTRAGLICHE WOCHENSTUNDEN — JE MITARBEITER (STUNDENKONTO)" sub="Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag JE Mitarbeiter. Eingetragen mit „gültig ab“ — sonst aus der Vertragsart (Monatsstunden × 12 ÷ 52); ohne Vertrag gilt der Standard und der Mitarbeiter liest „Vertragsstunden fehlen“."><VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal} standard={+sd.zielStunden||40}/></Sec>{/* W4 → hatRecht('lohn.vertragsstunden_pflegen') — heute die lohnSperre dieses Schirms */}
-    <Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
+    {/* EXT-08b : la section se pose quand la page l approche (racine = la fenetre) ; deep-link : tout de suite ; impression : tout */}<SichtbarBlock key={satzZiel&&satzZiel.t||"-"} hoehe="calc(62vh + 230px)" sofort={!!(satzZiel&&satzZiel.name)}><Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
       sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Zusatz DIESES Mitarbeiters (± je Zeile) — nur wenn dort nichts steht, greift der Ausgangswert oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
       <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
         <input className="inp search" value={q}
@@ -14197,7 +14197,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
                 {...spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
                 onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
           </tr>}
-          </SichtbarZeilen>);})}</tbody></table></div></Sec>
+          </SichtbarZeilen>);})}</tbody></table></div></Sec></SichtbarBlock>
     {/* R22 · A10 (03.09.2026) — la table du dessus se dessine en parcourant
         `sd.mitarbeiter` : ce qui n'a plus de porteur n'y a JAMAIS de ligne.
         Voici les lignes qu'elle ne peut pas montrer, et le bouton qui manquait. */}
@@ -14273,7 +14273,7 @@ function LohnSaetzeView(props){return(<div>
       dans le même fichier, et une ligne de routage non touchée est une ligne
       qui ne peut pas entrer en conflit.
       ============================================================ */}
-  <KonditionenGueltigAb sd={props.data.stammdaten} drole={props.drole} toast={props.toast}/></div>);}
+  <SichtbarBlock hoehe={320}><KonditionenGueltigAb sd={props.data.stammdaten} drole={props.drole} toast={props.toast}/></SichtbarBlock></div>);} // EXT-08b : en bas de page, chargé quand la page l approche (le morceau et state:lohnkonditionen ne retardent plus l ouverture)
 
 // ---------- LEISTUNGSNACHWEISE (Sakra lädt hoch · LN-Management prüft) ----------
 // 30.09.2026 · E3 (update 11) — LA SECONDE ÉCRITURE DE `lnKey` EST PARTIE.
