@@ -20,6 +20,11 @@
 --  · nur BÜRO-Fiches (`einsatzbereich = 'buero'`) — eine Baustellen-Fiche
 --    → 42501, die ganze Liste wird verworfen ;
 --  · eine ref ohne Fiche im KV : nichts zu tun (kein Fehler) ;
+--  · eine BESTEHENDE Zeile, die keine Büro-Zeile ist (`weitere.einsatzbereich`
+--    ≠ 'buero'), wird nie überschrieben — auch wenn lohn die Fiche im KV auf
+--    Büro gekippt hat (erlaubt, 150000) oder eine Büro-Fiche mit ihrer ref
+--    angelegt hat : sie wird als `uebersprungen` gemeldet, ohne 42501, und
+--    folgt erst dem Abgleich eines Profils mit mitarbeiter.write ;
 --  · abgelegt über `sd_fiche_ablegen` — derselbe Weg wie Übernahme und
 --    Abgleich (« der Block gewinnt und kehrt in die Zeilen zurück »).
 --  Kein neues Recht, keine Rechte-Zeile, `mitarbeiter.write` unverändert ;
@@ -34,8 +39,8 @@ language plpgsql
 security definer set search_path = public, pg_temp
 as $$
 declare
-  v_sd jsonb; v_ref text; f jsonb; v_id uuid; v_ist bigint;
-  v_raus jsonb := '[]'::jsonb;
+  v_sd jsonb; v_ref text; f jsonb; v_id uuid; v_ist bigint; v_w jsonb;
+  v_raus jsonb := '[]'::jsonb; v_ueber jsonb := '[]'::jsonb;
 begin
   if auth.uid() is null then
     raise exception 'Nicht angemeldet' using errcode = '28000';
@@ -59,13 +64,19 @@ begin
     if coalesce(f ->> 'einsatzbereich', '') <> 'buero' then
       raise exception 'Keine Berechtigung — nur Büro-Fiches (%)', v_ref using errcode = '42501', detail = v_ref;
     end if;
-    perform 1 from public.mitarbeiter m where m.source_key = v_ref for update;
+    select m.weitere into v_w from public.mitarbeiter m where m.source_key = v_ref for update;
+    if found and coalesce(v_w ->> 'einsatzbereich', '') <> 'buero' then
+      -- die bestehende Zeile ist (noch) KEINE Büro-Zeile : lohn überschreibt sie nie — sie folgt erst
+      -- dem Abgleich eines Profils mit mitarbeiter.write (Leitstand 15:59Z, Sicherheitsfrage)
+      v_ueber := v_ueber || to_jsonb(v_ref);
+      continue;
+    end if;
     v_id := public.sd_fiche_ablegen(f, 'app');
     if v_id is null then continue; end if;   -- ohne Namen : keine Zeile (Regel von sd_fiche_ablegen)
     select m.fiche_version into v_ist from public.mitarbeiter m where m.id = v_id;
     v_raus := v_raus || jsonb_build_array(jsonb_build_object('ref', v_ref, 'version', v_ist, 'id', v_id));
   end loop;
-  return jsonb_build_object('ok', true, 'fichen', v_raus);
+  return jsonb_build_object('ok', true, 'fichen', v_raus, 'uebersprungen', v_ueber);
 end $$;
 
 revoke execute on function public.stammdaten_buero_zeilen_nachziehen(text[]) from public, anon;
