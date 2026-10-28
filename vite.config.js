@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { cssKommentarePlugin } from './scripts/lib/css-kommentare.mjs'   // R3.5.5 EXT-27 P18 : les commentaires CSS de styles.js restent au dépôt, pas au paquet
 import { fileURLToPath } from 'node:url'
 
 // La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
@@ -7,7 +8,7 @@ const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cssKommentarePlugin()],
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.

@@ -4600,9 +4600,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:972)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:997)",
    "tor": "planungRepository.planKonfliktWahlSetzen",
-   "torOrt": "src/data/repositories/planung.js:972",
+   "torOrt": "src/data/repositories/planung.js:997",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "pfad": "blocks.0.days.3.uhrzeit",
@@ -4662,9 +4662,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:972)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:997)",
    "tor": "planungRepository.planKonfliktWahlSetzen",
-   "torOrt": "src/data/repositories/planung.js:972",
+   "torOrt": "src/data/repositories/planung.js:997",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "pfad": "blocks.0.days.3.uhrzeit",
@@ -4720,7 +4720,7 @@
      "porte": "planungRepository.planKonfliktWahlSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4728,14 +4728,14 @@
      "porte": "planungRepository.planKonfliktWahlSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:994",
+     "zeile": "src/data/repositories/planung.js:1019",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "unbekannter Pfad",
-      "quelle": "src/data/repositories/planung.js:979"
+      "quelle": "src/data/repositories/planung.js:1004"
      },
      "gelesen": "un seul conflit tranché, une seule ligne plan_konflikt_geloest au Verlauf ; le second clic ne retrouve plus le chemin dans les conflits ouverts et rend { gesetzt: false }"
     },
@@ -4743,21 +4743,21 @@
      "porte": "planungRepository.planKonfliktWahlSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:976",
+     "zeile": "src/data/repositories/planung.js:1001",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un conflit déjà tranché, la porte ne le trouve plus et rend { gesetzt: false, grund: « unbekannter Pfad » } : aucune seconde ligne de Verlauf, aucune seconde écriture de la semaine",
-     "quelle": "src/data/repositories/planung.js:979"
+     "quelle": "src/data/repositories/planung.js:1004"
     },
     {
      "porte": "planungRepository.planKonfliktWahlSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:984",
+     "zeile": "src/data/repositories/planung.js:1009",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_konflikt_geloest",
-     "quelle": "src/data/repositories/planung.js:1002"
+     "quelle": "src/data/repositories/planung.js:1027"
     },
     {
      "porte": "planungRepository.planKonfliktWahlSetzen",
@@ -4804,9 +4804,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:972)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:997)",
    "tor": "planungRepository.planKonfliktWahlSetzen",
-   "torOrt": "src/data/repositories/planung.js:972",
+   "torOrt": "src/data/repositories/planung.js:997",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "pfad": "blocks.0.days.3.uhrzeit",
@@ -4838,7 +4838,7 @@
      "porte": "planungRepository.planKonfliktWahlSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -4885,9 +4885,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:972)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:997)",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:972",
+   "torOrt": "src/data/repositories/planung.js:997",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "pfad": "blocks.0.days.3.uhrzeit",
@@ -4955,9 +4955,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:1027)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:1052)",
    "tor": "planungRepository.praesenzSetzen",
-   "torOrt": "src/data/repositories/planung.js:1027",
+   "torOrt": "src/data/repositories/planung.js:1052",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "kasten": "VT2609-B05 Darmstadt",
@@ -5016,7 +5016,7 @@
      "porte": "planungRepository.praesenzSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5024,7 +5024,7 @@
      "porte": "planungRepository.praesenzSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1037",
+     "zeile": "src/data/repositories/planung.js:1062",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5034,21 +5034,21 @@
      "porte": "planungRepository.praesenzSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1030",
+     "zeile": "src/data/repositories/planung.js:1055",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le battement répété sur le même Kasten n'écrit pas tant que la pastille vit encore plus de 30 s : une seule entrée pour la session, une seule ligne de Verlauf",
-     "quelle": "src/data/repositories/planung.js:1038"
+     "quelle": "src/data/repositories/planung.js:1063"
     },
     {
      "porte": "planungRepository.praesenzSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1057",
+     "zeile": "src/data/repositories/planung.js:1082",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_kasten_uebernommen",
-     "quelle": "src/data/repositories/planung.js:1054"
+     "quelle": "src/data/repositories/planung.js:1079"
     },
     {
      "porte": "planungRepository.praesenzSetzen",
@@ -5099,9 +5099,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:1027)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:1052)",
    "tor": "planungRepository.praesenzSetzen",
-   "torOrt": "src/data/repositories/planung.js:1027",
+   "torOrt": "src/data/repositories/planung.js:1052",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "kasten": "VT2609-B05 Darmstadt",
@@ -5139,7 +5139,7 @@
      "porte": "planungRepository.praesenzSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -5183,9 +5183,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:1027)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:1052)",
    "tor": "planungRepository.praesenzSetzen",
-   "torOrt": "src/data/repositories/planung.js:1027",
+   "torOrt": "src/data/repositories/planung.js:1052",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "kasten": "VT2609-B01 Frankfurt",
@@ -5230,7 +5230,7 @@
      "porte": "planungRepository.praesenzSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1047",
+     "zeile": "src/data/repositories/planung.js:1072",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -5270,9 +5270,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:1064)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:1089)",
    "tor": "planungRepository.praesenzVerlassen",
-   "torOrt": "src/data/repositories/planung.js:1064",
+   "torOrt": "src/data/repositories/planung.js:1089",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "basis": {
@@ -5330,7 +5330,7 @@
      "porte": "planungRepository.praesenzVerlassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5338,7 +5338,7 @@
      "porte": "planungRepository.praesenzVerlassen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1071",
+     "zeile": "src/data/repositories/planung.js:1096",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5348,21 +5348,21 @@
      "porte": "planungRepository.praesenzVerlassen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1069",
+     "zeile": "src/data/repositories/planung.js:1094",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué après le départ, la porte ne trouve plus la pastille et rend { gesetzt: false, unveraendert: true } : aucune écriture, aucune seconde ligne de Verlauf",
-     "quelle": "src/data/repositories/planung.js:1067"
+     "quelle": "src/data/repositories/planung.js:1092"
     },
     {
      "porte": "planungRepository.praesenzVerlassen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1077",
+     "zeile": "src/data/repositories/planung.js:1102",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_kasten_freigegeben",
-     "quelle": "src/data/repositories/planung.js:1073"
+     "quelle": "src/data/repositories/planung.js:1098"
     },
     {
      "porte": "planungRepository.praesenzVerlassen",
@@ -5413,9 +5413,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:1064)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:1089)",
    "tor": "planungRepository.praesenzVerlassen",
-   "torOrt": "src/data/repositories/planung.js:1064",
+   "torOrt": "src/data/repositories/planung.js:1089",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "basis": {
@@ -5452,7 +5452,7 @@
      "porte": "planungRepository.praesenzVerlassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -5496,9 +5496,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:1064)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:1089)",
    "tor": "planungRepository.praesenzVerlassen",
-   "torOrt": "src/data/repositories/planung.js:1064",
+   "torOrt": "src/data/repositories/planung.js:1089",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "_zweitesOnglet": {
@@ -5542,7 +5542,7 @@
      "porte": "planungRepository.praesenzVerlassen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1074",
+     "zeile": "src/data/repositories/planung.js:1099",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -5582,9 +5582,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1108)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1133)",
    "tor": "planungRepository.vormerkenWeek",
-   "torOrt": "src/data/repositories/planung.js:1108",
+   "torOrt": "src/data/repositories/planung.js:1133",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 telle que l'écran la tient, avec la saisie tapée dans la dernière seconde",
@@ -5633,7 +5633,7 @@
      "porte": "planungRepository.vormerkenWeek",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5713,9 +5713,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1108)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1133)",
    "tor": "planungRepository.vormerkenWeek",
-   "torOrt": "src/data/repositories/planung.js:1108",
+   "torOrt": "src/data/repositories/planung.js:1133",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 telle que l'écran la tient, avec la saisie tapée dans la dernière seconde",
@@ -5749,7 +5749,7 @@
      "porte": "planungRepository.vormerkenWeek",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -5793,9 +5793,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1108)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1133)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:1108",
+   "torOrt": "src/data/repositories/planung.js:1133",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 telle que l'écran la tient, avec la saisie tapée dans la dernière seconde",
@@ -5862,9 +5862,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1133)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1151)",
    "tor": "planungRepository.writeIndex",
-   "torOrt": "src/data/repositories/planung.js:1133",
+   "torOrt": "src/data/repositories/planung.js:1151",
    "eingabe": {
     "tags": [
      "23.11-29.11.26",
@@ -5915,7 +5915,7 @@
      "porte": "planungRepository.writeIndex",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5995,9 +5995,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1133)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1151)",
    "tor": "planungRepository.writeIndex",
-   "torOrt": "src/data/repositories/planung.js:1133",
+   "torOrt": "src/data/repositories/planung.js:1151",
    "eingabe": {
     "tags": [
      "23.11-29.11.26",
@@ -6033,7 +6033,7 @@
      "porte": "planungRepository.writeIndex",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:1153",
+     "zeile": "src/data/repositories/planung.js:1171",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
@@ -6077,9 +6077,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1133)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1151)",
    "tor": "planungRepository.writeIndex",
-   "torOrt": "src/data/repositories/planung.js:1133",
+   "torOrt": "src/data/repositories/planung.js:1151",
    "eingabe": {
     "tags": [
      "23.11-29.11.26",
@@ -6099,7 +6099,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: plan:index",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/data/repositories/planung.js:194"
+      "clefQuelle": "src/data/repositories/planung.js:199"
      },
      {
       "was": "état final",
@@ -6129,7 +6129,7 @@
      "porte": "planungRepository.writeIndex",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:194",
+     "zeile": "src/data/repositories/planung.js:199",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: plan:index",
@@ -6138,7 +6138,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: plan:index",
-      "clefQuelle": "src/data/repositories/planung.js:194"
+      "clefQuelle": "src/data/repositories/planung.js:199"
      },
      "endzustand": "plan:index garde la liste du premier onglet (deux semaines) ; la porte n'est pas sérialisée et ne rejoue pas : le serveur refuse l'écriture périmée du second, la clé est marquée en collision et la saisie attend l'écran"
     }
@@ -6171,9 +6171,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeek (src/data/repositories/planung.js:883)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeek (src/data/repositories/planung.js:908)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:883",
+   "torOrt": "src/data/repositories/planung.js:908",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 : les Schichten de M01 à M15 du Drehbuch posées dans leurs Kästen",
@@ -6224,7 +6224,7 @@
      "porte": "planungRepository.writeWeek",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:822",
+     "zeile": "src/data/repositories/planung.js:847",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6232,7 +6232,7 @@
      "porte": "planungRepository.writeWeek",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:843",
+     "zeile": "src/data/repositories/planung.js:868",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6305,9 +6305,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeek (src/data/repositories/planung.js:883)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeek (src/data/repositories/planung.js:908)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:883",
+   "torOrt": "src/data/repositories/planung.js:908",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 : les Schichten de M01 à M15 du Drehbuch posées dans leurs Kästen",
@@ -6319,7 +6319,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „{drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-    "quelle": "src/data/repositories/planung.js:697"
+    "quelle": "src/data/repositories/planung.js:722"
    },
    "lesen": [
     {
@@ -6337,11 +6337,11 @@
      "porte": "planungRepository.writeWeek",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:885",
+     "zeile": "src/data/repositories/planung.js:910",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „{drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-     "quelle": "src/data/repositories/planung.js:697",
+     "quelle": "src/data/repositories/planung.js:722",
      "sieht": true,
      "garde": "eigen"
     }
@@ -6381,9 +6381,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeek (src/data/repositories/planung.js:883)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeek (src/data/repositories/planung.js:908)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:883",
+   "torOrt": "src/data/repositories/planung.js:908",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la même semaine lue avant le premier enregistrement, avec une autre saisie (M04, Kasten B07, jour 3)",
@@ -6400,7 +6400,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: plan:week:",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/data/repositories/planung.js:192"
+      "clefQuelle": "src/data/repositories/planung.js:197"
      },
      {
       "was": "état final",
@@ -6430,7 +6430,7 @@
      "porte": "planungRepository.writeWeek",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:192",
+     "zeile": "src/data/repositories/planung.js:197",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: plan:week:",
@@ -6439,7 +6439,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: plan:week:",
-      "clefQuelle": "src/data/repositories/planung.js:192"
+      "clefQuelle": "src/data/repositories/planung.js:197"
      },
      "endzustand": "la semaine garde l'écriture du premier onglet ; writeWeek n'entre pas dans sSeriell et ne rejoue pas : le serveur refuse l'écriture périmée du second (« Kollision: plan:week:<tag> »), la clé est marquée en collision et la saisie attend l'écran"
     }
@@ -6472,9 +6472,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:908)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:933)",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:908",
+   "torOrt": "src/data/repositories/planung.js:933",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 avec le Kasten B05 de M01 (13:00-19:00, jour 3) posé par l'Einsatzleitung",
@@ -6525,7 +6525,7 @@
      "porte": "planungRepository.writeWeekZusammengefuehrt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:678",
+     "zeile": "src/data/repositories/planung.js:703",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -6533,7 +6533,7 @@
      "porte": "planungRepository.writeWeekZusammengefuehrt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:933",
+     "zeile": "src/data/repositories/planung.js:958",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -6543,11 +6543,11 @@
      "porte": "planungRepository.writeWeekZusammengefuehrt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:946",
+     "zeile": "src/data/repositories/planung.js:971",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "plan_zusammengefuehrt",
-     "quelle": "src/data/repositories/planung.js:947"
+     "quelle": "src/data/repositories/planung.js:972"
     },
     {
      "porte": "planungRepository.writeWeekZusammengefuehrt",
@@ -6622,9 +6622,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:908)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:933)",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:908",
+   "torOrt": "src/data/repositories/planung.js:933",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 avec le Kasten B05 de M01 (13:00-19:00, jour 3) posé par l'Einsatzleitung",
@@ -6636,7 +6636,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „{drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-    "quelle": "src/data/repositories/planung.js:697"
+    "quelle": "src/data/repositories/planung.js:722"
    },
    "lesen": [
     {
@@ -6654,11 +6654,11 @@
      "porte": "planungRepository.writeWeekZusammengefuehrt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/data/repositories/planung.js:912",
+     "zeile": "src/data/repositories/planung.js:937",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „{drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung",
-     "quelle": "src/data/repositories/planung.js:697",
+     "quelle": "src/data/repositories/planung.js:722",
      "sieht": true,
      "garde": "eigen"
     }
@@ -6713,9 +6713,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:908)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:933)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:908",
+   "torOrt": "src/data/repositories/planung.js:933",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 avec le Kasten B05 de M01 (13:00-19:00, jour 3) posé par l'Einsatzleitung",
@@ -62859,9 +62859,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:972)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:997)",
    "tor": "planungRepository.planKonfliktWahlSetzen",
-   "torOrt": "src/data/repositories/planung.js:972",
+   "torOrt": "src/data/repositories/planung.js:997",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "pfad": "blocks.0.days.3.uhrzeit",
@@ -62875,7 +62875,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "unbekannter Pfad",
-    "quelle": "src/data/repositories/planung.js:979"
+    "quelle": "src/data/repositories/planung.js:1004"
    },
    "lesen": [
     {
@@ -62897,7 +62897,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "unbekannter Pfad",
-     "quelle": "src/data/repositories/planung.js:979",
+     "quelle": "src/data/repositories/planung.js:1004",
      "erwartung": "R2 : après avoir tranché « meins », tenter de reposer l'autre valeur par la même porte : le conflit n'existe plus, refus ; la valeur du serveur ne se repose qu'en écrivant le plan (writeWeekZusammengefuehrt)"
     }
    ],
@@ -62943,9 +62943,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:1027)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:1052)",
    "tor": "planungRepository.praesenzSetzen",
-   "torOrt": "src/data/repositories/planung.js:1027",
+   "torOrt": "src/data/repositories/planung.js:1052",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "kasten": "VT2609-B05 Darmstadt",
@@ -63020,9 +63020,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:1064)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:1089)",
    "tor": "planungRepository.praesenzVerlassen",
-   "torOrt": "src/data/repositories/planung.js:1064",
+   "torOrt": "src/data/repositories/planung.js:1089",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "basis": {
@@ -63097,9 +63097,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1108)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1133)",
    "tor": "planungRepository.vormerkenWeek",
-   "torOrt": "src/data/repositories/planung.js:1108",
+   "torOrt": "src/data/repositories/planung.js:1133",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 telle que l'écran la tient, avec la saisie tapée dans la dernière seconde",
@@ -63174,9 +63174,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1133)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1151)",
    "tor": "planungRepository.writeIndex",
-   "torOrt": "src/data/repositories/planung.js:1133",
+   "torOrt": "src/data/repositories/planung.js:1151",
    "eingabe": {
     "tags": [
      "23.11-29.11.26",
@@ -63255,9 +63255,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeek (src/data/repositories/planung.js:883)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeek (src/data/repositories/planung.js:908)",
    "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:883",
+   "torOrt": "src/data/repositories/planung.js:908",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 : les Schichten de M01 à M15 du Drehbuch posées dans leurs Kästen",
@@ -63328,9 +63328,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:908)",
+   "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:933)",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "torOrt": "src/data/repositories/planung.js:908",
+   "torOrt": "src/data/repositories/planung.js:933",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "week": "la semaine 23.11-29.11.26 avec le Kasten B05 de M01 (13:00-19:00, jour 3) posé par l'Einsatzleitung",

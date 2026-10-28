@@ -23,7 +23,7 @@ export { ficheAendern };
 import { geschlosseneMonate } from "../abschluss/logic.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { bueroRepository } from "./buero.js";
-import { lohnRepository } from "./repository.js";
+import { lohnRepository } from "./repository.js"; import { konditionFehler } from "./konditionen.js";
 
 // Die Felder der Büro-Fiche (Nachtrag 7, Inhaber 09:30Z) : Name, Personalnummer
 // (= DATEV-PNr., EXT-06-Prüfung), Telefon, Funktion im Büro (Freitext, Vorschlag
@@ -208,17 +208,17 @@ export function bueroKonditionFehler(k = {}) {
 
 /** Konditionen setzen : Fixgehalt/Soll → `state:buerokonfig` ; Stundenlohn →
  *  datierte Kondition « grundlohn » ab `ab`. Beide Türen prüfen den Monat. */
-export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), akteur, drole, schreibRechte = null }) {
+export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), akteur, drole, schreibRechte = null, notiz = "" }) {
   if (!darfBueroKonditionen(drole, schreibRechte)) throw new Error(tt(KONDITION_RECHT_FEHLT));
   const f = bueroKonditionFehler(k);
   if (f) throw new Error(f);
-  const modus = k.modus === "fix" ? "fix" : "stunden";
+  const modus = k.modus === "fix" ? "fix" : "stunden"; ab = await bueroKonditionAb(ab);   // R355 (6, Koordinator 6477917299) : auch beim Bearbeiten ab dem ersten offenen Lohnmonat — ein geschlossener Monat wird nie berührt
   const patch = { modus, fixgehalt: modus === "fix" ? zahl(k.fixgehalt) : null,
     stundenTag: zahl(k.stundenTag), stundenWoche: zahl(k.stundenWoche), stundenMonat: zahl(k.stundenMonat) };
-  await bueroRepository.konditionSetzen(maId, patch, akteur, String(ab).slice(0, 7));
-  if (modus === "stunden" && zahl(k.stundenlohn))
+  if (modus === "stunden" && zahl(k.stundenlohn))   // R355 : der Grundlohn ZUERST — er ist die Tür, die am geschlossenen Monat scheitert ; das Soll folgt erst, wenn er steht
     await lohnRepository.konditionenSetzen({ kondition: { art: "grundlohn", mitarbeiterId: maId,
-      wert: zahl(k.stundenlohn), gueltigAb: ab }, akteur, drole });
+      wert: zahl(k.stundenlohn), gueltigAb: ab, ...(notiz ? { notiz } : {}) }, akteur, drole });
+  await bueroRepository.konditionSetzen(maId, patch, akteur, String(ab).slice(0, 7));
   return patch;
 }
 
@@ -241,15 +241,15 @@ export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, profil
   if (clean(f.email) && !darfFicheEmail(drole, schreibRechte)) return { ok: false, fehler: tt(EMAIL_RECHT_FEHLT) };
   const fehler = bueroFicheFehler(sd, id, f) || (k ? bueroKonditionFehler(k) : null);
   if (fehler) return { ok: false, fehler };
-  const ab = istTag(f.eintritt) ? f.eintritt : heuteIso();
-  const fiche = bueroFicheNeu(id, f, ab, profil ? profil.kontoId : null);
-  await mutiere(ficheAnhaengen(fiche));
+  const ab = istTag(f.eintritt) ? f.eintritt : heuteIso(); const darfK = !!k && darfBueroKonditionen(drole, schreibRechte); const kAb = darfK ? await bueroKonditionAb(ab) : ab; const vorFehler = darfK ? bueroGrundlohnVorpruefen(id, k, kAb) : null; if (vorFehler) return { ok: false, fehler: vorFehler };   // R355 (#25 6477110335) : die Konditionen ab dem ersten offenen Lohnmonat, erst geprüft, dann geschrieben
+  const waise = darfK ? await bueroWaiseFinden(sd, f.name, kAb) : null; if (waise) id = waise; const fiche = bueroFicheNeu(id, f, ab, profil ? profil.kontoId : null);   // R355 (4) : ein verwaister Grundlohn (Abbruch eines früheren Anlegens) wird wiederverwendet, nicht doppelt angelegt
+  let konditionen = null; if (darfK) try { konditionen = await bueroKonditionenSetzen({ maId: id, k, ab: kAb, akteur, drole, schreibRechte, notiz: bueroWaiseNotiz(f.name) }); } catch (e) { return { ok: false, fehler: tt(BUERO_NICHTS_ANGELEGT) + " " + (e && e.message ? e.message : String(e)) }; } await mutiere(ficheAnhaengen(fiche));   // R355 : die Konditionen VOR der Fiche — scheitern sie, ist nichts angelegt (kein halber Schreibvorgang)
   try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_angelegt", ref: id,
     vorher: null, nachher: fiche.name, details: { id, einsatzbereich: "buero", kontoId: fiche.kontoId || null } }); } catch { /* journal */ }
-  if (fiche.nichtAbrechnen) try { await logEreignis({ domaene: "lohn", aktion: ABRECHNUNG_AUS, ref: id, vorher: "abrechnen", nachher: "nicht abrechnen", details: { name: fiche.name } }); } catch { /* journal */ }
-  let konditionen = null, hinweis = "";
+  if (waise) try { await logEreignis({ domaene: "lohn", aktion: BUERO_KONDITION_WIEDERVERWENDET, ref: id, vorher: null, nachher: fiche.name, details: { gueltigAb: kAb, name: fiche.name } }); } catch { /* journal */ } if (fiche.nichtAbrechnen) try { await logEreignis({ domaene: "lohn", aktion: ABRECHNUNG_AUS, ref: id, vorher: "abrechnen", nachher: "nicht abrechnen", details: { name: fiche.name } }); } catch { /* journal */ }
+  let hinweis = "";
   if (k) {
-    if (darfBueroKonditionen(drole, schreibRechte)) konditionen = await bueroKonditionenSetzen({ maId: id, k, ab, akteur, drole, schreibRechte });
+    if (darfK) { /* R355 : schon vor der Fiche geschrieben */ }
     else hinweis = tt(KONDITION_RECHT_FEHLT);
   }
   return { ok: true, fiche, konditionen, hinweis };
@@ -372,4 +372,63 @@ export async function bueroPersonWiederherstellen({ sd, maId, mutiere, drole }) 
   try { await logEreignis({ domaene: "stammdaten", aktion: BUERO_WIEDERHERGESTELLT, ref: maId, vorher: "gelöscht", nachher: ma.name || "",
     details: { name: ma.name || "", geloescht: ma.geloescht } }); } catch { /* journal */ }
   return { ok: true };
+}
+
+// ------------------------------------------------------------
+//  R355 · 28.10.2026 — BÜRO-ANLEGEN (Staging-Retest 3.5.4 #19 6476888442 ;
+//  Koordinator #25 6477110335 ; Inhaber : « ein geschlossener Lohn bleibt
+//  geschlossen »). Der Grundlohn ging mit gueltigAb = Eintritt an die
+//  Konditionen-Tür und scheiterte an jedem geschlossenen Monat danach — die
+//  Fiche und das Soll standen schon (« Konditionen — »). Kein Regress : so
+//  schon in 3.5.3.
+// ------------------------------------------------------------
+export const BUERO_NICHTS_ANGELEGT = "Nichts angelegt — die Konditionen ließen sich nicht schreiben:";
+
+/** Ab wann die Konditionen eines neuen Büro-MA gelten : der Eintritt, wenn ab
+ *  seinem Monat kein Lohnmonat (Baustelle oder Büro) geschlossen ist ; sonst
+ *  der 1. des Monats nach dem LETZTEN geschlossenen ab dem Eintritt — eine
+ *  Version gilt bis zur nächsten, sie darf also auch keinen späteren
+ *  geschlossenen Monat ändern (dieselbe Regel wie `konditionGeschlossenerMonat`). */
+export async function bueroKonditionAb(eintritt) {
+  const ab = istTag(eintritt) ? eintritt : heuteIso();
+  const zu = (await geschlosseneLohnmonate()).filter((m) => m >= ab.slice(0, 7));
+  if (!zu.length) return ab;
+  const [j, m] = zu[zu.length - 1].split("-").map(Number);
+  return m === 12 ? `${j + 1}-01-01` : `${j}-${String(m + 1).padStart(2, "0")}-01`;
+}
+
+/** Die Vorprüfung des Grundlohns (dieselbe Autorität wie die Tür : `konditionFehler`). */
+export function bueroGrundlohnVorpruefen(maId, k = {}, ab) {
+  if (k.modus === "fix" || !zahl(k.stundenlohn)) return null;
+  const f = konditionFehler({ art: "grundlohn", mitarbeiterId: maId, wert: zahl(k.stundenlohn), gueltigAb: ab });
+  return f ? tt(f) : null;
+}
+
+/** « Gelöschte anzeigen » : nur wer wiederherstellen darf (master, chefin). */
+export const darfGeloeschteSehen = (drole) => BUERO_WIEDERHERSTELLEN_ROLLEN.includes(String(drole || ""));
+
+// ------------------------------------------------------------
+//  R355 (4) · 28.10.2026 — DIE VERWAISTE KONDITION (OFFEN BEI MIR 6477901614 ;
+//  Koordinator #25 6477917299). Bricht ein Anlegen nach dem Grundlohn ab, bleibt
+//  ein Grundlohn ohne Fiche (wirkungslos). Er trägt seit R355 die Notiz
+//  « Büro-Anlegen: <Name> » ; das nächste Anlegen mit demselben Namen — oder,
+//  bei einem Waisen ohne diese Notiz, mit demselben Ab-Datum — übernimmt seine
+//  mitarbeiterId : die Konditionen-Tür legt dieselbe Version nicht doppelt an
+//  (Serie + Tag), und das Lohn-Protokoll vermerkt es. Nie mehrdeutig : bei
+//  zwei Kandidaten wird nichts wiederverwendet.
+// ------------------------------------------------------------
+export const BUERO_KONDITION_WIEDERVERWENDET = "buero_kondition_wiederverwendet";
+const WAISE_PRAEFIX = "Büro-Anlegen:";
+export const bueroWaiseNotiz = (name) => `${WAISE_PRAEFIX} ${clean(name)}`;
+
+export async function bueroWaiseFinden(sd, name, ab) {
+  let alle;
+  try { alle = await lohnRepository.konditionen(); } catch { return null; }
+  const ids = new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => String(m.id)));
+  const waisen = (alle || []).filter((k) => k && k.art === "grundlohn" && !k.zurueckgenommen && clean(k.mitarbeiterId) && !ids.has(String(k.mitarbeiterId)));
+  const eins = (liste) => { const s = [...new Set(liste.map((k) => String(k.mitarbeiterId)))]; return s.length === 1 ? s[0] : null; };
+  const n = clean(name).toLowerCase();
+  const perName = n ? eins(waisen.filter((k) => String(k.notiz || "").trim().toLowerCase() === bueroWaiseNotiz(name).toLowerCase())) : null;
+  if (perName) return perName;
+  return eins(waisen.filter((k) => !String(k.notiz || "").startsWith(WAISE_PRAEFIX) && k.gueltigAb === ab));
 }

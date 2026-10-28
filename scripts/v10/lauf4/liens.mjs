@@ -3626,8 +3626,8 @@ const SERVER = (() => {
         if (sql != null) emit("sql", { sql, line });
         continue;
       }
-      // DDL statique : alter publication ... add table ...
-      if (isW(t, "alter") && isW(T[i + 1], "publication") && !isP(T[i - 1], ".")) {
+      // DDL statique : alter publication ... add table ... ; alter function ... rename to ...
+      if (isW(t, "alter") && (isW(T[i + 1], "publication") || isW(T[i + 1], "function")) && !isP(T[i - 1], ".")) {
         let e = i;
         while (e < b && !isP(T[e], ";")) e++;
         emit("stmt", { tokens: T.slice(i, e) });
@@ -3682,6 +3682,17 @@ const SERVER = (() => {
           } else if (isW(S[1], "trigger")) {
             const d = parseDropTrigger(S);
             if (d) ereignisse.push({ typ: "droptrg", datei: pfad, name: d.name, table: d.table, zeile: S[0].l });
+          }
+        } else if (S[0].v === "alter" && isW(S[1], "function")) {
+          // 28.10.2026 (EXT-21, 3.5.5) : « alter function f(sig) rename to g » —
+          // le corps de f vit désormais sous g (20261030340000 : plan_woche_schreiben
+          // → plan_woche_schreiben_kern, dans un bloc do). Sans cela, g n'avait pas
+          // de corps et tabellenVonRpc suivait l'enveloppe dans le vide.
+          const [d] = parseDropFunction(S);
+          const ri = S.findIndex((t, k) => k > 1 && isW(t, "rename") && isW(S[k + 1], "to"));
+          const neu = ri > 0 && S[ri + 2] && (S[ri + 2].k === "w" || S[ri + 2].k === "q") ? S[ri + 2].v : null;
+          if (d && neu && (d.schema == null || d.schema === "public")) {
+            ereignisse.push({ typ: "renamefn", datei: pfad, name: d.name, sigText: d.sigText, neu, zeile: zeileOverride ?? S[0].l });
           }
         } else if (S[0].v === "alter" && isW(S[1], "publication")) {
           // alter publication <nom> add|drop table a, b
@@ -3743,6 +3754,14 @@ const SERVER = (() => {
         }
         if (ziel) ziel[1].entfernt = true;
         else grenzen.unbekannteDrops.push({ datei: e.datei, zeile: e.zeile, name: e.name, signatur: e.sigText });
+      } else if (e.typ === "renamefn") {
+        const lebend = [...fns.entries()].filter(([, v]) => v.def.name === e.name && !v.entfernt);
+        const ziel = (e.sigText != null && lebend.find(([k]) => k === e.name + "(" + e.sigText + ")")) || (lebend.length === 1 ? lebend[0] : null);
+        if (!ziel) { grenzen.unbekannteDrops.push({ datei: e.datei, zeile: e.zeile, name: e.name, signatur: e.sigText, umbenennung: e.neu }); continue; }
+        const [k, v] = ziel;
+        fns.delete(k);
+        namenBekannt.add(e.neu);
+        fns.set(e.neu + "(" + v.def.sig.text + ")", { def: { ...v.def, name: e.neu }, entfernt: false });
       }
     }
     // --- analyse des corps des definitions gagnantes
@@ -7813,3 +7832,10 @@ export function ancresKarte(racine, karte, plan) {
 
 // La ligne de commande, en tout dernier : tout le module (prototypes compris) est chargé.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv.slice(2));
+
+/** La carte du serveur (fonctions, triggers) d'une racine, avec tabellenVonRpc
+ *  liée — pour les bancs (EXT-21, 3.5.5 : le renommage d'une fonction). */
+export function serverKarteVon(racine = RACINE) {
+  const sk = SERVER.serverKarte(racine);
+  return { ...sk, tabellenVonRpc: (n, o) => SERVER.tabellenVonRpc(sk, n, o) };
+}

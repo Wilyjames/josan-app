@@ -210,7 +210,12 @@ Deno.serve(async (req) => {
           if (count) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + count;
         } catch { /* FK résiduelle : on continue */ }
 
-        const wocheKeys: string[] = [];
+        // EXT-33 · E01 (28.10.2026) — LA SEMAINE EST UNE TRANSACTION. Les
+        // Schichten, leurs Zuweisungen et la sortie des Schichten disparues
+        // partent ENSEMBLE à `backfill_woche_ersetzen` (20261030400000) : une
+        // coupure ne laisse plus une semaine à moitié réécrite. On rejoue la
+        // semaine entière, et elle converge (upsert par source_key).
+        const wocheSchichten: any[] = [];
         for (let bi = 0; bi < w.blocks.length; bi++) {
           const b = w.blocks[bi];
           const titel1 = (b.titles || []).find(Boolean) || "";
@@ -252,7 +257,6 @@ Deno.serve(async (req) => {
             const bId = await holeBaustelle(bstKey, bstName, oderNull(b.addr), oderNull(b.rechnr));
             const { von, bis } = zeit(D.uhrzeit);
             const sKey = `plan:${tag}:b${bi}:t${d}`;
-            wocheKeys.push(sKey);
             // Sidecar v2kv identique à weekToRows : round-trip readWeekTables
             // sans perte, réconciliation KV ↔ tables possible.
             const notiz = JSON.stringify({ v2kv: {
@@ -268,14 +272,10 @@ Deno.serve(async (req) => {
               }),
               m: matTag.map((m: any) => [m.name, m.menge, m.status, m.standort]),
             } });
-            const { data: sRow, error: sErr } = await admin.from("schichten")
-              .upsert({ source_key: sKey, baustelle_id: bId, datum: iso, von, bis,
-                typ: titel || null, status: schichtStatusEnum(D.status),
-                kritisch: isX(D.kritisch) || clean(D.kritisch).toUpperCase() === "JA",
-                notiz }, { onConflict: "source_key" })
-              .select("id, version").single();
-            if (sErr || !sRow) throw new Error("schichten: " + (sErr?.message || "?"));
-            stats.schichten = (stats.schichten as number) + 1;
+            const schicht: any = { source_key: sKey, baustelle_id: bId, datum: iso, von, bis,
+              typ: titel || null, status: schichtStatusEnum(D.status),
+              kritisch: isX(D.kritisch) || clean(D.kritisch).toUpperCase() === "JA",
+              notiz };
             // Zuweisungen : remplacement complet (KV = vérité), statut réel
             // depuis conf2 (`${tag}_${Name}` → schichten[b<bi>:t<d>:p<pi>]).
             // BUGS-947 · S207-6 — LE REMPLACEMENT COMPLET N'EST PAS UN
@@ -309,24 +309,25 @@ Deno.serve(async (req) => {
                 status: zStatus, bestaetigte_version: zStatus === "bestaetigt" ? 1 : null,
                 antwort_am: eintrag?.ts || null, mit_auto: isX(pd.auto) });
             }
-            const { data: zBilanz, error: zErr } = await admin.rpc("backfill_zuweisungen_ersetzen", {
-              p_schicht_id: sRow.id, p_zeilen: zRows, p_erwartete_version: sRow.version,
-            });
-            if (zErr) throw new Error("zuweisungen: " + zErr.message);
-            if (Number(zBilanz?.eingefuegt) !== zRows.length) {
-              throw new Error(`zuweisungen: bilan ${zBilanz?.eingefuegt} ≠ ${zRows.length} (${sKey})`);
-            }
-            stats.zuweisungen = (stats.zuweisungen as number) + zRows.length;
+            schicht.zuweisungen = zRows;
+            wocheSchichten.push(schicht);
           }
         }
-        // Réconciliation : les Schichten de la semaine qui n'existent plus
-        // dans le KV (jour vidé, bloc supprimé) sortent des tables.
-        try {
-          let q = admin.from("schichten").delete({ count: "exact" }).like("source_key", `plan:${tag}:%`);
-          if (wocheKeys.length) q = q.not("source_key", "in", `(${wocheKeys.map((k) => `"${k}"`).join(",")})`);
-          const { count } = await q;
-          if (count) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + count;
-        } catch { /* FK résiduelle : on continue */ }
+        // Une requête, une transaction : upsert des Schichten, remplacement de
+        // leurs Zuweisungen (backfill_zuweisungen_ersetzen, version attendue),
+        // puis sortie des Schichten de la semaine absentes du KV (jour vidé,
+        // bloc supprimé — une FK résiduelle y est comptée, pas bloquante).
+        const soll = wocheSchichten.reduce((n, s) => n + s.zuweisungen.length, 0);
+        const { data: wBilanz, error: wErr } = await admin.rpc("backfill_woche_ersetzen", {
+          p_tag: tag, p_schichten: wocheSchichten,
+        });
+        if (wErr) throw new Error(`woche ${tag}: ` + wErr.message);
+        if (Number(wBilanz?.schichten) !== wocheSchichten.length || Number(wBilanz?.zuweisungen) !== soll) {
+          throw new Error(`woche ${tag}: bilan ${wBilanz?.schichten}/${wBilanz?.zuweisungen} ≠ ${wocheSchichten.length}/${soll}`);
+        }
+        stats.schichten = (stats.schichten as number) + wocheSchichten.length;
+        stats.zuweisungen = (stats.zuweisungen as number) + soll;
+        if (Number(wBilanz?.entfernt)) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + Number(wBilanz.entfernt);
       }
     });
 

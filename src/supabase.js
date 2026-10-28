@@ -1,6 +1,6 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
-import { createClient } from "@supabase/supabase-js";
+import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js";   // EXT-33 S03
 import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
@@ -9,7 +9,7 @@ import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
 import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
-import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben } from "./lib/kvEigen.js";
+import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js";
 
 // ------------------------------------------------------------
 //  UN SEUL BUILD, DEUX MONDES (10.09.2026).
@@ -285,7 +285,7 @@ const SUPABASE_SPEICHER = {
         for (const z of Array.isArray(data) ? data : []) {
           if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, da: true };
         }
-        await Promise.all(liste.filter((k) => !aus[k] && eigenSchluessel(k)).map(async (k) => { const t = await eigenTeil(k, sig); if (t) aus[k] = t; }));   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage)
+        { const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen, { abbruch: (q) => mitAbbruch(q, sig), mitStatus }); for (const k of offen) { const t = teile[k]; if (t) { eigenGelesen.merken(aktuellesKonto, k); aus[k] = t; } else eigenGelesen.vergessen(aktuellesKonto, k); } }   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage) · R3.5.5 EXT-27 H4 : en UN appel (app_state_eigen_viele_lesen, ≤ 64 clés ; serveur sans la porte : une par une, kvEigen.js#eigenVieleLesen)
         return aus;
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
@@ -347,7 +347,7 @@ const SUPABASE_SPEICHER = {
   /** Écrit la clé. `erwartung` = { da, v } tel que lu ; absent ou version
    *  inconnue → écriture inconditionnelle (comportement d'avant).
    *  Lève { kollision: true } quand quelqu'un a écrit entre-temps ; un refus de droit (42501) quand la RLS a filtré la ligne (T6-S, lib/nullZeilenRefus.js). */
-  async set(key, value, erwartung) {
+  async set(key, value, erwartung) { const supabase = intentKlient(key, value);   // EXT-33 S03 : en-tête d'intention, Schalter allumé seulement (fin du fichier)
     // W4 (27.10.2026) — une clé lue « en part » par CE compte s'écrit en part :
     // le serveur fond ce que l'écran a construit dans la valeur complète.
     if (eigenGelesen.hat(aktuellesKonto, key)) return eigenSchreiben(supabase, key, value, erwartung, { mitStatus });
@@ -915,6 +915,33 @@ for (const name of ["set", "setTeil", "setMitEntfernen"]) {   // 3.5.4 : la gest
 }
 // Banc : vider le tampon. Propriété et non `export` : la fin de ce fichier est jouée telle quelle par des bancs (new Function).
 SUPABASE_SPEICHER._lesePufferFuerBank = () => { lesePuffer.clear(); return lesePuffer; };
+
+// 28.10.2026 · EXT-33 · S03 — l'intention d'écriture voyage en EN-TÊTE
+// (`x-schreib-intent`, lu par trg_97_schreib_quittung, 20261030400100). L'intention
+// de la clé vient de la file (lib/storage.js → lib/schreibIntent.js) et n'existe
+// que Schalter `v2:schreib_quittung` allumé — sans elle, `intentKlient` rend le
+// client tel quel et la requête part comme avant. `quittung` demande au
+// serveur si l'intention est arrivée. Banc : lib/__tests__/ext33-s03-schreib-quittung.test.js
+function intentKlient(key, wert) {
+  const intent = intentFuer(key, wert);
+  if (!intent) return supabase;
+  const basis = supabase;
+  return Object.assign(Object.create(basis), {
+    from(tabelle) {
+      const b = basis.from(tabelle);
+      for (const m of ["update", "insert", "upsert"]) {
+        const f = b[m].bind(b);
+        b[m] = (...a) => { const r = f(...a); return r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; };
+      }
+      return b;
+    },
+  });
+}
+SUPABASE_SPEICHER.quittung = async function quittung(intent) {
+  const { data, error, status } = await supabase.rpc("schreib_quittung", { p_intent: intent });
+  if (error) throw mitStatus(error, status);
+  return data || null;
+};
 // EXT-32 (28.10.2026, audit P08) : les métadonnées des pièces file:% sans leurs octets (RPC app_state_datei_meta,
 // SECURITY INVOKER). Lève si la RPC manque (PGRST202) : sDateiMeta retombe alors sur la lecture groupée.
 SUPABASE_SPEICHER.dateiMeta = async function dateiMeta(keys) {

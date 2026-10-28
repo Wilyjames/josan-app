@@ -2998,6 +2998,128 @@ abschnitt("E01 — backfill_zuweisungen_ersetzen : atomique");
 }
 
 // ---------------------------------------------------------------------------
+// EXT-33 · E01 (28.10, Koordinator #20/6) — le backfill écrit UNE SEMAINE en
+// UNE transaction (20261030400000) : Schichten, Zuweisungen et sortie des
+// Schichten disparues — tout ou rien. Rouge sans la migration.
+// ---------------------------------------------------------------------------
+abschnitt("EXT-33 E01 — backfill_woche_ersetzen : une semaine, une transaction");
+{
+  await alsServer();
+  await erwarte("la RPC existe et service_role l'exécute",
+    `select coalesce((select has_function_privilege('service_role', p.oid, 'EXECUTE') from pg_proc p
+       join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'backfill_woche_ersetzen'), false)`, [], "true");
+  const T = "ext33w45";
+  const bst = await wert(`insert into public.baustellen (name) values ('EXT33 E01 Woche') returning id`);
+  const s0 = await wert(`insert into public.schichten (source_key, baustelle_id, datum, von) values ('plan:${T}:b0:t0', $1, date '2026-11-02', time '07:00') returning id`, [bst]);
+  const s6 = await wert(`insert into public.schichten (source_key, baustelle_id, datum) values ('plan:${T}:b0:t6', $1, date '2026-11-08') returning id`, [bst]);
+  await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, 'SIPO')`, [s0, M1]);
+  const schicht = (d, von, z) => ({ source_key: `plan:${T}:b0:t${d}`, baustelle_id: bst, datum: `2026-11-0${2 + d}`,
+    von, bis: null, typ: null, status: "geplant", kritisch: false, notiz: null, zuweisungen: z });
+  const woche = (arr) => JSON.stringify(arr);
+  const stand = async () => wert(`select string_agg(s.source_key || '@' || coalesce(s.von::text, '-') || '#' || coalesce((select string_agg(z.mitarbeiter_id::text, '+' order by z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id), ''), ',' order by s.source_key)
+    from public.schichten s where s.source_key like 'plan:${T}:%'`);
+  const vorher = await stand();
+
+  // Lundi : nouvel horaire + nouveau MA ; mardi : un MA inexistant → la semaine ENTIÈRE est annulée.
+  await erwarteFehler("une Zuweisung invalide le mardi → refus",
+    `select public.backfill_woche_ersetzen($1, $2::jsonb)`,
+    [T, woche([schicht(0, "06:00", [{ mitarbeiter_id: M2, funktion: "SAKRA" }]), schicht(1, "08:00", [{ mitarbeiter_id: "00000000-0000-4000-8000-0000000000ff" }])])]);
+  await erwarte("… lundi garde son horaire et ses Zuweisungen, mardi n'existe pas, dimanche n'est pas sorti (tout ou rien)",
+    `select $1::text = coalesce((select string_agg(s.source_key || '@' || coalesce(s.von::text, '-') || '#' || coalesce((select string_agg(z.mitarbeiter_id::text, '+' order by z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id), ''), ',' order by s.source_key)
+       from public.schichten s where s.source_key like 'plan:${T}:%'), '')`, [vorher], "true");
+
+  await erwarteFehler("une clé d'une AUTRE semaine → refus",
+    `select public.backfill_woche_ersetzen($1, $2::jsonb)`,
+    [T, woche([{ ...schicht(0, "06:00", []), source_key: "plan:autre:b0:t0" }])], "hors de la semaine");
+
+  let r;
+  try {
+    r = js(await un(`select public.backfill_woche_ersetzen($1, $2::jsonb) as r`,
+      [T, woche([schicht(0, "06:00", [{ mitarbeiter_id: M2, funktion: "SAKRA" }]), schicht(1, "08:00", [{ mitarbeiter_id: M1 }])])]));
+  } catch (e) { r = { fehler: e.message }; }
+  if (r.schichten === 2 && r.zuweisungen === 2 && r.entfernt === 1 && r.bereinigung_fk === false) ok("semaine valide : bilan 2 Schichten, 2 Zuweisungen, 1 sortie");
+  else ko(`semaine valide : bilan inattendu ${JSON.stringify(r)}`);
+  await erwarte("… lundi : 06:00 et M2 seul ; mardi : M1 ; dimanche sorti",
+    `select count(*) from public.schichten s where s.source_key like 'plan:${T}:%'
+       and ((s.source_key = 'plan:${T}:b0:t0' and s.von = time '06:00' and (select array_agg(z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id) = array[$1::uuid])
+         or (s.source_key = 'plan:${T}:b0:t1' and (select array_agg(z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id) = array[$2::uuid]))`, [M2, M1], 2);
+  await erwarte("… dimanche n'existe plus", `select count(*) from public.schichten where id = $1`, [s6], 0);
+  await erwarte("… le même id pour lundi (upsert, pas de doublon)", `select count(*) from public.schichten where id = $1`, [s0], 1);
+  await erwarte("droit : authenticated n'exécute pas la RPC de semaine",
+    `select has_function_privilege('authenticated', 'public.backfill_woche_ersetzen(text, jsonb)', 'EXECUTE')`, [], "false");
+  await erwarte("droit : anon non plus",
+    `select has_function_privilege('anon', 'public.backfill_woche_ersetzen(text, jsonb)', 'EXECUTE')`, [], "false");
+  await db.query(`delete from public.schichten where source_key like 'plan:${T}:%'`);
+  await db.query(`delete from public.baustellen where id = $1`, [bst]);
+}
+
+// ---------------------------------------------------------------------------
+// EXT-33 · S03 (28.10, Koordinator #20/6) — la QUITTANCE d'une écriture
+// (20261030400100) : posée dans la transaction de l'écriture si la requête
+// porte x-schreib-intent ; absente si l'écriture est annulée ; un en-tête
+// absent ou mal formé ne gêne jamais l'écriture ; lisible par son seul auteur.
+// ---------------------------------------------------------------------------
+abschnitt("EXT-33 S03 — schreib_quittung : l'écriture arrivée laisse sa quittance");
+{
+  const I1 = "6f1c2b9e-3a4d-4e5f-8a7b-0c1d2e3f4a51", I2 = "6f1c2b9e-3a4d-4e5f-8a7b-0c1d2e3f4a52", I3 = "6f1c2b9e-3a4d-4e5f-8a7b-0c1d2e3f4a53";
+  const K = "ext33:s03:probe";
+  const kopf = (h) => db.query(`select set_config('request.headers', $1, false)`, [h == null ? "" : JSON.stringify(h)]);
+  const alsMitClaims = async (sub) => { await alsServer(); await db.query(`select set_config('request.jwt.claims', $1, false)`, [JSON.stringify({ sub, role: "authenticated" })]); };
+  const quittungen = async () => Number(await wert(`select count(*) from public.schreib_quittungen where key = $1`, [K]));
+  let tabelleDa = true;
+  try { await quittungen(); } catch { tabelleDa = false; }
+  if (tabelleDa) ok("la table schreib_quittungen existe"); else ko("la table schreib_quittungen n'existe pas");
+
+  await alsMitClaims(U.planer);
+  await kopf({ "x-schreib-intent": I1, "content-type": "application/json" });
+  await db.query(`insert into public.app_state (key, value, version) values ($1, '{"n":1}'::jsonb, 1)`, [K]);
+  await erwarte("écriture validée → quittance posée, version 1",
+    `select coalesce((select version::text from public.schreib_quittungen where intent = $1), 'keine')`, [I1], "1");
+
+  await kopf({ "x-schreib-intent": I2 });
+  await db.query("begin");
+  await db.query(`update public.app_state set value = '{"n":2}'::jsonb, version = 2 where key = $1`, [K]);
+  await db.query("rollback");
+  await erwarte("écriture annulée → AUCUNE quittance (même transaction)",
+    `select count(*) from public.schreib_quittungen where intent = $1`, [I2], 0);
+
+  const vorher = tabelleDa ? await quittungen() : 0;
+  await kopf({ "x-schreib-intent": "kaputt" });
+  await erwarte("en-tête mal formé : l'écriture passe quand même",
+    `with u as (update public.app_state set value = '{"n":3}'::jsonb, version = 3 where key = $1 returning 1) select count(*) from u`, [K], 1);
+  await kopf(null);
+  await erwarte("sans en-tête : l'écriture passe",
+    `with u as (update public.app_state set value = '{"n":4}'::jsonb, version = 4 where key = $1 returning 1) select count(*) from u`, [K], 1);
+  if (tabelleDa && (await quittungen()) === vorher) ok("… et ni l'un ni l'autre ne pose de quittance");
+  else ko("en-tête absent/mal formé : quittance inattendue ou table absente");
+
+  await kopf({ "x-schreib-intent": I3 });
+  await db.query(`update public.app_state set value = '{"n":5}'::jsonb, version = 5 where key = $1`, [K]);
+  await kopf(null);
+
+  await als("disposition", U.planer);
+  await erwarte("l'auteur demande : I3 arrivée, version 5",
+    `select (public.schreib_quittung($1::uuid) ->> 'version')`, [I3], "5");
+  await erwarte("… une intention inconnue : angekommen = false",
+    `select (public.schreib_quittung($1::uuid) ->> 'angekommen')`, [I2], "false");
+  await erwarte("l'auteur lit SES quittances (RLS)", `select count(*) from public.schreib_quittungen where key = $1`, [K], 2);
+  await erwarteFehler("aucune écriture cliente dans schreib_quittungen",
+    `insert into public.schreib_quittungen (intent, key, profil) values (gen_random_uuid(), 'x', $1)`, [U.planer], "permission denied");
+  await als("teamleiter", U.tl);
+  await erwarte("un AUTRE compte ne voit pas ces quittances (RLS)", `select count(*) from public.schreib_quittungen where key = $1`, [K], 0);
+  await erwarte("… et sa question sur I3 dit « pas arrivée »",
+    `select (public.schreib_quittung($1::uuid) ->> 'angekommen')`, [I3], "false");
+  await alsServer();
+  await erwarte("droit : anon n'exécute pas schreib_quittung",
+    `select coalesce((select has_function_privilege('anon', p.oid, 'EXECUTE') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+       where n.nspname = 'public' and p.proname = 'schreib_quittung'), true)`, [], "false");
+  await erwarte("droit : anon ne lit pas schreib_quittungen",
+    `select coalesce((select has_table_privilege('anon', c.oid, 'SELECT') from pg_class c where c.oid = to_regclass('public.schreib_quittungen')), true)`, [], "false");
+  await db.query(`delete from public.app_state where key = $1`, [K]);
+  if (tabelleDa) await db.query(`delete from public.schreib_quittungen where key = $1`, [K]);
+}
+
+// ---------------------------------------------------------------------------
 // D01 (26.10) — app_state_praefix_lesen : même famille que LIKE, même RLS,
 // mais l'index sert sous authenticated (LIKE n'est pas leakproof).
 // ---------------------------------------------------------------------------

@@ -2609,7 +2609,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // recopiée dans un test cesse d'être vraie au premier changement.
   const nurSuivi = NUR_SUIVI_ROLLEN.includes(drole);
   const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat");
-  useEffect(() => { if (tabZiel && tabZiel.tab && !nurSuivi) setSeg(tabZiel.tab); }, [tabZiel && tabZiel.t]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [zielT, setZielT] = useState(() => Symbol("ungesehen")); const zielJetzt = tabZiel && tabZiel.t; if (zielJetzt !== zielT) { setZielT(zielJetzt); if (tabZiel && tabZiel.tab && !nurSuivi) setSeg(tabZiel.tab); }   // R355 (5) : derselbe Auslöser wie der frühere Effect (`tabZiel.t`), aber beim Rendern angeglichen — kein synchrones setState im Effect (react-hooks/set-state-in-effect)
   // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
   // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets
   // (Lohn-Monat, Verlauf, Nachweis/AZK, Büro, Abzüge/corrections).

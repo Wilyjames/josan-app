@@ -3,6 +3,7 @@
 // vivent dans ce fichier, et tous les trois nommaient « hors ligne » ce qui
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
+import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js";
 import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
@@ -745,7 +746,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);const ent
   if(DEMO){meldeSchreiben(key);return;}
   if(istTeamModus()){
     const json=JSON.stringify(val);
-    ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);return seriellSchreiben(key,async()=>{   // SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
+    ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();   // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
@@ -813,7 +814,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);const ent
       // fait enregistrer pendant la coupure (banc speicher-warteschlange ③).
       // C'est la version d'AVANT la coupure qui compte, pas celle qu'une
       // lecture d'apres aurait rafraichie : elle voyage donc avec l'entree.
-      const warSchonNetz=ausstandHat(key);ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchonNetz);
+      if(verweigert&&teil&&teil.ohneGeste){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);meldeSchreiben(key);throw e;}   /* R3.5.4 (EXT-25, Koordinator 17:43Z, Zusatz B) : une écriture SANS GESTE (dépôt d'ouverture) refusée sort de la file (le dépôt préventif « netz » compris) et la mémoire revient — ni timer ni démarrage ne la rejouent ; l'ouverture suivante recalcule */ const warSchonNetz=ausstandHat(key);ausstandMerken(key,json,tot?"sitzung":verweigert?"verweigert":"netz");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchonNetz);
       // S50 (05.09) — À DÉFAUT DE LA VERSION LUE À L'INSTANT, CELLE QUI DATE
       // LE MIROIR SUR LEQUEL LA SAISIE A ÉTÉ COMPOSÉE. Sans elle, un
       // démarrage à froid sans réseau produisait une entrée de file SANS
@@ -863,8 +864,15 @@ function ausstandLesen(){
   if(ausstandCache)return ausstandCache;
   try{const v=localStorage.getItem(AUSSTAND_KEY);ausstandCache=v?JSON.parse(v):{};}
   catch{ausstandCache={};}
+  outboxAnstossen();
   return ausstandCache;
 }
+// 28.10.2026 · EXT-31 P06 — Schalter `v2:outbox_idb` (éteint par défaut) : la file
+// vit en IndexedDB, une entrée par clé (lib/outboxIdb.js). Éteint, rien ne change.
+let outboxGestartet=false;
+function outboxAnstossen(){if(outboxGestartet)return;outboxGestartet=true;
+  outboxStarten({key:AUSSTAND_KEY,lesen:()=>ausstandLesen(),setzen:(o)=>{ausstandCache=o;},
+    lsSchreiben:(o)=>{try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));ausstandAufPlatte=true;return true;}catch{ausstandAufPlatte=false;return false;}}});}
 // 03.09.2026, agents — LE DISQUE A-T-IL PRIS LA FILE ? Le quota plein etait
 // avale ici en silence, et `ausstehendeSchreibungen()` annoncait quand meme
 // « en attente » : la copie memoire ne survit ni au rechargement ni a la
@@ -872,6 +880,7 @@ function ausstandLesen(){
 let ausstandAufPlatte=true;
 function ausstandSchreiben(o){
   ausstandCache=o;
+  if(outboxSchreiben()){ausstandAufPlatte=true;return true;}   // EXT-31 P06 : Schalter allumé, IndexedDB prend la file
   try{localStorage.setItem(AUSSTAND_KEY,JSON.stringify(o));ausstandAufPlatte=true;return true;}
   catch{ausstandAufPlatte=false;return false;/* quota : on garde au moins la copie mémoire */}
 }
@@ -1031,7 +1040,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined){
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
   o[key]={json,ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
-  if(konto)o[key].konto=konto;if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+  if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
   return ausstandSchreiben(o);
 }function ausstandEntfernenMerken(key,ent){const o={...ausstandLesen()};if(!o[key])return;const alt=o[key].entfernen;o[key]={...o[key],entfernen:{ids:[...new Set([...(alt?alt.ids:[]),...ent.ids])],grund:ent.grund!=null?ent.grund:alt?alt.grund:null}};ausstandSchreiben(o);}   // 3.5.4 (Listen-Wache) : la file garde les entrées annoncées — le rejeu repart par la geste, jamais par une écriture entière qui perd
 // 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
@@ -1307,6 +1316,7 @@ let versandLaeuft=null;const UEBERHOLT=Symbol("ueberholt");
 /** Rejouer la file. Rendu : { gesendet, offen }. Un échec ne vide jamais la
  *  file — ce qui n'est pas parti reste, et repartira au prochain essai. */
 export async function ausstandSenden(){
+  if(outboxIdbAn()){ausstandLesen();await outboxBereit();}   // EXT-31 P06 : la file chargée de la base avant de compter
   if(versandLaeuft){
     const r=await versandLaeuft.catch(()=>null);
     return{gesendet:0,offen:r?r.offen:ausstehendeSchreibungen().length,
@@ -1386,7 +1396,7 @@ async function ausstandSendenIntern(){
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
     if(o[key]&&teilWartet(o[key]))continue;if(o[key]&&HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}if(!netzFehler)netzFehler=key;}continue;}
-    try{
+    try{if(await quittungErledigt(key,o[key])){gesendet++;continue;}   // EXT-33 S03 : arrivée malgré la borne → pas de rejeu contre soi-même (fin du fichier)
       // 03.09.2026, agents — LE REJEU PORTE LA VERSION LUE, PLUS UN BOOLEEN.
       // `true` ne satisfaisait ni `erwartung.v != null` ni `erwartung.da`
       // (supabase.js l.113) : l'envoi retombait sur l'`upsert` INCONDITIONNEL
@@ -1526,6 +1536,7 @@ export function beimStartSenden({team=false,online=true,offen=0,schonGesendet=fa
 let startGesendet=false;
 /** À appeler une fois l'app montée. Rendu : { gesendet, offen }. */
 export async function ausstandBeimStart(){
+  if(outboxIdbAn()){ausstandLesen();await outboxBereit();}   // EXT-31 P06
   const noch=beimStartSenden({
     team:istTeamModus(),
     online:typeof navigator==="undefined"?true:navigator.onLine!==false,
@@ -2499,6 +2510,39 @@ export async function teilErneutSenden(){
   for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0};n=true;}
   if(n)ausstandSchreiben({...o});
   return ausstandSenden();
+}
+
+// ============================================================
+//  28.10.2026 · EXT-33 · S03 (Audit 26.10 ; Koordinator #20, point 6) —
+//  L'INTENTION D'ÉCRITURE ET SA QUITTANCE. Schalter `v2:schreib_quittung`
+//  (localStorage, "1" = allumé), ÉTEINT par défaut : éteint, aucune intention ne naît
+//  (aucun en-tête) et `quittungErledigt` ne demande rien — le chemin
+//  d'aujourd'hui, à l'identique.
+//  Allumé : chaque écriture de la file porte une intention stable (`intent`, née
+//  au dépôt dans `ausstandMerken`), envoyée à `app_state` en en-tête (supabase.js) ; le
+//  serveur pose la quittance DANS LA TRANSACTION de l'écriture
+//  (20261030400100). Une écriture dont la réponse s'est perdue (borne de 30 s,
+//  réseau) reste en file comme aujourd'hui ; AVANT de la rejouer, on demande
+//  « est-elle arrivée ? ». Oui : la version du serveur est reprise, l'entrée
+//  sort de la file — plus de rejeu qui tombe sur SA PROPRE écriture et se dit
+//  « Kollision ». Non, ou question sans réponse : le rejeu d'aujourd'hui.
+//  Banc : __tests__/ext33-s03-schreib-quittung.test.js
+// ============================================================
+const SCHREIB_QUITTUNG_SCHALTER="v2:schreib_quittung";
+function schreibQuittungAn(){try{return typeof localStorage!=="undefined"&&localStorage.getItem(SCHREIB_QUITTUNG_SCHALTER)==="1";}catch{return false;}}
+function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
+// L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
+intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
+import { intentQuelleSetzen } from "./schreibIntent.js";
+async function quittungErledigt(key,e){
+  if(!schreibQuittungAn()||!e||!e.intent||typeof window==="undefined"||!window.storage||typeof window.storage.quittung!=="function")return false;
+  let q;try{q=await window.storage.quittung(e.intent);}catch{return false;}
+  if(!q||q.angekommen!==true||q.key!==key)return false;
+  versionen.set(key,{da:true,v:q.version!=null?Number(q.version):null});
+  if(MEM[key]!==undefined&&JSON.stringify(MEM[key])===e.json)memVersion.set(key,versionen.get(key).v);
+  spiegelStandMerken(key,versionen.get(key));
+  ausstandErledigt(key,e.json);rejeuMelden(key,e.json);
+  return true;
 }
 // EXT-32 (28.10.2026, audit P08) : les MÉTADONNÉES de pièces `file:<id>` (name, typ, groesse, sha256) sans leurs octets,
 // par `window.storage.dateiMeta` (RPC app_state_datei_meta, SECURITY INVOKER : la RLS d'un GET). Rend `{ [rohKey]: meta }`

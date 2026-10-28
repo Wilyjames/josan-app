@@ -1738,8 +1738,8 @@ html{scroll-behavior:smooth}
    n'engage donc jamais. body coupe désormais par overflow-x:clip, qui ne crée
    aucun conteneur de défilement ; html garde hidden (le viewport reste le seul
    à défiler). */
-html{max-width:100vw;overflow-x:hidden}
-body{max-width:100vw;overflow-x:clip}
+html{max-width:100vw;overflow-x:hidden;overscroll-behavior-y:none}
+body{max-width:100vw;overflow-x:clip;overscroll-behavior-y:none}
 img,svg,canvas,video{max-width:100%;height:auto}
 .shell,.content,.login,.lg-brand,.lg-brand-in,.lg-form,.sec,.sec-b,.mainbar,.kpis,.cock-cols,.msgs-layout,.bcard{min-width:0}
 .burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid rgba(19,26,38,.14);background:rgba(255,255,255,.92);font-size:var(--fs-2xl);line-height:1;cursor:pointer;color:#12253D;flex:0 0 auto;padding:0}
@@ -5493,7 +5493,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
      nommee (--mobbar-raum, bloc ANKER-P3-COQUE) et non recopiee, pour qu une
      barre plus haute ne laisse pas cette regle derriere elle. Le !important
      etait deja la et le reste : le bloc @media(max-width:1020px) en pose un. */
-  .content{padding:10px 10px calc(var(--mobbar-raum) + var(--sicher-unten))!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */
+  .content{padding:10px 10px 0!important;min-width:0;max-width:100%;overflow-x:hidden;overflow-x:clip}/* W2 : clip, pas hidden — voir l.1792 */ /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : unten kein eigener Abstand mehr - die Fussleiste reserviert .mobbar-platz (Fussleistenhoehe plus Zone sure), sonst lagen 62 px Leere unter der letzten Zeile. Bank design.scroll-ueberall-2. Die verborgene .print-title am Ende zaehlt nicht als letztes Kind (Wochenplan, 18 px). */ .content>:last-child,.content>:last-child>:last-child,.content>:last-child>:last-child>:last-child,.content>:last-child>:nth-last-child(1 of :not(.print-title)),.content>:last-child>:nth-last-child(1 of :not(.print-title))>:last-child{margin-bottom:0}
   .sec{margin-bottom:12px;border-radius:14px;min-width:0}
   .sec-b{padding:11px 12px}
   .sec-sub{padding:9px 12px 0}
@@ -9837,7 +9837,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   gap:var(--sp-2);margin-top:var(--sp-4);
   padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten));
   background:var(--grund);border-top:1px solid var(--linie-weich)}
- .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center}
+ .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center} /* EXT-24, 28.10.2026 (3.5.5) : mit fester Fussleiste (Dispo .mobbar, MA .tabbar) klebt die Aktionsleiste UEBER ihr - bottom:0 legte sie beim Scrollen hinter die Leiste. */ /* EXT-24 28.10.2026 : auch die klebende Eingabe des Assistenten (.ja-gross .ja-eingabe) steckte unterwegs 62 px unter der Fussleiste ; RETEST-355-5-Bank. */ body:has(.mobbar,.maapp>.tabbar) .aktionen-unten,body:has(.mobbar) .ja-gross .ja-eingabe{bottom:calc(64px + var(--sicher-unten))}
 }
 /* ---- fin ANKER-P0-SPRACHE ---- */
 /* ============================================================
@@ -17976,7 +17976,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  font-size:var(--t-mikro);font-weight:var(--fw-zahl);font-style:normal;
  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 @media (max-width:430px){
- .jd-knopf{right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-2))}
+ .jd-knopf{right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-2))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1, Koordinator PR 33) : am Telefon mit Fussleiste sitzt der Knopf IN der Leiste, rechts, in einem eigenen Platz (Hoehe der Leiste wie .mobbar-platz 64 px) - er liegt nie ueber einer Zeile, auch auf Seiten ohne Scroll. In der MA-Ansicht (Reiterleiste) blendet er sich am Seitenende aus (reines CSS, ohne Unterstuetzung wie bisher). */ body:has(.mobbar) .jd-knopf{width:var(--tap);height:var(--tap);right:calc(var(--sp-1) + var(--sicher-rechts));bottom:calc((64px - var(--tap)) / 2 + var(--sicher-unten));z-index:41} body:has(.jd-knopf) .mobbar{padding-right:calc(var(--tap) + var(--sp-2) + var(--sicher-rechts))} @supports (animation-timeline:scroll()){.maapp .jd-knopf{animation:jd-ende linear both;animation-timeline:scroll(root block);animation-range:calc(100% - 96px) 100%}} @keyframes jd-ende{to{opacity:0;visibility:hidden;pointer-events:none}}
  .jd-gesten .jd-g{flex:1 1 auto}
 }
 @media print{
@@ -20059,7 +20059,7 @@ input[type=checkbox]:checked,.k2-days .daychip.on,[aria-pressed=true]{animation:
  .btn:active:not(:disabled),.btn-ghost:active:not(:disabled),.btn-prim:active:not(:disabled),.btn-addp:active:not(:disabled),
  .k2-mini:active:not(:disabled),.k2-chk:active,.k2-close:active,.k2-tag-dup:active,.k2-days .daychip:active,.k2-zusatz .linkbtn:active{transform:none}
 }
-/* ---- fin WORTLAUT 444 ---- */
+/* ---- fin WORTLAUT 444 ---- */ /* ============================================================ R3.5.5 EXT-27 : ouverture rendue (corps orphelin)
    CLAUSE 396 . 08.10.2026 - L AUDIT-MAPPE (lot Q6, avec Q7 branche).
    « il doi avoir tout les outils necessaires pour preparer un audit de la
    DB ». Quatre pas numerotes, une carte par chantier qui s ouvre sur ses
@@ -20253,7 +20253,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .wb-liste{max-height:min(56vh,480px)}
  .mat-engpass-grid{max-height:min(52vh,440px)}
  .qmu-liste{max-height:min(64vh,560px)}
- .fnl-wahlliste{max-height:min(40vh,320px)}
+ .fnl-wahlliste{max-height:min(40vh,320px)} /* EXT-24, 28.10.2026 (3.5.5, Entscheid A, Koordinator PR 33) : am Telefon keine Liste in der Liste - die Funktionsliste ist hier keine eigene Scrollflaeche, die Seite scrollt ; die Wahllisten bleiben begrenzt. Gleiche Linie wie Klausel 311 und Wortlaut 507. Der Selektor wiegt mehr als die gemeinsame Regel (EXT-22), die unveraendert bleibt. Bank design.scroll-ueberall-2. */ .fnl .fnl-liste{max-height:none;overflow-y:visible}
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}.dka-liste:has(.dka-pad){max-height:none;overflow-y:visible;-webkit-mask-image:none;mask-image:none/* EXT-11 28.10 : pad ouvert, la borne 442 se leve, Unterschrift speichern reste dans la page (banc ext11 3). Ausnahme genehmigt, Koordinator 28.10.2026. Le commentaire vit DANS le bloc : place apres, il collait au selecteur suivant et wortlaut-442 ne lisait plus la borne de .table-scroll.mv-journal-wrap */}
  .table-scroll.mv-journal-wrap{max-height:min(74vh,680px)}
  .tbl-wrap.ts-karten{max-height:min(78vh,720px);overflow-x:hidden;overflow-y:auto;
@@ -20421,7 +20421,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jt-liste{max-height:min(52vh,440px)}
  .jah-neu .inp,.jah-neu .ja-btn{flex:1 1 100%}
 }
-/* ---- fin WORTLAUT 455 LOT C ---- */
+/* ---- fin WORTLAUT 455 LOT C ---- */ /* ============================================================ R3.5.5 EXT-27 : ouverture rendue (corps orphelin)
    WORTLAUT 454 . 08.10.2026 - LE SYSTEME DES DOSSIERS.
    « Le system des dossier doit etre programmer.. » : le dossier dure, il a
    un etat, des decisions, des gestes avec leur oui, et une liste en trois
@@ -21061,7 +21061,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 
  /* 9 · LE BOUTON FLOTTANT DE JOSAN se range au-dessus de la barre, plus
     petit, pour ne plus recouvrir la derniere ligne d une carte. */
- .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))}
+ .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))} /* EXT-24, 28.10.2026 (3.5.5, Inhaber Prod 3.5.4.1) : am Telefon kein Puffer unter der letzten Zeile - .macontent haelt unten nur die Reiterleiste frei (64 px wie .mobbar-platz, plus Zone sure) ; die Bestaetigungsleiste .cbar steht im Fluss und klebt nur beim Scrollen ueber der Reiterleiste (sticky), am Ende liegt sie nie ueber dem Notfall-Block. */ /* EXT-24 28.10.2026 : die Reiterleiste ist 65 px hoch ; .cbar klebte mit 58 px unterwegs 7 px unter ihr ; RETEST-355-5-Bank. */ .maapp .macontent{padding-bottom:calc(65px + env(safe-area-inset-bottom))} .maapp .cbar{position:sticky;bottom:calc(65px + env(safe-area-inset-bottom));left:auto;transform:none;margin:0 auto} .macontent>:last-child,.macontent>:last-child>:last-child{margin-bottom:0}
 
  /* 10 · 17.10.2026, Wilfrid : « la fenetre heute version mobile est trop
     touffu et doit etre premium, rafiner, beau soft ». Les composants de

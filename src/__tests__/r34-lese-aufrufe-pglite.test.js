@@ -73,9 +73,10 @@ describe("R3.4 · Lese-Aufrufe", () => {
 
   it("④ benannte Ausnahmen: geo einmal je Schlüssel und Ladung, Kaskade nur beim Start, sonst zählt es", () => {
     const z = new Map();
-    expect(benannteAusnahme("geo:ab12", { zaehler: z })).toBe("cache_fuellung");
+    // 28.10.2026 · R3.5.5 (Koordinator #34 19:36Z, EXT-25) : `cache_fuellung` gestrichen — der Geo-Cache wartet auf eine Geste (lib/geo.js) ; geo: zählt jetzt immer.
     expect(benannteAusnahme("geo:ab12", { zaehler: z })).toBe(null);
-    expect(benannteAusnahme("geo:cd34", { zaehler: z })).toBe("cache_fuellung");
+    expect(benannteAusnahme("geo:ab12", { zaehler: z })).toBe(null);
+    expect(benannteAusnahme("geo:cd34", { zaehler: z })).toBe(null);
     expect(benannteAusnahme("rpc/baustellen_loeschlauf_oeffnen", { boot: true, zaehler: z })).toBe("kaskade_wiederaufnahme");
     expect(benannteAusnahme("rpc/baustellen_loeschlauf_oeffnen", { boot: true, zaehler: z })).toBe(null);
     expect(benannteAusnahme("state:kaskade_journal", { boot: false, zaehler: z })).toBe(null);

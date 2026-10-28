@@ -72,7 +72,7 @@ import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, f
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
+import { backendFuer } from "../data/backendFlag.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
   stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben, bueroZeilenNachziehen,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
@@ -654,7 +654,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       darfLohn: lohnSchreibrecht(drole), nameVon: (ref) => namen.get(String(ref)) || null,
     });
   }
-  const blob = ohneLohnTeil(sd);
+  const blob = ohneLohnTeil(sd); schreiben = ohneKonfigSchreiben(schreiben, drole);   // R355 (Ende-zu-Ende lohn) : rollen/dispoPin nur mit config.write — beim Schreiben selbst (siehe Dateiende)
   // Rien a deposer : le magasin porte DEJA exactement cela (n°429).
   // F3 (28.09.2026) : le miroir part quand meme. Ce chemin-ci est celui du
   // role `lohn` qui regle UN taux sans toucher aux fiches — la part paie a
@@ -667,7 +667,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   const ok = await schreiben(STAMMDATEN_KEY, blob, { zeile: ersteFiche });
   // Un refus (`false`, n°119) ne devient jamais une memoire d'ecriture : le
   // geste refait doit repartir. Un jet, lui, n'arrive pas jusqu'ici.
-  if (ok !== false) { await bueroZeilenFolgen(fichenWeg ? letzterBlob : null, sd); letzterBlob = blob; }   // R354 (a') : lohn ohne mitarbeiter.write — die Zeilen seiner Büro-Fiches folgen dem KV (siehe Dateiende)
+  if (ok !== false) { await bueroZeilenFolgen(fichenWeg ? letzterBlob : null, sd); await verworfeneFelderMelden(letzterBlob, blob); letzterBlob = blob; }   // R354 (a') : lohn ohne mitarbeiter.write — die Zeilen seiner Büro-Fiches folgen dem KV (siehe Dateiende)
   if (ok !== false && !zeilenWeg) await tabellenSpiegel(sd, drole);
   return ok;
 }
@@ -982,10 +982,85 @@ async function bueroZeilenFolgen(basis, neuSd) {
   const akt = verlaufAkteur() || {};
   if (!akt.drole || fichenServerLesbar(akt.drole, akt.droles) || !bueroZeilenRecht(akt.drole, akt.droles)) return;
   const neu = new Map(neuSd.mitarbeiter.filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
-  const refs = stammdatenUnterschied(basis, neuSd).geaendert.map((z) => String(z.ref))
-    .filter((ref) => { const m = neu.get(ref); return m && m.einsatzbereich === "buero" && typeof m.name === "string" && m.name.trim(); });
-  if (!refs.length) return;
-  try { await bueroZeilenNachziehen(refs); abgleichZaehlen("verwaltung", "buero_nachgezogen"); }
+  const alt = new Map(((basis && basis.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m])); const hatName = (m) => m && typeof m.name === "string" && m.name.trim(); const geaendert = stammdatenUnterschied(basis, neuSd).geaendert.map((z) => String(z.ref));
+  const refs = geaendert.filter((ref) => { const m = neu.get(ref); return hatName(m) && m.einsatzbereich === "buero"; }); const zurBaustelle = geaendert.filter((ref) => { const m = neu.get(ref), a = alt.get(ref); return hatName(m) && m.einsatzbereich !== "buero" && a && a.einsatzbereich === "buero"; });   // R355 (Inhaber #20 6474324135) : auch Büro → Baustelle — in einem EIGENEN Aufruf, sein 42501 (nicht rein) verwirft nie die Büro-refs ; was nachgezogen wird, entscheidet der Server
+  for (const liste of [refs, zurBaustelle].filter((l) => l.length)) {
+  try { await bueroZeilenNachziehen(liste); abgleichZaehlen("verwaltung", "buero_nachgezogen"); }
   catch (e) { abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
-    console.warn("[stammdaten] Büro-Zeilen nicht nachgezogen — das KV gilt, der Abgleich zieht nach:", e && e.message); }
+    console.warn("[stammdaten] Büro-Zeilen nicht nachgezogen — das KV gilt, der Abgleich zieht nach:", e && e.message); } }
+}
+
+// ============================================================
+//  R355 · 28.10.2026 — NIE STILL VERWORFEN (Randbefund 700a7f7f1 ;
+//  Koordinator #25 6478065667). Die Feldprojektion (trg_17) lässt ein Profil
+//  ohne `mitarbeiter.write` (lohn) an einer Baustellen-Fiche nur den
+//  Einsatzbereich schreiben und VERWIRFT den Rest still — die Geste meldete
+//  Erfolg. Für genau diese Profile liest die Tür den KV nach der Schreibung
+//  EINMAL nach und meldet je Fiche die Felder, die sie geändert hat und die
+//  der Server nicht übernahm. Profile mit `mitarbeiter.write` : kein Lesen.
+// ============================================================
+const _verworfenHoerer = new Set(); const VERWORFEN_FELDER = Object.freeze(["name", "tel", "email", "start", "bueroFunktion", "geburtstag", "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen", "einsatzbereich", "einsatzbereichAb", "geloescht", "kontoId"]);
+/** Abonniert die Meldung `[{ ref, name, felder }]` ; gibt das Abbestellen zurück. */
+export function aufFelderVerworfen(fn) { if (typeof fn === "function") _verworfenHoerer.add(fn); return () => _verworfenHoerer.delete(fn); }
+
+async function verworfeneFelderMelden(basis, geschrieben) {
+  const akt = verlaufAkteur() || {};
+  if (!basis || !geschrieben || !Array.isArray(geschrieben.mitarbeiter) || !akt.drole || fichenServerLesbar(akt.drole, akt.droles)) return null;
+  const vorher = new Map(((basis && basis.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const refs = stammdatenUnterschied(basis, geschrieben).geaendert.map((z) => String(z.ref)).filter((ref) => vorher.has(ref));
+  if (!refs.length) return null;
+  let ist;
+  try { ist = await sGet(STAMMDATEN_KEY, null); } catch { return null; }
+  const jetzt = new Map(((ist && ist.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const gleich = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  const funde = [];
+  for (const ref of refs) {
+    const soll = geschrieben.mitarbeiter.find((m) => m && String(m.id) === ref); const alt = vorher.get(ref); const da = jetzt.get(ref);
+    if (!soll || !da) continue;
+    const felder = [...new Set([...Object.keys(soll), ...Object.keys(alt)])].filter((k) => VERWORFEN_FELDER.includes(k) && !gleich(soll[k], alt[k]) && !gleich(soll[k], da[k])).sort();   // R355 (Ende-zu-Ende) : nur Felder, die ein Schirm von lohn bearbeitet — die Normalisierung (funktionen …) ist keine Geste
+    if (felder.length) funde.push({ ref, name: soll.name || alt.name || "", felder });
+  }
+  if (!funde.length) return null;
+  console.warn("[stammdaten] vom Server nicht übernommen (nur Verwaltung/Administrator):", funde);
+  for (const fn of _verworfenHoerer) { try { fn(funde); } catch { /* ein Hörer hält die Tür nie auf */ } }
+  return funde;
+}
+
+/** 28.10.2026 · EXT-33 · S02 — LE RAPPROCHEMENT DEVIENT UN PAS EXPLICITE.
+ *  `stammdatenLesen` n'écrit plus (quellenRegister.js : abgleichBeimLesen
+ *  aktiv:false pour verwaltung et lohn). Ce pas-ci fait, sur demande, ce que
+ *  la lecture faisait en silence : en mode `tables`, le bloc gagne et retourne
+ *  aux lignes (fiches, puis taux). Mêmes gardes (droits, rappel des refus),
+ *  même comptage. Rend le bilan des deux domaines — des cas, jamais un nom ni
+ *  une valeur. Appelé par la Diagnose (bloc « Lesequelle »). */
+export async function stammdatenAbgleichen() {
+  const [sd, ls] = await Promise.all([sGet(STAMMDATEN_KEY, null), lohnsaetzeLesen()]);
+  if (stammdatenBackend() === "tables" && sd) await fichenAbgleichen(sd, true);
+  if (lohnBackend() === "tables" && ls) await lohnAbgleichen(ls, true);
+  const d = abgleichBilanz().domaenen || {};
+  return { verwaltung: { ...(d.verwaltung || {}) }, lohn: { ...(d.lohn || {}) } };
+}
+
+// ============================================================
+//  R355 · 28.10.2026 — Ende-zu-Ende lohn (Koordinator #25 6479394856),
+//  Schritt ① rot : « Keine Berechtigung — rollen ändert nur, wer das Recht
+//  dazu hat ». `normSd` legt IMMER `rollen` (ROLLEN_DEF + Haus) in die
+//  Stammdaten ; der Server hält `rollen` und `dispoPin` « streng » unter
+//  config.write (20261028020700). Ein Profil OHNE config.write schreibt sie
+//  daher gar nicht mit : fehlt das Feld, behält der Server seinen Stand
+//  (app_state_pfad_ohne). Mit config.write : wie bisher. Kein Recht gelockert.
+//  Nur beim Schreiben selbst : der Vergleich mit `letzterBlob` (n°429) bleibt.
+// ============================================================
+const ohneKonfigSchreiben = (schreiben, drole) => (k, v, ...rest) => schreiben(k, k === STAMMDATEN_KEY ? ohneKonfigTeil(v, drole) : v, ...rest);
+export const KONFIG_FELDER_STRENG = Object.freeze(["rollen", "dispoPin"]);
+const CONFIG_WRITE_SERVER = ["master", "chefin"];   // config.write : Administrator, GF (rolle_aus_drole)
+function ohneKonfigTeil(blob, drole) {
+  if (!blob || typeof blob !== "object" || DEMO) return blob;   // ohne Server (Demo) behält niemand das Feld : dort bleibt der Blob ganz
+  const akt = verlaufAkteur() || {};
+  const rollen = [drole, akt.drole, ...(Array.isArray(akt.droles) ? akt.droles : [])].filter(Boolean).map(String);
+  if (!rollen.length || rollen.some((r) => hatRecht("config.write", r, CONFIG_WRITE_SERVER))) return blob;
+  if (!KONFIG_FELDER_STRENG.some((k) => Object.prototype.hasOwnProperty.call(blob, k))) return blob;
+  const out = { ...blob };
+  for (const k of KONFIG_FELDER_STRENG) delete out[k];
+  return out;
 }

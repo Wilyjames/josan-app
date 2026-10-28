@@ -69,8 +69,8 @@ describe("S01 · le registre des sources par domaine et opération", () => {
     ]);
     // S01 : `read_from = tables` en production, et la lecture rend le KV gagnant.
     expect(hinweise.map((x) => `${x.domaene}.${x.operation}`).sort()).toEqual([
-      "lohn.lohnsaetzeLesen", "verwaltung.stammdatenLesen",
-    ]);   // R3.4 : planung.wocheLesen — les tables gagnent (rapprochement à la lecture coupé)
+      "lohn.lohnsaetzeLesen", "lohn.stammdatenAbgleichen", "verwaltung.stammdatenAbgleichen", "verwaltung.stammdatenLesen",
+    ]);   // 28.10.2026 · EXT-33 S02 (Koordinator #20/6) : lire n'écrit jamais — aktiv:false pour verwaltung et lohn, pas explicite stammdatenAbgleichen : l'écart reste NOMMÉ (hinweis abgleich_explizit), pas une incohérence   // R3.4 : planung.wocheLesen — les tables gagnent (rapprochement à la lecture coupé)
   });
 
   it("④ le contrôleur voit ce qu'on lui fabrique", () => {
@@ -92,12 +92,14 @@ describe("S01 · le registre des sources par domaine et opération", () => {
   it("⑤ le rapprochement à la lecture reste allumé là où il existe — le comportement d'aujourd'hui", () => {
     spiegelStandSetzen(null);
     const an = READ_FROM_DOMAENEN.filter((d) => abgleichBeimLesen(d));
-    expect(an.sort()).toEqual(["lohn", "verwaltung"]);   // R3.4 : planung coupé — Prod 3.3 lesend, plan_woche_schreiben à l ouverture
+    // 28.10.2026 · EXT-33 S02 (Koordinator #20/6) : lire n'écrit jamais — aktiv:false pour verwaltung et lohn, pas explicite stammdatenAbgleichen. Avant : ["lohn", "verwaltung"]. La règle R3.3 (miroirs) reste éprouvée sur une copie : r33-abgleich-folgt-spiegel ④.
+    expect(an.sort()).toEqual([]);
+    for (const d of ["lohn", "verwaltung"]) expect(QUELLEN_REGISTER[d].abgleichBeimLesen, d).toMatchObject({ aktiv: false, explizit: "stammdatenAbgleichen" });   // R3.4 : planung coupé — Prod 3.3 lesend, plan_woche_schreiben à l ouverture
     expect(QUELLEN_REGISTER.planung.abgleichBeimLesen.kvSchreiber).toEqual([]);
     for (const d of an) expect(QUELLEN_REGISTER[d].abgleichBeimLesen.kvSchreiber.length, d).toBeGreaterThan(0);
     // R3.3 : allumé ⇔ écrivains KV ET copie serveur coupée — chaque miroir, un à un.
     const spiegel = [...new Set(an.map((d) => QUELLEN_REGISTER[d].abgleichBeimLesen.serverSpiegel).filter(Boolean))];
-    expect(spiegel.sort()).toEqual(["lohnsaetze", "stammdaten"]);
+    expect(spiegel.sort()).toEqual([]);   // 28.10 EXT-33 : aucun domaine allumé, donc aucun miroir à parcourir
     for (const s of spiegel) {
       spiegelStandSetzen({ [s]: "an" });
       for (const d of an) {
