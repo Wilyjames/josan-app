@@ -7,7 +7,7 @@ import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
-import { chatRepository, chatQK, chatBackend, chatUngelesenServer } from "./repository.js"; import { chatBilanzServer } from "../../data/backendFlag.js";
+import { chatRepository, chatQK, chatBackend, chatUngelesenServer, chatUngelesenTables } from "./repository.js"; import { chatBilanzServer } from "../../data/backendFlag.js";
 import { maSchichten, maBaustellen, chatBilanz, todayMitternacht, sendeGelungen } from "./logic.js"; import { mitEigenen } from "./eigeneVorab.js"; import { chatNetzIntervall, eigeneZeigen } from "./fadenNetz.js"; export { chatNetzIntervall, eigeneZeigen };   // EXT-04 · CH1
 
 /** Les Schichten du Mitarbeiter (unité de chat) — dérivés de `data` (mémoire). */
@@ -80,7 +80,7 @@ export function useSchichtUnread(konvIds, michId) {
   const q = useQuery({
     queryKey: ["chat-unread", michId || "?", key],
     queryFn: async () => {
-      const kv = chatBackend() === "kv", srv = kv && chatBilanzServer() ? await chatUngelesenServer(konvIds || [], michId).catch(() => null) : null; // EXT-32 P11 (interrupteur, éteint) : le bilan au serveur, sans le fil · 26.10.2026 · W2 P11 — en KV le badge compte le fil lu par SA requête (chatQK) : un cache pour badge et fil, plus de seconde lecture du même contenu
+      const kv = chatBackend() === "kv", srv = !chatBilanzServer() ? null : kv ? await chatUngelesenServer(konvIds || [], michId).catch(() => null) : await chatUngelesenTables(konvIds || []).catch(() => null); // EXT-32 P11 (interrupteur, éteint) : le bilan au serveur, sans le fil ; EXT-38 : en tables, une requête pour N fils · 26.10.2026 · W2 P11 — en KV le badge compte le fil lu par SA requête (chatQK) : un cache pour badge et fil, plus de seconde lecture du même contenu
       const paare = await Promise.all((konvIds || []).map(async (id) => [id, srv && srv[id] != null ? srv[id] : kv ? chatBilanz({ messages: await queryClient.fetchQuery({ queryKey: chatQK(id), queryFn: () => chatRepository.nachrichten(id), staleTime: Infinity }) }, michId).ungelesen
         : (await chatRepository.bilanz(id, michId)).ungelesen])); // tables : le compte serveur (curseur `letzte_lesung_am`), inchangé
       return Object.fromEntries(paare);
