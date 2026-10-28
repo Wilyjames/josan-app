@@ -20253,7 +20253,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .wb-liste{max-height:min(56vh,480px)}
  .mat-engpass-grid{max-height:min(52vh,440px)}
  .qmu-liste{max-height:min(64vh,560px)}
- .fnl-wahlliste{max-height:min(40vh,320px)}
+ .fnl-wahlliste{max-height:min(40vh,320px)} /* EXT-24, 28.10.2026 (3.5.5, Entscheid A, Koordinator PR 33) : am Telefon keine Liste in der Liste - die Funktionsliste ist hier keine eigene Scrollflaeche, die Seite scrollt ; die Wahllisten bleiben begrenzt. Gleiche Linie wie Klausel 311 und Wortlaut 507. Der Selektor wiegt mehr als die gemeinsame Regel (EXT-22), die unveraendert bleibt. Bank design.scroll-ueberall-2. */ .fnl .fnl-liste{max-height:none;overflow-y:visible}
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}.dka-liste:has(.dka-pad){max-height:none;overflow-y:visible;-webkit-mask-image:none;mask-image:none/* EXT-11 28.10 : pad ouvert, la borne 442 se leve, Unterschrift speichern reste dans la page (banc ext11 3). Ausnahme genehmigt, Koordinator 28.10.2026. Le commentaire vit DANS le bloc : place apres, il collait au selecteur suivant et wortlaut-442 ne lisait plus la borne de .table-scroll.mv-journal-wrap */}
  .table-scroll.mv-journal-wrap{max-height:min(74vh,680px)}
  .tbl-wrap.ts-karten{max-height:min(78vh,720px);overflow-x:hidden;overflow-y:auto;

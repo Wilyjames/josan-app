@@ -159,6 +159,8 @@ async function zielMessen(page, ruhig, z) {
     await ruhig(800);
   }
   const befunde = [];
+  // die Tafel muss stehen, bevor ihre Listen gezählt werden (Stammdaten : die Funktionsliste kommt spät)
+  if (z.letzter) await page.waitForSelector(z.letzter, { state: "attached", timeout: 30000 }).catch(() => null);
   if (z.keineScrollflaeche && page.viewportSize().width <= z.keineScrollflaeche.bis) {
     const k = await page.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return "fehlt"; const cs = getComputedStyle(e);
       return /auto|scroll/.test(cs.overflowY) ? `overflow-y:${cs.overflowY}, max-height:${cs.maxHeight}, ${e.scrollHeight}/${e.clientHeight}` : ""; }, z.keineScrollflaeche.sel);
