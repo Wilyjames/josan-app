@@ -33,7 +33,7 @@ l’ancre (`[data-anker="antrag"][data-id="…"]`), ce que `selektorVon` accepte
 
 | forme | lignes |
 |---|---|
-| `data-anker="…"` littéral | 2 434 |
+| `data-anker="…"` littéral | 2 435 |
 | dont au schéma K16 (`data-id` à côté) | 110 |
 | `data-anker={… + …}` **cuite** | 208 |
 | `data-testid={… + …}` **cuite** | 56 |
@@ -146,7 +146,7 @@ Ce qu’il faut pouvoir lire : le bouton « Stand vor letztem Reset wiederherste
 Appels :
 
 - `src/legacy/App.jsx:12673`
-- `src/modules/lohn/components/LohnBereich.jsx:1275`
+- `src/modules/lohn/components/LohnBereich.jsx:1310`
 
 Ce qu’il faut pouvoir lire : la REOUVERTURE du mois : la fermeture est ancree deux fois (`lohn-abschluss-schliessen` l.313, `lohn-abschluss-erzwungen` l.315), le retour ne l'est pas — c'est la meme pose que `master-mois-reouvrir` du lot `kontrolle`, et la meme question de Drehbuch l'accompagne (le lecteur nomme `lohnmonat`, l'ecran qui rend est `monat` ou `lohnauto`)
 
