@@ -171,6 +171,20 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     expect(DB.rpc.map(([n, a]) => [n, a.p_key])).toEqual([["app_state_eigen_lesen", FUEL]]);
   });
 
+  it("⑦ R3.5 : une clé déjà lue en part va droit à sa part — un aller-retour, pas deux", async () => {
+    DB.ma = true;
+    await S.sGet(FUEL, null);
+    DB.allers.length = 0; DB.rpc.length = 0;
+    const v = await S.sGet(FUEL, null);
+    expect(v.anfragen.map((a) => a.id)).toEqual(["a1"]);
+    expect(DB.allers).toEqual([]);   // la ligne cachée n'est plus redemandée
+    expect(DB.rpc.map(([n, a]) => [n, a.p_key])).toEqual([["app_state_eigen_lesen", FUEL]]);
+    // la part disparaît (droits rendus) : le chemin d'avant, la ligne
+    DB.ma = false; DB.ohneRpc = true; DB.allers.length = 0;
+    expect((await S.sGet(FUEL, null)).anfragen.map((a) => a.id)).toEqual(["a1", "a2"]);
+    expect(DB.allers).toEqual(["select"]);
+  });
+
   it("⑥ la liste du client = les clés de app_state_eigen_spec ; demo: suit son nom réel", () => {
     // 27.10.2026 — quatre migrations sèment la liste (040100 : les parts, 040400 : sans montants, 040750 : stammdaten, 040770 : Anträge, dispoprofiles, 040820 : Personalakte).
     const keys = readdirSync(new URL("../../../supabase/migrations/", import.meta.url))

@@ -126,7 +126,8 @@ async function messen(drole, texte, nurBoot = false) {
     await new Promise((res) => setTimeout(res, RTT + ((bytes + up) / BW) * 1000));
     netz.los();
     const u = new URL(url); const m = r.method();
-    const k = decodeURIComponent((/key=(?:eq|in)\.([^&]+)/.exec(u.search) || [])[1] || u.pathname.replace(/^\/(rest|auth)\/v1\//, ""));
+    const k = decodeURIComponent((/key=(?:eq|in)\.([^&]+)/.exec(u.search) || [])[1] || u.pathname.replace(/^\/(rest|auth)\/v1\//, ""))
+      + (/\/rpc\//.test(u.pathname) && /"p_key"/.test(r.postData() || "") ? " " + (JSON.parse(r.postData()).p_key || "") : "");
     const schreibt = u.pathname.startsWith("/rest/v1/rpc/") ? istSchreibRpc(u.pathname.slice(13)) : u.pathname.startsWith("/rest/v1/") && m !== "GET" && m !== "HEAD";
     if (process.env.BANK_SCHREIB && schreibt) console.error("[schreib]", aktion, m, k, String(r.postData() || "").slice(-400));
     reqs.push({ t0: tStart, t1: performance.now(), k: k.slice(0, 90), m, b: bytes, st: antwort.status, schreibt: schreibt && antwort.status < 300, aktion });
@@ -146,6 +147,11 @@ async function messen(drole, texte, nurBoot = false) {
   await stabil(page, () => offen, () => letzteAntwort, performance.now(), 90000, null, 4000);
   if (nurBoot) { await browser.close(); return { schreib: reqs.filter((x) => x.schreibt).length }; }
   const cdp = await ctx.newCDPSession(page);
+  // --wer <regex> : la pile JS qui a lancé chaque requête dont l'URL ou le corps correspond.
+  if (arg("wer")) { await cdp.send("Debugger.enable"); await cdp.send("Debugger.setAsyncCallStackDepth", { maxDepth: 32 }); await cdp.send("Network.enable"); cdp.on("Network.requestWillBeSent", (e) => {
+    if (!new RegExp(arg("wer")).test(e.request.url + " " + (e.request.postData || ""))) return;
+    const fr = []; for (let st = e.initiator && e.initiator.stack; st; st = st.parent) for (const c of st.callFrames) fr.push(`${c.functionName || "?"}@${c.url.split("/").pop()}:${c.lineNumber + 1}`);
+    console.error("    [wer]", aktion, e.request.url.split("/").pop().slice(0, 60), (e.request.postData || "").slice(0, 60), "\n      " + fr.slice(0, 40).join("\n      ")); }); }
   if (CPU > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: CPU });
 
   const zeilen = [];
