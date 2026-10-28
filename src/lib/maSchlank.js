@@ -1,0 +1,47 @@
+// ============================================================
+//  R3.5.5 · EXT-27 (28.10.2026, Entscheid Koordinator #20 6480818663) — DER
+//  SCHLANKE MA-EINSTIEG, HINTER `ma_schlank` (Prod AUS, Staging AN).
+//  Gedrosselt (Slow 4G, EXT-52) lädt der Mitarbeiter heute App.jsx und den
+//  Chunk `geteilt` (≈ 1,2 MB gz, ≈ 9 s bei 200 KB/s), bevor er etwas sieht.
+//  Mit dem Schalter AN rendert AuthGate für `profile.role === "mitarbeiter"`
+//  den Einstieg `src/ma/MaSchlank.jsx` (EXT-52) statt App ; alle anderen
+//  Rollen und Schalter AUS : unverändert.
+//  Der Schalter : Build-Wert VITE_MA_SCHLANK (`an` / `aus`) vor allem ; sonst
+//  AN genau auf einem Staging-Host (`umgebungVonHost` = "staging"), sonst AUS
+//  (Prod, lokal, Bänke). Keine Lesung : entschieden vor dem Login.
+//  Vorladen bei AN : der Merker `josan:letzteRolle` (nach dem Profil) sagt,
+//  was die Maske vorlädt — App, den MA-Einstieg, oder (ohne Merker) nichts.
+//  Bank : src/__tests__/r355-ma-schlank-weiche.test.js
+// ============================================================
+import { umgebungVonHost } from "./umgebung.js";
+
+export const LETZTE_ROLLE_KEY = "josan:letzteRolle";
+
+/** Der Schalter, rein : `env` = VITE_MA_SCHLANK, `umgebung` = die Welt des Hosts. */
+export function maSchlankEntscheid({ env, umgebung } = {}) {
+  const e = String(env || "").trim().toLowerCase();
+  if (e === "an") return true;
+  if (e === "aus") return false;
+  return umgebung === "staging";
+}
+
+// dieselbe Weltwahl wie supabase.js (UMGEBUNG), ohne dessen Seiteneffekte
+const UMGEBUNG = umgebungVonHost(typeof location !== "undefined" ? location.hostname : "", { dev: !!import.meta.env.DEV, lokal: import.meta.env.VITE_UMGEBUNG });
+export const MA_SCHLANK_AN = maSchlankEntscheid({ env: import.meta.env.VITE_MA_SCHLANK, umgebung: UMGEBUNG });
+
+/** Nimmt die Weiche den MA-Einstieg ? */
+export const maSchlankFuer = (role, an = MA_SCHLANK_AN) => !!an && role === "mitarbeiter";
+
+export function letzteRolleMerken(role) {
+  try { if (role) localStorage.setItem(LETZTE_ROLLE_KEY, String(role)); } catch { /* Speicher gesperrt : nichts gemerkt */ }
+}
+export function letzteRolleLesen() {
+  try { return localStorage.getItem(LETZTE_ROLLE_KEY) || null; } catch { return null; }
+}
+
+/** Was vor dem Profil vorgeladen wird : "app" (Schalter AUS : immer, wie bisher), "ma", oder null. */
+export function vorladenZiel({ an = MA_SCHLANK_AN, letzteRolle = letzteRolleLesen() } = {}) {
+  if (!an) return "app";
+  if (!letzteRolle) return null;
+  return letzteRolle === "mitarbeiter" ? "ma" : "app";
+}

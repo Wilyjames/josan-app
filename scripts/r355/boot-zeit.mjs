@@ -25,7 +25,7 @@
 //
 //    node scripts/r355/boot-zeit.mjs [--rollen master,lohn,chefin,mitarbeiter] [--geraete desktop,390]
 //        [--laeufe 3] [--rtt 150] [--bw 1.5e6] [--cpu 4] [--schwelle 5000] [--dist <dir>] [--neu-bauen]
-//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt] [--archivwochen 40] [--archiv-schalter an]
+//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt] [--archivwochen 40] [--archiv-schalter an] [--ma-schlank an]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = über der Schwelle (rot) ; 2 = Bank kaputt.
 //  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz : alles außer localhost wird abgebrochen.
 // ============================================================
@@ -52,7 +52,9 @@ const GZ_MAX = Number(arg("gz-max", 5));
 const NACHLAUF = Number(arg("nachlauf", 0));
 const ANSICHTEN = String(arg("ansichten", "")).split(",").filter(Boolean);   // lohnmonat, kraftstoff (Koordinator #20, 18:4xZ)   // ms nach « bedienbar » weiter mitschreiben (Ruhe-Fenster)
 const ROOT = process.cwd();
-const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-bootzeit-dist")));
+// --ma-schlank an|aus (R3.5.5, Schalter ma_schlank) : Standard AUS — der Bank-Host ist ein Staging-Host, ohne den Build-Wert wäre der Schalter AN.
+const MA_SCHLANK = arg("ma-schlank", "aus") === "an" ? "an" : "aus";
+const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-bootzeit-dist" + (MA_SCHLANK === "an" ? "-ma-schlank" : ""))));
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
 const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
@@ -62,7 +64,7 @@ try {
   if (flag("neu-bauen") || !fs.existsSync(path.join(DIST, "index.html"))) {
     console.error("vite build → " + DIST);
     execSync(`npx vite build --outDir ${JSON.stringify(DIST)} --emptyOutDir`, { stdio: ["ignore", "ignore", "inherit"],
-      env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
+      env: { ...process.env, VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank", VITE_MA_SCHLANK: MA_SCHLANK } });
   }
 } catch (e) { console.error("BANK KAPUTT (build): " + e.message); process.exit(2); }
 
