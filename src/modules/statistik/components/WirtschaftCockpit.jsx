@@ -31,7 +31,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenSenden } from "../alarmGlocken.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -237,16 +237,16 @@ export default function WirtschaftCockpit({ ctx }) {
     // n°60 : ces alarmes ouvrent `view: "rentab"` — « Rentabilität je
     // Baustelle », le premier écran du Statistiker — et ne partaient qu'à la
     // Geschäftsführung. Celui dont c'est le métier ne les recevait pas.
-    // La GF tranche, le Statistiker instruit : les deux comptent.
+    const lot = [];   // La GF tranche, le Statistiker instruit : les deux comptent. — R3.3.1 : les MÊMES avis, rassemblés…
     for (const a of alarme.slice(0, 12))
       for (const drole of STATISTIK_ALARM_EMPFAENGER)
-        notificationsRepository.sende({
+        lot.push({
           id: `stat-alarm:${drole}:${a.typ}:${String(a.baustelle || "-").toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-")}`,
           an: "dispo:" + drole, typ: "statistik_" + a.typ,
           prioritaet: a.prio === "wichtig" ? "wichtig" : "info",
           titel: tt("Wirtschaftlichkeit") + (a.baustelle ? `: ${a.baustelle}` : ""),
           text: `[${res.ankerKey}] ` + a.text, ziel: { view: "rentab" },
-        }).catch(() => {});
+        }); alarmGlockenSenden(lot, notificationsRepository);   // …partent en UN lot, seulement s'ils ont changé (alarmGlocken.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- res.ankerKey suit alarme
   }, [alarme]);
 
