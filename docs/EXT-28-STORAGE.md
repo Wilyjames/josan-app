@@ -1,0 +1,155 @@
+# EXT-28 · Storage-Umzug vorbereiten (Teil 1: Dateien)
+
+Basis `8b5fefa15` (`ext/train-r354`), Zweig `ext/storage-vorbereitung`. Wird **nicht** in 3.5.5 gemergt.
+Die Bestandsaufnahme stützt sich nur auf Code, Schema und Doku im Repo. Es gab keinen Zugriff auf Staging oder Prod.
+
+## 1. Bestandsaufnahme
+
+### 1.1 Der Kernbefund: Der Storage-Weg ist schon gebaut und steht AUS
+
+Release 3 und W4 haben den Dateiweg nach Supabase Storage bereits angelegt (`docs/W4-STORAGE.md`, 27.10.2026):
+
+| Baustein | Ort | Stand im Code |
+|---|---|---|
+| Privater Bucket `kv-dateien` (nur JSON, 8 MB je Objekt) mit den Policies `kv_dateien_lesen`, `kv_dateien_einfuegen` und `kv_dateien_aendern`, ohne DELETE und ohne anon | Migration `20261027030000` | auf Staging laut W4-Doku eingespielt, 0 Objekte |
+| Hash-Tabelle `kv_dateien_stand` (sha256 je Schlüssel), per Trigger in derselben Transaktion wie der KV-Schreibvorgang | Migration `20261027104400` | im Code; Stand Staging/Prod: unbekannt (nicht gelesen) |
+| Adapter `dateienAnbinden` mit den Modi `kv` / `dual` / `storage`, signierten URLs im Stapel (600 s), Cache und Nachholen | `src/lib/dateienSpeicher.js`, `src/lib/dateienAnbindung.js` | Schalter `app_config.read_from.dateien`, Standard **`kv`** = AUS |
+| Übernahmeskript (Trockenlauf, `--pruefen` mit Hash je Datei, `--ja --erwartet N`, Journal, Sicherung vor dem Überschreiben, `--rollback`) | `scripts/w2-kv/dateien-uebernahme.mjs` | getestet nur gegen JS-Doubles (`dateien-storage.test.js` ⑦), nicht gegen PGlite |
+| Messskript, nur lesend | `scripts/w4-storage/messung.mjs` | Prod-Zahlen offen |
+
+EXT-28 baut also **keinen zweiten Adapter**. Der Vorschlag (§2) schließt nur die Lücken.
+
+### 1.2 Wo die Dateien heute liegen
+
+- **Fast alle Binärdaten liegen als Base64-Data-URL im KV** (`app_state`):
+  - `file:<id>` = `{ name, type, data, sha256 }` (`lib/files.js` `saveFile`)
+  - `foto:<id>` = Data-URL des Profilfotos; `foto:d:<email>` für das Dispo-Profil
+  - jeweils auch mit `demo:` davor
+- **Upload-Stellen:**
+  - 22 Dateien rufen `saveFile` / `einmalAblegen` / `pdfAblegen` auf: Tankbeleg, Material, Zertifikate/Qualis, Fuhrpark, LN/Papier-LN/LN-Management, Dokument-PDF, Chat-Anhang, Brett, Todo, AU/Attest/Urlaub, Lohnabrechnung.
+  - Direkt per `sSet` schreiben:
+    - Avatar (`legacy/App.jsx` 17778 / 21645)
+    - Demo-Vorschauen (`ln/`, `kraftstoff/`, `material/`, `dateien/repository.js`)
+    - Demo-Kopie (`demo/global.js`)
+    - Restore (`backup.js`)
+- **Lesen:** 25 Dateien lesen `file:`/`foto:` (`getFile`, `sGet`/`sGetViele`). Alle gehen über das eine Adapterobjekt `supabaseSpeicher`. Die Hülle in `dateienAnbindung.js` erfasst deshalb jeden Leser und jeden Schreiber, ohne dass diese Stellen geändert werden.
+- **„Löschen“ (Art. 17):** `sSet("file:…", null)` an etwa 10 Stellen (`files.js` `dateiEntfernen`, Kaskade, Lohn/AU/LN in `App.jsx`, Demo). Im Bucket landet dann ebenfalls `null`. Eine DELETE-Policy gibt es nicht.
+- **Nicht im KV-`file:`:**
+  - Unterschriftenbilder inline in `state:dokumente` (`unterschriften[].bild`, PNG-Data-URL). Auf Staging gab es laut W4-Messung 0 davon.
+  - Tabellen, die auf Dateien zeigen, ohne Bytes zu tragen (`datei_key` = die `file:`-ID):
+    - `ln_dateien`
+    - `ln_klaerung_dateien`
+    - `sakra_kanal_dateien`
+    - `nachtrag_dateien`
+    - `todo_dateien`
+  - Die P3-Registertabelle `dateien` (`bucket` + `pfad`) wird vom Client nicht benutzt. Ihre Spalte `inhalt` ist eine serverseitige Kopie (5 Zeilen auf Staging).
+  - `sicherung_tabellen.zeilen` (Sicherungen) und der Bucket `sicherung-privat` bleiben, wo sie sind.
+
+### 1.3 Größen (aus Code und Schema, ohne Prod)
+
+- **Obergrenzen je Datei:**
+  - Data-URL höchstens 3 400 000 Zeichen (`prepFile`), also etwa 2,5 MB Nutzlast.
+  - Bilder werden auf 1600 px und JPEG 0,82 verkleinert.
+  - Avatare auf 256 px.
+  - Bucket-Grenze 8 MB je Objekt.
+- **Base64-Aufschlag:** etwa 33 %. Ein Objekt im Bucket ist heute byte-gleich zum KV-Wert, also ebenfalls Base64 in JSON.
+- **Staging-Messung vom 27.10.** (aus `docs/W4-STORAGE.md`, nicht neu gemessen):
+  - 208 `file:`-Schlüssel mit 32,6 MB
+  - davon 48 PDFs mit 99 %
+  - 2 `foto:`
+- **Prod:** offen. Messen kann nur der Deploy-Agent, nur lesend: `scripts/w4-storage/messung.mjs --rollen`.
+
+### 1.4 Rechte heute (wer darf was)
+
+Bucket, Hash-Tabelle und KV benutzen **dieselbe Funktion**:
+
+```
+kv_dateien_lesbar     = Schlüssel ist file:/foto:  und  app_state_lesbar(key)
+kv_dateien_schreibbar = Schlüssel ist file:/foto:  und  app_state_schreibbar(key)
+```
+
+Diese Funktionen hängen inzwischen nicht mehr nur am `else true`. Seit der W4-Doku sind hinzugekommen:
+
+- **Lohndateien:** `app_state_datei_urteil` mit `#lohndateien`. Ein `fileId` in `state:lohn` oder `state:dokumentationen` ist nur mit Lohnrecht lesbar oder für den eigenen MA.
+- **Gesundheitsdateien:** `app_state_datei_gesundheit` mit `#gesundheitsdateien`. AU/Attest in `state:antraege` und Medizinisches in der Verwaltung sind nur mit Recht lesbar oder für den Betroffenen.
+- **Mitarbeiter-Sitzung:** `app_state_ma_lese_urteil` verbirgt keine `file:`/`foto:`-Schlüssel.
+- **Schreiben:** über Schreibmatrix, Lückenregeln und `app_state_ma_dateiautor`; sonst gilt `app_state_lesbar`.
+- **Löschen:** keine DELETE-Policy, weder im KV noch im Bucket.
+- **anon:** nichts.
+
+**Lücke in den Tests:** Die vorhandenen Policy-Tests (`dateien-storage-policies-pglite`, `dateien-stand-pglite`) prüfen nur 2 Rollen (`mitarbeiter`, `lohn`). Die Gleichheit KV = Objekt = Hash für **alle 16 Rollen** und für **jede Dateiart** (normal, Lohn, Gesundheit, `foto:`, `foto:d:`, `demo:`) belegt heute kein Test.
+
+## 2. Plan (FRAGE an den Koordinator, gebaut wird erst nach dem OK)
+
+### 2.1 Bucket und Pfadschema
+
+- **Unverändert `kv-dateien`.** Der Objektname ist der KV-Schlüssel (`file:<id>`, `foto:<id>`, `foto:d:<email>`, `demo:…`). Dadurch urteilt die Policy über den Namen mit derselben Funktion wie der KV.
+- **Sicherungen** liegen unter `sicherung/w4/<lauf>/<key>`. Authenticated kann sie nicht lesen.
+- Neue Buckets: **keine**. Angelegt wird ein Bucket nur durch den Deploy-Agenten mit OK; `kv-dateien` existiert auf Staging bereits.
+
+### 2.2 RLS je Rolle, exakt wie heute
+
+- Die Policies bleiben, wie sie sind. Sie lockern nichts und verschärfen nichts.
+- Neu ist **nur eine Bank** (PGlite mit Storage-Double): 16 Rollen × 6 Dateiarten × {lesen, einfügen, ändern, löschen}. Sie verlangt `KV = Objekt = Hash` und `DELETE = nein` für alle. Außerdem bekommt anon nichts, und `sicherung/…` ist für alle 16 Rollen unlesbar.
+- Bei Drift wird die Bank rot. Liefert sie schon beim ersten Lauf eine Abweichung, ist das ein Befund. Dann stelle ich eine FRAGE und repariere nicht stillschweigend.
+
+### 2.3 Signierte URLs statt öffentlich
+
+- Der Bucket ist privat.
+- Die URLs werden per `createSignedUrls` im Stapel erzeugt, gelten 600 s und liegen nur im Speicher des Tabs.
+- Signieren setzt die SELECT-Policy voraus.
+- Eine Bank belegt, dass ohne Leserecht keine URL entsteht.
+
+### 2.4 Migration der Bestände
+
+- **Skript:** `dateien-uebernahme.mjs` bleibt.
+  - idempotent
+  - Hash je Datei
+  - zurücklesen und vergleichen
+  - Journal
+  - Sicherung vor dem Überschreiben
+  - Rollback
+  - schreibt nie `app_state`
+- **Neu:**
+  - **Trockenlauf gegen PGlite mit Storage-Double:** voller Lauf, Wiederholung, `--pruefen`, Rollback, Parität alt ↔ neu.
+  - **Read-only-Paritätsfunktion** `kv_dateien_paritaet()` (nur service_role) im Bereich `20261030360000–369999`. Sie zählt je Familie: KV-Zeilen, Stand-Zeilen, `stand.sha256 ≠ sha256(KV)` und Stand-Waisen. Mit ihr kann der Deploy-Agent die Parität serverseitig belegen.
+- **Rückweg:**
+  - `read_from.dateien = kv` wirkt sofort.
+  - Der KV bleibt Quelle und wird nicht geleert.
+  - `--rollback --lauf` nimmt Objekte zurück.
+  - Gelöscht wird nichts.
+
+### 2.5 Doppelschreiben und Leseschalter
+
+- **`dual`:** Der KV wird zuerst geschrieben und ist die Quelle, danach wird das Objekt abgelegt. Schlägt das Ablegen fehl, wird es nachgeholt.
+- **`storage`:** Gelesen wird das Objekt nur bei passendem Hash, sonst der KV, Schlüssel für Schlüssel.
+- **Je Domäne (neu, hinter dem Schalter, Standard AUS):** `read_from.dateien` darf zusätzlich ein Objekt sein, z. B. `{ "file": "dual", "foto": "storage" }` (Variante a). Ein unbekannter Wert bedeutet `kv`, und der heutige String-Wert gilt weiter.
+- **Domäne eines Schlüssels:** Sie ist am Schlüssel **nicht ablesbar**. Die meisten IDs sind zufällig (`saveFile(id|dateiId|fileId …)` mit `uid()`); nur Tests und Demos tragen Präfixe. Es gibt zwei Wege:
+  - **(a)** ein Schalter für `file:` und ein eigener für `foto:`;
+  - **(b)** eine Zuordnungstabelle `kv_dateien_domaene(key, domaene)`. Das Übernahmeskript füllt sie aus den verweisenden Datensätzen, so wie `app_state_datei_urteil` heute `state:lohn` und `state:antraege` durchsucht. Unbekanntes kommt nach `standard`. Neue Uploads hätten dann aber zunächst keine Domäne.
+- **Inhaber-OK:** Jeder Schalter bekommt in der Deploy-Sitzung ein eigenes OK des Inhabers.
+
+### 2.6 Code auf diesem Zweig (Punkt 3, nach dem OK)
+
+1. **Bänke, zuerst rot:**
+   - Rechte-Matrix für 16 Rollen
+   - Parität
+   - Rückweg
+   - Trockenlauf des Übernahmeskripts auf PGlite
+   - Domänen-Schalter
+2. **Adapter:** `dateienModusAus` lernt die Objektform (`file`/`foto`, nach Entscheid zu Frage 3). Standard und heutiges Verhalten bleiben unverändert.
+3. **Migration** `20261030360000_ext28_dateien_paritaet.sql`:
+   - wiederholbar
+   - nur lesend
+   - nur service_role
+   - Manifest gepflegt
+4. **Abschluss:** `npm run test:db`, Manifest und volle Suite grün. Zeilen von `App.jsx` / `styles.js` / `roles.js` unverändert.
+
+### 2.7 Fragen an den Koordinator
+
+1. **Bestehenden W4-Weg weiterführen** statt neu bauen? *Empfehlung: ja.*
+2. **Format im Bucket:** JSON byte-gleich zum KV (Hash direkt vergleichbar, Rückweg trivial) oder echte Binärdateien mit MIME-Typ (etwa 25 % kleiner, URL direkt öffnbar, aber ein zweiter Hash und ein neuer Leseweg)? *Empfehlung: in Teil 1 JSON; Binärdateien erst zusammen mit dem Zeiger-Schritt.*
+3. **Leseschalter je Domäne:** (a) `file:` und `foto:` getrennt, oder (b) eine Zuordnungstabelle aus den verweisenden Datensätzen (§2.5)? *Empfehlung: (a). Der Hash-Fallback macht jeden Schlüssel einzeln sicher, und (b) bringt für neue Uploads eine Unschärfe, die (a) nicht hat.*
+4. **KV-Bytes durch Zeiger ersetzen** (W4 Schritt 8): Das liegt außerhalb von EXT-28, weil nichts gelöscht wird. Bestätigen?
+5. **Inline-Unterschriften in `state:dokumente`:** in Teil 2 (Domäne dokumente) mitnehmen oder lassen?
+6. **P3-Tabelle `dateien` und Bucket-Name `dateien`:** unangetastet lassen? *Empfehlung: ja.*
