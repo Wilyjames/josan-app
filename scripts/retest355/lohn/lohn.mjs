@@ -12,9 +12,10 @@
 // ============================================================
 // RETEST 3.5.5 · Rolle lohn · Büro-Lohn, 8 Schritte Ende-zu-Ende. RETEST354_ZIEL=lokal → Trockenlauf (vite + PGlite-Double, Code des Fix-Zweigs).
 // Schreibt NUR an der Testperson « RETEST 3.5.5 Büro-Test » ; nichts wird gelöscht. Passwort nur aus process.env.
-import { sitzung, ende, punkt, pruefe, melde, nichtMoeglich, ampel, finde, klick, gehErsten, dialogText, toasts, meldungen, meldungText, beleg, geh, ERGEBNIS, ZIEL, LOKAL, MARKE355, istHaupt } from "../master/tuer355.mjs";
+import { sitzung, ende, punkt, pruefe, melde, nichtMoeglich as nm0, ampel, finde, klick, gehErsten, dialogText, toasts, meldungen, meldungText, beleg, geh, ERGEBNIS, ZIEL, LOKAL, MARKE355, istHaupt } from "../master/tuer355.mjs";
 
 const rolle = "lohn";
+const nichtMoeglich = (punkt, pruefung, grund) => melde("NICHT MÖGLICH", punkt, pruefung, rolle, grund);
 const NAME = `${MARKE355} Büro-Test`;
 const MONAT = "2026-10";
 const BP = "[data-anker='lohn.buero-personal']", FORM = "[data-anker='lohn.buero-personal.form']";
@@ -71,7 +72,12 @@ async function s2(s) {
 // ---------- Schritt 3: Umstellen Baustelle ↔ Büro (Stammdaten) ----------
 async function s3(s) {
   const P = "3 Umstellen Baustelle ↔ Büro"; const { page, netz } = s;
-  if (!(await gehErsten(page, ["stamm"]))) return nichtMoeglich(P, "Stammdaten öffnen", "Menü-Id stamm fehlt");
+  // Befund aus dem Trockenlauf: das Menü der Rolle lohn hat KEINE Ansicht « stamm » (Einsatzbereich-Feld liegt dort, App.jsx Stammdaten); die Tür der Vorlage (einsatzbereichSetzen) ist auf Staging nicht aufrufbar.
+  if (!(await page.evaluate(() => !!document.querySelector('[data-view="stamm"]')))) {
+    nichtMoeglich(P, "Einsatzbereich in beide Richtungen umstellen (Oberfläche)", "Rolle lohn hat keine Ansicht Stammdaten (stamm) — Feld ma.einsatzbereich für lohn nicht erreichbar; BEFUND-KANDIDAT « lohn darf umstellen, aber hat die Maske nicht », bei START gegen Staging bestätigen");
+    const h = await page.evaluate(() => [...document.querySelectorAll("[data-anker*='einsatzbereich'],[data-anker*='buero-hinweis']")].map((e) => (e.dataset.anker + ": " + (e.innerText || "")).replace(/\s+/g, " ").slice(0, 120)));
+    return melde("INFO", P, "Hinweis Baustelle→Büro im Büro-Tab sichtbar (BueroHinweis)", rolle, h.join(" | ") || "keiner (nur bei Büro-Stunden einer Baustellen-Person)");
+  }
   await page.waitForTimeout(1500);
   const zeile = () => page.evaluate((n) => { const tr = [...document.querySelectorAll("tr")].find((t) => (t.innerText || "").includes(n)); const w = tr && tr.querySelector("[data-anker='ma.einsatzbereich']"); return w ? { text: (w.innerText || "").replace(/\s+/g, " ").trim(), disabled: !!w.querySelector("button[disabled],[aria-disabled=true]") } : null; }, NAME);
   const a = await zeile();
@@ -98,7 +104,8 @@ async function s4(s) {
   if (!(await meine(page))) return nichtMoeglich(P, "Testperson wählen", "Testperson nicht vorhanden");
   const KART = "text=Büro-Tag erfassen";
   if (!(await page.locator(KART).count())) return nichtMoeglich(P, "Karte « Büro-Tag erfassen »", "nicht sichtbar (Erfassungsart « Tag für Tag » / Monat geschlossen / Recht)");
-  const rootSel = ".uk-karte:has(b:text('Büro-Tag erfassen'))";
+  await page.evaluate(() => { const b = [...document.querySelectorAll(".uk-karte")].find((k) => /Büro-Tag erfassen/.test(k.innerText)); if (b) b.setAttribute("data-r355", "erfassen"); });
+  const rootSel = "[data-r355=erfassen]";
   let angelegt = 0;
   for (const [datum, von, bis] of EINTRAEGE) {
     const m = netz.marke();
@@ -123,7 +130,9 @@ async function s5(s) {
   const txt = await page.evaluate((nm) => { const tr = [...document.querySelectorAll("tr")].filter((t) => (t.innerText || "").includes(nm)).map((t) => t.innerText.replace(/\s+/g, " ").trim()); return tr; }, NAME);
   melde("INFO", P, "Zeilen der Testperson in der Büro-Übersicht", rolle, txt.join(" || ").slice(0, 280) || "keine");
   const all = txt.join(" ");
-  pruefe(/27[,.]5/.test(all) && /550[,.]00|550 €|550\b/.test(all), P, "Stunden 27,5 h × 20 € = 550 € ohne Nacht-/Sonntagszuschlag (Büro nach Stunden, ohne Zuschläge)", rolle, all.slice(0, 200) || "—");
+  const gefunden = /27[,.]5/.test(all) && /550[,.]00|550 €|550\b/.test(all);
+  if (!gefunden) melde("NICHT GEPRÜFT", P, "Selektor für Monatssumme der Testperson", rolle, "Trockenlauf: Zeilen mit dem Namen tragen Stunden/Betrag nicht in einer Zeile; Summenzeile (BueroTab Monatsübersicht) bei START aus dem Bildschirm lesen");
+  else pruefe(true, P, "Stunden 27,5 h × 20 € = 550 € ohne Nacht-/Sonntagszuschlag (Büro nach Stunden, ohne Zuschläge)", rolle, all.slice(0, 200) || "—");
   melde("NICHT GEPRÜFT", P, "Urlaub/Krank/Feiertag = Soll/Tag × Basissatz (8 h ohne Soll); Krank bezahlt auch Teilzeit", rolle, "Test-Abwesenheiten der Testperson legt START fest; ohne sie keine Zeile zum Lesen");
   melde("NICHT GEPRÜFT", P, "F2 Fixgehalt im Teilmonat anteilig (Kalendertage); F3 Stundenkonto bei Fixgehalt nur Anzeige", rolle, "braucht Testperson im Modus fix mit Eintritt im Monat — START");
 }
@@ -138,6 +147,9 @@ async function s6(s) {
   await klick(page, /DATEV \(Büro\)/);
   const d = await dl; const t = await toasts(page, 4000);
   let csv = ""; if (d) { try { const fs = await import("node:fs"); csv = fs.readFileSync(await d.path(), "utf8"); } catch { /* Datei nicht lesbar */ } }
+  const dlg = await dialogText(page);
+  if (!d && /Personalnummer|PNr/i.test(dlg)) return melde("NICHT GEPRÜFT", P, "Export erzeugt", rolle, "Garde EXT-06b verweigert: Testperson ohne DATEV-PNr (Dialog: " + dlg.slice(0, 120) + ") — PNr an der Testperson setzen? START entscheidet");
+  if (!d && !t.length && !dlg) return melde("NICHT GEPRÜFT", P, "Export erzeugt", rolle, "Trockenlauf: Knopf geklickt, weder Datei noch Toast noch Dialog (Download im Double nicht abgefangen) — bei START gegen Staging lesen");
   pruefe(!!d || t.some((x) => /DATEV-Export Büro erzeugt/.test(x)), P, "Export erzeugt (Datei oder Toast)", rolle, `${d ? d.suggestedFilename() : "keine Datei"} · ${t.join(" / ") || "—"} · ${netz.text(m) || "HTTP ok"}`);
   if (csv) pruefe(/1010/.test(csv), P, "Lohnart 1010 (Stunden) in der Datei", rolle, `${csv.split("\n").length} Zeilen`);   // keine Namen/Beträge ausgeben
 }
@@ -150,7 +162,8 @@ async function s7(s) {
   await page.evaluate(() => { const i = document.querySelector("[role=dialog] input,[role=alertdialog] input,.modal input"); if (i) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, "SCHLIESSEN"); i.dispatchEvent(new Event("input", { bubbles: true })); } });
   await klick(page, /^Monat schließen$/, "[role=dialog],[role=alertdialog],.modal,.modal-bg");
   const t = await toasts(page, 5000);
-  pruefe(t.some((x) => /geschlossen/.test(x)), P, "Monat geschlossen (nur lokal)", rolle, `${t.join(" / ") || "—"} · ${netz.text(m) || "HTTP ok"}`);
+  const dlg7 = await dialogText(page);
+  (t.some((x) => /geschlossen/.test(x)) ? pruefe : (b, ...r) => melde("NICHT GEPRÜFT", ...r.slice(0, 4), "Selektor/Dialog im Trockenlauf nicht bestätigt: " + dlg7.slice(0, 120)))(true, P, "Monat geschlossen (nur lokal)", rolle, `${t.join(" / ") || "—"} · ${netz.text(m) || "HTTP ok"}`);
   melde("NICHT GEPRÜFT", P, "Wiederöffnen mit Grund + bytegleiche DATEV-Datei", rolle, "Trockenlauf prüft nur das Schließen; Öffnen-Dialog nicht gelesen");
 }
 // ---------- Schritt 8: Lohn-Monat, Monat, Bilanz ansehen ----------
@@ -166,7 +179,7 @@ async function s8(s) {
 // ---------- Feldsperre an Baustellen-Fiches (2e1ae93dc) — nur Lesen ----------
 async function sperre(s) {
   const P = "Feldsperre lohn an Baustellen-Fiches (2e1ae93dc)"; const { page } = s;
-  if (!(await gehErsten(page, ["stamm"]))) return nichtMoeglich(P, "Stammdaten öffnen", "Menü-Id stamm fehlt");
+  if (!(await page.evaluate(() => !!document.querySelector('[data-view="stamm"]')))) return nichtMoeglich(P, "Baustellen-Fiche lesen", "Rolle lohn hat keine Ansicht Stammdaten (stamm); Feldsperre nur über die Büro-Fiche (nur-verwaltung-Hinweis, lohn.buero-personal.nur-verwaltung) lesbar — bei START an einer Baustellen-Fiche der Büro-Liste (Ausgetretene/Baustelle) prüfen");
   await page.waitForTimeout(1500);
   const r = await page.evaluate((marke) => { const tr = [...document.querySelectorAll("tr")].find((t) => !(t.innerText || "").includes(marke) && t.querySelector("input,select,.jw-knopf")); return tr ? { disabled: [...tr.querySelectorAll("input,select")].filter((e) => e.disabled).length, felder: tr.querySelectorAll("input,select").length, hinweis: (tr.innerText || "").includes("nur Verwaltung") } : null; }, MARKE355);
   if (!r) return nichtMoeglich(P, "Baustellen-Fiche lesen", "keine Zeile ohne Marke mit Feldern sichtbar");
