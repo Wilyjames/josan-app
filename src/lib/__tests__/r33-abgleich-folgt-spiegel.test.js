@@ -79,33 +79,32 @@ describe("R3.3 P2 · le rapprochement à la lecture suit app_config.kv_spiegel",
     expect(b("lohn")).toEqual({ satz_anders: 1, abweichend_ungeschrieben: 1 });
   });
 
-  it("② miroirs coupés (Staging) ou état inconnu : le rapprochement d'aujourd'hui", async () => {
+  it("② miroirs coupés (Staging) ou état inconnu : la lecture n'écrit pas non plus (EXT-33 S02)", async () => {
+    // 28.10.2026 · EXT-33 S02 (Koordinator #20/6) : lire n'écrit jamais — aktiv:false pour verwaltung et lohn, pas explicite stammdatenAbgleichen. Avant : ici, 1 + 1 écritures (R3.3).
     for (const stand of [{ lohnsaetze: "aus", stammdaten: "aus" }, {}, null]) {
       faux.aufrufe = []; abgleichBilanzZuruecksetzen(); lohnsaetzeVergessen();
       spiegelStandSetzen(stand);
       await stammdatenLesen();
-      expect(rpcs("stammdaten_fiche_schreiben"), JSON.stringify(stand)).toHaveLength(1);
-      expect(rpcs("stammdaten_fiche_schreiben")[0].args.p_liste).toHaveLength(2);
-      expect(rpcs("lohnsatz_schreiben"), JSON.stringify(stand)).toHaveLength(1);
-      expect(b("verwaltung")).toEqual({ fiche_abweichend: 1, fiche_ohne_zeile: 1, nachgezogen: 1 });
-      expect(b("lohn")).toEqual({ satz_anders: 1, nachgezogen: 1 });
+      expect(schreibend(), JSON.stringify(stand)).toEqual([]);
+      expect(b("verwaltung")).toEqual({ fiche_abweichend: 1, fiche_ohne_zeile: 1, abweichend_ungeschrieben: 1 });
+      expect(b("lohn")).toEqual({ satz_anders: 1, abweichend_ungeschrieben: 1 });
     }
   });
 
   it("③ un miroir à la fois ; planung n'a pas de miroir déclaré et ne bouge pas", async () => {
     spiegelStandSetzen({ lohnsaetze: "an" });
-    expect([abgleichBeimLesen("lohn"), abgleichBeimLesen("verwaltung"), abgleichBeimLesen("planung")]).toEqual([false, true, false]);   // R3.4 : planung coupé au registre
+    // 28.10.2026 · EXT-33 S02 (Koordinator #20/6) : lire n'écrit jamais — aktiv:false pour verwaltung et lohn, pas explicite stammdatenAbgleichen : plus aucun domaine ne rapproche à la lecture, quel que soit le miroir (avant : [false, true, false] puis [true, false, false]).
+    expect([abgleichBeimLesen("lohn"), abgleichBeimLesen("verwaltung"), abgleichBeimLesen("planung")]).toEqual([false, false, false]);
     await stammdatenLesen();
     expect(rpcs("lohnsatz_schreiben")).toHaveLength(0);
-    expect(rpcs("stammdaten_fiche_schreiben")).toHaveLength(1);
+    expect(rpcs("stammdaten_fiche_schreiben")).toHaveLength(0);
     spiegelStandSetzen({ stammdaten: "an", lohnsaetze: true, planung: "an" });
-    expect([abgleichBeimLesen("lohn"), abgleichBeimLesen("verwaltung"), abgleichBeimLesen("planung")],
-      "seule la valeur \"an\" compte, comme kv_spiegel_an()").toEqual([true, false, false]);
+    expect([abgleichBeimLesen("lohn"), abgleichBeimLesen("verwaltung"), abgleichBeimLesen("planung")]).toEqual([false, false, false]);
   });
 
   it("④ registerPruefen : coupé avec écrivain KV = incohérent seulement si la copie serveur est coupée", () => {
     const aus = { ...QUELLEN_REGISTER, lohn: { ...QUELLEN_REGISTER.lohn,
-      abgleichBeimLesen: { ...QUELLEN_REGISTER.lohn.abgleichBeimLesen, aktiv: false } } };
+      abgleichBeimLesen: { ...QUELLEN_REGISTER.lohn.abgleichBeimLesen, aktiv: false, explizit: undefined } } };   // 28.10 EXT-33 : la règle brute, sans pas explicite enregistré
     const arten = () => registerPruefen(aus, { verdrahtet: VERDRAHTETE_DOMAENEN }).inkonsistenzen
       .filter((i) => i.domaene === "lohn").map((i) => i.art);
     spiegelStandSetzen({ lohnsaetze: "aus" });
