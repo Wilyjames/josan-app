@@ -48,7 +48,7 @@ export const TABLET_CSS = `
 :is(${schirme}) label:has(> input[type=checkbox],> input[type=radio]){display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap)}
 :is(${schirme}) :is(input[type=checkbox],input[type=radio]):not(label > *){width:var(--tap);height:var(--tap);margin:0}
 .nbell-wrap > .nbell{width:var(--tap);height:var(--tap)}
-:is(.table-scroll,.tbl-wrap):has(> table.loehne){max-width:100%;overflow:auto;max-height:min(64vh,600px);overscroll-behavior:contain}
+:is(.table-scroll,.tbl-wrap):has(> table.loehne){max-width:100%;overflow:auto;max-height:min(64vh,600px);overscroll-behavior:auto} /* EXT-22 : auto statt contain, die Seite scrollt am Ende der Matrix weiter (Stammdaten bei 768) */
 table.loehne{border-collapse:separate;border-spacing:0}
 table.loehne thead th{position:sticky;top:0;z-index:3}
 table.loehne tr > :first-child{position:sticky;left:0;z-index:2}
