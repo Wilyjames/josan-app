@@ -87,6 +87,7 @@ import { letzterStand } from "../lnwStand.js";
 import { einmalJeTab } from "./einmalJeTab.js";
 import { isoDay } from "../dates.js";
 import { sKopf } from "../storage.js";
+import { planFolgerEntscheidMelden } from "./planFolgerEntscheid.js";
 
 
 
@@ -335,7 +336,7 @@ export function planFolgerSatz(bilanz) {
 //  pendant lui : sinon le chargement suivant repasse (une fois). Version
 //  inconnue (démo, poste seul, porte absente) : on passe, comme avant.
 // ============================================================
-const PLANFOLGER_GERAET_KEY = "planfolger:geraet:";
+const PLANFOLGER_GERAET_KEY = "josan:planfolger:geraet:";
 /** Change quand la règle de dérivation change : un code neuf repasse une fois. */
 export const PLANFOLGER_REGEL = "r34-2026-10-28";
 
@@ -349,7 +350,8 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
   const schluessel = PLANFOLGER_GERAET_KEY + String(wer || "");
   const vorher = kopfMarke(await ruhigAsync(kopf));
   const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;
-  if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) return { ...leereBilanz(), geraetUebersprungen: true };
+  if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) { planFolgerEntscheidMelden(false); return { ...leereBilanz(), geraetUebersprungen: true }; }
+  planFolgerEntscheidMelden(true);   // il lira le catalogue : les têtes du menu en dérivent (planFolgerEntscheid.js)
   const bilanz = await planFolgen(data, { ablage, von });
   const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;
   const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;
