@@ -1643,6 +1643,40 @@
       "koerper:material_artikel_code(p_id text)",
       "koerper:material_code_zaehlung(p_inventar jsonb)",
       "trigger:app_state.trg_18_app_state_material_code"
+    ],
+    "20261030130000": [
+      "funktion:kvl_quelle_sql(p_domaene text)",
+      "funktion:kvl_wert_sql(p_quelle text)",
+      "funktion:kvl_wert_text(p_domaene text, p_key text, p_spec jsonb, p_form jsonb)",
+      "koerper:kvl_quelle_sql(p_domaene text)",
+      "koerper:kvl_wert_sql(p_quelle text)",
+      "koerper:kvl_wert_text(p_domaene text, p_key text, p_spec jsonb, p_form jsonb)"
+    ],
+    "20261030130100": [
+      "constraint:kv_lese_wert.kv_lese_wert_pkey",
+      "funktion:kvl_gemerkt_domaenen()",
+      "funktion:kvl_stand_sql(p_quelle text)",
+      "funktion:kvl_tabellen_text(p_domaene text, p_key text, p_version bigint, p_spec jsonb, p_form jsonb, p_form_am timestamp with time zone)",
+      "index:kv_lese_wert_pkey",
+      "koerper:kvl_gemerkt_domaenen()",
+      "koerper:kvl_stand_sql(p_quelle text)",
+      "koerper:kvl_tabellen_text(p_domaene text, p_key text, p_version bigint, p_spec jsonb, p_form jsonb, p_form_am timestamp with time zone)",
+      "recht:kv_lese_wert anon",
+      "recht:kv_lese_wert authenticated",
+      "recht:kv_lese_wert service_role",
+      "spalte:kv_lese_wert.am",
+      "spalte:kv_lese_wert.domaene",
+      "spalte:kv_lese_wert.kv_version",
+      "spalte:kv_lese_wert.schluessel",
+      "spalte:kv_lese_wert.stand",
+      "spalte:kv_lese_wert.wert",
+      "tabelle:kv_lese_wert"
+    ],
+    "20261030130200": [
+      "funktion:kv_lese_erklaeren(p_domaene text, p_schluessel text)",
+      "funktion:kv_lese_messen(p_domaenen text[], p_runden integer, p_konten uuid[])",
+      "koerper:kv_lese_erklaeren(p_domaene text, p_schluessel text)",
+      "koerper:kv_lese_messen(p_domaenen text[], p_runden integer, p_konten uuid[])"
     ]
   }
 }

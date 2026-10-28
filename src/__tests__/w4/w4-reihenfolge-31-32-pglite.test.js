@@ -23,6 +23,11 @@ import { MANIFEST_SQL } from "../../../scripts/db-manifest.mjs";
 
 const W4_32 = ["20261027070000", "20261027080000", "20261027080100", "20261027110600"];
 const istW4 = (f) => W4_32.includes(f.split("_")[0]);
+// 28.10.2026 (EXT-13) : 20261030130* redéfinit la porte de 110600 — elle s'appuie dessus et ne se pose
+// qu'APRÈS la 3.2, jamais avant (en Production la porte W4 n'est pas encore posée du tout). B la pose donc
+// après les W4-3.2, comme le Deploy-Agent ; tout le reste de B est inchangé, la zusicherung aussi.
+const NACH_32 = ["20261030130"];
+const istNach = (f) => NACH_32.some((p) => f.startsWith(p));
 
 async function bauen(reihe) {
   const db = new PGlite({ extensions: { pgcrypto } });
@@ -50,7 +55,7 @@ beforeAll(async () => {
   const dbA = await bauen(alle);
   A = await abdruck(dbA);
   await dbA.close();
-  const dbB = await bauen([...alle.filter((f) => !istW4(f)), ...alle.filter(istW4), ...alle.filter(istW4)]);
+  const dbB = await bauen([...alle.filter((f) => !istW4(f) && !istNach(f)), ...alle.filter(istW4), ...alle.filter(istW4), ...alle.filter(istNach)]);
   B = await abdruck(dbB);
   await dbB.close();
 }, 600000);
