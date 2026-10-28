@@ -169,3 +169,8 @@ export async function als(db, k, fn) {
 /** La porte, une clé par appel (comme le Staging l'a mesurée). */
 export const tuer = (db, k, key) => als(db, k, async () =>
   (await db.query("select key, value, version, da, quelle, abweichung from public.kv_tabellen_lesen(array[$1])", [key])).rows[0]);
+
+/** La porte versionnée (20261029160300), celle du navigateur : la clé et la version qu'il tient déjà. */
+export const tuerVersioniert = (db, k, key, version) => als(db, k, async () =>
+  (await db.query("select key, value, version, da, quelle, abweichung from public.kv_tabellen_lesen_versioniert(array[$1], array[$2::bigint])",
+    [key, version])).rows[0]);

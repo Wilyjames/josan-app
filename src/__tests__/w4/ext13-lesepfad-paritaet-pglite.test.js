@@ -15,6 +15,8 @@
 //     « tabellen » ;
 //   ② clé refusée (le Mitarbeiter : fuelreq, fuhrpark, notation) : la part,
 //     octet pour octet celle du mode kv (app_state_eigen_lesen) ;
+//     ①② aussi par la porte versionnée du navigateur (20261029160300) : une
+//     version ancienne rend la même ligne, la version tenue « unveraendert » ;
 //   ③ une écriture KV, une ligne de miroir changée ou retirée sans version :
 //     la porte rend toujours la recomposition des tables d'à présent ;
 //   ④ tous les domaines du registre (lese-faelle.json, a puis b) : la
@@ -27,7 +29,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import process from "node:process";
 import path from "node:path";
-import { weltVT2609, prodGroesse, basisBauen, kvSchreiben, modusSetzen, tuer, KONTEN, DOMAENEN, SCHLUESSEL } from "./_ext13-welten.js";
+import { weltVT2609, prodGroesse, basisBauen, kvSchreiben, modusSetzen, tuer, tuerVersioniert, KONTEN, DOMAENEN, SCHLUESSEL } from "./_ext13-welten.js";
 
 const FAELLE = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__tests__/w4/lese-faelle.json"), "utf8"));
 let db, VT, PROD;
@@ -57,11 +59,15 @@ async function weltPruefen(name, welt) {
       const key = SCHLUESSEL[d], vorher = kv[`${d}/${r}`], was = `${name}/${d}/${r}`;
       const neu = await tuer(db, k, key);
       expect(vorher.quelle, `${was} : mode kv`).toMatch(/^(kv|eigen)$/);
+      // la porte versionnée du navigateur (160300) : une version ancienne passe par la porte, même ligne
+      expect(await tuerVersioniert(db, k, key, Number(vorher.version) - 1), `${was} : porte versionnée`).toEqual(neu);
       if (vorher.quelle === "eigen") {
         expect(neu, `${was} : part`).toEqual(vorher);   // ② octet pour octet
         eigen += 1;
         continue;
       }
+      expect(await tuerVersioniert(db, k, key, vorher.version), `${was} : version tenue`)
+        .toEqual({ key, value: null, version: vorher.version, da: true, quelle: "unveraendert", abweichung: null });
       // ① la valeur entière
       expect({ quelle: neu.quelle, version: neu.version, da: neu.da, abweichung: neu.abweichung }, was)
         .toEqual({ quelle: "tabellen", version: vorher.version, da: true, abweichung: null });
