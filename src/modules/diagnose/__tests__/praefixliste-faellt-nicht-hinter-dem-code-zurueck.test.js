@@ -186,6 +186,9 @@ const DYNAMISCHE_STELLEN = [
   "legacy/App.jsx  droleKey",
   "legacy/App.jsx  k",
   "lib/assistent/gedaechtnis.js  key",
+  // 28.10.2026 — R3.4 Perf (planFolgenAufGeraet) : « josan:planfolger:geraet:<wer> »,
+  //  préfixe admis, une signature par personne sur CET appareil — lu, sain.
+  "lib/dokument/planFolger.js  schluessel",
   // 28.10.2026 (R35, Zeitraum de la Checkliste) : `zeitraumMerken` /
   //  `zeitraumGemerkt` reçoivent la clé de `zeitraumMerkKey`, toujours sous
   //  « josan:checkliste:zeitraum| » (préfixe admis « josan:checkliste: ») — lu, sain.
