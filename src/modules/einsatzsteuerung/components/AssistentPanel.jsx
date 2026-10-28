@@ -36,7 +36,7 @@
 //  sont STABLES et se composent du jour et du Kasten quand il en faut un,
 //  pour qu'une recette puisse viser une carte precise.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { useNachDemZeichnen } from "../../../lib/nachDemZeichnen.js";
 import { tt } from "../../../i18n.js";
 import { kandidatErklaerung, erklaerungSumme, gewichtsUebersicht, RICHTUNG } from "../../../lib/planungsErklaerung.js";
 import { VORSCHLAG_ART, HINDERNIS } from "../../../lib/planungsVorschlaege.js";
@@ -190,8 +190,8 @@ export default function AssistentPanel({
   //  lieu. Un objet dont `zeilen` vaut `null` est autre chose : les sources
   //  n ont pas repondu, l onglet paraît et il le DIT.
   // ------------------------------------------------------------
-  bedarf = null,
-}) {
+  bedarf: bedarfQuelle = null,
+}) { const bedarf = useNachDemZeichnen(bedarfQuelle);   // R3.4 : une FONCTION (le Wochenplan) se calcule après le premier dessin ; d'ici là `rechnet`
   const [offen, setOffen] = useState(offenStart);        // le candidat deplie
   const [sektion, setSektion] = useState(sektionStart);
   const breite = fensterBreite();
@@ -294,7 +294,7 @@ export default function AssistentPanel({
           // S2 : l onglet n existe QUE si la prevision a ete passee. Son
           // compte est le nombre de lignes, et `null` quand les sources n ont
           // pas repondu — jamais un zero qui dirait « aucun besoin ».
-          ...(bedarf ? [["bedarf", "Bedarf", Array.isArray(bedarf.zeilen) ? bedarf.zeilen.length : null]] : []),
+          ...(bedarf ? [["bedarf", "Bedarf", bedarf.rechnet ? "…" : Array.isArray(bedarf.zeilen) ? bedarf.zeilen.length : null]] : []),
         ].map(([id, wort, n]) => (
             <button key={id} type="button" role="tab" aria-selected={sektion === id}
               className={"chip-pick" + (sektion === id ? " on" : "")}
@@ -520,7 +520,7 @@ export default function AssistentPanel({
           ============================================================ */}
       {sektion === "bedarf" && bedarf && (
         <div className="w4a-liste" data-anker="vorschau.bedarf">
-          {!Array.isArray(bedarf.zeilen)
+          {bedarf.rechnet ? <div className="empty" data-anker="vorschau.bedarf.rechnet" aria-busy="true">{tt("Bedarf wird berechnet…")}</div> : !Array.isArray(bedarf.zeilen)
             ? (
               <div className="empty" data-anker="vorschau.bedarf.ungelesen">
                 {tt("Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.")}

@@ -318,7 +318,7 @@ export default function UnterkunftEntscheidung({
       // ============================================================
       const { kosten, signal: signalMitVerbund } = signalFuerFall({ fall: f, regeln });
       const dossier = entscheidungFuerMitarbeiter({
-        signal: signalMitVerbund,
+        signal: signalMitVerbund, elBerechtigt: f.elBerechtigt === true,   // R34 · U1
         mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
         baustelle: f.baustelle, tage: f.tage, nachtSchicht: f.nachtSchicht === true,
         routeKm: f.routeKm, routeMinuten: f.routeMinuten, plzStufe: f.plzStufe,

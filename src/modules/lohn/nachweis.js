@@ -1216,15 +1216,15 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
   //  pas de journée de férié. Le seul autre discriminant possible seraient ses
   //  Büro-Konditionen ; aucune surface ne les transmet aujourd'hui, et les
   //  inventer serait poser une règle métier en silence.
-  const gearbeitet = einsatzTageVon(einsaetze, ma && ma.name, monat);
-  for (const f of feiertageFuerJahr(feiertage, Number(String(monat || "").slice(0, 4)) || null)) { // R3.3 : la liste de la maison s'arrête à 2026 ; comme `zuschlaegeFuer` (S073-3), l'année du mois la complète par les fériés calculés
+  let gearbeitet = null;   // R3.4 Lohn-Perf : ② avant ① — sans jour Büro validé aucun férié ne s'écrit, travaillé ou non ; les jours travaillés (tous les Einsätze × ce MA) ne se cherchent donc que si un férié PEUT s'écrire (mesuré : 636 ms de 1 005 à l'ouverture de Lohn-Monat, 120 MA × 3 mois)
+  if (bueroImMonat) for (const f of feiertageFuerJahr(feiertage, Number(String(monat || "").slice(0, 4)) || null)) { // R3.3 : la liste de la maison s'arrête à 2026 ; comme `zuschlaegeFuer` (S073-3), l'année du mois la complète par les fériés calculés
     const iso = String(f || "");
     if (iso.slice(0, 7) !== monat) continue;
     const d = new Date(iso + "T00:00:00");
     if (isNaN(d) || d.getDay() === 0 || d.getDay() === 6) continue; // Werktage
+    if (!gearbeitet) gearbeitet = einsatzTageVon(einsaetze, ma && ma.name, monat);
     if (gearbeitet.has(iso)) continue;   // ① travaillé : heures réelles + FZ
-    if (!bueroImMonat) continue;         // ② chantier chômé : RIEN
-    out.push({ datum: iso, kuerzel: "Feiertag", stunden: stundenProTag, buero: true }); // ③
+    out.push({ datum: iso, kuerzel: "Feiertag", stunden: stundenProTag, buero: true }); // ③ (② chantier chômé : RIEN — sans jour Büro la boucle ne tourne pas)
   }
   return einTagEineKategorie(out).sort((a, b) => a.datum.localeCompare(b.datum));
 }

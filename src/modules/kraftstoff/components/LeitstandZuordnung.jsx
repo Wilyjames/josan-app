@@ -21,6 +21,7 @@ import DateiLink from "./DateiLink.jsx";
 const STATUS_META = {
   manuell:  { farbe: "gruen",  ic: "🛠", label: "manuell zugeordnet" },
   auto:     { farbe: "blau",   ic: "🔗", label: "automatisch (Schicht)" },
+  automatisch: { farbe: "blau", ic: "🔗", label: "automatisch zugeordnet" },   // R3.4 K3 : « manuell » seulement après un vrai geste
   pauschal: { farbe: "orange", ic: "Σ",  label: "pauschal (alle Baustellen)" },
   offen:    { farbe: "rot",    ic: "○",  label: "ohne Zuordnung" },
 };
@@ -119,13 +120,16 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
   ));
 
   const Karte = (t) => {
-    const meta = STATUS_META[t.status] || STATUS_META.offen;
+    const meta = (t.automatisch && STATUS_META.automatisch) || STATUS_META[t.status] || STATUS_META.offen;
     return (
       <div key={t.belegId} className={"kf-item " + (t.status === "manuell" ? "gruen" : t.status === "pauschal" ? "orange" : t.status === "offen" ? "" : "blau")}>
         <div className="kf-item-h">
           <b className="kf-item-t">⛽ {t.maName}</b>
           <span className="kf-item-g" style={{ margin: 0 }}>
             {t.besonderheit ? "⭐ " : "🛠 "}{t.fahrt || tt("Fahrt")}
+            {/* R3.4 K2 : le jour qui compte est celui de la Schicht */}
+            {/^\d{4}-\d{2}-\d{2}/.test(String(t.datum || "")) && !t.besonderheit
+              && ` · 📅 ${String(t.datum).slice(8, 10)}.${String(t.datum).slice(5, 7)}.${String(t.datum).slice(2, 4)}`}
           </span>
           <span className={"kf-chip " + meta.farbe}>{meta.ic} {tt(meta.label)}</span>
           <span className="kf-item-d">{t.betrag != null ? euro(t.betrag) : "—"}</span>

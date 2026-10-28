@@ -869,6 +869,7 @@ const FEHLT_TEXT = { entfernung: "Entfernung", preis_pro_nacht: "Preis pro Nacht
 
 /** L'orientation, le motif et la prochaine action d'un dossier. `signal`
  *  vient de `planSignal` (tankgeld.js) : { aktiv, stark, gruende }. */
+export const EL_MOTIV = "Einsatzleitung: Unterkunft nötig";
 export function orientierungVon(dossier, signal = null) {
   const d = dossier || {};
   const s = signal && signal.aktiv ? signal : null;
@@ -876,12 +877,18 @@ export function orientierungVon(dossier, signal = null) {
   if (d.stand === "vorhanden")
     return { orientierung: "unterkunft_vorhanden", motiv: [d.grundText].filter(Boolean),
       naechsteAktion: "Belegung prüfen: deckt sie den ganzen Einsatz?", signalStark: false };
-  if (d.stand === "kandidat" || s) {
-    const motiv = [...(d.stand === "kandidat" ? (d.kandidat && d.kandidat.gruende) || [] : []),
+  // R34 · U1 — LA CASE 🏠 DE L'EINSATZLEITUNG EST UN PRÜFBEDARF. Une source :
+  // `elBerechtigt` (elPrime.js — la marque OU le dossier du plan). Le cas
+  // apparaissait sous SUCHEN et ici en « Kein Prüfbedarf » : deux écrans, deux
+  // vérités. La décision de l'Einsatzleitung suffit à ouvrir l'examen.
+  const el = d.elBerechtigt === true;
+  if (d.stand === "kandidat" || s || el) {
+    const motiv = [...(el ? [EL_MOTIV] : []),
+      ...(d.stand === "kandidat" ? (d.kandidat && d.kandidat.gruende) || [] : []),
       ...signalGruende];
     return { orientierung: "unterkunft_pruefen", motiv,
       naechsteAktion: "Unterkunft suchen, oder tägliche Fahrt mit Grund festhalten",
-      signalStark: !!(s && s.stark) || d.stand === "kandidat" };
+      signalStark: !!(s && s.stark) || d.stand === "kandidat" || el };
   }
   // MESURÉ À L'ÉCRAN LE 30.09 (démo, 21 dossiers) : 17 tombaient en
   // « Angaben fehlen » pour la seule raison que la règle de trajet n'est pas
@@ -918,7 +925,7 @@ export function orientierungVon(dossier, signal = null) {
 
 export function entscheidungFuerMitarbeiter(args = {}) {
   const d = entscheidungKern(args);
-  const o = orientierungVon(d, args.signal || null);
+  const o = orientierungVon({ ...d, elBerechtigt: args.elBerechtigt === true }, args.signal || null);
   // Un candidat né du SIGNAL (et non de la distance) reçoit la même
   // recommandation chiffrée que les autres, dès que l'économie est connue.
   const empfehlung = o.orientierung === "unterkunft_pruefen" && d.stand === "kein_kandidat"

@@ -3333,9 +3333,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2613)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2614)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2613",
+   "torOrt": "src/modules/kraftstoff/repository.js:2614",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -3406,7 +3406,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3414,7 +3414,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2614",
+     "zeile": "src/modules/kraftstoff/repository.js:2615",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3439,7 +3439,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:816",
+     "zeile": "src/modules/kraftstoff/repository.js:817",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_eingereicht",
@@ -3449,7 +3449,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:802",
+     "zeile": "src/modules/kraftstoff/repository.js:803",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3488,7 +3488,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3503,9 +3503,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2613)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2614)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2613",
+   "torOrt": "src/modules/kraftstoff/repository.js:2614",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -3544,7 +3544,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3569,7 +3569,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3594,9 +3594,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2613)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2614)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2613",
+   "torOrt": "src/modules/kraftstoff/repository.js:2614",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3622,7 +3622,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:878"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:879"
      },
      {
       "was": "état final",
@@ -3661,7 +3661,7 @@
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:878"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:879"
      },
      "endzustand": "le Beleg du premier onglet (250 €) tient seul, la différence de 50 € est portée une fois au konto ; la seconde écriture, rejouée sur l'état frais, voit le statut eingereicht"
     }
@@ -3682,7 +3682,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3700,9 +3700,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2626)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2627)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2626",
+   "torOrt": "src/modules/kraftstoff/repository.js:2627",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3773,7 +3773,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3781,7 +3781,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1355",
+     "zeile": "src/modules/kraftstoff/repository.js:1356",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3791,7 +3791,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1355",
+     "zeile": "src/modules/kraftstoff/repository.js:1356",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même fichier renvoyé ne duplique pas dateien (Set) ; sans montant, summe et konto restent ; avec un montant, chaque appel l'ajoute de nouveau (l.1206), aucune garde ne retient le doublon",
@@ -3801,7 +3801,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1428",
+     "zeile": "src/modules/kraftstoff/repository.js:1429",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "beleg_ergaenzt",
@@ -3811,7 +3811,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1434",
+     "zeile": "src/modules/kraftstoff/repository.js:1435",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3850,7 +3850,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3865,9 +3865,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2626)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2627)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2626",
+   "torOrt": "src/modules/kraftstoff/repository.js:2627",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3906,7 +3906,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2867",
+     "zeile": "src/modules/kraftstoff/repository.js:2868",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3931,7 +3931,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3956,9 +3956,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2626)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2627)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2626",
+   "torOrt": "src/modules/kraftstoff/repository.js:2627",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId3}",
@@ -3978,7 +3978,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1420"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1421"
      },
      {
       "was": "état final",
@@ -4008,14 +4008,14 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1420",
+     "zeile": "src/modules/kraftstoff/repository.js:1421",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1420"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1421"
      },
      "endzustand": "dateien porte les trois fichiers (celui du dépôt et les deux compléments) : la seconde écriture, rejouée sur l'état frais après la collision, s'ajoute au Beleg déjà complété, rien n'est perdu"
     }
@@ -4036,7 +4036,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -13497,7 +13497,7 @@
     "anker": [
      "ze-nach-plan"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:935 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:982 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -13601,7 +13601,7 @@
     "anker": [
      "ze-nach-plan"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:935 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:982 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|zeitbefundRepository.kastenNachPlan#kontrolle"
@@ -13717,7 +13717,7 @@
     "anker": [
      "ze-nach-plan"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:935 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:982 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|zeitbefundRepository.kastenNachPlan#kontrolle"
@@ -20988,7 +20988,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1008 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|zeitbefundRepository.kastenNachPlan#kontrolle"
@@ -21074,7 +21074,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1230 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -21161,7 +21161,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1230 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle"
@@ -21272,7 +21272,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1230 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle"
@@ -21351,7 +21351,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1008 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -21429,7 +21429,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1008 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle"
@@ -21539,7 +21539,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1008 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1055 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle"
@@ -24576,9 +24576,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2613)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2614)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2613",
+   "torOrt": "src/modules/kraftstoff/repository.js:2614",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
@@ -24628,7 +24628,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -24646,9 +24646,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2626)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2627)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2626",
+   "torOrt": "src/modules/kraftstoff/repository.js:2627",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
@@ -24698,7 +24698,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:461 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"

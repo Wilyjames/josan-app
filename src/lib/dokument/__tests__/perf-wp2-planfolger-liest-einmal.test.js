@@ -34,6 +34,7 @@ const { dokumentAblage, DOKUMENTE_KEY, NACHFUEHREN_ABGLEICH, nachfuehrenUnveraen
 const { planFolgen, planFolgerSignatur, planAbleiten } = await import("../planFolger.js");
 const { checklisteGrappen } = await import("../../checkliste.js");
 const { demoData } = await import("../../demoData.js");
+const { _einmalJeTabVergessen } = await import("../einmalJeTab.js");
 
 const data = demoData();
 const auftraegeZahl = () => checklisteGrappen({ weeks: data.weeks })
@@ -51,6 +52,7 @@ beforeEach(() => {
   Object.keys(MEM).forEach((k) => delete MEM[k]);
   setSchreibRechteAktuell(null);
   setVerlaufAkteur(null);
+  _einmalJeTabVergessen();   // R3.4 · 27.10.2026 : chaque cas est une session neuve (la naissance du plan : une fois par onglet)
   null0();
 });
 
@@ -87,18 +89,26 @@ describe("perf WP2 · planFolgen lit le catalogue une fois", () => {
     await planFolgen(data, { ablage: dokumentAblage });
     const liste = MEM[DOKUMENTE_KEY];
     const opfer = liste.find((d) => d.version === 1);
-    // quelqu'un a touché la fiche : le plan la remet, par une version neuve
     opfer.felder = { ...(opfer.felder || {}), __perfTest: "anders" };
+    // R3.4 · 27.10.2026 (décision de coordination) : la fiche diffère, mais le
+    // plan n'a pas bougé depuis elle → rien n'est écrit (une lecture, le cliché).
     null0();
-    const b = await planFolgen(data, { ablage: dokumentAblage });
+    const sansPlan = await planFolgen(data, { ablage: dokumentAblage });
+    expect([zaehler.gelesen, zaehler.geschrieben, summe(sansPlan).neu, sansPlan.gehalten]).toEqual([1, 0, 0, 1]);
+    // le plan change APRÈS la fiche (chaque Schicht datée par sa porte) : le
+    // plan la remet, par une version neuve, au nom de qui a planifié.
+    const geplant = JSON.parse(JSON.stringify(data));
+    for (const w of geplant.weeks) for (const bl of (w.blocks || [])) for (const t of (bl.days || [])) if (t) t.stand = { am: "2099-01-01T08:00:00.000Z", von: "Petra Plan" };
+    null0();
+    const b = await planFolgen(geplant, { ablage: dokumentAblage });
     expect(summe(b).neu).toBe(1);
     expect(zaehler.geschrieben).toBe(1);
     expect(zaehler.gelesen).toBe(2);   // le cliché + la relecture de la porte
     const nachher = MEM[DOKUMENTE_KEY];
     expect(nachher.find((d) => d.id === opfer.id).felder.__perfTest).toBe("anders");
-    expect(nachher.some((d) => d.vorgaenger === opfer.id && d.version === 2)).toBe(true);
+    expect(nachher.find((d) => d.vorgaenger === opfer.id && d.version === 2)).toMatchObject({ erstelltVon: "Petra Plan", erstelltAm: "2099-01-01T08:00:00.000Z" });
     null0();
-    await planFolgen(data, { ablage: dokumentAblage });
+    await planFolgen(geplant, { ablage: dokumentAblage });
     expect([zaehler.gelesen, zaehler.geschrieben]).toEqual([1, 0]);
   });
 

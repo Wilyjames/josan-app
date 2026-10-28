@@ -841,6 +841,32 @@ export function reihenKey(iso, achse = "monat") {
   return `${jeudi.getFullYear()}-KW${String(isoWeek(d)).padStart(2, "0")}`;
 }
 
+/** 28.10.2026 · R3.4 S1 — les KOSTEN d'une ligne de Rentabilität comme
+ *  mouvements datés, lus sur `zeile.kostenJeTag` (le moteur range chaque
+ *  centime sous son jour). Le test d'écran mesurait 1,26 € dans la série pour
+ *  431,45 € de Kosten : la série ne lisait que les positions directes.
+ *  INVARIANT : Σ betrag = `zeile.kosten`, au centime. Ce que le moteur n'a pas
+ *  daté (clé "") et l'écart d'un Lohn posé après coup (agrégat serveur,
+ *  `mitLohnkosten`) partent SANS date — la série les compte « ohne Datum »,
+ *  jamais dans un mois inventé. */
+export function kostenBewegungen(zeile) {
+  if (!zeile) return [];
+  const out = [];
+  let summeCt = 0;
+  for (const [tag, betrag] of Object.entries(zeile.kostenJeTag || {})) {
+    const c = Math.round((+betrag || 0) * 100);
+    if (!c) continue;
+    summeCt += c;
+    out.push({ datum: tag || null, art: "kosten", betrag: c / 100,
+      id: tag ? `kosten:${tag}` : "kosten:ohne-tag", quelle: "rentabilitaet" });
+  }
+  const restCt = Math.round((+zeile.kosten || 0) * 100) - summeCt;
+  if (restCt) out.push({ datum: null, art: "kosten", betrag: restCt / 100,
+    id: "kosten:ohne-tagesbezug", label: "Kosten ohne Tagesbezug (z. B. Lohn-Agregat)",
+    quelle: "rentabilitaet" });
+  return out;
+}
+
 /** `bewegungen` : [{ datum, art, betrag?, id?, label?, quelle? }] où `art`
  *  vaut `erloes_fakturiert`, `erloes_eingegangen`, `erbracht` ou `kosten`. */
 export function reihen({ bewegungen = [], achse = "monat" } = {}) {

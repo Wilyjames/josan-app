@@ -30,7 +30,7 @@ import { tt, ttFor } from "../../../i18n.js";
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
-import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js";
+import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken } from "../kiFluss.js";
 import { heuteLage } from "../../../lib/assistent/heute.js";
 import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
@@ -312,7 +312,7 @@ function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVors
 }
 
 export default function AssistentFrage({
-  kontext = null, welt = null, sprache = "de", tueren = null,
+  kontext = null, welt = null, sprache = "de", tueren = null, ki = null,   // 27.10.2026 : `ki` = kiUmschreiben (modules/assistent/ki.js), posé par l'hôte ; sans lui, l'assistant reste local
   // Les questions que CET hôte propose en exemple : la Disposition n'a pas
   // à lire celle de la Mappe, et l'inverse.
   beispiele = null, startText = "",
@@ -388,7 +388,7 @@ export default function AssistentFrage({
   const kannLesen = vorlesenVerfuegbar() === true;
   const kannDiktieren = dikatVerfuegbar() === true;
 
-  const stellen = (frage, { dauerId = null } = {}) => {
+  const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null } = {}) => {
     const q = String(frage == null ? text : frage).trim();
     if (!q) return;
     const w0 = weltJetzt();
@@ -399,19 +399,19 @@ export default function AssistentFrage({
     const befehl = auftragAusSatz(q, { erkannt: !!e.erkannt, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString() });
     if (befehl) {
       zaehler.current += 1;
-      const eintragB = { id: `a${zaehler.current}`, text: q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString() };
+      const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
       setErgebnis(null);
-      setFaden((alt) => (gross ? [...alt, eintragB] : [eintragB]));
+      setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintragB : x)) : gross ? [...alt, eintragB] : [eintragB]));
       setText("");
       setReiter("gespraech");
       return;
     }
     if (dauerId) dauerGetan(dauerId);
-    const f = formulieren(e, sprache);
+    const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki)) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, handbuchStatt: () => handbuchAntwort(q, e, sprache) }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache) : null;
     zaehler.current += 1;
-    const eintrag = { id: `a${zaehler.current}`, text: q, e, f, zeit: (jetzt || new Date()).toISOString() };
+    const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || f, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
     setErgebnis(null);
-    setFaden((alt) => (gross ? [...alt, eintrag] : [eintrag]));
+    setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag]));
     setText("");
     setReiter("gespraech");
     vorlesenStoppen(); setSpricht(null);

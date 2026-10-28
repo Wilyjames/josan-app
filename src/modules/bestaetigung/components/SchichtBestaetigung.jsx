@@ -6,9 +6,9 @@
 //  et lui n'a rien à justifier) ; bandeau « Geändert — bitte neu
 //  bestätigen » listant ce qui a changé (Datum / Uhrzeit / Ort).
 // ============================================================
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { farbeFuer } from "../logic.js";
+import { farbeFuer, uhrzeitMarke } from "../logic.js";
 import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
 import RueckzugHinweis from "./RueckzugHinweis.jsx"; // T9 : la confirmation défaite se dit au MA
 /** La valeur d'un changement, telle qu'elle se LIT.
@@ -39,6 +39,23 @@ const LABEL = {
 export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const [ablehnenOffen, setAblehnenOffen] = useState(false);
   const [grund, setGrund] = useState("");
+  // R34 · B5 — « Uhrzeit geändert » sur une Schicht confirmée (ordre du 22.10 :
+  // l'heure ne se re-signe pas, elle se DIT). La marque se montre tant que le
+  // Mitarbeiter n'a pas ouvert la Schicht depuis ce changement : ouvrir suffit,
+  // rien ne s'écrit au serveur — une mémoire locale, par changement. Lue UNE
+  // fois à l'ouverture : elle reste visible pendant cette lecture-ci.
+  const marke = uhrzeitMarke(status, e);
+  const gesehen = useRef(new Map());
+  if (marke && !gesehen.current.has(marke.schluessel)) {
+    let war = false;
+    try { war = typeof localStorage !== "undefined" && localStorage.getItem(marke.schluessel) === "1"; } catch { /* stockage fermé */ }
+    gesehen.current.set(marke.schluessel, war);
+  }
+  const markeZeigen = !!marke && !gesehen.current.get(marke.schluessel);
+  useEffect(() => {
+    if (!marke) return;
+    try { localStorage.setItem(marke.schluessel, "1"); } catch { /* stockage fermé : la marque reviendra, sans dommage */ }
+  }, [marke && marke.schluessel]); // eslint-disable-line react-hooks/exhaustive-deps
   // storniert / ausgefallen : rien à bestätigen. MAIS une Schicht simplement
   // PAS ENCORE confirmée porte aussi zaehlt:false (la porte de confirmation) —
   // cacher son bloc, c'est retirer le seul bouton qui permet de la confirmer.
@@ -72,6 +89,13 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
           ))}
         </div>
       )}<RueckzugHinweis status={status} />
+      {markeZeigen && (
+        <div className="bst-band" data-anker="bestaetigung.uhrzeit-geaendert">
+          <b>🕒 {tt("Uhrzeit geändert")}</b>
+          <span className="bst-diff">{tt("Uhrzeit")}: <s>{marke.alt}</s> → <b>{marke.neu || "—"}</b></span>
+          <span className="bst-hint">{tt("Deine Bestätigung bleibt gültig.")}</span>
+        </div>
+      )}
       <div className="bst-row">
         <span className={"bst-pill " + farbe}>{(LABEL[st] || LABEL.offen)[0]} {tt((LABEL[st] || LABEL.offen)[1])}</span>
         {/* ------------------------------------------------------------

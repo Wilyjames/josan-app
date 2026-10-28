@@ -14,7 +14,7 @@
 //    'tables' → RPC P4 (ln_pruefen / ln_neu_zuordnen) EN PLUS, best-effort.
 //  Mode DÉMO : backend 'kv' en mémoire — le banc de recette exerce le code réel.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagNachweisbar } from "../../lib/tagMarken.js";
 import { sGet, sSet, sSeriell, seriellesRepository, dualSchreiben } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis as logEreignisLib, verlaufListe, EVENTLOG_KEY } from "../../lib/verlauf.js";
@@ -1321,7 +1321,7 @@ export function seedeDemoLnManagement(weeks, basis = {}) {
   (week.blocks || []).forEach((b, bi) => {
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(tagGeplant(D))) continue;
+      if (!(tagNachweisbar(b, d))) continue;
       if (!_statusWirkung(D.status).zaehlt) continue;
       if (_isX(D.ln)) continue;
       const key = _lnKey(week.tag, bi, d);
