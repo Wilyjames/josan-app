@@ -302,14 +302,14 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   // d abord ; le libellé du profil seulement quand personne n est connu.
   const wer = akteurPerson(verlaufAkteur()) || (drole === "master" ? tt("Admin") : drole === "chefin" ? tt("Geschäftsführung") : tt("Lohnbüro"));
 
-  const q = useQuery({ queryKey: BUERO_QK, queryFn: async () => ({
-    liste: await bueroRepository.liste(),
+  const q = useQuery({ queryKey: BUERO_QK, queryFn: async () => { const [liste, papierkorb, bkonfig, abschluesse] = await Promise.all([
+    bueroRepository.liste(),
     // 04.09.2026 — la corbeille se LIT à l'écran : une pièce jetée qui ne
     // s'affiche nulle part est effacée pour de bon aux yeux de qui l'utilise.
-    papierkorb: await bueroRepository.papierkorb(),
-    bkonfig: await bueroRepository.konfigListe(),
-    abschluesse: await bueroRepository.abschluesse(),
-  }) });
+    bueroRepository.papierkorb(),
+    bueroRepository.konfigListe(),
+    bueroRepository.abschluesse()]);   // R3.4 Lohn-Perf : les quatre lectures ENSEMBLE (en file : 4 allers-retours, 1,35 s à RTT 250)
+    return { liste, papierkorb, bkonfig, abschluesse }; } });
   const liste = useMemo(() => (q.data && q.data.liste) || [], [q.data]);
   const bkonfig = useMemo(() => (q.data && q.data.bkonfig) || {}, [q.data]);
   // « Le verrou du Büro ne se lève jamais » (02.09.2026, agents) : depuis que

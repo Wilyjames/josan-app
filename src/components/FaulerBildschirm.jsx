@@ -20,7 +20,7 @@
 // ============================================================
 import React from "react";
 import { tt } from "../i18n.js";
-import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS } from "../lib/chunkFehler.js";
+import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS, modulGeliefert } from "../lib/chunkFehler.js";
 import { nachDerEingabe } from "../lib/updateOhneKlick.js";
 // S88 — la saisie en cours passe avant le rechargement automatique.
 import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
@@ -143,7 +143,8 @@ class Grenze extends React.Component {
 
 /** Un écran chargé à la demande, protégé. */
 export function faul(lade) {
-  const L = React.lazy(lade);
+  // R3.4 (U6) : un module livré vide devient une erreur de chunk périmé.
+  const L = React.lazy(() => Promise.resolve().then(lade).then(modulGeliefert));
   const F = (props) => (
     <Grenze>
       <React.Suspense fallback={

@@ -31,7 +31,7 @@
 //  une zone qui s'ouvrirait sous les doigts d'un visiteur serait exactement
 //  cela.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { einmalJeTab } from "../lib/dokument/einmalJeTab.js";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { clean } from "../lib/format.js";
@@ -165,7 +165,7 @@ export default function MaDokument({
   // fraîche. L'ouverture hors ligne n'est donc pas consignée (rapport L6, offen).
   useEffect(() => {
     if (!dokId || nurLesen) return;
-    if (gesteGehtInDieFile({ quelle, frisch: frischGelesen(DOKUMENTE_KEY), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return;
+    if (gesteGehtInDieFile({ quelle, frisch: frischGelesen(DOKUMENTE_KEY), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return; if (!einmalJeTab("geoeffnet|" + dokId + "|" + (((person && person.id) || clean(person && person.name)) || ""))) return;   // R3.4 : une tentative par document et par personne dans cet onglet — `person` change d'identité à chaque rendu, et un échec (statement timeout, Staging) se rejouait à chaque fois
     dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && person.id) || null });
   }, [dokId, nurLesen, person, quelle]);
 

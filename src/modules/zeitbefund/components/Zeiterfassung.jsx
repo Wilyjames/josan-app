@@ -33,7 +33,8 @@
 //  par carte), cibles de 44 px, actions au pouce en bas, focus visible, deux
 //  thèmes. Chaque texte passe par `tt()`.
 // ============================================================
-import { useEffect, useMemo, useState, useRef } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useState, useRef } from "react";
+import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js";
@@ -111,6 +112,24 @@ const plage = (o) => (o && clean(o.von) && clean(o.bis))
 // voulus restent deux ecritures — c'est ce que le banc didem-17 exige).
 const neuerRuf = () => "r-" + Math.random().toString(36).slice(2, 12)
   + "-" + Date.now().toString(36);
+
+function monatZuIn(S, tag) {
+  if (S == null || typeof S !== "object") return null;
+  const rec = S[String(tag || "").slice(0, 7)];
+  return !!(rec && rec.status === "geschlossen");
+}
+
+/** R3.4 · des gestes FIXES pour les lignes : `ruf(nom)` rend une fonction qui
+ *  ne change jamais et appelle la DERNIÈRE version du geste, posée par
+ *  `setzen` après chaque rendu (useLayoutEffect). */
+function festeGesten(onHistorie) {
+  let aktuell = {};
+  const g = (n) => (...a) => aktuell[n](...a);
+  return { setzen: (neu) => { aktuell = neu; }, onHistorie,
+    onPraesenz: g("praesenzSetzen"), onIst: g("istSetzen"), onIstFreigeben: g("istFreigeben"),
+    onDurchfuehrung: g("durchfuehrungSetzen"), onKorrektur: g("korrigieren"), onAbrechnen: g("abrechnen"),
+    onAbrechnungZurueck: g("abrechnungZurueck"), onGesehen: g("alsGesehen"), onNachtrag: g("nachtragen") };
+}
 
 export default function Zeiterfassung({
   // La semaine, ou le mois : l'une des deux, jamais les deux à vide.
@@ -230,12 +249,6 @@ export default function Zeiterfassung({
   // clé et même lecture que DurchfuehrungBoard : une seule copie en cache.
   const abschlussQ = useQuery({ queryKey: ["abschluss"],
     queryFn: () => abschlussRepository.list() });
-  const monatZu = (tag) => {
-    const S = abschlussQ.data;
-    if (S == null || typeof S !== "object") return null;
-    const rec = S[String(tag || "").slice(0, 7)];
-    return !!(rec && rec.status === "geschlossen");
-  };
 
   // ------------------------------------------------------------
   //  LES ZEITBEFUNDE. Une liste passée en prop l'emporte ; sinon on recompose
@@ -284,6 +297,11 @@ export default function Zeiterfassung({
     [alleZeilen, marken, wahl]);
   const gruppen = useMemo(() => gruppieren(zeilen), [zeilen]);
   const flach = useMemo(() => flachAusGruppen(gruppen) || [], [gruppen]);
+  const kastenNr = useMemo(() => {
+    const m = new Map(); let i = 0;
+    for (const g of gruppen || []) for (const k of g.kaesten || []) m.set(k.id, i++);
+    return m;
+  }, [gruppen]);
   const sperre = useMemo(() => abschlussHindernis({ zeitbefunde: befunde, monat }),
     [befunde, monat]);
 
@@ -480,6 +498,30 @@ export default function Zeiterfassung({
       rolle: drole, akteur, kommentar: clean(k.text) });
     sage(tt("Als gesehen markiert."));
   });
+
+  // ------------------------------------------------------------
+  //  27.10.2026 · R3.4 LOHN-PERF (Wilfrid : « surtout ici … c'est très lent »,
+  //  Lohn-Monat › Zeiterfassung, 413 lignes sur Staging). Chaque focus d'une
+  //  case (`zelle`) et chaque saisie re-rendaient TOUTES les lignes : les
+  //  gestes ci-dessus sont des fonctions neuves à chaque rendu, la ligne n'était
+  //  pas mémorisée, et `zelle`/`offen` lui arrivaient entiers. Les lignes
+  //  reçoivent désormais des gestes FIXES (qui appellent toujours la dernière
+  //  version, posée après chaque rendu), seulement LEUR case et leur pli, et
+  //  `ZeiterfassungZeile` est mémorisée : un focus re-rend deux lignes, plus
+  //  l'écran. Rien ne change dans ce que fait un geste.
+  // ------------------------------------------------------------
+  const [fest] = useState(() => festeGesten((id) => { setVerlauf(null); setHistorie(id); }));
+  useLayoutEffect(() => {
+    fest.setzen({ praesenzSetzen, istSetzen, istFreigeben, durchfuehrungSetzen, korrigieren,
+      abrechnen, abrechnungZurueck, alsGesehen, nachtragen });
+  });
+  // `monatZu` est lu PENDANT le rendu de la ligne (AbrechnungZelle) : il suit
+  // la lecture des clôtures, pas une référence posée après coup.
+  const refusNachtrag = !darf ? refus : (nachtragFehler ? tt(nachtragFehler) : "");
+  const abschluesse = abschlussQ.data;
+  const nachtragFest = useMemo(() => ({ darf: darfNachtrag, refus: refusNachtrag,
+    monatZu: (tag) => monatZuIn(abschluesse, tag), onNachtrag: fest.onNachtrag }),
+  [darfNachtrag, refusNachtrag, abschluesse, fest]);
 
   // ------------------------------------------------------------
   //  LES GESTES EN MASSE. Chacun MONTRE d'abord ce qu'il va écrire ET ce
@@ -922,8 +964,13 @@ export default function Zeiterfassung({
                   ? `${g.offen} ${tt("offen")}`
                   : tt("nichts offen")}</span>
               </div>
+              {/* R3.4 · un Kasten loin de l'écran attend sous un gabarit
+                  (SichtbarBlock) : un mois de 400 lignes ne pose plus 400 × 5
+                  champs avant le premier dessin. Les trois premiers d'emblée. */}
               {g.kaesten.map((k) => (
-                <div key={k.id} className="ze-kasten" data-anker="ze-kasten">
+                <SichtbarBlock key={k.id} sofort={(kastenNr.get(k.id) || 0) < 3}
+                  hoehe={90 + Math.min(600, 190 * k.zeilen.length)}>
+                <div className="ze-kasten" data-anker="ze-kasten">
                   <div className="ze-kasten-kopf">
                     <span className="ze-kasten-tag">{k.tag ? berlinDatum(k.tag) : tt("ohne Datum")}</span>
                     <div className="ze-kasten-akt">
@@ -965,27 +1012,27 @@ export default function Zeiterfassung({
                       <tbody>
                         {k.zeilen.map((z) => (
                           <ZeiterfassungZeile key={z.id} z={z} darf={darf} refus={refus}
-                            laeuft={laeuft} sicht={sicht} zelle={zelle} setZelle={setZelle}
-                            offen={offen} setOffen={setOffen}
-                            onPraesenz={praesenzSetzen} onIst={istSetzen}
-                            onIstFreigeben={istFreigeben} darfFreigeben={darfFreigeben}
+                            laeuft={laeuft} sicht={sicht}
+                            zelle={zelle.startsWith(`${z.id}::`) ? zelle : ""} setZelle={setZelle}
+                            offen={String(offen || "").startsWith(`${z.id}::`) ? offen : ""} setOffen={setOffen}
+                            onPraesenz={fest.onPraesenz} onIst={fest.onIst}
+                            onIstFreigeben={fest.onIstFreigeben} darfFreigeben={darfFreigeben}
                             refusFreigeben={refusFreigeben}
-                            onDurchfuehrung={durchfuehrungSetzen}
-                            onKorrektur={korrigieren}
+                            onDurchfuehrung={fest.onDurchfuehrung}
+                            onKorrektur={fest.onKorrektur}
                             darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
                             darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={drole}
-                            onAbrechnen={abrechnen} onAbrechnungZurueck={abrechnungZurueck}
-                            onGesehen={alsGesehen}
-                            nachtrag={{ darf: darfNachtrag,
-                              refus: !darf ? refus : (nachtragFehler ? tt(nachtragFehler) : ""),
-                              monatZu, onNachtrag: nachtragen }}
-                            onHistorie={() => { setVerlauf(null); setHistorie(z.id); }}
+                            onAbrechnen={fest.onAbrechnen} onAbrechnungZurueck={fest.onAbrechnungZurueck}
+                            onGesehen={fest.onGesehen}
+                            nachtrag={nachtragFest}
+                            onHistorie={fest.onHistorie}
                             onKlaerung={onKlaerung} />
                         ))}
                       </tbody>
                     </table>
                   </div>
                 </div>
+                </SichtbarBlock>
               ))}
             </section>
           ))}
@@ -1025,7 +1072,7 @@ export default function Zeiterfassung({
 //  bloc de styles qui la replie (`.ze-tbl` en `display:block` sous 430 px),
 //  pas un second composant — deux rendus pour une ligne divergeraient.
 // ============================================================
-function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
+const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
   offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung,
   onIstFreigeben = null, darfFreigeben = false, refusFreigeben = "",
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
@@ -1226,7 +1273,7 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
       </td>
       <td className="ze-mehr" data-label={tt("Mehr")}>
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-historie"
-          onClick={onHistorie} title="">{tt("Verlauf")}</button>
+          onClick={() => onHistorie(z.id)} title="">{tt("Verlauf")}</button>
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-korrektur"
           disabled={!darf || laeuft} title={!darf ? refus : ""}
           onClick={() => onKorrektur(z)}>{tt("Korrektur")}</button>
@@ -1272,7 +1319,7 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
       </td>
     </tr>
   );
-}
+});
 
 // ============================================================
 //  LA DOUBLE VALEUR — CE QUE LE SYSTÈME PROPOSE, CE QUE LE LOHN-MANAGER
