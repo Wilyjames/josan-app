@@ -2,14 +2,16 @@
 //  R3.5.1 · L-B3 (28.10.2026, retest LN sur le staging) — UNE LECTURE EN
 //  COURS N'EST PAS UNE SOURCE MUETTE.
 //
-//  Mesuré (lnb, 1280, onglet « Postfach » de la vue LN) : le bandeau disait
-//  « Diese Lesung ist unvollständig: Dokumente — nicht gemessen. » pendant
-//  3 à 4 s, et dans six passages sur onze pendant ~30 s. Instrumenté :
-//  `state:dokumente` (2 Mo) répond en ≤ 3 s, aucune requête ne reste
-//  pendante, le fil principal est au repos ; la requête `["dokumente"]` est
-//  simplement EN COURS (`pending`/`fetching`) ou en attente d'un passage
-//  plus tôt, et la bannière la présentait comme une source non mesurée.
-//  « nicht gemessen » affirme une absence ; ici, la mesure n'était pas finie.
+//  Mesuré (lnb, 1280, onglet « Postfach » de la vue LN, 28.10 vers 11 h UTC,
+//  lecture du DOM sans auto-attente) : le bandeau disait « Diese Lesung ist
+//  unvollständig: Dokumente — nicht gemessen. » pendant 1,7 à 2,1 s, le
+//  temps que `state:dokumente` (2 Mo) arrive ; la requête `["dokumente"]`
+//  était EN COURS (`pending`/`fetching`). « nicht gemessen » affirme une
+//  absence ; ici, la mesure n'était pas finie.
+//  Correction du 28.10 : le « dauerhaft » du retest et les « ~30 s » du
+//  premier RENDU étaient un défaut de la SONDE (`locator.innerText()` attend
+//  30 s qu'un élément disparu revienne ; `/nicht gemessen/` sur toute la page
+//  prenait aussi les pastilles des dossiers), pas de l'app.
 //
 //  Le texte ne ment plus : en cours → « werden gerade gelesen » ; une
 //  lecture qui a échoué → « Lesefehler: <motif> » ; seule une source ni lue
