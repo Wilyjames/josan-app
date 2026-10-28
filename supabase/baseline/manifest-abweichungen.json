@@ -1897,6 +1897,10 @@
     "20261030360000": [
       "funktion:kv_dateien_paritaet()",
       "koerper:kv_dateien_paritaet()"
+    ],
+    "20261030360200": [
+      "funktion:dokument_lesen(p_id text, p_demo boolean)",
+      "koerper:dokument_lesen(p_id text, p_demo boolean)"
     ]
   }
 }

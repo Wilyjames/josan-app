@@ -239,3 +239,14 @@ Ziel: Base64 fällt weg, der Browser kann cachen, die Last sinkt.
    - kein JSON-Parse großer Strings;
    - `<img src>`/`<iframe>` direkt;
    - Cache über die gesamte Laufzeit einer URL.
+
+## 5. D2 vorbereitet: ein Dokument statt des Katalogs (nach 3.5.5, Inhaber-OK)
+
+Koordinator (#20 6479209610, 6480827831): D2 erst nach 3.5.5. Auf diesem Zweig wird es nur vorbereitet. Nichts ist eingeschaltet, nichts eingespielt.
+
+- **Migration `20261030360200_ext28_dokument_lesen.sql`:** `dokument_lesen(p_id, p_demo)` → `{da, dokument, version, quelle}`.
+  - Das Recht ist das des KV: `app_state_lesbar`, sonst die eigene Teilsicht `app_state_eigen_lesen`, sonst nichts.
+  - Gelesen wird aus `ausgangsdokumente.daten`, wenn `kv_spiegel_an('dokumente')` und die Fiche dort liegt; sonst aus dem KV. Es gilt die erste Fiche mit der gesuchten ID.
+  - STABLE, nur lesend, anon bekommt nichts. Manifest: `ausstehend.20261030360200`.
+- **Bank `src/__tests__/ext28/dokument-lesen-16-pglite.test.js`:** Für 16 Rollen × jede Fiche (plus eine unbekannte ID) ist das Ergebnis gleich der heutigen KV-Lesung bzw. Teilsicht, mit gleicher Version. Das gilt mit und ohne Spiegel; fehlt eine Fiche im Spiegel, liest die Funktion aus dem KV. Außerdem geprüft: `demo:`, leere ID, anon, keine Schreibung. Ohne Migration: EXIT=1 (21 rot), mit Migration: EXIT=0 (21/21).
+- **Offen, nach Abstimmung mit EXT-27 (#35 6481201037, Kopf-Whitelist H5 a):** das Client-Modul „ein Dokument beim Öffnen“ hinter `read_from["kvs:dokumente"]` (Standard `kv`). In `dual` vergleicht es mit dem Katalog. `App.jsx` bleibt zeilenneutral.
