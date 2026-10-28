@@ -1633,6 +1633,39 @@ function serverUnveraendert(srv) {
       && !(Array.isArray(srv.ohne_empfaenger) && srv.ohne_empfaenger.length);
   return srv.geschrieben > 0 && srv.empfaenger === 0;
 }
+// ============================================================
+//  R3.4 (28.10.2026, ECRAN-TEST (4), Koordinator) — KEINE GLOCKE OHNE GESTE.
+//  Die sechs Wächter der Shell (Material, Fuhrpark, Kraftstoff, Abwesenheit,
+//  Koordination, Unterkunft) rechnen ihr Soll bei JEDEM Start; ihre Ids sind
+//  deterministisch. Die Session-Mitte (`schonGesendet`) war beim ersten Tour
+//  leer: jede Ansicht rief `glocke_senden` für Glocken, die der Server längst
+//  hatte (er absorbierte sie). Mit `{ nurNeue: true }` liest der Lot zuerst,
+//  was schon steht (`glocke_meldungen`, benannte Lese-RPC, dieselbe Leseregel
+//  wie state:notifv2), und sendet NUR das Neue oder Geänderte. Im eingeschwungenen
+//  Zustand (Prod) bleibt das Öffnen damit bei 0 Schreibungen; geschrieben wird,
+//  wenn das Fakt neu ist (Frist erreicht, Rückgabe fällig …). Lesefehler: wie
+//  vorher, der Server bleibt der Garant.
+// ============================================================
+const NULL_WIE_LEER = (v) => JSON.stringify(v === undefined ? null : v);
+export function meldungSchonDa(n, m) {
+  if (!n || !m || String(n.id) !== String(m.id)) return false;
+  const o = { prioritaet: "info", ...n };
+  return Object.keys(o).filter((k) => !NICHT_VERGLEICHEN.has(k) && k !== "id")
+    .every((k) => NULL_WIE_LEER(o[k]) === NULL_WIE_LEER(m[k]));
+}
+async function nurUnbekannte(offen) {
+  const typen = [...new Set(offen.map((n) => n && n.typ).filter(Boolean))];
+  if (!typen.length) return offen;
+  let da;
+  try { da = await tables.tabelleMeldungen(typen); } catch { return offen; }
+  const je = new Map((da || []).map((m) => [String(m.id), m]));
+  return offen.filter((n) => {
+    const m = je.get(String(n.id));
+    if (!meldungSchonDa(n, m)) return true;
+    merkeGesendet(n, n);
+    return false;
+  });
+}
 /** Plan KV, étape 3 — l'avis tel que la copie du magasin l'aurait rangé
  *  (même forme d'id, même défauts), sans la copie. */
 function ohneKvMeldung(n) {
@@ -1862,7 +1895,7 @@ const _notificationsRepositoryRoh = {
    *  au lieu d'une par notification. */
   /** @rueckweg zurueckziehenAlle — le lot émis se retire en lot (§11.1,
    *  n°266 : la sortie d'une sentinelle). */
-  async sendeAlle(liste) {
+  async sendeAlle(liste, { nurNeue = false } = {}) {
     const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!lot.length) return [];
     for (const n of lot) pruefeEmpfaenger(n);
@@ -1871,8 +1904,13 @@ const _notificationsRepositoryRoh = {
       // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
       // au dernier envoi réussi de cette session) partent ; l'ordre du retour
       // reste celui du lot.
-      const schon = lot.map(schonGesendet);
-      const offen = lot.filter((_, i) => !schon[i]);
+      let schon = lot.map(schonGesendet);
+      let offen = lot.filter((_, i) => !schon[i]);
+      if (nurNeue && offen.length) {   // R3.4 : was der Server schon hat, geht nicht noch einmal los
+        const neu = new Set(await nurUnbekannte(offen));
+        schon = lot.map((n, i) => schon[i] || (neu.has(n) ? null : n));
+        offen = lot.filter((_, i) => !schon[i]);
+      }
       if (!offen.length) return schon;
       if (kvAus("notifications")) {   // Plan KV, étape 3 : la table seule
         const ms = offen.map(ohneKvMeldung);

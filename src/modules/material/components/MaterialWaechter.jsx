@@ -15,7 +15,7 @@ import { rueckgabeFaelligNotifikationen, RUECKGABE_FAELLIG_PRAEFIX,
   hinfaelligeUebernommenIds, uebernommenId,
   hinfaelligeMaterialGeplantIds, materialGeplantId }
   from "../../notifications/ereignisse.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js";
 
 export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
   const mat = useMaterial();
@@ -139,7 +139,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // au plus). Le garde du haut (`inventar` vide ⇒ on sort) vaut aussi pour
       // celle-ci : on ne pose jamais un radar sur un magasin pas encore lu.
       const lot = [...notifs, ...bestandNotifs];
-      if (lot.length) await notificationsRepository.sendeAlle(lot);
+      if (lot.length) await notificationsRepository.sendeAlle(lot, { nurNeue: true });
       // §11.1 — l'émetteur retire, avec les ids qu'il avait utilisés. Ce que la
       // règle émettrait MAINTENANT est la seule liste légitime : le reste de sa
       // famille (une position rentrée, un porteur qui a rendu sa part, un
@@ -204,7 +204,7 @@ export default function MaterialWaechter({ weeks = [], mitarbeiter = [] }) {
       // meme que ce lot a defendue ailleurs : ne pas faire dependre sa
       // propre justesse de la garantie d'un module voisin quand deux mots
       // suffisent a s'en passer.
-      if (zuletzt.current === signatur) zuletzt.current = null;
+      if (zuletzt.current === signatur && !istVerweigerung(e)) zuletzt.current = null;   // R3.4 : un refus de droit ne se rejoue pas sans geste
       console.warn("[material] waechter", e);
     });
     // n°269 — `weeks`, `vorschlagEntscheidungen` et `rueckgaben` entrent dans

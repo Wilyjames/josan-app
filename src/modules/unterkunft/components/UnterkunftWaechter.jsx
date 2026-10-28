@@ -197,7 +197,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
         ziel: { tab: "dispo", bereich: "unterkunft" },
       }));
       await tore.pruefung.lauf(sollSignatur(lot), async () => {
-        if (lot.length) await notificationsRepository.sendeAlle(lot);
+        if (lot.length) await notificationsRepository.sendeAlle(lot, { nurNeue: true });
         // ET LA SORTIE, dans le même tour (§11.1) : ce que la règle émettrait
         // MAINTENANT est la seule liste légitime. Un candidat examiné, écarté ou
         // disparu du plan emporte sa cloche ; sans cela elle affirmerait un fait
@@ -232,7 +232,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
         const l = leerstandGlocken({ unterkuenfte, zuordnungen, vertraege, heute,
           warnAuslastung: regeln.warnAuslastung, tt });
         await tore.leerstand.lauf(sollSignatur(l.lot, l.sollIds), async () => {
-          if (l.lot.length) await notificationsRepository.sendeAlle(l.lot);
+          if (l.lot.length) await notificationsRepository.sendeAlle(l.lot, { nurNeue: true });
           await notificationsRepository.raeumeAuf({ praefix: UK_LEERSTAND_PRAEFIX,
             typen: [UK_LEERSTAND_TYP], sollIds: l.sollIds });
         });
@@ -242,7 +242,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
           baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,
           regeln, heute, tt });
         await tore.bedarf.lauf(sollSignatur(b.lot, b.sollIds), async () => {
-          if (b.lot.length) await notificationsRepository.sendeAlle(b.lot);
+          if (b.lot.length) await notificationsRepository.sendeAlle(b.lot, { nurNeue: true });
           await notificationsRepository.raeumeAuf({ praefix: UK_BEDARF_PRAEFIX,
             typen: [UK_BEDARF_TYP], sollIds: b.sollIds });
         });
@@ -274,7 +274,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     if (f.ohneKonto.length)
       console.warn("[unterkunft] freigegeben ohne Mitarbeiter-ID — kein Empfänger:", f.ohneKonto);
     tore.freigabe.lauf(sollSignatur(f.lot, f.sollIds), async () => {
-      if (f.lot.length) await notificationsRepository.sendeAlle(f.lot);
+      if (f.lot.length) await notificationsRepository.sendeAlle(f.lot, { nurNeue: true });
       await notificationsRepository.raeumeAuf({ praefix: UK_FREIGABE_PRAEFIX,
         typen: [UK_FREIGABE_TYP], sollIds: f.sollIds });
     }).catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
