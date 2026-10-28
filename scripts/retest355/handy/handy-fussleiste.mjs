@@ -17,6 +17,13 @@
 //                                                      [--vp 390x844,360x800,414x896] [--nur <Tafelname>] [--dump <dir>]
 //  Ausgang 0 = alles grün ; 1 = ROT ; 2 = Bank/Anmeldung kaputt.
 //  Staging : NUR VT2609-Testkonten. Screenshots (--dump) nur im lokalen Lauf (erfundene Daten).
+//
+//  PHASE A (Konto 3, 28.10.2026) — gegen ext/train-r355 @ 4bd9b4006 lokal trocken gelaufen (390x844): misst, Befunde des Vorher-Stands
+//  erscheinen ROT (Abstand 62–75 px, J-Knopf auf Heute/Stunden/Chat/Quartal u. a., Pull-to-refresh html/body=auto) = Skript arbeitet.
+//  Zusatzpunkte: .ze-unten sticky gilt nicht als Verdeckung, geprüft wird « letzte Karte nicht überdeckt » ; Quartal ; Pull-to-refresh.
+//  OFFEN FÜR START (Staging, nur nach START von Leitstand-3 / Deploy 3.5.5): Anmeldung VT2609-Konten, alle 6 Rollen × 3 Viewports ;
+//    NICHT MÖGLICH lokal: echte Rollen-Menüs (lokal nur Administrator-Demo + MA-Demo), Safe-Area-Einsatz (kein Gerät, env()=0),
+//    echter Pull-to-refresh per Touch (nur computed style + Inline-<style>). Dashboards-Reset und « 🗑 Baustelle » bleiben UNGEPRÜFT.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -49,6 +56,7 @@ const SCHALTER = {
   lohn: [{ name: "Lohn" }],
   stamm: [{ name: "Stammdaten" }, { name: "Stammdaten › Funktionen", bereich: "[data-anker='stammdaten.funktionen']" }],
   dokumente: [{ name: "Dokumente & Befähigungen (Papierkorb)" }],
+  quartal: [{ name: "Quartal (J-Knopf, RETEST-5 Befund)" }],
   unterkunft: [{ name: "Unterkunft" }], ln: [{ name: "Leistungsnachweise" }], projekte: [{ name: "Projekte & Nachträge" }],
 };
 const MA_TABS = [{ name: "MA › Heute", reiter: "ma-tab-heute" }, { name: "MA › Plan", reiter: "ma-tab-plan" }, { name: "MA › Stunden", reiter: "ma-tab-stunden" }, { name: "MA › Chat", reiter: "ma-tab-chat" }];
@@ -62,7 +70,7 @@ function messen(grenze) {
   const oben = leiste.getBoundingClientRect().top;
   const wurzel = document.querySelector(".macontent") || document.querySelector(".content");
   if (!wurzel) return { fehlt: "kein Inhalt" };
-  const flaeche = (h) => h === wurzel || !wurzel.contains(h) || h.matches(".mobbar-platz");
+  const flaeche = (h) => h === wurzel || !wurzel.contains(h) || h.matches(".mobbar-platz") || !!h.closest(".ze-unten");
   let zeile = null;
   for (let y = oben - 1; y > oben - 400 && !zeile; y -= 2) for (const fx of [0.15, 0.5, 0.85]) {
     const h = document.elementFromPoint(innerWidth * fx, y);
@@ -81,8 +89,14 @@ function messen(grenze) {
     if (!h) continue;
     if (h.closest(".jd-knopf")) verdeckt.push("J-Knopf");
     else if (leiste.contains(h) || h === leiste) { if (r.bottom > oben + 1) verdeckt.push("Fußleiste"); }
-    else if (fest(h)) verdeckt.push(beschr(h));
+    else if (fest(h) && !h.closest(".ze-unten")) verdeckt.push(beschr(h));
   }
+  // Zeiterfassung (Weg B, #19/#20): die sticky Aktionsleiste .ze-unten gilt nicht als Verdeckung ; gesichert wird, dass die
+  // letzte Karte darüber am Scrollende nicht von ihr überdeckt wird (Unterkante Karte <= Oberkante .ze-unten + 1).
+  let ze = null;
+  const zu = [...document.querySelectorAll(".ze-unten")].find((e) => e.getBoundingClientRect().height > 0);
+  if (zu) { let k = zu.previousElementSibling; while (k && k.getBoundingClientRect().height === 0) k = k.previousElementSibling;
+    const zr = zu.getBoundingClientRect(); ze = k ? { ueber: Math.round(k.getBoundingClientRect().bottom - zr.top), pos: getComputedStyle(zu).position, hoehe: Math.round(zr.height) } : { ueber: null }; }
   if (r.bottom > oben + 1) verdeckt.push(`Fußleiste (${Math.round(r.bottom - oben)} px darunter)`);
   // J-Knopf, der über dem Kasten schwebt (Rechteck-Schnitt), auch wenn die Punkte ihn knapp verfehlen
   for (const j of document.querySelectorAll(".jd-knopf")) {
@@ -91,7 +105,7 @@ function messen(grenze) {
   }
   const scrollt = document.scrollingElement.scrollHeight > innerHeight + 2;
   return { name: beschr(kasten), abstand: Math.round(oben - Math.min(r.bottom, oben) - rand), scrollt, verdeckt: [...new Set(verdeckt)],
-    amEnde: Math.ceil(scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4, grenze };
+    amEnde: Math.ceil(scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4, grenze, ze };
 }
 
 const amEnde = (page) => page.evaluate(() => Math.ceil(window.scrollY + innerHeight) >= document.scrollingElement.scrollHeight - 4);
@@ -130,8 +144,20 @@ async function tafelMessen(page, ruhig, vp, z) {
   if (m.verdeckt.length) rot.push(`letzte Zeile ${m.name} verdeckt von ${m.verdeckt.join(", ")}`);
   if (!m.amEnde) rot.push(`Scrollende nicht erreicht (${m.name})`);
   if (m.scrollt && m.abstand > GRENZE) rot.push(`Abstand ${m.abstand} px über der Fußleiste (höchstens ${GRENZE})`);
+  if (m.ze && m.ze.ueber != null && m.ze.ueber > 1) rot.push(`Zeiterfassung: letzte Karte ${m.ze.ueber} px unter .ze-unten (überdeckt; ${m.ze.pos}, ${m.ze.hoehe} px hoch)`);
   if (DUMP) { fs.mkdirSync(DUMP, { recursive: true }); await page.screenshot({ path: path.join(DUMP, `${z.name.replace(/[^a-z0-9]/gi, "_")}-${vp.width}.png`) }).catch(() => {}); }
-  return { rot, abstand: m.abstand, scrollt: m.scrollt, kasten: m.name };
+  return { rot, abstand: m.abstand, scrollt: m.scrollt, kasten: m.name + (m.ze ? ` · ze-unten ${m.ze.pos} ${m.ze.ueber == null ? "" : "(Karte " + (m.ze.ueber <= 1 ? "frei" : "überdeckt") + ")"}` : "") };
+}
+
+/** EXT-51 : Pull-to-refresh aus. computed overscroll-behavior-y von html und body = none, und schon im Inline-<style> der
+ *  index.html (vor jedem Bundle). Innere Listen bleiben scrollbar (overflow-y nicht hidden/none auf .content/.macontent). */
+async function overscrollPruefen(page, basis, etikett) {
+  const c = await page.evaluate(() => ({ html: getComputedStyle(document.documentElement).overscrollBehaviorY, body: getComputedStyle(document.body).overscrollBehaviorY,
+    innen: [...document.querySelectorAll(".content,.macontent")].map((e) => getComputedStyle(e).overflowY).join(",") || "—" }));
+  const roh = await page.evaluate(async (u) => { try { const t = await (await fetch(u, { cache: "no-store" })).text(); const st = [...t.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((x) => x[1]).join("\n"); return /overscroll-behavior(-y)?\s*:\s*(none|contain)/.test(st) ? "ja" : "nein"; } catch { return "nicht lesbar"; } }, basis + "/");
+  const ok = c.html === "none" && c.body === "none";
+  bericht.push(`${ok && roh === "ja" ? "grün" : "ROT "} ${etikett} Pull-to-refresh (EXT-51) : html=${c.html} body=${c.body}, Inline-<style> index.html: ${roh}, innere Bereiche overflow-y=${c.innen}`);
+  if (!(ok && roh === "ja")) code = Math.max(code, 1);
 }
 
 // ---------- Sitzungen ----------
@@ -179,6 +205,7 @@ async function lokalLauf() {
           await page.waitForTimeout(2500);
           await page.getByText("Später einrichten", { exact: false }).first().click({ timeout: 2000 }).catch(() => {});
           const ids = await ansichten(page);
+          if (vp.width <= PHONE_MAX && vp.width === VP[0][0]) await overscrollPruefen(page, `http://${HOST}:${vite.port}`, `lokal ${vp.width}x${vp.height}`);
           if (vp.width > PHONE_MAX) { // Desktop-Stichprobe : keine Fußleiste, nichts verändert
             const n = await page.evaluate(() => [...document.querySelectorAll(".mobbar")].filter((e) => e.getBoundingClientRect().height > 0).length);
             bericht.push(`${n ? "ROT " : "grün"} lokal ${vp.width}x${vp.height} Desktop unverändert : ${n} sichtbare .mobbar`); if (n) code = Math.max(code, 1);
@@ -221,6 +248,7 @@ async function stagingLauf() {
         bericht.push(`${n ? "ROT " : "grün"} ${rolle} ${vp.width}x${vp.height} Desktop unverändert : ${n} sichtbare .mobbar`); if (n) code = Math.max(code, 1);
         await ctx.close(); continue;
       }
+      if (vp.width === VP[0][0]) await overscrollPruefen(page, STAGING, `${rolle} ${vp.width}x${vp.height}`);
       const ma = await page.evaluate(() => !!document.querySelector("[data-anker^='ma-tab-']"));
       const tafeln = ma ? MA_TABS.filter((t) => !NUR || t.name.includes(NUR)) : tafelnVon(await ansichten(page));
       if (!tafeln.length) { bericht.push(`BANK ${rolle} ${vp.width}x${vp.height} : keine Menüeinträge`); code = Math.max(code, 2); }
