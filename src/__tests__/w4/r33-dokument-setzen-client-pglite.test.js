@@ -11,8 +11,10 @@
 //   ③ porte absente (migration pas encore jouée) → écriture entière, et la
 //     porte n'est plus frappée ensuite ;
 //   ④ démo : rien ne part au réseau ; une autre clé : jamais la porte ;
-//   ⑤ hors ligne : la saisie entre dans la file avec la valeur ENTIÈRE et
-//     repart par l'écriture entière (la file ne connaît pas `teil`) ;
+//   ⑤ hors ligne : la saisie entre dans la file avec la valeur ENTIÈRE ;
+//     28.10.2026 · EXT-19 (3.5.2, Koordinator #20 11:55Z/12:02Z) : elle repart
+//     FICHE PAR FICHE par dokument_setzen, jamais par l'écriture entière —
+//     le rejeu entier était le chemin du Vorfall (EXT-18 ⑤) ;
 //   ⑥ ablage.js : les 23 écritures de `state:dokumente` passent toutes par
 //     `nurDok` — le seul point qui nomme le document à la porte.
 //  DONNÉES INVENTÉES.
@@ -32,7 +34,10 @@ const KEY = "state:dokumente";
 const MIGRATION = "20261029160200_r33_dokument_setzen.sql";
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
 const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
-const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); return p ? (await G.db.query(text, p)).rows : G.db.exec(text); };
+// 28.10.2026 · EXT-19 (3.5.2) — l'administrateur du banc est le SERVICE : sans claims. La porte REST jouée
+// laisse les claims du dernier appel du client ; la Notbremse (trg_19) jugeait alors la remise à 3 fiches
+// de `frisch()` comme une écriture du client qui retire dok-9. Même geste qu'avant, sous sa vraie identité.
+const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); return p ? (await G.db.query(text, p)).rows : G.db.exec(text); };
 const dok = (i, extra = {}) => ({ id: "dok-" + i, wurzel: "dok-" + i, version: 1, modellVersion: 1, vorlage: "JOS-QM-CL-BAU-001",
   vorlageVersion: "3", zustand: "Entwurf", felder: { a: { wert: "w" + i } }, verlauf: [], ...extra });
 const zeile = async () => { const r = await roh("select value, version from public.app_state where key = $1", [KEY]); return { liste: JSON.parse(r[0].value), v: Number(r[0].version) }; };
@@ -143,7 +148,7 @@ describe("R3.3 P3 · sSet(state:dokumente, …, { dok }) → dokument_setzen", (
     expect(JSON.parse((await roh("select value from public.app_state where key = 'state:anderes'"))[0].value)).toEqual([dok(6)]);
   });
 
-  it("⑤ hors ligne : la file garde la valeur ENTIÈRE et la renvoie par l'écriture entière", async () => {
+  it("⑤ hors ligne : la file garde la valeur ENTIÈRE et la renvoie fiche par fiche par la porte (EXT-19)", async () => {
     let liste = await frisch();
     const echt = { rpc: SB.supabase.rpc, from: SB.supabase.from };
     const tot = () => { const p = { abortSignal() { return p; }, then(ok, nein) { return Promise.resolve({ data: null, error: { message: "TypeError: Failed to fetch" }, status: 0 }).then(ok, nein); } }; return p; };
@@ -157,8 +162,9 @@ describe("R3.3 P3 · sSet(state:dokumente, …, { dok }) → dokument_setzen", (
     G.protokoll.length = 0;
     const res = await S.ausstandSenden();
     expect(res.gesendet, JSON.stringify(res) + JSON.stringify(G.protokoll)).toBe(1);
-    expect(tuer(), "la file ne passe pas par la porte").toEqual([]);
-    expect(ganz().map((p) => p.status)).toEqual([200]);
+    // 28.10.2026 · EXT-19 : la fiche changée part par la porte ; aucune écriture entière (zusicherung datée, voir en-tête ⑤)
+    expect(tuer().map((p) => p.status), "la file passe par la porte").toEqual([200]);
+    expect(ganz(), "aucune écriture entière").toEqual([]);
     expect((await zeile()).liste).toEqual([dok(1), neu, dok(3)]);
   });
 

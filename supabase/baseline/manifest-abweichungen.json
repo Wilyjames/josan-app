@@ -1683,15 +1683,6 @@
       "funktion:app_state_dokumente_geaendert(p_alt text, p_neu text)",
       "koerper:app_state_dokumente_geaendert(p_alt text, p_neu text)"
     ],
-    "20261030250000": [
-      "funktion:app_state_dokumente_schrumpf_wache()",
-      "funktion:app_state_dokumente_weg(p_alt text, p_neu text)",
-      "funktion:dokumente_entfernen(p_key text, p_ids text[], p_version bigint)",
-      "koerper:app_state_dokumente_schrumpf_wache()",
-      "koerper:app_state_dokumente_weg(p_alt text, p_neu text)",
-      "koerper:dokumente_entfernen(p_key text, p_ids text[], p_version bigint)",
-      "trigger:app_state.trg_94_dokumente_schrumpf_wache"
-    ],
     "20261030270000": [
       "constraint:papierkorb.papierkorb_domaene",
       "constraint:papierkorb.papierkorb_pkey",
@@ -1808,6 +1799,15 @@
       "spalte:kv_lese_teil.stand",
       "spalte:kv_lese_teil.wert",
       "tabelle:kv_lese_teil"
+    ],
+    "20261030250000": [
+      "funktion:app_state_dokumente_notbremse()",
+      "koerper:app_state_dokumente_notbremse()",
+      "trigger:app_state.trg_19_app_state_dokumente_notbremse"
+    ],
+    "20261030250100": [
+      "funktion:dokumente_entfernen(p_key text, p_ids text[], p_version bigint, p_grund text)",
+      "koerper:dokumente_entfernen(p_key text, p_ids text[], p_version bigint, p_grund text)"
     ]
   }
 }
