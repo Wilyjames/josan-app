@@ -7,7 +7,7 @@
 //  projection garde la base pour ce que la session ne tient pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { setzen, lesen, upsert, aendern } from "./_ma-schreiben.js";
+import { setzen, lesen, upsert, aendern, schreiben } from "./_ma-schreiben.js";
 import { r32Base, PROFILE, ok, nein } from "./_r32.js";
 
 const MIGRATION = "20261028020100_r32_feldprojektion_antraege.sql";
@@ -89,10 +89,16 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
   });
   it("Ganz-Ersetzen : vider la liste — l'Einsatzleiter ne retire que ce que sa part retire, la Geschäftsführung tout", async () => {
     await setzen(db, "state:antraege", A());
-    ok(await upsert(db, "einsatzleiter", "state:antraege", []), "einsatzleiter");
+    // 28.10.2026 (EXT-19 · 3.5.4, Inhaber-Entscheid 14:5xZ, Listen-Wache 20261030290000) : l'upsert AVEUGLE
+    // qui perd des Anträge est refusé à tous (P0001 schrumpfen_verboten) ; vider passe par la geste
+    // (`schreiben` annonce ses retraits, comme le client) — la projection (trg_16) reste ce qu'elle était.
+    expect((await upsert(db, "einsatzleiter", "state:antraege", [])).code).toBe("P0001");
+    expect((await upsert(db, "chefin", "state:antraege", [])).code).toBe("P0001");
+    expect((await lesen(db, "state:antraege")).value).toEqual(A());
+    ok(await schreiben(db, "einsatzleiter", "state:antraege", []), "einsatzleiter");
     expect((await lesen(db, "state:antraege")).value.map((a) => a.id)).toEqual(["a-1", "a-4"]);
     nein(await upsert(db, "statistiker", "state:antraege", []), "statistiker");
-    ok(await upsert(db, "chefin", "state:antraege", []), "chefin");
+    ok(await schreiben(db, "chefin", "state:antraege", []), "chefin");
     expect((await lesen(db, "state:antraege")).value).toEqual([]);
   });
   it("le Mitarbeiter dépose SA demande (trg_15), pas celle d'un autre", async () => {
@@ -108,7 +114,7 @@ describe("ROUGE sans la migration", () => {
     try {
       await setzen(roh, "state:antraege", A());
       ok(await aendern(roh, "statistiker", "state:antraege", G.fremdLoeschen), "statistiker");
-      ok(await upsert(roh, "qm", "state:antraege", []), "qm");
+      ok(await schreiben(roh, "qm", "state:antraege", []), "qm");   // 28.10.2026 (EXT-19 · 3.5.4) : par la geste — l'upsert aveugle est refusé par la Listen-Wache, migration ou non
     } finally { await roh.close(); }
   }, 300000);
 });

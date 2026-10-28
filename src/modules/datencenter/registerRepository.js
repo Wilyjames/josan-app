@@ -274,7 +274,7 @@ const _registerRoh = {
     if (!alt) return { refus: refus("ohne_wurzel", { wurzel: w }) };
     const zeiger = await _registerZeigerRoh.zeiger(w);
     if (zeiger.length) return { refus: refus("fiche_in_gebrauch", { wurzel: w, zeiger: zeiger.length }) };
-    await sSet(REGISTER_KEY, alle.filter((f) => f.wurzel !== w));
+    await sSet(REGISTER_KEY, alle.filter((f) => f.wurzel !== w), { entfernen: [w], grund });   // 3.5.4 (Listen-Wache) : le retrait est annoncé
     invalidateRegister();
     try {
       await logEreignis({

@@ -53,6 +53,14 @@ create table if not exists public.app_state_listen_wache (
 alter table public.app_state_listen_wache enable row level security;
 revoke all on table public.app_state_listen_wache from public, anon, authenticated;
 grant select, insert, update, delete on table public.app_state_listen_wache to service_role;
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key)
+values ('app_state_listen_wache', 'referenz',
+  'EXT-19 (3.5.4, Inhaber 28.10 14:5xZ) : la configuration de la Listen-Wache (cle -> forme, chemin, id). '
+  'Reglage du code, pas de saisie : elle survit a la sortie d usine, ses lignes viennent de la migration.',
+  null)
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung,
+      quelle_key = excluded.quelle_key, geaendert_am = now();
 
 insert into public.app_state_listen_wache (grundschluessel, teil, pfad, form, id_feld) values
   ('state:ln',                      '',         '{}',          'objekt', ''),
@@ -115,12 +123,13 @@ declare
   v_flag   jsonb;
   v_erlaubt text[];
 begin
-  if tg_op = 'UPDATE' and new.value is not distinct from old.value then
-    return new;
-  end if;
+  -- la clé d'abord (state:dokumente et les autres non gardées sortent ici, sans comparer la valeur)
   v_gk := public.app_state_grundschluessel(old.key);
   if not exists (select 1 from public.app_state_listen_wache w where w.grundschluessel = v_gk and w.scharf) then
     return case when tg_op = 'DELETE' then old else new end;
+  end if;
+  if tg_op = 'UPDATE' and new.value is not distinct from old.value then
+    return new;
   end if;
   v_rolle := coalesce(nullif(current_setting('request.jwt.claims', true), '')::json ->> 'role', '');
   if v_rolle not in ('authenticated', 'anon') then
@@ -218,3 +227,30 @@ end;
 $$;
 revoke all on function public.app_state_setzen_mit_entfernen(text, text, bigint, text[], text) from public, anon;
 grant execute on function public.app_state_setzen_mit_entfernen(text, text, bigint, text[], text) to authenticated, service_role;
+
+-- ④ LA SONDE (R3.2 app_state_probe, 20261028020500, inchangée) AVEC LES RETRAITS ANNONCÉS :
+--   la cascade de Baustelle juge ses écritures AVANT d'écrire ; ses retraits partent par la geste
+--   (③), la sonde les juge donc avec la même annonce — sans elle, chaque retrait d'une clé
+--   gardée serait « abgelehnt: schrumpfen_verboten ». SECURITY INVOKER, rien n'est écrit.
+--   ROLLBACK : drop function if exists public.app_state_probe(text, text, text[]);
+create or replace function public.app_state_probe(p_key text, p_wert text, p_entfernen text[])
+returns text
+language plpgsql
+volatile
+security invoker
+set search_path to 'public', 'pg_temp'
+as $function$
+declare
+  v_ids text[];
+  v_r   text;
+begin
+  v_ids := array(select distinct x from unnest(coalesce(p_entfernen, '{}')) x where coalesce(x, '') <> '');
+  if coalesce(array_length(v_ids, 1), 0) > 0 then
+    perform set_config('josan.eintraege_entfernen', json_build_object('schluessel', p_key, 'ids', to_json(v_ids))::text, true);
+  end if;
+  v_r := public.app_state_probe(p_key, p_wert);
+  perform set_config('josan.eintraege_entfernen', '', true);
+  return v_r;
+end $function$;
+revoke all on function public.app_state_probe(text, text, text[]) from public, anon;
+grant execute on function public.app_state_probe(text, text, text[]) to authenticated, service_role;
