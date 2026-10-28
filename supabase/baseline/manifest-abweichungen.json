@@ -1789,7 +1789,10 @@
     ],
     "20261030240200": [
       "koerper:app_state_ma_eigene_garde()",
-      "koerper:dokumente_kopf_stand_folgen()"
+      "koerper:dokumente_kopf_stand_folgen()",
+      "koerper:dokumente_kopf_stand_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)",
+      "spalte:dokumente_kopf_stand.eindeutig",
+      "spalte:dokumente_kopf_stand.ids"
     ]
   }
 }
