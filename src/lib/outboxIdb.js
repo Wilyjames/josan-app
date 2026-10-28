@@ -171,7 +171,7 @@ async function einziehen() {
       // sauvegarde, jamais d'effacement : une release, décision F2
       let ziel = hooks.key + SICHERUNG_SUFFIX;
       try { if (localStorage.getItem(ziel) != null) ziel += ":" + Date.now(); localStorage.setItem(ziel, ls); localStorage.removeItem(hooks.key); }
-      catch (e) { throw new Error("sauvegarde: " + String((e && e.message) || e)); }
+      catch (e) { throw new Error("sauvegarde: " + String((e && e.message) || e), { cause: e }); }
     }
     try { localStorage.setItem(OUTBOX_MARKE, "1"); } catch { /* la marque manque : le retour éteint lira localStorage */ }
     // ② l'état de la base, et ce que l'onglet a saisi pendant l'ouverture
