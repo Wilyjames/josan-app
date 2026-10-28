@@ -1,0 +1,106 @@
+[
+ {
+  "rolle": "master",
+  "schritte": [
+   {
+    "schritt": "Cockpit HEUTE 1280",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "master_cockpit_heute_1280.png"
+   },
+   {
+    "schritt": "Cockpit HEUTE 1700",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "master_cockpit_heute_1700.png"
+   },
+   {
+    "schritt": "Cockpit HEUTE 390",
+    "ok": true,
+    "menue": true,
+    "pruef": {
+     "zeilen": 25,
+     "name_x": true,
+     "fn_x": true,
+     "bst_x": true,
+     "marken_rechts": true,
+     "name_eine_zeile": true,
+     "hoehe_gleich": true,
+     "kein_ueberlauf": true
+    },
+    "shot": "master_cockpit_heute_390.png"
+   },
+   {
+    "schritt": "Rentabilität öffnen",
+    "ok": false,
+    "menue": true,
+    "schreib": [
+     "200 PATCH /rest/v1/app_state[state:lohnkosten]",
+     "200 PATCH /rest/v1/app_state[state:eventlog_archiv_tag_2026-10-28__10]",
+     "200 PATCH /rest/v1/app_state[state:eventlog_archiv_stand]",
+     "200 PATCH /rest/v1/app_state[state:eventlog]",
+     "200 PATCH /rest/v1/app_state[state:eventlog_stand]",
+     "200 POST /rest/v1/rpc/verlauf_anhaengen"
+    ],
+    "shot": "master_rentab_offen.png"
+   },
+   {
+    "schritt": "Rentabilität erste Geste",
+    "ok": true,
+    "glocken": 0,
+    "schreib": []
+   },
+   {
+    "schritt": "Rundgang aller Menüs",
+    "ok": true,
+    "menuepunkte": 189,
+    "pageerror": 0,
+    "c42501": 0,
+    "auffaellig": [],
+    "shot": "master_rundgang_ende.png"
+   },
+   {
+    "schritt": "Geo-Cache",
+    "ok": true,
+    "versuche": 0,
+    "schluessel": 0,
+    "max_je_schluessel": 0
+   }
+  ],
+  "anmeldung": {
+   "lebt": true,
+   "zustand": "seitenleiste",
+   "grund": "session ouverte pour p-rolle-master@josan-test.invalid (barre laterale a l'ecran apres 17 s)"
+  },
+  "version": {
+   "ziel_im_text": false,
+   "zeile": null
+  },
+  "pageerror_gesamt": [],
+  "netz": {
+   "anfragen": 794,
+   "schreib": 6,
+   "c42501": 0
+  }
+ }
+]
