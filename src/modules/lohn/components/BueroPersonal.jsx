@@ -34,7 +34,7 @@ import { grundlohnAm } from "../../../lib/lohn.js";
 import { bueroRepository, bueroSoll, BUERO_QK } from "../buero.js";
 import {
   siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
-  bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, istAusgetreten, bueroPersonalListe,
+  bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, istAusgetreten, bueroPersonalListe, darfGeloeschteSehen,
   DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
 } from "../bueroPersonal.js";
 
@@ -53,7 +53,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const q = useQuery({ queryKey: [...BUERO_QK, "personal-konfig"], queryFn: () => bueroRepository.konfigListe(), enabled: sieht });
   const qv = useQuery({ queryKey: [...BUERO_QK, "dispo-verzeichnis"], queryFn: () => sGet(DISPO_VERZEICHNIS_KEY, {}), enabled: sieht });
   const konfig = q.data || {};
-  const [geloeschte, setGeloeschte] = useState(false); const liste = useMemo(() => bueroPersonalListe(sd, qv.data || {}, { mitGeloeschten: geloeschte }), [sd, qv.data, geloeschte]);
+  const [geloeschte, setGeloeschte] = useState(false); const liste = useMemo(() => bueroPersonalListe(sd, qv.data || {}, { mitGeloeschten: geloeschte && darfGeloeschteSehen(drole) }), [sd, qv.data, geloeschte, drole]);
   const [offen, setOffen] = useState(null);         // null | "neu" | Zeilen-key
   const [form, setForm] = useState(LEER);
   const [start, setStart] = useState(LEER);         // was beim Öffnen galt : nur Geändertes wird geschrieben
@@ -113,22 +113,22 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
         if (!ausProfil) felder.name = form.name;
         const r = await bueroPersonAnlegen({ sd, id: uid(), felder, profil: ausProfil ? zeile.profil : null,
           k: konditionen && kGeaendert() ? kWerte() : null, mutiere, drole, akteur: wer, schreibRechte });
-        if (!r.ok) { setFehler(r.fehler); return; }
+        if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
         if (r.hinweis) toast && toast(r.hinweis, "warn");
         toast && toast(`✓ ${r.fiche.name} · ${tt("als Büro-Personal angelegt")}`);
       } else {
         if (darfFicheAendern(drole, fiche) && mutiere) {
           const r = await bueroFicheAendern({ sd, maId: fiche.id, felder: ficheFelder(), mutiere, drole, schreibRechte });
-          if (!r.ok) { setFehler(r.fehler); return; }
+          if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
         }
         if (konditionen && kGeaendert()) await bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
           ab: form.eintritt && form.eintritt > heute ? form.eintritt : heute, akteur: wer, drole, schreibRechte });
         toast && toast(`✓ ${form.name} · ${tt("gespeichert")}`);
       }
-      try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+      // R355 : die Liste wird im finally aufgefrischt — auch im Fehlerfall (#25 6477110335)
       setOffen(null);
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
-    finally { setLaeuft(false); }
+    } catch (e) { const t = e && e.message ? e.message : String(e); setFehler(t); toast && toast(t, "warn"); }
+    finally { setLaeuft(false); try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ } }
   };
 
   const austreten = async () => {
@@ -180,7 +180,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
         {!konditionen && <div className="hint" role="note">🔒 {tt(KONDITION_RECHT_FEHLT)}</div>}
         {qv.isError && <div className="hint" role="alert">{tt("Die Dispositions-Konten konnten nicht gelesen werden — die Liste zeigt nur die Büro-Fiches.")}</div>}
         <label className="lbl no-print"><input type="checkbox" checked={ehemalige} onChange={(e) => setEhemalige(e.target.checked)} /> {tt("Ausgetretene zeigen")}</label>
-        <label className="lbl no-print"><input type="checkbox" checked={geloeschte} onChange={(e) => setGeloeschte(e.target.checked)} /> {tt("Gelöschte anzeigen")}</label>
+        {darfGeloeschteSehen(drole) && <label className="lbl no-print"><input type="checkbox" checked={geloeschte} onChange={(e) => setGeloeschte(e.target.checked)} /> {tt("Gelöschte anzeigen")}</label>}
         {!sichtbar.length
           ? <div className="fns" data-anker="lohn.buero-personal.leer">{tt("Noch kein Büro-Personal.")}</div>
           : <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
