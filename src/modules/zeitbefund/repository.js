@@ -47,7 +47,7 @@ import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
 import { abschlussRepository } from "../abschluss/repository.js";
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
@@ -469,13 +469,13 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
-    const vorher = I[k] || null;
+    const vorher = I[k] || null; const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Wilfrid 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
     const v = istUhrzeit(von), b = istUhrzeit(bis);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
       ...(abgleich ? { st: clean(abgleich) } : {}),
       ts, ...(planNetto == null ? {} : { plan: planNetto }),
-      ...(pause == null ? {} : { pause }),
+      ...(pause == null ? {} : { pause }), ...(stempel ? { geprueft: stempel } : {}), ...(ma ? { meldung: { von: v || null, bis: b || null, wer: clean(akteur) || null, ts } } : (vorherMeldung ? { meldung: vorherMeldung } : {})),
     };
     // 17.10.2026 (BUGS-947 · train 4, D1) — LA MEME HEURE REPOSEE N'EST PAS
     // UNE DECISION (la regle de checkinKorrigieren) : la case porte deja ces
@@ -485,7 +485,7 @@ const _roh = {
     const feldGleich = (x, y) => (x == null ? null : x) === (y == null ? null : y);
     if ((!wert && !vorher) || (wert && vorher && vorher.von === wert.von && vorher.bis === wert.bis
       && feldGleich(vorher.st, wert.st) && feldGleich(vorher.plan, wert.plan)
-      && feldGleich(vorher.pause, wert.pause)))
+      && feldGleich(vorher.pause, wert.pause) && (!stempel || istGeprueft(vorher))))
       return { id, ist: vorher, quelle, schon: true };
     await spiegelEintrag("state:ist", k, wert);
     await zusatzSchreiben(id, (alt) => {
@@ -499,7 +499,7 @@ const _roh = {
       nachher: wert ? `${v}–${b}` : "—",
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
-      details: { kanal, pause, grund: clean(grund) || null } });
+      details: { kanal, pause, grund: clean(grund) || null, ...(stempel ? { geprueft: true } : {}), ...(ma ? { mitarbeiter: true } : {}) } });
     invalidiere();
     return { id, ist: wert, quelle };
   },
@@ -1356,4 +1356,23 @@ function istUhrzeit(x) {
   const n = normierteIstZeit(roh);
   if (n === null) throw new Error("Zeiten im Format HH:MM");
   return n;
+}
+
+// ------------------------------------------------------------
+//  EXT-20 (28.10.2026) — posées en fin de fichier : les lignes au-dessus sont
+//  citées par LAUF-4, aucune ne bouge.
+// ------------------------------------------------------------
+/** L'écrivain Mitarbeiter ({ name, maId }), ou `null` pour un profil. Le rôle
+ *  passé fait foi ; sans rôle, la session (`verlaufAkteur`). */
+function maSchreiber(rolle, akteur) {
+  const a = verlaufAkteur() || {};
+  if (!istMaRolle(rolle) && !(!clean(rolle) && istMaRolle(a.drole))) return null;
+  return { name: clean(akteur) || clean(a.name), maId: clean(a.maId) || null };
+}
+
+/** La semaine de la case, dépliée (le magasin la garde empaquetée). */
+async function wocheLesen(weekTag) {
+  const roh = clean(weekTag) ? await sGet("plan:week:" + clean(weekTag), null) : null;
+  if (!roh || !Array.isArray(roh.blocks)) return null;
+  return roh.blocks.some((b) => b && Array.isArray(b.p)) ? unpackWeek(roh) : roh;
 }

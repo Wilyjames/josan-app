@@ -1762,6 +1762,13 @@
     "20261030250100": [
       "funktion:dokumente_entfernen(p_key text, p_ids text[], p_version bigint, p_grund text)",
       "koerper:dokumente_entfernen(p_key text, p_ids text[], p_version bigint, p_grund text)"
+    ],
+    "20261030260000": [
+      "funktion:app_state_ist_pruefung_garde()",
+      "funktion:app_state_ma_sakra_der_schicht(p_tag text, p_bi integer, p_d integer, p_id text, p_name text)",
+      "koerper:app_state_ist_pruefung_garde()",
+      "koerper:app_state_ma_sakra_der_schicht(p_tag text, p_bi integer, p_d integer, p_id text, p_name text)",
+      "trigger:app_state.trg_15z_app_state_ist_pruefung"
     ]
   }
 }
