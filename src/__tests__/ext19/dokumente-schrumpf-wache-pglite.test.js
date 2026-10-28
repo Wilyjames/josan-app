@@ -32,6 +32,8 @@ import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
 
 const MIGRATION = "20261030250000_r352_dokumente_notbremse.sql";
 const GESTE = "20261030250100_ext19_dokumente_loesch_geste.sql";
+const KOLLISION = "20261030250200_ext19_dokumente_entfernen_kollision.sql";   // 3.5.1 : la collision rendue, pas levée
+const OHNE_KOLLISION = process.env.EXT19_OHNE_KOLLISION === "1";   // banc rouge sans 250200
 const OHNE = process.env.EXT19_OHNE === "1";
 const KEY = "state:dokumente";
 const ROLLEN = ROLLEN_16.map(([r]) => r);
@@ -79,7 +81,7 @@ async function kannSchreiben(rolle, wert) {
 }
 
 beforeAll(async () => {
-  db = await r32Base(OHNE ? { ohne: [MIGRATION, GESTE] } : undefined);
+  db = await r32Base(OHNE ? { ohne: [MIGRATION, GESTE, KOLLISION] } : OHNE_KOLLISION ? { ohne: [KOLLISION] } : undefined);
   for (const [i, r] of ROLLEN.entries()) {
     const ma = r === "mitarbeiter";
     await db.query("insert into auth.users (id, email) values ($1, $2) on conflict do nothing", [uid(i), `${r}.ext19@test`]);
@@ -154,6 +156,31 @@ describe("② la geste : dokumente_entfernen retire exactement les ids nommés",
     expect(await entfernenAls("administrator", ["d1"], (await version()) - 1)).toEqual({ ok: false, grund: "kollision" });
     expect(await ids()).toEqual(L.map((d) => d.id));
     expect((await fehler(entfernenAls("administrator", []))).code).toBe("22023");
+  });
+  // 28.10.2026 · EXT-19 / 3.5.1 (Koordinator #28 13:42Z, wortlaut-532 ⑪) — la ligne qui bouge ENTRE la
+  // lecture et l'update de la geste : la convention de la maison, { ok:false, grund:'kollision' }, jamais
+  // le code de serialization_failure (PostgREST 14 rejouerait sans fin). Provoqué par un déclencheur qui
+  // saute la ligne (update → 0 ligne). ROUGE avec 20261030250100 seule (elle levait), vert avec 250200.
+  it("la ligne bouge pendant la geste → kollision rendue (pas d'exception), rien n'est écrit, drapeaux effacés", async () => {
+    const L = liste(10);
+    await setzen(db, KEY, L);
+    await db.exec(`create or replace function public.ext19_bank_springen() returns trigger language plpgsql as $$ begin return null; end $$;
+                   create trigger trg_00_ext19_bank_springen before update on public.app_state for each row
+                     when (old.key = 'state:dokumente') execute function public.ext19_bank_springen();`);
+    try {
+      await db.exec("begin");
+      try {
+        const r = await fehler(entfernenAls("administrator", ["d1"]));
+        expect(r, "aucune exception").toBeNull();
+        expect(await entfernenAls("administrator", ["d1"])).toEqual({ ok: false, grund: "kollision" });
+        const g = (await q(`select current_setting('josan.dokumente_schrumpfen_erlaubt', true) a,
+                                   current_setting('josan.dokumente_entfernen', true) b`))[0];
+        expect([g.a || "", g.b || ""]).toEqual(["", ""]);
+      } finally { await db.exec("rollback"); }
+    } finally {
+      await db.exec("drop trigger if exists trg_00_ext19_bank_springen on public.app_state; drop function if exists public.ext19_bank_springen()");
+    }
+    expect(await ids()).toEqual(L.map((d) => d.id));
   });
   it("la permission de la geste ne déborde pas : après elle, un PATCH partiel dans la même transaction est refusé", async () => {
     const L = liste(10);
@@ -268,6 +295,7 @@ describe("⑤ rejouable", () => {
   it("la migration jouée une seconde fois : une seule garde, même effet", async () => {
     await db.exec(readFileSync("supabase/migrations/" + MIGRATION, "utf8"));
     await db.exec(readFileSync("supabase/migrations/" + GESTE, "utf8"));
+    if (!OHNE_KOLLISION) await db.exec(readFileSync("supabase/migrations/" + KOLLISION, "utf8"));
     const n = await q("select count(*)::int n from pg_trigger where tgrelid = 'public.app_state'::regclass and tgname like 'trg_19_app_state_dokumente%'");
     expect(n[0].n).toBe(1);
     const L = liste(10);
