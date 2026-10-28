@@ -203,7 +203,8 @@ describe("P04 — chaque clé nommée par le code a ses lecteurs, et la carte es
     expect(invalidierungFuer({ keys: ["plan:week:KW44"] }).alle).toBe(false);
     expect(invalidierungFuer({ keys: ["state:hinweise"] }).queryKeys).toEqual([["notifications"], ["postfach"]]);
     expect(zieleFuer("state:sentinelle")).toEqual([]);
-    expect(invalidierungFuer({ keys: ["state:w2_nirgends"] }).alle).toBe(true);
+    // 28.10.2026 · EXT-31 P04 (Entscheid Koordinator #38) : une clé inconnue ne relit plus tout — sa famille ou rien ; `tout` relit tout.
+    expect(invalidierungFuer({ keys: ["state:w2_nirgends"] }).alle).toBe(false);
   });
   it("realtimeTabellen : une rafale d'événements → une invalidation par racine", () => {
     const uhr = []; const inv = [];
