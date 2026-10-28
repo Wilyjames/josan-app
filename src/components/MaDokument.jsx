@@ -46,7 +46,7 @@ import { darfZoneUnterschreiben, zonenVon } from "../lib/dokument/unterschrift.j
 import { einsaetzeDesDokuments, kontakteDerSchicht, zusatzDerSchicht } from "../lib/sakra-mappe.js";
 // 08.10.2026 · Wortlaut 513 — le nom du Bauüberwacher proposé depuis le Kasten.
 import { ansprechpartnerVorschlag } from "../lib/dokument/bauueberwacher.js";
-import { fassungUeberholt } from "../lib/dokument/fassungStand.js";
+import { fassungUeberholt } from "../lib/dokument/fassungStand.js"; import { lnMaWeiter, lnAktualisierungFordern, lnAktualisierungRefus } from "../lib/dokument/lnAktualisierung.js"; import { notificationsRepository } from "../modules/notifications/repository.js";
 import DokumentAnsicht from "../modules/dateien/components/DokumentAnsicht.jsx";
 // L5 · 01.10.2026 — le mode client (§3.5).
 import {
@@ -137,8 +137,8 @@ export default function MaDokument({
   // 08.10.2026 · Wortlaut 452 : une version que le Wochenplan a dépassée ne se
   // signe pas, ni par le Sakra ni par le client sur son appareil. Le refus dit
   // quand et par qui le plan a changé (fassungStand.js).
-  const ueberholt = useMemo(
-    () => (dokument ? fassungUeberholt(dokument, data && data.weeks, data ? data.stammdaten : undefined) : null), [data, dokument]);
+  const ueberholtRoh = useMemo(
+    () => (dokument ? fassungUeberholt(dokument, data && data.weeks, data ? data.stammdaten : undefined) : null), [data, dokument]); const [lnInformiert, setLnInformiert] = useState(""); useEffect(() => { /* R35 · 28.10.2026 (lnAktualisierung.js) : jamais d'impasse — une version plus récente non dépassée s'ouvre (c) ; sinon UNE cloche au LN-Management (b), puis la phrase (a) */ const w = nurLesen ? null : lnMaWeiter({ dokument, kette, ueberholt: ueberholtRoh, pruefe: (x) => fassungUeberholt(x, data && data.weeks, data ? data.stammdaten : undefined) }); if (!w) return undefined; if (w.art === "wechseln") { if (typeof onOeffnen === "function") onOeffnen(w.id); return undefined; } let weg = false; lnAktualisierungFordern(w.dokument, ueberholtRoh, { person, sende: (m) => notificationsRepository.sende(m) }).then((r) => { if (!weg && r && r.refus && r.refus.informiert) setLnInformiert(w.quelleId); }); return () => { weg = true; }; }, [ueberholtRoh, kette, nurLesen]); const ueberholt = ueberholtRoh && lnInformiert ? lnAktualisierungRefus(ueberholtRoh) : ueberholtRoh; // eslint-disable-line react-hooks/exhaustive-deps
   // 08.10.2026 · Wortlaut 513 — le nom proposé pour le Bauüberwacher : les
   // contacts du Zusatz et l'Ansprechpartner de la cellule du Kasten, des
   // Schichten de CE document. "" quand rien n'est connu : le champ se tape.
