@@ -68,7 +68,7 @@
 //  son audit nomme la PERSONNE — plus jamais « Administrator » par défaut,
 //  qui est un rôle et non quelqu'un (n°159). Voir `adminProtokolleLoeschen`.
 // ============================================================
-import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision } from "./storage.js";
+import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, istKollision } from "./storage.js"; import { ersetzenMitLoeschGeste } from "./dokument/loeschGeste.js";
 // 03.09.2026 — WILFRID TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
@@ -1840,7 +1840,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   let n = 0;
   const geschriebeneKeys = [];
   for (const [k, v] of plan) {
-    try { await sSet(k, v); }
+    try { await ersetzenMitLoeschGeste(k, v); }   // EXT-19 (3.5.2) : state:dokumente — la geste de suppression retire ce que la photographie n'a pas
     catch (e0) {
       // ============================================================
       //  25.09.2026 — UNE COLLISION SUR UNE CLÉ QUE LA PHOTO REMPLACE
@@ -1879,7 +1879,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       if (istKollision(e0)) {
         try {
           await sGet(k, null);          // la lecture lève la garde du n°428
-          await sSet(k, v);
+          await ersetzenMitLoeschGeste(k, v);
           e = null;
         } catch (e2) { e = e2; }
       }

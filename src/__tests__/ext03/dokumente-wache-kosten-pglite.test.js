@@ -95,7 +95,13 @@ describe("① jugées = changées (déterministe)", () => {
       expect(await verglichen(() => patchAls("teamleiter", neu)), `k=${k}`).toBe(String(k));
     }
     await setzen(db, KEY, L);
-    expect(await verglichen(() => patchAls("teamleiter", [...L.slice(0, 1199), { ...fiche(5000) }]))).toBe("2");
+    // 28.10.2026 · EXT-19 (3.5.2) : une fiche ne se retire plus par une écriture entière (Notbremse trg_19) ;
+    // seule la geste dokumente_entfernen le peut, en posant ce drapeau local. Le banc le pose comme elle,
+    // dans la même transaction : trg_16 compte toujours la retirée (née + retirée = 2), zusicherung inchangée.
+    expect(await verglichen(async () => {
+      await db.query("select set_config('josan.dokumente_schrumpfen_erlaubt', 'ja', true)");
+      return patchAls("teamleiter", [...L.slice(0, 1199), { ...fiche(5000) }]);
+    })).toBe("2");
   }, 120000);
   it("le jugement reste celui de la règle : une fiche signée réécrite parmi 1 200 est refusée, la base ne bouge pas", async () => {
     const L = liste(1200);

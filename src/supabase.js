@@ -818,7 +818,7 @@ SUPABASE_SPEICHER.setTeil = async function setTeil(key, value, erwartung, teil) 
     // « kollision » (ou ligne cachée par la RLS) : la clé entière rejoue et nomme le cas.
   }
   return SUPABASE_SPEICHER.set(key, value, erwartung);
-};
+}; SUPABASE_SPEICHER.entfernen = async function entfernen(key, ids, erwartung, grund) { if (!DOK_TEIL_SCHLUESSEL.test(key)) throw new Error("entfernen : clé non admise " + key); const { data, error, status } = await supabase.rpc("dokumente_entfernen", { p_key: key, p_ids: ids, p_version: erwartung && erwartung.v != null ? erwartung.v : null, p_grund: grund || null }); if (error) throw mitStatus(error, status); return data || { ok: false, grund: "leer" }; }; SUPABASE_SPEICHER.dokSetzen = async function dokSetzen(key, dok, version) { if (!DOK_TEIL_SCHLUESSEL.test(key)) throw new Error("dokSetzen : clé non admise " + key); const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: JSON.stringify(dok), p_version: version }); if (error) throw mitStatus(error, status); return data || { ok: false, grund: "leer" }; };   // EXT-19 (3.5.2, ligne neutre : liens LAUF 4 citent ce fichier par ligne) — `entfernen` : la geste de suppression (RPC dokumente_entfernen, 250100 ; la Notbremse trg_19 refuse tout autre retrait) ; `dokSetzen` : le rejeu de la file pour state:dokumente, fiche par fiche, sans repli sur l'écriture entière
 /** Banc : la porte comme au premier appel. */
 SUPABASE_SPEICHER._dokTeilFuerBank = () => { dokTeilTuerFehlt = false; };   // propriété, pas `export` (fin du fichier jouée par des bancs)
 
@@ -900,8 +900,8 @@ async function pufferGet(key, frisch, opts) {
   return r;
 }
 // Notre propre écriture devient la valeur connue à sa nouvelle version : la vue
-// suivante ne retélécharge pas ce que cet onglet vient d'envoyer. (setTeil : la
-// liste de l'onglet, dont la relecture normalisée est celle du serveur.)
+// suivante ne retélécharge pas ce que cet onglet vient d'envoyer. EXT-19/EXT-18 (3.5.2) : SAUF après `setTeil` — la liste de
+// l'onglet périmée empoisonnait le tampon sous la version neuve (Vorfall 578 → 451) ; après setTeil le tampon est VIDÉ.
 for (const name of ["set", "setTeil"]) {
   const echt = SUPABASE_SPEICHER[name];
   SUPABASE_SPEICHER[name] = async function (key, value, ...rest) {
@@ -909,7 +909,7 @@ for (const name of ["set", "setTeil"]) {
     p.delete(key);
     laufend.delete(key);
     const r = await echt.call(this, key, value, ...rest);
-    if (r && r.version != null && typeof value === "string" && value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value, version: r.version });
+    if (name === "set" && r && r.version != null && typeof value === "string" && value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value, version: r.version });
     return r;
   };
 }
