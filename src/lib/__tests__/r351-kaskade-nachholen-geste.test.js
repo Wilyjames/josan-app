@@ -16,7 +16,6 @@
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
 
 const sitzung = new Map();
 vi.stubGlobal("sessionStorage", { getItem: (k) => (sitzung.has(k) ? sitzung.get(k) : null), setItem: (k, v) => { sitzung.set(k, String(v)); }, removeItem: (k) => sitzung.delete(k) });
@@ -61,7 +60,7 @@ describe("R3.5.1 · Kaskaden-Reprise erst mit Geste, einmal je Sitzung", () => {
   });
 
   it("⑤ OfflineLeiste startet die Reprise nicht mehr beim Öffnen", () => {
-    const quelle = fs.readFileSync(path.resolve(process.cwd(), "src/components/OfflineLeiste.jsx"), "utf8");
+    const quelle = fs.readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8");
     // Ohne Fix : `kaskadenNachholen();` ruft `baustelleKaskadenWiederaufnehmen()` direkt im Mount-Effekt.
     const def = quelle.match(/const kaskadenNachholen = \(\) => ([^\n]*)/);
     expect(def && def[1]).toMatch(/kaskadenVormerken\(/);
