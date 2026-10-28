@@ -113,10 +113,15 @@ describe("n°307 UNIT — dispoEintragFaellig", () => {
     expect(e.grund).toBe("fremde_sitzung");
   });
 
-  it("l'ABSENCE passe avant tout : une inscription refusée se rattrape au tour suivant", () => {
+  it("l'ABSENCE passe avant tout : une inscription refusée se rattrape à la session suivante (R3.4 : pas à chaque vue)", () => {
     const e = dispoEintragFaellig({ email: "neu@josan.de", drole: "fuhrpark", dispoProfiles: ANNUAIRE, zuletzt: "fuhrpark" });
-    expect(e.schreiben).toBe(true);
-    expect(e.grund).toBe("neu");
+    expect(e.schreiben).toBe(false);
+    expect(e.grund).toBe("versucht");
+    const n = dispoEintragFaellig({ email: "neu@josan.de", drole: "fuhrpark", dispoProfiles: ANNUAIRE, zuletzt: null });
+    expect(n.schreiben).toBe(true);
+    expect(n.grund).toBe("neu");
+    const w = dispoEintragFaellig({ email: "neu@josan.de", drole: "fuhrpark", dispoProfiles: ANNUAIRE, zuletzt: "lohn" });
+    expect(w.schreiben).toBe(true);
   });
 
   it("la fiche n'efface RIEN de ce qui s'y trouvait : nom, téléphone, anniversaire", () => {

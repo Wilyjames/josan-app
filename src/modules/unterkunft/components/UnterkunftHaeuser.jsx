@@ -14,7 +14,7 @@ import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // échéance (§5D) tient le mois, le versement entre par elle.
 import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
 import { aufenthaltRepository, aufenthaltKuenftig } from "../aufenthaltEntfernen.js";
-import { unterkunftMitVertragAnlegen } from "../anlegenMitVertrag.js";
+import { unterkunftMitVertragAnlegen, vertragZurFiche } from "../anlegenMitVertrag.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -249,7 +249,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   const anlegen = async () => {
     try {
       // R34 · U4 : la maison ET son bail, quand la fiche en décrit un.
-      const { vertrag } = await unterkunftMitVertragAnlegen(form, akteur);
+      const { vertrag, vertragFehler } = await unterkunftMitVertragAnlegen(form, akteur);
+      if (vertragFehler) { toast && toast(`${tt("Unterkunft angelegt — Vertrag NICHT angelegt:")} ${vertragFehler}`, "err"); return; }
       setForm(FORM_LEER);
       toast && toast(tt("Unterkunft angelegt ✓") + (vertrag ? " · " + tt("Vertrag angelegt ✓") : ""));
     } catch (e) { toast && toast(e.message, "err"); }
@@ -353,8 +354,11 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     if (!Object.keys(patch).length) { setAendern(null); toast && toast(tt("Nichts geändert")); return; }
     try {
       await unterkunftRepository.aendern(aendern.id, patch, akteur);
+      // R34 · U4′ : la fiche corrigée qui décrit un bail le pose, une fois.
+      const vertrag = await vertragZurFiche(u, aendern, akteur, vertraege);
       setAendern(null);
-      toast && toast(tt("Unterkunft geändert ✓") + " · " + Object.keys(patch).length + " " + tt("Feld(er)"));
+      toast && toast(tt("Unterkunft geändert ✓") + " · " + Object.keys(patch).length + " " + tt("Feld(er)")
+        + (vertrag && !vertraege.some((x) => x && x.id === vertrag.id) ? " · " + tt("Vertrag angelegt ✓") : ""));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   // ============================================================

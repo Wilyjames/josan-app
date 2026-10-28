@@ -11,6 +11,7 @@ import { tagNachweisbar, tagGeplant } from "../../../lib/tagMarken.js";
 import { lnBaustellenboxen, lnManagementListe } from "../management.js";
 import { baustellenDerWoche } from "../rechnung.js";
 import { postfachLn, postfachBaustellen } from "../../dateien/logic.js";
+import { computeWeek } from "../../../lib/woche.js";
 
 function block(titel, { leer }) {
   const b = emptyBlock();
@@ -31,9 +32,13 @@ describe("R34 · W1 — une ligne vide du plan n'est pas un jour à prouver", ()
     expect(tagGeplant(leer.days[0])).toBe(true);
     expect(tagNachweisbar(leer, 0)).toBe(false);
     expect(tagNachweisbar(WOCHE.blocks[0], 0)).toBe(true);
-    // une heure SANS personne, ou une personne SANS heure : à prouver
+    // une heure sans poste prévu : à prouver ; une personne, même sans heure : à prouver
     const nurZeit = block("X", { leer: true }); nurZeit.days[0].uhrzeit = "06:00-14:00";
     expect(tagNachweisbar(nurZeit, 0)).toBe(true);
+    // W1-Rest (Retest 3.4, KW45 « Musterstadt ») : une heure ET des postes prévus,
+    // mais personne dessus — une demande, pas un travail à prouver.
+    const muster = block("X", { leer: true }); muster.days[0].uhrzeit = "06:00-14:00"; muster.pers[0].perDay[0].funktion = "100";
+    expect(tagNachweisbar(muster, 0)).toBe(false);
     const nurMa = block("X", { leer: true }); nurMa.pers[0].perDay[0].gemeldet = "M02 Emre Kaya";
     expect(tagNachweisbar(nurMa, 0)).toBe(true);
   });
@@ -50,5 +55,14 @@ describe("R34 · W1 — une ligne vide du plan n'est pas un jour à prouver", ()
     expect(postfachLn(WOCHE, 1, {}).tage).toEqual([]);
     expect(postfachLn(WOCHE, 0, {}).tage.length).toBe(2);
     expect(postfachBaustellen([WOCHE]).some((x) => /Mannheim/.test(JSON.stringify(x)))).toBe(false);
+  });
+
+  it("W1-Rest · Wochenbilanz et compteur lnb : les lignes Musterstadt (heure et postes, personne dessus) ne comptent pas", () => {
+    const muster = Array.from({ length: 3 }, () => { const b = block("Musterstadt", { leer: true }); for (const d of [0, 1]) { b.days[d].uhrzeit = "07:00-15:00"; b.pers[0].perDay[d].funktion = "100"; } return b; });
+    const w = { ...WOCHE, blocks: [WOCHE.blocks[0], ...muster] };
+    const S = computeWeek(w);
+    expect(S.bstTage).toBe(2);
+    expect(S.oLN).toBe(2);
+    expect(lnManagementListe(w).length).toBe(2);
   });
 });

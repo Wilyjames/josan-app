@@ -5172,9 +5172,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2093)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2448)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:2093",
+   "torOrt": "src/lib/baustelleCascade.js:2448",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Wilfrid Nya"
@@ -5226,7 +5226,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:2093",
+     "zeile": "src/lib/baustelleCascade.js:2448",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -5234,7 +5234,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:841",
+     "zeile": "src/lib/baustelleCascade.js:1168",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -5244,7 +5244,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:844",
+     "zeile": "src/lib/baustelleCascade.js:951",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "Rejouer le geste juste après un premier passage réussi ne trouve plus de candidat (ils ont déjà été retirés de tous les magasins scannés) : la porte rend { namen:[], kaesten:0, bereiche:0, dateien:0 } sans écrire de seconde ligne de journal ni de second backup.",
@@ -5254,7 +5254,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:111",
+     "zeile": "src/lib/baustelleCascade.js:112",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "baustelle_geloescht (ou baustelle_teilweise_geloescht si une branche a échoué ou si l'état des tables est inconnu)",
@@ -5326,9 +5326,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2093)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2448)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:2093",
+   "torOrt": "src/lib/baustelleCascade.js:2448",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Marek Wolf",
@@ -5339,7 +5339,7 @@
      "filter": {
       "key": "eq.backup:admin_reset:latest"
      },
-     "quelle": "src/lib/baustelleCascade.js:2129"
+     "quelle": "src/lib/baustelleCascade.js:2484"
     }
    },
    "erwartet": {
@@ -5363,7 +5363,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:2098",
+     "zeile": "src/lib/baustelleCascade.js:2453",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
@@ -5413,9 +5413,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2093)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2448)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:2093",
+   "torOrt": "src/lib/baustelleCascade.js:2448",
    "eingabe": {
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-27|master|passage|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
@@ -5428,7 +5428,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: backup:admin_reset:latest",
       "quelle": "src/supabase.js:375",
-      "clefQuelle": "src/lib/baustelleCascade.js:2129"
+      "clefQuelle": "src/lib/baustelleCascade.js:2484"
      },
      {
       "was": "état final",
@@ -5458,14 +5458,14 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:2129",
+     "zeile": "src/lib/baustelleCascade.js:2484",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:375",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: backup:admin_reset:latest",
-      "clefQuelle": "src/lib/baustelleCascade.js:2129"
+      "clefQuelle": "src/lib/baustelleCascade.js:2484"
      },
      "endzustand": "Pas un objet versionné : la liste de candidats est recalculée en lecture à chaque appel depuis les magasins réels ; un second onglet ouvert avant le passage verrait le même effet que `doppel` ci-dessus, pas une collision de version nommée (aucun champ `version` n'est comparé dans ce chemin)."
     }
@@ -14212,9 +14212,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2093)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:2448)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:2093",
+   "torOrt": "src/lib/baustelleCascade.js:2448",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Wilfrid Nya",
@@ -14225,7 +14225,7 @@
      "filter": {
       "key": "eq.backup:admin_reset:latest"
      },
-     "quelle": "src/lib/baustelleCascade.js:2129"
+     "quelle": "src/lib/baustelleCascade.js:2484"
     }
    },
    "erwartet": {
@@ -14249,7 +14249,7 @@
      "porte": "baustelleCascade.verwaisteBaustellendatenBereinigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/baustelleCascade.js:2098",
+     "zeile": "src/lib/baustelleCascade.js:2453",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
