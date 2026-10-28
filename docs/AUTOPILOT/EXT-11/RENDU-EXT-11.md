@@ -45,3 +45,34 @@ Nicht korrigiert, nur festgehalten: die Tab-Beschriftungen und der Gruß stehen 
 Ohne Chromium im Container sagt die Bank das und wird übersprungen.
 
 Ergebnisse unverändert, keine Geschäftslogik berührt. `src/legacy/App.jsx` 22 520 und `src/styles.js` 21 440 Zeilen, wie vorher.
+
+## Nachtrag 28.10.2026 — Koordinator-Antworten und Tablet (768 px)
+
+**wortlaut-442.** Die Bank war auf `ext/ma-mobil` rot, und zwar durch mich. Die Angabe
+„auf der Basis identisch rot“ in RENDU df9a5630 war falsch: Auf `0440fc7d` ist sie grün.
+Ursache: Mein Kommentar *hinter* `.dka-liste:has(.dka-pad){…}` klebte für den Regex-Leser
+der Bank am Selektor der Folgeregel `.table-scroll.mv-journal-wrap`. Alle EXT-11-Kommentare
+stehen jetzt *im* Deklarationsblock. Vermerk im Kommentar: „Ausnahme genehmigt,
+Koordinator 28.10.2026“.
+
+**Tablet 768×1024** (gleiche Sonden, `EXT11_FENSTER=768x1024`). Ohne Rolle, CLS 0.
+Abgrenzung zu `fix/r34-tablet` (Touch-Ziele in `.maapp` und Satz-Matrix): Deren
+`TABLET_CSS` habe ich zur Messung eingespielt (`EXT11_CSS`), aber nicht übernommen.
+
+| # | 768 px vorher | nachher (auch mit `TABLET_CSS`) | Korrektur (`src/styles.js`, zeilenneutral) |
+|---|---|---|---|
+| T① | Art-Wahl 776 px, Modale 754 | 754 | l.1308: `.modal>.jw.inp` in `calc(100% - 44px)` |
+| T② | Toast 966–1006, Tab-Leiste ab 979 | 904–944 | l.171: `.app-bg:has(.maapp>.tabbar)>.toasts` über der Leiste |
+| T③ | „Unterschrift speichern“ bei 779 in einer 400-px-Box (962/400) | 962/962, Knopf getroffen | l.20229: dieselbe genehmigte Ausnahme im Block ≥ 621 px |
+| T⑤ | Tab-Namen gekürzt: „Stunden“ 50/39 px, „Material“, „Anträge“ (Leiste 520 px, `padding:0 var(--sp-4)`) | ganz | l.19591: `padding:0 var(--sp-1)` |
+| ④ | Meldung frei (699–737, Knopfreihe ab 755) | — | — |
+
+**Offen (FRAGE, nicht angefasst):**
+- Bei 768 px stehen viele Texte in 9–10 px (Heute 56, Profil 77 Elemente unter 12 px),
+  weil die Telefon-Typografie dort nicht mehr greift. `fix/r34-tablet` schreibt „Nach 3.2:
+  KEINE Schrift- und keine globale Größenänderung“.
+- Mit `TABLET_CSS` bleiben die drei Social-Links im Profil (`a.soc`, 39 px) unter 44 px;
+  `a` ohne `.linkbtn`/`.btn-wa` fällt durch die Ziel-Liste von `src/styles/tablet.js`.
+
+Captures: `tablet-avant/`, `tablet-apres/`. Bank: dieselbe Datei, jetzt 390 und 768 px
+(15 Tests; ohne die Tablet-Korrekturen 4 rot).
