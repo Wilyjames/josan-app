@@ -33,7 +33,7 @@ describe("R35 · U4-Altbestand — le bail de la fiche se montre, et ne se pose 
   });
 
   // La maison d'avant U4′ : posée dans le magasin AVEC son bail en fiche, sans contrat.
-  const altbestand = async () => { const { id: _id, ...f } = ALT; return unterkunftRepository.anlegen(f, "banc"); };
+  const altbestand = async () => unterkunftRepository.anlegen({ ...ALT, id: undefined }, "banc");
 
   it("« Als Vertrag übernehmen » pose UNE ligne, clef uk-anlage:<hausId> ; deux clics, toujours une", async () => {
     const u = await altbestand();
