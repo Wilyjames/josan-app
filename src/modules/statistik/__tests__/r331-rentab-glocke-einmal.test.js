@@ -40,7 +40,7 @@ describe("R3.3.1 · rentab : les alarmes sonnent une fois", () => {
 
   it("② WirtschaftCockpit passe par le lot, plus d'envoi avis par avis", () => {
     const WC = fs.readFileSync(path.resolve(process.cwd(), "src/modules/statistik/components/WirtschaftCockpit.jsx"), "utf8");
-    expect(WC).toContain("}); alarmGlockenSenden(lot, notificationsRepository);");
+    expect(WC).toContain("}); alarmGlockenVormerken(lot, notificationsRepository);");   // R3.5 : au premier geste, par le même envoi
     expect(WC).toContain("lot.push({\n          id: `stat-alarm:${drole}:${a.typ}:");
     expect(WC).not.toMatch(/for \(const drole of STATISTIK_ALARM_EMPFAENGER\)\s*notificationsRepository\.sende\(/);
   });
