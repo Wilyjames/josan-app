@@ -10,7 +10,7 @@ export const BELEG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 
 export const KONTO = { lohn: "p-rolle-lohn@josan-test.invalid", chefin: "p-rolle-chefin@josan-test.invalid", mitarbeiter: "p-rolle-mitarbeiter@josan-test.invalid", einsatzleiter: "p-rolle-einsatzleiter@josan-test.invalid", ...Object.fromEntries(Array.from({ length: 15 }, (_, i) => { const n = String(i + 1).padStart(2, "0"); return ["m" + n, `p-vt2609-m${n}@josan-test.invalid`]; })) };
 export const GERAET = { desktop: { width: 1280, height: 900 }, telefon: { width: 390, height: 844 } };
 
-export async function oeffnen(rolle, geraet = "desktop") {
+export async function oeffnen(rolle, geraet = "desktop", { uhr = null } = {}) {
   if (!process.env.JOSAN_V10_KAMPAGNE_PASSWORT) throw new Error("BLOQUÉ: JOSAN_V10_KAMPAGNE_PASSWORT fehlt");
   const browser = await chromium.launch();
   const ctxOpt = { viewport: GERAET[geraet], colorScheme: "light", locale: "de-DE",
@@ -30,6 +30,14 @@ export async function oeffnen(rolle, geraet = "desktop") {
   if (!r.lebt) { await browser.close(); throw new Error(`Anmeldung ${rolle} nicht offen: ${r.zustand} · ${r.grund}`); }
   await page.waitForSelector("nav.side-nav, nav", { timeout: 60000 }).catch(() => {});
   await page.waitForTimeout(2500);
+  // RETEST 3.5.2 (c): erst echt angemeldet, dann die Uhr des Browsers gestellt und neu geladen
+  // (nur der Client; der Server behält seine Zeit). Mit gestellter Uhr VOR der Anmeldung hält die Sitzung nicht.
+  if (uhr) {
+    await page.clock.install({ time: new Date(uhr) });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForSelector("nav.side-nav, nav", { timeout: 60000 }).catch(() => {});
+    await page.waitForTimeout(4000);
+  }
   return { browser, ctx, page };
 }
 
