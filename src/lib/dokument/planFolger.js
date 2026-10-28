@@ -87,7 +87,6 @@ import { letzterStand } from "../lnwStand.js";
 import { einmalJeTab } from "./einmalJeTab.js";
 import { isoDay } from "../dates.js";
 import { sKopf } from "../storage.js";
-import { planFolgerEntscheidMelden } from "./planFolgerEntscheid.js";
 import { hatRecht, rechteGeladen } from "../rechte.js";
 import { koepfeFuerPlanFolger } from "./koepfe.js";
 import { nachfuehrenLetzte } from "./ablage.js";
@@ -356,15 +355,14 @@ const kopfMarke = (k) => (k && typeof k === "object" && (k.v != null || k.am) ? 
 export const darfPlanFolgen = (drole) => !rechteGeladen() || !String(drole || "").trim() || hatRecht("plan.write", String(drole).trim());
 
 export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen } = {}) {
-  if (!darf(String(wer || "").split("|")[0])) { planFolgerEntscheidMelden(false); return { ...leereBilanz(), ohneRecht: true }; }
+  if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null]))) : null;
   const schluessel = PLANFOLGER_GERAET_KEY + String(wer || "");
   const vorher = kopfMarke(await ruhigAsync(kopf));
   const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;
-  if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) { planFolgerEntscheidMelden(false); return { ...leereBilanz(), geraetUebersprungen: true }; }
-  const aufKoepfen = koepfeAbgleich(ablage);   // lance la lecture des têtes AVANT d'annoncer : le menu la partage
-  planFolgerEntscheidMelden(true);
+  if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) return { ...leereBilanz(), geraetUebersprungen: true };
+  const aufKoepfen = koepfeAbgleich(ablage);   // reprend une lecture fraîche des têtes (menu), sinon la lance (koepfe.js)
   const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von });
   const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;
   const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;

@@ -25,6 +25,7 @@ const { setSchreibRechteAktuell } = await import("../../roles.js");
 const { dokumentAblage, DOKUMENTE_KEY } = await import("../ablage.js");
 const { planFolgenAufGeraet, PLANFOLGER_REGEL } = await import("../planFolger.js");
 const { _einmalJeTabVergessen } = await import("../einmalJeTab.js");
+const { _koepfeVergessen } = await import("../koepfe.js");
 const { demoData } = await import("../../demoData.js");
 
 const data = demoData();
@@ -58,6 +59,7 @@ beforeEach(async () => {
 const oeffne = async (lager, { d = data, wer = "master|a@b", k = kopf, ablage } = {}) => {
   const g = ablage ? { a: ablage, z: { n: 0 } } : gezaehlt();
   _einmalJeTabVergessen();
+  _koepfeVergessen();   // R3.5 · 28.10.2026 : chaque ouverture = un chargement de page (la lecture partagée des têtes naît vide)
   const b = await planFolgenAufGeraet(d, { ablage: g.a, von: "Test", wer, kopf: k, lager });
   return { b, n: g.z.n };
 };

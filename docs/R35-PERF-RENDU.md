@@ -96,3 +96,39 @@ davon ≈ 58 % `tabellen` (Anteil wie Staging), plus **3 Tage `state:eventlog_ar
 - **Offen**: Bestätigung auf Staging nach Deploy von 3.4 (Écran-Test: lnb öffnet LNW-Vorbereitung → 0 Nicht-GET).
   Kein neuer Code in (3).
 
+## Zusatz (Koordination 02:36Z): Menü-Köpfe ohne Warten, planFolger beim Start ohne Pause
+
+- **Geteilte Lesung ohne Warten** (`koepfe.js`): Jede Köpfe-Lesung wird gemerkt (`TEILEN_MS` = 5 s, gelöscht durch jede
+  Schreibung von `state:dokumente` auf diesem Gerät). Der planFolger übernimmt eine frische Lesung, und das Menü
+  übernimmt bei seiner **ersten** Lesung die des planFolgers. Seine weiteren Lesungen (Echtzeit, Invalidierung) lesen
+  neu. Die Wartelogik der Entscheidung (`planFolgerEntscheid.js`, fc84600a2 / (1)) ist entfernt.
+- **planFolger beim Start ohne 2-s-Pause** (App.jsx, zeilenneutral): `},planFolgerSigRef.current===null?0:2000);`.
+  Nach dem ersten Lauf bleibt die 2-s-Entprellung für Plan-Schreibungen.
+- **Restrisiko, benannt:** Ein planFolger-Lauf innerhalb von 5 s nach einer Menü-Lesung vergleicht auf einem Stand,
+  den ein **anderes** Gerät inzwischen geändert haben kann. Das schadet nicht, weil Schreibungen über `nachfuehren`
+  laufen (Relecture, CAS) und Geburten deterministische IDs haben.
+- **Tests:**
+  - r34-koepfe-teilen-mit-planfolger (neu gefasst, 7 Fälle; ① und ⑦ rot ohne Korrektur).
+  - r34-planfolger-geraet-ueberspringt: Jede Öffnung setzt die geteilte Lesung zurück, wie ein Seitenaufruf
+    (datierter Kommentar).
+  - 466 verwandte Dateien grün; Kette und Build grün.
+
+Bank in Prod-Größe; je Zelle Menü s / Ruhe s / MB. „vorher“ = (1) `698f84af8`, „nachher“ = dieser Commit.
+
+| Profil | vorher 1. Start | nachher 1. Start | vorher 2. Start | nachher 2. Start |
+|---|---|---|---|---|
+| master | 2.7 / 6.8 / 2.2 | 2.6 / 5.6 / 2.2 | 2.4 / 6.1 / 2.2 | 2.4 / 5.0 / 2.2 |
+| chefin | 2.6 / 6.8 / 2.2 | 2.6 / 5.7 / 2.2 | 2.4 / 6.1 / 2.2 | 2.4 / 5.0 / 2.2 |
+| teamleiter | 2.7 / 6.7 / 2.2 | 2.6 / 5.7 / 2.2 | 2.3 / 5.8 / 2.2 | 2.3 / 4.8 / 2.2 |
+| einsatzleiter | 2.7 / 6.5 / 2.2 | 2.6 / 5.6 / 2.2 | 2.3 / 4.5 / 0.4 | 2.2 / 4.5 / 0.4 |
+| lnb | 2.7 / 6.5 / 2.2 | 2.6 / 5.6 / 2.2 | 2.4 / 5.9 / 2.2 | 2.4 / 5.0 / 2.2 |
+| qm | 2.7 / 5.8 / 2.2 | 2.6 / 5.4 / 2.2 | 2.4 / 5.5 / 2.2 | 2.4 / 5.2 / 2.2 |
+
+- Die Köpfe-Lesung beginnt jetzt bei ≈ 2,6–2,9 s statt ≈ 4,5–5 s.
+- 2. Start der LN-Profile: 4,8–5,2 s, also **am Ziel (≤ 5 s ± 0,2)**. 1. Start: **5,4–5,7 s, Ziel knapp verfehlt.**
+  Die Köpfe-Lesung (1,8 MB) dauert in der Bank ≈ 2,4 s: 0,9 s Bandbreite, der Rest ist Serverzeit plus die
+  gleichzeitigen Boot-Anfragen.
+- Nächster Hebel: Köpfe aus dem Spiegel `ausgangsdokumente` statt aus dem jsonb von `app_state` lesen. Das kommt mit
+  der Lese-Umstellung auf Tabellen (Deploy/EXT).
+- 0 Schreibungen ohne Geste.
+
