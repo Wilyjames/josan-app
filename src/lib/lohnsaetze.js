@@ -460,7 +460,7 @@ const kollisionWegen = (m, ursache) => {
  *  par tous les profils qui lisent `mitarbeiter`. Une panne ne se troque pas
  *  contre une fuite. */
 async function fichenZuerst(basis, neuSd) {
-  if (nichtJetzt(RECHT_FICHEN)) return;   // refusé, ou recul pas écoulé : on ne redemande pas maintenant
+  if (nichtJetzt(RECHT_FICHEN)) return; { const akt = verlaufAkteur() || {}; if (!fichenServerLesbar(akt.drole, akt.droles)) return; }   // refusé, ou recul pas écoulé : on ne redemande pas maintenant ; R353 · 28.10 (Staging 3.5.1, lohn : 2× 403 beim Anlegen/Bearbeiten einer Büro-Fiche) : die Garde des Lesewegs (W3) auch hier, gleiche Rollen (Akteur, ohne Profil urteilt der Server) — ohne `mitarbeiter.write` keine Frage an die Lignes, der Geste geht weiter (der Block gewinnt, `fichenAbgleichen` zieht nach)
   const d = stammdatenUnterschied(basis, neuSd);
   const geaendert = d.geaendert.map((z) => String(z.ref));
   const register = neuSd && neuSd.austritte && typeof neuSd.austritte === "object" ? neuSd.austritte : {};
