@@ -18,7 +18,6 @@ import { describe, it, expect, beforeEach } from "vitest";
 const { MEM, setDemo } = await import("../../storage.js");
 const { setVerlaufAkteur } = await import("../../verlauf.js");
 const { setSchreibRechteAktuell, ALLE_PROFILE } = await import("../../roles.js");
-const { setRechteProfil } = await import("../../rechte.js");
 const { setRechteZeilen, DROLE_ZU_ROLLE } = await import("../../rechteSpeicher.js");
 const { dokumentAblage } = await import("../ablage.js");
 const { planFolgenAufGeraet, darfPlanFolgen } = await import("../planFolger.js");
@@ -47,7 +46,7 @@ beforeEach(() => {
 
 describe("R3.5 · planFolger seulement avec le droit d'écrire le plan", () => {
   it("① sans plan.write : porte non touchée, rien retenu, « saute » annoncé", async () => {
-    tabelle(); setRechteProfil("qm");
+    tabelle();
     const { a, z } = gezaehlt(); const lager = lagerNeu();
     const b = await planFolgenAufGeraet(data, { ablage: a, von: "T", wer: "qm|q@x", kopf, lager });
     expect(z.n).toBe(0);
@@ -58,7 +57,7 @@ describe("R3.5 · planFolger seulement avec le droit d'écrire le plan", () => {
   });
 
   it("② avec plan.write : passage comme avant", async () => {
-    tabelle(); setRechteProfil("lnb");
+    tabelle();
     const { a, z } = gezaehlt();
     const b = await planFolgenAufGeraet(data, { ablage: a, von: "T", wer: "lnb|l@x", kopf, lager: lagerNeu() });
     expect(z.n).toBeGreaterThan(0);
@@ -66,7 +65,7 @@ describe("R3.5 · planFolger seulement avec le droit d'écrire le plan", () => {
   });
 
   it("③ table pas encore lue : passage comme avant", async () => {
-    setRechteZeilen(null); setRechteProfil("qm");
+    setRechteZeilen(null);
     const { a, z } = gezaehlt();
     await planFolgenAufGeraet(data, { ablage: a, von: "T", wer: "qm|q@x", kopf, lager: lagerNeu() });
     expect(z.n).toBeGreaterThan(0);
@@ -74,9 +73,22 @@ describe("R3.5 · planFolger seulement avec le droit d'écrire le plan", () => {
 
   it("④ les profils sans plan.write", () => {
     tabelle();
-    const ohne = ALLE_PROFILE.filter((p) => { setRechteProfil(p); return !darfPlanFolgen(); }).sort();
+    const ohne = ALLE_PROFILE.filter((p) => !darfPlanFolgen(p)).sort();
     expect(ohne).toEqual(["fahrgemeinschaft", "lohn", "mitarbeiter", "projektmanager", "qm", "statistiker", "unterkunft", "verwaltung"].filter((p) => ALLE_PROFILE.includes(p)).sort());
     expect(Object.keys(DROLE_ZU_ROLLE).length).toBeGreaterThan(10);
-    setRechteZeilen(null); setRechteProfil(null);
+    expect(darfPlanFolgen(""), "profil inconnu : comme avant").toBe(true);
+    setRechteZeilen(null);
+  });
+
+  it("⑥ le profil vient de `wer` : la coque le passe (drole|compte), le profil par défaut n'est pas posé", async () => {
+    const fs = await import("node:fs"); const path = await import("node:path"); const process = (await import("node:process")).default;
+    const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    expect(APP).toContain('const wer=session.drole+"|"+(account?.email||"");');
+    expect(APP).toContain("planFolgenAufGeraet(data,{ablage:dokumentAblage,von,wer})");
+    tabelle();
+    const { a, z } = gezaehlt();
+    await planFolgenAufGeraet(data, { ablage: a, von: "T", wer: "einsatzleiter|e@x", kopf, lager: lagerNeu() });
+    expect(z.n, "einsatzleiter a plan.write : il passe (ROUGE avec le profil par défaut de rechte.js)").toBeGreaterThan(0);
+    setRechteZeilen(null);
   });
 });

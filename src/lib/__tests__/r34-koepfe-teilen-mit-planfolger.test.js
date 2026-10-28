@@ -3,8 +3,10 @@
 //  CATALOGUE DU planFolger : UNE SEULE LECTURE AU 1er DÉMARRAGE.
 //  Bank : profils LN, 1er démarrage 16,2 Mo (têtes + catalogue) contre 8,4 Mo
 //  avant. La première lecture des têtes attend la décision du planFolger :
-//   ① il passe → têtes dérivées du catalogue (lu une fois), aucun RPC
-//     (ROUGE SANS LE CORRECTIF : RPC + catalogue) ;
+//   ① il passe → la lecture des têtes du planFolger sert aussi le menu : UN
+//     RPC en tout, catalogue non lu (ROUGE SANS LE CORRECTIF : deux lectures).
+//     R3.5 · 28.10.2026 : le planFolger compare sur les têtes ; avant (R3.4)
+//     ce cas dérivait les têtes du catalogue entier lu par le planFolger ;
 //   ② il saute → RPC, catalogue non lu ;
 //   ③ rien dit dans la borne → RPC ; une décision qui arrive pendant l'attente la débloque ;
 //   ④ les lectures suivantes de la session → RPC, sans attendre ;
@@ -50,15 +52,16 @@ const RPC_OK = { data: { liste: ROH.map((d) => ({ id: d.id, vorlage: d.vorlage, 
 const katalogGelesen = () => W.gets.filter((k) => k === "state:dokumente").length;
 
 describe("R3.4 · têtes du menu et catalogue du planFolger", () => {
-  it("① le planFolger passe : les têtes viennent du catalogue, pas de RPC", async () => {
+  it("① le planFolger passe : sa lecture des têtes sert le menu, un seul RPC", async () => {
     const { K, E } = await aufbauen();
     W.legen("state:dokumente", ROH); rpcLog.antwort = RPC_OK;
+    const pf = K.koepfeFuerPlanFolger();
     E.planFolgerEntscheidMelden(true);
     const r = await K.dokumenteKoepfe({ warteMs: 50 });
+    expect(await pf).toBe(r);
     expect(r[0].felder).toEqual({ anr: "A" });
-    expect(r[0].tabellen ?? null).toBeNull();
-    expect(rpcLog.aufrufe).toEqual([]);
-    expect(katalogGelesen()).toBe(1);
+    expect(rpcLog.aufrufe).toEqual(["dokumente_koepfe_lesen"]);
+    expect(katalogGelesen()).toBe(0);
   });
 
   it("② le planFolger saute : RPC, catalogue non lu", async () => {
@@ -78,22 +81,23 @@ describe("R3.4 · têtes du menu et catalogue du planFolger", () => {
     const b = await aufbauen();
     W.legen("state:dokumente", ROH); rpcLog.aufrufe = []; rpcLog.antwort = RPC_OK;
     const p = b.K.dokumenteKoepfe({ warteMs: 10000 });
-    setTimeout(() => b.E.planFolgerEntscheidMelden(true), 20);
+    setTimeout(() => { b.K.koepfeFuerPlanFolger(); b.E.planFolgerEntscheidMelden(true); }, 20);
     await p;
-    expect(rpcLog.aufrufe).toEqual([]);
-    expect(katalogGelesen()).toBe(1);
+    expect(rpcLog.aufrufe).toEqual(["dokumente_koepfe_lesen"]);
+    expect(katalogGelesen()).toBe(0);
   });
 
   it("④ les lectures suivantes : RPC, sans attendre", async () => {
     const { K, E } = await aufbauen();
     W.legen("state:dokumente", ROH); rpcLog.antwort = RPC_OK;
+    K.koepfeFuerPlanFolger();
     E.planFolgerEntscheidMelden(true);
     await K.dokumenteKoepfe({ warteMs: 50 });
     const t0 = Date.now();
     await K.dokumenteKoepfe({ warteMs: 5000 });
     expect(Date.now() - t0).toBeLessThan(1000);
-    expect(rpcLog.aufrufe).toEqual(["dokumente_koepfe_lesen"]);
-    expect(katalogGelesen()).toBe(1);
+    expect(rpcLog.aufrufe).toEqual(["dokumente_koepfe_lesen", "dokumente_koepfe_lesen"]);
+    expect(katalogGelesen()).toBe(0);
   });
 
   it("⑤ planFolgenAufGeraet annonce sa décision", async () => {
