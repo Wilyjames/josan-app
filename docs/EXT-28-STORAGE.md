@@ -153,3 +153,89 @@ Diese Funktionen hängen inzwischen nicht mehr nur am `else true`. Seit der W4-D
 4. **KV-Bytes durch Zeiger ersetzen** (W4 Schritt 8): Das liegt außerhalb von EXT-28, weil nichts gelöscht wird. Bestätigen?
 5. **Inline-Unterschriften in `state:dokumente`:** in Teil 2 (Domäne dokumente) mitnehmen oder lassen?
 6. **P3-Tabelle `dateien` und Bucket-Name `dateien`:** unangetastet lassen? *Empfehlung: ja.*
+
+## 3. Gebaut (nach dem OK des Koordinators, #36 Kommentar 6478104086)
+
+Entscheide des Koordinators:
+- den W4-Weg weiterführen;
+- in Teil 1 JSON, byte-gleich zum KV;
+- Variante (a), also zwei Schalter `file` und `foto`;
+- keine Zeiger;
+- Inline-Unterschriften kommen in Teil 2.
+
+| Baustein | Datei | Bank |
+|---|---|---|
+| Paritätsfunktion `kv_dateien_paritaet()`: nur lesend, nur service_role, gibt nur Zähler aus | `supabase/migrations/20261030360000_ext28_dateien_paritaet.sql`; Manifest `ausstehend.20261030360000` | `src/__tests__/ext28/dateien-rechte-16-pglite.test.js` ② |
+| Rechte-Matrix 16 Rollen × 6 Dateiarten × 4 Operationen: Objekt = KV-Zeile, Hash = KV-Lesen, kein DELETE, `sicherung/` unlesbar, anon nichts, Mutationsprobe | (Bank) | `dateien-rechte-16-pglite` ① |
+| Übernahme gegen PGlite: Trockenlauf, `--erwartet`, Ablegen, zweiter Lauf leer, `--pruefen`, Rollback; KV-Abdruck vorher = nachher | (Bank, Skript unverändert) | `dateien-rechte-16-pglite` ③ |
+| Schalter `read_from.dateien_file` / `dateien_foto` (kv/dual/storage) | `src/lib/dateienSpeicher.js` (`dateiFamilie`, `dateienModusAus(konfig, familie)`, Modus je Schlüssel), `src/data/backendFlag.js` (`dateienModus(key)`, nur Dateiende), `supabase/functions/konfig/index.ts` (`DATEI_SCHALTER`) | `src/__tests__/ext28/dateien-schalter.test.js` |
+| Rückweg: Familie auf `kv` → KV sofort, kein Storage-Netz, KV nie verändert | (Adapter) | `dateien-schalter` „Rückweg“ |
+| Messung `dokumente_anteile`: Bytes von `state:dokumente`, Zahl und Bytes der `"bild":"data:…"`. `messung.mjs` startet beim Import nicht mehr | `scripts/w4-storage/messung.mjs` | `src/__tests__/ext28/messung-dokumente-pglite.test.js` |
+
+**Vorrang der Schalter:** `dateien_<familie>` (wenn gültig) → `dateien` → `kv`. Ohne Familie gilt die Antwort von gestern. Solange keiner der neuen Schalter gesetzt ist, verhält sich die App unverändert.
+
+**Neuer Aufruf für den Deploy-Agenten, nur lesend** (mit dem Feld `dokumente_anteile`, von diesem Zweig):
+
+```
+node scripts/w4-storage/messung.mjs --ref uvtruhrykxkvjutbzkup --rollen > w4-messung-prod.json   # nicht committen
+```
+
+### Befund EXT28-B1: Beim Schreiben ist der Bucket für den Mitarbeiter weiter als der KV
+
+Der erste Lauf der Rechte-Bank ergab: Für **den Mitarbeiter** stimmen 7 Zellen nicht.
+
+| Dateiart | Operation | KV | Objekt |
+|---|---|---|---|
+| normal | ändern | nein | ja |
+| lohn | ändern | nein | ja |
+| foto | einfügen | nein | ja |
+| foto | ändern | nein | ja |
+| foto:d | einfügen | nein | ja |
+| foto:d | ändern | nein | ja |
+| demo | ändern | nein | ja |
+
+Alle anderen 15 Rollen sowie Lesen und Löschen stimmen überall.
+
+**Ursache:**
+- Die MA-Garde ist der **Trigger** `trg_15_app_state_ma_eigene` (`20261027035900`). Mit ihm schreibt der MA nur seine eigenen Dateien (`app_state_ma_dateiautor`) und kein fremdes Foto.
+- Die Bucket-Policy fragt aber nur `app_state_schreibbar` ab (`kv_dateien_schreibbar`, `20261027030000`). Diese Funktion kennt die Garde nicht.
+
+**Folgen:**
+- Im Modus `storage` wird ein überschriebenes Objekt **nicht** ausgeliefert, weil sein Hash nicht mit `kv_dateien_stand` übereinstimmt. Die App liest dann den KV.
+- Ein MA könnte über REST aber fremde Objekte überschreiben und den Bucket füllen (bis 8 MB je Objekt). Damit fällt der Lesepfad für diese Schlüssel auf den KV zurück.
+- Exakt im Sinne von „Policies = heutige Rechte“ ist das nicht.
+
+**Nicht repariert, FRAGE an den Koordinator.** Die Bank hält die Abweichung genau so fest und hat dazu ein `it.fails`, das rot wird, sobald die Abweichung behoben ist.
+
+**Vorschlag:** `kv_dateien_schreibbar` übernimmt für `app_state_ma_sitzung()` dieselbe Dateiregel wie die Garde:
+- `file:`: nur als `app_state_ma_dateiautor` oder als neue Datei;
+- `foto:`: nur das eigene Foto.
+
+Das wäre eine Migration im Bereich 3600xx. Lockern würde sie nichts, sie würde nur angleichen.
+
+## 4. Skizze: Binärdateien mit Zeiger (nach EXT-28, eigenes OK des Inhabers)
+
+Ziel: Base64 fällt weg, der Browser kann cachen, die Last sinkt.
+
+1. **Bucket `dateien-bin`:**
+   - privat;
+   - MIME-Liste `application/pdf`, `image/jpeg`, `image/png`, `image/svg+xml`, `text/plain`;
+   - 10 MB je Objekt.
+2. **Pfad:** `<sha256>` (inhaltsadressiert). Gleiche Bytes ergeben ein Objekt, eine signierte URL ist cachebar, und es gibt nie ein Überschreiben.
+3. **Rechte:** Ein Objekt hat keinen eigenen Namen, die Rechte hängen am Schlüssel.
+   - Die Tabelle `datei_bin(key, sha256, mime, bytes)` hält `file:<id>` → `sha256`. Ihre RLS ist `kv_dateien_lesbar(key)`.
+   - Die Policy auf `storage.objects` (SELECT) gilt nur, wenn ein lesbarer Schlüssel auf diesen Hash zeigt.
+4. **Schreiben:**
+   - Die Bytes kommen aus der Data-URL des Clients, dekodiert.
+   - Abgelegt wird unter dem Hash, danach folgt die Zeile `datei_bin`.
+   - Der KV-Wert bleibt in der Übergangszeit vollständig, danach wird er zum Zeiger `{name,type,sha256,bytes,bin:true}` (Inhaber-OK, weil KV-Bytes entfernt werden).
+5. **Lesen:**
+   - `getFile` liefert `{name,type,url}` statt `data`.
+   - Wo eine Data-URL gebraucht wird (PDF-Erzeugung, OCR, Druck), holt `fetch(url)` sie als Blob.
+   - Das sind die 25 Leser aus §1.2, die einzeln umzustellen sind. Das ist der eigentliche Aufwand.
+6. **Rückweg:** Zeiger + Objekt → Data-URL ist deterministisch. Ein Skript kann jeden KV-Wert wiederherstellen; die Prüfsumme je Datei ist der Hash.
+7. **Gewinn:**
+   - ein Drittel weniger Bytes;
+   - kein JSON-Parse großer Strings;
+   - `<img src>`/`<iframe>` direkt;
+   - Cache über die gesamte Laufzeit einer URL.
