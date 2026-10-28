@@ -72,9 +72,9 @@ import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, f
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
+import { backendFuer } from "../data/backendFlag.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
-  stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben,
+  stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben, bueroZeilenNachziehen,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
   from "../data/repositories/stammdatenTabellen.js";
 // 01.10.2026 (F3, update 14) — l'écriture ligne par ligne et la désignation
@@ -667,7 +667,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   const ok = await schreiben(STAMMDATEN_KEY, blob, { zeile: ersteFiche });
   // Un refus (`false`, n°119) ne devient jamais une memoire d'ecriture : le
   // geste refait doit repartir. Un jet, lui, n'arrive pas jusqu'ici.
-  if (ok !== false) letzterBlob = blob;
+  if (ok !== false) { await bueroZeilenFolgen(fichenWeg ? letzterBlob : null, sd); letzterBlob = blob; }   // R354 (a') : lohn ohne mitarbeiter.write — die Zeilen seiner Büro-Fiches folgen dem KV (siehe Dateiende)
   if (ok !== false && !zeilenWeg) await tabellenSpiegel(sd, drole);
   return ok;
 }
@@ -958,4 +958,34 @@ const SAETZE_LESEN_SAAT = ["administrator", "geschaeftsfuehrung", "lohn", "einsa
 export function saetzeLesbar(drole = (verlaufAkteur() || {}).drole) {
   if (!drole) return true;
   return (liveRollen("lohn.saetze_lesen") || SAETZE_LESEN_SAAT).includes(String(drole));   // droit serveur : pas de standard au catalogue du code (rechteKatalog.js l.12)
+}
+
+// ============================================================
+//  R354 (a') · 28.10.2026 — DIE ZEILEN DER BÜRO-FICHES FOLGEN AUCH DER
+//  LOHNBUCHHALTUNG (Koordinator #25 6472911533). Seit R353 fragt ein Profil
+//  ohne `mitarbeiter.write` die Zeilen nicht mehr (0× 42501) ; ohne dies
+//  stand eine von lohn angelegte / geänderte Büro-Fiche nur im KV, bis ein
+//  Profil mit mitarbeiter.write sie abglich (Parität KV ↔ Tabelle).
+//
+//  NACH einem gehaltenen KV (die Feldprojektion hat die Fiche geprüft) ruft
+//  ein Profil mit `lohn.write` — und OHNE mitarbeiter.write, sonst lief der
+//  volle Weg `fichenZuerst` schon — die enge Server-Tür
+//  `stammdaten_buero_zeilen_nachziehen` (20261030310000) für seine geänderten
+//  BÜRO-Fiches. Der Server liest den Inhalt selbst aus dem KV : der Client
+//  schickt nur die refs. Baustellen-Fiches nie. Ein Fehler nimmt die Geste
+//  nicht mit (der KV gilt) ; er wird genannt, und der Abgleich bleibt der Rückweg.
+// ============================================================
+const bueroZeilenRecht = (drole, droles = null) => [drole, ...(Array.isArray(droles) ? droles : [])].filter(Boolean).map(String)
+  .some((r) => r !== "mitarbeiter" && hatRecht(DATEV_PNR_RECHT, r, LOHN_WRITE_SERVER));
+async function bueroZeilenFolgen(basis, neuSd) {
+  if (!basis || !neuSd || !Array.isArray(neuSd.mitarbeiter)) return;
+  const akt = verlaufAkteur() || {};
+  if (!akt.drole || fichenServerLesbar(akt.drole, akt.droles) || !bueroZeilenRecht(akt.drole, akt.droles)) return;
+  const neu = new Map(neuSd.mitarbeiter.filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const refs = stammdatenUnterschied(basis, neuSd).geaendert.map((z) => String(z.ref))
+    .filter((ref) => { const m = neu.get(ref); return m && m.einsatzbereich === "buero" && typeof m.name === "string" && m.name.trim(); });
+  if (!refs.length) return;
+  try { await bueroZeilenNachziehen(refs); abgleichZaehlen("verwaltung", "buero_nachgezogen"); }
+  catch (e) { abgleichZaehlen("verwaltung", e && e.code === "kein_recht" ? "kein_recht" : "fehlgeschlagen");
+    console.warn("[stammdaten] Büro-Zeilen nicht nachgezogen — das KV gilt, der Abgleich zieht nach:", e && e.message); }
 }
