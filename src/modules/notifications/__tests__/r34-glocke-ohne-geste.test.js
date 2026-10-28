@@ -106,6 +106,11 @@ describe("R3.4 · keine Glocke ohne Geste", () => {
       expect(alle.length, d).toBeGreaterThan(0);
       for (const a of alle) expect(a, d).toContain("{ nurNeue: true }");
     }
+    // ECRAN-TEST (5)/(6) : Start nach dem Login (Ablauf-Pass) und Statistik/Rentabilität
+    expect(readFileSync("src/modules/verwaltung/repository.js", "utf8")).toMatch(/await melde\(lot\.slice\(i, i \+ ABLAUF_LOT_MAX\), \{ nurNeue: true \}\)/);
+    const wc = readFileSync("src/modules/statistik/components/WirtschaftCockpit.jsx", "utf8");
+    expect(wc).toMatch(/notificationsRepository\.sendeAlle\(lot, \{ nurNeue: true \}\)/);
+    expect(wc).not.toMatch(/notificationsRepository\.sende\(\{/);
     for (const d of ["material/components/MaterialWaechter.jsx", "koordination/components/KoordinationWaechter.jsx"])
       expect(readFileSync("src/modules/" + d, "utf8"), d).toMatch(/!istVerweigerung\(e\)\) zuletzt\.current = null/);
   });
