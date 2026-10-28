@@ -212,3 +212,36 @@ describe("R35 ⑤ — les coches d'un Zeitraum choisi sont les siennes", () => {
     expect(Object.keys(pruefungenDerAnr(p, k))).toEqual(["A.1.2"]);
   });
 });
+
+// ============================================================
+//  R35 · 28.10.2026 — C1 (Staging, Écran-Tester) : la Checkliste ECRAN-TEST
+//  portait 16 versions « zu ergänzen », une par ouverture. La règle, la même
+//  que le planFolger de Perf (64a8f131) : OUVRIR n'écrit rien ; seul un
+//  changement RÉEL du plan relie UNE version neuve — dans chaque chaîne
+//  (standard et Zeitraum choisi), et chaque chaîne pour elle seule.
+// ============================================================
+describe("R35 C1 — ouvrir n'écrit pas de version ; un vrai changement en écrit une", () => {
+  beforeEach(() => speicher.clear());
+  const auftragAus = (weeks, zeitraum) => {
+    const e = checklisteEntwurf(postfachDerGruppe(weeks, { ...grappe(), zeitraum }), { akte: "AKTE-2026-0001" });
+    return { ...e, baustellen: [e.baustelle], von: "P-Dispo", grund: "R35 C1" };
+  };
+  const versionen = async () => (await dokumentAblage.liste()).length;
+
+  for (const [titel, zeitraum] of [["chaîne standard", null], ["Zeitraum choisi", OKTOBER]]) {
+    it(`${titel} : cinq ouvertures → une seule fiche ; un vrai changement → une version ; trois ouvertures → rien`, async () => {
+      expect((await dokumentAblage.nachfuehren(auftragAus(WEEKS, zeitraum))).art).toBe("angelegt");
+      // chaque ouverture recompose la préparation à neuf, sur le même plan
+      for (let i = 0; i < 5; i++) expect((await dokumentAblage.nachfuehren(auftragAus(WEEKS, zeitraum))).art, `ouverture ${i + 1}`).toBe("unveraendert");
+      expect(await versionen()).toBe(1);
+      // un VRAI changement : une personne de plus en octobre
+      const geaendert = WEEKS.map((w, i) => (i ? w : woche(w.tag, w.monday, [0, 1, 2], [["P-Anna Muster", "150 SA"], ["P-Bert Muster", "100 SI"]],
+        [{ tag: 0, name: "SH2 Scheibe", artikelId: "std-sh2-scheibe", menge: "6", einheit: "Stk" }])));
+      const r = await dokumentAblage.nachfuehren(auftragAus(geaendert, zeitraum));
+      expect(r.art).toBe("neue_version");
+      expect(r.dokument.version).toBe(2);
+      for (let i = 0; i < 3; i++) expect((await dokumentAblage.nachfuehren(auftragAus(geaendert, zeitraum))).art).toBe("unveraendert");
+      expect(await versionen()).toBe(2);
+    });
+  }
+});
