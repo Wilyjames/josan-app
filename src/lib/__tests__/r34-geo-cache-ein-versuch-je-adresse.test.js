@@ -18,7 +18,9 @@ vi.mock("../storage.js", async (orig) => {
     sSet: (k) => { RUFE.push(k); return Promise.reject(new Error("bank: blockiert " + k)); } };
 });
 
-const { geocode, GEO, routeKm } = await import("../geo.js");
+const { geocode, GEO, routeKm, geoCacheGeste } = await import("../geo.js");
+// 28.10.2026 · R3.5.5 (EXT-25) : le cache attend un geste dans le contenu — ① le joue après chaque calcul ; « un essai par adresse » est inchangé.
+const geste = () => geoCacheGeste({ isTrusted: true, target: { closest: () => true } });
 const { setVerlaufAkteur } = await import("../verlauf.js");
 const echterFetch = globalThis.fetch;
 
@@ -34,9 +36,9 @@ afterEach(() => { globalThis.fetch = echterFetch; setVerlaufAkteur(null); vi.res
 describe("R3.4 · Geo-Cache: ein Versuch je Adresse", () => {
   it("① gesperrt, zwei gleichzeitige Rechnungen und ein Neuladen des Speichers → EIN Versuch", async () => {
     setVerlaufAkteur({ name: "F", rolle: "fahrgemeinschaft", drole: "fahrgemeinschaft" });
-    await Promise.all([geocode("Bahnhofstr. 5, 67346 Speyer"), geocode("Bahnhofstr. 5, 67346 Speyer")]);
+    await Promise.all([geocode("Bahnhofstr. 5, 67346 Speyer"), geocode("Bahnhofstr. 5, 67346 Speyer")]); geste();
     for (const k of Object.keys(GEO)) delete GEO[k];   // nächste Ansicht: Speicher weg, Cache-Treffer fehlt (gesperrt)
-    await geocode("Bahnhofstr. 5, 67346 Speyer");
+    await geocode("Bahnhofstr. 5, 67346 Speyer"); geste();
     expect(RUFE.filter((k) => k.startsWith("geo:"))).toHaveLength(1);
   });
 

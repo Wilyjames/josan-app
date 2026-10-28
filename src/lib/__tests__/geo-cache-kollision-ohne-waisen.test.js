@@ -40,7 +40,9 @@ vi.mock("../storage.js", async (orig) => {
   };
 });
 
-import { geocode, routeKm } from "../geo.js";
+import { geocode, routeKm, geoCacheGeste } from "../geo.js";
+// 28.10.2026 · R3.5.5 (EXT-25, Koordinator #34 19:36Z) : le cache n'écrit plus qu'au premier geste dans le contenu — la clause le joue (`geste()`), ce qu'elle juge (pas de rejet orphelin) est inchangé.
+const geste = () => geoCacheGeste({ isTrusted: true, target: { closest: () => true } });
 
 let orphelins = [];
 const merke = (e) => { orphelins.push(e); };
@@ -67,7 +69,7 @@ describe("KETTE · lib/geo.js — le cache se remplit sans rejet orphelin", () =
   it("geocode : la collision d'écriture ne remonte pas, la coordonnée est rendue", async () => {
     PANNE.art = "kollision";
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    const p = await geocode("Bahnhofstr. 5, 67346 Speyer (Kollisionsprobe)");
+    const p = await geocode("Bahnhofstr. 5, 67346 Speyer (Kollisionsprobe)"); geste();
     await warten();
     expect(p).toEqual({ lat: 49.4875, lon: 8.466 });
     expect(PANNE.appels, "l'écriture du cache a bien été tentée").toBeGreaterThan(0);
@@ -77,7 +79,7 @@ describe("KETTE · lib/geo.js — le cache se remplit sans rejet orphelin", () =
 
   it("routeKm : même règle pour le cache des distances", async () => {
     PANNE.art = "kollision";
-    const km = await routeKm({ lat: 49.48, lon: 8.46 }, { lat: 49.31, lon: 8.44 });
+    const km = await routeKm({ lat: 49.48, lon: 8.46 }, { lat: 49.31, lon: 8.44 }); geste();
     await warten();
     expect(km).toBe(12.3);
     expect(orphelins).toEqual([]);
@@ -86,7 +88,7 @@ describe("KETTE · lib/geo.js — le cache se remplit sans rejet orphelin", () =
   it("une AUTRE panne d'écriture se dit en console — jamais en rejet orphelin", async () => {
     PANNE.art = "autre";
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    await geocode("Hauptstr. 1, 68159 Mannheim (Pannenprobe)");
+    await geocode("Hauptstr. 1, 68159 Mannheim (Pannenprobe)"); geste();
     await warten();
     expect(orphelins).toEqual([]);
     expect(warn).toHaveBeenCalled();
