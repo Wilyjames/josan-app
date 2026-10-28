@@ -55,6 +55,7 @@ import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
   postfachMaterial, postfachEreignisse, postfachTeam, zielBefund, postfachNks,
+  gleicherTagZiele, GLEICHER_TAG_HINWEIS,   // EXT-26 · Inhaber-Entscheid (a)
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -559,6 +560,11 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
           title={ziele.length ? ziele.map((z) => z.title).join(", ") : keinZielWort()}>
           🎯 {ziele.length} {ziele.length > 1 ? tt("Baustellen") : tt("Baustelle")}
         </span>
+        {/* EXT-26 · Inhaber-Entscheid (a) : plusieurs Kästen le même jour reçoivent le même LN — dit, avec leur nombre. */}
+        {gleicherTagZiele(ziele) > 0 && (
+          <span className="fns" data-anker="postfach.gleicher-tag" style={{ alignSelf: "center", color: C.amber }}>
+            ⚠ {GLEICHER_TAG_HINWEIS(gleicherTagZiele(ziele), tt)}
+          </span>)}
         {/* n°262 : zéro cible se lit AVANT le clic, avec sa cause. */}
         {!ziele.length && befund.storniert.length > 0 && (
           <span className="fns" style={{ alignSelf: "center", color: C.amber }}>
