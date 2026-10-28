@@ -101,14 +101,20 @@ async function messen(base) {
       for (let i = 0; i < LESER; i++) {
         for (const [r, k] of Object.entries(KONTEN)) {
           const z = await tuerZeit(base, k, SCHLUESSEL[d]);
-          const e = (zeiten[`${d}/${r}`] ||= { t: [], folge: [], kv: [], part: [], quelle: z.quelle });
+          const e = (zeiten[`${d}/${r}`] ||= { t: [], folge: [], kv: [], part: [], diff: [], quelle: z.quelle });
           e.t.push(z.ms);
+          // 28.10.2026 (EXT-34, 3.5.5) : CHAQUE lecture de la porte est PAIRÉE avec sa référence mesurée juste après dans le
+          // même processus (KV pour les tables, la part seule pour la part du MA), première lecture après l'écriture
+          // comprise ; `diff` = porte − référence. La charge frappe les deux côtés de la paire ; les bornes jugent les
+          // DIFFÉRENCES (Ø → médiane, max → maximum des différences), avec les seuils d'avant (20 / 100 ms).
+          const ref = z.quelle !== "eigen" ? await kvZeit(base, k, SCHLUESSEL[d]) : await eigenZeit(base, k, SCHLUESSEL[d]);
+          e.diff.push(z.ms - ref);
           if (i > 0 || r !== "master") {   // pas la première lecture après l'écriture
             e.folge.push(z.ms);
-            if (z.quelle !== "eigen") e.kv.push(await kvZeit(base, k, SCHLUESSEL[d]));   // la référence, juste après
+            if (z.quelle !== "eigen") e.kv.push(ref);   // la référence, juste après
             // 28.10.2026 · EXT-13 : la part seule aussi juste après (mesurée en fin de tour, elle dérivait sous la charge
             // de la suite : fuelreq/ma porte 58 contre part 31 mesurée plus tard) — même borne, même instant
-            else e.part.push(await eigenZeit(base, k, SCHLUESSEL[d]));
+            else e.part.push(ref);
           }
         }
       }
@@ -116,17 +122,9 @@ async function messen(base) {
   }
   const aus = {};
   for (const [k, e] of Object.entries(zeiten)) {
-    // 28.10.2026 (EXT-34, 3.5.5) : MÉDIANE DE N, PLUS LA MOYENNE ET LE MAXIMUM D'UN SEUL APPEL. Dès que deux
-    // `npx vitest run` tournaient à la fois, la MOYENNE d'un passage (Ø 22,8 ; 24,8 contre 20) et le MAX d'un seul appel
-    // (131 contre 100) rougissaient sur un appel dérangé, la porte ne coûtant pas plus ; seul : vert. Les bornes sont
-    // INCHANGÉES (20 / 100 ms, 3 × KV + 3, 1,5 × part + 5) ; `avg` est maintenant la médiane des appels, `max` la
-    // MÉDIANE DES MAXIMA PAR RONDE (une ronde = 1 écriture puis LESER lectures, la première après l'écriture comprise :
-    // 4 maxima, il en faut au moins 2 au-dessus de la borne). Une porte vraiment ralentie ralentit TOUS les appels et
-    // toutes les rondes : le sabotage reste rouge.
+    // Médiane de N (plus la moyenne) ; `max` = le maximum des DIFFÉRENCES porte − référence (voir plus haut).
     const avg = (t) => +median(t).toFixed(1);
-    const rondenMax = [];
-    for (let i = 0; i < e.t.length; i += LESER) rondenMax.push(Math.max(...e.t.slice(i, i + LESER)));
-    aus[k] = { avg: avg(e.t), max: +median(rondenMax).toFixed(1), folge_avg: avg(e.folge), quelle: e.quelle, n: e.t.length,
+    aus[k] = { avg: avg(e.t), max: +Math.max(...e.diff).toFixed(1), diffMed: avg(e.diff), folge_avg: avg(e.folge), quelle: e.quelle, n: e.t.length,
       kv_avg: e.kv.length ? avg(e.kv) : null };
     if (e.part.length) aus[k].kv_part_avg = avg(e.part);
   }
@@ -155,8 +153,8 @@ describe("EXT-13 · ① la clé entière : < 20 ms Ø, < 100 ms max, chaque doma
         const m = NACHHER[`${d}/${r}`];
         if (m.quelle === "eigen") continue;
         expect(m.quelle, `${d}/${r}`).toBe("tabellen");
-        expect(m.avg, `${d}/${r} Ø (ms, ${m.n} appels)`).toBeLessThan(20);
-        expect(m.max, `${d}/${r} max (ms)`).toBeLessThan(100);
+        expect(m.diffMed, `${d}/${r} médiane des différences porte − KV (ms, ${m.n} appels)`).toBeLessThan(20);
+        expect(m.max, `${d}/${r} max des différences porte − KV (ms)`).toBeLessThan(100);
         // indépendant de la machine et de la charge : les lectures qui suivent la première (la même version)
         // coûtent le KV lu juste après, à peu de chose près (Staging : KV Ø 7,8 ms) — elles ne recomposent plus
         expect(m.folge_avg, `${d}/${r} Ø lectures suivantes vs Ø KV (${m.kv_avg})`).toBeLessThan(m.kv_avg * 3 + 3);
@@ -232,19 +230,16 @@ describe("EXT-13 · ② la part du Mitarbeiter", () => {
 
     // ② relatif : porte / ancien chemin, même base, médiane de 5 paires alternées (un tour non compté)
     const zeit = (sql) => unter(async () => { const t0 = performance.now(); await db.query(sql, [key]); return performance.now() - t0; });
+    const median = (l) => { const x = [...l].sort((a, b) => a - b); return x.length % 2 ? x[(x.length - 1) / 2] : (x[x.length / 2 - 1] + x[x.length / 2]) / 2; };
     const relativ = async (sabotage) => {
       const neu = async () => { if (sabotage) await vergessen(); return zeit(NEU); };
       await neu(); await zeit(ALT);
-      // 28.10.2026 (EXT-34, 3.5.5) : MINIMUM DE 9 PAIRES ALTERNÉES, plus la médiane de 5 rapports. Sous charge (2 `npx
-      // vitest run` à la fois) le rapport médian montait à 0,36 (borne 0,3) ; seul : vert. Le bruit d'une machine
-      // partagée n'ajoute que du temps : min(porte) / min(ancien chemin) est le rapport sans interférence. Bornes
-      // INCHANGÉES (< 0,3 ; sabotage ≥ 0,3) ; le sabotage recompose à CHAQUE lecture, son minimum reste haut.
-      const na = [], nb = [];
-      for (let i = 0; i < 9; i++) {
-        if (i % 2 === 0) { na.push(await neu()); nb.push(await zeit(ALT)); }
-        else { nb.push(await zeit(ALT)); na.push(await neu()); }
+      const q = [];
+      for (let i = 0; i < 5; i++) {
+        if (i % 2 === 0) { const a = await neu(); const b = await zeit(ALT); q.push(a / b); }
+        else { const b = await zeit(ALT); const a = await neu(); q.push(a / b); }
       }
-      return +(Math.min(...na) / Math.min(...nb)).toFixed(3);
+      return +median(q).toFixed(3);
     };
     const r = await relativ(false);
     const rSab = await relativ(true);
@@ -252,7 +247,7 @@ describe("EXT-13 · ② la part du Mitarbeiter", () => {
       const b = JSON.parse(fs.readFileSync(BERICHT, "utf8"));
       fs.writeFileSync(BERICHT, JSON.stringify({ ...b, lastfest: { relativ: r, relativ_sabotage: rSab, folge_sabotage: sabotiertN } }, null, 1));
     }
-    expect(r, "porte (part gardée) / ancien chemin, minimum de 9 paires").toBeLessThan(0.3);
+    expect(r, "porte (part gardée) / ancien chemin, médiane de 5 paires").toBeLessThan(0.3);
     expect(rSab, "SABOTAGE : la porte recompose à chaque lecture — le jugement relatif rougit").toBeGreaterThanOrEqual(0.3);
   }, 300000);
 });

@@ -1,4 +1,4 @@
-﻿/* eslint-disable react-hooks/immutability, react-hooks/static-components, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
+﻿/* eslint-disable react-hooks/immutability, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
 // ============================================================
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js

@@ -254,11 +254,12 @@ describe("③ ce qui passe, ce qui reste gardé", () => {
   });
 });
 
+const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2; };
 describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", () => {
-  it("dokument_setzen ≤ +30 ms (minimum de 9) ; PATCH entier < +150 ms", async () => {
+  it("dokument_setzen ≤ +30 ms (médiane de 17 paires) ; PATCH entier < +150 ms", async () => {
     await db.query("update public.app_config set value = value - 'dokumente' where key = 'kv_spiegel'");
     const L = liste(1200, true);
-    const mehr = { setzen: [], patch: [] }, ausZ = { setzen: [], patch: [] }, anZ = { setzen: [], patch: [] };
+    const mehr = { setzen: [], patch: [] };
     const messen = async (an, weg, k) => {
       await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_19_app_state_dokumente_notbremse`);
       await setzen(db, KEY, L);
@@ -274,22 +275,20 @@ describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", ()
     };
     try {
       for (const weg of Object.values(wege)) { await messen(true, weg, 0); await messen(false, weg, 0); }
-      for (let k = 1; k <= 9; k++) for (const [name, weg] of Object.entries(wege)) {
-        const aus = await messen(false, weg, k);
-        const an = await messen(true, weg, k);
-        mehr[name].push(an - aus); ausZ[name].push(aus); anZ[name].push(an);
+      // 28.10.2026 (EXT-34, 3.5.5) : paires VERSCHRANKT (éteinte/allumée, puis allumée/éteinte, …) : une charge qui monte
+      // ou descend frappe les deux côtés d'une paire pareil ; 17 paires (5 avant) ; on juge la MÉDIANE des différences.
+      for (let k = 1; k <= 17; k++) for (const [name, weg] of Object.entries(wege)) {
+        let aus, an;
+        if (k % 2) { aus = await messen(false, weg, k); an = await messen(true, weg, k); }
+        else { an = await messen(true, weg, k); aus = await messen(false, weg, k); }
+        mehr[name].push(an - aus);
       }
     } finally {
       await db.exec("alter table public.app_state enable trigger trg_19_app_state_dokumente_notbremse");
       await db.query(`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"dokumente":"an"}' where key = 'kv_spiegel'`);
     }
-    // 28.10.2026 (EXT-34, 3.5.5) : LE MINIMUM DE N, PLUS UNE DIFFÉRENCE DE PAIRES. Sous charge (deux `npx vitest run` à
-    // la fois : PATCH +214, +255 ms ; seul : vert, 90–155) une paire dérangée faisait la médiane. Le bruit d'une
-    // machine partagée n'ajoute que du temps ; le MINIMUM de 9 mesures est donc le coût sans interférence (comme r332 :
-    // min(mit) − min(ohne)), garde allumée contre garde éteinte, dans le MÊME processus. Bornes INCHANGÉES (+30 / +150 ms).
-    // Un coût réel (le sabotage : +574 ms) se retrouve dans TOUTES les mesures, donc dans le minimum : il reste rouge.
-    const bericht = { setzen: Math.round(Math.min(...anZ.setzen) - Math.min(...ausZ.setzen)), patch: Math.round(Math.min(...anZ.patch) - Math.min(...ausZ.patch)) };
-    process.stderr.write(`EXT-19 Kosten 1200 Dokumente (ms Mehrkosten, min de 9) : ${JSON.stringify(bericht)}\n`);
+    const bericht = { setzen: Math.round(median(mehr.setzen)), patch: Math.round(median(mehr.patch)) };
+    process.stderr.write(`EXT-19 Kosten 1200 Dokumente (ms Mehrkosten, Median de 17 paires) : ${JSON.stringify(bericht)}\n`);
     expect(bericht.setzen).toBeLessThanOrEqual(30);
     expect(bericht.patch).toBeLessThan(150);
   }, 600000);
