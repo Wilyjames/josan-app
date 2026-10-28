@@ -30,7 +30,7 @@ export { vorschlaegeFiltern, istVollstaendigeWahl };
 /** L'état de départ : le champ montre ce que le magasin porte. */
 export function feldStart(extern) {
   const e = extern == null ? "" : String(extern);
-  return { text: e, extern: e, refus: "", schreibungen: [], meldungen: [], urteile: 0 };
+  return { text: e, extern: e, refus: "", verworfen: null, schreibungen: [], meldungen: [], urteile: 0 };
 }
 
 /** Le jugement — le SEUL endroit qui appelle la porte.
@@ -70,7 +70,7 @@ export function feldSchritt(z, ereignis, opt = {}) {
     const text = ereignis.text == null ? "" : String(ereignis.text);
     // La frappe efface le refus précédent : il a été dit une fois, il ne reste
     // pas accroché à un texte qui a changé depuis.
-    const nach = { ...z, text, refus: "" };
+    const nach = { ...z, text, refus: "", verworfen: null };
     // Choix DANS la liste : la valeur tapée est une proposition entière, la
     // frappe est finie, la porte juge tout de suite. C'est la seconde moitié
     // de la phrase de Wilfrid — proposer, puis accepter le choix.
@@ -80,11 +80,14 @@ export function feldSchritt(z, ereignis, opt = {}) {
 
   if (art === "verlassen" || art === "enter") {
     // Rien n'a changé : pas de jugement, pas de message, pas d'écriture.
-    if (z.text === z.extern) return { ...z, refus: "" };
-    return urteilen(z, z.text, pruefen);
+    if (z.text === z.extern) return { ...z, refus: "", verworfen: null };
+    return urteilen({ ...z, verworfen: null }, z.text, pruefen);
   }
 
-  if (art === "escape") return { ...z, text: z.extern, refus: "" };
+  // EXT-12 · B3 (28.10) : Escape ne jette plus EN SILENCE. La valeur du
+  // magasin revient comme avant, et l'état garde CE QUI a été verworfen (null : rien) —
+  // le champ le dit sous lui, jusqu'au geste suivant. Rien n'est écrit.
+  if (art === "escape") return { ...z, text: z.extern, refus: "", verworfen: z.text !== z.extern ? z.text : null };
 
   if (art === "aussen") {
     // La valeur venue du magasin (ou d'un collègue) n'est adoptée que hors

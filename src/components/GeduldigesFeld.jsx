@@ -137,6 +137,12 @@ export default function GeduldigesFeld({
         <datalist id={liste}>{vorschlaegeJetzt.map((v) => <option key={v} value={v} />)}</datalist>
       )}
       {motifSichtbar && <span className="gf-refus" role="alert">{motifSichtbar}</span>}
+      {/* EXT-12 · B3 : Escape setzt SICHTBAR zurück — eine Zeile unter dem Feld,
+          bis zur nächsten Geste. Nichts wird geschrieben. */}
+      {zustand.verworfen != null && <span className="gf-verworfen" role="status"
+        style={{ display: "block", marginTop: 4, padding: "3px 8px", borderLeft: "3px solid var(--tx-muted)",
+          color: "var(--tx-muted)", fontSize: "var(--fs-xs)", whiteSpace: "normal", overflowWrap: "break-word" }}>
+        ↺ {tt("Eingabe verworfen")} — {zustand.extern ? `„${zustand.extern}“` : tt("Feld wieder leer")}</span>}
     </span>
   );
 }
