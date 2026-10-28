@@ -59,7 +59,7 @@ export const ERLAUBTE_PREFIXE = [
   // Le controle le denoncait parce que la liste ne le connaissait pas ; on
   // ajoute la cle a la liste, jamais l'inverse.
   "josan:wochenplan:", "josan:planfolger:", "josan:geo:", "josan:kaskade:", /* R3.5 : session parquée après un refus du cache géo (lib/geo.js) ; R3.5.1 : reprise des cascades faite une fois par session (lib/kaskadeNachholen.js) */ // R3.4 Perf : signature du dernier passage propre du planFolger sur CET appareil (lib/dokument/planFolger.js)
-  "josan:dateien:", "josan:bestaetigung:", "josan:checkliste:", /* R34 · B5 : « Uhrzeit geändert » déjà vu, par changement, sur CET appareil (bestaetigung/logic.js uhrzeitMarke) */ // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY) ; 28.10.2026 R35 : le Zeitraum choisi par personne et Akte (lib/dokument/zeitraumKette.js, ZEITRAUM_MERK_PRAEFIX)
+  "josan:dateien:", "josan:bestaetigung:", "josan:checkliste:", "josan:letzteRolle", /* R3.5.5 EXT-27 : die zuletzt angemeldete Rolle auf CET appareil (lib/maSchlank.js, Vorladen bei ma_schlank) */ /* R34 · B5 : « Uhrzeit geändert » déjà vu, par changement, sur CET appareil (bestaetigung/logic.js uhrzeitMarke) */ // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY) ; 28.10.2026 R35 : le Zeitraum choisi par personne et Akte (lib/dokument/zeitraumKette.js, ZEITRAUM_MERK_PRAEFIX)
   "spiegelstand:", // version du miroir, utilisée par la reprise hors ligne
   "ausstand:",   // file des écritures en attente (hors ligne)
   "diag:",       // journal d'erreurs de l'écran Diagnose

@@ -50,6 +50,7 @@ import { kontoMelden } from "./lib/recht-gedaechtnis.js";
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
 import { imLeerlauf } from "./lib/imLeerlauf.js";
 import { maStartVorladen } from "./lib/maStartVorladen.js";
+import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken } from "./lib/maSchlank.js";
 
 /** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
  *  une cle VAPID, dans un navigateur qui a un service worker. */
@@ -90,7 +91,14 @@ const App = faul(() => import("./legacy/App.jsx"));
 // muet pendant le téléchargement). Même module, même import : `faul()` le
 // retrouve chargé. Un échec ici se tait — le rendu le refera, sous sa barrière.
 let appVorgeladen = false;
-const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; import("./legacy/App.jsx").catch(() => {}); };
+// R3.5.5 · EXT-27 — Schalter `ma_schlank` (lib/maSchlank.js) : bei AN entscheidet der Merker der letzten Rolle, was
+// vor dem Profil vorlädt (App, der MA-Einstieg, ohne Merker nichts). Schalter AUS : genau wie bisher.
+const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; if (MA_SCHLANK_AN && vorladenZiel() !== "app") { appVorgeladen = false; if (vorladenZiel() === "ma") maVorladen(); return; } import("./legacy/App.jsx").catch(() => {}); };
+const MaSchlank = faul(() => import("./ma/MaSchlank.jsx"));
+let maVorgeladen = false;
+const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); };
+/** Nach dem Profil : die Rolle merken ; bei AN den richtigen Einstieg vorladen. */
+const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
 
 // 26.10.2026 — la maison ne parle plus qu'allemand : plus de choix de langue ici
 // (ni `langueInitiale`, ni sélecteur). La clé d'appareil `LOGIN_SPRACHE_KEY` reste
@@ -590,6 +598,7 @@ export default function AuthGate() {
         if (istSitzungTot(error, status)) { fertig(); sitzungTotMelden(); return; }
         const erg = profilLadeErgebnis({ error, data });
         if (erg.zustand === "ok") maStartVorladen(data && data.role);   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
+        if (erg.zustand === "ok") maSchlankNachProfil(data && data.role);   // R3.5.5 EXT-27 : Schalter ma_schlank   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
         if (erg.zustand !== "ok") {
           fertig();
           // S57 — SIX HEURES SOUS TERRE NE DOIVENT PAS TE METTRE DEHORS. Si
@@ -1084,7 +1093,8 @@ export default function AuthGate() {
     // `weltZugang` ci-dessus le renvoie au formulaire).
     const sitzungWelt = sitzungsWelt({ welt, role: profile.role });
     if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen(tt("Lädt …"));
-    return <App account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
+    const Einstieg = maSchlankFuer(profile.role) ? MaSchlank : App;   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
+    return <Einstieg account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
   }
 
   return (

@@ -24,6 +24,8 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import os from "node:os";
+import { pathToFileURL } from "node:url";
 import { cssKommentareEntfernen, cssLeerraumKuerzen, cssLeerraumTeil } from "../../scripts/lib/css-kommentare.mjs";
 import { transform } from "lightningcss";
 import { Buffer } from "node:buffer";
@@ -39,6 +41,18 @@ function cssOhneKommentare(s) {
     aus += c; i++;
   }
   return aus;
+}
+
+
+// 28.10.2026 (EXT-27) : die ausgewertete Kopie liegt NICHT mehr in src/ (parallel laufende Bänke, die src/ durchsuchen —
+// gate-sweep —, fanden sie und lasen sie nach dem Löschen : ENOENT). Sie liegt im System-Temp ; ihre relativen
+// Importe zeigen absolut auf die Originale.
+function tmpKopie(pfad, code, marke) {
+  const dir = path.dirname(pfad);
+  const abs = code.replace(/(from\s+|import\()(["'])\.\/([^"']+)\2/g, (_, a, q, rel) => a + q + pathToFileURL(path.join(dir, rel)).href + q);
+  const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "r355-css-")), path.basename(pfad).replace(/\.js$/, marke + ".js"));
+  fs.writeFileSync(tmp, abs);
+  return tmp;
 }
 
 describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
@@ -61,9 +75,8 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
     const lade = async (rel) => {
       const pfad = path.join(process.cwd(), rel);
       const { code, entfernt } = cssKommentareEntfernen(fs.readFileSync(pfad, "utf8"));
-      const tmp = pfad.replace(/\.js$/, ".r355.tmp.js");
-      fs.writeFileSync(tmp, code);
-      try { return { entfernt, original: await import(pfad), ohne: await import(tmp + "?t=" + Date.now()) }; } finally { fs.unlinkSync(tmp); }
+      const tmp = tmpKopie(pfad, code, ".r355");
+      try { return { entfernt, original: await import(pfad), ohne: await import(pathToFileURL(tmp).href + "?t=" + Date.now()) }; } finally { fs.rmSync(path.dirname(tmp), { recursive: true, force: true }); }
     };
     const st = await lade("src/styles.js");
     expect(st.entfernt).toBeGreaterThan(500_000);
@@ -101,9 +114,8 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
     const k = cssKommentareEntfernen(fs.readFileSync(pfad, "utf8"));
     const l = cssLeerraumKuerzen(k.code);
     expect(l.entfernt).toBeGreaterThan(15_000);   // gemessen 20 390 : styles.js ist schon dicht (34 KB Leerraum in allen Template-Teilen)
-    const tmp = pfad.replace(/\.js$/, ".r355l.tmp.js");
-    fs.writeFileSync(tmp, l.code);
-    let neu; try { neu = await import(tmp + "?t=" + Date.now()); } finally { fs.unlinkSync(tmp); }
+    const tmp = tmpKopie(pfad, l.code, ".r355l");
+    let neu; try { neu = await import(pathToFileURL(tmp).href + "?t=" + Date.now()); } finally { fs.rmSync(path.dirname(tmp), { recursive: true, force: true }); }
     const original = await import(pfad);
     for (const key of Object.keys(original)) if (key !== "css") expect(JSON.stringify(neu[key]), key).toBe(JSON.stringify(original[key]));
     // src/styles/*.js gehen per ${…} ungekürzt (dort nur Kommentare) ein : verglichen wird styles.js mit seinen Einschüben, beide ohne Kommentare
