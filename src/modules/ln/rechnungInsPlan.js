@@ -39,7 +39,8 @@ export async function rechnungImPlanSetzen(e, nr, reOn) {
   return woche;
 }
 
-/** LE GESTE ENTIER : la Zuordnung (la porte qui juge le mois), puis le plan.
+/** LE GESTE ENTIER : la Zuordnung (la porte, qui note un mois clos depuis le
+ *  28.10.2026 au lieu de le refuser), puis le plan.
  *  Le plan refusé → la Zuordnung revient à son état d'avant, et l'erreur dit
  *  les deux choses. Rend `{ woche }`. */
 export async function rechnungZuordnenMitPlan({ e, nr, betrag = null, akteur, manuell = false }) {

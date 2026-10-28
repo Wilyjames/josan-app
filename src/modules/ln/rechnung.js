@@ -485,6 +485,19 @@ export const RECHNUNG_VERLAUF = {
   rechnung_vorschlag_wiederhergestellt: { label: "Rechnungs-Vorschlag wiederhergestellt", ic: "€", farbe: "blue" },
 };
 
+/** 28.10.2026 · EXT-05b (Inhaber-Entscheid « erlauben, aber verfolgen ») — der
+ *  Vermerk einer Rechnungs-Tür, die einen schon geschlossenen Lohnmonat
+ *  berührt hat (`details.vermerk` + `details.nachAbschluss`, geschrieben von
+ *  rechnungRepository). Rend « nach Abschluss zugeordnet (Lohnmonat 2026-11
+ *  geschlossen) », oder "" ohne Vermerk. */
+export function verlaufVermerk(details) {
+  const d = details || {};
+  const monate = (Array.isArray(d.nachAbschluss) ? d.nachAbschluss : []).filter(Boolean);
+  if (!clean(d.vermerk)) return "";
+  if (!monate.length) return clean(d.vermerk);
+  return `${clean(d.vermerk)} (${monate.length > 1 ? "Lohnmonate" : "Lohnmonat"} ${monate.join(", ")} geschlossen)`;
+}
+
 // ------------------------------------------------------------
 //  R3.3 — DIE GRENZEN DER ZEILE, AUS IHRER WOCHE. Nach « Bestätigen & RE
 //  setzen » (und der manuellen Zuordnung) sucht der Hook dieselbe Baustelle

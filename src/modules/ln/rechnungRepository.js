@@ -72,20 +72,50 @@ async function meldeZuordnung({ key, nr, betrag, baustelle, akteur }) {
   }
 }
 
-/** 17.09.2026 (Gate Sweep ④) — LE VERROU DU MOIS, ici aussi. Une Zuordnung
- *  de facture porte un MONTANT : elle entre dans les chiffres du chantier, et
- *  un mois clos les a déjà comptés. On pose donc la même question que partout
- *  ailleurs (`abschlussRepository.istGeschlossen`), sur le Leistungszeitraum
- *  quand il est nommé — sans zeitraum, il n'y a pas de mois à juger, et une
- *  absence de donnée n'est jamais une preuve de faute. */
-async function rechnungMonatVerriegelt(datum) {
-  const m = String(datum || "").slice(0, 7);
-  if (!/^\d{4}-\d{2}$/.test(m)) return null;
-  let zu;
-  try { zu = !!(await abschlussRepository.istGeschlossen(m)); }
-  catch { return null; }
-  return zu ? `Monat ${m} ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.` : null;
+// ------------------------------------------------------------
+//  28.10.2026 · EXT-05b — INHABER-ENTSCHEID : ERLAUBEN, ABER VERFOLGEN.
+//
+//  Bis hier war die Zuordnung einer Rechnung an den Lohn-Abschluss gekettet
+//  (Gate Sweep ④ vom 17.09., S161-1/-2 vom 16.10.) — und doppelt schief :
+//  `bestaetigen` fragte nur den Monat von `zrVon`, der Vorschlag 1:1 übergibt
+//  keins und ging STILL in einen geschlossenen Monat ; alle anderen Türen
+//  verweigerten. Auf VT2609 kommen die Rechnungen von B05/B07 (07./08.12.)
+//  NACH dem Lohn-Abschluss des Novembers (03.12.) : streng gesperrt, hätte
+//  man für jede Rechnung den Lohnmonat wieder öffnen müssen.
+//
+//  Der Inhaber (28.10.2026, Koordinator PR #6) : « Eine Rechnung darf auch
+//  einem abgeschlossenen Lohnmonat zugeordnet (bestätigt) werden, denn die
+//  Rechnung ändert keinen Lohn. Der Vorgang wird im Verlauf vermerkt („nach
+//  Abschluss zugeordnet“). `ablehnen` und `aufheben` folgen derselben Regel. »
+//
+//  Keine Tür verweigert also mehr ; jede fragt, WELCHE Lohnmonate des Gestes
+//  schon geschlossen sind — der Monat des Leistungszeitraums (von, bis) UND
+//  der des Kastens (Montag der Woche, `tagVonKey`, S161-1) — und schreibt sie
+//  mit dem Wortlaut in den Verlauf (`details.nachAbschluss`, `details.vermerk`)
+//  und an die Zuordnung (`nach_abschluss`). Eine Antwort, die nicht kommt,
+//  ist kein Abschluss : sie vermerkt nichts.
+// ------------------------------------------------------------
+export const NACH_ABSCHLUSS = {
+  zugeordnet: "nach Abschluss zugeordnet",
+  abgelehnt: "nach Abschluss abgelehnt",
+  wiederhergestellt: "nach Abschluss wiederhergestellt",
+  aufgehoben: "nach Abschluss aufgehoben",
+};
+
+/** Die schon geschlossenen Lohnmonate (`YYYY-MM`, sortiert) unter den
+ *  gegebenen Tagen ; `[]` wenn keiner. */
+async function geschlosseneMonate(...tage) {
+  const monate = [...new Set(tage.map((t) => String(t || "").slice(0, 7)).filter((m) => /^\d{4}-\d{2}$/.test(m)))];
+  const zu = [];
+  for (const m of monate.sort()) {
+    try { if (await abschlussRepository.istGeschlossen(m)) zu.push(m); }
+    catch { /* keine Antwort ist kein Abschluss */ }
+  }
+  return zu;
 }
+
+/** Der Vermerk für den Verlauf — leer, wenn kein Monat geschlossen ist. */
+const vermerk = (monate, art) => (monate.length ? { nachAbschluss: monate, vermerk: NACH_ABSCHLUSS[art] } : {});
 
 // ------------------------------------------------------------
 //  16.10.2026 · BUGS-947 S161-1 / S161-2 — LE MOIS D'UNE CLE DE ZUORDNUNG.
@@ -93,26 +123,14 @@ async function rechnungMonatVerriegelt(datum) {
 //  La cle porte la semaine (`29.12-04.01.27|2`). `ablehnen` la lisait par une
 //  regex qui prenait le MOIS du lundi (`wo[2]`) et l'ANNEE de la fin de
 //  semaine (`wo[3]`) : pour `29.12-04.01.27`, elle demandait « 2027-12 » au
-//  lieu de « 2026-12 », et un refus passait dans un decembre deja cloture.
-//  C'est la semaine a cheval sur deux annees — une par an, et c'est la seule
-//  ou le defaut se voit. `aufheben` et `vorschlagWiederherstellen`, elles,
-//  effacaient la cle SANS rien demander au verrou : l'argent d'un chantier
-//  changeait dans un mois clos.
-//
-//  Le lundi se trouve par `montagVonWeekTag` — la seule regle de calendrier
-//  de la maison, celle qui sait deja que l'annee d'un weekTag est celle du
-//  DIMANCHE. Rend `null` quand la cle ne se lit pas, et alors la porte laisse
-//  passer : une cle exotique n'est pas une faute prouvee.
+//  lieu de « 2026-12 ». Le lundi se trouve par `montagVonWeekTag` — la seule
+//  regle de calendrier de la maison, celle qui sait deja que l'annee d'un
+//  weekTag est celle du DIMANCHE. Rend `null` quand la cle ne se lit pas.
+//  (28.10.2026 : la regle sert desormais au VERMERK, plus a un refus.)
 // ------------------------------------------------------------
 function tagVonKey(key) {
   const montag = montagVonWeekTag(String(key || "").split("|")[0]);
   return montag ? isoDay(montag) : null;
-}
-
-/** Le verrou du mois POUR UNE CLE de Zuordnung. */
-async function rechnungKeyVerriegelt(key) {
-  const tag = tagVonKey(key);
-  return tag ? rechnungMonatVerriegelt(tag) : null;
 }
 
 function invalidate() {
@@ -154,20 +172,23 @@ const _rechnungRepositoryRoh = {
     const altBest = (z || {})[key];
     if (altBest && altBest.bestaetigt && String(altBest.nr || "") === String(nr || "")
       && String(altBest.betrag) === String(betrag)) return { zuordnung: z, rec: altBest };
-    const zuBest = await rechnungMonatVerriegelt(zrVon);
-    if (zuBest) throw new Error(zuBest);
+    // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
+    // Der Vorschlag 1:1 trägt keinen Zeitraum : der Kasten nennt den Monat.
+    const zuBest = await geschlosseneMonate(zrVon, zrBis, tagVonKey(key));
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
       bestaetigt: true, manuell: !!manuell,
       von: akteur || "LN-Management", ts: new Date().toISOString(),
     };
     if (zrVon || zrBis) { rec.zeitraum = true; rec.zr_von = zrVon || null; rec.zr_bis = zrBis || null; }
+    if (zuBest.length) rec.nach_abschluss = zuBest;
     const neu = { ...(z || {}), [key]: rec };
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({
       aktion: manuell ? "rechnung_manuell_zugeordnet" : "rechnung_zugeordnet",
       akteur, ref: key, details: { baustelle, nr, betrag, manuell,
-        ...(zrVon || zrBis ? { von: zrVon || null, bis: zrBis || null } : {}) },
+        ...(zrVon || zrBis ? { von: zrVon || null, bis: zrBis || null } : {}),
+        ...vermerk(zuBest, "zugeordnet") },
     });
     // S16 — la maison l'apprend : GF + Projektmanager (voir en-tete).
     await meldeZuordnung({ key, nr, betrag, baustelle, akteur });
@@ -202,21 +223,22 @@ const _rechnungRepositoryRoh = {
         && String(a.betrag ?? "") === String(betrag ?? "");
     });
     if (alleDa) return { zuordnung: z };
-    const zuZeitraum = await rechnungMonatVerriegelt(von);
-    if (zuZeitraum) throw new Error(zuZeitraum);
+    // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
+    const zuZeitraum = await geschlosseneMonate(von, bis, ...keys.map(tagVonKey));
     const neu = { ...(z || {}) };
     const ts = new Date().toISOString();
     const perAnr = !!clean(anr);
     for (const key of keys) {
       neu[key] = { nr, betrag: betrag == null ? null : betrag, bestaetigt: true,
         manuell: true, ...(perAnr ? { anr: clean(anr) } : { zeitraum: true }),
-        ...(von || bis ? { zr_von: von || null, zr_bis: bis || null } : {}), von: akteur || "LN-Management", ts };
+        ...(von || bis ? { zr_von: von || null, zr_bis: bis || null } : {}), von: akteur || "LN-Management", ts,
+        ...(zuZeitraum.length ? { nach_abschluss: zuZeitraum } : {}) };
     }
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: perAnr ? "rechnung_anr_zugeordnet" : "rechnung_zeitraum_zugeordnet",
       akteur, ref: perAnr ? `anr|${clean(anr)}|${nr}` : `zeitraum|${nr}`,
       details: { nr, betrag, ...(perAnr ? { anr: clean(anr) } : {}), von: von || null, bis: bis || null,
-        anzahlBaustellen: baustellen.length, baustellen } });
+        anzahlBaustellen: baustellen.length, baustellen, ...vermerk(zuZeitraum, "zugeordnet") } });
     // S16 — UNE cloche pour le lot, pas une par Kasten : c'est un seul acte.
     // Elle NOMME les chantiers touches — n°274 : « tout ecart entre les deux
     // doit etre VISIBLE, jamais resolu en silence ».
@@ -239,7 +261,8 @@ const _rechnungRepositoryRoh = {
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
     // 17.09.2026 (Gate Sweep ④) — le mois se lit dans la clé du Kasten
     // (`01.09-07.09.26|2` : le lundi de la semaine). Un mois clos ne se rejuge
-    // pas, dans un sens comme dans l'autre.
+    // pas, dans un sens comme dans l'autre. — Bis 28.10.2026 : seither liest
+    // man den Monat für den VERMERK, nicht mehr für einen Refus (Kopf).
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — déjà refusée : on ne repose ni la trace ni
     // la cloche.
@@ -249,19 +272,20 @@ const _rechnungRepositoryRoh = {
     const altAb = (z || {})[key];
     if (altAb && altAb.abgelehnt) return { zuordnung: z, rec: altAb };
     // S161-1 : le mois du LUNDI, annee comprise (voir `tagVonKey`).
-    const zuAb = await rechnungKeyVerriegelt(key);
-    if (zuAb) throw new Error(zuAb);
+    // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
+    const zuAb = await geschlosseneMonate(tagVonKey(key));
     const ts = new Date().toISOString();
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
       bestaetigt: false, abgelehnt: true, abgelehnt_grund: clean(grund),
       abgelehnt_von: akteur || "LN-Management", abgelehnt_am: ts,
       von: akteur || "LN-Management", ts,
+      ...(zuAb.length ? { nach_abschluss: zuAb } : {}),
     };
     const neu = { ...(z || {}), [key]: rec };
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: "rechnung_vorschlag_abgelehnt", akteur, ref: key,
-      grund: clean(grund), details: { baustelle, nr, betrag } });
+      grund: clean(grund), details: { baustelle, nr, betrag, ...vermerk(zuAb, "abgelehnt") } });
     // PAS DE CLOCHE ICI, ET C'EST MESURÉ : S16 ⑧ le dit mot pour mot — « le
     // refus d'un Vorschlag ne sonne PAS, rien n'a été attribué ». La cloche de
     // ce module annonce qu'une facture s'est POSÉE sur un chantier ; écarter
@@ -278,17 +302,17 @@ const _rechnungRepositoryRoh = {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — rien à rétablir deux fois.
     if (!(z || {})[key]) return { zuordnung: z || {} };
-    // 16.10.2026 (BUGS-947 S161-2) — ET CELLE-CI ECRIT : elle passe donc
+    // 16.10.2026 (BUGS-947 S161-2) — ET CELLE-CI ECRIT : elle passait donc
     // devant le verrou du mois, comme les deux portes d'attribution et comme
-    // `ablehnen`. Effacer la cle d'un mois clos change l'argent compte sur ce
-    // chantier apres la cloture.
-    const zuWh = await rechnungKeyVerriegelt(key);
-    if (zuWh) throw new Error(zuWh);
+    // `ablehnen`.
+    // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt, comme
+    // `ablehnen` dont elle est le chemin de retour.
+    const zuWh = await geschlosseneMonate(tagVonKey(key));
     const neu = { ...(z || {}) };
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: "rechnung_vorschlag_wiederhergestellt", akteur, ref: key,
-      details: { baustelle } });
+      details: { baustelle, ...vermerk(zuWh, "wiederhergestellt") } });
     invalidate();
     return { zuordnung: neu };
   },
@@ -304,16 +328,14 @@ const _rechnungRepositoryRoh = {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — rien à détacher deux fois.
     if (!(z || {})[key]) return { zuordnung: z || {} };
-    // 16.10.2026 (BUGS-947 S161-2) — puis le verrou du mois : la Statistik
-    // cesse de compter cet argent sur ce chantier, et un mois clos ne change
-    // plus de chiffre.
-    const zuAuf = await rechnungKeyVerriegelt(key);
-    if (zuAuf) throw new Error(zuAuf);
+    // 16.10.2026 (BUGS-947 S161-2) — puis le verrou du mois (jusqu'au 28.10.2026).
+    // 28.10.2026 · Inhaber-Entscheid — erlaubt, aber verfolgt (siehe Kopf).
+    const zuAuf = await geschlosseneMonate(tagVonKey(key));
     const neu = { ...(z || {}) };
     delete neu[key];
     await sSet(RECHNUNG_ZUORDNUNG_KEY, neu);
     await logEreignis({ aktion: "rechnung_zuordnung_aufgehoben", akteur, ref: key,
-      grund: clean(grund), details: { baustelle } });
+      grund: clean(grund), details: { baustelle, ...vermerk(zuAuf, "aufgehoben") } });
     invalidate();
     return { zuordnung: neu };
   },
