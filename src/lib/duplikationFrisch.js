@@ -49,11 +49,21 @@ export async function wocheNochFrisch(week, { lesen = (tag) => planungRepository
 // ------------------------------------------------------------
 export const DUPLIKAT_NICHT_NACHGEZOGEN = "Die Kopie ist angelegt, aber die Woche wurde nicht wie angekündigt gespeichert (anderes Gerät oder keine Verbindung) — Leistungsnachweise, Durchführungen, Fotos, Kontrollen und Chats der folgenden Kästen wurden NICHT verschoben. Bitte neu laden und prüfen.";
 
+// SCHALTER (Leitstand 20:00Z, Koordinator #20 6479167889 : « wenn riskant,
+// hinter einen Schalter, standardmäßig aus »). Le risque : une écriture lente
+// (hors ligne, > `frist`) laisserait la copie à bi+1 SANS décalage. Tant que
+// `VITE_DUPLIKAT_NACH_SPEICHERN` n'est pas "1" au build, la réponse est "ok"
+// tout de suite : le décalage part comme avant 3.5.5 (la garde
+// `wocheNochFrisch` et la fusion de planMerge restent, elles, actives).
+export const duplikatNachSpeichernAn = () => !!(import.meta.env && import.meta.env.VITE_DUPLIKAT_NACH_SPEICHERN === "1");
+
 export function duplikatGespeichert(tag, bi, vorher, {
   abonnieren = planGeschriebenAbonnieren,
   lesen = (t) => planungRepository.readWeek(t, { basis: false }),
   frist = 10000,
+  an = duplikatNachSpeichernAn(),
 } = {}) {
+  if (!an) return Promise.resolve("ok");
   const O = JSON.stringify(vorher || []);
   return new Promise((fertig) => {
     let aus = false, weg = () => {};
