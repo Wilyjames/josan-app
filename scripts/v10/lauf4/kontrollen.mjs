@@ -1085,7 +1085,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       else {
         const B = bereichDer(f);
         w = B ? falscherAkteur(B.bereich, f.ansicht) : null;
-        if (w) { erw = { ergebnis: "refus", motif: wacheMotif(drole(w), B.label), quelle: WACHE_QUELLE }; quelle = WACHE_QUELLE; }
+        if (w) { erw = stilleTuer(t) ? { ergebnis: "still", motif: wacheMotif(drole(w), B.label), quelle: WACHE_QUELLE, still: stillOrakel() } : { ergebnis: "refus", motif: wacheMotif(drole(w), B.label), quelle: WACHE_QUELLE }; quelle = WACHE_QUELLE; }   // r35 : porte silencieuse, voir fin de fichier
         else {
           w = "mitarbeiter";
           bericht.ohneFalschen.push({ porte: t.porte, bereich: B ? B.bereich : null, grund: glatt(r.keinFalscher || "aucun profil de bureau sans ce droit") });
@@ -2193,3 +2193,35 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && pro
 //  ansicht, schirm, anker, funktion, eingabe, recht, grund, monat, doppel,
 //  idempotenz, cas, audit, glocke, rueckweg, hin, ohne, zweifel.
 // ============================================================
+
+// ============================================================
+//  r35 (28.10.2026, Inhaber-Entscheid via Koordination) — LA PORTE SILENCIEUSE
+//  ET SON ORACLE.
+//
+//  R3.3 P2 (W4, 27.10) a déclaré des gestes de fond « still » : sans le droit,
+//  la porte est SAUTÉE et rend { gesetzt: false, still: true } — rien n'est
+//  écrit, aucune trace (seriellesRepository / mitWache, `still: [...]`). Pour le
+//  mauvais acteur, c'est exactement le but du contrôle : rien ne s'écrit. Le
+//  refus que l'oracle attendait ne vient donc jamais ; le banc lisait « ok »
+//  (FAIL d'oracle, uebertragVerfallBuchen, 28.10). Décision : l'oracle de ces
+//  portes attend « still, nichts geschrieben ». Le motif reste celui de la
+//  garde (c'est lui que l'essai WRONG ACTOR du Gate Sweep cite).
+//
+//  La liste se LIT dans la source (la déclaration `still: [...]` du fichier de
+//  la porte), pas recopiée : une porte déclarée silencieuse demain suit seule.
+// ============================================================
+function stillOrakel() { return { seit: "2026-10-28", grund: "R3.3 P2 : porte silencieuse — sans le droit, sautée, rien écrit ({ gesetzt: false, still: true }) ; Inhaber 28.10.2026" }; }
+function stilleTuer(t) {
+  if (!t || !t.porte || !t.datei) return false;
+  const name = String(t.porte).split(".").pop();
+  const cache = stilleTuer.cache || (stilleTuer.cache = new Map());
+  const datei = String(t.datei).replace(/:\d+$/, "");
+  if (!cache.has(datei)) {
+    let src = "";
+    try { src = readFileSync(join(RACINE, datei), "utf8"); } catch { src = ""; }
+    const namen = new Set();
+    for (const m of src.matchAll(/\bstill:\s*\[([^\]]*)\]/g)) for (const n of m[1].matchAll(/["']([A-Za-z0-9_]+)["']/g)) namen.add(n[1]);
+    cache.set(datei, namen);
+  }
+  return cache.get(datei).has(name);
+}
