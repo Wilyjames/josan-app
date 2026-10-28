@@ -8,7 +8,11 @@
 //  (20261029160600 : la règle `offenePflicht`, sous la RLS de l'appelant).
 //  `null` = « je ne sais pas » (porte absente, ligne illisible, refus,
 //  réseau) : l'appelant compte comme avant, sur le catalogue.
+//  EXT-17 (28.10.2026) : d'abord la porte unique (kopfStand.js) — le nombre
+//  vient avec les têtes du menu, une lecture, gardée par `version` ; la porte
+//  R3.4 ne sert plus que contre un serveur qui n'a pas la porte unique.
 // ============================================================
+import { kopfStandLesen } from "./kopfStand.js";
 
 const RPC = Object.freeze({ offenePflicht: "dokumente_offene_pflicht_zaehlen" });
 let tuerFehlt = false;
@@ -18,10 +22,14 @@ const standardRpc = async (name) => {
   return m.supabase.rpc(name);
 };
 
-/** Le nombre compté au serveur pour `name`, ou `null`. */
-export async function serverZaehlen(name, { rpc = standardRpc } = {}) {
+/** Le nombre compté au serveur pour `name`, ou `null`. `version` : celle de la ligne lue par l'appelant. */
+export async function serverZaehlen(name, { rpc = standardRpc, version } = {}) {
   const fn = RPC[name];
   if (!fn || tuerFehlt) return null;
+  if (name === "offenePflicht") {
+    const s = await kopfStandLesen({ rpc, version });
+    if (s !== undefined) return s ? s.n : null;
+  }
   try {
     const { data, error, status } = await rpc(fn);
     if (error) {
