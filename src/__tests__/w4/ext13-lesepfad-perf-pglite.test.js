@@ -46,7 +46,6 @@
 //  EXT13_BERICHT=<fichier.json> écrit les
 //  chiffres avant/après (deux bases) pour le RENDU.
 // ============================================================
-import { cpuMs } from "../_zeit.js";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import process from "node:process";
@@ -57,6 +56,7 @@ const OHNE_FIX = process.env.EXT13_OHNE_FIX === "1";
 const OHNE = process.env.EXT13_OHNE ? process.env.EXT13_OHNE.split(",") : null;
 const BERICHT = process.env.EXT13_BERICHT || "";
 const FIX = "20261030130";
+const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2; };
 const RUNDEN = 4, LESER = 3;   // 4 écritures, après chacune 3 lectures par compte
 
 let db, PROD;
@@ -71,21 +71,22 @@ function geaendert(d, w, n) {
   return c;
 }
 
-// 28.10.2026 (EXT-34, 3.5.5) : les trois temps ci-dessous sont du temps CPU du processus (src/__tests__/_zeit.js),
-// plus l'horloge. Sous charge (plusieurs `npx vitest run` à la fois) fuelreq/ma « max » montait à 131 ms
-// (borne 100) alors que la porte ne coûte pas plus ; seul, vert. Les bornes (Ø < 20, max < 100,
-// < 3 × KV + 3, < 1,5 × part + 5) restent les mêmes ; ce qui change est l'unité.
 /** Le temps de l'appel de la porte, sous le compte, une clé. */
 const tuerZeit = (base, k, key) => als(base, k, async () => {
-  const { ms, r } = await cpuMs(async () => (await base.query("select quelle, octet_length(value) b from public.kv_tabellen_lesen(array[$1])", [key])).rows[0]);
-  return { ms, quelle: r && r.quelle, b: r && r.b };
+  const t0 = performance.now();
+  const r = (await base.query("select quelle, octet_length(value) b from public.kv_tabellen_lesen(array[$1])", [key])).rows[0];
+  return { ms: performance.now() - t0, quelle: r && r.quelle, b: r && r.b };
 });
 /** La référence : la lecture du mode kv (app_state sous la RLS du compte), même clé, même instant. */
 const kvZeit = (base, k, key) => als(base, k, async () => {
-  return (await cpuMs(() => base.query("select value, version from public.app_state where key = $1", [key]))).ms;
+  const t0 = performance.now();
+  await base.query("select value, version from public.app_state where key = $1", [key]);
+  return performance.now() - t0;
 });
 const eigenZeit = (base, k, key) => als(base, k, async () => {
-  return (await cpuMs(() => base.query("select public.app_state_eigen_lesen($1)", [key]))).ms;
+  const t0 = performance.now();
+  await base.query("select public.app_state_eigen_lesen($1)", [key]);
+  return performance.now() - t0;
 });
 
 /** Le geste mesuré, sur une base en tables : { "<d>/<compte>": { avg, max, quelle, n } } (+ la part en mode kv). */
@@ -115,8 +116,17 @@ async function messen(base) {
   }
   const aus = {};
   for (const [k, e] of Object.entries(zeiten)) {
-    const avg = (t) => +(t.reduce((a, b) => a + b, 0) / t.length).toFixed(1);
-    aus[k] = { avg: avg(e.t), max: +Math.max(...e.t).toFixed(1), folge_avg: avg(e.folge), quelle: e.quelle, n: e.t.length,
+    // 28.10.2026 (EXT-34, 3.5.5) : MÉDIANE DE N, PLUS LA MOYENNE ET LE MAXIMUM D'UN SEUL APPEL. Dès que deux
+    // `npx vitest run` tournaient à la fois, la MOYENNE d'un passage (Ø 22,8 ; 24,8 contre 20) et le MAX d'un seul appel
+    // (131 contre 100) rougissaient sur un appel dérangé, la porte ne coûtant pas plus ; seul : vert. Les bornes sont
+    // INCHANGÉES (20 / 100 ms, 3 × KV + 3, 1,5 × part + 5) ; `avg` est maintenant la médiane des appels, `max` la
+    // MÉDIANE DES MAXIMA PAR RONDE (une ronde = 1 écriture puis LESER lectures, la première après l'écriture comprise :
+    // 4 maxima, il en faut au moins 2 au-dessus de la borne). Une porte vraiment ralentie ralentit TOUS les appels et
+    // toutes les rondes : le sabotage reste rouge.
+    const avg = (t) => +median(t).toFixed(1);
+    const rondenMax = [];
+    for (let i = 0; i < e.t.length; i += LESER) rondenMax.push(Math.max(...e.t.slice(i, i + LESER)));
+    aus[k] = { avg: avg(e.t), max: +median(rondenMax).toFixed(1), folge_avg: avg(e.folge), quelle: e.quelle, n: e.t.length,
       kv_avg: e.kv.length ? avg(e.kv) : null };
     if (e.part.length) aus[k].kv_part_avg = avg(e.part);
   }
@@ -222,16 +232,19 @@ describe("EXT-13 · ② la part du Mitarbeiter", () => {
 
     // ② relatif : porte / ancien chemin, même base, médiane de 5 paires alternées (un tour non compté)
     const zeit = (sql) => unter(async () => { const t0 = performance.now(); await db.query(sql, [key]); return performance.now() - t0; });
-    const median = (l) => { const x = [...l].sort((a, b) => a - b); return x.length % 2 ? x[(x.length - 1) / 2] : (x[x.length / 2 - 1] + x[x.length / 2]) / 2; };
     const relativ = async (sabotage) => {
       const neu = async () => { if (sabotage) await vergessen(); return zeit(NEU); };
       await neu(); await zeit(ALT);
-      const q = [];
-      for (let i = 0; i < 5; i++) {
-        if (i % 2 === 0) { const a = await neu(); const b = await zeit(ALT); q.push(a / b); }
-        else { const b = await zeit(ALT); const a = await neu(); q.push(a / b); }
+      // 28.10.2026 (EXT-34, 3.5.5) : MINIMUM DE 9 PAIRES ALTERNÉES, plus la médiane de 5 rapports. Sous charge (2 `npx
+      // vitest run` à la fois) le rapport médian montait à 0,36 (borne 0,3) ; seul : vert. Le bruit d'une machine
+      // partagée n'ajoute que du temps : min(porte) / min(ancien chemin) est le rapport sans interférence. Bornes
+      // INCHANGÉES (< 0,3 ; sabotage ≥ 0,3) ; le sabotage recompose à CHAQUE lecture, son minimum reste haut.
+      const na = [], nb = [];
+      for (let i = 0; i < 9; i++) {
+        if (i % 2 === 0) { na.push(await neu()); nb.push(await zeit(ALT)); }
+        else { nb.push(await zeit(ALT)); na.push(await neu()); }
       }
-      return +median(q).toFixed(3);
+      return +(Math.min(...na) / Math.min(...nb)).toFixed(3);
     };
     const r = await relativ(false);
     const rSab = await relativ(true);
@@ -239,7 +252,7 @@ describe("EXT-13 · ② la part du Mitarbeiter", () => {
       const b = JSON.parse(fs.readFileSync(BERICHT, "utf8"));
       fs.writeFileSync(BERICHT, JSON.stringify({ ...b, lastfest: { relativ: r, relativ_sabotage: rSab, folge_sabotage: sabotiertN } }, null, 1));
     }
-    expect(r, "porte (part gardée) / ancien chemin, médiane de 5 paires").toBeLessThan(0.3);
+    expect(r, "porte (part gardée) / ancien chemin, minimum de 9 paires").toBeLessThan(0.3);
     expect(rSab, "SABOTAGE : la porte recompose à chaque lecture — le jugement relatif rougit").toBeGreaterThanOrEqual(0.3);
   }, 300000);
 });
