@@ -114,3 +114,33 @@ describe("die Grenze für lohn : genau Büro, genau das Feld", () => {
     expect(JSON.stringify(nach)).toContain("\"p\":\"falls\"");
   });
 });
+
+// Koordinator PR #25 09:53Z : « die Sabotage in die Bank ». Jede Sabotage verändert
+// die gespielte Form und zeigt, dass die Bank oben sie fängt ; danach zurück.
+describe.skipIf(OHNE)("Sabotage — die Bank fängt sie", () => {
+  const form = async () => (await db.query("select form from public.app_state_feldprojektion where grundschluessel = 'app:stammdaten'")).rows[0].form;
+  const setzeForm = (f) => db.query("update public.app_state_feldprojektion set form = $1 where grundschluessel = 'app:stammdaten'", [JSON.stringify(f)]);
+  const sabotiert = async (aendern_, fn) => {
+    const echt = await form();
+    try { await setzeForm(aendern_(structuredClone(echt))); await fn(); } finally { await setzeForm(echt); }
+  };
+  it("ohne den « falls »-Zweig : lohn kann eine Büro-Fiche NICHT mehr ändern → « lohn · bueroAendern » wäre rot", async () => {
+    await sabotiert((f) => { f.teile.mitarbeiter.element = f.teile.mitarbeiter.element.andernfalls; return f; }, async () => {
+      await setzen(db, "app:stammdaten", SD());
+      const r = await aendern(db, "lohn", "app:stammdaten", G.bueroAendern);
+      expect(r.ok && JSON.stringify((await lesen(db, "app:stammdaten")).value) === JSON.stringify(G.bueroAendern(SD()))).toBe(false);
+    });
+  });
+  it("« auf: neu » statt « alt » : lohn benennt eine Baustellen-Fiche beim Umstellen um → « Umstellen UND Umbenennen » wäre rot", async () => {
+    await sabotiert((f) => { f.teile.mitarbeiter.element.auf = "neu"; return f; }, async () => {
+      await setzen(db, "app:stammdaten", SD());
+      await aendern(db, "lohn", "app:stammdaten", (s) => ma(G.umstellen(s), "bert-b", (m) => ({ ...m, name: "Bert Neu" })));
+      expect((await lesen(db, "app:stammdaten")).value.mitarbeiter.find((m) => m.id === "bert-b").name).toBe("Bert Neu");
+    });
+  });
+  it("nach der Sabotage : die echte Form gilt wieder", async () => {
+    await setzen(db, "app:stammdaten", SD());
+    await aendern(db, "lohn", "app:stammdaten", (s) => ma(G.umstellen(s), "bert-b", (m) => ({ ...m, name: "Bert Neu" })));
+    expect((await lesen(db, "app:stammdaten")).value.mitarbeiter.find((m) => m.id === "bert-b").name).toBe("Bert Brandt");
+  });
+});
