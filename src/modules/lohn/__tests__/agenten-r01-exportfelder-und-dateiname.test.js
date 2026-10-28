@@ -126,7 +126,7 @@ describe("R01 · A5 · les bords d'un champ texte dans le fichier DATEV", () => 
   // « le \r survit » devient donc son contraire.
   it("③ un retour chariot dans un nom ne coupe plus la ligne du fichier DATEV", () => {
     const csv = csvDatev(einMann("Meier\rSchmidt"), { mitarbeiter: [] }, null);
-    expect(csv).not.toContain("\r");
+    expect(csv.replace(/\r\n/g, "\n")).not.toContain("\r");   // E06-4 : le CRLF de fin de ligne est la règle ; aucun \r SEUL ne coupe un champ
     // Un lecteur CSV qui coupe sur \r y voit une ligne de plus.
     const zeilenLf = csv.split(/\r?\n/).filter(Boolean).length;
     const zeilenCr = csv.split(/\r\n|\r|\n/).filter(Boolean).length;

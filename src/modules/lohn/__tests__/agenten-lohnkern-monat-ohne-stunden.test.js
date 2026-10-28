@@ -107,8 +107,8 @@ describe("LOHNKERN · le mois sans heures et la coupe qui le traverse", () => {
     // AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;…
     expect(f[1], "la Steuerklasse se retrouve par le nom").toBe("1");
     expect(f[2]).toBe("0");
-    expect(f[3]).toBe("0.00");
-    expect(f[7]).toBe("0.00");
+    expect(f[3]).toBe("0,00");
+    expect(f[7]).toBe("0,00");
     expect(f[8]).toBe("300,00");
     expect(f[9]).toBe("-300,00");
   });

@@ -24,7 +24,7 @@ const E = (tag, von, bis, net) => ({ id: `e-${tag}`, name: NAME, monday: MONTAG,
   von, bis, net, baustelle: "Speyer Bf", wirk: statusWirkung(""), uhrzeit: `${von}-${bis}`, date: new Date(Date.UTC(2026, 10, 2 + tag)) });
 const MIT = [E(0, "07:00", "14:30", 420), E(1, "06:00", "14:30", 480)];   // +1 h = 20,00 €
 const OHNE = [E(1, "06:00", "14:30", 480)];
-const zahl = (s) => +String(s).replace(/"/g, "");
+const zahl = (s) => +String(s).replace(/"/g, "").replace(",", ".");
 
 describe("R3.3 · Spalte « Aufstockung 8 h »", () => {
   it("CSV Lohn-Monat: die Spalte erklärt das Brutto, Summe inklusive", () => {

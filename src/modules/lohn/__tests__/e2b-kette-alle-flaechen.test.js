@@ -31,7 +31,7 @@ const ZWEI = ["28.09-04.10.26_0_1_0", "28.09-04.10.26_0_3_0"];
 const EINS = einsaetzeVon(welt()).filter((e) => ZWEI.includes(e.id));
 const ERWARTET = { "2026-09": 136, "2026-10": 148 };
 const kopf = (csv) => csv.split(/\r?\n/)[0].split(";");
-const wert = (csv, col) => +csv.trim().split(/\r?\n/).find((l) => l.includes(MA_A.name)).split(";")[kopf(csv).indexOf(col)];
+const wert = (csv, col) => +csv.trim().split(/\r?\n/).find((l) => l.includes(MA_A.name)).split(";")[kopf(csv).indexOf(col)].replace(",", ".");
 
 afterEach(() => { konditionenAnwenden(null); });
 
@@ -51,7 +51,7 @@ const flaechen = (monat) => {
     Nachweis: nw.lohnkosten.gesamt,
     CSV: wert(csvMonat(res, SD, null), "Brutto"),
     DATEV: geldLinie(datevZeilen(res, SD).filter((z) => z.name === MA_A.name).reduce((s, z) => s + (+z.betrag || 0), 0)),
-    "DATEV-Datei": csvDatev(res, SD, null).includes(ERWARTET[monat].toFixed(2)) ? ERWARTET[monat] : null,
+    "DATEV-Datei": csvDatev(res, SD, null).includes(ERWARTET[monat].toFixed(2).replace(".", ",")) ? ERWARTET[monat] : null,
     Gesamt: wert(csvLohnGesamt(res, SD, null, { abgerechnet: {} }), "Brutto"),
     Statistik: geld.lohnBy[e.id],
     "Planung (Satz × 8 h)": geldLinie(plan * 8),

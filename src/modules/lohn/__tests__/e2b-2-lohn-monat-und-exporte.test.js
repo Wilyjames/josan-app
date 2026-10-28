@@ -86,7 +86,7 @@ describe("E2b ② KETTE : la semaine à cheval sur le 1er octobre, sur sept surf
     // 01.10 100 SI 8 h × 18,50 + 02.10 250 BE 8 h × 18,00 + 04.10 5 h × 18,50
     expect(spalte(m.csv, MA_A.name, "Grundlohn")).toBe("384,50");
     // Zuschläge du dimanche soir : 2,840909… h·taux, au taux du jour
-    expect(spalte(m.csv, MA_A.name, "Zuschlaege")).toBe("52.56");
+    expect(spalte(m.csv, MA_A.name, "Zuschlaege")).toBe("52,56");
     expect(spalte(m.csv, MA_A.name, "AbwesenheitBezahlt"), "Urlaub du 05.10 × 16,50").toBe("132,00");
     expect(spalte(m.csv, MA_B.name, "Grundlohn"), "l'autre homme n'a pas de version").toBe("288,00");
   });
@@ -94,11 +94,11 @@ describe("E2b ② KETTE : la semaine à cheval sur le 1er octobre, sur sept surf
   it("les sept surfaces disent le même euro d'octobre", () => {
     konditionenAnwenden(VERSION);
     const m = messen("2026-10");
-    const brutto = +spalte(m.csv, MA_A.name, "Brutto");
+    const brutto = +spalte(m.csv, MA_A.name, "Brutto").replace(",", ".");
     expect(brutto).toBe(569.06);
     expect(m.res.rows.find((r) => r.name === MA_A.name).brutto).toBeCloseTo(brutto, 2);
     expect(m.einheit.karte[namensSchluessel(MA_A.name)].brutto).toBe(brutto);
-    expect(+spalte(m.gesamt, MA_A.name, "Brutto")).toBe(brutto);
+    expect(+spalte(m.gesamt, MA_A.name, "Brutto").replace(",", ".")).toBe(brutto);
     expect(m.verlauf.rows.find((r) => r.key === "2026-10").brutto, "Verlauf du mois (sans absence)").toBe(geldLinie(384.5 + 52.56));
     const detailGrund = geldLinie(m.detail.reduce((s, r) => s + r.L.grund, 0));
     expect(detailGrund, "détail du PDF").toBe(384.5);

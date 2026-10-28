@@ -82,10 +82,10 @@ describe("LOHNKERN · l'arrondi à l'euro et le montant à virer", () => {
   it("régime euro : sur chaque ligne du CSV, Brutto − Abzuege + Rundung = Auszahlung", () => {
     const csv = csvMonat(mitAbzuegen(monat("euro"), new Map()), SD, null);
     const z = csvZeile(csv, 1);
-    expect(z.Abzuege).toBe("0.00");
+    expect(z.Abzuege).toBe("0,00");
     expect(z.Brutto).toBe("100,50");
     expect(z.Auszahlung).toBe("101,00");
-    expect(z.Rundung).toBe("0.50");
+    expect(z.Rundung).toBe("0,50");
     expect(+z.Auszahlung.replace(",", ".")).toBeCloseTo(+z.Brutto.replace(",", ".") - +z.Abzuege.replace(",", ".") + +z.Rundung.replace(",", "."), 2);
   });
 

@@ -108,7 +108,7 @@ describe("R01 · A2 — le chiffre d'aout suivi de bout en bout", () => {
 
     // (5) CSV du Verlauf — la meme somme, l'autre porte.
     const cv = csvVerlauf(v);
-    expect(cv).toContain("88.00");
+    expect(cv).toContain("88,00");
 
     // (6) Somme des Lohnarten DATEV — doctrine du n°230.
     expect(summeDerLohnarten(res)).toBe(81.02);

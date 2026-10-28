@@ -241,11 +241,11 @@ describe("S09 ③ — bord (1) : la somme du fichier DATEV EST l'euro verse", ()
     const c = zeile.split(";");
     expect(c[1]).toBe("1");
     expect(c[2]).toBe("8");
-    expect(c[3]).toBe("69.50");
+    expect(c[3]).toBe("69,50");
     expect(c[4]).toBe("938,25");
-    expect(c[5]).toBe("47.01");
+    expect(c[5]).toBe("47,01");
     expect(c[7]).toBe("985,26");
-    expect(c[8]).toBe("0.00");
+    expect(c[8]).toBe("0,00");
     expect(c[9]).toBe("985,00");
     expect(c[10]).toBe("-0,26");
     // La ligne se REFERME : Brutto - Abzuege + Rundung = Auszahlung.

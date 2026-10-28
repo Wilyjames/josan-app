@@ -110,7 +110,7 @@ describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire",
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, res());
     expect(v).toMatchObject({ status: "geschlossen", damals: 200, jetzt: 200, differenz: 0 });
     expect(v.auffaellig).toBe(false);
-    expect(vermerkFelder(v)).toBe("geschlossen;200,00;0,00;;");
+    expect(vermerkFelder(v)).toBe("geschlossen;200.00;0.00;;");
   });
 
   it("mois CLOS puis règle changée : l'écart est nommé, signé, au centime", () => {
@@ -118,14 +118,14 @@ describe("n231 UNIT — abschlussVermerk : nommer l'état du mois, ou se taire",
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, lohnMonat(30));
     expect(v).toMatchObject({ damals: 200, jetzt: 300, differenz: 100, auffaellig: true });
     // Le signe voyage : « +100.00 » se lit comme l'écran l'écrit.
-    expect(vermerkFelder(v)).toBe("geschlossen;200,00;+100,00;;");
+    expect(vermerkFelder(v)).toBe("geschlossen;200.00;+100.00;;");
   });
 
   it("un écart NÉGATIF garde son signe — on ne montre pas que ce qui grossit", () => {
     const snap = schnappschuss({ monat: MONAT, lohnRes: lohnMonat(30) });   // photo 300,00
     const v = abschlussVermerk({ status: "geschlossen", schnappschuss: snap }, lohnMonat(20));
     expect(v.differenz).toBe(-100);
-    expect(vermerkFelder(v)).toBe("geschlossen;300,00;-100,00;;");
+    expect(vermerkFelder(v)).toBe("geschlossen;300.00;-100.00;;");
   });
 
   it("mois ROUVERT : l'état est nommé, l'écart NON — le fichier suit l'écran", () => {
@@ -197,7 +197,7 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     // n°240 : les colonnes du BRUT sont désormais suivies de celles du versé —
     // on lit les siennes par leur place dans la queue de cinq.
     const ligne = spalten(csvDatev(apres, sdMit(30), satz), 1);
-    const fichier = { damals: +ligne.at(-4), differenz: +ligne.at(-3) };
+    const fichier = { damals: +ligne.at(-4).replace(",", "."), differenz: +ligne.at(-3).replace(",", ".") };
 
     // Les deux bouts sont cités, et ils sont ÉGAUX — c'est la charnière.
     expect(ecran.damals).toBe(200);
@@ -217,7 +217,7 @@ describe("n231 KETTE — du dépôt de clôture jusqu'aux deux fichiers du Steue
     // n'a pas ramené le fichier à la photo — ce serait inventer une règle.
     const urlaub = datev.trim().split(/\r?\n/).map((l) => l.split(";"))
       .find((c) => c[4] === "1003");
-    expect(urlaub[6]).toBe("10.00");
+    expect(urlaub[6]).toBe("10,00");
     expect(urlaub[7]).toBe("300,00");
     // Et le récapitulatif dit toujours son Brutto vivant.
     expect(csvMonat(apres, sdMit(30), satz)).toContain(";300,00;");

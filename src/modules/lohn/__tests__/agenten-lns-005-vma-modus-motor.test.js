@@ -186,9 +186,9 @@ describe("LNS-005 ② · « auszahlung » — la ligne de Lohnart traverse toute
     expect(kopf.slice(-5)).toEqual(VERMERK_SPALTEN.split(";"));
     expect(kopf[kopf.length - 6]).toBe("VMA");
     const i = kopf.indexOf("VMA");
-    expect(csv.trim().split(/\r?\n/)[1].split(";")[i]).toBe("28.00");
+    expect(csv.trim().split(/\r?\n/)[1].split(";")[i]).toBe("28,00");
     // La ligne « Summe » dit la même chose.
-    expect(csv.trim().split(/\r?\n/)[2].split(";")[i]).toBe("28.00");
+    expect(csv.trim().split(/\r?\n/)[2].split(";")[i]).toBe("28,00");
   });
 
   it("freigabeSumme (décision 27) : la même arithmétique que le mois", () => {

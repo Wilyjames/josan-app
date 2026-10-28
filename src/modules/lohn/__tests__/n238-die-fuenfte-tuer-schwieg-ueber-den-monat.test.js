@@ -124,7 +124,7 @@ describe("n238 UNIT — bueroCsvDatev nomme l'état du mois", () => {
     const csv = bueroCsvDatev(bueroLohn(), SD, MONAT, v);
     expect(feld(csv, 1, "MonatStatus")).toBe("geschlossen");
     expect(feld(csv, 1, "MonatAbschlussBrutto")).toBe("200,00");
-    expect(feld(csv, 1, "MonatAbweichung")).toBe("0.00");
+    expect(feld(csv, 1, "MonatAbweichung")).toBe("0,00");
   });
 
   it("mois clos PUIS bougé : l'écart signé voyage jusque dans le fichier du Büro", () => {

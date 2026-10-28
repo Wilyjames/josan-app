@@ -94,7 +94,7 @@ const istFuss = (z) => z.slice(0, 2).some((v) => /^"?Summe"?$/.test(String(v)));
 /** Les lignes de données (tout sauf le pied « Summe »). */
 const daten = (csv) => zeilen(csv).filter((z) => !istFuss(z));
 const fuss = (csv) => zeilen(csv).find(istFuss);
-const zahl = (csv, name, z) => +z[kopf(csv).indexOf(name)];
+const zahl = (csv, name, z) => +String(z[kopf(csv).indexOf(name)]).replace(",", ".");
 
 describe("Décision 27 · les quatre portes trient, et leur Summe suit", () => {
   it("① CSV DU MOIS — le total du fichier ÉGALE la somme de SES lignes", () => {
@@ -114,7 +114,7 @@ describe("Décision 27 · les quatre portes trient, et leur Summe suit", () => {
     expect(zahl(csv, "Brutto", f), "le pied comptait encore les trois hommes").toBe(740.6);
     expect(zahl(csv, "Brutto", f)).not.toBe(RES().summe.brutto);
     // Les heures aussi : NettoStunden est écrit en heures décimales.
-    expect(+fuss(csv)[kopf(csv).indexOf("NettoStunden")]).toBe(46);
+    expect(+fuss(csv)[kopf(csv).indexOf("NettoStunden")].replace(",", ".")).toBe(46);
   });
 
   it("② CSV DU MOIS — la mention est sur le fichier, et sur chaque ligne", () => {

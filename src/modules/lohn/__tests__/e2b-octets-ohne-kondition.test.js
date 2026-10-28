@@ -25,6 +25,7 @@ import { oktette, MA_A } from "./e2b-welt.js";
 // BUGS-947 / L12 : l'autorite de la maison sur « quel jour etait-ce a Berlin ».
 import { berlinTag, isoDay } from "../../../lib/dates.js";
 import { konditionenAnwenden } from "../konditionen.js";
+import { csvDeutsch } from "../../../lib/export/brand.js";
 
 const HIER = JSON.parse(readFileSync(new URL("./e2b-octets-hier.json", import.meta.url), "utf8"));
 const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
@@ -92,6 +93,11 @@ const tageVonBerlin = (s) => String(s).replace(ISO_INSTANT, (g) => berlinTag(g) 
 const tageVonHier = (s) => String(s).replace(ISO_INSTANT,
   (g) => { const d = new Date(g); return Number.isNaN(d.getTime()) ? g : isoDay(d); });
 const MONATE = ["2026-09", "2026-10"];
+// 28.10.2026 · EXT-06b · E06-4 (Inhaber-Entscheid, Koordinator #10) — les fichiers CSV de la paie
+// écrivent Dezimalkomma + CRLF (`brand.js#csvDeutsch`). Ce changement est VOULU et nommé, comme
+// la règle des sigles ci-dessus : la référence d'hier, passée par la MÊME fonction, doit redonner
+// l'octet d'aujourd'hui. Seules les sorties CSV y passent ; tout autre écart reste rouge.
+const nachE064Regel = (k, s) => (["csvMonat", "csvDatev", "csvLohnGesamt", "bueroDatev"].includes(k) ? csvDeutsch(s) : s);
 
 const vergleichen = () => {
   const abweichend = [];
@@ -102,6 +108,7 @@ const vergleichen = () => {
       if (sha(o[k]) === ref.sha256 && o[k].length === ref.laenge) continue;
       const roh = ROH[monat] && ROH[monat][k];
       if (roh != null && nachSigleRegel(roh) === o[k]) continue;
+      if (roh != null && nachE064Regel(k, nachSigleRegel(roh)) === o[k]) continue;
       // En dernier : le marqueur de jour, ramene a son jour de Berlin des deux
       // cotes. Voir la note de `nachTagesRegel` ci-dessus.
       if (roh != null && tageVonBerlin(nachSigleRegel(roh)) === tageVonHier(o[k])) continue;

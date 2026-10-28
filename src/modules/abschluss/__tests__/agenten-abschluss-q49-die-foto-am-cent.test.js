@@ -94,7 +94,7 @@ describe("Q49 · la photo de clôture ne prend plus l'arrondi", () => {
     expect(spalte(csv, "MonatAbschlussBrutto", somme), "② ce que la photo a figé")
       .toBe("202,51");
     expect(spalte(csv, "MonatAbweichung", somme), "③ et aucun mouvement inventé")
-      .toBe("0.00");
+      .toBe("0,00");
   });
 
   it("⑤ le DATEV porte la même valeur que la photo, et sa somme tient", () => {
@@ -116,7 +116,7 @@ describe("Q49 · la photo de clôture ne prend plus l'arrondi", () => {
     const iLohnart = kopf.indexOf("Lohnart");
     const summe = zeilen
       .filter((z) => z.split(";")[iLohnart] !== "2001")
-      .reduce((a, z) => a + (+z.split(";")[iBetrag]), 0);
+      .reduce((a, z) => a + (+z.split(";")[iBetrag].replace(",", ".")), 0);
     expect(Math.round(summe * 100) / 100, "les Lohnarten hors arrondi valent le brut")
       .toBe(202.51);
   });
