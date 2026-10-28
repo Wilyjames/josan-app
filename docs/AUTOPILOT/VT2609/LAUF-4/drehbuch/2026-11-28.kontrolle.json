@@ -10054,7 +10054,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_angenommen",
-      "quelle": "src/lib/dokument/ablage.js:1438"
+      "quelle": "src/lib/dokument/ablage.js:1458"
      },
      "gelesen": "une seule décision angenommen pour la version courante et une seule ligne ausgangsdokument_angenommen"
     },
@@ -10066,7 +10066,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même version, la porte relit la dernière décision (angenommen, même version) et refuse schon_angenommen : aucune seconde décision, aucune seconde ligne au Verlauf",
-     "quelle": "src/lib/dokument/ablage.js:1428"
+     "quelle": "src/lib/dokument/ablage.js:1448"
     },
     {
      "porte": "dokumentAblage.akzeptieren",
@@ -10076,7 +10076,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_angenommen",
-     "quelle": "src/lib/dokument/ablage.js:1443"
+     "quelle": "src/lib/dokument/ablage.js:1463"
     },
     {
      "porte": "dokumentAblage.akzeptieren",
@@ -10227,7 +10227,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_angenommen",
-    "quelle": "src/lib/dokument/ablage.js:1438",
+    "quelle": "src/lib/dokument/ablage.js:1458",
     "werte": [
      {
       "was": "collision du magasin",
@@ -10267,7 +10267,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_angenommen",
-     "quelle": "src/lib/dokument/ablage.js:1438",
+     "quelle": "src/lib/dokument/ablage.js:1458",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
@@ -10395,7 +10395,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'empreinte SHA-256 des octets est pesée avant le dépôt et comparée aux arrivées papier encore en circulation : le même scan retrouve son dossier (wiederholung true), rien n'est déposé ni écrit ; sans WebCrypto l'empreinte est null et la porte dépose comme avant (ohneEmpreinte)",
-     "quelle": "src/lib/dokument/ablage.js:1355"
+     "quelle": "src/lib/dokument/ablage.js:1375"
     },
     {
      "porte": "dokumentAblage.papierLnAnlegen",
@@ -10405,7 +10405,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_papier_erfasst",
-     "quelle": "src/lib/dokument/ablage.js:1386"
+     "quelle": "src/lib/dokument/ablage.js:1406"
     },
     {
      "porte": "dokumentAblage.papierLnAnlegen",
@@ -10828,7 +10828,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un nouvel essai identique ne réécrit rien : la porte compare le rangement visé au rangement actuel et rend unveraendert true, sans décision ni ligne de plus",
-     "quelle": "src/lib/dokument/ablage.js:1268"
+     "quelle": "src/lib/dokument/ablage.js:1288"
     },
     {
      "porte": "dokumentAblage.zuordnen",
@@ -10838,7 +10838,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_zugeordnet",
-     "quelle": "src/lib/dokument/ablage.js:1288"
+     "quelle": "src/lib/dokument/ablage.js:1308"
     },
     {
      "porte": "dokumentAblage.zuordnen",
@@ -11011,7 +11011,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "revision_kollision",
-    "quelle": "src/lib/dokument/ablage.js:1254",
+    "quelle": "src/lib/dokument/ablage.js:1274",
     "werte": [
      {
       "was": "collision du magasin",
@@ -11051,7 +11051,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "revision_kollision",
-     "quelle": "src/lib/dokument/ablage.js:1254",
+     "quelle": "src/lib/dokument/ablage.js:1274",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
