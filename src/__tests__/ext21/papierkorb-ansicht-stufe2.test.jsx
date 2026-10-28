@@ -30,9 +30,11 @@ function zeige(drole) {
 }
 
 describe("① la domaine de chaque ligne", () => {
-  it("les neuf domaines du serveur ont un libellé", () => {
+  // 28.10.2026 (EXT-21, 3.5.5) : la contrainte du serveur admet « plan »
+  // (20261030340000) ; la liste attendue suit le serveur, elle n'est pas affaiblie.
+  it("les domaines du serveur ont un libellé", () => {
     expect(Object.keys(DOMAENE_LABEL).sort()).toEqual(["akten", "antraege", "dokumente", "dokumentregister", "dokumentregister_zeiger",
-      "lnanfragen", "ln", "sonstige_antraege", "zeitbefunde"].sort());
+      "lnanfragen", "ln", "sonstige_antraege", "zeitbefunde", "plan"].sort());
   });
   it("chefin : colonne Domäne, libellés et teil", () => {
     const html = zeige("chefin");

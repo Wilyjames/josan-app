@@ -11,7 +11,7 @@ export const PAPIERKORB_LIMIT = 200;
 export const PAPIERKORB_QK = ["papierkorb"];
 
 // `daten` peut peser (tabellen) : seuls les deux mots de « was » montent.
-const SPALTEN = "id, domaene, teil, eintrag_id, vorlage:daten->>vorlage, akte:daten->>akte, titel:daten->>titel, name:daten->>name, nummer:daten->>nummer, entfernt_am, rolle, grund, quelle, wiederhergestellt_am";
+const SPALTEN = "id, domaene, teil, eintrag_id, vorlage:daten->>vorlage, akte:daten->>akte, titel:daten->>titel, name:daten->>name, nummer:daten->>nummer, bezeichnung, entfernt_am, rolle, grund, quelle, wiederhergestellt_am";
 
 export async function papierkorbLesen() {
   const { data, error } = await (await client()).from("papierkorb").select(SPALTEN)
