@@ -1885,6 +1885,14 @@
     "20261030310000": [
       "funktion:stammdaten_buero_zeilen_nachziehen(p_refs text[])",
       "koerper:stammdaten_buero_zeilen_nachziehen(p_refs text[])"
+    ],
+    "20261030300000": [
+      "funktion:app_state_listen_papierkorb()",
+      "funktion:papierkorb_listen_zurueck(p_wert text, p_pfad text, p_form text, p_id_feld text, p_id text, p_roh text)",
+      "koerper:app_state_listen_papierkorb()",
+      "koerper:papierkorb_listen_zurueck(p_wert text, p_pfad text, p_form text, p_id_feld text, p_id text, p_roh text)",
+      "spalte:papierkorb.teil",
+      "trigger:app_state.trg_93_app_state_listen_papierkorb"
     ]
   }
 }
