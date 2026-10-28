@@ -2453,7 +2453,7 @@ export async function sGetPraefixMit(rohPraefix, jetons){
 // ============================================================
 //  r35 (27.10.2026) — LA FILE D'UNE CLÉ « À PART » NE SE PERD PLUS.
 //
-//  Depuis 20261029180000, le Mitarbeiter lit plan:week, msgs, material,
+//  Depuis 20261029180600, le Mitarbeiter lit plan:week, msgs, material,
 //  anwesen, ln, psaq… par SA part (lib/kvEigen.js) et y écrit par
 //  `app_state_eigen_schreiben` — à condition que la session SACHE qu'elle a lu
 //  la part (mémoire `eigenGelesen` de supabase.js, en mémoire seulement). Un

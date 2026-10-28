@@ -332,7 +332,7 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
       const v = await S.sGet("app:stammdaten", null);
       expect(v.dispoPin).toBeUndefined();
       expect(v.mitarbeiter[0]).toEqual({ id: "ma-1", name: "Anna Muster", email: "ma1@w4.test", tel: "1", geburtstag: "1990-01-01" });
-      // r35 (20261029180000, E8) : un autre, hors de ses Schichten : {id, name} seulement.
+      // r35 (20261029180600, E8) : un autre, hors de ses Schichten : {id, name} seulement.
       expect(v.mitarbeiter[1]).toEqual({ id: "ma-2", name: "Bert Beispiel" });
       await S.sSet("app:stammdaten", { ...v, mitarbeiter: v.mitarbeiter.map((m) => (m.id === "ma-1" ? { ...m, tel: "11" } : m)) });
     });
@@ -364,7 +364,7 @@ describe("W4 · smoke par profil (vrais repositories, RLS de PGlite)", () => {
     await roh("insert into public.app_state (key, value, version) values ('state:antraege', $1, 1) on conflict (key) do update set value = excluded.value, version = 1", [JSON.stringify(an)]);
     const { abwesenheitsListe, heuteAbwesend } = await import("../../modules/abwesenheit/logic.js");
     const heute = new Date("2026-10-27T10:00:00Z");
-    // r35 (20261029180000, E2) : le Mitarbeiter ne voit plus l'absence des autres
+    // r35 (20261029180600, E2) : le Mitarbeiter ne voit plus l'absence des autres
     // (hors Sakra de leur Block-Tag) — rien de Bert ici.
     await als(MA1, async () => { expect(await S.sGet("state:antraege", null)).toEqual([]); });
     for (const [rolle, sub] of DISPO.map((d) => [d, DU[d]])) {

@@ -93,7 +93,7 @@ export const MODUL_KARTE = Object.freeze({
   projekte:        { liest: ["projekte.select"], schreibt: ["projekte", "nachtrag", "nachtrag_entscheiden"] },
   diagnose:        { liest: [], schreibt: [] },
   // Verwaltung · Personal & Kosten — r35 (27.10.2026, A4) : verwaltung.daten_lesen (la clé entière) suit
-  // ces menus ; sans eux, la projection Dispo (20261029130400). Idem fuhrpark.daten_lesen pour fz*.
+  // ces menus ; sans eux, la projection Dispo (20261029180500). Idem fuhrpark.daten_lesen pour fz*.
   stamm:           { liest: ["mitarbeiter.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung"] },
   dokumente:       { liest: ["dokumente.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung"] },
   schulungen:      { liest: ["schulungen.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung"] },

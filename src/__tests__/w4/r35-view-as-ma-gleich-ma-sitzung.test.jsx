@@ -2,7 +2,7 @@
 //  r35 A4/A8 (28.10.2026, Koordination) — DIE GELIEHENE ANSICHT ZEIGT
 //  GENAU, WAS DIE MA-SITZUNG ZEIGT.
 //
-//  Seit 20261029180000 liest die MA-Sitzung ihre Schlüssel als TEIL (die
+//  Seit 20261029180600 liest die MA-Sitzung ihre Schlüssel als TEIL (die
 //  eigenen Zeilen, E1–E9), die Dispo liest unverändert GANZ. viewAsMa (die
 //  Dispo schaut in die Ansicht eines MA) rendert denselben Schirm
 //  (App.jsx#MA) mit den GANZEN Werten ; der MA selbst mit dem Teil. Wenn

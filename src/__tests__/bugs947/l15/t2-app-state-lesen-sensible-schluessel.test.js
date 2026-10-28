@@ -173,7 +173,7 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     expect((await liestAls("mitarbeiter", MA, "app:stammdaten")).length, "la ligne entiere est cachee").toBe(0);
     const [{ r }] = await als("mitarbeiter", MA, () => q("select public.app_state_eigen_lesen('app:stammdaten') r"));
     const [fiche] = JSON.parse(r.value).mitarbeiter;
-    // r35 (27.10.2026, Entscheid E8, 20261029180000) : la session Mitarbeiter lit
+    // r35 (27.10.2026, Entscheid E8, 20261029180600) : la session Mitarbeiter lit
     // sa part « ma » — sa fiche entiere, ses collegues {id, name, tel, funktionen},
     // les autres {id, name}. Ce compte n'est relie a aucune fiche (ni
     // mitarbeiter_id ni email) : Anna est une AUTRE, elle perd aussi le tel.

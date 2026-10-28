@@ -612,7 +612,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum pour le
       // troisieme).
       "lohn/IstzeitFehltHinweis",
-      "ln/IstNachAblageHinweis",
+      "ln/IstNachAblageHinweis", "material/LagerWarnung", // r35 M2 (27.10) : `if (!h) return null` — Bestand reicht (oder keine Menge), nichts zu warnen ; ein leerer Chip hiesse « Engpass ». NOURRI : modules/material/__tests__/r35-m2-lager-im-plan
       // W2 · 26.10.2026 — la liste des Pflichtangaben d'une période et leur
       // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès
       // qu'on la nourrit (modules/ln/__tests__/w2-pflicht-quittung, Q ③).

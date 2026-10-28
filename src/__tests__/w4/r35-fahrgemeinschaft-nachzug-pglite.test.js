@@ -1,6 +1,6 @@
 // ============================================================
 //  r35 (27.10.2026) — NACHZUG : DIE DREI SCHWESTERSCHLÜSSEL DER
-//  FAHRGEMEINSCHAFT (Migration 20261029180100, Koordination Punkt 3).
+//  FAHRGEMEINSCHAFT (Migration 20261029180700, Koordination Punkt 3).
 //
 //  Gemessen vor dem Nachzug : das MA-Konto las state:fahrgemeinschaft,
 //  _vorschlaege und _probleme GANZ (Namen, Abfahrtsorte, Problemtexte).
@@ -16,7 +16,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
-const MIGRATION = "20261029180100_r35_ma_fahrgemeinschaft_nachzug.sql";
+const MIGRATION = "20261029180700_r35_ma_fahrgemeinschaft_nachzug.sql";
 const MA1 = "00000000-0000-4000-8000-0000035c0001";
 const MASTER = "00000000-0000-4000-8000-0000035c0002";
 const FREMD = ["Bert Beispiel", "Carla Clever", "Bertweg 5", "Carlastr. 9"];

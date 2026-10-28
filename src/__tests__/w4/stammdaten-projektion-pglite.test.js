@@ -115,7 +115,7 @@ describe("W4 · app:stammdaten projetée", () => {
     const ohnePin = FICHE("ma-1", "Anna Muster");
     delete ohnePin.pin;
     expect(ich).toEqual(ohnePin);
-    // r35 (20261029180000, E8) : tel et fonctions seulement pour les collègues de ses
+    // r35 (20261029180600, E8) : tel et fonctions seulement pour les collègues de ses
     // Schichten (banc r35-ma-nur-eigene-zeilen-pglite) ; ici pas de plan → {id, name}.
     expect(bert).toEqual({ id: "ma-2", name: "Bert Beispiel" });
     expect(v.chefTel).toBe("C");

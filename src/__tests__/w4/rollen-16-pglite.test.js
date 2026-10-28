@@ -134,7 +134,7 @@ const ERWARTET = {
   "Stammdaten (Personal-Fiche)": "LSM LSM e–M eSM e–– e–– e–– eS– e–– eSM eS– e–– e–– e–– e–M es·",
   // 27.10.2026 (R3.2) : qm par projection sans €/santé (personal.akte_lesen 030800, 040820), la ligne entière à personal.select.
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
-  // r35 (27.10.2026, 20261029130400) — A4 : sans menu, « e » = la projection Dispo (notation/fuhrpark/verwaltung) ;
+  // r35 (27.10.2026, 20261029180500) — A4 : sans menu, « e » = la projection Dispo (notation/fuhrpark/verwaltung) ;
   // lohn lit les trois entières (exceptions nommées : schreiben.durchfuehrung, schreiben.abschluss).
   "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– e–– e–– e–– e–– e–– LSM LS– e–– e–– e–– L–M e–·",
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
@@ -148,12 +148,12 @@ const ERWARTET = {
   "Fuhrpark (Führerscheine, Protokolle)": "LSM LSM e–– LSM e–– L–M e–– L–M LSM LSM L–– e–– e–– e–– L–M es·",
   "Notation (Bewertungen, Stellungnahmen)": "LSM LSM LSM LSM e–– e–– e–– e–– e–– e–– LS– e–– e–– e–– L–M es·",
   "Verlauf (Journal)": "LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
-  // r35 (20261029180000, E6) : le Mitarbeiter lit sa part (le Kasten de sa Schicht).
+  // r35 (20261029180600, E6) : le Mitarbeiter lit sa part (le Kasten de sa Schicht).
   "Leistungsnachweise": "LSM LSM LSM LS– L–– L–– L–– LS– LS– LS– LS– L–– LSM L–– L–M es·",
-  // r35 (20261029180000, E4) : le Mitarbeiter lit sa part (ses mouvements ; ceux des autres sans personne).
+  // r35 (20261029180600, E4) : le Mitarbeiter lit sa part (ses mouvements ; ceux des autres sans personne).
   "Material": "LSM LSM L–M LSM L–– L–– L–– L–– L–– LS– L–– LSM L–– L–– L–M es·",
   "Unterkunft": "LSM LSM L–M LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–M L–·",
-  // r35 Nachzug (20261029180100) : le Mitarbeiter ne lit plus les propositions (part vide).
+  // r35 Nachzug (20261029180700) : le Mitarbeiter ne lit plus les propositions (part vide).
   "Fahrgemeinschaft": "LSM LSM L–M LSM L–M LSM L–– L–– LSM L–– L–– L–– L–– L–– L–M e–·",
   "Projekte & Nachträge": "LSM LSM L–M L–– L–– L–– LSM L–– L–– L–– L–– L–– L–– LSM L–M ––·",
   "Statistik & Kosten": "LsM LsM LsM Ls– Ls– Ls– LsM Ls– Ls– Ls– Ls– Ls– Ls– LsM LsM L–·",
@@ -161,7 +161,7 @@ const ERWARTET = {
   "Anträge & Abwesenheiten": "LSM LSM eSM eSM eSM eSM eS– eS– eS– eSM eSM eS– eS– eS– eSM es·",
   "Durchführung": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LSM Ls·",
   "WhatsApp-Rückmeldungen": "LSM LSM LSM LSM LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LSM Ls·",
-  // r35 (20261029180000, E3) : le Mitarbeiter lit son fil seulement.
+  // r35 (20261029180600, E3) : le Mitarbeiter lit son fil seulement.
   "Nachrichten": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM es·",
   "Benachrichtigungen (Glocke)": "LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– LS– Ls·",
   "Koordination & Aufgaben": "LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM LSM L–·",
@@ -489,7 +489,7 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     expect(JSON.stringify([a, s])).not.toMatch(/ma-2|Bert/);
   });
 
-  // r35 (27.10.2026, 20261029130400) : notation/fuhrpark/verwaltung geschlossen — *.daten_lesen auf die
+  // r35 (27.10.2026, 20261029180500) : notation/fuhrpark/verwaltung geschlossen — *.daten_lesen auf die
   // Menü-Inhaber zurückgeschnitten, ohne Menü die Dispo-Projektion. Benannte Ausnahmen am RECHT (Lesezeile « a|b ») :
   // schreiben.durchfuehrung (bucht Bewertungen in notation), schreiben.abschluss (Monatsabschluss archiviert alle Bücher)
   // — heute über die Menü-Inhaber hinaus nur lohn.
@@ -508,7 +508,7 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
     expect(hat("lohn", "schreiben.abschluss"), "Grund der Ausnahme (Monatsabschluss)").toBe(true);
   });
   // r35 : der Journal-Teil bleibt offen, bis Schritt 3 von docs/BETRIEB-VERLAUF-TABELLE.md die Lesezeile
-  // state:eventlog* (ansicht.verlauf, 20261029130300) scharf schaltet.
+  // state:eventlog* (ansicht.verlauf, 20261029180400) scharf schaltet.
   it.fails("A4 · mittel : Journal nur lesbar mit Menü-Bedarf (désarmé)", () => {
     expect(a4Ohne({ "state:eventlog": ["verlauf"] })).toEqual([]);
   });
@@ -528,7 +528,7 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   });
 
   // r35 (27.10.2026) : app:stammdaten (projection) et state:finanzen (false) sont déjà fermés ; reste le journal,
-  // dont la ligne state:eventlog* (ansicht.verlauf, 20261029130300) arrive DÉSARMÉE — elle s'arme à l'étape 3 de
+  // dont la ligne state:eventlog* (ansicht.verlauf, 20261029180400) arrive DÉSARMÉE — elle s'arme à l'étape 3 de
   // docs/BETRIEB-VERLAUF-TABELLE.md, après la reprise du KV et read_from.verlauf = tables. Jusque-là : it.fails.
   it.fails("A8 · niedrig : der Mitarbeiter liest Journal, Stammdaten, Erlöse nicht ganz (désarmé)", () => {
     for (const k of ["state:eventlog", "app:stammdaten", "state:finanzen"]) expect(M.lesbar.mitarbeiter[k], k).toBe(false);

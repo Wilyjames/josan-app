@@ -135,7 +135,7 @@ describe("écran MA historique", () => {
     // 27.10.2026 — state:antraege est projetée (W4 RLS-Lesen 040770) : le MA écrit par la RPC, trg_15 juge.
     await setzen(db, "state:antraege", [{ id: "a1", name: "Bert Brandt", typ: "Urlaub" }]);
     ok(await eigenAendern(db, "anna", "state:antraege", (l) => [...l, { id: "a2", name: "Anna Arndt", typ: "Urlaub" }]));
-    // r35 (20261029180000) : la demande d'un autre n'est plus dans SA vue — la
+    // r35 (20261029180600) : la demande d'un autre n'est plus dans SA vue — la
     // toucher ou la retirer ne change rien ; elle reste telle quelle en base.
     const a1 = { id: "a1", name: "Bert Brandt", typ: "Urlaub" };
     ok(await eigenAendern(db, "anna", "state:antraege", (l) => l.map((a) => (a.id === "a1" ? { ...a, status: "genehmigt" } : a))));

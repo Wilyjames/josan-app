@@ -1552,7 +1552,7 @@
       "trigger:notifications.trg_80_lesestand_folgt"
     ],
     "20261029120200": [],
-    "20261029130300": [
+    "20261029180400": [
       "constraint:verlauf_domaene_recht.verlauf_domaene_recht_domaene_check",
       "constraint:verlauf_domaene_recht.verlauf_domaene_recht_pkey",
       "constraint:verlauf_domaene_recht.verlauf_domaene_recht_recht_check",
@@ -1567,7 +1567,7 @@
       "spalte:verlauf_domaene_recht.recht",
       "tabelle:verlauf_domaene_recht"
     ],
-    "20261029130400": [
+    "20261029180500": [
       "funktion:ansicht_rechte_menue_weg()",
       "funktion:app_state_eigen_spec_fuer(p_spec jsonb)",
       "funktion:app_state_felder_ohne(p_wert jsonb, p_regel jsonb, p_ids text[])",
@@ -1581,7 +1581,7 @@
       "spalte:ansicht_rechte.folgt_menue",
       "trigger:role_permissions.trg_50_menue_weg"
     ],
-    "20261029180000": [
+    "20261029180600": [
       "funktion:app_state_eigen_spec_von(p_gk text)",
       "funktion:app_state_ma_antraege_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)",
       "funktion:app_state_ma_einblenden(p_voll jsonb, p_sicht jsonb, p_neu jsonb)",
@@ -1627,7 +1627,7 @@
       "koerper:app_state_ma_woche_zellen(p_w jsonb)",
       "koerper:app_state_ma_wochen_zellen(p_praefix text, p_tags text[], p_id text, p_name text)"
     ],
-    "20261029180100": [
+    "20261029180700": [
       "funktion:app_state_ma_fahrt_sicht(p_wert jsonb, p_id text, p_name text)",
       "funktion:app_state_ma_fg_probleme_sicht(p_wert jsonb, p_id text, p_name text)",
       "funktion:app_state_ma_lese_urteil(p_key text)",

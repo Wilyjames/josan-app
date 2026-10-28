@@ -107,7 +107,7 @@ describe("20261029160100 · state:chatindex au serveur", () => {
   it("③ rouge sans le correctif : déclencheur coupé, l'ouverture répare (filet du client intact)", async () => {
     await admin("alter table public.app_state disable trigger trg_97_chatindex_folgen");
     try {
-      // r35 (20261029180000) : le fil vide de Bert posé en ① est caché à Anna (elle
+      // r35 (20261029180600) : le fil vide de Bert posé en ① est caché à Anna (elle
       // n'y est pas) ; on le retire pour que son geste soit une création, comme en ①.
       const k = LOGIC.abteilungKonvId("lohn", "Bert Beispiel");
       await admin(`delete from public.app_state where key = 'chat:konv:${k}'`);
