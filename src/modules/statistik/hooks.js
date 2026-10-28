@@ -199,7 +199,7 @@ export function useStatistik() {
         material: mat, fuelreq, verwaltung: vw, fuhrpark: fp,
         unterkunft: uk,
         // R3.4 S2 : jusqu'au dernier mois qu'une Zuordnung ou un versement nomme.
-        bisMonat: unterkunftHorizont({ heute: new Date(), zuordnungen: (ukZu && ukZu.zuordnungen) || [],
+        bisMonat: unterkunftHorizont({ heute: new Date(), unterkunft: uk, zuordnungen: (ukZu && ukZu.zuordnungen) || [],
           zahlungen: (ukZahl && ukZahl.zahlungen) || [] }),
         unterkunftZuordnungen: (ukZu && ukZu.zuordnungen) || [],
         unterkunftVertraege: (ukVer && ukVer.vertraege) || [],

@@ -16,7 +16,8 @@
 import { describe, it, expect } from "vitest";
 import { rentabilitaetJeBaustelle } from "../logic.js";
 import { kostenBewegungen, reihen } from "../wirtschaft.js";
-import { kostenAusUnterkunft, unterkunftHorizont } from "../sammler.js";
+import { kostenAusUnterkunft, unterkunftHorizont, unterkunftBelegungenAufloesen } from "../sammler.js";
+import { effektiveZuordnung, offeneVorschlaege, kostenZuordnungListe } from "../logic.js";
 import { lnTagGedeckt } from "../../ln/dossier.js";
 import { pflichtVorEinsatzAusLage } from "../../datencenter/deckungLage.js";
 import { DECKUNG } from "../../../lib/dokument/deckung.js";
@@ -135,6 +136,53 @@ describe("S2 · l'Unterkunft a sa colonne, au prorata des nuits", () => {
     expect(z.sonstige, "plus fondue dans Sonstige").toBe(0);
     expect(z.kostenJeTag["2026-11-01"], "le loyer de novembre tombe en novembre").toBe(10);
     expect(ct(z.lohn + z.kraftstoff + z.material + z.unterkunft + z.sonstige + z.pauschalUmlage)).toBe(ct(z.kosten));
+  });
+});
+
+describe("S2 · la forme réelle : une Belegung legacy, sans Baustelle (« + einquartieren »)", () => {
+  const unterkunft = { unterkuenfte: [{ id: "h1", name: "Haus Test", plaetze: 4, kostenMonat: 600, baustelle: "",
+    vertragsBeginn: "2026-10-01",
+    belegungen: [{ id: "b1", maId: "ma-andrei", name: "Andrei", von: "2026-11-02", bis: "2026-11-03" }] }] };
+
+  it("la Belegung de novembre fait naître le mois, et prend SES nuits-places", () => {
+    const bis = unterkunftHorizont({ heute: ANKER, unterkunft });
+    expect(bis).toBe("2026-11");
+    const nov = kostenAusUnterkunft(unterkunft, { bisMonat: bis }).filter((p) => p.datum === "2026-11-01");
+    const bel = nov.find((p) => p.belegung);
+    expect(bel.betrag, "2 nuits sur 4 × 30 nuits-places de 600 €").toBe(10);
+    expect(bel.baustelle).toBe(null);
+    expect(nov.find((p) => p.leerstand).betrag).toBe(590);
+  });
+
+  it("la Baustelle se lit dans les Schichten d'Andrei, et la Rentabilität la montre", () => {
+    const einsaetze = [
+      { id: "e-andrei", maId: "ma-andrei", name: "Andrei", baustelle: "ECRAN-TEST",
+        date: new Date("2026-11-03T08:00:00"), wi: "KW45", tag: 1, net: 480, wirk: { zaehlt: true } },
+      { id: "e-x", maId: "ma-x", name: "X", baustelle: "ANDERE",
+        date: new Date("2026-11-02T08:00:00"), wi: "KW45", tag: 0, net: 480, wirk: { zaehlt: true } },
+    ];
+    const pos = unterkunftBelegungenAufloesen(kostenAusUnterkunft(unterkunft, { bisMonat: "2026-11" }), einsaetze);
+    const bel = pos.find((p) => p.belegung);
+    expect([bel.baustelle, bel.zuordnung, bel.betrag]).toEqual(["ECRAN-TEST", "automatisch", 10]);
+    const r = rentabilitaetJeBaustelle({ einsaetze, lohnBy: { "e-andrei": 348 }, kostenPositionen: pos,
+      periode: "jahr", ankerIso: ANKER });
+    expect(zeile(r, "ECRAN-TEST").unterkunft).toBe(10);
+    expect(zeile(r, "ANDERE").unterkunft, "X n'habite pas la maison").toBe(0);
+    expect(r.pauschal.nichtUmgelegt, "le Leerstand reste visible, non réparti").toBe(590);
+  });
+});
+
+describe("S3 · « automatisch zugeordnet » (avec le lot Kraftstoff)", () => {
+  const kp = { id: "kraftstoff:a1", kategorie: "kraftstoff", betrag: 1.26, datum: "2026-11-03",
+    baustelle: "ECRAN-TEST", zuordnung: "automatisch" };
+  it("sans décision : la Baustelle de la source, et rien d'ouvert", () => {
+    expect(effektiveZuordnung(kp, null)).toMatchObject({ baustelle: "ECRAN-TEST", status: "automatisch" });
+    expect(offeneVorschlaege([kp], {})).toBe(0);
+    expect(kostenZuordnungListe({ kostenPositionen: [kp] })[0].status).toBe("automatisch");
+  });
+  it("une décision du Statistiker garde la main", () => {
+    expect(effektiveZuordnung(kp, { status: "manuell", baustelle: "ANDERE" }).baustelle).toBe("ANDERE");
+    expect(offeneVorschlaege([{ ...kp, zuordnung: null }], {})).toBe(1);
   });
 });
 

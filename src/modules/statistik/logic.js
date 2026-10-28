@@ -180,6 +180,7 @@ export function zuordnungStatusInfo(status) {
     case "bestaetigt": return { farbe: "gruen",  label: "bestätigt" };
     case "manuell":    return { farbe: "blau",   label: "manuell zugeordnet" };
     case "abgelehnt":  return { farbe: "orange", label: "abgelehnt (pauschal)" };
+    case "automatisch": return { farbe: "gruen", label: "automatisch zugeordnet" };   // R3.4 S3
     case "vorschlag":
     default:           return { farbe: "grau",   label: "Vorschlag offen" };
   }
@@ -410,6 +411,13 @@ export function kostenVorschlag(kp, modell = null, baustellen = []) {
 /** Baustelle EFFECTIVE d'un Kosten-Item après décision du Statistiker.
  *  decision = { status, baustelle } ; sans décision → le Vorschlag fait foi.
  *  Retour : { baustelle|null (null = pauschal/global), pauschal, status }. */
+/** R3.4 S3 : la source a fixé la Baustelle, et aucune décision ne la contredit. */
+export function automatischZugeordnet(kp, decision) {
+  const d = decision || null;
+  return !!kp && kp.zuordnung === "automatisch" && !!clean(kp.baustelle)
+    && (!d || !d.status || d.status === "vorschlag");
+}
+
 export function effektiveZuordnung(kp, decision, modell = null, baustellen = []) {
   const v = kostenVorschlag(kp, modell, baustellen);
   const d = decision || null;
@@ -418,6 +426,13 @@ export function effektiveZuordnung(kp, decision, modell = null, baustellen = [])
   // ne peut la contredire sans être explicite (manuell avec une Baustelle).
   if (v.nichtUmlegen && (!d || d.status !== "manuell" || !clean(d.baustelle)))
     return { baustelle: null, pauschal: false, nichtUmlegen: true, status: d && d.status ? d.status : "vorschlag" };
+  // 28.10.2026 · R3.4 S3 (avec le lot Kraftstoff) — « 1,26 € comptés sur
+  // ECRAN-TEST, mais la Kostenzuordnung dit Vorschlag offen ». Une position
+  // dont la SOURCE a déjà fixé la Baustelle (`zuordnung: "automatisch"` :
+  // Schicht de l'Anfrage, Tankbeleg-Zuordnung libérée) n'attend personne :
+  // « automatisch zugeordnet ». Une décision du Statistiker garde la main.
+  if (automatischZugeordnet(kp, d))
+    return { baustelle: clean(kp.baustelle), pauschal: false, status: "automatisch" };
   if (!d || !d.status || d.status === "vorschlag") {
     // §C.4 : « direkt » sans cible résoluble n'est PAS une pauschalisation —
     // c'est une question ouverte. Le flag `offen` survit jusqu'au calcul.
@@ -456,7 +471,7 @@ export function kostenZuordnungListe({ kostenPositionen = [], decisions = {},
     };
   });
   // Vorschläge encore ouverts d'abord (à traiter), puis par date décroissante.
-  const rang = { vorschlag: 0, manuell: 1, bestaetigt: 2, abgelehnt: 3 };
+  const rang = { vorschlag: 0, manuell: 1, bestaetigt: 2, automatisch: 2, abgelehnt: 3 };
   return liste.sort((a, b) =>
     (rang[a.status] - rang[b.status]) || String(b.datum || "").localeCompare(String(a.datum || "")));
 }
@@ -465,6 +480,7 @@ export function kostenZuordnungListe({ kostenPositionen = [], decisions = {},
 export function offeneVorschlaege(kostenPositionen, decisions) {
   return (kostenPositionen || []).filter((kp) => {
     const d = (decisions || {})[kp.id];
+    if (automatischZugeordnet(kp, d)) return false;   // R3.4 S3 : rien à traiter
     return !d || !d.status || d.status === "vorschlag";
   }).length;
 }
