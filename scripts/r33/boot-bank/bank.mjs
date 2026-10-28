@@ -42,6 +42,8 @@ const flag = (n) => process.argv.includes("--" + n);
 const WAECHTER = flag("waechter");
 const RTT = Number(arg("rtt", WAECHTER ? 20 : 250));
 const BLOCK = process.argv.includes("--blockieren") || WAECHTER;
+const GEO_FALSCH = process.argv.includes("--geo");   // R3.5 : Geodienste antworten (ERFUNDEN)
+let geoFragen = 0;
 const RUNDGANG = flag("rundgang") || WAECHTER;
 const BW = Number(arg("bw", 2e6));          // Bytes/s
 const VERB = Number(arg("verbindungen", 6));
@@ -119,6 +121,10 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
     const r = route.request();
     const url = r.url();
     if (url.startsWith(APP) || url.startsWith(`http://bank.staging.localhost:${PORT}`)) return route.continue();
+    // R3.5 : `--geo` — Nominatim/Photon/OSRM répondent (point fixe, 12,3 km) : le géocodage aboutit et le cache geo:/route: veut s'écrire.
+    if (GEO_FALSCH && /nominatim\.openstreetmap\.org|photon\.komoot\.io|router\.project-osrm\.org/.test(url)) { geoFragen++;
+      const body = /nominatim/.test(url) ? [{ lat: "49.01", lon: "8.40" }] : /photon/.test(url) ? { features: [{ geometry: { coordinates: [8.40, 49.01] }, properties: { countrycode: "DE", name: "Bank", city: "Karlsruhe", postcode: "76131", street: "Bankstraße", housenumber: "1" } }] } : { routes: [{ distance: 12300 }] };
+      return route.fulfill({ status: 200, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify(body) }); }
     if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 100)); return route.abort(); }
     const s = t0 ? performance.now() - t0 : -1;
     await netz.slot();
@@ -238,6 +244,8 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
     const r2 = await rundgang(page, () => schreib.length, (a) => { aktion = a; }, schreib, ruhig, reqs);
     aus.rundgang = [r1, { ...r2, neustart }];
   }
+  { const je = {}; for (const x of reqs) if (x.schreibt && /(^|\[)(geo|route|geoadr):/.test(x.k)) je[x.k] = (je[x.k] || 0) + 1;   // R3.5 : Versuche je Cache-Schlüssel
+    aus.geo = { fragen: geoFragen, schluessel: Object.keys(je).length, versuche: Object.values(je).reduce((a, n) => a + n, 0), max_je_schluessel: Math.max(0, ...Object.values(je)) }; }
   aus.ausnahmen = ausnahmen.map((x) => `${x.ausnahme} | ${x.aktion} | ${x.m} ${x.k.replace(/^(geo|route|geoadr):.*/, "$1:*")}`);
   aus.versuche = schreib.map((x) => `${x.aktion} | ${x.m} ${x.k.replace(/^(geo|route|plan:praesenz):.*/, "$1:*")}`);
   if (blockieren) { const je = {}; for (const x of geblockt) { const t = x.k.replace(/\[.*$/, "").replace(/^(geo|route|plan:praesenz):.*/, "$1:*"); je[t] = (je[t] || 0) + 1; } aus.geblockt = { gesamt: geblockt.length, je }; }

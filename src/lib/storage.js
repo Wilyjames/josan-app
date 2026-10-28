@@ -98,7 +98,7 @@ const withFallback=(value,fb)=>value==null?repliKopie(fb):value;
 // P8 OFFLINE : miroir localStorage du DERNIER état lu/écrit (mode team).
 // Hors ligne, l'app relit ce miroir au lieu d'afficher du vide. Les binaires
 // (file:/foto:) et backups sont exclus (quota localStorage ~5 Mo).
-const SPIEGEL_AUS=(k)=>k.startsWith("file:")||k.startsWith("foto:")||k.startsWith("backup:");
+const SPIEGEL_AUS=(k)=>k.startsWith("file:")||k.startsWith("foto:")||k.startsWith("backup:");const CACHE_WARTET_NICHT=(k)=>/^(demo:)?(geo|route|geoadr):/.test(k);   // R3.5 (Prod-Rundgang 3.4 : 45 Wiederholungen unter Sperre) : un cache de géocodage n'entre pas dans la file — refusé ou coupé, il se refait au prochain calcul ; seul ce préfixe, les autres clés inchangées
 // ============================================================
 //  24.09.2026 — L'ARCHIVE DU JOURNAL NE VIT QUE SUR LE SERVEUR.
 //
@@ -1019,7 +1019,7 @@ const istVerlaufKey=(key)=>String(key||"").endsWith(VERLAUF_KEY);
 function ausstandMerken(key,json,grund="netz",erwartung=undefined){
   // Les binaires ne passent pas par la file : un PDF de 4 Mo la ferait tomber
   // entière, et avec elle tout ce qui attendait.
-  if(SPIEGEL_AUS(key))return true;
+  if(SPIEGEL_AUS(key))return true;if(CACHE_WARTET_NICHT(key))return true;
   // Ronde ABC ② — la ligne qui RACONTE la coupure n'entre pas dans la file
   // qu'elle raconte. Dit, jamais avalé.
   if(spurOhneWarteschlange>0&&istVerlaufKey(key)){
@@ -1265,7 +1265,7 @@ const REJEU_HOERER=new Set();export function aufRejeu(f){REJEU_HOERER.add(f);ret
 export function schreibungVormerken(rohKey,val){
   if(DEMO||!istTeamModus())return false;
   const key=echteKey(rohKey);
-  if(SPIEGEL_AUS(key))return false;          // n°416 : un binaire n'attend pas
+  if(SPIEGEL_AUS(key))return false;if(CACHE_WARTET_NICHT(key))return false;          // n°416 : un binaire n'attend pas
   let json;
   try{json=JSON.stringify(val);}catch{return false;}
   // n°428 — une clé que le serveur a refusée et que rien n'a relue depuis ne
