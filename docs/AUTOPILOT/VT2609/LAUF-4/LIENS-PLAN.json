@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-27T19:11:38.709Z",
+ "erzeugtAm": "2026-10-28T00:06:29.495Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7405
+   "gestes": 7411
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 2679,
+  "liens": 2684,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7405,
-  "gestesPorteurs": 5491,
-  "liensOuverts": 2679,
+  "gestes": 7411,
+  "gestesPorteurs": 5497,
+  "liensOuverts": 2684,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 530,
+  "portesEcriture": 531,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13466,
+  "lectures": 13475,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -19669,6 +19669,19 @@
      ]
     },
     {
+     "id": "2026-11-28|gf|veraltet|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+     "tor": "aufenthaltRepository.aufenthaltEntfernen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:eventlog",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:notifv2",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:unterkunft",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>lokal:verlauf:offen",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-28|gf|veraltet|bestaetigungNamenRepository.umhaengen#kontrolle",
      "tor": "bestaetigungNamenRepository.umhaengen",
      "akteur": "gf",
@@ -22859,6 +22872,19 @@
      ]
     },
     {
+     "id": "2026-11-28|qm|falscher-akteur|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+     "tor": "aufenthaltRepository.aufenthaltEntfernen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:eventlog",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:notifv2",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:unterkunft",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>lokal:verlauf:offen",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-28|qm|falscher-akteur|dokumentAblage.akzeptieren#kontrolle",
      "tor": "dokumentAblage.akzeptieren",
      "akteur": "qm",
@@ -23776,6 +23802,19 @@
      ]
     },
     {
+     "id": "2026-11-28|unterkunft|ohne-grund|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+     "tor": "aufenthaltRepository.aufenthaltEntfernen",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:eventlog",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:notifv2",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:unterkunft",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>lokal:verlauf:offen",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-11-28|unterkunft|ohne-grund|unterkunftRepository.belegungWiederOeffnen#kontrolle",
      "tor": "unterkunftRepository.belegungWiederOeffnen",
      "akteur": "unterkunft",
@@ -23890,6 +23929,19 @@
       "lien:unterkunftZuordnungRepository.aendern>lokal:verlauf:offen",
       "lien:unterkunftZuordnungRepository.aendern>tabelle:event_log",
       "lien:unterkunftZuordnungRepository.aendern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+     "tor": "aufenthaltRepository.aufenthaltEntfernen",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:eventlog",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:notifv2",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:unterkunft",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>lokal:verlauf:offen",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:notifications"
      ]
     },
     {
@@ -26650,6 +26702,12 @@
     "anschlaegeRepository.erstellen>kv:state:eventlog",
     "anschlaegeRepository.erstellen>lokal:verlauf:offen",
     "anschlaegeRepository.erstellen>tabelle:event_log",
+    "aufenthaltRepository.aufenthaltEntfernen>kv:state:eventlog",
+    "aufenthaltRepository.aufenthaltEntfernen>kv:state:notifv2",
+    "aufenthaltRepository.aufenthaltEntfernen>kv:state:unterkunft",
+    "aufenthaltRepository.aufenthaltEntfernen>lokal:verlauf:offen",
+    "aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
+    "aufenthaltRepository.aufenthaltEntfernen>tabelle:notifications",
     "baremRepository.wechseln>kv:state:bareme",
     "baremRepository.wechseln>kv:state:eventlog",
     "baremRepository.wechseln>lokal:verlauf:offen",
@@ -37512,7 +37570,6 @@
      "akteur": "gf",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log"
      ]
@@ -39275,7 +39332,6 @@
      "akteur": "qm",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log"
      ]
@@ -40117,7 +40173,6 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log"
      ]
@@ -40198,7 +40253,6 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log"
      ]
@@ -42799,7 +42853,6 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log"
      ]
@@ -43790,7 +43843,6 @@
     "unterkunftEntscheidungRepository.entscheidungZuruecknehmen>tabelle:event_log",
     "unterkunftEntscheidungRepository.entscheidungZuruecknehmen>tabelle:notifications",
     "unterkunftRegelnRepository.setzen>kv:state:eventlog",
-    "unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
     "unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
     "unterkunftRegelnRepository.setzen>tabelle:event_log",
     "unterkunftVertragRepository.aendern>kv:state:eventlog",
@@ -59756,6 +59808,19 @@
      ]
     },
     {
+     "id": "2026-12-04|unterkunft|ohne-m2|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+     "tor": "aufenthaltRepository.aufenthaltEntfernen",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:eventlog",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:notifv2",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:unterkunft",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>lokal:verlauf:offen",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-04|unterkunft|ohne-m2|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
      "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "akteur": "unterkunft",
@@ -59794,7 +59859,6 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log"
      ]
@@ -61121,6 +61185,12 @@
     "anschlaegeRepository.migriereVomLegacy>kv:state:eventlog",
     "anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
     "anschlaegeRepository.migriereVomLegacy>tabelle:event_log",
+    "aufenthaltRepository.aufenthaltEntfernen>kv:state:eventlog",
+    "aufenthaltRepository.aufenthaltEntfernen>kv:state:notifv2",
+    "aufenthaltRepository.aufenthaltEntfernen>kv:state:unterkunft",
+    "aufenthaltRepository.aufenthaltEntfernen>lokal:verlauf:offen",
+    "aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
+    "aufenthaltRepository.aufenthaltEntfernen>tabelle:notifications",
     "backup.adminProtokolleLoeschen>kv:state:eventlog",
     "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
     "backup.adminProtokolleLoeschen>kv:state:material",
@@ -62477,7 +62547,6 @@
     "unterkunftEntscheidungRepository.kandidatHinzufuegen>lokal:verlauf:offen",
     "unterkunftEntscheidungRepository.kandidatHinzufuegen>tabelle:event_log",
     "unterkunftRegelnRepository.setzen>kv:state:eventlog",
-    "unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
     "unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
     "unterkunftRegelnRepository.setzen>tabelle:event_log",
     "unterkunftRepository.anlegen>kv:state:eventlog",
@@ -68568,6 +68637,19 @@
      ]
     },
     {
+     "id": "2026-12-07|unterkunft|recht-entzogen|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
+     "tor": "aufenthaltRepository.aufenthaltEntfernen",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:eventlog",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:notifv2",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>kv:state:unterkunft",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>lokal:verlauf:offen",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
+      "lien:aufenthaltRepository.aufenthaltEntfernen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftElMarkeRepository.setzen#kontrolle",
      "tor": "unterkunftElMarkeRepository.setzen",
      "akteur": "unterkunft",
@@ -68664,7 +68746,6 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log"
      ]
@@ -70447,6 +70528,12 @@
     "auditMappeRepository.anlegen>kv:state:eventlog",
     "auditMappeRepository.anlegen>lokal:verlauf:offen",
     "auditMappeRepository.anlegen>tabelle:event_log",
+    "aufenthaltRepository.aufenthaltEntfernen>kv:state:eventlog",
+    "aufenthaltRepository.aufenthaltEntfernen>kv:state:notifv2",
+    "aufenthaltRepository.aufenthaltEntfernen>kv:state:unterkunft",
+    "aufenthaltRepository.aufenthaltEntfernen>lokal:verlauf:offen",
+    "aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
+    "aufenthaltRepository.aufenthaltEntfernen>tabelle:notifications",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
     "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
@@ -70700,7 +70787,6 @@
     "unterkunftEntscheidungRepository.schrittSetzen>lokal:verlauf:offen",
     "unterkunftEntscheidungRepository.schrittSetzen>tabelle:event_log",
     "unterkunftRegelnRepository.setzen>kv:state:eventlog",
-    "unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
     "unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
     "unterkunftRegelnRepository.setzen>tabelle:event_log",
     "unterkunftRepository.aendern>kv:state:eventlog",
@@ -83718,6 +83804,7 @@
     "auditMappeRepository.umfangSetzen>tabelle:event_log",
     "auditMappeRepository.wiederherstellen>tabelle:event_log",
     "auditMappeRepository.zurueckziehen>tabelle:event_log",
+    "aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
     "azkKorrekturRepository.korrigieren>tabelle:event_log",
     "azkKorrekturRepository.zuruecknehmen>tabelle:event_log",
     "backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -84265,6 +84352,7 @@
     "auditMappeRepository.umfangSetzen>tabelle:event_log",
     "auditMappeRepository.wiederherstellen>tabelle:event_log",
     "auditMappeRepository.zurueckziehen>tabelle:event_log",
+    "aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
     "azkKorrekturRepository.korrigieren>tabelle:event_log",
     "azkKorrekturRepository.zuruecknehmen>tabelle:event_log",
     "backup.adminProtokolleLoeschen>tabelle:event_log",
