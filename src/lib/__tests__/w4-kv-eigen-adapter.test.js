@@ -23,9 +23,14 @@ const VOLL = { anfragen: [{ id: "a1", maId: "ma-1" }, { id: "a2", maId: "ma-2" }
 const DB = { rows: new Map(), ma: false, rpc: [], allers: [], ohneRpc: false, konto: "konto-1" };
 const versteckt = (key) => DB.ma && eigenSchluessel(key);
 
-function abfrage() {
+function abfrage(tabelle = "app_state") {
   const st = { op: "select", f: {}, p: null, sel: "", in: null };
   const lauf = async (einzeln) => {
+    // 28.10.2026 · train-r35 (Komposition Lohn-Perf × r35-perf) : `allers` compte les lectures de la LIGNE
+    // (app_state). La lecture de fond de app_config (backendFlag.ladeKonfig : read_from, kv_spiegel) passait
+    // par le même double et tombait, selon le chargement des modules, dans la fenêtre de ⑦/⑦b (suite : 2 au
+    // lieu de 1). Elle rend toujours zéro ligne, mais ne compte plus comme un aller vers app_state.
+    if (tabelle !== "app_state") return { data: einzeln ? null : [], error: null, status: 200 };
     DB.allers.push(st.op);
     if (st.op === "select") {
       if (st.in) {
@@ -89,7 +94,7 @@ function rpc(name, args) {
 
 vi.mock("@supabase/supabase-js", () => ({
   createClient: () => ({
-    from: () => abfrage(),
+    from: (t) => abfrage(t),
     rpc: (n, a) => rpc(n, a),
     auth: {
       onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
