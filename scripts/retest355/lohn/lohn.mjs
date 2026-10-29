@@ -34,6 +34,31 @@ async function wahl(page, wurzel, label, wert) {   // JosanWahl: Knopf .jw-knopf
 }
 const hFeld = (page, wurzel, label, wert) => page.locator(`${wurzel} label`, { hasText: label }).first().locator("input").first().fill(wert);
 
+// Koordinator-Freigabe #19 6485183426 (Monat 2026-10 Büro wieder öffnen mit Grund « RETEST 3.5.5 », Fix-Testperson « RETEST 3.5.5 Fix-Test », Schritt 7 schließen/öffnen, am Ende GESCHLOSSEN mit Grund « RETEST 3.5.5 Ende »).
+// Ohne RETEST355_FREIGABE=6485183426 bleibt alles, was den Monat ändert, auf Staging NICHT MÖGLICH.
+const FREIGABE = process.env.RETEST355_FREIGABE === "6485183426";
+const FIX_NAME = `${MARKE355} Fix-Test`;
+const textBody = (page) => page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " "));
+const wortSetzen = (page, wert) => page.evaluate((w) => { const i = document.querySelector("[role=dialog] input,[role=alertdialog] input,.modal input,.modal-bg input"); if (i) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, w); i.dispatchEvent(new Event("input", { bubbles: true })); } return !!i; }, wert);
+async function monatOeffnen(s, grund) {
+  const { page, netz } = s; const m = netz.marke();
+  if (!(await klick(page, /^Monat wieder öffnen$/))) return { ok: false, grund: "Knopf « Monat wieder öffnen » nicht sichtbar (Monat schon offen oder Recht fehlt)" };
+  await page.waitForSelector("textarea", { timeout: 8000 }).catch(() => {});
+  await page.locator("textarea").first().fill(grund);
+  await klick(page, /^Öffnen$/);
+  const t = await toasts(page, 6000); await page.waitForTimeout(1500);
+  return { ok: t.some((x) => /wieder geöffnet/.test(x)), toast: t.join(" / "), netz: netz.text(m) };
+}
+async function monatSchliessen(s) {
+  const { page, netz } = s; const m = netz.marke();
+  if (!(await klick(page, /Monat schließen$/))) return { ok: false, grund: "Knopf « Monat schließen » nicht sichtbar" };
+  await page.waitForTimeout(800);
+  const dlg = await dialogText(page); await wortSetzen(page, "SCHLIESSEN");
+  await klick(page, /^Monat schließen$/, "[role=dialog],[role=alertdialog],.modal,.modal-bg");
+  const t = await toasts(page, 8000); await page.waitForTimeout(1500);
+  return { ok: t.some((x) => /geschlossen/.test(x)), toast: t.join(" / "), dlg: dlg.slice(0, 160), netz: netz.text(m) };
+}
+
 // ---------- Schritt 1: Anlegen (EXT-15 6404a4397; ohne → 403) ----------
 async function s1(s) {
   const P = "1 Büro-Fiche anlegen"; const { page, netz } = s;
@@ -54,6 +79,34 @@ async function s1(s) {
   pruefe(!!z && !forbidden && me.toasts.some((t) => /angelegt/.test(t)), P, "Fiche angelegt (Zeile, Toast « angelegt », kein 403)", rolle, `Zeile: ${z ? z.text.slice(0, 120) : "—"} · ${meldungText(me)} · ${netz.text(m) || "HTTP ok"}`);
   await beleg(page, "01-buero-zeile", `${BP} tbody tr[data-buero-key]`);
 }
+// ---------- Freigabe-Schritte: Monat wieder öffnen, Fix-Testperson ----------
+async function sOeffnen(s) {
+  const P = "0 Büro-Monat 2026-10 wieder öffnen (Freigabe #19 6485183426)"; const { page } = s;
+  await bueroOeffnen(page);
+  if (!FREIGABE) return nichtMoeglich(P, "Monat wieder öffnen", "ohne Freigabe-Schalter RETEST355_FREIGABE nicht ausgeführt");
+  if (!(await finde(page, /^Monat wieder öffnen$/)).length) return melde("INFO", P, "Monat ist schon offen", rolle, "nichts zu öffnen");
+  const r = await monatOeffnen(s, "RETEST 3.5.5");
+  pruefe(r.ok, P, "Monat 2026-10 Büro als lohn mit Grund « RETEST 3.5.5 » geöffnet", rolle, r.ok ? `${r.toast} · ${r.netz || "HTTP ok"}` : (r.grund || `${r.toast || "kein Toast"} · ${r.netz || ""}`));
+}
+async function sFix(s) {
+  const P = "F2/F3/F4 Fix-Testperson"; const { page, netz } = s;
+  await bueroOeffnen(page);
+  if (!FREIGABE) return nichtMoeglich(P, "Fix-Testperson anlegen", "ohne Freigabe-Schalter nicht ausgeführt");
+  let z = (await zeilen(page)).find((x) => x.name === FIX_NAME);
+  if (!z) {
+    const m = netz.marke();
+    await klick(page, /^\+ Büro-Mitarbeiter$/, BP); await page.waitForSelector(FORM, { timeout: 10000 });
+    await feld(page, /^Name/).fill(FIX_NAME); await feld(page, "Funktion im Büro").fill("Retest");
+    await feld(page, /^Eintritt/).fill("2026-10-16");
+    await wahl(page, FORM, "Modus", "fix");
+    await feld(page, "Fixgehalt (€/Monat)").fill("3100"); await feld(page, "Soll Tag (h)").fill("8");
+    await klick(page, /^Anlegen$/, FORM);
+    const me = await meldungen(page, FORM, 6000); await page.waitForTimeout(1500);
+    z = (await zeilen(page)).find((x) => x.name === FIX_NAME);
+    pruefe(!!z && me.toasts.some((t) => /angelegt/.test(t)), P, "Fix-Testperson angelegt (Eintritt 16.10., 3100 €/Monat, Soll 8 h)", rolle, `${z ? z.text.slice(0, 120) : "—"} · ${meldungText(me)} · ${netz.text(m) || "HTTP ok"}`);
+  } else melde("INFO", P, "Fix-Testperson besteht schon", rolle, z.text.slice(0, 120));
+}
+
 // ---------- Schritt 2: Bearbeiten ----------
 async function s2(s) {
   const P = "2 Bearbeiten"; const { page, netz } = s;
@@ -107,7 +160,10 @@ async function s4(s) {
   await page.evaluate(() => { const b = [...document.querySelectorAll(".uk-karte")].find((k) => /Büro-Tag erfassen/.test(k.innerText)); if (b) b.setAttribute("data-r355", "erfassen"); });
   const rootSel = "[data-r355=erfassen]";
   let angelegt = 0;
+  const koerper = await textBody(page);
   for (const [datum, von, bis] of EINTRAEGE) {
+    const [j, mo, tg] = datum.split("-");
+    if (new RegExp(`${tg}\\.${mo}\\.${j}\\s+${NAME.replace(/[.]/g, "\\.")}`).test(koerper)) { melde("INFO", P, `schon erfasst ${datum}`, rolle, "nicht doppelt erfasst"); angelegt++; continue; }
     const m = netz.marke();
     await page.locator(`${rootSel} label`, { hasText: "Mitarbeiter" }).first().locator(".jw-knopf").click();   // Option per Text (die Id der Testperson ist serverseitig)
     await page.locator("[role=option]", { hasText: NAME }).first().click();
@@ -134,7 +190,12 @@ async function s5(s) {
   if (!gefunden) melde("NICHT GEPRÜFT", P, "Selektor für Monatssumme der Testperson", rolle, "Trockenlauf: Zeilen mit dem Namen tragen Stunden/Betrag nicht in einer Zeile; Summenzeile (BueroTab Monatsübersicht) bei START aus dem Bildschirm lesen");
   else pruefe(true, P, "Stunden 27,5 h × 20 € = 550 € ohne Nacht-/Sonntagszuschlag (Büro nach Stunden, ohne Zuschläge)", rolle, all.slice(0, 200) || "—");
   melde("NICHT GEPRÜFT", P, "Urlaub/Krank/Feiertag = Soll/Tag × Basissatz (8 h ohne Soll); Krank bezahlt auch Teilzeit", rolle, "Test-Abwesenheiten der Testperson legt START fest; ohne sie keine Zeile zum Lesen");
-  melde("NICHT GEPRÜFT", P, "F2 Fixgehalt im Teilmonat anteilig (Kalendertage); F3 Stundenkonto bei Fixgehalt nur Anzeige", rolle, "braucht Testperson im Modus fix mit Eintritt im Monat — START");
+  if (FREIGABE) {
+    const k = await textBody(page); const i = k.indexOf(FIX_NAME);
+    const fixZeile = i >= 0 ? k.slice(i, i + 260) : "";
+    pruefe(/1\.600,00|1600,00|1600\b/.test(fixZeile), P, "F2 Fixgehalt 3100 € ab 16.10. anteilig nach Kalendertagen (16/31 = 1600 €)", rolle, fixZeile.slice(0, 220) || "Zeile der Fix-Testperson nicht lesbar");
+    melde("NICHT GEPRÜFT", P, "F3 Stundenkonto bei Fixgehalt nur Anzeige", rolle, "keine eindeutige Anzeigestelle im Büro-Tab bekannt; Konto-Wert der Testperson nicht gelesen");
+  } else melde("NICHT GEPRÜFT", P, "F2 Fixgehalt im Teilmonat anteilig (Kalendertage); F3 Stundenkonto bei Fixgehalt nur Anzeige", rolle, "braucht Testperson im Modus fix mit Eintritt im Monat — START");
 }
 // ---------- Schritt 6: DATEV (Büro) ----------
 async function s6(s) {
@@ -155,16 +216,24 @@ async function s6(s) {
 }
 // ---------- Schritt 7: Monat schließen / öffnen ----------
 async function s7(s) {
-  const P = "7 Monat schließen und öffnen";
-  if (!LOKAL) return nichtMoeglich(P, "Büro-Monat schließen", "schließt den GANZEN Büro-Monat 2026-10 (alle Personen, Wort SCHLIESSEN); nicht auf Staging ohne ausdrückliche Freigabe des Koordinators");
-  const { page, netz } = s; await bueroOeffnen(page); const m = netz.marke();
-  await klick(page, /Monat schließen/); await page.waitForTimeout(600);
-  await page.evaluate(() => { const i = document.querySelector("[role=dialog] input,[role=alertdialog] input,.modal input"); if (i) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, "SCHLIESSEN"); i.dispatchEvent(new Event("input", { bubbles: true })); } });
-  await klick(page, /^Monat schließen$/, "[role=dialog],[role=alertdialog],.modal,.modal-bg");
-  const t = await toasts(page, 5000);
-  const dlg7 = await dialogText(page);
-  (t.some((x) => /geschlossen/.test(x)) ? pruefe : (b, ...r) => melde("NICHT GEPRÜFT", ...r.slice(0, 4), "Selektor/Dialog im Trockenlauf nicht bestätigt: " + dlg7.slice(0, 120)))(true, P, "Monat geschlossen (nur lokal)", rolle, `${t.join(" / ") || "—"} · ${netz.text(m) || "HTTP ok"}`);
-  melde("NICHT GEPRÜFT", P, "Wiederöffnen mit Grund + bytegleiche DATEV-Datei", rolle, "Trockenlauf prüft nur das Schließen; Öffnen-Dialog nicht gelesen");
+  const P = "7 Monat schließen und öffnen"; const { page } = s;
+  if (!LOKAL && !FREIGABE) return nichtMoeglich(P, "Büro-Monat schließen", "schließt den GANZEN Büro-Monat 2026-10 (alle Personen); nur mit Freigabe #19 6485183426 (RETEST355_FREIGABE)");
+  await bueroOeffnen(page);
+  if ((await finde(page, /^Monat wieder öffnen$/)).length) return nichtMoeglich(P, "Monat schließen", "Monat ist noch geschlossen (Schritt 0 hat ihn nicht geöffnet)");
+  const csvVor = await textBody(page);
+  const zu = await monatSchliessen(s);
+  pruefe(zu.ok, P, "Monat geschlossen (Toast)", rolle, `${zu.toast || zu.grund || "—"} · Dialog: ${zu.dlg || "—"} · ${zu.netz || "HTTP ok"}`);
+  await beleg(page, "07-monat-geschlossen", "[data-anker='lohn.buero-personal']");
+  const zuText = await textBody(page);
+  pruefe(zu.ok && /Monat wieder öffnen/.test(zuText) && !/Büro-Tag erfassen/.test(zuText), P, "geschlossen: Erfassung gesperrt, Knopf « Monat wieder öffnen » da", rolle, "Karte « Büro-Tag erfassen » weg");
+  const auf = await monatOeffnen(s, "RETEST 3.5.5");
+  pruefe(auf.ok, P, "sofort wieder geöffnet mit Grund « RETEST 3.5.5 »", rolle, `${auf.toast || auf.grund || "—"} · ${auf.netz || "HTTP ok"}`);
+  const endText = await textBody(page);
+  pruefe(auf.ok && /Büro-Tag erfassen/.test(endText), P, "offen: Erfassung wieder möglich", rolle, "Karte « Büro-Tag erfassen » da");
+  if (!LOKAL) {   // Endzustand wie vorgefunden: GESCHLOSSEN (Freigabe 4). Grund beim Schließen laut Freigabe « RETEST 3.5.5 Ende » — die Maske fragt beim Schließen keinen Grund ; er steht hier und im Bericht.
+    const ende2 = await monatSchliessen(s);
+    pruefe(ende2.ok, P, "Endzustand: Monat 2026-10 Büro wieder GESCHLOSSEN (« RETEST 3.5.5 Ende »)", rolle, `${ende2.toast || ende2.grund || "—"} · ${ende2.netz || "HTTP ok"}`);
+  }
 }
 // ---------- Schritt 8: Lohn-Monat, Monat, Bilanz ansehen ----------
 async function s8(s) {
@@ -194,6 +263,9 @@ export async function lauf() {
     if (!NUR || NUR === "1") await punkt("1 Anlegen (EXT-15 6404a4397)", () => s1(s));
     if (!NUR || NUR === "2") await punkt("2 Bearbeiten", () => s2(s));
     if (NUR && NUR !== "9") return;
+    if (!NUR || NUR === "0") await punkt("0 Monat öffnen", () => sOeffnen(s));
+    if (!NUR || NUR === "0") await punkt("F Fix-Testperson", () => sFix(s));
+    if (NUR === "0") return;
     await punkt("3 Umstellen Baustelle ↔ Büro", () => s3(s));
     await punkt("4 Büro-Stunden", () => s4(s));
     await punkt("5 Monat rechnen", () => s5(s));
