@@ -158,4 +158,33 @@ describe("K3-F2-PLANUNG · Plan F2 Planung/Koordination + Kanäle", () => {
     }
     expect(tabellenSchluessel(keys, ohne)).toEqual(tabellenSchluessel(keys, () => "kv"));
   });
+
+  // 29.10.2026 · PRÜFER-5 6493440092 Befund 1 : die Lese-Regel der Tabellen selbst (direktes select über REST,
+  // ohne die Tür). Gegenprobe : Policy `using (true)` → dieser Fall rot.
+  it("⑤ Tabellen-RLS : Policy = app_state_lesbar(quelle) ; wer den KV nicht liest, sieht direkt 0 Zeilen, Leser > 0", async () => {
+    for (const t of TABELLEN) {
+      const pol = await q("select policyname, cmd, qual from pg_policies where schemaname = 'public' and tablename = $1", [t]);
+      expect(pol.map((p) => [p.policyname, p.cmd]), t).toEqual([[t + "_lesen", "SELECT"]]);
+      expect(pol[0].qual.replace(/\s+/g, ""), t).toBe("app_state_lesbar(quelle)");
+    }
+    for (const d of DOM) await kv(FAELLE[d].key, FAELLE[d].a);   // jede Quelle mit mindestens einer Zeile
+    let ohne = 0;
+    let mit = 0;
+    for (const d of DOM) {
+      const { key } = FAELLE[d];
+      const tabelle = KV_LESE_QUELLEN[d].tabelle;
+      const gesamt = (await q(`select count(*)::int n from public.${tabelle} where quelle = $1`, [key]))[0].n;
+      expect(gesamt, `${d} Zeilen`).toBeGreaterThan(0);
+      const darf = await leser(key);
+      for (const rolle of ROLLEN) {
+        const n = (await als(rolle, () => q(`select count(*)::int n from public.${tabelle} where quelle = $1`, [key])))[0].n;
+        if (darf.includes(rolle)) { expect(n, `${d}/${rolle} Leser`).toBe(gesamt); mit += 1; }
+        else { expect(n, `${d}/${rolle} ohne KV-Leserecht`).toBe(0); ohne += 1; }
+      }
+    }
+    // state:finanzen ist lesegeschützt (finanzen.daten_lesen) : es gibt Rollen ohne Leserecht, sonst prüfte der Fall nichts
+    expect((await leser("state:finanzen")).length).toBeLessThan(ROLLEN.length);
+    expect(ohne).toBeGreaterThan(0);
+    expect(mit).toBeGreaterThan(0);
+  });
 });
