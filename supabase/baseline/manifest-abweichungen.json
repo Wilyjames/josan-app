@@ -2511,6 +2511,9 @@
       "spalte:durchfuehrung_kv_eintraege.updated_at",
       "tabelle:anschlag_kv_eintraege",
       "tabelle:durchfuehrung_kv_eintraege"
+    ],
+    "20261031099300": [
+      "koerper:kv4_teile(p_text text, p_spec jsonb)"
     ]
   }
 }
