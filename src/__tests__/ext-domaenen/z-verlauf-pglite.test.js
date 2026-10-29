@@ -128,6 +128,26 @@ describe("K3-F2-PLANUNG · Z Verlauf (P15) — Nachweis ohne zweiten Spiegel", (
     expect(mit).toContain("master");
     expect(ohne).toContain("mitarbeiter");
     expect(ohne.length).toBeGreaterThan(1);
+
+    // 29.10.2026 · PRÜFER-6 6494852324 Befund 1 : jede Partition ist per REST direkt lesbar und hat ihre EIGENE
+    // Policy — dieselbe Regel je Partition, sonst liest ein Konto über /rest/v1/event_log_<monat> das Journal.
+    const teile = (await q(`select c.relname t from pg_inherits i join pg_class c on c.oid = i.inhrelid
+                             where i.inhparent = 'public.event_log'::regclass order by 1`)).map((z) => z.t);
+    expect(teile.length).toBeGreaterThan(1);
+    let mitZeilen = 0;
+    for (const t of teile) {
+      const p = await q("select qual from pg_policies where schemaname = 'public' and tablename = $1 and cmd = 'SELECT'", [t]);
+      expect(p.length, `${t} Policies`).toBe(1);
+      expect(p[0].qual.replace(/\s+/g, ""), t).toContain("authorize('verlauf.select'");
+      expect((await q("select relrowsecurity r from pg_class where oid = ('public.' || $1)::regclass", [t]))[0].r, `${t} RLS`).toBe(true);
+      const gesamt = (await q(`select count(*)::int n from public.${t} where quelle_key = 'verlauf'`))[0].n;
+      if (gesamt > 0) mitZeilen += 1;
+      for (const r of ROLLEN) {
+        const k = (await als(r, () => q(`select count(*)::int n from public.${t} where quelle_key = 'verlauf'`)))[0].n;
+        expect(k, `${t}/${r}`).toBe(mit.includes(r) ? gesamt : 0);
+      }
+    }
+    expect(mitZeilen, "mindestens eine Partition trägt Testzeilen").toBeGreaterThan(0);
   });
 
   it("② verlauf_seite × 16 Rollen (unscharf) : Dispo alles über Seiten, der Mitarbeiter genau seine Zeilen", async () => {
