@@ -99,6 +99,7 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 13:45Z:** Dokumentenrettung-Folgefrage wird bearbeitet: `fix/doku-aktuell-eine-regel` ROT bei PRÜFER-5 (1 Befund), Koordinator präzisiert die Regel (Variante a: `nachfuehren` bleibt bei höchster Nummer der Kette). Kurze Zuständigkeits-Verwirrung PRÜFER-5/6 selbst in <2 min vom Koordinator „ENDGÜLTIG" geklärt, kein Crossing nötig.
 - **Stand 13:18Z:**
   - **r357 GRÜN gemeldet** (`c7e0a2b6c`, Basis r356-Schluss `084010fd5`, in Prod), PRÜFER-5 (6497317449), nur gelesen/lokal.
   - **Dokumentenrettung in Prod abgeschlossen** (#43, Inhaber-Entscheid): geretteter Sicherungsstand liegt neben nachgearbeiteten Fassungen → **45 doppelte `version`-Nummern in 6 Ketten** (`state:dokumente`), gewollt so vom Inhaber. PRÜFER-5 analysiert nur lesend (Bank, keine Daten geändert), ob das CAS-je-Fiche (seit r356 in Prod) oder Spiegel/Papierkorb etwas bricht. Noch keine Aussage, Fragen an Deploy-Agent offen.
