@@ -60,7 +60,7 @@ function liestAufZeile(text, l) {
   const letzter = String(via[via.length - 1]);
   const name = letzter.includes("#") ? letzter.split("#")[1].split(".").pop() : letzter.split(".").pop();
   // le nom tel que la ligne l'écrit, quand un import le renomme (`als`)
-  const namen = [name, ...(l.als ? [String(l.als).split(/[.(]/).filter(Boolean).pop()] : [])];
+  const namen = [name, ...(l.als ? [/^import\(["'][^"']*?([\w$]+)\.[cm]?jsx?["']\)$/.test(String(l.als)) ? String(l.als).match(/([\w$]+)\.[cm]?jsx?["']\)$/)[1] : String(l.als).split(/[.(]/).filter(Boolean).pop()] : [])];   // 29.10.2026 r357 : `als` = import("./registerSaat.js") (datencenter/registerNachfuehrung.js:44/45) → le nom du module, pas `js")`
   return namen.some((n) => new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\b").test(text));
 }
 
