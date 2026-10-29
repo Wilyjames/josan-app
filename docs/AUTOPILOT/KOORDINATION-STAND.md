@@ -99,6 +99,7 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 19:31Z:** **r360 FERTIG** `c19dd136e` (Train-Urteil GRÜN PRÜFER-22), **an Deploy übergeben.** Nächster Train r361 (perf-boot-messung) angekündigt. Prod-Deploy-Meldung von r360 verfolgen. Kein Crossing.
 - **Stand 19:14Z:** r360 `c19dd136e` **8/8 Shards grün**, 0 rote Dateien. Nur noch Train-Urteil PRÜFER-22 offen, dann an Deploy. Kein Crossing.
 - **Stand 18:56Z:** **Inhaber-Entscheid: direkt mit r360 nach Prod, r359 entfällt als eigener Deploy-Schritt.** Shards 5-8 auf `c19dd136e` (r360) laufen, Train-Urteil folgt. Kein Crossing (kleiner Monitor-Filter-Fehler bei K4 selbst erkannt/korrigiert).
 - **Stand 18:38Z:** Sehr ruhig. K3-SHARD-E meldet FREI, Monitor beendet. Kein Crossing.
