@@ -59,7 +59,7 @@ import { queryClient } from "../../data/queryClient.js";
 import {
   normDokument, neuesDokument, neueVersion, zustandSetzen,
   rueckgabeHinterlegen as rueckgabeAufObjekt, rapprochungPasst,
-  versionsKette, aktuelleVersion, offenePflicht, refus,
+  versionsKette, aktuelleVersion, offenePflicht, refus, versionsOrdnung, geltendeFassung,
   feldSetzen, zelleSetzen, entscheidungEintrag,
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
@@ -565,11 +565,11 @@ const _ablageRoh = {
     const nr = String(anr || "").trim().toLowerCase();
     const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
       .map((k) => String(k || "").trim()).filter(Boolean));
-    const letzte = liste
+    const kandidaten = liste
       .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
         && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
-      .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
-      .pop() || null;
+      .sort(versionsOrdnung), hoechste = kandidaten[kandidaten.length - 1], kette = hoechste ? (hoechste.wurzel || hoechste.id) : null;   // 29.10.2026 (Koordinator #36 6497736891) : la chaîne = celle de la plus haute, comme avant ;
+    const letzte = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null;   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
     const jetzt = String(am || "").trim() || new Date().toISOString();
     if (!letzte) {
       const dok = neuesDokument({
