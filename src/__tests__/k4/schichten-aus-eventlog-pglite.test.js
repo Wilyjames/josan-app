@@ -93,6 +93,7 @@ const RPC = `
   select public.backfill_woche_ersetzen('${W2}', '[]'::jsonb);
 `;
 
+const pause = () => new Promise((r) => setTimeout(r, 25));
 const jetzt = async (db) => (await db.query(`select to_char(clock_timestamp() at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') t`)).rows[0].t;
 const ohne = (o) => { if (!o) return o; const c = { ...o }; for (const k of IGN) delete c[k]; return c; };
 
@@ -131,9 +132,12 @@ async function szenario() {
   const db = neueDb();
   await db.exec(AUFBAU);
   const vor = await zeilen(db);
+  // PGlite misst die Zeit auf die Millisekunde : Abstand um die Spanne.
+  await pause();
   const von = await jetzt(db);
   await db.exec(RPC);
   const bis = await jetzt(db);
+  await pause();
   return { db, vor, von, bis };
 }
 
@@ -179,7 +183,8 @@ describe("K4-SCHICHTEN-WIEDERHER · Szenario mit der echten RPC", () => {
     expect(n["stellungnahmen.update"]).toBe(1);
     const d = (await sz.db.query(`select payload from public.event_log where typ = 'schichten.delete' and ref_id = $1`, [S(1)])).rows[0].payload;
     expect(d).toMatchObject({ id: S(1), notiz: "nur Tabelle 1", source_key: `plan:${W1}:b0:t0` });
-    const u = (await sz.db.query(`select payload from public.event_log where typ = 'schichten.update' and ref_id = $1`, [S(3)])).rows[0].payload;
+    const u = (await sz.db.query(`select payload from public.event_log where typ = 'schichten.update' and ref_id = $1
+      and am between $2::timestamptz and $3::timestamptz`, [S(3), sz.von, sz.bis])).rows[0].payload;
     expect(u.alt).toMatchObject({ notiz: "Tabelle neuer", version: 3 });
     expect(u.neu).toMatchObject({ notiz: "KV alt", version: 4 });
   });
