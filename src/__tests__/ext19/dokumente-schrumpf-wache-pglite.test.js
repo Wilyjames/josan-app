@@ -19,9 +19,35 @@
 //  ③ ce qui passe : dokument_setzen, ajout, réordre, fiche changée ; le
 //    service ; DELETE de la ligne refusé ; clé demo: gardée ; trg_19 AVANT,
 //    trg_95 APRÈS.
-//  ④ coût à 1 200 fiches (garde allumée − éteinte, minimum de 9) :
+//  ④ coût à 1 200 fiches (garde allumée − éteinte, médiane de 17 paires) :
 //    dokument_setzen ≤ +30 ms ; PATCH entier mesuré et borné (< 150 ms).
 //  ⑤ rejouable : la migration jouée deux fois, une seule garde.
+//
+//  29.10.2026 · K4-BANK-FLAKE — ④ ROUGE SOUS CHARGE (N=4 : quatre `vitest run`
+//  de ce fichier en parallèle, 4 CPU). Mesuré : setzen/patch −68/183, −60/30,
+//  −38/265, 75/180 ms — 3 sur 4 rouges ; seul : 1/66 ms. CAUSE : ④ jugeait la
+//  WANDUHR. Sous charge le noyau étire chaque écriture ≈ 2,8× (setzen éteinte :
+//  ≈ 300 ms de CPU → 850–950 ms au mur) ; la différence de deux murs étirés
+//  varie de ±2 000 ms par paire, face à une borne de 30 ms. S'y ajoutaient
+//  L.map + JSON.stringify (≈ 8 Mo) DANS la fenêtre. Le projet `zeitbaenke` de
+//  `vite.config.js` n'y peut rien : il sérialise dans UN processus, pas entre
+//  plusieurs. NOUVELLE MÉTHODE (bornes 30/150 inchangées) :
+//    · la grandeur jugée est le temps CPU du FIL qui exécute PGlite
+//      (process.threadCpuUsage). Légitime ici parce que le coût de la garde
+//      EST du CPU : PGlite sans dataDir = memory://, dans le processus, un fil,
+//      une seule session — ni E/S, ni attente de verrou possible. Au repos, mur
+//      et CPU concordent (Sonde K4, solo : patch +70,9 mur / +71,8 CPU) ; la
+//      Wanduhr reste imprimée en seconde valeur ;
+//    · la charge utile est sérialisée AVANT la fenêtre ;
+//    · un verrou fichier (`../_zeitbank-schloss.js`) sérialise les fenêtres de
+//      mesure entre processus ; attente bornée, jamais de saut.
+//  PREUVE (10 passes × N=4, load1 1,3–13,5) : 40/40 verts ; CPU setzen −13…+13
+//  (médiane +1), patch +34…+114 (médiane +75,5). Le mur des mêmes passes :
+//  setzen −44…+49, patch +22…+159 — il aurait rougi 2 fois sur 40.
+//  CONTRE-ÉPREUVE (garde mutée, plus chère) : +≈50 ms de boucle plpgsql →
+//  CPU setzen 46 (rouge ; le mur, sous charge, ne voyait que 16) ; pg_sleep(0.05)
+//  → CPU 47 (rouge : PGlite attend en brûlant, le CPU voit aussi l'attente) ;
+//  +≈15 ms → 11, vert mais visible.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs"; import process from "node:process";   // train-r351 28.10.2026 · Lint : process importé (no-undef, l.36–37)
@@ -29,6 +55,7 @@ import { setzen, lesen } from "../w4/_ma-schreiben.js";
 import { r32Base } from "../w4/_r32.js";
 import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
+import { unterZeitbankSchloss } from "../_zeitbank-schloss.js";
 
 const MIGRATION = "20261030250000_r352_dokumente_notbremse.sql";
 const GESTE = "20261030250100_ext19_dokumente_loesch_geste.sql";
@@ -255,43 +282,70 @@ describe("③ ce qui passe, ce qui reste gardé", () => {
 });
 
 const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2; };
+/** Temps processeur du FIL qui exécute PGlite (ms) — ni l'attente de l'ordonnanceur, ni les autres fils. */
+const fadenMs = () => { const u = process.threadCpuUsage(); return (u.user + u.system) / 1000; };
 describe("④ coût à 1 200 fiches (≈ 7 ko), garde allumée − éteinte", () => {
   it("dokument_setzen ≤ +30 ms (médiane de 17 paires) ; PATCH entier < +150 ms", async () => {
+    expect(typeof process.threadCpuUsage, "Node sans threadCpuUsage : la mesure n'aurait pas d'horloge").toBe("function");
     await db.query("update public.app_config set value = value - 'dokumente' where key = 'kv_spiegel'");
     const L = liste(1200, true);
-    const mehr = { setzen: [], patch: [] };
-    const messen = async (an, weg, k) => {
-      await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_19_app_state_dokumente_notbremse`);
-      await setzen(db, KEY, L);
-      const t0 = performance.now();
-      const r = await fehler(weg(k));
-      const dt = performance.now() - t0;
-      expect(r, JSON.stringify(r)).toBeNull();
-      return dt;
+    const mehr = { setzen: [], patch: [] }, wand = { setzen: [], patch: [] }, ausCpu = { setzen: [], patch: [] };
+    // 29.10.2026 (K4-BANK-FLAKE) : la charge utile (L.map + JSON.stringify, ≈ 8 Mo) est préparée AVANT la fenêtre —
+    // elle est la même des deux côtés et n'est pas la garde ; dans la fenêtre, elle n'ajoutait que du bruit (GC).
+    const nutzlast = {
+      setzen: (k) => JSON.stringify({ ...L[(k * 37) % 1200], zustand: "z" + k }),
+      patch: (k) => JSON.stringify(L.map((d, i) => (i === (k * 37) % 1200 ? { ...d, zustand: "z" + k } : d))),
     };
     const wege = {
-      setzen: (k) => setzenAls("administrator", { ...L[(k * 37) % 1200], zustand: "z" + k }),
-      patch: (k) => patchAls("administrator", L.map((d, i) => (i === (k * 37) % 1200 ? { ...d, zustand: "z" + k } : d))),
+      setzen: (j) => als("administrator", async () => (await q("select public.dokument_setzen($1, $2, $3) r", [KEY, j, await version()]))[0].r),
+      patch: async (j) => {   // = patchAls, la charge déjà sérialisée
+        const v = await version();
+        return als("administrator", async () => {
+          const r = await q("update public.app_state set value = $2, version = $3 + 1 where key = $1 and version = $3 returning version", [KEY, j, v]);
+          if (!r.length) { const e = new Error("0 Zeilen (RLS)"); e.code = "0ROWS"; throw e; }
+          return r;
+        });
+      },
     };
+    const messen = async (an, name, k) => {
+      await db.exec(`alter table public.app_state ${an ? "enable" : "disable"} trigger trg_19_app_state_dokumente_notbremse`);
+      await setzen(db, KEY, L);
+      const j = nutzlast[name](k);
+      const w0 = performance.now(), c0 = fadenMs();
+      const r = await fehler(wege[name](j));
+      const m = { cpu: fadenMs() - c0, wand: performance.now() - w0 };
+      expect(r, JSON.stringify(r)).toBeNull();
+      return m;
+    };
+    let warteMs;
     try {
-      for (const weg of Object.values(wege)) { await messen(true, weg, 0); await messen(false, weg, 0); }
-      // 28.10.2026 (EXT-34, 3.5.5) : paires VERSCHRANKT (éteinte/allumée, puis allumée/éteinte, …) : une charge qui monte
-      // ou descend frappe les deux côtés d'une paire pareil ; 17 paires (5 avant) ; on juge la MÉDIANE des différences.
-      for (let k = 1; k <= 17; k++) for (const [name, weg] of Object.entries(wege)) {
-        let aus, an;
-        if (k % 2) { aus = await messen(false, weg, k); an = await messen(true, weg, k); }
-        else { an = await messen(true, weg, k); aus = await messen(false, weg, k); }
-        mehr[name].push(an - aus);
-      }
+      ({ warteMs } = await unterZeitbankSchloss(async () => {
+        for (const name of Object.keys(wege)) { await messen(true, name, 0); await messen(false, name, 0); }
+        // 28.10.2026 (EXT-34, 3.5.5) : paires VERSCHRANKT (éteinte/allumée, puis allumée/éteinte, …) : une charge qui monte
+        // ou descend frappe les deux côtés d'une paire pareil ; 17 paires (5 avant) ; on juge la MÉDIANE des différences.
+        for (let k = 1; k <= 17; k++) for (const name of Object.keys(wege)) {
+          let aus, an;
+          if (k % 2) { aus = await messen(false, name, k); an = await messen(true, name, k); }
+          else { an = await messen(true, name, k); aus = await messen(false, name, k); }
+          mehr[name].push(an.cpu - aus.cpu);
+          wand[name].push(an.wand - aus.wand);
+          ausCpu[name].push(aus.cpu);
+        }
+      }));
     } finally {
       await db.exec("alter table public.app_state enable trigger trg_19_app_state_dokumente_notbremse");
       await db.query(`update public.app_config set value = coalesce(value, '{}'::jsonb) || '{"dokumente":"an"}' where key = 'kv_spiegel'`);
     }
     const bericht = { setzen: Math.round(median(mehr.setzen)), patch: Math.round(median(mehr.patch)) };
-    process.stderr.write(`EXT-19 Kosten 1200 Dokumente (ms Mehrkosten, Median de 17 paires) : ${JSON.stringify(bericht)}\n`);
+    const wanduhr = { setzen: Math.round(median(wand.setzen)), patch: Math.round(median(wand.patch)) };
+    process.stderr.write(`EXT-19 Kosten 1200 Dokumente (ms Mehrkosten CPU, Median de 17 paires) : ${JSON.stringify(bericht)}`
+      + ` · Wanduhr ${JSON.stringify(wanduhr)} · Schloss ${Math.round(warteMs)} ms\n`);
+    // l'horloge du fil tourne vraiment : chaque écriture éteinte coûte des centaines de ms de CPU (≈ 300 / 580)
+    expect(median(ausCpu.setzen), "horloge CPU muette").toBeGreaterThan(50);
+    expect(median(ausCpu.patch), "horloge CPU muette").toBeGreaterThan(50);
     expect(bericht.setzen).toBeLessThanOrEqual(30);
     expect(bericht.patch).toBeLessThan(150);
-  }, 600000);
+  }, 900000);
 });
 
 describe("⑤ rejouable", () => {
