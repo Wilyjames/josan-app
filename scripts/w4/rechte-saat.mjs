@@ -13,6 +13,16 @@ import { DROLE_ZU_ROLLE } from "../../src/lib/rechteSpeicher.js";
 export const MIGRATION = path.join(process.cwd(), "supabase", "migrations", "20261028030000_w4_rechte_einheit.sql");
 export const ANFANG = "-- >>> W4-SAAT (generiert: node scripts/w4/rechte-saat.mjs — nicht von Hand ändern)";
 export const ENDE = "-- <<< W4-SAAT";
+/** 29.10.2026 · Koordinator #36 6494868053 : 20261028030000 est JOUÉE en Prod — on ne la touche plus jamais.
+ *  Les droits entrés au catalogue du code APRÈS elle ont leur ligne de catalogue dans LEUR migration ;
+ *  le bloc W4 les ignore. `saatFehlt` garde la loi : un droit du code sans saat dans AUCUNE migration reste rouge. */
+export const NACH_W4 = new Set(["sonder.papierkorb_lesen"]);   // 20261031097010
+const MIG_DIR = path.join(process.cwd(), "supabase", "migrations");
+/** Les droits du catalogue du code sans ligne de catalogue dans aucune migration (bloc W4 compris). */
+export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSync(MIG_DIR).filter((f) => f.endsWith(".sql")).map((f) => fs.readFileSync(path.join(MIG_DIR, f), "utf8"))) {
+  const mitKatalog = migrationen.filter((sql) => /insert\s+into\s+public\.rechte_katalog/i.test(sql));
+  return katalog.map((e) => e.recht).filter((r) => !mitKatalog.some((sql) => sql.includes("('" + r + "'")));
+}
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */
 export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write",
   "lohn.vertragsstunden_pflegen",   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
@@ -22,7 +32,7 @@ const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const arr = (l) => "array[" + l.map(lit).join(", ") + "]::text[]";
 
 export function saatBlock() {
-  const k = rechteKatalog();
+  const k = rechteKatalog().filter((e) => !NACH_W4.has(e.recht));   // Koordinator 6494868053 : W4 jouée, jamais retouchée
   const z = [ANFANG];
   z.push("insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values");
   z.push(k.map((e) => `  (${lit(e.recht)}, ${lit(e.art)}, ${lit(e.gruppe)}, ${lit(e.label)}, ${lit(e.erklaerung)}, ${arr(e.standard)}, ${arr(e.unentziehbar)})`).join(",\n"));
@@ -50,8 +60,9 @@ export function saatAusMigration(sql = fs.readFileSync(MIGRATION, "utf8")) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   if (process.argv.includes("--pruefen")) {
-    const ok = saatAusMigration() === saatBlock();
-    console.log(ok ? "W4-Saat = Code" : "W4-Saat WEICHT VOM CODE AB — node scripts/w4/rechte-saat.mjs --schreiben");
+    const fehlt = saatFehlt();
+    const ok = saatAusMigration() === saatBlock() && !fehlt.length;
+    console.log(ok ? "W4-Saat = Code" : fehlt.length ? "Rechte ohne Saat in irgendeiner Migration : " + fehlt.join(", ") : "W4-Saat WEICHT VOM CODE AB — node scripts/w4/rechte-saat.mjs --schreiben");
     process.exit(ok ? 0 : 1);
   } else if (process.argv.includes("--schreiben")) {
     const sql = fs.readFileSync(MIGRATION, "utf8");

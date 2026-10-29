@@ -79,7 +79,7 @@ describe("① app:stammdaten — das Écran bietet je Feldgruppe genau, was der 
     for (const f of ["name", "start", "tel", "urlaubTage"]) expect(STAMM, f).toMatch(new RegExp(`disabled=\\{!maDarf\\}[^\\n]*(?:\\n[^\\n]*)?upd\\(m\\.id,"${f}"`));
     expect(STAMM).toContain('<DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""}');
     expect(STAMM).toMatch(/type="email" disabled=\{!emailDarf\}[^\n]*upd\(m\.id,"email"/);
-    expect(STAMM).toContain('<button className="edp-del" onClick={()=>del(i)} disabled={!maDarf}>');
+    expect(STAMM).toContain('<button className="edp-del" onClick={()=>del(i)} disabled={!maDarf} title={!maDarf?tt(');   // + Grund im title (audit-knopf-ohne-grund, Koordinator 6494868053)
     expect(STAMM).toContain('{maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}');
   });
   it("die Tür hinter dem Feld : `upd` schreibt nichts, was die Gruppe nicht hält", () => {

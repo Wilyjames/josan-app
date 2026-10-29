@@ -60,8 +60,11 @@ function liestAufZeile(text, l) {
   const letzter = String(via[via.length - 1]);
   const name = letzter.includes("#") ? letzter.split("#")[1].split(".").pop() : letzter.split(".").pop();
   // le nom tel que la ligne l'écrit, quand un import le renomme (`als`)
-  const namen = [name, ...(l.als ? [/^import\(["'][^"']*?([\w$]+)\.[cm]?jsx?["']\)$/.test(String(l.als)) ? String(l.als).match(/([\w$]+)\.[cm]?jsx?["']\)$/)[1] : String(l.als).split(/[.(]/).filter(Boolean).pop()] : [])];   // 29.10.2026 r357 : `als` = import("./registerSaat.js") (datencenter/registerNachfuehrung.js:44/45) → le nom du module, pas `js")`
-  return namen.some((n) => new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\b").test(text));
+  const namen = [name, ...(l.als ? [String(l.als).split(/[.(]/).filter(Boolean).pop()] : [])];
+  // 29.10.2026 · Koordinator #36 6495236937 : le nom est MASQUÉ en entier (échappement standard) — il doit toujours
+  //  se lire mot pour mot sur la ligne ; un nom qui porte `(` ou `"` ne fait plus tomber la regex, il échoue.
+  const masque = (n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return namen.some((n) => new RegExp("\\b" + masque(n) + "\\b").test(text));
 }
 
 /** Les fautes d'un relevé : lignes absentes, ligne qui ne porte pas le geste,
