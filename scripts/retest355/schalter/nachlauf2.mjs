@@ -31,18 +31,20 @@ try {
   console.log("gesperrte Felder:", gesperrt.join(",") || "keine");
   t0 = Date.now();
   const geklickt = await knopf(page, "Anlegen", B.FORM); console.log("Anlegen geklickt:", geklickt);
-  const meldungenWortlaut = new Set(); const hang = []; const formVerlauf = []; let letzterFormText = null; let geschlossen = null, naechste20 = 20000;
+  const meldungenWortlaut = new Set(); const hang = []; const formVerlauf = []; let letzterFormText = null; let geschlossen = null, naechste20 = 20000; let speichertErst = null, speichertLetzt = null;
   while (Date.now() - t0 < WARTE_MS) {
     await page.waitForTimeout(500);
     const jetzt = Date.now() - t0;
     const m = await meldungen(page, "body", 300).catch(() => null);
     if (m) for (const t of [...(m.toasts || []), ...(m.toastFehler || []), ...(m.alarm || [])]) meldungenWortlaut.add(String(t).replace(/\s+/g, " ").trim());
     const formText = await page.evaluate((f) => { const e = document.querySelector(f); return e ? (e.innerText || "").replace(/\s+/g, " ") : null; }, B.FORM);
+    if (formText && /Speichert/.test(formText)) { if (speichertErst === null) speichertErst = jetzt; speichertLetzt = jetzt; }
     if (formText !== letzterFormText) { letzterFormText = formText; formVerlauf.push({ t: jetzt, text: formText === null ? "(Formular zu)" : formText.replace(/^Neuer Büro-Mitarbeiter.*?MODUS/, "…MODUS").slice(-260) }); }
     if (jetzt >= naechste20) { naechste20 += 20000; hang.push({ t: jetzt, offeneRequests: [...offen.entries()].map(([q, st]) => `${bezeichnung(q)} (seit +${st} ms)`), formularText: formText && formText.replace(/^Neuer Büro-Mitarbeiter.*?(Anlegen Abbrechen)$/, "…$1").slice(-200) }); }
     if (formText === null) { geschlossen = jetzt; break; }
   }
   console.log("Formular geschlossen nach:", geschlossen === null ? `nie (${WARTE_MS} ms)` : geschlossen + " ms");
+  console.log("« Speichert … » im Formular gesehen:", speichertErst === null ? "nein" : `ja, +${speichertErst} bis +${speichertLetzt} ms`);
   console.log("Wortlaut der Meldungen:", JSON.stringify([...meldungenWortlaut]));
   console.log("Formulartext-Verlauf (jede Änderung, t+ms):", JSON.stringify(formVerlauf, null, 1));
   console.log("Alle 20 s (hängende Requests / Formulartext):", JSON.stringify(hang, null, 1));
