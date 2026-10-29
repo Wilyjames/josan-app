@@ -1,5 +1,5 @@
 -- =============================================================================
--- Vormals 20261030360200_ext28_dokument_lesen.sql (ext/storage-vorbereitung); umnummeriert fuer S1, da 20261030360200 vor schon eingespielten Prod-Migrationen laege. Inhalt unveraendert.
+-- Vormals Nummer 20261030360200 (Datei ext28_dokument_lesen auf ext/storage-vorbereitung @ a3d36f7dc); umnummeriert fuer S1, da diese Nummer vor schon eingespielten Prod-Migrationen laege. Inhalt unveraendert.
 -- 20261030360200 · EXT-28 D2 (VORBEREITET — nach 3.5.5, Inhaber-OK) —
 -- UN DOCUMENT, PAS LE CATALOGUE.
 -- =============================================================================

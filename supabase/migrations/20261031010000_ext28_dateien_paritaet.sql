@@ -1,5 +1,5 @@
 -- =============================================================================
--- Vormals 20261030360000_ext28_dateien_paritaet.sql (ext/storage-vorbereitung); umnummeriert fuer S1, da 20261030360000 vor schon eingespielten Prod-Migrationen laege. Inhalt unveraendert.
+-- Vormals Nummer 20261030360000 (Datei ext28_dateien_paritaet auf ext/storage-vorbereitung @ a3d36f7dc); umnummeriert fuer S1, da diese Nummer vor schon eingespielten Prod-Migrationen laege. Inhalt unveraendert.
 -- EXT-28 · STORAGE-UMZUG (Teil 1) — LA PARITÉ KV ↔ EMPREINTE ↔ BUCKET, LUE
 -- CÔTÉ SERVEUR, EN LECTURE SEULE.
 -- =============================================================================

@@ -162,5 +162,7 @@ export const ECHTZEIT_OHNE_LESER = [
 /** Familles nommées par le code et lues par aucune requête TanStack. */
 export const ECHTZEIT_OHNE_LESER_PRAEFIX = [
   "demo:",
+  "file:-",
+  "foto:-",
   "ln:sakra:"
 ];
