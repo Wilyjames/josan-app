@@ -21,6 +21,13 @@
 //  ⑩ F4 A : le LN « <semaine>|<bi> » du Kasten attend le Kasten (kasten_zuerst),
 //    puis revient sous le NOUVEL bi ; seule la clef change dans son texte.
 //  ROUGE SANS LE FIX : EXT21_PLAN_OHNE=1 (la base sans 340000).
+//  29.10.2026 · K3-D2 — ⑨ ROUGE SOUS CHARGE (Train r357, 10,01 ms ; seul vert). Mesuré N=4 (quatre
+//  `vitest run` de ce fichier, 4 CPU), ancienne méthode (mur, lecture et JSON dans la fenêtre, 9 essais
+//  par côté) : écarts −1,0 / +2,1 / +12,4 / +5,6 ms — 1 sur 4 rouge. Nouvelle méthode (borne 10 ms
+//  inchangée), comme ext19 ④ : CPU du fil de PGlite, 17 paires verschränkt, fenêtre = l'appel SQL seul,
+//  verrou fichier `../_zeitbank-schloss.js`. PREUVE 10 × N=4 : 40/40 verts, surcoût CPU 0,0…4,0 ms
+//  (le CPU du fil avance par pas de 4 ms, tick 250 Hz) ; mur 1,5…4,1 ms. CONTRE-ÉPREUVE : enveloppe
+//  plus chère (pg_sleep 15 ms en tête) → CPU 18,8 ms, rouge.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
@@ -29,6 +36,7 @@ import { r32Base } from "../w4/_r32.js";
 import { setzen } from "../w4/_ma-schreiben.js";
 import { ROLLEN_16 } from "../../../scripts/w4/rollen-tabelle.mjs";
 import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
+import { unterZeitbankSchloss } from "../_zeitbank-schloss.js";
 
 const MIGRATION = "20261030340000_ext21_papierkorb_plan.sql";
 const OHNE = process.env.EXT21_PLAN_OHNE === "1";
@@ -350,19 +358,50 @@ describe("⑧ rejouable, ⑨ coût", () => {
   }, 120000);
 
   it("plan_woche_schreiben sans perte : surcoût médian ≤ 10 ms (12 Kästen)", async () => {
+    // 29.10.2026 · K3-D2 (Koordinator 6495596328) : ⑨ rougissait sous charge (10,01 ms, Train r357), vert seul.
+    // Même méthode que ext19 ④ (K4-BANK-FLAKE dd097f0de) : CPU du FIL de PGlite (memory://, un fil, une
+    // session — ni E/S ni attente de verrou), paires VERSCHRANKT, médiane des différences ; lecture, clone et
+    // JSON.stringify AVANT la fenêtre ; rôle et claims posés AVANT : la fenêtre = l'appel SQL seul. Le verrou
+    // fichier sérialise les fenêtres entre processus. La borne de 10 ms ne bouge pas ; le mur reste au rapport.
+    expect(typeof process.threadCpuUsage, "Node sans threadCpuUsage : la mesure n'aurait pas d'horloge").toBe("function");
     const T = "2026-W49c";
     const P = Array.from({ length: 12 }, (_, i) => `${T}-${i}`);
     expect((await schreibenAls("administrator", T, { monday: MONDAY, blocks: P.map(kasten) }, null)).ok).toBe(true);
-    const mal = async (fn) => { const ms = []; for (let i = 0; i < 9; i++) { const l = await lesenAls("administrator", T);
-      const w = structuredClone(l.woche); w.blocks[i % 12].d[0][1] = `K${i}${Math.random()}`;
-      const t0 = performance.now(); const r = await fn(w, l.gelesen); ms.push(performance.now() - t0); expect(r.ok).toBe(true); }
-      ms.sort((a, b) => a - b); return ms[4]; };
-    const mit = await mal((w, g) => schreibenAls("administrator", T, w, g));
-    const ohne = await mal((w, g) => als("administrator", async () => {
-      await db.exec("reset role");   // le noyau n'a plus d'EXECUTE client : appelé en propriétaire, mêmes claims
-      try { return (await q("select public.plan_woche_schreiben_kern($1, $2, $3) r", [T, JSON.stringify(w), JSON.stringify(g)]))[0].r; }
-      finally { await db.exec("set role authenticated"); } }));
-    process.stderr.write(`[ext21 plan] médiane avec enveloppe ${mit.toFixed(1)} ms, noyau seul ${ohne.toFixed(1)} ms\n`);
-    expect(mit - ohne).toBeLessThanOrEqual(10);
+    const fadenMs = () => { const u = process.threadCpuUsage(); return (u.user + u.system) / 1000; };
+    const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length % 2 ? t[(t.length - 1) / 2] : (t[t.length / 2 - 1] + t[t.length / 2]) / 2; };
+    const SQL = { mit: "select public.plan_woche_schreiben($1, $2, $3) r", ohne: "select public.plan_woche_schreiben_kern($1, $2, $3) r" };
+    const messen = async (weg, k) => {
+      const l = await lesenAls("administrator", T);
+      const w = structuredClone(l.woche); w.blocks[k % 12].d[0][1] = `K${weg}${k}`;
+      const args = [T, JSON.stringify(w), JSON.stringify(l.gelesen)];
+      await db.query("select set_config('request.jwt.claims', $1, false)",
+        [JSON.stringify({ sub: SUB.administrator, user_role: "administrator", role: "authenticated" })]);
+      if (weg === "mit") await db.exec("set role authenticated");   // le noyau n'a plus d'EXECUTE client : appelé en propriétaire, mêmes claims
+      try {
+        const w0 = performance.now(), c0 = fadenMs();
+        const r = (await q(SQL[weg], args))[0].r;
+        const m = { cpu: fadenMs() - c0, wand: performance.now() - w0 };
+        expect(r.ok, JSON.stringify(r)).toBe(true);
+        return m;
+      } finally {
+        await db.exec("reset role");
+        await db.query("select set_config('request.jwt.claims', '', false)");
+      }
+    };
+    const mehr = [], wand = [], ohneCpu = [];
+    const { warteMs } = await unterZeitbankSchloss(async () => {
+      await messen("mit", 0); await messen("ohne", 0);   // échauffement, hors compte
+      for (let k = 1; k <= 17; k++) {
+        let a, b;
+        if (k % 2) { b = await messen("ohne", k); a = await messen("mit", k); }
+        else { a = await messen("mit", k); b = await messen("ohne", k); }
+        mehr.push(a.cpu - b.cpu); wand.push(a.wand - b.wand); ohneCpu.push(b.cpu);
+      }
+    });
+    const bericht = median(mehr);
+    process.stderr.write(`[ext21 plan] surcoût enveloppe CPU ${bericht.toFixed(1)} ms (médiane de 17 paires), noyau seul CPU ${median(ohneCpu).toFixed(1)} ms`
+      + ` · Wanduhr ${median(wand).toFixed(1)} ms · Schloss ${Math.round(warteMs)} ms\n`);
+    expect(median(ohneCpu), "horloge CPU muette").toBeGreaterThan(1);
+    expect(bericht).toBeLessThanOrEqual(10);
   }, 300000);
 });
