@@ -56,4 +56,16 @@ export const KV_SPIEGEL_KV4 = Object.freeze({
   lnklaerung: { quelle: "kv:state:lnklaerung", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
   smart_bilanz: { quelle: "kv:state:smart-bilanz", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
   // --- Ende K3-F2-PLANUNG ---
+  // 29.10.2026 EXT Domänen F2 · K3-F2-STATISTIK : Statistik/Projekte und QM
+  statistik: { quelle: "kv:state:statistik", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  statistik_befunde: { quelle: "kv:state:statistik_befunde", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  statistik_entscheidungen: { quelle: "kv:state:statistik_entscheidungen", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  statistik_wirtschaftregeln: { quelle: "kv:state:statistik_wirtschaftregeln", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  projekte: { quelle: "kv:state:projekte", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  nachtraege: { quelle: "kv:state:nachtraege", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  kundenkataloge: { quelle: "kv:state:kundenkataloge", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  nichtkonformitaeten: { quelle: "kv:state:nichtkonformitaeten", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  qm_freigaben: { quelle: "kv:state:qm_freigaben", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  auditmappen: { quelle: "kv:state:auditmappen", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  nachfassen: { quelle: "kv:state:nachfassen", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
 });

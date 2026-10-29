@@ -2502,5 +2502,560 @@
     }
    ]
   }
+ },
+ "statistik": {
+  "key": "state:statistik",
+  "a": {
+   "zuordnungen": {
+    "k-2": {
+     "baustelle": "Baustelle Süd",
+     "anteil": 0.5
+    },
+    "k-1": {
+     "baustelle": "Nord",
+     "anteil": 1
+    }
+   },
+   "eigeneKosten": [
+    {
+     "id": "ek-3",
+     "betrag": 12.75,
+     "kategorie": "Büro",
+     "datum": "2026-10-03"
+    },
+    {
+     "id": "ek-1",
+     "betrag": 1200,
+     "kategorie": "Miete",
+     "datum": "2026-10-01",
+     "notiz": null
+    }
+   ],
+   "papierkorb": [
+    {
+     "id": "ek-9",
+     "betrag": 3.5,
+     "geloescht": true,
+     "deletedAt": "2026-10-20T12:00:00.000Z"
+    }
+   ],
+   "einstellungen": {
+    "kostenmodell": {
+     "stunde": 31.4,
+     "gemein": "prozent"
+    }
+   },
+   "_feld": {
+    "ausserhalb": true
+   }
+  },
+  "b": {
+   "zuordnungen": {
+    "k-1": {
+     "baustelle": "Nord",
+     "anteil": 0.25
+    }
+   },
+   "eigeneKosten": [
+    {
+     "id": "ek-1",
+     "betrag": 1250,
+     "kategorie": "Miete",
+     "datum": "2026-10-01",
+     "notiz": "Erhöhung"
+    }
+   ],
+   "papierkorb": [],
+   "einstellungen": {
+    "kostenmodell": {}
+   },
+   "_feld": {
+    "ausserhalb": true
+   }
+  }
+ },
+ "statistik_befunde": {
+  "key": "state:statistik_befunde",
+  "a": {
+   "befunde": [
+    {
+     "id": "bef-2",
+     "status": "offen",
+     "betrag": 99.99,
+     "monat": "2026-10",
+     "text": "Überstunden ungeklärt",
+     "aufgabe": null
+    },
+    {
+     "id": "bef-1",
+     "status": "in_arbeit",
+     "betrag": 1500,
+     "monat": "2026-09",
+     "text": "Kraftstoff über Plan"
+    }
+   ]
+  },
+  "b": {
+   "befunde": [
+    {
+     "id": "bef-1",
+     "status": "abgeschlossen",
+     "betrag": 1500,
+     "monat": "2026-09",
+     "text": "Kraftstoff über Plan",
+     "abschluss": {
+      "am": "2026-10-29"
+     }
+    }
+   ]
+  }
+ },
+ "statistik_entscheidungen": {
+  "key": "state:statistik_entscheidungen",
+  "a": {
+   "entscheidungen": [
+    {
+     "id": "ent-2",
+     "bereich": "kraftstoff",
+     "status": "Vorgeschlagen",
+     "titel": "Tankkarte bündeln",
+     "wirkung": null
+    },
+    {
+     "id": "ent-1",
+     "bereich": "unterkunft",
+     "status": "Entschieden",
+     "titel": "Pension Süd kündigen",
+     "wirkung": {
+      "soll": 420.5
+     }
+    }
+   ]
+  },
+  "b": {
+   "entscheidungen": [
+    {
+     "id": "ent-1",
+     "bereich": "unterkunft",
+     "status": "Umgesetzt",
+     "titel": "Pension Süd kündigen",
+     "wirkung": {
+      "soll": 420.5,
+      "ist": 380.25
+     }
+    }
+   ]
+  }
+ },
+ "statistik_wirtschaftregeln": {
+  "key": "state:statistik_wirtschaftregeln",
+  "a": {
+   "margeGruen": 12,
+   "margeOrange": 5,
+   "qualitaetMin": 70,
+   "verwaltungMethode": "prozent_erloes",
+   "verwaltungWert": 2.5,
+   "prognoseHorizontTage": 30
+  },
+  "b": {
+   "margeGruen": 15,
+   "margeOrange": 7.5,
+   "qualitaetMin": null,
+   "verwaltungMethode": "fest",
+   "verwaltungWert": 0,
+   "prognoseHorizontTage": 14
+  }
+ },
+ "projekte": {
+  "key": "state:projekte",
+  "a": [
+   {
+    "id": "p-3",
+    "name": "Gleiserneuerung Süd",
+    "kunde": "InfraGO",
+    "anummern": [
+     "A-100"
+    ],
+    "baustellen": [
+     "Baustelle Süd"
+    ],
+    "preise": [
+     {
+      "funktion": "SAKRA",
+      "satz": 48.5
+     }
+    ],
+    "sollStunden": 120.25,
+    "status": "aktiv"
+   },
+   {
+    "id": "p-1",
+    "name": "Brücke Nord",
+    "kunde": "InfraGO",
+    "anummern": [
+     "A-100"
+    ],
+    "baustellen": [
+     "Baustelle Süd"
+    ],
+    "preise": [
+     {
+      "funktion": "SAKRA",
+      "satz": 48.5
+     }
+    ],
+    "sollStunden": null,
+    "status": "geplant"
+   }
+  ],
+  "b": [
+   {
+    "id": "p-1",
+    "name": "Brücke Nord – Bauabschnitt 2",
+    "kunde": "InfraGO",
+    "anummern": [
+     "A-100"
+    ],
+    "baustellen": [
+     "Baustelle Süd"
+    ],
+    "preise": [
+     {
+      "funktion": "SAKRA",
+      "satz": 48.5
+     }
+    ],
+    "sollStunden": 120.25,
+    "status": "aktiv"
+   },
+   {
+    "id": "p-4",
+    "name": "Weiche Ost",
+    "kunde": "InfraGO",
+    "anummern": [
+     "A-100"
+    ],
+    "baustellen": [
+     "Baustelle Süd"
+    ],
+    "preise": [
+     {
+      "funktion": "SAKRA",
+      "satz": 48.5
+     }
+    ],
+    "sollStunden": 120.25,
+    "status": "aktiv"
+   }
+  ]
+ },
+ "nachtraege": {
+  "key": "state:nachtraege",
+  "a": [
+   {
+    "id": "n-2",
+    "projektId": "p-1",
+    "nr": "N-002",
+    "typ": "material",
+    "betreff": "2 × Funkgerät zusätzlich",
+    "menge": 2,
+    "einheit": "Stk",
+    "betrag": 180.5,
+    "begruendung": null,
+    "status": "erfasst",
+    "verlauf": [
+     {
+      "am": "2026-10-28T09:00:00.000Z",
+      "wer": "Projektmanager",
+      "was": "erfasst"
+     }
+    ]
+   },
+   {
+    "id": "n-1",
+    "projektId": "p-1",
+    "nr": "N-001",
+    "typ": "stunden",
+    "betreff": "2 × Funkgerät zusätzlich",
+    "menge": 7.5,
+    "einheit": "h",
+    "betrag": 180.5,
+    "begruendung": null,
+    "status": "erfasst",
+    "verlauf": [
+     {
+      "am": "2026-10-28T09:00:00.000Z",
+      "wer": "Projektmanager",
+      "was": "erfasst"
+     }
+    ]
+   }
+  ],
+  "b": [
+   {
+    "id": "n-1",
+    "projektId": "p-1",
+    "nr": "N-001",
+    "typ": "material",
+    "betreff": "2 × Funkgerät zusätzlich",
+    "menge": 2,
+    "einheit": "Stk",
+    "betrag": 175.25,
+    "begruendung": null,
+    "status": "freigegeben",
+    "verlauf": [
+     {
+      "am": "2026-10-28T09:00:00.000Z",
+      "wer": "Projektmanager",
+      "was": "erfasst"
+     }
+    ]
+   }
+  ]
+ },
+ "kundenkataloge": {
+  "key": "state:kundenkataloge",
+  "a": {
+   "InfraGo|150": {
+    "kunde": "InfraGo",
+    "funktion": "150",
+    "satz": 52,
+    "von": "Projektmanager"
+   },
+   "InfraGo|100": {
+    "kunde": "InfraGo",
+    "funktion": "100",
+    "satz": 48.5,
+    "von": null
+   }
+  },
+  "b": {
+   "InfraGo|100": {
+    "kunde": "InfraGo",
+    "funktion": "100",
+    "satz": 49.75,
+    "von": "Projektmanager"
+   },
+   "DB Netz|300": {
+    "kunde": "DB Netz",
+    "funktion": "300",
+    "satz": 61
+   }
+  }
+ },
+ "nichtkonformitaeten": {
+  "key": "state:nichtkonformitaeten",
+  "a": [
+   {
+    "id": "nk-3",
+    "herkunft": "kontrolle",
+    "titel": "Absperrung unvollständig – Gleis 2",
+    "baustelle": "Baustelle Süd",
+    "status": "offen",
+    "massnahmen": [
+     {
+      "id": "nk-3-m1",
+      "titel": "Nachschulung",
+      "ziel": null
+     }
+    ],
+    "erfasstAm": "2026-10-27T08:00:00.000Z"
+   },
+   {
+    "id": "nk-1",
+    "herkunft": "reklamation",
+    "titel": "Absperrung unvollständig – Gleis 2",
+    "baustelle": null,
+    "status": "offen",
+    "massnahmen": [
+     {
+      "id": "nk-1-m1",
+      "titel": "Nachschulung",
+      "ziel": null
+     }
+    ],
+    "erfasstAm": "2026-10-27T08:00:00.000Z"
+   }
+  ],
+  "b": [
+   {
+    "id": "nk-1",
+    "herkunft": "kontrolle",
+    "titel": "Absperrung unvollständig – Gleis 2",
+    "baustelle": "Baustelle Süd",
+    "status": "wirksam",
+    "massnahmen": [],
+    "erfasstAm": "2026-10-27T08:00:00.000Z"
+   },
+   {
+    "id": "nk-4",
+    "herkunft": "meldung",
+    "titel": "Schutzausrüstung fehlte (Größe XL)",
+    "baustelle": "Baustelle Süd",
+    "status": "offen",
+    "massnahmen": [
+     {
+      "id": "nk-4-m1",
+      "titel": "Nachschulung",
+      "ziel": null
+     }
+    ],
+    "erfasstAm": "2026-10-27T08:00:00.000Z"
+   }
+  ]
+ },
+ "qm_freigaben": {
+  "key": "state:qm_freigaben",
+  "a": {
+   "qf-2": {
+    "status": "freigegeben",
+    "wer": "QM",
+    "am": "2026-10-28T10:00:00.000Z",
+    "bogen": "B-7"
+   },
+   "qf-1": {
+    "status": "offen",
+    "wer": null,
+    "am": null
+   }
+  },
+  "b": {
+   "qf-1": {
+    "status": "zurückgewiesen",
+    "wer": "Teamleiter",
+    "am": "2026-10-29T07:30:00.000Z",
+    "grund": "Foto fehlt"
+   }
+  }
+ },
+ "auditmappen": {
+  "key": "state:auditmappen",
+  "a": [
+   {
+    "id": "AM-20261027-0002",
+    "titel": "Audit Q4 – Nord",
+    "erstellt": {
+     "wer": "QM",
+     "am": "2026-10-26T10:00:00.000Z"
+    },
+    "umfang": {
+     "von": "2026-10-01",
+     "bis": "2026-10-31",
+     "kunde": null,
+     "stichprobe": 3,
+     "graine": 42,
+     "baustellen": [
+      "B-1",
+      "B-2"
+     ]
+    },
+    "konstate": [],
+    "gleissicherung": {},
+    "version": 1,
+    "versionen": [
+     {
+      "v": 1,
+      "wer": "QM",
+      "geste": "angelegt"
+     }
+    ]
+   },
+   {
+    "id": "AM-20261026-0001",
+    "titel": "Audit Süd – Stichprobe",
+    "erstellt": {
+     "wer": "QM",
+     "am": "2026-10-26T10:00:00.000Z"
+    },
+    "umfang": {
+     "von": "2026-10-01",
+     "bis": "2026-10-31",
+     "kunde": null,
+     "stichprobe": 3,
+     "graine": 42,
+     "baustellen": [
+      "B-1",
+      "B-2"
+     ]
+    },
+    "konstate": [],
+    "gleissicherung": {},
+    "version": 1,
+    "versionen": [
+     {
+      "v": 1,
+      "wer": "QM",
+      "geste": "angelegt"
+     }
+    ],
+    "zurueckgezogen": null
+   }
+  ],
+  "b": [
+   {
+    "id": "AM-20261026-0001",
+    "titel": "Audit Q4 – Nord",
+    "erstellt": {
+     "wer": "QM",
+     "am": "2026-10-26T10:00:00.000Z"
+    },
+    "umfang": {
+     "von": "2026-10-01",
+     "bis": "2026-10-31",
+     "kunde": null,
+     "stichprobe": 3,
+     "graine": 42,
+     "baustellen": [
+      "B-1",
+      "B-2"
+     ]
+    },
+    "konstate": [
+     {
+      "baustelle": "B-1",
+      "text": "Sicherungsplan ok",
+      "am": "2026-10-29"
+     }
+    ],
+    "gleissicherung": {},
+    "version": 2,
+    "versionen": [
+     {
+      "v": 1
+     },
+     {
+      "v": 2,
+      "wer": "QM",
+      "geste": "konstat"
+     }
+    ]
+   }
+  ]
+ },
+ "nachfassen": {
+  "key": "state:nachfassen",
+  "a": {
+   "eintraege": {
+    "nf-b": {
+     "wer": "QM",
+     "am": "2026-10-28T09:00:00.000Z",
+     "letzterRegard": "Rückfrage gestellt"
+    },
+    "nf-a": {
+     "wer": "QM",
+     "am": "2026-10-27T15:00:00.000Z",
+     "letzterRegard": null
+    }
+   }
+  },
+  "b": {
+   "eintraege": {
+    "nf-a": {
+     "wer": "Qualitätsmanagement",
+     "am": "2026-10-29T08:00:00.000Z",
+     "letzterRegard": "erledigt"
+    }
+   }
+  }
  }
 }
