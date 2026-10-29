@@ -1,4 +1,4 @@
-# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 17:05Z
+# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 17:35Z
 
 Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
 Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
@@ -95,6 +95,9 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
   - `DOMAENEN` kommt jetzt aus `KV_SPIEGEL` (`src/data/quellenRegister.js`): 113 Domänen, alle 61 aus F2.
   - **GRÜN PRÜFER-23** (#43 16:56Z), an Deploy übergeben 17:00Z. Hinweis `Object.hasOwn(NUR_PARITAET,…)` → r360. `paritaet` ohne `--staging` fragt Prod.
 - Bei GRÜN geht der Zweig **direkt an den Deploy**. Es ist ein reiner Skript-Zweig, kein Train.
+- **Fortschritt (Entscheid des Inhabers je Gruppe in der Deploy-Sitzung):**
+  - **Gruppe 1, Unterkunft, 7 Domänen:** Staging grün, **Prod 17:12Z**. Parität 0, form_fehlt 0, rp 1832, 15 Rollen EXIT 0. Lesen bleibt kv.
+  - **Gruppe 2, Fahrgemeinschaft, 6 Domänen:** liegt beim Inhaber. Staging 89 Einträge, Prod leer.
 - **Ablauf je Gruppe:**
   1. Staging: einschalten, füllen (`kv4`), Parität selbst messen, Smoke.
   2. Prod mit OK des Inhabers.
@@ -103,7 +106,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 
 ### 4.2 r359: Train `ext/train-r359`
 - Gebaut von **K3-TRAIN** `session_01CJuqpnFd78jBSpgRSMcQH9`, auf Basis `a87aea4a3`. Er merged nur Zweige mit GRÜN.
-- **Kopf `b90b1d8a3`** (16:53Z): boot-dokumente-einmal, notif-werkzeuge-aus, egress-notifv2-conf2, D2 `4a3769a0ad`. Die 8 Shards laufen als Vorlauf.
+- **Kopf `12ea0245c`** (17:05Z): boot-dokumente-einmal, notif-werkzeuge-aus, egress-notifv2-conf2, D2 `4a3769a0ad`, dazu LIENS über den Generator nachgezogen. Shards 1–4 grün (K3-SHARD-E/F und Gegenlauf beim Koordinator). 5–8 laufen bei K4-SHARD-G/H und beim Koordinator. Train-Urteil durch **PRÜFER-22**.
 - **Zeitplan:** alle GRÜN bis 17:00Z, Train 17:15Z, 8 Shards bis 17:40Z, danach Prüfer-Urteil zum Train, Staging und 16 Rollen.
 - **Entscheid des Inhabers:** r359 geht **zwischen zwei F2-Gruppen** nach Prod, etwa 18:30Z. Der Deploy schließt die laufende Gruppe ab und macht dann r359 (Staging, dann Prod mit OK). Danach läuft F2 weiter.
 
@@ -112,7 +115,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 | `fix/boot-dokumente-einmal` | `43137860a` | K3-BOOT-DOKU (archiviert) | **GRÜN** PRÜFER-20. Köpfe-Stand fragt zuerst `sKopf` (56 B), bei gleicher Version kein RPC (vorher 3,88 MB je Invalidierung, auch im Leerlauf). |
 | `fix/notif-werkzeuge-aus` | `37f53326f` | K4-NOTIF-WERKZEUGE | **GRÜN** PRÜFER-22. Enthält eine geänderte **Edge Function `backfill`**. Ihr Rollout ist ein **eigener Deploy-Schritt mit eigenem OK**. |
 | `fix/egress-notifv2-conf2` | `76beca142` | K4-EGRESS-NOTIF-2 | **GRÜN** PRÜFER-22, im Train. `sGetViele` nutzte `VERSIONS_GEPRUEFT` nicht. |
-| `fix/storage-abmelden-leeren` | `0bab41209` | K3-STORAGE-ABMELDEN `session_01CJuqpkyoqAbQqRwvEFuBoy` | Delta behebt die Vorrunde, aber **ROT im Train** (PRÜFER-21 16:58Z): Mit `76beca142` kommt das Leck über `sGetViele` zurück. Fix: `kontoGen` auch in `sGetViele` + Bank P7/P7b, auf den Zweig mit `76beca142` gemergt. **Frist 17:20Z**, sonst r359 ohne. |
+| `fix/storage-abmelden-leeren` | `b91179037` | K3-STORAGE-ABMELDEN `session_01CJuqpkyoqAbQqRwvEFuBoy` | Delta 2: `76beca142` gemergt, `kontoGen` auch in `sGetViele`, Bank P7/P7b. **Bei PRÜFER-21.** Bei GRÜN in den Train, danach die Shards neu. |
 | `fix/egress-dokumente-koepfe` | `4a3769a0ad` | K3-SCHALTER-D2 `session_01CJuqpoJYWYnRHonVWTPzqh` | **GRÜN** PRÜFER-20 (Delta: `vollesDokument` für Senden + Gesten-Bank von K3-HELFER-D2, archiviert), im Train. |
 | `fix/tout-feinschliff` | `00a5bad51` (nur lokal) | K3-TOUT-2 `session_01CJuqpnCjUNAG4DjRmhx6Lw` | Fertig (Bank 4 rot → 7/7 grün), **pusht nur mit OK des Inhabers in SEINER Sitzung**. Ohne dieses OK → r360. |
 
