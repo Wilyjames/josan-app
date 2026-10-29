@@ -33,7 +33,7 @@ Felder außerhalb der Spezifikation hält die Form (trg_96, Rest).
 
 **Migration `20261031093000_ext_f2_statistik_qm_form.sql`:**
 - Zwei Tabellen (quelle, teil, eintrag_id, daten, kv_version). RLS: Lesen `app_state_lesbar(quelle)`, **keine Schreib-Policy**,
-  Realtime-Publikation. Klassen: `statistik_kv_eintraege` referenz (wie `material_kv_eintraege`), `qm_kv_eintraege` betrieb (wie `bestaetigung_kv_eintraege`).
+  Realtime-Publikation. Klassen: beide referenz (wie `material_kv_eintraege`; die Klasse folgt dem Schlüssel, Wache `wache2`: die Quell-Schlüssel überleben die Werksrückstellung).
 - Je Domäne `kvs_<d>` (`kv4_spiegeln`) und `kvs_<d>_paritaet` (`kv4_paritaet`), Spiegel-Register `kv_spiegel_quellen`.
   Der **Spiegel ist aus**, solange `app_config.kv_spiegel.<d>` nicht `an` ist.
 - Je Domäne die Lesequelle `kv4` in `kv_lese_quellen`. Schalter `read_from["kvs:<d>"]` fehlt = `kv` = 3.5.5.
