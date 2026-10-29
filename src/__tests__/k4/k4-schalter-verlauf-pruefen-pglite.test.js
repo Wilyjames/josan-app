@@ -79,6 +79,24 @@ describe("K4-SCHALTER-VERLAUF · verlauf-pruefen (nur lesend)", () => {
     expect(Number(luecke.luecke)).toBe(1);
     await q("select public.verlauf_uebernahme_aus_kv(true)");
     expect(await pruefen(lesen)).toMatchObject({ urteil: "GLEICH", exit: 0 });
+    expect((await pruefen(lesen)).read_from_zeile).toBeTypeOf("boolean");
+  });
+
+  it("② Parität : eine event_log-Zeile gelöscht → LUECKE_GESPERRT (exit 4), Übernahme holt sie NICHT nach", async () => {
+    const zeile = (await q(`select * from public.event_log where idempotenz_key = 'verlauf:sv-2'`))[0];
+    expect(zeile).toBeTruthy();
+    await q(`delete from public.event_log where idempotenz_key = 'verlauf:sv-2'`);
+    const r = await pruefen(lesen);
+    expect(r).toMatchObject({ urteil: "LUECKE_GESPERRT", exit: 4 });
+    expect(Number(r.luecke)).toBe(1);
+    expect(Number(r.luecke_gesperrt)).toBe(1);
+    const nach = (await q("select public.verlauf_uebernahme_aus_kv(true) r"))[0].r;
+    expect(nach.neu, "neu: 0 trotz Lücke").toBe(0);
+    expect(await pruefen(lesen)).toMatchObject({ urteil: "LUECKE_GESPERRT", exit: 4 });
+    // zurück : die Zeile wieder einsetzen (nur Bank)
+    await db.query(`insert into public.event_log (am, typ, domaene, aktion, payload, idempotenz_key, quelle_key)
+      values ($1, $2, $3, $4, $5, $6, $7)`, [zeile.am, zeile.typ, zeile.domaene, zeile.aktion, zeile.payload, zeile.idempotenz_key, zeile.quelle_key]);
+    expect(await pruefen(lesen)).toMatchObject({ urteil: "GLEICH", exit: 0 });
   });
 
   it("② Parität : doppelte id im KV zählt, eine doppelte Zeile in event_log → DOPPELT", async () => {
@@ -106,6 +124,11 @@ describe("K4-SCHALTER-VERLAUF · verlauf-pruefen (nur lesend)", () => {
     for (let i = 0; i < 3; i++) await pruefen(lesen);
     expect(await abdruck()).toEqual(vorher);
     expect(() => nurLesend(PARITAET)).not.toThrow();
+    // Spion : genau EINE Abfrage geht hinaus, und sie besteht die Wache
+    const gesendet = [];
+    await pruefen(async (sql) => { gesendet.push(sql); return lesen(sql); });
+    expect(gesendet).toHaveLength(1);
+    expect(() => nurLesend(gesendet[0])).not.toThrow();
     for (const s of ["update public.app_state set value = '1'", "select public.verlauf_uebernahme_aus_kv(true)", "select 1; delete from public.event_log",
       "insert into public.event_log default values"]) expect(() => nurLesend(s), s).toThrow();
   });

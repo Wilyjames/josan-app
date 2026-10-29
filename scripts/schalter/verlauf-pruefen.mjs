@@ -10,9 +10,11 @@
 //   verlauf_uebernahme_aus_kv), davon doppelt im KV ; Zeilen in event_log
 //   (quelle_key = 'verlauf'), davon doppelt ; LÜCKE = KV-id ohne Zeile in
 //   event_log ; nur in der Tabelle (live geschrieben) ; letzter Zeitstempel je
-//   Seite ; den Schalter read_from.verlauf.
+//   Seite ; den Schalter read_from.verlauf und ob die Zeile read_from existiert ;
+//   LUECKE_GESPERRT = Lücke, deren id event_idempotenz schon kennt (die
+//   Übernahme überspringt sie, ein zweiter Lauf hilft nicht).
 // · Urteil : GLEICH (Exit 0) wenn Lücke = 0 und Tabelle ohne Doppel ;
-//   sonst LUECKE / DOPPELT (Exit 4). Lesefehler : Exit 3, KEIN Urteil.
+//   sonst DOPPELT / LUECKE_GESPERRT / LUECKE (Exit 4). Lesefehler : Exit 3, KEIN Urteil.
 // · Zugang : fremde/fehlende Ref → Exit 2 ; Prod ohne --nur-lesen-prod → Exit 2 ;
 //   ohne SUPABASE_ACCESS_TOKEN → Exit 1 — alles VOR jedem Netzaufruf.
 // · Schreib-Wache : nurLesend aus scripts/domaenen/verlauf-messung.mjs ; jede
@@ -41,15 +43,20 @@ export const PARITAET = `with t as (
          (select count(*) from public.event_log where quelle_key = 'verlauf')::bigint tab_zeilen,
          (select count(*) - count(distinct id) from e)::bigint tab_doppelt,
          (select count(distinct k.id) from k where not exists (select 1 from e where e.id = k.id))::bigint luecke,
+         (select count(distinct k.id) from k where not exists (select 1 from e where e.id = k.id)
+            and exists (select 1 from public.event_idempotenz i where i.idempotenz_key = 'verlauf:' || k.id))::bigint luecke_gesperrt,
          (select count(distinct e.id) from e where not exists (select 1 from k where k.id = e.id))::bigint nur_tabelle,
          (select max(ts) from k) kv_letzter_ts,
          (select to_char(max(am) at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') from e) tab_letzter_am,
-         coalesce((select value ->> 'verlauf' from public.app_config where key = 'read_from'), 'kv') read_from_verlauf`;
+         coalesce((select value ->> 'verlauf' from public.app_config where key = 'read_from'), 'kv') read_from_verlauf,
+         exists (select 1 from public.app_config where key = 'read_from') read_from_zeile`;
 
 /** Urteil aus einer Zeile der Paritätsabfrage. */
 export function urteil(r) {
   const n = (x) => Number(x || 0);
   if (n(r.tab_doppelt) > 0) return { urteil: "DOPPELT", exit: 4 };
+  // id in event_idempotenz, Zeile fehlt : die Übernahme überspringt sie — nicht nachholen, anhalten
+  if (n(r.luecke_gesperrt) > 0) return { urteil: "LUECKE_GESPERRT", exit: 4 };
   if (n(r.luecke) > 0) return { urteil: "LUECKE", exit: 4 };
   return { urteil: "GLEICH", exit: 0 };
 }
