@@ -1056,7 +1056,12 @@ Relevé.prototype.leserVon = function (fakt) {
         const vl = /verlaufListe\(\s*(?:(["'])(\w+)\1|(\)))/.exec(roh);
         if (vl) domaene = vl[2] || null;
         // le nom écrit sur la ligne, quand l'import le renomme (`useNotifications as useSmartMeldungen`)
-        const als = r.form && !String(r.form).includes(String(z.name).split(".").pop()) ? String(r.form) : null;
+        // 29.10.2026 · Koordinator #36 6495236937 : un import DYNAMIQUE (`import("…")`) n'est jamais un nom — le nom
+        // écrit sur la ligne est sa LIAISON (`const saatLaden = () => import("./registerSaat.js")`) ; sans liaison, pas d'`als`.
+        const dyn = r.form && /^import\s*\(/.test(String(r.form));
+        const bindung = dyn ? (/(?:^|[^\w$.])([A-Za-z_$][\w$]*)\s*[:=]\s*(?:async\s*)?(?:\(\s*\)|[\w$]+)\s*=>\s*import\s*\(/.exec(roh) || [])[1] || null : null;
+        const form = dyn ? bindung : r.form;
+        const als = form && !String(form).includes(String(z.name).split(".").pop()) ? String(form) : null;
         stapel.push({ datei: r.datei, zeile: r.zeile, weg: "aufruf", via: [...s.via, z.via], tiefe: s.tiefe + 1, domaene, ...(als ? { als } : {}) });
         if (nurEcran) continue;   // la dernière marche ne suit pas les props : elle ne sert qu'à nommer l'écran
         // …et l'écran à qui ce référent PASSE l'objet du hook par une prop
