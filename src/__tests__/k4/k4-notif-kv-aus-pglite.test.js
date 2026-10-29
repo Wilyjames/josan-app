@@ -168,7 +168,6 @@ async function ablauf(suffix) {
   return { gesten: G2, listen, zeilen, kvAus };
 }
 const kopie = (g) => (g ? g.kv.filter((k) => /:state:notifv2$/.test(k)) : ["(Geste fehlt)"]);
-const status = (g) => (g ? g.kv.filter((k) => /:state:notifstatus$/.test(k)) : ["(Geste fehlt)"]);
 // Beide Abläufe EINMAL, vorab — die Fälle lesen nur noch das Protokoll (synchron).
 let AUS = null, AN = null;
 beforeAll(async () => { await schalter("aus"); AUS = await ablauf("aus"); await schalter(null); AN = await ablauf("an"); }, 600000);

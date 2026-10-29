@@ -40,7 +40,7 @@ vi.mock("../../modules/notifications/repository.js", async (orig) => {
   return { ...echt, notificationsRepository: repo };
 });
 
-const { MEM, setDemo, setGlobalDemo, sSet, sGet } = await import("../../lib/storage.js");
+const { MEM, setDemo, setGlobalDemo, sSet } = await import("../../lib/storage.js");
 const { dashboardsZuruecksetzen, sammleBackup, backupWiederherstellen } = await import("../../lib/backup.js");
 const { baustellenLoeschplan, baustelleSidecarsLoeschen } = await import("../../lib/baustelleCascade.js");
 const { kw41Loeschplan, zuLesende, zuSchreibende } = await import("../../lib/dispo/kw41Loeschplan.js");
