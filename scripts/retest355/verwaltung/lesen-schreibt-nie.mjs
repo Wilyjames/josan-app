@@ -32,7 +32,11 @@ function melde(status, rolle, ansicht, erwartet, beobachtet) {
   ERG.push(z); console.log(`${status.padEnd(14)} · ${rolle} · ${ansicht} · erwartet: ${erwartet} · beobachtet: ${z.beobachtet}`);
 }
 const starten = async () => { try { return await chromium.launch(); } catch { return chromium.launch({ executablePath: "/opt/pw-browsers/chromium" }); } };
+// Spiegel von src/lib/leseAufrufe.js (train-r355): PostgREST ruft jede RPC per POST ; Lese-Türen zählen nicht als Schreiben, werden aber gezählt (Spalte « Lese-Tür »).
+const LESE_RPCS = ["app_speicher_statistik", "app_state_praefix_marken", "verlauf_seite", "glocke_meldungen", "eigene_mitarbeiter_id", "push_kette_bereit", "baustelle_lohnmonate_gesperrt", "baustelle_loeschen_vorschau", "dokumente_offene_pflicht_zaehlen", "kv_tabellen_lesen", "kv_tabellen_lesen_versioniert"];
+const istLeseRpc = (n) => /(_lesen|_lesbar)$|^meine_/.test(n) || LESE_RPCS.includes(n);
 const istLeseFunktion = (u, body) => /\/functions\/v1\/admin-accounts/.test(u) && /"action"\s*:\s*"list"/.test(body || "");
+const rpcName = (u) => (new URL(u).pathname.match(/\/rest\/v1\/rpc\/([^/?]+)/) || [])[1];
 
 async function sitzung(browser, rolle) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: "de-DE", serviceWorkers: "block" });
@@ -45,8 +49,9 @@ async function sitzung(browser, rolle) {
   if (!r.lebt) { await ctx.close(); throw new Error(`Anmeldung ${rolle}: ${r.zustand}`); }
   await page.waitForSelector("nav.side-nav, nav", { timeout: 60000 }).catch(() => {});
   await page.waitForTimeout(2500);
-  const netz = { schreib: [], gelesen: 0, fehler: [] };
+  const netz = { schreib: [], gelesen: 0, leseTuer: [], fehler: [] };
   page.on("request", (q) => { const u = q.url(); if (!/\/(rest|functions)\/v1\//.test(u)) return; if (q.method() === "GET" || q.method() === "HEAD" || q.method() === "OPTIONS") { netz.gelesen++; return; }
+    const rpc = rpcName(u); if (rpc && istLeseRpc(rpc)) { netz.leseTuer.push(rpc); return; }
     if (!istLeseFunktion(u, q.postData())) netz.schreib.push(`${q.method()} ${new URL(u).pathname}${q.postData() && /rpc\//.test(u) ? "" : ""}`); });
   page.on("response", (x) => { if (x.status() >= 400 && /\/(rest|functions)\/v1\//.test(x.url())) netz.fehler.push(`${x.status()} ${new URL(x.url()).pathname}`); });
   return { ctx, page, netz };
@@ -58,11 +63,11 @@ async function fall(browser, f) {
   try { s = await sitzung(browser, f.rolle); } catch (e) { return melde("NICHT MÖGLICH", f.rolle, "Anmeldung", "Sitzung", String(e.message).split("\n")[0]); }
   try {
     for (const v of f.ansichten) {
-      s.netz.schreib.length = 0; s.netz.fehler.length = 0; s.netz.gelesen = 0;
+      s.netz.schreib.length = 0; s.netz.fehler.length = 0; s.netz.gelesen = 0; s.netz.leseTuer.length = 0;
       if (!(await geh(s.page, v))) { melde("NICHT MÖGLICH", f.rolle, v, "Menüeintrag vorhanden", `data-view=${v} fehlt für diese Rolle`); continue; }
       await s.page.waitForTimeout(8000);
       await s.page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await s.page.waitForTimeout(1500);
-      melde(s.netz.schreib.length === 0 ? "GRÜN" : "ROT", f.rolle, `${v} (Öffnen)`, "0 Schreib-Anfragen (POST/PATCH/PUT/DELETE, rpc)", `${s.netz.schreib.length} Schreib · ${s.netz.gelesen} Lese${s.netz.schreib.length ? " · " + [...new Set(s.netz.schreib)].join(" | ") : ""}${s.netz.fehler.length ? " · HTTP>=400: " + [...new Set(s.netz.fehler)].join(",") : ""}`);
+      melde(s.netz.schreib.length === 0 ? "GRÜN" : "ROT", f.rolle, `${v} (Öffnen)`, "0 Schreib-Anfragen (POST/PATCH/PUT/DELETE, rpc)", `${s.netz.schreib.length} Schreib · ${s.netz.gelesen} GET · ${s.netz.leseTuer.length} Lese-Tür-POST${s.netz.leseTuer.length ? " (" + [...new Set(s.netz.leseTuer)].join(",") + ")" : ""}${s.netz.schreib.length ? " · " + [...new Set(s.netz.schreib)].join(" | ") : ""}${s.netz.fehler.length ? " · HTTP>=400: " + [...new Set(s.netz.fehler)].join(",") : ""}`);
       if (f.geo) {   // EXT-25 : Geste im Inhalt ; nur beobachten
         s.netz.schreib.length = 0;
         await s.page.mouse.click(640, 450).catch(() => {}); await s.page.waitForTimeout(3000);
