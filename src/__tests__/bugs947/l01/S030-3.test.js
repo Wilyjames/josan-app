@@ -48,7 +48,8 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
     expect(l).toContain('ansichtenVon(drole||"").includes("fuel")');
     expect(APP).toContain('const siehtLeitstand=ansichtenVon(drole||"").includes("fuel")');
     // et le droit d AGIR, lui, n a pas bouge d un profil.
-    expect(APP).toContain('const kann=["master","chefin","kraftstoff"].includes(drole||"");');
+    // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
+    expect(APP).toContain('const kann=darfSchreiben("tankbeleg_zuordnung",drole||"",null)&&darfSchreiben("dateien",drole||"",null);');
   });
 
   it("FuelSec lit bien anfragen pour ses deux calculs", () => {
