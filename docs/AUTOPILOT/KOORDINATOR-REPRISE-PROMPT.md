@@ -1,10 +1,10 @@
-# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 18:05Z
+# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 18:35Z
 
-Den Text ab der Linie in eine neue Sitzung auf Konto 3 einfügen (Repo Wilyjames/josan-app).
+Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). ⚠ Konto 3 ist an der Wochen-Grenze, Reset am 4.11. um 20:00Z. **Konto 4 ist sicherer.**
 
 ---
 
-Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josan-app). Du übernimmst von Konto 1.
+Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josan-app). Du übernimmst von Konto 1. Prüfe zuerst, ob dein Konto genug Nutzung hat.
 
 **Zuerst lesen, in dieser Reihenfolge:**
 1. `git fetch origin ext/koordinator-uebergabe` und dann `docs/AUTOPILOT/KOORDINATOR-UEBERGABE.md` auf diesem Zweig. Das ist der verbindliche Stand: Rollen, Regeln, Prod-Stand, was läuft, offene Entscheide.
@@ -25,11 +25,9 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 - Jeder Fix hat eine Bank, die vorher rot und nachher grün ist. Jeder RENDU geht an einen unabhängigen Prüfer. Zeilen neutral: App.jsx 22520, styles.js 21440, roles.js 1901.
 - Behaupte nichts, was nicht gemessen ist, zum Beispiel „Boot unter 5 s“.
 
-**Stand beim Schreiben (17:55Z), Einzelheiten in der Übergabe, Abschnitt 4:**
+**Stand beim Schreiben (18:35Z), Einzelheiten in der Übergabe, Abschnitt 4:**
 - **Prod:** r358 `a87aea4a3`. notifications:kv aus. Verlauf übernommen (dual).
-- **F2:** Gruppen 1 und 2 auf Prod. Gruppe 3 beim Inhaber, mit 10 von 11 Domänen. nichtkonformitaeten wartet auf K4-KV4-LEER, eine neue Migration, ein eigener Schritt nach r359.
-- **r359:** `ext/train-r359` @ `401d07651`.
-  - Train-Urteil bei PRÜFER-22.
-  - Storage-Abmelden `b91179037` bei PRÜFER-21. Bei GRÜN mergen, dann die 8 Shards neu laufen lassen.
-  - Danach Staging, die 16 Rollen und Prod mit OK, **zwischen zwei F2-Gruppen** (Entscheid des Inhabers).
-  - TOUT-2 nur mit OK des Inhabers in dessen eigener Sitzung, sonst kommt er in r360.
+- **F2:** Gruppen 1–3 auf Prod, Gruppe 3 ohne nichtkonformitaeten. Gruppe 4 wartet auf das OK des Inhabers.
+- **r359** `401d07651`: FERTIG und GRÜN, beim Deploy. Staging, dann Prod mit OK, zwischen zwei F2-Gruppen.
+- **r360** `c19dd136e`: KV4-LEER und Storage-Abmelden, Shards laufen. Danach Train-Urteil und Übergabe an den Deploy.
+- Nächster Train: perf-boot-messung `cf970d9e9`, dazu TOUT-2, falls der Inhaber ihn in dessen Sitzung freigibt.
