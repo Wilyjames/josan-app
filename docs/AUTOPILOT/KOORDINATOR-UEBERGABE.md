@@ -1,4 +1,4 @@
-# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 16:40Z
+# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 17:05Z
 
 Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
 Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
@@ -93,7 +93,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 - **Blocker:** `scripts/w2-kv/kv-spiegel.mjs` kannte die F2-Domänen nicht („domaine inconnu“). Der Deploy hat zu Recht abgelehnt, mit Roh-SQL zu arbeiten.
 - **Fix:** `fix/kv-spiegel-f2-domaenen` @ `9da5cb918` (K3-SPIEGEL-F2 `session_01CJuqpmAZyJAoDwxaYpTgjc`).
   - `DOMAENEN` kommt jetzt aus `KV_SPIEGEL` (`src/data/quellenRegister.js`): 113 Domänen, alle 61 aus F2.
-  - **Bei PRÜFER-19.**
+  - **GRÜN PRÜFER-23** (#43 16:56Z), an Deploy übergeben 17:00Z. Hinweis `Object.hasOwn(NUR_PARITAET,…)` → r360. `paritaet` ohne `--staging` fragt Prod.
 - Bei GRÜN geht der Zweig **direkt an den Deploy**. Es ist ein reiner Skript-Zweig, kein Train.
 - **Ablauf je Gruppe:**
   1. Staging: einschalten, füllen (`kv4`), Parität selbst messen, Smoke.
@@ -103,6 +103,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 
 ### 4.2 r359: Train `ext/train-r359`
 - Gebaut von **K3-TRAIN** `session_01CJuqpnFd78jBSpgRSMcQH9`, auf Basis `a87aea4a3`. Er merged nur Zweige mit GRÜN.
+- **Kopf `b90b1d8a3`** (16:53Z): boot-dokumente-einmal, notif-werkzeuge-aus, egress-notifv2-conf2, D2 `4a3769a0ad`. Die 8 Shards laufen als Vorlauf.
 - **Zeitplan:** alle GRÜN bis 17:00Z, Train 17:15Z, 8 Shards bis 17:40Z, danach Prüfer-Urteil zum Train, Staging und 16 Rollen.
 - **Entscheid des Inhabers:** r359 geht **zwischen zwei F2-Gruppen** nach Prod, etwa 18:30Z. Der Deploy schließt die laufende Gruppe ab und macht dann r359 (Staging, dann Prod mit OK). Danach läuft F2 weiter.
 
@@ -110,14 +111,14 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 |---|---|---|---|
 | `fix/boot-dokumente-einmal` | `43137860a` | K3-BOOT-DOKU (archiviert) | **GRÜN** PRÜFER-20. Köpfe-Stand fragt zuerst `sKopf` (56 B), bei gleicher Version kein RPC (vorher 3,88 MB je Invalidierung, auch im Leerlauf). |
 | `fix/notif-werkzeuge-aus` | `37f53326f` | K4-NOTIF-WERKZEUGE | **GRÜN** PRÜFER-22. Enthält eine geänderte **Edge Function `backfill`**. Ihr Rollout ist ein **eigener Deploy-Schritt mit eigenem OK**. |
-| `fix/egress-notifv2-conf2` | `76beca142` | K4-EGRESS-NOTIF-2 | bei **PRÜFER-22**. `sGetViele` nutzte `VERSIONS_GEPRUEFT` nicht. |
-| `fix/storage-abmelden-leeren` | `30834e717` | K3-STORAGE-ABMELDEN `session_01CJuqpkyoqAbQqRwvEFuBoy` | **ROT** PRÜFER-21 (#43). (1) Eine Lesung von A, die über den Kontowechsel im Flug ist, speichert den Wert von A für B (Fix: Zähler `kontoGen`). (2) Rückschritt in `sGetViele`: CAS-Version geht verloren (Fix: `werteKontoAngleichen()` am Eingang, auch in den Präfix-/Bereich-Lesern). H3, Koordinator-Entscheid: MEM und Spiegel auch leeren, wenn das zeilenneutral mit Bank geht. **Delta bis 17:00Z**, sonst ohne. |
-| `fix/egress-dokumente-koepfe` | `74a88cae83` | K3-SCHALTER-D2 `session_01CJuqpoJYWYnRHonVWTPzqh` | **ROT** PRÜFER-20, Befund 1: `LnwTab.jsx:358-360` `sendenGeste` baut den Gabarit aus einem Kopf. Unter tables ist der LNW dann nicht sendbar, und der Kontrollbogen hat eine falsche QM-Zeile. Das Delta (volle Fiche + Bank + übrige Gesten) geht an PRÜFER-20. |
-| `fix/tout-feinschliff` | — | K3-TOUT-2 `session_01CJuqpnCjUNAG4DjRmhx6Lw` | noch kein RENDU. **Frist 16:50Z**, sonst geht r359 ohne ihn. |
+| `fix/egress-notifv2-conf2` | `76beca142` | K4-EGRESS-NOTIF-2 | **GRÜN** PRÜFER-22, im Train. `sGetViele` nutzte `VERSIONS_GEPRUEFT` nicht. |
+| `fix/storage-abmelden-leeren` | `0bab41209` | K3-STORAGE-ABMELDEN `session_01CJuqpkyoqAbQqRwvEFuBoy` | Delta behebt die Vorrunde, aber **ROT im Train** (PRÜFER-21 16:58Z): Mit `76beca142` kommt das Leck über `sGetViele` zurück. Fix: `kontoGen` auch in `sGetViele` + Bank P7/P7b, auf den Zweig mit `76beca142` gemergt. **Frist 17:20Z**, sonst r359 ohne. |
+| `fix/egress-dokumente-koepfe` | `4a3769a0ad` | K3-SCHALTER-D2 `session_01CJuqpoJYWYnRHonVWTPzqh` | **GRÜN** PRÜFER-20 (Delta: `vollesDokument` für Senden + Gesten-Bank von K3-HELFER-D2, archiviert), im Train. |
+| `fix/tout-feinschliff` | `00a5bad51` (nur lokal) | K3-TOUT-2 `session_01CJuqpnCjUNAG4DjRmhx6Lw` | Fertig (Bank 4 rot → 7/7 grün), **pusht nur mit OK des Inhabers in SEINER Sitzung**. Ohne dieses OK → r360. |
 
 - `storage.js` kommt aus drei Zweigen zusammen (STORAGE-ABMELDEN, EGRESS-NOTIF-2, TOUT-2). K3-TRAIN meldet Konflikte.
 - **Reine Skript-Zweige** gehen direkt an den Deploy, nicht in den Train:
-  - `fix/kv-spiegel-f2-domaenen` `9da5cb918`: PRÜFER-19.
+  - `fix/kv-spiegel-f2-domaenen` `9da5cb918`: **GRÜN** PRÜFER-23, beim Deploy.
   - `fix/egress-messung-einzelliste` `b4721c8f7`: **GRÜN** PRÜFER-24. `egress-messung.mjs` schreibt je Anfrage Methode, Pfad, key/select, Bytes und t-rel, ohne Header und Tokens.
   - `fix/verlauf-trocken-distinct` `806cbe167`: **GRÜN** PRÜFER-23. Der Trockenlauf zählt doppelte KV-Einträge je Vorkommen (273 gegen 185 angewendet). Das Anwenden war richtig.
 - `fix/perf-boot-messung` (K4-PERF-MESSUNG): 3 Läufe × 16 Rollen × Desktop/390 px. Nur Doku und Messhülle.
@@ -125,12 +126,14 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 ### 4.3 Prüfer
 | Prüfer | Konto | Sitzung | Gerade |
 |---|---|---|---|
-| PRÜFER-19 | K3 | `session_01CJuqpny6DVeFjJQ7yBmhJP` | F2-Skript |
-| PRÜFER-20 | K3 | `session_01CJuqpmfWWdZejDwfQkndN3` | D2-Delta |
-| PRÜFER-21 | K4 | im Leitstand | Storage-Abmelden, Delta |
-| PRÜFER-22 | K4 | im Leitstand | Egress-Notif-2 |
+| PRÜFER-19 | K3 | archiviert | hat nie geprüft (wartete auf Freigabe in eigener Sitzung) |
+| PRÜFER-20 | K3 | `session_01CJuqpmfWWdZejDwfQkndN3` | frei, bleibt aktiv bis r359 in Prod ist |
+| PRÜFER-21 | K4 | im Leitstand | Storage-Abmelden, zweites Delta |
+| PRÜFER-22 | K4 | im Leitstand | frei |
 | PRÜFER-23 | K4 | im Leitstand | frei |
 | PRÜFER-24 | K4 | im Leitstand | frei |
+
+**Lehre:** Manche neuen Sitzungen pushen oder posten trotz Erlaubnis im Prompt nur nach einem Wort des Inhabers in der eigenen Sitzung (PRÜFER-19, K3-TOUT-2). Für Eiliges bestehende Sitzungen nehmen, die schon gepusht haben (K3-TRAIN), oder K4-Agenten im Leitstand. Hauptagenten und Prüfer erst archivieren, wenn ihr Train in Prod ist.
 
 ## 5. Danach (Reihenfolge, jeder Schritt mit eigenem OK)
 1. F2 zu Ende führen, alle 8 Gruppen.
