@@ -311,3 +311,18 @@ node scripts/domaenen/retest-e.mjs --ref sbiwnyrmfroabvnbjslj --dom <d> --modus 
 - Rechte-Spalten = Seed-Stand auf PGlite; Prod kann abweichen (Inhaber-Änderungen). Die Tür folgt Prod automatisch (`app_state_lesbar` je Schlüssel).
 - Größe/Version für die meisten Schlüssel offen, bis `bestand.mjs` auf Prod gelaufen ist (nur lesend, Deploy-Agent).
 - E entlastet das Lesen, nicht die Schreib-Kollisionen (§2).
+
+## 7. Schreiben je Eintrag (Punkt 2, #20 6492572997) — Muster `docs/MUSTER-CAS-JE-EINTRAG.md` (K3-D2)
+
+| Teil | E (dossiers, praesenz, lohnsaetze) |
+|---|---|
+| Schalter | `read_from["<d>:cas"] = "eintrag"`, je Domäne (`dossiers`, `praesenz`, `lohnsaetze`). Fehlt er oder steht er anders: der ganze Wert wie heute. Client: `backendFlag.casJeEintrag`; Server: `kv_eintrag_cas_modus` |
+| Tür | `kv_eintraege_setzen(p_key, [{teil, id, alt, neu}], p_version)` (Migration `20261031070100`), INVOKER, RLS und Auslöser wie beim ganzen Wert. `neu` ist JSON-Text, damit der KV-Text der des Browsers bleibt. Antwort `cas: 'fiche'` wie `dokument_setzen` |
+| Bedingungen bei bewegter Version | Schalter an; kein `demo:`; kein **neues** Dossier (Nummer/Idempotenz); jeder Eintrag noch = `alt`; Strukturfelder `nr`, `faktId`, `woche` gleich |
+| Abweichung vom Muster | „unverändert“ am **Inhalt** (`alt`, bei `p_version` gelesen) statt an `kv_version` des Spiegels: hängt nicht am Spiegel, gilt auch für die Wert-Teile von lohnsaetze (`funktionsZusaetze`, `zuschlaege`, `vma`). Neue Objekt-Mitglieder (praesenz-Sitzung, lohnsaetze-Person) dürfen durch; dieselbe id gleichzeitig = Kollision über `alt = null` |
+| Client | `src/lib/kvEintraege.js`: Änderungen aus Basis (zuletzt gelesener Wert dieser Version) und neuem Wert; nicht Ausdrückbares → null → ganzer Wert. `supabase.js` (am Dateiende): Basis merken, Tür nur bei Schalter + Basis = erwartete Version; `kollision` → der ganze Wert rejoue und nennt die Kollision wie heute; Tür fehlt → ganzer Wert. `storage.js`: dieselben zwei Zeilen wie K3-D2 (Neulesen nach `cas: "fiche"`), wortgleich |
+| Bänke | `ext-domaenen/e-eintraege-setzen-pglite` (9, rot ohne Migration: 7/7), `ext-domaenen/e-eintraege-client-pglite` (5, rot ohne `supabase.js`-Teil: ②④, ohne `storage.js`-Zeilen: ②) |
+| Grenze | Eine geteilte Lesung, die vor der Tür-Schreibung lief, kann den alten Wert liefern (wie `dokSetzen`): die Basis trägt dann die alte Version, die nächste Schreibung geht den ganzen Weg |
+
+Schalten (Deploy-Agent, je Schritt Inhaber-OK, Staging zuerst): Migration `20261031070100` → `read_from["praesenz:cas"]="eintrag"` → Smoke zwei Planer
+→ `lohnsaetze:cas` (Lohn zuletzt). Rückweg: Wert entfernen (Client nach ≤ 5 min, Server sofort).
