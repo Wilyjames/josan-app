@@ -147,6 +147,39 @@ describe("K3-DOMAENEN · kv_eintraege_setzen — Schalter \"eintrag\" (dossiers)
   });
 });
 
+describe("K3-DOMAENEN · kv_eintraege_setzen — dossiers : Gruppe faktId (Variante b, 6493839065)", () => {
+  // die Kette : do-1 (D-1) und sein Nachfolger do-1b (D-2, vorgaenger do-1) teilen faktId f-do-1
+  const nachfolger = () => ({ ...D(1), id: "do-1b", nr: "D-2", vorgaenger: "do-1", version: 1, stand: "offen" });
+  it("④b mit Schalter : Löschen bei geborenem Nachfolger → kollision ; Geste auf dem überholten Dossier → kollision", async () => {
+    await schalter({ "dossiers:cas": "eintrag" });
+    await legen(DK, E_WERTE.dossiers[0].wert, 3000);
+    // Konto B gebiert den Nachfolger (unbewegte Version : geht, wie heute)
+    expect(await setzen("einsatzleiter", DK, [{ id: "do-1b", alt: null, neu: nachfolger() }], 3000)).toEqual({ ok: true, version: 3001 });
+    const stand = await kv(DK);
+    // Konto A hat bei 3000 gelesen : do-1 löschen → der Nachfolger zeigte ins Leere
+    expect(await setzen("master", DK, [{ id: "do-1", alt: D(1), neu: null }], 3000)).toEqual({ ok: false, grund: "kollision", teil: "", id: "do-1" });
+    // Konto A ändert das überholte Dossier (alt stimmt) → es ist nicht mehr das aktive
+    expect(await setzen("master", DK, [{ id: "do-1", alt: D(1), neu: { ...D(1), stand: "erledigt" } }], 3000)).toMatchObject({ ok: false, id: "do-1" });
+    expect(await kv(DK)).toEqual(stand);
+    // ein Dossier einer ANDEREN Gruppe geht auf derselben bewegten Version weiter durch
+    expect(await setzen("master", DK, [{ id: "do-2", alt: D(2), neu: { ...D(2), stand: "erledigt" } }], 3000)).toEqual({ ok: true, version: 3002, cas: "fiche" });
+    // zwei Mitglieder derselben Gruppe im selben Aufruf, bewegte Version → kollision
+    const v = (await kv(DK)).version;
+    const jetzt = JSON.parse((await kv(DK)).value);
+    const d1 = jetzt.find((d) => d.id === "do-1"), d1b = jetzt.find((d) => d.id === "do-1b");
+    expect(await setzen("master", DK, [{ id: "do-1", alt: d1, neu: { ...d1, stand: "x" } }, { id: "do-1b", alt: d1b, neu: { ...d1b, stand: "y" } }], v - 1)).toMatchObject({ ok: false });
+    // unbewegte Version : die Gruppe ist kein Hindernis (heutiger CAS des Schlüssels)
+    expect(await setzen("master", DK, [{ id: "do-1", alt: d1, neu: null }], v)).toEqual({ ok: true, version: v + 1 });
+  });
+  it("⑤ vorgaenger ist Strukturfeld : umhängen bei bewegter Version → kollision", async () => {
+    await schalter({ "dossiers:cas": "eintrag" });
+    await legen(DK, E_WERTE.dossiers[0].wert, 3100);
+    expect(await setzen("master", DK, [{ id: "do-3", alt: D(0), neu: { ...D(0), stand: "z" } }], 3100)).toMatchObject({ ok: true });
+    expect(await setzen("einsatzleiter", DK, [{ id: "do-2", alt: D(2), neu: { ...D(2), vorgaenger: "do-3" } }], 3100)).toMatchObject({ ok: false, id: "do-2" });
+    expect(await setzen("einsatzleiter", DK, [{ id: "do-2", alt: D(2), neu: { ...D(2), stand: "w" } }], 3100)).toEqual({ ok: true, version: 3102, cas: "fiche" });
+  });
+});
+
 describe("K3-DOMAENEN · kv_eintraege_setzen — praesenz und lohnsaetze", () => {
   it("④ praesenz : zwei Sitzungen gleichzeitig → beide ; fremde Sitzung, die inzwischen lebt, entfernen → kollision", async () => {
     await schalter({ "praesenz:cas": "eintrag" });

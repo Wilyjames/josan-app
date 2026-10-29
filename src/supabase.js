@@ -979,8 +979,8 @@ SUPABASE_SPEICHER.chatBilanz = async function chatBilanz(gruppen, mich, dedup) {
 //  imports dynamiques : la fin de ce fichier est jouée par des bancs.
 // ============================================================
 let kvEintraegeModul = null; let casJeEintragFn = null; let eintragTuerFehlt = false;
-import("./lib/kvEintraege.js").then((m) => { kvEintraegeModul = m; }).catch(() => {});
-import("./data/backendFlag.js").then((m) => { casJeEintragFn = m.casJeEintrag; }).catch(() => {});
+import("./lib/kvEintraege.js").then((m) => { kvEintraegeModul = m; }).catch((e) => console.warn("[e-eintrag] lib/kvEintraege.js nicht ladbar — die Schlüssel E schreiben ganz, wie heute", e));
+import("./data/backendFlag.js").then((m) => { casJeEintragFn = m.casJeEintrag; }).catch((e) => console.warn("[e-eintrag] backendFlag nicht ladbar — Schalter <d>:cas gilt als aus", e));
 const eintragBasis = new Map();
 const eintragSpecFuer = (key) => (kvEintraegeModul ? kvEintraegeModul.eintragSpec(key) : null);
 const eintragBasisMerken = (key, r) => {

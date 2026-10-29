@@ -129,6 +129,33 @@ describe("K3-DOMAENEN · Schreiben je Eintrag · Browser", () => {
     expect(S.gelesenVersion(DK)).toMatchObject({ da: true, v: z.v });
   });
 
+  it("R② (K3-D2 6493827547) Neulesen nach cas fiche scheitert → die nächste Geste schreibt die veraltete Liste NICHT", async () => {
+    await modus("dossiers", "eintrag");
+    const liste = await frisch();
+    const fremdDos = dos(1, { stand: "erledigt" });
+    await fremd((w) => setze(w, fremdDos));
+    const echtGet = window.storage.get, echtSet = window.storage.set;
+    let kaputt = false;
+    window.storage.get = async (...a) => { if (kaputt) { kaputt = false; throw new TypeError("Failed to fetch"); } return echtGet.apply(window.storage, a); };
+    window.storage.set = async (...a) => { const r = await echtSet.apply(window.storage, a); if (r && r.cas === "fiche") kaputt = true; return r; };
+    try {
+      const neu = dos(3, { stand: "aufgeschoben" });
+      await S.sSet(DK, setze(liste, neu)).catch(() => null);
+      expect(kaputt, "das Neulesen ist gescheitert").toBe(false);
+      expect((await zeile()).wert).toEqual([fremdDos, dos(2), neu]);
+      // die nächste Geste, gebaut auf der VERALTETEN Liste des Tabs (do-1 ohne die Änderung des anderen)
+      G.protokoll.length = 0;
+      const e = await S.sSet(DK, setze(setze(liste, neu), dos(2, { stand: "erledigt" }))).then(() => null, (x) => x);
+      const z = await zeile();
+      expect(z.wert.find((d) => d.id === "do-1"), "das Dossier des anderen wird nie überschrieben").toEqual(fremdDos);
+      expect(ganz(), "keine Schreibung des ganzen Werts").toEqual([]);
+      if (e) expect(e.kollision, String(e)).toBe(true);
+    } finally {
+      window.storage.get = echtGet;
+      window.storage.set = echtSet;
+    }
+  });
+
   it("③ eintrag : DASSELBE Dossier → Kollision, nichts überschrieben", async () => {
     await modus("dossiers", "eintrag");
     const liste = await frisch();

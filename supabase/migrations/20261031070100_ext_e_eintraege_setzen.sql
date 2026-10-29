@@ -21,8 +21,14 @@
 --     (Muster, Bedingungen) : ① der Schalter read_from["<d>:cas"] = "eintrag"
 --     steht ; ② kein `demo:`-Schlüssel ; ③ kein NEUER Listeneintrag (dossiers :
 --     Nummer und Idempotenz hängen am Ganzen) ; ④ jeder Eintrag seit p_version
---     unverändert (= `alt`) ; ⑤ die Strukturfelder (dossiers nr, faktId, woche)
---     gleich ; ⑥ RLS und Auslöser des Aufrufers (INVOKER). Antwort dann
+--     unverändert (= `alt`) ; ⑤ die Strukturfelder (dossiers nr, faktId, woche,
+--     vorgaenger) gleich, roh als jsonb verglichen (der Client normalisiert
+--     Dossiers nicht) ; ④b die GRUPPE (dossiers : gleiche faktId, Kette über
+--     nr/vorgaenger, aktives Dossier = höchste nr) : kein ANDERER Eintrag der
+--     Gruppe existiert jetzt oder wird im selben Aufruf geändert/entfernt
+--     (Entscheid Koordinator 6493839065, Variante b ; Befund K3-D2 6493827547) —
+--     sonst kollision wie heute, Entfernen (neu = null) eingeschlossen ;
+--     ⑥ RLS und Auslöser des Aufrufers (INVOKER). Antwort dann
 --     cas:'fiche' (wie dokument_setzen) : der Client liest den Schlüssel neu.
 --   ABWEICHUNG VOM MUSTER (Bedingung ④) : „unverändert“ wird am INHALT geprüft
 --   (`alt`, der Browser hat ihn bei p_version gelesen), nicht an kv_version
@@ -54,7 +60,7 @@ set search_path = public, pg_temp
 as $$
   select case
     when regexp_replace(p_key, '^demo:', '') = 'state:dossiers'
-      then '[{"teil": "", "pfad": [], "form": "liste", "struktur": ["nr", "faktId", "woche"]}]'::jsonb
+      then '[{"teil": "", "pfad": [], "form": "liste", "struktur": ["nr", "faktId", "woche", "vorgaenger"], "gruppe": "faktId"}]'::jsonb
     when regexp_replace(p_key, '^demo:', '') like 'plan:praesenz:_%'
       then '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb
     when regexp_replace(p_key, '^demo:', '') = 'state:lohnsaetze'
@@ -144,6 +150,7 @@ declare
   v_fremd boolean;
   v_nt    text;
   v_nj    jsonb;
+  v_gr    text[];
 begin
   if v_spec is null then
     raise exception 'kv_eintraege_setzen : Schlüssel nicht zugelassen (%)', p_key using errcode = '22023';
@@ -212,6 +219,19 @@ begin
          select 1 from jsonb_array_elements_text(coalesce(s -> 'struktur', '[]'::jsonb)) f
           where (v_ist::jsonb -> f) is distinct from (v_nj -> f)) then
       return jsonb_build_object('ok', false, 'grund', 'kollision', 'teil', v_teil, 'id', v_id);
+    end if;
+    -- Bedingung ④b bei bewegter Version : die Gruppe des Eintrags (alt und neu) hat kein anderes Mitglied
+    if v_fremd and s ? 'gruppe' then
+      v_gr := array_remove(array[a -> 'alt' ->> (s ->> 'gruppe'), v_nj ->> (s ->> 'gruppe')], null);
+      if exists (select 1 from json_array_elements(coalesce(v_sub, '[]')::json) e
+                  where json_typeof(e) = 'object' and (e ->> 'id') is distinct from v_id
+                    and (e ->> (s ->> 'gruppe')) = any (v_gr))
+         or exists (select 1 from jsonb_array_elements(p_aenderungen) x
+                     where coalesce(x ->> 'id', '') <> v_id
+                       and ((x -> 'alt' ->> (s ->> 'gruppe')) = any (v_gr)
+                         or (case when jsonb_typeof(x -> 'neu') = 'string' then (x ->> 'neu')::jsonb end ->> (s ->> 'gruppe')) = any (v_gr))) then
+        return jsonb_build_object('ok', false, 'grund', 'kollision', 'teil', v_teil, 'id', v_id);
+      end if;
     end if;
     -- setzen
     if (s ->> 'form') = 'wert' then
