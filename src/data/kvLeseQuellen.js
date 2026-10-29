@@ -128,6 +128,23 @@ export const KV_LESE_QUELLEN = Object.freeze({
       { teil: "geloeschteStammdaten", pfad: ["geloeschteStammdaten"], form: "wert" }] },
   unterkunft_entscheidungen: { schluessel: "state:unterkunft_entscheidungen", zeilen: "eigen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten", sperre: null,
     spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }, { teil: "kandidaten", pfad: ["kandidaten"], form: "liste" }] },
+  // --- 29.10.2026 EXT F2 · K3-F2-UNTERKUNFT (20261031092000 / 20261031092100) : Unterkunft (7) und
+  // Fahrgemeinschaft (6), je Bereich eine Formtabelle ; Schalter kvs:<d> fehlt = kv (read_from.unterkunft /
+  // read_from.fahrgemeinschaft, die alten v2-Zweige, sind andere Schalter)
+  unterkunft: { schluessel: "state:unterkunft", spec: [L(["unterkuenfte"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_regeln: { schluessel: "state:unterkunft_regeln", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_entscheidung_regeln: { schluessel: "state:unterkunft_entscheidung_regeln", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_vertraege: { schluessel: "state:unterkunft_vertraege", spec: [L(["vertraege"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_zahlungen: { schluessel: "state:unterkunft_zahlungen", spec: [L(["zahlungen"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_zuordnungen: { schluessel: "state:unterkunft_zuordnungen", spec: [L(["zuordnungen"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_elmarke: { schluessel: "state:unterkunft:elmarke", spec: [L(["marken"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  fahrgemeinschaft: { schluessel: "state:fahrgemeinschaft", spec: [L(["fahrten"])], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
+  fahrgemeinschaft_papierkorb: { schluessel: "state:fahrgemeinschaft_papierkorb", spec: [L([])], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
+  fahrgemeinschaft_probleme: { schluessel: "state:fahrgemeinschaft_probleme", spec: [L(["probleme"])], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
+  fahrgemeinschaft_regeln: { schluessel: "state:fahrgemeinschaft_regeln", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
+  fahrgemeinschaft_vorschlaege: { schluessel: "state:fahrgemeinschaft_vorschlaege", zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null,
+    spec: [{ teil: "vorschlaege", pfad: ["vorschlaege"], form: "liste" }, { teil: "stand", pfad: ["stand"], form: "wert" }] },
+  fahrgemeinschaften: { schluessel: "state:fahrgemeinschaften", spec: [L(["fahrgemeinschaften"])], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
 });
 
 /** Le domaine de lecture d'une clé KV, ou null (clé non miroitée). */
