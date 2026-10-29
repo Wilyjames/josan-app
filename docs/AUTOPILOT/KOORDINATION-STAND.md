@@ -99,6 +99,11 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 09:53Z:** (sehr hohes Tempo, ~12+ Agenten, nur Kurzfassung)
+  - **Train-Shard 1/8 ROT, kein Flake** (`317208c2c`): veralteter Bank-Pin nach einem Fix, K3-FIX-BEISEITE zieht nach, dann PRÜFER-Grün, dann Nachmerge. Andere Shards laufen weiter, kein Blocker für den Rest.
+  - **K3-D2 CAS-je-Fiche `2f14e07cc` ROT bei PRÜFER-4**, zwei kleine Befunde (Delta-Verlust-Fall, Rückweg-Reihenfolge), Fix angefordert, sonst alle anderen Proben grün.
+  - **Mehrfachprüfung vermieden:** PRÜFER-5 bricht eigene Prüfung ab, da PRÜFER-4 F2-UNTERKUNFT schon grün hatte — Doppelarbeit selbst erkannt und gestoppt.
+  - Alles andere (K3-F2-*, K4-Subagenten, Paket D Rest) läuft normal weiter, kein Crossing.
 - **Stand 09:35Z:**
   - **PROD-STAND korrigiert:** 47 von 49 Domänen laufen schon auf `tables` ([#36 6493118864](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6493118864)). Nur noch offen: **dokumente** (D2, in Arbeit) und **tankbelegzuordnung** (Staging `tables`, Prod wartet auf Inhaber-OK).
   - **Paket D, Rest:** Migration `20261031020000` in Prod eingespielt (09:35Z). Nach `historie`: kv4 grün (11/11), aber **2 hängende Zeilen ohne KV-Gegenstück** bleiben offen (nur Audit-Historie, App liest sie nicht). K3-STORAGE liefert Werkzeug+Bank, **ANGENOMMEN** (6493096420).
