@@ -11,6 +11,9 @@
 // abgelehnt (Prod ohne --nur-lesen-prod, unbekannte Referenz, unbekannte Gruppe) · 1 = Fehler.
 // Jede Abfrage läuft in `begin transaction read only … rollback`. Ausgabe nur Zähler und
 // Domänennamen, kein Wert. SUPABASE_ACCESS_TOKEN nur aus der Umgebung, wird nie ausgegeben.
+// Read-only-Pfad ohne EXECUTE (42501 auf Staging, 29.10.2026, #43 6499422185) : der Spiegel kommt
+// per select aus app_config.kv_spiegel (wie kv_spiegel_an) ; kv_lese_paritaet wird erst per
+// has_function_privilege gefragt — fehlt das Recht, steht „Parität nur als postgres messbar“, kein Exit 1.
 // =============================================================================
 import { KV_LESE_QUELLEN } from "../../src/data/kvLeseQuellen.js";
 
@@ -52,28 +55,49 @@ export function planZeilen(gruppen = F2_GRUPPEN, register = KV_LESE_QUELLEN) {
 }
 
 const DOM_RE = /^[a-z][a-z0-9_]{0,39}$/;
-/** Nur lesendes SQL je Domäne. Kein update/insert/delete. */
-export function sqlLesen(dom) {
+export const NUR_POSTGRES = "nur als postgres messbar";
+export const PARITAET_FN = "public.kv_lese_paritaet(text, boolean)";
+/** Darf der Lese-Pfad kv_lese_paritaet ausführen? (Postgres prüft EXECUTE schon beim Aufbau des Ausdrucks.) */
+export const RECHT_SQL = `select has_function_privilege('${PARITAET_FN}', 'EXECUTE') as darf`;
+const RECHT_FEHLT_RE = /42501|permission denied for function/i;
+
+/** Nur lesendes SQL je Domäne. Kein update/insert/delete. Spiegel per select (kv_spiegel_an braucht
+ *  EXECUTE, das der Read-only-Pfad nicht hat) ; Parität nur mit `paritaet: true`. */
+export function sqlLesen(dom, { paritaet = true } = {}) {
   if (!DOM_RE.test(dom)) throw new Error("Domäne ungültig");
-  return `select q.domaene, public.kv_spiegel_an(q.spiegel) as spiegel_an,
+  return `select q.domaene,
+      coalesce((select (c.value ->> q.spiegel) = 'an' from public.app_config c where c.key = 'kv_spiegel'), false) as spiegel_an,
       coalesce((select c.value ->> ('kvs:' || q.domaene) from public.app_config c where c.key = 'read_from'), 'kv') as modus,
       (select count(*) from public.kv_lese_abweichungen a where a.domaene = q.domaene and a.am > now() - interval '24 hours')::int as abweichungen_24h,
-      public.kv_lese_paritaet(q.domaene, false) as paritaet
+      ${paritaet ? "public.kv_lese_paritaet(q.domaene, false)" : "null::jsonb"} as paritaet
     from public.kv_lese_quellen q where q.domaene = '${dom}'`;
 }
 
 export function hinein(query) { return `begin transaction read only;\n${query};\nrollback;`; }
 
-/** Urteil je Domäne aus der Server-Zeile (oder keiner). */
-export function urteil(z) {
+/** Urteil je Domäne aus der Server-Zeile (oder keiner). `paritaetNurPostgres` : Parität im Lese-Pfad
+ *  nicht messbar (kein EXECUTE) — übersprungen und benannt, wie d9a7bedce, kein Grund für „nicht bereit“. */
+export function urteil(z, { paritaetNurPostgres = false } = {}) {
   if (!z) return { bereit: false, grund: "Lesequelle fehlt auf dem Server (Migration nicht eingespielt)" };
   const p = z.paritaet || {};
   const nein = [];
   if (!z.spiegel_an) nein.push("Spiegel aus");
-  if (Number(p.schluessel || 0) !== Number(p.gleich || 0)) nein.push(`Parität ${p.gleich || 0}/${p.schluessel || 0}`);
-  for (const f of ["abweichend", "form_fehlt", "unlesbar"]) if (Number(p[f] || 0) > 0) nein.push(`${f}=${p[f]}`);
+  if (!paritaetNurPostgres) {
+    if (Number(p.schluessel || 0) !== Number(p.gleich || 0)) nein.push(`Parität ${p.gleich || 0}/${p.schluessel || 0}`);
+    for (const f of ["abweichend", "form_fehlt", "unlesbar"]) if (Number(p[f] || 0) > 0) nein.push(`${f}=${p[f]}`);
+  }
   if (Number(z.abweichungen_24h || 0) > 0) nein.push(`${z.abweichungen_24h} Abweichung(en) 24h`);
-  return { bereit: nein.length === 0, grund: nein.join(" · "), modus: z.modus };
+  return { bereit: nein.length === 0, grund: nein.join(" · "), modus: z.modus, hinweis: paritaetNurPostgres ? `Parität ${NUR_POSTGRES}` : "" };
+}
+
+/** Eine Domäne lesen ; fehlt EXECUTE auf kv_lese_paritaet (Vorabfrage oder 42501), ohne Parität.
+ *  Jeder andere Fehler bleibt einer. */
+export async function domaeneLesen(abfrage, ref, dom, darf) {
+  if (darf) {
+    try { return { z: (await abfrage(ref, sqlLesen(dom)))[0], nurPostgres: false }; }
+    catch (e) { if (!RECHT_FEHLT_RE.test(String((e && e.message) || e))) throw e; }
+  }
+  return { z: (await abfrage(ref, sqlLesen(dom, { paritaet: false })))[0], nurPostgres: true };
 }
 
 async function sql(ref, query) {
@@ -100,14 +124,18 @@ export async function main(argv = process.argv.slice(2), { abfrage = sql, log = 
   const ziel = zielAus(argv);
   if (ziel.exit) { log(ziel.grund); return ziel.exit; }
   log("Umgebung:", ziel.ref === STAGING ? "Staging" : "Produktion (nur lesen)");
-  let offen = 0;
+  const [r] = await abfrage(ziel.ref, RECHT_SQL);
+  const darf = !!r && r.darf === true;
+  if (!darf) log(`kv_lese_paritaet : ${NUR_POSTGRES} (EXECUTE fehlt im Lese-Pfad)`);
+  let offen = 0, nurPg = 0;
   for (const g of gruppen) for (const d of g.domaenen) {
-    const [z] = await abfrage(ziel.ref, sqlLesen(d));
-    const u = urteil(z);
+    const { z, nurPostgres } = await domaeneLesen(abfrage, ziel.ref, d, darf);
+    const u = urteil(z, { paritaetNurPostgres: nurPostgres && !!z });
     if (!u.bereit) offen++;
-    log(`${g.gruppe}\t${d}\t${u.modus || "-"}\t${u.bereit ? "bereit" : "NICHT bereit: " + u.grund}`);
+    if (u.hinweis) nurPg++;
+    log(`${g.gruppe}\t${d}\t${u.modus || "-"}\t${u.bereit ? "bereit" : "NICHT bereit: " + u.grund}${u.hinweis ? " · " + u.hinweis : ""}`);
   }
-  log(`F2 : ${offen} Domäne(n) nicht bereit`);
+  log(`F2 : ${offen} Domäne(n) nicht bereit${nurPg ? ` · Parität bei ${nurPg} Domäne(n) ${NUR_POSTGRES}` : ""}`);
   return offen ? 3 : 0;
 }
 

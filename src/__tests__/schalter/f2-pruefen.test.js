@@ -1,5 +1,9 @@
 // Bank für scripts/schalter/f2-pruefen.mjs — nur lesend, Prod nur mit --nur-lesen-prod.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { F2_GRUPPEN, PRODUKTION, STAGING, zielAus, gruppenAus, planZeilen, sqlLesen, hinein, urteil, main } from "../../../scripts/schalter/f2-pruefen.mjs";
 
 describe("schalter F2 – Prüf-Skript", () => {
@@ -44,7 +48,7 @@ describe("schalter F2 – Prüf-Skript", () => {
 
   it("Staging-Lauf: Exit 0 wenn alle bereit, 3 sonst; Ausgabe ohne Werte", async () => {
     const zeilen = [];
-    const ok = async (_r, q) => [{ domaene: q.match(/domaene = '([a-z_0-9]+)'/)[1], spiegel_an: true, modus: "kv", abweichungen_24h: 0, paritaet: { schluessel: 1, gleich: 1 } }];
+    const ok = async (_r, q) => /has_function_privilege/.test(q) ? [{ darf: true }] : [{ domaene: q.match(/domaene = '([a-z_0-9]+)'/)[1], spiegel_an: true, modus: "kv", abweichungen_24h: 0, paritaet: { schluessel: 1, gleich: 1 } }];
     expect(await main(["--staging"], { abfrage: ok, log: (...a) => zeilen.push(a.join(" ")) })).toBe(0);
     expect(await main(["--staging", "--gruppe", "lohn_buero"], { abfrage: async () => [], log: () => {} })).toBe(3);
     expect(zeilen.join("\n")).not.toMatch(/SUPABASE|Bearer/);
@@ -55,4 +59,53 @@ describe("schalter F2 – Prüf-Skript", () => {
     expect(z.find((x) => x.domaene === "unterkunft").quelle).toBe(true);
     expect(z.find((x) => x.domaene === "fahrgemeinschaft").quelle).toBe(true);
   });
+});
+
+// 29.10.2026 (K4-SKRIPT-FIX, Koordinator #43 6499422185) : F2 brach auf Staging mit 42501 ab — der
+// Read-only-Pfad (supabase_read_only_user) hat kein EXECUTE auf kv_spiegel_an / kv_lese_paritaet.
+// Hier nachgestellt : PGlite mit allen Migrationen, Rolle wie supabase_read_only_user (SELECT, BYPASSRLS), ohne EXECUTE.
+describe("schalter F2 – read-only ohne EXECUTE (PGlite)", () => {
+  let db;
+  const q = async (sql) => (await db.query(sql)).rows;
+  const ohneRecht = async (_ref, sql) => {
+    await db.exec("begin transaction read only; set local role f2_nur_lesen");
+    try { return (await db.query(sql)).rows; } finally { await db.exec("rollback"); }
+  };
+  beforeAll(async () => {
+    db = new PGlite({ extensions: { pgcrypto } });
+    await db.exec(DECOR);
+    for (const f of migrationsListe()) await spielen(db, f);
+    await db.exec(fs.readFileSync(SEED, "utf8"));
+    await supabaseTischrechte(db);
+    await db.exec(`create role f2_nur_lesen nologin bypassrls; grant usage on schema public to f2_nur_lesen;
+      grant select on all tables in schema public to f2_nur_lesen;
+      insert into public.app_config (key, value) values ('kv_spiegel', '{"fahrgemeinschaft":"an"}'::jsonb)
+        on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value`);
+  }, 300000);
+  afterAll(async () => { if (db) await db.close(); });
+
+  it("kein Absturz mit 42501 : Spiegel per select gelesen, Parität „nur als postgres messbar“, Exit wie d9a7bedce", async () => {
+    const zeilen = [];
+    const code = await main(["--staging", "--gruppe", "fahrgemeinschaft"], { abfrage: ohneRecht, log: (...a) => zeilen.push(a.join(" ")) });
+    const text = zeilen.join("\n");
+    expect(text).toMatch(/nur als postgres messbar/);
+    // Spiegel kommt ohne Funktion : fahrgemeinschaft an (gesetzt), eine andere Domäne aus
+    expect(text).toMatch(/\tfahrgemeinschaft\t\S+\tbereit · Parität nur als postgres messbar/);
+    expect(text).toMatch(/\tfahrgemeinschaft_regeln\t.*Spiegel aus/);
+    expect([0, 3]).toContain(code);
+    // mit Recht (postgres) wird die Parität wie bisher gemessen
+    const [z] = await q(sqlLesen("fahrgemeinschaft"));
+    expect(z.spiegel_an).toBe(true);
+    expect(z.paritaet).toBeTruthy();
+    // Recht gemeldet, Aufruf trotzdem 42501 → ebenso „nur als postgres messbar“ ; anderer Fehler bleibt einer
+    const fake = (fehler) => async (_r, sql) => {
+      if (/has_function_privilege/.test(sql)) return [{ darf: true }];
+      if (/kv_lese_paritaet/.test(sql)) throw new Error(fehler);
+      return [{ domaene: "unterkunft", spiegel_an: true, modus: "kv", abweichungen_24h: 0, paritaet: null }];
+    };
+    const z2 = [];
+    expect(await main(["--staging", "--gruppe", "unterkunft"], { abfrage: fake("HTTP 400 ERROR: 42501: permission denied for function kv_lese_paritaet"), log: (...a) => z2.push(a.join(" ")) })).toBe(0);
+    expect(z2.join("\n")).toMatch(/nur als postgres messbar/);
+    await expect(main(["--staging", "--gruppe", "unterkunft"], { abfrage: fake("HTTP 500 Zeitüberschreitung"), log: () => {} })).rejects.toThrow(/Zeitüberschreitung/);
+  }, 120000);
 });
