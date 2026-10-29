@@ -13,8 +13,8 @@ function teamWelt() {
   const st = {
     kontoId() { return konto; },
     async get(k) { if (weg) throw new Error("offline"); n.get.push([konto, k]); const z = zeile(k); if (halt.has(k)) await halt.get(k); return z; },
-    async getViele(ks) { const aus = {}; for (const k of ks) { n.get.push([konto, k]); aus[k] = zeile(k); } return aus; },
-    async set(k, v, erw) { n.set.push([konto, k, erw]); const r = lager.get(k); const version = (r ? r.version : 0) + 1; lager.set(k, { werte: { ...(r ? r.werte : {}), [konto]: JSON.parse(v) }, version, am: new Date(Date.parse("2026-10-29T13:00:00Z") + version).toISOString() }); return { version }; },
+    async getViele(ks) { const aus = {}; for (const k of ks) { n.get.push([konto, k]); aus[k] = zeile(k); } for (const k of ks) if (halt.has(k)) await halt.get(k); return aus; },
+    async set(k, v, erw) { n.set.push([konto, k, erw]); if (halt.has(k)) await halt.get(k); const r = lager.get(k); const version = (r ? r.version : 0) + 1; lager.set(k, { werte: { ...(r ? r.werte : {}), [konto]: JSON.parse(v) }, version, am: new Date(Date.parse("2026-10-29T13:00:00Z") + version).toISOString() }); return { version }; },
     async kopf(k) { n.kopf.push([konto, k]); const r = lager.get(k); return r ? { version: r.version, am: r.am, da: true } : { version: null, am: null, da: false }; },
     subscribe() { return () => {}; },
   };
@@ -123,5 +123,33 @@ describe("K3-STORAGE-ABMELDEN — rien du compte A ne reste au compte B", () => 
     const v = await S.sGet("state:x", { leer: true });
     expect(v).toEqual({ leer: true });
     expect([...Array(localStorage.length).keys()].map((i) => localStorage.key(i)).filter((k) => k && k.startsWith("spiegel"))).toEqual([]);
+  });
+  // Delta 2 ROT PRÜFER-21 (avec EGRESS-NOTIF-2 : sGetViele garde aussi des valeurs)
+  it.each(["state:notifv2", "state:conf"])("P7 %s : lecture groupée de A en vol par-dessus le changement → sGet de B : rien de A", async (k) => {
+    await aufbauen(); welt.legen(k, { "konto-a": A, "konto-b": B }); welt.legen("state:fuhrpark", { "konto-a": A, "konto-b": B });
+    const los = welt.halten(k);
+    const flug = S.sGetViele([k], null); await Promise.resolve();
+    welt.wechseln("konto-b"); await S.sGet("state:fuhrpark", null);
+    los(); expect((await flug)[k]).toEqual(B);
+    expect(await S.sGet(k, null)).toEqual(B);
+  });
+  it.each(["state:notifv2", "state:conf"])("P7b %s : idem, puis B relit groupé → rien de A", async (k) => {
+    await aufbauen(); welt.legen(k, { "konto-a": A, "konto-b": B }); welt.legen("state:fuhrpark", { "konto-a": A, "konto-b": B });
+    const los = welt.halten(k);
+    const flug = S.sGetViele([k], null); await Promise.resolve();
+    welt.wechseln("konto-b"); await S.sGet("state:fuhrpark", null);
+    los(); await flug;
+    expect((await S.sGetViele([k], null))[k]).toEqual(B);
+  });
+  it("H1 une écriture de A en vol par-dessus le changement : la file se vide, rien de A n'est gardé", async () => {
+    await aufbauen(); welt.legen("state:x", { "konto-a": A, "konto-b": B }); welt.legen("state:fuhrpark", { "konto-a": A, "konto-b": B });
+    await S.sGet("state:x", null);
+    const los = welt.halten("state:x");
+    const flug = S.sSet("state:x", { von: "A2" }); await Promise.resolve(); await Promise.resolve();
+    welt.wechseln("konto-b"); await S.sGet("state:fuhrpark", null);
+    los(); await flug;
+    expect(S.gelesenVersion("state:x")).toBe(null);
+    expect(S.ausstehendeSchreibungen().filter((e) => (e.key || e) === "state:x")).toEqual([]);
+    expect([...Array(localStorage.length).keys()].map((i) => localStorage.key(i)).filter((k) => k && k.startsWith("spiegel") && k.includes("state:x"))).toEqual([]);
   });
 });
