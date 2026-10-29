@@ -79,4 +79,11 @@ export const KV_SPIEGEL_KV4 = Object.freeze({
   buero: { quelle: "kv:state:buero", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
   bueroabschluss: { quelle: "kv:state:bueroabschluss", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
   buerokonfig: { quelle: "kv:state:buerokonfig", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  // 29.10.2026 EXT F2 Legacy ohne Tor (K4-F2-LEGACY)
+  anwesen: { quelle: "kv:state:anwesen", tabelle: "durchfuehrung_kv_eintraege", migration: "20261031096000_ext_f2_legacy_form.sql" },
+  durchfuehrung: { quelle: "kv:state:durchfuehrung", tabelle: "durchfuehrung_kv_eintraege", migration: "20261031096000_ext_f2_legacy_form.sql" },
+  brett: { quelle: "kv:state:brett", tabelle: "anschlag_kv_eintraege", migration: "20261031096000_ext_f2_legacy_form.sql" },
+  brettack: { quelle: "kv:state:brettack", tabelle: "anschlag_kv_eintraege", migration: "20261031096000_ext_f2_legacy_form.sql" },
+  anschlaege: { quelle: "kv:state:anschlaege", tabelle: "anschlag_kv_eintraege", migration: "20261031096000_ext_f2_legacy_form.sql" },
+  anschlag_lesungen: { quelle: "kv:state:anschlag_lesungen", tabelle: "anschlag_kv_eintraege", migration: "20261031096000_ext_f2_legacy_form.sql" },
 });
