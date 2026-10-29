@@ -116,7 +116,12 @@ Deno.serve(async (req) => {
     // corps vide ou sans `phase` est refusé AVANT toute écriture.
     let koerper: any = null;
     try { koerper = await req.json(); } catch { koerper = null; }
-    const phase: string | number = koerper && typeof koerper === "object" ? koerper.phase : undefined;
+    const phaseRoh: unknown = koerper && typeof koerper === "object" ? koerper.phase : undefined;
+    // Nombre ou texte, rien d'autre : String(["1"]) vaut "1", et un tableau
+    // passait le contrôle sans faire tourner aucune phase — mais après
+    // l'upsert des mitarbeiter (PRÜFER-24, Hinweis 3).
+    const phase: string | number | undefined =
+      typeof phaseRoh === "number" || typeof phaseRoh === "string" ? phaseRoh : undefined;
     if (phase == null || !["1", "2", "3", "4", "5", "6", "alle"].includes(String(phase))) {
       return json({ error: "phase fehlt oder ist unbekannt — der Backfill hat keinen Standard mehr. "
         + "Erlaubt: {\"phase\": 1|2|3|4|5|6|\"alle\"}; Phase 1 zusätzlich {\"trocken\": true} (nur zählen) "

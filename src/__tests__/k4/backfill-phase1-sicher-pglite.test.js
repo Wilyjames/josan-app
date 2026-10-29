@@ -141,6 +141,7 @@ const readFrom = (wert) => (wert === undefined
        on conflict (key) do update set value = excluded.value`, [JSON.stringify(wert)]));
 
 let MA, BST, S_MO, S_MI;
+const Z = {};   // schicht → zuweisung (pour les petits-enfants : checkins, psa_quittungen)
 async function aufbauen() {
   await q(`delete from public.schichten where source_key like 'plan:${T}:%'`);
   const neu = async (key, datum, von) => (await q(`insert into public.schichten (source_key, baustelle_id, datum, von, bis, status)
@@ -148,7 +149,11 @@ async function aufbauen() {
   S_MO = await neu(`plan:${T}:b0:t0`, "2026-11-02", "06:00");
   S_MI = await neu(`plan:${T}:b0:t2`, "2026-11-04", "08:00");
   for (const s of [S_MO, S_MI]) {
-    await q(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, 'SIPO')`, [s, MA]);
+    Z[s] = (await q(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, funktion) values ($1, $2, 'SIPO') returning id`, [s, MA]))[0].id;
+    // Enkel : ils ne tiennent à la Schicht que par la Zuweisung (cascade sur
+    // cascade) — sans eux, la descente récursive de la photo n'est pas jugée.
+    await q(`insert into public.checkins (zuweisung_id) values ($1)`, [Z[s]]);
+    await q(`insert into public.psa_quittungen (zuweisung_id, mitarbeiter_id, bestaetigt_name) values ($1, $2, 'Probe Anna')`, [Z[s], MA]);
     await q(`insert into public.schicht_zeilen (schicht_id, zeilen_index, funktion, gemeldet_name) values ($1, 0, 'SIPO', 'Probe Anna')`, [s]);
   }
   await q(`insert into public.leistungsnachweise (schicht_id, baustelle_id, status) values ($1, $2, 'angefordert')`, [S_MI, BST]);
@@ -161,6 +166,8 @@ const stand = async () => ({
   schicht_zeilen: await q(`select id, schicht_id, zeilen_index, funktion, gemeldet_name, zuweisung_id from public.schicht_zeilen order by id`),
   zuweisungen: await q(`select id, schicht_id, mitarbeiter_id, funktion, status::text from public.zuweisungen order by id`),
   leistungsnachweise: await q(`select id, schicht_id from public.leistungsnachweise order by id`),
+  checkins: await q(`select id, zuweisung_id from public.checkins order by id`),
+  psa_quittungen: await q(`select id, zuweisung_id from public.psa_quittungen order by id`),
   mitarbeiter: await q(`select id, source_key, name from public.mitarbeiter order by id`),
   baustellen: await q(`select id, source_key, name from public.baustellen order by id`),
   profiles: await q(`select id, mitarbeiter_uuid from public.profiles order by id`),
@@ -242,7 +249,9 @@ describe("② dual, fehlend, unlesbar : ebenfalls verweigert", () => {
 
 describe("③ kein Standard : ohne ausdrückliche Phase 400, nichts geschrieben", () => {
   for (const [name, koerper] of [["leerer Körper", undefined], ["kaputtes JSON", "{"], ["{}", {}], ["phase null", { phase: null }],
-    ["phase unbekannt", { phase: "x" }], ["phase 7", { phase: 7 }], ["trocken ohne phase", { trocken: true }], ["trocken mit phase 2", { phase: 2, trocken: true }]]) {
+    ["phase unbekannt", { phase: "x" }], ["phase 7", { phase: 7 }],
+    ["phase als Array [\"1\"]", { phase: ["1"] }], ["phase als Array [\"alle\"]", { phase: ["alle"] }], ["phase als Array [1]", { phase: [1] }],
+    ["phase als Objekt", { phase: { toString: "1" } }], ["phase true", { phase: true }], ["trocken ohne phase", { trocken: true }], ["trocken mit phase 2", { phase: 2, trocken: true }]]) {
     it(name, async () => {
       await readFrom({ planung: "kv" });   // même sous kv : sans phase, rien
       const vorher = await stand();
@@ -288,6 +297,15 @@ describe("⑤ kv ohne loeschen : fehlende Schichten bleiben, nur gezählt", () =
     const mo = await q(`select zeile from public.backfill_sicherungen where lauf_id = $1 and tabelle = 'schichten' and grund = 'ueberschreiben'`, [lauf]);
     expect(mo.map((x) => x.zeile.id)).toEqual([S_MO]);
     expect(mo[0].zeile.von).toBe("06:00:00");
+    // La Zuweisung du lundi est remplacée : ses Enkel partent avec elle (cascade)
+    // et doivent être dans la photo « ueberschreiben ».
+    const enkel = async (tabelle) => (await q(`select zeile from public.backfill_sicherungen
+       where lauf_id = $1 and grund = 'ueberschreiben' and tabelle = $2`, [lauf, tabelle])).map((x) => x.zeile);
+    expect((await enkel("zuweisungen")).map((z) => z.id)).toEqual([Z[S_MO]]);
+    expect((await enkel("checkins")).map((z) => z.zuweisung_id), "Enkel checkins (Rekursion)").toEqual([Z[S_MO]]);
+    expect((await enkel("psa_quittungen")).map((z) => z.zuweisung_id), "Enkel psa_quittungen (Rekursion)").toEqual([Z[S_MO]]);
+    expect(nachher.checkins.find((c) => c.zuweisung_id === Z[S_MO]), "der Checkin ging mit der ersetzten Zuweisung").toBeUndefined();
+    expect(nachher.checkins.find((c) => c.zuweisung_id === Z[S_MI]), "Mittwoch: Checkin bleibt").toBeTruthy();
     const geloeschtGesichert = await q(`select count(*)::int n from public.backfill_sicherungen where lauf_id = $1 and grund = 'loeschen'`, [lauf]);
     expect(geloeschtGesichert[0].n).toBe(0);
   });
@@ -313,6 +331,11 @@ describe("⑥ kv + loeschen : erst die Sicherung, dann die Löschung", () => {
     expect((await ges("zuweisungen")).map((z) => z.id).sort()).toEqual(mi(vorher.zuweisungen));
     expect((await ges("leistungsnachweise")).map((z) => z.id).sort()).toEqual(mi(vorher.leistungsnachweise));
     expect(mi(vorher.leistungsnachweise).length).toBe(1);
+    const enkel = (x) => x.filter((z) => z.zuweisung_id === Z[S_MI]).map((z) => z.id).sort();
+    expect(enkel(vorher.checkins).length).toBe(1);
+    expect((await ges("checkins")).map((z) => z.id).sort(), "Enkel checkins (Rekursion)").toEqual(enkel(vorher.checkins));
+    expect((await ges("psa_quittungen")).map((z) => z.id).sort(), "Enkel psa_quittungen (Rekursion)").toEqual(enkel(vorher.psa_quittungen));
+    expect(nachher.checkins.find((c) => c.zuweisung_id === Z[S_MI])).toBeUndefined();
   });
 });
 
