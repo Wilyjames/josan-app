@@ -9,6 +9,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { Buffer } from "node:buffer";
 
 const h = vi.hoisted(() => ({ modus: "kv", erfasst: [], katalog: [], koepfe: [], zaehler: { katalog: 0, koepfe: 0 } }));
 
