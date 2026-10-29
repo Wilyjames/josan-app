@@ -604,7 +604,7 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustellenLoeschplanAlle, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
-  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen } from "../lib/duplikationFrisch.js";
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen } from "../lib/duplikationFrisch.js"; import { offenerKastenSchritt } from "../lib/offenerKasten.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, istGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
@@ -7038,7 +7038,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {bis:week&&week.monday?dayDate(week.monday,0):null,verlauf:planVerlauf}),
   [data.weeks,week,planVerlauf]);
   const[search,setSearch]=useState("");
-  const[openBi,setOpenBi]=useState(null);
+  const[openBi,setOpenBi]=useState(null);const offenGemerkt=useRef({bi:null,sid:null});useEffect(()=>{const s=offenerKastenSchritt(offenGemerkt.current,openBi,week);offenGemerkt.current=s.gemerkt;if(s.setzen!=null)setOpenBi(s.setzen);},[week,openBi]);/* K4-DUPLIKAT Nachtrag 29.10.2026 (K4-PLUS) : le Kasten ouvert suit sa sid quand la semaine fusionnée arrive — deux « + Baustelle » à la fois, B reste dans SON Kasten (lib/offenerKasten.js) */
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ② — « WER PLANT GERADE ».
   //
