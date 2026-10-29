@@ -99,6 +99,10 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 06:54Z:**
+  - **PRÜFER-4 GRÜN** für S1 `5fd0f8774` ([#36 6489896690](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6489896690)). **Angenommen.**
+  - S1 geht an den Deploy-Agenten, **nur Staging**: Migrationen, schnell-pruefen, Messung nur lesend, **kein Schalter**. `dateien_file=dual` erst nach Inhaber-OK in der Deploy-Sitzung ([#36 6489932017](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6489932017)).
+  - K3-STORAGE bereitet vor, nur lokal oder auf `ext/storage-s1`: das Retest-Skript `dual` (16 Rollen, Parität, Rückweg `kv`) und den Plan S2 (foto).
 - **Stand 06:36Z:**
   - Koordinator still von 05:20Z bis 06:20Z, erinnert um 06:19Z (6489510309). **Keine ÜBERGABE:** „Ich führe weiter“ ([6489536521](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6489536521)).
   - **RENDU S1** K3-STORAGE: `ext/storage-s1` @ **`5fd0f8774`** ← `1fbf4baba` ← `64d97b97f`, von `de20c45fb`. Migrationen `20261031010000` und `…010100` ([#36 6489563612](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6489563612)).
