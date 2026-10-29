@@ -89,7 +89,7 @@ const FAELLE = [
     b: { eintraege: [
       { nummer: "AKTE-2026-0001", schluessel: ["n:x", "a:1"], baustelle: "X", kunde: "K", angelegtAm: "2026-10-01T00:00:00Z", ausgegangen: true },
     ] },
-    n: [2, 1], illisible: "{\"eintraege\": {}}",
+    n: [2, 1], illisible: "{\"eintraege\": {\"x\": 1}}",   // K4-KV4-LEER (20261031099300) : `{}` ist leer, nicht unlesbar ; unlesbar = Objekt MIT Inhalt
     pruefe: async () => expect(await eins("select baustelle, ausgegangen, schluessel from public.akten where nummer = 'AKTE-2026-0002'"))
       .toMatchObject({ baustelle: "Y", ausgegangen: true, schluessel: [] }),
   },
@@ -299,7 +299,10 @@ describe("Plan KV · lot 4 · l'outil commun kv4_teile", () => {
     expect((await eins("select public.kv4_ohne_id($1, $2::jsonb) n", [JSON.stringify({ todos: [{ id: "1" }, { ohne: 1 }, "frei"] }), spec])).n).toBe(2);
     expect((await q("select * from public.kv4_teile('{}', $1::jsonb)", [spec])).length).toBe(0);
     expect((await q("select * from public.kv4_teile('null', $1::jsonb)", [spec])).length).toBe(0);
-    expect((await eins("select public.kv4_lesbar($1, $2::jsonb) b", [JSON.stringify({ todos: {} }), spec])).b).toBe(false);
+    expect((await eins("select public.kv4_lesbar($1, $2::jsonb) b", [JSON.stringify({ todos: { a: 1 } }), spec])).b).toBe(false);
+    // K4-KV4-LEER (20261031099300) : ein LEERER Behälter in der falschen Form ist leer, nicht unlesbar
+    expect((await eins("select public.kv4_lesbar($1, $2::jsonb) b", [JSON.stringify({ todos: {}, zaehler: [] }), spec])).b).toBe(true);
+    expect((await q("select * from public.kv4_teile($1, $2::jsonb)", [JSON.stringify({ todos: {}, zaehler: [] }), spec])).length).toBe(0);
     expect((await eins("select public.kv4_lesbar('[1]', $1::jsonb) b", [spec])).b).toBe(false);
   });
 
