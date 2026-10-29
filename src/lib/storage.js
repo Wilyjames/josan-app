@@ -428,6 +428,15 @@ async function gleicheVersion(key){
   const bekannt=versionen.get(key);
   if(!k||!k.da||k.v==null||k.v!==g.v||k.am!==g.am||!bekannt||bekannt.v!==g.v){geprueftWerte.delete(key);return undefined;}
   try{return JSON.parse(g.raw);}catch{geprueftWerte.delete(key);return undefined;}}
+// L'autre moitié, pour `state:verwaltung` seulement (rapport EGRESS : sa
+// version changeait à chaque écriture de document) : une écriture qui rend
+// EXACTEMENT la valeur lue, sur la version lue, sans rien en file ni en vol
+// (`ausstandHat`), sans collision ni retrait annoncé, ne part pas — elle ne
+// changerait rien au serveur, sauf la version, qui ferait relire les autres.
+function gleichGeschrieben(key,json,ent,teil){
+  if(key!=="state:verwaltung"||ent||(teil&&teil.dok))return false;
+  const g=geprueftWerte.get(key);const bekannt=versionen.get(key);
+  return !!(g&&g.raw===json&&bekannt&&bekannt.v===g.v&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key));}
 export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
@@ -773,6 +782,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);const ent
   if(DEMO){meldeSchreiben(key);return;}
   if(istTeamModus()){
     const json=JSON.stringify(val);
+    if(gleichGeschrieben(key,json,ent,teil))return;   // EGRESS-WEITERE (29.10.2026) : `state:verwaltung` réécrit à l'identique → rien ne part, la version ne bouge pas, personne ne relit
     ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();   // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,

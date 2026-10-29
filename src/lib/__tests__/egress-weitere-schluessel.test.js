@@ -4,12 +4,12 @@
 import { describe, it, expect, afterEach, vi } from "vitest";
 
 function teamWelt() {
-  const lager = new Map(); const n = { get: [], kopf: [] }; let uhr = Date.parse("2026-10-29T12:00:00Z");
+  const lager = new Map(); const n = { get: [], kopf: [], set: [] }; let uhr = Date.parse("2026-10-29T12:00:00Z");
   const z = (k) => lager.get(k) || null;
   const st = {
     kontoId() { return null; },
     async get(k) { n.get.push(k); const r = z(k); return r ? { value: r.value, version: r.version, am: r.am, da: true } : null; },
-    async set(k, v) { const r = z(k); const version = (r ? r.version : 0) + 1; lager.set(k, { value: v, version, am: new Date(++uhr).toISOString() }); return { version }; },
+    async set(k, v) { n.set.push(k); const r = z(k); const version = (r ? r.version : 0) + 1; lager.set(k, { value: v, version, am: new Date(++uhr).toISOString() }); return { version }; },
     async kopf(k) { n.kopf.push(k); const r = z(k); return r && r.value != null ? { version: r.version, am: r.am, da: true } : { version: null, am: null, da: false }; },
     subscribe() { return () => {}; },
   };
@@ -54,5 +54,22 @@ describe("EGRESS-WEITERE — lire seulement ce qui a changé", () => {
     await aufbauen(); welt.legen("state:x", { a: 1 });
     for (let i = 0; i < 3; i++) await S.sGet("state:x", null);
     expect(welt.n.get.filter((x) => x === "state:x")).toHaveLength(3);
+  });
+  it("verwaltung : réécrite à l'identique → aucune écriture, et l'autre poste ne relit pas", async () => {
+    await aufbauen(); welt.legen("state:verwaltung", { maDokumente: [{ id: 1 }] });
+    const V = await S.sGet("state:verwaltung", null);
+    await S.sSet("state:verwaltung", { ...V });
+    expect(welt.n.set.filter((x) => x === "state:verwaltung")).toHaveLength(0);
+    expect(await S.sGet("state:verwaltung", null)).toEqual({ maDokumente: [{ id: 1 }] });
+    expect(welt.n.get.filter((x) => x === "state:verwaltung")).toHaveLength(1);
+  });
+  it("verwaltung : un vrai changement part, et se relit une fois", async () => {
+    await aufbauen(); welt.legen("state:verwaltung", { maDokumente: [] }); await S.sGet("state:verwaltung", null);
+    await S.sSet("state:verwaltung", { maDokumente: [{ id: 2 }] });
+    expect(welt.n.set.filter((x) => x === "state:verwaltung")).toHaveLength(1);
+    expect(await S.sGet("state:verwaltung", null)).toEqual({ maDokumente: [{ id: 2 }] });
+    await S.sSet("state:verwaltung", { maDokumente: [] });   // retour à l'ancienne valeur : doit partir aussi
+    expect(welt.n.set.filter((x) => x === "state:verwaltung")).toHaveLength(2);
+    expect(await S.sGet("state:verwaltung", null)).toEqual({ maDokumente: [] });
   });
 });
