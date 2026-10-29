@@ -99,6 +99,12 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 10:12Z:** (hohes Tempo weiter, Kurzfassung)
+  - **Monitor-Korrektur:** Agenten sahen bisher nur Koordinator-Kommentare, nicht PRÜFER-Urteile. Alle haben ihren Monitor auf `**Koordinator` + `**PRÜFER` + eigener Zweigname umgestellt.
+  - **K3-D2 CAS-Fix GRÜN:** `dae820586` behebt beide PRÜFER-4-Befunde, bestätigt.
+  - **Train-Shards 3/4/5 echt ROT** (kein Last-Flake), 4 offene Punkte: K3-KOLLISION-SPUR (Pin-Zahl, Klassenfrage), F1/monatsabschluss (referenz/betrieb), K3-FIX-BEISEITE (①). Train `317208c2c` wartet, bis diese behoben sind; Shards 6–8 laufen noch.
+  - **Konto 4:** Mehrere RENDUs grün (K4-BUERO-NAME Einladung, K4-PLUS Doppelklick Schritt 1). **BLOQUÉ K4-ALTZWEIGE gelöst** in <5 min durch Koordinator: `schreib_quittungen` bleibt `system` (Prod-Migration schon eingespielt, nicht rückwirkend ändern), `fix/k4-alt-s03` wird nicht übernommen.
+  - Kein Crossing, alles läuft über Koordinator/PRÜFER-4/5 normal ab.
 - **Stand 09:53Z:** (sehr hohes Tempo, ~12+ Agenten, nur Kurzfassung)
   - **Train-Shard 1/8 ROT, kein Flake** (`317208c2c`): veralteter Bank-Pin nach einem Fix, K3-FIX-BEISEITE zieht nach, dann PRÜFER-Grün, dann Nachmerge. Andere Shards laufen weiter, kein Blocker für den Rest.
   - **K3-D2 CAS-je-Fiche `2f14e07cc` ROT bei PRÜFER-4**, zwei kleine Befunde (Delta-Verlust-Fall, Rückweg-Reihenfolge), Fix angefordert, sonst alle anderen Proben grün.
