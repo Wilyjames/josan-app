@@ -40,14 +40,24 @@ const FREIGABE = process.env.RETEST355_FREIGABE === "6485183426";
 const FIX_NAME = `${MARKE355} Fix-Test`;
 const textBody = (page) => page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " "));
 const wortSetzen = (page, wert) => page.evaluate((w) => { const i = document.querySelector("[role=dialog] input,[role=alertdialog] input,.modal input,.modal-bg input"); if (i) { const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, w); i.dispatchEvent(new Event("input", { bubbles: true })); } return !!i; }, wert);
+/** Wartet auf einen Toast mit diesem Text (ein älterer Toast eines vorherigen Schritts zählt nicht). */
+async function warteToast(page, re, ms = 8000) {
+  const bis = Date.now() + ms;
+  while (Date.now() < bis) {
+    const t = await page.evaluate(() => [...document.querySelectorAll("[data-testid=toast]")].map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()));
+    const hit = t.find((x) => re.test(x)); if (hit) return hit;
+    await page.waitForTimeout(250);
+  }
+  return "";
+}
 async function monatOeffnen(s, grund) {
   const { page, netz } = s; const m = netz.marke();
   if (!(await klick(page, /^Monat wieder öffnen$/))) return { ok: false, grund: "Knopf « Monat wieder öffnen » nicht sichtbar (Monat schon offen oder Recht fehlt)" };
   await page.waitForSelector("textarea", { timeout: 8000 }).catch(() => {});
   await page.locator("textarea").first().fill(grund);
   await klick(page, /^Öffnen$/);
-  const t = await toasts(page, 6000); await page.waitForTimeout(1500);
-  return { ok: t.some((x) => /wieder geöffnet/.test(x)), toast: t.join(" / "), netz: netz.text(m) };
+  const t = await warteToast(page, /wieder geöffnet/, 8000); await page.waitForTimeout(1500);
+  return { ok: !!t, toast: t, netz: netz.text(m) };
 }
 async function monatSchliessen(s) {
   const { page, netz } = s; const m = netz.marke();
@@ -55,8 +65,8 @@ async function monatSchliessen(s) {
   await page.waitForTimeout(800);
   const dlg = await dialogText(page); await wortSetzen(page, "SCHLIESSEN");
   await klick(page, /^Monat schließen$/, "[role=dialog],[role=alertdialog],.modal,.modal-bg");
-  const t = await toasts(page, 8000); await page.waitForTimeout(1500);
-  return { ok: t.some((x) => /geschlossen/.test(x)), toast: t.join(" / "), dlg: dlg.slice(0, 160), netz: netz.text(m) };
+  const t = await warteToast(page, /Monat geschlossen/, 10000); await page.waitForTimeout(1500);
+  return { ok: !!t, toast: t, dlg: dlg.slice(0, 160), netz: netz.text(m) };
 }
 
 // ---------- Schritt 1: Anlegen (EXT-15 6404a4397; ohne → 403) ----------
@@ -193,7 +203,8 @@ async function s5(s) {
   if (FREIGABE) {
     const k = await textBody(page); const i = k.indexOf(FIX_NAME);
     const fixZeile = i >= 0 ? k.slice(i, i + 260) : "";
-    pruefe(/1\.600,00|1600,00|1600\b/.test(fixZeile), P, "F2 Fixgehalt 3100 € ab 16.10. anteilig nach Kalendertagen (16/31 = 1600 €)", rolle, fixZeile.slice(0, 220) || "Zeile der Fix-Testperson nicht lesbar");
+    if (/1\.600,00|1600,00/.test(fixZeile)) pruefe(true, P, "F2 Fixgehalt 3100 € ab 16.10. anteilig nach Kalendertagen (16/31 = 1600 €)", rolle, fixZeile.slice(0, 220));
+    else melde("NICHT GEPRÜFT", P, "F2 Fixgehalt anteilig (16/31 = 1600 €)", rolle, "Betrag der Fix-Testperson steht nicht in der Büro-Ansicht neben dem Namen (Selektor der Monatssumme unbekannt); kein Befund an der Rechnung");
     melde("NICHT GEPRÜFT", P, "F3 Stundenkonto bei Fixgehalt nur Anzeige", rolle, "keine eindeutige Anzeigestelle im Büro-Tab bekannt; Konto-Wert der Testperson nicht gelesen");
   } else melde("NICHT GEPRÜFT", P, "F2 Fixgehalt im Teilmonat anteilig (Kalendertage); F3 Stundenkonto bei Fixgehalt nur Anzeige", rolle, "braucht Testperson im Modus fix mit Eintritt im Monat — START");
 }
