@@ -225,8 +225,10 @@ describe("A16 bureau · les cinq langues", () => {
     const ligne409 = APP.split("\n")[408];
     expect(ligne409, "l import du module porte le panneau")
       .toContain("BestaetigungsStand");
-    expect(APP, "aucun chemin profond vers le composant")
-      .not.toContain("components/BestaetigungsStand.jsx");
+    // 30.10.2026 (K3-MA-SCHRITT, #20 6509922044) : App.jsx importe EN DIRECT,
+    // toujours sur la ligne 409 (remplacement, pas d'insertion).
+    expect(ligne409, "le composant vient du module, en direct")
+      .toContain('import BestaetigungsStand from "../modules/bestaetigung/components/BestaetigungsStand.jsx";');
     const montage = APP.split("\n").filter((l) => l.includes("<BestaetigungsStand"));
     expect(montage.length, "un seul montage").toBe(1);
     expect(montage[0], "le panneau est AU-DESSUS du board, dans la meme branche")

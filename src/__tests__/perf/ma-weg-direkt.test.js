@@ -14,6 +14,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 
 const WURZEL = path.resolve("src/legacy/App.jsx");
 const IMPORT = /(?:^|[\n;])\s*(?:import\s[^"'`]*?from\s*|import\s*|export\s[^"'`;]*?from\s*)["']([^"']+)["']/g;
@@ -40,9 +41,15 @@ const H = huelle(WURZEL);
 const APP = fs.readFileSync(WURZEL, "utf8");
 
 describe("MA-Weg · direkte Pfade, faule Reiter-Teile", () => {
-  it("① keine Modul-Barrels in der statischen Hülle von App.jsx", () => {
+  it("① keine Modul-Barrels in der statischen Hülle von App.jsx (eine benannte Ausnahme)", () => {
     const barrels = H.filter((f) => /^src\/(modules|lib\/pflichten)\/.*\/index\.js$|^src\/modules\/[a-z_]+\/index\.js$/.test(f));
-    expect(barrels).toEqual([]);
+    // AUSNAHME ln : `ln/managementRepository.js` exportiert ein eigenes `logEreignis`. Importiert
+    // App.jsx die Datei direkt, verwechselt scripts/v10/lauf4/liens.mjs die beiden gleichnamigen
+    // Funktionen und LIENS-PLAN verliert ≈ 990 Zeilen (Bisektion : App.jsx:427). Die fünf Namen
+    // dieser Datei kommen deshalb weiter über das Barrel ; alles andere aus ln direkt.
+    expect(barrels).toEqual(["src/modules/ln/index.js"]);
+    expect(APP.split("\n")[426]).toMatch(/^import \{ seedeDemoLn \} from "\.\.\/modules\/ln\/repository\.js"; import \{ seedeDemoLnManagement, lnManagementRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren \} from "\.\.\/modules\/ln\/index\.js";/);
+    expect(APP.match(/from "\.\.\/modules\/[a-z_]+\/index\.js"/g)).toHaveLength(1);
     expect(H.length).toBeGreaterThan(400);   // die Hülle ist wirklich gelaufen
   });
 

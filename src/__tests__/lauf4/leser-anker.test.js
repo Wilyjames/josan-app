@@ -37,8 +37,11 @@ describe("LAUF 4 · l'arbre de rendu du lecteur", () => {
     const baril = B.dateien.get("src/modules/bestaetigung/index.js");
     expect(baril, "src/modules/bestaetigung/index.js doit exister").toBeTruthy();
     expect(baril.defs.some((d) => d.nom === "SchichtBestaetigung"), "le baril NE DÉFINIT PAS le composant").toBe(false);
+    // 30.10.2026 (K3-MA-SCHRITT) : App.jsx importe désormais EN DIRECT (perf/ma-weg-direkt) ;
+    // le baril reste, et le lecteur sait toujours le traverser (sa table de ré-exports).
+    expect(baril.reexports.get("SchichtBestaetigung")).toBe("./components/SchichtBestaetigung.jsx");
     expect(B.dateien.get("src/legacy/App.jsx").imports.get("SchichtBestaetigung"))
-      .toBe("../modules/bestaetigung/index.js");
+      .toBe("../modules/bestaetigung/components/SchichtBestaetigung.jsx");
   });
 
   it("③ un composant importé en direct reste atteint (rien n'est cassé)", () => {

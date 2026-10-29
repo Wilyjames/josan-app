@@ -176,10 +176,10 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
       /faul\(\(\)=>import\("\.\.\/modules\/verwaltung\/components\/FunktionsListe\.jsx"\)\)/);
     const barrel = readFileSync(join(RACINE, "modules", "verwaltung", "index.js"), "utf8");
     expect(barrel).not.toMatch(/^\s*export\s*\{[^}]*FunktionsListe[^}]*\}\s*from/m);
-    // La PORTE, elle, passe bien par le barrel : c'est ainsi que l'hôte lit
-    // les repositories (l.335).
+    // La PORTE reste exportée par le barrel ; l'hôte la lit EN DIRECT depuis
+    // le module (K3-MA-SCHRITT, 30.10.2026 : plus de barrel dans App.jsx).
     expect(barrel).toMatch(/export\s*\{[^}]*funktionenRepository[^}]*\}\s*from/);
-    expect(NU).toMatch(/funktionenRepository[^;]*from "\.\.\/modules\/verwaltung\/index\.js"/);
+    expect(NU).toMatch(/funktionenRepository[^;]*from "\.\.\/modules\/verwaltung\/funktionenRepository\.js"/);
   });
 
   it("elle est montée DANS les Stammdaten — donc vue par les profils qui ont déjà la vue `stamm`", () => {
