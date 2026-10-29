@@ -15,6 +15,17 @@
 // Ordre d'un domaine : schalter an → anwenden → paritaet (0 écart exigé).
 // Retour en arrière : schalter aus (le miroir se coupe, rien n'est effacé).
 //
+// 29.10.2026 (K3-STORAGE, #36 6491376466, Paket D) — LA FORME COMMUNE (kv4) SEULE :
+//   node scripts/w2-kv/kv-spiegel.mjs vorschau <domaine> [--staging]      LECTURE SEULE (read only + rollback) :
+//        par clé de kv_lese_quellen, ce que `kv4` ferait — einfuegen = fehlt,
+//        aendern = abweichend, entfernen = ueberzaehlig (kv4_paritaet).
+//   node scripts/w2-kv/kv-spiegel.mjs kv4 <domaine> --ref <ref> --ja
+//        aligne la table kv4 de chaque clé (kv4_spiegeln, alt NULL), RIEN D'AUTRE :
+//        ni l'ancien miroir (uebernahme_bestaetigungen, material_inventar, kaskaden),
+//        ni le KV (lu seulement). Miroir coupé = rien. Idempotent : un second passage
+//        ne change aucune ligne. Puis la parité kv4 (0 écart attendu).
+//   Pourquoi pas `anwenden` : il rejoue aussi l'ancien miroir, déjà à parité en Prod.
+//
 // La sortie ne porte que des comptes et des empreintes : aucune valeur, aucune
 // adresse. Le jeton (SUPABASE_ACCESS_TOKEN) ne s'imprime jamais.
 // =============================================================================
@@ -50,6 +61,16 @@ export function sqlFuer(geste, domaene, wert) {
   if (geste === "paritaet" && NUR_PARITAET[domaene]) return `select public.${NUR_PARITAET[domaene]}() as r`;
   if (!DOMAENEN.includes(domaene)) throw new Error(`domaine inconnu : ${domaene}`);
   if (geste === "paritaet") return `select public.kv_spiegel_angleichen('${domaene}', false) as r`;
+  if (geste === "vorschau") return `select q.domaene, q.schluessel, public.kv_spiegel_an(q.spiegel) as spiegel_an,
+      public.kv4_paritaet(q.spiegel, q.tabelle, q.spec, q.schluessel, q.praefix) as p
+    from public.kv_lese_quellen q where q.spiegel = '${domaene}' and q.zeilen = 'kv4' order by q.domaene`;
+  if (geste === "kv4") return `with q as (select * from public.kv_lese_quellen where spiegel = '${domaene}' and zeilen = 'kv4'
+        and public.kv_spiegel_an(spiegel))
+    select q.domaene, a.key, a.version,
+           public.kv4_spiegeln(q.spiegel, q.tabelle, q.spec, null, a.value, a.version, a.key) as r
+      from q join public.app_state a
+        on (not q.praefix and a.key = q.schluessel) or (q.praefix and left(a.key, length(q.schluessel)) = q.schluessel)
+     order by q.domaene, a.key`;
   if (geste === "anwenden") return `select public.kv_spiegel_angleichen('${domaene}', true) as r`;
   if (geste === "schalter") {
     if (wert === "an") {
@@ -77,17 +98,35 @@ async function main() {
     }
     return;
   }
-  if (geste === "anwenden" || geste === "schalter") {
+  if (geste === "vorschau") {
+    const ref = argv.includes("--staging") ? STAGING : PRODUKTION;
+    for (const z of await sql(ref, `begin transaction read only;\n${sqlFuer("vorschau", ziel)};\nrollback;`)) {
+      console.log(z.domaene.padEnd(18), z.schluessel.padEnd(16), `spiegel=${z.spiegel_an ? "an" : "aus"}`,
+        JSON.stringify({ einfuegen: z.p.fehlt, aendern: z.p.abweichend, entfernen: z.p.ueberzaehlig, kv: z.p.kv, tabelle: z.p.tabelle,
+          unlesbar: z.p.unlesbar, fehler_24h: z.p.fehler_24h }));
+    }
+    return;
+  }
+  if (geste === "anwenden" || geste === "schalter" || geste === "kv4") {
     const ref = opt("--ref");
     if (!ref || ![PRODUKTION, STAGING].includes(ref) || !argv.includes("--ja")) {
       console.error("Écrire exige --ref <référence du projet> et --ja (Deploy-Agent seulement).");
       process.exit(2);
     }
+    if (geste === "kv4") {
+      const zeilen = await sql(ref, sqlFuer("kv4", ziel));
+      if (!zeilen.length) console.log("kv4", ziel, "nichts : Spiegel aus oder keine Clef");
+      for (const z of zeilen) console.log("kv4", z.domaene.padEnd(18), z.key.padEnd(16), `v${z.version}`, JSON.stringify(z.r));
+      for (const z of await sql(ref, `begin transaction read only;\n${sqlFuer("vorschau", ziel)};\nrollback;`)) {
+        console.log("nachher", z.domaene.padEnd(18), JSON.stringify({ fehlt: z.p.fehlt, abweichend: z.p.abweichend, ueberzaehlig: z.p.ueberzaehlig, kv: z.p.kv, tabelle: z.p.tabelle }));
+      }
+      return;
+    }
     const [z] = await sql(ref, sqlFuer(geste, ziel, wert));
     console.log(geste, ziel, JSON.stringify(geste === "anwenden" ? { gelesen: z.r.schluessel_gelesen, paritaet: z.r.paritaet } : z.r));
     return;
   }
-  console.error("usage : paritaet [domaine|alle] [--staging] | schalter <domaine> an|aus --ref <ref> --ja | anwenden <domaine> --ref <ref> --ja");
+  console.error("usage : paritaet [domaine|alle] [--staging] | vorschau <domaine> [--staging] | schalter <domaine> an|aus --ref <ref> --ja | anwenden <domaine> --ref <ref> --ja | kv4 <domaine> --ref <ref> --ja");
   process.exit(2);
 }
 
