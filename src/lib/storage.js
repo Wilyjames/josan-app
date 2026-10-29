@@ -416,8 +416,12 @@ function versionAusLesung(key,r,losAm){
 //  Tête inconnue (`null` : démo, hôte sans `kopf`, saisie en file, lecture
 //  tombée), heure absente, quoi que ce soit de différent : lecture pleine,
 //  comme avant. Rien n'est gardé sur disque.
+//  EGRESS-NOTIF-2 (29.10.2026, #43 6501224852) : `state:notifv2` (50 717
+//  lectures en 7 jours) et `state:conf2` (42 162) rejoignent la liste, et la
+//  lecture GROUPÉE (`sGetViele` : démarrage, filet `leseBuendel`) applique la
+//  même règle — elle relisait ces valeurs en entier à chaque passe.
 // ============================================================
-const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung"]);
+const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung","state:notifv2","state:conf2"]);   // EGRESS-NOTIF-2 : notifv2 (299 kB), conf2 (120 kB) — et `sGetViele` suit la même règle (plus bas)
 const geprueftWerte=new Map();
 function versionWertMerken(key,r,stand){
   if(!VERSIONS_GEPRUEFT.has(key))return;
@@ -497,9 +501,18 @@ export async function sGetViele(rohKeys,fb){
   if(!roh.length)return aus;werteKontoAngleichen();
   if(DEMO||!istTeamModus()||typeof window.storage.getViele!=="function")return einzeln(roh);
   spiegelAltlastenEntfernen();
+  // EGRESS-NOTIF-2 (29.10.2026) : une clef de VERSIONS_GEPRUEFT déjà gardée demande sa tête (`gleicheVersion`, comme `sGet`)
+  // PENDANT que le reste part groupé ; version et heure inchangées → la valeur gardée ; sinon elle repart, groupée, avec les autres.
+  const gardees=roh.filter(k=>geprueftWerte.has(echteKey(k)));
+  const proben=Promise.all(gardees.map(async k=>[k,await gleicheVersion(echteKey(k))]));
+  await gruppenLesen(roh.filter(k=>!gardees.includes(k)));
+  const nochmal=[];for(const [k,g] of await proben){if(g!==undefined)aus[k]=withFallback(g,fb);else nochmal.push(k);}
+  await gruppenLesen(nochmal);
+  return aus;
+  async function gruppenLesen(liste){
   const max=Number(window.storage.VIELE_MAX)||60;
-  for(let i=0;i<roh.length;i+=max){
-    const teil=roh.slice(i,i+max);
+  for(let i=0;i<liste.length;i+=max){
+    const teil=liste.slice(i,i+max);
     const echt=teil.map(echteKey);
     const losAm=Date.now();
     let r;
@@ -511,10 +524,9 @@ export async function sGetViele(rohKeys,fb){
       if(frisch)nachKollision.delete(key);
       const wartend=ausstandWert(key);
       if(wartend!=null){aus[k]=withFallback(JSON.parse(wartend),fb);return;}
-      if(z&&z.value!=null){spiegelGelesen(key,z.value);aus[k]=withFallback(JSON.parse(z.value),fb);return;}
-      aus[k]=repliKopie(fb);});
-  }
-  return aus;}export async function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return null;try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
+      if(z&&z.value!=null){spiegelGelesen(key,z.value);versionWertMerken(key,z,stand);aus[k]=withFallback(JSON.parse(z.value),fb);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
+      geprueftWerte.delete(key);aus[k]=repliKopie(fb);});
+  }}}export async function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return null;try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
 // ============================================================
 //  08.10.2026 · clause 480 — LIRE TOUTE UNE FAMILLE DE CLEFS.
 //

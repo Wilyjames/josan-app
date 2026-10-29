@@ -279,11 +279,11 @@ const SUPABASE_SPEICHER = {
     const aus = {}; const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { for (const [k, { eigen, ...z }] of Object.entries(ueber)) { if (eigen) eigenGelesen.merken(aktuellesKonto, k); else eigenGelesen.vergessen(aktuellesKonto, k); if (z.version != null && !eigen) versionSpalteDa = true; if (z.da) aus[k] = z; } liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }   // 27.10.2026 W4 : les clés miroitées par la porte, en une requête ; refusées et le reste : app_state
     if (versionSpalteDa !== false) {
       const { data, error, status } = await mitAbbruch(supabase
-        .from("app_state").select("key,value,version").in("key", liste), sig);
+        .from("app_state").select("key,value,version,updated_at").in("key", liste), sig);
       if (!error) {
         versionSpalteDa = true;
         for (const z of Array.isArray(data) ? data : []) {
-          if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, da: true };
+          if (z && typeof z.key === "string") aus[z.key] = { value: z.value, version: z.version, am: z.updated_at || null, da: true };   // EGRESS-NOTIF-2 : `am` comme dans `get` — `sGetViele` garde notifv2/conf2 (VERSIONS_GEPRUEFT) avec version ET heure
         }
         { const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen, { abbruch: (q) => mitAbbruch(q, sig), mitStatus }); for (const k of offen) { const t = teile[k]; if (t) { eigenGelesen.merken(aktuellesKonto, k); aus[k] = t; } else eigenGelesen.vergessen(aktuellesKonto, k); } }   // W4 ; R3.3 P1 : les parts partent ensemble (avant : une après l'autre, dans la vague groupée du démarrage) · R3.5.5 EXT-27 H4 : en UN appel (app_state_eigen_viele_lesen, ≤ 64 clés ; serveur sans la porte : une par une, kvEigen.js#eigenVieleLesen)
         return aus;
