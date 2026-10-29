@@ -1804,7 +1804,7 @@ export function schreibRollen(bereich, overrides) {
   // pourquoi cela se repare maintenant, avant qu'un nom de domaine ne vienne
   // d'une saisie ou d'un reglage.
   const def = bereichDef(bereich);
-  if (!def) return []; const live = liveRollen("schreiben." + bereich); if (live && live.length) return live.includes("master") ? live : ["master", ...live];   // W4 · 27.10.2026 : role_permissions juge (`schreiben.<bereich>`) — la surcharge des Stammdaten n'est plus que le repli d'un navigateur sans table
+  if (!def) return []; const live = liveRollen("schreiben." + bereich); if (live) return live.includes("master") ? live : ["master", ...live];   // W4 · 27.10.2026 : role_permissions juge (`schreiben.<bereich>`) — la surcharge des Stammdaten n'est plus que le repli d'un navigateur sans table
   const roh = overrides && overrides[bereich];
   // R06 (02.09.2026, agents) : la liste standard partait par RÉFÉRENCE —
   // l'appelant pouvait muter la matrice du module pour toute la session. Elle
