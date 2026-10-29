@@ -1,4 +1,3 @@
-/* global __dirname */
 // ============================================================
 //  EXT-28 · D2 ① côté navigateur — supabase.js réel (setTeil) + storage.js
 //  réel (sSet) contre la porte PostgREST jouée dans PGlite, toutes les
