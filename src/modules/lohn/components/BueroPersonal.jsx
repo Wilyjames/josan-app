@@ -126,7 +126,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
           if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
         }
         const kr = konditionen && kGeaendert() ? await bueroMitFrist(bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
-          ab: form.eintritt && form.eintritt > heute ? form.eintritt : heute, akteur: wer, drole, schreibRechte }), tt(BUERO_LOHNSATZ_FRIST)) : null;
+          ab: form.eintritt && (form.eintritt > heute || !start.stundenlohn || !!start.stundenlohnAb) ? form.eintritt : heute, akteur: wer, drole, schreibRechte }), tt(BUERO_LOHNSATZ_FRIST)) : null;   // K3-FIX-BUERO (ii) : galt heute noch kein Satz, gilt der erste ab dem Eintritt (die Tür schiebt ihn auf den ersten offenen Monat)
         toast && toast(`✓ ${form.name} · ${tt("gespeichert")}${giltAb(kr && kr.gueltigAb, heute)}`);
       }
       // R355 : die Liste wird im finally aufgefrischt — auch im Fehlerfall (#25 6477110335)
