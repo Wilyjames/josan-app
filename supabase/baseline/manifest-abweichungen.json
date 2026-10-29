@@ -2004,7 +2004,12 @@
       "funktion:ext28_dokument_cas_basis(p_key text, p_ids text[], p_dok jsonb, p_version bigint)",
       "funktion:ext28_dokumente_cas_modus()",
       "koerper:ext28_dokument_cas_basis(p_key text, p_ids text[], p_dok jsonb, p_version bigint)",
-      "koerper:ext28_dokumente_cas_modus()"
+      "koerper:ext28_dokumente_cas_modus()",
+      "funktion:ext28_dokument_kette_wurzel(p_id text, p_daten jsonb)",
+      "funktion:ext28_dokument_struktur(p jsonb)",
+      "index:ausgangsdokumente_kette_idx",
+      "koerper:ext28_dokument_kette_wurzel(p_id text, p_daten jsonb)",
+      "koerper:ext28_dokument_struktur(p jsonb)"
     ]
   }
 }

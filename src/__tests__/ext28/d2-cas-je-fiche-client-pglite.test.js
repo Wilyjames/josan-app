@@ -121,6 +121,36 @@ describe("EXT-28 D2 · CAS je Fiche · navigateur", () => {
     expect(ganz()).toEqual([]);
   });
 
+  it("R② (PRÜFER-4) la relecture après cas: fiche échoue → le geste suivant n'écrit PAS la liste périmée", async () => {
+    await modus("fiche");
+    const liste = await frisch();
+    const fremdDok = dok(1, { zustand: "abgelehnt" });
+    await fremd(fremdDok);
+    const echtGet = window.storage.get;
+    let kaputt = false;
+    window.storage.get = async (...a) => { if (kaputt) { kaputt = false; throw new TypeError("Failed to fetch"); } return echtGet.apply(window.storage, a); };
+    const echtSet = window.storage.setTeil;
+    window.storage.setTeil = async (...a) => { const r = await echtSet.apply(window.storage, a); if (r && r.cas === "fiche") kaputt = true; return r; };
+    try {
+      const neu = dok(3, { zustand: "unterschrieben" });
+      await S.sSet(KEY, setze(liste, neu), { dok: neu });
+      expect(kaputt, "la relecture a bien échoué").toBe(false);
+      const nachCas = await zeile();
+      expect(nachCas.liste).toEqual([fremdDok, dok(2), neu]);
+      // le geste suivant, bâti sur la liste PÉRIMÉE de l'onglet (dok-1 sans le changement de l'autre)
+      G.protokoll.length = 0;
+      const neu2 = dok(2, { zustand: "gesendet" });
+      const e = await S.sSet(KEY, setze(setze(liste, neu), neu2), { dok: neu2 }).then(() => null, (x) => x);
+      const z = await zeile();
+      expect(z.liste.find((d) => d.id === "dok-1"), "la fiche de l'autre n'est jamais écrasée").toEqual(fremdDok);
+      expect(ganz(), "aucune écriture de la clé entière").toEqual([]);
+      if (e) expect(e.kollision, String(e)).toBe(true);
+    } finally {
+      window.storage.get = echtGet;
+      window.storage.setTeil = echtSet;
+    }
+  });
+
   it("③ fiche : la MÊME fiche → collision, rien d'écrasé", async () => {
     await modus("fiche");
     const liste = await frisch();

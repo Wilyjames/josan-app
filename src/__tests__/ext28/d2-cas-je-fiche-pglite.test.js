@@ -194,6 +194,62 @@ describe("EXT-28 D2 · CAS je Fiche", () => {
     });
   });
 
+  // ---- PRÜFER-4, Vorab-Durchsicht 6493183966 ----------------------------------------------
+  it("R① tout chemin qui change une fiche lève son kv_version → l'autre, sur l'ancienne version, kollision", async () => {
+    await modus("fiche");
+    const kvv = async (id) => Number((await q("select kv_version from public.ausgangsdokumente where id = $1", [id]))[0].kv_version);
+    // a) la liste ENTIÈRE (PATCH du client, sous sa RLS et ses gardes)
+    await inTx(async () => {
+      const liste = DOKS.map((d) => (d.id === "dok-c-c" ? { ...d, zustand: "gesendet" } : d));
+      await als(CHEFIN, () => q("update public.app_state set value = $1, version = version + 1 where key = $2 and version = $3", [JSON.stringify(liste), KEY, V0]));
+      expect(await kvv("dok-c-c")).toBe(V0 + 1);
+      expect(await kvv("dok-c-b"), "une fiche inchangée garde sa date").toBe(V0);
+      expect(await setzen(MASTER, geaendert("dok-c-c", { zustand: "archiviert" }), V0)).toEqual({ ok: false, grund: "kollision" });
+      expect((await setzen(MASTER, geaendert("dok-c-b", { zustand: "archiviert" }), V0)).ok, "l'autre fiche passe").toBe(true);
+    });
+    // b) le service (sans claims : migration, Werkzeug) — même datation
+    await inTx(async () => {
+      const liste = DOKS.map((d) => (d.id === "dok-c-c" ? { ...d, felder: { anr: { wert: "S" } } } : d));
+      await q("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(liste), KEY]);
+      expect(await kvv("dok-c-c")).toBe(V0 + 1);
+      expect((await setzen(MASTER, geaendert("dok-c-c", { zustand: "archiviert" }), V0)).ok).toBe(false);
+    });
+    // c) la porte elle-même (raccourci josan.dokument_teil) — datée aussi
+    await inTx(async () => {
+      await setzen(CHEFIN, geaendert("dok-c-c", { zustand: "gesendet" }), V0);
+      expect(await kvv("dok-c-c")).toBe(V0 + 1);
+      expect((await setzen(MASTER, geaendert("dok-c-c", { zustand: "archiviert" }), V0)).ok).toBe(false);
+    });
+  });
+
+  it("R③ une fiche ANCIENNE du KV (champs absents, wurzel vide) et la même normalisée par le client : pas de fausse collision", async () => {
+    await modus("fiche");
+    const alt = { id: "dok-c-alt", wurzel: "", vorlage: "LNW-FWD", zustand: "Entwurf", felder: {} };   // pas de version, modellVersion, sids, kunde, akte…
+    const norm = { id: "dok-c-alt", wurzel: "dok-c-alt", vorgaenger: null, version: 1, modellVersion: 1, vorlage: "LNW-FWD", vorlageVersion: "",
+      akte: null, anr: null, baustelle: null, kunde: null, sids: null, zeitraum: null, zustand: "gesendet", felder: {} };
+    await inTx(async () => {
+      await q("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify([...DOKS, alt]), KEY]);
+      const v = (await zeile()).v;
+      await setzen(CHEFIN, geaendert("dok-c-b", { zustand: "gesendet" }), v);
+      expect(await setzen(MASTER, norm, v)).toMatchObject({ ok: true, cas: "fiche" });
+      // une VRAIE différence de structure reste une collision
+      const v2 = (await zeile()).v;
+      await setzen(CHEFIN, geaendert("dok-c-b", { zustand: "archiviert" }), v2);
+      expect((await setzen(MASTER, { ...norm, baustelle: "2026-10-26|9" }, v2)).ok).toBe(false);
+    });
+  });
+
+  it("R④ la chaîne se cherche par un index (pas de parcours de la table)", async () => {
+    const idx = await q("select indexdef from pg_indexes where tablename = 'ausgangsdokumente' and indexname = 'ausgangsdokumente_kette_idx'");
+    expect(idx).toHaveLength(1);
+    await inTx(async () => {
+      await q("set local enable_seqscan = off");
+      const plan = (await q(`explain select 1 from public.ausgangsdokumente d
+        where public.ext28_dokument_kette_wurzel(d.id, d.daten) = 'dok-c-a'`)).map((r) => r["QUERY PLAN"]).join("\n");
+      expect(plan).toMatch(/ausgangsdokumente_kette_idx/);
+    });
+  });
+
   it("⑤ aucun droit ne change ; les portes restent SECURITY INVOKER", async () => {
     const rp = async () => (await q("select count(*)::int n, md5(string_agg(rolle || ':' || permission, ',' order by rolle, permission)) h from public.role_permissions"))[0];
     const pol = async () => (await q("select md5(string_agg(policyname || coalesce(qual, '') || coalesce(with_check, ''), ',' order by policyname)) h from pg_policies where tablename in ('app_state', 'ausgangsdokumente')"))[0];

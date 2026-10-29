@@ -23,9 +23,11 @@
 --     née depuis p_version — une nouvelle version d'à côté, une archivage, une
 --     signature de la version voisine renvoient « kollision » comme avant ;
 --   · pour dokument_setzen : les champs de STRUCTURE ne bougent pas (id,
---     wurzel, vorgaenger, version, modellVersion, vorlage, vorlageVersion,
---     akte, anr, baustelle, sids, zeitraum, kunde) — Nummern et Ketten :
---     qui change le Kasten, l'A-Nummer ou la chaîne garde le CAS de la clé.
+--     wurzel, vorgaenger, version, vorlage, vorlageVersion, akte, anr,
+--     baustelle, sids, zeitraum, kunde), lus comme normDokument les lit
+--     (ext28_dokument_struktur : absent = null, texte rogné, wurzel || id) —
+--     Nummern et Ketten : qui change le Kasten, l'A-Nummer ou la chaîne garde
+--     le CAS de la clé. La chaîne se cherche par l'index ausgangsdokumente_kette_idx.
 --   Sinon : « kollision », comme avant. Une course entre la vérification et
 --   l'écriture finit sur l'UPDATE … where version = courante (0 ligne →
 --   « kollision ») : jamais de serialization_failure (wortlaut-532 ⑪).
@@ -42,6 +44,8 @@
 -- REJOUABLE : create or replace.
 -- ROLLBACK : rejouer dokument_setzen de 20261030030300 et dokumente_entfernen de
 --   20261030250200 ; drop function public.ext28_dokument_cas_basis(text, text[], jsonb, bigint),
+--   public.ext28_dokument_struktur(jsonb) ; drop index public.ausgangsdokumente_kette_idx ;
+--   drop function public.ext28_dokument_kette_wurzel(text, jsonb),
 --   public.ext28_dokumente_cas_modus() ; (read_from["dokumente:cas"] retiré).
 -- =============================================================================
 
@@ -57,6 +61,46 @@ as $function$
 $function$;
 revoke all on function public.ext28_dokumente_cas_modus() from public, anon, authenticated;
 
+-- PRÜFER-4 R④ : la racine de chaîne d'une ligne du miroir (wurzel || id, comme objekt.js#versionsKette), indexée.
+create or replace function public.ext28_dokument_kette_wurzel(p_id text, p_daten jsonb)
+returns text
+language sql
+immutable
+set search_path to 'public', 'pg_temp'
+as $function$
+  select coalesce(nullif(btrim(p_daten ->> 'wurzel'), ''), btrim(p_id))
+$function$;
+create index if not exists ausgangsdokumente_kette_idx
+  on public.ausgangsdokumente (public.ext28_dokument_kette_wurzel(id, daten));
+
+-- PRÜFER-4 R③ : la STRUCTURE d'une fiche telle que normDokument (objekt.js) la lit — une fiche ancienne du KV
+-- (champs absents, wurzel vide, version absente) et la même normalisée par le client sont la même structure.
+-- modellVersion n'en est pas (le client la complète ; elle ne touche ni Nummern ni Ketten).
+create or replace function public.ext28_dokument_struktur(p jsonb)
+returns jsonb
+language sql
+immutable
+set search_path to 'public', 'pg_temp'
+as $function$
+  select jsonb_build_object(
+    'id', btrim(coalesce(p ->> 'id', '')),
+    'wurzel', coalesce(nullif(btrim(p ->> 'wurzel'), ''), btrim(coalesce(p ->> 'id', ''))),
+    'vorgaenger', nullif(btrim(p ->> 'vorgaenger'), ''),
+    'version', case when coalesce(p ->> 'version', '') ~ '^\s*[0-9]+(\.[0-9]+)?\s*$' and (p ->> 'version')::numeric > 0
+                    then (p ->> 'version')::numeric else 1 end,
+    'vorlage', btrim(coalesce(p ->> 'vorlage', '')),
+    'vorlageVersion', btrim(coalesce(p ->> 'vorlageVersion', '')),
+    'akte', nullif(btrim(p ->> 'akte'), ''),
+    'anr', nullif(btrim(p ->> 'anr'), ''),
+    'baustelle', nullif(btrim(p ->> 'baustelle'), ''),
+    'kunde', nullif(btrim(p ->> 'kunde'), ''),
+    'sids', case when jsonb_typeof(p -> 'sids') = 'array'
+                 then (select coalesce(jsonb_agg(x order by n), '[]'::jsonb) from jsonb_array_elements(p -> 'sids') with ordinality t(x, n) where x <> 'null'::jsonb) end,
+    'zeitraum', case when jsonb_typeof(p -> 'zeitraum') = 'object' then p -> 'zeitraum' end)
+$function$;
+revoke all on function public.ext28_dokument_struktur(jsonb) from public, anon;
+grant execute on function public.ext28_dokument_struktur(jsonb) to authenticated, service_role;
+
 -- La version courante sur laquelle ces fiches peuvent s'écrire, ou NULL (= « kollision », comme avant).
 create or replace function public.ext28_dokument_cas_basis(p_key text, p_ids text[], p_dok jsonb, p_version bigint)
 returns bigint
@@ -70,7 +114,6 @@ declare
   v_id   text;
   r      record;
   v_w    text;
-  k      text;
 begin
   if p_key is distinct from 'state:dokumente' or p_version is null then return null; end if;
   if public.ext28_dokumente_cas_modus() <> 'fiche' then return null; end if;
@@ -84,18 +127,14 @@ begin
     select d.kv_version, d.wurzel, d.daten into r from public.ausgangsdokumente d where d.id = v_id;
     if not found or r.daten is null then return null; end if;
     if coalesce(r.kv_version, v_cur + 1) > p_version then return null; end if;
-    v_w := coalesce(nullif(btrim(r.daten ->> 'wurzel'), ''), v_id);
+    v_w := public.ext28_dokument_kette_wurzel(v_id, r.daten);
     if exists (select 1 from public.ausgangsdokumente d
-                where (d.wurzel = v_w or d.id = v_w
-                       or coalesce(nullif(btrim(d.daten ->> 'wurzel'), ''), d.id) = v_w)
+                where public.ext28_dokument_kette_wurzel(d.id, d.daten) = v_w
                   and coalesce(d.kv_version, v_cur + 1) > p_version) then
       return null;
     end if;
-    if p_dok is not null then
-      foreach k in array array['id', 'wurzel', 'vorgaenger', 'version', 'modellVersion', 'vorlage', 'vorlageVersion',
-                               'akte', 'anr', 'baustelle', 'sids', 'zeitraum', 'kunde'] loop
-        if (p_dok -> k) is distinct from (r.daten -> k) then return null; end if;
-      end loop;
+    if p_dok is not null and public.ext28_dokument_struktur(p_dok) is distinct from public.ext28_dokument_struktur(r.daten) then
+      return null;
     end if;
   end loop;
   return v_cur;
