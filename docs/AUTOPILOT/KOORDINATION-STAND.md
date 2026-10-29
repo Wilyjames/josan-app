@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 00:50Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 01:07Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -56,6 +56,8 @@ Letzter Lauf: 29.10.2026 00:50Z. Keine Secrets in dieser Datei.
 - 23:44Z **SCHLUSS-KOPF FREIGEGEBEN `e170be4cc`**. Keine weiteren Merges. 8 Shards mit Nachlauf-Regel ([#19 6483685439](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483685439)).
 - 00:00Z Die 6 roten Dateien sind veraltete Aussagen, keine Regression. Der **Koordinator selbst** hat den neuen Kopf `d6e4528ae` gepusht (nur Bänke und eine Klassenzeile für `schreib_quittungen`). K3-FIX-CSS und K3-FIX-S03 sind gestoppt, `fix/r355-k3-s03` wird nicht gemergt ([#19 6483955150](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483955150), [#20 6483964390](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6483964390)).
 - 00:22Z Shard 1 und 6 (rot auf `e170be4cc`: `profile.test.js`/Gate-Sweep, design.schrift-einheitlich/MaSchlank) hat der Koordinator behoben, Kopf `696731392` ([6484314814](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6484314814)). Die Shards konnten wegen fehlender Rechte nicht posten, Ersatz meldet für sie (#19 6484300759).
+- 01:00Z **3.5.5 FERTIG `96462dfc0`**: 8/8 Shards grün, Gegenprobe 213/213, test:db 815/815, Manifest 0, 11 Migrationen ([#19 6484914922](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6484914922)).
+- 01:03Z **STAGING FREI 3.5.5 `96462dfc0`**, Client `index-WJnUQkjn.js`, alle 11 Migrationen eingespielt ([#19 6484964807](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6484964807)). Der SHA stimmt mit FERTIG und dem Train-Kopf überein. R1–R8 starten jetzt automatisch.
 - Ältere Entscheide: siehe `KOORDINATOR-UEBERGABE.md`.
 
 ## Angenommen (21:13Z)
@@ -75,7 +77,7 @@ Letzter Lauf: 29.10.2026 00:50Z. Keine Secrets in dieser Datei.
 - Migrationen (Ersatz, 6484400944), **11** in Deploy-Reihenfolge: 311000, 340000, 350000, 350100, 360100, 390000, 390100, 390200, 391000, 400000, 400100 (Präfix `20261030`).
 
 ## Train
-- `ext/train-r355` @ **`96462dfc0`** (00:46Z: 4 Kontroll-Tagesdateien, kein App-Code) ← `35195cdd2` (eine Testdatei) ← `696731392` ← `d6e4528ae` ← Schluss-Kopf `e170be4cc`. Weiter 11 Migrationen. Noch kein FERTIG. Bis 00:49Z kein Push von Konto 2.
+- `ext/train-r355` @ **`96462dfc0`** (00:46Z: 4 Kontroll-Tagesdateien, kein App-Code) ← `35195cdd2` (eine Testdatei) ← `696731392` ← `d6e4528ae` ← Schluss-Kopf `e170be4cc`. Weiter 11 Migrationen. = FERTIG = Staging. Bis 01:06Z kein Push von Konto 2.
 
 ## Zeitplan 3.5.5
-- **Neu** (6482267301): RENDU-Schluss 23:15Z · Schluss-Kopf von K3-TRAIN und 8 Shards ~23:30Z · FERTIG → Staging ~00:00Z · Retest R1–R8 automatisch bis ~00:30Z · Inhaber-OK → Prod ~01:15Z.
+- Staging 3.5.5 seit 01:03Z. Retest R1–R8 läuft, dann Inhaber-OK in der Deploy-Sitzung, dann Prod.
