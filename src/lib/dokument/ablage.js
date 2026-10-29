@@ -565,11 +565,11 @@ const _ablageRoh = {
     const nr = String(anr || "").trim().toLowerCase();
     const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
       .map((k) => String(k || "").trim()).filter(Boolean));
-    const letzte = geltendeFassung(liste
+    const kandidaten = liste
       .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
         && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
-      .sort(versionsOrdnung)) || null;   // 29.10.2026 (Koordinator #36 6497736891) : la base = la fassung qui FAIT FOI,
-    //  la même règle qu'aktuelleVersion (objekt.js#geltendeFassung) — vivante avant archivée/refusée, ordre fixe
+      .sort(versionsOrdnung), hoechste = kandidaten[kandidaten.length - 1], kette = hoechste ? (hoechste.wurzel || hoechste.id) : null;   // 29.10.2026 (Koordinator #36 6497736891) : la chaîne = celle de la plus haute, comme avant ;
+    const letzte = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette)) : null;   // dans CETTE chaîne, la base = la fassung qui FAIT FOI (objekt.js#geltendeFassung, la règle d'aktuelleVersion)
     const jetzt = String(am || "").trim() || new Date().toISOString();
     if (!letzte) {
       const dok = neuesDokument({
