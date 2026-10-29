@@ -32,6 +32,7 @@
 --   delete from public.app_config where key = 'kollision_spur';
 --   drop function if exists public.kollision_zaehlen(text[]);
 --   drop function if exists public.kollision_schluessel_falten(text);
+--   delete from public.tabellen_klassen where tabelle = 'kv_kollision_zaehler';
 --   drop table if exists public.kv_kollision_zaehler;
 -- =============================================================================
 create table if not exists public.kv_kollision_zaehler (
@@ -44,6 +45,14 @@ create table if not exists public.kv_kollision_zaehler (
 alter table public.kv_kollision_zaehler enable row level security;
 revoke all on table public.kv_kollision_zaehler from public, anon, authenticated, service_role;
 grant select on table public.kv_kollision_zaehler to service_role;
+
+-- Klasse (Entscheid Koordinator #36 6493869369) : technische Messung wie event_idempotenz,
+-- presence, geo_cache — keine Betriebsdaten des Inhabers.
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
+  ('kv_kollision_zaehler', 'system', 'Compteur technique des collisions : mesure, pas de donnee metier.', null)
+on conflict (tabelle) do update
+  set klasse = excluded.klasse, begruendung = excluded.begruendung,
+      quelle_key = excluded.quelle_key, geaendert_am = now();
 
 create or replace function public.kollision_schluessel_falten(p_key text)
 returns text
