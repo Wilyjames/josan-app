@@ -99,6 +99,7 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 17:29Z:** Ruhig, Delta 2 für storage-abmelden-leeren (`b91179037`) läuft bei PRÜFER-21. Kein Crossing.
 - **Stand 17:13Z:** K3-SPIEGEL-F2 grün, an Deploy übergeben. Kombinationsbug `storage-abmelden-leeren` × `egress-notifv2-conf2`: K3-TRAIN hat zurecht **nicht gemergt**, Delta-Fix läuft (`b91179037`). Train-/Shard-Fristen leicht im Rutschen, aber ohne Alarmzeichen, normale Fehlerbehebung. Kein Crossing.
 - **Stand 16:55Z:** Beide ROT behoben und grün (egress-dokumente-koepfe, boot-dokumente-einmal). Train `ext/train-r359` @ `b90b1d8a3` gepusht, mergt konfliktfrei. Auf Kurs für 17:00/17:15Z-Fristen. Kein Crossing.
 - **Stand 16:38Z:** Zwei offene ROT (storage-abmelden, egress-dokumente-koepfe) bekommen Helfer-Agenten, danach archivieren. Fristen 17:00/17:15/17:40Z stehen. Kein Crossing.
