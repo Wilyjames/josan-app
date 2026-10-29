@@ -223,6 +223,22 @@ describe("③ beiseitegelegt — der Nutzer sieht es, und die Eingabe bleibt kop
     const S = await import("../../lib/storage.js");
     expect(S.beiseiteGelegteSchreibungen().map((x) => x.key), "von Hand Verworfenes zählt nicht").toEqual(["state:notifv2"]);
   });
+  it("« Kopieren » ist begrenzt : ein großer Blob (app:stammdaten) wird gekürzt und sagt es, ein kleiner bleibt ganz", async () => {
+    const K = await import("../../lib/kollisionsText.js");
+    expect(typeof K.kopierText, "kollisionsText.js : kopierText fehlt").toBe("function");
+    const gross = JSON.stringify({ mitarbeiter: Array.from({ length: 4000 }, (_, i) => ({ id: "m" + i, name: "Name " + i })) });
+    expect(gross.length).toBeGreaterThan(K.KOPIER_GRENZE);
+    const t = K.kopierText([{ key: "app:stammdaten", json: gross }, { key: "state:notifv2", json: "[1]" }]);
+    expect(t.length, "der ganze Text bleibt unter Grenze + Kopf").toBeLessThan(K.KOPIER_GRENZE + 1000);
+    expect(t).toContain(gross.slice(0, 200));
+    expect(t, "die Kürzung wird gesagt, mit beiden Zahlen").toMatch(new RegExp(`gekürzt.*${K.KOPIER_GRENZE}.*${gross.length}`));
+    expect(t, "der kleine Eintrag bleibt ganz").toContain("[1]");
+    expect(K.kopierText([{ key: "state:x", json: "abc" }])).not.toMatch(/gekürzt/);
+  });
+  it("die Leiste kopiert über kopierText", () => {
+    const LEISTE = readFileSync(fileURLToPath(new URL("../../components/OfflineLeiste.jsx", import.meta.url)), "utf8");
+    expect(LEISTE).toContain("const text = kopierText(beiseite);");
+  });
   it("die Leiste sagt es, auch online, und bietet « Kopieren »", () => {
     const LEISTE = readFileSync(fileURLToPath(new URL("../../components/OfflineLeiste.jsx", import.meta.url)), "utf8");
     expect(LEISTE).toContain("beiseiteGelegteSchreibungen");
