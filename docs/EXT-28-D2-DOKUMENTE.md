@@ -78,11 +78,40 @@ Noch hängt keine Ansicht daran, `App.jsx` bleibt zeilenneutral.
 | `ext28/dokument-lesen-16-pglite` (angepasst: ② mit Schalter `tables`, VOLATILE) | — | EXIT 0 (21/21) |
 | `w2/m02-manifest-rekonstruktion-pglite` (Manifest `ausstehend.20261031021000`) | EXIT 1 | EXIT 0 |
 
+## D2 ①: CAS je Fiche (#20 6492572997)
+
+**Migration `20261031022000_ext28_d2_cas_je_fiche.sql`**
+
+- Schalter `read_from["dokumente:cas"] = "fiche"`. Ohne ihn gilt der CAS des Schlüssels wie heute.
+- Mit Schalter schreibt `dokument_setzen` bzw. `dokumente_entfernen` auch dann, wenn sich die Schlüsselversion bewegt hat, auf die aktuelle Version. Bedingungen:
+  - die Fiche existiert;
+  - sie und ihre ganze Kette sind seit `p_version` unverändert (`ausgangsdokumente.kv_version`);
+  - die Strukturfelder bleiben gleich (Kasten, A-Nummer, anr, Kette, Zeitraum);
+  - der Spiegel ist gesund.
+- Sonst `kollision` wie bisher.
+- Antwort: `cas: 'fiche'`. `storage.js` liest den Schlüssel dann neu.
+- Muster für andere Domänen: `docs/MUSTER-CAS-JE-EINTRAG.md`.
+
+**Ablauf für den Deploy-Agenten** (je Schritt mit Inhaber-OK):
+
+1. Migration `022000` einspielen; der Frontend-Stand reicht `cas` durch.
+2. Voraussetzung: Spiegel dokumente gesund (Parität 0, `quittiert_am` gesetzt).
+3. Auf Staging `read_from["dokumente:cas"] = "fiche"` setzen und die Kollisions-Messung (K3-KOLLISION-SPUR) vorher/nachher fahren.
+4. Rückweg: den Schalter entfernen.
+
+## D2 ②: Ansichten
+
+`MaDokument` und `DokumentAnsicht` lesen über `useEinDokument` (`src/lib/dokument/useEinDokument.js`):
+
+| Modus | Verhalten |
+|---|---|
+| `kv` | nichts, keine Aufrufe |
+| `dual` | Katalog, gemessen in `einDokument` |
+| `tables` | Fiche und Kette vom Server; sonst das, was der Host übergibt |
+
+Zeilen: App.jsx, styles.js, roles.js, MaDokument.jsx und DokumentAnsicht.jsx bleiben unverändert in der Länge. `App.jsx` lädt den Katalog weiterhin. Die Ersparnis kommt erst, wenn der Host ihn in `tables` nicht mehr lädt; das wäre ein eigener Schritt.
+
 ## Offen (nicht in D2)
 
-- **Kollisionen beim Schreiben:** D2 verlegt nur das Lesen. `dokument_setzen` prüft weiter die Version des ganzen Schlüssels. Zwei Personen an zwei verschiedenen Dokumenten kollidieren also weiter.
-  - Möglicher nächster Schritt: ein CAS je Fiche (die Fiche wie gelesen, Vergleich als jsonb).
-  - Vorher muss geprüft werden, welche Gesten in `ablage.js` von anderen Fiches abhängen, etwa Nummern oder Ketten.
-  - Das ist eine Entscheidung für den Koordinator.
-- **Ansichten:** `MaDokument` / `DokumentAnsicht` bekommen den Katalog von oben. Hängen sie an `einDokument`, wird das Lesen leichter, dafür ist eine Änderung an den Aufrufern nötig.
+- **Host in `tables` ohne Katalog:** `App.jsx` `maDokumente` und die Postfach-Listen laden den Katalog weiterhin.
 - **Kosten in `dual`:** Je Öffnen wird die ganze KV-Liste serverseitig geparst, so wie heute beim Katalog. In `tables` nicht.
