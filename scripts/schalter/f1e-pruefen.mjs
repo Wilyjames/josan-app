@@ -12,6 +12,9 @@
 // · Prod nur mit --nur-lesen-prod; jede andere Ref, kein Ziel oder kein Token: EXIT 2.
 // · Ausgabe: Domäne, Modus, Spiegel, Zähler der Parität. Kein Wert, keine Person.
 // · EXIT 0 = beide bereit für den nächsten Schritt, 1 = mindestens eine nicht bereit.
+// · Read-only-Pfad ohne EXECUTE (42501 auf Staging, 29.10.2026, #43 6499422185) : Spiegel per
+//   select aus app_config.kv_spiegel (wie kv_spiegel_an) ; die Paritäten erst per
+//   has_function_privilege gefragt — fehlt das Recht, „nur als postgres messbar“, kein Exit 1.
 // =============================================================================
 import process from "node:process";
 import { sqlFuer } from "../w4/lese-schalter.mjs";
@@ -42,22 +45,64 @@ export function nurLesend(sql) {
   return true;
 }
 
+export const NUR_POSTGRES = "nur als postgres messbar";
+const RECHT_FEHLT_RE = /42501|permission denied for function/i;
+/** Funktionen je Geste, die der Read-only-Pfad ausführen müsste (beide CASE-Zweige zählen :
+ *  Postgres prüft EXECUTE schon beim Aufbau des Ausdrucks). */
+export const FUNKTIONEN = Object.freeze({
+  paritaet: ["public.kv_lese_paritaet(text, boolean)"],
+  spiegelparitaet: ["public.kv4_paritaet(text, text, jsonb, text, boolean)", "public.kv_spiegel_angleichen(text, boolean)"],
+});
+export const rechtSql = (sigs) => `select ${sigs.map((f) => `has_function_privilege('${f}', 'EXECUTE')`).join(" and ")} as darf`;
+const SPIEGEL_FN = "public.kv_spiegel_an(q.spiegel)";
+const SPIEGEL_SELECT = "coalesce((select (c.value ->> q.spiegel) = 'an' from public.app_config c where c.key = 'kv_spiegel'), false)";
+
 export function abfragen(dom) {
   if (!DOMAENEN.includes(dom)) throw new Error(`nicht F1/E : ${dom}`);
-  return { status: sqlFuer("status", dom), paritaet: sqlFuer("paritaet", dom), spiegelparitaet: sqlFuer("spiegelparitaet", dom) };
+  const status = sqlFuer("status", dom);
+  if (!status.includes(SPIEGEL_FN)) throw new Error("status-SQL ohne kv_spiegel_an — Ersatz prüfen");
+  // kv_spiegel_an braucht EXECUTE, das der Read-only-Pfad nicht hat : derselbe Wert per select
+  return { status: status.replace(SPIEGEL_FN, SPIEGEL_SELECT), paritaet: sqlFuer("paritaet", dom), spiegelparitaet: sqlFuer("spiegelparitaet", dom) };
+}
+
+/** Eine Domäne über `lesenFn(sql) → rows`. Paritäten nur mit EXECUTE ; fehlt es (Vorabfrage oder
+ *  42501), steht die Geste in `nurPostgres`. Jeder andere Fehler bleibt einer. */
+export async function messen(lesenFn, dom) {
+  const q = abfragen(dom);
+  const [status] = await lesenFn(q.status);
+  const nurPostgres = [];
+  const mitRecht = async (geste) => {
+    const [d] = await lesenFn(rechtSql(FUNKTIONEN[geste]));
+    if (!d || d.darf !== true) { nurPostgres.push(geste); return null; }
+    try { return (await lesenFn(q[geste]))[0].r; } catch (e) {
+      if (RECHT_FEHLT_RE.test(String((e && e.message) || e))) { nurPostgres.push(geste); return null; }
+      throw e;
+    }
+  };
+  const paritaet = await mitRecht("paritaet");
+  const spiegelparitaet = await mitRecht("spiegelparitaet");
+  return { status, paritaet, spiegelparitaet, nurPostgres };
 }
 
 /** Bereit für Form/dual: Spiegel an, Spiegel-Parität 0, Lese-Parität voll, 0 Abweichungen in 24 h. */
-export function urteil(dom, { status, paritaet, spiegelparitaet }) {
+// Eine Parität „nur als postgres messbar“ wird übersprungen und benannt (wie d9a7bedce), nicht rot.
+export function urteil(dom, { status, paritaet, spiegelparitaet, nurPostgres = [] }) {
   const gruende = [];
+  const hinweise = [];
   if (!status || !status.spiegel_an) gruende.push(`${dom}: Spiegel aus`);
-  const sp = (spiegelparitaet && spiegelparitaet.paritaet) || {};
-  for (const f of ["fehlt", "ueberzaehlig", "abweichend", "unlesbar"]) if (Number(sp[f] || 0) > 0) gruende.push(`${dom}: Spiegel-Parität ${f} = ${sp[f]}`);
-  const p = paritaet || {};
-  if (Number(p.schluessel || 0) !== Number(p.gleich || 0)) gruende.push(`${dom}: Lese-Parität ${p.gleich || 0}/${p.schluessel || 0}`);
-  for (const f of ["abweichend", "form_fehlt", "unlesbar"]) if (Number(p[f] || 0) > 0) gruende.push(`${dom}: Lese-Parität ${f} = ${p[f]}`);
+  if (nurPostgres.includes("spiegelparitaet")) hinweise.push(`${dom}: Spiegel-Parität ${NUR_POSTGRES}`);
+  else {
+    const sp = (spiegelparitaet && spiegelparitaet.paritaet) || {};
+    for (const f of ["fehlt", "ueberzaehlig", "abweichend", "unlesbar"]) if (Number(sp[f] || 0) > 0) gruende.push(`${dom}: Spiegel-Parität ${f} = ${sp[f]}`);
+  }
+  if (nurPostgres.includes("paritaet")) hinweise.push(`${dom}: Lese-Parität ${NUR_POSTGRES}`);
+  else {
+    const p = paritaet || {};
+    if (Number(p.schluessel || 0) !== Number(p.gleich || 0)) gruende.push(`${dom}: Lese-Parität ${p.gleich || 0}/${p.schluessel || 0}`);
+    for (const f of ["abweichend", "form_fehlt", "unlesbar"]) if (Number(p[f] || 0) > 0) gruende.push(`${dom}: Lese-Parität ${f} = ${p[f]}`);
+  }
   if (status && Number(status.abweichungen_24h || 0) > 0) gruende.push(`${dom}: ${status.abweichungen_24h} Abweichung(en) 24h`);
-  return { bereit: gruende.length === 0, gruende };
+  return hinweise.length ? { bereit: gruende.length === 0, gruende, hinweise } : { bereit: gruende.length === 0, gruende };
 }
 
 async function lesen(ref, query) {
@@ -80,15 +125,14 @@ async function main(argv) {
   console.log("Umgebung:", z.ref === STAGING ? "Staging" : "Produktion (nur lesen)");
   let alle = true;
   for (const dom of DOMAENEN) {
-    const q = abfragen(dom);
-    const [status] = await lesen(z.ref, q.status);
-    const [{ r: paritaet }] = await lesen(z.ref, q.paritaet);
-    const [{ r: spiegelparitaet }] = await lesen(z.ref, q.spiegelparitaet);
-    const u = urteil(dom, { status, paritaet, spiegelparitaet });
+    const m = await messen((sql) => lesen(z.ref, sql), dom);
+    const { status, paritaet, spiegelparitaet, nurPostgres } = m;
+    const u = urteil(dom, m);
     alle = alle && u.bereit;
+    const zeig = (geste, v) => (nurPostgres.includes(geste) ? NUR_POSTGRES : JSON.stringify(v));
     console.log(dom.padEnd(16), `modus=${status ? status.modus : "?"}`, `spiegel=${status && status.spiegel_an ? "an" : "aus"}`,
-      `formen=${status ? status.formen : "?"}`, `lese=${JSON.stringify(paritaet)}`, `spiegelpar=${JSON.stringify(spiegelparitaet)}`,
-      u.bereit ? "BEREIT" : `NICHT BEREIT: ${u.gruende.join(" · ")}`);
+      `formen=${status ? status.formen : "?"}`, `lese=${zeig("paritaet", paritaet)}`, `spiegelpar=${zeig("spiegelparitaet", spiegelparitaet)}`,
+      u.bereit ? "BEREIT" : `NICHT BEREIT: ${u.gruende.join(" · ")}`, ...(u.hinweise ? [`· ${u.hinweise.join(" · ")}`] : []));
   }
   return alle ? 0 : 1;
 }

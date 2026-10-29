@@ -1,5 +1,10 @@
 // Bank K3-SCHALTER-F1E (#20 6498479432) : Prüf-Skript F1 monatsabschluss + E lohnsaetze, nur lesend.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import * as f1e from "../../../scripts/schalter/f1e-pruefen.mjs";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
 import { PRODUKTION, STAGING, DOMAENEN, refWaehlen, abfragen, nurLesend, urteil } from "../../../scripts/schalter/f1e-pruefen.mjs";
@@ -58,4 +63,58 @@ describe("f1e-pruefen: Urteil", () => {
     expect(urteil("monatsabschluss", { ...gut, paritaet: { schluessel: 1, gleich: 0 } }).bereit).toBe(false);
     expect(urteil("monatsabschluss", { ...gut, status: { ...gut.status, abweichungen_24h: 4 } }).gruende.join()).toMatch(/24h/);
   });
+});
+
+// 29.10.2026 (K4-SKRIPT-FIX, Koordinator #43 6499422185) : derselbe Staging-Befund wie F2 — der
+// Read-only-Pfad (supabase_read_only_user) hat kein EXECUTE auf kv_spiegel_an, kv_lese_paritaet,
+// kv4_paritaet, kv_spiegel_angleichen. PGlite mit allen Migrationen, Rolle wie der Lese-Pfad
+// (SELECT, BYPASSRLS), ohne EXECUTE.
+describe("f1e-pruefen: read-only ohne EXECUTE (PGlite)", () => {
+  let db;
+  const ohneRecht = async (sql) => {
+    expect(nurLesend(sql)).toBe(true);
+    await db.exec("begin transaction read only; set local role f1e_nur_lesen");
+    try { return (await db.query(sql)).rows; } finally { await db.exec("rollback"); }
+  };
+  const alsPostgres = async (sql) => {
+    await db.exec("begin transaction read only");
+    try { return (await db.query(sql)).rows; } finally { await db.exec("rollback"); }
+  };
+  beforeAll(async () => {
+    db = new PGlite({ extensions: { pgcrypto } });
+    await db.exec(DECOR);
+    for (const f of migrationsListe()) await spielen(db, f);
+    await db.exec(fs.readFileSync(SEED, "utf8"));
+    await supabaseTischrechte(db);
+    await db.exec(`create role f1e_nur_lesen nologin bypassrls; grant usage on schema public to f1e_nur_lesen;
+      grant select on all tables in schema public to f1e_nur_lesen;
+      insert into public.app_config (key, value) values ('kv_spiegel', '{"lohnsaetze":"an"}'::jsonb)
+        on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value`);
+  }, 300000);
+  afterAll(async () => { if (db) await db.close(); });
+
+  it("kein 42501 : Status per select, Paritäten „nur als postgres messbar“, Urteil ohne Absturz", async () => {
+    for (const dom of DOMAENEN) {
+      const [st] = await ohneRecht(abfragen(dom).status);      // vorher : permission denied for function kv_spiegel_an
+      expect(st.spiegel_an).toBe(dom === "lohnsaetze");
+      const m = await f1e.messen(ohneRecht, dom);
+      expect(m.nurPostgres).toEqual(["paritaet", "spiegelparitaet"]);
+      const u = urteil(dom, m);
+      expect(u.hinweise.join()).toMatch(/nur als postgres messbar/);
+      if (dom === "lohnsaetze") expect(u.bereit).toBe(true);     // Exit wie d9a7bedce : übersprungen, nicht rot
+      else expect(u.gruende.join()).toMatch(/Spiegel aus/);
+      // mit Recht (postgres) wird gemessen wie bisher
+      const p = await f1e.messen(alsPostgres, dom);
+      expect(p.nurPostgres).toEqual([]);
+      expect(p.paritaet).toBeTruthy();
+    }
+    // Recht gemeldet, Aufruf trotzdem 42501 → ebenso übersprungen ; jeder andere Fehler bleibt einer
+    const fake = (fehler) => async (sql) => {
+      if (/has_function_privilege/.test(sql)) return [{ darf: true }];
+      if (/kv_spiegel_an|spiegel_an/.test(sql) && !/kv_lese_paritaet|kv4_paritaet/.test(sql)) return [{ spiegel_an: true, modus: "kv", abweichungen_24h: 0 }];
+      throw new Error(fehler);
+    };
+    expect((await f1e.messen(fake("API 400 ERROR: 42501: permission denied for function kv_lese_paritaet"), "lohnsaetze")).nurPostgres).toEqual(["paritaet", "spiegelparitaet"]);
+    await expect(f1e.messen(fake("API 500 Zeitüberschreitung"), "lohnsaetze")).rejects.toThrow(/Zeitüberschreitung/);
+  }, 120000);
 });
