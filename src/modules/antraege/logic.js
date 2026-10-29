@@ -310,17 +310,17 @@ export function statusInfo(status) {
 // pour les Urlaub ou Vorschuss » — le Lohn ne DÉCIDE plus le Vorschuss,
 // il le VOIT (comme la Verwaltung et l'Einsatzplanung).
 // 27.10.2026 — Inhaber (§6.17 ①) : le Vorschuss se décide par la GF et le Lohn
-// seuls ; le Teamleiter le voit sans montant. Côté serveur :
-// antraege.vorschuss_entscheiden (trg_17, 20261027040785).
+export function nurUrlaubKrank(drole) { return !!(kannBearbeiten(drole, "urlaub") || kannBearbeiten(drole, "krank")) && !kannBearbeiten(drole, "sonstige"); }   // wer Urlaub/Krank entscheidet, aber keine sonstigen Anträge, sieht nur Urlaub/Krank (Standard: einsatzleiter, lohn) · seuls ; le Teamleiter le voit sans montant. Côté serveur :
+const ENTSCHEID_RECHT = { urlaub: ["sonder.antrag_urlaub", ["chefin", "teamleiter", "master", "lohn"]], krank: ["sonder.antrag_krank", ["einsatzleiter", "chefin", "teamleiter", "master"]], sonstige: ["sonder.antrag_sonstige", ["chefin", "teamleiter", "master"]], gespraech: ["sonder.antrag_sonstige", ["chefin", "teamleiter", "master"]], vorschuss: ["antraege.vorschuss_entscheiden", ["master", "chefin", "lohn"]] };   // antraege.vorschuss_entscheiden (trg_17, 20261027040785). — Typ → Recht, Koordinator #36 6493013719
 export function zustaendigFuer(typ) {
   return typ === "vorschuss" ? ["chefin", "lohn"] : ["einsatzleiter"];
 }
 
+export function siehtAltAntrag(drole, typ) { return typ !== "tausch" && typ !== "vorschuss" && (!nurUrlaubKrank(drole) || typ === "urlaub" || typ === "krank"); }   // Liste = Zähler = Abzeichen (App.jsx seesAntrag/sees)
 /** Ce profil traite-t-il ce type d'Antrag ? */
 export function kannBearbeiten(drole, typ) {
-  if (drole === "master") return true;
-  if (typ === "vorschuss") return rechtOderStandard("antraege.vorschuss_entscheiden", drole, ["master", ...zustaendigFuer(typ)]);   // K3-FIX-BEISEITE 29.10 : das Recht, das der Server prüft (trg_17) — Standard wie vorher
-  if (drole === "teamleiter" || drole === "chefin") return true;
+  if (ENTSCHEID_RECHT[typ]) return rechtOderStandard(ENTSCHEID_RECHT[typ][0], drole, ENTSCHEID_RECHT[typ][1]);   // Koordinator #36 6493013719 (29.10) : urlaub/krank/sonstige/gespraech/vorschuss fragen das Recht, das der Server prüft — Standard wie vorher
+  if (drole === "master" || drole === "teamleiter" || drole === "chefin") return true;   // Tausch : kein eigenes Server-Recht (nur Schreibmatrix state:sonstige_antraege) — FRAGE an den Koordinator
   return zustaendigFuer(typ).includes(drole);
 }
 

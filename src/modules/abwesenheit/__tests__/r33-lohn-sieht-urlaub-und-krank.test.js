@@ -3,12 +3,13 @@
 // und Krank sichtbar, in der Liste (sees) wie im Cockpit-Zähler (seesAntrag).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { siehtAltAntrag } from "../../antraege/logic.js";   // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ geht vor) : seesAntrag und sees rufen beide siehtAltAntrag (antraege/logic.js), abgeleitet aus sonder.antrag_urlaub/_krank/_sonstige ; Standard wie vorher.
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const regel = (kopf, drole) => {
   const i = APP.indexOf(kopf);
   const body = APP.slice(i, APP.indexOf("};", i) + 2).replace(/^const \w+=/, "return ");
-  return new Function("drole", "limited", body)(drole, drole === "einsatzleiter");
+  return new Function("drole", "limited", "siehtAltAntrag", body)(drole, drole === "einsatzleiter", siehtAltAntrag);
 };
 
 describe("R3.3 F1 Lohn sieht Urlaub und Krank in den Anträgen", () => {
