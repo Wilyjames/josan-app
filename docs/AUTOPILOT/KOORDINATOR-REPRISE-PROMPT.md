@@ -1,4 +1,4 @@
-# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 18:35Z
+# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 19:00Z
 
 Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Hinweis: Konto 3 ist an der Wochen-Grenze, Reset am 4.11. um 20:00Z.
 
@@ -25,9 +25,9 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 - Jeder Fix hat eine Bank, die vorher rot und nachher grün ist. Jeder RENDU geht an einen unabhängigen Prüfer. Zeilen neutral: App.jsx 22520, styles.js 21440, roles.js 1901.
 - Behaupte nichts, was nicht gemessen ist, zum Beispiel „Boot unter 5 s“.
 
-**Stand beim Schreiben (18:35Z), Einzelheiten in der Übergabe, Abschnitt 4:**
-- **Prod:** r358 `a87aea4a3`. notifications:kv aus. Verlauf übernommen (dual).
-- **F2:** Gruppen 1–3 auf Prod, Gruppe 3 ohne nichtkonformitaeten. Gruppe 4 wartet auf das OK des Inhabers.
-- **r359** `401d07651`: FERTIG und GRÜN, beim Deploy. Staging, dann Prod mit OK, zwischen zwei F2-Gruppen.
-- **r360** `c19dd136e`: KV4-LEER und Storage-Abmelden, Shards laufen. Danach Train-Urteil und Übergabe an den Deploy.
-- Nächster Train: perf-boot-messung `cf970d9e9`, dazu TOUT-2, falls der Inhaber ihn in dessen Sitzung freigibt.
+**Stand beim Schreiben (19:00Z), Einzelheiten in der Übergabe, Abschnitt 4:**
+- **Prod:** r358 `a87aea4a3` und F2-Gruppen 1–4 (Gruppe 3 ohne nichtkonformitaeten). notifications:kv aus. Verlauf übernommen (dual).
+- **Entscheid des Inhabers:** r359 entfällt, es geht direkt mit **r360** `c19dd136e` weiter. Es enthält r359, KV4-LEER (Migration `20261031099300`) und Storage-Abmelden. Edge Function `backfill` mit eigenem OK.
+- **r360:** Shards fast durch, Train-Urteil bei PRÜFER-22. Danach FERTIG an den Deploy.
+- **Danach:** F2-Gruppen 5–8, dazu nichtkonformitaeten nach der Migration.
+- **Nächster Train:** perf-boot-messung `cf970d9e9`, dazu TOUT-2, wenn der Inhaber ihn in dessen eigener Sitzung freigibt.
