@@ -68,4 +68,15 @@ export const KV_SPIEGEL_KV4 = Object.freeze({
   qm_freigaben: { quelle: "kv:state:qm_freigaben", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
   auditmappen: { quelle: "kv:state:auditmappen", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
   nachfassen: { quelle: "kv:state:nachfassen", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  // 29.10.2026 EXT Domänen F2 · K3-F2-STATISTIK : Lohn/Büro
+  lohn: { quelle: "kv:state:lohn", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  lohnexporte: { quelle: "kv:state:lohnexporte", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  lohnfreigabe: { quelle: "kv:state:lohnfreigabe", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  lohnkonditionen: { quelle: "kv:state:lohnkonditionen", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  lohnsonderfall: { quelle: "kv:state:lohnsonderfall", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  nachweis: { quelle: "kv:state:nachweis", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  azkkorrektur: { quelle: "kv:state:azkkorrektur", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  buero: { quelle: "kv:state:buero", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  bueroabschluss: { quelle: "kv:state:bueroabschluss", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
+  buerokonfig: { quelle: "kv:state:buerokonfig", tabelle: "lohn_kv_eintraege", migration: "20261031098000_ext_f2_lohn_buero_form.sql" },
 });
