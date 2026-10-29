@@ -717,7 +717,7 @@ export async function werksReset(akteur, rolle, grund) {
   }
 
   // 2) Les magasins d'exploitation : vidés.
-  for (const k of KOMPLETT_LEEREN) await ersetzenMitLoeschGeste(k, LEER_WERT(k));   // EXT-19 (3.5.2) : state:dokumente se vide par la geste de suppression (la Schrumpf-Wache refuse le reste)
+  const glockeOhneKopie = (await import("../../data/backendFlag.js")).kvAus("notifications"); for (const k of KOMPLETT_LEEREN) { if (glockeOhneKopie && k === "state:notifv2") continue; await ersetzenMitLoeschGeste(k, LEER_WERT(k)); } if (glockeOhneKopie) { const { notificationsRepository: nr } = await import("../notifications/repository.js"); const ids = [...new Set(((await nr.meldungenVomTyp()) || []).map((n) => n && n.id).filter(Boolean))]; for (let i = 0; i < ids.length; i += 50) await nr.zurueckziehenAlle(ids.slice(i, i + 50)); }   // K4-NOTIF-KV-AUS : unter read_from["notifications:kv"]="aus" leert der Werksreset nicht die Kopie, er zieht die Glocken in der Tabelle zurück — dieselben, die heute mit der Kopie verschwinden   // EXT-19 (3.5.2) : state:dokumente se vide par la geste de suppression (la Schrumpf-Wache refuse le reste)
 
   // 2 bis) 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
   // `state:eventlog_archiv` est dans KOMPLETT_LEEREN et le reste (l'archive

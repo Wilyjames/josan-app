@@ -232,7 +232,7 @@ function familie(key, geste, extra = {}) {
  *  `bleibt`, `apart` (listé à part, gardé), `neu` (la valeur à écrire quand
  *  `geste` écrit) et `motiv`.
  */
-export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = null, auchSignierte = false, nurGezaehlt = {} } = {}) {
+export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = null, auchSignierte = false, nurGezaehlt = {}, glockenTabelle = null } = {}) {   // K4-NOTIF-KV-AUS : `glockenTabelle` = die offenen Glocken der Tabelle (unter read_from["notifications:kv"]="aus") — dann wird die Kopie state:notifv2 weder gelesen noch geschrieben
   const M = wochenMerkmale(tag);
   const weekKey = `plan:week:${M.tag}`;
   const kompakt = werte[weekKey];
@@ -420,12 +420,12 @@ export function kw41Loeschplan({ tag = "05.10-11.10.26", werte = {}, unpack = nu
   //  Les cloches : par cible (`ziel.weekTag`, clé de Kasten, sid) ou par le
   //  texte qui porte l'étiquette ; puis leur statut de lecture.
   const notifWeg = new Set();
-  const cloches = nachWert("state:notifv2", (n) => {
+  const glockeWahl = (n) => {
     if (!istObjekt(n)) return false;
     const weg = nennt(n) || `${txt(n.titel)} ${txt(n.text)}`.includes(M.tag);
     if (weg) notifWeg.add(txt(n.id));
     return weg;
-  }, "cloches qui visent la semaine ou la nomment");
+  }; const cloches = Array.isArray(glockenTabelle) ? (glockenTabelle.forEach(glockeWahl), fehlt("state:notifv2", "behalten", "kvAus : la copie n'est plus tenue — les cloches se retirent dans la table"), { tabelle: glockenTabelle.length }) : nachWert("state:notifv2", glockeWahl, "cloches qui visent la semaine ou la nomment");
   if (cloches && hat("state:notifstatus") && istObjekt(werte["state:notifstatus"])) {
     const S = werte["state:notifstatus"]; const neu = {}; let vorher = 0, entfernt = 0;
     for (const [empf, m] of Object.entries(S)) {
@@ -491,7 +491,7 @@ export function zuSchreibende(plan) {
 }
 
 /** Toutes les clés que l'outil doit LIRE pour calculer le plan. */
-export function zuLesende(tag = "05.10-11.10.26") {
+export function zuLesende(tag = "05.10-11.10.26", { ohneKopie = false } = {}) {   // K4-NOTIF-KV-AUS : `ohneKopie` — state:notifv2 n'est pas lue
   const M = wochenMerkmale(tag);
   return [`plan:week:${M.tag}`, "plan:index", `plan:praesenz:${M.tag}`,
     "state:conf", "state:conf2", "state:durchfuehrung", "state:wa", "state:erinner", "state:ist", "state:anwesen", "state:psaq",
@@ -503,5 +503,5 @@ export function zuLesende(tag = "05.10-11.10.26") {
     "state:fahrgemeinschaften", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme", "state:fahrgemeinschaft",
     "state:notifv2", "state:notifstatus",
     "state:eventlog", "state:kaskade_journal", "state:baustelle_delete_audit", "state:material", "state:lohnklaerung",
-    "state:unterkunft", "state:fuhrpark", "app:stammdaten", "state:akten"];
+    "state:unterkunft", "state:fuhrpark", "app:stammdaten", "state:akten"].filter((k) => !(ohneKopie && k === "state:notifv2"));
 }

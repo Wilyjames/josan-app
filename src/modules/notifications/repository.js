@@ -403,7 +403,7 @@ async function statusVergessenAlle(ids) {
 const kv = {
   async list(who) {
     const [v2, statusRaw] = await Promise.all([
-      sGet(KV_NOTIF_V2_KEY, []),
+      kvAus("notifications") ? [] : sGet(KV_NOTIF_V2_KEY, []),   // K4-NOTIF-KV-AUS : unter kvAus (nur aus tables.markAlleGelesen/Hinweise erreicht) keine Kopie — die Glocken stehen in der Tabelle
       sGet(KV_STATUS_KEY, {}),
     ]);
     const status = statusFuer(statusRaw, nsVon(who));
@@ -635,7 +635,7 @@ const kv = {
    *  deux ne la porte déjà : `wendeStatusAn` fait gagner `s.g` sur
    *  `n.gelesen_am`, un `g` posé ici reculerait donc la vraie heure. */
   async _schonGelesen(id) {
-    const posee = (await sGet(KV_NOTIF_V2_KEY, [])) || [];
+    const posee = kvAus("notifications") ? [] : ((await sGet(KV_NOTIF_V2_KEY, [])) || []);   // K4-NOTIF-KV-AUS : eine Hinweis-Id steht nie in der Kopie
     const eigen = posee.find((n) => n && n.id === id);
     return !!(eigen && eigen.gelesen_am);
   },
