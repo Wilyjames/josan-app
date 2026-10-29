@@ -1,6 +1,6 @@
 # Inventar „Rollen fest im Code“ (Rechte-Regel ③)
 
-Stand 2026-10-29, Zweig `fix/rollen-inventar` (Basis `de20c45fb` = Prod 3.5.5), Agent K3-F2-UNTERKUNFT (Konto 3). Auftrag: #36 6494173344.
+Stand 2026-10-29, Zweig `fix/rollen-inventar` (Basis `de20c45fb` = Prod 3.5.5, nachgezogen auf `ext/train-r356` @ `77cb471a7`: +1 Standardliste `FUNKTIONEN_WRITE_SERVER`), Agent K3-F2-UNTERKUNFT (Konto 3). Auftrag: #36 6494173344.
 Regel: #20 6491613069, Punkt 3 „Kein Recht wird im Code fest an eine Rolle gebunden“. **Es wurde nichts umgebaut.** Die Umbauten
 verteilt der Koordinator (Muster `rechtOderStandard("<recht>", drole, <Standardliste>)`).
 
@@ -25,11 +25,11 @@ verteilt der Koordinator (Muster `rechtOderStandard("<recht>", drole, <Standardl
 |---|---|---|
 | **tor** | 45 | Eine Berechtigung hängt an einem Rollennamen. Das muss ein Recht werden. |
 | **empfaenger** | 59 | Eine Glocke oder Eskalation geht fest an eine Rolle. Vorschlag: je Ereignis ein Recht `glocke.<ereignis>` (Empfang), Standard = die heutigen Rollen. |
-| standardliste | 28 | Rückfall von `rechtOderStandard`/`hatRecht`/`SCHREIB_BEREICHE`. Entspricht dem Muster, kein Umbau. |
+| standardliste | 29 | Rückfall von `rechtOderStandard`/`hatRecht`/`SCHREIB_BEREICHE`. Entspricht dem Muster, kein Umbau. |
 | admin_fest | 14 | Administrator nicht entziehbar bzw. Schutz vor Selbst-Aussperrung. Das ist eine Inhaber-Regel (27.10: „Rechte ändern nur Admin“), **so lassen**. |
 | zuordnung | 19 | `drole` ↔ `rolle` (`rolle_aus_drole`, `drole_aus_rolle`) und Standard-Namensraum. Kein Recht. |
 | kein_recht | 19 | Werteliste, Anzeige-Label, Glocken-Kennung, Start-Filter. Kein Zugang. |
-| **Summe** | 184 | |
+| **Summe** | 185 | |
 
 ## 2. Tore (45) — Berechtigung an einem Rollennamen
 
@@ -166,7 +166,7 @@ verteilt der Koordinator (Muster `rechtOderStandard("<recht>", drole, <Standardl
 | `modules/rechte/ModuleJeProfil.jsx:50` | `rolle === "master"` | master | Administrator nicht abwählbar |
 | `modules/rechte/RechteMatrix.jsx:65` | `rolle === "master"` | master | Administrator gesperrt in der Matrix |
 
-### 4.2 Standardlisten (28)
+### 4.2 Standardlisten (29)
 
 | Stelle | Code | Rollen | passendes Recht | Notiz |
 |---|---|---|---|---|
@@ -176,6 +176,7 @@ verteilt der Koordinator (Muster `rechtOderStandard("<recht>", drole, <Standardl
 | `lib/roles.js:930` | `MATERIAL_SCHREIBT = ["master","chefin","einsatzleiter","material"]` | master, chefin, einsatzleiter, material | — | Rückfall an rechtOderStandard/hatRecht/standard: |
 | `lib/roles.js:966` | `MITARBEITER_WRITE_SERVER = ["master","chefin","verwaltung","teamleiter` | master, chefin, verwaltung, teamleiter | — | Rückfall an rechtOderStandard/hatRecht/standard: |
 | `lib/roles.js:966` | `LOHN_JE_PERSON = ["master","chefin","lohn"]` | master, chefin, lohn | — | Rückfall an rechtOderStandard/hatRecht/standard: |
+| `lib/roles.js:966` | `FUNKTIONEN_WRITE_SERVER = ["master","chefin","verwaltung"]` | master, chefin, verwaltung | bestehend: funktionen.write | Rückfall von rechtOderStandard("funktionen.write") — im Train r356 hinzugekommen, nachgetragen 29.10 (PRÜFER-7 6494796021) |
 | `lib/roles.js:1071` | `FUHRPARK_SCHREIBT = ["master", "chefin", "fuhrpark"]` | master, chefin, fuhrpark | — | Rückfall an rechtOderStandard/hatRecht/standard: |
 | `lib/roles.js:1754` | `DARF_RECHTE_AENDERN = ["master"]` | master | — | Rückfall an rechtOderStandard/hatRecht/standard: |
 | `lib/roles.js:1754` | `BETRIEBSREGELN_ROLLEN = ["master", "chefin", "teamleiter"]` | master, chefin, teamleiter | — | Rückfall an rechtOderStandard/hatRecht/standard: |
@@ -270,7 +271,7 @@ Die Bank `src/__tests__/rechte/rollen-inventar-wache.test.js` hat 13 Tests:
 - **Signatur ohne Zeilennummer:** Datei, Art, Text, Vorkommen.
 - **④ Erledigte Stellen** (Umbau) werden genannt, aber nicht rot.
 
-Lauf ohne Liste (leer): **EXIT=1**, alle 184 Stellen gemeldet. Mit Liste: **EXIT=0, 13/13**. Echte Mutationen:
+Lauf ohne Liste (leer): **EXIT=1**, alle 185 Stellen gemeldet. Mit Liste: **EXIT=0, 13/13**. Echte Mutationen:
 - `drole === "lohn"` in `papierkorb/logic.js`: EXIT=1, genau diese Stelle;
 - eine Migration mit `'lohn' = any (aktuelle_rollen())`: EXIT=1, genau diese Stelle.
 
@@ -280,4 +281,5 @@ Lauf ohne Liste (leer): **EXIT=1**, alle 184 Stellen gemeldet. Mit Liste: **EXIT
 
 - Statisch: **Listen aus Funktionen** (`zustaendigFuer(typ)` in `antraege/logic.js:315`) und abgeleitete Listen (`[...ABRECHNUNG_ROLLEN, "lnb"]`) werden nicht als eigene Stelle erkannt. Rollen in Datenfeldern (`verantwortlich: ["lohn"]` im Prüfassistenten) zählen als Zuständigkeit, nicht als Zugang. Rund 500 weitere Rollen-Arrays sind Query-Schlüssel, Rückfälle in `rechtOderStandard` oder Daten.
 - Bezeichner: Gezählt werden `drole`, `rolle`, `role`, `r`, `akteur` und deren Formen. Ein Vergleich über einen ganz anderen Namen (`profil === "qm"`) fällt durch. Die Wache hält aber jede Konstante fest, die damit direkt geprüft wird (`QUALITAET_SIEHT.includes(profil)`).
+- `switch (drole) { case "lohn": … }` wird nicht erkannt (Hinweis PRÜFER-7). Heute steht kein solcher `switch` über eine Rolle in `src/`.
 - SQL: Policies enthalten heute keinen Rollennamen. Ihre Urteile laufen über Funktionen (`authorize`, `app_state_lesbar`, `aktuelle_rollen`), die selbst inventarisiert sind.

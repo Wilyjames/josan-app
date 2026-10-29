@@ -7,7 +7,7 @@
   "admin_fest": 14,
   "empfaenger": 59,
   "kein_recht": 19,
-  "standardliste": 28,
+  "standardliste": 29,
   "zuordnung": 19
  },
  "stellen": [
@@ -2151,6 +2151,27 @@
    "einordnung": "empfaenger",
    "recht": "neu: glocke.zuweisung_status",
    "notiz": ""
+  },
+  {
+   "sig": "src/lib/roles.js#konstante#FUNKTIONEN_WRITE_SERVER = [\"master\",\"chefin\",\"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/roles.js:966",
+   "rollen": [
+    "master",
+    "chefin",
+    "verwaltung"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: funktionen.write",
+   "notiz": "Rückfall von rechtOderStandard(\"funktionen.write\") — im Train r356 hinzugekommen, nachgetragen 29.10 (PRÜFER-7 6494796021)"
+  }
+ ],
+ "nachtraege": [
+  {
+   "am": "2026-10-29",
+   "basis": "ext/train-r356 @ 77cb471a7",
+   "stellen": 1,
+   "grund": "PRÜFER-7 6494796021 Befund 1"
   }
  ]
 }
