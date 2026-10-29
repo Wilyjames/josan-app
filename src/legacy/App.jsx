@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrVon, datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
+import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -4352,7 +4352,7 @@ function Dispo(props){
   const ubBadge=allow.includes("unbest")?ub.badge:0;useEffect(()=>{if(!allow.includes("fuel"))return undefined;return imLeerlauf(()=>kraftstoffLeitstandVorladen(),4000);},[allow.includes("fuel")]);   // R3.5.5 EXT-27 H7 : le Leitstand Kraftstoff (chunk) au repos, après le premier rendu, pour qui a `fuel`
   // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
   // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
-  const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));const bilanzLt=useLeitstand({enabled:ansichtenVon(drole||"").includes("fuel")});/* ABW-TANK-BILANZ 22.10 (mesure d O6) : cette file alimente <Bilanz anfragen=...> (l.5755) et se chargeait sur une LISTE RECOPIEE, alors que la matrice donne « bilanz » aux quinze profils et « fuel » a six : un QM qui ouvrait la Bilanz recevait une file VIDE — le meme defaut que celui corrige dans KraftstoffFuelView, dans un autre ecran, et que mon geste du soir avait manque. L autorite du DROIT DE VOIR la file est la vue « fuel », pas « bilanz » : la lire ici ouvre la Bilanz a qui voit deja la file, et a personne d autre. Le droit d AGIR ne bouge pas (kann, l.15020). */
+  const kfBadge=useLeitstandBadge(allow.includes("fuel")&&rechtOderStandard("kraftstoff.bearbeiten",drole||"",["master","chefin","kraftstoff"]));/* K3-FIX-BEISEITE : l abzeichen suit la table des droits (kraftstoff.bearbeiten), plus une liste fixe */const bilanzLt=useLeitstand({enabled:ansichtenVon(drole||"").includes("fuel")});/* ABW-TANK-BILANZ 22.10 (mesure d O6) : cette file alimente <Bilanz anfragen=...> (l.5755) et se chargeait sur une LISTE RECOPIEE, alors que la matrice donne « bilanz » aux quinze profils et « fuel » a six : un QM qui ouvrait la Bilanz recevait une file VIDE — le meme defaut que celui corrige dans KraftstoffFuelView, dans un autre ecran, et que mon geste du soir avait manque. L autorite du DROIT DE VOIR la file est la vue « fuel », pas « bilanz » : la lire ici ouvre la Bilanz a qui voit deja la file, et a personne d autre. Le droit d AGIR ne bouge pas (kann, l.15020). */
   // ============================================================
   //  SECTION 4A · 29.09.2026 (clause 219) — LES COMPTEURS DE LA PHASE C.
   //
@@ -12460,7 +12460,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
     const l=km*vbFuer(z.anfrage)/100;
     const c=z.anfrage&&z.anfrage.betragFreigegeben!=null?+z.anfrage.betragFreigegeben:l*sd.preis;
     return{km:s.km+km,l:s.l+l,c:s.c+c};},{km:0,l:0,c:0});
-  const canParam=setStammdaten&&["master","chefin","kraftstoff"].includes(drole||"");
+  const canParam=setStammdaten&&stammGruppeDarf("kraftstoff",drole,null);   // K3-FIX-BEISEITE : die Rechte-Tabelle (kraftstoff.bearbeiten), keine feste Rollenliste
   return(<Sec n="04" t="AUTO · KRAFTSTOFF"
     sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100) · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag`}
     actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?tt("Berechne …"):tt("↻ km neu berechnen")}</button>}>
@@ -15246,7 +15246,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     t+=`\n\nJosan-Bahnbetrieb · ${tt("Kraftstoff")}`;return t;};
   const sendWA=(msg)=>{if(!msg)return toast(tt("Erst berechnen — keine Daten"),"warn");
     window.open(waLink(chefTel,msg),"_blank");};
-  const canParam=["master","chefin","kraftstoff"].includes(drole||"");
+  const canParam=stammGruppeDarf("kraftstoff",drole,null);   // K3-FIX-BEISEITE : wie FuelSec — kraftstoff.bearbeiten aus der Rechte-Tabelle
   return(<div>
     <div className="plan-toolbar no-print">
       <div className="seg2">
@@ -18401,7 +18401,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   //  sans être passé par `schreibRechteFehler` — décocher la dernière rôle d'un
   //  domaine est refusé et DIT, au lieu de retomber en silence sur le standard.
   // ------------------------------------------------------------
-  const schreibRechte=(sd&&sd.schreibrechte)||null; const importDarf=darfSchreiben("plan",drole,schreibRechte)||darfSchreiben("verwaltung",drole,schreibRechte)||darfSchreiben("stammdaten_import",drole,schreibRechte);   // r35 Q4 + Inhaber 28.10 : le lecteur (QM) ne reçoit pas un import qui ne peut qu échouer ; le Teamleiter le garde (schreiben.stammdaten_import)
+  const schreibRechte=(sd&&sd.schreibrechte)||null; const stammDarf=stammGruppeDarf("stamm",drole,schreibRechte),maDarf=stammGruppeDarf("mitarbeiter",drole,schreibRechte),emailDarf=stammGruppeDarf("email",drole,schreibRechte),funktionenDarf=stammGruppeDarf("funktionen",drole,schreibRechte);   /* K3-FIX-BEISEITE 29.10 : das Écran bietet je Feldgruppe nur an, was der Server hält (roles.js stammGruppeDarf) — sonst 42501, Warteschlange, Papierkorb */ const importDarf=darfSchreiben("plan",drole,schreibRechte)||darfSchreiben("verwaltung",drole,schreibRechte)||darfSchreiben("stammdaten_import",drole,schreibRechte);   // r35 Q4 + Inhaber 28.10 : le lecteur (QM) ne reçoit pas un import qui ne peut qu échouer ; le Teamleiter le garde (schreiben.stammdaten_import)
   // 05.09.2026 · S19 — LA LIGNE DE VERLAUF NE DISAIT QUE LA CLE TECHNIQUE.
   // `ref:bereich` (la chaine « lohn_abzuege ») : `bezugText` ne deplie
   // `details` que lorsque `ref` porte un IDENTIFIANT NU (n°136), donc le
@@ -18513,7 +18513,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const mitarbeiterSchreiben=(mutation)=>mutiereStammdaten
     ?mutiereStammdaten(mutation)
     :Promise.resolve(setStammdaten(mutation(sd)));
-  const upd=async(id,f,v)=>{const aktuell=sd.mitarbeiter.find(x=>x&&x.id===id);
+  const upd=async(id,f,v)=>{if(!(f==="email"?emailDarf:maDarf))return;const aktuell=sd.mitarbeiter.find(x=>x&&x.id===id);
     if(!aktuell)return;
     const alt=aktuell[f];const wert=f==="tel"?normTel(v):v;
     if((alt??"")===(wert??""))return;
@@ -18961,7 +18961,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString(activeLocale())}catch{return"";}})()}</span></div>))}
       </div>}
       <div className="hint" style={{marginTop:10}}>{tt("Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt.")}</div></Sec>
-    <Sec n="€" t="PARAMETER"><div className="param-grid">
+    <Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
       <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" value={sd.verbrauch} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
         />{/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « module Carburant ») : ces trois valeurs ne se modifient plus qu'au module Kraftstoff ; ici on les LIT */}</label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
@@ -18971,15 +18971,15 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       <label className="lbl">{tt("Telefon Chefin (WhatsApp-Berichte)")}<input className="inp" value={sd.chefTel||""} placeholder="+49 …"
         onChange={e=>setStammdaten({...sd,chefTel:e.target.value})}/></label>
       <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<input className="inp" type="number" value={sd.zielStunden||40}
-        onChange={e=>setStammdaten({...sd,zielStunden:+e.target.value||40})}/></label></div></Sec>
+        onChange={e=>setStammdaten({...sd,zielStunden:+e.target.value||40})}/></label></fieldset></Sec>
     <Sec n="📱" t="JOSAN — SOZIALE MEDIEN" sub="Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.">
-      <div className="param-grid">
+      <fieldset disabled={!stammDarf} className="nur-lesen param-grid">
         <label className="lbl">Facebook<input className="inp" value={sd.social?.facebook||""} placeholder="https://facebook.com/…"
           onChange={e=>setStammdaten({...sd,social:{...(sd.social||{}),facebook:e.target.value}})}/></label>
         <label className="lbl">Instagram<input className="inp" value={sd.social?.instagram||""} placeholder="https://instagram.com/…"
           onChange={e=>setStammdaten({...sd,social:{...(sd.social||{}),instagram:e.target.value}})}/></label>
         <label className="lbl">TikTok<input className="inp" value={sd.social?.tiktok||""} placeholder="https://tiktok.com/@…"
-          onChange={e=>setStammdaten({...sd,social:{...(sd.social||{}),tiktok:e.target.value}})}/></label></div></Sec>
+          onChange={e=>setStammdaten({...sd,social:{...(sd.social||{}),tiktok:e.target.value}})}/></label></fieldset></Sec>
     <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}><div className="hint" role="note" data-testid="stamm-pause-nur-lesen" style={{marginBottom:8}}>🔒 {tt("Nur lesen — die Pausenregel wird unter Lohn (automatisch) › Konditionen geändert.")}{onZiel&&ansichtenVon(drole).includes("lohnauto")&&!NUR_SUIVI_ROLLEN.includes(drole)&&<button type="button" className="btn-ghost sm" style={{marginLeft:8}} data-testid="stamm-pause-zum-editor" onClick={()=>onZiel({view:"lohnauto",tab:"konditionen"})}>{tt("Zu den Konditionen")}</button>}</div><fieldset disabled className="nur-lesen" data-testid="stamm-pause-feld">
       {/* 03.09 (16 h) : les deux `pauseSpur(…)` portaient « pausenregel
           geaendert » ; la clé souligné existait déjà (module Konditionen).
@@ -19008,7 +19008,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         comme les autres, et l'écran dit tout de suite ce que cela coûte :
         une colonne de plus au Nachweis du Lohn.
         ============================================================ */}
-    {darfRegelnAendern&&<Sec n="🧩" t="FUNKTIONEN — EIGENE ERGÄNZEN"
+    {darfRegelnAendern&&funktionenDarf&&<Sec n="🧩" t="FUNKTIONEN — EIGENE ERGÄNZEN"
       sub="Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis.">
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Code")}</th><th>{tt("Kürzel")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Herkunft")}</th><th/></tr></thead>
@@ -19050,7 +19050,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         entrée (« SA/BE »). Sans réglage : les paires de la Dispo (standard) ;
         une liste vidée = aucune paire. La première compte pour le Lohn, la porte
         juge les deux. Codes en mémoire, sigles à l'écran. */}
-    {darfRegelnAendern&&<Sec n="🧩" t="DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ"
+    {darfRegelnAendern&&funktionenDarf&&<Sec n="🧩" t="DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ"
       sub="Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.">
       {(()=>{const zeilen=Array.isArray(sd.doppelfunktionen)?sd.doppelfunktionen:DOPPELFUNKTIONEN_STANDARD.map(([a,b])=>({erste:a,zweite:b}));
         const schreibListe=(nr)=>setStammdaten({...sd,doppelfunktionen:nr});
@@ -19097,7 +19097,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         aucune Schicht ne se paie sous 302. La règle de la fonction PREMIÈRE
         reste, et la phrase qui le dit s'affiche sur le bulletin et le
         Nachweis (`kombiLohnHinweis`). */}
-    {darfRegelnAendern&&<Sec n="🔢" t="KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR"
+    {darfRegelnAendern&&funktionenDarf&&<Sec n="🔢" t="KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR"
       sub="Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BAE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.">
       {(()=>{const zeilen=Array.isArray(sd.kombinationen)?sd.kombinationen:KOMBINATIONEN_STANDARD.map(k=>({...k}));
         const schreibListe=(nr)=>setStammdaten({...sd,kombinationen:nr});
@@ -19324,16 +19324,16 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
         <tbody>{sd.mitarbeiter.map((m,i)=>!maPasst(m,maSuche)?null:([<tr key={m.id||i} data-ma={m.name||""} data-ma-id={m.id||""}>
-          <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} onSpeichern={v=>upd(m.id,"name",v)}/></td>
-          <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
-          <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" inputMode="tel" autoComplete="tel" wert={m.tel||""}
+          <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} disabled={!maDarf} onSpeichern={v=>upd(m.id,"name",v)}/></td>
+          <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" disabled={!maDarf} wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
+          <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" disabled={!maDarf} inputMode="tel" autoComplete="tel" wert={m.tel||""}
             anzeigen={formatTel} normalisieren={normTel} placeholder="+49 …" onSpeichern={v=>upd(m.id,"tel",v)}/></td>
-          <td data-lbl={tt("Geburtstag")}><DatumFeld className="inp cell" value={m.geburtstag||""} onChange={e=>upd(m.id,"geburtstag",e.target.value)}/></td>
-          <td data-lbl="E-Mail"><StammTextFeld className="inp cell" type="email" wert={m.email||""} title={m.email||undefined} placeholder="—" onSpeichern={v=>upd(m.id,"email",v)}/></td>
+          <td data-lbl={tt("Geburtstag")}><DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""} onChange={e=>upd(m.id,"geburtstag",e.target.value)}/></td>
+          <td data-lbl="E-Mail"><StammTextFeld className="inp cell" type="email" disabled={!emailDarf} wert={m.email||""} title={m.email||undefined} placeholder="—" onSpeichern={v=>upd(m.id,"email",v)}/></td>
           {/* 26.10.2026 — la colonne « Sprache » (S21) est partie : la maison ne parle plus qu'allemand ; `m.sprache` reste en base, l'écran l'ignore. */}
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
-          <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m))} title={tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
+          <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" disabled={!maDarf} ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={vertragsAnspruch(m)==null?"—":String(vertragsAnspruch(m))} title={tt("Urlaubsanspruch pro Jahr (leer = aus dem Vertrag: Vollzeit 24, Teilzeit 12)")}
             pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>upd(m.id,"urlaubTage",zahlWert(v))}/></td>{/* 25.10 (Wilfrid) : les deux champs SAP-Nr. et Share-ID du train 5 sont RETIRES d ici — un numero de mesure n appartient pas a une personne, il appartient a la Schicht : il se saisit au Wochenplan (colonnes du n°107) et se lit sur la carte de Schicht et dans « MEINE DATEN » */}
           {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;if(stand.st==="doppelt")return(<button className="btn-ghost sm" title={stand.titel} disabled>{tt("Einladen")}</button>);
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
@@ -19366,12 +19366,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             aria-expanded={verbundenFuerMa===m.id}
             title={tt("Alles, was mit dieser Person verbunden ist")}
             onClick={()=>setVerbundenFuerMa((x)=>x===m.id?"":m.id)}>🔗</button></td>
-          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>,
+          <td><button className="edp-del" onClick={()=>del(i)} disabled={!maDarf}>{tt("×")}</button></td></tr>,
           verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
             <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
               <VerbundenPanel ergebnis={verbundenFuer({art:"person",name:clean(m.name)},verbundenWelt,{profil:drole})}/>
             </td></tr>):null]))}</tbody></table></div>
-      <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
+      {maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}
       {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
           à envoyer : ni les comptes actifs, ni les comptes désactivés, ni
