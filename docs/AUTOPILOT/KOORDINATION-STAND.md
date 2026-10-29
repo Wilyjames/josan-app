@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 00:15Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 00:34Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -24,6 +24,7 @@ Letzter Lauf: 29.10.2026 00:15Z. Keine Secrets in dieser Datei.
 - 22:00Z **O01 doppelt gebaut:** EXT-52 `d6927fc1e` (#35 6481701318) und K3-WARM `abae207f3` (#35 6481696932). Gemeldet 6481736910. **Erledigt** 22:01Z (6481765939 Punkt 1): Der SW-Precache kommt nicht in 3.5.5, K3-WARM baut nur `NETZ_FRIST_MS`. Den Merge `6550b9742` durch EXT-27 hat der Koordinator um 22:02Z zurückgewiesen (#35 6481790337). EXT-27 hat ihn zurückgenommen (`651232438`).
 - 22:01Z R8 ist zu früh gelaufen, auf Staging lag noch 3.5.4.1. Das Ergebnis zählt nur als Vorher-Stand. Regel: Ein Rn startet nur auf „STAGING FREI 3.5.5 <SHA>“ des Deploy-Agenten und prüft zuerst den Build (#19 6481793281).
 - 23:43Z PRÜFER-4 prüft K3-WARM `baa5c70e4` (#35 6483631014), obwohl K3-WARM gestoppt und die Gegenprobe abgesagt ist (6483405441, 6483557874). Gemeldet 6483649286. **Erledigt** 23:44Z: Die Prüfung zählt als Vorabprüfung für nach 3.5.5, `baa5c70e4` kommt nicht in 3.5.5 ([6483680158](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6483680158)).
+- 00:33Z **SHA für FERTIG uneindeutig:** Kopf ist `35195cdd2` (00:29Z, Koordinator-Sitzung, nicht angekündigt). Prüfung von K3-TRAIN und Migrationsliste beziehen sich auf `696731392` (6484400944). Gemeldet [6484483252](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6484483252). Offen.
 
 ## Entscheide (seit Übergabe 20:45Z)
 - 20:38Z EXT-32 P15 (b): A, nicht bauen ([#39 6480138692](https://github.com/Wilyjames/josan-app/pull/39#issuecomment-6480138692)).
@@ -54,6 +55,7 @@ Letzter Lauf: 29.10.2026 00:15Z. Keine Secrets in dieser Datei.
 - 23:33Z Abkürzung: `fix/r355-k3-ext32` @ `003ee6bb4` ist ein Fast-Forward mit EXT-32 und EXT-38 ([#19 6483504599](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483504599)). 23:39Z ANGENOMMEN, PRÜFER-3 grün, test:db 815/815 ([#19 6483596379](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483596379)). Die Flake-Regel gilt auch für `lauf4/modelle-im-journal`.
 - 23:44Z **SCHLUSS-KOPF FREIGEGEBEN `e170be4cc`**. Keine weiteren Merges. 8 Shards mit Nachlauf-Regel ([#19 6483685439](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483685439)).
 - 00:00Z Die 6 roten Dateien sind veraltete Aussagen, keine Regression. Der **Koordinator selbst** hat den neuen Kopf `d6e4528ae` gepusht (nur Bänke und eine Klassenzeile für `schreib_quittungen`). K3-FIX-CSS und K3-FIX-S03 sind gestoppt, `fix/r355-k3-s03` wird nicht gemergt ([#19 6483955150](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483955150), [#20 6483964390](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6483964390)).
+- 00:22Z Shard 1 und 6 (rot auf `e170be4cc`: `profile.test.js`/Gate-Sweep, design.schrift-einheitlich/MaSchlank) hat der Koordinator behoben, Kopf `696731392` ([6484314814](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6484314814)). Die Shards konnten wegen fehlender Rechte nicht posten, Ersatz meldet für sie (#19 6484300759).
 - Ältere Entscheide: siehe `KOORDINATOR-UEBERGABE.md`.
 
 ## Angenommen (21:13Z)
@@ -68,16 +70,12 @@ Letzter Lauf: 29.10.2026 00:15Z. Keine Secrets in dieser Datei.
 - 23:10Z EXT-24 im Train (`795670db1`).
 - 21:38Z EXT-28 B1 `4eeef5384` ANGENOMMEN (PRÜFER-4 grün, 6481312763). EXT-28 ist archiviert.
 
-## Shards 3.5.5 (Stand 00:15Z)
-| Shard | Kopf | Ergebnis |
-|---|---|---|
-| 2/8, 3/8, 8/8 | `e170be4cc` | grün |
-| 4/8, 5/8, 7/8 | `d6e4528ae` (Lauf des Koordinators, lokal) | grün. Auf `e170be4cc` waren sie rot, mit veralteten Bänken |
-| 1/8, 6/8 | | ausstehend |
-- Hinweis: 2/3/8 liefen auf `e170be4cc`, nicht auf dem jetzigen Kopf `d6e4528ae`. Der Unterschied sind nur Bänke und eine Klassenzeile.
+## Shards 3.5.5 (Stand 00:34Z)
+- 2/3/8 grün auf `e170be4cc`. 4/5/7 grün auf `d6e4528ae` (lokal). Die Fixes für 1 und 6 sind in `696731392`, ein Neulauf von 1/6 ist auf GitHub nicht belegt.
+- Migrationen (Ersatz, 6484400944), **11** in Deploy-Reihenfolge: 311000, 340000, 350000, 350100, 360100, 390000, 390100, 390200, 391000, 400000, 400100 (Präfix `20261030`).
 
 ## Train
-- `ext/train-r355` @ **`d6e4528ae`** (00:00Z, vom Koordinator gepusht) auf dem Schluss-Kopf `e170be4cc`. Merges: EXT-34 `24175b129`, EXT-32 `54fe4bbb3`, EXT-38 `c5f03afbc`, Boot `5d41982bd`. Kein K3-WARM, kein K3-FIX-S03.
+- `ext/train-r355` @ **`35195cdd2`** (00:29Z) ← `696731392` (00:22Z) ← `d6e4528ae` ← Schluss-Kopf `e170be4cc`. Die Nachträge kommen aus der Koordinator-Sitzung. Kein K3-WARM, kein K3-FIX-S03.
 
 ## Zeitplan 3.5.5
 - **Neu** (6482267301): RENDU-Schluss 23:15Z · Schluss-Kopf von K3-TRAIN und 8 Shards ~23:30Z · FERTIG → Staging ~00:00Z · Retest R1–R8 automatisch bis ~00:30Z · Inhaber-OK → Prod ~01:15Z.
