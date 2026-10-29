@@ -157,13 +157,20 @@ export async function bootMa(s) {
   const viewport = await page.evaluate(() => `${innerWidth}×${innerHeight}`);
   melde("INFO", P, "Fenster", rolle, `${viewport} · CPU 4× · Slow 4G (RTT 150 ms, 200 KB/s)`);
   const aus = [];
-  for (const modus of ["kalt", "warm"]) {
-    const r = await bootLauf(page, modus); aus.push(r);
-    try { fs.writeFileSync(path.join(BELEG, `boot-${modus}.json`), JSON.stringify({ ziel: ZIEL, ...r }, null, 1)); } catch { /* Beleg ist Zugabe */ }
-    const sw = SCHWELLE[modus];
-    pruefe(r.vollMs != null && r.vollMs <= sw, P, `${modus}: bedienbar ≤ ${sw} ms`, rolle, `Schale ${r.schaleMs} ms · volle App ${r.vollMs} ms · ${r.requests} Req (${r.js} JS-Chunks, ${r.jsKB} KB übertragen, ${r.supabase} Supabase)`);
-    melde("INFO", P, `${modus}: Requests (erste 25)`, rolle, r.reqs.slice(0, 25).join(" ; "));
+  // ma_schlank: AN = Staging-Standard ; AUS = localStorage["v2:ma_schlank"]="aus" (nur Staging-Host wirksam, maSchlank.js). Lokal gibt es den Host nicht → nur der Standard.
+  const stellungen = LOKAL ? ["standard"] : (process.env.RETEST355_MA_SCHLANK ? [process.env.RETEST355_MA_SCHLANK] : ["an", "aus"]);
+  for (const st of stellungen) {
+    if (st === "aus") await page.evaluate(() => localStorage.setItem("v2:ma_schlank", "aus"));
+    else await page.evaluate(() => localStorage.removeItem("v2:ma_schlank"));
+    for (const modus of ["kalt", "warm"]) {
+      const r = await bootLauf(page, modus); aus.push(r);
+      try { fs.writeFileSync(path.join(BELEG, `boot-schlank-${st}-${modus}.json`), JSON.stringify({ ziel: ZIEL, schlank: st, ...r }, null, 1)); } catch { /* Beleg ist Zugabe */ }
+      const sw = SCHWELLE[modus];
+      pruefe(r.vollMs != null && r.vollMs <= sw, P, `ma_schlank ${st} · ${modus}: bedienbar (volle App) ≤ ${sw} ms`, rolle, `Schale ${r.schaleMs} ms · volle App ${r.vollMs} ms · ${r.requests} Req (${r.js} JS-Chunks, ${r.jsKB} KB übertragen [Content-Length, Brotli], ${r.supabase} Supabase)`);
+      melde("INFO", P, `ma_schlank ${st} · ${modus}: Requests (erste 30)`, rolle, r.reqs.slice(0, 30).join(" ; "));
+    }
   }
+  await page.evaluate(() => localStorage.removeItem("v2:ma_schlank"));   // Merker dieses Tabs wieder weg
   await page.goto(new URL(page.url()).origin + "/", { waitUntil: "domcontentloaded" }); await page.waitForTimeout(3000);   // Seite zurück in den normalen Zustand
 }
 
