@@ -40,7 +40,19 @@ export const ANSICHT_BRAUCHT = Object.freeze(Object.fromEntries(Object.entries(M
 export const KOPPLUNG_NIE = Object.freeze(KOPPLUNG_NIE_LISTE);
 
 let TABELLE = null;            // Map<permission, Set<drole>> | null
+let KATALOG = null;            // Set<recht> | null — les droits que le serveur connaît (rechte_katalog)
 const HOERER = new Set();
+
+/** K3-D2 · 29.10.2026 (Koordinator 6494162564) : pose le catalogue du serveur
+ *  (noms de `rechte_katalog`). Un droit qui y figure ne se juge QUE par la
+ *  table : aucune ligne = personne (« niemand » est un état valide). Liste vide
+ *  ou illisible = pas de catalogue : comme avant, un droit absent prend le standard. */
+export function setRechteKatalog(rechte) {
+  const s = Array.isArray(rechte) ? new Set(rechte.filter((r) => typeof r === "string")) : null;
+  KATALOG = s && s.size ? s : null;
+  melden();
+  return !!KATALOG;
+}
 
 /** Pose la table lue au serveur (lignes { rolle, permission }). Une liste vide
  *  ou illisible n'est PAS une table : on garde le standard du code. */
@@ -62,12 +74,14 @@ export const rechteGeladen = () => TABELLE !== null;
 /** Les profils qui portent ce droit d'après le serveur — ou `null` tant que la
  *  table n'est pas lue, OU que le serveur ne connaît pas encore ce droit
  *  (navigateur déployé avant sa migration) : l'appelant applique alors son
- *  standard. Un droit semé ne disparaît jamais de la table — `rechte_setzen`
- *  refuse de retirer sa dernière rôle —, donc « absent » veut dire « pas semé ». */
+ *  standard. Un droit du catalogue sans ligne a été retiré à TOUTES les rôles
+ *  par le propriétaire : `[]`, personne — jamais le standard du code (K3-D2,
+ *  29.10.2026 : « es kommt nur zurück, wenn ich es entscheide »). */
 export function liveRollen(recht) {
   if (!TABELLE) return null;
   const s = TABELLE.get(recht);
-  return s ? [...s] : null;
+  if (s) return [...s];
+  return KATALOG && KATALOG.has(recht) ? [] : null;
 }
 
 /** Variante à repli : la table si elle est lue, sinon la liste du code. */

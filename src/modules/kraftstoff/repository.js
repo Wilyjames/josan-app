@@ -50,7 +50,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
 import { anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
-import { belegverlustPruefung } from "./plausibilitaet.js";
+import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
 import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
@@ -1460,7 +1460,7 @@ const kv = {
     // endroit. Le message dit désormais combien de fois et sur quelle limite,
     // au lieu de « nur EINMAL » quelle que soit la règle réglée.
     const pruefung = belegverlustPruefung({ maId, monat, verlauf: verluste,
-      istTankManager: rolle === "kraftstoff" || rolle === "master" });
+      istTankManager: rechtOderStandard("sonder.fehlendes_geld_buchen", rolle, ["kraftstoff", "master"]) });   // Koordinator #36 6493588078 (A4) : das bestehende Recht « Fehlendes Geld / Belegverlust buchen », ohne Migration
     if (!pruefung.erlaubt) throw new Error(pruefung.grund);
     // BUGS-947 S152-1 : une Anfrage range le nom sous `name` (voir
     // `einreichen`) ; `maName` n existe que sur les pieces du Leitstand. La

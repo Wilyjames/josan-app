@@ -30,20 +30,21 @@ function fauxClient(zeilen, { maxRows = 1000, session = null } = {}) {
   };
 }
 
+const rp = (c) => c.appels.filter((a) => a.table === "role_permissions").length;   // K3-D2 29.10 : rechteLaden liest auch rechte_katalog — gezählt werden die Seiten von role_permissions
 const ZEILEN = Array.from({ length: 1833 }, (_, i) => ({ rolle: i < 1832 ? "verwaltung" : "qualitaetsmanagement", permission: `test.recht_${String(i).padStart(4, "0")}` }));
 
 describe("R3.2 · rechteLaden liest role_permissions seitenweise (max-rows 1000)", () => {
   it("① die ganze Tabelle kommt an, auch die Zeile 1833", async () => {
     const c = fauxClient(ZEILEN);
     await rechteLaden(c);
-    expect(c.appels.length).toBe(2);
+    expect(rp(c)).toBe(2);
     expect(rollenMitRecht("test.recht_1832").length).toBeGreaterThan(0);
     expect(rollenMitRecht("test.recht_0000").length).toBeGreaterThan(0);
   });
   it("② genau 1000 Zeilen: eine dritte, leere Seite beendet sauber", async () => {
     const c = fauxClient(ZEILEN.slice(0, 1000));
     await rechteLaden(c);
-    expect(c.appels.length).toBe(2);
+    expect(rp(c)).toBe(2);
   });
   it("③ ohne Sitzung liest starteRechte nicht als anon (kein 401 vor dem Login)", async () => {
     const c = fauxClient(ZEILEN, { session: null });

@@ -32,7 +32,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import {
-  SCHREIB_BEREICHE, schreibRollen, darfSchreiben, unentziehbar, setSchreibRechteAktuell,
+  SCHREIB_BEREICHE, schreibRollen, darfSchreiben, unentziehbar, setSchreibRechteAktuell, ALLE_PROFILE,
 } from "../../../lib/roles.js";
 import { lnManagementRepository, TANKBELEG_ZUORDNUNG_KEY } from "../../ln/managementRepository.js";
 
@@ -281,9 +281,11 @@ describe("KETTE · le volet « 🛠 Zuordnung » du Leitstand jusqu a la porte",
   });
 
   it("⑮ chaque profil a qui le Leitstand s ouvre (`kann`) peut poser ET defaire a la porte — l ecran ne promet plus ce que la porte refuse", () => {
-    const m = /function KraftstoffFuelView\(props\)\{[\s\S]{0,200}?const kann=\[([^\]]*)\]\.includes\(drole\|\|""\);/.exec(APP);
-    expect(m, "la liste `kann` de KraftstoffFuelView est lisible").toBeTruthy();
-    const kann = m[1].split(",").map((s) => s.trim().replace(/^"|"$/g, ""));
+    // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
+    //  Chaque profil du STANDARD de `kann` tient les deux droits : poser ET défaire.
+    const m = new RegExp("function KraftstoffFuelView\\(props\\)\\{[\\s\\S]{0,200}?" + /const kann=darfSchreiben\("tankbeleg_zuordnung",drole\|\|"",null\)&&darfSchreiben\("dateien",drole\|\|"",null\);/.source).exec(APP);
+    expect(m, "`kann` de KraftstoffFuelView est lisible").toBeTruthy();
+    const kann = ALLE_PROFILE.filter((p) => darfSchreiben("tankbeleg_zuordnung", p, null) && darfSchreiben("dateien", p, null));
     expect(kann).toContain("kraftstoff");
     for (const p of kann) {
       expect(darfSchreiben("tankbeleg_zuordnung", p, null), `${p} pose`).toBe(true);

@@ -16,7 +16,9 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 describe("S022-1 · une ecriture refusee ne laisse plus de traces d un changement qui n a pas eu lieu", () => {
   it("upd attend son ecriture", () => {
     expect(APP).not.toContain("  const upd=(id,f,v)=>{const aktuell=sd.mitarbeiter.find");
-    expect(APP).toContain("  const upd=async(id,f,v)=>{const aktuell=sd.mitarbeiter.find");
+    // 29.10.2026 · K3-FIX-BEISEITE (Koordinator #36 6493588078) : `upd` prüft vorher, ob der Server dieses Feld annimmt
+    //  (fix/beiseite-verweigert, stammGruppeDarf : maDarf / emailDarf) — sonst landete die Schreibung als « verweigert » beiseite.
+    expect(APP).toContain('  const upd=async(id,f,v)=>{if(!(f==="email"?emailDarf:maDarf))return;const aktuell=sd.mitarbeiter.find');
   });
 
   it("elle est gardee, et le refus SORT avant la suite", () => {

@@ -11,7 +11,7 @@
 //  Nommage : `<domaine>.select|write` (droits serveur historiques),
 //  `schreiben.<bereich>`, `ansicht.<vue>`, `lesen.<…>`, `sonder.<nom>`.
 // ============================================================
-import { liveRollen, setRechteZeilen, rechteGeladen, rechteAbonnieren, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
+import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
 import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
 
 export { rechteGeladen, rechteAbonnieren };
@@ -52,8 +52,13 @@ export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.
   // R3.4 · 28.10.2026 (perf login, Staging 3.4) : les pages partent PAR DEUX, en parallèle — la 2e page
   // (au-delà de 1000 lignes) attendait la 1re, un aller-retour de plus sur le chemin du menu (2676–3022 puis 3028–3513 ms).
   const lies = async (ab) => { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1); if (error) throw error; return data || []; };
+  // K3-D2 · 29.10.2026 : le catalogue part EN MÊME TEMPS que la table — un droit du catalogue sans ligne = personne.
+  // Illisible (vieux serveur, refus) : pas de catalogue, comme avant ; jamais un échec de la lecture des droits.
+  const katalog = (async () => { try { const k = []; for (let ab = 0; ; ab += seite) { const { data, error } = await supabase.from("rechte_katalog").select("recht").order("recht").range(ab, ab + seite - 1);
+    if (error) throw error; k.push(...(data || []).map((z) => z && z.recht)); if (!data || data.length < seite) return k; } } catch (e) { console.warn("[rechte] catalogue", e); return null; } })();
   const zeilen = []; for (let ab = 0; ; ab += 2 * seite) { const [a, b] = await Promise.all([lies(ab), lies(ab + seite)]);
     zeilen.push(...a); if (a.length < seite) break; zeilen.push(...b); if (b.length < seite) break; }
+  setRechteKatalog(await katalog);
   return setRechteZeilen(zeilen);
 }
 

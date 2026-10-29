@@ -3194,7 +3194,7 @@ const kv = {
       status: PSA_STATUS_SET.has(b.status) ? b.status : "offen",
       notiz: clean(b.notiz) || null,
     };
-    const alt = b.id && S.psaBestellungen.find((x) => x.id === b.id);
+    const bestRuf = !b.id ? (clean(b.clientRequestId) || null) : null; const gleicherRuf = bestRuf && S.psaBestellungen.find((x) => x && x.clientRequestId === bestRuf); if (gleicherRuf) return gleicherRuf; const alt = b.id && S.psaBestellungen.find((x) => x.id === b.id);   // 29.10.2026 · K4-PLUS — la clef de cet envoi (D-IDEM, forme (a), comme le PSA-Artikel) : mesuré, un double clic posait DEUX Bestellungen (deux montants, deux coûts après « geliefert ») ; même clef → la Bestellung déjà écrite, sans second effet
     // BUGS-947 · S204-8 — LA GARDE NE JUGEAIT QUE LA NOUVELLE DATE : une
     // commande posée dans un mois CLOS pouvait en sortir. Même moitié
     // manquante que S204-1 et S204-6.
@@ -3204,7 +3204,7 @@ const kv = {
     if (alt && alt.status === "geliefert") throw new Error("Gelieferte Bestellung kann nicht geändert werden");
     const neu = alt
       ? { ...alt, ...felder, status: alt.status }
-      : { id: b.id || uid(), ...felder, geliefertAm: null, kostenId: null, createdAt: new Date().toISOString() };
+      : { id: b.id || uid(), ...felder, geliefertAm: null, kostenId: null, clientRequestId: bestRuf, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       psaBestellungen: alt ? S.psaBestellungen.map((x) => (x.id === neu.id ? neu : x)) : [...S.psaBestellungen, neu],

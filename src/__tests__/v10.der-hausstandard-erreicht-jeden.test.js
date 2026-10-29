@@ -147,6 +147,9 @@ describe("③ les trois étages gardent leur ordre", () => {
   it("l'écran du standard reste réservé au master, jamais à isAdmin", () => {
     const i = APP.indexOf('t="ANZEIGE — STANDARD FÜR ALLE"');
     expect(i, "la section du standard doit exister").toBeGreaterThan(0);
-    expect(APP.slice(Math.max(0, i - 120), i)).toContain('drole==="master"');
+    // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ geht vor) : le droit `anzeige.write`
+    //  (Prod : le seul Administrator), standard master — toujours jamais `isAdmin`.
+    expect(APP.slice(Math.max(0, i - 120), i)).toContain('rechtOderStandard("anzeige.write",drole,["master"])');
+    expect(APP.slice(Math.max(0, i - 120), i)).not.toContain("isAdmin");
   });
 });
