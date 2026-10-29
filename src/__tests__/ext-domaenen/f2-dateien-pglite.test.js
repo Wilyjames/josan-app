@@ -125,6 +125,30 @@ describe("K4-F2-DATEIEN · ① Register, Tabelle, Rechte", () => {
       } finally { await db.exec("reset role"); }
     }
   });
+  // PRÜFER-8 (6495383314) : die Tür kv_tabellen_lesen ist security definer und prüft selbst ; die Policy ist
+  // die EINZIGE Sperre beim direkten Select und bei Realtime. `using (true)` muss hier rot werden.
+  it("Lese-Policy = app_state_lesbar(quelle) ; direkter Select : fremde Rolle 0 Zeilen, berechtigte Rolle alle", async () => {
+    for (const t of ["dateien_kv_bleibend", "dateien_kv_eintraege"]) {
+      expect(await q("select cmd, qual from pg_policies where schemaname = 'public' and tablename = $1", [t]), t)
+        .toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+    }
+    // ein Schlüssel, den der Mitarbeiter laut app_state_lesbar nicht lesen darf, master aber schon
+    const lesbar = async (rolle, key) => (await als(rolle, () => q("select public.app_state_lesbar($1) r", [key])))[0].r;
+    let fremd = null;
+    for (const key of ["state:lohnkosten", "state:personalakte", "state:lohnsaetze", "state:lohnkonfig"]) {
+      if (!(await lesbar("mitarbeiter", key)) && (await lesbar("master", key))) { fremd = key; break; }
+    }
+    expect(fremd, "ein für den Mitarbeiter gesperrter Schlüssel").toBeTruthy();
+    for (const t of ["dateien_kv_bleibend", "dateien_kv_eintraege"]) {
+      await q(`insert into public.${t} (quelle, teil, eintrag_id, daten) values ($1, '', 'rls-probe', '{"x": 1}')`, [fremd]);
+      try {
+        expect(await als("mitarbeiter", () => q(`select eintrag_id from public.${t} where eintrag_id = 'rls-probe'`)), `${t} mitarbeiter`).toEqual([]);
+        expect(await als("master", () => q(`select eintrag_id from public.${t} where eintrag_id = 'rls-probe'`)), `${t} master`).toEqual([{ eintrag_id: "rls-probe" }]);
+      } finally {
+        await q(`delete from public.${t} where eintrag_id = 'rls-probe'`);
+      }
+    }
+  });
   it("die Spiegel- und Paritätsfunktionen sind den API-Rollen verschlossen", async () => {
     for (const d of F2) for (const rolle of ["authenticated", "anon"]) {
       expect((await eins(`select has_function_privilege($1, 'public.kvs_${d}(text, text, bigint, text)', 'EXECUTE') r`, [rolle])).r, `${d} ${rolle}`).toBe(false);
