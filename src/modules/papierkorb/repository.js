@@ -25,3 +25,22 @@ export async function papierkorbWiederherstellen(id) {
   if (error) throw error;
   return data || { ok: false };
 }
+
+/** RETEST-355 R5 (29.10.2026) : la porte écrit « wiederhergestellt von … » dans
+ *  la table du journal (event_log). Tant que le Verlauf de ce poste lit encore
+ *  le KV (mode « kv » ou « dual », VERLAUF migre en dernier), cette ligne n'y
+ *  apparaissait pas : seule la suppression se lisait. Hors mode « tables », le
+ *  client pose donc la même ligne au journal qu'il lit ; en « tables » le
+ *  serveur l'a déjà écrite, rien n'est doublé. Domaine : celui de la porte. */
+export const PAPIERKORB_VERLAUF_DOMAENE = (d) =>
+  d === "plan" ? "plan" : d === "ln" ? "ln" : (d === "antraege" || d === "sonstige_antraege") ? "antraege" : "verwaltung";
+
+export async function papierkorbVerlaufNachziehen(roh, was) {
+  if (!roh) return null;
+  const { verlaufModus } = await import("../../lib/verlaufTabelle.js");
+  if (verlaufModus() === "tables") return null;
+  const { logEreignis } = await import("../../lib/verlauf.js");
+  return logEreignis({ domaene: PAPIERKORB_VERLAUF_DOMAENE(roh.domaene), aktion: "papierkorb_wiederhergestellt",
+    ref: roh.id, vorher: "im Papierkorb", nachher: "wiederhergestellt" + (was ? `: ${was}` : ""),
+    grund: roh.grund || null, details: { papierkorb_id: roh.id, domaene: roh.domaene, eintrag_id: roh.eintrag_id || null } });
+}
