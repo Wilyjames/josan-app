@@ -42,7 +42,7 @@ describe("R3.3 P2 · read_from et kv_spiegel en une lecture", () => {
     faux.zeilen = [{ key: "read_from", value: { lohn: "tables", verwaltung: "tables", planung: "kv" } },
       { key: "kv_spiegel", value: { lohnsaetze: "an", stammdaten: "an" } }];
     const { flag } = await frisch();
-    expect(faux.anfragen).toEqual([{ t: "app_config", cols: "key,value", spalte: "key", werte: ["read_from", "kv_spiegel"] }]);
+    expect(faux.anfragen).toEqual([{ t: "app_config", cols: "key,value", spalte: "key", werte: ["read_from", "kv_spiegel", "kollision_spur"] }]);   // 29.10 : + Schalter der Kollisions-Spur, toujours UNE requête
     expect([flag.backendFuer("lohn"), flag.backendFuer("verwaltung"), flag.backendFuer("planung")]).toEqual(["tables", "tables", "kv"]);
     expect(faux.anfragen, "le cache sert la suite").toHaveLength(1);
   });

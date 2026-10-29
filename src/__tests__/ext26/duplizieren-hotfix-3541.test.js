@@ -90,7 +90,7 @@ describe("EXT-26 · 3.5.4.1 · ③ un autre poste a changé la semaine : on ne d
     expect(zweite).toBeGreaterThan(erste);
     expect(erste).toBeLessThan(f.indexOf("if(!await frage({titel:tt(\"Baustellenkasten duplizieren?\")"));
     expect(zweite).toBeGreaterThan(f.indexOf('okLabel:tt("Duplizieren")}))return;'));
-    expect(zweite).toBeLessThan(f.indexOf("mut(w=>{const cp="));
+    expect(zweite).toBeLessThan(f.indexOf("await duplikatAnlegen("));   // K4-DUPLIKAT 29.10.2026 : la première écriture de dupB est maintenant duplikatAnlegen (avant : mut(w=>{const cp=…))
     // 28.10.2026 · EXT-26 3.5.5 — ancre suivie (même décalage, voir ②)
     expect(zweite).toBeLessThan(f.indexOf("const dupGespeichert="));
     expect(f.indexOf("const dupGespeichert=")).toBeGreaterThan(-1);

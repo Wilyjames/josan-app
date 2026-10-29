@@ -45,3 +45,19 @@ export function einladungAnAlteAdresse(acc, m) {
   return !!(acc && !acc.confirmed && acc.aktiv !== false && mailSchluessel(acc.email)
     && mailSchluessel(m && m.email) && !mailGleich(acc.email, m.email));
 }
+
+// ============================================================
+//  29.10.2026 · K4-BUERO-NAME — DAS EINLADUNGS-PANEL HÄNGT NICHT MEHR.
+//  Antwortete `admin-accounts` nicht, blieb « Einladen » unbegrenzt auf « … »
+//  (und die Kontenliste auf « Wird geladen … ») : keine Meldung, kein Knopf.
+//  Die Frist lehnt nach EINLADUNG_FRIST_MS ab — mit `frist: true`, damit das
+//  Panel die Kontenliste neu liest : ist das Konto doch entstanden, zeigt die
+//  Zeile « ⏳ Eingel. » statt einer zweiten Einladung.
+// ============================================================
+export const EINLADUNG_FRIST_MS = 30000;
+export const EINLADUNG_FRIST_TEXT = "Keine Antwort vom Konten-Server in 30 s — die Einladung ist vielleicht trotzdem angekommen. Die Kontenliste wird neu geladen: bitte den Status prüfen, bevor erneut eingeladen wird.";
+export function adminMitFrist(p, ms = EINLADUNG_FRIST_MS, text = EINLADUNG_FRIST_TEXT) {
+  let t;
+  const frist = new Promise((_, nein) => { t = setTimeout(() => { const e = new Error(text); e.frist = true; nein(e); }, ms); });
+  return Promise.race([Promise.resolve(p), frist]).finally(() => clearTimeout(t));
+}
