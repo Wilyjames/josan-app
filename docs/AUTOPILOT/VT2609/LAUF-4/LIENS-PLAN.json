@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-29T11:51:01.479Z",
+ "erzeugtAm": "2026-10-29T12:17:21.969Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -90121,6 +90121,7 @@
     "backupDateiname",
     "backupSpur",
     "dpAvatarId",
+    "kvAusGlocke",
     "liveScheiben",
     "sGet",
     "sammleBackup"
