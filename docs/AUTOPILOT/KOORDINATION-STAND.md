@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 00:34Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 00:50Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -24,7 +24,7 @@ Letzter Lauf: 29.10.2026 00:34Z. Keine Secrets in dieser Datei.
 - 22:00Z **O01 doppelt gebaut:** EXT-52 `d6927fc1e` (#35 6481701318) und K3-WARM `abae207f3` (#35 6481696932). Gemeldet 6481736910. **Erledigt** 22:01Z (6481765939 Punkt 1): Der SW-Precache kommt nicht in 3.5.5, K3-WARM baut nur `NETZ_FRIST_MS`. Den Merge `6550b9742` durch EXT-27 hat der Koordinator um 22:02Z zurückgewiesen (#35 6481790337). EXT-27 hat ihn zurückgenommen (`651232438`).
 - 22:01Z R8 ist zu früh gelaufen, auf Staging lag noch 3.5.4.1. Das Ergebnis zählt nur als Vorher-Stand. Regel: Ein Rn startet nur auf „STAGING FREI 3.5.5 <SHA>“ des Deploy-Agenten und prüft zuerst den Build (#19 6481793281).
 - 23:43Z PRÜFER-4 prüft K3-WARM `baa5c70e4` (#35 6483631014), obwohl K3-WARM gestoppt und die Gegenprobe abgesagt ist (6483405441, 6483557874). Gemeldet 6483649286. **Erledigt** 23:44Z: Die Prüfung zählt als Vorabprüfung für nach 3.5.5, `baa5c70e4` kommt nicht in 3.5.5 ([6483680158](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6483680158)).
-- 00:33Z **SHA für FERTIG uneindeutig:** Kopf ist `35195cdd2` (00:29Z, Koordinator-Sitzung, nicht angekündigt). Prüfung von K3-TRAIN und Migrationsliste beziehen sich auf `696731392` (6484400944). Gemeldet [6484483252](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6484483252). Offen.
+- 00:33Z **SHA für FERTIG uneindeutig:** Kopf ist `35195cdd2` (00:29Z, Koordinator-Sitzung, nicht angekündigt). Prüfung von K3-TRAIN und Migrationsliste beziehen sich auf `696731392` (6484400944). Gemeldet [6484483252](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6484483252). **Erledigt:** Ersatz hat um 00:38Z geklärt, dass es nur eine Testdatei ist (6484576757). Der Koordinator hat den neuen Kopf `96462dfc0` um 00:46Z angekündigt, die Gegenprobe über alle Bänke läuft ([6484710174](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6484710174)).
 
 ## Entscheide (seit Übergabe 20:45Z)
 - 20:38Z EXT-32 P15 (b): A, nicht bauen ([#39 6480138692](https://github.com/Wilyjames/josan-app/pull/39#issuecomment-6480138692)).
@@ -75,7 +75,7 @@ Letzter Lauf: 29.10.2026 00:34Z. Keine Secrets in dieser Datei.
 - Migrationen (Ersatz, 6484400944), **11** in Deploy-Reihenfolge: 311000, 340000, 350000, 350100, 360100, 390000, 390100, 390200, 391000, 400000, 400100 (Präfix `20261030`).
 
 ## Train
-- `ext/train-r355` @ **`35195cdd2`** (00:29Z) ← `696731392` (00:22Z) ← `d6e4528ae` ← Schluss-Kopf `e170be4cc`. Die Nachträge kommen aus der Koordinator-Sitzung. Kein K3-WARM, kein K3-FIX-S03.
+- `ext/train-r355` @ **`96462dfc0`** (00:46Z: 4 Kontroll-Tagesdateien, kein App-Code) ← `35195cdd2` (eine Testdatei) ← `696731392` ← `d6e4528ae` ← Schluss-Kopf `e170be4cc`. Weiter 11 Migrationen. Noch kein FERTIG. Bis 00:49Z kein Push von Konto 2.
 
 ## Zeitplan 3.5.5
 - **Neu** (6482267301): RENDU-Schluss 23:15Z · Schluss-Kopf von K3-TRAIN und 8 Shards ~23:30Z · FERTIG → Staging ~00:00Z · Retest R1–R8 automatisch bis ~00:30Z · Inhaber-OK → Prod ~01:15Z.
