@@ -32,6 +32,8 @@
 //   was ein Bildschirm still noch hält, kommt dabei an den Server.)
 //  ⑥ Quelltext : dupB schreibt die Kopie über `duplikatAnlegen` VOR dem
 //     Nachziehen und VOR dem Bildschirm.
+//  ⑦ B ist langsam : A schreibt GANZ zwischen B's zweiter Frische und B's
+//     Schreibung — hier hält nur die Vorbedingung gegen die RELESENE Woche.
 //
 //  DATEN ERFUNDEN.
 // ============================================================
@@ -145,7 +147,7 @@ async function wocheAnlegen(tag) {
 //  `updateWeek` (App.jsx:2409) = Kopie des Bildschirms, mutieren, planen.
 // ------------------------------------------------------------
 const mutieren = (D, fn) => { const w = klon(D.schirm); fn(w); D.schirm = w; D.file.plane(w.tag, w); };
-function dupB(D, bi, { an, frageMs = 60 }) {
+function dupB(D, bi, { an, frageMs = 60, nachFrage = null }) {
   return im(D, async () => {
     const week = D.schirm;
     const toast = (t, art) => D.toasts.push([art || "ok", t]);
@@ -153,6 +155,7 @@ function dupB(D, bi, { an, frageMs = 60 }) {
     if (!await D.DF.wocheNochFrisch(week)) { toast(D.DF.DUPLIZIEREN_VERALTET, "warn"); return "abgesagt"; }
     await schlaf(frageMs);   // frage({titel:"Baustellenkasten duplizieren?"}) — beide bestätigen
     if (!await D.DF.wocheNochFrisch(week)) { toast(D.DF.DUPLIZIEREN_VERALTET, "warn"); return "abgesagt"; }
+    if (nachFrage) await nachFrage();   // ⑦ : ein langsames Gerät — zwischen zweiter Frische und Schreibung
     const dupVorher = D.DF.kastenKennungen(week);
     const kopieBauen = (quelle) => {
       const cp = klon(quelle);
@@ -216,7 +219,7 @@ function gleichzeitig(tag, an, versatzB = 0) {
     for (const D of [A, B]) await im(D, async () => { mutieren(D, (w) => { w.blocks[0].addr = "Nachspiel " + D.name; }); await D.file.spuelen(); });
     const e = await endstand(tag);
     const sag = (D) => JSON.stringify(D.toasts.map(([art, t]) => art + ":" + String(t).slice(0, 60)));
-    process.stdout.write(`[K4 ${tag} Schalter ${an ? "AN" : "AUS"}${versatzB ? " versetzt " + versatzB + " ms" : ""}] A=${ra} B=${rb} · Server direkt ${JSON.stringify(e0.titel)} · nach Nachspiel ${JSON.stringify(e.titel)} · Kopien ${e.kopien} · Magazine falsch ${e.falsch.length}${e.falsch.length ? " (" + e.falsch.join("; ") + ")" : ""} · Absage sichtbar A=${sichtbareAbsage(A)} B=${sichtbareAbsage(B)} · Meldungen A=${sag(A)} B=${sag(B)}\n`);
+    globalThis.process.stdout.write(`[K4 ${tag} Schalter ${an ? "AN" : "AUS"}${versatzB ? " versetzt " + versatzB + " ms" : ""}] A=${ra} B=${rb} · Server direkt ${JSON.stringify(e0.titel)} · nach Nachspiel ${JSON.stringify(e.titel)} · Kopien ${e.kopien} · Magazine falsch ${e.falsch.length}${e.falsch.length ? " (" + e.falsch.join("; ") + ")" : ""} · Absage sichtbar A=${sichtbareAbsage(A)} B=${sichtbareAbsage(B)} · Meldungen A=${sag(A)} B=${sag(B)}\n`);
     // Nie zwei stille Kopien : genau eine Kopie, und das andere Gerät hat es GESAGT.
     expect(e.kopien).toBe(1);
     expect([ra, rb].filter((r) => r === "dupliziert").length).toBe(1);
@@ -239,7 +242,7 @@ describe("K4-DUPLIKAT-KOLLISION — zwei Geräte duplizieren denselben Kasten", 
     B.schirm = await im(B, () => B.P.planungRepository.readWeek(tag));
     expect(await dupB(B, 1, { an: false })).toBe("dupliziert");
     const e = await endstand(tag);
-    process.stdout.write(`[K4 ${tag} nacheinander] Server ${JSON.stringify(e.titel)} · Magazine falsch ${e.falsch.length}\n`);
+    globalThis.process.stdout.write(`[K4 ${tag} nacheinander] Server ${JSON.stringify(e.titel)} · Magazine falsch ${e.falsch.length}\n`);
     expect(e.titel).toEqual(["Alpha", "Beta", "Beta", "Beta", "Gamma", "Delta"]);
     expect(e.falsch).toEqual([]);
   }, 60000);
@@ -256,6 +259,23 @@ describe("K4-DUPLIKAT-KOLLISION — zwei Geräte duplizieren denselben Kasten", 
   }, 60000);
 
   it("⑤ B bestätigt 150 ms nach A (Schalter AUS)", gleichzeitig("2026-12-28", false, 150), 60000);
+
+  it("⑦ B ist langsam : A schreibt ganz zwischen B's zweiter Frische und B's Schreibung (Schalter AUS)", async () => {
+    const tag = "2027-01-04";
+    await wocheAnlegen(tag);
+    A.toasts.length = 0; B.toasts.length = 0;
+    let ra;
+    const rb = await dupB(B, 1, { an: false, nachFrage: async () => { ra = await dupB(A, 1, { an: false }); await A.file.spuelen(); } });
+    const e0 = await endstand(tag);
+    for (const D of [A, B]) await im(D, async () => { mutieren(D, (w) => { w.blocks[0].addr = "Nachspiel " + D.name; }); await D.file.spuelen(); });
+    const e = await endstand(tag);
+    globalThis.process.stdout.write(`[K4 ${tag} B langsam] A=${ra} B=${rb} · Server direkt ${JSON.stringify(e0.titel)} · nach Nachspiel ${JSON.stringify(e.titel)} · Magazine falsch ${e.falsch.length} · Absage sichtbar B=${sichtbareAbsage(B)}\n`);
+    expect(ra).toBe("dupliziert");
+    expect(rb).toBe("abgesagt");
+    expect(sichtbareAbsage(B)).toBe(true);
+    expect(e.kopien).toBe(1);
+    expect(e.falsch).toEqual([]);
+  }, 60000);
 
   it("⑥ Quelltext : dupB schreibt über duplikatAnlegen, bevor der Bildschirm und die Magazine rücken", () => {
     const app = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");

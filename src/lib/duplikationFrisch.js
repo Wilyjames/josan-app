@@ -99,3 +99,64 @@ export function duplikatGespeichert(tag, bi, vorher, {
     }) || (() => {});
   });
 }
+
+// ------------------------------------------------------------
+//  K4-DUPLIKAT-KOLLISION · 29.10.2026 — DEUX POSTES DUPLIQUENT LE MÊME
+//  KASTEN DANS LA MÊME SECONDE.
+//
+//  MESURÉ (src/__tests__/k4/duplikat-zwei-geraete-pglite.test.js) : les deux
+//  passent `wocheNochFrisch` (rien n'est encore écrit), chacun pose sa copie
+//  à l'écran et décale les magasins ; l'entrepôt de 400 ms écrit ensuite. Le
+//  second se fait refuser par le CAS du serveur (`struktur_geaendert`) — mais
+//  sa copie reste à l'écran et part avec sa saisie suivante, que la fusion
+//  accepte : deux copies, et les LN/contrôles des Kästen suivants décalés
+//  d'un cran de trop ou de trop peu. Ou bien, décalé de 150 ms, la fusion
+//  prend les deux copies sans un mot.
+//
+//  LA RÈGLE : la copie est ÉCRITE avant que l'écran ne la montre et avant que
+//  le moindre magasin ne glisse. L'écriture passe par la porte qui fusionne,
+//  dans sa file, avec une condition jugée contre la semaine RELUE : la suite
+//  des Kästen du serveur doit être celle que l'écran a montrée. La semaine
+//  écrite est la semaine relue plus UNE copie à `pos` (la source est prise
+//  dans la semaine relue, pas dans un écran peut-être en retard). Entre la
+//  relecture et l'écriture, le CAS du serveur (`struktur_geaendert`) tient la
+//  porte : un seul des deux passe, l'autre lit « nichts dupliziert ».
+//  → { ok:true, woche } | { ok:false, grund:"veraltet"|"fehler"|"anders", text, woche? }
+//  `kopieBauen(quelle)` rend le Kasten copié (sids neufs, porte des noms) —
+//  il peut être appelé plus d'une fois (reprise de la file) : la dernière
+//  copie est celle qui est écrite.
+// ------------------------------------------------------------
+export const DUPLIZIEREN_NICHT_GESPEICHERT = "Die Kopie konnte nicht gespeichert werden (keine Verbindung oder keine Berechtigung) — es wurde nichts dupliziert. Bitte neu laden und erneut versuchen.";
+
+export async function duplikatAnlegen(week, bi, pos, kopieBauen, {
+  schreiben = (tag, w, o) => planungRepository.writeWeekZusammengefuehrt(tag, w, o),
+} = {}) {
+  const vorher = kastenKennungen(week);
+  let kopie = null;
+  const mitKopie = (w) => {
+    const n = JSON.parse(JSON.stringify(w));
+    n.blocks = (n.blocks || []).slice();
+    kopie = kopieBauen(n.blocks[bi]);
+    n.blocks.splice(pos, 0, kopie);
+    return n;
+  };
+  // Une semaine que le magasin ne porte pas encore n'a rien à contredire
+  // (même règle que `wocheNochFrisch`) : la copie part sur la semaine de l'écran.
+  const ausServer = (server) => {
+    if (!server) return mitKopie(week);
+    return JSON.stringify(kastenKennungen(server)) === JSON.stringify(vorher) ? mitKopie(server) : null;
+  };
+  let r;
+  try { r = await schreiben(week.tag, week, { ausServer }); }
+  catch (e) {
+    if (e && e.code === "struktur_geaendert") return { ok: false, grund: "veraltet", text: DUPLIZIEREN_VERALTET };
+    return { ok: false, grund: "fehler", text: DUPLIZIEREN_NICHT_GESPEICHERT, fehler: e };
+  }
+  if (!r || r.abgelehnt || !r.woche) return { ok: false, grund: "veraltet", text: DUPLIZIEREN_VERALTET };
+  // Écrite — et telle qu'annoncée ? L'ancienne suite, plus CETTE copie à `pos`.
+  const soll = vorher.slice(); soll.splice(pos, 0, kastenKennungen({ blocks: [kopie] })[0]);
+  if (JSON.stringify(kastenKennungen(r.woche)) !== JSON.stringify(soll)) {
+    return { ok: false, grund: "anders", text: DUPLIKAT_NICHT_NACHGEZOGEN, woche: r.woche };
+  }
+  return { ok: true, woche: r.woche };
+}

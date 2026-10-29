@@ -930,7 +930,7 @@ const _planungRepositoryRoh = {
   //  suppression de ma part. L'appelant DOIT donc reposer `woche` dans son
   //  état dès qu'elle revient. C'est écrit ici, et le banc le mesure.
   // ------------------------------------------------------------
-  async writeWeekZusammengefuehrt(tag, week) {
+  async writeWeekZusammengefuehrt(tag, week, { ausServer = null } = {}) {   // K4-DUPLIKAT 29.10.2026 : `ausServer(server)` bâtit MA semaine DANS la file, à partir de la semaine relue (base = elle), ou rend null → refus, rien n'est écrit (duplikationFrisch.duplikatAnlegen)
     // Le droit AVANT tout, et c'est la MÊME serrure que `writeWeek` (elle
     // connaît la colonne LN et la colonne Material, qu'un domaine ne sait pas
     // dire) : une porte qui fusionne ne doit pas être une porte plus large.
@@ -944,21 +944,21 @@ const _planungRepositoryRoh = {
     const basis = planBasis(tag);
     // SANS BASE DE CONFIANCE, PAS DE FUSION. n°428 : une page périmée ne
     // réécrit pas sans condition — et la condition, c'est la base.
-    if (!basis) {
+    if (!basis && !ausServer) {   // K4-DUPLIKAT : avec `ausServer`, la condition EST la relecture
       const geschrieben = await wocheSchreiben(tag, week, "server");
       return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: kvHinweise(tag) };
     }
     return sSeriell("plan:week:" + tag, async () => {
-      const server = await this.readWeek(tag);
+      const server = await this.readWeek(tag); const meins = ausServer ? ausServer(server) : week; if (!meins) { basisZurueck(tag, basis); return { gespeichert: false, zusammengefuehrt: false, abgelehnt: true, woche: null, uebernommen: [], konflikte: [], hinweise: [] }; }   // K4-DUPLIKAT : deux postes dupliquent → le second ne fusionne pas sa copie par-dessus celle de l'autre
       // Le second enregistrement qui ne change rien ne part pas : il ne ferait
       // que consommer une version et réveiller le CAS du voisin (K1690).
       // Wortlaut 410 ① : les dates des Schichten sortent de la comparaison.
       // ABW-PLAN-CHAMPS-PERDUS-01 : une lecture NON rapprochée ne prouve rien.
-      const unveraendert = !_kvOffen.has(tag) && gleichwertig(ohneStand(server), ohneStand(week));
+      const unveraendert = !_kvOffen.has(tag) && gleichwertig(ohneStand(server), ohneStand(meins));
       if (unveraendert) {
         return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, woche: server, uebernommen: [], konflikte: [], hinweise: [] };
       }
-      const f = planZusammenfuehren(ohneStand(basis), ohneStand(week), ohneStand(server));
+      const f = planZusammenfuehren(ohneStand(ausServer ? server : basis), ohneStand(meins), ohneStand(server));
       let geschrieben;
       try { geschrieben = await wocheSchreiben(tag, f.ergebnis, server); }   // R34 · R1′ : le droit contre la MÊME semaine que la fusion
       catch (e) { basisZurueck(tag, basis); throw e; }
@@ -966,7 +966,7 @@ const _planungRepositoryRoh = {
       // LA TRACE, seulement quand il s'est VRAIMENT passé quelque chose entre
       // deux personnes : une semaine enregistrée sans que le serveur ait bougé
       // ne raconte rien (le journal se remplirait toutes les 400 ms de frappe).
-      if (!gleichwertig(ohneStand(server), ohneStand(basis))) {
+      if (basis && !gleichwertig(ohneStand(server), ohneStand(basis))) {
         try {
           await logEreignis({
             domaene: "plan", aktion: "plan_zusammengefuehrt", ref: tag,
