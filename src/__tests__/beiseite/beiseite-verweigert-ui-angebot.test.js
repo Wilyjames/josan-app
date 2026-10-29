@@ -117,6 +117,29 @@ describe("①b app:stammdaten, Gruppe « kraftstoff » — FuelSec und Kraftstof
   });
 });
 
+describe("①c Kraftstoff-Abzeichen der Seitenleiste — dieselbe Frage an die Rechte-Tabelle", () => {
+  //  Das Abzeichen zählt, was die Rolle Kraftstoff BEARBEITEN muss (Anfragen eingereicht, Belege zu
+  //  prüfen ; kraftstoff/hooks.js useLeitstandBadge). Bisher fest an ["master","chefin","kraftstoff"] :
+  //  wem der Inhaber `kraftstoff.bearbeiten` gibt oder nimmt, dessen Abzeichen folgte nicht.
+  const zeile = () => APP.split("\n").find((l) => l.includes("const kfBadge=useLeitstandBadge(")) || "";
+  it("keine feste Rollenprüfung mehr (die Liste bleibt nur als Standard von rechtOderStandard)", () => {
+    expect(zeile()).not.toContain('["master","chefin","kraftstoff"].includes(');
+  });
+  it("das Abzeichen fragt `kraftstoff.bearbeiten` über rechtOderStandard, mit dem bisherigen Standard", () => {
+    expect(zeile()).toContain('const kfBadge=useLeitstandBadge(allow.includes("fuel")&&rechtOderStandard("kraftstoff.bearbeiten",drole||"",["master","chefin","kraftstoff"]));');
+  });
+  it("die Tabelle entscheidet : Fuhrpark mit dem Recht ja, Kraftstoff ohne es nein", async () => {
+    const RS = await import("../../lib/rechteSpeicher.js");
+    const STD = ["master", "chefin", "kraftstoff"];
+    try {
+      expect(RS.rechtOderStandard("kraftstoff.bearbeiten", "kraftstoff", STD), "Standard ohne Tabelle").toBe(true);
+      RS.setRechteZeilen([{ rolle: "administrator", permission: "kraftstoff.bearbeiten" }, { rolle: "fuhrpark", permission: "kraftstoff.bearbeiten" }]);
+      expect(RS.rechtOderStandard("kraftstoff.bearbeiten", "kraftstoff", STD)).toBe(false);
+      expect(RS.rechtOderStandard("kraftstoff.bearbeiten", "fuhrpark", STD)).toBe(true);
+    } finally { RS.setRechteZeilen([]); }
+  });
+});
+
 describe("② state:notifv2 — « Erinnerung » nur, wo der Server die Frist annimmt", () => {
   const ma = { art: "ma", id: "anna-a", kontoId: "k-anna" };
   const dispo = { art: "dispo", drole: "einsatzleiter" };
