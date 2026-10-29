@@ -99,6 +99,12 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 09:11Z (Storage-Kadenz 5 min):**
+  - **NEUE KOMMUNIKATION (Inhaber-Wunsch, zu langsam bisher):** Ab jetzt holt sich jeder Konto-3/4-Agent seine Aufträge **selbst** per Monitor-Werkzeug auf #36/#20/#43, statt über Ersatz weiterzugeben ([#20 6492591062](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6492591062)). RELAIS-Rolle (Kreuzungen, Stand-Datei) bleibt unverändert.
+  - **kaskaden-Frage jetzt Priorität 1 für K3-STORAGE**, ausdrücklich zugewiesen ([#20 6492572997](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6492572997)), RELAIS-Erinnerung 6492593657 um 09:09Z. **Noch unbeantwortet.** Prod bleibt angehalten.
+  - **Prod-SYNC** (#20 6492463766): S1, A, B, C live, 9/13 tables. Paket D: kv4 in Prod abgeglichen (conf2 94/94, conf 55/55, kaskade_journal 11/11, material 26/26), Lese-Umstellung der 4 läuft. Migration `20261031020000` bleibt in Prod angehalten bis kaskaden-Frage geklärt.
+  - **K3-FIX-BEISEITE:** `e444bd76a` (Kraftstoff-Felder über Rechte-Tabelle), PRÜFER-4-Gegenprobe läuft sofort. Zwei weitere feste Rollenbindungen (`App.jsx:14985`, `:4355`) zum Umstellen freigegeben.
+  - **K3-KOLLISION-SPUR RENDU** `99d4dbc3a`: Migrationsnummer falsch (vor S1-Migrationen) — Korrektur auf `20261031090000` angewiesen, eigener Bereich `0900xx`.
 - **Stand 08:56Z (Storage-Kadenz 5 min):**
   - **OFFEN, wichtig:** Migration `20261031020000` (Paket D, Schritt 1) auf Staging zeigt bei `kaskaden` ein unerwartetes Ergebnis: vorher kv 12/tab 19/fehlt 0/abw 0, **nachher kv 21/tab 19/fehlt 8/abweichend 1** ([#36 6492194091](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6492194091)). **Prod ist angehalten, Migration dort noch nicht eingespielt.** Frage an K3-STORAGE (PRÜFER-4 liest mit): Historien-Abgleich danach, ist fehlt/abweichend auf Staging erwartet, Risiko für kv4/KV? Antwort offen.
   - D2-K1-Fix `5d69867cf` angenommen.
