@@ -13,6 +13,11 @@
 //   Seite ; den Schalter read_from.verlauf und ob die Zeile read_from existiert ;
 //   LUECKE_GESPERRT = Lücke, deren id event_idempotenz schon kennt (die
 //   Übernahme überspringt sie, ein zweiter Lauf hilft nicht).
+// · Übernahme vorhergesagt (K4-VERLAUF-TROCKEN, #43 6501959058) : KV-Einträge,
+//   deren id event_idempotenz noch nicht kennt — uebernahme_trocken_neu je
+//   VORKOMMEN (= „neu“ von verlauf_uebernahme_aus_kv(false)), uebernahme_neu je
+//   id (= „neu“ von (true)), uebernahme_doppelt = Differenz (gehen beim Anwenden
+//   nach dem ersten Insert in „bereits“). Kein Einfluss auf das Urteil.
 // · Urteil : GLEICH (Exit 0) wenn Lücke = 0 und Tabelle ohne Doppel ;
 //   sonst DOPPELT / LUECKE_GESPERRT / LUECKE (Exit 4). Lesefehler : Exit 3, KEIN Urteil.
 // · Zugang : fremde/fehlende Ref → Exit 2 ; Prod ohne --nur-lesen-prod → Exit 2 ;
@@ -36,7 +41,8 @@ export const PARITAET = `with t as (
   k as (select x ->> 'id' as id, x ->> 'ts' as ts from t, jsonb_array_elements(t.l) x
          where t.l is not null and (x ->> 'id') ~ ${ID_OK}),
   e as (select substring(idempotenz_key from 9) as id, am from public.event_log
-         where quelle_key = 'verlauf' and idempotenz_key like 'verlauf:%')
+         where quelle_key = 'verlauf' and idempotenz_key like 'verlauf:%'),
+  o as (select k.id from k where not exists (select 1 from public.event_idempotenz i where i.idempotenz_key = 'verlauf:' || k.id))
   select (select count(*) from k)::bigint kv_eintraege,
          (select count(distinct id) from k)::bigint kv_ids,
          (select count(*) - count(distinct id) from k)::bigint kv_doppelt,
@@ -46,6 +52,9 @@ export const PARITAET = `with t as (
          (select count(distinct k.id) from k where not exists (select 1 from e where e.id = k.id)
             and exists (select 1 from public.event_idempotenz i where i.idempotenz_key = 'verlauf:' || k.id))::bigint luecke_gesperrt,
          (select count(distinct e.id) from e where not exists (select 1 from k where k.id = e.id))::bigint nur_tabelle,
+         (select count(*) from o)::bigint uebernahme_trocken_neu,
+         (select count(distinct id) from o)::bigint uebernahme_neu,
+         (select count(*) - count(distinct id) from o)::bigint uebernahme_doppelt,
          (select max(ts) from k) kv_letzter_ts,
          (select to_char(max(am) at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') from e) tab_letzter_am,
          coalesce((select value ->> 'verlauf' from public.app_config where key = 'read_from'), 'kv') read_from_verlauf,

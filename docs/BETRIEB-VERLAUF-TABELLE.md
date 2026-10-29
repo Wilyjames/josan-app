@@ -98,8 +98,9 @@ select public.verlauf_uebernahme_aus_kv(true);
 Nachher:
 ```sql
 select public.verlauf_uebernahme_aus_kv(false);       -- erwartet: "neu": 0
-select count(*) from public.event_log where quelle_key = 'verlauf';   -- vorher + X
+select count(*) from public.event_log where quelle_key = 'verlauf';   -- vorher + "neu" des Anwendens
 ```
+Der Trockenlauf zählt `neu` je Vorkommen, das Anwenden je id: steht eine id in mehreren `state:eventlog*`-Zeilen, ist das `neu` des Anwendens kleiner als X, die Differenz steht in `bereits` (Lesart und Vorhersage: `docs/schalter/verlauf.md`, „Lesart der Übernahme-Zahlen“).
 
 Rückweg: nicht nötig. Der KV bleibt unverändert, und die Tabelle wird im kv-Modus nicht gelesen.
 

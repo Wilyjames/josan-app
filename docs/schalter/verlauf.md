@@ -33,7 +33,18 @@ Exit-Codes kurz: eine Lücke ist **4**, nicht 3.
 
 Zugang: `SUPABASE_ACCESS_TOKEN` aus der Umgebung (nie ausgeben). Exit-Codes: `0` GLEICH · `4` LUECKE oder DOPPELT · `3` Lesefehler (kein Urteil) · `2` fremde Ref oder Prod ohne `--nur-lesen-prod` · `1` kein Jeton. Exit 2/1 kommen vor jedem Netzaufruf. Jede Abfrage läuft in `begin transaction read only … rollback` mit `read_only: true` und durch die Wache `nurLesend`.
 
-Ausgabe (JSON, nur Zähler): `kv_eintraege`, `kv_ids`, `kv_doppelt` (gleiche id mehrfach im KV), `tab_zeilen`, `tab_doppelt`, `luecke` (KV-id ohne Zeile in `event_log`), `luecke_gesperrt` (davon: id steht schon in `event_idempotenz` — die Übernahme überspringt sie, ein weiterer Lauf hilft **nicht**), `nur_tabelle` (nur in der Tabelle), `kv_letzter_ts`, `tab_letzter_am`, `read_from_verlauf`, `read_from_zeile` (gibt es die Zeile `read_from` in `app_config`?), `urteil` (`GLEICH` \| `LUECKE` \| `LUECKE_GESPERRT` \| `DOPPELT`).
+Ausgabe (JSON, nur Zähler): `kv_eintraege`, `kv_ids`, `kv_doppelt` (gleiche id mehrfach im KV), `tab_zeilen`, `tab_doppelt`, `luecke` (KV-id ohne Zeile in `event_log`), `luecke_gesperrt` (davon: id steht schon in `event_idempotenz` — die Übernahme überspringt sie, ein weiterer Lauf hilft **nicht**), `nur_tabelle` (nur in der Tabelle), `uebernahme_trocken_neu` / `uebernahme_neu` / `uebernahme_doppelt` (Vorhersage für die Übernahme, siehe „Lesart der Übernahme-Zahlen“), `kv_letzter_ts`, `tab_letzter_am`, `read_from_verlauf`, `read_from_zeile` (gibt es die Zeile `read_from` in `app_config`?), `urteil` (`GLEICH` \| `LUECKE` \| `LUECKE_GESPERRT` \| `DOPPELT`).
+
+## Lesart der Übernahme-Zahlen (Trockenlauf ≠ Anwenden bei doppelten ids)
+
+Befund Prod 29.10. (#43 6501959058), nachgestellt in `src/__tests__/k4/k4-verlauf-trocken-doppelt-pglite.test.js`: Trockenlauf `neu 273`, Anwenden `neu 185`, danach `neu 0`; die Differenz 88 = Anstieg von `bereits`. **Kein Fehler**, so zählt die Funktion:
+
+- `verlauf_uebernahme_aus_kv(false)` zählt `neu` **je Vorkommen**: jeder KV-Eintrag, dessen id `event_idempotenz` noch nicht kennt, zählt einmal, auch wenn dieselbe id in mehreren `state:eventlog*`-Zeilen (oder zweimal in einer) steht. Der Trockenlauf schreibt keinen Schlüssel, also sieht er das zweite Vorkommen nicht als „bereits“.
+- `verlauf_uebernahme_aus_kv(true)` setzt beim ersten Vorkommen den Schlüssel `verlauf:<id>` und fügt **eine** Zeile ein; jedes weitere Vorkommen derselben id zählt danach als `bereits`. `neu` beim Anwenden = Zahl der **ids**.
+- Also: `neu(trocken) − neu(anwenden) = bereits(anwenden) − bereits(trocken) = uebernahme_doppelt`. Je id genau eine Zeile; `uebernommen_aus` nennt die KV-Zeile, aus der das erste Vorkommen kam.
+- `uebernahme_doppelt` ist **nicht** `kv_doppelt`: `kv_doppelt` zählt alle Doppel im KV, auch die von ids, die schon übernommen sind (die zählen in keinem `neu`). Nur wenn alle doppelten ids noch offen sind, sind beide gleich. Nach dem Anwenden bleibt `kv_doppelt` stehen, `uebernahme_doppelt` ist 0.
+- Vorhersage **vor** dem Anwenden: das Prüf-Skript zeigt `uebernahme_trocken_neu` (= `neu` des Trockenlaufs) und `uebernahme_neu` (= `neu` beim Anwenden, so viele Zeilen kommen in `event_log` dazu). Schreiben in `dual` Clients während des Laufs, können beide um diese Einträge wachsen.
+- Maßgeblich für „vollständig“ bleibt die Parität: `urteil = GLEICH`, `luecke = 0`, `tab_doppelt = 0`, und danach Trockenlauf `neu 0`.
 
 ## Regeln für jeden Schalter-Befehl
 
@@ -59,10 +70,11 @@ Ausgabe (JSON, nur Zähler): `kv_eintraege`, `kv_ids`, `kv_doppelt` (gleiche id 
 - **Vorbedingung:** Schritt 0 gelaufen; Sicherung aller `state:eventlog*`-Zeilen aus `app_state` (Backup-Lauf/Export) liegt vor.
 - **Befehl (SQL-Editor, Eigentümer):**
   ```sql
-  select public.verlauf_uebernahme_aus_kv(false);   -- trocken: "neu" = erwartete Zeilen
-  select public.verlauf_uebernahme_aus_kv(true);    -- anwenden
+  select public.verlauf_uebernahme_aus_kv(false);   -- trocken: "neu" je Vorkommen (= uebernahme_trocken_neu)
+  select public.verlauf_uebernahme_aus_kv(true);    -- anwenden: "neu" je id (= uebernahme_neu), Doppel in "bereits"
   select public.verlauf_uebernahme_aus_kv(false);   -- erwartet: "neu": 0
   ```
+- **Erwartet:** `neu(trocken) − neu(anwenden) = uebernahme_doppelt` aus dem Prüf-Skript vorher (siehe „Lesart“); eine Differenz allein ist kein Grund anzuhalten.
 - **Parität danach (Prüf-Skript):** `urteil = GLEICH`, `luecke = 0`, `tab_doppelt = 0`. `ohne_id`-Einträge (Zähler, fremde Form) werden bewusst nicht übernommen: Zahl aus der Rückgabe von `verlauf_uebernahme_aus_kv(false)` notieren (nach Schritt 3 nicht mehr sichtbar).
 - **Bei `LUECKE_GESPERRT`:** anhalten (siehe Regeln oben).
 - **Rückweg:** keiner nötig. Der KV bleibt unverändert, die Tabelle wird in `kv`/`dual` nicht gelesen. (Nur wenn ausdrücklich gewollt: `delete from public.event_log where quelle_key = 'verlauf' and payload ? 'uebernommen_aus';` plus die zugehörigen `event_idempotenz`-Schlüssel — **Datenverlust-Frage an den Koordinator**, nicht ohne OK.)
