@@ -99,6 +99,10 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 05:27Z:**
+  - **3.5.5 IST LIVE** auf Prod, `de20c45fb`, Client `index-CaC1xiJ8.js`, ~05:08Z. 11 Migrationen angewendet, Regel (ii) vom Inhaber bestätigt (#19 6488599681, [#20 6488609849](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6488609849)). Die Sperre ist aufgehoben. Liste nach 3.5.5: jeder Punkt braucht ein eigenes Inhaber-OK.
+  - **Punkt 1 Storage S1:** **K3-STORAGE** `session_01CJuqpkwMEZNqgQQtVUBxKD` (Konto 3), Zweig `ext/storage-s1` von `de20c45fb`. Auftrag [#36 6488691272](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6488691272), RENDU auf #36. Gegenprobe macht PRÜFER-4 (archiviert, wird zum RENDU geholt). Nur S1, Standard AUS (#20 6488691550, 6488764758).
+  - Kreuzung: R2-Nachlauf um 05:21Z nach dem Retest-Ende, nur lesend. Gemeldet [6488779796](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6488779796). Offen.
 - **Stand 05:09Z:**
   - Beleg 8/8 für FERTIG `de20c45fb` nachgereicht ([#20 6488288100](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6488288100)): 2/8 allein 2× grün (Last-Flake), 5/8 lokal 455/455. 6488272176 **erledigt**.
   - R1 und R7 Nachlauf auf `DZI0GDk5` grün (#19 6488287033, 6488298541). Retest R1–R8 abgeschlossen (#19 6488315023).
@@ -123,4 +127,4 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
   - Nachläufe auf `DWUcNFue`: R1 überwiegend grün, Stundenlohn mit „gilt ab“ ok (#19 6487032102). R5-Nachlauf auf #19 6487032715.
 
 ## Zeitplan 3.5.5
-- Staging 3.5.5 `de20c45fb` seit 04:43Z. Retest R1–R8 abgeschlossen 04:55Z. Prod-Deploy läuft seit 05:06Z, Meldung des Deploy-Agenten steht aus.
+- **Prod 3.5.5 `de20c45fb` live seit ~05:08Z.** Danach Liste nach 3.5.5, Punkt 1 (Storage S1) läuft seit 05:25Z.
