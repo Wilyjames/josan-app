@@ -99,6 +99,13 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 07:59Z (Storage-Kadenz 5 min):**
+  - **PRÜFER-4 GRÜN für Fix `c845f8548`** ([#36 6491132409](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6491132409)). Deploy-Agent baut Staging neu.
+  - **Retest `dual` auf Staging GRÜN**, Build `c845f8548` = `index-_5upTyiX.js` ([#36 6491236017](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6491236017)): 16/16 ohne Wiederholen, 0 Abweichungen. Als Nächstes legt der Deploy-Agent dem Inhaber Prod `dateien_file=dual` vor.
+  - **Kollisions-Messung (Inhaber-Wunsch):** erste Prod-Zahlen (nur lesend, 7 Tage): 4309 automatisch zusammengeführt (kein Verlust), 706 Kollisions-Abbrüche ohne Verlust, 4 `beiseitegelegt` wegen `verweigert` (Rechte, nicht Kollision), 3 davon offen.
+  - **Aufteilung:** Neuer Agent **K3-FIX-BEISEITE** (Fable 5.1, von Ersatz gestartet) auf `fix/beiseite-verweigert` behebt `beiseitegelegt`/`verweigert`, RENDU auf #36, Gegenprobe PRÜFER-4. **K3-STORAGE** bleibt bei den PRÜFER-4-Nachträgen auf `ext/storage-s1` und der Kollisions-Messung auf `ext/kollision-messung` (Punkt 3, `beiseitegelegt` je Schlüssel/Grund).
+  - **Neue Regel:** Jede Migration, die `role_permissions` berührt, geht immer durch PRÜFER-4.
+  - Koordinator-Sync an Ersatz/RELAIS auf #20 ([6491225884](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6491225884)): keine ÜBERGABE, führt weiter.
 - **Stand 07:48Z:**
   - **Ursache belegt:** CDN-Cache (`cf-cache-status: HIT`), `download()` liefert nach Überschreiben bis zu 6× das alte Objekt ([#36 6490911203](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490911203)).
   - **Fix** auf `ext/storage-s1` @ **`c845f8548`** (ein Commit auf `510fd6a06`): `dateienSpeicher.js` signiert bei Wechsel der Empreinte neu. `kv` und `dual` sonst unberührt.
