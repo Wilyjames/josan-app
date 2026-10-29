@@ -80,7 +80,7 @@ import { schreibFehlerText } from "../../../lib/storage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
+import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
 import { LNW_TYPEN } from "../../../lib/lnwVordruck.js";
 import { registerRepository } from "../../datencenter/registerRepository.js";
 import { lnPostfachRepository, LN_POSTFACH_QK, LN_POSTFACH_STAND_QK } from "../postfachRepository.js";
@@ -172,7 +172,7 @@ export default function LnPostfach({
   // jamais « LN-Management » inscrit comme l'auteur d'une décision.
   const wer = akteurPerson(akteur) || akteurPerson(verlaufAkteur()) || null;
 
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  const dokQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js) — postfachRechnen ne lit que la tête
   const kwQ = useQuery({ queryKey: LN_POSTFACH_QK, queryFn: () => lnPostfachRepository.list() });
   const standQ = useQuery({ queryKey: LN_POSTFACH_STAND_QK, queryFn: () => lnPostfachRepository.stand() });
   const zeigerQ = useQuery({ queryKey: LN_ZEIGER_QK, queryFn: () => registerRepository.zeiger() });

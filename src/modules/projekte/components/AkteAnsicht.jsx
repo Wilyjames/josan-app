@@ -49,7 +49,7 @@ import {
 } from "../../../lib/akte.js";
 import { postfachDerGruppe, checklisteAbgleich, ABGLEICH, CHECKLISTE_VORLAGE } from "../../../lib/checkliste.js";
 import { KONTROLLE_VORLAGE_ID } from "../../../lib/kontrolle.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
+import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // K3-SCHALTER-D2 : la liste des documents (têtes sous tables)
 import { offenePflicht, Z_UNTERSCHRIEBEN } from "../../../lib/dokument/objekt.js";
 import { sGet, frischGelesen } from "../../../lib/storage.js";
 import { qualisAusLesung } from "../../../lib/qualisStand.js";
@@ -182,7 +182,7 @@ export default function AkteAnsicht({
   // Le registre des dossiers. `state:akten` ne porte que les ENTRÉES ; le
   // compteur vit ailleurs, et `aktenRegisterAus` les recoud.
   const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  const dokQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js)
   const zaehlerQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
 
   const register = useMemo(

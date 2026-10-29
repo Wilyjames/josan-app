@@ -90,7 +90,7 @@ import { sha256VonDatenUrl } from "./empreinte.js";
 // (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
 // à porter le gabarit pour que les quatre vérifications du §3.3 aient lieu.
 // Aucun cycle : `gabarite.js` ne lit ni cette porte ni le magasin.
-import { gabaritFuerDokument } from "./gabarite.js";
+import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument } from "./kopfWache.js";
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht, istProfil } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -616,7 +616,7 @@ const _ablageRoh = {
     const altNorm = alt ? normDokument(alt) : null;
     if (altNorm && altNorm.unterschriften.length) {
       return { refus: refus("inhalt_unterschrieben", { unterschriften: altNorm.unterschriften.length }) };
-    }
+    } if (kopfStattDokument(d, altNorm)) return { refus: refus("nur_kopf") };   // K3-SCHALTER-D2 : une tête (tables, listenLeser.js) n'écrase jamais la fiche — kopfWache.js
     // 01.10.2026 · §3.3 — `speichern` REMPLACE la fiche entière : c'est bien
     // « une modification ultérieure du brouillon », et elle retire donc la
     // libération comme `korrigieren` le fait. Ne le faire que dans
