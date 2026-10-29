@@ -89,11 +89,13 @@ async function rolle(browser, db, port, konto, nr) {
     await modusWaehlen(page, "stunden");
     await feld(page, "Stundenlohn (€/h)").fill("20");
     await feld(page, "Soll Tag (h)").fill("8");
-    await knopf(page, "Anlegen", FORM);
+    const t0 = Date.now(); await knopf(page, "Anlegen", FORM);
+    const knopfText = await page.evaluate((f) => [...document.querySelectorAll(`${f} button`)].map((b) => b.innerText.trim()).find((t) => /Speichert/.test(t)) || "", FORM);
+    const zuNach = await page.waitForFunction((f) => !document.querySelector(f), FORM, { timeout: 6000, polling: 100 }).then(() => Date.now() - t0, () => null);   // K3-FIX-BUERO (d) : Ziel ≤ 6 s
     const toasts = await sammeln(page, 3000); await ruhig();
     const me = { ...(await meldungen(page)), toasts };
-    schritt(`${nr}①`, `${konto.drole} : Anlegen mit Stundenlohn → Formular zu, Toast nennt « gilt ab ${AB} »`, !me.formOffen && !me.alert.length && me.toasts.some((t) => /angelegt/.test(t) && t.includes(AB)),
-      `Form ${me.formOffen ? "OFFEN" : "zu"} · Toast ${me.toasts.join(" / ") || "—"} · alert ${me.alert.join(" / ") || "—"}`);
+    schritt(`${nr}①`, `${konto.drole} : Anlegen mit Stundenlohn → Formular zu in ≤ 6 s, Toast nennt « gilt ab ${AB} »`, zuNach != null && !me.formOffen && !me.alert.length && me.toasts.some((t) => /angelegt/.test(t) && t.includes(AB)),
+      `zu nach ${zuNach == null ? "> 6000" : zuNach} ms (Knopf « ${knopfText || "—"} ») · Form ${me.formOffen ? "OFFEN" : "zu"} · Toast ${me.toasts.join(" / ") || "—"} · alert ${me.alert.join(" / ") || "—"}`);
 
     await page.reload(); await page.waitForSelector("[data-view]", { timeout: 120000 }); await ruhig();
     await bueroOeffnen(page); await ruhig();

@@ -23,7 +23,7 @@ export { ficheAendern };
 import { geschlosseneMonate } from "../abschluss/logic.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { bueroRepository } from "./buero.js";
-import { lohnRepository } from "./repository.js"; import { konditionFehler, konditionSchluessel, konditionenNorm, konditionenAngewandt } from "./konditionen.js"; import { grundlohnAm } from "../../lib/lohn.js";
+import { lohnRepository } from "./repository.js"; import { konditionFehler, konditionSchluessel, konditionenNorm, konditionenAngewandt, geschlosseneFuerBueroMa } from "./konditionen.js"; import { grundlohnAm } from "../../lib/lohn.js";
 
 // Die Felder der Büro-Fiche (Nachtrag 7, Inhaber 09:30Z) : Name, Personalnummer
 // (= DATEV-PNr., EXT-06-Prüfung), Telefon, Funktion im Büro (Freitext, Vorschlag
@@ -175,8 +175,9 @@ export const KONDITION_RECHT_FEHLT = "Konditionen nur mit dem Recht „Büro-Stu
 // ------------------------------------------------------------
 //  DIE GESCHLOSSENEN LOHNMONATE — Baustelle (Monatsabschluss) UND Büro.
 // ------------------------------------------------------------
-export async function geschlosseneLohnmonate() {
+export async function geschlosseneLohnmonate(maId = null) {
   const [bau, buero] = await Promise.all([abschlussRepository.list(), bueroRepository.abschluesse()]);
+  if (maId != null) return geschlosseneFuerBueroMa(bau, buero, maId);   // K3-FIX-BUERO (ii) : für eine Büro-Person nur die Monate, die ihre Zahl tragen
   const b = Object.entries(buero || {}).filter(([, r]) => r && r.status !== "offen").map(([m]) => m);
   return [...new Set([...geschlosseneMonate(bau), ...b])].sort();
 }
@@ -196,6 +197,8 @@ export async function einsatzbereichSetzen({ sd, maId, ziel, ab = heuteIso(), mu
   return { ok: true, vorher: u.vorher, nachher: u.nachher };
 }
 
+// K3-FIX-BUERO (d) · 29.10.2026 (Koordinator #20 6487502757) : Journal und Glocke als NEBENWEG — abgeschickt, nicht abgewartet ; ein Fehler dort bricht die Geste nie ab.
+const nebenweg = (f) => { try { Promise.resolve(f()).catch((e) => console.warn("[büro-nebenweg]", e)); } catch (e) { console.warn("[büro-nebenweg]", e); } };
 const zahl = (v) => { const n = Number(String(v ?? "").replace(",", ".")); return Number.isFinite(n) && n > 0 ? n : null; };
 
 /** Die Konditionen eines Büro-MA aus dem Formular : `{modus, fixgehalt, stundenlohn,
@@ -212,13 +215,13 @@ export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), ak
   if (!darfBueroKonditionen(drole, schreibRechte)) throw new Error(tt(KONDITION_RECHT_FEHLT));
   const f = bueroKonditionFehler(k);
   if (f) throw new Error(f);
-  const modus = k.modus === "fix" ? "fix" : "stunden"; ab = await bueroKonditionAb(ab);   // R355 (6, Koordinator 6477917299) : auch beim Bearbeiten ab dem ersten offenen Lohnmonat — ein geschlossener Monat wird nie berührt
+  const modus = k.modus === "fix" ? "fix" : "stunden"; ab = await bueroKonditionAb(ab, maId);   // K3-FIX-BUERO (ii) : je Büro-Person. R355 (6, Koordinator 6477917299) : auch beim Bearbeiten ab dem ersten offenen Lohnmonat — ein geschlossener Monat wird nie berührt
   const patch = { modus, fixgehalt: modus === "fix" ? zahl(k.fixgehalt) : null,
     stundenTag: zahl(k.stundenTag), stundenWoche: zahl(k.stundenWoche), stundenMonat: zahl(k.stundenMonat) };
   if (modus === "stunden" && zahl(k.stundenlohn))   // R355 : der Grundlohn ZUERST — er ist die Tür, die am geschlossenen Monat scheitert ; das Soll folgt erst, wenn er steht
     await lohnRepository.konditionenSetzen({ kondition: { art: "grundlohn", mitarbeiterId: maId,
-      wert: zahl(k.stundenlohn), gueltigAb: ab, ...(notiz ? { notiz } : {}) }, akteur, drole });
-  await bueroRepository.konditionSetzen(maId, patch, akteur, String(ab).slice(0, 7));
+      wert: zahl(k.stundenlohn), gueltigAb: ab, ...(notiz ? { notiz } : {}) }, akteur, drole, buero: true });
+  await bueroRepository.konditionSetzen(maId, patch, akteur, String(ab).slice(0, 7), { nebenweg: true });   // K3-FIX-BUERO (d)
   return { ...patch, gueltigAb: ab };   // K3-FIX-BUERO : der Schirm nennt das Gültig-ab im Toast
 }
 
@@ -259,20 +262,20 @@ export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, profil
   const ab = istTag(f.eintritt) ? f.eintritt : heuteIso(); const darfK = !!k && darfBueroKonditionen(drole, schreibRechte);
   let kAb = ab, waise = null, kFehler = "";
   if (darfK) try {
-    kAb = await bueroMitFrist(bueroKonditionAb(ab), tt("Lohnmonate nicht gelesen — keine Antwort in 20 s"));
-    const vorFehler = bueroGrundlohnVorpruefen(id, k, kAb); if (vorFehler) return { ok: false, fehler: vorFehler };
     waise = await bueroMitFrist(bueroWaiseFinden(sd, f.name), tt("Konditionen nicht gelesen — keine Antwort in 20 s")); if (waise) id = waise;   // R355 (4) : ein verwaister Grundlohn (Abbruch eines früheren Anlegens) wird wiederverwendet
+    kAb = await bueroMitFrist(bueroKonditionAb(ab, id), tt("Lohnmonate nicht gelesen — keine Antwort in 20 s"));   // K3-FIX-BUERO (ii) : je Person, nach der Waise
+    const vorFehler = bueroGrundlohnVorpruefen(id, k, kAb); if (vorFehler) return { ok: false, fehler: vorFehler };
   } catch (e) { kFehler = e && e.message ? e.message : String(e); }
   const fiche = bueroFicheNeu(id, f, ab, profil ? profil.kontoId : null);
   try { await bueroMitFrist(mutiere(ficheAnhaengen(fiche)), tt(BUERO_FICHE_FRIST)); } catch (e) { return { ok: false, fehler: e && e.message ? e.message : String(e) }; }
-  try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_angelegt", ref: id,
-    vorher: null, nachher: fiche.name, details: { id, einsatzbereich: "buero", kontoId: fiche.kontoId || null } }); } catch { /* journal */ }
-  if (fiche.nichtAbrechnen) try { await logEreignis({ domaene: "lohn", aktion: ABRECHNUNG_AUS, ref: id, vorher: "abrechnen", nachher: "nicht abrechnen", details: { name: fiche.name } }); } catch { /* journal */ }
+  nebenweg(() => logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_angelegt", ref: id,
+    vorher: null, nachher: fiche.name, details: { id, einsatzbereich: "buero", kontoId: fiche.kontoId || null } }));
+  if (fiche.nichtAbrechnen) nebenweg(() => logEreignis({ domaene: "lohn", aktion: ABRECHNUNG_AUS, ref: id, vorher: "abrechnen", nachher: "nicht abrechnen", details: { name: fiche.name } }));
   let konditionen = null, hinweis = "";
   if (k && !darfK) hinweis = tt(KONDITION_RECHT_FEHLT);
   if (darfK && !kFehler) try { konditionen = await bueroMitFrist(bueroKonditionenSetzen({ maId: id, k, ab: kAb, akteur, drole, schreibRechte, notiz: bueroWaiseNotiz(f.name) }), tt("keine Antwort in 20 s")); } catch (e) { kFehler = e && e.message ? e.message : String(e); }
   if (kFehler) hinweis = `${tt(BUERO_LOHNSATZ_FEHLT)} ${kFehler}`;
-  else if (waise) try { await logEreignis({ domaene: "lohn", aktion: BUERO_KONDITION_WIEDERVERWENDET, ref: id, vorher: null, nachher: fiche.name, details: { gueltigAb: kAb, name: fiche.name } }); } catch { /* journal */ }
+  else if (waise) nebenweg(() => logEreignis({ domaene: "lohn", aktion: BUERO_KONDITION_WIEDERVERWENDET, ref: id, vorher: null, nachher: fiche.name, details: { gueltigAb: kAb, name: fiche.name } }));
   return { ok: true, fiche, konditionen, hinweis };
 }
 
@@ -306,14 +309,14 @@ export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole,
   await mutiere(ficheAendern(maId, patch));
   for (const [feld, wert] of Object.entries(patch)) {
     if (feld === "nichtAbrechnen") {
-      try { await logEreignis({ domaene: "lohn", aktion: wert ? ABRECHNUNG_AUS : ABRECHNUNG_EIN, ref: maId,
-        vorher: wert ? "abrechnen" : "nicht abrechnen", nachher: wert ? "nicht abrechnen" : "abrechnen", details: { name: ma.name || "" } }); } catch { /* journal */ }
+      nebenweg(() => logEreignis({ domaene: "lohn", aktion: wert ? ABRECHNUNG_AUS : ABRECHNUNG_EIN, ref: maId,
+        vorher: wert ? "abrechnen" : "nicht abrechnen", nachher: wert ? "nicht abrechnen" : "abrechnen", details: { name: ma.name || "" } }));
       continue;
     }
     const a = ma[feld] == null || ma[feld] === "" ? "—" : String(ma[feld]);
     const b = wert == null || wert === "" ? "—" : String(wert);
-    try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId,
-      vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero" } }); } catch { /* journal */ }
+    nebenweg(() => logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId,
+      vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero" } }));
   }
   return { ok: true, patch };
 }
@@ -420,9 +423,9 @@ export function bueroMitFrist(p, text, ms = BUERO_FRIST_MS) {
  *  der 1. des Monats nach dem LETZTEN geschlossenen ab dem Eintritt — eine
  *  Version gilt bis zur nächsten, sie darf also auch keinen späteren
  *  geschlossenen Monat ändern (dieselbe Regel wie `konditionGeschlossenerMonat`). */
-export async function bueroKonditionAb(eintritt) {
+export async function bueroKonditionAb(eintritt, maId = null) {
   const ab = istTag(eintritt) ? eintritt : heuteIso();
-  const zu = (await geschlosseneLohnmonate()).filter((m) => m >= ab.slice(0, 7));
+  const zu = (await geschlosseneLohnmonate(maId)).filter((m) => m >= ab.slice(0, 7));
   if (!zu.length) return ab;
   const [j, m] = zu[zu.length - 1].split("-").map(Number);
   return m === 12 ? `${j + 1}-01-01` : `${j}-${String(m + 1).padStart(2, "0")}-01`;
