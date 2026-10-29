@@ -1999,6 +1999,12 @@
       "koerper:dokument_kette_lesen(p_wurzel text, p_demo boolean)",
       "koerper:ext28_dokumente_lesemodus()",
       "koerper:ext28_dokumente_spiegel_grund(p_key text)"
+    ],
+    "20261031022000": [
+      "funktion:ext28_dokument_cas_basis(p_key text, p_ids text[], p_dok jsonb, p_version bigint)",
+      "funktion:ext28_dokumente_cas_modus()",
+      "koerper:ext28_dokument_cas_basis(p_key text, p_ids text[], p_dok jsonb, p_version bigint)",
+      "koerper:ext28_dokumente_cas_modus()"
     ]
   }
 }
