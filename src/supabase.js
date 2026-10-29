@@ -1,6 +1,6 @@
 // Client Supabase + "mode Team" + temps réel.
 // L'app stocke ses données dans app_state (clé -> valeur), centralisé et partagé.
-import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js";   // EXT-33 S03
+import { createClient } from "@supabase/supabase-js"; import { intentFuer } from "./lib/schreibIntent.js"; import { kollisionMerken } from "./lib/kollisionSpur.js";   // EXT-33 S03 · 29.10 Kollisions-Spur
 import { umgebungVonHost } from "./lib/umgebung.js"; import { nullZeilenIstRefus, nurLesenRefus } from "./lib/nullZeilenRefus.js"; // T6-S (23.10) : module-feuille, sans import
 // n°342 — le statut du canal temps réel, lu au lieu d'être jeté. Module-feuille
 // sans aucun import : rien à craindre de l'ordre d'évaluation des chunks (n°98).
@@ -812,10 +812,10 @@ SUPABASE_SPEICHER.setTeil = async function setTeil(key, value, erwartung, teil) 
     && erwartung && erwartung.da && erwartung.v != null && !eigenGelesen.hat(aktuellesKonto, key);
   if (passt) {
     const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: JSON.stringify(teil.dok), p_version: erwartung.v });
-    if (!error && data && data.ok) return { version: data.version };
+    if (!error && data && data.ok) return data.cas === "fiche" ? { version: data.version, cas: "fiche" } : { version: data.version };   // EXT-28 D2 : `cas: fiche` = écrite sur la version courante (CAS de la fiche) — storage.js relit
     if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) dokTeilTuerFehlt = true;
     else if (error) throw mitStatus(error, status);
-    // « kollision » (ou ligne cachée par la RLS) : la clé entière rejoue et nomme le cas.
+    if (data && data.grund === "kollision") kollisionMerken(key);   // « kollision » (ou ligne cachée par la RLS) : la clé entière rejoue et nomme le cas. 29.10 : la Kollisions-Spur en garde le nom (Schalter AUS = rien)
   }
   return SUPABASE_SPEICHER.set(key, value, erwartung);
 }; SUPABASE_SPEICHER.entfernen = async function entfernen(key, ids, erwartung, grund) { if (!DOK_TEIL_SCHLUESSEL.test(key)) throw new Error("entfernen : clé non admise " + key); const { data, error, status } = await supabase.rpc("dokumente_entfernen", { p_key: key, p_ids: ids, p_version: erwartung && erwartung.v != null ? erwartung.v : null, p_grund: grund || null }); if (error) throw mitStatus(error, status); return data || { ok: false, grund: "leer" }; }; SUPABASE_SPEICHER.dokSetzen = async function dokSetzen(key, dok, version) { if (!DOK_TEIL_SCHLUESSEL.test(key)) throw new Error("dokSetzen : clé non admise " + key); const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: JSON.stringify(dok), p_version: version }); if (error) throw mitStatus(error, status); return data || { ok: false, grund: "leer" }; }; SUPABASE_SPEICHER.setMitEntfernen = async function setMitEntfernen(key, value, erwartung, ids, grund) { let v = erwartung && erwartung.v != null ? erwartung.v : null; if (v == null) { if (erwartung && erwartung.da === false) return SUPABASE_SPEICHER.set(key, value, erwartung); const z = await SUPABASE_SPEICHER.get(key, true); if (!z || z.version == null) return SUPABASE_SPEICHER.set(key, value, erwartung); v = z.version; } const { data, error, status } = await supabase.rpc("app_state_setzen_mit_entfernen", { p_key: key, p_wert: value, p_version: v, p_entfernen: ids, p_grund: grund || null }); if (error) throw mitStatus(error, status); if (!data || !data.ok) { const kol = new Error("Kollision: " + key); kol.kollision = true; try { const z = await SUPABASE_SPEICHER.get(key, true); kol.serverStand = z ? { value: z.value, version: z.version == null ? null : z.version } : null; } catch (x) { console.warn("[storage] Serverstand nach Kollision nicht lesbar", x); } throw kol; } return { version: data.version }; };   // EXT-19 (3.5.4, Listen-Wache, ligne neutre) — `setMitEntfernen` : l'écriture entière d'une clé gardée qui RETIRE des entrées nommées (RPC app_state_setzen_mit_entfernen, 290000) ; sans version lue : la version relue (la Wache refuse toute autre perte) · EXT-19 (3.5.2, ligne neutre : liens LAUF 4 citent ce fichier par ligne) — `entfernen` : la geste de suppression (RPC dokumente_entfernen, 250100 ; la Notbremse trg_19 refuse tout autre retrait) ; `dokSetzen` : le rejeu de la file pour state:dokumente, fiche par fiche, sans repli sur l'écriture entière
@@ -957,4 +957,18 @@ SUPABASE_SPEICHER.chatBilanz = async function chatBilanz(gruppen, mich, dedup) {
   const { data, error, status } = await supabase.rpc("chat_faden_bilanz", { p_gruppen: gruppen, p_mich: mich ?? null, p_dedup: dedup !== false });
   if (error) throw mitStatus(error, status);
   return { zeilen: Array.isArray(data) ? data : [], unsicher };
+};
+
+// ============================================================
+//  29.10.2026 · KOLLISIONS-SPUR (Koordinator #20 6491754570) — le COMPTE des
+//  collisions par clé, sans valeur ni id : rpc kollision_zaehlen
+//  (20261031090000), qui plie les clés au serveur et ne fait rien tant que
+//  `app_config.kollision_spur` n'est pas 'an'. Appelé par lib/kollisionSpur.js
+//  seul, au plus une fois par minute, au plus 20 clés ; une erreur remonte à
+//  l'appelant, qui l'avale (fire-and-forget).
+// ============================================================
+SUPABASE_SPEICHER.kollisionZaehlen = async function kollisionZaehlen(keys) {
+  const { data, error, status } = await supabase.rpc("kollision_zaehlen", { p_keys: keys });
+  if (error) throw mitStatus(error, status);
+  return data;
 };

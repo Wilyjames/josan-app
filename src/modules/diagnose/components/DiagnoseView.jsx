@@ -437,8 +437,8 @@ export default function DiagnoseView(props) {
     let lebt = true;
     (async () => {
       try {
-        const { KV_NOTIF_V2_KEY } = await import("../../notifications/repository.js");
-        const roh = await sGet(KV_NOTIF_V2_KEY, null);
+        const [{ KV_NOTIF_V2_KEY, notificationsRepository }, { kvAus }] = await Promise.all([import("../../notifications/repository.js"), import("../../../data/backendFlag.js")]);
+        const roh = kvAus("notifications") ? await notificationsRepository.meldungenVomTyp() : await sGet(KV_NOTIF_V2_KEY, null);   // E 29.10 : unter kvAus die Tabelle
         if (lebt) setMeldungenRoh(Array.isArray(roh) ? roh : null);
       } catch { if (lebt) setMeldungenRoh(null); }
     })();

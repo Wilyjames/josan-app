@@ -102,7 +102,7 @@ const FESTE_SCHLUESSEL = {
 /** Le nom lisible de ce qu'une entrée de la file contient. Rendu : `{text, roh}`
  *  — `text` se montre, `roh` reste disponible pour l'infobulle : on n'efface
  *  jamais la clef, on cesse seulement d'en faire la seule chose lisible. */
-export function schluesselText(key) {
+/** K3-FIX-BEISEITE · 29.10.2026 — « Kopieren » d une saisie mise de côté : un blob (app:stammdaten) pèse des centaines de Ko — le presse-papiers le prend mal et un message ne le porte pas. Par entrée, KOPIER_GRENZE caractères au plus ; la coupe se DIT, avec les deux nombres ; l entrée entière reste au Papierkorb de l appareil. */ export const KOPIER_GRENZE = 20000; export function kopierText(eintraege, grenze = KOPIER_GRENZE) { return (eintraege || []).map((x) => { const j = typeof (x && x.json) === "string" ? x.json : ""; const kurz = j.length > grenze ? `${j.slice(0, grenze)}\n… ${tt("gekürzt")}: ${grenze} / ${j.length} ${tt("Zeichen — der vollständige Eintrag liegt im Papierkorb dieses Geräts.")}` : j; return `${schluesselText(x && x.key).text}\n${kurz}`; }).join("\n\n"); } export function schluesselText(key) {
   const roh = String(key == null ? "" : key).trim();
   if (!roh) return { text: tt("Unbekannte Eingabe"), roh: "" };
   if (Object.prototype.hasOwnProperty.call(FESTE_SCHLUESSEL, roh)) {

@@ -165,6 +165,13 @@ if (Number(arg("archivwochen", 0)) > 0) {
   console.error(`[welt] Archivwochen: ${neu.length} (${neu[0]} … ${neu[neu.length - 1]})`);
 }
 if (arg("archiv-schalter", "aus") === "an") await db.query(`update public.app_config set value = value || '{"archive_auf_abruf":true}'::jsonb where key = 'read_from'`);
+// --dateien-file kv|dual|storage (K3-STORAGE 29.10.2026, EXT-28 S2 §6.2 Schritt 5) : read_from.dateien_file wie in Prod ; ohne = nicht gesetzt (kv).
+const DATEIEN_FILE = arg("dateien-file", null);
+const DATEI_ANFRAGE = /(^|[(,"])(demo:)?file:|kv_dateien_stand|\/storage\/v1\//;   // Anfragen der Familie file bis bedienbar (KV, Stand, Bucket)
+if (DATEIEN_FILE != null) {
+  if (!["kv", "dual", "storage"].includes(DATEIEN_FILE)) { console.error("--dateien-file kv|dual|storage"); process.exit(2); }
+  await db.query("update public.app_config set value = value || jsonb_build_object('dateien_file', $1::text) where key = 'read_from'", [DATEIEN_FILE]);
+}
 // --kopf-alt : die Köpfe nach der Regel VOR 20261030350100 (ihr Rückweg, aus dem Kopf der Migration) — die Vorher-Messung.
 if (flag("kopf-alt")) {
   const mig = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261030350100_ext27_dokument_kopf_ohne_bild.sql"), "utf8");
@@ -279,7 +286,7 @@ async function messen(drole, geraet, browser, modus) {
   const nichtSw = herkunft.alle || 0;
   return { rolle: drole, geraet, modus, bedienbar: ev.bedienbar ?? null, schale: ev.schale ?? null, erst, sw: sw1,
     aus_sw: herkunft.sw, aus_http_cache: Math.max(0, nichtSw - st.length), uebers_netz: st.length, netz_js_n: js.length, netz_kb: Math.round(st.reduce((a, x) => a + x.b, 0) / 1024),
-    supabase_n: sbq.length, supabase_kb: Math.round(sbq.reduce((a, x) => a + x.b, 0) / 1024),
+    supabase_n: sbq.length, supabase_kb: Math.round(sbq.reduce((a, x) => a + x.b, 0) / 1024), datei_n: sbq.filter((x) => DATEI_ANFRAGE.test(x.k)).length,
     script_ms: Math.round((m.ScriptDuration || 0) * 1000), task_ms: Math.round((m.TaskDuration || 0) * 1000),
     lt_summe: lt.filter(([t]) => t <= bis).reduce((a, [, d]) => a + d, 0), lt_max: Math.max(0, ...lt.filter(([t]) => t <= bis).map(([, d]) => d)),
     ...(TOKEN_NEU ? { remount, nach_refresh_sb: nachRefreshSb } : {}),
@@ -297,7 +304,7 @@ for (const geraet of GERAETE) for (const rolle of ROLLEN) for (const modus of MO
     const { netz, sb: s2, ...kurz } = e; console.error(JSON.stringify(kurz)); if (flag("verbose") && i === 0) console.error(["  netz:", ...netz, "  supabase:", ...s2].join("\n")); }
   const md = (k) => median(l.map((x) => x[k]));
   zeilen.push({ rolle, geraet, modus, bis: BIS, bedienbar: md("bedienbar"), schale: md("schale"), aus_sw: md("aus_sw"), aus_http_cache: md("aus_http_cache"), uebers_netz: md("uebers_netz"), netz_kb: md("netz_kb"),
-    supabase_n: md("supabase_n"), supabase_kb: md("supabase_kb"), script_ms: md("script_ms"), task_ms: md("task_ms"), lt_summe: md("lt_summe"), fremd: Math.max(...l.map((x) => x.fremd)),
+    supabase_n: md("supabase_n"), supabase_kb: md("supabase_kb"), datei_n: md("datei_n"), script_ms: md("script_ms"), task_ms: md("task_ms"), lt_summe: md("lt_summe"), fremd: Math.max(...l.map((x) => x.fremd)),
     ...(TOKEN_NEU ? { remount: Math.max(...l.map((x) => x.remount ?? 99)), nach_refresh_sb: Math.max(...l.map((x) => x.nach_refresh_sb ?? 999)) } : {}) });
 }
 await browser.close(); server.close(); sb.close(); await db.close();

@@ -134,6 +134,46 @@ describe("S1 · lecture `storage` après une réécriture : le CDN garde l'ancie
     }
   });
 
+  it("⑥ une entrée d'URL SANS empreinte (signée alors qu'aucun stand n'était connu) : exactement une nouvelle signature, puis plus rien", async () => {
+    // Le seul chemin vers une entrée sans `sha` : la réponse de signature porte un chemin
+    // qui n'a pas été demandé (st[path] absent). La doublure le provoque une fois.
+    const w = welt();
+    let extra = true;
+    const echt = w.poste;
+    const api = { upload: null, createSignedUrls: null };
+    const A = echt(s1, "storage");
+    // on greffe l'« extra » sur le bucket de A/B : la première signature renvoie aussi file:extra
+    const B = (() => {
+      const zeilen = w.zeilen;
+      const speicher = {
+        async get(key) { const z = zeilen.get(key); return z ? { value: z.value, version: z.version, da: true } : null; },
+        async getViele(keys) { const a = {}; for (const k of keys) { const z = zeilen.get(k); if (z) a[k] = { value: z.value, version: z.version, da: true }; } return a; },
+        async set(key, value) { zeilen.set(key, { value, version: (zeilen.get(key) || { version: 0 }).version + 1 }); return { version: zeilen.get(key).version }; },
+      };
+      api.createSignedUrls = async (names) => {
+        w.n.sign += 1;
+        const liste = extra ? [...names, "file:extra"] : names;
+        extra = false;
+        return { data: liste.map((p) => ({ path: p, signedUrl: `https://s/${encodeURIComponent(p)}?token=x${w.n.sign}-${p}` })), error: null };
+      };
+      api.upload = async () => ({ error: null });
+      s1.dateienAnbinden(speicher, { bucket: () => api, modus: () => "storage",
+        stand: async (keys) => { const a = {}; for (const k of keys) if (zeilen.has(k)) { const z = zeilen.get(k); a[k] = { version: z.version, sha256: z.value == null ? null : sha(z.value) }; } return a; },
+        holen: async (url) => { const name = decodeURIComponent(new URL(url).pathname.slice(1)); return w.origin.get(name) ?? null; },
+        hash, warn: () => {}, localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} }, onlineQuelle: null, jetzt: () => 1_700_000_000_000 });
+      return speicher;
+    })();
+    await A.set("file:a", FILE(1));                 // dépose file:a (origine)
+    await A.set("file:extra", FILE(7));             // dépose file:extra (origine)
+    expect((await B.get("file:a")).value).toBe(FILE(1));     // signature 1 : file:a (avec sha) + file:extra (SANS sha)
+    expect(w.n.sign).toBe(1);
+    expect((await B.get("file:extra")).value).toBe(FILE(7)); // entrée sans sha, stand connu → exactement une nouvelle signature
+    expect(w.n.sign).toBe(2);
+    expect((await B.get("file:extra")).value).toBe(FILE(7)); // et plus aucune
+    await B.getViele(["file:extra", "file:a"]);
+    expect(w.n.sign).toBe(2);
+  });
+
   it("⑤ une URL signée vaut pour une empreinte : pas de nouvelle signature tant que l'empreinte ne change pas", async () => {
     const w = welt();
     const A = w.poste(s1, "storage"), B = w.poste(s1, "storage");

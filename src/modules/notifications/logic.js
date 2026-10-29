@@ -371,7 +371,7 @@ export function schichtVergangen(n, now = new Date()) {
  *     — l'accusé de lecture obligatoire n'est jamais perdu ;
  *   - « Erinnerung » (snooze/repousse) sur toute notif encore à traiter ou non lue ;
  *   - n°191 : les actions à échéance tombent quand le jour est révolu. */
-export function aktionenFuer(n, opts) {
+/** K3-FIX-BEISEITE · 29.10.2026 — « Erinnerung » setzt die Frist AUF dem Eintrag (state:notifv2, `kv.erinnern`). Ein Mitarbeiter ändert dort nur seine eigenen (an ma:<id>, 20261027035900) : auf einem Rundruf (ma:*) oder einer Konto-Glocke sagte der Server 42501, und die Eingabe ging in den Papierkorb (Prod 28.10 14:14). Die Kopie, nie der Speicher, trägt `nichtErinnerbar` ; ohne Betrachter oder für die Disposition bleibt die Liste DIESELBE. */ export function erinnerungMarkieren(liste, who) { if (!Array.isArray(liste) || !who || who.art === "dispo") return liste; const eigen = "ma:" + String(who.id || ""); return liste.map((n) => (n && n.an !== eigen ? { ...n, nichtErinnerbar: true } : n)); } export function aktionenFuer(n, opts) {
   if (!n) return [];
   let out = (AKTIONEN_REGISTRY[n.typ] || []).map((a) => ({ ...a }));
   // 477 : on ne répond qu'à une QUESTION — ni à une réponse (`ref.relais`),
@@ -388,7 +388,7 @@ export function aktionenFuer(n, opts) {
     out.push({ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel });
   if (n.prioritaet === "kritisch" && !n.bestaetigt_am && !out.some((a) => a.kind === "bestaetigen"))
     out.unshift({ key: "ack", label: "Zur Kenntnis genommen", kind: "bestaetigen", prim: true });
-  if ((istOffen(n) || !n.gelesen_am) && !out.some((a) => a.kind === "snooze"))
+  if ((istOffen(n) || !n.gelesen_am) && !n.nichtErinnerbar && !out.some((a) => a.kind === "snooze"))   // K3-FIX-BEISEITE 29.10 : `nichtErinnerbar` (erinnerungMarkieren, unten) — keine Frist auf einem fremden Eintrag
     out.push({ key: "snooze", label: "Erinnerung", kind: "snooze" });
   // ------------------------------------------------------------
   //  24.10.2026 — CONSULTATION PURE : ON N'OFFRE PAS CE QU'ON INTERDIT.

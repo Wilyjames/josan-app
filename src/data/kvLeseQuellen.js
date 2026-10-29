@@ -111,8 +111,11 @@ export const KV_LESE_QUELLEN = Object.freeze({
   // --- Spiegel, die den Wert NICHT ganz tragen (gesperrt, Grund) ------------
   stammdaten: { schluessel: "app:stammdaten", spec: [O([])], zeilen: null, tabelle: "mitarbeiter",
     sperre: "Eigener Lesezweig read_from.verwaltung (stammdatenTabellen.js); Fiche in Spalten, Blockfelder (funktionen, kunden …) ohne Tabelle." },
-  lohnsaetze: { schluessel: "state:lohnsaetze", spec: [O([])], zeilen: null, tabelle: "lohn_stundensaetze + lohn_funktionszusaetze",
-    sperre: "Eigener Lesezweig read_from.lohn (lohnsaetze.js); Sätze als Zahlen (4 Dezimalen), nicht umkehrbar." },
+  // 29.10.2026 EXT Domänen E (20261031070000) : der ganze Wert in Formgemeinschaft — der alte Spiegel (Sätze als Zahlen
+  // in lohn_stundensaetze, nicht umkehrbar) bleibt daneben ; read_from.lohn (lohnsaetze.js) unberührt
+  lohnsaetze: { schluessel: "state:lohnsaetze", zeilen: "kv4", tabelle: "lohnsatz_kv_eintraege", sperre: null,
+    spec: [{ teil: "loehne", pfad: ["loehne"], form: "objekt" }, { teil: "funktionsZusaetze", pfad: ["funktionsZusaetze"], form: "wert" },
+      { teil: "zuschlaege", pfad: ["zuschlaege"], form: "wert" }, { teil: "vma", pfad: ["vma"], form: "wert" }] },
   verwaltung: { schluessel: "state:verwaltung", spec: [O([])], zeilen: null, tabelle: "urlaub_konto",
     sperre: "Teilspiegel: nur urlaubKonto; maDokumente/maFunktionen/dokumentTypen ohne Spiegel (Inhaber-Entscheid trg_60_planbar)." },
   // 27.10.2026 : la valeur entière en forme commune (20261027080000) — l'ancien miroir (inventar) reste à côté
@@ -125,6 +128,67 @@ export const KV_LESE_QUELLEN = Object.freeze({
       { teil: "geloeschteStammdaten", pfad: ["geloeschteStammdaten"], form: "wert" }] },
   unterkunft_entscheidungen: { schluessel: "state:unterkunft_entscheidungen", zeilen: "eigen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten", sperre: null,
     spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }, { teil: "kandidaten", pfad: ["kandidaten"], form: "liste" }] },
+  // 29.10.2026 EXT Domänen F1 (20261031091000) : der ganze Wert in Formgemeinschaft, ein Monat je Zeile — der Spiegel
+  // von R3.5 (monatsabschluesse, nur ^YYYY-MM$) bleibt daneben ; wer nur die Part liest (ohne Beträge), liest sie wie bisher
+  monatsabschluss: { schluessel: "state:monatsabschluss", spec: [O([])], zeilen: "kv4", tabelle: "monatsabschluss_kv_eintraege", sperre: null },
+  // --- 29.10.2026 EXT F2 · K3-F2-UNTERKUNFT (20261031092000 / 20261031092100) : Unterkunft (7) und
+  // Fahrgemeinschaft (6), je Bereich eine Formtabelle ; Schalter kvs:<d> fehlt = kv (read_from.unterkunft /
+  // read_from.fahrgemeinschaft, die alten v2-Zweige, sind andere Schalter)
+  unterkunft: { schluessel: "state:unterkunft", spec: [L(["unterkuenfte"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_regeln: { schluessel: "state:unterkunft_regeln", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_entscheidung_regeln: { schluessel: "state:unterkunft_entscheidung_regeln", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_vertraege: { schluessel: "state:unterkunft_vertraege", spec: [L(["vertraege"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_zahlungen: { schluessel: "state:unterkunft_zahlungen", spec: [L(["zahlungen"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_zuordnungen: { schluessel: "state:unterkunft_zuordnungen", spec: [L(["zuordnungen"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  unterkunft_elmarke: { schluessel: "state:unterkunft:elmarke", spec: [L(["marken"])], zeilen: "kv4", tabelle: "unterkunft_kv_eintraege", sperre: null },
+  fahrgemeinschaft: { schluessel: "state:fahrgemeinschaft", spec: [L(["fahrten"])], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
+  fahrgemeinschaft_papierkorb: { schluessel: "state:fahrgemeinschaft_papierkorb", spec: [L([])], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
+  fahrgemeinschaft_probleme: { schluessel: "state:fahrgemeinschaft_probleme", spec: [L(["probleme"])], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
+  fahrgemeinschaft_regeln: { schluessel: "state:fahrgemeinschaft_regeln", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
+  fahrgemeinschaft_vorschlaege: { schluessel: "state:fahrgemeinschaft_vorschlaege", zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null,
+    spec: [{ teil: "vorschlaege", pfad: ["vorschlaege"], form: "liste" }, { teil: "stand", pfad: ["stand"], form: "wert" }] },
+  fahrgemeinschaften: { schluessel: "state:fahrgemeinschaften", spec: [L(["fahrgemeinschaften"])], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
+  // --- K3-F2-PLANUNG (29.10.2026, #20 6492896022) : Plan F2, Lesequelle kv4, Schalter fehlt = kv ---------
+  //  Planung/Koordination (20261031094000) → planung_kv_eintraege ; Kanäle (20261031094100) → kanal_kv_eintraege
+  ketten: { schluessel: "state:ketten", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  planungsfaelle: { schluessel: "state:planungsfaelle", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  steuerfaelle: { schluessel: "state:steuerfaelle", spec: [{ teil: "faeden", pfad: ["faeden"], form: "objekt" }], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  lehren: { schluessel: "state:lehren", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  finanzen: { schluessel: "state:finanzen", zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null,
+    spec: [{ teil: "rechnungen", pfad: ["rechnungen"], form: "liste" }, { teil: "ausgaben", pfad: ["ausgaben"], form: "liste" },
+      { teil: "kostenmodell", pfad: ["kostenmodell"], form: "liste" }, { teil: "matpreise", pfad: ["matpreise"], form: "objekt" },
+      { teil: "reglinks", pfad: ["reglinks"], form: "objekt" }, { teil: "regZeit", pfad: ["regZeit"], form: "objekt" }] },
+  distanzmatrix: { schluessel: "state:distanzmatrix", spec: [{ teil: "eintraege", pfad: ["eintraege"], form: "objekt" }], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  aufgabenerinnerung: { schluessel: "state:aufgabenerinnerung", spec: [O([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  aufgabenerinnerung_zurueck: { schluessel: "state:aufgabenerinnerung-zurueck", spec: [O([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  chatindex: { schluessel: "state:chatindex", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  sakrakanal: { schluessel: "state:sakrakanal", spec: [{ teil: "messages", pfad: ["messages"], form: "liste" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  lnklaerung: { schluessel: "state:lnklaerung", spec: [L([])], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  smart_bilanz: { schluessel: "state:smart-bilanz", spec: [{ teil: "wochen", pfad: ["wochen"], form: "liste", id: "woche" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  // --- Ende K3-F2-PLANUNG ---
+  // 29.10.2026 EXT Domänen F2 · K3-F2-STATISTIK (20261031093000) : Statistik/Projekte und QM in Formgemeinschaft
+  statistik: { schluessel: "state:statistik", zeilen: "kv4", tabelle: "statistik_kv_eintraege", sperre: null,
+    spec: [{ teil: "zuordnungen", pfad: ["zuordnungen"], form: "objekt" }, { teil: "eigeneKosten", pfad: ["eigeneKosten"], form: "liste" }, { teil: "papierkorb", pfad: ["papierkorb"], form: "liste" }, { teil: "einstellungen", pfad: ["einstellungen"], form: "wert" }] },
+  statistik_befunde: { schluessel: "state:statistik_befunde", zeilen: "kv4", tabelle: "statistik_kv_eintraege", sperre: null,
+    spec: [{ teil: "befunde", pfad: ["befunde"], form: "liste" }] },
+  statistik_entscheidungen: { schluessel: "state:statistik_entscheidungen", zeilen: "kv4", tabelle: "statistik_kv_eintraege", sperre: null,
+    spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }] },
+  statistik_wirtschaftregeln: { schluessel: "state:statistik_wirtschaftregeln", zeilen: "kv4", tabelle: "statistik_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "wert" }] },
+  projekte: { schluessel: "state:projekte", zeilen: "kv4", tabelle: "statistik_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "liste" }] },
+  nachtraege: { schluessel: "state:nachtraege", zeilen: "kv4", tabelle: "statistik_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "liste" }] },
+  kundenkataloge: { schluessel: "state:kundenkataloge", zeilen: "kv4", tabelle: "statistik_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "objekt" }] },
+  nichtkonformitaeten: { schluessel: "state:nichtkonformitaeten", zeilen: "kv4", tabelle: "qm_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "liste" }] },
+  qm_freigaben: { schluessel: "state:qm_freigaben", zeilen: "kv4", tabelle: "qm_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "objekt" }] },
+  auditmappen: { schluessel: "state:auditmappen", zeilen: "kv4", tabelle: "qm_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "liste" }] },
+  nachfassen: { schluessel: "state:nachfassen", zeilen: "kv4", tabelle: "qm_kv_eintraege", sperre: null,
+    spec: [{ teil: "eintraege", pfad: ["eintraege"], form: "objekt" }] },
 });
 
 /** Le domaine de lecture d'une clé KV, ou null (clé non miroitée). */
