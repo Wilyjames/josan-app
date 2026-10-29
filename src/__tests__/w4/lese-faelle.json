@@ -1538,5 +1538,195 @@
     }
    ]
   }
+ },
+ "anwesen": {
+  "key": "state:anwesen",
+  "a": {
+   "26.10-01.11.2026_0_1_0": {
+    "st": "anwesend",
+    "ts": "2026-10-26T07:00:00.000Z",
+    "von": "Jörg Müller"
+   },
+   "26.10-01.11.2026_0_1_1": {
+    "st": "abwesend",
+    "ts": "2026-10-26T07:00:00.000Z",
+    "grund": "Stau auf der A3 — Köln",
+    "stunden": 7.75
+   }
+  },
+  "b": {
+   "26.10-01.11.2026_0_1_1": {
+    "st": "anwesend",
+    "ts": "2026-10-27T15:30:00.000Z",
+    "grund": null
+   },
+   "26.10-01.11.2026_1_2_0": {
+    "st": "abwesend",
+    "ts": "2026-10-27T15:30:00.000Z",
+    "grund": "krank (Ärztin)"
+   }
+  }
+ },
+ "brett": {
+  "key": "state:brett",
+  "a": [
+   {
+    "id": "b-demo",
+    "text": "Sicherheitsunterweisung am Montag 08:00 im Lager — Teilnahme Pflicht.",
+    "ts": "2026-10-26T07:00:00.000Z",
+    "von": "Geschäftsführung",
+    "wichtig": true
+   },
+   {
+    "id": "b-2",
+    "text": "Ölwechsel Fahrzeug 3",
+    "ts": "2026-10-26T07:00:00.000Z",
+    "von": "Fuhrpark",
+    "wichtig": false,
+    "km": 12500.5
+   }
+  ],
+  "b": [
+   {
+    "id": "b-2",
+    "text": "Ölwechsel Fahrzeug 3 erledigt",
+    "ts": "2026-10-27T15:30:00.000Z",
+    "von": "Fuhrpark",
+    "wichtig": false,
+    "km": 12500.5
+   },
+   {
+    "id": "b-3",
+    "text": null,
+    "ts": "2026-10-27T15:30:00.000Z",
+    "von": "Büro"
+   }
+  ]
+ },
+ "brettack": {
+  "key": "state:brettack",
+  "a": {
+   "b-demo": {
+    "dorian-hellmann": "2026-10-26T07:00:00.000Z"
+   },
+   "b-2": {}
+  },
+  "b": {
+   "b-demo": {
+    "dorian-hellmann": "2026-10-26T07:00:00.000Z",
+    "jörg-müller": "2026-10-27T15:30:00.000Z"
+   }
+  }
+ },
+ "durchfuehrung": {
+  "key": "state:durchfuehrung",
+  "a": {
+   "26.10-01.11.2026_mueller_joerg": {
+    "schichten": {
+     "b0:t1:p0": {
+      "st": "durchgefuehrt",
+      "von": "teamleiter",
+      "ts": "2026-10-26T07:00:00.000Z"
+     },
+     "b0:t2:p0": {
+      "st": "nicht_durchgefuehrt",
+      "grund": "Gleissperre aufgehoben",
+      "ts": "2026-10-26T07:00:00.000Z"
+     }
+    }
+   },
+   "26.10-01.11.2026_oezdemir_ayse": {
+    "schichten": {
+     "b1:t1:p2": {
+      "st": "offen"
+     }
+    }
+   }
+  },
+  "b": {
+   "26.10-01.11.2026_mueller_joerg": {
+    "schichten": {
+     "b0:t1:p0": {
+      "st": "durchgefuehrt",
+      "von": "teamleiter",
+      "ts": "2026-10-27T15:30:00.000Z",
+      "stunden": 8.25
+     }
+    }
+   }
+  }
+ },
+ "anschlaege": {
+  "key": "state:anschlaege",
+  "a": {
+   "items": [
+    {
+     "id": "a-1",
+     "titel": "Wichtig",
+     "text": "PSA tragen — Größe XL liegt im Lager",
+     "von": "Disposition",
+     "zielgruppe": "alle",
+     "ts": "2026-10-26T07:00:00.000Z",
+     "gueltigBis": null
+    },
+    {
+     "id": "a-2",
+     "titel": "Aushang",
+     "text": "Grillfest",
+     "von": "Büro",
+     "zielgruppe": "alle",
+     "ts": "2026-10-26T07:00:00.000Z",
+     "migriert": true
+    }
+   ],
+   "rufe": [
+    "r-1"
+   ]
+  },
+  "b": {
+   "items": [
+    {
+     "id": "a-2",
+     "titel": "Aushang",
+     "text": "Grillfest fällt aus",
+     "von": "Büro",
+     "zielgruppe": "alle",
+     "ts": "2026-10-27T15:30:00.000Z",
+     "migriert": true
+    },
+    {
+     "id": "a-3",
+     "titel": "Wichtig",
+     "text": "Neue Arbeitszeiten ab 1.11.",
+     "von": "Geschäftsführung",
+     "zielgruppe": "alle",
+     "ts": "2026-10-27T15:30:00.000Z"
+    }
+   ],
+   "rufe": [
+    "r-1",
+    "r-2"
+   ]
+  }
+ },
+ "anschlag_lesungen": {
+  "key": "state:anschlag_lesungen",
+  "a": {
+   "a-1": {
+    "ma1": "2026-10-26T07:00:00.000Z",
+    "ma2": "2026-10-26T07:00:00.000Z"
+   },
+   "a-2": {
+    "ma1": "2026-10-26T07:00:00.000Z"
+   }
+  },
+  "b": {
+   "a-1": {
+    "ma1": "2026-10-26T07:00:00.000Z"
+   },
+   "a-3": {
+    "jörg-müller": "2026-10-27T15:30:00.000Z"
+   }
+  }
  }
 }

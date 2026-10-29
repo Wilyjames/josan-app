@@ -128,6 +128,14 @@ export const KV_LESE_QUELLEN = Object.freeze({
       { teil: "geloeschteStammdaten", pfad: ["geloeschteStammdaten"], form: "wert" }] },
   unterkunft_entscheidungen: { schluessel: "state:unterkunft_entscheidungen", zeilen: "eigen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten", sperre: null,
     spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }, { teil: "kandidaten", pfad: ["kandidaten"], form: "liste" }] },
+  // --- 29.10.2026 EXT F2 Legacy ohne Tor (K4-F2-LEGACY, 20261031096000) : bisher ohne Spiegel ; Standard kv ---
+  anwesen: { schluessel: "state:anwesen", spec: [O([])], zeilen: "kv4", tabelle: "durchfuehrung_kv_eintraege", sperre: null },
+  durchfuehrung: { schluessel: "state:durchfuehrung", spec: [O([])], zeilen: "kv4", tabelle: "durchfuehrung_kv_eintraege", sperre: null },
+  brett: { schluessel: "state:brett", spec: [L([])], zeilen: "kv4", tabelle: "anschlag_kv_eintraege", sperre: null },
+  brettack: { schluessel: "state:brettack", spec: [O([])], zeilen: "kv4", tabelle: "anschlag_kv_eintraege", sperre: null },
+  anschlaege: { schluessel: "state:anschlaege", zeilen: "kv4", tabelle: "anschlag_kv_eintraege", sperre: null,
+    spec: [{ teil: "items", pfad: ["items"], form: "liste" }, { teil: "rufe", pfad: ["rufe"], form: "wert" }] },
+  anschlag_lesungen: { schluessel: "state:anschlag_lesungen", spec: [O([])], zeilen: "kv4", tabelle: "anschlag_kv_eintraege", sperre: null },
 });
 
 /** Le domaine de lecture d'une clé KV, ou null (clé non miroitée). */
