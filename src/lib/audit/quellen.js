@@ -30,7 +30,7 @@
 // ============================================================
 import { clean, slug } from "../format.js";
 import { berlinTag } from "../dates.js";
-import { pflichtenFuer, deckungVon, DECKUNG, PFLICHT_ART } from "../pflichten/index.js";
+import { pflichtenFuer, PFLICHT_ART } from "../pflichten/registre.js"; import { deckungVon, DECKUNG } from "../pflichten/deckung.js";
 // Les clés du constat sont POSÉES par `durchfuehrung/logic.js` et DEMANDÉES
 // ici : deux fabricants d'une même clé finissent toujours par diverger (n°323,
 // et la maison l'a déjà payé au n°319). Une seule autorité des deux côtés.

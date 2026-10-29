@@ -34,7 +34,7 @@ import {
 // n°201 : la note objective se CALCULE (Wortlaut 19.07) — elle ne s'attendait
 // pas. Le plan et ses réponses vivent chez le voisin ; on les lit, on n'y
 // écrit rien.
-import { useBestaetigung, alleSchichtenVon, offeneVon } from "../../bestaetigung/index.js";
+import { useBestaetigung } from "../../bestaetigung/hooks.js"; import { alleSchichtenVon, offeneVon } from "../../bestaetigung/logic.js";
 // R33 : l'écriture de la vue suit la matrice (`schreiben.notation`) — le
 // Teamleiter garde la VUE, il a perdu l'écriture le 24.10 (roles.js).
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
