@@ -64,20 +64,33 @@ async function vorbereiten(page) {
   const direkt = await page.evaluate(async () => { try { const m = await import("/src/lib/storage.js"); return typeof m.sSet === "function"; } catch { return false; } });
   if (direkt) return { art: "direkt" };
   await B.bueroOeffnen(page);
-  const { zeile } = await B.testFicheSicherstellen(page);
-  if (!zeile) throw new Error("Test-Fiche nicht vorhanden/anlegbar");
+  const FICHE = MARKE + " Büro-Test";   // Test-MA der Runde (START: « RETEST 3.5.5 Büro-Test », Eintritt 2026-10); die 3.5.4-Fiche bleibt unberührt
+  const suche = async () => (await B.zeilen(page)).find((x) => !x.geloescht && (x.name === FICHE || x.name.startsWith(MARKE + " Schalter ")));
+  let zeile = await suche();
+  if (!zeile) {
+    if (!(await knopf(page, "+ Büro-Mitarbeiter", B.BP))) throw new Error("Knopf « + Büro-Mitarbeiter » fehlt oder gesperrt");
+    await page.waitForSelector(B.FORM, { timeout: 10000 });
+    await B.fuellen(page, /^Name/, FICHE); await B.fuellen(page, "Funktion im Büro", "Test"); await B.fuellen(page, /^Eintritt/, "2026-10-01");
+    await B.modusWaehlen(page, "stunden"); await B.fuellen(page, "Stundenlohn (€/h)", "20"); await B.fuellen(page, "Soll Tag (h)", "8");
+    if (!(await knopf(page, "Anlegen", B.FORM))) throw new Error("Knopf « Anlegen » fehlt oder gesperrt");
+    for (let i = 0; i < 10 && !zeile; i++) { await page.waitForTimeout(1000); zeile = await suche(); }
+  }
+  if (!zeile) throw new Error("Test-MA nicht vorhanden/anlegbar");
   return { art: "buero", key: zeile.key, name: zeile.name };
+}
+async function formularOeffnen(page, v, id) {
+  const ziel = `${MARKE} Schalter ${id.slice(-6)}`;
+  if (!(await B.zeileKnopf(page, v.key, "Bearbeiten"))) throw new Error("Bearbeiten an der Test-Zeile fehlt");
+  await page.waitForSelector(B.FORM, { timeout: 10000 });
+  await B.fuellen(page, /^Name/, ziel);
+  v.ziel = ziel;
 }
 async function schreibGeste(page, v, id, n = 1) {
   if (v.art === "direkt") {
     return page.evaluate(async ({ k, w }) => { try { const m = await import("/src/lib/storage.js"); await m.sSet(k, w); return "ok"; } catch (e) { return "wurf: " + String((e && e.message) || e).slice(0, 120); } }, { k: PROBE_KEY, w: { marke: MARKE, id, n } });
   }
-  const ziel = `${MARKE} Schalter ${id.slice(-6)}`;
-  if (!(await B.zeileKnopf(page, v.key, "Bearbeiten"))) return "wurf: Bearbeiten fehlt";
-  await page.waitForSelector(B.FORM, { timeout: 10000 });
-  await B.fuellen(page, /^Name/, ziel);
+  if (!v.ziel) await formularOeffnen(page, v, id);   // sonst schon online geöffnet und gefüllt: nur noch Speichern (die Liste leert sich offline)
   await knopf(page, "Speichern", B.FORM);
-  v.ziel = ziel;
   return "ok";
 }
 
@@ -113,6 +126,7 @@ async function outbox() {
     const q0 = await warteschlange(page);
     melde("INFO", P, `Schalter laut START: ${an("outbox_idb") ? "an" : "aus"} · localStorage-Flag: ${q0.flag ?? "—"} · Schreibweg: ${v.art}`, "master", `Warteschlange ls=${q0.ls.length} idb=${q0.idb.length} Sicherung=${q0.sicherung}`);
     const id = `${MARKE}-${Date.now()}`;
+    if (v.art === "buero") await formularOeffnen(page, v, id);
     // „offline": nur Supabase sperren (die Seite muss beim Neustart laden können)
     await ctx.route(SUPA, sperre);
     const w = await schreibGeste(page, v, id);
@@ -131,7 +145,7 @@ async function outbox() {
     let q3 = q2; for (let i = 0; i < 40 && anzahl(q3) > anzahl(q0); i++) { await page.waitForTimeout(1000); q3 = await warteschlange(page); }
     pruefe(anzahl(q3) <= anzahl(q0), P, "wieder online: die Schreibung wurde gesendet, Warteschlange wieder auf Ausgangsstand", "master", `ls=${q3.ls.length} idb=${q3.idb.length}`);
     if (v.art === "direkt") { const z = await probeLesen(page); pruefe(!!z && z.wert && z.wert.id === id, P, "Eingabe kam am Server an (Wert = geschriebener)", "master", z ? `Version ${z.version}` : "nicht lesbar"); }
-    else { await B.bueroOeffnen(page); const z = await B.testZeile(page); pruefe(!!z && z.name === v.ziel, P, "Eingabe kam am Server an (Name der Test-Fiche = geschriebener)", "master", z ? z.name : "Test-Fiche nicht gefunden"); }
+    else { await B.bueroOeffnen(page); const z = (await B.zeilen(page)).find((x) => x.name === v.ziel); pruefe(!!z && z.name === v.ziel, P, "Eingabe kam am Server an (Name der Test-Fiche = geschriebener)", "master", z ? z.name : "Test-Fiche nicht gefunden"); }
     const sendungen = spur.filter((x) => x.m !== "GET" && /app_state/.test(x.u)).length;
     pruefe(sendungen <= 1, P, "nichts doppelt: höchstens eine Sendung an app_state nach dem Neustart", "master", `Sendungen=${sendungen}`);
   } finally { await ctx.unroute(SUPA).catch(() => {}); await s.schliessen(); }
@@ -159,7 +173,8 @@ async function quittung() {
     const w2 = await schreibGeste(page, v, `${MARKE}-q-nein-${Date.now()}`, 2);
     const mm = await meldungen(page, v.art === "buero" ? B.FORM : "body", 8000);
     const q = await warteschlange(page);
-    pruefe(w2 === "ok" && (mm.toastFehler.length > 0 || mm.alarm.length > 0), P, "abgelehnte Schreibung wird dem Benutzer SICHTBAR gemeldet (Fehler-Toast / Alarm), nicht still verworfen", "chefin", `${meldungText(mm)} · Warteschlange ls=${q.ls.length} idb=${q.idb.length}`, mm);
+    if (!an("schreib_quittung")) melde("INFO", P, "Schalter aus: abgelehnte Schreibung — Ausgangsverhalten 3.5.4.1 (Vergleichswert, keine Bewertung)", "chefin", `${meldungText(mm)} · Warteschlange ls=${q.ls.length} idb=${q.idb.length}`);
+    else pruefe(w2 === "ok" && (mm.toastFehler.length > 0 || mm.alarm.length > 0), P, "abgelehnte Schreibung wird dem Benutzer SICHTBAR gemeldet (Fehler-Toast / Alarm), nicht still verworfen", "chefin", `${meldungText(mm)} · Warteschlange ls=${q.ls.length} idb=${q.idb.length}`, mm);
   } finally { await ctx.unroute(/\/rest\/v1\/app_state/).catch(() => {}); await s.schliessen(); }
 }
 
@@ -240,6 +255,14 @@ async function maSchlank() {
     const lesen = () => page.evaluate(() => ({ schlank: !!document.querySelector('[data-anker="ma-schlank"]'), tabs: [...document.querySelectorAll('[data-anker^="ma-tab-"]')].map((b) => b.getAttribute("data-anker") + "=" + (b.innerText || "").trim()), menue: [...document.querySelectorAll("[data-view]")].map((b) => b.dataset.view), kanten: document.body.innerText.length }));
     await page.waitForSelector('[data-anker="ma-schlank"], nav', { timeout: 60000 }).catch(() => {});
     const an1 = await lesen();
+    // Die Weiche zeigt zuerst die Schale (data-anker=ma-schlank) und lädt die App danach nach: frische Seite im selben Login, alle 250 ms abtasten
+    const p2 = await page.context().newPage(); const chunks = []; p2.on("request", (r) => { if (/MaSchlank|geteilt|App-/.test(r.url())) chunks.push(new URL(r.url()).pathname.split("/").pop()); });
+    await p2.goto(STAGING + "/", { waitUntil: "domcontentloaded", timeout: 90000 });
+    let gesehen = false; const t0 = Date.now();
+    for (let i = 0; i < 80 && !gesehen; i++) { gesehen = await p2.evaluate(() => !!document.querySelector('[data-anker="ma-schlank"]')).catch(() => false); if (!gesehen) await p2.waitForTimeout(250); }
+    an1.schlank = an1.schlank || gesehen; an1.erstSchale = gesehen ? Date.now() - t0 : null;
+    melde("INFO", P, "Schale beim Booten gesehen · geladene Chunks (MaSchlank/geteilt/App)", "mitarbeiter", `schale=${gesehen}${gesehen ? " nach " + an1.erstSchale + " ms" : ""} · ${[...new Set(chunks)].join(", ") || "—"}`);
+    await p2.close().catch(() => {});
     melde("INFO", P, `Schalter laut START: ${an("ma_schlank") ? "an" : "aus"} · Einstieg schlank: ${an1.schlank}`, "mitarbeiter", `Tabs: ${an1.tabs.join(" | ") || "—"} · Menü-Ansichten: ${an1.menue.join(",") || "—"}`);
     if (an("ma_schlank")) pruefe(an1.schlank, P, "Schalter an: der Mitarbeiter bekommt den schlanken Einstieg (data-anker=ma-schlank)", "mitarbeiter", `Tabs=${an1.tabs.length}`);
     else pruefe(!an1.schlank, P, "Schalter aus: volle App wie 3.5.4.1", "mitarbeiter", `schlank=${an1.schlank}`);
@@ -257,14 +280,16 @@ async function maSchlank() {
 // ---------- Lauf ----------
 console.log(`RETEST 3.5.5 · Schalter · Ziel ${ZIEL} · an laut START: ${[...AN].join(",") || "—"} · Start ${new Date().toISOString()}`);
 try {
+  const NUR = (process.env.RETEST355_NUR || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const lauf = (n, f) => (!NUR.length || NUR.includes(n)) ? punkt(n, f) : null;
   if (ZIEL !== "lokal") await punkt("Client-Kennung", kennung);
   if (!process.argv.includes("--kennung")) {
-    await punkt("outbox_idb", outbox);
-    await punkt("schreib_quittung", quittung);
-    await punkt("archive_auf_abruf", archiv);
-    await punkt("chat_bilanz", chat);
-    await punkt("rest", rest);
-    await punkt("ma_schlank", maSchlank);
+    await lauf("outbox_idb", outbox);
+    await lauf("schreib_quittung", quittung);
+    await lauf("archive_auf_abruf", archiv);
+    await lauf("chat_bilanz", chat);
+    await lauf("rest", rest);
+    await lauf("ma_schlank", maSchlank);
   }
 } finally { await ende(); }
 const z = (s) => ERGEBNIS.filter((e) => e.status === s).length;
