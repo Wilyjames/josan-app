@@ -129,6 +129,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `mitarbeiter.write` Mitarbeiter-Stammdaten pflegen | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `sonder.dokumentregel` Sperrregel für Nachweise ändern | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `sonder.mitarbeiter_einladen` Mitarbeiter-Zugang einladen | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
+| `sonder.papierkorb_lesen` Papierkorb: gelöschte Dokumente sehen | sonder | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.verwaltung_rueckweg` Verwaltung: Rückweg in die Akte | sonder | ✓ | ✓ | · | · | · | · | · | · | · | · | · | ✓ | · | · | · | · |
 | `sonder.datencenter_alles` Datencenter: alle Kategorien | sonder | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | `sonder.ist_bestaetigen` Ist-Zeiten bestätigen (Monat) | sonder | ✓ | ✓ | · | ✓ | · | · | · | · | · | · | · | · | · | · | · | · |
@@ -412,7 +413,7 @@ Gemessene Abweichungen (gemeldet, nicht geglättet):
 | `notation.daten_lesen` Notation vollständig lesen | lesen | ✓ | ✓ | ✓ | ✓ | · | · | · | · | · | · | · | · | · | · | ✓ | · |
 | `verlauf.alle_lesen` Verlauf aller lesen | lesen | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 
-Summe je Rolle: Admin 307 · GF 281 · TL 171 · EL 147 · UK 58 · FG 60 · Stat 78 · PM 58 · Lohn 94 · KS 73 · FP 73 · Verw 110 · Mat 58 · LN 74 · QM 149 · MA 0 (von 307).
+Summe je Rolle: Admin 308 · GF 281 · TL 171 · EL 147 · UK 58 · FG 60 · Stat 78 · PM 58 · Lohn 94 · KS 73 · FP 73 · Verw 110 · Mat 58 · LN 74 · QM 149 · MA 0 (von 308).
 <!-- <<< W4-ROLLEN-TABELLE -->
 
 ## 9. Smoke Staging 16 Rollen (27.10.2026): Menü sichtbar, Ansicht „Keine Berechtigung“

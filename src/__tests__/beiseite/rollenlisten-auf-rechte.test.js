@@ -145,8 +145,49 @@ describe("⑥ Anträge — entscheiden, sehen, zählen (antraege/logic.js, App.j
     expect(nurUrlaubKrank("lohn"), "lohn entscheidet jetzt auch Sonstige → sieht alles").toBe(false);
     expect(siehtAltAntrag("lohn", "sonstige")).toBe(true);
   });
-  it("Tausch bleibt (kein Server-Recht, FRAGE 6493247848) : einsatzleiter, teamleiter, chefin, master", () => {
+  it("Tausch → sonder.antrag_tausch (neu, 20261031097000 ; Koordinator 6493588078) : Standard einsatzleiter, teamleiter, chefin, master", () => {
     for (const [d, soll] of [["einsatzleiter", true], ["teamleiter", true], ["chefin", true], ["master", true], ["lohn", false], ["verwaltung", false]])
       expect(kannBearbeiten(d, "tausch"), d).toBe(soll);
+  });
+  it("Tausch : die Tabelle entscheidet", () => {
+    nur("sonder.antrag_tausch", ["administrator", "verwaltung"]);
+    expect(kannBearbeiten("verwaltung", "tausch")).toBe(true);
+    expect(kannBearbeiten("einsatzleiter", "tausch")).toBe(false);
+    expect(kannBearbeiten("teamleiter", "tausch")).toBe(false);
+  });
+});
+
+describe("⑦ Papierkorb lesen (papierkorb/logic.js) → sonder.papierkorb_lesen (neu, 20261031097010) statt drole===\"verwaltung\"", () => {
+  const PK = lies("../../modules/papierkorb/logic.js");
+  it("keine Rollenbindung ; das Recht, Standard master + verwaltung ; vollzugriff bleibt", () => {
+    expect(PK).not.toContain('drole === "verwaltung"');
+    expect(PK).toContain('rechtOderStandard("sonder.papierkorb_lesen", drole, ["master", "verwaltung"]) && hatRecht("schreiben.dateien", drole)');
+    expect(PK).toContain('hatRecht("sonder.vollzugriff", drole, VOLL)');
+  });
+  it("die Tabelle entscheidet", async () => {
+    const { darfPapierkorbLesen } = await import("../../modules/papierkorb/logic.js");
+    expect(darfPapierkorbLesen("verwaltung")).toBe(true);
+    expect(darfPapierkorbLesen("teamleiter")).toBe(false);
+    RS.setRechteZeilen([
+      ...["administrator", "teamleiter"].map((rolle) => ({ rolle, permission: "sonder.papierkorb_lesen" })),
+      ...["administrator", "teamleiter", "verwaltung"].map((rolle) => ({ rolle, permission: "schreiben.dateien" })),
+      { rolle: "administrator", permission: "sonder.vollzugriff" }]);
+    expect(darfPapierkorbLesen("teamleiter")).toBe(true);
+    expect(darfPapierkorbLesen("verwaltung")).toBe(false);
+  });
+});
+
+describe("⑧ Belegverlust : Tank-Manager-Grenze (kraftstoff/repository.js) → sonder.fehlendes_geld_buchen (bestehend ; Koordinator 6493588078, A4)", () => {
+  const KR = lies("../../modules/kraftstoff/repository.js");
+  it("keine feste Rolle ; das bestehende Recht, Standard kraftstoff + master (= Prod : kraftstoff, administrator)", () => {
+    expect(KR).not.toContain('istTankManager: rolle === "kraftstoff" || rolle === "master"');
+    expect(KR).toContain('istTankManager: rechtOderStandard("sonder.fehlendes_geld_buchen", rolle, ["kraftstoff", "master"])');
+  });
+  it("die Tabelle entscheidet ; die GF bekommt nichts dazu", () => {
+    const tm = (d) => RS.rechtOderStandard("sonder.fehlendes_geld_buchen", d, ["kraftstoff", "master"]);
+    expect(tm("chefin")).toBe(false);
+    nur("sonder.fehlendes_geld_buchen", ["administrator", "ln_manager"]);
+    expect(tm("lnb")).toBe(true);
+    expect(tm("kraftstoff")).toBe(false);
   });
 });

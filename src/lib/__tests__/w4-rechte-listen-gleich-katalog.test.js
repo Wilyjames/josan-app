@@ -49,7 +49,7 @@ for (const [p, s] of QUELLE)
 describe("W4 — die Rückfall-Listen des Codes sind der Standard des Katalogs", () => {
   it("es gibt die Aufrufe", () => { expect(AUFRUFE.length).toBeGreaterThan(30); });
   const KAT = new Map(rechteKatalog().map((e) => [e.recht, e.standard]));
-  const SERVER = { "anzeige.write": ["master"], "kraftstoff.bearbeiten": ["master", "chefin", "kraftstoff"], "nachtrag.entscheiden": ["master", "chefin"], "funktionen.write": ["master", "chefin", "verwaltung"], "antraege.vorschuss_entscheiden": ["master", "chefin", "lohn"] };   // droit serveur (20260913110000) : administrator seul · 29.10.2026 K3-FIX-BEISEITE (Koordinator #36 6493013719, Regel ③) : weitere reine Server-Rechte, Rollen = Prod-Abzug 85caef48e
+  const SERVER = { "anzeige.write": ["master"], "kraftstoff.bearbeiten": ["master", "chefin", "kraftstoff"], "nachtrag.entscheiden": ["master", "chefin"], "funktionen.write": ["master", "chefin", "verwaltung"], "antraege.vorschuss_entscheiden": ["master", "chefin", "lohn"], "sonder.antrag_tausch": ["einsatzleiter", "teamleiter", "chefin", "master"] };   // droit serveur (20260913110000) : administrator seul · 29.10.2026 K3-FIX-BEISEITE (Koordinator #36 6493013719, Regel ③) : weitere reine Server-Rechte, Rollen = Prod-Abzug 85caef48e
   for (const a of AUFRUFE) {
     it(`${a.recht} in ${a.datei}`, () => {
       const code = a.liste.startsWith("[") ? teile(a.liste.slice(1, -1), 0) : aufloesen(a.liste);
