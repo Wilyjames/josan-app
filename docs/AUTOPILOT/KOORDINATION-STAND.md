@@ -99,6 +99,10 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 06:36Z:**
+  - Koordinator still von 05:20Z bis 06:20Z, erinnert um 06:19Z (6489510309). **Keine ÜBERGABE:** „Ich führe weiter“ ([6489536521](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6489536521)).
+  - **RENDU S1** K3-STORAGE: `ext/storage-s1` @ **`5fd0f8774`** ← `1fbf4baba` ← `64d97b97f`, von `de20c45fb`. Migrationen `20261031010000` und `…010100` ([#36 6489563612](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6489563612)).
+  - **Gegenprobe:** PRÜFER-4 `session_01CJuqppZTixcBoDu9WTCUFu` prüft, Auftrag [#36 6489593274](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6489593274), Urteil auf #36 (#20 6489573029, 6489665084). K3-STORAGE wartet.
 - **Stand 05:27Z:**
   - **3.5.5 IST LIVE** auf Prod, `de20c45fb`, Client `index-CaC1xiJ8.js`, ~05:08Z. 11 Migrationen angewendet, Regel (ii) vom Inhaber bestätigt (#19 6488599681, [#20 6488609849](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6488609849)). Die Sperre ist aufgehoben. Liste nach 3.5.5: jeder Punkt braucht ein eigenes Inhaber-OK.
   - **Punkt 1 Storage S1:** **K3-STORAGE** `session_01CJuqpkwMEZNqgQQtVUBxKD` (Konto 3), Zweig `ext/storage-s1` von `de20c45fb`. Auftrag [#36 6488691272](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6488691272), RENDU auf #36. Gegenprobe macht PRÜFER-4 (archiviert, wird zum RENDU geholt). Nur S1, Standard AUS (#20 6488691550, 6488764758).
