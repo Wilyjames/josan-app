@@ -312,3 +312,21 @@ Der Ursprung ist also korrekt; der Supabase-CDN hält das Objekt unter seiner UR
 
 **Bänke:** `ext28/dateien-storage-cdn-frisch` (CDN-Double, das die Sonde nachbildet; 3.5.5 per `git show` gegen S1): ① 3.5.5 fällt nach fremder Überschreibung auf den KV zurück (`ausKv` 1, nichts aus dem Bucket), ② S1 signiert neu und liest den Bucket (`ausKv` 0), ③ eigenes Schreiben unverändert, ④ ein CDN, der selbst unter neuem Token lügt → KV, nie alter Inhalt, ⑤ keine Neusignatur ohne Empreinten-Wechsel. `ext28/retest-dual-16-pglite`: der alte Lesepfad (`download` ohne Nonce) macht `schreiben2` rot, der Ursprungspfad grün; Ursprung (eTag) je Schreibung gleich.
 
+### 6.4 Prod-Weg S1, Checkliste (Koordinator 6491236017; jeder Schritt nur durch den Deploy-Agenten, Schalter nur mit Inhaber-OK in der Deploy-Sitzung)
+
+Staging-Stand: Build `c845f8548`, Retest `dual` 16/16 im ersten Lauf, Rückweg `kv` 16/16 mit 0 Storage-Aufrufen, Parität file 236/236, foto 2/2 (6491236017).
+
+| # | Schritt | Womit | Erwartung / Beleg |
+|---|---|---|---|
+| 0 | Vorher messen (nur lesend) | `node scripts/w4-storage/messung.mjs --ref <prod> --rollen`; `select public.kv_dateien_paritaet()` (service_role) | Zahlen festhalten: Familien, Bucket-Objekte, `stand_abgleich`, Lesematrix der Rollen; `read_from.dateien` = `dual` (Prod-Stand 28.10.) |
+| 1 | Migrationen | `20261031010000_ext28_dateien_paritaet.sql`, `20261031010100_ext28_dokument_lesen.sql` (nach `…400100`), wie üblich eingespielt und relu | `kv_dateien_paritaet()` nur service_role; `dokument_lesen` authenticated + service_role, nicht anon; `node scripts/db-manifest.mjs vergleich --live` 0 Abweichungen |
+| 2 | Edge-Funktion `konfig` | `npx supabase functions deploy konfig --project-ref <prod>` (Stand `c845f8548`) | `{action:"lesen"}` liefert die Karte; `{action:"setzen", domain:"dateien_file", wert:"x"}` → 400 (Domäne bekannt, Wert verweigert) |
+| 3 | Frontend | `npm run deploy` (build, `deploy-guard.mjs produktion`, wrangler) auf `c845f8548` | neuer Index-Hash; 3.5.5-Assets bleiben liegen und antworten 200; ohne Schalter byte-gleiches Verhalten (Bank `standard-aus-355`) |
+| 4 | Parität vor dem Schalter | `kv_dateien_paritaet()` | je Familie `abweichend = ohne_stand = ohne_objekt = stand_waisen = objekte_ohne_kv = 0`; fehlt ein Objekt: `dateien-uebernahme.mjs` Trockenlauf → `--ja --erwartet N` (Rückweg `--rollback --lauf <id> --ja`) |
+| 5 | **Inhaber-OK** | in der Deploy-Sitzung | wörtlich für `read_from.dateien_file = dual` |
+| 6 | Schalter | `konfig` `{action:"setzen", domain:"dateien_file", wert:"dual"}` | `lesen` zeigt `dateien_file = dual`; `dateien` bleibt wie es ist |
+| 7 | Nachher | Boot-Stichprobe (Dispo + MA, 0× 42501, 0 pageerror); `kv_dateien_paritaet()`; `messung.mjs --rollen` | Parität weiter 0 Abweichungen; Objekte wachsen mit den Schreibungen; Lesematrix unverändert (dual liest den KV) |
+| 8 | Rückweg | `konfig` `{action:"setzen", domain:"dateien_file", wert:"kv"}` | sofort wirksam, kein Deploy; der KV war nie etwas anderes als die Quelle; Objekte bleiben (nichts löschen) |
+
+Der Retest `retest-dual.mjs` läuft **nicht** auf Prod (Erlaubnisliste Staging): Der Prod-Beleg sind Parität, Boot-Stichprobe und Lesematrix. Danach `storage` für `file` (Staging zuerst, `--modus storage`, Boot-Messung), dann S2 (`foto`, §6.2).
+
