@@ -186,3 +186,19 @@ for (const stellung of ["kv", "aus"]) {
     });
   });
 }
+
+// ------------------------------------------------------------
+//  Der Vermerk in der Liste der benannten Ausnahmen von « Lesen schreibt nie »
+//  (lib/leseAufrufe.js, gelesen von scripts/r33/boot-bank/bank.mjs --waechter).
+// ------------------------------------------------------------
+describe("benannte Ausnahme `glocken_waechter`", () => {
+  it("deckt glocke_zurueckziehen mit Obergrenze 5 je Seitenladung — und kein Senden", async () => {
+    const { benannteAusnahme, BENANNTE_AUSNAHMEN } = await import("../../lib/leseAufrufe.js");
+    expect(BENANNTE_AUSNAHMEN.map((a) => a.name)).toContain("glocken_waechter");
+    const z = new Map();
+    for (let i = 0; i < 5; i++) expect(benannteAusnahme("rpc/glocke_zurueckziehen", { zaehler: z })).toBe("glocken_waechter");
+    expect(benannteAusnahme("rpc/glocke_zurueckziehen", { zaehler: z })).toBe(null);
+    expect(benannteAusnahme("rpc/glocke_senden", { zaehler: new Map() })).toBe(null);   // nur im Vorlauf (erststart)
+    expect(benannteAusnahme("state:notifv2", { zaehler: new Map() })).toBe(null);
+  });
+});
