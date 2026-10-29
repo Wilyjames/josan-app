@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 04:34Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -99,7 +99,10 @@ Letzter Lauf: 29.10.2026 04:34Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
-- **Prod gestoppt** (Stand 04:34Z):
+- **Stand 04:54Z:**
+  - Train `de20c45fb` (04:36Z) ← `2037411a0` (kontrollen, Shard 7) ← `e880f1ebc`. **3.5.5 FERTIG `de20c45fb`** um 04:42Z, **STAGING FREI `de20c45fb`** um 04:43Z, Client `index-DZI0GDk5.js`, keine Migration (#19 6488144192, 6488155401). Nachläufe R1 und R7 laufen.
+  - Shards auf `e880f1ebc`: 1, 3, 4, 8 grün. 6 und 7 sind durch die neuen Köpfe behoben. **2/8 ROT**: Zeitbank Papierkorb, +7,6 ms bei < 5 ms, kein Nachlauf belegt. **5/8 ohne Bericht.** Gemeldet [6488272176](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6488272176) (FERTIG ohne belegte 8/8). Offen.
+  - Vorher (04:34Z):
   - **Train `e880f1ebc`** (04:20Z) = `a1fce9932` + K3-FIX-BUERO bis `3c478b1de` (PRÜFER-4 grün für ii, ii′ und d, 6487776946) + Register ([#20 6487826644](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6487826644)).
   - Shards auf `e880f1ebc`: Der Koordinator lässt sie lokal laufen, Konto 3 seit 04:26Z mit 8 neuen Sitzungen (6487927725). **7/8 ROT** um 04:33Z: `lauf4/kontrollen.test.js:367` (Gate Sweep Wortlaut 541, #19 6488014485).
   - K3-FIX-BUERO auf `fix/r355-k3-buero`: (d) Journal blockiert nicht mehr `7c761000a`, (ii′) leeres Foto → Monat gilt als geschlossen `3c478b1de` (Entscheid 6487651717). PRÜFER-4 meldet (ii) `47367ff2c` grün (6487639224), die Gegenprobe für (d)/(ii′) steht aus. Noch nicht im Train.
