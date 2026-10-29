@@ -9,9 +9,17 @@
 // Repli sur l'ancienne relecture totale, une fois : au premier tour (aucun
 // relevé de référence encore), hôte sans `aenderungenSeit`, relevé tombé, ou
 // relevé plein (1000 lignes, peut-être tronqué).
+// PRÜFER-13 6498987874 ① : `aenderungenSeit` ne voit que `app_state`. Les
+// requêtes qui lisent les TABLES (read_from=tables) perdaient leur relecture au
+// retour au premier plan et au filet ; à chaque tour visible qui ne relit pas
+// déjà tout, leurs racines (`TABELLEN_WURZELN`) sont donc invalidées via
+// `invalidieren(root)`. Ce sont des lignes sous RLS, pas les blobs de app_state.
+import { TABELLEN_WURZELN } from "../data/realtimeTabellenKarte.js";
+
 export const VERSIONS_TOUT_MAX_ZEILEN = 1000;
 
-export function versionsTout({ storage, abgleich, planifie, versteckt = () => false } = {}) {
+export function versionsTout({ storage, abgleich, planifie, versteckt = () => false, invalidieren = null, wurzeln = TABELLEN_WURZELN } = {}) {
+  const tabellen = () => { if (typeof invalidieren !== "function") return; for (const r of wurzeln) { try { invalidieren(r); } catch { /* une racine ne doit pas arrêter le filet */ } } };
   let basis = false;      // un relevé de référence est posé dans `abgleich`
   let laeuft = false;
   return async function tick() {
@@ -23,6 +31,7 @@ export function versionsTout({ storage, abgleich, planifie, versteckt = () => fa
       const keys = abgleich.aufnehmen(zeilen);
       if (!basis || (Array.isArray(zeilen) && zeilen.length >= VERSIONS_TOUT_MAX_ZEILEN)) { basis = true; planifie({}); return { art: "alles" }; }
       for (const k of keys) planifie({ key: k });
+      tabellen();
       return { art: "gezielt", keys };
     } catch {
       planifie({});

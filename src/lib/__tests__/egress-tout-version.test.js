@@ -53,3 +53,23 @@ describe("EGRESS-TOUT · le filet lit les versions d'abord", () => {
     expect(src).toMatch(/!document\.hidden\)toutTick\(\);/);
   });
 });
+
+describe("EGRESS-TOUT · PRÜFER-13 ① : les racines des tables restent relues", () => {
+  it("tour sans changement app_state → racines des tables invalidées, state:dokumente non", async () => {
+    const w = welt(); const inv = [];
+    const tick = versionsTout({ storage: w.storage, abgleich: aenderungsAbgleich(), planifie: w.planifie, invalidieren: (r) => inv.push(r) });
+    await tick(); w.voll.clear(); inv.length = 0;
+    await tick();
+    expect(w.voll.get("state:dokumente") || 0).toBe(0);
+    for (const r of ["bestaetigung", "unbestaetigt", "kraftstoff", "fuhrpark"]) expect(inv).toContain(r);
+  });
+  it("onglet caché → aucune racine invalidée", async () => {
+    const w = welt(); const inv = [];
+    await versionsTout({ storage: w.storage, abgleich: aenderungsAbgleich(), planifie: w.planifie, invalidieren: (r) => inv.push(r), versteckt: () => true })();
+    expect(inv).toEqual([]);
+  });
+  it("App.jsx passe invalidieren au filet", () => {
+    const src = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/invalidieren:r=>queryClient\.invalidateQueries\(\{queryKey:\[r\]\}\)\}\);const t=setInterval\(toutTick,120000\)/);
+  });
+});
