@@ -30,6 +30,8 @@
 //   kv            : app_state je gefaltetem Schluessel : Groesse, Version (kumuliert),
 //                   letzte Schreibung ; mit --vorher : Schreibrate (Δversion / Stunde).
 //   tabellen      : Tabellen mit eigenem Weg : Zeilen, Groesse, geaenderte Zeilen im Fenster.
+//   zaehler       : kv_kollision_zaehler (Kollisions-Spur, 29.10) : Kollisionen im laufenden
+//                   Schreiben je gefaltetem Schluessel und Tag ; Schalter app_config.kollision_spur.
 //   rangliste     : je Domaene Kollisionen (7 Tage), Schreiber, Groesse, Rate → Risiko.
 // =============================================================================
 import process from "node:process";
@@ -101,7 +103,9 @@ export function abfragen(n = 7) {
            where to_regclass('public.schreib_quittungen') is not null) quittungen_zeilen,
         (select (xpath('/row/n/text()', query_to_xml(format('select count(*) n from public.kv_spiegel_fehler where am > now() - interval %L', '${T} days'), false, true, '')))[1]::text::int
            where to_regclass('public.kv_spiegel_fehler') is not null) spiegel_fehler,
-        (select value ->> 'verlauf' from public.app_config where key = 'read_from') verlauf_modus`,
+        (select value ->> 'verlauf' from public.app_config where key = 'read_from') verlauf_modus,
+        to_regclass('public.kv_kollision_zaehler') is not null zaehler_tabelle,
+        (select value #>> '{}' from public.app_config where key = 'kollision_spur') zaehler_schalter`,
     ereignisse: `select ${ref} schluessel, coalesce(l.grund, '-') grund, l.aktion, (l.am at time zone 'Europe/Berlin')::date tag, count(*)::int n
       from public.event_log l where ${AUSSTAND} and ${fenster}
       group by 1, 2, 3, 4 order by 4, 5 desc`,
@@ -142,6 +146,10 @@ export function abfragen(n = 7) {
       from (values ${EIGENE_TABELLEN.map(([t, s]) => `('${t}', '${s}')`).join(", ")}) t(tabelle, spalte)
       join information_schema.columns c on c.table_schema = 'public' and c.table_name = t.tabelle and c.column_name = t.spalte
       order by geaendert desc`,
+    // Kollisions-Spur (29.10, Migration 20261030411000) : der Zaehler der Kollisionen im laufenden Schreiben,
+    // schon im Server gefaltet. Vor der Migration : Fehler dieser einen Abfrage (spuren.zaehler_tabelle = false).
+    zaehler: `select z.schluessel_gefaltet schluessel, z.tag, z.n::int n from public.kv_kollision_zaehler z
+      where z.tag > (now() at time zone 'Europe/Berlin')::date - ${T} order by z.tag, z.n desc, z.schluessel_gefaltet`,
     schreiber: `select ${ref} schluessel, count(distinct l.akteur)::int schreiber, count(*)::int ereignisse
       from public.event_log l where ${AUSSTAND} and ${fenster} and l.ref_text is not null group by 1 order by 2 desc`,
   };
