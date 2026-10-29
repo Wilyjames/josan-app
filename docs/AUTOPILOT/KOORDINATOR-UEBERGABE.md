@@ -5,7 +5,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 
 > ⚠ **Konto 3 an der Wochen-Grenze** (`seven_day allowed_warning` seit 18:22Z, Reset **4.11.2026 20:00Z**).
 > - In Konto 3 starten keine neuen Sitzungen mehr. Neue Arbeit geht an Konto 4.
-> - Wer übernimmt, prüft zuerst die eigene Nutzung. Konto 4 ist als Koordinator-Konto sicherer.
+> - Entscheid des Inhabers: Konto 3 und Konto 4 bleiben, wie sie sind. Konto 3 übernimmt die Koordination, wenn es so weit ist.
 
 ## 1. Inhaber und Rollen
 - **Inhaber:** Wilfrid.
