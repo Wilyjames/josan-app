@@ -2039,6 +2039,25 @@
       "spalte:kv_kollision_zaehler.schluessel_gefaltet",
       "spalte:kv_kollision_zaehler.tag",
       "tabelle:kv_kollision_zaehler"
+    ],
+    "20261031091000": [
+      "constraint:monatsabschluss_kv_eintraege.monatsabschluss_kv_eintraege_pkey",
+      "funktion:kvs_monatsabschluss_form_fuellen()",
+      "funktion:kvs_monatsabschluss_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "index:monatsabschluss_kv_eintraege_pkey",
+      "koerper:kvs_monatsabschluss_form_fuellen()",
+      "koerper:kvs_monatsabschluss_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "policy:monatsabschluss_kv_eintraege.monatsabschluss_kv_eintraege_lesen",
+      "recht:monatsabschluss_kv_eintraege anon",
+      "recht:monatsabschluss_kv_eintraege authenticated",
+      "recht:monatsabschluss_kv_eintraege service_role",
+      "spalte:monatsabschluss_kv_eintraege.daten",
+      "spalte:monatsabschluss_kv_eintraege.eintrag_id",
+      "spalte:monatsabschluss_kv_eintraege.kv_version",
+      "spalte:monatsabschluss_kv_eintraege.quelle",
+      "spalte:monatsabschluss_kv_eintraege.teil",
+      "spalte:monatsabschluss_kv_eintraege.updated_at",
+      "tabelle:monatsabschluss_kv_eintraege"
     ]
   }
 }
