@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-29T05:58:14.275Z",
+ "erzeugtAm": "2026-10-29T11:12:09.640Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -91097,13 +91097,13 @@
     "eintragBauen",
     "logEreignis",
     "logEreignisKv",
+    "neueFicheSperre",
     "queryClient.invalidateQueries",
     "rid",
+    "stammNeueFiche.halten",
+    "stammNeueFiche.laeuft",
     "tabelleAnhaengen",
-    "tabelleFehlt",
-    "tr.querySelector",
-    "tr.scrollIntoView",
-    "verlaufGemerkt"
+    "tabelleFehlt"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:event_log",
@@ -92099,8 +92099,8 @@
    ],
    "parCeQuElleAppelle": [
     "bereichDef",
-    "live.includes",
     "liveRollen",
+    "rechteGeladen",
     "schreibRollen"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
@@ -92130,14 +92130,14 @@
    "parCeQuElleAppelle": [
     "TABELLE.get",
     "bereichDef",
-    "live.includes",
     "liveRollen",
     "logEreignis",
     "mitarbeiterAlphabetisch",
     "notificationsRepository.sende",
     "rechteGeladen",
     "rechteKatalog",
-    "rechteSetzen"
+    "rechteSetzen",
+    "rechteSpur"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:event_log",
