@@ -165,6 +165,13 @@ if (Number(arg("archivwochen", 0)) > 0) {
   console.error(`[welt] Archivwochen: ${neu.length} (${neu[0]} … ${neu[neu.length - 1]})`);
 }
 if (arg("archiv-schalter", "aus") === "an") await db.query(`update public.app_config set value = value || '{"archive_auf_abruf":true}'::jsonb where key = 'read_from'`);
+// --dateien-file kv|dual|storage (K3-STORAGE 29.10.2026, EXT-28 S2 §6.2 Schritt 5) : read_from.dateien_file wie in Prod ; ohne = nicht gesetzt (kv).
+const DATEIEN_FILE = arg("dateien-file", null);
+const DATEI_ANFRAGE = /(^|[(,"])(demo:)?file:|kv_dateien_stand|\/storage\/v1\//;   // Anfragen der Familie file bis bedienbar (KV, Stand, Bucket)
+if (DATEIEN_FILE != null) {
+  if (!["kv", "dual", "storage"].includes(DATEIEN_FILE)) { console.error("--dateien-file kv|dual|storage"); process.exit(2); }
+  await db.query("update public.app_config set value = value || jsonb_build_object('dateien_file', $1::text) where key = 'read_from'", [DATEIEN_FILE]);
+}
 // --kopf-alt : die Köpfe nach der Regel VOR 20261030350100 (ihr Rückweg, aus dem Kopf der Migration) — die Vorher-Messung.
 if (flag("kopf-alt")) {
   const mig = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261030350100_ext27_dokument_kopf_ohne_bild.sql"), "utf8");
@@ -265,7 +272,7 @@ async function messen(drole, geraet, browser, nachlauf = NACHLAUF) {
     rolle: drole, geraet, ...ev, login_bis_bedienbar: ev.bedienbar != null ? ev.bedienbar - klick : null,
     statisch_n: st.length, statisch_kb_gz: Math.round(sum(st) / 1024), statisch_kb_roh: Math.round(st.reduce((a, x) => a + x.roh, 0) / 1024),
     kopf_roh: reqs.filter((x) => /koepfe/.test(x.k)).map((x) => x.roh), kopf_gz: reqs.filter((x) => /koepfe/.test(x.k)).map((x) => x.b),
-    supabase_n: sb.length, supabase_kb_gz: Math.round(sum(sb) / 1024), wellen: wellen(sb.filter((x) => x.s >= klick)),
+    supabase_n: sb.length, supabase_kb_gz: Math.round(sum(sb) / 1024), wellen: wellen(sb.filter((x) => x.s >= klick)), datei_n: sb.filter((x) => DATEI_ANFRAGE.test(x.k)).length,
     lt_summe: lt.filter(([t]) => t <= bis).reduce((a, [, d]) => a + d, 0), lt_max: Math.max(0, ...lt.filter(([t]) => t <= bis).map(([, d]) => d)),
     fremd: fremd.length, fehler: reqs.filter((x) => x.st >= 400).map((x) => `${x.st} ${x.m} ${x.k}`).slice(0, 8),
     ablauf: [...st.map((x) => ({ ...x, typ: "S" })), ...sb.map((x) => ({ ...x, typ: "R" }))].sort((a, b) => a.s - b.s)
@@ -344,7 +351,7 @@ for (const geraet of GERAETE) for (const rolle of ROLLEN) {
   zeilen.push({ rolle, geraet, maske: median(l.map((x) => x.maske)), bedienbar: median(l.map((x) => x.bedienbar)), login: median(l.map((x) => x.login_bis_bedienbar)), netto: median(l.map((x) => (x.login_bis_bedienbar != null ? x.maske + x.login_bis_bedienbar : null))),
     ansichten: ANSICHTEN.length ? Object.fromEntries(ANSICHTEN.flatMap((a) => ["oeffnen", "oeffnen_ruhig", "liste", "antrag", "anfragen", "wechsel", "wechsel_ruhig"].map((k) => [a + "." + k, median(l.map((x) => x.ansichten && x.ansichten[a] && x.ansichten[a][k]))]).filter(([, v]) => v != null))) : undefined,
     statisch_kb_gz: median(l.map((x) => x.statisch_kb_gz)), supabase_n: median(l.map((x) => x.supabase_n)), supabase_kb_gz: median(l.map((x) => x.supabase_kb_gz)),
-    wellen: median(l.map((x) => x.wellen)), lt_summe: median(l.map((x) => x.lt_summe)), fremd: Math.max(...l.map((x) => x.fremd)) });
+    wellen: median(l.map((x) => x.wellen)), datei_n: median(l.map((x) => x.datei_n)), lt_summe: median(l.map((x) => x.lt_summe)), fremd: Math.max(...l.map((x) => x.fremd)) });
 }
 await browser.close();
 server.close();

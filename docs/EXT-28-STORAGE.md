@@ -330,3 +330,48 @@ Staging-Stand: Build `c845f8548`, Retest `dual` 16/16 im ersten Lauf, Rückweg `
 
 Der Retest `retest-dual.mjs` läuft **nicht** auf Prod (Erlaubnisliste Staging): Der Prod-Beleg sind Parität, Boot-Stichprobe und Lesematrix. Danach `storage` für `file` (Staging zuerst, `--modus storage`, Boot-Messung), dann S2 (`foto`, §6.2).
 
+
+### 6.5 Lesemodus `storage` für `file` (S2 §6.2 Schritt 5, K3-STORAGE 29.10.2026, #20 6492572997)
+
+Vorbedingung: `read_from.dateien_file = dual` auf Staging grün (Retest 16/16, Parität `file` 0 Abweichungen). `foto` bleibt, wie es ist.
+
+**Was der Retest im Modus `storage` jetzt zusätzlich verlangt** (`scripts/w4-storage/retest-dual.mjs --modus storage`):
+- Die Lesung kommt **aus dem Bucket**: `ausBucket ≥ 1` und `ausKv = 0`. Ein stiller Rückfall auf den KV wäre sonst grün, ohne etwas zu belegen.
+- Ein **zweites Gerät** (eigener URL-Cache) liest nach jeder Schreibung des ersten den neuen Inhalt, ebenfalls aus dem Bucket (`ausBucket = 2`, `ausKv = 0`, zwei Signaturen). Das ist genau der CDN-Fall aus §6.3 gegen den echten Staging-CDN.
+- Der Modus `--modus` gilt nur für die Hülle im Skript. **Der Server-Schalter wird nicht berührt**, der Retest kann also vor dem Umschalten laufen.
+
+**Ablauf für den Deploy-Agenten**
+
+| # | Schritt | Befehl | Erwartung |
+|---|---|---|---|
+| 1 | Retest Staging, ohne Schalter | `node scripts/w4-storage/retest-dual.mjs --ref sbiwnyrmfroabvnbjslj --modus storage --konten .env.staging.users` | EXIT 0, 16/16; je schreibender Rolle `fremd` gleich/gleich, `ausKv` 0; Rückweg `kv` mit 0 Storage-Aufrufen |
+| 2 | Boot-Messung, lokal | `node scripts/r355/boot-zeit.mjs --rollen master,mitarbeiter --geraete desktop,390 --laeufe 5 --dateien-file dual` und dasselbe mit `--dateien-file storage`; Warmstart `node scripts/r355/warm-zeit.mjs --rollen mitarbeiter,master --geraete 390 --laeufe 5 --dateien-file dual` bzw. `storage` | **Schranke:** gleiche Zahl Supabase-Anfragen, `datei_n` = 0 in beiden Modi, Median „bedienbar“ in `storage` nicht über `dual` hinaus (im Rauschen der Läufe); alle ≤ 5000 ms |
+| 3 | Inhaber-OK | in der Deploy-Sitzung | wörtlich für `read_from.dateien_file = storage` auf Staging |
+| 4 | Schalter Staging | `konfig` `{action:"setzen", domain:"dateien_file", wert:"storage"}` | `lesen` zeigt `dateien_file = storage` |
+| 5 | Nachher Staging | Retest Schritt 1 erneut; Boot-Stichprobe (Dispo + MA, 0× 42501, 0 pageerror); eine Datei öffnen (Tankbeleg, Dokument-PDF) | wie Schritt 1; `kv_dateien_paritaet()` weiter 0 Abweichungen |
+| 6 | Prod | Inhaber-OK, dann Schalter wie Schritt 4 mit der Prod-Ref | Parität 0; Boot-Stichprobe |
+| 7 | Rückweg jederzeit | `konfig` `{action:"setzen", domain:"dateien_file", wert:"dual"}` (oder `kv`) | sofort wirksam; der KV bleibt die Quelle, nichts wird gelöscht |
+
+**Warum der Boot nicht langsamer wird:** Bis „bedienbar“ liest die App keinen `file:`-Schlüssel. Belegt ist das zweifach:
+- **Gemessen:** Die Boot-Bank zählt `datei_n` (Anfragen an `file:`, `kv_dateien_stand` und `/storage/v1/` bis „bedienbar“). In beiden Modi ist der Wert 0, bei gleicher Zahl Supabase-Anfragen.
+- **Im Code:** Anschläge (`MaAnschlaege`, `SchwarzesBrett`) und Glocke (`NotificationCenter`) lesen die Datei erst beim Klick. Vorschaubilder laden nur Material (`MaterialMaBereich`) und LN-Postfach (`LnPostfach`), und zwar erst beim Öffnen dieser Ansichten.
+
+**Messung 29.10.2026 (Boot-Bank, lokal, Median aus 5 je Lauf, zwei Läufe je Modus abwechselnd):**
+
+| Kaltstart „bedienbar“ (ms) | dual | storage | Δ |
+|---|---|---|---|
+| master desktop | 3617 / 3705 | 3662 / 3620 | −20 |
+| mitarbeiter desktop | 3609 / 3587 | 3596 / 3594 | −3 |
+| master 390 | 3524 / 3581 | 3648 / 3519 | +31 |
+| mitarbeiter 390 | 4271 / 4293 | 4308 / 4215 | −20 |
+
+| Warmstart 390 „bedienbar“ (ms) | kv | storage | Δ |
+|---|---|---|---|
+| mitarbeiter sw | 2419 / 2379 | 2389 / 2452 | +22 |
+| mitarbeiter http | 2437 / 2367 | 2518 / 2509 | +112 |
+| master sw | 2409 / 2331 | 2384 / 2504 | +74 |
+| master http | 2396 / 2443 | 2485 / 2386 | +16 |
+
+In allen Läufen: gleiche Zahl Supabase-Anfragen und KB je Rolle, `datei_n` = 0 (96 Kalt-, 80 Warm-Datensätze), 0 Fehler, alle Warm-Mediane ≤ 3000 ms. Die Streuung zweier Läufe **desselben** Modus reicht bis 120 ms; alle Δ liegen darin. Bis „bedienbar“ läuft in beiden Modi derselbe Code (kein `file:`-Zugriff), ein echter Unterschied ist daher nicht zu erwarten. Ein erster Lauf mit parallel laufenden Bänken (master desktop +659 ms) ist verworfen. Empfehlung: Schritt 2 auf ruhiger Maschine wiederholen.
+
+Im Modus `storage` ändert sich nur das Öffnen einer Datei: eine Abfrage `kv_dateien_stand` und eine Signatur je Los (16 ms) statt einer KV-Zeile, danach der Abruf vom CDN. Ansichten mit vielen Vorschaubildern (Material, LN) sind deshalb die Stelle, die nach dem Umschalten in der Stichprobe (Schritt 5) einmal zu öffnen ist.
