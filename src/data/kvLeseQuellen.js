@@ -128,6 +128,9 @@ export const KV_LESE_QUELLEN = Object.freeze({
       { teil: "geloeschteStammdaten", pfad: ["geloeschteStammdaten"], form: "wert" }] },
   unterkunft_entscheidungen: { schluessel: "state:unterkunft_entscheidungen", zeilen: "eigen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten", sperre: null,
     spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }, { teil: "kandidaten", pfad: ["kandidaten"], form: "liste" }] },
+  // 29.10.2026 EXT Domänen F1 (20261031091000) : der ganze Wert in Formgemeinschaft, ein Monat je Zeile — der Spiegel
+  // von R3.5 (monatsabschluesse, nur ^YYYY-MM$) bleibt daneben ; wer nur die Part liest (ohne Beträge), liest sie wie bisher
+  monatsabschluss: { schluessel: "state:monatsabschluss", spec: [O([])], zeilen: "kv4", tabelle: "monatsabschluss_kv_eintraege", sperre: null },
 });
 
 /** Le domaine de lecture d'une clé KV, ou null (clé non miroitée). */
