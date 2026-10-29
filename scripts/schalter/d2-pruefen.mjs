@@ -9,7 +9,8 @@
 // · Mesure par compte : le mode du serveur (app_config.read_from), les octets de
 //   `state:dokumente` (ce qu'un boot tire sous kv) et ceux de la porte
 //   `dokumente_koepfe_stand_lesen` (ce que les vues de liste tireront sous
-//   tables), puis un `dokument_lesen` sur la première tête (la fiche seule).
+//   tables), puis un `dokument_lesen` sur la première tête (la fiche seule),
+//   jamais en dual (la porte y écrit kv_lese_abweichungen).
 // · Sortie : mode, octets, nombre de têtes, oui/non. Aucune valeur de fiche.
 // · Une ref hors Staging (la production comprise) exige --nur-lesen-prod, sinon EXIT 2.
 // · EXIT 0 : portes présentes, têtes lisibles ; 1 : befund ; 2 : refus / config.
@@ -66,7 +67,8 @@ async function main() {
   const koepfe = k.error ? null : k.data;
   let fiche = null;
   const erste = koepfe && Array.isArray(koepfe.liste) && koepfe.liste[0] ? koepfe.liste[0].id : null;
-  if (erste) { const f = await sb.rpc("dokument_lesen", { p_id: erste, p_demo: false }); fiche = f.error ? { da: false } : f.data; }
+  // dual : dokument_lesen note une abweichung (volatile) qui bloquerait `schalten tables` — pas d'appel (PRÜFER-9 H1).
+  if (erste && modus !== "dual") { const f = await sb.rpc("dokument_lesen", { p_id: erste, p_demo: false }); fiche = f.error ? { da: false } : f.data; }
   await sb.auth.signOut();
   const u = urteil({ modus, kvBytes, koepfe, fiche });
   console.log(JSON.stringify(u));

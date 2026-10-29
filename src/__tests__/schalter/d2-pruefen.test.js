@@ -16,8 +16,9 @@ describe("d2-pruefen · Garde", () => {
     expect(refZugelassen(null)).toBe(false);
   });
   it("ohne --nur-lesen-prod endet das Skript mit Exit 2", () => {
-    const r = spawnSync(process.execPath, ["scripts/schalter/d2-pruefen.mjs", "--ref", ANDERE], { encoding: "utf8", env: { PATH: process.env.PATH } });
+    const r = spawnSync(process.execPath, ["scripts/schalter/d2-pruefen.mjs", "--ref", ANDERE], { encoding: "utf8", env: { PATH: process.env.PATH, SUPABASE_ANON_KEY: "x", KONTO_EMAIL: "x", KONTO_PASSWORT: "x" } });
     expect(r.status).toBe(2);
+    expect(r.stderr).toMatch(/Ref nicht zugelassen/);   // la garde, pas l'env manquant (PRÜFER-9 H2)
   });
 });
 
