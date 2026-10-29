@@ -99,6 +99,11 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 11:12Z:** (ENDSPURT, sehr hohes Tempo, Kurzfassung)
+  - **Train r356 Shard-Integration:** mehrere Kombinations-Bugs gefunden (nur beim Zusammenspiel zweier Zweige rot, einzeln jeweils grün): NETZ_FRIST_MS-Pin (K4-alt-warm vs. Train), `addB`-Zusammenspiel K4-DUPLIKAT × K4-PLUS, `liens.test.js`-Generatoren. Jeweils sauber zugewiesen (PRÜFER-4/8, K4) und in Arbeit.
+  - **Prüfer-Umverteilung ohne Doppelarbeit:** `ef7457a88` (Kollision) geht von PRÜFER-4 an PRÜFER-6, PRÜFER-4 gibt seine Rohwerte weiter statt ein eigenes Urteil zu fällen — explizit vermieden, dass beide urteilen.
+  - **Neuer Zweig `ext/train-r357`** (K3-TRAIN-357) sichtbar, Zweck noch unklar — beobachten, ob es sich um eine neue Runde oder nur Vorbereitung handelt.
+  - Kein Crossing, Koordinator löst jede Blockade selbst mit klarer Zuweisung.
 - **Stand 10:48Z:** (Kurzfassung)
   - **Noch mehr Prüfer (Inhaber-Auftrag):** PRÜFER-6, PRÜFER-7 (Konto 3), PRÜFER-8 (Konto 4) neu dazu. Neue Prüfer-Aufteilung angekündigt (6494587013).
   - **Verlauf (Z) Vorbau erlaubt, Schalter bleibt zu:** K3-F2-PLANUNG hat `ext/z-verlauf` @ `0f9f6bee6` gebaut (P15 `event_log`/`verlauf_seite`, kein neuer kv4-Spiegel). Ausdrücklich **nichts ausführen, nichts schalten** — Übernahme und `read_from.verlauf=tables` bleiben Prod-Schritte mit Inhaber-OK. Kein Widerspruch zur „Z zuletzt"-Regel.
