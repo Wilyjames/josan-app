@@ -163,7 +163,7 @@ export function dateienAnbinden(speicher, {
         { upsert: true, contentType: "application/json" });
       if (error) throw error;
       zaehler.abgelegt += 1;
-      urlCache.delete(key);
+      urlCache.delete(key);                 // la prochaine lecture signe de nouveau : jeton neuf, l'origine (voir urlsFuer)
       if (nachholen.delete(key)) lokalSchreiben(ls, nachholen);
       return true;
     } catch (e) {
@@ -194,15 +194,21 @@ export function dateienAnbinden(speicher, {
   catch { /* pas de DOM */ }
 
   // Les URL signées qui manquent, EN UNE requête pour toutes les clés.
-  const urlsFuer = async (keys) => {
+  // S1 (29.10.2026, #36 6490580620) : une URL vaut pour UNE empreinte. Le CDN
+  // garde l'objet sous son jeton (cache-sonde.mjs sur Staging : même URL signée
+  // après réécriture = ancien contenu, cf-cache-status HIT, `cacheNonce` sans
+  // effet sur une URL signée ; un NOUVEAU jeton = MISS = contenu de l'origine).
+  // Quand l'empreinte du stand change, on signe de nouveau : le jeton change, le
+  // CDN va à l'origine. Les objets déjà déposés n'ont rien à refaire.
+  const urlsFuer = async (keys, st = {}) => {
     const t = jetzt();
-    const fehlt = keys.filter((k) => { const u = urlCache.get(k); return !u || u.bis - URL_RESERVE_MS <= t; });
+    const fehlt = keys.filter((k) => { const u = urlCache.get(k); return !u || u.bis - URL_RESERVE_MS <= t || (st[k] && u.sha !== st[k].sha256); });
     if (fehlt.length) {
       zaehler.signierRunden += 1;
       const { data, error } = await bucket().createSignedUrls(fehlt, URL_GUELTIG_S);
       if (error) throw error;
       for (const z of Array.isArray(data) ? data : []) {
-        if (z && z.path && z.signedUrl && !z.error) { urlCache.set(z.path, { url: z.signedUrl, bis: t + URL_GUELTIG_S * 1000 }); zaehler.signiert += 1; }
+        if (z && z.path && z.signedUrl && !z.error) { urlCache.set(z.path, { url: z.signedUrl, bis: t + URL_GUELTIG_S * 1000, sha: st[z.path] ? st[z.path].sha256 : null }); zaehler.signiert += 1; }
       }
     }
     const aus = {};
@@ -225,7 +231,7 @@ export function dateienAnbinden(speicher, {
     }
     if (zuHolen.length) {
       let urls = {};
-      try { urls = await urlsFuer(zuHolen); } catch { urls = {}; }
+      try { urls = await urlsFuer(zuHolen, st); } catch { urls = {}; }
       await inGruppen(zuHolen, async (k) => {
         const s = st[k];
         try {

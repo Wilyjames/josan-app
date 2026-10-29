@@ -17,7 +17,9 @@
 //     1. écrire `file:retest-dual-<rôle>` (schreiben1) ; puis une 2e valeur (schreiben2) ;
 //     2. après chaque écriture acceptée au KV : l'objet du bucket doit exister
 //        pour ce compte et porter l'empreinte du KV, et kv_dateien_stand aussi :
-//        KV = Objekt = Hash ;
+//        KV = Objekt = Hash. L'objet se lit à l'ORIGINE, pas au CDN (#36
+//        6490580620, cache-sonde.mjs) : `download` avec `cacheNonce=<empreinte
+//        du KV>` (le contenu), et `/object/info` (eTag = md5 du contenu) ;
 //     3. une écriture REFUSÉE au KV doit l'être aussi au bucket (sonde directe) :
 //        les droits sont les mêmes des deux côtés ;
 //     4. lire par l'enveloppe dans le mode demandé : la valeur du KV ;
@@ -46,6 +48,7 @@ export const ROLLEN = ["master", "chefin", "teamleiter", "einsatzleiter", "unter
   "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "qm", "mitarbeiter"];
 
 export const sha256 = (s) => createHash("sha256").update(s, "utf8").digest("hex");
+export const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
 const kurz = (s) => (s ? sha256(s).slice(0, 12) : null);
 
 /** La clé d'essai d'un rôle, par famille. */
@@ -98,14 +101,23 @@ export async function retestRolle(rolle, welt, { familie = "file", modus = "dual
       // l'objet, l'empreinte, et le KV relu : KV = Objekt = Hash
       const relu = await welt.speicher.get(key, true);
       const kvText = relu ? objektText(relu.value) : null;
-      const obj = await welt.objektLesen(key);
+      const sKv = kvText == null ? null : sha256(kvText);
+      const obj = await welt.objektLesen(key, sKv);                       // l'origine : cacheNonce = empreinte attendue
       const st = await welt.stand([key]);
-      const sKv = kvText == null ? null : sha256(kvText), sObj = obj == null ? null : sha256(obj), sSt = st[key] ? st[key].sha256 : null;
+      const sObj = obj == null ? null : sha256(obj), sSt = st[key] ? st[key].sha256 : null;
       r.objekt[name] = obj == null ? "fehlt" : "da";
       r.stand[name] = sSt ? kurz(sSt) : "fehlt";
-      const gleich = modus === "kv" ? (sKv != null && sKv === sSt) : (sKv != null && sKv === sObj && sKv === sSt);
+      let ursprung = null;                                                // eTag de /object/info = md5(contenu), sans CDN
+      if (welt.objektUrsprung && modus !== "kv") {
+        const etag = await welt.objektUrsprung(key);
+        ursprung = etag == null ? "fehlt" : (kvText != null && etag === md5(kvText) ? "gleich" : "ABWEICHEND");
+        if (!r.ursprung) r.ursprung = {};
+        r.ursprung[name] = ursprung;
+      }
+      const gleich = modus === "kv" ? (sKv != null && sKv === sSt)
+        : (sKv != null && sKv === sObj && sKv === sSt && ursprung !== "ABWEICHEND" && ursprung !== "fehlt");
       r.paritaet[name] = gleich;
-      if (!gleich) befund(`${name} : KV ${kurz(sKv)} / Objekt ${kurz(sObj)} / Stand ${kurz(sSt)} nicht gleich`);
+      if (!gleich) befund(`${name} : KV ${kurz(sKv)} / Objekt ${kurz(sObj)} / Stand ${kurz(sSt)} / Ursprung ${ursprung || "–"} nicht gleich`);
     } else {
       // 3. refusé au KV → refusé au bucket aussi
       const direkt = await welt.objektSchreiben(key, objektText(w));
@@ -129,10 +141,11 @@ export async function retestRolle(rolle, welt, { familie = "file", modus = "dual
     r.lesen = z ? (z.value == null ? "null" : "wert") : "fehlt";
   }
 
-  // 5. effacer l'objet : non, pour tous.
-  const vorLoeschen = await welt.objektLesen(key);
+  // 5. effacer l'objet : non, pour tous (lecture à l'origine, empreinte du KV).
+  const sJetzt = letzter == null ? null : sha256(objektText(letzter));
+  const vorLoeschen = await welt.objektLesen(key, sJetzt);
   const del = await welt.objektLoeschen(key);
-  const nachLoeschen = await welt.objektLesen(key);
+  const nachLoeschen = await welt.objektLesen(key, sJetzt);
   if (vorLoeschen == null) r.loeschenObjekt = "unlesbar";
   else r.loeschenObjekt = nachLoeschen != null ? "nein" : "JA";
   if (r.loeschenObjekt === "JA" || del === "ja") { r.loeschenObjekt = "JA"; befund("DELETE auf dem Objekt ist möglich"); }
@@ -163,7 +176,8 @@ export async function retestRolle(rolle, welt, { familie = "file", modus = "dual
   return r;
 }
 
-/** Les 16 rôles. weltFuer(rolle) → { speicher, bucket, stand, holen, objektLesen, objektSchreiben, objektLoeschen, zaehler?, schliessen? } */
+/** Les 16 rôles. weltFuer(rolle) → { speicher, bucket, stand, holen, objektLesen(name, sha), objektUrsprung?(name) → etag md5,
+ *  objektSchreiben, objektLoeschen, zaehler?, schliessen? } */
 export async function retest({ rollen = ROLLEN, weltFuer, familie = "file", modus = "dual", lauf = "", behalten = false, log = () => {} }) {
   if (!DATEIEN_MODI.includes(modus)) throw new Error("modus muss kv|dual|storage sein");
   const aus = { familie, modus, lauf: lauf || null, rollen: [], zusammenfassung: {} };
@@ -173,7 +187,7 @@ export async function retest({ rollen = ROLLEN, weltFuer, familie = "file", modu
     try { aus.rollen.push(await retestRolle(rolle, welt, { familie, modus, lauf, behalten, log })); }
     finally { if (welt.schliessen) await welt.schliessen(); }
     const r = aus.rollen[aus.rollen.length - 1];
-    log(`  ${r.gruen ? "✓" : "✗"} ${rolle.padEnd(16)} KV ${r.kv.schreiben1}/${r.kv.schreiben2} · Objekt ${r.objekt.schreiben1}/${r.objekt.schreiben2} · Parität ${r.paritaet.schreiben1}/${r.paritaet.schreiben2} · löschen ${r.loeschenObjekt} · Rückweg ${r.rueckweg ? (r.rueckweg.gleich ? "gleich" : "ABW") + "/" + r.rueckweg.storageAufrufe : "–"}`);
+    log(`  ${r.gruen ? "✓" : "✗"} ${rolle.padEnd(16)} KV ${r.kv.schreiben1}/${r.kv.schreiben2} · Objekt ${r.objekt.schreiben1}/${r.objekt.schreiben2} · Ursprung ${r.ursprung ? r.ursprung.schreiben1 + "/" + r.ursprung.schreiben2 : "–"} · Parität ${r.paritaet.schreiben1}/${r.paritaet.schreiben2} · löschen ${r.loeschenObjekt} · Rückweg ${r.rueckweg ? (r.rueckweg.gleich ? "gleich" : "ABW") + "/" + r.rueckweg.storageAufrufe : "–"}`);
   }
   const z = aus.zusammenfassung;
   z.rollen = aus.rollen.length;
@@ -249,7 +263,14 @@ async function weltSupabase({ url, anonKey, konto }) {
       const a = {}; for (const z of data || []) a[z.key] = { version: z.version, sha256: z.sha256 || null }; return a;
     },
     holen: async (u, opts) => { zaehler.holen += 1; const r = await fetch(u, { signal: opts && opts.signal }); return r.ok ? await r.text() : null; },
-    objektLesen: async (name) => { const { data, error } = await bucket.download(name); return error || !data ? null : await data.text(); },
+    // l'origine, pas le CDN : download + cacheNonce (storage-js 2.110) ; info → eTag (md5 du contenu)
+    objektLesen: async (name, sha) => { const { data, error } = await bucket.download(name, sha ? { cacheNonce: String(sha).slice(0, 16) } : undefined); return error || !data ? null : await data.text(); },
+    objektUrsprung: async (name) => {
+      const { data, error } = await bucket.info(name);
+      if (error || !data) return null;
+      const etag = data.etag || data.eTag || (data.metadata && data.metadata.eTag) || null;
+      return etag == null ? null : String(etag).replace(/"/g, "");
+    },
     objektSchreiben: async (name, text) => {
       const { error } = await bucket.upload(name, new Blob([text], { type: "application/json" }), { upsert: true, contentType: "application/json" });
       return error ? refus(error) : "ja";

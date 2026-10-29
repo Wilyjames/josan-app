@@ -288,3 +288,27 @@ Bestand (Prod 28.10.): `foto:` 8 (0,23 MB), `foto:d:` 2 (0,03 MB); Staging `foto
 6. **Rückweg jederzeit:** die Familie auf `kv`; der KV bleibt in jedem Schritt die Quelle, nichts wird gelöscht, keine Zeiger.
 7. Danach Domäne **dokumente (D2)**, §5.
 
+### 6.3 Befund „veraltetes Objekt nach Überschreiben“ (Deploy-Agent 6490567720, Auftrag 6490580620)
+
+**Beobachtung auf Staging (Retest `dual`):** Nach `schreiben2` lieferte `download` den vorigen Wert (3/16, dann 8/16 Rollen, wechselnd); KV und Stand trugen die neue Empreinte.
+
+**Ursache, belegt mit `scripts/w4-storage/cache-sonde.mjs`** (nur Staging, nur der eigene Schlüssel `file:retest-dual-sonde`; Ablage wie die App per storage-js: `cache-control: max-age=3600`, `x-upsert`):
+
+| Lesepfad nach dem Überschreiben | Ergebnis (6 Lesungen à 300 ms) |
+|---|---|
+| `GET /object/<bucket>/<key>` (= `download()`), gleiche URL | 6× **alt**, `cf-cache-status: HIT`, auch Minuten später und über mehrere Überschreibungen hinweg |
+| signierte URL, gleicher Token | 6× **alt**, HIT, `age` 2–10 s |
+| signierte URL + `cacheNonce` | 6× **alt**, HIT: der Cache-Schlüssel ist der Token, nicht die Query |
+| **neue signierte URL** (neuer Token) | **frisch**, MISS |
+| `download` + `cacheNonce=<sha>` (storage-js 2.110) | **frisch**, MISS, danach HIT unter dem Nonce |
+| `/object/info` (Ursprung, eTag = md5 des Inhalts) | **immer richtig**, sofort nach jeder Schreibung |
+| Ablage mit `cacheControl=60` | ändert am Sofortverhalten nichts |
+
+Der Ursprung ist also korrekt; der Supabase-CDN hält das Objekt unter seiner URL (Token) und die Invalidierung greift nicht sofort (Doku: „bis zu 60 Sekunden“; beobachtet länger für den `download`-Pfad). `kv_dateien_paritaet()` liest keine Objektbytes und kann das nicht sehen.
+
+**Fix im Lesepfad der App (`src/lib/dateienSpeicher.js`, `urlsFuer`):** Eine signierte URL gilt für **eine** Empreinte. Trägt `kv_dateien_stand` für den Schlüssel eine andere sha256 als die, für die die URL signiert wurde, wird neu signiert: neuer Token → MISS → Ursprung. Schon abgelegte Objekte brauchen nichts; beim nächsten Schreiben ändert sich die Empreinte und damit der Token. Das eigene Schreiben löschte die URL schon in 3.5.5 (`ablegen`). Die Empreinten-Wache (Hash ≠ Stand → KV) bleibt als letzte Sicherung. In `kv` und `dual` ändert sich nichts (Bank `standard-aus-355` weiter grün); nur in `storage` und nur, wenn ein **anderer** Client den Schlüssel geändert hat, kommt eine zusätzliche Signatur statt eines KV-Rückfalls.
+
+**Skripte:** `retest-dual.mjs` liest das Objekt jetzt am Ursprung: `download` mit `cacheNonce=<sha des KV>` (Inhalt) **und** `/object/info` (eTag = md5), beides muss stimmen; ohne Wiederholschleife. `dateien-uebernahme.mjs` liest mit `cacheNonce=<erwartete sha>` (Planung und Relecture nach dem Ablegen), sonst hielte `--pruefen` überschriebene Objekte für veraltet.
+
+**Bänke:** `ext28/dateien-storage-cdn-frisch` (CDN-Double, das die Sonde nachbildet; 3.5.5 per `git show` gegen S1): ① 3.5.5 fällt nach fremder Überschreibung auf den KV zurück (`ausKv` 1, nichts aus dem Bucket), ② S1 signiert neu und liest den Bucket (`ausKv` 0), ③ eigenes Schreiben unverändert, ④ ein CDN, der selbst unter neuem Token lügt → KV, nie alter Inhalt, ⑤ keine Neusignatur ohne Empreinten-Wechsel. `ext28/retest-dual-16-pglite`: der alte Lesepfad (`download` ohne Nonce) macht `schreiben2` rot, der Ursprungspfad grün; Ursprung (eTag) je Schreibung gleich.
+

@@ -17,6 +17,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
@@ -42,9 +43,14 @@ const fehler = (e) => { const f = new Error(String(e && e.message || e)); f.stat
 
 // Le contenu des objets (storage.objects n'a pas de colonne de contenu).
 const inhalt = new Map();
+// La doublure du CDN (#36 6490580620, cache-sonde.mjs sur Staging) : une lecture
+// SANS cacheNonce garde ce qu'elle a servi la première fois sous ce nom, même
+// après une réécriture ; avec cacheNonce, elle va à l'origine.
+const cdn = new Map();
+const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
 
 /** La welt d'un rôle : la même forme que weltSupabase du script, sur PGlite. */
-function weltFuer(rolle, { bucketKaputt = false, objektFalsch = false, loeschenErlaubt = false } = {}) {
+function weltFuer(rolle, { bucketKaputt = false, objektFalsch = false, loeschenErlaubt = false, alterLesepfad = false } = {}) {
   const sub = KONTO[rolle];
   const zaehler = { upload: 0, sign: 0, holen: 0 };
   const speicher = {
@@ -99,9 +105,18 @@ function weltFuer(rolle, { bucketKaputt = false, objektFalsch = false, loeschenE
       const a = {}; for (const z of r) a[z.key] = { version: z.version, sha256: z.sha256 || null }; return a;
     },
     holen: async (url) => { zaehler.holen += 1; const p = decodeURIComponent(url.slice(10)); return inhalt.has(p) ? inhalt.get(p) : null; },
-    objektLesen: async (name) => {
+    objektLesen: async (name, sha) => {
       const r = await als(sub, () => q("select name from storage.objects where bucket_id = 'kv-dateien' and name = $1", [name]));
-      return r.length && inhalt.has(name) ? inhalt.get(name) : null;
+      if (!r.length || !inhalt.has(name)) return null;
+      if (alterLesepfad || !sha) {                       // l'ancien chemin : `download` sans cacheNonce → le CDN
+        if (!cdn.has(name)) cdn.set(name, inhalt.get(name));
+        return cdn.get(name);
+      }
+      return inhalt.get(name);                            // cacheNonce : l'origine
+    },
+    objektUrsprung: async (name) => {
+      const r = await als(sub, () => q("select name from storage.objects where bucket_id = 'kv-dateien' and name = $1", [name]));
+      return r.length && inhalt.has(name) ? md5(inhalt.get(name)) : null;
     },
     objektSchreiben,
     objektLoeschen: async (name) => {
@@ -156,7 +171,8 @@ describe("S1 · retest-dual contre PGlite, 16 rôles", () => {
     expect(z.schreibendeRollen).toBeGreaterThan(0);
     expect(z.schreibendeRollen + z.verweigerteRollen).toBe(16);
     for (const r of bericht.rollen.filter((x) => x.kv.schreiben1 === "ja")) {
-      expect(r).toMatchObject({ objekt: { schreiben1: "da", schreiben2: "da" }, paritaet: { schreiben1: true, schreiben2: true },
+      expect(r).toMatchObject({ objekt: { schreiben1: "da", schreiben2: "da" }, ursprung: { schreiben1: "gleich", schreiben2: "gleich" },
+        paritaet: { schreiben1: true, schreiben2: true },
         lesen: "gleich", lesenViele: "gleich", loeschenObjekt: "nein", rueckweg: { gleich: true, storageAufrufe: 0, bucketAufrufe: 0 }, abschluss: "null" });
       expect(r.status.abgelegt).toBe(2);      // deux dépôts par l'enveloppe, en dual
     }
@@ -214,6 +230,17 @@ describe("S1 · retest-dual contre PGlite, 16 rôles", () => {
     expect(del.gruen).toBe(false);
     expect(del.loeschenObjekt).toBe("JA");
   }, 60_000);
+
+  it("③ l'ancien chemin de lecture (download sans cacheNonce, le CDN) : schreiben2 relit l'objet d'avant → rouge ; le chemin d'origine : vert", async () => {
+    // Le Befund du Deploy-Agent (#36 6490567720) : KV et stand ont la nouvelle empreinte, l'objet relu porte l'ancienne.
+    const alt = await retestRolle("master", weltFuer("master", { alterLesepfad: true }), { modus: "dual", lauf: "cdn1" });
+    expect(alt.paritaet.schreiben1).toBe(true);              // première lecture : le CDN n'a rien
+    expect(alt.paritaet.schreiben2).toBe(false);             // réécriture : l'ancien objet
+    expect(alt.ursprung.schreiben2).toBe("gleich");          // l'origine, elle, est juste
+    expect(alt.gruen).toBe(false);
+    const neu = await retestRolle("master", weltFuer("master"), { modus: "dual", lauf: "cdn2" });
+    expect(neu).toMatchObject({ paritaet: { schreiben1: true, schreiben2: true }, ursprung: { schreiben1: "gleich", schreiben2: "gleich" }, gruen: true });
+  });
 
   it("③ mutation : un bucket qui accepte ce que le KV refuse → rouge (parité des droits)", async () => {
     const w = weltFuer("qm");
