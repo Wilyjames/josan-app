@@ -23,6 +23,8 @@
 //  localhost nennt, wenn der Build in --dist eine andere Supabase-Adresse als
 //  die Schein-Adresse der Bank trägt, oder wenn ein Lauf Anfragen nach außen
 //  zählt (boot-zeit « fremd »). Exit 3 : Last blieb über --last-max (--last-warten s).
+//  Exit 0 heißt « gemessen », nicht « unter 5 s » : die Bank-Schwelle steht je Block
+//  in exit_bank, Reste unter Last in unter_last (Schlusszeile fasst beides zusammen).
 //  DONNÉES INVENTÉES (Welt der boot-bank).
 // ============================================================
 import fs from "node:fs";
@@ -53,6 +55,17 @@ export function bankBuild(text) {
   return /staging:\{url:`https:\/\/bank\.supabase\.co`/.test(String(text));
 }
 
+/** min/max der gezählten Läufe ; ein nie bedienbarer Lauf (null) zählt nicht als 0. Kein Wert → null. */
+export function spanne(laeufe) {
+  const w = laeufe.filter((v) => v != null);
+  return w.length ? { min: Math.min(...w), max: Math.max(...w) } : { min: null, max: null };
+}
+
+/** Alte Rohdatei vor dem Lauf entfernen : stürzt die Bank ab, bevor sie schreibt, liest die Hülle sonst eine alte. */
+export function altesRohLoeschen(json) {
+  fs.rmSync(json, { force: true });
+}
+
 if (flag("selbsttest")) {
   const f = [];
   if (fremdeAdresse(["--dist", "/tmp/x", "http://bank.staging.localhost:4000/"]) !== null) f.push("localhost abgelehnt");
@@ -60,6 +73,13 @@ if (flag("selbsttest")) {
   if (fremdeAdresse(["https://josan.example.org"]) === null) f.push("fremder Host durchgelassen");
   if (bankBuild("var a={produktion:{url:`https://p.supabase.co`},staging:{url:`https://wxyz.supabase.co`}}")) f.push("fremder Staging-Build durchgelassen");
   if (!bankBuild("var a={produktion:{url:`https://p.supabase.co`},staging:{url:`https://bank.supabase.co`,key:`k`}}")) f.push("Bank-Build abgelehnt");
+  const s1 = spanne([5100, null, 4000]);
+  if (s1.min !== 4000 || s1.max !== 5100) f.push("nie bedienbar zählt als 0 in min/max");
+  const s2 = spanne([null, null]);
+  if (s2.min !== null || s2.max !== null) f.push("ganz nie bedienbar ohne null");
+  const alt = path.join(os.tmpdir(), `boot-messung-selbsttest-${process.pid}.json`);
+  fs.writeFileSync(alt, "{}"); altesRohLoeschen(alt);
+  if (fs.existsSync(alt)) { f.push("alte Rohdatei bleibt liegen"); fs.rmSync(alt, { force: true }); }
   console.log(f.length ? "SELBSTTEST ROT: " + f.join(", ") : "SELBSTTEST GRÜN");
   process.exit(f.length ? 1 : 0);
 }
@@ -139,6 +159,7 @@ async function ruhigWarten() {
 
 function bankLaufen(name, rollen, geraete, neuBauen) {
   const json = `${AUS}-${name}.json`;
+  altesRohLoeschen(json);
   const log = fs.createWriteStream(`${AUS}-${name}.log`);
   const args = [BANK, "--rollen", rollen.join(","), "--geraete", geraete.join(","), "--laeufe", String(LAEUFE + 1), "--dist", DIST, "--json", json, "--verbose"];
   if (neuBauen) args.push("--neu-bauen");
@@ -193,7 +214,7 @@ async function block(name, rollen, geraete, neuBauen) {
     const gez = l.slice(1);
     const z = { rolle, geraet, block: name, vorlauf_bedienbar: l[0] ? l[0].bedienbar : null, laeufe: gez.map((x) => x.bedienbar), fremd_kerne: gez.map((x) => x.last && x.last.fremd), eigen_kerne: gez.map((x) => x.last && x.last.eigen) };
     for (const k of kenn) z[k] = median(gez.map((x) => x[k]).filter((v) => v != null));
-    z.min = Math.min(...z.laeufe); z.max = Math.max(...z.laeufe);
+    Object.assign(z, spanne(z.laeufe));
     z.unter_last = gez.some((x) => !x.last || x.last.fremd > LAST_MAX);
     zeilen.push(z);
   }
@@ -227,3 +248,6 @@ for (const b of BLOECKE) {
 }
 fs.writeFileSync(`${AUS}-ergebnis.json`, JSON.stringify(ergebnis, null, 1));
 console.log("→ " + `${AUS}-ergebnis.json`);
+const schwelle = Object.entries(ergebnis.bloecke).filter(([, b]) => b.exit_bank !== 0).map(([n, b]) => `${n} (Bank-Exit ${b.exit_bank})`);
+const nochLaut = Object.values(ergebnis.bloecke).flatMap((b) => b.zeilen.filter((z) => z.unter_last).map((z) => z.rolle + "/" + z.geraet));
+console.log(`Exit 0 = gemessen, nicht = unter 5 s. Bank-Schwelle verfehlt: ${schwelle.join(", ") || "nein"}. Noch unter Last: ${nochLaut.join(", ") || "keine"}.`);

@@ -1,5 +1,9 @@
 # K4-PERF-MESSUNG · Boot-Zeit je Rolle (29.10.2026, Basis a87aea4a3)
 
+> **Lokal gemessen, ohne echtes Netz, kein Prod-Wert.** Die Netz-Drosselung ist nur simuliert (RTT 150 ms,
+> 1,5 MB/s, HTTP/1.1 gegen ein PGlite-Double); eine echte Leitung, ein echtes Telefon und Prod-Daten gab es nicht.
+> Der echte Wert kommt aus der Messung des Deploy auf Staging nach r359.
+
 Auftrag: Koordinator #43 6501224852, Punkt 11. Nur gemessen, nichts an der App geändert. Gemessen wurde
 **lokal** (vite build mit Schein-Adresse, PGlite-Welt der boot-bank), nie gegen ein Projekt. Die Rohwerte
 jedes Laufs stehen in `PERF-BOOT-MESSUNG.json`.
@@ -281,5 +285,13 @@ Die Hülle bricht mit Exit 2 ab, wenn:
 - der Build in `--dist` nicht für die Bank gebaut ist (Staging-Ziel ≠ Schein-Adresse),
 - ein Lauf Anfragen nach außen zählt.
 
-Exit 3 heißt: Die Last ist zu hoch geblieben. Rohdaten und Logs: `/home/user/perfmess-*.json|log`
+Exit 3 heißt: Die Last ist zu hoch geblieben.
+
+**Exit 0 heißt „gemessen“, nicht „unter 5 s“.** Ob die Schwelle der Bank hielt, steht je Block in `exit_bank`
+(1 = ein Median über 5000 ms oder eine Rolle nie bedienbar). Gruppen, die nach dem Nachholen noch unter Last
+lagen, tragen `unter_last: true`. Die letzte Zeile der Hülle fasst beides zusammen. Eine nie bedienbare Rolle
+steht in `laeufe` als `null` und zählt nicht in `min`/`max`. Vor jedem Bank-Lauf löscht die Hülle die alte
+Rohdatei, damit ein Absturz der Bank keine alten Werte liefert.
+
+Rohdaten und Logs: `/home/user/perfmess-*.json|log`
 (nicht im Repo).
