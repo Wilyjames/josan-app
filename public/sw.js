@@ -289,7 +289,7 @@ self.addEventListener("fetch", (e) => {
   //  Les gardes d'écriture (type, refus, 206) et le 504 honnête restent ceux
   //  de 02.09 : ils vivent dans `ablegen` et `ausCache` ci-dessous.
   // ------------------------------------------------------------------
-  const NETZ_FRIST_MS = 3500;
+  const NETZ_FRIST_MS = 1500; // R3.5.5 O01 : 3500 → 1500 (Koordinator #20 6483262740, Warmstart-Messung #35)
   const istGehasht = istDatei && url.pathname.startsWith("/assets/");
   // Un fragment (Range, vidéo de fond) ne se rend pas depuis le cache : la copie
   // serait entière (200) là où le navigateur attend un 206.
