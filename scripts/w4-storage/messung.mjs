@@ -13,6 +13,7 @@
 // · Le jeton (SUPABASE_ACCESS_TOKEN) ne s'imprime jamais.
 // =============================================================================
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 
 const PRODUKTION = "uvtruhrykxkvjutbzkup";
 const STAGING = "sbiwnyrmfroabvnbjslj";
@@ -35,6 +36,12 @@ async function lesen(ref, sql, nurLeser = true) {
 }
 
 export const ABFRAGEN = {
+  // EXT-28 (28.10.2026) · Teil 2 : ce que pèsent les signatures inline de
+  // state:dokumente, octets compris (signaturen_inline ne comptait que les images).
+  dokumente_anteile: `select a.key schluessel, octet_length(a.value)::bigint bytes,
+      (select count(*) from regexp_matches(a.value, '"bild":"data:[^"]*"', 'g'))::int bilder,
+      (select coalesce(sum(octet_length(m[1])), 0) from regexp_matches(a.value, '"bild":"(data:[^"]*)"', 'g') m)::bigint bilder_bytes
+    from public.app_state a where a.key in ('state:dokumente', 'demo:state:dokumente') order by 1`,
   familien: `select substring(key from '^((demo:)?(file|foto):(d:)?)') familie, count(*)::int n,
       coalesce(sum(octet_length(value)), 0)::bigint bytes, coalesce(max(octet_length(value)), 0)::int max_bytes,
       count(*) filter (where value is null or value = 'null')::int leer
@@ -115,4 +122,6 @@ async function main() {
   console.log(JSON.stringify(aus, null, 2));
 }
 
-main().catch((e) => { console.error(String((e && e.message) || e)); process.exit(1); });
+// EXT-28 : lancé en ligne de commande seulement ; importé (banc), il ne part pas.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  main().catch((e) => { console.error(String((e && e.message) || e)); process.exit(1); });

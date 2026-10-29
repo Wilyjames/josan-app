@@ -1983,6 +1983,14 @@
     "20261030391000": [
       "funktion:chat_ungelesen_tabellen(p_konv uuid[])",
       "koerper:chat_ungelesen_tabellen(p_konv uuid[])"
+    ],
+    "20261031010000": [
+      "funktion:kv_dateien_paritaet()",
+      "koerper:kv_dateien_paritaet()"
+    ],
+    "20261031010100": [
+      "funktion:dokument_lesen(p_id text, p_demo boolean)",
+      "koerper:dokument_lesen(p_id text, p_demo boolean)"
     ]
   }
 }
