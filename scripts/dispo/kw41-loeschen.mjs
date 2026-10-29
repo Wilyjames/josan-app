@@ -165,7 +165,14 @@ async function main() {
 
   //  ① LA LECTURE, groupée : les valeurs des clés que le plan juge, la taille
   //     seule pour les chroniques.
-  const alleKeys = zuLesende(TAG);
+  //  K4-NOTIF-KV-AUS (29.10.2026) : sous read_from["notifications:kv"] = "aus", la
+  //  copie state:notifv2 n'est plus tenue — ni lue ni écrite ; les cloches de la
+  //  semaine se cherchent dans la TABLE (mêmes critères) et s'y retirent (⑤ bis).
+  const schalter = (await sql(weltName, "select value ->> 'notifications' as n, value ->> 'notifications:kv' as kv from public.app_config where key = 'read_from'")) || [];
+  const ohneKopie = !!(schalter[0] && schalter[0].n === "tables" && schalter[0].kv === "aus");
+  const glockenTabelle = ohneKopie ? ((await sql(weltName, "select distinct on (quelle_id) quelle_id as id, titel, text, ziel from public.notifications where quelle_id is not null and zurueckgezogen_am is null order by quelle_id, created_at desc", { fristMs: 300_000 })) || []) : null;
+  if (ohneKopie) console.log(`kvAus : ${glockenTabelle.length} cloche(s) ouverte(s) lue(s) dans la table ; state:notifv2 n'est ni lue ni écrite.`);
+  const alleKeys = zuLesende(TAG, { ohneKopie });
   const vollKeys = alleKeys.filter((k) => !NUR_GEZAEHLT.includes(k));
   const gelesen = await mehrereLesen(weltName, vollKeys);
   const gezaehlt = await mehrereLesen(weltName, NUR_GEZAEHLT, { mitWert: false });
@@ -180,7 +187,7 @@ async function main() {
   }
 
   //  ② LE PLAN, calculé par la partie pure, puis imprimé.
-  const plan = kw41Loeschplan({ tag: TAG, werte, unpack: unpackWeek, auchSignierte, nurGezaehlt });
+  const plan = kw41Loeschplan({ tag: TAG, werte, unpack: unpackWeek, auchSignierte, nurGezaehlt, glockenTabelle });
   planDrucken(welt, plan, versionen);
   const schreibt = zuSchreibende(plan);
   if (!hatFlag("anwenden")) {

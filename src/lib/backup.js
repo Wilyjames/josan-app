@@ -781,7 +781,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   }
   // Tous les sidecars — BACKUP_KEYS, pas STATE_KEYS : la portée d'une
   // sauvegarde est plus large que celle d'un reset (voir ZUSATZ_BACKUP_KEYS).
-  for (const k of BACKUP_KEYS) keys[k] = await sGet(k, null);
+  const ohneKopie = await kvAusGlocke(); for (const k of BACKUP_KEYS) { if (ohneKopie && k === "state:notifv2") continue; keys[k] = await sGet(k, null); }   // K4-NOTIF-KV-AUS : unter kvAus ist die Kopie nicht mehr gepflegt — sie kommt nicht in die Sicherung (die Glocken stehen in der Tabelle)
 
   // 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
   // Même recette que `chat:konv:*` et `file:*` plus bas : une famille dont les
@@ -1097,7 +1097,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   // bouton du même écran l'emportait.
   const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte", "state:qualis"]); const notifVorher = await notifVorherLesen();   // W2 27.10 : voir notifRueckzugNachziehen
   let anzahl = 0;
-  const fehlgeschlagen = []; for (const k of STATE_KEYS) { try {   // EXT-26 3.5.5 (OFFEN n°1) « atomar oder vollständig » : pas de transaction côté client ni de migration dans ce lot → le reset va JUSQU'AU BOUT ; une clé qui refuse (droit, réseau, collision) ne coupe plus la boucle au milieu (avant : suivantes pleines, ni audit ni Verlauf), elle est nommée à l'audit et au Verlauf et le geste finit en erreur qui le dit (la photo d'avant reste le retour)
+  const fehlgeschlagen = []; const ohneKopie = await kvAusGlocke(); for (const k of STATE_KEYS) { try { if (ohneKopie && k === "state:notifv2") continue;   /* K4-NOTIF-KV-AUS : unter kvAus keine Kopie — die Glocken zieht notifRueckzugNachziehen in der Tabelle zurück */   // EXT-26 3.5.5 (OFFEN n°1) « atomar oder vollständig » : pas de transaction côté client ni de migration dans ce lot → le reset va JUSQU'AU BOUT ; une clé qui refuse (droit, réseau, collision) ne coupe plus la boucle au milieu (avant : suivantes pleines, ni audit ni Verlauf), elle est nommée à l'audit et au Verlauf et le geste finit en erreur qui le dit (la photo d'avant reste le retour)
     if (behaltenKeys.has(k)) {
       // gardé tel quel — mais jamais laissé à null : les vues font .filter/.map
       if ((await sGet(k, null)) == null) await sSet(k, resetDefault(k));
@@ -1708,7 +1708,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       // hors de la photo et n'a pas ce souci.
     }
   }
-  const keys = obj.keys || {}; const notifVorher = await notifVorherLesen();   // W2 27.10 : voir notifRueckzugNachziehen
+  const keys = obj.keys || {}; const notifVorher = await notifVorherLesen(); const ohneKopie = await kvAusGlocke();   /* K4-NOTIF-KV-AUS */   // W2 27.10 : voir notifRueckzugNachziehen
   // Décision n°24 (S39) — CE QUE CETTE RESTAURATION VA DÉFAIRE, retenu AVANT
   // que le journal de la photo n'écrase celui d'aujourd'hui. La liste voyage
   // ensuite dans la ligne du geste, écrite après le plan (voir plus bas).
@@ -1839,7 +1839,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
 
   let n = 0;
   const geschriebeneKeys = [];
-  for (const [k, v] of plan) {
+  for (const [k, v] of plan.filter(([k0]) => !(ohneKopie && k0 === "state:notifv2"))) {   // K4-NOTIF-KV-AUS : unter kvAus wird die Kopie nicht zurückgeschrieben
     try { await ersetzenMitLoeschGeste(k, v); }   // EXT-19 (3.5.2) : state:dokumente — la geste de suppression retire ce que la photographie n'a pas
     catch (e0) {
       // ============================================================
@@ -1914,7 +1914,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
     }
     geschriebeneKeys.push(k); n++;
   }
-  await notifRueckzugNachziehen(notifVorher, "backup"); try { await logEreignis({ domaene: "system", aktion: "backup_wiederhergestellt",
+  await notifRueckzugNachziehen(notifVorher, "backup", Array.isArray(keys["state:notifv2"]) ? keys["state:notifv2"] : []); try { await logEreignis({ domaene: "system", aktion: "backup_wiederhergestellt",
     akteur: String(wer || "").trim() || null,
     details: { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, erstelltAm: obj.erstelltAm || null, welt: obj.welt || null,
       // Décision n°24 : la restauration a REMIS ces pièces effacées sur
@@ -2100,10 +2100,10 @@ export async function quittierterAbbruch() {
 async function notifVorherLesen() {
   try { if ((await import("../data/backendFlag.js")).kvAus("notifications")) return await (await import("../modules/notifications/repository.js")).notificationsRepository.meldungenVomTyp(); return await sGet("state:notifv2", []); } catch { return []; }   // E 29.10 : unter kvAus ist die Tabelle die Quelle
 }
-async function notifRueckzugNachziehen(vorher, was) {
+async function notifRueckzugNachziehen(vorher, was, ohneKopieNachher = []) {
   try {
     const { kvVerschwundeneIds } = await import("../modules/notifications/logic.js");
-    const weg = kvVerschwundeneIds(vorher, await sGet("state:notifv2", []));
+    const weg = (await kvAusGlocke()) ? kvVerschwundeneIds(vorher, ohneKopieNachher) : kvVerschwundeneIds(vorher, await sGet("state:notifv2", []));   // K4-NOTIF-KV-AUS : unter kvAus « nachher » ohne die Kopie : Reset = leer, Wiederherstellung = die Glocken der Sicherung
     if (!weg.length) return;
     const { notificationsRepository } = await import("../modules/notifications/repository.js");
     for (let i = 0; i < weg.length; i += 50) await notificationsRepository.zurueckziehenAlle(weg.slice(i, i + 50));
@@ -2130,4 +2130,10 @@ function projektionUeberspringen(obj, keys) {
   const uebersprungen = [...projiziert].filter((k) => k in keys).sort()
     .map((k) => ({ key: k, grund: "nur als Projektion gesichert — der volle Wert bleibt unverändert" }));
   return { projiziert, uebersprungen };
+}
+/** K4-NOTIF-KV-AUS · 29.10.2026 — read_from["notifications:kv"] = "aus" : die
+ *  Kopie `state:notifv2` wird weder gelesen noch geschrieben (Entscheid
+ *  Koordinator #43 6494647487). In der Demo ist kvAus nie gesetzt (keine Team-Karte) ; globale Demo : nie. */
+async function kvAusGlocke() {
+  try { return !istGlobalDemo() && (await import("../data/backendFlag.js")).kvAus("notifications"); } catch { return false; }
 }

@@ -1111,7 +1111,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     // R3.4 · P4 — les magasins que la cascade ne lisait pas (TIEF_SPEICHER, registres).
     ...KASKADE_TIEF_SPEICHER, "state:akten", "state:auditmappen",
     BAUSTELLE_DELETE_AUDIT_KEY];
-  const geladen = new Map(await Promise.all(LESE_KEYS.map(async (k) => [k, await sGet(k, null)])));
+  const kvAusGlocke = !istGlobalDemo() && (await import("../data/backendFlag.js")).kvAus("notifications"); const geladen = new Map(await Promise.all(LESE_KEYS.filter((k) => !(kvAusGlocke && k === "state:notifv2")).map(async (k) => [k, await sGet(k, null)])));   // K4-NOTIF-KV-AUS : unter read_from["notifications:kv"]="aus" ist die Kopie state:notifv2 nicht mehr gepflegt — weder gelesen noch geschrieben ; die Glocken kommen aus der Tabelle
   const lese = (k, def) => { const v = geladen.get(k); return (v === null || v === undefined) ? def : v; };
   const ausstehend = [];
   const schreibe = (key, val) => { bereiche += 1; ausstehend.push([key, listenFormen(key) ? mitLoeschGeste(lese(key, null), val, key) : val]); };   // 3.5.4 (Listen-Wache) : une clé gardée annonce ce que la cascade retire, et rejoue ses changements sur la valeur relue
@@ -1701,7 +1701,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
   await schreibe("state:notation", { ...(notation || {}), stellungnahmen, bewertungEreignisse });
 
   // Notifications du chantier : aucune alerte fantome apres suppression.
-  const notifAlt = lese("state:notifv2", []); const notifRemoved = [];
+  const notifAlt = kvAusGlocke ? (((await (await import("../modules/notifications/repository.js")).notificationsRepository.meldungenVomTyp()) || [])) : lese("state:notifv2", []); const notifRemoved = [];   // K4-NOTIF-KV-AUS : unter kvAus dieselbe Auswahl auf der Tabelle (zurückgezogen wird unten, glocke_zurueckziehen)
   const notifNeu = (notifAlt || []).filter((n) => {
     const z = n && n.ziel || {};
     const del = enthaeltBaustelle([n && n.titel, n && n.text].join(" "), plan)
@@ -1714,7 +1714,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     const next = map.indexMap.get(oldBi);
     return { ...n, ziel: { ...z, ...(z.bi != null ? { bi: next } : {}), ...(z.block != null ? { block: next } : {}) } };
   });
-  await schreibe("state:notifv2", notifNeu);
+  if (!kvAusGlocke) await schreibe("state:notifv2", notifNeu);   // K4-NOTIF-KV-AUS : unter kvAus keine Kopie ; die verschobenen Ziele (bi) zieht die Tabelle NICHT nach (OFFEN, wie heute in der Tabelle)
   const notifIds = new Set(notifRemoved.map((n) => n.id));
   const status = lese("state:notifstatus", {});
   await schreibe("state:notifstatus", Object.fromEntries(Object.entries(status || {}).filter(([id]) => !notifIds.has(id))));
