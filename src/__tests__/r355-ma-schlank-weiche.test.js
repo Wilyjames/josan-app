@@ -50,7 +50,8 @@ describe("R3.5.5 · Weiche ma_schlank", () => {
 
   it("④ AuthGate : Weiche am Rendu, Vorladen an Maske, Token, Profil", () => {
     const a = lies("src/AuthGate.jsx");
-    expect(a).toMatch(/const Einstieg = maSchlankFuer\(profile\.role\) \? MaSchlank : App;/);
+    // 29.10. (K3-BOOT, ⑨) : die Weiche nimmt App auch, wenn App schon geladen ist (warm)
+    expect(a).toMatch(/const Einstieg = maSchlankFuer\(profile\.role\) && !appBereit \? MaSchlank : App;/);
     expect(a).toMatch(/return <Einstieg account=\{profile\} onSignOut=\{signOut\} welt=\{sitzungWelt\} onWeltVerweigert=\{weltVerweigern\} \/>;/);
     expect(a).toMatch(/const MaSchlank = faul\(\(\) => import\("\.\/ma\/MaSchlank\.jsx"\)\);/);
     // Maske und Token rufen appVorladen wie bisher ; bei AN entscheidet darin der Merker
@@ -103,5 +104,15 @@ describe("R3.5.5 · Weiche ma_schlank", () => {
     const w = lies("scripts/r355/warm-zeit.mjs");
     expect(w).not.toMatch(/\.route\(/);
     expect(w).toMatch(/public, max-age=31536000, immutable/);
+  });
+  // 29.10. (K3-BOOT, Befund Staging 96462dfc0, #35 6485009356) : warm war AN langsamer als AUS, weil die
+  // volle App bei AN erst nach dem Mount der Schale importiert wurde. maVorladen stößt sie mit der Schale an.
+  // Messbank : scripts/r355/ma-warm-vergleich.mjs (warm AN ≤ warm AUS, bis die App übernimmt).
+  it("⑨ AN : die volle App lädt mit der Schale ; schon geladen (warm) → gleich App", () => {
+    const a = lies("src/AuthGate.jsx");
+    expect(a).toMatch(/const maVorladen = \(\) => \{ if \(maVorgeladen\) return; maVorgeladen = true; import\("\.\/ma\/MaSchlank\.jsx"\)\.catch\(\(\) => \{\}\); App\.vorladen\(\)\.then\(\(\) => \{ appBereit = true; \}, \(\) => \{\}\); \};/);
+    const v = lies("scripts/r355/ma-warm-vergleich.mjs");
+    expect(v).toMatch(/"--bis", "app"/);
+    expect(v).toMatch(/if \(an\.bedienbar > aus\.bedienbar\) rot\.push/);
   });
 });
