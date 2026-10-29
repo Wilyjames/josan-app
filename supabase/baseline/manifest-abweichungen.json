@@ -1983,6 +1983,10 @@
     "20261030391000": [
       "funktion:chat_ungelesen_tabellen(p_konv uuid[])",
       "koerper:chat_ungelesen_tabellen(p_konv uuid[])"
+    ],
+    "20261031020000": [
+      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_kaskaden_paritaet()"
     ]
   }
 }
