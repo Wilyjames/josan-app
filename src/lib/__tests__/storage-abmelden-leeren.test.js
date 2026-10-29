@@ -8,15 +8,18 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 
 function teamWelt() {
   let konto = "konto-a"; const n = { get: [], kopf: [], set: [] };
-  const lager = new Map();
+  const lager = new Map(); const halt = new Map(); let weg = false;
+  const zeile = (k) => { const r = lager.get(k); return r ? { value: JSON.stringify(r.werte[konto] ?? null), version: r.version, am: r.am, da: true } : null; };
   const st = {
     kontoId() { return konto; },
-    async get(k) { n.get.push([konto, k]); const r = lager.get(k); return r ? { value: JSON.stringify(r.werte[konto] ?? null), version: r.version, am: r.am, da: true } : null; },
-    async set(k, v) { n.set.push([konto, k]); const r = lager.get(k); const version = (r ? r.version : 0) + 1; lager.set(k, { werte: { ...(r ? r.werte : {}), [konto]: JSON.parse(v) }, version, am: new Date(Date.parse("2026-10-29T13:00:00Z") + version).toISOString() }); return { version }; },
+    async get(k) { if (weg) throw new Error("offline"); n.get.push([konto, k]); const z = zeile(k); if (halt.has(k)) await halt.get(k); return z; },
+    async getViele(ks) { const aus = {}; for (const k of ks) { n.get.push([konto, k]); aus[k] = zeile(k); } return aus; },
+    async set(k, v, erw) { n.set.push([konto, k, erw]); const r = lager.get(k); const version = (r ? r.version : 0) + 1; lager.set(k, { werte: { ...(r ? r.werte : {}), [konto]: JSON.parse(v) }, version, am: new Date(Date.parse("2026-10-29T13:00:00Z") + version).toISOString() }); return { version }; },
     async kopf(k) { n.kopf.push([konto, k]); const r = lager.get(k); return r ? { version: r.version, am: r.am, da: true } : { version: null, am: null, da: false }; },
     subscribe() { return () => {}; },
   };
-  return { st, n, wechseln: (k) => { konto = k; },
+  return { st, n, wechseln: (k) => { konto = k; }, offline: () => { weg = true; },
+    halten: (k) => { let los; halt.set(k, new Promise((r) => { los = r; })); return () => { halt.delete(k); los(); }; },
     legen: (k, werte) => lager.set(k, { werte, version: 7, am: "2026-10-29T12:00:00.000Z" }),
     gets: (k, wer) => n.get.filter(([kt, x]) => x === k && (!wer || kt === wer)).length,
     sets: (k, wer) => n.set.filter(([kt, x]) => x === k && (!wer || kt === wer)).length };
@@ -70,5 +73,55 @@ describe("K3-STORAGE-ABMELDEN — rien du compte A ne reste au compte B", () => 
     welt.wechseln("konto-b");
     await S.sSet("state:verwaltung", { ...A });
     expect(welt.sets("state:verwaltung", "konto-b")).toBe(1);
+  });
+  // Delta ROT PRÜFER-21 (P1/P1b/P2/P3, H1, H3 du Koordinator)
+  it("P1 une lecture de A en vol par-dessus le changement → B ne reçoit rien de A", async () => {
+    await aufbauen(); welt.legen("state:conf", { "konto-a": A, "konto-b": B }); welt.legen("state:fuhrpark", { "konto-a": A, "konto-b": B });
+    const los = welt.halten("state:conf");
+    const flug = S.sGet("state:conf", null); await Promise.resolve();
+    welt.wechseln("konto-b"); await S.sGet("state:fuhrpark", null);
+    los(); expect(await flug).toEqual(B);
+    expect(await S.sGet("state:conf", null)).toEqual(B);
+  });
+  it("P1b même chose avec la déconnexion explicite (kontoWerteVergessen) puis B", async () => {
+    await aufbauen(); welt.legen("state:conf", { "konto-a": A, "konto-b": B });
+    const los = welt.halten("state:conf");
+    const flug = S.sGet("state:conf", null); await Promise.resolve();
+    welt.wechseln(null); S.kontoWerteVergessen();
+    welt.wechseln("konto-b"); await S.sGet("state:koordination", null);
+    los(); await flug;
+    expect(await S.sGet("state:conf", null)).toEqual(B);
+  });
+  it("P2 B lit par sGetViele puis écrit → avec CAS (version 7), lecture fraîche", async () => {
+    await aufbauen(); welt.legen("state:conf", { "konto-a": A, "konto-b": B });
+    await S.sGet("state:conf", null);
+    welt.wechseln("konto-b");
+    expect((await S.sGetViele(["state:conf"], null))["state:conf"]).toEqual(B);
+    expect(S.frischGelesen("state:conf")).toBe(true);
+    await S.sSet("state:conf", { von: "B2" });
+    const s = welt.n.set.filter(([kt, k]) => kt === "konto-b" && k === "state:conf");
+    expect(s).toHaveLength(1); expect(s[0][2]).toEqual({ da: true, v: 7 });
+  });
+  it("P3 sGetViele de B (autre clé) puis sGet → la version lue par B reste", async () => {
+    await aufbauen(); welt.legen("state:conf", { "konto-a": A, "konto-b": B }); welt.legen("state:wa", { "konto-a": A, "konto-b": B });
+    await S.sGet("state:conf", null);
+    welt.wechseln("konto-b");
+    await S.sGetViele(["state:wa"], null); await S.sGet("state:conf", null);
+    expect(S.gelesenVersion("state:wa")).toEqual({ da: true, v: 7 });
+  });
+  it("H1 gelesenVersion / frischGelesen après le changement : rien de A", async () => {
+    await aufbauen(); welt.legen("state:conf", { "konto-a": A });
+    await S.sGet("state:conf", null);
+    welt.wechseln("konto-b");
+    expect(S.gelesenVersion("state:conf")).toBe(null);
+    expect(S.frischGelesen("state:conf")).toBe(false);
+  });
+  it("H3 A → B puis hors ligne : le repli de B n'est ni MEM ni le miroir de A", async () => {
+    await aufbauen(); welt.legen("state:x", { "konto-a": A, "konto-b": B });
+    await S.sSet("state:x", { von: "A2" }); expect(await S.sGet("state:x", null)).toEqual({ von: "A2" });
+    welt.wechseln("konto-b"); welt.offline();
+    const v = await S.sGet("state:x", { leer: true });
+    expect(v).toEqual({ leer: true });
+    expect([...Array(localStorage.length).keys()].map((i) => localStorage.key(i)).filter((k) => k && k.startsWith("spiegel"))).toEqual([]);
   });
 });
