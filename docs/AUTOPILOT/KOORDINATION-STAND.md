@@ -99,6 +99,11 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 07:13Z:**
+  - **STAGING S1 `5fd0f8774` bereit** 06:49Z, Client `index-CLxIivnW.js`. Ohne Schalter: schnell-pruefen grün, Parität file 219/219, foto 2/2 ([#36 6490118279](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490118279)).
+  - **Inhaber-OK in der Deploy-Sitzung:** Auf Staging steht `read_from.dateien_file=dual`, `dateien_foto` bleibt `kv`, an Prod ist nichts geändert ([#36 6490161947](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490161947)). Für `dateien_file` gibt es keinen UI-Knopf, das kommt später als eigener Punkt.
+  - `ext/storage-s1` @ **`510fd6a06`**: Erlaubnisliste nur für Staging ← `5d8dcc557` (Skript `retest-dual.mjs` und Plan S2). Beides angekündigt (#36 6490321310, 6490421620).
+  - Den Retest `dual` und den Rückweg `--modus kv` lässt der **Deploy-Agent** laufen, nicht K3-STORAGE; der Koordinator hat seinen Auftrag von 07:00 so korrigiert ([6490356555](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490356555)). Danach prüft PRÜFER-4 die Zahlen gegen. Plan S2 ist angenommen, an `foto` passiert nichts, bevor Prod `dual` grün ist.
 - **Stand 06:54Z:**
   - **PRÜFER-4 GRÜN** für S1 `5fd0f8774` ([#36 6489896690](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6489896690)). **Angenommen.**
   - S1 geht an den Deploy-Agenten, **nur Staging**: Migrationen, schnell-pruefen, Messung nur lesend, **kein Schalter**. `dateien_file=dual` erst nach Inhaber-OK in der Deploy-Sitzung ([#36 6489932017](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6489932017)).
