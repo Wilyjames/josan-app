@@ -50,7 +50,7 @@ import { kontoMelden } from "./lib/recht-gedaechtnis.js";
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
 import { imLeerlauf } from "./lib/imLeerlauf.js";
 import { maStartVorladen } from "./lib/maStartVorladen.js";
-import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken } from "./lib/maSchlank.js";
+import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js";
 
 /** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
  *  une cle VAPID, dans un navigateur qui a un service worker. */
@@ -1098,7 +1098,7 @@ export default function AuthGate() {
     // `weltZugang` ci-dessus le renvoie au formulaire).
     const sitzungWelt = sitzungsWelt({ welt, role: profile.role });
     if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen(tt("Lädt …"));
-    const Einstieg = maSchlankFuer(profile.role) && !appBereit ? MaSchlank : App;   // K3-BOOT 29.10. : App schon geladen (warm) → keine Schale   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
+    const Einstieg = schaleNehmen({ role: profile.role, konto: profile.id, appBereit }) ? MaSchlank : App;   // K4 29.10. : einmal Schale, bleibt Schale (kein Remount, lib/maSchlank.js)   // K3-BOOT 29.10. : App schon geladen (warm) → keine Schale   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
     return <Einstieg account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
   }
 
