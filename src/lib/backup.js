@@ -2103,7 +2103,7 @@ async function notifVorherLesen() {
 async function notifRueckzugNachziehen(vorher, was, ohneKopieNachher = []) {
   try {
     const { kvVerschwundeneIds } = await import("../modules/notifications/logic.js");
-    const weg = kvVerschwundeneIds(vorher, (await kvAusGlocke()) ? ohneKopieNachher : await sGet("state:notifv2", []));   // K4-NOTIF-KV-AUS : unter kvAus « nachher » ohne die Kopie : Reset = leer, Wiederherstellung = die Glocken der Sicherung
+    const weg = (await kvAusGlocke()) ? kvVerschwundeneIds(vorher, ohneKopieNachher) : kvVerschwundeneIds(vorher, await sGet("state:notifv2", []));   // K4-NOTIF-KV-AUS : unter kvAus « nachher » ohne die Kopie : Reset = leer, Wiederherstellung = die Glocken der Sicherung
     if (!weg.length) return;
     const { notificationsRepository } = await import("../modules/notifications/repository.js");
     for (let i = 0; i < weg.length; i += 50) await notificationsRepository.zurueckziehenAlle(weg.slice(i, i + 50));
