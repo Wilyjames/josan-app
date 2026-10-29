@@ -99,6 +99,10 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 07:48Z:**
+  - **Ursache belegt:** CDN-Cache (`cf-cache-status: HIT`), `download()` liefert nach Überschreiben bis zu 6× das alte Objekt ([#36 6490911203](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490911203)).
+  - **Fix** auf `ext/storage-s1` @ **`c845f8548`** (ein Commit auf `510fd6a06`): `dateienSpeicher.js` signiert bei Wechsel der Empreinte neu. `kv` und `dual` sonst unberührt.
+  - **Gegenprobe läuft:** PRÜFER-4, Auftrag [#36 6490921447](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490921447), nur lesen/lokal, kein Push, kein Deploy, kein Schalter.
 - **Stand 07:30Z:**
   - **Retest `dual` S1 auf Staging ROT**, gelaufen mit `retest-dual.mjs` @ `5d8dcc557` ([#36 6490567720](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490567720)).
     - dual #1: 13/16; dual #2: 8/16. Nach dem Überschreiben liefert der Download den **vorigen** Wert.
