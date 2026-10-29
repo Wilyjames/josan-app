@@ -7,7 +7,7 @@
 // DAS SKRIPT SCHALTET NICHTS. Der Deploy-Agent setzt `app_config.kollision_spur`
 // selbst und ruft das Skript je Phase einmal auf :
 //
-//   SUPABASE_ACCESS_TOKEN=… JOSAN_V10_KAMPAGNE_PASSWORT=… \
+//   SUPABASE_ACCESS_TOKEN=… JOSAN_V10_KAMPAGNE_PASSWORT=… [RETEST_SPUR_KONTEN=a,b] \
 //     node scripts/kollision/retest-spur.mjs --ref sbiwnyrmfroabvnbjslj --phase aus
 //   (Schalter AN setzen)
 //     node scripts/kollision/retest-spur.mjs --ref sbiwnyrmfroabvnbjslj --phase an
@@ -27,8 +27,8 @@
 //   ⑤ im Zaehler steht kein Inhalt : nur die drei Spalten, kein Testwert, keine
 //     uuid, keine Adresse, keine lange Zahl, keine uid der Konten.
 //
-// Testschluessel : `demo:retest:kollision-spur:<feste uuid>` (Demo-Welt, gefaltet
-// zu `demo:retest:kollision-spur:<id>`). Er bleibt stehen ; jeder Lauf schreibt
+// Testschluessel : `demo:retest:VT2609:kollision-spur:<feste uuid>` (VT2609-Testdaten, Demo-Welt, gefaltet
+// zu `demo:retest:VT2609:kollision-spur:<id>`). Er bleibt stehen ; jeder Lauf schreibt
 // ihn neu, nichts wird geloescht.
 //
 // DASS DER CLIENT BEI AUS 0 AUFRUFE MACHT, beweist die Bank
@@ -45,8 +45,8 @@ import { pathToFileURL } from "node:url";
 import { STAGING, lesen as verwaltungLesen } from "./messung.mjs";
 
 export const KONTEN = Object.freeze(["p-rolle-master@josan-test.invalid", "p-rolle-chefin@josan-test.invalid"]);
-export const TEST_KEY = "demo:retest:kollision-spur:00000000-0000-4000-8000-0000000c0115";
-export const TEST_GEFALTET = "demo:retest:kollision-spur:<id>";
+export const TEST_KEY = "demo:retest:VT2609:kollision-spur:00000000-0000-4000-8000-0000000c0115";
+export const TEST_GEFALTET = "demo:retest:VT2609:kollision-spur:<id>";
 const MARKE = "INHALT-DARF-NICHT-IN-DEN-ZAEHLER";
 
 /** Nimmt jedes bekannte Geheimnis aus einem Text. */
@@ -170,7 +170,9 @@ async function main() {
   try {
     const anon = await anonSchluessel(ref, token);
     geheim.push(anon);
-    for (const mail of KONTEN) konten.push(await kontoVerbinden(`https://${ref}.supabase.co`, anon, mail, passwort));
+    const mails = process.env.RETEST_SPUR_KONTEN ? process.env.RETEST_SPUR_KONTEN.split(",").map((x) => x.trim()).filter(Boolean) : KONTEN;   // r356 : Konten aus der Umgebung, Standard die zwei Testkonten
+    if (mails.length !== 2) throw new Error("RETEST_SPUR_KONTEN : genau zwei Konten");
+    for (const mail of mails) konten.push(await kontoVerbinden(`https://${ref}.supabase.co`, anon, mail, passwort));
     const aus = await retest({ phase, runden, konten, lesenFn: (sql) => verwaltungLesen(ref, sql, { token }) });
     console.log(schwaerzen(JSON.stringify(aus, null, 1), geheim));
     process.exitCode = aus.exit;
