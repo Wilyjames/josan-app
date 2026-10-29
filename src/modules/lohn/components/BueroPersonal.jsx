@@ -34,7 +34,7 @@ import { verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
 import { bueroRepository, bueroSoll, BUERO_QK } from "../buero.js";
 import {
   siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfEinsatzbereich, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
-  bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, bueroStundenlohnAnzeige, istAusgetreten, bueroPersonalListe, darfGeloeschteSehen,
+  bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, bueroStundenlohnAnzeige, bueroMitFrist, BUERO_FICHE_FRIST, BUERO_LOHNSATZ_FRIST, istAusgetreten, bueroPersonalListe, darfGeloeschteSehen,
   DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
 } from "../bueroPersonal.js";
 
@@ -122,11 +122,11 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
         toast && toast(`✓ ${r.fiche.name} · ${tt("als Büro-Personal angelegt")}${giltAb(r.konditionen && r.konditionen.gueltigAb, heute)}`);
       } else {
         if (darfFicheAendern(drole, fiche) && mutiere) {
-          const r = await bueroFicheAendern({ sd, maId: fiche.id, felder: ficheFelder(), mutiere, drole, schreibRechte });
+          const r = await bueroMitFrist(bueroFicheAendern({ sd, maId: fiche.id, felder: ficheFelder(), mutiere, drole, schreibRechte }), tt(BUERO_FICHE_FRIST));   // K3-FIX-BUERO (B) : Frist mit Meldung
           if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
         }
-        const kr = konditionen && kGeaendert() ? await bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
-          ab: form.eintritt && form.eintritt > heute ? form.eintritt : heute, akteur: wer, drole, schreibRechte }) : null;
+        const kr = konditionen && kGeaendert() ? await bueroMitFrist(bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
+          ab: form.eintritt && form.eintritt > heute ? form.eintritt : heute, akteur: wer, drole, schreibRechte }), tt(BUERO_LOHNSATZ_FRIST)) : null;
         toast && toast(`✓ ${form.name} · ${tt("gespeichert")}${giltAb(kr && kr.gueltigAb, heute)}`);
       }
       // R355 : die Liste wird im finally aufgefrischt — auch im Fehlerfall (#25 6477110335)

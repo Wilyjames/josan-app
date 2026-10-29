@@ -253,17 +253,26 @@ export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, profil
   if (clean(f.email) && !darfFicheEmail(drole, schreibRechte)) return { ok: false, fehler: tt(EMAIL_RECHT_FEHLT) };
   const fehler = bueroFicheFehler(sd, id, f) || (k ? bueroKonditionFehler(k) : null);
   if (fehler) return { ok: false, fehler };
-  const ab = istTag(f.eintritt) ? f.eintritt : heuteIso(); const darfK = !!k && darfBueroKonditionen(drole, schreibRechte); const kAb = darfK ? await bueroKonditionAb(ab) : ab; const vorFehler = darfK ? bueroGrundlohnVorpruefen(id, k, kAb) : null; if (vorFehler) return { ok: false, fehler: vorFehler };   // R355 (#25 6477110335) : die Konditionen ab dem ersten offenen Lohnmonat, erst geprüft, dann geschrieben
-  const waise = darfK ? await bueroWaiseFinden(sd, f.name) : null; if (waise) id = waise; const fiche = bueroFicheNeu(id, f, ab, profil ? profil.kontoId : null);   // R355 (4) : ein verwaister Grundlohn (Abbruch eines früheren Anlegens) wird wiederverwendet, nicht doppelt angelegt
-  let konditionen = null; if (darfK) try { konditionen = await bueroKonditionenSetzen({ maId: id, k, ab: kAb, akteur, drole, schreibRechte, notiz: bueroWaiseNotiz(f.name) }); } catch (e) { return { ok: false, fehler: tt(BUERO_NICHTS_ANGELEGT) + " " + (e && e.message ? e.message : String(e)) }; } await mutiere(ficheAnhaengen(fiche));   // R355 : die Konditionen VOR der Fiche — scheitern sie, ist nichts angelegt (kein halber Schreibvorgang)
+  // K3-FIX-BUERO (B) · 29.10.2026 (Koordinator #20 6486966642) : wieder die Reihenfolge von 3.5.4.1 — die FICHE
+  // ZUERST, dann die Konditionen. Scheitern sie, bleibt die Fiche und die Meldung sagt es ; jeder Schritt hat eine
+  // Frist (BUERO_FRIST_MS) und meldet statt still zu warten. Die Vorprüfung (geschlossener Monat) bleibt VOR der Fiche.
+  const ab = istTag(f.eintritt) ? f.eintritt : heuteIso(); const darfK = !!k && darfBueroKonditionen(drole, schreibRechte);
+  let kAb = ab, waise = null, kFehler = "";
+  if (darfK) try {
+    kAb = await bueroMitFrist(bueroKonditionAb(ab), tt("Lohnmonate nicht gelesen — keine Antwort in 20 s"));
+    const vorFehler = bueroGrundlohnVorpruefen(id, k, kAb); if (vorFehler) return { ok: false, fehler: vorFehler };
+    waise = await bueroMitFrist(bueroWaiseFinden(sd, f.name), tt("Konditionen nicht gelesen — keine Antwort in 20 s")); if (waise) id = waise;   // R355 (4) : ein verwaister Grundlohn (Abbruch eines früheren Anlegens) wird wiederverwendet
+  } catch (e) { kFehler = e && e.message ? e.message : String(e); }
+  const fiche = bueroFicheNeu(id, f, ab, profil ? profil.kontoId : null);
+  try { await bueroMitFrist(mutiere(ficheAnhaengen(fiche)), tt(BUERO_FICHE_FRIST)); } catch (e) { return { ok: false, fehler: e && e.message ? e.message : String(e) }; }
   try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_angelegt", ref: id,
     vorher: null, nachher: fiche.name, details: { id, einsatzbereich: "buero", kontoId: fiche.kontoId || null } }); } catch { /* journal */ }
-  if (waise) try { await logEreignis({ domaene: "lohn", aktion: BUERO_KONDITION_WIEDERVERWENDET, ref: id, vorher: null, nachher: fiche.name, details: { gueltigAb: kAb, name: fiche.name } }); } catch { /* journal */ } if (fiche.nichtAbrechnen) try { await logEreignis({ domaene: "lohn", aktion: ABRECHNUNG_AUS, ref: id, vorher: "abrechnen", nachher: "nicht abrechnen", details: { name: fiche.name } }); } catch { /* journal */ }
-  let hinweis = "";
-  if (k) {
-    if (darfK) { /* R355 : schon vor der Fiche geschrieben */ }
-    else hinweis = tt(KONDITION_RECHT_FEHLT);
-  }
+  if (fiche.nichtAbrechnen) try { await logEreignis({ domaene: "lohn", aktion: ABRECHNUNG_AUS, ref: id, vorher: "abrechnen", nachher: "nicht abrechnen", details: { name: fiche.name } }); } catch { /* journal */ }
+  let konditionen = null, hinweis = "";
+  if (k && !darfK) hinweis = tt(KONDITION_RECHT_FEHLT);
+  if (darfK && !kFehler) try { konditionen = await bueroMitFrist(bueroKonditionenSetzen({ maId: id, k, ab: kAb, akteur, drole, schreibRechte, notiz: bueroWaiseNotiz(f.name) }), tt("keine Antwort in 20 s")); } catch (e) { kFehler = e && e.message ? e.message : String(e); }
+  if (kFehler) hinweis = `${tt(BUERO_LOHNSATZ_FEHLT)} ${kFehler}`;
+  else if (waise) try { await logEreignis({ domaene: "lohn", aktion: BUERO_KONDITION_WIEDERVERWENDET, ref: id, vorher: null, nachher: fiche.name, details: { gueltigAb: kAb, name: fiche.name } }); } catch { /* journal */ }
   return { ok: true, fiche, konditionen, hinweis };
 }
 
@@ -395,6 +404,16 @@ export async function bueroPersonWiederherstellen({ sd, maId, mutiere, drole }) 
 //  schon in 3.5.3.
 // ------------------------------------------------------------
 export const BUERO_NICHTS_ANGELEGT = "Nichts angelegt — die Konditionen ließen sich nicht schreiben:";
+//  K3-FIX-BUERO (B) : die Fiche steht vor den Konditionen ; jeder Schritt mit Frist und Meldung.
+export const BUERO_LOHNSATZ_FEHLT = "Fiche angelegt, Lohnsatz nicht gespeichert:";
+export const BUERO_FICHE_FRIST = "Fiche nicht bestätigt — keine Antwort in 20 s. Bitte neu laden und prüfen, bevor erneut angelegt wird.";
+export const BUERO_LOHNSATZ_FRIST = "Fiche gespeichert, Lohnsatz nicht gespeichert: keine Antwort in 20 s. Bitte neu laden und prüfen.";
+export const BUERO_FRIST_MS = 20000;
+/** Ein Schritt mit Frist : antwortet er nicht in `ms`, wird mit `text` abgelehnt (nie stilles Warten). */
+export function bueroMitFrist(p, text, ms = BUERO_FRIST_MS) {
+  let t; const frist = new Promise((_, nein) => { t = setTimeout(() => nein(new Error(text)), ms); });
+  return Promise.race([Promise.resolve(p), frist]).finally(() => clearTimeout(t));
+}
 
 /** Ab wann die Konditionen eines neuen Büro-MA gelten : der Eintritt, wenn ab
  *  seinem Monat kein Lohnmonat (Baustelle oder Büro) geschlossen ist ; sonst

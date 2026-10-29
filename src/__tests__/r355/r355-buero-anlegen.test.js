@@ -80,15 +80,14 @@ describe("① ab = der erste offene Lohnmonat ab dem Eintritt", () => {
   });
 });
 
-describe("② kein halber Schreibvorgang", () => {
-  it("die Grundlohn-Tür wirft (erzwungen) → nichts geschrieben : keine Fiche, kein Soll, kein Grundlohn ; der Fehler wird genannt", async () => {
+describe("② kein stiller halber Schreibvorgang (K3-FIX-BUERO (B), Koordinator #20 6486966642 : Fiche zuerst)", () => {
+  it("die Grundlohn-Tür wirft (erzwungen) → die Fiche steht, kein Soll, kein Grundlohn ; die Meldung « Fiche angelegt, Lohnsatz nicht gespeichert: … » nennt den Fehler", async () => {
     vi.spyOn(lohnRepository, "konditionenSetzen").mockRejectedValue(new Error("Netz weg"));
-    const vorher = JSON.stringify(sd);
     const r = await anlegen({ felder: { ...FELDER, eintritt: "2026-10-05" } });
-    expect(r.ok).toBe(false);
-    expect(r.fehler).toContain("Netz weg");
-    expect(schreibungen).toBe(0);
-    expect(JSON.stringify(sd)).toBe(vorher);
+    expect(r.ok).toBe(true);
+    expect(r.hinweis).toBe(`${BP.BUERO_LOHNSATZ_FEHLT} Netz weg`);
+    expect(schreibungen).toBe(1);
+    expect(sd.mitarbeiter.find((m) => m.id === "o9")).toMatchObject({ name: "Olga Office" });
     expect((await bueroRepository.konfigListe()).o9).toBeUndefined();
     expect(grundloehne()).toEqual([]);
   });
