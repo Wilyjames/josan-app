@@ -57,6 +57,12 @@ describe("Kollisions-Spur · Id-Faltung und Drossel", () => {
       "state:notifv2": "state:notifv2",
       "plan:praesenz:26.10-01.11.2026": "plan:praesenz:<Woche>",
       "chat:konv:abc": "chat:konv:<id>",
+      // ab dem dritten Segment auch OHNE Ziffer (PRÜFER-4 6494928967 : ein Name bliebe sonst im Klartext)
+      "ln:sakra:Mueller": "ln:sakra:<id>",
+      "plan:week:aktuell": "plan:week:<id>",
+      "unterkunft:ist:Haus-Sonne": "unterkunft:ist:<id>",
+      "backup:excel-import:latest": "backup:excel-import:<id>",
+      "state:mail:hans@example.com": "state:mail:<mail>",
     };
     for (const [k, f] of Object.entries(faelle)) expect(await falten(k), k).toBe(f);
   });

@@ -4,8 +4,9 @@
 -- =============================================================================
 -- ① ID-FALTUNG (kollision_schluessel_falten, create or replace) : zu den
 --    Familien und den Mustern uuid / Adresse / ≥ 6 Ziffern kommen :
---    · ab dem dritten Segment (a:b:<hier>…) wird jedes Segment mit einer
---      Ziffer zu <id> (kurze Kennungen : d1x9, m3, KW44-a, 42) ;
+--    · ab dem dritten Segment (a:b:<hier>…) wird JEDES Segment zu <id>, nur
+--      Platzhalter <…> bleiben (Kennungen, Wochen, auch Namen : ln:sakra:<x>,
+--      plan:week:<x>, unterkunft:ist:<x> — Befund PRÜFER-4 #36 6494928967) ;
 --    · jede Ziffernfolge ab 2 Stellen wird zu <n> (app:ma_17 → app:ma_<n>) ;
 --    · ein einzelnes Ziffernzeichen im Namen bleibt (state:conf2, state:notifv2).
 -- ② DROSSEL OHNE IDENTITÄT (kollision_zaehlen, create or replace) :
@@ -72,10 +73,11 @@ begin
   k := regexp_replace(k, '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}', '<id>', 'g');
   k := regexp_replace(k, '[^:]+@[^:]+', '<mail>', 'g');
   k := regexp_replace(k, '[0-9]{6,}', '<n>', 'g');
-  -- ab dem dritten Segment : ein Segment mit einer Ziffer ist eine Kennung
+  -- ab dem dritten Segment : jedes Segment ist eine Kennung (Erlaubnisliste : nur Platzhalter <…> bleiben).
+  -- Ein Name oder Wort dort (ln:sakra:<x>, plan:week:<x>, unterkunft:ist:<x>) kommt nie in den Zähler.
   t := string_to_array(k, ':');
   for i in 3 .. coalesce(array_length(t, 1), 0) loop
-    if t[i] ~ '[0-9]' then t[i] := '<id>'; end if;
+    if t[i] !~ '^<[A-Za-z]+>$' then t[i] := '<id>'; end if;
   end loop;
   k := array_to_string(t, ':');
   -- Ziffernfolgen ab 2 Stellen, überall
