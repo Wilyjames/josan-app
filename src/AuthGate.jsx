@@ -32,7 +32,7 @@ import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
 import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
-import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
 // BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
 // module et jamais recopiees : un nom en dur divergerait au premier
 // renommage, et la demonstration survivrait de nouveau en silence.
@@ -895,7 +895,7 @@ export default function AuthGate() {
     let abmeldeFehler;
     try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }
     catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
-    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
+    if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt); spiegelVergessen(); kontoWerteVergessen();   // SIM5 X14 — le miroir du serveur part avec son lecteur, APRÈS la sortie d'authentification : la fenêtre du n°338 (683/700) ne bouge pas
     // ----------------------------------------------------------
     //  05.09.2026 · S70 — ET LE DÉPART A VRAIMENT LIEU.
     //

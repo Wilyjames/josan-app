@@ -268,7 +268,7 @@ export function versionVergessen(key){versionen.delete(key);}
  *  dit « je ne sais pas », et personne ne doit le lire comme « tout neuf ».
  */
 export function gelesenVersion(rohKey){
-  const k=echteKey(rohKey);
+  const k=echteKey(rohKey);werteKontoAngleichen();
   const r=versionen.get(k);
   return r?{da:!!r.da,v:r.v==null?null:r.v}:null;
 }
@@ -280,7 +280,7 @@ export function gelesenVersion(rohKey){
  *  démo, la mémoire locale fait foi : vrai. */
 export function frischGelesen(rohKey){
   if(DEMO||!istTeamModus())return true;
-  return versionen.has(echteKey(rohKey));
+  werteKontoAngleichen();return versionen.has(echteKey(rohKey));
 }
 export const istKollision=(e)=>!!(e&&e.kollision);
 // ============================================================
@@ -441,12 +441,12 @@ function gleichGeschrieben(key,json,ent,teil){
   if(key!=="state:verwaltung"||ent||(teil&&teil.dok))return false;
   const g=geprueftWerte.get(key);const bekannt=versionen.get(key);
   return !!(g&&g.raw===json&&bekannt&&bekannt.v===g.v&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key));}
-export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();
+export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
     if(VERSIONS_GEPRUEFT.has(key)){const g=await gleicheVersion(key);if(g!==undefined)return withFallback(g,fb);}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
     const losAm=Date.now();   // n°460 ② — l'instant où CETTE lecture est partie
-    try{const r=await mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
+    try{const r=await mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key);if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();       // la lecture est passée : la session est vivante
       const {stand,frisch}=versionAusLesung(key,r,losAm);
       versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
@@ -498,7 +498,7 @@ export async function sGetViele(rohKeys,fb){
   const roh=[...new Set((Array.isArray(rohKeys)?rohKeys:[]).filter(k=>typeof k==="string"&&k))];
   const aus={};
   const einzeln=async(liste)=>{await Promise.all(liste.map(async k=>{aus[k]=await sGet(k,fb);}));return aus;};
-  if(!roh.length)return aus;
+  if(!roh.length)return aus;werteKontoAngleichen();const gen=kontoGen;
   if(DEMO||!istTeamModus()||typeof window.storage.getViele!=="function")return einzeln(roh);
   spiegelAltlastenEntfernen();
   // EGRESS-NOTIF-2 (29.10.2026) : une clef de VERSIONS_GEPRUEFT déjà gardée demande sa tête (`gleicheVersion`, comme `sGet`)
@@ -516,7 +516,7 @@ export async function sGetViele(rohKeys,fb){
     const echt=teil.map(echteKey);
     const losAm=Date.now();
     let r;
-    try{r=await mitLeseFrist((signal)=>window.storage.getViele(echt,{signal}),echt[0]+"…");sitzungWiederDa();}
+    try{r=await mitLeseFrist((signal)=>window.storage.getViele(echt,{signal}),echt[0]+"…");if(gen!==kontoGen||kontoJetzt()!==werteKonto){await einzeln(teil);continue;}sitzungWiederDa();}
     catch(e){if(istSitzungTot(e))sitzungTotMelden();await einzeln(teil);continue;}
     teil.forEach((k,j)=>{const key=echt[j];const z=(r&&r[key])||null;
       const {stand,frisch}=versionAusLesung(key,z,losAm);
@@ -551,7 +551,7 @@ export async function sGetViele(rohKeys,fb){
 //  faut lire « je n'ai pas pu savoir » : c'est l'appelant qui décide quoi
 //  faire de son ignorance, jamais cette fonction à sa place.
 // ============================================================
-export async function sGetPraefix(rohPraefix){
+export async function sGetPraefix(rohPraefix){werteKontoAngleichen();
   if(typeof rohPraefix!=="string"||!rohPraefix)throw new Error("sGetPraefix : préfixe vide");
   const praefix=echteKey(rohPraefix);
   // LES CLEFS RENDUES SONT DES CLEFS *ROH*, comme celles que `sGet` et `sSet`
@@ -766,7 +766,7 @@ function seriellSchreiben(key,fn){
   return lauf;
 }
 
-export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
+export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKontoAngleichen();const kGen=kontoGen;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
   // qu'une vraie collision. (Avant `MEM` et avant l'horodatage : ce refus ne
@@ -808,9 +808,9 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);const ent
       sitzungWiederDa();       // l'écriture est passée : la session est vivante
       // Notre écriture devient la nouvelle référence : deux écritures de suite
       // dans le même onglet passent sans relire.
-      versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);
-      spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
-      spiegel(key,json);ausstandErledigt(key,json);if(r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
+      const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}
+      if(!fremdKonto)spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
+      if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
       // COLLISION ≠ hors ligne. Quelqu'un a écrit entre notre lecture et notre
       // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
@@ -1939,7 +1939,7 @@ export function spiegelVergessen(){
 //  `demo:` ; c'est `sGetPraefix` qui le retire déjà dans les clefs qu'il rend,
 //  donc la queue se lit de la même façon des deux côtés du repli.
 // ============================================================
-export async function sGetBereich(rohPraefix, von, bis) {
+export async function sGetBereich(rohPraefix, von, bis) { werteKontoAngleichen();
   const a = String(von == null ? "" : von), b = String(bis == null ? "" : bis);
   if (!a || !b || a > b) {
     throw new Error("sGetBereich : bornes absentes ou inversées : " + a + " … " + b);
@@ -2494,7 +2494,7 @@ function mitLeseFrist(lauf,key){
 //  Même forme de retour que `sGetPraefix`, mêmes clefs ROH, même levée.
 //  En fin de fichier : `storage.js` est cité par numéro de ligne.
 // ============================================================
-export async function sGetPraefixMit(rohPraefix, jetons){
+export async function sGetPraefixMit(rohPraefix, jetons){werteKontoAngleichen();
   if(typeof rohPraefix!=="string"||!rohPraefix)throw new Error("sGetPraefixMit : préfixe vide");
   if(DEMO||!istTeamModus()||typeof window.storage.getPraefixMit!=="function")return sGetPraefix(rohPraefix);
   const praefix=echteKey(rohPraefix);
@@ -2606,3 +2606,34 @@ export async function sDateiMeta(rohKeys){if(DEMO||!istTeamModus()||typeof windo
 // `null` en entier = « je ne sais pas » (démo, poste seul, hôte sans bilan, appel tombé). Ne touche ni versions ni
 // miroir : rien n'a été lu. 200 groupes par appel.
 export async function sChatBilanz(rohGruppen,mich=null,dedup=true){if(DEMO||!istTeamModus()||typeof window.storage.chatBilanz!=="function")return null;const gruppen=(Array.isArray(rohGruppen)?rohGruppen:[]).map((g)=>(Array.isArray(g)?g:[]).map(echteKey));const aus=gruppen.map(()=>null);try{for(let i=0;i<gruppen.length;i+=200){const teil=gruppen.slice(i,i+200).map((g)=>(g.some((k)=>ausstandWert(k)!=null)?[]:g));const r=await mitLeseFrist(window.storage.chatBilanz(teil,mich,dedup),"chat:bilanz");if(!r||!Array.isArray(r.zeilen))return null;const unsicher=new Set(Array.isArray(r.unsicher)?r.unsicher:[]);const zeilen=new Map(r.zeilen.map((z)=>[Number(z.gruppe),z]));teil.forEach((g,j)=>{if(!g.length||unsicher.has(j))return;const z=zeilen.get(j);aus[i+j]=z?{da:true,anzahl:Number(z.anzahl)||0,ungelesen:Number(z.ungelesen)||0,letzte:z.letzte||null,vonMa:Array.isArray(z.von_ma)?z.von_ma:[],archiviertAm:z.archiviert_am??null,archiviertVon:z.archiviert_von??null}:{da:false,anzahl:0,ungelesen:0,letzte:null,vonMa:[],archiviertAm:null,archiviertVon:null};});}return aus;}catch{return null;}}
+// ============================================================
+//  29.10.2026 · K3-STORAGE-ABMELDEN (r359, Befund 1 PRÜFER-11) — CE QUE CETTE
+//  PAGE A LU APPARTIENT AU COMPTE QUI L'A LU.
+//
+//  `versionen` (le compare-and-swap, l.254), `zuletztBekannt` (la version garée
+//  d'une lecture tombée) et `geprueftWerte` (EGRESS-WEITERE, l.421) n'étaient
+//  rangés que par clé. Sur un même appareil, B héritait des versions et des
+//  valeurs gardées de A : une ligne de même version et même heure (la part
+//  propre d'un salarié, `eigenTeil` dans supabase.js) rendait à B la copie de A
+//  sans lecture pleine, et l'écriture identique de `verwaltung` pouvait être
+//  avalée sur la foi d'une lecture de A.
+//
+//  LE COMPTE EST LU À LA MÊME SOURCE QUE LA FILE (`kontoJetzt`, l.950) — comme
+//  `lesePuffer` dans supabase.js (l.847) : tout changement (A → B, A → personne)
+//  oublie tout, et la lecture suivante est pleine. `kontoWerteVergessen` est
+//  l'oubli explicite de la déconnexion (AuthGate.jsx, à côté de
+//  `spiegelVergessen`). Ne touche NI la file `ausstand:*` (DOCTRINE B), NI
+//  `MEM`, NI le miroir (`spiegelVergessen` s'en charge).
+//
+//  ⚠ EN FIN DE FICHIER À DESSEIN : `storage.js` est cité par numéro de ligne.
+//  `Map.prototype.clear` et non `versionen.clear()` détourné : le `delete`
+//  surchargé de `versionen` garerait des versions de A dans `zuletztBekannt`.
+// ============================================================
+//  Delta (ROT PRÜFER-21) : `kontoGen` compte les oublis — une lecture partie
+//  sous A et revenue après l'oubli ne pose rien, `sGet` relit sous B (P1/P1b) ;
+//  les lectures groupées, `gelesenVersion` et `frischGelesen` s'alignent aussi
+//  (P2/P3, H1). H3 (Koordinator) : quitter un compte CONNU (A → B, A → personne)
+//  oublie aussi `MEM` et le miroir — le repli hors ligne de B n'est pas A.
+let werteKonto=null,kontoGen=0;
+export function kontoWerteVergessen(){kontoGen++;geprueftWerte.clear();Map.prototype.clear.call(versionen);versionen.parken=null;zuletztBekannt.clear();}
+function werteKontoAngleichen(){const id=kontoJetzt();if(id===werteKonto)return;const vorher=werteKonto;werteKonto=id;kontoWerteVergessen();if(vorher!==null){for(const k of Object.keys(MEM))delete MEM[k];memVersion.clear();memUnsicher.clear();spiegelVergessen();}}
