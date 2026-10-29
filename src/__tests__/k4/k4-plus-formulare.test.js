@@ -28,8 +28,9 @@
 //     Schlüssel, die Porte schreibt EINE Zeile ;
 //   ③ PSA-Bestellung — zweimal abgesendet → EINE Bestellung ; nach dem
 //     Erfolg ist die nächste Bestellung ein neues Absenden ;
-//   ④ ohne beides, gemessen : Unterkunft (Haus), Projekt, Klärungsfall —
-//     die Bank hält das Ergebnis fest (siehe dort).
+//   ④ ohne beides, gemessen : Unterkunft (Haus), Projekt, Klärungsfall,
+//     Befund (Wirtschaft), Fahrt — die Porte legt bei gleicher Eingabe nur
+//     EINEN Eintrag an (grün schon in 3.5.5 : Dauer-Sicherung).
 //
 //  DATEN ERFUNDEN.
 // ============================================================
@@ -138,6 +139,25 @@ describe("K4-PLUS ④ Formulare ohne busy und ohne clientRequestId — gemessen"
     const r = await Promise.allSettled([lohnKlaerungRepository.anlegen(f, "Lohn"), lohnKlaerungRepository.anlegen(f, "Lohn")]);
     const n = (await lohnKlaerungRepository.liste()).filter((x) => x && x.grund === "Probe-Grund").length;
     globalThis.process.stdout.write(`[K4-PLUS Klärung] ${r.map((x) => x.status + (x.reason ? ":" + x.reason.message : "")).join(",")} · Fälle ${n}\n`);
+    expect(n).toBe(1);
+  });
+  it("Befund (Wirtschaft, « Befund anlegen », Wirtschaft.jsx:322) : zweimal abgesendet", async () => {
+    const { befundRepository } = await import("../../modules/statistik/befunde.js");
+    const f = { titel: "Befund Probe", besitzerRolle: "verwaltung", frist: "2026-11-30", nachweis: "Probe-Nachweis", ausVergleich: true, belege: [], betrag: null,
+      baustelle: "Baustelle Probe", vorherWert: 100, monat: "2026-10" };
+    const r = await Promise.allSettled([befundRepository.befundAnlegen(f, "Probe"), befundRepository.befundAnlegen(f, "Probe")]);
+    const n = (await befundRepository.liste()).filter((x) => x && x.titel === "Befund Probe").length;
+    globalThis.process.stdout.write(`[K4-PLUS Befund] ${r.map((x) => x.status + (x.reason ? ":" + x.reason.message : "")).join(",")} · Befunde ${n}\n`);
+    expect(n).toBe(1);
+  });
+  it("Fahrt (Fahrgemeinschaft, « Neue Fahrt », FahrgemeinschaftBereich.jsx:237) : zweimal abgesendet", async () => {
+    const { fahrgemeinschaftRepository } = await import("../../modules/fahrgemeinschaft/repository.js");
+    const f = { baustelle: "Baustelle Probe", abfahrtOrt: "Depot Probe", abfahrtZeit: "06:00", zielOrt: "Ziel Probe", fahrerId: "m1", fahrerName: "Fahrer Probe",
+      fahrzeugId: "", plaetze: "4", mehrfahrzeugGrund: "", datum: "2026-10-30", fahrzeuge: [], fuehrerscheine: { m1: { nummer: "F-1", gueltigBis: "2030-01-01" } } };
+    const r = await Promise.allSettled([fahrgemeinschaftRepository.anlegen(f, "Probe"), fahrgemeinschaftRepository.anlegen(f, "Probe")]);
+    const alle = (await fahrgemeinschaftRepository.liste?.()) || ((await sGet("state:fahrgemeinschaft", null)) || {}).fahrten || [];
+    const n = (Array.isArray(alle) ? alle : alle.fahrten || []).filter((x) => x && x.zielOrt === "Ziel Probe").length;
+    globalThis.process.stdout.write(`[K4-PLUS Fahrt] ${r.map((x) => x.status + (x.reason ? ":" + x.reason.message : "")).join(",")} · Fahrten ${n}\n`);
     expect(n).toBe(1);
   });
 });
