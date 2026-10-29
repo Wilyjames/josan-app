@@ -42,4 +42,18 @@ export const KV_SPIEGEL_KV4 = Object.freeze({
   sonstige_antraege: { quelle: "kv:state:sonstige_antraege", tabelle: "antraege_kv_eintraege", migration: "20261027020700_kvs_antraege.sql" },
   personalakte: { quelle: "kv:state:personalakte", tabelle: "personalakte_kv_dokumente + medizinisch_zugriffe", migration: "20261027020800_kvs_personalakte.sql" },
   fuhrpark: { quelle: "kv:state:fuhrpark", tabelle: "fahrzeuge + fuhrpark_kv_eintraege", migration: "20261027020900_kvs_fuhrpark.sql" },
+  // --- K3-F2-PLANUNG (29.10.2026, #20 6492896022) : Plan F2 Planung/Koordination + Kanäle, eine Formtabelle je Fachbereich ---
+  ketten: { quelle: "kv:state:ketten", tabelle: "planung_kv_eintraege", migration: "20261031094000_ext_f2_planung.sql" },
+  planungsfaelle: { quelle: "kv:state:planungsfaelle", tabelle: "planung_kv_eintraege", migration: "20261031094000_ext_f2_planung.sql" },
+  steuerfaelle: { quelle: "kv:state:steuerfaelle", tabelle: "planung_kv_eintraege", migration: "20261031094000_ext_f2_planung.sql" },
+  lehren: { quelle: "kv:state:lehren", tabelle: "planung_kv_eintraege", migration: "20261031094000_ext_f2_planung.sql" },
+  finanzen: { quelle: "kv:state:finanzen", tabelle: "planung_kv_eintraege", migration: "20261031094000_ext_f2_planung.sql" },
+  distanzmatrix: { quelle: "kv:state:distanzmatrix", tabelle: "planung_kv_eintraege", migration: "20261031094000_ext_f2_planung.sql" },
+  aufgabenerinnerung: { quelle: "kv:state:aufgabenerinnerung", tabelle: "planung_kv_eintraege", migration: "20261031094000_ext_f2_planung.sql" },
+  aufgabenerinnerung_zurueck: { quelle: "kv:state:aufgabenerinnerung-zurueck", tabelle: "planung_kv_eintraege", migration: "20261031094000_ext_f2_planung.sql" },
+  chatindex: { quelle: "kv:state:chatindex", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
+  sakrakanal: { quelle: "kv:state:sakrakanal", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
+  lnklaerung: { quelle: "kv:state:lnklaerung", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
+  smart_bilanz: { quelle: "kv:state:smart-bilanz", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
+  // --- Ende K3-F2-PLANUNG ---
 });
