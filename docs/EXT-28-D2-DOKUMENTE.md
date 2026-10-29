@@ -34,7 +34,7 @@ Kein Schalter, kein Deploy, kein Recht geändert. Ohne `read_from["kvs:dokumente
 
 `dokument_kette_lesen(p_wurzel, p_demo)` ist neu: die Versionskette einer Wurzel, also das, was `MaDokument` heute über `versionsKette` aus dem Katalog zieht.
 
-- Gleiches Recht, gleicher Modus, gleicher Rückfall.
+- Gleiches Recht, gleicher Modus, gleicher Rückfall. Ist die Kette im Spiegel leer, liest `tables` den KV (Abweichung `fehlt`, falls der KV sie trägt; PRÜFER-4 D2-K1).
 - Im Spiegel über den Index `(wurzel, version)`.
 
 **Client `src/lib/dokument/einDokument.js`:** `einDokument.lesen(id)` / `.kette(wurzel)`.
@@ -71,7 +71,7 @@ Noch hängt keine Ansicht daran, `App.jsx` bleibt zeilenneutral.
 
 | Bank | ohne Fix | mit Fix |
 |---|---|---|
-| `ext28/d2-dokument-schalter-16-pglite` | EXIT 1 (61 rot / 109) | EXIT 0 (109/109) |
+| `ext28/d2-dokument-schalter-16-pglite` | EXIT 1 (61 rot / 109); D2-K1: EXIT 1 (1 rot) | EXIT 0 (110/110) |
 | `ext28/d2-retest-16-pglite` | EXIT 1 (2 rot / 7: Vergleich hing von der Schlüsselreihenfolge ab) | EXIT 0 (7/7) |
 | `ext28/d2-ein-dokument-modul` | Modul fehlt | EXIT 0 (12/12) |
 | `r34-lese-aufrufe-pglite` | EXIT 1 (② die zwei neuen volatilen Leser) | EXIT 0 (4/4) |

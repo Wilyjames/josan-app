@@ -32,6 +32,8 @@
 --   même mode, même repli ; au miroir par l'index (wurzel, version). Une fiche
 --   compte si (wurzel || id) = racine, comme objekt.js#versionsKette ; la
 --   première d'un id gagne, comme le miroir. Le tri par version reste au client.
+--   En tables, une chaîne vide au miroir retombe sur le KV (abweichung fehlt
+--   si le KV la porte ; PRÜFER-4 D2-K1, #36).
 --
 -- AUCUN DROIT NE CHANGE : role_permissions, rechte_katalog, policies intouchés.
 -- Aucun interrupteur n'est posé : sans ligne read_from["kvs:dokumente"], tout
@@ -193,8 +195,9 @@ begin
            and coalesce(nullif(btrim(d.daten ->> 'wurzel'), ''), btrim(d.daten ->> 'id')) = v_w;
       end if;
     end if;
-    if v_modus = 'tables' and v_grund is null then
-      return jsonb_build_object('da', jsonb_array_length(v_spiegel) > 0, 'kette', v_spiegel, 'version', v_version,
+    -- PRÜFER-4 D2-K1 : une chaîne VIDE au miroir n'affirme rien — repli sur le KV, comme dokument_lesen
+    if v_modus = 'tables' and v_grund is null and jsonb_array_length(v_spiegel) > 0 then
+      return jsonb_build_object('da', true, 'kette', v_spiegel, 'version', v_version,
         'quelle', 'spiegel', 'abweichung', null);
     end if;
     v_quelle := 'kv';
@@ -232,7 +235,7 @@ begin
       values ('dokumente', v_key || '#kette:' || v_w, v_version, 'spiegel') on conflict do nothing;
     end if;
   elsif v_quelle = 'kv' and v_modus = 'tables' then
-    v_abw := v_grund;
+    v_abw := coalesce(v_grund, case when jsonb_array_length(v_kette) > 0 then 'fehlt' end);
   end if;
 
   return jsonb_build_object('da', jsonb_array_length(v_kette) > 0, 'kette', v_kette, 'version', v_version,

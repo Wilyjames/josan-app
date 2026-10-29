@@ -194,6 +194,25 @@ describe("EXT-28 D2 · ② tables", () => {
   });
 });
 
+describe("EXT-28 D2 · ②bis tables, chaîne absente du miroir (PRÜFER-4 D2-K1, #36)", () => {
+  it("sans erreur notée : la chaîne vient du KV, jamais une chaîne vide affirmée par le miroir", async () => {
+    await modus("tables");
+    await db.exec("begin");
+    try {
+      await q("delete from public.ausgangsdokumente where id in ('dok-k-a', 'dok-k-a2')");
+      expect(await q("select 1 from public.kv_spiegel_fehler where domaene = 'dokumente'")).toEqual([]);
+      for (const d of ROLLEN) {
+        const k = await ketteLesen(KONTO[d], "dok-k-a");
+        const soll = await heuteKette(KONTO[d], "dok-k-a");
+        expect(versionsKette(k.kette || [], "dok-k-a").map((x) => x.id), d).toEqual(soll);
+        expect(k.da, d).toBe(soll.length > 0);
+      }
+      expect(await ketteLesen(KONTO.master, "dok-k-a")).toMatchObject({ da: true, quelle: "kv", abweichung: "fehlt" });
+      expect(await ketteLesen(KONTO.master, "dok-k-gibts-nicht")).toMatchObject({ da: false, quelle: "kv" });
+    } finally { await db.exec("rollback"); }
+  });
+});
+
 describe("EXT-28 D2 · ③ dual", () => {
   it("tout égal : le KV, abweichung keine, aucune note", async () => {
     await modus("dual");
