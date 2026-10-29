@@ -86,8 +86,8 @@ import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
 import { einmalJeTab } from "./einmalJeTab.js";
 import { isoDay } from "../dates.js";
-import { sKopf } from "../storage.js";
-import { hatRecht, rechteGeladen } from "../rechte.js";
+import { sKopf, DEMO, istTeamModus } from "../storage.js";
+import { hatRecht, rechteGeladen, rechteAbonnieren } from "../rechte.js";
 import { koepfeFuerPlanFolger } from "./koepfe.js";
 import { nachfuehrenLetzte, dokumenteInvalidierungBuendeln } from "./ablage.js";
 import { normDokument } from "./objekt.js";
@@ -356,7 +356,22 @@ const kopfMarke = (k) => (k && typeof k === "object" && (k.v != null || k.am) ? 
  *  défaut de rechte.js, que l'application ne pose pas (hatRecht sans profil = refus pour tous). */
 export const darfPlanFolgen = (drole) => !rechteGeladen() || !String(drole || "").trim() || hatRecht("plan.write", String(drole).trim());
 
+// K4-LESEN-DOKU · 29.10.2026 — LESEN SCHREIBT NIE, AUCH NICHT IM STARTFENSTER.
+// Gemessen (src/__tests__/k4-lesen-schreibt-nie-dokumente.test.js) : App.jsx startet
+// den Durchgang, sobald der Plan da ist, ohne Pause ; ist `role_permissions` dann
+// noch nicht gelesen, ließ `darfPlanFolgen` jedes Profil durch und `wache.still`
+// urteilte nach dem Code-Standard von « dateien » — ein Leser (laut Tabelle ohne
+// plan.write / schreiben.dateien) schrieb die Geburten nach state:dokumente, der
+// Server antwortete 403. Im Team-Modus wartet der Durchgang deshalb auf die
+// Tabelle und urteilt erst dann ; Demo und lokaler Modus (nie eine Tabelle,
+// kein Server) wie bisher.
+const rechteDa = () => new Promise((fertig) => {
+  if (rechteGeladen()) { fertig(); return; }
+  const weg = rechteAbonnieren(() => { if (rechteGeladen()) { weg(); fertig(); } });
+});
+
 export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen } = {}) {
+  if (!DEMO && istTeamModus()) await rechteDa();
   if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null]))) : null;
