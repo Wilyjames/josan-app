@@ -99,6 +99,7 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 20:59Z:** r361 Train-Urteil bei PRÜFER-22 läuft. Kein Crossing.
 - **Stand 20:41Z:** Weiter ruhig, keine Änderung. Kein Crossing.
 - **Stand 20:25Z:** Ruhig, keine Änderung. r361-Bau (Konto 4) läuft weiter. Kein Crossing.
 - **Stand 20:07Z:**
