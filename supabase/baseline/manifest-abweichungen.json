@@ -2514,6 +2514,28 @@
     ],
     "20261031099300": [
       "koerper:kv4_teile(p_text text, p_spec jsonb)"
+    ],
+    "20261031099400": [
+      "constraint:backfill_sicherungen.backfill_sicherungen_grund_check",
+      "constraint:backfill_sicherungen.backfill_sicherungen_pkey",
+      "funktion:backfill_sicherung_ablegen(p_lauf uuid, p_tag text, p_grund text, p_tabelle text, p_ids uuid[], p_tiefe integer)",
+      "funktion:backfill_woche_ersetzen(p_tag text, p_schichten jsonb, p_loeschen boolean, p_lauf uuid)",
+      "index:backfill_sicherungen_einmal",
+      "index:backfill_sicherungen_pkey",
+      "index:backfill_sicherungen_tag_idx",
+      "koerper:backfill_sicherung_ablegen(p_lauf uuid, p_tag text, p_grund text, p_tabelle text, p_ids uuid[], p_tiefe integer)",
+      "koerper:backfill_woche_ersetzen(p_tag text, p_schichten jsonb, p_loeschen boolean, p_lauf uuid)",
+      "recht:backfill_sicherungen anon",
+      "recht:backfill_sicherungen authenticated",
+      "recht:backfill_sicherungen service_role",
+      "spalte:backfill_sicherungen.erstellt_am",
+      "spalte:backfill_sicherungen.grund",
+      "spalte:backfill_sicherungen.id",
+      "spalte:backfill_sicherungen.lauf_id",
+      "spalte:backfill_sicherungen.tabelle",
+      "spalte:backfill_sicherungen.tag",
+      "spalte:backfill_sicherungen.zeile",
+      "tabelle:backfill_sicherungen"
     ]
   }
 }
