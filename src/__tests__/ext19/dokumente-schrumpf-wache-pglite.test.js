@@ -41,6 +41,13 @@
 //    · la charge utile est sérialisée AVANT la fenêtre ;
 //    · un verrou fichier (`../_zeitbank-schloss.js`) sérialise les fenêtres de
 //      mesure entre processus ; attente bornée, jamais de saut.
+//  PREUVE (10 passes × N=4, load1 1,3–13,5) : 40/40 verts ; CPU setzen −13…+13
+//  (médiane +1), patch +34…+114 (médiane +75,5). Le mur des mêmes passes :
+//  setzen −44…+49, patch +22…+159 — il aurait rougi 2 fois sur 40.
+//  CONTRE-ÉPREUVE (garde mutée, plus chère) : +≈50 ms de boucle plpgsql →
+//  CPU setzen 46 (rouge ; le mur, sous charge, ne voyait que 16) ; pg_sleep(0.05)
+//  → CPU 47 (rouge : PGlite attend en brûlant, le CPU voit aussi l'attente) ;
+//  +≈15 ms → 11, vert mais visible.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs"; import process from "node:process";   // train-r351 28.10.2026 · Lint : process importé (no-undef, l.36–37)
