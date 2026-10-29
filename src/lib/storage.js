@@ -1176,7 +1176,7 @@ export async function ausstandVerwerfen(key,grund,akteur){
  *
  *  Sans compte connu (mode local, banc sans auth, page d'avant ce jour),
  *  rien n'est marqué et rien n'est filtré — même doctrine que la file active. */
-export function verworfeneSchreibungen(){
+/** K3-FIX-BEISEITE · 29.10.2026 — ce que la file a mis de côté SEULE (refus de droit, `verweigertBeiseitelegen`) et que personne n'a encore vu : la Leiste le dit, avec la saisie (`json`) pour la copier. `beiseiteGesehen` éteint le mot, jamais l'entrée (elle reste au Papierkorb). */ const BEISEITE_GRUND="Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt"; export function beiseiteGelegteSchreibungen(){const id=kontoAngleichen();return Object.entries(korbLesen()).filter(([,v])=>v&&v.verworfenGrund===BEISEITE_GRUND&&v.gesehen===false&&(!v.konto||!id||v.konto===id)).map(([key,v])=>({key,json:typeof v.json==="string"?v.json:null,ts:v.ts||null,verworfenAm:v.verworfenAm||null}));} export function beiseiteGesehen(key){const k={...korbLesen()};if(!k[key])return false;k[key]={...k[key],gesehen:true};const ok=korbSchreiben(k);if(ok)meldeSchreiben(key);return ok;} export function verworfeneSchreibungen(){
   const id=kontoAngleichen();
   return Object.entries(korbLesen())
     .filter(([,v])=>{const kt=v&&v.konto;return !kt||!id||kt===id;})
@@ -1206,7 +1206,7 @@ export async function ausstandWiederherstellen(key,akteur){
   // qui revient est celle qui était partie. (Même geste que `ausstandBestaetigen`
   // pour `erw` : on nomme ce qu'on écarte, au lieu de le taire.)
   const{verworfenAm,verworfenGrund,verworfenVon,...ohneKorb}=e;
-  void verworfenAm;void verworfenGrund;void verworfenVon;
+  void verworfenAm;void verworfenGrund;void verworfenVon;delete ohneKorb.gesehen;
   if(!ausstandSchreiben({...aktiv,[key]:ohneKorb}))
     return{ok:false,fehler:"Kein Platz in der Warteschlange — der Eintrag bleibt im Papierkorb"};
   const n={...korb};delete n[key];
@@ -2211,10 +2211,10 @@ export function ueberschriebeneWerte(){
 async function verweigertBeiseitelegen(key,eintrag){
   const korb={...korbLesen()};
   korb[key]={...eintrag,verworfenAm:Date.now(),
-    verworfenGrund:"Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt",verworfenVon:null};
+    verworfenGrund:BEISEITE_GRUND,verworfenVon:null,gesehen:false};   /* K3-FIX-BEISEITE 29.10 : `gesehen:false` — chaque mise de côté se dit (OfflineLeiste), même la deuxième après « Wiederherstellen » */
   if(!korbSchreiben(korb))return"offen";
   const n={...ausstandLesen()};delete n[key];ausstandSchreiben(n);basisVergessen(key);
-  spurOhneWarten({aktion:"ausstand_automatisch_beiseitegelegt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},details:{ursache:"verweigert"}});
+  spurOhneWarten({aktion:"ausstand_automatisch_beiseitegelegt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},details:{ursache:"verweigert"}});meldeSchreiben(key);   // K3-FIX-BEISEITE : le bus réveille la Leiste et le pied du tiroir — la mise de côté n'est plus muette
   return"beiseitegelegt";
 }
 /** Règle SEULE une saisie que la file retenait. Rend « gesendet »,

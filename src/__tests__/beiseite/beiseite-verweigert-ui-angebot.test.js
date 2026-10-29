@@ -1,0 +1,173 @@
+// ============================================================
+//  K3-FIX-BEISEITE · 29.10.2026 — « WAS DIE APP ANBIETET, MUSS DER SERVER
+//  ANNEHMEN ». Prod, 7 Tage : `beiseitegelegt` 4×, alle `verweigert` —
+//  3× app:stammdaten, 1× state:notifv2.
+//
+//  DER WEG ZUM PAPIERKORB. Eine Schreibung, die der Server mit 42501 ablehnt,
+//  geht in die Warteschlange (storage.js `sSet`, Motiv `verweigert`), wird beim
+//  nächsten Nachsenden einmal wiederholt (`ausstandSelbstErledigen`) und dann
+//  still in den Papierkorb des Geräts gelegt (`verweigertBeiseitelegen`).
+//  Jede Schreibung, die die UI anbietet und der Server ablehnt, endet dort.
+//
+//  DIE SERVER-WAHRHEIT ist gemessen, nicht geraten :
+//   · app:stammdaten — src/__tests__/w4/r32-feldprojektion-stammdaten-pglite
+//     (HALTEN, 264 grün auf de20c45fb) ; die Tabelle unten ist DIESELBE ;
+//   · state:notifv2 — beiseite-verweigert-notifv2-pglite (diese Lieferung).
+//
+//  ① Stammdaten : das Écran bot jedem, der die Ansicht « stamm » öffnet, die
+//    ganze Mitarbeiter-Tabelle, PARAMETER und SOZIALE MEDIEN an (QM las nur),
+//    die E-Mail-Spalte auch Einsatzleitung und Teamleitung, und die drei
+//    Funktions-Kataloge hingen an `sonder.betriebsregeln` (Teamleiter) statt
+//    an `funktionen.write`. Ab jetzt fragt das Écran die Feldgruppe des
+//    Servers (`stammGruppeDarf`, roles.js) — kein Recht wird gelockert.
+//  ② Glocke : « ⏰ Erinnerung » auf einem Rundruf (an ma:*) oder einer
+//    Konto-Glocke (konto:) schreibt beim Mitarbeiter einen FREMDEN Eintrag
+//    von state:notifv2 — der Server sagt nein. Nur die eigene (ma:<id>).
+//  ③ Nutzer-Sicht : das Beiseitelegen war still. Es meldet sich jetzt, und
+//    die Eingabe lässt sich vom Gerät kopieren.
+// ============================================================
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import * as R from "../../lib/roles.js";
+import * as L from "../../modules/notifications/logic.js";
+
+vi.mock("../../supabase.js", () => ({
+  supabase: null, IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {},
+}));
+
+const APP = readFileSync(fileURLToPath(new URL("../../legacy/App.jsx", import.meta.url)), "utf8");
+const STAMM = APP.slice(APP.indexOf("function Stammdaten({"), APP.indexOf("function Stammdaten({") + 120000);
+
+//  Server (r32-feldprojektion-stammdaten-pglite, HALTEN) : wer die Gruppe hält.
+const PLAN_VW = ["master", "chefin", "einsatzleiter", "verwaltung", "teamleiter"];
+const SERVER = {
+  stamm: PLAN_VW,                              // psa, kunde, chefTel, Social, zielStunden
+  mitarbeiter: PLAN_VW,                        // maTel, maAdd, maDel, startadresse
+  email: ["master", "chefin", "verwaltung"],   // maEmail
+  funktionen: ["master", "chefin", "verwaltung"], // funktionenKatalog, maFunktionen
+};
+const SIEHT_STAMM = Object.keys(R.DISPO_ALLOW).filter((d) => (R.DISPO_ALLOW[d] || []).includes("stamm"));
+
+describe("① app:stammdaten — das Écran bietet je Feldgruppe genau, was der Server hält", () => {
+  it("die Ansicht « stamm » öffnen auch Profile ohne Schreibrecht (QM) — die Frage ist echt", () => {
+    expect(SIEHT_STAMM).toContain("qm");
+  });
+  for (const [gruppe, halten] of Object.entries(SERVER)) {
+    for (const p of SIEHT_STAMM) {
+      it(`${p} · ${gruppe} → ${halten.includes(p) ? "angeboten" : "gesperrt"}`, () => {
+        expect(typeof R.stammGruppeDarf, "roles.js : stammGruppeDarf fehlt").toBe("function");
+        expect(R.stammGruppeDarf(gruppe, p, null)).toBe(halten.includes(p));
+      });
+    }
+  }
+  it("vorher : die Funktions-Kataloge hingen am Betriebsregel-Recht — der Teamleiter bekam ein Angebot, das der Server ablehnt", () => {
+    expect(R.darfBetriebsregeln("teamleiter")).toBe(true);
+    expect(SERVER.funktionen).not.toContain("teamleiter");
+  });
+  it("das Écran fragt die Feldgruppe : Funktionen, Doppelfunktionen, Kombinationen", () => {
+    expect(STAMM).toMatch(/const stammDarf=stammGruppeDarf\("stamm",drole,schreibRechte\),maDarf=stammGruppeDarf\("mitarbeiter",drole,schreibRechte\),emailDarf=stammGruppeDarf\("email",drole,schreibRechte\),funktionenDarf=stammGruppeDarf\("funktionen",drole,schreibRechte\);/);
+    for (const t of ["FUNKTIONEN — EIGENE ERGÄNZEN", "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ", "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR"])
+      expect(STAMM, t).toContain(`{darfRegelnAendern&&funktionenDarf&&<Sec n="${t.startsWith("KOMB") ? "🔢" : "🧩"}" t="${t}"`);
+  });
+  it("PARAMETER und SOZIALE MEDIEN : gesperrt ohne die Gruppe « stamm »", () => {
+    expect(STAMM).toContain('<Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">');
+    expect(STAMM).toContain('<fieldset disabled={!stammDarf} className="nur-lesen param-grid">');
+    expect((STAMM.match(/<fieldset disabled=\{!stammDarf\} className="nur-lesen param-grid">/g) || []).length).toBe(2);
+  });
+  it("die Mitarbeiter-Tabelle : Felder, × und + nur mit « mitarbeiter », die E-Mail nur mit « email »", () => {
+    for (const f of ["name", "start", "tel", "urlaubTage"]) expect(STAMM, f).toMatch(new RegExp(`disabled=\\{!maDarf\\}[^\\n]*(?:\\n[^\\n]*)?upd\\(m\\.id,"${f}"`));
+    expect(STAMM).toContain('<DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""}');
+    expect(STAMM).toMatch(/type="email" disabled=\{!emailDarf\}[^\n]*upd\(m\.id,"email"/);
+    expect(STAMM).toContain('<button className="edp-del" onClick={()=>del(i)} disabled={!maDarf}>');
+    expect(STAMM).toContain('{maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}');
+  });
+  it("die Tür hinter dem Feld : `upd` schreibt nichts, was die Gruppe nicht hält", () => {
+    expect(STAMM).toMatch(/const upd=async\(id,f,v\)=>\{if\(!\(f==="email"\?emailDarf:maDarf\)\)return;/);
+  });
+});
+
+describe("② state:notifv2 — « Erinnerung » nur, wo der Server die Frist annimmt", () => {
+  const ma = { art: "ma", id: "anna-a", kontoId: "k-anna" };
+  const dispo = { art: "dispo", drole: "einsatzleiter" };
+  const glocke = (an) => ({ id: "x-1", an, typ: "nachricht", titel: "T" });
+  const bietet = (n, who) => L.aktionenFuer(L.erinnerungMarkieren([n], who)[0]).some((a) => a.kind === "snooze");
+  it("Mitarbeiter, eigene Glocke (ma:<id>) : angeboten", () => {
+    expect(typeof L.erinnerungMarkieren, "logic.js : erinnerungMarkieren fehlt").toBe("function");
+    expect(bietet(glocke("ma:anna-a"), ma)).toBe(true);
+  });
+  for (const an of ["ma:*", "konto:k-anna", "dispo:plan"])
+    it(`Mitarbeiter, ${an} : nicht angeboten (Server 42501 « fremder Eintrag »)`, () => {
+      expect(typeof L.erinnerungMarkieren).toBe("function");
+      expect(bietet(glocke(an), ma)).toBe(false);
+    });
+  it("Disposition : unverändert angeboten (Schreibmatrix « meldungen »)", () => {
+    expect(typeof L.erinnerungMarkieren).toBe("function");
+    expect(bietet(glocke("dispo:einsatzleiter"), dispo)).toBe(true);
+    expect(bietet(glocke("ma:*"), dispo)).toBe(true);
+  });
+  it("ohne Betrachter : die Liste bleibt dieselbe (kein neues Array, kein Rendern)", () => {
+    expect(typeof L.erinnerungMarkieren).toBe("function");
+    const l = [glocke("ma:*")];
+    expect(L.erinnerungMarkieren(l, null)).toBe(l);
+    expect(L.erinnerungMarkieren(l, dispo)).toBe(l);
+  });
+  it("der Hook der Glocke reicht die markierte Liste (die fremde Box trägt schon `nurAnsicht`)", () => {
+    const HOOK = readFileSync(fileURLToPath(new URL("../../modules/notifications/hooks.js", import.meta.url)), "utf8");
+    expect(HOOK).toContain("list: erinnerungMarkieren(q.data || [], who),");
+  });
+});
+
+describe("③ beiseitegelegt — der Nutzer sieht es, und die Eingabe bleibt kopierbar", () => {
+  const KEY = "app:stammdaten";
+  let lager;
+  beforeEach(() => {
+    vi.resetModules();
+    lager = new Map();
+    vi.stubGlobal("localStorage", {
+      getItem: (k) => (lager.has(k) ? lager.get(k) : null), setItem: (k, v) => lager.set(k, String(v)),
+      removeItem: (k) => lager.delete(k), key: (i) => [...lager.keys()][i] ?? null, get length() { return lager.size; },
+    });
+    vi.stubGlobal("navigator", { onLine: true });
+    vi.stubGlobal("window", { addEventListener: () => {}, storage: {
+      async get() { return null; },
+      async set(k) { if (k === KEY) throw Object.assign(new Error("Keine Berechtigung — kein Schreibbereich für app:stammdaten"), { code: "42501", status: 403 }); return { version: 1 }; },
+      subscribe() { return () => {}; } } });
+  });
+  afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+
+  it("abgelehnt, nachgesendet, beiseitegelegt : gemeldet, mit Inhalt ; « gesehen » nimmt die Meldung weg, nicht die Eingabe", async () => {
+    const S = await import("../../lib/storage.js");
+    expect(typeof S.beiseiteGelegteSchreibungen, "storage.js : beiseiteGelegteSchreibungen fehlt").toBe("function");
+    let gemeldet = 0; S.aufSchreiben(() => { gemeldet++; });
+    await S.sSet(KEY, { chefTel: "0171" }).catch(() => {});
+    await S.ausstandSenden();
+    expect(S.ausstehendeSchreibungen().find((x) => x.key === KEY), "nicht mehr in der Warteschlange").toBeFalsy();
+    const b = S.beiseiteGelegteSchreibungen();
+    expect(b.map((x) => x.key)).toEqual([KEY]);
+    expect(JSON.parse(b[0].json), "der Inhalt liegt auf dem Gerät — kopierbar").toEqual({ chefTel: "0171" });
+    expect(gemeldet, "das Beiseitelegen meldet sich auf dem Bus (Leiste, Fuß)").toBeGreaterThan(0);
+    expect(S.beiseiteGesehen(KEY)).toBe(true);
+    expect(S.beiseiteGelegteSchreibungen()).toEqual([]);
+    expect(S.verworfeneSchreibungen().map((x) => x.key), "im Papierkorb bleibt sie").toEqual([KEY]);
+  });
+  it("wiederhergestellt und WIEDER abgelehnt : die Meldung kommt wieder (Prod 26.10 11:48)", async () => {
+    const S = await import("../../lib/storage.js");
+    expect(typeof S.beiseiteGesehen).toBe("function");
+    await S.sSet(KEY, { chefTel: "0172" }).catch(() => {});
+    await S.ausstandSenden();
+    S.beiseiteGesehen(KEY);
+    expect((await S.ausstandWiederherstellen(KEY, "Tester")).ok).toBe(true);
+    const e = S.ausstehendeSchreibungen().find((x) => x.key === KEY);
+    if (e && e.wartetAufBestaetigung) S.ausstandBestaetigen(KEY);
+    await S.ausstandSenden();
+    expect(S.beiseiteGelegteSchreibungen().map((x) => x.key)).toEqual([KEY]);
+  });
+  it("die Leiste sagt es, auch online, und bietet « Kopieren »", () => {
+    const LEISTE = readFileSync(fileURLToPath(new URL("../../components/OfflineLeiste.jsx", import.meta.url)), "utf8");
+    expect(LEISTE).toContain("beiseiteGelegteSchreibungen");
+    expect(LEISTE).toContain('data-testid="beiseite-hinweis"');
+    expect(LEISTE).toContain('tt("Kopieren")');
+    expect(LEISTE).toMatch(/const r35Hinweis = \(fehltHinweis \|\| teilHinweis \|\| beiseiteHinweis\)/);
+  });
+});

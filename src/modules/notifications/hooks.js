@@ -9,7 +9,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { subscribeBroadcast } from "../../data/broadcast.js";
 import { kanalZustand } from "../../lib/kanalstatus.js";
 import { notificationsRepository, notifKey } from "./repository.js";
-import { lesemarkierungAbfrage } from "./lesemarkierungOffen.js";
+import { lesemarkierungAbfrage } from "./lesemarkierungOffen.js"; import { erinnerungMarkieren } from "./logic.js";
 
 // ------------------------------------------------------------
 //  09.10.2026 · Wortlaut 526 ② — « la cloche n est pas echtzeit ».
@@ -81,7 +81,7 @@ export function useNotifications(who, { userId, lesemarkierung = false } = {}) {
     };
     const jetzt = () => new Date().toISOString();
     return {
-      list: q.data || [],
+      list: erinnerungMarkieren(q.data || [], who),   // K3-FIX-BEISEITE 29.10 : « Erinnerung » seulement là où le serveur prend la Frist (logic.js)
       laedt: q.isLoading,
       // Wortlaut 531 : une liste vraiment LUE (pas le vide du chargement ni
       // celui d'une erreur) — la cloche ne juge une arrivée que sur elle.
