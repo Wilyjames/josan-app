@@ -2356,6 +2356,17 @@
       "spalte:lohn_kv_eintraege.teil",
       "spalte:lohn_kv_eintraege.updated_at",
       "tabelle:lohn_kv_eintraege"
+    ],
+    "20261031090100": [
+      "constraint:kv_kollision_drossel.kv_kollision_drossel_n_check",
+      "constraint:kv_kollision_drossel.kv_kollision_drossel_pkey",
+      "index:kv_kollision_drossel_pkey",
+      "recht:kv_kollision_drossel anon",
+      "recht:kv_kollision_drossel authenticated",
+      "recht:kv_kollision_drossel service_role",
+      "spalte:kv_kollision_drossel.minute",
+      "spalte:kv_kollision_drossel.n",
+      "tabelle:kv_kollision_drossel"
     ]
   }
 }
