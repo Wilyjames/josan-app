@@ -152,6 +152,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 
 ## 6. Entscheide des Inhabers, Stand 20:05Z
 - **Duplikate** (mitarbeiter_email 6, mitarbeiter_name 11): Der Deploy zeigt die Paare **nur in seiner Sitzung**, der Inhaber entscheidet Paar für Paar. Nichts auf GitHub, nichts zusammenführen ohne OK.
+  - Stand 22:36Z: Der Inhaber hat in der Deploy-Sitzung 2 Gruppen als dieselbe Person bestätigt (A, B), C–F offen. Nichts zusammengeführt. **Nötig:** ein Werkzeug, das die Historie (Planung, Lohn) auf die aktive Fiche umhängt, mit Probelauf, Sicherung und Bank. Einplanen erst nach Inhaber-OK (er sagt „on attend demain“). Ausführung nur mit Prüfer-GRÜN und OK in der Deploy-Sitzung. Die ids stehen nur beim Deploy.
 - **Stichprobe Doku-Rettung:** Der Deploy nennt dem Inhaber in seiner Sitzung 3 der 148 Dokumente, der Inhaber prüft sie in der App.
 - **Sicherung Verlauf:** bleibt 30 Tage, bis 28.11.2026.
 - **MA-Oberfläche:** JA, durch Konto 4, hinter einem Schalter, AUS.
