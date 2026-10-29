@@ -1,4 +1,4 @@
-# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 22:35Z
+# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 23:45Z
 
 Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Laut Inhaber hat Konto 3 kein Nutzungsproblem.
 
@@ -25,11 +25,9 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 - Jeder Fix hat eine Bank, die vorher rot und nachher grün ist. Jeder RENDU geht an einen unabhängigen Prüfer. Zeilen neutral: App.jsx 22520, styles.js 21440, roles.js 1901. Einzige Ausnahme: App.jsx bei K4-MA-OBERFLAECHE, Entscheid des Inhabers.
 - Behaupte nichts, was nicht gemessen ist, zum Beispiel „Boot unter 5 s“.
 
-**Stand beim Schreiben (22:35Z), Einzelheiten in der Übergabe, Abschnitte 3, 3a und 4:**
+**Stand beim Schreiben (23:45Z), Einzelheiten in der Übergabe, Abschnitte 3, 3a und 4:**
 - **Prod:** r360 `c19dd136e`. F2-Spiegel der Gruppen 1–7 an. Gruppe 8 kommt morgen.
-- **⚠ VORFALL backfill:** Phase 1 hat auf Staging 1624 echte Schichten gelöscht. **Prod hat dieselbe Gefahr** (Diagnose-Knöpfe, Default „alle“). Bis zum Fix niemand backfill drücken.
-  - K4 baut `fix/backfill-e01-sicher` und das Wiederherstellungs-Skript aus `event_log`.
-  - Danach Prüfer, dann Deploy mit OK.
+- **VORFALL backfill erledigt (23:40Z):** Prod und Staging haben backfill v13 (Phase 1 verweigert unter tables). Staging-Schichten wiederhergestellt (1974, identisch).
 - **r361** GRÜN, wird nicht allein ausgerollt.
 - **r362** (K3-TRAIN): r361 plus kleiner MA-Schritt (K3-MA-SCHRITT) plus backfill-Fix, dazu TOUT-2, falls freigegeben. Die Shards machst du.
 - **Wartet auf den Inhaber:**

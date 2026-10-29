@@ -94,6 +94,15 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 
 
 ## 3a. ⚠ VORFALL backfill Phase 1 (Staging, 22:10Z)
+
+> **✅ ERLEDIGT 23:40Z**, jeweils mit OK des Inhabers in der Deploy-Sitzung:
+> - **A** (`fix/backfill-e01-sicher` @ `12282c3af`, PRÜFER-24 GRÜN): Migration `20261031099400` und backfill v13 auf Staging und **Prod** (Plattform v28). Die Probe Phase 1 ergibt 409. Prod: schichten 420 unverändert, rp 1832, Sweep 15/15.
+> - **B** (`fix/staging-schichten-aus-eventlog` @ `57f742c7d`, `--bis …49.999999Z`): Staging hat wieder schichten 1974, md5 identisch mit dem Stand vor dem backfill. Sicherung in `public.sicherungen` (vor_wiederherstellung). Delta `2bad99fc3` ist GRÜN, wurde aber nicht mehr gebraucht.
+> - **Offen:**
+>   - neu ist je 1–4 `glocke_senden`, vom Wächter geblockt, in den Sweeps auf Staging und Prod; die Einordnung durch PRÜFER-17 läuft (#43, 6511134695);
+>   - App-Seite des Diagnose-Knopfs (Hinweis 4), später in einen Train;
+>   - Lücken von B (Papierkorb-Kopien, konversationen, ln_*, zeitbefunde) nur auf Nachfrage des Inhabers.
+> - Doku-Rettung: Stichprobe 3/3 vom Inhaber abgenommen (23:11Z). Duplikate: alle 6 Gruppen entschieden, das Zusammenführungs-Werkzeug ist noch nicht beauftragt.
 - **Was passiert ist:** Beim Staging-Test von backfill v12 lief Phase 1 („E01 Wochen-Transaktion“). Sie schnitt `schichten` auf Staging von **1974 auf 350** zurück: 1624 gelöscht, alle im **kanonischen** Format `plan:<woche>:b#:t#`, verteilt auf 8 Wochen. Dazu kamen `schicht_zeilen` −1966 und `zuweisungen` +367.
 - **Ursache:** Unter `read_from.planung = tables` ist die Tabelle die Quelle. Phase 1 nimmt KV als Wahrheit und löscht über `backfill_woche_ersetzen`, was im KV fehlt. Das Label `altFormatBereinigt` ist irreführend. Vorher gab es keine Sicherung.
 - **Warum es in dieser Reihenfolge lief:** Die Nachrichten des Koordinators von 20:04–20:53Z kamen erst um 22:11Z beim Deploy an.
