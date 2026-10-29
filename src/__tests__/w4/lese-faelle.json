@@ -1538,5 +1538,340 @@
     }
    ]
   }
+ },
+ "lohn": {
+  "key": "state:lohn",
+  "a": [
+   {
+    "id": "la-3",
+    "maId": "m2",
+    "monat": "2026-09",
+    "fname": "Abrechnung 2026-09 – Müller.pdf",
+    "fileId": "f-la-3",
+    "ts": "2026-10-28T09:00:00.000Z"
+   },
+   {
+    "id": "la-1",
+    "maId": "m1",
+    "monat": "2026-09",
+    "fname": "Abrechnung 2026-09 – Müller.pdf",
+    "fileId": "f-la-1",
+    "ts": "2026-10-28T09:00:00.000Z",
+    "notiz": null
+   }
+  ],
+  "b": [
+   {
+    "id": "la-1",
+    "maId": "m1",
+    "monat": "2026-09",
+    "fname": "Abrechnung 2026-09 – Müller (korr.).pdf",
+    "fileId": "f-la-1",
+    "ts": "2026-10-28T09:00:00.000Z"
+   },
+   {
+    "id": "la-4",
+    "maId": "m1",
+    "monat": "2026-10",
+    "fname": "Abrechnung 2026-10 – Müller.pdf",
+    "fileId": "f-la-4",
+    "ts": "2026-10-28T09:00:00.000Z"
+   }
+  ]
+ },
+ "lohnexporte": {
+  "key": "state:lohnexporte",
+  "a": {
+   "items": [
+    {
+     "id": "lx-2",
+     "schluessel": "2026-10|fwd",
+     "kanal": "fwd",
+     "monat": "2026-10",
+     "fileId": "fx-lx-2",
+     "status": "aktuell",
+     "akteur": "Lohnbüro",
+     "rolle": "lohn",
+     "ts": "2026-10-28T10:00:00.000Z",
+     "ersetzt": null,
+     "ersetztAm": null,
+     "ersetztDurch": null
+    },
+    {
+     "id": "lx-1",
+     "schluessel": "2026-10|fwd",
+     "kanal": "fwd",
+     "monat": "2026-10",
+     "fileId": "fx-lx-1",
+     "status": "archiviert",
+     "akteur": "Lohnbüro",
+     "rolle": "lohn",
+     "ts": "2026-10-28T10:00:00.000Z",
+     "ersetzt": null,
+     "ersetztAm": null,
+     "ersetztDurch": "lx-2"
+    }
+   ],
+   "_feld": {
+    "ausserhalb": true
+   }
+  },
+  "b": {
+   "items": [
+    {
+     "id": "lx-3",
+     "schluessel": "2026-10|fwd",
+     "kanal": "fwd",
+     "monat": "2026-10",
+     "fileId": "fx-lx-3",
+     "status": "aktuell",
+     "akteur": "Lohnbüro",
+     "rolle": "lohn",
+     "ts": "2026-10-28T10:00:00.000Z",
+     "ersetzt": "lx-2",
+     "ersetztAm": null,
+     "ersetztDurch": null
+    }
+   ],
+   "_feld": {
+    "ausserhalb": true
+   }
+  }
+ },
+ "lohnfreigabe": {
+  "key": "state:lohnfreigabe",
+  "a": {
+   "2026-10|m2": {
+    "status": "freigegeben",
+    "freigegebenVon": "Lohnbüro",
+    "freigabeTs": "2026-10-28T12:00:00.000Z"
+   },
+   "2026-10|m1": {
+    "status": "zurückgenommen",
+    "grund": null
+   }
+  },
+  "b": {
+   "2026-10|m1": {
+    "status": "freigegeben",
+    "freigegebenVon": "Geschäftsführung",
+    "freigabeTs": "2026-10-29T08:00:00.000Z"
+   }
+  }
+ },
+ "lohnkonditionen": {
+  "key": "state:lohnkonditionen",
+  "a": [
+   {
+    "id": "k-2",
+    "maId": "m2",
+    "std": 15.1234,
+    "gueltigAb": "2026-10-01",
+    "von": "Lohnbüro",
+    "ts": "2026-10-01T08:00:00.000Z"
+   },
+   {
+    "id": "k-1",
+    "maId": "m1",
+    "std": 14.5,
+    "gueltigAb": "2026-10-01",
+    "von": "Lohnbüro",
+    "ts": "2026-10-01T08:00:00.000Z",
+    "notiz": null
+   }
+  ],
+  "b": [
+   {
+    "id": "k-1",
+    "maId": "m1",
+    "std": 14.75,
+    "gueltigAb": "2026-11-01",
+    "von": "Lohnbüro",
+    "ts": "2026-10-01T08:00:00.000Z"
+   }
+  ]
+ },
+ "lohnsonderfall": {
+  "key": "state:lohnsonderfall",
+  "a": {
+   "Jürgen Weiß|2026-10-12": {
+    "grund": "Krank ohne AU",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-13T08:00:00.000Z"
+   },
+   "Anna|2026-10-03": {
+    "grund": "Feiertag",
+    "akteur": null,
+    "ts": null
+   }
+  },
+  "b": {
+   "Anna|2026-10-03": {
+    "grund": "Feiertag (Brückentag)",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-29T08:00:00.000Z"
+   }
+  }
+ },
+ "nachweis": {
+  "key": "state:nachweis",
+  "a": {
+   "m2|2026-10": {
+    "azkVormonat": 12.25
+   },
+   "m1|2026-10": {
+    "azkVormonat": -3.5,
+    "autor": "Lohnbüro",
+    "datum": "2026-10-28",
+    "grund": "Übertrag"
+   }
+  },
+  "b": {
+   "m1|2026-10": {
+    "azkVormonat": 0,
+    "autor": "Lohnbüro",
+    "datum": "2026-10-29",
+    "grund": null
+   }
+  }
+ },
+ "azkkorrektur": {
+  "key": "state:azkkorrektur",
+  "a": [
+   {
+    "id": "az-2",
+    "maId": "m2",
+    "monat": "2026-10",
+    "stunden": 1.75,
+    "grund": "Übertrag korrigiert",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-28T11:00:00.000Z"
+   },
+   {
+    "id": "az-1",
+    "maId": "m1",
+    "monat": "2026-10",
+    "stunden": -2,
+    "grund": "Übertrag korrigiert",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-28T11:00:00.000Z"
+   }
+  ],
+  "b": [
+   {
+    "id": "az-1",
+    "maId": "m1",
+    "monat": "2026-10",
+    "stunden": -2,
+    "grund": "Übertrag korrigiert",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-28T11:00:00.000Z",
+    "zurueckgenommen": {
+     "grund": "doppelt",
+     "akteur": "Lohnbüro",
+     "ts": "2026-10-29T09:00:00.000Z"
+    }
+   },
+   {
+    "id": "az-3",
+    "maId": "m1",
+    "monat": "2026-10",
+    "stunden": 0.5,
+    "grund": "Übertrag korrigiert",
+    "akteur": "Lohnbüro",
+    "ts": "2026-10-28T11:00:00.000Z"
+   }
+  ]
+ },
+ "buero": {
+  "key": "state:buero",
+  "a": [
+   {
+    "id": "b-2",
+    "maId": "m2",
+    "datum": "2026-10-28",
+    "von": "08:00",
+    "bis": "16:30",
+    "stunden": 8.5,
+    "notiz": null,
+    "akteur": "Büro",
+    "ts": "2026-10-28T17:00:00.000Z"
+   },
+   {
+    "id": "b-1",
+    "maId": "m1",
+    "datum": "2026-10-27",
+    "von": "08:00",
+    "bis": "16:30",
+    "stunden": 9.75,
+    "notiz": "Überstunden – Inventur",
+    "akteur": "Büro",
+    "ts": "2026-10-27T17:00:00.000Z"
+   }
+  ],
+  "b": [
+   {
+    "id": "b-1",
+    "maId": "m1",
+    "datum": "2026-10-27",
+    "von": "08:00",
+    "bis": "16:30",
+    "stunden": 8.5,
+    "notiz": null,
+    "akteur": "Büro",
+    "ts": "2026-10-27T17:00:00.000Z",
+    "geprueft": {
+     "von": "Lohnbüro",
+     "ts": "2026-10-29T08:00:00.000Z"
+    }
+   }
+  ]
+ },
+ "bueroabschluss": {
+  "key": "state:bueroabschluss",
+  "a": {
+   "2026-09": {
+    "von": "Lohnbüro",
+    "ts": "2026-10-02T08:00:00.000Z"
+   },
+   "2026-08": {
+    "von": null,
+    "ts": "2026-09-01T08:00:00.000Z"
+   }
+  },
+  "b": {
+   "2026-09": {
+    "von": "Geschäftsführung",
+    "ts": "2026-10-03T08:00:00.000Z"
+   }
+  }
+ },
+ "buerokonfig": {
+  "key": "state:buerokonfig",
+  "a": {
+   "m2": {
+    "modus": "fix",
+    "fixgehalt": 2450.5,
+    "stundenTag": null,
+    "stundenWoche": 40,
+    "stundenMonat": 173.33,
+    "notiz": "Teilzeit ab Nov.",
+    "von": "Lohnbüro",
+    "ts": "2026-10-01T08:00:00.000Z"
+   },
+   "m1": {
+    "modus": "stunden",
+    "fixgehalt": null,
+    "stundenTag": 8
+   }
+  },
+  "b": {
+   "m1": {
+    "modus": "stunden",
+    "fixgehalt": null,
+    "stundenTag": 7.5,
+    "notiz": "Änderung"
+   }
+  }
  }
 }

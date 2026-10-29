@@ -128,6 +128,27 @@ export const KV_LESE_QUELLEN = Object.freeze({
       { teil: "geloeschteStammdaten", pfad: ["geloeschteStammdaten"], form: "wert" }] },
   unterkunft_entscheidungen: { schluessel: "state:unterkunft_entscheidungen", zeilen: "eigen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten", sperre: null,
     spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }, { teil: "kandidaten", pfad: ["kandidaten"], form: "liste" }] },
+  // 29.10.2026 EXT Domänen F2 · K3-F2-STATISTIK (20261031098000) : Lohn/Büro in Formgemeinschaft
+  lohn: { schluessel: "state:lohn", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "liste" }] },
+  lohnexporte: { schluessel: "state:lohnexporte", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "items", pfad: ["items"], form: "liste" }] },
+  lohnfreigabe: { schluessel: "state:lohnfreigabe", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "objekt" }] },
+  lohnkonditionen: { schluessel: "state:lohnkonditionen", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "liste" }] },
+  lohnsonderfall: { schluessel: "state:lohnsonderfall", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "objekt" }] },
+  nachweis: { schluessel: "state:nachweis", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "objekt" }] },
+  azkkorrektur: { schluessel: "state:azkkorrektur", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "liste" }] },
+  buero: { schluessel: "state:buero", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "liste" }] },
+  bueroabschluss: { schluessel: "state:bueroabschluss", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "objekt" }] },
+  buerokonfig: { schluessel: "state:buerokonfig", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
+    spec: [{ teil: "", pfad: [], form: "objekt" }] },
 });
 
 /** Le domaine de lecture d'une clé KV, ou null (clé non miroitée). */
