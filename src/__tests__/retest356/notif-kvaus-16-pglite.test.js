@@ -123,8 +123,10 @@ describe("Retest r356 · notifications:kv = aus (PGlite, 16 Rollen)", () => {
     expect(() => nurVt2609([{ ...testMeldung("x", "master", "u"), titel: "Echte Meldung" }])).toThrow(/VT2609/);
     expect(nurVt2609([testMeldung("x", "master", "u")])).toHaveLength(1);
     for (const ref of ["uvtruhrykxkvjutbzkup", "irgendwas"]) {
-      const r = spawnSync(process.execPath, ["scripts/retest356/notif-kvaus.mjs", "--ref", ref, "--phase", "aus"], { encoding: "utf8", env: { PATH: process.env.PATH } });
+      // mit gesetztem Schlüssel : der Abbruch muss vom Wächter kommen, nicht vom fehlenden Schlüssel (PRÜFER-7 6494726504)
+      const r = spawnSync(process.execPath, ["scripts/retest356/notif-kvaus.mjs", "--ref", ref, "--phase", "aus"], { encoding: "utf8", env: { PATH: process.env.PATH, SUPABASE_ANON_KEY: "x" } });
       expect(r.status, ref).toBe(2);
+      expect(r.stderr, ref).toMatch(/Erlaubnisliste/);
     }
     const ohne = spawnSync(process.execPath, ["scripts/retest356/notif-kvaus.mjs", "--ref", "sbiwnyrmfroabvnbjslj", "--phase", "aus"], { encoding: "utf8", env: { PATH: process.env.PATH } });
     expect(ohne.status).toBe(2);
