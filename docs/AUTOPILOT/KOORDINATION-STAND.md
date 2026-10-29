@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 03:04Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 03:22Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -97,8 +97,9 @@ Letzter Lauf: 29.10.2026 03:04Z. Keine Secrets in dieser Datei.
 - 02:13Z Trailer `Co-Authored-By: Claude <Name>` ist **kein Regelverstoß**. Gemeint sind Modell-Kennungen (`claude-…`), es wird nichts umgeschrieben ([6485990769](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6485990769)).
 
 ## Train
-- `ext/train-r355` @ **`adce026ec`** (02:58Z, Label `papierkorb_wiederhergestellt`) ← `169ff58d6` (02:51Z, ANKER-APP-A-POSER) ← `dde4696a7` (Büro-Fix). Beide Nachträge kommen vom Koordinator und sind angekündigt (6486548264, 6486647659).
-- Shards: lokal grün 1, 2, 3 (mit `169ff58d6`), 4 (mit `adce026ec`), dazu test:db und Manifest. Konto 3 hat neue Shard-Sitzungen auf `169ff58d6` (die alten reagieren nicht auf Sitzungs-Nachrichten, 6486567370): 6/8 und 7/8 grün, **5/8 ROT**, `lauf4/liens.test.js:332`, Register hinkt dem Code nach (#19 6486714166, 03:02Z). 8/8 steht aus. FERTIG steht aus.
+- `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
+- **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Prod gestoppt:** B1 (master legt Büro-MA mit Lohnfeldern an) ist auf `eb0bc4953` weiter **ROT** (R7 Nachlauf, #19 6486932924). Die Spur zeigt 19× PATCH app_state und 8× dokument_setzen, `stammdaten_fiche_schreiben` kommt nie. R7 macht Nachlauf 2 mit längerem Warten, K3-FIX-BUERO ist angesetzt ([#20 6486966642](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6486966642)).
 
 ## Zeitplan 3.5.5
 - Staging 3.5.5 seit 01:03Z. Retest R1–R8 läuft, dann Inhaber-OK in der Deploy-Sitzung, dann Prod.
