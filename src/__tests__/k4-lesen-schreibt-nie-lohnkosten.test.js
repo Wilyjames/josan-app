@@ -35,8 +35,13 @@
 //     `master` wird nicht fest angehängt, kein Dépôt (ROT ohne Fix) ;
 //   ⑤ das Warten kippt nie in ein Schreiben : Frist abgelaufen → 0, und der
 //     Durchgang schreibt auch nicht nach, wenn die Tabelle danach kommt ;
-//   ⑥ Demo (nie eine Tabelle) : unverändert, der Code-Standard urteilt.
-//  DATEN ERFUNDEN.
+//   ⑥ Demo (nie eine Tabelle) : unverändert, der Code-Standard urteilt ;
+//  Koordinator 12:55 (#43, Option A : der Eröffnungs-Dépôt bleibt), Auflagen :
+//   ⑦ (a) nur wenn veraltet : trägt die Ablage schon dieses Aggregat, geht kein
+//     PATCH raus — auch nicht nach einem Neuladen (Beleg : heute schon so) ;
+//   ⑧ (b) abgelehnt (403/42501) : danach zweimal neu laden → 0 weitere PATCH
+//     (ROT ohne Fix : je Seitenladung einer) ; Rechtewechsel → genau 1 Versuch,
+//     Standwechsel → genau 1 Versuch.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
@@ -58,7 +63,8 @@ const AKTEUR = {
 const AG = { "Baustelle Nord (erfunden)": 123400, "Baustelle Süd (erfunden)": 56700 };
 const LESE = new Set(["get", "getViele", "getPraefix", "getPraefixMit", "getBereich", "kopf", "teilVorlesen", "subscribe", "kontoId", "sitzungBeenden"]);
 
-function hostWelt() {
+const VERWEIGERT = { code: "42501", message: "bank: Schreibwache (erfunden)", status: 403 };
+function hostWelt({ sperrt = null } = {}) {
   const lager = new Map(); const schreib = [];
   const host = new Proxy({}, {
     get(_, name) {
@@ -67,18 +73,19 @@ function hostWelt() {
       if (name === "subscribe") return () => () => {};
       if (name === "sitzungBeenden") return () => {};
       if (LESE.has(name)) return undefined;
-      return async (k, v) => { schreib.push(`${String(name)}:${k}`); if (typeof v === "string") lager.set(k, v); return { version: 2 }; };
+      return async (k, v) => { schreib.push(`${String(name)}:${k}`); if (sperrt && sperrt.test(k)) throw { ...VERWEIGERT }; if (typeof v === "string") lager.set(k, v); return { version: 2 }; };
     },
   });
   return { host, schreib };
 }
 
 let welt, S, R, LK, V, roles;
-async function laden({ demo = false } = {}) {
-  welt = hostWelt();
-  const m = new Map();
+const lagerVon = (m) => ({ getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) });
+async function laden({ demo = false, w = null, sitzung = new Map() } = {}) {   // w / sitzung : dieselbe Welt und derselbe Tab über ein Neuladen hinweg
+  welt = w || hostWelt();
   vi.stubGlobal("window", {});
-  vi.stubGlobal("localStorage", { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) });
+  vi.stubGlobal("localStorage", lagerVon(new Map()));
+  vi.stubGlobal("sessionStorage", lagerVon(sitzung));
   vi.resetModules();
   S = await import("../lib/storage.js");
   R = await import("../lib/rechteSpeicher.js");
@@ -176,6 +183,46 @@ describe("K4-LESEN-LOHN · master und chefin schreiben beim Öffnen nur, was die
     const r2 = await LK.lohnkostenAblegen("2026-W44", AG);
     expect(r2.geschrieben).toBe(true);
   });
+  it("⑦ (a) nur wenn veraltet : Ablage trägt schon dieses Aggregat → kein PATCH, auch nach Neuladen", async () => {
+    const w = hostWelt(); const sitzung = new Map();
+    for (let ladung = 0; ladung < 2; ladung++) {
+      await laden({ w, sitzung });
+      if (ladung === 0) await welt.host.set("state:lohnkosten", JSON.stringify({ "2026-W44": { ...AG, _ts: "2026-10-28T08:00:00Z" } }));
+      welt.schreib.length = 0;
+      V.setVerlaufAkteur(AKTEUR.master); R.setRechteZeilen(PROD_ZEILEN);
+      const r = await LK.lohnkostenAblegen("2026-W44", { ...AG });
+      await ruhe();
+      expect(r.geschrieben).toBe(false);
+      expect(r.grund).toBe("unverändert");
+      expect(welt.schreib, `Ladung ${ladung + 1}`).toEqual([]);
+    }
+  });
+  for (const drole of ["master", "chefin"]) {
+    it(`⑧ (b) ${drole} : abgelehnt → zweimal neu laden 0 PATCH ; Rechte- bzw. Standwechsel → genau 1`, async () => {
+      const w = hostWelt({ sperrt: /^state:lohnkosten$/ }); const sitzung = new Map();
+      const oeffnen = async (zeilen, ag = AG) => {
+        await laden({ w, sitzung });
+        V.setVerlaufAkteur(AKTEUR[drole]); R.setRechteZeilen(zeilen);
+        const r = await LK.lohnkostenAblegen("2026-W44", ag);
+        await ruhe();
+        return r;
+      };
+      const versuche = () => w.schreib.filter((x) => /state:lohnkosten$/.test(x)).length;
+      const r1 = await oeffnen(PROD_ZEILEN);
+      expect(r1.geschrieben).toBe(false);
+      expect(versuche(), "erste Ladung : ein Versuch, abgelehnt").toBe(1);
+      await oeffnen(PROD_ZEILEN); await oeffnen(PROD_ZEILEN);
+      expect(versuche(), "zweimal neu geladen : kein weiterer PATCH").toBe(1);
+      expect(w.schreib.filter((x) => /state:eventlog/.test(x)), "kein Verlauf ohne Dépôt").toEqual([]);
+      const neueRechte = [...PROD_ZEILEN, { rolle: "statistiker", permission: "schreiben.lohnkosten_ablage" }];   // erfunden : ein Rechtewechsel
+      await oeffnen(neueRechte); await oeffnen(neueRechte);
+      expect(versuche(), "Rechtewechsel : genau ein neuer Versuch").toBe(2);
+      const neuerStand = { ...AG, "Baustelle Süd (erfunden)": 99900 };
+      await oeffnen(neueRechte, neuerStand); await oeffnen(neueRechte, neuerStand);
+      expect(versuche(), "Standwechsel : genau ein neuer Versuch").toBe(3);
+      expect(S.ausstehendeSchreibungen()).toEqual([]);
+    });
+  }
   it("⑥ Demo (nie eine Tabelle) : unverändert, der Code-Standard urteilt", async () => {
     await laden({ demo: true });
     V.setVerlaufAkteur(AKTEUR.chefin);

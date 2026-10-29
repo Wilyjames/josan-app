@@ -59,10 +59,10 @@
 //  jamais ouvert la période, il n'y a rien — et l'écran doit le dire, car se
 //  taire reste préférable à afficher zéro.
 // ============================================================
-import { sGet, sSet, DEMO, istTeamModus } from "../../lib/storage.js";
-import { rechteGeladen, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
+import { sGet, sSet, DEMO, istTeamModus, istVerweigert } from "../../lib/storage.js";
+import { rechteGeladen, rechteAbonnieren, liveRollen } from "../../lib/rechteSpeicher.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { sortiereRentabilitaet } from "./logic.js";
 
 export const LOHNKOSTEN_KEY = "state:lohnkosten";
@@ -237,17 +237,33 @@ const rechteDa = (frist) => new Promise((fertig) => {
   const uhr = setTimeout(() => { weg(); fertig(rechteGeladen()); }, frist);
   weg = rechteAbonnieren(() => { if (rechteGeladen()) { clearTimeout(uhr); weg(); fertig(true); } });
 });
+// K4-LESEN-LOHN · 29.10.2026 — Koordinator 12:55 (#43, Option A, Auflage b) : ein ABGELEHNTER
+// Dépôt (403/42501 — Mess-Rundgang mit Schreibwache, Rechte-Entzug) wird nicht bei jeder
+// Seitenladung neu versucht. Die Sperre liegt in sessionStorage (überlebt das Neuladen des Tabs),
+// je Periode mit dem Hash des Aggregats (Stand) und der Rechte-Signatur (Profil + Träger von
+// `schreiben.lohnkosten_ablage` laut Tabelle) : erst ein Stand- oder Rechtewechsel versucht wieder,
+// genau einmal. Ohne sessionStorage (Banc, privat) gilt nur die Seiten-Marke darüber.
+const SPERRE_KEY = "josan.lohnkosten_ablage.abgelehnt";
+const rechteSignatur = () => {
+  const a = verlaufAkteur();
+  const live = liveRollen("schreiben.lohnkosten_ablage");
+  return `${(a && a.drole) || ""}|${live ? [...live].sort().join(",") : "standard"}`;
+};
+const sperreLesen = () => { try { return (typeof sessionStorage !== "undefined" && JSON.parse(sessionStorage.getItem(SPERRE_KEY) || "{}")) || {}; } catch { return {}; } };
+const sperreSchreiben = (m) => { try { if (typeof sessionStorage !== "undefined") sessionStorage.setItem(SPERRE_KEY, JSON.stringify(m)); } catch { /* ohne Platz : nur die Seiten-Marke */ } };
 async function lohnkostenAblegenEinmal(p, h, periodeKey, agregat) {
   if (p && ABLAGE_VERSUCHT.get(p) === h) return { geschrieben: false, grund: "auf dieser Seite schon versucht", fehler: null };
   if (!DEMO && istTeamModus() && !(await rechteDa(LOHNKOSTEN_RECHTE_FRIST_MS))) return { geschrieben: false, grund: "Rechte noch nicht gelesen", fehler: null };
+  const sig = rechteSignatur(), alt = p ? sperreLesen()[p] : null;
+  if (alt && alt.h === h && alt.sig === sig) { ABLAGE_VERSUCHT.set(p, h); return { geschrieben: false, grund: "abgelehnt — erst nach Stand- oder Rechtewechsel wieder", fehler: null }; }
   try {
     const r = await lohnkostenRepository.hinterlegen(periodeKey, agregat);
     // R3.3 P2 : sauté sans trace (`still`) — l'écran garde son MOT, le motif de la garde.
     if (r && r.still) return { ...r, geschrieben: false, fehler: torWache("lohnkosten_ablage").still("hinterlegen") };
-    if (p) ABLAGE_VERSUCHT.set(p, h);
+    if (p) { ABLAGE_VERSUCHT.set(p, h); if (alt) { const m = sperreLesen(); delete m[p]; sperreSchreiben(m); } }
     return { ...(r || {}), geschrieben: !!(r && r.geschrieben), fehler: null };
   } catch (e) {
-    if (p) ABLAGE_VERSUCHT.set(p, h);
+    if (p) { ABLAGE_VERSUCHT.set(p, h); if (istVerweigert(e)) sperreSchreiben({ ...sperreLesen(), [p]: { h, sig } }); }
     return { geschrieben: false, fehler: String((e && e.message) || e) };
   }
 }
