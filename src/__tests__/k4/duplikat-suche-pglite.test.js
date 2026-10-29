@@ -20,6 +20,10 @@
 //  ⑤ Ausgabe : keine Namen, keine Titel, keine Werte.
 //  ⑥ CLI : Exit 2 (andere Ref, keine Ref) und Exit 1 (kein Zugang) — ohne
 //     Netz (fetch ist im Kindprozess eine Falle, die nie ausgelöst wird).
+//  ⑦ Härtung (Leitstand K4) : eine Anfrage, die den read-only-Rahmen schließen
+//     (commit/end/rollback/begin/…) oder eine zweite Anweisung anhängen will,
+//     wird abgelehnt, BEVOR irgendetwas gelesen wird ; die CLI macht daraus
+//     Exit 3 « KEIN Urteil » (main : datenLesen wirft → process.exit(3)).
 //
 //  DATEN ERFUNDEN.
 // ============================================================
@@ -31,7 +35,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { emptyBlock, packWeek } from "../../lib/woche.js";
-import { datenLesen, suche, zeilen, nurLesen, zugangPruefen, PRODUKTION, STAGING } from "../../../scripts/k4/duplikat-suche.mjs";
+import { datenLesen, suche, zeilen, nurLesen, zugangPruefen, abfragen, PRODUKTION, STAGING } from "../../../scripts/k4/duplikat-suche.mjs";
 
 const JETZT = Date.parse("2026-12-02T12:00:00.000Z");
 const SAUBER = "23.11-29.11.26";   // Montag 2026-11-23
@@ -164,5 +168,27 @@ describe("K4-DUPLIKAT · scripts/k4/duplikat-suche.mjs", () => {
     expect(stagingAusEnv.status).toBe(1);
     for (const r of [fremd, ohne, prodOhneZugang, stagingAusEnv]) expect(r.stderr).not.toContain("NETZ");
     expect(zugangPruefen(["--ref", STAGING], { SUPABASE_ACCESS_TOKEN: "x" })).toEqual({ ref: STAGING, token: "x" });
+  });
+  it("⑦ Härtung : Transaktionswörter und zweite Anweisung abgelehnt — nichts gelesen", async () => {
+    const boese = [
+      "select 1; commit; delete from public.app_state",
+      "select 1 from public.app_state where key = 'x'; end; update public.app_state set value = '1'",
+      "select 1; rollback; insert into public.app_state values ('k', 'v')",
+      "select 1 commit", "select end", "select begin", "select 1 where start", "select rollback",
+      "select savepoint", "select release", "select prepare", "select listen", "select notify",
+      "select lock", "select vacuum", "select analyze", "select refresh", "select security",
+      "select 1 -- ; commit", "select 1 /* ; commit */", "select $$x$$", "select 1 into k4_probe",
+      "with x as (delete from public.app_state returning *) select * from x",
+    ];
+    for (const q of boese) expect(() => nurLesen(q), q).toThrow(/abgelehnt|nur ein einzelnes SELECT/);
+    let gelesen = 0;
+    const zaehler = async (q) => { gelesen += 1; return lesen(q); };
+    const vorher = await fingerabdruck();
+    for (const q of boese) {
+      await expect(datenLesen(zaehler, { sql: { ...abfragen(8), boese: q } })).rejects.toThrow();
+    }
+    expect(gelesen).toBe(0);   // geprüft wird ALLES, bevor die erste Abfrage liest
+    expect(await fingerabdruck()).toEqual(vorher);
+    for (const q of Object.values(abfragen(8))) expect(nurLesen(q)).toBe(q.trim());
   });
 });

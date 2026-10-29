@@ -54,13 +54,16 @@ export const ERLAUBT = [STAGING, PRODUKTION];
 export const MAGAZINE = ["state:elkontrolle", "state:dateien_status"];
 export const RENNEN_MS = 120000;
 
-/** Nur ein einzelnes SELECT kommt durch — kein `;`, kein Schreibwort. */
+/** Nur ein einzelnes SELECT kommt durch — kein `;` (also keine zweite
+ *  Anweisung, die den read-only-Rahmen schließen könnte), kein Kommentar,
+ *  kein Dollar-Zitat, kein Schreib- und kein Transaktionswort (Leitstand
+ *  K4 : commit/end/begin/… können die Transaktion vorzeitig beenden). */
+export const VERBOTEN = /\b(insert|update|delete|truncate|alter|drop|create|grant|revoke|copy|call|do|perform|set_config|nextval|setval|pg_advisory\w*|commit|end|begin|start|rollback|savepoint|release|prepare|listen|notify|lock|vacuum|analyze|refresh|security|set|reset|execute|into)\b/i;
 export function nurLesen(q) {
   const s = String(q || "").trim();
-  if (!/^select\b/i.test(s) || s.includes(";")) throw new Error("nur ein einzelnes SELECT erlaubt");
-  if (/\b(insert|update|delete|truncate|alter|drop|create|grant|revoke|copy|call|do|perform|set_config|nextval|pg_advisory)\b/i.test(s)) {
-    throw new Error("Schreibwort in der Abfrage");
-  }
+  if (!/^select\b/i.test(s)) throw new Error("nur ein einzelnes SELECT erlaubt");
+  if (/[;\\$]|--|\/\*/.test(s)) throw new Error("mehrere Anweisungen, Kommentar oder Dollar-Zitat — abgelehnt");
+  if (VERBOTEN.test(s)) throw new Error("Schreib- oder Transaktionswort in der Abfrage — abgelehnt");
   return s;
 }
 
@@ -76,8 +79,10 @@ export function abfragen(wochen = 8) {
 }
 
 /** Liest alle Quellen über `lesen(sql) → rows` (API oder PGlite, beide read only). */
-export async function datenLesen(lesen, { wochen = 8 } = {}) {
-  const q = abfragen(wochen);
+export async function datenLesen(lesen, { wochen = 8, sql: q = abfragen(wochen) } = {}) {
+  // ALLE Abfragen werden geprüft, BEVOR die erste gelesen wird : eine
+  // abgelehnte Abfrage heißt « nichts gelesen », nicht « halb gelesen ».
+  for (const sql of Object.values(q)) nurLesen(sql);
   const aus = {};
   for (const [name, sql] of Object.entries(q)) {
     const rows = await lesen(nurLesen(sql));
