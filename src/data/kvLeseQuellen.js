@@ -211,6 +211,24 @@ export const KV_LESE_QUELLEN = Object.freeze({
     spec: [{ teil: "", pfad: [], form: "objekt" }] },
   buerokonfig: { schluessel: "state:buerokonfig", zeilen: "kv4", tabelle: "lohn_kv_eintraege", sperre: null,
     spec: [{ teil: "", pfad: [], form: "objekt" }] },
+  // --- 29.10.2026 EXT Plan F2 · Dateien-Register (K4-F2-DATEIEN, 20261031095000 … 095090) ---------
+  // Formgemeinschaft dateien_kv_eintraege (betrieb) ; dokumentation_regeln und baustellenfotos_papierkorb in
+  // dateien_kv_bleibend (referenz : nicht in KOMPLETT_LEEREN, überleben den Werksreset). Schalter read_from["kvs:<d>"]
+  // fehlt = kv. fileindex : Liste von Kennungen → ein Wert.
+  dateien_archiv: { schluessel: "state:dateien_archiv", spec: [O([])], zeilen: "kv4", tabelle: "dateien_kv_eintraege", sperre: null },
+  dateien_status: { schluessel: "state:dateien_status", spec: [O([])], zeilen: "kv4", tabelle: "dateien_kv_eintraege", sperre: null },
+  datencenter: { schluessel: "state:datencenter", zeilen: "kv4", tabelle: "dateien_kv_eintraege", sperre: null,
+    spec: [{ teil: "dokumente", pfad: ["dokumente"], form: "objekt" }] },
+  dokumentkatalog: { schluessel: "state:dokumentkatalog", spec: [L([], { id: ["version", "beobachtetAb"] })], zeilen: "kv4",
+    tabelle: "dateien_kv_eintraege", sperre: null },
+  dokumentation_regeln: { schluessel: "state:dokumentation_regeln", zeilen: "kv4", tabelle: "dateien_kv_bleibend", sperre: null,
+    spec: [{ teil: "schwellen", pfad: ["schwellen"], form: "wert" }] },
+  baustellenfotos: { schluessel: "state:baustellenfotos", spec: [O([])], zeilen: "kv4", tabelle: "dateien_kv_eintraege", sperre: null },
+  baustellenfotos_papierkorb: { schluessel: "state:baustellenfotos_papierkorb", spec: [L([], { id: ["baustelleKey", "id"] })], zeilen: "kv4",
+    tabelle: "dateien_kv_bleibend", sperre: null },
+  ln_postfach: { schluessel: "state:ln_postfach", zeilen: "kv4", tabelle: "dateien_kv_eintraege", sperre: null,
+    spec: [{ teil: "kwAbschluesse", pfad: ["kwAbschluesse"], form: "liste" }, { teil: "erwartungen", pfad: ["erwartungen"], form: "liste" }] },
+  fileindex: { schluessel: "state:fileindex", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "dateien_kv_eintraege", sperre: null },
 });
 
 /** Le domaine de lecture d'une clé KV, ou null (clé non miroitée). */

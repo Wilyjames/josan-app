@@ -2377,6 +2377,88 @@
       "koerper:kv_eintrag_cas_modus(p_key text)",
       "koerper:kv_eintrag_spec(p_key text)",
       "koerper:kv_eintrag_text(p_text text, p_form text, p_id text, p_neu text)"
+    ],
+    "20261031095000": [
+      "constraint:dateien_kv_bleibend.dateien_kv_bleibend_pkey",
+      "constraint:dateien_kv_eintraege.dateien_kv_eintraege_pkey",
+      "index:dateien_kv_bleibend_pkey",
+      "index:dateien_kv_eintraege_pkey",
+      "policy:dateien_kv_bleibend.dateien_kv_bleibend_lesen",
+      "policy:dateien_kv_eintraege.dateien_kv_eintraege_lesen",
+      "recht:dateien_kv_bleibend anon",
+      "recht:dateien_kv_bleibend authenticated",
+      "recht:dateien_kv_bleibend service_role",
+      "recht:dateien_kv_eintraege anon",
+      "recht:dateien_kv_eintraege authenticated",
+      "recht:dateien_kv_eintraege service_role",
+      "spalte:dateien_kv_bleibend.daten",
+      "spalte:dateien_kv_bleibend.eintrag_id",
+      "spalte:dateien_kv_bleibend.kv_version",
+      "spalte:dateien_kv_bleibend.quelle",
+      "spalte:dateien_kv_bleibend.teil",
+      "spalte:dateien_kv_bleibend.updated_at",
+      "spalte:dateien_kv_eintraege.daten",
+      "spalte:dateien_kv_eintraege.eintrag_id",
+      "spalte:dateien_kv_eintraege.kv_version",
+      "spalte:dateien_kv_eintraege.quelle",
+      "spalte:dateien_kv_eintraege.teil",
+      "spalte:dateien_kv_eintraege.updated_at",
+      "tabelle:dateien_kv_bleibend",
+      "tabelle:dateien_kv_eintraege"
+    ],
+    "20261031095010": [
+      "funktion:kvs_dateien_archiv(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dateien_archiv_paritaet()",
+      "koerper:kvs_dateien_archiv(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dateien_archiv_paritaet()"
+    ],
+    "20261031095020": [
+      "funktion:kvs_dateien_status(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dateien_status_paritaet()",
+      "koerper:kvs_dateien_status(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dateien_status_paritaet()"
+    ],
+    "20261031095030": [
+      "funktion:kvs_datencenter(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_datencenter_paritaet()",
+      "koerper:kvs_datencenter(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_datencenter_paritaet()"
+    ],
+    "20261031095040": [
+      "funktion:kvs_dokumentkatalog(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dokumentkatalog_paritaet()",
+      "koerper:kvs_dokumentkatalog(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dokumentkatalog_paritaet()"
+    ],
+    "20261031095050": [
+      "funktion:kvs_dokumentation_regeln(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_dokumentation_regeln_paritaet()",
+      "koerper:kvs_dokumentation_regeln(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_dokumentation_regeln_paritaet()"
+    ],
+    "20261031095060": [
+      "funktion:kvs_baustellenfotos(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_baustellenfotos_paritaet()",
+      "koerper:kvs_baustellenfotos(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_baustellenfotos_paritaet()"
+    ],
+    "20261031095070": [
+      "funktion:kvs_baustellenfotos_papierkorb(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_baustellenfotos_papierkorb_paritaet()",
+      "koerper:kvs_baustellenfotos_papierkorb(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_baustellenfotos_papierkorb_paritaet()"
+    ],
+    "20261031095080": [
+      "funktion:kvs_ln_postfach(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_ln_postfach_paritaet()",
+      "koerper:kvs_ln_postfach(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_ln_postfach_paritaet()"
+    ],
+    "20261031095090": [
+      "funktion:kvs_fileindex(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_fileindex_paritaet()",
+      "koerper:kvs_fileindex(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_fileindex_paritaet()"
     ]
   }
 }
