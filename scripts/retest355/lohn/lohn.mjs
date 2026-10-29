@@ -130,6 +130,20 @@ async function s2(s) {
   await klick(page, /^Speichern$/, FORM);
   const me = await meldungen(page, FORM, 6000); await page.waitForTimeout(1500);
   pruefe(me.toasts.some((t) => /gespeichert/.test(t)) && !me.alarm.length, P, "Telefon + Austritt gespeichert", rolle, `${meldungText(me)} · ${netz.text(m) || "HTTP ok"}`);
+  // 2b Stundenlohn muss nach dem Neuladen da sein und « gilt ab » zeigen (Befund 96462dfc0: Toast gespeichert, nach Reload leer)
+  const lohnFeld = () => page.locator(`${FORM} label`, { hasText: "Stundenlohn (€/h)" }).locator("input").first();
+  const formOffen = async () => { await bueroOeffnen(page); const zz = await meine(page); if (!zz) return false;
+    await page.evaluate(({ bp, k }) => { const tr = document.querySelector(`${bp} tbody tr[data-buero-key="${CSS.escape(k)}"]`); [...(tr?.querySelectorAll("button") || [])].find((x) => x.innerText.trim() === "Bearbeiten")?.click(); }, { bp: BP, k: zz.key });
+    await page.waitForSelector(FORM, { timeout: 10000 }); return true; };
+  if (await formOffen()) {
+    if (!(await lohnFeld().inputValue())) { await lohnFeld().fill("20"); await klick(page, /^Speichern$/, FORM); await toasts(page, 6000); await page.waitForTimeout(2000); }
+    await page.reload({ waitUntil: "domcontentloaded" }); await page.waitForTimeout(3500);
+    const ok2 = await formOffen(); const wert = ok2 ? await lohnFeld().inputValue() : "";
+    const zeile = await meine(page); const gilt = await page.evaluate(() => /gilt ab/i.test(document.body.innerText));
+    pruefe(wert === "20", P, "2b Stundenlohn 20 €/h nach Neuladen im Formular da", rolle, `Feld = « ${wert || "leer"} »`);
+    pruefe(gilt || /ab \d\d\.\d\d\.\d{4}/.test(zeile ? zeile.text : ""), P, "2b « gilt ab » zum Stundenlohn sichtbar", rolle, (zeile ? zeile.text : "—").slice(0, 160) + (gilt ? " · Text « gilt ab » auf der Seite" : ""));
+    await klick(page, /^Abbrechen$/, FORM);
+  } else nichtMoeglich(P, "2b Stundenlohn nach Neuladen", "Testperson nicht vorhanden");
   melde("NICHT GEPRÜFT", P, "Vertragswechsel Stunde → Fixgehalt + bueroSoll (F4)", rolle, "Änderung des Modus an der Testperson würde den Lohn der Folgeschritte verändern; START entscheidet (zweite Testperson)");
 }
 // ---------- Schritt 3: Umstellen Baustelle ↔ Büro (Stammdaten) ----------
