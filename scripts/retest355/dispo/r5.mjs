@@ -25,33 +25,34 @@ const korbIds = async (page) => { await page.waitForSelector("[data-testid=papie
 const verlaufZahl = async (page) => { if (!(await gehErsten(page, ["verlauf"]))) return null; await page.waitForTimeout(2500);
   return page.evaluate(() => ((document.querySelector("main.main") || document.body).innerText.match(/wiederhergestellt von/g) || []).length); };
 
+const kwText = (page) => page.evaluate(() => (([...document.querySelectorAll("main.main button")].map((b) => (b.innerText || "").trim()).find((t) => /^KW \d+/.test(t))) || "").replace(/\s+/g, " "));
+/** Wochenplan öffnen und per ‹ › auf KW 45 (Testwoche) stellen ; false, wenn es nicht gelingt. */
+const planKW45 = async (page) => { if (!(await gehErsten(page, ["plan", "wochenplan"]))) return false; await page.waitForTimeout(1800);
+  for (let i = 0; i < 6 && !/^KW 45\b/.test(await kwText(page)); i++) { const n = parseInt((await kwText(page)).replace(/^KW (\d+).*/, "$1"), 10) || 45;
+    await page.evaluate((r) => [...document.querySelectorAll("main.main button")].find((b) => (b.innerText || "").trim() === r)?.click(), n < 45 ? "›" : "‹"); await page.waitForTimeout(1800); }
+  return /^KW 45\b/.test(await kwText(page)); };
 const GESTEN = [
-  { name: "🗑 Zeile (wochenplan)", knopf: /wochenplan\.zeile-loeschen/, wort: true },
-  { name: "🗑 Zeile (Kasten)", knopf: /kasten\.zeile-loeschen/, wort: true },
-  { name: "×", knopf: null, css: "button.wm-del" },
+  { name: "🗑 Zeile (wochenplan)", row: "[data-anker='wochenplan.zeile']", btn: "[data-anker='wochenplan.zeile-loeschen']", wort: true },
+  { name: "🗑 Zeile (Kasten)", row: "[data-kasten]", btn: "[data-anker='kasten.zeile-loeschen']", wort: true },
+  { name: "×", row: "[data-anker='wochenplan.zeile']", btn: "button.wm-del" },
 ];
 
 export async function lauf() {
   const s = await sitzung(SCHREIBER); const { page, netz } = s;
   try {
     await punkt(P, async () => {
-      if (!(await gehErsten(page, ["plan", "wochenplan"]))) return nm(P, "Wochenplan öffnen", "kein Menüeintrag");
-      await page.waitForTimeout(1500);
-      // Testwoche KW 45 (02.11.–08.11.26): Wochenwahl best effort (Auswahlfeld oder Knopf mit « KW 45 » / « 02.11. »)
-      await page.evaluate(() => { const re = /KW\s*45|02\.11\./; const sel = [...document.querySelectorAll("main.main select")].find((x) => [...x.options].some((o) => re.test(o.text)));
-        if (sel) { const o = [...sel.options].find((x) => re.test(x.text)); sel.value = o.value; sel.dispatchEvent(new Event("change", { bubbles: true })); return; }
-        const b = [...document.querySelectorAll("main.main button")].find((x) => re.test(x.innerText || "")); if (b) b.click(); });
-      await page.waitForTimeout(1500);
-      if (!(await page.evaluate((m) => (document.body.innerText || "").includes(m), MARKE355))) return nm(P, `Testwoche « ${MARKE355} » sichtbar`, "keine Woche mit der Marke offen — nichts gelöscht");
+      if (!(await planKW45(page))) return nm(P, "Woche KW 45 (Testwoche) offen", `Wochenwahl zeigt « ${await kwText(page)} » — nichts gelöscht`);
+      const inZeile = (page, rowSel, btnSel, klickt) => page.evaluate(({ m, rowSel, btnSel, klickt }) => { const z = [...document.querySelectorAll(rowSel)].find((r) => (r.innerText || "").includes(m) && r.querySelector(btnSel)); if (!z) return false; if (klickt) z.querySelector(btnSel).click(); return true; }, { m: MARKE355, rowSel, btnSel, klickt });
+      if (!(await page.evaluate((m) => [...document.querySelectorAll("[data-anker='wochenplan.zeile']")].some((z) => (z.innerText || "").includes(m)), MARKE355))) return nm(P, `Zeile mit Marke « ${MARKE355} » in KW 45`, "keine markierte Zeile in KW 45 (Testwoche/Baustelle noch nicht angelegt) — nichts gelöscht");
       for (const g of GESTEN) {
         const G = `${P} · Geste ${g.name}`;
-        const da = g.css ? await page.$(g.css) : (await finde(page, g.knopf)).length;
+        const da = await inZeile(page, g.row, g.btn, false);
         if (!da) { nm(G, "Löschknopf sichtbar", "nicht sichtbar in der Testwoche"); continue; }
         await gehErsten(page, ["dokumente"]); const vorKorb = await korbIds(page);
         const vorVerlauf = await verlaufZahl(page);
-        await gehErsten(page, ["plan", "wochenplan"]); await page.waitForTimeout(1500);
+        await planKW45(page);
         const vorher = await zeilenText(page); const m = netz.marke();
-        if (g.css) await page.evaluate((c) => document.querySelector(c)?.click(), g.css); else await klick(page, g.knopf);
+        await inZeile(page, g.row, g.btn, true);
         await page.waitForTimeout(600);
         const txt = await dialogText(page);
         pruefe(/30 Tage im Papierkorb/.test(txt), G, "Dialog « 30 Tage im Papierkorb »", SCHREIBER, txt.slice(0, 160) || "kein Dialog");
@@ -69,13 +70,13 @@ export async function lauf() {
         await page.evaluate((id) => document.querySelector(`[data-testid=papierkorb-zeile][data-id="${CSS.escape(id)}"] [data-testid=papierkorb-wiederherstellen]`)?.click(), neu[0].id);
         const t2 = await toasts(page, 6000);
         pruefe(t2.some((x) => /Wiederhergestellt/i.test(x)), G, "Wiederherstellen (Toast « Wiederhergestellt »)", SCHREIBER, `${t2.join(" / ") || "—"} · ${netz.text(m2) || "HTTP ok"}`);
-        await gehErsten(page, ["plan", "wochenplan"]); await page.waitForTimeout(2000);
+        await planKW45(page);
         const nach = await zeilenText(page);
         pruefe(JSON.stringify(nach) === JSON.stringify(vorher), G, "Wochenplan nach Wiederherstellen bytegleich (Zeilentext je [data-kasten])", SCHREIBER, `${vorher.length} → ${nach.length} Zeilen`);
         const nachVerlauf = await verlaufZahl(page);
         if (vorVerlauf === null || nachVerlauf === null) nm(G, "genau 1 Verlauf-Zeile « wiederhergestellt von … »", "Menü verlauf fehlt", SCHREIBER);
         else pruefe(nachVerlauf - vorVerlauf === 1, G, "genau 1 Verlauf-Zeile « wiederhergestellt von … »", SCHREIBER, `vorher ${vorVerlauf} · nachher ${nachVerlauf}`);
-        await gehErsten(page, ["plan", "wochenplan"]);
+        await planKW45(page);
       }
     });
   } finally { await s.schliessen(); }
