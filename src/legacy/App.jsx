@@ -12460,7 +12460,7 @@ function FuelSec({week,sd,drole,setStammdaten,anfragen}){
     const l=km*vbFuer(z.anfrage)/100;
     const c=z.anfrage&&z.anfrage.betragFreigegeben!=null?+z.anfrage.betragFreigegeben:l*sd.preis;
     return{km:s.km+km,l:s.l+l,c:s.c+c};},{km:0,l:0,c:0});
-  const canParam=setStammdaten&&["master","chefin","kraftstoff"].includes(drole||"");
+  const canParam=setStammdaten&&stammGruppeDarf("kraftstoff",drole,null);   // K3-FIX-BEISEITE : die Rechte-Tabelle (kraftstoff.bearbeiten), keine feste Rollenliste
   return(<Sec n="04" t="AUTO · KRAFTSTOFF"
     sub={`Angezeigte km = HIN- & RÜCKFAHRT (Straßenroute OpenStreetMap × 2) · Liter = km × ${sd.verbrauch} l/100 (Bus ${+sd.verbrauchBus||12} l/100) · Kosten = Liter × ${euro(sd.preis)} · Start je Zeile frei änderbar (nur hier — Stammdaten bleibt unberührt) · km manuell überschreibbar (Eingabe = Hin+Rück) · GENEHMIGTE ANFRAGEN überschreiben ihre Zeile: km inkl. Umwege, echter Start & Ziel, Kosten = freigegebener Betrag`}
     actions={autos.length>0&&<button className="linkbtn" onClick={()=>calc(true)}>{run?tt("Berechne …"):tt("↻ km neu berechnen")}</button>}>
@@ -15246,7 +15246,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     t+=`\n\nJosan-Bahnbetrieb · ${tt("Kraftstoff")}`;return t;};
   const sendWA=(msg)=>{if(!msg)return toast(tt("Erst berechnen — keine Daten"),"warn");
     window.open(waLink(chefTel,msg),"_blank");};
-  const canParam=["master","chefin","kraftstoff"].includes(drole||"");
+  const canParam=stammGruppeDarf("kraftstoff",drole,null);   // K3-FIX-BEISEITE : wie FuelSec — kraftstoff.bearbeiten aus der Rechte-Tabelle
   return(<div>
     <div className="plan-toolbar no-print">
       <div className="seg2">

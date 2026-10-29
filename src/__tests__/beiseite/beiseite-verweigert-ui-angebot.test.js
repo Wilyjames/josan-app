@@ -87,6 +87,36 @@ describe("① app:stammdaten — das Écran bietet je Feldgruppe genau, was der 
   });
 });
 
+describe("①b app:stammdaten, Gruppe « kraftstoff » — FuelSec und Kraftstoff-Auswertung fragen die Rechte-Tabelle", () => {
+  //  Server : Feldgruppe `kraftstoff` hält nur `kraftstoff.bearbeiten` (20261028020400 ; r32-Bank HALTEN
+  //  fuelParameter/fuelBudget : master, chefin, kraftstoff). Bisher band App.jsx die Felder FEST an
+  //  ["master","chefin","kraftstoff"] : nahm der Inhaber das Recht einer Rolle, bot die App es weiter an.
+  const ALLE = Object.keys(R.DISPO_ALLOW);
+  const SOLL = ["master", "chefin", "kraftstoff"];
+  for (const p of ALLE)
+    it(`${p} · kraftstoff → ${SOLL.includes(p) ? "angeboten" : "gesperrt"} (Standard, Tabelle nicht geladen)`, () => {
+      expect(R.stammGruppeDarf("kraftstoff", p, null)).toBe(SOLL.includes(p));
+    });
+  it("die Rechte-Tabelle entscheidet : ohne `kraftstoff.bearbeiten` keine Felder, mit ihm schon", async () => {
+    const RS = await import("../../lib/rechteSpeicher.js");
+    try {
+      RS.setRechteZeilen([{ rolle: "administrator", permission: "kraftstoff.bearbeiten" },
+        { rolle: "geschaeftsfuehrung", permission: "kraftstoff.bearbeiten" },
+        { rolle: "fuhrpark", permission: "kraftstoff.bearbeiten" }]);
+      expect(R.stammGruppeDarf("kraftstoff", "kraftstoff", null), "der Inhaber hat es entzogen").toBe(false);
+      expect(R.stammGruppeDarf("kraftstoff", "fuhrpark", null), "der Inhaber hat es gegeben").toBe(true);
+    } finally { RS.setRechteZeilen([]); }
+  });
+  it("keine feste Rollenliste mehr an den beiden Stellen, die Verbrauch, Preis und Budget schreiben", () => {
+    const fuelSec = APP.slice(APP.indexOf("function FuelSec({"), APP.indexOf("function FuelSec({") + 4000);
+    expect(fuelSec).not.toContain('["master","chefin","kraftstoff"]');
+    const budget = APP.slice(APP.indexOf("fuelBudget:e.target.value") - 6000, APP.indexOf("fuelBudget:e.target.value"));
+    expect(budget).not.toContain('["master","chefin","kraftstoff"]');
+    expect(APP).toContain('const canParam=setStammdaten&&stammGruppeDarf("kraftstoff",drole,null);');
+    expect(APP).toContain('const canParam=stammGruppeDarf("kraftstoff",drole,null);');
+  });
+});
+
 describe("② state:notifv2 — « Erinnerung » nur, wo der Server die Frist annimmt", () => {
   const ma = { art: "ma", id: "anna-a", kontoId: "k-anna" };
   const dispo = { art: "dispo", drole: "einsatzleiter" };
