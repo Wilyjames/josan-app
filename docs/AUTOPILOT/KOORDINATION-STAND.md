@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 02:15Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 02:31Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -89,15 +89,15 @@ Letzter Lauf: 29.10.2026 02:15Z. Keine Secrets in dieser Datei.
 
 ### Blocker vor Prod (Stand 02:15Z)
 - **B2 Stundenlohn (lohn/master):** BEHOBEN in `bde402c14`, Kopf `fix/r355-k3-buero` @ `8fdae1bb1` (Merge auf `52ca19c96`). PRÜFER-4 meldet GRÜN: Bank ohne Fix 2/8 rot, mit Fix 8/8 grün ([#20 6485972543](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6485972543), [6485981849](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6485981849)).
-- **B1 master Anlegen:** Befundbericht in 6485864418. Der Koordinator hat um 02:06Z (c) angeordnet: Der Datums-Rückfall in `bueroWaiseFinden` wird gestrichen, ein fremder Grundlohn wird nie übernommen. Das gehört in 3.5.5 ([6485888791](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6485888791)). Offen.
+- **B1 master Anlegen:** Befundbericht in 6485864418. Der Koordinator hat um 02:06Z (c) angeordnet: Der Datums-Rückfall in `bueroWaiseFinden` wird gestrichen, ein fremder Grundlohn wird nie übernommen. Das gehört in 3.5.5 ([6485888791](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6485888791)). RENDU (b)+(c) `cf3c2b602` um 02:20Z (Merge auf `5b10d3e13`, [6486099529](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6486099529)). Die Gegenprobe von PRÜFER-4 steht aus, der Koordinator wartet darauf.
 - Retest:
   - R2 Handy hat berichtet (#19 6485898334). Der J-Knopf über `.notfall` ist im Train behoben (`5b10d3e13`), nachgemessen wird auf dem nächsten Staging-Kopf.
-  - R4 🟢, die Kollisions-Garde ⚪ kommt in die Nacharbeit. KW 45 ist bereit, R5 läuft nochmal.
+  - R4 🟢, die Kollisions-Garde ⚪ kommt in die Nacharbeit. KW 45 ist bereit. R5 meldet im Nachtrag (#19 6486102220), dass „wiederhergestellt“ im Verlauf fehlte. Behoben im Train `919ac7397`.
   - R8 Dossier ⚪.
 - 02:13Z Trailer `Co-Authored-By: Claude <Name>` ist **kein Regelverstoß**. Gemeint sind Modell-Kennungen (`claude-…`), es wird nichts umgeschrieben ([6485990769](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6485990769)).
 
 ## Train
-- `ext/train-r355` @ **`5b10d3e13`** (02:09Z, J-Knopf/Notfall-CSS, Koordinator) ← `52ca19c96` (01:42Z, K3-BOOT warm, Fast-Forward 02:04Z) ← `96462dfc0` (FERTIG/Staging 01:03Z). K3-FIX-BUERO muss noch auf den Kopf gemergt werden (Zweig steht auf `8fdae1bb1`, Basis `52ca19c96`).
+- `ext/train-r355` @ **`919ac7397`** (02:26Z, R5-Fix Papierkorb/Verlauf, Koordinator, [6486189204](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6486189204)) ← `5b10d3e13` (J-Knopf) ← `52ca19c96` (K3-BOOT) ← `96462dfc0` (Staging 01:03Z). K3-FIX-BUERO `cf3c2b602` (Basis `5b10d3e13`) ist noch nicht im Train.
 
 ## Zeitplan 3.5.5
 - Staging 3.5.5 seit 01:03Z. Retest R1–R8 läuft, dann Inhaber-OK in der Deploy-Sitzung, dann Prod.
