@@ -645,7 +645,7 @@ const _roh = {
   // @rueckweg konditionEntfernen — 24.09.2026 (VT2609, BE|lohn|
   // lohn-buero-konditionen) : la clé posée ici ne restait pour toujours
   // que faute d'une porte pour la retirer (Gate Sweep, RÜCKWEG).
-  async konditionSetzen(maId, patch, akteur, monat = null) {
+  async konditionSetzen(maId, patch, akteur, monat = null, { nebenweg = false } = {}) {
     if (!maId) throw new Error("Mitarbeiter ist Pflicht");
     const m = String(monat || "").trim() || laufenderMonat();
     await wennOffen(m);
@@ -653,10 +653,12 @@ const _roh = {
     const vorher = alt[maId] || null;
     const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() };
     await sSet(BUERO_KONFIG_KEY, { ...alt, [maId]: neu });
-    await logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
+    const journal = () => logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
       ref: maId, vorher: vorher ? JSON.stringify({ modus: vorher.modus, fixgehalt: vorher.fixgehalt }) : null,
       nachher: JSON.stringify({ modus: neu.modus, fixgehalt: neu.fixgehalt }),
       details: { stundenTag: neu.stundenTag, stundenWoche: neu.stundenWoche, stundenMonat: neu.stundenMonat } });
+    // K3-FIX-BUERO (d) : im Büro-Personal-Pfad ist das Journal ein Nebenweg (abgeschickt, nicht abgewartet) ; sonst wie bisher.
+    if (nebenweg) { try { Promise.resolve(journal()).catch((e) => console.warn("[büro-nebenweg]", e)); } catch (e) { console.warn("[büro-nebenweg]", e); } } else await journal();
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return neu;
   },

@@ -197,6 +197,8 @@ export async function einsatzbereichSetzen({ sd, maId, ziel, ab = heuteIso(), mu
   return { ok: true, vorher: u.vorher, nachher: u.nachher };
 }
 
+// K3-FIX-BUERO (d) · 29.10.2026 (Koordinator #20 6487502757) : Journal und Glocke als NEBENWEG — abgeschickt, nicht abgewartet ; ein Fehler dort bricht die Geste nie ab.
+const nebenweg = (f) => { try { Promise.resolve(f()).catch((e) => console.warn("[büro-nebenweg]", e)); } catch (e) { console.warn("[büro-nebenweg]", e); } };
 const zahl = (v) => { const n = Number(String(v ?? "").replace(",", ".")); return Number.isFinite(n) && n > 0 ? n : null; };
 
 /** Die Konditionen eines Büro-MA aus dem Formular : `{modus, fixgehalt, stundenlohn,
@@ -219,7 +221,7 @@ export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), ak
   if (modus === "stunden" && zahl(k.stundenlohn))   // R355 : der Grundlohn ZUERST — er ist die Tür, die am geschlossenen Monat scheitert ; das Soll folgt erst, wenn er steht
     await lohnRepository.konditionenSetzen({ kondition: { art: "grundlohn", mitarbeiterId: maId,
       wert: zahl(k.stundenlohn), gueltigAb: ab, ...(notiz ? { notiz } : {}) }, akteur, drole, buero: true });
-  await bueroRepository.konditionSetzen(maId, patch, akteur, String(ab).slice(0, 7));
+  await bueroRepository.konditionSetzen(maId, patch, akteur, String(ab).slice(0, 7), { nebenweg: true });   // K3-FIX-BUERO (d)
   return { ...patch, gueltigAb: ab };   // K3-FIX-BUERO : der Schirm nennt das Gültig-ab im Toast
 }
 
@@ -266,14 +268,14 @@ export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, profil
   } catch (e) { kFehler = e && e.message ? e.message : String(e); }
   const fiche = bueroFicheNeu(id, f, ab, profil ? profil.kontoId : null);
   try { await bueroMitFrist(mutiere(ficheAnhaengen(fiche)), tt(BUERO_FICHE_FRIST)); } catch (e) { return { ok: false, fehler: e && e.message ? e.message : String(e) }; }
-  try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_angelegt", ref: id,
-    vorher: null, nachher: fiche.name, details: { id, einsatzbereich: "buero", kontoId: fiche.kontoId || null } }); } catch { /* journal */ }
-  if (fiche.nichtAbrechnen) try { await logEreignis({ domaene: "lohn", aktion: ABRECHNUNG_AUS, ref: id, vorher: "abrechnen", nachher: "nicht abrechnen", details: { name: fiche.name } }); } catch { /* journal */ }
+  nebenweg(() => logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_angelegt", ref: id,
+    vorher: null, nachher: fiche.name, details: { id, einsatzbereich: "buero", kontoId: fiche.kontoId || null } }));
+  if (fiche.nichtAbrechnen) nebenweg(() => logEreignis({ domaene: "lohn", aktion: ABRECHNUNG_AUS, ref: id, vorher: "abrechnen", nachher: "nicht abrechnen", details: { name: fiche.name } }));
   let konditionen = null, hinweis = "";
   if (k && !darfK) hinweis = tt(KONDITION_RECHT_FEHLT);
   if (darfK && !kFehler) try { konditionen = await bueroMitFrist(bueroKonditionenSetzen({ maId: id, k, ab: kAb, akteur, drole, schreibRechte, notiz: bueroWaiseNotiz(f.name) }), tt("keine Antwort in 20 s")); } catch (e) { kFehler = e && e.message ? e.message : String(e); }
   if (kFehler) hinweis = `${tt(BUERO_LOHNSATZ_FEHLT)} ${kFehler}`;
-  else if (waise) try { await logEreignis({ domaene: "lohn", aktion: BUERO_KONDITION_WIEDERVERWENDET, ref: id, vorher: null, nachher: fiche.name, details: { gueltigAb: kAb, name: fiche.name } }); } catch { /* journal */ }
+  else if (waise) nebenweg(() => logEreignis({ domaene: "lohn", aktion: BUERO_KONDITION_WIEDERVERWENDET, ref: id, vorher: null, nachher: fiche.name, details: { gueltigAb: kAb, name: fiche.name } }));
   return { ok: true, fiche, konditionen, hinweis };
 }
 
@@ -307,14 +309,14 @@ export async function bueroFicheAendern({ sd, maId, felder = {}, mutiere, drole,
   await mutiere(ficheAendern(maId, patch));
   for (const [feld, wert] of Object.entries(patch)) {
     if (feld === "nichtAbrechnen") {
-      try { await logEreignis({ domaene: "lohn", aktion: wert ? ABRECHNUNG_AUS : ABRECHNUNG_EIN, ref: maId,
-        vorher: wert ? "abrechnen" : "nicht abrechnen", nachher: wert ? "nicht abrechnen" : "abrechnen", details: { name: ma.name || "" } }); } catch { /* journal */ }
+      nebenweg(() => logEreignis({ domaene: "lohn", aktion: wert ? ABRECHNUNG_AUS : ABRECHNUNG_EIN, ref: maId,
+        vorher: wert ? "abrechnen" : "nicht abrechnen", nachher: wert ? "nicht abrechnen" : "abrechnen", details: { name: ma.name || "" } }));
       continue;
     }
     const a = ma[feld] == null || ma[feld] === "" ? "—" : String(ma[feld]);
     const b = wert == null || wert === "" ? "—" : String(wert);
-    try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId,
-      vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero" } }); } catch { /* journal */ }
+    nebenweg(() => logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_geaendert", ref: maId,
+      vorher: a, nachher: b, details: { feld, name: ma.name || "", einsatzbereich: "buero" } }));
   }
   return { ok: true, patch };
 }

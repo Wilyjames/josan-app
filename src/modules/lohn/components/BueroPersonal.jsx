@@ -265,7 +265,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
             <button className="btn-prim" disabled={laeuft || (ficheGesperrt && !konditionen)} onClick={speichern}
               title={ficheGesperrt && !konditionen ? tt(FICHE_RECHT_FEHLT) : ""}>
-              {offen === "neu" ? tt("Anlegen") : tt("Speichern")}</button>
+              {laeuft ? tt("Speichert …") : offen === "neu" ? tt("Anlegen") : tt("Speichern")}</button>
             {fiche && !ficheGesperrt && <button className="btn-ghost" disabled={laeuft}
               title={tt("Setzt das Austrittsdatum (leer = heute). Die Fiche bleibt, der letzte Monat wird abgerechnet.")}
               onClick={austreten}>{tt("Austreten")}</button>}

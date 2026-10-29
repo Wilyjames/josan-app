@@ -55,7 +55,7 @@ const meldungen = (page) => page.evaluate((f) => ({
   alert: [...document.querySelectorAll(`${f} [role=alert]`)].map((e) => e.innerText.trim()).filter(Boolean),
   toasts: [...document.querySelectorAll("[data-testid=toast]")].map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()),
   formOffen: !!document.querySelector(f) }), FORM);
-async function sammeln(page, ms) {   // ok-Toasts stehen 2600 ms (TOAST_MS) : während der Wartezeit einsammeln, nicht erst danach
+async function sammeln(page, ms) {   // 29.10.2026 K3-FIX-BUERO : ok-Toasts stehen 2600 ms (TOAST_MS) : während der Wartezeit einsammeln, nicht erst danach
   const alle = new Set();
   for (let t = 0; t < ms; t += 200) { for (const x of (await meldungen(page)).toasts) alle.add(x); await page.waitForTimeout(200); }
   return [...alle];
@@ -105,8 +105,8 @@ async function lauf() {
     await feld(page, "Stundenlohn (€/h)").fill("20");
     await feld(page, "Soll Tag (h)").fill("8");
     await knopf(page, "Anlegen", FORM);
-    await page.waitForTimeout(2500); await ruhig();
-    let me = await meldungen(page);
+    const toasts1 = await sammeln(page, 2500); await ruhig();   // 29.10.2026 K3-FIX-BUERO (d) : das Formular schließt jetzt schneller — der ok-Toast (2600 ms) ist sonst schon weg
+    let me = { ...(await meldungen(page)), toasts: toasts1 };
     let olga = (await zeilen(page)).find((z) => z.name === "E2E Olga Offic");
     const kv1 = await inSeite(page, "lohn", `const sd = await sdLesen(); const f = (sd.mitarbeiter || []).find((x) => x.name === "E2E Olga Offic"); return { f, k: await S.sGet("state:lohnkonditionen", []), c: await B.bueroRepository.konfigListe() };`);
     const olgaId = kv1.f && kv1.f.id;

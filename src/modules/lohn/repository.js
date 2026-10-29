@@ -858,23 +858,28 @@ const _lohnRepositoryRoh = {
     try { konditionenAnwenden(neuListe); } catch { /* hors app */ }
     konditionenInvalidiere();
     // ④ le témoin part APRÈS le fait, et ne défait jamais une écriture vraie.
-    try {
-      await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_gesetzt",
-        akteur: rec.gesetztVon, ref: { kondition: schluessel, gueltigAb: rec.gueltigAb },
-        vorher: alt ? konditionZeile(alt) : null, nachher: konditionZeile(rec),
-        details: { mitarbeiterId: rec.mitarbeiterId, art: rec.art,
-          funktion: rec.schluessel || null, wert: rec.wert, gueltigAb: rec.gueltigAb } });
-    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     // ⑤ la cloche dit l'ANCIEN et le NOUVEAU : un taux se lit par contraste.
     //    Son `id` est déterministe (série + jour) : reposer la même version
     //    REMPLACE l'avis, il ne s'empile pas.
-    for (const wer of ["chefin", "lohn"]) {
-      await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_kondition", prioritaet: "wichtig",
-        id: `lohn-kondition:${wer}:${schluessel}:${rec.gueltigAb}`,
-        titel: tt("Kondition geändert"),
-        text: `${alt ? konditionZeile(alt) : tt("Regel fehlt")} → ${konditionZeile(rec)}`,
-        ziel: { view: "loehne" } });
-    }
+    // K3-FIX-BUERO (d) : sur la porte de Büro-Personal (`buero`), témoin et cloche partent en NEBENWEG — dans le
+    // même ordre, sans être attendus ; ailleurs, inchangé.
+    const nachher = async () => {
+      try {
+        await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_gesetzt",
+          akteur: rec.gesetztVon, ref: { kondition: schluessel, gueltigAb: rec.gueltigAb },
+          vorher: alt ? konditionZeile(alt) : null, nachher: konditionZeile(rec),
+          details: { mitarbeiterId: rec.mitarbeiterId, art: rec.art,
+            funktion: rec.schluessel || null, wert: rec.wert, gueltigAb: rec.gueltigAb } });
+      } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+      for (const wer of ["chefin", "lohn"]) {
+        await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_kondition", prioritaet: "wichtig",
+          id: `lohn-kondition:${wer}:${schluessel}:${rec.gueltigAb}`,
+          titel: tt("Kondition geändert"),
+          text: `${alt ? konditionZeile(alt) : tt("Regel fehlt")} → ${konditionZeile(rec)}`,
+          ziel: { view: "loehne" } });
+      }
+    };
+    if (buero) nachher().catch((e) => console.warn("[büro-nebenweg]", e)); else await nachher();
     return rec;
   },
 
