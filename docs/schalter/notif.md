@@ -13,6 +13,7 @@ SUPABASE_ACCESS_TOKEN=… node scripts/schalter/notif-pruefen.mjs --ref sbiwnyrm
 SUPABASE_ACCESS_TOKEN=… node scripts/schalter/notif-pruefen.mjs --ref uvtruhrykxkvjutbzkup --nur-lesen-prod
 ```
 Exit 2 = Ref fremd oder Prod ohne `--nur-lesen-prod`; Exit 1 = kein Zugang; Exit 3 = Lesefehler; Exit 0 = Zeilen `STAND …` und `PHASE n bereit_fuer_aus=…`.
+Ohne EXECUTE auf `glocke_kv_paritaet()` im Lese-Pfad (wie `d9a7bedce`) stehen `paritaet=` und `bereit_fuer_aus=nur als postgres messbar`, Exit 0 statt 3 — vor `aus` die Parität dann als postgres messen.
 
 ## Reihenfolge — Abweichung vom Auftrag (begründet)
 
