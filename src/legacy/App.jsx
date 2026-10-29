@@ -3,7 +3,7 @@
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
-import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
+import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
@@ -2385,7 +2385,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // quand on a pu le lire (heure et valeur). `schreibFehlerText` n'est
       // pas touchée — deux bancs l'épinglent mot pour mot.
       toast(schreibFehlerSatz(e,tt(schreibFehlerText(e))),"err");}});
-  const saveWeekDebounced=(w)=>saveT.current.plane(w.tag,w);
+  const saveWeekDebounced=(w)=>saveT.current.plane(w.tag,w);const wocheFertig=(tag)=>saveT.current&&saveT.current.fertig?saveT.current.fertig(tag):Promise.resolve(true);   // K4-PLUS : wann das Schreiben einer Woche durch ist (die Doppelklick-Sperre hält so lange)
   // LE DERNIER SOUFFLE. `pagehide` couvre le rechargement, la fermeture et
   // le retour arrière ; `visibilitychange` couvre le téléphone qui passe
   // l'app en arrière-plan (le système peut ne jamais rendre la main) ; le
@@ -2433,7 +2433,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const setStammdaten=(sd)=>{const geordnet={...(sd||{}),
       mitarbeiter:mitarbeiterAlphabetisch((sd&&sd.mitarbeiter)||[])};
     setData(d=>({...d,stammdaten:geordnet}));
-    stammdatenFolge.plane(geordnet);};
+    return stammdatenFolge.plane(geordnet);};   // K4-PLUS : die Zusage der Schreibung (lehnt nie ab) — die Doppelklick-Sperre hält so lange
   // La Mitarbeiterliste n'écrit plus un instantané périmé. Chaque geste est
   // rejoué sur une lecture fraîche, dans la file CAS de la clé. Une collision
   // réelle relit puis réapplique donc la modification par id au lieu de faire
@@ -3050,7 +3050,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const mitarbeiterUmbenennen=(mid,alt,neu)=>{const p=umbenennenPlan({mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,weeks:data&&data.weeks,conf,wa:waState,durchfuehrung,antraege,id:mid,alt,neu});if(p.nichts)return p;p.wochen.forEach(x=>updateWeek(x.tag,w=>{wocheUmbenennen(w,alt,neu,mid);}));const imClient=()=>{if(p.zahlen.conf)setConf(p.conf);if(p.zahlen.wa)setWaState(p.wa);if(p.zahlen.durchfuehrung){setDurchfuehrung(p.durchfuehrung);setDurchfuehrungState(p.durchfuehrung);sSet("state:durchfuehrung",p.durchfuehrung).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung",e));}if(p.zahlen.antraege)setAntraege(p.antraege);if(!p.geteilt)bestaetigungNamenRepository.umhaengen(alt,neu).catch(e=>console.warn("[stammdaten] Bestätigungs-Umbenennung",e));if(!p.geteilt){zeitbefundNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Zeitbefund-Umbenennung (state:zeitbefunde)",e));sonderfallNamenRepository.umhaengen(alt,neu,{mitarbeiter:data&&data.stammdaten&&data.stammdaten.mitarbeiter,id:mid}).catch(e=>console.warn("[stammdaten] Sonderfall-Umbenennung",e));}};umbenennenAmServer(mid,alt,neu).then(r=>{if(r===null){imClient();return;}try{if(frischLesen.current)frischLesen.current({});}catch{/* le filet des deux minutes reste */}}).catch(e=>{console.warn("[stammdaten] Umbenennung (Server)",e);toast(String((e&&e.message)||e),"err");});return p;};   /* R3.3 (Befund Produktion, ´ → ’) : en équipe, toute la cascade passe par mitarbeiter_umbenennen (une transaction, droit schreiben.verwaltung) ; imClient = repli démo/hors ligne */const shared={mitarbeiterUmbenennen,onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
-    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,
+    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,wocheFertig,
     // Z4 (clause 226) — LE CONSTAT ET LA PROMESSE DESCENDENT ENFIN. La
     // Zeiterfassung recompose son Zeitbefund depuis QUATRE magasins ; sans ces
     // deux-là elle n'en voit que deux, et écrit « nicht gemessen » sur les
@@ -6931,7 +6931,7 @@ const VU_KANDIDATEN=10;
 //  legacy n'aient rien à changer.
 // ============================================================
 export { ISTZEIT_PFLICHT_AB }; export { MA, Stammdaten };   // r35 : les deux écrans se rendent dans les bancs (viewAsMa = MA-Sitzung, Q4 Import) — déclarations intactes (^function …, bancs de source)
-function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setQualis,setMsgs,setWaState,waState,
+function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,mutiereStammdaten,setIst,setQualis,setMsgs,setWaState,waState,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
   planKonflikte,setPlanKonflikte,oeffneZiel=null,
   // I1 (update 16) — la carte des Befunds, avec le décompte du Lohn-Manager.
@@ -8139,8 +8139,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const addB=()=>{if(nurLesen)return;if(wocheSperrt())return;   // r35 W1
     // Verrou synchrone (cf. `addLaeuft`, l. ~3263) : le second tap du
     // double-clic voit `true` et repart, il ne crée pas de Kasten jumeau.
-    if(addLaeuft.current)return;addLaeuft.current=true;
-    try{const idx=week.blocks.length;mut(w=>w.blocks.push(emptyBlock()));kastenAngelegt(idx);openKasten(idx);}
+    if(addLaeuft.current)return;if(!doppelklick.frei("addB:"+week.tag))return;addLaeuft.current=true;   // K4-PLUS : addLaeuft allein hielt keinen zweiten Klick (im finally sofort gelöst) — die Sperre hält, solange die Woche schreibt, plus 800 ms
+    try{const idx=week.blocks.length;mut(w=>w.blocks.push(emptyBlock()));kastenAngelegt(idx);openKasten(idx);doppelklick.halten("addB:"+week.tag,wocheFertig&&wocheFertig(week.tag));}
     finally{addLaeuft.current=false;}};
   // Wortlaut 375 : une marque du jour (« Kein Material nötig », « Ohne
   // Fahrzeug »), posée ou retirée par la même porte que toute écriture du plan.
@@ -8347,12 +8347,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const setMarke=(bi,d,name,wert)=>{if(nurLesen||monatSperrt(d))return;
     if(wert)uebMerken(bi,d,"marke:"+name);
     mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(D)markeSetzen(D,name,wert?true:null);});};
-  const addForDay=(d)=>{if(monatSperrt(d))return;if(nurLesen)return;const idx=week.blocks.length;mut(w=>{const nb=emptyBlock();
+  const addForDay=(d)=>{if(monatSperrt(d))return;if(nurLesen)return;const dk="addForDay:"+week.tag+":"+d;if(!doppelklick.frei(dk))return;const idx=week.blocks.length;mut(w=>{const nb=emptyBlock();
     // Wortlaut 374 (07.10.2026) : « l heure doit venir non remplie..c est tjrs
     // a nous meme de mettre l heure ». Le jour naît PLANIFIÉ par sa marque,
     // jamais par une heure inventée ; la Schicht reste incomplète (rouge
     // foncé) tant que l'heure n'est pas tapée.
-    markeSetzen(nb.days[d],"geplant",true);w.blocks.push(nb);});kastenAngelegt(idx,d);openKasten(idx);};
+    markeSetzen(nb.days[d],"geplant",true);w.blocks.push(nb);});kastenAngelegt(idx,d);openKasten(idx);doppelklick.halten(dk,wocheFertig&&wocheFertig(week.tag));};   // K4-PLUS : ein Kasten je Absicht
   const startResize=(e)=>{e.preventDefault();const y0=(e.touches?e.touches[0].clientY:e.clientY),h0=mosaicH;
     const move=(ev)=>{const y=ev.touches?ev.touches[0].clientY:ev.clientY;setMosaicH(Math.max(160,Math.min(760,h0+(y-y0))));};
     const up=()=>{window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",up);window.removeEventListener("touchmove",move);window.removeEventListener("touchend",up);};
@@ -15408,7 +15408,7 @@ function MatVerfolgungStandalone({data,toast,account,dispoProfiles,drole,matDeep
     drole={drole} darfStorno={darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
     onPlanMengeAendern={async(v,menge)=>{if(!updateWeek||v?.wi==null)return;const motiv=await zentralerMonatsStopp(matMonatVonRef(data.weeks,v.wi,v.bi,v.mi));if(motiv){toast(motiv,"err");return;}updateWeek(v.wi,w=>{const m=w.blocks?.[v.bi]?.mat?.[v.mi];if(m)m.menge=menge;});}}/>;
 }
-function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
+function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,account,dispoProfiles,drole,matDeepId,matDeepUnit,onMatDeepConsumed}){
   const[seg,setSeg]=useState(matDeepId?"verfolgung":"woche");
   // Deep-link ?mat=<id> : bascule sur l'onglet Verfolgung dès l'arrivée.
   useEffect(()=>{if(matDeepId)setSeg("verfolgung");},[matDeepId]);
@@ -15695,7 +15695,7 @@ function MaterialView({data,week,updateWeek,msgs,setMsgs,toast,account,dispoProf
               mut(w=>{const z=w.blocks[bi]&&w.blocks[bi].mat&&w.blocks[bi].mat[mi];if(!z||clean(z.name)!==clean(m.name)){toast(tt("Der Plan hat sich geändert — bitte erneut versuchen."),"warn");return;}w.blocks[bi].mat.splice(mi,1);},m.tag??0);}}>{tt("×")}</button>}</td>
           </tr>);})}</tbody></table><datalist id={`material-stammdaten-${bi}`}>{mat.inventar.map(a=><option key={a.id} value={a.name}>{a.gruppe||matKategorieLabel(a.kategorie)}</option>)}</datalist></div>:<Empty>{tt("Kein Material erfasst.")}</Empty>}
         <div className="kf-lt-akt no-print" style={{marginTop:10}}>
-          {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});},0)}>{tt("+ Material")}</button>}
+          {kannMaterial&&<button className="btn-addp" data-anker="mat.position-neu" onClick={()=>{const dk="mat:"+(week&&week.tag)+":"+bi;if(!doppelklick.frei(dk))return;mut(w=>{w.blocks[bi].mat.push({tag:0,artikelId:"",name:"",menge:"",status:"",standort:""});},0);doppelklick.halten(dk,wocheFertig&&week&&wocheFertig(week.tag));}}>{tt("+ Material")}</button>}
           {/* §6.1 — ce que les fois précédentes sur CETTE Baustelle disent
               du besoin d'aujourd'hui. Proposition, jamais imposition. */}
           <button className="btn-ghost sm" onClick={()=>setBedarfBi(bedarfBi===bi?null:bi)}>
@@ -15993,10 +15993,10 @@ function ZuschlagConfig({sd,setStammdaten}){
     const hatte=t.has(wd);
     journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"tag "+DAYS_S[wd]},hatte?"an":"aus",hatte?"aus":"an");
     t.has(wd)?t.delete(wd):t.add(wd);upd(i,"tage",[...t].sort());};
-  const add=()=>{const la=naechsteFreieLohnart(Z.regeln);
+  const add=()=>{const la=naechsteFreieLohnart(Z.regeln);if(!doppelklick.frei("zuschlag-regel"))return;   // K4-PLUS : zwei Klicks = zwei « Neuer Zuschlag » (gemessen)
     // Wortlaut 159 ② : le defaut se pose UNE fois, ici, au rang de la regle.
     journal("zuschlag_regel_hinzugefuegt",{regel:"Neuer Zuschlag"},"—",`10% nacht (inaktiv) · Lohnart ${la}`);
-    setStammdaten({...sd,zuschlaege:{...Z,regeln:[...mitFestenLohnarten(Z.regeln),{id:uid(),name:"Neuer Zuschlag",proz:10,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:false,lohnart:la}]}});};
+    doppelklick.halten("zuschlag-regel",setStammdaten({...sd,zuschlaege:{...Z,regeln:[...mitFestenLohnarten(Z.regeln),{id:uid(),name:"Neuer Zuschlag",proz:10,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:false,lohnart:la}]}}));};
   // 04.09.2026, règle (1) : une règle de majoration EST du salaire (nuit,
   // week-end). La boîte nomme ce qui part et dit que rien ne le rend.
   const del=async(i)=>{const rr=Z.regeln[i]||{};
