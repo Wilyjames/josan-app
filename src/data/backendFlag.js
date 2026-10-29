@@ -258,3 +258,17 @@ export function chatBilanzServer() {
   ladeKonfig();
   return !!konfig && konfig["chat:bilanz"] === "server";
 }
+
+/** EXT Domänen E (29.10.2026, K3-DOMAENEN, #20 6492572997 ②) — SCHREIBEN JE
+ *  EINTRAG für dossiers / praesenz / lohnsaetze (rpc kv_eintraege_setzen,
+ *  migration 20261031070100, Muster docs/MUSTER-CAS-JE-EINTRAG.md).
+ *  Interrupteur `read_from["<domaine>:cas"] = "eintrag"`, ÉTEINT par défaut :
+ *  absent ou autre valeur = la clé entière comme aujourd'hui. Le serveur
+ *  relit le même interrupteur (kv_eintrag_cas_modus). */
+export function casJeEintrag(domain) {
+  ladeKonfig();
+  return !!konfig && konfig[domain + ":cas"] === "eintrag";
+}
+/** Banc : poser la carte `read_from` de CE navigateur comme si elle venait
+ *  d'être lue (la relecture d'app_config ne repart que toutes les 5 minutes). */
+export function _readFromFuerBank(neu) { geladen = true; konfigSetzen(neu || null); }

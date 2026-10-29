@@ -2157,6 +2157,8 @@
       "funktion:kvs_lehren_paritaet()",
       "funktion:kvs_planungsfaelle(p_alt text, p_neu text, p_version bigint, p_key text)",
       "funktion:kvs_planungsfaelle_paritaet()",
+      "funktion:kvs_smart_bilanz(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_smart_bilanz_paritaet()",
       "funktion:kvs_steuerfaelle(p_alt text, p_neu text, p_version bigint, p_key text)",
       "funktion:kvs_steuerfaelle_paritaet()",
       "index:planung_kv_eintraege_pkey",
@@ -2174,6 +2176,8 @@
       "koerper:kvs_lehren_paritaet()",
       "koerper:kvs_planungsfaelle(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_planungsfaelle_paritaet()",
+      "koerper:kvs_smart_bilanz(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_smart_bilanz_paritaet()",
       "koerper:kvs_steuerfaelle(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_steuerfaelle_paritaet()",
       "policy:planung_kv_eintraege.planung_kv_eintraege_lesen",
@@ -2196,8 +2200,6 @@
       "funktion:kvs_lnklaerung_paritaet()",
       "funktion:kvs_sakrakanal(p_alt text, p_neu text, p_version bigint, p_key text)",
       "funktion:kvs_sakrakanal_paritaet()",
-      "funktion:kvs_smart_bilanz(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "funktion:kvs_smart_bilanz_paritaet()",
       "index:kanal_kv_eintraege_pkey",
       "koerper:kvs_chatindex(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_chatindex_paritaet()",
@@ -2205,8 +2207,6 @@
       "koerper:kvs_lnklaerung_paritaet()",
       "koerper:kvs_sakrakanal(p_alt text, p_neu text, p_version bigint, p_key text)",
       "koerper:kvs_sakrakanal_paritaet()",
-      "koerper:kvs_smart_bilanz(p_alt text, p_neu text, p_version bigint, p_key text)",
-      "koerper:kvs_smart_bilanz_paritaet()",
       "policy:kanal_kv_eintraege.kanal_kv_eintraege_lesen",
       "recht:kanal_kv_eintraege anon",
       "recht:kanal_kv_eintraege authenticated",
@@ -2367,6 +2367,16 @@
       "spalte:kv_kollision_drossel.minute",
       "spalte:kv_kollision_drossel.n",
       "tabelle:kv_kollision_drossel"
+    ],
+    "20261031070100": [
+      "funktion:kv_eintraege_setzen(p_key text, p_aenderungen jsonb, p_version bigint)",
+      "funktion:kv_eintrag_cas_modus(p_key text)",
+      "funktion:kv_eintrag_spec(p_key text)",
+      "funktion:kv_eintrag_text(p_text text, p_form text, p_id text, p_neu text)",
+      "koerper:kv_eintraege_setzen(p_key text, p_aenderungen jsonb, p_version bigint)",
+      "koerper:kv_eintrag_cas_modus(p_key text)",
+      "koerper:kv_eintrag_spec(p_key text)",
+      "koerper:kv_eintrag_text(p_text text, p_form text, p_id text, p_neu text)"
     ]
   }
 }
