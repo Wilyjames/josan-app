@@ -16,8 +16,7 @@
 //  · chat_bilanz: app_config.read_from["chat:bilanz"]==="server" (EXT-32 fix/r355-audit-dateien, backendFlag.js:245-251). RETEST355_SCHALTER nennt ihn `chat_bilanz`.
 //    OFFEN: Chat-Menüpunkt der Chefin lokal nicht vorhanden → master/Mitarbeiter-VT2609-Konto; Vorschlag: Vergleichswert „aus“ per RETEST355_CHAT_AUS.
 //  · Schreibweg auf Staging: Büro-Geste « Test-Fiche umbenennen » (Marke RETEST 3.5.5) — Vorschlag, bestätigt START. Lokal: direkt über src/lib/storage.js.
-//  · K3-Ergänzung (Phase A, gegen ext/train-r355 @ 4bd9b4006): im Train-Kopf NICHT enthalten → NICHT MÖGLICH: schreib_quittung (EXT-33, nur fix/r355-audit-sicherheit),
-//    chat:bilanz (EXT-32, nur fix/r355-audit-dateien), ma_schlank (kein Treffer im Code). Die Punkte laufen nur, wenn START sie in RETEST355_SCHALTER nennt UND der Build sie trägt; sonst Zeile NICHT GEPRÜFT.
+//  · Stand Train 96462dfc0 (FERTIG 3.5.5): schreib_quittung (EXT-33 S03), chat:bilanz (EXT-32) und ma_schlank (EXT-27/52, Staging-Host AN, Merker v2:ma_schlank) sind jetzt im Kopf; die Punkte laufen mit dem, was RETEST355_SCHALTER nennt.
 //  · archive_auf_abruf: Abruf-Selektoren aus dem Code: button[aria-label="Vorherige Woche"] (App.jsx ~3411, ruft archivAbrufen bei wi<=1) und Plan-Knopf „Archiv" (btn-ghost sm, nur wenn grid.archivAnzahl>0).
 //  · VITE_DUPLIKAT_NACH_SPEICHERN: Build-Zeit-Flag (duplikationFrisch.js), nicht per Schalter; Prüfung = Staging-Build trägt es + Knopf [data-anker="kasten.duplizieren"] vorhanden (Punkt „duplikat").
 //  · AUS = bytegleich 3.5.4.1: nur vom Deploy-Agent mit Schalter AUS zu prüfen (Flag/app_config zurück, dann dieses Skript mit RETEST355_SCHALTER leer; Zeilen „Schalter aus" müssen OK sein, Bundle-Hash = 3.5.4.1-Build).
@@ -230,7 +229,28 @@ async function rest() {
   try {
     const dup = await page.evaluate(() => !!document.querySelector('[data-anker="kasten.duplizieren"]'));
     melde("INFO", "duplikat", "Knopf [data-anker=kasten.duplizieren] in der geöffneten Ansicht (VITE_DUPLIKAT_NACH_SPEICHERN ist Build-Flag; Duplizieren selbst erst im START an der Testwoche)", "chefin", String(dup));
-    for (const n of ["schreib_quittung", "chat_bilanz", "ma_schlank"]) if (an(n) && n !== "schreib_quittung" && n !== "chat_bilanz") melde("NICHT GEPRÜFT", n, "MA-Einstieg / Rechte gleich", "—", "NICHT MÖGLICH: im Train-Kopf nicht vorhanden (kein Treffer im Code)");
+  } finally { await s.schliessen(); }
+}
+
+// ---------- Punkt 6 · ma_schlank (EXT-27/EXT-52, src/lib/maSchlank.js; AN auf dem Staging-Host, Browser-Merker v2:ma_schlank=aus ⇒ volle App) ----------
+async function maSchlank() {
+  const P = "ma_schlank";
+  const s = await sitzung("mitarbeiter"); const { page } = s;
+  try {
+    const lesen = () => page.evaluate(() => ({ schlank: !!document.querySelector('[data-anker="ma-schlank"]'), tabs: [...document.querySelectorAll('[data-anker^="ma-tab-"]')].map((b) => b.getAttribute("data-anker") + "=" + (b.innerText || "").trim()), menue: [...document.querySelectorAll("[data-view]")].map((b) => b.dataset.view), kanten: document.body.innerText.length }));
+    await page.waitForSelector('[data-anker="ma-schlank"], nav', { timeout: 60000 }).catch(() => {});
+    const an1 = await lesen();
+    melde("INFO", P, `Schalter laut START: ${an("ma_schlank") ? "an" : "aus"} · Einstieg schlank: ${an1.schlank}`, "mitarbeiter", `Tabs: ${an1.tabs.join(" | ") || "—"} · Menü-Ansichten: ${an1.menue.join(",") || "—"}`);
+    if (an("ma_schlank")) pruefe(an1.schlank, P, "Schalter an: der Mitarbeiter bekommt den schlanken Einstieg (data-anker=ma-schlank)", "mitarbeiter", `Tabs=${an1.tabs.length}`);
+    else pruefe(!an1.schlank, P, "Schalter aus: volle App wie 3.5.4.1", "mitarbeiter", `schlank=${an1.schlank}`);
+    // Fallback volle App : nur Browser-Merker (kein Schalter), Rechte-Vergleich über die erreichbaren Ansichten
+    await page.evaluate(() => localStorage.setItem("v2:ma_schlank", "aus"));
+    await page.reload({ waitUntil: "domcontentloaded", timeout: 90000 }); await page.waitForSelector("nav", { timeout: 60000 }).catch(() => {}); await page.waitForTimeout(3000);
+    const voll = await lesen();
+    melde("INFO", P, "Fallback volle App (v2:ma_schlank=aus im Test-Browser)", "mitarbeiter", `schlank=${voll.schlank} · Menü-Ansichten: ${voll.menue.join(",") || "—"}`);
+    pruefe(!voll.schlank, P, "Fallback: Merker aus ⇒ volle App", "mitarbeiter", `schlank=${voll.schlank}`);
+    melde("INFO", P, "Rechte gleich: Ansichten der vollen App sind die Obermenge; schlank zeigt nur Tabs — Vergleich der Tab-Ziele mit den Ansichten", "mitarbeiter", `Tabs(schlank)=${an1.tabs.length} · Ansichten(voll)=${voll.menue.length}`);
+    await page.evaluate(() => localStorage.removeItem("v2:ma_schlank"));
   } finally { await s.schliessen(); }
 }
 
@@ -244,6 +264,7 @@ try {
     await punkt("archive_auf_abruf", archiv);
     await punkt("chat_bilanz", chat);
     await punkt("rest", rest);
+    await punkt("ma_schlank", maSchlank);
   }
 } finally { await ende(); }
 const z = (s) => ERGEBNIS.filter((e) => e.status === s).length;
