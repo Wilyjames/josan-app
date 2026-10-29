@@ -9,7 +9,7 @@ G.KONTO.verwaltung = "p-rolle-verwaltung@josan-test.invalid";
 const { sitzung, ende, knopf, meldungen, meldungText } = await import("../../retest354/tuer.mjs");
 const B = await import("../../retest354/buero.mjs");
 const uhr = new Date().toISOString().slice(11, 16).replace(":", "");
-const NAME = process.env.RETEST355_NAME || `RETEST 3.5.5 Neu-${uhr}`;
+const NAME = process.env.RETEST355_NAME || `RETEST 3.5.5 ${process.env.RETEST355_ROLLE === "master" ? "Master" : "Neu"}-${uhr}`;
 const ROLLE = process.env.RETEST355_ROLLE || "verwaltung"; const s = await sitzung(ROLLE); const { page } = s;
 const konsole = [], netz = [];
 page.on("console", (m) => { if (["error", "warning"].includes(m.type())) konsole.push(`${m.type()}: ${m.text().replace(/(eyJ[\w-]+\.[\w-]+\.[\w-]+)/g, "<token>").slice(0, 200)}`); });
@@ -44,7 +44,15 @@ try {
   const a = await anlegen(1); console.log("ANLEGEN 1:", JSON.stringify(a, null, 1));
   if (a.formularOffen) { await knopf(page, "Abbrechen", B.FORM).catch(() => {}); await page.waitForTimeout(500); }
   await page.reload({ waitUntil: "domcontentloaded" }); await page.waitForTimeout(3000); await stammOeffnen();
-  console.log("nach Neuladen: Zeilen mit Namen =", (await zeile()).length);
+  const nachNeuladen = await zeile(); console.log("nach Neuladen: Zeilen mit Namen =", nachNeuladen.length);
+  if (nachNeuladen.length && process.env.RETEST355_LOHN) {   // Stundenlohn nach dem Neuladen sichtbar? (Bearbeiten öffnen, lesen, Abbrechen — nichts speichern)
+    if (await B.zeileKnopf(page, nachNeuladen[0].key, "Bearbeiten")) {
+      await page.waitForSelector(B.FORM, { timeout: 10000 }); await page.waitForTimeout(800);
+      const lohn = await page.evaluate((f) => { const e = document.querySelector(f); const t = e ? (e.innerText || "").replace(/\s+/g, " ") : ""; const inp = e ? [...e.querySelectorAll("label")].map((l) => [(l.innerText || "").split("\n")[0].trim(), (l.querySelector("input") || {}).value]).filter((x) => /stundenlohn|soll tag|gilt ab/i.test(x[0])) : []; return { felder: inp, giltAb: /gilt ab/i.test(t) }; }, B.FORM);
+      console.log("LOHN nach Neuladen:", JSON.stringify(lohn));
+      await knopf(page, "Abbrechen", B.FORM).catch(() => {});
+    } else console.log("LOHN nach Neuladen: Bearbeiten an der Zeile fehlt");
+  }
   if (process.env.RETEST355_NUR_EINMAL) { console.log("(nur ein Anlegen)"); } else {
   const b = await anlegen(2); console.log("ANLEGEN 2 (gleicher Name):", JSON.stringify(b, null, 1));
   if (b.formularOffen) await knopf(page, "Abbrechen", B.FORM).catch(() => {});
