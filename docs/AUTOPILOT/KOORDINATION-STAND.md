@@ -99,6 +99,7 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 16:21Z:** **Zeitplan r359 (Inhaber-Entscheid):** alle r359-Zweige bis 17:00Z grün, Train `ext/train-r359` um 17:15Z, 8 Shards bis 17:40Z. r359 geht zwischen zwei F2-Gruppen nach Prod. K3-SPIEGEL-F2 geliefert (`9da5cb918`, reiner Skript-Zweig). Kreuzung PRÜFER-20/21 vollständig gelöst (PRÜFER-20 freigegeben). Kein Crossing — Fristen auf Zeitplan achten.
 - **Stand 16:02Z:**
   - **r359-Bau gestartet** (Inhaber-Auftrag), Basis `a87aea4a3` (r358). Kein Deploy, kein Schalter bis auf Weiteres (STOPP-Regel gilt fort).
   - **Kreuzung PRÜFER-20/21 bei `fix/storage-abmelden-leeren`** (beide haben es genommen) — **vom Koordinator selbst sofort gelöst**: bleibt bei PRÜFER-21, PRÜFER-20 gibt frei. Kein RELAIS-Eingriff nötig, bereits erledigt gesehen.
