@@ -23,7 +23,7 @@ export { ficheAendern };
 import { geschlosseneMonate } from "../abschluss/logic.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { bueroRepository } from "./buero.js";
-import { lohnRepository } from "./repository.js"; import { konditionFehler } from "./konditionen.js";
+import { lohnRepository } from "./repository.js"; import { konditionFehler, konditionSchluessel, konditionenNorm, konditionenAngewandt } from "./konditionen.js"; import { grundlohnAm } from "../../lib/lohn.js";
 
 // Die Felder der Büro-Fiche (Nachtrag 7, Inhaber 09:30Z) : Name, Personalnummer
 // (= DATEV-PNr., EXT-06-Prüfung), Telefon, Funktion im Büro (Freitext, Vorschlag
@@ -219,7 +219,19 @@ export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), ak
     await lohnRepository.konditionenSetzen({ kondition: { art: "grundlohn", mitarbeiterId: maId,
       wert: zahl(k.stundenlohn), gueltigAb: ab, ...(notiz ? { notiz } : {}) }, akteur, drole });
   await bueroRepository.konditionSetzen(maId, patch, akteur, String(ab).slice(0, 7));
-  return patch;
+  return { ...patch, gueltigAb: ab };   // K3-FIX-BUERO : der Schirm nennt das Gültig-ab im Toast
+}
+
+/** K3-FIX-BUERO (Staging 3.5.5, Koordinator #20 6485533599) : der Stundenlohn,
+ *  den das Formular zeigt. Gibt es eine künftige Version (ab dem ersten offenen
+ *  Lohnmonat gesetzt), die nächste davon mit ihrem `ab` ; sonst der heute
+ *  gültige Satz (`ab` null). Nur lesen — kein Monat wird berührt. */
+export function bueroStundenlohnAnzeige(sd, maId, heute = heuteIso(), liste = konditionenAngewandt()) {
+  const schl = maId ? konditionSchluessel({ art: "grundlohn", mitarbeiterId: maId }) : "";
+  const kuenftig = schl ? konditionenNorm(liste || []).filter((k) => konditionSchluessel(k) === schl && k.gueltigAb > heute)
+    .sort((a, b) => (a.gueltigAb < b.gueltigAb ? -1 : 1))[0] : null;
+  if (kuenftig) return { satz: Number(kuenftig.wert) || 0, ab: kuenftig.gueltigAb };
+  return { satz: maId ? grundlohnAm(sd, maId, heute) : 0, ab: null };
 }
 
 /** Einen Büro-MA anlegen — OHNE Konto, oder (8′) die Fiche eines Dispo-Profils
@@ -242,7 +254,7 @@ export async function bueroPersonAnlegen({ sd, id, felder = {}, k = null, profil
   const fehler = bueroFicheFehler(sd, id, f) || (k ? bueroKonditionFehler(k) : null);
   if (fehler) return { ok: false, fehler };
   const ab = istTag(f.eintritt) ? f.eintritt : heuteIso(); const darfK = !!k && darfBueroKonditionen(drole, schreibRechte); const kAb = darfK ? await bueroKonditionAb(ab) : ab; const vorFehler = darfK ? bueroGrundlohnVorpruefen(id, k, kAb) : null; if (vorFehler) return { ok: false, fehler: vorFehler };   // R355 (#25 6477110335) : die Konditionen ab dem ersten offenen Lohnmonat, erst geprüft, dann geschrieben
-  const waise = darfK ? await bueroWaiseFinden(sd, f.name, kAb) : null; if (waise) id = waise; const fiche = bueroFicheNeu(id, f, ab, profil ? profil.kontoId : null);   // R355 (4) : ein verwaister Grundlohn (Abbruch eines früheren Anlegens) wird wiederverwendet, nicht doppelt angelegt
+  const waise = darfK ? await bueroWaiseFinden(sd, f.name) : null; if (waise) id = waise; const fiche = bueroFicheNeu(id, f, ab, profil ? profil.kontoId : null);   // R355 (4) : ein verwaister Grundlohn (Abbruch eines früheren Anlegens) wird wiederverwendet, nicht doppelt angelegt
   let konditionen = null; if (darfK) try { konditionen = await bueroKonditionenSetzen({ maId: id, k, ab: kAb, akteur, drole, schreibRechte, notiz: bueroWaiseNotiz(f.name) }); } catch (e) { return { ok: false, fehler: tt(BUERO_NICHTS_ANGELEGT) + " " + (e && e.message ? e.message : String(e)) }; } await mutiere(ficheAnhaengen(fiche));   // R355 : die Konditionen VOR der Fiche — scheitern sie, ist nichts angelegt (kein halber Schreibvorgang)
   try { await logEreignis({ domaene: "stammdaten", aktion: "mitarbeiter_angelegt", ref: id,
     vorher: null, nachher: fiche.name, details: { id, einsatzbereich: "buero", kontoId: fiche.kontoId || null } }); } catch { /* journal */ }
@@ -411,9 +423,8 @@ export const darfGeloeschteSehen = (drole) => BUERO_WIEDERHERSTELLEN_ROLLEN.incl
 //  R355 (4) · 28.10.2026 — DIE VERWAISTE KONDITION (OFFEN BEI MIR 6477901614 ;
 //  Koordinator #25 6477917299). Bricht ein Anlegen nach dem Grundlohn ab, bleibt
 //  ein Grundlohn ohne Fiche (wirkungslos). Er trägt seit R355 die Notiz
-//  « Büro-Anlegen: <Name> » ; das nächste Anlegen mit demselben Namen — oder,
-//  bei einem Waisen ohne diese Notiz, mit demselben Ab-Datum — übernimmt seine
-//  mitarbeiterId : die Konditionen-Tür legt dieselbe Version nicht doppelt an
+//  « Büro-Anlegen: <Name> » ; das nächste Anlegen mit demselben Namen
+//  übernimmt seine mitarbeiterId : die Konditionen-Tür legt dieselbe Version nicht doppelt an
 //  (Serie + Tag), und das Lohn-Protokoll vermerkt es. Nie mehrdeutig : bei
 //  zwei Kandidaten wird nichts wiederverwendet.
 // ------------------------------------------------------------
@@ -421,14 +432,16 @@ export const BUERO_KONDITION_WIEDERVERWENDET = "buero_kondition_wiederverwendet"
 const WAISE_PRAEFIX = "Büro-Anlegen:";
 export const bueroWaiseNotiz = (name) => `${WAISE_PRAEFIX} ${clean(name)}`;
 
-export async function bueroWaiseFinden(sd, name, ab) {
+//  K3-FIX-BUERO (c) · 29.10.2026 (Koordinator #20 6485888791) : der Rückfall
+//  « ohne Notiz, gleiches Ab-Datum » ist gestrichen — er übernahm einen FREMDEN
+//  Grundlohn (anderer MA, nicht in `sd`) und überschrieb dessen Version. Ein
+//  Grundlohn ohne die Notiz « Büro-Anlegen: <Name> » ist nie eine Waise.
+export async function bueroWaiseFinden(sd, name) {
   let alle;
   try { alle = await lohnRepository.konditionen(); } catch { return null; }
   const ids = new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => String(m.id)));
   const waisen = (alle || []).filter((k) => k && k.art === "grundlohn" && !k.zurueckgenommen && clean(k.mitarbeiterId) && !ids.has(String(k.mitarbeiterId)));
   const eins = (liste) => { const s = [...new Set(liste.map((k) => String(k.mitarbeiterId)))]; return s.length === 1 ? s[0] : null; };
   const n = clean(name).toLowerCase();
-  const perName = n ? eins(waisen.filter((k) => String(k.notiz || "").trim().toLowerCase() === bueroWaiseNotiz(name).toLowerCase())) : null;
-  if (perName) return perName;
-  return eins(waisen.filter((k) => !String(k.notiz || "").startsWith(WAISE_PRAEFIX) && k.gueltigAb === ab));
+  return n ? eins(waisen.filter((k) => String(k.notiz || "").trim().toLowerCase() === bueroWaiseNotiz(name).toLowerCase())) : null;
 }

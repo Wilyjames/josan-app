@@ -55,6 +55,11 @@ const meldungen = (page) => page.evaluate((f) => ({
   alert: [...document.querySelectorAll(`${f} [role=alert]`)].map((e) => e.innerText.trim()).filter(Boolean),
   toasts: [...document.querySelectorAll("[data-testid=toast]")].map((e) => (e.innerText || "").replace(/\s+/g, " ").trim()),
   formOffen: !!document.querySelector(f) }), FORM);
+async function sammeln(page, ms) {   // ok-Toasts stehen 2600 ms (TOAST_MS) : während der Wartezeit einsammeln, nicht erst danach
+  const alle = new Set();
+  for (let t = 0; t < ms; t += 200) { for (const x of (await meldungen(page)).toasts) alle.add(x); await page.waitForTimeout(200); }
+  return [...alle];
+}
 async function bueroOeffnen(page) {
   if (!(await geh(page, "lohnauto"))) throw new Error("Menüeintrag Lohn fehlt");
   await page.waitForFunction(() => { const b = [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === "Büro"); if (b) b.click(); return !!b; }, null, { timeout: 30000 });
@@ -118,8 +123,8 @@ async function lauf() {
       await feld(page, /^Name/).fill(OLGA);
       await feld(page, "Telefon").fill("0171 555");
       await knopf(page, "Speichern", FORM);
-      await page.waitForTimeout(2500); await ruhig();
-      me = await meldungen(page);
+      const toasts2 = await sammeln(page, 2500); await ruhig();
+      me = { ...(await meldungen(page)), toasts: toasts2 };
       const r = await inSeite(page, "lohn", `
         const sd = await sdLesen();
         const a = await BP.bueroFicheAendern({ sd, maId: arg.id, felder: { eintritt: "2026-10-01", austritt: "2026-12-31" }, mutiere, drole });

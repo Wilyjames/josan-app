@@ -2,8 +2,8 @@
 //  R355 · 28.10.2026 — (4) DIE VERWAISTE KONDITION (OFFEN BEI MIR 6477901614 ;
 //  Koordinator #25 6477917299) : bricht das Anlegen nach dem Grundlohn ab
 //  (Netz zwischen Grundlohn und Soll), bleibt ein Grundlohn ohne Fiche. Er ist
-//  wirkungslos ; beim NÄCHSTEN Anlegen mit demselben Namen (oder, ohne
-//  Namen, demselben Ab-Datum, eindeutig) wird er erkannt und WIEDERVERWENDET
+//  wirkungslos ; beim NÄCHSTEN Anlegen mit demselben Namen (eindeutig ; seit
+//  K3-FIX-BUERO (c) kein Rückfall aufs Ab-Datum) wird er erkannt und WIEDERVERWENDET
 //  — dieselbe mitarbeiterId, keine zweite Version — und im Lohn-Protokoll
 //  vermerkt. Fixtures erfunden.
 // ============================================================

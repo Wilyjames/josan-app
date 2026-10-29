@@ -31,22 +31,22 @@ import { sGet } from "../../../lib/storage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { datevPnrEingabe } from "../../../lib/datevPersonalnr.js";
 import { verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
-import { grundlohnAm } from "../../../lib/lohn.js";
 import { bueroRepository, bueroSoll, BUERO_QK } from "../buero.js";
 import {
   siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfEinsatzbereich, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
-  bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, istAusgetreten, bueroPersonalListe, darfGeloeschteSehen,
+  bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, bueroStundenlohnAnzeige, istAusgetreten, bueroPersonalListe, darfGeloeschteSehen,
   DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
 } from "../bueroPersonal.js";
 
 const LEER = { name: "", tel: "", bueroFunktion: "", email: "", geburtstag: "", start: "", eintritt: "", austritt: "",
   datevPersonalnr: "", urlaubTage: "", nichtAbrechnen: false,
-  modus: "fix", fixgehalt: "", stundenlohn: "", stundenTag: "", stundenWoche: "", stundenMonat: "" };
+  modus: "fix", fixgehalt: "", stundenlohn: "", stundenlohnAb: "", stundenTag: "", stundenWoche: "", stundenMonat: "" };
 const FICHE = ["name", "tel", "bueroFunktion", "email", "geburtstag", "start", "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen"];
 const KOND = ["modus", "fixgehalt", "stundenTag", "stundenWoche", "stundenMonat"];
 const FUNKTIONS_VORSCHLAEGE = ["Lohnbuchhaltung", "Verwaltung", "Disposition", "Statistik", "Qualitätsmanagement", "Geschäftsführung", "Buchhaltung", "Empfang"];
 
 const tag = (iso) => (iso ? berlinDatum(iso) : "—");
+const giltAb = (ab, heute) => (ab && ab !== heute ? ` · ${tt("gilt ab")} ${tag(ab)}` : "");   // K3-FIX-BUERO : ein Satz ab dem ersten offenen Lohnmonat sagt, ab wann
 
 export default function BueroPersonal({ sd, drole, toast = null, mutiere = null, schreibRechte = null }) {
   const qc = useQueryClient();
@@ -82,12 +82,12 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
     if (!z) { setForm(LEER); setStart(LEER); setOffen("neu"); return; }
     const m = z.fiche || {};
     const k = (m.id && konfig[m.id]) || {};
-    const satz = m.id ? grundlohnAm(sd, m.id, heute) : 0;
+    const { satz, ab: satzAb } = bueroStundenlohnAnzeige(sd, m.id, heute);   // K3-FIX-BUERO : der heute gültige oder der nächste künftige Satz — nie leer, weil er erst ab dem ersten offenen Lohnmonat gilt
     const f = { ...LEER };
     for (const x of FICHE) if (m[x] != null) f[x] = m[x];
     f.name = z.name; f.email = z.email || m.email || ""; f.bueroFunktion = m.bueroFunktion || z.funktion || "";
     Object.assign(f, { modus: k.modus === "stunden" ? "stunden" : k.modus === "fix" ? "fix" : LEER.modus, fixgehalt: k.fixgehalt ?? "",
-      stundenlohn: satz > 0 ? String(satz) : "", stundenTag: k.stundenTag ?? "", stundenWoche: k.stundenWoche ?? "", stundenMonat: k.stundenMonat ?? "" });
+      stundenlohn: satz > 0 ? String(satz) : "", stundenlohnAb: satz > 0 && satzAb ? satzAb : "", stundenTag: k.stundenTag ?? "", stundenWoche: k.stundenWoche ?? "", stundenMonat: k.stundenMonat ?? "" });
     setForm(f); setStart(f); setOffen(z.key);
   };
   const set = (f) => (e) => setForm({ ...form,
@@ -119,15 +119,15 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
           k: konditionen && kGeaendert() ? kWerte() : null, mutiere, drole, akteur: wer, schreibRechte });
         if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
         if (r.hinweis) toast && toast(r.hinweis, "warn");
-        toast && toast(`✓ ${r.fiche.name} · ${tt("als Büro-Personal angelegt")}`);
+        toast && toast(`✓ ${r.fiche.name} · ${tt("als Büro-Personal angelegt")}${giltAb(r.konditionen && r.konditionen.gueltigAb, heute)}`);
       } else {
         if (darfFicheAendern(drole, fiche) && mutiere) {
           const r = await bueroFicheAendern({ sd, maId: fiche.id, felder: ficheFelder(), mutiere, drole, schreibRechte });
           if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
         }
-        if (konditionen && kGeaendert()) await bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
-          ab: form.eintritt && form.eintritt > heute ? form.eintritt : heute, akteur: wer, drole, schreibRechte });
-        toast && toast(`✓ ${form.name} · ${tt("gespeichert")}`);
+        const kr = konditionen && kGeaendert() ? await bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
+          ab: form.eintritt && form.eintritt > heute ? form.eintritt : heute, akteur: wer, drole, schreibRechte }) : null;
+        toast && toast(`✓ ${form.name} · ${tt("gespeichert")}${giltAb(kr && kr.gueltigAb, heute)}`);
       }
       // R355 : die Liste wird im finally aufgefrischt — auch im Fehlerfall (#25 6477110335)
       setOffen(null);
@@ -205,10 +205,10 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
               const m = z.fiche || {};
               const k = (m.id && konfig[m.id]) || null;
               const s = bueroSoll(k);
-              const std = m.id ? grundlohnAm(sd, m.id, heute) : 0;
+              const { satz: std, ab: stdAb } = bueroStundenlohnAnzeige(sd, m.id, heute);   // K3-FIX-BUERO : wie das Formular
               const kText = m.nichtAbrechnen ? tt("nicht über die App abgerechnet")
                 : k && k.modus === "fix" && +k.fixgehalt > 0 ? `${tt("Fixgehalt")} ${euro(+k.fixgehalt)}`
-                : std > 0 ? `${tt("Stundenlohn")} ${euro(+std)}/h` : "—";
+                : std > 0 ? `${tt("Stundenlohn")} ${euro(+std)}/h${giltAb(stdAb, heute)}` : "—";
               return (<tr key={z.key} data-buero-key={z.key}>
                 <td data-lbl={tt("Name")}><b>{z.name}</b>{z.profil && <span className="fns"> · {tt("Konto")}</span>}
                   {!z.fiche && <span className="fns"> · {tt("Fiche noch leer")}</span>}
@@ -256,7 +256,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
               </JosanWahl></label>
             {form.modus === "fix"
               ? <label>{tt("Fixgehalt (€/Monat)")}<input className="inp" inputMode="decimal" value={form.fixgehalt} disabled={!konditionen} onChange={set("fixgehalt")} /></label>
-              : <label>{tt("Stundenlohn (€/h)")}<input className="inp" inputMode="decimal" value={form.stundenlohn} disabled={!konditionen} onChange={set("stundenlohn")} /></label>}
+              : <label>{tt("Stundenlohn (€/h)")}<input className="inp" inputMode="decimal" value={form.stundenlohn} disabled={!konditionen} onChange={set("stundenlohn")} />{form.stundenlohnAb && <span className="hint" data-anker="lohn.buero-personal.satz-ab">{tt("gilt ab")} {tag(form.stundenlohnAb)}</span>}</label>}
             <label>{tt("Soll Tag (h)")}<input className="inp" inputMode="decimal" value={form.stundenTag} disabled={!konditionen} onChange={set("stundenTag")} /></label>
             <label>{tt("Soll Woche (h)")}<input className="inp" inputMode="decimal" value={form.stundenWoche} disabled={!konditionen} onChange={set("stundenWoche")} /></label>
             <label>{tt("Soll Monat (h)")}<input className="inp" inputMode="decimal" value={form.stundenMonat} disabled={!konditionen} onChange={set("stundenMonat")} /></label>
