@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 03:22Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 03:38Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -99,7 +99,11 @@ Letzter Lauf: 29.10.2026 03:22Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
-- **Prod gestoppt:** B1 (master legt Büro-MA mit Lohnfeldern an) ist auf `eb0bc4953` weiter **ROT** (R7 Nachlauf, #19 6486932924). Die Spur zeigt 19× PATCH app_state und 8× dokument_setzen, `stammdaten_fiche_schreiben` kommt nie. R7 macht Nachlauf 2 mit längerem Warten, K3-FIX-BUERO ist angesetzt ([#20 6486966642](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6486966642)).
+- **Prod gestoppt** (Stand 03:38Z):
+  - **B1 (a) master Büro-Anlegen:** K3-FIX-BUERO konnte die Ursache (A) lokal nicht nachstellen. Gebaut ist (B) als Rückfall: Die Fiche wird zuerst geschrieben, dazu kommen Meldung und Zeitlimit (`fix/r355-k3-buero` @ `7751b248a`, #20 6487159955). Vom Koordinator angenommen, vorbehaltlich PRÜFER-4 ([6487174362](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6487174362)).
+  - **Neu R1 Schritt 5:** Büro-Test zeigt 0 h / 0,00 €, obwohl alles validiert ist. Das übernimmt K3-FIX-BUERO als nächsten Auftrag (6487055393).
+  - **Neu Punkt 2/3 (Realtime → `dokSetzen`, fremde Dokumente):** **K3-FIX-DOK** `session_01CJuqpoZ4sf3HmMxzUjzbuf` auf `fix/r355-k3-dok`, gestartet 03:36Z (6487191374). Er arbeitet getrennt von K3-FIX-BUERO und stimmt sich mit ihm ab, das ist keine Kreuzung.
+  - Nachläufe auf `DWUcNFue`: R1 überwiegend grün, Stundenlohn mit „gilt ab“ ok (#19 6487032102). R5-Nachlauf auf #19 6487032715.
 
 ## Zeitplan 3.5.5
 - Staging 3.5.5 seit 01:03Z. Retest R1–R8 läuft, dann Inhaber-OK in der Deploy-Sitzung, dann Prod.
