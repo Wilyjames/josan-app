@@ -59,7 +59,8 @@
 //  jamais ouvert la période, il n'y a rien — et l'écran doit le dire, car se
 //  taire reste préférable à afficher zéro.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, istTeamModus } from "../../lib/storage.js";
+import { rechteGeladen, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { sortiereRentabilitaet } from "./logic.js";
@@ -221,8 +222,24 @@ export function lohnkostenAblegen(periodeKey, agregat) {
   if (p) { ABLAGE_IM_FLUG.set(p, { h, lauf }); lauf.finally(() => { if (ABLAGE_IM_FLUG.get(p)?.lauf === lauf) ABLAGE_IM_FLUG.delete(p); }); }
   return lauf;
 }
+// K4-LESEN-LOHN · 29.10.2026 — LESEN SCHREIBT NIE, AUCH NICHT IM STARTFENSTER.
+// Gemessen (src/__tests__/k4-lesen-schreibt-nie-lohnkosten.test.js) : master und
+// chefin STARTEN auf der Rentabilität ; ist `role_permissions` dann noch nicht
+// gelesen, urteilte `torWache("lohnkosten_ablage").still` nach dem Code-Standard
+// und der Dépôt schrieb sofort (state:lohnkosten + Verlauf). Im Team-Modus wartet
+// er deshalb auf die Tabelle und urteilt erst nach IHR. Kommt sie nicht (Frist,
+// Lesefehler, abgemeldet), wird NICHTS geschrieben und nichts als « versucht »
+// markiert : der nächste Anstoß fragt neu. Demo und lokaler Modus wie bisher.
+export const LOHNKOSTEN_RECHTE_FRIST_MS = 20000;
+const rechteDa = (frist) => new Promise((fertig) => {
+  if (rechteGeladen()) { fertig(true); return; }
+  let weg = () => {};
+  const uhr = setTimeout(() => { weg(); fertig(rechteGeladen()); }, frist);
+  weg = rechteAbonnieren(() => { if (rechteGeladen()) { clearTimeout(uhr); weg(); fertig(true); } });
+});
 async function lohnkostenAblegenEinmal(p, h, periodeKey, agregat) {
   if (p && ABLAGE_VERSUCHT.get(p) === h) return { geschrieben: false, grund: "auf dieser Seite schon versucht", fehler: null };
+  if (!DEMO && istTeamModus() && !(await rechteDa(LOHNKOSTEN_RECHTE_FRIST_MS))) return { geschrieben: false, grund: "Rechte noch nicht gelesen", fehler: null };
   try {
     const r = await lohnkostenRepository.hinterlegen(periodeKey, agregat);
     // R3.3 P2 : sauté sans trace (`still`) — l'écran garde son MOT, le motif de la garde.

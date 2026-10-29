@@ -52,9 +52,13 @@ describe("W4 — hatRecht", () => {
     expect(a.indexOf("lage")).toBe(DISPO_ALLOW.lohn.indexOf("lage"));
   });
 
-  it("schreibRollen lit `schreiben.<bereich>`, l'Administrator toujours dedans", () => {
+  // K4-LESEN-LOHN · 29.10.2026 (Koordinator #43, 11:30) : table lue = elle SEULE juge — l'Administrator
+  // n'est plus accolé d'office (Prod 3.5.5 : écriture d'ouverture refusée 403), et un droit absent de la table ne
+  // retombe plus sur le standard. Sans table, rien ne change.
+  it("schreibRollen lit `schreiben.<bereich>` — la table lue seule, sans Administrator d'office", () => {
     setRechteZeilen([{ rolle: "kraftstoff", permission: "schreiben.material" }]);
-    expect(schreibRollen("material", { material: ["lohn"] })).toEqual(["master", "kraftstoff"]);
+    expect(schreibRollen("material", { material: ["lohn"] })).toEqual(["kraftstoff"]);
+    expect(schreibRollen("plan", { plan: ["lohn"] })).toEqual([]);
     setRechteZeilen([]);
     expect(schreibRollen("material", { material: ["lohn"] })).toEqual(["master", "lohn"]);
   });
