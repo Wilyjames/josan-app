@@ -169,7 +169,15 @@ describe("K4-DUPLIKAT Nachtrag — der offene Kasten folgt seiner sid", () => {
 
   it("③ Quelltext : der Effekt in PlanEdit, addB/addForDay unverändert", () => {
     expect(APP).toContain("const[openBi,setOpenBi]=useState(null);const offenGemerkt=useRef({bi:null,sid:null});useEffect(()=>{const s=offenerKastenSchritt(offenGemerkt.current,openBi,week);offenGemerkt.current=s.gemerkt;if(s.setzen!=null)setOpenBi(s.setzen);},[week,openBi]);");
-    expect(APP).toContain("try{const idx=week.blocks.length;mut(w=>w.blocks.push(emptyBlock()));kastenAngelegt(idx);openKasten(idx);}");
+    // 29.10.2026 · K4 (Shard 3, r356) : K4-PLUS (1b4282fb9) a refait le corps de addB (verrou doppelklick) — on ne fige
+    // plus le texte de la geste ; on garde la PROPRIÉTÉ : le Nachtrag vit seul dans l'effet, les deux gestes ne le portent pas.
+    const koerper = (n) => { const i = APP.indexOf("  const " + n + "="); expect(i, n).toBeGreaterThan(-1); return APP.slice(i, APP.indexOf("\n  const ", i + 1)); };
+    for (const n of ["addB", "addForDay"]) {
+      const k = koerper(n);
+      expect(k, n + " ouvre toujours le Kasten neuf").toContain("openKasten(idx)");
+      expect(k, n + " ne porte pas le Nachtrag").not.toMatch(/offenerKasten|offenGemerkt|setOpenBi/);
+    }
+    expect(APP.split("offenerKastenSchritt(").length - 1, "un seul appel : l'effet de PlanEdit").toBe(1);
   });
 
   it("④ die Regel : ein gewählter Kasten bleibt, ein verschwundener bewegt nichts", async () => {
