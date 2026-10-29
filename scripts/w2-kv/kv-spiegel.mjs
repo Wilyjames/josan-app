@@ -46,14 +46,15 @@
 // La sortie ne porte que des comptes et des empreintes : aucune valeur, aucune
 // adresse. Le jeton (SUPABASE_ACCESS_TOKEN) ne s'imprime jamais.
 // =============================================================================
+import { KV_SPIEGEL } from "../../src/data/quellenRegister.js";
+
 const PRODUKTION = "uvtruhrykxkvjutbzkup";
 const STAGING = "sbiwnyrmfroabvnbjslj";
-export const DOMAENEN = ["dokumente", "praesenz", "dispoprofile", "dossiers", "kaskaden", "sentinelle", "zeitbefunde", "bestaetigungen",
-  "stammdaten", "lohnsaetze", "verwaltung",
-  // Lot 4 (2026102701xxxx)
-  "chat", "msgs", "dispomsgs", "lnanfragen", "akten", "ln", "qualis", "psaq", "wa", "notifstatus", "geo", "geoadr", "route", "dokumentationen", "lohnkonfig", "lohnabschluss", "lohnklaerung", "lohnkosten", "erinner", "koordination", "notation", "rechnreg", "rechnungzuordnung", "bareme", "dokumentregister", "dokumentregister_zeiger", "ist", "elkontrolle", "warueck", "hinweise", "verf", "fuelwk", "fuelreq", "tankbelegzuordnung", "antraege", "sonstige_antraege", "personalakte", "fuhrpark",
-  // Stufe C du DB-Agent (2026102700xxxx)
-  "unterkunft_entscheidungen", "material"];
+// 29.10.2026 (K3-SPIEGEL-F2, #36 6501398489) — LA LISTE VIENT DU REGISTRE, plus de liste à la main :
+// KV_SPIEGEL (src/data/quellenRegister.js, une ligne par migration kvs_*) = les domaines de
+// kv_spiegel_quellen (banc kv-spiegel-f2-domaenen-pglite : mêmes noms après toutes les migrations).
+// Les 61 domaines F2 (docs/schalter/f2.md) y sont ; un domaine hors registre reste « inconnu ».
+export const DOMAENEN = Object.freeze(Object.keys(KV_SPIEGEL));
 /** L'historique qu'on peut rejouer seul : domaine → (fonction du miroir historique, clé, parité). */
 export const HISTORIE = Object.freeze({ kaskaden: { funktion: "kvs_kaskaden", schluessel: "state:kaskade_journal", paritaet: "kvs_kaskaden_paritaet" } });
 // Parité seule, sans miroir (20261026231300) : le plan.
@@ -112,7 +113,7 @@ export function sqlFuer(geste, domaene, wert) {
     return `select public.${h.funktion}(null, a.value, a.version, a.key) as r
       from public.app_state a where a.key = '${h.schluessel}' and public.kv_spiegel_an('${domaene}')`;
   }
-  if (!DOMAENEN.includes(domaene)) throw new Error(`domaine inconnu : ${domaene}`);
+  if (!DOMAENEN.includes(domaene) || !/^[a-z][a-z0-9_]{0,39}$/.test(domaene)) throw new Error(`domaine inconnu : ${domaene}`);
   if (geste === "paritaet") return `select public.kv_spiegel_angleichen('${domaene}', false) as r`;
   if (geste === "vorschau") return `select q.domaene, q.schluessel, public.kv_spiegel_an(q.spiegel) as spiegel_an,
       public.kv4_paritaet(q.spiegel, q.tabelle, q.spec, q.schluessel, q.praefix) as p
@@ -144,9 +145,9 @@ async function main() {
     for (const d of liste) {
       try {
         const [z] = await sql(ref, sqlFuer("paritaet", d));
-        console.log(d.padEnd(13), JSON.stringify(NUR_PARITAET[d] ? z.r : z.r.paritaet));
+        console.log(d.padEnd(30), JSON.stringify(NUR_PARITAET[d] ? z.r : z.r.paritaet));
       } catch (e) {
-        console.log(d.padEnd(13), "nicht messbar :", String(e.message).slice(0, 160));
+        console.log(d.padEnd(30), "nicht messbar :", String(e.message).slice(0, 160));
       }
     }
     return;
