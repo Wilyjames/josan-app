@@ -33,6 +33,11 @@
 //     abgelaufen) oder ihr Lesen schlägt fehl (leere Zeilen) — auch für einen
 //     Schreiber 0 Schreibungen, 0 Warteschlange, 0 Verlauf, Bilanz ohneRecht +
 //     nichtGemessen ; kommt die Tabelle danach, schreibt dieser Durchgang nicht nach.
+//   ⑥ einsatzplaner (Prod : plan.write ohne schreiben.dateien ; v1-Rolle ohne
+//     Profil am Schirm, ROLLE_ZU_DROLE kennt sie nicht, die Tabelle verwirft ihre
+//     Zeilen) : kommt « einsatzplaner » als Profil an, startet der Durchgang nicht,
+//     vor wie nach der Tabelle, 0 Schreibungen (ROT ohne Fix, falls er schrieb :
+//     `wache.still` lässt ein Nicht-Profil durch, wie mitarbeiter in ①).
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
@@ -195,5 +200,21 @@ describe("K4-LESEN-DOKU · ein lesender Tab schreibt state:dokumente nie", () =>
       expect(M.S.ausstehendeSchreibungen(), ausgang).toHaveLength(0);
       expect(verlaufZeilen(), ausgang).toEqual([]);
     }
+  });
+
+  it("⑥ einsatzplaner laut Prod (plan.write ohne schreiben.dateien) : kein Durchgang, 0 Schreibungen", async () => {
+    await laden({ demo: false });
+    expect(PROD_ZEILEN.filter((z) => z.rolle === "einsatzplaner").map((z) => z.permission)).toEqual(["plan.write"]);
+    M.V.setVerlaufAkteur({ name: "Bank einsatzplaner", drole: "einsatzplaner" });
+    const lauf = durchgang("einsatzplaner");
+    await ruhe();
+    M.R.setRechteZeilen(prodTabelle());
+    const b = await lauf;
+    await ruhe();
+    expect(welt.schreib).toEqual([]);
+    expect(warteschlange()).toEqual([]);
+    expect(verlaufZeilen()).toEqual([]);
+    expect(M.P.darfPlanFolgen("einsatzplaner")).toBe(false);
+    expect(b.ohneRecht).toBe(true);
   });
 });
