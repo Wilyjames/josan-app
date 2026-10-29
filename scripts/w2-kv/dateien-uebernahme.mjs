@@ -58,7 +58,7 @@ export async function planen(zeile, { lesen, journalOk, pruefen = false }) {
   if (!dateiSchluessel(key)) return { key, aktion: "name_ungueltig" };
   if (!sha) return { key, aktion: "ohne_wert" };
   if (!pruefen && journalOk(key, sha)) return { key, aktion: "journal_ok", sha, bytes };
-  const da = await lesen(key);
+  const da = await lesen(key, sha);
   if (da != null && sha256(da) === sha) return { key, aktion: "schon_da", sha, bytes };
   return { key, aktion: da == null ? "neu" : "veraltet", sha, bytes };
 }
@@ -74,7 +74,7 @@ export function journalLesen(text) {
 /** Le passage entier, sur dépendances injectables (le banc les joue).
  *  standZeilen() : itérable asynchrone de { key, sha256, bytes } (kv_dateien_stand) ;
  *  kvWert(key) → texte de la valeur KV | null ;
- *  bucket : { lesen(name) → texte | null, ablegen(name, texte), kopieren(von, nach) } ;
+ *  bucket : { lesen(name, sha) → texte | null (sha : l'empreinte attendue, cache-buster), ablegen(name, texte), kopieren(von, nach) } ;
  *  journal : { zeilen, journalOk, schreiben(zeile) }. */
 export async function uebernahme({ standZeilen, kvWert, bucket, journal, ja = false, erwartet = null, pruefen = false,
   lauf = new Date().toISOString().replace(/[:.]/g, "-"), pauseMs = 0, schlafen = pause, log = () => {} }) {
@@ -106,7 +106,7 @@ export async function uebernahme({ standZeilen, kvWert, bucket, journal, ja = fa
         bericht.gesichert += 1;
       }
       await bucket.ablegen(p.key, text);
-      const relu = await bucket.lesen(p.key);
+      const relu = await bucket.lesen(p.key, p.sha);
       if (relu == null || sha256(relu) !== p.sha) throw new Error("relu ≠ déposé");
       journal.schreiben({ ...eintrag, aktion: "abgelegt" });
       bericht.abgelegt += 1;
@@ -186,8 +186,10 @@ export function restFuer(ref, schluessel) {
       return z ? z.value : null;
     },
     bucket: {
-      async lesen(name) {
-        const r = await fetch(objekt(name), { headers: kopf, signal: t() });
+      // S1 (29.10.2026, #36 6490580620) : le CDN sert l'ancien objet sous la même
+      // URL après une réécriture ; `cacheNonce=<empreinte attendue>` va à l'origine.
+      async lesen(name, sha) {
+        const r = await fetch(objekt(name) + (sha ? `?cacheNonce=${String(sha).slice(0, 16)}` : ""), { headers: kopf, signal: t() });
         if (r.status === 404 || r.status === 400) return null;   // Storage rend 400 « not_found » selon les versions
         if (!r.ok) throw new Error(`Storage lesen ${r.status}`);
         return await r.text();

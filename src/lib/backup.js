@@ -2098,7 +2098,7 @@ export async function quittierterAbbruch() {
 //  Best effort — une cloche restée ouverte ne défait pas un reset déjà fait.
 // ------------------------------------------------------------
 async function notifVorherLesen() {
-  try { return await sGet("state:notifv2", []); } catch { return []; }
+  try { if ((await import("../data/backendFlag.js")).kvAus("notifications")) return await (await import("../modules/notifications/repository.js")).notificationsRepository.meldungenVomTyp(); return await sGet("state:notifv2", []); } catch { return []; }   // E 29.10 : unter kvAus ist die Tabelle die Quelle
 }
 async function notifRueckzugNachziehen(vorher, was) {
   try {

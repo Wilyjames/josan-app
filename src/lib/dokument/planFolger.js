@@ -86,8 +86,10 @@ import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
 import { einmalJeTab } from "./einmalJeTab.js";
 import { isoDay } from "../dates.js";
-import { sKopf } from "../storage.js";
-import { hatRecht, rechteGeladen } from "../rechte.js";
+import { sKopf, DEMO, istTeamModus } from "../storage.js";
+import { hatRecht, rechteGeladen, rechteAbonnieren } from "../rechte.js";
+import { rechtOderStandard } from "../rechteSpeicher.js";
+import { SCHREIB_BEREICHE } from "../roles.js";
 import { koepfeFuerPlanFolger } from "./koepfe.js";
 import { nachfuehrenLetzte, dokumenteInvalidierungBuendeln } from "./ablage.js";
 import { normDokument } from "./objekt.js";
@@ -354,9 +356,35 @@ const kopfMarke = (k) => (k && typeof k === "object" && (k.v != null || k.am) ? 
  *  lohn relisaient 8 Mo à chaque démarrage pour un passage refusé. Droits pas encore lus, ou profil
  *  inconnu : comme avant. Le profil vient de `wer` (« drole|compte », App.jsx) — JAMAIS du profil par
  *  défaut de rechte.js, que l'application ne pose pas (hatRecht sans profil = refus pour tous). */
-export const darfPlanFolgen = (drole) => !rechteGeladen() || !String(drole || "").trim() || hatRecht("plan.write", String(drole).trim());
+export const darfPlanFolgen = (drole) => {
+  const d = String(drole || "").trim();
+  if (!rechteGeladen() || !d) return true;
+  // K4-LESEN-DOKU · 29.10.2026 : der Durchgang schreibt unter « dateien » (wache.still("nachfuehren")) ;
+  // ohne dieses Recht ist er ein reiner Leser und startet gar nicht (Prod-Abzug 85caef48e : materialwirtschaft).
+  return hatRecht("plan.write", d) && rechtOderStandard("schreiben.dateien", d, SCHREIB_BEREICHE.dateien.standard);
+};
 
-export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen } = {}) {
+// K4-LESEN-DOKU · 29.10.2026 — LESEN SCHREIBT NIE, AUCH NICHT IM STARTFENSTER.
+// Gemessen (src/__tests__/k4-lesen-schreibt-nie-dokumente.test.js) : App.jsx startet
+// den Durchgang, sobald der Plan da ist, ohne Pause ; war `role_permissions` dann
+// noch nicht gelesen, ließ `darfPlanFolgen` jedes Profil durch und `wache.still`
+// urteilte nach dem Code-Standard von « dateien » — verwaltung und lohn (laut
+// Prod-Tabelle ohne plan.write) schrieben die Geburten nach state:dokumente, der
+// Server antwortete 403. Im Team-Modus wartet der Durchgang deshalb auf die
+// Tabelle und urteilt erst dann. Kommt sie nicht (Lesefehler, abgemeldet, Frist
+// abgelaufen), wird NICHTS geschrieben : Bilanz `ohneRecht` + `nichtGemessen`
+// (keine Signatur, der nächste Anstoß versucht es neu). Demo und lokaler Modus
+// (nie eine Tabelle, kein Server) wie bisher.
+export const PLANFOLGER_RECHTE_FRIST_MS = 20000;
+const rechteDa = (frist) => new Promise((fertig) => {
+  if (rechteGeladen()) { fertig(true); return; }
+  let weg = () => {};
+  const uhr = setTimeout(() => { weg(); fertig(rechteGeladen()); }, Math.max(0, Number(frist) || 0));
+  weg = rechteAbonnieren(() => { if (rechteGeladen()) { clearTimeout(uhr); weg(); fertig(true); } });
+});
+
+export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS } = {}) {
+  if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true };
   if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null]))) : null;

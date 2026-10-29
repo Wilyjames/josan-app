@@ -35,7 +35,7 @@ import { useEffect, useMemo, useState } from "react"; import { einmalJeTab } fro
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { clean } from "../lib/format.js";
-import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, praesentierteEmpreinte } from "../lib/dokument/ablage.js";
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, praesentierteEmpreinte } from "../lib/dokument/ablage.js"; import { useEinDokument, vomServer } from "../lib/dokument/useEinDokument.js";   // EXT-28 D2 : la fiche et sa chaîne par einDokument (read_from["kvs:dokumente"] = tables), sinon le catalogue
 import { ausstehendeSchreibungen, frischGelesen, gelesenVersion, kontoAktuell } from "../lib/storage.js";
 import { versionsKette, refus } from "../lib/dokument/objekt.js";
 import { gabaritFuerDokument } from "../lib/dokument/gabarite.js";
@@ -117,14 +117,14 @@ export default function MaDokument({
   // `null` = PAS ENCORE LU ; `[]` = lu et vide. La distinction est tout le
   // n°450 : « ce document n'existe plus » affirmé sur une lecture qui n'a pas
   // eu lieu est un inconnu montré comme un fait.
-  const alle = Array.isArray(dokumente) ? dokumente : null;
+  const alle = Array.isArray(dokumente) ? dokumente : null; const ein = useEinDokument(clean(id), alle);   // EXT-28 D2 : null en kv (rien ne change)
 
   const dokument = useMemo(
-    () => (alle === null ? null : alle.find((d) => d && d.id === clean(id)) || null),
-    [alle, id]);
+    () => (vomServer(ein) ? ein.dokument : alle === null ? null : alle.find((d) => d && d.id === clean(id)) || null),
+    [alle, id, ein]);
   const kette = useMemo(
-    () => (alle === null || !dokument ? [] : versionsKette(alle, dokument.wurzel || dokument.id)),
-    [alle, dokument]);
+    () => (vomServer(ein) ? ein.kette : alle === null || !dokument ? [] : versionsKette(alle, dokument.wurzel || dokument.id)),
+    [alle, dokument, ein]);
   // Le gabarit se RECONSTRUIT par le modèle du document (`gabarite.js`) : un
   // champ `dokument.gabarit` n'existe sur aucun document rangé.
   const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]);

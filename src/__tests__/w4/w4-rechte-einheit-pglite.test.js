@@ -25,7 +25,7 @@ import {
 } from "../../lib/roles.js";
 import { rechteKatalog, ANSICHT_BRAUCHT } from "../../lib/rechteKatalog.js";
 import { setRechteZeilen, DROLE_ZU_ROLLE, KOPPLUNG_NIE } from "../../lib/rechteSpeicher.js";
-import { saatBlock, saatAusMigration, SERVER_VORHANDEN } from "../../../scripts/w4/rechte-saat.mjs";
+import { saatBlock, saatAusMigration, SERVER_VORHANDEN, saatFehlt, NACH_W4 } from "../../../scripts/w4/rechte-saat.mjs";
 
 const NEU = "20261028030000_w4_rechte_einheit.sql";
 const ENTSCHEID = "20261028030100_w4_rechte_inhaber_entscheide.sql";
@@ -92,6 +92,18 @@ const hatZeile = (rows, d, recht) => rows.some((r) => r.rolle === DROLE_ZU_ROLLE
 describe("W4 — eine Quelle für alle Rechte", () => {
   it("die Saat der Migration ist genau der Katalog des Codes", () => {
     expect(saatAusMigration()).toBe(saatBlock());
+  });
+
+  // 29.10.2026 · Koordinator #36 6494868053 : 030000 ist in Prod eingespielt und wird nie mehr geändert.
+  //  Ein Recht, das danach in den Katalog des Codes kommt (NACH_W4), hat seine Katalogzeile in SEINER
+  //  Migration. Das Gesetz bleibt : ein Recht des Codes ohne Saat in IRGENDEINER Migration ist rot.
+  it("jedes Recht des Codes hat eine Katalogzeile in irgendeiner Migration (nicht gelockert)", () => {
+    expect(saatFehlt()).toEqual([]);
+    expect(saatFehlt([{ recht: "sonder.ohne_jede_saat" }]), "ein Recht ohne Saat bleibt rot").toEqual(["sonder.ohne_jede_saat"]);
+    const ohneEigene = migrationsListe().filter((f) => !f.startsWith("20261031097010"))
+      .map((f) => fs.readFileSync(new URL("../../../supabase/migrations/" + f, import.meta.url), "utf8"));
+    expect(saatFehlt(undefined, ohneEigene), "ohne 097010 fehlt die Saat von sonder.papierkorb_lesen").toEqual(["sonder.papierkorb_lesen"]);
+    for (const r of NACH_W4) expect(saatAusMigration(), `${r} steht NICHT in der eingespielten 030000`).not.toContain(`'${r}'`);
   });
 
   it("① Alt = Neu, je Rolle und je Schlüssel (Surcharge der Stammdaten inklusive)", () => {

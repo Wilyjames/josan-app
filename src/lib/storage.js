@@ -708,7 +708,7 @@ export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "f
 //  Un autre appareil qui écrit entre-temps est refusé comme avant, dit comme
 //  avant, et sa valeur est préservée comme avant.
 // ============================================================
-const schreibSchlangen=new Map();async function dokumenteNachspielen(key,json,erw){const kol=()=>{const k=new Error("Kollision: "+key);k.kollision=true;return k;};let liste;try{liste=JSON.parse(json);}catch{liste=null;}if(!Array.isArray(liste))throw kol();const frisch=await window.storage.get(key,true);if(erw&&erw.v!=null&&frisch&&frisch.version!=null&&frisch.version!==erw.v)throw kol();let server;try{server=frisch&&frisch.value!=null?JSON.parse(frisch.value):[];}catch{throw kol();}const da=new Map((Array.isArray(server)?server:[]).filter((d)=>d&&d.id).map((d)=>[d.id,JSON.stringify(d)]));let v=frisch?frisch.version:null;for(const d of liste){if(!d||typeof d!=="object"||!d.id||da.get(d.id)===JSON.stringify(d))continue;const r=await window.storage.dokSetzen(key,d,v);if(!r||!r.ok)throw kol();v=r.version;}return{version:v};}export async function sEntfernen(rohKey,ids){const key=echteKey(rohKey);if(!SCHRUMPF_SCHLUESSEL.test(key))throw new Error("sEntfernen: "+key);const weg=[...new Set((ids||[]).filter(Boolean))];if(!weg.length)return{ok:true,entfernt:[]};if(DEMO||!istTeamModus()||typeof window.storage.entfernen!=="function"){const alt=await sGet(key,[]);await sSet(key,(Array.isArray(alt)?alt:[]).filter((d)=>!(d&&weg.includes(d.id))));return{ok:true,entfernt:weg};}return seriellSchreiben(key,async()=>{let r=null;for(let i=0;i<2&&!(r&&r.ok);i++){await sGet(key,[]);r=await window.storage.entfernen(key,weg,versionen.get(key));versionen.delete(key);}await sGet(key,[]);meldeSchreiben(key);if(!r||!r.ok){const k=new Error("Kollision: "+key);k.kollision=true;throw k;}return r;});}   // EXT-19 (3.5.2) : LA GESTE DE SUPPRESSION — seule porte qui retire des fiches de state:dokumente (RPC dokumente_entfernen, ids nommés) . La liste est relue ensuite. Les gestes qui l'emploient : lib/dokument/loeschGeste.js. dokumenteNachspielen : le rejeu de la file pour state:dokumente — FICHE PAR FICHE (dokument_setzen), les fiches qui diffèrent du serveur ; jamais la liste entière, jamais un retrait
+const schreibSchlangen=new Map();async function dokumenteNachspielen(key,json,erw){const kol=()=>{const k=new Error("Kollision: "+key);k.kollision=true;return k;};let liste;try{liste=JSON.parse(json);}catch{liste=null;}if(!Array.isArray(liste))throw kol();const frisch=await window.storage.get(key,true);if(erw&&erw.v!=null&&frisch&&frisch.version!=null&&frisch.version!==erw.v)throw kol();let server;try{server=frisch&&frisch.value!=null?JSON.parse(frisch.value):[];}catch{throw kol();}const da=new Map((Array.isArray(server)?server:[]).filter((d)=>d&&d.id).map((d)=>[d.id,JSON.stringify(d)]));let v=frisch?frisch.version:null,fiche=false;for(const d of liste){if(!d||typeof d!=="object"||!d.id||da.get(d.id)===JSON.stringify(d))continue;const r=await window.storage.dokSetzen(key,d,v);if(!r||!r.ok)throw kol();v=r.version;if(r.cas==="fiche")fiche=true;}return fiche?{version:v,cas:"fiche"}:{version:v};}export async function sEntfernen(rohKey,ids){const key=echteKey(rohKey);if(!SCHRUMPF_SCHLUESSEL.test(key))throw new Error("sEntfernen: "+key);const weg=[...new Set((ids||[]).filter(Boolean))];if(!weg.length)return{ok:true,entfernt:[]};if(DEMO||!istTeamModus()||typeof window.storage.entfernen!=="function"){const alt=await sGet(key,[]);await sSet(key,(Array.isArray(alt)?alt:[]).filter((d)=>!(d&&weg.includes(d.id))));return{ok:true,entfernt:weg};}return seriellSchreiben(key,async()=>{let r=null;for(let i=0;i<2&&!(r&&r.ok);i++){await sGet(key,[]);r=await window.storage.entfernen(key,weg,versionen.get(key));if(r&&r.grund==="kollision")kollisionMerken(key);versionen.delete(key);}await sGet(key,[]);meldeSchreiben(key);if(!r||!r.ok){const k=new Error("Kollision: "+key);k.kollision=true;throw k;}return r;});}   // EXT-19 (3.5.2) : LA GESTE DE SUPPRESSION — seule porte qui retire des fiches de state:dokumente (RPC dokumente_entfernen, ids nommés) . La liste est relue ensuite. Les gestes qui l'emploient : lib/dokument/loeschGeste.js. dokumenteNachspielen : le rejeu de la file pour state:dokumente — FICHE PAR FICHE (dokument_setzen), les fiches qui diffèrent du serveur ; jamais la liste entière, jamais un retrait
 function seriellSchreiben(key,fn){
   const vorher=schreibSchlangen.get(key)||Promise.resolve();
   const starten=()=>mitSchreibFrist(fn(),key),lauf=vorher.then(starten,starten);   // un échec précédent ne bloque jamais la file ; la BORNE est en fin de fichier
@@ -761,7 +761,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);const ent
       // dans le même onglet passent sans relire.
       versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);
       spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
-      spiegel(key,json);ausstandErledigt(key,json);}   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
+      spiegel(key,json);ausstandErledigt(key,json);if(r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
       // COLLISION ≠ hors ligne. Quelqu'un a écrit entre notre lecture et notre
       // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
@@ -1176,7 +1176,7 @@ export async function ausstandVerwerfen(key,grund,akteur){
  *
  *  Sans compte connu (mode local, banc sans auth, page d'avant ce jour),
  *  rien n'est marqué et rien n'est filtré — même doctrine que la file active. */
-export function verworfeneSchreibungen(){
+/** K3-FIX-BEISEITE · 29.10.2026 — ce que la file a mis de côté SEULE (refus de droit, `verweigertBeiseitelegen`) et que personne n'a encore vu : la Leiste le dit, avec la saisie (`json`) pour la copier. `beiseiteGesehen` éteint le mot, jamais l'entrée (elle reste au Papierkorb). */ const BEISEITE_GRUND="Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt"; export function beiseiteGelegteSchreibungen(){const id=kontoAngleichen();return Object.entries(korbLesen()).filter(([,v])=>v&&v.verworfenGrund===BEISEITE_GRUND&&v.gesehen!==true&&(!v.konto||!id||v.konto===id)).map(([key,v])=>({key,json:typeof v.json==="string"?v.json:null,ts:v.ts||null,verworfenAm:v.verworfenAm||null}));} export function beiseiteGesehen(key){const k={...korbLesen()};if(!k[key])return false;k[key]={...k[key],gesehen:true};const ok=korbSchreiben(k);if(ok)meldeSchreiben(key);return ok;} export function verworfeneSchreibungen(){
   const id=kontoAngleichen();
   return Object.entries(korbLesen())
     .filter(([,v])=>{const kt=v&&v.konto;return !kt||!id||kt===id;})
@@ -1206,7 +1206,7 @@ export async function ausstandWiederherstellen(key,akteur){
   // qui revient est celle qui était partie. (Même geste que `ausstandBestaetigen`
   // pour `erw` : on nomme ce qu'on écarte, au lieu de le taire.)
   const{verworfenAm,verworfenGrund,verworfenVon,...ohneKorb}=e;
-  void verworfenAm;void verworfenGrund;void verworfenVon;
+  void verworfenAm;void verworfenGrund;void verworfenVon;delete ohneKorb.gesehen;
   if(!ausstandSchreiben({...aktiv,[key]:ohneKorb}))
     return{ok:false,fehler:"Kein Platz in der Warteschlange — der Eintrag bleibt im Papierkorb"};
   const n={...korb};delete n[key];
@@ -1417,7 +1417,7 @@ async function ausstandSendenIntern(){
       // rien. Même geste que `sSet` quand l'écriture aboutit (ce chemin-ci ne
       // passe pas par lui).
       versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});if(MEM[key]!==undefined&&JSON.stringify(MEM[key])===gesendetJson)memVersion.set(key,versionen.get(key).v);
-      spiegelStandMerken(key,versionen.get(key));
+      spiegelStandMerken(key,versionen.get(key));if(r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}   // EXT-28 D2 : le rejeu écrit par le CAS de la fiche — relire la clé
       sitzungWiederDa();       // ce chemin ne passe PAS par sSet : sans ceci, une
                                // file repartie laissait le garde armé, et la mort
                                // SUIVANTE ne se serait plus dite (trouvé au banc).
@@ -1587,7 +1587,7 @@ async function mitWiederholung(key,fn,versuche=KOLLISION_VERSUCHE){   // R3.4 : 
   for(let i=0;i<versuche;i++){
     try{return await fn();}
     catch(e){
-      if(!istKollision(e)||i===versuche-1)throw e;
+      if(istKollision(e))kollisionMerken(key);if(!istKollision(e)||i===versuche-1)throw e;   // 29.10 Kollisions-Spur (lib/kollisionSpur.js) : le NOM de la clé seul, Schalter AUS = rien
       versionen.delete(key);
       // Petit décalage croissant : deux clients qui se percutent ne repartent
       // pas au même instant pour se percuter encore.
@@ -2211,10 +2211,10 @@ export function ueberschriebeneWerte(){
 async function verweigertBeiseitelegen(key,eintrag){
   const korb={...korbLesen()};
   korb[key]={...eintrag,verworfenAm:Date.now(),
-    verworfenGrund:"Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt",verworfenVon:null};
+    verworfenGrund:BEISEITE_GRUND,verworfenVon:null,gesehen:false};   /* K3-FIX-BEISEITE 29.10 : `gesehen:false` — chaque mise de côté se dit (OfflineLeiste), même la deuxième après « Wiederherstellen » */
   if(!korbSchreiben(korb))return"offen";
   const n={...ausstandLesen()};delete n[key];ausstandSchreiben(n);basisVergessen(key);
-  spurOhneWarten({aktion:"ausstand_automatisch_beiseitegelegt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},details:{ursache:"verweigert"}});
+  spurOhneWarten({aktion:"ausstand_automatisch_beiseitegelegt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},details:{ursache:"verweigert"}});meldeSchreiben(key);   // K3-FIX-BEISEITE : le bus réveille la Leiste et le pied du tiroir — la mise de côté n'est plus muette
   return"beiseitegelegt";
 }
 /** Règle SEULE une saisie que la file retenait. Rend « gesendet »,
@@ -2533,7 +2533,7 @@ function schreibQuittungAn(){try{return typeof localStorage!=="undefined"&&local
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { intentQuelleSetzen } from "./schreibIntent.js";
+import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre)
 async function quittungErledigt(key,e){
   if(!schreibQuittungAn()||!e||!e.intent||typeof window==="undefined"||!window.storage||typeof window.storage.quittung!=="function")return false;
   let q;try{q=await window.storage.quittung(e.intent);}catch{return false;}

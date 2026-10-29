@@ -72,8 +72,19 @@ export function dateiSchluessel(key) {
   return typeof key === "string" && SCHLUESSEL.test(key);
 }
 
-/** Le mode, ramené aux trois valeurs connues. */
-export function dateienModusAus(konfig) {
+/** La famille d'une clé de fichier : `file` ou `foto` (demo: compris), sinon null. */
+export function dateiFamilie(key) {
+  if (!dateiSchluessel(key)) return null;
+  return /^(demo:)?foto:/.test(key) ? "foto" : "file";
+}
+
+/** Le mode, ramené aux trois valeurs connues.
+ *  28.10.2026 · EXT-28 (#36, Frage 3 : Variante a) : avec une famille, le
+ *  schalter `dateien_<famille>` prime s'il est connu ; sinon `dateien` ; sinon
+ *  `kv`. Sans famille, la réponse d'avant, mot pour mot. */
+export function dateienModusAus(konfig, familie) {
+  const f = familie && konfig && konfig["dateien_" + familie];
+  if (DATEIEN_MODI.includes(f)) return f;
   const w = konfig && konfig.dateien;
   return DATEIEN_MODI.includes(w) ? w : "kv";
 }
@@ -125,9 +136,11 @@ export function dateienAnbinden(speicher, {
 } = {}) {
   if (!speicher || speicher.__dateien) return speicher;
   const orig = { get: speicher.get, getViele: speicher.getViele, set: speicher.set };
-  const m = () => { try { const w = modus(); return DATEIEN_MODI.includes(w) ? w : "kv"; } catch { return "kv"; } };
+  // EXT-28 : le mode se demande PAR CLÉ (`modus(key)` → celui de sa famille) ;
+  // un `modus` qui ignore la clé garde un seul mode pour tous, comme avant.
+  const m = (key) => { try { const w = modus(key); return DATEIEN_MODI.includes(w) ? w : "kv"; } catch { return "kv"; } };
   const zaehler = { ausBucket: 0, ausKv: 0, cacheTreffer: 0, signiert: 0, signierRunden: 0, abgelegt: 0, ablageFehler: 0, nachgeholt: 0 };
-  const urlCache = new Map();          // key → { url, bis }
+  const urlCache = new Map();          // key → { url, bis, sha } (sha : l'empreinte pour laquelle l'URL vaut ; S1, urlsFuer)
   const inhaltCache = new Map();       // sha256 → texte (ordre d'insertion = LRU)
   let cacheBytes = 0;
   const nachholen = new Set(lokalLesen(ls));
@@ -150,7 +163,7 @@ export function dateienAnbinden(speicher, {
         { upsert: true, contentType: "application/json" });
       if (error) throw error;
       zaehler.abgelegt += 1;
-      urlCache.delete(key);
+      urlCache.delete(key);                 // la prochaine lecture signe de nouveau : jeton neuf, l'origine (voir urlsFuer)
       if (nachholen.delete(key)) lokalSchreiben(ls, nachholen);
       return true;
     } catch (e) {
@@ -164,9 +177,10 @@ export function dateienAnbinden(speicher, {
   // Les dépôts en attente : relus au KV (la source), redéposés. Un seul passage à la fois.
   let nachholLauf = null;
   const nachholenLaufen = () => {
-    if (nachholLauf || !nachholen.size || m() === "kv") return nachholLauf;
+    if (nachholLauf || !nachholen.size || ![...nachholen].some((k) => m(k) !== "kv")) return nachholLauf;
     nachholLauf = (async () => {
       for (const key of [...nachholen]) {
+        if (m(key) === "kv") continue;                                       // famille repassée en kv : elle attend, comme avant
         let z;
         try { z = await orig.get.call(speicher, key, true); } catch { break; }   // toujours hors ligne : on réessaiera
         if (!z) { nachholen.delete(key); continue; }                           // la clé n'existe plus : rien à déposer
@@ -180,15 +194,21 @@ export function dateienAnbinden(speicher, {
   catch { /* pas de DOM */ }
 
   // Les URL signées qui manquent, EN UNE requête pour toutes les clés.
-  const urlsFuer = async (keys) => {
+  // S1 (29.10.2026, #36 6490580620) : une URL vaut pour UNE empreinte. Le CDN
+  // garde l'objet sous son jeton (cache-sonde.mjs sur Staging : même URL signée
+  // après réécriture = ancien contenu, cf-cache-status HIT, `cacheNonce` sans
+  // effet sur une URL signée ; un NOUVEAU jeton = MISS = contenu de l'origine).
+  // Quand l'empreinte du stand change, on signe de nouveau : le jeton change, le
+  // CDN va à l'origine. Les objets déjà déposés n'ont rien à refaire.
+  const urlsFuer = async (keys, st = {}) => {
     const t = jetzt();
-    const fehlt = keys.filter((k) => { const u = urlCache.get(k); return !u || u.bis - URL_RESERVE_MS <= t; });
+    const fehlt = keys.filter((k) => { const u = urlCache.get(k); return !u || u.bis - URL_RESERVE_MS <= t || (st[k] && u.sha !== st[k].sha256); });
     if (fehlt.length) {
       zaehler.signierRunden += 1;
       const { data, error } = await bucket().createSignedUrls(fehlt, URL_GUELTIG_S);
       if (error) throw error;
       for (const z of Array.isArray(data) ? data : []) {
-        if (z && z.path && z.signedUrl && !z.error) { urlCache.set(z.path, { url: z.signedUrl, bis: t + URL_GUELTIG_S * 1000 }); zaehler.signiert += 1; }
+        if (z && z.path && z.signedUrl && !z.error) { urlCache.set(z.path, { url: z.signedUrl, bis: t + URL_GUELTIG_S * 1000, sha: st[z.path] ? st[z.path].sha256 : null }); zaehler.signiert += 1; }
       }
     }
     const aus = {};
@@ -211,7 +231,7 @@ export function dateienAnbinden(speicher, {
     }
     if (zuHolen.length) {
       let urls = {};
-      try { urls = await urlsFuer(zuHolen); } catch { urls = {}; }
+      try { urls = await urlsFuer(zuHolen, st); } catch { urls = {}; }
       await inGruppen(zuHolen, async (k) => {
         const s = st[k];
         try {
@@ -241,7 +261,7 @@ export function dateienAnbinden(speicher, {
   };
 
   speicher.get = async function get(key, frisch, opts) {
-    if (m() !== "storage" || !dateiSchluessel(key)) return orig.get.call(speicher, key, frisch, opts);
+    if (!dateiSchluessel(key) || m(key) !== "storage") return orig.get.call(speicher, key, frisch, opts);
     let r;
     try { r = await imLos(key); } catch { zaehler.ausKv += 1; return orig.get.call(speicher, key, frisch, opts); }
     if (r.treffer[key]) return r.treffer[key];   // une ligne effacée (`null`) EXISTE et garde sa version : le CAS en dépend
@@ -252,9 +272,9 @@ export function dateienAnbinden(speicher, {
 
   speicher.getViele = async function getViele(keys, opts) {
     const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
-    const datei = m() === "storage" ? liste.filter(dateiSchluessel) : [];
+    const datei = liste.filter((k) => dateiSchluessel(k) && m(k) === "storage");
     if (!datei.length) return orig.getViele.call(speicher, keys, opts);
-    const rest = liste.filter((k) => !dateiSchluessel(k));
+    const rest = liste.filter((k) => !datei.includes(k));
     const aus = rest.length ? await orig.getViele.call(speicher, rest, opts) : {};
     let r;
     try { r = await ausBucket(datei, opts); } catch { r = null; }
@@ -266,7 +286,7 @@ export function dateienAnbinden(speicher, {
 
   speicher.set = async function set(key, value, erwartung) {
     const r = await orig.set.call(speicher, key, value, erwartung);
-    if (m() !== "kv" && dateiSchluessel(key)) {
+    if (dateiSchluessel(key) && m(key) !== "kv") {
       if (await ablegen(key, value)) nachholenLaufen();
     }
     return r;
@@ -274,7 +294,7 @@ export function dateienAnbinden(speicher, {
 
   Object.defineProperty(speicher, "__dateien", { value: true });
   Object.defineProperty(speicher, "dateienStatus", {
-    value: () => ({ modus: m(), ...zaehler, nachholen: nachholen.size, urlCache: urlCache.size, cacheBytes }),
+    value: () => ({ modus: m(), modi: { file: m("file:-"), foto: m("foto:-") }, ...zaehler, nachholen: nachholen.size, urlCache: urlCache.size, cacheBytes }),
   });
   Object.defineProperty(speicher, "dateienNachholen", { value: () => nachholenLaufen() });
   return speicher;

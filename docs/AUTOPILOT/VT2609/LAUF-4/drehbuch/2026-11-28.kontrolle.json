@@ -21877,7 +21877,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkosten",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/lohnkosten.js:180"
+      "clefQuelle": "src/modules/statistik/lohnkosten.js:181"
      },
      {
       "was": "état final",
@@ -21916,7 +21916,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkosten",
-      "clefQuelle": "src/modules/statistik/lohnkosten.js:180"
+      "clefQuelle": "src/modules/statistik/lohnkosten.js:181"
      },
      "endzustand": "l'agrégat du premier onglet reste ; la porte n'est pas dans sSeriell (mitWache), la collision n'est donc pas rejouée mais remontée, l'écran l'avale (.catch) et redépose à la prochaine ouverture, le dépôt étant idempotent"
     }

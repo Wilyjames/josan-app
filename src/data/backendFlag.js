@@ -15,7 +15,7 @@
 //  Cache mémoire best-effort, rafraîchi toutes les 5 minutes —
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
-import { DEMO } from "../lib/storage.js";
+import { DEMO } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
 import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js";   // 28.10 EXT-33 A04 : le cache suit la source
 
@@ -60,7 +60,7 @@ function ladeKonfig() {
       // rapprochement à la lecture suit l'état des copies serveur
       // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
       const { data, error, status } = await supabase.from("app_config")
-        .select("key,value").in("key", ["read_from", "kv_spiegel"]);
+        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur"]);   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture
       // n°339 — BALAYAGE DE FAMILLE : `error` n'était même pas destructuré.
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
@@ -69,7 +69,7 @@ function ladeKonfig() {
       if (error || !Array.isArray(data)) { konfigSetzen(null); return; }
       const zeile = (k) => data.find((z) => z && z.key === k);
       konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);
-      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null);
+      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null);
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   lesen();
@@ -233,8 +233,14 @@ export async function setzeReadFrom(domain, wert) {
  *  'kv' | 'dual' | 'storage' (`read_from.dateien`, lib/dateienSpeicher.js).
  *  Toute autre valeur, ou rien = 'kv' : le comportement d'aujourd'hui.
  *  En fin de fichier : backendFlag.js est cité par numéro de ligne. */
-export function dateienModus() {
+export function dateienModus(key) {
   ladeKonfig();
+  // EXT-28 (28.10.2026) : avec une clé, `dateien_file` / `dateien_foto` priment
+  // pour leur famille (lib/dateienSpeicher.js dateienModusAus) ; sans clé, ou
+  // schalter absent/inconnu : `dateien`, comme avant.
+  const fam = typeof key === "string" ? (/^(demo:)?foto:/.test(key) ? "foto" : /^(demo:)?file:/.test(key) ? "file" : null) : null;
+  const f = fam && konfig ? konfig["dateien_" + fam] : undefined;
+  if (f === "kv" || f === "dual" || f === "storage") return f;
   const w = konfig && konfig.dateien;
   return w === "dual" || w === "storage" ? w : "kv";
 }
@@ -252,3 +258,17 @@ export function chatBilanzServer() {
   ladeKonfig();
   return !!konfig && konfig["chat:bilanz"] === "server";
 }
+
+/** EXT Domänen E (29.10.2026, K3-DOMAENEN, #20 6492572997 ②) — SCHREIBEN JE
+ *  EINTRAG für dossiers / praesenz / lohnsaetze (rpc kv_eintraege_setzen,
+ *  migration 20261031070100, Muster docs/MUSTER-CAS-JE-EINTRAG.md).
+ *  Interrupteur `read_from["<domaine>:cas"] = "eintrag"`, ÉTEINT par défaut :
+ *  absent ou autre valeur = la clé entière comme aujourd'hui. Le serveur
+ *  relit le même interrupteur (kv_eintrag_cas_modus). */
+export function casJeEintrag(domain) {
+  ladeKonfig();
+  return !!konfig && konfig[domain + ":cas"] === "eintrag";
+}
+/** Banc : poser la carte `read_from` de CE navigateur comme si elle venait
+ *  d'être lue (la relecture d'app_config ne repart que toutes les 5 minutes). */
+export function _readFromFuerBank(neu) { geladen = true; konfigSetzen(neu || null); }

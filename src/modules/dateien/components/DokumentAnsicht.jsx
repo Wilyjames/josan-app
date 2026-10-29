@@ -114,7 +114,7 @@ import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
 import DokumentLeser from "../../../components/DokumentLeser.jsx";
 import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js";
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
-import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js";
+import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js";
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
 import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js";
 
@@ -233,7 +233,7 @@ const geraetText = (g) => (String(g || "").startsWith(GERAET_DES_SAKRA)
   ? tt(GERAET_DES_SAKRA) + String(g).slice(GERAET_DES_SAKRA.length) : String(g || ""));
 
 export default function DokumentAnsicht({
-  dokument, kette = [], gabarit, darfSchreiben = false, akteur = "",
+  dokument: dokumentVomHost, kette: ketteVomHost = [], gabarit, darfSchreiben = false, akteur = "",
   onVersion, onExport, onDrucken, onRueckgabe, onZustand, onNeueVersion,
   // 01.10.2026 . décision 21-57 n°26 — l archivage, qui RETIRE de la
   // circulation sans rien effacer :
@@ -324,7 +324,7 @@ export default function DokumentAnsicht({
   kundenDirekt = null,
   onSchliessen, toast,
 }) {
-  const [laeuft, setLaeuft] = useState(false);
+  const ein = useEinDokument(dokumentVomHost && dokumentVomHost.id, dokumentVomHost); const dokument = vomServer(ein) ? ein.dokument : dokumentVomHost; const kette = vomServer(ein) ? ein.kette : ketteVomHost; const [laeuft, setLaeuft] = useState(false);   // EXT-28 D2 : en tables, la fiche et sa chaîne du serveur ; sinon (kv, dual) ce que l'hôte passe
   const [refusText, setRefusText] = useState("");
   // Wortlaut 510 — le motif du geste « In der App unterschreiben » quand une
   // porte refuse : sous le bouton, en une phrase. `""` = rien à dire.
