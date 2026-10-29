@@ -1991,6 +1991,14 @@
     "20261031010100": [
       "funktion:dokument_lesen(p_id text, p_demo boolean)",
       "koerper:dokument_lesen(p_id text, p_demo boolean)"
+    ],
+    "20261031021000": [
+      "funktion:dokument_kette_lesen(p_wurzel text, p_demo boolean)",
+      "funktion:ext28_dokumente_lesemodus()",
+      "funktion:ext28_dokumente_spiegel_grund(p_key text)",
+      "koerper:dokument_kette_lesen(p_wurzel text, p_demo boolean)",
+      "koerper:ext28_dokumente_lesemodus()",
+      "koerper:ext28_dokumente_spiegel_grund(p_key text)"
     ]
   }
 }

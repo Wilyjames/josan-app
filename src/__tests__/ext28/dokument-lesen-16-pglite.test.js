@@ -96,6 +96,7 @@ describe("EXT-28 D2 · ① dokument_lesen = ce que chaque rôle lit aujourd'hui"
   it("la migration est là et rejouable", async () => {
     expect(migrationsListe()).toContain(NEU);
     await spielen(db, NEU);
+    await spielen(db, "20261031021000_ext28_d2_dokument_schalter.sql");   // D2 redéfinit dokument_lesen après 010100
   });
 
   for (const d of ROLLEN) {
@@ -114,6 +115,9 @@ describe("EXT-28 D2 · ① dokument_lesen = ce que chaque rôle lit aujourd'hui"
 describe("EXT-28 D2 · ② le miroir", () => {
   it("miroir allumé : même fiche que le KV, quelle = spiegel ; absente du miroir → KV", async () => {
     await q(`insert into public.app_config (key, value) values ('kv_spiegel', '{"dokumente":"an"}'::jsonb)
+             on conflict (key) do update set value = excluded.value`);
+    // D2 (20261031021000) : le miroir ne se lit que derrière read_from["kvs:dokumente"] = tables (Standard kv)
+    await q(`insert into public.app_config (key, value) values ('read_from', '{"kvs:dokumente":"tables"}'::jsonb)
              on conflict (key) do update set value = excluded.value`);
     await q("update public.app_state set value = $1, version = version + 1 where key = 'state:dokumente'", [JSON.stringify(DOKS)]);
     await q("select public.kv_spiegel_angleichen('dokumente', true)");
@@ -146,12 +150,12 @@ describe("EXT-28 D2 · ③ bords", () => {
     expect((await lesen(KONTO.master, null)).da).toBe(false);
   });
 
-  it("anon : refusé ; la fonction est STABLE et n'écrit rien", async () => {
+  it("anon : refusé ; la fonction n'écrit rien au KV (VOLATILE depuis D2 20261031021000 : dual note ses écarts)", async () => {
     await db.exec("set role anon");
     let e = null;
     try { await q("select public.dokument_lesen('dok-d2-a')"); } catch (x) { e = String(x.message); } finally { await db.exec("reset role"); }
     expect(e).toMatch(/permission denied/);
-    expect((await q("select provolatile v from pg_proc where proname = 'dokument_lesen'"))[0].v).toBe("s");
+    expect((await q("select provolatile v from pg_proc where proname = 'dokument_lesen'"))[0].v).toBe("v");
     const vor = (await q("select version, md5(value) h from public.app_state where key = 'state:dokumente'"))[0];
     await lesen(KONTO.master, "dok-d2-a");
     expect((await q("select version, md5(value) h from public.app_state where key = 'state:dokumente'"))[0]).toEqual(vor);

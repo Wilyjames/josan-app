@@ -35,6 +35,9 @@ export const VOLATILE_LESER = Object.freeze({
   // R3.5 (Koordinator, EXT-13) : la variante versionnée du même lecteur (20261029160300, VOLATILE comme lui).
   // Elle n'entre PAS dans LESE_RPCS : cette liste exige STABLE/IMMUTABLE (banc ①) ; un lecteur volatil se nomme ICI.
   kv_tabellen_lesen_versioniert: "wie kv_tabellen_lesen, mit Versionsabgleich: schreibt nur abgeleitete Lese-Tabellen (kv_lese_wert, kv_lese_teil, kv_lese_abweichungen) (20261029160300)",
+  // EXT-28 D2 (20261031021000) : ein Dokument bzw. seine Versionskette; im Modus dual notiert der Server Abweichungen.
+  dokument_lesen: "schreibt nur im Modus dual eine Abweichungsnotiz (kv_lese_abweichungen, ohne Wert) (EXT-28 D2, 20261031021000)",
+  dokument_kette_lesen: "wie dokument_lesen, für die Versionskette einer Wurzel (EXT-28 D2, 20261031021000)",
 });
 
 /** Edge-Funktionen: die Aktionen, die nur lesen. */
