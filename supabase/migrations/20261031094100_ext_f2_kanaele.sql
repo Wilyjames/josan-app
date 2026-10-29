@@ -1,6 +1,6 @@
 -- =============================================================================
 -- EXT Plan F2 (29.10.2026, K3-F2-PLANUNG, #20 6492896022) — Kanäle:
--- 4 app_state-Schlüssel ohne Spiegel, lesbar aus EINER Formtabelle.
+-- 3 app_state-Schlüssel ohne Spiegel, lesbar aus EINER Formtabelle.
 -- =============================================================================
 -- MUSTER (docs/EXT-DOMAENEN-EF.md §3, F2; wie hinweise 20261027020300 und
 -- material 20261027080000): eine Tabelle in Formgemeinschaft (quelle, teil,
@@ -25,13 +25,12 @@
 --
 
 -- ROLLBACK:
---   delete from public.kv_lese_quellen where domaene in ('chatindex', 'sakrakanal', 'lnklaerung', 'smart_bilanz');
---   delete from public.kv_spiegel_quellen where domaene in ('chatindex', 'sakrakanal', 'lnklaerung', 'smart_bilanz');
+--   delete from public.kv_lese_quellen where domaene in ('chatindex', 'sakrakanal', 'lnklaerung');
+--   delete from public.kv_spiegel_quellen where domaene in ('chatindex', 'sakrakanal', 'lnklaerung');
 --   select public.kv_spiegel_ausloeser_bauen(); select public.kv_lese_form_ausloeser_bauen();
 --   drop function if exists public.kvs_chatindex_paritaet(); drop function if exists public.kvs_chatindex(text, text, bigint, text);
 --   drop function if exists public.kvs_sakrakanal_paritaet(); drop function if exists public.kvs_sakrakanal(text, text, bigint, text);
 --   drop function if exists public.kvs_lnklaerung_paritaet(); drop function if exists public.kvs_lnklaerung(text, text, bigint, text);
---   drop function if exists public.kvs_smart_bilanz_paritaet(); drop function if exists public.kvs_smart_bilanz(text, text, bigint, text);
 --   delete from public.tabellen_klassen where tabelle = 'kanal_kv_eintraege';
 --   drop table if exists public.kanal_kv_eintraege;
 -- =============================================================================
@@ -56,8 +55,8 @@ create policy kanal_kv_eintraege_lesen on public.kanal_kv_eintraege for select t
 
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
   ('kanal_kv_eintraege', 'betrieb',
-   'EXT Plan F2 (29.10.2026, K3-F2-PLANUNG) : Kanäle en forme commune, une ligne par entree (state:chatindex, state:sakrakanal, state:lnklaerung, state:smart-bilanz). '
-   'La table suit les cles par le miroir (kv4_spiegeln) ; le KV reste l ecrivain et la source.',
+   'EXT Plan F2 (29.10.2026, K3-F2-PLANUNG) : Kanäle en forme commune, une ligne par entree (state:chatindex, state:sakrakanal, state:lnklaerung). '
+   'La classe suit les cles : les trois sont videes a la sortie d usine (KOMPLETT_LEEREN), la table part avec elles.',
    'state:chatindex')
 on conflict (tabelle) do update
   set klasse = excluded.klasse, begruendung = excluded.begruendung,
@@ -145,39 +144,20 @@ as $$
 $$;
 revoke all on function public.kvs_lnklaerung_paritaet() from public, anon, authenticated;
 
--- smart_bilanz : state:smart-bilanz → kanal_kv_eintraege
---   Form: { v: 1, wochen: [{ woche, file, ... }] } (smart/bilanzRepository.js), Identität = woche
-create or replace function public.kvs_smart_bilanz(p_alt text, p_neu text, p_version bigint, p_key text)
-returns jsonb
-language sql
-security definer
-set search_path = public, pg_temp
-as $$
-  select public.kv4_spiegeln('smart_bilanz', 'kanal_kv_eintraege',
-    '[{"teil": "wochen", "pfad": ["wochen"], "form": "liste", "id": "woche"}]'::jsonb,
-    p_alt, p_neu, p_version, p_key)
-$$;
-revoke all on function public.kvs_smart_bilanz(text, text, bigint, text) from public, anon, authenticated;
-
-create or replace function public.kvs_smart_bilanz_paritaet()
-returns jsonb
-language sql
-stable
-security definer
-set search_path = public, pg_temp
-as $$
-  select public.kv4_paritaet('smart_bilanz', 'kanal_kv_eintraege',
-    '[{"teil": "wochen", "pfad": ["wochen"], "form": "liste", "id": "woche"}]'::jsonb,
-    'state:smart-bilanz', false)
-$$;
-revoke all on function public.kvs_smart_bilanz_paritaet() from public, anon, authenticated;
-
 -- ③ das Spiegel-Register (aus, bis app_config.kv_spiegel.<d> = an) ---------------
-insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet) values
-  ('chatindex', 'state:chatindex', false, 'kvs_chatindex', 'kvs_chatindex_paritaet'),
-  ('sakrakanal', 'state:sakrakanal', false, 'kvs_sakrakanal', 'kvs_sakrakanal_paritaet'),
-  ('lnklaerung', 'state:lnklaerung', false, 'kvs_lnklaerung', 'kvs_lnklaerung_paritaet'),
-  ('smart_bilanz', 'state:smart-bilanz', false, 'kvs_smart_bilanz', 'kvs_smart_bilanz_paritaet')
+-- je Domäne eine Anweisung (s01-quellen-register ⑦ liest die erste Zeile jeder insert-Anweisung)
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('chatindex', 'state:chatindex', false, 'kvs_chatindex', 'kvs_chatindex_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('sakrakanal', 'state:sakrakanal', false, 'kvs_sakrakanal', 'kvs_sakrakanal_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('lnklaerung', 'state:lnklaerung', false, 'kvs_lnklaerung', 'kvs_lnklaerung_paritaet')
 on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
       funktion = excluded.funktion, paritaet = excluded.paritaet;
@@ -187,8 +167,7 @@ select public.kv_spiegel_ausloeser_bauen();
 insert into public.kv_lese_quellen (domaene, spiegel, schluessel, praefix, spec, zeilen, tabelle) values
   ('chatindex', 'chatindex', 'state:chatindex', false, '[{"teil": "", "pfad": [], "form": "wert"}]', 'kv4', 'kanal_kv_eintraege'),
   ('sakrakanal', 'sakrakanal', 'state:sakrakanal', false, '[{"teil": "messages", "pfad": ["messages"], "form": "liste"}]', 'kv4', 'kanal_kv_eintraege'),
-  ('lnklaerung', 'lnklaerung', 'state:lnklaerung', false, '[{"teil": "", "pfad": [], "form": "liste"}]', 'kv4', 'kanal_kv_eintraege'),
-  ('smart_bilanz', 'smart_bilanz', 'state:smart-bilanz', false, '[{"teil": "wochen", "pfad": ["wochen"], "form": "liste", "id": "woche"}]', 'kv4', 'kanal_kv_eintraege')
+  ('lnklaerung', 'lnklaerung', 'state:lnklaerung', false, '[{"teil": "", "pfad": [], "form": "liste"}]', 'kv4', 'kanal_kv_eintraege')
 on conflict (domaene) do update
   set spiegel = excluded.spiegel, schluessel = excluded.schluessel, praefix = excluded.praefix,
       spec = excluded.spec, zeilen = excluded.zeilen, tabelle = excluded.tabelle;

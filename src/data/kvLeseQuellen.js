@@ -149,7 +149,8 @@ export const KV_LESE_QUELLEN = Object.freeze({
     spec: [{ teil: "vorschlaege", pfad: ["vorschlaege"], form: "liste" }, { teil: "stand", pfad: ["stand"], form: "wert" }] },
   fahrgemeinschaften: { schluessel: "state:fahrgemeinschaften", spec: [L(["fahrgemeinschaften"])], zeilen: "kv4", tabelle: "fahrgemeinschaft_kv_eintraege", sperre: null },
   // --- K3-F2-PLANUNG (29.10.2026, #20 6492896022) : Plan F2, Lesequelle kv4, Schalter fehlt = kv ---------
-  //  Planung/Koordination (20261031094000) → planung_kv_eintraege ; Kanäle (20261031094100) → kanal_kv_eintraege
+  //  Planung/Koordination + smart-bilanz (20261031094000) → planung_kv_eintraege (referenz : die Schlüssel überleben die
+  //  Werksrückstellung) ; Kanäle (20261031094100) → kanal_kv_eintraege (betrieb : alle drei werden geleert)
   ketten: { schluessel: "state:ketten", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
   planungsfaelle: { schluessel: "state:planungsfaelle", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
   steuerfaelle: { schluessel: "state:steuerfaelle", spec: [{ teil: "faeden", pfad: ["faeden"], form: "objekt" }], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
@@ -164,7 +165,7 @@ export const KV_LESE_QUELLEN = Object.freeze({
   chatindex: { schluessel: "state:chatindex", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
   sakrakanal: { schluessel: "state:sakrakanal", spec: [{ teil: "messages", pfad: ["messages"], form: "liste" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
   lnklaerung: { schluessel: "state:lnklaerung", spec: [L([])], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
-  smart_bilanz: { schluessel: "state:smart-bilanz", spec: [{ teil: "wochen", pfad: ["wochen"], form: "liste", id: "woche" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  smart_bilanz: { schluessel: "state:smart-bilanz", spec: [{ teil: "wochen", pfad: ["wochen"], form: "liste", id: "woche" }], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
   // --- Ende K3-F2-PLANUNG ---
   // 29.10.2026 EXT Domänen F2 · K3-F2-STATISTIK (20261031093000) : Statistik/Projekte und QM in Formgemeinschaft
   statistik: { schluessel: "state:statistik", zeilen: "kv4", tabelle: "statistik_kv_eintraege", sperre: null,

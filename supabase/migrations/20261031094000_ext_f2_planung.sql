@@ -1,6 +1,6 @@
 -- =============================================================================
 -- EXT Plan F2 (29.10.2026, K3-F2-PLANUNG, #20 6492896022) — Planung/Koordination:
--- 8 app_state-Schlüssel ohne Spiegel, lesbar aus EINER Formtabelle.
+-- 9 app_state-Schlüssel ohne Spiegel, lesbar aus EINER Formtabelle.
 -- =============================================================================
 -- MUSTER (docs/EXT-DOMAENEN-EF.md §3, F2; wie hinweise 20261027020300 und
 -- material 20261027080000): eine Tabelle in Formgemeinschaft (quelle, teil,
@@ -20,8 +20,8 @@
 --
 
 -- ROLLBACK:
---   delete from public.kv_lese_quellen where domaene in ('ketten', 'planungsfaelle', 'steuerfaelle', 'lehren', 'finanzen', 'distanzmatrix', 'aufgabenerinnerung', 'aufgabenerinnerung_zurueck');
---   delete from public.kv_spiegel_quellen where domaene in ('ketten', 'planungsfaelle', 'steuerfaelle', 'lehren', 'finanzen', 'distanzmatrix', 'aufgabenerinnerung', 'aufgabenerinnerung_zurueck');
+--   delete from public.kv_lese_quellen where domaene in ('ketten', 'planungsfaelle', 'steuerfaelle', 'lehren', 'finanzen', 'distanzmatrix', 'aufgabenerinnerung', 'smart_bilanz', 'aufgabenerinnerung_zurueck');
+--   delete from public.kv_spiegel_quellen where domaene in ('ketten', 'planungsfaelle', 'steuerfaelle', 'lehren', 'finanzen', 'distanzmatrix', 'aufgabenerinnerung', 'smart_bilanz', 'aufgabenerinnerung_zurueck');
 --   select public.kv_spiegel_ausloeser_bauen(); select public.kv_lese_form_ausloeser_bauen();
 --   drop function if exists public.kvs_ketten_paritaet(); drop function if exists public.kvs_ketten(text, text, bigint, text);
 --   drop function if exists public.kvs_planungsfaelle_paritaet(); drop function if exists public.kvs_planungsfaelle(text, text, bigint, text);
@@ -30,6 +30,7 @@
 --   drop function if exists public.kvs_finanzen_paritaet(); drop function if exists public.kvs_finanzen(text, text, bigint, text);
 --   drop function if exists public.kvs_distanzmatrix_paritaet(); drop function if exists public.kvs_distanzmatrix(text, text, bigint, text);
 --   drop function if exists public.kvs_aufgabenerinnerung_paritaet(); drop function if exists public.kvs_aufgabenerinnerung(text, text, bigint, text);
+--   drop function if exists public.kvs_smart_bilanz_paritaet(); drop function if exists public.kvs_smart_bilanz(text, text, bigint, text);
 --   drop function if exists public.kvs_aufgabenerinnerung_zurueck_paritaet(); drop function if exists public.kvs_aufgabenerinnerung_zurueck(text, text, bigint, text);
 --   delete from public.tabellen_klassen where tabelle = 'planung_kv_eintraege';
 --   drop table if exists public.planung_kv_eintraege;
@@ -54,9 +55,9 @@ create policy planung_kv_eintraege_lesen on public.planung_kv_eintraege for sele
   using (public.app_state_lesbar(quelle));
 
 insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) values
-  ('planung_kv_eintraege', 'betrieb',
-   'EXT Plan F2 (29.10.2026, K3-F2-PLANUNG) : Planung/Koordination en forme commune, une ligne par entree (state:ketten, state:planungsfaelle, state:steuerfaelle, state:lehren, state:finanzen, state:distanzmatrix, state:aufgabenerinnerung, state:aufgabenerinnerung-zurueck). '
-   'La table suit les cles par le miroir (kv4_spiegeln) ; le KV reste l ecrivain et la source.',
+  ('planung_kv_eintraege', 'referenz',
+   'EXT Plan F2 (29.10.2026, K3-F2-PLANUNG) : Planung/Koordination en forme commune, une ligne par entree (state:ketten, state:planungsfaelle, state:steuerfaelle, state:lehren, state:finanzen, state:distanzmatrix, state:aufgabenerinnerung, state:smart-bilanz, state:aufgabenerinnerung-zurueck). '
+   'La classe suit les cles (garde wache2) : sept des neuf survivent a la sortie d usine (state:ketten ...) ; state:planungsfaelle est videe, ses lignes partent par le miroir avec la cle. Une table betrieb serait videe en entier alors que le KV garde ces cles.',
    'state:ketten')
 on conflict (tabelle) do update
   set klasse = excluded.klasse, begruendung = excluded.begruendung,
@@ -252,6 +253,33 @@ as $$
 $$;
 revoke all on function public.kvs_aufgabenerinnerung_paritaet() from public, anon, authenticated;
 
+-- smart_bilanz : state:smart-bilanz → planung_kv_eintraege
+--   Form: { v: 1, wochen: [{ woche, file, ... }] } (smart/bilanzRepository.js) — überlebt die Werksrückstellung wie die Planung, darum hier, Identität = woche
+create or replace function public.kvs_smart_bilanz(p_alt text, p_neu text, p_version bigint, p_key text)
+returns jsonb
+language sql
+security definer
+set search_path = public, pg_temp
+as $$
+  select public.kv4_spiegeln('smart_bilanz', 'planung_kv_eintraege',
+    '[{"teil": "wochen", "pfad": ["wochen"], "form": "liste", "id": "woche"}]'::jsonb,
+    p_alt, p_neu, p_version, p_key)
+$$;
+revoke all on function public.kvs_smart_bilanz(text, text, bigint, text) from public, anon, authenticated;
+
+create or replace function public.kvs_smart_bilanz_paritaet()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select public.kv4_paritaet('smart_bilanz', 'planung_kv_eintraege',
+    '[{"teil": "wochen", "pfad": ["wochen"], "form": "liste", "id": "woche"}]'::jsonb,
+    'state:smart-bilanz', false)
+$$;
+revoke all on function public.kvs_smart_bilanz_paritaet() from public, anon, authenticated;
+
 -- aufgabenerinnerung_zurueck : state:aufgabenerinnerung-zurueck → planung_kv_eintraege
 --   Form: { <aufgabeId>: "<Tag ISO>" } (todo/repository.js)
 create or replace function public.kvs_aufgabenerinnerung_zurueck(p_alt text, p_neu text, p_version bigint, p_key text)
@@ -280,15 +308,49 @@ $$;
 revoke all on function public.kvs_aufgabenerinnerung_zurueck_paritaet() from public, anon, authenticated;
 
 -- ③ das Spiegel-Register (aus, bis app_config.kv_spiegel.<d> = an) ---------------
-insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet) values
-  ('ketten', 'state:ketten', false, 'kvs_ketten', 'kvs_ketten_paritaet'),
-  ('planungsfaelle', 'state:planungsfaelle', false, 'kvs_planungsfaelle', 'kvs_planungsfaelle_paritaet'),
-  ('steuerfaelle', 'state:steuerfaelle', false, 'kvs_steuerfaelle', 'kvs_steuerfaelle_paritaet'),
-  ('lehren', 'state:lehren', false, 'kvs_lehren', 'kvs_lehren_paritaet'),
-  ('finanzen', 'state:finanzen', false, 'kvs_finanzen', 'kvs_finanzen_paritaet'),
-  ('distanzmatrix', 'state:distanzmatrix', false, 'kvs_distanzmatrix', 'kvs_distanzmatrix_paritaet'),
-  ('aufgabenerinnerung', 'state:aufgabenerinnerung', false, 'kvs_aufgabenerinnerung', 'kvs_aufgabenerinnerung_paritaet'),
-  ('aufgabenerinnerung_zurueck', 'state:aufgabenerinnerung-zurueck', false, 'kvs_aufgabenerinnerung_zurueck', 'kvs_aufgabenerinnerung_zurueck_paritaet')
+-- je Domäne eine Anweisung (s01-quellen-register ⑦ liest die erste Zeile jeder insert-Anweisung)
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('ketten', 'state:ketten', false, 'kvs_ketten', 'kvs_ketten_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('planungsfaelle', 'state:planungsfaelle', false, 'kvs_planungsfaelle', 'kvs_planungsfaelle_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('steuerfaelle', 'state:steuerfaelle', false, 'kvs_steuerfaelle', 'kvs_steuerfaelle_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('lehren', 'state:lehren', false, 'kvs_lehren', 'kvs_lehren_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('finanzen', 'state:finanzen', false, 'kvs_finanzen', 'kvs_finanzen_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('distanzmatrix', 'state:distanzmatrix', false, 'kvs_distanzmatrix', 'kvs_distanzmatrix_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('aufgabenerinnerung', 'state:aufgabenerinnerung', false, 'kvs_aufgabenerinnerung', 'kvs_aufgabenerinnerung_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('smart_bilanz', 'state:smart-bilanz', false, 'kvs_smart_bilanz', 'kvs_smart_bilanz_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('aufgabenerinnerung_zurueck', 'state:aufgabenerinnerung-zurueck', false, 'kvs_aufgabenerinnerung_zurueck', 'kvs_aufgabenerinnerung_zurueck_paritaet')
 on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
       funktion = excluded.funktion, paritaet = excluded.paritaet;
@@ -303,6 +365,7 @@ insert into public.kv_lese_quellen (domaene, spiegel, schluessel, praefix, spec,
   ('finanzen', 'finanzen', 'state:finanzen', false, '[{"teil": "rechnungen", "pfad": ["rechnungen"], "form": "liste"}, {"teil": "ausgaben", "pfad": ["ausgaben"], "form": "liste"}, {"teil": "kostenmodell", "pfad": ["kostenmodell"], "form": "liste"}, {"teil": "matpreise", "pfad": ["matpreise"], "form": "objekt"}, {"teil": "reglinks", "pfad": ["reglinks"], "form": "objekt"}, {"teil": "regZeit", "pfad": ["regZeit"], "form": "objekt"}]', 'kv4', 'planung_kv_eintraege'),
   ('distanzmatrix', 'distanzmatrix', 'state:distanzmatrix', false, '[{"teil": "eintraege", "pfad": ["eintraege"], "form": "objekt"}]', 'kv4', 'planung_kv_eintraege'),
   ('aufgabenerinnerung', 'aufgabenerinnerung', 'state:aufgabenerinnerung', false, '[{"teil": "", "pfad": [], "form": "objekt"}]', 'kv4', 'planung_kv_eintraege'),
+  ('smart_bilanz', 'smart_bilanz', 'state:smart-bilanz', false, '[{"teil": "wochen", "pfad": ["wochen"], "form": "liste", "id": "woche"}]', 'kv4', 'planung_kv_eintraege'),
   ('aufgabenerinnerung_zurueck', 'aufgabenerinnerung_zurueck', 'state:aufgabenerinnerung-zurueck', false, '[{"teil": "", "pfad": [], "form": "objekt"}]', 'kv4', 'planung_kv_eintraege')
 on conflict (domaene) do update
   set spiegel = excluded.spiegel, schluessel = excluded.schluessel, praefix = excluded.praefix,
