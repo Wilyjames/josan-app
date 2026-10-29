@@ -962,7 +962,7 @@ SUPABASE_SPEICHER.chatBilanz = async function chatBilanz(gruppen, mich, dedup) {
 // ============================================================
 //  29.10.2026 · KOLLISIONS-SPUR (Koordinator #20 6491754570) — le COMPTE des
 //  collisions par clé, sans valeur ni id : rpc kollision_zaehlen
-//  (20261030411000), qui plie les clés au serveur et ne fait rien tant que
+//  (20261031090000), qui plie les clés au serveur et ne fait rien tant que
 //  `app_config.kollision_spur` n'est pas 'an'. Appelé par lib/kollisionSpur.js
 //  seul, au plus une fois par minute, au plus 20 clés ; une erreur remonte à
 //  l'appelant, qui l'avale (fire-and-forget).

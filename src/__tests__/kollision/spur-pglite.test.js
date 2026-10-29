@@ -1,6 +1,6 @@
 // ============================================================
 //  KOLLISIONS-SPUR · SERVEUR (29.10.2026, K3-KOLLISION-SPUR ; Koordinator #20
-//  6491754570) — migration 20261030411000 sur une PGlite de TOUTES les
+//  6491754570) — migration 20261031090000 sur une PGlite de TOUTES les
 //  migrations :
 //   ① Schalter absent ou 'aus' : la RPC répond « aus » et n'écrit RIEN ;
 //   ② 'an' : chaque clé compte, PLIÉE au serveur comme scripts/kollision/
@@ -106,6 +106,7 @@ describe("Kollisions-Spur · Serveur", () => {
     expect(gesehen).toEqual([]);
     await expect(als("anon", () => q("select public.kollision_zaehlen(array['state:x'])"))).rejects.toThrow();
     expect((await als("service_role", () => q("select count(*)::int n from public.kv_kollision_zaehler")))[0].n).toBeGreaterThan(0);
+    await expect(als("service_role", () => q("insert into public.kv_kollision_zaehler values ('x', current_date, 1)"))).rejects.toThrow();   // service_role : SELECT seul
     // sans compte connecté : refus
     await expect(q("select public.kollision_zaehlen(array['state:x'])")).rejects.toThrow(/angemeldet/);
     expect(await q("select rolle, permission from public.role_permissions order by 1, 2")).toEqual(rechteVorher);

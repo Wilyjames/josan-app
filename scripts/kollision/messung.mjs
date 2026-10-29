@@ -146,7 +146,7 @@ export function abfragen(n = 7) {
       from (values ${EIGENE_TABELLEN.map(([t, s]) => `('${t}', '${s}')`).join(", ")}) t(tabelle, spalte)
       join information_schema.columns c on c.table_schema = 'public' and c.table_name = t.tabelle and c.column_name = t.spalte
       order by geaendert desc`,
-    // Kollisions-Spur (29.10, Migration 20261030411000) : der Zaehler der Kollisionen im laufenden Schreiben,
+    // Kollisions-Spur (29.10, Migration 20261031090000) : der Zaehler der Kollisionen im laufenden Schreiben,
     // schon im Server gefaltet. Vor der Migration : Fehler dieser einen Abfrage (spuren.zaehler_tabelle = false).
     zaehler: `select z.schluessel_gefaltet schluessel, z.tag, z.n::int n from public.kv_kollision_zaehler z
       where z.tag > (now() at time zone 'Europe/Berlin')::date - ${T} order by z.tag, z.n desc, z.schluessel_gefaltet`,

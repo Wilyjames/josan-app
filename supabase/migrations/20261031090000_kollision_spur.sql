@@ -1,6 +1,8 @@
 -- =============================================================================
 -- KOLLISIONS-SPUR (29.10.2026, K3-KOLLISION-SPUR ; Koordinator #20 6491754570,
 -- Vorschlag K3-STORAGE #36 6491728180 §5) — LE COMPTE DES COLLISIONS PAR CLÉ
+-- Vormals Nummer 20261030411000 (umnummeriert, Koordinator #36 6492491890 : nach
+-- den in Prod eingespielten 20261031010000/…010100 ; Bereich 0900xx).
 -- =============================================================================
 -- Un CAS sur app_state qui touche 0 ligne ne déclenche aucun trigger ; une RPC
 -- qui répond {ok:false, grund:'kollision'} n'écrit rien. Le client rejoue
@@ -9,8 +11,8 @@
 -- ont atteint une file d'attente. Cette migration pose le compteur, rien d'autre :
 --   · kv_kollision_zaehler (schluessel_gefaltet, tag, n) : le NOM PLIÉ de la
 --     clé, le jour (Europe/Berlin), le nombre. Ni valeur, ni auteur, ni uid.
---     RLS sans aucune policy : authenticated ne lit ni n'écrit ; lecture par
---     service_role (la mesure) ; écriture par la seule RPC.
+--     RLS sans aucune policy : authenticated ne lit ni n'écrit ; service_role
+--     n'a que SELECT (la mesure) ; écriture par la seule RPC.
 --   · kollision_schluessel_falten(text) : le pli de messung.mjs (FALTEN_SQL :
 --     plan:praesenz:<Woche>, chat:konv:<id>, file:<id>, foto:<id>, geo:<id>,
 --     geoadr:<id>, route:<id>, state:eventlog_<Tranche>, demo: à part), puis
@@ -40,7 +42,7 @@ create table if not exists public.kv_kollision_zaehler (
 );
 
 alter table public.kv_kollision_zaehler enable row level security;
-revoke all on table public.kv_kollision_zaehler from public, anon, authenticated;
+revoke all on table public.kv_kollision_zaehler from public, anon, authenticated, service_role;
 grant select on table public.kv_kollision_zaehler to service_role;
 
 create or replace function public.kollision_schluessel_falten(p_key text)
@@ -80,7 +82,7 @@ begin
 end;
 $$;
 
-revoke all on function public.kollision_schluessel_falten(text) from public, anon, authenticated;
+revoke all on function public.kollision_schluessel_falten(text) from public, anon, authenticated, service_role;
 
 create or replace function public.kollision_zaehlen(p_keys text[])
 returns jsonb

@@ -1983,6 +1983,23 @@
     "20261030391000": [
       "funktion:chat_ungelesen_tabellen(p_konv uuid[])",
       "koerper:chat_ungelesen_tabellen(p_konv uuid[])"
+    ],
+    "20261031090000": [
+      "constraint:kv_kollision_zaehler.kv_kollision_zaehler_n_check",
+      "constraint:kv_kollision_zaehler.kv_kollision_zaehler_pkey",
+      "constraint:kv_kollision_zaehler.kv_kollision_zaehler_schluessel_gefaltet_check",
+      "funktion:kollision_schluessel_falten(p_key text)",
+      "funktion:kollision_zaehlen(p_keys text[])",
+      "index:kv_kollision_zaehler_pkey",
+      "koerper:kollision_schluessel_falten(p_key text)",
+      "koerper:kollision_zaehlen(p_keys text[])",
+      "recht:kv_kollision_zaehler anon",
+      "recht:kv_kollision_zaehler authenticated",
+      "recht:kv_kollision_zaehler service_role",
+      "spalte:kv_kollision_zaehler.n",
+      "spalte:kv_kollision_zaehler.schluessel_gefaltet",
+      "spalte:kv_kollision_zaehler.tag",
+      "tabelle:kv_kollision_zaehler"
     ]
   }
 }
