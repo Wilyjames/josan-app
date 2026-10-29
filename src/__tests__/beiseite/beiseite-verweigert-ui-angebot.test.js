@@ -163,6 +163,13 @@ describe("③ beiseitegelegt — der Nutzer sieht es, und die Eingabe bleibt kop
     await S.ausstandSenden();
     expect(S.beiseiteGelegteSchreibungen().map((x) => x.key)).toEqual([KEY]);
   });
+  it("ein Eintrag von VOR dem Fix (ohne Marke `gesehen`) meldet sich auch — die 3 offenen in Prod", async () => {
+    lager.set("ausstand:papierkorb", JSON.stringify({ "state:notifv2": { json: "[]", ts: 1, verworfenAm: 2, verworfenVon: null,
+      verworfenGrund: "Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt" },
+      "state:x": { json: "1", verworfenVon: "Anna", verworfenGrund: "von Hand" } }));
+    const S = await import("../../lib/storage.js");
+    expect(S.beiseiteGelegteSchreibungen().map((x) => x.key), "von Hand Verworfenes zählt nicht").toEqual(["state:notifv2"]);
+  });
   it("die Leiste sagt es, auch online, und bietet « Kopieren »", () => {
     const LEISTE = readFileSync(fileURLToPath(new URL("../../components/OfflineLeiste.jsx", import.meta.url)), "utf8");
     expect(LEISTE).toContain("beiseiteGelegteSchreibungen");
