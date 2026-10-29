@@ -356,4 +356,22 @@ Vorbedingung: `read_from.dateien_file = dual` auf Staging grün (Retest 16/16, P
 - **Gemessen:** Die Boot-Bank zählt `datei_n` (Anfragen an `file:`, `kv_dateien_stand` und `/storage/v1/` bis „bedienbar“). In beiden Modi ist der Wert 0, bei gleicher Zahl Supabase-Anfragen.
 - **Im Code:** Anschläge (`MaAnschlaege`, `SchwarzesBrett`) und Glocke (`NotificationCenter`) lesen die Datei erst beim Klick. Vorschaubilder laden nur Material (`MaterialMaBereich`) und LN-Postfach (`LnPostfach`), und zwar erst beim Öffnen dieser Ansichten.
 
+**Messung 29.10.2026 (Boot-Bank, lokal, Median aus 5 je Lauf, zwei Läufe je Modus abwechselnd):**
+
+| Kaltstart „bedienbar“ (ms) | dual | storage | Δ |
+|---|---|---|---|
+| master desktop | 3617 / 3705 | 3662 / 3620 | −20 |
+| mitarbeiter desktop | 3609 / 3587 | 3596 / 3594 | −3 |
+| master 390 | 3524 / 3581 | 3648 / 3519 | +31 |
+| mitarbeiter 390 | 4271 / 4293 | 4308 / 4215 | −20 |
+
+| Warmstart 390 „bedienbar“ (ms) | kv | storage | Δ |
+|---|---|---|---|
+| mitarbeiter sw | 2419 / 2379 | 2389 / 2452 | +22 |
+| mitarbeiter http | 2437 / 2367 | 2518 / 2509 | +112 |
+| master sw | 2409 / 2331 | 2384 / 2504 | +74 |
+| master http | 2396 / 2443 | 2485 / 2386 | +16 |
+
+In allen Läufen: gleiche Zahl Supabase-Anfragen und KB je Rolle, `datei_n` = 0 (96 Kalt-, 80 Warm-Datensätze), 0 Fehler, alle Warm-Mediane ≤ 3000 ms. Die Streuung zweier Läufe **desselben** Modus reicht bis 120 ms; alle Δ liegen darin. Bis „bedienbar“ läuft in beiden Modi derselbe Code (kein `file:`-Zugriff), ein echter Unterschied ist daher nicht zu erwarten. Ein erster Lauf mit parallel laufenden Bänken (master desktop +659 ms) ist verworfen. Empfehlung: Schritt 2 auf ruhiger Maschine wiederholen.
+
 Im Modus `storage` ändert sich nur das Öffnen einer Datei: eine Abfrage `kv_dateien_stand` und eine Signatur je Los (16 ms) statt einer KV-Zeile, danach der Abruf vom CDN. Ansichten mit vielen Vorschaubildern (Material, LN) sind deshalb die Stelle, die nach dem Umschalten in der Stichprobe (Schritt 5) einmal zu öffnen ist.
