@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 01:07Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 01:23Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -75,6 +75,17 @@ Letzter Lauf: 29.10.2026 01:07Z. Keine Secrets in dieser Datei.
 ## Shards 3.5.5 (Stand 00:34Z)
 - 2/3/8 grün auf `e170be4cc`. 4/5/7 grün auf `d6e4528ae` (lokal). Die Fixes für 1 und 6 sind in `696731392`, ein Neulauf von 1/6 ist auf GitHub nicht belegt.
 - Migrationen (Ersatz, 6484400944), **11** in Deploy-Reihenfolge: 311000, 340000, 350000, 350100, 360100, 390000, 390100, 390200, 391000, 400000, 400100 (Präfix `20261030`).
+
+## Retest 3.5.5 auf Staging `96462dfc0` (Stand 01:23Z)
+- R1, R2, R4 und R8 haben den Auto-Start verpasst. Ersatz hat sie um 01:12Z angestoßen ([#20 6485091616](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6485091616)).
+- Berichte auf #19, alle mit Build `index-WJnUQkjn` geprüft: R1 lohn (01:16Z), R3 MA/PTR (01:18Z), R5 Papierkorb (01:18Z), R6 Lesen schreibt nie (01:16Z), R7 Schalter (01:21Z), R8 Sicht (01:16Z). **Es fehlen R2 und R4.**
+- `schnell-pruefen` grün: 15 Rollen, 0× 42501, 0× http≥400 (#19 6485076261).
+- Freigaben des Koordinators, nur VT2609-Testdaten:
+  - R1 darf den Monat 2026-10 Büro wieder öffnen (6485183426).
+  - R4 legt KW 45 an, danach läuft R5 nochmal (6485208768).
+  - R8 prüft das Dossier mit einer anderen Rolle (6485187673).
+  - R7 klärt „Anlegen“, die Zeile fehlt, möglicherweise ein stilles Scheitern, vor Prod (6485248734).
+- MA-Boot auf Staging: warm mit `ma_schlank` AN langsamer als AUS. K3-BOOT baut einen Fix-Zweig, der **nicht** in den Train kommt ([#35 6485009356](https://github.com/Wilyjames/josan-app/pull/35#issuecomment-6485009356)).
 
 ## Train
 - `ext/train-r355` @ **`96462dfc0`** (00:46Z: 4 Kontroll-Tagesdateien, kein App-Code) ← `35195cdd2` (eine Testdatei) ← `696731392` ← `d6e4528ae` ← Schluss-Kopf `e170be4cc`. Weiter 11 Migrationen. = FERTIG = Staging. Bis 01:06Z kein Push von Konto 2.
