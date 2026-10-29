@@ -99,6 +99,11 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 22:38Z:**
+  - **Backfill-Vorfall läuft geregelt:** K4-BACKFILL-SICHER (Phase-1-Schutz) und Wiederherstellungs-Skript parallel, beide Basis `c19dd136e`, MA-Oberfläche pausiert.
+  - **Fast-Kreuzung K3/K4 vermieden:** Beide sollten zeitweise `perf/ma-weg-direkt` bauen (kleiner MA-Schritt). Inhaber korrigierte: Punkt geht an **Konto 3** (K3-MA-SCHRITT = K3-SPIEGEL-F2-Sitzung). K4 hatte nichts gepusht, lokalen Zweig gelöscht — **kein echter Konflikt entstanden**, saubere Übergabe inkl. Vorarbeit-Hinweis (`feat/ma-oberflaeche` @ `4e108e481`).
+  - **r362 angelegt** von `ext/train-r361` (`29d46975c`), K3-TRAIN mergt nur GRÜN-Urteile.
+  - Kein RELAIS-Eingriff nötig, alles selbst erkannt/korrigiert.
 - **Stand 22:25Z:** **WICHTIGER BEFUND (Konto 4, Staging-Datenverlust, Prod unberührt):** backfill v12 Phase 1 hat auf Staging `schichten` von 1974 auf 350 reduziert (`altFormatBereinigt 1624`), `zuweisungen` 1→367. Prod unberührt (schichten 420, 5 Wochen). **Inhaber-Entscheid:** (1) Staging via `event_log`-Rekonstruktion wiederherstellen, Ausführung erst nach PRÜFER-GRÜN und Inhaber-OK; (2) Phase-1-Bug fixen (Schutz: verweigert unter `planung≠kv`, kein Default „alle") und nur mit OK auf Prod. Vorrang vor MA-Oberfläche. Beide Schritte sauber mit Inhaber-OK abgesichert, kein Crossing.
 - **Stand 22:08Z:** Weiter ruhig, keine neuen Kommentare. Kein Crossing.
 - **Stand 21:50Z:** Weiter ruhig seit r360-Deploy (19:54Z), keine neuen Kommentare seit 21:33Z. Kein Crossing.
