@@ -1,4 +1,4 @@
-# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 19:30Z
+# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 20:55Z
 
 Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
 Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
@@ -69,28 +69,28 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 - Eine Kreuzung entscheidet das **frühere „Ich nehme“**.
 - Nach einem ROT prüft derselbe Prüfer das Delta plus die festen Wachen.
 
-## 3. Prod-Stand jetzt (16:21Z, Wache des Deploy-Agenten)
-- **Release r358** `a87aea4a3` (`index-BYZVY9vT`), live seit **15:33Z**. Staging hat denselben Stand.
+## 3. Prod-Stand jetzt (20:52Z, Wache des Deploy-Agenten)
+- **Release r360** `c19dd136e` (`index-BWvufCRE`), **live seit etwa 19:54Z**. Es enthält r359 `401d07651`, das nie allein in Prod war (Entscheid des Inhabers „allons au r360“).
+  - Migration `20261031099300_kv4_leeres_objekt.sql` ist eingespielt. Rollback: alte Definition aus `20261027010000`, Z. 77–145.
+  - Edge Function `backfill` Version 12 liegt im Repo, ist aber **noch nicht ausgerollt**. Der Deploy rollt sie gerade aus: Staging, dann Prod mit OK.
+  - Egress auf Staging (master, 5 min Leerlauf): **0,28 MB/min, vorher 1,03 MB/min mit r358 (−73 %)**. Die Köpfe-RPC fällt im Leerlauf weg.
+  - Boot bleibt bei etwa 19,8 MB: genau 1 volle Lesung `state:dokumente` (11,9 MB), 1× Köpfe-Stand (3,88 MB), dazu nur Versionsabfragen.
 - **Schalter:**
 
 | Schalter | Stand |
 |---|---|
 | `kollision_spur` | an |
-| `kv_spiegel.monatsabschluss` | an (spiegel + form) |
-| `read_from.lohnsaetze` | **dual** |
-| `notifications:kv` | **aus**, seit 15:42Z, OK des Inhabers |
-| `read_from.verlauf` | **dual** |
+| `kv_spiegel.monatsabschluss` | an |
+| `read_from.lohnsaetze` | dual |
+| `notifications:kv` | aus (seit 15:42Z) |
+| `read_from.verlauf` | dual |
+| F2-Spiegel Gruppen 1–7 | an (Lesen weiter kv/dual) |
 
-- **notifications:kv aus**, gemessen: 10 min mit 0 KV-Schreibungen. Die 15 Rollen ergeben EXIT 0, kein 42501, kein pageerror.
-  - Geblockt ist nur `glocke_zurueckziehen`. Das ist gewollt (PRÜFER-17): Unter „aus“ räumen die Glocken-Wächter Waisen auf. Das ist eine benannte Ausnahme von „Lesen schreibt nie“.
-  - 2× gab es einen vorübergehenden 502 auf Assets. Danach 3/3 mit 200. Der Deploy beobachtet das.
-- **Verlauf übernommen**, OK des Inhabers in der Deploy-Sitzung:
-  - Staging: 55 neu.
-  - Prod: 185 neu, danach `verlauf-pruefen` = **GLEICH** (luecke 0, tab_doppelt 0).
-  - Sicherung vorher in der DB: `sicherung.eventlog_kv_20261029`. Eigenes Schema, revoke all, RLS an, 0 Grants. Prod hat 109 Zeilen, Staging 75, Prüfsumme gleich.
-  - **Die Sicherung bleibt, bis der Inhaber entscheidet.**
-- `role_permissions` **1832**. Dokumente **732/732**, fehlt 0. Parität aller Spiegel-Domänen 0. conf2/conf abw 0.
-- **Frühere Trains:** r356 `c0f9c6a22`, r357 `c7e0a2b6c` (13:29Z), r358 `a87aea4a3`.
+- **F2-Gruppen 1–7** sind auf Prod an, Parität 0. `nichtkonformitaeten` ist nach der Migration mit drin.
+  - **Gruppe 8 (`lohn_buero`) wartet** laut Runbook, bis 1–7 **24 h ohne Abweichung** stehen, also frühestens 30.10. abends.
+- **Verlauf** übernommen, GLEICH. Sicherung `sicherung.eventlog_kv_20261029` (Prod 109, Staging 75 Zeilen) **bleibt bis 28.11.2026**, danach fragt der Deploy den Inhaber.
+- `role_permissions` 1832, Dokumente 732/732, Parität aller Domänen 0.
+- **Trains:** r356 `c0f9c6a22`, r357 `c7e0a2b6c`, r358 `a87aea4a3`, (r359 `401d07651` nur Staging), **r360 `c19dd136e` Prod**.
 
 ## 4. Was gerade läuft
 ### 4.1 F2: Spiegel der 61 F2-Domänen (8 Gruppen)
@@ -113,56 +113,34 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
   - Etwa 15–20 min je Gruppe.
 - Runbooks und Prüfskripte: `fix/schalter-skripte-execute` @ `58d26ab59` (`docs/schalter/{f2,f1e,notif,verlauf,d2}.md`, `scripts/schalter/*-pruefen.mjs`).
 
-### 4.2 r359 und r360
-- **Entscheid des Inhabers um 18:48Z, in der Deploy-Sitzung:** „allons au r360“. r359 geht **nicht** allein nach Prod. Es liegt seit 18:29Z auf Staging (`index-BCsC-Fmo`), ungetestet, weil der Inhaber den Sweep abgebrochen hat.
-- **r360 = `ext/train-r360` @ `c19dd136e`** (K3-TRAIN). Es enthält r359 `401d07651` vollständig:
-  - boot-dokumente-einmal `43137860a`;
-  - notif-werkzeuge-aus `37f53326f`;
-  - egress-notifv2-conf2 `76beca142`;
-  - D2 `4a3769a0ad`;
-  - Register LIENS und echtzeitKarte.
-  
-  Dazu kommen kv4-leeres-objekt `284098b66` (GRÜN PRÜFER-24) und storage-abmelden-leeren `b91179037` (GRÜN PRÜFER-21).
-- **Migrationen gegenüber r358:** nur `20261031099300_kv4_leeres_objekt.sql`. **Edge Functions:** nur `backfill`, Rollout als eigener Schritt mit eigenem OK.
-- **Shards 8/8 grün, doppelt:** Gegenlauf beim Koordinator, dazu K3-SHARD-F (3+4) und K4-SHARD-G/H (5–8). Alles mit voller Historie.
-- **Train-Urteil GRÜN** PRÜFER-22 (#43 19:15Z). Hinweis: die Migration vor oder mit dem Client einspielen. Rollback ist die alte Definition aus `20261027010000`, Z. 77–145.
-- **FERTIG an den Deploy um 19:16Z.** Ablauf dort:
-  1. Staging: Migration, dann der Client.
-  2. 16 Rollen.
-  3. Parität `nichtkonformitaeten`: unlesbar muss 0 sein.
-  4. Egress-Einzelliste gegen r358.
-  5. Prod mit OK des Inhabers.
-  6. Danach `nichtkonformitaeten` in Gruppe 3 nachziehen, dann F2-Gruppen 5–8.
-- **Nächster Train r361:** perf-boot-messung `cf970d9e9`, dazu TOUT-2, wenn der Inhaber ihn freigibt.
-- **Nicht in r360:** perf-boot-messung `cf970d9e9` (GRÜN, nur Werkzeug und Bericht) und TOUT-2 `00a5bad51` (nur lokal). Beide kommen in den nächsten Train.
+### 4.2 r361 und MA-Oberfläche (Konto 4)
+- **r361** = `ext/train-r361` @ `29d46975c`, gebaut von **Leitstand K4**, nicht von Konto 3 (Wochen-Grenze).
+  - Inhalt: r360 plus `fix/perf-boot-messung` @ `cf970d9e9`. Das ist nur Werkzeug und Bericht, kein App-Code.
+  - Shards 1–6 und 8 grün. Shard 7: eine Zeitbank (`verlauf-lecture-bornee-octets-pglite`, Hook-Timeout unter Last), die schon bei r360 allein grün war. PRÜFER-22 lässt sie allein nachlaufen. Danach Train-Urteil, dann FERTIG an den Deploy.
+  - `fix/tout-feinschliff` (K3-TOUT-2, `00a5bad51`) liegt **nur lokal**. Er kommt erst, wenn der Inhaber ihn **in der Sitzung K3-TOUT-2** freigibt („oui, push et poste sur #36“) und ein K4-Prüfer ihn GRÜN gibt.
+- **K4-MA-OBERFLAECHE** (`feat/ma-oberflaeche`, von `c19dd136e`), Entscheid des Inhabers: Die MA-Oberfläche kommt aus `App.jsx` (`function MA`, etwa Z. 19530–20400) in ein lazy Modul, **hinter einem Schalter, standardmäßig AUS**.
+  - **Ausnahme Zeilenzahl nur für App.jsx.** styles.js und roles.js bleiben gleich.
+  - Ablauf: RENDU, K4-Prüfer, eigener Train, Staging-Retest, Prod mit OK.
 
-### 4.3 Prüfer
-| Prüfer | Konto | Sitzung | Gerade |
-|---|---|---|---|
-| PRÜFER-19 | K3 | archiviert | hat nie geprüft (wartete auf Freigabe in eigener Sitzung) |
-| PRÜFER-20 | K3 | `session_01CJuqpmfWWdZejDwfQkndN3` | frei, bleibt aktiv bis r359 in Prod ist |
-| PRÜFER-21 | K4 | im Leitstand | Storage-Abmelden, zweites Delta |
-| PRÜFER-22 | K4 | im Leitstand | frei |
-| PRÜFER-23 | K4 | im Leitstand | frei |
-| PRÜFER-24 | K4 | im Leitstand | frei |
+### 4.3 Wer noch aktiv ist
+- **Konto 3:** K3-TRAIN (frei), K3-SPIEGEL-F2 (bis F2 Gruppe 8 durch ist) und K3-TOUT-2 (wartet auf den Inhaber). Alle anderen sind archiviert. **Keine neuen K3-Sitzungen** (Wochen-Grenze, Reset 4.11. 20:00Z).
+- **Konto 4:** Der Leitstand läuft. Prüfer und Shards arbeiten **im Leitstand**: PRÜFER-22 (r361) und K4-MA-OBERFLAECHE.
+- **Lehre:** Neue Sitzungen pushen oder posten manchmal nur nach einem Wort des Inhabers in der eigenen Sitzung. Deshalb Eiliges an K4 im Leitstand geben.
 
-**Lehre:** Manche neuen Sitzungen pushen oder posten trotz Erlaubnis im Prompt nur nach einem Wort des Inhabers in der eigenen Sitzung (PRÜFER-19, K3-TOUT-2). Für Eiliges bestehende Sitzungen nehmen, die schon gepusht haben (K3-TRAIN), oder K4-Agenten im Leitstand. Hauptagenten und Prüfer erst archivieren, wenn ihr Train in Prod ist.
+## 5. Danach (Reihenfolge, jeder Schritt mit eigenem OK in der Deploy-Sitzung)
+1. Edge Function `backfill`: Staging, dann Prod (läuft gerade).
+2. r361: sobald FERTIG, Staging, 16 Rollen, Prod.
+3. F2 Gruppe 8 `lohn_buero`, frühestens 30.10. abends (24-h-Regel).
+4. Die Lese-Schalter danach Domäne für Domäne auf tables: lohnsaetze, F2, D2 dokumente (vorher echte Messung mit `d2-pruefen.mjs`). Verlauf nur auf Entscheid des Inhabers.
+5. **Nächster Egress-Hebel:** Beim Boot kommt `state:dokumente` noch 1× voll (11,9 MB). Das löst D2 dokumente → tables.
+6. MA-Oberfläche (K4) als eigener Train.
 
-## 5. Danach (Reihenfolge, jeder Schritt mit eigenem OK)
-1. F2 zu Ende führen, alle 8 Gruppen.
-2. Edge Function `backfill` ausrollen, aus r359.
-3. Boot-Egress: Auf Staging misst der Deploy 4× GET `app_state key=state:dokumente` mit 11,9 MB beim Boot. Lokal sieht man nur 1 volle Lesung. **Nach r359 mit der Einzelliste neu messen.** Erst dann gibt es einen Fix, wenn die Ursache gemessen ist.
-4. `read_from.lohnsaetze` dual → tables, nach weiterer Beobachtung.
-5. D2-Lese-Schalter dokumente → tables, erst nach r359. Der Köpfe-Client wird gebraucht. Die eigene Wache des Deploy blockt sonst („Wert zu groß“, form_fehlt 1).
-6. F2-Lesen → tables, Domäne für Domäne.
-7. `read_from.verlauf` bleibt dual, bis der Inhaber anders entscheidet.
-
-## 6. Offene Entscheide des Inhabers
-- **Duplikate**, nur gelesen (`prep/duplikate-suche` `fe64a0c7e`): mitarbeiter_email 6 zu viel, mitarbeiter_name 11 zu viel. Nichts zusammenführen ohne Entscheid.
-- QCM: Kraftstoff, Dokumente, rbz4cl6, Staging-Daten, Verdienst.
-- MA-Oberfläche aus `App.jsx` herauslösen, mit eigenem OK.
-- Stichprobe von 3 zurückgeholten Dokumenten durch den Inhaber. Die Doku-Rettung hat 148 Dokumente zurückgeholt.
-- Wann die Sicherungstabellen `sicherung.eventlog_kv_20261029` (Prod und Staging) wegkommen.
+## 6. Entscheide des Inhabers, Stand 20:05Z
+- **Duplikate** (mitarbeiter_email 6, mitarbeiter_name 11): Der Deploy zeigt die Paare **nur in seiner Sitzung**, der Inhaber entscheidet Paar für Paar. Nichts auf GitHub, nichts zusammenführen ohne OK.
+- **Stichprobe Doku-Rettung:** Der Deploy nennt dem Inhaber in seiner Sitzung 3 der 148 Dokumente, der Inhaber prüft sie in der App.
+- **Sicherung Verlauf:** bleibt 30 Tage, bis 28.11.2026.
+- **MA-Oberfläche:** JA, durch Konto 4, hinter einem Schalter, AUS.
+- **QCM** (Kraftstoff, Dokumente, rbz4cl6, Staging-Daten, Verdienst): Der Inhaber hat am 27.10. entschieden. **Ob alles umgesetzt ist, ist noch nicht geprüft.** Das ist Aufgabe des Koordinators: im Repo und auf den Kanälen nachsehen und dem Inhaber berichten.
 
 ## 7. Entscheide des Inhabers von heute (gelten)
 - Die Rechte-Regel oben.

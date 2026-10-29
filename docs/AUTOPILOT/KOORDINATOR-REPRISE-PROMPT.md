@@ -1,4 +1,4 @@
-# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 19:30Z
+# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 20:55Z
 
 Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Hinweis: Konto 3 ist an der Wochen-Grenze, Reset am 4.11. um 20:00Z.
 
@@ -22,12 +22,16 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 - Prod- und Staging-Änderungen nur über den Deploy-Agenten, mit **OK des Inhabers in der Deploy-Sitzung**. Nie zwei Dinge gleichzeitig. Jeder Schalter zuerst auf Staging, dann auf Prod.
 - Rechte-Regel des Inhabers: Bestehende Prod-Rechte werden nie geändert. Kein Recht fest im Code. Nichts löschen, keine Daten importieren ohne Entscheid des Inhabers.
 - Agenten öffnen keine PRs und deployen nicht. Ihre Prompts erlauben ausdrücklich das Pushen auf den eigenen Zweig und das Posten auf #36 bzw. #43. Für Eiliges bestehende Sitzungen nehmen, die schon gepusht haben, oder K4-Agenten im Leitstand.
-- Jeder Fix hat eine Bank, die vorher rot und nachher grün ist. Jeder RENDU geht an einen unabhängigen Prüfer. Zeilen neutral: App.jsx 22520, styles.js 21440, roles.js 1901.
+- Jeder Fix hat eine Bank, die vorher rot und nachher grün ist. Jeder RENDU geht an einen unabhängigen Prüfer. Zeilen neutral: App.jsx 22520, styles.js 21440, roles.js 1901. Einzige Ausnahme: App.jsx bei K4-MA-OBERFLAECHE, Entscheid des Inhabers.
 - Behaupte nichts, was nicht gemessen ist, zum Beispiel „Boot unter 5 s“.
 
-**Stand beim Schreiben (19:00Z), Einzelheiten in der Übergabe, Abschnitt 4:**
-- **Prod:** r358 `a87aea4a3` und F2-Gruppen 1–4 (Gruppe 3 ohne nichtkonformitaeten). notifications:kv aus. Verlauf übernommen (dual).
-- **Entscheid des Inhabers:** r359 entfällt, es geht direkt mit **r360** `c19dd136e` weiter. Es enthält r359, KV4-LEER (Migration `20261031099300`) und Storage-Abmelden. Edge Function `backfill` mit eigenem OK.
-- **r360:** FERTIG und GRÜN (PRÜFER-22, Shards 8/8 doppelt), beim Deploy seit 19:16Z. Staging, dann Prod mit OK des Inhabers.
-- **Danach:** F2-Gruppen 5–8, dazu nichtkonformitaeten nach der Migration.
-- **Nächster Train:** perf-boot-messung `cf970d9e9`, dazu TOUT-2, wenn der Inhaber ihn in dessen eigener Sitzung freigibt.
+**Stand beim Schreiben (20:55Z), Einzelheiten in der Übergabe, Abschnitte 3–6:**
+- **Prod:** r360 `c19dd136e`, seit etwa 19:54Z. Darin r359, Migration `20261031099300` und Storage-Abmelden. Leerlauf −73 %.
+- **F2:** Spiegel der Gruppen 1–7 auf Prod an, Parität 0. **Gruppe 8 lohn_buero** frühestens 30.10. abends (24-h-Regel).
+- **Läuft beim Deploy:** Edge Function `backfill`, zuerst Staging, dann Prod mit OK.
+- **r361** `29d46975c` (Konto 4, nur perf-Werkzeug): Train-Urteil bei PRÜFER-22. Danach FERTIG an den Deploy.
+- **Konto 4 baut:** MA-Oberfläche aus App.jsx, hinter einem Schalter, AUS.
+- **Wartet auf den Inhaber:**
+  - TOUT-2 (Freigabe in der Sitzung K3-TOUT-2);
+  - Duplikate und die Stichprobe von 3 Dokumenten, beides in der Deploy-Sitzung.
+- **Für dich offen:** Prüfen, ob die QCM-Entscheide vom 27.10. umgesetzt sind, und dem Inhaber berichten.
