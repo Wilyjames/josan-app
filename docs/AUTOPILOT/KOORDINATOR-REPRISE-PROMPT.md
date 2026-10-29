@@ -31,7 +31,7 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 - **r361** GRÜN, wird nicht allein ausgerollt.
 - **r362** (K3-TRAIN): r361 plus kleiner MA-Schritt (K3-MA-SCHRITT) plus backfill-Fix, dazu TOUT-2, falls freigegeben. Die Shards machst du.
 - **Wartet auf den Inhaber:**
-  - in der Deploy-Sitzung: Duplikate, Stichprobe von 3 Dokumenten und jeder Prod-Schritt;
+  - in der Deploy-Sitzung: jeder Prod-Schritt und F2 Gruppe 8 (24-h-Regel). Duplikate sind entschieden (Werkzeug fehlt), die Stichprobe ist abgenommen;
   - in der Sitzung K3-TOUT-2: die Freigabe von TOUT-2.
 - **Für dich offen:** prüfen, ob die QCM-Entscheide vom 27.10. umgesetzt sind.
 - **Zustellverzug** bei `send_message` an den Deploy: bis zu 80 min (20:04 → 22:11Z). Wichtiges zusätzlich über den Inhaber bestätigen lassen.
