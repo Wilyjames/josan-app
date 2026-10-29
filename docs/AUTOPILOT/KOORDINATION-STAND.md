@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 01:23Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 01:41Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -86,6 +86,12 @@ Letzter Lauf: 29.10.2026 01:23Z. Keine Secrets in dieser Datei.
   - R8 prüft das Dossier mit einer anderen Rolle (6485187673).
   - R7 klärt „Anlegen“, die Zeile fehlt, möglicherweise ein stilles Scheitern, vor Prod (6485248734).
 - MA-Boot auf Staging: warm mit `ma_schlank` AN langsamer als AUS. K3-BOOT baut einen Fix-Zweig, der **nicht** in den Train kommt ([#35 6485009356](https://github.com/Wilyjames/josan-app/pull/35#issuecomment-6485009356)).
+
+### ⚠ Blocker vor Prod (Stand 01:41Z)
+- **B1 · master legt Büro-MA mit Lohnfeldern an:** Das Formular bleibt offen, keine Meldung, die Zeile fehlt (R7, #19 6485401643). Der Koordinator hat um 01:35Z **K3-FIX-BUERO** angeordnet ([#20 6485435671](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6485435671)).
+- **B2 · lohn:** Der Stundenlohn wird beim Anlegen und Bearbeiten nicht dauerhaft gespeichert, obwohl der Toast „gespeichert“ meldet (R1, #19 6485502375). Ersatz hat das um 01:40Z gemeldet ([#20 6485508170](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6485508170)), ein Entscheid steht aus.
+- Achtung: B1 und B2 liegen im selben Bereich, Büro-Personal und Lohnfelder. Starten zwei Fixer daran, ist das eine Kreuzung.
+- R8: Dossier-Tiroir ⚪ nicht geprüft, keine VT2609-Rolle erreicht ein Dossier (#19 6485393552). R2 und R4 haben noch nicht berichtet.
 
 ## Train
 - `ext/train-r355` @ **`96462dfc0`** (00:46Z: 4 Kontroll-Tagesdateien, kein App-Code) ← `35195cdd2` (eine Testdatei) ← `696731392` ← `d6e4528ae` ← Schluss-Kopf `e170be4cc`. Weiter 11 Migrationen. = FERTIG = Staging. Bis 01:06Z kein Push von Konto 2.
