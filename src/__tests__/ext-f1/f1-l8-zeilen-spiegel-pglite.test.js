@@ -20,7 +20,9 @@
 //   ⑤ ohne Migration : kvs_monatsabschluss_form_fuellen() füllt die Form bei
 //     ausgeschaltetem Spiegel (monatsabschluesse unberührt) — die nächste
 //     Schreibung des KV erreicht sie aber nicht (der Auslöser fragt
-//     kv_spiegel_an), die Form veraltet.
+//     kv_spiegel_an), die Form veraltet ;
+//   ⑥ der Prod-Weg (Spiegel an + form_fuellen, ohne Angleichen) mit
+//     Fingerabdruck : siehe unten.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -129,5 +131,83 @@ describe("F1 · L.8-Zeilen und der Spiegel von R3.5 (PGlite, ohne Schalter auf e
     await kv({ "2026-09": zu("2026-10-02T08:00:00.000Z"), "2026-10": zu("2026-10-31T09:00:00.000Z"), "2026-11": { status: "offen", erzwungen: false } });
     expect(await form()).toEqual(["2026-09", "2026-10"]);   // 11 fehlt
     expect((await formDaten("2026-10")).status).toBe("offen");   // veraltet : der KV sagt geschlossen
+  });
+});
+
+// ------------------------------------------------------------------
+// ⑥ DER WEG FÜR PROD (Koordinator 17:46, 6496983044) : wie auf Staging —
+// Spiegel `monatsabschluss` an, kvs_monatsabschluss_form_fuellen(), OHNE
+// Angleichen — dann die nächste Schreibung. Fingerabdruck von
+// monatsabschluesse vor und nach jedem Schritt, getrennt nach
+//   L8 : Zeilen ohne daten (Übernahme L.8),
+//   OHNE_KV : Zeilen, deren Monat der KV nicht führt.
+// ------------------------------------------------------------------
+const abdruck = async (wo) => {
+  const r = await eins(`select count(*)::int n, md5(coalesce(string_agg(t::text, '|' order by kanal, monat), '')) h
+    from public.monatsabschluesse t where ${wo}`);
+  return `${r.n}:${r.h}`;
+};
+const L8 = "t.daten is null";
+const OHNE_KV = `not exists (select 1 from public.app_state a cross join lateral jsonb_each(a.value::jsonb) e
+  where a.key = 'state:monatsabschluss' and e.key = t.monat)`;
+const ALLE = "true";
+
+describe("F1 · ⑥ Prod-Weg : Spiegel an + form_fuellen + nächste Schreibung (Fingerabdruck)", () => {
+  beforeAll(async () => {
+    if (db) await db.close();
+    db = new PGlite({ extensions: { pgcrypto } });
+    await db.exec(DECOR);
+    for (const f of migrationsListe()) await spielen(db, f);
+    await db.exec(fs.readFileSync(SEED, "utf8"));
+    await supabaseTischrechte(db);
+    await spiegel(false);
+    // Prod-ähnlich : L.8-Zeilen (daten null) — 05/06 ohne KV-Gegenstück, 07/08 mit ; 07 widerspricht dem KV
+    await q(`insert into public.monatsabschluesse (kanal, monat, status, erzwungen, notiz, geschlossen_am) values
+      ('baustelle', '2026-05', 'geschlossen', false, 'L.8', '2026-06-03T08:00:00Z'),
+      ('baustelle', '2026-06', 'geschlossen', false, 'L.8', '2026-07-03T08:00:00Z'),
+      ('baustelle', '2026-07', 'geschlossen', false, 'L.8', '2026-08-04T08:00:00Z'),
+      ('baustelle', '2026-08', 'geschlossen', false, 'L.8', '2026-09-03T06:30:00Z')`);
+    await kv(KV1);
+  }, 300000);
+
+  it("⑥a Spiegel an + form_fuellen : monatsabschluesse unverändert (alle, L.8, ohne KV) ; Form voll", async () => {
+    const vorher = { alle: await abdruck(ALLE), l8: await abdruck(L8), ohneKv: await abdruck(OHNE_KV) };
+    await spiegel(true);
+    await q("select public.kvs_monatsabschluss_form_fuellen()");
+    expect({ alle: await abdruck(ALLE), l8: await abdruck(L8), ohneKv: await abdruck(OHNE_KV) }).toEqual(vorher);
+    expect(await form()).toEqual(["2026-07", "2026-08", "2026-09", "2026-10"]);
+  });
+
+  it("⑥b nächste Schreibung, die einen Monat OHNE L.8-Zeile ändert : L.8 und ohne-KV unverändert, nur der Monat dazu", async () => {
+    const l8 = await abdruck(L8), ohneKv = await abdruck(OHNE_KV);
+    await kv({ ...KV1, "2026-10": zu("2026-10-31T09:00:00.000Z") });
+    expect(await abdruck(L8)).toBe(l8);
+    expect(await abdruck(OHNE_KV)).toBe(ohneKv);
+    const t = await tabelle();
+    expect(Object.keys(t)).toEqual(["2026-05", "2026-06", "2026-07", "2026-08", "2026-10"]);
+    expect(t["2026-10"]).toEqual({ status: "geschlossen", gespiegelt: true, notiz: "KV" });
+    expect(t["2026-07"].status).toBe("geschlossen");   // widerspricht dem KV, bleibt
+    expect((await formDaten("2026-10")).status).toBe("geschlossen");   // die Form folgt
+  });
+
+  it("⑥c nächste Schreibung, die einen Monat MIT L.8-Zeile ändert : genau diese Zeile wird überschrieben, sonst nichts", async () => {
+    const ohneKv = await abdruck(OHNE_KV);
+    const vorher = await tabelle();
+    await kv({ ...KV1, "2026-10": zu("2026-10-31T09:00:00.000Z"), "2026-07": { ...auf, notiz: "erneut geprüft" } });
+    const t = await tabelle();
+    expect(t["2026-07"]).toEqual({ status: "offen", gespiegelt: true, notiz: "erneut geprüft" });   // L.8 « geschlossen » → KV « offen »
+    expect(await gesperrtAusTabelle("2026-07")).toBe(false);
+    for (const m of ["2026-05", "2026-06", "2026-08", "2026-10"]) expect(t[m], m).toEqual(vorher[m]);
+    expect(await abdruck(OHNE_KV)).toBe(ohneKv);   // Monate ohne KV-Gegenstück : nie angefasst
+  });
+
+  it("⑥d ein Monat verlässt den KV : seine L.8-Zeile bleibt (nur Spiegel-Zeilen werden gelöscht)", async () => {
+    const l8 = await abdruck(L8);
+    const ohne08 = { ...KV1, "2026-10": zu("2026-10-31T09:00:00.000Z"), "2026-07": { ...auf, notiz: "erneut geprüft" } };
+    delete ohne08["2026-08"];
+    await kv(ohne08);
+    expect(await abdruck(L8)).toBe(l8);   // 08 (L.8) bleibt ; 05/06 bleiben
+    expect((await tabelle())["2026-08"]).toEqual({ status: "geschlossen", gespiegelt: false, notiz: "L.8" });
+    expect(await form()).not.toContain("2026-08");   // die Form folgt dem KV
   });
 });
