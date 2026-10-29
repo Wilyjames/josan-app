@@ -99,6 +99,12 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 07:30Z:**
+  - **Retest `dual` S1 auf Staging ROT**, gelaufen mit `retest-dual.mjs` @ `5d8dcc557` ([#36 6490567720](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490567720)).
+    - dual #1: 13/16; dual #2: 8/16. Nach dem Überschreiben liefert der Download den **vorigen** Wert.
+    - Rückweg `kv`: 16/16 grün.
+    - Serverseitig konvergiert die Parität auf 0.
+  - **Auftrag an K3-STORAGE** ([#36 6490580620](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490580620)): Ursache belegen (CDN-Cache, Lesepfad oder Timing) und auf `ext/storage-s1` beheben. Im Modus `dual` ist der Fehler harmlos, vor dem Modus `storage` muss er behoben sein. Der Schalter bleibt auf Staging `dual`.
 - **Stand 07:13Z:**
   - **STAGING S1 `5fd0f8774` bereit** 06:49Z, Client `index-CLxIivnW.js`. Ohne Schalter: schnell-pruefen grün, Parität file 219/219, foto 2/2 ([#36 6490118279](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490118279)).
   - **Inhaber-OK in der Deploy-Sitzung:** Auf Staging steht `read_from.dateien_file=dual`, `dateien_foto` bleibt `kv`, an Prod ist nichts geändert ([#36 6490161947](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6490161947)). Für `dateien_file` gibt es keinen UI-Knopf, das kommt später als eigener Punkt.
