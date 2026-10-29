@@ -99,6 +99,12 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 08:12Z (Storage-Kadenz 5 min):**
+  - **Fund in Prod (D):** `kv4_paritaet` (exakte Lese-Parität vor dem Schalten) zeigt Lücken in Tabellen gegenüber KV, die `kvs_*_paritaet` nicht zeigt: bestaetigungen 89 fehlen, bestaetigungen_v1 53, kaskaden 9, material 26. Auf Staging war das vor dem Schalten mit kv4 abgeglichen, in Prod fehlt dieser Abgleich ([#36 6491325710](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6491325710), [6491376466](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6491376466)). Die anderen 9 Domänen grün. K3-STORAGE klärt das als Punkt D.
+  - **`ext/storage-s1` @ `439cca276`:** PRÜFER-4-Nachträge gepusht (Bank ⑥ + Doku-Checkliste §6.4, [6491365944](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6491365944)).
+  - **Inhaber will Tempo, alle Pakete parallel** ([#20 6491415913](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6491415913)): S1, A/B/C (9 Lese-Domänen prod-bereit), D (kv4-Abgleich), S2 (Fotos, kein neuer Code), D2 (dokumente), E (dossiers/lohnsaetze/plan:praesenz), F (Rest), Z (Verlauf zuletzt).
+  - **Zwei neue Agenten angekündigt** (Fable 5.1, Start über Ersatz): **K3-D2** auf `ext/d2-dokumente` (Basis `ext/storage-s1` @ `439cca276`) für D2; **K3-DOMAENEN** auf `ext/domaenen-ef` (Basis `de20c45fb`) für E/F-Bestandsaufnahme und E-Bau. Session-IDs stehen noch aus.
+  - Aktive Sitzungen bestätigt (#20 6491294549): K3-STORAGE, K3-FIX-BEISEITE (neu, Fable 5.1, `fix/beiseite-verweigert`), PRÜFER-4. 41 andere Sitzungen auf Inhaber-Wort archiviert. `fix/r355-k3-*` bleibt ungemergt, erst nach Storage, je eigenem OK.
 - **Stand 07:59Z (Storage-Kadenz 5 min):**
   - **PRÜFER-4 GRÜN für Fix `c845f8548`** ([#36 6491132409](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6491132409)). Deploy-Agent baut Staging neu.
   - **Retest `dual` auf Staging GRÜN**, Build `c845f8548` = `index-_5upTyiX.js` ([#36 6491236017](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6491236017)): 16/16 ohne Wiederholen, 0 Abweichungen. Als Nächstes legt der Deploy-Agent dem Inhaber Prod `dateien_file=dual` vor.
