@@ -36,7 +36,12 @@ describe("a) Kasten duplizieren", () => {
     const f = APP.slice(APP.indexOf("const dupB=async(bi)=>{"), APP.indexOf("const delB=async("));
     expect(f).toMatch(/const \{ansEnde:dupEnde\}=await kastenDuplikatZiel\(week,bi\);/);
     expect(f.indexOf("kastenDuplikatZiel(")).toBeLessThan(f.indexOf("await frage("));
-    expect(f).toMatch(/w\.blocks\.splice\(dupEnde\?w\.blocks\.length:bi\+1,0,/);
+    // 29.10.2026 · K4-DUPLIKAT-KOLLISION — die Kopie wird zuerst GESCHRIEBEN (duplikatAnlegen, zwei
+    // Geräte zugleich: nur eines kommt durch) statt per splice in mut gesetzt; die Stelle bleibt
+    // dupEnde ? Ende : bi+1, das Einfügen selbst steht in duplikationFrisch.js (splice(pos, 0, kopie)).
+    expect(f).toMatch(/await duplikatAnlegen\(week,bi,dupEnde\?week\.blocks\.length:bi\+1,kopieBauen\);/);
+    expect(readFileSync(new URL("../../../lib/duplikationFrisch.js", import.meta.url), "utf8")).toContain("n.blocks.splice(pos, 0, kopie);");
+    expect(f.indexOf("if(!dupErg.ok){")).toBeLessThan(f.indexOf("(async()=>{if(dupEnde)return;"));
     expect(f).toMatch(/if\(dupEnde\)toast\(tt\(DUPLIKAT_ANS_ENDE_HINWEIS\)\);/);
     // 28.10.2026 · Train 3.5.5 (EXT-14): EXT-26 d4742e910 schiebt Chat und Bestätigungen
     // erst nach bestätigtem Speichern der Woche nach (dupGespeichert). Die Absicht bleibt:

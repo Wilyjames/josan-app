@@ -363,7 +363,7 @@ describe("⑤ dupB — le geste qui renumérote les fils demande d'abord", () =>
     const bloc = APP.slice(i, APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"));
     const iFrage = bloc.indexOf("await frage({titel:tt(\"Baustellenkasten duplizieren?\")");
     expect(iFrage, "aucune confirmation").toBeGreaterThan(-1);
-    expect(iFrage, "la confirmation arrive après l'écriture").toBeLessThan(bloc.indexOf("mut(w=>{const cp="));
+    expect(iFrage, "la confirmation arrive après l'écriture").toBeLessThan(bloc.indexOf("await duplikatAnlegen("));   // K4-DUPLIKAT 29.10.2026 : la première écriture de dupB est maintenant duplikatAnlegen (avant : mut(w=>{const cp=…))
     // Les APPELS, pas leurs mentions en commentaire (le piège de la maison :
     // un banc qui lit la source lit aussi ce qu'on écrit à côté).
     expect(iFrage).toBeLessThan(bloc.indexOf("chatRepository.bloeckeVerschieben(week.tag"));
