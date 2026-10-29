@@ -136,6 +136,7 @@ async function szenario() {
   await pause();
   const von = await jetzt(db);
   await db.exec(RPC);
+  await pause();   // die Spanne ist halboffen (am < bis)
   const bis = await jetzt(db);
   await pause();
   return { db, vor, von, bis };
@@ -322,4 +323,62 @@ describe("K4-SCHICHTEN-WIEDERHER · ⑤ nur Staging", () => {
     expect(st.aus).toContain("NETZ");
     expect(st.aus).not.toContain("erfunden-bank");
   }, 60000);
+});
+
+// ------------------------------------------------------------
+//  DELTA (PRÜFER-21 zu 57f742c7d) : ① die Obergrenze ist halboffen, der
+//  Standard 22:10:50Z schließt ein Ereignis um 22:10:49,5 ein und eines um
+//  genau 22:10:50 aus ; die Vorschau nennt min(am) und max(am).
+//  ② Probe X5 : eine untergeschobene event_log-Zeile mit typ
+//  'schichten.delete', aber tabelle 'mitarbeiter', wird ignoriert.
+//  Die Ereignisse sind von Hand in event_log gelegt (am frei gesetzt).
+// ------------------------------------------------------------
+describe("K4-SCHICHTEN-WIEDERHER · Delta : Obergrenze und typ gegen tabelle", () => {
+  const X = "50000000-0000-4000-8000-0000000000e1";
+  const RAND = "50000000-0000-4000-8000-0000000000e2";
+  const Y = "50000000-0000-4000-8000-0000000000e3";
+  let db, m, v, ein, maVor;
+  const ereignis = (am, typ, tabelle, id, payload) => db.query(
+    `insert into public.event_log (am, typ, tabelle, ref_id, payload) values ($1::timestamptz, $2, $3, $4::uuid, $5::jsonb)`,
+    [am, typ, tabelle, id, JSON.stringify(payload)]);
+  beforeAll(async () => {
+    m = await modul();
+    db = neueDb();
+    await db.exec(`insert into public.baustellen (id, name) values ('${B}', 'Baustelle Bank');
+      insert into public.mitarbeiter (id, name) values ('${M1}', 'MA Eins');
+      insert into public.schichten (id, baustelle_id, datum, von, bis, typ, status, notiz, source_key) values
+        ('${X}', '${B}', '2026-09-30', '07:00', '15:00', 'Tag', 'geplant', 'um 49,5 gelöscht', 'plan:${W1}:b9:t2'),
+        ('${RAND}', '${B}', '2026-09-30', '07:00', '15:00', 'Tag', 'geplant', 'um 50,0 gelöscht', 'plan:${W1}:b9:t3');`);
+    const zeile = async (id) => (await db.query(`select to_jsonb(s) j from public.schichten s where id = $1`, [id])).rows[0].j;
+    const px = await zeile(X);
+    const pr = await zeile(RAND);
+    await db.exec(`delete from public.schichten where id in ('${X}', '${RAND}')`);   // eigene Ereignisse : heute, außerhalb der Spanne
+    await ereignis("2026-10-29T22:10:49.5Z", "schichten.delete", "schichten", X, px);
+    await ereignis("2026-10-29T22:10:50Z", "schichten.delete", "schichten", RAND, pr);
+    await ereignis("2026-10-29T22:10:40Z", "schichten.delete", "mitarbeiter", Y,
+      { ...px, id: Y, name: "untergeschoben", source_key: `plan:${W1}:b9:t9` });
+    maVor = (await db.query(`select count(*)::int n from public.mitarbeiter`)).rows[0].n;
+    const z = zugriff(db, []);
+    v = await m.ausfuehren({ argv: ["--ref", STAGING], ...z, log: () => {} });
+    ein = await m.ausfuehren({ argv: ["--ref", STAGING, "--ja"], ...z, log: () => {} });
+  }, 120000);
+  afterAll(async () => { if (db) await db.close(); });
+
+  it("① Standard-Spanne 22:10:30Z ≤ am < 22:10:50Z : 22:10:49,5 drin, 22:10:50 draußen ; min/max(am) in der Vorschau", async () => {
+    expect(m.STANDARD).toEqual({ von: "2026-10-29T22:10:30Z", bis: "2026-10-29T22:10:50Z" });
+    expect(v.code).toBe(0);
+    expect(summe(v.vorschau.plan, "schichten", "wiederherstellen")).toBe(1);
+    expect(v.vorschau.spanne).toMatchObject({ n: 1, min_am: "2026-10-29T22:10:49.500000Z", max_am: "2026-10-29T22:10:49.500000Z" });
+    expect(ein.code).toBe(0);
+    const ids = (await db.query(`select id from public.schichten where id in ($1, $2)`, [X, RAND])).rows.map((r) => r.id);
+    expect(ids).toEqual([X]);
+  });
+
+  it("② X5 : typ 'schichten.delete' mit tabelle 'mitarbeiter' wird ignoriert", async () => {
+    expect(v.vorschau.plan.filter((p) => p.tabelle !== "schichten")).toEqual([]);
+    expect(v.vorschau.ereignisse.filter((e) => e.typ === "schichten.delete").reduce((a, e) => a + e.n, 0)).toBe(1);
+    expect((await db.query(`select count(*)::int n from public.mitarbeiter`)).rows[0].n).toBe(maVor);
+    expect((await db.query(`select count(*)::int n from public.schichten where id = $1`, [Y])).rows[0].n).toBe(0);
+    expect(ein.bilanz.konflikte).toEqual([]);
+  });
 });

@@ -7,12 +7,17 @@
 //
 //   node scripts/staging/schichten-aus-eventlog.mjs --ref <staging>            Vorschau (Standard)
 //   node scripts/staging/schichten-aus-eventlog.mjs --ref <staging> --ja       Einspielen
-//        [--von 2026-10-29T22:10:30Z] [--bis 2026-10-29T22:10:49Z] [--json]
+//        [--von 2026-10-29T22:10:30Z] [--bis 2026-10-29T22:10:50Z] [--json]
+//   Spanne HALBOFFEN : von ≤ am < bis. Der Standard-bis 22:10:50Z schließt eine
+//   Transaktion ein, die um 22:10:49,xxx begann. Die Vorschau druckt min(am) und
+//   max(am) der gefundenen Ereignisse : damit die Spanne prüfen.
 //
 // · event_log (Migration 20260717000003) : audit_zeile() schreibt je Zeile
 //   typ = '<tabelle>.<insert|update|delete>', ref_id = id, akteur = auth.uid(),
 //   payload = die Zeile (insert/delete) oder {alt, neu} (update). am = now(),
 //   also der Beginn der Transaktion. Die RPC lief als service_role : akteur null.
+//   tabelle = tg_table_name (Z. 172–176) : gelesen wird nur, wo typ und tabelle
+//   übereinstimmen (eine untergeschobene Zeile mit fremder tabelle zählt nicht).
 // · Je Zeile (tabelle, ref_id) zählt das ERSTE Ereignis der Spanne für den
 //   Zustand davor (delete → Zeile, update → alt, insert → keine Zeile) und das
 //   LETZTE für den Zustand danach. Ein Lauf stellt »davor« her, nur wenn die
@@ -31,6 +36,15 @@
 // · Idempotent : eine Zeile, die schon dem Zustand davor entspricht, ist »schon« ;
 //   gibt es nichts zu tun, wird weder gesichert noch geschrieben.
 // · Exit : 0 gut · 1 Fehler · 2 Ref/Argumente verweigert (vor jedem Zugriff) · 3 Konflikte.
+// · BEDIENUNG, zu wissen :
+//   – Exit 1 nach einem Netzabbruch während --ja beweist NICHT, dass nichts
+//     eingespielt wurde (die Transaktion kann serverseitig durchgelaufen sein).
+//     Danach eine neue Vorschau ; ein erneuter Lauf ist gefahrlos (idempotent,
+//     jede Zeile mit Wache).
+//   – Bleibt eine von der RPC eingefügte Zuweisung im Konflikt stehen, während
+//     ihre Schicht zurückgesetzt wird (Version zählt hoch, dann zurück), meldet
+//     zuweisung_benachrichtigen dem MA zweimal »Schicht geändert, bitte neu
+//     bestätigen«.
 // · Nur die Staging-Ref. Prod und jede andere Ref : Exit 2, bevor gelesen wird.
 //   Das Token (SUPABASE_ACCESS_TOKEN) kommt aus der Umgebung und wird nie ausgegeben.
 // =============================================================================
@@ -38,7 +52,7 @@ import process from "node:process";
 import { pathToFileURL } from "node:url";
 import { STAGING, PRODUKTION, nurLesend } from "../domaenen/verlauf-messung.mjs";
 
-export const STANDARD = Object.freeze({ von: "2026-10-29T22:10:30Z", bis: "2026-10-29T22:10:49Z" });
+export const STANDARD = Object.freeze({ von: "2026-10-29T22:10:30Z", bis: "2026-10-29T22:10:50Z" });   // bis exklusiv
 export const EXIT = Object.freeze({ OK: 0, FEHLER: 1, VERWEIGERT: 2, KONFLIKT: 3 });
 export const QUELLE = "skript:staging/schichten-aus-eventlog";
 
@@ -120,15 +134,24 @@ export function tabellenAus(katalog) {
   };
 }
 
-/** Die CTE-Kette bis `plan` : je Zeile vorher, nachher, ist, aktion, grund, woche, rang. */
-export function planCte({ von, bis }, tab) {
-  const alle = [...tab.kern, ...tab.kinder, ...tab.setNull];
-  for (const t of alle) if (!NAME.test(t)) throw new Error(`Tabellenname ${t}`);
+/** Der Filter der gelesenen Ereignisse : halboffene Spanne, akteur null, typ passend zu tabelle. */
+export function evFilter({ von, bis }, tab) {
   if (!ZEIT.test(von) || !ZEIT.test(bis)) throw new Error("Zeit");
   const typen = [
     ...[...tab.kern, ...tab.kinder].flatMap((t) => [`${t}.insert`, `${t}.update`, `${t}.delete`]),
     ...tab.setNull.map((t) => `${t}.update`),
   ];
+  return `e.am >= ${lit(von)}::timestamptz and e.am < ${lit(bis)}::timestamptz
+       and e.akteur is null and e.ref_id is not null
+       and e.typ = any(${liste(typen)})
+       and e.tabelle = split_part(e.typ, '.', 1)`;
+}
+
+/** Die CTE-Kette bis `plan` : je Zeile vorher, nachher, ist, aktion, grund, woche, rang. */
+export function planCte({ von, bis }, tab) {
+  const alle = [...tab.kern, ...tab.kinder, ...tab.setNull];
+  for (const t of alle) if (!NAME.test(t)) throw new Error(`Tabellenname ${t}`);
+  if (!ZEIT.test(von) || !ZEIT.test(bis)) throw new Error("Zeit");
   const ign = `${liste(IGNORIERT)}`;
   const ist = alle.map((t) => `select ${lit(t)}::text as tabelle, t.id as ref_id, to_jsonb(t) as zeile from public.${t} t
       where t.id in (select k.ref_id from k where k.tabelle = ${lit(t)})`).join("\n    union all ");
@@ -140,9 +163,7 @@ export function planCte({ von, bis }, tab) {
   return `with ev as (
     select e.id, e.tabelle, e.ref_id, split_part(e.typ, '.', 2) as op, e.payload
       from public.event_log e
-     where e.am >= ${lit(von)}::timestamptz and e.am <= ${lit(bis)}::timestamptz
-       and e.akteur is null and e.ref_id is not null
-       and e.typ = any(${liste(typen)})
+     where ${evFilter({ von, bis }, tab)}
   ), k as materialized (
     select ev.tabelle, ev.ref_id,
            (array_agg(case ev.op when 'delete' then ev.payload when 'update' then ev.payload -> 'alt' end order by ev.id))[1] as vorher,
@@ -206,9 +227,14 @@ export function planCte({ von, bis }, tab) {
 
 export const ereignisseSql = ({ von, bis }, tab) => `select e.typ, (e.akteur is not null) as fremd, count(*)::int as n
     from public.event_log e
-   where e.am >= ${lit(von)}::timestamptz and e.am <= ${lit(bis)}::timestamptz
+   where e.am >= ${lit(von)}::timestamptz and e.am < ${lit(bis)}::timestamptz
      and e.tabelle = any(${liste([...tab.kern, ...tab.kinder, ...tab.setNull])})
+     and (e.tabelle = split_part(e.typ, '.', 1) or e.typ = 'schicht.version_erhoeht')
    group by 1, 2 order by 1, 2`;
+const UTC = `'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'`;
+export const spanneSql = (a, tab) => `select count(*)::int as n,
+      to_char(min(e.am) at time zone 'UTC', ${UTC}) as min_am, to_char(max(e.am) at time zone 'UTC', ${UTC}) as max_am
+    from public.event_log e where ${evFilter(a, tab)}`;
 export const planZaehlungSql = (a, tab) => `${planCte(a, tab)}
   select plan.woche, plan.tabelle, plan.aktion, count(*)::int as n from plan group by 1, 2, 3 order by 1, 2, 3`;
 export const konflikteSql = (a, tab) => `${planCte(a, tab)}
@@ -307,6 +333,7 @@ $einspielen$`;
 async function vorschauLesen(lesen, a, tab) {
   return {
     ereignisse: await lesen(nurLesend(ereignisseSql(a, tab))),
+    spanne: (await lesen(nurLesend(spanneSql(a, tab))))[0] || null,
     plan: await lesen(nurLesend(planZaehlungSql(a, tab))),
     konflikte: await lesen(nurLesend(konflikteSql(a, tab))),
   };
@@ -321,8 +348,11 @@ export function bericht(titel, v, tab) {
     if (tab.luecken.length) z.push(`Lücke (kein Audit-Trigger, event_log führt sie nicht) : ${tab.luecken.join(", ")}`);
     if (tab.fehlen.length) z.push(`nicht vorhanden : ${tab.fehlen.join(", ")}`);
   }
+  if (v.spanne) {
+    z.push("", `Gelesene Ereignisse (akteur null, typ = tabelle) : ${v.spanne.n}, min(am) ${v.spanne.min_am || "–"}, max(am) ${v.spanne.max_am || "–"}`);
+  }
   if (v.ereignisse) {
-    z.push("", "### event_log in der Spanne", "typ | fremd (akteur gesetzt, nicht angefasst) | anzahl");
+    z.push("", "### event_log in der Spanne (von ≤ am < bis)", "typ | fremd (akteur gesetzt, nicht angefasst) | anzahl");
     for (const e of v.ereignisse) z.push(`${e.typ} | ${e.fremd ? "ja" : "nein"} | ${e.n}`);
   }
   z.push("", "### je Woche und Tabelle", `woche | tabelle | ${AKTIONEN.join(" | ")}`);
