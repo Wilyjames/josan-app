@@ -99,6 +99,12 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 10:48Z:** (Kurzfassung)
+  - **Noch mehr Prüfer (Inhaber-Auftrag):** PRÜFER-6, PRÜFER-7 (Konto 3), PRÜFER-8 (Konto 4) neu dazu. Neue Prüfer-Aufteilung angekündigt (6494587013).
+  - **Verlauf (Z) Vorbau erlaubt, Schalter bleibt zu:** K3-F2-PLANUNG hat `ext/z-verlauf` @ `0f9f6bee6` gebaut (P15 `event_log`/`verlauf_seite`, kein neuer kv4-Spiegel). Ausdrücklich **nichts ausführen, nichts schalten** — Übernahme und `read_from.verlauf=tables` bleiben Prod-Schritte mit Inhaber-OK. Kein Widerspruch zur „Z zuletzt"-Regel.
+  - K3-TRAIN FRAGE zu `47848ac8f` (rot, aber additiv) sofort beantwortet: bleibt im Train, Nachtrag kommt später gebündelt.
+  - Train zweiter Schub läuft, mehrere GRÜN nachgemergt, kein Konflikt.
+  - Kein Crossing.
 - **Stand 10:29Z:** (Kurzfassung)
   - **Monitor-Fix umgesetzt von allen ~14 Agenten:** gleitendes 15-min-Fenster statt festem Start, kein `--paginate`, Fehler ins Log statt verschluckt.
   - **Überschneidung selbst erkannt und geregelt** (Koordinator, 6494132012): K4-BANK-FLAKE und `fix/k4-alt-ext34` @ `0acab28f1` ändern dieselbe Testdatei `ext19/dokumente-schrumpf-wache-pglite.test.js`. Anweisung: K4-BANK-FLAKE rebast auf `0acab28f1`, meldet im RENDU ob seine Änderung die von ext34 ersetzt. Kein Crossing-Eingriff nötig.
