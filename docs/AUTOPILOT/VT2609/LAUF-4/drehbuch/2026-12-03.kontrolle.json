@@ -1157,7 +1157,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même série, le même jour et le même taux, la porte rend la version existante avant toute écriture : aucune seconde ligne de Verlauf ; la cloche garde son id déterministe",
-     "quelle": "src/modules/lohn/repository.js:857"
+     "quelle": "src/modules/lohn/repository.js:871"
     },
     {
      "porte": "lohnRepository.konditionenSetzen",
@@ -1167,7 +1167,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_kondition_gesetzt",
-     "quelle": "src/modules/lohn/repository.js:847"
+     "quelle": "src/modules/lohn/repository.js:855"
     },
     {
      "porte": "lohnRepository.konditionenSetzen",
@@ -20476,7 +20476,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/repository.js:878"
+    "quelle": "src/modules/lohn/repository.js:891"
    },
    "lesen": [
     {
@@ -20498,7 +20498,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/repository.js:878"
+     "quelle": "src/modules/lohn/repository.js:891"
     }
    ],
    "deckt": [
@@ -20609,7 +20609,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Kondition ist bereits zurückgenommen",
-      "quelle": "src/modules/lohn/repository.js:882"
+      "quelle": "src/modules/lohn/repository.js:895"
      },
      "gelesen": "une seule reprise, une seule ligne lohn_kondition_zurueckgenommen et une seule paire de cloches"
     },
@@ -20621,7 +20621,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_kondition_zurueckgenommen",
-     "quelle": "src/modules/lohn/repository.js:890"
+     "quelle": "src/modules/lohn/repository.js:903"
     },
     {
      "porte": "lohnRepository.konditionenZuruecknehmen",
@@ -20796,7 +20796,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Kondition ist bereits zurückgenommen",
-    "quelle": "src/modules/lohn/repository.js:882",
+    "quelle": "src/modules/lohn/repository.js:895",
     "werte": [
      {
       "was": "collision du magasin",
@@ -20836,7 +20836,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Kondition ist bereits zurückgenommen",
-     "quelle": "src/modules/lohn/repository.js:882",
+     "quelle": "src/modules/lohn/repository.js:895",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
