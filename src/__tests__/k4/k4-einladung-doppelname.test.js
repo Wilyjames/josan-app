@@ -27,6 +27,10 @@
 //     Toast, die Kontenliste wird neu gelesen (Status statt zweiter Einladung) ;
 //   ⑥ Dauer-Sicherung (war grün) : langsame Antwort → EIN Aufruf, kein Abbruch ;
 //     500er → Fehler im Toast, Knopf frei ;
+//   ⑨ späte Antwort : Frist abgelaufen, neuer Klick, DANACH kommt die erste
+//     Antwort doch → ein Konto, keine zweite Einladung (Auth kennt jede E-Mail
+//     einmal ; `admin-accounts` macht aus « already registered » ein 409, VOR
+//     jedem Profil) ; die späte Antwort ändert am Schirm nichts mehr ;
 //   ⑧ die Kontenliste antwortet nicht (Probe : 40 s) → nach der Frist steht
 //     ein Fehler statt « Wird geladen … » ohne Ende ;
 //   ⑦ nach der Frist ein neuer Versuch, während der Server das Konto doch
@@ -187,5 +191,51 @@ describe("K4-BUERO-NAME ④–⑥ · das Einladungs-Panel zeigt den Fehler, stat
     await vi.advanceTimersByTimeAsync(31000);
     expect(stand.konten, "die Liste ist gelesen-gescheitert, nicht « null »").toEqual([]);
     expect(String(stand.fehler)).toMatch(/keine Antwort/i);
+  });
+
+  // ⑨ — das Double hält den Vertrag von `admin-accounts` (index.ts, action "invite") : Auth legt eine E-Mail
+  // genau einmal an ; die zweite Anlage scheitert (422 « already registered ») und wird VOR dem Profil-Upsert
+  // zu 409 `konto_besteht`. Der Vertrag selbst wird unten an der Quelle gelesen.
+  const authDouble = ({ anlegenNachMs, antwortNachMs }) => {
+    const konten = []; const mails = []; let n = 0;
+    const invoke = (body) => new Promise((antworte) => {
+      const erste = n++ === 0;   // nur die erste Anfrage ist langsam ; der zweite Klick kommt sofort an
+      setTimeout(() => {
+        if (konten.some((k) => k.email === body.email)) {
+          antworte({ data: null, error: Object.assign(new Error("Für diese E-Mail besteht schon ein Konto — die Einladung lässt sich erneut senden statt ein zweites Konto anzulegen."), { status: 409 }) });
+          return;
+        }
+        konten.push({ id: "u" + konten.length, email: body.email, role: "mitarbeiter", mitarbeiter_id: body.mitarbeiter_id }); mails.push(body.email);
+        setTimeout(() => antworte({ data: { ok: true, delivery: "smtp_accepted" } }), erste ? Math.max(0, antwortNachMs - anlegenNachMs) : 500);
+      }, erste ? anlegenNachMs : 500);
+    });
+    return { konten, mails, invoke };
+  };
+
+  for (const [fall, anlegenNachMs] of [["das Konto entstand sofort, nur die Antwort kam spät", 0], ["die erste Anfrage legte erst nach dem zweiten Klick an", 33000]]) {
+    it(`⑨ späte Antwort (${fall}) → EIN Konto, EINE Einladungs-Mail, die späte Antwort ändert nichts`, async () => {
+      const a = authDouble({ anlegenNachMs, antwortNachMs: 40000 });
+      const { inviteMA, stand } = await kontoGesten({ invoke: a.invoke, liste: () => a.konten.slice() });
+      inviteMA(MA);
+      await vi.advanceTimersByTimeAsync(31000);               // Frist : Fehler im Toast, Knopf frei
+      expect(stand.toasts.some(([t, x]) => x === "warn" && /keine Antwort/i.test(t)), "der sichtbare Fehler nach der Frist").toBe(true);
+      inviteMA(MA);                                           // der Mensch klickt erneut
+      await vi.advanceTimersByTimeAsync(15000);               // jetzt kommt auch die erste Antwort (t = 40 s)
+      expect(a.konten, "kein zweites Konto").toHaveLength(1);
+      expect(a.mails, "keine zweite Einladungs-Mail").toHaveLength(1);
+      expect(stand.busy, "zweimal « … », zweimal wieder frei").toEqual([MA.id, "", MA.id, ""]);
+      const erfolg = stand.toasts.filter(([t]) => /übergeben|gesendet/.test(t)).length;
+      const besteht = stand.toasts.filter(([t]) => /besteht schon ein Konto/.test(t)).length;
+      expect(erfolg + besteht, "der zweite Versuch meldet genau einmal sein Ergebnis ; die späte erste Antwort meldet nichts").toBe(1);
+    });
+  }
+
+  it("⑨ der Vertrag an der Quelle : « already registered » wird 409 VOR dem Profil-Upsert (kein zweites Profil)", () => {
+    const EF = readFileSync(new URL("../../../supabase/functions/admin-accounts/index.ts", import.meta.url), "utf8");
+    const invite = EF.slice(EF.indexOf('if (action === "invite") {'), EF.indexOf('if (action === "reinvite") {'));
+    const i409 = invite.indexOf('grund: "konto_besteht"');
+    expect(i409, "422/already registered → 409 konto_besteht").toBeGreaterThan(-1);
+    expect(invite).toMatch(/istDoppelt = status === 422 \|\| \/already \(been \)\?registered/);
+    expect(i409, "die Doppel-Antwort kommt vor dem Upsert des Profils").toBeLessThan(invite.indexOf('from("profiles").upsert('));
   });
 });
