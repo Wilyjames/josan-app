@@ -99,6 +99,12 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 14:37Z:** (Lauf verspätet, ~1h Fenster zusammengefasst)
+  - **Egress-Sprint:** Koordinator setzte 30-Min-Frist für 4 Egress-Bau-Agenten (Inhaber-Wunsch), PRÜFER bis **PRÜFER-14** erweitert.
+  - **STOPP durch Inhaber ~14:15Z**, in der Deploy-Sitzung: kein Deploy/Schalter mehr, auch nicht für r358. Nur lokale Arbeit weiter erlaubt, FREI-Sitzungen archivieren.
+  - **Danach „keine Eile mehr, üblicher Weg, ohne Frist":** Prod zurück auf **r357** (Stand 13:29Z), Eil-Schalter aufgehoben. r358 wird normal weitergebaut (dokuaktuell-Fix + lohnkosten-netzfehler-Fix grün gemerged, Egress-Zweige folgen nach GRÜN), **Prod nur mit explizitem Inhaber-OK, ohne Frist.**
+  - `fix/doku-aktuell-eine-regel` GRÜN (`606eeb462`), `fix/lohnkosten-ohnegeste-netzfehler` GRÜN (`3cc3bab98`, PRÜFER-6).
+  - Kein Crossing — Rolle des Inhabers/Koordinators klar sichtbar bei jedem Schritt.
 - **Stand 13:45Z:** Dokumentenrettung-Folgefrage wird bearbeitet: `fix/doku-aktuell-eine-regel` ROT bei PRÜFER-5 (1 Befund), Koordinator präzisiert die Regel (Variante a: `nachfuehren` bleibt bei höchster Nummer der Kette). Kurze Zuständigkeits-Verwirrung PRÜFER-5/6 selbst in <2 min vom Koordinator „ENDGÜLTIG" geklärt, kein Crossing nötig.
 - **Stand 13:18Z:**
   - **r357 GRÜN gemeldet** (`c7e0a2b6c`, Basis r356-Schluss `084010fd5`, in Prod), PRÜFER-5 (6497317449), nur gelesen/lokal.
