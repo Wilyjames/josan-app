@@ -70,7 +70,14 @@ import { duplikationSchreiben } from "../../../lib/duplikationSchreiben.js";
 // n'a pas de file d'ecriture : `mut` change `week` en place ; la vraie
 // fonction est injectee avec une ecriture « faite » qui relit CETTE semaine
 // (le verdict reste le sien : la copie doit etre a bi+1, le reste inchange).
-import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN } from "../../../lib/duplikationFrisch.js";
+import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen } from "../../../lib/duplikationFrisch.js";
+// 29.10.2026 · K4-DUPLIKAT-KOLLISION — `dupB` ECRIT la copie AVANT l'ecran et
+// les magasins (`duplikatAnlegen`, deux postes a la fois : un seul passe).
+// Le banc n'a pas de magasin de semaine : la VRAIE fonction est injectee avec
+// une ecriture qui relit CETTE semaine (copie) et rend la semaine ecrite ;
+// `dupB` la pose a l'ecran par `mut`, comme en production. Aucune assertion
+// n'est affaiblie : la copie, la porte des noms et la reindexation restent
+// celles de la source executee.
 import { darfEingeplantWerden, sperrText } from "../logic.js";
 import { chatRepository } from "../../chat/repository.js";
 // 03.09.2026 (rejeu des « refutes ») — le magasin des Bestaetigungen est
@@ -358,6 +365,12 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       duplikationSchreiben,   // 28.10.2026 · EXT-26 (voir l'import)
       wocheNochFrisch, DUPLIZIEREN_VERALTET,   // 28.10.2026 · EXT-26 3.5.4.1 (voir l'import)
       kastenKennungen, DUPLIKAT_NICHT_NACHGEZOGEN,   // 28.10.2026 · EXT-26 3.5.5 (voir l'import)
+      // 29.10.2026 · K4-DUPLIKAT (voir l'import) : l'ecriture relit `week` et rend la semaine avec la copie.
+      duplikatAnlegen: (w, bi, pos, kopieBauen) => duplikatAnlegen(w, bi, pos, kopieBauen, {
+        schreiben: async (_tag, _w, { ausServer }) => {
+          const neu = ausServer(JSON.parse(JSON.stringify(week)));
+          return neu ? { gespeichert: true, woche: neu } : { gespeichert: false, abgelehnt: true, woche: null };
+        } }),
       duplikatGespeichert: (tag, bi, vorher) => duplikatGespeichert(tag, bi, vorher,
         { abonnieren: (f) => { queueMicrotask(() => f(tag)); return () => {}; }, lesen: async () => week }),
       setLnState: () => {},
