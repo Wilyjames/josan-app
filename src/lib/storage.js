@@ -402,9 +402,36 @@ function versionAusLesung(key,r,losAm){
   return{stand:neu,frisch:true};
 }
 
+// ============================================================
+//  29.10.2026 · EGRESS-WEITERE — LIRE SEULEMENT CE QUI A CHANGÉ.
+//
+//  Rapport EGRESS (#43) : `state:fuhrpark` (66 080 lectures en 7 jours),
+//  `state:fuelreq`, `state:koordination`, `state:conf`, `state:verwaltung`
+//  (196 kB) se relisaient EN ENTIER à chaque passe, inchangés. Pour ces
+//  clefs, `sGet` garde la dernière valeur lue avec sa version et son heure
+//  (`updated_at`) ; la lecture suivante demande d'abord la tête (`sKopf`,
+//  quelques octets) et rend la valeur gardée si version ET heure sont les
+//  mêmes, et si la version connue pour l'écriture (CAS) est encore celle-là.
+//  L'heure compte : l'upsert inconditionnel change la valeur sans la version.
+//  Tête inconnue (`null` : démo, hôte sans `kopf`, saisie en file, lecture
+//  tombée), heure absente, quoi que ce soit de différent : lecture pleine,
+//  comme avant. Rien n'est gardé sur disque.
+// ============================================================
+const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung"]);
+const geprueftWerte=new Map();
+function versionWertMerken(key,r,stand){
+  if(!VERSIONS_GEPRUEFT.has(key))return;
+  if(r&&r.am&&stand&&stand.da&&stand.v!=null)geprueftWerte.set(key,{v:stand.v,am:r.am,raw:r.value});else geprueftWerte.delete(key);}
+async function gleicheVersion(key){
+  const g=geprueftWerte.get(key);if(!g)return undefined;
+  const k=await sKopf(key);
+  const bekannt=versionen.get(key);
+  if(!k||!k.da||k.v==null||k.v!==g.v||k.am!==g.am||!bekannt||bekannt.v!==g.v){geprueftWerte.delete(key);return undefined;}
+  try{return JSON.parse(g.raw);}catch{geprueftWerte.delete(key);return undefined;}}
 export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
+    if(VERSIONS_GEPRUEFT.has(key)){const g=await gleicheVersion(key);if(g!==undefined)return withFallback(g,fb);}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
     const losAm=Date.now();   // n°460 ② — l'instant où CETTE lecture est partie
     try{const r=await mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();       // la lecture est passée : la session est vivante
@@ -424,8 +451,8 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // on aurait montré à quelqu'un que sa saisie n'existe pas.
       const wartend=ausstandWert(key);
       if(wartend!=null)return withFallback(JSON.parse(wartend),fb);
-      if(r&&r.value!=null){spiegelGelesen(key,r.value);return withFallback(JSON.parse(r.value),fb);}
-      return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
+      if(r&&r.value!=null){spiegelGelesen(key,r.value);versionWertMerken(key,r,stand);return withFallback(JSON.parse(r.value),fb);}
+      geprueftWerte.delete(key);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
     }catch(e){ // hors ligne / réseau : dernier état connu
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé

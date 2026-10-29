@@ -226,10 +226,10 @@ const SUPABASE_SPEICHER = {
     if (aktuellesKonto && eigenGelesen.hat(aktuellesKonto, key) && await sitzungsKonto() === aktuellesKonto) { const t = await eigenTeil(key, sig); if (t) return t; }   // R3.5 Lohn-Perf : une clé hors porte déjà lue « en part » par CE compte (vérifié sur le jeton de la session, pas sur la seule variable) va droit à sa part ; part absente → la ligne, comme avant
     if (versionSpalteDa !== false) {
       const { data, error, status } = await mitAbbruch(supabase
-        .from("app_state").select("value,version").eq("key", key), sig).maybeSingle();
+        .from("app_state").select("value,version,updated_at").eq("key", key), sig).maybeSingle();
       if (!error) {
         versionSpalteDa = true;
-        if (data) { eigenGelesen.vergessen(aktuellesKonto, key); return { value: data.value, version: data.version, da: true }; }
+        if (data) { eigenGelesen.vergessen(aktuellesKonto, key); return { value: data.value, version: data.version, am: data.updated_at || null, da: true }; }   // EGRESS-WEITERE : `am` sert à `sGet` (lib/storage.js) — version ET heure égales, la valeur n'est pas relue
         return eigenTeil(key, sig);   // W4 : ligne cachée → la part, pour les clés partagées seulement
       }
       if (!OHNE_SPALTE(error)) throw mitStatus(error, status);
