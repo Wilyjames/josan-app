@@ -766,3 +766,19 @@ export async function lohnSchreiben(liste) {
   }
   return data || { ok: true, geschrieben: 0 };
 }
+
+/** R354 (a') · 28.10.2026 — die Zeilen dieser BÜRO-Fiches aus dem KV nachziehen
+ *  (`stammdaten_buero_zeilen_nachziehen`, 20261030310000 : lohn.write, der Inhalt
+ *  kommt vom Server aus app:stammdaten, Baustellen-Fiches → 42501). Jette en cas d'erreur. */
+export async function bueroZeilenNachziehen(refs) {
+  const liste = [...new Set((refs || []).map(String))];
+  if (!liste.length) return { ok: true, fichen: [] };
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("stammdaten_buero_zeilen_nachziehen", { p_refs: liste });
+  if (error) {
+    const e = new Error("stammdaten_buero_zeilen_nachziehen: " + error.message);
+    if (error.code === "42501") e.code = "kein_recht";
+    throw e;
+  }
+  return data || { ok: true, fichen: [] };
+}

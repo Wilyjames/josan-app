@@ -818,7 +818,7 @@ SUPABASE_SPEICHER.setTeil = async function setTeil(key, value, erwartung, teil) 
     // « kollision » (ou ligne cachée par la RLS) : la clé entière rejoue et nomme le cas.
   }
   return SUPABASE_SPEICHER.set(key, value, erwartung);
-};
+}; SUPABASE_SPEICHER.entfernen = async function entfernen(key, ids, erwartung, grund) { if (!DOK_TEIL_SCHLUESSEL.test(key)) throw new Error("entfernen : clé non admise " + key); const { data, error, status } = await supabase.rpc("dokumente_entfernen", { p_key: key, p_ids: ids, p_version: erwartung && erwartung.v != null ? erwartung.v : null, p_grund: grund || null }); if (error) throw mitStatus(error, status); return data || { ok: false, grund: "leer" }; }; SUPABASE_SPEICHER.dokSetzen = async function dokSetzen(key, dok, version) { if (!DOK_TEIL_SCHLUESSEL.test(key)) throw new Error("dokSetzen : clé non admise " + key); const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: JSON.stringify(dok), p_version: version }); if (error) throw mitStatus(error, status); return data || { ok: false, grund: "leer" }; }; SUPABASE_SPEICHER.setMitEntfernen = async function setMitEntfernen(key, value, erwartung, ids, grund) { let v = erwartung && erwartung.v != null ? erwartung.v : null; if (v == null) { if (erwartung && erwartung.da === false) return SUPABASE_SPEICHER.set(key, value, erwartung); const z = await SUPABASE_SPEICHER.get(key, true); if (!z || z.version == null) return SUPABASE_SPEICHER.set(key, value, erwartung); v = z.version; } const { data, error, status } = await supabase.rpc("app_state_setzen_mit_entfernen", { p_key: key, p_wert: value, p_version: v, p_entfernen: ids, p_grund: grund || null }); if (error) throw mitStatus(error, status); if (!data || !data.ok) { const kol = new Error("Kollision: " + key); kol.kollision = true; try { const z = await SUPABASE_SPEICHER.get(key, true); kol.serverStand = z ? { value: z.value, version: z.version == null ? null : z.version } : null; } catch (x) { console.warn("[storage] Serverstand nach Kollision nicht lesbar", x); } throw kol; } return { version: data.version }; };   // EXT-19 (3.5.4, Listen-Wache, ligne neutre) — `setMitEntfernen` : l'écriture entière d'une clé gardée qui RETIRE des entrées nommées (RPC app_state_setzen_mit_entfernen, 290000) ; sans version lue : la version relue (la Wache refuse toute autre perte) · EXT-19 (3.5.2, ligne neutre : liens LAUF 4 citent ce fichier par ligne) — `entfernen` : la geste de suppression (RPC dokumente_entfernen, 250100 ; la Notbremse trg_19 refuse tout autre retrait) ; `dokSetzen` : le rejeu de la file pour state:dokumente, fiche par fiche, sans repli sur l'écriture entière
 /** Banc : la porte comme au premier appel. */
 SUPABASE_SPEICHER._dokTeilFuerBank = () => { dokTeilTuerFehlt = false; };   // propriété, pas `export` (fin du fichier jouée par des bancs)
 
@@ -900,16 +900,16 @@ async function pufferGet(key, frisch, opts) {
   return r;
 }
 // Notre propre écriture devient la valeur connue à sa nouvelle version : la vue
-// suivante ne retélécharge pas ce que cet onglet vient d'envoyer. (setTeil : la
-// liste de l'onglet, dont la relecture normalisée est celle du serveur.)
-for (const name of ["set", "setTeil"]) {
+// suivante ne retélécharge pas ce que cet onglet vient d'envoyer. EXT-19/EXT-18 (3.5.2) : SAUF après `setTeil` — la liste de
+// l'onglet périmée empoisonnait le tampon sous la version neuve (Vorfall 578 → 451) ; après setTeil le tampon est VIDÉ.
+for (const name of ["set", "setTeil", "setMitEntfernen"]) {   // 3.5.4 : la geste des clés gardées vide aussi le tampon
   const echt = SUPABASE_SPEICHER[name];
   SUPABASE_SPEICHER[name] = async function (key, value, ...rest) {
     const p = puffer();
     p.delete(key);
     laufend.delete(key);
     const r = await echt.call(this, key, value, ...rest);
-    if (r && r.version != null && typeof value === "string" && value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value, version: r.version });
+    if (name === "set" && r && r.version != null && typeof value === "string" && value.length >= PUFFER_MIN && pufferbar(key)) p.set(key, { value, version: r.version });
     return r;
   };
 }

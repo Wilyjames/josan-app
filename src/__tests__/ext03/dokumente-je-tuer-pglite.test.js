@@ -13,7 +13,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import { emptyBlock } from "../../lib/woche.js";
-import { setzen, lesen, aendern, upsert } from "../w4/_ma-schreiben.js";
+import { setzen, lesen, aendern, upsert, U } from "../w4/_ma-schreiben.js";
 import { r32Base, PROFILE, ok, abgewiesen } from "../w4/_r32.js";
 
 vi.mock("../../supabase.js", () => ({
@@ -24,6 +24,25 @@ vi.mock("../../modules/notifications/repository.js", () => ({
 }));
 
 const MIGRATION = "20261030030200_ext03_dokumente_teilrecht_je_tuer.sql";
+// 28.10.2026 · EXT-19 (3.5.2, Koordinator #20 11:55Z) — RETIRER UNE FICHE PASSE PAR LA GESTE NOMMÉE.
+// La Notbremse (trg_19, 20261030250000) refuse toute écriture entière d'un client qui retire une
+// fiche ; le DROIT de retirer (dateien sur un document ouvert, config.write) reste le même, jugé par
+// trg_16 comme avant, mais par la porte dokumente_entfernen (20261030250100). Mêmes claims que
+// `aendern` (_ma-schreiben.js `als`).
+async function entfernen(d, wer, ids) {
+  const vor = await lesen(d, "state:dokumente");
+  await d.query("select set_config('request.jwt.claims', $1, false)",
+    [JSON.stringify({ sub: U[wer], user_role: wer === "dispo" ? "einsatzleiter" : "mitarbeiter", role: "authenticated" })]);
+  await d.exec("set role authenticated");
+  try {
+    const r = (await d.query("select public.dokumente_entfernen('state:dokumente', $1, $2) r", [ids, vor.version])).rows[0].r;
+    return r && r.ok ? { ok: true } : { ok: false, code: "0ROWS", message: JSON.stringify(r) };
+  } catch (e) { return { ok: false, code: e.code, message: String(e.message || e) }; } finally {
+    await d.exec("reset role");
+    await d.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
+const ids = async (d, praed = () => true) => (await lesen(d, "state:dokumente")).value.filter(praed).map((x) => x.id);
 const { MEM, setDemo, sGet } = await import("../../lib/storage.js");
 const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { dokumentAblage, DOKUMENTE_KEY } = await import("../../lib/dokument/ablage.js");
@@ -146,14 +165,20 @@ describe("ce que la règle ferme", () => {
     abgewiesen(await aendern(db, "einsatzleiter", "state:dokumente", (l) => l.map((d) => ({ ...d, unterschriften: d.unterschriften.slice(1) }))), "einsatzleiter");
   });
   it("retirer un document : dateien sur un document ouvert, jamais sur un signé ; la Geschäftsführung (config.write) restaure tout", async () => {
+    // 28.10.2026 · EXT-19 : même droit, même jugement (trg_16), par la geste dokumente_entfernen (en-tête)
     await setzen(db, "state:dokumente", offen());
-    ok(await aendern(db, "teamleiter", "state:dokumente", (l) => l.filter((d) => d.zustand === "archiviert")), "teamleiter");
+    ok(await entfernen(db, "teamleiter", await ids(db, (d) => d.zustand !== "archiviert")), "teamleiter");
     expect((await lesen(db, "state:dokumente")).value.map((d) => d.zustand)).toEqual(["archiviert"]);
     await setzen(db, "state:dokumente", offen());
-    abgewiesen(await aendern(db, "teamleiter", "state:dokumente", () => []), "teamleiter");   // l'archivé reste
+    abgewiesen(await entfernen(db, "teamleiter", await ids(db)), "teamleiter");   // l'archivé reste
     await setzen(db, "state:dokumente", gelesen());
-    abgewiesen(await aendern(db, "teamleiter", "state:dokumente", () => []), "teamleiter");
-    ok(await upsert(db, "chefin", "state:dokumente", []), "chefin");
+    abgewiesen(await entfernen(db, "teamleiter", await ids(db)), "teamleiter");
+    ok(await entfernen(db, "chefin", await ids(db)), "chefin");
+    // et l'écriture entière qui retire, même pour config.write : la Notbremse (P0001)
+    await setzen(db, "state:dokumente", gelesen());
+    const r = await upsert(db, "chefin", "state:dokumente", []);
+    expect(r.ok).toBe(false);
+    expect(r.message).toMatch(/dokumente_schrumpfen_verboten/);
   });
   it("2000 documents : la garde reste linéaire (R3.4 : le MA signait sous le délai du serveur)", async () => {
     // Mesuré 28.10 (PGlite) : 224 ms sans garde, 346 à 711 ms avec. La borne
@@ -180,7 +205,7 @@ describe("ROUGE sans la migration", () => {
       const g = GESTEN.find((x) => x.name === "unterschreiben lagerist (gelé)").nach;
       await setzen(roh, "state:dokumente", g);
       ok(await aendern(roh, "qm", "state:dokumente", (l) => l.map((d) => ({ ...d, felder: {} }))), "qm");
-      ok(await aendern(roh, "qm", "state:dokumente", () => []), "qm");
+      ok(await entfernen(roh, "qm", await ids(roh)), "qm");   // 28.10.2026 · EXT-19 : retirer par la geste (en-tête)
     } finally { await roh.close(); }
   }, 300000);
 });

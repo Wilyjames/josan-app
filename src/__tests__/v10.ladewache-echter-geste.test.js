@@ -555,6 +555,13 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // quand sa feuille est ouverte ; il LIT la cible du clic pour refermer la
       // feuille, aucun preventDefault, aucun stopPropagation. Fond neutre relu.
       "modules/gemeinsam/JosanWahl.jsx": ["mousedown"],
+      // 28.10.2026 · R3.5.1 (RETEST B7, kaskade_journal) : la reprise des cascades
+      // attend le premier geste (lib/kaskadeNachholen.js). Capture sur `document`,
+      // pose au montage de la barre hors ligne ; il LIT `isTrusted` (un clic de
+      // script ne compte pas) et lance au plus UNE reprise par session — aucun
+      // preventDefault, aucun stopPropagation, rien n'est écrit à l'ouverture.
+      // Fond neutre relu : src/lib/__tests__/r351-kaskade-nachholen-geste.test.js ⑥.
+      "components/OfflineLeiste.jsx": ["pointerdown"],
     });
   });
 });

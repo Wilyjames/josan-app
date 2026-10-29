@@ -77,7 +77,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern } from "../abrechnung.js";
 import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
-import { akteurPerson } from "../../../lib/verlauf.js";
+import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
 import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js";
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
@@ -158,8 +158,8 @@ export default function Zeiterfassung({
   data = null, setMsgs = null,
 }) {
   const regel = sichtRegel(sicht);
-  const darf = rechteDienst.darf("zeitbefund", drole, schreibRechte);
-  const refus = darf ? "" : (rechteDienst.fehler("zeitbefund", drole, schreibRechte,
+  const maSitzung = istMaRolle(drole); const darf = !maSitzung && rechteDienst.darf("zeitbefund", drole, schreibRechte);   // EXT-20 (ordre de Wilfrid, 28.10.2026) : le Mitarbeiter n'est pas dans la matrice — la lui demander à chaque rendu écrivait un « Zugriff verweigert » par rendu (l'Ereignis du Screenshot) ; sa règle est celle de la case (maRecht.js, `istSperreVon`), la même que la porte
+  const refus = darf ? "" : maSitzung ? tt(ZEIT_MA_NUR_IST) : (rechteDienst.fehler("zeitbefund", drole, schreibRechte,
     "Zeiterfassung") || tt("Dieses Profil darf hier nicht schreiben"));
   // LE DÉCOMPTE RESSERRE LA GARDE, IL NE L'ÉLARGIT PAS (clause 223). Six
   // profils saisissent des heures ; trois seulement décomptent une paie.
@@ -173,7 +173,7 @@ export default function Zeiterfassung({
   const refusSehen = blickFehler ? tt(blickFehler) : "";
   // QUI AGIT A UN NOM (n°159) : la personne de la session, jamais un libellé
   // de profil — `akteurPerson` écarte un rôle déguisé en quelqu'un.
-  const akteur = akteurPerson(verlaufAkteur()) || null;
+  const akteur = akteurPerson(verlaufAkteur()) || null; const istSperreVon = (z) => { if (!maSitzung) return null; const o = z && z.ort; const w = o ? ((week && week.tag === o.weekTag) ? week : ((wochen || []).find((x) => x && x.tag === o.weekTag) || null)) : null; const a = verlaufAkteur() || {}; const f = maZeitFehler({ week: w, ort: o, vorher: z && z.ist, wer: { name: akteur || a.name || "", maId: a.maId || null } }); return f ? tt(f) : ""; };   // EXT-20 : le refus de la case Ist pour le Mitarbeiter ("" = il écrit), `null` pour un profil (la matrice parle)
   // Décision 40 : le Nachtrag est à la Geschäftsführung seule. L'écran pose
   // la MÊME question que la porte pour le DIRE avant le clic.
   const nachtragFehler = nachtragRolleFehler(drole);
@@ -997,7 +997,7 @@ export default function Zeiterfassung({
                         <tr>
                           <th>{tt("Person")}</th>
                           <th>{tt("Plan")}</th>
-                          <th>{tt("Ist")}</th>
+                          {sicht !== "sakra" ? <th>{tt("Ist (Sakra/Team)")}</th> : null}<th>{sicht === "lohn" ? tt("Ist (Lohn-Manager)") : tt("Ist")}</th>{/* Wilfrid, 28.10.2026 : Soll (Plan), Ist du Sakra et de son équipe, Ist du Lohn-Manager — côte à côte */}
                           <th className="num">{tt("Abweichung")}</th>
                           {/* UPDATE 16 : la double valeur. L'en-tête nomme
                               QUI décompte — « Abrechnung » seul laisserait
@@ -1011,7 +1011,7 @@ export default function Zeiterfassung({
                       </thead>
                       <tbody>
                         {k.zeilen.map((z) => (
-                          <ZeiterfassungZeile key={z.id} z={z} darf={darf} refus={refus}
+                          <ZeiterfassungZeile key={z.id} z={z} darf={darf} refus={refus} istSperre={istSperreVon(z)}
                             laeuft={laeuft} sicht={sicht}
                             zelle={zelle.startsWith(`${z.id}::`) ? zelle : ""} setZelle={setZelle}
                             offen={String(offen || "").startsWith(`${z.id}::`) ? offen : ""} setOffen={setOffen}
@@ -1072,7 +1072,7 @@ export default function Zeiterfassung({
 //  bloc de styles qui la replie (`.ze-tbl` en `display:block` sous 430 px),
 //  pas un second composant — deux rendus pour une ligne divergeraient.
 // ============================================================
-const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
+const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, laeuft, sicht, zelle, setZelle,
   offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung,
   onIstFreigeben = null, darfFreigeben = false, refusFreigeben = "",
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
@@ -1106,7 +1106,7 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, la
 
   const ohneSchicht = !z.ort;
   const zPlan = plage(z.plan);
-  const zIst = plage(z.ist);
+  const zIst = plage(z.ist); const zMeldung = plage(z.ist && z.ist.meldung);   // EXT-20 : l'Ist MELDÉ par le Sakra/l'équipe, à côté de l'Ist corrigé
   const sperrGrund = !darf ? refus
     : ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : "";
   // R3.3 · F4 (Inhaber via Koordinator) : le Sakra MELDE la présence de son équipe
@@ -1115,7 +1115,7 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, la
   // Durchführung et les gestes de masse restent fermés pour lui.
   const sperrPraesenz = sicht === "sakra" && !darf
     ? (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : "")
-    : sperrGrund;
+    : sperrGrund; const sperrIst = istSperre == null ? sperrGrund : (ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es keine Zelle zu füllen.") : istSperre);   // EXT-20 : la case Ist du Mitarbeiter suit SA règle (sa case, la Schicht du Sakra, jamais une case geprüft)
 
   const zid = (sp) => zellId(z.id, sp);
   const aktiv = (sp) => (zelle === zid(sp) ? " ze-zelle-an" : "");
@@ -1144,19 +1144,19 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, la
           </span>
         ) : null}
       </td>
-      <td className={`ze-ist${aktiv("ist")}`} data-label={tt("Ist")}>
+      {sicht !== "sakra" ? (<td className="ze-plan" data-label={tt("Ist (Sakra/Team)")} data-anker="ze-ist-gemeldet">{zMeldung || <span className="ze-unbekannt">{tt("nicht gemeldet")}</span>}{zMeldung && z.ist.meldung.wer ? <span className="ze-funktion">{tt("durch")} {z.ist.meldung.wer}</span> : null}</td>) : null}<td className={`ze-ist${aktiv("ist")}`} data-label={sicht === "lohn" ? tt("Ist (Lohn-Manager)") : tt("Ist")}>
         <div className="ze-zeit" data-zelle={zid("ist")} tabIndex={0}
           onFocus={() => setZelle(zid("ist"))}>
           <input className="inp ze-inp" type="time" value={von} aria-label={tt("Ist von")}
-            data-anker="ze-ist-von" disabled={!!sperrGrund || laeuft}
-            title={sperrGrund} onChange={(e) => setVon(e.target.value)} />
+            data-anker="ze-ist-von" disabled={!!sperrIst || laeuft}
+            title={sperrIst} onChange={(e) => setVon(e.target.value)} />
           <input className="inp ze-inp" type="time" value={bis} aria-label={tt("Ist bis")}
-            data-anker="ze-ist-bis" disabled={!!sperrGrund || laeuft}
-            title={sperrGrund} onChange={(e) => setBis(e.target.value)} />
+            data-anker="ze-ist-bis" disabled={!!sperrIst || laeuft}
+            title={sperrIst} onChange={(e) => setBis(e.target.value)} />
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-ist-speichern"
-            disabled={!!sperrGrund || laeuft || (von === ((z.ist && z.ist.von) || "")
+            disabled={!!sperrIst || laeuft || (von === ((z.ist && z.ist.von) || "")
               && bis === ((z.ist && z.ist.bis) || ""))}
-            title={sperrGrund || ((von === ((z.ist && z.ist.von) || "")
+            title={sperrIst || ((von === ((z.ist && z.ist.von) || "")
               && bis === ((z.ist && z.ist.bis) || ""))
               ? tt("Nichts geändert — es gibt nichts zu speichern.") : "")}
             onClick={() => onIst(z, von, bis)}>{tt("Speichern")}</button>
@@ -1186,7 +1186,7 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, la
                 {frei ? "✓ " + tt("Freigegeben") : tt("Freigeben")}</button>);
           })()}
         </div>
-        {!zIst ? <span className="ze-unbekannt">{tt("nicht erfasst")}</span> : null}
+        {!zIst ? <span className="ze-unbekannt">{tt("nicht erfasst")}</span> : null}{istGeprueft(z.ist) ? <span className="wchip slate ze-chip" data-anker="ze-ist-geprueft" title={tt("Vom Lohn-Manager geprüft")}>{"✓ " + tt("geprüft")}</span> : null}{zMeldung && zIst && zMeldung !== zIst ? <span className="wchip amber ze-chip" data-anker="ze-ist-korrigiert" title={tt("Gemeldet") + " " + zMeldung}>{tt("korrigiert")}</span> : null}
       </td>
       <td className="num ze-abw" data-label={tt("Abweichung")}>
         {z.abweichung

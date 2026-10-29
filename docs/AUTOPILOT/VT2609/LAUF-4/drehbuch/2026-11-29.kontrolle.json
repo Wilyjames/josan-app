@@ -12746,7 +12746,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:631 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -12819,7 +12819,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:631 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -12897,7 +12897,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:631 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -13066,7 +13066,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:940 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:947 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -13156,7 +13156,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:940 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:947 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -13278,7 +13278,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:940 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:947 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -13801,7 +13801,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -13880,7 +13880,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -13983,7 +13983,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -14144,7 +14144,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:964 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -14229,7 +14229,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:964 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -14343,7 +14343,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:956 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:964 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -14452,7 +14452,7 @@
      "porte": "lnManagementRepository.boxNeuZuordnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:800",
+     "zeile": "src/modules/ln/managementRepository.js:819",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -14518,7 +14518,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:630 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -14615,7 +14615,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:630 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -14736,7 +14736,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:630 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -14900,7 +14900,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:949 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -14988,7 +14988,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:949 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -15100,7 +15100,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:949 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -16354,7 +16354,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:965 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -16481,7 +16481,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:965 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -16611,7 +16611,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:965 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -16719,7 +16719,7 @@
      "porte": "lnRepository.einreichen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:89",
+     "zeile": "src/modules/ln/repository.js:95",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "redéposer sur la même clé remplace le rec (une seule entrée par clé, le compteur anzahlAblehnungen survit) et ajoute une ligne de Verlauf ; un dépôt sans fichier est refusé sans rien écraser (verweigert true)",
@@ -23615,7 +23615,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:940 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:947 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -30871,7 +30871,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1090 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -31032,7 +31032,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1090 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -31118,7 +31118,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1090 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -31228,7 +31228,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1090 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -38313,7 +38313,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:631 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:638 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -39554,7 +39554,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1090 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -40307,7 +40307,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:940 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:947 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -40388,7 +40388,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:636 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:643 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -40476,7 +40476,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:623 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:630 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -40549,7 +40549,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:957 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:965 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"

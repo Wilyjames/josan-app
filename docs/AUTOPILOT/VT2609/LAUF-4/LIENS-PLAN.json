@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-28T09:28:01.343Z",
+ "erzeugtAm": "2026-10-28T16:05:27.860Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 2688,
+  "liens": 2690,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7411,
   "gestesPorteurs": 5497,
-  "liensOuverts": 2688,
+  "liensOuverts": 2690,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -1179,6 +1179,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -1213,6 +1214,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -1780,6 +1782,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -2835,6 +2838,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -10959,6 +10963,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
     "fuhrparkRepository.protokollAnlegen>kv:state:fuhrpark",
@@ -11950,6 +11955,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
@@ -12995,6 +13001,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
@@ -13175,6 +13182,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
@@ -13332,6 +13340,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
@@ -16410,6 +16419,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
@@ -17762,6 +17772,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
@@ -36941,6 +36952,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -40565,6 +40577,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -40579,6 +40592,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -41341,6 +41355,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -43333,6 +43348,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
@@ -56648,6 +56664,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -58329,6 +58346,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
@@ -61463,6 +61481,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
@@ -61861,6 +61880,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.loeschen>kv:state:fuhrpark",
@@ -80883,6 +80903,7 @@
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+      "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
       "lien:fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions"
      ]
     },
@@ -81535,6 +81556,7 @@
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:event_log",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:eventlog_archiv_marken",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:kv_dateien_stand",
+    "fuhrparkRepository.fuehrerscheinSetzen>tabelle:papierkorb",
     "fuhrparkRepository.fuehrerscheinSetzen>tabelle:role_permissions",
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
     "funktionenRepository.funktionenBestaetigen>kv:state:eventlog",
@@ -81905,6 +81927,7 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
@@ -82102,6 +82125,7 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:eventlog_archiv_marken",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
+    "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",

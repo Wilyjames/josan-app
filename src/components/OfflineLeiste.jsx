@@ -20,7 +20,7 @@ import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, 
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
 // cascade de suppression, elle, n'avait personne. Voir `lib/kaskade-journal.js`.
-import { baustelleKaskadenWiederaufnehmen, kaskadenNachholenErlaubt } from "../lib/baustelleCascade.js";
+import { baustelleKaskadenWiederaufnehmen, kaskadenNachholenErlaubt } from "../lib/baustelleCascade.js"; import { kaskadenVormerken, kaskadenGeste } from "../lib/kaskadeNachholen.js";
 // J-LOHN-BLOCK (23.10) — la boîte au motif obligatoire et le nom de qui jette :
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js";
@@ -163,7 +163,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     // change.
     // 27.10.2026 (R3.2) : seule une session qui écrit `plan` rejoue — la porte
     // est demandée AVANT, sans bruit ; l'acteur arrivé plus tard relance.
-    const kaskadenNachholen = () => (kaskadenNachholenErlaubt() ? baustelleKaskadenWiederaufnehmen() : Promise.resolve([]))
+    const kaskadenNachholenJetzt = () => (kaskadenNachholenErlaubt() ? baustelleKaskadenWiederaufnehmen() : Promise.resolve([]))   // R3.5.1 (RETEST B7, kaskade_journal) : ouvrir n'écrit rien — la reprise est mise de côté et part au premier geste, une fois par session (lib/kaskadeNachholen.js)
       .then((r) => {
         const liste = Array.isArray(r) ? r : [];
         const getan = liste.filter((x) => x && x.wiederaufgenommen).length;
@@ -172,6 +172,9 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
         if (schlaeft) console.info(`[kaskade] ${schlaeft} Kaskade(n) warten (Abklingzeit — der letzte Versuch hat nichts bewegt)`);
       })
       .catch(() => { /* le prochain démarrage repassera */ });
+    const kaskadenNachholen = () => { kaskadenVormerken(kaskadenNachholenJetzt); };
+    const geste = (ev) => { kaskadenGeste(ev); };
+    document.addEventListener("pointerdown", geste, true); document.addEventListener("keydown", geste, true);
     kaskadenNachholen();
     const abAkteur = aufAkteur(() => { kaskadenNachholen(); });
     const auf = () => { setOnline(true); zaehlen(); kaskadenNachholen(); };
@@ -209,6 +212,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     return () => {
       window.removeEventListener("online", auf);
       window.removeEventListener("offline", ab);
+      document.removeEventListener("pointerdown", geste, true); document.removeEventListener("keydown", geste, true);
       try { abHorcher && abHorcher(); } catch { /* déjà libéré */ }
       try { abAkteur && abAkteur(); } catch { /* déjà libéré */ }
       clearInterval(timer);

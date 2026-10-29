@@ -19,7 +19,7 @@
 //     personnes connectées ». Sauvegarde COMPLÈTE d'abord, puis :
 //     la CONFIGURATION reste, les SAISIES d'exploitation partent.
 // ============================================================
-import { sGet, sSet, sGetPraefix, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, sGetPraefix, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js"; import { ersetzenMitLoeschGeste } from "../../lib/dokument/loeschGeste.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "../../lib/roles.js";
@@ -553,7 +553,7 @@ export async function demoRaumLeeren() {
     //  l autre. L effacement, lui, ne change pas d un iota : la clef est mise a
     //  `null` dans tous les cas, orpheline comprise.
     const vorhanden = (await sGet("demo:" + k, null)) != null;
-    await sSet("demo:" + k, null);
+    await ersetzenMitLoeschGeste("demo:" + k, null);   // EXT-26 3.5.4 : demo:state:* gardés (Listen-Wache) et demo:state:dokumente (Notbremse) — le vidage s'annonce
     if (vorhanden) n++;
   };
   for (const konvId of await beideIndizes("state:chatindex")) await leer("chat:konv:" + konvId);
@@ -717,7 +717,7 @@ export async function werksReset(akteur, rolle, grund) {
   }
 
   // 2) Les magasins d'exploitation : vidés.
-  for (const k of KOMPLETT_LEEREN) await sSet(k, LEER_WERT(k));
+  for (const k of KOMPLETT_LEEREN) await ersetzenMitLoeschGeste(k, LEER_WERT(k));   // EXT-19 (3.5.2) : state:dokumente se vide par la geste de suppression (la Schrumpf-Wache refuse le reste)
 
   // 2 bis) 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
   // `state:eventlog_archiv` est dans KOMPLETT_LEEREN et le reste (l'archive

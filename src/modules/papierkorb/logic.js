@@ -1,0 +1,106 @@
+// ============================================================
+//  EXT-21 · 28.10.2026 — HOTFIX 3.5.2 · LE PAPIERKORB, CE QUE L'ÉCRAN EN LIT.
+//
+//  Inhaber : « crée une corbeille où les choses effacées transitent
+//  d'abord ». La table `papierkorb` (20261030270000) se remplit au serveur
+//  seul (trg_93) ; l'écran LIT (RLS) et propose « Wiederherstellen ».
+//  Les juges ici sont le MIROIR de la porte serveur, pas la porte :
+//    · lire       = sonder.vollzugriff (Admin, GF) ; la Verwaltung si elle
+//                   tient schreiben.dateien (le Bereich de state:dokumente) ;
+//    · restaurer  = sonder.vollzugriff ET schreiben.dateien.
+//  Un profil qui ne lit pas ne voit RIEN (pas de section vide).
+//
+//  LES LOIS QUE CE MODULE SERT (3.5.5, WORTLAUT-ABDECKUNG : « code sans loi ») :
+//    · Wortlaut 40  — la suppression est une cascade automatique, documentée :
+//      ce qui part (fiche, entrée de liste, Kasten du plan) passe d'abord ici ;
+//    · Wortlaut 77  — la suppression manuelle d'une Baustelle, rapide et
+//      fiable : ses Kästen sont déposés par le serveur, rien n'est demandé
+//      de plus à l'écran ;
+//    · Wortlaut 28  — supprimer une Schicht demande confirmation : la boîte
+//      dit désormais où va le jour (le Papierkorb), au lieu de l'irréversible ;
+//    · Wortlaut 99  — le Verlauf : chaque restauration y écrit une ligne
+//      (aktion papierkorb_wiederhergestellt, FRAGE C).
+// ============================================================
+import { hatRecht } from "../../lib/rechte.js";
+import { DROLE_LABEL } from "../../lib/roles.js";
+import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
+
+const VOLL = ["master", "chefin"];
+
+export const darfPapierkorbLesen = (drole) =>
+  hatRecht("sonder.vollzugriff", drole, VOLL) || (drole === "verwaltung" && hatRecht("schreiben.dateien", drole));
+
+export const darfPapierkorbWiederherstellen = (drole) =>
+  hatRecht("sonder.vollzugriff", drole, VOLL) && hatRecht("schreiben.dateien", drole);
+
+const QUELLE = {
+  loeschgeste: "gelöscht",
+  dienst: "Systemwartung",
+  zeile_geloescht: "Liste gelöscht",
+  schreiben: "überschrieben",
+  papierkorb_ablegen: "abgelegt",
+  plan_schreiben: "gelöscht",
+};
+// 3.5.5 : le Wochenplan — une ligne de table supprimée = la Baustelle ou la semaine
+const QUELLE_PLAN = { zeile_geloescht: "Baustelle/Woche gelöscht" };
+const TEIL_PLAN = { kasten: "Kasten", tag: "Schicht", person: "Personenzeile" };
+
+// 3.5.4 · Stufe 2 (Inhaber 14:5xZ : « Ansicht zeigt Domäne ») : les clés de la
+// Listen-Wache d'EXT-19 (20261030290000), même nom de domaine que le serveur.
+export const DOMAENE_LABEL = {
+  dokumente: "Ausgangsdokumente",
+  ln: "Leistungsnachweise",
+  zeitbefunde: "Zeiterfassung",
+  dokumentregister: "Dokumentregister",
+  dokumentregister_zeiger: "Dokumentregister (Zeiger)",
+  akten: "Akten",
+  lnanfragen: "LN-Anfragen",
+  antraege: "Anträge",
+  sonstige_antraege: "Sonstige Anträge",
+  plan: "Wochenplan",
+};
+
+/** « wer » : les rôles du serveur (`administrator,…`) en libellés de la maison. */
+export function werText(rolle) {
+  if (!rolle || rolle === "service") return "System";
+  return String(rolle).split(",").filter(Boolean)
+    .map((r) => DROLE_LABEL[ROLLE_ZU_DROLE[r] || r] || r).join(", ");
+}
+
+/** Une ligne lue → ce que la liste affiche. */
+export function papierkorbZeile(z) {
+  const plan = z.domaene === "plan";
+  const was = z.bezeichnung || (z.domaene && z.domaene !== "dokumente"
+    ? [z.titel || z.name, z.nummer || z.eintrag_id].filter(Boolean).join(" · ")
+    : [z.vorlage, z.akte].filter(Boolean).join(" · ")) || z.eintrag_id || "—";
+  return {
+    id: z.id,
+    was,
+    domaene: DOMAENE_LABEL[z.domaene] || z.domaene || "",
+    teil: (plan && TEIL_PLAN[z.teil]) || z.teil || "",
+    eintragId: z.eintrag_id || "",
+    wer: werText(z.rolle),
+    wann: z.entfernt_am || null,
+    grund: z.grund || "",
+    art: (plan && QUELLE_PLAN[z.quelle]) || QUELLE[z.quelle] || z.quelle || "",
+    zurueck: z.wiederhergestellt_am || null,
+  };
+}
+
+/** Les refus du serveur (papierkorb_wiederherstellen) en phrases. */
+export const PAPIERKORB_GRUND = {
+  schon_wiederhergestellt: "Bereits wiederhergestellt.",
+  id_vorhanden: "Ein Dokument mit dieser ID ist bereits in der Liste — nichts überschrieben.",
+  kollision: "Die Liste wurde gerade geändert — bitte erneut versuchen.",
+  ohne_id: "Eintrag ohne ID — nicht wiederherstellbar.",
+  unbekannt: "Eintrag nicht gefunden.",
+  // 3.5.5 · Wochenplan (20261030340000)
+  woche_fehlt: "Die Woche gibt es nicht mehr — nichts wiederhergestellt.",
+  monat_geschlossen: "Der Lohnmonat dieser Woche ist abgeschlossen — nichts wiederhergestellt.",
+  sid_vorhanden: "Eine Schicht dieses Kastens ist wieder im Plan — nichts überschrieben.",
+  schicht_fehlt: "Der Kasten dieser Schicht ist nicht mehr im Plan.",
+  tag_belegt: "Der Tag ist inzwischen wieder geplant — nichts überschrieben.",
+  kasten_geaendert: "Die Woche wurde gerade geändert — bitte erneut versuchen.",
+  struktur_geaendert: "Die Woche wurde gerade geändert — bitte erneut versuchen.",
+  kasten_zuerst: "Zuerst den Kasten dieses Eintrags im Wochenplan wiederherstellen.",
+};

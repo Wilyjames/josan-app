@@ -62,6 +62,17 @@ export function lebenderVertrag(unterkunftId, vertraege = []) {
  *  sous « Verträge & Zahlungen » (nouveau contrat à partir d'une date). */
 export const VERTRAGSFELDER = Object.freeze(["kostenMonat", "vertragsBeginn", "vertragsEnde"]);
 
+/** RETEST 3.5 · B2 (Staging 28.10) — le verrou montrait la FICHE (700) quand
+ *  le bail vivant et la pastille disaient 650. Les champs verrouillés lisent
+ *  le BAIL : loyer = betrag + nebenkosten (la somme de la pastille,
+ *  `mieteAnzeige`), von, bis. Affichage seul : `hausAenderungPatch` saute ces
+ *  champs, rien n'est réécrit. Pur ; sans bail, rien. */
+export function vertragsfelderAusVertrag(v) {
+  if (!v) return {};
+  const summe = Math.round(((+v.betrag || 0) + (+v.nebenkosten || 0)) * 100) / 100;
+  return { kostenMonat: summe, vertragsBeginn: v.von || "", vertragsEnde: v.bis || "" };
+}
+
 /** Le patch d'« Ändern » : seulement ce qui a changé ; avec un bail vivant,
  *  jamais les champs du bail. Pur. */
 export function hausAenderungPatch(alt, neu, { vertragGesperrt = false } = {}) {

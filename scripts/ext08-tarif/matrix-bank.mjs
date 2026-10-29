@@ -245,6 +245,43 @@ const loehneWerte1 = await werte();
 if (loehneWerte0 !== loehneWerte1) befunde.push("loehne: Werte vor/nach dem Rundgang verschieden");
 fs.writeFileSync(path.join(OUT, "loehne-werte.txt"), loehneWerte1);
 
+// 28.10.2026 · EXT-06 · 3.5.1 (Koordinator #23 10:32Z, RETEST Lohn ff22fba06) — AM TELEFON DECKTE DIE
+// KLEBENDE NAMENSSPALTE DAS FELD « DATEV-PNr. » UND SEINEN HINWEIS ZU. Mechanik : der Browser rollt ein
+// fokussiertes Feld an den LINKEN Rand der Hülle — dorthin, wo die klebende Spalte liegt. Je Thema bei
+// 390 px, wie die Person : Feld antippen (Fokus), eine ungültige Nummer tippen, Enter (der Hinweis
+// erscheint, nichts wird gespeichert). Zusicherung : Feld UND Hinweis liegen oben (elementFromPoint),
+// nicht unter der Namensspalte. Danach den Entwurf zurücknehmen (Wert unverändert).
+for (const theme of ["light", "dark"]) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
+  await page.waitForTimeout(250);
+  await loehneVorbereiten();
+  const feld = page.locator('.tarif-matrix .tbl.loehne tbody tr:not([data-platzhalter]) input[aria-label="DATEV-Personalnummer"]').first();
+  if (!(await feld.count())) { befunde.push(`loehne 390px ${theme} (3.5.1): Feld DATEV-PNr. fehlt`); continue; }
+  const vorher = await feld.inputValue();
+  await feld.evaluate((e) => { const sc = e.closest(".table-scroll"); sc.scrollLeft = sc.scrollWidth; });
+  await feld.focus();
+  await page.keyboard.press("End"); await page.keyboard.type("0"); await page.keyboard.press("Enter");
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(OUT, `telefon-pnr-fokus-${theme}.png`) });
+  const tel = await feld.evaluate((e) => {
+    const td = e.closest("td"); const sc = e.closest(".table-scroll"); const fehler = [];
+    const links = td.parentElement.firstElementChild.getBoundingClientRect().right; const rechts = sc.getBoundingClientRect().right;
+    // ganz sichtbar = rechts der klebenden Spalte und innerhalb der Hülle
+    const sichtbar = (x, name) => { const r = x.getBoundingClientRect();
+      if (r.left < links - 1 || r.right > rechts + 1) fehler.push(`${name} liegt bei ${Math.round(r.left)}–${Math.round(r.right)} px, sichtbar ist ${Math.round(links)}–${Math.round(rechts)} px (Namensspalte klebt bis ${Math.round(links)})`); };
+    sichtbar(e, "Feld DATEV-PNr.");
+    const h = td.querySelector('[role="alert"]');
+    if (!h) fehler.push("kein Hinweis nach ungültiger Eingabe"); else sichtbar(h, "Hinweis");
+    return { fehler, spalteRechts: Math.round(links), huelleRechts: Math.round(rechts), aktiv: document.activeElement === e };
+  });
+  // den Entwurf zurücknehmen : Feld leeren, alten Wert tippen, verlassen
+  await feld.fill(vorher); await feld.evaluate((e) => e.blur());
+  await page.waitForTimeout(200);
+  protokoll.push({ name: "loehne-telefon-pnr", theme, ...tel });
+  for (const f of tel.fehler) befunde.push(`loehne 390px ${theme} (3.5.1): ${f}`);
+}
+
 await oeffnen("Projekte & Nachträge");
 // Preiskatalog : einen Kunden wählen.
 const kunde = page.locator("input[list=pj-kunden]").first();

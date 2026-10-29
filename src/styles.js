@@ -5278,7 +5278,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    deux jetons differents : c est la taille RENDUE qui compte, pas le nom
    du jeton. */
 @media(max-width:620px){.tbl.loehne{font-size:var(--fs-xs)}.tbl.loehne th,.tbl.loehne td{padding:5px 4px}.tbl.loehne th small{font-size:var(--fs-xs)}}
-@media(max-width:620px){.tbl.loehne input.lohn,.tbl.loehne .inp.lohn{width:64px;min-height:44px}.tbl.loehne .inp.cell{min-height:44px}.tbl.loehne .inp.cell.stkl{max-width:96px}}/* EXT-08 Tarif-Matrix (Anzeige 3.5) : kopf und erste spalte kleben auf dem jeton der flaeche (hell und dunkel), die ecke liegt ueber den kopfzellen, zahlen rechts in tabellenziffern, ziele 44 px bis zum tablet */.table-scroll.tarif-matrix thead th,.table-scroll.tarif-matrix .tbl td.b:first-child{background:var(--flaeche)}.table-scroll.tarif-matrix thead th:first-child,.table-scroll .tbl.loehne thead th:first-child{z-index:3}.tarif-matrix .tarif-zahl{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:1024px){.tarif-matrix .inp.cell,.tarif-matrix .linkbtn,.tarif-matrix .edp-del{min-height:44px}.tarif-matrix .linkbtn{display:inline-flex;align-items:center}}
+@media(max-width:620px){.tbl.loehne input.lohn,.tbl.loehne .inp.lohn{width:64px;min-height:44px}.tbl.loehne .inp.cell{min-height:44px}.tbl.loehne .inp.cell.stkl{max-width:96px}}/* EXT-08 Tarif-Matrix (Anzeige 3.5) : kopf und erste spalte kleben auf dem jeton der flaeche (hell und dunkel), die ecke liegt ueber den kopfzellen, zahlen rechts in tabellenziffern, ziele 44 px bis zum tablet */.table-scroll.tarif-matrix thead th,.table-scroll.tarif-matrix .tbl td.b:first-child{background:var(--flaeche)}.table-scroll.tarif-matrix thead th:first-child,.table-scroll .tbl.loehne thead th:first-child{z-index:4}.tarif-matrix .tarif-zahl{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:1024px){.tarif-matrix .inp.cell,.tarif-matrix .linkbtn,.tarif-matrix .edp-del{min-height:44px}.tarif-matrix .linkbtn{display:inline-flex;align-items:center}}/* EXT-06 3.5.1 (Koordinator 23, RETEST Lohn ff22fba06) : am Telefon lag das Feld DATEV-PNr. samt Hinweis unter der klebenden Namensspalte ; der Hinweis bricht in der Breite des Feldes um statt die Zelle zu dehnen, die Namensspalte ist begrenzt (Namen brechen zwischen den Woertern, nie mitten im Wort, v10), und das Rollen beim Fokus haelt rechts von ihr an ; die Ecke steht auf 4, ueber den Kopfzellen auch am Tablett (dort 3) */.tbl.loehne td .hint[role]{white-space:normal;width:0;min-width:100%;text-align:left}@media(max-width:620px){.table-scroll .tbl.loehne td.b:first-child,.table-scroll .tbl.loehne thead th:first-child{max-width:9rem;white-space:normal;overflow-wrap:break-word}.table-scroll.tarif-matrix{scroll-padding-left:9.75rem}}
 /* Wochenplan : la mosaique defile DANS son cadre */
 @media(max-width:620px){.wm-scroll{max-width:100%;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:10px}}
 @media(max-width:620px){.wm-grid{grid-template-columns:repeat(7,152px);min-width:max-content;gap:8px}}
@@ -19504,7 +19504,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    hors du defilement. Le tiroir du telephone garde sa propre hauteur.
    ============================================================ */
 @media (min-width:621px){
- .pa2-koerper{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:contain;
+ .pa2-koerper{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:auto;/* EXT-24, 28.10.2026 (Scrollen ueberall, Teil 2) : auto statt contain, wie die gemeinsame Regel (EXT-22) - am Ende des Assistenten dreht das Mausrad die Seite weiter. Bank design.scroll-ueberall-2. */
   padding-right:var(--sp-1);scrollbar-gutter:stable}
 }
 /* Sous 621 px, le corps est le TIROIR (.pa2-koerper.pa2-auf, 86vh, defile
@@ -21199,7 +21199,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .sec-b:has(>.drow),.sec-b:has(>.ln-card),.sec-b:has(>.antrag-row),.sec-b:has(>.kf-item),
 .sec-b:has(>.psa-row),
 .dz-tabelle>.table-scroll{
- max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:contain}
+ max-height:var(--h-lange-liste);overflow-y:auto;overscroll-behavior:auto} /* EXT-22, 28.10.2026 (Scrollen ueberall) : DIE GEMEINSAME REGEL. contain hielt das Mausrad fest - eine begrenzte Liste am Ende (Funktionen in den Stammdaten) oder eine Liste, die gar nicht ueberlaeuft (Anträge, Speicher), gab nichts an die Seite weiter : die Seite stand still, ihr Ende war nicht erreichbar. auto gibt am Ende der Liste an die Seite weiter (wie Wortlaut 507). Bank design.scroll-ueberall. */
 /* A L IMPRESSION, RIEN N EST COUPE : le jeton passe a none et la hauteur
    redevient automatique, donc overflow:auto ne rogne plus rien. Un seul
    endroit a changer, pour les quinze selecteurs ci-dessus — la maison le dit

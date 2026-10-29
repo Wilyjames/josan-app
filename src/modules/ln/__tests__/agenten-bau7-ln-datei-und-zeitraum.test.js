@@ -130,13 +130,20 @@ describe("boxZuordnungAufheben — le Leistungszeitraum se retire", () => {
       grund: "x", akteur: "Tobias", rolle: "lnb" })).rejects.toThrow();
   });
 
-  it("le mois clos refuse : une facture s'est peut-être appuyée dessus", async () => {
+  // 28.10.2026 · R3.5.1 L-B1 — ZUSICHERUNG ANGEPASST, Inhaber-Entscheid
+  // 28.10 14:5xZ : Rücknahmen erlaubt, ohne Lohnwirkung (Wortlaut PR #20,
+  // 6472256730, point 3). La reprise passe dans le mois clos, NOTE le mois
+  // (« nach Abschluss ») et la clôture reste intacte. Avant : `.rejects.
+  // toThrow(/geschlossen/)` .
+  it("le mois clos passe et se NOTE — ohne Lohnwirkung", async () => {
     await bestaetigt();
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Chefin", rolle: "chefin" });
     expect(await abschlussRepository.istGeschlossen(MONAT)).toBe(true);
-    await expect(lnManagementRepository.boxZuordnungAufheben({ tag: TAG, bi: 0,
-      grund: "Irrtum", akteur: "Tobias", rolle: "lnb", monat: MONAT, baustelle: "Homburg" }))
-      .rejects.toThrow(/geschlossen/);
+    const r = await lnManagementRepository.boxZuordnungAufheben({ tag: TAG, bi: 0,
+      grund: "Irrtum", akteur: "Tobias", rolle: "lnb", monat: MONAT, baustelle: "Homburg" });
+    expect(r.rec.bestaetigt).toBe(false);
+    expect(r.lohnMonatZu).toBe(MONAT);
+    expect(await abschlussRepository.istGeschlossen(MONAT)).toBe(true);
   });
 
   it("la trace porte l'avant, l'après et le motif (n°158)", async () => {

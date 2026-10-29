@@ -31,7 +31,7 @@ import {
   tageImZeitraum, hakenTageZurueck,
 } from "./management.js";
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
-import { lnMonatVerriegeltFuer } from "./managementRepository.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
+import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
 import { rechnungAbgleich, vorschlaegeAndereWochen, baustellenImZeitraum, baustellenNachAnr, zeileZeitraum } from "./rechnung.js";
 import { rechnungRepository, RECHNUNG_QK } from "./rechnungRepository.js";
@@ -74,7 +74,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
         await saveFile(fileId, pf);
         dateien.push({ fileId, fname: pf.name });
       }
-      await lnRepository.einreichen({
+      const res = await lnRepository.einreichen({
         key: sakraZielKey(eintrag), fileId: dateien[0] && dateien[0].fileId,
         fname: dateien[0] && dateien[0].fname, dateien,
         wer: name, lnId: eintrag.lnId || null,
@@ -86,7 +86,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
       });
       if (onSyncRef.current) await onSyncRef.current();
       refresh();
-      return dateien;
+      return Object.assign(dateien, { lohnMonatZu: (res && res.lohnMonatZu) || null }); // R3.5.1 L-B1 : le Lohnmonat clos voyage jusqu'à l'écran, qui le DIT
     };
     const entfernen = async (eintrag, grund = "") => {
       // 17.09.2026 (Gate Sweep ⑤) — le motif saisi à l'écran voyage jusqu'à la
@@ -223,7 +223,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         (e.tage || []).forEach((d) => { if (b.days[d]) b.days[d].re = reOn ? "X" : ""; });
       });
     };
-    const wo = (e, L) => `${e.title} · ${ttFor(L, DAYS[e.d])}${e.dd ? " " + dateLabel(e.dd) : ""}`;
+    const wo = (e, L) => `${e.title} · ${ttFor(L, DAYS[e.d])}${e.dd ? " " + dateLabel(e.dd) : ""}`; const ohneLohn = (r) => (r && r.lohnMonatZu ? ` · ${tt((r.nachAbschluss ? lnNachAbschlussText : lnLohnWirkungText)(r.lohnMonatZu))}` : ""); // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : un LN jugé dans un Lohnmonat clos passe — et le dit
 
     // --- Notifications Sakra (cloche v2, routage strict ma:<id>) ---
     const notifySakra = async (e, ok, motiv, note) => {
@@ -322,7 +322,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       sync(r.ln);
       await notifySakra(e, true);
       verlaufQ.refetch();
-      toast && toast(tt("LN akzeptiert — Haken auf der Baustelle gesetzt ✓"));
+      toast && toast(tt("LN akzeptiert — Haken auf der Baustelle gesetzt ✓") + ohneLohn(r));
     };
 
     // ============================================================
@@ -344,7 +344,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       hakenZurueck(e, e.rec);
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(tt("Entscheidung zurückgenommen"));
+      toast && toast(tt("Entscheidung zurückgenommen") + ohneLohn(r));
       return r;
     };
 
@@ -365,7 +365,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       hakenZurueck(e, e.rec);
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(tt("Baustelle entfallen — Nachweis wird neu zugeordnet"));
+      toast && toast(tt("Baustelle entfallen — Nachweis wird neu zugeordnet") + ohneLohn(r));
       return r;
     };
 
@@ -391,7 +391,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // L'escalade Teamleiter au 2ᵉ rejet (Wortlaut §14) part aussi du
       // repository — voir ablehnen(). Rien à émettre ici.
       verlaufQ.refetch();
-      toast && toast(tt("Abgelehnt — Sakra informiert, bitte korrigieren"));
+      toast && toast(tt("Abgelehnt — Sakra informiert, bitte korrigieren") + ohneLohn(r));
     };
 
     // 05.09.2026 — S99 · le mois des DEUX jours voyage avec la réaffectation.
@@ -405,7 +405,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       setHaken(e, "ln", false); // l'ancien Tag n'a plus le LN
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("LN neu zugeordnet")} → ${ziel.title}`);
+      toast && toast(`${tt("LN neu zugeordnet")} → ${ziel.title}${ohneLohn(r)}`);
     };
 
     // --- P4-Korr : Zuordnung du LN sur un Leistungszeitraum (Baustellenbox) ---
@@ -449,7 +449,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       setHakenTage(box.bi, tage, []);
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("LN-Zeitraum akzeptiert")} · ${box.title} (${tage.length} ${tt("Tage")}) ✓`);
+      toast && toast(`${tt("LN-Zeitraum akzeptiert")} · ${box.title} (${tage.length} ${tt("Tage")}) ✓${ohneLohn(r)}`);
     };
 
     // « Manuell zuordnen » : le LN-Manager ajuste la période (jours vonD→bisD) ;
@@ -479,7 +479,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       setHakenTage(box.bi, behalten, entfernen);
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("LN-Zeitraum manuell zugeordnet")} · ${box.title} (${behalten.length} ${tt("Tage")}) ✓`);
+      toast && toast(`${tt("LN-Zeitraum manuell zugeordnet")} · ${box.title} (${behalten.length} ${tt("Tage")}) ✓${ohneLohn(r)}`);
     };
 
     // « Leistungszeitraum einstellen → attribuer à tous les chantiers » (Wortlaut
@@ -544,9 +544,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(A
+      toast && toast((A
         ? `${tt("LN per A-Nummer")} ${A} → ${covered.length} ${tt("Baustellen")} ✓`
-        : `${tt("Leistungszeitraum auf")} ${covered.length} ${tt("Baustellen angewendet")} ✓`);
+        : `${tt("Leistungszeitraum auf")} ${covered.length} ${tt("Baustellen angewendet")} ✓`) + ohneLohn(r));
       return covered.length;
     };
     // Alias explicite pour le mode « par A-Nummer » (Wortlaut §139).
@@ -569,7 +569,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       setHakenTage(box.bi, [], tage);
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(tt("Entscheidung zurückgenommen"));
+      toast && toast(tt("Entscheidung zurückgenommen") + ohneLohn(r));
       return r;
     };
 
@@ -606,7 +606,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       });
       sync(r.ln);
       verlaufQ.refetch();
-      toast && toast(`${tt("LN neu zugeordnet")} → ${zielBox.title}`);
+      toast && toast(`${tt("LN neu zugeordnet")} → ${zielBox.title}${ohneLohn(r)}`);
     };
 
     // Source (c) — le LN-Manager uploade LUI-MÊME le LN d'une Baustellenbox
@@ -758,7 +758,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       catch (err) { toast && toast(String((err && err.message) || err), "err"); }
       anfragenQ.refetch();
       verlaufQ.refetch();
-      toast && toast(`${tt("LN aus dem Datencenter zugeordnet")} · ${dok.name} ✓`);
+      toast && toast(`${tt("LN aus dem Datencenter zugeordnet")} · ${dok.name} ✓${ohneLohn(r)}`);
       return r;
     };
 
@@ -804,9 +804,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
         ? await gleicheBaustellenLnRec({ titel: box.title, anr: anrDerBox,
           von: box.von, bis: box.bis, quelleBoxKey: box.key, fileId, fname: pf.name })
         : { boxen: [], wochen: 0 };
-      toast && toast(gruppe.boxen.length > 1
+      toast && toast((gruppe.boxen.length > 1
         ? `${tt("LN hochgeladen")} · ${box.title} → ${gruppe.boxen.length} ${tt("Baustellen")} (${anrDerBox}) ✓`
-        : `${tt("LN hochgeladen")} · ${box.title} — ${tt("jetzt Zeitraum zuordnen")}`);
+        : `${tt("LN hochgeladen")} · ${box.title} — ${tt("jetzt Zeitraum zuordnen")}`) + ohneLohn(r));
       return gruppe;
     };
 
@@ -823,7 +823,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       sync(r.ln);
       await notifySakra(e, true);
       verlaufQ.refetch();
-      toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓"));
+      toast && toast(tt("LN als erhalten markiert — Haken gesetzt ✓") + ohneLohn(r));
     };
 
     // R3.3 (Koordinator-Entscheid c) — « RE setzen ✓ » schrieb direkt in den

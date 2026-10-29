@@ -9,12 +9,13 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import fs from "node:fs";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+import { fehlendeEintraege } from "../../lib/schrumpfRefus.js";
 
 export const MIGRATION = "20261027035900_w4_rls_schreiben_eigene_eintraege.sql";
 // R3.2 (28.10.2026) : les migrations de la projection par champ s'appuient
 // sur la phase 1 (app_state_ma_schalter, app_state_ma_sitzung) — un banc rouge
 // sans la phase 1 les retire avec elle.
-export const R32_MIGRATIONEN = migrationsListe().filter((f) => f.includes("_r32_feld"));
+export const R32_MIGRATIONEN = migrationsListe().filter((f) => f.includes("_r32_feld")); export const EXT20_MIGRATION = "20261030260000_ext20_zeiterfassung_sakra_schreibt.sql";   // 28.10.2026 (EXT-20, Koordinator : rouge du Shard 6/8 de 3.5.1) — même raison que R3.2 : elle règle app_state_ma_schreibregel (phase 1) et la clé « schicht_sakra » (050000) ; déployée telle quelle, on ne la touche pas — le banc rouge sans la phase 1 la retire avec elle
 export const U = {
   anna: "00000000-0000-4000-8000-0000000a4a01",
   bert: "00000000-0000-4000-8000-0000000a4a02",
@@ -75,7 +76,15 @@ export async function schreiben(db, wer, key, value) {
   if (vor && await verborgen(db, wer, key)) return eigenSetzen(db, wer, key, value, vor.version);
   try {
     await als(db, wer, async () => {
-      if (vor) {
+      // EXT-19 · 3.5.4 (28.10.2026, Listen-Wache 20261030290000) : comme le client (storage.js → supabase.js
+      // `setMitEntfernen`), une écriture qui RETIRE des entrées d'une clé gardée les annonce par la geste
+      // app_state_setzen_mit_entfernen — trg_15/16/17 jugent l'appelant comme avant ; la perte non
+      // annoncée (upsert aveugle ci-dessous) reste refusée (P0001 schrumpfen_verboten).
+      const weg = vor ? fehlendeEintraege(key, vor.value, value) : [];
+      if (weg.length) {
+        const r = (await db.query("select public.app_state_setzen_mit_entfernen($1, $2, $3, $4) r", [key, JSON.stringify(value), vor.version, weg])).rows[0].r;
+        if (!r || !r.ok) { const e = new Error("0 Zeilen (RLS/Kollision)"); e.code = "0ROWS"; throw e; }
+      } else if (vor) {
         const r = await db.query(`update public.app_state set value = $2, version = $3, updated_at = now()
                                    where key = $1 and version = $4 returning version`,
         [key, JSON.stringify(value), vor.version + 1, vor.version]);
@@ -123,6 +132,7 @@ export async function eigenAendern(db, wer, key, fn) {
   try {
     const vor = await eigenLesen(db, wer, key);
     const wert = fn(structuredClone(vor ? vor.value : null));
+    if (vor) return eigenMitEntfernen(db, wer, key, wert, vor);   // EXT-19 · 3.5.4 : la perte de SA part s'annonce (la geste passe par la part)
     await als(db, wer, () => db.query("select public.app_state_eigen_schreiben($1, $2, $3)",
       [key, JSON.stringify(wert), vor ? vor.version : null]));
     return { ok: true };
@@ -136,7 +146,22 @@ export async function verborgen(db, wer, key) {
   if (!eigenSchluessel(key)) return false;
   return als(db, wer, async () => !(await db.query("select 1 from public.app_state where key = $1", [key])).rows.length);
 }
+/** EXT-19 · 3.5.4 (Listen-Wache) : l'écriture sur la part qui RETIRE des entrées (de la vue de la part) les annonce —
+ *  app_state_setzen_mit_entfernen passe, pour une ligne cachée, par app_state_eigen_schreiben, flag posé. */
+async function eigenMitEntfernen(db, wer, key, value, vor) {
+  try {
+    const weg = fehlendeEintraege(key, vor.value, value);
+    if (!weg.length) {
+      await als(db, wer, () => db.query("select public.app_state_eigen_schreiben($1, $2, $3)", [key, JSON.stringify(value), vor.version]));
+      return { ok: true };
+    }
+    const r = await als(db, wer, async () => (await db.query("select public.app_state_setzen_mit_entfernen($1, $2, $3, $4) r", [key, JSON.stringify(value), vor.version, weg])).rows[0].r);
+    if (!r || !r.ok) return { ok: false, code: "0ROWS", message: "0 Zeilen (RLS/Kollision)" };
+    return { ok: true };
+  } catch (e) { return { ok: false, code: e.code, message: String(e.message || e) }; }
+}
 async function eigenSetzen(db, wer, key, value, version) {
+  if (version != null) { const vor = await eigenLesen(db, wer, key); if (vor) return eigenMitEntfernen(db, wer, key, value, vor); }   // EXT-19 · 3.5.4 : l'écriture du client (CAS) annonce ; l'upsert aveugle (version null) non
   try {
     await als(db, wer, () => db.query("select public.app_state_eigen_schreiben($1, $2, $3)", [key, JSON.stringify(value), version]));
     return { ok: true };

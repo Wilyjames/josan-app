@@ -6,8 +6,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { tsLabel } from "../../../lib/format.js";
-import { quelleMeta } from "../logic.js";
-import { lnEinreichungen } from "../lnTafelStand.js";
+import { lnEinreichungen, quelleText } from "../lnTafelStand.js";   // R3.5.1 L-B2 : la provenance, une fonction (Postfach = tafel)
 
 export default function LnEinreichungen({ box, lnState, onOeffnen }) {
   const liste = lnEinreichungen(box, lnState);
@@ -15,11 +14,10 @@ export default function LnEinreichungen({ box, lnState, onOeffnen }) {
   return (
     <div className="fns" data-anker="lnb-box-einreichungen" data-id={box && box.key}>
       {liste.map((e, i) => {
-        const m = quelleMeta(e.quelle);
         return (
           <div key={e.fileId || e.key} data-anker="lnb-box-einreichung" data-quelle={e.quelle}>
             {i === 0 ? <b>{tt("Neueste Einreichung")}: </b> : `${tt("Frühere Einreichung")}: `}
-            {tt("Quelle")}: {m.ic} {tt(m.label)}
+            {tt(quelleText(e.quelle))}
             {e.wer ? ` · ${e.wer}` : ""}{e.ts ? ` · ${tsLabel(e.ts)}` : ""}
             {e.fileId && typeof onOeffnen === "function" && (
               <> · <button type="button" className="linkbtn" data-anker="lnb-box-einreichung-oeffnen"

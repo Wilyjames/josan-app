@@ -50,7 +50,7 @@ import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
 import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
 import { gruppieren } from "../../lib/dokument/leser.js";
 import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js";
-import { ausKlassisch, klassischLesung } from "./postfachAdapter.js"; import { lnTafelStaende } from "./lnTafelStand.js";
+import { ausKlassisch, klassischLesung } from "./postfachAdapter.js"; import { lnTafelStaende, quelleText } from "./lnTafelStand.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -58,6 +58,15 @@ const txt = (v) => String(v == null ? "" : v).trim();
  *  de décision emploie (`lib/entscheidungen.js`) : deux mots pour un même
  *  inconnu feraient deux vérités à l'écran. */
 export const NICHT_GEMESSEN = "nicht gemessen";
+/** R3.5.1 · L-B3 — le mot d'une source dans le bandeau « unvollständig ».
+ *  Une lecture EN COURS n'est pas une source muette : « nicht gemessen »
+ *  affirmait une absence pendant que `state:dokumente` (2 Mo) arrivait.
+ *  Lue : "" ; échouée : son motif ; en cours : en cours ; sinon muette. */
+export function quelleStandWort(stand, { laedt = false, fehler = null } = {}) {
+  if (stand === "gelesen") return "";
+  if (fehler) return `Lesefehler: ${fehler}`;
+  return laedt ? "werden gerade gelesen" : NICHT_GEMESSEN;
+}
 
 // ------------------------------------------------------------
 //  LE MODÈLE, LE SUPPORT, L'ORIGINE — trois axes SÉPARÉS (concept §4).
@@ -590,6 +599,8 @@ function dossierAusKlassisch(e) {
     zugeordnet: !!(e.kastenKey && zeitraum),
     empfangAm: e.empfangAm,
     eingang: { art: "klassisch", am: e.empfangAm, von: e.wer, quelle: e.quelle },
+    // R3.5.1 · L-B2 : la provenance que la tafel affiche, par sa fonction.
+    herkunftText: quelleText(e.quelle),
     zustand: null,
     klassischZustand: e.lesung === null ? null : (e.zustaende[e.zustaende.length - 1] || null),
     klassischText: lesung.text,

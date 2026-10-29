@@ -9,7 +9,7 @@
 //  la version ne saute pas ; les leviers ; et le banc ROUGE sans la migration.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { MIGRATION, baseAufbauen, setzen, lesen, schreiben, upsert, aendern, eigenAendern, eigenLesen, U, R32_MIGRATIONEN } from "./_ma-schreiben.js";
+import { MIGRATION, baseAufbauen, setzen, lesen, schreiben, upsert, aendern, eigenAendern, eigenLesen, U, R32_MIGRATIONEN, EXT20_MIGRATION } from "./_ma-schreiben.js";
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -350,7 +350,7 @@ describe("garde-fous généraux", () => {
 
 describe("ROUGE sans la migration", () => {
   it("le MA remplace la carte entière de state:tankbelegzuordnung", async () => {
-    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN] });
+    const roh = await baseAufbauen({ ohne: [MIGRATION, "20261027050000_w4_rls_schreiben_teilrechte.sql", "20261027110100_w4_ma_dokumentregister.sql", ...R32_MIGRATIONEN, EXT20_MIGRATION] });   // 28.10.2026 : + EXT-20 (dépend de la phase 1, voir _ma-schreiben.js) — l'assertion ne change pas
     try {
       await setzen(roh, "state:tankbelegzuordnung", { "bl-b": { baustelleKey: "KW43|1" } });
       expect((await upsert(roh, "anna", "state:tankbelegzuordnung", {})).ok).toBe(true);
