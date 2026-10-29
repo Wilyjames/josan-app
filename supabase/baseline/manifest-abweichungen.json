@@ -2000,6 +2000,17 @@
       "spalte:kv_kollision_zaehler.schluessel_gefaltet",
       "spalte:kv_kollision_zaehler.tag",
       "tabelle:kv_kollision_zaehler"
+    ],
+    "20261031090100": [
+      "constraint:kv_kollision_drossel.kv_kollision_drossel_n_check",
+      "constraint:kv_kollision_drossel.kv_kollision_drossel_pkey",
+      "index:kv_kollision_drossel_pkey",
+      "recht:kv_kollision_drossel anon",
+      "recht:kv_kollision_drossel authenticated",
+      "recht:kv_kollision_drossel service_role",
+      "spalte:kv_kollision_drossel.minute",
+      "spalte:kv_kollision_drossel.n",
+      "tabelle:kv_kollision_drossel"
     ]
   }
 }
