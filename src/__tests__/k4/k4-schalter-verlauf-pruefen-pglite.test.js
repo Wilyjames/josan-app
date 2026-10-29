@@ -7,7 +7,9 @@
 //   ② Parität in `begin transaction read only` : gleich → GLEICH/0,
 //     eine Zeile fehlt → LUECKE/4, eine Zeile doppelt → DOPPELT/4 ;
 //   ③ die Messung schreibt nichts (Abdruck app_state/event_log gleich),
-//     die Wache weist Schreibungen ab.
+//     die Wache weist Schreibungen ab ;
+//   ④ Lese-Pfad ohne EXECUTE (wie supabase_read_only_user, #43 6499422185) : die Messung ruft
+//     keine Funktion aus public, läuft also ohne 42501.
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -131,5 +133,24 @@ describe("K4-SCHALTER-VERLAUF · verlauf-pruefen (nur lesend)", () => {
     expect(() => nurLesend(gesendet[0])).not.toThrow();
     for (const s of ["update public.app_state set value = '1'", "select public.verlauf_uebernahme_aus_kv(true)", "select 1; delete from public.event_log",
       "insert into public.event_log default values"]) expect(() => nurLesend(s), s).toThrow();
+  });
+
+  // 29.10.2026 (K4-SKRIPT-FIX, Koordinator #43 6499422185) : F2 brach auf Staging mit 42501 ab, weil der
+  // Read-only-Pfad kein EXECUTE hat. verlauf-pruefen ruft keine eigene Funktion — hier bewiesen : Rolle
+  // wie der Lese-Pfad (SELECT, BYPASSRLS), EXECUTE auf alle Funktionen in public entzogen.
+  it("④ ohne EXECUTE im Lese-Pfad : Messung läuft ohne 42501, Urteil wie als postgres", async () => {
+    await db.exec(`do $x$ begin if not exists (select 1 from pg_roles where rolname = 'verlauf_nur_lesen') then
+      create role verlauf_nur_lesen nologin bypassrls; end if; end $x$;
+      grant usage on schema public to verlauf_nur_lesen; grant select on all tables in schema public to verlauf_nur_lesen`);
+    const ohneRecht = async (sql) => {
+      await db.exec("begin; revoke execute on all functions in schema public from public; set local role verlauf_nur_lesen");
+      try { return (await db.query(sql)).rows; } finally { await db.exec("rollback"); }
+    };
+    // das Gestell hat Zähne : eine Funktion aus public scheitert hier wie auf Staging
+    await expect(ohneRecht("select public.kv_spiegel_an('verlauf') as a")).rejects.toThrow(/permission denied for function/);
+    const ro = await pruefen(ohneRecht);
+    const pg = await pruefen(lesen);
+    expect(ro).toEqual(pg);
+    expect(PARITAET).not.toMatch(/\bpublic\.[a-z_0-9]+\s*\(/i);
   });
 });
