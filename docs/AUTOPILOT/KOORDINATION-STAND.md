@@ -99,6 +99,7 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 23:13Z:** **Phase-1-Schutz GRÜN** (`fix/backfill-e01-sicher` @ `12282c3af`, PRÜFER-24), wird in `ext/train-r362` gemerged. Wiederherstellungs-Skript Delta `2bad99fc3` bei PRÜFER-21 in Prüfung. Noch keine Ausführung gegen Staging/Prod. Kein Crossing.
 - **Stand 23:01Z:** Wiederherstellungs-Skript `fix/staging-schichten-aus-eventlog` @ `57f742c7d` geliefert, Bank grün, noch gegen kein Projekt ausgeführt (wartet auf PRÜFER-Grün + Inhaber-OK). Kein Crossing.
 - **Stand 22:49Z:** Ruhig, keine neue Entwicklung beim Backfill-Vorfall. Kein Crossing.
 - **Stand 22:38Z:**
