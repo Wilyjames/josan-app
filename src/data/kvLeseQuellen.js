@@ -111,8 +111,11 @@ export const KV_LESE_QUELLEN = Object.freeze({
   // --- Spiegel, die den Wert NICHT ganz tragen (gesperrt, Grund) ------------
   stammdaten: { schluessel: "app:stammdaten", spec: [O([])], zeilen: null, tabelle: "mitarbeiter",
     sperre: "Eigener Lesezweig read_from.verwaltung (stammdatenTabellen.js); Fiche in Spalten, Blockfelder (funktionen, kunden …) ohne Tabelle." },
-  lohnsaetze: { schluessel: "state:lohnsaetze", spec: [O([])], zeilen: null, tabelle: "lohn_stundensaetze + lohn_funktionszusaetze",
-    sperre: "Eigener Lesezweig read_from.lohn (lohnsaetze.js); Sätze als Zahlen (4 Dezimalen), nicht umkehrbar." },
+  // 29.10.2026 EXT Domänen E (20261031070000) : der ganze Wert in Formgemeinschaft — der alte Spiegel (Sätze als Zahlen
+  // in lohn_stundensaetze, nicht umkehrbar) bleibt daneben ; read_from.lohn (lohnsaetze.js) unberührt
+  lohnsaetze: { schluessel: "state:lohnsaetze", zeilen: "kv4", tabelle: "lohnsatz_kv_eintraege", sperre: null,
+    spec: [{ teil: "loehne", pfad: ["loehne"], form: "objekt" }, { teil: "funktionsZusaetze", pfad: ["funktionsZusaetze"], form: "wert" },
+      { teil: "zuschlaege", pfad: ["zuschlaege"], form: "wert" }, { teil: "vma", pfad: ["vma"], form: "wert" }] },
   verwaltung: { schluessel: "state:verwaltung", spec: [O([])], zeilen: null, tabelle: "urlaub_konto",
     sperre: "Teilspiegel: nur urlaubKonto; maDokumente/maFunktionen/dokumentTypen ohne Spiegel (Inhaber-Entscheid trg_60_planbar)." },
   // 27.10.2026 : la valeur entière en forme commune (20261027080000) — l'ancien miroir (inventar) reste à côté

@@ -1983,6 +1983,25 @@
     "20261030391000": [
       "funktion:chat_ungelesen_tabellen(p_konv uuid[])",
       "koerper:chat_ungelesen_tabellen(p_konv uuid[])"
+    ],
+    "20261031070000": [
+      "constraint:lohnsatz_kv_eintraege.lohnsatz_kv_eintraege_pkey",
+      "funktion:kvs_lohnsaetze_form_fuellen()",
+      "funktion:kvs_lohnsaetze_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "index:lohnsatz_kv_eintraege_pkey",
+      "koerper:kvs_lohnsaetze_form_fuellen()",
+      "koerper:kvs_lohnsaetze_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "policy:lohnsatz_kv_eintraege.lohnsatz_kv_eintraege_lesen",
+      "recht:lohnsatz_kv_eintraege anon",
+      "recht:lohnsatz_kv_eintraege authenticated",
+      "recht:lohnsatz_kv_eintraege service_role",
+      "spalte:lohnsatz_kv_eintraege.daten",
+      "spalte:lohnsatz_kv_eintraege.eintrag_id",
+      "spalte:lohnsatz_kv_eintraege.kv_version",
+      "spalte:lohnsatz_kv_eintraege.quelle",
+      "spalte:lohnsatz_kv_eintraege.teil",
+      "spalte:lohnsatz_kv_eintraege.updated_at",
+      "tabelle:lohnsatz_kv_eintraege"
     ]
   }
 }
