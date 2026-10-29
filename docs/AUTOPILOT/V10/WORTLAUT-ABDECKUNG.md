@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-29 00:28.
+Compile le 2026-10-29 12:05.
 
 ## Le compte
 
@@ -537,7 +537,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 372 | LES TROIS POINTS SE CORRIGENT : LE SECRET DU STAGING, LE POINT | code | — | 11 | — |
 | 373 | LE TUTORIAL S'ENRICHIT POUR TOUS LES PROFILS, EN PROFONDEUR, ET SE FAIT | code | — | 19 | — |
 | 374 | LE WOCHENPLAN SE RESTRUCTURE : UNE BAUSTELLE PAR LIGNE, ALIGNÉE SUR | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 37 | — |
-| 375 | LES SIX RÉPONSES AU CONCEPT DU WOCHENPLAN EN LIGNES : TOUTES LES | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 6 | — |
+| 375 | LES SIX RÉPONSES AU CONCEPT DU WOCHENPLAN EN LIGNES : TOUTES LES | code | FENSTER-Wochenplan (Konzeptarbeit, Umsetzung in eigenen Klauseln) | 7 | — |
 | 376 | LE NOM DE « ABGERECHNET ALS » FAIT TOUT : LA COULEUR DE LA | code | — | 14 | — |
 | 377 | LES KW 41 ET 42 (SEMAINES DU 05.10 ET DU 12.10.2026) SE PLANIFIENT | code | — | 10 | — |
 | 378 | LE REMPLAÇANT S'ÉCRIT EN « ABGERECHNET ALS », « GEMELDET ALS » GARDE | code | — | 11 | — |

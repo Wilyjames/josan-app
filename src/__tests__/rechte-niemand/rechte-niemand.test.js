@@ -57,9 +57,9 @@ describe("Rechte « niemand » : Katalog bekannt + keine Zeile = niemand", () =>
     expect(stammGruppeDarf("funktionen", "verwaltung", null)).toBe(false);   // funktionen.write entzogen
     expect(ansichtOffen("stamm", "verwaltung")).toBe(false);                  // ansicht.stamm entzogen → Menü zu
   });
-  it("② Schreibbereich allen entzogen → nur noch der Administrator (unentziehbar), nicht der Code-Standard", () => {
+  it("② Schreibbereich allen entzogen → niemand, nicht der Code-Standard (kein festes master im Code, Train-Stand ae4834338)", () => {
     setRechteKatalog(KATALOG); setRechteZeilen(ZEILEN);
-    expect(schreibRollen("plan", null)).toEqual(["master"]);
+    expect(schreibRollen("plan", null)).toEqual([]);
   });
   it("③ neues Recht ohne Katalogzeile → der Standard des Codes greift weiter", () => {
     setRechteKatalog(KATALOG.filter((r) => r !== "sonder.betriebsregeln")); setRechteZeilen(ZEILEN);

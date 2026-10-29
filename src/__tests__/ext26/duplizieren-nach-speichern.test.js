@@ -64,7 +64,7 @@ describe("EXT-26 · 3.5.5 · décaler seulement après l'écriture annoncée", (
   it("App.jsx `dupB` : chat, conf2 et la réindexation attendent `dupGespeichert` (\"ok\"), sinon le message ; la suite d'avant est prise AVANT mut", () => {
     const f = APP.slice(APP.indexOf("const dupB=async(bi)=>{"), APP.indexOf("const delB=async("));
     expect(f).toMatch(/const dupVorher=kastenKennungen\(week\);/);
-    expect(f.indexOf("const dupVorher=kastenKennungen(week);")).toBeLessThan(f.indexOf("mut(w=>{const cp="));
+    expect(f.indexOf("const dupVorher=kastenKennungen(week);")).toBeLessThan(f.indexOf("await duplikatAnlegen("));   // K4-DUPLIKAT 29.10.2026 : la première écriture de dupB est maintenant duplikatAnlegen (avant : mut(w=>{const cp=…))
     expect(f).toMatch(/const dupGespeichert=dupEnde\?null:duplikatGespeichert\(week\.tag,bi,dupVorher\);/);
     expect(f).toMatch(/dupGespeichert\.then\(g=>g==="ok"\?chatRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);
     expect(f).toMatch(/dupGespeichert\.then\(g=>g==="ok"\?bestaetigungRepository\.bloeckeVerschieben\(week\.tag,bi\+1\)/);

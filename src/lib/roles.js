@@ -1,4 +1,4 @@
-﻿import { emLow } from "./format.js"; import { liveRollen, rechtOderStandard, ansichtOffen } from "./rechteSpeicher.js"; // W4 · 27.10.2026 : la table vivante des droits (role_permissions), module-feuille
+﻿import { emLow } from "./format.js"; import { liveRollen, rechtOderStandard, ansichtOffen, rechteGeladen } from "./rechteSpeicher.js"; // W4 · 27.10.2026 : la table vivante des droits (role_permissions), module-feuille
 
 // ---------- Rollen & Zugriff Disposition (V10) ----------
 // P5 (décision 18.07) : ROLLEN_DEF porte le code démo (PIN) de chaque profil
@@ -1804,7 +1804,7 @@ export function schreibRollen(bereich, overrides) {
   // pourquoi cela se repare maintenant, avant qu'un nom de domaine ne vienne
   // d'une saisie ou d'un reglage.
   const def = bereichDef(bereich);
-  if (!def) return []; const live = liveRollen("schreiben." + bereich); if (live) return live.includes("master") ? live : ["master", ...live];   // W4 · 27.10.2026 : role_permissions juge (`schreiben.<bereich>`) — la surcharge des Stammdaten n'est plus que le repli d'un navigateur sans table
+  if (!def) return []; const live = liveRollen("schreiben." + bereich); if (live) return live; if (rechteGeladen()) { const g = (Array.isArray(overrides && overrides[bereich]) ? overrides[bereich] : []).filter(istProfil); return g.length ? g : [...def.standard]; }   // W4 · 27.10.2026 : role_permissions juge (`schreiben.<bereich>`) — la surcharge des Stammdaten n'est plus que le repli d'un navigateur sans table. K4-LESEN-LOHN 29.10.2026 (Koordinator #43) : un droit que la table CONNAÎT, elle seule le juge — sans `master` accolé d'office ; un droit qu'elle ne connaît pas encore suit le standard (comme rechtOderStandard), lui aussi sans `master` d'office (banc k4-lesen-schreibt-nie-lohnkosten)
   const roh = overrides && overrides[bereich];
   // R06 (02.09.2026, agents) : la liste standard partait par RÉFÉRENCE —
   // l'appelant pouvait muter la matrice du module pour toute la session. Elle
