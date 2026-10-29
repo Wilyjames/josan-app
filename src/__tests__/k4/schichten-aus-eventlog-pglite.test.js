@@ -244,6 +244,8 @@ describe("K4-SCHICHTEN-WIEDERHER · Szenario mit der echten RPC", () => {
     expect(byId("stellungnahmen")[ST1]).toMatchObject({ schicht_id: null });
     expect(r[0].inhalt.bilanz).toBeTruthy();
     expect(ein.sicherung).toBeTruthy();
+    // keine sicherung_tabellen-Zeile : wiederherstellung_tabellen() spielt diese Teil-Sicherung nie als ganze Tabelle zurück
+    expect((await sz.db.query(`select count(*)::int n from public.sicherung_tabellen where sicherung_id = $1`, [ein.sicherung])).rows[0].n).toBe(0);
   });
 });
 

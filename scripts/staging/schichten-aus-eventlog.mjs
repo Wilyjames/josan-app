@@ -57,11 +57,12 @@ export const SET_NULL = Object.freeze(["material_bewegungen", "stellungnahmen", 
 // zuweisung_basis, zuweisung_verbuchung, generiert) : beim Vergleich mit dem
 // Zustand davor nicht maßgeblich.
 export const IGNORIERT = Object.freeze(["updated_at", "verbucht_tag", "verbucht_min", "aktuelle_schicht_version", "ist_gruen"]);
-// Eindeutige Schlüssel neben id : ein Wiedereinfügen darf keinen fremden belegen.
+// Eindeutige Schlüssel neben id (Spalte:Typ) : ein Wiedereinfügen darf keinen
+// fremden belegen. Typisiert verglichen, damit der Index trägt.
 export const EINDEUTIG = Object.freeze({
-  schichten: [["source_key"]],
-  schicht_zeilen: [["source_key"], ["schicht_id", "zeilen_index"]],
-  zuweisungen: [["schicht_id", "mitarbeiter_id"]],
+  schichten: [["source_key:text"], ["woche_id:uuid", "block_index:int", "wochentag:int"]],
+  schicht_zeilen: [["source_key:text"], ["schicht_id:uuid", "zeilen_index:int"]],
+  zuweisungen: [["schicht_id:uuid", "mitarbeiter_id:uuid"]],
 });
 const AKTIONEN = ["wiederherstellen", "zuruecksetzen", "entfernen", "schon", "konflikt"];
 
@@ -133,7 +134,7 @@ export function planCte({ von, bis }, tab) {
       where t.id in (select k.ref_id from k where k.tabelle = ${lit(t)})`).join("\n    union all ");
   const belegt = Object.entries(EINDEUTIG).filter(([t]) => alle.includes(t)).flatMap(([t, schluessel]) => schluessel.map((sp) =>
     `(p0.tabelle = ${lit(t)} and exists (select 1 from public.${t} u where u.id <> p0.ref_id
-        and ${sp.map((c) => `(p0.vorher ->> ${lit(c)}) is not null and (to_jsonb(u) ->> ${lit(c)}) = (p0.vorher ->> ${lit(c)})`).join(" and ")}
+        and ${sp.map((x) => { const [c, typ] = x.split(":"); return `u.${c} = (p0.vorher ->> ${lit(c)})::${typ}`; }).join(" and ")}
         and u.id not in (select q.ref_id from p0 q where q.tabelle = ${lit(t)} and q.aktion0 = 'entfernen')))`));
   const kinderRang = tab.kinder.length ? `array_position(${liste(tab.kinder)}, p.tabelle)` : "0";
   return `with ev as (
@@ -142,14 +143,14 @@ export function planCte({ von, bis }, tab) {
      where e.am >= ${lit(von)}::timestamptz and e.am <= ${lit(bis)}::timestamptz
        and e.akteur is null and e.ref_id is not null
        and e.typ = any(${liste(typen)})
-  ), k as (
+  ), k as materialized (
     select ev.tabelle, ev.ref_id,
            (array_agg(case ev.op when 'delete' then ev.payload when 'update' then ev.payload -> 'alt' end order by ev.id))[1] as vorher,
            (array_agg(case ev.op when 'insert' then ev.payload when 'update' then ev.payload -> 'neu' end order by ev.id desc))[1] as nachher
       from ev group by ev.tabelle, ev.ref_id
-  ), ist as (
+  ), ist as materialized (
     ${ist}
-  ), p0 as (
+  ), p0 as materialized (
     select k.tabelle, k.ref_id, k.vorher, k.nachher, i.zeile as ist,
            case when (i.zeile - ${ign}) is not distinct from (k.vorher - ${ign}) then 'schon'
                 when i.zeile is not distinct from k.nachher then
@@ -161,31 +162,35 @@ export function planCte({ von, bis }, tab) {
            case when p0.aktion0 = 'konflikt' then 'Zeile seit dem Lauf geändert'
                 when p0.aktion0 = 'wiederherstellen' and (${belegt.length ? belegt.join("\n                  or ") : "false"}) then 'Schlüssel neu belegt'
            end as grund1,
-           coalesce(p0.vorher ->> 'schicht_id', p0.nachher ->> 'schicht_id', p0.ist ->> 'schicht_id') as sid
+           (coalesce(p0.vorher ->> 'schicht_id', p0.nachher ->> 'schicht_id', p0.ist ->> 'schicht_id'))::uuid as sid,
+           (p0.vorher ->> 'schicht_id')::uuid as sid_vorher
       from p0
   ), p2 as (
     select p1.*, case when p1.grund1 is not null then 'konflikt' else p1.aktion0 end as aktion1 from p1
-  ), sch as (
-    select p2.ref_id, p2.aktion1 from p2 where p2.tabelle = 'schichten'
+  ), sch as materialized (
+    select p2.ref_id, p2.aktion1, coalesce(p2.vorher ->> 'source_key', p2.nachher ->> 'source_key') as source_key
+      from p2 where p2.tabelle = 'schichten'
   ), p3 as (
     select p2.*,
            case when p2.grund1 is not null then p2.grund1
                 when p2.tabelle <> 'schichten' and p2.aktion1 in ('entfernen', 'wiederherstellen', 'zuruecksetzen')
-                     and exists (select 1 from sch where sch.ref_id::text = p2.sid and sch.aktion1 = 'konflikt') then 'Schicht im Konflikt'
-                when p2.tabelle <> 'schichten' and p2.aktion1 in ('wiederherstellen', 'zuruecksetzen') and (p2.vorher ->> 'schicht_id') is not null
-                     and not exists (select 1 from sch where sch.ref_id::text = p2.vorher ->> 'schicht_id' and sch.aktion1 = 'wiederherstellen')
-                     and not exists (select 1 from public.schichten s where s.id::text = p2.vorher ->> 'schicht_id'
-                                       and not exists (select 1 from sch where sch.ref_id = s.id and sch.aktion1 = 'entfernen'))
+                     and ps.aktion1 = 'konflikt' then 'Schicht im Konflikt'
+                when p2.tabelle <> 'schichten' and p2.aktion1 in ('wiederherstellen', 'zuruecksetzen') and p2.sid_vorher is not null
+                     and pv.aktion1 is distinct from 'wiederherstellen'
+                     and (pv.aktion1 = 'entfernen' or not exists (select 1 from public.schichten s where s.id = p2.sid_vorher))
                   then 'Schicht fehlt'
-           end as grund
+           end as grund,
+           ps.source_key as sid_source_key
       from p2
+      left join sch ps on ps.ref_id = p2.sid
+      left join sch pv on pv.ref_id = p2.sid_vorher
   ), plan as (
     select p.tabelle, p.ref_id, p.vorher, p.nachher, p.ist, p.grund,
            case when p.grund is not null then 'konflikt' else p.aktion1 end as aktion,
            coalesce(substring(coalesce(
              case when p.tabelle = 'schichten' then coalesce(p.vorher ->> 'source_key', p.nachher ->> 'source_key', p.ist ->> 'source_key') end,
-             (select coalesce(x.vorher ->> 'source_key', x.nachher ->> 'source_key') from k x where x.tabelle = 'schichten' and x.ref_id::text = p.sid),
-             (select s.source_key from public.schichten s where s.id::text = p.sid)
+             p.sid_source_key,
+             (select s.source_key from public.schichten s where s.id = p.sid)
            ) from '^plan:([^:]+):'), 'ohne') as woche,
            case when p.grund is not null then 0
                 when p.aktion1 = 'entfernen' and p.tabelle <> 'schichten' then 10
@@ -237,7 +242,7 @@ export function einspielenSql(a, tab, sicherungId) {
   return `do $einspielen$
 declare
   r record; n int; spalten text; schl text;
-  bil jsonb := '{}'::jsonb; konf jsonb := '[]'::jsonb;
+  bil jsonb := '{}'::jsonb; konf jsonb := '[]'::jsonb; spalten_je jsonb := '{}'::jsonb;
 begin
   for r in
     ${planCte(a, tab)}
@@ -254,9 +259,13 @@ begin
         execute format('delete from public.%I t where t.id = $1 and to_jsonb(t) = $2', r.tabelle) using r.ref_id, r.nachher;
         get diagnostics n = row_count;
       else
-        select string_agg(quote_ident(c.column_name), ', ' order by c.ordinal_position) into spalten
-          from information_schema.columns c
-         where c.table_schema = 'public' and c.table_name = r.tabelle and c.is_generated = 'NEVER';
+        spalten := spalten_je ->> r.tabelle;
+        if spalten is null then
+          select string_agg(quote_ident(c.column_name), ', ' order by c.ordinal_position) into spalten
+            from information_schema.columns c
+           where c.table_schema = 'public' and c.table_name = r.tabelle and c.is_generated = 'NEVER';
+          spalten_je := spalten_je || jsonb_build_object(r.tabelle, spalten);
+        end if;
         if r.aktion = 'wiederherstellen' then
           execute format('insert into public.%I (%s) select %s from jsonb_populate_record(null::public.%I, $1)',
                          r.tabelle, spalten, spalten, r.tabelle) using r.vorher;
