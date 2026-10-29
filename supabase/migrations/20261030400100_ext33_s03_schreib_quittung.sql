@@ -32,6 +32,7 @@
 --   drop trigger if exists trg_97_schreib_quittung on public.app_state;
 --   drop function if exists public.schreib_quittung(uuid);
 --   drop function if exists public.schreib_quittung_setzen();
+--   delete from public.tabellen_klassen where tabelle = 'schreib_quittungen';
 --   drop table if exists public.schreib_quittungen;
 -- =============================================================================
 create table if not exists public.schreib_quittungen (
