@@ -35,6 +35,25 @@ const KNOTEN = new Set([
 // cascade de suppression, textes de collision) : il ne lit pas pour un écran.
 const REGISTER_AB = 25;
 
+// 29.10.2026 · K4-EGRESS-KARTE (EGRESS-Bericht #43 6498369792, 4b) — racines
+// dont la queryFn est CONNUE : la sur-approximation (fichier du lecteur et ses
+// imports) leur prêtait des clés qu'elles ne lisent pas, et chaque écriture de
+// ces clés relisait les 6 MB de `state:dokumente`. Toutes les lectures
+// `["dokumente", …]` passent par `dokumentAblage.liste()` (ablage.js `lies()` :
+// un seul sGet, DOKUMENTE_KEY), `dokumenteKoepfe()` (koepfe.js) ou
+// `maDokumenteLesen()` (maKatalog.js, le plan arrive par la queryKey) — aucune
+// ne lit les clés ci-dessous. Chacune garde ses propres lecteurs.
+const NICHT_GELESEN = {
+  dokumente: [
+    "state:fuelreq", "state:tankbelegzuordnung",   // postfachLage.js → managementRepository.js (Kraftstoff/LN-Stand, requêtes voisines)
+    "state:zeitbefunde", "state:ist", "state:anwesen", "state:durchfuehrung",   // Zeiterfassung.jsx (queryFn locale `dokumenteLaden` = ablage.liste) et zeitbefund/logic.js
+    "state:akten",   // GlobalSearch.jsx → akte.js : la requête ["akten"] voisine
+    "state:nichtkonformitaeten",   // BaustellenPostfach.jsx → audit/nichtkonformitaeten.js : la requête ["nichtkonformitaeten"]
+    "file:*", "file:kfd-demo-ln7", "file:lnf-demo-kl",   // files.js (saveFile, écriture) et managementRepository.js : les octets, jamais le catalogue
+  ],
+};
+const nichtGelesen = (wurzel, k) => (NICHT_GELESEN[wurzel] || []).includes(k);
+
 // Les familles de clés d'app_state (src/modules/diagnose/sammler.js l.53).
 const PRAEFIXE = ["state", "app", "plan", "foto", "lohn", "ln", "chat", "file", "backup", "demo"];
 // Trop larges pour dire quoi que ce soit : `"state:" + x` ne nomme pas de lecteur.
@@ -198,6 +217,7 @@ export function karteBerechnen(racine = RACINE) {
       for (const [q, mitImporten] of quellen) {
         const kreis = new Set([q, ...(mitImporten ? infos.get(q)?.info.alleImporte || [] : [])]);
         for (const d of kreis) for (const k of schluesselVon(d)) {
+          if (nichtGelesen(wurzel, k)) continue;
           if (!ziele.has(k)) ziele.set(k, new Set());
           ziele.get(k).add(wurzel);
         }
