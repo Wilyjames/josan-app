@@ -5,7 +5,8 @@
 // =============================================================================
 //   node scripts/w4-storage/retest-dual.mjs --ref sbiwnyrmfroabvnbjslj                 (dual : le schalter de Staging)
 //   node scripts/w4-storage/retest-dual.mjs --ref <staging> --modus kv                   (le retour : lecture KV, zéro appel Storage)
-//   node scripts/w4-storage/retest-dual.mjs --ref <staging> --modus storage              (plus tard : lecture par le bucket)
+//   node scripts/w4-storage/retest-dual.mjs --ref <staging> --modus storage              (lecture par le bucket : S2 §6.2 Schritt 5 ;
+//        exige ausBucket ≥ 1 et ausKv = 0, et un second poste qui lit le nouveau contenu après chaque écriture)
 //   node scripts/w4-storage/retest-dual.mjs --ref <staging> --familie foto               (S2 : foto:)
 //   options : --konten <fichier> (défaut .env.staging.users), --lauf <id> (suffixe des
 //             clés, défaut : aucun), --behalten (ne pas effacer les clés à la fin),
@@ -70,18 +71,24 @@ const refus = (e) => {
 };
 
 /** Un seul rôle, sur sa « welt » (voir weltSupabase / le banc pour la forme). */
-export async function retestRolle(rolle, welt, { familie = "file", modus = "dual", lauf = "", behalten = false, log = () => {} } = {}) {
+export async function retestRolle(rolle, welt, { familie = "file", modus = "dual", lauf = "", behalten = false, log = () => {}, anbinden = dateienAnbinden } = {}) {
   const key = schluessel(familie, rolle, lauf);
   const r = { rolle, key: kurz(key), modus, kv: {}, objekt: {}, paritaet: {}, stand: {}, befunde: [] };
   const befund = (t) => { r.befunde.push(t); log(`  ✗ ${rolle} : ${t}`); };
   const ls = new Map();
   const lsApi = { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, v), removeItem: (k) => ls.delete(k) };
-  const huelle = (m) => {
+  const huelle = (m, l = lsApi) => {
     const s = { get: welt.speicher.get, getViele: welt.speicher.getViele, set: welt.speicher.set };
-    return dateienAnbinden(s, { bucket: () => welt.bucket, modus: () => m, stand: welt.stand, holen: welt.holen,
-      warn: () => {}, localStorage: lsApi, onlineQuelle: null });
+    return anbinden(s, { bucket: () => welt.bucket, modus: () => m, stand: welt.stand, holen: welt.holen,
+      warn: () => {}, localStorage: l, onlineQuelle: null });
   };
   const s = huelle(modus);
+  // 29.10.2026 (S2 §6.2 Schritt 5) : en `storage`, un SECOND poste (cache d'URL à lui) lit après chaque
+  // écriture du premier — le cas du CDN (objet périmé sous l'ancienne URL signée, §6.3).
+  const ls2 = new Map();
+  const fremd = modus === "storage"
+    ? huelle(modus, { getItem: (k) => (ls2.has(k) ? ls2.get(k) : null), setItem: (k, v) => ls2.set(k, v), removeItem: (k) => ls2.delete(k) })
+    : null;
 
   // L'état d'avant (une ligne nulle d'un passage précédent est possible).
   let vorher = null;
@@ -118,6 +125,12 @@ export async function retestRolle(rolle, welt, { familie = "file", modus = "dual
         : (sKv != null && sKv === sObj && sKv === sSt && ursprung !== "ABWEICHEND" && ursprung !== "fehlt");
       r.paritaet[name] = gleich;
       if (!gleich) befund(`${name} : KV ${kurz(sKv)} / Objekt ${kurz(sObj)} / Stand ${kurz(sSt)} / Ursprung ${ursprung || "–"} nicht gleich`);
+      if (fremd) {
+        const f = await fremd.get(key, true);
+        if (!r.fremd) r.fremd = {};
+        r.fremd[name] = f && f.value === w ? "gleich" : "ABWEICHEND";
+        if (r.fremd[name] !== "gleich") befund(`${name} : zweites Gerät liest nicht den neuen Wert`);
+      }
     } else {
       // 3. refusé au KV → refusé au bucket aussi
       const direkt = await welt.objektSchreiben(key, objektText(w));
@@ -136,6 +149,14 @@ export async function retestRolle(rolle, welt, { familie = "file", modus = "dual
     r.lesenViele = viele[key] && viele[key].value === letzter ? "gleich" : "ABWEICHEND";
     if (r.lesenViele !== "gleich") befund("getViele : Hülle liefert nicht den geschriebenen Wert");
     r.status = s.dateienStatus();
+    if (modus === "storage") {
+      // en storage, la valeur doit venir du BUCKET : un repli silencieux sur le KV serait vert sans rien prouver
+      if (!(r.status.ausBucket >= 1) || r.status.ausKv !== 0) befund(`lesen : nicht aus dem Bucket (ausBucket ${r.status.ausBucket}, ausKv ${r.status.ausKv})`);
+      if (fremd) {
+        r.fremdStatus = fremd.dateienStatus();
+        if (!(r.fremdStatus.ausBucket >= 2) || r.fremdStatus.ausKv !== 0) befund(`zweites Gerät : nicht aus dem Bucket (ausBucket ${r.fremdStatus.ausBucket}, ausKv ${r.fremdStatus.ausKv})`);
+      }
+    }
   } else {
     const z = await s.get(key, true);
     r.lesen = z ? (z.value == null ? "null" : "wert") : "fehlt";
@@ -178,13 +199,13 @@ export async function retestRolle(rolle, welt, { familie = "file", modus = "dual
 
 /** Les 16 rôles. weltFuer(rolle) → { speicher, bucket, stand, holen, objektLesen(name, sha), objektUrsprung?(name) → etag md5,
  *  objektSchreiben, objektLoeschen, zaehler?, schliessen? } */
-export async function retest({ rollen = ROLLEN, weltFuer, familie = "file", modus = "dual", lauf = "", behalten = false, log = () => {} }) {
+export async function retest({ rollen = ROLLEN, weltFuer, familie = "file", modus = "dual", lauf = "", behalten = false, log = () => {}, anbinden }) {
   if (!DATEIEN_MODI.includes(modus)) throw new Error("modus muss kv|dual|storage sein");
   const aus = { familie, modus, lauf: lauf || null, rollen: [], zusammenfassung: {} };
   for (const rolle of rollen) {
     const welt = await weltFuer(rolle);
     if (!welt) { aus.rollen.push({ rolle, fehlt: true, gruen: false, befunde: ["kein Konto"] }); log(`  ✗ ${rolle} : kein Konto`); continue; }
-    try { aus.rollen.push(await retestRolle(rolle, welt, { familie, modus, lauf, behalten, log })); }
+    try { aus.rollen.push(await retestRolle(rolle, welt, { familie, modus, lauf, behalten, log, ...(anbinden ? { anbinden } : {}) })); }
     finally { if (welt.schliessen) await welt.schliessen(); }
     const r = aus.rollen[aus.rollen.length - 1];
     log(`  ${r.gruen ? "✓" : "✗"} ${rolle.padEnd(16)} KV ${r.kv.schreiben1}/${r.kv.schreiben2} · Objekt ${r.objekt.schreiben1}/${r.objekt.schreiben2} · Ursprung ${r.ursprung ? r.ursprung.schreiben1 + "/" + r.ursprung.schreiben2 : "–"} · Parität ${r.paritaet.schreiben1}/${r.paritaet.schreiben2} · löschen ${r.loeschenObjekt} · Rückweg ${r.rueckweg ? (r.rueckweg.gleich ? "gleich" : "ABW") + "/" + r.rueckweg.storageAufrufe : "–"}`);

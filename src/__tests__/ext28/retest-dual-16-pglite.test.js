@@ -50,7 +50,9 @@ const cdn = new Map();
 const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
 
 /** La welt d'un rôle : la même forme que weltSupabase du script, sur PGlite. */
-function weltFuer(rolle, { bucketKaputt = false, objektFalsch = false, loeschenErlaubt = false, alterLesepfad = false } = {}) {
+let token = 0;
+const cdnUrl = new Map();                                  // url signée (son jeton) → texte : le CDN de Staging (§6.3)
+function weltFuer(rolle, { bucketKaputt = false, objektFalsch = false, loeschenErlaubt = false, alterLesepfad = false, cdnJeToken = false } = {}) {
   const sub = KONTO[rolle];
   const zaehler = { upload: 0, sign: 0, holen: 0 };
   const speicher = {
@@ -95,7 +97,8 @@ function weltFuer(rolle, { bucketKaputt = false, objektFalsch = false, loeschenE
     async createSignedUrls(names) {
       zaehler.sign += 1;
       const sichtbar = new Set((await als(sub, () => q("select name from storage.objects where bucket_id = 'kv-dateien' and name = any($1)", [names]))).map((z) => z.name));
-      return { data: names.map((p) => ({ path: p, signedUrl: sichtbar.has(p) ? "https://s/" + encodeURIComponent(p) : null })), error: null };
+      if (bucketKaputt && cdnJeToken) return { data: null, error: new Error("503") };
+      return { data: names.map((p) => ({ path: p, signedUrl: sichtbar.has(p) ? "https://s/" + encodeURIComponent(p) + (cdnJeToken ? "?token=" + (++token) : "") : null })), error: null };
     },
   };
   return {
@@ -104,7 +107,15 @@ function weltFuer(rolle, { bucketKaputt = false, objektFalsch = false, loeschenE
       const r = await als(sub, () => q("select key, version, sha256 from public.kv_dateien_stand where key = any($1)", [keys]));
       const a = {}; for (const z of r) a[z.key] = { version: z.version, sha256: z.sha256 || null }; return a;
     },
-    holen: async (url) => { zaehler.holen += 1; const p = decodeURIComponent(url.slice(10)); return inhalt.has(p) ? inhalt.get(p) : null; },
+    holen: async (url) => {
+      zaehler.holen += 1;
+      const p = decodeURIComponent(url.slice(10).replace(/\?.*$/, ""));
+      if (cdnJeToken) {                                    // le CDN garde sous l'URL signée ; un jeton neuf va à l'origine
+        if (!cdnUrl.has(url)) { if (!inhalt.has(p)) return null; cdnUrl.set(url, inhalt.get(p)); }
+        return cdnUrl.get(url);
+      }
+      return inhalt.has(p) ? inhalt.get(p) : null;
+    },
     objektLesen: async (name, sha) => {
       const r = await als(sub, () => q("select name from storage.objects where bucket_id = 'kv-dateien' and name = $1", [name]));
       if (!r.length || !inhalt.has(name)) return null;
@@ -256,6 +267,38 @@ describe("S1 · retest-dual contre PGlite, 16 rôles", () => {
     const g = await retestRolle("qm", beide, { modus: "dual", lauf: "m5" });
     expect(g).toMatchObject({ kv: { schreiben1: "refus" }, objekt: { schreiben1: "refus" }, paritaet: { schreiben1: true }, gruen: true });
   });
+
+  it("⑤ storage (S2 §6.2 Schritt 5) : CDN par jeton ; lecture par le bucket, un second poste lit le nouveau contenu — vert pour les 16", async () => {
+    const b = await retest({ weltFuer: (r) => weltFuer(r, { cdnJeToken: true }), modus: "storage", lauf: "st1" });
+    for (const r of b.rollen) expect(r.befunde, r.rolle).toEqual([]);
+    expect(b.gruen).toBe(true);
+    const schreibende = b.rollen.filter((x) => x.kv.schreiben1 === "ja");
+    expect(schreibende.length).toBeGreaterThan(0);
+    for (const r of schreibende) {
+      expect(r.fremd, r.rolle).toEqual({ schreiben1: "gleich", schreiben2: "gleich" });
+      expect(r.status.ausKv, r.rolle).toBe(0);
+      expect(r.fremdStatus, r.rolle).toMatchObject({ ausKv: 0, ausBucket: 2, signierRunden: 2 });   // l'empreinte a changé → une signature neuve
+      expect(r.rueckweg, r.rolle).toMatchObject({ gleich: true, storageAufrufe: 0, bucketAufrufe: 0 });
+    }
+  }, 120_000);
+
+  it("⑤ mutations storage : le chemin de lecture de 3.5.5 (URL reprise du cache) → le second poste retombe au KV → rouge ; bucket en panne → rouge", async () => {
+    const { execFileSync } = await import("node:child_process");
+    const os = await import("node:os");
+    const path = await import("node:path");
+    const { pathToFileURL } = await import("node:url");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ext28-retest-355-"));
+    const f = path.join(dir, "dateienSpeicher-355.js");
+    fs.writeFileSync(f, execFileSync("git", ["show", "de20c45fb:src/lib/dateienSpeicher.js"], { encoding: "utf8" }));
+    const alt = await import(pathToFileURL(f).href);
+    const r355 = await retestRolle("master", weltFuer("master", { cdnJeToken: true }), { modus: "storage", lauf: "st355", anbinden: alt.dateienAnbinden });
+    expect(r355.befunde.join(" | ")).toMatch(/zweites Gerät : nicht aus dem Bucket/);
+    expect(r355.fremd).toEqual({ schreiben1: "gleich", schreiben2: "gleich" });       // jamais de contenu faux : l'empreinte renvoie au KV
+    expect(r355.fremdStatus.ausKv).toBe(1);
+    const kaputt = await retestRolle("master", weltFuer("master", { cdnJeToken: true, bucketKaputt: true }), { modus: "storage", lauf: "st503" });
+    expect(kaputt.befunde.join(" | ")).toMatch(/nicht aus dem Bucket|Objekt/);
+    expect(kaputt.gruen).toBe(false);
+  }, 120_000);
 
   it("④ kontenLesen : un compte par rôle, étiquette rôle/sous-rôle ou rôle seul ; commentaires ignorés", () => {
     const k = kontenLesen([
