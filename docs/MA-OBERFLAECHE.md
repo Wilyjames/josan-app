@@ -151,7 +151,27 @@ Ob Rolldown durch die Barrels hindurch Module fallen lässt, zeigt erst der Buil
 
 ## 6. Build der Basis
 
-(siehe Zwischenstand; Zahlen aus `vite build` an `c19dd136e`)
+`vite build --sourcemap` an `c19dd136e`, Ausgabe außerhalb des Repos; gz mit Stufe 9 gemessen.
+Lokal, kein Prod-Wert.
+
+| Chunk | roh | gz |
+|---|---|---|
+| `geteilt-*.js` | 4520 KB | 1221 KB |
+| `App-*.js` | 1306 KB | 393 KB |
+| `index-*.js` (Start) | 729 KB | 240 KB |
+| 96 Chunks insgesamt | | |
+
+Zuordnung von `geteilt` über die Source-Map: von 4498 KB gemapptem Code liegen **3822 KB (85 %)** in
+Modulen der statischen Hülle des MA-Wegs (MA-Block plus Wurzel-Maschine). Die größten Teile, die der
+MA-Weg nicht braucht, sind klein (`baustelleCascade.js` 39 KB, `LnPostfach.jsx` 38 KB,
+`pflichten/deckung.js` 27 KB …).
+
+Schätzung des Gewinns bei reinem Herauslösen (ohne Diät an den Barrels): Der MA-Weg spart den
+App-Chunk ohne MA-Block und Wurzel (≈ 80 % von 393 KB gz, ≈ 1,0 MB roh) und ≈ 15 % von `geteilt`
+(≈ 180 KB gz, ≈ 0,7 MB roh), zusammen ≈ 500 KB gz von heute ≈ 2124 KB gz bis bedienbar. Unter dem
+Netzmodell der Bank (1,5 MB/s) sind das ≈ 0,3 s Übertragung, dazu weniger Parse und Eval bei CPU ×4.
+Die 37 Supabase-Anfragen in 8 Wellen (Dispo-Rollen 20–23 in 5) bleiben, denn die Ladewelle ist
+dieselbe.
 
 ## 7. Bewertung
 
