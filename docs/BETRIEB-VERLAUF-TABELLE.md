@@ -38,6 +38,42 @@ Ab r35 liest der Client im tables-Modus den KV des Journals gar nicht mehr:
 2. Alle Clients laufen mit einem Build **ab Release 3.5** (r35). Ältere Builds fallen im tables-Modus noch auf den KV zurück.
 3. Sicherung des KV-Journals (Rückweg): eine Kopie aller Zeilen `state:eventlog*` aus `app_state` (Backup-Lauf oder Export). Die Zeilen werden in keinem Schritt gelöscht; die Kopie schützt nur gegen Fehlbedienung.
 
+## Vor Schritt 1: Umfang messen (nur lesend)
+
+Ergänzt am 29.10.2026 (K3-F2-PLANUNG, Plan Z, #36 6494212965). **Z „Verlauf“ hat keinen eigenen kv4-Spiegel.** Der Tabellenweg ist P15 (`event_log`, `verlauf_seite`). Eine zweite Kopie neben `event_log` wird nicht gebaut.
+
+Der Deploy-Agent misst vor der Übernahme und danach:
+```
+node scripts/domaenen/verlauf-messung.mjs --ref <staging|prod>          # Tabelle
+node scripts/domaenen/verlauf-messung.mjs --ref <staging|prod> --json   # JSON, nicht committen
+```
+- **Schreib-Wache:** Jede Abfrage geht durch `nurLesend` (eine Anweisung, SELECT/WITH, kein Schreibwort). Sie läuft in `begin transaction read only … rollback` mit `read_only: true`. Die Übernahme ruft das Skript nie.
+- **Ausgabe:** nur Familien, Domänen, Monate, Zähler und Bytes. Kein Wert, keine id, kein Name. Die Tranchen erscheinen nur als `…_tag_*`.
+- **Inhalt:**
+  - KV-Familien `state:eventlog*`: Schlüssel, Bytes, Einträge, Versionen;
+  - `event_log` (`quelle_key = 'verlauf'`) je Domäne und Monat;
+  - der Stand der Übernahme, gezählt wie `verlauf_uebernahme_aus_kv(false)`: `gelesen`, `ohne_id`, `bereits`, `neu`, unlesbare Tranchen;
+  - die Schalter `read_from.verlauf`, Lesezeile scharf und `eventlog_stand` vom Server;
+  - die Partitionen von `event_log`.
+- Ohne Token oder mit einer fremden Ref endet das Skript mit EXIT 2.
+
+**Welche Familien die Tabelle ersetzt:**
+
+| Familie | Inhalt | Weg |
+|---|---|---|
+| `state:eventlog`, `state:eventlog_tag_*` | Einträge (lebendes Fenster) | Übernahme → `event_log` |
+| `state:eventlog_archiv`, `state:eventlog_archiv_tag_*` | Einträge (Archiv) | Übernahme → `event_log` |
+| `state:eventlog_stand`, `state:eventlog_archiv_stand` | Zähler, keine Einträge | bleiben im KV (F3). `eventlog_stand` führt der Server (`trg_39`, EXT-32) |
+
+Bank: `src/__tests__/ext-domaenen/z-verlauf-pglite.test.js` prüft:
+- direktes `select` auf `event_log` × 16 Rollen, nur `verlauf.select`, Gegenprobe `using (true)` → rot;
+- `verlauf_seite` × 16 Rollen über das Volumen;
+- die Grenze: ≤ 500 je Seite, Keyset bei gleichem `am`, Zeitraum `[von, bis)`;
+- die Übernahme: trocken, angewendet, idempotent, KV gleich;
+- das Mess-Skript: trocken, Wache, Erlaubnisliste.
+
+Die Domänen-Regel bei scharfer Lesezeile prüft `w4/r35-verlauf-je-domaene-pglite`.
+
 ## Schritt 1: Übernahme aus dem KV in die Tabelle
 
 Die Funktion `verlauf_uebernahme_aus_kv` kopiert `state:eventlog`, `state:eventlog_archiv` und die Tranchen `_tag_` und `_archiv_tag_` in die Tabelle.
