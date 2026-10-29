@@ -21,7 +21,7 @@ const MONAT = "2026-10";
 const BP = "[data-anker='lohn.buero-personal']", FORM = "[data-anker='lohn.buero-personal.form']";
 const feld = (page, label) => page.locator(`${FORM} label`, { hasText: label }).locator("input").first();
 const zeilen = (page) => page.evaluate((bp) => [...document.querySelectorAll(`${bp} tbody tr[data-buero-key]`)].map((tr) => ({ key: tr.dataset.bueroKey, name: ((tr.querySelector("td b") || {}).innerText || "").trim(), text: tr.innerText.replace(/\s+/g, " ").trim() })), BP);
-const meine = async (page) => (await zeilen(page)).find((z) => z.name.startsWith(MARKE355));
+const meine = async (page) => (await zeilen(page)).find((z) => z.name === NAME);   // GENAU die Testperson (nicht irgendeine Zeile mit der Marke)
 async function bueroOeffnen(page) {
   if (!(await geh(page, "lohnauto"))) throw new Error("Menüeintrag Lohn (lohnauto) fehlt");
   await page.waitForFunction(() => { const b = [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === "Büro"); if (b) b.click(); return !!b; }, null, { timeout: 30000 });
@@ -231,7 +231,8 @@ async function s7(s) {
   if (!LOKAL && !FREIGABE) return nichtMoeglich(P, "Büro-Monat schließen", "schließt den GANZEN Büro-Monat 2026-10 (alle Personen); nur mit Freigabe #19 6485183426 (RETEST355_FREIGABE)");
   await bueroOeffnen(page);
   if ((await finde(page, /^Monat wieder öffnen$/)).length) return nichtMoeglich(P, "Monat schließen", "Monat ist noch geschlossen (Schritt 0 hat ihn nicht geöffnet)");
-  const csvVor = await textBody(page);
+  const sperre7 = await page.evaluate(() => { const b = [...document.querySelectorAll("button")].find((x) => /Monat schließen$/.test((x.innerText || "").trim())); return b && b.disabled ? (b.title || "gesperrt") : ""; });
+  if (sperre7) return nichtMoeglich(P, "Monat schließen", `Knopf gesperrt: « ${sperre7} » — ein fremder, ungeprüfter Eintrag (nicht Testdaten) blockiert das Schließen; ihn zu validieren oder abzulehnen ist nicht freigegeben. Monat bleibt OFFEN.`);
   const zu = await monatSchliessen(s);
   pruefe(zu.ok, P, "Monat geschlossen (Toast)", rolle, `${zu.toast || zu.grund || "—"} · Dialog: ${zu.dlg || "—"} · ${zu.netz || "HTTP ok"}`);
   await beleg(page, "07-monat-geschlossen", "[data-anker='lohn.buero-personal']");
