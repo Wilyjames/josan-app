@@ -54,6 +54,6 @@ export const KV_SPIEGEL_KV4 = Object.freeze({
   chatindex: { quelle: "kv:state:chatindex", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
   sakrakanal: { quelle: "kv:state:sakrakanal", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
   lnklaerung: { quelle: "kv:state:lnklaerung", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
-  smart_bilanz: { quelle: "kv:state:smart-bilanz", tabelle: "kanal_kv_eintraege", migration: "20261031094100_ext_f2_kanaele.sql" },
+  smart_bilanz: { quelle: "kv:state:smart-bilanz", tabelle: "planung_kv_eintraege", migration: "20261031094000_ext_f2_planung.sql" },   // überlebt die Werksrückstellung wie die Planung
   // --- Ende K3-F2-PLANUNG ---
 });

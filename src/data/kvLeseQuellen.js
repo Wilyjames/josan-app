@@ -129,7 +129,8 @@ export const KV_LESE_QUELLEN = Object.freeze({
   unterkunft_entscheidungen: { schluessel: "state:unterkunft_entscheidungen", zeilen: "eigen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten", sperre: null,
     spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }, { teil: "kandidaten", pfad: ["kandidaten"], form: "liste" }] },
   // --- K3-F2-PLANUNG (29.10.2026, #20 6492896022) : Plan F2, Lesequelle kv4, Schalter fehlt = kv ---------
-  //  Planung/Koordination (20261031094000) → planung_kv_eintraege ; Kanäle (20261031094100) → kanal_kv_eintraege
+  //  Planung/Koordination + smart-bilanz (20261031094000) → planung_kv_eintraege (referenz : die Schlüssel überleben die
+  //  Werksrückstellung) ; Kanäle (20261031094100) → kanal_kv_eintraege (betrieb : alle drei werden geleert)
   ketten: { schluessel: "state:ketten", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
   planungsfaelle: { schluessel: "state:planungsfaelle", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
   steuerfaelle: { schluessel: "state:steuerfaelle", spec: [{ teil: "faeden", pfad: ["faeden"], form: "objekt" }], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
@@ -144,7 +145,7 @@ export const KV_LESE_QUELLEN = Object.freeze({
   chatindex: { schluessel: "state:chatindex", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
   sakrakanal: { schluessel: "state:sakrakanal", spec: [{ teil: "messages", pfad: ["messages"], form: "liste" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
   lnklaerung: { schluessel: "state:lnklaerung", spec: [L([])], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
-  smart_bilanz: { schluessel: "state:smart-bilanz", spec: [{ teil: "wochen", pfad: ["wochen"], form: "liste", id: "woche" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  smart_bilanz: { schluessel: "state:smart-bilanz", spec: [{ teil: "wochen", pfad: ["wochen"], form: "liste", id: "woche" }], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
   // --- Ende K3-F2-PLANUNG ---
 });
 

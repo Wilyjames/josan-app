@@ -7,13 +7,18 @@ Muster: `docs/EXT-DOMAENEN-EF.md` §3 (F2). Staging und Prod **nicht angefasst**
 
 | Migration | Tabelle | Domäne → Schlüssel · Spezifikation (aus dem Code) |
 |---|---|---|
-| `20261031094000_ext_f2_planung.sql` | `planung_kv_eintraege` | `ketten` (Liste, id) · `planungsfaelle` (Liste, id) · `steuerfaelle` (`faeden` Objekt) · `lehren` (Liste, id) · `finanzen` (`rechnungen`/`ausgaben`/`kostenmodell` Listen, `matpreise`/`reglinks`/`regZeit` Objekte, `margeZiel` im Rest) · `distanzmatrix` (`eintraege` Objekt) · `aufgabenerinnerung`, `aufgabenerinnerung_zurueck` → `state:aufgabenerinnerung-zurueck` (Objekt) |
-| `20261031094100_ext_f2_kanaele.sql` | `kanal_kv_eintraege` | `chatindex` (Liste von Zeichenketten → `wert`) · `sakrakanal` (`messages` Liste, id) · `lnklaerung` (Liste, id) · `smart_bilanz` → `state:smart-bilanz` (`wochen` Liste, id = `woche`) |
+| `20261031094000_ext_f2_planung.sql` | `planung_kv_eintraege` | `ketten` (Liste, id) · `planungsfaelle` (Liste, id) · `steuerfaelle` (`faeden` Objekt) · `lehren` (Liste, id) · `finanzen` (`rechnungen`/`ausgaben`/`kostenmodell` Listen, `matpreise`/`reglinks`/`regZeit` Objekte, `margeZiel` im Rest) · `distanzmatrix` (`eintraege` Objekt) · `aufgabenerinnerung`, `aufgabenerinnerung_zurueck` → `state:aufgabenerinnerung-zurueck` (Objekt) · `smart_bilanz` → `state:smart-bilanz` (`wochen` Liste, id = `woche`) |
+| `20261031094100_ext_f2_kanaele.sql` | `kanal_kv_eintraege` | `chatindex` (Liste von Zeichenketten → `wert`) · `sakrakanal` (`messages` Liste, id) · `lnklaerung` (Liste, id) |
 
 Je Domäne: `kvs_<d>` = `kv4_spiegeln`, `kvs_<d>_paritaet` = `kv4_paritaet`, Spiegel-Register (`kv_spiegel_quellen`, aus bis
 `app_config.kv_spiegel.<d>` = an), Lesequelle `kv4` (`kv_lese_quellen`; `read_from["kvs:<d>"]` fehlt = `kv`). Tabellen: RLS-Lesen
-`app_state_lesbar(quelle)`, keine Schreib-Policy, Klasse `betrieb`, Realtime-Publikation. Manifest: `ausstehend.20261031094000` (45),
-`ausstehend.20261031094100` (29).
+`app_state_lesbar(quelle)`, keine Schreib-Policy, Realtime-Publikation. Manifest: `ausstehend.20261031094000` (49),
+`ausstehend.20261031094100` (25). Spiegel-Register: je Domäne eine Anweisung (`s01-quellen-register` ⑦).
+
+**Klasse folgt den Schlüsseln (`KOMPLETT_LEEREN`, Wache `wache2`; Delta 29.10 nach PRÜFER-5 6494424884):**
+- `planung_kv_eintraege` = `referenz`. Acht der neun Schlüssel überleben die Werksrückstellung. `state:planungsfaelle` wird geleert, und seine Zeilen gehen über den Spiegel mit dem Schlüssel.
+- `kanal_kv_eintraege` = `betrieb`. `chatindex`, `sakrakanal` und `lnklaerung` werden geleert, die Tabelle geht mit.
+- `smart_bilanz` liegt deshalb in der Planungstabelle. Sie überlebt die Rückstellung. In einer `betrieb`-Tabelle würde der Werksreset ihre Zeilen löschen, während der KV sie behält.
 
 Client (nur eigener Block): `src/data/kvLeseQuellen.js`, `src/data/kvSpiegelKv4.js`, `src/__tests__/w4/lese-faelle.json` (12 Fälle a/b).
 
