@@ -319,7 +319,7 @@ export function zustaendigFuer(typ) {
 /** Ce profil traite-t-il ce type d'Antrag ? */
 export function kannBearbeiten(drole, typ) {
   if (drole === "master") return true;
-  if (typ === "vorschuss") return zustaendigFuer(typ).includes(drole);
+  if (typ === "vorschuss") return rechtOderStandard("antraege.vorschuss_entscheiden", drole, ["master", ...zustaendigFuer(typ)]);   // K3-FIX-BEISEITE 29.10 : das Recht, das der Server prüft (trg_17) — Standard wie vorher
   if (drole === "teamleiter" || drole === "chefin") return true;
   return zustaendigFuer(typ).includes(drole);
 }
