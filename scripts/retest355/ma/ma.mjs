@@ -132,22 +132,23 @@ async function bootLauf(page, modus) {
   if (modus === "kalt") { await cdp.send("Network.clearBrowserCache"); await cdp.send("Storage.clearDataForOrigin", { origin: new URL(page.url()).origin, storageTypes: "cache_storage,service_workers" }).catch(() => {}); }
   await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 200 * 1024, uploadThroughput: 94 * 1024 });   // Slow 4G ≈ 1,6 Mbit/s
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-  const reqs = []; let t0 = 0;
-  const fertigR = new Map();
-  const onReq = (r) => reqs.push({ t: Date.now() - t0, m: r.method(), pfad: new URL(r.url()).pathname, typ: r.resourceType(), k: -1 });
-  const onResp = async (r) => { const q = reqs.find((x) => x.pfad === new URL(r.url()).pathname && x.k === -1); if (q) { q.k = Number(r.headers()["content-length"] || 0); q.s = r.status(); q.dt = Date.now() - t0; } };
-  page.on("request", onReq); page.on("response", onResp);
+  const reqs = []; let t0 = 0; const byId = new Map();
+  const onReq = (r) => reqs.push({ t: Date.now() - t0, m: r.method(), pfad: new URL(r.url()).pathname, typ: r.resourceType(), k: 0 });
+  const cdpReq = (e) => byId.set(e.requestId, new URL(e.request.url).pathname);
+  const cdpFin = (e) => { const pf = byId.get(e.requestId); const q = pf && reqs.find((x) => x.pfad === pf && !x.k); if (q) q.k = Math.round(e.encodedDataLength); };   // komprimiert übertragen (Brotli/gzip), ohne Cache-Treffer
+  cdp.on("Network.requestWillBeSent", cdpReq); cdp.on("Network.loadingFinished", cdpFin);
+  page.on("request", onReq);
   const url = new URL(page.url()).origin + "/"; t0 = Date.now();
   await page.goto(url, { waitUntil: "commit", timeout: 120000 });
   const messen = (sel) => page.waitForFunction(sel, null, { timeout: 60000, polling: 25 }).then((h) => h.jsonValue()).catch(() => null);
   const schale = await messen(() => (document.querySelector("nav.tabbar,nav.side-nav") && !document.querySelector(".boot,input[type=email]")) ? Math.round(performance.now()) : false);
   const voll = await messen(() => (document.querySelector(".macontent,.side-nav") && !document.querySelector(".boot") && !/Lädt …|Lade …|wird geladen/.test(document.body.innerText)) ? Math.round(performance.now()) : false);
   await page.waitForTimeout(1500);
-  page.off("request", onReq); page.off("response", onResp);
+  page.off("request", onReq); cdp.off("Network.requestWillBeSent", cdpReq); cdp.off("Network.loadingFinished", cdpFin);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate: 1 }); await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   const js = reqs.filter((x) => /\.m?js$/.test(x.pfad)); const sb = reqs.filter((x) => /\/(rest|auth|storage|functions)\/v1\//.test(x.pfad));
   const bytes = js.reduce((a, x) => a + (x.k > 0 ? x.k : 0), 0);
-  return { modus, schaleMs: schale, vollMs: voll, requests: reqs.length, js: js.length, jsKB: Math.round(bytes / 1024), supabase: sb.length, reqs: reqs.map((x) => `${x.t}ms ${x.m} ${x.pfad} ${x.s || "—"} ${x.k > 0 ? x.k + "B" : ""}`) };
+  return { modus, schaleMs: schale, vollMs: voll, requests: reqs.length, js: js.length, jsKB: Math.round(bytes / 1024), supabase: sb.length, reqs: reqs.map((x) => `${x.t}ms ${x.m} ${x.pfad} ${x.k > 0 ? x.k + "B" : "cache/0"}`) };
 }
 export async function bootMa(s) {
   const P = "MA-Boot gedrosselt (EXT-52)"; const { page } = s;
@@ -163,10 +164,14 @@ export async function bootMa(s) {
     if (st === "aus") await page.evaluate(() => localStorage.setItem("v2:ma_schlank", "aus"));
     else await page.evaluate(() => localStorage.removeItem("v2:ma_schlank"));
     for (const modus of ["kalt", "warm"]) {
-      const r = await bootLauf(page, modus); aus.push(r);
+      const n = Number(process.env.RETEST355_LAEUFE || 3); const alle = [];
+      for (let i = 0; i < n; i++) alle.push(await bootLauf(page, modus));
+      const med = (f) => { const v = alle.map(f).filter((x) => x != null).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
+      const r = { ...alle[0], schaleMs: med((x) => x.schaleMs), vollMs: med((x) => x.vollMs), requests: med((x) => x.requests), js: med((x) => x.js), jsKB: med((x) => x.jsKB), supabase: med((x) => x.supabase), einzel: alle.map((x) => `${x.schaleMs}/${x.vollMs}`).join(" · ") };
+      aus.push(r);
       try { fs.writeFileSync(path.join(BELEG, `boot-schlank-${st}-${modus}.json`), JSON.stringify({ ziel: ZIEL, schlank: st, ...r }, null, 1)); } catch { /* Beleg ist Zugabe */ }
       const sw = SCHWELLE[modus];
-      pruefe(r.vollMs != null && r.vollMs <= sw, P, `ma_schlank ${st} · ${modus}: bedienbar (volle App) ≤ ${sw} ms`, rolle, `Schale ${r.schaleMs} ms · volle App ${r.vollMs} ms · ${r.requests} Req (${r.js} JS-Chunks, ${r.jsKB} KB übertragen [Content-Length, Brotli], ${r.supabase} Supabase)`);
+      pruefe(r.vollMs != null && r.vollMs <= sw, P, `ma_schlank ${st} · ${modus}: bedienbar (volle App) ≤ ${sw} ms`, rolle, `Schale ${r.schaleMs} ms · volle App ${r.vollMs} ms · ${r.requests} Req (${r.js} JS-Chunks, ${r.jsKB} KB JS übertragen [komprimiert], ${r.supabase} Supabase) · Median aus ${n}; Einzelwerte Schale/voll: ${r.einzel}`);
       melde("INFO", P, `ma_schlank ${st} · ${modus}: Requests (erste 30)`, rolle, r.reqs.slice(0, 30).join(" ; "));
     }
   }
@@ -176,7 +181,7 @@ export async function bootMa(s) {
 
 // ---------- ④ outbox_idb ----------
 export async function outboxIdb(s) {
-  const P = "outbox_idb (EXT-31 P06)"; const { page, ctx, netz } = s;
+  const P = "outbox_idb (EXT-31 P06)"; const { page, netz } = s; const ctx = page.context();
   await page.evaluate(() => localStorage.setItem("v2:outbox_idb", "1"));
   await page.reload({ waitUntil: "domcontentloaded" }); await page.waitForTimeout(3500);
   const k = await testFil(page);
@@ -200,8 +205,8 @@ export async function outboxIdb(s) {
 
 // ---------- ⑤ Pull-to-refresh ----------
 export async function pullToRefresh(s) {
-  const P = "Pull-to-refresh (EXT-51)"; const { page, ctx } = s;
-  const p2 = await ctx.newPage();
+  const P = "Pull-to-refresh (EXT-51)"; const { page } = s;
+  const p2 = await page.context().newPage();
   await p2.addInitScript(() => {
     const lies = () => ({ html: getComputedStyle(document.documentElement).overscrollBehaviorY, body: document.body ? getComputedStyle(document.body).overscrollBehaviorY : "—", boot0: !!document.getElementById("boot0") });
     document.addEventListener("DOMContentLoaded", () => { window.__ptr = lies(); });
