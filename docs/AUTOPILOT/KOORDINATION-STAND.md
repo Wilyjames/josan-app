@@ -99,6 +99,7 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 14:56Z:** **Frisches Inhaber-OK: „Der Inhaber will r358 deployen"** (6499300087), üblicher Weg. K3-TRAIN mergt Egress-Zweige (echtzeitkarte, weitere-schluessel, tout-version) auf `a87aea4a3`, PRÜFER-5 prüft Schlusskopf. F2-Schalter-Skript-Fehler auf Staging (42501) sofort behoben (`5f2b3bd10`, PRÜFER-12 grün). PRÜFER bis 17 jetzt. Kein Crossing.
 - **Stand 14:37Z:** (Lauf verspätet, ~1h Fenster zusammengefasst)
   - **Egress-Sprint:** Koordinator setzte 30-Min-Frist für 4 Egress-Bau-Agenten (Inhaber-Wunsch), PRÜFER bis **PRÜFER-14** erweitert.
   - **STOPP durch Inhaber ~14:15Z**, in der Deploy-Sitzung: kein Deploy/Schalter mehr, auch nicht für r358. Nur lokale Arbeit weiter erlaubt, FREI-Sitzungen archivieren.
