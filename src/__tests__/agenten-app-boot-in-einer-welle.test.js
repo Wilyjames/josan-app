@@ -59,8 +59,10 @@ describe("le demarrage part en une vague (03.09.2026)", () => {
   });
 
   it("③ le filet de securite attend au moins 60 s et se tait dans un onglet cache", () => {
-    const m = APP.match(/const t=setInterval\(\(\)=>\{if\(typeof document!=="undefined"&&document\.hidden\)return;refresh\(\{\}\);\},(\d+)\);/);
-    expect(m, "le filet garde sa forme : hidden -> return, puis refresh({})").toBeTruthy();
+    // 29.10.2026 · EGRESS-TOUT (#36 6498385156 ①) — Anker angepasst : le filet passe par `toutTick`
+    // (lib/versionsTout.js, banc egress-tout-version) ; il se tait toujours dans un onglet cache (`versteckt`).
+    const m = APP.match(/const toutTick=versionsTout\(\{[^}]*versteckt:\(\)=>typeof document!=="undefined"&&document\.hidden[,}][^;]*\);const t=setInterval\(toutTick,(\d+)\);/);
+    expect(m, "le filet garde sa forme : versteckt = document.hidden, puis toutTick").toBeTruthy();
     expect(Number(m[1])).toBeGreaterThanOrEqual(60000);
     expect(APP).not.toMatch(/setInterval\(\(\)=>refresh\(\{\}\),15000\)/);
   });

@@ -159,7 +159,8 @@ const LIB = readFileSync(new URL("../lib/profil-laden.js", import.meta.url), "ut
 // 03.09.2026 — le portail d'entrée : c'est LUI qui relit les droits, et sa
 // relecture est le seul chemin par lequel un retrait pourrait devenir vivant.
 const GATE = readFileSync(new URL("../AuthGate.jsx", import.meta.url), "utf8");
-const RT = readFileSync(new URL("../data/realtimeTabellen.js", import.meta.url), "utf8");
+// 29.10.2026 · EGRESS-TOUT : la carte a déménagé dans realtimeTabellenKarte.js (module pur) ; les deux fichiers sont lus.
+const RT = readFileSync(new URL("../data/realtimeTabellen.js", import.meta.url), "utf8") + readFileSync(new URL("../data/realtimeTabellenKarte.js", import.meta.url), "utf8");
 
 /** Le corps de `saveRollen`, du mot-clé jusqu'au `return(` du composant. */
 const SAVE_ROLLEN = (() => {

@@ -14,19 +14,8 @@ import { queryClient } from "./queryClient.js";
 // SYNCHRONE ; le refus du canal arrive après, et seul le statut le porte.
 import { kanalStatusLeser } from "../lib/kanalstatus.js";
 
-const KARTE = {
-  notifications: ["notifications"],
-  konversationen: ["chat", "chat-unread"],
-  konversation_teilnehmer: ["chat", "chat-unread"],
-  nachrichten: ["chat", "chat-unread"],
-  schichten: ["bestaetigung", "unbestaetigt"],
-  zuweisungen: ["bestaetigung", "unbestaetigt"],
-  kraftstoff_anfragen: ["kraftstoff"],
-  kraftstoff_transaktionen: ["kraftstoff"],
-  tankbelege: ["kraftstoff"],
-  fahrzeuge: ["fuhrpark", "kraftstoff"],
-  fahrzeug_zuordnungen: ["fuhrpark"],
-};
+// 29.10.2026 · EGRESS-TOUT : la carte vit dans realtimeTabellenKarte.js (pure), le filet de deux minutes la lit aussi.
+import { KARTE } from "./realtimeTabellenKarte.js";
 
 // ============================================================
 //  26.10.2026 · W2 P04 — LES ÉVÉNEMENTS DES TABLES SE REGROUPENT.
