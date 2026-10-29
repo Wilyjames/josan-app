@@ -26,6 +26,10 @@ import { uebernahme, rueckweg, journalLesen, sha256 } from "../../../scripts/w2-
 
 const BUCKET_MIG = "20261027030000_dateien_storage_bucket.sql";
 const NEU = "20261031010000_ext28_dateien_paritaet.sql";
+// B1 (3.5.5, 20261030360100) : kv_dateien_schreibbar = règle d'avant ET kv_dateien_ma_urteil.
+// Rejouer le bucket (BUCKET_MIG) après la doublure Storage recrée la FONCTION
+// d'avant ; B1 doit donc être rejoué après lui (comme r355/dateien-b1-rechte-16-pglite).
+const B1_MIG = "20261030360100_r355_dateien_bucket_ma_schreibregel.sql";
 const ROLLEN = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker",
   "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "qm", "mitarbeiter"];
 const U = (i) => `00000000-0000-4000-8000-0000000e28${String(i).padStart(2, "0")}`;
@@ -64,6 +68,15 @@ async function probe(vorbereiten, fn) {
   } finally { await db.exec("rollback"); }
 }
 
+// S1 (29.10.2026) : insérer, c'est partir du MÊME monde des deux côtés — ni ligne
+// KV, ni objet (comme r355/dateien-b1-rechte-16-pglite). Avant, la probe objet
+// gardait la ligne KV d'autrui : B1 (kv_dateien_ma_urteil) la voyait et refusait
+// au MA ce que le KV, sans ligne, lui accorde — un écart du banc, pas du droit.
+const weg = async (key) => {
+  await q("delete from public.app_state where key = $1", [key]);
+  await q("delete from storage.objects where bucket_id = 'kv-dateien' and name = $1", [key]);
+};
+
 // Ce que la base répond pour (compte, clé, opération), côté KV et côté objet.
 async function urteil(sub, key) {
   const kv = {}, obj = {};
@@ -72,9 +85,9 @@ async function urteil(sub, key) {
     (await q("select name from storage.objects where bucket_id = 'kv-dateien' and name = $1", [key])).length);
   const stand = await als(sub, async () => (await q("select key from public.kv_dateien_stand where key = $1", [key])).length);
 
-  kv.einfuegen = await probe(() => q("delete from public.app_state where key = $1", [key]),
+  kv.einfuegen = await probe(() => weg(key),
     () => als(sub, async () => (await q("insert into public.app_state (key, value) values ($1, $2) returning key", [key, WERT])).length));
-  obj.einfuegen = await probe(() => q("delete from storage.objects where bucket_id = 'kv-dateien' and name = $1", [key]),
+  obj.einfuegen = await probe(() => weg(key),
     () => als(sub, async () => (await q("insert into storage.objects (bucket_id, name) values ('kv-dateien', $1) returning name", [key])).length));
 
   kv.aendern = await probe(null, () => als(sub, async () =>
@@ -123,6 +136,9 @@ beforeAll(async () => {
     grant all on storage.objects, storage.buckets to service_role;
   `);
   await spielen(db, BUCKET_MIG);
+  // S1 (29.10.2026) : la correction B1 ne touche que des fonctions, les policies les appellent.
+  expect(migrationsListe()).toContain(B1_MIG);
+  await spielen(db, B1_MIG);
 
   await q("insert into public.mitarbeiter (name, source_key) values ('Anna Muster', 'ma-1'), ('Bert Beispiel', 'ma-2')");
   for (const [sub, d, ref] of [[KONTO.mitarbeiter, "mitarbeiter", "ma-1"], [MA2, "ma2", "ma-2"]]) {
@@ -166,34 +182,20 @@ describe("EXT-28 · ① les droits du bucket = les droits du KV, 16 rôles × 6 
     expect(M.lohn.lohn.kv.lesen).toBe(1);
   });
 
-  for (const d of ROLLEN.filter((r) => r !== "mitarbeiter")) {
+  // BEFUND EXT28-B1 (28.10.2026, premier passage de ce banc) — le bucket était
+  // plus large que le KV pour le mitarbeiter, à l'écriture (7 cellules :
+  // normal/lohn/demo.aendern, foto/foto_d.einfuegen+aendern) : la garde du MA
+  // (trg_15_app_state_ma_eigene, 20261027035900) n'était pas vue par
+  // kv_dateien_schreibbar (20261027030000). TRANCHÉ par le coordinateur (#36
+  // 6479522884) : 20261030360100 (B1, dans 3.5.5) aligne la fonction sur la
+  // garde. Depuis S1 (29.10.2026) ce banc rejoue B1 après le bucket et exige
+  // zéro écart pour les 16 rôles — tout écart est un Befund (FRAGE, pas de
+  // réparation silencieuse).
+  for (const d of ROLLEN) {
     it(`${d} : objet = ligne KV pour chaque sorte et chaque opération ; empreinte lue comme la ligne`, () => {
       expect(abweichungen(d)).toEqual([]);
     });
   }
-
-  // BEFUND EXT28-B1 (28.10.2026, premier passage de ce banc) — LE BUCKET EST PLUS
-  // LARGE QUE LE KV POUR LE MITARBEITER, À L'ÉCRITURE. La garde du MA vit dans
-  // le déclencheur trg_15_app_state_ma_eigene (20261027035900 : il ne réécrit
-  // que SES fichiers, app_state_ma_dateiautor, et aucun foto: d'autrui) ; la
-  // policy du bucket ne lit que app_state_schreibbar (kv_dateien_schreibbar,
-  // 20261027030000) et ne voit donc pas cette garde. Lecture et effacement
-  // concordent. En mode `storage` un objet réécrit n'est pas servi (empreinte
-  // ≠ kv_dateien_stand → KV), mais le droit n'est pas EXACT. Non réparé :
-  // FRAGE au coordinateur (#36). Ce test fige l'écart tel quel ; tout autre
-  // écart le rend rouge, et le `it.fails` ci-dessous rougira le jour du fix.
-  const B1 = [
-    "normal.aendern: kv=0 objekt=1", "lohn.aendern: kv=0 objekt=1",
-    "foto.einfuegen: kv=0 objekt=1", "foto.aendern: kv=0 objekt=1",
-    "foto_d.einfuegen: kv=0 objekt=1", "foto_d.aendern: kv=0 objekt=1",
-    "demo.aendern: kv=0 objekt=1",
-  ];
-  it("mitarbeiter : exactement l'écart EXT28-B1 (écriture), rien d'autre", () => {
-    expect(abweichungen("mitarbeiter")).toEqual(B1);
-  });
-  it.fails("mitarbeiter : objet = ligne KV partout (cible ; rouge tant que B1 n'est pas tranché)", () => {
-    expect(abweichungen("mitarbeiter")).toEqual([]);
-  });
 
   it("effacer : non, pour les 16 rôles et les 6 sortes (KV comme bucket)", () => {
     const ja = [];
