@@ -9,7 +9,8 @@
 //   ③ Mutationen : eine Schreibung der KV-Kopie → ⑥ rot ; glocke_meldungen, die
 //     die Glocken nur in der Tabelle nicht liefert → ④ rot bei allen 16 ;
 //   ④ Phase kv (Rückweg) grün, ⑥ entfällt ;
-//   ⑤ nurVt2609 und der Läufer : fremde Meldung verweigert, Prod → Exit 2.
+//   ⑤ nurVt2609 und der Läufer : fremde Meldung verweigert, Prod → Exit 2 ;
+//   ⑥ ⑦ ohne EXECUTE im Lese-Pfad : „nur als postgres messbar“, kein Exit 1.
 // ============================================================
 /* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -18,7 +19,7 @@ import { spawnSync } from "node:child_process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
-import { retest, nurVt2609, schalterPasst, testMeldung, ROLLEN, KV_KEY } from "../../../scripts/retest356/notif-kvaus.mjs";
+import { retest, nurVt2609, schalterPasst, testMeldung, ROLLEN, KV_KEY, paritaetLesen, NUR_POSTGRES } from "../../../scripts/retest356/notif-kvaus.mjs";
 
 const SUB = Object.fromEntries(ROLLEN.map((r, i) => [r, `00000000-0000-4000-8000-00000356a${String(i + 1).padStart(3, "0")}`]));
 let db;
@@ -131,5 +132,33 @@ describe("Retest r356 · notifications:kv = aus (PGlite, 16 Rollen)", () => {
     const ohne = spawnSync(process.execPath, ["scripts/retest356/notif-kvaus.mjs", "--ref", "sbiwnyrmfroabvnbjslj", "--phase", "aus"], { encoding: "utf8", env: { PATH: process.env.PATH } });
     expect(ohne.status).toBe(2);
     expect(ohne.stderr).toMatch(/SUPABASE_ANON_KEY/);
+  });
+
+  // 29.10.2026 (K3-TRAIN, Koordinator #36 6496456378) : Staging-Retest brach bei ⑦ mit 42501 ab — der
+  // Read-only-Pfad der Management-API hat auf glocke_kv_paritaet() kein EXECUTE (ACL : postgres, service_role).
+  it("⑥ ⑦ ohne EXECUTE im Lese-Pfad : „nur als postgres messbar“, kein Exit 1 ; mit Recht gemessen ; fremder Fehler bleibt", async () => {
+    await q("do $$ begin if not exists (select 1 from pg_roles where rolname = 'r356_nur_lesen') then create role r356_nur_lesen nologin; end if; end $$");
+    const lesenOhneRecht = async (sql) => {
+      await db.exec("set role r356_nur_lesen");
+      try { return await q(sql); } finally { await db.exec("reset role"); }
+    };
+    // der Weg von vorher scheitert wirklich am Recht (das ist der Staging-Befund, hier nachgestellt)
+    await expect(lesenOhneRecht("select public.glocke_kv_paritaet() as r")).rejects.toThrow(/permission denied/);
+    expect(await paritaetLesen(lesenOhneRecht)).toMatchObject({ nurPostgres: true });
+
+    await setze({ notifications: "tables", "notifications:kv": "aus" });
+    const aus = await retest({ phase: "aus", weltFuer, lauf: "p1", paritaet: () => paritaetLesen(lesenOhneRecht) });
+    expect(aus.exit).toBe(0);
+    const s7 = aus.schritte.find((s) => s.name.startsWith("⑦"));
+    expect(s7).toMatchObject({ ok: true, uebersprungen: true, name: `⑦ glocke_kv_paritaet : ${NUR_POSTGRES}` });
+
+    // mit Recht (postgres) wird gemessen, wie bisher
+    const gemessen = await paritaetLesen((sql) => q(sql));
+    expect(gemessen.nurPostgres).toBeUndefined();
+    expect(Number(gemessen.unlesbar)).toBe(0);
+    // Recht gemeldet, Aufruf trotzdem 42501 → ebenso übersprungen ; jeder andere Fehler bleibt ein Fehler
+    const fake = (fehler) => async (sql) => { if (/has_function_privilege/.test(sql)) return [{ darf: true }]; throw new Error(fehler); };
+    expect(await paritaetLesen(fake("403 {\"message\":\"ERROR: 42501: permission denied for function glocke_kv_paritaet\"}"))).toMatchObject({ nurPostgres: true });
+    await expect(paritaetLesen(fake("500 Zeitüberschreitung"))).rejects.toThrow(/Zeitüberschreitung/);
   });
 });

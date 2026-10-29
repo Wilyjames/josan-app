@@ -9,7 +9,8 @@
 //     (Rückweg : "notifications:kv" entfernt)
 //   Optionen : --konten <datei> (Standard $RETEST_KONTEN, sonst .env.staging.users),
 //              --rollen a,b ; mit SUPABASE_ACCESS_TOKEN zusätzlich glocke_kv_paritaet()
-//              (nur lesend, `begin transaction read only … rollback`).
+//              (nur lesend, `begin transaction read only … rollback` ; ohne EXECUTE in diesem
+//              Pfad meldet ⑦ „nur als postgres messbar“ statt rot, siehe paritaetLesen).
 //
 // DAS SKRIPT SCHALTET NICHTS. Je Phase :
 //   ① der Server-Schalter steht wie die Phase (sonst Exit 3, nichts geschrieben) ;
@@ -53,6 +54,21 @@ export const testMeldung = (lauf, rolle, uid) => ({
   id: `VT2609-r356-notif:${lauf}:${rolle}`, an: `konto:${uid}`, typ: TYP, prioritaet: "info",
   titel: "VT2609 Retest r356", text: "VT2609 · Testmeldung (notifications:kv), wird sofort zurückgezogen",
 });
+
+/** ⑦ über einen Lese-Weg `lesenFn(sql) → rows`. Der Read-only-Pfad der Management-API hat auf
+ *  glocke_kv_paritaet() kein EXECUTE (ACL : postgres, service_role ; 42501 auf Staging, 29.10.2026).
+ *  Erst das Recht fragen, denn Postgres prüft EXECUTE schon beim Aufbau des Ausdrucks (ein CASE
+ *  hilft nicht). Fehlt es : { nurPostgres } statt eines roten Schritts ; jeder andere Fehler bleibt einer. */
+export const NUR_POSTGRES = "nur als postgres messbar";
+export async function paritaetLesen(lesenFn) {
+  const [d] = await lesenFn("select has_function_privilege('public.glocke_kv_paritaet()', 'EXECUTE') as darf");
+  if (!d || d.darf !== true) return { nurPostgres: true, grund: "EXECUTE fehlt im Lese-Pfad" };
+  try { return (await lesenFn("select public.glocke_kv_paritaet() as r"))[0].r; }
+  catch (e) {
+    if (/42501|permission denied for function/i.test(String((e && e.message) || e))) return { nurPostgres: true, grund: "42501 im Lese-Pfad" };
+    throw e;
+  }
+}
 
 /** Phase gegen den Server-Schalter (app_config.read_from, für jedes Konto lesbar). */
 export function schalterPasst(readFrom, phase) {
@@ -115,7 +131,11 @@ export async function retest({ phase, rollen = ROLLEN, weltFuer, lauf = Date.now
   if (paritaet) {
     const p = await paritaet();
     aus.paritaet = p;
-    schritt("⑦ glocke_kv_paritaet : unlesbar 0", !!p && Number(p.unlesbar) === 0, p || {});
+    if (p && p.nurPostgres) {
+      // 29.10.2026 (Koordinator #36 6496456378) : dem Read-only-Pfad fehlt EXECUTE — kein Befund der App, kein Exit 1
+      schritt(`⑦ glocke_kv_paritaet : ${NUR_POSTGRES}`, true, { uebersprungen: true, grund: p.grund });
+      log(`⑦ glocke_kv_paritaet : ${NUR_POSTGRES} (${p.grund})`);
+    } else schritt("⑦ glocke_kv_paritaet : unlesbar 0", !!p && Number(p.unlesbar) === 0, p || {});
   }
   aus.ok = aus.schritte.every((x) => x.ok);
   aus.exit = aus.ok ? 0 : 1;
@@ -161,7 +181,7 @@ async function main() {
   let paritaet = null;
   if (process.env.SUPABASE_ACCESS_TOKEN) {
     const { lesen } = await import("../kollision/messung.mjs");
-    paritaet = async () => (await lesen(ref, "select public.glocke_kv_paritaet() as r", { token: process.env.SUPABASE_ACCESS_TOKEN }))[0].r;
+    paritaet = () => paritaetLesen((sql) => lesen(ref, sql, { token: process.env.SUPABASE_ACCESS_TOKEN }));
   }
   try {
     const aus = await retest({
