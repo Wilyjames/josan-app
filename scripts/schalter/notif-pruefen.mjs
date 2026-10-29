@@ -14,6 +14,8 @@
 //    Exit 1 : SUPABASE_ACCESS_TOKEN fehlt (VOR jedem Netzaufruf).
 //    Exit 3 : Lesefehler — KEIN Urteil.
 //    Exit 0 : gelesen ; Zeile STAND und Zeile PHASE.
+//    Ohne EXECUTE auf glocke_kv_paritaet() im Lese-Pfad (42501, wie d9a7bedce, #43 6499422185) :
+//    paritaet=nur als postgres messbar, bereit_fuer_aus=nur als postgres messbar — kein Exit 3.
 // ============================================================
 import process from "node:process";
 import { nurLesen, zugangPruefen as zugangBasis, PRODUKTION, STAGING, SCHLUESSEL } from "../k4/notif-kv-messung.mjs";
@@ -31,6 +33,13 @@ export function abfragen() {
   };
 }
 
+export const NUR_POSTGRES = "nur als postgres messbar";
+/** Feste Rechte-Frage vor glocke_kv_paritaet() : Postgres prüft EXECUTE schon beim Aufbau des
+ *  Ausdrucks. nurLesen sperrt das Wort « execute » — darum nur genau diese Konstante daran vorbei. */
+export const RECHT_SQL = "select has_function_privilege('public.glocke_kv_paritaet()', 'EXECUTE') as darf";
+const RECHT_FEHLT_RE = /42501|permission denied for function/i;
+const lesbar = (sql) => (sql === RECHT_SQL ? sql : nurLesen(sql));
+
 /** Ref + Zugang + Prod-Sperre — VOR jedem Netzaufruf. */
 export function zugangPruefen(argv, env) {
   const z = zugangBasis(argv, env);
@@ -45,6 +54,16 @@ export async function standLesen(lesen, q = abfragen()) {
   for (const sql of Object.values(q)) nurLesen(sql);
   const aus = {};
   for (const [name, sql] of Object.entries(q)) {
+    if (name === "paritaet") {
+      const [d] = await lesen(RECHT_SQL);
+      if (!d || d.darf !== true) { aus.paritaet = []; aus.paritaet_nur_postgres = "EXECUTE fehlt im Lese-Pfad"; continue; }
+      try { aus.paritaet = await lesen(nurLesen(sql)); } catch (e) {
+        if (!RECHT_FEHLT_RE.test(String((e && e.message) || e))) throw e;
+        aus.paritaet = []; aus.paritaet_nur_postgres = "42501 im Lese-Pfad";
+      }
+      if (!Array.isArray(aus.paritaet)) throw new Error("Antwort unlesbar (paritaet)");
+      continue;
+    }
     const rows = await lesen(nurLesen(sql));
     if (!Array.isArray(rows)) throw new Error(`Antwort unlesbar (${name})`);
     aus[name] = rows;
@@ -69,11 +88,14 @@ export function bewerten(stand) {
     kv_version_notifv2: kv["state:notifv2"] ?? null,
     kollisionen_heute: zahl(((stand.kollisionen || [])[0] || {}).n),
   };
+  const nurPg = !!stand.paritaet_nur_postgres;
+  if (nurPg) { r.paritaet = NUR_POSTGRES; for (const k of ["paritaet_kv", "paritaet_tabelle", "nur_kv", "nur_tabelle", "unlesbar"]) r[k] = null; }
   const tabellen = r.notifications === "tables";
   const aus = tabellen && r.notifications_kv === "aus";
   r.phase = !tabellen ? 0 : !aus ? 1 : r.kollision_spur !== "an" ? 2 : 3;
-  // Vorbedingung für « aus » : alles, was der KV kennt, steht in der Tabelle.
-  r.bereit_fuer_aus = tabellen && r.nur_kv === 0 && r.unlesbar === 0;
+  // Vorbedingung für « aus » : alles, was der KV kennt, steht in der Tabelle. Ohne EXECUTE nicht
+  // messbar — benannt, nicht geraten (wie d9a7bedce).
+  r.bereit_fuer_aus = tabellen && nurPg ? NUR_POSTGRES : tabellen && r.nur_kv === 0 && r.unlesbar === 0;
   return r;
 }
 
@@ -86,7 +108,7 @@ async function apiLesen(ref, token, query) {
   const res = await fetch(`https://api.supabase.com/v1/projects/${ref}/database/query`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query: `begin transaction read only;\n${nurLesen(query)};\nrollback;` }),
+    body: JSON.stringify({ query: `begin transaction read only;\n${lesbar(query)};\nrollback;` }),
     signal: AbortSignal.timeout(120_000),
   });
   const t = await res.text();

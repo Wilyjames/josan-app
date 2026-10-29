@@ -5,7 +5,8 @@
 //     Jeton — VOR jedem Netzaufruf (fetch wird nie gerufen) ;
 //   ② jede Abfrage ist ein einzelnes SELECT und läuft in read only ;
 //   ③ Phasen gegen konstruierte Stände : vorher (kv) → tables → tables+aus →
-//     Spur an ; Parität nur_kv zählt eine Glocke, die nur im KV steht.
+//     Spur an ; Parität nur_kv zählt eine Glocke, die nur im KV steht ;
+//   ④ Lese-Pfad ohne EXECUTE auf glocke_kv_paritaet : „nur als postgres messbar“, kein Exit 3.
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -29,6 +30,8 @@ beforeAll(async () => {
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
+  await db.exec(`create role notif_nur_lesen nologin bypassrls; grant usage on schema public to notif_nur_lesen;
+    grant select on all tables in schema public to notif_nur_lesen`);
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -79,4 +82,31 @@ describe("K4-SCHALTER-NOTIF · Prüf-Skript notif-pruefen (nur lesend, nicht ges
     expect(r.phase).toBe(3); expect(r.kollision_spur).toBe("an");
     expect(zeilen(r)[1]).toMatch(/^PHASE 3 /);
   });
+
+  // 29.10.2026 (K4-SKRIPT-FIX, Koordinator #43 6499422185) : wie d9a7bedce — der Read-only-Pfad
+  // (supabase_read_only_user : SELECT, BYPASSRLS) hat auf glocke_kv_paritaet() kein EXECUTE.
+  it("④ ohne EXECUTE im Lese-Pfad : „nur als postgres messbar“, kein Lesefehler ; anderer Fehler bleibt", async () => {
+    const ohneRecht = async (sql) => {
+      await db.exec("begin transaction read only; set local role notif_nur_lesen");
+      try { return (await db.query(sql)).rows; } finally { await db.exec("rollback"); }
+    };
+    await setze("read_from", { notifications: "tables", "notifications:kv": "aus" });
+    await db.query("delete from public.app_config where key = 'kollision_spur'");
+    const st = await standLesen(ohneRecht);                    // vorher : permission denied for function glocke_kv_paritaet
+    const r = bewerten(st);
+    expect(r.paritaet).toBe("nur als postgres messbar");
+    expect(r.bereit_fuer_aus).toBe("nur als postgres messbar");
+    expect(r.phase).toBe(2);
+    expect(zeilen(r).join("\n")).toMatch(/nur als postgres messbar/);
+    // mit Recht (postgres) gemessen wie bisher
+    expect(bewerten(await standLesen(lesen)).bereit_fuer_aus).toBe(true);
+    // Recht gemeldet, Aufruf trotzdem 42501 → ebenso ; jeder andere Fehler bleibt einer
+    const fake = (fehler) => async (sql) => {
+      if (/has_function_privilege/.test(sql)) return [{ darf: true }];
+      if (/glocke_kv_paritaet/.test(sql)) throw new Error(fehler);
+      return lesen(sql);
+    };
+    expect(bewerten(await standLesen(fake("API 400 : ERROR: 42501: permission denied for function glocke_kv_paritaet"))).paritaet).toBe("nur als postgres messbar");
+    await expect(standLesen(fake("API 500 : Zeitüberschreitung"))).rejects.toThrow(/Zeitüberschreitung/);
+  }, 120000);
 });
