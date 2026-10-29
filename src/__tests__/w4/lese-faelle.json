@@ -1538,5 +1538,350 @@
     }
    ]
   }
+ },
+ "ketten": {
+  "key": "state:ketten",
+  "a": [
+   {
+    "id": "k1",
+    "art": "abwesenheit",
+    "titel": "Ersatz für Müller",
+    "schritte": [
+     {
+      "id": "s1",
+      "stand": "offen"
+     }
+    ],
+    "betrag": 12.5
+   },
+   {
+    "id": "k2",
+    "art": "baustellenende",
+    "titel": "Übergabe",
+    "schritte": [],
+    "notiz": null
+   }
+  ],
+  "b": [
+   {
+    "id": "k2",
+    "art": "baustellenende",
+    "titel": "Übergabe ✓",
+    "schritte": [
+     {
+      "id": "s9",
+      "stand": "erledigt"
+     }
+    ],
+    "notiz": null
+   }
+  ]
+ },
+ "planungsfaelle": {
+  "key": "state:planungsfaelle",
+  "a": [
+   {
+    "id": "pf1",
+    "name": "Jörg Bäcker",
+    "status": "offen",
+    "woche": "26.10-01.11.26"
+   },
+   {
+    "id": "pf2",
+    "name": "Anna",
+    "status": "geklaert",
+    "grund": null
+   }
+  ],
+  "b": [
+   {
+    "id": "pf1",
+    "name": "Jörg Bäcker",
+    "status": "geklaert",
+    "woche": "26.10-01.11.26"
+   }
+  ]
+ },
+ "steuerfaelle": {
+  "key": "state:steuerfaelle",
+  "a": {
+   "faeden": {
+    "fall:unterkunft:B1:2026-10-27": [
+     {
+      "wer": "chefin",
+      "text": "Zimmer gebucht",
+      "am": "2026-10-27T08:00:00Z"
+     }
+    ],
+    "fall:distanz:B2:2026-10-28": [
+     {
+      "wer": "einsatzleiter",
+      "text": "Fahrt über Köln",
+      "am": "2026-10-28T09:30:00Z"
+     }
+    ]
+   }
+  },
+  "b": {
+   "faeden": {
+    "fall:distanz:B2:2026-10-28": []
+   }
+  }
+ },
+ "lehren": {
+  "key": "state:lehren",
+  "a": [
+   {
+    "id": "l1",
+    "titel": "Prüfung vor Übergabe",
+    "geltung": "alle",
+    "quelle": {
+     "art": "aufgabe"
+    }
+   },
+   {
+    "id": "l2",
+    "titel": "Zweite",
+    "geltung": null
+   }
+  ],
+  "b": [
+   {
+    "id": "l1",
+    "titel": "Prüfung vor Übergabe (neu)",
+    "geltung": "alle",
+    "quelle": {
+     "art": "aufgabe"
+    }
+   }
+  ]
+ },
+ "finanzen": {
+  "key": "state:finanzen",
+  "a": {
+   "rechnungen": [
+    {
+     "id": "r1",
+     "nr": "M-77",
+     "betrag": 850.25,
+     "baustelle": "Kaiserslautern Hbf"
+    }
+   ],
+   "ausgaben": [
+    {
+     "id": "a1",
+     "typ": "Miete",
+     "betrag": 800,
+     "monatlich": true
+    }
+   ],
+   "margeZiel": 20,
+   "matpreise": {
+    "Kegel": 3.75
+   },
+   "kostenmodell": [
+    {
+     "id": "km1",
+     "kat": "PSA/Kleidung",
+     "betrag": 12.5
+    }
+   ],
+   "reglinks": {
+    "R-1": "A-2291"
+   },
+   "regZeit": {}
+  },
+  "b": {
+   "rechnungen": [],
+   "ausgaben": [
+    {
+     "id": "a1",
+     "typ": "Miete",
+     "betrag": 820.5,
+     "monatlich": true
+    }
+   ],
+   "margeZiel": 18.5,
+   "matpreise": {},
+   "kostenmodell": [],
+   "reglinks": {},
+   "regZeit": {
+    "R-1": "2026-10-28"
+   }
+  }
+ },
+ "distanzmatrix": {
+  "key": "state:distanzmatrix",
+  "a": {
+   "eintraege": {
+    "dist:auto:Mainz:Köln": {
+     "km": 182.4,
+     "min": 115,
+     "quelle": "osrm"
+    },
+    "dist:bahn:Mainz:Fulda": {
+     "km": 145,
+     "min": null
+    }
+   }
+  },
+  "b": {
+   "eintraege": {
+    "dist:auto:Mainz:Köln": {
+     "km": 183,
+     "min": 117,
+     "quelle": "manuell"
+    }
+   }
+  }
+ },
+ "aufgabenerinnerung": {
+  "key": "state:aufgabenerinnerung",
+  "a": {
+   "t-1": "2026-10-27",
+   "t-2": "2026-10-28"
+  },
+  "b": {
+   "t-2": "2026-10-29"
+  }
+ },
+ "aufgabenerinnerung_zurueck": {
+  "key": "state:aufgabenerinnerung-zurueck",
+  "a": {
+   "t-1": "2026-10-27"
+  },
+  "b": {}
+ },
+ "chatindex": {
+  "key": "state:chatindex",
+  "a": [
+   "konv-1",
+   "konv-2",
+   "konv-ü"
+  ],
+  "b": [
+   "konv-2"
+  ]
+ },
+ "sakrakanal": {
+  "key": "state:sakrakanal",
+  "a": {
+   "messages": [
+    {
+     "id": "sm1",
+     "text": "Bitte LN hochladen",
+     "vonName": "Büro",
+     "ts": "2026-10-27T08:00:00Z",
+     "an": []
+    },
+    {
+     "id": "sm2",
+     "text": "Erledigt",
+     "vonName": "Sakra Jürgen",
+     "ts": "2026-10-27T09:00:00Z",
+     "dateien": [
+      {
+       "fileId": "f1",
+       "fname": "ln.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "b": {
+   "messages": [
+    {
+     "id": "sm2",
+     "text": "Erledigt",
+     "vonName": "Sakra Jürgen",
+     "ts": "2026-10-27T09:00:00Z",
+     "gelesenVon": [
+      "lnb"
+     ]
+    }
+   ]
+  }
+ },
+ "lnklaerung": {
+  "key": "state:lnklaerung",
+  "a": [
+   {
+    "id": "kl1",
+    "ref": {
+     "weekTag": "26.10-01.11.26",
+     "bi": 3,
+     "tag": 1
+    },
+    "status": "offen",
+    "text": "Zeit fehlt",
+    "verlauf": []
+   },
+   {
+    "id": "kl2",
+    "ref": {
+     "weekTag": "26.10-01.11.26",
+     "bi": 4,
+     "tag": 2
+    },
+    "status": "geklaert",
+    "text": null
+   }
+  ],
+  "b": [
+   {
+    "id": "kl1",
+    "ref": {
+     "weekTag": "26.10-01.11.26",
+     "bi": 3,
+     "tag": 1
+    },
+    "status": "geklaert",
+    "text": "Zeit fehlt",
+    "verlauf": [
+     {
+      "am": "2026-10-28",
+      "wer": "lnb"
+     }
+    ]
+   }
+  ]
+ },
+ "smart_bilanz": {
+  "key": "state:smart-bilanz",
+  "a": {
+   "v": 1,
+   "wochen": [
+    {
+     "woche": "2026-W43",
+     "file": [
+      {
+       "art": "x",
+       "n": 2
+      }
+     ],
+     "wer": "chefin"
+    },
+    {
+     "woche": "2026-W44",
+     "file": [],
+     "wer": "qm"
+    }
+   ]
+  },
+  "b": {
+   "v": 1,
+   "wochen": [
+    {
+     "woche": "2026-W44",
+     "file": [
+      {
+       "art": "y",
+       "n": 0.5
+      }
+     ],
+     "wer": "qm"
+    }
+   ]
+  }
  }
 }

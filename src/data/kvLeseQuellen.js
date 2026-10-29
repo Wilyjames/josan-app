@@ -128,6 +128,24 @@ export const KV_LESE_QUELLEN = Object.freeze({
       { teil: "geloeschteStammdaten", pfad: ["geloeschteStammdaten"], form: "wert" }] },
   unterkunft_entscheidungen: { schluessel: "state:unterkunft_entscheidungen", zeilen: "eigen", tabelle: "unterkunft_entscheidungen + unterkunft_kandidaten", sperre: null,
     spec: [{ teil: "entscheidungen", pfad: ["entscheidungen"], form: "liste" }, { teil: "kandidaten", pfad: ["kandidaten"], form: "liste" }] },
+  // --- K3-F2-PLANUNG (29.10.2026, #20 6492896022) : Plan F2, Lesequelle kv4, Schalter fehlt = kv ---------
+  //  Planung/Koordination (20261031094000) → planung_kv_eintraege ; Kanäle (20261031094100) → kanal_kv_eintraege
+  ketten: { schluessel: "state:ketten", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  planungsfaelle: { schluessel: "state:planungsfaelle", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  steuerfaelle: { schluessel: "state:steuerfaelle", spec: [{ teil: "faeden", pfad: ["faeden"], form: "objekt" }], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  lehren: { schluessel: "state:lehren", spec: [L([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  finanzen: { schluessel: "state:finanzen", zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null,
+    spec: [{ teil: "rechnungen", pfad: ["rechnungen"], form: "liste" }, { teil: "ausgaben", pfad: ["ausgaben"], form: "liste" },
+      { teil: "kostenmodell", pfad: ["kostenmodell"], form: "liste" }, { teil: "matpreise", pfad: ["matpreise"], form: "objekt" },
+      { teil: "reglinks", pfad: ["reglinks"], form: "objekt" }, { teil: "regZeit", pfad: ["regZeit"], form: "objekt" }] },
+  distanzmatrix: { schluessel: "state:distanzmatrix", spec: [{ teil: "eintraege", pfad: ["eintraege"], form: "objekt" }], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  aufgabenerinnerung: { schluessel: "state:aufgabenerinnerung", spec: [O([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  aufgabenerinnerung_zurueck: { schluessel: "state:aufgabenerinnerung-zurueck", spec: [O([])], zeilen: "kv4", tabelle: "planung_kv_eintraege", sperre: null },
+  chatindex: { schluessel: "state:chatindex", spec: [{ teil: "", pfad: [], form: "wert" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  sakrakanal: { schluessel: "state:sakrakanal", spec: [{ teil: "messages", pfad: ["messages"], form: "liste" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  lnklaerung: { schluessel: "state:lnklaerung", spec: [L([])], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  smart_bilanz: { schluessel: "state:smart-bilanz", spec: [{ teil: "wochen", pfad: ["wochen"], form: "liste", id: "woche" }], zeilen: "kv4", tabelle: "kanal_kv_eintraege", sperre: null },
+  // --- Ende K3-F2-PLANUNG ---
 });
 
 /** Le domaine de lecture d'une clé KV, ou null (clé non miroitée). */
