@@ -11,6 +11,13 @@
 //  écrit ; photo `backup:fit-bereinigen:<ts>` écrite puis relue ;
 //  compare-and-swap par clé ; retour par --wiederherstellen=<ts> --anwenden.
 //
+//  29.10.2026 · K4-NOTIF-WERKZEUGE — SOUS read_from["notifications:kv"] = "aus"
+//  (lu dans app_config, jamais supposé) la copie `state:notifv2` est gelée :
+//  l'outil ne la lit ni ne l'écrit plus. Les avis de la cloche se lisent et se
+//  retirent dans la TABLE `notifications` (glocke_meldungen /
+//  glocke_zurueckziehen, ./glocke-tabelle.mjs) ; la photo porte les ids
+//  retirés, et le retour les remet. Sans le Schalter : comme avant.
+//
 //  USAGE
 //    node scripts/stammdaten/fit-bereinigen.mjs --welt=prod
 //    node scripts/stammdaten/fit-bereinigen.mjs --welt=prod --anwenden
@@ -19,12 +26,14 @@
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { refs, sql as sqlMondes } from "../v10/balayage/sql-mondes.mjs";
+import { notifKvAus, glockeTabelleLesen, glockeTabelleZurueckziehen, glockeTabelleZurueckholen, weltZeit } from "./glocke-tabelle.mjs";
 import { fichesEntfernen, fitAufJahresende, dubletteZusammenfuehren, FIT_JAHRESENDE } from "../../src/lib/fitElba/bereinigen.js";
 
 const APP_STATE = "public.app_state";
 const PHOTO_PREFIX = "backup:fit-bereinigen:";
 const REF_NAME = { prod: "production", staging: "staging" };
-const KEYS = ["state:verwaltung", "app:stammdaten", "state:notifv2"];
+const NOTIF_KEY = "state:notifv2";
+const KEYS = ["state:verwaltung", "app:stammdaten", NOTIF_KEY];
 
 //  Les 20 fiches créées par l'import FIT_ELBA le 09.10 à 13 h 01 (photo
 //  backup:fit-elba-import:2026-10-09T13-01-09-786Z, 98 fiches avant), et Max
@@ -73,18 +82,32 @@ export async function fitBereinigen({ sql, welt, weltKurz, anwenden = false, wie
     const photo = await lesen(PHOTO_PREFIX + zurueck);
     if (!photo) { fehler(`REFUS : photo ${PHOTO_PREFIX + zurueck} absente.`); return 2; }
     const p = json(photo.value);
-    if (!anwenden) { for (const k of Object.keys(p.schluessel)) log(`  · ${k} reviendrait à la version ${p.schluessel[k].version}`); log("Rien n'a été écrit."); return 0; }
-    for (const [k, v] of Object.entries(p.schluessel)) { const j = await lesen(k); await schreiben(k, v.value, j.version); log(`  · ${k} remis`); }
+    //  Sous « aus », une photo d'avant le Schalter ne remet pas la copie gelée.
+    const aus = await notifKvAus(sql, welt);
+    const eintraege = Object.entries(p.schluessel || {}).filter(([k]) => !(aus && k === NOTIF_KEY));
+    if (aus && p.schluessel && p.schluessel[NOTIF_KEY]) log(`  · ${NOTIF_KEY} n'est pas remise : notifications:kv = aus, la copie est gelée`);
+    const glocke = p.glocke && Array.isArray(p.glocke.ids) ? p.glocke : null;
+    if (!anwenden) {
+      for (const [k, v] of eintraege) log(`  · ${k} reviendrait à la version ${v.version}`);
+      if (glocke) log(`  · ${glocke.ids.length} avis de la cloche reviendraient dans la table notifications`);
+      log("Rien n'a été écrit."); return 0;
+    }
+    for (const [k, v] of eintraege) { const j = await lesen(k); await schreiben(k, v.value, j.version); log(`  · ${k} remis`); }
+    if (glocke) log(`  · table notifications : ${await glockeTabelleZurueckholen(sql, welt, glocke.ids, glocke.ab)} ligne(s) d'avis remise(s)`);
     return 0;
   }
 
+  //  Le Schalter, lu : sous « aus » la cloche vient de la table, la copie n'est pas touchée.
+  const aus = await notifKvAus(sql, welt);
+  const keys = aus ? KEYS.filter((k) => k !== NOTIF_KEY) : KEYS;
   const gelesen = {};
-  for (const k of KEYS) { gelesen[k] = await lesen(k); if (!gelesen[k]) { fehler(`REFUS : ${k} absente.`); return 2; } }
+  for (const k of keys) { gelesen[k] = await lesen(k); if (!gelesen[k]) { fehler(`REFUS : ${k} absente.`); return 2; } }
   const sd = json(gelesen["app:stammdaten"].value);
   const encore = (sd.mitarbeiter || []).filter((m) => ENTFERNT.some((e) => e.id === m.id));
   if (encore.length) { fehler(`REFUS : ces fiches sont encore dans la liste, à retirer d'abord par l'écran : ${encore.map((m) => m.name).join(", ")}`); return 2; }
 
-  const eins = fichesEntfernen({ verwaltung: json(gelesen["state:verwaltung"].value), stammdaten: sd, notifv2: json(gelesen["state:notifv2"].value) }, ENTFERNT);
+  const glocken = aus ? await glockeTabelleLesen(sql, welt) : null;
+  const eins = fichesEntfernen({ verwaltung: json(gelesen["state:verwaltung"].value), stammdaten: sd, notifv2: aus ? glocken : json(gelesen[NOTIF_KEY].value) }, ENTFERNT);
   const zwei = fitAufJahresende(eins.verwaltung, FIT_JAHRESENDE);
   //  ③ « corrige le doublon » : la fiche de l'import reste, l'ancienne part.
   const drei = dubletteZusammenfuehren(eins.stammdaten, "ok1g861", "nietcho-callicles-merlo");
@@ -93,10 +116,12 @@ export async function fitBereinigen({ sql, welt, weltKurz, anwenden = false, wie
   const typen = {};
   for (const g of zwei.geaendert) typen[g.typ] = (typen[g.typ] || 0) + 1;
   const namen = new Map((sd.mitarbeiter || []).map((m) => [m.id, m.name]));
+  const bleiben = new Set((ende.notifv2 || []).map((n) => n.id));
+  const glockeWeg = aus ? glocken.filter((n) => !bleiben.has(n.id)).map((n) => n.id) : [];
 
   log(`\nMONDE « ${weltKurz} » — fiches : ${(sd.mitarbeiter || []).length}`);
   log(`\n① CE QUI NOMME LES ${ENTFERNT.length} FICHES RETIRÉES, retiré :`);
-  log(`   pièces de la Verwaltung : ${eins.zaehler.dokumente} · fonctions : ${eins.zaehler.funktionen} · traces de départ : ${eins.zaehler.austritte} · avis de la cloche : ${eins.zaehler.notifikationen}`);
+  log(`   pièces de la Verwaltung : ${eins.zaehler.dokumente} · fonctions : ${eins.zaehler.funktionen} · traces de départ : ${eins.zaehler.austritte} · avis de la cloche${aus ? " (table notifications)" : ""} : ${eins.zaehler.notifikationen}`);
   log(`\n② PIÈCES FIT DE L'IMPORT DATÉES DE 2026 → ${FIT_JAHRESENDE} : ${zwei.geaendert.length}`);
   for (const [t, n] of Object.entries(typen)) log(`   ${t} : ${n}`);
   for (const g of zwei.geaendert) log(`   · ${namen.get(g.mitarbeiterId) || g.mitarbeiterId} · ${g.typ} : ${g.vorher} → ${g.nachher}`);
@@ -106,18 +131,25 @@ export async function fitBereinigen({ sql, welt, weltKurz, anwenden = false, wie
 
   if (!anwenden) { log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); return 0; }
 
+  const ab = aus ? await weltZeit(sql, welt) : null;
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
   const photoKey = PHOTO_PREFIX + ts;
   await anlegen(photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: "fit-bereinigen",
     grund: "Wilfrid 09.10 : les 20 fiches FIT_ELBA et Max Mustermann retirés partout ; FIT 2026 au 31.12.2026",
-    schluessel: Object.fromEntries(KEYS.map((k) => [k, { value: gelesen[k].value, version: gelesen[k].version }])) }));
+    schluessel: Object.fromEntries(keys.map((k) => [k, { value: gelesen[k].value, version: gelesen[k].version }])),
+    ...(aus ? { glocke: { quelle: "tabelle", ab, ids: glockeWeg } } : {}) }));
   const relu = json((await lesen(photoKey) || {}).value);
-  if (!relu || !relu.schluessel || KEYS.some((k) => !relu.schluessel[k])) { fehler("REFUS : la photo ne se relit pas. AUCUNE écriture."); return 1; }
+  if (!relu || !relu.schluessel || keys.some((k) => !relu.schluessel[k]) || (aus && !(relu.glocke && Array.isArray(relu.glocke.ids)))) { fehler("REFUS : la photo ne se relit pas. AUCUNE écriture."); return 1; }
   log(`\nPhoto ${photoKey} écrite ET relue.`);
-  const neu = { "state:verwaltung": ende.verwaltung, "app:stammdaten": ende.stammdaten, "state:notifv2": ende.notifv2 };
-  for (const k of KEYS) {
+  const neu = { "state:verwaltung": ende.verwaltung, "app:stammdaten": ende.stammdaten, [NOTIF_KEY]: ende.notifv2 };
+  const retour = `Retour : node scripts/stammdaten/fit-bereinigen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`;
+  for (const k of keys) {
     try { await schreiben(k, JSON.stringify(neu[k]), gelesen[k].version); log(`  · ${k} écrite`); }
-    catch (e) { fehler(`ÉCHEC sur ${k} : ${e.message}\nRetour : node scripts/stammdaten/fit-bereinigen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`); return 1; }
+    catch (e) { fehler(`ÉCHEC sur ${k} : ${e.message}\n${retour}`); return 1; }
+  }
+  if (aus) {
+    try { log(`  · table notifications : ${glockeWeg.length} avis retiré(s), ${await glockeTabelleZurueckziehen(sql, welt, glockeWeg)} ligne(s)`); }
+    catch (e) { fehler(`ÉCHEC sur la table notifications : ${e.message}\n${retour}`); return 1; }
   }
   log(`\nFait. Retour possible : node scripts/stammdaten/fit-bereinigen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);
   return 0;
