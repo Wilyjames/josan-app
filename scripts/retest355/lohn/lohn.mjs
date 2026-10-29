@@ -62,7 +62,7 @@ async function s2(s) {
   const m = netz.marke();
   await page.evaluate(({ bp, k }) => { const tr = document.querySelector(`${bp} tbody tr[data-buero-key="${CSS.escape(k)}"]`); const b = tr && [...tr.querySelectorAll("button")].find((x) => x.innerText.trim() === "Bearbeiten"); b && b.click(); }, { bp: BP, k: z.key });
   await page.waitForSelector(FORM, { timeout: 10000 });
-  await feld(page, "Telefon").fill("0171 555 355");
+  await feld(page, "Telefon").fill(`0171 555 ${String(Date.now() % 1000).padStart(3, "0")}`);   // jeder Lauf ein neuer Wert, sonst kein Toast bei « nichts geändert »
   await feld(page, /^Austritt/).fill("2026-12-31");
   await klick(page, /^Speichern$/, FORM);
   const me = await meldungen(page, FORM, 6000); await page.waitForTimeout(1500);
@@ -190,8 +190,10 @@ async function sperre(s) {
 export async function lauf() {
   const s = await sitzung(rolle);
   try {
-    await punkt("1 Anlegen (EXT-15 6404a4397)", () => s1(s));
-    await punkt("2 Bearbeiten", () => s2(s));
+    const NUR = process.env.RETEST355_NUR;   // z. B. « 2 » : nur diesen Schritt (Wiederholung eines roten Punktes)
+    if (!NUR || NUR === "1") await punkt("1 Anlegen (EXT-15 6404a4397)", () => s1(s));
+    if (!NUR || NUR === "2") await punkt("2 Bearbeiten", () => s2(s));
+    if (NUR && NUR !== "9") return;
     await punkt("3 Umstellen Baustelle ↔ Büro", () => s3(s));
     await punkt("4 Büro-Stunden", () => s4(s));
     await punkt("5 Monat rechnen", () => s5(s));
