@@ -48,6 +48,15 @@ export async function volleLaden(liste, auswahl, lesen = (id) => einDokument.les
   return liste.map((d) => (d && voll.has(d.id) ? voll.get(d.id) : d));
 }
 
+/** Le document COMPLET d'un geste qui lit le contenu (envoi, impression, PDF) :
+ *  sous tables par dokument_lesen (einDokument.lesen) — jamais la tête de la
+ *  liste ; sinon pris dans la liste de la vue, comme avant. `null` si absent.
+ *  (PRÜFER-20, #36 6501764298 : `sendenGeste` composait le gabarit d'une tête.) */
+export async function vollesDokument(id, liste, { modus = einDokumentModus(), lesen = (i) => einDokument.lesen(i) } = {}) {
+  if (koepfeAktiv(modus)) { const r = await lesen(id); return r && r.da && r.dokument ? r.dokument : null; }
+  return (Array.isArray(liste) ? liste : []).find((d) => d && d.id === id) || null;
+}
+
 /** kv / dual : `liste` telle quelle. tables : `null` (pas encore lu) jusqu'à
  *  ce que les fiches choisies soient chargées complètes, puis la liste. */
 export function useVolleDokumente(liste, auswahl) {

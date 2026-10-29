@@ -39,7 +39,7 @@ import { postfachBaustellen } from "../../dateien/logic.js";
 import { aktenRepository } from "../../projekte/repository.js";
 import { gruppenKaesten, checklisteAbgleich } from "../../../lib/checkliste.js";
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { quittungSpeichern } from "../../../lib/dokument/quittung.js"; import { dokumenteListeAbfrage, useVolleDokumente } from "../../../lib/dokument/listenLeser.js";
+import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { quittungSpeichern } from "../../../lib/dokument/quittung.js"; import { dokumenteListeAbfrage, useVolleDokumente, vollesDokument } from "../../../lib/dokument/listenLeser.js";
 // 30.09.2026 · P5 (clauses 237 et 248 ; Nachtrag de P2, point 2) — le moteur
 // de sortie de la maison, celui-là même que la branche DOKUMENT emploie : le
 // gabarit par le modèle, la pièce rangée, la cloche à chaque concerné.
@@ -356,7 +356,7 @@ export default function LnwTab({
   // se perd pas : il part dans le Verlauf de la porte, qui nomme les
   // destinataires.
   const sendenGeste = async (id, { ziele = [], von = "" } = {}) => {
-    const dok = (dokQ.data || []).find((d) => d && d.id === id) || null;
+    const dok = await vollesDokument(id, dokQ.data);   // K3-SCHALTER-D2 (PRÜFER-20 ROT 1) : le gabarit lit le contenu — sous tables la fiche complète (dokument_lesen), jamais la tête
     const gab = dok ? gabaritFuerDokument(dok) : null;
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const leute = dokumentEmpfaenger((Array.isArray(ziele) ? ziele : []).map((n) => ({ name: n })), sd);
