@@ -14,28 +14,49 @@
 // retour au premier plan et au filet ; à chaque tour visible qui ne relit pas
 // déjà tout, leurs racines (`TABELLEN_WURZELN`) sont donc invalidées via
 // `invalidieren(root)`. Ce sont des lignes sous RLS, pas les blobs de app_state.
+// TOUT-FEINSCHLIFF (#36 6499222536, hinweise a et b de PRÜFER-13) :
+//  a) `chat`, `chat-unread` et `notifications` ont leur propre temps réel (canal
+//     `tabellen_rt`) : tant qu'il est « SUBSCRIBED », le filet de deux minutes ne
+//     les invalide plus. Canal coupé ou inconnu → elles reviennent dans le filet.
+//     Le retour au premier plan (`tick({ sichtbar: true })`) les relit toujours :
+//     Supabase ne rejoue pas les `postgres_changes` manqués pendant le sommeil.
+//  b) `aenderungenSeit` ne voit pas un écrivain dont l'horloge retarde de plus de
+//     `ABGLEICH_MARGE_MS` (10 min, S060-2). Toutes les 30 min, un tour COMPLET.
 import { TABELLEN_WURZELN } from "../data/realtimeTabellenKarte.js";
+import { kanalZustand } from "./kanalstatus.js";
 
 export const VERSIONS_TOUT_MAX_ZEILEN = 1000;
+export const VERSIONS_TOUT_VOLL_MS = 30 * 60 * 1000;
+export const ECHTZEIT_WURZELN = ["chat", "chat-unread", "notifications"];
 
-export function versionsTout({ storage, abgleich, planifie, versteckt = () => false, invalidieren = null, wurzeln = TABELLEN_WURZELN } = {}) {
-  const tabellen = () => { if (typeof invalidieren !== "function") return; for (const r of wurzeln) { try { invalidieren(r); } catch { /* une racine ne doit pas arrêter le filet */ } } };
+const tabellenRtVerbunden = () => { const k = kanalZustand("tabellen_rt"); return !!k && k.status === "SUBSCRIBED"; };
+
+export function versionsTout({ storage, abgleich, planifie, versteckt = () => false, invalidieren = null, wurzeln = TABELLEN_WURZELN,
+  echtzeitVerbunden = tabellenRtVerbunden, jetztMs = () => Date.now(), vollMs = VERSIONS_TOUT_VOLL_MS } = {}) {
+  const tabellen = (sichtbar) => {
+    if (typeof invalidieren !== "function") return;
+    let ohne = false;
+    if (!sichtbar) { try { ohne = !!echtzeitVerbunden(); } catch { ohne = false; } }
+    for (const r of wurzeln) { if (ohne && ECHTZEIT_WURZELN.includes(r)) continue; try { invalidieren(r); } catch { /* une racine ne doit pas arrêter le filet */ } }
+  };
   let basis = false;      // un relevé de référence est posé dans `abgleich`
   let laeuft = false;
-  return async function tick() {
+  let letzteVoll = null;  // l'instant du dernier tour complet
+  const alles = () => { letzteVoll = jetztMs(); planifie({}); return { art: "alles" }; };
+  return async function tick({ sichtbar = false } = {}) {
     if (versteckt() || laeuft) return { art: "nichts" };
-    if (!storage || typeof storage.aenderungenSeit !== "function" || !abgleich) { planifie({}); return { art: "alles" }; }
+    if (!storage || typeof storage.aenderungenSeit !== "function" || !abgleich) return alles();
     laeuft = true;
     try {
       const zeilen = await storage.aenderungenSeit(abgleich.seit());
       const keys = abgleich.aufnehmen(zeilen);
-      if (!basis || (Array.isArray(zeilen) && zeilen.length >= VERSIONS_TOUT_MAX_ZEILEN)) { basis = true; planifie({}); return { art: "alles" }; }
+      const faellig = letzteVoll != null && jetztMs() - letzteVoll >= vollMs;
+      if (!basis || faellig || (Array.isArray(zeilen) && zeilen.length >= VERSIONS_TOUT_MAX_ZEILEN)) { basis = true; return alles(); }
       for (const k of keys) planifie({ key: k });
-      tabellen();
+      tabellen(sichtbar);
       return { art: "gezielt", keys };
     } catch {
-      planifie({});
-      return { art: "alles" };
+      return alles();
     } finally { laeuft = false; }
   };
 }

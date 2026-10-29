@@ -1822,7 +1822,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // le filet ne rattrape que ce qu il aurait manque. Deux minutes, et rien
     // tant que l onglet est cache : il relira tout en revenant au premier plan.
     const toutTick=versionsTout({storage:window.storage,abgleich,planifie,versteckt:()=>typeof document!=="undefined"&&document.hidden,invalidieren:r=>queryClient.invalidateQueries({queryKey:[r]})});const t=setInterval(toutTick,120000);   // EGRESS-TOUT : d abord les versions, seules les clefs changées sont relues
-    const sichtbar=()=>{if(typeof document!=="undefined"&&!document.hidden)toutTick();};
+    const sichtbar=()=>{if(typeof document!=="undefined"&&!document.hidden)toutTick({sichtbar:true});};
     if(typeof document!=="undefined")document.addEventListener("visibilitychange",sichtbar);
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
     verlaufScheibenCache(true);return()=>{verlaufScheibenCache(false);clearInterval(t);clearInterval(ta);clearTimeout(rtTimer);planer.stop();if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]); // PERF WP3 (26.10.2026) : la garde des tranches vives, relayée par `refresh` ci-dessus
