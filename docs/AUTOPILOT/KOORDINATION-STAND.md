@@ -99,6 +99,11 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 08:56Z (Storage-Kadenz 5 min):**
+  - **OFFEN, wichtig:** Migration `20261031020000` (Paket D, Schritt 1) auf Staging zeigt bei `kaskaden` ein unerwartetes Ergebnis: vorher kv 12/tab 19/fehlt 0/abw 0, **nachher kv 21/tab 19/fehlt 8/abweichend 1** ([#36 6492194091](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6492194091)). **Prod ist angehalten, Migration dort noch nicht eingespielt.** Frage an K3-STORAGE (PRÜFER-4 liest mit): Historien-Abgleich danach, ist fehlt/abweichend auf Staging erwartet, Risiko für kv4/KV? Antwort offen.
+  - D2-K1-Fix `5d69867cf` angenommen.
+  - **K3-FIX-BEISEITE:** PRÜFER-4 GRÜN für `df6314044`. Neue Folgeaufträge im selben Commit wie `kraftstoff.bearbeiten`: `App.jsx:12463 canParam` fest im Code (Rechte-Regel ③ verletzt) auf `rechtOderStandard`/`stammGruppeDarf` umstellen; „Kopieren" bei großen Blobs begrenzen.
+  - **K3-DOMAENEN** `f08d036d0`: PRÜFER-4 prüft, Migration `lohnsaetze_form` additiv, keine Schreib-Policy, alter Spiegel bleibt unverändert zuerst, dann kv4.
 - **Stand 08:49Z (Storage-Kadenz 5 min):**
   - **PROD-FORTSCHRITT:** S1, A, B und C sind **live** auf Prod — 9 von 13 Lese-Domänen jetzt auf `tables`, Abweichung 0 ([#36 6492157205](https://github.com/Wilyjames/josan-app/pull/36#issuecomment-6492157205)). Paket D: `vorschau` stimmt exakt mit 89/53/9/26 überein, `ändern`/`entfernen` sind 0; Deploy-Agent fragt den Inhaber.
   - **Rechte-Maßstab:** Zweig `abzug/prod-role-permissions` @ `85caef48e`, Datei `docs/abzug/prod-role-permissions.tsv` (1826 Zeilen, Stand 08:44Z), **nie gemergt**, nur Referenz für PRÜFER-4 bei jeder Rechte-Migration.
