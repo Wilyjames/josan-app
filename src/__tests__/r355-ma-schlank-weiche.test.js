@@ -51,7 +51,9 @@ describe("R3.5.5 · Weiche ma_schlank", () => {
   it("④ AuthGate : Weiche am Rendu, Vorladen an Maske, Token, Profil", () => {
     const a = lies("src/AuthGate.jsx");
     // 29.10. (K3-BOOT, ⑨) : die Weiche nimmt App auch, wenn App schon geladen ist (warm)
-    expect(a).toMatch(/const Einstieg = maSchlankFuer\(profile\.role\) && !appBereit \? MaSchlank : App;/);
+    // K4 29.10. (Remount-Befund, k4-ma-schlank-kein-remount) : dieselbe Regel (nur MA, nur AN, App bereit → App),
+    // aber einmal für ein Konto gewählt bleibt die Schale — sonst sprang ein Neurendern unter der laufenden App auf App.
+    expect(a).toMatch(/const Einstieg = schaleNehmen\(\{ role: profile\.role, konto: profile\.id, appBereit \}\) \? MaSchlank : App;/);
     expect(a).toMatch(/return <Einstieg account=\{profile\} onSignOut=\{signOut\} welt=\{sitzungWelt\} onWeltVerweigert=\{weltVerweigern\} \/>;/);
     expect(a).toMatch(/const MaSchlank = faul\(\(\) => import\("\.\/ma\/MaSchlank\.jsx"\)\);/);
     // Maske und Token rufen appVorladen wie bisher ; bei AN entscheidet darin der Merker

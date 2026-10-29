@@ -48,6 +48,13 @@ const MODI = String(arg("modi", "sw,http")).split(",");
 // --bis app (K3-BOOT, 29.10., Befund Staging #35 6485009356) : bedienbar erst, wenn die volle App die
 // Schale des schlanken MA-Einstiegs (.ma-schlank) abgelöst hat. Standard « schale » : wie bisher.
 const BIS = arg("bis", "schale") === "app" ? "app" : "schale";
+// K4 (29.10., Remount-Befund ma_schlank) : --app-verzoegern N hält den App-Chunk beim Warmstart N ms zurück (no-store,
+// am Server, kein route()) — das Profil kommt vor der App, die Weiche nimmt die Schale. --token-erneuern : nach
+// « bedienbar » ein TOKEN_REFRESHED wie aus einem zweiten Tab (BroadcastChannel von supabase-js) ; gezählt werden
+// ein Remount der App (ihr Menü verschwindet) und die Supabase-Requests danach. Standard : beides aus, wie bisher.
+const APP_VZ = Number(arg("app-verzoegern", 0));
+const TOKEN_NEU = flag("token-erneuern");
+let phase = "erst";
 const HOST = "bank.staging.localhost";
 const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
 const GERAET = { desktop: { viewport: { width: 1280, height: 800 }, cpu: 1 }, 390: { viewport: { width: 390, height: 844 }, cpu: CPU, mobil: true } };
@@ -95,6 +102,8 @@ const server = http.createServer(async (req, res) => {
   if (!BR.has(f)) { const roh = fs.readFileSync(f); BR.set(f, { roh: roh.length, br: zlib.brotliCompressSync(roh, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }), etag: '"' + roh.length.toString(16) + "-" + fs.statSync(f).mtimeMs.toString(16) + '"' }); }
   const { roh, br, etag } = BR.get(f);
   const gehasht = p.startsWith("/assets/");
+  const appChunk = APP_VZ > 0 && /^\/assets\/App-[^/]*\.js$/.test(p);
+  if (appChunk && phase === "warm") await warten(APP_VZ);
   const nicht = !gehasht && req.headers["if-none-match"] === etag;
   const s = performance.now() - t0;
   let weg = false;
@@ -102,7 +111,7 @@ const server = http.createServer(async (req, res) => {
   if (weg) return;
   statisch.push({ k: (nicht ? "304 " : "") + path.relative(DIST, f), s: Math.round(s), e: Math.round(performance.now() - t0), b: nicht ? 200 : br.length, roh: nicht ? 0 : roh });
   const kopf = { "content-type": MIME[path.extname(f)] || "application/octet-stream", etag,
-    "cache-control": gehasht ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate" };
+    "cache-control": appChunk ? "no-store" : gehasht ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate" };
   if (nicht) { res.writeHead(304, kopf); return res.end(); }
   res.writeHead(200, { ...kopf, "content-encoding": "br" });
   res.end(br);
@@ -224,7 +233,7 @@ async function messen(drole, geraet, browser, modus) {
   const ctx = await browser.newContext({ viewport: g.viewport, isMobile: !!g.mobil, hasTouch: !!g.mobil, serviceWorkers: modus === "sw" ? "allow" : "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
   // 1. Erstbesuch (ungemessen) : Login, bedienbar, Ruhe — SW installiert, Caches gefüllt.
   const p1 = await ctx.newPage();
-  reqs = []; statisch = []; t0 = performance.now();
+  phase = "erst"; reqs = []; statisch = []; t0 = performance.now();
   await p1.goto(APP, { waitUntil: "commit" });
   await p1.waitForSelector("input[type=email]", { timeout: 120000 });
   if (drole !== "mitarbeiter") await p1.getByText("Disposition", { exact: true }).first().click().catch(() => {});
@@ -239,6 +248,8 @@ async function messen(drole, geraet, browser, modus) {
   await p1.close();
   // 2. Warmstart : neue Seite im selben Kontext (Sitzung, HTTP-Cache, SW bleiben).
   const page = await ctx.newPage();
+  if (TOKEN_NEU) await page.addInitScript(() => { window.__menue = []; let war = null; const sieh = () => { const a = [...document.querySelectorAll("nav.side-nav, .ma-nav, nav.tabbar")].some((n) => !n.closest(".ma-schlank"));
+    if (a !== war) { window.__menue.push([Math.round(performance.now()), a]); war = a; } }; new MutationObserver(sieh).observe(document, { childList: true, subtree: true }); });
   await page.addInitScript(() => { window.__lt = []; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__lt.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: "longtask", buffered: true }); } catch { /* kein longtask */ } });
   const cdp = await ctx.newCDPSession(page);
   if (g.cpu > 1) await cdp.send("Emulation.setCPUThrottlingRate", { rate: g.cpu });
@@ -246,7 +257,7 @@ async function messen(drole, geraet, browser, modus) {
   const herkunft = { sw: 0, cache: 0, netz: 0 }; const app = `http://${HOST}:${PORT}`;
   page.on("requestfinished", async (r) => { if (!r.url().startsWith(app)) return; const res = await r.response().catch(() => null); if (!res) return;
     if (res.fromServiceWorker()) herkunft.sw++; else herkunft.alle = (herkunft.alle || 0) + 1; });
-  reqs = []; statisch = []; t0 = performance.now();
+  phase = "warm"; reqs = []; statisch = []; t0 = performance.now();
   await page.goto(APP, { waitUntil: "commit" });
   const ev = {}; await bisBedienbar(page, ev);
   const m = Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((x) => [x.name, x.value]));
@@ -254,6 +265,16 @@ async function messen(drole, geraet, browser, modus) {
   const bis = ev.bedienbar ?? 1e9;
   const st = statisch.filter((x) => x.s <= bis); const sbq = reqs.filter((x) => x.s <= bis);
   const js = st.filter((x) => /\.m?js$/.test(x.k));
+  let remount = null; let nachRefreshSb = null;
+  if (TOKEN_NEU && ev.bedienbar != null) {
+    await ruhe();
+    const vorM = (await page.evaluate(() => window.__menue.length).catch(() => 0)); const vorR = reqs.length;
+    await page.evaluate(() => { const k = Object.keys(localStorage).find((x) => /-auth-token$/.test(x)); if (!k) throw new Error("kein auth-token");
+      const c = new BroadcastChannel(k); c.postMessage({ event: "TOKEN_REFRESHED", session: JSON.parse(localStorage.getItem(k)) }); c.close(); });
+    await warten(1500); await ruhe();
+    remount = (await page.evaluate(() => window.__menue).catch(() => [])).slice(vorM).filter(([, a]) => !a).length;
+    nachRefreshSb = reqs.length - vorR;
+  }
   await ctx.close();
   const nichtSw = herkunft.alle || 0;
   return { rolle: drole, geraet, modus, bedienbar: ev.bedienbar ?? null, schale: ev.schale ?? null, erst, sw: sw1,
@@ -261,6 +282,7 @@ async function messen(drole, geraet, browser, modus) {
     supabase_n: sbq.length, supabase_kb: Math.round(sbq.reduce((a, x) => a + x.b, 0) / 1024),
     script_ms: Math.round((m.ScriptDuration || 0) * 1000), task_ms: Math.round((m.TaskDuration || 0) * 1000),
     lt_summe: lt.filter(([t]) => t <= bis).reduce((a, [, d]) => a + d, 0), lt_max: Math.max(0, ...lt.filter(([t]) => t <= bis).map(([, d]) => d)),
+    ...(TOKEN_NEU ? { remount, nach_refresh_sb: nachRefreshSb } : {}),
     fremd: rest.fremd.length, netz: st.map((x) => `${x.s}-${x.e} ${x.k} ${Math.round(x.b / 1024)}KB`), sb: sbq.map((x) => `${x.s}-${x.e} ${x.m} ${x.k} ${x.st}`) };
 }
 
@@ -275,7 +297,8 @@ for (const geraet of GERAETE) for (const rolle of ROLLEN) for (const modus of MO
     const { netz, sb: s2, ...kurz } = e; console.error(JSON.stringify(kurz)); if (flag("verbose") && i === 0) console.error(["  netz:", ...netz, "  supabase:", ...s2].join("\n")); }
   const md = (k) => median(l.map((x) => x[k]));
   zeilen.push({ rolle, geraet, modus, bis: BIS, bedienbar: md("bedienbar"), schale: md("schale"), aus_sw: md("aus_sw"), aus_http_cache: md("aus_http_cache"), uebers_netz: md("uebers_netz"), netz_kb: md("netz_kb"),
-    supabase_n: md("supabase_n"), supabase_kb: md("supabase_kb"), script_ms: md("script_ms"), task_ms: md("task_ms"), lt_summe: md("lt_summe"), fremd: Math.max(...l.map((x) => x.fremd)) });
+    supabase_n: md("supabase_n"), supabase_kb: md("supabase_kb"), script_ms: md("script_ms"), task_ms: md("task_ms"), lt_summe: md("lt_summe"), fremd: Math.max(...l.map((x) => x.fremd)),
+    ...(TOKEN_NEU ? { remount: Math.max(...l.map((x) => x.remount ?? 99)), nach_refresh_sb: Math.max(...l.map((x) => x.nach_refresh_sb ?? 999)) } : {}) });
 }
 await browser.close(); server.close(); sb.close(); await db.close();
 if (arg("json")) fs.writeFileSync(arg("json"), JSON.stringify({ rtt: RTT, bw: BW, cpu: CPU, laeufe: LAEUFE, zeilen, alle }, null, 1));

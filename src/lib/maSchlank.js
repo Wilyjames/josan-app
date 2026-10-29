@@ -44,6 +44,25 @@ export const MA_SCHLANK_AN = maSchlankEntscheid({ env: import.meta.env.VITE_MA_S
 /** Nimmt die Weiche den MA-Einstieg ? */
 export const maSchlankFuer = (role, an = MA_SCHLANK_AN) => !!an && role === "mitarbeiter";
 
+// K4 · 29.10.2026 (K4-LESEN-DOKU, Remount-Befund) — DIE WEICHE SPRINGT NICHT UNTER EINER LAUFENDEN APP.
+// Gemessen (scripts/r355/ma-warm-remount.mjs) : AuthGate wählte den Einstieg bei jedem Rendu neu
+// (`!appBereit`). Nahm es die Schale, weil das Profil vor dem App-Chunk kam, und lud die Schale die
+// App in sich, so sprang ein späteres Neurendern (TOKEN_REFRESHED) auf App : Abbau und Neuaufbau der
+// App, Menü 1,2 s weg, 15 Daten-Requests neu. Einmal für ein Konto gewählt, bleibt die Schale ; sie
+// übergibt selbst an die App (MaSchlank.jsx, ladeApp → setVoll). Schalter AUS : nie die Schale, wie bisher.
+let schaleKonto = null;
+/** Nimmt die Weiche (AuthGate) für dieses Konto die Schale ? `appBereit` = die volle App ist schon geladen. */
+export function schaleNehmen({ role, konto, appBereit, an = MA_SCHLANK_AN } = {}) {
+  if (!maSchlankFuer(role, an)) { schaleKonto = null; return false; }
+  const k = String(konto == null ? "" : konto);
+  if (schaleKonto !== null && schaleKonto === k) return true;
+  if (appBereit) { schaleKonto = null; return false; }
+  schaleKonto = k;
+  return true;
+}
+/** Pour les bancs. */
+export function _schaleVergessen() { schaleKonto = null; }
+
 export function letzteRolleMerken(role) {
   try { if (role) localStorage.setItem(LETZTE_ROLLE_KEY, String(role)); } catch { /* Speicher gesperrt : nichts gemerkt */ }
 }

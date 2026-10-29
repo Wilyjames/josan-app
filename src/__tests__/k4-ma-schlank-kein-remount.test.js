@@ -35,7 +35,6 @@ const AUSDRUCK = (/const Einstieg = (.+?) \? MaSchlank : App;/.exec(AUTH) || [])
 function rendu({ an, profile, appBereit }) {
   const maSchlankFuer = (role) => M.maSchlankFuer(role, an);
   const schaleNehmen = M.schaleNehmen ? (o) => M.schaleNehmen({ ...o, an }) : undefined;
-  // eslint-disable-next-line no-new-func
   return new Function("maSchlankFuer", "schaleNehmen", "profile", "appBereit", `return (${AUSDRUCK}) ? "MaSchlank" : "App";`)(maSchlankFuer, schaleNehmen, profile, appBereit);
 }
 const ma = (id = "konto-ma-1") => ({ id, role: "mitarbeiter", drole: "mitarbeiter", name: "Bank Person" });
