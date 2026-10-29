@@ -36,7 +36,9 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 import { G } from "../w4/_pglite-rest.js";
 import { demoData } from "../../lib/demoData.js";
 import { BOOT_ZUSTAND, bootZustandLesen } from "../../lib/ladeplan.js";
-import { relesenAuftrag, invalidierungFuer } from "../../lib/echtzeitAbgleich.js";
+import { relesenAuftrag, invalidierungFuer, zieleFuer, ECHTZEIT_ZIELE, ECHTZEIT_PRAEFIX_ZIELE } from "../../lib/echtzeitAbgleich.js";
+import { ECHTZEIT_KARTE, ECHTZEIT_KARTE_PRAEFIX } from "../../lib/echtzeitKarte.js";
+import { leseBuendel } from "../../lib/refreshLauf.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
@@ -94,6 +96,9 @@ beforeAll(async () => {
   const kv = (key, wert) => roh("insert into public.app_state (key, value, version) values ($1, $2, $3) on conflict (key) do update set value = excluded.value, version = excluded.version", [key, JSON.stringify(wert), v++]);
   await kv("app:stammdaten", d.stammdaten);
   for (const [k, w] of Object.entries(d.demoStates || {})) await kv("state:" + k, w);
+  // Prod-Größen (Bericht EGRESS 29.10, #43 6498369792) : state:notifv2 ≈ 299 kB, state:conf2 ≈ 120 kB (ERFUNDEN gefüllt)
+  await kv("state:notifv2", Array.from({ length: 700 }, (_, i) => ({ id: "n-" + i, typ: "hinweis", an: "dispo", text: txt(380, "Meldung " + i), ts: "2026-10-29T08:00:00.000Z" })));
+  await kv("state:conf2", Object.fromEntries(Array.from({ length: 800 }, (_, i) => ["s-" + i, { ok: true, von: "dispo@josan-test.invalid", am: "2026-10-29T08:00:00.000Z", notiz: txt(60, "bestaetigt " + i) }])));
   for (let i = 0; JSON.stringify(LISTE).length < ZIEL_BYTES; i++) LISTE.push(fiche(i, maId));
   await kv(DOK, LISTE);
   // der Zähler hängt an der Datenbank : was eine Abfrage an Zeilen rendert, ist die Antwort
@@ -255,6 +260,79 @@ describe("K4-EGRESS ④ der Filet und der Fokus (App.jsx)", () => {
     expect(b.summe, "der Filet liest die KV-Schlüssel ohne Puffer").toBe(a.summe);
     expect(k.summe).toBeGreaterThan(100_000);
   }, 60000);
+});
+
+// ============================================================
+//  ⑥ MESSBASIS « VORHER » JE TREIBER (Koordinator 18:50, #43 6498384769) —
+//  Zahlen, die ein Fix senken kann (K3-EGRESS-TOUT, K4-EGRESS-KARTE,
+//  K3-SCHALTER-D2, K4-EGRESS-NOTIF). Ein « Tick » = eine Invalidierung, wie
+//  `refresh({})` sie alle 120 s und bei jedem Fokus auslöst : jeder montierte
+//  Leser liest neu. Gezählt : VOLLE Lesungen (Antwort ≥ 1 MB bzw. ≥ 50 kB).
+// ============================================================
+describe("K4-EGRESS ⑥ Messbasis vorher, je Treiber", () => {
+  const VOLL = 1_000_000;
+  const ticks = async (n, leser, zwischen = async () => {}) => {
+    let voll = 0, bytes = 0, anfragen = 0;
+    for (let i = 0; i < n; i++) { await zwischen(i); const r = await messen(leser); anfragen += r.anfragen; bytes += r.summe; if (r.summe >= VOLL) voll += 1; }
+    return { voll, mb: mb(bytes), anfragen };
+  };
+  const fremdeFiche = async (i) => {
+    const z = (await admin("select value from public.app_state where key = $1", [DOK]))[0];
+    const l = JSON.parse(z.value); l[i % l.length] = { ...l[i % l.length], geaendertAm: new Date(Date.UTC(2026, 9, 29, 12, i)).toISOString() };
+    await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(l), DOK]);
+  };
+  it("T1 Listenleser [\"dokumente\"] (dokumentAblage.liste → sGet) : 10 Ticks unverändert / 10 Ticks mit je einer fremden Fiche", async () => {
+    alsKonto("master"); neuStart();
+    await S.sGet(DOK, []);                                   // der Boot-Lesung des Lesers
+    const still = await ticks(10, () => S.sGet(DOK, []));
+    const bewegt = await ticks(10, () => S.sGet(DOK, []), fremdeFiche);
+    BEFUND.vorher_T1_listenleser_10_ticks = { unveraendert: still, je_tick_eine_fiche: bewegt };
+    expect(still.voll).toBe(0);                              // Puffer P5a : version=neq, leere Antwort
+    expect(still.anfragen).toBe(10);                         // … aber jedes Mal ein Aufruf
+    expect(bewegt.voll).toBe(10);                            // jede fremde Fiche : der ganze Katalog, je montiertem Leser
+  }, 120000);
+  it("T2 Menü-Köpfe (dokumenteKoepfe, ohne Version) : 10 Ticks unverändert", async () => {
+    alsKonto("master"); neuStart();
+    await KOEPFE.dokumenteKoepfe({ rpc });
+    const r = await ticks(10, () => KOEPFE.dokumenteKoepfe({ rpc }));
+    const je = r.mb / 10;
+    BEFUND.vorher_T2_koepfe_10_ticks = { ...r, je_lesung_mb: +je.toFixed(3), voll_ab_50kB: r.anfragen };
+    expect(je).toBeGreaterThan(0.05);                        // jede Menü-Lesung trägt alle Köpfe, auch ohne Änderung
+  }, 120000);
+  it("T3 Karte : Schlüssel, deren Meldung [\"dokumente\"] neu lädt (ohne state:dokumente selbst)", () => {
+    const alle = [...new Set([...Object.keys(ECHTZEIT_ZIELE), ...Object.keys(ECHTZEIT_PRAEFIX_ZIELE), ...Object.keys(ECHTZEIT_KARTE), ...Object.keys(ECHTZEIT_KARTE_PRAEFIX)])];
+    const treffer = alle.filter((k) => k !== DOK && (zieleFuer(k) || []).some((z) => z[0] === "dokumente"));
+    BEFUND.vorher_T3_karte_auf_dokumente = { anzahl: treffer.length, schluessel: treffer.filter((k) => !k.startsWith("file:") || k === "file:").sort() };
+    for (const k of ["state:fuelreq", "state:tankbelegzuordnung", "state:zeitbefunde", "state:ist", "state:anwesen", "state:durchfuehrung", "file:"]) expect(treffer, k).toContain(k);
+  });
+  it("T4 je state:fuelreq-Änderung : Listenleser 1 Aufruf (0 Bytes Wert), Menü-Köpfe ganz", async () => {
+    alsKonto("master"); neuStart();
+    await S.sGet(DOK, []); await KOEPFE.dokumenteKoepfe({ rpc });
+    const ziele = invalidierungFuer({ tout: false, keys: ["state:fuelreq"] }).queryKeys.map((q) => q.join("/"));
+    expect(ziele).toContain("dokumente");
+    const liste = await messen(() => S.sGet(DOK, []));
+    const koepfe = await messen(() => KOEPFE.dokumenteKoepfe({ rpc }));
+    BEFUND.vorher_T4_je_fuelreq_aenderung = { listenleser_bytes: liste.summe, listenleser_anfragen: liste.anfragen, koepfe_mb: mb(koepfe.summe) };
+    expect(liste.summe).toBeLessThan(100);
+    expect(koepfe.summe).toBeGreaterThan(50_000);
+  }, 60000);
+  it("T5 notifv2 (≈ 299 kB) und conf2 (≈ 120 kB) : 10 Ticks unverändert, über sGet und über den Filet (leseBuendel(sGetViele))", async () => {
+    alsKonto("master"); neuStart();
+    const VOLL_KLEIN = 50_000;
+    const zaehle = async (fn) => { let voll = 0, bytes = 0; for (let i = 0; i < 10; i++) { const r = await messen(fn); bytes += r.summe; if (r.summe >= VOLL_KLEIN) voll += 1; } return { voll, mb: mb(bytes) }; };
+    const aus = {};
+    for (const k of ["state:notifv2", "state:conf2"]) {
+      await S.sGet(k, null);
+      aus[k] = { groesse_kb: Math.round(JSON.stringify(await S.sGet(k, null)).length / 1024),
+        sget: await zaehle(() => S.sGet(k, null)),
+        filet: await zaehle(() => { const g = leseBuendel(S.sGetViele); return g(k, null); }) };
+    }
+    BEFUND.vorher_T5_notif_conf_10_ticks = aus;
+    expect(aus["state:notifv2"].sget.voll, "notifv2 über sGet : Puffer P5a").toBe(0);
+    expect(aus["state:notifv2"].filet.voll, "notifv2 in einer gebündelten Lesung (getViele) : jedes Mal ganz").toBe(10);
+    expect(aus["state:conf2"].sget.voll).toBe(0);
+    expect(aus["state:conf2"].filet.voll, "conf2 gebündelt : über die versionierte Tür (IMMER_UEBER_TUER), leer").toBe(0);
+  }, 120000);
 });
 
 describe("K4-EGRESS ⑤ Echtzeit-Meldung state:dokumente", () => {
