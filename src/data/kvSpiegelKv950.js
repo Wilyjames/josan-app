@@ -3,7 +3,7 @@
  *  Agenten) ; quellenRegister.js übernimmt sie unverändert in KV_SPIEGEL.
  *  Eine Zeile je Eintrag, Werkzeug kv4_teile (20261027010000). Gleiche Regeln :
  *  aus per Standard, der KV bleibt die Quelle. Blatt-Modul : kein Import. */
-export const KV_SPIEGEL_F2_DATEIEN = Object.freeze({
+export const KV_SPIEGEL_KV950 = Object.freeze({
   dateien_archiv: { quelle: "kv:state:dateien_archiv", tabelle: "dateien_kv_eintraege", migration: "20261031095010_f2_kvs_dateien_archiv.sql" },
   dateien_status: { quelle: "kv:state:dateien_status", tabelle: "dateien_kv_eintraege", migration: "20261031095020_f2_kvs_dateien_status.sql" },
   datencenter: { quelle: "kv:state:datencenter", tabelle: "dateien_kv_eintraege", migration: "20261031095030_f2_kvs_datencenter.sql" },
