@@ -972,3 +972,63 @@ SUPABASE_SPEICHER.kollisionZaehlen = async function kollisionZaehlen(keys) {
   if (error) throw mitStatus(error, status);
   return data;
 };
+
+// ============================================================
+//  EXT Domänen E (29.10.2026, K3-DOMAENEN, #20 6492572997 ②) — SCHREIBEN JE
+//  EINTRAG pour state:dossiers, plan:praesenz:<Woche>, state:lohnsaetze.
+//  Derrière `read_from["<d>:cas"] = "eintrag"` (data/backendFlag.js
+//  casJeEintrag), ÉTEINT par défaut : sans lui, `set` est celui d'avant.
+//  Allumé : l'hôte garde la DERNIÈRE valeur lue/écrite de ces clés avec sa
+//  version (la base) ; une écriture dont la version attendue EST celle de la
+//  base envoie seulement les entrées changées (lib/kvEintraege.js) à
+//  rpc kv_eintraege_setzen (migration 20261031070100), qui vérifie chaque
+//  entrée contre ce que l'onglet avait lu (CAS par entrée). Deux comptes sur
+//  deux entrées différentes : plus de collision.
+//  Réponse `cas: "fiche"` (version neuve portant les entrées des autres, ou
+//  texte serveur ≠ texte envoyé) : storage.js relit la clé (même ligne que
+//  EXT-28 D2). Repli sur la clé entière : base inconnue ou d'une autre
+//  version, clé lue « en part », démo, porte absente (PGRST202/404), et sur
+//  « kollision » — que `set` rejoue et NOMME comme aujourd'hui.
+//  Ajouté EN FIN DE FICHIER (supabase.js cité par numéro de ligne, LAUF 4) ;
+//  imports dynamiques : la fin de ce fichier est jouée par des bancs.
+// ============================================================
+let kvEintraegeModul = null; let casJeEintragFn = null; let eintragTuerFehlt = false;
+import("./lib/kvEintraege.js").then((m) => { kvEintraegeModul = m; }).catch((e) => console.warn("[e-eintrag] lib/kvEintraege.js nicht ladbar — die Schlüssel E schreiben ganz, wie heute", e));
+import("./data/backendFlag.js").then((m) => { casJeEintragFn = m.casJeEintrag; }).catch((e) => console.warn("[e-eintrag] backendFlag nicht ladbar — Schalter <d>:cas gilt als aus", e));
+const eintragBasis = new Map();
+const eintragSpecFuer = (key) => (kvEintraegeModul ? kvEintraegeModul.eintragSpec(key) : null);
+const eintragBasisMerken = (key, r) => {
+  if (r && r.da !== false && typeof r.value === "string" && r.version != null && !eigenGelesen.hat(aktuellesKonto, key)) eintragBasis.set(key, { konto: aktuellesKonto, value: r.value, version: r.version });
+  else eintragBasis.delete(key);
+};
+const eintragGet = SUPABASE_SPEICHER.get;
+SUPABASE_SPEICHER.get = async function get(key, frisch, opts) {
+  const r = await eintragGet.call(this, key, frisch, opts);
+  if (eintragSpecFuer(key)) eintragBasisMerken(key, r);
+  return r;
+};
+const eintragSet = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
+  const spec = eintragSpecFuer(key);
+  if (!spec) return eintragSet.call(this, key, value, erwartung);
+  const b = eintragBasis.get(key);
+  eintragBasis.delete(key);
+  const an = !eintragTuerFehlt && typeof casJeEintragFn === "function" && casJeEintragFn(spec.domaene) && typeof value === "string"
+    && versionSpalteDa === true && erwartung && erwartung.da && erwartung.v != null && b && b.konto === aktuellesKonto
+    && b.version === erwartung.v && !eigenGelesen.hat(aktuellesKonto, key);
+  const plan = an ? kvEintraegeModul.eintragAenderungen(key, b.value, value) : null;
+  if (plan) {
+    const { data, error, status } = await supabase.rpc("kv_eintraege_setzen", { p_key: key, p_aenderungen: plan.aenderungen, p_version: erwartung.v });
+    if (!error && data && data.ok) {
+      if (data.cas !== "fiche" && plan.text === value) { eintragBasis.set(key, { konto: aktuellesKonto, value, version: data.version }); return { version: data.version }; }
+      return { version: data.version, cas: "fiche" };
+    }
+    if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) eintragTuerFehlt = true;
+    else if (error) throw mitStatus(error, status);
+  }
+  const r = await eintragSet.call(this, key, value, erwartung);
+  if (r && r.version != null && typeof value === "string") eintragBasisMerken(key, { value, version: r.version });
+  return r;
+};
+/** Banc : la base et la porte comme au premier appel. */
+SUPABASE_SPEICHER._eintragFuerBank = () => { eintragBasis.clear(); eintragTuerFehlt = false; return eintragBasis; };

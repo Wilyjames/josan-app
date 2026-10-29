@@ -372,7 +372,9 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // `chatBilanz` (RPC chat_faden_bilanz), fin du fichier, jettent avec leur statut : 19 → 21.
       // 29.10.2026, Kollisions-Spur (20261031090000) : `kollisionZaehlen` (RPC kollision_zaehlen,
       // le compte des collisions, fin du fichier) jette avec son statut : 21 → 22.
-      "chaque jet de window.storage doit porter son statut").toBe(22);
+      // 29.10.2026, EXT Domänen E (K3-DOMAENEN, Punkt 2) : `set` des clés E par entrée
+      // (RPC kv_eintraege_setzen, fin du fichier) jette avec son statut : 22 → 23 (K3-TRAIN r356, les deux portes réunies ; Koordinator #36 6494694112).
+      "chaque jet de window.storage doit porter son statut").toBe(23);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {

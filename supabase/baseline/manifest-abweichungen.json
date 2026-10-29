@@ -2301,6 +2301,16 @@
       "spalte:statistik_kv_eintraege.updated_at",
       "tabelle:qm_kv_eintraege",
       "tabelle:statistik_kv_eintraege"
+    ],
+    "20261031070100": [
+      "funktion:kv_eintraege_setzen(p_key text, p_aenderungen jsonb, p_version bigint)",
+      "funktion:kv_eintrag_cas_modus(p_key text)",
+      "funktion:kv_eintrag_spec(p_key text)",
+      "funktion:kv_eintrag_text(p_text text, p_form text, p_id text, p_neu text)",
+      "koerper:kv_eintraege_setzen(p_key text, p_aenderungen jsonb, p_version bigint)",
+      "koerper:kv_eintrag_cas_modus(p_key text)",
+      "koerper:kv_eintrag_spec(p_key text)",
+      "koerper:kv_eintrag_text(p_text text, p_form text, p_id text, p_neu text)"
     ]
   }
 }
