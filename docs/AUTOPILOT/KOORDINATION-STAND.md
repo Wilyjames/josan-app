@@ -99,6 +99,12 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 10:29Z:** (Kurzfassung)
+  - **Monitor-Fix umgesetzt von allen ~14 Agenten:** gleitendes 15-min-Fenster statt festem Start, kein `--paginate`, Fehler ins Log statt verschluckt.
+  - **Überschneidung selbst erkannt und geregelt** (Koordinator, 6494132012): K4-BANK-FLAKE und `fix/k4-alt-ext34` @ `0acab28f1` ändern dieselbe Testdatei `ext19/dokumente-schrumpf-wache-pglite.test.js`. Anweisung: K4-BANK-FLAKE rebast auf `0acab28f1`, meldet im RENDU ob seine Änderung die von ext34 ersetzt. Kein Crossing-Eingriff nötig.
+  - **BLOQUÉ K4-ALTZWEIGE (`fix/k4-alt-luecke`) gelöst** <20 min: Weg (a) erlaubt, mit Auflage (Bank wartet auf beobachtbares Ereignis, kein reines Timing).
+  - K3-D2 CAS grün, K3-DOMAENEN zieht PRÜFER-5-Befunde auf `ext/domaenen-ef` nach (ein Delta-Commit).
+  - Kein weiteres Crossing.
 - **Stand 10:12Z:** (hohes Tempo weiter, Kurzfassung)
   - **Monitor-Korrektur:** Agenten sahen bisher nur Koordinator-Kommentare, nicht PRÜFER-Urteile. Alle haben ihren Monitor auf `**Koordinator` + `**PRÜFER` + eigener Zweigname umgestellt.
   - **K3-D2 CAS-Fix GRÜN:** `dae820586` behebt beide PRÜFER-4-Befunde, bestätigt.
