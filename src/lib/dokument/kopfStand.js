@@ -15,15 +15,27 @@
 //   · rien n'est écrit (lecture STABLE).
 //  Rendu : `undefined` = porte absente (serveur d'avant : chaque lecteur
 //  reprend sa porte R3.4) ; `null` = je ne sais pas ; sinon la réponse.
+//
+//  29.10.2026 · K3-BOOT-DOKU (Koordinator #36 6501695719) — UN LECTEUR SANS
+//  VERSION NE RETÉLÉCHARGE PAS UN STAND INCHANGÉ. Staging r358 (master) : la
+//  porte rendait 3,88 Mo au démarrage ET encore 3,88 Mo au repos, sans aucune
+//  écriture de state:dokumente — les têtes du menu (`koepfe.js`) la demandent
+//  sans `version`, et chaque invalidation de ["dokumente"] relançait tout le
+//  stand. Désormais, quand une réponse est gardée pour CE compte, on demande
+//  d'abord la tête de la ligne (`sKopf`, quelques octets) : même version et
+//  même heure, la réponse gardée ; sinon (version neuve, écriture d'un autre
+//  arrivée par le temps réel, tête inconnue, saisie en file), la porte comme
+//  avant. Une réponse n'est jamais rendue à un autre compte que celui qui l'a
+//  lue. Bank : src/__tests__/k3boot/k3-koepfe-stand-ohne-version.test.js
 // ============================================================
-import { aufSchreiben } from "../storage.js";
+import { aufSchreiben, sKopf, kontoAktuell } from "../storage.js";
 
 export const KOPF_STAND_RPC = "dokumente_koepfe_stand_lesen";
 const DOKUMENTE_KEY = "state:dokumente";   // = ablage.js (sans import : ablage → serverZaehler → ici)
 
 let tuerFehlt = false;
 let laufend = null;     // promesse en vol
-let letzter = null;     // { version, data, am }
+let letzter = null;     // { version, data, am, konto }
 let horcht = false;
 
 const standardRpc = async (name) => (await import("../../supabase.js")).supabase.rpc(name);
@@ -35,7 +47,7 @@ function horchen() {
   try { aufSchreiben((key) => { if (key === DOKUMENTE_KEY) { letzter = null; laufend = null; } }); } catch { /* hors navigateur */ }
 }
 
-async function holen(rpc) {
+async function holen(rpc, konto) {
   try {
     const { data, error, status } = await rpc(KOPF_STAND_RPC);
     if (error) {
@@ -43,7 +55,7 @@ async function holen(rpc) {
       return null;
     }
     if (!gueltig(data)) return null;
-    letzter = { version: data.version, data, am: Date.now() };
+    letzter = { version: data.version, data, am: Date.now(), konto };
     return data;
   } catch { return null; }
 }
@@ -55,11 +67,25 @@ async function holen(rpc) {
 export async function kopfStandLesen({ rpc = standardRpc, version, frischMs } = {}) {
   horchen();
   if (tuerFehlt) return undefined;
+  const konto = kontoAktuell();
+  if (letzter && letzter.konto !== konto) letzter = null;   // K3-BOOT-DOKU : jamais la réponse d'un autre compte
   if (letzter && ((version != null && letzter.version === version) || (frischMs > 0 && Date.now() - letzter.am < frischMs))) return letzter.data;
-  if (laufend) return laufend;
-  const p = holen(rpc);
-  laufend = p;
-  try { return await p; } finally { if (laufend === p) laufend = null; }
+  if (laufend && laufend.konto === konto) return laufend.p;
+  if (version == null && letzter && await unveraendert(letzter)) return letzter.data;
+  const p = holen(rpc, konto);
+  const e = { p, konto };
+  laufend = e;
+  try { return await p; } finally { if (laufend === e) laufend = null; }
+}
+
+// K3-BOOT-DOKU : la ligne porte-t-elle encore la version ET l'heure de la réponse gardée ?
+const zeit = (x) => { const t = Date.parse(x); return Number.isFinite(t) ? t : String(x); };
+async function unveraendert(alt) {
+  const k = await sKopf(DOKUMENTE_KEY);
+  if (letzter !== alt) return false;   // une écriture locale l'a effacée pendant la question
+  if (!k || !k.da || k.v == null || k.v !== alt.version) return false;
+  const am = alt.data && alt.data.am;
+  return am == null || k.am == null ? am == null && k.am == null : zeit(am) === zeit(k.am);
 }
 
 /** Pour les bancs. */
