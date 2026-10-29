@@ -1991,6 +1991,10 @@
     "20261031010100": [
       "funktion:dokument_lesen(p_id text, p_demo boolean)",
       "koerper:dokument_lesen(p_id text, p_demo boolean)"
+    ],
+    "20261031020000": [
+      "koerper:kvs_kaskaden(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_kaskaden_paritaet()"
     ]
   }
 }
