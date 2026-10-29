@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 00:00Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 00:15Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -53,6 +53,7 @@ Letzter Lauf: 29.10.2026 00:00Z. Keine Secrets in dieser Datei.
 - 23:28Z **Inhaber „lance la version finale“: SCHLUSS-KOPF JETZT.** Es kommen nur EXT-34, EXT-32, EXT-38 und Boot hinein. K3-WARM (b) und K3-FIX-EXT34 sind gestoppt und nicht in 3.5.5 ([#19 6483405175](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483405175)). Der RELAIS hat das um 23:30Z wörtlich an K3-TRAIN und PRÜFER-3 zugestellt.
 - 23:33Z Abkürzung: `fix/r355-k3-ext32` @ `003ee6bb4` ist ein Fast-Forward mit EXT-32 und EXT-38 ([#19 6483504599](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483504599)). 23:39Z ANGENOMMEN, PRÜFER-3 grün, test:db 815/815 ([#19 6483596379](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483596379)). Die Flake-Regel gilt auch für `lauf4/modelle-im-journal`.
 - 23:44Z **SCHLUSS-KOPF FREIGEGEBEN `e170be4cc`**. Keine weiteren Merges. 8 Shards mit Nachlauf-Regel ([#19 6483685439](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483685439)).
+- 00:00Z Die 6 roten Dateien sind veraltete Aussagen, keine Regression. Der **Koordinator selbst** hat den neuen Kopf `d6e4528ae` gepusht (nur Bänke und eine Klassenzeile für `schreib_quittungen`). K3-FIX-CSS und K3-FIX-S03 sind gestoppt, `fix/r355-k3-s03` wird nicht gemergt ([#19 6483955150](https://github.com/Wilyjames/josan-app/pull/19#issuecomment-6483955150), [#20 6483964390](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6483964390)).
 - Ältere Entscheide: siehe `KOORDINATOR-UEBERGABE.md`.
 
 ## Angenommen (21:13Z)
@@ -67,19 +68,16 @@ Letzter Lauf: 29.10.2026 00:00Z. Keine Secrets in dieser Datei.
 - 23:10Z EXT-24 im Train (`795670db1`).
 - 21:38Z EXT-28 B1 `4eeef5384` ANGENOMMEN (PRÜFER-4 grün, 6481312763). EXT-28 ist archiviert.
 
-## Shards 3.5.5 auf `e170be4cc` (Stand 00:00Z)
-| Shard | Ergebnis | Rote Dateien |
+## Shards 3.5.5 (Stand 00:15Z)
+| Shard | Kopf | Ergebnis |
 |---|---|---|
-| 2/8, 3/8 | grün | – |
-| 4/8 | **ROT** 2 | `p3.coque.test.js:690` (`--mobbar-raum`), 1 weitere in fuhrpark |
-| 5/8 | **ROT** 2 | `agenten-11-09-side-nav-fixe-au-defilement.test.js:85` (`body{max-width:100vw;overflow-x:clip…}`), 1 weitere |
-| 7/8 | **ROT** 2 | `agenten-responsive-shell.test.jsx:140` (Reserve unten = Höhe der Handy-Leiste), 1 weitere |
-| 1/8, 6/8, 8/8 | ausstehend | |
-- Alle roten Dateien betreffen die Handy-Leiste bzw. die `body`-Regel in `styles.js`. Das ist eine Beobachtung, keine Diagnose. Die Reaktion des Koordinators steht aus (gemeldet 23:52–23:56Z, unter 20 min).
-- PRÜFER-4 hat den Schluss-Kopf um 23:45Z geprüft (#19 6483710445).
+| 2/8, 3/8, 8/8 | `e170be4cc` | grün |
+| 4/8, 5/8, 7/8 | `d6e4528ae` (Lauf des Koordinators, lokal) | grün. Auf `e170be4cc` waren sie rot, mit veralteten Bänken |
+| 1/8, 6/8 | | ausstehend |
+- Hinweis: 2/3/8 liefen auf `e170be4cc`, nicht auf dem jetzigen Kopf `d6e4528ae`. Der Unterschied sind nur Bänke und eine Klassenzeile.
 
 ## Train
-- `ext/train-r355` @ **`e170be4cc`** = Schluss-Kopf (23:39Z). Merges: EXT-34 `24175b129`, EXT-32 `54fe4bbb3`, EXT-38 `c5f03afbc`, Boot `5d41982bd`, dann Register und Kette. Kein K3-WARM.
+- `ext/train-r355` @ **`d6e4528ae`** (00:00Z, vom Koordinator gepusht) auf dem Schluss-Kopf `e170be4cc`. Merges: EXT-34 `24175b129`, EXT-32 `54fe4bbb3`, EXT-38 `c5f03afbc`, Boot `5d41982bd`. Kein K3-WARM, kein K3-FIX-S03.
 
 ## Zeitplan 3.5.5
 - **Neu** (6482267301): RENDU-Schluss 23:15Z · Schluss-Kopf von K3-TRAIN und 8 Shards ~23:30Z · FERTIG → Staging ~00:00Z · Retest R1–R8 automatisch bis ~00:30Z · Inhaber-OK → Prod ~01:15Z.
