@@ -34,15 +34,26 @@ Klarnamen; behoben, Datum und IDs erscheinen nicht mehr).
 
 ## 1. Bestand
 
+### 1.0 Korrektur 29.10 (#36 6493041660)
+
+Der Schalterstand `read_from` steht in `app_config`, nicht im Repo. §1 und §3 hatten ihn aus `docs/W4-LESE-UMSTELLUNG.md` §2 (Stand vor dem 27.10.) abgeleitet
+und **nicht gemessen**. Gemessen hat der Deploy-Agent (`lese-schalter status`, 29.10. ~09:50Z, #36 6493118864): 47 von 49 Domänen stehen in beiden
+Welten auf `tables`, darunter alle 33 von F0 außer `tankbelegzuordnung`, sowie `dossiers` und `praesenz` aus Plan E.
+
+Der Weg der **79 Schlüssel ohne Tabellenweg** (§1.2) wurde neu geprüft, nur lesend: `src/data/kvLeseQuellen.js`, Zeilen von `kv_lese_quellen` und
+`kv_spiegel_quellen` in allen Migrationen, `src/__tests__/w4/lese-faelle.json`, Funktionen `kvs_<d>`. Geprüft wurden der Stand `de20c45fb` (= Prod 3.5.5) und **jeder
+Remote-Zweig mit Commit seit dem 27.10.** (222 Zweige). Ergebnis: **keiner der 79 hat einen Weg**, weder Spiegel noch Tür noch Schalter. Die Zahl 79 bleibt.
+Einzige Bewegung bei den drei Sonderfällen: `state:monatsabschluss` bekommt seine Lesequelle auf `ext/f1-monatsabschluss` (`ed0e31d56`, K3-KOLLISION-SPUR) → F1 ist dort gebaut.
+
 ### 1.1 Überblick (143 Schlüssel bzw. Familien)
 
 | Weg | Zahl | Bemerkung |
 |---|---|---|
-| Tür `kvs:<d>` vorhanden (Spiegel + Lesequelle) | 48 | 13 davon lesen auf Staging aus Tabellen (Paket A–C und D); die übrigen 35 nur `kv` |
+| Tür `kvs:<d>` vorhanden (Spiegel + Lesequelle) | 48 | **Korrigiert 29.10 (#36 6493118864):** in Prod und Staging stehen 47 der 49 Domänen von `lese-schalter status` auf `tables`, seit den Umstellungen vom 27.10. Auf `kv`: nur `dokumente` (beide, D2) und `tankbelegzuordnung` (Prod `kv`, Staging `tables`). Die frühere Angabe „13 auf tables, 35 nur `kv`“ war falsch, siehe §1.0 |
 | eigener Zweig | 6 | `plan:week:*` (planung), `app:stammdaten` (verwaltung), `state:lohnsaetze` (lohn), `state:notifv2` (notifications), `file:*` (S1), `foto:*` (S2) |
 | Z – Verlauf (`state:eventlog*`) | 7 | **nicht anfassen**, kommt zuletzt |
 | gesperrt (Spiegel trägt den Wert nicht) | 2 | `state:dokumente` → D2 (K3-D2), `state:verwaltung` (Teilspiegel, Inhaber-Entscheid `trg_60_planbar`) |
-| nur Spiegel, keine Lesequelle | 1 | `state:monatsabschluss` (`kvs_monatsabschluss`, R3.5) |
+| nur Spiegel, keine Lesequelle | 1 | `state:monatsabschluss` (`kvs_monatsabschluss`, R3.5); Lesequelle gebaut auf `ext/f1-monatsabschluss` (`ed0e31d56`), noch nicht im Train |
 | **ohne Tabellenweg** | 79 | §1.2 |
 
 ### 1.2 Schlüssel ohne Tabellenweg (und die zwei gesperrten, der eine ohne Lesequelle)
@@ -213,8 +224,8 @@ Muster für alle drei: Spiegel `kvs_*` (KV bleibt Schreibweg und Quelle) → Les
 | Kollisionen 7 Tage (#36 6491124274) | 6 Nachsende-Abbrüche | 14 | 37 |
 | Lesen / Schreiben frei | alle 16 / alle außer qm, MA | alle 16 / alle außer MA | master, chefin, lohn / dieselben |
 | Spiegel | `kvs_dossiers` → `dossiers` (26.10, `230500`) | `kvs_praesenz` → `plan_praesenz` (`230200`) | `kvs_lohnsaetze` → `lohn_stundensaetze` (Zahlen, **nicht umkehrbar**) |
-| Lesequelle vorher | `eigen` (`060000`), offen | `eigen`, offen | **gesperrt** |
-| Was fehlte | nur der Schaltweg: Bank mit echten Formen × 16 Rollen × 3 Modi, Retest-Skript | dito | Formtabelle + Hülle + Lesequelle (neu), dann dito |
+| Lesequelle vorher | `eigen` (`060000`), offen; **Prod und Staging schon `tables`** (27.10) | `eigen`, offen; **Prod und Staging schon `tables`** (27.10) | **gesperrt** |
+| Was fehlte | nur der Schaltweg: Bank mit echten Formen × 16 Rollen × 3 Modi, Retest-Skript. Korrektur 29.10: geschaltet war schon; Bank und Retest dienen als Nachprüfung des Ist-Stands | dito | Formtabelle + Hülle + Lesequelle (neu), dann dito |
 | E baut | Bank, Retest | Bank, Retest | Migration `20261031070000`, Client-Register, Bank, Retest |
 
 **Reihenfolge des Schaltens:** dossiers → praesenz → lohnsaetze (Lohn zuletzt, wie beim Paket der 13).
@@ -229,9 +240,9 @@ Dieser Schritt entfernt KV-Schreibungen und braucht deshalb ein **eigenes Inhabe
 
 | Welle | Domänen / Schlüssel | Was zu bauen ist |
 |---|---|---|
-| **F0** nur schalten (Spiegel + Tür da, auf Staging noch `kv`) | 33: geo, geoadr, route, bareme, dokumentregister, dokumentregister_zeiger, qualis, dispoprofile, akten, dokumentationen, hinweise, koordination, rechnreg, rechnungzuordnung, chat, msgs, dispomsgs, notifstatus, wa, psaq, lnanfragen, ln, antraege, sonstige_antraege, elkontrolle, warueck, verf, ist, fuelwk, tankbelegzuordnung, erinner, personalakte, unterkunft_entscheidungen | kein Code. Je Domäne: `kv-spiegel.mjs paritaet` → `lese-schalter form/quittieren/dual` → `retest-e.mjs --dom <d> --modus dual` → `tables` → Retest. Reihenfolge W4 §2 (A → B → C) |
-| **F1** Spiegel ohne Lesequelle | `state:monatsabschluss` (`kvs_monatsabschluss` → `monatsabschluesse.daten`, R3.5) | Lesequelle `eigen` (Zweig in `kvl_zeilen`, Kanal baustelle) oder `kv4`-Formtabelle; Bank, Retest |
-| **F2** ohne Spiegel, mit Entitäten (Listen/Objekte) – je Fachbereich eine Formtabelle `<bereich>_kv_eintraege` (quelle, teil, eintrag_id) wie `material_kv_eintraege` | Unterkunft (7): `unterkunft`, `_regeln`, `_entscheidung_regeln`, `_vertraege`, `_zahlungen`, `_zuordnungen`, `unterkunft:elmarke` · Fahrgemeinschaft (6) · Statistik/Projekte (7): `statistik`, `_befunde`, `_entscheidungen`, `_wirtschaftregeln`, `projekte`, `nachtraege`, `kundenkataloge` · QM (4): `nichtkonformitaeten`, `qm_freigaben`, `auditmappen`, `nachfassen` · Planung/Koordination (8): `ketten`, `planungsfaelle`, `steuerfaelle`, `lehren`, `finanzen`, `distanzmatrix`, `aufgabenerinnerung`, `aufgabenerinnerung-zurueck` · Dateien-Register (9): `dateien_archiv`, `dateien_status`, `datencenter`, `dokumentkatalog`, `dokumentation_regeln`, `baustellenfotos`, `baustellenfotos_papierkorb`, `ln_postfach`, `fileindex` · Kanäle (6): `chatindex`, `sakrakanal`, `lnklaerung`, `ln:*`, `ln:sakra:*`, `smart-bilanz` · Legacy ohne Tor (`legacy/App.jsx`, BUGS-947 L15) (6): `anwesen`, `brett`, `brettack`, `durchfuehrung`, `anschlaege`, `anschlag_lesungen` · **Lohn/Büro zuletzt** (10): `lohn`, `lohnexporte`, `lohnfreigabe`, `lohnkonditionen`, `lohnsonderfall`, `nachweis`, `azkkorrektur`, `buero`, `bueroabschluss`, `buerokonfig` | je Fachbereich: Spezifikation aus dem Code (Form der Werte), Migration (Tabelle + `kvs_<d>` mit `kv4_spiegeln` + Spiegel-Register + Lesequelle `kv4`), Client-Register, Eintrag in `lese-faelle.json` (dann deckt `w4-lese-tabellen-pglite` die 16 Rollen mit ab), Retest `--dom`. Reihenfolge innerhalb F2 nach der Kollisions-Rangliste von K3-STORAGE (`ext/kollision-messung`) × Größe aus `bestand.mjs` |
+| **F0** nur schalten (Spiegel + Tür da). **Korrektur 29.10:** 32 der 33 stehen seit 27.10. in Prod und Staging auf `tables`; offen ist nur `tankbelegzuordnung` (Staging `tables` seit 29.10., Prod wartet auf Inhaber-OK) | 33 (Stand der Liste): geo, geoadr, route, bareme, dokumentregister, dokumentregister_zeiger, qualis, dispoprofile, akten, dokumentationen, hinweise, koordination, rechnreg, rechnungzuordnung, chat, msgs, dispomsgs, notifstatus, wa, psaq, lnanfragen, ln, antraege, sonstige_antraege, elkontrolle, warueck, verf, ist, fuelwk, tankbelegzuordnung, erinner, personalakte, unterkunft_entscheidungen | kein Code. Je Domäne: `kv-spiegel.mjs paritaet` → `lese-schalter form/quittieren/dual` → `retest-e.mjs --dom <d> --modus dual` → `tables` → Retest. Reihenfolge W4 §2 (A → B → C) |
+| **F1** Spiegel ohne Lesequelle — **gebaut** auf `ext/f1-monatsabschluss` (`ed0e31d56`, K3-KOLLISION-SPUR) | `state:monatsabschluss` (`kvs_monatsabschluss` → `monatsabschluesse.daten`, R3.5) | Lesequelle `eigen` (Zweig in `kvl_zeilen`, Kanal baustelle) oder `kv4`-Formtabelle; Bank, Retest |
+| **F2** ohne Spiegel, mit Entitäten (Prüfung 29.10: keiner der Schlüssel hat einen Weg, auf keinem Zweig seit 27.10.; in Arbeit: Unterkunft + Fahrgemeinschaft `ext/f2-unterkunft`, Statistik + QM `ext/f2-statistik`, Planung + Kanäle `ext/f2-planung`, Dateien-Register und Legacy bei Konto 4) (Listen/Objekte) – je Fachbereich eine Formtabelle `<bereich>_kv_eintraege` (quelle, teil, eintrag_id) wie `material_kv_eintraege` | Unterkunft (7): `unterkunft`, `_regeln`, `_entscheidung_regeln`, `_vertraege`, `_zahlungen`, `_zuordnungen`, `unterkunft:elmarke` · Fahrgemeinschaft (6) · Statistik/Projekte (7): `statistik`, `_befunde`, `_entscheidungen`, `_wirtschaftregeln`, `projekte`, `nachtraege`, `kundenkataloge` · QM (4): `nichtkonformitaeten`, `qm_freigaben`, `auditmappen`, `nachfassen` · Planung/Koordination (8): `ketten`, `planungsfaelle`, `steuerfaelle`, `lehren`, `finanzen`, `distanzmatrix`, `aufgabenerinnerung`, `aufgabenerinnerung-zurueck` · Dateien-Register (9): `dateien_archiv`, `dateien_status`, `datencenter`, `dokumentkatalog`, `dokumentation_regeln`, `baustellenfotos`, `baustellenfotos_papierkorb`, `ln_postfach`, `fileindex` · Kanäle (6): `chatindex`, `sakrakanal`, `lnklaerung`, `ln:*`, `ln:sakra:*`, `smart-bilanz` · Legacy ohne Tor (`legacy/App.jsx`, BUGS-947 L15) (6): `anwesen`, `brett`, `brettack`, `durchfuehrung`, `anschlaege`, `anschlag_lesungen` · **Lohn/Büro zuletzt** (10): `lohn`, `lohnexporte`, `lohnfreigabe`, `lohnkonditionen`, `lohnsonderfall`, `nachweis`, `azkkorrektur`, `buero`, `bueroabschluss`, `buerokonfig` | je Fachbereich: Spezifikation aus dem Code (Form der Werte), Migration (Tabelle + `kvs_<d>` mit `kv4_spiegeln` + Spiegel-Register + Lesequelle `kv4`), Client-Register, Eintrag in `lese-faelle.json` (dann deckt `w4-lese-tabellen-pglite` die 16 Rollen mit ab), Retest `--dom`. Reihenfolge innerhalb F2 nach der Kollisions-Rangliste von K3-STORAGE (`ext/kollision-messung`) × Größe aus `bestand.mjs` |
 | **F3** nicht migrieren (keine Entitäten: Einstellungen, Zähler, Index, Audit-Einzelwert, Demo, Sicherung) | `app:ui`, `app:aufgabenfilter`, `app:berichtleser`, `app:demoglobal`, `state:woerterbuch`, `plan:index`, `chat:bilanz`, `chat:schreiben`, `state:showroom`, `state:abschluss`, `state:admin_reset_audit`, `state:baustelle_delete_audit`, `demo:*`, `demo:push`, `backup:*`, `backup:excel-import:latest` (Aufbewahrung: Inhaber, KV-PLAN) | nichts; eine Tabelle brächte hier keinen Gewinn |
 | gesperrt | `state:dokumente` → **D2 (K3-D2)**; `state:verwaltung` → Inhaber-Entscheid (`trg_60_planbar`, W4 §2) | nicht in E/F |
 | Z | `state:eventlog*` (7 Familien) | **nicht anfassen**, kommt zuletzt |
@@ -275,7 +286,8 @@ genommen, datiert und begründet, nach dem Vorbild von tankbelegzuordnung (R3.4)
 # 1 · Migration 20261031070000 einspielen (Staging); vorher/nachher nur lesend:
 node scripts/w4/lese-schalter.mjs status --staging
 node scripts/domaenen/bestand.mjs --ref sbiwnyrmfroabvnbjslj
-# 2 · je Domäne d in dossiers, praesenz, lohnsaetze (Lohn zuletzt):
+# 2 · je Domäne d: nur noch lohnsaetze. dossiers und praesenz stehen schon auf tables (Korrektur 29.10, §1.0);
+#     für sie nur der Retest als Nachprüfung: retest-e.mjs --dom <d> --modus tables
 node scripts/w2-kv/kv-spiegel.mjs paritaet <d> --staging                         # Spiegel-Parität 0 (lesend)
 node scripts/w4/lese-schalter.mjs form       --dom <d> --ref sbiwnyrmfroabvnbjslj --ja
 node scripts/w4/lese-schalter.mjs quittieren --dom <d> --ref sbiwnyrmfroabvnbjslj --ja
