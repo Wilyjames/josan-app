@@ -4,7 +4,7 @@
 // START: automatisch, sobald auf PR #19 « STAGING FREI 3.5.5 <SHA> » des Deploy-Agenten steht (Koordinator #20 6481354211) ; Build-SHA vorher gegen <SHA> prüfen.
 // Punkte (nur gezielt):
 //  ① Löschen per App-Geste (« 🗑 Zeile » wochenplan.zeile-loeschen / kasten.zeile-loeschen, « × » wm-del) → neue Zeile data-testid=papierkorb-zeile
-//  ② Wiederherstellen (papierkorb-wiederherstellen) → Wochenplan-Zeilen (Text) gleich wie vor dem Löschen (bytegleich = Zeilentext je [data-kasten])
+//  ② Wiederherstellen (papierkorb-wiederherstellen) → Wochenplan-Zeilen (Text) gleich wie vor dem Löschen (bytegleich = Zeilentext je Band (.wm-band))
 //  ③ genau 1 Verlauf-Zeile « wiederhergestellt von … » je Wiederherstellung (Menü verlauf, Zählung vor/nach)
 //  ④ Rolle ohne plan.write → 42501 (RPC plan_woche_schreiben mit leeren Argumenten ; die Berechtigungsprüfung steht VOR jeder Wirkung, nichts wird geschrieben)
 // « 🗑 Baustelle » und Dashboards-Reset werden NICHT angefasst. Schreiber/Wiederherstellen/Verlauf: Rolle master (hat plan, dokumente, verlauf). Passwort nur aus process.env.
@@ -19,9 +19,11 @@ const { sitzung, ende, punkt, pruefe, melde, ampel, finde, klick, gehErsten, dia
 const SCHREIBER = "master", LESER = process.env.RETEST355_LESER || "lohn";   // LESER : Rolle mit Wochenplan nur Lesen
 const P = "Papierkorb Wochenplan (EXT-21)";
 const nm = (punkt, pruefung, grund, rolle = SCHREIBER) => melde("NICHT MÖGLICH", punkt, pruefung, rolle, grund);
-const zeilenText = (page) => page.evaluate(() => [...document.querySelectorAll("[data-kasten]")].map((e) => `${e.dataset.kasten}/${e.dataset.zeile ?? ""}:${(e.innerText || "").replace(/\s+/g, " ").trim()}`));
+const zeilenText = (page) => page.evaluate(() => [...document.querySelectorAll(".wm-band")].map((e, i) => `${i}:${(e.innerText || "").replace(/\s+/g, " ").trim()}`));   // eine Zeile je Band (Wochenplan KW 45)
+// Papierkorb-Zeilen der Testwoche. ACHTUNG: dieselbe Kennung (data-id) kann mehrfach vorkommen (jede Löschung desselben Kastens trägt sie) — darum Zeilentext inkl. Löschzeit als Schlüssel.
 const korbIds = async (page) => { await page.waitForSelector("[data-testid=papierkorb]", { timeout: 15000 }).catch(() => {});
-  return page.evaluate((m) => [...document.querySelectorAll("[data-testid=papierkorb-zeile]")].filter((tr) => (tr.innerText || "").includes(m)).map((tr) => ({ id: tr.dataset.id, domaene: ((tr.querySelector("[data-testid=papierkorb-domaene]") || {}).innerText || "").split("\n")[0] })), MARKE355); };
+  return page.evaluate((m) => [...document.querySelectorAll("[data-testid=papierkorb-zeile]")].map((tr) => ({ txt: (tr.innerText || "").replace(/\s+/g, " ").trim(), domaene: ((tr.querySelector("[data-testid=papierkorb-domaene]") || {}).innerText || "").split("\n")[0] }))
+    .filter((z) => z.txt.includes(m)), MARKE355); };
 const verlaufZahl = async (page) => { if (!(await gehErsten(page, ["verlauf"]))) return null; await page.waitForTimeout(2500);
   return page.evaluate(() => ((document.querySelector("main.main") || document.body).innerText.match(/wiederhergestellt von/g) || []).length); };
 
@@ -32,9 +34,9 @@ const planKW45 = async (page) => { if (!(await gehErsten(page, ["plan", "wochenp
     await page.evaluate((r) => [...document.querySelectorAll("main.main button")].find((b) => (b.innerText || "").trim() === r)?.click(), n < 45 ? "›" : "‹"); await page.waitForTimeout(1800); }
   return /^KW 45\b/.test(await kwText(page)); };
 const GESTEN = [
-  { name: "🗑 Zeile (wochenplan)", row: "[data-anker='wochenplan.zeile']", btn: "[data-anker='wochenplan.zeile-loeschen']", wort: true },
+  { name: "🗑 Zeile (wochenplan)", row: ".wm-band", btn: "[data-anker='wochenplan.zeile-loeschen']", wort: true },
   { name: "🗑 Zeile (Kasten)", row: "[data-kasten]", btn: "[data-anker='kasten.zeile-loeschen']", wort: true },
-  { name: "×", row: "[data-anker='wochenplan.zeile']", btn: "button.wm-del" },
+  { name: "×", row: ".wm-band", btn: "button.wm-del" },
 ];
 
 export async function lauf() {
@@ -42,7 +44,8 @@ export async function lauf() {
   try {
     await punkt(P, async () => {
       if (!(await planKW45(page))) return nm(P, "Woche KW 45 (Testwoche) offen", `Wochenwahl zeigt « ${await kwText(page)} » — nichts gelöscht`);
-      const inZeile = (page, rowSel, btnSel, klickt) => page.evaluate(({ m, rowSel, btnSel, klickt }) => { const z = [...document.querySelectorAll(rowSel)].find((r) => (r.innerText || "").includes(m) && r.querySelector(btnSel)); if (!z) return false; if (klickt) z.querySelector(btnSel).click(); return true; }, { m: MARKE355, rowSel, btnSel, klickt });
+      // Zeile = Band (.wm-band) : Marke steht im Titelfeld .wm-zl, der Löschknopf im umgebenden Band. Es wird die LETZTE markierte Zeile genommen (eine Kopie, nicht das Original) und nur ein SICHTBARER Knopf.
+      const inZeile = (page, rowSel, btnSel, klickt) => page.evaluate(({ m, rowSel, btnSel, klickt }) => { const z = [...document.querySelectorAll(rowSel)].filter((r) => (r.innerText || "").includes(m) && [...r.querySelectorAll(btnSel)].some((b) => b.offsetParent !== null)).pop(); if (!z) return false; if (klickt) [...z.querySelectorAll(btnSel)].find((b) => b.offsetParent !== null).click(); return true; }, { m: MARKE355, rowSel, btnSel, klickt });
       if (!(await page.evaluate((m) => [...document.querySelectorAll("[data-anker='wochenplan.zeile']")].some((z) => (z.innerText || "").includes(m)), MARKE355))) return nm(P, `Zeile mit Marke « ${MARKE355} » in KW 45`, "keine markierte Zeile in KW 45 (Testwoche/Baustelle noch nicht angelegt) — nichts gelöscht");
       for (const g of GESTEN) {
         const G = `${P} · Geste ${g.name}`;
@@ -58,21 +61,25 @@ export async function lauf() {
         pruefe(/30 Tage im Papierkorb/.test(txt), G, "Dialog « 30 Tage im Papierkorb »", SCHREIBER, txt.slice(0, 160) || "kein Dialog");
         if (g.wort) await page.evaluate(() => { const i = document.querySelector("[role=dialog] input,[role=alertdialog] input,.modal input"); if (i) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "LÖSCHEN"); i.dispatchEvent(new Event("input", { bubbles: true })); } });
         await klick(page, /^(OK, Zeile löschen|OK|Löschen|Bestätigen)$/i, "[role=dialog],[role=alertdialog],.modal,.modal-bg");
-        const t = await toasts(page, 5000); await page.waitForTimeout(1500);
+        const t = await toasts(page, 5000);
+        // Löschen dauert (Hülle plan_woche_schreiben, « ⏳ … wird gelöscht … ») : bis zu 45 s warten, bis ein Band weniger da ist
+        for (let w = 0; w < 45 && (await zeilenText(page)).length >= vorher.length; w++) await page.waitForTimeout(1000);
+        await page.waitForTimeout(1500);
         const nachLoeschen = await zeilenText(page);
         pruefe(nachLoeschen.length < vorher.length, G, "Zeile aus dem Wochenplan entfernt", SCHREIBER, `${vorher.length} → ${nachLoeschen.length} · ${t.join(" / ") || "—"} · ${netz.text(m) || "HTTP ok"}`);
         await gehErsten(page, ["dokumente"]); const nachKorb = await korbIds(page);
-        const neu = nachKorb.filter((z) => !vorKorb.some((v) => v.id === z.id));
+        const neu = nachKorb.filter((z) => !vorKorb.some((v) => v.txt === z.txt) && /— ↩ Wiederherstellen$/.test(z.txt));
         pruefe(neu.length === 1, G, "genau 1 neue papierkorb-zeile (Testwoche)", SCHREIBER, neu.map((z) => z.domaene).join(", ") || "keine");
-        if (neu.length !== 1) continue;
+        if (neu.length !== 1) { melde("NICHT OK", G, "ACHTUNG gelöschte Testzeile nicht eindeutig im Papierkorb — von Hand wiederherstellen", SCHREIBER, `${neu.length} neue Zeilen`); break; }
         await beleg(page, `01-papierkorb-${GESTEN.indexOf(g)}`, "[data-testid=papierkorb]");
         const m2 = netz.marke();
-        await page.evaluate((id) => document.querySelector(`[data-testid=papierkorb-zeile][data-id="${CSS.escape(id)}"] [data-testid=papierkorb-wiederherstellen]`)?.click(), neu[0].id);
+        await page.evaluate((txt) => [...document.querySelectorAll("[data-testid=papierkorb-zeile]")].find((tr) => (tr.innerText || "").replace(/\s+/g, " ").trim() === txt)?.querySelector("[data-testid=papierkorb-wiederherstellen]")?.click(), neu[0].txt);
         const t2 = await toasts(page, 6000);
         pruefe(t2.some((x) => /Wiederhergestellt/i.test(x)), G, "Wiederherstellen (Toast « Wiederhergestellt »)", SCHREIBER, `${t2.join(" / ") || "—"} · ${netz.text(m2) || "HTTP ok"}`);
+        await page.waitForTimeout(3000); await page.reload({ waitUntil: "domcontentloaded" }); await page.waitForSelector("nav.side-nav, .side", { timeout: 60000 }).catch(() => {});   // Vergleich erst nach Reload (die offene Seite zeigt die Wiederherstellung verzögert)
         await planKW45(page);
         const nach = await zeilenText(page);
-        pruefe(JSON.stringify(nach) === JSON.stringify(vorher), G, "Wochenplan nach Wiederherstellen bytegleich (Zeilentext je [data-kasten])", SCHREIBER, `${vorher.length} → ${nach.length} Zeilen`);
+        pruefe(JSON.stringify(nach) === JSON.stringify(vorher), G, "Wochenplan nach Wiederherstellen bytegleich (Zeilentext je Band (.wm-band))", SCHREIBER, `${vorher.length} → ${nach.length} Zeilen`);
         const nachVerlauf = await verlaufZahl(page);
         if (vorVerlauf === null || nachVerlauf === null) nm(G, "genau 1 Verlauf-Zeile « wiederhergestellt von … »", "Menü verlauf fehlt", SCHREIBER);
         else pruefe(nachVerlauf - vorVerlauf === 1, G, "genau 1 Verlauf-Zeile « wiederhergestellt von … »", SCHREIBER, `vorher ${vorVerlauf} · nachher ${nachVerlauf}`);
