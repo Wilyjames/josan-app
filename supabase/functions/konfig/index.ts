@@ -22,6 +22,9 @@ const json = (obj: unknown, status = 200) =>
 const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn", "material", "verwaltung",
   // W2 Stufe D (27.10.2026) : où vivent les binaires file:/foto: (lib/dateienSpeicher.js).
   "dateien"];
+// EXT-28 (28.10.2026) : un schalter par famille de fichiers, prime sur « dateien »
+// pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
+const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -148,12 +151,13 @@ Deno.serve(async (req) => {
     if (body?.action === "setzen") {
       const domain = String(body.domain || "");
       const wert = String(body.wert || "");
-      if (!DOMAENEN.includes(domain)) return json({ error: "Unbekannte Domäne: " + domain }, 400);
+      if (!DOMAENEN.includes(domain) && !DATEI_SCHALTER.includes(domain)) return json({ error: "Unbekannte Domäne: " + domain }, 400);
       // P15 (26.10.2026) : le journal passe par un état intermédiaire « dual »
       // (KV + table, lecture unie) avant « tables ». Les autres domaines n'en
       // ont pas de branche : pour eux, « dual » reste refusé.
       const erlaubt = domain === "verlauf" ? ["kv", "dual", "tables"]
-        : domain === "dateien" ? ["kv", "dual", "storage"] : ["kv", "tables"];
+        : domain === "dateien" ? ["kv", "dual", "storage"]
+        : DATEI_SCHALTER.includes(domain) ? ["kv", "dual", "storage"] : ["kv", "tables"];
       if (!erlaubt.includes(wert)) return json({ error: `wert muss ${erlaubt.join("|")} sein` }, 400);
       const neu = { ...karte, [domain]: wert };
       const { error } = await admin.from("app_config")

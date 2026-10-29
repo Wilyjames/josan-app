@@ -72,8 +72,19 @@ export function dateiSchluessel(key) {
   return typeof key === "string" && SCHLUESSEL.test(key);
 }
 
-/** Le mode, ramené aux trois valeurs connues. */
-export function dateienModusAus(konfig) {
+/** La famille d'une clé de fichier : `file` ou `foto` (demo: compris), sinon null. */
+export function dateiFamilie(key) {
+  if (!dateiSchluessel(key)) return null;
+  return /^(demo:)?foto:/.test(key) ? "foto" : "file";
+}
+
+/** Le mode, ramené aux trois valeurs connues.
+ *  28.10.2026 · EXT-28 (#36, Frage 3 : Variante a) : avec une famille, le
+ *  schalter `dateien_<famille>` prime s'il est connu ; sinon `dateien` ; sinon
+ *  `kv`. Sans famille, la réponse d'avant, mot pour mot. */
+export function dateienModusAus(konfig, familie) {
+  const f = familie && konfig && konfig["dateien_" + familie];
+  if (DATEIEN_MODI.includes(f)) return f;
   const w = konfig && konfig.dateien;
   return DATEIEN_MODI.includes(w) ? w : "kv";
 }
@@ -125,7 +136,9 @@ export function dateienAnbinden(speicher, {
 } = {}) {
   if (!speicher || speicher.__dateien) return speicher;
   const orig = { get: speicher.get, getViele: speicher.getViele, set: speicher.set };
-  const m = () => { try { const w = modus(); return DATEIEN_MODI.includes(w) ? w : "kv"; } catch { return "kv"; } };
+  // EXT-28 : le mode se demande PAR CLÉ (`modus(key)` → celui de sa famille) ;
+  // un `modus` qui ignore la clé garde un seul mode pour tous, comme avant.
+  const m = (key) => { try { const w = modus(key); return DATEIEN_MODI.includes(w) ? w : "kv"; } catch { return "kv"; } };
   const zaehler = { ausBucket: 0, ausKv: 0, cacheTreffer: 0, signiert: 0, signierRunden: 0, abgelegt: 0, ablageFehler: 0, nachgeholt: 0 };
   const urlCache = new Map();          // key → { url, bis }
   const inhaltCache = new Map();       // sha256 → texte (ordre d'insertion = LRU)
@@ -164,9 +177,10 @@ export function dateienAnbinden(speicher, {
   // Les dépôts en attente : relus au KV (la source), redéposés. Un seul passage à la fois.
   let nachholLauf = null;
   const nachholenLaufen = () => {
-    if (nachholLauf || !nachholen.size || m() === "kv") return nachholLauf;
+    if (nachholLauf || !nachholen.size || ![...nachholen].some((k) => m(k) !== "kv")) return nachholLauf;
     nachholLauf = (async () => {
       for (const key of [...nachholen]) {
+        if (m(key) === "kv") continue;                                       // famille repassée en kv : elle attend, comme avant
         let z;
         try { z = await orig.get.call(speicher, key, true); } catch { break; }   // toujours hors ligne : on réessaiera
         if (!z) { nachholen.delete(key); continue; }                           // la clé n'existe plus : rien à déposer
@@ -241,7 +255,7 @@ export function dateienAnbinden(speicher, {
   };
 
   speicher.get = async function get(key, frisch, opts) {
-    if (m() !== "storage" || !dateiSchluessel(key)) return orig.get.call(speicher, key, frisch, opts);
+    if (!dateiSchluessel(key) || m(key) !== "storage") return orig.get.call(speicher, key, frisch, opts);
     let r;
     try { r = await imLos(key); } catch { zaehler.ausKv += 1; return orig.get.call(speicher, key, frisch, opts); }
     if (r.treffer[key]) return r.treffer[key];   // une ligne effacée (`null`) EXISTE et garde sa version : le CAS en dépend
@@ -252,9 +266,9 @@ export function dateienAnbinden(speicher, {
 
   speicher.getViele = async function getViele(keys, opts) {
     const liste = [...new Set((Array.isArray(keys) ? keys : []).filter((k) => typeof k === "string" && k))];
-    const datei = m() === "storage" ? liste.filter(dateiSchluessel) : [];
+    const datei = liste.filter((k) => dateiSchluessel(k) && m(k) === "storage");
     if (!datei.length) return orig.getViele.call(speicher, keys, opts);
-    const rest = liste.filter((k) => !dateiSchluessel(k));
+    const rest = liste.filter((k) => !datei.includes(k));
     const aus = rest.length ? await orig.getViele.call(speicher, rest, opts) : {};
     let r;
     try { r = await ausBucket(datei, opts); } catch { r = null; }
@@ -266,7 +280,7 @@ export function dateienAnbinden(speicher, {
 
   speicher.set = async function set(key, value, erwartung) {
     const r = await orig.set.call(speicher, key, value, erwartung);
-    if (m() !== "kv" && dateiSchluessel(key)) {
+    if (dateiSchluessel(key) && m(key) !== "kv") {
       if (await ablegen(key, value)) nachholenLaufen();
     }
     return r;
@@ -274,7 +288,7 @@ export function dateienAnbinden(speicher, {
 
   Object.defineProperty(speicher, "__dateien", { value: true });
   Object.defineProperty(speicher, "dateienStatus", {
-    value: () => ({ modus: m(), ...zaehler, nachholen: nachholen.size, urlCache: urlCache.size, cacheBytes }),
+    value: () => ({ modus: m(), modi: { file: m("file:-"), foto: m("foto:-") }, ...zaehler, nachholen: nachholen.size, urlCache: urlCache.size, cacheBytes }),
   });
   Object.defineProperty(speicher, "dateienNachholen", { value: () => nachholenLaufen() });
   return speicher;

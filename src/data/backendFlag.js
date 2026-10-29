@@ -233,8 +233,14 @@ export async function setzeReadFrom(domain, wert) {
  *  'kv' | 'dual' | 'storage' (`read_from.dateien`, lib/dateienSpeicher.js).
  *  Toute autre valeur, ou rien = 'kv' : le comportement d'aujourd'hui.
  *  En fin de fichier : backendFlag.js est cité par numéro de ligne. */
-export function dateienModus() {
+export function dateienModus(key) {
   ladeKonfig();
+  // EXT-28 (28.10.2026) : avec une clé, `dateien_file` / `dateien_foto` priment
+  // pour leur famille (lib/dateienSpeicher.js dateienModusAus) ; sans clé, ou
+  // schalter absent/inconnu : `dateien`, comme avant.
+  const fam = typeof key === "string" ? (/^(demo:)?foto:/.test(key) ? "foto" : /^(demo:)?file:/.test(key) ? "file" : null) : null;
+  const f = fam && konfig ? konfig["dateien_" + fam] : undefined;
+  if (f === "kv" || f === "dual" || f === "storage") return f;
   const w = konfig && konfig.dateien;
   return w === "dual" || w === "storage" ? w : "kv";
 }
