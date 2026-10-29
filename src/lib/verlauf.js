@@ -391,11 +391,11 @@ export async function liveScheiben() {
  *  dans la main, plus une lecture par préfixe des autres. Si même cela ne se
  *  lit pas, on rend `null` et l'appelant se rabat sur la seule borne qu'il
  *  puisse tenir sans savoir. */
-export const EVENTLOG_STAND_KEY = "state:eventlog_stand";
+export const EVENTLOG_STAND_KEY = "state:eventlog_stand"; let standVomServer = false;
 async function liveStandLesen(heute = []) {
-  try {
+  standVomServer = false; try {   // EXT-32 P15 (a) : le compteur lu porte `server: true` — le trigger de la tranche le tient (20261030390100)
     const stand = await sGet(EVENTLOG_STAND_KEY, null);
-    if (!frischGelesen(EVENTLOG_STAND_KEY)) return null;
+    if (!frischGelesen(EVENTLOG_STAND_KEY)) return null; standVomServer = !!(stand && stand.server === true);
     const n = stand && Number(stand.anzahl);
     if (Number.isFinite(n) && n >= 0) return n;
     const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_TAG_PRAEFIX);
@@ -409,7 +409,7 @@ async function liveStandLesen(heute = []) {
  *  Inconnu, il reste inconnu — le réécrire avec un chiffre deviné ferait
  *  mentir la seule source de la borne, et la prochaine lecture le sèmera. */
 async function liveStandSchreiben(vorher, archiviert) {
-  if (vorher == null) return;
+  if (vorher == null || standVomServer) return;   // EXT-32 P15 (a) : tenu au serveur dans le même mouvement que la tranche — un PATCH de moins par acte
   const anzahl = Math.max(0, vorher + 1 - (archiviert || 0));
   try { await sSet(EVENTLOG_STAND_KEY, { anzahl, stand: new Date().toISOString() }); }
   catch (e) { console.warn("[verlauf] compteur de la fenêtre vive non écrit", e); }

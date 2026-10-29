@@ -3920,7 +3920,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4051,7 +4051,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4200,9 +4200,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:948)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:961)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:948",
+   "torOrt": "src/modules/lohn/repository.js:961",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -4248,7 +4248,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4256,11 +4256,11 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:957",
+     "zeile": "src/modules/lohn/repository.js:970",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachweis_erzeugt",
-     "quelle": "src/modules/lohn/repository.js:950"
+     "quelle": "src/modules/lohn/repository.js:963"
     },
     {
      "porte": "lohnRepository.nachweisErzeugt",
@@ -4338,9 +4338,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:948)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:961)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:948",
+   "torOrt": "src/modules/lohn/repository.js:961",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -4370,7 +4370,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4421,9 +4421,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:948)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:961)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/lohn/repository.js:948",
+   "torOrt": "src/modules/lohn/repository.js:961",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -4562,7 +4562,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4689,7 +4689,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -36545,9 +36545,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:948)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:961)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:948",
+   "torOrt": "src/modules/lohn/repository.js:961",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",

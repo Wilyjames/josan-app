@@ -19,7 +19,8 @@
 //  Schalter « nicht über die App abrechnen » (9′).
 //  Rechte aus EINER Quelle : `bueroPersonal.js` (wie am Server).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
+import EinsatzbereichFeld from "./EinsatzbereichFeld.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // R355 (RETEST R1, #25 6481659420) : lohn stellt Baustelle ↔ Büro HIER um — lohn hat keine Ansicht `stamm`
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -30,22 +31,22 @@ import { sGet } from "../../../lib/storage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { datevPnrEingabe } from "../../../lib/datevPersonalnr.js";
 import { verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
-import { grundlohnAm } from "../../../lib/lohn.js";
 import { bueroRepository, bueroSoll, BUERO_QK } from "../buero.js";
 import {
-  siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
-  bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, istAusgetreten, bueroPersonalListe,
+  siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfEinsatzbereich, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
+  bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, bueroStundenlohnAnzeige, bueroMitFrist, BUERO_FICHE_FRIST, BUERO_LOHNSATZ_FRIST, istAusgetreten, bueroPersonalListe, darfGeloeschteSehen,
   DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
 } from "../bueroPersonal.js";
 
 const LEER = { name: "", tel: "", bueroFunktion: "", email: "", geburtstag: "", start: "", eintritt: "", austritt: "",
   datevPersonalnr: "", urlaubTage: "", nichtAbrechnen: false,
-  modus: "fix", fixgehalt: "", stundenlohn: "", stundenTag: "", stundenWoche: "", stundenMonat: "" };
+  modus: "fix", fixgehalt: "", stundenlohn: "", stundenlohnAb: "", stundenTag: "", stundenWoche: "", stundenMonat: "" };
 const FICHE = ["name", "tel", "bueroFunktion", "email", "geburtstag", "start", "eintritt", "austritt", "datevPersonalnr", "urlaubTage", "nichtAbrechnen"];
 const KOND = ["modus", "fixgehalt", "stundenTag", "stundenWoche", "stundenMonat"];
 const FUNKTIONS_VORSCHLAEGE = ["Lohnbuchhaltung", "Verwaltung", "Disposition", "Statistik", "Qualitätsmanagement", "Geschäftsführung", "Buchhaltung", "Empfang"];
 
 const tag = (iso) => (iso ? berlinDatum(iso) : "—");
+const giltAb = (ab, heute) => (ab && ab !== heute ? ` · ${tt("gilt ab")} ${tag(ab)}` : "");   // K3-FIX-BUERO : ein Satz ab dem ersten offenen Lohnmonat sagt, ab wann
 
 export default function BueroPersonal({ sd, drole, toast = null, mutiere = null, schreibRechte = null }) {
   const qc = useQueryClient();
@@ -53,13 +54,13 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const q = useQuery({ queryKey: [...BUERO_QK, "personal-konfig"], queryFn: () => bueroRepository.konfigListe(), enabled: sieht });
   const qv = useQuery({ queryKey: [...BUERO_QK, "dispo-verzeichnis"], queryFn: () => sGet(DISPO_VERZEICHNIS_KEY, {}), enabled: sieht });
   const konfig = q.data || {};
-  const [geloeschte, setGeloeschte] = useState(false); const liste = useMemo(() => bueroPersonalListe(sd, qv.data || {}, { mitGeloeschten: geloeschte }), [sd, qv.data, geloeschte]);
+  const [geloeschte, setGeloeschte] = useState(false); const liste = useMemo(() => bueroPersonalListe(sd, qv.data || {}, { mitGeloeschten: geloeschte && darfGeloeschteSehen(drole) }), [sd, qv.data, geloeschte, drole]);
   const [offen, setOffen] = useState(null);         // null | "neu" | Zeilen-key
   const [form, setForm] = useState(LEER);
   const [start, setStart] = useState(LEER);         // was beim Öffnen galt : nur Geändertes wird geschrieben
   const [fehler, setFehler] = useState("");
   const [laeuft, setLaeuft] = useState(false);
-  const [ehemalige, setEhemalige] = useState(false); const [loeschGrund, setLoeschGrund] = useState(null);   // R353 (b) : « Gelöschte anzeigen » ; null = keine Lösch-Frage offen
+  const [umWer, setUmWer] = useState(""); const [ehemalige, setEhemalige] = useState(false); const [loeschGrund, setLoeschGrund] = useState(null); useEffect(() => aufFelderVerworfen((funde) => { for (const f of funde || []) toast && toast(`${tt("Nicht übernommen")} · ${f.name || f.ref}: ${(f.felder || []).join(", ")} — ${tt("nur Verwaltung/Administrator")}`, "warn"); }), [toast]);   // R353 (b) : « Gelöschte anzeigen » ; null = keine Lösch-Frage offen
 
   if (!sieht) return null;
   const anlegen = darfBueroAnlegen(drole) && !!mutiere;
@@ -72,18 +73,21 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const zeile = offen && offen !== "neu" ? liste.find((z) => z.key === offen) || null : null;
   const fiche = zeile && zeile.fiche;
   const ausProfil = !!(zeile && zeile.profil);
+  const umstellen = darfEinsatzbereich(drole) && !!mutiere;   // dasselbe Recht wie am Server (mitarbeiter.write ∪ lohn.write) — nichts gelockert
+  const baustelle = umstellen ? (baustellenPersonal((sd && sd.mitarbeiter) || []) || []).filter((m) => m && m.id != null && m.name && !m.geloescht && !istAusgetreten(m, heute)) : [];
+  const umMa = baustelle.find((m) => String(m.id) === String(umWer)) || null;
 
   const oeffnen = (z) => {
     setFehler(""); setLoeschGrund(null);
     if (!z) { setForm(LEER); setStart(LEER); setOffen("neu"); return; }
     const m = z.fiche || {};
     const k = (m.id && konfig[m.id]) || {};
-    const satz = m.id ? grundlohnAm(sd, m.id, heute) : 0;
+    const { satz, ab: satzAb } = bueroStundenlohnAnzeige(sd, m.id, heute);   // K3-FIX-BUERO : der heute gültige oder der nächste künftige Satz — nie leer, weil er erst ab dem ersten offenen Lohnmonat gilt
     const f = { ...LEER };
     for (const x of FICHE) if (m[x] != null) f[x] = m[x];
     f.name = z.name; f.email = z.email || m.email || ""; f.bueroFunktion = m.bueroFunktion || z.funktion || "";
     Object.assign(f, { modus: k.modus === "stunden" ? "stunden" : k.modus === "fix" ? "fix" : LEER.modus, fixgehalt: k.fixgehalt ?? "",
-      stundenlohn: satz > 0 ? String(satz) : "", stundenTag: k.stundenTag ?? "", stundenWoche: k.stundenWoche ?? "", stundenMonat: k.stundenMonat ?? "" });
+      stundenlohn: satz > 0 ? String(satz) : "", stundenlohnAb: satz > 0 && satzAb ? satzAb : "", stundenTag: k.stundenTag ?? "", stundenWoche: k.stundenWoche ?? "", stundenMonat: k.stundenMonat ?? "" });
     setForm(f); setStart(f); setOffen(z.key);
   };
   const set = (f) => (e) => setForm({ ...form,
@@ -113,22 +117,22 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
         if (!ausProfil) felder.name = form.name;
         const r = await bueroPersonAnlegen({ sd, id: uid(), felder, profil: ausProfil ? zeile.profil : null,
           k: konditionen && kGeaendert() ? kWerte() : null, mutiere, drole, akteur: wer, schreibRechte });
-        if (!r.ok) { setFehler(r.fehler); return; }
+        if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
         if (r.hinweis) toast && toast(r.hinweis, "warn");
-        toast && toast(`✓ ${r.fiche.name} · ${tt("als Büro-Personal angelegt")}`);
+        toast && toast(`✓ ${r.fiche.name} · ${tt("als Büro-Personal angelegt")}${giltAb(r.konditionen && r.konditionen.gueltigAb, heute)}`);
       } else {
         if (darfFicheAendern(drole, fiche) && mutiere) {
-          const r = await bueroFicheAendern({ sd, maId: fiche.id, felder: ficheFelder(), mutiere, drole, schreibRechte });
-          if (!r.ok) { setFehler(r.fehler); return; }
+          const r = await bueroMitFrist(bueroFicheAendern({ sd, maId: fiche.id, felder: ficheFelder(), mutiere, drole, schreibRechte }), tt(BUERO_FICHE_FRIST));   // K3-FIX-BUERO (B) : Frist mit Meldung
+          if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
         }
-        if (konditionen && kGeaendert()) await bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
-          ab: form.eintritt && form.eintritt > heute ? form.eintritt : heute, akteur: wer, drole, schreibRechte });
-        toast && toast(`✓ ${form.name} · ${tt("gespeichert")}`);
+        const kr = konditionen && kGeaendert() ? await bueroMitFrist(bueroKonditionenSetzen({ maId: fiche.id, k: kWerte(),
+          ab: form.eintritt && (form.eintritt > heute || !start.stundenlohn || !!start.stundenlohnAb) ? form.eintritt : heute, akteur: wer, drole, schreibRechte }), tt(BUERO_LOHNSATZ_FRIST)) : null;   // K3-FIX-BUERO (ii) : galt heute noch kein Satz, gilt der erste ab dem Eintritt (die Tür schiebt ihn auf den ersten offenen Monat)
+        toast && toast(`✓ ${form.name} · ${tt("gespeichert")}${giltAb(kr && kr.gueltigAb, heute)}`);
       }
-      try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+      // R355 : die Liste wird im finally aufgefrischt — auch im Fehlerfall (#25 6477110335)
       setOffen(null);
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
-    finally { setLaeuft(false); }
+    } catch (e) { const t = e && e.message ? e.message : String(e); setFehler(t); toast && toast(t, "warn"); }
+    finally { setLaeuft(false); try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ } }
   };
 
   const austreten = async () => {
@@ -180,7 +184,18 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
         {!konditionen && <div className="hint" role="note">🔒 {tt(KONDITION_RECHT_FEHLT)}</div>}
         {qv.isError && <div className="hint" role="alert">{tt("Die Dispositions-Konten konnten nicht gelesen werden — die Liste zeigt nur die Büro-Fiches.")}</div>}
         <label className="lbl no-print"><input type="checkbox" checked={ehemalige} onChange={(e) => setEhemalige(e.target.checked)} /> {tt("Ausgetretene zeigen")}</label>
-        <label className="lbl no-print"><input type="checkbox" checked={geloeschte} onChange={(e) => setGeloeschte(e.target.checked)} /> {tt("Gelöschte anzeigen")}</label>
+        {darfGeloeschteSehen(drole) && <label className="lbl no-print"><input type="checkbox" checked={geloeschte} onChange={(e) => setGeloeschte(e.target.checked)} /> {tt("Gelöschte anzeigen")}</label>}
+        {umstellen && <div className="ln-panel no-print" style={{ marginTop: 8 }} data-anker="lohn.buero-personal.umstellen">
+          <div className="ln-panel-t">{tt("Baustelle → Büro umstellen")}</div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+            <span data-anker="lohn.buero-personal.umstellen.wer"><JosanWahl className="inp" value={umMa ? String(umMa.id) : ""} aria-label={tt("Baustellen-Mitarbeiter")} onChange={(e) => setUmWer(e.target.value)}>
+              <option value="">{tt("Baustellen-Mitarbeiter wählen …")}</option>
+              {baustelle.map((m) => <option key={m.id} value={String(m.id)}>{m.name}</option>)}
+            </JosanWahl></span>
+            {umMa && <EinsatzbereichFeld key={umMa.id} ma={umMa} sd={sd} drole={drole} mutiere={mutiere} toast={toast} className="inp" nachher={() => setUmWer("")} />}
+          </div>
+          {umMa && !darfFicheAendern(drole, umMa) && <div className="hint" role="note" data-anker="lohn.buero-personal.umstellen.feldsperre">🔒 {tt("Hier nur der Einsatzbereich — die übrigen Felder einer Baustellen-Fiche ändert nur Verwaltung/Administrator.")}</div>}
+        </div>}
         {!sichtbar.length
           ? <div className="fns" data-anker="lohn.buero-personal.leer">{tt("Noch kein Büro-Personal.")}</div>
           : <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
@@ -190,10 +205,10 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
               const m = z.fiche || {};
               const k = (m.id && konfig[m.id]) || null;
               const s = bueroSoll(k);
-              const std = m.id ? grundlohnAm(sd, m.id, heute) : 0;
+              const { satz: std, ab: stdAb } = bueroStundenlohnAnzeige(sd, m.id, heute);   // K3-FIX-BUERO : wie das Formular
               const kText = m.nichtAbrechnen ? tt("nicht über die App abgerechnet")
                 : k && k.modus === "fix" && +k.fixgehalt > 0 ? `${tt("Fixgehalt")} ${euro(+k.fixgehalt)}`
-                : std > 0 ? `${tt("Stundenlohn")} ${euro(+std)}/h` : "—";
+                : std > 0 ? `${tt("Stundenlohn")} ${euro(+std)}/h${giltAb(stdAb, heute)}` : "—";
               return (<tr key={z.key} data-buero-key={z.key}>
                 <td data-lbl={tt("Name")}><b>{z.name}</b>{z.profil && <span className="fns"> · {tt("Konto")}</span>}
                   {!z.fiche && <span className="fns"> · {tt("Fiche noch leer")}</span>}
@@ -215,7 +230,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
 
         {offen && <div className="ln-panel no-print" style={{ marginTop: 12 }} data-anker="lohn.buero-personal.form">
           <div className="ln-panel-t">{offen === "neu" ? tt("Neuer Büro-Mitarbeiter") : `${tt("Büro-Mitarbeiter bearbeiten")} · ${form.name}`}</div>
-          {ausProfil && !fiche && <div className="hint">{tt("E-Mail und Rolle kommen aus dem Konto, der Name ist korrigierbar (nur in der Büro-Fiche). Die Fiche entsteht beim ersten Speichern.")}</div>}
+          {fiche && ficheGesperrt && mutiere && <div className="hint" data-anker="lohn.buero-personal.nur-verwaltung">{tt("Diese Fiche ist keine Büro-Fiche — ihre Felder ändert nur Verwaltung/Administrator.")}</div>}{ausProfil && !fiche && <div className="hint">{tt("E-Mail und Rolle kommen aus dem Konto, der Name ist korrigierbar (nur in der Büro-Fiche). Die Fiche entsteht beim ersten Speichern.")}</div>}
           <div className="fgrid" style={{ marginTop: 8 }}>
             <label>{tt("Name")} *<input className="inp" value={form.name} disabled={ficheGesperrt} title={tt("Pflichtfeld — eine Person entfernen heißt löschen, nicht den Namen leeren.")} onChange={set("name")} />{zeile && zeile.profil && zeile.profil.name && <span className="fns">{tt("Name im Profil:")} {zeile.profil.name}</span>}</label>
             <label>{tt("Funktion im Büro")}<input className="inp" list="bp-funktionen" value={form.bueroFunktion} disabled={ficheGesperrt} onChange={set("bueroFunktion")} /></label>
@@ -231,6 +246,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
               disabled={ficheGesperrt || !pnr} title={pnr ? tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig") : tt(DATEV_PNR_RECHT_FEHLT)} onChange={set("datevPersonalnr")} /></label>
             <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<input className="inp" type="number" min="0" max="60" value={form.urlaubTage} disabled={ficheGesperrt} onChange={set("urlaubTage")} /></label>
           </div>
+          {fiche && umstellen && <div style={{ marginTop: 8 }}><span className="fns">{tt("Einsatzbereich")} </span><EinsatzbereichFeld key={fiche.id} ma={fiche} sd={sd} drole={drole} mutiere={mutiere} toast={toast} className="inp" nachher={() => setOffen(null)} /></div>}
           <label className="lbl" style={{ marginTop: 8 }}><input type="checkbox" checked={!!form.nichtAbrechnen} disabled={ficheGesperrt} onChange={set("nichtAbrechnen")} /> {tt("nicht über die App abrechnen (z. B. Test-, System- oder Inhaber-Konto)")}</label>
           <div className="fgrid" style={{ marginTop: 8 }}>
             <label>{tt("Modus")}
@@ -240,7 +256,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
               </JosanWahl></label>
             {form.modus === "fix"
               ? <label>{tt("Fixgehalt (€/Monat)")}<input className="inp" inputMode="decimal" value={form.fixgehalt} disabled={!konditionen} onChange={set("fixgehalt")} /></label>
-              : <label>{tt("Stundenlohn (€/h)")}<input className="inp" inputMode="decimal" value={form.stundenlohn} disabled={!konditionen} onChange={set("stundenlohn")} /></label>}
+              : <label>{tt("Stundenlohn (€/h)")}<input className="inp" inputMode="decimal" value={form.stundenlohn} disabled={!konditionen} onChange={set("stundenlohn")} />{form.stundenlohnAb && <span className="hint" data-anker="lohn.buero-personal.satz-ab">{tt("gilt ab")} {tag(form.stundenlohnAb)}</span>}</label>}
             <label>{tt("Soll Tag (h)")}<input className="inp" inputMode="decimal" value={form.stundenTag} disabled={!konditionen} onChange={set("stundenTag")} /></label>
             <label>{tt("Soll Woche (h)")}<input className="inp" inputMode="decimal" value={form.stundenWoche} disabled={!konditionen} onChange={set("stundenWoche")} /></label>
             <label>{tt("Soll Monat (h)")}<input className="inp" inputMode="decimal" value={form.stundenMonat} disabled={!konditionen} onChange={set("stundenMonat")} /></label>
@@ -249,7 +265,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
             <button className="btn-prim" disabled={laeuft || (ficheGesperrt && !konditionen)} onClick={speichern}
               title={ficheGesperrt && !konditionen ? tt(FICHE_RECHT_FEHLT) : ""}>
-              {offen === "neu" ? tt("Anlegen") : tt("Speichern")}</button>
+              {laeuft ? tt("Speichert …") : offen === "neu" ? tt("Anlegen") : tt("Speichern")}</button>
             {fiche && !ficheGesperrt && <button className="btn-ghost" disabled={laeuft}
               title={tt("Setzt das Austrittsdatum (leer = heute). Die Fiche bleibt, der letzte Monat wird abgerechnet.")}
               onClick={austreten}>{tt("Austreten")}</button>}

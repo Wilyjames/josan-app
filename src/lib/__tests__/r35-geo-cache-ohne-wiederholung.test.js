@@ -74,16 +74,18 @@ describe("R3.5 · Geo-Cache: kein Sturm nach Ablehnung", () => {
   });
   it("④ geo.js parkt nach einem Refus die Sitzung, auch über ein Neuladen", async () => {
     vi.stubGlobal("fetch", async () => ({ json: async () => ({ routes: [{ distance: 12300 }] }) }));
+    // 28.10.2026 · R3.5.5 (EXT-25) : le cache attend un geste dans le contenu — la clause le joue (`geoCacheGeste`), le reste inchangé.
+    const geste = { isTrusted: true, target: { closest: () => true } };
     let G = await import("../geo.js");
     U.zustand.fehler = REFUS_403;
-    await G.routeKm({ lat: 49, lon: 8 }, { lat: 49.1, lon: 8.1 });
+    await G.routeKm({ lat: 49, lon: 8 }, { lat: 49.1, lon: 8.1 }); G.geoCacheGeste(geste);
     await new Promise((r) => setTimeout(r, 10));
-    await G.routeKm({ lat: 48, lon: 8 }, { lat: 48.1, lon: 8.1 });
+    await G.routeKm({ lat: 48, lon: 8 }, { lat: 48.1, lon: 8.1 }); G.geoCacheGeste(geste);
     await new Promise((r) => setTimeout(r, 10));
     expect(U.versuche.filter((k) => k.startsWith("route:"))).toHaveLength(1);
     vi.resetModules();   // Neuladen: Module frisch, sessionStorage bleibt
     G = await import("../geo.js");
-    await G.routeKm({ lat: 47, lon: 8 }, { lat: 47.1, lon: 8.1 });
+    await G.routeKm({ lat: 47, lon: 8 }, { lat: 47.1, lon: 8.1 }); G.geoCacheGeste(geste);
     await new Promise((r) => setTimeout(r, 10));
     expect(U.versuche.filter((k) => k.startsWith("route:"))).toHaveLength(1);
   });

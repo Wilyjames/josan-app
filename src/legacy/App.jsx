@@ -1,4 +1,4 @@
-﻿/* eslint-disable react-hooks/immutability, react-hooks/static-components, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
+﻿/* eslint-disable react-hooks/immutability, react-hooks/purity, react-hooks/exhaustive-deps -- legacy monolith uses controlled mutations, inline render helpers and stable compatibility effects */
 // ============================================================
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
@@ -66,7 +66,7 @@ import { zeitWaechter, schichtAenderungsPlan } from "../modules/verlauf/schichtZ
 // par son TAG chaque fois que `data.weeks` change de longueur (voir le bloc
 // de commentaire de ladeplan.js). Sans elle, l'écran dérivait en silence.
 import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMitWoche,
-  wocheNeuVerankern, bootVorab, bootZustandLesen } from "../lib/ladeplan.js";
+  wocheNeuVerankern, bootVorab, bootZustandLesen, flaggeUndIndex } from "../lib/ladeplan.js"; import { imLeerlauf } from "../lib/imLeerlauf.js"; import { kraftstoffLeitstandVorladen } from "../lib/kraftstoffVorladen.js"; import { archivPlanen, archivAbrufen } from "../lib/archivAbruf.js";   // R3.5.5 EXT-27 H7
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";import { lnLohnWirkungText, lnNachAbschlussText, useGeschlosseneMonate } from "../modules/ln/lnMonatSperre.js";   // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : le LN passe toujours, le mois clos se DIT (keine Lohnwirkung)
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
@@ -604,10 +604,10 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustellenLoeschplanAlle, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
-  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js";
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN } from "../lib/duplikationFrisch.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
-import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
+import { setGlobalDemo, istGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
 import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
 import { tutorialAuftrag, tutorialBeenden } from "../modules/tutorial/sitzung.js";
 import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
@@ -1498,8 +1498,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   useEffect(()=>{if(DEMO){setLoaded(true);return;}akteurErwarten();(async()=>{   // W3f : une session vient — les portes de droit attendent son profil (verlauf.js#akteurErwarten)
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
-    planungBackendBereit().catch(()=>null);try{const gf=await globalDemoStatus();setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* boot */}   // R3.3 P1 : read_from part AVEC le drapeau (indépendant du monde) ; listWeeks l'attend déjà, il ne le relit pas
-    let idx=[];try{idx=await planungRepository.listWeeks();}catch(e){console.error("[boot] listWeeks",e);toast(tt("Keine Verbindung zum Server"),"err");}
+    planungBackendBereit().catch(()=>null);const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,setzen:(an)=>{setGlobalDemo(an);setDemoGlobalS(an);},index:()=>planungRepository.listWeeks(),weltJetzt:istGlobalDemo});   // R3.3 P1 : read_from part AVEC le drapeau (indépendant du monde) ; listWeeks l'attend déjà, il ne le relit pas · R3.5.5 EXT-27 H3 : drapeau et index dans la même vague (index relu si le drapeau change le monde, lib/ladeplan.js#flaggeUndIndex)
+    let idx=[];try{idx=await idxVorab;}catch(e){console.error("[boot] listWeeks",e);toast(tt("Keine Verbindung zum Server"),"err");}
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
       try{const S=window.__SEED__;
         const weeks=(S.weeks||[]).map(unpackWeek);
@@ -1639,7 +1639,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // version DÉJÀ en mémoire quand elle existe (édition/temps réel gagnent),
     // et la semaine affichée se ré-ancre par TAG — l'écran ne saute pas quand
     // l'historique arrive devant elle dans l'ordre de l'index.
-    if(fenster.spaeter.length){(async()=>{
+    if(fenster.spaeter.length){archivPlanen(async()=>{   /* R3.5.5 EXT-27 P17 : Schalter archive_auf_abruf (aus = sofort, wie bisher) */
       for(const welle of inBloecken(fenster.spaeter,20)){
         // 09.10.2026 : la vague ne déplace la base W2 que des semaines que
         // l'écran ADOPTE ; une semaine déjà en mémoire garde la sienne.
@@ -1653,7 +1653,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
           return{...d,weeks:nachher};});
         if(vorher&&nachher){verankerRef.current=nachher;setWi(i=>wocheNeuVerankern(vorher,nachher,i));}
       }
-    })();}
+    });}
     })();},[]);
 
   useEffect(()=>{if(!istTeamModus()||DEMO)return;   // pas de sync temps réel en mode démo (sinon écrase les données de démonstration)
@@ -3408,12 +3408,12 @@ function WeekPicker({data,wi,setWi}){
   // ni personne ne pouvait les nommer. Le geste ne change pas, il se NOMME.
   return(<div className="wp">
     <button aria-label={tt("Vorherige Woche")} title={tt("Vorherige Woche")}
-      onClick={()=>setWi(Math.max(0,wi-1))} disabled={wi===0}>‹</button>
+      onClick={()=>{if(wi<=1)archivAbrufen();setWi(Math.max(0,wi-1));}} disabled={wi===0}>‹</button>
     <JosanWahl aria-label={tt("Woche wählen")} title={tt("Woche wählen")}
-      value={wi} onChange={e=>setWi(+e.target.value)}>
+      value={wi} onChange={e=>{if(+e.target.value<=0||+e.target.value>=data.weeks.length-1)archivAbrufen();setWi(+e.target.value);}}>
       {data.weeks.map((w,i)=><option key={w.tag} value={i}>{weekLabel(w)}</option>)}</JosanWahl>
     <button aria-label={tt("Nächste Woche")} title={tt("Nächste Woche")}
-      onClick={()=>setWi(Math.min(data.weeks.length-1,wi+1))} disabled={wi===data.weeks.length-1}>›</button></div>);
+      onClick={()=>{if(wi>=data.weeks.length-2)archivAbrufen();setWi(Math.min(data.weeks.length-1,wi+1));}} disabled={wi===data.weeks.length-1}>›</button></div>);
 }
 // n°60/62 (04.08, capture de Wilfrid) : le 2ᵉ champ de date ajouté à côté du
 // sélecteur KW est RETIRÉ — « tu dois effacer une des dates et garder une
@@ -4349,7 +4349,7 @@ function Dispo(props){
   // P2 : badge « Wer hat nicht bestätigt » — MA en attente + retours WhatsApp
   // à valider + planungs_faelle offen (le hook rend 0 sans semaine).
   const ub=useUnbestaetigt(week,{waState:props.waState});
-  const ubBadge=allow.includes("unbest")?ub.badge:0;
+  const ubBadge=allow.includes("unbest")?ub.badge:0;useEffect(()=>{if(!allow.includes("fuel"))return undefined;return imLeerlauf(()=>kraftstoffLeitstandVorladen(),4000);},[allow.includes("fuel")]);   // R3.5.5 EXT-27 H7 : le Leitstand Kraftstoff (chunk) au repos, après le premier rendu, pour qui a `fuel`
   // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
   // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
   const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));const bilanzLt=useLeitstand({enabled:ansichtenVon(drole||"").includes("fuel")});/* ABW-TANK-BILANZ 22.10 (mesure d O6) : cette file alimente <Bilanz anfragen=...> (l.5755) et se chargeait sur une LISTE RECOPIEE, alors que la matrice donne « bilanz » aux quinze profils et « fuel » a six : un QM qui ouvrait la Bilanz recevait une file VIDE — le meme defaut que celui corrige dans KraftstoffFuelView, dans un autre ecran, et que mon geste du soir avait manque. L autorite du DROIT DE VOIR la file est la vue « fuel », pas « bilanz » : la lire ici ouvre la Bilanz a qui voit deja la file, et a personne d autre. Le droit d AGIR ne bouge pas (kann, l.15020). */
@@ -7478,7 +7478,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // (il manque un lit). Il en a un ; il est ailleurs. C'est un fait à voir,
   // pas une faute à sanctionner : un logement peut servir deux chantiers
   // voisins, et c'est la Verwaltung qui tranche.
-  const HAUS_FARBE={vorhanden:"#3E7A4C",andere_baustelle:"#B0893C",fehlt:"#A2332F",pruefung:"#B0893C",nicht_notwendig:"#6b7280"};
+  // 28.10.2026 : la table de couleurs HAUS_FARBE n'était lue nulle part (lint no-unused-vars) ; ligne gardée, comptage neutre.
   // UNE SEULE FOIS LA RÈGLE (inventaire 08.08). Cette fonction RÉÉCRIVAIT ici
   // ce que `maHausStatus` (unterkunft/logic.js) dit déjà — et qui, du coup,
   // n'était appelée par personne. Deux calculs pour un même objet finissent
@@ -8456,9 +8456,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         team.length?`${team.length} ${tt("eingeplante Person(en) werden entfernt und benachrichtigt")}: ${team.join(", ")}`:tt("Niemand ist an diesem Tag eingeplant."),
         matDesTages.length?`${matDesTages.length} Material-Position(en) dieses Tages werden mit dem Tag gelöscht`:"Kein Material an diesem Tag",
         tt("Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert."),
-        // 04.09.2026, règle (1) : le jour vidé ne revient pas — aucune corbeille
-        // ne le garde. La boîte le disait par omission ; elle le dit par écrit.
-        tt("Dieser Schritt ist unwiderruflich."),
+        // 28.10.2026 (EXT-21, 3.5.5) : le jour vidé va au Papierkorb
+        // (20261030340000) ; la boîte le dit (F5), au lieu de l'irréversible.
+        tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden."),
       ].join(" · ")});};
   // ============================================================
   //  03.09.2026, agents R08 — LA DUPLICATION D'UN KASTEN PASSE ELLE AUSSI
@@ -8503,7 +8503,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     //  revient sur un acte tranché).
     // ============================================================
     if(nurLesen)return;
-    const bTitel=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||`${tt("Baustelle")} ${bi+1}`;const {ansEnde:dupEnde}=await kastenDuplikatZiel(week,bi);/* R3.3 a : LN/Checkliste mit Stand dahinter → Kopie ans Ende, nichts rückt */
+    const bTitel=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||`${tt("Baustelle")} ${bi+1}`;const {ansEnde:dupEnde}=await kastenDuplikatZiel(week,bi);/* R3.3 a : LN/Checkliste mit Stand dahinter → Kopie ans Ende, nichts rückt */if(!await wocheNochFrisch(week)){toast(tt(DUPLIZIEREN_VERALTET),"warn");return;}/* EXT-26 3.5.4.1 : écran périmé → pas de décalage à côté */
     if(!await frage({titel:tt("Baustellenkasten duplizieren?"),gefahr:true,text:bTitel,
       // F1 · 28.09.2026 — LA BOÎTE NOMME CE QUI BOUGE VRAIMENT. Elle
       // n'annonçait que les fils de discussion et les confirmations ; depuis
@@ -8512,8 +8512,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // les contrôles et les constats de Durchführung. Une boîte qui promet
       // moins que l'acte redevient l'étalon n°326 à l'envers.
       details:dupEnde?tt("Die Kopie wird ans Ende der Woche gesetzt: Leistungsnachweise und Checklisten der folgenden Kästen bleiben ihrem Kasten zugeordnet, nichts rückt nach."):tt("Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich."),
-      okLabel:tt("Duplizieren")}))return;
-    let abgewiesen=[];
+      okLabel:tt("Duplizieren")}))return;if(!await wocheNochFrisch(week)){toast(tt(DUPLIZIEREN_VERALTET),"warn");return;}/* EXT-26 3.5.4.1 : changée pendant la question → on ne fait pas autre chose en silence */
+    let abgewiesen=[];const dupVorher=kastenKennungen(week);/* EXT-26 3.5.5 : la suite AVANT la copie, pour juger l'écriture */
     mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
     cp.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";});
     // La porte, nom par nom, sur le jour où la copie retombe — ici le MÊME
@@ -8553,7 +8553,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(refus)toast(refus,"warn");if(dupEnde)toast(tt(DUPLIKAT_ANS_ENDE_HINWEIS));
     // Les fils de chat portent l'index du bloc : l'insertion décale bi+1…
     // (audit 23.07 — sinon une équipe voit les messages d'une autre Baustelle).
-    if(!dupEnde)chatRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] chat-verschub",e));
+    const dupGespeichert=dupEnde?null:duplikatGespeichert(week.tag,bi,dupVorher);/* EXT-26 3.5.5 : rien ne glisse avant que la semaine soit écrite telle qu'annoncée */if(!dupEnde)dupGespeichert.then(g=>g==="ok"?chatRepository.bloeckeVerschieben(week.tag,bi+1):null).catch(e=>console.warn("[plan] chat-verschub",e));
     // 03.09.2026, agents (rejeu R08) — ET LES BESTÄTIGUNGEN AUSSI. La loi du
     // lieu est écrite trois cents lignes plus bas, dans `delP` : « JAMAIS de
     // splice au milieu : les Bestätigungen (conf2) sont clées par POSITION de
@@ -8565,7 +8565,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // mensonges d'un seul geste : le clone que personne n'a confirmé passait
     // BESTÄTIGT, et le voisin réellement confirmé retombait à « offen ».
     // Même remède que le chat, au même endroit, tracé de la même façon.
-    if(!dupEnde)bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] conf2-verschub",e));
+    if(!dupEnde)dupGespeichert.then(g=>g==="ok"?bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1):null).catch(e=>console.warn("[plan] conf2-verschub",e));
     // ============================================================
     //  F1 · 28.09.2026 (clause 219, décision 16 du concept) — ET LES CINQ
     //  MAGASINS QUE PERSONNE NE DÉPLAÇAIT.
@@ -8591,7 +8591,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     //  perdue laisse le magasin d'un cran en arrière, et l'écran le DIT — un
     //  décalage muet serait exactement la faute qu'on répare.
     // ============================================================
-    (async()=>{if(dupEnde)return;/* ans Ende : nichts rückt, nichts nachzuziehen */
+    (async()=>{if(dupEnde)return;if(await dupGespeichert!=="ok"){toast(tt(DUPLIKAT_NICHT_NACHGEZOGEN),"err");return;}/* ans Ende : nichts rückt, nichts nachzuziehen */
       const namen=["state:hinweise",...DUPLIKATION_PIPE_SPEICHER,
         ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2")];
       try{
@@ -8641,13 +8641,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const plan=nurZeile
       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
       :await baustellenLoeschplanAlle(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});if(plan.stopp){toast(plan.stopp,"err");return;}const zuMonat=await planMonatsStopp(plan.quellWochen,plan.refs);if(zuMonat){toast(zuMonat,"err");return;}
-    // Cascade sur toute l'application, réparable seulement par un backup.
+    // Cascade : toute l'app ; Kästen → Papierkorb.
     if(nurZeile){
       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
-        details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
+        details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden.")}`,
         wort:tt("LÖSCHEN"),okLabel:tt("OK, Zeile löschen")}))return;
     }else if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
-      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen${plan.zaehlung||""}\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
+      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen${plan.zaehlung||""}\n\n${tt("Diese Löschung betrifft die ganze Anwendung.")}\n${tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     // Le mot est écrit, la maison part : le verrou s'arme AVANT le premier
     // `await`, et l'écran le dit (bord (1) du récit : après un « Abbrechen »,
@@ -12725,7 +12725,7 @@ function QuartalView({data,openWeek,anlegen}){
   return(<div>
     <div className="plan-toolbar"><input className="inp search" placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>
-      {grid.archivAnzahl>0&&<button className={"btn-ghost sm"+(mitArchiv?" on":"")} onClick={()=>setMitArchiv(v=>!v)}
+      {grid.archivAnzahl>0&&<button className={"btn-ghost sm"+(mitArchiv?" on":"")} onClick={()=>{archivAbrufen();setMitArchiv(v=>!v);}}
         title={tt("Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren")}>
         🗄 {tt("Archiv")} ({grid.archivAnzahl})</button>}</div>
     <div className="matrix-scroll"><table className="matrix"><thead><tr><th className="stick">{tt("Mitarbeiter")}</th>

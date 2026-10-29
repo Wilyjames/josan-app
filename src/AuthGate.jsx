@@ -48,6 +48,9 @@ import { kontoMelden } from "./lib/recht-gedaechtnis.js";
 // module, sans import, pour la meme raison que ses soeurs : un banc doit la
 // lire sans DOM, sans React et sans Supabase.
 import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./lib/anmelde-stille.js";
+import { imLeerlauf } from "./lib/imLeerlauf.js";
+import { maStartVorladen } from "./lib/maStartVorladen.js";
+import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken } from "./lib/maSchlank.js";
 
 /** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
  *  une cle VAPID, dans un navigateur qui a un service worker. */
@@ -88,7 +91,19 @@ const App = faul(() => import("./legacy/App.jsx"));
 // muet pendant le téléchargement). Même module, même import : `faul()` le
 // retrouve chargé. Un échec ici se tait — le rendu le refera, sous sa barrière.
 let appVorgeladen = false;
-const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; import("./legacy/App.jsx").catch(() => {}); };
+// R3.5.5 · EXT-27 — Schalter `ma_schlank` (lib/maSchlank.js) : bei AN entscheidet der Merker der letzten Rolle, was
+// vor dem Profil vorlädt (App, der MA-Einstieg, ohne Merker nichts). Schalter AUS : genau wie bisher.
+const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; if (MA_SCHLANK_AN && vorladenZiel() !== "app") { appVorgeladen = false; if (vorladenZiel() === "ma") maVorladen(); return; } import("./legacy/App.jsx").catch(() => {}); };
+const MaSchlank = faul(() => import("./ma/MaSchlank.jsx"));
+let maVorgeladen = false;
+// K3-BOOT 29.10. (Befund Staging #35 6485009356 : warm AN langsamer als AUS) : bei AN startete die volle App erst,
+// wenn die Schale gemountet war (MaSchlank.jsx → ladeApp), und löste sie dann über einen zweiten Suspense ab —
+// seriell hinter Profil und Schale. Jetzt lädt sie mit der Schale (`App.vorladen()`, ohne Suspense) ; ist sie
+// beim Profil schon da (warm : HTTP-Cache), nimmt die Weiche gleich App. Kalt bleibt es bei der Schale.
+let appBereit = false;
+const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); App.vorladen().then(() => { appBereit = true; }, () => {}); };
+/** Nach dem Profil : die Rolle merken ; bei AN den richtigen Einstieg vorladen. */
+const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
 
 // 26.10.2026 — la maison ne parle plus qu'allemand : plus de choix de langue ici
 // (ni `langueInitiale`, ni sélecteur). La clé d'appareil `LOGIN_SPRACHE_KEY` reste
@@ -335,6 +350,10 @@ export default function AuthGate() {
   // pouvoir l eteindre depuis la meme passe synchrone que la reponse.
   const anmeldeUhr = useRef(null);
   useEffect(() => () => clearTimeout(anmeldeUhr.current), []);
+  // R3.5.5 · EXT-27 · H2 — die Maske steht, niemand ist angemeldet : der App-Chunk
+  // (390 KB gz) lädt im Leerlauf, statt erst mit dem Token (boot-zeit 390 : ≈ 0,7 s).
+  // Dasselbe import() wie appVorladen beim Token ; ein Fehler schweigt, der Rendu holt nach.
+  useEffect(() => { if (session !== null) return undefined; return imLeerlauf(appVorladen, 1500); }, [session]);
 
   // 03.09.2026, agents (rejeu « nicht-app-lib ») — CES DEUX BLOCS SE LISAIENT
   // À L INTÉRIEUR de `signOut`. Ils en sont sortis : le banc n°338 ⑧
@@ -583,6 +602,8 @@ export default function AuthGate() {
         // connexion dira l'expiration, comme au n°338.
         if (istSitzungTot(error, status)) { fertig(); sitzungTotMelden(); return; }
         const erg = profilLadeErgebnis({ error, data });
+        if (erg.zustand === "ok") maStartVorladen(data && data.role);   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
+        if (erg.zustand === "ok") maSchlankNachProfil(data && data.role);   // R3.5.5 EXT-27 : Schalter ma_schlank   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
         if (erg.zustand !== "ok") {
           fertig();
           // S57 — SIX HEURES SOUS TERRE NE DOIVENT PAS TE METTRE DEHORS. Si
@@ -1077,7 +1098,8 @@ export default function AuthGate() {
     // `weltZugang` ci-dessus le renvoie au formulaire).
     const sitzungWelt = sitzungsWelt({ welt, role: profile.role });
     if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen(tt("Lädt …"));
-    return <App account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
+    const Einstieg = maSchlankFuer(profile.role) && !appBereit ? MaSchlank : App;   // K3-BOOT 29.10. : App schon geladen (warm) → keine Schale   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
+    return <Einstieg account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
   }
 
   return (

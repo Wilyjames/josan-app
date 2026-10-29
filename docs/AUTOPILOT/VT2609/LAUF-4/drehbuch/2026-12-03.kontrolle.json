@@ -1135,7 +1135,7 @@
      "porte": "lohnRepository.konditionenSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1143,7 +1143,7 @@
      "porte": "lohnRepository.konditionenSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:831",
+     "zeile": "src/modules/lohn/repository.js:832",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1153,21 +1153,21 @@
      "porte": "lohnRepository.konditionenSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:844",
+     "zeile": "src/modules/lohn/repository.js:852",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même série, le même jour et le même taux, la porte rend la version existante avant toute écriture : aucune seconde ligne de Verlauf ; la cloche garde son id déterministe",
-     "quelle": "src/modules/lohn/repository.js:857"
+     "quelle": "src/modules/lohn/repository.js:871"
     },
     {
      "porte": "lohnRepository.konditionenSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:854",
+     "zeile": "src/modules/lohn/repository.js:868",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_kondition_gesetzt",
-     "quelle": "src/modules/lohn/repository.js:847"
+     "quelle": "src/modules/lohn/repository.js:855"
     },
     {
      "porte": "lohnRepository.konditionenSetzen",
@@ -1263,7 +1263,7 @@
      "porte": "lohnRepository.konditionenSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -1334,7 +1334,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:848"
+      "clefQuelle": "src/modules/lohn/repository.js:856"
      },
      {
       "was": "état final",
@@ -1364,14 +1364,14 @@
      "porte": "lohnRepository.konditionenSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:848",
+     "zeile": "src/modules/lohn/repository.js:856",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkonditionen",
-      "clefQuelle": "src/modules/lohn/repository.js:848"
+      "clefQuelle": "src/modules/lohn/repository.js:856"
      },
      "endzustand": "les deux versions (m03 à 48,00 et m08 à 44,40) sont là : la porte relit la liste fraîche avant d'écrire, rien de perdu"
     }
@@ -5381,7 +5381,7 @@
      "porte": "lohnRepository.freigabeZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5469,7 +5469,7 @@
      "porte": "lohnRepository.freigeben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5557,7 +5557,7 @@
      "porte": "lohnRepository.konditionenSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5602,9 +5602,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:876)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:889)",
    "tor": "lohnRepository.konditionenZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:876",
+   "torOrt": "src/modules/lohn/repository.js:889",
    "eingabe": {
     "id": "m03|grundlohn||2026-12-01",
     "grund": "LAUF 4, essai : taux posé par erreur",
@@ -5640,7 +5640,7 @@
      "porte": "lohnRepository.konditionenZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5727,7 +5727,7 @@
      "porte": "lohnRepository.konfigSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5775,9 +5775,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:948)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:961)",
    "tor": "lohnRepository.nachweisErzeugt",
-   "torOrt": "src/modules/lohn/repository.js:948",
+   "torOrt": "src/modules/lohn/repository.js:961",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -5807,7 +5807,7 @@
      "porte": "lohnRepository.nachweisErzeugt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5898,7 +5898,7 @@
      "porte": "lohnRepository.vmaRegelSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -9840,9 +9840,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:708)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatSchliessen (src/modules/lohn/buero.js:710)",
    "tor": "bueroRepository.monatSchliessen",
-   "torOrt": "src/modules/lohn/buero.js:708",
+   "torOrt": "src/modules/lohn/buero.js:710",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Sabine Krug",
@@ -9869,7 +9869,7 @@
      "porte": "bueroRepository.monatSchliessen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:715",
+     "zeile": "src/modules/lohn/buero.js:717",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist bereits geschlossen.",
@@ -10078,7 +10078,7 @@
      "porte": "lohnRepository.konditionenSetzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:450",
+     "zeile": "src/modules/lohn/repository.js:827",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
@@ -15580,9 +15580,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:684)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.konditionEntfernen (src/modules/lohn/buero.js:686)",
    "tor": "bueroRepository.konditionEntfernen",
-   "torOrt": "src/modules/lohn/buero.js:684",
+   "torOrt": "src/modules/lohn/buero.js:686",
    "eingabe": {
     "maId": "m03",
     "akteur": "Sabine Krug",
@@ -15716,9 +15716,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:834)",
+   "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatOeffnen (src/modules/lohn/buero.js:836)",
    "tor": "bueroRepository.monatOeffnen",
-   "torOrt": "src/modules/lohn/buero.js:834",
+   "torOrt": "src/modules/lohn/buero.js:836",
    "eingabe": {
     "monat": "2026-11",
     "grund": "LAUF 4, essai : réouverture de novembre avant sa clôture",
@@ -15746,7 +15746,7 @@
      "porte": "bueroRepository.monatOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/buero.js:841",
+     "zeile": "src/modules/lohn/buero.js:843",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist nicht geschlossen.",
@@ -16064,9 +16064,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:876)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:889)",
    "tor": "lohnRepository.konditionenZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:876",
+   "torOrt": "src/modules/lohn/repository.js:889",
    "eingabe": {
     "id": "<id d'une version datée de novembre, posée par lohnRepository.konditionenSetzen avant la clôture du 03.12>",
     "grund": "LAUF 4, essai : reprise tentée après la clôture de novembre",
@@ -20456,9 +20456,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:876)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:889)",
    "tor": "lohnRepository.konditionenZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:876",
+   "torOrt": "src/modules/lohn/repository.js:889",
    "eingabe": {
     "id": "m03|grundlohn||2026-12-01",
     "grund": "",
@@ -20476,7 +20476,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/repository.js:878"
+    "quelle": "src/modules/lohn/repository.js:891"
    },
    "lesen": [
     {
@@ -20494,11 +20494,11 @@
      "porte": "lohnRepository.konditionenZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:878",
+     "zeile": "src/modules/lohn/repository.js:891",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/repository.js:878"
+     "quelle": "src/modules/lohn/repository.js:891"
     }
    ],
    "deckt": [
@@ -20529,9 +20529,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:876)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:889)",
    "tor": "lohnRepository.konditionenZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:876",
+   "torOrt": "src/modules/lohn/repository.js:889",
    "eingabe": {
     "id": "m03|grundlohn||2026-12-01",
     "grund": "LAUF 4, essai : taux posé par erreur",
@@ -20594,7 +20594,7 @@
      "porte": "lohnRepository.konditionenZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -20602,14 +20602,14 @@
      "porte": "lohnRepository.konditionenZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:882",
+     "zeile": "src/modules/lohn/repository.js:895",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Kondition ist bereits zurückgenommen",
-      "quelle": "src/modules/lohn/repository.js:882"
+      "quelle": "src/modules/lohn/repository.js:895"
      },
      "gelesen": "une seule reprise, une seule ligne lohn_kondition_zurueckgenommen et une seule paire de cloches"
     },
@@ -20617,11 +20617,11 @@
      "porte": "lohnRepository.konditionenZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:897",
+     "zeile": "src/modules/lohn/repository.js:910",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_kondition_zurueckgenommen",
-     "quelle": "src/modules/lohn/repository.js:890"
+     "quelle": "src/modules/lohn/repository.js:903"
     },
     {
      "porte": "lohnRepository.konditionenZuruecknehmen",
@@ -20696,9 +20696,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:876)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:889)",
    "tor": "lohnRepository.konditionenZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:876",
+   "torOrt": "src/modules/lohn/repository.js:889",
    "eingabe": {
     "id": "m03|grundlohn||2026-12-01",
     "grund": "LAUF 4, essai : taux posé par erreur",
@@ -20734,7 +20734,7 @@
      "porte": "lohnRepository.konditionenZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:987",
+     "zeile": "src/modules/lohn/repository.js:1000",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -20781,9 +20781,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:876)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenZuruecknehmen (src/modules/lohn/repository.js:889)",
    "tor": "lohnRepository.konditionenZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:876",
+   "torOrt": "src/modules/lohn/repository.js:889",
    "eingabe": {
     "id": "m03|grundlohn||2026-12-01",
     "grund": "LAUF 4, essai : second onglet, même version",
@@ -20796,13 +20796,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Kondition ist bereits zurückgenommen",
-    "quelle": "src/modules/lohn/repository.js:882",
+    "quelle": "src/modules/lohn/repository.js:895",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnkonditionen",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/lohn/repository.js:893"
+      "clefQuelle": "src/modules/lohn/repository.js:906"
      },
      {
       "was": "état final",
@@ -20832,16 +20832,16 @@
      "porte": "lohnRepository.konditionenZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:893",
+     "zeile": "src/modules/lohn/repository.js:906",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Kondition ist bereits zurückgenommen",
-     "quelle": "src/modules/lohn/repository.js:882",
+     "quelle": "src/modules/lohn/repository.js:895",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:lohnkonditionen",
-      "clefQuelle": "src/modules/lohn/repository.js:893"
+      "clefQuelle": "src/modules/lohn/repository.js:906"
      },
      "endzustand": "la version est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la version déjà reprise"
     }

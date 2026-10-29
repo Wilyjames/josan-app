@@ -37,7 +37,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // ne le remplace pas. Les deux écrivent le même `state:buero` par la même
 // porte, et la validation du mois ne change pas d'un octet.
 import BueroKalender from "./BueroKalender.jsx";
-import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
+import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
@@ -357,7 +357,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
     [einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle]
   );
   // Bloc 15 : le Büro FOI — heures VALIDÉES (et salaire fixe si réglé).
-  const abwQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) }); const abwVwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); const buero = useMemo(() => bueroAbwesenheitDazu(bueroLohnMonat(liste, sd, monat, bkonfig), sd, monat, bueroKategorienJeMa({ sd, monat, eintraege: liste, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [], konfig: bkonfig })), [liste, sd, monat, bkonfig, abwQ.data, abwVwQ.data]);   // F0 (R354) : die bezahlten Abwesenheiten im Stundenlohn — dieselben Schlüssel wie LohnBereich (Q_ANTRAEGE, Q_VERWALTUNG)
+  const abwQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) }); const abwVwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); const buero = useMemo(() => bueroMitFoto(bueroAbwesenheitDazu(bueroLohnMonat(liste, sd, monat, bkonfig), sd, monat, bueroKategorienJeMa({ sd, monat, eintraege: liste, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [], konfig: bkonfig })), bFoto), [liste, sd, monat, bkonfig, abwQ.data, abwVwQ.data, bFoto]); const kontoJe = useMemo(() => Object.fromEntries(((sd && sd.mitarbeiter) || []).filter((m) => m && m.einsatzbereich === "buero").map((m) => [m.id, bueroStundenkonto({ sd, maId: m.id, bisMonat: monat, eintraege: liste, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [], konfig: bkonfig }).pop()]).filter(([, k]) => k)), [sd, monat, liste, abwQ.data, abwVwQ.data, bkonfig]);   // F0 (R354) : die bezahlten Abwesenheiten im Stundenlohn — dieselben Schlüssel wie LohnBereich (Q_ANTRAEGE, Q_VERWALTUNG)
   const erfasst = useMemo(() => bueroMonat(liste, sd, monat), [liste, sd, monat]);
 
   // ============================================================
@@ -1011,7 +1011,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
                     <td className="r tnum" data-lbl={tt("Büro (h)")}>{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
                       {z.erfasst > (z.v.buero.stunden || 0) &&
-                        <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}</td>
+                        <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}{kontoJe[z.maId] && <span className="fns" data-anker="lohn.buero.konto" style={{ marginLeft: 4 }} title={`${tt("Stundenkonto (nur Anzeige)")} · Soll ${fh(kontoJe[z.maId].soll)} h · Ist ${fh(kontoJe[z.maId].ist)} h · ${tt("Vortrag")} ${fh(kontoJe[z.maId].vortrag)} h`}>{tt("Konto")} {kontoJe[z.maId].stand > 0 ? "+" : ""}{fh(kontoJe[z.maId].stand)} h</span>}</td>
                     {/* K-1675 (03.09) : la colonne Büro a désormais SA photo —
                         celle que `monatSchliessen` prend sur le verrou du
                         bureau. Même cascade qu'à gauche : le calculable

@@ -1159,6 +1159,7 @@ export const AKTION_LABEL = {
   unterkunft_el_marke_gesetzt: "Unterkunft-EL-Marke gesetzt",
   unterkunft_el_marke_entfernt: "Unterkunft-EL-Marke entfernt",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
+  papierkorb_wiederhergestellt: "Aus dem Papierkorb wiederhergestellt",
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",
   buero_bearbeitet: "Büro-Eintrag bearbeitet",

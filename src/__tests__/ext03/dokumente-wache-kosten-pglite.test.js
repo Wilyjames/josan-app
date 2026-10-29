@@ -117,7 +117,11 @@ const median = (l) => { const t = [...l].sort((a, b) => a - b); return t.length 
 const rund = (x) => Math.round(x);
 /** Le surcoût de la garde (allumée − éteinte, même écriture), en PAIRES ALTERNÉES : à chaque tour, une paire
  *  dokument_setzen PUIS une paire PATCH entier — la charge d'une suite parallèle frappe les deux chemins pareil. */
-async function kosten(n, paare = 5) {
+// 28.10.2026 (EXT-34, 3.5.5) : 17 paires VERSCHRÄNKT (éteinte/allumée, puis allumée/éteinte, …) au lieu de 5 dans le même
+// ordre ; la charge qui monte ou descend frappe les deux côtés d'une paire pareil. On juge toujours la MÉDIANE des
+// différences ; l'ancre « Ø < 250 ms » porte sur cette médiane (la moyenne suivait un seul tour dérangé). Bornes inchangées
+// (0,2 × PATCH ; 250 ms). Le fichier est joué dans le projet vitest `zeitbaenke` (un fichier à la fois, après le reste).
+async function kosten(n, paare = 17) {
   const L = liste(n);
   const messen = async (an, weg, k) => {
     await db.query("update public.app_state_ma_schalter set teil_scharf = $1", [an]);
@@ -137,8 +141,9 @@ async function kosten(n, paare = 5) {
     for (const weg of Object.values(wege)) { await messen(true, weg, 0); await messen(false, weg, 0); }   // chauffe
     for (let k = 1; k <= paare; k++) {
       for (const [name, weg] of Object.entries(wege)) {
-        const aus = await messen(false, weg, k);
-        const an = await messen(true, weg, k);
+        let aus, an;
+        if (k % 2) { aus = await messen(false, weg, k); an = await messen(true, weg, k); }
+        else { an = await messen(true, weg, k); aus = await messen(false, weg, k); }
         mehr[name].push(an - aus);
       }
     }
@@ -150,13 +155,13 @@ async function kosten(n, paare = 5) {
 function urteil(bericht) {
   const bruch = [];
   if (!(bericht.setzen.median < 0.2 * bericht.patch.median)) bruch.push(`relatif : setzen ${bericht.setzen.median} ms ≥ 0,2 × PATCH ${bericht.patch.median} ms`);
-  if (!(bericht.setzen.avg < 250)) bruch.push(`ancre : setzen Ø ${bericht.setzen.avg} ms ≥ 250 ms`);
+  if (!(bericht.setzen.median < 250)) bruch.push(`ancre : setzen Ø (médiane) ${bericht.setzen.median} ms ≥ 250 ms`);
   return bruch;
 }
 
 describe("② le surcoût par écriture, garde allumée contre garde éteinte — relatif, sous charge", () => {
   for (const n of [1200, 2000]) {
-    it(`${n} fiches : dokument_setzen < 0,2 × PATCH entier (médiane de 5 paires), Ø < 250 ms`, async () => {
+    it(`${n} fiches : dokument_setzen < 0,2 × PATCH entier (médiane de 17 paires), Ø < 250 ms`, async () => {
       const bericht = await kosten(n);
       console.log(`EXT-03 Kosten ${n} Dokumente (ms Mehrkosten) : ${JSON.stringify(bericht)}`);
       BERICHT[n] = bericht;

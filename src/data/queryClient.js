@@ -48,3 +48,24 @@ export function cacheIdentitaet(neu, client = queryClient) {
 }
 // Pour les bancs : repartir d'une page neuve.
 export function cacheIdentitaetVergessen() { identitaetDesCaches = undefined; }
+
+// ============================================================
+//  28.10.2026 · EXT-33 A04 (reste « backend ») — LE CACHE SUIT AUSSI LA SOURCE.
+//  Les queryKeys ne portent pas le backend : quand une valeur de `read_from`
+//  change (relecture des 5 min ou bascule System-Health, data/backendFlag.js),
+//  une vue pouvait rendre jusqu'à 30 s la réponse de l'ANCIENNE source. Même
+//  règle que cacheIdentitaet : la première carte vue ne vide rien, seule une
+//  carte DIFFÉRENTE annule les lectures en vol et vide le cache. L'ordre des
+//  clés ne compte pas. Banc : __tests__/ext33-a04-backend-wechsel.test.js
+// ============================================================
+let quelleDesCaches;   // undefined = encore aucune carte vue
+const quellenSchluessel = (k) => JSON.stringify(Object.keys(k || {}).sort().map((d) => [d, k[d]]));
+export function cacheQuelle(karte, client = queryClient) {
+  const neu = quellenSchluessel(karte);
+  const vorher = quelleDesCaches;
+  quelleDesCaches = neu;
+  if (vorher === undefined || vorher === neu) return false;
+  client.cancelQueries().catch(() => {});
+  client.clear();
+  return true;
+}

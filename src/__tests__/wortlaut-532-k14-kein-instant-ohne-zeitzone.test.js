@@ -85,6 +85,7 @@ describe("K14 ① · aucun instant tiré en jour sans fuseau", () => {
 // de supposer K14 pour toujours — supposer, c'est ce que ce fichier reproche
 // aux autres.
 const CPU2210 = "20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql";
+const EXT21_PLAN = "20261030340000_ext21_papierkorb_plan.sql";
 const LETZTE_ERWARTET = Object.freeze({
   plan_woche_schreiben: CPU2210,
   uebernahme_plan_woche: K14,
@@ -92,7 +93,18 @@ const LETZTE_ERWARTET = Object.freeze({
 describe("K14 ② · la dernière définition des deux écrivains est connue, et passe par plan_montag", () => {
   for (const [name, datei] of Object.entries(LETZTE_ERWARTET)) {
     it(`${name} : définie en dernier par ${datei === K14 ? "K14" : "CPU 2210"}, le lundi passe par plan_montag`, () => {
-      expect(letzteDefinition(name)).toBe(datei);
+      // 28.10.2026 (EXT-21, 3.5.5) : 20261030340000 renomme le corps de CPU 2210
+      // en plan_woche_schreiben_kern (ALTER … RENAME, corps inchangé) et pose
+      // devant lui une enveloppe du même nom (Papierkorb). L'écrivain reste donc
+      // CPU 2210 ; l'enveloppe ne calcule aucun lundi et passe tout au noyau.
+      if (name === "plan_woche_schreiben" && letzteDefinition(name) === EXT21_PLAN) {
+        const h = koerper(EXT21_PLAN, name).join("\n");
+        expect(h).not.toMatch(/v_monday|::\s*date/);
+        expect(h).toMatch(/public\.plan_woche_schreiben_kern\(p_tag, p_woche, p_gelesen\)/);
+        expect(lies(EXT21_PLAN)).toMatch(/alter function public\.plan_woche_schreiben\(text, jsonb, jsonb\) rename to plan_woche_schreiben_kern;/);
+        expect([...DATEIEN].reverse().find((f) => f !== EXT21_PLAN &&
+          /create\s+or\s+replace\s+function\s+public\.plan_woche_schreiben\s*\(/i.test(lies(f)))).toBe(datei);
+      } else expect(letzteDefinition(name)).toBe(datei);
       const k = koerper(datei, name).join("\n");
       expect(k).toMatch(/v_monday := public\.plan_montag\(/);
       expect(wirkt(k).match(FAUTE)).toBeNull();

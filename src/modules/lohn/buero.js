@@ -645,7 +645,7 @@ const _roh = {
   // @rueckweg konditionEntfernen — 24.09.2026 (VT2609, BE|lohn|
   // lohn-buero-konditionen) : la clé posée ici ne restait pour toujours
   // que faute d'une porte pour la retirer (Gate Sweep, RÜCKWEG).
-  async konditionSetzen(maId, patch, akteur, monat = null) {
+  async konditionSetzen(maId, patch, akteur, monat = null, { nebenweg = false } = {}) {
     if (!maId) throw new Error("Mitarbeiter ist Pflicht");
     const m = String(monat || "").trim() || laufenderMonat();
     await wennOffen(m);
@@ -653,10 +653,12 @@ const _roh = {
     const vorher = alt[maId] || null;
     const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() };
     await sSet(BUERO_KONFIG_KEY, { ...alt, [maId]: neu });
-    await logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
+    const journal = () => logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
       ref: maId, vorher: vorher ? JSON.stringify({ modus: vorher.modus, fixgehalt: vorher.fixgehalt }) : null,
       nachher: JSON.stringify({ modus: neu.modus, fixgehalt: neu.fixgehalt }),
       details: { stundenTag: neu.stundenTag, stundenWoche: neu.stundenWoche, stundenMonat: neu.stundenMonat } });
+    // K3-FIX-BUERO (d) : im Büro-Personal-Pfad ist das Journal ein Nebenweg (abgeschickt, nicht abgewartet) ; sonst wie bisher.
+    if (nebenweg) { try { Promise.resolve(journal()).catch((e) => console.warn("[büro-nebenweg]", e)); } catch (e) { console.warn("[büro-nebenweg]", e); } } else await journal();
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return neu;
   },
@@ -943,9 +945,9 @@ export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa
   }
   // Le salaire mensuel FIXE écrase le calcul horaire — jamais les deux.
   for (const [maId, k] of Object.entries(konfig || {})) {
-    if (!k || k.modus !== "fix" || !(+k.fixgehalt > 0) || aus.has(maId)) continue;
+    if (!k || k.modus !== "fix" || !(+k.fixgehalt > 0) || aus.has(maId)) continue; const anteil = bueroFixAnteil(((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId), monat); if (!(anteil > 0) && !je[maId]) continue;   // F2 (R355, Inhaber) : nach Kalendertagen im Arbeitsverhältnis ; davor / danach 0 € und keine Zeile
     if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
-    je[maId].betrag = Math.round((+k.fixgehalt) * 100) / 100;
+    je[maId].betrag = Math.round((+k.fixgehalt) * anteil * 100) / 100;
     je[maId].fix = true;
   }
   return kategorienJeMa ? bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) : je;
@@ -1024,7 +1026,7 @@ export function bueroSchnappschuss(lohn, sd, monat) {
       stunden,
       betrag,
       brutto: betrag,
-      fix,
+      fix, ...(k && k.abwesenheit && +k.abwesenheit.stunden > 0 ? { abwesenheitStunden: fr2(k.abwesenheit.stunden) } : {}),   // R355 (Ende-zu-Ende) : die bezahlten Abwesenheitsstunden (F0) — DATEV eines geschlossenen Monats = DATEV vor dem Schließen
     });
   }
   je.sort((a, b) => String(a.name || a.maId).localeCompare(String(b.name || b.maId), "de"));
@@ -1235,7 +1237,7 @@ export function bueroAbwesenheitDazu(je, sd, monat, kategorienJeMa) {
     if (aus.has(maId) || (je[maId] && je[maId].fix)) continue;
     const ma = mas.find((m) => m && m.id === maId);
     if (!ma) continue;
-    const kl = kategorienLohn(sd, ma, kats || []);
+    const maB = ma.vertrag ? ma : { ...ma, vertrag: "vollzeit" }; const rB = (sd && sd.absenzRegeln) || {}; const kl = kategorienLohn({ ...sd, absenzRegeln: { ...rB, [maB.vertrag]: { ...(rB[maB.vertrag] || {}), krank: true } } }, maB, kats || []);   // R355 Nachtrag (#25 6480248442) : im Büro-Lohn Krank IMMER bezahlt, auch Teilzeit (Stunden = Soll/Tag, `bueroStundenJeAbwesenheitstag`) ; die anderen Kategorien behalten das Raster, die Baustellen-Regel `krankBezahlt` bleibt · R355 (Ende-zu-Ende lohn) : eine Büro-Fiche OHNE Vertrag (das Büro-Personal kennt das Feld nicht) gilt als Vollzeit — Krank bezahlt (Inhaber F0) ; ein gesetzter Vertrag bleibt die Regel
     if (!(+kl.stunden > 0) && !(+kl.betrag > 0)) continue;
     if (!je[maId]) je[maId] = { stunden: 0, erfasst: 0, betrag: 0, eintraege: 0, fix: false };
     je[maId].abwesenheit = { stunden: Math.round((+kl.stunden || 0) * 100) / 100, betrag: Math.round((+kl.betrag || 0) * 100) / 100, je: kl.je };
@@ -1255,4 +1257,91 @@ export async function bueroKategorienGelesen(eintraege, sd, monat, konfig) {
 /** `bueroLohnMonat` mit den gelesenen Abwesenheiten. */
 export async function bueroLohnMonatVoll(eintraege, sd, monat, konfig) {
   return bueroLohnMonat(eintraege, sd, monat, konfig, await bueroKategorienGelesen(eintraege, sd, monat, konfig));
+}
+
+// ============================================================
+//  R355 · 28.10.2026 — F2–F4 (FRAGE #25 6473960876 ; Inhaber-Entscheid,
+//  Koordinator #25 6477849943).
+//
+//  F2 : das Fixgehalt eines Teilmonats nach KALENDERTAGEN — Tage im
+//       Arbeitsverhältnis (Eintritt … Austritt) / Tage des Monats. Vor dem
+//       Eintritt und nach dem Austritt : 0 €, keine Zeile.
+//  F3 : fix = das Fixgehalt (anteilig) ; das Büro-Stundenkonto wird NUR
+//       angezeigt — kein Euro hängt am Saldo. stunden = wie F0.
+//  F4 : Soll/Tag aus `bueroSoll` (stundenTag, sonst stundenWoche / 5).
+//  Ein GESCHLOSSENER Monat bleibt bytegleich : Schirm und DATEV lesen seine
+//  Photo (`bueroMitFoto`) — eine neue Regel ändert keinen gezahlten Monat.
+// ============================================================
+const _tageImMonat = (monat) => { const [j, m] = String(monat).split("-").map(Number); return new Date(Date.UTC(j, m, 0)).getUTCDate(); };
+
+/** F2 : der Anteil des Monats im Arbeitsverhältnis (0…1), nach Kalendertagen. */
+export function bueroFixAnteil(ma, monat) {
+  if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return 1;
+  const n = _tageImMonat(monat);
+  const erster = `${monat}-01`, letzter = `${monat}-${String(n).padStart(2, "0")}`;
+  const tag = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "")) ? String(v) : null);
+  const von = tag(ma && ma.eintritt) && tag(ma.eintritt) > erster ? tag(ma.eintritt) : erster;
+  const bis = tag(ma && ma.austritt) && tag(ma.austritt) < letzter ? tag(ma.austritt) : letzter;
+  if (von > bis) return 0;
+  return (Number(bis.slice(8)) - Number(von.slice(8)) + 1) / n;
+}
+
+/** F4 : die Soll-Stunden eines Arbeitstags aus `bueroSoll`, oder null. */
+export function bueroSollTag(konfigMa) {
+  const s = bueroSoll(konfigMa);
+  return s.tag != null ? s.tag : s.woche != null ? Math.round((s.woche / 5) * 100) / 100 : null;
+}
+
+const _r2 = (x) => Math.round((+x || 0) * 100) / 100;
+const _monatPlus = (monat, d) => { const [j, m] = monat.split("-").map(Number); const t = new Date(Date.UTC(j, m - 1 + d, 1)); return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}`; };
+
+/** F3 : das Büro-Stundenkonto eines MA bis `bisMonat` — je Monat
+ *  `{ monat, soll, ist, saldo, vortrag, stand }`. Soll = Arbeitstage (Mo–Fr)
+ *  im Arbeitsverhältnis × Soll/Tag ; Ist = validierte Büro-Stunden + die
+ *  bezahlten Abwesenheiten (Urlaub, Krank, Feiertag nach n°272, Schulung) mit
+ *  Soll/Tag (`kategorienAusDaten`, ein Tag eine Kategorie). Der Saldo wird ab
+ *  dem Monat des Büro-Beginns (einsatzbereichAb, sonst Eintritt) vorgetragen.
+ *  NUR ANZEIGE : nichts davon fließt in `bueroLohnMonat`. Ohne Soll : []. */
+export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [] }) {
+  const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
+  const sollTag = bueroSollTag((konfig || {})[maId]);
+  if (!ma || sollTag == null || !/^\d{4}-\d{2}$/.test(String(bisMonat || ""))) return [];
+  const beginn = [ma.einsatzbereichAb, ma.eintritt].filter((v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ""))).sort().pop();
+  let monat = beginn ? beginn.slice(0, 7) : bisMonat;
+  if (monat > bisMonat) return [];
+  if (monat < _monatPlus(bisMonat, -23)) monat = _monatPlus(bisMonat, -23);   // höchstens 24 Monate
+  const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+  const out = []; let stand = 0;
+  for (; monat <= bisMonat; monat = _monatPlus(monat, 1)) {
+    const n = _tageImMonat(monat); let tage = 0;
+    for (let d = 1; d <= n; d++) {
+      const iso = `${monat}-${String(d).padStart(2, "0")}`;
+      const wd = new Date(iso + "T12:00:00Z").getUTCDay();
+      if (wd === 0 || wd === 6) continue;
+      if (ma.eintritt && iso < ma.eintritt) continue;
+      if (ma.austritt && iso > ma.austritt) continue;
+      tage++;
+    }
+    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [], stundenProTag: sollTag, feiertage, einsaetze: einsaetze || [], sd });
+    const ist = _r2(kats.reduce((a, x) => a + (+x.stunden || 0), 0));
+    const soll = _r2(tage * sollTag);
+    const saldo = _r2(ist - soll);
+    out.push({ monat, soll, ist, saldo, vortrag: stand, stand: _r2(stand + saldo) });
+    stand = _r2(stand + saldo);
+  }
+  return out;
+}
+
+/** Ein geschlossener Monat liest seine Photo : je MA Stunden, Betrag, fix wie
+ *  beim Schließen gegraben (ohne Photo : die Rechnung, unverändert). */
+export function bueroMitFoto(lohn, foto) {
+  const je = (foto && foto.lohn && Array.isArray(foto.lohn.jeMitarbeiter)) ? foto.lohn.jeMitarbeiter : null;
+  if (!je) return lohn;
+  const out = { ...(lohn || {}) };
+  for (const z of je) {
+    if (!z || !z.maId || z.betrag == null) continue;   // unlesbar gegraben : die Rechnung bleibt
+    const alt = out[z.maId] || {};
+    out[z.maId] = { erfasst: 0, eintraege: 0, ...alt, stunden: fr2(z.stunden) || 0, betrag: fr2(z.betrag), fix: !!z.fix, abwesenheit: +z.abwesenheitStunden > 0 ? { stunden: fr2(z.abwesenheitStunden), betrag: null, je: null } : undefined, ausFoto: true };
+  }
+  return out;
 }

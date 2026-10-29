@@ -1,13 +1,29 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { cssKommentarePlugin } from './scripts/lib/css-kommentare.mjs'   // R3.5.5 EXT-27 P18 : les commentaires CSS de styles.js restent au dépôt, pas au paquet
 import { fileURLToPath } from 'node:url'
 
 // La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
 const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
 
+// 28.10.2026 (EXT-34) : les bancs de coût (millisecondes mesurées) — voir `projects` plus bas.
+const ZEITBAENKE = [
+  'src/__tests__/**/*-perf-pglite.test.js',
+  'src/__tests__/ext19/dokumente-schrumpf-wache-pglite.test.js',
+  'src/__tests__/ext17/dokumente-koepfe-ein-parse-pglite.test.js',
+  'src/__tests__/w4/r332-spiegel-inkrementell-pglite.test.js',
+  'src/__tests__/ext03/dokumente-wache-kosten-pglite.test.js',
+]
+const AUSSCHLUSS = [
+      '**/node_modules/**', '**/dist/**', '**/cypress/**',
+      '**/.{idea,git,cache,output,temp}/**',
+      '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
+      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**'
+]
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cssKommentarePlugin()],
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
@@ -156,11 +172,16 @@ export default defineConfig({
     // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
     // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).
     // La liste par défaut de vitest est reprise telle quelle, puis étendue.
-    exclude: [
-      '**/node_modules/**', '**/dist/**', '**/cypress/**',
-      '**/.{idea,git,cache,output,temp}/**',
-      '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
-      '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**',
+    exclude: AUSSCHLUSS,
+    // 28.10.2026 (EXT-34, 3.5.5) — LES BANCS DE COÛT NE TOURNENT PLUS EN PARALLÈLE D'AUTRES FICHIERS.
+    // Dans un seul `vitest run` (suite complète, shard) les 4 workers jouent d'autres fichiers pendant que ces bancs
+    // mesurent des millisecondes : ext19 ④, ext13 ①, r332, ext17 rougissaient en collectif, verts seuls. Un projet à
+    // part les joue APRÈS le reste (groupOrder), un fichier à la fois (maxWorkers 1, fileParallelism false). Aucun
+    // banc n'est retiré ni sauté : le projet `baenke` exclut exactement ce que `zeitbaenke` inclut. Sans effet entre
+    // PLUSIEURS processus `vitest run` simultanés (c'est le noyau qui partage alors le processeur).
+    projects: [
+      { extends: true, test: { name: 'baenke', exclude: [...AUSSCHLUSS, ...ZEITBAENKE] } },
+      { extends: true, test: { name: 'zeitbaenke', include: ZEITBAENKE, exclude: AUSSCHLUSS, fileParallelism: false, maxWorkers: 1, sequence: { groupOrder: 1 } } },
     ],
   },
 })

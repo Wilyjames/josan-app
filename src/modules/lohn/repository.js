@@ -62,7 +62,7 @@ import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze } from "../../lib/lohnsa
 // module PUR : la porte la DEMANDE, elle ne la recopie pas (même geste que
 // `maPlanbar` pour les documents et `offeneFaelleLesen` pour la Klärung).
 import { KONDITION_ART_LABEL, konditionFehler, normKondition, konditionSchluessel,
-  konditionAm, konditionMonat, konditionenAnwenden, konditionGeschlossenerMonat } from "./konditionen.js";
+  konditionAm, konditionMonat, konditionenAnwenden, konditionGeschlossenerMonat, geschlosseneFuerBueroMa } from "./konditionen.js";
 // E2b : la liste des mois fermés, lue par la MÊME autorité que l'écran de
 // clôture (`geschlosseneMonate`), jamais recomptée ici.
 import { geschlosseneMonate } from "../abschluss/logic.js";
@@ -813,7 +813,7 @@ const _lohnRepositoryRoh = {
     return liste;
   },
 
-  async konditionenSetzen({ kondition, akteur, drole = null } = {}) {
+  async konditionenSetzen({ kondition, akteur, drole = null, buero = false } = {}) {
     if (!darfLohnsaetze(drole)) throw new Error(konditionRechtText());
     // ① le refus dit POURQUOI, et il le dit avec les mots de l'écran : une
     //    seule autorité (`konditionFehler`) pour le title du bouton et pour
@@ -821,13 +821,21 @@ const _lohnRepositoryRoh = {
     const fehler = konditionFehler(kondition);
     if (fehler) throw new Error(tt(fehler));
     const neu = normKondition(kondition);
+    // K3-FIX-BUERO (ii) : le Grundlohn d'une personne du BUREAU (`buero`, la porte de Büro-Personal) se juge sur
+    // les mois clos qui portent SON chiffre — `geschlosseneFuerBueroMa` (konditionen.js). Ailleurs, inchangé.
+    const bueroZu = buero && neu.art === "grundlohn"
+      ? geschlosseneFuerBueroMa(await abschlussRepository.list(), await sGet("state:bueroabschluss", {}), neu.mitarbeiterId) : null;
     // ② la date d'effet ne se pose pas dans un mois déjà arrêté.
-    const zu = await monatZu(konditionMonat(neu.gueltigAb));
+    const zu = bueroZu ? (bueroZu.includes(konditionMonat(neu.gueltigAb))
+      ? `${tt("Der Monat")} ${konditionMonat(neu.gueltigAb)} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : null)
+      : await monatZu(konditionMonat(neu.gueltigAb));
     if (zu) throw new Error(zu);
     const alle = await _lohnRepositoryRoh.konditionen();
     // ② bis (E2b) : ni dans un mois clos, ni AVANT lui quand elle vaudrait
     //    encore pendant ce mois. Un mois clos garde la photo de sa clôture.
-    const getroffen = await geschlossenGetroffen(alle, neu, KONDITION_AENDERT_GESCHLOSSENEN_MONAT);
+    const bueroM = bueroZu ? konditionGeschlossenerMonat(alle, neu, bueroZu) : "";
+    const getroffen = bueroZu ? (bueroM ? tt(KONDITION_AENDERT_GESCHLOSSENEN_MONAT).replace("{monat}", bueroM) : null)
+      : await geschlossenGetroffen(alle, neu, KONDITION_AENDERT_GESCHLOSSENEN_MONAT);
     if (getroffen) throw new Error(getroffen);
     const schluessel = konditionSchluessel(neu);
     // ③ DOUBLE CLIC : la même version, au même jour, ne se pose pas deux
@@ -850,23 +858,28 @@ const _lohnRepositoryRoh = {
     try { konditionenAnwenden(neuListe); } catch { /* hors app */ }
     konditionenInvalidiere();
     // ④ le témoin part APRÈS le fait, et ne défait jamais une écriture vraie.
-    try {
-      await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_gesetzt",
-        akteur: rec.gesetztVon, ref: { kondition: schluessel, gueltigAb: rec.gueltigAb },
-        vorher: alt ? konditionZeile(alt) : null, nachher: konditionZeile(rec),
-        details: { mitarbeiterId: rec.mitarbeiterId, art: rec.art,
-          funktion: rec.schluessel || null, wert: rec.wert, gueltigAb: rec.gueltigAb } });
-    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     // ⑤ la cloche dit l'ANCIEN et le NOUVEAU : un taux se lit par contraste.
     //    Son `id` est déterministe (série + jour) : reposer la même version
     //    REMPLACE l'avis, il ne s'empile pas.
-    for (const wer of ["chefin", "lohn"]) {
-      await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_kondition", prioritaet: "wichtig",
-        id: `lohn-kondition:${wer}:${schluessel}:${rec.gueltigAb}`,
-        titel: tt("Kondition geändert"),
-        text: `${alt ? konditionZeile(alt) : tt("Regel fehlt")} → ${konditionZeile(rec)}`,
-        ziel: { view: "loehne" } });
-    }
+    // K3-FIX-BUERO (d) : sur la porte de Büro-Personal (`buero`), témoin et cloche partent en NEBENWEG — dans le
+    // même ordre, sans être attendus ; ailleurs, inchangé.
+    const nachher = async () => {
+      try {
+        await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_gesetzt",
+          akteur: rec.gesetztVon, ref: { kondition: schluessel, gueltigAb: rec.gueltigAb },
+          vorher: alt ? konditionZeile(alt) : null, nachher: konditionZeile(rec),
+          details: { mitarbeiterId: rec.mitarbeiterId, art: rec.art,
+            funktion: rec.schluessel || null, wert: rec.wert, gueltigAb: rec.gueltigAb } });
+      } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+      for (const wer of ["chefin", "lohn"]) {
+        await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_kondition", prioritaet: "wichtig",
+          id: `lohn-kondition:${wer}:${schluessel}:${rec.gueltigAb}`,
+          titel: tt("Kondition geändert"),
+          text: `${alt ? konditionZeile(alt) : tt("Regel fehlt")} → ${konditionZeile(rec)}`,
+          ziel: { view: "loehne" } });
+      }
+    };
+    if (buero) nachher().catch((e) => console.warn("[büro-nebenweg]", e)); else await nachher();
     return rec;
   },
 

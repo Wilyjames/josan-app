@@ -264,3 +264,22 @@ export async function bootZustandLesen(leseViele, liste = BOOT_ZUSTAND) {
   const werte = await leseViele(liste.map(([k]) => k));
   return liste.map(([k, fb]) => { const v = werte ? werte[k] : undefined; return v == null ? repli(fb) : v; });
 }
+
+// ============================================================
+//  R3.5.5 · EXT-27 · H3 (28.10.2026) — DEMO-FLAGGE UND WOCHENINDEX IN EINER WELLE.
+//  Der Boot las `app:demoglobal`, wartete, und las dann den Index : eine
+//  Welle (RTT + Server) für eine Flagge, die fast nie wechselt. Hier starten
+//  beide zugleich. Ändert die Flagge die Welt (Wortlaut 42 : dann kommt jede
+//  Lesung aus der Parallelwelt), wird der Index NACH dem Setzen neu gelesen ;
+//  das spekulative Ergebnis zählt nur, wenn die Welt dieselbe blieb.
+//  Banc : src/__tests__/r355-flagge-index-parallel.test.js
+// ============================================================
+export async function flaggeUndIndex({ flagge, setzen, index, weltJetzt }) {
+  const vorher = !!weltJetzt();
+  const fang = () => Promise.resolve().then(index).then((v) => ({ v }), (e) => ({ e }));
+  const spekulativ = fang();
+  try { const gf = await flagge(); setzen(!!(gf && gf.aktiv)); } catch { /* boot : die Welt bleibt */ }
+  const r = !!weltJetzt() === vorher ? await spekulativ : await fang();
+  if (r.e) throw r.e;
+  return r.v;
+}

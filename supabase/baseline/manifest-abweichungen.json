@@ -1882,9 +1882,17 @@
       "tabelle:app_state_listen_wache",
       "trigger:app_state.trg_19_app_state_listen_wache"
     ],
+    "20261030311000": [
+      "funktion:sd_fiche_nur_einsatzbereich(p_ref text, f jsonb)",
+      "koerper:sd_fiche_nur_einsatzbereich(p_ref text, f jsonb)"
+    ],
     "20261030310000": [
       "funktion:stammdaten_buero_zeilen_nachziehen(p_refs text[])",
       "koerper:stammdaten_buero_zeilen_nachziehen(p_refs text[])"
+    ],
+    "20261030350000": [
+      "funktion:app_state_eigen_viele_lesen(p_keys text[])",
+      "koerper:app_state_eigen_viele_lesen(p_keys text[])"
     ],
     "20261030300000": [
       "funktion:app_state_listen_papierkorb()",
@@ -1893,6 +1901,88 @@
       "koerper:papierkorb_listen_zurueck(p_wert text, p_pfad text, p_form text, p_id_feld text, p_id text, p_roh text)",
       "spalte:papierkorb.teil",
       "trigger:app_state.trg_93_app_state_listen_papierkorb"
+    ],
+    "20261030340000": [
+      "funktion:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
+      "funktion:papierkorb_plan_einlegen(p_tag text, p_teil text, p_eintrag text, p_daten jsonb, p_bezeichnung text, p_quelle text, p_version bigint, p_bi integer)",
+      "funktion:papierkorb_plan_erste_sid(p_blk jsonb)",
+      "funktion:papierkorb_plan_grund_nachtragen()",
+      "funktion:papierkorb_plan_kasten_id(p_blk jsonb)",
+      "funktion:papierkorb_plan_monat_zu(p_tag text)",
+      "funktion:papierkorb_plan_name(p_blk jsonb)",
+      "funktion:papierkorb_plan_tag_geplant(p_tag jsonb)",
+      "funktion:papierkorb_plan_zeile_weg()",
+      "funktion:papierkorb_wiederherstellen_innen(p_id uuid)",
+      "funktion:papierkorb_wiederherstellen_listen(p_id uuid)",
+      "funktion:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
+      "koerper:papierkorb_plan_einlegen(p_tag text, p_teil text, p_eintrag text, p_daten jsonb, p_bezeichnung text, p_quelle text, p_version bigint, p_bi integer)",
+      "koerper:papierkorb_plan_erste_sid(p_blk jsonb)",
+      "koerper:papierkorb_plan_grund_nachtragen()",
+      "koerper:papierkorb_plan_kasten_id(p_blk jsonb)",
+      "koerper:papierkorb_plan_monat_zu(p_tag text)",
+      "koerper:papierkorb_plan_name(p_blk jsonb)",
+      "koerper:papierkorb_plan_tag_geplant(p_tag jsonb)",
+      "koerper:papierkorb_plan_zeile_weg()",
+      "koerper:papierkorb_wiederherstellen_innen(p_id uuid)",
+      "koerper:papierkorb_wiederherstellen_listen(p_id uuid)",
+      "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "spalte:papierkorb.bezeichnung",
+      "spalte:papierkorb.herkunft",
+      "trigger:event_log.trg_93_event_log_papierkorb_grund",
+      "trigger:plan_bloecke.trg_93_plan_bloecke_papierkorb",
+      "trigger:schichten.trg_93_schichten_papierkorb"
+    ],
+    "20261030400000": [
+      "funktion:backfill_woche_ersetzen(p_tag text, p_schichten jsonb)",
+      "koerper:backfill_woche_ersetzen(p_tag text, p_schichten jsonb)"
+    ],
+    "20261030360100": [
+      "funktion:kv_dateien_ma_urteil(p_name text)",
+      "koerper:kv_dateien_ma_urteil(p_name text)",
+      "koerper:kv_dateien_schreibbar(p_name text)"
+    ],
+    "20261030400100": [
+      "constraint:schreib_quittungen.schreib_quittungen_pkey",
+      "funktion:schreib_quittung(p_intent uuid)",
+      "funktion:schreib_quittung_setzen()",
+      "index:schreib_quittungen_pkey",
+      "index:schreib_quittungen_profil_am_idx",
+      "koerper:schreib_quittung(p_intent uuid)",
+      "koerper:schreib_quittung_setzen()",
+      "policy:schreib_quittungen.schreib_quittungen_eigene",
+      "recht:schreib_quittungen anon",
+      "recht:schreib_quittungen authenticated",
+      "recht:schreib_quittungen service_role",
+      "spalte:schreib_quittungen.am",
+      "spalte:schreib_quittungen.intent",
+      "spalte:schreib_quittungen.key",
+      "spalte:schreib_quittungen.profil",
+      "spalte:schreib_quittungen.version",
+      "tabelle:schreib_quittungen",
+      "trigger:app_state.trg_97_schreib_quittung"
+    ],
+    "20261030390000": [
+      "funktion:app_state_datei_meta(p_keys text[])",
+      "koerper:app_state_datei_meta(p_keys text[])"
+    ],
+    "20261030390100": [
+      "funktion:eventlog_stand_nachfuehren()",
+      "funktion:eventlog_stand_setzen()",
+      "koerper:eventlog_stand_nachfuehren()",
+      "koerper:eventlog_stand_setzen()",
+      "trigger:app_state.trg_39_eventlog_stand_neu",
+      "trigger:app_state.trg_39_eventlog_stand_upd",
+      "trigger:app_state.trg_39_eventlog_stand_weg"
+    ],
+    "20261030390200": [
+      "funktion:chat_faden_bilanz(p_gruppen jsonb, p_mich text, p_dedup boolean)",
+      "koerper:chat_faden_bilanz(p_gruppen jsonb, p_mich text, p_dedup boolean)"
+    ],
+    "20261030391000": [
+      "funktion:chat_ungelesen_tabellen(p_konv uuid[])",
+      "koerper:chat_ungelesen_tabellen(p_konv uuid[])"
     ]
   }
 }

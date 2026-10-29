@@ -92,12 +92,16 @@ describe("R3.3 P1 · la vague des états", () => {
     // la vague d'avant n'est plus là
     expect(app).not.toContain('sGet("state:antraege",[]),sGet("state:hinweise",{})');
     // le drapeau de lecture part avec le drapeau de démo
-    expect(app).toContain("planungBackendBereit().catch(()=>null);try{const gf=await globalDemoStatus();");
+    // 28.10.2026 · R3.5.5 EXT-27 H3 — Anker angepasst : read_from startet weiter mit der Flagge,
+    // die Flagge jetzt zusammen mit dem Index (lib/ladeplan.js#flaggeUndIndex).
+    expect(app).toContain("planungBackendBereit().catch(()=>null);const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,");
   });
 
   it("④ les parts des clefs cachées partent ensemble", () => {
     const sb = lies("src/supabase.js");
-    expect(sb).toContain("await Promise.all(liste.filter((k) => !aus[k] && eigenSchluessel(k)).map(async (k) => { const t = await eigenTeil(k, sig);");
+    // 28.10.2026 · R3.5.5 EXT-27 H4 — Anker angepasst : die Parts gehen weiter ZUSAMMEN, jetzt in EINEM Aufruf
+    // (kvEigen.js#eigenVieleLesen, Banc r355-eigen-viele-client) ; die serielle Form bleibt verboten (unten).
+    expect(sb).toContain("const offen = liste.filter((k) => !aus[k] && eigenSchluessel(k)); const teile = await eigenVieleLesen(supabase, offen,");
     expect(sb).not.toContain("for (const k of liste) if (!aus[k] && eigenSchluessel(k)) { const t = await eigenTeil(k, sig);");
   });
 });

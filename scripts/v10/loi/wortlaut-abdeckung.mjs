@@ -20,7 +20,9 @@
 
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { execSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
+import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { eintragMarken } from "../../wortlaut-registre.mjs";
 import { istEinstieg } from "../moteur/einstieg.mjs";
@@ -133,9 +135,14 @@ export function moduleOhneGesetz() {
  *  document SANS toucher au disque, ce qui permet de comparer le committe a
  *  ce que la source produirait maintenant.
  *
- *  @param {{schreiben?: boolean}} options
+ *  28.10.2026 (EXT-34) : le document SUIVI n'est plus reecrit par une course
+ *  de bancs ordinaire. `schreiben` ecrit sous os.tmpdir() ; le fichier suivi
+ *  seulement avec `erzeugen: true` (le CLI ci-dessous, donc le crochet de
+ *  commit et la chaine) ou ERZEUGEN=1. Le document est toujours rendu (`doc`).
+ *
+ *  @param {{schreiben?: boolean, erzeugen?: boolean}} options
  */
-export function kompiliere({ schreiben = true } = {}) {
+export function kompiliere({ schreiben = true, erzeugen = false } = {}) {
   const eintraege = wortlautEintraege();
   const code = zitateImCode();
   const dossiers = zitateInDossiers();
@@ -238,8 +245,13 @@ ${nurRevier.length ? nurRevier.map((e) => `${e.n} · ${e.titel}`).join("\n") : "
 |---|---|---|---|---|---|
 ${zeilen.join("\n")}
 `;
-  if (schreiben)
-    writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), doc, "utf8");
+  if (schreiben) {
+    const echt = erzeugen || process.env.ERZEUGEN === "1";
+    const ziel = echt ? join(repo, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md")
+      : join(tmpdir(), "josan-artefakte", "WORTLAUT-ABDECKUNG.md");
+    if (!echt) mkdirSync(dirname(ziel), { recursive: true });
+    writeFileSync(ziel, doc, "utf8");
+  }
   return { eintraege: eintraege.length, ohneBeweis: ohneBeweis.length,
     nurRevier: nurRevier.length, nurRevierNummern: nurRevier.map((e) => e.n),
     moduleOhneGesetz: nackt, doc };
@@ -249,7 +261,7 @@ ${zeilen.join("\n")}
 // jamais par suffixe de nom (une sonde nommee *wortlaut-abdeckung.mjs
 // declenchait ce runner au lieu de jouer sa mesure).
 if (istEinstieg(import.meta.url, process.argv[1])) {
-  const r = kompiliere();
+  const r = kompiliere({ erzeugen: true });
   console.log(`ABDECKUNG: ${r.eintraege} entrees, ${r.ohneBeweis} sans preuve, `
     + `${r.nurRevier} par revendication de Revier SEULE, `
     + `${r.moduleOhneGesetz.length} module(s) sans loi (${r.moduleOhneGesetz.join(", ") || "aucun"}).`);

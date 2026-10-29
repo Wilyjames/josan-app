@@ -1097,7 +1097,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
   // bouton du même écran l'emportait.
   const behaltenKeys = new Set(["state:dispoprofiles", "state:lohnkonfig", "state:personalakte", "state:qualis"]); const notifVorher = await notifVorherLesen();   // W2 27.10 : voir notifRueckzugNachziehen
   let anzahl = 0;
-  for (const k of STATE_KEYS) {
+  const fehlgeschlagen = []; for (const k of STATE_KEYS) { try {   // EXT-26 3.5.5 (OFFEN n°1) « atomar oder vollständig » : pas de transaction côté client ni de migration dans ce lot → le reset va JUSQU'AU BOUT ; une clé qui refuse (droit, réseau, collision) ne coupe plus la boucle au milieu (avant : suivantes pleines, ni audit ni Verlauf), elle est nommée à l'audit et au Verlauf et le geste finit en erreur qui le dit (la photo d'avant reste le retour)
     if (behaltenKeys.has(k)) {
       // gardé tel quel — mais jamais laissé à null : les vues font .filter/.map
       if ((await sGet(k, null)) == null) await sSet(k, resetDefault(k));
@@ -1145,12 +1145,12 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
         rechnungen: [], ausgaben: [], regZeit: {} });
     } else await ersetzenMitLoeschGeste(k, resetDefault(k));   // EXT-26 3.5.4 (Listen-Wache) : antraege / ln / sonstige_antraege — le vidage s'annonce (sans quoi le reset s'arrêtait à moitié)
     anzahl++;
-  }
+  } catch (e) { console.warn("[reset] " + k, e); fehlgeschlagen.push(k); } }
   const eintrag = { id: "admin-reset-" + Date.now(), aktion: "dashboards_zurueckgesetzt", wer: String(wer || "Administrator"),
     grund: g, ts: new Date().toISOString(), bereiche: anzahl, backupAm: backup.erstelltAm,
     ...(ruf ? { ruf } : {}),
     ...(behalten ? { backupBehalten: true } : {}),
-    ...(tabellenFehler ? { tabellenFehler } : {}) };   // S041-2
+    ...(tabellenFehler ? { tabellenFehler } : {}), ...(fehlgeschlagen.length ? { fehlgeschlagen } : {}) };   // S041-2 ; EXT-26 3.5.5
   // Les protocoles font partie des contenus opérationnels demandés à vider —
   // MAIS la trace de CETTE remise à zéro doit survivre : sinon l'écran d'audit
   // reste vide et plus personne ne peut dire qui a effacé quoi, ni pourquoi.
@@ -1178,7 +1178,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
       vorher: anzahl + " Bereiche mit Daten", nachher: "zurückgesetzt",
       details: { bereiche: anzahl, backup: AUTO_RESET_BACKUP_KEY,
         backupAm: backup.erstelltAm, backupBehalten: !!behalten,
-        ...(tabellenFehler ? { tabellenFehler } : {}) } });
+        ...(tabellenFehler ? { tabellenFehler } : {}), ...(fehlgeschlagen.length ? { fehlgeschlagen } : {}) } });
   } catch { /* best effort — l'entrée d'audit ci-dessus reste la preuve */ }
   // 05.09.2026, S95 (« Der Knopf »Tabellen«: was er nimmt, was er niemals
   //  nimmt ») — LA REMISE À ZÉRO DES TABLEAUX NE SONNAIT CHEZ PERSONNE.
@@ -1211,7 +1211,7 @@ export async function dashboardsZuruecksetzen({ wer, grund, rolle = null, client
       text: `${eintrag.wer} — ${eintrag.grund} · ${anzahl} Bereiche`,
       ziel: { view: "verlauf" } });
   } catch (e) { console.warn("[reset] Glocke", e); }
-  return eintrag;
+  if (fehlgeschlagen.length) throw new Error(`Zurücksetzen unvollständig: ${fehlgeschlagen.length} Bereich(e) nicht geschrieben (${fehlgeschlagen.join(", ")}). Alle anderen sind zurückgesetzt; das automatische Backup liegt vor. Bitte erneut ausführen.`); return eintrag;
 }
 
 export async function dashboardResetAudit() {

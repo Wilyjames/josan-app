@@ -3,7 +3,7 @@
 //  NE PASSE À AUCUN DES TROIS.
 //
 //  LE PAS M'EST ÉCRIT (24.10) : « Corrige LES TROIS appelants nommés —
-//  lohn/buero.js l.808, abschluss/repository.js l.267,
+//  lohn/buero.js l.810, abschluss/repository.js l.267,
 //  verlauf/repository.js l.199. Pour chacun : vérifie dans la source que la
 //  fenêtre est réellement connue au site, puis fais passer la spanne en
 //  REMPLACEMENT 1:1. Si la fenêtre n'est PAS sûrement connue pour l'un : NE le
@@ -26,7 +26,7 @@
 //  n'est pas le jour d'écriture, la borne ampute — et en silence, ce que la
 //  campagne interdit.
 //
-//  ① + ② `lohn/buero.js:808` et `abschluss/repository.js:267`. Le mois y est
+//  ① + ② `lohn/buero.js:810` et `abschluss/repository.js:267`. Le mois y est
 //     connu, c'est vrai — mais c'est le mois dont la paie PARLE, lu sur la
 //     ligne (`exportMonat(e.ref)`, lohnexport.js:151), pas le jour où le
 //     clic a eu lieu. Or la paie d'un mois ne peut pas sortir avant que le
@@ -114,7 +114,7 @@ describe("SIM5 · T10 — la spanne et les trois appelants nommés", () => {
   //  ① + ② LA CLOCHE DES DEUX CLÔTURES — le mois connu n'est pas le jour
   //  d'écriture, et c'est tout le sujet.
   // ----------------------------------------------------------
-  describe("① lohn/buero.js:808 et ② abschluss/repository.js:267 — la cloche compte à travers le temps", () => {
+  describe("① lohn/buero.js:810 et ② abschluss/repository.js:267 — la cloche compte à travers le temps", () => {
     const MONAT = "2026-09";
     // Le DATEV de SEPTEMBRE, cliqué le 5 OCTOBRE. Rien d'exotique : c'est le
     // cas NORMAL, la paie d'un mois ne sortant pas avant la fin du mois.
@@ -148,9 +148,9 @@ describe("SIM5 · T10 — la spanne et les trois appelants nommés", () => {
     });
 
     it("et les deux clôtures passent le mois NU à `glockenDateien` : aucune spanne au site", () => {
-      const buero = ligne(lies("../modules/lohn/buero.js"), 808);
+      const buero = ligne(lies("../modules/lohn/buero.js"), 810);
       const absch = ligne(lies("../modules/abschluss/repository.js"), 267);
-      for (const [nom, l] of [["lohn/buero.js:808", buero], ["abschluss/repository.js:267", absch]]) {
+      for (const [nom, l] of [["lohn/buero.js:810", buero], ["abschluss/repository.js:267", absch]]) {
         expect(l, nom + " appelle bien le Verlauf").toContain("verlaufListe(");
         expect(l, nom + " ne passe QUE le domaine — la borne y amputerait")
           .toMatch(/verlaufListe\("lohn"\)/);

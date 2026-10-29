@@ -82,8 +82,9 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
     // que ce banc garde : seul un « body{ » nu (debut de ligne ou apres « } »)
     // compte, un body descendant d une classe d etat ne compte pas.
     expect(styles).not.toMatch(/(^|\})[ \t]*body\{[^}]*overflow(-x|-y)?:hidden/m);
-    expect(styles).toMatch(/(^|[\s}])body\{max-width:100vw;overflow-x:clip\}/m);
-    expect(styles).toMatch(/(^|[\s}])html\{max-width:100vw;overflow-x:hidden\}/m);
+    // 29.10.2026, EXT-51 (APK = TWA, décision du propriétaire) : html et body portent aussi overscroll-behavior-y:none — le tirer-pour-recharger est coupé ; le reste de la règle ne change pas.
+    expect(styles).toMatch(/(^|[\s}])body\{max-width:100vw;overflow-x:clip;overscroll-behavior-y:none\}/m);
+    expect(styles).toMatch(/(^|[\s}])html\{max-width:100vw;overflow-x:hidden;overscroll-behavior-y:none\}/m);
   });
 
   it("le panneau .side est position:sticky, colle en haut, sur toute la hauteur de la fenetre, avec un z-index explicite", () => {

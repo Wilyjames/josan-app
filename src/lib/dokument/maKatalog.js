@@ -76,13 +76,28 @@ let tuerFehlt = false;
 let zuletztServer = false;
 const standardRpc = async (name, args) => (await import("../../supabase.js")).supabase.rpc(name, args);
 
+// R3.5.5 · EXT-27 · H6b (28.10.2026) — die Köpfe (ohne Argument) laufen mit dem Profil
+// (lib/maStartVorladen.js) ; der ERSTE Lesevorgang nimmt sie, höchstens 15 s alt. Gleiche
+// Lesung, nur früher : vorher wartete sie auf den Chunk dieses Moduls NACH dem Menü.
+// Banc : __tests__/r355-ma-koepfe-vorlesen.test.js
+const KOPF_FRIST_MS = 15000;
+let vorgelesen = null;   // { p, am }
+export function kopfVorlesen({ rpc = standardRpc } = {}) {
+  if (DEMO || !istTeamModus() || tuerFehlt || vorgelesen) return false;
+  const p = Promise.resolve().then(() => rpc("dokumente_wahlkoepfe_lesen")).catch((e) => ({ data: null, error: e || { message: "netz" } }));
+  vorgelesen = { p, am: Date.now() };
+  return true;
+}
+function kopfNehmen() { const v = vorgelesen; vorgelesen = null; return v && Date.now() - v.am <= KOPF_FRIST_MS ? v.p : null; }
+
 /** Les documents du Mitarbeiter, sous la forme de `dokumentAblage.liste()`. */
 export async function maDokumenteLesen({ data, person, auch = [], rpc = standardRpc } = {}) {
   const ausServer = !DEMO && istTeamModus() && !tuerFehlt
     && !ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY);
+  const vor = kopfNehmen();
   if (ausServer) {
     try {
-      const k = await rpc("dokumente_wahlkoepfe_lesen");
+      const k = (vor && await vor) || await rpc("dokumente_wahlkoepfe_lesen");
       if (k.error) { if (k.status === 404 || /PGRST202|42883/.test(String(k.error.code || ""))) tuerFehlt = true; }
       else if (k.data && Array.isArray(k.data.liste)) {
         const wurzeln = [...maRelevanteWurzeln(data, k.data.liste, person, auch)];
@@ -102,4 +117,4 @@ export async function maDokumenteLesen({ data, person, auch = [], rpc = standard
 export function maKatalogFrisch() { return zuletztServer || frischGelesen(DOKUMENTE_KEY); }
 
 /** Pour les bancs. */
-export function _maKatalogVergessen() { tuerFehlt = false; zuletztServer = false; }
+export function _maKatalogVergessen() { tuerFehlt = false; zuletztServer = false; vorgelesen = null; }

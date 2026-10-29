@@ -17,7 +17,7 @@
 // ============================================================
 import { DEMO } from "../lib/storage.js";
 import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
-import { spiegelStandSetzen } from "./quellenRegister.js";
+import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js";   // 28.10 EXT-33 A04 : le cache suit la source
 
 let konfig = null;
 let geladen = false;
@@ -66,9 +66,9 @@ function ladeKonfig() {
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
       // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
       if (istSitzungTot(error, status)) sitzungTotMelden();
-      if (error || !Array.isArray(data)) { konfig = null; return; }
+      if (error || !Array.isArray(data)) { konfigSetzen(null); return; }
       const zeile = (k) => data.find((z) => z && z.key === k);
-      konfig = (zeile("read_from") && zeile("read_from").value) || null;
+      konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);
       spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null);
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
@@ -225,7 +225,7 @@ export async function setzeReadFrom(domain, wert) {
     body: { action: "setzen", domain, wert },
   });
   if (error || (data && data.error)) throw new Error(await edgeFehler(error, data));
-  konfig = (data && data.read_from) || konfig; // effet immédiat sur CE navigateur
+  konfigSetzen((data && data.read_from) || konfig); // effet immédiat sur CE navigateur
   return konfig;
 }
 
@@ -237,4 +237,18 @@ export function dateienModus() {
   ladeKonfig();
   const w = konfig && konfig.dateien;
   return w === "dual" || w === "storage" ? w : "kv";
+}
+// 28.10.2026 · EXT-33 A04 — toute nouvelle carte `read_from` passe ici : si elle diffère de la précédente, le cache TanStack est vidé (data/queryClient.js cacheQuelle).
+function konfigSetzen(neu) { konfig = neu; cacheQuelle(neu); }
+
+/** EXT-32 (28.10.2026, audit P10/P11) — le bilan des fils de chat (boîte des
+ *  Abteilungen, badge de non-lus) calculé au SERVEUR (rpc chat_faden_bilanz,
+ *  migration 20261030390200) au lieu de rapatrier les fils entiers. Interrupteur
+ *  `read_from["chat:bilanz"] = "server"`, ÉTEINT par défaut (Koordinator #20
+ *  6479167889, point 0) : la lecture groupée d'aujourd'hui rafraîchissait aussi
+ *  le miroir hors ligne de chaque fil lu ; le bilan ne le fait pas. Allumé sur
+ *  Staging pour le retest. */
+export function chatBilanzServer() {
+  ladeKonfig();
+  return !!konfig && konfig["chat:bilanz"] === "server";
 }

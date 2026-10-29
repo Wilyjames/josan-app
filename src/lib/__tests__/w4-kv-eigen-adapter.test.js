@@ -64,9 +64,15 @@ function abfrage(tabelle = "app_state") {
   return b;
 }
 
+function rpcLauf(name, args) { return rpcAntwort(name, args); }
 function rpc(name, args) {
   DB.rpc.push([name, args]);
-  const lauf = async () => {
+  const lauf = () => rpcAntwort(name, args);
+  const p = { abortSignal() { return p; }, then(ok, nein) { return lauf().then(ok, nein); } };
+  return p;
+}
+async function rpcAntwort(name, args) {
+  {
     if (DB.ohneRpc) return { data: null, status: 404, error: { code: "PGRST202", message: "not found" } };
     if (name === "app_state_eigen_lesen") {
       const r = DB.rows.get(args.p_key);
@@ -74,6 +80,13 @@ function rpc(name, args) {
       const v = JSON.parse(r.value);
       const teil = { ...v, anfragen: (v.anfragen || []).filter((a) => a.maId === "ma-1") };
       return { data: { value: JSON.stringify(teil), version: r.version }, error: null, status: 200 };
+    }
+    // 28.10.2026 · R3.5.5 EXT-27 H4 : le serveur a la porte groupée (20261030350000) — elle rend, clé par clé,
+    // exactement app_state_eigen_lesen ; le double la compose donc à partir de la même réponse.
+    if (name === "app_state_eigen_viele_lesen") {
+      const aus = {};
+      for (const k of args.p_keys) { const { data } = await rpcLauf("app_state_eigen_lesen", { p_key: k }); aus[k] = data; }
+      return { data: aus, error: null, status: 200 };
     }
     if (name === "app_state_eigen_schreiben") {
       const r = DB.rows.get(args.p_key);
@@ -87,9 +100,7 @@ function rpc(name, args) {
       return { data: { version: r.version }, error: null, status: 200 };
     }
     return { data: null, status: 404, error: { code: "PGRST202", message: "not found" } };
-  };
-  const p = { abortSignal() { return p; }, then(ok, nein) { return lauf().then(ok, nein); } };
-  return p;
+  }
 }
 
 vi.mock("@supabase/supabase-js", () => ({
@@ -180,7 +191,9 @@ describe("W4 — la part du Mitarbeiter par la porte du magasin", () => {
     const o = await S.sGetViele([FUEL, "state:qualis"], null);   // r35 : state:material a désormais une part
     expect(o[FUEL].anfragen.map((a) => a.id)).toEqual(["a1"]);
     expect(o["state:qualis"]).toEqual({ inventar: [] });
-    expect(ohneTuer(DB.rpc).map(([n, a]) => [n, a.p_key])).toEqual([["app_state_eigen_lesen", FUEL]]);   // train-r35 28.10.2026 : r35-perf (la porte groupée, hors compte) × lohn-perf (state:qualis), les deux gardés
+    // 28.10.2026 · R3.5.5 EXT-27 H4 — Zusicherung angepasst : die gruppierte Lesung fragt die Part weiter GENAU
+    // EINMAL, jetzt über die Bündel-Tür (je Schlüssel die Antwort von app_state_eigen_lesen) ; Ergebnis oben unverändert.
+    expect(ohneTuer(DB.rpc).map(([n, a]) => [n, a.p_keys || a.p_key])).toEqual([["app_state_eigen_viele_lesen", [FUEL]]]);   // train-r35 28.10.2026 : r35-perf (la porte groupée, hors compte) × lohn-perf (state:qualis), les deux gardés
     expect(tuerVersuche()).toBeLessThanOrEqual(1);
   });
 

@@ -13,10 +13,10 @@
 //  Mode DÉMO : backend 'kv' EN MÉMOIRE (sGet/sSet → MEM), seedé par
 //  seedeDemoChat(data) — même convention que le Sakra-Kanal (ln/kanalRepository).
 // ============================================================
-import { sGet, sGetViele, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sGetViele, sSet, DEMO, seriellesRepository, sChatBilanz } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js"; import { imFlugLesen } from "../../lib/imFlug.js";
 import { queryClient } from "../../data/queryClient.js";
-import { backendFuer } from "../../data/backendFlag.js";
+import { backendFuer, chatBilanzServer } from "../../data/backendFlag.js";
 import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKonvId,
   darfSenden, konvArchiviert, nachrichtLeer,
   // 04.09.2026 — ronde ABC : l'écran Dispo du fil de Schicht (S61).
@@ -1295,7 +1295,7 @@ const _chatRepositoryRoh = {
     const imIndex = new Set(index);
     const out = []; const zuLesen = kandidaten.filter((k) => { const t = abteilungAusKonvId(k); return !!t && ids.has(t.abteilungId); });
     // 26.10.2026 · W2 P10 — UNE lecture groupée (`sGetViele` : 60 clefs par aller, seules les clefs qui EXISTENT reviennent) au lieu d'un `sGet` en série par candidat (870 pour la direction, 7 fils réels) ; versions, miroir et file d'attente restent ceux de `sGet`, et le repli clef par clef garde l'ancien isolement.
-    let gelesen; try { gelesen = await sGetViele(zuLesen.map(CHAT_KONV_KEY), null); } catch { gelesen = {}; for (const k of zuLesen) { try { gelesen[CHAT_KONV_KEY(k)] = await sGet(CHAT_KONV_KEY(k), null); } catch { gelesen[CHAT_KONV_KEY(k)] = null; } } }
+    if (chatBilanzServer()) { const fertig = await posteingangAusBilanz({ zuLesen, imIndex, konflikte, michId, drole }); if (fertig) return fertig; } let gelesen; try { gelesen = await sGetViele(zuLesen.map(CHAT_KONV_KEY), null); } catch { gelesen = {}; for (const k of zuLesen) { try { gelesen[CHAT_KONV_KEY(k)] = await sGet(CHAT_KONV_KEY(k), null); } catch { gelesen[CHAT_KONV_KEY(k)] = null; } } }   // EXT-32 P10 (interrupteur, éteint par défaut) : le bilan au serveur, voir la fin du fichier
     for (const konvId of zuLesen) {
       const t = abteilungAusKonvId(konvId);
       const store = gelesen[CHAT_KONV_KEY(konvId)] ?? null;
@@ -1550,4 +1550,104 @@ function maByNameSafe(data, name) {
   // troisième fois. Même règle ici, sans rien élargir d'autre.
   const list = (data && data.stammdaten && data.stammdaten.mitarbeiter) || [];
   return list.find((m) => m && gleicherName(m.name, name)) || null;
+}
+
+// ============================================================
+//  EXT-32 · 28.10.2026 — Audit 26.10 P10/P11 : LE BILAN AU SERVEUR.
+//  Derrière `chatBilanzServer()` (read_from["chat:bilanz"] = "server",
+//  ÉTEINT par défaut) : le compte, le non-lu, la dernière ligne et l'archive
+//  d'un fil viennent de `chat_faden_bilanz` (SECURITY INVOKER, même RLS qu'un
+//  GET) au lieu du fil entier. Un groupe que le serveur ne peut pas juger
+//  (`null` de sChatBilanz) se lit comme avant ; un appel tombé = tout comme
+//  avant. Écart nommé : un `messages` corrompu (non-tableau) compte 0 au badge
+//  (il comptait les caractères d'une chaîne).
+// ============================================================
+/** P11 — `{ konvId: ungelesen }` des fils dont le serveur a rendu le bilan
+ *  (fil + fragments de chantier, fusionnés comme `zusammenLegen`), ou `null`. */
+export async function chatUngelesenServer(konvIds, michId = null) {
+  const ids = [...new Set((konvIds || []).filter(Boolean))];
+  if (!ids.length) return {};
+  const gruppen = await Promise.all(ids.map((id) => fadenIds(id)));
+  const b = await sChatBilanz(gruppen.map((g) => g.map(CHAT_KONV_KEY)), michId || null, true);
+  if (!b) return null;
+  const aus = {};
+  ids.forEach((id, i) => { if (b[i]) aus[id] = b[i].ungelesen; });
+  return aus;
+}
+/** P10 — la boîte des Abteilungen à partir des bilans : mêmes champs, même
+ *  ordre, même réparation de l'index que la lecture des fils entiers
+ *  (`abteilungPosteingang`). `null` = le serveur ne sait pas : lecture d'avant. */
+async function posteingangAusBilanz({ zuLesen, imIndex, konflikte, michId, drole }) {
+  const b = await sChatBilanz(zuLesen.map((k) => [CHAT_KONV_KEY(k)]), michId ?? null, false);
+  if (!b) return null;
+  const offen = zuLesen.filter((_, i) => !b[i]);
+  let gelesen = {};
+  if (offen.length) { try { gelesen = await sGetViele(offen.map(CHAT_KONV_KEY), null); } catch { gelesen = {}; for (const k of offen) { try { gelesen[CHAT_KONV_KEY(k)] = await sGet(CHAT_KONV_KEY(k), null); } catch { gelesen[CHAT_KONV_KEY(k)] = null; } } } }
+  const out = [];
+  for (const [i, konvId] of zuLesen.entries()) {
+    const t = abteilungAusKonvId(konvId);
+    let z;
+    if (b[i]) {
+      if (!b[i].anzahl) continue;
+      z = { anzahl: b[i].anzahl, ungelesen: b[i].ungelesen, letzte: b[i].letzte || {}, archiviertAm: b[i].archiviertAm, archiviertVon: b[i].archiviertVon,
+        vonMa: b[i].vonMa.find((m) => m && clean(m.vonName) && m.vonName !== "—") || null };
+    } else {
+      const store = gelesen[CHAT_KONV_KEY(konvId)] ?? null;
+      const messages = (store && Array.isArray(store.messages) ? store.messages : []).filter(Boolean);
+      if (!messages.length) continue;
+      const bilanz = chatBilanz({ messages }, michId);
+      z = { anzahl: messages.length, ungelesen: (bilanz && bilanz.ungelesen) || 0, letzte: messages[messages.length - 1], archiviertAm: store.archiviertAm, archiviertVon: store.archiviertVon,
+        vonMa: [...messages].reverse().find((m) => m && !m.vonRolle && clean(m.vonName) && m.vonName !== "—") || null };
+    }
+    // n°442 / Gate Sweep ⑨ — la réparation de l'index au passage, et elle se dit (voir `abteilungPosteingang`).
+    if (!imIndex.has(konvId) && !abteilungChatRolleFehler(drole, t.abteilungId)) {
+      imIndex.add(konvId);
+      const repariert = await chatIndexEintragen(konvId);
+      if (repariert && repariert.neu) {
+        try {
+          await logEreignis({ domaene: "chat", aktion: "chatindex_repariert", ref: konvId, vorher: "fehlt", nachher: "im Index",
+            details: { konvId, abteilung: t.abteilung || null } });
+        } catch (e) { console.warn("[chat] Verlauf", e); }
+      }
+    }
+    const letzte = z.letzte;
+    out.push({
+      konvId, abteilungId: t.abteilungId, abteilung: t.abteilung,
+      wer: clean(z.vonMa && z.vonMa.vonName) || t.werSlug, maId: (z.vonMa && z.vonMa.vonId) || null,
+      anzahl: z.anzahl, ungelesen: z.ungelesen || 0,
+      letzteTs: letzte.ts || null, letzterText: clean(letzte.text).slice(0, 160),
+      letzterVon: clean(letzte.vonName) || clean(letzte.vonRolle) || "", vomBuero: !!letzte.vonRolle,
+      archiviert: !!z.archiviertAm, archiviertAm: z.archiviertAm || null, archiviertVon: z.archiviertVon || null,
+      namensKonflikt: konflikte.get(t.werSlug) || null,
+    });
+  }
+  out.sort((a, b2) => String(b2.letzteTs || "").localeCompare(String(a.letzteTs || "")));
+  return out;
+}
+
+// ============================================================
+//  EXT-38 · 28.10.2026 — Audit 26.10 P11, CÔTÉ `tables` : le badge de N fils
+//  en UNE requête (`chat_ungelesen_tabellen`, 20261030391000, SECURITY INVOKER,
+//  même RLS que les deux requêtes de `tables.bilanz`). Derrière le même
+//  interrupteur que le volet KV (`chatBilanzServer()`, ÉTEINT par défaut).
+//  Un fil sans uuid tables n'est pas rendu (l'appelant lit comme avant, par
+//  `bilanz`, qui retombe au KV) ; un appel tombé jette (l'appelant lit comme avant).
+// ============================================================
+/** P11 tables — `{ konvId: ungelesen }` des fils résolus en uuid. */
+export async function chatUngelesenTables(konvIds) {
+  const ids = [...new Set((konvIds || []).filter(Boolean))];
+  if (!ids.length) return {};
+  const kids = await Promise.all(ids.map((id) => konvUuid(id)));
+  const supabase = await sb();
+  const { data: auth } = await supabase.auth.getSession();
+  const uid = auth && auth.session && auth.session.user && auth.session.user.id;
+  const aus = {}, jeUuid = new Map();
+  ids.forEach((id, i) => { if (kids[i]) { if (!uid) aus[id] = 0; else jeUuid.set(kids[i], [...(jeUuid.get(kids[i]) || []), id]); } });   // sans session : 0, comme `bilanz`
+  const uuids = [...jeUuid.keys()];
+  for (let i = 0; i < uuids.length; i += 200) {
+    const { data, error } = await supabase.rpc("chat_ungelesen_tabellen", { p_konv: uuids.slice(i, i + 200) });
+    if (error) throw new Error("chat_ungelesen_tabellen: " + error.message);
+    for (const z of data || []) for (const id of jeUuid.get(z.konversation_id) || []) aus[id] = z.ungelesen || 0;
+  }
+  return aus;
 }
