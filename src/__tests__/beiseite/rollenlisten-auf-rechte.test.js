@@ -149,6 +149,16 @@ describe("⑥ Anträge — entscheiden, sehen, zählen (antraege/logic.js, App.j
     for (const [d, soll] of [["einsatzleiter", true], ["teamleiter", true], ["chefin", true], ["master", true], ["lohn", false], ["verwaltung", false]])
       expect(kannBearbeiten(d, "tausch"), d).toBe(soll);
   });
+  it("PRÜFER-5 (6493128529) : master ohne Recht → kein Knopf ; kein fester master/chefin/teamleiter-Durchgriff mehr bei bekannten Typen", () => {
+    nur("antraege.vorschuss_entscheiden", ["geschaeftsfuehrung"]);
+    expect(kannBearbeiten("master", "vorschuss")).toBe(false);
+    nur("sonder.antrag_tausch", ["einsatzleiter"]);
+    expect(kannBearbeiten("master", "tausch")).toBe(false);
+    expect(kannBearbeiten("chefin", "tausch")).toBe(false);
+    expect(kannBearbeiten("teamleiter", "tausch")).toBe(false);
+    nur("sonder.antrag_urlaub", ["lohn"]);
+    expect(kannBearbeiten("master", "urlaub")).toBe(false);
+  });
   it("Tausch : die Tabelle entscheidet", () => {
     nur("sonder.antrag_tausch", ["administrator", "verwaltung"]);
     expect(kannBearbeiten("verwaltung", "tausch")).toBe(true);
