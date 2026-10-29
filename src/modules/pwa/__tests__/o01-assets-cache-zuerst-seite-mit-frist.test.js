@@ -10,6 +10,8 @@ import path from "node:path";
 import process from "node:process";
 
 const SW = fs.readFileSync(path.resolve(process.cwd(), "public/sw.js"), "utf8");
+// 29.10.2026 · K4 (Shard 7, r356) : l'échéance est LUE dans le sw.js livré (3500 → 1500, K3-WARM) — les instants restent relatifs à elle.
+const FRIST = Number((SW.match(/const NETZ_FRIST_MS\s*=\s*(\d+)/) || [])[1]);
 const HERKUNFT = "https://josan-cockpit.de";
 const abs = (u) => new URL(String(u), HERKUNFT + "/").href;
 const CACHE = "josan-cockpit-v2";
@@ -120,7 +122,8 @@ describe("O01 · page : réseau d'abord avec échéance", () => {
     const p = sw.holen(anfrage("/"));
     let fertig = null;
     p.then((r) => { fertig = r; });
-    await vi.advanceTimersByTimeAsync(3000);
+    expect(FRIST, "échéance lue dans sw.js").toBeGreaterThan(500);
+    await vi.advanceTimersByTimeAsync(FRIST - 500);
     expect(fertig, "avant l'échéance on attend encore le réseau").toBeNull();
     await vi.advanceTimersByTimeAsync(600);
     expect(fertig && fertig.koerper, "après l'échéance : la copie").toBe("alt");
