@@ -1,4 +1,4 @@
-# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 17:35Z
+# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 18:05Z
 
 Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
 Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
@@ -97,7 +97,9 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 - Bei GRÜN geht der Zweig **direkt an den Deploy**. Es ist ein reiner Skript-Zweig, kein Train.
 - **Fortschritt (Entscheid des Inhabers je Gruppe in der Deploy-Sitzung):**
   - **Gruppe 1, Unterkunft, 7 Domänen:** Staging grün, **Prod 17:12Z**. Parität 0, form_fehlt 0, rp 1832, 15 Rollen EXIT 0. Lesen bleibt kv.
-  - **Gruppe 2, Fahrgemeinschaft, 6 Domänen:** liegt beim Inhaber. Staging 89 Einträge, Prod leer.
+  - **Gruppe 2, Fahrgemeinschaft, 6 Domänen:** Staging (89 Einträge) und **Prod 17:40Z** (alle leer). Parität 0, 15/15 sauber.
+  - **Gruppe 3, statistik_qm, 11 Domänen:** liegt beim Inhaber. Vorschlag des Deploy: Staging ganz, Prod nur 10 Domänen ohne `nichtkonformitaeten`, weil der Prod-Wert `{}` als unlesbar zählt.
+  - **Fix dazu:** K4-KV4-LEER `fix/kv4-leeres-objekt` @ `284098b66`. Neue Migration, ohne die eingespielten anzufassen. **Bei PRÜFER-24.** Nicht in r359. Ein eigener Deploy-Schritt nach r359, danach nichtkonformitaeten auf Prod.
 - **Ablauf je Gruppe:**
   1. Staging: einschalten, füllen (`kv4`), Parität selbst messen, Smoke.
   2. Prod mit OK des Inhabers.
@@ -106,7 +108,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 
 ### 4.2 r359: Train `ext/train-r359`
 - Gebaut von **K3-TRAIN** `session_01CJuqpnFd78jBSpgRSMcQH9`, auf Basis `a87aea4a3`. Er merged nur Zweige mit GRÜN.
-- **Kopf `12ea0245c`** (17:05Z): boot-dokumente-einmal, notif-werkzeuge-aus, egress-notifv2-conf2, D2 `4a3769a0ad`, dazu LIENS über den Generator nachgezogen. Shards 1–4 grün (K3-SHARD-E/F und Gegenlauf beim Koordinator). 5–8 laufen bei K4-SHARD-G/H und beim Koordinator. Train-Urteil durch **PRÜFER-22**.
+- **Kopf `401d07651`** (17:33Z): auf `12ea0245c` kommt der Register-Commit `echtzeitKarte.js`. Der Grund war Befund C aus Shard 5: `w2-datenschicht` P04, die Karte nach D2 (`["akten"]` statt `["ln"]`). Gegenlauf 8/8 beim Koordinator: nur dieser Befund. Die harmonie-Roten bei K4 kamen vom shallow Checkout. **Train-Urteil bei PRÜFER-22**, mit dem Auftrag nachzuweisen, dass die LN-Ansichten bei einer Dokument-Änderung frisch bleiben.
 - **Zeitplan:** alle GRÜN bis 17:00Z, Train 17:15Z, 8 Shards bis 17:40Z, danach Prüfer-Urteil zum Train, Staging und 16 Rollen.
 - **Entscheid des Inhabers:** r359 geht **zwischen zwei F2-Gruppen** nach Prod, etwa 18:30Z. Der Deploy schließt die laufende Gruppe ab und macht dann r359 (Staging, dann Prod mit OK). Danach läuft F2 weiter.
 
@@ -115,7 +117,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 | `fix/boot-dokumente-einmal` | `43137860a` | K3-BOOT-DOKU (archiviert) | **GRÜN** PRÜFER-20. Köpfe-Stand fragt zuerst `sKopf` (56 B), bei gleicher Version kein RPC (vorher 3,88 MB je Invalidierung, auch im Leerlauf). |
 | `fix/notif-werkzeuge-aus` | `37f53326f` | K4-NOTIF-WERKZEUGE | **GRÜN** PRÜFER-22. Enthält eine geänderte **Edge Function `backfill`**. Ihr Rollout ist ein **eigener Deploy-Schritt mit eigenem OK**. |
 | `fix/egress-notifv2-conf2` | `76beca142` | K4-EGRESS-NOTIF-2 | **GRÜN** PRÜFER-22, im Train. `sGetViele` nutzte `VERSIONS_GEPRUEFT` nicht. |
-| `fix/storage-abmelden-leeren` | `b91179037` | K3-STORAGE-ABMELDEN `session_01CJuqpkyoqAbQqRwvEFuBoy` | Delta 2: `76beca142` gemergt, `kontoGen` auch in `sGetViele`, Bank P7/P7b. **Bei PRÜFER-21.** Bei GRÜN in den Train, danach die Shards neu. |
+| `fix/storage-abmelden-leeren` | `b91179037` | K3-STORAGE-ABMELDEN `session_01CJuqpkyoqAbQqRwvEFuBoy` | Delta 2: `76beca142` gemergt, `kontoGen` auch in `sGetViele`, Bank P7/P7b. **Bei PRÜFER-21** seit 17:11Z. Frist 18:20Z. Bei GRÜN in den Train, danach alle 8 Shards neu, mit `--unshallow`. |
 | `fix/egress-dokumente-koepfe` | `4a3769a0ad` | K3-SCHALTER-D2 `session_01CJuqpoJYWYnRHonVWTPzqh` | **GRÜN** PRÜFER-20 (Delta: `vollesDokument` für Senden + Gesten-Bank von K3-HELFER-D2, archiviert), im Train. |
 | `fix/tout-feinschliff` | `00a5bad51` (nur lokal) | K3-TOUT-2 `session_01CJuqpnCjUNAG4DjRmhx6Lw` | Fertig (Bank 4 rot → 7/7 grün), **pusht nur mit OK des Inhabers in SEINER Sitzung**. Ohne dieses OK → r360. |
 
@@ -124,7 +126,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
   - `fix/kv-spiegel-f2-domaenen` `9da5cb918`: **GRÜN** PRÜFER-23, beim Deploy.
   - `fix/egress-messung-einzelliste` `b4721c8f7`: **GRÜN** PRÜFER-24. `egress-messung.mjs` schreibt je Anfrage Methode, Pfad, key/select, Bytes und t-rel, ohne Header und Tokens.
   - `fix/verlauf-trocken-distinct` `806cbe167`: **GRÜN** PRÜFER-23. Der Trockenlauf zählt doppelte KV-Einträge je Vorkommen (273 gegen 185 angewendet). Das Anwenden war richtig.
-- `fix/perf-boot-messung` (K4-PERF-MESSUNG): 3 Läufe × 16 Rollen × Desktop/390 px. Nur Doku und Messhülle.
+- `fix/perf-boot-messung` @ `1e624bddc` (K4-PERF-MESSUNG): RENDU, lokal und ohne fremde Last. 15 von 16 Rollen liegen im Median unter 5 s, nur `mitarbeiter` auf 390 px misst 5,1 s. **Noch ohne Prüfer.** Gegenüber dem Inhaber nicht als Prod-Wert darstellen.
 
 ### 4.3 Prüfer
 | Prüfer | Konto | Sitzung | Gerade |
