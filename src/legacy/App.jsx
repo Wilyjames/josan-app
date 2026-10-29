@@ -19366,7 +19366,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             aria-expanded={verbundenFuerMa===m.id}
             title={tt("Alles, was mit dieser Person verbunden ist")}
             onClick={()=>setVerbundenFuerMa((x)=>x===m.id?"":m.id)}>🔗</button></td>
-          <td><button className="edp-del" onClick={()=>del(i)} disabled={!maDarf}>{tt("×")}</button></td></tr>,
+          <td><button className="edp-del" onClick={()=>del(i)} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""}>{tt("×")}</button></td></tr>,
           verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
             <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
               <VerbundenPanel ergebnis={verbundenFuer({art:"person",name:clean(m.name)},verbundenWelt,{profil:drole})}/>
