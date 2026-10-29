@@ -10,7 +10,7 @@ export { useSonstigeAntraege } from "./hooks.js";
 export { sonstigeAntraegeRepository, sonstigeBackend, seedeDemoSonstigeAntraege, SONSTIGE_KEY } from "./repository.js";
 export {
   ANTRAG_TYP, ANTRAG_STATUS, typInfo, statusInfo,
-  zustaendigFuer, kannBearbeiten, antraegeFuer, antragFehler, antraegeVon, offeneAnzahl,
+  zustaendigFuer, kannBearbeiten, nurUrlaubKrank, siehtAltAntrag, antraegeFuer, antragFehler, antraegeVon, offeneAnzahl,
   schichtStartIso, puenktlichkeit, puenktlichkeitInfo, schonEingecheckt,
   // 11.08 : l'echange qui ECRIT dans le plan — pur, donc testable.
   tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, naechsteFaelligkeit,

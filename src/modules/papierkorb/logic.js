@@ -23,12 +23,12 @@
 // ============================================================
 import { hatRecht } from "../../lib/rechte.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
-import { ROLLE_ZU_DROLE } from "../../lib/rechteSpeicher.js";
+import { ROLLE_ZU_DROLE, rechtOderStandard } from "../../lib/rechteSpeicher.js";
 
 const VOLL = ["master", "chefin"];
 
 export const darfPapierkorbLesen = (drole) =>
-  hatRecht("sonder.vollzugriff", drole, VOLL) || (drole === "verwaltung" && hatRecht("schreiben.dateien", drole));
+  hatRecht("sonder.vollzugriff", drole, VOLL) || (rechtOderStandard("sonder.papierkorb_lesen", drole, ["master", "verwaltung"]) && hatRecht("schreiben.dateien", drole));   // Koordinator #36 6493013719 (A5) : Recht statt Rolle, wie papierkorb_darf_lesen (20261031097010)
 
 export const darfPapierkorbWiederherstellen = (drole) =>
   hatRecht("sonder.vollzugriff", drole, VOLL) && hatRecht("schreiben.dateien", drole);

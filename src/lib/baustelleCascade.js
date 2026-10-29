@@ -2028,7 +2028,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
     // et ces avis y restaient ouverts pour toujours. Le retrait passe par la
     // façade : en `tables`, glocke_zurueckziehen chez tous les destinataires ; en
     // `kv`, la copie est déjà purgée et le retrait n'y trouve plus rien.
-    const notifWeg = notifRemoved.map((n) => n && n.id).filter(Boolean);
+    const notifWeg = [...new Set([...notifRemoved.map((n) => n && n.id), ...((await import("../data/backendFlag.js")).kvAus("notifications") && !istGlobalDemo() ? ((await (await import("../modules/notifications/repository.js")).notificationsRepository.meldungenVomTyp()) || []).filter((n) => { const z = n && n.ziel || {}; return enthaeltBaustelle([n && n.titel, n && n.text].join(" "), plan) || istEntfernteRef(z.weekTag, z.bi ?? z.block, plan); }).map((n) => n && n.id) : [])].filter(Boolean))];   // E 29.10 : unter kvAus auch die Glocken nur in der Tabelle
     if (notifWeg.length && !istGlobalDemo()) {
       const { notificationsRepository } = await import("../modules/notifications/repository.js");
       await notificationsRepository.zurueckziehenAlle(notifWeg);

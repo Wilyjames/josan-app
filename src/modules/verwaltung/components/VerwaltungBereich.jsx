@@ -11,7 +11,7 @@
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
@@ -2732,8 +2732,8 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       toast && toast(tt("PSA-Artikel entfernt — im Papierkorb"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  const bestSpeichern = async () => {
-    try { await vw.psaBestellungSpeichern({ ...bestForm, betrag: zahl(bestForm.betrag) }); toast && toast("✓ " + tt("Bestellung gespeichert")); setBestForm(null); }
+  const bestRufRef = useRef(null); const bestSpeichern = async () => {   // 29.10.2026 · K4-PLUS — la clef de cet envoi (D-IDEM, forme (a), comme `psaRuf`) : frappée au premier clic, gardée jusqu'au succès ; un double clic ou un nouvel essai repart avec la MÊME clef
+    try { await vw.psaBestellungSpeichern({ ...bestForm, betrag: zahl(bestForm.betrag), clientRequestId: bestForm.id ? null : (bestRufRef.current = bestRufRef.current || neuerRuf()) }); bestRufRef.current = null; toast && toast("✓ " + tt("Bestellung gespeichert")); setBestForm(null); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestLiefern = async (b) => {
@@ -3042,7 +3042,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   // `drole` reste acceptée et prioritaire, pour le jour où elle arrivera et
   // pour les bancs de rendu.
   const rolle = clean(drole) || clean((verlaufAkteur() || {}).rolle) || "";
-  const darfRueckweg = VERWALTUNG_RUECKWEG_ROLLEN.includes(rolle);
+  const darfRueckweg = rechtOderStandard("sonder.verwaltung_rueckweg", rolle, VERWALTUNG_RUECKWEG_ROLLEN);   // K3-FIX-BEISEITE 29.10 : dasselbe Recht wie die Tür (verwaltung/repository.js:281)
   // 04.09.2026 — le Mitarbeiter ouvert de l'onglet « Bestätigungen ».
   const [akteMaId, setAkteMaId] = useState("");
   // N3 : la cible vient de la coque (loupe, adresse, Retour). Un id vide

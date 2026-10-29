@@ -73,7 +73,10 @@ describe("R3.5 · planFolger seulement avec le droit d'écrire le plan", () => {
   it("④ les profils sans plan.write", () => {
     tabelle();
     const ohne = ALLE_PROFILE.filter((p) => !darfPlanFolgen(p)).sort();
-    expect(ohne).toEqual(["fahrgemeinschaft", "lohn", "mitarbeiter", "projektmanager", "qm", "statistiker", "unterkunft", "verwaltung"].filter((p) => ALLE_PROFILE.includes(p)).sort());
+    // K4-LESEN-DOKU · 29.10.2026 : darfPlanFolgen verlangt auch schreiben.dateien (der Durchgang schreibt unter
+    // « dateien ») ; diese Tabelle sät das Recht nicht, also urteilt der Code-Standard — material hat plan.write,
+    // aber nicht « dateien » (wie in Prod, Abzug 85caef48e) : ein Leser, der nie schreiben konnte.
+    expect(ohne).toEqual(["fahrgemeinschaft", "lohn", "material", "mitarbeiter", "projektmanager", "qm", "statistiker", "unterkunft", "verwaltung"].filter((p) => ALLE_PROFILE.includes(p)).sort());
     expect(Object.keys(DROLE_ZU_ROLLE).length).toBeGreaterThan(10);
     expect(darfPlanFolgen(""), "profil inconnu : comme avant").toBe(true);
     setRechteZeilen(null);

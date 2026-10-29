@@ -14,8 +14,8 @@
 import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { C } from "../styles.js";
-import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden } from "../lib/storage.js";
-import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, haltZeile, schluesselText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
+import { ausstehendeSchreibungen, ausstandSenden, ausstandBeimStart, ausstandBestaetigen, ausstandVerwerfen, ausstehendeFremdeKonten, aufSchreiben, modus, teilAbgelehnteSchreibungen, teilErneutSenden, beiseiteGelegteSchreibungen, beiseiteGesehen } from "../lib/storage.js";
+import { MA_ANSICHT_SPERRWORT } from "../lib/roles.js"; import { haltGrundSatz, haltZeile, schluesselText, kopierText } from "../lib/kollisionsText.js"; // 14.10.2026 : le bandeau dit POURQUOI une saisie attend (collision, refus) ; la session morte ne retient plus
 // 05.09.2026 · S33 bord (2) — la MÊME leçon que le n°166, un cran plus haut :
 // ce que la session précédente a laissé à moitié ne se rattrape que si
 // quelqu'un le rouvre. La file d'écritures a ce bandeau depuis le n°166 ; la
@@ -113,7 +113,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   // r35 (27.10.2026) : une saisie d'une clé « à part » refusée au rejeu reste dans la file et se DIT
   // (storage.js, fin du fichier : teil_verweigert) — même en ligne, avec « Erneut versuchen ».
   const [teilAb, setTeilAb] = useState(() => { try { return teilAbgelehnteSchreibungen(); } catch { return []; } });
-  const teilZaehlen = () => { try { setTeilAb(teilAbgelehnteSchreibungen()); } catch { /* file illisible */ } };
+  const [beiseite, setBeiseite] = useState(() => { try { return beiseiteGelegteSchreibungen(); } catch { return []; } }); const teilZaehlen = () => { try { setTeilAb(teilAbgelehnteSchreibungen()); setBeiseite(beiseiteGelegteSchreibungen()); } catch { /* file illisible */ } };   // K3-FIX-BEISEITE 29.10 : la mise de côté automatique (refus de droit) se DIT, une fois par entrée
   // Le motif est nommé UNE fois, pour les trois gestes (rejeu automatique,
   // « Prüfen & senden ») — voir le pavé S41 plus bas ; déclaré avant l'effet
   // qui s'en sert.
@@ -238,7 +238,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
         onClick={() => { teilErneutSenden().catch((e) => console.warn("[warteschlange] erneut", e)).finally(teilZaehlen); }}>
         {tt("Erneut versuchen")}</button>
     </div>) : null;
-  const r35Hinweis = (fehltHinweis || teilHinweis) ? <>{teilHinweis}{fehltHinweis}</> : null;
+  const beiseiteKopieren = () => { const text = kopierText(beiseite); try { const p = navigator.clipboard && navigator.clipboard.writeText(text); if (p && p.then) p.then(() => setMeldung(tt("Kopiert — in eine Nachricht einfügen, damit nichts verloren geht.")), () => setMeldung(tt("Kopieren nicht möglich"))); else setMeldung(tt("Kopieren nicht möglich")); } catch { setMeldung(tt("Kopieren nicht möglich")); } }; const beiseiteHinweis = beiseite.length > 0 ? (<div className="off-leiste no-print" role="alert" data-testid="beiseite-hinweis" style={{ background: C.amber }}><span className="off-punkt" /><b>{beiseite.length} {beiseite.length === 1 ? tt("Eingabe vom Server abgelehnt") : tt("Eingaben vom Server abgelehnt")}</b><span>{beiseite.map((x) => schluesselText(x.key).text).join(", ")} — {tt("keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts.")}</span><button className="off-btn" onClick={beiseiteKopieren}>{tt("Kopieren")}</button><button className="off-btn" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { for (const x of beiseite) beiseiteGesehen(x.key); teilZaehlen(); }}>{tt("Verstanden")}</button>{meldung && <span className="off-wartend" role="status">{meldung}</span>}</div>) : null; const r35Hinweis = (fehltHinweis || teilHinweis || beiseiteHinweis) ? <>{beiseiteHinweis}{teilHinweis}{fehltHinweis}</> : null;
   if (r35Hinweis && online && !offen && !fremd.length) return r35Hinweis;   // r35 : « Quelle fehlt » et la saisie refusée passent avant le silence
   if (online && !offen && !fremd.length) return null;
   // ============================================================

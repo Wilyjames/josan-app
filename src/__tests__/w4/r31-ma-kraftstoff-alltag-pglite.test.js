@@ -73,6 +73,17 @@ beforeAll(async () => {
 afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) await G.db.close(); });
 
 const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+// 29.10.2026 · K4-ALTZWEIGE (Koordinator #43 6494041611) — depuis P20 (fc76d0401) le
+// semis arrive par import() au premier passage : on attend l'ÉVÉNEMENT (la pièce
+// du MA au registre), 10 s au plus, au lieu d'une seconde fixe. Sans passage de
+// la Nachführung, rien n'arrive et l'assertion plus bas reste rouge.
+const registerHat = async (muster, maxMs = 10000) => {
+  const ende = Date.now() + maxMs;
+  while (Date.now() < ende) {
+    if (muster.test(JSON.stringify(await voll("state:dokumentregister")))) return;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+};
 
 describe("R3.1 · MA Kraftstoff-Alltag : Anfrage → Beleg mit Foto → Zuordnung = 0 réponse >= 400", () => {
   it("le geste entier ne prend aucun refus, et le registre reçoit la pièce du MA", async () => {
@@ -89,6 +100,7 @@ describe("R3.1 · MA Kraftstoff-Alltag : Anfrage → Beleg mit Foto → Zuordnun
       await KS.belegEinreichen({ maId: "ma-1", transaktionId: "t1", dateiId: "file:r31-beleg", belegBetrag: 38,
         baustellen: ["B-1"] });
       await ruhe();
+      await registerHat(/r31-beleg/);
     } finally { stop(); }
     const fehler = G.protokoll.filter((p) => p.status >= 400);
     expect(fehler, JSON.stringify(fehler)).toEqual([]);
