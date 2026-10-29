@@ -88,7 +88,8 @@ describe("K4-PLUS ② Muster clientRequestId : « Kfz-Kosten » (FuhrparkBereich
 describe("K4-PLUS ③ « ＋ Bestellung » (PSA, VerwaltungBereich.jsx bestSpeichern)", () => {
   async function gesten() {
     const { verwaltungRepository } = await import("../../modules/verwaltung/repository.js");
-    const koerper = schnitt(VW, "  const bestSpeichern = async () => {", "\n  const bestLiefern = async (b) => {");
+    // Der Schlüssel (`bestRufRef`) lebt im Schirm neben `bestSpeichern` : nach dem Fix wird er hier mit geschnitten.
+    const koerper = schnitt(VW, "const bestSpeichern = async () => {", "\n  const bestLiefern = async (b) => {");
     const st = { form: { artikelId: "", artikelName: "Helm Probe", menge: "2", lieferant: "Lieferant Probe", betrag: "40", datum: "2026-10-20", status: "offen", notiz: "" } };
     const ruf = { current: null };
     let n = 0;

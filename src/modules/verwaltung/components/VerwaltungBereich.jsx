@@ -2732,8 +2732,8 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       toast && toast(tt("PSA-Artikel entfernt — im Papierkorb"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  const bestSpeichern = async () => {
-    try { await vw.psaBestellungSpeichern({ ...bestForm, betrag: zahl(bestForm.betrag) }); toast && toast("✓ " + tt("Bestellung gespeichert")); setBestForm(null); }
+  const bestRufRef = useRef(null); const bestSpeichern = async () => {   // 29.10.2026 · K4-PLUS — la clef de cet envoi (D-IDEM, forme (a), comme `psaRuf`) : frappée au premier clic, gardée jusqu'au succès ; un double clic ou un nouvel essai repart avec la MÊME clef
+    try { await vw.psaBestellungSpeichern({ ...bestForm, betrag: zahl(bestForm.betrag), clientRequestId: bestForm.id ? null : (bestRufRef.current = bestRufRef.current || neuerRuf()) }); bestRufRef.current = null; toast && toast("✓ " + tt("Bestellung gespeichert")); setBestForm(null); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestLiefern = async (b) => {
