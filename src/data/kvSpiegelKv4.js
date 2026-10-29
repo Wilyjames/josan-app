@@ -42,4 +42,16 @@ export const KV_SPIEGEL_KV4 = Object.freeze({
   sonstige_antraege: { quelle: "kv:state:sonstige_antraege", tabelle: "antraege_kv_eintraege", migration: "20261027020700_kvs_antraege.sql" },
   personalakte: { quelle: "kv:state:personalakte", tabelle: "personalakte_kv_dokumente + medizinisch_zugriffe", migration: "20261027020800_kvs_personalakte.sql" },
   fuhrpark: { quelle: "kv:state:fuhrpark", tabelle: "fahrzeuge + fuhrpark_kv_eintraege", migration: "20261027020900_kvs_fuhrpark.sql" },
+  // 29.10.2026 EXT Domänen F2 · K3-F2-STATISTIK : Statistik/Projekte und QM
+  statistik: { quelle: "kv:state:statistik", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  statistik_befunde: { quelle: "kv:state:statistik_befunde", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  statistik_entscheidungen: { quelle: "kv:state:statistik_entscheidungen", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  statistik_wirtschaftregeln: { quelle: "kv:state:statistik_wirtschaftregeln", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  projekte: { quelle: "kv:state:projekte", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  nachtraege: { quelle: "kv:state:nachtraege", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  kundenkataloge: { quelle: "kv:state:kundenkataloge", tabelle: "statistik_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  nichtkonformitaeten: { quelle: "kv:state:nichtkonformitaeten", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  qm_freigaben: { quelle: "kv:state:qm_freigaben", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  auditmappen: { quelle: "kv:state:auditmappen", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
+  nachfassen: { quelle: "kv:state:nachfassen", tabelle: "qm_kv_eintraege", migration: "20261031093000_ext_f2_statistik_qm_form.sql" },
 });
