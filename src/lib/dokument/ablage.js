@@ -59,7 +59,7 @@ import { queryClient } from "../../data/queryClient.js";
 import {
   normDokument, neuesDokument, neueVersion, zustandSetzen,
   rueckgabeHinterlegen as rueckgabeAufObjekt, rapprochungPasst,
-  versionsKette, aktuelleVersion, offenePflicht, refus,
+  versionsKette, aktuelleVersion, offenePflicht, refus, versionsOrdnung, geltendeFassung,
   feldSetzen, zelleSetzen, entscheidungEintrag,
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
@@ -565,11 +565,11 @@ const _ablageRoh = {
     const nr = String(anr || "").trim().toLowerCase();
     const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
       .map((k) => String(k || "").trim()).filter(Boolean));
-    const letzte = liste
+    const letzte = geltendeFassung(liste
       .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
         && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
-      .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
-      .pop() || null;
+      .sort(versionsOrdnung)) || null;   // 29.10.2026 (Koordinator #36 6497736891) : la base = la fassung qui FAIT FOI,
+    //  la même règle qu'aktuelleVersion (objekt.js#geltendeFassung) — vivante avant archivée/refusée, ordre fixe
     const jetzt = String(am || "").trim() || new Date().toISOString();
     if (!letzte) {
       const dok = neuesDokument({

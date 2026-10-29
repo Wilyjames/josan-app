@@ -1105,7 +1105,7 @@ export function versionsKette(liste, wurzel) {
   return liste
     .map(normDokument).filter(Boolean)
     .filter((d) => (d.wurzel || d.id) === w)
-    .sort((a, b) => a.version - b.version);
+    .sort(versionsOrdnung);   // 29.10.2026 : à version égale, ordre fixe (versionsOrdnung, fin de fichier)
 }
 
 /** La version qui FAIT FOI aujourd'hui : la plus récente qui n'est ni
@@ -1114,6 +1114,34 @@ export function versionsKette(liste, wurzel) {
 export function aktuelleVersion(liste, wurzel) {
   const kette = versionsKette(liste, wurzel);
   if (!kette.length) return null;
+  // 29.10.2026 (Koordinator #36 6497736891) : UNE règle pour « aktuell », partagée avec ablage.nachfuehren
+  return geltendeFassung(kette);
+}
+
+// ============================================================
+//  29.10.2026 · UNE RÈGLE POUR « AKTUELL » (Koordinator #36 6497736891,
+//  analyse PRÜFER-5 6497720709). Après la Rettung des documents, une chaîne
+//  peut porter DEUX fassungen sur la même `version`. Le tri par version seul
+//  gardait l'ordre d'entrée — l'ordre du tableau sur le chemin KV, `order by
+//  id` sur le chemin serveur — et les deux chemins nommaient une « aktuelle »
+//  différente ; `nachfuehren` (ablage.js) prenait sa base par sa propre règle,
+//  sans regarder le zustand. Désormais : un ordre fixe, le même partout, et
+//  une seule façon de dire quelle fassung fait foi.
+// ============================================================
+
+/** L'ordre d'une chaîne : version, puis erstelltAm, puis id. Total et
+ *  indépendant de l'ordre d'entrée (chemin KV = chemin serveur). */
+export function versionsOrdnung(a, b) {
+  return ((a && a.version) || 1) - ((b && b.version) || 1)
+    || txt(a && a.erstelltAm).localeCompare(txt(b && b.erstelltAm))
+    || txt(a && a.id).localeCompare(txt(b && b.id));
+}
+
+/** Parmi une chaîne TRIÉE par versionsOrdnung : la plus récente qui n'est ni
+ *  archivée ni refusée ; à défaut la plus récente tout court ; null si vide. */
+export function geltendeFassung(kette) {
+  if (!Array.isArray(kette) || !kette.length) return null;
   const lebend = kette.filter((d) => d.zustand !== Z_ARCHIVIERT && d.zustand !== Z_ABGELEHNT);
-  return (lebend.length ? lebend : kette)[(lebend.length ? lebend : kette).length - 1];
+  const aus = lebend.length ? lebend : kette;
+  return aus[aus.length - 1];
 }
