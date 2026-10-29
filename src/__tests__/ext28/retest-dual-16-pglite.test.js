@@ -21,7 +21,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { ALLE_PROFILE } from "../../lib/roles.js";
-import { retest, retestRolle, kontenLesen, schluessel, ROLLEN, sha256 } from "../../../scripts/w4-storage/retest-dual.mjs";
+import { retest, retestRolle, kontenLesen, schluessel, ROLLEN, sha256, ERLAUBTE_REFS, refErlaubt } from "../../../scripts/w4-storage/retest-dual.mjs";
 
 const BUCKET_MIG = "20261027030000_dateien_storage_bucket.sql";
 const B1_MIG = "20261030360100_r355_dateien_bucket_ma_schreibregel.sql";
@@ -244,9 +244,15 @@ describe("S1 · retest-dual contre PGlite, 16 rôles", () => {
     expect(k.master).toEqual({ email: "a@x.test", passwort: "geheim1" });
   });
 
-  it("le script refuse la production et n'imprime jamais de secret (lecture du source)", () => {
+  it("le script n'admet que Staging (Erlaubnisliste, #36 6490356555) et n'imprime jamais de secret", () => {
+    expect(ERLAUBTE_REFS).toEqual(["sbiwnyrmfroabvnbjslj"]);
+    expect(refErlaubt("sbiwnyrmfroabvnbjslj")).toBe(true);
+    expect(refErlaubt("uvtruhrykxkvjutbzkup")).toBe(false);      // la production
+    expect(refErlaubt("")).toBe(false);
+    expect(refErlaubt("autre")).toBe(false);
     const src = fs.readFileSync("scripts/w4-storage/retest-dual.mjs", "utf8");
-    expect(src).toMatch(/if \(ref === PRODUKTION\) \{ console\.error\("retest-dual : nie gegen die Produktion\."\); process\.exit\(2\); \}/);
+    expect(src).toMatch(/if \(!refErlaubt\(ref\)\) \{ console\.error\(".*?"\); process\.exit\(2\); \}/);
+    expect(src).not.toMatch(/uvtruhrykxkvjutbzkup/);                 // la ref de production n'est même plus nommée
     expect(src).toMatch(/process\.env\.SUPABASE_ANON_KEY/);
     expect(src).not.toMatch(/console\.log\([^)]*(passwort|anonKey|email)/i);
     expect(sha256("x")).toHaveLength(64);

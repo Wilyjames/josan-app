@@ -29,7 +29,8 @@
 //   réécrites à chaque passage ; aucune donnée réelle n'est touchée.
 // · La sortie ne porte que des rôles, des comptes, des oui/non et des empreintes
 //   courtes. Aucune valeur, aucun e-mail, aucun mot de passe, aucune clé API.
-// · PRODUKTION REFUSÉE : le script s'arrête sur la ref de production.
+// · ERLAUBNISLISTE (Koordinator #36 6490356555) : seule la ref de Staging est
+//   admise ; toute autre ref, la production comprise, arrête le script (EXIT 2).
 // =============================================================================
 import fs from "node:fs";
 import process from "node:process";
@@ -37,8 +38,10 @@ import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { DATEIEN_BUCKET, DATEIEN_MODI, dateienAnbinden, objektText } from "../../src/lib/dateienSpeicher.js";
 
-const PRODUKTION = "uvtruhrykxkvjutbzkup";
 export const STAGING = "sbiwnyrmfroabvnbjslj";
+/** Les refs admises : Staging seulement. La production n'y sera jamais. */
+export const ERLAUBTE_REFS = Object.freeze([STAGING]);
+export const refErlaubt = (ref) => ERLAUBTE_REFS.includes(ref);
 export const ROLLEN = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker",
   "kraftstoff", "fuhrpark", "verwaltung", "lohn", "material", "lnb", "projektmanager", "qm", "mitarbeiter"];
 
@@ -260,7 +263,7 @@ async function main() {
   const argv = process.argv.slice(2);
   const opt = (n, d = null) => { const i = argv.indexOf(n); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
   const ref = opt("--ref", STAGING);
-  if (ref === PRODUKTION) { console.error("retest-dual : nie gegen die Produktion."); process.exit(2); }
+  if (!refErlaubt(ref)) { console.error("retest-dual : nur gegen Staging (Erlaubnisliste); diese Ref ist nicht zugelassen."); process.exit(2); }
   const anonKey = process.env.SUPABASE_ANON_KEY;
   if (!anonKey) { console.error("SUPABASE_ANON_KEY fehlt (der anon-Schlüssel des Staging-Projekts)."); process.exit(2); }
   const kontenDatei = opt("--konten", ".env.staging.users");
@@ -272,7 +275,7 @@ async function main() {
   const json = argv.includes("--json");
   const url = `https://${ref}.supabase.co`;
   const log = json ? () => {} : (t) => console.log(t);
-  log(`retest-dual · ${ref === STAGING ? "staging" : ref} · familie ${familie} · modus ${modus} · ${rollen.length} Rollen`);
+  log(`retest-dual · staging · familie ${familie} · modus ${modus} · ${rollen.length} Rollen`);
   const aus = await retest({
     rollen, familie, modus, lauf: opt("--lauf", ""), behalten: argv.includes("--behalten"), log,
     weltFuer: async (rolle) => (konten[rolle] ? weltSupabase({ url, anonKey, konto: konten[rolle] }) : null),

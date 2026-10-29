@@ -261,7 +261,7 @@ Staging steht auf `5fd0f8774` (#36 6490118279): Migrationen eingespielt, Paritä
 
 ### 6.1 Retest-Skript `scripts/w4-storage/retest-dual.mjs`
 
-Für den Deploy-Agenten, nur gegen Staging (die Prod-Ref wird verweigert). Es fährt für 16 Rollen den **echten Weg der Anwendung** (`dateienAnbinden` auf einem minimalen `app_state`-Magazin, das wie `src/supabase.js` schreibt: insert Version 1, update Version+1):
+Für den Deploy-Agenten, nur gegen Staging: Erlaubnisliste `ERLAUBTE_REFS = [Staging]`, jede andere Ref (auch Prod) bricht mit EXIT 2 ab (Koordinator #36 6490356555). Es fährt für 16 Rollen den **echten Weg der Anwendung** (`dateienAnbinden` auf einem minimalen `app_state`-Magazin, das wie `src/supabase.js` schreibt: insert Version 1, update Version+1):
 
 | Schritt | Prüfung |
 |---|---|
