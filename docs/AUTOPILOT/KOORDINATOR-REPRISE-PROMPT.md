@@ -1,4 +1,4 @@
-# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 19:00Z
+# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 19:30Z
 
 Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Hinweis: Konto 3 ist an der Wochen-Grenze, Reset am 4.11. um 20:00Z.
 
@@ -28,6 +28,6 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 **Stand beim Schreiben (19:00Z), Einzelheiten in der Übergabe, Abschnitt 4:**
 - **Prod:** r358 `a87aea4a3` und F2-Gruppen 1–4 (Gruppe 3 ohne nichtkonformitaeten). notifications:kv aus. Verlauf übernommen (dual).
 - **Entscheid des Inhabers:** r359 entfällt, es geht direkt mit **r360** `c19dd136e` weiter. Es enthält r359, KV4-LEER (Migration `20261031099300`) und Storage-Abmelden. Edge Function `backfill` mit eigenem OK.
-- **r360:** Shards fast durch, Train-Urteil bei PRÜFER-22. Danach FERTIG an den Deploy.
+- **r360:** FERTIG und GRÜN (PRÜFER-22, Shards 8/8 doppelt), beim Deploy seit 19:16Z. Staging, dann Prod mit OK des Inhabers.
 - **Danach:** F2-Gruppen 5–8, dazu nichtkonformitaeten nach der Migration.
 - **Nächster Train:** perf-boot-messung `cf970d9e9`, dazu TOUT-2, wenn der Inhaber ihn in dessen eigener Sitzung freigibt.

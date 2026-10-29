@@ -1,4 +1,4 @@
-# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 19:00Z
+# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 19:30Z
 
 Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
 Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
@@ -124,9 +124,16 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
   
   Dazu kommen kv4-leeres-objekt `284098b66` (GRÜN PRÜFER-24) und storage-abmelden-leeren `b91179037` (GRÜN PRÜFER-21).
 - **Migrationen gegenüber r358:** nur `20261031099300_kv4_leeres_objekt.sql`. **Edge Functions:** nur `backfill`, Rollout als eigener Schritt mit eigenem OK.
-- **Shards:** Gegenlauf beim Koordinator 1–7 grün, 8 läuft. K3-SHARD-F hat 3+4 grün. K4-SHARD-G/H laufen seit 18:51Z, der Auftrag war bei K4 durchgerutscht.
-- **Train-Urteil:** PRÜFER-22, gestartet etwa 19:00Z.
-- **Danach:** FERTIG an den Deploy (SHA, Urteil, Migration, Edge Function), dann Staging, 16 Rollen, Prod mit OK.
+- **Shards 8/8 grün, doppelt:** Gegenlauf beim Koordinator, dazu K3-SHARD-F (3+4) und K4-SHARD-G/H (5–8). Alles mit voller Historie.
+- **Train-Urteil GRÜN** PRÜFER-22 (#43 19:15Z). Hinweis: die Migration vor oder mit dem Client einspielen. Rollback ist die alte Definition aus `20261027010000`, Z. 77–145.
+- **FERTIG an den Deploy um 19:16Z.** Ablauf dort:
+  1. Staging: Migration, dann der Client.
+  2. 16 Rollen.
+  3. Parität `nichtkonformitaeten`: unlesbar muss 0 sein.
+  4. Egress-Einzelliste gegen r358.
+  5. Prod mit OK des Inhabers.
+  6. Danach `nichtkonformitaeten` in Gruppe 3 nachziehen, dann F2-Gruppen 5–8.
+- **Nächster Train r361:** perf-boot-messung `cf970d9e9`, dazu TOUT-2, wenn der Inhaber ihn freigibt.
 - **Nicht in r360:** perf-boot-messung `cf970d9e9` (GRÜN, nur Werkzeug und Bericht) und TOUT-2 `00a5bad51` (nur lokal). Beide kommen in den nächsten Train.
 
 ### 4.3 Prüfer
