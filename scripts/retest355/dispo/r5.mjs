@@ -22,6 +22,8 @@ const nm = (punkt, pruefung, grund, rolle = SCHREIBER) => melde("NICHT MÖGLICH"
 const zeilenText = (page) => page.evaluate(() => [...document.querySelectorAll(".wm-band")].map((e, i) => `${i}:${(e.innerText || "").replace(/\s+/g, " ").trim()}`));   // eine Zeile je Band (Wochenplan KW 45)
 // Papierkorb-Zeilen der Testwoche. ACHTUNG: dieselbe Kennung (data-id) kann mehrfach vorkommen (jede Löschung desselben Kastens trägt sie) — darum Zeilentext inkl. Löschzeit als Schlüssel.
 const korbIds = async (page) => { await page.waitForSelector("[data-testid=papierkorb]", { timeout: 15000 }).catch(() => {});
+  // Liste vollständig geladen abwarten (Zeilenzahl zweimal hintereinander gleich), sonst erscheinen alte Zeilen als « neu »
+  for (let a = -1, i = 0; i < 12; i++) { const n = await page.evaluate(() => document.querySelectorAll("[data-testid=papierkorb-zeile]").length); if (n === a && n > 0) break; a = n; await page.waitForTimeout(1200); }
   return page.evaluate((m) => [...document.querySelectorAll("[data-testid=papierkorb-zeile]")].map((tr) => ({ txt: (tr.innerText || "").replace(/\s+/g, " ").trim(), domaene: ((tr.querySelector("[data-testid=papierkorb-domaene]") || {}).innerText || "").split("\n")[0] }))
     .filter((z) => z.txt.includes(m)), MARKE355); };
 const verlaufZahl = async (page) => { if (!(await gehErsten(page, ["verlauf"]))) return null; await page.waitForTimeout(2500);
