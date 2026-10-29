@@ -311,7 +311,7 @@ import { austrittsDatum } from "../lib/stammdaten.js";
 import { tagesSpanne } from "../lib/spanne.js";
 // S32 (04.09.2026) — la porte des comptes refusait (401 mesuré) et l'écran
 // disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
-import { adminAntwortFehler } from "../lib/kontenFehler.js";
+import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFrist } from "../modules/verwaltung/einladung.js"; import { stammNeueFiche } from "../modules/verwaltung/neueFiche.js";   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
@@ -17793,7 +17793,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[nrEmail,setNrEmail]=useState("");const[nrRole,setNrRole]=useState("einsatzleiter");
   const callAdmin=async(body)=>{
     if(demoOn)return demoAdmin(body,sd);
-    const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
+    const{data:d,error}=await adminMitFrist(supabase.functions.invoke("admin-accounts",{body}));
     // S32 (04.09.2026, scenarios terrain) — LE STATUT ETAIT JETE ICI, exactement
     // comme au n°339. Le corps seul ne separe pas « je ne sais pas qui tu es »
     // (401) de « je sais, et non » (403) : lib/kontenFehler.js lit les deux, et
@@ -18560,17 +18560,17 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // passer un confort coute plus cher que le confort ne rapporte. Si le
   // double-clic doit etre ferme un jour, c'est le bouton qui se desactive
   // pendant l'ecriture, pas la forme de ce geste qui change.
-  const add=()=>{const m=neuerMitarbeiterMitSpur();setMaSuche("");mitarbeiterSchreiben(frisch=>({...frisch,   // STAMM-NEUE-FICHE-ZWEIMAL : la file rejoue le rappel entier (mitWiederholung, 10 fois) — une fiche DEJA posee ne se repose pas, sinon deux fiches portent le MEME id ; et la recherche se vide, sinon la carte neuve naitrait derriere le filtre
-    mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]):[...(frisch.mitarbeiter||[]),m]})).catch(e=>toast(tt(schreibFehlerText(e)),"err"));neueFicheZeigen(m.id);};   // la carte se montre AUSSITOT (la pose optimiste l a deja rendue), pas au retour du reseau : un geste qui attend trois secondes avant de montrer quoi que ce soit se reclique
+  const add=()=>{const m=neuerMitarbeiterMitSpur();setMaSuche("");stammNeueFiche.schreiben(m,()=>mitarbeiterSchreiben(frisch=>({...frisch,   // STAMM-NEUE-FICHE-ZWEIMAL : la file rejoue le rappel entier (mitWiederholung, 10 fois) — une fiche DEJA posee ne se repose pas, sinon deux fiches portent le MEME id ; et la recherche se vide, sinon la carte neuve naitrait derriere le filtre
+    mitarbeiter:(frisch.mitarbeiter||[]).some(x=>x&&x.id===m.id)?(frisch.mitarbeiter||[]):[...(frisch.mitarbeiter||[]),m]})).catch(e=>toast(tt(schreibFehlerText(e)),"err")));neueFicheZeigen(m.id);};   // K4-BUERO-NAME : läuft das Schreiben DIESER Fiche schon (Doppelklick), wird es nicht wiederholt   // la carte se montre AUSSITOT (la pose optimiste l a deja rendue), pas au retour du reseau : un geste qui attend trois secondes avant de montrer quoi que ce soit se reclique
   // 02.09.2026, agents — « Créer un Mitarbeiter n'entre pas au journal » :
   // A3 (« un homme : créé, complété, actif, retiré ») n'avait pas de première
   // borne. La fiche apparaît aussitôt dans le plan, la paie et l'Unterkunft ;
   // six mois plus tard, personne ne pouvait dire d'où elle venait.
-  const neuerMitarbeiterMitSpur=()=>{
+  const neuerMitarbeiterMitSpur=()=>{const offen=stammNeueFiche.laeuft();if(offen)return offen;   // K4-BUERO-NAME (gemessen : Doppelklick = zwei Fichen « Neuer Mitarbeiter ») : der zweite Klick bekommt DIESELBE Fiche, ohne zweite Spur
     const m={id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:""};
     logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_angelegt",ref:m.id,
       vorher:null,nachher:m.name,details:{id:m.id}}).catch(()=>{});
-    return m;};const neueFicheZeigen=(id)=>{if(typeof document==="undefined")return;setTimeout(()=>{const tr=document.querySelector('table.stamm-mitarbeiter tbody tr[data-ma-id="'+id+'"]');const el=tr&&tr.querySelector("input");if(!el)return;try{tr.scrollIntoView({block:"center",behavior:"smooth"});}catch{tr.scrollIntoView();}el.focus();if(el.select)el.select();},80);};   // 25.10 (Wilfrid, « on ne peut pas ajouter de nouveaux Mitarbeiter ») : avec 87 fiches, la carte neuve naissait hors de l ecran — on l amene sous les yeux et on pose le curseur dans son Name. Le champ a le FOCUS : la garde de `StammTextFeld` (ecriture programmee) ne part donc pas toute seule.
+    return stammNeueFiche.halten(m);};const neueFicheZeigen=(id)=>{if(typeof document==="undefined")return;setTimeout(()=>{const tr=document.querySelector('table.stamm-mitarbeiter tbody tr[data-ma-id="'+id+'"]');const el=tr&&tr.querySelector("input");if(!el)return;try{tr.scrollIntoView({block:"center",behavior:"smooth"});}catch{tr.scrollIntoView();}el.focus();if(el.select)el.select();},80);};   // 25.10 (Wilfrid, « on ne peut pas ajouter de nouveaux Mitarbeiter ») : avec 87 fiches, la carte neuve naissait hors de l ecran — on l amene sous les yeux et on pose le curseur dans son Name. Le champ a le FOCUS : la garde de `StammTextFeld` (ecriture programmee) ne part donc pas toute seule.
   // n°168 : le retrait EMPORTE les réglages propres à la personne (son taux
   // horaire, que plus aucun écran ne montrerait) et LAISSE les faits — plan,
   // Verlauf, Nachweise, paie déjà produite. La boîte le dit maintenant, au
@@ -18738,7 +18738,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const[busyK,setBusyK]=useState("");        // action en cours
   const callAdmin=async(body)=>{
     if(demoOn)return demoAdmin(body,sd);
-    const{data:d,error}=await supabase.functions.invoke("admin-accounts",{body});
+    const{data:d,error}=await adminMitFrist(supabase.functions.invoke("admin-accounts",{body}));
     // S32 (04.09.2026, scenarios terrain) — LE STATUT ETAIT JETE ICI, exactement
     // comme au n°339. Le corps seul ne separe pas « je ne sais pas qui tu es »
     // (401) de « je sais, et non » (403) : lib/kontenFehler.js lit les deux, et
@@ -18760,7 +18760,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       toast&&toast(result?.delivery==="smtp_accepted"
         ? "Einladung an den E-Mail-Server übergeben: "+m.email+" · Bitte auch den Spam-Ordner prüfen."
         : "Einladung gesendet an "+m.email);
-      await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+      await loadKonten();}catch(e){toast&&toast(e.message,"warn");if(e&&e.frist)loadKonten();}setBusyK("");};   // K4-BUERO-NAME : nach der Frist sagt die neu gelesene Liste, ob das Konto doch entstand
   // ============================================================
   //  07.10.2026 · Wortlaut 391 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI INVITÉ
   //  PLUSIEURS MITARBEITER À LA FOIS... ÇA DOIT ÊTRE DE NOUVEAU DISPONIBLE...

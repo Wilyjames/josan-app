@@ -17,15 +17,21 @@
 //
 //  Fälle :
 //   ① Doppelklick « + Mitarbeiter », Schreiben läuft noch → EINE Fiche ;
-//   ② zweiter Klick, nachdem das Schreiben stand und die Sperre abgelaufen
-//     ist → eine zweite Fiche (gewollt : zwei Personen anlegen bleibt möglich) ;
+//   ② zweiter Klick, nachdem das Schreiben stand (und das Doppelklick-Fenster
+//     von 0,8 s vorbei ist) → eine zweite Fiche (zwei Personen anlegen bleibt
+//     möglich : die Sperre gilt nur, solange die Anfrage läuft) ;
 //   ③ Schreiben hängt → nach der Frist ist « + Mitarbeiter » wieder frei ;
 //   ④ `admin-accounts` antwortet nicht → `callAdmin` lehnt nach der Frist ab,
 //     mit einem Satz, der sagt, was zu tun ist ;
 //   ⑤ Einladen ohne Antwort → der Knopf wird wieder frei, der Fehler steht im
 //     Toast, die Kontenliste wird neu gelesen (Status statt zweiter Einladung) ;
 //   ⑥ Dauer-Sicherung (war grün) : langsame Antwort → EIN Aufruf, kein Abbruch ;
-//     500er → Fehler im Toast, Knopf frei.
+//     500er → Fehler im Toast, Knopf frei ;
+//   ⑧ die Kontenliste antwortet nicht (Probe : 40 s) → nach der Frist steht
+//     ein Fehler statt « Wird geladen … » ohne Ende ;
+//   ⑦ nach der Frist ein neuer Versuch, während der Server das Konto doch
+//     angelegt hat → die neu gelesene Liste trägt EIN Konto, der zweite
+//     Versuch endet im 409 « besteht schon » — kein zweites Konto, kein Doppel.
 //
 //  DATEN ERFUNDEN.
 // ============================================================
@@ -75,6 +81,21 @@ describe("K4-BUERO-NAME ①–③ · « + Mitarbeiter » legt bei Doppelklick EI
     expect(sd.mitarbeiter.filter((m) => m.name === "Neuer Mitarbeiter")).toHaveLength(2);
   });
 
+  it("② (a) schnelles Schreiben : nach Ende der Anfrage und 1 s legt ein Klick die zweite, gewollte Person an", async () => {
+    const { add } = await stammGesten({ schreiben });
+    add(); offen.splice(0).forEach((r) => r(true)); await vi.advanceTimersByTimeAsync(1000);
+    add(); offen.splice(0).forEach((r) => r(true)); await vi.advanceTimersByTimeAsync(1000);
+    add();
+    expect(sd.mitarbeiter.filter((m) => m.name === "Neuer Mitarbeiter").map((m) => m.id)).toEqual(["neu1", "neu2", "neu3"]);
+  });
+
+  it("① der zweite Klick schreibt nicht ein zweites Mal und legt keine zweite Spur an", async () => {
+    let schreibungen = 0;
+    const { add } = await stammGesten({ schreiben: (mutation) => { schreibungen++; return schreiben(mutation); } });
+    add(); add(); add();
+    expect(schreibungen).toBe(1);
+  });
+
   it("③ das Schreiben hängt → nach der Frist ist « + Mitarbeiter » wieder frei (keine Dauersperre)", async () => {
     const { add } = await stammGesten({ schreiben });
     add(); await vi.advanceTimersByTimeAsync(2000); add();
@@ -85,16 +106,16 @@ describe("K4-BUERO-NAME ①–③ · « + Mitarbeiter » legt bei Doppelklick EI
 });
 
 // ---------- ④ ⑤ ⑥ Einladen ----------
-async function kontoGesten({ invoke }) {
+async function kontoGesten({ invoke, liste = () => [], listeHaengt = false }) {
   const ef = await modul("../../modules/verwaltung/einladung.js");
-  const stand = { busy: [], toasts: [], konten: null, listen: 0 };
+  const stand = { busy: [], toasts: [], konten: null, listen: 0, fehler: null };
   const koerperAdmin = schnitt("const callAdmin=async(body)=>{", "const accOf=");
   const koerperInvite = schnitt("const inviteMA=async(m)=>{", "\n  // ====");
   const fabrik = new Function("supabase", "demoOn", "demoAdmin", "sd", "adminAntwortFehler", "adminMitFrist", "setKonten", "setKontenFehler",
     "toast", "tt", "useEffect", "isAdmin", "darfEinladen", "setBusyK", "logEreignis", "verlaufAkteur", "location",
     `${koerperAdmin};\n${koerperInvite};\nreturn { callAdmin, inviteMA, loadKonten };`);
-  const g = fabrik({ functions: { invoke: (name, { body }) => { if (body.action === "list") { stand.listen++; return Promise.resolve({ data: { profiles: [] } }); } return invoke(body); } } },
-    false, null, {}, async (e) => e, ef.adminMitFrist, (k) => { stand.konten = k; }, () => {},
+  const g = fabrik({ functions: { invoke: (name, { body }) => { if (body.action === "list") { stand.listen++; if (listeHaengt) return new Promise(() => {}); return Promise.resolve({ data: { profiles: liste() } }); } return invoke(body); } } },
+    false, null, {}, async (e) => e, ef.adminMitFrist, (k) => { stand.konten = k; }, (f) => { stand.fehler = f; },
     (t, art) => stand.toasts.push([t, art]), (s) => s, () => {}, true, true, (b) => stand.busy.push(b),
     () => Promise.resolve(), () => ({ name: "Master Probe", rolle: "master" }), { origin: "http://bank" });
   return { ...g, stand };
@@ -139,5 +160,32 @@ describe("K4-BUERO-NAME ④–⑥ · das Einladungs-Panel zeigt den Fehler, stat
     await inviteMA(MA);
     expect(stand.busy).toEqual([MA.id, ""]);
     expect(stand.toasts.some(([t, a]) => a === "warn" && /non-2xx/.test(t))).toBe(true);
+  });
+
+  it("⑦ (b) Frist, dann neuer Versuch : der Server hatte das Konto doch angelegt → EIN Konto, 409, kein Doppel", async () => {
+    const konten = []; let aufrufe = 0;
+    const invoke = (body) => {
+      aufrufe++;
+      if (konten.some((k) => k.email === body.email))
+        return Promise.resolve({ data: null, error: Object.assign(new Error("Für diese E-Mail besteht schon ein Konto — die Einladung lässt sich erneut senden statt ein zweites Konto anzulegen."), { status: 409 }) });
+      konten.push({ id: "u" + aufrufe, email: body.email, role: "mitarbeiter", mitarbeiter_id: body.mitarbeiter_id });
+      return new Promise(() => {});   // das Konto steht, die Antwort kommt nie
+    };
+    const { inviteMA, stand } = await kontoGesten({ invoke, liste: () => konten.slice() });
+    inviteMA(MA);
+    await vi.advanceTimersByTimeAsync(31000);
+    expect(stand.busy, "Knopf wieder frei").toEqual([MA.id, ""]);
+    expect(stand.konten, "die neu gelesene Liste zeigt das entstandene Konto").toHaveLength(1);
+    await inviteMA(MA);
+    expect(konten, "kein zweites Konto").toHaveLength(1);
+    expect(stand.toasts.some(([t, a]) => a === "warn" && /besteht schon ein Konto/.test(t))).toBe(true);
+  });
+
+  it("⑧ die Kontenliste antwortet nicht → nach der Frist ein lesbarer Fehler statt « Wird geladen … »", async () => {
+    const { loadKonten, stand } = await kontoGesten({ invoke: () => new Promise(() => {}), listeHaengt: true });
+    loadKonten();
+    await vi.advanceTimersByTimeAsync(31000);
+    expect(stand.konten, "die Liste ist gelesen-gescheitert, nicht « null »").toEqual([]);
+    expect(String(stand.fehler)).toMatch(/keine Antwort/i);
   });
 });
