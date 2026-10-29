@@ -28,7 +28,7 @@
 //     uuid, keine Adresse, keine lange Zahl, keine uid der Konten.
 //
 // Testschluessel : `demo:retest:VT2609:kollision-spur:<feste uuid>` (VT2609-Testdaten, Demo-Welt, gefaltet
-// zu `demo:retest:VT2609:kollision-spur:<id>`). Er bleibt stehen ; jeder Lauf schreibt
+// zu `demo:retest:VT<n>:<id>:<id>`, Faltung 0a015512c). Er bleibt stehen ; jeder Lauf schreibt
 // ihn neu, nichts wird geloescht.
 //
 // DASS DER CLIENT BEI AUS 0 AUFRUFE MACHT, beweist die Bank
@@ -46,7 +46,7 @@ import { STAGING, lesen as verwaltungLesen } from "./messung.mjs";
 
 export const KONTEN = Object.freeze(["p-rolle-master@josan-test.invalid", "p-rolle-chefin@josan-test.invalid"]);
 export const TEST_KEY = "demo:retest:VT2609:kollision-spur:00000000-0000-4000-8000-0000000c0115";
-export const TEST_GEFALTET = "demo:retest:VT2609:kollision-spur:<id>";
+export const TEST_GEFALTET = "demo:retest:VT<n>:<id>:<id>";   // r357 : die Faltung 0a015512c macht ab Segment 3 jedes Wort zu <id> und Ziffern ab 2 Stellen zu <n> (kollision_schluessel_falten)
 const MARKE = "INHALT-DARF-NICHT-IN-DEN-ZAEHLER";
 
 /** Nimmt jedes bekannte Geheimnis aus einem Text. */
