@@ -44,6 +44,7 @@
 
 import { KV_SPIEGEL_KV3 } from "./kvSpiegelKv3.js";
 import { KV_SPIEGEL_KV4 } from "./kvSpiegelKv4.js";
+import { KV_SPIEGEL_F2_DATEIEN } from "./kvSpiegelF2Dateien.js";
 // 27.10.2026 · W4 Lese-Umstellung : comment chaque copie se RELIT (read_from["kvs:<d>"]) — feuille elle aussi.
 export { KV_LESE_QUELLEN, LESE_PRAEFIX } from "./kvLeseQuellen.js";
 
@@ -384,6 +385,8 @@ export const KV_SPIEGEL = Object.freeze({
   ...KV_SPIEGEL_KV3,
   // Lots 4 et 5 (27.10.2026) : src/data/kvSpiegelKv4.js.
   ...KV_SPIEGEL_KV4,
+  // EXT Plan F2 · Dateien-Register (29.10.2026) : src/data/kvSpiegelF2Dateien.js.
+  ...KV_SPIEGEL_F2_DATEIEN,
 });
 
 /** W2 Stufe D + W4 Storage (27.10.2026) — LES BINAIRES. `file:*`/`foto:*`
