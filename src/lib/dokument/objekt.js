@@ -1133,8 +1133,8 @@ export function aktuelleVersion(liste, wurzel) {
  *  indépendant de l'ordre d'entrée (chemin KV = chemin serveur). */
 export function versionsOrdnung(a, b) {
   return ((a && a.version) || 1) - ((b && b.version) || 1)
-    || txt(a && a.erstelltAm).localeCompare(txt(b && b.erstelltAm))
-    || txt(a && a.id).localeCompare(txt(b && b.id));
+    || vgl(txt(a && a.erstelltAm), txt(b && b.erstelltAm))
+    || vgl(txt(a && a.id), txt(b && b.id));
 }
 
 /** Parmi une chaîne TRIÉE par versionsOrdnung : la plus récente qui n'est ni
@@ -1145,3 +1145,5 @@ export function geltendeFassung(kette) {
   const aus = lebend.length ? lebend : kette;
   return aus[aus.length - 1];
 }
+/** 29.10.2026 (Koordinator #36 6498153114 ④) : comparaison par unités de code (`<`/`>`), pas localeCompare — le même ordre sur chaque appareil. */
+function vgl(x, y) { return x < y ? -1 : x > y ? 1 : 0; }
