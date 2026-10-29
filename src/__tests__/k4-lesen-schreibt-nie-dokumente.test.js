@@ -13,17 +13,26 @@
 //  schreibt so die Geburt der Plan-Dokumente (dokument_setzen) — 403. EXT-25
 //  (`ohneGeste`, storage.js) greift erst NACH dem Refus : kein Nachspielen,
 //  aber der Versuch selbst und die vorsorgliche Warteschlangen-Ablage bleiben.
+//  LESER aus dem Prod-Abzug (k4-prod-abzug 85caef48e, docs/abzug/prod-role-
+//  permissions.tsv, 1826 Zeilen) : die Zeilen `plan.write` und `schreiben.dateien`
+//  stehen unten WÖRTLICH. Leser = Profil, dem dort eines der beiden fehlt :
+//  verwaltung, lohn (dateien ohne plan.write — ROT ohne Fix, sie stehen im
+//  Code-Standard von « dateien »), material (plan.write ohne dateien), dazu
+//  statistiker, projektmanager, unterkunft, fahrgemeinschaft, qm, mitarbeiter
+//  (keines von beiden). teamleiter hat in Prod beide : KEIN Leser.
 //  Fälle :
-//   ① Leser (laut Tabelle ohne plan.write und ohne schreiben.dateien), Tabelle
-//     beim Durchgang noch nicht gelesen : 0 Schreibungen beim Host, 0 Einträge
-//     in der Warteschlange, 0 Verlauf-Zeilen — auch nachdem die Tabelle kommt
-//     (ROT ohne Fix : dokument_setzen geht raus) ;
-//   ② Schreiber (beide Rechte), Tabelle kommt erst nach dem Start : der
+//   ① jeder Leser, Tabelle beim Durchgang noch nicht gelesen : 0 Schreibungen
+//     beim Host, 0 Einträge in der Warteschlange, 0 Verlauf-Zeilen, 0 Geburten —
+//     auch nachdem die Tabelle kommt (ROT ohne Fix, gemessen : verwaltung, lohn,
+//     mitarbeiter je 23× setTeil:state:dokumente + Warteschlange) ;
+//   ② Schreiber (master, beide Rechte), Tabelle kommt erst nach dem Start : der
 //     Durchgang wartet und leitet dann ab wie bisher (Geburten > 0) ;
-//   ③ Tabelle gelesen, Leser : 0 Schreibungen (wie bisher, Regressionsschutz) ;
-//   ④ Demo (keine Tabelle, nie) : unverändert, der Code-Standard urteilt.
-//  Die Leser werden aus dem Rechtemodell abgeleitet (Code-Standard von
-//  « dateien » ohne die unentziehbaren Profile), nicht aus Rollennamen.
+//   ③ Tabelle gelesen, Leser : 0 Schreibungen (Regressionsschutz) ;
+//   ④ Demo (keine Tabelle, nie) : unverändert, der Code-Standard urteilt ;
+//   ⑤ das Warten kippt nie in ein Schreiben : die Tabelle kommt nicht (Frist
+//     abgelaufen) oder ihr Lesen schlägt fehl (leere Zeilen) — auch für einen
+//     Schreiber 0 Schreibungen, 0 Warteschlange, 0 Verlauf, Bilanz ohneRecht +
+//     nichtGemessen ; kommt die Tabelle danach, schreibt dieser Durchgang nicht nach.
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
@@ -73,20 +82,34 @@ async function laden({ demo }) {
   M.R.setRechteZeilen(null);
 }
 
-/** Die Server-Tabelle (erfunden) : jede Rolle mit plan.write und schreiben.dateien, außer `ohne`. */
-function tabelle(ohne) {
-  const zeilen = [];
-  for (const [rolle, d] of Object.entries(M.R.ROLLE_ZU_DROLE)) {
-    if (d === "mitarbeiter" || d === ohne) continue;
-    zeilen.push({ rolle, permission: "plan.write" }, { rolle, permission: "schreiben.dateien" });
-  }
-  zeilen.push({ rolle: M.R.DROLE_ZU_ROLLE[ohne] || "qualitaetsmanagement", permission: "ansicht.plan" });
-  return zeilen;
+/** Prod-Abzug 85caef48e, wörtlich : alle Zeilen mit plan.write oder schreiben.dateien. */
+const PROD_ZEILEN = `administrator	plan.write
+administrator	schreiben.dateien
+geschaeftsfuehrung	plan.write
+geschaeftsfuehrung	schreiben.dateien
+teamleiter	plan.write
+teamleiter	schreiben.dateien
+einsatzplaner	plan.write
+einsatzleiter	plan.write
+einsatzleiter	schreiben.dateien
+kraftstoff	plan.write
+kraftstoff	schreiben.dateien
+fuhrpark	plan.write
+fuhrpark	schreiben.dateien
+verwaltung	schreiben.dateien
+lohn	schreiben.dateien
+materialwirtschaft	plan.write
+ln_manager	plan.write
+ln_manager	schreiben.dateien`.split("\n").map((z) => { const [rolle, permission] = z.split("\t"); return { rolle, permission }; });
+const prodTabelle = () => PROD_ZEILEN.map((z) => ({ ...z }));
+/** Leser laut Prod : Profile, denen plan.write ODER schreiben.dateien fehlt. */
+function prodLeser() {
+  const hat = (d, p) => PROD_ZEILEN.some((z) => z.permission === p && M.R.ROLLE_ZU_DROLE[z.rolle] === d);
+  return Object.values(M.R.ROLLE_ZU_DROLE).filter((d) => !(hat(d, "plan.write") && hat(d, "schreiben.dateien")));
 }
-/** Leser-Kandidaten aus dem Modell : der Code-Standard öffnet « dateien », die Tabelle nimmt es weg. */
-const leserKandidaten = () => M.roles.SCHREIB_BEREICHE.dateien.standard.filter((p) => !M.roles.unentziehbar("dateien").includes(p));
-const durchgang = (drole) => M.P.planFolgenAufGeraet(M.data, { ablage: M.A.dokumentAblage, von: "Bank", wer: `${drole}|${drole}@bank.invalid`, kopf, lager: lagerNeu() });
+const durchgang = (drole, mehr = {}) => M.P.planFolgenAufGeraet(M.data, { ablage: M.A.dokumentAblage, von: "Bank", wer: `${drole}|${drole}@bank.invalid`, kopf, lager: lagerNeu(), ...mehr });
 const ruhe = () => new Promise((r) => setTimeout(r, 30));
+const verlaufZeilen = () => lsSchreib.concat(welt.schreib).filter((k) => /eventlog|verlauf/i.test(k) && !/^spiegel:/.test(k));   // Verlauf = state:eventlog*, verlauf:offen (ohne Lese-Spiegel)
 const warteschlange = () => lsSchreib.filter((k) => /ausstand/i.test(k));
 
 beforeEach(() => {
@@ -96,23 +119,24 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); });
 
 describe("K4-LESEN-DOKU · ein lesender Tab schreibt state:dokumente nie", () => {
-  it("① Leser, Tabelle beim Start noch nicht gelesen : keine Schreibung, keine Warteschlange, kein Verlauf", async () => {
+  it("① Leser laut Prod, Tabelle beim Start noch nicht gelesen : keine Schreibung, keine Warteschlange, kein Verlauf", async () => {
     await laden({ demo: false });
-    const kandidaten = leserKandidaten();
-    expect(kandidaten.length).toBeGreaterThan(0);
-    for (const leser of kandidaten) {
+    const leser = prodLeser();
+    expect(leser).toEqual(expect.arrayContaining(["verwaltung", "lohn", "material", "qm"]));
+    expect(leser).not.toContain("teamleiter");
+    const befund = {};
+    for (const d of leser) {
       await laden({ demo: false });
-      M.V.setVerlaufAkteur({ name: "Bank " + leser, drole: leser });
-      const lauf = durchgang(leser);
+      M.V.setVerlaufAkteur({ name: "Bank " + d, drole: d });
+      const lauf = durchgang(d);
       await ruhe();
-      M.R.setRechteZeilen(tabelle(leser));   // die Tabelle kommt nach dem Start
+      M.R.setRechteZeilen(prodTabelle());   // die Tabelle kommt nach dem Start
       const b = await lauf;
       await ruhe();
-      expect(welt.schreib, `${leser} : Schreibungen beim Host`).toEqual([]);
-      expect(warteschlange(), `${leser} : Warteschlange`).toEqual([]);
-      expect(M.S.ausstehendeSchreibungen(), `${leser} : ausstehend`).toHaveLength(0);
-      expect(b.ln.angelegt.length + b.checkliste.angelegt.length, `${leser} : Geburten`).toBe(0);
+      const f = { host: welt.schreib, warteschlange: warteschlange(), ausstehend: M.S.ausstehendeSchreibungen().length, verlauf: verlaufZeilen(), geburten: b.ln.angelegt.length + b.checkliste.angelegt.length };
+      if (f.host.length || f.warteschlange.length || f.ausstehend || f.verlauf.length || f.geburten) befund[d] = { ...f, host: `${f.host.length}× ${[...new Set(f.host)].join(", ")}` };
     }
+    expect(befund).toEqual({});
   });
 
   it("② Schreiber, Tabelle kommt nach dem Start : der Durchgang wartet und leitet dann ab", async () => {
@@ -123,23 +147,25 @@ describe("K4-LESEN-DOKU · ein lesender Tab schreibt state:dokumente nie", () =>
     const lauf = durchgang("master").then((b) => { fertig = true; return b; });
     await ruhe();
     expect(welt.schreib, "vor der Tabelle : nichts").toEqual([]);
-    M.R.setRechteZeilen(tabelle("__keiner__"));
+    M.R.setRechteZeilen(prodTabelle());
     const b = await lauf;
     expect(fertig).toBe(true);
     expect(b.ohneRecht).toBeFalsy();
     expect(b.ln.angelegt.length + b.checkliste.angelegt.length).toBeGreaterThan(0);
     expect(welt.schreib.some((s) => s.endsWith(":state:dokumente"))).toBe(true);
+    await new Promise((r) => setTimeout(r, 300));   // der Verlauf des Schreibers läuft aus, bevor der nächste Fall zählt
   });
 
   it("③ Tabelle gelesen, Leser : 0 Schreibungen", async () => {
     await laden({ demo: false });
-    const leser = leserKandidaten()[0];
-    M.R.setRechteZeilen(tabelle(leser));
+    const leser = "verwaltung";
+    M.R.setRechteZeilen(prodTabelle());
     M.V.setVerlaufAkteur({ name: "Bank " + leser, drole: leser });
     const b = await durchgang(leser);
     expect(b.ohneRecht).toBe(true);
     expect(welt.schreib).toEqual([]);
     expect(warteschlange()).toEqual([]);
+    expect(verlaufZeilen()).toEqual([]);
   });
 
   it("④ Demo ohne Tabelle : unverändert, der Code-Standard urteilt", async () => {
@@ -148,5 +174,26 @@ describe("K4-LESEN-DOKU · ein lesender Tab schreibt state:dokumente nie", () =>
     const b = await durchgang("master");
     expect(b.ln.angelegt.length + b.checkliste.angelegt.length).toBeGreaterThan(0);
     expect(M.R.rechteGeladen()).toBe(false);
+  });
+
+  it("⑤ das Warten kippt nie in ein Schreiben : Frist abgelaufen oder Lesefehler → nichts", async () => {
+    for (const ausgang of ["frist", "lesefehler"]) {
+      await laden({ demo: false });
+      welt.erlauben(true);   // selbst ein Schreiber : ohne Tabelle kein Urteil, also nichts
+      M.V.setVerlaufAkteur({ name: "Bank master", drole: "master" });
+      const lauf = durchgang("master", { rechteFrist: 60 });
+      await ruhe();
+      if (ausgang === "lesefehler") M.R.setRechteZeilen([]);   // rechteLaden scheitert / Abmeldung : keine Tabelle
+      const b = await lauf;
+      expect(b.ohneRecht, ausgang).toBe(true);
+      expect(b.nichtGemessen, ausgang).toBe(true);
+      expect(M.P.planFolgerSignatur(M.data, { ablage: M.A.dokumentAblage, wer: "master|x", bilanz: b }), `${ausgang} : keine Signatur, der nächste Anstoß versucht neu`).toBeNull();
+      M.R.setRechteZeilen(prodTabelle());   // kommt sie später, schreibt DIESER Durchgang nicht nach
+      await ruhe(); await ruhe();
+      expect(welt.schreib, ausgang).toEqual([]);
+      expect(warteschlange(), ausgang).toEqual([]);
+      expect(M.S.ausstehendeSchreibungen(), ausgang).toHaveLength(0);
+      expect(verlaufZeilen(), ausgang).toEqual([]);
+    }
   });
 });
