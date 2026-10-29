@@ -14,7 +14,7 @@
 // · EXIT 0 = beide bereit für den nächsten Schritt, 1 = mindestens eine nicht bereit.
 // · Read-only-Pfad ohne EXECUTE (42501 auf Staging, 29.10.2026, #43 6499422185) : Spiegel per
 //   select aus app_config.kv_spiegel (wie kv_spiegel_an) ; die Paritäten erst per
-//   has_function_privilege gefragt — fehlt das Recht, „nur als postgres messbar“, kein Exit 1.
+//   has_function_privilege gefragt — fehlt das Recht, „nur als postgres messbar“ : nicht bereit (Exit 3), kein Exit 1.
 // =============================================================================
 import process from "node:process";
 import { sqlFuer } from "../w4/lese-schalter.mjs";
@@ -85,24 +85,23 @@ export async function messen(lesenFn, dom) {
 }
 
 /** Bereit für Form/dual: Spiegel an, Spiegel-Parität 0, Lese-Parität voll, 0 Abweichungen in 24 h. */
-// Eine Parität „nur als postgres messbar“ wird übersprungen und benannt (wie d9a7bedce), nicht rot.
+// „Bereit“ heißt gemessen (Koordinator #43 6500319819) : eine Parität „nur als postgres messbar“ ist ein Grund für „nicht bereit“.
 export function urteil(dom, { status, paritaet, spiegelparitaet, nurPostgres = [] }) {
   const gruende = [];
-  const hinweise = [];
   if (!status || !status.spiegel_an) gruende.push(`${dom}: Spiegel aus`);
-  if (nurPostgres.includes("spiegelparitaet")) hinweise.push(`${dom}: Spiegel-Parität ${NUR_POSTGRES}`);
+  if (nurPostgres.includes("spiegelparitaet")) gruende.push(`${dom}: Spiegel-Parität ${NUR_POSTGRES}`);
   else {
     const sp = (spiegelparitaet && spiegelparitaet.paritaet) || {};
     for (const f of ["fehlt", "ueberzaehlig", "abweichend", "unlesbar"]) if (Number(sp[f] || 0) > 0) gruende.push(`${dom}: Spiegel-Parität ${f} = ${sp[f]}`);
   }
-  if (nurPostgres.includes("paritaet")) hinweise.push(`${dom}: Lese-Parität ${NUR_POSTGRES}`);
+  if (nurPostgres.includes("paritaet")) gruende.push(`${dom}: Lese-Parität ${NUR_POSTGRES}`);
   else {
     const p = paritaet || {};
     if (Number(p.schluessel || 0) !== Number(p.gleich || 0)) gruende.push(`${dom}: Lese-Parität ${p.gleich || 0}/${p.schluessel || 0}`);
     for (const f of ["abweichend", "form_fehlt", "unlesbar"]) if (Number(p[f] || 0) > 0) gruende.push(`${dom}: Lese-Parität ${f} = ${p[f]}`);
   }
   if (status && Number(status.abweichungen_24h || 0) > 0) gruende.push(`${dom}: ${status.abweichungen_24h} Abweichung(en) 24h`);
-  return hinweise.length ? { bereit: gruende.length === 0, gruende, hinweise } : { bereit: gruende.length === 0, gruende };
+  return { bereit: gruende.length === 0, gruende };
 }
 
 async function lesen(ref, query) {
@@ -132,9 +131,9 @@ async function main(argv) {
     const zeig = (geste, v) => (nurPostgres.includes(geste) ? NUR_POSTGRES : JSON.stringify(v));
     console.log(dom.padEnd(16), `modus=${status ? status.modus : "?"}`, `spiegel=${status && status.spiegel_an ? "an" : "aus"}`,
       `formen=${status ? status.formen : "?"}`, `lese=${zeig("paritaet", paritaet)}`, `spiegelpar=${zeig("spiegelparitaet", spiegelparitaet)}`,
-      u.bereit ? "BEREIT" : `NICHT BEREIT: ${u.gruende.join(" · ")}`, ...(u.hinweise ? [`· ${u.hinweise.join(" · ")}`] : []));
+      u.bereit ? "BEREIT" : `NICHT BEREIT: ${u.gruende.join(" · ")}`);
   }
-  return alle ? 0 : 1;
+  return alle ? 0 : 3;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

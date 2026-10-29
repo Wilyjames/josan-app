@@ -13,7 +13,7 @@
 // Domänennamen, kein Wert. SUPABASE_ACCESS_TOKEN nur aus der Umgebung, wird nie ausgegeben.
 // Read-only-Pfad ohne EXECUTE (42501 auf Staging, 29.10.2026, #43 6499422185) : der Spiegel kommt
 // per select aus app_config.kv_spiegel (wie kv_spiegel_an) ; kv_lese_paritaet wird erst per
-// has_function_privilege gefragt — fehlt das Recht, steht „Parität nur als postgres messbar“, kein Exit 1.
+// has_function_privilege gefragt — fehlt das Recht, steht „Parität nur als postgres messbar“ : nicht bereit (Exit 3), kein Exit 1.
 // =============================================================================
 import { KV_LESE_QUELLEN } from "../../src/data/kvLeseQuellen.js";
 
@@ -76,18 +76,20 @@ export function sqlLesen(dom, { paritaet = true } = {}) {
 export function hinein(query) { return `begin transaction read only;\n${query};\nrollback;`; }
 
 /** Urteil je Domäne aus der Server-Zeile (oder keiner). `paritaetNurPostgres` : Parität im Lese-Pfad
- *  nicht messbar (kein EXECUTE) — übersprungen und benannt, wie d9a7bedce, kein Grund für „nicht bereit“. */
+ *  nicht messbar (kein EXECUTE) — „bereit“ heißt gemessen (Koordinator #43 6500319819) : nicht bereit,
+ *  die Parität wird als postgres gemessen. */
 export function urteil(z, { paritaetNurPostgres = false } = {}) {
   if (!z) return { bereit: false, grund: "Lesequelle fehlt auf dem Server (Migration nicht eingespielt)" };
   const p = z.paritaet || {};
   const nein = [];
   if (!z.spiegel_an) nein.push("Spiegel aus");
-  if (!paritaetNurPostgres) {
+  if (paritaetNurPostgres) nein.push(`Parität ${NUR_POSTGRES}`);
+  else {
     if (Number(p.schluessel || 0) !== Number(p.gleich || 0)) nein.push(`Parität ${p.gleich || 0}/${p.schluessel || 0}`);
     for (const f of ["abweichend", "form_fehlt", "unlesbar"]) if (Number(p[f] || 0) > 0) nein.push(`${f}=${p[f]}`);
   }
   if (Number(z.abweichungen_24h || 0) > 0) nein.push(`${z.abweichungen_24h} Abweichung(en) 24h`);
-  return { bereit: nein.length === 0, grund: nein.join(" · "), modus: z.modus, hinweis: paritaetNurPostgres ? `Parität ${NUR_POSTGRES}` : "" };
+  return { bereit: nein.length === 0, grund: nein.join(" · "), modus: z.modus, nurPostgres: paritaetNurPostgres };
 }
 
 /** Eine Domäne lesen ; fehlt EXECUTE auf kv_lese_paritaet (Vorabfrage oder 42501), ohne Parität.
@@ -132,8 +134,8 @@ export async function main(argv = process.argv.slice(2), { abfrage = sql, log = 
     const { z, nurPostgres } = await domaeneLesen(abfrage, ziel.ref, d, darf);
     const u = urteil(z, { paritaetNurPostgres: nurPostgres && !!z });
     if (!u.bereit) offen++;
-    if (u.hinweis) nurPg++;
-    log(`${g.gruppe}\t${d}\t${u.modus || "-"}\t${u.bereit ? "bereit" : "NICHT bereit: " + u.grund}${u.hinweis ? " · " + u.hinweis : ""}`);
+    if (u.nurPostgres) nurPg++;
+    log(`${g.gruppe}\t${d}\t${u.modus || "-"}\t${u.bereit ? "bereit" : "NICHT bereit: " + u.grund}`);
   }
   log(`F2 : ${offen} Domäne(n) nicht bereit${nurPg ? ` · Parität bei ${nurPg} Domäne(n) ${NUR_POSTGRES}` : ""}`);
   return offen ? 3 : 0;

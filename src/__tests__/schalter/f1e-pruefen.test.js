@@ -100,9 +100,9 @@ describe("f1e-pruefen: read-only ohne EXECUTE (PGlite)", () => {
       const m = await f1e.messen(ohneRecht, dom);
       expect(m.nurPostgres).toEqual(["paritaet", "spiegelparitaet"]);
       const u = urteil(dom, m);
-      expect(u.hinweise.join()).toMatch(/nur als postgres messbar/);
-      if (dom === "lohnsaetze") expect(u.bereit).toBe(true);     // Exit wie d9a7bedce : übersprungen, nicht rot
-      else expect(u.gruende.join()).toMatch(/Spiegel aus/);
+      expect(u.gruende.join()).toMatch(/Lese-Parität nur als postgres messbar/);
+      expect(u.bereit).toBe(false);                               // „bereit“ heißt gemessen (6500319819)
+      if (dom !== "lohnsaetze") expect(u.gruende.join()).toMatch(/Spiegel aus/);
       // mit Recht (postgres) wird gemessen wie bisher
       const p = await f1e.messen(alsPostgres, dom);
       expect(p.nurPostgres).toEqual([]);

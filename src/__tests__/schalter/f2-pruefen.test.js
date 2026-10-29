@@ -44,6 +44,7 @@ describe("schalter F2 – Prüf-Skript", () => {
     expect(urteil({ ...ok, paritaet: { schluessel: 1, gleich: 0, abweichend: 1 } }).bereit).toBe(false);
     expect(urteil({ ...ok, abweichungen_24h: 2 }).bereit).toBe(false);
     expect(urteil(undefined).bereit).toBe(false);
+    expect(urteil(ok, { paritaetNurPostgres: true })).toMatchObject({ bereit: false, grund: "Parität nur als postgres messbar" }); // „bereit“ heißt gemessen (6500319819)
   });
 
   it("Staging-Lauf: Exit 0 wenn alle bereit, 3 sonst; Ausgabe ohne Werte", async () => {
@@ -84,15 +85,15 @@ describe("schalter F2 – read-only ohne EXECUTE (PGlite)", () => {
   }, 300000);
   afterAll(async () => { if (db) await db.close(); });
 
-  it("kein Absturz mit 42501 : Spiegel per select gelesen, Parität „nur als postgres messbar“, Exit wie d9a7bedce", async () => {
+  it("kein Absturz mit 42501 : Spiegel per select gelesen, Parität „nur als postgres messbar“ = nicht bereit, Exit 3", async () => {
     const zeilen = [];
     const code = await main(["--staging", "--gruppe", "fahrgemeinschaft"], { abfrage: ohneRecht, log: (...a) => zeilen.push(a.join(" ")) });
     const text = zeilen.join("\n");
     expect(text).toMatch(/nur als postgres messbar/);
     // Spiegel kommt ohne Funktion : fahrgemeinschaft an (gesetzt), eine andere Domäne aus
-    expect(text).toMatch(/\tfahrgemeinschaft\t\S+\tbereit · Parität nur als postgres messbar/);
+    expect(text).toMatch(/\tfahrgemeinschaft\t\S+\tNICHT bereit: Parität nur als postgres messbar/);
     expect(text).toMatch(/\tfahrgemeinschaft_regeln\t.*Spiegel aus/);
-    expect([0, 3]).toContain(code);
+    expect(code).toBe(3);
     // mit Recht (postgres) wird die Parität wie bisher gemessen
     const [z] = await q(sqlLesen("fahrgemeinschaft"));
     expect(z.spiegel_an).toBe(true);
@@ -104,7 +105,7 @@ describe("schalter F2 – read-only ohne EXECUTE (PGlite)", () => {
       return [{ domaene: "unterkunft", spiegel_an: true, modus: "kv", abweichungen_24h: 0, paritaet: null }];
     };
     const z2 = [];
-    expect(await main(["--staging", "--gruppe", "unterkunft"], { abfrage: fake("HTTP 400 ERROR: 42501: permission denied for function kv_lese_paritaet"), log: (...a) => z2.push(a.join(" ")) })).toBe(0);
+    expect(await main(["--staging", "--gruppe", "unterkunft"], { abfrage: fake("HTTP 400 ERROR: 42501: permission denied for function kv_lese_paritaet"), log: (...a) => z2.push(a.join(" ")) })).toBe(3);
     expect(z2.join("\n")).toMatch(/nur als postgres messbar/);
     await expect(main(["--staging", "--gruppe", "unterkunft"], { abfrage: fake("HTTP 500 Zeitüberschreitung"), log: () => {} })).rejects.toThrow(/Zeitüberschreitung/);
   }, 120000);

@@ -1,6 +1,6 @@
 # Schalter-Runbook · Glocke (`notifications`) — K4-SCHALTER-NOTIF
 
-> **UNGEPRÜFT** (noch kein Urteil von PRÜFER-10, Stand `080f7518d`). Schritt 1 (`notifications:kv=aus`) bleibt gesperrt, bis der Koordinator über den Werksreset entschieden hat (OFFEN 1).
+> **UNGEPRÜFT** (noch kein Urteil von PRÜFER-10, Stand `080f7518d`). Werksreset entschieden (Inhaber, #43 6500368576): Variante A, unter `aus` zieht der Werksreset alle Glocken der Tabelle zurück — Vorbedingung von Schritt 1 erfüllt.
 
 Stand 29.10.2026, Basis `c7e0a2b6c` (r357). **Vorbereitung, nichts umgelegt.** Jeder Schritt braucht das OK des Inhabers.
 Prüf-Skript (nur lesend): `scripts/schalter/notif-pruefen.mjs` — Bank `src/__tests__/schalter/notif-pruefen-pglite.test.js`.
@@ -43,7 +43,7 @@ Die Verlauf-Übernahme (`read_from.verlauf`, eventlog → Tabelle) gehört nicht
 - **Vorbedingungen:**
   1. Prüf-Skript: `PHASE 1`, `bereit_fuer_aus=true` (`nur_kv=0`, `unlesbar=0` aus `glocke_kv_paritaet()`).
   2. Mess-Skript vorher (`--fenster 30`): `tabelle_neu > 0` (die Glocke lebt) und `kv_schreibungen_notifv2 > 0` (heutiger Zustand).
-  3. **OFFEN — Entscheid des Koordinators:** Werksreset unter `aus` zieht alle Glocken der Tabelle zurück (Postfach leer), `src/modules/demo/global.js:720`. Ohne Entscheid nicht umlegen.
+  3. **Entschieden (Inhaber, #43 6500368576, Variante A):** Werksreset unter `aus` zieht alle Glocken der Tabelle zurück (Postfach leer), `src/modules/demo/global.js:720` — so gebaut, kein Code nötig.
   4. `scripts/stammdaten/fit-bereinigen.mjs` und `supabase/functions/backfill/index.ts:551` dürfen danach **nicht** mehr gegen `state:notifv2` laufen (Absprache mit Deploy).
 - **Befehl:**
   `update public.app_config set value = value || '{"notifications:kv":"aus"}'::jsonb where key = 'read_from';`
@@ -65,7 +65,7 @@ Nicht hier beschrieben (K4-SCHALTER-VERLAUF). Abhängigkeit: keine harte; erst n
 - **Nutzer merkt:** nichts (eine zusätzliche, gedrosselte RPC je Schreibung).
 
 ## OFFEN
-1. Werksreset unter `aus` leert das Postfach — Entscheid des Koordinators offen (Vorbedingung von Schritt 1).
+1. Werksreset unter `aus` leert das Postfach — entschieden: Variante A (Inhaber, #43 6500368576).
 2. `fit-bereinigen.mjs` / `backfill` nach `aus` nicht mehr gegen `notifv2`.
 3. Ziele (`bi`) nach der Kaskade nur in der KV-Kopie (RENDU K4-NOTIF-KV-AUS, OFFEN 1).
 4. Prod-Wert `read_from.notifications=tables` stammt aus der Messung vom 26.10.; vor Schritt 1 mit dem Prüf-Skript bestätigen.

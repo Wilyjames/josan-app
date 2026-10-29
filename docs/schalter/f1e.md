@@ -27,8 +27,8 @@ Ziel `<ref>`: Staging `sbiwnyrmfroabvnbjslj`; Prod dieselben Befehle mit `--ref 
 node scripts/schalter/f1e-pruefen.mjs --staging                                  # Staging
 node scripts/schalter/f1e-pruefen.mjs --ref uvtruhrykxkvjutbzkup --nur-lesen-prod # Prod, nur Deploy-Agent
 ```
-EXIT 0 = beide bereit (Spiegel an, Spiegel-Parität 0, Lese-Parität voll, 0 Abweichungen 24 h); 1 = nicht bereit (Grund steht in der Zeile); 2 = kein/falsches Ziel, Prod ohne `--nur-lesen-prod` oder kein Token.
-Ohne EXECUTE auf die Paritätsfunktionen im Read-only-Pfad (Staging, 29.10.2026) steht `lese=`/`spiegelpar=nur als postgres messbar` mit Hinweis, die Parität zählt dann nicht ins Exit — sie wird als postgres gemessen.
+EXIT 0 = beide bereit (Spiegel an, Spiegel-Parität 0, Lese-Parität voll, 0 Abweichungen 24 h); 3 = nicht bereit (Grund steht in der Zeile); 2 = kein/falsches Ziel, Prod ohne `--nur-lesen-prod` oder kein Token; 1 = Fehler.
+Ohne EXECUTE auf die Paritätsfunktionen im Read-only-Pfad (Staging, 29.10.2026) steht `lese=`/`spiegelpar=nur als postgres messbar` — „bereit“ heißt gemessen (Koordinator #43 6500319819): die Domäne ist dann **nicht bereit** (Exit 3), bis die Parität als postgres in `begin transaction read only … rollback` gemessen ist.
 Vor ② ist „Lese-Parität form_fehlt > 0“ erwartet (Form noch leer): das Skript meldet dann NICHT BEREIT nur mit `form_fehlt`; jeder andere Grund hält an.
 
 ## 2. Schritte je Domäne `<d>` (erst `monatsabschluss`, dann `lohnsaetze`)
