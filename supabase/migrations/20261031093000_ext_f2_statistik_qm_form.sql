@@ -75,9 +75,9 @@ insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key) v
    'EXT Domaenen F2 (29.10.2026) : Statistik/Projekte en forme commune (state:statistik, _befunde, _entscheidungen, _wirtschaftregeln, '
    'projekte, nachtraege, kundenkataloge). Meme classe que material_kv_eintraege : la table ne decide rien, elle suit chaque cle par le miroir.',
    'state:statistik'),
-  ('qm_kv_eintraege', 'betrieb',
+  ('qm_kv_eintraege', 'referenz',
    'EXT Domaenen F2 (29.10.2026) : QM en forme commune (state:nichtkonformitaeten, qm_freigaben, auditmappen, nachfassen). '
-   'Du saisi : la table suit la cle par le miroir.',
+   'La classe suit la cle (garde wache2 : state:nichtkonformitaeten survit a la sortie d usine) ; la table suit la cle par le miroir.',
    'state:nichtkonformitaeten')
 on conflict (tabelle) do update
   set klasse = excluded.klasse, begruendung = excluded.begruendung,
@@ -372,18 +372,59 @@ $$;
 revoke all on function public.kvs_nachfassen_paritaet() from public, anon, authenticated;
 
 -- ④ das Spiegel-Register (Spiegel aus, solange app_config.kv_spiegel.<d> nicht "an" ist) ------
-insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet) values
-  ('statistik', 'state:statistik', false, 'kvs_statistik', 'kvs_statistik_paritaet'),
-  ('statistik_befunde', 'state:statistik_befunde', false, 'kvs_statistik_befunde', 'kvs_statistik_befunde_paritaet'),
-  ('statistik_entscheidungen', 'state:statistik_entscheidungen', false, 'kvs_statistik_entscheidungen', 'kvs_statistik_entscheidungen_paritaet'),
-  ('statistik_wirtschaftregeln', 'state:statistik_wirtschaftregeln', false, 'kvs_statistik_wirtschaftregeln', 'kvs_statistik_wirtschaftregeln_paritaet'),
-  ('projekte', 'state:projekte', false, 'kvs_projekte', 'kvs_projekte_paritaet'),
-  ('nachtraege', 'state:nachtraege', false, 'kvs_nachtraege', 'kvs_nachtraege_paritaet'),
-  ('kundenkataloge', 'state:kundenkataloge', false, 'kvs_kundenkataloge', 'kvs_kundenkataloge_paritaet'),
-  ('nichtkonformitaeten', 'state:nichtkonformitaeten', false, 'kvs_nichtkonformitaeten', 'kvs_nichtkonformitaeten_paritaet'),
-  ('qm_freigaben', 'state:qm_freigaben', false, 'kvs_qm_freigaben', 'kvs_qm_freigaben_paritaet'),
-  ('auditmappen', 'state:auditmappen', false, 'kvs_auditmappen', 'kvs_auditmappen_paritaet'),
-  ('nachfassen', 'state:nachfassen', false, 'kvs_nachfassen', 'kvs_nachfassen_paritaet')
+-- je Domäne eine Anweisung (s01-quellen-register ⑦ liest die erste Zeile jeder insert-Anweisung)
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('statistik', 'state:statistik', false, 'kvs_statistik', 'kvs_statistik_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('statistik_befunde', 'state:statistik_befunde', false, 'kvs_statistik_befunde', 'kvs_statistik_befunde_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('statistik_entscheidungen', 'state:statistik_entscheidungen', false, 'kvs_statistik_entscheidungen', 'kvs_statistik_entscheidungen_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('statistik_wirtschaftregeln', 'state:statistik_wirtschaftregeln', false, 'kvs_statistik_wirtschaftregeln', 'kvs_statistik_wirtschaftregeln_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('projekte', 'state:projekte', false, 'kvs_projekte', 'kvs_projekte_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('nachtraege', 'state:nachtraege', false, 'kvs_nachtraege', 'kvs_nachtraege_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('kundenkataloge', 'state:kundenkataloge', false, 'kvs_kundenkataloge', 'kvs_kundenkataloge_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('nichtkonformitaeten', 'state:nichtkonformitaeten', false, 'kvs_nichtkonformitaeten', 'kvs_nichtkonformitaeten_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('qm_freigaben', 'state:qm_freigaben', false, 'kvs_qm_freigaben', 'kvs_qm_freigaben_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('auditmappen', 'state:auditmappen', false, 'kvs_auditmappen', 'kvs_auditmappen_paritaet')
+on conflict (domaene) do update
+  set schluessel = excluded.schluessel, praefix = excluded.praefix,
+      funktion = excluded.funktion, paritaet = excluded.paritaet;
+insert into public.kv_spiegel_quellen (domaene, schluessel, praefix, funktion, paritaet)
+values ('nachfassen', 'state:nachfassen', false, 'kvs_nachfassen', 'kvs_nachfassen_paritaet')
 on conflict (domaene) do update
   set schluessel = excluded.schluessel, praefix = excluded.praefix,
       funktion = excluded.funktion, paritaet = excluded.paritaet;
