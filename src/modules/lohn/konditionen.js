@@ -452,7 +452,7 @@ export function konditionenAnwenden(liste) {
 /** K3-FIX-BUERO (ii) · 29.10.2026 (Koordinator #20 6487055393) : DIE GESCHLOSSENEN
  *  MONATE, DIE DEN GRUNDLOHN EINER BÜRO-PERSON BINDEN. Jeder geschlossene
  *  Büro-Monat ; ein geschlossener Baustellen-Monat nur, wenn sein Foto die
- *  Person enthält, eine Zeile ohne maId trägt oder fehlt — im Zweifel zählt
+ *  Person enthält, eine Zeile ohne maId trägt, leer ist oder fehlt — im Zweifel zählt
  *  er. Ein geschlossener Monat, dessen Zahl die Person trägt, wird so nie
  *  berührt. `bau` : state:monatsabschluss, `buero` : state:bueroabschluss. */
 export function geschlosseneFuerBueroMa(bau, buero, maId) {
@@ -461,7 +461,8 @@ export function geschlosseneFuerBueroMa(bau, buero, maId) {
   for (const [m, r] of Object.entries(bau || {})) {
     if (!r || r.status !== "geschlossen") continue;
     const je = r.schnappschuss && r.schnappschuss.lohn && r.schnappschuss.lohn.jeMitarbeiter;
-    if (!Array.isArray(je) || je.some((z) => !z || !z.maId || String(z.maId) === String(maId))) zu.add(m);
+    // PRÜFER-4 (#20) : ein LEERES Foto entsteht, wenn die Lohnrechnung beim Schließen fehlte (abschluss/logic.js) — im Zweifel geschlossen.
+    if (!Array.isArray(je) || !je.length || je.some((z) => !z || !z.maId || String(z.maId) === String(maId))) zu.add(m);
   }
   return [...zu].sort();
 }

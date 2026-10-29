@@ -57,6 +57,11 @@ describe("(ii) die Regel « ein geschlossener Monat wird nie berührt » bleibt"
     MEM["state:monatsabschluss"] = BAU_ZU(foto("b1", null));
     expect(await BP.bueroKonditionAb("2026-10-01", "o1")).toBe("2026-11-01");
   });
+  it("LEERES Foto (jeMitarbeiter: [], die Lohnrechnung fehlte beim Schließen) → im Zweifel zählt der Monat (ab 01.11.) — PRÜFER-4 #20", async () => {
+    MEM["state:monatsabschluss"] = BAU_ZU(foto());
+    expect(await BP.bueroKonditionAb("2026-10-01", "o1")).toBe("2026-11-01");
+    expect((await setzen()).gueltigAb).toBe("2026-11-01");
+  });
   it("kein Foto → der Monat zählt (ab 01.11.)", async () => {
     MEM["state:monatsabschluss"] = BAU_ZU(undefined);
     expect(await BP.bueroKonditionAb("2026-10-01", "o1")).toBe("2026-11-01");
