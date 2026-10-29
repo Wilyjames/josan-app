@@ -5,7 +5,7 @@
 // Punkte (nur gezielt):
 //  ① Löschen per App-Geste (« 🗑 Zeile » wochenplan.zeile-loeschen / kasten.zeile-loeschen, « × » wm-del) → neue Zeile data-testid=papierkorb-zeile
 //  ② Wiederherstellen (papierkorb-wiederherstellen) → Wochenplan-Zeilen (Text) gleich wie vor dem Löschen (bytegleich = Zeilentext je Band (.wm-band))
-//  ③ genau 1 Verlauf-Zeile « wiederhergestellt von … » je Wiederherstellung (Menü verlauf, Zählung vor/nach)
+//  ③ genau 1 Verlauf-Zeile « Aus dem Papierkorb wiederhergestellt » je Wiederherstellung (Menü verlauf, Zählung vor/nach)
 //  ④ Rolle ohne plan.write → 42501 (RPC plan_woche_schreiben mit leeren Argumenten ; die Berechtigungsprüfung steht VOR jeder Wirkung, nichts wird geschrieben)
 // « 🗑 Baustelle » und Dashboards-Reset werden NICHT angefasst. Schreiber/Wiederherstellen/Verlauf: Rolle master (hat plan, dokumente, verlauf). Passwort nur aus process.env.
 // Trockenlauf: RETEST354_ZIEL=lokal node scripts/retest355/dispo/r5.mjs
@@ -25,7 +25,7 @@ const korbIds = async (page) => { await page.waitForSelector("[data-testid=papie
   return page.evaluate((m) => [...document.querySelectorAll("[data-testid=papierkorb-zeile]")].map((tr) => ({ txt: (tr.innerText || "").replace(/\s+/g, " ").trim(), domaene: ((tr.querySelector("[data-testid=papierkorb-domaene]") || {}).innerText || "").split("\n")[0] }))
     .filter((z) => z.txt.includes(m)), MARKE355); };
 const verlaufZahl = async (page) => { if (!(await gehErsten(page, ["verlauf"]))) return null; await page.waitForTimeout(2500);
-  return page.evaluate(() => ((document.querySelector("main.main") || document.body).innerText.match(/wiederhergestellt von/g) || []).length); };
+  return page.evaluate(() => ((document.querySelector("main.main") || document.body).innerText.match(/Aus dem Papierkorb wiederhergestellt|wiederhergestellt von/g) || []).length); };   // Nachlauf eb0bc4953 : Wortlaut « Aus dem Papierkorb wiederhergestellt » (vorher « wiederhergestellt von … »)
 
 const kwText = (page) => page.evaluate(() => (([...document.querySelectorAll("main.main button")].map((b) => (b.innerText || "").trim()).find((t) => /^KW \d+/.test(t))) || "").replace(/\s+/g, " "));
 /** Wochenplan öffnen und per ‹ › auf KW 45 (Testwoche) stellen ; false, wenn es nicht gelingt. */
@@ -81,8 +81,8 @@ export async function lauf() {
         const nach = await zeilenText(page);
         pruefe(JSON.stringify(nach) === JSON.stringify(vorher), G, "Wochenplan nach Wiederherstellen bytegleich (Zeilentext je Band (.wm-band))", SCHREIBER, `${vorher.length} → ${nach.length} Zeilen`);
         const nachVerlauf = await verlaufZahl(page);
-        if (vorVerlauf === null || nachVerlauf === null) nm(G, "genau 1 Verlauf-Zeile « wiederhergestellt von … »", "Menü verlauf fehlt", SCHREIBER);
-        else pruefe(nachVerlauf - vorVerlauf === 1, G, "genau 1 Verlauf-Zeile « wiederhergestellt von … »", SCHREIBER, `vorher ${vorVerlauf} · nachher ${nachVerlauf}`);
+        if (vorVerlauf === null || nachVerlauf === null) nm(G, "genau 1 Verlauf-Zeile « Aus dem Papierkorb wiederhergestellt »", "Menü verlauf fehlt", SCHREIBER);
+        else pruefe(nachVerlauf - vorVerlauf === 1, G, "genau 1 Verlauf-Zeile « Aus dem Papierkorb wiederhergestellt »", SCHREIBER, `vorher ${vorVerlauf} · nachher ${nachVerlauf}`);
         await planKW45(page);
       }
     });
