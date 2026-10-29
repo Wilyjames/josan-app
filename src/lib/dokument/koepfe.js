@@ -17,7 +17,7 @@ import { DEMO, istTeamModus, ausstehendeSchreibungen, aufSchreiben } from "../st
 import { kopfStandLesen } from "./kopfStand.js";
 
 export const DOKUMENTE_KOEPFE_QK = ["dokumente", "koepfe"];
-export const KOPF_FELDER = Object.freeze(["anr", "lnNr", "baustelle"]);
+import { KOPF_FELDER } from "./kopfWache.js"; export { KOPF_FELDER };   // K3-SCHALTER-D2 : la liste vit dans kopfWache.js (ablage.js la lit sans cycle)
 
 /** La tête d'UNE fiche brute (la règle de 20261029160610, mot pour mot ; 20261030350100 : sans le trait des signatures). */
 export function dokumentKopf(d) {

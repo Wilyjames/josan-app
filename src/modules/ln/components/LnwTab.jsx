@@ -39,7 +39,7 @@ import { postfachBaustellen } from "../../dateien/logic.js";
 import { aktenRepository } from "../../projekte/repository.js";
 import { gruppenKaesten, checklisteAbgleich } from "../../../lib/checkliste.js";
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { quittungSpeichern } from "../../../lib/dokument/quittung.js";
+import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { quittungSpeichern } from "../../../lib/dokument/quittung.js"; import { dokumenteListeAbfrage, useVolleDokumente } from "../../../lib/dokument/listenLeser.js";
 // 30.09.2026 · P5 (clauses 237 et 248 ; Nachtrag de P2, point 2) — le moteur
 // de sortie de la maison, celui-là même que la branche DOKUMENT emploie : le
 // gabarit par le modèle, la pièce rangée, la cloche à chaque concerné.
@@ -161,7 +161,7 @@ export default function LnwTab({
   // la même que celle du planFolger : la date en ISO (vide si illisible, jamais
   // le 1er janvier 1970) et le `sid` de la cellule, qui nomme la ligne.
 
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  const dokQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables ; les pièces de la grappe se rechargent complètes (dokumenteVoll)
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
 
   // ------------------------------------------------------------
@@ -326,7 +326,7 @@ export default function LnwTab({
   // ------------------------------------------------------------
   const kaestenDerGruppe = useMemo(
     () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
-    [weeks, gruppe]);
+    [weeks, gruppe]); /* K3-SCHALTER-D2 (#20 6500331232) : sous tables la liste porte des TÊTES ; la Vorbereitung lit le contenu (tabellen, Fassung) et la quittance range la fiche ENTIÈRE — les pièces de la grappe se rechargent complètes par dokument_lesen (listenLeser.js). Sous kv : la liste telle quelle ; `dokListe` garde une référence stable (le rechargement ne boucle pas). */ const derGruppe = useMemo(() => { const keys = new Set([gewaehlt && gewaehlt.key, grundlage && grundlage.baustelleKey, ...((grundlage && grundlage.baustellen) || []), ...kaestenDerGruppe].filter(Boolean)); return (d) => keys.has(d.baustelle) || (Array.isArray(d.baustellen) && d.baustellen.some((k) => keys.has(k))); }, [gewaehlt, grundlage, kaestenDerGruppe]); const dokListe = useMemo(() => (dokQ.data === undefined ? null : (dokQ.data || [])), [dokQ.data]); const dokumenteVoll = useVolleDokumente(dokListe, derGruppe);
   const anlegenLaeuft = useRef(false); const quittierenGeste = async (dok, auftrag, { zurueck = false } = {}) => { try { const r = await quittungSpeichern(dokumentAblage, dok, { ...auftrag, von: akteur }, { zurueck }); frisch(); return r; } catch (e) { return { refus: { text: schreibFehlerText(e) } }; } }; // W2 · 26.10.2026 : la quittance du LN-Manager, sous le droit « dateien » de la porte `speichern`
   const entwurfAnlegen = async (entwurf) => {
     if (anlegenLaeuft.current || !entwurf) return null;
@@ -496,7 +496,7 @@ export default function LnwTab({
           baustelleKey={(grundlage && grundlage.baustelleKey) || gewaehlt.key} baustellen={grundlage ? grundlage.baustellen : null} ergaenzen={grundlage ? grundlage.offen : null} onQuittieren={darfSchreiben ? quittierenGeste : undefined}
           /* `dokumente` vaut `[]` seulement quand la lecture a EU LIEU : une
              liste non lue reste `null`, et l'écran ne dira pas « aucun ». */
-          dokumente={dokQ.data === undefined ? null : (dokQ.data || [])}
+          dokumente={dokumenteVoll}
           darfSchreiben={darfSchreiben}
           akteur={akteur}
           toast={toast}

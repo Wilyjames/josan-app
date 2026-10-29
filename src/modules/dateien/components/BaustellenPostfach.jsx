@@ -78,7 +78,7 @@ import { PostfachDownload } from "../../dokumentation/components/DokumentationBe
 // dans le graphe de ce fichier (le bouton juste au-dessus en vient) ; on lui
 // emprunte sa règle plutôt que d'en écrire une seconde, qui divergerait.
 import { datumVon } from "../../dokumentation/logic.js";
-import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
+import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
 // master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
@@ -758,7 +758,7 @@ export default function BaustellenPostfach(props) {
   };
   // 516 : le volet LN lit aussi les Leistungsnachweise dérivés du plan (507),
   // sous la clé de cache commune `["dokumente"]`.
-  const dokAbgQ = useQuery({ queryKey: ["dokumente"], queryFn: () => import("../../../lib/dokument/ablage.js").then((m) => m.dokumentAblage.liste()) });
+  const dokAbgQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js) — postfachLn ne lit que la tête
   const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState, dokAbgQ.data || null) : null), [week, kasten, lnState, dokAbgQ.data]);
   const kraftstoff = useMemo(() => postfachKraftstoff(fuelreq, kasten, tbZuordnung, sd && +sd.verbrauch), [fuelreq, kasten, tbZuordnung, sd]);
   // Suivi QR : matériel actuellement sorti sur CETTE Baustelle (lien Lager ↔ chantier).

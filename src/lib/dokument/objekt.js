@@ -184,7 +184,7 @@ export const DOKUMENT_REFUS = {
     "Auf den Schichten dieses Dokuments steht niemand mit einem Code 150, 175, 325 oder 350 — nur diese Personen halten das Gerät, wenn der Kunde unterschreibt. Die Unterschrift auf dem Papier bleibt offen.",
   pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
-  inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.",
+  inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.", nur_kopf: "Das Dokument ist nicht vollständig geladen — bitte erneut öffnen und dann speichern.",   // nur_kopf : K3-SCHALTER-D2, kopfWache.js
   // 01.10.2026 · Q-B1 ⑥ — UNE FASSUNG N'A QU'UNE SUITE. Deux versions neuves
   // tirées de la même feuille feraient une chaîne qui bifurque : deux « v2 »,
   // et personne ne saurait laquelle fait foi. Le refus nomme la suite qui

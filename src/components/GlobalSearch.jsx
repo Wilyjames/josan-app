@@ -17,7 +17,7 @@ import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
 // deux lectures à CHAQUE rendu de l'application pour un écran qu'on ouvre
 // trois fois par jour.
 import { aktenRepository, AKTEN_QK } from "../modules/projekte/repository.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../lib/dokument/ablage.js";
+import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js";   // K3-SCHALTER-D2 : têtes sous tables
 
 const norm = (s) => String(s || "").toLowerCase();
 
@@ -58,7 +58,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   // la loupe écrirait « Nichts gefunden. » sur une lecture qui n'a pas eu lieu
   // (n°450, « un inconnu montré comme un fait »).
   const aktenQ = useQuery({ queryKey: AKTEN_QK, queryFn: () => aktenRepository.lesen() });
-  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  const dokQ = useQuery(dokumenteListeAbfrage());
   const akten = aktenQ.data === undefined ? null : aktenQ.data;
   const dokumente = dokQ.data === undefined ? null : dokQ.data;
   const results = useMemo(
