@@ -99,6 +99,11 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 11:29Z:** (Kurzfassung)
+  - **ext/train-r357 bestätigt als nächster Train** (nach r356), läuft parallel mit weiteren Merges (`d5b5193e5`). Beide Trains laufen gleichzeitig, saubere Zuordnung je Zweig/Prüfer.
+  - **Ersatz macht Gesundheitsprüfung** der K3-Sitzungen, archiviert fertige (K3-F2-STATISTIK: Arbeit in beiden Trains grün, sauber beendet).
+  - K4-F2-LEGACY volle Suite grün (43256 Tests). Weitere Shard-Kombinationsbugs identifiziert und zugewiesen (lohnkosten-Schlüssel-Pin).
+  - Kein Crossing.
 - **Stand 11:12Z:** (ENDSPURT, sehr hohes Tempo, Kurzfassung)
   - **Train r356 Shard-Integration:** mehrere Kombinations-Bugs gefunden (nur beim Zusammenspiel zweier Zweige rot, einzeln jeweils grün): NETZ_FRIST_MS-Pin (K4-alt-warm vs. Train), `addB`-Zusammenspiel K4-DUPLIKAT × K4-PLUS, `liens.test.js`-Generatoren. Jeweils sauber zugewiesen (PRÜFER-4/8, K4) und in Arbeit.
   - **Prüfer-Umverteilung ohne Doppelarbeit:** `ef7457a88` (Kollision) geht von PRÜFER-4 an PRÜFER-6, PRÜFER-4 gibt seine Rohwerte weiter statt ein eigenes Urteil zu fällen — explizit vermieden, dass beide urteilen.
