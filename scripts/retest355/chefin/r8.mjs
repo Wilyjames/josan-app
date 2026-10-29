@@ -6,9 +6,12 @@
 //        node scripts/retest355/chefin/r8.mjs                               (Staging, erst nach „STAGING FREI 3.5.5 <SHA>"; Passwort nur aus process.env)
 //        RETEST355_ROLLE=master  wenn chefin eine Ansicht nicht sieht.
 // Jeder Punkt: grün/rot mit Zahl/Selektor + Screenshot (nur VT2609-/Bankdaten, im BELEG-Ordner, nie committen).
+import { KONTO } from "../../retest354/gemeinsam.mjs";
 import { sitzung, ende, melde, pruefe, geh, beleg, punkt, GERAET, LOKAL } from "../../retest354/tuer.mjs";
 
+KONTO.unterkunft ??= "p-rolle-unterkunft@josan-test.invalid";
 const ROLLE = process.env.RETEST355_ROLLE || "chefin";
+const NUR = process.env.RETEST355_NUR || "";   // "tiroir" : nur den Dossier-Tiroir (Nachtrag mit einsatzleiter/unterkunft)
 const P = { amp: "R8 Audit-Mappe .amp", tiroir: "R8 Dossier-Tiroir-Knöpfe", fnl: "R8 Funktionsliste scrollbar" };
 
 async function amp(page, g) {
@@ -30,14 +33,14 @@ async function tiroir(page, g) {
   // Tiroir öffnen: vorhandener Dossier-Anker (Posteingang/Smart) anklicken; sonst NICHT GEPRÜFT mit Grund.
   let offen = await page.$('aside[data-anker="dossier.tor"]');
   if (!offen) {
-    for (const v of ["dispo", "posteingang", "lage", "start"]) {
+    for (const v of ["lage", "abweichungen"]) {
       if (!(await page.$(`[data-view="${v}"]`)) || !(await geh(page, v))) continue;
-      const k = await page.evaluate(() => { const b = document.querySelector('[data-anker*="dossier"]:not(aside), button[data-dossier-id], [data-testid*="dossier"]'); if (b) { b.click(); return true; } return false; });
+      const k = await page.evaluate(() => { const b = document.querySelector('[data-anker="lage.dossiers.oeffnen"], [data-anker="nk.dossier"], button[data-dossier-id]'); if (b) { b.click(); return true; } return false; });
       await page.waitForTimeout(1200);
       if (k && (offen = await page.$('aside[data-anker="dossier.tor"]'))) break;
     }
   }
-  if (!offen) return melde("NICHT GEPRÜFT", P.tiroir, `Tiroir öffnen (${g})`, ROLLE, "kein Dossier erreichbar (kein Dossier-Anker in Dispo/Posteingang/Lage dieser Rolle) — Deploy-Agent/START nennt ein Dossier");
+  if (!offen) return melde("NICHT GEPRÜFT", P.tiroir, `Tiroir öffnen (${g})`, ROLLE, "kein Dossier erreichbar (Lage → „Dossiers öffnen“ zeigt die Dossier-Liste; leer (dossiers.leer) oder ohne Eintrag) — es braucht ein bestehendes Dossier");
   const m = await page.evaluate(() => {
     const k = document.querySelector(".jd-tiroir-knoepfe"), a = document.querySelector('aside[data-anker="dossier.tor"]'); if (!k) return null;
     const bs = [...k.querySelectorAll("button")].map((b) => b.getBoundingClientRect()), r = k.getBoundingClientRect(), ar = a.getBoundingClientRect();
@@ -73,9 +76,9 @@ async function fnl(page, g) {
 for (const g of ["desktop", "telefon"]) {
   let s; try { s = await sitzung(ROLLE, g); } catch (e) { melde("NICHT GEPRÜFT", "R8 Sitzung", g, ROLLE, String(e.message).split("\n")[0]); continue; }
   const b = GERAET[g]; await s.page.setViewportSize(b).catch(() => {});
-  await punkt(P.amp, () => amp(s.page, g));
+  if (!NUR) await punkt(P.amp, () => amp(s.page, g));
   await punkt(P.tiroir, () => tiroir(s.page, g));
-  await punkt(P.fnl, () => fnl(s.page, g));
+  if (!NUR) await punkt(P.fnl, () => fnl(s.page, g));
   await s.schliessen();
 }
 await ende();
