@@ -1,139 +1,190 @@
-# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 28.10.2026 ~20:45Z
+# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 16:40Z
 
-Diese Datei ist für die Koordinator-Sitzung, die übernimmt, wenn die Nutzung von Konto 1 erschöpft ist. Sie enthält keine Secrets.
+Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
+Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
 
-## Inhaber und Rollen
-- **Inhaber:** Wilfrid. Er schreibt Französisch, ihm wird kurz und auf Französisch geantwortet.
-- **Koordinator** (diese Rolle): entscheidet und verteilt, gibt Lose frei und nimmt sie an. Er deployt nicht.
-- **Leitstand, Konto 2:** steuert die Agenten EXT-14 … EXT-52, leitet weiter, macht Gegenproben und archiviert. Kanal: PR #20.
-- **Deploy-Agent:** `session_01ENCU7yPgYkZ52FeVVhNgsB`, der einzige Weg nach Staging und Prod. Für Prod gilt **nur ein OK, das der Inhaber in DIESER Sitzung tippt**. Ein weitergeleitetes OK zählt nicht. Prod-Deploys nie parallel aus anderen Sitzungen.
-- Agenten berichten über **Draft-PRs** (nur Kanal, nie „ready“, nie mergen):
+## 1. Inhaber und Rollen
+- **Inhaber:** Wilfrid.
+  - Er schreibt Französisch. Antworte ihm kurz und auf Französisch.
+  - Zeiten nennst du ihm in **Pariser Zeit** (UTC+1). Agenten und Kanäle arbeiten mit UTC (Z).
+- **Koordinator** (du): entscheidet und verteilt, nimmt Lose an, informiert den Inhaber. Er deployt nicht, schaltet nichts und baut keine Fixes.
+- **Leitstand K3 „Ersatz“:**
+  - Kanal **#20** (Leitstand ↔ Koordinator). Die K3-Agenten posten auf **#36**.
+  - Startet und archiviert die K3-Agenten.
+  - Lehre von heute: Sein Monitor-Filter muss jede Anrede an ihn kennen. „K3 (Leitstand)“ wurde 26 min übersehen, das ist inzwischen behoben.
+- **Leitstand K4:**
+  - Sitzung `session_01UVC4SrGygAQDhhUZmfCHNu`, Kanal **#43**.
+  - Alle K4-Agenten und K4-Prüfer laufen **im Leitstand**. Er pusht und postet für sie, mit dem Namen im Kopf (`**K4-… →`, `**PRÜFER-2x →`).
+  - K4-Agenten können nicht auf #36 posten. K4-Ergebnisse kommen deshalb immer auf #43.
+- **Deploy-Agent:**
+  - Sitzung `session_01ENCU7yPgYkZ52FeVVhNgsB` (Konto 1). Er ist der einzige Weg nach Staging und Prod.
+  - Kontakt bisher per `send_message` (Remote-MCP).
+  - **⚠ Zuerst prüfen**, ob Konto 3 diese Sitzung per `send_message` erreicht. Wenn nicht: Ein Agent postet auf #20, und der Inhaber gibt es an den Deploy weiter.
+  - Prod nur mit einem **OK, das der Inhaber in DER Deploy-Sitzung tippt**. Ein weitergeleitetes OK zählt nie, auch kein Entscheid, den du per Auswahl beim Inhaber einholst.
+  - Jeder Schalter braucht sein eigenes OK.
+- **Kommentar-Köpfe:** Koordinator `**Koordinator → …`, Agenten `**<NAME> → Koordinator …`.
+- **Keine neuen Sitzungen auf Konto 1.** Agenten laufen auf Konto 3 und Konto 4.
 
-| Kanal | Agent |
-|---|---|
-| #19 | EXT-14, Train |
-| #20 | Leitstand |
-| #25 | EXT-15, Lohn |
-| #28 | EXT-26 |
-| #30 | EXT-21 |
-| #33 | EXT-24, CSS, Scroll |
-| #34 | EXT-25 |
-| #35 | EXT-27, Boot |
-| #36 | EXT-28, Storage |
-| #37 | EXT-30 |
-| #38 | EXT-29 (archiviert) |
-| #39 | EXT-32 |
-| #40 | EXT-31 |
-| #41 | EXT-33 |
-| #42 | EXT-34 |
-
-- Neue Lose EXT-35 … EXT-52 posten auf dem PR des abgebenden Loses (siehe #20 6479666095 und 6479867404).
-- Koordinator-Kommentare beginnen mit `**Koordinator`.
-
-## Feste Regeln (wörtlich einhalten)
+## 2. Feste Regeln (wörtlich einhalten)
 **Secrets**
 - Tokens, `JOSAN_V10_KAMPAGNE_PASSWORT` und PIN-Werte nie anzeigen. Keine Secrets in Dateien, Commits oder Nachrichten.
-- Cloudflare-Token, Account-ID und die Passwortdatei der Testkonten laufen nie durch eine Sitzung.
+- Cloudflare-Token, Account-ID und die Passwortdatei der Testkonten laufen nie durch eine Sitzung. Deshalb bleiben die 16-Rollen-Tests beim Deploy-Agenten. Er parallelisiert sie selbst in 8 Gruppen.
 
 **Prod, Staging und Daten**
-- Prod: nur lesend messen, mit Schreib-Wächter in jedem Smoke-Skript.
-- Storage-Umschaltungen und andere Schalter: jeweils ein eigenes Inhaber-OK in der Deploy-Sitzung.
+- Prod wird nur lesend gemessen, mit Schreib-Wächter in jedem Smoke-Skript.
+- „Bitte keinen Prod-Deploy parallel aus anderen Sitzungen.“ Der Deploy macht **nie zwei Dinge gleichzeitig**.
+- Jeder Schalter geht **zuerst auf Staging, dann auf Prod**. „Bereit“ heißt: gemessen.
 - Nichts löschen und keine Daten automatisch importieren ohne Entscheid des Inhabers.
-- Staging-Testdaten bleiben. Der Worker `josan-app-staging` wird nicht gelöscht.
+- Der Worker `josan-app-staging` wird nicht gelöscht. Staging-Testdaten bleiben, Staging wird nicht überschrieben.
+- Doku-Rettung: kein Restore oder PITR an Ort und Stelle. Keine Namen und keine Inhalte in Chat oder GitHub.
+- `update app_config` kann still 0 Zeilen treffen. Deshalb immer `returning`/Upsert verwenden und prüfen, dass genau 1 Zeile geändert wurde.
+
+**Rechte-Regel des Inhabers**
+1. Ein neues Recht darf als Standard an Rollen gehen.
+2. Bestehende Prod-Rechte werden nie neu vergeben, entzogen oder zurückgesetzt, auch nicht in einem Wiederlauf. QM −14 bleibt.
+3. Kein Recht wird im Code fest an eine Rolle gebunden.
+4. „ça ne revient que si je le décide“
+- Prod-Abzug zum Vergleich: Zweig `abzug/prod-role-permissions`.
 
 **Branches, PRs und Commits**
-- Agenten öffnen keine PRs und deployen nicht.
-- Keine Modellnamen in Commits oder PRs.
-- Commit-Trailer: `Co-Authored-By: …` und `Claude-Session: …` der eigenen Sitzung.
+- Agenten öffnen keine PRs und deployen nicht. Draft-PRs sind nur Kanäle, nie „ready“ und nie mergen.
+- Keine Modell-IDs in Commits, PRs oder Dateien.
+- Commit-Trailer: `Co-Authored-By` und `Claude-Session` der eigenen Sitzung.
+- **Agent-Prompts müssen Pushen auf den eigenen Zweig und Posten auf #36 bzw. #43 ausdrücklich erlauben.** Ohne diese Erlaubnis warten Agenten auf eine Freigabe in ihrer eigenen Sitzung, die nie kommt (Lehre aus EGRESS-NOTIF, PRÜFER-14 und SHARD-G/H).
 
 **Code**
-- Zeilenzahl bleibt gleich: App.jsx 22520, styles.js 21440, roles.js 1901.
-- Generierte Artefakte nie committen: k3-datencenter-messung.json, WORTLAUT-ABDECKUNG.md, WELT-DUMP.json, flex-zeilen.json, seiten-abdeckung.json.
-- Nach einer CSS-Änderung `vite build` ausführen. Keine Backticks in CSS-Kommentaren.
+- Zeilenzahl bleibt gleich: `src/legacy/App.jsx` 22520, `src/styles.js` 21440, `src/roles.js` 1901.
+- eslint 0 auf geänderten Dateien. `vite build` grün nach CSS- oder Import-Änderungen.
+- Generierte Artefakte nie committen. Register nur über ihre Generatoren.
+- Eine schon in Prod eingespielte Migration wird nie geändert. Neue SQL kommt nur als neue Migration.
+- Jeder Fix hat eine **Bank**, die vorher rot und nachher grün ist.
+- Lese-Skripte ohne EXECUTE prüfen zuerst `has_function_privilege`. Sie melden dann „nur als postgres messbar“ mit **Exit 3** = „nicht bereit“ (Muster `d9a7bedce`).
 
-**Retests**
-- Rechte nie lockern.
-- Screenshots nur, wenn sie ausschließlich VT2609-Daten zeigen.
+**Prüfer**
+- Jeder RENDU bekommt eine unabhängige Gegenprobe. Der Prüfer sieht den Code, nicht deine Bewertung.
+- Eine Kreuzung entscheidet das **frühere „Ich nehme“**.
+- Nach einem ROT prüft derselbe Prüfer das Delta plus die festen Wachen.
 
-## Releases
-- **Prod jetzt: 3.5.4.1** (`8a3b81eab`, `index-BQMJMyx6`), live seit ~20:08Z. Parität 504/504, Boot 15/15.
-- **3.5.5 ist die LETZTE Release, es gibt keine 3.5.6.** Alles, was ein Agent „für später“ vorschlägt, kommt in 3.5.5. Riskantes Verhalten kommt hinter einen Schalter, der standardmäßig AUS ist und auf Staging zum Retest eingeschaltet wird.
-- Danach: zuerst **Storage**, dann Domäne für Domäne. Reihenfolge: dokumente (D2 von EXT-28) → Gruppen A–C → **VERLAUF zuletzt**. Jeder Schalter braucht ein eigenes Inhaber-OK.
+## 3. Prod-Stand jetzt (16:21Z, Wache des Deploy-Agenten)
+- **Release r358** `a87aea4a3` (`index-BYZVY9vT`), live seit **15:33Z**. Staging hat denselben Stand.
+- **Schalter:**
 
-## 3.5.5 Zeitplan
-- RENDU-Schluss **22:30Z**.
-- Train `ext/train-r355` (EXT-14) mit **16 Shards** ca. 22:45Z.
-- Danach FERTIG <SHA> → Deploy-Agent: Staging, Smoke, Boot-Messung MA gedrosselt.
-- Danach Retest mit 8 Agenten (Start nur auf Wort des Koordinators), Inhaber-OK in der Deploy-Sitzung, Prod.
-- `ext/train-r355` @ `9d25cde40` ist grün (gezielt 1239/1240, test:db 791, Manifest 0). Darin enthalten:
-  - 3.5.4.1;
-  - EXT-15 `d49103cc1` und `2e1ae93dc`;
-  - EXT-31 P04 `98f1729b7`;
-  - EXT-21 `0c0b21e87`;
-  - EXT-24 `83b60a3c3`;
-  - EXT-25 `d13069b99`, `8ab8a9bd2`, `de90d9f75`;
-  - EXT-15 `7e83d24e5`, `700a7f7f1`.
-
-## Inhaber-Entscheide (gelten)
-- **Büro nach Stunden:** keine Zuschläge. Urlaub, Krank und Feiertag = Soll/Tag aus dem Vertrag × Basissatz (8 h, wenn kein Soll).
-- **F2:** Fixgehalt im Teilmonat anteilig nach Kalendertagen. **F3:** Stundenkonto bei Fixgehalt nur Anzeige. **F4:** Quelle ist `bueroSoll`.
-- lohn darf Baustelle ↔ Büro in beide Richtungen umstellen.
-- **„Le rôle lohn doit pouvoir faire son lohn bureau sans problème“:** 8-Schritte-Bank Ende-zu-Ende als Rolle lohn (#25 6479394856) und Retest auf Staging als lohn.
-- LN auf einem kopierten Kasten: Regel bleibt, mit Hinweis (Option a).
-- Unterschriften bleiben inline (A). Der Boot-Hebel sind die Köpfe (H5, EXT-27: `"bild": true` plus Whitelist).
-- Scroll am Handy: kein Puffer. Abstand unten nur Fußleiste + Safe-Area (≤ 8 px Rest). Der J-Knopf verdeckt nichts (#33).
-- APK = TWA. Pull-to-refresh aus: `html,body{overscroll-behavior-y:none}` auch inline in `index.html` (EXT-51).
-- Boot der Rolle Mitarbeiter am Handy beschleunigen (EXT-52, Ziel ≤ 3 s warm, ≤ 5 s kalt, gedrosselt).
-- Bis zu 16 zusätzliche Agenten auf Konto 2 sind erlaubt. Das Risiko für das Wochenlimit hat der Inhaber akzeptiert (Reset Di 03.11. 18:00Z).
-- Zweig `ext/retest35-lohn` löscht der Inhaber selbst.
-
-## Offen bei Agenten (Annahme nach Gegenprobe des Leitstands: ohne Fix rot, mit Fix grün)
-- **EXT-21:** RENDUs `bce001278` und `6b80fa1a4`, LIENS `442ab75ee` (Weg a).
-- **EXT-24:**
-  - `7a04ccdf0` (Funktionsliste A) angenommen;
-  - offen: Handy-Fußleiste und J-Knopf.
-- **EXT-25:** `f4cbd1a9b` (Geo-Cache) wartet auf die Gegenprobe; offen: `admin-accounts` als Lese-Ausnahme.
-- **EXT-26:**
-  - `d4742e910` und `aa7115e17`;
-  - der Schalter `VITE_DUPLIKAT_NACH_SPEICHERN` ist standardmäßig aus.
-- **EXT-27:**
-  - `fix/r355-boot` @ `dd0bb74e1`: H1–H4, H6, H7, P18 (Plugin entfernt CSS-Kommentare), P20 nur Befund;
-  - P17 hinter `archive_auf_abruf`;
-  - H5-Köpfe Migration `20261030350100`.
-- **EXT-28:**
-  - B1 `fix/r355-dateien-b1` `4eeef5384` (Bucket-Schreibrecht MA = KV), Push freigegeben, kommt in 3.5.5;
-  - Teil 1 bleibt auf `ext/storage-vorbereitung`.
-- **EXT-30:**
-  - Lese-Bank `3e441e774`;
-  - O02 (AuthGate `getSession` Timeout, Profile parallel);
-  - O01 geht an EXT-39.
-- **EXT-31:** P06 `3c5664c82` hinter `outbox_idb`, standardmäßig aus.
-- **EXT-32:**
-  - `366c23254`: P08, P15 (a) mit Migration `20261030390100`;
-  - P14 ohne sichtbare Änderung;
-  - P15 (b) = A, nicht bauen;
-  - P10/P11 gehen teilweise an EXT-38.
-- **EXT-33:**
-  - A04-Backend (Cache leeren beim Wechsel von `read_from`);
-  - S02 `aktiv:false` mit explizitem Abgleich;
-  - S03 → EXT-35, E01 → EXT-36, Mess-Skript M04/D01 → EXT-37.
-- **EXT-34:** Bänke robust, Lint, generierte Dateien, `tutorial-integriert`.
-- **Migrationsbereiche:**
-
-| Bereich | Los |
+| Schalter | Stand |
 |---|---|
-| 350000–359999 | EXT-27 |
-| 360000+ | EXT-28 |
-| 370000–379999 | EXT-30 |
-| 380000–389999 | EXT-31 |
-| 390000–390999 | EXT-32 |
-| 391000–394999 | EXT-38 |
-| 400000–404999 | EXT-35 |
-| 405000–409999 | EXT-36 |
+| `kollision_spur` | an |
+| `kv_spiegel.monatsabschluss` | an (spiegel + form) |
+| `read_from.lohnsaetze` | **dual** |
+| `notifications:kv` | **aus**, seit 15:42Z, OK des Inhabers |
+| `read_from.verlauf` | **dual** |
 
-## Audit 26.10
-- Die Quelle ist `ext/audit-abgleich` @ `d735e3a4e`, `BEFUNDE-39.txt`, 39 Befunde. P01 ist der 5. Befund; E01, O01 und O02 stehen am Ende.
-- Status-Tabelle: `docs/AUTOPILOT/AUDIT-STATUS-355.md` (EXT-29).
+- **notifications:kv aus**, gemessen: 10 min mit 0 KV-Schreibungen. Die 15 Rollen ergeben EXIT 0, kein 42501, kein pageerror.
+  - Geblockt ist nur `glocke_zurueckziehen`. Das ist gewollt (PRÜFER-17): Unter „aus“ räumen die Glocken-Wächter Waisen auf. Das ist eine benannte Ausnahme von „Lesen schreibt nie“.
+  - 2× gab es einen vorübergehenden 502 auf Assets. Danach 3/3 mit 200. Der Deploy beobachtet das.
+- **Verlauf übernommen**, OK des Inhabers in der Deploy-Sitzung:
+  - Staging: 55 neu.
+  - Prod: 185 neu, danach `verlauf-pruefen` = **GLEICH** (luecke 0, tab_doppelt 0).
+  - Sicherung vorher in der DB: `sicherung.eventlog_kv_20261029`. Eigenes Schema, revoke all, RLS an, 0 Grants. Prod hat 109 Zeilen, Staging 75, Prüfsumme gleich.
+  - **Die Sicherung bleibt, bis der Inhaber entscheidet.**
+- `role_permissions` **1832**. Dokumente **732/732**, fehlt 0. Parität aller Spiegel-Domänen 0. conf2/conf abw 0.
+- **Frühere Trains:** r356 `c0f9c6a22`, r357 `c7e0a2b6c` (13:29Z), r358 `a87aea4a3`.
 
-## Werkzeug
-- Überwachung der Draft-PRs: ein Skript, das alle 90 s neue Kommentare der Draft-PRs zeigt, ohne die eigenen `**Koordinator`-Kommentare. Vorlage: `gh api repos/Wilyjames/josan-app/issues/<n>/comments?since=…`.
+## 4. Was gerade läuft
+### 4.1 F2: Spiegel der 61 F2-Domänen (8 Gruppen)
+- **Blocker:** `scripts/w2-kv/kv-spiegel.mjs` kannte die F2-Domänen nicht („domaine inconnu“). Der Deploy hat zu Recht abgelehnt, mit Roh-SQL zu arbeiten.
+- **Fix:** `fix/kv-spiegel-f2-domaenen` @ `9da5cb918` (K3-SPIEGEL-F2 `session_01CJuqpmAZyJAoDwxaYpTgjc`).
+  - `DOMAENEN` kommt jetzt aus `KV_SPIEGEL` (`src/data/quellenRegister.js`): 113 Domänen, alle 61 aus F2.
+  - **Bei PRÜFER-19.**
+- Bei GRÜN geht der Zweig **direkt an den Deploy**. Es ist ein reiner Skript-Zweig, kein Train.
+- **Ablauf je Gruppe:**
+  1. Staging: einschalten, füllen (`kv4`), Parität selbst messen, Smoke.
+  2. Prod mit OK des Inhabers.
+  - Etwa 15–20 min je Gruppe.
+- Runbooks und Prüfskripte: `fix/schalter-skripte-execute` @ `58d26ab59` (`docs/schalter/{f2,f1e,notif,verlauf,d2}.md`, `scripts/schalter/*-pruefen.mjs`).
+
+### 4.2 r359: Train `ext/train-r359`
+- Gebaut von **K3-TRAIN** `session_01CJuqpnFd78jBSpgRSMcQH9`, auf Basis `a87aea4a3`. Er merged nur Zweige mit GRÜN.
+- **Zeitplan:** alle GRÜN bis 17:00Z, Train 17:15Z, 8 Shards bis 17:40Z, danach Prüfer-Urteil zum Train, Staging und 16 Rollen.
+- **Entscheid des Inhabers:** r359 geht **zwischen zwei F2-Gruppen** nach Prod, etwa 18:30Z. Der Deploy schließt die laufende Gruppe ab und macht dann r359 (Staging, dann Prod mit OK). Danach läuft F2 weiter.
+
+| Zweig | SHA | Agent | Stand |
+|---|---|---|---|
+| `fix/boot-dokumente-einmal` | `43137860a` | K3-BOOT-DOKU (archiviert) | **GRÜN** PRÜFER-20. Köpfe-Stand fragt zuerst `sKopf` (56 B), bei gleicher Version kein RPC (vorher 3,88 MB je Invalidierung, auch im Leerlauf). |
+| `fix/notif-werkzeuge-aus` | `37f53326f` | K4-NOTIF-WERKZEUGE | **GRÜN** PRÜFER-22. Enthält eine geänderte **Edge Function `backfill`**. Ihr Rollout ist ein **eigener Deploy-Schritt mit eigenem OK**. |
+| `fix/egress-notifv2-conf2` | `76beca142` | K4-EGRESS-NOTIF-2 | bei **PRÜFER-22**. `sGetViele` nutzte `VERSIONS_GEPRUEFT` nicht. |
+| `fix/storage-abmelden-leeren` | `30834e717` | K3-STORAGE-ABMELDEN `session_01CJuqpkyoqAbQqRwvEFuBoy` | **ROT** PRÜFER-21 (#43). (1) Eine Lesung von A, die über den Kontowechsel im Flug ist, speichert den Wert von A für B (Fix: Zähler `kontoGen`). (2) Rückschritt in `sGetViele`: CAS-Version geht verloren (Fix: `werteKontoAngleichen()` am Eingang, auch in den Präfix-/Bereich-Lesern). H3, Koordinator-Entscheid: MEM und Spiegel auch leeren, wenn das zeilenneutral mit Bank geht. **Delta bis 17:00Z**, sonst ohne. |
+| `fix/egress-dokumente-koepfe` | `74a88cae83` | K3-SCHALTER-D2 `session_01CJuqpoJYWYnRHonVWTPzqh` | **ROT** PRÜFER-20, Befund 1: `LnwTab.jsx:358-360` `sendenGeste` baut den Gabarit aus einem Kopf. Unter tables ist der LNW dann nicht sendbar, und der Kontrollbogen hat eine falsche QM-Zeile. Das Delta (volle Fiche + Bank + übrige Gesten) geht an PRÜFER-20. |
+| `fix/tout-feinschliff` | — | K3-TOUT-2 `session_01CJuqpnCjUNAG4DjRmhx6Lw` | noch kein RENDU. **Frist 16:50Z**, sonst geht r359 ohne ihn. |
+
+- `storage.js` kommt aus drei Zweigen zusammen (STORAGE-ABMELDEN, EGRESS-NOTIF-2, TOUT-2). K3-TRAIN meldet Konflikte.
+- **Reine Skript-Zweige** gehen direkt an den Deploy, nicht in den Train:
+  - `fix/kv-spiegel-f2-domaenen` `9da5cb918`: PRÜFER-19.
+  - `fix/egress-messung-einzelliste` `b4721c8f7`: **GRÜN** PRÜFER-24. `egress-messung.mjs` schreibt je Anfrage Methode, Pfad, key/select, Bytes und t-rel, ohne Header und Tokens.
+  - `fix/verlauf-trocken-distinct` `806cbe167`: **GRÜN** PRÜFER-23. Der Trockenlauf zählt doppelte KV-Einträge je Vorkommen (273 gegen 185 angewendet). Das Anwenden war richtig.
+- `fix/perf-boot-messung` (K4-PERF-MESSUNG): 3 Läufe × 16 Rollen × Desktop/390 px. Nur Doku und Messhülle.
+
+### 4.3 Prüfer
+| Prüfer | Konto | Sitzung | Gerade |
+|---|---|---|---|
+| PRÜFER-19 | K3 | `session_01CJuqpny6DVeFjJQ7yBmhJP` | F2-Skript |
+| PRÜFER-20 | K3 | `session_01CJuqpmfWWdZejDwfQkndN3` | D2-Delta |
+| PRÜFER-21 | K4 | im Leitstand | Storage-Abmelden, Delta |
+| PRÜFER-22 | K4 | im Leitstand | Egress-Notif-2 |
+| PRÜFER-23 | K4 | im Leitstand | frei |
+| PRÜFER-24 | K4 | im Leitstand | frei |
+
+## 5. Danach (Reihenfolge, jeder Schritt mit eigenem OK)
+1. F2 zu Ende führen, alle 8 Gruppen.
+2. Edge Function `backfill` ausrollen, aus r359.
+3. Boot-Egress: Auf Staging misst der Deploy 4× GET `app_state key=state:dokumente` mit 11,9 MB beim Boot. Lokal sieht man nur 1 volle Lesung. **Nach r359 mit der Einzelliste neu messen.** Erst dann gibt es einen Fix, wenn die Ursache gemessen ist.
+4. `read_from.lohnsaetze` dual → tables, nach weiterer Beobachtung.
+5. D2-Lese-Schalter dokumente → tables, erst nach r359. Der Köpfe-Client wird gebraucht. Die eigene Wache des Deploy blockt sonst („Wert zu groß“, form_fehlt 1).
+6. F2-Lesen → tables, Domäne für Domäne.
+7. `read_from.verlauf` bleibt dual, bis der Inhaber anders entscheidet.
+
+## 6. Offene Entscheide des Inhabers
+- **Duplikate**, nur gelesen (`prep/duplikate-suche` `fe64a0c7e`): mitarbeiter_email 6 zu viel, mitarbeiter_name 11 zu viel. Nichts zusammenführen ohne Entscheid.
+- QCM: Kraftstoff, Dokumente, rbz4cl6, Staging-Daten, Verdienst.
+- MA-Oberfläche aus `App.jsx` herauslösen, mit eigenem OK.
+- Stichprobe von 3 zurückgeholten Dokumenten durch den Inhaber. Die Doku-Rettung hat 148 Dokumente zurückgeholt.
+- Wann die Sicherungstabellen `sicherung.eventlog_kv_20261029` (Prod und Staging) wegkommen.
+
+## 7. Entscheide des Inhabers von heute (gelten)
+- Die Rechte-Regel oben.
+- Werksreset Variante A: Unter `notifications:kv aus` leert er alle Tabellen-Glocken.
+- Glocken-Rückzug unter „aus“ ist gewollt (PRÜFER-17).
+- Verlauf: Sicherung als **Kopie in der DB**, keine Datei auf Platte, weil die Daten personenbezogen sind.
+- r359 zwischen zwei F2-Gruppen.
+- Egress Supabase: 343 von 250 GB, Grace bis **26.11.**
+  - Hauptlast war REST auf Prod, `state:dokumente` rund 6 MB.
+  - Die Rate fiel von etwa 30 auf etwa 1 GB/Tag. r358 hat den Leerlauf um 47 % gesenkt.
+  - Mit r359 fallen die wiederholten Köpfe-Lesungen weg.
+- Die Boot-Messung „unter 5 s“ ist **nicht belastbar** (PRÜFER-12, `docs/PERF-BOOT-MESSUNG.md`). Behaupte das nicht gegenüber dem Inhaber.
+
+## 8. Werkzeug
+- **Wache auf den Kanälen** (Monitor, alle 30 min neu starten):
+```bash
+#!/bin/bash
+seen=./ext-seen.txt; touch $seen
+while true; do
+  for n in 20 36 43; do
+    gh api "repos/Wilyjames/josan-app/issues/$n/comments?per_page=100&since=$(date -u -d "-20 minutes" +%Y-%m-%dT%H:%M:%SZ)" \
+      --jq '.[] | "\(.id)\t\(.created_at)\t\(.body|.[0:1500]|gsub("\n";" ⏎ "))"' 2>/dev/null |
+    while IFS=$'\t' read -r id ts body; do
+      grep -q "^$id$" $seen && continue; echo "$id" >> $seen
+      case "$body" in "**Koordinator"*) continue;; esac
+      echo "PR#$n $ts :: $body"
+    done
+  done
+  sleep 30
+done
+```
+- **Kommentar posten:** `gh api repos/Wilyjames/josan-app/issues/<n>/comments -F body=@datei`.
+- **Shard-Lauf**, 8 Shards:
+```bash
+git fetch origin ext/train-rNNN && git checkout --detach <sha> && npm ci && npm run build && npx vitest run --shard=<n>/8 --maxWorkers=2
+```
+- **Feste Wachen** bei jeder Prüfung:
+  - `node scripts/v10/lauf4/kontrollen.mjs --pruefen` (0 neu);
+  - `src/__tests__/lauf4/kontrollen.test.js`;
+  - `w4-rechte-listen-gleich-katalog`;
+  - bei Migrationen zusätzlich `src/data/__tests__/`, wache1/wache2, db-manifest und `npm run test:db`.
