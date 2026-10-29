@@ -6,7 +6,11 @@
 //   EXACTEMENT les mêmes lignes (idempotence croisée, lecture readWeekTables).
 // Phase 2 (bascule 24.07) : Fuhrpark (fahrzeuge, zuordnungen, ereignisse,
 //   kfz-kosten) + Kraftstoff (anfragen, transaktionen, tankbelege, konto-
-//   bewegungen). body {phase:1|2|"alle"} — défaut "alle".
+//   bewegungen). body {phase:1|2|3|4|5|6|"alle"} — PAS de défaut (400).
+// Phase 1 (K4-BACKFILL-SICHER, 29.10.2026) : refusée sauf sous
+//   read_from.planung = "kv" ; {trocken:true} compte sans écrire ;
+//   {loeschen:true} seul supprime les Schichten absentes du KV, après photo
+//   (backfill_sicherungen, migration 20261031099400).
 //
 // Sécurité : service_role côté serveur uniquement ; l'appelant doit être
 // Disposition master/chefin (même patron que admin-accounts). IDEMPOTENT :
@@ -105,9 +109,52 @@ Deno.serve(async (req) => {
     if (!(prof?.aktiv !== false && prof?.role === "disposition" && vollzugriff))
       return json({ error: "Keine Berechtigung" }, 403);
 
-    let phase: string | number = "alle";
-    try { phase = (await req.json())?.phase ?? "alle"; } catch { /* corps vide = alle */ }
+    // 29.10.2026 · K4-BACKFILL-SICHER (Koordinator #43 6509565934 Punkt 1,
+    // Entscheid 6509611437) — PLUS DE PHASE PAR DÉFAUT. Le défaut « alle »
+    // faisait d'un appel sans corps un backfill complet : c'est ainsi que
+    // Staging a perdu 1624 Schichten. Une phase ne tourne que nommée ; un
+    // corps vide ou sans `phase` est refusé AVANT toute écriture.
+    let koerper: any = null;
+    try { koerper = await req.json(); } catch { koerper = null; }
+    const phaseRoh: unknown = koerper && typeof koerper === "object" ? koerper.phase : undefined;
+    // Nombre ou texte, rien d'autre : String(["1"]) vaut "1", et un tableau
+    // passait le contrôle sans faire tourner aucune phase — mais après
+    // l'upsert des mitarbeiter (PRÜFER-24, Hinweis 3).
+    const phase: string | number | undefined =
+      typeof phaseRoh === "number" || typeof phaseRoh === "string" ? phaseRoh : undefined;
+    if (phase == null || !["1", "2", "3", "4", "5", "6", "alle"].includes(String(phase))) {
+      return json({ error: "phase fehlt oder ist unbekannt — der Backfill hat keinen Standard mehr. "
+        + "Erlaubt: {\"phase\": 1|2|3|4|5|6|\"alle\"}; Phase 1 zusätzlich {\"trocken\": true} (nur zählen) "
+        + "und {\"loeschen\": true} (im KV fehlende Schichten nach Sicherung löschen). Nichts wurde geschrieben." }, 400);
+    }
+    const trocken = koerper.trocken === true;
+    const loeschen = koerper.loeschen === true && !trocken;
     const p1 = phase === 1 || phase === "1" || phase === "alle";
+    if (trocken && !(phase === 1 || phase === "1")) {
+      return json({ error: "trocken gilt nur für {\"phase\": 1}. Nichts wurde geschrieben." }, 400);
+    }
+    // PHASE 1 NE TOURNE QUE SOUS read_from.planung = "kv". Sous « tables »
+    // (le défaut d'équipe, src/data/repositories/planung.js TEAM_STANDARD) ou
+    // « dual », les tables portent des Schichten que le KV n'a pas : rejouer
+    // le KV par-dessus les écraserait ou les supprimerait. Le Schalter se LIT
+    // (même lecture que la phase 3) ; illisible, absent ou autre que « kv » =
+    // refus, AVANT toute écriture (ni mitarbeiter, ni profils, ni chantiers).
+    if (p1) {
+      const { data: rf1, error: rf1Fehler } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+      if (rf1Fehler) {
+        return json({ error: "Phase 1 verweigert: app_config.read_from ist nicht lesbar (" + String(rf1Fehler.message).slice(0, 120)
+          + "). Der Schalter wird gelesen, nie angenommen. Nichts wurde geschrieben." }, 409);
+      }
+      const karte1 = rf1 && rf1.value;
+      const planungQuelle = karte1 == null ? "tables"
+        : (typeof karte1 === "object" && !Array.isArray(karte1)) ? (karte1 as Record<string, unknown>).planung ?? "tables"
+        : "unlesbar";
+      if (planungQuelle !== "kv") {
+        return json({ error: `Phase 1 verweigert: read_from.planung = ${JSON.stringify(planungQuelle)} — die Tabellen sind die Quelle, `
+          + "der KV-Stand darf sie nicht überschreiben oder löschen. Phase 1 läuft nur unter read_from.planung = \"kv\". Nichts wurde geschrieben.",
+          planung: planungQuelle }, 409);
+      }
+    }
     const p2 = phase === 2 || phase === "2" || phase === "alle";
     const p3 = phase === 3 || phase === "3" || phase === "alle";
     const p4 = phase === 4 || phase === "4" || phase === "alle";
@@ -121,7 +168,7 @@ Deno.serve(async (req) => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 12, phase };   // 12 : Phase 3 liest unter notifications:kv = aus die Tabelle (K4-NOTIF-WERKZEUGE)
+    const stats: Record<string, unknown> = { version: 13, phase, trocken, loeschen };   // 13 : kein Standard, Phase 1 nur unter planung = kv, trocken, Sicherung (K4-BACKFILL-SICHER)
     // Une phase qui casse ne doit pas anéantir les autres ni les compteurs
     // déjà atteints : on isole, on note le motif, on continue.
     const fehler: Record<string, string> = {};
@@ -139,7 +186,10 @@ Deno.serve(async (req) => {
       aktiv: m.aktiv !== false, quelle: "migration",
     }));
     stats.mitarbeiter = 0;
-    for (let i = 0; i < maRows.length; i += 100) {
+    // Trockenlauf : rien n'est écrit, pas même les mitarbeiter (le mapping se
+    // lit dans la table telle qu'elle est).
+    if (trocken) stats.mitarbeiterNichtGeschrieben = maRows.length;
+    for (let i = 0; !trocken && i < maRows.length; i += 100) {
       const { error } = await admin.from("mitarbeiter").upsert(maRows.slice(i, i + 100), { onConflict: "source_key" });
       if (error) return json({ error: "mitarbeiter: " + error.message, stats }, 500);
       stats.mitarbeiter = (stats.mitarbeiter as number) + Math.min(100, maRows.length - i);
@@ -157,12 +207,42 @@ Deno.serve(async (req) => {
       const planIndex: string[] = (await kv("plan:index")) || [];
       const conf2 = (await kv("state:conf2")) || {};
       Object.assign(stats, { profileLinks: 0, baustellen: 0, schichten: 0, zuweisungen: 0,
-        wochen: planIndex.length, wochenFehlt: 0, tageAktiv: 0, altFormatBereinigt: 0 });
+        wochen: planIndex.length, wochenFehlt: 0, tageAktiv: 0, altFormatBereinigt: 0,
+        // K4-BACKFILL-SICHER : ce qui serait / a été fait, semaine par semaine.
+        neu: 0, geaendert: 0, unveraendert: 0, fehlend: 0, geloescht: 0, gesichert: 0, wocheDetail: {} });
+      const wocheDetail = stats.wocheDetail as Record<string, unknown>;
+      // Un appel = un lauf : toutes les photos de cet appel portent le même id.
+      const lauf = trocken ? null : crypto.randomUUID();
+      if (lauf) stats.sicherungLauf = lauf;
+      const likeRoh = (x: string) => x.replace(/[\\%_]/g, (c) => "\\" + c);
+      const hhmm = (t: unknown) => (t == null ? null : String(t).slice(0, 5));
+      const gleicheSchicht = (ist: any, soll: any) => ist.baustelle_id === soll.baustelle_id
+        && String(ist.datum).slice(0, 10) === soll.datum && hhmm(ist.von) === soll.von && hhmm(ist.bis) === soll.bis
+        && (ist.typ ?? null) === (soll.typ ?? null) && ist.status === soll.status
+        && !!ist.kritisch === !!soll.kritisch && (ist.notiz ?? null) === (soll.notiz ?? null);
+      /** Les Schichten de la table dont la clé commence par `praefix` (lecture
+       *  seule, par pages : PostgREST plafonne une réponse). */
+      const tabelleLesen = async (praefix: string) => {
+        const zeilen: any[] = [];
+        for (let ab = 0; ; ab += 1000) {
+          const { data, error } = await admin.from("schichten")
+            .select("id,source_key,baustelle_id,datum,von,bis,typ,status,kritisch,notiz")
+            .like("source_key", likeRoh(praefix) + "%").order("source_key").range(ab, ab + 999);
+          if (error) throw new Error("schichten lesen: " + error.message);
+          for (const r of data || []) if (String(r.source_key).startsWith(praefix)) zeilen.push(r);
+          if (!data || data.length < 1000) break;
+        }
+        return zeilen;
+      };
 
       const { data: profs, error: profsFehler } = await admin.from("profiles").select("id,mitarbeiter_id,mitarbeiter_uuid");
       if (profsFehler) throw new Error("profiles: " + profsFehler.message);
       for (const p of profs || []) {
         const ziel = p.mitarbeiter_id ? maUuid.get(p.mitarbeiter_id) : null;
+        if (ziel && p.mitarbeiter_uuid !== ziel && trocken) {
+          stats.profileLinksWuerden = (stats.profileLinksWuerden as number || 0) + 1;
+          continue;
+        }
         if (ziel && p.mitarbeiter_uuid !== ziel) {
           // BUGS-947 · S207-5 — LE COMPTE SE FAISAIT AVANT DE SAVOIR. Le
           // resultat de l'`update` n'etait pas lu : `profileLinks` montait
@@ -178,9 +258,17 @@ Deno.serve(async (req) => {
         }
       }
 
-      const bstUuid = new Map<string, string>();
+      const bstUuid = new Map<string, string | null>();
       const holeBaustelle = async (key: string, name: string, addr: string | null, rechnr: string | null) => {
         if (bstUuid.has(key)) return bstUuid.get(key)!;
+        if (trocken) {
+          // Trockenlauf : on lit le chantier, on ne le crée pas.
+          const { data, error } = await admin.from("baustellen").select("id").eq("source_key", key).maybeSingle();
+          if (error) throw new Error("baustellen lesen: " + error.message);
+          if (!data) stats.baustellenNeu = (stats.baustellenNeu as number || 0) + 1;
+          bstUuid.set(key, data?.id || null);
+          return data?.id || null;
+        }
         const { data, error } = await admin.from("baustellen")
           .upsert({ source_key: key, name, adresse: addr, auftrag_nr: rechnr }, { onConflict: "source_key" })
           .select("id").single();
@@ -201,14 +289,9 @@ Deno.serve(async (req) => {
         const montag = new Date(w.monday);
         if (isNaN(montag.getTime())) { stats.wochenFehlt = (stats.wochenFehlt as number) + 1; continue; }
 
-        // Restes de l'ANCIEN format de backfill (`<tag>_<bi>_<d>`) : purge —
-        // le format canonique est `plan:<tag>:b<bi>:t<d>` (best-effort, une
-        // FK NO ACTION résiduelle ne bloque pas la suite).
-        try {
-          const { count } = await admin.from("schichten")
-            .delete({ count: "exact" }).like("source_key", tag + "\\_%");
-          if (count) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + count;
-        } catch { /* FK résiduelle : on continue */ }
+        // Restes de l'ANCIEN format de backfill (`<tag>_<bi>_<d>`) : la purge
+        // passe désormais par backfill_woche_ersetzen (p_loeschen, après
+        // photo) — plus aucune suppression REST ici (K4-BACKFILL-SICHER).
 
         // EXT-33 · E01 (28.10.2026) — LA SEMAINE EST UNE TRANSACTION. Les
         // Schichten, leurs Zuweisungen et la sortie des Schichten disparues
@@ -318,8 +401,31 @@ Deno.serve(async (req) => {
         // puis sortie des Schichten de la semaine absentes du KV (jour vidé,
         // bloc supprimé — une FK résiduelle y est comptée, pas bloquante).
         const soll = wocheSchichten.reduce((n, s) => n + s.zuweisungen.length, 0);
+        // K4-BACKFILL-SICHER — LE COMPTE AVANT L'ÉCRITURE : ce que la semaine
+        // ajouterait, changerait, et ce que la table porte sans le KV.
+        const ist = await tabelleLesen(`plan:${tag}:`);
+        const altFormat = (await tabelleLesen(`${tag}_`)).length;
+        const istJeKey = new Map(ist.map((r: any) => [r.source_key, r]));
+        const sollKeys = new Set(wocheSchichten.map((x) => x.source_key));
+        let neu = 0, geaendert = 0, unveraendert = 0;
+        for (const x of wocheSchichten) {
+          const r = istJeKey.get(x.source_key);
+          if (!r) neu++; else if (gleicheSchicht(r, x)) unveraendert++; else geaendert++;
+        }
+        const fehlend = ist.filter((r: any) => !sollKeys.has(r.source_key)).length;
+        const detail: Record<string, unknown> = { neu, geaendert, unveraendert, fehlend, altFormat, zuweisungen: soll };
+        wocheDetail[tag] = detail;
+        Object.assign(stats, { neu: (stats.neu as number) + neu, geaendert: (stats.geaendert as number) + geaendert,
+          unveraendert: (stats.unveraendert as number) + unveraendert, fehlend: (stats.fehlend as number) + fehlend + altFormat });
+        if (trocken) {
+          // Trockenlauf : `geloescht` dit ce qu'un appel avec loeschen:true
+          // supprimerait ; rien n'est écrit.
+          detail.wuerdeLoeschen = fehlend + altFormat;
+          stats.geloescht = (stats.geloescht as number) + fehlend + altFormat;
+          continue;
+        }
         const { data: wBilanz, error: wErr } = await admin.rpc("backfill_woche_ersetzen", {
-          p_tag: tag, p_schichten: wocheSchichten,
+          p_tag: tag, p_schichten: wocheSchichten, p_loeschen: loeschen, p_lauf: lauf,
         });
         if (wErr) throw new Error(`woche ${tag}: ` + wErr.message);
         if (Number(wBilanz?.schichten) !== wocheSchichten.length || Number(wBilanz?.zuweisungen) !== soll) {
@@ -327,7 +433,16 @@ Deno.serve(async (req) => {
         }
         stats.schichten = (stats.schichten as number) + wocheSchichten.length;
         stats.zuweisungen = (stats.zuweisungen as number) + soll;
+        detail.geloescht = Number(wBilanz?.entfernt) || 0;
+        detail.gesichert = Number(wBilanz?.gesichert) || 0;
+        if (wBilanz?.bereinigung_fk) detail.loeschungDurchFkBlockiert = true;
+        stats.geloescht = (stats.geloescht as number) + (Number(wBilanz?.entfernt) || 0);
+        stats.gesichert = (stats.gesichert as number) + (Number(wBilanz?.gesichert) || 0);
         if (Number(wBilanz?.entfernt)) stats.altFormatBereinigt = (stats.altFormatBereinigt as number) + Number(wBilanz.entfernt);
+      }
+      if (trocken) stats.hinweis = "Trockenlauf: nichts geschrieben. neu/geaendert/unveraendert/fehlend je Woche in wocheDetail; geloescht = was {loeschen: true} löschen würde.";
+      else if (!loeschen && (stats.fehlend as number) > 0) {
+        stats.hinweis = "Schichten, die im KV-Stand fehlen, wurden NICHT gelöscht (nur gezählt: fehlend). Löschen nur mit {loeschen: true}, nach Sicherung in backfill_sicherungen.";
       }
     });
 

@@ -3032,9 +3032,19 @@ abschnitt("EXT-33 E01 — backfill_woche_ersetzen : une semaine, une transaction
     `select public.backfill_woche_ersetzen($1, $2::jsonb)`,
     [T, woche([{ ...schicht(0, "06:00", []), source_key: "plan:autre:b0:t0" }])], "hors de la semaine");
 
+  // K4-BACKFILL-SICHER (20261031099400) : sans p_loeschen, le dimanche absent
+  // du KV RESTE (compté « fehlend ») ; seul p_loeschen = true le sort, après photo.
+  let r0;
+  try {
+    r0 = js(await un(`select public.backfill_woche_ersetzen($1, $2::jsonb) as r`,
+      [T, woche([schicht(0, "07:00", [{ mitarbeiter_id: M1, funktion: "SIPO" }])])]));
+  } catch (e) { r0 = { fehler: e.message }; }
+  if (r0.fehlend === 1 && r0.entfernt === 0 && r0.loeschen === false) ok("sans p_loeschen : dimanche compté (fehlend 1), pas sorti");
+  else ko(`sans p_loeschen : bilan inattendu ${JSON.stringify(r0)}`);
+  await erwarte("… dimanche existe encore", `select count(*) from public.schichten where id = $1`, [s6], 1);
   let r;
   try {
-    r = js(await un(`select public.backfill_woche_ersetzen($1, $2::jsonb) as r`,
+    r = js(await un(`select public.backfill_woche_ersetzen($1, $2::jsonb, true) as r`,
       [T, woche([schicht(0, "06:00", [{ mitarbeiter_id: M2, funktion: "SAKRA" }]), schicht(1, "08:00", [{ mitarbeiter_id: M1 }])])]));
   } catch (e) { r = { fehler: e.message }; }
   if (r.schichten === 2 && r.zuweisungen === 2 && r.entfernt === 1 && r.bereinigung_fk === false) ok("semaine valide : bilan 2 Schichten, 2 Zuweisungen, 1 sortie");
@@ -3044,11 +3054,14 @@ abschnitt("EXT-33 E01 — backfill_woche_ersetzen : une semaine, une transaction
        and ((s.source_key = 'plan:${T}:b0:t0' and s.von = time '06:00' and (select array_agg(z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id) = array[$1::uuid])
          or (s.source_key = 'plan:${T}:b0:t1' and (select array_agg(z.mitarbeiter_id) from public.zuweisungen z where z.schicht_id = s.id) = array[$2::uuid]))`, [M2, M1], 2);
   await erwarte("… dimanche n'existe plus", `select count(*) from public.schichten where id = $1`, [s6], 0);
+  await erwarte("… et sa photo d'avant est dans backfill_sicherungen (grund loeschen)",
+    `select count(distinct tabelle) from public.backfill_sicherungen where lauf_id = $1::uuid and grund = 'loeschen'
+       and ((tabelle = 'schichten' and zeile->>'id' = $2) or (tabelle = 'zuweisungen' and zeile->>'schicht_id' = $2))`, [r.lauf, s6], 1);
   await erwarte("… le même id pour lundi (upsert, pas de doublon)", `select count(*) from public.schichten where id = $1`, [s0], 1);
   await erwarte("droit : authenticated n'exécute pas la RPC de semaine",
-    `select has_function_privilege('authenticated', 'public.backfill_woche_ersetzen(text, jsonb)', 'EXECUTE')`, [], "false");
+    `select has_function_privilege('authenticated', 'public.backfill_woche_ersetzen(text, jsonb, boolean, uuid)', 'EXECUTE')`, [], "false");
   await erwarte("droit : anon non plus",
-    `select has_function_privilege('anon', 'public.backfill_woche_ersetzen(text, jsonb)', 'EXECUTE')`, [], "false");
+    `select has_function_privilege('anon', 'public.backfill_woche_ersetzen(text, jsonb, boolean, uuid)', 'EXECUTE')`, [], "false");
   await db.query(`delete from public.schichten where source_key like 'plan:${T}:%'`);
   await db.query(`delete from public.baustellen where id = $1`, [bst]);
 }
