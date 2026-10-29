@@ -14,7 +14,7 @@
 //  Modi (--modi) : sw (HTTP-Cache + SW), http (SW blockiert, nur HTTP-Cache).
 //  Gemessen : bedienbar, Antworten aus SW / HTTP-Cache / Netz, Netz-Bytes,
 //  ScriptDuration + TaskDuration (CDP), lange Tasks.
-//    node scripts/r355/warm-zeit.mjs [--rollen mitarbeiter] [--geraete 390] [--modi sw,http] [--laeufe 3] [--schwelle 3000]
+//    node scripts/r355/warm-zeit.mjs [--rollen mitarbeiter] [--geraete 390] [--modi sw,http] [--laeufe 3] [--schwelle 3000] [--bis schale|app]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = rot ; 2 = Bank kaputt. DONNÉES INVENTÉES, nur localhost.
 // ============================================================
 import fs from "node:fs";
@@ -45,6 +45,9 @@ const SB_PORT = Number(arg("sb-port", 54391));
 const SB_HOST = "sb.bank.localhost";
 const FAKE = `http://${SB_HOST}:${SB_PORT}`;
 const MODI = String(arg("modi", "sw,http")).split(",");
+// --bis app (K3-BOOT, 29.10., Befund Staging #35 6485009356) : bedienbar erst, wenn die volle App die
+// Schale des schlanken MA-Einstiegs (.ma-schlank) abgelöst hat. Standard « schale » : wie bisher.
+const BIS = arg("bis", "schale") === "app" ? "app" : "schale";
 const HOST = "bank.staging.localhost";
 const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
 const GERAET = { desktop: { viewport: { width: 1280, height: 800 }, cpu: 1 }, 390: { viewport: { width: 390, height: 844 }, cpu: CPU, mobil: true } };
@@ -198,13 +201,14 @@ function zustand() {
   const maske = !!document.querySelector("input[type=email]");
   const txt = (document.body && document.body.innerText) || "";
   const laedt = /Lädt …|Lade …|wird geladen/i.test(txt.replace(/⚠ STAGING · TEST/g, ""));
-  return { nav: !!nav, boot, maske, laedt };
+  return { nav: !!nav, boot, maske, laedt, schale: !!document.querySelector(".ma-schlank") };
 }
 async function bisBedienbar(page, ev) {
   const ende = performance.now() + 120000;
   while (performance.now() < ende) {
     const z = await page.evaluate(zustand).catch(() => null);
-    if (z && !z.maske && !z.boot && z.nav && !z.laedt) { ev.bedienbar = Math.round(performance.now() - t0); return; }
+    if (z && z.schale && ev.schale == null) ev.schale = Math.round(performance.now() - t0);
+    if (z && !z.maske && !z.boot && z.nav && !z.laedt && (BIS === "schale" || !z.schale)) { ev.bedienbar = Math.round(performance.now() - t0); return; }
     await warten(25);
   }
 }
@@ -252,7 +256,7 @@ async function messen(drole, geraet, browser, modus) {
   const js = st.filter((x) => /\.m?js$/.test(x.k));
   await ctx.close();
   const nichtSw = herkunft.alle || 0;
-  return { rolle: drole, geraet, modus, bedienbar: ev.bedienbar ?? null, erst, sw: sw1,
+  return { rolle: drole, geraet, modus, bedienbar: ev.bedienbar ?? null, schale: ev.schale ?? null, erst, sw: sw1,
     aus_sw: herkunft.sw, aus_http_cache: Math.max(0, nichtSw - st.length), uebers_netz: st.length, netz_js_n: js.length, netz_kb: Math.round(st.reduce((a, x) => a + x.b, 0) / 1024),
     supabase_n: sbq.length, supabase_kb: Math.round(sbq.reduce((a, x) => a + x.b, 0) / 1024),
     script_ms: Math.round((m.ScriptDuration || 0) * 1000), task_ms: Math.round((m.TaskDuration || 0) * 1000),
@@ -270,7 +274,7 @@ for (const geraet of GERAETE) for (const rolle of ROLLEN) for (const modus of MO
   for (let i = 0; i < LAEUFE; i++) { const e = await messen(rolle, geraet, browser, modus); l.push(e); alle.push(e);
     const { netz, sb: s2, ...kurz } = e; console.error(JSON.stringify(kurz)); if (flag("verbose") && i === 0) console.error(["  netz:", ...netz, "  supabase:", ...s2].join("\n")); }
   const md = (k) => median(l.map((x) => x[k]));
-  zeilen.push({ rolle, geraet, modus, bedienbar: md("bedienbar"), aus_sw: md("aus_sw"), aus_http_cache: md("aus_http_cache"), uebers_netz: md("uebers_netz"), netz_kb: md("netz_kb"),
+  zeilen.push({ rolle, geraet, modus, bis: BIS, bedienbar: md("bedienbar"), schale: md("schale"), aus_sw: md("aus_sw"), aus_http_cache: md("aus_http_cache"), uebers_netz: md("uebers_netz"), netz_kb: md("netz_kb"),
     supabase_n: md("supabase_n"), supabase_kb: md("supabase_kb"), script_ms: md("script_ms"), task_ms: md("task_ms"), lt_summe: md("lt_summe"), fremd: Math.max(...l.map((x) => x.fremd)) });
 }
 await browser.close(); server.close(); sb.close(); await db.close();

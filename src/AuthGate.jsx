@@ -96,7 +96,12 @@ let appVorgeladen = false;
 const appVorladen = () => { if (appVorgeladen) return; appVorgeladen = true; if (MA_SCHLANK_AN && vorladenZiel() !== "app") { appVorgeladen = false; if (vorladenZiel() === "ma") maVorladen(); return; } import("./legacy/App.jsx").catch(() => {}); };
 const MaSchlank = faul(() => import("./ma/MaSchlank.jsx"));
 let maVorgeladen = false;
-const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); };
+// K3-BOOT 29.10. (Befund Staging #35 6485009356 : warm AN langsamer als AUS) : bei AN startete die volle App erst,
+// wenn die Schale gemountet war (MaSchlank.jsx → ladeApp), und löste sie dann über einen zweiten Suspense ab —
+// seriell hinter Profil und Schale. Jetzt lädt sie mit der Schale (`App.vorladen()`, ohne Suspense) ; ist sie
+// beim Profil schon da (warm : HTTP-Cache), nimmt die Weiche gleich App. Kalt bleibt es bei der Schale.
+let appBereit = false;
+const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); App.vorladen().then(() => { appBereit = true; }, () => {}); };
 /** Nach dem Profil : die Rolle merken ; bei AN den richtigen Einstieg vorladen. */
 const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
 
@@ -1093,7 +1098,7 @@ export default function AuthGate() {
     // `weltZugang` ci-dessus le renvoie au formulaire).
     const sitzungWelt = sitzungsWelt({ welt, role: profile.role });
     if (!weltZugang({ welt: sitzungWelt, role: profile.role }).ok) return loadingScreen(tt("Lädt …"));
-    const Einstieg = maSchlankFuer(profile.role) ? MaSchlank : App;   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
+    const Einstieg = maSchlankFuer(profile.role) && !appBereit ? MaSchlank : App;   // K3-BOOT 29.10. : App schon geladen (warm) → keine Schale   // R3.5.5 : Schalter ma_schlank (AUS : App, wie bisher)
     return <Einstieg account={profile} onSignOut={signOut} welt={sitzungWelt} onWeltVerweigert={weltVerweigern} />;
   }
 
