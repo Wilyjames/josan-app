@@ -1,6 +1,6 @@
 # Koordination Stand (geführt vom RELAIS, Konto 3)
 
-Letzter Lauf: 29.10.2026 03:38Z. Keine Secrets in dieser Datei.
+Letzter Lauf: 29.10.2026 04:01Z. Keine Secrets in dieser Datei.
 
 ## ⚠ Konto 2 nicht verfügbar (ab ~22:27Z, ca. 2 h 14 min)
 - Ersatz ist **alleiniger Leitstand**. Entscheide trifft weiter nur Koordinator-1 ([6482267301](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6482267301)).
@@ -99,7 +99,11 @@ Letzter Lauf: 29.10.2026 03:38Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
-- **Prod gestoppt** (Stand 03:38Z):
+- **Prod gestoppt** (Stand 04:01Z):
+  - Train `a1fce9932` (03:42Z, (B) + LIENS) auf Staging als **Zwischenstand**, `index-CC0wNEPb.js`, ausdrücklich kein Prod-Kandidat (#19 6487377172).
+  - **B1 (a): R7 Nachlauf 2 🟢**. Die Fiche steht nach ~4 s, das Anlegen dauert aber 22–25 s ohne Anzeige, weil auf 4–5 Verlauf-Zyklen gewartet wird. Das geht als Auftrag an K3-FIX-BUERO ([#20 6487502757](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6487502757)).
+  - **R1 Schritt 5:** (i) 0 h ließ sich lokal nicht nachstellen. **(ii) `47367ff2c` ist eine Regeländerung beim geschlossenen Monat**, angenommen vorbehaltlich PRÜFER-4. Der Koordinator legt sie dem Inhaber **vor dem Prod-OK ausdrücklich vor** ([6487372373](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6487372373)).
+  - Vorher:
   - **B1 (a) master Büro-Anlegen:** K3-FIX-BUERO konnte die Ursache (A) lokal nicht nachstellen. Gebaut ist (B) als Rückfall: Die Fiche wird zuerst geschrieben, dazu kommen Meldung und Zeitlimit (`fix/r355-k3-buero` @ `7751b248a`, #20 6487159955). Vom Koordinator angenommen, vorbehaltlich PRÜFER-4 ([6487174362](https://github.com/Wilyjames/josan-app/pull/20#issuecomment-6487174362)).
   - **Neu R1 Schritt 5:** Büro-Test zeigt 0 h / 0,00 €, obwohl alles validiert ist. Das übernimmt K3-FIX-BUERO als nächsten Auftrag (6487055393).
   - **Neu Punkt 2/3 (Realtime → `dokSetzen`, fremde Dokumente):** **K3-FIX-DOK** `session_01CJuqpoZ4sf3HmMxzUjzbuf` auf `fix/r355-k3-dok`, gestartet 03:36Z (6487191374). Er arbeitet getrennt von K3-FIX-BUERO und stimmt sich mit ihm ab, das ist keine Kreuzung.
