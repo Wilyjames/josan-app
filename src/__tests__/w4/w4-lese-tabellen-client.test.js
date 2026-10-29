@@ -38,7 +38,8 @@ describe("W4 · registre de lecture", () => {
   });
   it("les domaines gelés ne s'ouvrent jamais, quel que soit le drapeau", () => {
     // 28.10.2026 R3.4 : tankbelegzuordnung dégelé (banc r34-tankbelegzuordnung-lesen-pglite)
-    for (const d of ["dokumente", "stammdaten", "lohnsaetze", "verwaltung"]) {
+    // 29.10.2026 EXT Domänen E : lohnsaetze dégelé (forme commune 20261031070000, banc ext-domaenen/e-domaenen-16-pglite)
+    for (const d of ["dokumente", "stammdaten", "verwaltung"]) {
       expect(leseOffen(d), d).toBe(false);
       expect(leseModusFuer(KV_LESE_QUELLEN[d].schluessel, () => "tables"), d).toBe("kv");
     }
