@@ -1,4 +1,4 @@
-# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 20:55Z
+# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 22:35Z
 
 Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Hinweis: Konto 3 ist an der Wochen-Grenze, Reset am 4.11. um 20:00Z.
 
@@ -25,13 +25,15 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 - Jeder Fix hat eine Bank, die vorher rot und nachher grün ist. Jeder RENDU geht an einen unabhängigen Prüfer. Zeilen neutral: App.jsx 22520, styles.js 21440, roles.js 1901. Einzige Ausnahme: App.jsx bei K4-MA-OBERFLAECHE, Entscheid des Inhabers.
 - Behaupte nichts, was nicht gemessen ist, zum Beispiel „Boot unter 5 s“.
 
-**Stand beim Schreiben (20:55Z), Einzelheiten in der Übergabe, Abschnitte 3–6:**
-- **Prod:** r360 `c19dd136e`, seit etwa 19:54Z. Darin r359, Migration `20261031099300` und Storage-Abmelden. Leerlauf −73 %.
-- **F2:** Spiegel der Gruppen 1–7 auf Prod an, Parität 0. **Gruppe 8 lohn_buero** frühestens 30.10. abends (24-h-Regel).
-- **Läuft beim Deploy:** Edge Function `backfill`, zuerst Staging, dann Prod mit OK.
-- **r361** `29d46975c` (Konto 4, nur perf-Werkzeug): Train-Urteil bei PRÜFER-22. Danach FERTIG an den Deploy.
-- **Konto 4 baut:** MA-Oberfläche aus App.jsx, hinter einem Schalter, AUS.
+**Stand beim Schreiben (22:35Z), Einzelheiten in der Übergabe, Abschnitte 3, 3a und 4:**
+- **Prod:** r360 `c19dd136e`. F2-Spiegel der Gruppen 1–7 an. Gruppe 8 kommt morgen.
+- **⚠ VORFALL backfill:** Phase 1 hat auf Staging 1624 echte Schichten gelöscht. **Prod hat dieselbe Gefahr** (Diagnose-Knöpfe, Default „alle“). Bis zum Fix niemand backfill drücken.
+  - K4 baut `fix/backfill-e01-sicher` und das Wiederherstellungs-Skript aus `event_log`.
+  - Danach Prüfer, dann Deploy mit OK.
+- **r361** GRÜN, wird nicht allein ausgerollt.
+- **r362** (K3-TRAIN): r361 plus kleiner MA-Schritt (K3-MA-SCHRITT) plus backfill-Fix, dazu TOUT-2, falls freigegeben. Die Shards machst du.
 - **Wartet auf den Inhaber:**
-  - TOUT-2 (Freigabe in der Sitzung K3-TOUT-2);
-  - Duplikate und die Stichprobe von 3 Dokumenten, beides in der Deploy-Sitzung.
-- **Für dich offen:** Prüfen, ob die QCM-Entscheide vom 27.10. umgesetzt sind, und dem Inhaber berichten.
+  - in der Deploy-Sitzung: Duplikate, Stichprobe von 3 Dokumenten und jeder Prod-Schritt;
+  - in der Sitzung K3-TOUT-2: die Freigabe von TOUT-2.
+- **Für dich offen:** prüfen, ob die QCM-Entscheide vom 27.10. umgesetzt sind.
+- **Zustellverzug** bei `send_message` an den Deploy: bis zu 80 min (20:04 → 22:11Z). Wichtiges zusätzlich über den Inhaber bestätigen lassen.

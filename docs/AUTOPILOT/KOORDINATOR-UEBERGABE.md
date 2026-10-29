@@ -1,4 +1,4 @@
-# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 20:55Z
+# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 22:35Z
 
 Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
 Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
@@ -92,6 +92,22 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 - `role_permissions` 1832, Dokumente 732/732, Parität aller Domänen 0.
 - **Trains:** r356 `c0f9c6a22`, r357 `c7e0a2b6c`, r358 `a87aea4a3`, (r359 `401d07651` nur Staging), **r360 `c19dd136e` Prod**.
 
+
+## 3a. ⚠ VORFALL backfill Phase 1 (Staging, 22:10Z)
+- **Was passiert ist:** Beim Staging-Test von backfill v12 lief Phase 1 („E01 Wochen-Transaktion“). Sie schnitt `schichten` auf Staging von **1974 auf 350** zurück: 1624 gelöscht, alle im **kanonischen** Format `plan:<woche>:b#:t#`, verteilt auf 8 Wochen. Dazu kamen `schicht_zeilen` −1966 und `zuweisungen` +367.
+- **Ursache:** Unter `read_from.planung = tables` ist die Tabelle die Quelle. Phase 1 nimmt KV als Wahrheit und löscht über `backfill_woche_ersetzen`, was im KV fehlt. Das Label `altFormatBereinigt` ist irreführend. Vorher gab es keine Sicherung.
+- **Warum es in dieser Reihenfolge lief:** Die Nachrichten des Koordinators von 20:04–20:53Z kamen erst um 22:11Z beim Deploy an.
+- **Prod ist unberührt:** `schichten` 420, md5 `a96cccb2…`, wird bei jeder Wache geprüft. Aber **Prod-backfill (Plattform v27, Code v11) hat dieselbe Phase 1 und den Default „alle“.** Es ist in **Diagnose** (master und chefin, ein Knopf je Phase) aufrufbar. **Bis zum Fix drückt niemand diese Knöpfe.** Der Inhaber ist informiert.
+- **Entscheide des Inhabers:**
+  1. Staging aus `event_log` wiederherstellen (die delete-Payloads enthalten die vollen Altzeilen).
+  2. Prod mit einer korrigierten Version schützen.
+- **K4 baut** (seit 22:20Z, Basis `c19dd136e`):
+  - `fix/backfill-e01-sicher`: Phase 1 verweigert unter `planung ≠ kv`, kein Default „alle“ (leerer Körper ergibt 400), Trockenlauf, Sicherung vor jeder Löschung;
+  - das Skript `scripts/staging/schichten-aus-eventlog.mjs`: Vorschau, Sicherung, idempotent, Prod-Ref ergibt Exit 2.
+  
+  Danach Prüfer, dann der Deploy mit OK des Inhabers.
+- **Staging-Sicherungen:** PITR aus, tägliches physisches Backup um 05:49Z. Die 608 Notif-Zeilen, die der erste Test auf Staging geschrieben hat, **bleiben** (Entscheid des Inhabers). Staging steht jetzt wie Prod auf `notifications:kv = aus`.
+
 ## 4. Was gerade läuft
 ### 4.1 F2: Spiegel der 61 F2-Domänen (8 Gruppen)
 - **Blocker:** `scripts/w2-kv/kv-spiegel.mjs` kannte die F2-Domänen nicht („domaine inconnu“). Der Deploy hat zu Recht abgelehnt, mit Roh-SQL zu arbeiten.
@@ -113,14 +129,13 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
   - Etwa 15–20 min je Gruppe.
 - Runbooks und Prüfskripte: `fix/schalter-skripte-execute` @ `58d26ab59` (`docs/schalter/{f2,f1e,notif,verlauf,d2}.md`, `scripts/schalter/*-pruefen.mjs`).
 
-### 4.2 r361 und MA-Oberfläche (Konto 4)
-- **r361** = `ext/train-r361` @ `29d46975c`, gebaut von **Leitstand K4**, nicht von Konto 3 (Wochen-Grenze).
-  - Inhalt: r360 plus `fix/perf-boot-messung` @ `cf970d9e9`. Das ist nur Werkzeug und Bericht, kein App-Code.
-  - Shards 1–6 und 8 grün. Shard 7: eine Zeitbank (`verlauf-lecture-bornee-octets-pglite`, Hook-Timeout unter Last), die schon bei r360 allein grün war. PRÜFER-22 lässt sie allein nachlaufen. Danach Train-Urteil, dann FERTIG an den Deploy.
-  - `fix/tout-feinschliff` (K3-TOUT-2, `00a5bad51`) liegt **nur lokal**. Er kommt erst, wenn der Inhaber ihn **in der Sitzung K3-TOUT-2** freigibt („oui, push et poste sur #36“) und ein K4-Prüfer ihn GRÜN gibt.
-- **K4-MA-OBERFLAECHE** (`feat/ma-oberflaeche`, von `c19dd136e`), Entscheid des Inhabers: Die MA-Oberfläche kommt aus `App.jsx` (`function MA`, etwa Z. 19530–20400) in ein lazy Modul, **hinter einem Schalter, standardmäßig AUS**.
-  - **Ausnahme Zeilenzahl nur für App.jsx.** styles.js und roles.js bleiben gleich.
-  - Ablauf: RENDU, K4-Prüfer, eigener Train, Staging-Retest, Prod mit OK.
+### 4.2 r361, r362 und MA
+- **r361** `29d46975c` (nur perf-Werkzeug und Doku): **GRÜN** PRÜFER-22. Der Inhaber hat in der Deploy-Sitzung entschieden, es **nicht allein auszurollen**. Es kommt mit dem nächsten Train.
+- **MA-Oberfläche:**
+  - Bestandsaufnahme durch K4: `docs/MA-OBERFLAECHE.md` auf `feat/ma-oberflaeche` @ `4e108e481`. 2671 Zeilen, 38 Props, etwa 3 Tage für den vollen Umbau. Der größte Hebel ist `geteilt` (Barrels, CSS).
+  - **Entscheid des Inhabers:** zuerst der **kleine Schritt**, **in Konto 3** (K3-MA-SCHRITT, `perf/ma-weg-direkt` von `29d46975c`): Barrels auf direkte Pfade, Material, Anträge und Profil faul laden. Ohne Schalter, ohne Umzug der Wurzel, gemessen mit `boot-messung.mjs`. Prüfer von K4.
+- **r362 baut K3-TRAIN:** `29d46975c` plus `perf/ma-weg-direkt` plus `fix/backfill-e01-sicher`, dazu TOUT-2, falls der Inhaber ihn freigibt. Die Shards macht der Koordinator.
+- **„On attend demain“** (Inhaber, 22:33Z): F2 Gruppe 8 und weitere Prod-Schritte kommen morgen. Die Agenten bauen weiter, damit morgen alles bereitliegt.
 
 ### 4.3 Wer noch aktiv ist
 - **Konto 3:** K3-TRAIN (frei), K3-SPIEGEL-F2 (bis F2 Gruppe 8 durch ist) und K3-TOUT-2 (wartet auf den Inhaber). Alle anderen sind archiviert. **Keine neuen K3-Sitzungen** (Wochen-Grenze, Reset 4.11. 20:00Z).
