@@ -73,6 +73,8 @@ export function istLeseFunktion(name, body) {
 //   · erststart: Einmal-Nachzüge einer frischen Welt, nur im Vorlauf ;
 //   · wochenbild: die Wochen-Momentaufnahme der Lage, je Kalenderwoche ;
 //   · lohnkosten_ablage: das Lohn-Aggregat der Periode, nur bei Änderung.
+//   · glocken_waechter: die Glocken-Wächter ziehen beim Mounten nur HINFÄLLIGE
+//     Glocken zurück, nie eine im Soll (K4-NOTIF-WERKZEUGE, 29.10.2026).
 //  Das Dispo-Verzeichnis ist KEINE Ausnahme: der Eintrag entsteht serverseitig
 //  (Trigger auf profiles, Migration 20261029165000), der Client schreibt ihn nicht.
 // ============================================================
@@ -121,6 +123,15 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
   // `fahrgemeinschaft` en écriture, seulement si un problème est RÉELLEMENT constaté (`geaendert`),
   // idempotente : une seconde ouverture n'écrit rien.
   Object.freeze({ name: "fg_aktualitaet", schluessel: /^(state:fahrgemeinschaften|state:fahrgemeinschaft_probleme)$/, jeSchluessel: 1, nurBoot: false }),
+  // K4-NOTIF-WERKZEUGE — Koordinator 29.10.2026 (#43 6500319819 Punkt 2, 6501224852) : `glocken_waechter`. Unter
+  // read_from["notifications:kv"] = "aus" lesen die Glocken-Wächter (MaterialWaechter, FuhrparkWaechter) beim Mounten
+  // die Tabelle (glocke_meldungen, LESE_RPCS) statt der eingefrorenen Kopie und ziehen zurück, was ihre Regel nicht mehr
+  // emittieren würde (repository.raeumeAuf → hinfaelligeMeldungIds ; hinfaelligeUebernommenIds,
+  // hinfaelligeMaterialGeplantIds) : `rpc/glocke_zurueckziehen`. Gedeckt ist NUR der Rückzug HINFÄLLIGER Glocken, nie
+  // einer im Soll (Bank src/__tests__/k4/glocken-waechter-nur-hinfaellig.test.js, kv und aus) ; höchstens fünf
+  // Rückzüge je Seitenladung (Material : Rückgabe fällig, Übernahme, Mindestbestand, Material geplant ; Fuhrpark : TÜV).
+  // Ein Senden (glocke_senden) ist hier NICHT gedeckt. Die Bank sieht den Aufrufer nicht : die Obergrenze ist die Grenze.
+  Object.freeze({ name: "glocken_waechter", schluessel: /^rpc\/glocke_zurueckziehen$/, jeSchluessel: 5, nurBoot: false }),
 ]);
 
 /** Die Ausnahme, unter die dieser Versuch fällt — oder `null`. `zaehler` = Map je Seitenladung. */

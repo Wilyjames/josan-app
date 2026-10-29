@@ -93,7 +93,7 @@ Die Ansichten je Rolle (Menüpunkte je Rundgang): teamleiter 64, chefin 107, mas
 
 **Behobene Ansichten / Pfade:** Start (Dispo-Verzeichnis, Kaskaden-Sturm, Brett-Migration, Schlüsselkarten, Ablauf-Glocken, Wächter-Glocken, Sentinelle), Plan (Read-Repair), jede Ansicht mit Geo-Cache, Diagnose › Speicher / Konto / Stamm (Lese-RPCs), MA Heute/Chat (Geburtstag), Lage (Wochenbild), Statistik › Rentabilität (Lohn-Ablage, Wirtschafts-Alarme), Unterkunft (Kandidaten ohne Recht), qm/abweichungen, auditmappe, projekte, postfach, msgs (Glocken der Shell-Wächter), Dispo-FG (Aktualität, benannt).
 
-**Benannte Ausnahmen** (`src/lib/leseAufrufe.js`, Obergrenze je Seitenladung): `cache_fuellung`, `kaskade_wiederaufnahme`, `erststart` (nur Vorlauf), `wochenbild`, `lohnkosten_ablage`, `fg_aktualitaet`.
+**Benannte Ausnahmen** (`src/lib/leseAufrufe.js`, Obergrenze je Seitenladung): `cache_fuellung`, `kaskade_wiederaufnahme`, `erststart` (nur Vorlauf), `wochenbild`, `lohnkosten_ablage`, `fg_aktualitaet`, `glocken_waechter` (K4-NOTIF-WERKZEUGE, 29.10.2026 : nur der Rückzug hinfälliger Glocken, höchstens 5 je Seite).
 
 **Offen → 3.5 (benannt):**
 - `state:dokumente` / `dokument_setzen` und `state:notifv2` (KV-Copy): Perf.

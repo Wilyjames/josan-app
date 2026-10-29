@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
     };
     const stamm = (await kv("app:stammdaten")) || {};
     const maListe = Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : [];
-    const stats: Record<string, unknown> = { version: 11, phase };
+    const stats: Record<string, unknown> = { version: 12, phase };   // 12 : Phase 3 liest unter notifications:kv = aus die Tabelle (K4-NOTIF-WERKZEUGE)
     // Une phase qui casse ne doit pas anéantir les autres ni les compteurs
     // déjà atteints : on isole, on note le motif, on continue.
     const fehler: Record<string, string> = {};
@@ -548,6 +548,26 @@ Deno.serve(async (req) => {
     // =========================================================================
     if (p3) await phaseLauf("p3", async () => {
       Object.assign(stats, { nfNotifs: 0, nfEmpfaenger: 0, nfStatus: 0, nfOhneEmpfaenger: 0 });
+      // 29.10.2026 · K4-NOTIF-WERKZEUGE — SOUS read_from["notifications:kv"] =
+      // "aus" (même règle que backendFlag.kvAus : seulement sous « tables »),
+      // la copie state:notifv2 est GELÉE et la table est la source. La rejouer
+      // poserait l'état du jour de l'arrêt sur la table (notification_upsert
+      // ramène une ligne retirée et la remet non lue). On lit donc la table
+      // (compte des avis vivants) et on ne rejoue rien. Le Schalter se LIT :
+      // app_config illisible = la phase s'arrête, elle ne suppose pas « an ».
+      const { data: rf, error: rfFehler } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+      if (rfFehler) throw new Error("app_config: " + rfFehler.message);
+      const karte = ((rf && rf.value) || {}) as Record<string, unknown>;
+      if (karte.notifications === "tables" && karte["notifications:kv"] === "aus") {
+        const { count, error: zFehler } = await admin.from("notifications")
+          .select("id", { count: "exact", head: true }).not("quelle_id", "is", null).is("zurueckgezogen_am", null);
+        if (zFehler) throw new Error("notifications: " + zFehler.message);
+        stats.nfQuelle = "tabelle";
+        stats.nfTabelle = count ?? 0;
+        stats.nfHinweis = "notifications:kv = aus — die Tabelle notifications ist die Quelle; die eingefrorene Kopie state:notifv2 wird nicht zurückgespielt.";
+        return;
+      }
+      stats.nfQuelle = "kv";
       const v2: any[] = (await kv("state:notifv2")) || [];
       const statusRaw = (await kv("state:notifstatus")) || {};
       const { data: profsAlle } = await admin.from("profiles")
