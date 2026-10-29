@@ -370,7 +370,9 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // arrivée ? ») jette avec son statut : 18 → 19.
       // 28.10.2026, EXT-32 (3.5.5, audit P08/P10/P11) : `dateiMeta` (RPC app_state_datei_meta) et
       // `chatBilanz` (RPC chat_faden_bilanz), fin du fichier, jettent avec leur statut : 19 → 21.
-      "chaque jet de window.storage doit porter son statut").toBe(21);
+      // 29.10.2026, Kollisions-Spur (20261031090000) : `kollisionZaehlen` (RPC kollision_zaehlen,
+      // le compte des collisions, fin du fichier) jette avec son statut : 21 → 22.
+      "chaque jet de window.storage doit porter son statut").toBe(22);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {
