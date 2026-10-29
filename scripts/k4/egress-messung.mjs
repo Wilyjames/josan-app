@@ -61,6 +61,16 @@
 //  Körper, wie ihn die App erhält ; « kodiert » = Content-Length des Servers,
 //  wo gesendet (gzip/br). AUSGABE : Endpunkte, Schlüssel, Zähler — keine Werte,
 //  keine Jetons.
+//  EINZELLISTE (--json, Feld `anfragen`, Koordinator #43 6501709840) : je
+//  gezählte Antwort ein Eintrag (`eintragVon`) { t (ms seit Start des
+//  Summierers, bei Beginn der Anfrage), phase, rolle, viewport, methode, pfad,
+//  key, select, version_neq, dekodiert, content_length }. Aus der Adresse NUR
+//  der Pfad (Storage bis zum Bucket) und, für /rest/v1/<tabelle>, die Werte
+//  von `key` und `select` ; `version_neq` sagt nur, OB ein Filter version=neq.
+//  dabei war (Puffer-Lesung, die leer zurückkommen darf), nie seinen Wert.
+//  Keine Header, keine Jetons, keine Cookies, keine anderen Query-Werte, kein
+//  Körper — die Bank k4-egress-einzelliste.test.js prüft das an einem
+//  nachgestellten Netz.
 //  ZUGANGSDATEN NUR AUS DER UMGEBUNG : EGRESS_EMAIL, EGRESS_PASSWORT (nie ausgegeben).
 // ============================================================
 import process from "node:process";
@@ -163,19 +173,51 @@ export function schreibUrteil({ method, url, body = null }, { streng = false } =
   return lesend ? { erlaubt: true, grund: m } : { erlaubt: false, grund: m + " " + p.slice(0, 40) };
 }
 
-/** Summen je Phase × Endpunkt (und je app_state-Schlüssel). Rein. */
-export function summierer() {
+/** Der Pfad einer Supabase-Adresse für die Einzelliste : ohne Query, Storage nur bis zum Bucket (Objektnamen sind Daten). */
+export function pfadVon(adresse) {
+  let u; try { u = new URL(adresse); } catch { return "unlesbar"; }
+  const { endpunkt } = endpunktVon(adresse);
+  if (endpunkt === "realtime") return /^\/realtime\/v1\/[A-Za-z0-9_]+$/.test(u.pathname) ? u.pathname : "/realtime/v1";
+  if (endpunkt.startsWith("rpc/")) return "/rest/v1/" + endpunkt;
+  return "/" + endpunkt;
+}
+
+/** Ein Eintrag der Einzelliste — NUR diese Felder ; aus der Query nur key, select und ob version=neq. dabei ist. Rein. */
+export function eintragVon({ phase, adresse, methode = null, t = null, dekodiert = 0, contentLength = null, rolle = null, viewport = null }) {
+  let u = null; try { u = new URL(adresse); } catch { u = null; }
+  const tabelle = !!u && /^\/rest\/v1\/(?!rpc\/)[A-Za-z0-9_]+/.test(u.pathname);
+  const q = (n) => (tabelle && u.searchParams.has(n) ? u.searchParams.get(n) : null);
+  const cl = contentLength == null || contentLength === "" ? null : Number(contentLength);
+  return {
+    t: t == null ? null : Math.round(t), phase, rolle, viewport,
+    methode: methode ? String(methode).toUpperCase() : null,
+    pfad: pfadVon(adresse),
+    key: q("key"), select: q("select"),
+    version_neq: tabelle && u.searchParams.getAll("version").some((v) => /^neq\./.test(v)),
+    dekodiert: Math.max(0, Number(dekodiert) || 0),
+    content_length: Number.isFinite(cl) ? cl : null,
+  };
+}
+
+/** Summen je Phase × Endpunkt (und je app_state-Schlüssel) ; dazu die Einzelliste je Antwort. Rein (die Uhr kommt von außen). */
+export function summierer({ rolle = null, viewport = null, uhr = Date.now } = {}) {
   const zeilen = new Map();   // phase|endpunkt → { n, dek, kod }
   const schl = new Map();     // phase|schluessel → { n, dek }
   const blockiert = [];
+  const anfragen = [];
+  const t0 = uhr();
   const add = (map, k, dek, kod) => { const z = map.get(k) || { n: 0, dek: 0, kod: 0 }; z.n += 1; z.dek += dek; z.kod += kod; map.set(k, z); };
   return {
-    antwort(phase, adresse, dekodiert, kodiert = null) {
+    /** ms seit Start des Summierers. */
+    jetzt: () => uhr() - t0,
+    /** `meta` : { method, t (ms seit Start, sonst jetzt), contentLength (Header, roh) } — nur für die Einzelliste. */
+    antwort(phase, adresse, dekodiert, kodiert = null, meta = {}) {
       const { endpunkt, schluessel } = endpunktVon(adresse);
       const dek = Math.max(0, Number(dekodiert) || 0);
       const kod = kodiert == null || !Number.isFinite(Number(kodiert)) ? dek : Number(kodiert);
       add(zeilen, phase + "|" + endpunkt, dek, kod);
       if (schluessel) add(schl, phase + "|" + schluessel, dek, kod);
+      anfragen.push(eintragVon({ phase, adresse, methode: meta.method, t: meta.t == null ? uhr() - t0 : meta.t, dekodiert: dek, contentLength: meta.contentLength, rolle, viewport }));
     },
     gesperrt(phase, method, adresse, grund) { blockiert.push({ phase, method, endpunkt: endpunktVon(adresse).endpunkt, grund }); },
     bericht({ leerlaufMin = 0 } = {}) {
@@ -185,8 +227,57 @@ export function summierer() {
       for (const e of endpunkte) { const s = summe[e.phase] || (summe[e.phase] = { n: 0, dek: 0, kod: 0 }); s.n += e.n; s.dek += e.dek; s.kod += e.kod; }
       const ll = summe.leerlauf;
       const jeMinute = ll && leerlaufMin > 0 ? { n: +(ll.n / leerlaufMin).toFixed(1), dek: Math.round(ll.dek / leerlaufMin), kod: Math.round(ll.kod / leerlaufMin) } : null;
-      return { endpunkte, schluessel, summe, jeMinute, blockiert };
+      return { endpunkte, schluessel, summe, jeMinute, blockiert, anfragen: anfragen.slice() };
     },
+  };
+}
+
+/** Der Inhalt der --json-Datei. */
+export function berichtJson(z, b) {
+  return JSON.stringify({ rolle: z.rolle, modus: z.modus, leerlaufMin: z.leerlaufMin, ...b }, null, 1);
+}
+
+/**
+ * Der Routen-Behandler für jede http(s)-Anfrage des Browsers (Playwright `ctx.route`).
+ * `st` = { phase, fatal, offen, letzte } (geteilt mit dem Lauf). App-Adresse durch ;
+ * fremdes Supabase-Projekt → fatal + abgebrochen ; andere fremde Adressen nur lesend (lokal gar nicht) ;
+ * Supabase nur nach `schreibUrteil`, sonst 403 ohne Netz. Gezählt wird jede durchgelassene Antwort.
+ */
+export function supabaseRoute({ sum, st, z, lokal = null, APP_ORIGIN, SB_HOST }) {
+  return async (route) => {
+    const r = route.request();
+    const url = r.url();
+    let u; try { u = new URL(url); } catch { return route.abort(); }
+    if (u.origin === APP_ORIGIN) return route.continue();
+    if (u.host !== SB_HOST) {
+      const supa = /\.supabase\.(co|in)$/i.test(u.hostname);
+      if (supa) { st.fatal = st.fatal || `Anfrage an ${u.hostname.slice(0, 4)}… (nicht die erklärte Ref)`; return route.abort(); }
+      if (lokal || !["GET", "HEAD", "OPTIONS"].includes(r.method())) { sum.gesperrt(st.phase, r.method(), url, "fremde Adresse"); return route.abort(); }
+      return route.continue();
+    }
+    const urteil = schreibUrteil({ method: r.method(), url, body: r.postData() }, { streng: z.streng });
+    if (!urteil.erlaubt) {
+      sum.gesperrt(st.phase, r.method(), url, urteil.grund);
+      return route.fulfill({ status: 403, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ code: "42501", message: "k4-egress: nur lesen" }) });
+    }
+    st.offen += 1;
+    const meta = { method: r.method(), t: sum.jetzt ? sum.jetzt() : null };   // t bei Beginn der Anfrage ; die Phase wie bisher bei der Antwort
+    try {
+      if (lokal) {
+        const a = await lokal.rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() });
+        const body = a.body || "";
+        sum.antwort(st.phase, url, Buffer.byteLength(body), null, meta);
+        return await route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body });
+      }
+      const resp = await route.fetch();
+      const body = await resp.body();
+      const kopf = resp.headers();
+      const cl = Number(kopf["content-length"]);
+      sum.antwort(st.phase, url, body.length, Number.isFinite(cl) && kopf["content-encoding"] ? cl : null, { ...meta, contentLength: kopf["content-length"] });
+      return await route.fulfill({ response: resp, body });
+    } catch (e) {
+      return route.abort().catch(() => { void e; });
+    } finally { st.offen -= 1; st.letzte = Date.now(); }
   };
 }
 
@@ -249,9 +340,7 @@ async function main() {
   const z = zugangPruefen(argv, process.env);
   if (z.exit) { console.error(z.grund); process.exit(z.exit); }
   const { chromium } = await import("playwright");
-  const sum = summierer();
-  let phase = "vorboot";
-  let fatal = null;
+  const st = { phase: "vorboot", fatal: null, offen: 0, letzte: Date.now() };
   let lokal = null;
   if (z.modus === "lokal") lokal = await lokalWelt(z);
   const APP = lokal ? lokal.app : z.app;
@@ -262,20 +351,21 @@ async function main() {
   const startArgs = lokal ? { args: ["--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] } : {};
   const browser = await chromium.launch(startArgs).catch(() => chromium.launch({ ...startArgs, executablePath: "/opt/pw-browsers/chromium" }));   // Muster duplikat-zwei-geraete-staging.mjs
   const istMa = z.rolle === "mitarbeiter";
-  const ctx = await browser.newContext({ viewport: istMa ? { width: 400, height: 850 } : { width: 1600, height: 1000 }, serviceWorkers: "block" });
-  let letzte = Date.now(); let offen = 0;
+  const viewport = istMa ? { width: 400, height: 850 } : { width: 1600, height: 1000 };
+  const ctx = await browser.newContext({ viewport, serviceWorkers: "block" });
+  const sum = summierer({ rolle: z.rolle, viewport: `${viewport.width}x${viewport.height}` });
   const ws = { topics: new Map(), send: null };
   await ctx.routeWebSocket(/.*/, (sock) => {
     const u = new URL(sock.url().replace(/^ws/, "http"));
     if (!lokal) {
-      if (u.host !== SB_HOST) { fatal = fatal || `WebSocket an ${u.host} (nicht ${SB_HOST})`; sock.close(); return; }
+      if (u.host !== SB_HOST) { st.fatal = st.fatal || `WebSocket an ${u.host} (nicht ${SB_HOST})`; sock.close(); return; }
       const server = sock.connectToServer();
       sock.onMessage((m) => server.send(m));
-      server.onMessage((m) => { sum.antwort(phase, sock.url(), Buffer.byteLength(typeof m === "string" ? m : Buffer.from(m))); letzte = Date.now(); sock.send(m); });
+      server.onMessage((m) => { sum.antwort(st.phase, sock.url(), Buffer.byteLength(typeof m === "string" ? m : Buffer.from(m)), null, { method: "WS" }); st.letzte = Date.now(); sock.send(m); });
       return;
     }
     // lokal : Phoenix bestätigt den Beitritt, sonst Stille (wie die Boot-Bank) ; --signal schiebt Meldungen.
-    ws.send = (o) => { const s = JSON.stringify(o); sum.antwort(phase, sock.url(), Buffer.byteLength(s)); sock.send(s); };
+    ws.send = (o) => { const s = JSON.stringify(o); sum.antwort(st.phase, sock.url(), Buffer.byteLength(s), null, { method: "WS" }); sock.send(s); };
     sock.onMessage((roh) => {
       let m; try { m = JSON.parse(String(roh)); } catch { return; }
       const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
@@ -287,43 +377,11 @@ async function main() {
       } else if (event === "heartbeat" || event === "access_token" || event === "phx_leave") antwort({});
     });
   });
-  await ctx.route("**/*", async (route) => {
-    const r = route.request();
-    const url = r.url();
-    let u; try { u = new URL(url); } catch { return route.abort(); }
-    if (u.origin === APP_ORIGIN) return route.continue();
-    if (u.host !== SB_HOST) {
-      const supa = /\.supabase\.(co|in)$/i.test(u.hostname);
-      if (supa) { fatal = fatal || `Anfrage an ${u.hostname.slice(0, 4)}… (nicht die erklärte Ref)`; return route.abort(); }
-      if (lokal || !["GET", "HEAD", "OPTIONS"].includes(r.method())) { sum.gesperrt(phase, r.method(), url, "fremde Adresse"); return route.abort(); }
-      return route.continue();
-    }
-    const urteil = schreibUrteil({ method: r.method(), url, body: r.postData() }, { streng: z.streng });
-    if (!urteil.erlaubt) {
-      sum.gesperrt(phase, r.method(), url, urteil.grund);
-      return route.fulfill({ status: 403, headers: { "content-type": "application/json", "access-control-allow-origin": "*" }, body: JSON.stringify({ code: "42501", message: "k4-egress: nur lesen" }) });
-    }
-    offen += 1;
-    try {
-      if (lokal) {
-        const a = await lokal.rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() });
-        const body = a.body || "";
-        sum.antwort(phase, url, Buffer.byteLength(body));
-        return await route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body });
-      }
-      const resp = await route.fetch();
-      const body = await resp.body();
-      const cl = Number(resp.headers()["content-length"]);
-      sum.antwort(phase, url, body.length, Number.isFinite(cl) && resp.headers()["content-encoding"] ? cl : null);
-      return await route.fulfill({ response: resp, body });
-    } catch (e) {
-      return route.abort().catch(() => { void e; });
-    } finally { offen -= 1; letzte = Date.now(); }
-  });
+  await ctx.route("**/*", supabaseRoute({ sum, st, z, lokal, APP_ORIGIN, SB_HOST }));
   const page = await ctx.newPage();
   const ruhe = async (stillMs = 3000, maxMs = 120000) => {
     const bis = Date.now() + maxMs;
-    while (Date.now() < bis && !fatal) { if (!offen && Date.now() - letzte > stillMs) return true; await page.waitForTimeout(200); }
+    while (Date.now() < bis && !st.fatal) { if (!st.offen && Date.now() - st.letzte > stillMs) return true; await page.waitForTimeout(200); }
     return false;
   };
   const ende = async (code) => { await browser.close().catch(() => {}); if (lokal) { lokal.server.close(); await lokal.db.close().catch(() => {}); } process.exit(code); };
@@ -356,19 +414,19 @@ async function main() {
     if (!istMa) await page.getByText("Disposition", { exact: true }).first().click().catch(() => {});
     await page.fill("input[type=email]", lokal ? lokal.konto.email : z.email);
     await page.fill("input[type=password]", lokal ? lokal.passwort : z.passwort);
-    phase = "boot";
+    st.phase = "boot";
     await page.evaluate(() => document.querySelector("form button[type=submit]").click());
     await page.waitForSelector("nav.side-nav, .ma-nav, nav.tabbar", { timeout: 120000 });
     await ruhe();
-    if (fatal) { console.error(fatal + " — abgebrochen (Exit 2)."); return ende(2); }
-    if (z.leerlaufMin > 0) { phase = "leerlauf"; await page.waitForTimeout(z.leerlaufMin * 60000); }
+    if (st.fatal) { console.error(st.fatal + " — abgebrochen (Exit 2)."); return ende(2); }
+    if (z.leerlaufMin > 0) { st.phase = "leerlauf"; await page.waitForTimeout(z.leerlaufMin * 60000); }
     if (z.fokus) {
-      phase = "fokus";
+      st.phase = "fokus";
       await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
       await page.waitForTimeout(20000);
     }
     if (lokal && z.signal) {
-      phase = "signal";
+      st.phase = "signal";
       await fremdSchreiben(lokal.db, z.signal);
       for (const [topic, t] of ws.topics) {
         const b = t.pc.find((c) => c.table === "app_state_signal");
@@ -381,12 +439,12 @@ async function main() {
     }
   } catch (e) {
     console.error("Lauf gescheitert, KEIN Urteil :", String((e && e.message) || e).slice(0, 200));
-    return ende(fatal ? 2 : 3);
+    return ende(st.fatal ? 2 : 3);
   }
-  if (fatal) { console.error(fatal + " — abgebrochen (Exit 2)."); return ende(2); }
+  if (st.fatal) { console.error(st.fatal + " — abgebrochen (Exit 2)."); return ende(2); }
   const b = sum.bericht({ leerlaufMin: z.leerlaufMin });
   for (const l of zeilenAus(b)) console.log(l);
-  if (z.json) fs.writeFileSync(z.json, JSON.stringify({ rolle: z.rolle, modus: z.modus, leerlaufMin: z.leerlaufMin, ...b }, null, 1));
+  if (z.json) fs.writeFileSync(z.json, berichtJson(z, b));
   return ende(0);
 }
 
