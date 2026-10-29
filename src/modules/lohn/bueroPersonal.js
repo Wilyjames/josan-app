@@ -23,7 +23,7 @@ export { ficheAendern };
 import { geschlosseneMonate } from "../abschluss/logic.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { bueroRepository } from "./buero.js";
-import { lohnRepository } from "./repository.js"; import { konditionFehler } from "./konditionen.js";
+import { lohnRepository } from "./repository.js"; import { konditionFehler, konditionSchluessel, konditionenNorm, konditionenAngewandt } from "./konditionen.js"; import { grundlohnAm } from "../../lib/lohn.js";
 
 // Die Felder der Büro-Fiche (Nachtrag 7, Inhaber 09:30Z) : Name, Personalnummer
 // (= DATEV-PNr., EXT-06-Prüfung), Telefon, Funktion im Büro (Freitext, Vorschlag
@@ -219,7 +219,19 @@ export async function bueroKonditionenSetzen({ maId, k = {}, ab = heuteIso(), ak
     await lohnRepository.konditionenSetzen({ kondition: { art: "grundlohn", mitarbeiterId: maId,
       wert: zahl(k.stundenlohn), gueltigAb: ab, ...(notiz ? { notiz } : {}) }, akteur, drole });
   await bueroRepository.konditionSetzen(maId, patch, akteur, String(ab).slice(0, 7));
-  return patch;
+  return { ...patch, gueltigAb: ab };   // K3-FIX-BUERO : der Schirm nennt das Gültig-ab im Toast
+}
+
+/** K3-FIX-BUERO (Staging 3.5.5, Koordinator #20 6485533599) : der Stundenlohn,
+ *  den das Formular zeigt. Gibt es eine künftige Version (ab dem ersten offenen
+ *  Lohnmonat gesetzt), die nächste davon mit ihrem `ab` ; sonst der heute
+ *  gültige Satz (`ab` null). Nur lesen — kein Monat wird berührt. */
+export function bueroStundenlohnAnzeige(sd, maId, heute = heuteIso(), liste = konditionenAngewandt()) {
+  const schl = maId ? konditionSchluessel({ art: "grundlohn", mitarbeiterId: maId }) : "";
+  const kuenftig = schl ? konditionenNorm(liste || []).filter((k) => konditionSchluessel(k) === schl && k.gueltigAb > heute)
+    .sort((a, b) => (a.gueltigAb < b.gueltigAb ? -1 : 1))[0] : null;
+  if (kuenftig) return { satz: Number(kuenftig.wert) || 0, ab: kuenftig.gueltigAb };
+  return { satz: maId ? grundlohnAm(sd, maId, heute) : 0, ab: null };
 }
 
 /** Einen Büro-MA anlegen — OHNE Konto, oder (8′) die Fiche eines Dispo-Profils
