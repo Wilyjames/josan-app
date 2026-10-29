@@ -254,3 +254,37 @@ Koordinator (#20 6479209610, 6480827831): D2 erst nach 3.5.5. Auf diesem Zweig w
   - STABLE, nur lesend, anon bekommt nichts. Manifest: `ausstehend.20261031010100` (vormals `20261030360200`).
 - **Bank `src/__tests__/ext28/dokument-lesen-16-pglite.test.js`:** Für 16 Rollen × jede Fiche (plus eine unbekannte ID) ist das Ergebnis gleich der heutigen KV-Lesung bzw. Teilsicht, mit gleicher Version. Das gilt mit und ohne Spiegel; fehlt eine Fiche im Spiegel, liest die Funktion aus dem KV. Außerdem geprüft: `demo:`, leere ID, anon, keine Schreibung. Ohne Migration: EXIT=1 (21 rot), mit Migration: EXIT=0 (21/21).
 - **Offen, nach Abstimmung mit EXT-27 (#35 6481201037, Kopf-Whitelist H5 a):** das Client-Modul „ein Dokument beim Öffnen“ hinter `read_from["kvs:dokumente"]` (Standard `kv`). In `dual` vergleicht es mit dem Katalog. `App.jsx` bleibt zeilenneutral.
+
+## 6. S1 auf Staging: Retest `dual` und Plan S2 (foto) (29.10.2026, K3-STORAGE, #36 6489932017)
+
+Staging steht auf `5fd0f8774` (#36 6490118279): Migrationen eingespielt, Parität `file` 219/219, `foto` 2/2, kein Schalter. Der Schalter `read_from.dateien_file = dual` kommt erst nach dem Inhaber-OK in der Deploy-Sitzung.
+
+### 6.1 Retest-Skript `scripts/w4-storage/retest-dual.mjs`
+
+Für den Deploy-Agenten, nur gegen Staging (die Prod-Ref wird verweigert). Es fährt für 16 Rollen den **echten Weg der Anwendung** (`dateienAnbinden` auf einem minimalen `app_state`-Magazin, das wie `src/supabase.js` schreibt: insert Version 1, update Version+1):
+
+| Schritt | Prüfung |
+|---|---|
+| schreiben1 / schreiben2 | `file:retest-dual-<rolle>` zweimal setzen. Nach jeder angenommenen Schreibung: Objekt im Bucket vorhanden (für dieses Konto), `sha256(Objekt) = sha256(KV) = kv_dateien_stand.sha256` → **KV = Objekt = Hash** |
+| Rechte | Eine am KV verweigerte Schreibung muss auch am Bucket verweigert werden (direkte Sonde). Grün ist die **Gleichheit**, nicht der Erfolg |
+| lesen | `get` und `getViele` über die Hülle im gewünschten Modus liefern den geschriebenen Wert |
+| löschen | `remove` auf dem Objekt: **nein** für alle, das Objekt bleibt |
+| Rückweg | dieselbe Hülle im Modus `kv`: gleicher Wert, **0** Storage-Aufrufe (Hüllenzähler und Bucket-Zähler) |
+| Abschluss | Schlüssel per Anwendungsweg auf `null` (`set null`), Stand-Hash null; das Objekt wird nie gelöscht (`--behalten` lässt alles stehen) |
+
+- Aufruf: `node scripts/w4-storage/retest-dual.mjs --ref sbiwnyrmfroabvnbjslj` (Standard `--modus dual --familie file`), Rückweg `--modus kv`, später `--modus storage`, S2 `--familie foto`. Konten aus `.env.staging.users` (gitignoriert, `scripts/staging-konten.mjs`), anon-Schlüssel aus `SUPABASE_ANON_KEY`. Ausgabe: Rollen, Zähler, ja/nein, kurze Hashes; `--json`. EXIT 0 = alle Rollen grün.
+- Die Schlüssel sind seine eigenen (`retest-dual-`): 16 kleine Zeilen, je Lauf überschrieben; keine Bestandsdaten. Eine auf null gesetzte Zeile zählt auf beiden Seiten als „neue Datei“ (Trigger `v_alt_text is null`, B1 `value is null → true`).
+- Bank `src/__tests__/ext28/retest-dual-16-pglite.test.js` (PGlite, echte Policies, B1, Storage-Double): ① 16 Rollen grün in `dual`, B1-Fall (MA schreibt eigene neue Datei, fremde mit Inhalt beidseitig verweigert), ② `kv` ohne Bucket-Berührung, ③ Mutationen (Bucket-Panne, falscher Objekt-Hash, DELETE möglich, Bucket nimmt an was KV verweigert) → rot, ④ Kontendatei, Prod-Sperre, keine Geheimnisse in der Ausgabe.
+
+### 6.2 Plan S2: `foto`
+
+Bestand (Prod 28.10.): `foto:` 8 (0,23 MB), `foto:d:` 2 (0,03 MB); Staging `foto` 2/2. Zwei Familien unter `foto:` (`lib/backup.js:828`): Mitarbeiterfotos `foto:<ma.id>` und Dispo-Avatare `foto:<dpAvatarId(email)>`; beide gehen per `sSet` durch `supabaseSpeicher` und damit durch die Hülle (`App.jsx:17778`, `:21645`). Gelesen wird je Porträt, im Los (`lib/fotoLader.js`, WP3: 126 GET `foto:<id>` im Ruhezustand). Der Gewinn in Bytes ist klein; der Sinn ist die Gleichbehandlung beider Familien vor dem Lesemodus `storage`.
+
+1. **Vorbedingung:** `dateien_file = dual` auf Staging grün (Retest), dann Prod `dual` mit Inhaber-OK. Nichts an `foto` vor diesem Schritt.
+2. **Messung** (Deploy-Agent, nur lesend): `messung.mjs --rollen` und `kv_dateien_paritaet()`: Familie `foto` mit `ohne_objekt = 0`, `abweichend = 0`. Fehlt ein Objekt, läuft `dateien-uebernahme.mjs` (Trockenlauf, dann `--ja --erwartet N`), Rückweg `--rollback`.
+3. **Staging:** `read_from.dateien_foto = dual` (Inhaber-OK) → `retest-dual.mjs --familie foto` (Schlüssel `foto:retest-dual-<rolle>`, JSON-String wie die App). Erwartung: Dispo-Rollen schreiben, der Mitarbeiter wird beidseitig verweigert (nur das eigene Foto, `app_state_ma_schluessel_eigen`); sein eigener Weg ist in `r355/dateien-b1-rechte-16-pglite` ② belegt und wird auf Staging nicht nachgestellt (es würde ein echtes Foto überschreiben).
+4. **Prod:** `dateien_foto = dual` mit Inhaber-OK, danach Parität je Familie 0 Abweichungen.
+5. **Lesemodus `storage`,** erst `file`, dann `foto`, je Staging → `retest-dual.mjs --modus storage` → Boot-Messung (`scripts/r355/boot-zeit.mjs`, `warm-zeit.mjs`) vorher/nachher → Inhaber-OK → Prod. Für `foto` ist die Boot-Messung die Schranke: im Modus `storage` kostet jedes Porträt eine signierte URL im Los plus einen Abruf; wird der Boot langsamer, bleibt `foto` auf `dual` oder `kv`.
+6. **Rückweg jederzeit:** die Familie auf `kv`; der KV bleibt in jedem Schritt die Quelle, nichts wird gelöscht, keine Zeiger.
+7. Danach Domäne **dokumente (D2)**, §5.
+
