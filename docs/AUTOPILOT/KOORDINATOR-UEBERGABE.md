@@ -3,7 +3,7 @@
 Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
 Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
 
-> ⚠ **Konto 3 an der Wochen-Grenze** (`seven_day allowed_warning` seit 18:22Z, Reset **4.11.2026 20:00Z**).
+> Konto 3: Warnung `seven_day allowed_warning` seit 18:22Z (Reset 4.11.2026 20:00Z). **Laut Inhaber (29.10. ~22:45Z) kein Problem, Konto 3 arbeitet normal weiter.**
 > - In Konto 3 starten keine neuen Sitzungen mehr. Neue Arbeit geht an Konto 4.
 > - Entscheid des Inhabers: Konto 3 und Konto 4 bleiben, wie sie sind. Konto 3 übernimmt die Koordination, wenn es so weit ist.
 
@@ -138,7 +138,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 - **„On attend demain“** (Inhaber, 22:33Z): F2 Gruppe 8 und weitere Prod-Schritte kommen morgen. Die Agenten bauen weiter, damit morgen alles bereitliegt.
 
 ### 4.3 Wer noch aktiv ist
-- **Konto 3:** K3-TRAIN (frei), K3-SPIEGEL-F2 (bis F2 Gruppe 8 durch ist) und K3-TOUT-2 (wartet auf den Inhaber). Alle anderen sind archiviert. **Keine neuen K3-Sitzungen** (Wochen-Grenze, Reset 4.11. 20:00Z).
+- **Konto 3:** K3-TRAIN (frei), K3-SPIEGEL-F2 (bis F2 Gruppe 8 durch ist) und K3-TOUT-2 (wartet auf den Inhaber). Alle anderen sind archiviert. Neue K3-Sitzungen erlaubt (Inhaber: Konto 3 hat kein Nutzungsproblem).
 - **Konto 4:** Der Leitstand läuft. Prüfer und Shards arbeiten **im Leitstand**: PRÜFER-22 (r361) und K4-MA-OBERFLAECHE.
 - **Lehre:** Neue Sitzungen pushen oder posten manchmal nur nach einem Wort des Inhabers in der eigenen Sitzung. Deshalb Eiliges an K4 im Leitstand geben.
 

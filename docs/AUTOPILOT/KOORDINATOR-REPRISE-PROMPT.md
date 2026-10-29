@@ -1,6 +1,6 @@
 # Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 22:35Z
 
-Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Hinweis: Konto 3 ist an der Wochen-Grenze, Reset am 4.11. um 20:00Z.
+Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Laut Inhaber hat Konto 3 kein Nutzungsproblem.
 
 ---
 
