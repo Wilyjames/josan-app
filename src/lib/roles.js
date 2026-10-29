@@ -1804,7 +1804,7 @@ export function schreibRollen(bereich, overrides) {
   // pourquoi cela se repare maintenant, avant qu'un nom de domaine ne vienne
   // d'une saisie ou d'un reglage.
   const def = bereichDef(bereich);
-  if (!def) return []; if (rechteGeladen()) return liveRollen("schreiben." + bereich) || [];   // W4 · 27.10.2026 : role_permissions juge (`schreiben.<bereich>`) — la surcharge des Stammdaten n'est plus que le repli d'un navigateur sans table. K4-LESEN-LOHN 29.10.2026 (Koordinator #43) : table lue = elle SEULE juge — ni `master` accolé d'office, ni standard du code pour un droit qu'elle ne connaît pas (Prod 3.5.5 : écriture refusée 403 ; banc k4-lesen-schreibt-nie-lohnkosten)
+  if (!def) return []; const live = liveRollen("schreiben." + bereich); if (live) return live; if (rechteGeladen()) { const g = (Array.isArray(overrides && overrides[bereich]) ? overrides[bereich] : []).filter(istProfil); return g.length ? g : [...def.standard]; }   // W4 · 27.10.2026 : role_permissions juge (`schreiben.<bereich>`) — la surcharge des Stammdaten n'est plus que le repli d'un navigateur sans table. K4-LESEN-LOHN 29.10.2026 (Koordinator #43) : un droit que la table CONNAÎT, elle seule le juge — sans `master` accolé d'office ; un droit qu'elle ne connaît pas encore suit le standard (comme rechtOderStandard), lui aussi sans `master` d'office (banc k4-lesen-schreibt-nie-lohnkosten)
   const roh = overrides && overrides[bereich];
   // R06 (02.09.2026, agents) : la liste standard partait par RÉFÉRENCE —
   // l'appelant pouvait muter la matrice du module pour toute la session. Elle

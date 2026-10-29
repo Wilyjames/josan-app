@@ -27,8 +27,7 @@ const { demoData } = await import("../../demoData.js");
 
 const data = demoData();
 const PLAN_WRITE = ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzplaner", "einsatzleiter", "kraftstoff", "fuhrpark", "materialwirtschaft", "ln_manager"];
-const DATEIEN = ["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "ln_manager"];   // K4-LESEN-LOHN 29.10.2026 : `schreiben.dateien` wörtlich nach dem Prod-Abzug 85caef48e — eine gelesene Tabelle urteilt allein (roles.js schreibRollen), der Durchgang schreibt unter « dateien »
-const tabelle = () => setRechteZeilen([...PLAN_WRITE.map((rolle) => ({ rolle, permission: "plan.write" })), ...DATEIEN.map((rolle) => ({ rolle, permission: "schreiben.dateien" })), { rolle: "qualitaetsmanagement", permission: "ansicht.lage" }]);
+const tabelle = () => setRechteZeilen([...PLAN_WRITE.map((rolle) => ({ rolle, permission: "plan.write" })), { rolle: "qualitaetsmanagement", permission: "ansicht.lage" }]);
 function gezaehlt() {
   const z = { n: 0 }; const a = {};
   for (const p of Reflect.ownKeys(dokumentAblage)) { const v = dokumentAblage[p]; a[p] = typeof v === "function" ? (...r) => { z.n += 1; return v.apply(dokumentAblage, r); } : v; }

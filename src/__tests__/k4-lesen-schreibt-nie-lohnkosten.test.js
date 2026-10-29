@@ -12,9 +12,11 @@
 //   · im STARTFENSTER (role_permissions noch nicht gelesen ; master und chefin
 //     STARTEN auf `rentab`) nach dem Code-Standard [master, chefin, lohn] —
 //     der Dépôt geht sofort los, ohne auf die Tabelle zu warten ;
-//   · bei gelesener Tabelle, die das Recht nicht kennt, wieder nach dem
-//     Code-Standard ; und kennt sie es, wird `master` FEST vorangestellt.
-//  Die Tabelle überstimmte also nie ein « darf schreiben » des Codes.
+//   · bei gelesener Tabelle wird `master` FEST vorangestellt — auch wenn
+//     die Tabelle (oder, für ein noch nicht gesätes Recht, der Standard)
+//     ihn nicht nennt.
+//  Ein Recht, das die Tabelle noch nicht kennt, folgt dem Standard (Regel :
+//  « ein neues Recht darf als Standard an Rollen gehen », wie rechtOderStandard).
 //  RECHTE nach dem Prod-Abzug (k4-prod-abzug 85caef48e, docs/abzug/prod-role-
 //  permissions.tsv, 1826 Zeilen) : die Zeilen `schreiben.lohnkosten_ablage`
 //  und `schreiben.verlauf` stehen unten WÖRTLICH. master = administrator,
@@ -26,8 +28,9 @@
 //   ② die Prod-Tabelle kommt : der wartende Dépôt urteilt nach IHR — genau
 //     1 Dépôt + 1 Verlauf-Zeile (benannte Ausnahme lohnkosten_ablage) ;
 //     statistiker (laut Prod ohne das Recht) : 0 ;
-//   ③ Tabelle gelesen, Recht dort UNBEKANNT : kein Code-Standard, kein Dépôt
-//     (ROT ohne Fix) ;
+//   ③ Tabelle gelesen, Recht dort UNBEKANNT : der Standard urteilt (Dépôt
+//     erlaubt), aber ohne festes `master` — eine Überschreibung nur « lohn »
+//     bleibt [lohn] (ROT ohne Fix : [master, lohn]) ;
 //   ④ Tabelle gelesen, Recht ohne administrator/geschaeftsfuehrung (erfunden) :
 //     `master` wird nicht fest angehängt, kein Dépôt (ROT ohne Fix) ;
 //   ⑤ das Warten kippt nie in ein Schreiben : Frist abgelaufen → 0, und der
@@ -114,15 +117,17 @@ describe("K4-LESEN-LOHN · master und chefin schreiben beim Öffnen nur, was die
       expect(verlauf().length, `${drole} : Verlauf-Zeile`).toBeGreaterThan(0);
       expect(S.ausstehendeSchreibungen()).toEqual([]);
     });
-    it(`③ ${drole} : Tabelle gelesen, Recht dort unbekannt — kein Code-Standard, kein Dépôt`, async () => {
+    it(`③ ${drole} : Tabelle gelesen, Recht dort unbekannt — Standard, ohne festes master`, async () => {
       await laden();
       V.setVerlaufAkteur(AKTEUR[drole]);
       R.setRechteZeilen(PROD_ZEILEN.filter((z) => z.permission !== "schreiben.lohnkosten_ablage"));
-      expect(roles.darfSchreiben("lohnkosten_ablage", drole, null)).toBe(false);
+      expect([...roles.schreibRollen("lohnkosten_ablage", null)].sort()).toEqual(["chefin", "lohn", "master"]);
+      expect(roles.schreibRollen("lohnkosten_ablage", { lohnkosten_ablage: ["lohn"] })).toEqual(["lohn"]);
+      expect(roles.darfSchreiben("lohnkosten_ablage", drole, null)).toBe(true);
       const r = await LK.lohnkostenAblegen("2026-W44", AG);
       await ruhe();
-      expect(r.geschrieben).toBe(false);
-      expect(welt.schreib, `${drole} : Schreibungen`).toEqual([]);
+      expect(r.geschrieben).toBe(true);
+      expect(ablage()).toHaveLength(1);
       expect(S.ausstehendeSchreibungen()).toEqual([]);
     });
     it(`④ ${drole} : Tabelle vergibt das Recht nur an lohn (erfunden) — ${drole} wird nicht angehängt`, async () => {
