@@ -1,5 +1,7 @@
 # Schalter-Runbook · Glocke (`notifications`) — K4-SCHALTER-NOTIF
 
+> **UNGEPRÜFT** (noch kein Urteil von PRÜFER-10, Stand `080f7518d`). Schritt 1 (`notifications:kv=aus`) bleibt gesperrt, bis der Koordinator über den Werksreset entschieden hat (OFFEN 1).
+
 Stand 29.10.2026, Basis `c7e0a2b6c` (r357). **Vorbereitung, nichts umgelegt.** Jeder Schritt braucht das OK des Inhabers.
 Prüf-Skript (nur lesend): `scripts/schalter/notif-pruefen.mjs` — Bank `src/__tests__/schalter/notif-pruefen-pglite.test.js`.
 Zweites Mess-Skript (Fenster, zwei Lesungen): `scripts/k4/notif-kv-messung.mjs`.
