@@ -33,9 +33,9 @@ const ladeApp = () => import("../legacy/App.jsx");
 const App = faul(ladeApp);
 
 const S = {
-  kopf: { display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", fontWeight: 600, fontFamily: "Inter, system-ui, sans-serif" },
-  nav: { display: "flex", overflowX: "auto", gap: 4, padding: "0 8px", borderBottom: `1px solid ${C.line}`, fontFamily: "Inter, system-ui, sans-serif" },
-  knopf: { flex: "0 0 auto", padding: "10px 12px", border: 0, background: "none", font: "inherit", fontSize: 14, color: C.ink, cursor: "pointer" },
+  kopf: { display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", fontWeight: 600, fontFamily: "var(--jf)" },
+  nav: { display: "flex", overflowX: "auto", gap: 4, padding: "0 8px", borderBottom: `1px solid ${C.line}`, fontFamily: "var(--jf)" },
+  knopf: { flex: "0 0 auto", padding: "10px 12px", border: 0, background: "none", font: "inherit", fontSize: "var(--fs-lg)", color: C.ink, cursor: "pointer" },
   an: { borderBottom: `2px solid ${C.prim}`, color: C.primDeep },
 };
 
