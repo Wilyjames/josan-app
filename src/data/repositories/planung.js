@@ -930,7 +930,7 @@ const _planungRepositoryRoh = {
   //  suppression de ma part. L'appelant DOIT donc reposer `woche` dans son
   //  état dès qu'elle revient. C'est écrit ici, et le banc le mesure.
   // ------------------------------------------------------------
-  async writeWeekZusammengefuehrt(tag, week, { ausServer = null } = {}) {   // K4-DUPLIKAT 29.10.2026 : `ausServer(server)` bâtit MA semaine DANS la file, à partir de la semaine relue (base = elle), ou rend null → refus, rien n'est écrit (duplikationFrisch.duplikatAnlegen)
+  async writeWeekZusammengefuehrt(tag, week) { const { ausServer = null } = arguments[2] || {};   // K4-DUPLIKAT 29.10.2026 : 3e argument facultatif `{ ausServer }` — `ausServer(server)` bâtit MA semaine DANS la file, à partir de la semaine relue (base = elle), ou rend null → refus, rien n'est écrit (duplikationFrisch.duplikatAnlegen)
     // Le droit AVANT tout, et c'est la MÊME serrure que `writeWeek` (elle
     // connaît la colonne LN et la colonne Material, qu'un domaine ne sait pas
     // dire) : une porte qui fusionne ne doit pas être une porte plus large.
@@ -966,7 +966,7 @@ const _planungRepositoryRoh = {
       // LA TRACE, seulement quand il s'est VRAIMENT passé quelque chose entre
       // deux personnes : une semaine enregistrée sans que le serveur ait bougé
       // ne raconte rien (le journal se remplirait toutes les 400 ms de frappe).
-      if (basis && !gleichwertig(ohneStand(server), ohneStand(basis))) {
+      if (!gleichwertig(ohneStand(server), ohneStand(basis))) {
         try {
           await logEreignis({
             domaene: "plan", aktion: "plan_zusammengefuehrt", ref: tag,
