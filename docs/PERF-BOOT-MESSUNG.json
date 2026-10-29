@@ -1,0 +1,4807 @@
+{
+ "stand": "2026-10-29",
+ "basis": "a87aea4a3",
+ "bank": "scripts/r355/boot-zeit.mjs",
+ "huelle": "scripts/k4/boot-messung.mjs (Standardaufruf)",
+ "modell": {
+  "390": "390x844, isMobile, hasTouch, CPU x4",
+  "rtt_ms": 150,
+  "bw_bytes_s": 1500000,
+  "verbindungen": 6,
+  "kodierung": "gzip",
+  "desktop": "1280x800, CPU x1",
+  "kalt": "neuer Kontext je Lauf, kein Cache, kein Service Worker"
+ },
+ "rollen": [
+  {
+   "rolle": "administrator",
+   "drole": "master"
+  },
+  {
+   "rolle": "geschaeftsfuehrung",
+   "drole": "chefin"
+  },
+  {
+   "rolle": "teamleiter",
+   "drole": "teamleiter"
+  },
+  {
+   "rolle": "einsatzleiter",
+   "drole": "einsatzleiter"
+  },
+  {
+   "rolle": "statistiker",
+   "drole": "statistiker"
+  },
+  {
+   "rolle": "kraftstoff",
+   "drole": "kraftstoff"
+  },
+  {
+   "rolle": "fuhrpark",
+   "drole": "fuhrpark"
+  },
+  {
+   "rolle": "verwaltung",
+   "drole": "verwaltung"
+  },
+  {
+   "rolle": "lohn",
+   "drole": "lohn"
+  },
+  {
+   "rolle": "materialwirtschaft",
+   "drole": "material"
+  },
+  {
+   "rolle": "ln_manager",
+   "drole": "lnb"
+  },
+  {
+   "rolle": "projektmanager",
+   "drole": "projektmanager"
+  },
+  {
+   "rolle": "unterkunft",
+   "drole": "unterkunft"
+  },
+  {
+   "rolle": "fahrgemeinschaft",
+   "drole": "fahrgemeinschaft"
+  },
+  {
+   "rolle": "qualitaetsmanagement",
+   "drole": "qm"
+  },
+  {
+   "rolle": "mitarbeiter",
+   "drole": "mitarbeiter"
+  }
+ ],
+ "methode": {
+  "laeufe_gezaehlt": 3,
+  "vorlauf_je_gruppe": 1,
+  "bank_vorlauf": "master/desktop, je Bank-Prozess",
+  "last_max_fremde_kerne": 1,
+  "nachholen": "Gruppe mit einem gezählten Lauf > last_max fremde Kerne: frischer Bank-Aufruf nur dieser Gruppen (wieder mit Vorlauf), ersetzt"
+ },
+ "bloecke": {
+  "vor": {
+   "dauer_s": 932,
+   "exit_bank": 1,
+   "last_vorher": {
+    "zeit": "2026-10-29T16:05:56.691Z",
+    "l1": 4.97,
+    "l5": 7.01,
+    "l15": 5.45,
+    "nproc": 4,
+    "top": [
+     "27.5 node",
+     "6.3 node",
+     "3.1 claude",
+     "0.5 npm exec vitest",
+     "0.0 node",
+     "0.0 kworker/u16:0-iou_exit"
+    ],
+    "fremd_kerne_10s": 0.31
+   },
+   "last_nachher": {
+    "zeit": "2026-10-29T16:21:28.807Z",
+    "l1": 15.37,
+    "l5": 13.8
+   },
+   "unter_last": 0,
+   "gruppen": 32
+  },
+  "rueck": {
+   "dauer_s": 842,
+   "exit_bank": 1,
+   "last_vorher": {
+    "zeit": "2026-10-29T17:04:22.151Z",
+    "l1": 2.38,
+    "l5": 3.47,
+    "l15": 5.59,
+    "nproc": 4,
+    "top": [
+     "3.2 claude",
+     "0.1 node",
+     "0.0 rcu_preempt",
+     "0.0 process_api",
+     "0.0 environment-man",
+     "0.0 kcompactd0"
+    ],
+    "fremd_kerne_10s": 0.02
+   },
+   "last_nachher": {
+    "zeit": "2026-10-29T17:18:23.717Z",
+    "l1": 17.47,
+    "l5": 14.97
+   },
+   "unter_last": 0,
+   "gruppen": 32
+  }
+ },
+ "ergebnis": {
+  "vor": [
+   {
+    "rolle": "master",
+    "geraet": "desktop",
+    "block": "vor-nach2-desktop",
+    "bedienbar": 3930,
+    "min": 3719,
+    "max": 4278,
+    "laeufe": [
+     3719,
+     4278,
+     3930
+    ],
+    "vorlauf_bedienbar": 3761,
+    "maske": 1073,
+    "klick": 2352,
+    "login_bis_bedienbar": 1512,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 20,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 179,
+    "lt_max": 70,
+    "fremd_kerne": [
+     0.11,
+     0.17,
+     0.21
+    ],
+    "eigen_kerne": [
+     2.04,
+     2.17,
+     2.08
+    ]
+   },
+   {
+    "rolle": "chefin",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 3994,
+    "min": 3975,
+    "max": 4411,
+    "laeufe": [
+     3994,
+     3975,
+     4411
+    ],
+    "vorlauf_bedienbar": 4236,
+    "maske": 1190,
+    "klick": 2395,
+    "login_bis_bedienbar": 1580,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 20,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 200,
+    "lt_max": 74,
+    "fremd_kerne": [
+     0.23,
+     0.34,
+     0.14
+    ],
+    "eigen_kerne": [
+     2.08,
+     1.94,
+     2.12
+    ]
+   },
+   {
+    "rolle": "teamleiter",
+    "geraet": "desktop",
+    "block": "vor-nach2-desktop",
+    "bedienbar": 3724,
+    "min": 3690,
+    "max": 4029,
+    "laeufe": [
+     3724,
+     3690,
+     4029
+    ],
+    "vorlauf_bedienbar": 4113,
+    "maske": 1209,
+    "klick": 2166,
+    "login_bis_bedienbar": 1570,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 195,
+    "lt_max": 67,
+    "fremd_kerne": [
+     0.2,
+     0.19,
+     0.3
+    ],
+    "eigen_kerne": [
+     2.01,
+     1.97,
+     2.04
+    ]
+   },
+   {
+    "rolle": "einsatzleiter",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 4058,
+    "min": 3871,
+    "max": 4401,
+    "laeufe": [
+     4058,
+     4401,
+     3871
+    ],
+    "vorlauf_bedienbar": 4181,
+    "maske": 1085,
+    "klick": 2603,
+    "login_bis_bedienbar": 1550,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 23,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 241,
+    "lt_max": 80,
+    "fremd_kerne": [
+     0.45,
+     0.12,
+     0.08
+    ],
+    "eigen_kerne": [
+     2.02,
+     2.05,
+     2.05
+    ]
+   },
+   {
+    "rolle": "statistiker",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 3886,
+    "min": 3764,
+    "max": 4024,
+    "laeufe": [
+     3886,
+     3764,
+     4024
+    ],
+    "vorlauf_bedienbar": 3905,
+    "maske": 1127,
+    "klick": 2384,
+    "login_bis_bedienbar": 1569,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 198,
+    "lt_max": 80,
+    "fremd_kerne": [
+     0.09,
+     0.12,
+     0.1
+    ],
+    "eigen_kerne": [
+     2.08,
+     2.02,
+     2.12
+    ]
+   },
+   {
+    "rolle": "kraftstoff",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 4034,
+    "min": 3928,
+    "max": 4219,
+    "laeufe": [
+     4034,
+     4219,
+     3928
+    ],
+    "vorlauf_bedienbar": 3791,
+    "maske": 1140,
+    "klick": 2529,
+    "login_bis_bedienbar": 1504,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 328,
+    "lt_max": 85,
+    "fremd_kerne": [
+     0.08,
+     0.8,
+     0.55
+    ],
+    "eigen_kerne": [
+     2.08,
+     1.89,
+     1.95
+    ]
+   },
+   {
+    "rolle": "fuhrpark",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 3890,
+    "min": 3826,
+    "max": 3897,
+    "laeufe": [
+     3890,
+     3826,
+     3897
+    ],
+    "vorlauf_bedienbar": 4443,
+    "maske": 1137,
+    "klick": 2320,
+    "login_bis_bedienbar": 1577,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 328,
+    "lt_max": 86,
+    "fremd_kerne": [
+     0.09,
+     0.11,
+     0.22
+    ],
+    "eigen_kerne": [
+     2.11,
+     2.05,
+     1.97
+    ]
+   },
+   {
+    "rolle": "verwaltung",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 3772,
+    "min": 3758,
+    "max": 4314,
+    "laeufe": [
+     4314,
+     3758,
+     3772
+    ],
+    "vorlauf_bedienbar": 3714,
+    "maske": 1062,
+    "klick": 2276,
+    "login_bis_bedienbar": 1522,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 23,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 320,
+    "lt_max": 73,
+    "fremd_kerne": [
+     0.6,
+     0.08,
+     0.2
+    ],
+    "eigen_kerne": [
+     1.91,
+     2.06,
+     1.97
+    ]
+   },
+   {
+    "rolle": "lohn",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 4048,
+    "min": 4008,
+    "max": 4248,
+    "laeufe": [
+     4008,
+     4048,
+     4248
+    ],
+    "vorlauf_bedienbar": 4243,
+    "maske": 1140,
+    "klick": 2523,
+    "login_bis_bedienbar": 1557,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 432,
+    "lt_max": 77,
+    "fremd_kerne": [
+     0.11,
+     0.65,
+     0.08
+    ],
+    "eigen_kerne": [
+     2.06,
+     1.79,
+     2.01
+    ]
+   },
+   {
+    "rolle": "material",
+    "geraet": "desktop",
+    "block": "vor-nach2-desktop",
+    "bedienbar": 3872,
+    "min": 3816,
+    "max": 3929,
+    "laeufe": [
+     3872,
+     3816,
+     3929
+    ],
+    "vorlauf_bedienbar": 3911,
+    "maske": 1150,
+    "klick": 2333,
+    "login_bis_bedienbar": 1539,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 23,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 225,
+    "lt_max": 62,
+    "fremd_kerne": [
+     0.24,
+     0.14,
+     0.09
+    ],
+    "eigen_kerne": [
+     1.92,
+     1.98,
+     2.06
+    ]
+   },
+   {
+    "rolle": "lnb",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 3956,
+    "min": 3910,
+    "max": 4042,
+    "laeufe": [
+     3956,
+     4042,
+     3910
+    ],
+    "vorlauf_bedienbar": 3710,
+    "maske": 1158,
+    "klick": 2244,
+    "login_bis_bedienbar": 1678,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 75,
+    "wellen": 6,
+    "lt_summe": 268,
+    "lt_max": 92,
+    "fremd_kerne": [
+     0.18,
+     0.11,
+     0.2
+    ],
+    "eigen_kerne": [
+     1.97,
+     2.08,
+     2.09
+    ]
+   },
+   {
+    "rolle": "projektmanager",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 4156,
+    "min": 3796,
+    "max": 4479,
+    "laeufe": [
+     4156,
+     4479,
+     3796
+    ],
+    "vorlauf_bedienbar": 4264,
+    "maske": 1108,
+    "klick": 2645,
+    "login_bis_bedienbar": 1524,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 23,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 228,
+    "lt_max": 62,
+    "fremd_kerne": [
+     0.13,
+     0.55,
+     0.08
+    ],
+    "eigen_kerne": [
+     2.09,
+     1.99,
+     2.06
+    ]
+   },
+   {
+    "rolle": "unterkunft",
+    "geraet": "desktop",
+    "block": "vor-nach2-desktop",
+    "bedienbar": 3759,
+    "min": 3728,
+    "max": 4027,
+    "laeufe": [
+     4027,
+     3759,
+     3728
+    ],
+    "vorlauf_bedienbar": 3917,
+    "maske": 1121,
+    "klick": 2227,
+    "login_bis_bedienbar": 1548,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 23,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 236,
+    "lt_max": 68,
+    "fremd_kerne": [
+     0.09,
+     0.19,
+     0.17
+    ],
+    "eigen_kerne": [
+     2.05,
+     2.01,
+     1.95
+    ]
+   },
+   {
+    "rolle": "fahrgemeinschaft",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 4198,
+    "min": 3774,
+    "max": 4272,
+    "laeufe": [
+     4198,
+     4272,
+     3774
+    ],
+    "vorlauf_bedienbar": 4082,
+    "maske": 1068,
+    "klick": 2623,
+    "login_bis_bedienbar": 1518,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 189,
+    "lt_max": 68,
+    "fremd_kerne": [
+     0.2,
+     0.19,
+     0.28
+    ],
+    "eigen_kerne": [
+     2.1,
+     2.07,
+     1.9
+    ]
+   },
+   {
+    "rolle": "qm",
+    "geraet": "desktop",
+    "block": "vor-nach2-desktop",
+    "bedienbar": 3863,
+    "min": 3824,
+    "max": 3870,
+    "laeufe": [
+     3870,
+     3863,
+     3824
+    ],
+    "vorlauf_bedienbar": 3696,
+    "maske": 1128,
+    "klick": 2272,
+    "login_bis_bedienbar": 1576,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 75,
+    "wellen": 5,
+    "lt_summe": 183,
+    "lt_max": 64,
+    "fremd_kerne": [
+     0.13,
+     0.1,
+     0.1
+    ],
+    "eigen_kerne": [
+     2,
+     1.98,
+     2.01
+    ]
+   },
+   {
+    "rolle": "mitarbeiter",
+    "geraet": "desktop",
+    "block": "vor-nach1-desktop",
+    "bedienbar": 3860,
+    "min": 3845,
+    "max": 3933,
+    "laeufe": [
+     3860,
+     3845,
+     3933
+    ],
+    "vorlauf_bedienbar": 3962,
+    "maske": 1125,
+    "klick": 1493,
+    "login_bis_bedienbar": 2352,
+    "statisch_kb_gz": 2124,
+    "supabase_n": 37,
+    "supabase_kb_gz": 54,
+    "wellen": 8,
+    "lt_summe": 152,
+    "lt_max": 84,
+    "fremd_kerne": [
+     0.63,
+     0.18,
+     0.16
+    ],
+    "eigen_kerne": [
+     1.67,
+     1.79,
+     1.71
+    ]
+   },
+   {
+    "rolle": "master",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4226,
+    "min": 4016,
+    "max": 4827,
+    "laeufe": [
+     4016,
+     4827,
+     4226
+    ],
+    "vorlauf_bedienbar": 4083,
+    "maske": 1197,
+    "klick": 1715,
+    "login_bis_bedienbar": 2412,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 20,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1206,
+    "lt_max": 299,
+    "fremd_kerne": [
+     0.13,
+     0.12,
+     0.07
+    ],
+    "eigen_kerne": [
+     1.81,
+     2.07,
+     1.86
+    ]
+   },
+   {
+    "rolle": "chefin",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4101,
+    "min": 4046,
+    "max": 4304,
+    "laeufe": [
+     4304,
+     4046,
+     4101
+    ],
+    "vorlauf_bedienbar": 4182,
+    "maske": 1212,
+    "klick": 1710,
+    "login_bis_bedienbar": 2472,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 20,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1288,
+    "lt_max": 291,
+    "fremd_kerne": [
+     0.11,
+     0.11,
+     0.1
+    ],
+    "eigen_kerne": [
+     1.84,
+     1.83,
+     1.87
+    ]
+   },
+   {
+    "rolle": "teamleiter",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4153,
+    "min": 4134,
+    "max": 4210,
+    "laeufe": [
+     4210,
+     4134,
+     4153
+    ],
+    "vorlauf_bedienbar": 4150,
+    "maske": 1188,
+    "klick": 1671,
+    "login_bis_bedienbar": 2475,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1182,
+    "lt_max": 281,
+    "fremd_kerne": [
+     0.2,
+     0.1,
+     0.08
+    ],
+    "eigen_kerne": [
+     1.85,
+     1.81,
+     1.82
+    ]
+   },
+   {
+    "rolle": "einsatzleiter",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4239,
+    "min": 4082,
+    "max": 4870,
+    "laeufe": [
+     4239,
+     4870,
+     4082
+    ],
+    "vorlauf_bedienbar": 4084,
+    "maske": 1152,
+    "klick": 1692,
+    "login_bis_bedienbar": 2390,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1146,
+    "lt_max": 285,
+    "fremd_kerne": [
+     0.11,
+     0.11,
+     0.13
+    ],
+    "eigen_kerne": [
+     1.76,
+     2.07,
+     1.83
+    ]
+   },
+   {
+    "rolle": "statistiker",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4226,
+    "min": 4140,
+    "max": 5127,
+    "laeufe": [
+     4226,
+     4140,
+     5127
+    ],
+    "vorlauf_bedienbar": 4133,
+    "maske": 1216,
+    "klick": 1758,
+    "login_bis_bedienbar": 2382,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1259,
+    "lt_max": 291,
+    "fremd_kerne": [
+     0.16,
+     0.16,
+     0.13
+    ],
+    "eigen_kerne": [
+     1.86,
+     1.92,
+     1.99
+    ]
+   },
+   {
+    "rolle": "kraftstoff",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4125,
+    "min": 4063,
+    "max": 5001,
+    "laeufe": [
+     5001,
+     4063,
+     4125
+    ],
+    "vorlauf_bedienbar": 4003,
+    "maske": 1161,
+    "klick": 1620,
+    "login_bis_bedienbar": 2443,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1087,
+    "lt_max": 285,
+    "fremd_kerne": [
+     0.1,
+     0.12,
+     0.11
+    ],
+    "eigen_kerne": [
+     2.09,
+     1.83,
+     1.73
+    ]
+   },
+   {
+    "rolle": "fuhrpark",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4101,
+    "min": 4015,
+    "max": 4115,
+    "laeufe": [
+     4115,
+     4015,
+     4101
+    ],
+    "vorlauf_bedienbar": 5049,
+    "maske": 1145,
+    "klick": 1575,
+    "login_bis_bedienbar": 2477,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1278,
+    "lt_max": 288,
+    "fremd_kerne": [
+     0.13,
+     0.09,
+     0.12
+    ],
+    "eigen_kerne": [
+     1.82,
+     1.8,
+     1.75
+    ]
+   },
+   {
+    "rolle": "verwaltung",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4089,
+    "min": 3923,
+    "max": 4127,
+    "laeufe": [
+     3923,
+     4127,
+     4089
+    ],
+    "vorlauf_bedienbar": 5138,
+    "maske": 1199,
+    "klick": 1682,
+    "login_bis_bedienbar": 2441,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1222,
+    "lt_max": 309,
+    "fremd_kerne": [
+     0.18,
+     0.11,
+     0.09
+    ],
+    "eigen_kerne": [
+     1.84,
+     1.8,
+     1.75
+    ]
+   },
+   {
+    "rolle": "lohn",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4105,
+    "min": 4049,
+    "max": 4503,
+    "laeufe": [
+     4049,
+     4105,
+     4503
+    ],
+    "vorlauf_bedienbar": 5026,
+    "maske": 1174,
+    "klick": 1604,
+    "login_bis_bedienbar": 2513,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 75,
+    "wellen": 6,
+    "lt_summe": 1204,
+    "lt_max": 288,
+    "fremd_kerne": [
+     0.12,
+     0.13,
+     0.16
+    ],
+    "eigen_kerne": [
+     1.82,
+     1.82,
+     1.79
+    ]
+   },
+   {
+    "rolle": "material",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4176,
+    "min": 4101,
+    "max": 4353,
+    "laeufe": [
+     4176,
+     4353,
+     4101
+    ],
+    "vorlauf_bedienbar": 5235,
+    "maske": 1165,
+    "klick": 1597,
+    "login_bis_bedienbar": 2579,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1258,
+    "lt_max": 332,
+    "fremd_kerne": [
+     0.12,
+     0.25,
+     0.12
+    ],
+    "eigen_kerne": [
+     1.79,
+     1.71,
+     1.76
+    ]
+   },
+   {
+    "rolle": "lnb",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4797,
+    "min": 4233,
+    "max": 5123,
+    "laeufe": [
+     5123,
+     4233,
+     4797
+    ],
+    "vorlauf_bedienbar": 4069,
+    "maske": 1596,
+    "klick": 2426,
+    "login_bis_bedienbar": 2371,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 75,
+    "wellen": 5,
+    "lt_summe": 1305,
+    "lt_max": 309,
+    "fremd_kerne": [
+     0.1,
+     0.12,
+     0.1
+    ],
+    "eigen_kerne": [
+     2.08,
+     1.83,
+     2
+    ]
+   },
+   {
+    "rolle": "projektmanager",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4094,
+    "min": 3992,
+    "max": 4111,
+    "laeufe": [
+     3992,
+     4094,
+     4111
+    ],
+    "vorlauf_bedienbar": 4869,
+    "maske": 1144,
+    "klick": 1603,
+    "login_bis_bedienbar": 2442,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1156,
+    "lt_max": 260,
+    "fremd_kerne": [
+     0.07,
+     0.12,
+     0.1
+    ],
+    "eigen_kerne": [
+     1.8,
+     1.78,
+     1.83
+    ]
+   },
+   {
+    "rolle": "unterkunft",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4001,
+    "min": 3899,
+    "max": 4091,
+    "laeufe": [
+     3899,
+     4091,
+     4001
+    ],
+    "vorlauf_bedienbar": 4136,
+    "maske": 1170,
+    "klick": 1642,
+    "login_bis_bedienbar": 2311,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1142,
+    "lt_max": 293,
+    "fremd_kerne": [
+     0.1,
+     0.06,
+     0.08
+    ],
+    "eigen_kerne": [
+     1.83,
+     1.81,
+     1.86
+    ]
+   },
+   {
+    "rolle": "fahrgemeinschaft",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4051,
+    "min": 3971,
+    "max": 4120,
+    "laeufe": [
+     4120,
+     3971,
+     4051
+    ],
+    "vorlauf_bedienbar": 5115,
+    "maske": 1163,
+    "klick": 1613,
+    "login_bis_bedienbar": 2385,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1150,
+    "lt_max": 279,
+    "fremd_kerne": [
+     0.12,
+     0.12,
+     0.16
+    ],
+    "eigen_kerne": [
+     1.81,
+     1.8,
+     1.83
+    ]
+   },
+   {
+    "rolle": "qm",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 4265,
+    "min": 4108,
+    "max": 4924,
+    "laeufe": [
+     4265,
+     4108,
+     4924
+    ],
+    "vorlauf_bedienbar": 4150,
+    "maske": 1246,
+    "klick": 1697,
+    "login_bis_bedienbar": 2440,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 75,
+    "wellen": 6,
+    "lt_summe": 1349,
+    "lt_max": 317,
+    "fremd_kerne": [
+     0.17,
+     0.15,
+     0.07
+    ],
+    "eigen_kerne": [
+     1.79,
+     1.81,
+     2.12
+    ]
+   },
+   {
+    "rolle": "mitarbeiter",
+    "geraet": "390",
+    "block": "vor-nach2-390",
+    "bedienbar": 5100,
+    "min": 5068,
+    "max": 5197,
+    "laeufe": [
+     5068,
+     5100,
+     5197
+    ],
+    "vorlauf_bedienbar": 5148,
+    "maske": 1161,
+    "klick": 1445,
+    "login_bis_bedienbar": 3655,
+    "statisch_kb_gz": 2124,
+    "supabase_n": 37,
+    "supabase_kb_gz": 54,
+    "wellen": 8,
+    "lt_summe": 1031,
+    "lt_max": 299,
+    "fremd_kerne": [
+     0.11,
+     0.11,
+     0.1
+    ],
+    "eigen_kerne": [
+     1.74,
+     1.75,
+     1.74
+    ]
+   }
+  ],
+  "rueck": [
+   {
+    "rolle": "mitarbeiter",
+    "geraet": "desktop",
+    "block": "rueck",
+    "bedienbar": 3881,
+    "min": 3756,
+    "max": 3914,
+    "laeufe": [
+     3881,
+     3756,
+     3914
+    ],
+    "vorlauf_bedienbar": 3975,
+    "maske": 1085,
+    "klick": 1378,
+    "login_bis_bedienbar": 2503,
+    "statisch_kb_gz": 2124,
+    "supabase_n": 37,
+    "supabase_kb_gz": 54,
+    "wellen": 7,
+    "lt_summe": 125,
+    "lt_max": 78,
+    "fremd_kerne": [
+     0.1,
+     0.11,
+     0.1
+    ],
+    "eigen_kerne": [
+     1.65,
+     1.78,
+     1.7
+    ]
+   },
+   {
+    "rolle": "qm",
+    "geraet": "desktop",
+    "block": "rueck",
+    "bedienbar": 3846,
+    "min": 3774,
+    "max": 3960,
+    "laeufe": [
+     3774,
+     3960,
+     3846
+    ],
+    "vorlauf_bedienbar": 3734,
+    "maske": 1077,
+    "klick": 2357,
+    "login_bis_bedienbar": 1525,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 75,
+    "wellen": 5,
+    "lt_summe": 170,
+    "lt_max": 63,
+    "fremd_kerne": [
+     0.06,
+     0.16,
+     0.09
+    ],
+    "eigen_kerne": [
+     1.98,
+     2.01,
+     2.02
+    ]
+   },
+   {
+    "rolle": "fahrgemeinschaft",
+    "geraet": "desktop",
+    "block": "rueck",
+    "bedienbar": 3777,
+    "min": 3760,
+    "max": 3968,
+    "laeufe": [
+     3968,
+     3777,
+     3760
+    ],
+    "vorlauf_bedienbar": 4276,
+    "maske": 1055,
+    "klick": 2265,
+    "login_bis_bedienbar": 1524,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 148,
+    "lt_max": 70,
+    "fremd_kerne": [
+     0.08,
+     0.09,
+     0.11
+    ],
+    "eigen_kerne": [
+     1.98,
+     1.97,
+     1.95
+    ]
+   },
+   {
+    "rolle": "unterkunft",
+    "geraet": "desktop",
+    "block": "rueck",
+    "bedienbar": 3642,
+    "min": 3560,
+    "max": 3893,
+    "laeufe": [
+     3560,
+     3893,
+     3642
+    ],
+    "vorlauf_bedienbar": 3864,
+    "maske": 1125,
+    "klick": 2168,
+    "login_bis_bedienbar": 1495,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 23,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 112,
+    "lt_max": 56,
+    "fremd_kerne": [
+     0.05,
+     0.1,
+     0.06
+    ],
+    "eigen_kerne": [
+     1.92,
+     2.01,
+     1.98
+    ]
+   },
+   {
+    "rolle": "projektmanager",
+    "geraet": "desktop",
+    "block": "rueck",
+    "bedienbar": 3951,
+    "min": 3798,
+    "max": 4332,
+    "laeufe": [
+     4332,
+     3798,
+     3951
+    ],
+    "vorlauf_bedienbar": 3949,
+    "maske": 1158,
+    "klick": 2435,
+    "login_bis_bedienbar": 1501,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 23,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 197,
+    "lt_max": 76,
+    "fremd_kerne": [
+     0.2,
+     0.1,
+     0.23
+    ],
+    "eigen_kerne": [
+     2.03,
+     1.99,
+     1.94
+    ]
+   },
+   {
+    "rolle": "lnb",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 3803,
+    "min": 3800,
+    "max": 3851,
+    "laeufe": [
+     3851,
+     3800,
+     3803
+    ],
+    "vorlauf_bedienbar": 4209,
+    "maske": 1057,
+    "klick": 2208,
+    "login_bis_bedienbar": 1595,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 75,
+    "wellen": 6,
+    "lt_summe": 306,
+    "lt_max": 77,
+    "fremd_kerne": [
+     0.1,
+     0.24,
+     0.09
+    ],
+    "eigen_kerne": [
+     2.09,
+     2.09,
+     2.09
+    ]
+   },
+   {
+    "rolle": "material",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 3746,
+    "min": 3632,
+    "max": 4210,
+    "laeufe": [
+     3746,
+     3632,
+     4210
+    ],
+    "vorlauf_bedienbar": 3758,
+    "maske": 1148,
+    "klick": 2175,
+    "login_bis_bedienbar": 1571,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 23,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 234,
+    "lt_max": 62,
+    "fremd_kerne": [
+     0.15,
+     0.13,
+     0.45
+    ],
+    "eigen_kerne": [
+     2.03,
+     1.99,
+     2.04
+    ]
+   },
+   {
+    "rolle": "lohn",
+    "geraet": "desktop",
+    "block": "rueck",
+    "bedienbar": 3973,
+    "min": 3749,
+    "max": 4217,
+    "laeufe": [
+     4217,
+     3749,
+     3973
+    ],
+    "vorlauf_bedienbar": 4143,
+    "maske": 1063,
+    "klick": 2477,
+    "login_bis_bedienbar": 1521,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 263,
+    "lt_max": 94,
+    "fremd_kerne": [
+     0.12,
+     0.21,
+     0.6
+    ],
+    "eigen_kerne": [
+     2.06,
+     1.99,
+     1.85
+    ]
+   },
+   {
+    "rolle": "verwaltung",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 3999,
+    "min": 3943,
+    "max": 4094,
+    "laeufe": [
+     3943,
+     4094,
+     3999
+    ],
+    "vorlauf_bedienbar": 4196,
+    "maske": 1053,
+    "klick": 2501,
+    "login_bis_bedienbar": 1515,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 390,
+    "lt_max": 84,
+    "fremd_kerne": [
+     0.28,
+     0.26,
+     0.1
+    ],
+    "eigen_kerne": [
+     2,
+     2.06,
+     2.12
+    ]
+   },
+   {
+    "rolle": "fuhrpark",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 4050,
+    "min": 3836,
+    "max": 4292,
+    "laeufe": [
+     4050,
+     4292,
+     3836
+    ],
+    "vorlauf_bedienbar": 4214,
+    "maske": 1054,
+    "klick": 2443,
+    "login_bis_bedienbar": 1550,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 185,
+    "lt_max": 70,
+    "fremd_kerne": [
+     0.18,
+     0.19,
+     0.11
+    ],
+    "eigen_kerne": [
+     2.05,
+     2.13,
+     2.12
+    ]
+   },
+   {
+    "rolle": "kraftstoff",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 4051,
+    "min": 3785,
+    "max": 4109,
+    "laeufe": [
+     4109,
+     4051,
+     3785
+    ],
+    "vorlauf_bedienbar": 4097,
+    "maske": 1075,
+    "klick": 2551,
+    "login_bis_bedienbar": 1500,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 22,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 204,
+    "lt_max": 77,
+    "fremd_kerne": [
+     0.1,
+     0.08,
+     0.12
+    ],
+    "eigen_kerne": [
+     2.09,
+     2.11,
+     1.94
+    ]
+   },
+   {
+    "rolle": "statistiker",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 4243,
+    "min": 4015,
+    "max": 4498,
+    "laeufe": [
+     4243,
+     4015,
+     4498
+    ],
+    "vorlauf_bedienbar": 3939,
+    "maske": 1084,
+    "klick": 2735,
+    "login_bis_bedienbar": 1508,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 171,
+    "lt_max": 79,
+    "fremd_kerne": [
+     0.11,
+     0.23,
+     0.23
+    ],
+    "eigen_kerne": [
+     2.03,
+     1.97,
+     2.15
+    ]
+   },
+   {
+    "rolle": "einsatzleiter",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 3879,
+    "min": 3856,
+    "max": 4020,
+    "laeufe": [
+     3856,
+     4020,
+     3879
+    ],
+    "vorlauf_bedienbar": 4013,
+    "maske": 1121,
+    "klick": 2280,
+    "login_bis_bedienbar": 1599,
+    "statisch_kb_gz": 2047,
+    "supabase_n": 23,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 307,
+    "lt_max": 72,
+    "fremd_kerne": [
+     0.11,
+     0.12,
+     0.11
+    ],
+    "eigen_kerne": [
+     2.04,
+     2.09,
+     2.08
+    ]
+   },
+   {
+    "rolle": "teamleiter",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 4024,
+    "min": 3780,
+    "max": 4093,
+    "laeufe": [
+     4093,
+     4024,
+     3780
+    ],
+    "vorlauf_bedienbar": 3964,
+    "maske": 1150,
+    "klick": 2501,
+    "login_bis_bedienbar": 1523,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 4,
+    "lt_summe": 297,
+    "lt_max": 65,
+    "fremd_kerne": [
+     0.11,
+     0.07,
+     0.11
+    ],
+    "eigen_kerne": [
+     2.12,
+     2.08,
+     2.06
+    ]
+   },
+   {
+    "rolle": "chefin",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 3989,
+    "min": 3730,
+    "max": 4022,
+    "laeufe": [
+     4022,
+     3989,
+     3730
+    ],
+    "vorlauf_bedienbar": 4024,
+    "maske": 1104,
+    "klick": 2431,
+    "login_bis_bedienbar": 1558,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 20,
+    "supabase_kb_gz": 76,
+    "wellen": 4,
+    "lt_summe": 309,
+    "lt_max": 67,
+    "fremd_kerne": [
+     0.16,
+     0.11,
+     0.1
+    ],
+    "eigen_kerne": [
+     2.05,
+     2.09,
+     2.04
+    ]
+   },
+   {
+    "rolle": "master",
+    "geraet": "desktop",
+    "block": "rueck-nach1-desktop",
+    "bedienbar": 4047,
+    "min": 3929,
+    "max": 4184,
+    "laeufe": [
+     4184,
+     4047,
+     3929
+    ],
+    "vorlauf_bedienbar": 3698,
+    "maske": 1132,
+    "klick": 2473,
+    "login_bis_bedienbar": 1522,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 20,
+    "supabase_kb_gz": 76,
+    "wellen": 4,
+    "lt_summe": 318,
+    "lt_max": 72,
+    "fremd_kerne": [
+     0.08,
+     0.11,
+     0.09
+    ],
+    "eigen_kerne": [
+     2.05,
+     2.12,
+     2.07
+    ]
+   },
+   {
+    "rolle": "mitarbeiter",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 5122,
+    "min": 5109,
+    "max": 5371,
+    "laeufe": [
+     5122,
+     5109,
+     5371
+    ],
+    "vorlauf_bedienbar": 5507,
+    "maske": 1208,
+    "klick": 1520,
+    "login_bis_bedienbar": 3683,
+    "statisch_kb_gz": 2124,
+    "supabase_n": 37,
+    "supabase_kb_gz": 54,
+    "wellen": 8,
+    "lt_summe": 1099,
+    "lt_max": 301,
+    "fremd_kerne": [
+     0.13,
+     0.16,
+     0.17
+    ],
+    "eigen_kerne": [
+     1.8,
+     1.79,
+     1.83
+    ]
+   },
+   {
+    "rolle": "qm",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4205,
+    "min": 3951,
+    "max": 5152,
+    "laeufe": [
+     5152,
+     3951,
+     4205
+    ],
+    "vorlauf_bedienbar": 5518,
+    "maske": 1189,
+    "klick": 1627,
+    "login_bis_bedienbar": 2348,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 75,
+    "wellen": 5,
+    "lt_summe": 1216,
+    "lt_max": 299,
+    "fremd_kerne": [
+     0.12,
+     0.08,
+     0.1
+    ],
+    "eigen_kerne": [
+     2.11,
+     1.86,
+     1.87
+    ]
+   },
+   {
+    "rolle": "fahrgemeinschaft",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4139,
+    "min": 3967,
+    "max": 4985,
+    "laeufe": [
+     3967,
+     4139,
+     4985
+    ],
+    "vorlauf_bedienbar": 4026,
+    "maske": 1272,
+    "klick": 1868,
+    "login_bis_bedienbar": 2213,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1283,
+    "lt_max": 290,
+    "fremd_kerne": [
+     0.11,
+     0.12,
+     0.12
+    ],
+    "eigen_kerne": [
+     1.87,
+     1.88,
+     2.07
+    ]
+   },
+   {
+    "rolle": "unterkunft",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4163,
+    "min": 4113,
+    "max": 4212,
+    "laeufe": [
+     4163,
+     4212,
+     4113
+    ],
+    "vorlauf_bedienbar": 5264,
+    "maske": 1187,
+    "klick": 1683,
+    "login_bis_bedienbar": 2467,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1288,
+    "lt_max": 323,
+    "fremd_kerne": [
+     0.11,
+     0.22,
+     0.13
+    ],
+    "eigen_kerne": [
+     1.86,
+     1.83,
+     1.82
+    ]
+   },
+   {
+    "rolle": "projektmanager",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4134,
+    "min": 4077,
+    "max": 5461,
+    "laeufe": [
+     4077,
+     5461,
+     4134
+    ],
+    "vorlauf_bedienbar": 4052,
+    "maske": 1215,
+    "klick": 1768,
+    "login_bis_bedienbar": 2366,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1099,
+    "lt_max": 282,
+    "fremd_kerne": [
+     0.17,
+     0.13,
+     0.15
+    ],
+    "eigen_kerne": [
+     1.83,
+     2.14,
+     1.87
+    ]
+   },
+   {
+    "rolle": "lnb",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4261,
+    "min": 4246,
+    "max": 5240,
+    "laeufe": [
+     5240,
+     4261,
+     4246
+    ],
+    "vorlauf_bedienbar": 4918,
+    "maske": 1220,
+    "klick": 1694,
+    "login_bis_bedienbar": 2567,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 75,
+    "wellen": 6,
+    "lt_summe": 1371,
+    "lt_max": 328,
+    "fremd_kerne": [
+     0.09,
+     0.13,
+     0.16
+    ],
+    "eigen_kerne": [
+     2.1,
+     1.84,
+     1.86
+    ]
+   },
+   {
+    "rolle": "material",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 3964,
+    "min": 3951,
+    "max": 4044,
+    "laeufe": [
+     3964,
+     4044,
+     3951
+    ],
+    "vorlauf_bedienbar": 4056,
+    "maske": 1156,
+    "klick": 1619,
+    "login_bis_bedienbar": 2417,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 961,
+    "lt_max": 285,
+    "fremd_kerne": [
+     0.13,
+     0.14,
+     0.13
+    ],
+    "eigen_kerne": [
+     1.82,
+     1.79,
+     1.73
+    ]
+   },
+   {
+    "rolle": "lohn",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4729,
+    "min": 4034,
+    "max": 5416,
+    "laeufe": [
+     5416,
+     4034,
+     4729
+    ],
+    "vorlauf_bedienbar": 3967,
+    "maske": 1170,
+    "klick": 2595,
+    "login_bis_bedienbar": 2134,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 75,
+    "wellen": 5,
+    "lt_summe": 1286,
+    "lt_max": 323,
+    "fremd_kerne": [
+     0.08,
+     0.11,
+     0.11
+    ],
+    "eigen_kerne": [
+     2.11,
+     1.79,
+     2.01
+    ]
+   },
+   {
+    "rolle": "verwaltung",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4098,
+    "min": 4035,
+    "max": 4173,
+    "laeufe": [
+     4173,
+     4035,
+     4098
+    ],
+    "vorlauf_bedienbar": 4828,
+    "maske": 1149,
+    "klick": 1682,
+    "login_bis_bedienbar": 2416,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1283,
+    "lt_max": 303,
+    "fremd_kerne": [
+     0.16,
+     0.16,
+     0.2
+    ],
+    "eigen_kerne": [
+     1.83,
+     1.86,
+     1.84
+    ]
+   },
+   {
+    "rolle": "fuhrpark",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4075,
+    "min": 4024,
+    "max": 5091,
+    "laeufe": [
+     5091,
+     4024,
+     4075
+    ],
+    "vorlauf_bedienbar": 5242,
+    "maske": 1199,
+    "klick": 1710,
+    "login_bis_bedienbar": 2314,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1246,
+    "lt_max": 269,
+    "fremd_kerne": [
+     0.13,
+     0.16,
+     0.12
+    ],
+    "eigen_kerne": [
+     2.03,
+     1.88,
+     1.88
+    ]
+   },
+   {
+    "rolle": "kraftstoff",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4121,
+    "min": 4053,
+    "max": 4920,
+    "laeufe": [
+     4053,
+     4920,
+     4121
+    ],
+    "vorlauf_bedienbar": 4077,
+    "maske": 1177,
+    "klick": 1667,
+    "login_bis_bedienbar": 2389,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1199,
+    "lt_max": 286,
+    "fremd_kerne": [
+     0.15,
+     0.21,
+     0.13
+    ],
+    "eigen_kerne": [
+     1.81,
+     2.04,
+     1.84
+    ]
+   },
+   {
+    "rolle": "statistiker",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4288,
+    "min": 4083,
+    "max": 5105,
+    "laeufe": [
+     4288,
+     5105,
+     4083
+    ],
+    "vorlauf_bedienbar": 4061,
+    "maske": 1212,
+    "klick": 1720,
+    "login_bis_bedienbar": 2424,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 5,
+    "lt_summe": 1342,
+    "lt_max": 342,
+    "fremd_kerne": [
+     0.14,
+     0.1,
+     0.15
+    ],
+    "eigen_kerne": [
+     1.79,
+     2.02,
+     1.78
+    ]
+   },
+   {
+    "rolle": "einsatzleiter",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4121,
+    "min": 4097,
+    "max": 4239,
+    "laeufe": [
+     4121,
+     4239,
+     4097
+    ],
+    "vorlauf_bedienbar": 4197,
+    "maske": 1212,
+    "klick": 1754,
+    "login_bis_bedienbar": 2370,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1383,
+    "lt_max": 322,
+    "fremd_kerne": [
+     0.15,
+     0.16,
+     0.09
+    ],
+    "eigen_kerne": [
+     1.83,
+     1.87,
+     1.88
+    ]
+   },
+   {
+    "rolle": "teamleiter",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4018,
+    "min": 3981,
+    "max": 5386,
+    "laeufe": [
+     4018,
+     3981,
+     5386
+    ],
+    "vorlauf_bedienbar": 4107,
+    "maske": 1208,
+    "klick": 1664,
+    "login_bis_bedienbar": 2354,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 21,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1109,
+    "lt_max": 271,
+    "fremd_kerne": [
+     0.15,
+     0.12,
+     0.11
+    ],
+    "eigen_kerne": [
+     1.89,
+     1.81,
+     2.11
+    ]
+   },
+   {
+    "rolle": "chefin",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4113,
+    "min": 4070,
+    "max": 4205,
+    "laeufe": [
+     4205,
+     4113,
+     4070
+    ],
+    "vorlauf_bedienbar": 4895,
+    "maske": 1171,
+    "klick": 1631,
+    "login_bis_bedienbar": 2482,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 20,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1279,
+    "lt_max": 293,
+    "fremd_kerne": [
+     0.14,
+     0.11,
+     0.17
+    ],
+    "eigen_kerne": [
+     1.78,
+     1.84,
+     1.9
+    ]
+   },
+   {
+    "rolle": "master",
+    "geraet": "390",
+    "block": "rueck-nach1-390",
+    "bedienbar": 4115,
+    "min": 4009,
+    "max": 4283,
+    "laeufe": [
+     4283,
+     4009,
+     4115
+    ],
+    "vorlauf_bedienbar": 4762,
+    "maske": 1201,
+    "klick": 1644,
+    "login_bis_bedienbar": 2491,
+    "statisch_kb_gz": 2044,
+    "supabase_n": 20,
+    "supabase_kb_gz": 76,
+    "wellen": 6,
+    "lt_summe": 1211,
+    "lt_max": 271,
+    "fremd_kerne": [
+     0.13,
+     0.2,
+     0.13
+    ],
+    "eigen_kerne": [
+     1.81,
+     1.83,
+     1.83
+    ]
+   }
+  ]
+ },
+ "verworfen_unter_last": {
+  "vor": [
+   {
+    "gruppe": "master/desktop",
+    "laeufe": [
+     4584,
+     4228,
+     4403
+    ],
+    "median": 4403,
+    "fremd_kerne": [
+     1.89,
+     1.56,
+     1.58
+    ]
+   },
+   {
+    "gruppe": "chefin/desktop",
+    "laeufe": [
+     4464,
+     4090,
+     4458
+    ],
+    "median": 4458,
+    "fremd_kerne": [
+     1.71,
+     1.24,
+     2.34
+    ]
+   },
+   {
+    "gruppe": "teamleiter/desktop",
+    "laeufe": [
+     6363,
+     6365,
+     7002
+    ],
+    "median": 6365,
+    "fremd_kerne": [
+     2.89,
+     3.06,
+     3.1
+    ]
+   },
+   {
+    "gruppe": "einsatzleiter/desktop",
+    "laeufe": [
+     8143,
+     6414,
+     6716
+    ],
+    "median": 6716,
+    "fremd_kerne": [
+     3.09,
+     2.99,
+     3.01
+    ]
+   },
+   {
+    "gruppe": "statistiker/desktop",
+    "laeufe": [
+     7073,
+     6327,
+     5555
+    ],
+    "median": 6327,
+    "fremd_kerne": [
+     2.93,
+     2.93,
+     2.84
+    ]
+   },
+   {
+    "gruppe": "kraftstoff/desktop",
+    "laeufe": [
+     7329,
+     5798,
+     6033
+    ],
+    "median": 6033,
+    "fremd_kerne": [
+     3.02,
+     2.83,
+     2.87
+    ]
+   },
+   {
+    "gruppe": "fuhrpark/desktop",
+    "laeufe": [
+     7452,
+     6205,
+     6356
+    ],
+    "median": 6356,
+    "fremd_kerne": [
+     2.94,
+     2.86,
+     2.89
+    ]
+   },
+   {
+    "gruppe": "verwaltung/desktop",
+    "laeufe": [
+     6384,
+     6023,
+     6099
+    ],
+    "median": 6099,
+    "fremd_kerne": [
+     3,
+     2.86,
+     2.99
+    ]
+   },
+   {
+    "gruppe": "lohn/desktop",
+    "laeufe": [
+     6243,
+     6530,
+     5799
+    ],
+    "median": 6243,
+    "fremd_kerne": [
+     2.91,
+     2.89,
+     2.87
+    ]
+   },
+   {
+    "gruppe": "material/desktop",
+    "laeufe": [
+     6737,
+     6272,
+     6227
+    ],
+    "median": 6272,
+    "fremd_kerne": [
+     2.96,
+     2.98,
+     2.98
+    ]
+   },
+   {
+    "gruppe": "lnb/desktop",
+    "laeufe": [
+     5948,
+     6479,
+     6794
+    ],
+    "median": 6479,
+    "fremd_kerne": [
+     2.93,
+     2.92,
+     2.9
+    ]
+   },
+   {
+    "gruppe": "projektmanager/desktop",
+    "laeufe": [
+     6413,
+     6460,
+     7253
+    ],
+    "median": 6460,
+    "fremd_kerne": [
+     2.97,
+     2.98,
+     2.97
+    ]
+   },
+   {
+    "gruppe": "unterkunft/desktop",
+    "laeufe": [
+     5259,
+     5665,
+     5731
+    ],
+    "median": 5665,
+    "fremd_kerne": [
+     2.8,
+     2.87,
+     2.85
+    ]
+   },
+   {
+    "gruppe": "fahrgemeinschaft/desktop",
+    "laeufe": [
+     5210,
+     5251,
+     5235
+    ],
+    "median": 5235,
+    "fremd_kerne": [
+     2.79,
+     2.78,
+     2.7
+    ]
+   },
+   {
+    "gruppe": "qm/desktop",
+    "laeufe": [
+     5139,
+     5234,
+     6149
+    ],
+    "median": 5234,
+    "fremd_kerne": [
+     2.66,
+     2.8,
+     2.7
+    ]
+   },
+   {
+    "gruppe": "mitarbeiter/desktop",
+    "laeufe": [
+     5358,
+     4306,
+     5265
+    ],
+    "median": 5265,
+    "fremd_kerne": [
+     2.84,
+     2.36,
+     2.73
+    ]
+   },
+   {
+    "gruppe": "master/390",
+    "laeufe": [
+     6228,
+     6063,
+     8863
+    ],
+    "median": 6228,
+    "fremd_kerne": [
+     2.38,
+     2.47,
+     2.96
+    ]
+   },
+   {
+    "gruppe": "chefin/390",
+    "laeufe": [
+     7679,
+     6493,
+     6060
+    ],
+    "median": 6493,
+    "fremd_kerne": [
+     2.67,
+     2.6,
+     2.43
+    ]
+   },
+   {
+    "gruppe": "teamleiter/390",
+    "laeufe": [
+     6523,
+     6884,
+     6579
+    ],
+    "median": 6579,
+    "fremd_kerne": [
+     2.55,
+     2.57,
+     2.65
+    ]
+   },
+   {
+    "gruppe": "einsatzleiter/390",
+    "laeufe": [
+     6276,
+     6018,
+     6421
+    ],
+    "median": 6276,
+    "fremd_kerne": [
+     2.55,
+     2.57,
+     2.47
+    ]
+   },
+   {
+    "gruppe": "statistiker/390",
+    "laeufe": [
+     6102,
+     6781,
+     6964
+    ],
+    "median": 6781,
+    "fremd_kerne": [
+     2.44,
+     2.74,
+     2.8
+    ]
+   },
+   {
+    "gruppe": "kraftstoff/390",
+    "laeufe": [
+     6152,
+     5958,
+     7227
+    ],
+    "median": 6152,
+    "fremd_kerne": [
+     2.43,
+     2.48,
+     2.55
+    ]
+   },
+   {
+    "gruppe": "fuhrpark/390",
+    "laeufe": [
+     6425,
+     6141,
+     6047
+    ],
+    "median": 6141,
+    "fremd_kerne": [
+     2.5,
+     2.37,
+     2.37
+    ]
+   },
+   {
+    "gruppe": "verwaltung/390",
+    "laeufe": [
+     6244,
+     5931,
+     6082
+    ],
+    "median": 6082,
+    "fremd_kerne": [
+     2.57,
+     2.43,
+     2.33
+    ]
+   },
+   {
+    "gruppe": "lohn/390",
+    "laeufe": [
+     6132,
+     5740,
+     6293
+    ],
+    "median": 6132,
+    "fremd_kerne": [
+     2.31,
+     2.35,
+     2.49
+    ]
+   },
+   {
+    "gruppe": "material/390",
+    "laeufe": [
+     6046,
+     6240,
+     5887
+    ],
+    "median": 6046,
+    "fremd_kerne": [
+     2.53,
+     2.29,
+     2.53
+    ]
+   },
+   {
+    "gruppe": "lnb/390",
+    "laeufe": [
+     6284,
+     6169,
+     6249
+    ],
+    "median": 6249,
+    "fremd_kerne": [
+     2.63,
+     2.53,
+     2.64
+    ]
+   },
+   {
+    "gruppe": "projektmanager/390",
+    "laeufe": [
+     6082,
+     6386,
+     6298
+    ],
+    "median": 6298,
+    "fremd_kerne": [
+     2.53,
+     2.54,
+     2.57
+    ]
+   },
+   {
+    "gruppe": "unterkunft/390",
+    "laeufe": [
+     7913,
+     7590,
+     7795
+    ],
+    "median": 7795,
+    "fremd_kerne": [
+     2.84,
+     2.83,
+     2.88
+    ]
+   },
+   {
+    "gruppe": "fahrgemeinschaft/390",
+    "laeufe": [
+     6570,
+     8034,
+     6792
+    ],
+    "median": 6792,
+    "fremd_kerne": [
+     2.76,
+     2.78,
+     2.74
+    ]
+   },
+   {
+    "gruppe": "qm/390",
+    "laeufe": [
+     6975,
+     8060,
+     6444
+    ],
+    "median": 6975,
+    "fremd_kerne": [
+     2.71,
+     2.86,
+     2.62
+    ]
+   },
+   {
+    "gruppe": "mitarbeiter/390",
+    "laeufe": [
+     5949,
+     6901,
+     7417
+    ],
+    "median": 6901,
+    "fremd_kerne": [
+     2.51,
+     2.7,
+     2.74
+    ]
+   }
+  ],
+  "rueck": [
+   {
+    "gruppe": "mitarbeiter/desktop",
+    "laeufe": [
+     3881,
+     3756,
+     3914
+    ],
+    "median": 3881,
+    "fremd_kerne": [
+     0.1,
+     0.11,
+     0.1
+    ]
+   },
+   {
+    "gruppe": "qm/desktop",
+    "laeufe": [
+     3774,
+     3960,
+     3846
+    ],
+    "median": 3846,
+    "fremd_kerne": [
+     0.06,
+     0.16,
+     0.09
+    ]
+   },
+   {
+    "gruppe": "fahrgemeinschaft/desktop",
+    "laeufe": [
+     3968,
+     3777,
+     3760
+    ],
+    "median": 3777,
+    "fremd_kerne": [
+     0.08,
+     0.09,
+     0.11
+    ]
+   },
+   {
+    "gruppe": "unterkunft/desktop",
+    "laeufe": [
+     3560,
+     3893,
+     3642
+    ],
+    "median": 3642,
+    "fremd_kerne": [
+     0.05,
+     0.1,
+     0.06
+    ]
+   },
+   {
+    "gruppe": "projektmanager/desktop",
+    "laeufe": [
+     4332,
+     3798,
+     3951
+    ],
+    "median": 3951,
+    "fremd_kerne": [
+     0.2,
+     0.1,
+     0.23
+    ]
+   },
+   {
+    "gruppe": "lnb/desktop",
+    "laeufe": [
+     3766,
+     4023,
+     4173
+    ],
+    "median": 4023,
+    "fremd_kerne": [
+     0.78,
+     1.08,
+     1.13
+    ]
+   },
+   {
+    "gruppe": "material/desktop",
+    "laeufe": [
+     3892,
+     4104,
+     3825
+    ],
+    "median": 3892,
+    "fremd_kerne": [
+     1.12,
+     0.81,
+     0.12
+    ]
+   },
+   {
+    "gruppe": "lohn/desktop",
+    "laeufe": [
+     4217,
+     3749,
+     3973
+    ],
+    "median": 3973,
+    "fremd_kerne": [
+     0.12,
+     0.21,
+     0.6
+    ]
+   },
+   {
+    "gruppe": "verwaltung/desktop",
+    "laeufe": [
+     4765,
+     4529,
+     4386
+    ],
+    "median": 4529,
+    "fremd_kerne": [
+     2.59,
+     1.48,
+     2.47
+    ]
+   },
+   {
+    "gruppe": "fuhrpark/desktop",
+    "laeufe": [
+     5893,
+     5586,
+     6503
+    ],
+    "median": 5893,
+    "fremd_kerne": [
+     3.03,
+     2.88,
+     2.91
+    ]
+   },
+   {
+    "gruppe": "kraftstoff/desktop",
+    "laeufe": [
+     6155,
+     5873,
+     4958
+    ],
+    "median": 5873,
+    "fremd_kerne": [
+     2.98,
+     2.93,
+     2.89
+    ]
+   },
+   {
+    "gruppe": "statistiker/desktop",
+    "laeufe": [
+     7673,
+     5230,
+     6264
+    ],
+    "median": 6264,
+    "fremd_kerne": [
+     2.94,
+     2.91,
+     2.95
+    ]
+   },
+   {
+    "gruppe": "einsatzleiter/desktop",
+    "laeufe": [
+     5010,
+     4974,
+     6201
+    ],
+    "median": 5010,
+    "fremd_kerne": [
+     2.93,
+     2.91,
+     2.95
+    ]
+   },
+   {
+    "gruppe": "teamleiter/desktop",
+    "laeufe": [
+     7208,
+     4755,
+     6488
+    ],
+    "median": 6488,
+    "fremd_kerne": [
+     3.02,
+     2.85,
+     2.95
+    ]
+   },
+   {
+    "gruppe": "chefin/desktop",
+    "laeufe": [
+     5242,
+     7118,
+     7772
+    ],
+    "median": 7118,
+    "fremd_kerne": [
+     2.84,
+     2.78,
+     2.7
+    ]
+   },
+   {
+    "gruppe": "master/desktop",
+    "laeufe": [
+     6394,
+     7682,
+     5840
+    ],
+    "median": 6394,
+    "fremd_kerne": [
+     2.95,
+     2.96,
+     2.9
+    ]
+   },
+   {
+    "gruppe": "mitarbeiter/390",
+    "laeufe": [
+     7314,
+     5972,
+     6628
+    ],
+    "median": 6628,
+    "fremd_kerne": [
+     2.74,
+     2.72,
+     2.75
+    ]
+   },
+   {
+    "gruppe": "qm/390",
+    "laeufe": [
+     6008,
+     6663,
+     6785
+    ],
+    "median": 6663,
+    "fremd_kerne": [
+     2.67,
+     2.64,
+     2.63
+    ]
+   },
+   {
+    "gruppe": "fahrgemeinschaft/390",
+    "laeufe": [
+     8103,
+     6131,
+     6472
+    ],
+    "median": 6472,
+    "fremd_kerne": [
+     2.78,
+     2.54,
+     2.59
+    ]
+   },
+   {
+    "gruppe": "unterkunft/390",
+    "laeufe": [
+     6511,
+     7645,
+     7060
+    ],
+    "median": 7060,
+    "fremd_kerne": [
+     2.65,
+     2.79,
+     2.75
+    ]
+   },
+   {
+    "gruppe": "projektmanager/390",
+    "laeufe": [
+     6142,
+     6314,
+     6592
+    ],
+    "median": 6314,
+    "fremd_kerne": [
+     2.62,
+     2.76,
+     2.6
+    ]
+   },
+   {
+    "gruppe": "lnb/390",
+    "laeufe": [
+     6141,
+     6719,
+     6853
+    ],
+    "median": 6719,
+    "fremd_kerne": [
+     2.74,
+     2.74,
+     2.76
+    ]
+   },
+   {
+    "gruppe": "material/390",
+    "laeufe": [
+     6587,
+     7193,
+     6589
+    ],
+    "median": 6589,
+    "fremd_kerne": [
+     2.61,
+     2.71,
+     2.81
+    ]
+   },
+   {
+    "gruppe": "lohn/390",
+    "laeufe": [
+     5491,
+     6584,
+     7042
+    ],
+    "median": 6584,
+    "fremd_kerne": [
+     2.56,
+     2.62,
+     2.6
+    ]
+   },
+   {
+    "gruppe": "verwaltung/390",
+    "laeufe": [
+     5797,
+     5232,
+     5914
+    ],
+    "median": 5797,
+    "fremd_kerne": [
+     2.67,
+     2.54,
+     2.57
+    ]
+   },
+   {
+    "gruppe": "fuhrpark/390",
+    "laeufe": [
+     7071,
+     5471,
+     7094
+    ],
+    "median": 7071,
+    "fremd_kerne": [
+     2.64,
+     2.76,
+     2.78
+    ]
+   },
+   {
+    "gruppe": "kraftstoff/390",
+    "laeufe": [
+     6107,
+     4948,
+     6239
+    ],
+    "median": 6107,
+    "fremd_kerne": [
+     2.56,
+     2.57,
+     2.69
+    ]
+   },
+   {
+    "gruppe": "statistiker/390",
+    "laeufe": [
+     6357,
+     5988,
+     6314
+    ],
+    "median": 6314,
+    "fremd_kerne": [
+     2.79,
+     2.58,
+     2.55
+    ]
+   },
+   {
+    "gruppe": "einsatzleiter/390",
+    "laeufe": [
+     5573,
+     6004,
+     7175
+    ],
+    "median": 6004,
+    "fremd_kerne": [
+     2.31,
+     2.5,
+     2.8
+    ]
+   },
+   {
+    "gruppe": "teamleiter/390",
+    "laeufe": [
+     6141,
+     6366,
+     6226
+    ],
+    "median": 6226,
+    "fremd_kerne": [
+     2.72,
+     2.63,
+     2.73
+    ]
+   },
+   {
+    "gruppe": "chefin/390",
+    "laeufe": [
+     6038,
+     6138,
+     6468
+    ],
+    "median": 6138,
+    "fremd_kerne": [
+     2.75,
+     2.8,
+     2.76
+    ]
+   },
+   {
+    "gruppe": "master/390",
+    "laeufe": [
+     6499,
+     6515,
+     6813
+    ],
+    "median": 6515,
+    "fremd_kerne": [
+     2.53,
+     2.77,
+     2.76
+    ]
+   }
+  ]
+ },
+ "nachgeholt": [
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "master/desktop",
+   "ersetzt": [
+    4584,
+    4228,
+    4403
+   ],
+   "durch": [
+    4358,
+    4086,
+    4123
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "chefin/desktop",
+   "ersetzt": [
+    4464,
+    4090,
+    4458
+   ],
+   "durch": [
+    3994,
+    3975,
+    4411
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "teamleiter/desktop",
+   "ersetzt": [
+    6363,
+    6365,
+    7002
+   ],
+   "durch": [
+    3738,
+    3877,
+    4409
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "einsatzleiter/desktop",
+   "ersetzt": [
+    8143,
+    6414,
+    6716
+   ],
+   "durch": [
+    4058,
+    4401,
+    3871
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "statistiker/desktop",
+   "ersetzt": [
+    7073,
+    6327,
+    5555
+   ],
+   "durch": [
+    3886,
+    3764,
+    4024
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "kraftstoff/desktop",
+   "ersetzt": [
+    7329,
+    5798,
+    6033
+   ],
+   "durch": [
+    4034,
+    4219,
+    3928
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "fuhrpark/desktop",
+   "ersetzt": [
+    7452,
+    6205,
+    6356
+   ],
+   "durch": [
+    3890,
+    3826,
+    3897
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "verwaltung/desktop",
+   "ersetzt": [
+    6384,
+    6023,
+    6099
+   ],
+   "durch": [
+    4314,
+    3758,
+    3772
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "lohn/desktop",
+   "ersetzt": [
+    6243,
+    6530,
+    5799
+   ],
+   "durch": [
+    4008,
+    4048,
+    4248
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "material/desktop",
+   "ersetzt": [
+    6737,
+    6272,
+    6227
+   ],
+   "durch": [
+    3926,
+    3708,
+    4324
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "lnb/desktop",
+   "ersetzt": [
+    5948,
+    6479,
+    6794
+   ],
+   "durch": [
+    3956,
+    4042,
+    3910
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "projektmanager/desktop",
+   "ersetzt": [
+    6413,
+    6460,
+    7253
+   ],
+   "durch": [
+    4156,
+    4479,
+    3796
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "unterkunft/desktop",
+   "ersetzt": [
+    5259,
+    5665,
+    5731
+   ],
+   "durch": [
+    3567,
+    3774,
+    4212
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "fahrgemeinschaft/desktop",
+   "ersetzt": [
+    5210,
+    5251,
+    5235
+   ],
+   "durch": [
+    4198,
+    4272,
+    3774
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "qm/desktop",
+   "ersetzt": [
+    5139,
+    5234,
+    6149
+   ],
+   "durch": [
+    3893,
+    4680,
+    4384
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "mitarbeiter/desktop",
+   "ersetzt": [
+    5358,
+    4306,
+    5265
+   ],
+   "durch": [
+    3860,
+    3845,
+    3933
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "master/390",
+   "ersetzt": [
+    6228,
+    6063,
+    8863
+   ],
+   "durch": [
+    5914,
+    5631,
+    5816
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "chefin/390",
+   "ersetzt": [
+    7679,
+    6493,
+    6060
+   ],
+   "durch": [
+    5909,
+    6190,
+    4171
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "teamleiter/390",
+   "ersetzt": [
+    6523,
+    6884,
+    6579
+   ],
+   "durch": [
+    5653,
+    5564,
+    4346
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "einsatzleiter/390",
+   "ersetzt": [
+    6276,
+    6018,
+    6421
+   ],
+   "durch": [
+    5906,
+    5570,
+    5443
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "statistiker/390",
+   "ersetzt": [
+    6102,
+    6781,
+    6964
+   ],
+   "durch": [
+    4553,
+    5722,
+    5715
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "kraftstoff/390",
+   "ersetzt": [
+    6152,
+    5958,
+    7227
+   ],
+   "durch": [
+    5810,
+    6260,
+    5666
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "fuhrpark/390",
+   "ersetzt": [
+    6425,
+    6141,
+    6047
+   ],
+   "durch": [
+    4018,
+    6083,
+    5838
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "verwaltung/390",
+   "ersetzt": [
+    6244,
+    5931,
+    6082
+   ],
+   "durch": [
+    5871,
+    5580,
+    5768
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "lohn/390",
+   "ersetzt": [
+    6132,
+    5740,
+    6293
+   ],
+   "durch": [
+    5575,
+    5561,
+    4790
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "material/390",
+   "ersetzt": [
+    6046,
+    6240,
+    5887
+   ],
+   "durch": [
+    4385,
+    5553,
+    4259
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "lnb/390",
+   "ersetzt": [
+    6284,
+    6169,
+    6249
+   ],
+   "durch": [
+    5815,
+    5382,
+    5067
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "projektmanager/390",
+   "ersetzt": [
+    6082,
+    6386,
+    6298
+   ],
+   "durch": [
+    5831,
+    5557,
+    4574
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "unterkunft/390",
+   "ersetzt": [
+    7913,
+    7590,
+    7795
+   ],
+   "durch": [
+    4381,
+    5762,
+    4525
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "fahrgemeinschaft/390",
+   "ersetzt": [
+    6570,
+    8034,
+    6792
+   ],
+   "durch": [
+    5800,
+    5828,
+    5709
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "qm/390",
+   "ersetzt": [
+    6975,
+    8060,
+    6444
+   ],
+   "durch": [
+    5687,
+    4603,
+    5834
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 1,
+   "gruppe": "mitarbeiter/390",
+   "ersetzt": [
+    5949,
+    6901,
+    7417
+   ],
+   "durch": [
+    5025,
+    5382,
+    5550
+   ],
+   "wieder_unter_last": true
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "master/desktop",
+   "ersetzt": [
+    4358,
+    4086,
+    4123
+   ],
+   "durch": [
+    3719,
+    4278,
+    3930
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "teamleiter/desktop",
+   "ersetzt": [
+    3738,
+    3877,
+    4409
+   ],
+   "durch": [
+    3724,
+    3690,
+    4029
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "material/desktop",
+   "ersetzt": [
+    3926,
+    3708,
+    4324
+   ],
+   "durch": [
+    3872,
+    3816,
+    3929
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "unterkunft/desktop",
+   "ersetzt": [
+    3567,
+    3774,
+    4212
+   ],
+   "durch": [
+    4027,
+    3759,
+    3728
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "qm/desktop",
+   "ersetzt": [
+    3893,
+    4680,
+    4384
+   ],
+   "durch": [
+    3870,
+    3863,
+    3824
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "master/390",
+   "ersetzt": [
+    5914,
+    5631,
+    5816
+   ],
+   "durch": [
+    4016,
+    4827,
+    4226
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "chefin/390",
+   "ersetzt": [
+    5909,
+    6190,
+    4171
+   ],
+   "durch": [
+    4304,
+    4046,
+    4101
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "teamleiter/390",
+   "ersetzt": [
+    5653,
+    5564,
+    4346
+   ],
+   "durch": [
+    4210,
+    4134,
+    4153
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "einsatzleiter/390",
+   "ersetzt": [
+    5906,
+    5570,
+    5443
+   ],
+   "durch": [
+    4239,
+    4870,
+    4082
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "statistiker/390",
+   "ersetzt": [
+    4553,
+    5722,
+    5715
+   ],
+   "durch": [
+    4226,
+    4140,
+    5127
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "kraftstoff/390",
+   "ersetzt": [
+    5810,
+    6260,
+    5666
+   ],
+   "durch": [
+    5001,
+    4063,
+    4125
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "fuhrpark/390",
+   "ersetzt": [
+    4018,
+    6083,
+    5838
+   ],
+   "durch": [
+    4115,
+    4015,
+    4101
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "verwaltung/390",
+   "ersetzt": [
+    5871,
+    5580,
+    5768
+   ],
+   "durch": [
+    3923,
+    4127,
+    4089
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "lohn/390",
+   "ersetzt": [
+    5575,
+    5561,
+    4790
+   ],
+   "durch": [
+    4049,
+    4105,
+    4503
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "material/390",
+   "ersetzt": [
+    4385,
+    5553,
+    4259
+   ],
+   "durch": [
+    4176,
+    4353,
+    4101
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "lnb/390",
+   "ersetzt": [
+    5815,
+    5382,
+    5067
+   ],
+   "durch": [
+    5123,
+    4233,
+    4797
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "projektmanager/390",
+   "ersetzt": [
+    5831,
+    5557,
+    4574
+   ],
+   "durch": [
+    3992,
+    4094,
+    4111
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "unterkunft/390",
+   "ersetzt": [
+    4381,
+    5762,
+    4525
+   ],
+   "durch": [
+    3899,
+    4091,
+    4001
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "fahrgemeinschaft/390",
+   "ersetzt": [
+    5800,
+    5828,
+    5709
+   ],
+   "durch": [
+    4120,
+    3971,
+    4051
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "qm/390",
+   "ersetzt": [
+    5687,
+    4603,
+    5834
+   ],
+   "durch": [
+    4265,
+    4108,
+    4924
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "vor",
+   "runde": 2,
+   "gruppe": "mitarbeiter/390",
+   "ersetzt": [
+    5025,
+    5382,
+    5550
+   ],
+   "durch": [
+    5068,
+    5100,
+    5197
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "lnb/desktop",
+   "ersetzt": [
+    3766,
+    4023,
+    4173
+   ],
+   "durch": [
+    3851,
+    3800,
+    3803
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "material/desktop",
+   "ersetzt": [
+    3892,
+    4104,
+    3825
+   ],
+   "durch": [
+    3746,
+    3632,
+    4210
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "verwaltung/desktop",
+   "ersetzt": [
+    4765,
+    4529,
+    4386
+   ],
+   "durch": [
+    3943,
+    4094,
+    3999
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "fuhrpark/desktop",
+   "ersetzt": [
+    5893,
+    5586,
+    6503
+   ],
+   "durch": [
+    4050,
+    4292,
+    3836
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "kraftstoff/desktop",
+   "ersetzt": [
+    6155,
+    5873,
+    4958
+   ],
+   "durch": [
+    4109,
+    4051,
+    3785
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "statistiker/desktop",
+   "ersetzt": [
+    7673,
+    5230,
+    6264
+   ],
+   "durch": [
+    4243,
+    4015,
+    4498
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "einsatzleiter/desktop",
+   "ersetzt": [
+    5010,
+    4974,
+    6201
+   ],
+   "durch": [
+    3856,
+    4020,
+    3879
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "teamleiter/desktop",
+   "ersetzt": [
+    7208,
+    4755,
+    6488
+   ],
+   "durch": [
+    4093,
+    4024,
+    3780
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "chefin/desktop",
+   "ersetzt": [
+    5242,
+    7118,
+    7772
+   ],
+   "durch": [
+    4022,
+    3989,
+    3730
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "master/desktop",
+   "ersetzt": [
+    6394,
+    7682,
+    5840
+   ],
+   "durch": [
+    4184,
+    4047,
+    3929
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "mitarbeiter/390",
+   "ersetzt": [
+    7314,
+    5972,
+    6628
+   ],
+   "durch": [
+    5122,
+    5109,
+    5371
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "qm/390",
+   "ersetzt": [
+    6008,
+    6663,
+    6785
+   ],
+   "durch": [
+    5152,
+    3951,
+    4205
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "fahrgemeinschaft/390",
+   "ersetzt": [
+    8103,
+    6131,
+    6472
+   ],
+   "durch": [
+    3967,
+    4139,
+    4985
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "unterkunft/390",
+   "ersetzt": [
+    6511,
+    7645,
+    7060
+   ],
+   "durch": [
+    4163,
+    4212,
+    4113
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "projektmanager/390",
+   "ersetzt": [
+    6142,
+    6314,
+    6592
+   ],
+   "durch": [
+    4077,
+    5461,
+    4134
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "lnb/390",
+   "ersetzt": [
+    6141,
+    6719,
+    6853
+   ],
+   "durch": [
+    5240,
+    4261,
+    4246
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "material/390",
+   "ersetzt": [
+    6587,
+    7193,
+    6589
+   ],
+   "durch": [
+    3964,
+    4044,
+    3951
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "lohn/390",
+   "ersetzt": [
+    5491,
+    6584,
+    7042
+   ],
+   "durch": [
+    5416,
+    4034,
+    4729
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "verwaltung/390",
+   "ersetzt": [
+    5797,
+    5232,
+    5914
+   ],
+   "durch": [
+    4173,
+    4035,
+    4098
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "fuhrpark/390",
+   "ersetzt": [
+    7071,
+    5471,
+    7094
+   ],
+   "durch": [
+    5091,
+    4024,
+    4075
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "kraftstoff/390",
+   "ersetzt": [
+    6107,
+    4948,
+    6239
+   ],
+   "durch": [
+    4053,
+    4920,
+    4121
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "statistiker/390",
+   "ersetzt": [
+    6357,
+    5988,
+    6314
+   ],
+   "durch": [
+    4288,
+    5105,
+    4083
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "einsatzleiter/390",
+   "ersetzt": [
+    5573,
+    6004,
+    7175
+   ],
+   "durch": [
+    4121,
+    4239,
+    4097
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "teamleiter/390",
+   "ersetzt": [
+    6141,
+    6366,
+    6226
+   ],
+   "durch": [
+    4018,
+    3981,
+    5386
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "chefin/390",
+   "ersetzt": [
+    6038,
+    6138,
+    6468
+   ],
+   "durch": [
+    4205,
+    4113,
+    4070
+   ],
+   "wieder_unter_last": false
+  },
+  {
+   "block": "rueck",
+   "runde": 1,
+   "gruppe": "master/390",
+   "ersetzt": [
+    6499,
+    6515,
+    6813
+   ],
+   "durch": [
+    4283,
+    4009,
+    4115
+   ],
+   "wieder_unter_last": false
+  }
+ ],
+ "belege": {
+  "mitarbeiter_390_kette": [
+   {
+    "b": "vor",
+    "block": "vor-nach2-390",
+    "maske": 1203,
+    "klick": 1458,
+    "tokEnde": 1612,
+    "geteiltEnde": 2355,
+    "appEnde": 1979,
+    "rechteStart": 2779,
+    "menue": 4265,
+    "letzterR": 4881,
+    "bedienbar": 5068,
+    "wellen": 8,
+    "sb": 37,
+    "nachMenue": 14,
+    "lt": 1031,
+    "ltmax": 301,
+    "get_dann_rpc": [
+     "app:stammdaten",
+     "state:material",
+     "state:fuhrpark",
+     "state:verwaltung"
+    ]
+   },
+   {
+    "b": "vor",
+    "block": "vor-nach2-390",
+    "maske": 1161,
+    "klick": 1445,
+    "tokEnde": 1599,
+    "geteiltEnde": 2304,
+    "appEnde": 1853,
+    "rechteStart": 2659,
+    "menue": 4200,
+    "letzterR": 4866,
+    "bedienbar": 5100,
+    "wellen": 7,
+    "sb": 37,
+    "nachMenue": 14,
+    "lt": 980,
+    "ltmax": 287,
+    "get_dann_rpc": [
+     "app:stammdaten",
+     "state:material",
+     "state:fuhrpark",
+     "state:verwaltung"
+    ]
+   },
+   {
+    "b": "vor",
+    "block": "vor-nach2-390",
+    "maske": 1154,
+    "klick": 1421,
+    "tokEnde": 1572,
+    "geteiltEnde": 2330,
+    "appEnde": 1827,
+    "rechteStart": 2677,
+    "menue": 4274,
+    "letzterR": 5060,
+    "bedienbar": 5197,
+    "wellen": 9,
+    "sb": 37,
+    "nachMenue": 14,
+    "lt": 1164,
+    "ltmax": 299,
+    "get_dann_rpc": [
+     "app:stammdaten",
+     "state:material",
+     "state:fuhrpark",
+     "state:verwaltung"
+    ]
+   },
+   {
+    "b": "rueck",
+    "block": "rueck-nach1-390",
+    "maske": 1265,
+    "klick": 1520,
+    "tokEnde": 1670,
+    "geteiltEnde": 2352,
+    "appEnde": 2157,
+    "rechteStart": 2709,
+    "menue": 4444,
+    "letzterR": 4980,
+    "bedienbar": 5122,
+    "wellen": 7,
+    "sb": 37,
+    "nachMenue": 14,
+    "lt": 989,
+    "ltmax": 301,
+    "get_dann_rpc": [
+     "app:stammdaten",
+     "state:material",
+     "state:fuhrpark",
+     "state:verwaltung"
+    ]
+   },
+   {
+    "b": "rueck",
+    "block": "rueck-nach1-390",
+    "maske": 1208,
+    "klick": 1426,
+    "tokEnde": 1576,
+    "geteiltEnde": 2337,
+    "appEnde": 1887,
+    "rechteStart": 2683,
+    "menue": 4248,
+    "letzterR": 4923,
+    "bedienbar": 5109,
+    "wellen": 8,
+    "sb": 37,
+    "nachMenue": 14,
+    "lt": 1099,
+    "ltmax": 296,
+    "get_dann_rpc": [
+     "app:stammdaten",
+     "state:material",
+     "state:fuhrpark",
+     "state:verwaltung"
+    ]
+   },
+   {
+    "b": "rueck",
+    "block": "rueck-nach1-390",
+    "maske": 1202,
+    "klick": 1534,
+    "tokEnde": 1689,
+    "geteiltEnde": 2353,
+    "appEnde": 1989,
+    "rechteStart": 2616,
+    "menue": 4436,
+    "letzterR": 5235,
+    "bedienbar": 5371,
+    "wellen": 9,
+    "sb": 37,
+    "nachMenue": 14,
+    "lt": 1268,
+    "ltmax": 307,
+    "get_dann_rpc": [
+     "app:stammdaten",
+     "state:material",
+     "state:fuhrpark",
+     "state:verwaltung"
+    ]
+   }
+  ],
+  "mitarbeiter_390_ablauf_medianlauf": {
+   "bedienbar": 5100,
+   "menue": 4200,
+   "klick": 1445,
+   "ablauf": [
+    "    9-165   S index.html 3KB",
+    "  224-380   S fonts/inter.css 1KB",
+    "  224-380   S assets/rolldown-runtime-DAXXjFlN.js 1KB",
+    "  224-423   S logo.png 22KB",
+    "  224-458   S fonts/inter-latin.woff2 47KB",
+    "  224-589   S assets/index-8bz_2jos.js 240KB",
+    "  905-2304  S assets/geteilt-D1ApEO0o.js 1223KB",
+    "  906-1061  S assets/kvEintraege-ubjrY-HH.js 1KB",
+    "  906-1061  S assets/registerNachfuehrung-oq44j2KH.js 1KB",
+    "  906-1092  S assets/vendor-Dywpa3r2.js 23KB",
+    "  995-1157  S favicon.png 8KB",
+    " 1028-1286  S rail-bg.jpg 80KB",
+    " 1162-1853  S assets/App-HICEuPJ5.js 393KB",
+    " 1444-1599  R POST token 1KB",
+    " 1688-1844  R profiles 0KB",
+    " 1692-1849  R profiles 0KB",
+    " 1877-2027  S assets/maKatalog-BUmuUNq8.js 1KB",
+    " 1877-2033  S assets/MaAbweichungMelden-C8SVOzIa.js 2KB",
+    " 1877-2044  S assets/SakraMappe-Di9UZQ7A.js 7KB",
+    " 1877-2117  S assets/AssistentFrage-LfzTUuCX.js 61KB",
+    " 2659-2818  R rechte_katalog 2KB",
+    " 2663-2833  R role_permissions 12KB",
+    " 2669-2838  R role_permissions 10KB",
+    " 2880-3151  R POST rpc/dokumente_wahlkoepfe_lesen 3KB",
+    " 3000-3156  R app:demoglobal 0KB",
+    " 3004-3161  R plan:index 1KB",
+    " 3007-3162  R read_from 0KB",
+    " 3010-3167  R plan_wochen 0KB",
+    " 3222-3382  R app:stammdaten 0KB",
+    " 3226-3383  R state:lohnsaetze 0KB",
+    " 3231-3420  R state:lohnkonfig 0KB",
+    " 3234-3422  R state:lohnkonditionen 0KB",
+    " 3236-3422  R app:ui 0KB",
+    " 3240-3422  R (state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,state:fuel 2KB",
+    " 3261-3572  R (plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.08-09.08.26,plan:week 0KB",
+    " 3261-3572  R (read_from,kv_spiegel,kollision_spur) 0KB",
+    " 3261-3664  R POST rpc/plan_wochen_lesen 0KB",
+    " 3445-3664  R POST rpc/app_state_eigen_lesen[app:stammdaten] 1KB",
+    " 3482-3697  R POST rpc/app_state_eigen_viele_lesen[state:antraege+state:msgs+state:ln+…7] 1KB",
+    " 3589-3820  R POST rpc/app_state_eigen_viele_lesen[plan:week:13.07-19.07.26+plan:week:20.07-26.07.26+plan:week:27.07-02.08.26+…25 8KB",
+    " 4250-4408  R state:notifv2 0KB",
+    " 4254-4409  R state:notifstatus 0KB",
+    " 4256-4409  R state:material 0KB",
+    " 4258-4427  S favicon.png 8KB",
+    " 4258-4416  R state:fuhrpark 0KB",
+    " 4260-4416  R state:verwaltung 0KB",
+    " 4262-4422  R POST rpc/kv_tabellen_lesen[state:personalakte+state:fuelreq] 0KB",
+    " 4307-4567  R (foto:<ma>) 0KB",
+    " 4375-4567  R state:anschlaege 0KB",
+    " 4377-4567  R state:anschlag_lesungen 0KB",
+    " 4378-4572  R state:nichtkonformitaeten 0KB",
+    " 4574-4861  R POST rpc/dokumente_ketten_lesen 13KB",
+    " 4699-4856  R POST rpc/app_state_eigen_lesen[state:material] 0KB",
+    " 4704-4862  R POST rpc/app_state_eigen_lesen[state:fuhrpark] 0KB",
+    " 4708-4866  R POST rpc/app_state_eigen_lesen[state:verwaltung] 0KB"
+   ]
+  },
+  "geteilt_chunk": {
+   "datei": "assets/geteilt-D1ApEO0o.js",
+   "kb_roh": 4502,
+   "kb_gz": 1220,
+   "anteile": [
+    {
+     "quelle": "src/lib",
+     "kb_roh": 946,
+     "kb_gz_einzeln": 309
+    },
+    {
+     "quelle": "src/styles.js (CSS-Vorlage)",
+     "kb_roh": 844,
+     "kb_gz_einzeln": 140
+    },
+    {
+     "quelle": "src/modules/ln",
+     "kb_roh": 274,
+     "kb_gz_einzeln": 78
+    },
+    {
+     "quelle": "src/modules/unterkunft",
+     "kb_roh": 264,
+     "kb_gz_einzeln": 72
+    },
+    {
+     "quelle": "src/modules/dokumentation",
+     "kb_roh": 200,
+     "kb_gz_einzeln": 57
+    },
+    {
+     "quelle": "src/modules/kraftstoff",
+     "kb_roh": 186,
+     "kb_gz_einzeln": 52
+    },
+    {
+     "quelle": "src/modules/fuhrpark",
+     "kb_roh": 153,
+     "kb_gz_einzeln": 39
+    },
+    {
+     "quelle": "src/modules/material",
+     "kb_roh": 150,
+     "kb_gz_einzeln": 44
+    },
+    {
+     "quelle": "src/modules/lohn",
+     "kb_roh": 142,
+     "kb_gz_einzeln": 43
+    },
+    {
+     "quelle": "src/modules/fahrgemeinschaft",
+     "kb_roh": 120,
+     "kb_gz_einzeln": 31
+    },
+    {
+     "quelle": "src/modules/statistik",
+     "kb_roh": 110,
+     "kb_gz_einzeln": 35
+    },
+    {
+     "quelle": "src/modules/verwaltung",
+     "kb_roh": 106,
+     "kb_gz_einzeln": 27
+    },
+    {
+     "quelle": "src/modules/koordination",
+     "kb_roh": 99,
+     "kb_gz_einzeln": 27
+    },
+    {
+     "quelle": "src/modules/zeitbefund",
+     "kb_roh": 96,
+     "kb_gz_einzeln": 28
+    },
+    {
+     "quelle": "src/modules/einsatzsteuerung",
+     "kb_roh": 80,
+     "kb_gz_einzeln": 28
+    },
+    {
+     "quelle": "src/modules/notifications",
+     "kb_roh": 77,
+     "kb_gz_einzeln": 23
+    },
+    {
+     "quelle": "src/modules/dateien",
+     "kb_roh": 61,
+     "kb_gz_einzeln": 19
+    },
+    {
+     "quelle": "src/modules/bestaetigung",
+     "kb_roh": 61,
+     "kb_gz_einzeln": 19
+    },
+    {
+     "quelle": "src/modules/datencenter",
+     "kb_roh": 50,
+     "kb_gz_einzeln": 16
+    },
+    {
+     "quelle": "src/modules/chat",
+     "kb_roh": 49,
+     "kb_gz_einzeln": 15
+    },
+    {
+     "quelle": "src/components",
+     "kb_roh": 45,
+     "kb_gz_einzeln": 14
+    },
+    {
+     "quelle": "src/modules/antraege",
+     "kb_roh": 44,
+     "kb_gz_einzeln": 13
+    }
+   ]
+  },
+  "ma_schlank_an": {
+   "hinweis": "nur lokal, Build-Wert VITE_MA_SCHLANK=an (boot-zeit --ma-schlank an); andere erste Ansicht (schlanker Einstieg)",
+   "last_vorher": {
+    "zeit": "2026-10-29T17:43:54.018Z",
+    "fremd_kerne_10s": 0.04,
+    "l1": 0.29
+   },
+   "zeilen": [
+    {
+     "rolle": "mitarbeiter",
+     "geraet": "desktop",
+     "bedienbar": 2048,
+     "min": 2042,
+     "max": 2108,
+     "laeufe": [
+      2042,
+      2048,
+      2108
+     ],
+     "vorlauf_bedienbar": 2123,
+     "supabase_n": 3,
+     "statisch_kb_gz": 1723,
+     "fremd_kerne": [
+      0.22,
+      0.11,
+      0.26
+     ]
+    },
+    {
+     "rolle": "mitarbeiter",
+     "geraet": "390",
+     "bedienbar": 2194,
+     "min": 2102,
+     "max": 2316,
+     "laeufe": [
+      2102,
+      2194,
+      2316
+     ],
+     "vorlauf_bedienbar": 2133,
+     "supabase_n": 3,
+     "statisch_kb_gz": 1723,
+     "fremd_kerne": [
+      0.18,
+      0.15,
+      0.22
+     ]
+    }
+   ]
+  }
+ }
+}
