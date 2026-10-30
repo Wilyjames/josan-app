@@ -22,6 +22,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, WAHL_TEXT, ZIEL_STANDARD, azkEinstellungAm, azkStartpunkte } from "../azkEinstellungenRegel.js";
 import { azkEinstellungenRepository, einstellungPruefen } from "../azkEinstellungen.js";
 import { vertragsWochenstunden } from "../vertragsWochen.js";
+import { vertragMitVolumen } from "../../../lib/vertrag.js";
 
 const zahlDe = (x) => (x == null || x === "" ? "—" : String(x).replace(".", ","));
 const wertDe = (feld, w) => (w == null ? tt("Rückfall") : AZK_FELDER[feld] && AZK_FELDER[feld].art === "wahl" ? tt(WAHL_TEXT[w] || w) : zahlDe(w));
@@ -44,7 +45,8 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
   const istStandard = ziel === ZIEL_STANDARD;
   const eingabe = Object.fromEntries(Object.entries(werte).filter(([, v]) => v !== ""));
   const pruef = einstellungPruefen({ ziel, ab, werte: eingabe }, alle);
-  const eff = azkEinstellungAm(alle, ab, istStandard ? null : ziel, sd);
+  const vertrag = ma ? vertragMitVolumen(ma, sd) : null;   // FEHLER 6 : Rangfolge MA > Vertrag > Standard, wie im Nachweis
+  const eff = azkEinstellungAm(alle, ab, istStandard ? null : ziel, sd, { vertragStunden: vertrag && vertrag.stunden });
   const start = istStandard ? new Map() : azkStartpunkte(alle, ziel);
   const verlauf = alle.filter((e) => e && String(e.ziel) === String(ziel)).slice().reverse();
   const neuLaden = () => queryClient.invalidateQueries({ queryKey: ["nachweis"] });
@@ -117,7 +119,9 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
           </div>
           <div className="hint">{tt("Tagesreferenz")}: <b data-testid="azk-tagesreferenz">{zahlDe(eff.tagesreferenz.stunden)} h</b>{" "}
             ({eff.tagesreferenz.ab == null ? tt("Standard") : `${tt("ÜZ-Regel")} ${eff.tagesreferenz.ab ? `${tt("ab")} ${eff.tagesreferenz.ab}` : tt("seit jeher")}`}) — {tt("gepflegt unter Konditionen › Zuschläge (ÜZ-Regel), hier nur gelesen.")}{" "}
-            {tt("Monats-Soll = Wochenstunden × 52 ÷ 12. Ohne Wochenstunden: Tagesreferenz × Arbeitstage × 52 ÷ 12.")}
+            {tt("Monats-Soll = Wochenstunden × 52 ÷ 12. Ohne Wochenstunden: Tagesreferenz × Arbeitstage × 52 ÷ 12.")}{" "}
+            {tt("Wochenstunden und Arbeitstage gelten als Paar aus derselben Eingabe. Es gilt: Mitarbeiter vor Vertrag vor Standard.")}
+            {eff.sollQuelle === "vertrag" && <> {tt("Der Vertrag geht dem Standard vor")}: <b data-testid="azk-soll-vertrag">{zahlDe(vertrag.stunden)} h</b></>}
             {eff.sollMonat != null && <> {tt("Ab diesem Monat")}: <b data-testid="azk-soll-monat">{zahlDe(eff.sollMonat)} h</b></>}
             {stdKonto && <> · {tt("Stundenkonto")}: {zahlDe(stdKonto.stunden)} {tt("h/Woche")}</>}</div>
 

@@ -256,7 +256,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const ma = maByName(sd, name) || { name };
   // Bloc 12 : le Soll vient du contrat, mais son VOLUME reste réglable
   // (sd.vertragStunden) — le catalogue ne fournit que les défauts.
-  const vertragRoh = vertragMitVolumen(ma, sd); const azkEin = azkEinstellungAm(azkEinstellungen, monat, ma.id, sd);   // K1-AZK : le Soll RÉGLÉ (Wochenstunden, ou Arbeitstage × la Tagesreferenz de la règle ÜZ) ; null sans réglage
+  const vertragRoh = vertragMitVolumen(ma, sd); const azkEin = azkEinstellungAm(azkEinstellungen, monat, ma.id, sd, { vertragStunden: vertragRoh && vertragRoh.stunden });   // K1-AZK : le Soll RÉGLÉ (Wochenstunden, ou Arbeitstage × la Tagesreferenz de la règle ÜZ) ; null sans réglage · FEHLER 6 : rang MA > Vertrag > Standard
   // n°143 : un Soll imposé remplace le volume du contrat — c'est ainsi que le
   // document Büro se juge contre SON propre Soll, sans toucher au reste.
   const vertrag = (+sollStunden > 0)

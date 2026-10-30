@@ -4,6 +4,10 @@
 //   ① ohne Eintrag (oder nur fremde / spätere Einträge) : nachweisMonat
 //     rechnet GENAU wie vorher — kein bestehender Monat ändert sich ;
 //   ② Soll aus Wochenstunden (Standard), MA vor Standard, vor `ab` der Vertrag ;
+//   ②b FEHLER 6 (K4-PRÜFER-AZK #43 6528369886) : ROT 1 — das Soll-Paar
+//     (Wochenstunden/Arbeitstage) gilt je Ebene als Einheit, die MA-Ebene geht
+//     vor ; ROT 2 — Rangfolge MA > Vertrag > Standard : der Standard füllt nur,
+//     wo kein Vertrag ein Soll hat. Auf e8bce2faa rot (173,33 statt 104 / 36 / 80) ;
 //   ③ Soll aus Arbeitstage × Tagesreferenz — die Tagesreferenz ist die der
 //     ÜZ-Regel (EINE Referenz, K3 #43 6524555703), kein eigenes Feld ;
 //   ④ Startsaldo = Vormonat seines Monats ; die Kette steigt nicht tiefer,
@@ -16,7 +20,7 @@
 //  Auf ad11ace5f rot (Modul und Parameter fehlen), mit K1-AZK grün.
 //  DATEN ERFUNDEN : « P-K1-AZK ».
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../lib/roles.js";
@@ -40,6 +44,8 @@ const einsatz = (id, mondayIso) => ({ id, name: NAME, monday: new Date(mondayIso
 const EIN = [einsatz("k1-okt", "2026-10-05"), einsatz("k1-nov", "2026-11-02")];   // je 8 h Ist
 const zeile = (ziel, ab, werte, extra = {}) => ({ id: `t-${ziel}-${ab}-${Object.keys(werte).join("")}`, ziel, ab, werte, akteur: "Lora Lohn", ts: `${ab}-02T00:00:00Z`, zurueckgenommen: null, ...extra });
 const nw = (monat, azkEinstellungen, extra = {}) => nachweisMonat({ monat, name: NAME, sd: SD, einsaetze: EIN, azkEinstellungen, ...extra });
+const sdMit = (vertrag) => normSd({ mitarbeiter: [{ id: MA_ID, name: NAME, ...(vertrag ? { vertrag } : {}) }], loehne: { [MA_ID]: { std: 20 } }, zuschlaege: { regeln: [], feiertage: [] } });
+const SD0 = sdMit(null);   // MA ohne Vertrag : nur hier füllt der Standard das Soll
 
 describe("K1-AZK · die Regel in Nachweis und Kette", () => {
   it("① ohne Eintrag : nichts ändert sich (leer, fremd, später)", () => {
@@ -54,11 +60,49 @@ describe("K1-AZK · die Regel in Nachweis und Kette", () => {
 
   it("② Soll aus Wochenstunden : Standard, MA vor Standard, vor `ab` der Vertrag", () => {
     const L = [zeile(ZIEL_STANDARD, "2026-11", { wochenstunden: 40 })];
-    expect(nw("2026-11", L).azk).toMatchObject({ soll: 173.33, ist: 8, abbau: 165.33, neu: -165.33, sollQuelle: "azk-einstellung" });
+    expect(nw("2026-11", L, { sd: SD0 }).azk).toMatchObject({ soll: 173.33, ist: 8, abbau: 165.33, neu: -165.33, sollQuelle: "azk-einstellung" });
+    expect(nw("2026-10", L, { sd: SD0 }).azk.soll).toBe(0);   // vor `ab` : wie heute (ohne Vertrag kein Soll)
     expect(nw("2026-10", L).azk.soll).toBe(168);
     const M = [...L, zeile(MA_ID, "2026-11", { wochenstunden: 20 })];
     expect(nw("2026-11", M).azk.soll).toBe(86.67);
     expect(nw("2026-11", M).kontrollen.azkKette).toBe(true);
+  });
+
+  it("②b FEHLER 6 · ROT 1 : das Soll-Paar je Ebene als Einheit, die MA-Ebene geht vor", () => {
+    const L = [zeile(ZIEL_STANDARD, "2026-11", { wochenstunden: 40 }), zeile(MA_ID, "2026-11", { arbeitstage: 3 })];
+    expect(nw("2026-11", L).azk.soll).toBe(104);   // 8 h × 3 × 52 ÷ 12, nicht 173,33 (Wochenstunden des Standards)
+    expect(nw("2026-11", L, { sd: SD0 }).azk.soll).toBe(104);
+    expect(azkEinstellungAm(L, "2026-11", MA_ID)).toMatchObject({ werte: { arbeitstage: 3 }, quelle: { arbeitstage: { ziel: "ma", ab: "2026-11" } }, sollQuelle: "ma", sollMonat: 104 });
+    expect(azkEinstellungAm(L, "2026-11", MA_ID).werte.wochenstunden).toBeUndefined();
+    // in EINER Ebene : die jüngere Eingabe ersetzt das Paar, die ältere Wochenstunden schlagen sie nicht
+    const E = [zeile(MA_ID, "2026-10", { wochenstunden: 20 }), zeile(MA_ID, "2026-11", { arbeitstage: 4 })];
+    expect(nw("2026-10", E).azk.soll).toBe(86.67);
+    expect(nw("2026-11", E).azk.soll).toBe(138.67);
+    // dieselbe Zeile nennt beide : die Wochenstunden gelten (wie bisher)
+    expect(nw("2026-11", [zeile(MA_ID, "2026-11", { wochenstunden: 20, arbeitstage: 4 })]).azk.soll).toBe(86.67);
+  });
+
+  it("②c FEHLER 6 · ROT 2 : Rangfolge MA > Vertrag > Standard", () => {
+    const L = [zeile(ZIEL_STANDARD, "2026-11", { wochenstunden: 40 })];
+    for (const [vertrag, soll] of [["geringfuegig_36", 36], ["teilzeit_80", 80], ["vollzeit_168", 168]]) {
+      const n = nw("2026-11", L, { sd: sdMit(vertrag) });
+      expect(n.azk.soll, vertrag).toBe(soll);   // der Vertrag geht dem Standard vor
+      expect(n.azk.sollQuelle, vertrag).toBeUndefined();
+      expect(n).toEqual(nw("2026-11", [], { sd: sdMit(vertrag) }));   // wie ohne Einstellung
+    }
+    expect(nw("2026-11", L, { sd: SD0 }).azk.soll).toBe(173.33);   // ohne Vertrag füllt der Standard
+    expect(azkEinstellungAm(L, "2026-11", MA_ID, null, { vertragStunden: 80 })).toMatchObject({ sollQuelle: "vertrag", sollMonat: null });
+    expect(azkEinstellungAm(L, "2026-11", MA_ID, null, { vertragStunden: 80 }).werte.wochenstunden).toBeUndefined();
+    // die MA-Einstellung geht dem Vertrag vor
+    expect(nw("2026-11", [...L, zeile(MA_ID, "2026-11", { wochenstunden: 20 })], { sd: sdMit("teilzeit_80") }).azk.soll).toBe(86.67);
+    // `null` beim MA : zurück zum Vertrag, nicht zum Standard
+    const R = [...L, zeile(MA_ID, "2026-10", { wochenstunden: 20 }), zeile(MA_ID, "2026-11", { wochenstunden: null })];
+    expect(nw("2026-11", R, { sd: sdMit("teilzeit_80") }).azk.soll).toBe(80);
+    // der Journal-Grund nennt die Quelle, die wirklich gilt (n°135, K3-PRÜFER-E #36 6525957829)
+    const grund = (liste, sd) => azkJournalFuer({ name: NAME, sd, einsaetze: EIN, maId: MA_ID, bisMonat: "2026-11", azkEinstellungen: liste })
+      .filter((b) => b.monat === "2026-11" && b.art === "abbau").map((b) => b.grund);
+    expect(grund(L, sdMit("teilzeit_80"))).toEqual(["Ist 8 h unter Soll 80 h (Vertrag)"]);
+    expect(grund([...L, zeile(MA_ID, "2026-11", { arbeitstage: 3 })], sdMit("teilzeit_80"))).toEqual(["Ist 8 h unter Soll 104 h (AZK-Einstellung)"]);
   });
 
   it("③ Soll aus Arbeitstage × Tagesreferenz der ÜZ-Regel ; kein zweites Feld", () => {
@@ -97,14 +141,18 @@ describe("K1-AZK · die Regel in Nachweis und Kette", () => {
     const n = nw("2026-11", [zeile(ZIEL_STANDARD, "2026-11", { untergrenze: -100, obergrenze: 100 })], { azkVormonat: 0 });
     expect(n.azk).toMatchObject({ neu: -160, untergrenze: -100, unterUntergrenze: true, obergrenze: 100, ueberObergrenze: false });
     expect(n.kontrollen.azkKette).toBe(true);
+    // FEHLER 6 · Hinweis K4 : das Merkmal `ueberObergrenze` auch wahr — stumm geschaltet fiel das bisher nicht auf
+    const o = nw("2026-11", [zeile(MA_ID, "2026-11", { untergrenze: -500, obergrenze: -200 })], { azkVormonat: 0 });
+    expect(o.azk).toMatchObject({ neu: -160, obergrenze: -200, ueberObergrenze: true, untergrenze: -500, unterUntergrenze: false });
+    expect(o.azk.neu).toBe(nw("2026-11", [], { azkVormonat: 0 }).azk.neu);   // keine Kappung
   });
 
   it("⑥ Büro bekommt keine Einstellung ; die PDF-Reihe nimmt sie mit", () => {
     const L = [zeile(ZIEL_STANDARD, "2026-11", { wochenstunden: 40 }), zeile("m-anderer", "2026-11", { wochenstunden: 1 })];
     expect(azkEinstellungenFuer(L, { maId: MA_ID, bereich: "buero" })).toEqual([]);
     expect(azkEinstellungenFuer(L, { maId: MA_ID, bereich: "baustelle" }).map((e) => e.ziel)).toEqual([ZIEL_STANDARD]);
-    const reihe = nachweisReihe({ name: NAME, sd: SD, einsaetze: EIN, maId: MA_ID, monate: ["2026-11"], azkEinstellungen: L });
-    expect(reihe[0].azk.soll).toBe(173.33);
+    const reihe = nachweisReihe({ name: NAME, sd: SD0, einsaetze: EIN, maId: MA_ID, monate: ["2026-11"], azkEinstellungen: L });
+    expect(reihe[0].azk.soll).toBe(173.33);   // FEHLER 6 : ohne Vertrag (mit Vertrag ginge er vor, ②c)
   });
 
   it("⑦ Rücknahme zählt nicht ; `null` beim MA = wieder der Standard", () => {
@@ -117,6 +165,8 @@ describe("K1-AZK · die Regel in Nachweis und Kette", () => {
 });
 
 describe("K1-AZK · die Porte", () => {
+  let abschlussRepository;   // FEHLER 6 · Hinweis K4 (a) : einmal vorab geladen, nicht im Test (lastabhängiger 20-s-Timeout von ⑧c)
+  beforeAll(async () => { ({ abschlussRepository } = await import("../../abschluss/repository.js")); }, 60000);
   beforeEach(() => { GLOCKEN.length = 0; setDemo(true); setGlobalDemo(false); for (const k of Object.keys(MEM)) delete MEM[k]; setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
   afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
   const lohnbuero = () => setVerlaufAkteur({ person: "Lora Lohn", drole: "lohn" });
@@ -147,12 +197,11 @@ describe("K1-AZK · die Porte", () => {
 
   it("⑧c geschlossener Monat : ab davor oder darin verweigert, danach erlaubt", async () => {
     lohnbuero();
-    const { abschlussRepository } = await import("../../abschluss/repository.js");
     await abschlussRepository.schliessen({ monat: "2026-09", akteur: "Chefin", rolle: "chefin" });
     await expect(setzen({ ab: "2026-08" })).rejects.toThrow(/2026-09.*geschlossen/);
     await expect(setzen({ ab: "2026-09" })).rejects.toThrow(/geschlossen/);
     expect((await setzen({ ab: "2026-10" })).ab).toBe("2026-10");
-  });
+  }, 90000);   // die echte Schließ-Tür (Glocke, Export-Liste, Verlauf) braucht unter Last bis zu ~30 s
 
   it("⑧d nur Eindeutiges : offene Regeln, Startsaldo als Standard, verkehrte Grenzen", async () => {
     lohnbuero();

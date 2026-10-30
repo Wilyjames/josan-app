@@ -26,6 +26,13 @@
 //  WELCHER WERT GILT (je Feld) : die jüngste nicht zurückgenommene Zeile des
 //  MA mit `ab` ≤ Monat, die das Feld nennt ; sonst die des Standards ; sonst
 //  NICHTS — und ohne Wert rechnet alles wie vor dieser Datei.
+//  AUSNAHME, DAS SOLL (FEHLER 6, K4-PRÜFER-AZK #43 6528369886) : Wochenstunden
+//  und Arbeitstage sind EIN Paar. Je Ebene gilt die jüngste Zeile, die eines
+//  der beiden nennt, mit beiden Werten dieser Zeile ; ein Feld wird nicht aus
+//  einer anderen Zeile oder Ebene ergänzt. Rangfolge der Ebenen :
+//  MA-Einstellung > Vertrag (vertragMitVolumen, Stunden > 0) > Standard. Der
+//  Standard füllt also nur, wo kein Vertrag ein Soll hat — ein bestehender
+//  Vertrag rechnet wie heute weiter.
 //
 //  WAS DIE RECHNUNG DARAUS NIMMT (nachweis.js, nur der Baustellen-Nachweis —
 //  der Büro-Nachweis hat sein eigenes Soll, n°143) :
@@ -121,13 +128,28 @@ export function tagesreferenzAm(sd, monat) {
   return r ? { stunden: von(r), ab: LOHN.gueltigAbVon(r) } : { stunden: TAGESREFERENZ_STANDARD, ab: null };
 }
 
-/** Die im Monat geltenden Werte eines MA : `{ werte: {feld: wert}, quelle: {feld: {ziel, ab}}, tagesreferenz, sollMonat }`.
- *  `sd` : für die Tagesreferenz der ÜZ-Regel (ohne `sd` : 8 h). */
-export function azkEinstellungAm(liste, monat, maId = null, sd = null) {
+/** Das Soll-Paar EINER Ebene : die jüngste Zeile dieser Ebene, die Wochenstunden oder Arbeitstage nennt, mit
+ *  BEIDEN Werten dieser Zeile (ein fehlendes Feld bleibt leer, es wird nicht aus älteren Zeilen ergänzt).
+ *  `null` : die Ebene hat kein Soll (keine Zeile, oder die jüngste setzt beide auf den Rückfall). */
+const SOLL_FELDER = ["wochenstunden", "arbeitstage"];
+function sollPaarDerEbene(aktiv, ziel) {
+  const z = aktiv.filter((e) => String(e.ziel) === String(ziel) && SOLL_FELDER.some((f) => Object.prototype.hasOwnProperty.call(e.werte, f)));
+  const letzte = z[z.length - 1];
+  if (!letzte) return null;
+  const paar = {};
+  for (const f of SOLL_FELDER) if (letzte.werte[f] != null) paar[f] = letzte.werte[f];
+  return Object.keys(paar).length ? { paar, ab: letzte.ab } : null;
+}
+
+/** Die im Monat geltenden Werte eines MA : `{ werte: {feld: wert}, quelle: {feld: {ziel, ab}}, tagesreferenz, sollMonat, sollQuelle }`.
+ *  `sd` : für die Tagesreferenz der ÜZ-Regel (ohne `sd` : 8 h). `vertragStunden` : das Monats-Soll des Vertrags
+ *  (vertragMitVolumen) — hat er eins, geht er dem STANDARD-Soll vor (Rangfolge MA > Vertrag > Standard) ;
+ *  `sollQuelle` = "ma" | "vertrag" | "standard" | null. */
+export function azkEinstellungAm(liste, monat, maId = null, sd = null, { vertragStunden = null } = {}) {
   const aktiv = aktivBis(liste, monat);
   const werte = {}, quelle = {};
   for (const feld of Object.keys(AZK_FELDER)) {
-    if (feld === "startSaldo") continue;   // wirkt nur an SEINEM Monat : azkStartpunkte
+    if (feld === "startSaldo" || SOLL_FELDER.includes(feld)) continue;   // startSaldo wirkt nur an SEINEM Monat (azkStartpunkte) ; das Soll-Paar unten
     for (const ziel of [maId, ZIEL_STANDARD]) {
       if (ziel == null) continue;
       const z = aktiv.filter((e) => String(e.ziel) === String(ziel) && Object.prototype.hasOwnProperty.call(e.werte, feld));
@@ -135,8 +157,16 @@ export function azkEinstellungAm(liste, monat, maId = null, sd = null) {
       if (letzte && letzte.werte[feld] != null) { werte[feld] = letzte.werte[feld]; quelle[feld] = { ziel: ziel === ZIEL_STANDARD ? "standard" : "ma", ab: letzte.ab }; break; }
     }
   }
+  const vertragHatSoll = +vertragStunden > 0;
+  let soll = maId != null ? sollPaarDerEbene(aktiv, maId) : null, sollQuelle = soll ? "ma" : null;
+  if (!soll) {
+    const std = sollPaarDerEbene(aktiv, ZIEL_STANDARD);
+    if (std && vertragHatSoll) sollQuelle = "vertrag";   // der Vertrag geht dem Standard vor : es bleibt beim heutigen Soll
+    else if (std) { soll = std; sollQuelle = "standard"; }
+  }
+  if (soll) for (const f of SOLL_FELDER) if (soll.paar[f] != null) { werte[f] = soll.paar[f]; quelle[f] = { ziel: sollQuelle, ab: soll.ab }; }
   const tagesreferenz = tagesreferenzAm(sd, monat);
-  return { werte, quelle, tagesreferenz, sollMonat: sollMonatAus(werte, tagesreferenz.stunden) };
+  return { werte, quelle, tagesreferenz, sollQuelle, sollMonat: soll ? sollMonatAus(soll.paar, tagesreferenz.stunden) : null };
 }
 
 /** Das Monats-Soll aus Wochenstunden bzw. Arbeitstage × Tagesreferenz ; `null` = keins eingestellt. */
