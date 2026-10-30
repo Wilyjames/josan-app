@@ -59,7 +59,7 @@ export const SCHRITTE = [
   { id: "K29.27", ablauf: 3, rolle: "chefin", ziel: "todosall", wort: /Aufgabe|Todo|offen/i },
 ];
 
-const FEHLER = /Etwas ist schiefgelaufen|Unerwarteter Fehler|Fehler beim Laden|konnte nicht geladen werden|Cannot read|is not a function|undefined is not/i;
+const FEHLER = /Kein Mitarbeiter-Datensatz|Etwas ist schiefgelaufen|Unerwarteter Fehler|Fehler beim Laden|konnte nicht geladen werden|Cannot read|is not a function|undefined is not/i;
 
 async function schirmOeffnen(page, ziel) {
   if (ziel.startsWith("ma:")) {
@@ -117,7 +117,10 @@ async function main() {
       page.removeAllListeners("pageerror"); page.on("pageerror", (e) => fehler.push(String(e.message).slice(0, 120)));
       const weg = await schirmOeffnen(page, s.ziel).catch((e) => `Klick: ${String(e.message).split("\n")[0]}`);
       await page.waitForTimeout(3500);
-      const text = await page.evaluate(() => (document.querySelector(".macontent") || document.querySelector(".content") || document.body).innerText || "");
+      // Der Inhalt ohne Seitenleiste und Fußleiste : ein Menüwort zählt nicht als Inhalt.
+      const text = await page.evaluate(() => { const weg = [...document.querySelectorAll("#side-nav,.side-nav,.mobbar,.maapp>.tabbar")];
+        const alt = weg.map((e) => e.style.display); weg.forEach((e) => { e.style.display = "none"; });
+        const t = document.body.innerText || ""; weg.forEach((e, i) => { e.style.display = alt[i]; }); return t; });
       const gruende = [];
       if (weg && !weg.startsWith("verdeckt")) gruende.push(weg);
       if (FEHLER.test(text)) gruende.push(`Fehlertext: ${(text.match(FEHLER) || [""])[0]}`);
