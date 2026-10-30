@@ -58,7 +58,7 @@ const SKRIPT = "scripts/staging/mitarbeiter-zusammenfuehren.mjs";
 let db;
 const u = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const AKTIV = u(1), DUP = u(2), AKTIV2 = u(3), BEIDE_AKTIV = u(4), LOGIN = u(90);
-const ZIEL3 = u(11), DUP3 = u(12), ZIEL4 = u(21), DUP4 = u(22), ZIEL5 = u(31), DUP5 = u(32), ZIEL6 = u(41), DUP6 = u(42), LOGIN6 = u(91);
+const ZIEL3 = u(11), DUP3 = u(12), ZIEL4 = u(21), DUP4 = u(22), ZIEL5 = u(31), DUP5 = u(32), ZIEL6 = u(41), DUP6 = u(42), LOGIN6 = u(91), LOGIN7 = u(92);
 const NAMEN = ["Erfundene Person Eins", "Erfundene Person Zwei", "Erfundene Person Drei", "Erfundene Person Vier", "Erfundene Person Fünf", "Erfundene Person Sechs",
   "Erfundene Person Sieben", "Erfundene Person Acht", "Erfundene Person Neun", "Erfundene Person Zehn",
   "Erfundene Person Elf", "Erfundene Person Zwölf"];
@@ -104,6 +104,10 @@ beforeAll(async () => {
   await db.query(`insert into auth.users (id, email) values ($1, 'erfunden6@example.invalid')`, [LOGIN6]);
   await db.query(`insert into public.profiles (id, email, mitarbeiter_uuid) values ($1, 'erfunden6@example.invalid', $2)
     on conflict (id) do update set mitarbeiter_uuid = excluded.mitarbeiter_uuid`, [LOGIN6, DUP6]);
+  // … und ein Login am Ziel (der Rückweg darf es nicht anfassen).
+  await db.query(`insert into auth.users (id, email) values ($1, 'erfunden7@example.invalid')`, [LOGIN7]);
+  await db.query(`insert into public.profiles (id, email, mitarbeiter_uuid) values ($1, 'erfunden7@example.invalid', $2)
+    on conflict (id) do update set mitarbeiter_uuid = excluded.mitarbeiter_uuid`, [LOGIN7, ZIEL6]);
   // Zweites Login-Konto am Duplikat.
   await db.query(`insert into auth.users (id, email) values ($1, 'erfunden@example.invalid')`, [LOGIN]);
   await db.query(`insert into public.profiles (id, email, mitarbeiter_uuid) values ($1, 'erfunden@example.invalid', $2)
@@ -287,6 +291,13 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     const alt = await lauf({ paare: p, ja: true, rueckfallHinnehmen: true });
     expect(alt.exit).toBe(3);
     expect(alt.vorbed.sicherungH).toBeGreaterThan(47);
+    // Der Tabellen-Weg der App (inhalt {} + sicherung_tabellen) zählt als echte Sicherung.
+    const app = (await db.query(`insert into public.sicherungen (art, quelle, inhalt) values ('manuell', 'bank-app', '{}'::jsonb) returning id`)).rows[0].id;
+    await db.query(`insert into public.sicherung_tabellen (sicherung_id, tabelle, anzahl, zeilen) values ($1, (select tabelle from public.tabellen_klassen limit 1), 0, '[]'::jsonb)`, [app]);
+    const mitApp = await lauf({ paare: p, ja: false });
+    expect(mitApp.vorbed.sicherungH).toBeLessThan(1);
+    expect(zeilen.join("\n")).toMatch(/quelle bank-app/);
+    await db.query(`delete from public.sicherungen where id = $1`, [app]);
     await db.query(`update public.sicherungen set erstellt_am = now() where quelle = 'bank-gesamt'`);
     await db.query(`delete from public.sicherungen where quelle in ('bank-demo', 'bank-leer')`);
     expect(zeilen.join("\n")).toMatch(/art manuell, quelle bank-gesamt/);
@@ -354,19 +365,21 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(h.exit).toBe(0);
     expect(h.geschrieben).toBe(true);
     expect(await profil()).toBe(DUP6);
-    // Rückweg : ein (von außen) getrenntes Login wird aus der Sicherung wieder verknüpft.
-    await db.query(`update public.profiles set mitarbeiter_uuid = null where id = $1`, [LOGIN6]);
+    // Rückweg : ein (von außen) getrenntes Login des Duplikats wird aus der Sicherung wieder verknüpft —
+    // ein Login des Ziels, das nach dem Lauf getrennt wurde, bleibt getrennt.
+    await db.query(`update public.profiles set mitarbeiter_uuid = null where id in ($1, $2)`, [LOGIN6, LOGIN7]);
     const rw = await rueckweg({ lesen, schreiben, log, fehler: (...a) => log(a.join(" ")), schluessel: h.schluessel, ja: true });
     expect(rw.exit).toBe(0);
     expect(rw.login).toBe(1);
     expect(rw.zurueck).toBe(1);
     expect(await profil()).toBe(DUP6);
+    expect(await n(`select count(*)::int n from public.profiles where id = $1 and mitarbeiter_uuid is null`, [LOGIN7])).toBe(1);
     expect(await n(`select count(*)::int n from public.bank_nur_katalog where wer = $1`, [DUP6])).toBe(1);
   });
 
   it("⑧ Ausgabe ohne ids und Namen", () => {
     const t = zeilen.join("\n");
-    for (const x of [AKTIV, DUP, AKTIV2, BEIDE_AKTIV, LOGIN, ZIEL3, DUP3, ZIEL4, DUP4, ZIEL5, DUP5, ZIEL6, DUP6, LOGIN6, ...NAMEN, "erfunden@", "erfunden6@"]) expect(t).not.toContain(x);
+    for (const x of [AKTIV, DUP, AKTIV2, BEIDE_AKTIV, LOGIN, ZIEL3, DUP3, ZIEL4, DUP4, ZIEL5, DUP5, ZIEL6, DUP6, LOGIN6, LOGIN7, ...NAMEN, "erfunden@", "erfunden6@", "erfunden7@"]) expect(t).not.toContain(x);
   });
 
   it("Paare : Datei/Argument, nur uuids, kein Paar mit sich selbst", () => {

@@ -304,10 +304,12 @@ begin
       where (f->>'id')::uuid = m.id and f->>'deleted_at' is null)
       and m.id in (select (x->>'dup')::uuid from jsonb_array_elements(s.inhalt->'paare') x);
   get diagnostics n_fi = row_count;
-  -- Ein getrenntes Login (profiles.mitarbeiter_uuid null) aus der Sicherung zurückschreiben.
+  -- Ein getrenntes Login (profiles.mitarbeiter_uuid null) aus der Sicherung zurückschreiben —
+  -- nur Logins, die auf ein DUPLIKAT zeigten ; ein Login des Ziels bleibt, wie es heute ist.
   update public.profiles p set mitarbeiter_uuid = (z->>'mitarbeiter_uuid')::uuid
     from jsonb_array_elements(coalesce(s.inhalt->'zeilen'->'public.profiles.mitarbeiter_uuid', '[]'::jsonb)) z
-    where p.id = (z->>'id')::uuid and p.mitarbeiter_uuid is null and z->>'mitarbeiter_uuid' is not null;
+    where p.id = (z->>'id')::uuid and p.mitarbeiter_uuid is null
+      and z->>'mitarbeiter_uuid' in (select x->>'dup' from jsonb_array_elements(s.inhalt->'paare') x);
   get diagnostics n_lo = row_count;
   update public.sicherungen set verwendet_am = coalesce(verwendet_am, now()),
     inhalt = inhalt || jsonb_build_object('rueckweg', coalesce(inhalt->'rueckweg', '[]'::jsonb)
@@ -412,9 +414,11 @@ export async function zusammenfuehren({ lesen, schreiben, paare, ja = false, abl
       : [];
     // Befund 2 K3-PRÜFER-B : nur eine echte Sicherung zählt — welt 'real', mit Inhalt oder Datei.
     alter = await lesen(`select extract(epoch from now() - erstellt_am) / 3600 as h, art::text as art, coalesce(quelle, '-') as quelle
-      from public.sicherungen
-      where coalesce(quelle, '') <> ${lit(QUELLE)} and welt = 'real'
-        and (datei_id is not null or (jsonb_typeof(inhalt) = 'object' and inhalt <> '{}'::jsonb) or (jsonb_typeof(inhalt) = 'array' and jsonb_array_length(inhalt) > 0))
+      from public.sicherungen s
+      where coalesce(s.quelle, '') <> ${lit(QUELLE)} and s.welt = 'real'
+        and (s.datei_id is not null or (jsonb_typeof(s.inhalt) = 'object' and s.inhalt <> '{}'::jsonb) or (jsonb_typeof(s.inhalt) = 'array' and jsonb_array_length(s.inhalt) > 0)
+          -- der Tabellen-Weg der App (backup.js tabellenFotografieren) : inhalt {} und die Tabellen in sicherung_tabellen
+          or (to_regclass('public.sicherung_tabellen') is not null and exists (select 1 from public.sicherung_tabellen t where t.sicherung_id = s.id)))
       order by erstellt_am desc limit 1`);
   } catch (e) {
     fehler("Lesefehler — nichts geschrieben :", kurz(e));
