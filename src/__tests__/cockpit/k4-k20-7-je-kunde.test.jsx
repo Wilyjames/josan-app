@@ -185,4 +185,118 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     expect(html2, "die Sortierung nennt « Kunde »").toContain("Kunde (A–Z)");
     expect(reihe(html2)).toEqual(["Alpha Bau", "Beispiel GmbH", "Muster AG", "ohne Kunde"]);
   });
+
+  // ----------------------------------------------------------------
+  //  ⑦ (m2) DIE ZWEITE SORTIERSTUFE. Zwei Kunden mit demselben Gewinn
+  //  stehen nicht zufällig : die Gruppen werden zuerst alphabetisch
+  //  gebildet (« ohne Kunde » zuletzt), dann nach der Kennzahl des
+  //  Reiters sortiert. Weil die Sortierung stabil ist, bleibt bei
+  //  Gleichstand die alphabetische Ordnung stehen. Diese Lücke hat
+  //  K1-PRÜFER-N benannt (ROT 6530199423, m2).
+  // ----------------------------------------------------------------
+  it("⑦ bei gleicher Kennzahl entscheidet die zweite Stufe : Kunde A–Z, « ohne Kunde » zuletzt", () => {
+    //  Drei Gruppen, dieselbe Zahl in JEDER Kennzahl : nur die zweite
+    //  Stufe kann sie noch ordnen.
+    const gleich = [
+      zeile("Werk Zeta", "Zeta AG", 1000, { lohn: 400 }),
+      zeile("Werk Alpha", "Alpha AG", 1000, { lohn: 400 }),
+      zeile("Werk Namenlos", "", 1000, { lohn: 400 }),
+    ];
+    const reihe = (sortBy) => logic.rentabilitaetJeKunde(gleich, { sortBy }).gruppen.map((g) => g.label);
+    const erwartet = ["Alpha AG", "Zeta AG", "ohne Kunde"];
+    for (const sortBy of ["gewinn", "erloes", "kosten", "marge", "kunde", "name"]) {
+      expect(reihe(sortBy), `Gleichstand bei « ${sortBy} »`).toEqual(erwartet);
+    }
+    //  Und die zweite Stufe entscheidet NUR bei Gleichstand : ein höherer
+    //  Gewinn schlägt das Alphabet.
+    const ungleich = [
+      zeile("Werk Zeta", "Zeta AG", 2000, { lohn: 100 }),
+      zeile("Werk Alpha", "Alpha AG", 1000, { lohn: 900 }),
+    ];
+    expect(logic.rentabilitaetJeKunde(ungleich, { sortBy: "gewinn" }).gruppen.map((g) => g.label),
+      "Defizit zuerst, nicht A–Z").toEqual(["Alpha AG", "Zeta AG"]);
+    expect(logic.rentabilitaetJeKunde(ungleich, { sortBy: "erloes" }).gruppen.map((g) => g.label),
+      "größter Erlös zuerst, nicht A–Z").toEqual(["Zeta AG", "Alpha AG"]);
+
+    //  Eine Gruppe ohne Erlös hat KEINE Marge (null, nicht 0) und steht in
+    //  der Marge-Sortierung hinten — « absent ≠ vide », auch beim Sortieren.
+    const ohneErloes = [
+      zeile("Kosten ohne Erlös", "Null KG", 0, { lohn: 50 }),
+      zeile("Mit Erlös", "Alpha AG", 1000, { lohn: 400 }),
+    ];
+    const mitMarge = logic.rentabilitaetJeKunde(ohneErloes, { sortBy: "marge" }).gruppen;
+    expect(mitMarge.find((g) => g.kunde === "Null KG").marge).toBe(null);
+    expect(mitMarge.map((g) => g.label)).toEqual(["Alpha AG", "Null KG"]);
+
+    //  Reine Funktion : die Eingabe bleibt unberührt.
+    expect(gleich.map((r) => r.baustelle)).toEqual(["Werk Zeta", "Werk Alpha", "Werk Namenlos"]);
+  });
+
+  // ----------------------------------------------------------------
+  //  ⑧ (m3) UNBEKANNTER LOHN. Null ist ein Betrag, keine Absenz. Steht
+  //  dem Profil die Lohnrechnung nicht zur Verfügung, zeigt die Spalte
+  //  « ? » und die davon berührten Kosten tragen « * » — in der
+  //  Auswertung je Kunde genauso wie in der Tabelle je Baustelle.
+  //  Drei Zustände, nicht zwei : selbst rechnen · ein Aggregat lesen ·
+  //  nichts haben. Zweite Lücke aus dem ROT von K1-PRÜFER-N (m3).
+  // ----------------------------------------------------------------
+  it("⑧ ohne Lohndaten zeigt die Auswertung je Kunde « ? » und markiert die Kosten", () => {
+    const summe = Object.fromEntries(KENNZAHLEN.map((f) => [f, summeCt(ZEILEN, f) / 100]));
+    const res = {
+      zeilen: ZEILEN, summe: { ...summe, marge: null, defizitaer: 1, erloesFehlt: 1, anzahlBaustellen: ZEILEN.length, seaue: [] },
+      pauschal: { gesamt: 0, verteilt: 0, carburant: 0, kosten: 0, nichtUmgelegt: 0, anzahlBaustellen: 0, basen: {} },
+      periode: "monat", ankerKey: "2026-10", sortBy: "gewinn",
+    };
+    const ctxMit = (rentab) => ({
+      rentab: { res, geld: null, ...rentab }, periode: "monat", anker: "2026-10-15",
+      setPeriode: () => {}, setAnker: () => {}, sortBy: "gewinn", setSortBy: () => {},
+      fin: null, setFin: null, rechnreg: null, toast: null, data: {}, fuelwk: {}, ist: null,
+      st: { alleKosten: [], zuordnungen: {}, einstellungen: {}, echterKraftstoff: null },
+    });
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const rendern = (c) => renderToStaticMarkup(createElement(QueryClientProvider, { client: qc },
+      createElement(RentabilitaetTab, { ctx: c, goto: () => {} })));
+    //  Der Abschnitt je Kunde, und darin die Zeile eines Kunden mit Lohn.
+    const jeKunde = (html) => html.slice(html.indexOf('data-testid="renta-je-kunde"'));
+    const zeileVon = (html, kunde) => {
+      const t = jeKunde(html);
+      const i = t.indexOf(">" + kunde + "<");
+      expect(i, `die Zeile « ${kunde} » steht im Abschnitt je Kunde`).toBeGreaterThan(-1);
+      return t.slice(i, t.indexOf("</tr>", i));
+    };
+    const zelle = (zeileHtml, lbl) => {
+      const m = new RegExp('data-lbl="' + lbl + '"[^>]*>([^<]*)<').exec(zeileHtml);
+      expect(m, `die Spalte « ${lbl} »`).not.toBe(null);
+      return m[1];
+    };
+
+    //  (1) NICHTS DA : die Spalte schweigt.
+    const stumm = rendern(ctxMit({ lohnDatenFehlen: true, ausAgregat: false }));
+    const zMuster = zeileVon(stumm, "Muster AG");
+    expect(zelle(zMuster, "Lohn"), "unbekannt, nicht null").toBe("?");
+    expect(zelle(zMuster, "Lohn")).not.toContain("€");
+    expect(zelle(zMuster, "Kosten"), "die Kosten sagen, dass etwas fehlt").toContain("*");
+    expect(zelle(zMuster, "Kosten")).toContain("1514,03 €");
+    expect(zelle(zMuster, "Erlös"), "der Erlös bleibt, er hängt nicht am Lohn").toBe("3000,30 €");
+    //  Auch « ohne Kunde » schweigt — die Regel gilt für jede Zeile.
+    expect(zelle(zeileVon(stumm, "ohne Kunde"), "Lohn")).toBe("?");
+    //  Und der Schirm sagt WARUM, einmal und groß.
+    expect(stumm, "der Hinweis über der Tabelle").toContain('data-testid="renta-ohne-lohn"');
+
+    //  (2) EIN AGGREGAT GELESEN : der Wert ist da, also steht er da.
+    const ausAgregat = rendern(ctxMit({ lohnDatenFehlen: true, ausAgregat: true }));
+    expect(zelle(zeileVon(ausAgregat, "Muster AG"), "Lohn"), "aus dem Aggregat gelesen").toBe("1300,30 €");
+    expect(zelle(zeileVon(ausAgregat, "Muster AG"), "Kosten")).not.toContain("*");
+
+    //  (3) SELBST GERECHNET : nichts zu sagen.
+    const selbst = rendern(ctxMit({ lohnDatenFehlen: false, ausAgregat: false }));
+    expect(zelle(zeileVon(selbst, "Muster AG"), "Lohn")).toBe("1300,30 €");
+    expect(zelle(zeileVon(selbst, "Muster AG"), "Kosten")).not.toContain("*");
+    expect(selbst, "kein Hinweis, wenn nichts fehlt").not.toContain('data-testid="renta-ohne-lohn"');
+
+    //  Die Tabelle je Baustelle und die Auswertung je Kunde sagen dasselbe:
+    //  ein Schirm, eine Sprache.
+    const jeBaustelle = stumm.slice(0, stumm.indexOf('data-testid="renta-je-kunde"'));
+    expect(jeBaustelle, "auch je Baustelle schweigt die Spalte").toMatch(/data-lbl="Lohn"[^>]*>\?</);
+  });
 });
