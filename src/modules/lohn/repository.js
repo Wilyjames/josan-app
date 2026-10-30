@@ -514,7 +514,7 @@ const _lohnRepositoryRoh = {
     let vw;
     try {
       const { verwaltungRepository } = await import("../verwaltung/repository.js");
-      vw = await verwaltungRepository.uebersicht();
+      vw = await verwaltungUebersichtGeteilt(verwaltungRepository);   // 15-M2 (W2-e) : le cache de l'écran, pas une relecture par clic
     } catch (e) { console.warn("[lohn-freigabe] Dokumente unlesbar", e); return null; }
     const docs = ((vw && vw.maDokumente) || [])
       .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
@@ -1056,4 +1056,19 @@ export function seedeDemoLohn(jetztD = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["lohn"] });
     queryClient.invalidateQueries({ queryKey: LOHN_KLAERUNG_QK });
   } catch { /* hors React */ }
+}
+
+// ============================================================
+//  30.10.2026 · W2-e LOHN-MONATSENDE, AUDIT 15-M2 — « JEDE FREIGABE LÄDT DIE
+//  GESAMTE VERWALTUNGS-ÜBERSICHT NEU ». La Dokument-Sperre lit l'Übersicht par
+//  la clé que l'écran tient déjà (`["verwaltung","uebersicht"]`, W2 P12 :
+//  useVerwaltung, LohnBereich Q_VERWALTUNG) : une donnée fraîche de moins de
+//  30 s se reprend, une écriture locale (useVerwaltung → invalidateQueries) la
+//  rend périmée, et la lecture suivante repart au magasin. Même staleTime que
+//  l'écran (30 s). Banc : __tests__/k3-lohn-monatsende-m2-m4-m6.test.js
+// ============================================================
+export const VERWALTUNG_FRISCH_MS = 30000;
+async function verwaltungUebersichtGeteilt(repo) {
+  return queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"],
+    queryFn: () => repo.uebersicht(), staleTime: VERWALTUNG_FRISCH_MS });
 }

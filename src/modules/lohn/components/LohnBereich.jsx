@@ -123,7 +123,7 @@ import {
   // a REJOINT la porte qui la consomme : elle doit connaître, comme la paie,
   // celui qui vient de partir. Voir `logic.js#lohnFreigabeId`.
   lohnFreigabeId,
-} from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js";
+} from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js"; import { konstatOffenJeName } from "../logic.js"; import { konstatRueckfrage, konstatZaehlerText } from "../monatsende.js";   // 15-M6 (W2-e)
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -465,7 +465,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const res = useMemo(
     () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund, sonderfaelle }),
     [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa, befund, sonderfaelle]
-  ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche }), [einsaetze, mk, fremdJeWoche]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
+  ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const konstatJeName = useMemo(() => konstatOffenJeName({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); /* 15-M6 : la même porte, par homme */ const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche }), [einsaetze, mk, fremdJeWoche]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
   // CORRECTION 08.08 : `offeneIstZeiten` n'était alimenté PAR PERSONNE. Le
@@ -809,7 +809,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       gefahr: true,
       okLabel: tt("Lohn freigeben"),
     });
-    if (!ja) return;
+    if (!ja) return; { const kf = konstatRueckfrage(name, konstatJeName[namensSchluessel(name)]); if (kf && !(await frage(kf))) return; }   // 15-M6 (W2-e) : zweite Rückfrage, solange Schichten auf ihr Konstat warten
     try {
       // 06.09.2026 — LE MOIS CALCULÉ VOYAGE AVEC LE GESTE. La cinquième garde
       // de la porte (`ohneSatzSperre`) demande le bloqueur `ohneSatz` du
@@ -1227,7 +1227,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                 <tbody>
                   {gezeigteZeilen.map((A) => (
                     <FragmentRow key={A.name} A={A} offen={!!open[A.name]} kats={katsJeMa.get(namensSchluessel(A.name))}
-                      sd={sd}
+                      sd={sd} konstatOffen={konstatJeName[namensSchluessel(A.name)] || 0} onKonstat={onZiel ? () => onZiel({ view: "durchfuehrung" }) : null}
                       austritt={austrittsDatum(sd, A.name)}
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name))}
                       dokSperre={sperrGruende(A.name)}
@@ -1315,11 +1315,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 }
 
 function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, frei = false, darfFreigeben = false,
-  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null }) {
+  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null }) {
   return (
     <>
       <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle}>
-        <td className="b">{A.name}
+        <td className="b">{A.name}{konstatZaehlerText(konstatOffen) && <button type="button" className="wchip amber linkbtn" data-anker="lohn.monat-zeile.konstat-offen" style={{ marginLeft: 6 }} title={tt("Zur Durchführung")} onClick={(e) => { e.stopPropagation(); if (onKonstat) onKonstat(); }}>{konstatZaehlerText(konstatOffen)}</button>}
           {/* 04.09.2026, S34 — le marqueur est DISCRET, pas une alarme : la
               ligne se lit, s'exporte et se paie une dernière fois. Ce qu'il
               change, c'est qu'on ne rehausse plus le taux d'un homme parti. */}
