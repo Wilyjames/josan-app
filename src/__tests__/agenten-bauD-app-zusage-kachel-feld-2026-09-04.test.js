@@ -162,8 +162,10 @@ describe("règle (1) — les gestes qui n'avaient AUCUNE question en ont une", (
     const f = fenster(APP, 'titel:tt("Leistungsnachweis entfernen?")', 700);
     expect(f).toContain('wort:tt("LÖSCHEN")');
     expect(f).toMatch(IRREVERSIBEL);
+    // 30.10.2026 · K1-FILEINDEX — ANCRE DÉPLACÉE, PAS DÉSARMÉE : le fichier part
+    // par `dateiEntfernen` (lib/files.js), qui emporte aussi sa ligne d'index.
     expect(f, "la question vient AVANT la destruction du fichier")
-      .toMatch(/\}\)\)return;[\s\S]*?sSet\("file:"/);
+      .toMatch(/\}\)\)return;[\s\S]*?dateiEntfernen\(rec\.fileId\)/);
   });
 
   // A1-39 · dignité : couper l'accès de quelqu'un à la seconde même.
