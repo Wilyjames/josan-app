@@ -75,6 +75,6 @@ describe("17-M3 · « Trotzdem schließen » nur mit Grund", () => {
         erzwungen: true, notiz: "Ist-Zeiten kommen nach", schnappschuss: { offenBeimSchliessen: 2 } });
       expect(r.notiz).toBe("Ist-Zeiten kommen nach");
       expect(r.erzwungen).toBe(true);
-    });
+    }, 60000); // K4-PRÜFER-SG : unter Last > 20 s (Depot-Import kalt)
   });
 });

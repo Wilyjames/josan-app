@@ -53,6 +53,20 @@ describe("17-H1 ① die Entscheidung", () => {
     expect(konditionFuerFeld("x1", "zusatz:150")).toEqual({ art: "zusatz", mitarbeiterId: "x1", schluessel: "150" });
     expect(konditionFuerFeld("x1", "100 SI")).toEqual({ art: "fest", mitarbeiterId: "x1", schluessel: "100 SI" });
   });
+  // Nachtrag K4-PRÜFER-SG (#43 6525803777) : die drei Grenzen, die die Bank nicht fing.
+  it("A · eine Version, die HEUTE beginnt, gilt heute → Kondition ab heute (nicht der Grundbestand)", () => {
+    const k = [normKondition({ art: "grundlohn", mitarbeiterId: "x1", wert: 15, gueltigAb: HEUTE })];
+    expect(stundenlohnWeg({ konditionen: k, geschlossen: [], maId: "x1", feld: "std", heute: HEUTE }))
+      .toEqual({ weg: "kondition", gueltigAb: HEUTE });
+  });
+  it("B · Jahreswechsel : Dezember geschlossen → gültig ab dem 1. Januar des Folgejahres", () => {
+    expect(stundenlohnWeg({ konditionen: [], geschlossen: ["2026-12"], maId: "x1", feld: "std", heute: HEUTE }))
+      .toEqual({ weg: "kondition", gueltigAb: "2027-01-01" });
+  });
+  it("C · Büro-Abschluss : jeder Status außer « offen » zählt als geschlossen", () => {
+    expect(geschlosseneMonate({}, { "2026-09": { status: "freigegeben" }, "2026-10": { status: "offen" } })).toEqual(["2026-09"]);
+    expect(geschlosseneMonate({}, { "2026-08": { status: "geschlossen" } })).toEqual(["2026-08"]);
+  });
 });
 
 describe("17-H1 ② Ende zu Ende : der geschlossene September bleibt, wie er gezahlt wurde", () => {
