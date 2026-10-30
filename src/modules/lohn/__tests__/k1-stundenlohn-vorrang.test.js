@@ -3,9 +3,10 @@
 //  « ce qui se fait sur stundenlohn doit überschreiben et ce tableau doit
 //  pouvoir bien le lire »
 //
-//  ① die Lesefunktion `stundensatzAm` : „Stundenlöhne“ (gültig ab) überschreibt die alte Matrix ;
-//  ② die Lohnrechnung (`rateFor` mit Tag, also Lohn, Nachweis, AZK) nimmt den Stundenlohn ;
-//  ③ Rückfall auf die alte Matrix, wenn kein Stundenlohn eingetragen ist ; echte 0 bleibt sichtbar ;
+//  ① die Lesefunktion `stundensatzAm` : „Stundenlöhne“ (gültig ab) überschreibt die alte Matrix,
+//     und sie sagt dasselbe wie die Lohnrechnung ;
+//  ② die Lohnrechnung (`rateFor`/`satzHerkunft`/`grundlohnAm` am Tag : Lohn, Nachweis, AZK) nimmt den Stundenlohn ;
+//  ③ Rückfall auf die alte Matrix, wenn kein Stundenlohn eingetragen ist ; echte 0 markiert ;
 //  ④ ein geschlossener Monat rechnet unverändert ;
 //  ⑤ die Matrix zeigt den Satz nach dem Speichern in „Stundenlöhne“ ohne Neuladen.
 // ============================================================
@@ -26,51 +27,59 @@ const lade = async () => import("../stundensatz.js");
 
 const SA = "150 SA";
 const HELFER = "200 HELFER";
+const SI = "100 SI";
+// die ALTE Matrix (erfundene Testpersonen)
 const SD = () => ({
   mitarbeiter: [{ id: "ma-a", name: "TEST-A" }, { id: "ma-b", name: "TEST-B" }, { id: "ma-c", name: "TEST-C" }],
-  // die ALTE Matrix : ma-a hat eine alte „0“ unter SA und 14 unter HELFER
-  loehne: { "ma-a": { std: 15, [SA]: 0, [HELFER]: 14 }, "ma-b": { std: 16, [SA]: 18 }, "ma-c": { std: 15, [HELFER]: 0 } },
+  loehne: { "ma-a": { std: 15, [SI]: 19.5 }, "ma-b": { std: 16, [SA]: 18 }, "ma-c": { std: 15, [HELFER]: 0 } },
   funktionsZusaetze: { 150: 1 },
 });
-// „Stundenlöhne“ : Grundlohn 17 für ma-a ab 01.09.2026 (September ist geschlossen)
-const K = [{ id: "k-a", mitarbeiterId: "ma-a", art: "grundlohn", wert: 17, gueltigAb: "2026-09-01" }];
+// „Stundenlöhne“ : ma-a Grundlohn 17 ab 01.10. und fester Satz SI 21 ab 01.10. ; September geschlossen
+const K = [
+  { id: "k-a", mitarbeiterId: "ma-a", art: "grundlohn", wert: 17, gueltigAb: "2026-10-01" },
+  { id: "k-a-si", mitarbeiterId: "ma-a", art: "fest", schluessel: SI, wert: 21, gueltigAb: "2026-10-01" },
+];
 
 beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; setActiveLang("de"); queryClient.clear(); konditionenAnwenden([]); });
 afterEach(() => { konditionenAnwenden([]); });
 
-describe("① stundensatzAm — Stundenlohn überschreibt die alte Matrix", () => {
-  it("ein datierter Grundlohn schlägt die alte „0“ und den alten festen Satz", async () => {
+describe("① stundensatzAm — Stundenlohn überschreibt die alte Matrix, wie die Lohnrechnung", () => {
+  it("Std., geerbte Funktion und fester Satz kommen aus „Stundenlöhne“", async () => {
     const { stundensatzAm } = await lade();
-    const s = stundensatzAm(SD(), "ma-a", SA, "2026-10-15", K);
-    expect(s.satz).toBe(18);                 // 17 + Zusatz 150 (1)
-    expect(s.quelle).toBe("stundenlohn");
-    expect(s.geerbt).toBe(true);
-    expect(s.alt).toBe(0);
-    expect(s.ueberschreibt).toBe(true);
-    expect(stundensatzAm(SD(), "ma-a", HELFER, "2026-10-15", K).satz).toBe(17);
-    expect(stundensatzAm(SD(), "ma-a", "std", "2026-10-15", K)).toMatchObject({ satz: 17, quelle: "stundenlohn", alt: 15 });
+    expect(stundensatzAm(SD(), "ma-a", "std", "2026-10-15", K)).toMatchObject({ satz: 17, quelle: "stundenlohn", alt: 15, ueberschreibt: true });
+    expect(stundensatzAm(SD(), "ma-a", SA, "2026-10-15", K)).toMatchObject({ satz: 18, quelle: "stundenlohn", geerbt: true, ueberschreibt: false });
+    expect(stundensatzAm(SD(), "ma-a", SI, "2026-10-15", K)).toMatchObject({ satz: 21, quelle: "stundenlohn", alt: 19.5, ueberschreibt: true });
+    konditionenAnwenden(K);
+    for (const f of ["std", SA, SI, HELFER]) {
+      const ref = f === "std" ? grundlohnAm(SD(), "ma-a", "2026-10-15") : rateFor(SD(), "ma-a", f, "2026-10-15");
+      expect(stundensatzAm(SD(), "ma-a", f, "2026-10-15").satz, `${f} : Anzeige = Lohnrechnung`).toBe(ref);
+    }
   });
   it("die Abweichungsliste nennt Mitarbeiter, Funktion, alt → Stundenlohn (nur lesend)", async () => {
     const { stundenlohnAbweichungen } = await lade();
     const sd = SD();
     const vorher = JSON.stringify(sd);
-    const l = stundenlohnAbweichungen(sd, [SA, HELFER], "2026-10-15", K);
-    expect(l).toEqual([
-      { maId: "ma-a", name: "TEST-A", funktion: "Std.", alt: 15, neu: 17, gueltigAb: "2026-09-01" },
-      { maId: "ma-a", name: "TEST-A", funktion: SA, alt: 0, neu: 18, gueltigAb: "2026-09-01" },
-      { maId: "ma-a", name: "TEST-A", funktion: HELFER, alt: 14, neu: 17, gueltigAb: "2026-09-01" },
+    expect(stundenlohnAbweichungen(sd, [SI, SA, HELFER], "2026-10-15", K)).toEqual([
+      { art: "ueberschrieben", maId: "ma-a", name: "TEST-A", funktion: "Std.", alt: 15, neu: 17, gueltigAb: "2026-10-01" },
+      { art: "ueberschrieben", maId: "ma-a", name: "TEST-A", funktion: SI, alt: 19.5, neu: 21, gueltigAb: "2026-10-01" },
+    ]);
+    // ein eigener fester Satz OHNE Stundenlohn für die Funktion bleibt — und wird genannt
+    const K2 = [K[0]];
+    expect(stundenlohnAbweichungen(sd, [SI], "2026-10-15", K2)).toEqual([
+      { art: "ueberschrieben", maId: "ma-a", name: "TEST-A", funktion: "Std.", alt: 15, neu: 17, gueltigAb: "2026-10-01" },
+      { art: "bleibt", maId: "ma-a", name: "TEST-A", funktion: SI, alt: 19.5, neu: 17, gueltigAb: "2026-10-01" },
     ]);
     expect(JSON.stringify(sd)).toBe(vorher);
   });
 });
 
-describe("② die Lohnrechnung nimmt den Stundenlohn", () => {
-  it("rateFor/satzHerkunft am Tag (Lohn-Monat, Nachweis, DATEV) : 18 statt der alten 0", () => {
+describe("② die Lohnrechnung nimmt den Stundenlohn (Lohn-Monat, Nachweis, DATEV, AZK-Grundlohn)", () => {
+  it("am Tag der Zeile : Grundlohn 17, SA 17+1, SI 21", () => {
     konditionenAnwenden(K);
+    expect(grundlohnAm(SD(), "ma-a", "2026-10-15")).toBe(17);
     expect(rateFor(SD(), "ma-a", SA, "2026-10-15")).toBe(18);
-    expect(rateFor(SD(), "ma-a", HELFER, "2026-10-15")).toBe(17);
+    expect(rateFor(SD(), "ma-a", SI, "2026-10-15")).toBe(21);
     expect(satzHerkunft(SD(), "ma-a", SA, "2026-10-15")).toMatchObject({ satz: 18, art: "zusammengesetzt", grund: 17 });
-    expect(grundlohnAm(SD(), "ma-a", "2026-10-15")).toBe(17);   // AZK/Nachweis-Grundlohn
   });
 });
 
@@ -88,15 +97,17 @@ describe("③ Rückfall auf die alte Matrix ohne Eintrag", () => {
 });
 
 describe("④ ein geschlossener Monat rechnet unverändert", () => {
-  it("September (geschlossen, vor dem Stichtag) : die alte 0 bleibt ; Oktober (offen) : der Stundenlohn", async () => {
-    const { stundenlohnVorrangMonate, STUNDENLOHN_VORRANG_AB } = await lade();
+  it("September (vor dem Gültig-ab) : die alte Matrix, in Rechnung UND Anzeige", async () => {
+    const { stundensatzAm } = await lade();
     konditionenAnwenden(K);
-    expect(STUNDENLOHN_VORRANG_AB).toBe("2026-10-01");
-    expect(rateFor(SD(), "ma-a", SA, "2026-09-15")).toBe(0);
-    expect(rateFor(SD(), "ma-a", SA, "2026-10-15")).toBe(18);
-    const m = stundenlohnVorrangMonate({ sd: SD(), funktionen: [SA, HELFER], monate: ["2026-09", "2026-10", "2026-11"],
-      geschlossen: ["2026-09"], konditionen: K });
-    expect(m).toEqual({ offen: ["2026-10", "2026-11"], geschlossenGeschuetzt: ["2026-09"], geschlossenGetroffen: [] });
+    expect(rateFor(SD(), "ma-a", SI, "2026-09-15")).toBe(19.5);
+    expect(grundlohnAm(SD(), "ma-a", "2026-09-15")).toBe(15);
+    expect(stundensatzAm(SD(), "ma-a", SI, "2026-09-15", K)).toMatchObject({ satz: 19.5, quelle: "matrix" });
+    expect(stundensatzAm(SD(), "ma-a", "std", "2026-09-15", K)).toMatchObject({ satz: 15, quelle: "matrix" });
+  });
+  it("die Lohnrechnung ist nicht angefasst : lib/lohn.js und konditionen.js tragen den Auftrag nicht", () => {
+    expect(lies("../../../lib/lohn.js")).not.toContain("K1-LOHN-STUNDENLOHN");
+    expect(lies("../konditionen.js")).not.toContain("K1-LOHN-STUNDENLOHN");
   });
 });
 
@@ -110,12 +121,14 @@ describe("⑤ die Matrix zeigt den Satz nach dem Speichern, ohne Neuladen", () =
     const vorher = zeig();
     expect(vorher).toMatch(/data-lbl="150 SA" title="[^"]*" data-quelle="matrix">18</);
     // „Stundenlöhne“ speichert (state:lohnkonditionen) und invalidiert LOHN_KONDITIONEN_QK
-    await sSet(LOHN_KONDITIONEN_KEY, [{ id: "k-b", mitarbeiterId: "ma-b", art: "grundlohn", wert: 20, gueltigAb: "2026-10-01" }]);
+    await sSet(LOHN_KONDITIONEN_KEY, [{ id: "k-b", mitarbeiterId: "ma-b", art: "fest", schluessel: SA, wert: 20, gueltigAb: "2026-10-01" },
+      { id: "k-b2", mitarbeiterId: "ma-b", art: "grundlohn", wert: 19, gueltigAb: "2026-10-01" }]);
     await queryClient.invalidateQueries({ queryKey: LOHN_KONDITIONEN_QK });
     await queryClient.refetchQueries({ queryKey: LOHN_KONDITIONEN_QK });
     const nachher = zeig();
-    expect(nachher).toMatch(/data-lbl="150 SA" title="[^"]*" data-quelle="stundenlohn">21 \(Std\.\)</);
-    expect(nachher).toMatch(/data-lbl="Std\." title="[^"]*" data-quelle="stundenlohn">20</);
+    expect(nachher).toMatch(/data-lbl="150 SA" title="[^"]*" data-quelle="stundenlohn">20</);
+    expect(nachher).toMatch(/data-lbl="Std\." title="[^"]*" data-quelle="stundenlohn">19</);
+    expect(nachher).toMatch(/data-lbl="200 HELFER" title="[^"]*" data-quelle="stundenlohn">19 \(Std\.\)</);
   });
   it("Konditionen montiert die Matrix aus `matrixZelle`, nicht mehr `sd.loehne` roh", () => {
     const LB = lies("../components/LohnBereich.jsx");

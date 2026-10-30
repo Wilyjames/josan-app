@@ -12,19 +12,18 @@
 //    „Stundenlöhne“ invalidiert ihn (KonditionenGueltigAb) → die Matrix
 //    rechnet neu, ohne Neuladen. Der Grundbestand kommt über `sd` (dasselbe
 //    `data.stammdaten`, das die Tabelle „Stundenlöhne“ schreibt).
-//  · `StundensatzAbweichungen` : nur lesend, wo „Stundenlöhne“ die alte
-//    Matrix überschreibt, und welche Monate das ändert. Kein Knopf, der
-//    Daten schreibt.
+//  · `StundensatzAbweichungen` : nur lesend, wo „Stundenlöhne“ einen eigenen
+//    Wert der alten Matrix überschreibt, und wo ein eigener fester Satz der
+//    alten Matrix weiter gilt. Kein Knopf, der Daten schreibt.
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { sGet } from "../../../lib/storage.js";
 import { FUNKTIONEN } from "../../../lib/woche.js";
 import { lohnRepository, LOHN_KONDITIONEN_QK } from "../repository.js";
-import { konditionenAngewandt, konditionenNorm } from "../konditionen.js";
-import { matrixZelle, stundenlohnAbweichungen, stundenlohnVorrangMonate, STUNDENLOHN_VORRANG_AB } from "../stundensatz.js";
+import { konditionenAngewandt } from "../konditionen.js";
+import { matrixZelle, stundenlohnAbweichungen } from "../stundensatz.js";
 
 const heute = () => heuteIso();
 
@@ -61,43 +60,24 @@ export default function StundensatzMatrix({ sd, funktionenVonMa = null, datum = 
       })}</tbody></table></div>);
 }
 
-/** Die Abweichungen alte Matrix → Stundenlöhne, nur lesend, mit den Monaten,
- *  die der Vorrang ändert. Leer, wenn es keine gibt. */
+/** Die Abweichungen alte Matrix ↔ „Stundenlöhne“, nur lesend. Leer, wenn es
+ *  keine gibt. Kein Knopf : hier wird nichts geändert. */
 export function StundensatzAbweichungen({ sd, datum = null }) {
   const konditionen = useStundenlohnKonditionen();
   const tag = datum || heute();
-  const zuQ = useQuery({ queryKey: ["lohn", "stundenlohn-vorrang", "abschluesse"],
-    queryFn: async () => ({ bau: await sGet("state:monatsabschluss", {}), buero: await sGet("state:bueroabschluss", {}) }) });
   const liste = useMemo(() => stundenlohnAbweichungen(sd, FUNKTIONEN, tag, konditionen), [sd, tag, konditionen]);
-  const monate = useMemo(() => {
-    if (!zuQ.data) return null;
-    const zu = new Set();
-    for (const [m, r] of Object.entries(zuQ.data.bau || {})) if (r && r.status === "geschlossen") zu.add(m);
-    for (const [m, r] of Object.entries(zuQ.data.buero || {})) if (r && r.status !== "offen") zu.add(m);
-    const ab = konditionenNorm(konditionen).map((k) => k.gueltigAb.slice(0, 7)).sort()[0];
-    if (!ab) return { offen: [], geschlossenGeschuetzt: [], geschlossenGetroffen: [] };
-    const bis = tag.slice(0, 7);
-    const reihe = [];
-    let [j, mo] = ab.split("-").map(Number);
-    while (reihe.length < 240) {
-      const m = `${j}-${String(mo).padStart(2, "0")}`;
-      if (m > bis) break;
-      reihe.push(m);
-      if (mo === 12) { j += 1; mo = 1; } else mo += 1;
-    }
-    return stundenlohnVorrangMonate({ sd, funktionen: FUNKTIONEN, monate: [...reihe, ...zu], geschlossen: [...zu], konditionen });
-  }, [zuQ.data, sd, tag, konditionen]);
   if (!liste.length) return null;
+  const ueber = liste.filter((a) => a.art === "ueberschrieben");
+  const bleibt = liste.filter((a) => a.art === "bleibt");
+  const zeile = (a) => (
+    <li key={`${a.art}|${a.maId}|${a.funktion}`}>{a.name} · {a.funktion}: <span className="mono">{zahl(a.alt)} → {zahl(a.neu)}</span>
+      {a.gueltigAb ? <small> ({tt("gültig ab")} {a.gueltigAb})</small> : null}</li>);
   return (
     <div className="hint satz-abweichungen" role="note" data-testid="kond-saetze-abweichungen">
-      <b>{tt("„Stundenlöhne“ überschreibt die alte Matrix")}</b> — {tt("nur lesen, nichts wird geändert")} ({liste.length})
-      <ul className="satz-abw-liste">{liste.map((a) => (
-        <li key={`${a.maId}|${a.funktion}`}>{a.name} · {a.funktion}: <span className="mono">{zahl(a.alt)} → {zahl(a.neu)}</span>
-          {a.gueltigAb ? <small> ({tt("gültig ab")} {a.gueltigAb})</small> : null}</li>))}</ul>
-      {monate && <div className="satz-abw-monate" data-testid="kond-saetze-abweichungen-monate">
-        {tt("Betroffene offene Monate")}: {monate.offen.length ? monate.offen.join(", ") : "—"}
-        {" · "}{tt("Geschlossene Monate bleiben unverändert")} ({tt("vor")} {STUNDENLOHN_VORRANG_AB}): {monate.geschlossenGeschuetzt.length ? monate.geschlossenGeschuetzt.join(", ") : "—"}
-        {monate.geschlossenGetroffen.length ? <b className="satz-null"> · {tt("Geschlossen und betroffen")}: {monate.geschlossenGetroffen.join(", ")}</b> : null}
-      </div>}
+      <b>{tt("Abweichungen alte Matrix ↔ „Stundenlöhne“")}</b> — {tt("nur lesen, nichts wird geändert")}
+      {ueber.length > 0 && <div data-testid="kond-saetze-ueberschrieben">{tt("„Stundenlöhne“ überschreibt (alt → gilt)")} ({ueber.length})
+        <ul className="satz-abw-liste">{ueber.map(zeile)}</ul></div>}
+      {bleibt.length > 0 && <div data-testid="kond-saetze-bleibt">{tt("Eigener fester Satz der alten Matrix gilt weiter — für diese Funktion ist kein Stundenlohn eingetragen (gilt → aus dem Grundlohn)")} ({bleibt.length})
+        <ul className="satz-abw-liste">{bleibt.map(zeile)}</ul></div>}
     </div>);
 }
