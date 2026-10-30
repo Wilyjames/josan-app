@@ -19,14 +19,18 @@ Köpfe per `git ls-remote origin` am **2026-10-30 18:35Z**. Jeder der 106 Zweige
 |---|---|
 | Train r363.3 | 32 |
 | Train r363.4 | 3 |
-| wartet auf Urteil | 48 |
-| FEHLER n | 16 |
+| wartet auf Urteil | 54 |
+| FEHLER n | 10 |
 | überholt durch | 6 |
 | gesperrt (Inhaber-Entscheid, Zweig bleibt erhalten) | 1 |
 | verworfen | 0 |
 | **Summe** | **106** |
 
-**Davon stecken 34 belegt im Train r363.3m `99a552090`** (`--is-ancestor` ✓, 19:12Z, von K3-TRAIN-2 Zeile für Zeile gegengelesen: 6531480105): **alle 32** Zeilen „Train r363.3" und 2 der 6 „überholt" (`cockpit-k29-ma-lesefehler`, `d2-egress-messung` — ihr Inhalt ist damit doppelt gesichert). **Draußen und train-reif sind drei:** `fix/koll-rest` `ccf32e92b` (Migration `099650`), `fix/k3-waechter-server` `a1bd382c7` und — neu seit 19:06Z — `fix/rechte-zurueck-27-10` `26a405648` mit **13 Inhaber-Punkten**. Sie stehen bei K3-TRAIN-2 als erste auf der r363.4-Liste; die 8 Shards laufen seit 19:13Z auf `99a552090`, und nach Regel 6531064708 kommt ein Zweig nur dazu, „solange die Shards nicht laufen".
+**Davon stecken 34 belegt im Train r363.3m `4fffe6225`** (`--is-ancestor` ✓, 19:48Z; der Kopf war um 19:12Z `99a552090`, dann `e3a055abb`, jetzt `4fffe6225` — 61 Merge-Commits, einer neutralisiert, **49 Zweige wirksam**, 6531870873): **alle 32** Zeilen „Train r363.3" und 2 der 6 „überholt" (`cockpit-k29-ma-lesefehler`, `d2-egress-messung` — ihr Inhalt ist damit doppelt gesichert). Die neuen Train-Commits haben **keinen** weiteren der 106 hinzugefügt.
+
+**Ein Zweig ist aus dem Train herausrevertiert worden:** `fix/abwesenheit-liste` `5bd24e979` (Merge-Revert `939624bcd`), weil `wortlaut-459-keine-nativen-listen` auf dem Zweig-SHA **allein** rot ist. Er ist jetzt **FEHLER 31** und steht nach R1 unversehrt in der Warteschlange.
+
+**Draußen und train-reif sind drei:** `fix/koll-rest` `ccf32e92b` (Migration `099650`), `fix/k3-waechter-server` `a1bd382c7` und — neu seit 19:42Z — `fix/ma-schutz-mitarbeiter` `fbbecbd60` (Migration `110600`, zwei Konten auf dem **neuen** Kopf). `fix/rechte-zurueck-27-10` war von 19:06Z bis 19:40Z train-reif und ist es nicht mehr: der Kopf steht jetzt auf `825a31b4f`. Nach Regel 6531064708 kommt ein Zweig nur dazu, „solange die Shards nicht laufen".
 
 **r363.3 trägt jetzt vier Migrationen**, aufsteigend `099520` → `099850` → `120500` → `121300`. Die Einordnung „r363.3 = alles ohne Migration" gilt nicht mehr: K3-TRAIN-2 hat die Welle 2 in r363.3 gebaut, weil die Übergabe K1-TRAIN 6530272621 sie ausdrücklich für r363.3m führt (Offenlegung 6531480105, `db-manifest.mjs vergleich` rc 0). Fünf Zeilen sind deshalb von „Train r363.4" nach „Train r363.3" umgetragen.
 
@@ -173,3 +177,9 @@ Die 106 sind genau die Zweige aus dem Inventar 6530209903: **`fix/` und `feat/` 
   - **`fix/ma-schutz-mitarbeiter`:** zwei GRÜN aus zwei Konten (K1-PRÜFER-Q 6531401528 · K4-PRÜFER-1 6531059819) liegen auf `9e13ac910`, der Kopf ist seit 19:19Z das Integrations-Delta `fbbecbd60` (Sakra-Merge, 6531533447). Das Delta-Urteil fehlt.
   - **Erste Urteile neu eingetroffen** (zweites Konto fehlt noch): `kv-spiegel-f2-domaenen` GRÜN K3-PRÜFER-V 6531463041 · `quelle-fehlt-notation` GRÜN K3-PRÜFER-V 6531599077 (ausdrücklich als erstes gekennzeichnet) · `k1-offline-plan` GRÜN K3-PRÜFER-XY 6531015830.
   - **Richtigstellung zu `fix/k1-urlaub-jahreswechsel` `b621430c6`:** Die Korrektur von K4-PRÜFER-1 (6531595363) verbucht das K3-Urteil 6531366232 als zweites Konto. Das trifft nicht zu — K4-PRÜFER-1 hat den Zweig in seinen drei Prüfungen nie beurteilt (eigener Endbericht 6531458656: „bleibt offen und braucht noch ein zweites Konto"), und das frühere ROT 6525456155 kam ebenfalls von K3. Es liegt **ein** GRÜN vor, aus K3. Der Zweig ist **nicht** train-reif; es fehlt K1 oder K4.
+- 19:50Z K3-ZUORDNUNG · Takt: 82 neue Kommentare, `ls-remote` neu, Train-Kopf dreimal bewegt (`99a552090` → `e3a055abb` → `4fffe6225`).
+  - **Ein Muster, das sich siebenmal wiederholt hat und das ich jetzt ausdrücklich festhalte:** Ein **„FEHLER n ZU" macht einen Zweig nicht train-reif.** Nach `FEHLER.md` schließt ein Fall mit einem DELTA **und einem** Nachprüfungs-GRÜN — das ist **ein** Konto. Sieben Zeilen sind so von „FEHLER n" auf „wartet auf Urteil" gewandert: FEHLER 5, 7, 12, 13, 18, 21 und 24. Bei FEHLER 7 hatte K1 auf genau diesem SHA sogar **ROT** (6529573891).
+  - **`fix/ma-schutz-mitarbeiter` `fbbecbd60` ist train-reif:** GRÜN K1-PRÜFER-Q 6531801233 · GRÜN K3-PRÜFER-Z 6531929746, letzterer auf Anweisung 6531555500 ausdrücklich auf dem **neuen** Kopf.
+  - **`fix/rechte-zurueck-27-10` ist es nicht mehr:** neuer Kopf `825a31b4f` (ÜBERNAHME K1-RECHTE-27b 6531836147, DELTA 6532005636). Die zwei GRÜN gelten für `26a405648`.
+  - **`fix/signatur-pad-layout` `2ada75234`:** FEHLER 21 ist zu, aber das K3-GRÜN 6525085629 gilt nur für `2552117ad`; der Prüfer schreibt selbst „Damit hat `2ada75234` sein Urteil aus Konto 1". Ein Konto, nicht zwei. Die Deploy-Bedingung (Beleg 360×740) bleibt.
+  - **FEHLER-Nummern nachgetragen:** `feat/erloes-schicht-baustelle` = **FEHLER 30**, `fix/abwesenheit-liste` = **FEHLER 31**. Für `fix/cockpit-k10-korrektur-grund` `1664964ef` ist weiter keine Nummer vergeben (FEHLER 29 betrifft Staging, nicht die 106).
