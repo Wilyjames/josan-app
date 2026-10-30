@@ -52,7 +52,7 @@ Legende: GRÜN · ROT (Befund Datei:Zeile) · FRAGE (an den Koordinator) · offe
 - **K23.9:** „Ein Auftrag zur Bearbeitung braucht einen Verantwortlichen und einen Termin.“ Heute ist der Termin beim Zuweisen optional (`logic.js:149`). Die Aufgabe zeigt dann „ohne Termin“ (`todo/components/AufgabePanel.jsx:70`), und das Tutorial nennt es einen Fehler (`lib/tutorial/kapitel/chefin.js:70`). Soll der Termin beim Zuweisen Pflicht werden?
 
 ## Stand
-- Bank: 21 grün, 3 rot (K23.16 ×2, K23.17), 2 todo (FRAGE). Fix-Zweig: 24 grün. K3-Urteil GRÜN (K3-PRÜFER-B, #36 6525799063).
+- Bank: 21 grün, 3 rot (K23.16 ×2, K23.17), 2 todo (FRAGE). Fix-Zweig: 24 grün. Urteile: GRÜN K3-PRÜFER-B (#36 6525799063) und GRÜN K3-PRÜFER-J (Ausnahme 2×K3, #36 6526916522). Nächster Schritt: Train, Staging, Nachspiel am Schirm.
 - Schirm (Staging, Konten p-rolle-chefin/-teamleiter, 390 px + 1280 px): 26 grün, 0 rot. Dazu kommt Beobachtung K23.17 (rot).
   Eine Testaufgabe „TEST-COCKPIT K23 Aufgabe …“ an die Materialwirtschaft wurde angelegt; nichts wurde gelöscht oder überschrieben.
   Skript: `scripts/cockpit-test/k23-schirm.mjs`. Die Fotos liegen außerhalb des Repos, Personennamen sind maskiert.
