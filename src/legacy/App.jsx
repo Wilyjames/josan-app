@@ -19761,7 +19761,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
             +(payload.grund?` — ${payload.grund}`:""),
           ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));
-      toast(auOhneDatei?tt(krankOhneDateiWort(auOhneDatei.offline)):typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet",auOhneDatei?"warn":undefined);
+      if(auOhneDatei)toast(krankOhneDateiWort(auOhneDatei.offline),"warn");else toast(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet");
     }catch(err){toast(err.message,"err");}};
   const bd=geburtstagHeute(me?.geburtstag);
   const bdId=(bd&&me)?("bday-"+me.id+"-"+new Date().getFullYear()):null;

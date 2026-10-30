@@ -30,7 +30,7 @@ export default function MaAuNachreichen({ antrag, name, setAntraege, toast, nurL
       const tor = await abwesenheitTor.auNachreichen({
         id: antrag.id, fileId, fname: vorbereitet.name, akteur: name, schreibe: setAntraege,
       });
-      if (tor.fehler) { toast && toast(tt(tor.fehler), "warn"); return; }
+      if (tor.fehler) { toast && toast(tor.fehler, "warn"); return; }
       if (!tor.ok) return;   // l'écrivain a déjà dit pourquoi
       logEreignis({
         domaene: "antraege", aktion: "au_nachgereicht", akteur: name, rolle: "mitarbeiter",
@@ -44,11 +44,11 @@ export default function MaAuNachreichen({ antrag, name, setAntraege, toast, nurL
         text: `${antrag.name || "—"} · ${antrag.von || ""}${antrag.bis && antrag.bis !== antrag.von ? " – " + antrag.bis : ""}`,
         ziel: { view: "abwesenheiten" },
       }).catch((e) => console.warn("[au] Glocke", e));
-      toast && toast("📎 " + tt("AU-Bescheinigung nachgereicht"));
+      toast && toast("📎 AU-Bescheinigung nachgereicht");   // le toast se traduit au point de rendu unique (toastText)
     } catch (e) {
       toast && toast(ohneNetz(e)
-        ? tt("Kein Netz — die AU wurde nicht hochgeladen. Bitte später erneut versuchen.")
-        : ((e && e.message) || tt("Datei konnte nicht gespeichert werden")), "err");
+        ? "Kein Netz — die AU wurde nicht hochgeladen. Bitte später erneut versuchen."
+        : ((e && e.message) || "Datei konnte nicht gespeichert werden"), "err");
     } finally {
       laeuft.current = false;
       setBusy(false);

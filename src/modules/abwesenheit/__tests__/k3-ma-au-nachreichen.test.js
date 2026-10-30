@@ -84,7 +84,7 @@ describe("02-H3 · Krankmeldung im Funkloch", () => {
   it("submit : bei Krank geht die Datei durch auDateiSichern, die Meldung wird trotzdem geschrieben", () => {
     const sub = APP.slice(APP.indexOf("const submit=async(typ,payload)=>{"), APP.indexOf("const bd=geburtstagHeute("));
     expect(sub).toMatch(/payload\.fileAtt&&typ==="krank"\)\{const au=await auDateiSichern\(/);
-    expect(sub).toMatch(/krankOhneDateiWort\(auOhneDatei\.offline\)/);
+    expect(sub).toMatch(/if\(auOhneDatei\)toast\(krankOhneDateiWort\(auOhneDatei\.offline\),"warn"\);else toast\(/);
     // l'écriture du Antrag (abwesenheitTor.erfassen) reste APRÈS la pièce, sans dépendre d'elle
     expect(sub.indexOf("auDateiSichern")).toBeLessThan(sub.indexOf("abwesenheitTor.erfassen"));
   });
