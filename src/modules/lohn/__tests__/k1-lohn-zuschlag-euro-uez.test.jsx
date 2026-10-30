@@ -102,14 +102,16 @@ describe("② BEFUND : die Prod-Regel « ÜZ » (Wochentag Mo–So, 25 %) zahlt 
 
 describe("③ ÜZ = nach 8 h : die Umwandlung ab Datum", () => {
   const i = SD_PROD.zuschlaege.regeln.findIndex((r) => r.id === UEZ_PROD.id);
-  const { sd } = Z.uezNach8hUmwandeln(SD_PROD, i, { gueltigAb: "2026-11-01" });
+  const neuSd = () => Z.uezNach8hUmwandeln(SD_PROD, i, { gueltigAb: "2026-11-01" }).sd;   // in jedem it : ein Befund = ein Rot
   it("10 h Tag → 2 h ÜZ, 8 h Tag → 0", () => {
+    const sd = neuSd();
     const z10 = posten(sd, { von: "06:00", bis: "16:00", net: 600 }, tag("2026-11-04"), "ÜZ");
     expect(z10.h).toBeCloseTo(2, 10);
     expect(z10.eur).toBeCloseTo(2 * RATE * 0.25, 10);
     expect(posten(sd, { von: "06:00", bis: "14:00", net: 480 }, tag("2026-11-04"), "ÜZ")).toBe(null);
   });
   it("nichts gelöscht : die alte Version steht noch da und rechnet VOR dem Datum wie bisher", () => {
+    const sd = neuSd();
     expect(sd.zuschlaege.regeln.find((r) => r.id === UEZ_PROD.id)).toMatchObject({ typ: "tag", proz: 25, aktiv: true });
     expect(sd.zuschlaege.regeln.filter((r) => r.name === "ÜZ")).toHaveLength(2);
     expect(posten(sd, { von: "06:00", bis: "14:00", net: 480 }, tag("2026-10-28"), "ÜZ").h).toBeCloseTo(8, 10);
@@ -122,6 +124,7 @@ describe("③ ÜZ = nach 8 h : die Umwandlung ab Datum", () => {
     expect(ZUSCHLAG_TYP.ueberstunden).toBe("Überstunden (nach X h/Tag)");
   });
   it("geschlossener Monat und zweite Umwandlung verweigert", () => {
+    const sd = neuSd();
     expect(() => Z.uezNach8hUmwandeln(SD_PROD, i, { gueltigAb: "2026-10-01", geschlossen: ["2026-10"] })).toThrow(/geschlossen/);
     expect(() => Z.uezNach8hUmwandeln(sd, i, { gueltigAb: "2026-12-01" })).toThrow(/keine ÜZ-Regel/);
     expect(Z.uezFalschAngelegt(sd.zuschlaege.regeln, i)).toBe(false);

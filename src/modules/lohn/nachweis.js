@@ -120,10 +120,7 @@ export const nachweisSaetze = (sd, datum = null) => {
  *  ne renomme rien, on délègue. `vmaRegel(sd)` sans date répond pour
  *  AUJOURD'HUI, comme avant ; le document, lui, demande le régime de SON mois
  *  (`vmaRegelAm(sd, monat)`, plus bas). */
-/** K1-LOHN-ZUSCHLAG 30.10.2026 : l'étiquette du taux d'une ligne de Zuschlag — « 25% » ou « 3,00 €/h ». */
-export const zuschlagSatzLabel = (x) => (x && x.eurProStunde != null
-  ? `${Number(x.eurProStunde).toFixed(2).replace(".", ",")} €/h` : `${x ? x.prozent : ""}%`);
-export const VMA_STANDARD = { satz: VMA_DEF.satz, abStunden: VMA_DEF.schwelle };
+export const VMA_STANDARD = { satz: VMA_DEF.satz, abStunden: VMA_DEF.schwelle }; export const zuschlagSatzLabel = (x) => (x && x.eurProStunde != null ? `${Number(x.eurProStunde).toFixed(2).replace(".", ",")} €/h` : `${x ? x.prozent : ""}%`);   // K1-LOHN-ZUSCHLAG 30.10.2026 : l'étiquette du taux d'une ligne de Zuschlag — « 25% » ou « 3,00 €/h » (posé EN FIN DE LIGNE : ce fichier est cité par numéro de ligne)
 export const vmaRegel = (sd, datum = null) => vmaRegelAm(sd, datum);
 
 const H = (min) => Math.round((min / 60) * 100) / 100; // minutes → heures (2 déc.)
@@ -561,12 +558,8 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     if (z.art !== "einsatz") continue;
     const satz = ma.id ? rateFor(sd, ma.id, z.als, z.datum) : grundsatz;
     for (const t of z.zuTeile || []) {
-      // K1-LOHN-ZUSCHLAG 30.10.2026 : une règle en € par heure paie h × montant, sans le Grundlohn — la même
-      // somme que la porte de la paie (lib/lohn.js#zuschlagEuro). Une version €/h est une ligne à part.
-      const eurH = t.eurProStunde != null ? t.eurProStunde : null;
-      const schluessel = eurH != null ? `eur:${eurH}` : t.prozent;
-      const v = zuschlagVersionen[t.spalte].get(schluessel)
-        || { prozent: t.prozent, stunden: 0, eur: 0, ...(eurH != null ? { eurProStunde: eurH } : {}) };
+      const eurH = t.eurProStunde != null ? t.eurProStunde : null, schluessel = eurH != null ? `eur:${eurH}` : t.prozent;   // K1-LOHN-ZUSCHLAG 30.10.2026 : une règle en € par heure paie h × montant (lib/lohn.js#zuschlagEuro) — une version €/h est une ligne à part
+      const v = zuschlagVersionen[t.spalte].get(schluessel) || { prozent: t.prozent, stunden: 0, eur: 0, ...(eurH != null ? { eurProStunde: eurH } : {}) };
       v.stunden += t.h;
       v.eur += eurH != null ? t.h * eurH : t.h * satz * t.prozent / 100;
       zuschlagVersionen[t.spalte].set(schluessel, v);
@@ -634,8 +627,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     lohnkosten.zuschlaege[key] = { stunden, summe,
       // Sans heure majorée, il n'y a pas de version à nommer : le gabarit
       // imprime alors le taux du mois, comme il l'a toujours fait.
-      prozent: teile.length ? teile[teile.length - 1].prozent : saetze[key],
-      ...(teile.length && teile[teile.length - 1].eurProStunde != null ? { eurProStunde: teile[teile.length - 1].eurProStunde } : {}),
+      prozent: teile.length ? teile[teile.length - 1].prozent : saetze[key], ...(teile.length && teile[teile.length - 1].eurProStunde != null ? { eurProStunde: teile[teile.length - 1].eurProStunde } : {}),
       versionen };
   }
   const zulagenSumme = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)
