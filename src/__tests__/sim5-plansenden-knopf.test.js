@@ -135,8 +135,10 @@ describe("Plan senden ④ — le comportement : un seul fabricant, et pas de ren
     //  d'envoyer est nommé PAR role_permissions — `schreiben.plan`, dont les
     //  porteurs mesurés sont exactement master/chefin/einsatzleiter
     //  (r33-schreiben-plan-halter-pglite). La liste figée est partie.
-    expect(ZEILE, "le droit d'envoyer est nommé")
-      .toMatch(/hatRecht\("schreiben\.plan", drole\)/);
+    //  30.10.2026 · QCM C11 (Inhaber) : « une seule source pour écrire et envoyer » — la MÊME
+    //  question que l'écriture de l'Einsatztabelle (`darfSchreiben("plan", …)`, surcharge comprise).
+    expect(ZEILE, "le droit d'envoyer est celui d'écrire le plan")
+      .toMatch(/darfSchreiben\("plan", drole, /);
     expect(ZEILE).not.toMatch(/\["master", "chefin", "einsatzleiter"\]\.includes/);
     //  24.10.2026 — CETTE LIGNE ÉPINGLAIT `lage.mitFiche.length`, ET LE CODE DIT
     //  MAINTENANT `lage.alle.length`. Ce n'est pas un relâchement : c'est

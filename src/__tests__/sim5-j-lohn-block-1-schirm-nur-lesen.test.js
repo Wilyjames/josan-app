@@ -56,7 +56,8 @@ describe("J-LOHN-BLOCK ① — l'écran demande la garde de la porte", () => {
   });
 
   it("② l'écran pose la question à LA MÊME garde (pas une seconde liste de rôles)", () => {
-    expect(SCHIRM).toContain('const lohnSperre=useSchreibWache("lohn","lohnsaetzeSetzen");');
+    // 30.10.2026 · QCM R1 (Inhaber) : la MÊME garde d'abord, puis le droit propre `lohn.saetze_pflegen`.
+    expect(SCHIRM).toContain('const lohnSperre=useSchreibWache("lohn","lohnsaetzeSetzen")||((verlaufAkteur()||{}).drole&&!darfLohnsaetzePflegen(verlaufAkteur().drole)?');
     expect(APP).toMatch(/import \{ useSchreibWache \} from "\.\.\/modules\/verwaltung\/components\/schreibWache\.js";/);
     expect(SCHIRM, "aucune liste de rôles recopiée dans l'écran").not.toMatch(/\["master","chefin","lohn"\]/);
   });

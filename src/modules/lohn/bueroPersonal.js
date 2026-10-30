@@ -16,7 +16,7 @@ import { datevPnrSpeichern, DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "../../lib
 import { tt } from "../../i18n.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { hatRecht } from "../../lib/rechte.js";
 import { MITARBEITER_WRITE_SERVER, darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
-import { darfLohnsaetze } from "../../lib/lohnsaetze.js";
+import { darfLohnsaetzePflegen } from "../../lib/lohnsaetze.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { einsatzbereichUmstellen, einsatzbereichEreignis, ficheAendern, istBuero as istBueroFiche } from "../../lib/einsatzbereich.js";
 export { ficheAendern };
@@ -165,7 +165,7 @@ export const darfFicheEmail = (drole, schreibRechte = null) => ficheRechtVoll(dr
 /** Die KONDITIONEN : Fixgehalt/Soll über die Büro-Tür (`buero`), der
  *  Stundenlohn über die Konditionen-Tür (`darfLohnsaetze`). */
 export const darfBueroKonditionen = (drole, schreibRechte = null) => !!drole && drole !== "mitarbeiter"
-  && darfSchreiben("buero", drole, schreibRechte) && darfLohnsaetze(drole);
+  && darfSchreiben("buero", drole, schreibRechte) && darfLohnsaetzePflegen(drole);   // QCM R1 : le Stundenlohn se SAISIT par `lohn.saetze_pflegen`
 
 export const FICHE_RECHT_FEHLT = "Fiche-Felder nur mit dem Recht „Mitarbeiter-Stammdaten pflegen“ (mitarbeiter.write) — die Lohnbuchhaltung (lohn.write) nur an Büro-Fiches.";
 export const DATEV_PNR_RECHT_FEHLT = "DATEV-PNr. nur mit dem Lohn-Recht (lohn.write).";

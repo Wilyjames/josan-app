@@ -96,7 +96,7 @@ export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordi
   // chantier (3), les écarts et leurs mesures (4 et 5), la qualité des
   // données (9). Aucun segment ne promet un pouvoir : « il ne donne pas
   // d'ordre il vorschlagen ».
-  qm:"Baustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"};
+  qm:"QM-Übersicht · Baustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"};
 // Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
 export function dpAvatarId(email){return "d:"+emLow(email);}       // clé photo réutilisant le mécanisme foto:
 export function dispoName(email,dispoProfiles,konten){
@@ -645,7 +645,7 @@ export const DROLE_START={
   // porte par laquelle il entre. L'Übersicht est donc en TÊTE de son groupe de
   // menu, à un clic, et l'atterrissage revient où la clause le met. Le jour où
   // Wilfrid dira le contraire, cette ligne changera, et pas avant.
-  qm:"postfach"};
+  qm:"qmcockpit"};   // QCM C9 · INHABER-ENTSCHEID 30.10.2026 : « écran QM comme écran métier » — la décision que la ligne ci-dessus attendait ; l atterrissage reste la Lage (startAnsicht), la Lage mène désormais à la QM-Übersicht
 /** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
 export function startAnsicht(drole){
   // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une

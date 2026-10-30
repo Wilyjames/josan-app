@@ -144,6 +144,13 @@ export const SONDERRECHTE = Object.freeze([
     // 27.10.2026 · r33 (décision d de la coordination) : les seuils de la Dokumentation, une liste écrite
     // dans le module (["master","chefin"]) devient un droit nommé (20261029130000) ; saat 1:1.
     ["sonder.doku_schwellen", "Protokoll", "Dokumentation: Schwellen regeln", "Stellt die Schwellen der Dokumentation ein (ab wann eine Abweichung im Buch erscheint).", ["master", "chefin"]], ["sonder.papierkorb_lesen", "Personal & Kosten", "Papierkorb: gelöschte Dokumente sehen", "Sieht im Papierkorb die gelöschten Dokumente (braucht zusätzlich das Schreibrecht „Dateien“). Voller Zugriff sieht alles.", ["master", "verwaltung"]],   // 29.10.2026 · Koordinator #36 6493013719 (A5) : semé par 20261031097010
+    // 30.10.2026 · QCM LOS-R2 (Inhaber-Entscheide C8, C9, C10, R1) : vier neue Einzelrechte, gesät von
+    // 20261031137000 aus den HEUTIGEN Haltern (C8 : wer sonder.vollzugriff hat ; R1 : schreiben.lohn ∩
+    // lohn.saetze_lesen, ohne QM). Der Standard hier ist nur der Rückfall ohne gelesene Tabelle.
+    ["sonder.baustelle_ueberall_loeschen", "Planung", "Baustelle überall löschen", "Löscht eine Baustelle vollständig: alle Wochen und ihre Nebendaten (Chat, Dateien, Glocken, Tabellen). Abgeschlossene Lohnmonate und fremde Daten bleiben gesperrt.", ["master", "chefin"]],
+    ["sonder.kontrolle_vorbereiten", "Qualität", "Baustellenkontrolle vorbereiten", "Bereitet den Kontrollbogen einer Baustelle aus dem aktuellen Plan vor und legt ihn ab, auch ohne das Schreibrecht „Dateien & Postfach“.", ["master", "einsatzleiter", "qm", "projektmanager"]],
+    ["sonder.lohnsperren_baustelle", "Qualität", "Lohnsperren einer Baustelle sehen (ohne Beträge)", "Sieht im Baustellen-Postfach, wessen Lohn-Freigabe gesperrt ist und warum (fehlende, abgelaufene oder ungeprüfte Nachweise). Keine Euro-Beträge.", ["master", "chefin", "einsatzleiter", "qm"]],
+    ["lohn.saetze_pflegen", "Lohn", "Stundensätze pflegen", "Ändert Stundenlöhne, Zuschläge, Funktionszuschläge, VMA und Konditionen mit „gültig ab“. Braucht zusätzlich das Leserecht der Stundensätze (lohn.saetze_lesen).", ["master", "chefin", "lohn"]],
   ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
 ]);
 

@@ -616,7 +616,7 @@ import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
-import { useKonditionenVorladen } from "../modules/lohn/konditionenVorladen.js"; import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen, saetzeLesbar } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
+import { useKonditionenVorladen } from "../modules/lohn/konditionenVorladen.js"; import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen, saetzeLesbar, darfLohnsaetzePflegen } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -11923,7 +11923,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           {tt("Übernehmen")}</button>
         <button className="linkbtn" onClick={()=>setSim(null)}>{tt("Verwerfen")}</button>
       </div></DispoFalte>);
-    })()}{/* 24.10 : la ligne « Plan senden » vit APRES Zwilling (ordre de Wilfrid, capture a l'appui) — rendu pose sur la ligne existante, App.jsx est cite par numero de ligne */}{!nurLesen&&<PlanSendenZeile data={data} week={week} wi={wi} hinweise={hinweise} drole={drole} toast={toast} setMsgs={setMsgs} setWaState={setWaState} waState={waState} telefon={telefon}/>}
+    })()}{/* 24.10 : la ligne « Plan senden » vit APRES Zwilling (ordre de Wilfrid, capture a l'appui) — rendu pose sur la ligne existante, App.jsx est cite par numero de ligne */}{!nurLesen&&<PlanSendenZeile data={data} week={week} wi={wi} hinweise={hinweise} drole={drole} toast={toast} setMsgs={setMsgs} setWaState={setWaState} waState={waState} telefon={telefon} schreibtPlan/>}
     </DispoFalten>),
     suche:(<>
     {/* Wortlaut 401 : « la recherche doit se faire a cote du wochenplannung pas
@@ -13945,7 +13945,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter + barème
   // INDIVIDUEL des Zusätze (l'exemple de Lili : Grundlohn 15 €, SA +1,
   // ATWS B +2 … PAR Mitarbeiter — jamais imposé à tous).
-  const[q,setQ]=useState("");const lohnSperre=useSchreibWache("lohn","lohnsaetzeSetzen");   // J-LOHN-BLOCK (23.10) : qm VOIT « loehne » et n'ÉCRIT pas « lohn » — sans ce mot, chaque cellule promettait une écriture que le serveur refuse (déguisée en collision). La MÊME garde que KonditionenGueltigAb (X05) ; hors session elle se tait. Banc : __tests__/sim5-j-lohn-block-1-schirm-nur-lesen.test.js
+  const[q,setQ]=useState("");const lohnSperre=useSchreibWache("lohn","lohnsaetzeSetzen")||((verlaufAkteur()||{}).drole&&!darfLohnsaetzePflegen(verlaufAkteur().drole)?tt("Recht „Stundensätze pflegen“ fehlt"):null);   /* QCM R1 (30.10.2026) : saisir les taux = le droit propre `lohn.saetze_pflegen` ; hors session, se tait comme la garde */   // J-LOHN-BLOCK (23.10) : qm VOIT « loehne » et n'ÉCRIT pas « lohn » — sans ce mot, chaque cellule promettait une écriture que le serveur refuse (déguisée en collision). La MÊME garde que KonditionenGueltigAb (X05) ; hors session elle se tait. Banc : __tests__/sim5-j-lohn-block-1-schirm-nur-lesen.test.js
   // S08 (05.09, KONF2) : la ligne « Kein Stundensatz hinterlegt » du
   // Prüfassistent amène ICI l'homme qu'elle nomme. On réutilise la recherche
   // du Bloc 11 — pas un second filtre qui divergerait — et on la rejoue à

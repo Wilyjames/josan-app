@@ -23,7 +23,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
-import { darfSchreiben, schreibRollen } from "../../lib/roles.js";
+import { darfSchreiben, schreibRollen } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 // 16.10.2026 · BUGS-947 S183-4 / S182-4 — `berlinTag` est LE nom du jour
@@ -98,7 +98,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // documents — celui-là même que le Baustellen-Postfach consulte déjà, mot
   // pour mot : deux écrans qui parlent du même objet ne peuvent pas avoir
   // deux règles de droit.
-  const kannSchreiben = darfSchreiben("dateien", drole, schreibRechte);
+  const kannSchreiben = darfSchreiben("dateien", drole, schreibRechte); const kannKontrolleVorbereiten = kannSchreiben || (!!drole && hatRecht("sonder.kontrolle_vorbereiten", drole));   // QCM C9 · Inhaber 30.10.2026 : « Nouveau droit pour EL, QM et chef de projet » — wer « Dateien & Postfach » schreibt (wie bisher) ODER das Einzelrecht trägt (20261031137000)
 
   // Le document n'est lu QUE quand un écran le demande : la liste entière
   // n'a pas à traverser l'app pour un panneau fermé.
@@ -970,7 +970,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            quand il n'en connaît pas. Jamais un numéro fabriqué : le
            formulaire imprimerait un dossier qui n'existe pas. */
         akte={kontrollAkte}
-        dokumente={alleDok} akteur={akteur} darfSchreiben={kannSchreiben}
+        dokumente={alleDok} akteur={akteur} darfSchreiben={kannSchreiben} darfVorbereiten={kannKontrolleVorbereiten}
         /* ============================================================
            30.09.2026 · P5 (clauses 236 et 248 ; Nachtrag de P2, point 1) —
            LE BOUTON QUI NE FAISAIT RIEN.
@@ -996,7 +996,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            borne lisible, la période de l'écran reste telle quelle : on ne
            fabrique pas une date pour un document qui se facture.
            ============================================================ */
-        onVorbereiten={kannSchreiben ? kontrolleVorbereitenGeste : undefined} /* R34 : « In der App ausfüllen » — le bogen par `dokumentAblage.speichern`, les Mängel datés au registre NK, les photos par `saveFile` */ darfErfassen={kannSchreiben || kannFreigeben} onErfassungSpeichern={kannSchreiben || kannFreigeben ? async (dok, erfassung) => { const r = await kontrolleErfassungSpeichern({ dokument: dok, erfassung, ablage: dokumentAblage, nk: nichtkonformitaetenRepository, darf: (b) => darfSchreiben(b, drole, schreibRechte), von: akteur, drole }); frisch(); qc.invalidateQueries({ queryKey: NK_QK }); return r; } : undefined} onFoto={kannSchreiben || kannFreigeben ? async (pf) => { const id = "kontrolle-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6); await saveFile(id, pf); return id; } : undefined}
+        onVorbereiten={kannKontrolleVorbereiten ? kontrolleVorbereitenGeste : undefined} /* R34 : « In der App ausfüllen » — le bogen par `dokumentAblage.speichern`, les Mängel datés au registre NK, les photos par `saveFile` */ darfErfassen={kannSchreiben || kannFreigeben} onErfassungSpeichern={kannSchreiben || kannFreigeben ? async (dok, erfassung) => { const r = await kontrolleErfassungSpeichern({ dokument: dok, erfassung, ablage: dokumentAblage, nk: nichtkonformitaetenRepository, darf: (b) => darfSchreiben(b, drole, schreibRechte), von: akteur, drole }); frisch(); qc.invalidateQueries({ queryKey: NK_QK }); return r; } : undefined} onFoto={kannSchreiben || kannFreigeben ? async (pf) => { const id = "kontrolle-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6); await saveFile(id, pf); return id; } : undefined}
         aktuellesDokument={kontrollDokument}
         kette={kontrollKette}
         /* Wortlaut 258 : le Kontrollbogen aussi se VOIT en PDF avant de
