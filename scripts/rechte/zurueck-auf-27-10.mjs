@@ -38,8 +38,9 @@
 // K1-RECHTE-27 :
 //   C1.a b  : auch die Änderungen am Rechte-Schirm seit dem Stichtag gehen zurück (Journal, wie bisher).
 //   C1.b b  : « retire » — die MA-Projektion (20261029180600/180700) fällt : SCHALTER « C1.b »
-//             (app_state_eigen_spec ohne « ma », state:fuhrpark ohne Weißliste) ; chat:konv und die
-//             Dispo-Marke als NEUE Migrationen 20261031127000 / 20261031127100.
+//             (app_state_eigen_spec ohne « ma », state:fuhrpark ohne Weißliste) ; chat:konv als NEUE
+//             Migration 20261031127000. 20261029180800 (Dispo-Marke) bleibt : ihr Rückweg wäre ein
+//             Entzug (fünf Schlüssel), den das QCM nicht nennt.
 //             NICHT dazu : Bucket « nur eigene Dateien » (20261030360100), trg_15z (20261030260000).
 //   C1.c b  : die Regel « Menü weg = Ansicht weg » fällt : SCHALTER « C1.c » (ansicht_rechte.folgt_menue).
 //   C1.d.1 a: einsatzleiter|sonder.antrag_sonstige (Sonstige/Gespräch entscheiden wie am 27.10.).
@@ -462,12 +463,17 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, sicher
     roh.std = Object.entries(STANDARD_27_10).map(([recht, standard]) => ({ recht, standard }));
     roh.alt = alt;
     // Gegenprobe und Erwartung am reinen Journal-Stand (vor den Entscheiden)
-    diffJ = unterschied(istRp, roh.rp, istPsr, roh.psr, neu);
+    // Die Zeilen der ENTSCHEIDE erklärt der Entscheid, nicht das Journal (sonst sähe die zweite Vorschau
+    // nach dem Lauf ihre eigenen Zeilen als « ohne Code » und hielte an).
+    const ek = new Set(ENTSCHEIDE.map((e) => `${e.rolle}|${e.permission}`));
+    const dj = unterschied(istRp, roh.rp, istPsr, roh.psr, neu);
+    diffJ = { ...dj, zurueck: dj.zurueck.filter((k) => !ek.has(k)), faellt: dj.faellt.filter((k) => !ek.has(k)) };
     probe = gegenprobe(diffJ, roh, alt);
     // C1.f (a) : die Plan-Spalten bleiben wie heute ; die Vorschau nennt, was das Journal zurückstellen würde
     psrBleibt = diffJ.psr; roh.psr = istPsr;
     const e = entscheideAnwenden(roh.rp);
-    roh.rp = e.rp; entscheide = e.liste;
+    const istK = new Set(istRp.map(rpKey));
+    roh.rp = e.rp; entscheide = e.liste.filter((x) => istK.has(x.k) !== x.soll);   // nur, was gegen HEUTE etwas ändert
     roh.schalter = schalterZiele(istSchalter);
   }
   const diff = unterschied(istRp, roh.rp, istPsr, roh.psr, neu, istStd, roh.std);

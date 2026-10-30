@@ -23,6 +23,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import {
   lauf, sqlHerstellen, hashRp, hashPsr, hashStd, SQL_HASH_RP, SQL_HASH_STD, SQL_IST_STD, STANDARD_27_10, CODE_DELTA,
+  entscheideAnwenden, schalterZiele,
 } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
 import { LISTE, still, fehlerVon, welt } from "./_zurueck-welt.js";
 
@@ -38,7 +39,7 @@ beforeAll(async () => {
        where (rolle, spalte) = (select rolle, spalte from public.plan_spalten_rechte order by rolle, spalte limit 1);`);
     await W.db.exec(`insert into public.app_state (key, value) values ('state:material', '{"artikel":[{"id":"a1"}]}'), ('app:stammdaten', '{"x":1}')
       on conflict (key) do update set value = excluded.value;`);
-    W.SH = { rp: await W.rp(), psr: await W.psr(), std: await W.std() };
+    W.SH = { rp: await W.rp(), psr: await W.psr(), std: await W.std(), schalter: await W.schalter() };
   }, 600000);
   afterAll(async () => { if (W.db) await W.db.close(); });
   let vorschau, sicherung;
@@ -68,14 +69,18 @@ beforeAll(async () => {
     expect(Number((await W.q("select count(*) as n from public.sicherungen"))[0].n)).toBe(0);
   });
 
-  it("③ --ja mit der Prüfsumme der Vorschau : Sicherung, dann exakt der Stichtag ; Daten, KV, Katalog-Rest unberührt", async () => {
+  it("③ --ja mit der Prüfsumme der Vorschau : Sicherung, dann exakt der Stichtag (+ Entscheide, Plan-Spalten bleiben, Schalter) ; Daten, KV, Katalog-Rest unberührt", async () => {
     const vor = await W.fingerabdruck();
     await W.db.exec(`select public.log_event('lohn.insert', 'lohnsaetze', null, '{}'::jsonb)`); const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: vorschau.pruefsumme, gross: true, log: still });   // fremdes Ereignis zwischen Vorschau und --ja : Prüfsumme bleibt gültig (K3-PRÜFER-H 6525388361)
     expect(b.geschrieben).toBe(true);
     sicherung = b.sicherungId;
     const alt = new Set(W.S27.rp.map((k) => k.split("|")[1]));
-    expect(await W.rp()).toEqual([...W.S27.rp, ...W.SH.rp.filter((k) => !alt.has(k.split("|")[1]))].sort());
-    expect(await W.psr()).toEqual(W.S27.psr);
+    // K1-RECHTE-27 : Stichtag + neue Rechte, dann die Entscheide (C1.d.1, C1.d.4, K05.22) ; die Plan-Spalten BLEIBEN (C1.f a)
+    const zj = [...W.S27.rp, ...W.SH.rp.filter((k) => !alt.has(k.split("|")[1]))].map((k) => ({ rolle: k.split("|")[0], permission: k.split("|")[1] }));
+    expect(await W.rp()).toEqual(entscheideAnwenden(zj).rp.map((r) => `${r.rolle}|${r.permission}`).sort());
+    expect(await W.psr()).toEqual(W.SH.psr);
+    const zs = schalterZiele(Object.fromEntries(Object.entries(W.SH.schalter).map(([id, o]) => [id, Object.entries(o).map(([k, v]) => ({ k, v }))])));
+    expect(await W.schalter()).toEqual(Object.fromEntries(Object.entries(zs).map(([id, l]) => [id, Object.fromEntries(l.filter((r) => r.v !== null).map((r) => [r.k, r.v]))])));
     expect(await W.std()).toEqual(STANDARD_27_10);
     expect(await W.fingerabdruck()).toEqual(vor);
     for (const k of CODE_DELTA.zurueck) expect((await W.rp()).includes(k), k).toBe(true);
@@ -83,6 +88,7 @@ beforeAll(async () => {
     expect([s[0].art, s[0].welt, s[0].quelle]).toEqual(["vor_wiederherstellung", "zugaenge", "rechte-zurueck-27-10"]);
     expect(s[0].inhalt.role_permissions.map((r) => `${r.rolle}|${r.permission}`).sort()).toEqual(W.SH.rp);
     expect(Object.fromEntries(s[0].inhalt.rechte_katalog_standard.map((r) => [r.recht, r.standard]))).toEqual(W.SH.std);
+    expect(Object.fromEntries(Object.entries(s[0].inhalt.schalter).map(([id, l]) => [id, Object.fromEntries(l.map((r) => [r.k, r.v]))]))).toEqual(W.SH.schalter);
     expect(Number((await W.q(`select count(*) as n from public.sicherung_tabellen where sicherung_id = '${sicherung}'`))[0].n)).toBe(0);
   });
 
@@ -129,7 +135,7 @@ beforeAll(async () => {
     expect(await W.rp()).not.toEqual(W.SH.rp);
     const b = await lauf(W.exec, { modus: "rollback", sicherungId: sicherung, pruefsumme: rv.pruefsumme, gross: true, log: still });
     expect(b.geschrieben).toBe(true);
-    expect([await W.rp(), await W.psr(), await W.std()]).toEqual([W.SH.rp, W.SH.psr, W.SH.std]);
+    expect([await W.rp(), await W.psr(), await W.std(), await W.schalter()]).toEqual([W.SH.rp, W.SH.psr, W.SH.std, W.SH.schalter]);
     expect(await W.fingerabdruck()).toEqual(vor);
   });
 });

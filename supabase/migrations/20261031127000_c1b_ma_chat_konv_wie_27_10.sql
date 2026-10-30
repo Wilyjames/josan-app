@@ -17,6 +17,10 @@
 --    Fassung von 20261029180700 ohne den Zweig chat:konv. Am 27.10. las der MA
 --    chat:konv:* wie jeden Schlüssel ohne Urteil (app_state_lesbar, Lesematrix).
 --
+-- NICHT HIER : 20261029180800 (« MA mit Dispo-Marke »). Ihr Rückweg nähme einem
+-- MA-Konto mit Dispo-Marke das Schreiben von fünf Schlüsseln (Befund Q4 c) — ein
+-- Entzug, den das QCM bei C1.b nicht nennt (kein ⚠ retrait). Bleibt bis zum
+-- ausdrücklichen Entscheid (RENDU K1-RECHTE-27).
 -- BLEIBT (gehört nicht zur MA-Projektion, Koordinator 6527959803) : der Bucket
 -- « nur eigene Dateien » (20261030360100) und trg_15z (20261030260000) ; trg_15
 -- (MA-Dokumentwache, schon am 27.10.) ; app_state_ma_konv_beteiligt bleibt als
@@ -25,7 +29,7 @@
 --
 -- ROLLBACK : die Fassung von app_state_ma_verborgen aus
 --   20261029180700_r35_ma_fahrgemeinschaft_nachzug.sql neu einspielen.
--- Bänke : src/__tests__/rechte/zurueck-auf-27-10-entscheide-pglite.test.js (⑦),
+-- Bänke : src/__tests__/rechte/zurueck-auf-27-10-entscheide-pglite.test.js (⑧),
 --   src/__tests__/w4/r35-ma-nur-eigene-zeilen-pglite.test.js (④).
 -- =============================================================================
 

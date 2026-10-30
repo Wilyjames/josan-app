@@ -12,6 +12,37 @@ K4-RECHTE-ZURUECK, 30.10.2026. Grundlage ist der Entscheid des Inhabers in #43: 
 
 Für diesen Datenlauf gilt eine **Ausnahme** von der Regel „bestehende Rechte nie ändern“. Sie gilt nur für das Skript, das der Deploy mit eigenem OK des Inhabers ausführt. Im Code bindet weiterhin nichts ein Recht an eine Rolle.
 
+## 0. Entscheide des Inhabers (QCM 30.10.2026) — Stand K1-RECHTE-27
+
+Quelle: `docs/INHABER-ENTSCHEIDE/QCM-2026-10-30.md` auf `origin/docs/inhaber-entscheide`; Koordinator #43 6527934779, 6527959803 (C1.b „retire“), 6527972049 (keine neue Rückfrage des Deploy, Vorschau/Sicherung/Rückweg bleiben Pflicht).
+
+| ID | Antwort | Umsetzung im Lauf |
+|---|---|---|
+| C1 | a) ja, mit C1.a–f | dieses Skript |
+| C1.a | b) auch die Schirm-Änderungen gehen zurück | Journal rückwärts, wie bisher (z. B. die 14 QM-Zeilen vom 29.10.) |
+| C1.b | b) „retire“ | Schalter **C1.b**: `app_state_eigen_spec` ohne Teil-Spec `ma` (leere Zeile weg), `state:fuhrpark` ohne Weißliste der fremden Fahrzeuge (= ROLLBACK-Köpfe von `180600`/`180700`); **neue Migration `20261031127000`**: `chat:konv:*` ohne Beteiligungs-Prüfung. Bucket „nur eigene Dateien“ (`20261030360100`) und `trg_15z` (`20261030260000`) bleiben. `20261029180800` (Dispo-Marke) bleibt, siehe unten. |
+| C1.c | b) Regel „Menü weg = Ansicht weg“ fällt | Schalter **C1.c**: `ansicht_rechte.folgt_menue` → `false` (19 Zeilen aus `180500`); `trg_50_menue_weg` nimmt kein Recht mehr mit |
+| C1.d.1 | a) wie am 27.10. | Zeile `einsatzleiter|sonder.antrag_sonstige` (Sonstige und Gespräch entscheiden) |
+| C1.d.2 | a) wie am 27.10. | Schalter **C1.d.2**: Feldgruppe `app:stammdaten`/`email` wieder `{mitarbeiter.write}` |
+| C1.d.3 | a) wie am 27.10. | keine Datenzeile: alle vier Inhaber von `schreiben.tankbeleg_zuordnung` haben `schreiben.dateien` (Standard, Prod `85caef48e`); ein am Schirm entzogenes `dateien` kommt mit C1.a zurück. Die Vorschau nennt jede Rolle, der es im Ziel fehlt (HINWEIS). |
+| C1.d.4 | a) wie am 27.10. | Zeile `qualitaetsmanagement|schreiben.dossier` |
+| C1.d.5 | a) wie am 27.10. | Schalter **C1.d.5**: Zeile `state:auditmappen → audit_mappe` der Schreibmatrix weg |
+| C1.e | a) ja | `rechte_katalog.standard` der drei `daten_lesen` → `[]` (wie bisher) |
+| C1.f | a) behalten | `plan_spalten_rechte` bleibt wie heute; die Vorschau zeigt, was das Journal zurückgestellt hätte |
+| K05.22 | b) Retrait | `teamleiter|schreiben.plan` nie im Ziel; die Server-Tür (`plan.write` UND `schreiben.plan`) baut `fix/cockpit-k4-k05-plan-schreiben` (`20261031110400`) |
+
+**Nicht zurückgestellt, mit Grund:**
+- `20261029180800` (MA mit Dispo-Marke): Der Rückweg nähme einem MA-Konto mit Dispo-Marke das Schreiben von fünf Schlüsseln (Befund Q4 c). Das ist ein Entzug, den das QCM bei C1.b nicht nennt (kein ⚠ retrait). Er bleibt, bis jemand es ausdrücklich entscheidet.
+- `state:dokumente` je Tür (`20261030030200`): Im QCM gibt es dazu keine Frage, also bleibt das heutige Verhalten.
+
+**Erwartung (Deploy 6527972049):** Das Skript hält mit Exit 2 an und schreibt nichts, wenn eine Zahl über diesen Grenzen liegt:
+- Journal: höchstens 29 Code-Zeilen und 14 Zeilen ohne Code;
+- Entscheide: höchstens 3;
+- Standard: höchstens 3;
+- Schalter: C1.c ≤ 19, C1.b ≤ 13, C1.d.2 ≤ 1, C1.d.5 ≤ 1.
+
+Die Vorschau druckt die Zeile `ERWARTUNG`.
+
 ## 1. Stichtag und Quellen
 
 - **Stichtag:** `2026-10-27T23:00:00Z`, also der 28.10. um 00:00 Berliner Zeit (MEZ).
@@ -81,6 +112,8 @@ Client und Server haben eine gemeinsame Quelle: `src/lib/rechteKatalog.js` mit 1
   - Die Auslöser `trg_rechte_katalog_nachziehen` und `trg_50_menue_weg` dürfen anlaufen. Das Skript setzt den Ziel-Stand danach noch einmal und prüft ihn am Ende der Transaktion; ist er nicht erreicht, wird alles zurückgerollt.
 
 ## 4. Wachen und RPC-Prüfungen seit dem 27.10. (das Skript ändert sie NICHT)
+
+> **Überholt durch die Entscheide (§0):** Der Lauf stellt jetzt W2 (C1.b, mit der Migration `20261031127000`), W3 (C1.c), W8 (C1.d.2) und die Zeile `state:auditmappen` der Schreibmatrix (C1.d.5) zurück. Die Tabelle beschreibt den Stand davor.
 
 | # | Wache (Migration/Commit) | seit (Mainline) | was sie sperrt | Vorschlag für das Verhalten vom 27.10. |
 |---|---|---|---|---|
@@ -187,7 +220,7 @@ select date_trunc('minute', am) as minute, typ, coalesce(payload->>'rolle', payl
 - `state:dokumente` geht nur noch über die Tür (`20261030030200`).
 - Empfehlung: Wo ein Profil am 27.10. schreiben durfte, gibt der Inhaber ihm das neue Recht (`schreiben.dossier`, `schreiben.audit_mappe`, Teilrecht) am Schirm. Das sind neue Rechte, das Skript rührt sie nicht an.
 
-**(d) MA-Wachen: Empfehlung, NICHT zurücknehmen** (sonst sieht der MA wieder fremde Namen):
+**(d) MA-Wachen: Empfehlung, NICHT zurücknehmen** (sonst sieht der MA wieder fremde Namen). *Überholt: Der Inhaber hat C1.b mit „retire“ entschieden, siehe §0. Bucket und `trg_15z` bleiben.*
 - `app_state_eigen_schreiben` 42501 (`20261029180600`)
 - Fahrgemeinschaft (`180700`)
 - Bucket nur eigene Dateien (`20261030360100`)
@@ -201,10 +234,10 @@ select version, md5(array_to_string(statements, E'\n')) from supabase_migrations
 ```
 Diese md5 mit der von `git show de20c45fb:supabase/migrations/20261028030000_w4_rechte_einheit.sql` vergleichen. In der Datenbank ändert das nichts: `030300` hatte die 24 QM-Zeilen am Stichtag schon gesetzt.
 
-## 8. Ablauf für den Deploy
+## 8. Ablauf für den Deploy (Stand QCM: keine neue Rückfrage beim Inhaber, 6527972049)
 
 1. **Staging**, nur lesend: `SUPABASE_ACCESS_TOKEN=… node scripts/rechte/zurueck-auf-27-10.mjs --ref <Staging-Ref>`, dazu B1, B2 und C1.
-2. **Prod Vorschau**, nur lesend: dieselbe Zeile mit `<Prod-Ref>`, die Ausgabe in #43 posten, **mit der PRÜFSUMME**. **Inhaber-OK** abwarten (FR-Liste: `docs/RECHTE-ZURUECK-27-10-INHABER-FR.md`).
-3. **Staging `--ja --pruefsumme <x>`** mit OK des Inhabers, dann prüfen: eine zweite Vorschau meldet „0 zurück, 0 weg“, B1 zeigt die neuen Zeilen, Rundgang je Profil. Die Sicherungs-ID notieren.
-4. **Prod `--ja --pruefsumme <x aus der Prod-Vorschau>`** mit eigenem OK des Inhabers, dann prüfen wie unter 3. Die Sicherungs-ID in #43 posten.
+2. **Prod Vorschau**, nur lesend: dieselbe Zeile mit `<Prod-Ref>`, die Ausgabe in #43 posten, **mit der PRÜFSUMME**. Steht unter `ERWARTUNG` eine ABWEICHUNG (Exit 2): **anhalten und melden**. Das OK des Inhabers liegt mit dem QCM vor (6527972049).
+3. **Staging `--ja --pruefsumme <x>`**, dann prüfen: eine zweite Vorschau meldet „0 zurück, 0 weg“, B1 zeigt die neuen Zeilen, Rundgang je Profil. Die Sicherungs-ID notieren.
+4. **Prod `--ja --pruefsumme <x aus der Prod-Vorschau>`**, dann prüfen wie unter 3. Danach am Schirm auf Staging spielen: MA-Material und Rückgabe, die MA-App (6527959803). Die Sicherungs-ID in #43 posten.
 5. **Rollback** bei Bedarf: `--rollback <id>` (Vorschau), dann `--rollback <id> --pruefsumme <x>`.
