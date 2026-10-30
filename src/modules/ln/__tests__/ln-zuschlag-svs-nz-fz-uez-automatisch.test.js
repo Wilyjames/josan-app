@@ -123,6 +123,14 @@ describe("LN-ZUSCHLAG · Präzisierung: NZ und FZ folgen der Einstellung der App
     expect(zeile(e("2026-11-25", "22:00", "06:00"), { sd }).nz).toBe("5,63");
   });
 
+  it("zwei GLEICHZEITIG gültige Nachtregeln, verschiedenes Fenster: es gilt die größte Stundenzahl, nicht die Summe", () => {
+    // Auflage K3-PRÜFER-RELAIS (#43 6533882368). 22:00–06:30, netto 480 min :
+    // 22–06 → 480 × 480/510 = 7,53 h ; 23–05 → 360 × 480/510 = 5,65 h.
+    // Die Summe (13,18) würde dieselbe Nachtstunde zweimal zählen.
+    const sd = regeln(NACHT, { ...NACHT, id: "z-nacht-2", von: "23:00", bis: "05:00" });
+    expect(zeile(e("2026-11-10", "22:00", "06:30"), { sd }).nz).toBe("7,53");
+  });
+
   it("Zuordnung nach TYP, nicht nach Namen: eine umbenannte Nachtregel zählt weiter als NZ", () => {
     const sd = regeln({ ...NACHT, name: "Nachtarbeit (Haus)" });
     expect(zeile(e("2026-11-10", "22:00", "06:00"), { sd }).nz).toBe("7,5");
