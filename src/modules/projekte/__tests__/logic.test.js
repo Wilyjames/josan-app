@@ -263,8 +263,18 @@ describe("le circuit du Nachtrag (repository)", () => {
     await expect(projekteRepository.nachtragStatus(n.id, "genehmigt", "PM"))
       .rejects.toThrow(/Geschäftsführung/);
     await projekteRepository.nachtragStatus(n.id, "genehmigt", "GF", "", { istGf: true });
-    const fertig = await projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM");
+    // 30.10.2026 · QCM K21.17 — « abgerechnet » porte son numéro de facture.
+    // Sans lui, le pas est refusé ; le saut interdit plus haut reste refusé
+    // POUR CE QU'IL EST (« nicht vorgesehen »), pas pour un champ manquant.
+    await expect(projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM"))
+      .rejects.toThrow(/Rechnungsnummer/);
+    const fertig = await projekteRepository.nachtragStatus(n.id, "abgerechnet", "PM", "",
+      { rechnungNr: "RE-2026-0001" });
     expect(fertig.status).toBe("abgerechnet");
+    expect(fertig.rechnungNr).toBe("RE-2026-0001");
+    // L'encaissement est un AUTRE fait, et il est facultatif : rien n'a été
+    // encaissé ici, et le Nachtrag est pourtant complet.
+    expect(fertig.zahlungen).toBeUndefined();
     expect(fertig.verlauf).toHaveLength(4);
   });
 

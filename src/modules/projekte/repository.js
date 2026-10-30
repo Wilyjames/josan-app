@@ -25,7 +25,8 @@ import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP,
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { nachtragUebergangFehler } from "./nachtrag.js";
+import { nachtragUebergangFehler, nachtragAbrechnungFehler, nachtragZahlungFehler,
+  nachtragNachweis } from "./nachtrag.js";
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];
@@ -595,12 +596,18 @@ const _projekteRepositoryRoh = {
 
   /** Erfassen — depuis un candidat de la machine OU librement. */
   /** @rueckweg nachtragStatus — un Nachtrag saisi se retire par son statut (storniert). */
+  // 30.10.2026 · QCM K21.13 — `einsaetze` (des SID) et `lnIds` rejoignent
+  // `dateien` : les trois morceaux du Nachweis entrent par la MÊME porte que
+  // le Nachtrag, au moment où on le saisit. Ils sont facultatifs à la
+  // saisie — un Nachtrag se note avant d'avoir sa pièce sous la main — et se
+  // complètent ensuite par `nachtragNachweisSetzen`, qui laisse une trace.
   async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
-    betrag = 0, begruendung = "", dateien = [] }, akteur) {
+    betrag = 0, begruendung = "", dateien = [], einsaetze = [], lnIds = [] }, akteur) {
     if (!projektId) throw new Error("Projekt fehlt");
     if (!clean(betreff)) throw new Error("Betreff angeben");
     let neu = null;
     let schon = null;
+    const nw = nachtragNachweis({ dateien, einsaetze, lnIds });
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
       // 23.09.2026 (Gate Sweep ⑦) — LE MÊME AVENANT SAISI DEUX FOIS. Un second
@@ -621,7 +628,11 @@ const _projekteRepositoryRoh = {
       neu = { id: uid(), projektId, nr: naechsteNachtragNr(alle, projektId),
         ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
         menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
-        begruendung: clean(begruendung), dateien: dateien || [],
+        begruendung: clean(begruendung),
+        // K21.13 : la MEME forme partout — `nachtragNachweis` nettoie, dédouble
+        // et ne fabrique rien. Seules les TROIS listes s'écrivent ; `anzahl`
+        // est calculé à la lecture, sinon il vieillirait à côté d'elles.
+        dateien: nw.dateien, einsaetze: nw.einsaetze, lnIds: nw.lnIds,
         status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
       await sSet(NACHTRAG_KEY, [...alle, neu]);
     });
@@ -643,7 +654,13 @@ const _projekteRepositoryRoh = {
    *  sortie n'était prévue). Une seule table, celle du concept. */
   //  `istGf` par DEFAUT a false : un garde-fou qui s'ouvre quand l'appelant
   //  oublie de se nommer ne garde rien.
-  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false } = {}) {
+  //  30.10.2026 · QCM K21.17 — « abgerechnet » PORTE SON NUMÉRO DE FACTURE.
+  //  Le pas qui dit « c'est facturé » et qui fait compter la somme à l'Erlös
+  //  nomme désormais la pièce : `rechnungNr` est exigé ICI, à la porte, et pas
+  //  seulement à l'écran — un garde-fou que l'écran est seul à tenir n'en est
+  //  pas un (la leçon du n°115, dix lignes plus haut). L'encaissement, lui,
+  //  n'est pas de ce pas-là : il s'écrit par `nachtragZahlung`, après coup.
+  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false, rechnungNr = "" } = {}) {
     if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
     let n = null;
     await sSeriell(NACHTRAG_KEY, async () => {
@@ -653,7 +670,18 @@ const _projekteRepositoryRoh = {
       const alt = alle[i].status;
       const fehler = nachtragUebergangFehler(alt, status, { istGf });
       if (fehler) throw new Error(fehler);
+      // K21.17 : le numéro de facture se juge APRÈS le chemin. Un saut
+      // interdit (« erfasst » → « abgerechnet ») est refusé parce qu'il est
+      // interdit, pas parce qu'il manque un numéro — le refus doit nommer la
+      // VRAIE raison, sinon on corrige le mauvais champ.
+      if (status === "abgerechnet") {
+        const fr = nachtragAbrechnungFehler({ rechnungNr });
+        if (fr) throw new Error(fr);
+      }
       n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(),
+        // K21.17 : le numéro n'est écrit QUE par le pas qui l'exige ; aucun
+        // autre pas ne le touche, et il ne s'efface pas tout seul.
+        ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}),
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString() }] };
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
@@ -688,6 +716,74 @@ const _projekteRepositoryRoh = {
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
           text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
+    invalidiere();
+    return n;
+  },
+
+  // ------------------------------------------------------------
+  //  30.10.2026 · QCM K21.17 — L'ENCAISSEMENT, UN PAS À PART ET FACULTATIF.
+  //
+  //  « Facturer » et « être payé » sont deux faits : le premier ferme le
+  //  circuit du Nachtrag, le second ne le ferme pas — il peut arriver en
+  //  plusieurs versements, des semaines plus tard, et il peut ne jamais
+  //  arriver. Il ne change donc NI le statut NI l'Erlös (la somme facturée
+  //  compte déjà depuis « genehmigt », §9.3) : il s'ajoute à `zahlungen`, et
+  //  le reste à encaisser se lit à côté du montant.
+  //
+  //  Il n'est permis qu'à partir de « abgerechnet » : encaisser ce qui n'est
+  //  pas facturé n'est pas un fait de ce dossier.
+  // ------------------------------------------------------------
+  async nachtragZahlung({ id, betrag, datum, hinweis = "" }, akteur) {
+    const fehler = nachtragZahlungFehler({ betrag, datum });
+    if (fehler) throw new Error(fehler);
+    let n = null;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      const i = alle.findIndex((x) => x.id === id);
+      if (i < 0) throw new Error("Nachtrag nicht gefunden");
+      if (alle[i].status !== "abgerechnet")
+        throw new Error("Ein Zahlungseingang gehört zu einem abgerechneten Nachtrag");
+      const eintrag = { id: uid(), betrag: Math.round((+betrag || 0) * 100) / 100,
+        datum: clean(datum), hinweis: clean(hinweis),
+        erfasstVon: akteurPerson(akteur), ts: new Date().toISOString() };
+      n = { ...alle[i], zahlungen: [...(alle[i].zahlungen || []), eintrag] };
+      alle[i] = n;
+      await sSet(NACHTRAG_KEY, alle);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "nachtrag_zahlung", akteur,
+      ref: { nachtragId: id, nr: n.nr, projektId: n.projektId },
+      nachher: String(Math.round((+betrag || 0) * 100) / 100),
+      grund: clean(hinweis) || undefined });
+    invalidiere();
+    return n;
+  },
+
+  // ------------------------------------------------------------
+  //  30.10.2026 · QCM K21.13 — LE NACHWEIS SE COMPLÈTE, ET ÇA SE VOIT.
+  //
+  //  Un Nachtrag se note souvent avant d'avoir sa pièce sous la main : la
+  //  saisie laisse donc le Nachweis facultatif, et CETTE porte le complète.
+  //  Elle REMPLACE les trois listes d'un coup (c'est ce que l'écran envoie),
+  //  et le journal porte l'avant et l'après en NOMBRE de pièces — un dossier
+  //  qui perd son Nachweis d'une correction à l'autre se lit alors au Verlauf,
+  //  exactement comme pour les pièces d'un Bericht.
+  // ------------------------------------------------------------
+  async nachtragNachweisSetzen({ id, dateien = [], einsaetze = [], lnIds = [] }, akteur) {
+    const nw = nachtragNachweis({ dateien, einsaetze, lnIds });
+    let n = null, vorher = 0;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      const i = alle.findIndex((x) => x.id === id);
+      if (i < 0) throw new Error("Nachtrag nicht gefunden");
+      vorher = nachtragNachweis(alle[i]).anzahl;
+      n = { ...alle[i], dateien: nw.dateien, einsaetze: nw.einsaetze, lnIds: nw.lnIds };
+      alle[i] = n;
+      await sSet(NACHTRAG_KEY, alle);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "nachtrag_nachweis", akteur,
+      ref: { nachtragId: id, nr: n.nr, projektId: n.projektId },
+      vorher: String(vorher), nachher: String(nw.anzahl),
+      details: { dateien: nw.dateien.length, einsaetze: nw.einsaetze.length, lnIds: nw.lnIds.length } });
     invalidiere();
     return n;
   },

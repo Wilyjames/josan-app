@@ -10,12 +10,16 @@
 //  personnel, exigences). Les candidats Nachtrag sortent pré-chiffrés ;
 //  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
 // ============================================================
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
-import { euro, prozent, stunden } from "../../../lib/format.js";
+import { euro, prozent, stunden, uid } from "../../../lib/format.js";
+// 30.10.2026 · QCM K21.13 — la pièce du Nachweis passe par la porte de
+// fichiers de la maison (compression, plafond, relecture) avant d'être
+// référencée : jamais un renvoi vers un fichier qui n'existe pas.
+import { prepFile, saveFile } from "../../../lib/files.js";
 import { FUNKTIONEN, weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
@@ -25,7 +29,10 @@ import {
 } from "../logic.js"; import { zahlDe } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
+import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen,
+  // 30.10.2026 · QCM K21.13 / K21.17 — le Nachweis et l'encaissement se lisent
+  // par les MEMES fonctions que la porte et le document du client.
+  nachtragNachweis, nachtragZahlungSummeCt } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
@@ -178,6 +185,14 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const [registerSuche, setRegisterSuche] = useState("");
   const [registerKunde, setRegisterKunde] = useState(null); // Kunde déplié
   // n°108 : un Nachtrag que la machine ne voit pas — saisie LIBRE.
+  // 30.10.2026 · QCM K21.13 / K21.17 — le Nachweis d'un Nachtrag (pièces,
+  // Einsätze, Leistungsnachweise) et son Zahlungseingang, par id de Nachtrag.
+  // Deux formulaires ouverts un à la fois : la carte reste lisible.
+  const [nachweisId, setNachweisId] = useState(null);
+  const [nachweisForm, setNachweisForm] = useState({ einsaetze: "", lnIds: "", dateien: [] });
+  const [zahlId, setZahlId] = useState(null);
+  const [zahlForm, setZahlForm] = useState({ betrag: "", datum: "", hinweis: "" });
+  const nachweisDateiRef = useRef(null);
   const [freiOffen, setFreiOffen] = useState(false);
   const [frei, setFrei] = useState({ betreff: "", menge: "", einheit: "h", betrag: "", begruendung: "" });
   // n°112 : rattacher une Baustelle à la main.
@@ -365,6 +380,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
     // lui ; le message revient par le `catch` et s'affiche tel quel.
     const notiz = (entscheidGrund[n.id] || "").trim();
+    // K21.17 : le numéro de facture du pas « abgerechnet », saisi dans la
+    // boîte ci-dessous. Vide partout ailleurs — aucun autre pas ne l'écrit.
+    let rechnungNr = "";
     // ============================================================
     //  04.09.2026 — DÉCISION DE LA SESSION (audit §F) : les décisions non
     //  destructrices mais IMPORTANTES, prises d'un clic direct avec motif,
@@ -391,9 +409,20 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         : status === "abgelehnt"
           ? tt("Der Betrag zählt nicht zum Erlös. Ein abgelehnter Nachtrag lässt sich später wieder zur Prüfung geben.")
           : tt("Dieser Schritt ist endgültig: ein abgerechneter Nachtrag hat keinen weiteren Schritt mehr.");
+      // ============================================================
+      //  30.10.2026 · QCM K21.17 — LA BOÎTE DE « abgerechnet » DEMANDE LE
+      //  NUMÉRO DE FACTURE. C'est le pas qui affirme qu'une facture existe ;
+      //  il ne part donc plus sans la nommer. Le champ est capturé par la
+      //  boîte de la maison (`eingabe`), qui rend `{ ok, text }` — et jamais
+      //  la chaîne nue, pour qu'un texte vide ne se lise pas « annulé ».
+      //  L'ENCAISSEMENT N'EST PAS DEMANDÉ ICI : il est facultatif et il
+      //  s'écrit après coup, sur la carte (bloc « Zahlungseingang »).
+      // ============================================================
       const sicher = await frage({
         titel: tt("Bist du sicher?"),
         text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`,
+        ...(status === "abgerechnet"
+          ? { eingabe: { label: tt("Rechnungsnummer (Pflicht)"), pflicht: true } } : {}),
         // 17.09.2026 — la boîte relisait le motif pour les TROIS pas. Or le
         // champ « Grund der Entscheidung » n'est rendu qu'en face d'un
         // genehmigt/abgelehnt offert (l.1035) : au pas « abgerechnet » il est
@@ -408,13 +437,61 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         gefahr: status !== "genehmigt",
         okLabel: tt(AKTION_LABEL[status] || status),
       });
-      if (!sicher) return;
+      if (status === "abgerechnet") {
+        if (!sicher || !sicher.ok) return;
+        rechnungNr = sicher.text;
+      } else if (!sicher) return;
     }
     try {
-      const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole, notiz });
+      const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole, notiz, rechnungNr });
       const erloes = auswirkungen.find((a) => a.was === "erloes");
       toast && toast(tt("Gespeichert ✓") + (erloes ? " · " + tt(erloes.text) : ""));
       setEntscheidGrund((g) => ({ ...g, [n.id]: "" }));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  // ------------------------------------------------------------
+  //  30.10.2026 · QCM K21.13 — LE NACHWEIS S'ATTACHE ICI, SUR LA CARTE.
+  //  Le formulaire s'ouvre sur l'état DÉJÀ écrit (on complète, on n'efface
+  //  pas par surprise) ; la pièce passe par la porte de fichiers de la maison
+  //  AVANT d'être référencée — jamais un renvoi vers un fichier qui n'existe
+  //  pas (même doctrine que l'Anlage d'un Bericht).
+  // ------------------------------------------------------------
+  const nachweisOeffnen = (n) => {
+    const nw = nachtragNachweis(n);
+    setNachweisForm({ einsaetze: nw.einsaetze.join(", "), lnIds: nw.lnIds.join(", "),
+      dateien: nw.dateien });
+    setNachweisId(n.id);
+  };
+  const nachweisDateiWaehlen = async (ev) => {
+    const d = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!d) return;
+    try {
+      const pf = await prepFile(d, 1600);
+      const fid = uid();
+      await saveFile(fid, pf);
+      setNachweisForm((x) => ({ ...x, dateien: [...(x.dateien || []),
+        { dateiId: fid, name: pf.name, typ: pf.type || null }] }));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+  };
+  const nachweisSpeichern = async (n) => {
+    const liste = (txt) => String(txt || "").split(",").map((x) => x.trim()).filter(Boolean);
+    try {
+      await projekteRepository.nachtragNachweisSetzen({ id: n.id,
+        dateien: nachweisForm.dateien || [],
+        einsaetze: liste(nachweisForm.einsaetze), lnIds: liste(nachweisForm.lnIds) }, akteur);
+      setNachweisId(null);
+      toast && toast(tt("Nachweis gespeichert ✓"));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  // K21.17 — l'encaissement : facultatif, autant de fois qu'il le faut, et il
+  // ne change ni le statut ni l'Erlös (la somme facturée y compte déjà).
+  const zahlungSpeichern = async (n) => {
+    try {
+      await projekteRepository.nachtragZahlung({ id: n.id, betrag: zahlForm.betrag,
+        datum: zahlForm.datum, hinweis: zahlForm.hinweis }, akteur);
+      setZahlId(null); setZahlForm({ betrag: "", datum: "", hinweis: "" });
+      toast && toast(tt("Zahlungseingang erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const pdf = async (n) => {
@@ -1104,7 +1181,97 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <div className="kf-item-z">
                   <span className="fns">{tt(n.typLabel || n.typ)}</span>
                   {n.begruendung && <span className="fns">💬 {n.begruendung}</span>}
+                  {/* 30.10.2026 · QCM K21.13 — CE QUE LE DOSSIER PORTE, DIT SUR
+                      LA CARTE. Le document du client lit la même mesure
+                      (`nachtragNachweis`) : l'écran et le PDF ne peuvent plus
+                      dire deux choses du même Nachweis. Un Nachtrag SANS
+                      Nachweis le dit — il ne se tait pas. */}
+                  {(() => {
+                    const nw = nachtragNachweis(n);
+                    return nw.anzahl
+                      ? <span className="fns" data-anker="projekte.nachtrag-nachweis">
+                          📎 {tt("Nachweis")}: {nw.dateien.length} {tt("Anlage(n)")}
+                          {" · "}{nw.einsaetze.length} {tt("Einsatz/Einsätze")}
+                          {" · "}{nw.lnIds.length} {tt("Leistungsnachweis(e)")}</span>
+                      : <span className="fns" data-anker="projekte.nachtrag-nachweis">
+                          📎 {tt("Nachweis: noch keiner angehängt")}</span>;
+                  })()}
+                  {/* K21.17 — le numéro de facture, et ce qui est encaissé. Le
+                      reste à encaisser se lit à côté : une facture émise n'est
+                      pas un encaissement. */}
+                  {n.rechnungNr && <span className="fns" data-anker="projekte.nachtrag-rechnung">
+                    🧾 {tt("Rechnung")}: {n.rechnungNr}</span>}
+                  {n.status === "abgerechnet" && (() => {
+                    const bezahltCt = nachtragZahlungSummeCt(n);
+                    const offenCt = Math.round((+n.betrag || 0) * 100) - bezahltCt;
+                    return <span className="fns" data-anker="projekte.nachtrag-zahlung">
+                      💶 {tt("Zahlungseingang")}: {euro(bezahltCt / 100)}
+                      {offenCt > 0 ? ` · ${tt("offen")} ${euro(offenCt / 100)}` : ` · ${tt("vollständig")}`}</span>;
+                  })()}
                 </div>
+                {/* ------------------------------------------------------------
+                    30.10.2026 · QCM K21.13 — LE NACHWEIS S'ATTACHE. Trois
+                    morceaux, tous facultatifs un par un : la pièce, les
+                    Einsätze (SID) et les Leistungsnachweise. Le formulaire
+                    s'ouvre sur ce qui est DÉJÀ écrit : « speichern » complète,
+                    il ne vide pas par surprise.
+                    ------------------------------------------------------------ */}
+                {darfSchreiben && <div className="no-print pj-abstand">
+                  {nachweisId !== n.id
+                    ? <button className="btn-ghost sm" data-anker="projekte.nachtrag-nachweis-oeffnen"
+                        onClick={() => nachweisOeffnen(n)}>📎 {tt("Nachweis anhängen")}</button>
+                    : <div className="fgrid">
+                      <label className="f2">{tt("Einsätze (SID, mit Komma getrennt)")}
+                        <input className="inp" value={nachweisForm.einsaetze}
+                          data-anker="projekte.nachtrag-nachweis-einsaetze"
+                          onChange={(e) => setNachweisForm({ ...nachweisForm, einsaetze: e.target.value })} /></label>
+                      <label className="f2">{tt("Leistungsnachweise (IDs, mit Komma getrennt)")}
+                        <input className="inp" value={nachweisForm.lnIds}
+                          data-anker="projekte.nachtrag-nachweis-ln"
+                          onChange={(e) => setNachweisForm({ ...nachweisForm, lnIds: e.target.value })} /></label>
+                      <div className="f2">
+                        <span className="fns">📎 {(nachweisForm.dateien || []).length} {tt("Anlage(n)")}</span>
+                        {/* `hidden` (l'attribut HTML), pas un `style` en dur :
+                            cet écran n'en porte qu'UN, la largeur de la jauge,
+                            et son banc de format le garde. */}
+                        <input ref={nachweisDateiRef} type="file" accept="image/*,application/pdf" hidden
+                          data-anker="projekte.nachtrag-nachweis-datei" onChange={nachweisDateiWaehlen} />
+                        <button className="btn-ghost sm"
+                          onClick={() => nachweisDateiRef.current && nachweisDateiRef.current.click()}>
+                          ＋ {tt("Datei anhängen")}</button>
+                      </div>
+                      <div className="fakt">
+                        <button className="btn-ghost sm" onClick={() => setNachweisId(null)}>{tt("Abbrechen")}</button>
+                        <button className="btn-dark" data-anker="projekte.nachtrag-nachweis-speichern"
+                          onClick={() => nachweisSpeichern(n)}>{tt("Nachweis speichern")}</button>
+                      </div>
+                    </div>}
+                </div>}
+                {/* K21.17 — l'encaissement : FACULTATIF, et seulement sur un
+                    Nachtrag facturé. Il n'avance aucun statut. */}
+                {darfSchreiben && n.status === "abgerechnet" && <div className="no-print pj-abstand">
+                  {zahlId !== n.id
+                    ? <button className="btn-ghost sm" data-anker="projekte.nachtrag-zahlung-oeffnen"
+                        onClick={() => { setZahlForm({ betrag: "", datum: isoDay(new Date()), hinweis: "" }); setZahlId(n.id); }}>
+                        💶 {tt("Zahlungseingang erfassen (freiwillig)")}</button>
+                    : <div className="fgrid">
+                      <label>{tt("Betrag €")}
+                        <input className="inp w-betrag" type="number" step="0.01" value={zahlForm.betrag}
+                          data-anker="projekte.nachtrag-zahlung-betrag"
+                          onChange={(e) => setZahlForm({ ...zahlForm, betrag: e.target.value })} /></label>
+                      <label>{tt("Datum")}
+                        <DatumFeld className="inp w-datum" value={zahlForm.datum}
+                          onChange={(e) => setZahlForm({ ...zahlForm, datum: e.target.value })} /></label>
+                      <label className="f2">{tt("Hinweis")}
+                        <input className="inp" value={zahlForm.hinweis}
+                          onChange={(e) => setZahlForm({ ...zahlForm, hinweis: e.target.value })} /></label>
+                      <div className="fakt">
+                        <button className="btn-ghost sm" onClick={() => setZahlId(null)}>{tt("Abbrechen")}</button>
+                        <button className="btn-dark" data-anker="projekte.nachtrag-zahlung-speichern"
+                          onClick={() => zahlungSpeichern(n)}>{tt("Zahlungseingang speichern")}</button>
+                      </div>
+                    </div>}
+                </div>}
                 {/* n°115 — la décision porte son motif. Il est OBLIGATOIRE
                     pour une Ablehnung (décision du 09.08 : « un refus exige
                     son motif ») et bienvenu pour un accord : le numéro de

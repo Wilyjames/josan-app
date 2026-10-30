@@ -150,6 +150,90 @@ export const NACHTRAG_UEBERGANG = {
   abgerechnet: [],
 };
 
+// ============================================================
+//  30.10.2026 · QCM K21.17 (Entscheid des Inhabers : « Numéro de facture
+//  obligatoire, encaissement facultatif »).
+//
+//  CE QUI ETAIT MESURE (Cockpit-Test K4, Kapitel 21, FRAGE F21-1) : le
+//  circuit ne connaissait QUE le pas « abgerechnet » — sans numéro de
+//  facture, sans encaissement — et sonnait « abrechenbar » au LN-Management.
+//  « Abgerechnet » affirmait donc qu'une facture existait, sans qu'aucune
+//  trace ne dise LAQUELLE : le rapprochement Rechnung ↔ Baustelle, qui est
+//  tout le travail du LN-Management, repartait d'une recherche à la main.
+//  Et comme « abgerechnet » compte déjà dans l'Erlös (`nachtragErloesCt`),
+//  une somme entrait au résultat sans sa pièce.
+//
+//  L'ENCAISSEMENT EST UN AUTRE FAIT, et il reste FACULTATIF : facturer n'est
+//  pas être payé. Il s'écrit à part (`nachtragZahlung`), après coup, autant
+//  de fois qu'il le faut — et son absence ne bloque rien.
+// ============================================================
+/** K21.17 — null = le pas « abgerechnet » est complet, sinon le refus.
+ *  Une seule autorité : l'écran la lit avant le clic, la commande la
+ *  rejoue, et la porte du dépôt la rejoue encore. */
+export function nachtragAbrechnungFehler({ rechnungNr = "" } = {}) {
+  if (!String(rechnungNr == null ? "" : rechnungNr).trim())
+    return "Rechnungsnummer ist Pflicht (K21.17)";
+  return null;
+}
+
+/** K21.17 — l'encaissement est facultatif, mais ce qui est ÉCRIT doit être
+ *  vrai : un montant qui n'est pas un nombre et une date illisible ne
+ *  s'écrivent pas « pour ne rien perdre », ils mentent au bilan. */
+export function nachtragZahlungFehler({ betrag = null, datum = "" } = {}) {
+  const b = betrag === "" || betrag == null ? null : Number(betrag);
+  if (b == null || !Number.isFinite(b)) return "Zahlungsbetrag angeben";
+  if (b <= 0) return "Ein Zahlungseingang ist größer als 0";
+  const d = String(datum == null ? "" : datum).trim();
+  if (!d) return "Datum des Zahlungseingangs angeben";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(new Date(d + "T00:00:00Z").getTime()))
+    return "Bitte Datum wählen (JJJJ-MM-TT)";
+  return null;
+}
+
+/** K21.17 — la somme ENCAISSÉE d'un Nachtrag, en centimes. Ce qui n'a pas
+ *  été encaissé ne vaut pas zéro : la liste vide le dit (`zahlungen: []`),
+ *  et le reste à encaisser se lit à côté du montant facturé. */
+export function nachtragZahlungSummeCt(nachtrag) {
+  const liste = (nachtrag && Array.isArray(nachtrag.zahlungen)) ? nachtrag.zahlungen : [];
+  return liste.reduce((s, z) => s + Math.round((+(z && z.betrag) || 0) * 100), 0);
+}
+
+// ============================================================
+//  30.10.2026 · QCM K21.13 (Entscheid des Inhabers : « Oui, pièce jointe et
+//  lien missions/LN »).
+//
+//  CE QUI ETAIT MESURE (Cockpit-Test K4, Kapitel 21, ROT) : `nachtragErfassen`
+//  acceptait `dateien` et personne ne les lui donnait — aucun écran, aucun
+//  champ. Le Nachtrag ne portait donc NI pièce NI lien vers les Einsätze ou
+//  les Leistungsnachweise qui le justifient. Et le document du client
+//  affirmait pourtant, en toutes lettres, « dokumentiert Menge, Zeitraum und
+//  Nachweis lückenlos » (Audit 25 #7) : une phrase vraie du logiciel,
+//  fausse du dossier.
+//
+//  LE NACHWEIS EST DONC NOMMÉ ICI, en trois morceaux qui existent déjà dans
+//  la maison : les pièces (`dateien`, la référence `file:<id>`, comme le
+//  Leistungsnachweis et le Bericht), les Einsätze (`einsaetze`, des SID) et
+//  les Leistungsnachweise (`lnIds`). Un seul des trois suffit à faire un
+//  Nachweis ; aucun ne le fabrique à partir de rien.
+// ============================================================
+/** K21.13 — le Nachweis d'un Nachtrag, toujours dans la même forme.
+ *  `{ dateien, einsaetze, lnIds, anzahl }`. */
+export function nachtragNachweis(nachtrag) {
+  const n = nachtrag || {};
+  const liste = (v) => (Array.isArray(v) ? v : []);
+  const sauber = (v) => liste(v).map((x) => String(x == null ? "" : x).trim()).filter(Boolean);
+  const dateien = liste(n.dateien).filter((d) => d && (d.dateiId || d.name));
+  const einsaetze = [...new Set(sauber(n.einsaetze))];
+  const lnIds = [...new Set(sauber(n.lnIds))];
+  return { dateien, einsaetze, lnIds, anzahl: dateien.length + einsaetze.length + lnIds.length };
+}
+
+/** K21.13 — ce Nachtrag porte-t-il un Nachweis ? La phrase du document du
+ *  client ne se dit QUE si la réponse est oui (`export.js`). */
+export function hatNachweis(nachtrag) {
+  return nachtragNachweis(nachtrag).anzahl > 0;
+}
+
 /** null = le pas est permis, sinon le refus. */
 export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
   const bekannt = Object.keys(NACHTRAG_UEBERGANG);

@@ -34,7 +34,7 @@ import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 import { materialRepository } from "../modules/material/repository.js";
 import { unterkunftRepository } from "../modules/unterkunft/repository.js";
 import { projekteRepository } from "../modules/projekte/repository.js";
-import { nachtragUebergangFehler } from "../modules/projekte/nachtrag.js";
+import { nachtragUebergangFehler, nachtragAbrechnungFehler } from "../modules/projekte/nachtrag.js";
 import { statistikRepository } from "../modules/statistik/repository.js";
 import { entscheidungRepository } from "../modules/statistik/entscheidungen.js";
 
@@ -221,7 +221,7 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
       return rechte.fehler("nachtrag_entscheiden", drole);
     return rechte.fehler("nachtrag", drole);
   },
-  pruefen: ({ nachtrag, status, drole, notiz }, ) => {
+  pruefen: ({ nachtrag, status, drole, notiz, rechnungNr }, ) => {
     if (!nachtrag || !nachtrag.id) return "Nachtrag fehlt";
     // ============================================================
     //  13.08 · DÉFAUT n°115 — UN REFUS SANS MOTIF.
@@ -243,12 +243,23 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     // ============================================================
     if (status === "abgelehnt" && !String(notiz || "").trim())
       return "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
-    return nachtragUebergangFehler(nachtrag.status, status,
+    const weg = nachtragUebergangFehler(nachtrag.status, status,
       { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]) });
+    if (weg) return weg;
+    // 30.10.2026 · QCM K21.17 — « abgerechnet » exige son numéro de facture.
+    // MEME fonction que la porte du dépôt (qui la rejoue si on l'appelle
+    // directement), et APRÈS le chemin : un saut interdit se refuse pour ce
+    // qu'il est, pas pour un champ manquant.
+    if (status === "abgerechnet") {
+      const fr = nachtragAbrechnungFehler({ rechnungNr });
+      if (fr) return fr;
+    }
+    return null;
   },
-  schreiben: ({ nachtrag, status, akteur, notiz, drole }) =>
+  schreiben: ({ nachtrag, status, akteur, notiz, drole, rechnungNr }) =>
     projekteRepository.nachtragStatus(nachtrag.id, status, akteur, notiz || "",
-      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]) }),
+      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]),
+        rechnungNr: rechnungNr || "" }),
   // §9.3 : « Erlös seulement si genehmigt » — l'impact le dit à voix haute.
   auswirkungen: ({ status, nachtrag }) => [
     { was: "erloes",

@@ -71,8 +71,13 @@ describe("n°115 · une Ablehnung porte son motif", () => {
       .toBe(null);
     expect(pruefe({ nachtrag: { id: "n3", status: "pruefung" }, status: "eingereicht", drole: "projektmanager" }))
       .toBe(null);
-    expect(pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet", drole: "projektmanager" }))
-      .toBe(null);
+    // 30.10.2026 · QCM K21.17 — le pas « abgerechnet » exige désormais son
+    // numéro de facture ; l'encaissement reste facultatif et n'est pas de ce
+    // pas-là. Le circuit n'est pas alourdi ailleurs (les deux cas au-dessus).
+    expect(pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet",
+      drole: "projektmanager" })).toMatch(/Rechnungsnummer/);
+    expect(pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet",
+      drole: "projektmanager", rechnungNr: "RE-2026-0001" })).toBe(null);
   });
 
   it("⑦ le motif ne rachète PAS un droit manquant — S-098 tient", () => {
