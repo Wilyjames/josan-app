@@ -34,6 +34,7 @@ const U = {
   zu: "00000000-0000-4000-8000-00000c140003",         // aktiv = false
   unbekannt: "00000000-0000-4000-8000-00000c140004",  // drole sans correspondance
   ohne: "00000000-0000-4000-8000-00000c140005",       // auth.users sans ligne profiles
+  maDrift: "00000000-0000-4000-8000-00000c140006",    // role mitarbeiter + rolle dérivée
 };
 
 let db;
@@ -89,10 +90,16 @@ beforeAll(async () => {
   await konto(U.zu, "c14.zu@test", { drole: "lohn", droles: ["lohn", "teamleiter"], rolle: "lohn", aktiv: false });
   await konto(U.unbekannt, "c14.unbekannt@test", { drole: "kein_profil_das_es_gibt", droles: ["kein_profil_das_es_gibt"], rolle: "teamleiter" });
   await db.query("insert into auth.users (id, email) values ($1, $2)", [U.ohne, "c14.ohne@test"]);
+  // LE SALARIÉ DONT LA `rolle` A DÉRIVÉ — exactement ce que C13 répare, et qui
+  // existe DÉJÀ en base le temps que le nettoyage passe. Sans le court-circuit,
+  // l'UNION lui rendrait son ancien rôle À CÔTÉ de « mitarbeiter » (mesuré : la
+  // mutation « court-circuit retiré » survivait sans ce compte).
+  await konto(U.maDrift, "c14.madrift@test", { role: "mitarbeiter", drole: "teamleiter", droles: ["teamleiter"], rolle: "teamleiter" });
 
   // ---- AVANT : le trou, mesuré ------------------------------------------
   vorher.multi = await rollenVon(U.multi);
   vorher.ma = await rollenVon(U.ma);
+  vorher.maDrift = await rollenVon(U.maDrift);
   vorher.zu = await rollenVon(U.zu);
   vorher.unbekannt = await rollenVon(U.unbekannt);
   vorher.ohne = await rollenVon(U.ohne);
@@ -120,6 +127,7 @@ describe("C14 · das aktive Profil entscheidet", () => {
     await schalter(null);
     expect(await rollenVon(U.multi)).toEqual(vorher.multi);
     expect(await rollenVon(U.ma)).toEqual(vorher.ma);
+    expect(await rollenVon(U.maDrift)).toEqual(vorher.maDrift);
     expect(await rollenVon(U.zu)).toEqual(vorher.zu);
     expect(await rollenVon(U.unbekannt)).toEqual(vorher.unbekannt);
     expect(await rollenVon(U.ohne)).toEqual(vorher.ohne);
@@ -169,6 +177,9 @@ describe("C14 · das aktive Profil entscheidet", () => {
       expect(await rollenVon(U.ohne), `${wie} : pas de ligne profiles → NULL`).toBe(null);
       expect(await rollenVon(U.zu), `${wie} : aktiv = false → rien`).toEqual([]);
       expect(await rollenVon(U.ma), `${wie} : le court-circuit du salarié tient (R35)`)
+        .toEqual(["mitarbeiter"]);
+      expect(await rollenVon(U.maDrift),
+        `${wie} : et une rolle dérivée ne rend PAS son ancien rôle au salarié`)
         .toEqual(["mitarbeiter"]);
     }
     await schalter(null);

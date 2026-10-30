@@ -68,7 +68,7 @@
 --
 -- Rejouable : `create or replace`.
 --
--- Banc : src/__tests__/rechte/c14-nur-aktives-profil-pglite.test.js ①–⑨.
+-- Banc : src/__tests__/rechte/c14-nur-aktives-profil-pglite.test.js ①–⑪.
 --
 -- ROLLBACK (rend le corps d'avant, celui de 20261028030000 lignes 66-100) :
 --   delete from public.app_config where key = 'rechte_nur_aktives_profil';
