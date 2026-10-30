@@ -39,7 +39,7 @@ import {
 } from "../logic.js";
 import { unbestaetigteZeilen, stufeFuer, neueRueckmeldung } from "../rueck.js";
 import { relanceStufe } from "../versionierung.js";
-import { abwesenheitsKonflikte, abwesenheitNotif } from "../absenz.js";
+import { abwesenheitsKonflikte, abwesenheitNotif, n3Wirkung } from "../absenz.js";   /* QCM N3 (30.10.2026) : die Woche dieses Bancs ist IMMER der naechste Montag, also stets kuenftig — dort heisst der Kipp jetzt « abgelehnt ». Gefragt wird die Regel, nicht eine festgeschriebene Beschriftung. */
 
 const MA = "Bertil Bornemann";
 // ============================================================
@@ -359,7 +359,7 @@ describe("R09 · A10 — ce qui reste quand le plan bouge", () => {
 
     await rueckRepository.abwesenheitAbgleichen({ week: w,
       istAbwesend: (name) => (name === MA ? "Urlaub genehmigt" : null), maId: () => "ma-1" });
-    expect((await karte(w)).get(e.id).st).toBe("pendeln");
+    expect((await karte(w)).get(e.id).st).toBe(n3Wirkung(konflikte[0]));   /* QCM N3 : kuenftiger Tag → abgelehnt */
     expect(wochenBilanz(w, await karte(w)).minuten).toBe(0);
     const faelle = await sGet(FAELLE_KEY, []);
     expect(faelle).toHaveLength(1);

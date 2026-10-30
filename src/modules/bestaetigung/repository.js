@@ -32,8 +32,7 @@ import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
-import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif,
-  n3Wirkung, n3Grund, n3FallText, n3Notif, n3HeuteIso } from "./absenz.js";   // QCM N3 : kuenftig abgelehnt, heute Meldung
+import { abwesenheitsKonflikte, n3Wirkung, n3Grund, n3FallText, n3Notif, n3HeuteIso } from "./absenz.js";   /* QCM N3 : kuenftig abgelehnt, heute Meldung. `abwesenheitFallText`/`abwesenheitPendelnGrund`/`abwesenheitNotif` werden jetzt in absenz.js selbst gerufen (n3FallText/n3Grund/n3Notif fallen fuer heute woertlich darauf zurueck) — hier nicht mehr importiert. */
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 // 05.09.2026 — S99 : la phrase de refus se traduit AU MOMENT DU THROW.
@@ -907,8 +906,7 @@ const _rueckRepositoryRoh = {
     const offen = new Set((bestand || [])
       .filter((f) => f.quelle === "abwesenheit" && f.status === "offen")
       .map((f) => `${f.tag}|${f.name}|${f.schichtKey}`));
-    const ts = jetzt.toISOString();
-    const heuteIso = n3HeuteIso(jetzt);   // QCM N3
+    const ts = jetzt.toISOString();const heuteIso = n3HeuteIso(jetzt);   /* QCM N3 */
     const neuConf2 = { ...conf2 };
     const neueFaelle = [];
     const notifs = [];
@@ -934,10 +932,7 @@ const _rueckRepositoryRoh = {
         .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, k.name))
         .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
       const basis = materialisiereLegacy({ ...alt.schichten }, conf[wk], seine, wk in conf2);
-      // QCM N3 (Entscheid 30.10.2026) : ein KUENFTIGER Einsatz wird abgelehnt,
-      // heute und frueher bleiben „pendeln" — die Meldung von vorher.
-      const n3 = n3Wirkung(k, heuteIso);
-      neuConf2[wk] = { ...alt, ts, schichten: { ...basis,
+      const n3 = n3Wirkung(k, heuteIso);   /* QCM N3 : Tag > heute → abgelehnt, sonst pendeln wie bisher */ neuConf2[wk] = { ...alt, ts, schichten: { ...basis,
         [k.schichtKey]: { st: n3, ts, quelle: "app", grund: n3Grund(k, n3) } } };
       neueFaelle.push({
         id: uid(), tag: k.tag, name: k.name, schichtKey: k.schichtKey, day: k.day,
@@ -949,17 +944,11 @@ const _rueckRepositoryRoh = {
     if (!neueFaelle.length) return { faelle: [], notifs: [] };
     await sSet(CONF2_KEY, neuConf2);
     await sSet(FAELLE_KEY, [...(bestand || []), ...neueFaelle]);
-    // Changement de statut AUTOMATIQUE : tracé comme tel. QCM N3 — la trace
-    // dit LAQUELLE des deux suites a eu lieu ; « pendeln+abgelehnt » quand les
-    // deux se sont produites dans le même tour. Une écriture sans trace est une
-    // faute (doctrine n°158), et une trace qui nomme le mauvais statut aussi.
-    const n3Statuus = [...new Set(neueFaelle.map((f) => f.wirkung || "pendeln"))].sort();
-    await spure({ aktion: "abwesenheit_abgeglichen", akteur: "System", rolle: "system",
+    // Changement de statut AUTOMATIQUE : tracé comme tel. QCM N3 — la trace dit LAQUELLE des deux suites a eu lieu (« abgelehnt+pendeln » quand les deux sont tombées dans le même tour) : une trace qui nomme le mauvais statut est une faute comme une écriture sans trace (doctrine n°158).
+    const n3Statuus = [...new Set(neueFaelle.map((f) => f.wirkung || "pendeln"))].sort();   /* QCM N3 */ await spure({ aktion: "abwesenheit_abgeglichen", akteur: "System", rolle: "system",
       vorher: "bestaetigt", nachher: n3Statuus.join("+"),
       ref: { tag: week.tag },
-      details: { anzahl: neueFaelle.length, heute: heuteIso,
-        abgelehnt: neueFaelle.filter((f) => f.wirkung === "abgelehnt").length,
-        pendeln: neueFaelle.filter((f) => f.wirkung !== "abgelehnt").length,
+      details: { anzahl: neueFaelle.length, heute: heuteIso, abgelehnt: neueFaelle.filter((f) => f.wirkung === "abgelehnt").length, pendeln: neueFaelle.filter((f) => f.wirkung !== "abgelehnt").length,
         betroffen: neueFaelle.map((f) => `${f.name} ${f.schichtKey}`) } });
     // best-effort : table P1 en backend 'tables' (même schéma que validieren)
     if (dualSchreiben()) {

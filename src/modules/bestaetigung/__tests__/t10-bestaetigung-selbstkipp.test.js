@@ -31,6 +31,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
 import { bestaetigungRepository, rueckRepository, CONF2_KEY, FAELLE_KEY } from "../repository.js";
 import { sKey, schnappschuss, wochenStatus } from "../logic.js";
+import { n3Wirkung } from "../absenz.js";   /* QCM N3 (30.10.2026) : an einem KUENFTIGEN Tag heisst der Kipp jetzt « abgelehnt », an heute und frueher weiter « pendeln ». Dieses Banc fragt die Regel, statt eine Beschriftung festzuschreiben — so bleibt es richtig, wenn seine feste Woche (02.11-08.11.26) eines Tages in der Vergangenheit liegt. */
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { _resetDemo } from "../../notifications/repository.js";
 
@@ -192,7 +193,7 @@ describe("T10 · la confirmation du MA ne se renverse plus elle-même", () => {
     expect(nach.gelaufen, "un vrai changement de disponibilité relance l'abgleich").toBe(true);
 
     const map = await refetch(w);
-    expect(map.get(e.id).st, "le vert devenu faux repasse bien en pendeln").toBe("pendeln");
+    expect(map.get(e.id).st, "le vert devenu faux rebascule — QCM N3 : « abgelehnt » si le jour est à venir").toBe(n3Wirkung({ tagIso: isoTag }));
     expect(map.get(e.id).grund).toMatch(/Abwesenheit \(nicht verfügbar\)/);
     expect(await lesFaelle(), "le conflit est documenté, une fois").toHaveLength(1);
   });
@@ -213,7 +214,7 @@ describe("T10 · la confirmation du MA ne se renverse plus elle-même", () => {
     const nach = await rendern(u);
     expect(nach.gelaufen).toBe(true);
     const map = await refetch(w);
-    expect(map.get(e.id).st).toBe("pendeln");
+    expect(map.get(e.id).st).toBe(n3Wirkung({ tagIso: isoTag }));   /* QCM N3 */
     expect(map.get(e.id).grund).toMatch(/Abwesenheit \(Urlaub\)/);
   });
 
@@ -242,10 +243,13 @@ describe("T10 · la confirmation du MA ne se renverse plus elle-même", () => {
     // les bancs R09/A10 et absenz.test.js épinglent — un conflit vrai bascule,
     // documente son fall et sonne l'Einsatzleitung. C'est QUAND on l'appelle
     // qui a changé, pas ce qu'il fait.
+    // QCM N3 (30.10.2026) : ce que le magasin ÉCRIT a changé une fois — un
+    // jour À VENIR passe « abgelehnt », heute et plus tôt restent « pendeln ».
+    // Qu'il bascule, documente et sonne, cela n'a pas changé.
     const r = await rueckRepository.abwesenheitAbgleichen({ week: w, maId,
       istAbwesend: istAbwesendVon(new Map(), { [MA_ID]: { [isoTag]: "nein" } }) });
     expect(r.faelle).toHaveLength(1);
-    expect((await refetch(w)).get(e.id).st).toBe("pendeln");
+    expect((await refetch(w)).get(e.id).st).toBe(n3Wirkung({ tagIso: isoTag }));
   });
 });
 

@@ -33,7 +33,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { startpunktGeaendertNotif, STARTPUNKT_EMPFAENGER }
-  from "../../modules/notifications/ereignisse.js";
+  from "../../modules/notifications/startpunktMeldung.js";
 import { passtZuWho, sicheresZiel } from "../../modules/notifications/logic.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 
@@ -99,7 +99,7 @@ describe("B9 ② sie erreicht die zwei Profile wirklich, auf einem Schirm, den s
 
 describe("B9 ③ der Schirm ruft sie am Ort der Änderung auf", () => {
   it("App.jsx führt `startpunktGeaendertNotif` ein", () => {
-    expect(APP).toMatch(/startpunktGeaendertNotif[^;]*from "\.\.\/modules\/notifications\/ereignisse\.js"/);
+    expect(APP).toMatch(/startpunktGeaendertNotif[^;]*from "\.\.\/modules\/notifications\/startpunktMeldung\.js"/);
   });
 
   it("das Feld « Startpunkt / Adresse » meldet nach `updMe` und verschickt", () => {
@@ -132,7 +132,7 @@ describe("B9 ④ Datenschutz und Ränder", () => {
 
   it("kein Rollen-Literal und kein Recht in der neuen Familie", () => {
     const SRC = readFileSync(fileURLToPath(
-      new URL("../../modules/notifications/ereignisse.js", import.meta.url)), "utf8");
+      new URL("../../modules/notifications/startpunktMeldung.js", import.meta.url)), "utf8");
     const teil = SRC.slice(SRC.indexOf("QCM B9"));
     expect(teil).not.toMatch(/hatRecht|darfSchreiben|rechtOderStandard/);
   });
