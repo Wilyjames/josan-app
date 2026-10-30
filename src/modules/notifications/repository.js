@@ -26,7 +26,7 @@ import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./not
 import { DISPO_ALLOW, ansichtenVon } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js"; import { glockeZeilen, zeilenSeit, LESESTAND_EINBETTUNG } from "./glockeZeilen.js";   // W2 P14 — lecture incrémentale de la table
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { absenderFehler } from "./absender.js";   /* QCM 30.10.2026 · E1 — wer darf wem eine Glocke schicken */
 // 04.09.2026 - K-0318 : la garde de pose lit la cellule, donc elle doit savoir
 // quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
 import { maByName } from "../../lib/lohn.js";
@@ -1894,7 +1894,7 @@ const _notificationsRepositoryRoh = {
   /** @rueckweg zurueckziehen — §11.1 : l'émetteur retire sa cloche quand le
    *  fait est réglé ; c'est le retour exact de l'émission. */
   async sende(n) {
-    pruefeEmpfaenger(n); // adresse inconnue = notification perdue en silence
+    pruefeEmpfaenger(n); /* E1 : und WER schickt, wird gefragt — der Entscheid des Inhabers vom 30.10.2026 (absender.js) */ { const e1 = absenderFehler(n); if (e1) throw new Error(e1); } // adresse inconnue = notification perdue en silence
     // Bascule 24.07 — Doppelschreiben : le KV reste TOUJOURS écrit (rollback
     // d'équipe possible à tout instant), et en mode équipe chaque émission
     // part AUSSI dans la table `notifications` via l'Edge Function `notify`
@@ -1944,7 +1944,7 @@ const _notificationsRepositoryRoh = {
   async sendeAlle(liste) {
     const lot = Array.isArray(liste) ? liste.filter(Boolean) : [];
     if (!lot.length) return [];
-    for (const n of lot) pruefeEmpfaenger(n);
+    for (const n of lot) { pruefeEmpfaenger(n); const e1 = absenderFehler(n); if (e1) throw new Error(e1); }   /* E1 : ein Refus im Lot refuse das Lot — eine verschwiegene Glocke wäre schlimmer (QCM 30.10.2026) */
     const be = notificationsBackend();
     if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
       // 26.10.2026 (perf WP1b) : seuls les avis NEUFS ou CHANGÉS (par rapport
