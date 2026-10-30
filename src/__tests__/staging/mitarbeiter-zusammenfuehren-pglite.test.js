@@ -18,6 +18,12 @@
 //     kein Token → Exit 1 ; alles vor jedem Netzaufruf.
 //  ⑦ Unklares Paar (beide aktiv) → Exit 3, nichts geschrieben.
 //  ⑧ Ausgabe : keine ids, keine Namen.
+//  ⑨ (Befund 1 K4-PRÜFER-Y) verbuchte Zuweisungen, ohne und mit Ziel-agg am
+//     selben Tag : agg_ma_stunden wird NICHT direkt umgehängt, die Trigger
+//     buchen um ; die Summe beider Fichen bleibt gleich, alles steht am Ziel ;
+//     ein zweiter Lauf ist ein No-Op.
+//  ⑩ (Befund 2) ma_konten bleibt mit den Bewegungen am Duplikat, gemeldet.
+//  ⑪ (Befund 7) Kopien ohne FK werden gezählt, nicht angeglichen.
 //
 //  DATEN ERFUNDEN.
 // ============================================================
@@ -34,7 +40,8 @@ const SKRIPT = "scripts/staging/mitarbeiter-zusammenfuehren.mjs";
 let db;
 const u = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const AKTIV = u(1), DUP = u(2), AKTIV2 = u(3), BEIDE_AKTIV = u(4), LOGIN = u(90);
-const NAMEN = ["Erfundene Person Eins", "Erfundene Person Zwei", "Erfundene Person Drei", "Erfundene Person Vier"];
+const ZIEL3 = u(11), DUP3 = u(12);
+const NAMEN = ["Erfundene Person Eins", "Erfundene Person Zwei", "Erfundene Person Drei", "Erfundene Person Vier", "Erfundene Person Fünf", "Erfundene Person Sechs"];
 
 const lesen = async (q) => {
   await db.exec("begin transaction read only");
@@ -66,8 +73,8 @@ beforeAll(async () => {
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await db.exec("reset role");
-  await db.query(`insert into public.mitarbeiter (id, name, aktiv) values ($1, $2, true), ($3, $4, false), ($5, $6, true), ($7, $8, true)`,
-    [AKTIV, NAMEN[0], DUP, NAMEN[1], AKTIV2, NAMEN[2], BEIDE_AKTIV, NAMEN[3]]);
+  await db.query(`insert into public.mitarbeiter (id, name, aktiv) values ($1, $2, true), ($3, $4, false), ($5, $6, true), ($7, $8, true), ($9, $10, true), ($11, $12, false)`,
+    [AKTIV, NAMEN[0], DUP, NAMEN[1], AKTIV2, NAMEN[2], BEIDE_AKTIV, NAMEN[3], ZIEL3, NAMEN[4], DUP3, NAMEN[5]]);
   // Zweites Login-Konto am Duplikat.
   await db.query(`insert into auth.users (id, email) values ($1, 'erfunden@example.invalid')`, [LOGIN]);
   await db.query(`insert into public.profiles (id, email, mitarbeiter_uuid) values ($1, 'erfunden@example.invalid', $2)
@@ -89,6 +96,19 @@ beforeAll(async () => {
   // Eine Tabelle, die in keiner Liste steht : nur der Katalog kennt sie.
   await db.exec(`create table public.bank_nur_katalog (id serial primary key, wer uuid references public.mitarbeiter (id))`);
   await db.query(`insert into public.bank_nur_katalog (wer) values ($1), ($1)`, [DUP]);
+  // Konto am Duplikat (Befund 2).
+  await db.query(`insert into public.ma_konten (mitarbeiter_id) values ($1)`, [DUP]);
+  // Kopien ohne FK (Befund 7) : ein Lohnsatz trägt die id als Text, app_state nennt sie.
+  await db.query(`insert into public.lohn_stundensaetze (mitarbeiter_ref, art, satz) values ($1, 'grundlohn', 16)`, [DUP]);
+  await db.query(`insert into public.app_state (key, value) values ('bank:kopie', $1)`, [JSON.stringify({ pers: [DUP] })]);
+  // ⑨ verbuchte Zuweisungen : DUP3 an zwei Tagen (450 min), ZIEL3 am zweiten Tag selbst.
+  const verbucht = async (wer, datum) => {
+    const sid = (await db.query(`insert into public.schichten (baustelle_id, datum, woche_id, von, bis, status) values ($1, $2, $3, '07:00', '15:00', 'geplant') returning id, version`, [b, datum, w])).rows[0];
+    await db.query(`insert into public.zuweisungen (schicht_id, mitarbeiter_id, status, bestaetigte_version) values ($1, $2, 'bestaetigt', $3)`, [sid.id, wer, sid.version]);
+  };
+  await verbucht(DUP3, "2026-11-03");
+  await verbucht(DUP3, "2026-11-04");
+  await verbucht(ZIEL3, "2026-11-04");
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -99,7 +119,13 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(await fingerabdruck()).toEqual(vorher);
     expect(r.exit).toBe(0);
     expect(r.geschrieben).toBe(false);
-    expect(r.paare[0].zeilen).toBe(10);
+    expect(r.paare[0].zeilen).toBe(9);
+    expect(r.paare[0].spalten["public.agg_ma_stunden.mitarbeiter_id"]).toBeUndefined();
+    expect(r.paare[0].ausgelassen).toEqual({ "public.agg_ma_stunden.mitarbeiter_id": 1, "public.ma_konten.mitarbeiter_id": 1, "public.profiles.mitarbeiter_uuid": 1 });
+    // ⑪ Kopien ohne FK : gezählt.
+    expect(r.paare[0].kopien["public.lohn_stundensaetze.mitarbeiter_ref"]).toBe(1);
+    expect(r.paare[0].kopien["public.app_state (value)"]).toBe(1);
+    expect(zeilen.join("\n")).toMatch(/KOPIE ohne FK public\.lohn_stundensaetze\.mitarbeiter_ref : 1/);
     expect(r.paare[0].spalten["public.bank_nur_katalog.wer"]).toBe(2);
     expect(r.paare[0].spalten["public.profiles.mitarbeiter_uuid"]).toBeUndefined();
   });
@@ -109,7 +135,7 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     const r = await lauf({ paare: [[DUP, AKTIV]], ja: true });
     expect(r.exit).toBe(0);
     expect(r.geschrieben).toBe(true);
-    for (const t of ["public.zuweisungen", "public.schicht_bestaetigungen", "public.wochen_bestaetigungen", "public.lohn_stundensaetze", "public.ist_zeiten", "public.agg_ma_stunden"]) {
+    for (const t of ["public.zuweisungen", "public.schicht_bestaetigungen", "public.wochen_bestaetigungen", "public.lohn_stundensaetze", "public.ist_zeiten"]) {
       expect([t, await amDup(t)]).toEqual([t, 0]);
       expect([t, await amAktiv(t)]).toEqual([t, 1]);
     }
@@ -118,7 +144,12 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     // Urlaub : 12-01 umgehängt, 12-02 kollidiert und bleibt am Duplikat (nichts gelöscht).
     expect(await amDup("public.urlaub_buchungen")).toBe(1);
     expect(await amAktiv("public.urlaub_buchungen")).toBe(2);
-    expect(r.ergebnis.umgehaengt).toBe(9);
+    expect(r.ergebnis.umgehaengt).toBe(8);
+    // Ausgelassen : das Aggregat (offene Zuweisung, nichts verbucht) und das Konto bleiben.
+    expect(await amDup("public.agg_ma_stunden")).toBe(1);
+    expect(await amDup("public.ma_konten")).toBe(1);
+    // Kopien ohne FK : nicht angeglichen.
+    expect(await n(`select count(*)::int n from public.lohn_stundensaetze where mitarbeiter_ref = $1`, [DUP])).toBe(1);
     expect(r.ergebnis.konflikte).toBe(1);
     // Sicherung : genau eine neue Zeile, sie trägt die Zeilen VOR der Änderung.
     expect(await n(`select count(*)::int n from public.sicherungen`)).toBe(sVorher + 1);
@@ -128,6 +159,10 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     const vorAenderung = s[0].inhalt.zeilen["public.zuweisungen.mitarbeiter_id"];
     expect(vorAenderung).toHaveLength(1);
     expect(vorAenderung[0].mitarbeiter_id).toBe(DUP);
+    // Befund 3 : die Sicherung trägt beide Fichen und auch die ausgelassenen Zeilen beider Fichen.
+    expect(s[0].inhalt.fichen.map((f) => f.id).sort()).toEqual([AKTIV, DUP]);
+    expect(s[0].inhalt.zeilen["public.urlaub_buchungen.mitarbeiter_id"]).toHaveLength(3);
+    expect(s[0].inhalt.zeilen["public.agg_ma_stunden.mitarbeiter_id"]).toHaveLength(1);
     // Beide Fichen bestehen weiter, unverändert.
     expect(await n(`select count(*)::int n from public.mitarbeiter where id in ($1, $2)`, [DUP, AKTIV])).toBe(2);
   });
@@ -154,6 +189,28 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(r.exit).toBe(3);
     // Ein Duplikat in zwei Paaren (zwei mögliche Ziele) : ebenfalls unklar.
     expect((await lauf({ paare: [[DUP, AKTIV], [DUP, AKTIV2]], ja: true })).exit).toBe(3);
+    expect(await fingerabdruck()).toEqual(vorher);
+  });
+
+  it("⑨ verbuchte Zuweisungen : Stunden-Summe gleich, alles am Ziel, zweiter Lauf No-Op", async () => {
+    const agg = async (wer) => (await db.query(`select coalesce(sum(netto_min), 0)::int as min, coalesce(sum(bestaetigt), 0)::int as anz from public.agg_ma_stunden where mitarbeiter_id = $1`, [wer])).rows[0];
+    const vorDup = await agg(DUP3), vorZiel = await agg(ZIEL3);
+    expect(vorDup.min).toBeGreaterThan(0);
+    expect(vorZiel.min).toBeGreaterThan(0);
+    const r = await lauf({ paare: [[DUP3, ZIEL3]], ja: true });
+    expect(r.exit).toBe(0);
+    expect(r.geschrieben).toBe(true);
+    const nachDup = await agg(DUP3), nachZiel = await agg(ZIEL3);
+    expect(nachDup).toEqual({ min: 0, anz: 0 });
+    expect(nachZiel).toEqual({ min: vorDup.min + vorZiel.min, anz: vorDup.anz + vorZiel.anz });
+    // Je Tag : der Tag ohne Ziel-agg und der Tag mit Ziel-agg.
+    const tag = async (wer, t) => (await db.query(`select coalesce(sum(netto_min), 0)::int as m from public.agg_ma_stunden where mitarbeiter_id = $1 and tag = $2`, [wer, t])).rows[0].m;
+    expect(await tag(ZIEL3, "2026-11-03")).toBe(vorDup.min / 2);
+    expect(await tag(ZIEL3, "2026-11-04")).toBe(vorDup.min);
+    expect(await n(`select count(*)::int n from public.zuweisungen where mitarbeiter_id = $1`, [DUP3])).toBe(0);
+    const vorher = await fingerabdruck();
+    const r2 = await lauf({ paare: [[DUP3, ZIEL3]], ja: true });
+    expect(r2.geschrieben).toBe(false);
     expect(await fingerabdruck()).toEqual(vorher);
   });
 
