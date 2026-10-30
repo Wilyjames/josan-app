@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T06:40:10.362Z",
+ "erzeugtAm": "2026-10-30T20:55:08.474Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7411
+   "gestes": 7413
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,7 +27,7 @@
   "liens": 3153,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7411,
+  "gestes": 7413,
   "gestesPorteurs": 5497,
   "liensOuverts": 3153,
   "liensFermes": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 531,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13475,
+  "lectures": 13477,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -16324,6 +16324,30 @@
      ]
     },
     {
+     "id": "2026-11-27|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
+     "tor": "verwaltungRepository.urlaubJahrUebernehmen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log",
+      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
+     "tor": "verwaltungRepository.urlaubSpeichern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
+      "lien:verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
+      "lien:verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
+      "lien:verwaltungRepository.urlaubSpeichern>tabelle:event_log",
+      "lien:verwaltungRepository.urlaubSpeichern>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-27|verwaltung|rueckweg|funktionenRepository.funktionenBestaetigen#kontrolle",
      "tor": "funktionenRepository.funktionenBestaetigen",
      "akteur": "verwaltung",
@@ -19484,6 +19508,11 @@
     "verwaltungRepository.uebertragVerfallAufheben>tabelle:event_log",
     "verwaltungRepository.uebertragVerfallAufheben>tabelle:notifications",
     "verwaltungRepository.uebertragVerfallAufheben>tabelle:papierkorb",
+    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
+    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
+    "verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log",
+    "verwaltungRepository.urlaubJahrUebernehmen>tabelle:papierkorb",
     "verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
     "verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
     "verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
@@ -75210,30 +75239,6 @@
      ]
     },
     {
-     "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
-     "tor": "verwaltungRepository.urlaubJahrUebernehmen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log",
-      "lien:verwaltungRepository.urlaubJahrUebernehmen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
-     "tor": "verwaltungRepository.urlaubSpeichern",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
-      "lien:verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
-      "lien:verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
-      "lien:verwaltungRepository.urlaubSpeichern>tabelle:event_log",
-      "lien:verwaltungRepository.urlaubSpeichern>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubStornieren#kontrolle",
      "tor": "verwaltungRepository.urlaubStornieren",
      "akteur": "verwaltung",
@@ -76769,16 +76774,6 @@
     "verwaltungRepository.uebertragVerfallBuchen>lokal:verlauf:offen",
     "verwaltungRepository.uebertragVerfallBuchen>tabelle:event_log",
     "verwaltungRepository.uebertragVerfallBuchen>tabelle:papierkorb",
-    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:eventlog",
-    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
-    "verwaltungRepository.urlaubJahrUebernehmen>lokal:verlauf:offen",
-    "verwaltungRepository.urlaubJahrUebernehmen>tabelle:event_log",
-    "verwaltungRepository.urlaubJahrUebernehmen>tabelle:papierkorb",
-    "verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
-    "verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
-    "verwaltungRepository.urlaubSpeichern>lokal:verlauf:offen",
-    "verwaltungRepository.urlaubSpeichern>tabelle:event_log",
-    "verwaltungRepository.urlaubSpeichern>tabelle:papierkorb",
     "verwaltungRepository.urlaubStornieren>kv:state:eventlog",
     "verwaltungRepository.urlaubStornieren>kv:state:notifv2",
     "verwaltungRepository.urlaubStornieren>kv:state:verwaltung",
@@ -90376,7 +90371,7 @@
     "2026-11-26|master|rechte-rueckgabe|buero|lohn#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|entscheidung_vorschlag|statistiker#kontrolle"
    ],
-   "gestesCompte": 101,
+   "gestesCompte": 103,
    "acteSigne": {
     "schreiber": "App.setStammdaten"
    },
