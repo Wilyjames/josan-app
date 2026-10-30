@@ -2563,6 +2563,10 @@
     "20261031099520": [
       "koerper:uebernahme_bestaetigungen()"
     ],
+    "20261031099600": [
+      "funktion:dokumente_kopf_stand_fiche(p_id text)",
+      "koerper:dokumente_kopf_stand_fiche(p_id text)"
+    ],
     "20261031099850": [
       "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)"
     ],

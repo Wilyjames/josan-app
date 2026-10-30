@@ -20,7 +20,7 @@ import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js";   // 28.10 EXT-33 A04 : le cache suit la source
 
 let konfig = null;
-let geladen = false;
+let geladen = false; let konfigLesung = null;   // K4-WELLE 30.10 (Audit 34 Nr. 6) : la lecture groupée du démarrage, partagée avec la planung (appConfigZeilen)
 
 async function sb() {
   const m = await import("../supabase.js");
@@ -69,12 +69,12 @@ function ladeKonfig() {
       if (error || !Array.isArray(data)) { konfigSetzen(null); return; }
       const zeile = (k) => data.find((z) => z && z.key === k);
       konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);
-      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null);
+      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null); return data;   // Vereinigung (K3-QCM-2, Nachzug auf r363.3m) : der Schalter der Schreibquittung vom Train UND das `return data` der Welle — die Boot-Lesung gibt ihre Zeilen weiter (appConfigZeilen, R5)
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
-  lesen();
+  konfigLesung = lesen();
   try { setInterval(lesen, 5 * 60 * 1000); } catch { /* hors navigateur */ }
-}
+} /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
 //  PURGE du drapeau de recette (24.07) — CAUSE de « rien ne fonctionne plus ».

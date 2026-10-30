@@ -605,7 +605,7 @@ export async function sGetPraefix(rohPraefix){werteKontoAngleichen();
 // tous ne font pas (p. ex. fahrzeugDokumentAnlegen). sSet étant le point de
 // passage UNIQUE de toute écriture, on notifie ici : n'importe quel écran peut
 // réagir à n'importe quelle écriture, sans rien câbler dans chaque repository.
-const schreibHorcher=new Set();
+const schreibHorcher=new Set();const ficheHorcher=new Set();export function aufFicheGeschrieben(fn){if(typeof fn!=="function")return()=>{};ficheHorcher.add(fn);return()=>ficheHorcher.delete(fn);}function ficheMelden(key,dok,vor,r){for(const fn of ficheHorcher){try{fn({key,dok,vor:vor&&vor.v!=null?vor.v:null,nach:r.version,konto:kontoJetzt()});}catch(e){console.warn("[storage] Fiche-Horcher",e);}}}   // K4-WELLE 30.10 (Audit 33 H2) : une fiche posée par dokument_setzen (`r.teil`), avec la version d'avant et d'après — kopfStand.js en recoud la tête sans relire le stand
 export function aufSchreiben(fn){
   if(typeof fn!=="function")return()=>{};
   schreibHorcher.add(fn);
@@ -804,11 +804,11 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKont
     if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
       const warSchon460=ausstandHat(key);ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon460);
       const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
-    try{const r=ent&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,json,versionen.get(key),ent.ids,ent.grund):teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
+    try{const vorV=versionen.get(key);const r=ent&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,json,versionen.get(key),ent.ids,ent.grund):teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
       sitzungWiederDa();       // l'écriture est passée : la session est vivante
       // Notre écriture devient la nouvelle référence : deux écritures de suite
       // dans le même onglet passent sans relire.
-      const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}
+      const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}if(!fremdKonto&&!ent&&teil&&teil.dok&&r&&r.teil===true)ficheMelden(key,teil.dok,vorV,r);   // K4-WELLE (Köpfe-Delta)
       if(!fremdKonto)spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
       if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
