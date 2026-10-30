@@ -205,6 +205,16 @@ describe("K12.13–K12.15 · der globale Verlauf", () => {
   });
 });
 
+describe("K12.15b · der Verlauf-Kopf widerspricht der Richtigstellung nicht", () => {
+  // Am Schirm (Staging, 30.10.2026): « Nur Lesen: ein Verlauf wird nie korrigiert. »,
+  // und jede Zeile darunter bietet « Diese Eintragung richtigstellen » an.
+  it("der Kopftext sagt nicht « nie korrigiert », sondern dass die Richtigstellung ergänzt", () => {
+    const src = readFileSync("src/modules/verlauf/components/VerlaufView.jsx", "utf8");
+    expect(src).toMatch(/Diese Eintragung richtigstellen/);
+    expect(src).not.toMatch(/ein Verlauf wird nie korrigiert/);
+  });
+});
+
 describe("K12.16 · keine Behauptung externer Zertifizierung am Schirm", () => {
   it("kein UI-Text verspricht revisionssichere/zertifizierte Archivierung", () => {
     const treffer = [];
