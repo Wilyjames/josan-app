@@ -88,7 +88,7 @@ describe("n°392 · la ventilation ne rend pas 0,00 € quand elle n'a pas le dr
     // L'option « Einsatzleiter » n'a PAS été choisie : hors LOHN_JE_PERSON,
     // la colonne dit « — », photo du mois clos comprise. Le garde du ZÉRO
     // (③ ci-dessous) reste la marche suivante.
-    expect(VUE).toContain("const euroJePerson = !drole || siehtLohnJePerson(drole);");
+    expect(VUE).toContain("const euroJePerson = siehtLohnJePerson(drole);");   // K4-QCM-LUECKEN 30.10 (Lücke 3) : ohne Profil kein €
     expect((VUE.match(/\{!euroJePerson \? STRICH : /g) || []).length).toBe(2);
   });
 

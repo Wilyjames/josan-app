@@ -86,7 +86,7 @@ async function bueroSpalte(drole, { ohneRollengarde = false } = {}) {
   const saetzeLesbar = !drole || darfLohnsaetze(drole);
   const betragZeigen = (betrag, stunden) => saetzeLesbar || +betrag > 0 || !(+stunden > 0);
   const out = {};
-  const euroJePerson = ohneRollengarde || !drole || siehtLohnJePerson(drole);
+  const euroJePerson = ohneRollengarde || siehtLohnJePerson(drole);   // K4-QCM-LUECKEN 30.10 : wie das Écran, ohne Profil kein €
   for (const [maId, k] of Object.entries(heute)) {
     const name = (STAMM.mitarbeiter.find((m) => m.id === maId) || {}).name || maId;
     if (!euroJePerson) { out[maId] = { wert: "—", foto: false }; continue; }
@@ -211,7 +211,7 @@ describe("27.10.2026 · Inhaber-QCM ersetzt Q16 — € je Person nur master / c
   });
   it("la garde de rôle est la marche ZÉRO de l'écran, avant la photo", () => {
     const vue = VUE();
-    expect(vue).toContain("const euroJePerson = !drole || siehtLohnJePerson(drole);");
+    expect(vue).toContain("const euroJePerson = siehtLohnJePerson(drole);");
     expect(vue).toContain('{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)');
     expect(vue).toContain('{!euroJePerson ? STRICH : bueroOk');
   });
