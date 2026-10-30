@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261031120000 · K3-SAKRA-LN-AENDERN (Koordinator #20 6523654296, Punkt 22)
+-- 20261031120300 · K3-SAKRA-LN-AENDERN (Koordinator #20 6523654296, Punkt 22)
 -- DER SAKRA ÄNDERT DEN LEISTUNGSNACHWEIS SEINER BAUSTELLE — ALS NEUE FASSUNG.
 -- =============================================================================
 -- INHABER (Vorgabe) : « Der Sakra muss den LN (digitalisiert) selbst ändern

@@ -10,7 +10,7 @@
 //
 //  ① Berta (Sakra) ändert die Zeit von Dora (bis 15:30 → 17:00) → am Server
 //    eine NEUE Fassung v2 (Vorgänger v1, Herkunft « sakra », Verlauf), v1
-//    unverändert. ROT ohne 20261031120000 (42501 « nicht angelegt »).
+//    unverändert. ROT ohne 20261031120300 (42501 « nicht angelegt »).
 //  ② Neuladen (frisches Gerät) : die Änderung ist da, die Kette hat zwei Fassungen.
 //  ③ Nach der Kundenunterschrift : gesperrt — das Tor sagt es, der Server 42501.
 //  ④ Dora (MA, nicht Sakra) : das Tor sagt nein, der Server 42501.
@@ -34,8 +34,8 @@ vi.mock("../../modules/notifications/repository.js", () => ({
   notificationsRepository: { async sendeAlle(l) { globalThis.__k3Glocken = [...(globalThis.__k3Glocken || []), ...l]; return l; }, async sende(n) { return n; } },
 }));
 
-const OHNE = globalThis.process.env.K3_SAKRA_OHNE === "1";   // « vorher » : alle Migrationen ausser 20261031120000
-const MIGRATION = "20261031120000_k3_sakra_ln_aendern.sql";
+const OHNE = globalThis.process.env.K3_SAKRA_OHNE === "1";   // « vorher » : alle Migrationen ausser 20261031120300
+const MIGRATION = "20261031120300_k3_sakra_ln_aendern.sql";
 const BERTA_U = "00000000-0000-4000-8000-0000053a0001";
 const DORA_U = "00000000-0000-4000-8000-0000053a0002";
 const KEY = "state:dokumente";

@@ -11,7 +11,7 @@
 //  Inhalt still zurück und lehnte eine neue Fassung ab.
 //
 //  DIE REGEL (dieselbe am Server : `ln_sakra_fassung_grund`,
-//  20261031120000) :
+//  20261031120300) :
 //   · das Recht `ln.sakra_aendern` (Standard : mitarbeiter, im Rechte-Schirm
 //     einstellbar) ;
 //   · das Konto ist Sakra im Kasten `baustelle` des LN (« <Woche>|<Block> »,
