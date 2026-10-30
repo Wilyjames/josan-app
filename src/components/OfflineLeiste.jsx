@@ -25,7 +25,7 @@ import { baustelleKaskadenWiederaufnehmen, kaskadenNachholenErlaubt } from "../l
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
-import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js";
+import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { quelleFehltSichtbar, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js";   // K4-QUELLE-NOTATION (Meldung Nr. 13)
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
@@ -109,7 +109,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [nichtGesendet, setNichtGesendet] = useState(false);
   // r35 (27.10.2026) : une projection vide d'une clé qui a des données se DIT (kvEigen.js#quelleFehltMelden).
   const [quelleFehlt, setQuelleFehlt] = useState(() => quelleFehltListe());
-  useEffect(() => aufQuelleFehlt(setQuelleFehlt), []);
+  useEffect(() => aufQuelleFehlt(setQuelleFehlt), []); useRechteStand();   // K4-QUELLE-NOTATION : neu bewerten, sobald Rechte/Akteur da sind
   // r35 (27.10.2026) : une saisie d'une clé « à part » refusée au rejeu reste dans la file et se DIT
   // (storage.js, fin du fichier : teil_verweigert) — même en ligne, avec « Erneut versuchen ».
   const [teilAb, setTeilAb] = useState(() => { try { return teilAbgelehnteSchreibungen(); } catch { return []; } });
@@ -221,11 +221,11 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   }, []);
 
   if (modus() !== "team") return null;
-  const fehltHinweis = quelleFehlt.length > 0 ? (
+  const fehltSichtbar = quelleFehltSichtbar(quelleFehlt, akteurRollen(verlaufAkteur())); const fehltHinweis = fehltSichtbar.length > 0 ? (   // K4-QUELLE-NOTATION : eine Verweigerung wegen Recht ist kein « Quelle fehlt »
     <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
       <span className="off-punkt" />
       <b>{tt("Quelle fehlt")}</b>
-      <span>{quelleFehlt.map((k) => schluesselText(k).text).join(", ")} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
+      <span>{fehltSichtbar.map((k) => schluesselText(k).text).join(", ")} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
     </div>) : null;
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.

@@ -24,7 +24,7 @@ import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten } from "../../lib/verlauf.js"; import { kvLesenErlaubt } from "../../lib/kvLeseRecht.js";   // K4-QUELLE-NOTATION : state:notation nur mit Recht
 import { DROLE_LABEL } from "../../lib/roles.js";
 import {
   abteilungVon, dokuFehler, periodeSpanne, dokuDateiname,
@@ -665,7 +665,7 @@ const LESER = {
     const weeks = await wochenLesen(spanne, { rueckstandTage: 120 });
     const [conf2, durch, ist, lnState, fotos, notation, sonstige, materialStore, fuelreq, tbZuordnung, fahrg] = await Promise.all([
       sGet(CONF2_KEY, {}), sGet(DURCH_KEY, {}), sGet("state:ist", {}), sGet(LN_KEY, {}), sGet(BAUSTELLENFOTOS_KEY, {}),
-      sGet(NOTATION_KEY, {}), sGet(SONSTIGE_KEY, {}), sGet(MATERIAL_KEY, {}), sGet(FUELREQ_KEY, {}), sGet(TANKBELEG_ZUORDNUNG_KEY, {}),
+      (kvLesenErlaubt(NOTATION_KEY) ? sGet(NOTATION_KEY, {}) : {}), sGet(SONSTIGE_KEY, {}), sGet(MATERIAL_KEY, {}), sGet(FUELREQ_KEY, {}), sGet(TANKBELEG_ZUORDNUNG_KEY, {}),
       sGet(FAHRG_KEY, {})]);
     const grenze = new Date(spanne.von + "T00:00:00"); grenze.setDate(grenze.getDate() - 7);
     const chats = await chatsZaehlen(weeks.filter((w) => w && w.monday && isoDay(new Date(w.monday)) >= isoDay(grenze)));
@@ -807,7 +807,7 @@ LESER.projekte = async (spanne) => {
 };
 LESER.koordination = async () => {
   const [{ KOORD_KEY }, { ANSCHLAEGE_KEY, LESUNGEN_KEY }, { NOTATION_KEY }] = await Promise.all([import("../koordination/repository.js"), import("../anschlaege/repository.js"), import("../notation/repository.js")]);
-  const [k, a, l, n, m] = await Promise.all([sGet(KOORD_KEY, {}), sGet(ANSCHLAEGE_KEY, { items: [] }), sGet(LESUNGEN_KEY, {}), sGet(NOTATION_KEY, {}), sGet("state:dispomsgs", [])]);
+  const [k, a, l, n, m] = await Promise.all([sGet(KOORD_KEY, {}), sGet(ANSCHLAEGE_KEY, { items: [] }), sGet(LESUNGEN_KEY, {}), (kvLesenErlaubt(NOTATION_KEY) ? sGet(NOTATION_KEY, {}) : {}), sGet("state:dispomsgs", [])]);
   return { koordination: k || {}, anschlaege: a || { items: [] }, lesungen: l || {}, notation: n || {}, mitteilungen: leer(m) };
 };
 

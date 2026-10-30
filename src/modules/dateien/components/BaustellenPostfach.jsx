@@ -29,7 +29,7 @@ import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../..
 import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
+import { NOTATION_KEY } from "../../notation/repository.js"; import { useKvLesenErlaubt } from "../../../lib/kvLeseRecht.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
 import { ANSCHLAEGE_KEY, ANSCHLAEGE_QK } from "../../anschlaege/repository.js";
 // Bloc 8 — les messages du canal Sakra rattaches a cette Baustelle.
@@ -716,8 +716,8 @@ export default function BaustellenPostfach(props) {
   const kasten = useMemo(() => baustelleAusKey(weeks, sel), [weeks, sel]);
   const week = kasten ? weeks[kasten.wi] : null;
 
-  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();
-  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });   // PF2 : lecture seule
+  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars(); const notationLesbar = useKvLesenErlaubt(NOTATION_KEY);   // K4-QUELLE-NOTATION : ohne notation.daten_lesen keine Anfrage
+  const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }), enabled: notationLesbar }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });   // PF2 : lecture seule
   const anschlaegeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => sGet(ANSCHLAEGE_KEY, { items: [] }) });
 
   const einsaetze = useMemo(() => (week ? weekEinsaetze(week) : []), [week]);
