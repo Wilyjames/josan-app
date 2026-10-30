@@ -82,7 +82,8 @@ describe("03-H2 / 03-K5 — Ist-Meldung und Bestätigung", () => {
     expect(s).toMatch(/if\(r&&!r\.ok\)return;/);
     expect(w).toBeLessThan(s.indexOf("logEreignis("));
     expect(w).toBeLessThan(s.indexOf("ist_abweichung"));
-    expect(s).toMatch(/toast\(r&&r\.wartet\?tt\(WARTET_TEXT\)/);
+    expect(s).toMatch(/toast\(st==="ok"\?\(r&&r\.wartet\?tt\(WARTET_TEXT\)/);   // le mot lit toujours le verdict `st` (garde l16-a2)
+    expect(s.match(/r&&r\.wartet\?tt\(WARTET_TEXT\)/g)).toHaveLength(2);
   });
   it("Bestätigen sagt offline nicht „bestätigt“", () => {
     const a = zwischen(APP, "const antworte=async(", "const[open,setOpen]");

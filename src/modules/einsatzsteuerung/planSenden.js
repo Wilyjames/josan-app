@@ -217,7 +217,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });
   //  Le toast dit l'envoi dès que les Mitteilungen sont ÉCRITES (W1-f, 30.10) :
   //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
-  toast((r.wartet ? `${add.length} × ${tt(WARTET_TEXT)}` : `Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`)
+  toast((r.wartet ? `${tt("Plan für")} ${add.length} ${tt("Mitarbeiter")}: ${tt(WARTET_TEXT)}` : `Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`)
     + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : ""));
   //  UN avis par homme planifie, jamais un par case : `zuweisungAvise` plie
   //  les cinq jours d'un meme homme en une seule cloche. Un echec de la porte
