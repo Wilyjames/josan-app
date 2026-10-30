@@ -15,7 +15,7 @@
 //  Cache mémoire best-effort, rafraîchi toutes les 5 minutes —
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
-import { DEMO } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
+import { DEMO, schreibQuittungTeamSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
 import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js";   // 28.10 EXT-33 A04 : le cache suit la source
 
@@ -60,7 +60,7 @@ function ladeKonfig() {
       // rapprochement à la lecture suit l'état des copies serveur
       // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
       const { data, error, status } = await supabase.from("app_config")
-        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur"]);   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture
+        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung"]);   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture ; 30.10 K3-GPT-S03 : + celui de la Schreib-Quittung
       // n°339 — BALAYAGE DE FAMILLE : `error` n'était même pas destructuré.
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
@@ -69,7 +69,7 @@ function ladeKonfig() {
       if (error || !Array.isArray(data)) { konfigSetzen(null); return; }
       const zeile = (k) => data.find((z) => z && z.key === k);
       konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);
-      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null);
+      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null);
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   lesen();

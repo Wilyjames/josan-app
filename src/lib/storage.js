@@ -2564,7 +2564,7 @@ export async function teilErneutSenden(){
 // ============================================================
 //  28.10.2026 · EXT-33 · S03 (Audit 26.10 ; Koordinator #20, point 6) —
 //  L'INTENTION D'ÉCRITURE ET SA QUITTANCE. Schalter `v2:schreib_quittung`
-//  (localStorage, "1" = allumé), ÉTEINT par défaut : éteint, aucune intention ne naît
+//  (localStorage "1", ou app_config `schreib_quittung`="an" ; "aus" freine tout), ÉTEINT par défaut : éteint, aucune intention ne naît
 //  (aucun en-tête) et `quittungErledigt` ne demande rien — le chemin
 //  d'aujourd'hui, à l'identique.
 //  Allumé : chaque écriture de la file porte une intention stable (`intent`, née
@@ -2578,7 +2578,7 @@ export async function teilErneutSenden(){
 //  Banc : __tests__/ext33-s03-schreib-quittung.test.js
 // ============================================================
 const SCHREIB_QUITTUNG_SCHALTER="v2:schreib_quittung";
-function schreibQuittungAn(){try{return typeof localStorage!=="undefined"&&localStorage.getItem(SCHREIB_QUITTUNG_SCHALTER)==="1";}catch{return false;}}
+let schreibQuittungTeam=null;export function schreibQuittungTeamSetzen(w){schreibQuittungTeam=w==="an"?"an":w==="aus"?"aus":null;}function schreibQuittungAn(){if(schreibQuittungTeam==="aus")return false;let l;try{l=typeof localStorage!=="undefined"?localStorage.getItem(SCHREIB_QUITTUNG_SCHALTER):null;}catch{l=null;}return l==="1"||(schreibQuittungTeam==="an"&&l!=="0");}   // K3-GPT-S03 (30.10) : + le Schalter d'ÉQUIPE app_config `schreib_quittung` (backendFlag.js) — "aus" = frein pour tous, prime sur le local ; absent = le local seul, comme avant
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
