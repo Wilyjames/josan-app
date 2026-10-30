@@ -19606,7 +19606,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const[modal,setModal]=useState(null);
   const[antrOeffne,setAntrOeffne]=useState(null); // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
-  const[schichtZiel,setSchichtZiel]=useState(null); // deep-link cloche → ouvre/agrandit le Schicht concerné (Wortlaut 18.07)
+  const[schichtZiel,setSchichtZiel]=useState(null);const zuSchichtImPlan=(z)=>{if(!z)return;setTab("plan");if(data.weeks[z.wi])setWi(z.wi);setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});};   /* Audit 03-K3 : nur Navigation (Reiter, Woche, Ziel) — der Stunden-Reiter bleibt lesend (n303 ⑳) */ // deep-link cloche → ouvre/agrandit le Schicht concerné (Wortlaut 18.07)
   // Deep-link QR matériel : ?mat=<id> scanné avec l'appareil photo → onglet Material.
   const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
   const[matDeepUnit,setMatDeepUnit]=useState(()=>{try{const n=+new URLSearchParams(window.location.search).get("unit");return n>0?n:null;}catch{return null;}});
@@ -20008,7 +20008,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
-      {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund} onZuSchicht={z=>{setTab("plan");if(data.weeks[z.wi])setWi(z.wi);setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}/>}
+      {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas

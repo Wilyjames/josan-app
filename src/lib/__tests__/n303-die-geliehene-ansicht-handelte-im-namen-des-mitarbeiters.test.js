@@ -363,8 +363,14 @@ describe("n303 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
     // jamais par ici ») ; on le prouve sur la source, comme le reste du
     // banc : le montage ne passe QUE data/name/befund — aucun setter, aucune
     // poignée d'écriture, aucun mutiere* n'atteint cet onglet.
-    expect(APP).toMatch(/function MaStunden\(\{data,name,befund\}\)\{/);
-    expect(m[0]).toMatch(/<MaStunden data=\{data\} name=\{name\} befund=\{befund\}\/>/);
+    // Audit 30.10.2026 · 03-K3 : la ligne du jour ouvre la Schicht au Plan —
+    // une porte de NAVIGATION nommée (`zuSchichtImPlan`), qui ne touche que
+    // l'onglet, la semaine et la cible ; aucune écriture n'est tendue.
+    expect(APP).toMatch(/function MaStunden\(\{data,name,befund,onZuSchicht\}\)\{/);
+    expect(m[0]).toMatch(/<MaStunden data=\{data\} name=\{name\} befund=\{befund\} onZuSchicht=\{zuSchichtImPlan\}\/>/);
+    const tuer = APP.match(/const zuSchichtImPlan=\(z\)=>\{(.*?)\};/);
+    expect(tuer).toBeTruthy();
+    expect(tuer[1].replace(/set(Tab|Wi|SchichtZiel)\(/g, "")).not.toMatch(/set[A-Z]|schreib|mutiere|Repository|sSet/);
     expect(m[0]).not.toMatch(/set[A-Z]|schreib|mutiere|Repository/);
     // et dans le corps de l'onglet, `befund` n'est consommé que par le
     // reflet pur (`spiegelFuer`) — jamais tendu à une porte d'écriture.
