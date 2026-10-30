@@ -433,7 +433,7 @@ import { useNkQuellen } from "../lib/audit/nkLage.js";
 import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/hooks.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
-import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js";
+import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js"; import { postAufbewahrungSatz } from "../modules/chat/postAufbewahrung.js";   // QCM PK.2 (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
 import { seedeDemoDateien } from "../modules/dateien/repository.js";
 import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; import FahrzeugProtokollSheet from "../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
@@ -18244,7 +18244,7 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
         {feed.length?<div className="feed-scroll">{feed.map(PostCard)}</div>:<Empty>{tt("Noch keine Beiträge — schreib den ersten!")}</Empty>}
       </Sec>
     </>:
-      <Sec n="📥" t="PRIVATE NACHRICHTEN" sub="Nachrichten, bei denen du Empfänger, in Kopie oder Absender bist.">
+      <Sec n="📥" t="PRIVATE NACHRICHTEN" sub="Nachrichten, bei denen du Empfänger, in Kopie oder Absender bist."><div className="hint" data-testid="dispopost-aufbewahrung">{tt(postAufbewahrungSatz())}</div>{/* QCM PK.2 : la duree de conservation, ecrite la ou la post se lit */}
         {inbox.length?<div className="feed-scroll">{inbox.map(m=>{const mine=emLow(m.from)===me;const unread=!mine&&!(m.readBy||[]).map(emLow).includes(me);
           return(<div key={m.id} style={{padding:"11px 0",borderTop:`1px solid ${C.line}`}}>
             <div style={{display:"flex",gap:9,alignItems:"flex-start"}}>
