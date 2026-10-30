@@ -74,6 +74,7 @@ describe("G20 · Mitarbeiter (Regel trg_15)", () => {
     ok(await aendern(db, "anna", K, ergaenzt(E("Anna Arndt", "mitarbeiter"))), "anna");
     nein(await aendern(db, "anna", K, ergaenzt(E("Bert Brandt", "mitarbeiter"))), "anna als bert");
     nein(await aendern(db, "anna", K, (l) => l.map((n) => ({ ...n, ergaenzungen: n.ergaenzungen.slice(1) }))), "anna entfernt");
+    nein(await aendern(db, "anna", K, ergaenzt({ rolle: "mitarbeiter", am: "t", beschreibung: "anonym" })), "anna ohne von");   // Prüfer LDOK : name:von allein ließ ein fehlendes `von` durch
     const v = (await lesen(db, K)).value;
     expect(v[0].ergaenzungen.map((e) => e.von)).toEqual(["Otto Ost", "Anna Arndt"]);
   });

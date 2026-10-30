@@ -22,21 +22,28 @@
 -- KEIN Recht wird vergeben, entzogen oder zurückgesetzt ; kein Rollenname.
 --
 -- ROLLBACK :
---   update public.app_state_teilrecht set regel = regel #- '{fremd,teile,ergaenzungen}'
---    where grundschluessel = 'state:nichtkonformitaeten' and bereich = 'nichtkonformitaet_melden';
---   update public.app_state_ma_schreibregel set regel = regel #- '{fremd,teile,ergaenzungen}'
---    where muster = 'state:nichtkonformitaeten';
--- =============================================================================
-
+--   -- Die Tabellen der Teile kommen aus 20261027050000 (app_state_teilrecht) und
+-- 20261027035900 (app_state_ma_schreibregel) ; eine Basis, die ohne sie
+-- nachgespielt wird (rote Bänke jener Migrationen), bekommt hier nichts.
+do $g20$
+begin
+if to_regclass('public.app_state_teilrecht') is null then return; end if;
 update public.app_state_teilrecht
    set regel = jsonb_set(regel, '{fremd,teile,ergaenzungen}',
          '{"form":"liste","kein_weg":true,"neu":["hat:von","hat:am"]}'::jsonb, true),
        notiz = 'Signaler (erfassen) ; completer un dossier ouvert (zweite Meldung : ergaenzungen, nur anhaengen) ; repondre a une explication demandee (erklaerungAbgeben).'
  where grundschluessel = 'state:nichtkonformitaeten' and bereich = 'nichtkonformitaet_melden'
    and regel #> '{fremd,teile}' is not null;
+end $g20$;
 
+do $g20ma$
+begin
+if to_regclass('public.app_state_ma_schreibregel') is null then return; end if;
+-- `hat:von` VOR `name:von` : ohne `von` liefert der Namensvergleich NULL, und
+-- ein NULL hielte die Liste der Bedingungen nicht auf.
 update public.app_state_ma_schreibregel
    set regel = jsonb_set(regel, '{fremd,teile,ergaenzungen}',
-         '{"form":"liste","kein_weg":true,"neu":["name:von","hat:am"]}'::jsonb, true)
+         '{"form":"liste","kein_weg":true,"neu":["hat:von","name:von","hat:am"]}'::jsonb, true)
  where muster = 'state:nichtkonformitaeten'
    and regel #> '{fremd,teile}' is not null;
+end $g20ma$;
