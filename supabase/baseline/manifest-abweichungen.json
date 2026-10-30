@@ -2512,6 +2512,23 @@
       "tabelle:anschlag_kv_eintraege",
       "tabelle:durchfuehrung_kv_eintraege"
     ],
+    "20261031123800": [
+      "constraint:app_state_c12_schalter.app_state_c12_schalter_einzig_check",
+      "constraint:app_state_c12_schalter.app_state_c12_schalter_pkey",
+      "funktion:c12_doppelte_konten()",
+      "funktion:c12_ein_konto_je_akte_trg()",
+      "index:app_state_c12_schalter_pkey",
+      "koerper:c12_doppelte_konten()",
+      "koerper:c12_ein_konto_je_akte_trg()",
+      "recht:app_state_c12_schalter anon",
+      "recht:app_state_c12_schalter authenticated",
+      "recht:app_state_c12_schalter service_role",
+      "spalte:app_state_c12_schalter.einzig",
+      "spalte:app_state_c12_schalter.notiz",
+      "spalte:app_state_c12_schalter.scharf",
+      "tabelle:app_state_c12_schalter",
+      "trigger:profiles.trg_07_c12_ein_konto_je_akte"
+    ],
     "20261031099300": [
       "koerper:kv4_teile(p_text text, p_spec jsonb)"
     ],
