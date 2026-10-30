@@ -28,16 +28,17 @@ export function bezahltNichtVomKonto(a) {
 
 /** Was die Genehmigung mit dem Urlaubskonto macht.
  *  `konto` : der Eintrag aus `urlaubKonto[maId]` (`null` = keiner gefunden),
+ *  `belegtDurch` : `belegteTageAusFakten(...)` — der Rest wie im Urlaub-Schirm (n°235, effektiv),
  *  `standard` : `urlaubsAnspruchStandard(ma)`, `feiertage` : ISO-Tage im Zeitraum.
  *  Rend { art, tage, folgejahr, vorher, nachher, insMinus, unbekannt, schonGebucht }. */
-export function urlaubGenehmigungVorschau({ antrag, konto, standard = null, feiertage = [], now = new Date() } = {}) {
+export function urlaubGenehmigungVorschau({ antrag, konto, standard = null, feiertage = [], belegtDurch = null, now = new Date() } = {}) {
   const a = antrag || {};
   if (a.typ !== "urlaub") return null;
   if (!istUrlaubAnrechenbar(a.art))
     return { art: urlaubUnbezahlt(a) ? "unbezahlt" : "bezahltNichtVomKonto", tage: 0 };
   if (!konto) return { art: "ohneKonto", tage: null };
   const gebucht = konto.gebuchteAntraege || {};
-  const rest = urlaubRestAnzeige(konto, now, standard);
+  const rest = urlaubRestAnzeige(konto, now, standard, belegtDurch);
   const vorher = rest.unbekannt ? null : rest.wert;
   if (a.id && gebucht[a.id]) return { art: "schonGebucht", tage: 0, vorher, nachher: vorher, unbekannt: rest.unbekannt };
   const ferien = new Set((feiertage || []).map(tag));
@@ -47,7 +48,7 @@ export function urlaubGenehmigungVorschau({ antrag, konto, standard = null, feie
   const tage = jeJahr[String(jahr)] || 0;
   const folgejahr = liste.length - tage;
   const nachher = vorher == null ? null : vorher - tage;
-  return { art: "anrechenbar", tage, folgejahr, vorher, nachher,
+  return { art: "anrechenbar", tage, folgejahr, jahr, vorher, nachher,
     insMinus: nachher != null && nachher < 0, unbekannt: rest.unbekannt };
 }
 
@@ -58,7 +59,7 @@ export function vorschauZeile(v) {
   if (v.art === "bezahltNichtVomKonto") return "⚠ Sonstiges/Fortbildung = bezahlt, nicht vom Urlaubskonto";
   if (v.art === "ohneKonto") return "Kein Urlaubskonto gefunden — Rest nicht prüfbar";
   if (v.art === "schonGebucht") return "Bereits vom Konto abgezogen";
-  const folge = v.folgejahr > 0 ? ` (+${v.folgejahr} im Folgejahr)` : "";
+  const folge = v.folgejahr > 0 ? ` (+${v.folgejahr} außerhalb ${v.jahr || "des Kontojahres"})` : "";
   if (v.vorher == null) return `${v.tage} Urlaubstag(e)${folge} · Rest unbekannt (kein Anspruch hinterlegt)`;
   return `Rest ${v.vorher} → ${v.nachher} (−${v.tage} Tag(e))${folge}${v.insMinus ? " · ⚠ Konto geht ins Minus" : ""}`;
 }

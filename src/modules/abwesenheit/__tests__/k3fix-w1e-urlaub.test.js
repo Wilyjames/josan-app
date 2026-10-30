@@ -126,6 +126,21 @@ describe("18-H2 · Rest vorher → nachher bei der Genehmigung", () => {
     expect(vorschauZeile(v)).toMatch(/Konto geht ins Minus/);
     expect(genehmigungDetails(antrag, v)).toMatch(/Rest 2 → -3/);
   });
+  it("③b Rest genau −1 ist schon Minus, genau 0 noch nicht", () => {
+    expect(urlaubGenehmigungVorschau({ antrag, konto: { jahr: 2026, genommen: 20 }, standard: 24, now: JETZT }))
+      .toMatchObject({ nachher: -1, insMinus: true });
+    expect(urlaubGenehmigungVorschau({ antrag, konto: { jahr: 2026, genommen: 19 }, standard: 24, now: JETZT }))
+      .toMatchObject({ nachher: 0, insMinus: false });
+  });
+  it("③c der Rest „vorher“ ist effektiv (n°235): verdrängte Tage zählen nicht als genommen", () => {
+    const k = { jahr: 2026, genommen: 22, gebuchteAntraege: { alt: { tage: 3, tageListe: ["2026-03-02", "2026-03-03", "2026-03-04"], von: "2026-03-02", bis: "2026-03-04" } } };
+    const belegtDurch = { "2026-03-03": "Krank", "2026-03-04": "Krank" };
+    const ohne = urlaubGenehmigungVorschau({ antrag, konto: k, standard: 24, now: JETZT });
+    const mit = urlaubGenehmigungVorschau({ antrag, konto: k, standard: 24, belegtDurch, now: JETZT });
+    expect(ohne).toMatchObject({ vorher: 2, insMinus: true });
+    expect(mit).toMatchObject({ vorher: urlaubRest(k, JETZT, 24, belegtDurch) });
+    expect(mit.vorher).toBeGreaterThan(ohne.vorher);
+  });
   it("④ schon gebuchte Tage zählen nicht doppelt, ein gebuchter Antrag nichts", () => {
     const k = { jahr: 2026, genommen: 2, gebuchteAntraege: { alt: { tage: 2, tageListe: ["2026-06-22", "2026-06-23"], von: "2026-06-22", bis: "2026-06-23" } } };
     expect(urlaubGenehmigungVorschau({ antrag, konto: k, standard: 24, now: JETZT }).tage).toBe(3);
@@ -142,7 +157,7 @@ describe("18-H2 · Rest vorher → nachher bei der Genehmigung", () => {
     const v = urlaubGenehmigungVorschau({ antrag: a, konto: { jahr: 2026, genommen: 0 }, standard: 24, now: JETZT });
     expect(v.tage + v.folgejahr).toBe(10);
     expect(v.tage).toBe(4);
-    expect(vorschauZeile(v)).toMatch(/\+6 im Folgejahr/);
+    expect(vorschauZeile(v)).toMatch(/\+6 außerhalb 2026/);
   });
 });
 
