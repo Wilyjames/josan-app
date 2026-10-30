@@ -33,6 +33,17 @@ describe("K19.8 · Kategorien und Belege machen die Beträge erklärbar", () => 
     const s = quelle("../../modules/statistik/sammler.js");
     expect(s).toMatch(/export function kostenAusKraftstoff\(fuelreq = \{\}, \{ tankbelegZuordnung = \{\} \} = \{\}\)/);
   });
+  // K19.8b — FRAGE (Katalog): Eine von Hand ergänzte Kostenposition (Verwaltung → Kosten)
+  // hat heute KEIN Beleg-/Dateifeld. Diese Wache hält den Ist-Stand fest; ändert die
+  // Fachseite das, wird sie bewusst angepasst.
+  it("K19.8b · Ist-Stand: Kostenformular der Verwaltung und kostenSpeichern kennen keinen Beleg-Anhang", () => {
+    const ui = quelle("../../modules/verwaltung/components/VerwaltungBereich.jsx");
+    const a = ui.indexOf("export function KostenTab"), b = ui.indexOf("\nexport function ", a + 10);
+    expect(ui.slice(a, b)).not.toMatch(/beleg[^u]|dateiId|hochlad|upload|anhang/i);
+    const repo = quelle("../../modules/verwaltung/repository.js");
+    const r = repo.indexOf("async kostenSpeichern(k)");
+    expect(repo.slice(r, repo.indexOf("async kostenLoeschen", r))).not.toMatch(/datei|beleg/i);
+  });
 });
 
 const zeile = (b) => ({ baustelle: b, kunde: "", anr: "", lohnCt: 0, kraftstoffCt: 0, materialCt: 0, sonstigeCt: 0,
