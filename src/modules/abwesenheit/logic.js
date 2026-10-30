@@ -34,6 +34,12 @@ import { urlaubstage } from "../verwaltung/logic.js";
 import { csvFeld } from "../../lib/export/datev.js";
 
 const tag = (x) => String(x || "").slice(0, 10);
+/** QCM ABW.3 — les jours CALENDAIRES de von à bis inclus ; `null` si illisible. */
+export function kalendertage(von, bis) {
+  const ms = (x) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(tag(x)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+  const v = ms(von), b = ms(bis || von);
+  return Number.isFinite(v) && Number.isFinite(b) && b >= v ? Math.round((b - v) / 86400000) + 1 : null;
+}
 
 /** Statut temporel d'une période par rapport à aujourd'hui.
  *
@@ -92,6 +98,9 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
     fileId: a.fileId || null, antragId: a.id,
     // Audit 18-K2 : la liste des congés dit combien de jours le compte débite.
     ...(art === "Urlaub" ? { tage: urlaubstage(a.von, a.bis || a.von) } : {}),
+    // QCM ABW.3 (Inhaber, 30.10.2026) : « jours calendaires pour la maladie » —
+    // une Krankmeldung compte TOUS les jours de von à bis, week-end compris.
+    ...(art === "Krank" ? { tage: kalendertage(a.von, a.bis || a.von), tageArt: "kalender" } : {}),
   });
   // Z3 : `antragInKraft` est le SEUL mot qui met un Antrag en vigueur, et
   // c'est celui que le Zeitbefund lit. Le littéral « genehmigt » vivait ici en
