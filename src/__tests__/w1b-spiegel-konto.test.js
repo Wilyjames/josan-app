@@ -64,7 +64,7 @@ describe("W1-b G32 · AuthGate", () => {
     expect(z).toMatch(/spiegelVergessen\(\);\s*kontoWerteVergessen\(\);/);
   });
   it("③ beide Anmeldewege prüfen die Marke", () => {
-    expect(src).toMatch(/kontoMelden\(kontoVonSitzung\(data\.session\)\); spiegelKontoPruefen\(/);
+    expect(src).toMatch(/sitzungWarDa\.current = true; spiegelKontoPruefen\(data\.session/);
     expect(src).toMatch(/kontoMelden\(kontoVonSitzung\(s\)\); spiegelKontoPruefen\(/);
   });
 });
