@@ -129,6 +129,7 @@ Danach ergibt die Zählung 0. Andere Schlüssel sind nicht betroffen.
 ## 4. Prod (nur der Deploy, mit eigenem OK des Inhabers)
 
 - Vorher (nur lesend): Migration vorhanden, siehe Abschnitt 2, Punkt 1. Dazu der CORS-Preflight gegen die Prod-REST-URL mit der Prod-Origin, der Befehl steht unten.
+- **Lässt der Prod-Preflight `x-schreib-intent` nicht zu** (allow-headers ohne den Kopf und ohne `*`): **STOPP, nicht einschalten.**
 - Das Skript verweigert die Prod-Ref (Ausgang 2). Auf Prod wird nichts zum Test geschrieben.
 - Einschalten: dasselbe SQL wie in Schritt 3.
 - Not-Aus: das SQL aus Schritt 6 (`"aus"`). Es wirkt spätestens nach 5 min oder beim nächsten Neuladen, für alle Geräte.

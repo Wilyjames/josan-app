@@ -65,7 +65,7 @@ const liste = (v) => txt(v).toLowerCase().split(",").map((s) => s.trim()).filter
 export function refPruefen(ref) {
   const r = txt(ref);
   if (r === PRODUKTION) return { exit: 2, grund: "Ziel-Ref ist die PRODUKTION — abgebrochen, nichts gelesen, nichts geschrieben." };
-  if (r !== STAGING) return { exit: 2, grund: `Ziel-Ref ist nicht Staging (${STAGING}) — abgebrochen, nichts gelesen, nichts geschrieben.` };
+  if (r !== STAGING) return { exit: 2, grund: "Ziel-Ref ist nicht die Staging-Ref — abgebrochen, nichts gelesen, nichts geschrieben." };
   return null;
 }
 
