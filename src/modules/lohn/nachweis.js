@@ -29,7 +29,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
-import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP } from "../../lib/lohn.js";
+import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagEur } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
@@ -195,7 +195,7 @@ function zuschlagStunden(sd, e, date) {
     const spalte = r.typ === UEZ_TYP ? "uez" : ZUSCHLAG_SPALTE[r.name];   // K3-ZUSCHLAG-SAETZE : le ÜZ saisi par le Lohnmanager remplit la colonne ÜZ du gabarit
     if (!spalte) continue;
     out[spalte] += r.h;
-    out.teile.push({ spalte, prozent: prozentSatz(r.proz), h: r.h });   // ORDRE PAIE n°3 — le gabarit LNW/PDF lit CE taux
+    out.teile.push({ spalte, prozent: prozentSatz(r.proz), h: r.h, ...(r.einheit === "eur_h" ? { eurH: r.eurH } : {}) });   // K3-KOLL-LOHN : une heure en €/h garde son montant   // ORDRE PAIE n°3 — le gabarit LNW/PDF lit CE taux
   }
   return out;
 }
@@ -558,11 +558,11 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     if (z.art !== "einsatz") continue;
     const satz = ma.id ? rateFor(sd, ma.id, z.als, z.datum) : grundsatz;
     for (const t of z.zuTeile || []) {
-      const v = zuschlagVersionen[t.spalte].get(t.prozent)
-        || { prozent: t.prozent, stunden: 0, eur: 0 };
+      const vk = t.eurH != null ? `eur_h:${t.eurH}` : t.prozent; const v = zuschlagVersionen[t.spalte].get(vk)
+        || { prozent: t.prozent, stunden: 0, eur: 0, ...(t.eurH != null ? { eurH: t.eurH } : {}) };
       v.stunden += t.h;
-      v.eur += t.h * satz * t.prozent / 100;
-      zuschlagVersionen[t.spalte].set(t.prozent, v);
+      v.eur += zuschlagEur(t.eurH != null ? { einheit: "eur_h", betragEurH: t.eurH } : { proz: t.prozent }, t.h, satz);   // K3-KOLL-LOHN : % → h × Satz × % (wie bisher) ; €/h → h × Betrag
+      zuschlagVersionen[t.spalte].set(vk, v);
     }
   }
   for (const key of ["uez", "nz", "sz", "fz"]) {
@@ -615,7 +615,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     //  centime, une colonne à gauche : le reste d'heure va lui aussi à la
     //  dernière version, et la somme des lignes imprimées EST la ligne du mois.
     // ============================================================
-    const versionen = teile.map((v) => ({ prozent: v.prozent, stunden: R2(v.stunden),
+    const versionen = teile.map((v) => ({ prozent: v.prozent, ...(v.eurH != null ? { eurH: v.eurH } : {}), stunden: R2(v.stunden),
       summe: mitZuschlag ? geldLinie(v.eur) : 0 }));
     if (versionen.length) {
       const letzte = versionen[versionen.length - 1];
@@ -627,7 +627,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     lohnkosten.zuschlaege[key] = { stunden, summe,
       // Sans heure majorée, il n'y a pas de version à nommer : le gabarit
       // imprime alors le taux du mois, comme il l'a toujours fait.
-      prozent: teile.length ? teile[teile.length - 1].prozent : saetze[key],
+      prozent: teile.length ? teile[teile.length - 1].prozent : saetze[key], ...(teile.length && teile[teile.length - 1].eurH != null ? { eurH: teile[teile.length - 1].eurH } : {}),
       versionen };
   }
   const zulagenSumme = geldLinie(Object.values(lohnkosten.funktionen).reduce((s, x) => s + x.summe, 0)

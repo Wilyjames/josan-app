@@ -29,7 +29,7 @@
 //      porte une ligne PAR version (taux · heures · €). Le damier, lui,
 //      ne gagne aucune case.
 // ============================================================
-import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js"; import { eurHText } from "../../lib/lohn.js";   // K3-KOLL-LOHN : Zuschlag in €/h
 import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
@@ -232,10 +232,10 @@ export function nachweisVorlageDaten(n) {
     const versionen = x.versionen || [];
     if (versionen.length > 1) {
       for (const v of versionen)
-        lz.push({ label: `${kurz} - ${v.prozent}%`, total: v.stunden, menge: null, summe: v.summe });
+        lz.push({ label: `${kurz} - ${v.eurH != null ? eurHText(v.eurH) : `${v.prozent}%`}`, total: v.stunden, menge: null, summe: v.summe });
       continue;
     }
-    lz.push({ label: `${kurz} - ${x.prozent}%`, total: x.stunden, menge: null, summe: x.summe });
+    lz.push({ label: `${kurz} - ${x.eurH != null ? eurHText(x.eurH) : `${x.prozent}%`}`, total: x.stunden, menge: null, summe: x.summe });
   }
   const lohnkosten = {
     spalten: ["Funktion", "Total", "Menge", "Summe"],

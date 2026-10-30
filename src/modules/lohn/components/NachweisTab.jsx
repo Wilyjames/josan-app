@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js";
 import { sGet, sSet } from "../../../lib/storage.js";
-import { maByName } from "../../../lib/lohn.js";
+import { maByName, eurHText } from "../../../lib/lohn.js";
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../lib/funktionen.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
@@ -431,7 +431,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                   })}
                   {["uez", "nz", "sz", "fz"].map((k) => {
                     const x = n.lohnkosten.zuschlaege[k];
-                    return (<tr key={k}><td data-lbl={tt("Funktion")}>{k.toUpperCase()} – {x.prozent} %</td>
+                    return (<tr key={k}><td data-lbl={tt("Funktion")}>{k.toUpperCase()} – {x.eurH != null ? eurHText(x.eurH) : `${x.prozent} %`}</td>
                       <td className="r tnum" data-lbl={tt("Total (h)")}>{fh(x.stunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>—</td>
                       <td className="r tnum" data-lbl={tt("Summe")}>{x.summe ? euro(x.summe) : "—"}</td></tr>);
                   })}

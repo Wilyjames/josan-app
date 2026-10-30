@@ -671,10 +671,10 @@ export function zuschlaegeFuer(sd,e,date,rate){
     // DEFAUT S073-8 — une entree `null` dans `regeln` (config abimee, import
     // ancien) faisait lever un TypeError en pleine paie. Une regle illisible
     // ne se calcule pas, et elle n emporte pas les autres avec elle.
-    if(!r||!r.aktiv||!prozentSatz(r.proz))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Wilfrid dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
+    if(!r||!r.aktiv||!zuschlagWirkt(r))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Wilfrid dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
     if(ausserKraft.has(ri))continue;
     if(r.typ===UEZ_TYP){const ueber=Math.max(0,(+e.net||0)-referenzStundenVon(r)*60);   // K3-ZUSCHLAG-SAETZE : les minutes NETTES au-delà de la Tagesreferenz, sans fenêtre horaire
-      if(ueber>0){const h=ueber/60,pz=prozentSatz(r.proz);res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:h*rate*pz/100,typ:UEZ_TYP});}
+      if(ueber>0){const h=ueber/60;res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),...zuschlagSatzFelder(r),h,eur:zuschlagEur(r,h,rate),typ:UEZ_TYP});}
       continue;}
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
@@ -692,7 +692,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
       if(hit)m++;}
-    if(m>0){const h=m*ratio/60,pz=prozentSatz(r.proz);res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:h*rate*pz/100});}}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
+    if(m>0){const h=m*ratio/60;res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),...zuschlagSatzFelder(r),h,eur:zuschlagEur(r,h,rate)});}}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
 // ============================================================
 //  RETEST P0 · DÉFAUT n°275 — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE
@@ -1305,3 +1305,21 @@ export function mindestAufstockung(tagZeilen, { sonderfall = false, mindestMin =
 //  Une journée d'avant garde la paie d'avant — un mois déjà payé ne se
 //  réécrit pas parce qu'une règle est née après lui.
 export const MINDEST_PFLICHT_AB = "2026-10-22";
+// ============================================================
+//  30.10.2026 · K3-KOLL-LOHN — ZUSCHLAG IN % ODER IN €/h (Inhaber-Vorgabe #20 6526782800 :
+//  « en % et en €/h pour qu'il soit flexible »). Jede Regel trägt `einheit` :
+//   · "prozent" (Standard, auch ohne Angabe) : eur = h × Stundensatz × proz/100 — wie bisher, Zeile für Zeile ;
+//   · "eur_h" : eur = h × betragEurH (fester Betrag je Stunde, unabhängig vom Stundensatz).
+//  Eine €/h-Zeile trägt `einheit` und `eurH` ; `proz` ist dort 0 (die Prozent-Lohnart druckt kein « 25 % »).
+//  Bank : src/modules/lohn/__tests__/k3-lohn-einstellungen-panel.test.jsx
+// ============================================================
+export const ZUSCHLAG_EINHEIT_PROZENT="prozent",ZUSCHLAG_EINHEIT_EUR_H="eur_h";
+export function einheitVon(r){return r&&r.einheit===ZUSCHLAG_EINHEIT_EUR_H?ZUSCHLAG_EINHEIT_EUR_H:ZUSCHLAG_EINHEIT_PROZENT;}
+/** Der €/h-Betrag einer Regel, auf den Cent abgeschnitten (wie `prozentSatz` : nie aufgerundet) ; 0 wenn unlesbar. */
+export function betragEurHVon(r){const n=Number(String((r&&r.betragEurH)??"").replace(",","."));if(!Number.isFinite(n)||n<=0)return 0;return Math.trunc(Number((n*100).toPrecision(12)))/100;}
+/** Rechnet die Regel überhaupt (ein Satz > 0 in ihrer Einheit) ? */
+export function zuschlagWirkt(r){return einheitVon(r)===ZUSCHLAG_EINHEIT_EUR_H?betragEurHVon(r)>0:!!prozentSatz(r&&r.proz);}
+/** Das exakte Euro von `h` Stunden dieser Regel bei `rate` €/h Stundensatz — eine Formel für beide Einheiten. */
+export function zuschlagEur(r,h,rate){return einheitVon(r)===ZUSCHLAG_EINHEIT_EUR_H?h*betragEurHVon(r):h*rate*prozentSatz(r&&r.proz)/100;}
+/** Die Satz-Felder einer Zuschlag-Zeile : `{proz}` wie bisher, oder `{proz:0, einheit:"eur_h", eurH}`. */
+/** « 2,50 €/h » — der Satz einer €/h-Zeile für Schirm und Nachweis. */ export const eurHText=(n)=>`${(Math.trunc(Number(((+n||0)*100).toPrecision(12)))/100).toFixed(2).replace(".",",")} €/h`; export function zuschlagSatzFelder(r){return einheitVon(r)===ZUSCHLAG_EINHEIT_EUR_H?{proz:0,einheit:ZUSCHLAG_EINHEIT_EUR_H,eurH:betragEurHVon(r)}:{proz:prozentSatz(r&&r.proz)};}
