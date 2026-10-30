@@ -49,7 +49,7 @@ import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
   Z_ABGELEHNT, Z_ARCHIVIERT } from "../../lib/dokument/objekt.js";
 import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
 import { gruppieren } from "../../lib/dokument/leser.js";
-import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js";
+import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js"; import { klassischPlanWoche, dossierName } from "./dossierName.js"; // K10.3s
 import { ausKlassisch, klassischLesung } from "./postfachAdapter.js"; import { lnTafelStaende, quelleText } from "./lnTafelStand.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -762,7 +762,7 @@ export function postfachLesen({ dokumente = null, klassisch = null, kaesten = nu
   }
 
   const kl = ausKlassisch(klassisch, { kaesten, tafel: weeks ? lnTafelStaende(weeks, klassisch, { dokumente }) : null });
-  for (const e of kl.eintraege) dossiers.push(dossierAusKlassisch(e));
+  for (const e of kl.eintraege) dossiers.push(klassischPlanWoche(dossierAusKlassisch(e), e, kaesten));   // K10.3s : la semaine du dépôt a-t-elle été lue ?
 
   for (const d of dossiers) {
     d.lageTeile = lageTeile(d);
@@ -1298,8 +1298,8 @@ export function postfachQuellen(lesung, deckungsStand = null) {
   // d'échéance sont un arbitrage restant (§15) ; tant qu'il n'est pas rendu,
   // la file écrit « Keine Frist bekannt » (Kompass), et le Postfach aussi.
   const kurz = (d) => ({
-    id: d.id, name: d.baustelle || d.anr || d.id, baustelle: d.baustelle || null,
-    sid: "", titel: d.baustelle || d.id,
+    id: d.id, name: dossierName(d), baustelle: d.baustelle || null,   // K10.3s : jamais la clé interne
+    sid: "", titel: d.baustelle || dossierName(d),
     frist: null,
     zeit: d.empfangAm || null, autor: null,
     grund: d.aktion.grund || null,
@@ -1321,7 +1321,7 @@ export function postfachQuellen(lesung, deckungsStand = null) {
   const hatKlassische = D.some((d) => d.herkunft === HERKUNFT_KLASSISCH);
   return {
     lnScanOhneZuordnung: planGelesen || !hatKlassische
-      ? D.filter((d) => !d.baustelleKey || !d.zeitraumBestaetigt).map(kurz)
+      ? D.filter((d) => (!d.baustelleKey || !d.zeitraumBestaetigt) && d.planWocheGelesen !== false).map(kurz)   // K10.3s
       : null,
     lnFreigabeOhneEmpfaenger: D.filter((d) => d.aktion.code === AKTION.EMPFAENGER_WAEHLEN).map(kurz),
     lnUnterschriftFehlt: D.filter((d) => d.aktion.code === AKTION.UNTERSCHRIFT_ANFORDERN).map(kurz),
