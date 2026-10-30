@@ -27,6 +27,19 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
 const zaehler = { geschrieben: 0 };
+// R3 (#36, mutation N3 de K3-PRÜFER-XY) — ⑦ doit pouvoir jouer une archive
+// NON VIDE : sans elle, une garde d'interrupteur remise sur le chemin de
+// lecture (de n'importe quelle écriture) passait inaperçue. `ablage.kette`
+// atteint l'archive par cette porte-là, et c'est la seule raison du mock.
+const RPC = vi.hoisted(() => ({ kette: [], rufe: 0 }));
+vi.mock("../../../supabase.js", () => ({
+  supabase: { rpc: async (name) => {
+    if (name !== "dokumente_versionen_lesen") return { data: null, error: new Error("unerwartet") };
+    RPC.rufe += 1;
+    return { data: { da: true, kette: RPC.kette }, error: null };
+  } },
+  IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {},
+}));
 vi.mock("../../storage.js", async (orig) => {
   const echt = await orig();
   return { ...echt, sSet: (k, v, ...r) => {
@@ -146,6 +159,24 @@ describe("DOK-SCHLANK A · qui peut quitter la clé chaude", () => {
     MEM[DOKUMENTE_KEY] = kette("k", 3);
     expect((await dokumentAblage.kette("k")).map((d) => d.id)).toEqual(["k-v1", "k-v2", "k-v3"]);
     expect(zaehler.geschrieben).toBe(0);   // lire une chaîne ne déplace RIEN
+  });
+
+  it("⑦ter L'ARCHIVE EST PLEINE ET L'INTERRUPTEUR ÉTEINT : `kette` rend quand même la chaîne ENTIÈRE", async () => {
+    // LE CAS QUI MANQUAIT (R3 #36, mutation N3 de K3-PRÜFER-XY). Avec une
+    // archive VIDE, ⑦ ne pouvait pas distinguer « la lecture a eu lieu et n'a
+    // rien trouvé » de « la lecture n'a pas eu lieu ». Une garde
+    // d'interrupteur remise sur ce chemin — même écrite sans le mot
+    // `archivAktiv` — survivait donc à tout. Ici l'archive porte 2 fassungen :
+    // si la lecture est bridée, la chaîne retombe à 1 et ce banc rougit.
+    expect(await A.archivAktiv(), "l'interrupteur est bien ÉTEINT").toBe(false);
+    MEM[DOKUMENTE_KEY] = [kette("k", 3)[2]];        // après le passage : la seule qui fait foi
+    RPC.kette = kette("k", 3).slice(0, 2);          // k-v1 et k-v2 sont parties à l'archive
+    RPC.rufe = 0;
+    const ganz = await dokumentAblage.kette("k");
+    expect(RPC.rufe, "la lecture de l'archive a bien eu lieu").toBe(1);
+    expect(ganz.map((d) => d.id)).toEqual(["k-v1", "k-v2", "k-v3"]);
+    expect(zaehler.geschrieben, "et elle ne déplace toujours rien").toBe(0);
+    RPC.kette = [];
   });
 
   it("⑦bis « Versionen anzeigen » : rien à ajouter ⇒ LA MÊME référence, sinon la chaîne entière", () => {

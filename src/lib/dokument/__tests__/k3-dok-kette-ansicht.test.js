@@ -113,11 +113,20 @@ describe("R3 · l'interrupteur ne commande pas la lecture", () => {
   const HOOK = lies("lib/dokument/useVersionenArchiv.js");
   const ABLAGE = lies("lib/dokument/ablage.js");
 
-  it("le crochet ne consulte plus `archivAktiv` — ni en garde, ni en import", () => {
-    // Nulle part : ni dans l'effet, ni dans le chargeur `archivNachladen`.
-    expect(HOOK).not.toContain("archivAktiv");
-    expect(HOOK, "et il lit bien l'archive").toMatch(/await archivKette\(w\b/);
-    expect(HOOK, "par un chargeur mesurable hors de React").toContain("export async function archivNachladen(");
+  it("le crochet ne consulte aucun interrupteur DANS SON CODE — ni garde, ni import", () => {
+    // Le texte des commentaires NOMME l'interrupteur (il explique pourquoi il
+    // n'est plus consulté) : on juge donc le CODE, pas la prose. Et cette
+    // assertion n'est que la ceinture — la preuve qui porte est le
+    // comportement, dans `k3dok/kv-volle-kette-ohne-schalter`.
+    const code = HOOK.split("\n")
+      .filter((z) => !z.trimStart().startsWith("//") && !z.trimStart().startsWith("*") && !z.trimStart().startsWith("/*"))
+      .join("\n");
+    expect(code).not.toContain("archivAktiv");
+    expect(code, "aucun autre chemin vers l'interrupteur non plus").not.toContain("backendFlag");
+    expect(code).not.toContain("dokumente:archiv");
+    expect(code, "et il lit bien l'archive").toMatch(/await archivKette\(w\b/);
+    expect(code, "par un chargeur mesurable hors de React").toContain("export async function archivNachladen(");
+    expect(code, "et l'effet entier est appelable hors de React").toContain("export function volleKetteEffekt(");
   });
 
   it("`ablage.kette` (LIRE) n'a plus de garde ; `vorgaengerAuslagern` (ÉCRIRE) la garde", () => {

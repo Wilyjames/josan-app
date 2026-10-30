@@ -50,17 +50,33 @@ export async function archivNachladen(wurzel, opts = {}) {
   return a;
 }
 
+/** L'EFFET ENTIER, hors de React — donc mesurable À SON COMPORTEMENT, et pas
+ *  seulement par la lecture de son texte.
+ *
+ *  POURQUOI CETTE FORME (K3-PRÜFER-XY, mutation N3, #36 6535826084). Une garde
+ *  d'interrupteur REMISE ICI mais écrite SANS le mot `archivAktiv` — par un
+ *  import direct de `backendFlag`, par exemple — survivait à tout : les
+ *  assertions de source cherchaient le mot, et le seul banc qui jouait une
+ *  vraie lecture tournait sur une archive VIDE. L'effet est donc appelable
+ *  tel quel : le banc lui passe `setzen` et compte ce qui en sort. Une garde
+ *  posée n'importe où sur ce chemin, de n'importe quelle écriture, empêche
+ *  `setzen` d'être appelé — et le banc rougit.
+ *
+ *  Rend la fonction d'arrêt, comme l'effet. */
+export function volleKetteEffekt(wurzel, setzen, opts = {}) {
+  const w = String(wurzel == null ? "" : wurzel).trim();
+  if (!w) return () => {};
+  let weg = false;
+  archivNachladen(w, opts)
+    .then((a) => { if (!weg) setzen(a && a.length ? a : null); })
+    .catch(() => { /* une chaîne qui ne se complète pas reste celle de la clé */ });
+  return () => { weg = true; };
+}
+
 export function useVolleVersionsKette(kette, wurzel) {
   const w = String(wurzel == null ? "" : wurzel).trim();
   const [aus, setAus] = useState(() => geladen.get(w) || null);
-  useEffect(() => {
-    if (!w) return undefined;
-    let weg = false;
-    archivNachladen(w)
-      .then((a) => { if (!weg) setAus(a && a.length ? a : null); })
-      .catch(() => { /* une chaîne qui ne se complète pas reste celle de la clé */ });
-    return () => { weg = true; };
-  }, [w]);
+  useEffect(() => volleKetteEffekt(w, setAus), [w]);
   // La décision est PURE et vit dans versionenArchiv.js#ketteErgaenzt (rien à
   // ajouter ⇒ la MÊME référence). Elle y est mesurée ; ici il ne reste que la
   // lecture, que les bancs de la maison ne peuvent pas jouer (renderToStaticMarkup

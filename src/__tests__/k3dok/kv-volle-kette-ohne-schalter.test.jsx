@@ -116,6 +116,32 @@ describe("K3-DOK-KETTE · ce que l'écran rend en `kv`, interrupteur ÉTEINT", (
     }
   });
 
+  it("L'EFFET ENTIER, joué hors de React : il pose la chaîne, interrupteur éteint comme allumé", async () => {
+    // C'est CE chemin que la mutation N3 de K3-PRÜFER-XY empruntait : une garde
+    // posée dans l'effet, écrite SANS le mot `archivAktiv`. Ici on ne lit pas
+    // le texte, on compte ce qui sort.
+    for (const an of [false, true]) {
+      S.an = an;
+      HK._versionenArchivVergessen();
+      let gesetzt = "nie";
+      const fertig = new Promise((r) => { HK.volleKetteEffekt("a", (v) => { gesetzt = v; r(); },
+        { rpc: async () => ({ kette: IM_ARCHIV }) }); });
+      await fertig;
+      expect(gesetzt, `interrupteur ${an} : l'effet a posé la chaîne`).not.toBe("nie");
+      expect((gesetzt || []).map((d) => d.id)).toEqual(IM_ARCHIV.map((d) => d.id));
+    }
+  });
+
+  it("l'effet rend bien une fonction d'arrêt, et une racine vide ne lit rien", async () => {
+    HK._versionenArchivVergessen();
+    let gerufen = 0;
+    const stop = HK.volleKetteEffekt("  ", () => { gerufen += 1; }, { rpc: async () => { gerufen += 100; return { kette: [] }; } });
+    expect(typeof stop).toBe("function");
+    stop();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(gerufen).toBe(0);
+  });
+
   it("`DokumentAnsicht` rend la chaîne ENTIÈRE après ce chargement, l'hôte ne lui passant qu'une version", async () => {
     expect(S.an, "l'interrupteur est éteint").toBe(false);
     // Avant le chargement : l'écran montre ce que l'hôte passe, une version.
