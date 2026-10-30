@@ -81,7 +81,8 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     // Jede Gruppe für sich, und alle Gruppen zusammen = alle Zeilen.
     for (const g of gruppen) {
       const eigene = ZEILEN.filter((r) => (g.ohneKunde ? OHNE(r.kunde) : String(r.kunde).trim() === g.kunde));
-      for (const f of KENNZAHLEN) expect(ct(g[f]), `${g.label} · ${f}`).toBe(summeCt(eigene, f));
+      // Wert für Wert gleich, nicht nur auf den Cent gerundet : kein Gleitkomma-Rest.
+      for (const f of KENNZAHLEN) expect(g[f], `${g.label} · ${f}`).toBe(summeCt(eigene, f) / 100);
       expect(g.anzahlBaustellen).toBe(eigene.length);
     }
     for (const f of KENNZAHLEN) {
@@ -90,6 +91,20 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     expect(gruppen.reduce((s, g) => s + g.anzahlBaustellen, 0)).toBe(ZEILEN.length);
     // Defizite zählen je Kunde mit.
     expect(gruppen.find((g) => g.kunde === "Beispiel GmbH").defizitaer).toBe(1);
+  });
+
+  it("②b Cent-genau : 0,10 € + 0,20 € = 0,30 € je Kennzahl, ohne Gleitkomma-Rest", () => {
+    const klein = [0.1, 0.2, 1.1, 2.2, 0.7].map((x, i) => ({ baustelle: "B" + i, kunde: "Klein KG",
+      erloes: x, lohn: x, kraftstoff: x, material: x, unterkunft: x, sonstige: x, pauschalUmlage: x, kosten: x, gewinn: -x }));
+    const [g] = logic.rentabilitaetJeKunde(klein).gruppen;
+    for (const f of KENNZAHLEN) expect(g[f], f).toBe(f === "gewinn" ? -4.3 : 4.3);
+    const [g2] = logic.rentabilitaetJeKunde(klein.slice(0, 2)).gruppen;
+    expect(g2.erloes).toBe(0.3);
+    // Cent mal hundert ist kein Cent : 0,02 × 100 + 0,29 × 100 ergibt einen Rest.
+    const [g3] = logic.rentabilitaetJeKunde([0.02, 0.29].map((x, i) => ({ baustelle: "C" + i, kunde: "Klein KG",
+      erloes: x, kosten: x, gewinn: 0 }))).gruppen;
+    expect(g3.erloes).toBe(0.31);
+    expect(g3.kosten).toBe(0.31);
   });
 
   it("③ Baustellen ohne Kunde (leer, Leerzeichen, ohne Feld) bilden EINE Gruppe « ohne Kunde »", () => {
