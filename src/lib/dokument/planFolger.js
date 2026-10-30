@@ -228,6 +228,9 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
   // Sans cliché (doublure, lecture tombée), la porte seule, comme avant.
   const fuehreNach = async (auftrag, planStaende = []) => {
     if (still) return { refus: { code: "keine_berechtigung", still: true } };
+    // K4-PLANFOLGER-TIEFE (PRÜFER-25 Auflage (b)) : „laden“ reist als `nurGeburt` bis in die Ablage — ohne
+    // Vergleich (Doublure, Köpfe gefallen) oder mit blinden Köpfen wird eine bestehende Kette dort gehalten.
+    if (anlass === "laden") auftrag = { ...auftrag, nurGeburt: true };
     const p = await holePruefer();
     const schon = p ? p.pruefe(auftrag) : null;
     if (schon) return schon;
