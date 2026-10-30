@@ -12,7 +12,7 @@ Profile: **LNB** = `p-rolle-lnb` (LN-Management), **Sakra/MA** = Mitarbeiterkont
 |---|---|---|---|---|---|---|---|
 | K10.1 | Ein gemeinsames LN-Postfach für Scans und digital vorbereitete Dokumente | LNB · LN-Management › Postfach | Scan hochladen; LN digital vorbereiten | Beide im selben Postfach | grün | grün: Reiter „Postfach“ „Alle Leistungsnachweise an einem Ort, digital wie auf Papier“, Filter „Digital und Papier“, 390 px + Desktop | GRÜN |
 | K10.2 | Vorlagen InfraGO, FWD, FSG | LNB · LN-Vorbereitung | je Modell einen Entwurf | Modell erkannt | grün | grün: Filter „Alle Vorlagen“ → InfraGO, FWD, FSG, Vorlage unbekannt | GRÜN |
-| K10.3 | Zuordnung zu Auftrag, Baustelle, Schicht, Leistungszeitraum | LNB · Postfach › Zuordnen | Scan ohne Zuordnung → zuordnen | Erst „Zuordnen“, danach Baustelle/ANr/Schicht/Zeitraum | grün | offen | GRÜN (Bank) |
+| K10.3 | Zuordnung zu Auftrag, Baustelle, Schicht, Leistungszeitraum | LNB · Postfach › Zuordnen | Scan ohne Zuordnung → zuordnen | Erst „Zuordnen“, danach Baustelle/ANr/Schicht/Zeitraum | grün | grün: TEST-COCKPIT-Scan → „Zuordnen“ öffnet Baustelle, Leistungszeitraum von/bis, Vorlage, Grund; „bestätigen muss ein Mensch“ (nicht bestätigt) | GRÜN |
 | K10.3b | Annahme eines nicht zugeordneten Scans | LNB · Postfach | „✔ Annehmen“ an Scan ohne Baustelle/Zeitraum | ? | Probe | Knopf aktiv; Tür nimmt an | **FRAGE** |
 | K10.3s | (Schirm) LN ohne Zuordnung im Kompass | LNB · Leistungsnachweise › Kompass | Schirm öffnen | gleiche Zahl wie Postfach-Reiter, lesbarer Name | rot → grün auf Fix | **rot**: Kompass 3× „ohne Zuordnung“ mit `kl:05.10-11.10.26\|0#0`, Postfach-Reiter „0 nicht zugeordnet“ | **ROT** → `fix/cockpit-k10-kompass-name` @ `e0a2da668` |
 | K10.4 | Sechs Stufen Vorbereiten → Prüfen → Freigeben → Adressieren → Annahme → Abdeckung | LNB · Postfach | ganze Kette | jede Stufe für sich, am Ende „gedeckt“ | grün | offen | GRÜN (Bank) |
@@ -68,4 +68,4 @@ Am Schirm (Staging, `p-rolle-lnb`, LN-Postfach, am eigenen TEST-COCKPIT-Scan): E
 
 ## Stand
 
-- 25 Punkte (17 + 8 Teilpunkte): GRÜN 17 (Bank; Schirm grün K10.1, K10.2, K10.6, K10.7, K10.8, K10.9, K10.10), ROT 2 (K10.3s, K10.14s, je ein Fix-Zweig, RENDU #36), FRAGE 5 (K10.3b, K10.4b, K10.6b, K10.12b, K10.16b).
+- 25 Punkte (17 + 8 Teilpunkte): GRÜN 17 (Bank; Schirm grün K10.1, K10.2, K10.3, K10.6, K10.7, K10.8, K10.9, K10.10), ROT 2 (K10.3s, K10.14s, je ein Fix-Zweig, RENDU #36), FRAGE 5 (K10.3b, K10.4b, K10.6b, K10.12b, K10.16b).

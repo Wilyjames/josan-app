@@ -101,6 +101,18 @@ try {
     const i = t.indexOf("Korrektur");
     bericht.push({ korrekturDialog: t.slice(Math.max(0, t.lastIndexOf("Ohne Baustelle")), t.lastIndexOf("Ohne Baustelle") + 1500), i });
   }
+  // --zuordnen-ansehen: am nicht zugeordneten TEST-COCKPIT-Scan „Zuordnen“ öffnen (nicht bestätigen).
+  if (args.includes("--zuordnen-ansehen")) {
+    await page.getByText(/Nur nicht zugeordnete/).first().click();
+    await page.waitForTimeout(2500);
+    const karte = page.locator("text=Ohne Baustelle").first().locator("xpath=ancestor::*[.//button[contains(., 'Zuordnen')]][1]");
+    await karte.getByRole("button", { name: /Zuordnen/ }).first().click({ timeout: 10000 });
+    await page.waitForTimeout(2000);
+    await foto(page, `${KONTO}-zuordnen-desktop`);
+    const t = await page.evaluate(() => document.body.innerText);
+    const i = t.lastIndexOf("Ohne Baustelle");
+    bericht.push({ zuordnenDialog: t.slice(i, i + 1800) });
+  }
   // --optionen: die Auswahllisten der Seite (Vorlagen, Träger, Prüfung, Ablehnungsgründe).
   if (args.includes("--optionen")) bericht.push({ optionen: await page.evaluate(() => [...document.querySelectorAll("main select")].map((x) => [...x.options].map((o) => o.text.trim()))) });
   bericht.push({ knoepfe: await page.evaluate(() => [...document.querySelectorAll("main button, main [role=tab]")].map((b) => b.innerText.trim()).filter((x) => x && x.length < 40).slice(0, 120)) });
