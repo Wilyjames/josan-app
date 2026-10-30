@@ -2562,6 +2562,14 @@
       "index:stellungnahmen_schicht_id_d01_idx",
       "index:whatsapp_rueckmeldungen_schicht_id_d01_idx",
       "index:zeitbefunde_schicht_id_d01_idx"
+    ],
+    "20261031122000": [
+      "tabelle:waechter_uhr",
+      "constraint:waechter_uhr.waechter_uhr_familien",
+      "constraint:waechter_uhr.waechter_uhr_id_check",
+      "constraint:waechter_uhr.waechter_uhr_pkey",
+      "funktion:waechter_uhr_ticken()",
+      "funktion:waechter_uhr_stand()"
     ]
   }
 }
