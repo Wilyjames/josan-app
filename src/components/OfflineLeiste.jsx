@@ -233,7 +233,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
       <span className="off-punkt" />
       <b>{teilAb.length} {teilAb.length === 1 ? tt("Eingabe konnte nicht gesendet werden") : tt("Eingaben konnten nicht gesendet werden")}</b>
-      <span>{teilAb.map((x) => schluesselText(x.key).text).join(", ")} — {tt("sie bleiben gespeichert. Erneut versuchen?")}</span>
+      <span>{teilAb.map((x) => schluesselText(x.key).text + (x.teilText ? ": " + tt(x.teilText) : "")).join(", ")} — {tt("sie bleiben gespeichert. Erneut versuchen?")}{teilAb.some((x) => x.teilAutoAus) ? " " + tt("Automatisch wird es nicht mehr versucht.") : ""}</span>{/* K4-TEIL-ABGELEHNT : der Grund auf Deutsch (storage.js, Dateiende) */}
       <button className="off-btn" disabled={busy || nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
         onClick={() => { teilErneutSenden().catch((e) => console.warn("[warteschlange] erneut", e)).finally(teilZaehlen); }}>
         {tt("Erneut versuchen")}</button>
