@@ -38,7 +38,7 @@ import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.j
 import { unterkunftRepository, unterkunftEntscheidungRepository,
   unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js"; import KraftstoffEinstellungen from "./KraftstoffEinstellungen.jsx"; import { kraftstoffRepository } from "../repository.js"; // RELECTURE LOT C : collee, aucune ligne ne bouge
 
-export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [] }) {
+export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [], baustellenAdr = null }) {
   // 04.09.2026 — le PROFIL descend jusqu'au magasin : les portes de révision
   // (rouvrir un refus, corriger un montant libéré) se gardent sur lui.
   // 05.09.2026 · S71 — et avec lui la SURCHARGE de la maison (tableau
@@ -152,7 +152,10 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           `ModulNavigation` (K1-NAVI, `feat/modul-navigation`) : cet écran
           garde leur place libre plutôt que d'en bâtir une seconde — les
           quatre modules de l'ordre doivent se tenir d'un seul geste. */}
-      {seg === "navigation" && <KraftstoffNavigationsListe nav={modulNav}
+      {/* `buch` : das zentrale Adressbuch der Baustellen (K1-UNTERKUNFT-ADRESSEN).
+          Nach Baustelle gruppiert steht die Adresse am Gruppenkopf — ohne sie
+          ist „165,8 km" nicht zu beurteilen. Gelesen, nie hier geschrieben. */}
+      {seg === "navigation" && <KraftstoffNavigationsListe nav={modulNav} buch={baustellenAdr}
         daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />}
       {seg === "bericht" && <LeitstandBericht lt={lt} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
     </div>

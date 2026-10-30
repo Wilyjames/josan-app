@@ -34,6 +34,10 @@ import { euro } from "../../../lib/format.js";
 import { statusInfo, periodenLabel } from "../logic.js";
 import { NAV_LAGEN, GRUPPEN_WAHL } from "../navigation.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
+// ORDRE K4, point 5 : les adresses de chantier se LISENT au carnet central
+// (K1-UNTERKUNFT-ADRESSEN). Aucune seconde source ici, et aucune distance
+// recalculée — les km restent ceux du dossier (`kmDerAnfrage`).
+import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 
 /** Ce que la recherche promet de trouver — les mots de l'ordre, dans l'ordre. */
 export const SUCH_PLATZHALTER = "Kennzeichen, Person, Baustelle, Tankstelle, Betrag suchen";
@@ -115,7 +119,7 @@ function Zaehler({ z }) {
   );
 }
 
-export default function KraftstoffNavigationsListe({ nav, daten }) {
+export default function KraftstoffNavigationsListe({ nav, daten, buch = null }) {
   if (!daten || !daten.gelesen)
     return <div className="kf-lt"><div className="leer">⛽ {tt("Kraftstoff wird geladen …")}</div></div>;
   return (
@@ -131,15 +135,23 @@ export default function KraftstoffNavigationsListe({ nav, daten }) {
            c'est le filtre. Les deux vides ne se disent donc pas pareil. */
         leer={daten.gefiltert ? "Keine Anfrage in dieser Auswahl." : "Keine Kraftstoff-Anfragen."} />
       <Zaehler z={daten.zaehler} />
-      {daten.gruppen.map((g) => (
-        <ModulGruppe key={g.schluessel} schluessel={g.schluessel} titel={g.label}
+      {daten.gruppen.map((g) => {
+        // L'adresse n'a de sens que sur l'axe CHANTIER : un groupe « GG-JS 305 »
+        // ou « Milan Alder » n'en a pas, et en coller une serait un mensonge.
+        // Groupé par chantier, elle dit d'où à où va le trajet — sans elle,
+        // « 165,8 km » ne se juge pas.
+        const adr = daten.achse === "baustelle" && !g.ohne && buch
+          ? baustellenAdresse(buch, g.label) : "";
+        return (
+        <ModulGruppe key={g.schluessel} schluessel={g.schluessel}
+          titel={adr ? `${g.label} — ${adr}` : g.label}
           anzahl={g.anzahl} einheit={EINHEIT}>
           <Zaehler z={g.zaehler} />
           <div className="kf-liste">
             {g.eintraege.map((z) => <NavZeile key={z.id} z={z} achse={daten.achse} />)}
           </div>
-        </ModulGruppe>
-      ))}
+        </ModulGruppe>);
+      })}
     </div>
   );
 }

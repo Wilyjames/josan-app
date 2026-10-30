@@ -78,8 +78,8 @@ const navZustand = ({ suche = "", filter = {}, kw = null, gruppe = "baustelle", 
   gruppieren: (liste, schluessel, opt) => gruppieren(liste, schluessel, opt),
 });
 
-const schirm = ({ nav: n = navZustand(), daten }) =>
-  renderToStaticMarkup(createElement(KraftstoffNavigationsListe, { nav: n, daten }));
+const schirm = ({ nav: n = navZustand(), daten, buch = null }) =>
+  renderToStaticMarkup(createElement(KraftstoffNavigationsListe, { nav: n, daten, buch }));
 
 /** Les données rangées du carburant, pour un état de navigation donné. */
 const nav = (o = {}) => {
@@ -306,6 +306,16 @@ describe("⑧ la Navigation est atteignable depuis le Leitstand, et dit vrai pen
     expect(LT).toMatch(/lt\.laedt\s*\?\s*undefined\s*:\s*kraftstoffZeilen\(lt\.anfragen/);
   });
 
+  it("le carnet d'adresses descend jusqu'à la navigation, et App.jsx ne gagne pas une ligne", () => {
+    expect(LT).toContain("baustellenAdr");
+    expect(LT).toContain("buch={baustellenAdr}");
+    const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(APP).toContain("baustellenAdr={(props.data.stammdaten||{}).baustellenAdr||null}");
+    // Le garde des lignes : 22520, pas une de plus (le prop est collé à la
+    // ligne de `preisEurL`, qui lit déjà les mêmes Stammdaten).
+    expect(APP.split("\n").length - 1).toBe(22520);
+  });
+
   it("l'état de la navigation est tenu par le HOOK COMMUN — un seul endroit s'en souvient", () => {
     expect(LT).toContain('useModulNavigation("kraftstoff"');
     // Le regroupement par défaut est le chantier : c'est le mot de l'ordre.
@@ -501,5 +511,60 @@ describe("⑬ une Besonderheit nomme son homme", () => {
     const i = h.indexOf('data-id="b1"');
     const zeile = h.slice(i, i + 600);
     expect(zeile.split("Ida Winkler").length - 1).toBe(1);
+  });
+});
+
+// ============================================================
+//  ⑭ L'ADRESSE DU CHANTIER, LUE À LA SOURCE CENTRALE.
+//
+//  Ordre K4, point 5 : « Für Entfernungen liest du die Baustellen-Adressen
+//  über die zentrale Lesefunktion `baustellenAdresse(id)` von
+//  K1-UNTERKUNFT-ADRESSEN. Baue keine eigene Adressquelle. »
+//
+//  Groupé par chantier, le carburant est la page où l'on juge un trajet :
+//  « 165,8 km pour Kaiserslautern, est-ce que cela se tient ? » ne se juge
+//  pas sans savoir d'OÙ à OÙ. L'adresse se lit donc dans le carnet central
+//  (`stammdaten.baustellenAdr`, porte `baustellenAdresse`) — aucune seconde
+//  source ici, et aucune distance recalculée : les km restent ceux du
+//  dossier (`kmDerAnfrage`).
+//
+//  CE QUI N'EST PAS FAIT, ET POURQUOI : calculer une distance À PARTIR de
+//  deux adresses demanderait un géocodeur et un routeur. Les inventer ici
+//  serait précisément la « eigene Adressquelle » que l'ordre interdit.
+// ============================================================
+describe("⑭ l'adresse du chantier vient du carnet central", () => {
+  const BUCH = { "Speyer Nord": "Bahnhofstr. 5, 67346 Speyer" };
+  const navA = (o = {}, buch = BUCH) => {
+    const n = navZustand(o);
+    return { nav: n, buch,
+      daten: kraftstoffNavigation({ anfragen: ANFRAGEN, fahrzeuge: FAHRZEUGE, nav: n }) };
+  };
+
+  it("groupé par Baustelle, l'adresse enregistrée se lit dans le titre du groupe", () => {
+    const h = schirm(navA({ gruppe: "baustelle" }));
+    expect(h).toContain("Bahnhofstr. 5, 67346 Speyer");
+  });
+
+  it("aucune adresse au carnet : rien n'est inventé, et surtout pas le nom du chantier", () => {
+    const h = schirm(navA({ gruppe: "baustelle" }, {}));
+    expect(h).not.toContain("Bahnhofstr.");
+    expect(h).toContain("Speyer Nord");     // le groupe reste, évidemment
+  });
+
+  it("sans carnet du tout, l'écran se rend quand même", () => {
+    const n = navZustand({ gruppe: "baustelle" });
+    const h = renderToStaticMarkup(createElement(KraftstoffNavigationsListe,
+      { nav: n, daten: kraftstoffNavigation({ anfragen: ANFRAGEN, fahrzeuge: FAHRZEUGE, nav: n }) }));
+    expect(h).toContain("Speyer Nord");
+  });
+
+  it("groupé par Fahrzeug ou par Person, aucune adresse ne s'affiche — le groupe n'est pas un chantier", () => {
+    for (const gruppe of ["fahrzeug", "person"])
+      expect(schirm(navA({ gruppe }))).not.toContain("Bahnhofstr.");
+  });
+
+  it("le nom se reconnaît malgré la casse et les blancs (norme de la maison)", () => {
+    const h = schirm(navA({ gruppe: "baustelle" }, { "  speyer   nord " : "Hauptstr. 1, 67346 Speyer" }));
+    expect(h).toContain("Hauptstr. 1, 67346 Speyer");
   });
 });
