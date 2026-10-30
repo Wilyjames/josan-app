@@ -47,18 +47,23 @@ async function main() {
   if (!aus) throw new Error("--aus <dir> fehlt");
   mkdirSync(aus, { recursive: true });
   const stempel = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
-  const titel = `TEST-COCKPIT K0304.11 Befund ${stempel}`;
+  const j = process.argv.indexOf("--nur-eigentuemer");
+  const nurEigentuemer = j > 0 ? process.argv[j + 1] : null;
+  const titel = nurEigentuemer || `TEST-COCKPIT K0304.11 Befund ${stempel}`;
   const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined;
   const browser = await chromium.launch({ proxy });
   const befund = { titel, schritte: [] };
   const schritt = (s, ok, mehr = {}) => { befund.schritte.push({ s, ok, ...mehr }); console.log(`${ok ? "OK " : "NEIN"} ${s}${mehr.grund ? " — " + mehr.grund : ""}`); };
   try {
+    if (nurEigentuemer) throw Object.assign(new Error("nur"), { nur: true });
     // 1) Statistiker legt den Befund an
     const st = await oeffnen(browser, "statistiker");
     // Oktober 2026 ist auf Staging abgeschlossen: der Zeitraum geht auf den
     // nächsten Monat (Statistik › weiter), dann über die Seitenleiste nach Wirtschaft.
     await st.page.goto(BASIS + "/rentab", { waitUntil: "domcontentloaded" });
     await st.page.waitForSelector(".st-heute", { timeout: 30000 });
+    await st.page.locator(".st-period .seg button", { hasText: "Monat" }).first().click();
+    await warten(800);
     await st.page.locator(".st-heute").locator("xpath=preceding-sibling::button[1]").click();
     await warten(1500);
     schritt("Zeitraum auf den nächsten Monat", true, { zeitraum: (await st.page.locator(".st-heute").locator("xpath=..").innerText()).replace(/\s+/g, " ").slice(0, 80) });
@@ -97,19 +102,27 @@ async function main() {
     schritt("Aufgabe verknüpft", !!aidText, { aufgabe: aidText });
     await foto(st.page, aus, "k0304-11-aufgabe");
     await st.ctx.close();
-    // 3) Eigentümer (Verwaltung) sieht die Aufgabe
-    const vw = await oeffnen(browser, "verwaltung");
-    await vw.page.goto(BASIS + "/todos", { waitUntil: "domcontentloaded" });
-    await warten(5000);
-    const sieht = await vw.page.getByText(titel, { exact: false }).count();
-    schritt("Eigentümer Verwaltung sieht die Aufgabe", sieht > 0);
-    await foto(vw.page, aus, "k0304-11-eigentuemer");
-    await vw.ctx.close();
+    await eigentuemer();
   } catch (e) {
+    if (e && e.nur) { await eigentuemer(); } else
     schritt("Abbruch", false, { grund: String((e && e.message) || e).slice(0, 200) });
   } finally { await browser.close(); }
   writeFileSync(join(aus, "kette-befund.json"), JSON.stringify(befund, null, 1));
   if (befund.schritte.some((s) => !s.ok)) process.exit(2);
+
+  async function eigentuemer() {
+    // 3) Eigentümer (Verwaltung) sieht die Aufgabe
+    const vw = await oeffnen(browser, "verwaltung");
+    await vw.page.goto(BASIS + "/todos", { waitUntil: "domcontentloaded" });
+    await warten(5000);
+    const suche = vw.page.getByPlaceholder("Titel, Baustelle", { exact: false }).first();
+    await suche.fill(titel);
+    await warten(1200);
+    const sieht = await vw.page.getByText(titel, { exact: false }).first().isVisible().catch(() => false);
+    schritt("Eigentümer Verwaltung sieht die Aufgabe (Suche, sichtbar)", sieht);
+    await foto(vw.page, aus, "k0304-11-eigentuemer");
+    await vw.ctx.close();
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error(String(e.message || e)); process.exit(1); });

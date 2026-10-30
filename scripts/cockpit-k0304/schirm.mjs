@@ -23,10 +23,12 @@ const BASIS = basisPruefen("https://josan-app-staging.josan-cockpit.workers.dev"
 
 /** Die Szenen: Rolle, Konto, Ansichten, und welche Punkte des Katalogs sie belegen. */
 export const SZENEN = [
-  { rolle: "einsatzleiter", punkte: ["K0304.1", "K0304.6", "K0304.7", "K0304.12"], ansichten: ["lage", "plan", "unbest", "durchfuehrung"] },
+  { rolle: "einsatzleiter", punkte: ["K0304.1", "K0304.6", "K0304.7", "K0304.12"], ansichten: ["lage", "plan", "unbest", "durchfuehrung"],
+    fokus: { plan: [1400, 2200] } },
   { rolle: "gf", punkte: ["K0304.6", "K0304.7", "K0304.16"], ansichten: ["gfcockpit", "entscheidungen", "verlauf"] },
   { rolle: "statistiker", punkte: ["K0304.3", "K0304.7", "K0304.11", "K0304.18"], ansichten: ["rentab", "statzuord", "defizit"] },
-  { rolle: "lnb", punkte: ["K0304.2", "K0304.7", "K0304.10", "K0304.17"], ansichten: ["ln"] },
+  { rolle: "lnb", punkte: ["K0304.2", "K0304.7", "K0304.10", "K0304.17"], ansichten: ["ln"],
+    fokus: { ln: ["Rechnung", "Vorschlag", "akzeptiert"] } },
   { rolle: "fuhrpark", punkte: ["K0304.5", "K0304.7", "K0304.15"], ansichten: ["fzliste"] },
   { rolle: "projektmanager", punkte: ["K0304.7", "K0304.13"], ansichten: ["projekte"] },
   { rolle: "verwaltung", punkte: ["K0304.7", "K0304.14", "K0304.15"], ansichten: ["stamm", "dokumente"] },
@@ -42,7 +44,10 @@ async function lesen(page) {
     const side = document.querySelector(".side, nav.side, aside.side");
     const nav = side ? [...side.querySelectorAll("button, a")].map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean) : [];
     const fehler = [...document.querySelectorAll(".jg-err, [role=alert]")].map((e) => (e.innerText || "").trim()).filter(Boolean);
-    return { nav, fehler, laenge: t.length, kopf: t.replace(/\s+/g, " ").slice(0, 400), pfad: location.pathname };
+    const main = document.querySelector("main") || document.body;
+    const koepfe = [...main.querySelectorAll("h1,h2,h3,h4,.sec-h,.sec-t")].map((h) => (h.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 40);
+    const knoepfe = [...new Set([...main.querySelectorAll("button")].map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()).filter((x) => x && x.length < 50))].slice(0, 60);
+    return { nav, fehler, koepfe, knoepfe, laenge: t.length, kopf: t.replace(/\s+/g, " ").slice(0, 400), pfad: location.pathname };
   });
 }
 
@@ -77,6 +82,26 @@ async function szeneSpielen(browser, sz, aus) {
       const l = await lesen(page);
       await fotos(page, aus, `${sz.rolle}-${z.id}`);
       out.schirme.push({ id: z.id, soll: z.pfad, ...l });
+      // Fokus: zur ersten Stelle mit diesem Text scrollen und dort fotografieren.
+      for (const [k, wort] of ((sz.fokus && sz.fokus[z.id]) || []).entries()) {
+        if (typeof wort === "number") {
+          await page.evaluate((y) => { const m = document.querySelector("main") || document.scrollingElement; m.scrollTo ? m.scrollTo(0, y) : window.scrollTo(0, y); window.scrollTo(0, y); }, wort);
+          await warten(700); await page.screenshot({ path: join(aus, `${sz.rolle}-${z.id}-fokus${k}-1440.png`) });
+          continue;
+        }
+        const da = await page.evaluate((w) => {
+          const main = document.querySelector("main") || document.body;
+          const it = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+          for (let n = it.nextNode(); n; n = it.nextNode()) {
+            if (!n.nodeValue.includes(w) || !n.parentElement || n.parentElement.closest(".side, nav.side, aside.side")) continue;
+            n.parentElement.scrollIntoView({ block: "center" });
+            return true;
+          }
+          return false;
+        }, wort);
+        if (da) { await warten(500); await page.screenshot({ path: join(aus, `${sz.rolle}-${z.id}-fokus${k}-1440.png`) }); }
+        out.schirme[out.schirme.length - 1][`fokus_${wort}`] = !!da;
+      }
     }
   } catch (e) {
     out.abbruch = String((e && e.message) || e).slice(0, 200);
