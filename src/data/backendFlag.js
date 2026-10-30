@@ -272,3 +272,10 @@ export function casJeEintrag(domain) {
 /** Banc : poser la carte `read_from` de CE navigateur comme si elle venait
  *  d'être lue (la relecture d'app_config ne repart que toutes les 5 minutes). */
 export function _readFromFuerBank(neu) { geladen = true; konfigSetzen(neu || null); }
+/** K4-KOLL-EVENTLOG (30.10.2026) — `read_from["verlauf:kv"] = "aus"`, lu SEULEMENT
+ *  en `read_from.verlauf = "dual"` : le journal cesse d'écrire son KV (insert seul
+ *  en table). Toute autre valeur, ou un autre mode : faux. Retour : retirer la
+ *  valeur (le cache se relit toutes les 5 minutes). */
+export function verlaufKvAus() {
+  return modusFuer("verlauf") === "dual" && !!konfig && konfig["verlauf:kv"] === "aus";
+}
