@@ -1350,3 +1350,51 @@ export function meineFahrzeugProtokolle(bestand, wer) {
   }
   return aus;
 }
+
+// ============================================================
+//  30.10.2026 · K3-FUHRPARK-M (Business-Audit 09, M2 / M5 / M6) — DER FAHRER
+//  SIEHT SEINEN TÜV UND SEINEN ADAC, UND DER NEUE TÜV WIRD DORT EINGETRAGEN,
+//  WO DIE GLOCKE HINFÜHRT. Am Dateiende : das LAUF-4-Drehbuch zitiert diese
+//  Datei mit Zeilennummern.
+// ============================================================
+/** M2 · Der TÜV-Chip auf der MA-Karte « MEIN FAHRZEUG » (dieselbe Skala wie
+ *  `tuevInfo`, derselbe Berliner Tag). `null` ohne lesbares TÜV-Datum. */
+export function maTuevChip(fahrzeug, now = new Date()) {
+  const t = tuevInfo(fahrzeug && fahrzeug.tuevBis, now);
+  if (!t) return null;
+  const abgelaufen = t.stufe === "abgelaufen";
+  return {
+    farbe: t.farbe, tage: t.tage, abgelaufen, datum: fahrzeug.tuevBis,
+    text: abgelaufen ? "TÜV abgelaufen — Fahrzeug nicht nutzen, Fuhrpark anrufen"
+      : t.stufe === "ok" ? "TÜV bis" : "TÜV läuft bald ab",
+  };
+}
+
+/** M6 · Was der Fahrer bei einer Panne braucht : der ADAC-Schutz seines
+ *  Fahrzeugs (Nummer, gültig bis). `null`, wenn das Fahrzeug kein ADAC hat. */
+export function maAdacZeile(fahrzeug) {
+  if (!fahrzeug || !fahrzeug.adac) return null;
+  return { nummer: clean(fahrzeug.adacNummer) || null, bis: fahrzeug.adacBis || null };
+}
+
+/** M6 · Dieselbe Angabe als ein Satz (Karte und Panne-Dialog). */
+export function maAdacText(fahrzeug, fmtDatum = (d) => d) {
+  const a = maAdacZeile(fahrzeug);
+  if (!a) return null;
+  return `🛟 ADAC${a.nummer ? "-Nr. " + a.nummer : ""}${a.bis ? " · gültig bis " + fmtDatum(a.bis) : ""}`;
+}
+
+/** M5 · Das neue TÜV-Datum aus der Eingabe : « TT.MM.JJJJ » oder
+ *  « JJJJ-MM-TT », STRENG (kein 30.02., kein zweistelliges Jahr).
+ *  Rend die ISO-Form oder `null`. */
+export function tuevDatumLesen(text) {
+  const s = String(text == null ? "" : text).trim();
+  let j, m, t;
+  let x = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s);
+  if (x) [t, m, j] = [+x[1], +x[2], +x[3]];
+  else if ((x = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s))) [j, m, t] = [+x[1], +x[2], +x[3]];
+  else return null;
+  const d = new Date(Date.UTC(j, m - 1, t));
+  if (d.getUTCFullYear() !== j || d.getUTCMonth() !== m - 1 || d.getUTCDate() !== t) return null;
+  return `${String(j).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(t).padStart(2, "0")}`;
+}
