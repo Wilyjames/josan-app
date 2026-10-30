@@ -33,7 +33,7 @@ Profile: **LNB** = `p-rolle-lnb` (LN-Management), **Sakra/MA** = Mitarbeiterkont
 | K10.15 | LNB | Neue Version | zweimal von v1 | nur eine Folgefassung | GRÜN | offen | offen | Bank grün (`schon_nachfolger`) | — | — |
 | K10.16 | LNB | Neue Version | v2 nach Freigabe/Unterschrift/Annahme | nichts ungeprüft übertragen | GRÜN | offen | offen | Bank grün | — | — |
 | K10.16b | LNB | Neue Version | Zeiten geändert, Pflichtangabe gleich offen | Freigabe nicht automatisch? | FRAGE | FRAGE | FRAGE | „Freigabe übernommen aus v1“ (R35, `objekt.js:1079`) | — | — |
-| K10.17 | alle | alle Schirme | Texte durchsuchen | keine QES-/Rechtsgültigkeits-Aussage | GRÜN | offen | offen | Bank grün (Quelltext durchsucht) | — | — |
+| K10.17 | alle | alle Schirme | Texte durchsuchen | keine QES-/Rechtsgültigkeits-Aussage | GRÜN | GRÜN | GRÜN | Bank grün (Quelltext durchsucht); Schirm: 23 erfasste Schirmtexte (LN-Postfach, Vorbereitung, Kompass, MA-LN-Ansicht) ohne QES/eIDAS/„rechtsgültig“ | — | — |
 
 „Schirm offen“: das Spielen auf Staging folgt (Playwright, 390 px und Desktop); die Spalte wird nachgetragen.
 
@@ -76,6 +76,6 @@ Am Schirm (Staging, `p-rolle-lnb`, LN-Postfach, am eigenen TEST-COCKPIT-Scan): E
 
 ## Stand
 
-- 24 Punkte. Bank: grün 19 (davon 2 nur auf dem Fix-Zweig), FRAGE 5. Schirm: grün 8, rot 3 (K10.3s, K10.14, K10.14s, Retest nach Staging-Deploy), offen 8, FRAGE 5.
-- Ergebnis: GRÜN 8, ROT 3, offen 8 (Schirm), FRAGE 5.
+- 24 Punkte. Bank: grün 19 (davon 2 nur auf dem Fix-Zweig), FRAGE 5. Schirm: grün 9, rot 3 (K10.3s, K10.14, K10.14s, Retest nach Staging-Deploy), offen 7, FRAGE 5.
+- Ergebnis: GRÜN 9, ROT 3, offen 7 (Schirm), FRAGE 5.
 - Fix-Zweige auf `24aef085e`: `fix/cockpit-k10-kompass-name-lnf` @ `54ff3cbfb`, `fix/cockpit-k10-korrektur-grund-lnf` (Kontrollen laufen). Die alten Zweige auf `ad11ace5f` gehen nicht in den Train.
