@@ -47,8 +47,11 @@ const HOERER = new Set();
  *  (noms de `rechte_katalog`). Un droit qui y figure ne se juge QUE par la
  *  table : aucune ligne = personne (« niemand » est un état valide). Liste vide
  *  ou illisible = pas de catalogue : comme avant, un droit absent prend le standard. */
+let ROH = { zeilen: null, katalog: null };   // 20-K4 : ce qui a été posé, tel quel (lib/rechte.js le garde dans l'appareil)
+export const rechteRoh = () => ROH;
 export function setRechteKatalog(rechte) {
   const s = Array.isArray(rechte) ? new Set(rechte.filter((r) => typeof r === "string")) : null;
+  ROH = { ...ROH, katalog: s && s.size ? [...s] : null };
   KATALOG = s && s.size ? s : null;
   melden();
   return !!KATALOG;
@@ -57,7 +60,7 @@ export function setRechteKatalog(rechte) {
 /** Pose la table lue au serveur (lignes { rolle, permission }). Une liste vide
  *  ou illisible n'est PAS une table : on garde le standard du code. */
 export function setRechteZeilen(zeilen) {
-  if (!Array.isArray(zeilen) || !zeilen.length) { TABELLE = null; melden(); return false; }
+  if (!Array.isArray(zeilen) || !zeilen.length) { TABELLE = null; ROH = { ...ROH, zeilen: null }; melden(); return false; }
   const m = new Map();
   for (const z of zeilen) {
     const d = z && ROLLE_ZU_DROLE[z.rolle];
@@ -66,6 +69,7 @@ export function setRechteZeilen(zeilen) {
     m.get(z.permission).add(d);
   }
   TABELLE = m.size ? m : null;
+  ROH = { ...ROH, zeilen: TABELLE ? zeilen : null };
   melden();
   return !!TABELLE;
 }

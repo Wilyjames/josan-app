@@ -7,7 +7,7 @@
 //  réussi. C'est tout l'intérêt : on sait ce qu'on ne sait pas.
 // ============================================================
 import { BACKUP_KEYS } from "../../lib/backup.js";
-import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY } from "../../lib/geraete-schluessel.js";
+import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "../../lib/geraete-schluessel.js";
 import { MERK_KEY } from "../../lib/navigation/merkliste.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -84,6 +84,9 @@ export const ERLAUBTE_PREFIXE = [
   // 14.10.2026 · URGENCE — née avec la porte à deux mondes et inscrite LE
   // MÊME JOUR : le monde (Mitarbeiter / Disposition) choisi à l'Anmeldung.
   ANMELDE_WELT_KEY,       // le monde choisi à la porte, pour la session en cours
+  // 30.10.2026 · K3-FIX-W1M-RECHTE (20-K4) — née avec la table des droits hors
+  // ligne et inscrite LE MÊME JOUR.
+  RECHTE_STAND_KEY,       // la table des droits lue en dernier, liée au compte
   // 01.10.2026 · L6 — née avec le LN hors ligne et inscrite LE MÊME JOUR : la
   // Mappe du jour, la file des gestes sans réseau et leur panier
   // (lib/geraete-schluessel.js, UNTERWEGS_*).
