@@ -1067,33 +1067,6 @@ function LeseKnopf({ className = "", onClick, title, children, style, ...rest })
   );
 }
 
-// AUDIT 09-H1 (30.10.2026) — LE MÊME ÉCHAPPEMENT POUR UNE SAISIE QUI N'ÉCRIT
-// RIEN (filtre, calcul). Sous le garde, un `<input>` est gris quoi qu'on fasse
-// (`readOnly` n'y change rien, et le garde ne se perce pas d'un portail —
-// banc R33). Hors lecture seule, c'est l'`<input>` de toujours ; en lecture
-// seule, une zone `role="textbox"` éditable qui n'est pas un contrôle de
-// formulaire. `onChange` reçoit `{ target: { value } }`, comme d'un input.
-const NurLesenKontext = createContext(false);
-function LeseFeld({ value, onChange, className = "", style, placeholder, inputMode, ...rest }) {
-  const nurLesen = useContext(NurLesenKontext);
-  const ref = useRef(null);
-  useEffect(() => {
-    // Le texte ne se réécrit que s'il diffère : sinon le curseur sauterait.
-    if (nurLesen && ref.current && ref.current.textContent !== String(value ?? ""))
-      ref.current.textContent = String(value ?? "");
-  }, [nurLesen, value]);
-  // L'étiquette est celle de l'APPELANT (« Personen », « Strecke (km) » dans
-  // leur <label>, la loupe par son placeholder) : ce composant n'en invente pas.
-  if (!nurLesen)
-    return createElement("input", { className, style, placeholder, inputMode, value, onChange, ...rest });
-  return (
-    <span ref={ref} className={className} role="textbox" tabIndex={0} contentEditable
-      suppressContentEditableWarning aria-placeholder={placeholder} inputMode={inputMode}
-      style={{ display: "inline-block", ...style }}
-      onInput={(e) => onChange && onChange({ target: { value: e.currentTarget.textContent || "" } })} />
-  );
-}
-
 function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) {
   const [art, setArt] = useState(artStart || "uebergabeprotokoll");
   const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.1133
@@ -2371,5 +2344,34 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
         {inhalt}
       </fieldset></NurLesenKontext.Provider>
     </div>
+  );
+}
+
+// AUDIT 09-H1 — en fin de fichier : les lignes au-dessus sont citées par numéro
+// (LAUF-4/drehbuch), rien ne se décale.
+// AUDIT 09-H1 (30.10.2026) — LE MÊME ÉCHAPPEMENT POUR UNE SAISIE QUI N'ÉCRIT
+// RIEN (filtre, calcul). Sous le garde, un `<input>` est gris quoi qu'on fasse
+// (`readOnly` n'y change rien, et le garde ne se perce pas d'un portail —
+// banc R33). Hors lecture seule, c'est l'`<input>` de toujours ; en lecture
+// seule, une zone `role="textbox"` éditable qui n'est pas un contrôle de
+// formulaire. `onChange` reçoit `{ target: { value } }`, comme d'un input.
+const NurLesenKontext = createContext(false);
+function LeseFeld({ value, onChange, className = "", style, placeholder, inputMode, ...rest }) {
+  const nurLesen = useContext(NurLesenKontext);
+  const ref = useRef(null);
+  useEffect(() => {
+    // Le texte ne se réécrit que s'il diffère : sinon le curseur sauterait.
+    if (nurLesen && ref.current && ref.current.textContent !== String(value ?? ""))
+      ref.current.textContent = String(value ?? "");
+  }, [nurLesen, value]);
+  // L'étiquette est celle de l'APPELANT (« Personen », « Strecke (km) » dans
+  // leur <label>, la loupe par son placeholder) : ce composant n'en invente pas.
+  if (!nurLesen)
+    return createElement("input", { className, style, placeholder, inputMode, value, onChange, ...rest });
+  return (
+    <span ref={ref} className={className} role="textbox" tabIndex={0} contentEditable
+      suppressContentEditableWarning aria-placeholder={placeholder} inputMode={inputMode}
+      style={{ display: "inline-block", ...style }}
+      onInput={(e) => onChange && onChange({ target: { value: e.currentTarget.textContent || "" } })} />
   );
 }

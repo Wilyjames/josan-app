@@ -190,14 +190,7 @@ const _roh = {
     // Changer le véhicule d'une Fahrt existante passe par le même contrôle :
     // sinon la règle ne tiendrait qu'à la création, et une modification
     // suffirait à y mettre la voiture qui est au garage.
-    if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge); if (patch && "fahrzeugId" in patch) plaetzeNachFahrzeug(f, neu, patch); // n°11
-    // AUDIT 07-B-02 — les places se corrigent à la main ; vide = celles du
-    // véhicule, et jamais moins que les passagers déjà à bord (Regel 8).
-    if (patch && "plaetze" in patch) {
-      neu.plaetze = plaetzeVorgabe(patch.plaetze, neu.fahrzeugId, patch.fahrzeuge);
-      if (ueberbelegt(neu))
-        throw new Error(`Zu wenig Plätze (${neu.plaetze}) für ${(neu.mitfahrer || []).length} Mitfahrer — erst aussteigen lassen (Regel 8).`);
-    }
+    if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge); if (patch && "fahrzeugId" in patch) plaetzeNachFahrzeug(f, neu, patch); plaetzeVonHand(neu, patch); // n°11 ; AUDIT 07-B-02 (fin de fichier)
     // « Le changement de conducteur (TEST 78) contourne la porte du permis »
     // — 02.09.2026, agents. La phrase juste au-dessus vaut MOT POUR MOT pour
     // le CONDUCTEUR : Wortlaut 170 / décision Q16 du 26.08 — personne ne
@@ -1799,4 +1792,15 @@ function plaetzeNachFahrzeug(f, neu, patch) {
   }
   if (ueberbelegt(neu))
     throw new Error(`Zu wenig Plätze im neuen Fahrzeug (${+neu.plaetze || 0}) für ${(neu.mitfahrer || []).length} Mitfahrer — erst aussteigen lassen (Regel 8).`);
+}
+
+/** AUDIT 07-B-02 (30.10.2026) — en fin de fichier : les lignes au-dessus sont
+ *  citées par numéro (LAUF-4/drehbuch). Les places se corrigent à la main ;
+ *  vide = celles du véhicule (`plaetzeVorgabe`), et jamais moins que les
+ *  passagers déjà à bord (Regel 8). Mute `neu`, lève. */
+function plaetzeVonHand(neu, patch) {
+  if (!patch || !("plaetze" in patch)) return;
+  neu.plaetze = plaetzeVorgabe(patch.plaetze, neu.fahrzeugId, patch.fahrzeuge);
+  if (ueberbelegt(neu))
+    throw new Error(`Zu wenig Plätze (${neu.plaetze}) für ${(neu.mitfahrer || []).length} Mitfahrer — erst aussteigen lassen (Regel 8).`);
 }
