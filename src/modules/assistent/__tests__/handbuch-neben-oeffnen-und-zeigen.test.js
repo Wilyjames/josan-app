@@ -33,6 +33,8 @@
 //  AUCUNE ÉCRITURE, AUCUN RÉSEAU, AUCUN NAVIGATEUR. Le monde est inventé.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js";
 import { frageStellen, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 import { STUFE } from "../../../lib/assistent/auftraege.js";
@@ -181,5 +183,15 @@ describe("⑦ l'entrée du fil porte les deux : la carte de l'ordre et la citati
   it("sans citation : l'entrée est rendue telle quelle — rien ne change", () => {
     expect(befehlEintrag(basis, null)).toBe(basis);
     expect(befehlEintrag(basis, undefined)).toBe(basis);
+  });
+});
+
+// ⑧ La ligne qui FERME le défaut est dans l'écran, que ce banc ne rend pas :
+//    sans elle, la citation est calculée et jamais peinte (K4-PRÜFER-7,
+//    #43 6534271882, mutation P7-M5). On lit donc la source.
+describe("⑧ l'écran peint la citation à côté de la carte de l'ordre", () => {
+  const SCHIRM = readFileSync(fileURLToPath(new URL("../components/AssistentFrage.jsx", import.meta.url)), "utf8");
+  it("la réponse ne se tait derrière un ordre que s'il n'y a pas de citation", () => {
+    expect(SCHIRM).toMatch(/\{x\.befehl && !x\.f \? null : <Antwort/);
   });
 });
