@@ -98,7 +98,7 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON,
 } from "../postfachFile.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx";   // K3-LN-MITTEL (Audit 13-M1, 13-M2)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { unterschriftAnfordern } from "../unterschriftAnfordern.js";   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1)
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -1217,7 +1217,7 @@ export default function LnPostfach({
                   title={tt("Den Text kopieren — gesendet wird er vom Zuständigen über seinen Kanal.")}
                   onClick={() => kopieren(anfrage && anfrage.id === offenesDossier.id ? anfrage.text : anfrageVon(offenesDossier))}>
                   ⧉ {tt("Kopieren")}
-                </button>
+                </button><button type="button" className="btn-ghost" data-anker="ln-postfach.anfrage-senden" disabled={!rechte.korrektur.darf || laeuft || !offenesDossier.dokumentId} title={!rechte.korrektur.darf ? rechtGrund("korrektur") : !offenesDossier.dokumentId ? tt("Dieser Eintrag hat noch kein Dokument.") : tt("Als Glocke an die Empfänger dieser Fassung senden (Sakra der Schichten, sonst das Team).")} onClick={() => mitPorte(() => unterschriftAnfordern({ dossier: offenesDossier, dokument: (dokQ.data || []).find((x) => x && x.id === offenesDossier.dokumentId) || null, data, text: anfrage && anfrage.id === offenesDossier.id ? anfrage.text : anfrageVon(offenesDossier) }), "An die Empfänger gesendet")}>🔔 {tt("An die Empfänger senden")}</button>
               </div>
             </div>)}
         </aside>)}

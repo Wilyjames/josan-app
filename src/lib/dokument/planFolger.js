@@ -91,6 +91,7 @@ import { hatRecht, rechteGeladen, rechteAbonnieren } from "../rechte.js";
 import { rechtOderStandard } from "../rechteSpeicher.js";
 import { SCHREIB_BEREICHE } from "../roles.js";
 import { koepfeFuerPlanFolger, KOEPFE_AUSGEFALLEN } from "./koepfe.js";
+import { pushFehler } from "../../modules/diagnose/errorLog.js";
 import { nachfuehrenLetzte, dokumenteInvalidierungBuendeln } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 
@@ -397,8 +398,20 @@ const rechteDa = (frist) => new Promise((fertig) => {
   weg = rechteAbonnieren(() => { if (rechteGeladen()) { clearTimeout(uhr); weg(); fertig(true); } });
 });
 
+// K3-LN-MITTEL · 30.10.2026 (Audit 12-10) — UN PASSAGE QUI NE MESURE RIEN LE DIT AU DIAGNOSTIC.
+// Les droits (`role_permissions`) qui n'arrivent pas dans la fenêtre, ou les têtes tombées (12-8) :
+// rien n'est écrit, et c'est voulu (lire n'écrit jamais) ; mais personne ne le voyait. Une ligne
+// « warnung » au journal du diagnostic (diag:errors), une fois par onglet et par motif.
+export const PLANFOLGER_DIAG = Object.freeze({
+  ohneRechte: "planFolger: Rechte nicht rechtzeitig geladen — Leistungsnachweise und Checklisten aus dem Plan wurden in diesem Durchgang nicht abgeleitet; der nächste Durchgang versucht es erneut.",
+  koepfeAusgefallen: "planFolger: Dokument-Köpfe nicht lesbar (Netz oder Server) — Durchgang ausgelassen statt den ganzen Katalog zu laden; der nächste Durchgang versucht es erneut.",
+});
+function planFolgerDiag(art) {
+  try { if (einmalJeTab("diag-planfolger|" + art)) pushFehler({ typ: "warnung", kategorie: "planfolger", message: PLANFOLGER_DIAG[art], quelle: "lib/dokument/planFolger.js" }); }
+  catch { /* un journal muet ne change rien au passage */ }
+}
 export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", anlass = null, kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS } = {}) {
-  if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true };
+  if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) { planFolgerDiag("ohneRechte"); return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true }; }
   if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   const inhalt = weeks ? ruhig(() => empreinte(JSON.stringify([weeks, (data && data.stammdaten) || null]))) : null;
@@ -411,7 +424,7 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
   // pas sur le catalogue entier (≈ 8 Mo) ; l'anlass « plan » reste pour le suivant (`planAnlassBleibt`).
   if (aufKoepfen && !(typeof ablage[PLANFOLGER_STILL] === "function" && ablage[PLANFOLGER_STILL]())) {   // muet (lecteur) : pas de lecture des têtes, comme koepfeAbgleich
     try { await koepfeFuerPlanFolger(); }
-    catch (e) { if (e && e.code === KOEPFE_AUSGEFALLEN) return { ...leereBilanz(), nichtGemessen: true, koepfeAusgefallen: true }; }
+    catch (e) { if (e && e.code === KOEPFE_AUSGEFALLEN) { planFolgerDiag("koepfeAusgefallen"); return { ...leereBilanz(), nichtGemessen: true, koepfeAusgefallen: true }; } }
   }
   const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass });
   const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;

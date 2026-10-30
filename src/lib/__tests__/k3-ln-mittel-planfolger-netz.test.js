@@ -108,6 +108,15 @@ describe("Audit 12-8 — la tête tombe : le planFolger ne lit pas le catalogue 
     expect(planAnlassBleibt("plan", b)).toBe(true);
     expect(nachfuehren).not.toHaveBeenCalled();
     expect(katalogGelesen()).toBe(0);
+    // Audit 12-10 : le passage qui ne mesure rien le dit au diagnostic, une fois par onglet
+    const { getFehler } = await import("../../modules/diagnose/errorLog.js");
+    const zeilen = () => getFehler().filter((f) => f.kategorie === "planfolger");
+    expect(zeilen()).toHaveLength(1);
+    expect(zeilen()[0]).toMatchObject({ typ: "warnung" });
+    expect(zeilen()[0].message).toContain("Dokument-Köpfe nicht lesbar");
+    await planFolgenAufGeraet({ weeks: [{ tag: "x", blocks: [] }] }, {
+      ablage, wer: "P-Dispo|dispo", lager: null, kopf: () => null, darf: () => true, rechteFrist: 0 });
+    expect(zeilen()).toHaveLength(1);
   });
 });
 
