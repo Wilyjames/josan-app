@@ -22,6 +22,23 @@ const SPEC = [
     { teil: "zuschlaege", pfad: "zuschlaege", form: "wert" },
     { teil: "vma", pfad: "vma", form: "wert" },
   ] },
+  // K3-KOLL-REST (30.10.2026, #20 6521834160 Punkt 4) : dieselbe Tür, Migration 20261031099650
+  { re: /^state:material$/, domaene: "material", teile: [
+    ...["inventar", "bewegungen", "rueckgaben", "verbrauch", "nichtErhalten", "audit"].map((p) => ({ teil: p, pfad: p, form: "liste" })),
+    ...["vorschlagEntscheidungen", "qrEinzelKategorien", "geloeschteStammdaten"].map((p) => ({ teil: p, pfad: p, form: "wert" })),
+  ] },
+  { re: /^state:fuelreq$/, domaene: "kraftstoff", teile: [
+    ...["anfragen", "transaktionen", "belege", "bewegungen"].map((p) => ({ teil: p, pfad: p, form: "liste" })),
+    { teil: "konten", pfad: "konten", form: "objekt" },
+    ...["chats", "rueckzahlungen", "lohnabzuege", "belegverluste"].map((p) => ({ teil: p, pfad: p, form: "liste" })),
+    ...["verbrauchRegeln", "doppelFreigaben", "doppelVersuche"].map((p) => ({ teil: p, pfad: p, form: "wert" })),
+  ] },
+  { re: /^state:unterkunft$/, domaene: "unterkunft", teile: [{ teil: "unterkuenfte", pfad: "unterkuenfte", form: "liste" }] },
+  { re: /^state:unterkunft_vertraege$/, domaene: "unterkunft", teile: [{ teil: "vertraege", pfad: "vertraege", form: "liste" }] },
+  { re: /^state:unterkunft_zahlungen$/, domaene: "unterkunft", teile: [{ teil: "zahlungen", pfad: "zahlungen", form: "liste" }] },
+  { re: /^state:unterkunft_zuordnungen$/, domaene: "unterkunft", teile: [{ teil: "zuordnungen", pfad: "zuordnungen", form: "liste" }] },
+  { re: /^state:conf2$/, domaene: "bestaetigung", teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { re: /^state:ln$/, domaene: "ln", teile: [{ teil: "", pfad: null, form: "objekt" }] },
 ];
 export const EINTRAEGE_MAX = 200;
 
