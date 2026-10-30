@@ -161,7 +161,7 @@ describe("LAUF 4 · gardien ② · la famille des textes figés (avis + titre de
     expect(GESTALT.konversation, `schicht_konversation_sichern, forme non reconnue :\n${DEF_KONV.slice(0, 400)}`).toBe("to_char_fige");
   });
 
-  let titreAvisNeu, titreFil;
+  let titreFil;
 
   // ============================================================
   //  QCM 30.10.2026 · E2 (Inhaber) — « Cloches « équipe » et « confirmation »
@@ -185,7 +185,6 @@ describe("LAUF 4 · gardien ② · la famille des textes figés (avis + titre de
       "select titel from public.notifications where empfaenger_id = $1 and typ = 'schicht_zuweisung'",
       [profilMa]);
     expect(avis.length, "E2 : le déclencheur ne double plus la cloche de l'app").toBe(0);
-    titreAvisNeu = null;
     const konv = await eins("select titel from public.konversationen where typ = 'schicht' and ref_id = $1", [schichtId]);
     titreFil = konv.titel;
     expect(titreFil).toBe("Gardien2 Baustelle · 23.11.2026");
