@@ -17,6 +17,7 @@
 //  ⑤ Vom LN-Manager angenommen : gesperrt (Tor und Server).
 //  ⑥ Recht im Rechte-Schirm entzogen (role_permissions) : der Server 42501 ;
 //    wieder erteilt : es geht.
+//  ⑧ ein Dispo-Recht für die Rolle mitarbeiter angehakt : die MA-Wache bleibt scharf.
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -190,6 +191,21 @@ describe("K3-SAKRA-LN-AENDERN · der Sakra ändert den LN seiner Baustelle als n
     const s = await direkt(BERTA_U, v);
     expect(s.ok, s.message).toBe(true);
     expect((await serverDok("dok-k3-recht")).vorgaenger).toBe("lnw-b");
+  });
+
+  it("⑧ ein Haken für mitarbeiter im Rechte-Schirm (ein Dispo-Recht) schaltet die MA-Wache NICHT ab", async () => {
+    // K3-PRÜFER-C #36 6527183266 : vorher genügte eine Zeile ('mitarbeiter', …), und trg_15 war für alle MA aus.
+    await admin("insert into public.role_permissions (rolle, permission) values ('mitarbeiter', 'schreiben.dateien') on conflict do nothing");
+    try {
+      const v = O.neueVersion(await serverDok("lnw-n"), { id: "dok-k3-haken", jetzt: "2026-10-05T17:00:00.000Z", von: "Dora Muster", grund: "x" }).dokument;
+      const s = await direkt(DORA_U, v);
+      expect(s.code, s.message).toBe("42501");
+      const fremd = { ...(await serverDok("lnw-b")), tabellen: { blatt1: [] } };
+      await direkt(DORA_U, fremd);
+      expect((await serverDok("lnw-b")).tabellen.blatt1.length, "der Inhalt eines LN bleibt beim MA unverändert").toBeGreaterThan(0);
+    } finally {
+      await admin("delete from public.role_permissions where rolle = 'mitarbeiter' and permission = 'schreiben.dateien'");
+    }
   });
 
   it("⑦ der Katalog trägt das Recht mit deutschem Label, Standard mitarbeiter", async () => {
