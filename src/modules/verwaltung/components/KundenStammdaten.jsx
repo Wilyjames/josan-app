@@ -315,7 +315,6 @@ export default function KundenStammdaten({
               <span>{tt("ÜZ im Leistungsnachweis ab (Stunden je Schicht)")}</span>
               <GeduldigesFeld value={fiche.lnwUezAb != null ? String(fiche.lnwUezAb).replace(".", ",") : ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
                 placeholder={tt("8 (Standard)")} inputMode="decimal" data-testid="kst-lnw-uez-ab"
-                data-anker="kunden.lnw-uez-ab" ankerName="kunden.lnw-uez-ab"
                 pruefen={(v) => feldUrteil("lnwUezAb", v)}
                 onCommit={(v) => feldSetzen("lnwUezAb", v)} />
             </label>
