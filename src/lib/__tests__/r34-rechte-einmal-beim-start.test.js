@@ -29,7 +29,7 @@ describe("R3.4 · les droits lus une fois au démarrage", () => {
     vi.resetModules();
     const { starteRechte } = await import("../rechte.js");
     const f = faux();
-    starteRechte(f.supabase);
+    starteRechte(f.supabase, { entprellen: 0 });   // K3-FIX-W1M-RECHTE · 30.10.2026 : le temps réel se lit entprellt (20-M7, banc w1m-rechte-live ③) ; ici sans délai, la règle « une lecture au démarrage » reste la même
     f.authCb("INITIAL_SESSION", f.sitzung);    // l'événement initial…
     await flush(); await flush();
     expect(f.lesungen, "une seule lecture au démarrage").toBe(1);
