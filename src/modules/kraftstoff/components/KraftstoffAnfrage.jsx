@@ -222,9 +222,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     const st = adressStatus[k];
     if (st === "prueft") return <span className="kf-ocr laeuft"> 🔍 {tt("wird geprüft …")}</span>;
     if (st === "geprueft") return <span className="kf-chip gruen"> ✓ {tt("Adresse geprüft")}</span>;
-    if (st === "unbekannt") return <span className="kf-chip rot"> ⚠ {tt("nicht gefunden — bitte echte deutsche Adresse")}</span>;
-    // AUDIT 10-H1 — la source n'a pas répondu : rien n'est su, rien ne bloque.
-    if (st === "ungeprueft") return <span className="kf-chip"> ⏳ {tt("konnte gerade nicht geprüft werden — Berechnung folgt")}</span>;
+    if (st === "unbekannt") return <span className="kf-chip rot"> ⚠ {tt("nicht gefunden — bitte echte deutsche Adresse")}</span>; if (st === "ungeprueft") return <span className="kf-chip"> ⏳ {tt("konnte gerade nicht geprüft werden — Berechnung folgt")}</span>; // AUDIT 10-H1 : source muette, rien ne bloque
     return null;
   };
 
@@ -491,10 +489,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       const geprueft = await Promise.all(zuPruefen.map(([, adr]) => adressePruefen(adr)));
       for (const [i, [key, adr, schrittNr]] of zuPruefen.entries()) {
         const r = geprueft[i];
-        // AUDIT 10-H1 — une source muette (429, panne, réseau) n'est pas une
-        // adresse inconnue : on continue comme hors ligne (`adresseBlockiert`).
-        const blockiert = adresseBlockiert(r);
-        setAdressStatus((s) => ({ ...s, [key]: blockiert || r.status === "geprueft" ? r.status : "ungeprueft" }));
+        const blockiert = adresseBlockiert(r); setAdressStatus((s) => ({ ...s, [key]: blockiert || r.status === "geprueft" ? r.status : "ungeprueft" })); // AUDIT 10-H1 : source muette (429, panne, réseau) = pas une adresse inconnue
         if (blockiert) {
           setFehler(`${tt("Adresse nicht gefunden oder unvollständig")}: „${clean(adr) || "—"}“ — ${tt("bitte eine exakte, echte deutsche Adresse angeben.")}`);
           toast && toast(tt("Anfrage blockiert — Adresse prüfen"), "err");
