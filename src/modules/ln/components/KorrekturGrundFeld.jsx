@@ -24,7 +24,7 @@ export default function KorrekturGrundFeld({ vorschlag = "", laeuft = false, tt 
   const [notiz, setNotiz] = useState(String(vorschlag || ""));
   const text = korrekturGrundText(grundId, notiz);
   return (
-    <div className="lnp-prio" data-anker="ln-postfach.korrektur-feld">
+    <div className="lnp-form" data-anker="ln-postfach.korrektur-feld">
       <label className="lnp-feld">
         <span className="lnp-label">{tt("Grund")}</span>
         <JosanWahl className="inp" value={grundId} data-anker="ln-postfach.korrektur-grund"
