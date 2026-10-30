@@ -12,7 +12,7 @@
 // ============================================================
 import { Fragment, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
 import { euro, prozent, stunden } from "../../../lib/format.js";
@@ -483,7 +483,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div>
           </div>}
           {!projekte.length && !neuOffen &&
-            <div className="hint">{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>}
+            (q.isError ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Die Projekte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} /> : q.isLoading ? <div className="hint" aria-busy="true">{tt("Wird geladen …")}</div> : <div className="hint">{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>)}
           {/* ============================================================
               04.09.2026, ronde « formatage » — LA LISTE DES PROJETS.
               Une `.kf-liste` de `.kf-item` : le liseré gauche dit le degré

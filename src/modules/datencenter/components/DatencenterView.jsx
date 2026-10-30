@@ -17,7 +17,7 @@ import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWorte.js";
+import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWorte.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { schluesselText } from "../../../lib/kollisionsText.js";   // G6 (30.10)
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
@@ -604,7 +604,15 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               05.09.2026, premium : les trois phrases sont les mêmes ; ce qui
               change, c'est leur FORME — un état vide écrit (cadre pointillé,
               icône, respiration) au lieu d'un bandeau d'aide. */}
-          {!dz.laedt && !zeilen.length &&
+          {/* 30.10.2026 · G6 (22 #2, #3) — une lecture tombée n'est pas un centre vide. */}
+          {!dz.laedt && (dz.quellenFehler || dz.statusFehler) &&
+            <LeseFehlerHinweis fehler onErneut={() => dz.refresh()}
+              text={dz.quellenFehler ? tt("Die Dokumente konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")
+                : tt("Der Bearbeitungsstand konnte nicht gelesen werden — „Neu“ und die Zähler können falsch sein.")} />}
+          {!dz.laedt && !dz.quellenFehler && dz.fehlendeQuellen.length > 0 &&
+            <LeseFehlerHinweis fehler onErneut={() => dz.refresh()} className="vw-hinweis"
+              text={`${tt("Nicht gelesene Quellen")}: ${dz.fehlendeQuellen.map((k) => schluesselText(k).text).join(", ")} — ${tt("die Liste kann unvollständig sein.")}`} />}
+          {!dz.laedt && !dz.quellenFehler && !zeilen.length &&
             <div className="empty vw-leer">
               <span className="empty-ic">🗄</span>
               {/* 16.10.2026 · BUGS-947, famille S103-7 — le COMPTE aussi passe

@@ -370,7 +370,7 @@ describe("KONF2 · S37 ⑧ — la porte des six langues", () => {
   });
 
   it("(c) NOMME — un toast n'est traduit qu'au point de rendu unique", () => {
-    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(msg\):msg;/);
+    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
     expect(APP).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\);/);
     // Le toast du depot d'Antrag passe deux chaines NUES a cette porte.
     expect(APP).toMatch(/toast\(typ==="krank"\?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"\);/);

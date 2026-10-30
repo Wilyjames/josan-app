@@ -447,7 +447,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
     if(VERSIONS_GEPRUEFT.has(key)){const g=await gleicheVersion(key);if(g!==undefined)return withFallback(g,fb);}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
     const losAm=Date.now();   // n°460 ② — l'instant où CETTE lecture est partie
     try{const r=await mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key);if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
-      sitzungWiederDa();       // la lecture est passée : la session est vivante
+      sitzungWiederDa();leseFehlerFrei(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
       const {stand,frisch}=versionAusLesung(key,r,losAm);
       versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
       spiegelStandMerken(key,stand);   // S50 : le miroir est daté
@@ -470,7 +470,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
-      if(istSitzungTot(e))sitzungTotMelden();
+      if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(key,e);   // G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien »
       versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
@@ -2582,7 +2582,7 @@ function schreibQuittungAn(){try{return typeof localStorage!=="undefined"&&local
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre)
+import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen(sGet);   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
 async function quittungErledigt(key,e){
   if(!schreibQuittungAn()||!e||!e.intent||typeof window==="undefined"||!window.storage||typeof window.storage.quittung!=="function")return false;
   let q;try{q=await window.storage.quittung(e.intent);}catch{return false;}

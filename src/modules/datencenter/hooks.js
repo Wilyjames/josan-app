@@ -291,5 +291,12 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
     // les trois regards lisent par le lecteur commun SANS relire les sources.
     quellen: quellenQ.data || null,
     statusOverlay: statusQ.data || null,
+    // 30.10.2026 · G6 (22 #2, #3) — CE QUI N'A PAS ÉTÉ LU SE DIT AU-DESSUS DE LA
+    // LISTE. Une source tombée (`_stand.fehlendeQuellen`) ou une lecture en échec
+    // (sources, couche de suivi) ne se déguise plus en « Noch keine Dokumente ».
+    fehlendeQuellen: (quellenQ.data && quellenQ.data._stand && Array.isArray(quellenQ.data._stand.fehlendeQuellen))
+      ? quellenQ.data._stand.fehlendeQuellen : [],
+    quellenFehler: !!quellenQ.isError,
+    statusFehler: !!statusQ.isError,
   };
 }

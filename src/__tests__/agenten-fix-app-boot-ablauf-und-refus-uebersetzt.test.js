@@ -116,7 +116,7 @@ describe("K-1729 réparé (moitié App.jsx) — `rechteSetzen` traduit son motif
   
   it("le point unique porte le branchement dans le fichier livré", () => {
     expect(APP).toMatch(/setToasts\(t=>\[\.\.\.t,\{id,msg:toastText\(msg\),type\}\]\)/);
-    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(msg\):msg;/);
+    expect(APP).toMatch(/export const toastText=\(msg\)=>typeof msg==="string"\?tt\(fehlerKlartext\(msg\)\):msg;/);
   });
 });
 
