@@ -76,13 +76,27 @@ const MESSEN = () => {
     tinte = 0;
     for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 16 && (d[i] < 240 || d[i + 1] < 240 || d[i + 2] < 240)) tinte++;
   } catch (e) { tinte = -1; }
+  // Le pad reste-t-il libre sous le doigt ? Trois points dans son tiers bas :
+  // si une barre collante s y pose, c est la barre qui recoit le trait.
+  const prob = [0.2, 0.5, 0.8].map((fx) => {
+    const r = cv.getBoundingClientRect();
+    const x = Math.round(r.left + r.width * fx);
+    const y = Math.round(r.bottom - Math.max(6, r.height * 0.12));
+    const t = document.elementFromPoint(x, y);
+    // elementFromPoint rend null HORS de l ecran : ce n est pas « couvert »,
+    // c est « pas a l ecran » — et ca, c est le cas ② qui le dit. On le
+    // distingue, sinon ⑤ accuse une barre qui n existe pas.
+    const imSchirm = x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight;
+    return { x, y, imSchirm, aufDemPad: !!t && (t === cv || cv.contains(t)),
+      traf: t ? (t.className || t.tagName) + "" : (imSchirm ? "nichts" : "ausserhalb des Schirms") };
+  });
   // Atteignable : le centre du bouton tombe-t-il sur lui (ou sur un enfant) ?
   const kr = k.getBoundingClientRect();
   const traf = document.elementFromPoint(Math.round(kr.left + kr.width / 2), Math.round(kr.top + kr.height / 2));
   const aufDemKnopf = !!traf && (traf === k || k.contains(traf) || traf.contains(k));
   const block = document.querySelector('[data-anker="dokument.unterschrift-pad"]');
   return { vw: innerWidth, vh: innerHeight, pad: R(cv), knopf: R(k), band, tinte,
-    block: block ? R(block) : null,
+    block: block ? R(block) : null, prob,
     cw: cv.width, ch: cv.height, aufDemKnopf, trafKlasse: traf ? (traf.className || traf.tagName) + "" : "nichts",
     scrollY: Math.round(window.scrollY), knopfAus: !!k.disabled };
 };
@@ -201,6 +215,13 @@ async function lauf() {
         if (!drin(m.knopf, m)) rot(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} außerhalb von ${BAND}`);
         else if (!m.aufDemKnopf) rot(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} liegt im Band, aber verdeckt: der Punkt in seiner Mitte trifft ${m.trafKlasse}`);
         else gruen(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} im Band und frei${m.knopfAus ? " (noch gesperrt)" : ""}`);
+        // (5) das Pad bleibt unter dem Finger frei
+        const pr = m.prob || [];
+        const drauss = pr.filter((q) => !q.imSchirm);
+        const zu5 = pr.filter((q) => q.imSchirm && !q.aufDemPad);
+        if (drauss.length === pr.length) sag(`     ${w}x${h} ⑤ nicht beurteilbar: das Pad liegt nicht am Schirm — das sagt ②, nicht ⑤`);
+        else if (zu5.length) rot(`${w}x${h} ⑤ das Pad ist im unteren Drittel verdeckt: ${zu5.map((q) => `${q.x},${q.y} trifft ${q.traf}`).join(" · ")}`);
+        else gruen(`${w}x${h} ⑤ das Pad ist im unteren Drittel frei (${pr.length - drauss.length} von ${pr.length} Punkten am Schirm)`);
         // (4) es kommt zur Ruhe. Der Schirm DARF das Pad heranholen — das ist
         // seine Aufgabe (padImBlick). Was er nicht darf: danach weiter
         // springen, während die Person unterschreibt. Zwei Lesungen, 1,6 s
