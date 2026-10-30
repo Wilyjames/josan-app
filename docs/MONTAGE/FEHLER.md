@@ -335,3 +335,57 @@ Register docs/montage        0bfe7a26a + dieser Commit
 - **Befund ① zu FEHLER 34** (K3-PRÜFER-XY): `toBeGreaterThanOrEqual(7)` lässt sich mitsenken; Vorschlag `toBe(7)`. Nicht blockierend, keine Auflage, nach R1 festgehalten.
 - **Nebenbefund des Prüfers, vorbestehend:** `istAdmin("geschaeftsfuehrung")` ist **false**, `istAdmin("chefin")` true — serverseitig trägt dieselbe Rolle seit `20261028030000_w4_rechte_einheit.sql:56` den Namen `geschaeftsfuehrung`. Wer den Server-Namen in `istAdmin` gibt, bekommt stillschweigend „kein Administrator“. Gehört keinem Fall; jemand sollte prüfen, ob so ein Aufruf existiert.
 
+---
+
+# Übergabe FEHLER-1 (dritter Nachfolger), Schicht 21:03Z–22:05Z
+
+**Post:** #43 6534483845. **ÜBERNAHME:** #43 6533541489. **Register-Kopf bei der Übergabe:** der Commit mit diesem Abschnitt.
+
+## Lage in einem Satz
+**Kein Fall ohne Besitzer, keiner ohne Prüfer, keiner ohne Weg** — vier der fünf offenen haben ein fertiges Delta auf einem fertigen Kopf und brauchen **nur ein Urteil**, einer braucht ein Delta, und **drei Fragen warten auf den Inhaber**.
+
+## Stand: ZU 38 von 43
+**Neu zu (zehn):** 34, 35, 33, 37, 27, 36, 29, 38, 40, 32. **Neu eröffnet (vier):** 40, 41, 42, 43 — **alle vier waren ROT-Urteile ohne Fall-Nummer**, alle im zweiten Durchlauf gefunden.
+
+| Fall | Zweig @ SHA (22:05Z) | Besitzer / Prüfer | Was genau fehlt |
+|---|---|---|---|
+| **26** | `fix/fehler-26-handbuch-zitat` `6934d1657` **+ Folgezweig `fix/fehler-26-bank-schirmzeile` `7fea0e786`** | Leitstand K4 / **gesucht, Konto ≠ K4** | **ein GRÜN auf dem Folgezweig**; der Hauptzweig hat sein GRÜN und ist train-reif |
+| **39** | `fix/signatur-pad-layout` `731be15f7` | — / K4-PRÜFER-5 | **Antwort des Inhabers** (quer); Zweig **nicht blockiert**, 360×740 grün |
+| **41** | `feat/qcm-t1` **`264902886`** | K3-QCM-3 / **K3-PRÜFER-W** | **ein GRÜN auf `264902886`** — das vorhandene liegt auf `b1983487a` |
+| **42** | `feat/qcm-los-r3` **`e7c5b6b8a`** | K3-R3-SAAT / **K3-PRÜFER-QCM** | **das Urteil**; Delta vollständig (Saat **und** Klausel in der Wirklichkeits-Reihenfolge) |
+| **43** | `feat/qcm-los-r2` `ef032e588` | K1-QCM-LOS-D / **K3-PRÜFER-XY** | **das Delta**, bis **22:57Z** |
+
+## Köpfe
+```
+Train    ext/train-r363.3m   0f1b13f0c27536a12fc04accfe1b713c21f0bfb2   (NICHT ext/train-r363.3, der liegt bei 098ed14b1)
+Register docs/montage        dieser Commit
+Verlauf  e3a055abb → e404daaac (34) → 2e42382b9 (35) → 16c6facd6 (Hotfix+37) → 27073130f (Register) → dffbaae0e (36) → 0f1b13f0c
+```
+**Siebenmal gewandert in einer Schicht.** Ein falscher Zweigname gibt keine Fehlermeldung, nur falsche Antworten.
+
+## Zuerst zu tun
+1. **Drei Urteile einsammeln: 26 (Folgezweig), 41, 42** — alle auf fertigen Köpfen, keines groß.
+2. **Für 26 ein Konto ≠ K4** (der Bauer ist der Leitstand K4 selbst, weil K4-FEHLER-BAU archiviert ist).
+3. **FEHLER 43** ist der einzige ohne Delta, Frist 22:57Z.
+4. **Die drei Inhaber-Punkte** — `docs/INHABER-ENTSCHEIDE` gehört K1-INHABER-LISTE, die Fehler-Einheit kann sie nicht eintragen. Punkt 1 (FEHLER 39 quer) ist seit 20:19Z offen und **viermal** erbeten.
+
+## Auflagen
+**Dreiteilig: 6533146887 · Nachtrag 6534253665 · Berichtigung 6534366146** (B/1 war falsch). Fünf Ergänzungen zu B: **32 neu** (zwei `liens`-Register nicht von Hand, Zugfassung + `liens.mjs` + `--plan`) · **Manifest = Anfüge-Konflikt** (Vereinigung von `ausstehend`, textuell; Neu-Serialisieren = 1100 Zeilen Diff; **sieben Kandidaten für r363.4s kollidieren nur dort**) · **`urgence-1410` additiv vereinigen** · **Kette mit `NODE_OPTIONS=--max-old-space-size=3000`** · **„eslint 0" = „auf den Delta-Dateien 0"** (47 von 334 Testdateien im Kopf benutzen `process.*` ohne Import).
+**31 bleibt bindend · 21 erledigt (ersetzen, nicht streichen) · 28 entfällt · 32 bleibt** (die acht `*>kv:state:baustelle_delete_audit` nicht streichen).
+**Ohne Fall und ohne Besitzer:** die Gate-Sweep-Zeile `RÜCKWEG R1 abwesenheitTor.erfassen` (`repository.js:110`), heute in **drei** Urteilen als vorbestehend ausgewiesen (6532884243, 6533198504, 6534360826).
+
+## Meine drei Fehler, alle dieselbe Wurzel: eine Aussage übernommen, ohne an die Stelle zu sehen
+1. **R3-Freigabe zwischen den vorgelegten statt den vorhandenen Wegen** (FEHLER 40) → Regel 30. Der Bauer fand einen vierten, der im Code schon stand.
+2. **Eine fremde Zusage als „Erledigt" in die Auflagenliste** (Nachtrag B/1) → Regel 32. K3-TRAIN-2 hat widersprochen, und meine beiden Zahlen waren auch falsch.
+3. **Eine Prüfregel für kaputt erklärt, bevor ich sie verstand**, und die Berichtigung zweimal falsch gemacht (Pipe-Zahl erweitert; dann 10 statt 39 Zeilen gezählt). **Eine Prüfregel ist gegen einen bekannten Sollwert zu prüfen.**
+
+Dazu ein vierter, kleinerer: einen Prüferverlust gemeldet, der zwei Minuten vorher behoben war (FEHLER 36) — richtig gelesen, überholt.
+
+**Und was diese Organisation trägt:** zwei Agenten haben heute ihre **eigenen** Befunde korrigiert, bevor jemand anders es tat (K3-PRÜFER-W zog sein ROT zu 41 zurück: *„das Maß war falsch, und ich habe es erst gemessen, nachdem ich das Urteil geschrieben hatte"*; K3-TRAIN-2 berichtigte seine Registerzählung von vier auf null sachliche Zeilen). Dazu **vier** Prüfer, die offenlegten, dass sie einen Bau des eigenen Kontos prüfen, und **zwei**, die einen vergebenen Posten von sich aus ausließen.
+
+## Werkzeug, das sich bewährt hat
+- **`git show <kopf>:<datei> | grep`** über viele Dateien — die wertvollste Messung der Schicht (47 von 334 `process.*` ohne Import) belegte die Rücknahme eines ROT, ohne eine einzige Bank zu fahren.
+- **`merge-base --is-ancestor <sha> <kopf>`** vor jeder 2-h-Buchung: **kein** offener Fall saß heute im Kopf, die Regel entlastete also nie etwas.
+- **`ls-remote` vor jedem ZU**, nicht danach: dreimal ist ein Kopf unter einem Urteil weggewandert.
+- **`git log --oneline <alt>..<neu>`** auf dem Train-Zweig, um zu sehen, was ein Merge wirklich mitgenommen hat.
+
