@@ -30,7 +30,7 @@ import { tt, ttFor } from "../../../i18n.js";
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
-import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken } from "../kiFluss.js";
+import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
 import { heuteLage } from "../../../lib/assistent/heute.js";
 import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
@@ -400,8 +400,15 @@ export default function AssistentFrage({
     if (befehl) {
       zaehler.current += 1;
       const eintragB = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
+      //  FEHLER 26 (30.10.2026) — « ÖFFNEN UND ZEIGEN » NE RESTE PLUS SEUL.
+      //  Cette branche rendait la main AVANT la ligne qui interroge les
+      //  manuels : une question « Wie … ? » lue comme le verbe « zeig » ne
+      //  recevait donc jamais de citation. Quand les manuels ont une section,
+      //  elle est posée À CÔTÉ de l'ordre, qui ne change pas d'un mot
+      //  (`kiFluss.js` tient la règle et son banc).
+      const mitHandbuch = befehlEintrag(eintragB, handbuchNebenBefehl(befehl, q, e, sprache));
       setErgebnis(null);
-      setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintragB : x)) : gross ? [...alt, eintragB] : [eintragB]));
+      setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? mitHandbuch : x)) : gross ? [...alt, mitHandbuch] : [mitHandbuch]));
       setText("");
       setReiter("gespraech");
       return;
@@ -722,7 +729,10 @@ export default function AssistentFrage({
                 <AuftragKarte befehl={x.befehl} lauf={x.lauf || null} zurueck={x.zurueck || null} stand={x.stand} busy={laeuft}
                   onJa={() => befehlJa(x)} onNein={() => befehlNein(x)} onZurueck={() => befehlZurueck(x)} />
               ) : null}
-              {x.befehl ? null : <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
+              {/* FEHLER 26 — sous la carte d'un ordre « Öffnen und zeigen », la
+                  citation des manuels quand il y en a une (`x.f`). Un ordre
+                  sans citation reste exactement ce qu'il était. */}
+              {x.befehl && !x.f ? null : <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
                 spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren}
                 onKorrektur={(neu) => stellen(neu)}
                 relais={relaisFuer(x)} onRelais={relaisSenden} />}
