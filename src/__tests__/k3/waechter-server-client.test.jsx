@@ -77,3 +77,33 @@ describe("08-B4 · state:unterkunft_entscheidungen wird einmal gelesen", () => {
     expect(werte[1]).toHaveLength(2);   // retirés compris : le veilleur en a besoin, l'écran filtre lui-même
   });
 });
+
+describe("10-M1 · fehlende Beträge sind „nicht sichtbar“, nicht 0,00 €", async () => {
+  const { saldenListe } = await import("../../modules/kraftstoff/logic.js");
+  const LeitstandBelege = (await import("../../modules/kraftstoff/components/LeitstandBelege.jsx")).default;
+  const voll = { anfragen: [{ maId: "ma-t1", name: "Test Eins" }],
+    bewegungen: [{ id: "bw1", maId: "ma-t1", betrag: -12.5, grund: "differenz", createdAt: "2026-10-01" }],
+    konten: { "ma-t1": { aufrechnungFreigeschaltet: true } } };
+  // die Projektion ohne kraftstoff.bearbeiten|lohn.betraege_lesen (spec 040770): betrag und konto fehlen
+  const gestrichen = { anfragen: voll.anfragen, bewegungen: [{ id: "bw1", maId: "ma-t1", grund: "differenz", createdAt: "2026-10-01" }], konten: {} };
+
+  it("mit Beträgen: Saldo und Aufrechnung wie bisher", () => {
+    const [s] = saldenListe(voll);
+    expect(s.saldo).toBe(-12.5);
+    expect(s.aufrechnung).toBe(true);
+    expect(s.betragSichtbar).toBe(true);
+  });
+  it("ohne Beträge: Saldo und Aufrechnung null", () => {
+    const [s] = saldenListe(gestrichen);
+    expect(s.saldo).toBeNull();
+    expect(s.aufrechnung).toBeNull();
+    expect(s.betragSichtbar).toBe(false);
+  });
+  it("der Schirm zeigt „—“ und den Hinweis statt 0,00 €", () => {
+    const lt = { ...gestrichen, lohnabzuege: [], chats: [], fahrzeugSalden: [] };
+    const h = renderToStaticMarkup(createElement(LeitstandBelege, { lt, wer: "Test", toast: null, drole: "teamleiter" }));
+    expect(h).toContain("Beträge nur für Kraftstoff und Lohn sichtbar");
+    expect(h).not.toMatch(/0,00\s*€/);
+    expect(h).not.toContain("kf-frei-tgl");
+  });
+});

@@ -9,7 +9,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
-import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
+import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe, betragSichtbar,
   echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
 import { doppelSignal } from "../doppelbeleg.js";
 import DateiLink from "./DateiLink.jsx";
@@ -569,11 +569,13 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       {salden.length ? salden.map((s) => (
         <div key={s.maId} className="kf-saldozeile" data-anker="kraftstoff.saldo">
           <b className="kf-saldozeile-n">{s.name}</b>
-          <b className={"kf-bew-b " + (s.saldo < 0 ? "neg" : "pos")}>{euro(s.saldo)}</b>
+          {s.betragSichtbar === false
+            ? <b className="kf-bew-b" title={tt("Beträge nur für Kraftstoff und Lohn sichtbar")}>— <span className="fns">{tt("Beträge nur für Kraftstoff und Lohn sichtbar")}</span></b>
+            : <b className={"kf-bew-b " + (s.saldo < 0 ? "neg" : "pos")}>{euro(s.saldo)}</b>}
           <button className="linkbtn" onClick={() => setVerlaufVon(verlaufVon === s.maId ? null : s.maId)}>
             {tt("Verlauf")} ({s.bewegungen.length}) {verlaufVon === s.maId ? "▴" : "▾"}
           </button>
-          <label className={"kf-frei-tgl no-print" + (s.aufrechnung ? " on" : "")}>
+          {s.aufrechnung !== null && <label className={"kf-frei-tgl no-print" + (s.aufrechnung ? " on" : "")}>
             <input type="checkbox" checked={s.aufrechnung}
               disabled={!darfRevidieren || lohnLaeuft(s.maId)}
               onChange={async (e) => {
@@ -589,7 +591,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                 finally { lohnGib(s.maId); }
               }} />
             {tt("Aufrechnung")}
-          </label>
+          </label>}
           {/* Wortlaut 25.07 (24) : la dette a une SECONDE sortie — la paie. Le
               gestionnaire propose, il ne coupe pas : la fiche de paie n'est pas
               son domaine. Seul le Lohn-Manager remet le compte à zéro. */}
@@ -622,7 +624,9 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                 <span className="kf-bew-g">{tt(BEWEGUNG_LABEL[b.grund] || b.grund)}</span>
                 <span className="kf-bew-n">{b.notiz || ""}</span>
                 <span className="kf-bew-d">{tsLabel(b.createdAt)}</span>
-                <b className={"kf-bew-b" + (b.betrag < 0 ? " neg" : " pos")}>{b.betrag > 0 ? "+" : ""}{euro(b.betrag)}</b>
+                {betragSichtbar(b)
+                  ? <b className={"kf-bew-b" + (b.betrag < 0 ? " neg" : " pos")}>{b.betrag > 0 ? "+" : ""}{euro(b.betrag)}</b>
+                  : <b className="kf-bew-b">—</b>}
               </div>
             ))}
             {!s.bewegungen.length && <div className="hint">{tt("Keine Bewegungen.")}</div>}

@@ -917,14 +917,26 @@ export function saldenListe({ anfragen, bewegungen, konten } = {}) {
   return [...ids].map((maId) => {
     const bew = (bewegungen || []).filter((b) => b.maId === maId)
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+    // K3-FIX-WAECHTER-SERVER (Audit 10-M1) : sans `kraftstoff.bearbeiten` ni
+    // `lohn.betraege_lesen`, le serveur retire le montant des mouvements des
+    // autres et leur compte (spec 040770). Un montant absent n'est pas 0 € :
+    // le solde et l'Aufrechnung deviennent `null`, l'écran dit « nicht sichtbar ».
+    const sichtbar = bew.every(betragSichtbar);
     return {
       maId,
       name: namen.get(maId) || maId,
-      saldo: saldoAus(bew),
-      aufrechnung: !!((konten || {})[maId] || {}).aufrechnungFreigeschaltet,
+      saldo: sichtbar ? saldoAus(bew) : null,
+      aufrechnung: sichtbar ? !!((konten || {})[maId] || {}).aufrechnungFreigeschaltet : null,
+      betragSichtbar: sichtbar,
       bewegungen: bew,
     };
-  }).sort((a, b) => a.saldo - b.saldo || a.name.localeCompare(b.name));
+  }).sort((a, b) => (a.saldo ?? 0) - (b.saldo ?? 0) || a.name.localeCompare(b.name));
+}
+
+/** Le montant d'un mouvement est-il lu (et non retiré par le serveur) ? */
+export function betragSichtbar(b) {
+  const v = b && b.betrag;
+  return v !== undefined && v !== null && v !== "" && Number.isFinite(+v);
 }
 
 // ---------- Bericht : volets Baustellen vs Besonderheiten ----------
