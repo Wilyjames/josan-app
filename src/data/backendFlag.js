@@ -16,7 +16,7 @@
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
 import { DEMO, schreibQuittungTeamSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
-import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
+import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js";   // 28.10 EXT-33 A04 : le cache suit la source
 
 let konfig = null;
@@ -53,9 +53,9 @@ export async function edgeFehler(error, data) {
 function ladeKonfig() {
   if (geladen || DEMO || typeof window === "undefined" || !window.storage) return;
   geladen = true;
-  const lesen = async () => {
+  const lesen = async (darf) => {   // 30.10 K1-ABGEMELDET-POLL : `darf` (./sitzungsPoll.js) — sans session, pas de requête
     try {
-      const supabase = await sb();
+      const supabase = await sb(); if (darf && !(await darf(supabase.auth))) return "aus";
       // R3.3 · Perf P2 : `kv_spiegel` vient dans la MÊME lecture — le
       // rapprochement à la lecture suit l'état des copies serveur
       // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
@@ -65,15 +65,15 @@ function ladeKonfig() {
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
       // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
-      if (istSitzungTot(error, status)) sitzungTotMelden();
-      if (error || !Array.isArray(data)) { konfigSetzen(null); return; }
+      const tot = istSitzungTot(error, status); if (tot) sitzungTotMelden();
+      if (error || !Array.isArray(data)) { konfigSetzen(null); return tot; }   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
       const zeile = (k) => data.find((z) => z && z.key === k);
       konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);
       spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null); return data;   // Vereinigung (K3-QCM-2, Nachzug auf r363.3m) : der Schalter der Schreibquittung vom Train UND das `return data` der Welle — die Boot-Lesung gibt ihre Zeilen weiter (appConfigZeilen, R5)
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
-  konfigLesung = lesen();
-  try { setInterval(lesen, 5 * 60 * 1000); } catch { /* hors navigateur */ }
+  // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
+  try { const lesenUndMerken = (darf) => { konfigLesung = lesen(darf); return konfigLesung; }; const poll = sitzungsPoll({ lesen: lesenUndMerken, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }   // Vereinigung (K3-TRAIN-2, Auflage B/7) : der Takt der Abmeldung UND die Boot-Lesung der Welle — `konfigLesung` haelt die Zusage der Lesung, die der Takt ohnehin fuehrt, damit `appConfigZeilen` sie einmal weitergeben kann
 } /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
