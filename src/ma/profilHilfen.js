@@ -9,6 +9,9 @@
 //  Les textes sont des premiers jets allemands ; le Wortlaut final est à K1.
 // ============================================================
 
+import { kontoAktuell } from "../lib/storage.js";
+import { tt } from "../i18n.js";
+
 /** 04-6 — jamais le texte brut (anglais) du serveur d'authentification. */
 export function passwortFehlerText(error) {
   const m = String((error && (error.message || error.msg || error.error_description)) || error || "").toLowerCase();
@@ -28,19 +31,22 @@ export const DATEI_FEHLER_TEXT = "Die Datei konnte nicht geladen werden. Bitte e
 const istOffline = () => typeof navigator !== "undefined" && navigator && navigator.onLine === false;
 
 // 04-11 : UN bulletin en mémoire (le dernier ouvert), pas un cache de fichiers.
-const zuletzt = { id: null, datei: null };
-export function dateiMerkerLeeren() { zuletzt.id = null; zuletzt.datei = null; }
+// Lié au COMPTE (Prüfer D, 6526920706) : un changement de compte dans le même
+// onglet ne rend jamais la pièce de l'autre sans passer par le serveur.
+const zuletzt = { id: null, datei: null, konto: null };
+export function dateiMerkerLeeren() { zuletzt.id = null; zuletzt.datei = null; zuletzt.konto = null; }
+const kontoJetzt = () => { try { return kontoAktuell() || null; } catch { return null; } };
 
 /** Lit une pièce. Rend `{ datei }` ou `{ fehler }` (un des trois textes).
  *  `merken` garde la pièce ouverte en mémoire pour le prochain « ansehen ». */
-export async function dateiLaden(id, { lesen, offline = istOffline, merken = false } = {}) {
+export async function dateiLaden(id, { lesen, offline = istOffline, merken = false, konto = kontoJetzt() } = {}) {
   const dateiId = String(id || "");
   if (!dateiId || typeof lesen !== "function") return { fehler: DATEI_FEHLT_TEXT };
-  if (merken && zuletzt.id === dateiId && zuletzt.datei) return { datei: zuletzt.datei };
+  if (merken && konto && zuletzt.konto === konto && zuletzt.id === dateiId && zuletzt.datei) return { datei: zuletzt.datei };
   let datei;
   try { datei = await lesen(dateiId); } catch { return { fehler: offline() ? DATEI_OFFLINE_TEXT : DATEI_FEHLER_TEXT }; }
   if (!datei || !datei.data) return { fehler: offline() ? DATEI_OFFLINE_TEXT : DATEI_FEHLT_TEXT };
-  if (merken) { zuletzt.id = dateiId; zuletzt.datei = datei; }
+  if (merken && konto) { zuletzt.id = dateiId; zuletzt.datei = datei; zuletzt.konto = konto; }
   return { datei };
 }
 
@@ -53,3 +59,19 @@ export const VORLAGE_FRIST_MS = 5000;
 let vorlage = { text: "", bis: 0 };
 export function antragVorlageSetzen(text, jetzt = Date.now()) { vorlage = { text: String(text || ""), bis: jetzt + VORLAGE_FRIST_MS }; }
 export function antragVorlageNehmen(jetzt = Date.now()) { return jetzt < vorlage.bis ? vorlage.text : ""; }
+
+// 04-15 : les sprungmarken du profil (le composant vit dans MaProfilDokumente.jsx).
+export const PROFIL_ABSCHNITTE = [
+  ["Daten", "MEINE DATEN"], ["Nachweise", "MEINE NACHWEISE"], ["Dokumente", "MEINE DOKUMENTE"],
+  ["Verfügbarkeit", "MEINE VERFÜGBARKEIT"], ["Anzeige", "ANZEIGE"],
+];
+export function abschnittFinden(wurzel, titel, uebersetzen = tt) {
+  if (!wurzel || typeof wurzel.querySelectorAll !== "function") return null;
+  const ziele = [titel, uebersetzen(titel)].map((t) => String(t || "").toUpperCase()).filter(Boolean);
+  for (const k of wurzel.querySelectorAll(".sec")) {
+    const t = k.querySelector(".sec-t");
+    const text = String((t && t.textContent) || "").toUpperCase().trim();
+    if (ziele.some((z) => text.startsWith(z))) return k;
+  }
+  return null;
+}

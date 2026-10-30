@@ -22,7 +22,7 @@ const { entprellt } = await import("../../lib/entprellen.js");
 const { setRechteProfil } = await import("../../lib/rechte.js");
 const { setRechteZeilen } = await import("../../lib/rechteSpeicher.js");
 const { verwaltungRepository, PERSONALAKTE_KEY } = await import("../../modules/verwaltung/repository.js");
-const { abschnittFinden } = await import("../../ma/MaProfilDokumente.jsx");
+const { abschnittFinden } = await import("../../ma/profilHilfen.js");
 
 const lies = (p) => readFileSync(fileURLToPath(new URL("../../" + p, import.meta.url)), "utf8");
 const APP = lies("legacy/App.jsx");

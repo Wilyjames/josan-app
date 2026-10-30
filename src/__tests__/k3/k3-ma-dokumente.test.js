@@ -42,10 +42,18 @@ describe("04-11 — Datei: fehlt, offline, Fehler getrennt; letzte Abrechnung im
   it("merken: die zweite Öffnung lädt nicht neu", async () => {
     dateiMerkerLeeren(); let n = 0;
     const lesen = async () => { n++; return { name: "L.pdf", data: "data:x" }; };
-    await dateiLaden("lohn-1", { lesen, merken: true });
-    const r = await dateiLaden("lohn-1", { lesen, merken: true });
+    await dateiLaden("lohn-1", { lesen, merken: true, konto: "k-a" });
+    const r = await dateiLaden("lohn-1", { lesen, merken: true, konto: "k-a" });
     expect(r.datei.name).toBe("L.pdf");
     expect(n).toBe(1);
+  });
+  it("merken ist an das Konto gebunden (Prüfer D, 6526920706)", async () => {
+    dateiMerkerLeeren(); let n = 0;
+    const lesen = async () => { n++; return { name: "L.pdf", data: "data:x" }; };
+    await dateiLaden("lohn-1", { lesen, merken: true, konto: "k-a" });
+    await dateiLaden("lohn-1", { lesen, merken: true, konto: "k-b" });
+    await dateiLaden("lohn-1", { lesen, merken: true, konto: null });
+    expect(n).toBe(3);
   });
   it("das Profil nutzt dateiLaden (ansehen und Lohnabrechnung mit merken)", () => {
     const p = profil();

@@ -10,7 +10,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../i18n.js";
 import { meineDokumente, dokumenteAnzeigen } from "../modules/verwaltung/meineDokumente.js";
-import { passwortFehlerText, AENDERUNG_VORLAGE, antragVorlageSetzen } from "./profilHilfen.js";
+import { passwortFehlerText, AENDERUNG_VORLAGE, antragVorlageSetzen, PROFIL_ABSCHNITTE, abschnittFinden } from "./profilHilfen.js";
 
 const Kasten = ({ children }) => <div className="sec">{children}</div>;
 const Leer = ({ children }) => <div className="empty">{children}</div>;
@@ -89,20 +89,6 @@ export function MaOhneAkte({ toast, nurLesen = false, passwortAendern, push = nu
 //  sprungmarken en tête ; elle retrouve la section par son TITRE affiché
 //  (aucun attribut neuf posé sur les sections de l'hôte).
 // ============================================================
-export const PROFIL_ABSCHNITTE = [
-  ["Daten", "MEINE DATEN"], ["Nachweise", "MEINE NACHWEISE"], ["Dokumente", "MEINE DOKUMENTE"],
-  ["Verfügbarkeit", "MEINE VERFÜGBARKEIT"], ["Anzeige", "ANZEIGE"],
-];
-export function abschnittFinden(wurzel, titel, uebersetzen = tt) {
-  if (!wurzel || typeof wurzel.querySelectorAll !== "function") return null;
-  const ziele = [titel, uebersetzen(titel)].map((t) => String(t || "").toUpperCase()).filter(Boolean);
-  for (const k of wurzel.querySelectorAll(".sec")) {
-    const t = k.querySelector(".sec-t");
-    const text = String((t && t.textContent) || "").toUpperCase().trim();
-    if (ziele.some((z) => text.startsWith(z))) return k;
-  }
-  return null;
-}
 export function ProfilSprungmarken({ abschnitte = PROFIL_ABSCHNITTE }) {
   const springen = (e, titel) => {
     const wurzel = e.currentTarget.closest("div")?.parentElement || (typeof document !== "undefined" ? document : null);

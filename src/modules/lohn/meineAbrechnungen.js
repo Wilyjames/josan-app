@@ -74,7 +74,7 @@ export const LOHN_MERKEN_MS = 5 * 60 * 1000;
 const gemerkt = new Map();
 export function lohnabrechnungenVergessen() { gemerkt.clear(); }
 export async function meineLohnabrechnungen({ jetzt = Date.now() } = {}) {
-  let konto = null;
+  let konto;
   try { konto = kontoAktuell(); } catch { konto = null; }
   const da = konto ? gemerkt.get(konto) : null;
   if (da && jetzt < da.bis) return da.wert;
