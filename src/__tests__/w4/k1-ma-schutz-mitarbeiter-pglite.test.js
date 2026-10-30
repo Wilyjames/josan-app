@@ -140,9 +140,9 @@ describe("K1-MA-SCHUTZ · ② ③ (A) die Spalte « Mitarbeiter » ist am Server
 
 describe("K1-MA-SCHUTZ · ④ ⑤ (B) die MA-Sitzung hängt am Kontotyp", () => {
   it("④ eine Zeile rolle = 'mitarbeiter' (z. B. aus der Zeit vor der Sperre) : jedes MA-Konto bleibt MA, trg_15 hält", async () => {
-    await db.exec("begin");
+    // keine umschließende Transaktion : die erwartete 42501 bräche sie ab (25P02) ; aufgeräumt wird im finally
+    await q("insert into public.role_permissions (rolle, permission) values ('mitarbeiter', 'ansicht.plan') on conflict do nothing");
     try {
-      await q("insert into public.role_permissions (rolle, permission) values ('mitarbeiter', 'ansicht.plan') on conflict do nothing");
       expect(await sitzung(U.anna)).toBe(true);
       expect(await sitzung(U.bert)).toBe(true);
       expect(await sitzung(INAKTIV)).toBe(true);
@@ -153,7 +153,7 @@ describe("K1-MA-SCHUTZ · ④ ⑤ (B) die MA-Sitzung hängt am Kontotyp", () => 
       // Entziehen bleibt möglich : die Spalte lässt sich aufräumen
       await setzen([{ rolle: "mitarbeiter", recht: "ansicht.plan", an: false }]);
       expect(await maZeilen()).toEqual([]);
-    } finally { await db.exec("rollback"); }
+    } finally { await q("delete from public.role_permissions where rolle = 'mitarbeiter'"); }
   });
 
   it("⑤ ohne Mitarbeiter-Zeile : dieselbe Antwort wie die Fassung davor, für jedes Konto", async () => {
@@ -182,7 +182,8 @@ async function sitzungVergleich() {
 
 describe("K1-MA-SCHUTZ · ⑥ C1.b « retire » : der Schutz hängt nicht an der MA-Projektion", () => {
   it("⑥ MA-Projektion zurückgenommen (Rückweg 20261029180600) + Mitarbeiter-Zeile : trg_15 hält trotzdem", async () => {
-    await db.exec("begin");
+    const spec = await q("select grundschluessel, spec::text spec, notiz from public.app_state_eigen_spec");
+    expect(spec.some((z) => JSON.parse(z.spec).ma), "die Projektion ist vorher da").toBe(true);
     try {
       // der dokumentierte Rückweg der Projektion (20261029180600, ROLLBACK)
       await q("update public.app_state_eigen_spec set spec = spec - 'ma'");
@@ -190,7 +191,11 @@ describe("K1-MA-SCHUTZ · ⑥ C1.b « retire » : der Schutz hängt nicht an der
       await q("insert into public.role_permissions (rolle, permission) values ('mitarbeiter', 'ansicht.plan') on conflict do nothing");
       expect(await sitzung(U.anna)).toBe(true);
       verweigert(await fremdeZelle());
-    } finally { await db.exec("rollback"); }
+    } finally {
+      await q("delete from public.role_permissions where rolle = 'mitarbeiter'");
+      await q("delete from public.app_state_eigen_spec");
+      for (const z of spec) await q("insert into public.app_state_eigen_spec (grundschluessel, spec, notiz) values ($1, $2::jsonb, $3)", [z.grundschluessel, z.spec, z.notiz]);
+    }
   });
 });
 
