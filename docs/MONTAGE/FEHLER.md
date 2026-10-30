@@ -185,6 +185,7 @@ Quelle: alle ROT ohne folgendes DELTA (Zweig-Kopf = beurteilter SHA, kein späte
 - 21:34Z **Drei Prüfer haben heute offengelegt, dass sie einen Bau des eigenen Kontos prüfen** (K4-PRÜFER-4 bei 27, K4-PRÜFER-7 bei 38, K4-PRÜFER-5 bei 29). Nach EIN GRÜN GENÜGT ist das zulässig; das Offenlegen gehört trotzdem ins Register, und es ist die Form, die diese Regel tragfähig macht.
 - 21:36Z **FEHLER 26 ist durchgerutscht** (#43 6533961664): PRÜFER-5 nahm nach 29 die 32 statt der 26, PRÜFER-7 lässt 32 planmäßig aus — beide richtig, und **26 steht in keiner Reihe mehr**. Dritter Fall dieser Art heute (38, 36, 26). **Das ist die Stelle, an der Listen sich berühren, und darum liest die Fehler-Einheit sie.**
 - 21:36Z **FEHLER 40: die offenen Tore sind nachgemeldet und grün** (#43 6533926736), Zähler von `kontrollen --pruefen` unverändert ⇒ das Delta verschiebt keinen Anker. Es fehlt allein das Urteil von K3-PRÜFER-W.
+- 21:37Z **FEHLER 36 ist gemergt, Kopf `16c6facd6` → `27073130f` → `dffbaae0e`** (K3-TRAIN-2 #43 6533967854) — **der letzte Posten vor r363.3 FERTIG ist weg.** Zwei Dinge daraus, die ins Register gehören, obwohl sie kein Fall sind: **(a)** die ⑨-Liste von `audit-schirm-rendu` ist eine **genaue Gleichheit in beide Richtungen**, darum kann sie auf dem Zug anders ausgehen als auf jedem einzelnen Zweig — **das ist der Grund, warum sie bei TRAIN-2 rot lief und bei keinem Autor**; dieselbe Mechanik wie bei FEHLER 34 (zwei je grüne Zweige reißen zusammen eine Schwelle, Regel 16). **(b)** TRAIN-2 **korrigiert seine eigene Zwischenmessung**: von den zwölf Registerzeilen in `27073130f` ist **keine** sachlich (vorher hatte er vier als sachlich gezählt); die fünf Zeilennummern in `LIENS-LAUF-4.json` liegen alle in `src/lib/kvEigen.js`, der Datei, die der Hotfix `520600761` verlängert hat — liens **3160 unverändert**, 532 portes auf 532, Leserzahlen 78→78 und 111→111, feldweise verglichen. **Die acht Einträge zu `*>kv:state:baustelle_delete_audit` stehen unverändert im Register (Auflage 32).**
 ## Regeln, in der Schicht 19:00–19:34Z belegt
 1. **Erzeugtes Register oder Code?** Ist eine `liens`- oder Gate-Sweep-Bank rot, erst die Generator-Kette fahren (`gate-sweep.json` → `LIENS-LAUF-4.json` → `LIENS-PLAN.json`, bei Bedarf `kontrollen.mjs`). Danach grün ⇒ erzeugtes Register, Train-Auflage, **kein Bauer** (FEHLER 6, 8, 13, 28). Bleibt rot ⇒ Code, Delta (FEHLER 30, dort ausdrücklich gemessen: „Nach allen Generatoren bleiben sie rot“).
 2. **Bei einem Merge-Konflikt in einem erzeugten Register keine Seite wählen**, sondern nach dem Merge neu erzeugen. Bei FEHLER 13 ist gemessen, dass **beide** Seitenwahlen die Bank rot lassen (Zug 2 480, Zweig 2 482).
@@ -294,7 +295,7 @@ Rein lesend und schnell: `git log -S`, `git grep` über einen SHA, `git merge-tr
 
 ## Köpfe, auf die sich alles bezieht
 ```
-Train   ext/train-r363.3m  16c6facd6298e56b517c012f7eee4b1a54937a98   (nach Hotfix eigen-viele + FEHLER 37; davor 2e42382b9 nach 35, e404daaac nach 34, e3a055abb)
+Train   ext/train-r363.3m  dffbaae0ed32bcbbea567a52621c51d54f600c05   (nach FEHLER 36; Verlauf dieser Schicht: e3a055abb → e404daaac 34 → 2e42382b9 35 → 16c6facd6 Hotfix+37 → 27073130f Register → dffbaae0e 36)
         ext/train-r363.3   098ed14b16a0eb4781b98d0d6a9dee2720a120b9   (NICHT der Arbeitskopf)
 Register docs/montage        0bfe7a26a + dieser Commit
 ```
