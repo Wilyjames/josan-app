@@ -23,8 +23,8 @@ Bänke:
 | K12.8b | Admin | Dokumente & Befähigungen › Papierkorb | Hinweis lesen | „Endgültig entfernt … nach 30 Tagen“ wird auch ausgeführt | ROT (it.fails) | n/a | FRAGE | `PapierkorbAnsicht.jsx:59` verspricht 30 Tage; `papierkorb_frist_leeren()` (`20261030270000_ext21_papierkorb.sql:366`) wird von keinem `cron.schedule` gerufen. Bank `it.fails` | – | – |
 | K12.9 | – | – | – | Nicht jedes Objekt hat denselben Lebenszyklus | GRÜN | n/a | GRÜN | Bank | – | – |
 | K12.10 | Mitarbeiter | MA › Heute / Chat › Schwarzes Brett | „Lesen und bestätigen“ öffnen, NICHT bestätigen | Die Unterlage (Text, Anhang) ist vor der Bestätigung offen; „noch nicht bestätigt“ wird genannt | GRÜN | GRÜN | GRÜN | Bank; Schirm 390 (Lauf 1) und 1280 | – | – |
-| K12.11 | Mitarbeiter, Dispo | Schwarzes Brett | Lesen bestätigen | Lesestand, Inhaltsstand und Bestätigung gehören zusammen | GRÜN | offen | offen | Bank (`lesungGueltig`). Am Schirm nicht gespielt: Bestätigen schreibt; siehe FRAGE unten | – | – |
-| K12.12 | Dispo → MA | Schwarzes Brett | Text ändern | Alte Bestätigung zählt nicht mehr, bleibt gespeichert; MA sieht „geändert“ | GRÜN | offen | offen | Bank (`aushaengeZuBestaetigen` → „geaendert“). Am Schirm nicht gespielt, siehe FRAGE | – | – |
+| K12.11 | Mitarbeiter, Dispo | Schwarzes Brett | Lesen bestätigen | Lesestand, Inhaltsstand und Bestätigung gehören zusammen | GRÜN | offen | offen (Schirm) | Bank (`lesungGueltig`). Am Schirm nicht gespielt: Bestätigen schreibt; siehe FRAGE unten | – | – |
+| K12.12 | Dispo → MA | Schwarzes Brett | Text ändern | Alte Bestätigung zählt nicht mehr, bleibt gespeichert; MA sieht „geändert“ | GRÜN | offen | offen (Schirm) | Bank (`aushaengeZuBestaetigen` → „geaendert“). Am Schirm nicht gespielt, siehe FRAGE | – | – |
 | K12.13 | Admin | Verlauf | Zeile lesen | Bearbeiter, Rolle, Zeitpunkt, fachlicher Kontext | GRÜN | GRÜN | GRÜN | Bank; Schirm 390/1280 (Konto · Rolle, „TT.MM.JJJJ, hh:mm“, Bereich, Bezug) | – | – |
 | K12.14 | Admin | Verlauf | Zeile lesen | Grund und Zustandsänderung vorher → nachher | GRÜN | GRÜN | GRÜN | Bank; Schirm („… → …“ in der Zeile) | – | – |
 | K12.15 | Admin | Verlauf › „Diese Eintragung richtigstellen“ | Richtigstellen (Bank) | Neue Zeile; das Original bleibt und ist markiert; kein Löschen, auch serverseitig nicht | GRÜN | GRÜN | GRÜN | Bank + PGlite (event_log: kein UPDATE/DELETE für angemeldete Konten); Schirm: Knopf da, kein Löschknopf | – | – |
@@ -38,8 +38,8 @@ Bänke:
 
 ## Fragen an den Inhaber (FR, für STAND.md)
 
-- K12.8b : La corbeille annonce « suppression définitive après 30 jours ou par l'administrateur », mais aucune tâche planifiée ne l'exécute et l'administrateur n'a pas de bouton : faut-il (a) planifier la purge quotidienne et ajouter le bouton, (b) seulement la purge, ou (c) corriger le texte ?
-- K12.11/K12.12 : Pour jouer à l'écran « version modifiée → confirmation de lecture à refaire », je dois créer un Aushang « TEST-COCKPIT » sur le staging puis modifier son texte (cela sonne chez tous les salariés de test) : est-ce autorisé ?
+- K12.8b : La corbeille annonce « suppression définitive après 30 jours ou par l'administrateur », mais aucune tâche planifiée ne l'exécute et l'administrateur n'a pas de bouton : faut-il (a) planifier la purge quotidienne et ajouter le bouton, (b) seulement la purge, ou (c) corriger le texte ? (recommandation : (a), la purge quotidienne après 30 jours plus un bouton « Endgültig löschen » réservé à l'administrateur, comme le texte le promet déjà)
+- K12.11/K12.12 : Pour jouer à l'écran « version modifiée → confirmation de lecture à refaire », je dois créer un Aushang « TEST-COCKPIT » sur le staging puis modifier son texte (cela sonne chez tous les salariés de test) : est-ce autorisé ? (recommandation : oui, avec un seul Aushang « TEST-COCKPIT » visé au seul groupe de test si possible, sinon garder la preuve par le banc)
 
 ## Beobachtungen außerhalb von Kapitel 12 (an Leitstand-3)
 
