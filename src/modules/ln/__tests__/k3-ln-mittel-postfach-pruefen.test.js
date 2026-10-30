@@ -64,6 +64,13 @@ describe("13-M1 — la Korrektur nomme SON manque", () => {
     expect(JSX).toContain("setPruefDialog({ art: \"korrektur\", id: d.id, dokumentId: d.dokumentId, grund: korrekturGrund(d) })");
   });
 
+  it("sans manque connu, le champ s'ouvre VIDE : plus de motif inventé (K3-COCKPIT-10, 6525714125)", () => {
+    const JSX = SRC("src/modules/ln/components/LnPostfach.jsx");
+    expect(JSX).not.toContain('return tt("Der Manager hat einen Mangel festgestellt.");');
+    const ende = JSX.slice(JSX.indexOf("const korrekturGrund = (d) => {"));
+    expect(ende.slice(0, ende.indexOf("};"))).toMatch(/return "";/);
+  });
+
   it("le champ porte le motif proposé ; un champ vide n'envoie rien", () => {
     const mk = (grund) => renderToStaticMarkup(createElement(LnPruefDialog, {
       wert: { art: "korrektur", grund }, setWert: () => {}, laeuft: false, onAnnehmen: () => {}, onKorrektur: () => {} }));

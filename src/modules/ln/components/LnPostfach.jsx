@@ -785,7 +785,7 @@ export default function LnPostfach({
     if (d.offenePflicht.length) {
       return `${tt("Pflichtangaben fehlen")}: ${d.offenePflicht.join(", ")}`;
     }
-    return tt("Der Manager hat einen Mangel festgestellt.");
+    return "";   // K3-LN-MITTEL (13-M1, K3-COCKPIT-10 6525714125) : sans manque connu, le champ s'ouvre vide — le manager nomme le sien
   };
 
   // ------------------------------------------------------------
