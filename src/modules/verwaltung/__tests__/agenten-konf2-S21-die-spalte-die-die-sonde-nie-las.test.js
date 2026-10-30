@@ -265,7 +265,7 @@ describe("S21/KONF2 ④ — L6 : le geste de creation est une LIGNE, et il se re
     const finAdd = APP.indexOf("const neuerMitarbeiterMitSpur=()=>{", iAdd);
     const blocAdd = APP.slice(iAdd, finAdd);
     expect(blocAdd, "aucune boite ne s'interpose").not.toMatch(/frage\(|Speichern/);
-    expect(APP).toMatch(/const m=\{id:uid\(\),name:"Neuer Mitarbeiter",start:"",tel:"",email:""\}/);
+    expect(APP).toMatch(/const m=\{id:uid\(\),name:"Neuer Mitarbeiter",start:"",tel:"",email:"",funktionen:\[standardFunktion\(\)\]\}/);   // Meldung 10 (30.10) : la fiche neuve naît Helfer
     expect(APP, "et la creation porte sa premiere borne au Verlauf").toMatch(/aktion:"mitarbeiter_angelegt"/);
   });
 

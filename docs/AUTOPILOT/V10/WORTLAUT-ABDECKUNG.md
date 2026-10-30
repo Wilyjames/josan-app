@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-30 17:15.
+Compile le 2026-10-30 19:11.
 
 ## Le compte
 
@@ -424,7 +424,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 256 | L'ANNEXE PERSONAL SE LIT DANS L'ORDRE DU TEMPS. Elle porte les | code | — | 2 | — |
 | 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | code | — | 14 | — |
 | 258 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE | code | — | 12 | — |
-| 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 15 | — |
+| 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | code | — | 16 | — |
 | 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | code | — | 51 | — |
 | 261 | L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE, | Revier seul | FENSTER-Betrieb (Infrastruktur: Supabase-Abo, kein App-Code) | 0 | — |
 | 262 | LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET | code | — | 5 | — |
