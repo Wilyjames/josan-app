@@ -67,6 +67,9 @@ describe("K25 · Die technische Basis", () => {
     expect(c.ios).toBeTruthy();
     expect(dep("@capacitor/ios")).toBeTruthy();
     expect(dep("@capacitor/core")).toBeTruthy();
+    // FRAGE F25-1 : mehr als Konfiguration und Pakete liegt nicht vor —
+    // kein natives ios/-Projekt im Quellstand, kein Aufruf von @capacitor im Code.
+    expect(da("ios")).toBe(false);
   });
 
   it("K25.7 Windows-Starter liegt im Projekt", () => {
