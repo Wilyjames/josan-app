@@ -272,3 +272,17 @@ export function casJeEintrag(domain) {
 /** Banc : poser la carte `read_from` de CE navigateur comme si elle venait
  *  d'être lue (la relecture d'app_config ne repart que toutes les 5 minutes). */
 export function _readFromFuerBank(neu) { geladen = true; konfigSetzen(neu || null); }
+
+/** QCM F9 (30.10.2026) — DIE GELADENE KARTE, OHNE ABFRAGE.
+ *  `leseReadFrom()` fragt den Server und ist damit die Wahrheit; diese
+ *  Lesung hier gibt die Karte, die dieser Browser schon hat (dieselbe, die
+ *  `modusFuer`/`dateienModus` benutzen — Auffrischung alle fünf Minuten).
+ *  Sie dient der Sperre der globalen Demo als RÜCKFALL: scheitert die
+ *  Abfrage (kein Netz), bleibt die geladene Karte das Beste, was belegt
+ *  ist. Ein leeres Objekt heißt « nichts umgestellt », wie überall sonst.
+ *  Neuer Code steht am ENDE: diese Datei wird nach Zeilennummer zitiert
+ *  (siehe die Notiz bei `dateienModus`). */
+export function readFromKarte() {
+  ladeKonfig();
+  return konfig && typeof konfig === "object" ? { ...konfig } : {};
+}
