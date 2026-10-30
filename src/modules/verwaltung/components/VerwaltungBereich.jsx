@@ -50,7 +50,7 @@ import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
 import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
-import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js";
+import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT, MEDIZIN_NOTIZ_MASKE_HINWEIS } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
@@ -1391,7 +1391,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                       plus d'heure du tout. Elle reste, et l'absence de nom se
                       lit au lieu de se deviner. */}
                   {d.pruefung && d.pruefung.am
-                    ? ` · ${d.pruefung.wer || tt("ohne Namen")} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
+                    ? ` · ${d.pruefung.wer || tt(d.pruefung.werMaskiert ? "verdeckt" : "ohne Namen")} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
                 <span className="grow" />
                 <span className="no-print">
                   {!wacheFehler && pr !== "geprueft" && <button className="linkbtn" data-anker="verwaltung.dokument-geprueft" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
@@ -1404,7 +1404,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                     typName={d.typName} dokumentId={d.id} akteur={akteur} />
                 </span>
               </div>); })()}
-            {d.pruefung && d.pruefung.notiz && <div className="kf-item-g">🔎 {d.pruefung.notiz}</div>}
+            {d.pruefung && d.pruefung.notiz && <div className="kf-item-g">🔎 {d.pruefung.notiz}</div>}{d.pruefung && d.pruefung.notizMaskiert && <div className="kf-item-g">🔒 {tt(MEDIZIN_NOTIZ_MASKE_HINWEIS)}</div>}   {/* K09.15b */}
             {istMedizinisch(d.kategorie) && <div className="kf-item-g">🔒 {tt("Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokolliert).")}</div>}
             {d.notiz && !istMedizinisch(d.kategorie) && <div className="kf-item-g">📝 {d.notiz}</div>}
           </div>

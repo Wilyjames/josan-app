@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrVon, datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx";
-import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
+import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import { NOTFALL_SICHT_TEXT, NOTFALL_SICHT_TEXT_KURZ, darfNotfallkontaktLesen } from "../modules/verwaltung/notfallkontakt.js";   /* QCM 30.10 · K09.19 + K26.7e */ import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -3286,7 +3286,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dpEintragRef={dpEintragRef}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
-      onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data);toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
+      onExport={async()=>{const {exportWorkbook}=await import("../lib/excel.js");exportWorkbook(data,{notfallkontakt:darfNotfallkontaktLesen(session?.drole)});toast(tt("Excel exportiert"));}} onImport={()=>fileRef.current.click()}
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="ma"&&data&&<MA {...shared} name={session.name} kontoId={(account&&account.id)||null}
@@ -21832,7 +21832,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
         <input className="inp" defaultValue={me.notfallName||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.notfallName||"")){updMe({notfallName:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
       <label className="lbl">{tt("Notfallkontakt — Telefon")}
         <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.notfallTel||"")){updMe({notfallTel:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("+49 …")}/></label>
-      <div className="hint">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div></Sec>
+      <div className="hint">{tt(NOTFALL_SICHT_TEXT)}</div></Sec>
     <Sec n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN"
       sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.">
       <div className="verf-grid" data-anker="ma-verfuegbarkeit">
@@ -21895,7 +21895,7 @@ function FirstLogin({me,sd,setStammdaten,toast}){
         <div className="fl-h">{tt("Notfallkontakt")} 🚨</div>
         <input className="inp" value={nfName} onChange={e=>setNfName(e.target.value)} placeholder={tt("Name (z. B. Ehepartner, Eltern …)")}/>
         <input className="inp" style={{marginTop:8}} inputMode="tel" value={nfTel} onChange={e=>setNfTel(e.target.value)} placeholder="+49 …"/>
-        <div className="hint">{tt("Sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div>
+        <div className="hint">{tt(NOTFALL_SICHT_TEXT_KURZ)}</div>
       </>}
       <div className="fl-nav">
         {step>0?<button className="btn-ghost" onClick={()=>setStep(step-1)}>‹ {tt("Zurück")}</button>:<span/>}

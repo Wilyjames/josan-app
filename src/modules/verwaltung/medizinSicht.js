@@ -53,10 +53,90 @@ export function typenMaskiert(typen) {
   return aus;
 }
 
+// ============================================================
+//  QCM DES INHABERS, 30.10.2026 · K09.15b — « Documents médicaux : nom et
+//  note visibles » → a) Masquer NOM ET NOTE médicaux pour les profils sans
+//  droit santé (⚠ retrait de vue).
+//
+//  WAS GEMESSEN WAR, und wo der Vorhang fehlte. Der Name der Untersuchung
+//  war seit QM1 verdeckt: `typenMaskiert` ersetzt ihn, und `dokumenteVon`
+//  (logic.js) leitet `typName` aus derselben, maskierten Typenliste ab. Zwei
+//  Felder hingen aber NICHT am Typ, sondern am Dokument selbst, und standen
+//  in „Dokumente & Befähigungen" offen da:
+//   · `pruefung.notiz`, gezeigt als „🔎 …" (VerwaltungBereich.jsx:1407) —
+//     die NOTE der Prüfung. Sie ist genau das Feld, in das hineingeschrieben
+//     wird, warum ein Papier `unklar` oder `ungueltig` ist: bei einer
+//     Pflichtuntersuchung ein medizinischer Befund in Prosa.
+//   · `pruefung.wer`, gezeigt neben dem Datum (:1394) — der NAME dessen,
+//     der die Untersuchung geprüft hat. Neben dem Namen des Mitarbeiters
+//     gelesen, nennt er den Betriebsarzt, der ihn untersucht hat.
+//  Dazu `notiz` des Dokuments: der Schirm verbirgt sie heute an EINER Stelle
+//  selbst (`!istMedizinisch(d.kategorie)`, :1409) — ein Vorhang, den jeder
+//  neue Leser (Handbuch, Ausfuhr, Bericht) neu ziehen müsste. Sie wird
+//  darum HIER entfernt, an der Quelle, für alle Leser auf einmal.
+//
+//  WAS BLEIBT, und warum. Die DATEN DER FRIST bleiben: `ausgestelltAm`,
+//  `ablaufAm`, `pruefung.status` und `pruefung.am`. Das ist dieselbe
+//  Abwägung wie im Kopf dieser Datei und wie in `medizinmaske.js`: das
+//  Qualitätsmanagement muss eine offene Voraussetzung MELDEN können und sie
+//  dafür in der Zeit verorten — ohne die Frist meldet es einen Mangel, den
+//  es nicht datieren kann, und das hilft niemandem. Was es nicht braucht,
+//  ist der Befund und der Arzt.
+//
+//  EIN UNBEKANNTES BLEIBT VERDECKT: `sensibel` behandelt eine unbekannte
+//  Kategorie als medizinisch (siehe oben). Hier gilt dasselbe, und zwar
+//  über denselben Weg: die Kategorie wird am TYP nachgesehen, und ein
+//  Dokument, dessen Typ nicht auffindbar ist, wird maskiert.
+//
+//  KEIN RECHT WIRD ANGEFASST. Wer die Maske bekommt, sagt `liestGesundheit`
+//  — dasselbe `hatRecht`, dieselbe Saat, keine zweite Rechtetabelle.
+// ============================================================
+
+/** Was an der Stelle einer verdeckten Prüfnotiz steht. Die Prüfung selbst
+ *  (Status und Datum) bleibt lesbar — nur ihr Wortlaut nicht. */
+export const MEDIZIN_NOTIZ_MASKE_HINWEIS =
+  "Vermerk nicht angezeigt: nur mit dem Recht „Gesundheitsdaten lesen“.";
+
+const DOK_CACHE = new WeakMap();
+
+/** Die Dokumente, Name und Vermerk der medizinischen entfernt — gleiche
+ *  Eingabe, gleiche Ausgabe (die Schirme rechnen unter `useMemo`). */
+export function dokumenteMaskiert(dokumente, typen) {
+  if (!Array.isArray(dokumente)) return dokumente;
+  let aus = DOK_CACHE.get(dokumente);
+  if (!aus) {
+    const katVon = new Map((Array.isArray(typen) ? typen : []).map((t) => [t && t.id, t && t.kategorie]));
+    aus = dokumente.map((d) => {
+      if (!d) return d;
+      // Eine Kategorie, die sich nicht nachsehen lässt, gilt als sensibel —
+      // `sensibel(undefined)` ist wahr, und das ist hier gewollt.
+      if (!sensibel(katVon.get(d.typId))) return d;
+      const o = { ...d, maskiert: true };
+      if (o.notiz != null) o.notiz = null;
+      if (o.fname != null) o.fname = null;
+      if (o.pruefung) {
+        // Status und Datum bleiben; Vermerk und Namen gehen. Zwei Marken
+        // sagen dem Schirm, dass dort etwas WAR — damit er nicht „ohne
+        // Namen" schreibt, wo ein Name steht, den dieses Profil nicht liest.
+        const { notiz, wer, ...rest } = o.pruefung;
+        o.pruefung = rest;
+        if (notiz != null) o.pruefung.notizMaskiert = true;
+        if (wer != null) o.pruefung.werMaskiert = true;
+      }
+      return o;
+    });
+    DOK_CACHE.set(dokumente, aus);
+  }
+  return aus;
+}
+
 /** La vue Verwaltung telle que ce profil a le droit de la lire. */
 export function medizinSicht(vw, drole) {
   if (!vw || liestGesundheit(drole)) return vw;
-  return { ...vw, dokumentTypen: typenMaskiert(vw.dokumentTypen) };
+  return { ...vw,
+    dokumentTypen: typenMaskiert(vw.dokumentTypen),
+    // K09.15b (QCM 30.10) : nom et note des pièces médicales, à la source.
+    maDokumente: dokumenteMaskiert(vw.maDokumente, vw.dokumentTypen) };
 }
 
 // ============================================================

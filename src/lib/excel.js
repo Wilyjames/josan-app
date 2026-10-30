@@ -253,13 +253,37 @@ export function wochenZusammenfuehren(alte,neue){
   return{weeks,ersetzt:[...impTags].filter(t=>alteTags.has(t)),neu:[...impTags].filter(t=>!alteTags.has(t))};}
 
 // ---------- Excel Export (mit A/R-Zeilen, roundtrip-fähig) ----------
-export function exportWorkbook(data){
+//  QCM 30.10.2026 · K26.7e — « Contact d'urgence lu par les 15 profils bureau
+//  → a) Non : le limiter à la liste retenue en K09.19 (⚠ retrait) ».
+//
+//  WAS GEMESSEN WAR. Die Spalten V und W des Blattes „Stammdaten" trugen
+//  NOTFALLKONTAKT NAME und NOTFALLKONTAKT TEL jedes Mitarbeiters — für JEDEN,
+//  der auf „Excel exportieren" drückte. Der Server hält diese zwei Felder
+//  fremder Fichen seit dem 27.10 zurück (`app_state_eigen_spec`, scharf in
+//  20261027040760): die Mappe trug also aus dem Haus, was der Bildschirm
+//  daneben verbarg. Eine Datei, die den Rechner verlässt, ist die eine
+//  Ausgabe, die man nicht zurückholt.
+//
+//  `notfallkontakt` ist daher VERSCHLOSSEN, solange niemand das Recht
+//  nachweist (`darfNotfallkontaktLesen`, modules/verwaltung/notfallkontakt.js
+//  — dieselbe Regel, die den Hinweis unter dem Feld schreibt). Ein Aufrufer,
+//  der nichts mitgibt, bekommt die zwei Spalten NICHT: sich hier zu irren
+//  kostet die Telefonnummer eines Angehörigen, nicht eine Spalte.
+//
+//  RÜCKWEG UNVERSEHRT: ohne das Recht bleiben Kopfzeile UND Zellen LEER —
+//  nicht mit einem Platzhalter gefüllt. `stammdatenZusammenfuehren` fusioniert
+//  über `ohneLeere` (l. 225): ein leeres Feld überschreibt nichts. Eine Mappe,
+//  ohne das Recht ausgefahren und wieder eingelesen, löscht also keinen
+//  einzigen Notfallkontakt.
+export function exportWorkbook(data,{notfallkontakt=false}={}){
   const wb=XLSX.utils.book_new();
   const sd={};const set=(a,v)=>{sd[a]={v,t:typeof v==="number"?"n":"s"};};
   set("H3","MITARBEITER");set("I3","STARTPUNKT");set("J3","TELEFON");set("S7",data.stammdaten.verbrauch);set("S8",data.stammdaten.preis);
-  set("T3","GEBURTSTAG");set("U3","SPRACHE");set("V3","NOTFALLKONTAKT NAME");set("W3","NOTFALLKONTAKT TEL");
+  set("T3","GEBURTSTAG");set("U3","SPRACHE");
+  if(notfallkontakt){set("V3","NOTFALLKONTAKT NAME");set("W3","NOTFALLKONTAKT TEL");}
   data.stammdaten.mitarbeiter.forEach((m,i)=>{set(`H${4+i}`,m.name);set(`I${4+i}`,m.start||"");set(`J${4+i}`,m.tel||"");
-    set(`T${4+i}`,m.geburtstag||"");set(`U${4+i}`,m.sprache||"");set(`V${4+i}`,m.notfallName||"");set(`W${4+i}`,m.notfallTel||"");});
+    set(`T${4+i}`,m.geburtstag||"");set(`U${4+i}`,m.sprache||"");
+    if(notfallkontakt){set(`V${4+i}`,m.notfallName||"");set(`W${4+i}`,m.notfallTel||"");}});
   sd["!ref"]=`A1:W${Math.max(10,4+data.stammdaten.mitarbeiter.length)}`;
   XLSX.utils.book_append_sheet(wb,sd,"Stammdaten");
   data.weeks.forEach(w=>{const ws={};const S=(a,v)=>{if(v!==""&&v!=null)ws[a]={v,t:typeof v==="number"?"n":"s"};};

@@ -1328,6 +1328,13 @@ export const AKTION_LABEL = {
   // `plan_halb_gespeichert` (App.jsx:22534) : l ecriture du plan n a passe
   // QU EN PARTIE, et chaque Hinweis dit lequel. Le detail est dans `grund`.
   plan_halb_gespeichert: "Plan nur teilweise gespeichert",
+  // QCM 30.10.2026 · K09.8b — « les remettre PAR FONCTION (obligatoire
+  // décoché), avec sauvegarde ». Der Nachzug v4 → v5 nimmt den Pflichthaken
+  // von „Psychologische Untersuchung" und „Bahnarzt-Untersuchung" ab: ein
+  // Akt, der entscheidet, wer wegen eines fehlenden Papiers NICHT geplant
+  // werden kann. Ohne Label gäbe der Schirm den rohen Jeton aus, hors tt(),
+  // in sechs Sprachen — und die Zeile IST hier der Rückweg.
+  dokumenttypen_pflicht_je_funktion: "Pflichtuntersuchungen je Funktion gestellt",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,

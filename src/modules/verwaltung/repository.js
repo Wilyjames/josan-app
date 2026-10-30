@@ -27,7 +27,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { backendFuer } from "../../data/backendFlag.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
-import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
+import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js"; import { medizinJeFunktionNachziehen } from "./pflichtNachzug.js";   /* QCM 30.10 · K09.8b — gleiche Zeile: diese Datei wird nach Zeilennummer zitiert */
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
@@ -370,7 +370,7 @@ const norm = (s) => ({ ...LEER, ...(s || {}) });
 
 // 11.09.2026 — v2 → v3 : LE PRÜFUNGSSCHEIN SE DÉCLINE PAR FONCTION.
 // 11.09.2026 (17 h 50) — v3 → v4 : SA et SA W, ARB et ARB W partagent le leur.
-const DOKUMENT_TYPEN_STANDARD_VERSION = 4;
+const DOKUMENT_TYPEN_STANDARD_VERSION = 5;   // v4 → v5, 30.10.2026 : K09.8b (Pflichtuntersuchungen je Funktion)
 const DOKUMENT_TYPEN_DUBLETTEN_VERSION = 1;
 
 /** Les quatre pièces de base — celles qui ne nomment aucune fonction.
@@ -378,8 +378,8 @@ const DOKUMENT_TYPEN_DUBLETTEN_VERSION = 1;
  *  « Prüfungsschein » générique, lui, ne l'est pas : voir le bloc du semis
  *  v2 → v3 plus bas, où la raison est écrite au long. */
 export const DOKUMENT_TYPEN_BASIS = [
-  { name: "Psychologische Untersuchung", kategorie: "medizinisch", pflicht: true },
-  { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch", pflicht: true },
+  { name: "Psychologische Untersuchung", kategorie: "medizinisch", pflicht: false },   // K09.8b (QCM 30.10) : je Funktion, nicht von allen
+  { name: "Bahnarzt-Untersuchung", kategorie: "medizinisch", pflicht: false },   // K09.8b (QCM 30.10) : je Funktion, nicht von allen
   { name: "Aufenthaltstitel und Arbeitserlaubnis", kategorie: "aufenthalt_arbeit", pflicht: true },
   { name: "Prüfungsschein", kategorie: "pruefung", pflicht: false },
 ];
@@ -1529,8 +1529,8 @@ const kv = {
     const generisch = dokumentTypen.find((t) => clean(t && t.name) === "Prüfungsschein"
       && (t.kategorie === "pruefung" || t.kategorie === "schein"));
     const generischEntpflichtet = !!(generisch && generisch.pflicht);
-    if (generischEntpflichtet)
-      dokumentTypen = dokumentTypen.map((t) => (t.id === generisch.id ? { ...t, pflicht: false } : t));
+    const medizinJeFunktion = medizinJeFunktionNachziehen(dokumentTypen); dokumentTypen = medizinJeFunktion.dokumentTypen;   /* K09.8b (QCM 30.10) : « obligatoire décoché », Rückweg über den Verlauf unten */
+    if (generischEntpflichtet) dokumentTypen = dokumentTypen.map((t) => (t.id === generisch.id ? { ...t, pflicht: false } : t));
 
     // ============================================================
     //  v3 -> v4, 11.09.2026 (17 h 50) — DEUX PAPIERS EN MOINS, AUCUNE
@@ -1672,7 +1672,7 @@ const kv = {
         details: { angelegt: neueScheine.map((t) => t.name),
           generischEntpflichtet, version: DOKUMENT_TYPEN_STANDARD_VERSION,
           abgeleitet: abgeleitete.length,
-          abgeleitetJeMitarbeiter: abgeleitete.reduce((acc, x) => { acc[x.mitarbeiterId] = (acc[x.mitarbeiterId] || 0) + 1; return acc; }, {}) } });
+          abgeleitetJeMitarbeiter: abgeleitete.reduce((acc, x) => { acc[x.mitarbeiterId] = (acc[x.mitarbeiterId] || 0) + 1; return acc; }, {}) } }); if (medizinJeFunktion.entpflichtet.length) await spure({ aktion: "dokumenttypen_pflicht_je_funktion", akteur: "Systemmigration", vorher: medizinJeFunktion.entpflichtet.map((x) => `${x.name} = Pflicht (alle Funktionen)`).join(" · "), nachher: medizinJeFunktion.entpflichtet.map((x) => `${x.name} = je Funktion, kein Pflicht`).join(" · "), grund: "Inhaber-Entscheid QCM 30.10.2026, K09.8b", details: { entpflichtet: medizinJeFunktion.entpflichtet, version: DOKUMENT_TYPEN_STANDARD_VERSION } });   /* K09.8b (QCM 30.10) : « avec sauvegarde » — diese Zeile ist der Rückweg */
     // v3 -> v4 : la fusion a SON acte. Un semis technique se tait (banc
     // « stille Schreibungen ») ; celui-ci ne se tait pas, parce qu'il RETIRE
     // un type du registre et déplace des pièces d'un dossier : deux gestes que
