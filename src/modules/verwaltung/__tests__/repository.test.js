@@ -352,8 +352,11 @@ describe("Bloc 9 — Prüfung des documents", () => {
     expect(u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis").kategorie)
       .toBe("aufenthalt_arbeit");
     expect(u.dokumentTypen.filter((t) => t.pflicht).map((t) => t.name).sort(),
-      "trois pièces se demandent à tout le monde ; les Scheine, non — chacun ne vaut que pour sa fonction")
-      .toEqual(["Aufenthaltstitel und Arbeitserlaubnis", "Bahnarzt-Untersuchung", "Psychologische Untersuchung"]);
+      // QCM 30.10.2026 · K09.8b — « les remettre PAR FONCTION (obligatoire
+      // décoché) » : die zwei Pflichtuntersuchungen werden nicht mehr von
+      // JEDEM verlangt. Es bleibt EIN Stück, das alle vorlegen.
+      "ein Stück wird von allen verlangt ; les visites et les Scheine, non — chacun ne vaut que pour sa fonction")
+      .toEqual(["Aufenthaltstitel und Arbeitserlaubnis"]);
     const hib = u.dokumentTypen.find((t) => t.name === pruefungsscheinName(
       FUNKTIONS_KATALOG.find((f) => f.code === "375")));
     expect(hib.voraussetzungFuerFunktionen).toEqual(["375"]);

@@ -361,8 +361,14 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
   it("⑫ un Pflicht périmé ferme tout, et le radar ne promet aucune fonction ouverte", async () => {
     await verwaltungRepository.standardTypenSicherstellen();
     let u = await verwaltungRepository.uebersicht();
-    const bahnarzt = u.dokumentTypen.find((t) => t.name === "Bahnarzt-Untersuchung");
-    expect(bahnarzt.pflicht, "le Bahnarzt se demande à tout le monde").toBe(true);
+    // QCM 30.10.2026 · K09.8b — der Bahnarzt wird NICHT mehr von jedem
+    // verlangt (« obligatoire décoché »). Die Behauptung dieser Bank — ein
+    // abgelaufenes PFLICHTstück schließt ALLE Funktionen — ist davon
+    // unberührt; nur ihr Zeuge ist jetzt das Stück, das noch Pflicht ist.
+    const bahnarzt = u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis");
+    expect(bahnarzt.pflicht, "der Aufenthaltstitel wird von allen verlangt").toBe(true);
+    expect(u.dokumentTypen.find((t) => t.name === "Bahnarzt-Untersuchung").pflicht,
+      "K09.8b: die Pflichtuntersuchung gilt je Funktion, nicht für alle").toBe(false);
 
     await verwaltungRepository.funktionenSetzen(MA.id, FUNKTIONEN);
     const d = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: MA.id,
@@ -375,7 +381,7 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
       antraege: [], schulungen: [], verfuegbarkeit: {} };
     for (const fn of ["100 SI", "375 HIB"])
       expect(darfEingeplantWerden(MA, { datum: NOW, funktion: fn, name: MA.name }, kontext).erlaubt,
-        `le Bahnarzt périmé ferme aussi ${fn}`).toBe(false);
+        `das abgelaufene Pflichtstück schließt auch ${fn}`).toBe(false);
 
     const radar = nichtPlanbar([MA], u.maDokumente, u.dokumentTypen, u.maFunktionen, NOW);
     expect(radar[0].alleFunktionen).toBe(true);

@@ -370,7 +370,7 @@ const norm = (s) => ({ ...LEER, ...(s || {}) });
 
 // 11.09.2026 — v2 → v3 : LE PRÜFUNGSSCHEIN SE DÉCLINE PAR FONCTION.
 // 11.09.2026 (17 h 50) — v3 → v4 : SA et SA W, ARB et ARB W partagent le leur.
-const DOKUMENT_TYPEN_STANDARD_VERSION = 5;   // v4 → v5, 30.10.2026 : K09.8b (Pflichtuntersuchungen je Funktion)
+const DOKUMENT_TYPEN_STANDARD_VERSION = 4;
 const DOKUMENT_TYPEN_DUBLETTEN_VERSION = 1;
 
 /** Les quatre pièces de base — celles qui ne nomment aucune fonction.
@@ -1402,15 +1402,15 @@ const kv = {
     let S = norm(await sGet(VERWALTUNG_KEY, null));
     // 07.10.2026 — les noms des Prüfungsscheine suivent le sigle (BE → BAE,
     // ATWS B → ATWS BED), AVANT la garde de version : le semis ne se rejoue pas.
-    const siglen = scheinSiglenNachziehen(S.dokumentTypen); const haus = hausScheineNachziehen(siglen.dokumentTypen, S.dokumentTypenPapierkorb, { name: pruefungsscheinName, fusionen: PRUEFUNGSSCHEIN_FUSIONEN, uid }); // 23.10 T5 Scheibensteller : une fonction maison recoit son Prüfungsschein, meme place que les sigles, avant la garde de version
-    if (siglen.umbenannt.length || haus.angelegt.length) {
-      S = { ...S, dokumentTypen: haus.dokumentTypen };
+    const siglen = scheinSiglenNachziehen(S.dokumentTypen); const haus = hausScheineNachziehen(siglen.dokumentTypen, S.dokumentTypenPapierkorb, { name: pruefungsscheinName, fusionen: PRUEFUNGSSCHEIN_FUSIONEN, uid }); const medizinJeFunktion = medizinJeFunktionNachziehen(haus.dokumentTypen); // 23.10 T5 Scheibensteller : une fonction maison recoit son Prüfungsschein, meme place que les sigles, avant la garde de version — et 30.10 K09.8b : le Pflicht des deux visites obligatoires tombe au meme endroit, idempotent, avant la garde
+    if (siglen.umbenannt.length || haus.angelegt.length || medizinJeFunktion.entpflichtet.length) {
+      S = { ...S, dokumentTypen: medizinJeFunktion.dokumentTypen };
       await sSet(VERWALTUNG_KEY, S);
       if (siglen.umbenannt.length) await spure({ aktion: "dokumenttypen_sigle_nachgezogen", akteur: "Systemmigration",
         vorher: siglen.umbenannt.map((u) => u.vorher).join(" · "),
         nachher: siglen.umbenannt.map((u) => u.nachher).join(" · "),
         grund: "Funktionskürzel umbenannt (BE → BAE, ATWS B → ATWS BED, ARB → HELFER)",
-        details: { umbenannt: siglen.umbenannt } }); if (haus.angelegt.length) await spure({ aktion: "dokumenttypen_hausfunktion_angelegt", akteur: "Systemmigration", nachher: haus.angelegt.map((t) => t.name).join(" · "), grund: "Hausfunktion ohne Prüfungsschein-Typ (ordre du 23.10, Scheibensteller)", details: { angelegt: haus.angelegt.map((t) => ({ id: t.id, name: t.name })) } });
+        details: { umbenannt: siglen.umbenannt } }); if (haus.angelegt.length) await spure({ aktion: "dokumenttypen_hausfunktion_angelegt", akteur: "Systemmigration", nachher: haus.angelegt.map((t) => t.name).join(" · "), grund: "Hausfunktion ohne Prüfungsschein-Typ (ordre du 23.10, Scheibensteller)", details: { angelegt: haus.angelegt.map((t) => ({ id: t.id, name: t.name })) } }); if (medizinJeFunktion.entpflichtet.length) await spure({ aktion: "dokumenttypen_pflicht_je_funktion", akteur: "Systemmigration", vorher: medizinJeFunktion.entpflichtet.map((x) => `${x.name} = Pflicht (alle Funktionen)`).join(" · "), nachher: medizinJeFunktion.entpflichtet.map((x) => `${x.name} = je Funktion, kein Pflicht`).join(" · "), grund: "Inhaber-Entscheid QCM 30.10.2026, K09.8b", details: { entpflichtet: medizinJeFunktion.entpflichtet } });   /* K09.8b : « avec sauvegarde » — diese Zeile ist der Rückweg */
     }
     // La forme du retour reste celle d'avant (`{ angelegt }`) ; `umbenannt`
     // n'y entre que s'il y a eu un renommage — trois bancs tiennent la forme.
@@ -1529,8 +1529,8 @@ const kv = {
     const generisch = dokumentTypen.find((t) => clean(t && t.name) === "Prüfungsschein"
       && (t.kategorie === "pruefung" || t.kategorie === "schein"));
     const generischEntpflichtet = !!(generisch && generisch.pflicht);
-    const medizinJeFunktion = medizinJeFunktionNachziehen(dokumentTypen); dokumentTypen = medizinJeFunktion.dokumentTypen;   /* K09.8b (QCM 30.10) : « obligatoire décoché », Rückweg über den Verlauf unten */
-    if (generischEntpflichtet) dokumentTypen = dokumentTypen.map((t) => (t.id === generisch.id ? { ...t, pflicht: false } : t));
+    if (generischEntpflichtet)
+      dokumentTypen = dokumentTypen.map((t) => (t.id === generisch.id ? { ...t, pflicht: false } : t));
 
     // ============================================================
     //  v3 -> v4, 11.09.2026 (17 h 50) — DEUX PAPIERS EN MOINS, AUCUNE
@@ -1672,7 +1672,7 @@ const kv = {
         details: { angelegt: neueScheine.map((t) => t.name),
           generischEntpflichtet, version: DOKUMENT_TYPEN_STANDARD_VERSION,
           abgeleitet: abgeleitete.length,
-          abgeleitetJeMitarbeiter: abgeleitete.reduce((acc, x) => { acc[x.mitarbeiterId] = (acc[x.mitarbeiterId] || 0) + 1; return acc; }, {}) } }); if (medizinJeFunktion.entpflichtet.length) await spure({ aktion: "dokumenttypen_pflicht_je_funktion", akteur: "Systemmigration", vorher: medizinJeFunktion.entpflichtet.map((x) => `${x.name} = Pflicht (alle Funktionen)`).join(" · "), nachher: medizinJeFunktion.entpflichtet.map((x) => `${x.name} = je Funktion, kein Pflicht`).join(" · "), grund: "Inhaber-Entscheid QCM 30.10.2026, K09.8b", details: { entpflichtet: medizinJeFunktion.entpflichtet, version: DOKUMENT_TYPEN_STANDARD_VERSION } });   /* K09.8b (QCM 30.10) : « avec sauvegarde » — diese Zeile ist der Rückweg */
+          abgeleitetJeMitarbeiter: abgeleitete.reduce((acc, x) => { acc[x.mitarbeiterId] = (acc[x.mitarbeiterId] || 0) + 1; return acc; }, {}) } });
     // v3 -> v4 : la fusion a SON acte. Un semis technique se tait (banc
     // « stille Schreibungen ») ; celui-ci ne se tait pas, parce qu'il RETIRE
     // un type du registre et déplace des pièces d'un dossier : deux gestes que

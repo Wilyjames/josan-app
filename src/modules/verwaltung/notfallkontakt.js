@@ -49,20 +49,23 @@ import { MITARBEITER_WRITE_SERVER } from "../../lib/roles.js";
 /** Die beiden Rechte, die der Server prüft — in seiner Schreibweise. */
 export const NOTFALL_RECHTE = Object.freeze(["personal.select", "mitarbeiter.write"]);
 
-/** Rückfall je Recht, so wie die Migrationen es gesät haben (oben belegt). */
-export const PERSONAL_SELECT_REPLI = Object.freeze(["master", "chefin", "verwaltung"]);
-export const NOTFALL_REPLI = Object.freeze({
-  "personal.select": PERSONAL_SELECT_REPLI,
-  "mitarbeiter.write": MITARBEITER_WRITE_SERVER,
-});
-
 /** Liest dieses Profil den Notfallkontakt EINES ANDEREN?
+ *
  *  Die eigene Fiche bleibt dem Mitarbeiter immer ganz — das entscheidet der
- *  Server über `*fremd`, nicht diese Funktion. */
+ *  Server über `*fremd`, nicht diese Funktion.
+ *
+ *  Beide Rückfälle stehen als ARGUMENT in `rechtOderStandard` und nicht als
+ *  eigene benannte Liste: die lebende Quelle ist `role_permissions`, der
+ *  Rückfall gilt nur, solange sie nicht gelesen ist. Das ist die Form, die
+ *  die Rechte-Regel ③ verlangt (#20 6491613069) und die die Wache
+ *  `rollen-inventar-wache` als Rückfall erkennt statt als ein Recht, das im
+ *  Code an einem Rollennamen hängt. Die Liste zu `personal.select` ist die
+ *  der Saat 20260902140000_n403_personalakte.sql:38-40, Zeile für Zeile. */
 export function darfNotfallkontaktLesen(drole) {
   const d = String(drole == null ? "" : drole).trim();
   if (!d) return false;
-  return NOTFALL_RECHTE.some((r) => rechtOderStandard(r, d, NOTFALL_REPLI[r]));
+  return rechtOderStandard("personal.select", d, ["master", "chefin", "verwaltung"])
+    || rechtOderStandard("mitarbeiter.write", d, MITARBEITER_WRITE_SERVER);
 }
 
 /** Die fünfzehn Profile des Hauses — genau die „15 profils bureau", von denen

@@ -35,8 +35,15 @@ describe("die Sicht des QM", () => {
     expect(JSON.stringify(sicht.dokumentTypen)).not.toMatch(/G25|Bahnarzt/);
   });
 
-  it("Datum und Dokumente bleiben unverändert (die Frist ist, was der QM braucht)", () => {
-    expect(sicht.maDokumente).toBe(vw.maDokumente);
+  it("Datum und Dokumente bleiben lesbar (die Frist ist, was der QM braucht)", () => {
+    // QCM 30.10.2026 · K09.15b — « masquer nom et NOTE médicaux pour les
+    // profils sans droit santé (⚠ retrait de vue) ». Die Pièce ist seither
+    // nicht mehr IDENTISCH (sie trägt `maskiert`), aber alles, was diese Bank
+    // behauptet, gilt unverändert: die FRIST bleibt, Zahl und Reihenfolge der
+    // Dokumente bleiben. Die Behauptung ist dieselbe, nur genauer.
+    expect(sicht.maDokumente).toHaveLength(vw.maDokumente.length);
+    expect(sicht.maDokumente[0].id).toBe("d1");
+    expect(sicht.maDokumente[0].ablaufAm, "die Frist bleibt").toBe("2027-11-01");
     expect(sicht.dokumentTypen.map((t) => t.id)).toEqual(["t1", "t2", "t3"]);
   });
 
