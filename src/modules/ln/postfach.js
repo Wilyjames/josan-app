@@ -995,6 +995,53 @@ export function nachZeitraum(dossiers, achse = ACHSE_WOCHE) {
 }
 
 // ------------------------------------------------------------
+//  K3-LN-FILTER · 30.10.2026 (#20 6521767178, Punkt 8) — « Man muss die
+//  Leistungsnachweise filtern können, die von Mitarbeitern eingegangen sind. »
+//  La remise d'un Mitarbeiter porte `quelle: "mitarbeiter"` (logic.js
+//  LN_QUELLE) ; le dossier la garde dans `eingang.quelle`, la personne dans
+//  `eingang.von`. Les quatre statuts se LISENT, aucun n'est stocké :
+//   · eingegangen    — la Prüfung du manager est ouverte (`offen`) ;
+//   · signiert       — une signature digitale est portée (`nachweise.digital`) ;
+//   · zurueckgegeben — Korrektur angefordert ou abgelehnt ;
+//   · angenommen     — angenommen, ou geprüft/akzeptiert dans le flux classique.
+// ------------------------------------------------------------
+export const EINGANG_MITARBEITER = "mitarbeiter";
+export const MA_STATUS = Object.freeze(["eingegangen", "signiert", "zurueckgegeben", "angenommen"]);
+export const MA_STATUS_TEXT = Object.freeze({
+  eingegangen: "Eingegangen — Prüfung steht aus",
+  signiert: "Signiert",
+  zurueckgegeben: "Zurückgegeben",
+  angenommen: "Angenommen",
+});
+export const vonMitarbeiter = (d) => !!(d && d.eingang && txt(d.eingang.quelle) === EINGANG_MITARBEITER);
+/** Un statut inconnu ne filtre RIEN : une faute d'appel ne vide pas l'écran. */
+export function maStatusTrifft(d, status) {
+  const stand = d && d.kontrolle ? d.kontrolle.stand : null;
+  switch (txt(status)) {
+    case "eingegangen": return stand === KONTROLLE_OFFEN;
+    case "signiert": return !!(d && d.nachweise && d.nachweise.digital);
+    case "zurueckgegeben": return stand === KONTROLLE_KORREKTUR || stand === KONTROLLE_ABGELEHNT;
+    case "angenommen": return stand === KONTROLLE_ANGENOMMEN || stand === KONTROLLE_KLASSISCH;
+    default: return true;
+  }
+}
+/** Les Mitarbeiter qui ont remis un LN, triés, sans doublon. */
+export function mitarbeiterAuswahl(dossiers) {
+  const namen = (Array.isArray(dossiers) ? dossiers : []).filter(vonMitarbeiter)
+    .map((d) => txt(d.eingang.von)).filter(Boolean);
+  return [...new Set(namen)].sort((a, b) => a.localeCompare(b, "de"));
+}
+/** Les chantiers des dossiers donnés, `{ key, titel }`, triés par titre. */
+export function baustellenAuswahl(dossiers) {
+  const m = new Map();
+  for (const d of Array.isArray(dossiers) ? dossiers : []) {
+    const k = txt(d && d.baustelleKey);
+    if (k && !m.has(k)) m.set(k, { key: k, titel: txt(d.baustelle) || k });
+  }
+  return [...m.values()].sort((a, b) => a.titel.localeCompare(b.titel, "de"));
+}
+
+// ------------------------------------------------------------
 //  LES FILTRES ET LA RECHERCHE (concept §6).
 // ------------------------------------------------------------
 /** Chaque critère absent ne filtre RIEN (`null` = pas de filtre). Une
@@ -1014,6 +1061,9 @@ export function filtern(dossiers, f = {}) {
     if (txt(f.kontrolle) && d.kontrolle.stand !== txt(f.kontrolle)) return false;
     if (txt(f.zustand) && d.zustand !== txt(f.zustand)) return false;
     if (txt(f.aktion) && d.aktion.code !== txt(f.aktion)) return false;
+    if (txt(f.eingang) === EINGANG_MITARBEITER && !vonMitarbeiter(d)) return false;
+    if (txt(f.maStatus) && !maStatusTrifft(d, f.maStatus)) return false;
+    if (txt(f.mitarbeiter) && txt(d.eingang && d.eingang.von) !== txt(f.mitarbeiter)) return false;
     if (f.nurNichtZugeordnet && d.baustelleKey && d.zeitraumBestaetigt) return false;
     if (txt(f.von) || txt(f.bis)) {
       if (!d.zeitraumBestaetigt) return false;

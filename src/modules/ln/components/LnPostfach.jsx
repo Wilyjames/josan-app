@@ -89,7 +89,7 @@ import {
   deckung, kwSchliessbar, kwVonIso, kwSpanneVonTag,
   ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN, quelleStandWort,
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
-  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT,
+  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, vonMitarbeiter, mitarbeiterAuswahl, baustellenAuswahl,
 } from "../postfach.js";
 import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js";
 import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js";
@@ -197,7 +197,7 @@ export default function LnPostfach({
   // rien ne la déclenchait, pour la troisième fois de la journée.
   const [nurOffen, setNurOffen] = useState(false);
   const [von, setVon] = useState("");
-  const [bis, setBis] = useState("");
+  const [bis, setBis] = useState(""); const [maFilter, setMaFilter] = useState({ nurMa: false, status: "", person: "", baustelle: "" });   // K3-LN-FILTER (#20 6521767178, Punkt 8) : « Von Mitarbeitern eingegangen »
   // LA SÉLECTION VIT ICI, avec les filtres : ouvrir un dossier puis revenir
   // retrouve la période et les filtres, sur téléphone comme sur ordinateur
   // (§3, « sur mobile, le détail s'ouvre en conservant la période »).
@@ -243,8 +243,8 @@ export default function LnPostfach({
 
   const gefiltert = useMemo(() => filtern(lesung.dossiers, {
     suche, modell: fModell, traeger: fTraeger, kontrolle: fKontrolle, von, bis,
-    nurNichtZugeordnet: nurOffen,
-  }), [lesung, suche, fModell, fTraeger, fKontrolle, von, bis, nurOffen]);
+    nurNichtZugeordnet: nurOffen, ...(maFilter.nurMa ? { eingang: EINGANG_MITARBEITER, maStatus: maFilter.status, mitarbeiter: maFilter.person, baustelle: maFilter.baustelle } : {}),
+  }), [lesung, suche, fModell, fTraeger, fKontrolle, von, bis, nurOffen, maFilter]);
   // Le COMPTE se lit sur la lecture entière, pas sur la liste filtrée : une
   // file dont le nombre change quand on l ouvre ne dit plus combien il en
   // reste. Il vaut `null` tant que rien n est lu, jamais zéro par défaut.
@@ -899,7 +899,7 @@ export default function LnPostfach({
         <DatumFeld className="inp" value={von} aria-label={tt("Zeitraum von")}
           data-anker="ln-postfach.filter-von" onChange={(e) => setVon(e.target.value)} />
         <DatumFeld className="inp" value={bis} aria-label={tt("Zeitraum bis")}
-          data-anker="ln-postfach.filter-bis" onChange={(e) => setBis(e.target.value)} />
+          data-anker="ln-postfach.filter-bis" onChange={(e) => setBis(e.target.value)} /> <MaEingangFilter dossiers={lesung.dossiers} wert={maFilter} setWert={setMaFilter} eingebettet={!!clean(baustelleKey)} />
       </div>
 
       {fehler && <div className="lnp-refus" role="alert" data-anker="ln-postfach.refus">{fehler}</div>}
@@ -1256,4 +1256,44 @@ function standFarbe(stand) {
   if (stand === ERWARTUNG_STAND.LN_FEHLT) return "red";
   if (stand === ERWARTUNG_STAND.AUSNAHME) return "slate";
   return "amber";
+}
+
+// ============================================================
+//  K3-LN-FILTER · 30.10.2026 (#20 6521767178, Punkt 8) — « Man muss die
+//  Leistungsnachweise filtern können, die von Mitarbeitern eingegangen sind. »
+//  La case ouvre le filtre ; statut, Mitarbeiter et Baustelle restent à leur
+//  place, grisés, tant qu'elle n'est pas cochée (S38). Le Zeitraum est celui
+//  des deux champs de date du Postfach. Ce composant vit en fin de fichier :
+//  les ancres relevées au-dessus gardent leurs lignes (Gate Sweep).
+// ============================================================
+function MaEingangFilter({ dossiers, wert, setWert, eingebettet }) {
+  const ma = (Array.isArray(dossiers) ? dossiers : []).filter(vonMitarbeiter);
+  const setze = (feld) => (e) => setWert({ ...wert, [feld]: feld === "nurMa" ? e.target.checked : e.target.value });
+  const zu = !wert.nurMa;
+  const grund = zu ? tt("Erst „Von Mitarbeitern eingegangen“ ankreuzen") : undefined;
+  return (
+    <>
+      <label className="lnp-nur" data-anker="ln-postfach.filter-ma">
+        <input type="checkbox" checked={wert.nurMa} onChange={setze("nurMa")}
+          aria-label={tt("Von Mitarbeitern eingegangen")} />
+        <span>{tt("Von Mitarbeitern eingegangen")} ({ma.length})</span>
+      </label>
+      <JosanWahl className="inp" value={wert.status} aria-label={tt("Status")} disabled={zu} title={grund}
+        data-anker="ln-postfach.filter-ma-status" onChange={setze("status")}>
+        <option value="">{tt("Jeder Status")}</option>
+        {MA_STATUS.map((s) => <option key={s} value={s}>{tt(MA_STATUS_TEXT[s])}</option>)}
+      </JosanWahl>
+      <JosanWahl className="inp" value={wert.person} aria-label={tt("Mitarbeiter")} disabled={zu} title={grund}
+        data-anker="ln-postfach.filter-ma-person" onChange={setze("person")}>
+        <option value="">{tt("Alle Mitarbeiter")}</option>
+        {mitarbeiterAuswahl(ma).map((n) => <option key={n} value={n}>{n}</option>)}
+      </JosanWahl>
+      <JosanWahl className="inp" value={wert.baustelle} aria-label={tt("Baustelle")} disabled={zu || eingebettet}
+        title={eingebettet ? tt("Dieses Postfach zeigt bereits eine Baustelle") : grund}
+        data-anker="ln-postfach.filter-ma-baustelle" onChange={setze("baustelle")}>
+        <option value="">{tt("Alle Baustellen")}</option>
+        {baustellenAuswahl(ma).map((b) => <option key={b.key} value={b.key}>{b.titel}</option>)}
+      </JosanWahl>
+    </>
+  );
 }
