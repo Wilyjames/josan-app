@@ -378,9 +378,8 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#47 — le seed « fur Mitarbeiter » passe par une liste BLANCHE", async () => {
-    const seed = tranche(APP, "function exportSeedApp(data,hinweise,toast){", "// ---------- Icons ----------");
-    expect(seed).toContain("stammdaten:seedStammdaten(data.stammdaten,{rollen:ROLLEN_DEF}),");   // 27.10.2026 (R3.2) : sans dispoPin
-    expect(seed).not.toContain("stammdaten:{...data.stammdaten,");
+    // 30.10.2026 · Audit 19-M1 (W1-a) : exportSeedApp ist entfernt ; der Seed verlässt die App nicht mehr.
+    expect(APP).not.toContain("function exportSeedApp(");
     // et la liste blanche ne laisse passer que l'identite du collegue
     // la liste blanche et les deux listes d'interdits, lues dans le module
     const { SEED_MITARBEITER_FELDER, SEED_VERBOTEN, SEED_VERBOTEN_MA,
