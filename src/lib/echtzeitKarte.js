@@ -153,9 +153,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "backup:excel-import:latest",
   "demo:push",
   "state:dokumentkatalog",
-  "state:msgs",
   "state:nachfassen",
-  "state:psaq",
   "state:sentinelle"
 ];
 

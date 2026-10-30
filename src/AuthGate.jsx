@@ -393,7 +393,7 @@ export default function AuthGate() {
     const leser = sitzungsLeser({ still: setSitzungStill, frist: () => sitzungWartefrist({ online: netzDa() }), lesen: () => supabase.auth.getSession().then(({ data }) => {
       setZustand(zustandBeiNeuerSitzung); setSession(data.session);
       kontoMelden(kontoVonSitzung(data.session));        // 14.10 — l'appareil partagé
-      if (data.session) sitzungWarDa.current = true; spiegelKontoPruefen(data.session && data.session.user && data.session.user.id); cacheIdentitaet(data.session && data.session.user && data.session.user.id);     // n°338 · W2 A04   // W1-b G32 — ein anderes Konto : der Spiegel des vorigen geht
+      if (data.session) sitzungWarDa.current = true; cacheIdentitaet(data.session && data.session.user && data.session.user.id); spiegelKontoPruefen(data.session && data.session.user && data.session.user.id);     // n°338 · W2 A04   // W1-b G32 — ein anderes Konto : der Spiegel des vorigen geht
     }) }); sitzungNeu.current = leser.lauf; leser.lauf();   // W2 O02 — échéance + « Erneut versuchen »
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setZustand(zustandBeiNeuerSitzung);
@@ -403,7 +403,7 @@ export default function AuthGate() {
       // rendu (React 18 diffère), donc rien n'a encore pu lire la mémoire des
       // refus quand on l'ajuste ici. Et la règle de transition garde sa place
       // de première instruction, que le banc n°165 ⑫ exige voisine de l'appel.
-      kontoMelden(kontoVonSitzung(s)); spiegelKontoPruefen(s && s.user && s.user.id); cacheIdentitaet(s && s.user && s.user.id);   // W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
+      kontoMelden(kontoVonSitzung(s)); cacheIdentitaet(s && s.user && s.user.id); spiegelKontoPruefen(s && s.user && s.user.id);   // W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
       if (s) sitzungWarDa.current = true;                // n°338
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
       // n°338 — le seul endroit où l'on sait DIRE pourquoi le formulaire
