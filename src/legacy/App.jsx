@@ -4,7 +4,7 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
-import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
+import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { indexDifferenz, indexMischen } from "../lib/indexDifferenz.js"; import { NUR_LESEN_PLAN } from "../lib/kastenTexte.js";   // 05-M3, 06-K3
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
 import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js";
@@ -1364,7 +1364,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  droit d'écriture est refusé en silence, compté dans le bilan. Chargé à
   //  la demande : App.jsx ne tire pas lnw.js et checkliste.js au démarrage.
   // ============================================================
-  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const kopierRef=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);const planGeschrieben=useRef(false);
+  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const kopierRef=useRef(null);const indexStand=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);const planGeschrieben=useRef(false);
   const planFolgerSatzRef=useRef("");const planFolgerSigRef=useRef(null);useEffect(()=>planGeschriebenAbonnieren(()=>{planGeschrieben.current=true;setPlanFolgerAnstoss(x=>x+1);}),[]);   // R3.3 P2 : en plus du chargement, la dérivation suit chaque écriture du plan de CETTE session (planung.js#planGeschriebenAbonnieren)
   // 516 : la dérivation part AU CHARGEMENT de toute session de la Disposition
   // (data.weeks change de « rien » à « lu », l'effet part), pas seulement à
@@ -1499,7 +1499,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // Wortlaut 42 : le drapeau de la démo globale se lit AVANT tout —
     // s'il est levé, chaque clé lue ensuite vient du monde parallèle.
     planungBackendBereit().catch(()=>null);const idxVorab=flaggeUndIndex({flagge:globalDemoStatus,setzen:(an)=>{setGlobalDemo(an);setDemoGlobalS(an);},index:()=>planungRepository.listWeeks(),weltJetzt:istGlobalDemo});   // R3.3 P1 : read_from part AVEC le drapeau (indépendant du monde) ; listWeeks l'attend déjà, il ne le relit pas · R3.5.5 EXT-27 H3 : drapeau et index dans la même vague (index relu si le drapeau change le monde, lib/ladeplan.js#flaggeUndIndex)
-    let idx=[];try{idx=await idxVorab;}catch(e){console.error("[boot] listWeeks",e);toast(tt("Keine Verbindung zum Server"),"err");}
+    let idx=[];try{idx=await idxVorab;}catch(e){console.error("[boot] listWeeks",e);toast(tt("Keine Verbindung zum Server"),"err");}indexStand.current=idx;   // 05-M3 : l'index que l'écran tient (lib/indexDifferenz.js)
     if((!idx||!idx.length)&&typeof window!=="undefined"&&window.__SEED__){
       try{const S=window.__SEED__;
         const weeks=(S.weeks||[]).map(unpackWeek);
@@ -1686,7 +1686,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // (`hatOffene`) depuis qu'elle sait se vider (src/lib/schreibfile.js).
       const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))
         ||kuerzlichGeschrieben("plan:week:"+tag);
-      const wochenTags=tout||keys.has("plan:index")?[]:[...keys].filter(k=>k.startsWith("plan:week:")).map(k=>k.slice("plan:week:".length));
+      const wochenTags=tout||(keys.has("plan:index")&&!indexStand.current)?[]:[...keys].filter(k=>k.startsWith("plan:week:")).map(k=>k.slice("plan:week:".length));
       for(const tag of wochenTags){
         if(!inTipparbeit(tag)){
           // n°283, balayage de famille — MÊME FORME, MÊME FICHIER : la garde
@@ -1720,8 +1720,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         }
       }
       if(tout||keys.has("plan:index")){
-        const idx=await planungRepository.listWeeks();const weeks=[];
-        for(const welle of inBloecken(idx||[],6)){const gelesen=await Promise.all(welle.map(tag=>planungRepository.readWeek(tag,{basis:false})));gelesen.forEach((w,j)=>{const tag=welle[j];if(w){weeks.push(w);if(!inTipparbeit(tag))planBasisUebernehmen(tag,w);}});}   // W2 P03 : par vagues de six en parallèle (avant : une à une, ~11 semaines × 2 allers en série)
+        const alle=await planungRepository.listWeeks();const weeks=[];const diff=!tout&&indexDifferenz(indexStand.current,alle);const idx=diff?diff.neu:alle;   // 05-M3 : seulement la différence
+        for(const welle of inBloecken(idx||[],6)){const gelesen=await Promise.all(welle.map(tag=>planungRepository.readWeek(tag,{basis:false})));gelesen.forEach((w,j)=>{const tag=welle[j];if(w){weeks.push(w);if(!inTipparbeit(tag))planBasisUebernehmen(tag,w);}});}if(Array.isArray(alle))indexStand.current=alle;   /* 05-M3 : retenu APRÈS les lectures — une lecture qui échoue relit la différence au prochain tour */   // W2 P03 : par vagues de six en parallèle (avant : une à une, ~11 semaines × 2 allers en série)
         // 06.09.2026 · S61 — CE CHEMIN-LÀ EST CELUI QUI FAISAIT DÉRIVER L'ÉCRAN.
         // Il relit l'index ENTIER quand le démarrage n'avait chargé qu'une
         // fenêtre (`wochenFenster`, −240 j) : les archives s'insèrent DEVANT la
@@ -1731,7 +1731,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         let vorher=null,nachher=null;
         setData(d=>{if(!d)return d;
           // les semaines en cours de frappe gardent leur version LOCALE
-          const misch=weeks.map(w=>inTipparbeit(w.tag)?(d.weeks.find(x=>x.tag===w.tag)||w):w);
+          const misch=diff?indexMischen(d.weeks,weeks,diff,inTipparbeit):weeks.map(w=>inTipparbeit(w.tag)?(d.weeks.find(x=>x.tag===w.tag)||w):w);
           for(const lokal of d.weeks)if(inTipparbeit(lokal.tag)&&!misch.some(x=>x.tag===lokal.tag))misch.push(lokal);
           vorher=d.weeks;nachher=wochenBehalten(d.weeks,misch);if(nachher===d.weeks){nachher=null;return d;}   // W2 P03 : une semaine inchangée garde son objet ; rien de changé, rien de redessiné
           return{...d,weeks:nachher};});
@@ -5712,7 +5712,7 @@ function Dispo(props){
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null} onGehZu={(v)=>go(v)}/></div>}
         {/* n°105 : la Disposition se fait DIRECTEMENT dans l'app — créer une
             semaine est le chemin premier, l'Excel une simple option. */}
-        {!data.weeks.length&&istAdmin(drole)&&<div className="import-banner no-print">
+        {!data.weeks.length&&darfSchreiben("plan",drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)&&<div className="import-banner no-print">{/* 05-K3 : wer planen darf, sieht den Weg */}
           <span>🗓 {tt("Noch keine Woche angelegt — die Disposition beginnt direkt in der App.")}</span>
           <button className="btn-prim" style={{width:"auto"}} onClick={()=>go("plan")}>➕ {tt("Woche anlegen")}</button>
           <button className="btn-ghost" onClick={props.onImport}>{tt("Excel importieren (optional)")}</button></div>}
@@ -9890,7 +9890,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         <label className="k2-name-edit" title={tt("Baustellen-Name bearbeiten")}>
           <span className="k2-name-label">✎ {tt("Baustellen-Name")}</span>
           <StabilesFeld className="k2-name" placeholder={tt("Baustellen-Name …")} value={title}
-            readOnly={nurLesen||!!kastenUrteil(bi)} title={kastenUrteil(bi)||undefined} onFocus={e=>titelFokus(bi,e)} onBlur={e=>titelSitzt(bi,e)}
+            readOnly={nurLesen||!!kastenUrteil(bi)} title={kastenUrteil(bi)||(nurLesen?tt(NUR_LESEN_PLAN):undefined)} onFocus={e=>titelFokus(bi,e)} onBlur={e=>titelSitzt(bi,e)}
             onChange={e=>setTitle(bi,e.target.value)}/>
         </label>
         {act.length>=2&&<span className="k2-span">{tt(DAYS_S[act[0]])} → {tt(DAYS_S[act[act.length-1]])}</span>}
@@ -9988,8 +9988,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             onClick={()=>delB(bi,{nurZeile:true})}>{loeschtBi===bi?"⏳":"🗑 "+tt("Zeile")}</button>}
           {!nurLesen&&<button className="k2-mini danger" disabled={loeschtBi===bi} data-anker="kasten.baustelle-loeschen"
             title={loeschtBi===bi?tt("wird gelöscht …"):tt("Baustelle überall löschen: alle Wochen, mit allem, was dazugehört")}
-            onClick={()=>delB(bi)}>{loeschtBi===bi?"⏳":tt("×")}</button>}
-          <button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>
+            onClick={()=>delB(bi)}>{loeschtBi===bi?"⏳":"🗑 "+tt("Baustelle")}</button>}{/* 06-K1 : beschriftet wie „🗑 Zeile“, nicht ein „×“ neben „✕ Zuklappen“ */}
+          {nurLesen&&<span className="hint" data-testid="kasten.nur-lesen">{tt(NUR_LESEN_PLAN)}</span>}<button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>{/* 06-K3 */}
       <div className="k2-strip"><span className="k2-ic">⚑</span>
         <StabilesFeld className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
           value={hinweise[hk]||""} readOnly={nurLesen} onChange={e=>{if(!nurLesen)setHinweise({...hinweise,[hk]:e.target.value});}}/></div>
