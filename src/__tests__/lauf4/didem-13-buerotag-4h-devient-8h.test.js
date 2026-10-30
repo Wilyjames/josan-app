@@ -130,8 +130,10 @@ describe(`LAUF 4 · D-IDEM ⑬ · ${PORTE} — une matinée saisie deux fois fai
   it("⑥ ET RIEN DE LÉGITIME N'EST REFUSÉ : deux saisies DISTINCTES restent deux lignes", async () => {
     // Un homme peut faire deux créneaux de bureau le même jour. La forme (a)
     // ne refuse jamais rien : deux envois = deux clefs = deux lignes.
+    // QCM W1D.1 (30.10.2026, Inhaber) : deux créneaux qui NE se chevauchent PAS
+    // (recommandation K3-FIX-W1D, FRAGE 1) ; le même créneau est refusé.
     await bueroRepository.eintragen({ ...SAISIE, clientRequestId: `${RUF}-a` });
-    await bueroRepository.eintragen({ ...SAISIE, clientRequestId: `${RUF}-b` });
+    await bueroRepository.eintragen({ ...SAISIE, von: "13:00", bis: "17:00", clientRequestId: `${RUF}-b` });
     const l = await lignes();
     expect(l.length, `${PORTE} : deux saisies distinctes doivent rester deux lignes`).toBe(2);
     expect(somme(l, "stunden"), `${PORTE} : ${somme(l, "stunden")} heures pour deux créneaux de 4 h`).toBe(8);

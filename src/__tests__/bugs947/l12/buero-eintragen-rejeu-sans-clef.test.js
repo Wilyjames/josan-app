@@ -72,9 +72,13 @@ describe("① sans clef d'emetteur : un rejeu ne paie pas deux fois", () => {
 
 describe("② et RIEN de legitime n'est refuse", () => {
   // La garantie de `didem-13` ⑥, reposee dans mon perimetre.
-  it("DEUX CLEFS valent deux lignes, meme a contenu identique", async () => {
+  // QCM W1D.1 (30.10.2026, Inhaber : « Refuser au serveur ») : deux créneaux
+  // le même jour restent deux lignes — s'ils ne se chevauchent pas. La même
+  // fenêtre sous deux clefs est un chevauchement, la porte la refuse.
+  it("DEUX CLEFS valent deux lignes pour deux creneaux distincts ; la meme fenetre est refusee", async () => {
     await bueroRepository.eintragen({ ...SAISIE, clientRequestId: "ruf-a" });
-    await bueroRepository.eintragen({ ...SAISIE, clientRequestId: "ruf-b" });
+    await bueroRepository.eintragen({ ...SAISIE, von: "13:00", bis: "17:00", clientRequestId: "ruf-b" });
+    await expect(bueroRepository.eintragen({ ...SAISIE, clientRequestId: "ruf-c" })).rejects.toThrow(/überschneidet sich/);
     const l = await lignes();
     expect(l.length, "deux envois, deux clefs : deux lignes").toBe(2);
     expect(heures(l), "deux créneaux de 4 h").toBe(8);
@@ -90,11 +94,12 @@ describe("② et RIEN de legitime n'est refuse", () => {
     // Quatre voisinages, un par champ de l'egalite : chacun doit passer.
     await bueroRepository.eintragen({ ...SAISIE });
     await bueroRepository.eintragen({ ...SAISIE, von: "13:00", bis: "17:00" });
-    await bueroRepository.eintragen({ ...SAISIE, notiz: "Büro · Ablage" });
+    // QCM W1D.1 : la notiz seule ne fait pas une seconde fenêtre — même créneau = chevauchement refusé
+    await expect(bueroRepository.eintragen({ ...SAISIE, notiz: "Büro · Ablage" })).rejects.toThrow(/überschneidet sich/);
     await bueroRepository.eintragen({ ...SAISIE, datum: "2026-11-27" });
     await bueroRepository.eintragen({ ...SAISIE, maId: "m05" });
     const l = await lignes();
-    expect(l.length, "cinq saisies distinctes restent cinq lignes").toBe(5);
+    expect(l.length, "quatre saisies distinctes restent quatre lignes").toBe(4);
   });
 
   it("une ligne JETEE ne bloque pas sa ressaisie : c'est une decision", async () => {
@@ -106,7 +111,7 @@ describe("② et RIEN de legitime n'est refuse", () => {
     expect(heures(l)).toBe(4);
   });
 
-  it("hors de la fenetre d'une minute, la saisie entre", async () => {
+  it("hors de la fenetre d'une minute, ce n'est plus un rejeu : la porte juge la saisie (QCM W1D.1 : meme creneau refuse)", async () => {
     const un = await bueroRepository.eintragen({ ...SAISIE });
     // On vieillit la ligne ecrite de deux minutes, dans le magasin lui-meme :
     // c'est le seul moyen a blanc de franchir la fenetre sans horloge truquee.
@@ -114,10 +119,11 @@ describe("② et RIEN de legitime n'est refuse", () => {
     await (await import("../../../lib/storage.js")).sSet(BUERO_KEY,
       toutes.map((e) => (e.id === un.id
         ? { ...e, ts: new Date(Date.parse(e.ts) - 120000).toISOString() } : e)));
-    await bueroRepository.eintragen({ ...SAISIE });
+    await expect(bueroRepository.eintragen({ ...SAISIE }), "deux minutes plus tard, ce n'est plus un rejeu rendu : c'est un chevauchement")
+      .rejects.toThrow(/überschneidet sich/);
     const l = await lignes();
-    expect(l.length, "deux minutes plus tard, c'est une saisie et non un rejeu").toBe(2);
-    expect(heures(l)).toBe(8);
+    expect(l.length).toBe(1);
+    expect(heures(l)).toBe(4);
   });
 });
 
