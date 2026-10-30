@@ -1777,7 +1777,7 @@ export function abteilungsKacheln(d = {}) {
   const st = d.statistiker || {};
   K.push({
     rolle: "statistiker", ic: abteilungIc("statistiker"), titel: "Statistiker",
-    haupt: euro(num(st.gewinn)),
+    haupt: st.gewinn === null ? "nicht gemessen" : euro(num(st.gewinn)),   // K4-Lücke G15 : sans Lohn, le Gewinn n'est pas mesuré
     metriken: [
       { label: "Baustellen +", wert: num(st.plus) },
       { label: "Baustellen −", wert: num(st.minus), alarm: num(st.minus) > 0 },
@@ -1786,7 +1786,7 @@ export function abteilungsKacheln(d = {}) {
       ...(num(st.ohneErloes) > 0
         ? [{ label: "ohne Erlös (Rechnung fehlt)", wert: num(st.ohneErloes) }] : []),
     ],
-    farbe: st.gewinn < 0 ? "rot" : "gruen",
+    farbe: st.gewinn === null ? "grau" : st.gewinn < 0 ? "rot" : "gruen",
   });
 
   // 04.09.2026 — RÈGLE (2) DE WILFRID, relevé C-14 : « une carte par Abteilung

@@ -123,7 +123,7 @@ export default function WirtschaftCockpit({ ctx }) {
     //  repli décidait quand même) valait 1/30 de mois, soit un jour : on
     //  nomme les quatre cas, et le repli reste le jour.
     // ============================================================
-    const monate = ctx.periode === "jahr" ? 12 : ctx.periode === "monat" ? 1
+    const monate = ctx.periode === "jahr" ? 12 : ctx.periode === "quartal" ? 3 : ctx.periode === "monat" ? 1   // G16
       : ctx.periode === "woche" ? 12 / 52 : 1 / 30;
     // Regel 3 : des Verwaltungskosten RÉELS déjà saisis font taire la Pauschale.
     const echte = (ctx.st.alleKosten || []).some((k) => k && k.kategorie === "verwaltung" && !k.pauschalisiert);

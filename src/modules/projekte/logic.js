@@ -106,7 +106,16 @@ const imZeitraum = (iso, zeitraum) => {
 
 /** LE IST — tout ce que le plan sait du projet, classé par période.
  *  Zéro double saisie : weekEinsaetze est la seule source. */
-export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
+export function projektIst({ weeks = [], projekt, katalogKunde = {}, bis = null, einsaetzeJeWoche = null } = {}) {
+  // K4-Lücke G23 (Audit 25 #2) : le IST, c'est ce qui a été LIVRÉ — donc
+  // jusqu'à aujourd'hui (`bis`, jour ISO de Berlin) et pas au-delà. Une
+  // Schicht de juin 2027 entrait en « Verbraucht », dans les candidats
+  // Nachtrag et dans le PDF client. Le futur planifié reste visible, à part,
+  // sous son nom : `planVorschau`. `bis` absent = l'ancien comptage, entier.
+  // K4-Lücke G26 (Audit 25 #5) : `einsaetzeJeWoche` (Map semaine → Einsätze)
+  // laisse la liste des projets dérouler `weekEinsaetze` UNE fois par semaine.
+  const grenze = bis ? String(bis).slice(0, 10) : null;
+  const planVorschau = { schichten: 0, stunden: 0, verbraucht: 0 };
   const stunden = {};            // code -> h (prestations comptées)
   const material = {};           // name -> menge (du plan, blocs du projet)
   const ausfaelle = [];          // « ça coupe toujours » — chaque Ausfall, candidat
@@ -131,13 +140,20 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
   for (const w of weeks || []) {
     if (!w || !w.blocks) continue;
     const bloeckeImProjekt = new Set();
-    for (const e of weekEinsaetze(w)) {
+    for (const e of (einsaetzeJeWoche && einsaetzeJeWoche.get(w)) || weekEinsaetze(w)) {
       if (!gehoertZuProjekt(projekt, e)) continue;
       const d = dayDate(w.monday, e.tag);
       const iso = d ? isoDay(d) : null;
       const code = fnCode(e.funktion);
       const h = R2((e.net || 0) / 60);
       const istAusfall = /Ausfall/.test((e.wirk && e.wirk.label) || "");
+      if (grenze && iso && iso > grenze) {   // G23 : pas encore livré — Plan-Vorschau
+        if (!istAusfall && e.wirk && (e.wirk.zaehlt || e.unbestaetigt)) {
+          planVorschau.schichten++; planVorschau.stunden = R2(planVorschau.stunden + h);
+          planVorschau.verbraucht = R2(planVorschau.verbraucht + R2(h * preisVon(projekt, katalogKunde, code)));
+        }
+        continue;
+      }
       bloeckeImProjekt.add(e.block);
 
       if (istAusfall) {
@@ -211,6 +227,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
         // et c'est le jugement qui était incomplet.
         const tagStatus = clean((b.days && b.days[m.tag ?? 0] && b.days[m.tag ?? 0].status) || "");
         if (keinMaterialAusgang(tagStatus)) continue;
+        if (grenze) { const md = dayDate(w.monday, m.tag ?? 0); if (md && isoDay(md) > grenze) continue; }   // G23 : matériel d'un jour à venir — pas encore sorti
         // JOSAN-P1-030 — l'unité était ignorée : 400 Meter + 2 Rolle donnaient
         // « 402 » sous une étiquette « Stück » codée en dur, dans un PDF envoyé
         // au client. On agrège désormais par nom ET unité — additionner des
@@ -233,7 +250,7 @@ export function projektIst({ weeks = [], projekt, katalogKunde = {} } = {}) {
   const fertig = (map) => [...map.values()]
     .map((p) => ({ ...p, baustellen: [...p.baustellen.values()] }))
     .sort((a, b) => String(a.ordnung || a.key).localeCompare(String(b.ordnung || b.key)));
-  return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht, ohnePreisStunden,
+  return { stunden, material, ausfaelle, ausserhalb, schichten, gesamtStunden, verbraucht, ohnePreisStunden, planVorschau, bis: grenze,
     perioden: { kw: fertig(kw), monat: fertig(monat), jahr: fertig(jahr) } };
 }
 
@@ -325,6 +342,26 @@ export function budgetStand(projekt, ist, nachtraege = []) {
     ohnePreis, ohnePreisStunden: R2(ohnePreisStunden),
     stufe: ohnePreis && gesamt > 0 ? "ohne_preis"
       : quote == null ? "offen" : quote >= 1 ? "ueber" : quote >= 0.8 ? "warnung" : "ok" };
+}
+
+/** K4-Lücke G26 (Audit 25 #5) — LA LISTE DES PROJETS, EN UNE PASSE.
+ *  La carte de chaque projet rejouait `projektIst` (donc `weekEinsaetze` sur
+ *  TOUTES les semaines) à chaque rendu, frappe du registre comprise :
+ *  ≈ 0,7 s par rendu mesuré par l'audit, ≈ 8 s dans le cas lourd. Ici, les
+ *  Einsätze d'une semaine se déroulent une fois pour tous les projets ;
+ *  l'écran garde le résultat sous `useMemo`. Même Ist, même cadre que la
+ *  vue ouverte (n°109(a), n°114) : id → { ist, stand }. */
+export function projektListeIst({ weeks = [], projekte = [], kataloge = {}, nachtraege = [], bis = null } = {}) {
+  const einsaetzeJeWoche = new Map();
+  for (const w of weeks || []) if (w && w.blocks) einsaetzeJeWoche.set(w, weekEinsaetze(w));
+  const out = new Map();
+  for (const p of projekte || []) {
+    if (!p) continue;
+    const kat = (kataloge || {})[p.kunde] || {};
+    const ist = mitIstKorrektur(projektIst({ weeks, projekt: p, katalogKunde: kat, bis, einsaetzeJeWoche }), p, kat);
+    out.set(p.id, { ist, stand: budgetStand(p, ist, (nachtraege || []).filter((n) => n && n.projektId === p.id)) });
+  }
+  return out;
 }
 
 /** LES CANDIDATS — la machine détecte, l'homme décide (règle n°34).

@@ -5,7 +5,7 @@
 //  mit Betrag und Grund), changements de statut, Kataloge. Soll commandé
 //  contre Ist exécuté : `projekte/logic.js#projektIst` et `budgetStand`.
 // ============================================================
-import { projektIst, budgetStand } from "../../projekte/logic.js";
+import { projektIst, budgetStand } from "../../projekte/logic.js"; import { berlinTag } from "../../../lib/dates.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, imZeitraum, euro, rund2,
@@ -46,7 +46,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     const meineNt = nachtraege.filter((n) => n.projektId === p.id);
     const ntImZ = meineNt.filter((n) => imZeitraum(dat(n, "ts", "createdAt", "datum"), spanne));
     let ist;
-    try { ist = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} }); } catch { ist = null; }
+    try { ist = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {}, bis: berlinTag(jetzt) }); } catch { ist = null; }   // K4-Lücke G23 : « geleistete Stunden » = jusqu'au jour du livre
     const budget = budgetStand(p, ist, meineNt);
     const aktivImZ = ntImZ.length || imZeitraum(dat(p, "ts", "createdAt"), spanne) || (ist && Array.isArray(ist.schichten) && ist.schichten.some((s) => imZeitraum(s.datum || (s.date && s.date.toISOString ? s.date.toISOString() : ""), spanne)));
     if (!aktivImZ && !/laufend|aktiv|offen/i.test(String(p.status || "laufend"))) continue;

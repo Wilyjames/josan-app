@@ -19,7 +19,7 @@ import { useQuery } from "@tanstack/react-query";
 // règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
 // serait le défaut qu'elle vient de fermer, une marche plus haut.
 import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js"; import { berlinZeit } from "../../../lib/dates.js";
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -302,7 +302,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       lohn: { summe: lohn, mitarbeiter: (mitarbeiter || []).length, stunden: [...stundenJeName.values()].reduce((s, m) => s + m, 0) / 60 },
       ln: { offen: lnBil.ohneLn, gesamt: lnBil.gesamt, abgelehnt: lnBil.abgelehnt },
       material: { positionen: matK.positionen, radar: matK.radar, nachbestellen: matK.nachbestellen },
-      statistiker: { gewinn: kennzahlen.gewinn, plus, minus, ohneErloes },
+      statistiker: { gewinn: jahr && jahr.lohnFehlt ? null : kennzahlen.gewinn, plus, minus, ohneErloes },   // K4-Lücke G15 : sans Lohn, pas de Gewinn
     });
 
     // ============================================================
@@ -344,7 +344,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     });
 
     return {
-      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler, lohnFehlt: !!(jahr && jahr.lohnFehlt),
+      kennzahlen, kacheln, stundenJeName, fuelModus, welt, geldFehler, lohnFehlt: !!(jahr && jahr.lohnFehlt), ohneSatz: (jahr && jahr.ohneSatz) || 0, lohnStand: jahr && jahr.ausAgregat ? jahr.agregatTs || null : null,
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -445,7 +445,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   //  c'est qu'elles ne chiffrent plus ce qui n'a pas ete lu.
   // ------------------------------------------------------------
   const geldStumm = !!zahlen.geldFehler;
-  const geld = (wert) => (geldStumm ? tt("nicht gemessen") : euro(wert));
+  const geld = (wert) => (geldStumm ? tt("nicht gemessen") : euro(wert)); const lohnStumm = geldStumm || !!zahlen.lohnFehlt; const geldMitLohn = (wert) => (lohnStumm ? tt("nicht gemessen") : euro(wert));   // K4-Lücke G15 (Audit 27 #2) : Kosten, Gewinn, Marge sans Lohn ne sont pas mesurés
   // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
   // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
   const dash = useMemo(() => mitarbeiterDashboard({
@@ -510,8 +510,8 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           <span className="grow" />
           {/* Une marge calculee sur des zeros non mesures est un chiffre faux :
               la pastille se tait au lieu d'annoncer 0 %. */}
-          {!geldStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}
-          {geldStumm && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt("nicht gemessen")}</span>}
+          {!lohnStumm && k.marge != null && <span className={"kf-chip " + (k.gewinn >= 0 ? "gruen" : "rot")}>{tt("Marge")} {String(k.marge).replace(".", ",")}%</span>}{!lohnStumm && zahlen.ohneSatz > 0 && <span className="kf-chip orange" data-anker="koordination.gf.ohne-lohnsatz" title={tt("Ihre Stunden zählen mit 0 € — Kosten zu niedrig, Gewinn und Marge zu hoch.")}>{zahlen.ohneSatz} {tt("MA ohne Lohnsatz")}</span>}
+          {lohnStumm && <span className="kf-chip" data-anker="koordination.gf.geld-nicht-gemessen">{tt(geldStumm ? "nicht gemessen" : "Lohn nicht gemessen")}</span>}
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Alle Abteilungen auf einen Blick. Geld: laufendes Jahr, dieselbe Rechnung wie die Statistik (Jahr) — Gewinn = Erlöse − alle Kosten.")}</div>
@@ -523,16 +523,16 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
               et C.red, et elles ont leur pendant sombre. */}
           <div className="kf-lt-betraege koo-betraege">
             <div className="kf-lt-b frei"><span className="lbl">{tt("Erlöse")}</span><b>{geld(k.erloese)}</b></div>
-            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{geld(k.kostenGesamt)}</b></div>
+            <div className="kf-lt-b"><span className="lbl">{tt("Kosten gesamt")}</span><b>{geldMitLohn(k.kostenGesamt)}</b></div>
             <div className="kf-lt-b"><span className="lbl">{tt("Gewinn")}</span>
-              <b className={"koo-zahl" + (geldStumm ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{geld(k.gewinn)}</b></div>
+              <b className={"koo-zahl" + (lohnStumm ? "" : (k.gewinn >= 0 ? " pos" : " neg"))}>{geldMitLohn(k.gewinn)}</b></div>
           </div>
           {k.posten.length > 0 && (
             <div className="kf-lt-betraege koo-betraege">
               {/* 03.09.2026 · K-1677 — la pastille est COLLÉE au poste
                   Kraftstoff, le seul des quatre qui soit une estimation
                   répartie dans le temps par une règle qu'on peut nommer. */}
-              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{p.key === "lohn" && zahlen.lohnFehlt ? tt("nicht gemessen") : geld(p.betrag)}</b>
+              {k.posten.map((p) => <div key={p.key} className="kf-lt-b"><span className="lbl">{tt(p.label)}</span><b>{p.key === "lohn" && zahlen.lohnFehlt ? tt("nicht gemessen") : geld(p.betrag)}</b>{p.key === "lohn" && zahlen.lohnStand && <span className="fns" data-anker="koordination.gf.lohn-stand">{tt("abgelegt")} {berlinZeit(zahlen.lohnStand)}</span>}
                 {p.key === "kraftstoff" && <KraftstoffModusPastille fuelModus={zahlen.fuelModus} />}</div>)}
             </div>
           )}

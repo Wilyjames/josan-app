@@ -28,13 +28,13 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } from "../lohnkosten.js"; import { rentabilitaetGesamt, lohnDatenFehlenIn, mitFirmenSeaue, mitLohnAgregat, lohnOhneSatz } from "../firmenkosten.js"; import { useFirmenQuellen } from "../firmenQuellen.js"; import { DEFIZIT_SEL } from "../wirtschaft.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
 import { monatsWache, statistikRepository } from "../repository.js";
 import {
-  PERIODEN, datevLohnZiel, periodeLabel, periodenKey, periodenTitel, inPeriode,
+  PERIODEN, datevLohnZiel, periodeLabel, periodenKey, periodenTitel, inPeriode, periodenFenster,
   // S76, bord (3) : la periode choisie se souvient (sessionStorage).
   periodeLesen, periodeSchreiben,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
@@ -50,7 +50,7 @@ import {
   wirkungFuer, wirkungMeta, kostenmodell,
   // n°88 : le CSV se fabrique dans le moteur, testable, et se télécharge par
   // le même chemin que le DATEV (BOM UTF-8).
-  rentabilitaetCsv, seauExportZeilen,
+  rentabilitaetCsv, seauExportZeilen, rentabilitaetExportSicht,
   kostenQuelleLabel,
   // 03.09.2026 · K-1677 (vague de rejeu) — le mot du régime a UN domicile :
   // le moteur. Cet écran ne le recopie plus, il le lit (et le re-exporte
@@ -196,7 +196,7 @@ function verschiebe(anker, periode, richtung) {
   const d = new Date(anker);
   if (periode === "tag") d.setDate(d.getDate() + richtung);
   else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung);
-  else if (periode === "monat") {
+  else if (periode === "monat" || periode === "quartal") {   // K4-Lücke G16 : un pas de Quartal = trois mois
     // ============================================================
     //  BUGS-947 · JOSAN-V2-L17 (C-SUR) — LE 31 SAUTAIT UN MOIS, OU NE
     //  BOUGEAIT PAS.
@@ -214,7 +214,7 @@ function verschiebe(anker, periode, richtung) {
     //  n'emporte aucune information ici.
     // ============================================================
     d.setDate(1);
-    d.setMonth(d.getMonth() + richtung);
+    d.setMonth(d.getMonth() + richtung * (periode === "quartal" ? 3 : 1));
   } else {
     // Même piège, un cran plus haut : le 29 février d'une année bissextile
     // devient le 1er mars l'année suivante. L'ancre ne nomme qu'une année.
@@ -964,7 +964,7 @@ export function RentabilitaetTab({ ctx, goto }) {
   // Trois etats, pas deux : on calcule soi-meme (rien a dire) ; on lit un
   // agregat depose par qui a les taux (on le dit, avec sa date) ; on n'a ni
   // l'un ni l'autre, et alors seulement la colonne se tait.
-  const lohnUnbekannt = lohnDatenFehlen && !ausAgregat;
+  const lohnUnbekannt = lohnDatenFehlen && !ausAgregat; const ohneSatz = useMemo(() => (lohnDatenFehlen ? 0 : lohnOhneSatz(geld, { periode: ctx.periode, anker: ctx.anker })), [lohnDatenFehlen, geld, ctx.periode, ctx.anker]); const sicht = rentabilitaetExportSicht(res, { lohnUnbekannt, ohneSatz });   // K4-Lücke G15 : un Lohn inconnu n'est pas 0 € dans les exports
   const { periode, anker, setPeriode, setAnker, sortBy, setSortBy } = ctx;
   // 03.09.2026 · K-1677 — la colonne Kraftstoff dit désormais SOUS QUELLE
   // RÈGLE ses euros ont été datés (voir l'en-tête de `kraftstoffModusInfo`).
@@ -985,7 +985,7 @@ export function RentabilitaetTab({ ctx, goto }) {
   // n°88 : le fichier passe par le MÊME chemin que le DATEV — BOM UTF-8
   // compris. Deux exports du même module ne peuvent pas avoir deux formats.
   const csv = () => {
-    csvDownload(rentabilitaetCsv(res), `Josan_Rentabilitaet_${res.ankerKey}.csv`);
+    csvDownload(rentabilitaetCsv(sicht.res, { hinweis: sicht.hinweis }), `Josan_Rentabilitaet_${res.ankerKey}.csv`);
     ctx.toast && ctx.toast(tt("CSV exportiert"));
   };
 
@@ -1004,15 +1004,15 @@ export function RentabilitaetTab({ ctx, goto }) {
   // La colonne porte désormais le nom du poste, celui de l'aide juste au-dessus.
   const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), tt("Lohn"), tt("Kraftstoff"),
     tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
-  const summeRow = res.summe;
+  const summeRow = sicht.res.summe; const exU = (v) => (v == null ? tt("unbekannt") : exEuro(v));   // G15
   // R3.3 : les seaux « ohne Baustelle » sont dans la Summe — PDF et Excel les portent en lignes, comme le CSV.
-  const exportZeilen = [...res.zeilen, ...seauExportZeilen(res)];
-  const resExport = { ...res, zeilen: exportZeilen };
+  const exportZeilen = [...sicht.res.zeilen, ...seauExportZeilen(res)];
+  const resExport = { ...sicht.res, zeilen: exportZeilen };
   const anzahlBaustellen = res.zeilen.length;
   const kpis = () => [
     { label: tt("Erlös"), wert: exEuro(summeRow.erloes) },
-    { label: tt("Kosten"), wert: exEuro(summeRow.kosten) },
-    { label: tt("Gewinn"), wert: exEuro(summeRow.gewinn), farbe: summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
+    { label: tt("Kosten"), wert: exU(summeRow.kosten) },
+    { label: tt("Gewinn"), wert: exU(summeRow.gewinn), farbe: summeRow.gewinn == null ? FARBEN.amber : summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
       sub: summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}` },
     { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
       farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
@@ -1120,16 +1120,16 @@ export function RentabilitaetTab({ ctx, goto }) {
             // VÉRIFIER le tableau.
             ausrichtung: ["l", "l", "r", "r", "r", "r", "r", "r", "r", "r", "r", "r"],
             zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "—", exEuro(r.erloes),
-              exEuro(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.unterkunft || 0), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
-              exEuro(r.kosten), `${r.gewinn >= 0 ? "▲ " : "▼ "}${exEuro(r.gewinn)}`,
+              exU(r.lohn), exEuro(r.kraftstoff), exEuro(r.material), exEuro(r.unterkunft || 0), exEuro(r.sonstige), exEuro(r.pauschalUmlage),
+              exU(r.kosten), `${r.gewinn == null ? "" : r.gewinn >= 0 ? "▲ " : "▼ "}${exU(r.gewinn)}`,
               prozent(r.marge)]),
-            summe: [tt("Summe"), "", exEuro(summeRow.erloes), exEuro(summeRow.lohn),
+            summe: [tt("Summe"), "", exEuro(summeRow.erloes), exU(summeRow.lohn),
               exEuro(summeRow.kraftstoff), exEuro(summeRow.material),
               exEuro(summeRow.unterkunft || 0), exEuro(summeRow.sonstige), exEuro(summeRow.pauschalUmlage),
-              exEuro(summeRow.kosten), exEuro(summeRow.gewinn),
+              exU(summeRow.kosten), exU(summeRow.gewinn),
               prozent(summeRow.marge)],
           }),
-          pauschalHinweis ? textBlock(pauschalHinweis, "hinweis") : null,
+          pauschalHinweis ? textBlock(pauschalHinweis, "hinweis") : null, sicht.hinweis ? textBlock(tt(sicht.hinweis), "hinweis") : null,
         ],
       });
       await erzeugePremiumPdf(dok);
@@ -1140,7 +1140,7 @@ export function RentabilitaetTab({ ctx, goto }) {
   const excel = async () => {
     const res = resExport;   // R3.3 : lignes = chantiers + seaux
     try {
-      const untertitelEx = untertitel + " · " + erstelltVonZeile(ctx.drole).join(": ");
+      const untertitelEx = untertitel + " · " + erstelltVonZeile(ctx.drole).join(": ") + (sicht.hinweis ? " · " + tt(sicht.hinweis) : "");   // G15
       await erzeugePremiumExcel({
         titel: tt("Rentabilität je Baustelle"), untertitel: untertitelEx,
         dateiname: dateiName("Rentabilitaet", "xlsx", res.ankerKey),
@@ -1173,8 +1173,8 @@ export function RentabilitaetTab({ ctx, goto }) {
     if (periode === "tag") { const i = iso(d); return { von: i, bis: i }; }
     if (periode === "woche") { const m = new Date(d); m.setDate(m.getDate() - ((m.getDay() + 6) % 7));
       const s = new Date(m); s.setDate(m.getDate() + 6); return { von: iso(m), bis: iso(s) }; }
-    if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)) };
-    return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
+    if (periode === "quartal") return periodenFenster(periode, d);   // G16
+    if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)) }; return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
   };
   // 27.10.2026 — Inhaber-QCM « Verdienst € je Person nur master / chefin /
   // lohn » : ce fichier porte le Bruttolohn de CHAQUE Mitarbeiter nommé. Le

@@ -62,7 +62,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   const tage = new Set(tageDerPeriode(periode, anker));
   const drin = (iso) => tage.has(String(iso || "").slice(0, 10));
   const monate = [...new Set([...tage].map((t) => t.slice(0, 7)))];
-  const ganzeMonate = periode === "monat" || periode === "jahr";
+  const ganzeMonate = periode === "monat" || periode === "quartal" || periode === "jahr";   // G16 : un trimestre, ce sont trois mois entiers
 
   const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker) }).summe) : 0;
 
@@ -168,6 +168,22 @@ export function lohnDatenFehlenIn(geld, res) {
   return lohnWerte.length > 0 && lohnWerte.every((v) => !(+v > 0)) && (res && res.zeilen ? res.zeilen.length : 0) > 0;
 }
 
+/** K4-Lücke G15 (Audit 27 #4) — `lohnDatenFehlenIn` ne voit que le cas où
+ *  TOUS les taux manquent. Quand une partie seulement des hommes n'a pas de
+ *  taux, leurs heures valent 0 € sans un mot, et Gewinn et Marge sont trop
+ *  hauts. On compte les PERSONNES (jamais leurs noms à l'écran) qui ont des
+ *  heures payées dans la période et aucun taux ce jour-là. */
+export function lohnOhneSatz(geld, { periode = "jahr", anker = new Date() } = {}) {
+  const net = (geld && geld.netBy) || {}, rate = (geld && geld.rateBy) || {};
+  const personen = new Set();
+  for (const e of (geld && geld.all) || []) {
+    if (!e || !(+net[e.id] > 0) || +rate[e.id] > 0) continue;
+    if (!inPeriode(e.date || e.datum, periode, anker)) continue;
+    personen.add(namensSchluessel(e.name));
+  }
+  return personen.size;
+}
+
 /** Les seaux de l'entreprise posés sur un résultat. `quellen` absent (pas
  *  encore lu) ou taux absents : aucun seau de paie calculé ici, et
  *  `lohnSeaue` reste null — le dépôt n'emporte jamais un seau incomplet. */
@@ -240,7 +256,8 @@ export function ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate = null, 
   const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
   const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh); const lk = mitLohnAgregat({ geld, res: roh, lohnDatenFehlen }, lohnAgregate);   // 27.10.2026 · Smoke R3 : sans taux, l'agrégat déposé — la règle de la Statistik
   const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker });
-  return { geld, res, lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };
+  return { geld, res, lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat, agregatTs: lk.agregatTs || null,
+    ohneSatz: lohnDatenFehlen ? 0 : lohnOhneSatz(geld, { periode, anker }) };   // G15 : « x MA ohne Lohnsatz »
 }
 
 /** R3.3 — POUR LES ÉCRANS QUI N'AFFICHENT QUE LE GEWINN (Cockpit « Gewinn /

@@ -51,12 +51,16 @@ export const eur2 = (cents) => cents / 100;
 // nom-ci reste, parce que seize appelants du module le lisent.
 import { rund2 } from "../../lib/format.js";
 export { rund2 };
+import { berlinTag } from "../../lib/dates.js";
 
 // ============================================================
 //  1) PeriodSwitch — Tag / Woche / Monat / Jahr (PLAN-V2 §1.6)
 //     Miroir des helpers du Bericht Kraftstoff (semaine ISO).
 // ============================================================
-export const PERIODEN = ["tag", "woche", "monat", "jahr"];
+// K4-Lücke G16 (Audit 27 #1) : le QUARTAL — Erlöse, Kosten, Gewinn d'un Q1–Q4
+// sans additionner trois mois à la main (USt-Voranmeldung, banque). Clé
+// « AAAA-Qn », fenêtre du premier jour du trimestre au dernier.
+export const PERIODEN = ["tag", "woche", "monat", "quartal", "jahr"];
 
 // 04.09.2026 · S76, bord (3) — LA PERIODE CHOISIE NE SURVIVAIT PAS A UN F5.
 // Le Statistiker basculait « Jahr » → « Woche », rechargeait l'ecran, et
@@ -95,6 +99,7 @@ export function periodeLabel(p) {
     case "tag":   return "Tag";
     case "woche": return "Woche";
     case "monat": return "Monat";
+    case "quartal": return "Quartal";
     case "jahr":  return "Jahr";
     default:      return p || "—";
   }
@@ -109,8 +114,22 @@ function kwJahr(d) {
 }
 
 /** Clé de regroupement triable pour une période (accepte Date ou ISO). */
-const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typeof iso !== "string") return periodenKeyRoh(iso, periode); const k = periode + "\u0001" + iso; let r = PK_PUFFER.get(k); if (r === undefined) { r = periodenKeyRoh(iso, periode); if (PK_PUFFER.size >= 20000) PK_PUFFER.clear(); PK_PUFFER.set(k, r); } return r; } function periodenKeyRoh(iso, periode) {   // R3.3 P5b : profil Staging (cockpit) — statistik/logic.js:112 232 ms ; la même date ISO et la même période rendent la même clé
-  const d = iso instanceof Date ? iso : new Date(iso);
+const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typeof iso !== "string") return periodenKeyRoh(iso, periode); const k = periode + "\u0001" + iso; let r = PK_PUFFER.get(k); if (r === undefined) { r = periodenKeyRoh(iso, periode); if (PK_PUFFER.size >= 20000) PK_PUFFER.clear(); PK_PUFFER.set(k, r); } return r; } // K4-Lücke G16 (Audit 27 #3) — LES BORNES SE LISENT À BERLIN, pas dans le
+// fuseau de l'appareil. `new Date("2026-01-01")` est minuit UTC : à New York,
+// c'est le 31.12.2025, et l'année 2026 perdait son premier jour ; un horodatage
+// « 2026-03-31T23:30Z » (01:30 le 1er avril à Berlin) tombait en mars sous UTC.
+// Un jour ISO nu est un jour du calendrier ; un horodatage devient le jour de
+// Berlin (`berlinTag`, la règle de lib/smart/bilanzWoche.js). Une Date passée
+// telle quelle garde son sens d'hier. Sous TZ=Europe/Berlin, rien ne bouge.
+const TAG_NUR = /^(\d{4})-(\d{2})-(\d{2})$/;
+function periodenDatum(iso) {
+  if (iso instanceof Date || typeof iso !== "string") return new Date(iso);
+  const tag = TAG_NUR.test(iso) ? iso : (/^\d{4}-\d{2}-\d{2}T/.test(iso) ? berlinTag(iso) : "");
+  const m = TAG_NUR.exec(tag);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(iso);
+}
+function periodenKeyRoh(iso, periode) {   // R3.3 P5b : profil Staging (cockpit) — statistik/logic.js:112 232 ms ; la même date ISO et la même période rendent la même clé
+  const d = iso instanceof Date ? iso : periodenDatum(iso);
   if (iso == null || isNaN(d)) return null;
   if (periode === "tag") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
   if (periode === "woche") {
@@ -122,6 +141,7 @@ const PK_PUFFER = new Map(); export function periodenKey(iso, periode) { if (typ
     return `${kwJahr(d)}-W${p2(kw)}`;
   }
   if (periode === "monat") return `${d.getFullYear()}-${p2(d.getMonth() + 1)}`;
+  if (periode === "quartal") return `${d.getFullYear()}-Q${Math.floor(d.getMonth() / 3) + 1}`;
   return String(d.getFullYear());
 }
 
@@ -133,12 +153,13 @@ export function periodenTitel(key, periode) {
     const [y, m] = key.split("-").map(Number);
     return new Date(y, m - 1, 1).toLocaleDateString(activeLocale(), { month: "long", year: "numeric" });
   }
+  if (periode === "quartal") { const [y, q] = key.split("-Q"); return `Q${q}/${y}`; }
   return key;
 }
 
 /** 27.10.2026 R3.3 : la fenêtre {von, bis} (ISO local) de la période ancrée. */
 export function periodenFenster(periode, ankerIso) {
-  const d = new Date(ankerIso);
+  const d = periodenDatum(ankerIso);
   if (ankerIso == null || isNaN(d)) return null;
   const iso = (x) => `${x.getFullYear()}-${p2(x.getMonth() + 1)}-${p2(x.getDate())}`;
   if (periode === "tag") { const i = iso(d); return { von: i, bis: i }; }
@@ -148,6 +169,8 @@ export function periodenFenster(periode, ankerIso) {
     return { von: iso(m), bis: iso(s) };
   }
   if (periode === "monat") return { von: iso(new Date(d.getFullYear(), d.getMonth(), 1, 12)), bis: iso(new Date(d.getFullYear(), d.getMonth() + 1, 0, 12)) };
+  if (periode === "quartal") { const q0 = d.getMonth() - (d.getMonth() % 3);
+    return { von: iso(new Date(d.getFullYear(), q0, 1, 12)), bis: iso(new Date(d.getFullYear(), q0 + 3, 0, 12)) }; }
   return { von: `${d.getFullYear()}-01-01`, bis: `${d.getFullYear()}-12-31` };
 }
 
@@ -1657,11 +1680,36 @@ export function seauExportZeilen(res) {
       pauschalUmlage: 0, kosten: b, gewinn: -b, marge: null };
   });
 }
-/** Le CSV de la Rentabilität — mêmes colonnes que l'écran, total compris. */
-export function rentabilitaetCsv(res) {
+// ============================================================
+//  K4-Lücke G15 (Audit 23 #3, 27 #2/#4) — UN LOHN INCONNU N'EST PAS ZÉRO.
+//  L'écran disait « ? » et « * » ; CSV, PDF et Excel écrivaient Lohn 0,00 €
+//  et une marge trop haute de toute la masse salariale, sans un mot. La vue
+//  d'export laisse vides Lohn, Kosten, Gewinn et Marge là où le Lohn manque
+//  (toute la période, ou les chantiers sans agrégat déposé), le total aussi
+//  dès qu'une ligne manque, et porte le motif en toutes lettres. Aucune
+//  donnée ne change : seul ce que le fichier affirme.
+// ============================================================
+export function rentabilitaetExportSicht(res, { lohnUnbekannt = false, ohneSatz = 0 } = {}) {
+  if (!res) return { res, hinweis: null, lohnUnbekannt: false };
+  const leer = { lohn: null, kosten: null, gewinn: null, marge: null, lohnUnbekannt: true };
+  const betroffen = (res.zeilen || []).filter((z) => z && (lohnUnbekannt || z.lohnFehlt));
+  const zeilen = (res.zeilen || []).map((z) => (z && (lohnUnbekannt || z.lohnFehlt) ? { ...z, ...leer } : z));
+  const summe = betroffen.length && res.summe ? { ...res.summe, ...leer } : res.summe;
+  const teile = [];
+  if (lohnUnbekannt) teile.push("Lohn unbekannt: Für diesen Zeitraum liegen keine Lohnkosten vor. Lohn, Kosten, Gewinn und Marge bleiben leer — ohne Lohn wären Gewinn und Marge zu hoch.");
+  else if (betroffen.length) teile.push(`Lohn unbekannt für ${betroffen.length} Baustelle(n): ${betroffen.map((z) => z.baustelle).join(", ")}. Dort und in der Summe bleiben Lohn, Kosten, Gewinn und Marge leer.`);
+  if (!lohnUnbekannt && +ohneSatz > 0) teile.push(`${+ohneSatz} Mitarbeiter ohne Lohnsatz: Ihre Stunden zählen mit 0 € — Lohn und Kosten sind zu niedrig, Gewinn und Marge zu hoch.`);
+  return { res: { ...res, zeilen, summe }, hinweis: teile.length ? teile.join(" ") : null,
+    lohnUnbekannt: betroffen.length > 0 };
+}
+
+/** Le CSV de la Rentabilität — mêmes colonnes que l'écran, total compris.
+ *  G15 : une ligne `lohnUnbekannt` écrit « unbekannt » au Lohn et laisse
+ *  Kosten, Gewinn et Marge vides ; `hinweis` ferme le fichier en clair. */
+export function rentabilitaetCsv(res, { hinweis = null } = {}) {
   const kopf = ["Baustelle", "Kunde", "Erloes", "Lohn", "Kraftstoff", "Material",
     "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"];
-  const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohn, r.kraftstoff,
+  const zeile = (r, name) => [name, r.kunde || "", r.erloes, r.lohnUnbekannt ? "unbekannt" : r.lohn, r.kraftstoff,
     r.material, r.unterkunft || 0, r.sonstige, r.pauschalUmlage, r.kosten, r.gewinn,
     r.marge == null ? "" : r.marge].map(csvFeld).join(";");
   const zeilen = (res && res.zeilen ? res.zeilen : []).map((r) => zeile(r, r.baustelle));
@@ -1672,7 +1720,8 @@ export function rentabilitaetCsv(res) {
       z.kosten, z.gewinn, ""].map(csvFeld).join(";"));
   // La somme du fichier est celle de l'écran — sinon l'export ne se vérifie pas.
   const summe = res && res.summe ? [zeile({ ...res.summe, kunde: "" }, "Summe")] : [];
-  return [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe].join("\r\n") + "\r\n";
+  const fuss = hinweis ? [["Hinweis", hinweis].map(csvFeld).join(";")] : [];
+  return [kopf.join(";"), ...zeilen, ...seauZeilen, ...summe, ...fuss].join("\r\n") + "\r\n";
 }
 
 export function defizitAnalyse(row, alle = []) {

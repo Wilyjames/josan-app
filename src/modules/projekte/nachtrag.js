@@ -252,6 +252,25 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
   };
 }
 
+/** K4-Lücke G22 (Audit 25 #1) — LA MARGE ACQUISE D'UN PROJET OUVERT.
+ *  L'écran passait `projekt.erloes` (aucun champ ne le saisit : toujours 0)
+ *  comme recette acquise, et le CADRE (budget + avenants accordés) comme
+ *  budget d'origine : « Marge gesichert » = avenants accordés − consommé,
+ *  rouge sur tout projet sans avenant accordé (1000 € de budget, 800 €
+ *  consommés → −800 €), et les avenants comptaient deux fois dans le cadre.
+ *  Recette acquise = commande (budget d'origine, ou `erloes` s'il est posé)
+ *  + avenants accordés — `forecast` ajoute lui-même les avenants. */
+export function projektForecast({ projekt, stand, nachtraege = [] } = {}) {
+  const basisCt = Math.round(((stand && stand.basis) || 0) * 100);
+  const erloesCt = Math.round((+(projekt && projekt.erloes) || 0) * 100);
+  return forecast({
+    budgetCt: basisCt,
+    istKostenCt: Math.round(((stand && stand.verbraucht) || 0) * 100),
+    erloesGesichertCt: erloesCt > 0 ? erloesCt : basisCt,
+    nachtraege: (nachtraege || []).map((n) => ({ status: n.status, betragCt: betragCtVon(n) })),
+  });
+}
+
 /** La vue d'ensemble d'une Baustelle : ce qui est acquis, ce qui est
  *  encore en jeu, et ce qui dort en Entwurf depuis trop longtemps. */
 export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbTagen = 14 } = {}) {

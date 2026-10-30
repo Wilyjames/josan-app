@@ -17,15 +17,15 @@ import { tt } from "../../../i18n.js";
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
 import { euro, prozent, stunden } from "../../../lib/format.js";
 import { FUNKTIONEN, weekEinsaetze } from "../../../lib/woche.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { dayDate, isoDay, berlinTag } from "../../../lib/dates.js";
 import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe } from "../logic.js";
+} from "../logic.js"; import { zahlDe, projektListeIst } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
+import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, projektForecast, nachtragErkennen } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
@@ -163,7 +163,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   }) });
   const projekte = useMemo(() => (q.data && q.data.projekte) || [], [q.data]);
   const nachtraege = useMemo(() => (q.data && q.data.nachtraege) || [], [q.data]);
-  const kataloge = useMemo(() => (q.data && q.data.kataloge) || {}, [q.data]);
+  const kataloge = useMemo(() => (q.data && q.data.kataloge) || {}, [q.data]); const heuteBerlin = berlinTag(new Date());   // K4-Lücke G23 : le Ist s'arrête au jour de Berlin
 
   const [offenId, setOffenId] = useState(null);
   const [ansicht, setAnsicht] = useState("kw");
@@ -185,8 +185,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
   const projekt = projekte.find((p) => p.id === offenId) || null;
   const katalog = useMemo(() => projekt ? (kataloge[projekt.kunde] || {}) : {}, [projekt, kataloge]);
-  const planIst = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog }) : null,
-    [weeks, projekt, katalog]);
+  const planIst = useMemo(() => projekt ? projektIst({ weeks, projekt, katalogKunde: katalog, bis: heuteBerlin }) : null,
+    [weeks, projekt, katalog, heuteBerlin]); const listeIst = useMemo(() => projektListeIst({ weeks, projekte, kataloge, nachtraege, bis: heuteBerlin }), [weeks, projekte, kataloge, nachtraege, heuteBerlin]);   // K4-Lücke G26 : la liste, une fois par donnée — plus à chaque frappe
   // n°109 : le plan propose, la réalité corrige — tout ce qui chiffre
   // (budget, candidats, en-têtes) suit la valeur CORRIGÉE.
   const ist = useMemo(() => planIst ? mitIstKorrektur(planIst, projekt, katalog) : null,
@@ -439,7 +439,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     <div className="kf-lt stk">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📁</span>
-          <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.length})</span>
+          <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({q.isLoading ? "…" : q.isError ? "?" : projekte.length})</span>
           {/* `.sec-act` porte déjà le `margin-left:auto` et la marge de droite
               de tous les en-têtes de la maison — un `style` en pixels de plus
               ne faisait que redire, moins bien, ce que la feuille sait. */}
@@ -482,7 +482,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <button className="btn-dark" onClick={() => anlegen(null)}>{tt("Anlegen")}</button>
             </div>
           </div>}
-          {!projekte.length && !neuOffen &&
+          {q.isError && <div className="hint" role="alert">⚠️ {tt("Projekte konnten nicht geladen werden — bitte die Seite neu laden. Die angezeigte Liste ist nicht vollständig.")}</div>}{q.isLoading && <div className="hint">{tt("Projekte werden geladen …")}</div>}{!projekte.length && !neuOffen && !q.isLoading && !q.isError &&   /* K4-Lücke 25-12 : « Noch kein Projekt » seulement quand la lecture a répondu vide */
             <div className="hint">{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>}
           {/* ============================================================
               04.09.2026, ronde « formatage » — LA LISTE DES PROJETS.
@@ -503,11 +503,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             // l'Ist à la main, ouvrait le projet — 100 % — puis revenait à la
             // liste et lisait 83 %. Deux chiffres pour le même projet, selon
             // l'écran. La correction s'applique désormais aux deux endroits.
-            const pIstRoh = projektIst({ weeks, projekt: p, katalogKunde: kataloge[p.kunde] || {} });
-            const pIst = mitIstKorrektur(pIstRoh, p, kataloge[p.kunde] || {});
+            // K4-Lücke G26 : calculé UNE fois (`listeIst`, useMemo plus haut), plus à chaque rendu.
+            const { ist: pIst, stand: pStand } = listeIst.get(p.id);
             // n°114 : la LISTE lit le même cadre que la vue ouverte — la leçon
             // du n°109(b) juste au-dessus vaut aussi pour les avenants.
-            const pStand = budgetStand(p, pIst, nachtraege.filter((n) => n.projektId === p.id));
+            // (`projektListeIst` : mitIstKorrektur, puis budgetStand avec les avenants du projet.)
             // BUGS-947 · JOSAN-V2-L16 (C-SUR) — « PRÜFUNG » N'ÉTAIT PAS
             // COMPTÉ OUVERT. Le circuit du §9.3 est erfasst → pruefung →
             // eingereicht → genehmigt/abgelehnt → abgerechnet : un Nachtrag
@@ -724,7 +724,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               wert={sollGesamtH == null ? "—"
                 : (ist.gesamtStunden - sollGesamtH > 0 ? "+" : "") + stunden(ist.gesamtStunden - sollGesamtH)} />
             <MetaZahl label={tt("Verbraucht")} wert={euro(stand.verbraucht)} />
-            <MetaZahl label={tt("Rest")} wert={stand.gesamt ? euro(stand.rest) : "—"} />
+            <MetaZahl label={tt("Rest")} wert={stand.gesamt ? euro(stand.rest) : "—"} />{ist.planVorschau && ist.planVorschau.schichten > 0 && <MetaZahl label={tt("Plan-Vorschau (ab morgen)")} titel={tt("Geplant, noch nicht erbracht — zählt nicht als Ist und nicht als verbraucht.")} wert={`${ist.planVorschau.schichten} ${tt("Schichten")} · ${stunden(ist.planVorschau.stunden)} · ${euro(ist.planVorschau.verbraucht)}`} />}
           </div>
           <div className="kf-liste pj-abstand"><BudgetBalken stand={stand} /></div>
           {/* n°116 — l'alerte de PILOTAGE, à côté du budget qu'elle commente.
@@ -747,13 +747,13 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               confondent pas. Un Nachtrag non accordé n'est pas de la
               recette : il attend le oui du client. */}
           {(() => {
-            const f = forecast({
-              budgetCt: Math.round((stand.gesamt || 0) * 100),
-              istKostenCt: Math.round((stand.verbraucht || 0) * 100),
-              erloesGesichertCt: Math.round((+projekt.erloes || 0) * 100),
-              nachtraege: projektNachtraege.map((n) => ({ status: n.status,
-                betragCt: Math.round((+n.betrag || 0) * 100) })),
-            });
+            // K4-Lücke G22 : recette acquise = budget (ou erloes posé) + avenants
+            // accordés — plus « avenants − consommé », rouge sur tout projet sans
+            // avenant. Le cadre ne compte plus deux fois les avenants. Voir
+            // `projektForecast` (nachtrag.js).
+            const f = projektForecast({ projekt, stand, nachtraege: projektNachtraege });
+            // Vorher (audit 25, mesuré) : 1000 € de budget, 800 € consommés → « −800 € » ;
+            // nachher : « +200 € ». La règle du calcul reste `forecast`.
             return (
               /* `.kf-item-z` replie déjà ses jetons (flex-wrap dans la feuille) —
                  le `style` ne faisait que le redire, avec une marge en pixels. */
