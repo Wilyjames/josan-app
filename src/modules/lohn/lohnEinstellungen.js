@@ -22,6 +22,7 @@ import { ZUSCHLAG_DEF, UEZ_TYP, gueltigAbVon, zuschlagAusserKraftAm, prozentSatz
   einheitVon, betragEurHVon, eurHText, ZUSCHLAG_EINHEIT_PROZENT, ZUSCHLAG_EINHEIT_EUR_H } from "../../lib/lohn.js";
 import { darfZuschlaegeBearbeiten, eingabePruefen, satzAbDatum, saetzeUebersicht, datumDe,
   ART_ZUSCHLAG, ART_UEZ, ART_VMA } from "./zuschlagSaetze.js";
+import { euro } from "../../lib/format.js";
 
 export const EINHEIT_PROZENT = ZUSCHLAG_EINHEIT_PROZENT, EINHEIT_EUR_H = ZUSCHLAG_EINHEIT_EUR_H;
 export const EINHEIT_LABEL = Object.freeze({ [EINHEIT_PROZENT]: "%", [EINHEIT_EUR_H]: "€/h" });
@@ -31,7 +32,6 @@ export const BEISPIEL_STUNDEN = 10, BEISPIEL_STUNDENSATZ = 15;
 const zahl = (x) => { const s = String(x == null ? "" : x).trim().replace(",", "."); return s === "" ? NaN : Number(s); };
 const nachkomma = (x) => { const s = String(x == null ? "" : x).trim().replace(",", "."); const i = s.indexOf("."); return i < 0 ? 0 : s.length - i - 1; };
 const komma = (n) => String(n).replace(".", ",");
-const euro = (n) => `${(Math.round((+n || 0) * 100) / 100).toFixed(2).replace(".", ",")} €`;
 const regelnVon = (sd) => ((sd && sd.zuschlaege) || ZUSCHLAG_DEF).regeln || [];
 const mitEinheit = (e) => e && (e.art === ART_ZUSCHLAG || e.art === ART_UEZ);
 
@@ -75,7 +75,7 @@ export function einstellungAbDatum(sd, e) {
   const regeln = regelnVon(r.sd).map((x) => {
     if (!x || String(x.name || "") !== r.name || gueltigAbVon(x) !== ab) return x;
     if (eurH) return { ...x, einheit: EINHEIT_EUR_H, betragEurH: betragEurHVon({ betragEurH: e.wert }) };
-    const { betragEurH: _weg, ...rest } = x;   // eine Prozent-Version erbt nie den Betrag der €/h-Version davor
+    const rest = { ...x }; delete rest.betragEurH;   // eine Prozent-Version erbt nie den Betrag der €/h-Version davor
     return { ...rest, einheit: EINHEIT_PROZENT };
   });
   const neu = { ...r.sd, zuschlaege: { ...r.sd.zuschlaege, regeln } };

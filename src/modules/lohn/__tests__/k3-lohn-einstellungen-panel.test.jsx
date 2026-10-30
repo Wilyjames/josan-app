@@ -15,6 +15,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HIER = path.dirname(fileURLToPath(import.meta.url));
 import { zuschlaegeFuer, ZUSCHLAG_DEF, einheitVon, zuschlagEur } from "../../../lib/lohn.js";
 import { ART_ZUSCHLAG, ART_UEZ, ART_VMA } from "../zuschlagSaetze.js";
 import { einstellungPruefen, einstellungAbDatum, einstellungEintragen, beispielText, einstellungenUebersicht,
@@ -97,7 +100,7 @@ describe("③ alter Monat unverändert", () => {
 
 describe("④ Nachweis : €/h-Stunden tragen ihr Euro", () => {
   it("nachweis.js rechnet die Version mit zuschlagEur und schlüsselt €/h getrennt", () => {
-    const src = readFileSync(path.join(__dirname, "..", "nachweis.js"), "utf8");
+    const src = readFileSync(path.join(HIER, "..", "nachweis.js"), "utf8");
     expect(src).toMatch(/zuschlagEur\(/);
     expect(src).not.toMatch(/v\.eur \+= t\.h \* satz \* t\.prozent \/ 100;/);
   });
@@ -182,7 +185,7 @@ describe("⑦ der Schirm", () => {
     expect(html).not.toMatch(/data-anker=/);
   });
   it("der Reiter « Lohn-Einstellungen » im Lohn-Bereich, zeilenneutral neben den anderen", () => {
-    const src = readFileSync(path.join(__dirname, "..", "components", "LohnBereich.jsx"), "utf8");
+    const src = readFileSync(path.join(HIER, "..", "components", "LohnBereich.jsx"), "utf8");
     expect(src).toMatch(/setSeg\("einstellungen"\)/);
     expect(src).toMatch(/seg === "einstellungen" && <LohnEinstellungen /);
   });

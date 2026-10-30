@@ -1,4 +1,4 @@
-import { clean, gleicherName, parseHM, rund2 } from "./format.js";
+import { clean, gleicherName, parseHM, rund2, euro } from "./format.js";
 import { revDate, isoDay, minutenSeitBasis, berlinTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
@@ -1322,4 +1322,4 @@ export function zuschlagWirkt(r){return einheitVon(r)===ZUSCHLAG_EINHEIT_EUR_H?b
 /** Das exakte Euro von `h` Stunden dieser Regel bei `rate` €/h Stundensatz — eine Formel für beide Einheiten. */
 export function zuschlagEur(r,h,rate){return einheitVon(r)===ZUSCHLAG_EINHEIT_EUR_H?h*betragEurHVon(r):h*rate*prozentSatz(r&&r.proz)/100;}
 /** Die Satz-Felder einer Zuschlag-Zeile : `{proz}` wie bisher, oder `{proz:0, einheit:"eur_h", eurH}`. */
-/** « 2,50 €/h » — der Satz einer €/h-Zeile für Schirm und Nachweis. */ export const eurHText=(n)=>`${(Math.trunc(Number(((+n||0)*100).toPrecision(12)))/100).toFixed(2).replace(".",",")} €/h`; export function zuschlagSatzFelder(r){return einheitVon(r)===ZUSCHLAG_EINHEIT_EUR_H?{proz:0,einheit:ZUSCHLAG_EINHEIT_EUR_H,eurH:betragEurHVon(r)}:{proz:prozentSatz(r&&r.proz)};}
+/** « 2,50 €/h » — der Satz einer €/h-Zeile für Schirm und Nachweis. */ export const eurHText=(n)=>`${euro(Math.trunc(Number(((+n||0)*100).toPrecision(12)))/100)}/h`; export function zuschlagSatzFelder(r){return einheitVon(r)===ZUSCHLAG_EINHEIT_EUR_H?{proz:0,einheit:ZUSCHLAG_EINHEIT_EUR_H,eurH:betragEurHVon(r)}:{proz:prozentSatz(r&&r.proz)};}
