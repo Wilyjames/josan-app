@@ -367,7 +367,8 @@ describe("⑥ Wirkung — 15 000 € frappés pour 1 500 € ne restent pas", ()
     const e = await entscheidungRepository.vorschlagen({
       baustelle: "Karlsruhe Gbf", problem: "Kraftstoff zu hoch",
       massnahme: "Ein Fahrzeug weniger", verantwortlich: "Winter",
-      bereich: "kraftstoff", potenzialKosten: 2000, potenzialErloes: 0,
+      // 30.10.2026 · QCM K20.15 — la Frist est Pflicht à la proposition.
+      bereich: "kraftstoff", frist: "2026-11-15", potenzialKosten: 2000, potenzialErloes: 0,
     }, "Wilfrid");
     await entscheidungRepository.statusSetzen(e.id, "Entschieden", "GF");
     await entscheidungRepository.statusSetzen(e.id, "In Umsetzung", "EL");

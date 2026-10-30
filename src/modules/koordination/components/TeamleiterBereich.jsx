@@ -73,6 +73,9 @@ import {
   // (`berichteEingang` porte aussi le drapeau `archiv`) : deux ecrans, un
   // seul tri — c est la raison d etre de `klickbar` juste au-dessus.
   berichteEingang, berichteZaehler, berichtStatus,
+  // 30.10.2026 · QCM K23.9 — la Frist obligatoire d'une tâche confiée à un
+  // autre service : la MEME fonction que la porte.
+  fristPflichtFuerAuftrag,
 } from "../logic.js";
 import { todosKalender, monatVerschieben, todosAmTag } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
@@ -524,6 +527,9 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
   const [f, setF] = useState(start);
   const [busy, setBusy] = useState(false);
   const patch = (p) => setF((x) => ({ ...x, ...p }));
+  // K23.9 : ce que la porte exigera de CETTE saisie, lu avant le clic.
+  const fristPflicht = fristPflichtFuerAuftrag({
+    quelle: "zugewiesen", zugewiesenVon: akteur, besitzerRolle: f.besitzerRolle });
   const save = async () => {
     setBusy(true);
     try {
@@ -555,7 +561,10 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
         {/* 04.09 (18 h 20), Wilfrid : « là où il y a les dates, il y a trop
             d'espace ». Une date se lit en 12 caractères — largeur NOMMÉE
             (`.inp.w-datum`), jamais une colonne pleine largeur. */}
-        <label className="lbl">{tt("Deadline")}
+        {/* 30.10.2026 · QCM K23.9 — l'étoile vient de `fristPflichtFuerAuftrag`,
+            la fonction que la porte applique : une tâche confiée à un autre
+            service ne part plus sans Termin. */}
+        <label className="lbl">{tt("Deadline")}{fristPflicht ? " *" : ""}
           <DatumFeld className="inp w-datum" value={f.deadline || ""} onChange={(e) => patch({ deadline: e.target.value })} /></label>
         <label className="lbl taa-breit">{tt("Titel")} *
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>

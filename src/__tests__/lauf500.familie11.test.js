@@ -257,8 +257,11 @@ describe("S266 · Nachtrag potentiel non créé · S267 · Nachtrag genehmigt", 
       .toMatch(/Baustelle ist Pflicht/);
   });
   it("complète, elle passe", () => {
+    // 30.10.2026 · QCM K20.15 : « complète » comprend désormais la Frist.
     expect(entscheidungFehler({ problem: "Marge 2 %", massnahme: "1 Fahrzeug abziehen",
-      verantwortlich: "Einsatzleitung", baustelle: "KL" })).toBeNull();
+      verantwortlich: "Einsatzleitung", baustelle: "KL", frist: "2026-11-10" })).toBeNull();
+    expect(entscheidungFehler({ problem: "Marge 2 %", massnahme: "1 Fahrzeug abziehen",
+      verantwortlich: "Einsatzleitung", baustelle: "KL" })).toMatch(/Frist ist Pflicht/);
   });
 });
 

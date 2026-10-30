@@ -148,7 +148,16 @@ describe("§K — les décisions : huit statuts, la Wirkung mesurée", () => {
   });
   it("sans responsable, pas de décision (règle 14)", () => {
     expect(entscheidungFehler({ problem: "x", massnahme: "y", baustelle: "b" })).toMatch(/Verantwortlicher/);
-    expect(entscheidungFehler({ problem: "x", massnahme: "y", verantwortlich: "EL", baustelle: "b" })).toBe(null);
+    expect(entscheidungFehler({ problem: "x", massnahme: "y", verantwortlich: "EL", baustelle: "b",
+      frist: "2026-11-10" })).toBe(null);
+  });
+  // 30.10.2026 · QCM K20.15 — la Frist rejoint les quatre autres ; le
+  // potentiel chiffré, non (« effet attendu facultatif »).
+  it("ni sans Frist — et le potentiel reste facultatif (K20.15)", () => {
+    expect(entscheidungFehler({ problem: "x", massnahme: "y", verantwortlich: "EL", baustelle: "b" }))
+      .toMatch(/Frist ist Pflicht/);
+    expect(entscheidungFehler({ problem: "x", massnahme: "y", verantwortlich: "EL", baustelle: "b",
+      frist: "2026-11-10", potenzialKosten: 0, potenzialErloes: 0 })).toBe(null);
   });
   it("l'exemple du concept : prévu 1 150, obtenu 820 → Wirkung bestätigt", () => {
     const w = wirkungBewerten({ geplant: 1150, erreicht: 820 });

@@ -356,11 +356,36 @@ export function datenQualitaet({ fehlend = [], basisGewicht = 20 } = {}) {
 export const ENTSCHEIDUNG_STATUS = ["Vorgeschlagen", "In Prüfung", "Entschieden",
   "In Umsetzung", "Umgesetzt", "Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"];
 
+// ------------------------------------------------------------
+//  30.10.2026 · QCM K20.15 (Entscheid des Inhabers : « Échéance
+//  obligatoire, effet attendu facultatif »).
+//
+//  CE QUI ETAIT MESURE (Cockpit-Test K4, Kapitel 20, FRAGE F20-1) : la
+//  description dit « eine Maßnahme braucht Verantwortlichkeit, Frist und
+//  erwartete Wirkung ». Cette porte n'exigeait que le problème, la mesure,
+//  le responsable et la Baustelle. Un Vorschlag SANS FRIST entrait donc, et
+//  l'écran l'acceptait (mesuré au Schirm, Staging r363) : une mesure sans
+//  date n'est jamais en retard, donc jamais relancée — l'Überwachung ne
+//  pouvait pas la compter überfällig, et le suivi des décisions (§K) perdait
+//  précisément ce qu'il surveille.
+//
+//  LE BEFUND exigeait déjà les trois (Eigentümer, Frist, Nachweis) ; les
+//  deux portes disaient deux choses de la même exigence.
+//
+//  CE QUI RESTE FACULTATIF, et c'est l'autre moitié de l'entscheid : le
+//  POTENTIEL (`potenzialKosten` / `potenzialErloes`, défaut 0). Chiffrer
+//  l'effet attendu n'est pas toujours possible au moment où on propose, et
+//  `wirkungBewerten` sait déjà juger une mesure sans potentiel chiffré
+//  (« sans potentiel chiffré au départ, un effet mesuré POSITIF reste un
+//  effet »). Exiger le chiffre ici aurait fermé la porte à la moitié des
+//  mesures justes.
+// ------------------------------------------------------------
 export function entscheidungFehler(e) {
   if (!clean(e && e.problem)) return "Problem ist Pflicht";
   if (!clean(e && e.massnahme)) return "Maßnahme (Entscheidung) ist Pflicht";
   if (!clean(e && e.verantwortlich)) return "Verantwortlicher ist Pflicht (Regel 14)";
   if (!clean(e && e.baustelle)) return "Baustelle ist Pflicht";
+  if (!clean(e && e.frist)) return "Frist ist Pflicht (K20.15)";
   return null;
 }
 

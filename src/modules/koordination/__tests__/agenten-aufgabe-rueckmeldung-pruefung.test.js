@@ -63,8 +63,11 @@ beforeEach(() => {
 afterEach(() => { _frageZuruecksetzen(); });
 
 const glockeDispo = (drole) => notificationsRepository.list({ art: "dispo", drole });
+// 30.10.2026 · QCM K23.9 — une tâche confiée à un AUTRE service porte
+// désormais un Termin (`todoFehler`). La fabrique le pose : ce banc mesure la
+// Rückmeldung et la Prüfung, pas l'absence d'échéance.
 const geben = (rolle, extra = {}) => koordinationRepository.todoSpeichern({
-  besitzerRolle: rolle, titel: `Aufgabe für ${rolle}`,
+  besitzerRolle: rolle, titel: `Aufgabe für ${rolle}`, deadline: "2026-11-20T00:00:00.000Z",
   beschreibung: "Was zu tun ist.", quelle: "zugewiesen", zugewiesenVon: POSEUR, ...extra,
 });
 const fremd = (rolle) => (rolle === "lohn" || rolle === POSEUR ? "material" : "lohn");
@@ -211,7 +214,8 @@ describe("② bis · les portes", () => {
 
   it("une tâche confiée à une PERSONNE (sans Abteilung) reste déclarable par son porteur", async () => {
     const t = await koordinationRepository.todoSpeichern({
-      besitzerId: "u-anna", titel: "Nur für Anna", quelle: "zugewiesen", zugewiesenVon: POSEUR });
+      besitzerId: "u-anna", titel: "Nur für Anna", quelle: "zugewiesen", zugewiesenVon: POSEUR,
+      deadline: "2026-11-20T00:00:00.000Z" });
     expect(t.besitzerRolle).toBe(null);
     const n = await koordinationRepository.todoStatus({ id: t.id, status: "erledigt", rolle: "lohn" });
     expect(n.status, "la garde ne ferme pas la porte au seul homme qu'elle sert").toBe("erledigt");

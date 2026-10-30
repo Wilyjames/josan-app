@@ -145,8 +145,17 @@ const istOffen = (t) => t && ["offen", "zugewiesen", "in_arbeit", "blockiert", "
 const istFertig = (t) => t && ["erledigt", "geprueft"].includes(t.status);
 const istAbgebrochen = (t) => t && ["storniert", "verworfen"].includes(t.status);
 
-/** null = valide, sinon clé du message d'erreur (tt). */
-export function todoFehler(t) {
+/** null = valide, sinon clé du message d'erreur (tt).
+ *
+ *  30.10.2026 · QCM K23.9 — `bisher` est la tâche DÉJÀ EN MAGASIN quand cet
+ *  appel corrige une tâche existante. Sans elle, la règle de la Frist aurait
+ *  jugé la seule charge utile : un formulaire partiel — « {id, titel} » pour
+ *  corriger une faute de frappe — ne NOMME pas `deadline`, et la porte aurait
+ *  refusé une tâche qui porte pourtant sa date depuis le premier jour. C'est
+ *  mot pour mot la règle de conservation que `todoSpeichern` applique à ses
+ *  champs (« ce que l'appelant ne NOMME pas est conservé ») ; la juger
+ *  autrement aurait fait dire deux choses à la même porte. */
+export function todoFehler(t, bisher = null) {
   const x = t || {};
   if (!clean(x.titel)) return "Titel ist Pflicht";
   if (!x.besitzerRolle && !x.besitzerId) return "Empfänger (Rolle) wählen";
@@ -162,7 +171,57 @@ export function todoFehler(t) {
   // existait (gesamt 1) et n'était nulle part (offen 0, erledigt 0).
   if (x.status && !TODO_STATUS.includes(x.status)) return "Unbekannter Status";
   if (x.quelle && !TODO_QUELLE.includes(x.quelle)) return "Unbekannte Quelle";
+  // ------------------------------------------------------------
+  //  30.10.2026 · QCM K23.9 (Entscheid des Inhabers : « Obligatoire pour une
+  //  tâche donnée à un autre service, facultative pour ses propres tâches »).
+  //
+  //  CE QUI ETAIT MESURE (Cockpit-Test K3, Kapitel 23, FRAGE) : « Ein Auftrag
+  //  zur Bearbeitung braucht einen Verantwortlichen und einen Termin » — le
+  //  destinataire était exigé ici depuis toujours, le TERMIN jamais. Au Schirm
+  //  (Staging, 1280 px) une Aufgabe assignée SANS Termin était acceptée ; elle
+  //  s'affichait « ohne Termin » (`todo/components/AufgabePanel.jsx`) et le
+  //  tutoriel de la GF appelait cela une faute. Une tâche sans échéance ne
+  //  devient jamais überfällig (`istUeberfaellig` lit `massgeblicheFrist`,
+  //  donc `null`) : l'Überwachung ne la relance pas, et le service qui l'a
+  //  reçue n'a aucune date à opposer.
+  //
+  //  LA LIGNE DE PARTAGE EST CELLE DE L'ENTSCHEID, PAS « toute Aufgabe » :
+  //  ce qu'on se donne à soi-même reste libre (une liste de travail n'est pas
+  //  un engagement envers un tiers). Est « donnée à un autre service » une
+  //  Aufgabe DÉLÉGUÉE (`quelle: "zugewiesen"`, posée par les deux écrans
+  //  d'assignation avec `zugewiesenVon`) dont le service porteur n'est pas
+  //  celui qui l'a confiée. Un destinataire NOMMÉ sans service (`besitzerId`
+  //  seul) ne permet pas d'affirmer que c'est le même service : la Frist est
+  //  alors exigée — c'est le côté prudent de l'entscheid, et l'écran la
+  //  propose déjà.
+  //
+  //  Les Vorschläge de la machine (`auto_vorschlag`) ne sont pas visés : ils
+  //  naissent sans porteur (K26.8) et ne sont confiés par personne.
+  // ------------------------------------------------------------
+  const w = wirksameAufgabe(x, bisher);
+  if (fristPflichtFuerAuftrag(w) && !clean(w.deadline))
+    return "Ein zugewiesener Auftrag braucht einen Termin (K23.9)";
   return null;
+}
+
+/** La tâche TELLE QU'ELLE SERA, pour les quatre champs dont la règle K23.9
+ *  dépend : la charge utile gagne quand elle les NOMME, l'ancien tient
+ *  sinon — la règle de conservation de `todoSpeichern`, pas une seconde. */
+function wirksameAufgabe(t, bisher) {
+  const b = bisher || null;
+  const hol = (feld) => (t[feld] !== undefined ? t[feld] : (b ? b[feld] : undefined));
+  return { quelle: hol("quelle"), zugewiesenVon: hol("zugewiesenVon"),
+    besitzerRolle: hol("besitzerRolle"), deadline: hol("deadline") };
+}
+
+/** K23.9 — cette Aufgabe est-elle confiée À UN AUTRE SERVICE ? Une seule
+ *  autorité : la porte l'exige, l'écran marque le champ, le banc la lit. */
+export function fristPflichtFuerAuftrag(t) {
+  const x = t || {};
+  if (x.quelle !== "zugewiesen") return false;
+  const von = clean(x.zugewiesenVon);
+  if (!von) return false;
+  return clean(x.besitzerRolle) !== von;
 }
 
 // ============================================================
@@ -1365,10 +1424,21 @@ export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = nul
 // GF comme chez le Teamleiter. La tâche née d'un rapport va à l'Abteilung qui
 // l'a remonté (quand c'est une Abteilung connue) ; le lecteur qui la pose
 // devient son `zugewiesenVon` (BerichtLeser) et reçoit la Rückmeldung.
-export function berichtAufgabeVorlage(b) {
+// 30.10.2026 · QCM K23.9 — LA VORLAGE PORTE SA FRIST, OU ELLE N'EN INVENTE
+// PAS. La tâche née d'un rapport va à l'Abteilung qui l'a remonté : c'est une
+// tâche confiée à un AUTRE service, donc `todoFehler` exige un Termin. Deux
+// façons de le fournir étaient possibles ; une seule est honnête. DÉDUIRE la
+// date de la période du rapport aurait fabriqué un engagement que personne
+// n'a pris — c'est exactement ce que la maison refuse ailleurs (« ein nicht
+// gemessener Wert ist keine Null »). Le lecteur qui pose la tâche DIT donc la
+// date, et l'écran la lui demande (`BerichtLeser`, champ marqué Pflicht).
+// Sans elle, la Vorlage part sans `deadline` et la porte refuse — avec le mot
+// exact, à l'écran.
+export function berichtAufgabeVorlage(b, { frist = "" } = {}) {
   const x = b || {};
   if (!x.id) return null;
   const ort = berichtOrt(x);
+  const f = clean(frist);
   return {
     titel: clean(x.titel) || "Bericht",
     besitzerRolle: KOORD_ROLLEN.includes(x.abteilung) ? x.abteilung : null,
@@ -1378,6 +1448,7 @@ export function berichtAufgabeVorlage(b) {
     baustelle: ort ? ort.baustelle : null,
     sid: ort ? ort.sid : null,
     quelle: "zugewiesen",
+    ...(f ? { deadline: f } : {}),
   };
 }
 

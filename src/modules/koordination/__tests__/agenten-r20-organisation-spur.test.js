@@ -46,9 +46,11 @@ beforeEach(() => {
   setDemo(true);
 });
 
+// 30.10.2026 · QCM K23.9 — le Termin est Pflicht pour une tâche confiée à un
+// autre service ; la fabrique le pose.
 const zugewiesen = () => koordinationRepository.todoSpeichern({
   besitzerRolle: "fuhrpark", titel: "Sprinter aus der Werkstatt zurueckholen",
-  quelle: "zugewiesen", zugewiesenVon: "teamleiter",
+  quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-06-25T00:00:00.000Z",
 });
 
 describe("R20 · le cycle Organisation ecrit sans laisser de trace", () => {

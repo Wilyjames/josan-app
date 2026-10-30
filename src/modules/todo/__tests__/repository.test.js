@@ -14,7 +14,8 @@ beforeEach(() => {
 
 describe("store partagé avec koordination", () => {
   it("le coin lit les todos écrits côté koordination", async () => {
-    await koordinationRepository.todoSpeichern({ besitzerRolle: "lnb", titel: "LN prüfen", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+    // 30.10.2026 · QCM K23.9 — Termin Pflicht pour une tâche confiée ailleurs.
+    await koordinationRepository.todoSpeichern({ besitzerRolle: "lnb", titel: "LN prüfen", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-20T00:00:00.000Z" });
     const { todos } = await todoRepository.uebersicht();
     expect(meineTodos(todos, { rolle: "lnb" })).toHaveLength(1);
   });
@@ -42,7 +43,7 @@ describe("vorschlagUebernehmen — idempotence", () => {
 
 describe("fil de messages (todoNachricht)", () => {
   it("ajoute des messages des deux côtés dans l'ordre", async () => {
-    const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "fuhrpark", titel: "Sprinter holen", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+    const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "fuhrpark", titel: "Sprinter holen", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-20T00:00:00.000Z" });
     await todoRepository.todoNachricht({ id: t.id, von: "teamleiter", text: "Bis wann schaffst du das?" });
     const nach = await todoRepository.todoNachricht({ id: t.id, von: "fuhrpark", text: "Morgen früh." });
     expect(nach.nachrichten).toHaveLength(2);

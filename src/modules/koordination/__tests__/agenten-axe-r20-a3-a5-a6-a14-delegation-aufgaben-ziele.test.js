@@ -29,9 +29,12 @@ const todos = () => laden().todos || [];
 const ziele = () => laden().ziele || [];
 const aktionen = async () => (await verlaufListe("koordination")).map((e) => e.aktion);
 
+// 30.10.2026 · QCM K23.9 — le Termin est Pflicht dès que la tâche part vers
+// un autre service. La fabrique le pose ; les cas qui le remplacent le disent.
 const zugewiesen = (extra = {}) => koordinationRepository.todoSpeichern({
   besitzerRolle: "lohn", titel: "DATEV-Export Vormonat", quelle: "zugewiesen",
-  zugewiesenVon: "P-teamleiter", prioritaet: "wichtig", ...extra,
+  zugewiesenVon: "P-teamleiter", prioritaet: "wichtig",
+  deadline: "2026-06-20T00:00:00.000Z", ...extra,
 });
 
 describe("R20 · A3 — LE CYCLE DE VIE D'UNE AUFGABE (creee, assignee, faite, verifiee)", () => {

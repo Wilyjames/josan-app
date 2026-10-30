@@ -19,8 +19,10 @@ beforeEach(() => {
 });
 afterEach(() => { setVerlaufAkteur(null); });
 
+// 30.10.2026 · QCM K23.9 — Termin Pflicht pour une tâche confiée ailleurs.
 const neu = () => koordinationRepository.todoSpeichern({
-  titel: "Zaun prüfen", quelle: "zugewiesen", besitzerRolle: "lnb", zugewiesenVon: "teamleiter" });
+  titel: "Zaun prüfen", quelle: "zugewiesen", besitzerRolle: "lnb", zugewiesenVon: "teamleiter",
+  deadline: "2026-11-20T00:00:00.000Z" });
 
 describe("R3.3 — End-Zustände und Wiederöffnen", () => {
   for (const ende of ["geprueft", "storniert", "verworfen"]) {

@@ -171,8 +171,11 @@ describe("S438 · projets ROUGES · S439 · un projet redevenu vert", () => {
   it("une décision proposée exige un responsable — sinon rien ne bouge", () => {
     expect(entscheidungFehler({ problem: "Marge 1 %", massnahme: "2 Fahrzeuge abziehen",
       baustelle: "Rot" })).toMatch(/Verantwortlicher ist Pflicht/);
+    // 30.10.2026 · QCM K20.15 : la Frist est Pflicht, le potentiel non.
     expect(entscheidungFehler({ problem: "Marge 1 %", massnahme: "2 Fahrzeuge abziehen",
-      baustelle: "Rot", verantwortlich: "Einsatzleitung" })).toBeNull();
+      baustelle: "Rot", verantwortlich: "Einsatzleitung" })).toMatch(/Frist ist Pflicht/);
+    expect(entscheidungFehler({ problem: "Marge 1 %", massnahme: "2 Fahrzeuge abziehen",
+      baustelle: "Rot", verantwortlich: "Einsatzleitung", frist: "2026-11-10" })).toBeNull();
   });
   it("les causes se rangent : la principale d'abord", () => {
     const u = ursachenAnalyse({ zeilen: [

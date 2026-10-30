@@ -67,7 +67,7 @@ import { useMaterial } from "../../material/hooks.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   KOORD_ROLLEN, TODO_PRIO,
-  gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard,
+  gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard, fristPflichtFuerAuftrag,
   letzteBerichte, prioInfo,
   // 29.09.2026 · D4 — la Frist OPPOSABLE (décision 22) et le retard qu'elle
   // définit : la file, le calendrier et le radar ne portent qu'une date.
@@ -369,6 +369,9 @@ function ZuweisenBox({ ko, akteur, toast }) {
   const rufRef = useRef(null);
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // K23.9 : ce que la porte exigera de CETTE saisie, lu avant le clic.
+  const fristPflicht = !!f && fristPflichtFuerAuftrag({
+    quelle: "zugewiesen", zugewiesenVon: akteur, besitzerRolle: f.besitzerRolle });
   const save = async () => {
     try {
       await ko.todoSpeichern({
@@ -402,7 +405,10 @@ function ZuweisenBox({ ko, akteur, toast }) {
               <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => setF({ ...f, prioritaet: e.target.value })}>
                 {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
               </JosanWahl></label>
-            <label className="lbl">{tt("Deadline")}
+            {/* 30.10.2026 · QCM K23.9 — la Frist est PFLICHT dès que la tâche
+                part vers un AUTRE service ; l'étoile suit la MÊME fonction que
+                la porte (`fristPflichtFuerAuftrag`), jamais une seconde règle. */}
+            <label className="lbl">{tt("Deadline")}{fristPflicht ? " *" : ""}
               <DatumFeld className="inp" value={f.deadline} onChange={(e) => setF({ ...f, deadline: e.target.value })} /></label>
             <label className="lbl taa-breit">{tt("Titel")} *
               <input className="inp" value={f.titel} onChange={(e) => setF({ ...f, titel: e.target.value })} /></label>

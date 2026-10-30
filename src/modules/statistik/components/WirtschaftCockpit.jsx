@@ -829,7 +829,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   <label>{tt("Verantwortlich (Pflicht)")}
                     <input className="inp" value={korrForm.verantwortlich}
                       onChange={(ev) => setKorrForm({ ...korrForm, verantwortlich: ev.target.value })} /></label>
-                  <label>{tt("Frist")}
+                  <label>{tt("Frist (Pflicht)")}
                     <DatumFeld className="inp" value={korrForm.frist || ""}
                       onChange={(ev) => setKorrForm({ ...korrForm, frist: ev.target.value })} /></label>
                   <div className="fakt">
@@ -873,7 +873,12 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                   <option value="mittel">{tt("mittel")}</option>
                   <option value="niedrig">{tt("niedrig")}</option>
                 </JosanWahl></label>
-              <label>{tt("Frist")}
+              {/* 30.10.2026 · QCM K20.15 — la Frist est PFLICHT (la porte
+                  `entscheidungFehler` la refuse vide) ; le potentiel reste
+                  facultatif, et son libellé ne change pas. L'écran dit
+                  EXACTEMENT ce que la porte exige, sinon le refus arrive
+                  après le clic sur un champ qui se présentait libre. */}
+              <label>{tt("Frist (Pflicht)")}
                 <DatumFeld className="inp" value={neuForm.frist}
                   onChange={(e) => setNeuForm({ ...neuForm, frist: e.target.value })} /></label>
               <div className="fakt">

@@ -45,7 +45,8 @@ const eintraege = async (aktion) =>
 /** Une tâche déléguée par le Teamleiter au LNB, organisée puis acceptée. */
 async function bisAkzeptiert() {
   const t = await koordinationRepository.todoSpeichern({
-    titel: "Vier LN nacherfassen", quelle: "zugewiesen",
+    // 30.10.2026 · QCM K23.9 — Termin Pflicht pour une tâche confiée ailleurs.
+    titel: "Vier LN nacherfassen", quelle: "zugewiesen", deadline: "2026-09-22",
     besitzerRolle: "lnb", zugewiesenVon: "teamleiter", status: "zugewiesen",
   });
   await koordinationRepository.todoOrganisation({
@@ -120,7 +121,7 @@ describe("KOORDINATION · R6 ① — l'organisation acceptée se retire", () => 
     await expect(koordinationRepository.todoOrganisationZurueckziehen({
       id: t.id, wer: "teamleiter", grund: "  " })).rejects.toThrow(/Begründung/);
     const frisch = await koordinationRepository.todoSpeichern({
-      titel: "ohne Organisation", quelle: "zugewiesen",
+      titel: "ohne Organisation", quelle: "zugewiesen", deadline: "2026-09-22",
       besitzerRolle: "lnb", zugewiesenVon: "teamleiter" });
     await expect(koordinationRepository.todoOrganisationZurueckziehen({
       id: frisch.id, wer: "teamleiter", grund: "x" })).rejects.toThrow(/nicht akzeptiert/);
@@ -139,7 +140,7 @@ describe("KOORDINATION · R6 ① — l'organisation acceptée se retire", () => 
 describe("KOORDINATION · R6 ② — la Prüfung se défait sans mentir sur son prüfer", () => {
   const geprueft = async () => {
     const t = await koordinationRepository.todoSpeichern({
-      titel: "Endabnahme", quelle: "zugewiesen",
+      titel: "Endabnahme", quelle: "zugewiesen", deadline: "2026-09-22",
       besitzerRolle: "lnb", zugewiesenVon: "teamleiter" });
     await koordinationRepository.todoStatus({ id: t.id, status: "erledigt", wer: "lnb" });
     await koordinationRepository.todoStatus({ id: t.id, status: "geprueft", wer: "teamleiter" });
@@ -209,7 +210,8 @@ describe("KOORDINATION · R6 ② — la Prüfung se défait sans mentir sur son 
 
   it("une tâche qui n'est pas geprüft ne se dé-valide pas", async () => {
     const t = await koordinationRepository.todoSpeichern({
-      titel: "offen", quelle: "zugewiesen", besitzerRolle: "lnb", zugewiesenVon: "teamleiter" });
+      titel: "offen", quelle: "zugewiesen", besitzerRolle: "lnb", zugewiesenVon: "teamleiter",
+      deadline: "2026-09-22" });
     await expect(koordinationRepository.todoPruefungAufheben({
       id: t.id, wer: "teamleiter", grund: "x" })).rejects.toThrow(/nicht geprüft/);
   });

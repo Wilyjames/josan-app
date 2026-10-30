@@ -298,9 +298,11 @@ describe("④ Wirtschafts-Regeln — le retour au standard existe", () => {
 //  ⑤ LA PROPOSITION MAL FRAPPÉE — et la doctrine qui ne bouge pas
 // ============================================================
 describe("⑤ Entscheidung — un Vorschlag se corrige TANT QU'il est un Vorschlag", () => {
+  // 30.10.2026 · QCM K20.15 — une décision proposée porte désormais une
+  // Frist (le potentiel reste facultatif) ; la fixture la pose.
   const daten = { baustelle: "Karlsruhe Gbf", problem: "Untekunft zu teuer",
     massnahme: "Untekunft wechseln", verantwortlich: "Sabine", bereich: "unterkunft",
-    potenzialKosten: 800 };
+    frist: "2026-11-15", potenzialKosten: 800 };
 
   it("la faute de frappe se corrige, avec motif, sans rien effacer", async () => {
     const e = await entscheidungRepository.vorschlagen(daten, "Wilfrid");

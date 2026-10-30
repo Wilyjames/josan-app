@@ -53,6 +53,9 @@
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+// 30.10.2026 · QCM K23.9 — le champ de date de la maison (même composant que
+// les deux écrans d'assignation), pour le Termin de la tâche née d'un rapport.
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 // BUGS-947 S139-5 — l'heure de Berlin, nommee. Voir `zeitText` plus bas.
@@ -167,6 +170,10 @@ export default function BerichtLeser({
   const [laedt, setLaedt] = useState(false);
   const [fehler, setFehler] = useState("");
   const [zielAufgabe, setZielAufgabe] = useState("");
+  // 30.10.2026 · QCM K23.9 — la Frist de la tâche née de ce rapport. Elle est
+  // SAISIE, jamais déduite : la tâche va à l'Abteilung qui a remonté le
+  // rapport, donc à un autre service, et la porte exige un Termin.
+  const [aufgabeFrist, setAufgabeFrist] = useState("");
   const zieh = useRef(null);
   // Le champ de fichier caché, que le bouton de la maison ouvre (Wortlaut 270 ②).
   const dateiRef = useRef(null);
@@ -226,7 +233,7 @@ export default function BerichtLeser({
   // ses deux voisins (« Als Aufgabe übernehmen », « Verknüpfen »).
   const entfernenRefus = anlageEntfernenRefus(b, akteur, drole);
   const darfEntfernen = !entfernenRefus;
-  const vorlage = berichtAufgabeVorlage(b);
+  const vorlage = berichtAufgabeVorlage(b, { frist: aufgabeFrist });
 
   /** Le motif EXACT du refus de complément — jamais un bouton muet. */
   const nachreichGrund = () => {
@@ -331,7 +338,7 @@ export default function BerichtLeser({
     // la Rückmeldung « erledigt » ne remonterait à personne.
     const auftrag = clean(drole) && !vorlage.zugewiesenVon
       ? { ...vorlage, zugewiesenVon: clean(drole) } : vorlage;
-    try { await onAufgabeNeu(auftrag); melde(""); }
+    try { await onAufgabeNeu(auftrag); setAufgabeFrist(""); melde(""); }
     catch (e) { melde(tt(e && e.message ? e.message : "Keine Berechtigung")); }
   };
   const aufgabeHaengen = async () => {
@@ -534,6 +541,16 @@ export default function BerichtLeser({
               </ul>
             )}
         <div className="blr-aufg-akt">
+          {/* 30.10.2026 · QCM K23.9 — « Termin obligatoire pour une tâche
+              donnée à un autre service ». Le champ est ICI, à côté du geste
+              qu'il conditionne, et le bouton reste cliquable : c'est la porte
+              qui refuse, avec son mot, plutôt qu'un bouton gris sans raison. */}
+          <label className="lbl blr-aufg-wahl" data-anker="bericht-leser-aufgabe-frist">
+            {tt("Termin der Aufgabe (Pflicht)")}
+            <DatumFeld className="inp w-datum" value={aufgabeFrist}
+              disabled={!onAufgabeNeu || !vorlage}
+              title={!onAufgabeNeu || !vorlage ? tt("Keine Berechtigung") : ""}
+              onChange={(e) => setAufgabeFrist(e.target.value)} /></label>
           <button type="button" className="btn-ghost sm"
             data-anker="bericht-leser-aufgabe-neu"
             disabled={!onAufgabeNeu || !vorlage}

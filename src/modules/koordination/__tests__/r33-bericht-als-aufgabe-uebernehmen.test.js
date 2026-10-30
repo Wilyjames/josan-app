@@ -23,8 +23,15 @@ describe("R3.3 — Bericht als Aufgabe übernehmen", () => {
     const b = await koordinationRepository.berichtSpeichern({
       abteilung: "kraftstoff", titel: "Tankkarte gesperrt", text: "Karte 4 gesperrt.",
       periode: "tag", datum: "2026-10-27", autor: "K. Erfunden" });
-    const v = berichtAufgabeVorlage(b);
+    // 30.10.2026 · QCM K23.9 — la tâche va à l'Abteilung qui a remonté le
+    // rapport, donc à un AUTRE service : elle part avec le Termin que le
+    // lecteur a saisi, et sans lui la porte refuse (second cas ci-dessous).
+    const v = berichtAufgabeVorlage(b, { frist: "2026-11-05" });
     const t = await koordinationRepository.todoSpeichern({ ...v, zugewiesenVon: "chefin" });
+    expect(t.deadline).toBe("2026-11-05");
+    await expect(koordinationRepository.todoSpeichern({
+      ...berichtAufgabeVorlage(b), zugewiesenVon: "chefin" }))
+      .rejects.toThrow(/Termin/);
     expect(t.besitzerRolle).toBe("kraftstoff");
     expect(t.refTabelle).toBe("berichte");
     expect(t.refId).toBe(b.id);

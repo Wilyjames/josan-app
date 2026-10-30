@@ -121,7 +121,9 @@ describe("Bloc 26 — Aufgabenverwaltung", () => {
 describe("cycle Organisation (Wortlaut 18.07)", () => {
   it("vorgeschlagen puis akzeptiert", async () => {
     const t = await koordinationRepository.todoSpeichern({
+      // 30.10.2026 · QCM K23.9 — Termin Pflicht pour une tâche confiée ailleurs.
       besitzerRolle: "fuhrpark", titel: "Sprinter holen", quelle: "zugewiesen", zugewiesenVon: "teamleiter",
+      deadline: "2026-07-20T00:00:00.000Z",
     });
     const v = await koordinationRepository.todoOrganisation({ id: t.id, organisationDeadline: "2026-07-25T00:00:00Z" });
     expect(v.organisationStatus).toBe("vorgeschlagen");

@@ -73,6 +73,7 @@ export {
   LESER_BREITE_KEY, LESER_BREITE_MIN, LESER_BREITE_MAX, LESER_BREITE_STANDARD,
   leserBreiteKlemmen, leserBreiteLesen, leserBreiteSchreiben,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,
+  fristPflichtFuerAuftrag,
   eskalationen, periodenKey, periodenLabel,
   // 05.09.2026 · S74 — l'alarme qui nomme son objet, et l'escalade des
   // Aufgaben restées sans la moindre réponse.

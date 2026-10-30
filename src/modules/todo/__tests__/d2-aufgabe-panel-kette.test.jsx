@@ -154,7 +154,10 @@ describe("① offen → zugewiesen → in_arbeit → blockiert → erledigt → 
 
   it("LES PIÈCES DU BERICHT NE SE RECOPIENT PAS SUR LA TÂCHE", async () => {
     await expect(koordinationRepository.todoSpeichern({
+      // 30.10.2026 · QCM K23.9 — le Termin est posé pour que ce banc mesure
+      // bien l'interdit des PIÈCES, et non le refus de la Frist.
       titel: "Mit Kopie der Anlage", besitzerRolle: TRAEGER, quelle: "zugewiesen",
+      deadline: "2026-11-20T00:00:00.000Z",
       zugewiesenVon: POSEUR, refTabelle: "berichte", refId: "B-erfunden-1",
       dateien: [{ dateiId: "f-erfunden", name: "Kopie.jpg" }],
     })).rejects.toThrow(/Anlagen bleiben bei der Quelle/);

@@ -22,8 +22,10 @@ const glocken = async (drole) => (await notificationsRepository.list({ art: "dis
 
 describe("R3.3 — Glocke beim Wiederöffnen aus storniert/verworfen", () => {
   it("Träger, Auftraggeber und Ersteller erhalten je eine Glocke mit Grund; Doppelklick nicht doppelt; zweiter Vorgang neu", async () => {
+    // 30.10.2026 · QCM K23.9 — Termin Pflicht pour une tâche confiée ailleurs.
     const t = await koordinationRepository.todoSpeichern({ titel: "Zaun prüfen", quelle: "zugewiesen",
-      besitzerRolle: "lnb", zugewiesenVon: "teamleiter", gesetztVon: "einsatzleiter" });
+      besitzerRolle: "lnb", zugewiesenVon: "teamleiter", gesetztVon: "einsatzleiter",
+      deadline: "2026-11-20T00:00:00.000Z" });
     await koordinationRepository.todoStatus({ id: t.id, status: "storniert", rolle: "teamleiter" });
     const auf = { id: t.id, status: "offen", rolle: "chefin", wer: "GF (erfunden)", grund: "Kunde will doch" };
     // Doppelklick: zwei Aufrufe in Folge.

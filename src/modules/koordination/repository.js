@@ -239,7 +239,15 @@ const kv = {
   // ---------- TODOS ----------
   /** Ajout / édition d'une tâche (3 sources). Validation via la logic. */
   async todoSpeichern(t) {
-    const fehler = todoFehler(t);
+    // 30.10.2026 · QCM K23.9 — LE MAGASIN SE LIT AVANT LE JUGEMENT. La règle
+    // de la Frist porte sur la tâche TELLE QU'ELLE SERA : une correction
+    // partielle ne nomme pas `deadline`, et la porte doit lire celle qui est
+    // déjà écrite, exactement comme `uebernehmen` plus bas le fait pour les
+    // autres champs. La lecture ne modifie rien ; l'ordre des refus (saisie,
+    // puis pièces jointes) ne change pas.
+    const Svor = norm(await sGet(KOORD_KEY, null));
+    const bisherFuerPruefung = t.id ? Svor.todos.find((x) => x.id === t.id) || null : null;
+    const fehler = todoFehler(t, bisherFuerPruefung);
     if (fehler) throw new Error(fehler);
     // 29.09.2026 — D2 : LES PIÈCES RESTENT SUR LEUR SOURCE. Une tâche née
     // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
