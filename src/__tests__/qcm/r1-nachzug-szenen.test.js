@@ -12,7 +12,11 @@
 //     Domäne, eigen/Zuständigkeit, die dieser Bank nicht liest.)
 //   ③ C5 b / B7 b : das Relevé K10 trägt die zwei neuen Menüs (EL « Alle
 //     Aufgaben », Lohn « Urlaub ») mit je einem gespielten Geste.
-//  ROT auf 5225b0183 (feat/qcm-los-r1b). Keine echten Daten.
+//   ④ C5 b : im Kontroll-Tag 2026-11-28 sieht die EL die Tür
+//     todoPruefungAufheben auf « Alle Aufgaben » (sieht true, vom Generator
+//     kontrollen.mjs aus R1B 5225b0183) — kein Profil-Relevé ohne das Menü.
+//  ROT auf 5225b0183 (feat/qcm-los-r1b) : ①②③ ; ④ rot auf 0d7446d0e
+//  (feat/qcm-los-r1, vor dem Generator-Lauf von R1B). Keine echten Daten.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
@@ -34,6 +38,7 @@ const datei = (re) => readdirSync(DREHBUCH_DIR).filter((n) => re.test(n)).sort()
 const gestenAus = (namen) => namen.flatMap((n) => JSON.parse(readFileSync(join(DREHBUCH_DIR, n), "utf8")).gesten);
 const HAND = gestenAus(datei(/^\d{4}-\d{2}-\d{2}\.(woche3|stoerung|v3)\.json$/));
 const DECKUNG = gestenAus(datei(/^\d{4}-\d{2}-\d{2}\.deckung\.json$/));
+const KONTROLLE_1128 = gestenAus(["2026-11-28.kontrolle.json"]);
 
 /** Der Bereich einer Schreibtür, im Quelltext an ihrer torWache gelesen (Text, nicht Zeilennummer). */
 const QUELLEN = {};
@@ -97,5 +102,16 @@ describe("QCM R1-NACHZUG · Szenen und Relevé folgen LOS-R1/R1B", () => {
       const g = DECKUNG.filter((x) => x.akteur.profil === p && x.erwartet.ergebnis === "ok" && (x.deckt || []).includes(`ansicht:${view}`));
       expect(g.map((x) => x.id), `${p} › ${view}`).toEqual(e.deckung);
     }
+  });
+
+  it("④ C5 b : die EL sieht « Prüfung aufheben » auf « Alle Aufgaben » (Kontroll-Tag 28.11)", () => {
+    const tor = "koordinationRepository.todoPruefungAufheben";
+    const g = KONTROLLE_1128.filter((x) => x.tor === tor && x.akteur && x.akteur.profil === "einsatzleiter");
+    expect(g.length, "die Kontrolle der EL an dieser Tür steht im Drehbuch").toBeGreaterThan(0);
+    for (const x of g) {
+      expect(x.lesen.map((l) => l.schirm), x.id).toContain("todosall");
+      for (const p of x.pruefungen.filter((y) => y.porte === tor)) expect(p.sieht, `${x.id} · ${p.kontrolle}`).toBe(true);
+    }
+    expect(RELEVE.profile.einsatzleiter.menue.some((x) => x.view === "todosall"), "das Relevé trägt das Menü").toBe(true);
   });
 });
