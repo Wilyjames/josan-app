@@ -49,7 +49,7 @@ import { wertGleich } from "../vergleich.mjs";
 
 const D = (iso) => new Date(`${iso}T00:00:00`);
 const plusTage = (iso, n) => { const d = D(iso); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-/** « src/modules/antraege/repository.js:1600 » → le chemin seul. Le Drehbuch
+/** « src/modules/antraege/repository.js:1628 » → le chemin seul. Le Drehbuch
  *  écrit l'endroit de la porte avec son numéro de ligne ; un numéro appartient
  *  à un arbre et vieillit, le chemin non. */
 export const ortDatei = (x) => {
@@ -253,7 +253,7 @@ export async function gesteSpielen(geste, { tag } = {}) {
     // 13.10.2026 — LE DREHBUCH DIT OÙ EST LA PORTE, ET JE NE L'ÉCOUTAIS PAS.
     //  Je lisais `geste.torDatei`, qu'AUCUN geste ne porte : les 2 355 gestes
     //  qui nomment l'endroit de leur porte l'écrivent sous `torOrt`, avec son
-    //  numéro de ligne (« src/modules/antraege/repository.js:1600 »). Le
+    //  numéro de ligne (« src/modules/antraege/repository.js:1628 »). Le
     //  joueur retombait donc toujours sur la recherche par convention, et
     //  quand elle échouait il rendait « porte introuvable », un rouge d'outil
     //  là où le geste avait pourtant donné l'adresse. Mesuré : 256 gestes

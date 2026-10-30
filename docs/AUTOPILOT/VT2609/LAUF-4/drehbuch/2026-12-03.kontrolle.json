@@ -6512,9 +6512,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1736)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.vorschussAbziehen (src/modules/antraege/repository.js:1764)",
    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
-   "torOrt": "src/modules/antraege/repository.js:1736",
+   "torOrt": "src/modules/antraege/repository.js:1764",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abgezogenVon": "Lohnbuchhaltung",
@@ -6528,7 +6528,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-    "quelle": "src/modules/antraege/repository.js:802"
+    "quelle": "src/modules/antraege/repository.js:831"
    },
    "lesen": [
     {
@@ -6546,11 +6546,11 @@
      "porte": "sonstigeAntraegeRepository.vorschussAbziehen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:800",
+     "zeile": "src/modules/antraege/repository.js:829",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {lohnMonat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-     "quelle": "src/modules/antraege/repository.js:802"
+     "quelle": "src/modules/antraege/repository.js:831"
     }
    ],
    "deckt": [
@@ -11009,7 +11009,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-    "quelle": "src/modules/antraege/repository.js:1636"
+    "quelle": "src/modules/antraege/repository.js:1664"
    },
    "lesen": [
     {
@@ -11031,7 +11031,7 @@
      "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-     "quelle": "src/modules/antraege/repository.js:1636",
+     "quelle": "src/modules/antraege/repository.js:1664",
      "erwartung": "M3 : après la clôture de novembre (03.12), l'Einsatzleitung corrige le check-in du 26.11 par la porte appelante checkinKorrigieren, qui rappelle puenktlichkeitBuchen : le mois est clos, elle le refuse et aucune proposition n'est réécrite",
      "ueber": "sonstigeAntraegeRepository.checkinKorrigieren"
     }
@@ -13828,9 +13828,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1724)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.abzugStornieren (src/modules/antraege/repository.js:1752)",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
-   "torOrt": "src/modules/antraege/repository.js:1724",
+   "torOrt": "src/modules/antraege/repository.js:1752",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "abzugIndex": 0,
@@ -13842,7 +13842,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-    "quelle": "src/modules/antraege/repository.js:1141"
+    "quelle": "src/modules/antraege/repository.js:1171"
    },
    "lesen": [
     {
@@ -13860,11 +13860,11 @@
      "porte": "sonstigeAntraegeRepository.abzugStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1139",
+     "zeile": "src/modules/antraege/repository.js:1169",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-     "quelle": "src/modules/antraege/repository.js:1141"
+     "quelle": "src/modules/antraege/repository.js:1171"
     }
    ],
    "deckt": [
@@ -13898,9 +13898,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1729)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1757)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/antraege/repository.js:1729",
+   "torOrt": "src/modules/antraege/repository.js:1757",
    "eingabe": {
     "checkinId": "{checkinId de M01, rendu par checkinBuchen}",
     "amNeu": "2026-11-26T11:50:00.000Z",
@@ -13912,7 +13912,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-    "quelle": "src/modules/antraege/repository.js:1636"
+    "quelle": "src/modules/antraege/repository.js:1664"
    },
    "lesen": [
     {
@@ -13930,11 +13930,11 @@
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1634",
+     "zeile": "src/modules/antraege/repository.js:1662",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-     "quelle": "src/modules/antraege/repository.js:1636"
+     "quelle": "src/modules/antraege/repository.js:1664"
     }
    ],
    "deckt": [
@@ -17271,7 +17271,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-    "quelle": "src/modules/antraege/repository.js:1636"
+    "quelle": "src/modules/antraege/repository.js:1664"
    },
    "lesen": [],
    "kontrollen": [
@@ -17286,7 +17286,7 @@
      "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
-     "quelle": "src/modules/antraege/repository.js:1636",
+     "quelle": "src/modules/antraege/repository.js:1664",
      "erwartung": "M3 : après la clôture de novembre (03.12), l'Einsatzleitung corrige le check-in du 26.11 par la porte appelante : checkinKorrigieren refuse le mois clos et la proposition de m09 n'est pas retirée",
      "ueber": "sonstigeAntraegeRepository.checkinKorrigieren"
     }

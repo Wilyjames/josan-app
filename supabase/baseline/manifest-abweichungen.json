@@ -2596,6 +2596,29 @@
     ],
     "20261031123730": [
       "koerper:rollen_von(uuid)"
+    ],
+    "20261031122000": [
+      "tabelle:waechter_uhr",
+      "constraint:waechter_uhr.waechter_uhr_familien",
+      "constraint:waechter_uhr.waechter_uhr_id_check",
+      "constraint:waechter_uhr.waechter_uhr_pkey",
+      "funktion:waechter_uhr_ticken()",
+      "funktion:waechter_uhr_stand()",
+      "index:waechter_uhr_pkey",
+      "koerper:waechter_uhr_stand()",
+      "koerper:waechter_uhr_ticken()",
+      "recht:waechter_uhr anon",
+      "recht:waechter_uhr authenticated",
+      "recht:waechter_uhr service_role",
+      "spalte:waechter_uhr.aktiv",
+      "spalte:waechter_uhr.geaendert_am",
+      "spalte:waechter_uhr.id",
+      "spalte:waechter_uhr.letzte_zahlen",
+      "spalte:waechter_uhr.letzter_grund",
+      "spalte:waechter_uhr.letzter_lauf",
+      "spalte:waechter_uhr.letzter_lauf_ok",
+      "spalte:waechter_uhr.letzter_tick",
+      "spalte:waechter_uhr.uebernommen"
     ]
   }
 }
