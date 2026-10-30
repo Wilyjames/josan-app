@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T22:54:15.939Z",
+ "erzeugtAm": "2026-10-30T23:08:56.624Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -90513,10 +90513,28 @@
    "definiEn": [
     "src/legacy/App.jsx:14004"
    ],
+   "appellePortes": [
+    "abschlussRepository.list",
+    "lohnRepository.konditionen",
+    "lohnRepository.konditionenSetzen"
+   ],
    "parCeQuElleAppelle": [
     "mitarbeiterAlphabetisch",
     "setStammdaten",
-    "stammdatenFolge.plane"
+    "stammdatenFolge.plane",
+    "stundenlohnAlteTabelle",
+    "stundenlohnSetzen"
+   ],
+   "liensParCeQuElleAppelle": [
+    "bueroRepository.monatOeffnen>kv:state:bueroabschluss",
+    "bueroRepository.monatSchliessen>kv:state:bueroabschluss",
+    "lohnRepository.konditionenSetzen>kv:state:eventlog",
+    "lohnRepository.konditionenSetzen>kv:state:lohnkonditionen",
+    "lohnRepository.konditionenSetzen>kv:state:notifv2",
+    "lohnRepository.konditionenSetzen>lokal:verlauf:offen",
+    "lohnRepository.konditionenSetzen>tabelle:event_log",
+    "lohnRepository.konditionenSetzen>tabelle:notifications",
+    "lohnRepository.konditionenSetzen>tabelle:papierkorb"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setLohnSatz), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
