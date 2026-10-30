@@ -171,6 +171,11 @@ export function planAbleiten(data, gruppe) {
  */
 /** R3.5.5 · EXT-27 : un passage = UNE invalidation de ["dokumente"] (ablage.js, `dokumenteInvalidierungBuendeln`). */
 export function planFolgen(data, opts = {}) { return dokumenteInvalidierungBuendeln(() => planFolgenDurchgang(data, opts)); }
+/** K4 · DOK-BOOT Auflage (a), Koordinator #43 6516030244 : ein „plan“-Anlass, dessen Lauf nichts gemessen hat
+ *  (Rechte ausgeblieben, Gerät übersprungen, ohne Recht), bleibt für den nächsten Lauf liegen. */
+export function planAnlassBleibt(anlass, bilanz) {
+  return anlass === "plan" && !!bilanz && !!(bilanz.nichtGemessen || bilanz.geraetUebersprungen || bilanz.ohneRecht);
+}
 async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],

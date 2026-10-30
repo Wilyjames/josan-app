@@ -73,6 +73,6 @@ describe("R3.3 P2 · planGeschriebenAbonnieren", () => {
 
   it("④ l'hôte dérive aussi sur ce signal (en plus du chargement, Wortlaut 516)", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(app).toContain("useEffect(()=>planGeschriebenAbonnieren(()=>setPlanFolgerAnstoss(x=>x+1)),[]);");
+    expect(app).toContain("useEffect(()=>planGeschriebenAbonnieren(()=>{planGeschrieben.current=true;setPlanFolgerAnstoss(x=>x+1);}),[]);");   // K4 · DOK-BOOT 30.10.2026 : le signal marque aussi « plan » (planFolger.js, anlass)
   });
 });

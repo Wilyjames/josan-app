@@ -53,6 +53,43 @@ describe("K4 · DOK-BOOT 30.10 · Lade-Durchgang nach der Doku-Rettung", () => {
     const app = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(app).toMatch(/planGeschriebenAbonnieren\(\(\)=>\{planGeschrieben\.current=true;/);
     expect(app).toMatch(/const anlass=planGeschrieben\.current\?"plan":"laden";planGeschrieben\.current=false;/);
-    expect(app).toMatch(/planFolgenAufGeraet\(data,\{ablage:dokumentAblage,von,wer,anlass\}\)/);
+    expect(app).toMatch(/planFolgenAufGeraet\(data,\{ablage:dokumentAblage,von,wer,anlass\}\);if\(planAnlassBleibt\(anlass,b\)\)planGeschrieben\.current=true;/);
+  });
+});
+
+// Auflage (a) PRÜFER-25, Koordinator #43 6516030244 : ein „plan“-Lauf, der nichts gemessen hat, verbraucht den Anlass nicht.
+describe("K4 · DOK-BOOT Auflage (a) · der plan-Anlass bleibt, wenn der Lauf nichts gemessen hat", () => {
+  async function geraet(opts) {
+    const S = await import("../../lib/storage.js"); S.setDemo(true);
+    const P = await import("../../lib/dokument/planFolger.js");
+    const data = (await import("../../lib/demoData.js")).demoData();
+    const ablage = { nachfuehren: async () => ({ art: "unveraendert" }) };
+    const kopf = async () => ({ v: 5431, am: "2026-10-29T15:25:00.000Z" });
+    return { P, data, lauf: (o = {}) => P.planFolgenAufGeraet(o.data || data, { ablage, von: "Bank", wer: "dispo|bank", kopf, darf: () => true, rechteFrist: 0, ...opts, ...o }) };
+  }
+  it("ohneRecht : plan bleibt, laden nicht", async () => {
+    const { P, lauf } = await geraet({ darf: () => false, lager: null });
+    const b = await lauf({ anlass: "plan" });
+    expect(b.ohneRecht).toBe(true);
+    expect(P.planAnlassBleibt("plan", b)).toBe(true);
+    expect(P.planAnlassBleibt("laden", b)).toBe(false);
+  });
+  it("nichtGemessen (kein Plan gelesen) : plan bleibt", async () => {
+    const { P, lauf } = await geraet({ lager: null });
+    const b = await lauf({ anlass: "plan", data: { weeks: [] } });
+    expect(b.nichtGemessen).toBe(true);
+    expect(P.planAnlassBleibt("plan", b)).toBe(true);
+  });
+  it("geraetUebersprungen : plan bleibt ; ein gemessener plan-Lauf verbraucht ihn", async () => {
+    const m = new Map();
+    const lager = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
+    const { P, lauf } = await geraet({ lager });
+    const erst = await lauf({ anlass: "plan" });
+    expect(erst.nichtGemessen).toBeFalsy();
+    expect(erst.geraetUebersprungen).toBeFalsy();
+    expect(P.planAnlassBleibt("plan", erst)).toBe(false);
+    const zweit = await lauf({ anlass: "plan" });
+    expect(zweit.geraetUebersprungen).toBe(true);
+    expect(P.planAnlassBleibt("plan", zweit)).toBe(true);
   });
 });
