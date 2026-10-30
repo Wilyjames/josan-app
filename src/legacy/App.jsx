@@ -32,7 +32,7 @@ import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js";   // 30.10 G7/G6
+import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js";   // 30.10 G7/G6
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff } from "../lib/dates.js";
@@ -313,7 +313,7 @@ import { tagesSpanne } from "../lib/spanne.js";
 // disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
 import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFrist } from "../modules/verwaltung/einladung.js"; import { stammNeueFiche } from "../modules/verwaltung/neueFiche.js";   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
-import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js";
+import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js"; import { maStartUrteil, maStartLeseFehler, MA_START_QUELLE } from "../lib/maStartLesung.js";   // K29.29 : un Lesefehler n'est pas « keine_akte »
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
 import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
   // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
@@ -3117,17 +3117,17 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  n°165, et sépare les TROIS faits que « Lädt … » confondait : j'attends
   //  (`warten`), ta fiche n'est pas là (`keine_akte`), ton rôle n'est pas un
   //  métier (`rolle_unbekannt`).
-  const maOhneAkte=!!account&&!session
-    &&maStartZiel({role:account.role,mitarbeiterId:account.mitarbeiter_id,email:account.email,
-      mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null}).ziel==="keine_akte"
+  const maOhneAkte=!!account&&!session   // K29.29 (30.10.2026) : « keine_akte » seulement après une lecture RÉUSSIE ; lecture tombée → « lesefehler » (lib/maStartLesung.js)
+    &&["keine_akte","lesefehler"].includes(maStartUrteil(maStartZiel({role:account.role,mitarbeiterId:account.mitarbeiter_id,email:account.email,
+      mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null})).ziel)
     // 14.10.2026 · URGENCE — un compte Disposition entré par « Mitarbeiter » sans fiche, quand aucune porte ne le renvoie (banc, harnais)
     ||!!account&&!session&&account.role==="disposition"&&kontoWelt===WELT_MA&&!onWeltVerweigert
       &&maWeltEinstieg({mitarbeiterId:account.mitarbeiter_id,email:account.email,mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null}).ziel==="verweigert";
-  if(maOhneAkte)
+  const maLeseFehler=maOhneAkte&&maStartLeseFehler();if(maOhneAkte)
     return(<div className="app-bg"><style>{css}</style>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
-        <div style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{tt("Kein Mitarbeiter-Datensatz")}</div>
-        <div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>
+        <div style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{maLeseFehler?tt("Deine Daten konnten nicht geladen werden"):tt("Kein Mitarbeiter-Datensatz")}</div>
+        {maLeseFehler?<LeseFehlerHinweis quelle={MA_START_QUELLE} fehler className="hint" text={tt("Die Verbindung hat gerade nicht geantwortet. Dein Konto ist in Ordnung — bitte erneut laden.")}/>:<div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>}
         {account.email&&<div className="hint" style={{fontSize:"var(--fs-sm)"}}>{account.email}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
       </div></div>);
