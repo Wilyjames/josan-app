@@ -16,7 +16,7 @@
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
 import { DEMO, schreibQuittungTeamSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
-import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
+import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js";   // 28.10 EXT-33 A04 : le cache suit la source
 
 let konfig = null;
@@ -65,15 +65,15 @@ function ladeKonfig() {
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
       // valeur aujourd'hui, mais pour la mauvaise raison, et sans témoin.
-      if (istSitzungTot(error, status)) sitzungTotMelden();
-      if (error || !Array.isArray(data)) { konfigSetzen(null); return; }
+      const tot = istSitzungTot(error, status); if (tot) sitzungTotMelden();
+      if (error || !Array.isArray(data)) { konfigSetzen(null); return tot; }   // 30.10 K1-ABGEMELDET-POLL : `true` (401) arrête la relecture, cf. ./sitzungsPoll.js
       const zeile = (k) => data.find((z) => z && z.key === k);
       konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);
       spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null);
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
-  lesen();
-  try { setInterval(lesen, 5 * 60 * 1000); } catch { /* hors navigateur */ }
+  // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
+  try { const poll = sitzungsPoll({ lesen, ms: 5 * 60 * 1000, auth: async () => (await sb()).auth }); poll.abonnieren().then(() => poll.starten()); } catch { /* hors navigateur */ }
 }
 
 // ---------------------------------------------------------------------------
