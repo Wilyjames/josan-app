@@ -52,7 +52,7 @@ export default function BilanzWoche({ wochen = null, fileJetzt = null, verlauf =
               ))}
             </div>
           )}
-      <BilanzSchirm bilanz={bilanz} />
+      {z && Array.isArray(z.luecken) && z.luecken.length > 0 && <p className="bz-leer" data-anker="bilanz.luecke">{`${tt("Keine Momentaufnahme")}: ${z.luecken.map((l) => `${tt("KW")} ${String(l.kw).padStart(2, "0")}`).join(", ")}`}</p>}<BilanzSchirm bilanz={bilanz} />   {/* K4 · Audit 27-9 : la semaine sans photo est nommée — le Zeitraum ci-dessous la couvre en silence sinon */}
     </section>
   );
 }

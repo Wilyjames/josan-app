@@ -62,7 +62,10 @@ describe("une année, une rechnung", () => {
 
   it("les deux écrans appellent cette porte, et le Cockpit sur l'année", () => {
     const gf = lies("../../koordination/components/GfCockpit.jsx");
-    expect(gf).toMatch(/firmenErgebnis\(\{[^}]*periode: "jahr"/);
+    // K4 · Audit 27 (30.10) : Monat / Quartal / Jahr au choix — l'année reste le DÉFAUT (hook et état initial), et la période passe par la MÊME porte.
+    expect(gf).toMatch(/function useGfZahlen\(\{[^)]*periode = "jahr"/);
+    expect(gf).toContain('useState(() => ({ periode: "jahr", anker: new Date() }))');
+    expect(gf).toMatch(/firmenErgebnis\(\{[^}]*periode, anker: anker \|\| new Date\(\) \}\)/);
     expect(gf).not.toMatch(/for \(const id in G\.lohnBy\) lohn \+=/);
     const sb = lies("../components/StatistikBereich.jsx");
     expect(sb).toContain("const res = rentabilitaetGesamt({ geld, st, besondereKosten, periode, anker, sortBy });");

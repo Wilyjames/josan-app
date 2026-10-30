@@ -103,7 +103,7 @@ export function periodeLabel(p) {
     case "jahr":  return "Jahr";
     default:      return p || "—";
   }
-}
+}   /* K4 · 30.10 Audit 27 — le pas d'une période (‹ ›), la règle de `verschiebe` (StatistikBereich) : le PREMIER du mois avant de changer de mois ou d'année, un Quartal = trois mois. */ export function periodeSchritt(anker, periode, richtung) { const d = new Date(anker); if (isNaN(d)) return new Date(); if (periode === "tag") d.setDate(d.getDate() + richtung); else if (periode === "woche") d.setDate(d.getDate() + 7 * richtung); else if (periode === "monat" || periode === "quartal") { d.setDate(1); d.setMonth(d.getMonth() + richtung * (periode === "quartal" ? 3 : 1)); } else { d.setDate(1); d.setFullYear(d.getFullYear() + richtung); } return d; }
 
 const p2 = (x) => String(x).padStart(2, "0");
 function kwJahr(d) {

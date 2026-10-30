@@ -49,7 +49,7 @@ describe("A — l'Aufstockung 8 h arrive dans les euros de buildGeld", () => {
 
   it("le GF-Cockpit et l'export DATEV-Lohn de la Statistik le lisent", () => {
     const cockpit = readFileSync(new URL("../../modules/koordination/components/GfCockpit.jsx", import.meta.url), "utf8");
-    expect(cockpit).toMatch(/firmenErgebnis\(\{[^}]*periode: "jahr"/); expect(readFileSync(new URL("../../modules/statistik/firmenkosten.js", import.meta.url), "utf8")).toMatch(/mindestAusGeld\(geld, \{ imZeitraum: \(d\) => inPeriode\(d, periode, anker\) \}\)/);   // 26.10.2026 : le Cockpit lit l'année de la Statistik, dont le seau « mindest » EST mindestAusGeld (firmenkosten.js)
+    expect(cockpit).toMatch(/function useGfZahlen\(\{[^)]*periode = "jahr"/); expect(cockpit).toMatch(/firmenErgebnis\(\{[^}]*periode, anker: anker \|\| new Date\(\) \}\)/);   // K4 · Audit 27 : l'année reste le défaut, la période choisie passe par la MÊME porte expect(readFileSync(new URL("../../modules/statistik/firmenkosten.js", import.meta.url), "utf8")).toMatch(/mindestAusGeld\(geld, \{ imZeitraum: \(d\) => inPeriode\(d, periode, anker\) \}\)/);   // 26.10.2026 : le Cockpit lit l'année de la Statistik, dont le seau « mindest » EST mindestAusGeld (firmenkosten.js)
     // 28.10.2026 · EXT-06b · E06-3 (b) (Inhaber-Entscheid, Koordinator #23) — la Statistik ne
     // fabrique plus son DATEV-Lohn : son bouton ouvre Lohn › Monat, où vit l'UNIQUE fichier. La
     // promesse de ce banc — « l'Aufstockung arrive dans le DATEV-Lohn » — se juge donc sur CE
