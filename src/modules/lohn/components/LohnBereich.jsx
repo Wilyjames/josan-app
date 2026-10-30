@@ -2382,6 +2382,20 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                 rejoignent AKTION_HISTORISCH (verlauf/aktionen.js) — le journal de
                 production en porte, elles restent lisibles pour toujours. */}
           <StundensatzMatrix sd={sd} funktionenVonMa={(m) => funktionenVon(m, vwQ.data && vwQ.data.maFunktionen)} />
+          {/* ============================================================
+              INHABER 30.10.2026 (K1-LOHN-STUNDENLOHN) — CE QUE LA MATRICE LIT.
+              Avant : `sd.loehne` brut (la vieille matrice), « · » pour un taux
+              hérité, aucune version datée, aucun abonnement à
+              LOHN_KONDITIONEN_QK — l'écran ne bougeait pas après un
+              enregistrement sous « Stundenlöhne ». La paie, elle, lisait déjà
+              le taux du jour (`sdZumTag` → `loehneAm`), case par case.
+              Maintenant : chaque case vient de `matrixZelle` (stundensatz.js),
+              la même lecture que la paie — « 15 (Std.) » gris quand le taux
+              est hérité, « 0 € » marqué quand un vrai zéro est saisi, « · »
+              seulement sans aucun taux. Rien n'est écrit d'ici ; les écarts
+              entre vieille matrice et « Stundenlöhne » sont listés au-dessus,
+              en lecture seule (`StundensatzAbweichungen`).
+              ============================================================ */}
         </div>
       </section>
 
