@@ -10,8 +10,11 @@
 --     fermés : l'option a) « les deux » n'a pas été choisie.
 --  B7 b) « Les deux » — « la paie voit les jours des congés » : le Lohn reçoit
 --     le menu « Urlaub » (ansicht.urlaubverw ; il porte déjà urlaub.select,
---     seed_config 20260718990000:107, et verwaltung.daten_lesen comme toute la
---     Dispo, 20261027040150) ; « l'Administration approuve » : la Verwaltung
+--     seed_config 20260718990000:107) et, par le couplage menu → droit de
+--     r35 A4 (20261029180500 : *.daten_lesen = porteurs du menu),
+--     verwaltung.daten_lesen — il lisait déjà state:verwaltung en entier par
+--     schreiben.abschluss (exception nommée de r35 A4) ;
+--     « l'Administration approuve » : la Verwaltung
 --     reçoit sonder.antrag_urlaub (décider un Urlaubsantrag).
 --     L'ÉCRITURE des comptes de congés par le Lohn n'est PAS dans ce fichier :
 --     state:verwaltung ne s'écrit que par verwaltung.write
@@ -26,7 +29,7 @@
 -- ROLLBACK :
 --   delete from public.role_permissions where (rolle, permission) in (
 --     ('einsatzleiter', 'ansicht.todosall'), ('einsatzleiter', 'todos.alle_lesen'),
---     ('einsatzleiter', 'todos.zuweisen'), ('lohn', 'ansicht.urlaubverw'),
+--     ('einsatzleiter', 'todos.zuweisen'), ('lohn', 'ansicht.urlaubverw'), ('lohn', 'verwaltung.daten_lesen'),
 --     ('verwaltung', 'sonder.antrag_urlaub'));
 --   update public.rechte_katalog set standard = array_remove(standard, 'einsatzleiter') where recht = 'ansicht.todosall';
 --   update public.rechte_katalog set standard = array_remove(standard, 'lohn') where recht = 'ansicht.urlaubverw';
@@ -39,6 +42,7 @@ insert into public.role_permissions (rolle, permission) values
   ('einsatzleiter', 'todos.alle_lesen'),
   ('einsatzleiter', 'todos.zuweisen'),
   ('lohn',          'ansicht.urlaubverw'),
+  ('lohn',          'verwaltung.daten_lesen'),   -- couplage menu → droit (r35 A4 : *.daten_lesen = porteurs du menu)
   ('verwaltung',    'sonder.antrag_urlaub')
 on conflict do nothing;
 

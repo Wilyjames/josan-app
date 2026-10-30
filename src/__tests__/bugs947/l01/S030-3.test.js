@@ -29,7 +29,8 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
     // ouvrait la Bilanz recevait une file VIDE. Le FAIT de cette clause (meme
     // clef de requete que l ecran Kraftstoff, donc aucune requete de plus) est
     // intact ; c etait sa MESURE qui datait d avant le droit de regard.
-    expect(APP).toContain('const bilanzLt=useLeitstand({enabled:ansichtenVon(drole||"").includes("fuel")});');
+    // 30.10.2026 · QCM LOS-R1 C6 (Inhaber a) : la garde vit dans src/lib/bilanzKraftstoff.js — « fuel » OU le bloc 04.
+    expect(APP).toContain('const bilanzLt=useLeitstand({enabled:bilanzBrauchtKraftstoff(drole)});');
     expect(APP).toContain("anfragen={bilanzLt.anfragen}");
     // la clef est unique, donc React Query ne refait aucune requete
     const H=readFileSync(new URL("../../../modules/kraftstoff/hooks.js",import.meta.url),"utf8");
@@ -45,7 +46,8 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
     // `siehtLeitstand=ansichtenVon(drole||"").includes("fuel")`). Ce qui a
     // change, c est que la garde partagee est celle du droit de VOIR — ce
     // qu un chargement est — et non plus celle du droit d AGIR.
-    expect(l).toContain('ansichtenVon(drole||"").includes("fuel")');
+    expect(l).toContain("bilanzBrauchtKraftstoff(drole)");   // QCM C6 : la même lecture de la matrice (« fuel »), plus le bloc 04 de la Bilanz
+    expect(readFileSync(new URL("../../../lib/bilanzKraftstoff.js",import.meta.url),"utf8")).toContain('ansichtenVon(d).includes("fuel")');
     expect(APP).toContain('const siehtLeitstand=ansichtenVon(drole||"").includes("fuel")');
     // et le droit d AGIR, lui, n a pas bouge d un profil.
     // 29.10.2026 · Koordinator #36 6493013719 (Rechte-Regel ③ des Inhabers geht vor) : `kann` fragt schreiben.tankbeleg_zuordnung UND schreiben.dateien über darfSchreiben (Rückfall = Schreibmatrix = Katalog, Bank w4-rechte-listen-gleich-katalog) ; Standard daher master, chefin, kraftstoff UND lnb — wie Prod 85caef48e.
