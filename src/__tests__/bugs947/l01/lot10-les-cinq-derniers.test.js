@@ -25,7 +25,7 @@ describe("S027-2 — copier une semaine ne peut plus la copier deux fois", () =>
 
   it("et la garde precede TOUS les effets, pas seulement le premier", () => {
     const iGarde = corps.indexOf("if(kopierRef.current===tag)return nd;");
-    for (const effet of ["persistAll(nd)", "logEreignis({domaene:\"plan\",aktion:\"woche_kopiert\"",
+    for (const effet of ["persistAll(nd,", "logEreignis({domaene:\"plan\",aktion:\"woche_kopiert\"",
       "setWi(weeks.findIndex", "toast(\"Woche kopiert → \""]) {
       expect(corps.indexOf(effet), effet).toBeGreaterThan(iGarde);
     }

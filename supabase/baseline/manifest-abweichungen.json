@@ -2536,6 +2536,9 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031099800": [
+      "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)"
     ]
   }
 }

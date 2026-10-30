@@ -241,9 +241,10 @@ describe("③ S97 · deux mains sur la même cellule, joué par la vraie porte",
 // ------------------------------------------------------------
 describe("④ S97 · le semis qui ne survivait pas au F5 : l'échec a enfin une voix", () => {
   it("`persistAll` ne s'arrête plus au premier refus : chaque semaine tente sa chance", () => {
-    const bloc = APP.slice(APP.indexOf("const persistAll=async(d)=>{"),
+    // 30.10.2026 · W1-h 05-H1 : persistAll(d,nur) n'écrit que les semaines nommées (planTeilSchreiben.js).
+    const bloc = APP.slice(APP.indexOf("const persistAll=async(d,nur)=>{"),
       APP.indexOf("const saveWeekDebounced="));
-    expect(bloc, "la boucle des semaines est sous try/catch").toMatch(/for\(const w of d\.weeks\)\{\s*try\{await planungRepository\.writeWeek/);
+    expect(bloc, "la boucle des semaines est sous try/catch").toMatch(/for\(const w of teil\.wochen\)\{\s*try\{await planungRepository\.writeWeek/);
     expect(bloc, "les refus sont ramassés, pas avalés").toMatch(/fehler\.push/);
     expect(bloc, "et ce qui n'est pas parti se NOMME").toMatch(/fehler\.map\(f=>f\.was\)/);
     // L'ancienne forme — celle qui abandonnait — ne doit plus exister.
@@ -254,9 +255,10 @@ describe("④ S97 · le semis qui ne survivait pas au F5 : l'échec a enfin une 
     // Sept appels en tout : cinq sous `await` (leur appelant est asynchrone et
     // porte déjà l'erreur) et DEUX qui ne pouvaient pas attendre — ceux-là ont
     // maintenant leur `.catch`. Aucun appel nu ne subsiste.
-    const alle = (APP.match(/persistAll\(nd\)/g) || []).length;
+    // 30.10.2026 · W1-h 05-H1 : persistAll(d,nur) n'écrit que les semaines nommées (planTeilSchreiben.js).
+    const alle = (APP.match(/persistAll\(nd[,)]/g) || []).length;
     const bewacht = (APP.match(/await persistAll\(nd\)/g) || []).length;
-    const gefangen = (APP.match(/persistAll\(nd\)\.catch\(/g) || []).length;
+    const gefangen = (APP.match(/persistAll\(nd(?:,\{[^}]*\})?\)\.catch\(/g) || []).length;
     expect(gefangen, "addWeek ET copyWeek").toBe(2);
     expect(bewacht + gefangen, "aucun `persistAll(nd)` nu").toBe(alle);
     expect(APP).toMatch(/\[plan\] Woche nicht angelegt/);

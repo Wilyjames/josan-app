@@ -4,7 +4,7 @@
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
 import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js"; import { doppelklick } from "../lib/doppelklick.js";   // K4-PLUS : ein « + … » je Absicht, nicht je Klick
-import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
+import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js"; import { persistTeile } from "../lib/planTeilSchreiben.js"; import { adresseNachUmbenennen } from "../lib/adresseUmbenennen.js";   // W1-h 05-H1, 06-H1
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { aenderungUebertragen, uebertragbares, zielStand, uebZielTage, UEB_MODUS } from "../lib/aenderungUebertragen.js";
 import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js";
@@ -2281,16 +2281,16 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  voient toujours une erreur — leur contrat ne change pas ; les deux
   //  autres reçoivent enfin de quoi parler.
   // ============================================================
-  const persistAll=async(d)=>{
-    const fehler=[];
+  const persistAll=async(d,nur)=>{   // W1-h 05-H1 : `nur` = seulement ces semaines (src/lib/planTeilSchreiben.js)
+    const fehler=[],teil=persistTeile(d,nur);
     try{await planungRepository.writeIndex(d.weeks.map(w=>w.tag));}
     catch(e){fehler.push({was:tt("Wochen-Übersicht"),e});}
-    for(const w of d.weeks){
+    for(const w of teil.wochen){
       try{await planungRepository.writeWeek(w.tag,w);}
       catch(e){fehler.push({was:`${tt("Wochenplan")} ${w.tag}`,e});}
     }
     // n°370 : la paie part dans `state:lohnsaetze`, le blob part sans elle.
-    try{await stammdatenSchreiben(d.stammdaten,{schreiben:sSet,drole:session?.drole});}
+    if(teil.stammdaten)try{await stammdatenSchreiben(d.stammdaten,{schreiben:sSet,drole:session?.drole});}
     catch(e){fehler.push({was:tt("Stammdaten"),e});}
     if(!fehler.length)return;
     // ============================================================
@@ -2611,7 +2611,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // sans un mot. Elle le dit maintenant, et elle nomme ce qui n'est pas
       // parti (`persistAll` ci-dessus).
       const nd={weeks,stammdaten:d?.stammdaten||normSd({mitarbeiter:[]})};
-      persistAll(nd).catch(e=>{console.warn("[plan] Woche nicht angelegt",e);
+      persistAll(nd,{tags:[w.tag],stammdaten:!d?.stammdaten}).catch(e=>{console.warn("[plan] Woche nicht angelegt",e);
         toast((e&&e.message)||tt("Speichern fehlgeschlagen"),"err");});
       setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
     return created?"ok":"existiert";};
@@ -2710,7 +2710,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // de succès reste (la copie EST faite à l'écran) ; l'échec d'écriture a
     // maintenant le sien, et il nomme ce qui n'est pas parti.
     const nd={...d,weeks};
-    if(kopierRef.current===tag)return nd;kopierRef.current=tag;persistAll(nd).catch(e=>{console.warn("[plan] Woche nicht kopiert",e);
+    if(kopierRef.current===tag)return nd;kopierRef.current=tag;persistAll(nd,{tags:ids.vergeben?[src.tag,tag]:[tag]}).catch(e=>{console.warn("[plan] Woche nicht kopiert",e);
       toast((e&&e.message)||tt("Speichern fehlgeschlagen"),"err");});
     logEreignis({domaene:"plan",aktion:"woche_kopiert",ref:tag,vorher:src.tag,nachher:tag,
       details:{quelle:src.tag,ziel:tag,kaesten:blocks.length,
@@ -8738,18 +8738,18 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // déménagement périme les trajets : la même conscience manquait d'un
     // cran au-dessus. On DÉPLACE l'entrée, on ne la duplique pas — deux
     // adresses pour un chantier seraient deux autorités.
-    const altTitel=clean((week.blocks[bi]&&week.blocks[bi].titles||[]).find(Boolean));
-    const neuTitel=clean(val);
-    if(!nurLesen&&setStammdaten&&altTitel&&neuTitel&&altTitel!==neuTitel){
-      const adrBuch={...((data.stammdaten&&data.stammdaten.baustellenAdr)||{})};
-      const alteAdr=clean(adrBuch[altTitel]);
-      if(alteAdr&&!clean(adrBuch[neuTitel])){
-        delete adrBuch[altTitel];adrBuch[neuTitel]=alteAdr;
-        setStammdaten({...data.stammdaten,baustellenAdr:adrBuch});
-        logEreignis({domaene:"stammdaten",aktion:"baustellen_adresse_verschoben",ref:neuTitel,
-          vorher:altTitel,nachher:neuTitel,details:{adresse:alteAdr}}).catch(()=>{});
-      }
-    }
+    //
+    // 30.10.2026 · K3-FIX W1-h (Audit 06-H1) — CE DÉPLACEMENT VIT AU BLUR.
+    // Il tournait ici, à CHAQUE touche : « Bahnhof Nord » → « Bahnhof Süd »
+    // écrivait les Stammdaten et une ligne de Verlauf par Zwischenstand, et
+    // un Zwischenstand qui tombait sur une autre Baustelle avec adresse
+    // (« Bahnhof ») arrêtait le déplacement — l'adresse restait orpheline
+    // sous un nom de passage, et les AUTRES semaines qui portaient encore
+    // l'ancien nom perdaient la leur. Le carnet suit maintenant le nom UNE
+    // fois, quand il se pose (`titelSitzt`, nom du focus → nom du blur), et
+    // il COPIE au lieu de déplacer si un autre Kasten porte encore l'ancien
+    // nom (src/lib/adresseUmbenennen.js).
+    //
     mut(w=>{const b=w.blocks[bi];
     for(let d=0;d<7;d++)if(b.titles[d]||tagGeplant(b.days[d]))b.titles[d]=val;
     if(!b.titles.some(Boolean))b.titles[0]=val;});};
@@ -8769,7 +8769,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const titelSitzt=(bi,e)=>{
     const eintrag=namensWache.current.blur(bi,e.target.value,{woche:week&&week.tag,block:bi});
     if(!eintrag||nurLesen)return;
-    logEreignis(eintrag).catch(()=>{});};
+    logEreignis(eintrag).catch(()=>{});const umzug=setStammdaten&&adresseNachUmbenennen({adrBuch:data.stammdaten&&data.stammdaten.baustellenAdr,alt:eintrag.vorher,neu:eintrag.nachher,weeks:data.weeks,wocheTag:week&&week.tag,bi});if(umzug){setStammdaten({...data.stammdaten,baustellenAdr:umzug.adrBuch});logEreignis({domaene:"stammdaten",aktion:umzug.kopiert?"baustellen_adresse_kopiert":"baustellen_adresse_verschoben",ref:umzug.neu,vorher:umzug.alt,nachher:umzug.neu,details:{adresse:umzug.adresse}}).catch(()=>{});}};   // W1-h 06-H1 : l'adresse suit le nom au blur
   const setAddr=(bi,v)=>{if(kastenSperrt(bi))return;   // r35 W1
     const alt=week&&week.blocks[bi]&&week.blocks[bi].addr;
     mut(w=>{w.blocks[bi].addr=v;});
@@ -9991,8 +9991,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             onClick={()=>delB(bi)}>{loeschtBi===bi?"⏳":tt("×")}</button>}
           <button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>
       <div className="k2-strip"><span className="k2-ic">⚑</span>
-        <StabilesFeld className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
-          value={hinweise[hk]||""} readOnly={nurLesen} onChange={e=>{if(!nurLesen)setHinweise({...hinweise,[hk]:e.target.value});}}/></div>
+        <GeduldigesFeld className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")} ankerName="kasten-hinweis"
+          value={hinweise[hk]||""} readOnly={nurLesen} pruefen={()=>kastenUrteil(bi)} onCommit={(v)=>{if(!nurLesen)setHinweise({...hinweise,[hk]:v});}}/></div>{/* W1-h 06-M2 : une écriture par saisie (blur/Entrée), et le mois clos la refuse comme l'adresse */}
       <div className="k2-strip"><span className="k2-paar"><span className="k2-ic">📍</span>
         <GeduldigesFeld className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
           ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>kastenUrteil(bi)} onCommit={(v)=>setAddr(bi,v)}/>{adresseHinweis(b.addr)&&<span className="hint" data-anker="kasten-adresse-unvollstaendig" title={tt("Straße + Ort")}>⚠ {tt(adresseHinweis(b.addr))}</span>/* R34 · U1 : derselbe Richter wie die Kraftstoff-Anfrage (adresseGenau), ohne zu sperren */}</span>

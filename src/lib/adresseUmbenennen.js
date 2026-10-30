@@ -1,0 +1,40 @@
+// ============================================================
+//  K3-FIX W1-h · 30.10.2026 — Audit 06-H1 : L'ADRESSE SUIT LE NOM UNE FOIS,
+//  QUAND LE NOM SE POSE (blur), PAS À CHAQUE TOUCHE.
+//
+//  `setTitle` déplaçait `stammdaten.baustellenAdr[alt]` vers le nouveau nom à
+//  CHAQUE caractère : « Bahnhof Nord » → « Bahnhof Süd » passait par
+//  « Bahnhof Nor », « Bahnhof No » … ; un Zwischenstand qui tombait sur une
+//  autre Baustelle avec adresse (« Bahnhof ») arrêtait le déplacement et
+//  l'adresse restait orpheline sous un nom de passage. Et comme le carnet est
+//  clé par le NOM pour TOUTES les semaines, les autres semaines qui portaient
+//  encore l'ancien nom perdaient la leur.
+//
+//  La règle, jouée au blur avec le nom du focus (`namensWaechter`) :
+//    · rien sans adresse sous l'ancien nom, rien si le nouveau en a déjà une ;
+//    · un AUTRE Kasten (cette semaine ou une autre) porte encore l'ancien nom
+//      → l'adresse est COPIÉE (les deux noms la gardent) ;
+//    · sinon elle est DÉPLACÉE (aucun orphelin, A10).
+// ============================================================
+import { clean } from "./format.js";
+
+const traegt = (block, name) => ((block && block.titles) || []).some((t) => clean(t) === name);
+
+/** Un autre Kasten que (wocheTag, bi) porte-t-il encore `name` ? */
+export function nameNochInGebrauch(weeks, name, { wocheTag, bi } = {}) {
+  return (weeks || []).some((w) => ((w && w.blocks) || []).some((b, i) =>
+    !(w.tag === wocheTag && i === bi) && traegt(b, name)));
+}
+
+/** @returns {null | {adrBuch: object, kopiert: boolean, alt: string, neu: string, adresse: string}} */
+export function adresseNachUmbenennen({ adrBuch, alt, neu, weeks, wocheTag, bi } = {}) {
+  const a = clean(alt), n = clean(neu);
+  if (!a || !n || a === n) return null;
+  const buch = { ...(adrBuch || {}) };
+  const adresse = clean(buch[a]);
+  if (!adresse || clean(buch[n])) return null;
+  const kopieren = nameNochInGebrauch(weeks, a, { wocheTag, bi });
+  if (!kopieren) delete buch[a];
+  buch[n] = adresse;
+  return { adrBuch: buch, kopiert: kopieren, alt: a, neu: n, adresse };
+}
