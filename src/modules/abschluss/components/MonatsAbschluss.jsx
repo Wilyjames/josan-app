@@ -12,7 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
 import { euro, euroOderStrich } from "../../../lib/format.js";
-import { C } from "../../../styles.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import LeseFehler from "../../../components/LeseFehler.jsx";
+import { C } from "../../../styles.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID (13 h 30) : « avant un acte qui peut être
 // très important, on doit demander si elle est sûre ET dire que c'est
 // irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
@@ -21,7 +21,7 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 import { frage } from "../../../lib/frage.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { abschlussRepository } from "../repository.js";
+import { abschlussRepository, ABSCHLUSS_KEY } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stundenText,
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
   // plus bas, et `logic.js`.
@@ -238,7 +238,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(false);
   };
 
-  const lese = leseZustand([q]); if (lese.zustand === "fehler") return <section className="sec"><LeseFehler text="Abschluss-Stand nicht lesbar" onErneut={lese.erneut} anker="lohn-abschluss.fehler" /></section>; if (laedt) return <section className="sec"><div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div></section>; // W1-j (17-M5): Lesefehler ist kein offener Monat, beim Laden Skelett statt nichts
+  const lese = leseZustand([q]); const lf = useLeseFehler(ABSCHLUSS_KEY); if (lese.zustand === "fehler" || lf) return <section className="sec"><LeseFehlerHinweis fehler className="hint" onErneut={() => Promise.all([quelleNeuLaden(ABSCHLUSS_KEY), lese.erneut()])} text={tt("Abschluss-Stand nicht lesbar — ob der Monat offen oder geschlossen ist, ist unbekannt.")} /></section>; if (laedt) return <section className="sec"><div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div></section>; // W1-j (17-M5): Lesefehler ist kein offener Monat, beim Laden Skelett statt nichts
 
   return (
     <section className="sec">

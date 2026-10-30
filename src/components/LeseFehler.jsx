@@ -1,22 +1,39 @@
-// W1-j (Audit 30.10.2026) — der Lesefehler eines Bereichs, auf Deutsch, mit
-// „Erneut versuchen“ (refetch, kein Neuladen der Seite). Gleiche Form wie die
-// kompakte LadeWache von K4-MA-SPINNER. `veraltet`: ein Band über dem letzten
-// Stand statt eines Ersatzschirms. Regel: lib/leseZustand.js.
+// ============================================================
+//  30.10.2026 · K4-L-FEHLERTEXTE (Audit G6, 37-2) — « KONNTE NICHT GELADEN
+//  WERDEN » STATT « KEINE EINTRÄGE ».
+//
+//  `useLeseFehler(quelle)` (lib/leseFehlerHook.js) hört auf den Lesefehler-Stand
+//  (`lib/leseFehler.js`, gespeist von `sGet`). `LeseFehlerHinweis` ist die Fehlerform eines leeren
+//  Zustands : deutscher Satz, « Erneut laden ». Ohne eigenes `onErneut` liest
+//  der Knopf die gefallenen Schlüssel neu und invalidiert deren Abfragen.
+// ============================================================
+import { useState } from "react";
 import { tt } from "../i18n.js";
+import { useLeseFehler, quelleNeuLaden } from "../lib/leseFehlerHook.js";
 
-export default function LeseFehler({ text, onErneut, veraltet = false, anker = "lese.fehler" }) {
-  const knopf = typeof onErneut === "function"
-    && <button type="button" className={veraltet ? "btn-ghost sm" : "btn-prim"} style={{ width: "auto" }}
-      onClick={() => onErneut()}>↻ {tt("Erneut versuchen")}</button>;
-  if (veraltet) return (
-    <div className="hint" role="status" data-anker={anker} data-zustand="veraltet"
-      style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-      <span>⚠ {tt("Keine Verbindung — angezeigt wird der zuletzt gelesene Stand.")}</span>{knopf}
-    </div>);
+/**
+ * Die Fehlerform eines leeren Zustands.
+ * `fehler` erzwingt sie (z. B. `q.isError`), sonst zählt der Lesefehler-Stand von `quelle`.
+ */
+export function LeseFehlerHinweis({ quelle = null, fehler = false, onErneut = null, text = null, className = "empty" }) {
+  const f = useLeseFehler(quelle);
+  const [laeuft, setLaeuft] = useState(false);
+  if (!f && !fehler) return null;
+  const erneut = async () => {
+    setLaeuft(true);
+    try { if (onErneut) await onErneut(); else await quelleNeuLaden(quelle); } finally { setLaeuft(false); }
+  };
   return (
-    <div role="alert" data-anker={anker} data-zustand="fehler" style={{ padding: 16, lineHeight: 1.6 }}>
-      <div style={{ fontWeight: 700 }}>⚠ {tt(text || "Die Daten konnten nicht geladen werden")}</div>
-      <div style={{ opacity: 0.8, margin: "4px 0 10px" }}>{tt("Bitte Verbindung prüfen und erneut versuchen. Bleibt der Fehler, bitte die Disposition informieren.")}</div>
-      {knopf}
+    <div className={className + " lese-fehler"} role="alert">
+      <span>{text || tt("Konnte nicht geladen werden — die Daten wurden nicht gelesen, die Liste ist also nicht unbedingt leer.")}</span>{" "}
+      <button type="button" className="btn-ghost sm" onClick={erneut} disabled={laeuft}>
+        {laeuft ? tt("Wird geladen …") : tt("Erneut laden")}</button>
     </div>);
+}
+
+/** Ein leerer Zustand, der bei einem Lesefehler von `quelle` zur Fehlerform wird. */
+export function LeerOderFehler({ quelle, onErneut = null, children }) {
+  const f = useLeseFehler(quelle);
+  if (f) return <LeseFehlerHinweis quelle={quelle} onErneut={onErneut} />;
+  return <div className="empty">{children}</div>;
 }
