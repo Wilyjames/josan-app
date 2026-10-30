@@ -19168,7 +19168,7 @@
     "anker": [
      "material-ausgeben-direkt"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1634 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1640 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungBuchen : ansicht « matverfolgung », chemin « Material-QR › Artikel › Ausgeben (Ausgabe par QR) »"
    },
    "funktion": [
     "BE|material|material-ausgeben-direkt",
@@ -19537,7 +19537,7 @@
     "anker": [
      "material-etiketten-qr-einzel"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1596 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1602 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.qrEinzelKategorieSetzen : ansicht « matverfolgung », chemin « QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator) »"
    },
    "funktion": [
     "BE|material|material-etiketten-qr-einzel"
@@ -19695,7 +19695,7 @@
     "anker": [
      "material-transferieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1066 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1072 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.transferBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren »"
    },
    "funktion": [
     "BE|material|material-transferieren"
@@ -19917,7 +19917,7 @@
     "anker": [
      "material-verlust-melden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1559 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialVerfolgung.jsx:1565 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verlustBuchen : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
    },
    "funktion": [
     "BE|material|material-verlust-melden",

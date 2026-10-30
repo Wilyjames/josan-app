@@ -136,7 +136,7 @@ export function BaustellenAusgabeSheet({ baustelle, inventar = [], bewegungen = 
                 onChange={(e) => setMengen((m) => ({ ...m, [a.id]: e.target.value }))} />
             </label>
           ))}
-          <button className="btn-prim" style={{ marginTop: 10 }} disabled={busy || nurLesen || !gewaehlt.length}
+          <button className="btn-prim" style={{ marginTop: 10 }} disabled={busy || nurLesen || !gewaehlt.length} title={nurLesen ? tt("Nur lesen — die Ausgabe braucht das Schreibrecht für Material.") : !gewaehlt.length ? tt("Erst eine Menge eintragen.") : ""}
             data-anker="material.baustellen-ausgabe-buchen" onClick={buchen}>
             ✓ {tt("Ausgabe buchen")}{gewaehlt.length ? ` (${gewaehlt.length})` : ""}</button>
         </div>
