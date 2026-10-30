@@ -154,7 +154,12 @@ describe("Audit 09-M5 · der neue TÜV aus der Lesebox", () => {
 
   it("der Schirm : nur Schreib-Rollen bekommen das Feld ; Zeilen unverändert", () => {
     const fb = lies("../components/FuhrparkBereich.jsx");
-    expect(zeilen(fb)).toBe(2348);
+    // Zeilenneutral heißt : keine zitierte Zeile wandert. Was andere Zweige ans Ende hängen, ist erlaubt.
+    const zeileVon = (s) => fb.split("\n").findIndex((l) => l.includes(s)) + 1;
+    expect(zeilen(fb)).toBeGreaterThanOrEqual(2348);
+    expect(zeileVon('} from "../logic.js"; import { tuevNeuEintragen }')).toBe(62);
+    expect(zeileVon("function WartungTab({ fp, toast, nurLesen = false }) {")).toBe(1534);
+    expect(zeileVon('case "fzwartung":  return <WartungTab')).toBe(2327);
     expect(fb).toContain('case "fzwartung":  return <WartungTab fp={fp} toast={toast} nurLesen={nurLesen} />;');
     expect(fb).toContain("function WartungTab({ fp, toast, nurLesen = false }) {");
     expect(fb).toMatch(/okLabel: tt\(nurLesen \? "Schließen" : "Neues TÜV-Datum eintragen"\), \.\.\.\(nurLesen \? \{\} : \{ abbrechenLabel: tt\("Schließen"\), eingabe:/);
