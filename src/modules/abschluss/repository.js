@@ -194,7 +194,7 @@ const kv = {
   // signature que l'argument peut être omis — exactement ce que la garde
   // interdit. Le paramètre RESTE (il est lu), il n'a plus de défaut : la
   // signature dit désormais la même chose que le corps.
-  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null }) {
+  async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null, hintergrund = false }) {
     const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const fehler = abschlussFehler({ monat }) || zukunftFehler(monat);
@@ -285,12 +285,24 @@ const kv = {
     // mois de CHAQUE Abteilung se produit et s'archive de lui-même. Import
     // dynamique (dokumentation lit abschluss : pas de cycle au chargement) ;
     // une Abteilung qui échoue est nommée dans la trace, la clôture tient.
-    let dokumentationen;
-    try {
-      const { dokumentationRepository } = await import("../dokumentation/repository.js");
-      dokumentationen = await dokumentationRepository.monatArchivieren({ monat, akteur, drole: rolle || "master" });
-    } catch (e) { console.warn("[abschluss] Dokumentationen des Monats", e); dokumentationen = { archiviert: [], fehler: [{ abteilung: "alle", fehler: String((e && e.message) || e).slice(0, 160) }] }; }
-    return { ...neu, dokumentationen };
+    //
+    // AUDIT 17-H2 (30.10.2026) — 17 Abteilungen nacheinander, auf 390 px
+    // 10–30 s « busy » : avec `hintergrund`, le mois est clos dès que le
+    // verrou est écrit, et les livres suivent (`archivLaeuft`). Toujours EN
+    // SÉRIE : `archivieren` lit et réécrit la même clé, deux livres en
+    // parallèle s'écraseraient. La promesse ne rejette jamais — un échec
+    // devient une ligne de `fehler`, que l'écran compte (`archivMeldung`).
+    const archiv = (async () => {
+      try {
+        const { dokumentationRepository } = await import("../dokumentation/repository.js");
+        return await dokumentationRepository.monatArchivieren({ monat, akteur, drole: rolle || "master" });
+      } catch (e) {
+        console.warn("[abschluss] Dokumentationen des Monats", e);
+        return { archiviert: [], fehler: [{ abteilung: "alle", fehler: String((e && e.message) || e).slice(0, 160) }] };
+      }
+    })();
+    if (hintergrund) return { ...neu, dokumentationen: null, archivLaeuft: archiv };
+    return { ...neu, dokumentationen: await archiv };
   },
 
   /** ROUVRIR — jamais en silence : un motif est exigé. Rouvrir un mois
@@ -396,6 +408,21 @@ const kv = {
     const a = await kv.fuerMonat(monat);
     return !!(a && a.status === "geschlossen");
   },
+};
+
+
+/** AUDIT 17-H2 — LE RÉSULTAT DES LIVRES DU MOIS, EN UNE PHRASE. Avant, personne
+ *  ne lisait `dokumentationen.fehler` : le toast disait toujours « geschlossen ».
+ *  `null` quand il n'y a rien à dire (rien lu). */
+export const archivMeldung = (d) => {
+  if (!d) return null;
+  const ok = (d.archiviert || []).length;
+  const fehler = d.fehler || [];
+  if (fehler.length) {
+    return { typ: "err", text: `${tt("Monatsbücher:")} ${fehler.length} ${tt("nicht archiviert")}`
+      + ` (${fehler.map((f) => f.abteilung).join(", ")}) — ${ok} ${tt("archiviert")}` };
+  }
+  return { typ: "ok", text: `${tt("Monatsbücher archiviert:")} ${ok}` };
 };
 
 export const abschlussRepository = seriellesRepository(ABSCHLUSS_KEY, kv,

@@ -19,7 +19,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (S59) — la garde de rôle de ce module trace ses REFUS, comme
 // toutes celles de la maison : `zugriffVerweigert` (lib/verlauf.js).
@@ -90,6 +90,16 @@ export const verworfeneFaelle = (liste) => (liste || []).filter((f) => f.verworf
 // ============================================================
 export const offeneFaelleImMonat = (liste, monat) =>
   offeneFaelle(liste).filter((f) => !monat || f.monat === monat);
+
+/** AUDIT 15-H2 (30.10.2026) — die offenen Fälle des Monats, die DIESE Person
+ *  halten : ihre eigenen, und die ohne Person (die halten den ganzen Monat).
+ *  Ohne Person in der Frage hält jeder offene Fall — im Zweifel geht kein
+ *  Geld raus. Dieselbe Autorität (`offeneFaelleImMonat`), nur enger gelesen. */
+export const offeneFaelleFuerPerson = (liste, monat, name) => {
+  const offen = offeneFaelleImMonat(liste, monat);
+  if (!clean(name)) return offen;
+  return offen.filter((f) => !clean(f.name) || gleicherName(f.name, name));
+};
 
 // ============================================================
 //  05.09.2026 — DÉCISION 26b DE WILFRID : UN CAS A UN NUMÉRO LISIBLE.
@@ -180,11 +190,11 @@ export function nummeriert(liste) {
 //  n'a pas pu être lu ne bloque personne ; le bandeau rouge de l'écran, lui,
 //  continue de parler.
 // ============================================================
-export async function offeneFaelleLesen(monat) {
+export async function offeneFaelleLesen(monat, name = null) {
   let l;
   try { l = await sGet(LOHN_KLAERUNG_KEY, []); }
   catch (e) { console.warn("[lohn-klaerung] Fälle unlesbar", e); return []; }
-  return offeneFaelleImMonat(nummeriert(Array.isArray(l) ? l : []), monat);
+  return offeneFaelleFuerPerson(nummeriert(Array.isArray(l) ? l : []), monat, name);
 }
 
 /** Le numéro qu'un cas NEUF de ce mois recevra, la liste courante étant celle-ci. */

@@ -21,7 +21,7 @@ import { C } from "../../../styles.js";
 import { frage } from "../../../lib/frage.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { abschlussRepository } from "../repository.js";
+import { abschlussRepository, archivMeldung } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stundenText,
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
   // plus bas, et `logic.js`.
@@ -103,6 +103,9 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // ============================================================
   nurZustand = false }) {
   const [busy, setBusy] = useState(false);
+  // AUDIT 17-H2 — les livres du mois après la clôture : `laeuft` pendant
+  // l'archivage en arrière-plan, puis la phrase d'`archivMeldung`.
+  const [archivStand, setArchivStand] = useState(null);
   const [grund, setGrund] = useState("");
   const [oeffnenOffen, setOeffnenOffen] = useState(false);
 
@@ -190,13 +193,23 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     if (!ja) return;
     setBusy(true);
     try {
-      await abschlussRepository.schliessen({
+      const r = await abschlussRepository.schliessen({
         monat, akteur: akteurName(drole), rolle: drole,
-        schreibRechte,
+        schreibRechte, hintergrund: true,
         erzwungen, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
       });
       toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
       laden();
+      // AUDIT 17-H2 — le mois est clos ; les livres suivent sans tenir l'écran,
+      // et leur résultat se DIT (avant : `fehler` n'était lu par personne).
+      if (r && r.archivLaeuft) {
+        setArchivStand({ monat, laeuft: true });
+        r.archivLaeuft.then((d) => {
+          const m = archivMeldung(d);
+          setArchivStand(m ? { monat, ...m } : null);
+          if (m && m.typ === "err" && toast) toast(m.text, "err");
+        });
+      }
     } catch (e) { toast && toast(abschlussFehlerText(e), "err"); }
     setBusy(false);
   };
@@ -264,6 +277,12 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             mois ouvert elle dit où sont les verrous, sur un mois clos elle dit
             qu'il n'est pas seul. Elle ne paraît que s'il y en a — un mois
             ouvert dans une maison sans aucune clôture n'a rien à annoncer. */}
+        {archivStand && archivStand.monat === monat && (
+          <div className="hint" data-anker="lohn-abschluss-archiv"
+            style={archivStand.typ === "err" ? { color: C.red, fontWeight: 700 } : undefined}>
+            📚 {archivStand.laeuft ? tt("Monatsbücher werden archiviert …") : archivStand.text}
+          </div>
+        )}
         {andereGeschlossen.length > 0 && (
           <div className="hint" title={andereGeschlossen.join(" · ")}>
             🔒 {tt("Monat")} {tt("geschlossen")}:{" "}
