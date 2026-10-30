@@ -741,12 +741,12 @@ export const satzGerundet = (v) => (typeof v === "number" && Number.isFinite(v) 
  *  elle ne refuse pas) : l'appelant ne doit pas y lire « aucun taux ». */
 export async function lohnZeilenLesen() {
   const saetze = new Map();
-  for (const r of await tabelleLesen("lohn_stundensaetze", "source_key,mitarbeiter_ref,art,funktion,satz,gueltig_ab"))
-    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER) === SEIT_IMMER)
+  for (const r of await alleZeilenLesen("lohn_stundensaetze", "source_key,mitarbeiter_ref,art,funktion,satz,gueltig_ab"))   // K3-STUNDENLOHN : toutes les pages (voir en fin de fichier)
+    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER).slice(0, 10) === SEIT_IMMER)
       saetze.set(r.source_key, { ref: r.mitarbeiter_ref, art: r.art, funktion: r.funktion || null, satz: Number(r.satz) });
   const zusaetze = new Map();
-  for (const r of await tabelleLesen("lohn_funktionszusaetze", "source_key,funktion,zusatz,gueltig_ab"))
-    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER) === SEIT_IMMER)
+  for (const r of await alleZeilenLesen("lohn_funktionszusaetze", "source_key,funktion,zusatz,gueltig_ab"))
+    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER).slice(0, 10) === SEIT_IMMER)
       zusaetze.set(r.source_key, { funktion: r.funktion, zusatz: Number(r.zusatz) });
   return { saetze, zusaetze };
 }
@@ -781,4 +781,31 @@ export async function bueroZeilenNachziehen(refs) {
     throw e;
   }
   return data || { ok: true, fichen: [] };
+}
+
+// ============================================================
+//  K3-STUNDENLOHN · 30.10.2026 (Meldung Nr. 12) — LES BARÈMES SE LISENT EN
+//  ENTIER. PostgREST coupe une sélection sans `range` à `max_rows` (1000 par
+//  défaut chez Supabase) ; la production porte 1549 taux (docs/EXT-DOMAENEN-EF.md:194).
+//  `lohnZeilenLesen` rendait donc une table tronquée, et chaque taux au-delà
+//  de la coupe partait avec `alt: null` — refusé (`satz_geaendert`) par une
+//  ligne qui existe. Une réponse plus courte qu'une page est la table entière :
+//  c'est EXACTEMENT la lecture d'avant (une requête). Une page pleine peut être
+//  coupée : on relit alors par pages, dans un ordre stable (`source_key`,
+//  unique), jusqu'à une page incomplète. Le jour est comparé sur ses dix
+//  premiers caractères : une date rendue avec son heure reste « depuis toujours ».
+// ============================================================
+const SEITE = 1000;
+async function alleZeilenLesen(tabelle, spalten) {
+  const erste = await tabelleLesen(tabelle, spalten);
+  if (erste.length < SEITE) return erste;
+  const supabase = await sb();
+  const aus = [];
+  for (let ab = 0; ; ab += SEITE) {
+    const { data, error } = await supabase.from(tabelle).select(spalten).order("source_key").range(ab, ab + SEITE - 1);
+    if (error) throw new Error(tabelle + ": " + error.message);
+    const seite = data || [];
+    aus.push(...seite);
+    if (seite.length < SEITE) return aus;
+  }
 }

@@ -347,7 +347,7 @@ async function lohnZuerst(altLs, neuLs) {
   if (!liste.length) return;
   try { await lohnSchreiben(liste); }
   catch (e) {
-    if (e && e.code === "satz_geaendert") {
+    if (e && e.code === "satz_geaendert") { if (await tabelleNachziehen(altLs, neuLs)) return;   // K3-STUNDENLOHN (Nr. 12) : une table EN RETARD sur le KV n'est pas une collision (voir en fin de fichier)
       const k = new Error(KOLLISION_MELDUNG);
       k.kollision = true; k.satz = e.ref || null; k.cause = e;
       throw k;
@@ -1063,4 +1063,37 @@ function ohneKonfigTeil(blob, drole) {
   const out = { ...blob };
   for (const k of KONFIG_FELDER_STRENG) delete out[k];
   return out;
+}
+
+// ============================================================
+//  K3-STUNDENLOHN · 30.10.2026 — MELDUNG DES INHABERS NR. 12 (#20 6521827583) :
+//  « Man kann den individuellen Stundenlohn nicht eintragen. »
+//
+//  `lohnZuerst` envoie chaque taux avec la valeur LUE DANS LE KV (`alt`) ;
+//  `lohnsatz_schreiben` la compare à la TABLE (20261010150000:179). Quand la
+//  table traîne derrière le KV — un état du KV que l'ancien miroir n'a pas
+//  repris (le constat `lese_abw lohnsaetze`, K4 #43 6522290457) — chaque saisie
+//  de ce taux tombait en `satz_geaendert` : message de collision, KV intact,
+//  le champ revenait à l'ancien chiffre, et le rechargement n'y changeait rien
+//  (le rapprochement à la lecture est éteint, quellenRegister.js `aktiv:false`).
+//
+//  ICI : avant de dire « collision », on relit le KV. S'il porte encore ce que
+//  la page a lu, personne n'est passé entre-temps : c'est la table qui est en
+//  retard. Elle est alors amenée au nouvel état (le KV gagne, comme
+//  `lohnsaetze_uebernehmen`), chaque ligne avec ce qu'ELLE porte comme `alt` —
+//  la même porte, le même droit, la même transaction. Si le KV a bougé, c'est
+//  une vraie collision : `false`, et l'appelant la dit comme avant. Un second
+//  refus de la porte reste lui aussi une collision. Banc :
+//  `__tests__/stundenlohn/k3-stundenlohn-individuell-pglite.test.js`.
+// ============================================================
+async function tabelleNachziehen(altLs, neuLs) {
+  let kv, ist;
+  try { kv = await sGet(LOHNSAETZE_KEY, null); ist = await lohnZeilenLesen(); }
+  catch { return false; }
+  if (lohnAenderungen(lohnKarte(kv), lohnKarte(altLs)).length) return false;
+  const liste = lohnAenderungen(lohnKarte(neuLs), ist);
+  try { if (liste.length) await lohnSchreiben(liste); }
+  catch (e) { if (e && e.code === "satz_geaendert") return false; throw e; }
+  abgleichZaehlen("lohn", "nachgezogen");
+  return true;
 }
