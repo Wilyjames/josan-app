@@ -68,7 +68,7 @@ describe("② Netz · kein Spinner länger als ≈ 10 s", () => {
   it("index.html: der statische Boot-Schirm spricht nach der Frist (Neu laden)", () => {
     const html = lies("index.html");
     expect(html).toMatch(/id="boot0"/);
-    expect(html).toMatch(/<script src="\/boot-wache.js"><\/script>/);
+    expect(html).toMatch(/<script async src="\/boot-wache.js"><\/script>/);
     const wache = lies("public/boot-wache.js");
     expect(wache).toMatch(/FRIST = 12000/);
     expect(wache).toMatch(/"Neu laden"/);
