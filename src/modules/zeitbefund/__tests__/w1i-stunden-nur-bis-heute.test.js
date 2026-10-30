@@ -125,7 +125,7 @@ describe("das Schirm liest die Teilung", () => {
     expect(APP).toContain(".filter(r=>wocheImZeitraum(r.monday,teil.zeitraum));},[data,teil]);");
     expect(APP).toContain("const proMonat=useMemo(()=>{const m={};teil.imZeitraum.forEach(");
     expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);");
-    expect(APP).toContain("const soll=sk.sollMin;const saldo=kontoNet-soll;");
+    expect(APP).toContain("const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;");
   });
   it("der Zeitraum steht am Schirm, die Zukunft heißt „geplant“", () => {
     expect(APP).toContain('{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h');

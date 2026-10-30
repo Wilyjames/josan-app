@@ -19,7 +19,7 @@ describe("S025-7 · le Soll du Stundenkonto comptait les semaines ou la personne
     // SERVIE (rejouée ci-dessous et dans vertragsWochen.test.js).
     // W1-i (03-H1/03-M4) : Soll und Ist lesen dieselbe Liste — die abgeschlossenen Wochen des Zeitraums.
     expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);");
-    expect(APP).toContain("        const soll=sk.sollMin;const saldo=kontoNet-soll;");
+    expect(APP).toContain("        const soll=sk.sollMin;const saldo=kontoNet+gs.minuten-soll;");
   });
 
   it("il compte la MEME source que qNet", () => {
