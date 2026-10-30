@@ -38,13 +38,19 @@ export const ALTER_SPEICHER = "kv";
  *  `dual` = beide zugleich (auch das liest schon die neue Seite). */
 export const NEUE_SPEICHER_WERTE = Object.freeze(["dual", "tables", "storage"]);
 
-/** Schalter, die NICHT vom Speicher sprechen, obwohl sie in derselben Karte
+/*  Schalter, die NICHT vom Speicher sprechen, obwohl sie in derselben Karte
  *  wohnen: `<domaene>:kv` = "aus" (die Kopie ins KV), `chat:bilanz` =
  *  "server" (eine Rechnung, kein Speicher), `<domaene>:cas` = "eintrag"
  *  (die Form des Schreibens). Keiner von ihnen trägt je einen der drei
- *  Werte oben — sie sind hier nur genannt, damit der nächste Leser nicht
- *  nach ihnen sucht. */
-export const KEINE_SPEICHER_SCHALTER = Object.freeze([":kv", ":cas", "chat:bilanz"]);
+ *  Werte oben — sie stehen hier nur, damit der nächste Leser nicht nach
+ *  ihnen sucht.
+ *
+ *  SIE STANDEN BIS HIERHER ALS `export const KEINE_SPEICHER_SCHALTER`. Den
+ *  Export hat niemand gelesen (eine Nennung im ganzen Depot: er selbst), und
+ *  er trug nichts, was dieser Absatz nicht schon sagt — die drei Schalter
+ *  sind oben beim Namen genannt. Als Liste im Code sah er aus wie eine Regel,
+ *  die irgendwo geprüft wird; das war er nie. Das Wissen bleibt, die falsche
+ *  Zusage geht. */
 
 /** Der Name eines Schalters, wie ein Mensch ihn liest: `kvs:dokumente` →
  *  `dokumente`, `dateien_foto` → `dateien_foto`. Das Präfix `kvs:` trägt

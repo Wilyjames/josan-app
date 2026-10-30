@@ -48,7 +48,13 @@
 -- `delete` für `authenticated`: « nichts wegwerfen » (Inhaber 18:42Z).
 --
 -- Rejouable: create table/index if not exists, on conflict do update,
--- create or replace function, cron.unschedule vor cron.schedule.
+-- create or replace function, und `cron.schedule` allein — es ERSETZT einen
+-- Auftrag desselben Namens (pg_cron hängt an `jobname`), ein
+-- `cron.unschedule` davor braucht es dafür nicht. Siehe ③ unten: die Doublure
+-- des Bancs (scripts/lib/migrations-bootstrap.mjs:57) kennt `schedule` und
+-- KEIN `unschedule`, ein Vorlauf davor nähme der Migration also den Banc.
+-- (Die ROLLBACK-Zeile unten ist ein anderer Fall: dort soll der Auftrag
+-- wirklich weg, und dort ist `cron.unschedule` richtig.)
 -- ROLLBACK:
 --   select cron.unschedule('papierkorb-frist');
 --   die Funktion papierkorb_frist_leeren aus 20261030270000 (Zeilen 366-385)
