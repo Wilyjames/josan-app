@@ -25,6 +25,9 @@ import LeitstandZuordnung from "./LeitstandZuordnung.jsx"; import LeitstandDoppe
 // regarde chantier par chantier, véhicule par véhicule, homme par homme.
 import KraftstoffNavigationsListe from "./KraftstoffNavigationsListe.jsx";
 import { kraftstoffNavigation, kraftstoffZeilen } from "../navigation.js";
+// La tête commune des quatre modules (K1-NAVI) porte l'état : recherche,
+// filtres, regroupement, KW — gardés par module sur cet appareil.
+import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
@@ -44,11 +47,11 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff", rolle: drole, schreibRechte });
   const { fahrzeuge } = useFahrzeuge();
   const [seg, setSeg] = useState("anfragen");
-  // L'axe de regroupement vit ICI, pas dans l'écran de la liste : quand la
-  // composante commune `useModulNavigation` (K1-NAVI) arrivera, elle le
-  // tiendra avec la recherche et les filtres, et il n'y aura qu'un endroit à
-  // reprendre. Le défaut est le chantier — c'est le mot de l'ordre.
-  const [navAchse, setNavAchse] = useState("baustelle"); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
+  // L'état de la navigation — recherche, filtres, regroupement, KW — vit
+  // dans le hook commun, qui le garde par module (`app:modulnav:kraftstoff`).
+  // Le regroupement par défaut est le CHANTIER : c'est le mot de l'ordre
+  // (« Baustelle par Baustelle »). La KW part sur la semaine en cours.
+  const modulNav = useModulNavigation("kraftstoff", { standard: { gruppe: "baustelle", kw: "heute" } }); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
   const qUk = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const qUkE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
     queryFn: () => unterkunftEntscheidungRepository.liste() });
@@ -149,8 +152,8 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           `ModulNavigation` (K1-NAVI, `feat/modul-navigation`) : cet écran
           garde leur place libre plutôt que d'en bâtir une seconde — les
           quatre modules de l'ordre doivent se tenir d'un seul geste. */}
-      {seg === "navigation" && <KraftstoffNavigationsListe onAchse={setNavAchse}
-        nav={kraftstoffNavigation({ zeilen: navZeilen, achse: navAchse, zeitraum: { art: "alles" } })} />}
+      {seg === "navigation" && <KraftstoffNavigationsListe nav={modulNav}
+        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />}
       {seg === "bericht" && <LeitstandBericht lt={lt} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
     </div>
   );

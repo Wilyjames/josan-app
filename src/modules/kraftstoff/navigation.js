@@ -4,11 +4,25 @@
 //    Baustelle par Baustelle et ça doit être bien visible avec un excellent
 //    système de navigation.. pareil pour le Kraftstoff.. »
 //
-//  CE FICHIER NE MONTE AUCUN ÉCRAN. Grouper, compter, chercher, filtrer et
-//  choisir une semaine sont des règles MÉTIER : elles doivent se lire et se
-//  mesurer sans rendre un seul composant. L'écran (barre de recherche, chips,
-//  sélecteur ◀ KW nn ▶) vient de la composante commune `ModulNavigation` —
-//  ce module lui tend des données déjà rangées, il ne dessine rien.
+//  CE FICHIER NE MONTE AUCUN ÉCRAN et, depuis le merge de `feat/modul-navigation`
+//  (K1-NAVI, RENDU `c1385b0cd`), IL NE REFAIT PLUS CE QUE LA NAVIGATION
+//  COMMUNE SAIT FAIRE.
+//
+//  LE PARTAGE, ET POURQUOI IL EST LÀ. Chercher, filtrer, choisir une semaine
+//  et grouper sont les mêmes gestes dans les quatre modules de l'ordre
+//  (Material, Leistungsnachweis, Unterkunft, Kraftstoff) : ils vivent une
+//  seule fois, dans `gemeinsam/modulNavigation.js`. Ce qui reste ici est ce
+//  que seul le carburant sait : ce qu'est une LIGNE (qui, quel véhicule,
+//  quel chantier, quelle station, combien, quels km), ce que sont ses
+//  LAGEN, et comment on les COMPTE. J'avais écrit les deux ; les miennes
+//  sont parties au merge, et ce fichier ne garde que sa part.
+//
+//  CE QUI EST PARTI, ET CE QUI LE REMPLACE :
+//    · `kraftstoffSuche`   → `nav.treffer(liste, KRAFTSTOFF_SUCHFELDER, …)`
+//    · `kraftstoffFilter`  → le même `treffer`, avec `KRAFTSTOFF_PRUEFER`
+//    · `kwVerschieben` / `kwHeute` / `zeitraumFenster` / `imFenster`
+//                          → `kwVerschieben`, `inKw`, `kwVon` (gemeinsam)
+//    · le tri des groupes  → `nav.gruppieren`, qui range déjà « ohne » en fin
 //
 //  UNE SEULE AUTORITÉ POUR CHAQUE FAIT. Rien ici ne recalcule ce que le
 //  module sait déjà dire :
@@ -42,7 +56,7 @@
 //  n'est pas revenue du dépôt, les compteurs valent `undefined`. Zéro veut
 //  dire « j'ai regardé et il n'y a rien », et il s'affiche en vert.
 // ============================================================
-import { clean, zahlAusDe, slug } from "../../lib/format.js";
+import { clean, slug } from "../../lib/format.js";
 import { berlinTag } from "../../lib/dates.js";
 import { anfrageZeitpunkt, belegFehlt, istGenehmigt, leitstandSortiert,
   periodenKey, betragDerAnfrage, kmDerAnfrage } from "./logic.js";
@@ -62,13 +76,6 @@ export const NAV_LAGEN = [
 /** Les trois axes de regroupement nommés par l'ordre. */
 export const GRUPPIER_ACHSEN = ["baustelle", "fahrzeug", "person"];
 
-/** Titre du groupe qui recueille ce qui n'a pas de valeur sur l'axe. */
-const OHNE_WERT_LABEL = {
-  baustelle: "Ohne Baustelle (Besondere Fahrten)",
-  fahrzeug: "Ohne Fahrzeug",
-  person: "Ohne Namen",
-};
-
 /** La Lage d'une demande : les trois cases qui s'excluent. `null` pour un
  *  statut que la maison ne connaît pas — il reste comptable au total, il ne
  *  se range pas de force dans une case. */
@@ -79,6 +86,25 @@ function lageVon(a) {
   return istGenehmigt(a.status) ? "freigegeben" : null;
 }
 
+// ------------------------------------------------------------
+//  DEUX CLÉS POUR UN CHANTIER, ET IL EN FAUT DEUX.
+//
+//  `baustelleKey` est celle du BAUSTELLENKASTEN : `${weekTag}|${bi}`, la
+//  semaine comprise. C'est la bonne pour la Zuordnung d'un Tankbeleg — un
+//  casier appartient à une semaine — et c'est celle que le repository écrit.
+//
+//  Mais elle ne peut pas grouper l'écran. « Baustelle par Baustelle » (ordre
+//  de l'Inhaber) veut dire LE CHANTIER : Mannheim Rbf, pas « Mannheim Rbf en
+//  KW 43 » puis « Mannheim Rbf en KW 44 ». Mesuré sur ce banc : un chantier
+//  de deux semaines rendait DEUX groupes du même nom, l'un sous l'autre.
+//  Un chantier qui dure huit semaines en rendrait huit, et la navigation
+//  aurait rangé la file sans la rendre lisible.
+//
+//  La ligne porte donc les deux : `baustelleKey` pour la Zuordnung, et
+//  `baustelleGruppe` — le NOM réduit — pour grouper et filtrer. Sans nom
+//  (une Schicht dont `schichtInfo` manque), la clé du casier sert de
+//  repli : mieux vaut un groupe par semaine que rien du tout.
+// ------------------------------------------------------------
 /** La clé du Baustellenkasten — MÊME fabrication que la Zuordnung du
  *  repository (`${teile[0]}|${teile[1]}`). `null` sans Schicht. */
 function baustelleKeyVon(a) {
@@ -105,6 +131,8 @@ export function kraftstoffZeile(a, { fahrzeuge = [] } = {}) {
   // doit pouvoir écrire « Betrag offen » au lieu d'un « 0,00 € » qui ferait
   // croire à une demande chiffrée à rien.
   const chiffriert = freigegeben != null || vorschlag != null;
+  const baustelle = clean(a.schichtInfo && a.schichtInfo.baustelle);
+  const kasten = baustelleKeyVon(a);
   return {
     id: a.id,
     anfrage: a,                       // la carte garde sa source : l'écran décide
@@ -117,8 +145,10 @@ export function kraftstoffZeile(a, { fahrzeuge = [] } = {}) {
     kennzeichen: clean(f && f.kennzeichen),
     fahrzeugName: clean(f && f.name),
     fahrzeugTyp: a.fahrzeugTyp || null,
-    baustelle: clean(a.schichtInfo && a.schichtInfo.baustelle),
-    baustelleKey: baustelleKeyVon(a),
+    baustelle: baustelle,
+    baustelleKey: kasten,
+    // Pour grouper et filtrer : LE chantier, toutes semaines confondues.
+    baustelleGruppe: baustelle ? slug(baustelle) : (kasten || ""),
     tankstelle: tankstelleVon(a),
     // LE MONTANT EST CELUI DU MODULE, pas un second calcul. C'est
     // `betragDerAnfrage` qui remonte dans les Kosten du Statistiker
@@ -133,6 +163,9 @@ export function kraftstoffZeile(a, { fahrzeuge = [] } = {}) {
     // ligne ensuite — `kmDerAnfrage` le sait déjà.
     km: kmDerAnfrage(a),
     besonderheit: !!a.besonderheit,
+    // Le MOTIF d'une course particulière : sans chantier, c'est lui qui dit
+    // pourquoi elle a eu lieu, et c'est sur lui que se décide le montant.
+    besonderheitGrund: clean(a.besonderheitGrund),
     iso: berlinTag(zeitpunkt) || "",
     kw: periodenKey(zeitpunkt, "woche"),
     monat: periodenKey(zeitpunkt, "monat"),
@@ -160,274 +193,154 @@ export function kraftstoffZaehler(zeilen) {
   return z;
 }
 
-/** La valeur et le titre d'une ligne sur l'axe choisi. `key` à `null` =
- *  « pas de valeur », et la ligne va dans le groupe nommé de l'axe. */
-function achsenWert(zeile, achse) {
-  if (achse === "baustelle")
-    return { key: zeile.baustelleKey, label: zeile.baustelle || zeile.baustelleKey || "" };
-  if (achse === "fahrzeug")
-    return { key: zeile.fahrzeugId || null,
-      label: zeile.kennzeichen || clean(zeile.fahrzeugId) };
-  if (achse === "person")
-    return { key: zeile.maId || (zeile.person ? "name:" + slug(zeile.person) : null),
-      label: zeile.person };
-  return { key: null, label: "" };
-}
+// ------------------------------------------------------------
+//  LA PART DU CARBURANT DANS LA RECHERCHE COMMUNE.
+//
+//  `nav.treffer` cherche dans les CHAMPS qu'on lui nomme — un nom, un chemin
+//  `a.b`, ou une fonction. L'ordre demande : Kennzeichen, Person, Baustelle,
+//  Tankstelle, Betrag. Les quatre premiers sont du texte et se donnent tels
+//  quels ; le cinquième ne l'est pas.
+//
+//  LE MONTANT SE CHERCHE EN ALLEMAND. « 12,50 » n'est pas un mot : c'est un
+//  nombre dont la virgule est la décimale. On le donne donc à la recherche
+//  DÉJÀ ÉCRIT comme l'app l'écrit (`12,50`), et « 140 » retrouve alors
+//  « 140,00 » comme un début de mot. Rien à ajouter au moteur commun : il
+//  accepte une fonction, et c'est exactement ce qu'il faut ici.
+//
+//  LES DEUX MONTANTS sont cherchables, pas seulement celui qui compte : on
+//  cherche souvent le chiffre qu'on a vu passer, et c'était parfois le
+//  Vorschlag refusé.
+// ------------------------------------------------------------
+/** Un montant comme l'app l'écrit — « 12,5 » devient « 12,50 ». */
+const betragText = (n) => (n == null ? "" : n.toFixed(2).replace(".", ","));
 
-/** Tri des titres en allemand (ä/ö/ü/ß à leur place, casse ignorée). */
-const titelVergleich = (a, b) => String(a || "").localeCompare(String(b || ""), "de", { sensitivity: "base" });
+/** Les champs où la recherche commune regarde, pour le Kraftstoff. */
+export const KRAFTSTOFF_SUCHFELDER = [
+  "kennzeichen", "fahrzeugName", "person", "maId", "baustelle", "tankstelle",
+  (z) => betragText(z.betragFreigegeben),
+  (z) => betragText(z.betragVorschlag),
+];
 
-/** Les groupes de l'axe, chacun avec SES compteurs. Ce qui n'a pas de valeur
- *  forme un dernier groupe nommé (`ohneWert`) : rien ne se perd. Un axe
- *  inconnu rend UN groupe avec tout — un écran ne doit pas se vider parce
- *  qu'un réglage mémorisé nomme un axe d'hier.
- *  `undefined` tant que la liste n'est pas lue. */
-export function kraftstoffGruppen(zeilen, achse) {
-  if (!Array.isArray(zeilen)) return undefined;
-  if (!GRUPPIER_ACHSEN.includes(achse))
-    return [{ key: "alle", label: "Alle", ohneWert: false,
-      zeilen: [...zeilen], zaehler: kraftstoffZaehler(zeilen) }];
-  const map = new Map(); const ohne = [];
-  for (const z of zeilen) {
-    const w = achsenWert(z, achse);
-    if (!w.key) { ohne.push(z); continue; }
-    if (!map.has(w.key)) map.set(w.key, { key: w.key, label: w.label || String(w.key), ohneWert: false, zeilen: [] });
-    map.get(w.key).zeilen.push(z);
-  }
-  const g = [...map.values()].sort((a, b) => titelVergleich(a.label, b.label));
-  if (ohne.length)
-    g.push({ key: "__ohne__", label: OHNE_WERT_LABEL[achse] || "Ohne Zuordnung", ohneWert: true, zeilen: ohne });
-  for (const x of g) x.zaehler = kraftstoffZaehler(x.zeilen);
-  return g;
-}
+/** Le champ qui DATE une ligne, pour le sélecteur ◀ KW nn ▶. */
+export const KRAFTSTOFF_DATUM = "iso";
+
+/** Ce que les filtres comparent. « status » est à part : « ohne_beleg »
+ *  traverse les trois autres (un plein payé sans pièce est freigegeben ET
+ *  sans Beleg), donc il ne se compare pas à un champ mais se DEMANDE. */
+export const KRAFTSTOFF_PRUEFER = {
+  status: (z, wert) => (Array.isArray(wert) ? wert : [wert])
+    .some((w) => (w === "ohne_beleg" ? !!z.ohneBeleg : z.lage === w)),
+  baustelle: "baustelleGruppe",
+  fahrzeug: "fahrzeugId",
+  person: "maId",
+};
 
 // ------------------------------------------------------------
-//  LA RECHERCHE — Kennzeichen, Person, Baustelle, Tankstelle, Betrag.
+//  LES TROIS AXES — « gruppiert wahlweise nach Baustelle, Fahrzeug oder
+//  Person » (ordre K4, point 2).
 //
-//  LES ACCENTS ET LES SÉPARATEURS NE COMPTENT PAS. « ozturk » doit trouver
-//  Öztürk, et « spjo123 » doit trouver « SP-JO 123 » : un homme qui cherche
-//  une plaque ne tape pas le tiret. On compare donc sur une forme réduite
-//  (minuscules, accents dépliés, tout ce qui n'est pas lettre ou chiffre
-//  retiré) — la fabrique de `slug`, que la maison emploie déjà.
-//
-//  LE MONTANT SE CHERCHE EN ALLEMAND. « 12,50 » est un montant, pas un mot :
-//  la virgule est la décimale (`zahlAusDe`). On le compare au centime, et
-//  aussi en PRÉFIXE du montant écrit — « 140 » trouve 140,00 € comme 1 400 €
-//  ne devrait pas se cacher derrière un format. Le « € » tapé par habitude
-//  ne fait pas échouer la recherche.
-//
-//  PLUSIEURS MOTS SE CUMULENT (ET). « ahmet aral » veut les pleins d'Ahmet
-//  chez Aral, pas tout Ahmet PLUS tout Aral : un OU sur deux mots rend la
-//  recherche inutile dès qu'une liste est longue.
+//  `nav.gruppieren` prend une CLÉ (nom de champ ou fonction) et range déjà
+//  le groupe sans valeur en dernier. La part du carburant est de dire,
+//  pour chaque axe, quelle clé et quel titre — et que le groupe sans valeur
+//  porte un nom qui explique ce qu'il contient, pas un « Ohne Zuordnung »
+//  muet : une Besonderheit n'a pas de chantier, c'est normal et ça se dit.
 // ------------------------------------------------------------
-const reduziert = (s) => slug(s).replace(/-/g, "");
+export const ACHSEN = {
+  baustelle: {
+    label: "Baustelle",
+    // LE chantier, pas le casier de la semaine — voir la note plus haut.
+    schluessel: "baustelleGruppe",
+    titel: (k, zeilen) => clean(zeilen[0] && zeilen[0].baustelle)
+      || clean(zeilen[0] && zeilen[0].baustelleKey) || k,
+    ohne: "Ohne Baustelle (Besondere Fahrten)",
+  },
+  fahrzeug: {
+    label: "Fahrzeug",
+    schluessel: "fahrzeugId",
+    titel: (k, zeilen) => clean(zeilen[0] && zeilen[0].kennzeichen) || k,
+    ohne: "Ohne Fahrzeug",
+  },
+  person: {
+    // Un homme sans maId mais avec un nom reste UN homme : sans cette
+    // retombée, toutes les demandes anonymes d'un même nom se sépareraient.
+    label: "Person",
+    schluessel: (z) => z.maId || (z.person ? "name:" + slug(z.person) : ""),
+    titel: (k, zeilen) => clean(zeilen[0] && zeilen[0].person) || k,
+    ohne: "Ohne Namen",
+  },
+};
 
-/** Le texte d'une ligne où la recherche regarde, en forme réduite. */
-function sucheHeu(z) {
-  return reduziert([z.kennzeichen, z.fahrzeugName, z.person, z.maId,
-    z.baustelle, z.tankstelle].filter(Boolean).join(" "));
-}
+/** Les axes, dans la forme que `<ModulNavigation gruppen={…}>` attend. */
+export const GRUPPEN_WAHL = GRUPPIER_ACHSEN.map((id) => ({ id, label: ACHSEN[id].label }));
 
-/** Le montant écrit en allemand, pour la comparaison en préfixe. */
-const betragText = (n) => (n == null ? "" : String(n.toFixed(2)).replace(".", ","));
-
-function trifft(z, wort, heu) {
-  if (heu.includes(reduziert(wort))) return true;
-  // Un mot qui EST un nombre se compare aussi au montant.
-  const n = zahlAusDe(wort);
-  if (n == null) return false;
-  for (const b of [z.betrag, z.betragFreigegeben, z.betragVorschlag]) {
-    if (b == null) continue;
-    if (Math.abs(b - n) < 0.005) return true;
-    const t = betragText(b);
-    if (t.startsWith(betragText(n).replace(/,00$/, "")) || t.replace(",", "").startsWith(String(wort).replace(/[^\d]/g, ""))) return true;
-  }
-  return false;
-}
-
-/** Les lignes que la recherche garde. Un texte vide ne cache RIEN.
- *  `undefined` tant que la liste n'est pas lue. */
-export function kraftstoffSuche(zeilen, text) {
+/** Les chips de filtre, lues DES DONNÉES, avec leur nombre — un filtre qui
+ *  propose une Baustelle sans ligne fait cliquer dans le vide. Forme de
+ *  `<ModulNavigation filter={…}>`. `undefined` tant que rien n'est lu. */
+export function kraftstoffFilterChips(zeilen) {
   if (!Array.isArray(zeilen)) return undefined;
-  const woerter = clean(text).split(" ").filter((w) => reduziert(w) || zahlAusDe(w) != null);
-  if (!woerter.length) return [...zeilen];
-  return zeilen.filter((z) => { const heu = sucheHeu(z); return woerter.every((w) => trifft(z, w, heu)); });
-}
-
-/** Une ligne passe-t-elle l'axe Status ? « ohne_beleg » traverse les trois
- *  autres : il s'ajoute (OU), il ne les remplace pas. */
-function statusTrifft(z, werte) {
-  return werte.some((w) => (w === "ohne_beleg" ? z.ohneBeleg : z.lage === w));
-}
-
-/** Les filtres. Un axe vide ne filtre rien ; plusieurs valeurs d'un axe
- *  s'additionnent (OU) ; deux axes se croisent (ET).
- *  `undefined` tant que la liste n'est pas lue. */
-export function kraftstoffFilter(zeilen, filter = {}) {
-  if (!Array.isArray(zeilen)) return undefined;
-  const f = filter || {};
-  const liste = (x) => (Array.isArray(x) ? x.filter((v) => v != null && v !== "") : []);
-  const st = liste(f.status), bs = liste(f.baustelle), fz = liste(f.fahrzeug), pe = liste(f.person);
-  const fenster = { von: f.von || null, bis: f.bis || null };
-  return zeilen.filter((z) =>
-    (!st.length || statusTrifft(z, st))
-    && (!bs.length || bs.includes(z.baustelleKey))
-    && (!fz.length || fz.includes(z.fahrzeugId))
-    && (!pe.length || pe.includes(z.maId))
-    && imFenster(z, fenster));
-}
-
-/** Les valeurs que les chips peuvent proposer, LUES DES DONNÉES, avec leur
- *  nombre. Un filtre qui propose une Baustelle sans ligne fait cliquer dans
- *  le vide. `undefined` tant que la liste n'est pas lue. */
-export function kraftstoffAchsenWerte(zeilen) {
-  if (!Array.isArray(zeilen)) return undefined;
-  const achse = (art) => {
-    const map = new Map();
-    for (const z of zeilen) {
-      const w = achsenWert(z, art);
-      if (!w.key) continue;
-      if (!map.has(w.key)) map.set(w.key, { key: w.key, label: w.label || String(w.key), n: 0 });
-      map.get(w.key).n++;
-    }
-    return [...map.values()].sort((a, b) => titelVergleich(a.label, b.label));
-  };
   const zae = kraftstoffZaehler(zeilen);
-  return {
-    baustelle: achse("baustelle"),
-    fahrzeug: achse("fahrzeug"),
-    person: achse("person"),
-    status: NAV_LAGEN.map((l) => ({ key: l.key, label: l.label, quer: l.quer,
-      n: l.key === "ohne_beleg" ? zae.ohneBeleg
-        : l.key === "offen" ? zae.offen
-        : l.key === "freigegeben" ? zae.freigegeben : zae.abgelehnt })),
+  const zahlFuer = (k) => (k === "ohne_beleg" ? zae.ohneBeleg : k === "offen" ? zae.offen
+    : k === "freigegeben" ? zae.freigegeben : zae.abgelehnt);
+  const achse = (id) => {
+    const a = ACHSEN[id], map = new Map();
+    for (const z of zeilen) {
+      const k = typeof a.schluessel === "function" ? a.schluessel(z) : z[a.schluessel];
+      if (!k) continue;
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push(z);
+    }
+    return [...map.entries()]
+      .map(([wert, zs]) => ({ wert, label: a.titel(wert, zs), anzahl: zs.length }))
+      .sort((x, y) => String(x.label).localeCompare(String(y.label), "de", { sensitivity: "base" }));
   };
+  return [
+    { id: "status", label: "Status", mehrfach: true,
+      optionen: NAV_LAGEN.map((l) => ({ wert: l.key, label: l.label, anzahl: zahlFuer(l.key) })) },
+    { id: "baustelle", label: "Baustelle", mehrfach: true, optionen: achse("baustelle") },
+    { id: "fahrzeug", label: "Fahrzeug", mehrfach: true, optionen: achse("fahrzeug") },
+  ];
 }
 
-// ------------------------------------------------------------
-//  LE SÉLECTEUR ◀ KW nn ▶ — L'ANNÉE ISO SE PASSE SANS SE TROMPER D'ANNÉE.
-//
-//  Reculer d'une semaine depuis la KW 1 de 2027 ne rend pas « 2027-W00 » : il
-//  rend la DERNIÈRE de 2026, qui est la W53 — et 2026 en a bien 53. On ne
-//  décrémente donc jamais le numéro : on recule de sept jours sur le LUNDI de
-//  la semaine, et `periodenKey` renomme la clé. L'arithmétique se fait en UTC,
-//  où aucun jour ne dure 23 ni 25 heures.
-// ------------------------------------------------------------
-const p2 = (x) => String(x).padStart(2, "0");
-
-/** Le lundi d'une clé « AAAA-Www », en Date UTC. `null` si illisible. */
-function montagVonKw(key) {
-  const m = /^(\d{4})-W(\d{1,2})$/.exec(clean(key));
-  if (!m) return null;
-  const jahr = +m[1], kw = +m[2];
-  if (!(kw >= 1 && kw <= 53)) return null;
-  // Le 4 janvier est toujours en KW 1 : son lundi est le lundi de la KW 1.
-  const vier = new Date(Date.UTC(jahr, 0, 4));
-  const mo1 = new Date(vier);
-  mo1.setUTCDate(vier.getUTCDate() - ((vier.getUTCDay() + 6) % 7));
-  const d = new Date(mo1);
-  d.setUTCDate(mo1.getUTCDate() + (kw - 1) * 7);
-  // Une KW 53 qui n'existe pas dans cette année-là retomberait sur la W1 de
-  // l'an d'après : la clé était fausse, on ne la devine pas.
-  return isoAus(d).startsWith(String(jahr)) || kw < 53 ? d : null;
-}
-
-const isoAus = (d) => `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())}`;
-
-/** ◀ / ▶ : la clé de la semaine décalée de `n`. `null` si la clé est illisible. */
-export function kwVerschieben(key, n) {
-  const mo = montagVonKw(key);
-  if (!mo) return null;
-  const d = new Date(mo);
-  d.setUTCDate(mo.getUTCDate() + 7 * (+n || 0));
-  return periodenKey(isoAus(d), "woche");
-}
-
-/** « heute » : la KW du jour de Berlin. */
-export function kwHeute(jetzt = new Date()) {
-  return periodenKey(berlinTag(jetzt) || jetzt, "woche");
-}
-
-/** Les bornes d'une période. `{ von: null, bis: null }` = pas de bornes,
- *  la navigation montre tout. Deux bornes à l'envers se remettent dans
- *  l'ordre : l'homme qui clique d'abord la fin ne mérite pas une liste vide. */
-export function zeitraumFenster(zeitraum) {
-  const z = zeitraum || {};
-  if (z.art === "kw") {
-    const mo = montagVonKw(z.key);
-    if (!mo) return { von: null, bis: null };
-    const so = new Date(mo); so.setUTCDate(mo.getUTCDate() + 6);
-    return { von: isoAus(mo), bis: isoAus(so) };
-  }
-  if (z.art === "monat") {
-    const m = /^(\d{4})-(\d{1,2})$/.exec(clean(z.key));
-    if (!m) return { von: null, bis: null };
-    const jahr = +m[1], mon = +m[2];
-    if (!(mon >= 1 && mon <= 12)) return { von: null, bis: null };
-    const letzter = new Date(Date.UTC(jahr, mon, 0));   // jour 0 du mois suivant
-    return { von: `${jahr}-${p2(mon)}-01`, bis: isoAus(letzter) };
-  }
-  if (z.art === "frei") {
-    const a = clean(z.von) || null, b = clean(z.bis) || null;
-    if (a && b && a > b) return { von: b, bis: a };
-    return { von: a, bis: b };
-  }
-  return { von: null, bis: null };
-}
-
-/** La ligne tombe-t-elle dans la fenêtre ? Bornes INCLUSES. Une ligne sans
- *  jour n'est pas cachée : une demande mal datée doit rester trouvable —
- *  l'écarter silencieusement d'un sélecteur de semaine est le moyen le plus
- *  sûr de ne jamais la corriger. */
-export function imFenster(zeile, fenster) {
-  const f = fenster || {};
-  if (!f.von && !f.bis) return true;
-  const iso = clean(zeile && zeile.iso);
-  if (!iso) return true;
-  if (f.von && iso < f.von) return false;
-  if (f.bis && iso > f.bis) return false;
-  return true;
-}
-
-/** LA PORTE UNIQUE DE L'ÉCRAN : une lecture rend les compteurs, les groupes,
- *  les valeurs d'axes et les lignes. L'écran ne recompose rien — et `leer` /
- *  `gefiltert` lui disent POURQUOI une liste est vide : rien du tout, ou
- *  rien qui corresponde. Les deux états ne se disent pas avec le même mot.
- *  `gelesen: false` tant que la liste n'est pas revenue du dépôt. */
-export function kraftstoffNavigation({ anfragen, zeilen: fertig, fahrzeuge = [],
-  achse = "baustelle", suche = "", filter = {}, zeitraum = null } = {}) {
-  // ----------------------------------------------------------
-  //  LE TRAVAIL CHER NE SE REFAIT PAS À CHAQUE LETTRE TAPÉE.
-  //
-  //  MESURÉ (2 000 demandes, 40 véhicules) : fabriquer les lignes 33,0 ms,
-  //  chercher 4,4, filtrer 0,1, grouper 0,7, valeurs des axes 3,4 — 40 ms la
-  //  passe. Or la fabrique ne dépend QUE des demandes et des véhicules : la
-  //  recherche, les filtres et l'axe ne la changent pas. La refaire à chaque
-  //  frappe dans la barre de `ModulNavigation` coûterait 33 ms pour rien.
-  //
-  //  L'appelant garde donc ses lignes (`useMemo`) et les passe ici. Elles
-  //  l'emportent sur `anfragen` : personne ne paie deux fois.
-  // ----------------------------------------------------------
+/** LA PORTE UNIQUE DE L'ÉCRAN. Une lecture rend les compteurs, les groupes
+ *  et les lignes — l'écran ne recompose rien.
+ *
+ *  `nav` est l'état de la navigation commune (`useModulNavigation`) : c'est
+ *  LUI qui cherche, filtre et choisit la semaine, avec les champs et les
+ *  prüfer du carburant. Ce qui est ajouté ici est ce que lui ne peut pas
+ *  savoir : les quatre compteurs du module, par groupe et en tête.
+ *
+ *  `leer` / `gefiltert` disent POURQUOI une liste est vide : rien du tout,
+ *  ou rien qui corresponde. Les deux ne se réparent pas de la même façon.
+ *  `gelesen: false` tant que la liste n'est pas revenue du dépôt.
+ *
+ *  Les lignes passées (`zeilen`) ne sont pas refabriquées — voir la mesure
+ *  plus haut : 33 ms des 40 ms d'une passe.
+ */
+export function kraftstoffNavigation({ anfragen, zeilen: fertig, fahrzeuge = [], nav = null } = {}) {
   const alle = Array.isArray(fertig) ? fertig : kraftstoffZeilen(anfragen, { fahrzeuge });
-  if (!alle) return { gelesen: false, zaehler: undefined, gesamtZaehler: undefined,
-    zeilen: undefined, gruppen: undefined, achsenWerte: undefined,
-    leer: false, gefiltert: false, achse, fenster: zeitraumFenster(zeitraum) };
-  const fenster = zeitraumFenster(zeitraum);
-  const gefunden = kraftstoffSuche(alle, suche);
-  const zeilen = kraftstoffFilter(gefunden, { ...(filter || {}), von: fenster.von, bis: fenster.bis });
-  const eingeschraenkt = zeilen.length !== alle.length;
+  const achse = (nav && ACHSEN[nav.gruppe] ? nav.gruppe : "baustelle");
+  if (!alle) return { gelesen: false, achse, zaehler: undefined, gesamtZaehler: undefined,
+    zeilen: undefined, gruppen: undefined, filterChips: undefined, leer: false, gefiltert: false };
+  const zeilen = nav && typeof nav.treffer === "function"
+    ? nav.treffer(alle, KRAFTSTOFF_SUCHFELDER, { pruefer: KRAFTSTOFF_PRUEFER, datum: KRAFTSTOFF_DATUM })
+    : alle;
+  const a = ACHSEN[achse];
+  const roh = nav && typeof nav.gruppieren === "function"
+    ? nav.gruppieren(zeilen, a.schluessel, { label: a.titel, ohne: a.ohne })
+    : [{ schluessel: "alle", label: "Alle", anzahl: zeilen.length, eintraege: zeilen, ohne: false }];
   return {
     gelesen: true,
     achse,
-    fenster,
     zeilen,
+    // Les groupes de la navigation commune, PLUS les quatre compteurs du
+    // carburant : « 12 Buchungen » ne dit pas combien attendent une décision.
+    gruppen: roh.map((g) => ({ ...g, zaehler: kraftstoffZaehler(g.eintraege) })),
     zaehler: kraftstoffZaehler(zeilen),
-    // Le total de la maison reste lisible même quand la fenêtre en cache une
-    // partie : « 3 sur 4 » se lit, « 3 » tout seul ne se lit pas.
+    // Le total reste lisible même quand la semaine en cache une partie :
+    // « 3 von 12 » se lit, « 3 » tout seul ne se lit pas.
     gesamtZaehler: kraftstoffZaehler(alle),
-    gruppen: kraftstoffGruppen(zeilen, achse),
-    achsenWerte: kraftstoffAchsenWerte(zeilen),
+    filterChips: kraftstoffFilterChips(alle),
     leer: zeilen.length === 0,
-    gefiltert: eingeschraenkt,
+    gefiltert: zeilen.length !== alle.length,
   };
 }

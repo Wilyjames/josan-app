@@ -8,11 +8,12 @@
 //  part, une ligne rangée sous « Ohne Baustelle » qui ne se lit pas — tout
 //  cela passe les bancs de `navigation.js` et ne sert à personne.
 //
-//  LA BARRE DE RECHERCHE ET LES CHIPS NE SONT PAS ICI. Elles viennent de la
-//  composante commune `ModulNavigation` (K1-NAVI, `feat/modul-navigation`) :
-//  cet écran lui laisse sa place (`kopf`) et n'en fabrique pas une seconde —
-//  quatre modules doivent se ressembler, et deux barres qui se ressemblent
-//  presque sont pires qu'une seule.
+//  LA BARRE DE RECHERCHE ET LES CHIPS VIENNENT DE `ModulNavigation`
+//  (K1-NAVI, mergée depuis son RENDU `c1385b0cd`). Ce banc ne remesure pas
+//  le moteur commun — il a ses propres bancs — mais il mesure que le
+//  carburant lui DONNE ce qu'il faut : ses chips, ses axes, son compteur,
+//  son mot de vide. Un écran qui oublierait `filter={…}` serait vert partout
+//  ailleurs et n'aurait aucun filtre.
 //
 //   ① chaque groupe porte son TITRE et SON compteur ;
 //   ② une ligne se lit dans N'IMPORTE quelle groupe : qui, quel véhicule,
@@ -30,6 +31,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import KraftstoffNavigationsListe from "../components/KraftstoffNavigationsListe.jsx";
 import { kraftstoffNavigation } from "../navigation.js";
+import { treffer, gruppieren, aktiveFilterZahl } from "../../gemeinsam/modulNavigation.js";
 
 const FAHRZEUGE = [
   { id: "f1", kennzeichen: "SP-JO 123", name: "Caddy" },
@@ -64,43 +66,62 @@ const ANFRAGEN = [
     rest: { besonderheit: true, besonderheitGrund: "Material holen" } }),
 ];
 
-const schirm = (props) => renderToStaticMarkup(createElement(KraftstoffNavigationsListe, props));
-const nav = (o = {}) => kraftstoffNavigation({ anfragen: ANFRAGEN, fahrzeuge: FAHRZEUGE,
-  zeitraum: { art: "alles" }, ...o });
+/** L'état de la navigation commune, monté à la main (le hook n'ajoute que
+ *  React par-dessus). `schmal` force la forme téléphone, comme le prévoit
+ *  `useModulNavigation` pour les bancs. */
+const navZustand = ({ suche = "", filter = {}, kw = null, gruppe = "baustelle", schmal = false } = {}) => ({
+  modulId: "kraftstoff", suche, filter, kw, gruppe, schmal, sheetOffen: false,
+  aktiveFilter: aktiveFilterZahl(filter),
+  setSuche: () => {}, setFilter: () => {}, filterLeeren: () => {}, setGruppe: () => {},
+  setKw: () => {}, kwSchritt: () => {}, kwHeute: () => {}, setSheetOffen: () => {}, zuruecksetzen: () => {},
+  treffer: (liste, felder, opt) => treffer(liste, { suche, filter, kw }, { ...opt, felder }),
+  gruppieren: (liste, schluessel, opt) => gruppieren(liste, schluessel, opt),
+});
+
+const schirm = ({ nav: n = navZustand(), daten }) =>
+  renderToStaticMarkup(createElement(KraftstoffNavigationsListe, { nav: n, daten }));
+
+/** Les données rangées du carburant, pour un état de navigation donné. */
+const nav = (o = {}) => {
+  const n = navZustand(o);
+  return { nav: n, daten: kraftstoffNavigation({ anfragen: ANFRAGEN, fahrzeuge: FAHRZEUGE, nav: n }) };
+};
 
 // ============================================================
 describe("① chaque groupe porte son titre et son compteur", () => {
   it("par Baustelle : les titres des chantiers s'affichent", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const h = schirm(nav({ gruppe: "baustelle" }));
     expect(h).toContain("Speyer Nord");
     expect(h).toContain("Worms Süd");
   });
 
   it("par Fahrzeug : le Kennzeichen fait le titre", () => {
-    const h = schirm({ nav: nav({ achse: "fahrzeug" }) });
+    const h = schirm(nav({ gruppe: "fahrzeug" }));
     expect(h).toContain("SP-JO 123");
     expect(h).toContain("LU-XY 9");
   });
 
   it("par Person : le nom fait le titre", () => {
-    const h = schirm({ nav: nav({ achse: "person" }) });
+    const h = schirm(nav({ gruppe: "person" }));
     expect(h).toContain("Ahmet Öztürk");
     expect(h).toContain("Bela Nagy");
   });
 
   it("le compteur du groupe est AFFICHÉ, pas seulement calculé", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
-    // Speyer Nord porte 3 lignes (o, nb, et la Besonderheit est ailleurs).
-    expect(h).toMatch(/Speyer Nord[\s\S]{0,400}grp-badge[^>]*>2</);
+    const h = schirm(nav({ gruppe: "baustelle" }));
+    // Speyer Nord porte 2 lignes (o, nb) ; la Besonderheit est ailleurs.
+    expect(h).toMatch(/Speyer Nord<\/span><span class="n">2 Anfragen/);
+    // Et les quatre compteurs du carburant, que la tête commune ne sait pas faire.
+    expect(h).toMatch(/Speyer Nord[\s\S]{0,600}data-lage="ohne_beleg">1 /);
   });
 
   it("le groupe sans valeur est NOMMÉ : la Besonderheit ne disparaît pas", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const h = schirm(nav({ gruppe: "baustelle" }));
     expect(h).toContain("Ohne Baustelle");
   });
 
   it("les quatre compteurs de la maison sont en tête", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const h = schirm(nav({ gruppe: "baustelle" }));
     for (const w of ["offen", "freigegeben", "abgelehnt", "ohne Beleg"]) expect(h).toContain(w);
   });
 });
@@ -108,28 +129,28 @@ describe("① chaque groupe porte son titre et son compteur", () => {
 // ============================================================
 describe("② une ligne se lit dans n'importe quelle groupe", () => {
   it("groupée par Fahrzeug, la ligne montre encore l'HOMME et le CHANTIER", () => {
-    const h = schirm({ nav: nav({ achse: "fahrzeug" }) });
+    const h = schirm(nav({ gruppe: "fahrzeug" }));
     expect(h).toContain("Ahmet Öztürk");
     expect(h).toContain("Speyer Nord");
   });
 
   it("groupée par Person, la ligne montre encore le KENNZEICHEN", () => {
-    const h = schirm({ nav: nav({ achse: "person" }) });
+    const h = schirm(nav({ gruppe: "person" }));
     expect(h).toContain("SP-JO 123");
   });
 
   it("le Betrag est en euros allemands, et le montant LIBÉRÉ est nommé comme tel", () => {
-    const h = schirm({ nav: nav({ achse: "person" }) });
+    const h = schirm(nav({ gruppe: "person" }));
     expect(h).toContain("41,90");
     expect(h).toContain("12,50");
   });
 
   it("la Tankstelle se lit quand la pièce est là", () => {
-    expect(schirm({ nav: nav({ achse: "person" }) })).toContain("Shell Worms");
+    expect(schirm(nav({ gruppe: "person" }))).toContain("Shell Worms");
   });
 
   it("le statut porte sa clé en clair — une couleur ne distingue pas deux statuts", () => {
-    const h = schirm({ nav: nav({ achse: "person" }) });
+    const h = schirm(nav({ gruppe: "person" }));
     expect(h).toContain('data-status="eingereicht"');
     expect(h).toContain('data-status="ausgezahlt"');
   });
@@ -138,7 +159,7 @@ describe("② une ligne se lit dans n'importe quelle groupe", () => {
 // ============================================================
 describe("③ « ohne Beleg » se voit sur la ligne", () => {
   it("la ligne payée sans pièce porte sa marque EN PLUS de son statut", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const h = schirm(nav({ gruppe: "baustelle" }));
     const i = h.indexOf('data-id="nb"');
     expect(i).toBeGreaterThan(-1);
     const zeile = h.slice(i, i + 800);
@@ -147,7 +168,7 @@ describe("③ « ohne Beleg » se voit sur la ligne", () => {
   });
 
   it("une ligne dont la pièce est là ne porte pas la marque", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const h = schirm(nav({ gruppe: "baustelle" }));
     const i = h.indexOf('data-id="f"');
     expect(h.slice(i, i + 800)).not.toContain("Tankbeleg fehlt");
   });
@@ -156,22 +177,30 @@ describe("③ « ohne Beleg » se voit sur la ligne", () => {
 // ============================================================
 describe("④ le vide se dit, et il dit LEQUEL", () => {
   it("rien du tout : l'écran le dit", () => {
-    const h = schirm({ nav: kraftstoffNavigation({ anfragen: [], fahrzeuge: FAHRZEUGE, zeitraum: { art: "alles" } }) });
-    expect(h).toContain("leer");
-    expect(h).toContain("Keine Kraftstoff-Anfragen");
+    const n = navZustand();
+    const h = schirm({ nav: n, daten: kraftstoffNavigation({ anfragen: [], fahrzeuge: FAHRZEUGE, nav: n }) });
+    // La tête commune porte le mot du vide (classe `empty`), et le carburant
+    // lui donne LEQUEL : rien du tout n'est pas « rien qui corresponde ».
+    expect(h).toContain("empty");
+    expect(h).toContain("Keine Kraftstoff-Anfragen.");
+    expect(h).not.toContain("Keine Anfrage in dieser Auswahl.");
   });
 
   it("rien QUI CORRESPONDE : l'écran dit que c'est le filtre, pas le vide", () => {
-    const h = schirm({ nav: nav({ suche: "zeppelin" }) });
-    expect(h).toContain("leer");
-    expect(h).toContain("Nichts gefunden");
+    const h = schirm(nav({ suche: "zeppelin" }));
+    expect(h).toContain("empty");
+    expect(h).toContain("Keine Anfrage in dieser Auswahl.");
+    expect(h).not.toContain("Keine Kraftstoff-Anfragen.");
+    // La tête commune ajoute d'elle-même la raison et la porte de sortie.
+    expect(h).toContain("Suche oder Filter schließen alles aus.");
   });
 });
 
 // ============================================================
 describe("⑤ non lu ne s'affiche pas en zéro", () => {
   it("la liste pas encore revenue du dépôt : l'écran attend, il n'annonce pas 0", () => {
-    const h = schirm({ nav: kraftstoffNavigation({ anfragen: null, fahrzeuge: FAHRZEUGE }) });
+    const n = navZustand();
+    const h = schirm({ nav: n, daten: kraftstoffNavigation({ anfragen: null, fahrzeuge: FAHRZEUGE, nav: n }) });
     expect(h).not.toContain("grp-badge");
     expect(h).not.toContain("Keine Kraftstoff-Anfragen");
     expect(h).toContain("wird geladen");
@@ -179,63 +208,79 @@ describe("⑤ non lu ne s'affiche pas en zéro", () => {
 });
 
 // ============================================================
-describe("⑥ la place de la navigation commune", () => {
-  it("le `kopf` reçu se rend AU-DESSUS des groupes", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }),
-      kopf: createElement("div", { className: "kf-head" }, "PLATZHALTER-NAVI") });
-    expect(h).toContain("PLATZHALTER-NAVI");
-    expect(h.indexOf("PLATZHALTER-NAVI")).toBeLessThan(h.indexOf("Speyer Nord"));
+//  ⑥ LA TÊTE COMMUNE EST LÀ, ET LE CARBURANT LUI DONNE SA PART.
+//
+//  Ce banc ne remesure pas `ModulNavigation` — elle a ses propres bancs. Il
+//  mesure que cet écran la MONTE et lui passe ce qu'elle ne peut pas
+//  deviner : la promesse de la recherche, les chips du carburant, les trois
+//  axes, le compteur, le mot du vide. Un écran qui oublierait `filter={…}`
+//  resterait vert partout ailleurs et n'aurait aucun filtre.
+// ============================================================
+describe("⑥ la tête commune et ce que le carburant lui donne", () => {
+  it("la barre de recherche est là, et elle PROMET les cinq champs de l'ordre", () => {
+    const h = schirm(nav());
+    expect(h).toContain('data-modnav="kopf"');
+    expect(h).toContain('data-modul="kraftstoff"');
+    for (const w of ["Kennzeichen", "Person", "Baustelle", "Tankstelle", "Betrag"])
+      expect(h).toContain(w);
   });
 
-  it("sans `kopf`, l'écran ne fabrique AUCUNE barre de recherche ni chip de filtre", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
-    expect(h).not.toContain("<input");
-    expect(h).not.toContain("chip-pick");
-    expect(h).not.toContain("Suche");
+  it("les chips de filtre du carburant sont passées : Status, Baustelle, Fahrzeug", () => {
+    const h = schirm(nav());
+    for (const id of ["status", "baustelle", "fahrzeug"]) expect(h).toContain(`data-filter="${id}"`);
+    // et les Lagen y sont, avec leur nombre
+    expect(h).toContain("ohne Beleg");
+    expect(h).toContain("chip-pick");
+  });
+
+  it("les trois axes sont bedienbar, sous leur mot allemand", () => {
+    const h = schirm(nav());
+    expect(h).toContain('data-filter="gruppe"');
+    expect(h).toContain("Gruppieren nach");
+    for (const w of ["Baustelle", "Fahrzeug", "Person"]) expect(h).toContain(w);
+  });
+
+  it("le sélecteur ◀ KW nn ▶ est là, avec « Heute »", () => {
+    const h = schirm(nav({ kw: "2026-W44" }));
+    expect(h).toContain('data-modnav="kw"');
+    expect(h).toContain("KW 44");
+    expect(h).toContain("Heute");
+  });
+
+  it("le compteur dit « n von m », en allemand et dans l'unité du module", () => {
+    const h = schirm(nav({ suche: "ahmet" }));
+    expect(h).toMatch(/\d+ von \d+ Anfragen?/);
+  });
+
+  it("aucune liste NATIVE n'entre dans l'app (clause 459)", () => {
+    expect(schirm(nav())).not.toContain("<select");
+  });
+
+  it("l'écran ne fabrique PAS une seconde barre : une seule tête dans le rendu", () => {
+    const h = schirm(nav());
+    expect(h.split('data-modnav="kopf"').length - 1).toBe(1);
+    expect(h.split("<input").length - 1).toBe(1);
   });
 });
 
 // ============================================================
-//  ⑦ LE CHOIX DE L'AXE — « gruppiert wahlweise nach Baustelle, Fahrzeug
-//  oder Person » (ordre K4, point 2).
-//
-//  « Wahlweise » veut dire que l'homme choisit, pas que trois écrans
-//  existent. Le choix se fait par `JosanWahl` (clause 459) : plus une seule
-//  liste native dans l'app. Et il est OFFERT par l'appelant (`onAchse`) —
-//  l'écran reste sans mémoire, pour que `useModulNavigation` puisse tenir
-//  cet état avec les autres quand la composante commune arrive.
-// ============================================================
-describe("⑦ le choix de l'axe de regroupement", () => {
-  it("c'est une liste de la MAISON, pas celle du système", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }), onAchse: () => {} });
-    // Clause 459 : aucune liste native n'entre dans l'app. `JosanWahl` rend
-    // son bouton ; ses lignes vivent dans un portail qui n'existe qu'ouvert,
-    // donc un rendu statique ne peut mesurer que le bouton — et c'est bien
-    // le bouton qui dit si la liste est celle de la maison.
-    expect(h).toContain("jw-knopf");
-    expect(h).not.toContain("<select");
-  });
-
-  it("les TROIS axes sont bedienbar, chacun sous son mot allemand", () => {
-    for (const [achse, wort] of [["baustelle", "Baustelle"], ["fahrzeug", "Fahrzeug"], ["person", "Person"]]) {
-      const h = schirm({ nav: nav({ achse }), onAchse: () => {} });
-      expect(h).toContain(`title="${wort}"`);   // l'axe courant, nommé sur le bouton
-      expect(h).toContain("Gruppieren nach");
-    }
-  });
-
-  it("chaque axe regroupe VRAIMENT autrement — le choix n'est pas décoratif", () => {
-    const parBaustelle = schirm({ nav: nav({ achse: "baustelle" }), onAchse: () => {} });
-    const parFahrzeug = schirm({ nav: nav({ achse: "fahrzeug" }), onAchse: () => {} });
-    expect(parBaustelle).toContain('data-gruppe="26.10-01.11.26|0"');
+describe("⑦ chaque axe regroupe vraiment autrement", () => {
+  it("le choix de l'axe n'est pas décoratif", () => {
+    const parBaustelle = schirm(nav({ gruppe: "baustelle" }));
+    const parFahrzeug = schirm(nav({ gruppe: "fahrzeug" }));
+    expect(parBaustelle).toContain('data-gruppe="speyer-nord"');
     expect(parFahrzeug).toContain('data-gruppe="f1"');
-    expect(parFahrzeug).not.toContain('data-gruppe="26.10-01.11.26|0"');
+    expect(parFahrzeug).not.toContain('data-gruppe="speyer-nord"');
   });
 
-  it("sans `onAchse`, aucune commande n'apparaît : l'écran ne décide pas à la place de l'appelant", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
-    expect(h).not.toContain("josanwahl");
-    expect(h).not.toContain("Gruppieren");
+  it("les groupes sont ceux de la navigation commune (card ze-gruppe), pas un second dessin", () => {
+    const h = schirm(nav());
+    expect(h).toContain('data-modnav="gruppe"');
+    expect(h).toContain("card ze-gruppe");
+  });
+
+  it("chaque groupe porte SON nombre, dans l'unité du module", () => {
+    expect(schirm(nav())).toMatch(/Speyer Nord<\/span><span class="n">\d+ Anfragen?/);
   });
 });
 
@@ -261,9 +306,13 @@ describe("⑧ la Navigation est atteignable depuis le Leitstand, et dit vrai pen
     expect(LT).toMatch(/lt\.laedt\s*\?\s*undefined\s*:\s*kraftstoffZeilen\(lt\.anfragen/);
   });
 
-  it("l'axe de regroupement est tenu par le Leitstand, pour qu'un seul endroit s'en souvienne", () => {
-    expect(LT).toContain("navAchse");
-    expect(LT).toContain("onAchse={setNavAchse}");
+  it("l'état de la navigation est tenu par le HOOK COMMUN — un seul endroit s'en souvient", () => {
+    expect(LT).toContain('useModulNavigation("kraftstoff"');
+    // Le regroupement par défaut est le chantier : c'est le mot de l'ordre.
+    expect(LT).toMatch(/standard:\s*\{\s*gruppe:\s*"baustelle",\s*kw:\s*"heute"\s*\}/);
+    expect(LT).toContain("nav={modulNav}");
+    // Et plus aucun état de navigation en double dans l'écran.
+    expect(LT).not.toContain("navAchse");
   });
 });
 
@@ -283,7 +332,7 @@ describe("⑧ la Navigation est atteignable depuis le Leitstand, et dit vrai pen
 // ============================================================
 describe("⑨ la ligne dit ce que le groupe ne dit pas", () => {
   it("groupé par Baustelle, la ligne met l'HOMME en titre", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const h = schirm(nav({ gruppe: "baustelle" }));
     const i = h.indexOf('data-id="o"');
     const zeile = h.slice(i, i + 500);
     expect(zeile).toMatch(/kf-item-t">[^<]*Ahmet Öztürk/);
@@ -291,13 +340,13 @@ describe("⑨ la ligne dit ce que le groupe ne dit pas", () => {
   });
 
   it("groupé par Person, la ligne met le CHANTIER en titre", () => {
-    const h = schirm({ nav: nav({ achse: "person" }) });
+    const h = schirm(nav({ gruppe: "person" }));
     const i = h.indexOf('data-id="o"');
     expect(h.slice(i, i + 500)).toMatch(/kf-item-t">[^<]*Speyer Nord/);
   });
 
   it("groupé par Fahrzeug, la ligne met le CHANTIER en titre et garde l'homme", () => {
-    const h = schirm({ nav: nav({ achse: "fahrzeug" }) });
+    const h = schirm(nav({ gruppe: "fahrzeug" }));
     const i = h.indexOf('data-id="o"');
     const zeile = h.slice(i, i + 500);
     expect(zeile).toMatch(/kf-item-t">[^<]*Speyer Nord/);
@@ -306,7 +355,7 @@ describe("⑨ la ligne dit ce que le groupe ne dit pas", () => {
 
   it("une Besonderheit reste une Besonderheit, quel que soit l'axe", () => {
     for (const achse of ["baustelle", "fahrzeug", "person"]) {
-      const h = schirm({ nav: nav({ achse }) });
+      const h = schirm(nav({ gruppe: achse }));
       const i = h.indexOf('data-id="x"');
       expect(h.slice(i, i + 300)).toContain("Besonderheit");
     }
@@ -329,8 +378,8 @@ describe("⑩ les compteurs se distinguent", () => {
     // clause mesurerait la règle du zéro (ci-dessous) et non les couleurs.
     const mitRefus = kraftstoffNavigation({
       anfragen: [...ANFRAGEN, anfrage({ id: "r", status: "abgelehnt" })],
-      fahrzeuge: FAHRZEUGE, achse: "baustelle", zeitraum: { art: "alles" } });
-    const h = schirm({ nav: mitRefus });
+      fahrzeuge: FAHRZEUGE, nav: navZustand() });
+    const h = schirm({ nav: navZustand(), daten: mitRefus });
     expect(h).toMatch(/kf-chip orange" data-lage="offen"/);
     expect(h).toMatch(/kf-chip gruen" data-lage="freigegeben"/);
     expect(h).toMatch(/kf-chip rot" data-lage="abgelehnt"/);
@@ -340,7 +389,7 @@ describe("⑩ les compteurs se distinguent", () => {
   it("un compteur à ZÉRO ne crie pas : il reste gris", () => {
     // Une file sans refus ne doit pas porter un « 0 abgelehnt » rouge —
     // la couleur annonce un fait, pas une colonne.
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const h = schirm(nav({ gruppe: "baustelle" }));
     expect(h).toMatch(/kf-chip grau" data-lage="abgelehnt">0 /);
   });
 });
@@ -389,18 +438,68 @@ describe("⑪ le Leitstand ne refabrique pas les lignes à chaque rendu", () => 
 // ============================================================
 describe("⑫ les km de la demande se lisent sur la ligne", () => {
   const MIT_KM = [anfrage({ id: "km", rest: { kmBerechnet: 165.8 } })];
-  const navKm = (o = {}) => kraftstoffNavigation({ anfragen: MIT_KM, fahrzeuge: FAHRZEUGE,
-    zeitraum: { art: "alles" }, ...o });
+  const navKm = (o = {}) => {
+    const n = navZustand(o);
+    return { nav: n, daten: kraftstoffNavigation({ anfragen: MIT_KM, fahrzeuge: FAHRZEUGE, nav: n }) };
+  };
 
   it("les km s'affichent en nombre allemand, avec leur unité", () => {
-    const h = schirm({ nav: navKm() });
+    const h = schirm(navKm());
     expect(h).toContain("165,8");
     expect(h).toContain("km");
   });
 
   it("sans km au dossier, la ligne n'invente pas un zéro", () => {
-    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const h = schirm(nav({ gruppe: "baustelle" }));
     const i = h.indexOf('data-id="o"');
     expect(h.slice(i, i + 500)).not.toMatch(/0 km|0,0 km/);
+  });
+});
+
+// ============================================================
+//  ⑬ UNE BESONDERHEIT DIT AUSSI QUI A ROULÉ.
+//
+//  Mesuré à l'écran (1440 px, données de démonstration) : le groupe « Ohne
+//  Baustelle (Besondere Fahrten) » portait SIX lignes, toutes intitulées
+//  « ⭐ Besonderheit », et aucune ne nommait l'homme. Le titre d'une ligne
+//  groupée par chantier doit être la personne (c'est la règle ⑨) ; pour une
+//  Besonderheit, le titre dit « Besonderheit » — et le nom disparaissait
+//  alors des DEUX places, parce que la ligne du dessous ne met la personne
+//  que lorsque le titre ne l'a pas prise.
+//
+//  Six remboursements de suite sans un nom, dans l'écran qui sert à décider
+//  de l'argent : c'est exactement ce que la navigation doit empêcher.
+// ============================================================
+describe("⑬ une Besonderheit nomme son homme", () => {
+  const BESONDERE = [anfrage({ id: "b1", name: "Ida Winkler", maId: "m9",
+    schichtId: null, schichtInfo: null, rest: { besonderheit: true, besonderheitGrund: "Material holen" } })];
+  const navB = (o = {}) => {
+    const n = navZustand(o);
+    return { nav: n, daten: kraftstoffNavigation({ anfragen: BESONDERE, fahrzeuge: FAHRZEUGE, nav: n }) };
+  };
+
+  it("groupée par Baustelle, elle reste « Besonderheit » ET nomme la personne", () => {
+    const h = schirm(navB({ gruppe: "baustelle" }));
+    expect(h).toContain("Besonderheit");
+    expect(h).toContain("Ida Winkler");
+  });
+
+  it("sur les trois axes, le nom ne disparaît jamais", () => {
+    for (const gruppe of ["baustelle", "fahrzeug", "person"]) {
+      const h = schirm(navB({ gruppe }));
+      expect(h).toContain("Ida Winkler");
+    }
+  });
+
+  it("le MOTIF de la course se lit : sans chantier, c'est lui qui l'explique", () => {
+    const h = schirm(navB({ gruppe: "baustelle" }));
+    expect(h).toContain("Material holen");
+  });
+
+  it("le nom n'est pas écrit DEUX fois sur la même ligne", () => {
+    const h = schirm(navB({ gruppe: "person" }));
+    const i = h.indexOf('data-id="b1"');
+    const zeile = h.slice(i, i + 600);
+    expect(zeile.split("Ida Winkler").length - 1).toBe(1);
   });
 });

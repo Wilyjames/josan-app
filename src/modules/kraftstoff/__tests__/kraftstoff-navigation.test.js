@@ -28,10 +28,16 @@
 import { describe, it, expect } from "vitest";
 import {
   kraftstoffZeile, kraftstoffZeilen, kraftstoffZaehler,
-  GRUPPIER_ACHSEN, kraftstoffGruppen, kraftstoffSuche, kraftstoffFilter,
-  NAV_LAGEN, kwVerschieben, kwHeute, zeitraumFenster, imFenster,
-  kraftstoffAchsenWerte, kraftstoffNavigation,
+  GRUPPIER_ACHSEN, ACHSEN, GRUPPEN_WAHL, NAV_LAGEN,
+  KRAFTSTOFF_SUCHFELDER, KRAFTSTOFF_PRUEFER, KRAFTSTOFF_DATUM,
+  kraftstoffFilterChips, kraftstoffNavigation,
 } from "../navigation.js";
+// La recherche, les filtres, la KW et le tri des groupes viennent de la
+// navigation COMMUNE depuis le merge de `feat/modul-navigation` (K1-NAVI).
+// Les clauses qui les mesuraient ne disparaissent pas : elles les mesurent
+// maintenant À TRAVERS elle, avec les champs et les prüfer du carburant —
+// c'est ce câblage-là qui peut casser, pas le moteur commun qui a sa bank.
+import { treffer, gruppieren } from "../../gemeinsam/modulNavigation.js";
 // Les autorités du module, confrontées à ce que la navigation rend.
 import { betragDerAnfrage, kmDerAnfrage } from "../logic.js";
 
@@ -39,6 +45,15 @@ const FAHRZEUGE = [
   { id: "f1", kennzeichen: "SP-JO 123", name: "Caddy" },
   { id: "f2", kennzeichen: "LU-XY 9", name: "Bus 9" },
 ];
+
+/** L'état de la navigation commune, monté à la main : le hook `useModulNavigation`
+ *  n'ajoute que React par-dessus `treffer` et `gruppieren`, et ce banc mesure
+ *  le CÂBLAGE du carburant, pas le moteur (qui a ses propres bancs). */
+const navZustand = ({ suche = "", filter = {}, kw = null, gruppe = "baustelle" } = {}) => ({
+  suche, filter, kw, gruppe,
+  treffer: (liste, felder, opt) => treffer(liste, { suche, filter, kw }, { ...opt, felder }),
+  gruppieren: (liste, schluessel, opt) => gruppieren(liste, schluessel, opt),
+});
 
 /** Une Anfrage de trajet domicile→chantier, rattachée à une Schicht. */
 const anfrage = (o = {}) => ({
@@ -183,274 +198,265 @@ describe("② les quatre compteurs", () => {
 });
 
 // ============================================================
+//  ③ À ⑥ — LE CÂBLAGE SUR LA NAVIGATION COMMUNE.
+//
+//  Depuis le merge de `feat/modul-navigation`, chercher, filtrer, choisir la
+//  semaine et trier les groupes ne sont plus écrits ici : `nav.treffer` et
+//  `nav.gruppieren` le font pour les quatre modules. Ce qui peut casser,
+//  c'est ce que le CARBURANT leur donne — ses champs de recherche, ses
+//  prüfer, ses clés d'axe, son champ de date. Ces clauses mesurent donc les
+//  mêmes faits qu'avant, mais à travers la navigation commune : si demain
+//  quelqu'un retire « tankstelle » des champs, elles tombent.
+// ============================================================
+const FILE = [
+  anfrage({ id: "o", maId: "m1", name: "Ahmet Öztürk", fahrzeugId: "f1" }),
+  mitBeleg({ id: "f", maId: "m2", name: "Bela Nagy", fahrzeugId: "f2",
+    status: "angenommen", betragVorschlag: 140, betragFreigegeben: 140,
+    schichtId: "26.10-01.11.26_1_2_0", schichtInfo: { baustelle: "Worms Süd", datum: "28.10.2026" },
+    rest: { transaktion: { betrag: 140 }, beleg: { status: "eingereicht", tankstelle: "Shell Worms", belegBetrag: 140 } } }),
+  anfrage({ id: "r", maId: "m1", name: "Ahmet Öztürk", fahrzeugId: "f1", status: "abgelehnt" }),
+  ohneBeleg({ id: "nb", maId: "m1", name: "Ahmet Öztürk", status: "ausgezahlt", betragFreigegeben: 60 }),
+  anfrage({ id: "x", schichtId: null, schichtInfo: null, fahrzeugId: null, maId: null, name: "",
+    rest: { besonderheit: true } }),
+  // La semaine d'AVANT — pour mesurer le sélecteur ◀ KW nn ▶.
+  anfrage({ id: "alt", schichtId: "19.10-25.10.26_0_1_0", createdAt: "2026-10-19T08:00:00.000Z" }),
+];
+const nav = (o = {}) => kraftstoffNavigation({ anfragen: FILE, fahrzeuge: FAHRZEUGE, nav: navZustand(o) });
+const ids = (n) => n.zeilen.map((z) => z.id).sort();
+
 describe("③ la groupe : Baustelle, Fahrzeug ou Person", () => {
-  const zeilen = () => kraftstoffZeilen([
-    anfrage({ id: "a", maId: "m1", name: "Ahmet Öztürk", fahrzeugId: "f1" }),
-    anfrage({ id: "b", maId: "m2", name: "Bela Nagy", fahrzeugId: "f2",
-      schichtId: "26.10-01.11.26_1_2_0", schichtInfo: { baustelle: "Worms Süd", datum: "29.10.2026" } }),
-    anfrage({ id: "c", maId: "m1", name: "Ahmet Öztürk", fahrzeugId: "f1", status: "abgelehnt" }),
-    // La ligne qui n'a de valeur sur AUCUN des trois axes — le cas que la
-    // navigation doit ranger sans le jeter.
-    anfrage({ id: "x", schichtId: null, schichtInfo: null, fahrzeugId: null,
-      maId: null, name: "", rest: { besonderheit: true } }),
-  ], { fahrzeuge: FAHRZEUGE });
-
-  it("trois axes sont offerts, pas un seul", () => {
+  it("trois axes sont offerts, pas un seul — et sous leur mot allemand", () => {
     expect(GRUPPIER_ACHSEN).toEqual(["baustelle", "fahrzeug", "person"]);
+    expect(GRUPPEN_WAHL.map((g) => g.id)).toEqual(["baustelle", "fahrzeug", "person"]);
+    expect(GRUPPEN_WAHL.map((g) => g.label)).toEqual(["Baustelle", "Fahrzeug", "Person"]);
   });
 
-  it("par Baustelle : un groupe par chantier, avec ses propres compteurs", () => {
-    const g = kraftstoffGruppen(zeilen(), "baustelle");
+  it("par Baustelle : un groupe par chantier, avec SES compteurs", () => {
+    const g = nav({ gruppe: "baustelle" }).gruppen;
     const sp = g.find((x) => x.label === "Speyer Nord");
-    expect(sp.zeilen.map((z) => z.id)).toEqual(["a", "c"]);
-    expect(sp.zaehler.offen).toBe(1);
+    expect(sp.eintraege.map((z) => z.id).sort()).toEqual(["alt", "nb", "o", "r"]);
+    expect(sp.zaehler.offen).toBe(2);
     expect(sp.zaehler.abgelehnt).toBe(1);
-    expect(g.find((x) => x.label === "Worms Süd").zeilen.map((z) => z.id)).toEqual(["b"]);
+    expect(sp.zaehler.ohneBeleg).toBe(1);
+    expect(g.find((x) => x.label === "Worms Süd").eintraege.map((z) => z.id)).toEqual(["f"]);
   });
 
-  it("par Fahrzeug : le Kennzeichen fait le titre du groupe", () => {
-    const g = kraftstoffGruppen(zeilen(), "fahrzeug");
-    expect(g.find((x) => x.key === "f1").label).toBe("SP-JO 123");
-    expect(g.find((x) => x.key === "f2").label).toBe("LU-XY 9");
+  it("UN chantier de deux semaines fait UN groupe, pas deux", () => {
+    // `baustelleKey` porte la semaine (`${weekTag}|${bi}`) : grouper dessus
+    // rendait « Speyer Nord » deux fois, l'une sous l'autre. Un chantier de
+    // huit semaines en rendrait huit. L'ordre dit « Baustelle par Baustelle ».
+    const g = nav({ gruppe: "baustelle" }).gruppen;
+    expect(g.filter((x) => x.label === "Speyer Nord").length).toBe(1);
+    const sp = g.find((x) => x.label === "Speyer Nord");
+    expect(sp.eintraege.map((z) => z.id)).toContain("alt");    // KW 43
+    expect(sp.eintraege.map((z) => z.id)).toContain("o");      // KW 44
+    // La clé du casier reste SUR la ligne : la Zuordnung en a besoin.
+    const alt = sp.eintraege.find((z) => z.id === "alt");
+    const o = sp.eintraege.find((z) => z.id === "o");
+    expect(alt.baustelleKey).toBe("19.10-25.10.26|0");
+    expect(o.baustelleKey).toBe("26.10-01.11.26|0");
+    expect(alt.baustelleGruppe).toBe(o.baustelleGruppe);
   });
 
-  it("par Person : une ligne par homme, ses demandes ensemble", () => {
-    const g = kraftstoffGruppen(zeilen(), "person");
-    const a = g.find((x) => x.label === "Ahmet Öztürk");
-    expect(a.zeilen.map((z) => z.id)).toEqual(["a", "c"]);
-    expect(a.zaehler.gesamt).toBe(2);
+  it("sans nom de chantier, la clé du casier sert de repli — un groupe par semaine vaut mieux que rien", () => {
+    const zs = kraftstoffZeilen([anfrage({ id: "ohne", schichtInfo: null })], { fahrzeuge: FAHRZEUGE });
+    expect(zs[0].baustelleGruppe).toBe("26.10-01.11.26|0");
+    const g = kraftstoffNavigation({ zeilen: zs, nav: navZustand({ gruppe: "baustelle" }) }).gruppen;
+    expect(g[0].ohne).toBe(false);
+    expect(g[0].label).toBe("26.10-01.11.26|0");
   });
 
-  it("ce qui n'a pas de valeur se range dans un groupe NOMMÉ et EN DERNIER — jamais jeté", () => {
-    for (const achse of GRUPPIER_ACHSEN) {
-      const g = kraftstoffGruppen(zeilen(), achse);
+  it("par Fahrzeug : le Kennzeichen fait le titre", () => {
+    const g = nav({ gruppe: "fahrzeug" }).gruppen;
+    expect(g.find((x) => x.schluessel === "f1").label).toBe("SP-JO 123");
+    expect(g.find((x) => x.schluessel === "f2").label).toBe("LU-XY 9");
+  });
+
+  it("par Person : un homme SANS maId mais avec un nom reste UN homme", () => {
+    const zs = kraftstoffZeilen([anfrage({ id: "p1", maId: null, name: "Clara Groß" }),
+      anfrage({ id: "p2", maId: null, name: "Clara Groß" })], { fahrzeuge: FAHRZEUGE });
+    const g = kraftstoffNavigation({ zeilen: zs, nav: navZustand({ gruppe: "person" }) }).gruppen;
+    expect(g.length).toBe(1);
+    expect(g[0].label).toBe("Clara Groß");
+    expect(g[0].anzahl).toBe(2);
+  });
+
+  it("ce qui n'a pas de valeur se range dans un groupe NOMMÉ, EN DERNIER — jamais jeté", () => {
+    for (const gruppe of GRUPPIER_ACHSEN) {
+      const g = nav({ gruppe }).gruppen;
       const letzte = g[g.length - 1];
-      expect(letzte.ohneWert).toBe(true);
-      expect(letzte.label).toBeTruthy();
-      expect(letzte.zeilen.map((z) => z.id)).toContain("x");
-      // Aucune ligne perdue : la somme des groupes fait la liste.
-      expect(g.reduce((s, x) => s + x.zeilen.length, 0)).toBe(zeilen().length);
+      expect(letzte.ohne).toBe(true);
+      expect(letzte.label).toBe(ACHSEN[gruppe].ohne);
+      expect(letzte.eintraege.map((z) => z.id)).toContain("x");
+      expect(g.reduce((s, x) => s + x.eintraege.length, 0)).toBe(FILE.length);
     }
   });
 
-  it("les groupes sont rangés par titre (ordre allemand), le groupe sans valeur mis à part", () => {
-    const g = kraftstoffGruppen(zeilen(), "baustelle").filter((x) => !x.ohneWert);
-    expect(g.map((x) => x.label)).toEqual(["Speyer Nord", "Worms Süd"]);
+  it("le groupe sans valeur EXPLIQUE ce qu'il contient — pas un « Ohne Zuordnung » muet", () => {
+    expect(ACHSEN.baustelle.ohne).toBe("Ohne Baustelle (Besondere Fahrten)");
+    expect(ACHSEN.fahrzeug.ohne).toBe("Ohne Fahrzeug");
+    expect(ACHSEN.person.ohne).toBe("Ohne Namen");
   });
 
-  it("un axe inconnu ne casse pas l'écran : un seul groupe, tout dedans", () => {
-    const g = kraftstoffGruppen(zeilen(), "mond");
-    expect(g.length).toBe(1);
-    expect(g[0].zeilen.length).toBe(zeilen().length);
-  });
-
-  it("liste non lue : `undefined`", () => {
-    expect(kraftstoffGruppen(undefined, "baustelle")).toBe(undefined);
+  it("un axe inconnu (réglage mémorisé d'hier) ne vide pas l'écran", () => {
+    const n = nav({ gruppe: "mond" });
+    expect(n.achse).toBe("baustelle");
+    expect(n.zeilen.length).toBe(FILE.length);
   });
 });
 
 // ============================================================
-describe("④ la recherche", () => {
-  const zeilen = () => kraftstoffZeilen([
-    mitBeleg({ id: "a", name: "Ahmet Öztürk", fahrzeugId: "f1", betragFreigegeben: 12.5 }),
-    mitBeleg({ id: "b", name: "Bela Nagy", fahrzeugId: "f2", betragVorschlag: 140, betragFreigegeben: 140,
-      schichtInfo: { baustelle: "Worms Süd", datum: "29.10.2026" },
-      rest: { transaktion: { betrag: 140 }, beleg: { status: "eingereicht", tankstelle: "Shell Worms", belegBetrag: 140 } } }),
-  ], { fahrzeuge: FAHRZEUGE });
-
-  it("le Kennzeichen se cherche, espace ou pas", () => {
-    expect(kraftstoffSuche(zeilen(), "SP-JO").map((z) => z.id)).toEqual(["a"]);
-    expect(kraftstoffSuche(zeilen(), "spjo123").map((z) => z.id)).toEqual(["a"]);
+describe("④ la recherche, à travers la navigation commune", () => {
+  it("le Kennzeichen se cherche", () => {
+    expect(ids(nav({ suche: "SP-JO" }))).toEqual(["alt", "nb", "o", "r"]);
   });
 
-  it("la personne se cherche sans accent ni casse", () => {
-    expect(kraftstoffSuche(zeilen(), "ozturk").map((z) => z.id)).toEqual(["a"]);
-    expect(kraftstoffSuche(zeilen(), "NAGY").map((z) => z.id)).toEqual(["b"]);
+  it("la personne se cherche sans accent ni casse (ß = ss, suchFalten)", () => {
+    expect(ids(nav({ suche: "ozturk" }))).toEqual(["alt", "nb", "o", "r"]);
+    expect(ids(nav({ suche: "NAGY" }))).toEqual(["f"]);
   });
 
   it("la Baustelle et la Tankstelle se cherchent", () => {
-    expect(kraftstoffSuche(zeilen(), "worms").map((z) => z.id)).toEqual(["b"]);
-    expect(kraftstoffSuche(zeilen(), "aral").map((z) => z.id)).toEqual(["a"]);
+    expect(ids(nav({ suche: "worms" }))).toEqual(["f"]);
+    expect(ids(nav({ suche: "shell" }))).toEqual(["f"]);
   });
 
   it("le Betrag se cherche EN ALLEMAND, virgule comprise", () => {
-    expect(kraftstoffSuche(zeilen(), "12,50").map((z) => z.id)).toEqual(["a"]);
-    expect(kraftstoffSuche(zeilen(), "140").map((z) => z.id)).toEqual(["b"]);
-    expect(kraftstoffSuche(zeilen(), "12,50 €").map((z) => z.id)).toEqual(["a"]);
+    expect(ids(nav({ suche: "60,00" }))).toEqual(["nb"]);
+    expect(ids(nav({ suche: "140" }))).toEqual(["f"]);
+  });
+
+  it("les DEUX montants sont cherchables — on cherche le chiffre qu'on a vu passer", () => {
+    // « r » est refusée : seul son Vorschlag (12,50) a existé.
+    expect(ids(nav({ suche: "12,50" }))).toContain("r");
   });
 
   it("plusieurs mots se cumulent (ET), pas (OU)", () => {
-    expect(kraftstoffSuche(zeilen(), "ahmet aral").map((z) => z.id)).toEqual(["a"]);
-    expect(kraftstoffSuche(zeilen(), "ahmet shell")).toEqual([]);
+    expect(ids(nav({ suche: "bela shell" }))).toEqual(["f"]);
+    expect(ids(nav({ suche: "ahmet shell" }))).toEqual([]);
   });
 
   it("une recherche vide ne cache rien", () => {
-    expect(kraftstoffSuche(zeilen(), "").length).toBe(2);
-    expect(kraftstoffSuche(zeilen(), "   ").length).toBe(2);
-    expect(kraftstoffSuche(zeilen(), null).length).toBe(2);
+    expect(nav({ suche: "" }).zeilen.length).toBe(FILE.length);
+    expect(nav({ suche: "   " }).zeilen.length).toBe(FILE.length);
   });
 
-  it("rien ne correspond : une liste vide, et c'est une réponse", () => {
-    expect(kraftstoffSuche(zeilen(), "zeppelin")).toEqual([]);
+  it("les champs cherchés sont ceux de l'ordre : Kennzeichen, Person, Baustelle, Tankstelle, Betrag", () => {
+    expect(KRAFTSTOFF_SUCHFELDER).toContain("kennzeichen");
+    expect(KRAFTSTOFF_SUCHFELDER).toContain("person");
+    expect(KRAFTSTOFF_SUCHFELDER).toContain("baustelle");
+    expect(KRAFTSTOFF_SUCHFELDER).toContain("tankstelle");
+    expect(KRAFTSTOFF_SUCHFELDER.filter((f) => typeof f === "function").length).toBe(2);   // les deux montants
   });
 });
 
 // ============================================================
-describe("⑤ les filtres", () => {
-  const zeilen = () => kraftstoffZeilen([
-    anfrage({ id: "o" }),
-    mitBeleg({ id: "f", status: "angenommen", betragFreigegeben: 10, fahrzeugId: "f2" }),
-    anfrage({ id: "r", status: "abgelehnt",
-      schichtId: "26.10-01.11.26_1_2_0", schichtInfo: { baustelle: "Worms Süd", datum: "29.10.2026" } }),
-    ohneBeleg({ id: "nb", status: "ausgezahlt" }),
-  ], { fahrzeuge: FAHRZEUGE });
-
+describe("⑤ les filtres, à travers la navigation commune", () => {
   it("un axe vide ne filtre rien", () => {
-    expect(kraftstoffFilter(zeilen(), {}).length).toBe(4);
-    expect(kraftstoffFilter(zeilen(), { status: [], baustelle: [], fahrzeug: [] }).length).toBe(4);
+    expect(nav({ filter: {} }).zeilen.length).toBe(FILE.length);
+    expect(nav({ filter: { status: [], baustelle: [] } }).zeilen.length).toBe(FILE.length);
   });
 
   it("le Status filtre, et plusieurs valeurs d'un axe s'additionnent (OU)", () => {
-    expect(kraftstoffFilter(zeilen(), { status: ["offen"] }).map((z) => z.id)).toEqual(["o"]);
-    expect(kraftstoffFilter(zeilen(), { status: ["offen", "abgelehnt"] }).map((z) => z.id).sort())
-      .toEqual(["o", "r"]);
+    expect(ids(nav({ filter: { status: ["offen"] } }))).toEqual(["alt", "o", "x"]);
+    expect(ids(nav({ filter: { status: ["abgelehnt"] } }))).toEqual(["r"]);
+    expect(ids(nav({ filter: { status: ["abgelehnt", "freigegeben"] } }))).toEqual(["f", "nb", "r"]);
   });
 
-  it("« ohne_beleg » filtre EN TRAVERS du status, il ne le remplace pas", () => {
-    expect(kraftstoffFilter(zeilen(), { status: ["ohne_beleg"] }).map((z) => z.id)).toEqual(["nb"]);
-    expect(kraftstoffFilter(zeilen(), { status: ["offen", "ohne_beleg"] }).map((z) => z.id).sort())
-      .toEqual(["nb", "o"]);
+  it("« ohne_beleg » filtre EN TRAVERS du statut, il ne le remplace pas", () => {
+    expect(ids(nav({ filter: { status: ["ohne_beleg"] } }))).toEqual(["nb"]);
+    expect(ids(nav({ filter: { status: ["abgelehnt", "ohne_beleg"] } }))).toEqual(["nb", "r"]);
+    // et la ligne reste freigegeben : la marque ne lui retire pas son statut
+    expect(nav({ filter: { status: ["ohne_beleg"] } }).zeilen[0].lage).toBe("freigegeben");
   });
 
   it("la Baustelle et le Fahrzeug filtrent par leur clé", () => {
-    expect(kraftstoffFilter(zeilen(), { baustelle: ["26.10-01.11.26|1"] }).map((z) => z.id)).toEqual(["r"]);
-    expect(kraftstoffFilter(zeilen(), { fahrzeug: ["f2"] }).map((z) => z.id)).toEqual(["f"]);
+    // La clé de groupe est LE chantier, pas le casier de la semaine.
+    expect(ids(nav({ filter: { baustelle: ["worms-sud"] } }))).toEqual(["f"]);
+    expect(ids(nav({ filter: { fahrzeug: ["f2"] } }))).toEqual(["f"]);
   });
 
   it("deux axes se croisent (ET entre les axes)", () => {
-    expect(kraftstoffFilter(zeilen(), { status: ["freigegeben"], fahrzeug: ["f1"] }).map((z) => z.id))
-      .toEqual(["nb"]);
+    expect(ids(nav({ filter: { status: ["freigegeben"], fahrzeug: ["f1"] } }))).toEqual(["nb"]);
   });
 
-  it("le Zeitraum filtre sur le jour de la ligne, bornes incluses", () => {
-    const zs = kraftstoffZeilen([
-      anfrage({ id: "mo", schichtId: "26.10-01.11.26_0_0_0" }),
-      anfrage({ id: "mi", schichtId: "26.10-01.11.26_0_2_0" }),
-    ], { fahrzeuge: FAHRZEUGE });
-    expect(kraftstoffFilter(zs, { von: "2026-10-26", bis: "2026-10-26" }).map((z) => z.id)).toEqual(["mo"]);
-    expect(kraftstoffFilter(zs, { von: "2026-10-26", bis: "2026-10-28" }).map((z) => z.id).sort())
-      .toEqual(["mi", "mo"]);
+  it("les chips se lisent DES DONNÉES, avec leur nombre — rien de vide n'est proposé", () => {
+    const chips = kraftstoffFilterChips(kraftstoffZeilen(FILE, { fahrzeuge: FAHRZEUGE }));
+    expect(chips.map((c) => c.id)).toEqual(["status", "baustelle", "fahrzeug"]);
+    const bs = chips.find((c) => c.id === "baustelle");
+    expect(bs.optionen.map((o) => o.label)).toEqual(["Speyer Nord", "Worms Süd"]);
+    expect(bs.optionen.find((o) => o.label === "Speyer Nord").anzahl).toBe(4);
+    const st = chips.find((c) => c.id === "status");
+    expect(st.optionen.find((o) => o.wert === "ohne_beleg").anzahl).toBe(1);
+    expect(st.optionen.find((o) => o.wert === "offen").anzahl).toBe(3);
+    for (const c of chips) expect(c.mehrfach).toBe(true);
   });
 
-  it("liste non lue : `undefined`", () => {
-    expect(kraftstoffFilter(undefined, {})).toBe(undefined);
-  });
-
-  it("les valeurs des axes se lisent DES DONNÉES, avec leur nombre — le filtre ne propose rien de vide", () => {
-    const w = kraftstoffAchsenWerte(zeilen());
-    expect(w.baustelle.map((x) => x.label)).toEqual(["Speyer Nord", "Worms Süd"]);
-    expect(w.baustelle.find((x) => x.label === "Speyer Nord").n).toBe(3);
-    expect(w.fahrzeug.map((x) => x.key).sort()).toEqual(["f1", "f2"]);
-    expect(w.status.find((x) => x.key === "ohne_beleg").n).toBe(1);
+  it("les chips ne sont pas inventées tant que rien n'est lu", () => {
+    expect(kraftstoffFilterChips(undefined)).toBe(undefined);
   });
 });
 
 // ============================================================
-describe("⑥ le sélecteur KW / Zeitraum", () => {
-  it("◀ et ▶ passent l'année ISO sans se tromper d'année", () => {
-    expect(kwVerschieben("2026-W44", 1)).toBe("2026-W45");
-    expect(kwVerschieben("2026-W44", -1)).toBe("2026-W43");
-    // La KW 1 de 2027 commence le 04.01.2027 ; reculer d'une semaine rend la
-    // DERNIÈRE de 2026, qui est la W53.
-    expect(kwVerschieben("2027-W01", -1)).toBe("2026-W53");
-    expect(kwVerschieben("2026-W53", 1)).toBe("2027-W01");
+describe("⑥ la semaine : la ligne tombe dans la bonne KW", () => {
+  it("le champ qui DATE une ligne est son jour, celui du Bericht", () => {
+    expect(KRAFTSTOFF_DATUM).toBe("iso");
   });
 
-  it("« heute » rend la KW du jour de Berlin", () => {
-    expect(kwHeute("2026-10-28")).toBe("2026-W44");
-    expect(kwHeute("2026-01-01")).toBe("2026-W01");
+  it("la KW choisie ne garde que sa semaine", () => {
+    expect(ids(nav({ kw: "2026-W44" }))).toEqual(["f", "nb", "o", "r", "x"]);
+    expect(ids(nav({ kw: "2026-W43" }))).toEqual(["alt"]);
   });
 
-  it("une clé illisible ne casse rien", () => {
-    expect(kwVerschieben("quatsch", 1)).toBe(null);
-    expect(kwVerschieben(null, 1)).toBe(null);
+  it("sans KW, la file entière reste visible", () => {
+    expect(nav({ kw: null }).zeilen.length).toBe(FILE.length);
   });
 
-  it("la KW donne ses bornes : lundi → dimanche", () => {
-    expect(zeitraumFenster({ art: "kw", key: "2026-W44" })).toEqual({ von: "2026-10-26", bis: "2026-11-01" });
-  });
-
-  it("le MOIS est aussi une période, pas seulement la semaine", () => {
-    expect(zeitraumFenster({ art: "monat", key: "2026-10" })).toEqual({ von: "2026-10-01", bis: "2026-10-31" });
-    expect(zeitraumFenster({ art: "monat", key: "2026-02" })).toEqual({ von: "2026-02-01", bis: "2026-02-28" });
-  });
-
-  it("une période LIBRE se pose telle quelle, et deux bornes à l'envers se remettent dans l'ordre", () => {
-    expect(zeitraumFenster({ art: "frei", von: "2026-10-01", bis: "2026-10-05" }))
-      .toEqual({ von: "2026-10-01", bis: "2026-10-05" });
-    expect(zeitraumFenster({ art: "frei", von: "2026-10-05", bis: "2026-10-01" }))
-      .toEqual({ von: "2026-10-01", bis: "2026-10-05" });
-  });
-
-  it("« alles » n'a pas de bornes : la navigation peut tout montrer", () => {
-    expect(zeitraumFenster({ art: "alles" })).toEqual({ von: null, bis: null });
-    expect(zeitraumFenster(null)).toEqual({ von: null, bis: null });
-  });
-
-  it("imFenster juge une ligne sur son jour, bornes incluses, et une ligne sans jour n'est pas cachée", () => {
-    const f = { von: "2026-10-26", bis: "2026-11-01" };
-    expect(imFenster({ iso: "2026-10-26" }, f)).toBe(true);
-    expect(imFenster({ iso: "2026-11-01" }, f)).toBe(true);
-    expect(imFenster({ iso: "2026-11-02" }, f)).toBe(false);
-    expect(imFenster({ iso: "" }, f)).toBe(true);
-    expect(imFenster({ iso: "2026-11-02" }, { von: null, bis: null })).toBe(true);
+  it("la KW se croise avec la recherche et les filtres", () => {
+    expect(ids(nav({ kw: "2026-W44", filter: { status: ["ohne_beleg"] } }))).toEqual(["nb"]);
+    expect(ids(nav({ kw: "2026-W43", filter: { status: ["ohne_beleg"] } }))).toEqual([]);
   });
 });
 
 // ============================================================
 describe("la porte unique de l'écran", () => {
-  const ANFRAGEN = [
-    anfrage({ id: "o" }),
-    mitBeleg({ id: "f", status: "angenommen", betragFreigegeben: 10, fahrzeugId: "f2" }),
-    anfrage({ id: "alt", status: "angenommen", betragFreigegeben: 9, schichtId: "19.10-25.10.26_0_1_0" }),
-    ohneBeleg({ id: "nb", status: "ausgezahlt" }),
-  ];
-
-  it("rend les compteurs, les groupes, les valeurs d'axes et les lignes — en UNE lecture", () => {
-    const nav = kraftstoffNavigation({ anfragen: ANFRAGEN, fahrzeuge: FAHRZEUGE,
-      achse: "baustelle", zeitraum: { art: "kw", key: "2026-W44" } });
-    expect(nav.zaehler.gesamt).toBe(3);        // la semaine d'avant est dehors
-    expect(nav.zaehler.offen).toBe(1);
-    expect(nav.zaehler.ohneBeleg).toBe(1);
-    expect(nav.gruppen.length).toBe(1);
-    expect(nav.gruppen[0].label).toBe("Speyer Nord");
-    expect(nav.achsenWerte.fahrzeug.length).toBe(2);
-    expect(nav.zeilen.length).toBe(3);
-    expect(nav.gesamtZaehler.gesamt).toBe(4);  // hors fenêtre : le total reste lisible
+  it("rend les compteurs, les groupes, les chips et les lignes — en UNE lecture", () => {
+    const n = nav({ kw: "2026-W44", gruppe: "baustelle" });
+    expect(n.zaehler.gesamt).toBe(5);          // la semaine d'avant est dehors
+    expect(n.zaehler.offen).toBe(2);
+    expect(n.zaehler.ohneBeleg).toBe(1);
+    expect(n.gruppen.map((g) => g.label)).toEqual(["Speyer Nord", "Worms Süd", "Ohne Baustelle (Besondere Fahrten)"]);
+    expect(n.filterChips.length).toBe(3);
+    expect(n.gesamtZaehler.gesamt).toBe(6);    // hors semaine : le total reste lisible
   });
 
-  it("la recherche et les filtres se composent avec la période", () => {
-    const nav = kraftstoffNavigation({ anfragen: ANFRAGEN, fahrzeuge: FAHRZEUGE,
-      achse: "person", suche: "ahmet", filter: { status: ["ohne_beleg"] },
-      zeitraum: { art: "kw", key: "2026-W44" } });
-    expect(nav.zeilen.map((z) => z.id)).toEqual(["nb"]);
-    expect(nav.zaehler.gesamt).toBe(1);
+  it("vide après filtrage : la navigation le DIT, et dit que c'est le filtre", () => {
+    const n = nav({ suche: "zeppelin" });
+    expect(n.leer).toBe(true);
+    expect(n.gefiltert).toBe(true);
+    expect(n.gruppen).toEqual([]);
   });
 
-  it("vide après filtrage : la navigation le DIT, elle ne rend pas un écran muet", () => {
-    const nav = kraftstoffNavigation({ anfragen: ANFRAGEN, fahrzeuge: FAHRZEUGE,
-      suche: "zeppelin", zeitraum: { art: "alles" } });
-    expect(nav.leer).toBe(true);
-    expect(nav.gefiltert).toBe(true);     // vide PARCE QUE filtré, pas vide tout court
-    expect(nav.gruppen).toEqual([]);
+  it("vide tout court : ce n'est PAS le filtre", () => {
+    const n = kraftstoffNavigation({ anfragen: [], fahrzeuge: FAHRZEUGE, nav: navZustand() });
+    expect(n.leer).toBe(true);
+    expect(n.gefiltert).toBe(false);
+  });
+
+  it("sans `nav` du tout, la porte rend la file entière plutôt qu'un écran vide", () => {
+    const n = kraftstoffNavigation({ anfragen: FILE, fahrzeuge: FAHRZEUGE });
+    expect(n.gelesen).toBe(true);
+    expect(n.zeilen.length).toBe(FILE.length);
+    expect(n.gruppen.length).toBeGreaterThan(0);
   });
 
   it("liste non lue : tout est `undefined`, et l'écran sait qu'il n'a pas encore lu", () => {
-    const nav = kraftstoffNavigation({ anfragen: null, fahrzeuge: FAHRZEUGE });
-    expect(nav.gelesen).toBe(false);
-    expect(nav.zaehler).toBe(undefined);
-    expect(nav.zeilen).toBe(undefined);
-    expect(nav.gruppen).toBe(undefined);
+    const n = kraftstoffNavigation({ anfragen: null, fahrzeuge: FAHRZEUGE, nav: navZustand() });
+    expect(n.gelesen).toBe(false);
+    expect(n.zaehler).toBe(undefined);
+    expect(n.zeilen).toBe(undefined);
+    expect(n.gruppen).toBe(undefined);
+    expect(n.filterChips).toBe(undefined);
   });
 });
 

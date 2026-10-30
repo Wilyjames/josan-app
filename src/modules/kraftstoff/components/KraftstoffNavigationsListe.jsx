@@ -2,68 +2,72 @@
 //  KraftstoffNavigationsListe — « ça doit être bien visible avec un
 //  excellent système de navigation » (Inhaber, 30.10.2026).
 //
-//  CET ÉCRAN NE CALCULE RIEN. Il reçoit ce que `navigation.js` a rangé
-//  (compteurs, groupes, lignes) et le MONTRE. Un écran qui refait le compte
-//  finit par afficher un autre chiffre que celui du module.
+//  CET ÉCRAN NE CALCULE RIEN et NE DESSINE PAS DE TÊTE. La recherche, les
+//  chips de filtre, le choix du regroupement et le sélecteur ◀ KW nn ▶
+//  viennent de `ModulNavigation` (K1-NAVI) — les quatre modules de l'ordre
+//  (Material, Leistungsnachweis, Unterkunft, Kraftstoff) doivent se tenir
+//  d'un seul geste, et deux têtes qui se ressemblent presque sont pires
+//  qu'une seule. Les données rangées viennent de `navigation.js`. Ce fichier
+//  les MONTRE, rien d'autre.
 //
-//  LA BARRE DE RECHERCHE ET LES CHIPS N'APPARTIENNENT PAS À CE FICHIER.
-//  Elles viennent de la composante commune `ModulNavigation` (K1-NAVI), pour
-//  que les quatre modules de l'ordre — Material, Leistungsnachweis,
-//  Unterkunft, Kraftstoff — se tiennent d'un seul geste. Cet écran lui
-//  réserve sa place (`kopf`) et n'en fabrique pas une seconde : deux barres
-//  qui se ressemblent presque sont pires qu'une seule.
+//  CE QU'IL AJOUTE, ET QUE LA TÊTE COMMUNE NE PEUT PAS SAVOIR : les quatre
+//  compteurs du carburant (offen · freigegeben · abgelehnt · ohne Beleg), en
+//  tête et dans chaque groupe. « 12 Anfragen » ne dit pas combien attendent
+//  une décision, ni combien d'argent est sorti sans pièce.
 //
-//  UNE LIGNE RESTE LISIBLE DANS N'IMPORTE QUEL REGROUPEMENT. Qui, quel
-//  véhicule, quel chantier, quelle station, combien — les cinq, toujours.
-//  Grouper par véhicule en cachant l'homme obligerait à ouvrir chaque carte
-//  pour savoir de qui l'on parle, et la navigation ne ferait que déplacer le
-//  travail.
+//  UNE LIGNE RESTE LISIBLE DANS N'IMPORTE QUEL REGROUPEMENT, et porte ce que
+//  son groupe ne dit pas : groupée par chantier elle nomme l'homme, groupée
+//  par homme ou par véhicule elle nomme le chantier. Répéter le titre du
+//  groupe sur chaque ligne occuperait la place la plus lisible pour n'y rien
+//  apprendre.
 //
 //  « OHNE BELEG » SE VOIT SUR LA LIGNE, à côté du statut et non à sa place :
 //  c'est de l'argent sorti dont la pièce manque. Même marque et même mot que
 //  chez le Mitarbeiter (`MeineAnfragen`) — un même fait ne se nomme pas de
 //  deux façons selon l'écran.
 //
-//  LE VIDE DIT LEQUEL. « Rien du tout » et « rien qui corresponde » ne se
-//  disent pas avec le même mot : le second se répare en effaçant un filtre,
-//  et l'homme doit pouvoir le deviner sans chercher.
-//
 //  NON LU NE S'AFFICHE PAS EN ZÉRO (clause 305) : tant que la liste n'est
 //  pas revenue du dépôt, l'écran dit qu'il charge.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { euro, clean } from "../../../lib/format.js";
+import { euro } from "../../../lib/format.js";
 import { statusInfo, periodenLabel } from "../logic.js";
-import { NAV_LAGEN, GRUPPIER_ACHSEN } from "../navigation.js";
-// Clause 459 : plus une seule liste de choix NATIVE dans l'app.
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { NAV_LAGEN, GRUPPEN_WAHL } from "../navigation.js";
+import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 
-/** Le mot allemand de chaque axe. Les trois sont offerts — « wahlweise »
- *  veut dire que l'homme choisit, pas que trois écrans existent. */
-const ACHSEN_WORT = { baustelle: "Baustelle", fahrzeug: "Fahrzeug", person: "Person" };
+/** Ce que la recherche promet de trouver — les mots de l'ordre, dans l'ordre. */
+export const SUCH_PLATZHALTER = "Kennzeichen, Person, Baustelle, Tankstelle, Betrag suchen";
 
-/** Le titre d'une ligne : ce que son GROUPE ne dit pas déjà. Groupée par
- *  chantier, la ligne nomme l'homme ; groupée par homme ou par véhicule, elle
- *  nomme le chantier. Répéter le titre du groupe sur chaque ligne occupe la
- *  place la plus lisible pour n'y rien apprendre. */
+const EINHEIT = ["Anfrage", "Anfragen"];
+
+/** Le titre d'une ligne : ce que son GROUPE ne dit pas déjà. */
 function zeilenTitel(z, achse) {
   if (z.besonderheit) return "⭐ " + tt("Besonderheit");
   if (achse === "baustelle") return "👤 " + (z.person || tt("Ohne Namen"));
   return "🛠 " + (z.baustelle || tt("Schicht"));
 }
 
-/** Ce qui descend sur la ligne du dessous : tout le reste, dans l'ordre, et
- *  jamais ce qui vient d'être mis en titre — rien n'est retiré, la PLACE
- *  change. */
+/** Ce qui descend sur la ligne du dessous : tout le reste, et jamais ce qui
+ *  vient d'être mis en titre — rien n'est retiré, la PLACE change.
+ *
+ *  LE NOM NE DOIT TOMBER NULLE PART. Une Besonderheit porte « Besonderheit »
+ *  en titre, sur les trois axes : la règle « le titre nomme l'homme quand on
+ *  groupe par chantier » ne s'y applique donc pas, et l'homme disparaissait
+ *  alors des deux places à la fois. Mesuré à l'écran : six remboursements de
+ *  suite, dans la page où l'on décide de l'argent, sans un seul nom. La
+ *  personne descend ici dès que le titre ne l'a pas prise. */
 function zeilenZusatz(z, achse) {
-  const teile = achse === "baustelle" ? [z.baustelle] : [z.person || tt("Ohne Namen")];
+  const titelHatPerson = achse === "baustelle" && !z.besonderheit;
+  const teile = titelHatPerson ? [z.baustelle] : [z.person || tt("Ohne Namen")];
+  // Groupée par chantier, une Besonderheit n'a pas de chantier à montrer —
+  // mais elle a un motif, et c'est lui qui explique la course.
+  if (z.besonderheit && z.besonderheitGrund) teile.push("„" + z.besonderheitGrund + "“");
   teile.push(z.kennzeichen || (z.fahrzeugTyp === "bus" ? tt("Bus") : z.fahrzeugId ? tt("Fahrzeug") : null));
   teile.push(z.tankstelle || null);
   teile.push(z.kw ? periodenLabel(z.kw, "woche") : null);
   return teile.filter(Boolean).join(" · ");
 }
 
-/** La ligne de la navigation : compacte, mais complète sur les trois axes. */
 function NavZeile({ z, achse }) {
   const st = statusInfo(z.status);
   return (
@@ -92,12 +96,11 @@ function NavZeile({ z, achse }) {
   );
 }
 
-/** Le compteur d'un groupe ou de la file entière, en mots de la maison. */
-function Zaehler({ z, titel = null }) {
+/** Les quatre compteurs du carburant, dans les mots de la maison. */
+function Zaehler({ z }) {
   if (!z) return null;
   return (
     <div className="kf-zahlen">
-      {titel && <span className="kf-item-g">{titel}</span>}
       {NAV_LAGEN.map((l) => {
         const n = l.key === "ohne_beleg" ? z.ohneBeleg
           : l.key === "offen" ? z.offen
@@ -112,58 +115,31 @@ function Zaehler({ z, titel = null }) {
   );
 }
 
-export default function KraftstoffNavigationsListe({ nav, kopf = null, onAchse = null }) {
-  // L'écran n'a PAS de mémoire : l'axe courant et son changement viennent de
-  // l'appelant. `useModulNavigation` (K1-NAVI) tiendra cet état avec les
-  // autres — un second endroit qui s'en souvient finirait par se contredire.
-  const achsenWahl = onAchse ? (
-    <label className="kf-item-g" data-anker="kraftstoff.navi-achse">
-      {tt("Gruppieren nach")}{" "}
-      <JosanWahl value={nav && nav.achse ? nav.achse : "baustelle"}
-        onChange={(e) => onAchse(e.target.value)}>
-        {GRUPPIER_ACHSEN.map((a) => <option key={a} value={a}>{tt(ACHSEN_WORT[a])}</option>)}
-      </JosanWahl>
-    </label>
-  ) : null;
-  if (!nav || !nav.gelesen)
-    return (
-      <div className="kf-lt">
-        {kopf}
-        <div className="leer">⛽ {tt("Kraftstoff wird geladen …")}</div>
-      </div>
-    );
+export default function KraftstoffNavigationsListe({ nav, daten }) {
+  if (!daten || !daten.gelesen)
+    return <div className="kf-lt"><div className="leer">⛽ {tt("Kraftstoff wird geladen …")}</div></div>;
   return (
     <div className="kf-lt">
-      {kopf}
-      {achsenWahl}
-      <Zaehler z={nav.zaehler} />
-      {/* La fenêtre cache une partie de la file : « 3 von 7 » se lit, « 3 »
-          tout seul ne se lit pas. */}
-      {nav.gesamtZaehler && nav.zaehler && nav.zaehler.gesamt !== nav.gesamtZaehler.gesamt &&
-        <div className="kf-item-g">
-          {nav.zaehler.gesamt} {tt("von")} {nav.gesamtZaehler.gesamt} {tt("Anfragen im Zeitraum")}
-        </div>}
-      {nav.leer
-        ? <div className="leer">
-            {nav.gefiltert
-              ? "🔍 " + tt("Nichts gefunden — Suche oder Filter zurücknehmen.")
-              : "⛽ " + tt("Keine Kraftstoff-Anfragen.")}
+      <ModulNavigation nav={nav}
+        suche={SUCH_PLATZHALTER}
+        filter={daten.filterChips}
+        gruppen={GRUPPEN_WAHL}
+        kw
+        zaehler={{ treffer: daten.zaehler.gesamt, gesamt: daten.gesamtZaehler.gesamt, einheit: EINHEIT }}
+        /* La tête commune ne montre ce mot QUE si rien ne passe, et elle
+           ajoute d'elle-même « Suche oder Filter schließen alles aus » quand
+           c'est le filtre. Les deux vides ne se disent donc pas pareil. */
+        leer={daten.gefiltert ? "Keine Anfrage in dieser Auswahl." : "Keine Kraftstoff-Anfragen."} />
+      <Zaehler z={daten.zaehler} />
+      {daten.gruppen.map((g) => (
+        <ModulGruppe key={g.schluessel} schluessel={g.schluessel} titel={g.label}
+          anzahl={g.anzahl} einheit={EINHEIT}>
+          <Zaehler z={g.zaehler} />
+          <div className="kf-liste">
+            {g.eintraege.map((z) => <NavZeile key={z.id} z={z} achse={daten.achse} />)}
           </div>
-        : <div className="kf-liste">
-            {nav.gruppen.map((g) => (
-              <div key={g.key} className="kf-item" data-anker="kraftstoff.navi-gruppe" data-gruppe={g.key}>
-                <div className="kf-item-h">
-                  <b className="kf-item-n">{g.ohneWert ? "○" : "▸"}</b>
-                  <b className="kf-item-t">{clean(g.label) || tt("Ohne Zuordnung")}</b>
-                  <span className="grp-badge">{g.zaehler.gesamt}</span>
-                </div>
-                <Zaehler z={g.zaehler} />
-                <div className="kf-liste">
-                  {g.zeilen.map((z) => <NavZeile key={z.id} z={z} achse={nav.achse} />)}
-                </div>
-              </div>
-            ))}
-          </div>}
+        </ModulGruppe>
+      ))}
     </div>
   );
 }
