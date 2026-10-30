@@ -45,7 +45,7 @@
 //  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
 //  cinq traductions (banc k1676).
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository, gelesenVersion, sKopf, frischGelesen, ausstehendeSchreibungen } from "../storage.js"; import { uebernahmePruefen } from "./unterschriftUebernommen.js";   // K4-SIGNATUR (r363.1)
 import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serverZaehler.js"; import { kontrolleErfassenTuer } from "./kontrolleErfassenTuer.js"; // R34 : la saisie de la Kontrolle, sous dateien || qm_freigabe
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
@@ -2017,7 +2017,7 @@ const _ablageRoh = {
         }) };
       }
     }
-    await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig));
+    await sSet(DOKUMENTE_KEY, setze(liste, fertig), nurDok(fertig)); { const nein = await uebernahmePruefen({ id: fertig.id, u, person, kundenModus, lies, wartet: () => ausstehendeSchreibungen().some((x) => x && typeof x.key === "string" && x.key.endsWith(DOKUMENTE_KEY)) }); if (nein) { invalidateDokumente(); dokumentSpur("ausgangsdokument_unterschrift_nicht_uebernommen", fertig, { zone: u.zone, name: u.name, ereignisId: u.ereignisId || null, imAuftragVon: u.von || null }); return nein; } }   // K4-SIGNATUR (r363.1) : erst « gespeichert », wenn der Server die Unterschrift trägt — die MA-Wache näht still um (unterschriftUebernommen.js)
     invalidateDokumente();
     // Wortlaut 526 ② — une signature qui ne clôt pas le LN sonne aussi chez
     // le manager (`unterschriftMeldungen`). Après l'écriture : une cloche ne
