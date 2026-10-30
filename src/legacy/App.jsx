@@ -19743,7 +19743,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         urlaub:["dispo:verwaltung","dispo:lohn","dispo:teamleiter","dispo:chefin"],
         // n°114 : le Vorschuss retombe AUSSI chez le Lohn — il doit le considérer.
         vorschuss:["dispo:verwaltung","dispo:lohn","dispo:teamleiter","dispo:chefin"],
-        tausch:["dispo:einsatzleiter"],
+        tausch:["dispo:einsatzleiter"],gespraech:["dispo:teamleiter","dispo:chefin"],   // Audit 02-M5 : le Gespräch sonne chez qui décide (ENTSCHEID_RECHT.gespraech), plus au seul repli Verwaltung
         // 05.09.2026 · S37 — le « sonstige » a UN destinataire nommé : le
         // Teamleiter (la Chefin en secours de décision). On ne diffuse pas une
         // demande de pantalon à quatre bureaux : la cloche qui sonne partout
@@ -19752,15 +19752,15 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
         sonstige:"Sonstiger Antrag"};
-      for(const[i,an]of(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]).entries())
-        notificationsRepository.sende({
+      const glocken=[];for(const[i,an]of(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]).entries())   // Audit 02-M6 : un lot, une lecture, une écriture de state:notifv2
+        glocken.push({
           an,
           typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
           id:"antrag:"+antragId+(i?":"+an.split(":")[1]:""),
           titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
           text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
             +(payload.grund?` — ${payload.grund}`:""),
-          ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));
+          ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));
       toast(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet");
     }catch(err){toast(err.message,"err");}};
   const bd=geburtstagHeute(me?.geburtstag);
