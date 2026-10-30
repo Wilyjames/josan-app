@@ -467,6 +467,24 @@
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "tausch_entscheiden"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "tausch_entscheiden"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "tausch_entscheiden"
+    },
+    {
+     "profil": "master",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "tausch_entscheiden"
     }
    ],
    "kontrollen": [
@@ -530,7 +548,10 @@
      "ergebnis": "ok",
      "an": [
       "ma:{mitarbeiterId}",
-      "dispo:einsatzleiter"
+      "dispo:einsatzleiter",
+      "dispo:teamleiter",
+      "dispo:chefin",
+      "dispo:master"
      ]
     },
     {

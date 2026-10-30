@@ -27235,6 +27235,18 @@
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "vorschuss_genehmigt"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "vorschuss_genehmigt"
+    },
+    {
+     "profil": "master",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "vorschuss_genehmigt"
     }
    ],
    "kontrollen": [
@@ -27298,7 +27310,9 @@
      "ergebnis": "ok",
      "an": [
       "ma:{mitarbeiterId}",
-      "dispo:lohn"
+      "dispo:lohn",
+      "dispo:chefin",
+      "dispo:master"
      ]
     },
     {

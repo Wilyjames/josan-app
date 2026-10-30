@@ -1218,6 +1218,18 @@
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "vorschuss_genehmigt"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "vorschuss_genehmigt"
+    },
+    {
+     "profil": "master",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "vorschuss_genehmigt"
     }
    ],
    "kontrollen": [
@@ -1275,7 +1287,9 @@
      "ergebnis": "ok",
      "an": [
       "ma:{mitarbeiterId}",
-      "dispo:lohn"
+      "dispo:lohn",
+      "dispo:chefin",
+      "dispo:master"
      ]
     }
    ],
@@ -1639,6 +1653,18 @@
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "antrag_neu"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "antrag_neu"
+    },
+    {
+     "profil": "master",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "antrag_neu"
     }
    ],
    "kontrollen": [
@@ -1696,7 +1722,9 @@
      "ergebnis": "ok",
      "an": [
       "dispo:verwaltung",
-      "dispo:lohn"
+      "dispo:lohn",
+      "dispo:chefin",
+      "dispo:master"
      ]
     }
    ],
@@ -40570,6 +40598,30 @@
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "antrag_entfallen"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "antrag_entfallen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "antrag_entfallen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "antrag_entfallen"
+    },
+    {
+     "profil": "master",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "antrag_entfallen"
     }
    ],
    "kontrollen": [
@@ -40629,7 +40681,11 @@
      "an": [
       "ma:{zielMitarbeiterId}",
       "ma:{mitarbeiterId}",
-      "dispo:einsatzleiter"
+      "dispo:einsatzleiter",
+      "dispo:verwaltung",
+      "dispo:teamleiter",
+      "dispo:chefin",
+      "dispo:master"
      ]
     },
     {
