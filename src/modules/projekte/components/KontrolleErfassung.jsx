@@ -15,8 +15,9 @@
 //  CHARTE 4B : nur bestehende Klassen (`kvb-`, `chip-pick`, `inp`, Knöpfe),
 //  jedes Wort durch `tt()`.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { entwurfLesen, entwurfSchreiben, entwurfLoeschen, entwurfAbmelden } from "../../../lib/entwurfWache.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { prepFile, getFile } from "../../../lib/files.js";
@@ -42,15 +43,39 @@ function FotoVorschau({ id }) {
 
 export default function KontrolleErfassung({ dokument, darfSchreiben = false, onSpeichern, onFoto, toast }) {
   const gespeichert = useMemo(() => erfassungLesen(dokument), [dokument]);
-  const [e, setE] = useState(gespeichert);
+  // AUDIT 14-H2 (30.10.2026) — la saisie ne se perd plus sans un mot : le
+  // brouillon vit par document dans ce tab (`lib/entwurfWache.js`), il revient
+  // à la réouverture, et la fermeture du panneau demande avant de partir.
+  const schluessel = dokument && dokument.id ? `kontrolle:${dokument.id}` : null;
+  const [e, setE] = useState(() => entwurfLesen(schluessel) || gespeichert);
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState("");
-  // Ein anderer Bogen, oder eine neue Fassung desselben : das Formular folgt.
-  useEffect(() => { setE(gespeichert); setFehler(""); }, [gespeichert]);
+  const [ueberholt, setUeberholt] = useState(false);
+  const eRef = useRef(e);
+  useEffect(() => { eRef.current = e; });
+  const vorherRef = useRef(gespeichert);
+  // Ein anderer Bogen, oder eine neue Fassung desselben : das Formular folgt —
+  // AUSSER es trägt ungespeicherte Eingaben. Dann bleiben sie, und der Bogen
+  // sagt, dass er inzwischen geändert wurde (AUDIT 14-H2).
+  useEffect(() => {
+    const vorher = vorherRef.current; vorherRef.current = gespeichert;
+    if (vorher === gespeichert) return;
+    const lokal = eRef.current;
+    const ungespeichert = JSON.stringify(lokal) !== JSON.stringify(vorher);
+    const gleich = JSON.stringify(lokal) === JSON.stringify(gespeichert);
+    if (ungespeichert && !gleich) { setUeberholt(true); return; }
+    const entwurf = entwurfLesen(schluessel);
+    setE(entwurf || gespeichert); setUeberholt(false); setFehler("");
+  }, [gespeichert, schluessel]);
 
   const gesperrt = !!(dokument && Array.isArray(dokument.unterschriften) && dokument.unterschriften.length);
   const kannAendern = darfSchreiben && !gesperrt && typeof onSpeichern === "function";
   const geaendert = JSON.stringify(e) !== JSON.stringify(gespeichert);
+  useEffect(() => {
+    if (!schluessel) return;
+    if (geaendert) entwurfSchreiben(schluessel, e); else entwurfLoeschen(schluessel);
+  }, [schluessel, e, geaendert]);
+  useEffect(() => () => { if (schluessel) entwurfAbmelden(schluessel); }, [schluessel]);
 
   const speichern = async (naechste = e) => {
     if (!kannAendern || laeuft) return;
@@ -199,11 +224,17 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
       </>}
 
       {fehler && <p className="kvb-warn" role="alert">{fehler}</p>}
+      {kannAendern && geaendert && <p className="kvb-warn" data-testid="kvb-erfassung-ungespeichert">
+        {ueberholt
+          ? tt("Der Bogen wurde inzwischen geändert — deine Eingaben sind noch nicht gespeichert.")
+          : tt("Ungespeichert — die Eingaben bleiben als Entwurf in diesem Tab.")}</p>}
       {kannAendern && app &&
         <div className="kvb-akt">
           <button type="button" className="btn-prim" disabled={laeuft || !geaendert} data-testid="kvb-erfassung-speichern"
             title={laeuft ? tt("Wird gespeichert …") : !geaendert ? tt("Nichts geändert.") : ""}
             onClick={() => speichern()}>💾 {tt("Erfassung speichern")}</button>
+          {geaendert && <button type="button" className="btn-ghost" disabled={laeuft} data-testid="kvb-erfassung-verwerfen"
+            onClick={() => { entwurfLoeschen(schluessel); setE(gespeichert); setUeberholt(false); }}>{tt("Entwurf verwerfen")}</button>}
         </div>}
     </section>
   );

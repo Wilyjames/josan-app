@@ -38,7 +38,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
-import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js";
+import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js"; import { kundeFuerPlan } from "../../../lib/lnwPlanEingaben.js"; // AUDIT 12-1 : en fin de ligne, ce fichier ne bouge pas
 // 08.10.2026 · Wortlaut 514 — `planzeitenHinweis` compose l'avertissement
 // avec le compte ; l'ancien `GEPLANT_HINWEIS` (un refus) n'existe plus.
 import { lnwVorbereiten, lnwEmpfaenger, planzeitenHinweis, datumDeutsch, UNTERSCHREITUNG_HINWEIS } from "../../../lib/lnw.js"; import IstNachAblageHinweis from "./IstNachAblageHinweis.jsx"; // etape (6) « LN garder » — pose EN FIN DE LIGNE : ce fichier est cite 2731 fois par numero de ligne dans docs, rien ne doit se decaler
@@ -106,16 +106,16 @@ export default function LnwVorbereitung({
     () => kundeEntscheidung(stammdaten, kundeName || (kopf && kopf.auftraggeber) || ""),
     [stammdaten, kundeName, kopf],
   );
-  const kunde = entscheidung.kunde;
+  const vorlaeufig = useMemo(() => (entscheidung.geregelt ? null : kundeFuerPlan(stammdaten, kundeName || (kopf && kopf.auftraggeber) || "")), [entscheidung, stammdaten, kundeName, kopf]); const kunde = vorlaeufig ? vorlaeufig.kunde : entscheidung.kunde; // AUDIT 12-1 (30.10.2026) : la MÊME décision que le planFolger (Wortlaut 516) — non réglé = gabarit standard, la pièce déjà née se retrouve
 
   const lage = useMemo(() => {
-    if (!entscheidung.geregelt || entscheidung.refus) return null;
+    if (!kunde) return null; // AUDIT 12-1 : plus de `null` pour un Kunde non réglé — sinon ni « Öffnen » ni « veraltet »
     const r = lnwVorbereiten({
       kunde, einsaetze, ist, befund, personalnummern, material,
       sakraProTag, gemeldetProTag, bemerkungProTag,
       akte, baustelleKey, kopf,
     }); return lnwPlanErgaenztAlle(r, ergaenzen); // W2 : la MÊME fassung que le planFolger
-  }, [entscheidung, kunde, einsaetze, ist, befund, personalnummern, material,
+  }, [kunde, einsaetze, ist, befund, personalnummern, material,
     sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen]);
 
   // ============================================================
@@ -278,13 +278,13 @@ export default function LnwVorbereitung({
               pas `typQuelle`. Deux fenêtres avaient écrit la même clause avec
               deux noms ; c'est la porte qui tranche, l'écran la cite. */}
           {kunde && kunde.lnwTyp &&
-            <span className={"wchip " + (entscheidung.quelle === "name" ? "amber" : "blue")}
-              data-anker="lnwv.vorlage" data-quelle={entscheidung.quelle || ""}
-              title={entscheidung.quelle === "name"
+            <span className={"wchip " + (entscheidung.quelle === "name" || vorlaeufig ? "amber" : "blue")}
+              data-anker="lnwv.vorlage" data-quelle={entscheidung.quelle || (vorlaeufig ? vorlaeufig.vorgabe : "")}
+              title={vorlaeufig ? tt("Standard-Vorlage, vorläufig — LNW-Typ in den Kundenstammdaten bestätigen") : entscheidung.quelle === "name"
                 ? tt("Vorlage aus dem Namen des Kunden abgeleitet — in den Kundenstammdaten bestätigen")
                 : tt("Vorlage in den Kundenstammdaten gewählt")}>
               {tt(LNW_TYP_LABEL[kunde.lnwTyp])}
-              {entscheidung.quelle === "name" && <> · {tt("aus dem Kundennamen")}</>}
+              {entscheidung.quelle === "name" && <> · {tt("aus dem Kundennamen")}</>}{vorlaeufig && <> · {tt("vorläufig")}</>}
             </span>}
           {clean(kopf && kopf.baustelle) && <span>{clean(kopf.baustelle)}</span>}
         </div>
@@ -307,7 +307,7 @@ export default function LnwVorbereitung({
               la règle d'aujourd'hui (« Der Name eines Kunden entscheidet
               nichts »). Le nom décide, pour InfraGO, FWD et FSG ; quand il ne
               dit rien, on choisit parmi CES TROIS gabarits et eux seuls. */}
-          <span>{tt("Dieser Kundenname nennt keine der drei Vorlagen. Solange keine gewählt ist, entsteht kein Nachweis.")}</span>
+          <span>{tt("Dieser Kundenname nennt keine der drei Vorlagen. Der Nachweis wurde auf dem Standard-Vordruck angelegt; bitte den LNW-Typ beim Kunden bestätigen.")}</span>
           <div className="lnwv-tags">
             {entscheidung.wahl.map((t) => <span key={t} className="lnwv-tag">{tt(LNW_TYP_LABEL[t])}</span>)}
           </div>

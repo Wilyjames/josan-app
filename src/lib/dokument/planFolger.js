@@ -174,7 +174,7 @@ export function planFolgen(data, opts = {}) { return dokumenteInvalidierungBuend
 /** K4 · DOK-BOOT Auflage (a), Koordinator #43 6516030244 : ein „plan“-Anlass, dessen Lauf nichts gemessen hat
  *  (Rechte ausgeblieben, Gerät übersprungen, ohne Recht), bleibt für den nächsten Lauf liegen. */
 export function planAnlassBleibt(anlass, bilanz) {
-  return anlass === "plan" && !!bilanz && !!(bilanz.nichtGemessen || bilanz.geraetUebersprungen || bilanz.ohneRecht);
+  return anlass === "plan" && !!bilanz && !!(bilanz.nichtGemessen || bilanz.geraetUebersprungen || bilanz.ohneRecht || (bilanz.ln && bilanz.ln.refus && bilanz.ln.refus.length) || (bilanz.checkliste && bilanz.checkliste.refus && bilanz.checkliste.refus.length)); // AUDIT 12-5 : ein gescheitertes Schreiben (refus) ist auch nichts Geschriebenes
 }
 async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
