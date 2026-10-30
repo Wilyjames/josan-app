@@ -53,7 +53,10 @@ Die Vorschau druckt die Zeile `ERWARTUNG` mit `(= x)` je Zahl. Bei einer Abweich
 **Nach dem Lauf** (`--ja` und `--rollback`): Gleich nach dem Schreiben liest das Skript den Stand neu. Er muss genau das Ziel sein, und es müssen sich genau so viele Zeilen geändert haben, wie die Vorschau gezählt hat (`role_permissions`, Plan-Spalten, Standard, jeder Schalter). Weicht etwas ab, zu viele oder zu wenige, endet es mit Exit 2 und druckt den Rückweg: `--rollback <id>` (Vorschau), dann `--rollback <id> --pruefsumme <x>`.
 
 - `--nachher`: die zweite Vorschau nach dem Lauf. Ihre Erwartung ist überall 0. Ohne `--nachher` hält eine Vorschau mit lauter Nullen ebenfalls mit Exit 2 an (zu wenige).
-- `--erwartung name=zahl,…` (z. B. `entscheide=2`): ersetzt einzelne Zahlen. Nur nach gemeldeter ABWEICHUNG und dem OK des Koordinators.
+- `--erwartung name=zahl,…` (z. B. `entscheide=2`): ersetzt einzelne Zahlen. Nur nach gemeldeter ABWEICHUNG und dem OK des Koordinators. Seit K1-RECHTE-27c (K1-PRÜFER-Q #43 6532098963, Auflagen 1–3):
+  - Die Vorschau druckt dann eine eigene Zeile `ERWARTUNG ÜBERSCHRIEBEN: <name> <standard> → <wert>` (mehrere mit ` · `). Der Standard ist der Wert aus `ERWARTET`, mit `--nachher` 0.
+  - Die Erwartung gehört zur **Prüfsumme**. Vorschau und `--ja` brauchen dieselbe `--erwartung` (und beide `--nachher` oder keiner), sonst Exit 2 und nichts geschrieben. Beim `--rollback` zählt sie nicht.
+  - Erlaubt sind nur die eigenen Namen (`journalCode`, `journalSchirm`, `entscheide`, `standard`, die vier Schalter), geprüft mit `Object.hasOwn`. Ein unbekannter oder geerbter Name (`constructor`, `toString`, `hasOwnProperty` …) ergibt Exit 1, noch vor jeder Verbindung.
 - `--behalten-ab` bleibt unverändert: Was der Schirm ab dieser Grenze gesetzt oder entzogen hat, zählt weder zur Rückkehr noch zur Erwartung.
 - **ENTSCHIEDEN** (Wortlaut des Inhabers, dann Regel 4): „genau“ statt „höchstens“. Die Zahl der Entscheide ist 3. Hat der Teamleiter in Prod heute kein `schreiben.plan`, zählt die Vorschau 2 und hält an. Das ist so gewollt: anhalten, melden, und erst mit OK `--erwartung entscheide=2`.
 
@@ -170,6 +173,8 @@ Client und Server haben eine gemeinsame Quelle: `src/lib/rechteKatalog.js` mit 1
   - `src/__tests__/rechte/zurueck-auf-27-10-pglite.test.js` (7 Fälle): ① Ausgangslage, ② Vorschau mit Prüfsumme, ③a ohne oder mit falscher Prüfsumme Exit 2, ③ `--ja` genau Stichtag samt Standard, Daten/KV/Katalog-Rest unverändert, ④ idempotent, strenges Journal, Gegenprobe, ④b keine `mitarbeiter`-Zeile, ⑤ Rollback.
   - `…-neues-recht-pglite.test.js` (⑥): Stichtag vor `040750`, `stammdaten.adressen_lesen` bleibt.
   - `…-entscheide-pglite.test.js` (①–⑨): die Entscheide; ①b **weniger Zeilen als erwartet → Exit 2** (Vorschau und `--ja`, nichts geschrieben); ⑥ zweite Vorschau mit `--nachher`; ⑨ nach dem Lauf eine Zeile weniger geändert → Exit 2 mit Rückweg, der Rückweg gibt genau heute (K1-RECHTE-27b).
+  - `…-erwartung.test.js` (①–③, ohne Datenbank): ein unbekannter Name gibt Exit 1 (fängt „still übergangen“); geerbte Namen geben Exit 1; jede gesetzte Zahl wird als Überschreibung vermerkt (K1-RECHTE-27c).
+  - `…-main-pglite.test.js` (①–⑤): `main(argv)` wie beim Deploy, nur die Verbindung ist PGlite. Geprüft werden die Zeile `ERWARTUNG ÜBERSCHRIEBEN`, die Erwartung in der Prüfsumme (Vorschau ohne, `--ja` mit `--erwartung` gibt Exit 2), `--nachher`, `--json` und der Exit 1 beim Aufruf (K1-RECHTE-27c).
   - Fixture: `zurueck-auf-27-10.migrationen.json` (nur die Liste).
 - **Risiko:** Ist die W4-Saat (`20261028030000`) in Prod erst **nach** dem Stichtag eingespielt worden, hat keines ihrer Rechte eine Zeile am Stichtag. Diese Rechte bleiben dann unberührt (Regel oben); die Gegenprobe zeigt es.
 

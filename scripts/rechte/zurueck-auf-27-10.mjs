@@ -69,7 +69,9 @@
 //              --json (Vorschau maschinenlesbar)
 //              --nachher (zweite Vorschau nach dem Lauf : Erwartung 0 überall)
 //              --erwartung journalSchirm=13,entscheide=2 (einzelne Zahlen der ERWARTUNG ersetzen ; nur nach
-//                Meldung einer ABWEICHUNG und dem OK des Koordinators — sonst gilt ERWARTET genau)
+//                Meldung einer ABWEICHUNG und dem OK des Koordinators — sonst gilt ERWARTET genau ;
+//                gedruckt als « ERWARTUNG ÜBERSCHRIEBEN: name standard → wert », Teil der Prüfsumme :
+//                Vorschau und --ja mit derselben --erwartung, sonst Exit 2 ; ein fremder Name : Exit 1)
 //   node scripts/rechte/zurueck-auf-27-10.mjs --delta-erzeugen   → PGlite aus git : CODE_DELTA/STANDARD_27_10 (stdout) + Bank-Fixture (Migrationsliste)
 //
 // --vorschau schreibt nichts. --ja : 1) Sicherung des heutigen Stands beider
@@ -142,17 +144,21 @@ export const ERWARTET = Object.freeze({ journalCode: 29, journalSchirm: 14, ents
 // Die zweite Vorschau nach dem Lauf (--nachher) : nichts mehr zu tun, überall 0.
 export const NACHHER = Object.freeze({ journalCode: 0, journalSchirm: 0, entscheide: 0, standard: 0,
   schalter: Object.freeze(Object.fromEntries(Object.keys(ERWARTET.schalter).map((k) => [k, 0]))) });
-/** --erwartung « journalSchirm=13,C1.c=19 » : einzelne Zahlen ersetzen ; ein unbekannter Name oder keine ganze Zahl : Exit 1. */
+/** --erwartung « journalSchirm=13,C1.c=19 » : einzelne Zahlen ersetzen ; ein unbekannter Name oder keine ganze Zahl : Exit 1.
+ *  K1-RECHTE-27c (K1-PRÜFER-Q #43 6532098963, Auflagen 1–2) : nur EIGENE Namen der Grundlage (Object.hasOwn — kein
+ *  constructor, toString … aus Object.prototype) ; jede gesetzte Zahl steht in `ueberschrieben` (nicht aufzählbar,
+ *  die Form der Erwartung bleibt) : { name, standard, wert } — gedruckt als « ERWARTUNG ÜBERSCHRIEBEN: », in der Prüfsumme. */
 export function erwartungLesen(text, basis = ERWARTET) {
   const e = { ...basis, schalter: { ...basis.schalter } };
+  const ueberschrieben = [];
   for (const teil of String(text || "").split(",").map((x) => x.trim()).filter(Boolean)) {
     const m = /^([A-Za-z0-9.]+)=(\d+)$/.exec(teil);
     if (!m) throw Object.assign(new Error(`--erwartung : « ${teil} » ist nicht Name=Zahl`), { exit: 1 });
-    if (m[1] in e.schalter) e.schalter[m[1]] = Number(m[2]);
-    else if (m[1] !== "schalter" && m[1] in e) e[m[1]] = Number(m[2]);
+    if (Object.hasOwn(basis.schalter, m[1])) { ueberschrieben.push({ name: m[1], standard: basis.schalter[m[1]], wert: Number(m[2]) }); e.schalter[m[1]] = Number(m[2]); }
+    else if (m[1] !== "schalter" && Object.hasOwn(basis, m[1]) && typeof basis[m[1]] === "number") { ueberschrieben.push({ name: m[1], standard: basis[m[1]], wert: Number(m[2]) }); e[m[1]] = Number(m[2]); }
     else throw Object.assign(new Error(`--erwartung : « ${m[1]} » gibt es nicht (${[...Object.keys(e).filter((k) => k !== "schalter"), ...Object.keys(e.schalter)].join(", ")})`), { exit: 1 });
   }
-  return e;
+  return Object.defineProperty(e, "ueberschrieben", { value: ueberschrieben, enumerable: false });
 }
 
 // Stabile Form (Schlüssel sortiert) : jsonb ordnet die Schlüssel selbst, JS nicht.
@@ -264,7 +270,7 @@ export function erwartungPruefen(diffJ, diff, erwartet = ERWARTET) {
     abweichung("Entscheide", diff.entscheide.length, erwartet.entscheide),
     abweichung("Katalog-Standard", diff.std.length, erwartet.standard),
     ...SCHALTER.map((s) => abweichung(`Schalter ${s.id}`, schalter[s.id], erwartet.schalter[s.id]))].filter(Boolean);
-  return { code, ohneCode, entscheide: diff.entscheide.length, standard: diff.std.length, schalter, soll: erwartet, abweichungen: abw };
+  return { code, ohneCode, entscheide: diff.entscheide.length, standard: diff.std.length, schalter, soll: erwartet, abweichungen: abw, ueberschrieben: erwartet.ueberschrieben || [] };
 }
 
 /** Nach dem Lauf (K1-RECHTE-27b) : der Stand ist genau das Ziel, und es haben sich genau so viele Zeilen
@@ -548,7 +554,8 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, behalt
   const erwartung = diffJ ? erwartungPruefen(diffJ, diff, erwartet) : null;
   const hinweise = modus === "rollback" ? [] : tankbelegOhneDateien(roh.rp).map((r) => `C1.d.3 : ${r} hat schreiben.tankbeleg_zuordnung ohne schreiben.dateien — der Knopf « Tankbeleg zuordnen » fehlt ihm (dem Koordinator melden)`);
   const summe = pruefsummeVon([stichtag, sicherungId, hashRp(istRp), hashPsr(istPsr), hashStd(istStd), diff.zurueck, diff.faellt, diff.psr, diff.std,
-    stabil(istSchalter), stabil(diff.schalter), diff.entscheide, behaltenAb, diff.heute]);
+    stabil(istSchalter), stabil(diff.schalter), diff.entscheide, behaltenAb, diff.heute,
+    erwartung ? stabil(erwartung.soll) : null]);   // K1-RECHTE-27c (Auflage 1) : Vorschau und --ja mit derselben Erwartung (--erwartung, --nachher)
   const ek2 = new Set(diff.entscheide.map((x) => x.k));
   const zaehlung = { rueckkehr: diff.zurueck.filter((k) => !ek2.has(k)).length + diff.faellt.filter((k) => !ek2.has(k)).length,
     qcmEntscheide: diff.entscheide.length, qcmRetraits: diff.entscheide.filter((x) => !x.soll).length,
@@ -569,7 +576,8 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, behalt
       + " ; Rückweg : keiner nötig, der Stand ist unverändert (nach einem früheren Lauf : --rollback <dessen Sicherungs-id>)"), { exit: 2, bericht });
   if (modus === "vorschau") return bericht;
   if (modus === "rollback" && !pruefsumme) { log("Vorschau des Rollbacks — nichts geschrieben. Schreiben mit --pruefsumme " + summe); return bericht; }
-  if (pruefsumme !== summe) throw Object.assign(new Error(`Prüfsumme ${pruefsumme || "(fehlt)"} ≠ ${summe} : erst die Vorschau zeigen, dann mit deren --pruefsumme schreiben`), { exit: 2, bericht });
+  if (pruefsumme !== summe) throw Object.assign(new Error(`Prüfsumme ${pruefsumme || "(fehlt)"} ≠ ${summe} : erst die Vorschau zeigen, dann mit deren --pruefsumme schreiben`
+    + (erwartung ? " (die Erwartung gehört dazu : Vorschau und --ja mit derselben --erwartung bzw. --nachher)" : "")), { exit: 2, bericht });
   if (!diff.anzahl) { log("Nichts zu tun — der Stand ist schon erreicht. Nichts geschrieben."); return bericht; }
   if (diff.anzahl > GROSS && !gross) throw Object.assign(new Error(`${diff.anzahl} Änderungen > ${GROSS} : nur mit --gross (Inhaber hat die Vorschau gesehen)`), { exit: 2 });
   const id = crypto.randomUUID();
@@ -618,6 +626,9 @@ export function berichtDrucken(b, log = console.log) {
   }
   for (const h of b.hinweise || []) log(`\nHINWEIS ${h}`);
   const soll = (b.erwartung && b.erwartung.soll) || ERWARTET;
+  // K1-RECHTE-27c (Auflage 1) : eine gesetzte --erwartung ist als Überschreibung erkennbar, eigene Zeile
+  if (b.erwartung && (b.erwartung.ueberschrieben || []).length)
+    log(`\nERWARTUNG ÜBERSCHRIEBEN: ${b.erwartung.ueberschrieben.map((u) => `${u.name} ${u.standard} → ${u.wert}`).join(" · ")}`);
   if (b.erwartung) log(`\nERWARTUNG (Deploy 6527972049, genau) : Journal ${b.erwartung.code} Code (= ${soll.journalCode}) + ${b.erwartung.ohneCode} ohne Code (= ${soll.journalSchirm})`
     + ` · Entscheide ${b.erwartung.entscheide} (= ${soll.entscheide}) · Standard ${b.erwartung.standard} (= ${soll.standard})`
     + ` · ${SCHALTER.map((s) => `${s.id} ${b.erwartung.schalter[s.id]} (= ${soll.schalter[s.id]})`).join(" · ")}`
@@ -706,20 +717,23 @@ export function apiDb(ref, token) {
   };
 }
 
-async function main(argv) {
+/** Die Kommandozeile (K1-RECHTE-27c, Auflage 3 : durch eine Bank abgedeckt). Beim Deploy : Verbindung über apiDb ;
+ *  die Bank gibt dbVon (PGlite), env, aus und fehler. */
+export async function main(argv, { env = process.env, dbVon = apiDb, aus = console.log, fehler = console.error } = {}) {
   const a = (n) => argv.includes(n);
   const w = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : null; };
   if (a("--delta-erzeugen")) return deltaErzeugen();
   const modi = ["--vorschau", "--ja", "--rollback"].filter(a);
-  if (modi.length > 1) { console.error("Genau EIN Modus : --vorschau, --ja oder --rollback."); process.exitCode = 1; return; }
-  if (a("--quelle")) { console.error("--quelle gibt es nicht mehr : Quelle ist immer das Journal."); process.exitCode = 1; return; }
-  const ref = w("--ref"), token = process.env.SUPABASE_ACCESS_TOKEN;
-  if (!ref || !token) { console.error("SUPABASE_ACCESS_TOKEN und --ref <ref> nötig (nur beim Deploy)."); process.exitCode = 1; return; }
+  if (modi.length > 1) { fehler("Genau EIN Modus : --vorschau, --ja oder --rollback."); process.exitCode = 1; return; }
+  if (a("--quelle")) { fehler("--quelle gibt es nicht mehr : Quelle ist immer das Journal."); process.exitCode = 1; return; }
+  const ref = w("--ref"), token = env.SUPABASE_ACCESS_TOKEN;
+  if (!ref || !token) { fehler("SUPABASE_ACCESS_TOKEN und --ref <ref> nötig (nur beim Deploy)."); process.exitCode = 1; return; }
   const modus = a("--rollback") ? "rollback" : a("--ja") ? "ja" : "vorschau";
   const erwartet = erwartungLesen(w("--erwartung"), a("--nachher") ? NACHHER : ERWARTET);
-  const b = await lauf(apiDb(ref, token), { modus, sicherungId: w("--rollback"), stichtag: w("--stichtag") || STICHTAG, behaltenAb: w("--behalten-ab") || BEHALTEN_AB,
-    pruefsumme: w("--pruefsumme"), gross: a("--gross"), erwartet, log: a("--json") ? () => {} : console.log });
-  if (a("--json")) console.log(JSON.stringify(b, null, 1));
+  const b = await lauf(dbVon(ref, token), { modus, sicherungId: w("--rollback"), stichtag: w("--stichtag") || STICHTAG, behaltenAb: w("--behalten-ab") || BEHALTEN_AB,
+    pruefsumme: w("--pruefsumme"), gross: a("--gross"), erwartet, log: a("--json") ? () => {} : aus });
+  if (a("--json")) aus(JSON.stringify(b, null, 1));
+  return b;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
