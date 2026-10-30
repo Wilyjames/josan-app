@@ -45,7 +45,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
   const zuordnungQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });
   const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null), enabled: finProp === undefined });
   const fin = finProp === undefined ? finQ.data : finProp;
-  const zuordnung = zuordnungQ.data || {};
+  const zuordnung = useMemo(() => zuordnungQ.data || {}, [zuordnungQ.data]);
   const darf = !!drole && darfSchreiben(ERLOES_BEREICH, drole, schreibRechte);
   const ausgang = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
   const schichten = useMemo(() => schichtenDerWoche(week), [week]);

@@ -510,7 +510,7 @@ function aktiveTageIndizes(week) {
   const set = new Set();
   ((week && week.blocks) || []).forEach((b) => {
     for (let d = 0; d < 7; d++) {
-      const D = (b.days && b.days[d]) || {};
+      // le contenu du jour n'est pas lu ici : `tagNachweisbar` juge seul (eslint no-unused-vars, K1-ERLOES)
       if (tagNachweisbar(b, d)) set.add(d);
     }
   });
