@@ -131,6 +131,7 @@ describe("K4-TEIL-ABGELEHNT · der Grund einer verweigerten Teil-Schreibung", ()
       expect(ab.map((x) => x.key)).toEqual([KEY]);
       expect(ab[0].teilGrund).toBe("recht");
       expect(ab[0].teilText).toBe("keine Berechtigung für diesen Eintrag");
+      expect(JSON.stringify(eintrag()), "gespeicherter Eintrag ohne Rohtext (M3)").not.toMatch(/Bank K4|illisible|geheim/);
       const html = await band();
       expect(html).toContain("1 Eingabe konnte nicht gesendet werden");
       expect(html).toContain("Material: keine Berechtigung für diesen Eintrag");
@@ -145,6 +146,7 @@ describe("K4-TEIL-ABGELEHNT · der Grund einer verweigerten Teil-Schreibung", ()
       const { S2 } = await offlineSchreibenUndReload();
       const ab = S2.teilAbgelehnteSchreibungen();
       expect(ab[0].teilGrund).toBe("form");
+      expect(JSON.stringify(eintrag()), "gespeicherter Eintrag ohne Rohtext (M3)").not.toMatch(/Bank K4|illisible|geheim/);
       const html = await band();
       expect(html).toContain("Material: der Server hat den Inhalt als ungültig abgelehnt");
       expect(html).not.toMatch(/illisible|22023/);
@@ -159,6 +161,7 @@ describe("K4-TEIL-ABGELEHNT · der Grund einer verweigerten Teil-Schreibung", ()
       const ab = S2.teilAbgelehnteSchreibungen();
       expect(ab[0].teilGrund).toBe("sonst");
       expect(ab[0].teilText).toBe("vom Server abgelehnt (Code R5501)");
+      expect(JSON.stringify(eintrag()), "gespeicherter Eintrag ohne Rohtext (M3)").not.toMatch(/Bank K4|illisible|geheim/);
     } finally { await entsperren(); }
   }, 120000);
 
