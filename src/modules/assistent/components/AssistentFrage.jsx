@@ -818,7 +818,7 @@ export default function AssistentFrage({
         </p>
       ) : null}
       <p className="ja-fuss">
-        {tt("Die Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.")}
+        {tt("Erkennung in der App; unverstandene Sätze formuliert eine KI um. Die Antwort entsteht aus den Daten der App.")}
       </p>
     </section>
   );

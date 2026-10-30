@@ -250,8 +250,8 @@ Mappe. Diese Verantwortung ist von einem allgemeinen Büroprofil zu unterscheide
 
    Rechte hängen vom Bereich ab
    Die aktuellen Standard-Schreibrechte des Plans liegen bei Administrator, Geschäftsführung und Einsatzleitung.
-   Der Teamleiter besitzt dadurch keine pauschale Schreibberechtigung für andere Abteilungen. Maßgeblich sind die
-   aktuelle Rollenmatrix und gegebenenfalls zulässige Kontoeinstellungen.
+   Der Teamleiter besitzt dadurch keine pauschale Schreibberechtigung für andere Abteilungen. Maßgeblich ist allein die
+   aktuelle Rollenmatrix: Rechte ergeben sich nur aus dem Profil, nicht aus Kontoeinstellungen.
 
 
 
@@ -544,9 +544,10 @@ Aufgabe mit Termin. Rückfragen, Antworten und Fortschritt machen die Bearbeitun
 sichtbar.
 
 Der Josan-Assistent
-Der untersuchte Assistent verwendet lokale Erkennungsmuster und Formulierungen. Er unterstützt beim
-Verstehen, Finden und bei begrenzten geführten Aktionen. Bestimmte Planungsaufträge können nach Vorschau
-und ausdrücklichem Ja ausgeführt werden, wenn Rechte und Voraussetzungen passen. Der belegte Planungsweg
+Der untersuchte Assistent erkennt Fragen mit lokalen Erkennungsmustern in der App. Versteht er einen Satz nicht,
+formuliert eine KI ihn um (nur dieser Satz verlässt, pseudonymisiert, das Haus); die Antwort kommt weiterhin aus
+den Daten der App. Er unterstützt beim Verstehen, Finden und bei begrenzten geführten Aktionen. Bestimmte
+Planungsaufträge können nach Vorschau und ausdrücklichem Ja ausgeführt werden, wenn Rechte und Voraussetzungen passen. Der belegte Planungsweg
 besetzt eine vorhandene freie Zeile; er erzeugt nicht beliebig neue Schichten oder neue Planzeilen.
 
 
@@ -760,8 +761,9 @@ Reservierung, Ausgabe, Rückgabe und Verbrauch sind getrennte Vorgänge.
 
 Der Bedarf entsteht an der Schicht
 In der Wochenansicht ist je Baustelle sichtbar, welches Material an welchem Tag benötigt wird. Positionen
-enthalten Artikel, Menge, Ort und Bearbeitungsstand. Ergänzungen sind möglich, wenn vor Ort mehr benötigt
-wird als ursprünglich geplant.
+enthalten Artikel, Menge, Ort und Bearbeitungsstand. Wird vor Ort mehr benötigt als ursprünglich
+geplant, trägt die Disposition die Ergänzung im Kasten der Baustelle ein; Mitarbeiter haben dafür kein eigenes
+Formular.
 
 Bewegungen statt Vermutungen
 Ausgabe und Rücknahme werden gebucht. Mitarbeiter können ihren übernommenen Bestand und offene
@@ -868,6 +870,13 @@ Nachweis und Abschluss
 Der Bearbeiter kann die Zusammensetzung der Monatsgrundlage nachvollziehen und auf offene Voraussetzungen
 achten. Ein Monatsabschluss bewahrt einen bestimmten Bearbeitungsstand. Nachträgliche Korrekturen dürfen
 nicht unbemerkt bereits abgeschlossene Perioden umschreiben.
+
+Monatsbuch beim Abschluss
+Beim Monatsabschluss erzeugt die Anwendung das Buch jeder Abteilung selbst und legt es im Archiv der
+Dokumentationen ab. Das Lohnbuch wird dabei immer mit der Rolle „master“ (Administrator) aufgebaut, also
+vollständig und mit Beträgen, gleichgültig wer den Monat schließt. Die Fassung mit Beträgen liegt im Datencenter
+unter „Lohnabrechnungen“ (vertraulich, sichtbar für Administrator, Geschäftsführung und Lohnbuchhaltung); daneben
+wird eine Fassung ohne Beträge für die übrigen Stellen archiviert.
 
 
   Ausgabe                                       Einordnung
@@ -1153,10 +1162,11 @@ die Anwendung als Web-App zum Startbildschirm hinzugefügt werden. Für Android 
 beschrieben. Unter Windows gibt es einen eigenen Starter beziehungsweise Installer sowie den Browserweg. Auf
 dem Mac stehen die unterstützten Web-App- beziehungsweise Dock-Verfahren zur Verfügung.
 
-Sechs Sprachen
-Die Oberfläche unterstützt Deutsch, Französisch, Englisch, Türkisch, Polnisch und Rumänisch. Die Sprachwahl
-betrifft Bedienung und geführte Texte. Freie Eingaben anderer Personen sind dadurch nicht automatisch beliebig
-übersetzte Inhalte. Lernkapitel und Hilfen erleichtern den Einstieg im jeweiligen Arbeitsprofil.
+Nur Deutsch
+Die Oberfläche der Anwendung ist seit dem 26. Oktober 2026 ausschließlich deutsch; eine Sprachwahl für Bedienung
+und geführte Texte gibt es nicht. Nur die Download- und Installationsseite ist in sechs Sprachen verfügbar: Deutsch,
+Französisch, Englisch, Türkisch, Polnisch und Rumänisch. Freie Eingaben anderer Personen werden nicht übersetzt.
+Lernkapitel und Hilfen erleichtern den Einstieg im jeweiligen Arbeitsprofil.
 
 Darstellung und Orientierung
 Helles und dunkles Thema, Schriftanpassungen, Zähler und Filter erleichtern die Arbeit im Büro und unterwegs.
@@ -1195,8 +1205,9 @@ Verständnis sind die Speicherwege und die Grenzen der Offline-Arbeit besonders 
 Die technische Basis
 Der vorliegende Quellstand verwendet React und Vite für die Oberfläche. Supabase übernimmt zentrale
 Backend-Funktionen; Cloudflare ist als Auslieferungsumgebung konfiguriert. Ein Web-App-Manifest und ein
-Service Worker unterstützen die installierbare Anwendung. Im Projekt liegen außerdem Integrationsbausteine für
-iOS und der Windows-Starter vor.
+Service Worker unterstützen die installierbare Anwendung. Im Projekt liegt außerdem der Windows-Starter vor. Für iOS bestehen nur
+Konfiguration und Pakete (vorbereitet, nicht gebaut); ein iOS-Projekt gibt es nicht. Auf iPhone und iPad läuft die
+Anwendung als installierte Web-App.
 
 Vorbereitete Unterwegs-Mappe
 Für den betreffenden Tag können die vorgesehenen Schichtinformationen und Dokumente als Lesekopie
@@ -1586,8 +1597,9 @@ src/modules/statistik; src/lib/tutorial/kapitel/statistiker.js; src/lib/tutorial
 Wirtschaftlichkeit, Tabellen, Projektarbeit und Nachträge.
 
 Q16 Assistent und Sprache
-src/lib/assistent/grammatik.js; formulierung.js; planTuer.js; src/modules/assistent/stimme.js
-Lokale Erkennung, begrenzte Aktionen und Browser-Sprachfunktionen. Erste drei Dateien im selben Ordner.
+src/lib/assistent/grammatik.js; formulierung.js; planTuer.js; src/modules/assistent/stimme.js; ki.js
+Lokale Erkennung, KI-Umformulierung unverstandener Sätze, begrenzte Aktionen und Browser-Sprachfunktionen. Erste drei
+Dateien im selben Ordner.
 
 Q17 QM und Nachvollziehbarkeit
 src/modules/audit; src/modules/verlauf; src/lib/tutorial/kapitel/qm.js
