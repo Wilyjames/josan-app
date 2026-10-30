@@ -66,8 +66,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
 // Grundlohn sur une fonction qu'il ne tient peut-être jamais. `funktionenVon`
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
-import { funktionenVon } from "../../verwaltung/logic.js";
-import StundensatzMatrix, { StundensatzAbweichungen } from "./StundensatzMatrix.jsx";
+import { funktionenVon } from "../../verwaltung/logic.js"; import StundensatzMatrix, { StundensatzAbweichungen } from "./StundensatzMatrix.jsx";   // Inhaber 30.10.2026 : die Matrix liest Stundenlöhne
 import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
@@ -1905,6 +1904,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
 // comparée au blur — hors composant pour rester hors du rendu React.
 const spurVorher = {};
 // Un taux en lecture : « 16,50 » (virgule allemande), ou le signe du vide.
+// Inhaber 30.10.2026 : dit désormais `matrixZelle` (stundensatz.js) — le taux DU JOUR, « 15 (Std.) » hérité, « 0 € » marqué.
 
 function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) {
   const konfig = kf.konfig;
