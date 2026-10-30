@@ -78,4 +78,4 @@ Am Schirm (Staging, `p-rolle-lnb`, LN-Postfach, am eigenen TEST-COCKPIT-Scan): E
 
 - 24 Punkte. Bank: grün 19 (davon 2 nur auf dem Fix-Zweig), FRAGE 5. Schirm: grün 9, rot 3 (K10.3s, K10.14, K10.14s, Retest nach Staging-Deploy), offen 7, FRAGE 5.
 - Ergebnis: GRÜN 9, ROT 3, offen 7 (Schirm), FRAGE 5.
-- Fix-Zweige auf `24aef085e`: `fix/cockpit-k10-kompass-name-lnf` @ `54ff3cbfb` (RENDU #36; K3-PRÜFER-B GRÜN 6525982461, K4 offen), `fix/cockpit-k10-korrektur-grund-lnf` @ `69895d657` (RENDU #36; K3-PRÜFER-D GRÜN 6526285214, K4 offen). Die alten Zweige auf `ad11ace5f` gehen nicht in den Train.
+- Fix-Zweige auf `24aef085e`: `fix/cockpit-k10-kompass-name-lnf` @ `5598a160c` (Delta nach ROT K3-PRÜFER-L 6527471772, DELTA-RENDU #36), `fix/cockpit-k10-korrektur-grund-lnf` @ `69895d657` (RENDU #36; K3-PRÜFER-D GRÜN 6526285214, K4 offen). Die alten Zweige auf `ad11ace5f` gehen nicht in den Train.
