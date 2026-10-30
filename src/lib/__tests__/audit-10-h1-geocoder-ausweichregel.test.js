@@ -45,3 +45,41 @@ describe("10-H1 · ein stummer Dienst blockiert nicht", () => {
     expect(adresseBlockiert({ status: "geprueft", grund: null })).toBe(false);
   });
 });
+
+// ------------------------------------------------------------
+//  DELTA nach K1-PRÜFER-C (#43 6527633462) — DIE GRENZE BLEIBT ZU (n°140).
+//  `grund` sagte nur « eine Quelle hat versagt ». Hat danach eine andere
+//  Quelle GEANTWORTET — Photon mit einem Treffer in Frankreich, oder « nichts
+//  gefunden » —, ist die Adresse kein stummer Fall mehr : sie ist bekannt
+//  unbekannt in Deutschland, und sie bleibt blockiert.
+// ------------------------------------------------------------
+describe("10-H1 Delta · Nominatim schweigt, eine andere Quelle antwortet", () => {
+  const nominatim429_photonFR = vi.fn(async (url) => (String(url).includes("nominatim")
+    ? antwort(429, {})
+    : antwort(200, { features: [{ geometry: { coordinates: [2.36, 48.85] }, properties: { countrycode: "FR" } }] })));
+
+  it("die Sonde : „10 Rue de Rivoli, 75004 Paris“, Nominatim 429, Photon FR → blockiert", async () => {
+    globalThis.fetch = nominatim429_photonFR;
+    const r = await adressePruefen("10 Rue de Rivoli, 75004 Paris");
+    expect(r.status).toBe("unbekannt");
+    expect(r.beantwortet, "Photon hat geantwortet").toBe(true);
+    expect(adresseBlockiert(r), "n°140 : die Grenze bleibt zu").toBe(true);
+  });
+  it("Nominatim 429, Photon findet nichts → blockiert (eine Quelle hat geantwortet)", async () => {
+    globalThis.fetch = vi.fn(async (url) => (String(url).includes("nominatim") ? antwort(429, {}) : antwort(200, { features: [] })));
+    expect(adresseBlockiert(await adressePruefen("Gibtsnichtweg 999, 99999 Nirgendwo"))).toBe(true);
+  });
+  it("Nominatim 429, Photon DE → geprüft, frei", async () => {
+    globalThis.fetch = vi.fn(async (url) => (String(url).includes("nominatim") ? antwort(429, {})
+      : antwort(200, { features: [{ geometry: { coordinates: [8.43, 49.32] }, properties: { countrycode: "DE" } }] })));
+    const r = await adressePruefen("Bahnhofstr. 5, 67346 Speyer");
+    expect(r.status).toBe("geprueft");
+    expect(adresseBlockiert(r)).toBe(false);
+  });
+  it("ALLE Quellen stumm → weiter nicht blockiert (die Ausweichregel bleibt)", async () => {
+    globalThis.fetch = vi.fn(async () => antwort(503, {}));
+    const r = await adressePruefen("Hauptstr. 1, 68159 Mannheim");
+    expect(r.beantwortet).toBe(false);
+    expect(adresseBlockiert(r)).toBe(false);
+  });
+});
