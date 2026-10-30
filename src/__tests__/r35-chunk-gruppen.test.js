@@ -13,17 +13,18 @@ describe("R3.5 · groupes de morceaux", () => {
   // 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : six groupes. `start` ne lit plus le tag
   // `$initial` mais la même clôture calculée depuis le graphe (+ rechte.js) ; le comportement au
   // bundler est pinné par k4-chunk-plan.test.js. Ici : l'ordre et les filtres sans graphe.
-  it("① vendor-start > stil > start > vendor (node_modules, ≥ 2) > geteilt-spaet > geteilt (src, ≥ 2)", () => {
+  it("① vendor-start > stil > start > vendor (node_modules, ≥ 2) > geteilt (Hülle, ≥ 2) > geteilt-spaet (src, ≥ 2)", () => {
     const g = config.build && config.build.rolldownOptions && config.build.rolldownOptions.output
       && config.build.rolldownOptions.output.codeSplitting && config.build.rolldownOptions.output.codeSplitting.groups;
     expect(Array.isArray(g)).toBe(true);
-    expect(g.map((x) => x.name)).toEqual(["vendor-start", "stil", "start", "vendor", "geteilt-spaet", "geteilt"]);
+    expect(g.map((x) => x.name)).toEqual(["vendor-start", "stil", "start", "vendor", "geteilt", "geteilt-spaet"]);
     for (let i = 1; i < g.length; i++) expect(g[i - 1].priority).toBeGreaterThan(g[i].priority);
-    const [, stil, , vendor, spaet, geteilt] = g;
+    const [, stil, , vendor, geteilt, spaet] = g;
     expect(stil.test("/home/u/josan-app/src/styles.js")).toBe(true);
     expect(vendor.test.test("/x/node_modules/react/index.js")).toBe(true);
-    expect(geteilt.test.test("/home/u/josan-app/src/lib/rechte.js")).toBe(true);
-    expect(geteilt.test.test("/x/node_modules/react/index.js")).toBe(false);
+    expect(spaet.test("/home/u/josan-app/src/lib/rechte.js")).toBe(true);   // ohne Graph : alles src ist « spät »
+    expect(geteilt.test("/home/u/josan-app/src/lib/rechte.js")).toBe(false); // ohne Graph : leere Hülle
+    expect(geteilt.test("/x/node_modules/react/index.js")).toBe(false);
     expect(spaet.test("/x/node_modules/react/index.js")).toBe(false);
     expect(vendor.minShareCount).toBe(2);
     expect(spaet.minShareCount).toBe(2);

@@ -33,11 +33,15 @@ console.log(React.version, C, sb, rolle); import("./legacy/App.jsx").then((m) =>
   "src/styles/tokens.js": `export const C = { gold: "#c90" }; console.log("tokens");`,
   "src/styles.js": `import { C } from "./styles/tokens.js"; export const CSS = ".x{color:" + C.gold + "}"; console.log("styles");`,
   "src/lib/boot.js": `export const boot = "boot"; console.log("boot");`,
-  "src/lib/spaet.js": `export const spaet = "spaet"; console.log("spaet");`,
+  // spaet.js braucht selbst ein Boot-Modul : rolldown zieht Abhängigkeiten in die Gruppe (gemessen 30.10.).
+  "src/lib/spaet.js": `import { boot } from "./boot.js"; export const spaet = "spaet" + boot; console.log("spaet");`,
   "src/legacy/App.jsx": `import { CSS } from "../styles.js"; import { boot } from "../lib/boot.js"; import { starteRechte } from "../lib/rechte.js";
-export default function App() { console.log(CSS, boot, starteRechte, "APP-V1"); import("../screens/A.jsx").then((m) => m.a()); import("../screens/B.jsx").then((m) => m.b()); }`,
+export default function App() { console.log(CSS, boot, starteRechte, "APP-V1"); import("../screens/A.jsx").then((m) => m.a()); import("../screens/B.jsx").then((m) => m.b()); import("../lib/dokument/planFolger.js").then((m) => m.folge()); }`,
+  // planFolger : faul, aber beim Boot ohne Geste geladen (HUELLE_DAZU) ; teilt `einmal.js` mit Schirm B.
+  "src/lib/dokument/planFolger.js": `import { einmal } from "./einmal.js"; export const folge = () => console.log(einmal);`,
+  "src/lib/dokument/einmal.js": `export const einmal = "einmal"; console.log("einmal");`,
   "src/screens/A.jsx": `import { spaet } from "../lib/spaet.js"; import { boot } from "../lib/boot.js"; import { CSS } from "../styles.js"; export const a = () => console.log(spaet, boot, CSS);`,
-  "src/screens/B.jsx": `import { spaet } from "../lib/spaet.js"; import { boot } from "../lib/boot.js"; export const b = () => console.log(spaet, boot);`,
+  "src/screens/B.jsx": `import { spaet } from "../lib/spaet.js"; import { boot } from "../lib/boot.js"; import { einmal } from "../lib/dokument/einmal.js"; export const b = () => console.log(spaet, boot, einmal);`,
 };
 
 function schreiben(baum) { for (const [f, t] of Object.entries(baum)) { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true }); fs.writeFileSync(path.join(tmp, f), t); } }
@@ -76,6 +80,7 @@ describe("K4 · der Schnitt der Morceaux (rolldown, Gruppen aus vite.config.js)"
     expect(b.wo("/src/lib/spaet.js")).toMatch(/^geteilt-spaet-/);
     expect(boot.has(b.wo("/src/lib/spaet.js"))).toBe(false);
     expect(boot.has(b.wo("/src/lib/boot.js"))).toBe(true);   // was App braucht, bleibt im Boot
+    expect(b.wo("/src/lib/dokument/einmal.js")).not.toMatch(/^geteilt-spaet-/);   // planFolger lädt beim Boot : sein Teil nicht « spät »
   });
 
   it("③ vendor-start und stil : eigene Chunks, ohne App-Import, Name stabil über eine App-Änderung", async () => {
