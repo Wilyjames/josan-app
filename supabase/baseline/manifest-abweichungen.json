@@ -16,7 +16,7 @@
       "koerper:r33_umbenennen_karte(p_karte jsonb, p_form text, p_a text, p_neu text)"
     ],
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
-    "20261031099610": [],
+    "20261031110100": [],
     "20261026200000": [
       "recht:ma_dokumente_meta authenticated",
       "recht:mitarbeiter_bewertung authenticated",

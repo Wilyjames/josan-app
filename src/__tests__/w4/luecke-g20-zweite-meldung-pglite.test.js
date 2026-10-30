@@ -7,7 +7,7 @@
 //  beschreibung, ref }]` an (Inhaber R3.3, Punkt 5). Keine Teilregel
 //  (`nichtkonformitaet*`) und nicht die MA-Regel erlaubten diesen Teil: nur
 //  `sicherung` (config.write) kam durch. Die Migration
-//  20261031099610 erlaubt NUR das Anhängen: nichts entfernen, nichts ändern,
+//  20261031110100 erlaubt NUR das Anhängen: nichts entfernen, nichts ändern,
 //  der neue Eintrag trägt `von` und `am` (beim Mitarbeiter: den EIGENEN Namen).
 //  Kein Recht wird vergeben oder entzogen; die Regel gilt für die Halter von
 //  `nichtkonformitaet_melden`, wie das Erfassen.
