@@ -43,8 +43,15 @@
 -- C14 (20261031123730) il reste rouge, donc C14 n'y est pour rien.
 -- Ce n'est pas une régression à réparer : c'est EXACTEMENT le ⚠ retrait que
 -- l'Inhaber demande en K05.4b. Le banc encode les anciens droits.
--- Je ne le retouche PAS : il appartient à un autre lot, et deux lots
--- n'écrivent pas le même fichier. Porté au RENDU pour le Koordinator.
+-- D'ABORD porté au RENDU sans y toucher (fiche d'un autre lot). PUIS repris,
+-- sur ENTSCHEIDEN (R3) du Leitstand : qui met en œuvre un ⚠ retrait doit
+-- tirer avec lui les bancs qui figent l'ancienne règle. L'essai agit désormais
+-- sous `einsatzleiter`, qui porte `plan.write` dans le standard APRÈS le
+-- retrait (20260718990000_seed_config.sql:41, intacte) ; ses zusicherungen
+-- sont signe pour signe les mêmes. Un essai NOUVEAU tient le retrait lui-même :
+-- `einsatzplaner` a zéro ligne, l'écriture lui est refusée par exception, la
+-- lecture rend `kein_recht`, et `einsatzleiter` garde ses droits dont
+-- exactement une ligne `plan.write`. Banc 9/9.
 --
 -- Rejouable : `delete` est idempotent, un second passage ne change rien.
 --

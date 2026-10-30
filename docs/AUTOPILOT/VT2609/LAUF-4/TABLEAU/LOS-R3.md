@@ -6,7 +6,29 @@ identifiants de `docs/INHABER-ENTSCHEIDE/QCM-2026-10-30.md` : K05.4b, C16, C13,
 C15 et C14. Aucun PR, aucun merge, aucun déploiement, aucun schalter posé,
 aucune suppression, aucun passage de données : je ne pousse que sur ma branche.
 
-**30.10.2026, un banc voisin rouge, cause épinglée à la machine.**
+**30.10.2026, le banc voisin rouge est repris, sur décision du Leitstand.**
+ENTSCHIEDEN (R3) : qui met en œuvre un ⚠ retrait doit tirer avec lui les bancs
+qui figent l'ancienne règle. J'ai donc touché une FICHE QUI N'EST PAS DE MON
+LOT, et je le dis haut :
+`src/__tests__/urgence-1410-mitarbeiter-liest-und-server-adressiert-pglite.test.js`,
+lignes 162 et 165 (l'identité de l'essai) et lignes 170 et suivantes (un essai
+nouveau, purement ajouté). L'essai « après : le planificateur lit la semaine
+comme avant » agissait sous `einsatzplaner`, qui portait `plan.write` dans le
+standard (`20260718990000_seed_config.sql:40`) ; il agit désormais sous
+`einsatzleiter`, qui le porte APRÈS le retrait (même fichier, ligne 41, que
+K05.4b ne touche pas). Les zusicherungen sont signe pour signe les mêmes : le
+diff ne montre que les deux mots de rôle. Rien n'est affaibli, et c'est mesuré
+et non affirmé : le nouvel essai montre que `einsatzplaner` a zéro ligne dans
+`role_permissions`, que l'écriture lui est refusée par une exception
+(« Keine Berechtigung, den Wochenplan zu schreiben » — mesuré, elle est LEVÉE,
+pas rendue en `{ ok: false }`), que la lecture rend `kein_recht`, et que
+`einsatzleiter` garde ses droits dont exactement une ligne `plan.write`. Le
+retrait est ainsi tenu par un banc, au lieu d'être seulement la disparition
+d'un essai rouge. Banc 9/9, code de sortie nu 0, contre 8 essais dont 1 rouge
+avant. Une vingtième mutation : retirer le `delete` de K05.4b fait rougir le
+nouvel essai.
+
+**30.10.2026, un banc voisin rouge, cause épinglée à la machine (repris depuis, voir plus haut).**
 `src/__tests__/urgence-1410-mitarbeiter-liest-und-server-adressiert-pglite.test.js`,
 essai « après : le planificateur lit la semaine comme avant », tombe. Il agit
 sous l'identité `einsatzplaner` et attend qu'elle écrive puis lise le plan de la
