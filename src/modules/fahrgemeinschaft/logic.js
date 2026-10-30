@@ -10,7 +10,7 @@
 //      fahrzeugId, fahrerId, fahrerName, plaetze,      — places PASSAGERS
 //      mitfahrer: [{ maId, name }] }
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 
 const norm = (s) => clean(s).toLowerCase();
 
@@ -289,7 +289,7 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
         // Liage SIMPLE : une seule paire de chantiers proches suffit — le
         // premier de chaque groupe n est plus la seule ancre.
         const nah = [...gruppen[i].baustellen].some((a) => [...gruppen[j].baustellen].some((b) => {
-          const adrA = baustellenAdr[a], adrB = baustellenAdr[b];
+          const adrA = baustellenAdresse(baustellenAdr, a), adrB = baustellenAdresse(baustellenAdr, b);   // K1 30.10 : die Lesefunktion, nicht der Schlüssel aufs Zeichen
           if (!adrA || !adrB) return false;
           const st = naehe(adrA, adrB).stufe;
           return st === "nah" || st === "mittel";

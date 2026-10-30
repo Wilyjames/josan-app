@@ -11,7 +11,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { planungRepository } from "../../data/repositories/planung.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, today0 } from "../../lib/dates.js";
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { kraftstoffRepository } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
@@ -285,7 +285,7 @@ export function useLeitstandBadge(enabled) {
  *  adresse du Kasten > adresse Baustelle des Stammdaten > nom de la Baustelle. */
 export function zielAdresseVon(week, e, sd) {
   return clean(week && week.blocks[e.block] && week.blocks[e.block].addr)
-    || clean(sd && sd.baustellenAdr && sd.baustellenAdr[e.baustelle])
+    || baustellenAdresse(sd && sd.baustellenAdr, e.baustelle)   // K1 30.10 : die Lesefunktion (Name ohne Rücksicht auf NFC/NFD, Groß/klein, Leerzeichen)
     || e.baustelle;
 }
 
