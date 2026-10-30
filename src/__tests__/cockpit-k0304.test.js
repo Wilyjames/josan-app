@@ -17,6 +17,7 @@ import { effektiveZuordnung, kostenZuordnungListe } from "../modules/statistik/l
 import { baustellenVorschlaegeFuerProjekt } from "../modules/projekte/logic.js";
 import { ansichtenVon, ALLE_PROFILE, metierAnsicht, darfSchreiben } from "../lib/roles.js";
 import { rechnungAbgleich as wochenAbgleich } from "../modules/ln/rechnung.js";
+import { tankbelegDateien, tankbelegeProKasten } from "../modules/ln/management.js";
 import { VERLAUF_CSV_KOPF } from "../modules/verlauf/csv.js";
 
 const BAU = "TEST-COCKPIT Musterstrecke Nord";
@@ -84,6 +85,23 @@ describe("K0304.8 — eine geänderte Schicht wirkt auf die Bestätigung", () =>
   });
   it("reine Formkorrektur (Leerzeichen) → keine neue Bestätigung", () => {
     expect(bestaetigungErneutNoetig({ alt, neu: { ...alt, b: ` ${BAU} ` } }).noetig).toBe(false);
+  });
+});
+
+describe("K0304.9 — ein zugeordneter Beleg ergänzt die Baustellenakte", () => {
+  it("der Tankbeleg erscheint unter dem Kasten, dem er zugeordnet ist, ein nicht zugeordneter nirgends", () => {
+    const fuelreq = {
+      anfragen: [{ id: "a1", maId: "m1", name: "TEST-COCKPIT Person A" }],
+      transaktionen: [{ id: "t1", anfrageId: "a1" }],
+      belege: [{ id: "bel1", dateiId: "f1", transaktionId: "t1", belegBetrag: 60 },
+        { id: "bel2", dateiId: "f2", transaktionId: "t1", belegBetrag: 30 }],
+    };
+    const d = tankbelegDateien(fuelreq, null, { bel1: { baustelleKey: "KW45-2026|0", baustelle: BAU } });
+    const k = tankbelegeProKasten(d);
+    expect(k).toHaveLength(1);
+    expect(k[0]).toMatchObject({ key: "KW45-2026|0", baustelle: BAU });
+    expect(k[0].belege.map((b) => b.belegId)).toEqual(["bel1"]);
+    expect(d.find((b) => b.belegId === "bel2").zugeordnet).toBe(false);
   });
 });
 
