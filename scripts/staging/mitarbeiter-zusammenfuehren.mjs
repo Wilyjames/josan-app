@@ -46,14 +46,20 @@
 //  --duplikat-ablegen (setzt deleted_at am Duplikat, in derselben
 //  Transaktion, die Fiche selbst steht in der Sicherung) oder
 //  --rueckfall-hinnehmen. Ohne Entscheid : Exit 3, nichts geschrieben.
+//  LOGIN BLEIBT (Befund 1 K3-PRÜFER-B) : deleted_at löst trg_96_profil_link
+//  aus, der profiles.mitarbeiter_uuid des Duplikats auf null setzt. Darum
+//  wird --duplikat-ablegen für ein Paar VERWEIGERT, dessen Duplikat ein
+//  Profil hat (Exit 3) ; und eine Login-Wache in der Transaktion rollt alles
+//  zurück, sobald sich ein Profil beider Fichen ändert (sqlstate ZM004).
 //
 //  AUFLAGEN K4-PRÜFER-Y (#43 6516713436), im Skript erzwungen :
 //   · Stunden : die Summe aus agg_ma_stunden beider Fichen je Paar steht in
 //     der Vorschau und nach dem Lauf ; IN der Transaktion wird geprüft, dass
 //     die Summe aller Paare gleich bleibt — sonst Rollback, Exit 1.
 //   · Gesamtsicherung : --ja nur, wenn in public.sicherungen eine fremde
-//     Sicherung (nicht von diesem Werkzeug) jünger als 24 h liegt, oder mit
-//     --gesamtsicherung-extern (der Deploy hat sie anderswo gezogen).
+//     Sicherung (nicht von diesem Werkzeug, welt 'real', mit Inhalt oder
+//     Datei) jünger als 24 h liegt — die Vorschau nennt art und quelle —,
+//     oder mit --gesamtsicherung-extern (der Deploy hat sie anderswo gezogen).
 //   · Größe : die Vorschau schätzt die Skript-Sicherung (pg_column_size) ;
 //     über --max-mb (Vorgabe 20) verweigert --ja : in kleinere Gruppen teilen.
 //   · Prod : nur mit --prod UND einer Paare-Datei (--paare), nicht --paar.
@@ -61,8 +67,11 @@
 //  RÜCKWEG. `--rueckweg <schluessel>` (der Schlüssel steht nach dem Lauf in
 //  der Ausgabe, = sicherungen.source_key) hängt jede umgehängte Zeile über
 //  ihren Primärschlüssel aus der Sicherung auf das Duplikat zurück — nur,
-//  wo sie noch am Ziel steht —, hebt ein --duplikat-ablegen auf und setzt
-//  sicherungen.verwendet_am. Die Stunden folgen über dieselben Trigger.
+//  wo sie noch am Ziel steht —, hebt ein --duplikat-ablegen auf, schreibt
+//  ein getrenntes profiles.mitarbeiter_uuid aus der Sicherung zurück und
+//  setzt sicherungen.verwendet_am. Kollidiert eine Zeile (z. B. eine neue
+//  Zuweisung derselben Schicht), bricht der ganze Rückweg ab : Exit 1,
+//  nichts geändert. Die Stunden folgen über dieselben Trigger.
 //  Ohne --ja nur die Vorschau ; ein zweiter Rückweg ändert nichts.
 //
 //  SICHERHEIT.
@@ -80,7 +89,7 @@
 //     Jeton wird nie ausgegeben.
 //
 //  EXIT 0 Vorschau oder Lauf fertig · 1 kein Token / Schreibfehler /
-//       Stunden-Wache (Rollback) · 2 Ref verweigert, Prod ohne --prod oder
+//       Stunden- oder Login-Wache (Rollback) · 2 Ref verweigert, Prod ohne --prod oder
 //       ohne Paare-Datei (vor jedem Netzaufruf) · 3 Paare unlesbar oder
 //       unklar, Vorbedingung für --ja fehlt (Rückfall-Entscheid,
 //       Gesamtsicherung, Größe), Lesefehler — dann wird nichts geschrieben.
@@ -193,8 +202,11 @@ declare
   pro jsonb := '{}'::jsonb; idx int; rc int; n_um int := 0; n_ko int := 0; n_ab int := 0;
   dups uuid[] := array(select (x->>'dup')::uuid from jsonb_array_elements(${lit(p)}::jsonb) x);
   hat_agg boolean := to_regclass('public.agg_ma_stunden') is not null;
-  agg_vor jsonb; agg_nach jsonb;
+  agg_vor jsonb; agg_nach jsonb; login_vor jsonb; login_nach jsonb;
 begin
+  -- Login-Wache (Befund 1 K3-PRÜFER-B) : kein Profil beider Fichen darf sich ändern.
+  select coalesce(jsonb_agg(jsonb_build_array(p.id, p.mitarbeiter_uuid, p.mitarbeiter_id) order by p.id), '[]'::jsonb) into login_vor
+    from public.profiles p where p.mitarbeiter_uuid = any(beide) or p.mitarbeiter_id = any(beide::text[]);
   -- Stunden-Wache (Auflage K4-PRÜFER-Y) : die Summe beider Fichen bleibt gleich.
   if hat_agg then
     execute 'select jsonb_build_object(''min'', coalesce(sum(netto_min), 0), ''anz'', coalesce(sum(bestaetigt), 0)) from public.agg_ma_stunden where mitarbeiter_id = any($1)' into agg_vor using beide;
@@ -238,6 +250,12 @@ begin
     update public.mitarbeiter set deleted_at = now() where id = any(dups) and deleted_at is null;
     get diagnostics n_ab = row_count;` : "-- ohne --duplikat-ablegen : die Fichen bleiben, wie sie sind."}
     if n_um + n_ab = 0 then raise exception using errcode = 'ZM001', message = 'nichts umgehängt'; end if;
+    select coalesce(jsonb_agg(jsonb_build_array(p.id, p.mitarbeiter_uuid, p.mitarbeiter_id) order by p.id), '[]'::jsonb) into login_nach
+      from public.profiles p where p.mitarbeiter_uuid = any(beide) or p.mitarbeiter_id = any(beide::text[])
+        or p.id in (select (x->>0)::uuid from jsonb_array_elements(login_vor) x);
+    if login_nach is distinct from login_vor then
+      raise exception using errcode = 'ZM004', message = 'Login-Wache : ein Profil der beiden Fichen hat sich verändert — alles zurückgerollt';
+    end if;
     if hat_agg then
       execute 'select jsonb_build_object(''min'', coalesce(sum(netto_min), 0), ''anz'', coalesce(sum(bestaetigt), 0)) from public.agg_ma_stunden where mitarbeiter_id = any($1)' into agg_nach using beide;
       if agg_nach is distinct from agg_vor then
@@ -259,7 +277,7 @@ export function rueckwegBlock(schluessel) {
   return `do $rw$
 declare
   s record; pa jsonb; k text; zeile jsonb; sch text; tab text; col text; pk text[]; bed text;
-  rc int; n_zu int := 0; n_ohne_pk int := 0; n_fi int := 0;
+  rc int; n_zu int := 0; n_ohne_pk int := 0; n_fi int := 0; n_lo int := 0;
 begin
   select id, inhalt, verwendet_am into s from public.sicherungen
     where quelle = ${lit(QUELLE)} and source_key = ${lit(schluessel)} for update;
@@ -286,9 +304,14 @@ begin
       where (f->>'id')::uuid = m.id and f->>'deleted_at' is null)
       and m.id in (select (x->>'dup')::uuid from jsonb_array_elements(s.inhalt->'paare') x);
   get diagnostics n_fi = row_count;
+  -- Ein getrenntes Login (profiles.mitarbeiter_uuid null) aus der Sicherung zurückschreiben.
+  update public.profiles p set mitarbeiter_uuid = (z->>'mitarbeiter_uuid')::uuid
+    from jsonb_array_elements(coalesce(s.inhalt->'zeilen'->'public.profiles.mitarbeiter_uuid', '[]'::jsonb)) z
+    where p.id = (z->>'id')::uuid and p.mitarbeiter_uuid is null and z->>'mitarbeiter_uuid' is not null;
+  get diagnostics n_lo = row_count;
   update public.sicherungen set verwendet_am = coalesce(verwendet_am, now()),
     inhalt = inhalt || jsonb_build_object('rueckweg', coalesce(inhalt->'rueckweg', '[]'::jsonb)
-      || jsonb_build_array(jsonb_build_object('am', now(), 'zurueck', n_zu, 'fichen', n_fi, 'ohne_pk', n_ohne_pk)))
+      || jsonb_build_array(jsonb_build_object('am', now(), 'zurueck', n_zu, 'fichen', n_fi, 'login', n_lo, 'ohne_pk', n_ohne_pk)))
     where id = s.id;
 end $rw$;`;
 }
@@ -310,8 +333,8 @@ export async function rueckweg({ lesen, schreiben, schluessel, ja = false, log =
   catch (e) { fehler("Schreibfehler — die Transaktion ist zurückgerollt :", kurz(e)); return { exit: 1, geschrieben: false }; }
   const r = await lesen(`select inhalt->'rueckweg'->-1 as letzt from public.sicherungen where quelle = ${lit(QUELLE)} and source_key = ${lit(k)}`);
   const l = r[0] && (typeof r[0].letzt === "string" ? JSON.parse(r[0].letzt) : r[0].letzt);
-  log(`ZURÜCK · ${l?.zurueck ?? 0} Zeile(n) zurück aufs Duplikat · ${l?.fichen ?? 0} Fiche(n) wieder aufgenommen${l?.ohne_pk ? ` · ${l.ohne_pk} Spalte(n) ohne Primärschlüssel NICHT zurück` : ""}`);
-  return { exit: 0, geschrieben: true, zurueck: l?.zurueck ?? 0, fichen: l?.fichen ?? 0 };
+  log(`ZURÜCK · ${l?.zurueck ?? 0} Zeile(n) zurück aufs Duplikat · ${l?.fichen ?? 0} Fiche(n) wieder aufgenommen · ${l?.login ?? 0} Login(s) wieder verknüpft${l?.ohne_pk ? ` · ${l.ohne_pk} Spalte(n) ohne Primärschlüssel NICHT zurück` : ""}`);
+  return { exit: 0, geschrieben: true, zurueck: l?.zurueck ?? 0, fichen: l?.fichen ?? 0, login: l?.login ?? 0 };
 }
 
 /** Zählt je Duplikat die Identitäts-Kopien ohne FK (id, source_key, namens_schluessel) und app_state. */
@@ -387,7 +410,12 @@ export async function zusammenfuehren({ lesen, schreiben, paare, ja = false, abl
     groesse = alleIds.length && einspaltig.length
       ? await lesen(einspaltig.map((k) => `select coalesce(sum(pg_column_size(x.*)), 0)::bigint as b from ${tabelleSql(k)} x where ${qid(k.spalte)} = any(${arr})`).join("\nunion all\n"))
       : [];
-    alter = await lesen(`select extract(epoch from now() - max(erstellt_am)) / 3600 as h from public.sicherungen where coalesce(quelle, '') <> ${lit(QUELLE)}`);
+    // Befund 2 K3-PRÜFER-B : nur eine echte Sicherung zählt — welt 'real', mit Inhalt oder Datei.
+    alter = await lesen(`select extract(epoch from now() - erstellt_am) / 3600 as h, art::text as art, coalesce(quelle, '-') as quelle
+      from public.sicherungen
+      where coalesce(quelle, '') <> ${lit(QUELLE)} and welt = 'real'
+        and (datei_id is not null or (jsonb_typeof(inhalt) = 'object' and inhalt <> '{}'::jsonb) or (jsonb_typeof(inhalt) = 'array' and jsonb_array_length(inhalt) > 0))
+      order by erstellt_am desc limit 1`);
   } catch (e) {
     fehler("Lesefehler — nichts geschrieben :", kurz(e));
     return { exit: 3, geschrieben: false, paare: [] };
@@ -418,13 +446,14 @@ export async function zusammenfuehren({ lesen, schreiben, paare, ja = false, abl
     }
     for (const [k, v] of Object.entries(b.kopien).sort()) log(`   KOPIE ohne FK ${k} : ${v} — nicht angeglichen`);
     log(`   STUNDEN agg_ma_stunden vorher : Duplikat ${b.stunden.duplikat.min} min / ${b.stunden.duplikat.anz} · aktiv ${b.stunden.aktiv.min} min / ${b.stunden.aktiv.anz} · Summe ${b.stunden.duplikat.min + b.stunden.aktiv.min} min`);
+    if (b.rueckfall && b.login.duplikat) log(`   ABLEGEN NICHT MÖGLICH : das Duplikat hat ein Login — deleted_at würde es trennen (trg_96_profil_link). Erst das Login klären, oder --rueckfall-hinnehmen.`);
     if (b.rueckfall) log(`   RÜCKFALL : das Duplikat ist nicht abgelegt — der KV-Spiegel kann umgehängte Bestätigungen zurückhängen (Namensschlüssel ${b.rueckfall.namensgleich ? "GLEICH, Treffer zufällig" : "verschieden, Treffer über den Namen im KV"}).`);
     if (b.login.duplikat) log(`   LOGIN am Duplikat : ${b.login.duplikat} Profil(e), ${b.login.duplikat_auth} mit auth-Konto — NUR GEMELDET, nicht verändert${b.login.aktiv ? ` ; die aktive Fiche hat selbst ${b.login.aktiv} Profil(e)` : ""}.`);
   }
   if (breit.length) log(`HINWEIS : ${breit.length} mehrspaltige(r) FK auf mitarbeiter — nicht umgehängt.`);
   const mb = groesse.reduce((s, z) => s + Number(z.b || 0), 0) / 1048576;
   const sicherungH = alter[0] && alter[0].h != null ? Number(alter[0].h) : null;
-  log(`SICHERUNG des Skripts geschätzt : ${mb.toFixed(2)} MB (Grenze ${maxMb} MB) · jüngste fremde Sicherung : ${sicherungH == null ? "keine" : `vor ${sicherungH.toFixed(1)} h`}`);
+  log(`SICHERUNG des Skripts geschätzt : ${mb.toFixed(2)} MB (Grenze ${maxMb} MB) · jüngste fremde Sicherung : ${sicherungH == null ? "keine (welt real, mit Inhalt)" : `vor ${sicherungH.toFixed(1)} h (art ${alter[0].art}, quelle ${alter[0].quelle})`}`);
   const vorbed = { unklar, mb, sicherungH };
   if (unklar) { fehler(`${unklar} Paar(e) UNKLAR — nichts geschrieben.`); return { exit: 3, geschrieben: false, paare: bericht, vorbed }; }
 
@@ -436,6 +465,7 @@ export async function zusammenfuehren({ lesen, schreiben, paare, ja = false, abl
   const fehlt = [];
   if (bericht.some((b) => b.rueckfall) && !ablegen && !rueckfallHinnehmen) fehlt.push("RÜCKFALL-Entscheid fehlt : --duplikat-ablegen oder --rueckfall-hinnehmen");
   if (ablegen && rueckfallHinnehmen) fehlt.push("--duplikat-ablegen und --rueckfall-hinnehmen schließen sich aus");
+  for (const b of bericht) if (ablegen && b.rueckfall && b.login.duplikat) fehlt.push(`Paar #${b.nr} : --duplikat-ablegen verweigert — das Duplikat hat ein Login, deleted_at würde es trennen`);
   if (mb > maxMb) fehlt.push(`die Sicherung wäre ${mb.toFixed(2)} MB > ${maxMb} MB : in kleinere Gruppen teilen`);
   if (!gesamtsicherungExtern && (sicherungH == null || sicherungH > sicherungMaxH)) fehlt.push(`keine Gesamtsicherung jünger als ${sicherungMaxH} h in public.sicherungen : zuerst sichern, oder --gesamtsicherung-extern`);
   if (fehlt.length) { for (const f of fehlt) fehler(`VORBEDINGUNG : ${f}`); fehler("Nichts geschrieben."); return { exit: 3, geschrieben: false, paare: bericht, vorbed }; }

@@ -35,6 +35,13 @@
 //  ⑭ Rückweg aus der Sicherung von ⑨ : Zuweisungen zurück aufs Duplikat,
 //     Stunden folgen über die Trigger auf den Stand vorher, das Ablegen ist
 //     aufgehoben ; ein zweiter Rückweg ändert nichts ; Vorschau schreibt nie.
+//  ⑮ (Befund 1 K3-PRÜFER-B) Login am Duplikat : --duplikat-ablegen wird
+//     verweigert (Exit 3) ; die Login-Wache in der Transaktion rollt einen
+//     Schreib-Block, der das Login trennen würde, ganz zurück (ZM004) ; mit
+//     --rueckfall-hinnehmen bleibt das Profil ; der Rückweg verknüpft ein
+//     getrenntes Login aus der Sicherung wieder.
+//  ⑫ auch (Befund 2) : eine Demo- oder leere Sicherung zählt nicht als
+//     Gesamtsicherung.
 //
 //  DATEN ERFUNDEN.
 // ============================================================
@@ -45,15 +52,16 @@ import { spawnSync } from "node:child_process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
-import { zusammenfuehren, rueckweg, paareLesen, zugangPruefen, PRODUKTION, STAGING } from "../../../scripts/staging/mitarbeiter-zusammenfuehren.mjs";
+import { zusammenfuehren, rueckweg, schreibBlock, auslassGrund, KATALOG, paareLesen, zugangPruefen, PRODUKTION, STAGING } from "../../../scripts/staging/mitarbeiter-zusammenfuehren.mjs";
 
 const SKRIPT = "scripts/staging/mitarbeiter-zusammenfuehren.mjs";
 let db;
 const u = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const AKTIV = u(1), DUP = u(2), AKTIV2 = u(3), BEIDE_AKTIV = u(4), LOGIN = u(90);
-const ZIEL3 = u(11), DUP3 = u(12), ZIEL4 = u(21), DUP4 = u(22), ZIEL5 = u(31), DUP5 = u(32);
+const ZIEL3 = u(11), DUP3 = u(12), ZIEL4 = u(21), DUP4 = u(22), ZIEL5 = u(31), DUP5 = u(32), ZIEL6 = u(41), DUP6 = u(42), LOGIN6 = u(91);
 const NAMEN = ["Erfundene Person Eins", "Erfundene Person Zwei", "Erfundene Person Drei", "Erfundene Person Vier", "Erfundene Person Fünf", "Erfundene Person Sechs",
-  "Erfundene Person Sieben", "Erfundene Person Acht", "Erfundene Person Neun", "Erfundene Person Zehn"];
+  "Erfundene Person Sieben", "Erfundene Person Acht", "Erfundene Person Neun", "Erfundene Person Zehn",
+  "Erfundene Person Elf", "Erfundene Person Zwölf"];
 
 const lesen = async (q) => {
   await db.exec("begin transaction read only");
@@ -87,11 +95,15 @@ beforeAll(async () => {
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await db.exec("reset role");
   await db.query(`insert into public.mitarbeiter (id, name, aktiv) values ($1, $2, true), ($3, $4, false), ($5, $6, true), ($7, $8, true), ($9, $10, true), ($11, $12, false),
-    ($13, $14, true), ($15, $16, false), ($17, $18, true), ($19, $20, false)`,
+    ($13, $14, true), ($15, $16, false), ($17, $18, true), ($19, $20, false), ($21, $22, true), ($23, $24, false)`,
     [AKTIV, NAMEN[0], DUP, NAMEN[1], AKTIV2, NAMEN[2], BEIDE_AKTIV, NAMEN[3], ZIEL3, NAMEN[4], DUP3, NAMEN[5],
-      ZIEL4, NAMEN[6], DUP4, NAMEN[7], ZIEL5, NAMEN[8], DUP5, NAMEN[9]]);
+      ZIEL4, NAMEN[6], DUP4, NAMEN[7], ZIEL5, NAMEN[8], DUP5, NAMEN[9], ZIEL6, NAMEN[10], DUP6, NAMEN[11]]);
   // Eine frische Gesamtsicherung (nicht vom Werkzeug) : Vorbedingung für --ja.
-  await db.query(`insert into public.sicherungen (art, quelle, inhalt) values ('manuell', 'bank-gesamt', '{}'::jsonb)`);
+  await db.query(`insert into public.sicherungen (art, quelle, inhalt) values ('manuell', 'bank-gesamt', '{"state:erfunden": 1}'::jsonb)`);
+  // ⑮ ein Duplikat mit eigenem Login.
+  await db.query(`insert into auth.users (id, email) values ($1, 'erfunden6@example.invalid')`, [LOGIN6]);
+  await db.query(`insert into public.profiles (id, email, mitarbeiter_uuid) values ($1, 'erfunden6@example.invalid', $2)
+    on conflict (id) do update set mitarbeiter_uuid = excluded.mitarbeiter_uuid`, [LOGIN6, DUP6]);
   // Zweites Login-Konto am Duplikat.
   await db.query(`insert into auth.users (id, email) values ($1, 'erfunden@example.invalid')`, [LOGIN]);
   await db.query(`insert into public.profiles (id, email, mitarbeiter_uuid) values ($1, 'erfunden@example.invalid', $2)
@@ -128,6 +140,7 @@ beforeAll(async () => {
   await verbucht(ZIEL3, "2026-11-04");
   // ⑫ ein Paar mit einer Zeile ; ⑬ ein Paar an einer Tabelle, deren Trigger die Stunden verfälscht.
   await db.query(`insert into public.bank_nur_katalog (wer) values ($1)`, [DUP4]);
+  await db.query(`insert into public.bank_nur_katalog (wer) values ($1)`, [DUP6]);
   await db.exec(`create table public.bank_stoerer (id serial primary key, wer uuid references public.mitarbeiter (id))`);
   await db.query(`insert into public.bank_stoerer (wer) values ($1)`, [DUP5]);
   await db.exec(`create function public.bank_stoerer_fn() returns trigger language plpgsql as $f$ begin
@@ -268,6 +281,15 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect((await lauf({ paare: p, ja: true, rueckfallHinnehmen: true, sicherungMaxH: 0 })).exit).toBe(3);
     expect(await fingerabdruck()).toEqual(vorher);
     expect(zeilen.join("\n")).toMatch(/VORBEDINGUNG : RÜCKFALL-Entscheid fehlt/);
+    // Befund 2 : ist die echte Sicherung alt, zählen eine frische Demo- und eine frische leere Sicherung nicht.
+    await db.query(`update public.sicherungen set erstellt_am = now() - interval '48 hours' where quelle = 'bank-gesamt'`);
+    await db.query(`insert into public.sicherungen (art, quelle, welt, inhalt) values ('manuell', 'bank-demo', 'demo', '{"state:x": 1}'::jsonb), ('manuell', 'bank-leer', 'real', '{}'::jsonb)`);
+    const alt = await lauf({ paare: p, ja: true, rueckfallHinnehmen: true });
+    expect(alt.exit).toBe(3);
+    expect(alt.vorbed.sicherungH).toBeGreaterThan(47);
+    await db.query(`update public.sicherungen set erstellt_am = now() where quelle = 'bank-gesamt'`);
+    await db.query(`delete from public.sicherungen where quelle in ('bank-demo', 'bank-leer')`);
+    expect(zeilen.join("\n")).toMatch(/art manuell, quelle bank-gesamt/);
     // Die externe Gesamtsicherung ersetzt die Altersprüfung — und dann wird geschrieben.
     const r = await lauf({ paare: p, ja: true, rueckfallHinnehmen: true, sicherungMaxH: 0, gesamtsicherungExtern: true });
     expect(r.exit).toBe(0);
@@ -309,9 +331,42 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect((await rw({ schluessel: "kein schluessel!" })).exit).toBe(3);
   });
 
+  it("⑮ Login am Duplikat : ablegen verweigert, Login-Wache, hinnehmen lässt das Profil, Rückweg verknüpft wieder", async () => {
+    const profil = async () => (await db.query(`select mitarbeiter_uuid::text as m from public.profiles where id = $1`, [LOGIN6])).rows[0].m;
+    const vorher = await fingerabdruck();
+    // (a) --duplikat-ablegen verweigert.
+    const r = await lauf({ paare: [[DUP6, ZIEL6]], ja: true, ablegen: true });
+    expect(r.exit).toBe(3);
+    expect(zeilen.join("\n")).toMatch(/--duplikat-ablegen verweigert — das Duplikat hat ein Login/);
+    expect(zeilen.join("\n")).toMatch(/ABLEGEN NICHT MÖGLICH/);
+    expect(await fingerabdruck()).toEqual(vorher);
+    // Die Login-Wache, unabhängig von (a) : ein Schreib-Block mit Ablegen rollt ganz zurück.
+    const kat = await lesen(KATALOG);
+    const eins = kat.filter((k) => Number(k.breite) === 1);
+    let code = null;
+    try { await schreiben(schreibBlock([[DUP6, ZIEL6]], eins.filter((k) => !auslassGrund(k)), eins, "bank-wache-" + "x".repeat(8), { ablegen: true })); }
+    catch (e) { code = e.code; }
+    expect(code).toBe("ZM004");
+    expect(await fingerabdruck()).toEqual(vorher);
+    expect(await profil()).toBe(DUP6);
+    // --rueckfall-hinnehmen : umgehängt, das Profil bleibt am Duplikat.
+    const h = await lauf({ paare: [[DUP6, ZIEL6]], ja: true, rueckfallHinnehmen: true });
+    expect(h.exit).toBe(0);
+    expect(h.geschrieben).toBe(true);
+    expect(await profil()).toBe(DUP6);
+    // Rückweg : ein (von außen) getrenntes Login wird aus der Sicherung wieder verknüpft.
+    await db.query(`update public.profiles set mitarbeiter_uuid = null where id = $1`, [LOGIN6]);
+    const rw = await rueckweg({ lesen, schreiben, log, fehler: (...a) => log(a.join(" ")), schluessel: h.schluessel, ja: true });
+    expect(rw.exit).toBe(0);
+    expect(rw.login).toBe(1);
+    expect(rw.zurueck).toBe(1);
+    expect(await profil()).toBe(DUP6);
+    expect(await n(`select count(*)::int n from public.bank_nur_katalog where wer = $1`, [DUP6])).toBe(1);
+  });
+
   it("⑧ Ausgabe ohne ids und Namen", () => {
     const t = zeilen.join("\n");
-    for (const x of [AKTIV, DUP, AKTIV2, BEIDE_AKTIV, LOGIN, ZIEL3, DUP3, ZIEL4, DUP4, ZIEL5, DUP5, ...NAMEN, "erfunden@"]) expect(t).not.toContain(x);
+    for (const x of [AKTIV, DUP, AKTIV2, BEIDE_AKTIV, LOGIN, ZIEL3, DUP3, ZIEL4, DUP4, ZIEL5, DUP5, ZIEL6, DUP6, LOGIN6, ...NAMEN, "erfunden@", "erfunden6@"]) expect(t).not.toContain(x);
   });
 
   it("Paare : Datei/Argument, nur uuids, kein Paar mit sich selbst", () => {
