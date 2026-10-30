@@ -35,7 +35,7 @@ import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT, LESETUER_STAGING } from "./welt.mjs";
 import { PgRest } from "./pgrest.mjs";
 import { ROLLE_ZU_DROLE } from "../../../src/lib/rechteSpeicher.js";
-import { istLeseRpc, istLeseFunktion, benannteAusnahme } from "../../../src/lib/leseAufrufe.js";
+import { istLeseRpc, istLeseFunktion, benannteAusnahme, glockenWaechterQuelle } from "../../../src/lib/leseAufrufe.js";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const flag = (n) => process.argv.includes("--" + n);
@@ -166,7 +166,7 @@ async function messen(drole, { blockieren = BLOCK, vorlauf = false } = {}) {
     if (u.pathname === "/rest/v1/rpc/dokument_setzen") { try { const d = JSON.parse(JSON.parse(r.postData() || "{}").p_dok || "null"); if (d && Number(d.version) === 1 && !d.vorgaenger) geburt = String(d.wurzel || d.id); } catch { /* kein Dokument */ } }
     if (geburt && vorlauf && antwort.status < 300) VORLAUF_GEBURTEN.add(geburt);
     const ausnahme = WAECHTER && schreibt ? benannteAusnahme(u.pathname.startsWith("/rest/v1/rpc/") ? "rpc/" + u.pathname.slice(13) + (bodyKey ? "[" + bodyKey + "]" : "") : (bodyKey || k),
-      { boot: aktion === "boot" || aktion === "neustart", vorlauf, zaehler: ladungsZaehler, detail: geburt }) : null;
+      { boot: aktion === "boot" || aktion === "neustart", vorlauf, zaehler: ladungsZaehler, detail: u.pathname === "/rest/v1/rpc/glocke_senden" ? glockenWaechterQuelle(r.postData()) : geburt }) : null;   // K4-GLOCKE-AUSNAHME : der Wächter hinter dem Lot
     if (ausnahme) ausnahmen.push({ ...e, ausnahme });
     else if (schreibt && (antwort.status < 300 || WAECHTER)) schreib.push(e);
     if (schreibt && blockiert) geblockt.push(e);
