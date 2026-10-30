@@ -15,6 +15,9 @@
 //  Classes existantes seulement (`lnp-form`, `lnp-hinweis`, `lnp-akt`).
 // ============================================================
 import { tt } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { ABLEHNUNG_GRUENDE } from "../management.js";
+import { korrekturGrundText } from "../korrekturGrund.js";
 
 export const KORREKTUR_OHNE_MANGEL = "Ohne genannten Mangel wird keine Korrektur angefordert.";
 
@@ -44,9 +47,23 @@ export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehme
     );
   }
   const grund = String(wert.grund == null ? "" : wert.grund);
-  const leer = !grund.trim();
+  // K10.14s (Cockpit-Test, 30.10.2026) — LA LISTE DES MOTIFS DE LA MAISON
+  // (`ABLEHNUNG_GRUENDE`, management.js) : un motif choisi part avec la note
+  // (« Unleserlich — … ») ; « Sonstiges » exige sa note. Sans motif choisi,
+  // la note seule fait foi, comme avant ; vide, rien ne part.
+  const grundId = String(wert.grundId || "");
+  const text = grundId ? korrekturGrundText(grundId, grund) : grund.trim();
+  const leer = !text;
   return (
     <div className="lnp-form" role="dialog" data-anker="ln-postfach.pruef-dialog" data-art="korrektur">
+      <label className="lnp-feld">
+        <span className="lnp-label">{tt("Grund")}</span>
+        <JosanWahl className="inp" value={grundId} data-anker="ln-postfach.korrektur-grund"
+          onChange={(e) => setWert({ ...wert, grundId: e.target.value })}>
+          <option value="">{tt("Grund wählen")}</option>
+          {ABLEHNUNG_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
+        </JosanWahl>
+      </label>
       <label className="lnp-feld lnp-breit">
         <span className="lnp-label">{tt("Welcher Mangel soll korrigiert werden?")}</span>
         <textarea className="inp" rows={3} value={grund} data-anker="ln-postfach.korrektur-text"
@@ -55,7 +72,7 @@ export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehme
       {leer && <p className="lnp-hinweis" role="status">{tt(KORREKTUR_OHNE_MANGEL)}</p>}
       <div className="lnp-akt">
         <button type="button" className="btn-ghost" data-anker="ln-postfach.korrektur-senden"
-          disabled={laeuft || leer} onClick={() => onKorrektur(grund.trim())}>
+          disabled={laeuft || leer} onClick={() => text && onKorrektur(text)}>
           ✎ {tt("Korrektur anfordern")}
         </button>
         <button type="button" className="btn-ghost" data-anker="ln-postfach.pruef-abbrechen"
