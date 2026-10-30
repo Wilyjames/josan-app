@@ -34,7 +34,7 @@ vi.mock("../../modules/notifications/repository.js", () => ({
   notificationsRepository: { async sendeAlle(l) { globalThis.__k3Glocken = [...(globalThis.__k3Glocken || []), ...l]; return l; }, async sende(n) { return n; } },
 }));
 
-const OHNE = process.env.K3_SAKRA_OHNE === "1";   // « vorher » : alle Migrationen ausser 20261031120000
+const OHNE = globalThis.process.env.K3_SAKRA_OHNE === "1";   // « vorher » : alle Migrationen ausser 20261031120000
 const MIGRATION = "20261031120000_k3_sakra_ln_aendern.sql";
 const BERTA_U = "00000000-0000-4000-8000-0000053a0001";
 const DORA_U = "00000000-0000-4000-8000-0000053a0002";
