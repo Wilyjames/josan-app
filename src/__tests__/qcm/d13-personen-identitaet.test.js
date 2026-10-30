@@ -272,8 +272,8 @@ describe("D13 ⑧ die Namen sind Daten, keine Anzeige", () => {
   it("die Zeilen für die Konsole tragen keinen Namen", () => {
     const text = berichtZeilen(bericht(w, SD, 2)).join("\n");
     for (const n of ["Jonas", "Weber", "Mehmet", "Yilmaz"]) expect([n, text.includes(n)]).toEqual([n, false]);
-    expect(text).toMatch(/SETZT  : 02\.11-08\.11\.26 b0:t0:p0 maId/);
-    expect(text).toMatch(/HAND   : .*b0:t1:p1 gemeldet · mehrdeutig/);
+    expect(text).toMatch(/SETZT {2}: 02\.11-08\.11\.26 b0:t0:p0 maId/);
+    expect(text).toMatch(/HAND {3}: .*b0:t1:p1 gemeldet · mehrdeutig/);
     expect(text).toMatch(/Probe : stimmt/);
   });
   it("der Befund, der neben den Daten liegt, trägt sie — für die Hand, die korrigiert", () => {
