@@ -133,6 +133,19 @@ export class PgRest {
     return z;
   }
 
+  /** Paramètre → catégorie de type (`A` = tableau), lue au catalogue une fois par fonction. */
+  async argKategorien(name) {
+    this.argArt = this.argArt || new Map();
+    if (this.argArt.has(name)) return this.argArt.get(name);
+    const r = await this.seriell(() => this.db.query(
+      `select a.n as name, t.typcategory as kat from pg_proc p join pg_namespace ns on ns.oid = p.pronamespace,
+         unnest(p.proargnames, p.proargtypes::oid[]) with ordinality as a(n, typ, i) join pg_type t on t.oid = a.typ
+        where ns.nspname = 'public' and p.proname = $1`, [name]));
+    const m = new Map(r.rows.filter((z) => z.name).map((z) => [z.name, z.kat]));
+    this.argArt.set(name, m);
+    return m;
+  }
+
   /** Antwort { status, headers, body(string) } auf eine Anfrage. */
   async behandeln({ method, url, headers, body }) {
     const u = new URL(url);
@@ -188,7 +201,14 @@ export class PgRest {
     if (!art) return { status: 404, body: json({ code: "PGRST202", message: "Could not find the function public." + name }) };
     const args = body ? JSON.parse(body) : {};
     const namen = Object.keys(args);
-    const werte = namen.map((k) => { const v = args[k]; return v !== null && typeof v === "object" ? (Array.isArray(v) && v.every((x) => typeof x === "string") ? v : json(v)) : v; });
+    // K3-FIX-WAECHTER-SERVER (Audit 10-M2) : comme PostgREST, le TYPE du paramètre décide. Un paramètre
+    // tableau (`text[]`, `bigint[]` …) reçoit un tableau SQL ; tout le reste (jsonb …) reçoit du JSON. Avant,
+    // seul un tableau de textes partait en tableau : `p_versionen` ([n, null]) partait en texte JSON et
+    // `::bigint[]` échouait (22P02 → 400) — la « 400 à chaque boot de kraftstoff » de l'audit.
+    const feldTyp = await this.argKategorien(name);
+    const werte = namen.map((k) => { const v = args[k]; if (v === null || typeof v !== "object") return v;
+      if (Array.isArray(v) && (feldTyp.get(k) === "A" || (!feldTyp.has(k) && v.every((x) => typeof x === "string")))) return v;
+      return json(v); });
     const aufruf = `public.${ident(name)}(${namen.map((k, i) => `${ident(k)} => $${i + 1}`).join(", ")})`;
     const satz = art.proretset || art.typtype === "c" ? `select * from ${aufruf}` : `select ${aufruf} as v`;
     const r = await this.alsKonto(sub, (tx) => tx.query(satz, werte));
