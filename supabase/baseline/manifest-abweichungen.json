@@ -2539,6 +2539,9 @@
     ],
     "20261031099500": [
       "koerper:app_state_ma_dokumente(p_alt jsonb, p_neu jsonb, p_id text, p_name text)"
+    ],
+    "20261031099520": [
+      "koerper:uebernahme_bestaetigungen()"
     ]
   }
 }
