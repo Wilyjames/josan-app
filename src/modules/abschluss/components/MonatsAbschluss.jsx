@@ -20,7 +20,7 @@ import { C } from "../../../styles.js";
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
 import { frage } from "../../../lib/frage.js";
 import { rechteDienst } from "../../../lib/dienste.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz } from "../dialogTexte.js";   // 17-M1/M2/M3
 import { abschlussRepository } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stundenText,
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
@@ -181,19 +181,19 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         erzwungen && offen
           ? `${tt("Es sind noch")} ${offen} ${tt("Punkte offen — sie werden im Abschluss vermerkt.")}`
           : "",
-        tt("Dieser Schritt ist endgültig — nur die Geschäftsführung kann den Monat wieder öffnen."),
+        wiederOeffnenText(schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r)),   // 17-M1 : die wirkliche Liste
       ].filter(Boolean).join("\n"),
       gefahr: true,
-      wort: "SCHLIESSEN",
+      wort: "SCHLIESSEN", ...grundBeiErzwungen(erzwungen),   // 17-M3 : « trotzdem » nur mit Grund
       okLabel: tt("Monat schließen"),
     });
-    if (!ja) return;
+    const notiz = schliessenNotiz(ja, erzwungen); if (notiz === false) return;
     setBusy(true);
     try {
       await abschlussRepository.schliessen({
         monat, akteur: akteurName(drole), rolle: drole,
         schreibRechte,
-        erzwungen, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
+        erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
       });
       toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
       laden();
@@ -222,7 +222,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     const ja = await frage({
       titel: tt("Monat wieder öffnen"),
       text: `${monatLabel} · „${grund.trim()}“`,
-      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt."),
+      details: tt("Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf; Geschäftsführung und Lohnbuchhaltung werden benachrichtigt."),   // 17-M2 : so meldet repository.js oeffnen (dispo:chefin, dispo:lohn)
       gefahr: true,
       okLabel: tt("Öffnen"),
     });

@@ -616,7 +616,7 @@ import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
-import { useKonditionenVorladen } from "../modules/lohn/konditionenVorladen.js"; import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen, saetzeLesbar } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
+import { useKonditionenVorladen } from "../modules/lohn/konditionenVorladen.js"; import SichtbarBlock from "../components/SichtbarBlock.jsx"; import TarifFeld from "../components/TarifFeld.jsx"; import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen, saetzeLesbar } from "../lib/lohnsaetze.js"; import { useSchreibWache } from "../modules/verwaltung/components/schreibWache.js"; import { stammdatenHeute, beimVerlassen, stundenlohnAlteTabelle } from "../modules/lohn/stundenlohnTabelle.js"; // J-LOHN-BLOCK : l'écran des Stundenlöhne demande la garde de la porte (même ligne : App.jsx est cité par numéro de ligne)
 import { globalDemoStatus } from "../modules/demo/global.js";
 
 
@@ -14001,13 +14001,13 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
     onBlur:e=>{const v0=vorherRef.current[k];
       if(v0!==undefined)journal(aktion,ref,v0,e.target.value);
       delete vorherRef.current[k];}});
-  const setLohnSatz=(id,key,v)=>{if(lohnSperre)return;const L={...(sd.loehne||{})};
+  const setLohnSatz=(id,key,v)=>{if(lohnSperre)return;stundenlohnAlteTabelle({maId:id,feld:key,wert:v,basis:async()=>{const L={...(sd.loehne||{})};   // 17-H1 : kein Rückwirken auf geschlossene Monate
     L[id]={...(L[id]||{}),[key]:v===""?"":+v};
-    setStammdaten({...sd,loehne:L});};
-  const setMaZusatz=(id,code,v)=>{if(lohnSperre)return;const L={...(sd.loehne||{})};
+    await setStammdaten({...sd,loehne:L});}});};
+  const setMaZusatz=(id,code,v)=>{if(lohnSperre)return;stundenlohnAlteTabelle({maId:id,feld:"zusatz:"+code,wert:v,basis:async()=>{const L={...(sd.loehne||{})};   // 17-H1
     const l={...(L[id]||{})};const z={...(l.zusaetze||{})};
     if(v==="")delete z[code];else z[code]=+v;
-    l.zusaetze=z;L[id]=l;setStammdaten({...sd,loehne:L});};
+    l.zusaetze=z;L[id]=l;await setStammdaten({...sd,loehne:L});}});};
   // Cahier §6 + Wortlaut 37 : le Zusatz se règle PAR CODE, dans l'app.
   const setZusatz=(code,v)=>{if(lohnSperre)return;const Z={...(sd.funktionsZusaetze||{})};
     if(v==="")delete Z[code];else Z[code]=+v;
@@ -14114,7 +14114,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
           <th className="r">{tt("Std.")}</th>
           {FUNKTIONEN.map(f=><th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
         </tr></thead>
-        <tbody>{sd.mitarbeiter.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase())).map(m=>{const L=(sd.loehne||{})[m.id]||{};
+        <tbody>{sd.mitarbeiter.filter(m=>!q||m.name.toLowerCase().includes(q.toLowerCase())).map(m=>{const L=(stammdatenHeute(sd).loehne||{})[m.id]||{};
           return(<SichtbarZeilen key={m.id} spalten={5+FUNKTIONEN.length}><tr><td className="b">{m.name}
             {/* Le barème de CE Mitarbeiter — nommé, plus caché derrière un signe. */}
             <button className="linkbtn no-print" title={tt("Funktions-Zusätze dieses Mitarbeiters einstellen")}
@@ -14139,8 +14139,8 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
                 et il ne se regle plus (Wortlaut 154). */}
             {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
             <td className="r"><TarifFeld className="inp cell lohn" disabled={!!lohnSperre} value={L.std??""}
-              placeholder="—" {...spur(`std|${m.id}`,"grundlohn_geaendert",{mitarbeiter:m.name,einheit:"EUR/h"})}
-              onChange={e=>setLohnSatz(m.id,"std",e.target.value)}/></td>
+              placeholder="—" {...beimVerlassen(()=>spur(`std|${m.id}`,"grundlohn_geaendert",{mitarbeiter:m.name,einheit:"EUR/h"}),(v)=>setLohnSatz(m.id,"std",v))}
+              /></td>{/* 17-M6 : schreibt beim Verlassen, nicht bei jedem Zeichen */}
             {/* n°133 : un champ vide HÉRITE (Grundlohn + Funktions-Zusatz) — et
                 jusqu'ici il ne disait pas de quoi. `rateFor` calcule déjà, pour
                 ce Mitarbeiter et cette fonction, le taux que la paie versera :
@@ -14185,8 +14185,8 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
               return(<td key={f} className="r"><TarifFeld className="inp cell lohn" disabled={!!lohnSperre}
                 value={L[f]??""} placeholder={erbt!=null?eurKurz(erbt):"·"}
                 title={titel}
-                {...spur(`fn|${m.id}|${f}`,"fester_stundensatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
-                onChange={e=>setLohnSatz(m.id,f,e.target.value)}/></td>);})}
+                {...beimVerlassen(()=>spur(`fn|${m.id}|${f}`,"fester_stundensatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"}),(v)=>setLohnSatz(m.id,f,v))}
+                /></td>);})}
           </tr>
           {(alleZ||zOffen===m.id)&&<tr className="lm-det"><td colSpan={5} className="fns" style={{textAlign:"right"}}>
               ± {tt("Zusätze dieses Mitarbeiters (€/h) — leer = Ausgangswert oben")}:</td>
@@ -14194,8 +14194,8 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
               // 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`.
               return(<td key={f} className="r"><TarifFeld className="inp cell lohn" disabled={!!lohnSperre}
                 value={(L.zusaetze||{})[code]??""} placeholder={String((sd.funktionsZusaetze||{})[code]??"·")}
-                {...spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"})}
-                onChange={e=>setMaZusatz(m.id,code,e.target.value)}/></td>);})}
+                {...beimVerlassen(()=>spur(`zu|${m.id}|${code}`,"funktions_zusatz_geaendert",{mitarbeiter:m.name,funktion:f,einheit:"EUR/h"}),(v)=>setMaZusatz(m.id,code,v))}
+                /></td>);})}
           </tr>}
           </SichtbarZeilen>);})}</tbody></table></div></Sec></SichtbarBlock>
     {/* R22 · A10 (03.09.2026) — la table du dessus se dessine en parcourant
