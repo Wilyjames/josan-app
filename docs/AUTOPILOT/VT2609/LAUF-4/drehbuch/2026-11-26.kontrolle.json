@@ -1093,9 +1093,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1738)",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-   "torOrt": "src/modules/antraege/repository.js:1710",
+   "torOrt": "src/modules/antraege/repository.js:1738",
    "eingabe": {
     "id": "vt2609-av-m12-vorschuss",
     "status": "abgelehnt",
@@ -1105,7 +1105,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen",
-    "quelle": "src/modules/antraege/repository.js:536"
+    "quelle": "src/modules/antraege/repository.js:557"
    },
    "lesen": [
     {
@@ -1127,7 +1127,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Eine Ablehnung braucht einen Grund — bitte die Notiz ausfüllen",
-     "quelle": "src/modules/antraege/repository.js:536",
+     "quelle": "src/modules/antraege/repository.js:557",
      "erwartung": "le code G0 dit qu'aucun motif n'est dû ; la source exige pourtant un motif pour une Ablehnung : un Vorschuss refusé sans notiz est refusé par la porte (un genehmigt sans notiz, lui, passe)"
     }
    ],
@@ -1163,9 +1163,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1738)",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-   "torOrt": "src/modules/antraege/repository.js:1710",
+   "torOrt": "src/modules/antraege/repository.js:1738",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "status": "genehmigt",
@@ -1232,7 +1232,7 @@
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1240,7 +1240,7 @@
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:476",
+     "zeile": "src/modules/antraege/repository.js:497",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1250,27 +1250,27 @@
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:466",
+     "zeile": "src/modules/antraege/repository.js:487",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même décision rejouée (genehmigt sur genehmigt) rend la décision qui fait foi : ni nouveau nom de décideur, ni nouvelle échéance, ni ligne de Verlauf, ni seconde notification",
-     "quelle": "src/modules/antraege/repository.js:476"
+     "quelle": "src/modules/antraege/repository.js:497"
     },
     {
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:556",
+     "zeile": "src/modules/antraege/repository.js:577",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "antrag_genehmigt",
-     "quelle": "src/modules/antraege/repository.js:556"
+     "quelle": "src/modules/antraege/repository.js:577"
     },
     {
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:563",
+     "zeile": "src/modules/antraege/repository.js:584",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1318,9 +1318,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1738)",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-   "torOrt": "src/modules/antraege/repository.js:1710",
+   "torOrt": "src/modules/antraege/repository.js:1738",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "status": "genehmigt",
@@ -1356,7 +1356,7 @@
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -1407,9 +1407,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1738)",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-   "torOrt": "src/modules/antraege/repository.js:1710",
+   "torOrt": "src/modules/antraege/repository.js:1738",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "status": "abgelehnt",
@@ -1428,7 +1428,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:555"
+      "clefQuelle": "src/modules/antraege/repository.js:576"
      },
      {
       "was": "état final",
@@ -1458,7 +1458,7 @@
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:555",
+     "zeile": "src/modules/antraege/repository.js:576",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "von „{von}“ direkt nach „{nach}“ ist nicht vorgesehen",
@@ -1467,7 +1467,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:555"
+      "clefQuelle": "src/modules/antraege/repository.js:576"
      },
      "endzustand": "le Vorschuss reste genehmigt par la Geschäftsführung (une décision, une échéance) ; la décision contraire du second onglet, rejouée sur l'état frais, est refusée par antragUebergangFehler (genehmigt vers abgelehnt n'existe pas)"
     }
@@ -1507,9 +1507,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1709)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.antragStellen",
-   "torOrt": "src/modules/antraege/repository.js:1709",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m08-vorschuss-0412",
     "typ": "vorschuss",
@@ -1579,9 +1579,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1709)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.antragStellen",
-   "torOrt": "src/modules/antraege/repository.js:1709",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "typ": "vorschuss",
@@ -1653,7 +1653,7 @@
      "porte": "sonstigeAntraegeRepository.antragStellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1661,7 +1661,7 @@
      "porte": "sonstigeAntraegeRepository.antragStellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:286",
+     "zeile": "src/modules/antraege/repository.js:303",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1671,27 +1671,27 @@
      "porte": "sonstigeAntraegeRepository.antragStellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:287",
+     "zeile": "src/modules/antraege/repository.js:304",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même id (retry réseau, file hors ligne), la porte rend la demande déjà déposée : pas de seconde ligne, pas de seconde cloche chez le décideur",
-     "quelle": "src/modules/antraege/repository.js:288"
+     "quelle": "src/modules/antraege/repository.js:305"
     },
     {
      "porte": "sonstigeAntraegeRepository.antragStellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:384",
+     "zeile": "src/modules/antraege/repository.js:401",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "antrag_gestellt",
-     "quelle": "src/modules/antraege/repository.js:401"
+     "quelle": "src/modules/antraege/repository.js:421"
     },
     {
      "porte": "sonstigeAntraegeRepository.antragStellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:398",
+     "zeile": "src/modules/antraege/repository.js:421",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1739,9 +1739,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1709)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.antragStellen",
-   "torOrt": "src/modules/antraege/repository.js:1709",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "typ": "vorschuss",
@@ -1783,7 +1783,7 @@
      "porte": "sonstigeAntraegeRepository.antragStellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -1834,9 +1834,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1709)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1737)",
    "tor": "sonstigeAntraegeRepository.antragStellen",
-   "torOrt": "src/modules/antraege/repository.js:1709",
+   "torOrt": "src/modules/antraege/repository.js:1737",
    "eingabe": {
     "id": "vt2609-av-m14-vorschuss",
     "typ": "vorschuss",
@@ -1859,7 +1859,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:380"
+      "clefQuelle": "src/modules/antraege/repository.js:397"
      },
      {
       "was": "état final",
@@ -1889,14 +1889,14 @@
      "porte": "sonstigeAntraegeRepository.antragStellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:380",
+     "zeile": "src/modules/antraege/repository.js:397",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:380"
+      "clefQuelle": "src/modules/antraege/repository.js:397"
      },
      "endzustand": "les deux Anträge (M01 300 € et M14 400 €) sont dans la liste, rien n'est perdu : le second, rejoué sur l'état frais, s'ajoute après le premier"
     }
@@ -1936,9 +1936,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1725)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1753)",
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
-   "torOrt": "src/modules/antraege/repository.js:1725",
+   "torOrt": "src/modules/antraege/repository.js:1753",
    "eingabe": {
     "zuweisungRef": "23.11-29.11.26:0:3:m01",
     "mitarbeiterId": "m01",
@@ -1992,7 +1992,7 @@
      "porte": "sonstigeAntraegeRepository.checkinBuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2000,7 +2000,7 @@
      "porte": "sonstigeAntraegeRepository.checkinBuchen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1538",
+     "zeile": "src/modules/antraege/repository.js:1566",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2010,21 +2010,21 @@
      "porte": "sonstigeAntraegeRepository.checkinBuchen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1538",
+     "zeile": "src/modules/antraege/repository.js:1566",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué sur la même Zuweisung (double tap, file hors ligne), le geste rend le pointage déjà écrit : une seule présence, un seul delta de note",
-     "quelle": "src/modules/antraege/repository.js:1544"
+     "quelle": "src/modules/antraege/repository.js:1572"
     },
     {
      "porte": "sonstigeAntraegeRepository.checkinBuchen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1555",
+     "zeile": "src/modules/antraege/repository.js:1583",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "checkin_gebucht",
-     "quelle": "src/modules/antraege/repository.js:1555"
+     "quelle": "src/modules/antraege/repository.js:1583"
     },
     {
      "porte": "sonstigeAntraegeRepository.checkinBuchen",
@@ -2081,9 +2081,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1725)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1753)",
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
-   "torOrt": "src/modules/antraege/repository.js:1725",
+   "torOrt": "src/modules/antraege/repository.js:1753",
    "eingabe": {
     "zuweisungRef": "23.11-29.11.26:0:3:m01",
     "mitarbeiterId": "m01",
@@ -2096,7 +2096,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1546"
+     "quelle": "src/modules/antraege/repository.js:1574"
     }
    },
    "erwartet": {
@@ -2120,7 +2120,7 @@
      "porte": "sonstigeAntraegeRepository.checkinBuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -2170,9 +2170,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1725)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1753)",
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
-   "torOrt": "src/modules/antraege/repository.js:1725",
+   "torOrt": "src/modules/antraege/repository.js:1753",
    "eingabe": {
     "zuweisungRef": "23.11-29.11.26:14:3:m14",
     "mitarbeiterId": "m14",
@@ -2189,7 +2189,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1546"
+      "clefQuelle": "src/modules/antraege/repository.js:1574"
      },
      {
       "was": "état final",
@@ -2219,14 +2219,14 @@
      "porte": "sonstigeAntraegeRepository.checkinBuchen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1546",
+     "zeile": "src/modules/antraege/repository.js:1574",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1546"
+      "clefQuelle": "src/modules/antraege/repository.js:1574"
      },
      "endzustand": "les deux pointages (M01 et M14) sont dans checkins, rien n'est perdu : le second, rejoué sur l'état frais, s'ajoute après le premier"
     }
@@ -39293,9 +39293,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1711)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1739)",
    "tor": "sonstigeAntraegeRepository.antragLoeschen",
-   "torOrt": "src/modules/antraege/repository.js:1711",
+   "torOrt": "src/modules/antraege/repository.js:1739",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "",
@@ -39311,7 +39311,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/antraege/repository.js:1205"
+    "quelle": "src/modules/antraege/repository.js:1236"
    },
    "lesen": [
     {
@@ -39329,11 +39329,11 @@
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1205",
+     "zeile": "src/modules/antraege/repository.js:1236",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/antraege/repository.js:1205"
+     "quelle": "src/modules/antraege/repository.js:1236"
     }
    ],
    "deckt": [
@@ -39361,9 +39361,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1711)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1739)",
    "tor": "sonstigeAntraegeRepository.antragLoeschen",
-   "torOrt": "src/modules/antraege/repository.js:1711",
+   "torOrt": "src/modules/antraege/repository.js:1739",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : le dépôt de 300 € est retiré, l'Antrag va à la corbeille",
@@ -39423,7 +39423,7 @@
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -39431,7 +39431,7 @@
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1205",
+     "zeile": "src/modules/antraege/repository.js:1236",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -39441,27 +39441,27 @@
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1196",
+     "zeile": "src/modules/antraege/repository.js:1227",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répétée sur un Antrag déjà à la corbeille, la porte rend { id, geloescht: true, schon: true } sans écrire (ni version, ni Verlauf, ni cloche)",
-     "quelle": "src/modules/antraege/repository.js:1200"
+     "quelle": "src/modules/antraege/repository.js:1231"
     },
     {
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1213",
+     "zeile": "src/modules/antraege/repository.js:1244",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "antrag_geloescht",
-     "quelle": "src/modules/antraege/repository.js:1213"
+     "quelle": "src/modules/antraege/repository.js:1244"
     },
     {
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1240",
+     "zeile": "src/modules/antraege/repository.js:1268",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -39526,9 +39526,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1711)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1739)",
    "tor": "sonstigeAntraegeRepository.antragLoeschen",
-   "torOrt": "src/modules/antraege/repository.js:1711",
+   "torOrt": "src/modules/antraege/repository.js:1739",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : le dépôt de 300 € est retiré, l'Antrag va à la corbeille",
@@ -39562,7 +39562,7 @@
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -39606,9 +39606,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1711)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1739)",
    "tor": "sonstigeAntraegeRepository.antragLoeschen",
-   "torOrt": "src/modules/antraege/repository.js:1711",
+   "torOrt": "src/modules/antraege/repository.js:1739",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : second onglet, même suppression",
@@ -39623,7 +39623,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1207"
+      "clefQuelle": "src/modules/antraege/repository.js:1238"
      },
      {
       "was": "état final",
@@ -39653,14 +39653,14 @@
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1207",
+     "zeile": "src/modules/antraege/repository.js:1238",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1207"
+      "clefQuelle": "src/modules/antraege/repository.js:1238"
      },
      "endzustand": "l'Antrag est à la corbeille une seule fois (une deletedAt, un loeschGrund, celui du premier onglet) ; la seconde, rejouée sur l'état frais, trouve la pièce déjà partie et rend schon: true"
     }
@@ -39693,9 +39693,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1729)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1757)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/antraege/repository.js:1729",
+   "torOrt": "src/modules/antraege/repository.js:1757",
    "eingabe": {
     "checkinId": "{checkinId de M01, rendu par checkinBuchen}",
     "amNeu": "2026-11-26T11:50:00.000Z",
@@ -39707,7 +39707,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Korrektur braucht einen Grund — bitte die Notiz ausfüllen",
-    "quelle": "src/modules/antraege/repository.js:1609"
+    "quelle": "src/modules/antraege/repository.js:1637"
    },
    "lesen": [
     {
@@ -39725,11 +39725,11 @@
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1608",
+     "zeile": "src/modules/antraege/repository.js:1636",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Korrektur braucht einen Grund — bitte die Notiz ausfüllen",
-     "quelle": "src/modules/antraege/repository.js:1609"
+     "quelle": "src/modules/antraege/repository.js:1637"
     }
    ],
    "deckt": [
@@ -39760,9 +39760,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1729)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1757)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/antraege/repository.js:1729",
+   "torOrt": "src/modules/antraege/repository.js:1757",
    "eingabe": {
     "checkinId": "{checkinId de M01, rendu par checkinBuchen}",
     "amNeu": "2026-11-26T11:50:00.000Z",
@@ -39818,7 +39818,7 @@
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -39826,7 +39826,7 @@
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1632",
+     "zeile": "src/modules/antraege/repository.js:1660",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -39836,27 +39836,27 @@
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1614",
+     "zeile": "src/modules/antraege/repository.js:1642",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec la même heure, la porte rend le pointage sans rien écrire : ni correction de plus, ni ligne de Verlauf, ni cloche, ni point de note",
-     "quelle": "src/modules/antraege/repository.js:1641"
+     "quelle": "src/modules/antraege/repository.js:1669"
     },
     {
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1672",
+     "zeile": "src/modules/antraege/repository.js:1700",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "checkin_korrigiert",
-     "quelle": "src/modules/antraege/repository.js:1672"
+     "quelle": "src/modules/antraege/repository.js:1700"
     },
     {
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1679",
+     "zeile": "src/modules/antraege/repository.js:1707",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -39922,9 +39922,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1729)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1757)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/antraege/repository.js:1729",
+   "torOrt": "src/modules/antraege/repository.js:1757",
    "eingabe": {
     "checkinId": "{checkinId de M01, rendu par checkinBuchen}",
     "amNeu": "2026-11-26T11:50:00.000Z",
@@ -39939,7 +39939,7 @@
      "filter": {
       "key": "eq.state:sonstige_antraege"
      },
-     "quelle": "src/modules/antraege/repository.js:1649"
+     "quelle": "src/modules/antraege/repository.js:1677"
     }
    },
    "erwartet": {
@@ -39963,7 +39963,7 @@
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -40008,9 +40008,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1729)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinKorrigieren (src/modules/antraege/repository.js:1757)",
    "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
-   "torOrt": "src/modules/antraege/repository.js:1729",
+   "torOrt": "src/modules/antraege/repository.js:1757",
    "eingabe": {
     "checkinId": "{checkinId de M01, rendu par checkinBuchen}",
     "amNeu": "2026-11-26T11:55:00.000Z",
@@ -40029,7 +40029,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1649"
+      "clefQuelle": "src/modules/antraege/repository.js:1677"
      },
      {
       "was": "état final",
@@ -40059,14 +40059,14 @@
      "porte": "sonstigeAntraegeRepository.checkinKorrigieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1649",
+     "zeile": "src/modules/antraege/repository.js:1677",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1649"
+      "clefQuelle": "src/modules/antraege/repository.js:1677"
      },
      "endzustand": "le pointage porte les deux corrections dans korrekturen (la première n'est pas perdue), am vaut la seconde heure ; la seconde est rejouée sur l'état frais et la note suit la dernière"
     }
@@ -40100,9 +40100,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1719)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1747)",
    "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1719",
+   "torOrt": "src/modules/antraege/repository.js:1747",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "",
@@ -40120,7 +40120,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen",
-    "quelle": "src/modules/antraege/repository.js:929"
+    "quelle": "src/modules/antraege/repository.js:958"
    },
    "lesen": [
     {
@@ -40138,11 +40138,11 @@
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:928",
+     "zeile": "src/modules/antraege/repository.js:957",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen",
-     "quelle": "src/modules/antraege/repository.js:929"
+     "quelle": "src/modules/antraege/repository.js:958"
     }
    ],
    "deckt": [
@@ -40170,9 +40170,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1719)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1747)",
    "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1719",
+   "torOrt": "src/modules/antraege/repository.js:1747",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'accord de 300 € est repris, l'Antrag repasse en Prüfung",
@@ -40234,7 +40234,7 @@
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -40242,14 +40242,14 @@
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:927",
+     "zeile": "src/modules/antraege/repository.js:956",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "nur eine genehmigte Entscheidung wird zurückgenommen",
-      "quelle": "src/modules/antraege/repository.js:938"
+      "quelle": "src/modules/antraege/repository.js:967"
      },
      "gelesen": "une seule reprise : une seule ligne antrag_genehmigung_zurueckgenommen, une seule cloche chez M01 ; le second appel trouve l'Antrag déjà en pruefung"
     },
@@ -40257,27 +40257,27 @@
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:924",
+     "zeile": "src/modules/antraege/repository.js:953",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un Antrag déjà repassé en Prüfung, la porte refuse : ni second motif de reprise, ni seconde ligne de Verlauf, ni seconde cloche",
-     "quelle": "src/modules/antraege/repository.js:938"
+     "quelle": "src/modules/antraege/repository.js:967"
     },
     {
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:945",
+     "zeile": "src/modules/antraege/repository.js:974",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "antrag_genehmigung_zurueckgenommen",
-     "quelle": "src/modules/antraege/repository.js:945"
+     "quelle": "src/modules/antraege/repository.js:974"
     },
     {
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:958",
+     "zeile": "src/modules/antraege/repository.js:988",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -40333,9 +40333,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1719)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1747)",
    "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1719",
+   "torOrt": "src/modules/antraege/repository.js:1747",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'accord de 300 € est repris, l'Antrag repasse en Prüfung",
@@ -40371,7 +40371,7 @@
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -40415,9 +40415,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1719)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1747)",
    "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
-   "torOrt": "src/modules/antraege/repository.js:1719",
+   "torOrt": "src/modules/antraege/repository.js:1747",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : second onglet, même reprise",
@@ -40430,13 +40430,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "nur eine genehmigte Entscheidung wird zurückgenommen",
-    "quelle": "src/modules/antraege/repository.js:938",
+    "quelle": "src/modules/antraege/repository.js:967",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:944"
+      "clefQuelle": "src/modules/antraege/repository.js:973"
      },
      {
       "was": "état final",
@@ -40466,16 +40466,16 @@
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:944",
+     "zeile": "src/modules/antraege/repository.js:973",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "nur eine genehmigte Entscheidung wird zurückgenommen",
-     "quelle": "src/modules/antraege/repository.js:938",
+     "quelle": "src/modules/antraege/repository.js:967",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:944"
+      "clefQuelle": "src/modules/antraege/repository.js:973"
      },
      "endzustand": "l'Antrag est repassé en pruefung une seule fois (ruecknahmeVon gf, son motif) ; la seconde, rejouée sur l'état frais, voit une décision qui n'est plus genehmigt"
     }
@@ -40508,9 +40508,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1723)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1751)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "torOrt": "src/modules/antraege/repository.js:1723",
+   "torOrt": "src/modules/antraege/repository.js:1751",
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "akteur": "einsatzleiter",
@@ -40585,7 +40585,7 @@
      "porte": "sonstigeAntraegeRepository.tauschZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -40593,7 +40593,7 @@
      "porte": "sonstigeAntraegeRepository.tauschZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1012",
+     "zeile": "src/modules/antraege/repository.js:1042",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -40603,27 +40603,27 @@
      "porte": "sonstigeAntraegeRepository.tauschZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1010",
+     "zeile": "src/modules/antraege/repository.js:1040",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejoué sur un Tausch déjà entfallen (le sien ou celui d'une Schicht stornierte), le retrait ne réécrit rien et ne sonne pas deux fois",
-     "quelle": "src/modules/antraege/repository.js:1017"
+     "quelle": "src/modules/antraege/repository.js:1047"
     },
     {
      "porte": "sonstigeAntraegeRepository.tauschZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1037",
+     "zeile": "src/modules/antraege/repository.js:1067",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "antrag_entfallen",
-     "quelle": "src/modules/antraege/repository.js:1037"
+     "quelle": "src/modules/antraege/repository.js:1067"
     },
     {
      "porte": "sonstigeAntraegeRepository.tauschZurueckziehen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1043",
+     "zeile": "src/modules/antraege/repository.js:1073",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -52862,7 +52862,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die Einsatzleitung korrigiert einen Check-in",
-    "quelle": "src/modules/antraege/repository.js:1607"
+    "quelle": "src/modules/antraege/repository.js:1635"
    },
    "lesen": [],
    "kontrollen": [
@@ -52877,7 +52877,7 @@
      "bedeutung": "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
      "ergebnis": "refus",
      "motif": "Nur die Einsatzleitung korrigiert einen Check-in",
-     "quelle": "src/modules/antraege/repository.js:1607",
+     "quelle": "src/modules/antraege/repository.js:1635",
      "erwartung": "W0 : Petra Sommer (verwaltung), qui a le droit Anträge mais pas le droit Durchführung, tente de corriger le check-in : checkinKorrigieren la refuse et la proposition de m09 reste",
      "ueber": "sonstigeAntraegeRepository.checkinKorrigieren"
     }
@@ -58047,9 +58047,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1713)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1741)",
    "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
-   "torOrt": "src/modules/antraege/repository.js:1713",
+   "torOrt": "src/modules/antraege/repository.js:1741",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "",
@@ -58085,7 +58085,7 @@
      "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1262",
+     "zeile": "src/modules/antraege/repository.js:1290",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -58117,9 +58117,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1713)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1741)",
    "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
-   "torOrt": "src/modules/antraege/repository.js:1713",
+   "torOrt": "src/modules/antraege/repository.js:1741",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'Antrag supprimé revient de la corbeille",
@@ -58181,7 +58181,7 @@
      "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -58189,14 +58189,14 @@
      "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1259",
+     "zeile": "src/modules/antraege/repository.js:1287",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Antrag liegt nicht im Papierkorb",
-      "quelle": "src/modules/antraege/repository.js:1259"
+      "quelle": "src/modules/antraege/repository.js:1287"
      },
      "gelesen": "un seul retour : une seule ligne antrag_wiederhergestellt, une seule cloche chez M01, l'Antrag n'est qu'une fois dans la liste ; le second appel trouve la pièce déjà revenue"
     },
@@ -58204,27 +58204,27 @@
      "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1257",
+     "zeile": "src/modules/antraege/repository.js:1285",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un Antrag qui n'est plus à la corbeille, la porte refuse : aucune seconde ligne, aucune seconde cloche, la pièce n'est pas réécrite",
-     "quelle": "src/modules/antraege/repository.js:1259"
+     "quelle": "src/modules/antraege/repository.js:1287"
     },
     {
      "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1301",
+     "zeile": "src/modules/antraege/repository.js:1329",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "antrag_wiederhergestellt",
-     "quelle": "src/modules/antraege/repository.js:1301"
+     "quelle": "src/modules/antraege/repository.js:1329"
     },
     {
      "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1305",
+     "zeile": "src/modules/antraege/repository.js:1333",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -58280,9 +58280,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1713)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1741)",
    "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
-   "torOrt": "src/modules/antraege/repository.js:1713",
+   "torOrt": "src/modules/antraege/repository.js:1741",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'Antrag supprimé revient de la corbeille",
@@ -58318,7 +58318,7 @@
      "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1766",
+     "zeile": "src/modules/antraege/repository.js:1794",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
@@ -58362,9 +58362,9 @@
     "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1713)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1741)",
    "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
-   "torOrt": "src/modules/antraege/repository.js:1713",
+   "torOrt": "src/modules/antraege/repository.js:1741",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : second onglet, même retour",
@@ -58377,13 +58377,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Antrag liegt nicht im Papierkorb",
-    "quelle": "src/modules/antraege/repository.js:1259",
+    "quelle": "src/modules/antraege/repository.js:1287",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:sonstige_antraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/antraege/repository.js:1299"
+      "clefQuelle": "src/modules/antraege/repository.js:1327"
      },
      {
       "was": "état final",
@@ -58413,16 +58413,16 @@
      "porte": "sonstigeAntraegeRepository.antragWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1299",
+     "zeile": "src/modules/antraege/repository.js:1327",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Antrag liegt nicht im Papierkorb",
-     "quelle": "src/modules/antraege/repository.js:1259",
+     "quelle": "src/modules/antraege/repository.js:1287",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:sonstige_antraege",
-      "clefQuelle": "src/modules/antraege/repository.js:1299"
+      "clefQuelle": "src/modules/antraege/repository.js:1327"
      },
      "endzustand": "l'Antrag est revenu une seule fois (wiederhergestelltVon gf, son motif) ; la seconde, rejouée sur l'état frais, voit la pièce déjà hors de la corbeille"
     }
@@ -62905,9 +62905,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1710)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1738)",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-   "torOrt": "src/modules/antraege/repository.js:1710",
+   "torOrt": "src/modules/antraege/repository.js:1738",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
     "status": "genehmigt",
