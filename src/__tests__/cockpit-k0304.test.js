@@ -18,6 +18,8 @@ import { baustellenVorschlaegeFuerProjekt } from "../modules/projekte/logic.js";
 import { ansichtenVon, ALLE_PROFILE, metierAnsicht, darfSchreiben } from "../lib/roles.js";
 import { rechnungAbgleich as wochenAbgleich } from "../modules/ln/rechnung.js";
 import { tankbelegDateien, tankbelegeProKasten } from "../modules/ln/management.js";
+import { MA_REITER } from "../ma/maSchale.js";
+import { ENTSCHEIDUNG_REGELN, IMPAKT } from "../lib/entscheidungen.js";
 import { VERLAUF_CSV_KOPF } from "../modules/verlauf/csv.js";
 
 const BAU = "TEST-COCKPIT Musterstrecke Nord";
@@ -209,5 +211,37 @@ describe("K0304.20 — die gebuchte Materialbewegung bleibt, die Reservierung f�
     expect(nach.zeilen[0].reserviert).toBeNull();
     expect(nach.zeilen[0].widerrufen).toMatchObject({ menge: 8, grund: "Schicht storniert" });
     expect(nach.zeilen[0].ausgegeben).toBe(8);
+  });
+});
+
+describe("K0304.4 — Mitarbeiter: eigene Einsätze, Unterlagen, Stunden, Anträge, Nachrichten", () => {
+  it("die MA-App hat je einen Reiter für Plan, Stunden, Anträge, Chat und Profil", () => {
+    const ids = MA_REITER.map(([id]) => id);
+    for (const r of ["plan", "stunden", "antr", "chat", "profil"]) expect(ids).toContain(r);
+  });
+});
+
+describe("K0304.6 — Einsatzleitung und GF sehen offene Entscheidungen, Engpässe, Risiken", () => {
+  it("die Entscheidungsregeln decken Sicherheit, Geld und Termin ab und haben Regeln für Einsatzleitung und GF", () => {
+    expect([...IMPAKT].sort()).toEqual(["geld", "sicherheit", "termin"]);
+    const besitzer = new Set(ENTSCHEIDUNG_REGELN.map((r) => r.besitzer));
+    expect(besitzer.has("einsatzleiter")).toBe(true);
+    expect(besitzer.has("chefin")).toBe(true);
+    expect(ENTSCHEIDUNG_REGELN.every((r) => r.text && r.besitzer)).toBe(true);
+  });
+});
+
+describe("K0304.14 / K0304.15 — Mitarbeiter-Unterlagen und Belege hängen an ihrem Objekt", () => {
+  it("die Verwaltung erreicht Stammdaten, Dokumente und Schulungen; der Fuhrpark seine Fahrzeugakten", () => {
+    for (const v of ["stamm", "dokumente", "schulungen"]) expect(ansichtenVon("verwaltung")).toContain(v);
+    for (const v of ["fzliste", "fzprotokoll", "fzwartung"]) expect(ansichtenVon("fuhrpark")).toContain(v);
+  });
+  it("der Tankbeleg kennt seine Kraftstoffanfrage und deren Mitarbeiter", () => {
+    const [d] = tankbelegDateien({
+      anfragen: [{ id: "a1", maId: "m1", zielAdresse: "TEST-COCKPIT Ziel" }],
+      transaktionen: [{ id: "t1", anfrageId: "a1" }],
+      belege: [{ id: "bel1", dateiId: "f1", transaktionId: "t1", belegBetrag: 10 }],
+    }, { mitarbeiter: [{ id: "m1", name: "TEST-COCKPIT Person A" }] });
+    expect(d).toMatchObject({ belegId: "bel1", maName: "TEST-COCKPIT Person A", fahrt: "TEST-COCKPIT Ziel" });
   });
 });
