@@ -26,7 +26,8 @@
 //      les autres sont dans l'archive AVEC LEUR TEXTE À L'OCTET ;
 //   ⑥ la chaîne reste LISIBLE EN ENTIER après le passage (clé + archive), et
 //      le client la recompose sans trou ni doublon ;
-//   ⑦ le RETOUR est byte-gleich, et il range l'archive derrière lui ;
+//   ⑦ le RETOUR est byte-gleich, et il range l'archive derrière lui, y
+//      compris sur du texte qui se recopie mal (⑦bis) ;
 //   ⑧ le retour REFUSE quand quelqu'un a écrit après le passage : il
 //      n'efface pas le travail d'un autre ;
 //   ⑨ les DROITS : `authenticated` ne peut pas faire le passage, la table de
@@ -347,6 +348,58 @@ describe("⑦ et ⑧ le retour", () => {
     expect((await eins(kopf, `select public.dokumente_vorversionen_rueckweg($1, 'lauf-eins') as r`, [KEY])).r.grund).toBe("schon_zurueckgenommen");
     expect((await eins(kopf, `select public.dokumente_vorversionen_rueckweg($1, 'gibt-es-nicht') as r`, [KEY])).r.grund).toBe("lauf_unbekannt");
   });
+});
+
+describe("⑦bis L'OCTET TIENT SUR DU TEXTE DIFFICILE", () => {
+  // JE NE LAISSE PAS CETTE QUESTION AU PRÜFER. Toute la promesse du retour est
+  // « byte-gleich », et elle passe par deux recopies de TEXTE. Du texte
+  // ordinaire ne prouve rien là : il faut ce qui se recopie mal — hors ASCII,
+  // guillemets et antislashs échappés, saut de ligne dans une chaîne, échappée
+  // \u, séparateurs de ligne Unicode.
+  const schwer = [
+    { id: "s-v1", wurzel: "s", version: 1, vorlage: "p", zustand: "Entwurf",
+      felder: { a: { wert: "Grüße aus Köln — ÄÖÜäöüß, €, »guillemets«, 中文, عربى, 🧱🏗️" } } },
+    { id: "s-v2", wurzel: "s", vorgaenger: "s-v1", version: 2, vorlage: "p", zustand: "Entwurf",
+      felder: { a: { wert: 'Anführungszeichen " und Antislash \\ und \\" beides' },
+                b: { wert: "Zeile 1\nZeile 2\tTab\rCR" },
+                c: { wert: "Steuerzeichen \u001f und \u2028\u2029 und \u00ad" } } },
+    { id: "s-v3", wurzel: "s", vorgaenger: "s-v2", version: 3, vorlage: "p", zustand: "Entwurf",
+      felder: { a: { wert: "x" } } },
+  ];
+  const TXT = JSON.stringify(schwer);
+  const DKEY = "demo:state:dokumente";
+  const legen = (t) => q(kopf, `insert into public.app_state (key, value, version) values ($1, $2, 1)
+                                on conflict (key) do update set value = excluded.value, version = 1`, [DKEY, t]);
+
+  it("un monde de caractères difficiles sort et revient à l'octet", async () => {
+    await legen(TXT);
+    const p = await q(kopf, "select id, haltegrund from public.dokumente_vorversionen_plan_text($1) order by id", [TXT]);
+    expect(p.map((x) => [x.id, x.haltegrund])).toEqual([["s-v1", null], ["s-v2", null], ["s-v3", "geltend"]]);
+
+    const r = (await eins(kopf, `select public.dokumente_vorversionen_auslagern($1, 1, 2, 'lauf-schwer') as r`, [DKEY])).r;
+    expect(r.ok).toBe(true);
+    expect(Number(r.ausgelagert)).toBe(2);
+    for (const id of ["s-v1", "s-v2"]) {
+      const a = await eins(kopf, "select daten_text from public.dokumente_versionen where key = $1 and id = $2", [DKEY, id]);
+      expect(a.daten_text, `archive ${id}`).toBe(JSON.stringify(schwer.find((x) => x.id === id)));
+    }
+    // La fiche qui RESTE n'a pas été relue par jsonb au passage.
+    const bleibt = JSON.parse((await eins(kopf, "select value from public.app_state where key = $1", [DKEY])).value);
+    expect(bleibt.length).toBe(1);
+    expect(JSON.stringify(bleibt[0])).toBe(JSON.stringify(schwer[2]));
+    // La chaîne se lit entière, archive comprise.
+    const k = (await eins(kopf, `select public.dokumente_versionen_lesen('s', true) as r`)).r;
+    expect([Number(k.im_kv), Number(k.im_archiv), Number(k.unlesbar)]).toEqual([1, 2, 0]);
+    expect(ketteVereinen([], k.kette).map((d) => d.version)).toEqual([1, 2, 3]);
+
+    const z = (await eins(kopf, `select public.dokumente_vorversionen_rueckweg($1, 'lauf-schwer') as r`, [DKEY])).r;
+    expect(z.ok).toBe(true);
+    expect(z.byte_gleich).toBe(true);
+    expect((await eins(kopf, "select value from public.app_state where key = $1", [DKEY])).value,
+      "la clé est le texte de départ, octet pour octet").toBe(TXT);
+    await q(kopf, "delete from public.dokumente_versionen where key = $1", [DKEY]);
+  });
+
 });
 
 describe("⑨ les droits", () => {

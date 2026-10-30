@@ -82,7 +82,7 @@
 -- Rejouable : create table if not exists, create or replace, grants idempotents.
 -- ROLLBACK :
 --   drop function if exists public.dokument_version_archivieren(text, text, bigint);
---   drop function if exists public.dokumente_versionen_lesen(text, boolean);
+--   drop function if exists public.dokumente_versionen_lesen(text, boolean);   -- (rend json)
 --   drop function if exists public.dokumente_vorversionen_rueckweg(text, text, bigint);
 --   drop function if exists public.dokumente_vorversionen_auslagern(text, bigint, integer, text);
 --   drop function if exists public.dokumente_vorversionen_vorschau(text);
@@ -90,6 +90,7 @@
 --   drop function if exists public.dokumente_vorversionen_plan_text(text);
 --   drop function if exists public.dokumente_versionen_ts(text);
 --   drop function if exists public.dokumente_archiv_grund();
+--   drop function if exists public.dokumente_versionen_etwas(json);
 --   delete from public.tabellen_klassen where tabelle in ('dokumente_versionen','dokumente_auslagerung_laeufe');
 --   drop table if exists public.dokumente_versionen;
 --   drop table if exists public.dokumente_auslagerung_laeufe;
@@ -174,6 +175,43 @@ alter table public.dokumente_auslagerung_laeufe enable row level security;
 --     existante sort du mandat (« bestehende bleiben unberührt »). Celle-ci
 --     est à moi, elle ne lit aucune table, et elle fait la même chose.
 -- ---------------------------------------------------------------------------
+-- ---------------------------------------------------------------------------
+--  ②ter « IL Y A QUELQUE CHOSE LÀ » — ET SURTOUT : PAS DE jsonb DANS LA RÈGLE.
+--
+--  MESURÉ AU BANC (⑦bis) : `'{"a":"\u0000"}'::json::jsonb` lève
+--  « unsupported Unicode escape sequence ». `jsonb` ne peut pas porter un
+--  octet nul ; `json`, qui garde le TEXTE, le porte sans broncher. Une seule
+--  fiche de `state:dokumente` contenant `\u0000` quelque part dans une chaîne
+--  — du texte collé, un import, une OCR — aurait donc fait MOURIR la vue
+--  d'avant, le passage ET la porte du client, avec un message que personne
+--  n'aurait relié à sa cause.
+--
+--  Toute la règle travaille donc en `json`. Le seul besoin qu'on avait de
+--  `jsonb` était de comparer une valeur à `'null'`, `'[]'` et `'{}'` — `json`
+--  n'a pas d'égalité. Cette fonction le remplace, et elle dit exactement ce
+--  que dit `versionenArchiv.js#etwas` côté client : ni absent, ni nul, ni une
+--  liste vide, ni un objet vide, ni une chaîne vide, ni `false`.
+-- ---------------------------------------------------------------------------
+create or replace function public.dokumente_versionen_etwas(p json)
+returns boolean
+language sql
+immutable
+as $$
+  select case
+    when p is null then false
+    when json_typeof(p) = 'null'   then false
+    when json_typeof(p) = 'array'  then json_array_length(p) > 0
+    when json_typeof(p) = 'object' then exists (select 1 from json_object_keys(p))
+    when json_typeof(p) = 'string' then coalesce(btrim(p #>> '{}'), '') <> ''
+    when json_typeof(p) = 'boolean' then (p #>> '{}') = 'true'
+    else true
+  end
+$$;
+revoke all on function public.dokumente_versionen_etwas(json) from public, anon;
+grant execute on function public.dokumente_versionen_etwas(json) to authenticated, service_role;
+comment on function public.dokumente_versionen_etwas(json) is
+  'DOK-SCHLANK A : "da ist etwas" -- weder fehlend noch null noch leere Liste noch leeres Objekt noch leerer Text noch false. Auf json, NICHT jsonb: jsonb kann kein \u0000 tragen und wuerfe bei einer einzigen solchen Fiche die ganze Regel um (Bank 7bis). Gleiche Lesart wie versionenArchiv.js#etwas.';
+
 -- Le motif que les deux portes posent pour le Papierkorb. UNE phrase, à UN
 -- endroit : deux formulations pour le même fait rendraient la corbeille
 -- illisible (« retiré » ici, « ausgelagert » là, pour la même chose).
@@ -216,23 +254,35 @@ language sql
 immutable
 as $$
   with roh as (
-    select s.e as e, s.o as pos
+    -- `json_typeof` et `::text` sont les DEUX seules choses qu'on peut faire à
+    -- une fiche avant de savoir si elle est lisible (voir `geteilt`).
+    select s.e as e, s.o as pos, s.e::text as daten_text
       from json_array_elements(coalesce(nullif(btrim(coalesce(p_text, '')), ''), '[]')::json)
            with ordinality s(e, o)
      where json_typeof(s.e) = 'object'
   ),
-  norm as (
-    select r.pos, r.e::text as daten_text, (r.e::text)::jsonb as j from roh r
+  geteilt as (
+    -- UNE FICHE AVEC `\u0000` NE SE LAISSE PAS TOUCHER. MESURÉ (banc ⑦bis) :
+    -- sur une valeur dont le texte porte `\u0000` n'importe où dans un
+    -- sous-arbre, TOUT opérateur json lève « unsupported Unicode escape
+    -- sequence » — `->`, `->>`, `json_object_keys`, `::jsonb`, et même
+    -- `->> 'id'`, dont la valeur extraite est pourtant propre. Postgres
+    -- dés-échappe la valeur entière, et un octet nul n'existe pas dans `text`.
+    -- On la classe donc sur son TEXTE, avant de poser la main sur du json.
+    -- Elle RESTE dans la clé et elle est NOMMÉE (`unlesbar`) : le passage
+    -- refuse plutôt que de mourir au milieu avec un message que personne ne
+    -- relierait à sa cause.
+    select r.*, position('\u0000' in r.daten_text) > 0 as unlesbar from roh r
   ),
   f as (
-    select n.pos, n.daten_text, n.j,
-           n.j ->> 'id'                                          as id,
-           coalesce(nullif(n.j ->> 'wurzel', ''), n.j ->> 'id')  as wurzel,
-           coalesce((n.j ->> 'version')::int, 1)                 as version,
-           coalesce(nullif(n.j ->> 'zustand', ''), 'Entwurf')    as zustand,
-           coalesce(n.j ->> 'erstelltAm', '')                    as erstellt_am
-      from norm n
-     where coalesce(n.j ->> 'id', '') <> ''
+    select g.pos, g.daten_text, g.e as j,
+           g.e ->> 'id'                                          as id,
+           coalesce(nullif(g.e ->> 'wurzel', ''), g.e ->> 'id')  as wurzel,
+           coalesce((g.e ->> 'version')::int, 1)                 as version,
+           coalesce(nullif(g.e ->> 'zustand', ''), 'Entwurf')    as zustand,
+           coalesce(g.e ->> 'erstelltAm', '')                    as erstellt_am
+      from geteilt g
+     where not g.unlesbar and coalesce(g.e ->> 'id', '') <> ''
   ),
   lebend as (
     -- « ni archivée ni refusée » : la même liste que objekt.js#geltendeFassung
@@ -260,13 +310,13 @@ as $$
            -- La version qui fait foi ne part JAMAIS.
            when u.ist_geltend then 'geltend'
            -- Une signature est le fait de quelqu'un : elle tient sa version ici.
-           when coalesce(u.j -> 'unterschriften', 'null'::jsonb) not in ('null'::jsonb, '[]'::jsonb) then 'unterschrift'
+           when public.dokumente_versionen_etwas(u.j -> 'unterschriften') then 'unterschrift'
            -- « ohne Ausgang » : rien de ce qui est sorti ou revenu ne part.
-           when coalesce(u.j -> 'rueckgabe',    'null'::jsonb) not in ('null'::jsonb, '{}'::jsonb) then 'rueckgabe'
-           when coalesce(u.j -> 'ausgabe',      'null'::jsonb) not in ('null'::jsonb, '{}'::jsonb) then 'ausgabe'
-           when coalesce(u.j -> 'verteilt',     'null'::jsonb) not in ('null'::jsonb, '{}'::jsonb) then 'verteilt'
-           when coalesce(u.j -> 'umlauf',       'null'::jsonb) not in ('null'::jsonb, '[]'::jsonb, '{}'::jsonb) then 'umlauf'
-           when coalesce(u.j -> 'rueckmeldung', 'null'::jsonb) not in ('null'::jsonb, '{}'::jsonb) then 'rueckmeldung'
+           when public.dokumente_versionen_etwas(u.j -> 'rueckgabe')    then 'rueckgabe'
+           when public.dokumente_versionen_etwas(u.j -> 'ausgabe')      then 'ausgabe'
+           when public.dokumente_versionen_etwas(u.j -> 'verteilt')     then 'verteilt'
+           when public.dokumente_versionen_etwas(u.j -> 'umlauf')       then 'umlauf'
+           when public.dokumente_versionen_etwas(u.j -> 'rueckmeldung') then 'rueckmeldung'
            -- …et l'état seul suffit à dire qu'elle a quitté la maison.
            when u.zustand in ('gesendet', 'zurück erhalten', 'unterschrieben') then 'zustand:' || u.zustand
            else null
@@ -274,7 +324,15 @@ as $$
          octet_length(u.daten_text) as bytes,
          u.daten_text
     from urteil u
-   order by u.wurzel, u.version, u.pos
+  union all
+  -- Les illisibles, nommées et comptées. `id` est NULL parce qu'on ne peut
+  -- même pas le lire ; `geltend` est false parce qu'on ne sait pas, et « je ne
+  -- sais pas » ne doit pas se lire comme « elle peut partir ».
+  select null::text, null::text, null::integer, null::text,
+         false, 'unlesbar', octet_length(g.daten_text), g.daten_text
+    from geteilt g
+   where g.unlesbar
+  order by 2, 3, 1
 $$;
 revoke all on function public.dokumente_vorversionen_plan_text(text) from public, anon;
 grant execute on function public.dokumente_vorversionen_plan_text(text) to authenticated, service_role;
@@ -360,6 +418,7 @@ declare
   v_ver    bigint;
   v_n_alt  int;
   v_n_weg  int;
+  v_n_bad  int;
   v_b_alt  bigint;
   v_b_neu  bigint;
   v_lauf   text := nullif(btrim(coalesce(p_lauf, '')), '');
@@ -396,6 +455,19 @@ begin
   v_b_alt := octet_length(v_alt);   -- la taille de la CLÉ, comme `bytes_nachher` plus bas
   select count(*) into v_n_weg from _dok_plan where haltegrund is null;
 
+  -- LA GARDE DE L'ILLISIBLE. Une fiche dont le texte porte `\u0000` ne se
+  -- laisse toucher par aucun opérateur json (voir `dokumente_vorversionen_plan_text`) :
+  -- on ne peut ni lire son id, ni la recoudre par id, ni la rendre au client.
+  -- Le passage REFUSE, en le disant, et ne change rien — plutôt que de mourir
+  -- au milieu de la transaction sur un message illisible. Rien n'est perdu :
+  -- la clé reste telle quelle, et la fiche avec.
+  select count(*) into v_n_bad from _dok_plan where haltegrund = 'unlesbar';
+  if v_n_bad > 0 then
+    return jsonb_build_object('ok', false, 'grund', 'unlesbare_fiche',
+      'unlesbar', v_n_bad, 'gesamt', v_n_alt,
+      'hinweis', 'Eine Fiche traegt \u0000 in ihrem Text. Kein json-Operator kann sie anfassen; der Lauf aendert nichts.');
+  end if;
+
   -- LA GARDE DU NOMBRE. Un écart arrête tout, et rien n'a encore changé.
   if p_erwartet is not null and p_erwartet <> v_n_weg then
     return jsonb_build_object('ok', false, 'grund', 'abweichung',
@@ -415,10 +487,10 @@ begin
   insert into public.dokumente_versionen as t
     (key, id, wurzel, vorgaenger, version, vorlage, akte, zustand,
      erstellt_am, geaendert_am, daten_text, kv_version, lauf)
-  select p_key, p.id, p.wurzel, (p.daten_text::jsonb) ->> 'vorgaenger', p.version,
-         (p.daten_text::jsonb) ->> 'vorlage', (p.daten_text::jsonb) ->> 'akte', p.zustand,
-         public.dokumente_versionen_ts((p.daten_text::jsonb) ->> 'erstelltAm'),
-         public.dokumente_versionen_ts((p.daten_text::jsonb) ->> 'geaendertAm'),
+  select p_key, p.id, p.wurzel, (p.daten_text::json) ->> 'vorgaenger', p.version,
+         (p.daten_text::json) ->> 'vorlage', (p.daten_text::json) ->> 'akte', p.zustand,
+         public.dokumente_versionen_ts((p.daten_text::json) ->> 'erstelltAm'),
+         public.dokumente_versionen_ts((p.daten_text::json) ->> 'geaendertAm'),
          p.daten_text, p_version, v_lauf
     from _dok_plan p
    where p.haltegrund is null
@@ -532,8 +604,11 @@ comment on function public.dokumente_vorversionen_rueckweg(text, text, bigint) i
 --     Le droit est celui de `dokument_lesen` (20261031010100) : app_state_lesbar
 --     sur la clé, et rien d'autre — une part MA ne lit pas une chaîne entière.
 -- ---------------------------------------------------------------------------
+-- Elle rend du `json`, pas du `jsonb` : la chaîne revient alors telle que le
+-- navigateur l'a écrite (l'ordre des clés ET un éventuel \u0000 survivent), et
+-- une fiche que `jsonb` refuserait ne fait pas mourir la lecture de la chaîne.
 create or replace function public.dokumente_versionen_lesen(p_wurzel text, p_demo boolean default false)
-returns jsonb
+returns json
 language plpgsql
 stable
 security definer
@@ -543,14 +618,17 @@ declare
   v_key  text := case when coalesce(p_demo, false) then 'demo:state:dokumente' else 'state:dokumente' end;
   v_w    text := nullif(btrim(coalesce(p_wurzel, '')), '');
   v_ver  bigint;
-  v_kv   jsonb;
-  v_arch jsonb;
+  v_kv   text;
+  v_arch text;
+  v_n_kv int;
+  v_n_ar int;
+  v_n_bad int;
 begin
   if v_w is null then
-    return jsonb_build_object('da', false, 'kette', '[]'::jsonb, 'quelle', 'ohne_id');
+    return json_build_object('da', false, 'kette', '[]'::json, 'quelle', 'ohne_id');
   end if;
   if not public.app_state_lesbar(v_key) then
-    return jsonb_build_object('da', false, 'kette', '[]'::jsonb, 'quelle', 'verweigert');
+    return json_build_object('da', false, 'kette', '[]'::json, 'quelle', 'verweigert');
   end if;
 
   select a.version into v_ver from public.app_state a where a.key = v_key;
@@ -558,26 +636,40 @@ begin
   -- La clé : les fiches de cette racine, telles qu'elles y sont. `(wurzel || id)
   -- = racine`, comme objekt.js#versionsKette ; le tri reste au client
   -- (versionsOrdnung), comme pour dokument_kette_lesen.
-  select coalesce(jsonb_agg(x.j order by x.o), '[]'::jsonb) into v_kv
-    from (select (e::text)::jsonb as j, o
-            from json_array_elements(
-                   (select coalesce(a.value, '[]') from public.app_state a where a.key = v_key)::json
-                 ) with ordinality s(e, o)
-           where json_typeof(e) = 'object'
-             and coalesce(nullif(e ->> 'wurzel', ''), e ->> 'id') = v_w) x;
+  -- Recousu en TEXTE, comme partout ailleurs dans cette migration : chaque
+  -- fiche garde l'octet que le navigateur a écrit.
+  -- Une fiche illisible (`\u0000`) est SAUTÉE, pas devinée : `->> 'wurzel'`
+  -- lèverait sur elle, et une chaîne qui meurt vaut moins qu'une chaîne qui
+  -- dit « il en manque ». Le nombre est rendu (`unlesbar`).
+  select coalesce(string_agg(x.t, ',' order by x.o), ''), count(*) into v_kv, v_n_kv
+    from (select g.t, g.o
+            from (select e::text as t, o, position('\u0000' in e::text) > 0 as bad, e
+                    from json_array_elements(
+                           (select coalesce(a.value, '[]') from public.app_state a where a.key = v_key)::json
+                         ) with ordinality s(e, o)
+                   where json_typeof(e) = 'object') g
+           where not g.bad
+             and coalesce(nullif(g.e ->> 'wurzel', ''), g.e ->> 'id') = v_w) x;
+  select count(*) into v_n_bad
+    from json_array_elements(
+           (select coalesce(a.value, '[]') from public.app_state a where a.key = v_key)::json
+         ) e
+   where json_typeof(e) = 'object' and position('\u0000' in e::text) > 0;
 
   -- L'archive : ce qui a quitté la clé, dans son texte d'origine.
-  select coalesce(jsonb_agg(v.daten_text::jsonb order by v.version, v.id collate "C"), '[]'::jsonb) into v_arch
+  select coalesce(string_agg(v.daten_text, ',' order by v.version, v.id collate "C"), ''), count(*)
+    into v_arch, v_n_ar
     from public.dokumente_versionen v
    where v.key = v_key and v.wurzel = v_w;
 
-  return jsonb_build_object(
-    'da',      jsonb_array_length(v_kv) + jsonb_array_length(v_arch) > 0,
-    'kette',   v_kv || v_arch,
-    'im_kv',   jsonb_array_length(v_kv),
-    'im_archiv', jsonb_array_length(v_arch),
+  return json_build_object(
+    'da',      v_n_kv + v_n_ar > 0,
+    'kette',   ('[' || concat_ws(',', nullif(v_kv, ''), nullif(v_arch, '')) || ']')::json,
+    'im_kv',   v_n_kv,
+    'im_archiv', v_n_ar,
+    'unlesbar', v_n_bad,
     'version', v_ver,
-    'quelle',  case when jsonb_array_length(v_arch) > 0 then 'kv+archiv' else 'kv' end);
+    'quelle',  case when v_n_ar > 0 then 'kv+archiv' else 'kv' end);
 end;
 $$;
 revoke all on function public.dokumente_versionen_lesen(text, boolean) from public, anon;
@@ -635,14 +727,19 @@ begin
     return jsonb_build_object('ok', false, 'grund', 'gehalten',
       'id', v_id, 'haltegrund', p.haltegrund);
   end if;
+  -- La même garde que le passage : une fiche illisible ailleurs dans la liste
+  -- rendrait la recouture par id impossible (`e ->> 'id'` lèverait).
+  if exists (select 1 from public.dokumente_vorversionen_plan(p_key) z where z.haltegrund = 'unlesbar') then
+    return jsonb_build_object('ok', false, 'grund', 'unlesbare_fiche', 'id', v_id);
+  end if;
 
   insert into public.dokumente_versionen as t
     (key, id, wurzel, vorgaenger, version, vorlage, akte, zustand,
      erstellt_am, geaendert_am, daten_text, kv_version, lauf)
-  values (p_key, p.id, p.wurzel, (p.daten_text::jsonb) ->> 'vorgaenger', p.version,
-          (p.daten_text::jsonb) ->> 'vorlage', (p.daten_text::jsonb) ->> 'akte', p.zustand,
-          public.dokumente_versionen_ts((p.daten_text::jsonb) ->> 'erstelltAm'),
-          public.dokumente_versionen_ts((p.daten_text::jsonb) ->> 'geaendertAm'),
+  values (p_key, p.id, p.wurzel, (p.daten_text::json) ->> 'vorgaenger', p.version,
+          (p.daten_text::json) ->> 'vorlage', (p.daten_text::json) ->> 'akte', p.zustand,
+          public.dokumente_versionen_ts((p.daten_text::json) ->> 'erstelltAm'),
+          public.dokumente_versionen_ts((p.daten_text::json) ->> 'geaendertAm'),
           p.daten_text, p_version, 'automatisch')
   on conflict (key, id) do update
      set daten_text = excluded.daten_text, wurzel = excluded.wurzel,
