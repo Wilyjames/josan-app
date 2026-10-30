@@ -47,7 +47,7 @@ import { pflichtId } from "../../lib/pflichten/registre.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js";
+import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
 import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js";
 
 /** Les résultats qui ouvrent un fait AVANT une vacation. Les mêmes que S1
@@ -139,7 +139,7 @@ function personVon(e, mitarbeiter) {
 /** Les fonctions qu'une vacation exige, comme la porte du plan les lit. */
 export function einsatzFunktionen(e, ma, maFunktionen) {
   const f = clean(e && e.funktion), z = clean(e && e.zweitfunktion);
-  if (!f) return [...funktionenVon(ma, maFunktionen)];
+  if (!f) return [...mitStandardFunktion(funktionenVon(ma, maFunktionen))];   // Meldung 10
   return z && z !== f ? [f, z] : [f];
 }
 

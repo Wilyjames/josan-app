@@ -56,7 +56,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // 11.09.2026 — la paie juge le mois TRAVAILLÉ, fonction par fonction et jour
 // par jour : `maPlanbarFuerEinsaetze` est cette règle, et elle vit chez la
 // Verwaltung comme tout le reste du dossier.
-import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";
+import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
 import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze } from "../../lib/lohnsaetze.js";
 // 30.09.2026 · MISSION E2 (Wortlaut 219) — la règle du taux daté vit dans son
 // module PUR : la porte la DEMANDE, elle ne la recopie pas (même geste que
@@ -522,7 +522,7 @@ const _lohnRepositoryRoh = {
     const p = lohnRes
       ? maPlanbarFuerEinsaetze(docs, typen,
         gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date())
-      : maPlanbar(docs, typen, funktionenVon(ma, vw && vw.maFunktionen), jetzt || new Date(), sd);
+      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd);
     if (!p || p.planbar) return null;
     return lohnDokumentSperrText(ma.name || id, p.gruende);
   },

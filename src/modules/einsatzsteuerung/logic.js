@@ -30,7 +30,7 @@ import { clean, rund2 } from "../../lib/format.js"; import { abwesenheitInKraft 
 import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
 // 11.09.2026 — le motif d'un document dit POUR QUELLE FONCTION il ferme : le
 // sigle vient du catalogue officiel, jamais d'une chaîne recopiée.
-import { funktionsKuerzel, funktionenTeilen } from "../../lib/funktionen.js";
+import { funktionsKuerzel, funktionenTeilen, mitStandardFunktion } from "../../lib/funktionen.js";
 // U1.1 : le Befund APPELLE ce qui existe. `maUnterkunftAm` reste chez elle.
 // 16.10.2026 · BUGS-947 S129-2 — `maBedarfStufe` est LE juge du besoin de lit
 // de la maison (distance domicile/chantier, seuil réglable). Le Befund
@@ -521,7 +521,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   // la paire ; la paie, elle, ne compte que la première.
   const fn = clean(funktion)
     ? [clean(funktion), ...(clean(zweitfunktion) && clean(zweitfunktion) !== clean(funktion) ? [clean(zweitfunktion)] : [])]
-    : funktionenVon(ma, k.maFunktionen);
+    : mitStandardFunktion(funktionenVon(ma, k.maFunktionen));   // Meldung 10 : sans fonction = Helfer
   // REVUE E0 — DECISION DECLAREE, pas un effet de bord.
   // `planbarGrund` jugeait les documents a la date d'AUJOURD'HUI ; la porte
   // les juge a la date de LA SCHICHT. C'est un changement de regle, et il est
