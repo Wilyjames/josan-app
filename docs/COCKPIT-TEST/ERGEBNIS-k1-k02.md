@@ -1,0 +1,41 @@
+# Cockpit-Test · Kapitel 02 · Ergebnis (K1-COCKPIT-01)
+
+Auftrag: Koordinator K1 (Kapitel 01 und 02 waren nie verteilt, #43 6528844313).
+Quelle: `docs/cockpit-test` @ `d199b2bca`, `beschreibung.txt` Z. 29–88 (Seite 02/32, „Orientierung · Inhalt und Lesehilfe“).
+Testzweig: `test/cockpit-k1-k02`, Basis r363 `ad11ace5f` (wie alle `test/cockpit-*`).
+Bank: `src/__tests__/cockpit-k02/k02-orientierung.test.js` (vitest, ein `describe` je Punkt; 19/19 grün).
+Schirm: Staging `josan-app-staging…workers.dev` (r363), Playwright/Chromium aus dem K1-Container, 1440 px und 390 px, Testkonten `p-rolle-chefin`, `p-rolle-einsatzleiter`, `p-rolle-mitarbeiter`. Geschrieben wurden nur zwei Fragen an den Josan-Assistenten (Testschreibung, QCM P1). Nichts gelöscht. Fotos im Scratchpad, nicht im Repo (Staging zeigt Personennamen).
+
+Legende Ergebnis: GRÜN · ROT · FRAGE · offen.
+
+## Prüfkatalog
+
+Die Seite hat drei Teile: das **Inhaltsverzeichnis** (Kapitel 03–32), die **Lesehilfe** und die **wichtige Unterscheidung**. Kapitel 03/04 und 29–32 sind Fließtext und Quellen; dafür gibt es keinen eigenen Ort in der App. Für die Fachkapitel 06–28 prüft K02.1–K02.7 nur den **Einstieg** (der Bereich existiert und ist für sein Profil erreichbar). Die Tiefe prüfen die Kapitel selbst.
+
+| Punkt | Rolle | Bildschirm | Handlung | Erwartet (Beschreibung) | Bank | Schirm | Ergebnis | Befund |
+|---|---|---|---|---|---|---|---|---|
+| K02.1 | MA, Einsatzleitung | MA-App, EL-Menü | anmelden | Inhalt 06–08: Anwendung für Mitarbeiter, Einsatzplanung/Wochensteuerung, Anwesenheit/Ist/Durchführung | GRÜN | GRÜN | **GRÜN** | MA (390 px) `/ma/heute` mit den Reitern Heute, Plan, Stunden, Chat, Material, Anträge, Profil; EL: Wochenplan, Wochen-Übersicht, Wochenbilanz, Bestätigungen, Durchführung. Foto `k02-ma-start-390.png`, `k01-el-start-1440.png` |
+| K02.2 | GF | Menü | Menü lesen | Inhalt 09–12: Personal/Qualifikationen, Leistungsnachweise, Kommunikation/Aufgaben/Assistent, Dokumente/Akten/Verlauf | GRÜN | GRÜN | **GRÜN** | Dokumente & Befähigungen, Schulungen, Leistungsnachweise, Mitteilungen, Meine Aufgaben, Josan-Assistent, Dokumentation, Verlauf. Foto `k02-gf-menue-1440.png` |
+| K02.3 | GF (Bank: je Fachprofil) | Menü | Menü lesen | Inhalt 13–17: Kraftstoff, Fahrgemeinschaften, Fuhrpark, Material, Unterkünfte | GRÜN | GRÜN | **GRÜN** | Kraftstoff, Fahrgemeinschaft, Fahrzeugliste (+ 10 Fuhrpark-Einträge), Material, Material-QR, Unterkunft. Foto `k02-gf-menue-1440.png` |
+| K02.4 | GF (Bank: Lohn, Statistiker, PM) | Menü, Wirtschaft, Projekte | öffnen | Inhalt 18–21: Lohn/Monatsabschluss, Rechnungen/Ausgaben/Erlöse, Controlling, Projekte/Soll-Ist/Nachträge | GRÜN | GRÜN | **GRÜN** | Lohn, Lohn-Monat, Kosten & Erlöse, Kosten, Rentabilität je Baustelle, Wirtschaft, Projekte & Nachträge; `/defizit` und `/projekte` öffnen. Foto `k02-gf-wirtschaft-1440.png`, `k02-gf-projekte-1440.png` |
+| K02.5 | GF (Bank: QM, Teamleiter) | Menü | Menü lesen | Inhalt 22–23: QM und Sicherheit, Geschäftsführung und Teamkoordination | GRÜN | GRÜN | **GRÜN** | QM-Übersicht, Abweichungen & Maßnahmen, Audit-Mappe, Zahlen-Cockpit, Berichte, Koordination, Alle Aufgaben, Ziele, Überwachung. Foto `k02-gf-menue-1440.png` |
+| K02.6 | alle, MA | Anmeldung, `/download/`, `/datenschutz`, MA-App | Links öffnen; MA offline schalten | Inhalt 24–26: Geräte/Installation, Offline-Nutzung, Datenschutz | GRÜN | GRÜN | **GRÜN** | Anmeldung verlinkt Impressum, Datenschutz, App installieren; `/download/`: „Josan Cockpit — Die App für iPhone, Android, Windows und Mac“; `/datenschutz`: Datenschutzerklärung nach Art. 13/14 DSGVO; MA-App: Leiste „Unterwegs · Mit Netz · Vom Server gelesen“ wird offline zu „Kein Netz“. Foto `k02-download-1440.png`, `k02-datenschutz-1440.png`, `k02-ma-unterwegs-online-390.png`, `k02-ma-unterwegs-offline-390.png` |
+| K02.7 | GF | Menü, Tutorial | Menü lesen | Inhalt 27–28: Interne Bewertung/Stellungnahmen, Einführung/Übung/Administration | GRÜN | GRÜN | **GRÜN** | Notation & Stellungnahme, Tutorial, Showroom, Stammdaten, Mein Konto. Foto `k02-gf-menue-1440.png` |
+| K02.8 | GF | Tutorial | „Tutorial“ öffnen | Lesehilfe: Grundlage sind u. a. die integrierten Lernkapitel | GRÜN | GRÜN | **GRÜN** | „Dein Profil in fünf Minuten · Geschäftsführung“, „0 / 82 Kapitel gesehen“, „Jedes Kapitel läuft im Übungsmodus mit Beispieldaten. Nichts wird gespeichert“; Karten Cockpit, Kompass, Berichte … Foto `k02-gf-tutorial-1440.png` |
+| K02.9 | GF, Einsatzleitung | Menü, Lage | Menü und Lage lesen | Lesehilfe: keine Bestätigung, dass jede Funktion in jeder Konfiguration freigeschaltet ist | GRÜN | GRÜN | **GRÜN** | Menü folgt der Rechte-Matrix (Bank: Tabelle ohne `ansicht.finanzen` für GF → kein Menüpunkt). Am Schirm: GF-Menü ohne „Diagnose“ (nur Administrator); EL-Lage listet Prüfungen als „nicht gemessen“ (z. B. „Einweisung fehlt vor Schicht — nicht gemessen“). Foto `k02-gf-menue-1440.png`, `k01-el-start-390.png` |
+| K02.10 | GF | Cockpit, Lohn-Monat | öffnen | Unterscheidung: Planung ≠ Rückmeldung | GRÜN | GRÜN | **GRÜN** | Cockpit KW 44: „22 Einsätze heute“, getrennt „0/37 bestätigt“ und „37 unbestätigt“; Lohn-Monat: „Schichten nicht bestätigt — Lohn vorläufig“. Foto `k02-gf-cockpit-1440.png`, `k02-gf-lohnmonat-1440.png` |
+| K02.11 | Einsatzleitung | Durchführung | öffnen | Unterscheidung: Rückmeldung ≠ Prüfung | GRÜN | GRÜN | **GRÜN** | „Nach der Schicht: hat der Mitarbeiter sie tatsächlich geleistet? Das ist NICHT die Bestätigung (Zusage vorher), sondern die Feststellung danach.“ Zähler „107 beendet · 107 noch offen · 0 durchgeführt“; je Schicht „Noch nicht festgestellt“. Foto `k01-el-durchfuehrung-1440.png` |
+| K02.12 | GF | Lohn › Monatsabschluss, Projekte | öffnen | Unterscheidung: Prüfung ≠ Freigabe | GRÜN | GRÜN | **GRÜN** | Monatsabschluss Oktober „✓ geschlossen“ mit „Beim Schließen waren noch 254 Punkte offen“; eigener Knopf „💶 Lohn freigeben“; Projekte: Nachträge „erfasst, eingereicht, entschieden, abgerechnet“. Foto `k02-gf-abschluss-1440.png`, `k02-gf-projekte-1440.png` |
+| K02.13 | GF | Leistungsnachweise, Projekte | öffnen | Unterscheidung: Versand ≠ Kundenannahme | GRÜN | GRÜN | **GRÜN** | LN KW 44: Kacheln „ohne LN · ohne RE · zu prüfen · komplett (LN & RE)“ getrennt; „Gearbeitet, aber von keinem LN gedeckt … nie ein gesicherter Erlös“. Projekte: Rahmen „+ genehmigte Nachträge“, nur genehmigte zählen. Foto `k02-gf-ln-1440.png`, `k02-gf-projekte-1440.png` |
+| K02.14 | GF | Wirtschaft (`/defizit`) | öffnen | Unterscheidung: Rechnung ≠ Zahlung | GRÜN | GRÜN | **GRÜN** | „Erlöse in drei Stufen: ‚Fakturiert‘ ist, was die Rechnung sagt. ‚Eingegangen‘ ist, was auf dem Konto steht. Beides ist selten dasselbe.“ Drei Zeilen fakturiert / eingegangen / erbracht, noch nicht fakturiert. Foto `k02-gf-wirtschaft-1440.png` |
+| K02.15 | GF, Einsatzleitung | Monatsabschluss, Durchführung, LN | lesen | „Ein grüner Status in einem Schritt bestätigt nicht automatisch die anderen“ | GRÜN | GRÜN | **GRÜN** | Bank: alle Stunden bestätigt, Nachweis offen → Monat nicht bereit. Schirm: Durchführung „Schicht nicht bestätigt – Lohn erst nach Bestätigung“; LN „komplett“ erst mit LN **und** RE; Monatsabschluss führt offene Punkte getrennt. Foto `k01-el-durchfuehrung-1440.png`, `k02-gf-ln-1440.png`, `k02-gf-abschluss-1440.png` |
+
+Nicht im Katalog: „Beschrieben wird der am 29. Oktober 2026 lokal vorliegende Projektstand“ und „Bei Abweichungen hat die aktuelle Logik Vorrang“ sind Leseregeln für das Dokument. „Ergänzend die Handbücher“ nennt eine Quelle der Beschreibung, keine Funktion der App (siehe Nebenbefund).
+
+## Stand
+
+- 30.10.2026 ~18:30Z: **15 Punkte · GRÜN 15 · ROT 0 · FRAGE 0 · offen 0.** Bank 19/19 grün (`npx vitest run src/__tests__/cockpit-k02/ --pool=forks --maxWorkers=1`). Schirm: alle 15 Punkte auf Staging gespielt (1440 px; MA-App 390 px).
+
+## Nebenbefunde (nicht Kapitel 02, nur gemeldet)
+
+- Josan-Assistent (EL): Drei Wie-Fragen („Wie lege ich einen Urlaubsantrag an?“, „Was bedeutet die Wirksamkeitsprüfung?“, „Was ist der Ablauf einer Arbeitswoche?“) bekamen jeweils „Öffnen und zeigen“ und kein Zitat aus einem Handbuch. Laut Code (`kiFluss.js` `handbuchAntwort`) zitiert der Assistent die Handbücher nur bei Fragen, die er nicht erkennt. Lokal liefern dieselben Fragen Handbuch-Treffer. Gehört zu Kapitel 11; kein ROT für 02.
