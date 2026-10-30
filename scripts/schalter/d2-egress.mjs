@@ -23,7 +23,7 @@
 // · DIE WELT: synthetisch, in Prod-FORM. Belegt sind nur Zahl und Bytes der
 //   Zeile (PROD_BELEG); Ketten, Unterschriften-Anteil, Baustellen-Zahl sind
 //   ANNAHMEN (WELT_ANNAHMEN) und werden mit ausgegeben.
-// · EXIT 0: gemessen ; 2: Aufruf/Basis fehlerhaft. Schreibt nichts außer stdout.
+// · EXIT 0: gemessen ; 1: --staging ohne Token ; 2: Aufruf/Basis fehlerhaft. Schreibt nichts außer stdout.
 // =============================================================================
 import process from "node:process";
 import path from "node:path";
@@ -106,12 +106,14 @@ export function weltBauen({ n, zielBytes, annahmen = WELT_ANNAHMEN } = {}) {
     const kette = [w];
     if (i % a.ketteJede === 0) kette.push({ ...grundFiche(i, a), id: `${w.id}-v2`, vorgaenger: w.id, version: 2 });
     if (i % (a.ketteJede * 3) === 0) kette.push({ ...grundFiche(i, a), id: `${w.id}-v3`, vorgaenger: `${w.id}-v2`, version: 3 });
-    kette.forEach((d, k) => { if (k < kette.length - 1) d.zustand = "ersetzt"; });
+    // K3-PRÜFER-E Befund 1 : nur ein zustand des CHECK ausgangsdokumente_zustand (20260929010000), sonst lässt der Spiegel die Fiche aus.
+    kette.forEach((d, k) => { if (k < kette.length - 1) d.zustand = "archiviert"; });
     for (const d of kette) { if (doks.length < n) doks.push(d); }
     i += 1;
   }
   doks.forEach((d, k) => {
-    if (k % a.unterschriebenJede === 1) { d.unterschriften = [{ zone: "sakra", maId: "ma-1", name: "Probe Unterschrift", zeit: "2026-10-27T10:00:00Z", bild }]; d.zustand = "unterschrieben"; }
+    // Befund 4 : eine ersetzte Version bleibt archiviert (nie „unterschrieben“).
+    if (k % a.unterschriebenJede === 1 && d.zustand !== "archiviert") {d.unterschriften = [{ zone: "sakra", maId: "ma-1", name: "Probe Unterschrift", zeit: "2026-10-27T10:00:00Z", bild }]; d.zustand = "unterschrieben"; }
   });
   const proFiche = Math.floor((zielBytes - 2) / n) - 1;
   for (const d of doks) fuellen(d, proFiche, a.tabellenAnteil);
@@ -350,7 +352,7 @@ async function main() {
   const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
   if (argv.includes("--staging")) {
     const st = await stagingLesen();
-    if (!st) { console.error("d2-egress : SUPABASE_ACCESS_TOKEN fehlt — Staging übersprungen."); process.exit(2); }
+    if (!st) { console.error("d2-egress : SUPABASE_ACCESS_TOKEN fehlt — Staging übersprungen."); process.exit(1); }
     console.log(JSON.stringify({ staging: st }));
     return;
   }

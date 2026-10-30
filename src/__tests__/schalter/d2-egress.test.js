@@ -7,7 +7,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import {
   weltBauen, weltKennzahlen, kontext, SZENARIEN, MODI, PROD_BELEG, anteile,
-  pgliteBasis, pgliteMessen, stagingVerhaeltnis, STAGING_ABFRAGE,
+  pgliteBasis, pgliteMessen, pgliteFuehren, stagingVerhaeltnis, STAGING_ABFRAGE,
 } from "../../../scripts/schalter/d2-egress.mjs";
 
 const B = PROD_BELEG[2610];
@@ -19,7 +19,8 @@ describe("d2-egress · die Welt (Prod-Form, belegt: n und Bytes)", () => {
     expect(k.n).toBe(647);
     expect(Math.abs(k.bytes - B.bytes) / B.bytes).toBeLessThan(0.03);
     expect(k.versionen).toBeGreaterThan(100);
-    expect(k.unterschrieben).toBeGreaterThan(100);
+    expect(k.unterschrieben).toBeGreaterThan(80);   // nur aktuelle Versionen (Befund 4 : eine ersetzte bleibt archiviert)
+    expect(doks.every((d) => ["Entwurf", "unterschrieben", "archiviert"].includes(d.zustand))).toBe(true);   // CHECK ausgangsdokumente_zustand
     expect(k.tabellenAnteil).toBeGreaterThanOrEqual(0.55);
     expect(k.tabellenAnteil).toBeLessThanOrEqual(0.62);
   });
@@ -57,6 +58,21 @@ describe("d2-egress · gemessen auf PGlite (Welt 26.10)", () => {
   }, 600000);
   afterAll(async () => { if (db) await db.close(); });
 
+  it("der Spiegel trägt jede Fiche ; jede gemessene Tür-Lesung kommt aus dem Spiegel (kein KV-Rückfall)", async () => {
+    // K3-PRÜFER-E Befund 1 (#36 6517429441) : ein ungültiger zustand ließ kv_spiegel_angleichen still Fiches auslassen.
+    expect((await db.query("select count(*)::int n from public.ausgangsdokumente")).rows[0].n).toBe(B.n);
+    const doks = weltBauen({ n: B.n, zielBytes: B.bytes });
+    const c = kontext(doks);
+    const f = pgliteFuehren(db);
+    for (const id of [...c.gruppe, c.offen.id]) {
+      const a = JSON.parse(await f({ art: "lesen", id }));
+      expect(a.da, id).toBe(true);
+      expect(a.quelle, id).toBe("spiegel");
+    }
+    const k = JSON.parse(await f({ art: "kette", id: c.offen.wurzel }));
+    expect(k.quelle).toBe("spiegel");
+    expect(k.kette).toHaveLength(3);
+  });
   it("die Server-Türen antworten (keine leeren Lesungen)", () => {
     expect(r.mess.kv.boot.bytes).toBeGreaterThan(B.bytes);                    // die Zeile, mit JSON-Escapes
     expect(r.mess.tables.lnTab.bytes).toBeGreaterThan(r.ctx.gruppe * 5000);   // dokument_lesen findet jede Fiche
