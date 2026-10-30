@@ -101,6 +101,17 @@ export const NOTFALL_SICHT_TEXT =
 export const NOTFALL_SICHT_TEXT_KURZ =
   "Sehen nur Administrator, Geschäftsführung, Verwaltung und Teamleiter — für den Ernstfall.";
 
-/** Was auf dem Platz einer Spalte steht, die dieses Konto nicht ausfahren
- *  darf (K26.7e, ⚠ retrait): die Spalte bleibt, ihr Inhalt nicht. */
-export const NOTFALL_EXPORT_GESPERRT = "— (kein Recht)";
+// ------------------------------------------------------------
+//  31.10.2026 · Hinweis von K3-PRÜFER-W (#43) — HIER STAND EIN PLATZHALTER,
+//  UND ER WIDERSPRACH DEM WICHTIGSTEN SATZ DIESES LOSES.
+//
+//  `NOTFALL_EXPORT_GESPERRT = "— (kein Recht)"` hatte keinen einzigen
+//  Verwender. Wer ihn eines Tages in die Zelle schriebe, zerstörte genau den
+//  Rückweg, auf dem K26.7e steht: eine ohne Recht ausgefahrene und wieder
+//  eingelesene Mappe darf KEINEN Notfallkontakt löschen, und das hält nur,
+//  solange die Zelle LEER bleibt — `ohneLeere` (excel.js:225) wirft "",
+//  null und undefined weg, bevor zusammengeführt wird, einen Platzhalter
+//  aber nicht. Die Konstante ist deshalb entfernt, nicht umbenannt: ein
+//  Platzhalter gehört in KEINE Zelle dieser beiden Spalten. Ohne Recht
+//  fehlen Kopfzeile und Zellen ganz (excel.js, `notfallkontakt`-Schalter).
+// ------------------------------------------------------------

@@ -97,13 +97,32 @@ export function typenMaskiert(typen) {
 export const MEDIZIN_NOTIZ_MASKE_HINWEIS =
   "Vermerk nicht angezeigt: nur mit dem Recht „Gesundheitsdaten lesen“.";
 
+// ------------------------------------------------------------
+//  31.10.2026 · ROT 1 von K3-PRÜFER-W (#43) — DER SPEICHER HIELT NUR DIE
+//  HÄLFTE SEINES SCHLÜSSELS, UND DAS ⚠ RETRAIT FIEL DADURCH AUS.
+//
+//  Der Treffer hing allein an `dokumente`. Was über „sensibel" entscheidet,
+//  steht aber in `typen` — und `typen` stand nicht im Schlüssel. Gemessen
+//  vom Prüfer durch die echte Kette: der QM liest, solange der Typ
+//  „pruefung" ist (Vermerk sichtbar, richtig); die Verwaltung stellt den Typ
+//  auf „medizinisch" (`verwaltungRepository.dokumentTypSpeichern` schreibt
+//  `{ ...S, dokumentTypen: … }` und lässt `maDokumente` DIESELBE Referenz,
+//  `norm()` ist ein flacher Spread, und `sGet` gibt den Gegenstand aus `MEM`
+//  unverändert zurück) — und derselbe QM liest danach weiter „BEFUND" und
+//  „Dr. Weber". Genau das, was K09.15b wegnehmen soll.
+//
+//  Der Schlüssel trägt jetzt beide Hälften. Die referenzielle Stabilität,
+//  um die es dem Speicher geht (`useMemo` der Schirme), bleibt: dieselbe
+//  Liste mit DENSELBEN Typen gibt weiter dieselbe Ausgabe.
+// ------------------------------------------------------------
 const DOK_CACHE = new WeakMap();
 
 /** Die Dokumente, Name und Vermerk der medizinischen entfernt — gleiche
  *  Eingabe, gleiche Ausgabe (die Schirme rechnen unter `useMemo`). */
 export function dokumenteMaskiert(dokumente, typen) {
   if (!Array.isArray(dokumente)) return dokumente;
-  let aus = DOK_CACHE.get(dokumente);
+  const gemerkt = DOK_CACHE.get(dokumente);
+  let aus = gemerkt && gemerkt.typen === typen ? gemerkt.aus : null;
   if (!aus) {
     const katVon = new Map((Array.isArray(typen) ? typen : []).map((t) => [t && t.id, t && t.kategorie]));
     aus = dokumente.map((d) => {
@@ -125,7 +144,7 @@ export function dokumenteMaskiert(dokumente, typen) {
       }
       return o;
     });
-    DOK_CACHE.set(dokumente, aus);
+    DOK_CACHE.set(dokumente, { typen, aus });
   }
   return aus;
 }

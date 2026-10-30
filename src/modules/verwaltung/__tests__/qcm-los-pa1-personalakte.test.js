@@ -260,6 +260,51 @@ describe("K09.15b · Name und Vermerk medizinischer Papiere bleiben ohne Gesundh
     expect(MS.dokumenteMaskiert(DOK, TYPEN)).toBe(MS.dokumenteMaskiert(DOK, TYPEN));
     expect(MS.medizinSicht(vw, "qm").maDokumente).toBe(MS.medizinSicht(vw, "qm").maDokumente);
   });
+
+  // ------------------------------------------------------------
+  //  ⑨ · ROT 1 von K3-PRÜFER-W (#43, 30.10.2026 21:16Z), nachgespielt.
+  //
+  //  DIESELBE Dokumentenliste, DIESELBE Referenz — nur die TYPEN sind
+  //  andere: ein Typ, der vorher „pruefung" war, ist jetzt „medizinisch".
+  //  Genau das passiert in der echten Kette: `dokumentTypSpeichern` schreibt
+  //  `{ ...S, dokumentTypen: … }` und lässt `maDokumente` dieselbe Referenz.
+  //  Vorher hing der Speicher allein an `dokumente` und gab das ALTE,
+  //  unmaskierte Ergebnis zurück — der Befund in Prosa und der Name des
+  //  Betriebsarztes blieben dem QM sichtbar, also fiel das ⚠ retrait aus.
+  //
+  //  Und ⑧ bleibt grün: der Treffer greift weiter, solange `typen`
+  //  dieselbe Referenz ist. Beide Zusicherungen stehen nebeneinander, weil
+  //  genau ihr Zusammenspiel der Fehler war.
+  // ------------------------------------------------------------
+  it("⑨ wird ein Typ nachträglich medizinisch, maskiert DIESELBE Liste sofort", () => {
+    const vorher = MS.dokumenteMaskiert(DOK, TYPEN);
+    const schein = vorher.find((d) => d.id === "d-schein");
+    expect(schein, "solange der Typ „pruefung\" ist, bleibt er offen").toBe(DOK[1]);
+    expect(schein.pruefung.notiz).toBe("ok");
+
+    // Die Verwaltung stellt den Typ um. Neue Typen-Liste, GLEICHE Dokumente.
+    const TYPEN_NEU = TYPEN.map((t) => (t.id === "t-schein" ? { ...t, kategorie: "medizinisch" } : t));
+    const nachher = MS.dokumenteMaskiert(DOK, TYPEN_NEU);
+    const jetzt = nachher.find((d) => d.id === "d-schein");
+    expect(jetzt, "eine neue Antwort, keine aus dem Speicher").not.toBe(DOK[1]);
+    expect(jetzt.maskiert).toBe(true);
+    expect(jetzt.notiz, "der Vermerk des Dokuments").toBe(null);
+    expect(jetzt.fname).toBe(null);
+    expect(jetzt.pruefung.notiz, "der Befund in Prosa").toBe(undefined);
+    expect(jetzt.pruefung.wer, "der Name des Prüfers").toBe(undefined);
+    expect(jetzt.pruefung.notizMaskiert).toBe(true);
+    expect(jetzt.pruefung.werMaskiert).toBe(true);
+
+    // und der Weg zurück gilt auch: dieselbe Liste, die alten Typen
+    expect(MS.dokumenteMaskiert(DOK, TYPEN).find((d) => d.id === "d-schein")).toBe(DOK[1]);
+  });
+
+  it("⑩ und der Platzhalter für eine gesperrte Export-Spalte ist fort — er zerstörte den Rückweg", () => {
+    const q = readFileSync(new URL("../notfallkontakt.js", import.meta.url), "utf8");
+    expect(q).not.toMatch(/export const NOTFALL_EXPORT_GESPERRT/);
+    expect(q).toContain("ist deshalb entfernt");
+    expect(q).toContain("Platzhalter gehört in KEINE Zelle");
+  });
 });
 
 // ════════════════════════════════════════════════════════════
