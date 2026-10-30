@@ -56,7 +56,8 @@ describe("r35 W1 · jede Plan-Geste prüft die Monatssperre vor dem Schreiben", 
   }
 
   it("Name und Adresse : der Schirm sagt es vorher (readOnly + Motiv, Adresse urteilt mit kastenUrteil)", () => {
-    expect(APP).toContain("readOnly={nurLesen||!!kastenUrteil(bi)} title={kastenUrteil(bi)||undefined}");
+    // 30.10.2026 · 06-K3 : le motif du mois clos garde la priorité ; sinon le lecteur lit pourquoi.
+    expect(APP).toContain("readOnly={nurLesen||!!kastenUrteil(bi)} title={kastenUrteil(bi)||(nurLesen?tt(NUR_LESEN_PLAN):undefined)}");
     expect(APP).toContain('ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>kastenUrteil(bi)}');
   });
 

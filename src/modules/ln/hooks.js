@@ -14,7 +14,7 @@ import { uid, clean, euro } from "../../lib/format.js";
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
 // une seule question. La garde vit ici : § E point 1 de l'audit du 04.09.
 import { frage } from "../../lib/frage.js";
-import { sGet } from "../../lib/storage.js";
+import { sGet } from "../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../lib/dokument/listenLeser.js";
 import { maByName } from "../../lib/lohn.js";
 import { dateLabel, DAYS, dayDate, isoDay } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js";
@@ -147,7 +147,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // 516 : les Leistungsnachweise DÉRIVÉS du plan (507) vivent dans la
   // Dokumentenablage ; la liste et les boxes les lisent, sous la MÊME clé de
   // cache que les autres lecteurs (`["dokumente"]`, invalidée par la porte).
-  const dokQ = useQuery({ queryKey: ["dokumente"], queryFn: () => import("../../lib/dokument/ablage.js").then((m) => m.dokumentAblage.liste()) });
+  const dokQ = useQuery(dokumenteListeAbfrage());   // K4-GPT-PERF-D2 (33-egress M) : über den Listen-Leser — kv/dual die Zeile wie bisher, tables die Köpfe (abgeleiteteLnIndex liest nur Kopf-Felder)
   const dokumente = dokQ.data || null;
   const liste = useMemo(() => lnManagementListe(week, lnState, sd, dokumente),
     [week, lnState, sd, dokumente]);

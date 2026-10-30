@@ -35,7 +35,7 @@ describe("n°419 — une seule horloge pour le Rückgabe-Radar", () => {
     for (const dep of ["mat.inventar", "mat.bewegungen", "data.weeks"])
       expect(l, `la dep ${dep} a disparu`).toContain(dep);
     expect(l, "rien ne fait plus avancer l'horloge toute seule").toContain("uhrTick");
-    expect(APP, "le radar lit cette horloge").toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute)");
+    expect(APP, "le radar lit cette horloge").toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute,mat.rueckgaben)");
   });
 
   it("② KETTE — Material-QR lit l'instant réel, comme avant", () => {

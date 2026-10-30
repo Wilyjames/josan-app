@@ -23,7 +23,7 @@ Lokal gemessen (PGlite, ohne Staging/Produktion):
 | M01 | Migrationsreihenfolge / Rekonstruktion | **erledigt** | `scripts/lib/migrations-bootstrap.mjs`, `docs/DB-BOOTSTRAP.md` | — |
 | M02 | Manifest der effektiven Rechte | **erledigt** | `scripts/db-manifest.mjs`, vergleich 0 Abweichungen | — |
 | M03 | 4 rote Kraftstoff-Zusicherungen (5 % Toleranz) | **erledigt** | `scripts/db-test.mjs:1310` (9.41), Suite 791/791 | — |
-| M04 | Fixture ≠ Produktions-Grundlage | **teilweise**; Messung vorbereitet | `scripts/ext33-messung-m04-d01.mjs` (nur lesend, Deploy-Agent auf Staging) · Bank `src/__tests__/ext33-messung-nur-lesend.test.js` (20/20) | Messlauf Staging (`bf2ebb0bc`) |
+| M04 | Fixture ≠ Produktions-Grundlage | **angeglichen** (30.10, `fix/m04-fixture-angleich`) an die Staging-Messung 6523842960 | Dekor `SUPABASE_STANDARDRECHTE` + Rolle `supabase_auth_admin` → `profiles` 3/3 Policies; Ausnahme `policy:profiles.auth_admin_liest_profile` gestrichen (2115 → 2114, Vergleich 0) · Bank `src/__tests__/ext33/m04-fixture-wie-staging.test.js` (ohne Fix 1 rot, mit Fix 4/4) | Rest benannt: NOT NULL/CHECK `profiles.email/role` (66 Bankdateien mit `role='dispo'`), PG 18 ↔ 17.6, Extensions der Plattform |
 | D01 | Advisors (FK-Indizes, Policies) | **teilweise**; Messung vorbereitet | dasselbe Skript: 297 FK ohne Index (wie Audit), EXPLAIN ohne ANALYZE der FK-Prüfsuche, mehrfach permissive Policies | Index nur bei gemessenem Gewinn (`bf2ebb0bc`) |
 | D02 | n_live_tup vs. reltuples | **keine Maßnahme** | vom Audit selbst zurückgezogen | — |
 | D03 | Views ohne Filter (urlaub_stand) | **erledigt** | Migration 20261026200000 · Bank „D03 — vues“ (AVANT rot / APRÈS grün) | — |

@@ -2919,7 +2919,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
   scrollbar-width:thin;max-width:100%}
  .seg2.wrap.ln-reiter>button{flex:none}
 }
-[data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}
+[data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}@media(max-width:430px){.seg2.mat-reiter{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;max-width:100%}.seg2.mat-reiter>button{flex:none}}/* 11-K2 : les sept onglets Material défilent comme ln-reiter, bloc à part */
 [data-theme=dark] .ln-panel{background:#1B222D;border-color:#2E3947}
 [data-theme=dark] .ln-card-t,[data-theme=dark] .ln-panel-t{color:#D8DFE9}
 [data-theme=dark] .ln-vrow{border-color:#232C39}
@@ -15635,9 +15635,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
    elles-memes, puisque la grille est en auto-fit. Une ligne de plus vaut mieux
    qu un mot coupe en deux. */
 @media screen and (max-width:620px){
- .seg2:not(.ln-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(117px,1fr));
+ .seg2:not(.ln-reiter):not(.mat-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(117px,1fr));
   gap:6px;padding:4px}
- .seg2:not(.ln-reiter)>button{min-width:0;white-space:normal;
+ .seg2:not(.ln-reiter):not(.mat-reiter)>button{min-width:0;white-space:normal;
   padding-left:8px;padding-right:8px;font-size:var(--fs-sm)}
 }
 /* ---- fin LES MENUS DE CHAQUE MODULE ---- */

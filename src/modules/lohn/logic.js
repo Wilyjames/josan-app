@@ -1942,3 +1942,26 @@ export function bestaetigungsStandImMonat({ einsaetze = [], monat, fremdJeWoche 
   for (const wi of wochen) fremd += +(fremdJeWoche || [])[wi] || 0;
   return { unbestaetigt: im.filter((e) => e.unbestaetigt).length, fremd };
 }
+
+// ============================================================
+//  30.10.2026 · W2-e LOHN-MONATSENDE, AUDIT 15-M6 — LES SCHICHTEN QUI
+//  ATTENDENT LEUR CONSTAT, PAR HOMME. `konstatOffenImMonat` dit le total au
+//  Prüfassistent ; la ligne de l'homme ne disait rien, et sa somme était plus
+//  basse sans un mot. Même porte (`zaehltMit`, la carte des Ist-Zeiten,
+//  `konstatOffen`), même clé que la paie (`namensSchluessel`) : la somme des
+//  valeurs EST le nombre du Prüfassistent. Rend `{ [namensSchluessel]: n }`.
+// ============================================================
+export function konstatOffenJeName({ einsaetze = [], konfig = null, ist = {}, befund = null, monat = null, statusMap = null } = {}) {
+  const K = normLohnKonfig(konfig);
+  const karte = karteOder(befund, { ist });
+  const je = {};
+  for (const e of einsaetze || []) {
+    if (!e || !e.date) continue;
+    if (monat && monthKey(e.date) !== monat) continue;
+    if (!zaehltMit(e, K, statusMap)) continue;
+    if (!konstatOffen(e, karte.istFuer(e), e.date)) continue;
+    const k = namensSchluessel(e.name);
+    je[k] = (je[k] || 0) + 1;
+  }
+  return je;
+}

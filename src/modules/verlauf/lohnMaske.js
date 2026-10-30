@@ -21,8 +21,8 @@ const ohneBetrag = (v) => {
 };
 
 /** L'entrée telle que CE profil peut la lire. `drole` vide (banc, hors
- *  session) : inchangée, comme partout ailleurs dans ce module. */
+ *  session) : montant masqué — liste blanche (K4-QCM-LUECKEN, Lücke 3). */
 export function gehaltMaskieren(e, drole) {
-  if (!e || !GEHALT_AKTIONEN.includes(e.aktion) || !drole || siehtLohnJePerson(drole)) return e;   // W4 → hatRecht('sonder.verdienst_je_person')
+  if (!e || !GEHALT_AKTIONEN.includes(e.aktion) || siehtLohnJePerson(drole)) return e;   // W4 → hatRecht('sonder.verdienst_je_person')
   return { ...e, vorher: ohneBetrag(e.vorher), nachher: ohneBetrag(e.nachher) };
 }

@@ -17,13 +17,13 @@ import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../l
 import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
-import { bueroRepository } from "../buero.js";
+import { bueroRepository } from "../buero.js"; import { monatsendeSchichten, NACHTSCHICHT_MONATSENDE_TEXT } from "../monatsgrenze.js";   // 15-K4
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js"; import IstzeitFehltHinweis from "./IstzeitFehltHinweis.jsx"; // ABW-NULL-OHNE-IST-01 — pose EN FIN DE LIGNE : ce fichier est cite par numero de ligne dans docs/AUTOPILOT/VT2609 (159 citations sur la seule l.309), rien ne doit se decaler
 // 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
 import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js";
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
-import { vmaLabel, mindestLabel } from "../nachweisVorlage.js";
+import { vmaLabel, mindestLabel } from "../nachweisVorlage.js"; import NachweisSammelPdf from "./NachweisSammelPdf.jsx";   // 15-M4 (W2-e)
 
 const NACHWEIS_KEY = "state:nachweis"; // { `${maId}|${monat}`: { azkVormonat, autor?, datum?, grund? } }
 const fh = (h) => (h ? (Math.round(h * 100) / 100).toLocaleString("de-DE") : "—");
@@ -277,7 +277,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
               }
               catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
             }}>⬇ {tt("PDF (Vorlage)")}</button>}
-          {n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}
+          {n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}<NachweisSammelPdf monat={monat} sd={sd} einsaetze={einsaetze} ist={ist} befund={befund} quellen={quellen} toast={toast} />{/* 15-M4 (W2-e) : alle freigegebenen Nachweise des Monats in einem PDF */}
           {/* Wortlaut 229 (29.09.2026) : le gabarit VIERGE se télécharge ici,
               avec une case et une ligne pour chaque fonction active — les
               treize officielles et celles que la maison a ajoutées. */}
@@ -290,7 +290,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
             }}>⬇ {tt("Leere Vorlage (PDF)")}</button>
         </div>
         <div className="sec-b">
-          <div className="hint no-print">{tt("Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.")}</div>
+          <div className="hint no-print">{tt("Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.")}</div>{ma && monatsendeSchichten(einsaetze, monat, ma.name).length > 0 && <div className="hint no-print" data-anker="lohn.nachweis-monatsende">⏱ {tt(NACHTSCHICHT_MONATSENDE_TEXT)}</div>}{/* 15-K4 */}
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
             <JosanWahl className="inp w-text" value={name} onChange={(e) => setName(e.target.value)}>
               <option value="">{tt("— Mitarbeiter wählen —")}</option>

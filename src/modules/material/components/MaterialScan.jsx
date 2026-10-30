@@ -2,7 +2,7 @@
 //  MaterialScan — résout un QR/Code vers un article, multi-plateforme.
 //    · iPhone ET Android : l'appareil photo NATIF scanne le QR (il encode une
 //      URL ?mat=<id>) → ouvre l'app sur l'article. Rappel affiché ici.
-//    · Bonus Android/Chrome : scanner intégré via l'API BarcodeDetector.
+//    · Scanner intégré PARTOUT : BarcodeDetector, sinon jsQR (iPhone) — qrLeser.js, 11-M5.
 //    · Partout : saisie MANUELLE du code court (M-XXXXXX) — fallback iPhone.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { scanArtikel } from "../logic.js";
 import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";
-import { plattformVon } from "../../assistent/stimme.js";
+import { plattformVon } from "../../assistent/stimme.js"; import { qrLeserErstellen } from "../qrLeser.js"; // 11-M5 : BarcodeDetector ou jsQR
 
 export default function MaterialScan({ inventar = [], onErkannt, onClose, toast }) {
   const [code, setCode] = useState("");
@@ -20,7 +20,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
   const [kameraFehler, setKameraFehler] = useState(null);
   const videoRef = useRef(null);
   const streamRef = useRef(null); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.103
-  const hatDetector = typeof window !== "undefined" && "BarcodeDetector" in window
+  const hatDetector = typeof window !== "undefined" // 11-M5 : un lecteur existe partout (jsQR en repli), seule la caméra compte
     && typeof navigator !== "undefined" && navigator.mediaDevices;
 
   const stopKamera = () => {
@@ -54,7 +54,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
   useEffect(() => {
     if (!kamera || !hatDetector) return;
     let stop = false, timer = null;
-    const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+    let detector = null; // 11-M5 : natif ou jsQR, choisi une fois la caméra ouverte (qrLeser.js)
     (async () => {
       // Clause 537 : seule une erreur de l'ACCÈS est un refus de la caméra ;
       // un `play()` refusé de l'aperçu ne l'est pas.
@@ -71,12 +71,12 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
         // allumee, et le micro-casque de la camera avec elle.
         if (stop) { stream.getTracks().forEach((t) => t.stop()); return; }
         streamRef.current = stream;
-        if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); }
+        detector = await qrLeserErstellen(window); if (stop) return; if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); }
         const tick = async () => {
           if (stop) return;
           try {
-            const codes = await detector.detect(videoRef.current);
-            if (codes && codes.length && treffer(codes[0].rawValue)) return;
+            const wert = await detector.lesen(videoRef.current);
+            if (wert && treffer(wert)) return;
           } catch { /* frame illisible */ }
           timer = setTimeout(tick, 350);
         };
