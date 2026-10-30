@@ -77,7 +77,6 @@ export function absender(akteur = verlaufAkteur()) {
 }
 
 export const E1_ZIEL_REFUS = "Ein Mitarbeiter schickt eine Glocke nur an die Disposition oder an sich selbst";
-export const E1_ID_REFUS = "Eine Glocke mit fester Kennung muss ihren Absender nennen";
 
 // ------------------------------------------------------------
 //  DIE BENANNTE AUSNAHME — DIE NOTFALL-GLOCKE (Auflage des Koordinators zu
@@ -113,19 +112,27 @@ export function zielFehler(n, abs = absender()) {
   return `${E1_ZIEL_REFUS} — „${ziel}“ ist keines von beiden.`;
 }
 
-/** E1 ② — eine feste Id, die ein Mitarbeiter setzt, muss seine Kennung
- *  tragen; sonst wäre sie für zwei Absender dieselbe. Ohne Id (die App
- *  erfindet dann eine frische) ist nichts zu überschreiben. */
-export function idFehler(n, abs = absender()) {
-  if (!abs || abs.art !== "ma") return null;
-  const id = clean(n && n.id);
-  if (!id) return null;
-  if (!abs.maId) return null;                      // ohne eigene Kennung nichts zu prüfen
-  return id.includes(abs.maId) ? null
-    : `${E1_ID_REFUS} — „${id}“ nennt ${abs.maId} nicht.`;
-}
-
-/** Die beiden Urteile in einem: der erste Refus, oder `null`. */
-export function absenderFehler(n, abs = absender()) {
-  return zielFehler(n, abs) || idFehler(n, abs);
-}
+// ------------------------------------------------------------
+//  WARUM HIER KEIN ZWEITES TOR AUF DIE KENNUNG STEHT (E1 ②).
+//
+//  Nächstliegender Gedanke: eine feste Id, die ein Mitarbeiter setzt, müsse
+//  SEINE Kennung tragen — sonst wäre sie für zwei Absender dieselbe. Richtig
+//  als Regel, falsch als Tor, und zwar gemessen: `zuweisungStatusId` fällt
+//  ohne `maId` auf den NAMEN zurück (ereignisse.js:388), und die Zeile des
+//  Plans führt nicht überall eine `maId` (App.jsx:12920 kennt sie nur aus
+//  `z.e.maId`). Ein Tor hier würde dann die Antwort eines Mannes abweisen,
+//  um die NIEMAND streitet — und `melde()` (bestaetigung/repository.js:52)
+//  verschluckt den Refus in die Konsole: die Einsatzplanung erführe nie,
+//  dass er bestätigt hat. Eine verschwiegene Glocke ist schlimmer als die
+//  Gefahr, die das Tor abwenden soll.
+//
+//  DIE REGEL WIRD DESHALB AN IHREN BEIDEN ECHTEN STELLEN DURCHGESETZT:
+//   · an der URSACHE — die Id trägt die Person: `zuweisungStatusId`
+//     (ereignisse.js:388), `zuweisungStatusWocheId` (:431), und seit diesem
+//     Los AUCH die drei Aufrufer in `App.jsx` (5209, 12920, 19882), die sie
+//     bisher nicht weitergaben;
+//   · am BESITZ — der Server fragt vor dem Schreiben, wem die Zeile mit
+//     dieser `quelle_id` gehört (Migration 20261031123600), lässt sie stehen
+//     und NENNT den Refus (`fremder_absender`). Dort ist der Besitz bekannt;
+//     hier wäre er nur geraten.
+// ------------------------------------------------------------

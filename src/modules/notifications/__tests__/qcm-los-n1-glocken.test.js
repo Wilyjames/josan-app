@@ -214,12 +214,18 @@ describe("E1 ② kein Überschreiben zwischen Absendern", () => {
     expect(BEST_HOOKS).toContain("maId: e.maId || null");
   });
 
-  it("⑱ eine feste Kennung, die ein Mitarbeiter setzt, muss ihn nennen", () => {
+  it("⑱ die Kennung ist KEIN zweites Tor — eine Glocke, um die niemand streitet, wird nicht verschwiegen", () => {
     const abs = ABS.absender(MA);
-    expect(ABS.idFehler({ id: "zuweisung-status:m01:x", an: "dispo" }, abs)).toBe(null);
-    expect(ABS.idFehler({ id: "zuweisung-status:Peter Müller:x", an: "dispo" }, abs)).toBeTruthy();
-    expect(ABS.idFehler({ an: "dispo" }, abs)).toBe(null);            // ohne Id nichts zu überschreiben
-    expect(ABS.idFehler({ id: "irgendwas", an: "dispo" }, ABS.absender(BUERO))).toBe(null);
+    const q = lies("../absender.js");
+    // Ein Tor auf die Kennung würde die Antwort eines Mannes abweisen, dessen
+    // Planzeile keine `maId` führt — und `melde()` verschluckt den Refus in
+    // die Konsole (bestaetigung/repository.js:52). Also steht hier keines.
+    expect(q).not.toMatch(/export function idFehler/);
+    expect(q).toContain("um die NIEMAND streitet");
+    expect(ABS.zielFehler({ an: "dispo", id: "zuweisung-status:Peter Müller:x" }, abs)).toBe(null);
+    // Durchgesetzt wird die Regel an ihren beiden echten Stellen: an der
+    // Ursache (⑮ ⑯ ⑰) und am Besitz, dort wo er BEKANNT ist — am Server.
+    expect(MIG_E1).toMatch(/select\s+x\.absender_id\s+into\s+v_besitzer/);
   });
 
   it("⑲ der Server fragt VOR dem Schreiben, wem die Zeile gehört", () => {
