@@ -14,7 +14,7 @@
 import { dokumentAblage, DOKUMENTE_KEY } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 import { DEMO, istTeamModus, ausstehendeSchreibungen, aufSchreiben } from "../storage.js";
-import { kopfStandLesen } from "./kopfStand.js";
+import { kopfStandLesen, kopfStandStoerung, istNetzStoerung } from "./kopfStand.js";
 
 export const DOKUMENTE_KOEPFE_QK = ["dokumente", "koepfe"];
 import { KOPF_FELDER } from "./kopfWache.js"; export { KOPF_FELDER };   // K3-SCHALTER-D2 : la liste vit dans kopfWache.js (ablage.js la lit sans cycle)
@@ -81,12 +81,12 @@ async function lesen(rpc, teilen = false, katalogRueckfall = true) {
     // EXT-17 : la porte unique (têtes + nombre du badge, une lecture partagée) ; R3.4 contre un serveur d'avant
     const s = await kopfStandLesen({ rpc, frischMs: teilen ? TEILEN_MS : 0 });
     if (s && Array.isArray(s.liste)) return s.liste.map(normDokument).filter(Boolean);
-    if (s === null && !katalogRueckfall) throw ausgefallen();
+    if (s === null && !katalogRueckfall && kopfStandStoerung() === "netz") throw ausgefallen();   // refus de droit ou réponse invalide : le catalogue, comme avant (K3-PRÜFER-D ②)
     if (s === undefined) {
       let netz = false;
       try {
         const { data, error, status } = await rpc("dokumente_koepfe_lesen");
-        if (error) { if (status === 404 || /PGRST202|42883/.test(String(error.code || ""))) tuerFehlt = true; else netz = true; }
+        if (error) { if (status === 404 || /PGRST202|42883/.test(String(error.code || ""))) tuerFehlt = true; else netz = istNetzStoerung(status); }
         else if (data && Array.isArray(data.liste)) return data.liste.map(normDokument).filter(Boolean);
       } catch { netz = true; /* réseau : le catalogue, comme avant — sauf pour le planFolger */ }
       if (netz && !katalogRueckfall) throw ausgefallen();

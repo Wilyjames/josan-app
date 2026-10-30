@@ -79,6 +79,34 @@ describe("Audit 12-8 — la tête tombe : le planFolger ne lit pas le catalogue 
     expect(katalogGelesen()).toBe(0);
   });
 
+  it("un REFUS de droit ou une réponse invalide n'est pas une panne : le planFolger garde le catalogue (K3-PRÜFER-D ②)", async () => {
+    // Une Dispo qui écrit le plan sans lire la porte des têtes dérivait avant par le catalogue ; elle le fait encore.
+    for (const antwort of [
+      { data: null, error: { code: "42501", message: "permission denied" }, status: 403 },
+      { data: { quatsch: true }, error: null, status: 200 },
+    ]) {
+      const { K } = await aufbauen();
+      W.legen("state:dokumente", ROH); RPC.stand = antwort;
+      expect((await K.koepfeFuerPlanFolger()).map((d) => d.id)).toEqual(["a"]);
+      expect(katalogGelesen()).toBe(1);
+    }
+    // l'ancienne porte refusée (403) : pareil
+    const { K } = await aufbauen();
+    W.legen("state:dokumente", ROH);
+    RPC.stand = { data: null, error: { code: "PGRST202" }, status: 404 };
+    RPC.alt = { data: null, error: { code: "42501" }, status: 403 };
+    expect((await K.koepfeFuerPlanFolger()).map((d) => d.id)).toEqual(["a"]);
+  });
+
+  it("408, 429 et une exception réseau comptent comme panne", async () => {
+    for (const antwort of [{ data: null, error: { code: "408" }, status: 408 }, { data: null, error: { code: "429" }, status: 429 }]) {
+      const { K } = await aufbauen();
+      W.legen("state:dokumente", ROH); RPC.stand = antwort;
+      await expect(K.koepfeFuerPlanFolger()).rejects.toMatchObject({ code: K.KOEPFE_AUSGEFALLEN });
+      expect(katalogGelesen()).toBe(0);
+    }
+  });
+
   it("le menu garde son repli ; un serveur sans aucune porte des têtes (404, 404) aussi", async () => {
     const { K } = await aufbauen();
     W.legen("state:dokumente", ROH); RPC.stand = FUENFHUNDERT;
