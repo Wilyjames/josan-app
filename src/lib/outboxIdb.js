@@ -150,23 +150,32 @@ export function outboxStarten(h) {
   return null;
 }
 
+const lsLesen = () => { try { return localStorage.getItem(hooks.key); } catch { return null; } };
 async function einziehen() {
-  const ls = (() => { try { return localStorage.getItem(hooks.key); } catch { return null; } })();
-  let alt = {};
-  try { alt = ls ? JSON.parse(ls) : {}; } catch { alt = {}; }
+  let ls = lsLesen();
   try {
     // ① la migration : tout en une transaction, relu, comparé
     // Quand localStorage porte la file, elle est ENTIÈRE (premier départ, ou
     // après un repli qui l'y a réécrite toute) : une entrée que seule la base
     // porte encore est déjà réglée, la rejouer renverrait une vieille valeur.
-    if (ls != null) {
+    // 30.10.2026 · K3-FIX-GPT-RETEST (GPT P06) : pendant ces `await`, l'onglet
+    // écrit encore en localStorage (`start`). On recommence tant que
+    // localStorage a bougé ; la sauvegarde et le retrait qui suivent sont
+    // synchrones, sur le stand que la base vient de prendre.
+    for (let runde = 0; ls != null && runde < 20; runde++) {
+      let alt = {};
+      try { alt = JSON.parse(ls) || {}; } catch { alt = {}; }
       const vorher = await backend.alle();
       const veraltet = Object.keys(vorher).filter((k) => !(k in alt));
       if (veraltet.length) { try { console.info("[outbox] entrées réglées retirées de la base :", veraltet.length); } catch { /* sans console */ } }
       await backend.anwenden(alt, veraltet);
       const zurueck = await backend.alle();
       for (const [k, v] of Object.entries(alt)) if (ser(zurueck[k]) !== ser(v)) throw new Error("migration: " + k + " relu différent");
+      const danach = lsLesen();
+      if (danach === ls) break;
+      ls = danach;
     }
+    if (ls != null && lsLesen() !== ls) throw new Error("migration: localStorage bouge encore");
     if (ls != null) {
       // sauvegarde, jamais d'effacement : une release, décision F2
       let ziel = hooks.key + SICHERUNG_SUFFIX;
