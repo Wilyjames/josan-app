@@ -45,20 +45,23 @@ const SEITE = { nr: 1, bild: PNG, pdfBreite: 842, pdfHoehe: 595 };
 //  la SOURCE de DokumentAnsicht, pour que le banc juge le code livré.
 // ------------------------------------------------------------
 const ANSICHT = lies("src/modules/dateien/components/DokumentAnsicht.jsx");
-const MIT_HELFER = /padInSicht\(el\)/.test(ANSICHT);
+// NACHTRAG : l'écran garde le pad à l'œil (padImBlick) ; avant, un seul coup (padInSicht).
+const RUF = /padImBlick\(el\)/.test(ANSICHT) ? "padImBlick(el)" : /padInSicht\(el\)/.test(ANSICHT) ? "padInSicht(el)" : null;
 const ohneExport = (src) => src.replace(/^export\s+/gm, "");
-const HELFER_SKRIPT = MIT_HELFER
-  ? ohneExport(lies("src/components/padInSicht.js")) + "\nwindow.__zumPad = (el) => padInSicht(el);"
+const HELFER_SKRIPT = RUF
+  ? ohneExport(lies("src/components/padInSicht.js")) + `\nwindow.__zumPad = (el) => ${RUF};`
   : "window.__zumPad = (el) => el.scrollIntoView({ block: \"center\" });";
 const MESSEN_SKRIPT = ohneExport(lies("src/components/signaturPadMessen.js")) + "\nwindow.__padMessen = padMessen;";
 
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
-let browser = null, page = null, grund = "";
+let browser = null, ctx = null, page = null, grund = "";
 beforeAll(async () => {
   try {
     const { chromium } = await import("playwright");
-    browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox"] });
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+    // --disable-gpu : dans ce conteneur, Chromium tombait (SEGV, « SharedImageManager »)
+    // au hasard d'une passe, sur l'ancien code comme sur le nouveau.
+    browser = await chromium.launch({ ...(PFAD ? { executablePath: PFAD } : {}), args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
+    ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
     await ctx.route(/^https?:\/\//, (r) => r.abort());
     page = await ctx.newPage();
   } catch (e) { grund = String((e && e.message) || e).split("\n")[0]; }
@@ -67,6 +70,10 @@ afterAll(async () => { if (browser) await browser.close(); });
 const ohne = () => { if (!page) { console.warn("[hotfix4] kein Chromium — Browser-Bank übersprungen: " + grund); return true; } return false; };
 
 async function setzen([w, hh], html) {
+  // Une page neuve à chaque cas : un plantage du moteur n'emporte que ce cas
+  // (et son unique reprise), pas toute la suite.
+  if (page && !page.isClosed()) await page.close().catch(() => {});
+  page = await ctx.newPage();
   await page.setViewportSize({ width: w, height: hh });
   await page.setContent(`<!doctype html><html data-theme="light"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style></head><body>${html}</body></html>`);
   await page.addScriptTag({ content: MESSEN_SKRIPT });
@@ -125,7 +132,7 @@ ${VU}<div class="dka-pad-akt"><button class="btn-prim" data-anker="dokument.unte
 
 for (const G of GROESSEN) {
   const [w, hh] = G;
-  describe(`${w} × ${hh}`, () => {
+  describe(`${w} × ${hh}`, { retry: 1 }, () => {
     it("Bauüberwacher: Pad und « Fertig » liegen vollständig im Bildschirm, ohne Scrollen", async () => {
       if (ohne()) return;
       await setzen(G, hh > w ? LESER.replace("</header>", "</header>" + QUER) : LESER);
@@ -153,6 +160,60 @@ for (const G of GROESSEN) {
         expect(b.w / b.h, `Bild ${b.w}×${b.h} für ${b.cw}×${b.ch}`).toBeCloseTo(b.cw / b.ch, 1);
         expect(b.h, "volle Dichte").toBe(Math.round(b.ch * 3));
       }
+    });
+  });
+}
+
+// ------------------------------------------------------------
+//  NACHTRAG (sonde du 30.10, app réelle) : le pad est posé dans la bande,
+//  PUIS le contenu au-dessus grandit encore (+841 px à 360 × 740, +945 px
+//  couché) et le bouton sort de la bande ; après un trait, de même. Le banc
+//  rejoue ces deux glissements sur l'écran du Mitarbeiter.
+// ------------------------------------------------------------
+// Juste au-dessus du champ, dans la partie visible : l'ancrage du défilement
+// de Chromium ne le compense pas (comme la ligne qui apparaît après un trait).
+const WACHSEN_VOR_FELD = (px) => { const d = document.createElement("div"); d.style.height = px + "px"; d.textContent = "nach dem Strich"; const f = document.querySelector(".signatur-wrap"); f.parentNode.insertBefore(d, f); };
+const WACHSEN = (px) => { const d = document.createElement("div"); d.style.height = px + "px"; d.textContent = "spät geladen"; const z = document.querySelector(".dka-block"); z.insertBefore(d, z.firstChild); };
+for (const G of [[360, 740], [844, 390]]) {
+  const [w, hh] = G;
+  describe(`${w} × ${hh} · Nachtrag`, { retry: 1, timeout: 45000 }, () => {
+    it("wächst der Inhalt über dem Pad nach dem Öffnen nach, bleiben Pad und « Unterschrift speichern » im Band", async () => {
+      if (ohne()) return;
+      await setzen(G, MA);
+      await page.evaluate(() => { window.scrollTo(0, 0); window.__zumPad(document.querySelector('[data-anker="dokument.unterschrift-pad"]')); });
+      await page.waitForTimeout(400);
+      await page.evaluate(WACHSEN, 900);
+      await page.waitForTimeout(1800);
+      const m = await lesen('[data-anker="dokument.unterschrift-speichern"]');
+      expect(drin(m.pad, m), `Pad ${text(m.pad)} außerhalb von 0,${Math.round(m.band.o)}..${m.vw},${Math.round(m.band.u)}`).toBe(true);
+      expect(drin(m.knopf, m), `Speichern ${text(m.knopf)} außerhalb von 0,${Math.round(m.band.o)}..${m.vw},${Math.round(m.band.u)}`).toBe(true);
+    });
+
+    it("verschiebt ein Strich die Seite, kommen Pad und Knopf zurück ins Band — scrollt die Person selbst, bleibt es ihr Scrollen", async () => {
+      if (ohne()) return;
+      await setzen(G, MA);
+      await page.evaluate(() => { window.scrollTo(0, 0); window.__zumPad(document.querySelector('[data-anker="dokument.unterschrift-pad"]')); });
+      await page.waitForTimeout(3200);   // la garde de l'ouverture est échue
+      const r = await page.locator("canvas.signatur-pad").boundingBox();
+      await page.mouse.move(r.x + 20, r.y + r.height / 2); await page.mouse.down();
+      await page.mouse.move(r.x + r.width / 2, r.y + 10, { steps: 6 }); await page.mouse.move(r.x + r.width - 20, r.y + r.height / 2, { steps: 6 });
+      await page.mouse.up();
+      await page.evaluate(WACHSEN_VOR_FELD, 300);
+      await page.waitForTimeout(1600);
+      const m = await lesen('[data-anker="dokument.unterschrift-speichern"]');
+      expect(drin(m.pad, m), `Pad ${text(m.pad)} außerhalb von 0,${Math.round(m.band.o)}..${m.vw},${Math.round(m.band.u)}`).toBe(true);
+      expect(drin(m.knopf, m), `Speichern ${text(m.knopf)} außerhalb von 0,${Math.round(m.band.o)}..${m.vw},${Math.round(m.band.u)}`).toBe(true);
+      // Un second trait, puis la personne fait défiler elle-même : la garde
+      // du trait se tait, rien ne la ramène.
+      const r2 = await page.locator("canvas.signatur-pad").boundingBox();
+      await page.mouse.move(r2.x + 30, r2.y + r2.height / 2); await page.mouse.down();
+      await page.mouse.move(r2.x + r2.width - 30, r2.y + r2.height / 2, { steps: 6 }); await page.mouse.up();
+      await page.mouse.wheel(0, -400);
+      await page.waitForTimeout(500);
+      const y0 = await page.evaluate(() => scrollY);
+      await page.waitForTimeout(1500);
+      const y1 = await page.evaluate(() => scrollY);
+      expect(Math.abs(y1 - y0), "kein Zurückziehen gegen das eigene Scrollen").toBeLessThan(2);
     });
   });
 }

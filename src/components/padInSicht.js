@@ -87,3 +87,64 @@ export function padInSicht(pad, win = typeof window !== "undefined" ? window : n
   if (typeof anker.scrollIntoView === "function") anker.scrollIntoView({ block: passt ? "center" : "end" });
   return d;
 }
+
+/** NACHTRAG HOTFIX 4 — GARDER le champ et son bouton à l'œil un court moment.
+ *
+ *  LE FAIT (sonde du 30.10, app réelle, 360 × 740 et 844 × 390) : `padInSicht`
+ *  posait le pad et « Unterschrift speichern » dans la bande (100 ms : OK),
+ *  puis le contenu AU-DESSUS du pad grandissait encore (la feuille du
+ *  lecteur, les blocs du document : +841 px et +945 px), et le bouton
+ *  sortait de la bande entre 400 et 1000 ms, sans qu'aucun code ne défile.
+ *  Après un trait, le même glissement (50 px).
+ *
+ *  LA RÈGLE. Pendant `ms` après l'ouverture, et `nachStrich` ms après chaque
+ *  trait, chaque changement de mise en page (ResizeObserver) et quelques
+ *  contrôles à heure fixe ramènent le champ et le bouton dans la bande.
+ *  Jamais pendant un trait. Dès que la personne fait défiler elle-même
+ *  (molette, clavier, doigt hors du champ), la garde se tait pour de bon.
+ *  Rend la fonction qui arrête la garde.
+ */
+export function padImBlick(pad, { win = typeof window !== "undefined" ? window : null, ms = 2500, nachStrich = 1200 } = {}) {
+  if (!pad || !win) return () => {};
+  const doc = pad.ownerDocument || win.document;
+  let bis = Date.now() + ms, aus = false, zeichnet = false, raf = 0;
+  const uhren = new Set();
+  const imFeld = (e) => !!(e && e.target && typeof e.target.closest === "function" && e.target.closest(".signatur-wrap"));
+  const pruefen = () => {
+    if (aus || zeichnet || Date.now() > bis || raf) return;
+    raf = win.requestAnimationFrame(() => { raf = 0; if (!aus && !zeichnet) padInSicht(pad, win); });
+  };
+  const takt = (liste) => { for (const t of liste) { const id = win.setTimeout(() => { uhren.delete(id); pruefen(); }, t); uhren.add(id); } };
+  const ro = typeof win.ResizeObserver === "function" ? new win.ResizeObserver(pruefen) : null;
+  if (ro) { ro.observe(doc.documentElement); if (doc.body) ro.observe(doc.body); ro.observe(pad); }
+  const stopp = () => {
+    if (aus) return;
+    aus = true;
+    if (ro) ro.disconnect();
+    for (const id of uhren) win.clearTimeout(id);
+    if (raf) win.cancelAnimationFrame(raf);
+    win.removeEventListener("wheel", stopp, true);
+    win.removeEventListener("keydown", stopp, true);
+    win.removeEventListener("touchstart", beruehrt, true);
+    pad.removeEventListener("pointerdown", runter, true);
+    win.removeEventListener("pointerup", hoch, true);
+    win.removeEventListener("pointercancel", hoch, true);
+  };
+  function beruehrt(e) { if (!imFeld(e)) stopp(); }
+  function runter(e) { if (imFeld(e)) zeichnet = true; }
+  function hoch() {
+    if (!zeichnet) return;
+    zeichnet = false;
+    bis = Date.now() + nachStrich;
+    takt([60, 300, 700, nachStrich]);
+  }
+  win.addEventListener("wheel", stopp, { capture: true, passive: true });
+  win.addEventListener("keydown", stopp, true);
+  win.addEventListener("touchstart", beruehrt, { capture: true, passive: true });
+  pad.addEventListener("pointerdown", runter, true);
+  win.addEventListener("pointerup", hoch, true);
+  win.addEventListener("pointercancel", hoch, true);
+  padInSicht(pad, win);
+  takt([300, 800, 1500, ms]);
+  return stopp;
+}
