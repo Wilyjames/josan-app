@@ -74,7 +74,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
  *  propre : on ne l'affiche pas comme SON objectif. */
 export function zieleMeinerAbteilung(ziele, periode, drole, anker) {
   if (!drole) return [];
-  return zieleDerPeriode(ziele, periode, anker).filter((z) => z && z.rolle === drole);
+  return zieleDerPeriode(ziele, periode, anker).filter((z) => z && (z.rolle === drole || z.an === "dispo"));   // HOTFIX Nr. 3 : « Gesamtes Dispo-Personal » (an: "dispo") vise chaque profil Dispo
 }
 
 /** Le texte de la boîte de lecture — tout ce qu'un Ziel porte, sans troncature.

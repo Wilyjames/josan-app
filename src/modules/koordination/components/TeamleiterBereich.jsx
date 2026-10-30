@@ -47,7 +47,7 @@ import {
   KOORD_ROLLEN, TODO_PRIO, TODO_STATUS, TODO_QUELLE, abteilungIc,
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
   todosNachRolle, todosFiltern, todoZusammenfassung, ueberwachung,
-  zielStatusInfo, zieleDerPeriode, zielFortschritt, zieleAusserhalbDerPeriode,
+  zielStatusInfo, zieleDerPeriode, zielFortschritt, zieleAusserhalbDerPeriode, ZIEL_AN_ALLE, zielSendung, zielEmpfaengerAufloesen, zielAdresseLabel,
   // 05.09.2026 — décision 22 : la Frist ACCEPTÉE est l'opposable. D4 la donne
   // à la file : la file et le calendrier ne peuvent pas porter deux dates
   // pour la même urgence.
@@ -1248,7 +1248,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                 <div className="kf-item-h">
                   <b className="kf-item-t">{si.ic} {z.titel}</b>
                   <span className="grow" />
-                  {z.rolle && <span className="kf-chip grau">{rolleLabel(z.rolle)}</span>}
+                  {z.rolle && <span className="kf-chip grau">{rolleLabel(z.rolle)}</span>}{!z.rolle && z.an && <span className="kf-chip grau">{tt(zielAdresseLabel(z))}</span>}
                   <span className={"kf-chip " + si.farbe}>{tt(si.label)}</span>
                 </div>
                 {z.beschreibung && <div className="kf-item-g">{z.beschreibung}</div>}
@@ -1298,7 +1298,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
   );
 }
 
-function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
+function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI, l'idiome
   // que ce fichier tient deja pour les taches (l.934). Frappee au premier clic
   // et gardee tant que l'envoi n'a pas reussi : un double clic, un F5 pendant
@@ -1324,7 +1324,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
       // de la Rückmeldung que l'Abteilung fera. `akteur` est le rôle de la
       // session (App.jsx passe `drole`), jamais une personne : une cloche se
       // poste à un métier, pas à un nom.
-      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: clean(form.beschreibung) || null, rolle: form.rolle || null, gesetztVon: akteur, clientRequestId: zielRuf() });
+      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: clean(form.beschreibung) || null, ...zielSendung(form), gesetztVon: akteur, clientRequestId: zielRuf() });
       zielRufRef.current = null;
       toast && toast("✓ " + tt("Ziel gespeichert")); setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -1393,9 +1393,9 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
                   <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
                 <label className="lbl">{tt("Abteilung (optional)")}
                   <JosanWahl className="inp" value={form.rolle} onChange={(e) => setForm({ ...form, rolle: e.target.value })}>
-                    <option value="">{tt("— alle —")}</option>
+                    <option value="">{tt("— ohne Abteilung —")}</option><option value={ZIEL_AN_ALLE}>{tt("Alle Abteilungen")}</option>
                     {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
-                  </JosanWahl></label>
+                  </JosanWahl></label><ZielEmpfaengerWahl form={form} setForm={setForm} mitarbeiter={mitarbeiter} akteur={akteur} />
                 <label className="lbl taa-breit">{tt("Titel")} *
                   <input className="inp" value={form.titel} onChange={(e) => setForm({ ...form, titel: e.target.value })} /></label>
                 <label className="lbl taa-breit">{tt("Beschreibung")}
@@ -1841,11 +1841,71 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
 
   switch (view) {
     case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;
-    case "ziele":        return <ZieleTab ko={ko} toast={toast} akteur={akteur} />;
+    case "ziele":        return <ZieleTab ko={ko} toast={toast} akteur={akteur} mitarbeiter={mitarbeiter || []} />;
     case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur}
       istErreichbar={istErreichbar} welt={welt} goto={goto}
       onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;
     case "koord":
     default:             return <KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} />;
   }
+}
+
+// ============================================================
+//  30.10.2026 · HOTFIX Nr. 3 (#43) — LES EMPFÄNGER D'UN ZIEL.
+//  Le choix « Abteilung » au-dessus reste la voie d'avant (une seule, ou
+//  « Alle Abteilungen ») ; ce bloc AJOUTE les autres cibles : d'autres
+//  Abteilungen, des MA nommés, « Alle Mitarbeiter », « Gesamtes
+//  Dispo-Personal ». L'écran ne dédoublonne rien lui-même et ne juge aucun
+//  droit : il dit combien de Ziele partiront, en lisant la MÊME règle que la
+//  porte (`zielSendung` → `zielEmpfaengerAufloesen`, logic.js).
+// ============================================================
+function ZielEmpfaengerWahl({ form, setForm, mitarbeiter = [], akteur = "" }) {
+  const [suche, setSuche] = useState("");
+  const e = form.empfaenger || {};
+  const setze = (patch) => setForm({ ...form, empfaenger: { ...e, ...patch } });
+  const umschalten = (feld, wert) => {
+    const alt = Array.isArray(e[feld]) ? e[feld] : [];
+    setze({ [feld]: alt.includes(wert) ? alt.filter((x) => x !== wert) : [...alt, wert] });
+  };
+  const aktive = useMemo(() => (mitarbeiter || [])
+    .filter((m) => m && m.id && !m.ausgeschieden && !m.inaktiv), [mitarbeiter]);
+  const s = suche.trim().toLowerCase();
+  const treffer = aktive.filter((m) => !s || String(m.name || "").toLowerCase().includes(s)).slice(0, 60);
+  const sendung = zielSendung(form);
+  const anzahl = sendung.empfaenger
+    ? ((zielEmpfaengerAufloesen(sendung.empfaenger, akteur).ziele || []).length)
+    : (sendung.rolle ? 1 : 0);
+  const abtGesperrt = form.rolle === ZIEL_AN_ALLE || !!e.dispoPersonal;
+  return (
+    <fieldset className="lbl taa-breit koo-empfaenger">
+      <legend>{tt("Weitere Empfänger (optional)")}</legend>
+      <label><input type="checkbox" checked={!!e.dispoPersonal}
+        onChange={(ev) => setze({ dispoPersonal: ev.target.checked })} /> {tt("Gesamtes Dispo-Personal")}</label>{" "}
+      <label><input type="checkbox" checked={!!e.alleMitarbeiter}
+        onChange={(ev) => setze({ alleMitarbeiter: ev.target.checked })} /> {tt("Alle Mitarbeiter")}</label>
+      <div className="hint">{tt("Weitere Abteilungen")}</div>
+      <div>
+        {KOORD_ROLLEN.map((r) => (
+          <label key={r}><input type="checkbox" disabled={abtGesperrt || form.rolle === r}
+            checked={form.rolle === r || (e.rollen || []).includes(r)}
+            onChange={() => umschalten("rollen", r)} /> {rolleLabel(r)}{" "}</label>))}
+      </div>
+      <div className="hint">{tt("Einzelne Mitarbeiter")}</div>
+      <input className="inp" aria-label={tt("Mitarbeiter suchen")} placeholder={tt("Mitarbeiter suchen")}
+        value={suche} onChange={(ev) => setSuche(ev.target.value)} disabled={!!e.alleMitarbeiter} />
+      <div>
+        {treffer.map((m) => (
+          <label key={m.id}><input type="checkbox" disabled={!!e.alleMitarbeiter}
+            checked={(e.ma || []).includes(m.id)}
+            onChange={() => setForm({ ...form, empfaenger: { ...e,
+              ma: (e.ma || []).includes(m.id) ? (e.ma || []).filter((x) => x !== m.id) : [...(e.ma || []), m.id],
+              maNamen: { ...(e.maNamen || {}), [m.id]: m.name || null } } })} /> {m.name || m.id}{" "}</label>))}
+      </div>
+      <div className="hint">{anzahl === 0
+        ? tt("Ohne Empfänger: das Ziel steht nur in dieser Liste.")
+        : anzahl === 1
+        ? tt("Wird als 1 Ziel gesendet.")
+        : tt("Wird als {n} Ziele gesendet — jeder Empfänger erhält es genau einmal.").replace("{n}", String(anzahl))}</div>
+    </fieldset>
+  );
 }

@@ -44,7 +44,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
-import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
+import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS, ZIEL_AN_ALLE, zielAnAllePlan,   // HOTFIX Nr. 3 (30.10.2026)
   // 04.09.2026 - R6 : qui defait quoi (« le decideur ou plus haut »).
   darfOrganisationZuruecknehmen, darfPruefungAufheben,
   // 04.09.2026 (19 h 55 / 20 h 00) - le CYCLE DE SUIVI : Ruckmeldung de
@@ -95,7 +95,7 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   organisationZurueckgezogenNotif,
   // 04.09.2026 (16 h 35) - WILFRID : « les Ziele fixes doivent etre RECUS
   // par les differentes Abteilungen ».
-  zielZugewiesenNotif,
+  zielZugewiesenNotif, zielGesendetNotif,
   // 04.09.2026 (19 h 55 / 20 h 00) - les cloches qui REMONTENT vers celui qui
   // a pose, et le verdict qu il rend sur une Aufgabe.
   zielRueckmeldungNotif, aufgabeRueckmeldungNotif,
@@ -955,8 +955,8 @@ const kv = {
       // d'avant ce soir sont tous nés de l'écran `ziele`, celui du Teamleiter.
       gesetztVon: uebernehmen("gesetztVon", ZIEL_POSEUR_STANDARD),
     };
-    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
-    // ENVOI N'EST PAS DEUX OBJECTIFS. La garde du dessus est armee par l'id : elle
+    if (felder.rolle === ZIEL_AN_ALLE || (z.empfaenger && typeof z.empfaenger === "object")) return zielAnAlleSchreiben(S, felder, alt, z);   // HOTFIX Nr. 3 : plusieurs Empfänger = un Ziel par cible, UNE écriture (voir fin de fichier)
+    // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX OBJECTIFS. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
     // seul chemin qu'un double clic emprunte. Mesure du banc rouge : deux envois du meme objectif posaient 2 objectifs dans la semaine 48, et le taux d'atteinte comptait deux fois le meme objectif.
     // L'envoi porte donc sa propre clef, frappee par l'EMETTEUR a chaque envoi
@@ -2119,4 +2119,38 @@ export async function seedeDemoKoordination(jetztD = new Date()) {
   try {
     queryClient.invalidateQueries({ queryKey: ["koordination"] });
   } catch { /* hors React */ }
+}
+
+// ============================================================
+//  30.10.2026 · HOTFIX Nr. 3 (#43) — PLUSIEURS EMPFÄNGER, DÉPLIÉS EN UNE FOIS.
+//  Appelée par `zielSpeichern` APRÈS `zielFehler`, le contrôle du statut et la
+//  garde de la porte (domaine « ziele ») : elle ne juge aucun droit elle-même.
+//  Le plan est pur (`zielAnAllePlan`, logic.js) ; ici, les trois effets — et
+//  chacun UNE fois, au lieu de N écritures concurrentes sur la même clef :
+//    · UNE écriture de `state:koordination` (tous les Ziele dépliés) ;
+//    · UNE ligne au Verlauf (`ziel_angelegt`, ref = la clef de l'envoi, qui
+//      nomme chaque Ziel et sa cible) — pas N écritures du journal ;
+//    · UN lot de cloches (`sendeAlle` : une seule photo de la liste), à l'id
+//      déterministe `ziel:<id>:<cible>`.
+//  Un rejeu dont toutes les clefs existent déjà n'écrit RIEN.
+// ============================================================
+async function zielAnAlleSchreiben(S, felder, alt, z) {
+  if (alt) throw new Error("Ein bestehendes Ziel kann nicht an mehrere Empfänger oder alle Abteilungen gehen — bitte neu anlegen");
+  const auswahl = (z.empfaenger && typeof z.empfaenger === "object") ? z.empfaenger : { alleAbteilungen: true };
+  const plan = zielAnAllePlan(S.ziele, { ...felder, rolle: null }, { clientRequestId: z.clientRequestId,
+    neueId: uid, jetztIso: jetzt(), auswahl });
+  if (!plan.angelegt.length) return plan.alle;
+  await sSet(KOORD_KEY, { ...S, ziele: plan.ziele });
+  await spure({ aktion: "ziel_angelegt", ref: plan.gruppe, vorher: null, nachher: felder.titel || null,
+    details: { titel: felder.titel || null, rolle: null, mehrereEmpfaenger: true,
+      rollen: plan.angelegt.filter((x) => x.rolle).map((x) => x.rolle),
+      adressen: plan.angelegt.filter((x) => x.an).map((x) => x.an),
+      ziele: plan.angelegt.map((x) => ({ id: x.id, rolle: x.rolle || null, an: x.an || null })),
+      periode: felder.periode || null, datum: felder.datum || null,
+      status: felder.status || null, gesetztVon: felder.gesetztVon || null } });
+  const glocken = plan.angelegt.map((x) => (x.rolle
+    ? zielZugewiesenNotif(x.rolle, { zielId: x.id, titel: x.titel, periode: x.periode, datum: x.datum, status: x.status, neu: true })
+    : zielGesendetNotif(x.an, { zielId: x.id, titel: x.titel, periode: x.periode, datum: x.datum }))).filter(Boolean);
+  try { if (glocken.length) await notificationsRepository.sendeAlle(glocken); } catch { /* notif indisponible */ }
+  return plan.alle;
 }
