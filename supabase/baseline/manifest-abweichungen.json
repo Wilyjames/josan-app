@@ -2529,6 +2529,7 @@
       "tabelle:app_state_c12_schalter",
       "trigger:profiles.trg_07_c12_ein_konto_je_akte"
     ],
+    "20261031099910": [],
     "20261031099300": [
       "koerper:kv4_teile(p_text text, p_spec jsonb)"
     ],

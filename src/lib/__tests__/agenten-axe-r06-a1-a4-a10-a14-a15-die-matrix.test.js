@@ -125,7 +125,7 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       nachtrag: ["projekte"], nachtrag_entscheiden: ["projekte"],
       abschluss: ["monat"], buero: ["lohnmonat", "lohnauto"], kraftstoff: ["fuel"],
       unterkunft: ["unterkunft"], fahrgemeinschaft: ["fahrgemeinschaft"],
-      kosten: ["statzuord", "kosten"],
+      kosten: ["statzuord", "kosten"], erloes_zuordnung: ["defizit", "ln"],   // 30.10.2026 QCM A1 (K1-ERLOES) : G1 vit dans Statistik › Wirtschaft et LN › Rechnungen
       // 27.10.2026 R3.3 Inhaber-Entscheid : le dépôt de l agregat state:lohnkosten se fait à l ouverture
       // de la Statistik (useRentabilitaet) — ses quatre écrans. La rôle `lohn` porte le droit SANS
       // voir aucun d eux : écart OUVERT, nommé ci-dessous (OFFEN_TUER + it.fails), pas effacé.
@@ -607,7 +607,7 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // DB ». Le domaine garde la Mappe seule (perimetre, constats a la main,
     // Gleissicherung saisie) et aucun effet ; master, chefin, qm.
     // 27.10.2026 (W4, A14) : cinquante-deux, + `checkliste_abzeichnen` (Note 29, « QM behält seine Kontrollen »).
-    expect(BEREICHE.length).toBe(56);  // 56 le 30.10.2026 (QCM B7 b, Inhaber : + urlaubkonto) ; 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
+    expect(BEREICHE.length).toBe(57);  // 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 56 le 30.10.2026 (QCM B7 b, Inhaber : + urlaubkonto) ; 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)  +  56 le 30.10.2026 (QCM A1, K1-ERLOES : + erloes_zuordnung) ; 54 le 28.10.2026 (r35, Inhaber : + stammdaten_import) ; 55 le 28.10.2026 (Koordinator 13:3x : + dossier, Lücke state:dossiers ohne Matrixzeile geschlossen, qm verpasst vier statt drei) ; 51 depuis « nachfassen » (22.10, §0 bis l.280), 52 le 27.10 ; 53 le 27.10.2026 (R3.3 Inhaber-Entscheid : + lohnkosten_ablage)
     expect(BEREICHE).toContain("checkliste_abzeichnen");
     expect(BEREICHE).toContain("audit_mappe");
     expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
@@ -702,9 +702,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // du jour : « il les recoit et les bearbeiten sous le controle du
     // Qualitätsmanager. »
     // 08.10.2026, clause 396 : cinquante depuis `audit_mappe` (l Audit-Mappe).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(56);  // + urlaubkonto (30.10.2026, QCM B7 b) ; + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(57);  // 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; + urlaubkonto (30.10.2026, QCM B7 b) ; + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)  +  + erloes_zuordnung (30.10.2026, QCM A1) ; + dossier (28.10.2026, Koordinator 13:3x) ; + stammdaten_import (28.10.2026 r35, Inhaber) ; +« nachfassen », + checkliste_abzeichnen (27.10.2026), + lohnkosten_ablage (27.10.2026 R3.3 Inhaber-Entscheid)
     // Les deux qui ecrivent PARTOUT sont donc a 50, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 56).map((a) => a.profil)).toEqual(["master", "chefin"]);   // 30.10.2026 QCM B7 b : 56 (+ urlaubkonto) ; r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55
+    expect(audit.filter((a) => a.schreibt === 57).map((a) => a.profil)).toEqual(["master", "chefin"]);  // 57 (Vereinigung K3-TRAIN-2, roles.js gezaehlt) ; 30.10.2026 QCM B7 b : 56 (+ urlaubkonto) ; r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55  +  QCM A1 : 56 ; r35 : 54 ; 28.10.2026 (Koordinator 13:3x, + dossier) : 55
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois

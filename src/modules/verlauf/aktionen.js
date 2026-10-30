@@ -765,7 +765,7 @@ export const AKTION_LABEL = {
   psa_bestellung_geloescht: "PSA-Bestellung gelöscht",
   qr_einzel_kategorie_gesetzt: "QR-Kategorie gesetzt",
   re_gesetzt: "Rechnungsnummer gesetzt",
-  rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet",
+  rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet", erloes_schicht_zugeordnet: "Rechnung der Schicht zugeordnet (Erlös)", erloes_schicht_entfernt: "Rechnung von der Schicht entfernt (Erlös)",   // QCM A1 · K1-ERLOES
   rechnung_manuell_entfernt: "Von Hand erfasste Rechnung entfernt",
   rechnung_manuell_erfasst: "Rechnung von Hand erfasst",
   rechnung_manuell_zugeordnet: "Rechnung von Hand zugeordnet",
