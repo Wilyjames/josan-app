@@ -357,7 +357,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
 
           Une phrase, hors ligne seulement — en ligne elle serait fausse.
           ============================================================ */}
-      {(!online || planGeraet.length > 0) && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}{planRejeuZeile}
+      {!online && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}{online && planGeraet.length > 0 && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}{planRejeuZeile}
       {wartend > 0 &&
         <span className="off-wartend">
           <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {gruende.map((g) => haltGrundSatz(g)).join(" ")}
