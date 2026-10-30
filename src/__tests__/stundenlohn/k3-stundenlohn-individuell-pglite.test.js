@@ -36,7 +36,8 @@ vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {},
 }));
 // Die zwei Wege, die das Gerät nicht hat : der KV (app_state) und die Tür der Tabelle — beide gehen an PGlite.
-const H = vi.hoisted(() => ({ db: null, wer: "lohn", U: null }));
+const H = vi.hoisted(() => ({ db: null, wer: "lohn", U: null, verlauf: [] }));
+vi.mock("../../lib/verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: async (e) => { H.verlauf.push(e); return e; } }));
 async function als(wer, fn) {
   await H.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: H.U[wer], role: "authenticated" })]);
   await H.db.exec("set role authenticated");
@@ -116,6 +117,8 @@ describe("K3-STUNDENLOHN · individueller Stundenlohn unter read_from.lohn = tab
     expect(e && e.message, "Speichern scheitert an der nachhinkenden Tabelle").toBeNull();
     expect(await kvStd()).toBe(23.75);
     expect(await tabelle()).toBe(23.75);
+    expect(H.verlauf.filter((v) => v.aktion === "lohn_tabellen_nachgezogen").map((v) => [v.domaene, v.ref, v.details.anzahl > 0]),
+      "die Sammelschreibung steht im Verlauf").toEqual([["lohn", "state:lohnsaetze", true]]);
     L.lohnsaetzeVergessen();
     expect((await L.stammdatenLesen()).loehne[ANNA].std, "nach dem Neuladen").toBe(23.75);
     // und die nächste Eingabe geht ohne Umweg durch

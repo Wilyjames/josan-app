@@ -1095,5 +1095,12 @@ async function tabelleNachziehen(altLs, neuLs) {
   try { if (liste.length) await lohnSchreiben(liste); }
   catch (e) { if (e && e.code === "satz_geaendert") return false; throw e; }
   abgleichZaehlen("lohn", "nachgezogen");
+  // Une écriture groupée dans les barèmes laisse sa trace, comme `lohnAbgleichen` (K3-PRÜFER-G 6522868275, ①).
+  if (liste.length) {
+    try {
+      await logEreignis({ domaene: "lohn", aktion: "lohn_tabellen_nachgezogen", ref: "state:lohnsaetze",
+        details: { anzahl: liste.length, grund: "Tabelle hinkte dem KV nach (beim Speichern nachgezogen)" } });
+    } catch { /* journal best-effort */ }
+  }
   return true;
 }
