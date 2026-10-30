@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T18:53:14.666Z",
+ "erzeugtAm": "2026-10-30T19:06:18.129Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7411
+   "gestes": 7419
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,16 +27,16 @@
   "liens": 3158,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7411,
-  "gestesPorteurs": 5497,
-  "liensOuverts": 3153,
+  "gestes": 7419,
+  "gestesPorteurs": 5505,
+  "liensOuverts": 3158,
   "liensFermes": 0,
-  "liensSansGeste": 5,
-  "portesSansGeste": 1,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
   "portesEcriture": 532,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13475,
+  "lectures": 13485,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -2430,6 +2430,18 @@
      "akteur": "gf",
      "deckt": [
       "lien:planungRepository.writeIndex>kv:plan:index"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|projekteRepository.nachtragAendern#kontrolle",
+     "tor": "projekteRepository.nachtragAendern",
+     "akteur": "gf",
+     "deckt": [
+      "lien:projekteRepository.nachtragAendern>kv:state:eventlog",
+      "lien:projekteRepository.nachtragAendern>kv:state:nachtraege",
+      "lien:projekteRepository.nachtragAendern>lokal:verlauf:offen",
+      "lien:projekteRepository.nachtragAendern>tabelle:event_log",
+      "lien:projekteRepository.nachtragAendern>tabelle:papierkorb"
      ]
     },
     {
@@ -5404,6 +5416,18 @@
      ]
     },
     {
+     "id": "2026-11-26|projektmanager|ohne-grund|projekteRepository.nachtragAendern#kontrolle",
+     "tor": "projekteRepository.nachtragAendern",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:projekteRepository.nachtragAendern>kv:state:eventlog",
+      "lien:projekteRepository.nachtragAendern>kv:state:nachtraege",
+      "lien:projekteRepository.nachtragAendern>lokal:verlauf:offen",
+      "lien:projekteRepository.nachtragAendern>tabelle:event_log",
+      "lien:projekteRepository.nachtragAendern>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|projektmanager|ohne-grund|projekteRepository.nachtragErfassen#kontrolle",
      "tor": "projekteRepository.nachtragErfassen",
      "akteur": "projektmanager",
@@ -5416,6 +5440,18 @@
       "lien:projekteRepository.nachtragErfassen>tabelle:event_log",
       "lien:projekteRepository.nachtragErfassen>tabelle:notifications",
       "lien:projekteRepository.nachtragErfassen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|projektmanager|ohne-n0|projekteRepository.nachtragAendern#kontrolle",
+     "tor": "projekteRepository.nachtragAendern",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:projekteRepository.nachtragAendern>kv:state:eventlog",
+      "lien:projekteRepository.nachtragAendern>kv:state:nachtraege",
+      "lien:projekteRepository.nachtragAendern>lokal:verlauf:offen",
+      "lien:projekteRepository.nachtragAendern>tabelle:event_log",
+      "lien:projekteRepository.nachtragAendern>tabelle:papierkorb"
      ]
     },
     {
@@ -5441,6 +5477,18 @@
       "lien:anschlaegeRepository.erstellen>lokal:verlauf:offen",
       "lien:anschlaegeRepository.erstellen>tabelle:event_log",
       "lien:anschlaegeRepository.erstellen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|projektmanager|ohne-r2|projekteRepository.nachtragAendern#kontrolle",
+     "tor": "projekteRepository.nachtragAendern",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:projekteRepository.nachtragAendern>kv:state:eventlog",
+      "lien:projekteRepository.nachtragAendern>kv:state:nachtraege",
+      "lien:projekteRepository.nachtragAendern>lokal:verlauf:offen",
+      "lien:projekteRepository.nachtragAendern>tabelle:event_log",
+      "lien:projekteRepository.nachtragAendern>tabelle:papierkorb"
      ]
     },
     {
@@ -5493,6 +5541,18 @@
       "lien:anschlaegeRepository.loeschen>lokal:verlauf:offen",
       "lien:anschlaegeRepository.loeschen>tabelle:event_log",
       "lien:anschlaegeRepository.loeschen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|projektmanager|passage|projekteRepository.nachtragAendern#kontrolle",
+     "tor": "projekteRepository.nachtragAendern",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:projekteRepository.nachtragAendern>kv:state:eventlog",
+      "lien:projekteRepository.nachtragAendern>kv:state:nachtraege",
+      "lien:projekteRepository.nachtragAendern>lokal:verlauf:offen",
+      "lien:projekteRepository.nachtragAendern>tabelle:event_log",
+      "lien:projekteRepository.nachtragAendern>tabelle:papierkorb"
      ]
     },
     {
@@ -6081,6 +6141,18 @@
       "lien:materialRepository.verbrauchsartSetzen>lokal:verlauf:offen",
       "lien:materialRepository.verbrauchsartSetzen>tabelle:event_log",
       "lien:materialRepository.verbrauchsartSetzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragAendern#kontrolle",
+     "tor": "projekteRepository.nachtragAendern",
+     "akteur": "qm",
+     "deckt": [
+      "lien:projekteRepository.nachtragAendern>kv:state:eventlog",
+      "lien:projekteRepository.nachtragAendern>kv:state:nachtraege",
+      "lien:projekteRepository.nachtragAendern>lokal:verlauf:offen",
+      "lien:projekteRepository.nachtragAendern>tabelle:event_log",
+      "lien:projekteRepository.nachtragAendern>tabelle:papierkorb"
      ]
     },
     {
@@ -12160,6 +12232,11 @@
     "projekteRepository.anlegen>tabelle:event_log",
     "projekteRepository.anlegen>tabelle:notifications",
     "projekteRepository.anlegen>tabelle:papierkorb",
+    "projekteRepository.nachtragAendern>kv:state:eventlog",
+    "projekteRepository.nachtragAendern>kv:state:nachtraege",
+    "projekteRepository.nachtragAendern>lokal:verlauf:offen",
+    "projekteRepository.nachtragAendern>tabelle:event_log",
+    "projekteRepository.nachtragAendern>tabelle:papierkorb",
     "projekteRepository.nachtragErfassen>kv:state:eventlog",
     "projekteRepository.nachtragErfassen>kv:state:nachtraege",
     "projekteRepository.nachtragErfassen>kv:state:notifv2",
@@ -24485,6 +24562,18 @@
      ]
     },
     {
+     "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragAendern#kontrolle",
+     "tor": "projekteRepository.nachtragAendern",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:projekteRepository.nachtragAendern>kv:state:eventlog",
+      "lien:projekteRepository.nachtragAendern>kv:state:nachtraege",
+      "lien:projekteRepository.nachtragAendern>lokal:verlauf:offen",
+      "lien:projekteRepository.nachtragAendern>tabelle:event_log",
+      "lien:projekteRepository.nachtragAendern>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragErfassen#kontrolle",
      "tor": "projekteRepository.nachtragErfassen",
      "akteur": "projektmanager",
@@ -29438,6 +29527,11 @@
     "projekteRepository.loeschen>lokal:verlauf:offen",
     "projekteRepository.loeschen>tabelle:event_log",
     "projekteRepository.loeschen>tabelle:papierkorb",
+    "projekteRepository.nachtragAendern>kv:state:eventlog",
+    "projekteRepository.nachtragAendern>kv:state:nachtraege",
+    "projekteRepository.nachtragAendern>lokal:verlauf:offen",
+    "projekteRepository.nachtragAendern>tabelle:event_log",
+    "projekteRepository.nachtragAendern>tabelle:papierkorb",
     "projekteRepository.nachtragErfassen>kv:state:eventlog",
     "projekteRepository.nachtragErfassen>kv:state:nachtraege",
     "projekteRepository.nachtragErfassen>kv:state:notifv2",
@@ -63794,6 +63888,18 @@
      ]
     },
     {
+     "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.nachtragAendern#kontrolle",
+     "tor": "projekteRepository.nachtragAendern",
+     "akteur": "projektmanager",
+     "deckt": [
+      "lien:projekteRepository.nachtragAendern>kv:state:eventlog",
+      "lien:projekteRepository.nachtragAendern>kv:state:nachtraege",
+      "lien:projekteRepository.nachtragAendern>lokal:verlauf:offen",
+      "lien:projekteRepository.nachtragAendern>tabelle:event_log",
+      "lien:projekteRepository.nachtragAendern>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.nachtragErfassen#kontrolle",
      "tor": "projekteRepository.nachtragErfassen",
      "akteur": "projektmanager",
@@ -67293,6 +67399,11 @@
     "projekteRepository.loeschen>lokal:verlauf:offen",
     "projekteRepository.loeschen>tabelle:event_log",
     "projekteRepository.loeschen>tabelle:papierkorb",
+    "projekteRepository.nachtragAendern>kv:state:eventlog",
+    "projekteRepository.nachtragAendern>kv:state:nachtraege",
+    "projekteRepository.nachtragAendern>lokal:verlauf:offen",
+    "projekteRepository.nachtragAendern>tabelle:event_log",
+    "projekteRepository.nachtragAendern>tabelle:papierkorb",
     "projekteRepository.nachtragErfassen>kv:state:eventlog",
     "projekteRepository.nachtragErfassen>kv:state:nachtraege",
     "projekteRepository.nachtragErfassen>kv:state:notifv2",
@@ -89340,46 +89451,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "projekteRepository.nachtragAendern",
-   "modul": "projekte",
-   "datei": "src/modules/projekte/repository.js",
-   "zeile": 641,
-   "profile": [
-    "master",
-    "gf",
-    "statistiker",
-    "projektmanager"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-     "zeile": 438,
-     "ecran": "ProjekteBereich",
-     "ansichten": [
-      "projekte"
-     ],
-     "ancres": [
-      "chefin-nachtrag",
-      "machbarkeit.tor",
-      "pm-baustellen-uebernehmen",
-      "pm-projekt-anlegen",
-      "pm-projekt-bearbeiten",
-      "pm-projekt-loeschen"
-     ],
-     "durch": "src/lib/befehle.metier.js#nachtragAendern"
-    }
-   ],
-   "liens": [
-    "projekteRepository.nachtragAendern>kv:state:eventlog",
-    "projekteRepository.nachtragAendern>kv:state:nachtraege",
-    "projekteRepository.nachtragAendern>lokal:verlauf:offen",
-    "projekteRepository.nachtragAendern>tabelle:event_log",
-    "projekteRepository.nachtragAendern>tabelle:papierkorb"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
