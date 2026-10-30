@@ -11,7 +11,7 @@
 // « Ü »/« ÜZ »/« Überstund » beginnt und die als WOCHENTAG-Regel über alle 7 Tage angelegt ist
 // (sie zahlt ihren Satz auf JEDE Stunde, Bank k1-lohn-zuschlag-euro-uez ②), bekommt EINE neue
 // Version gleichen Namens ab `--ab` : Typ `ueberstunden`, Schwelle `--referenz` h je Einsatz
-// (QCM B1.1 b, B1.4 b), gleicher Satz, gleiche Lohnart. Dieselbe Funktion wie der Knopf am Schirm
+// (QCM B1.1 a « par mission », B1.4 a « 8 h pour tous »), gleicher Satz, gleiche Lohnart. Dieselbe Funktion wie der Knopf am Schirm
 // (src/modules/lohn/zuschlagSaetze.js#uezNach8hUmwandeln). NICHTS wird gelöscht : die alte Version
 // bleibt und rechnet weiter für alles VOR dem Datum. Ein `--ab` in einem geschlossenen Monat
 // (`state:monatsabschluss`) wird verweigert.

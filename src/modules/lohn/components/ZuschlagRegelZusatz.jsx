@@ -6,7 +6,7 @@
 //    (« le lohnmanager peut lui-même entrer les taux en euro de tous les
 //    zuschläge », QCM B1.2). Rechnung : lib/lohn.js#zuschlagEuro.
 //  · UezSchwelle : die Art « Überstunden (nach X h/Tag) » trägt ihre Schwelle
-//    (Standard 8 h, je Einsatz : QCM B1.1 b, B1.4 b).
+//    (Standard 8 h, je Einsatz : QCM B1.1 a « par mission », B1.4 a « 8 h pour tous »).
 //  · UezHinweis : eine ÜZ-Regel, die als Wochentag Mo–So angelegt ist, zahlt auf
 //    JEDE Stunde. Rot markiert, mit dem Knopf « In ÜZ nach 8 h umwandeln » : neue
 //    Version ab Datum, nichts gelöscht (../zuschlagSaetze.js#uezNach8hUmwandeln).

@@ -215,7 +215,7 @@ export async function zuschlagSatzEintragen({ sd, eingabe, drole, geschlossen = 
 //  `zuschlaegeFuer` (lib/lohn.js) zählt bei Typ « tag » JEDE gelebte Minute eines
 //  angehakten Wochentags : diese Regel zahlt also 25 % auf ALLE Stunden, ab der
 //  ersten (Bank k1-lohn-zuschlag-euro-uez ②). Der ÜZ gilt erst NACH der Tages-
-//  referenz (Typ `ueberstunden`, Standard 8 h, je Einsatz : QCM B1.1 b, B1.4 b).
+//  referenz (Typ `ueberstunden`, Standard 8 h, je Einsatz : QCM B1.1 a « par mission », B1.4 a « 8 h pour tous »).
 //  Der Schirm markiert eine solche Regel rot ; der Knopf legt eine NEUE Version
 //  gleichen Namens ab Datum an (Typ ueberstunden, gleicher Satz, gleiche Lohnart).
 //  Nichts wird gelöscht : die alte Version bleibt in der Historie und rechnet

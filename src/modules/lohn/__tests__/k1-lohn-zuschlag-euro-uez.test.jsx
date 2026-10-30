@@ -1,7 +1,7 @@
 // ============================================================
 //  K1-LOHN-ZUSCHLAG · 30.10.2026 — INHABER-AUFTRAG 20:30Z (Foto 1, #43 6532799236) :
 //  « le lohnmanager peut lui-même entrer les taux en euro de tous les zuschläge.
-//    le uz c'est après 8h corrige. » + QCM B1.2 « en % et en eur/h », B1.1 b, B1.4 b, B1.5 a.
+//    le uz c'est après 8h corrige. » + QCM B1.2 « en % et en eur/h », B1.1 a (je Einsatz), B1.4 a (8 h für alle), B1.5 a.
 //
 //  ① €/h je Zuschlag : Nacht 2 h × 3,00 €/h = 6,00 € (Lohn UND Nachweis) ; ohne €-Satz der % ;
 //     Addition mit einem %-Zuschlag (B1.5 a) ; Eintrag « ab Datum » am Schirm des Lohnmanagers.
