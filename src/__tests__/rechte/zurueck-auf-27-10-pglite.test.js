@@ -1,140 +1,135 @@
 // ============================================================
 //  K4-RECHTE-ZURUECK · 30.10.2026 — LA BANQUE DU RETOUR AU 27.10.
-//  Inhaber (#43 6522735763, Korrektur 6522744937) : « alle Zugänge je Profil
-//  wie am 27.10. (Ende des Tages) », nicht der Ort der Daten.
+//  Inhaber (#43 6522735763, Korrektur 6522744937) ; K1 (6524187269) ;
+//  K4-PRÜFER-RZ (6524413608, ROT sur 73f17f8a4 : points 1–4).
 //
 //  PGlite, en processus, aucune base touchée :
-//   ① les migrations présentes au 27.10. (liste du .stand.json), puis le
-//     STICHTAG (photo S27 des tables d'accès), puis le reste jusqu'à
-//     ad11ace5f, plus un « changement par l'écran » après le Stichtag
-//     (QM perd deux droits, une colonne du plan bascule) — photo SH ;
-//   ② --vorschau n'écrit rien ;
-//   ③ --ja : une Sicherung (public.sicherungen, welt 'zugaenge', aucune
-//     ligne sicherung_tabellen), puis role_permissions / plan_spalten_rechte
-//     EXACTEMENT = S27 (les droits inconnus au 27.10. restent comme aujourd'hui) ;
-//     toutes les autres tables (KV app_state, catalogue, Schreibmatrix,
-//     Teilrechte, données) restent à l'octet ;
-//   ④ --ja une seconde fois : rien (idempotent) ; une Vorschau périmée ne
-//     passe pas (somme de contrôle) ;
-//   ⑤ --rollback <id> : de nouveau EXACTEMENT SH, données intactes.
-//  Rouge avant : scripts/rechte/zurueck-auf-27-10.mjs n'existait pas.
+//   ① migrations du Stichtag (fixture : la LISTE seule), Stichtag, puis le
+//     reste jusqu'à ad11ace5f, plus un changement PAR L'ÉCRAN (akteur posé) ;
+//   ② --vorschau n'écrit rien et imprime une Prüfsumme ;
+//   ③ --ja sans / avec une fausse Prüfsumme : Exit 2, rien d'écrit ;
+//     avec la Prüfsumme de la Vorschau : Sicherung, puis EXACTEMENT le Stichtag
+//     (role_permissions, plan_spalten_rechte, Katalog-Standard des trois
+//     daten_lesen) ; KV, données et reste du catalogue intacts ;
+//   ④ idempotent ; Journal strict (insert fantôme, Journal vide, Stichtag avant
+//     le début du Journal) : Exit 2 ; Gegenprobe non vide (changement sans
+//     écran hors code) : Exit 2 ;
+//   ⑤ --rollback : de nouveau EXACTEMENT aujourd'hui ;
+//   ④b jamais une ligne rolle = 'mitarbeiter' (trg_15) : Exit 2 ;
+//   ⑥ (fichier voisin -neues-recht-) un droit sans ligne au Stichtag n'est jamais touché.
+//  Rouge avant : 73f17f8a4 n'exporte ni Prüfsumme, ni Journal strict, ni
+//  Katalog-Standard (import rouge) ; mutation « sans Standard » : ③ rouge.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import path from "node:path";
-import process from "node:process";
 import {
-  lauf, pgliteBauen, standLaden, sqlHerstellen, hashRp, hashPsr, SQL_HASH_RP, SQL_HASH_PSR,
+  lauf, sqlHerstellen, hashRp, hashPsr, hashStd, SQL_HASH_RP, SQL_HASH_STD, SQL_IST_STD, STANDARD_27_10, CODE_DELTA,
 } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
+import { LISTE, still, fehlerVon, welt } from "./_zurueck-welt.js";
 
-const MIG = path.join(process.cwd(), "supabase", "migrations");
-const SEED = path.join(process.cwd(), "supabase", "seed.sql");
-const stand = standLaden();
-const AUSSER = new Set(["role_permissions", "plan_spalten_rechte", "sicherungen", "event_log", "event_idempotenz"]);
-
-let db, stichtag, S27, SH;
-const q = async (sql) => (await db.query(sql)).rows;
-const exec = { lesen: (sql) => q(sql), schreiben: (sql) => db.exec(sql) };
-const still = () => {};
-const rp = async () => (await q("select rolle::text as rolle, permission from public.role_permissions")).map((r) => `${r.rolle}|${r.permission}`).sort();
-const psr = async () => (await q("select rolle::text as rolle, spalte, darf_schreiben from public.plan_spalten_rechte")).map((r) => `${r.rolle}|${r.spalte}|${r.darf_schreiben}`).sort();
-async function fingerabdruck() {
-  const tabs = (await q(`select c.relname as t from pg_class c join pg_namespace n on n.oid = c.relnamespace
-    where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relispartition order by 1`)).map((r) => r.t).filter((t) => !AUSSER.has(t) && !t.startsWith("event_log"));
-  const fa = {};
-  for (const t of tabs) fa[t] = (await q(`select md5(coalesce(string_agg(x::text, ',' order by x::text), '')) as h, count(*)::int as n from public."${t}" x`))[0];
-  return fa;
-}
-
-beforeAll(async () => {
-  db = await pgliteBauen(MIG, SEED, {
-    nur: stand.e27.migrationen,
-    nachher: async (d) => {
-      db = d;
-      S27 = { rp: await rp(), psr: await psr() };
-      stichtag = (await q("select clock_timestamp() as t"))[0].t.toISOString();
-    },
-  });
-  // le « Rechte-Schirm » après le Stichtag (Prod : QM −14 ; ici deux lignes et une colonne du plan)
-  await db.exec(`
-    delete from public.role_permissions where rolle = 'qualitaetsmanagement'
-      and permission in (select permission from public.role_permissions where rolle = 'qualitaetsmanagement' and permission like 'ansicht.%' order by permission limit 2);
-    update public.plan_spalten_rechte set darf_schreiben = not darf_schreiben
-     where (rolle, spalte) = (select rolle, spalte from public.plan_spalten_rechte order by rolle, spalte limit 1);
-    insert into public.app_state (key, value) values ('state:material', '{"artikel":[{"id":"a1"}]}'), ('app:stammdaten', '{"x":1}')
-      on conflict (key) do update set value = excluded.value;
-  `);
-  SH = { rp: await rp(), psr: await psr() };
-}, 600000);
-afterAll(async () => { if (db) await db.close(); });
+const W = welt();
 
 describe("K4-RECHTE-ZURUECK · Zugänge wie am 27.10.", () => {
-  it("① der Stand vor dem Lauf : 27.10. und heute unterscheiden sich", () => {
-    expect(S27.rp.length).toBeGreaterThan(1500);
-    expect(SH.rp).not.toEqual(S27.rp);
-    expect(SH.psr).not.toEqual(S27.psr);
-    expect(stand.delta.zurueck.length + stand.delta.faellt.length).toBeGreaterThan(0);
+beforeAll(async () => {
+    W.db = await W.bauen(LISTE);
+    await W.alsSchirm(`
+      delete from public.role_permissions where rolle = 'qualitaetsmanagement'
+        and permission in (select permission from public.role_permissions where rolle = 'qualitaetsmanagement' and permission like 'ansicht.%' order by permission limit 2);
+      update public.plan_spalten_rechte set darf_schreiben = not darf_schreiben
+       where (rolle, spalte) = (select rolle, spalte from public.plan_spalten_rechte order by rolle, spalte limit 1);`);
+    await W.db.exec(`insert into public.app_state (key, value) values ('state:material', '{"artikel":[{"id":"a1"}]}'), ('app:stammdaten', '{"x":1}')
+      on conflict (key) do update set value = excluded.value;`);
+    W.SH = { rp: await W.rp(), psr: await W.psr(), std: await W.std() };
+  }, 600000);
+  afterAll(async () => { if (W.db) await W.db.close(); });
+  let vorschau, sicherung;
+  it("① 27.10. und heute unterscheiden sich (Rechte, Plan-Spalten, Katalog-Standard)", () => {
+    expect(W.S27.rp.length).toBeGreaterThan(1500);
+    expect(W.SH.rp).not.toEqual(W.S27.rp);
+    expect(W.SH.psr).not.toEqual(W.S27.psr);
+    expect(W.SH.std).not.toEqual(STANDARD_27_10);
   });
 
-  it("② --vorschau schreibt nichts", async () => {
-    const vor = await fingerabdruck();
-    const b = await lauf(exec, { modus: "vorschau", stichtag, stand, log: still });
-    expect(b.geschrieben).toBe(false);
-    expect(b.diff.anzahl).toBeGreaterThan(0);
-    expect(await rp()).toEqual(SH.rp);
-    expect(await psr()).toEqual(SH.psr);
-    expect(await fingerabdruck()).toEqual(vor);
-    expect(Number((await q("select count(*) as n from public.sicherungen"))[0].n)).toBe(0);
+  it("② --vorschau schreibt nichts und druckt eine Prüfsumme ; Gegenprobe leer", async () => {
+    const vor = await W.fingerabdruck();
+    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still });
+    expect(vorschau.geschrieben).toBe(false);
+    expect(vorschau.pruefsumme).toMatch(/^[0-9a-f]{16}$/);
+    expect(vorschau.probe).toEqual({ codeNichtJournal: [], journalNichtCode: [] });
+    expect(vorschau.journal.ueberSchirm).toBeGreaterThan(0);
+    expect([await W.rp(), await W.psr(), await W.std(), await W.fingerabdruck()]).toEqual([W.SH.rp, W.SH.psr, W.SH.std, vor]);
   });
 
-  let sicherung;
-  it("③ --ja : Sicherung, dann exakt der Stand vom 27.10. ; Daten und KV unberührt", async () => {
-    const vor = await fingerabdruck();
-    const b = await lauf(exec, { modus: "ja", stichtag, stand, gross: true, log: still });
+  it("③a --ja ohne oder mit falscher Prüfsumme : Exit 2, nichts geschrieben", async () => {
+    for (const pruefsumme of [null, "0000000000000000"]) {
+      const e = await fehlerVon(lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme, gross: true, log: still }));
+      expect(e && e.exit).toBe(2);
+    }
+    expect(await W.rp()).toEqual(W.SH.rp);
+    expect(Number((await W.q("select count(*) as n from public.sicherungen"))[0].n)).toBe(0);
+  });
+
+  it("③ --ja mit der Prüfsumme der Vorschau : Sicherung, dann exakt der Stichtag ; Daten, KV, Katalog-Rest unberührt", async () => {
+    const vor = await W.fingerabdruck();
+    const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: vorschau.pruefsumme, gross: true, log: still });
     expect(b.geschrieben).toBe(true);
     sicherung = b.sicherungId;
-    // Rechte, die es am 27.10. nicht gab, bleiben wie heute
-    const alt = new Set([...stand.e27.katalog, ...S27.rp.map((k) => k.split("|")[1])]);
-    const erwartet = [...S27.rp.filter((k) => alt.has(k.split("|")[1])), ...SH.rp.filter((k) => !alt.has(k.split("|")[1]))].sort();
-    expect(await rp()).toEqual(erwartet);
-    expect(await psr()).toEqual(S27.psr);
-    expect(await fingerabdruck()).toEqual(vor);
-    const s = await q(`select art::text, welt, quelle, inhalt from public.sicherungen where id = '${sicherung}'`);
-    expect(s).toHaveLength(1);
+    const alt = new Set(W.S27.rp.map((k) => k.split("|")[1]));
+    expect(await W.rp()).toEqual([...W.S27.rp, ...W.SH.rp.filter((k) => !alt.has(k.split("|")[1]))].sort());
+    expect(await W.psr()).toEqual(W.S27.psr);
+    expect(await W.std()).toEqual(STANDARD_27_10);
+    expect(await W.fingerabdruck()).toEqual(vor);
+    for (const k of CODE_DELTA.zurueck) expect((await W.rp()).includes(k), k).toBe(true);
+    const s = await W.q(`select art::text, welt, quelle, inhalt from public.sicherungen where id = '${sicherung}'`);
     expect([s[0].art, s[0].welt, s[0].quelle]).toEqual(["vor_wiederherstellung", "zugaenge", "rechte-zurueck-27-10"]);
-    expect(s[0].inhalt.role_permissions.map((r) => `${r.rolle}|${r.permission}`).sort()).toEqual(SH.rp);
-    expect(Number((await q(`select count(*) as n from public.sicherung_tabellen where sicherung_id = '${sicherung}'`))[0].n)).toBe(0);
+    expect(s[0].inhalt.role_permissions.map((r) => `${r.rolle}|${r.permission}`).sort()).toEqual(W.SH.rp);
+    expect(Object.fromEntries(s[0].inhalt.rechte_katalog_standard.map((r) => [r.recht, r.standard]))).toEqual(W.SH.std);
+    expect(Number((await W.q(`select count(*) as n from public.sicherung_tabellen where sicherung_id = '${sicherung}'`))[0].n)).toBe(0);
   });
 
-  it("③b Gegenprobe Code-Delta : was die Migrationen seit dem 27.10. geändert haben, ist zurückgenommen", async () => {
-    const jetzt = new Set(await rp());
-    const alt = (p) => stand.e27.katalog.includes(p);
-    for (const [r, p] of stand.delta.faellt.filter(([, p]) => alt(p))) expect(jetzt.has(`${r}|${p}`), `weg ${r}|${p}`).toBe(false);
-    for (const [r, p] of stand.delta.zurueck) expect(jetzt.has(`${r}|${p}`), `zurück ${r}|${p}`).toBe(true);
-    // neu, nicht 27.10. : bleibt wie heute
-    for (const [r, p] of stand.delta.faellt.filter(([, p]) => !alt(p))) expect(jetzt.has(`${r}|${p}`), `neu ${r}|${p}`).toBe(SH.rp.includes(`${r}|${p}`));
+  it("④ idempotent ; veraltete Transaktion abgelehnt ; Journal streng ; Gegenprobe nicht leer → Exit 2", async () => {
+    const v2 = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still });
+    expect(v2.diff.anzahl).toBe(0);
+    const n = Number((await W.q("select count(*) as n from public.sicherungen"))[0].n);
+    expect((await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: v2.pruefsumme, log: still })).geschrieben).toBe(false);
+    expect(Number((await W.q("select count(*) as n from public.sicherungen"))[0].n)).toBe(n);
+    const sql = sqlHerstellen({ zielRp: [], zielPsr: [], hashRpVorher: hashRp([]), hashPsrVorher: hashPsr([]), hashStdVorher: hashStd([]), sicherungId: "00000000-0000-4000-8000-0000000000aa", grund: "t", stichtag: W.stichtag });
+    await expect(W.db.exec(sql)).rejects.toThrow(/seit der Vorschau geändert/);
+    await W.db.exec("rollback").catch(() => {});
+    expect((await W.q(SQL_HASH_RP))[0].h).toBe(hashRp(await W.q("select rolle::text as rolle, permission from public.role_permissions")));
+    expect((await W.q(SQL_HASH_STD))[0].h).toBe(hashStd(await W.q(SQL_IST_STD)));
+    // Journal leer (Stichtag in der Zukunft), Stichtag vor dem Beginn des Journals
+    for (const stichtag of ["2099-01-01T00:00:00Z", "2000-01-01T00:00:00Z"])
+      expect((await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag, log: still }))).exit).toBe(2);
+    // ein insert-Ereignis für eine Zeile, die es nicht gibt
+    await W.db.exec(`select public.log_event('role_permissions.insert', 'role_permissions', null, '{"rolle":"lohn","permission":"gibt.es_nicht"}'::jsonb)`);
+    expect((await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still }))).message).toMatch(/nicht schlüssig/);
+    await W.db.exec("delete from public.event_log where payload->>'permission' = 'gibt.es_nicht'");
+    // eine Änderung OHNE Schirm, die kein Code-Delta erklärt
+    await W.db.exec("delete from public.role_permissions where rolle = 'lohn' and permission = 'plan.select'");
+    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still }));
+    expect(e.exit).toBe(2);
+    expect(e.bericht.probe.journalNichtCode).toContain("zurück lohn|plan.select");
+    await W.db.exec("insert into public.role_permissions (rolle, permission) values ('lohn', 'plan.select')");
   });
 
-  it("④ idempotent : ein zweites --ja schreibt nichts ; eine veraltete Vorschau wird abgelehnt", async () => {
-    const n = Number((await q("select count(*) as n from public.sicherungen"))[0].n);
-    const b = await lauf(exec, { modus: "ja", stichtag, stand, gross: true, log: still });
-    expect(b.geschrieben).toBe(false);
-    expect(Number((await q("select count(*) as n from public.sicherungen"))[0].n)).toBe(n);
-    const vorher = await rp();
-    const sql = sqlHerstellen({ zielRp: [], zielPsr: [], hashRpVorher: hashRp([]), hashPsrVorher: hashPsr([]), sicherungId: "00000000-0000-4000-8000-0000000000aa", grund: "t", stichtag });
-    await expect(db.exec(sql)).rejects.toThrow(/seit der Vorschau geändert/);
-    await db.exec("rollback").catch(() => {});
-    expect(await rp()).toEqual(vorher);
-    expect((await q(SQL_HASH_RP))[0].h).toBe(hashRp((await q("select rolle::text as rolle, permission from public.role_permissions"))));
-    expect((await q(SQL_HASH_PSR))[0].h).toBe(hashPsr((await q("select rolle::text as rolle, spalte, darf_schreiben from public.plan_spalten_rechte"))));
+  it("④b nie eine Zeile für rolle = 'mitarbeiter' (trg_15 / app_state_ma_sitzung) : Exit 2 mit Grund", async () => {
+    expect(W.S27.rp.filter((k) => k.startsWith("mitarbeiter|"))).toEqual([]);
+    await W.alsSchirm(`select public.log_event('role_permissions.delete', 'role_permissions', null, '{"rolle":"mitarbeiter","permission":"plan.select"}'::jsonb)`);
+    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still }));
+    expect(e && e.exit).toBe(2);
+    expect(e.message).toMatch(/rolle = 'mitarbeiter'.*plan\.select/);
+    await W.db.exec("delete from public.event_log where payload->>'rolle' = 'mitarbeiter' and payload->>'permission' = 'plan.select'");
+    expect((await W.rp()).filter((k) => k.startsWith("mitarbeiter|"))).toEqual([]);
   });
 
-  it("⑤ --rollback <id> : wieder exakt heute, Daten unberührt", async () => {
-    const vor = await fingerabdruck();
-    const b = await lauf(exec, { modus: "rollback", sicherungId: sicherung, stand, gross: true, log: still });
+  it("⑤ --rollback <id> mit Prüfsumme : wieder exakt heute, Daten unberührt", async () => {
+    const vor = await W.fingerabdruck();
+    const rv = await lauf(W.exec, { modus: "rollback", sicherungId: sicherung, log: still });   // ohne Prüfsumme : nur Vorschau
+    expect(rv.geschrieben).toBe(false);
+    expect(await W.rp()).not.toEqual(W.SH.rp);
+    const b = await lauf(W.exec, { modus: "rollback", sicherungId: sicherung, pruefsumme: rv.pruefsumme, gross: true, log: still });
     expect(b.geschrieben).toBe(true);
-    expect(await rp()).toEqual(SH.rp);
-    expect(await psr()).toEqual(SH.psr);
-    expect(await fingerabdruck()).toEqual(vor);
-    expect(Number((await q("select count(*) as n from public.sicherungen where quelle = 'rechte-zurueck-27-10'"))[0].n)).toBe(2);
+    expect([await W.rp(), await W.psr(), await W.std()]).toEqual([W.SH.rp, W.SH.psr, W.SH.std]);
+    expect(await W.fingerabdruck()).toEqual(vor);
   });
 });

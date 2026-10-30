@@ -19,7 +19,7 @@ Für diesen Datenlauf gilt eine **Ausnahme** von der Regel „bestehende Rechte 
   - Er enthält 288 Migrationen, darunter `20261028030000` (Rechte-Einheit, 182 Client-Rechte) und `20261028030300` (②b), beide am 27.10. 10:45 eingespielt.
   - Heute: **`ad11ace5f`** (r363) mit 381 Migrationen, also 93 neu.
 - **Achtung, eine eingespielte Migration wurde nachträglich geändert:** `20261028030000_w4_rechte_einheit.sql` hat seit dem 27.10. sechs Commits bekommen, zum Beispiel QM in 24 Menü-Standards, `schreiben.dossier` und `schreiben.stammdaten_import`. Prod hat die Fassung, die beim Einspielen galt. Ein PGlite-Neubau aus `ad11ace5f` ist deshalb **nicht** gleich Prod. Das Skript nimmt den Stand vom Stichtag daher aus dem **Journal von Prod** und nicht aus einem Neubau.
-- **(a) Migrationen, in PGlite gebaut:** Die Seed-Datei kommt früh hinein, wie die Saat im Juli in Prod. Mit `node scripts/rechte/zurueck-auf-27-10.mjs --stand-erzeugen` entsteht `scripts/rechte/zurueck-auf-27-10.stand.json`.
+- **(a) Migrationen, in PGlite gebaut:** Die Seed-Datei kommt früh hinein, wie die Saat im Juli in Prod. `node scripts/rechte/zurueck-auf-27-10.mjs --delta-erzeugen` druckt das Code-Delta (`CODE_DELTA`) und den Katalog-Standard vom 27.10. (`STANDARD_27_10`), beide stehen als Konstanten im Skript, und schreibt die Migrationsliste als Bank-Fixture. Es gibt **keine** Laufzeit-Eingabe aus einer Datei.
 
 | | rp 27.10. (`0440fc7d9`) | rp heute (`ad11ace5f`) | Prod (Eckdaten) |
 |---|---|---|---|
@@ -100,27 +100,30 @@ Client und Server haben eine gemeinsame Quelle: `src/lib/rechteKatalog.js` mit 1
 | W14 | `r355_dateien_bucket_ma_schreibregel` (`20261030360100`) | 28.10. (3.5.5) | Der Bucket `kv-dateien` schreibt für den MA wie der KV, also nur eigene Dateien. | Eine Verschärfung. Nichts tun, außer der Inhaber will es anders. |
 | W15 | Schreibmatrix +5 (`akte`, `stammdaten_import`, `audit_mappe`, `dossier`), `app_state_bereich_standard` +34 | 28.–30.10. | Neue Bereiche, für die vorher nur `projekte`/`dokumentation` galt. | Mit den neuen Rechten (Abschnitt 3) bleiben die Inhaber wie heute. |
 
-## 5. Skript `scripts/rechte/zurueck-auf-27-10.mjs`
+## 5. Skript `scripts/rechte/zurueck-auf-27-10.mjs` (Stand nach K1 6524187269, K4-PRÜFER-RZ 6524413608, Leitstand #36 6524662287)
 
-- **`--vorschau`** (Standard) schreibt nichts. Sie liest `role_permissions`, `plan_spalten_rechte` und das Journal seit dem Stichtag und gibt aus:
-  - je Profil: kommt zurück, fällt weg und neu (bleibt), gegliedert nach Menü/Modul, Sonderrecht, Schreiben und Lesen;
-  - die Gegenprobe gegen das Code-Delta.
-- **`--ja`**: In **einer** Transaktion:
-  1. Prüfsumme gegen die Vorschau (Abbruch mit 40001, wenn sich etwas geändert hat);
-  2. eine Sicherung in `public.sicherungen` (`art vor_wiederherstellung`, `welt 'zugaenge'`, `quelle 'rechte-zurueck-27-10'`, `inhalt` = alle Zeilen). Es entsteht bewusst **keine** Zeile in `sicherung_tabellen`, damit `wiederherstellung_tabellen()` diese Sicherung nie als Daten-Restore nimmt;
-  3. den Ziel-Stand herstellen;
-  4. eine Endprüfung.
-  - Idempotent: Ist nichts zu tun, wird nichts geschrieben. Bei mehr als 150 Änderungen läuft es nur mit `--gross`.
-- **`--rollback <sicherungs-id>`**: den Stand aus dieser Sicherung zurück. Davor wird wieder gesichert.
-- **Ersatzquelle `--quelle code`:** heute ± Code-Delta. Nur für den Fall, dass das Journal fehlt.
-- **Verbindung:** `SUPABASE_ACCESS_TOKEN` (env) und `--ref <ref>` über die Management-API, wie `scripts/k4/duplikat-suche.mjs`. Im Repo gibt es keine Secrets.
-- **Bank:** `src/__tests__/rechte/zurueck-auf-27-10-pglite.test.js`.
-  1. Migrationen bis zum Stichtag, Stichtag, dann der Rest bis `ad11ace5f`, dazu eine Schirm-Änderung;
-  2. Vorschau schreibt nichts;
-  3. `--ja` stellt genau den Stand vom 27.10. her; alle übrigen Tabellen (KV, Katalog, Daten) bleiben byte-gleich;
-  4. idempotent, eine veraltete Vorschau wird abgelehnt;
-  5. `--rollback` stellt genau den heutigen Stand her.
-- **Risiko:** Ist die W4-Saat (`20261028030000`) in Prod erst **nach** dem Stichtag eingespielt worden, würde das Journal **Hunderte** Menü- und Schreib-Zeilen zurücknehmen; die Oberfläche von heute braucht sie aber. Die Vorschau zeigt das sofort (> 150 heißt `--gross` ist nötig). In diesem Fall **nicht** ausführen, sondern zuerst den Inhaber fragen. Möglicher Ausweg ist ein späterer Stichtag nach der W4-Saat (`--stichtag …`).
+- **Quelle ist immer das Journal.** Die Option `--quelle code` gibt es nicht mehr.
+  - **Streng:** Exit 2 in diesen Fällen: ein `insert`-Ereignis, dessen Zeile heute fehlt; ein `delete`-Ereignis, dessen Zeile heute da ist; ein leeres Journal; ein Journal, das erst nach dem Stichtag beginnt; keine Partition von `event_log` enthält den Stichtag.
+  - **Gegenprobe:** Jede Zeile, die die Migrationen seit dem Stichtag entzogen haben (`CODE_DELTA`), muss im Ziel stehen. Jede weitere Änderung muss nachweislich vom Rechte-Schirm kommen (`event_log.akteur` gesetzt). Sonst Exit 2, nichts geschrieben.
+- **„Existierte am Stichtag“** heißt: Das Recht hat im zurückgespielten Stand mindestens eine Zeile. Rechte ohne Zeile am Stichtag werden **nie** angefasst; die Vorschau zeigt sie als „neu, nicht 27.10.“.
+- **Nie `rolle = 'mitarbeiter'`:** `app_state_ma_sitzung()` erkennt ein MA-Konto daran, dass `mitarbeiter` **keine** Zeile in `role_permissions` hat. Eine einzige Zeile schaltet `trg_15` für alle MA ab. Enthielte der Plan eine solche Zeile: Exit 2 mit Grund.
+- **Katalog-Standard (K1 Punkt 2):** `rechte_katalog.standard` von `fuhrpark`/`notation`/`verwaltung.daten_lesen` geht auf den 27.10. zurück (`[]`). Es wird nur diese Spalte dieser drei Zeilen geändert, mit Sicherung und Rollback. Ohne das bliebe der gekürzte Standard von `20261029180500` stehen.
+- **`--vorschau`** (Standard) schreibt nichts. Die Lesezugriffe laufen mit `read_only` und nur als SELECT. Ausgegeben werden:
+  - je Profil: kommt zurück, fällt weg, neu (bleibt);
+  - Plan-Spalten und Katalog-Standard;
+  - die Gegenprobe;
+  - eine **PRÜFSUMME**. Sie deckt beide Tabellen, den Standard, `max(event_log.id)` und den ganzen Diff ab.
+- **`--ja --pruefsumme <x>`**: Ohne Prüfsumme oder mit einer anderen als der der Vorschau bricht das Skript mit Exit 2 ab. Geprüft wird, was gezeigt wurde, nicht was später ist.
+  - Dann **eine** Transaktion: Prüfsumme der Tabellen, Sicherung in `public.sicherungen` (`welt 'zugaenge'`, `inhalt` = alle Zeilen beider Tabellen und die drei Standards, keine `sicherung_tabellen`-Zeile), Ziel-Stand, Endprüfung.
+  - Idempotent. Bei mehr als 150 Änderungen nur mit `--gross`.
+  - `--vorschau` zusammen mit `--ja` ist ein Fehler.
+- **`--rollback <id>`** ohne Prüfsumme zeigt nur die Vorschau des Rollbacks. **`--rollback <id> --pruefsumme <x>`** schreibt.
+- **Verbindung:** `SUPABASE_ACCESS_TOKEN` (env) und `--ref` (geprüft: 20 Kleinbuchstaben), über die Management-API. Im Repo gibt es keine Secrets.
+- **Bänke:**
+  - `src/__tests__/rechte/zurueck-auf-27-10-pglite.test.js` (7 Fälle): ① Ausgangslage, ② Vorschau mit Prüfsumme, ③a ohne oder mit falscher Prüfsumme Exit 2, ③ `--ja` genau Stichtag samt Standard, Daten/KV/Katalog-Rest unverändert, ④ idempotent, strenges Journal, Gegenprobe, ④b keine `mitarbeiter`-Zeile, ⑤ Rollback.
+  - `…-neues-recht-pglite.test.js` (⑥): Stichtag vor `040750`, `stammdaten.adressen_lesen` bleibt.
+  - Fixture: `zurueck-auf-27-10.migrationen.json` (nur die Liste).
+- **Risiko:** Ist die W4-Saat (`20261028030000`) in Prod erst **nach** dem Stichtag eingespielt worden, hat keines ihrer Rechte eine Zeile am Stichtag. Diese Rechte bleiben dann unberührt (Regel oben); die Gegenprobe zeigt es.
 
 ## 6. Lese-Abfragen für den Deploy (nur SELECT, keine Personen)
 
@@ -161,10 +164,47 @@ select s.id, s.art::text, s.welt, s.quelle, s.erstellt_am, s.schluessel,
 select t.tabelle, t.anzahl, t.zeilen from public.sicherung_tabellen t where t.sicherung_id = '<id aus C1>' and t.tabelle = 'role_permissions';
 ```
 
-## 7. Ablauf für den Deploy
+## 7. Nachträge aus K1 (#43 6524187269)
+
+**(a) 14 Zeilen ohne Migration.** Nach den Migrationen wären es von 3.5.5 (1840) aus 1846 Zeilen; Prod hat 1832. Die 14 sind vermutlich zwischen dem 29.10. 05:08Z und 15:33Z über `rechte_setzen` oder die Kaskade `trg_50_menue_weg` weggefallen. Die Vorschau bringt sie zurück, wenn sie seit dem Stichtag fehlen. Lese-Abfrage für den Deploy (nur Rolle und Recht):
+```sql
+select date_trunc('minute', am) as minute, typ, coalesce(payload->>'rolle', payload->'alt'->>'rolle') as rolle,
+       coalesce(payload->>'permission', payload->>'recht') as recht, payload->>'an' as an, (akteur is not null) as ueber_schirm
+  from public.event_log
+ where am >= '2026-10-29T05:08:00Z' and am < '2026-10-29T15:34:00Z'
+   and (typ = 'rechte.geaendert' or tabelle = 'role_permissions')
+ order by am, id;
+```
+
+**(b) Client-Sperren** (Code; das Skript ändert sie nicht, die Zeilen kommen mit dem Stand zurück):
+- Einsatzleiter: Sonstige Anträge und Gespräche entscheidet er nicht mehr (`kannBearbeiten` fragt `sonder.antrag_sonstige`; `46c055692`/`89732fd64`). Empfehlung: Wenn der Inhaber das will, `sonder.antrag_sonstige` dem Einsatzleiter am Schirm geben. Kein Code.
+- lnb, „Tankbeleg zuordnen“: jetzt `tankbeleg_zuordnung ∩ dateien` (`46c055692`). Empfehlung: prüfen, ob lnb `dateien` hat; sonst am Schirm geben.
+- Teamleiter: Die E-Mail auf der MA-Karte ist gesperrt (`20261029181000`). Das war ein Inhaber-Entscheid vom 28.10. und bleibt, außer der Inhaber sagt anders.
+
+**(c) Sperren in der Schreibmatrix:**
+- QM schreibt `state:dossiers` nicht mehr (`520318def`).
+- `state:auditmappen` schreiben nur noch master, chefin und qm (`20261030030100`).
+- `state:dokumente` geht nur noch über die Tür (`20261030030200`).
+- Empfehlung: Wo ein Profil am 27.10. schreiben durfte, gibt der Inhaber ihm das neue Recht (`schreiben.dossier`, `schreiben.audit_mappe`, Teilrecht) am Schirm. Das sind neue Rechte, das Skript rührt sie nicht an.
+
+**(d) MA-Wachen: Empfehlung, NICHT zurücknehmen** (sonst sieht der MA wieder fremde Namen):
+- `app_state_eigen_schreiben` 42501 (`20261029180600`)
+- Fahrgemeinschaft (`180700`)
+- Bucket nur eigene Dateien (`20261030360100`)
+- `trg_15z` Ist-Prüfung (`20261030260000`)
+
+Das 403 auf `state:material` löst `fix/material-rueckgabe` gezielt.
+
+**(e) Bitte an den Deploy:** Den Blob von `20261028030000_w4_rechte_einheit.sql` in Prod bestätigen. Nach `1f6619ce3` ist er byte-gleich mit `de20c45fb`. Lesend:
+```sql
+select version, md5(array_to_string(statements, E'\n')) from supabase_migrations.schema_migrations where version = '20261028030000';
+```
+Diese md5 mit der von `git show de20c45fb:supabase/migrations/20261028030000_w4_rechte_einheit.sql` vergleichen. In der Datenbank ändert das nichts: `030300` hatte die 24 QM-Zeilen am Stichtag schon gesetzt.
+
+## 8. Ablauf für den Deploy
 
 1. **Staging**, nur lesend: `SUPABASE_ACCESS_TOKEN=… node scripts/rechte/zurueck-auf-27-10.mjs --ref <Staging-Ref>`, dazu B1, B2 und C1.
-2. **Prod Vorschau**, nur lesend: dieselbe Zeile mit `<Prod-Ref>`, die Ausgabe in #43 posten. **Inhaber-OK** abwarten.
-3. **Staging `--ja`** mit OK des Inhabers, dann prüfen: eine zweite Vorschau meldet „0 zurück, 0 weg“, B1 zeigt die neuen Zeilen, Rundgang je Profil. Die Sicherungs-ID notieren.
-4. **Prod `--ja`** mit eigenem OK des Inhabers, dann prüfen wie unter 3. Die Sicherungs-ID in #43 posten.
-5. **Rollback** bei Bedarf: `--rollback <id>`.
+2. **Prod Vorschau**, nur lesend: dieselbe Zeile mit `<Prod-Ref>`, die Ausgabe in #43 posten, **mit der PRÜFSUMME**. **Inhaber-OK** abwarten (FR-Liste: `docs/RECHTE-ZURUECK-27-10-INHABER-FR.md`).
+3. **Staging `--ja --pruefsumme <x>`** mit OK des Inhabers, dann prüfen: eine zweite Vorschau meldet „0 zurück, 0 weg“, B1 zeigt die neuen Zeilen, Rundgang je Profil. Die Sicherungs-ID notieren.
+4. **Prod `--ja --pruefsumme <x aus der Prod-Vorschau>`** mit eigenem OK des Inhabers, dann prüfen wie unter 3. Die Sicherungs-ID in #43 posten.
+5. **Rollback** bei Bedarf: `--rollback <id>` (Vorschau), dann `--rollback <id> --pruefsumme <x>`.
