@@ -20581,7 +20581,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   // ============================================================
   const saveIst=async(e,dd,von,bis)=>{if(nurLesen)return sperrHinweis();
     if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
-    const istN=netMinutes(von,bis);
+    const istN=netMinutes(von,bis,dd);   // 01-B9 : la nuit du changement d'heure se mesure comme le plan (woche.js, avec la date)
     const vorherIst=ist[e.id];const neuerWert=!vorherIst||vorherIst.von!==von||vorherIst.bis!==bis;const entschieden=!!(vorherIst&&vorherIst.st&&vorherIst.st!=="offen");const st=(entschieden&&neuerWert)?"offen":(entschieden?vorherIst.st:(Math.abs(istN-e.net)<=tol?"ok":"offen"));
     const mon=dd?monthKey(dd):(e.date?monthKey(e.date):null);
     let zu=false;
@@ -20710,7 +20710,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     setBstBusy(true);
     try{await best.antworten(e2,status,grund);
       if(status==="abgelehnt"){const dd2=dayDate(week.monday,e2.tag);
-        setMsgs([...msgs,{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
+        setMsgs(p=>[...(p||[]),{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
           text:`✕ ABGELEHNT · ${e2.baustelle} · ${tt(DAYS[e2.tag])}${dd2?" "+dateLabel(dd2):""}${grund?": "+grund:""}`,
           ts:new Date().toISOString(),rd:false,rm:true}]);}
       toast(status==="bestaetigt"?tt("Schicht bestätigt ✓")
@@ -20738,7 +20738,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   const sendProblem=async()=>{if(nurLesen)return sperrHinweis();
     const t=clean(ptxt);if(!t||!me||!prob)return;
     const dd=prob.date?` ${dateLabel(prob.date)}`:"";const m={id:uid(),maId:me.id,name,from:"ma",topic:"problem",
-      text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs([...msgs,m]);
+      text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);
     setProb(null);setPtxt("");const ok=await maMeldungSenden(notificationsRepository,"problem",{msgId:m.id,text:m.text});
     ok?toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert")):toast(tt("Problem im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");};
   // ============================================================
@@ -21117,7 +21117,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                     okLabel:tt("Absagen")});
                   if(!a.ok)return;const g=a.text;
                   const m={id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
-                    text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs([...msgs,m]);const ok=await maMeldungSenden(notificationsRepository,"absage",{msgId:m.id,text:m.text});
+                    text:`✋ ABSAGE · ${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}: ${g}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"absage",{msgId:m.id,text:m.text});
                   ok?toast(tt("Absage gemeldet — die Einsatzleitung plant um")):toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");}}>{tt("✋ Kann nicht — Einsatzleitung informieren")}</button>}
               <div className="mc-acc">
                 <button className={"acc "+(open[ok+"p"]?"open":"")} onClick={()=>setOpen({...open,[ok+"p"]:!open[ok+"p"]})}>
@@ -21183,7 +21183,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         navigator.geolocation.getCurrentPosition(async pos=>{
           const url=`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
           const m={id:uid(),maId:me?.id,name,from:"ma",topic:"problem",
-            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs([...msgs,m]);const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text});
+            text:`🚨 NOTFALL-STANDORT von ${name}: ${url}`,ts:new Date().toISOString(),rd:false,rm:true};setMsgs(p=>[...(p||[]),m]);const ok=await maMeldungSenden(notificationsRepository,"notfall",{msgId:m.id,text:m.text});
           ok?toast(tt("Standort an die Einsatzleitung gesendet")):toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"),"warn");},()=>toast(tt("Standort nicht verfügbar"),"warn"));}}>{tt("📍 Meinen Standort senden")}</button>
     </div>
     <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} style={{display:"none"}} onChange={upLn}/>

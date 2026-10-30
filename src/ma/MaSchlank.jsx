@@ -37,6 +37,7 @@ const S = {
   nav: { display: "flex", overflowX: "auto", gap: 4, padding: "0 8px", borderBottom: `1px solid ${C.line}`, fontFamily: "var(--jf)" },
   knopf: { flex: "0 0 auto", padding: "10px 12px", border: 0, background: "none", font: "inherit", fontSize: "var(--fs-lg)", color: C.ink, cursor: "pointer" },
   an: { borderBottom: `2px solid ${C.prim}`, color: C.primDeep },
+  laedt: { margin: 0, padding: "12px 16px", color: C.muted, fontFamily: "var(--jf)" },   // 01-B12 : la coque dit qu'elle charge
 };
 
 export default function MaSchlank(props) {
@@ -67,6 +68,7 @@ export default function MaSchlank(props) {
             style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}>{tt(wort)}</button>
         ))}
       </nav>
+      <p role="status" aria-live="polite" data-anker="ma-schlank-laedt" style={S.laedt}>{tt("Wird geladen …")}</p>
     </div>
   );
 }
