@@ -67,12 +67,23 @@ export function haltegrundVon(dok, { geltend = false } = {}) {
   const d = normDokument(dok);
   if (!d) return "unlesbar";
   if (geltend) return "geltend";
-  if (etwas(d.unterschriften)) return "unterschrift";
-  if (etwas(d.rueckgabe)) return "rueckgabe";
-  if (etwas(d.ausgabe)) return "ausgabe";
-  if (etwas(d.verteilt)) return "verteilt";
-  if (etwas(d.umlauf)) return "umlauf";
-  if (etwas(d.rueckmeldung)) return "rueckmeldung";
+  // LES FAITS SE LISENT SUR LA FICHE BRUTE, PAS SUR SA FORME NORMALE — et ce
+  // n'est pas un détail. `normDokument` JETTE une entrée de signature dont le
+  // `bild` n'est pas un data-URL d'image (objekt.js#unterschriftEintrag) ;
+  // pesée après elle, une fiche qui porte une signature à demi lisible
+  // passerait pour nue. Le serveur, lui, compte le tableau TEL QU'IL EST
+  // (`jsonb_array_length`) : juger sur la forme normale ferait DEUX règles,
+  // et le banc pglite les pèse l'une contre l'autre, fiche par fiche.
+  // Entre les deux lectures, c'est la PLUS PRUDENTE qui est la bonne : « il y
+  // a là quelque chose qui ressemble à une signature » suffit à tenir la
+  // version. Rien ne se perd en gardant une fiche de trop dans la clé.
+  const roh = dok && typeof dok === "object" ? dok : {};
+  if (etwas(roh.unterschriften)) return "unterschrift";
+  if (etwas(roh.rueckgabe)) return "rueckgabe";
+  if (etwas(roh.ausgabe)) return "ausgabe";
+  if (etwas(roh.verteilt)) return "verteilt";
+  if (etwas(roh.umlauf)) return "umlauf";
+  if (etwas(roh.rueckmeldung)) return "rueckmeldung";
   if (ZUSTAND_HAELT.includes(d.zustand)) return "zustand:" + d.zustand;
   return null;
 }
@@ -90,9 +101,16 @@ export function istAuslagerbar(dok, opts = {}) {
  *  PUR : ne lit rien, n'écrit rien, ne range rien.
  */
 export function auslagerPlan(liste) {
-  const fiches = (Array.isArray(liste) ? liste : []).map(normDokument).filter((d) => d && d.id);
+  // La fiche BRUTE voyage à côté de sa forme normale : la première dit les
+  // FAITS (signature, sortie — cf. haltegrundVon), la seconde dit la place
+  // dans la chaîne (racine, rang, état). Normaliser avant de juger les faits
+  // perdrait une signature à demi lisible, et la règle cesserait d'être celle
+  // du serveur.
+  const paare = (Array.isArray(liste) ? liste : [])
+    .map((roh) => ({ roh, d: normDokument(roh) }))
+    .filter((x) => x.d && x.d.id);
   const ketten = new Map();
-  for (const d of fiches) {
+  for (const { d } of paare) {
     const w = d.wurzel || d.id;
     if (!ketten.has(w)) ketten.set(w, []);
     ketten.get(w).push(d);
@@ -102,11 +120,11 @@ export function auslagerPlan(liste) {
     const g = geltendeFassung(kette.slice().sort(versionsOrdnung));
     if (g) gilt.add(g.id);
   }
-  return fiches.map((d) => {
+  return paare.map(({ roh, d }) => {
     const geltend = gilt.has(d.id);
     return {
       id: d.id, wurzel: d.wurzel || d.id, version: d.version, zustand: d.zustand,
-      geltend, haltegrund: haltegrundVon(d, { geltend }),
+      geltend, haltegrund: haltegrundVon(roh, { geltend }),
     };
   });
 }
@@ -149,4 +167,64 @@ export function ketteVereinen(kv, archiv) {
   for (const d of (Array.isArray(archiv) ? archiv : []).map(normDokument).filter(Boolean)) aus.set(d.id, d);
   for (const d of (Array.isArray(kv) ? kv : []).map(normDokument).filter(Boolean)) aus.set(d.id, d);
   return [...aus.values()].sort(versionsOrdnung);
+}
+
+// ============================================================
+//  LE BRANCHEMENT. Tout ce qui suit touche au monde ; la règle au-dessus, non.
+//  Imports paresseux : ni supabase.js ni backendFlag.js au chargement (les
+//  bancs purs de la règle se rendent sans eux).
+// ============================================================
+
+/** L'INTERRUPTEUR. ÉTEINT au moindre doute — c'est le Standard et l'état de
+ *  Prod : sans lui, la chaîne vient de la clé comme aujourd'hui et aucune
+ *  fiche ne bouge. Asynchrone parce que `backendFlag` est chargé
+ *  paresseusement ; les portes d'ablage.js sont asynchrones de toute façon.
+ *  Les bancs passent l'interrupteur à la main (`schalter`) plutôt que de
+ *  bricoler un global : une porte qui lit un global ne se mesure pas deux
+ *  fois de suite dans le même processus. */
+export async function archivAktiv({ schalter = null } = {}) {
+  if (typeof schalter === "boolean") return schalter;
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(ARCHIV_DOMAENE);
+  } catch { return false; }
+}
+
+/** Les fiches archivées d'une racine, par la porte `dokumente_versionen_lesen`.
+ *  `[]` quand il n'y en a pas, quand le droit manque, ou quand la porte est
+ *  absente (base d'avant la migration) — jamais un jet : une chaîne qui ne se
+ *  complète pas reste la chaîne de la clé, et l'écran montre ce qu'il a. */
+export async function archivKette(wurzel, { demo = false, rpc = null } = {}) {
+  const w = String(wurzel == null ? "" : wurzel).trim();
+  if (!w) return [];
+  try {
+    const ruf = rpc || (async (p) => {
+      const { supabase } = await import("../../supabase.js");
+      const { data, error } = await supabase.rpc("dokumente_versionen_lesen", p);
+      if (error) throw error;
+      return data;
+    });
+    const r = await ruf({ p_wurzel: w, p_demo: !!demo });
+    if (!r || typeof r !== "object" || !Array.isArray(r.kette)) return [];
+    return r.kette.map(normDokument).filter(Boolean);
+  } catch { return []; }
+}
+
+/** UNE version dépassée s'en va, par la porte serveur — qui juge elle-même.
+ *  Rend `{ ok, grund? }` et ne jette pas : un départ qui n'a pas lieu n'est
+ *  pas une erreur du geste qui l'a déclenché. Le geste (la version NEUVE) est
+ *  déjà rangé ; l'archivage de l'ancienne est un ménage, pas une condition. */
+export async function versionArchivieren(key, id, version, { rpc = null } = {}) {
+  const i = String(id == null ? "" : id).trim();
+  if (!i || version == null) return { ok: false, grund: "ohne_id" };
+  try {
+    const ruf = rpc || (async (p) => {
+      const { supabase } = await import("../../supabase.js");
+      const { data, error } = await supabase.rpc("dokument_version_archivieren", p);
+      if (error) throw error;
+      return data;
+    });
+    const r = await ruf({ p_key: key, p_id: i, p_version: version });
+    return r && typeof r === "object" ? r : { ok: false, grund: "leer" };
+  } catch (e) { return { ok: false, grund: "porte", fehler: String((e && e.message) || e) }; }
 }

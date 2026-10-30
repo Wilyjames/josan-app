@@ -1,0 +1,158 @@
+// ============================================================
+//  K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A et B (#43 6533023223, Ergänzung
+//  6533064417) — CE QUI PEUT QUITTER LA CLÉ CHAUDE, ET CE QUI N'Y ENTRE PLUS.
+//
+//  MESURÉ EN PRODUCTION (Deploy, lecture seule, 30.10.2026 20:15Z) :
+//  `state:dokumente` porte 1055 fiches et 8,4 Mo pour 171 CHAÎNES. 880 fiches
+//  (87 %, 7,3 Mo) sont des versions dépassées, jusqu'à 71 par chaîne — dont
+//  674 nées dans la seule semaine du 26.10 par le défaut du planFolger.
+//
+//  CE BANC PÈSE LA RÈGLE DU DÉPART (DOK-SCHLANK A, versionenArchiv.js) : la
+//  version qui fait foi ne part jamais, une version signée ou sortie est TENUE
+//  avec son motif NOMMÉ, une version dépassée nue part ; et la chaîne se
+//  recompose sans doublon, la clé ayant le dernier mot.
+//  ROUGE SUR LA BASE `6d694684f` : le module n'existe pas, le fichier ne se
+//  charge pas (« no tests »). C'est un rouge faible, et je le dis : la preuve
+//  qui PORTE, pour cette règle, est le banc pglite
+//  (src/__tests__/w4/k3-dokumente-vorversionen-pglite.test.js), qui pèse ce
+//  verdict contre celui du SERVEUR fiche par fiche, et les mutations.
+//  DOK-SCHLANK B est dans son propre banc — k3-dok-schlank-gleicher-inhalt —
+//  qui ne dépend d'AUCUN module neuf, et se charge donc sur la base, où il
+//  tombe sur une ASSERTION et non sur un import.
+//
+//  L'INTERRUPTEUR EST ÉTEINT, et ce banc le vérifie : le chemin neuf ne
+//  s'allume pas tout seul, et la porte `kette` rend la clé seule.
+//  DONNÉES INVENTÉES.
+// ============================================================
+import { describe, it, expect, beforeEach, vi } from "vitest";
+
+const zaehler = { geschrieben: 0 };
+vi.mock("../../storage.js", async (orig) => {
+  const echt = await orig();
+  return { ...echt, sSet: (k, v, ...r) => {
+    if (k === "state:dokumente") zaehler.geschrieben += 1;
+    return echt.sSet(k, v, ...r);
+  } };
+});
+
+const { MEM, setDemo } = await import("../../storage.js");
+const { setVerlaufAkteur } = await import("../../verlauf.js");
+const { setSchreibRechteAktuell } = await import("../../roles.js");
+const { dokumentAblage, DOKUMENTE_KEY } = await import("../ablage.js");
+const A = await import("../versionenArchiv.js");
+
+const BAU = "Bea Bauer";
+const fiche = (id, extra = {}) => ({
+  id, wurzel: extra.wurzel || id, vorgaenger: null, version: 1, modellVersion: 1,
+  vorlage: "JOS-QM-CL-BAU-001", vorlageVersion: "3", zustand: "Entwurf",
+  felder: { a: { wert: "x" } }, tabellen: null, zuErgaenzen: null, verlauf: [], ...extra,
+});
+/** Une chaîne de `n` versions sur une racine, la dernière faisant foi. */
+const kette = (w, n, je = () => ({})) => Array.from({ length: n }, (_, i) => fiche(`${w}-v${i + 1}`, {
+  wurzel: w, vorgaenger: i ? `${w}-v${i}` : null, version: i + 1, ...je(i + 1),
+}));
+const grundVon = (liste, id) => A.auslagerPlan(liste).find((p) => p.id === id).haltegrund;
+
+beforeEach(() => {
+  setDemo(true);
+  Object.keys(MEM).forEach((k) => delete MEM[k]);
+  setSchreibRechteAktuell(null);
+  setVerlaufAkteur({ name: BAU, drole: "master" });
+  zaehler.geschrieben = 0;
+});
+
+describe("DOK-SCHLANK A · qui peut quitter la clé chaude", () => {
+  it("① la version qui FAIT FOI ne part jamais, et son motif est nommé « geltend »", () => {
+    const l = kette("k", 4);
+    const plan = A.auslagerPlan(l);
+    expect(plan.filter((p) => p.geltend).map((p) => p.id)).toEqual(["k-v4"]);
+    expect(grundVon(l, "k-v4")).toBe("geltend");
+    // …et les trois autres partent : c'est tout l'objet de la mesure de Prod.
+    expect(A.auslagerbareIds(l)).toEqual(["k-v1", "k-v2", "k-v3"]);
+  });
+
+  it("② une version dépassée qui porte une SIGNATURE ou une SORTIE est tenue, avec son motif", () => {
+    const faelle = [
+      ["unterschrift", { unterschriften: [{ zone: "z", name: "N", zeit: "t", bild: "data:image/png;base64,AA" }] }],
+      ["rueckgabe", { rueckgabe: { dateiId: "f1", name: "n", version: 1 } }],
+      ["ausgabe", { ausgabe: { dateiId: "f2", name: "n" } }],
+      ["verteilt", { verteilt: { am: "t", von: "N", weg: "mail" } }],
+      ["umlauf", { umlauf: [{ art: "weiter", am: "t" }] }],
+      ["rueckmeldung", { rueckmeldung: { am: "t", von: "N", dateiId: "f3" } }],
+      ["zustand:gesendet", { zustand: "gesendet" }],
+      ["zustand:zurück erhalten", { zustand: "zurück erhalten" }],
+      ["zustand:unterschrieben", { zustand: "unterschrieben" }],
+    ];
+    for (const [erwartet, extra] of faelle) {
+      // v1 porte le fait, v2 fait foi : v1 est donc DÉPASSÉE et pourtant tenue.
+      const l = kette("k", 2, (v) => (v === 1 ? extra : {}));
+      expect(grundVon(l, "k-v1"), `Fall ${erwartet}`).toBe(erwartet);
+      expect(A.auslagerbareIds(l), `Fall ${erwartet}`).toEqual([]);
+    }
+  });
+
+  it("②bis une signature à demi lisible TIENT quand même sa version — on juge la fiche brute, comme le serveur", () => {
+    // `normDokument` jette une entrée dont le `bild` n'est pas un data-URL
+    // d'image. Pesée après elle, cette fiche passerait pour nue, alors que le
+    // serveur (jsonb_array_length) la tient. Les deux doivent dire la même
+    // chose, et c'est la lecture la PLUS PRUDENTE qui gagne.
+    const l = kette("k", 2, (v) => (v === 1 ? { unterschriften: [{ zone: "z", name: "N", zeit: "t", bild: "kein-data-url" }] } : {}));
+    expect(grundVon(l, "k-v1")).toBe("unterschrift");
+    expect(A.auslagerbareIds(l)).toEqual([]);
+  });
+
+  it("③ une liste VIDE de signatures ou d'Umlauf ne tient rien : « rien n'a circulé » se lit comme son absence", () => {
+    const l = kette("k", 2, (v) => (v === 1 ? { unterschriften: [], umlauf: [] } : {}));
+    expect(grundVon(l, "k-v1")).toBe(null);
+  });
+
+  it("④ une chaîne ENTIÈREMENT close garde son dernier mot — il fait foi, donc il reste", () => {
+    const l = kette("k", 3, () => ({ zustand: "archiviert" }));
+    expect(grundVon(l, "k-v3")).toBe("geltend");
+    expect(A.auslagerbareIds(l)).toEqual(["k-v1", "k-v2"]);
+  });
+
+  it("⑤ la bilan compte comme la mesure de Prod : 171 chaînes dans 1055 fiches ⇒ 171 restent", () => {
+    // La forme de Prod, en petit : 171 chaînes, la moitié à 3 versions nues.
+    const l = [];
+    for (let i = 0; i < 171; i++) l.push(...kette("w" + i, i % 2 ? 3 : 1));
+    const b = A.auslagerBilanz(l);
+    expect(b.ketten).toBe(171);
+    expect(b.geltend).toBe(171);
+    expect(b.gesamt).toBe(b.geltend + b.auslagerbar + b.gehalten);
+    expect(b.gehalten).toBe(0);
+    expect(b.auslagerbar).toBe(l.length - 171);
+  });
+
+  it("⑥ la chaîne se recompose sans doublon, la CLÉ a le dernier mot, l'ordre est celui de la maison", () => {
+    const kv = [fiche("k-v3", { wurzel: "k", version: 3 })];
+    const archiv = [
+      fiche("k-v2", { wurzel: "k", version: 2 }),
+      fiche("k-v1", { wurzel: "k", version: 1 }),
+      // la MÊME fiche que la clé, mais vieille : la clé doit gagner.
+      fiche("k-v3", { wurzel: "k", version: 3, felder: { a: { wert: "ALT" } } }),
+    ];
+    const g = A.ketteVereinen(kv, archiv);
+    expect(g.map((d) => d.id)).toEqual(["k-v1", "k-v2", "k-v3"]);
+    expect(g[2].felder.a.wert).toBe("x");   // celle de la clé, pas celle de l'archive
+  });
+
+  it("⑦ L'INTERRUPTEUR EST ÉTEINT : sans lui, `kette` rend la clé seule et n'appelle pas l'archive", async () => {
+    expect(await A.archivAktiv()).toBe(false);
+    let gerufen = 0;
+    const aus = await A.archivKette("k", { rpc: async () => { gerufen += 1; return { kette: [] }; } });
+    expect(aus).toEqual([]);           // la porte rend une liste, jamais un jet
+    expect(gerufen).toBe(1);           // appelée seulement quand on l'appelle EXPRÈS
+    MEM[DOKUMENTE_KEY] = kette("k", 3);
+    expect((await dokumentAblage.kette("k")).map((d) => d.id)).toEqual(["k-v1", "k-v2", "k-v3"]);
+    expect(zaehler.geschrieben).toBe(0);   // lire une chaîne ne déplace RIEN
+  });
+
+  it("⑧ une porte absente ou en panne laisse la chaîne de la clé — elle ne jette pas", async () => {
+    expect(await A.archivKette("k", { rpc: async () => { throw new Error("42883 function does not exist"); } })).toEqual([]);
+    expect(await A.archivKette("k", { rpc: async () => ({ nichts: true }) })).toEqual([]);
+    const r = await A.versionArchivieren("state:dokumente", "k-v1", 7, { rpc: async () => { throw new Error("42501"); } });
+    expect(r.ok).toBe(false);
+    expect(r.grund).toBe("porte");
+  });
+});
