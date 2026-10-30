@@ -24,6 +24,17 @@
 //     ein zweiter Lauf ist ein No-Op.
 //  ⑩ (Befund 2) ma_konten bleibt mit den Bewegungen am Duplikat, gemeldet.
 //  ⑪ (Befund 7) Kopien ohne FK werden gezählt, nicht angeglichen.
+//  ⑫ Vorbedingungen für --ja (Auflagen K4-PRÜFER-Y, H1 K3-PRÜFER-B) :
+//     ohne RÜCKFALL-Entscheid, mit zu großer Sicherung, ohne frische
+//     Gesamtsicherung oder mit beiden Entscheiden → Exit 3, nichts geschrieben ;
+//     --duplikat-ablegen setzt deleted_at am Duplikat (⑨), die Fiche davor
+//     steht in der Sicherung.
+//  ⑬ Stunden-Wache : verändert ein Trigger die agg-Summe beider Fichen,
+//     rollt die ganze Transaktion zurück (Exit 1, Fingerabdruck gleich).
+//  ⑥ Prod nur mit --prod UND Paare-Datei (--paar → Exit 2).
+//  ⑭ Rückweg aus der Sicherung von ⑨ : Zuweisungen zurück aufs Duplikat,
+//     Stunden folgen über die Trigger auf den Stand vorher, das Ablegen ist
+//     aufgehoben ; ein zweiter Rückweg ändert nichts ; Vorschau schreibt nie.
 //
 //  DATEN ERFUNDEN.
 // ============================================================
@@ -34,14 +45,15 @@ import { spawnSync } from "node:child_process";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
-import { zusammenfuehren, paareLesen, zugangPruefen, PRODUKTION, STAGING } from "../../../scripts/staging/mitarbeiter-zusammenfuehren.mjs";
+import { zusammenfuehren, rueckweg, paareLesen, zugangPruefen, PRODUKTION, STAGING } from "../../../scripts/staging/mitarbeiter-zusammenfuehren.mjs";
 
 const SKRIPT = "scripts/staging/mitarbeiter-zusammenfuehren.mjs";
 let db;
 const u = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const AKTIV = u(1), DUP = u(2), AKTIV2 = u(3), BEIDE_AKTIV = u(4), LOGIN = u(90);
-const ZIEL3 = u(11), DUP3 = u(12);
-const NAMEN = ["Erfundene Person Eins", "Erfundene Person Zwei", "Erfundene Person Drei", "Erfundene Person Vier", "Erfundene Person Fünf", "Erfundene Person Sechs"];
+const ZIEL3 = u(11), DUP3 = u(12), ZIEL4 = u(21), DUP4 = u(22), ZIEL5 = u(31), DUP5 = u(32);
+const NAMEN = ["Erfundene Person Eins", "Erfundene Person Zwei", "Erfundene Person Drei", "Erfundene Person Vier", "Erfundene Person Fünf", "Erfundene Person Sechs",
+  "Erfundene Person Sieben", "Erfundene Person Acht", "Erfundene Person Neun", "Erfundene Person Zehn"];
 
 const lesen = async (q) => {
   await db.exec("begin transaction read only");
@@ -50,7 +62,8 @@ const lesen = async (q) => {
 const schreiben = async (q) => { await db.exec(q); };
 const zeilen = [];
 const log = (s) => zeilen.push(String(s));
-const lauf = (opts) => zusammenfuehren({ lesen, schreiben, log, ...opts });
+let lauf9 = null;
+const lauf = (opts) => zusammenfuehren({ lesen, schreiben, log, fehler: (...a) => log(a.join(" ")), ...opts });
 const n = async (q, p = []) => (await db.query(q, p)).rows[0].n;
 
 async function fkTabellen() {
@@ -73,8 +86,12 @@ beforeAll(async () => {
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await db.exec("reset role");
-  await db.query(`insert into public.mitarbeiter (id, name, aktiv) values ($1, $2, true), ($3, $4, false), ($5, $6, true), ($7, $8, true), ($9, $10, true), ($11, $12, false)`,
-    [AKTIV, NAMEN[0], DUP, NAMEN[1], AKTIV2, NAMEN[2], BEIDE_AKTIV, NAMEN[3], ZIEL3, NAMEN[4], DUP3, NAMEN[5]]);
+  await db.query(`insert into public.mitarbeiter (id, name, aktiv) values ($1, $2, true), ($3, $4, false), ($5, $6, true), ($7, $8, true), ($9, $10, true), ($11, $12, false),
+    ($13, $14, true), ($15, $16, false), ($17, $18, true), ($19, $20, false)`,
+    [AKTIV, NAMEN[0], DUP, NAMEN[1], AKTIV2, NAMEN[2], BEIDE_AKTIV, NAMEN[3], ZIEL3, NAMEN[4], DUP3, NAMEN[5],
+      ZIEL4, NAMEN[6], DUP4, NAMEN[7], ZIEL5, NAMEN[8], DUP5, NAMEN[9]]);
+  // Eine frische Gesamtsicherung (nicht vom Werkzeug) : Vorbedingung für --ja.
+  await db.query(`insert into public.sicherungen (art, quelle, inhalt) values ('manuell', 'bank-gesamt', '{}'::jsonb)`);
   // Zweites Login-Konto am Duplikat.
   await db.query(`insert into auth.users (id, email) values ($1, 'erfunden@example.invalid')`, [LOGIN]);
   await db.query(`insert into public.profiles (id, email, mitarbeiter_uuid) values ($1, 'erfunden@example.invalid', $2)
@@ -109,6 +126,13 @@ beforeAll(async () => {
   await verbucht(DUP3, "2026-11-03");
   await verbucht(DUP3, "2026-11-04");
   await verbucht(ZIEL3, "2026-11-04");
+  // ⑫ ein Paar mit einer Zeile ; ⑬ ein Paar an einer Tabelle, deren Trigger die Stunden verfälscht.
+  await db.query(`insert into public.bank_nur_katalog (wer) values ($1)`, [DUP4]);
+  await db.exec(`create table public.bank_stoerer (id serial primary key, wer uuid references public.mitarbeiter (id))`);
+  await db.query(`insert into public.bank_stoerer (wer) values ($1)`, [DUP5]);
+  await db.exec(`create function public.bank_stoerer_fn() returns trigger language plpgsql as $f$ begin
+      perform public.agg_ma_stunden_delta(new.wer, date '2026-11-20', 60, 1); return new; end $f$;
+    create trigger bank_stoerer_trg before update on public.bank_stoerer for each row execute function public.bank_stoerer_fn();`);
 }, 600000);
 afterAll(async () => { if (db) await db.close(); });
 
@@ -128,11 +152,20 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(zeilen.join("\n")).toMatch(/KOPIE ohne FK public\.lohn_stundensaetze\.mitarbeiter_ref : 1/);
     expect(r.paare[0].spalten["public.bank_nur_katalog.wer"]).toBe(2);
     expect(r.paare[0].spalten["public.profiles.mitarbeiter_uuid"]).toBeUndefined();
+    // Auflagen in der Vorschau : Stunden, Rückfall, Größe der Sicherung, Alter der Gesamtsicherung.
+    expect(r.paare[0].rueckfall).toEqual({ namensgleich: false });
+    expect(r.paare[0].stunden.duplikat).toEqual({ min: 0, anz: 0 });
+    const t = zeilen.join("\n");
+    expect(t).toMatch(/STUNDEN agg_ma_stunden vorher/);
+    expect(t).toMatch(/RÜCKFALL : das Duplikat ist nicht abgelegt/);
+    expect(t).toMatch(/SICHERUNG des Skripts geschätzt : \d+\.\d\d MB/);
+    expect(r.vorbed.mb).toBeGreaterThan(0);
+    expect(r.vorbed.sicherungH).toBeLessThan(1);
   });
 
   it("② ③ mit --ja : alle Domänen umgehängt, Kollision bleibt, Sicherung vorher", async () => {
     const sVorher = await n(`select count(*)::int n from public.sicherungen`);
-    const r = await lauf({ paare: [[DUP, AKTIV]], ja: true });
+    const r = await lauf({ paare: [[DUP, AKTIV]], ja: true, rueckfallHinnehmen: true });
     expect(r.exit).toBe(0);
     expect(r.geschrieben).toBe(true);
     for (const t of ["public.zuweisungen", "public.schicht_bestaetigungen", "public.wochen_bestaetigungen", "public.lohn_stundensaetze", "public.ist_zeiten"]) {
@@ -163,13 +196,14 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(s[0].inhalt.fichen.map((f) => f.id).sort()).toEqual([AKTIV, DUP]);
     expect(s[0].inhalt.zeilen["public.urlaub_buchungen.mitarbeiter_id"]).toHaveLength(3);
     expect(s[0].inhalt.zeilen["public.agg_ma_stunden.mitarbeiter_id"]).toHaveLength(1);
-    // Beide Fichen bestehen weiter, unverändert.
-    expect(await n(`select count(*)::int n from public.mitarbeiter where id in ($1, $2)`, [DUP, AKTIV])).toBe(2);
+    // Beide Fichen bestehen weiter, unverändert (Rückfall hingenommen : nichts abgelegt).
+    expect(await n(`select count(*)::int n from public.mitarbeiter where id in ($1, $2) and deleted_at is null`, [DUP, AKTIV])).toBe(2);
+    expect(r.ergebnis.abgelegt).toBe(0);
   });
 
   it("④ Idempotenz : ein zweiter Lauf ändert nichts", async () => {
     const vorher = await fingerabdruck();
-    const r = await lauf({ paare: [[DUP, AKTIV]], ja: true });
+    const r = await lauf({ paare: [[DUP, AKTIV]], ja: true, rueckfallHinnehmen: true });
     expect(r.exit).toBe(0);
     expect(r.geschrieben).toBe(false);
     expect(await fingerabdruck()).toEqual(vorher);
@@ -197,9 +231,18 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     const vorDup = await agg(DUP3), vorZiel = await agg(ZIEL3);
     expect(vorDup.min).toBeGreaterThan(0);
     expect(vorZiel.min).toBeGreaterThan(0);
-    const r = await lauf({ paare: [[DUP3, ZIEL3]], ja: true });
+    const r = await lauf({ paare: [[DUP3, ZIEL3]], ja: true, ablegen: true });
+    lauf9 = { schluessel: r.schluessel, vorDup, vorZiel };
     expect(r.exit).toBe(0);
     expect(r.geschrieben).toBe(true);
+    // Stunden-Wache im Ergebnis : vorher = nachher.
+    expect(r.ergebnis.agg_nach).toEqual(r.ergebnis.agg_vor);
+    // --duplikat-ablegen : deleted_at am Duplikat, das Ziel unberührt ; die Fiche davor steht in der Sicherung.
+    expect(r.ergebnis.abgelegt).toBe(1);
+    expect(await n(`select count(*)::int n from public.mitarbeiter where id = $1 and deleted_at is not null`, [DUP3])).toBe(1);
+    expect(await n(`select count(*)::int n from public.mitarbeiter where id = $1 and deleted_at is null`, [ZIEL3])).toBe(1);
+    const fichen = (await db.query(`select inhalt->'fichen' as f from public.sicherungen where quelle = 'mitarbeiter-zusammenfuehren' order by erstellt_am desc, created_at desc limit 1`)).rows[0].f;
+    expect(fichen.find((f) => f.id === DUP3).deleted_at).toBeNull();
     const nachDup = await agg(DUP3), nachZiel = await agg(ZIEL3);
     expect(nachDup).toEqual({ min: 0, anz: 0 });
     expect(nachZiel).toEqual({ min: vorDup.min + vorZiel.min, anz: vorDup.anz + vorZiel.anz });
@@ -209,14 +252,66 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(await tag(ZIEL3, "2026-11-04")).toBe(vorDup.min);
     expect(await n(`select count(*)::int n from public.zuweisungen where mitarbeiter_id = $1`, [DUP3])).toBe(0);
     const vorher = await fingerabdruck();
-    const r2 = await lauf({ paare: [[DUP3, ZIEL3]], ja: true });
+    const r2 = await lauf({ paare: [[DUP3, ZIEL3]], ja: true, ablegen: true });
+    expect(r2.exit).toBe(0);
     expect(r2.geschrieben).toBe(false);
+    expect(r2.paare[0].rueckfall).toBeNull();
     expect(await fingerabdruck()).toEqual(vorher);
+  });
+
+  it("⑫ Vorbedingungen für --ja : Rückfall-Entscheid, Größe, Gesamtsicherung → Exit 3, nichts geschrieben", async () => {
+    const vorher = await fingerabdruck();
+    const p = [[DUP4, ZIEL4]];
+    expect((await lauf({ paare: p, ja: true })).exit).toBe(3);
+    expect((await lauf({ paare: p, ja: true, ablegen: true, rueckfallHinnehmen: true })).exit).toBe(3);
+    expect((await lauf({ paare: p, ja: true, rueckfallHinnehmen: true, maxMb: 0.000001 })).exit).toBe(3);
+    expect((await lauf({ paare: p, ja: true, rueckfallHinnehmen: true, sicherungMaxH: 0 })).exit).toBe(3);
+    expect(await fingerabdruck()).toEqual(vorher);
+    expect(zeilen.join("\n")).toMatch(/VORBEDINGUNG : RÜCKFALL-Entscheid fehlt/);
+    // Die externe Gesamtsicherung ersetzt die Altersprüfung — und dann wird geschrieben.
+    const r = await lauf({ paare: p, ja: true, rueckfallHinnehmen: true, sicherungMaxH: 0, gesamtsicherungExtern: true });
+    expect(r.exit).toBe(0);
+    expect(r.geschrieben).toBe(true);
+    expect(await n(`select count(*)::int n from public.bank_nur_katalog where wer = $1`, [ZIEL4])).toBe(1);
+  });
+
+  it("⑬ Stunden-Wache : verfälscht ein Trigger die agg-Summe, rollt alles zurück (Exit 1)", async () => {
+    const vorher = await fingerabdruck();
+    const r = await lauf({ paare: [[DUP5, ZIEL5]], ja: true, rueckfallHinnehmen: true });
+    expect(r.exit).toBe(1);
+    expect(r.geschrieben).toBe(false);
+    expect(await fingerabdruck()).toEqual(vorher);
+    expect(zeilen.join("\n")).toMatch(/sqlstate ZM002/);
+  });
+
+  it("⑭ Rückweg aus der Sicherung : alles zurück, Stunden wie vorher, zweiter Rückweg No-Op", async () => {
+    const agg = async (wer) => (await db.query(`select coalesce(sum(netto_min), 0)::int as min, coalesce(sum(bestaetigt), 0)::int as anz from public.agg_ma_stunden where mitarbeiter_id = $1`, [wer])).rows[0];
+    const rw = (opts) => rueckweg({ lesen, schreiben, log, fehler: (...a) => log(a.join(" ")), schluessel: lauf9.schluessel, ...opts });
+    const vorher = await fingerabdruck();
+    expect((await rw({ ja: false })).exit).toBe(0);
+    expect(await fingerabdruck()).toEqual(vorher);
+    const r = await rw({ ja: true });
+    expect(r.exit).toBe(0);
+    expect(r.zurueck).toBe(2);
+    expect(r.fichen).toBe(1);
+    expect(await n(`select count(*)::int n from public.zuweisungen where mitarbeiter_id = $1`, [DUP3])).toBe(2);
+    expect(await n(`select count(*)::int n from public.mitarbeiter where id = $1 and deleted_at is null`, [DUP3])).toBe(1);
+    expect(await agg(DUP3)).toEqual(lauf9.vorDup);
+    expect(await agg(ZIEL3)).toEqual(lauf9.vorZiel);
+    expect(await n(`select count(*)::int n from public.sicherungen where source_key = $1 and verwendet_am is not null`, [lauf9.schluessel])).toBe(1);
+    const nach = await fingerabdruck();
+    const r2 = await rw({ ja: true });
+    expect(r2.zurueck).toBe(0);
+    expect(r2.fichen).toBe(0);
+    const nach2 = await fingerabdruck();
+    delete nach["public.sicherungen"]; delete nach2["public.sicherungen"];   // nur das Rückweg-Protokoll wächst
+    expect(nach2).toEqual(nach);
+    expect((await rw({ schluessel: "kein schluessel!" })).exit).toBe(3);
   });
 
   it("⑧ Ausgabe ohne ids und Namen", () => {
     const t = zeilen.join("\n");
-    for (const x of [AKTIV, DUP, AKTIV2, BEIDE_AKTIV, LOGIN, ...NAMEN, "erfunden@"]) expect(t).not.toContain(x);
+    for (const x of [AKTIV, DUP, AKTIV2, BEIDE_AKTIV, LOGIN, ZIEL3, DUP3, ZIEL4, DUP4, ZIEL5, DUP5, ...NAMEN, "erfunden@"]) expect(t).not.toContain(x);
   });
 
   it("Paare : Datei/Argument, nur uuids, kein Paar mit sich selbst", () => {
@@ -227,9 +322,12 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(() => paareLesen(`${DUP} ${AKTIV}\n${AKTIV} ${DUP}`)).toThrow();
   });
 
-  it("⑥ CLI : Prod ohne --prod → 2, fremde Ref → 2, kein Token → 1 — ohne Netz", () => {
+  it("⑥ CLI : Prod ohne --prod oder ohne Paare-Datei → 2, fremde Ref → 2, kein Token → 1 — ohne Netz", () => {
     expect(zugangPruefen(["--ref", PRODUKTION], { SUPABASE_ACCESS_TOKEN: "x" }).exit).toBe(2);
-    expect(zugangPruefen(["--ref", PRODUKTION, "--prod"], { SUPABASE_ACCESS_TOKEN: "x" }).exit).toBeUndefined();
+    expect(zugangPruefen(["--ref", PRODUKTION, "--prod", "--paare", "/x"], { SUPABASE_ACCESS_TOKEN: "x" }).exit).toBeUndefined();
+    // Prod nur mit Paare-Datei (Auflage 5) : --paar oder gar keine Paare → 2.
+    expect(zugangPruefen(["--ref", PRODUKTION, "--prod"], { SUPABASE_ACCESS_TOKEN: "x" }).exit).toBe(2);
+    expect(zugangPruefen(["--ref", PRODUKTION, "--prod", "--paar", "a:b"], { SUPABASE_ACCESS_TOKEN: "x" }).exit).toBe(2);
     expect(zugangPruefen(["--ref", STAGING], { SUPABASE_ACCESS_TOKEN: "x" }).exit).toBeUndefined();
     expect(zugangPruefen(["--ref", "abcdefghijklmnopqrst"], { SUPABASE_ACCESS_TOKEN: "x" }).exit).toBe(2);
     expect(zugangPruefen([], { SUPABASE_ACCESS_TOKEN: "x" }).exit).toBe(2);
@@ -240,6 +338,9 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(p.status).toBe(2);
     expect(p.stderr).not.toContain("NETZ");
     expect(k(["--paar", `${DUP}:${AKTIV}`]).status).toBe(2);
+    const pp = k(["--ref", PRODUKTION, "--prod", "--paar", `${DUP}:${AKTIV}`, "--ja"]);
+    expect(pp.status).toBe(2);
+    expect(pp.stderr).not.toContain("NETZ");
     expect(k(["--ref", STAGING, "--paar", `${DUP}:${AKTIV}`], { ...env, SUPABASE_ACCESS_TOKEN: "" }).status).toBe(1);
     expect(k(["--ref", STAGING, "--paar", "kein-paar"]).status).toBe(3);
   });
