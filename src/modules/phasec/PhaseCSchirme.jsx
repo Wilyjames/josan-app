@@ -193,7 +193,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // DOK-SCHLANK A (#43 6533064417) — LA CHAÎNE ENTIÈRE, ARCHIVE COMPRISE.
   // Les versions dépassées quittent `state:dokumente` ; sans ce rechargement,
   // ce volet « Versionen » en montrerait une pour une chaîne de 71.
-  // Interrupteur éteint (Standard) : la MÊME référence, aucun appel.
+  // R3 (#36) : il lit l'archive SANS regarder l'interrupteur — le passage du script n'en dépend pas, donc éteint, l'archive peut être pleine. Rien à ajouter ⇒ la MÊME référence, aucun re-rendu.
   const kette = useVolleVersionsKette(ketteRoh, dokument && (dokument.wurzel || dokument.id));
 
   // 29.09.2026 · Wortlaut 248 — LE GABARIT D'UN DOCUMENT RANGÉ SE RECONSTRUIT

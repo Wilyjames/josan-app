@@ -20,8 +20,8 @@
 //  qui ne dépend d'AUCUN module neuf, et se charge donc sur la base, où il
 //  tombe sur une ASSERTION et non sur un import.
 //
-//  L'INTERRUPTEUR EST ÉTEINT, et ce banc le vérifie : le chemin neuf ne
-//  s'allume pas tout seul, et la porte `kette` rend la clé seule.
+//  L'INTERRUPTEUR EST ÉTEINT, et ce banc le vérifie pour ce qu'il commande
+//  ENCORE : l'ÉCRITURE. La LECTURE ne le regarde plus (R3, #36).
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
@@ -137,12 +137,12 @@ describe("DOK-SCHLANK A · qui peut quitter la clé chaude", () => {
     expect(g[2].felder.a.wert).toBe("x");   // celle de la clé, pas celle de l'archive
   });
 
-  it("⑦ L'INTERRUPTEUR EST ÉTEINT : sans lui, `kette` rend la clé seule et n'appelle pas l'archive", async () => {
+  it("⑦ L'INTERRUPTEUR EST ÉTEINT : il ne s'allume pas tout seul, et `kette` rend la clé quand l'archive est vide", async () => {
     expect(await A.archivAktiv()).toBe(false);
     let gerufen = 0;
     const aus = await A.archivKette("k", { rpc: async () => { gerufen += 1; return { kette: [] }; } });
     expect(aus).toEqual([]);           // la porte rend une liste, jamais un jet
-    expect(gerufen).toBe(1);           // appelée seulement quand on l'appelle EXPRÈS
+    expect(gerufen).toBe(1);           // R3 (#36) : la LECTURE ne demande pas la permission de l'interrupteur
     MEM[DOKUMENTE_KEY] = kette("k", 3);
     expect((await dokumentAblage.kette("k")).map((d) => d.id)).toEqual(["k-v1", "k-v2", "k-v3"]);
     expect(zaehler.geschrieben).toBe(0);   // lire une chaîne ne déplace RIEN

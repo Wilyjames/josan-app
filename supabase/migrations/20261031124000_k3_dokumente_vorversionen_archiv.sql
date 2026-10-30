@@ -685,9 +685,9 @@ comment on function public.dokumente_versionen_lesen(text, boolean) is
 --     SECURITY INVOKER : la RLS de app_state et celle de dokumente_versionen
 --     jugent l'appelant — il lui faut `dateien.write`, comme pour tout geste
 --     sur un document. Rien n'est relâché.
---     La sortie de la Notbremse est posée autour du SEUL update, et
---     `josan.dokumente_entfernen` n'est PAS posé : le Papierkorb (trg_93) ne
---     se déclenche pas. Ceci n'est pas une suppression.
+--     La sortie de la Notbremse est posée autour du SEUL update. Le
+--     Papierkorb (trg_93) SE DÉCLENCHE, et on ne le désarme pas : sa ligne
+--     porte le motif (josan.papierkorb_grund). Ceci n'est pas une suppression.
 -- ---------------------------------------------------------------------------
 create or replace function public.dokument_version_archivieren(p_key text, p_id text, p_version bigint)
 returns jsonb
@@ -771,7 +771,7 @@ $$;
 revoke all on function public.dokument_version_archivieren(text, text, bigint) from public, anon;
 grant execute on function public.dokument_version_archivieren(text, text, bigint) to authenticated, service_role;
 comment on function public.dokument_version_archivieren(text, text, bigint) is
-  'DOK-SCHLANK A : EINE abgeloeste Vorversion (ohne Unterschrift, ohne Ausgang — der Server prueft es selbst) aus state:dokumente ins Archiv umlagern. CAS auf version; kein Papierkorb, nichts geloescht. Hinter dem Client-Schalter, Standard AUS.';
+  'DOK-SCHLANK A : EINE abgeloeste Vorversion (ohne Unterschrift, ohne Ausgang — der Server prueft es selbst) aus state:dokumente ins Archiv umlagern. CAS auf version; der Papierkorb (trg_93) laeuft mit und seine Zeile nennt den Grund -- nichts geloescht. Hinter dem Client-Schalter, Standard AUS.';
 
 -- ---------------------------------------------------------------------------
 --  ⑨ LA CLASSE DES DEUX TABLES, ET LA CLÉ DONT ELLES VIENNENT.

@@ -324,3 +324,74 @@ describe("⑧ aucun droit existant n'a changé", () => {
     expect(r.quelle).toBe("kv");
   });
 });
+
+// ============================================================
+//  ⑨ L'INTERRUPTEUR NE COMMANDE PAS LA LECTURE (R3 #36, sur l'avis de
+//  K3-PRÜFER-XY). La bévue D vaut AUSSI pour la position par défaut `kv` : le
+//  passage de masse ne dépend d'AUCUN interrupteur, donc avec
+//  `read_from["dokumente:archiv"]` ÉTEINT l'archive peut être pleine — et un
+//  lecteur qui regardait l'interrupteur montrait 1 fassung pour une chaîne de
+//  71. Les DEUX chemins qui remplissent l'archive sont pesés ici :
+//    · le passage du script (`dokumente_vorversionen_auslagern`, service_role) ;
+//    · la porte automatique (`dokument_version_archivieren`, le client).
+//  Côté serveur il n'y a d'ailleurs AUCUN interrupteur à éteindre : ni cette
+//  migration ni 124000 ne lisent `read_from["dokumente:archiv"]` — et c'est
+//  exactement ce que ce bloc fixe, pour que personne n'en ajoute un.
+// ============================================================
+describe("⑨ Schalter AUS: beide Füllwege, und die Kette bleibt ganz", () => {
+  it("KEINE Migration liest den Archiv-Schalter — die Lesung hängt an nichts", async () => {
+    for (const f of ["20261031124000_k3_dokumente_vorversionen_archiv.sql",
+                     "20261031124001_k3_dokument_kette_archiv.sql"]) {
+      const src = fs.readFileSync(`supabase/migrations/${f}`, "utf8");
+      // Der Name darf im Kommentar stehen; gelesen werden darf er nicht.
+      const code = src.split("\n").filter((z) => !z.trimStart().startsWith("--")).join("\n");
+      expect(code, f).not.toContain("dokumente:archiv");
+      expect(code, f).not.toContain("schalter_an");
+    }
+  });
+
+  it("Weg 1 · der Lauf aus dem Skript: Schalter AUS, Archiv voll, Kette 5/5 in allen drei Modi", async () => {
+    // Der Lauf von `beforeAll` ist genau dieser Weg. Es gibt im ganzen
+    // app_config keine Archiv-Schalter-Zeile — nichts ist angeschaltet.
+    expect((await q(kopf, `select 1 from public.app_config where value::text like '%dokumente:archiv%'`)).length).toBe(0);
+    expect(Number((await eins(kopf, "select count(*)::int n from public.dokumente_versionen where key = $1", [KEY])).n)).toBe(6);
+    for (const m of MODI) {
+      await modus(kopf, m);
+      expect((await ketteLesen(kopf, "a")).kette.length, `Schalter AUS · ${m}`).toBe(5);
+    }
+    await modus(kopf, null);
+    expect((await ketteLesen(kopf, "a")).kette.length, "ohne read_from-Zeile überhaupt").toBe(5);
+  });
+
+  it("Weg 2 · die automatische Tür: was SIE auslagert, bleibt mit Schalter AUS sichtbar", async () => {
+    await modus(kopf, null);
+    // Eine neue Fassung kommt dazu, damit a-v5 eine abgeloeste nackte wird.
+    const v6 = JSON.stringify(fiche("a-v6", { wurzel: "a", vorgaenger: "a-v5", version: 6 }));
+    const liste = JSON.parse((await eins(kopf, "select value from public.app_state where key = $1", [KEY])).value);
+    await q(kopf, "update public.app_state set value = $2, version = version + 1 where key = $1",
+      [KEY, JSON.stringify([...liste, JSON.parse(v6)])]);
+    await q(kopf, "select public.kv_spiegel_angleichen('dokumente', true)");
+    const vj = Number((await eins(kopf, "select version from public.app_state where key = $1", [KEY])).version);
+
+    // Die automatische Tuer, als Client (sie ist SECURITY INVOKER).
+    const r = await als(kopf, ADMIN, async () =>
+      (await eins(kopf, "select public.dokument_version_archivieren($1, 'a-v5', $2) r", [KEY, vj])).r);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    expect(Number((await eins(kopf, "select count(*)::int n from public.dokumente_versionen where key = $1 and id = 'a-v5'", [KEY])).n)).toBe(1);
+    // Im Schluessel liegt jetzt NUR noch a-v6; fuenf Fassungen sind im Archiv.
+    expect(JSON.parse((await eins(kopf, "select value from public.app_state where key = $1", [KEY])).value)
+      .filter((d) => (d.wurzel || d.id) === "a").map((d) => d.id)).toEqual(["a-v6"]);
+
+    // UND DIE KETTE IST GANZ — Schalter AUS, in allen drei Modi.
+    await q(kopf, "select public.kv_spiegel_angleichen('dokumente', true)");
+    for (const m of MODI) {
+      await modus(kopf, m);
+      const k = await ketteLesen(kopf, "a");
+      expect(k.kette.length, `automatische Tür · Schalter AUS · ${m}`).toBe(6);
+      expect(Number(k.im_archiv), `${m}`).toBe(5);
+    }
+    await modus(kopf, null);
+    expect((await ketteLesen(kopf, "a")).kette.length).toBe(6);
+    await q(kopf, "delete from public.kv_lese_abweichungen where domaene = 'dokumente'");
+  });
+});

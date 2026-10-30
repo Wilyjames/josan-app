@@ -129,7 +129,7 @@ export default function MaDokument({
   // DOK-SCHLANK A (#43 6533064417) — LA CHAÎNE ENTIÈRE, ARCHIVE COMPRISE.
   // Les versions dépassées quittent `state:dokumente` : sans ce rechargement,
   // le volet « Versionen » montrerait 1 version pour une chaîne de 71.
-  // Interrupteur éteint (Standard) : la MÊME référence, aucun appel.
+  // R3 (#36) : le crochet lit l'archive SANS regarder l'interrupteur — le passage du script n'en dépend pas, donc éteint, l'archive peut être pleine. Rien à ajouter ⇒ la MÊME référence, aucun re-rendu.
   const kette = useVolleVersionsKette(ketteRoh, dokument && (dokument.wurzel || dokument.id));
   // Le gabarit se RECONSTRUIT par le modèle du document (`gabarite.js`) : un
   // champ `dokument.gabarit` n'existe sur aucun document rangé.

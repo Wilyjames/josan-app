@@ -496,14 +496,14 @@ const _ablageRoh = {
   async liste() { return lies(); },
 
   /** La chaîne complète d'un document (version 1 → dernière).
-   *  DOK-SCHLANK A : quand l'archive est allumée, ce qui a quitté la clé est
-   *  RECHARGÉ ici — c'est par cette porte que « Versionen anzeigen » retrouve
-   *  la chaîne entière. Interrupteur éteint (Standard) : la clé seule, mot
-   *  pour mot comme avant. L'archive ne remplace jamais une fiche de la clé
-   *  (ketteVereinen : la clé est la source). */
+   *  DOK-SCHLANK A : ce qui a quitté la clé est RECHARGÉ ici — c'est par cette
+   *  porte que « Versionen anzeigen » retrouve la chaîne entière. R3 (#36) :
+   *  SANS regarder l'interrupteur, parce que le passage du script n'en dépend
+   *  pas et qu'éteint, l'archive peut être pleine. L'archive ne remplace
+   *  jamais une fiche de la clé (ketteVereinen : la clé est la source). */
   async kette(wurzel) {
     const kv = versionsKette(await lies(), wurzel);
-    if (!(await archivAktiv())) return kv;
+    // Pas de garde d'interrupteur ICI : lire ne perd jamais une fassung.
     const aus = await archivKette(wurzel);
     return aus.length ? ketteVereinen(kv, aus) : kv;
   },

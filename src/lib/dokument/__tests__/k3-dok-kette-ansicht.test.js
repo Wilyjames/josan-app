@@ -98,3 +98,50 @@ describe("K3-DOK-KETTE · ③ la décision, mesurée sans React", () => {
     expect(ketteErgaenzt(kv, undefined)).toBe(kv);
   });
 });
+
+// ============================================================
+//  R3 (#36, sur l'avis de K3-PRÜFER-XY) — L'INTERRUPTEUR NE COMMANDE PAS LA
+//  LECTURE. La bévue D vaut aussi pour la position par défaut `kv` : le
+//  passage de masse (`dokumente-vorversionen-auslagern.mjs`) ne dépend
+//  d'AUCUN interrupteur, donc avec `read_from["dokumente:archiv"]` éteint
+//  l'archive peut être PLEINE — et un lecteur qui regardait l'interrupteur
+//  montrait 1 fassung pour une chaîne de 71. Les lectures ne le regardent
+//  donc plus. L'ÉCRITURE (la porte automatique de `vorgaengerAuslagern`)
+//  reste derrière lui : c'est elle que « Standard AUS » protège.
+// ============================================================
+describe("R3 · l'interrupteur ne commande pas la lecture", () => {
+  const HOOK = lies("lib/dokument/useVersionenArchiv.js");
+  const ABLAGE = lies("lib/dokument/ablage.js");
+
+  it("le crochet ne consulte plus `archivAktiv` — ni en garde, ni en import", () => {
+    expect(HOOK).not.toContain("archivAktiv");
+    expect(HOOK, "et il lit bien l'archive").toContain("await archivKette(w)");
+  });
+
+  it("`ablage.kette` (LIRE) n'a plus de garde ; `vorgaengerAuslagern` (ÉCRIRE) la garde", () => {
+    // La lecture : aucune garde entre le début de `kette` et l'appel à l'archive.
+    const kette = ABLAGE.slice(ABLAGE.indexOf("async kette(wurzel) {"));
+    const korpus = kette.slice(0, kette.indexOf("},"));
+    expect(korpus, "LIRE : plus de garde d'interrupteur").not.toContain("archivAktiv");
+    expect(korpus).toContain("await archivKette(wurzel)");
+    // L'écriture : la garde reste, et c'est voulu — « Standard AUS » protège
+    // le fait qu'une fiche BOUGE, pas le fait qu'on la LISE.
+    const schreiben = ABLAGE.slice(ABLAGE.indexOf("async function vorgaengerAuslagern("));
+    expect(schreiben.slice(0, schreiben.indexOf("\n}")), "ÉCRIRE : la garde reste")
+      .toContain('if (!(await archivAktiv())) return { ok: false, grund: "schalter_aus" };');
+  });
+
+  it("aucun écran ne consulte l'interrupteur de son côté", () => {
+    for (const [datei, src] of Object.entries(SCHIRME)) {
+      expect(src, datei).not.toContain("archivAktiv");
+      expect(src, datei).not.toContain("dokumente:archiv");
+    }
+  });
+
+  it("et la règle PURE n'en a jamais dépendu : clé 1 + archive 5 = la chaîne de 6", () => {
+    const kv = [fiche("a-v6", 6)];
+    const archiv = [1, 2, 3, 4, 5].map((v) => fiche(`a-v${v}`, v));
+    const voll = ketteVereinen(kv, archiv);
+    expect(voll.map((d) => d.id)).toEqual(["a-v1", "a-v2", "a-v3", "a-v4", "a-v5", "a-v6"]);
+  });
+});
