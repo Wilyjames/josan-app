@@ -81,6 +81,17 @@ describe("18-M3 · filtre, grille du mois, export", () => {
     expect(r.zeilen.map((z) => z.name)).not.toContain("MA Drei");
   });
 
+  it("la grille garde la catégorie la plus forte, pas la dernière lue (Krank avant « Nicht verfügbar »)", () => {
+    // Auflage K4-PRÜFER-ABW (#43 6524238770) : Krank est lu AVANT « Nicht
+    // verfügbar » — une grille où le dernier gagne écrirait « Nicht verfügbar ».
+    const l = abwesenheitsListe({
+      antraege: [{ id: "k9", typ: "krank", status: "genehmigt", name: "MA Neun", von: "2026-08-03", bis: "2026-08-03", fileId: "x" }],
+      verf: VERF, mitarbeiter: MA, heute: "2026-10-30" });
+    const neun = monatsRaster(l, "2026-08").zeilen.find((z) => z.name === "MA Neun");
+    expect(neun.zellen["2026-08-03"]).toBe("Krank");
+    expect(neun.zellen["2026-08-04"]).toBe("Nicht verfügbar");
+  });
+
   it("un mois mal formé rend une grille vide, sans planter", () => {
     expect(monatsRaster(liste(), "")).toEqual({ tage: [], zeilen: [] });
     expect(monatsRaster(liste(), "2026-13")).toEqual({ tage: [], zeilen: [] });

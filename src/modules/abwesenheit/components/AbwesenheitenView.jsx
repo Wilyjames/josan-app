@@ -18,7 +18,7 @@ import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repo
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { prepFile, saveFile, downloadText } from "../../../lib/files.js"; import { csvMitBom } from "../../../lib/export/brand.js";
-import { uid } from "../../../lib/format.js";
+import { uid } from "../../../lib/format.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { logEreignis } from "../../../lib/verlauf.js";
 // S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
 // d'ici (AbwesenheitWaechter) ; l'arrivée, elle, ne se disait à personne.
@@ -531,10 +531,10 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
               <span key={h.name} className="abw-chip">{ART_IC[h.art] || "•"} {h.name}</span>))}
           </div>
           <div className="abw-filter no-print" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, alignItems: "center" }}>
-            <select value={filterName} onChange={(e) => setFilterName(e.target.value)} aria-label={tt("Mitarbeiter")}>
+            <JosanWahl value={filterName} onChange={(e) => setFilterName(e.target.value)} aria-label={tt("Mitarbeiter")}>
               <option value="">{tt("Alle Mitarbeiter")}</option>
               {namen.map((n) => <option key={n} value={n}>{n}</option>)}
-            </select>
+            </JosanWahl>
             <input type="month" value={filterMonat} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt("Monat")} />
             {(filterName || filterMonat) && <button type="button" className="btn-ghost sm"
               onClick={() => { setFilterName(""); setFilterMonat(""); }}>{tt("Filter zurücksetzen")}</button>}
