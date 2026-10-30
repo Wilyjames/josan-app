@@ -2562,6 +2562,9 @@
       "index:stellungnahmen_schicht_id_d01_idx",
       "index:whatsapp_rueckmeldungen_schicht_id_d01_idx",
       "index:zeitbefunde_schicht_id_d01_idx"
+    ],
+    "20261031144500": [
+      "koerper:app_state_ma_wochen_zellen(p_praefix text, p_tags text[], p_id text, p_name text)"
     ]
   }
 }
