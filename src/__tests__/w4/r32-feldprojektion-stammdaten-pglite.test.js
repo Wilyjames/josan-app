@@ -39,6 +39,7 @@ const G = {
   schreibrechte: (s) => ({ ...s, schreibrechte: { plan: ["einsatzleiter", "teamleiter"] } }),
   dispoPin: (s) => ({ ...s, dispoPin: "0000" }),
   loehne: (s) => ({ ...s, loehne: { "anna-a": 99 } }),
+  baustellenAdr: (s) => ({ ...s, baustellenAdr: { ...s.baustellenAdr, "Baustelle B": "Weg 2, 67346 Speyer" } }),   // K1 30.10.2026 (20261031146100)
   zurueck: (s) => s,
 };
 //  r35 (28.10.2026, Inhaber, Option A) : schreiben.stammdaten_import (master, chefin, teamleiter)
@@ -52,7 +53,8 @@ const HALTEN = {
   fuelParameter: ["master", "chefin", "kraftstoff"], fuelBudget: ["master", "chefin", "kraftstoff"],
   funktionenKatalog: ["master", "chefin", "verwaltung"], maFunktionen: ["master", "chefin", "verwaltung"],
   schreibrechte: ["master", "chefin"], dispoPin: ["master", "chefin"], loehne: ["master", "chefin"],
-  zurueck: [...PLAN_VW, "lohn", "kraftstoff"],
+  baustellenAdr: [...PLAN_VW, "unterkunft"],   // K1 30.10.2026 : groupe baustellen_adresse = Bereiche de stamm + baustellen.adresse_bearbeiten
+  zurueck: [...PLAN_VW, "lohn", "kraftstoff", "unterkunft"],   // K1 30.10.2026 : la clé s'ouvre aussi à unterkunft (sa part) ; une écriture identique n'écrit rien
 };
 
 let db;
