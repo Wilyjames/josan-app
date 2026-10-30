@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import { lohnSegmentStart, lohnSegmentMerken } from "../lohnSegmentMerken.js";   // EXT-15 ; 16-K4 (30.10)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -2608,7 +2608,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // LA LISTE EST NOMMÉE ICI ET LUE À CETTE SOURCE par le banc : une liste
   // recopiée dans un test cesse d'être vraie au premier changement.
   const nurSuivi = NUR_SUIVI_ROLLEN.includes(drole);
-  const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat"); const [lohnMonat, setLohnMonat] = useState(null);   // 30.10.2026 · 16-M1 : UN mois pour tous les segments (Monat, Nachweis, Büro, Klärung) — plus de re-choix à chaque onglet
+  const [seg, setSegRoh] = useState(() => lohnSegmentStart(nurSuivi)); const setSeg = (x) => { setSegRoh(x); if (!nurSuivi) lohnSegmentMerken(x); }; /* 16-K4 : le dernier segment, par appareil (lohnSegmentMerken.js) */ const [lohnMonat, setLohnMonat] = useState(null);   // 30.10.2026 · 16-M1 : UN mois pour tous les segments (Monat, Nachweis, Büro, Klärung) — plus de re-choix à chaque onglet
   const [zielT, setZielT] = useState(() => Symbol("ungesehen")); const zielJetzt = tabZiel && tabZiel.t; if (zielJetzt !== zielT) { setZielT(zielJetzt); if (tabZiel && tabZiel.tab && !nurSuivi) setSeg(tabZiel.tab); }   // R355 (5) : derselbe Auslöser wie der frühere Effect (`tabZiel.t`), aber beim Rendern angeglichen — kein synchrones setState im Effect (react-hooks/set-state-in-effect)
   // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
   // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets

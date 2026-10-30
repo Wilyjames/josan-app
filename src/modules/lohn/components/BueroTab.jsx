@@ -39,7 +39,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import BueroKalender from "./BueroKalender.jsx";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
-import { abschlussRepository } from "../../abschluss/repository.js"; import { bueroExportVermerk, bueroExportOffenBestaetigt } from "../bueroExportVermerk.js";   // 16-M2 (30.10)
+import { abschlussRepository } from "../../abschluss/repository.js"; import { bueroExportVermerk, bueroExportOffenBestaetigt } from "../bueroExportVermerk.js"; import { bueroStundenlohnAnzeige } from "../bueroPersonal.js";   // 16-M2, 16-K2 (30.10)
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
 // `LohnBereich.jsx#exportSpur` (l.145) promet en toutes lettres : « UNE SEULE
 // PORTE […] les sept boutons d'export du module passent par ici, donc aucun ne
@@ -570,9 +570,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
                     <option value="fix">{tt("Fixgehalt / Monat")}</option>
                   </JosanWahl></label>
-                <label>{tt("Fix €/Monat")}
+                {kForm.modus !== "fix" ? <label data-testid="buero-kondition-stundenlohn">{tt("Stundenlohn")} <span className="fns">{tt("— wird in „Büro-Personal“ gesetzt (mit Gültig ab)")}</span>{/* 16-K2 (30.10) : le taux ne se pose qu'à UN endroit ; ici on le MONTRE */}<input className="inp" readOnly value={kForm.maId ? `${euro(bueroStundenlohnAnzeige(sd, kForm.maId).satz)} / h` : "—"} /></label> : <label>{tt("Fix €/Monat")}
                   <input className="inp" type="number" step="50"
-                    value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} /></label>
+                    value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} /></label>}
                 <label>{tt("Soll/Tag")}
                   <input className="inp" type="number" step="0.5"
                     value={kForm.stundenTag} onChange={(e) => setKForm({ ...kForm, stundenTag: e.target.value })} /></label>
@@ -1005,7 +1005,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         photo du mois clos (📷) prend le relais — jamais
                         confondue avec un euro d'aujourd'hui — quand
                         `bstOk` (= betragZeigen) dit non. */}
-                    <td className="r">{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)
+                    <td className="r" data-lbl={tt("Baustelle (€)")}>{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)
                       : bstFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bstFoto)} <span className="fns">📷</span></span>
                         : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
@@ -1020,7 +1020,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         chantier : deux verrous, deux clés, jamais mélangés.
                         Même garde qu'à la colonne d'à côté (n°392), après
                         celle du rôle : `bueroOk` (= betragZeigen). */}
-                    <td className="r">{!euroJePerson ? STRICH : bueroOk
+                    <td className="r" data-lbl={tt("Büro (€)")}>{!euroJePerson ? STRICH : bueroOk
                       ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
                       : bueroFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bueroFoto)} <span className="fns">📷</span></span>

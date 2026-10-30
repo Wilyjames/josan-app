@@ -12,10 +12,15 @@
 | 16-M1 | Ein Monat für alle Lohn-Reiter. `LohnBereich` hält `lohnMonat`. Die Reiter Monat, Nachweis, Büro und Klärung starten damit und melden ihre Wahl zurück. | `LohnBereich.jsx`, `BueroTab.jsx`, `NachweisTab.jsx`, `KlaerungTab.jsx` |
 | 16-M2 | DATEV (Büro): Der Vermerk kommt aus dem **Büro**-Abschluss (`bAbschluss`), nicht mehr aus dem Baustellen-Abschluss. Ist der Büro-Monat offen, kommt vor der Datei eine Rückfrage. | `lohn/bueroExportVermerk.js`, `BueroTab.jsx:518-525` |
 | 16-M6 | „Monat übernehmen“ läuft in einem Zug über `bueroRepository.eintragenViele`. Dabei gibt es dieselben Wächter wie beim einzelnen Eintrag, einmal je Monat und MA: Sperre (fail-closed) und Freigabe. Jeder Tag wird geprüft wie bei `eintragen`; ein Sendeschlüssel, den es schon gibt, liefert die vorhandene Zeile. Es gibt **eine** Schreibung und **eine** Verlauf-Zeile. | `lohn/buero.js` (Ende), `BueroKalender.jsx:246-254` |
+| 16-K2 | Karte „Büro-Konditionen“: Im Modus Stundenlohn **zeigt** sie den Satz (`bueroStundenlohnAnzeige`, nur lesen) und verweist auf „Büro-Personal“. Gesetzt wird der Satz nur dort, mit Gültig-ab. Fixgehalt und Soll bleiben in der Karte (Proben des Drehbuchs). | `BueroTab.jsx:42`, `:574-576` |
+| 16-K3 | Ventilation: `data-lbl` an „Baustelle (€)“ und „Büro (€)“, damit die Kartenansicht auf 390 px die Beträge beschriftet. | `BueroTab.jsx:1008`, `:1023` |
+| 16-K4 | Das letzte Lohn-Segment wird je Gerät gemerkt (localStorage `v2:lohn_seg`, mit try/catch). Das Profil „Suivi“ bleibt auf Büro. | `lohn/lohnSegmentMerken.js`, `LohnBereich.jsx:134`, `:2611` |
 
 Zeilen: App.jsx 22520, styles.js 21440 und roles.js 1901 sind unverändert. Die Dateien, die das Drehbuch zitiert, sind zeilenneutral; neuer Code steht am Ende. Keine Migration, kein Recht.
 
 ## Nicht gebaut: Fragen an den Inhaber
+
+**16-K2 (Rest): Soll die Karte „Büro-Konditionen“ ganz zur Anzeige werden?** Fixgehalt und Soll ließen sich dann nur noch in „Büro-Personal“ setzen. **Empfehlung:** Ja, in einem zweiten Schritt, sobald die Drehbuch-Proben (`buero-kondition-*`) auf „Büro-Personal“ umgestellt sind.
 
 **16-M3: Fixgehalt bei unbezahlter Abwesenheit, Krankheit über 6 Wochen**
 - Heute wird das Fixgehalt nur bei Ein- oder Austritt anteilig gerechnet (`buero.js:948`, `:1237`).
