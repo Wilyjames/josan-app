@@ -11,6 +11,12 @@
 //  EXT-17 (28.10.2026) : d'abord la porte unique (kopfStand.js) — le nombre
 //  vient avec les têtes du menu, une lecture, gardée par `version` ; la porte
 //  R3.4 ne sert plus que contre un serveur qui n'a pas la porte unique.
+//  K3-PERF-LOHN-2 (30.10.2026, #20 6521808308) : `nurZahl` — un profil dont
+//  le menu ne lit pas les têtes (lohn, verwaltung, einsatzleiter …) payait
+//  quand même la porte unique, têtes comprises, pour UN nombre (boot-bank,
+//  66 MA : 7 991 Ko bruts, 1 598 Ko gz, 1,5 s de ligne juste après
+//  « bedienbar »). Il demande la porte R3.4 : le même nombre, sans les têtes
+//  (depuis EXT-17 elle lit le même stand, `- 'liste'`).
 // ============================================================
 import { kopfStandLesen } from "./kopfStand.js";
 
@@ -22,11 +28,12 @@ const standardRpc = async (name) => {
   return m.supabase.rpc(name);
 };
 
-/** Le nombre compté au serveur pour `name`, ou `null`. `version` : celle de la ligne lue par l'appelant. */
-export async function serverZaehlen(name, { rpc = standardRpc, version } = {}) {
+/** Le nombre compté au serveur pour `name`, ou `null`. `version` : celle de la ligne lue par l'appelant.
+ *  `nurZahl` : personne ne lit les têtes dans cette session — le nombre seul. */
+export async function serverZaehlen(name, { rpc = standardRpc, version, nurZahl = false } = {}) {
   const fn = RPC[name];
   if (!fn || tuerFehlt) return null;
-  if (name === "offenePflicht") {
+  if (name === "offenePflicht" && !nurZahl) {
     const s = await kopfStandLesen({ rpc, version });
     if (s !== undefined) return s ? s.n : null;
   }

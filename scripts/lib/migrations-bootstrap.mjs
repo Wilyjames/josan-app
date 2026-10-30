@@ -81,6 +81,10 @@ export const SUPABASE_STANDARDRECHTE = `
     if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
     if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
     if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin bypassrls; end if;
+    -- M04 (Staging 6523842960 : profiles porte 3 policies) : le rôle du hook JWT
+    -- existe sur toute la plateforme ; sans lui, 20261026200100 ne pose pas
+    -- auth_admin_liest_profile et la reconstruction en a une de moins.
+    if not exists (select 1 from pg_roles where rolname = 'supabase_auth_admin') then create role supabase_auth_admin nologin noinherit; end if;
   end $$;
   grant usage on schema public to anon, authenticated, service_role;
   alter default privileges in schema public grant all on tables to anon, authenticated, service_role;

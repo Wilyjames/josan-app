@@ -37,8 +37,8 @@ export const PAPIERKORB_VERLAUF_DOMAENE = (d) =>
 
 export async function papierkorbVerlaufNachziehen(roh, was) {
   if (!roh) return null;
-  const { verlaufModus } = await import("../../lib/verlaufTabelle.js");
-  if (verlaufModus() === "tables") return null;
+  const { verlaufModus, verlaufNurEinfuegen } = await import("../../lib/verlaufTabelle.js");
+  if (verlaufModus() === "tables" || verlaufNurEinfuegen()) return null;   // K4-KOLL-EVENTLOG : en insert seul, la ligne serveur suffit (lue par la table)
   const { logEreignis } = await import("../../lib/verlauf.js");
   return logEreignis({ domaene: PAPIERKORB_VERLAUF_DOMAENE(roh.domaene), aktion: "papierkorb_wiederhergestellt",
     ref: roh.id, vorher: "im Papierkorb", nachher: "wiederhergestellt" + (was ? `: ${was}` : ""),

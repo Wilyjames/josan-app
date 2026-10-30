@@ -11,13 +11,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
-import { abwesenheitsListe, heuteAbwesend, krankOhneAU,
+import { abwesenheitsListe, heuteAbwesend, krankOhneAU, abwesenheitenFiltern, abwesenheitsNamen, monatsRaster, abwesenheitenCsv,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
   FREIGABE_WORT, FREIGABE_ZEICHEN } from "../logic.js";
 import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js";
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { prepFile, saveFile } from "../../../lib/files.js";
+import { prepFile, saveFile, downloadText } from "../../../lib/files.js"; import { csvMitBom } from "../../../lib/export/brand.js";
 import { uid } from "../../../lib/format.js";
 import { logEreignis } from "../../../lib/verlauf.js";
 // S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
@@ -60,7 +60,7 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle }) {
               <tr key={z.antragId || z.name + z.von + i}>
                 <td className="b" data-lbl={tt("Mitarbeiter")}>{z.name}</td>
                 <td className="tnum" data-lbl={tt("von")}>{tagLabel(z.von)}</td>
-                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}</td>
+                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt("Tage")}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
                 {mitQuelle ? <td className="abw-quelle abw-md" data-lbl={tt("Quelle")}>{tt(z.quelle)}</td>
                   : <td className="r tnum" data-lbl={tt("Tage")}>{z.tage}</td>}
                 <td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
@@ -350,8 +350,13 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
     laeuft.current = true;
     setBusy(f.id);
     try {
-      const vorbereitet = await prepFile(datei);
+      // Audit 18-K3 : LA PORTE D'ABORD. Un refus (AU déjà là, Antrag disparu)
+      // ne doit pas laisser derrière lui un fichier que plus rien ne référence.
       const fileId = uid();
+      const vorher = (aktuelleAntraege.current || antraege || []).find((a) => a && a.id === f.id);
+      const vorFehler = auNachreichenFehler(vorher, { fileId });
+      if (vorFehler) { toast && toast(tt(vorFehler), "warn"); setBusy(""); return; }
+      const vorbereitet = await prepFile(datei);
       await saveFile(fileId, vorbereitet);
       // S089-6 : la liste la plus fraiche, PAS celle du rendu d'il y a deux
       // attentes. La porte du n°119 juge donc l'Antrag tel qu'il est
@@ -446,8 +451,29 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
   );
 }
 
+// Audit 18-M3 — la grille du mois : un Mitarbeiter par ligne, un jour par colonne.
+const ART_KURZ = { Urlaub: "U", Krank: "K", Abwesend: "A", "Nicht verfügbar": "N" };
+function MonatsRaster({ raster }) {
+  if (!raster.zeilen.length) return <div className="hint">{tt("Niemand — in diesem Monat keine Einträge.")}</div>;
+  return (
+    <div className="table-scroll">
+      <table className="tbl">
+        <thead><tr><th>{tt("Mitarbeiter")}</th>
+          {raster.tage.map((t) => <th key={t} className="c tnum">{t.slice(8)}</th>)}</tr></thead>
+        <tbody>{raster.zeilen.map((z) => (
+          <tr key={z.name}><td className="b">{z.name}</td>
+            {raster.tage.map((t) => <td key={t} className="c" title={z.zellen[t] ? tt(z.zellen[t]) : ""}>
+              {z.zellen[t] ? ART_KURZ[z.zellen[t]] || "•" : ""}</td>)}</tr>))}</tbody>
+      </table>
+      <div className="hint">{tt("U = Urlaub · K = Krank · A = Abwesend · N = Nicht verfügbar")}</div>
+    </div>
+  );
+}
+
 export default function AbwesenheitenView({ antraege, verf, data, drole, akteur, setAntraege, toast }) {
   const [nurAktuelle, setNurAktuelle] = useState(true);
+  const [filterName, setFilterName] = useState("");
+  const [filterMonat, setFilterMonat] = useState("");
   // Wortlaut n°33 : c'est l'EINSATZLEITUNG qui libère. Admin et GF gardent leur
   // droit de regard total ; les autres profils voient le conflit sans trancher.
   // 04.09.2026 — la liste vit maintenant A COTE DE LA PORTE qu elle garde
@@ -469,6 +495,18 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
     heute: new Date(),
   }), [antraege, verf, data]);
   const heute = useMemo(() => heuteAbwesend(liste), [liste]);
+  // Audit 18-M3 : le bandeau « heute » lit la liste entière ; les familles,
+  // la grille et l'export lisent la liste filtrée. Un mois choisi montre tout
+  // le mois — le bouton « nur aktuelle » ne s'applique alors plus.
+  const namen = useMemo(() => abwesenheitsNamen(liste), [liste]);
+  const gefiltert = useMemo(() => abwesenheitenFiltern(liste, { name: filterName, monat: filterMonat }),
+    [liste, filterName, filterMonat]);
+  const raster = useMemo(() => monatsRaster(gefiltert, filterMonat), [gefiltert, filterMonat]);
+  const nurAkt = nurAktuelle && !filterMonat;
+  const exportieren = () => {
+    const name = `Abwesenheiten_${filterMonat || "alle"}.csv`;
+    downloadText(name, csvMitBom(name, abwesenheitenCsv(gefiltert)), "text/csv;charset=utf-8");
+  };
 
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue
      (`hoch474-abwesenheiten`, 1 cit., V3 ; décision ④, forme K16), comme
@@ -492,17 +530,34 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
             {heute.map((h) => (
               <span key={h.name} className="abw-chip">{ART_IC[h.art] || "•"} {h.name}</span>))}
           </div>
+          <div className="abw-filter no-print" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8, alignItems: "center" }}>
+            <select value={filterName} onChange={(e) => setFilterName(e.target.value)} aria-label={tt("Mitarbeiter")}>
+              <option value="">{tt("Alle Mitarbeiter")}</option>
+              {namen.map((n) => <option key={n} value={n}>{n}</option>)}
+            </select>
+            <input type="month" value={filterMonat} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt("Monat")} />
+            {(filterName || filterMonat) && <button type="button" className="btn-ghost sm"
+              onClick={() => { setFilterName(""); setFilterMonat(""); }}>{tt("Filter zurücksetzen")}</button>}
+            <span className="grow" />
+            <button type="button" className="btn-ghost sm" onClick={exportieren}>⬇ {tt("CSV-Export")}</button>
+            <button type="button" className="btn-ghost sm" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>
+          </div>
         </div>
       </section>
+      {filterMonat && <section className="sec">
+        <div className="sec-h"><span className="sec-n">🗓</span>
+          <span className="sec-t">{tt("MONATSÜBERSICHT")} {filterMonat.slice(5)}.{filterMonat.slice(0, 4)}</span></div>
+        <div className="sec-b"><MonatsRaster raster={raster} /></div>
+      </section>}
       <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
-      <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={liste.urlaub} mitQuelle nurAktuelle={nurAktuelle} />
-      <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={liste.krank} mitQuelle nurAktuelle={nurAktuelle} />
+      <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} mitQuelle nurAktuelle={nurAkt} />
+      <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} mitQuelle nurAktuelle={nurAkt} />
       {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}
       {liste.abwesend.length > 0 && (
-        <Familie icon="📅" titel={tt("ABWESEND (OHNE GRUND)")} zeilen={liste.abwesend} mitQuelle nurAktuelle={nurAktuelle} />)}
-      <Familie icon="⛔" titel={tt("NICHT VERFÜGBAR (SELBST GEMELDET)")} zeilen={liste.nichtVerfuegbar} nurAktuelle={nurAktuelle} />
+        <Familie icon="📅" titel={tt("ABWESEND (OHNE GRUND)")} zeilen={gefiltert.abwesend} mitQuelle nurAktuelle={nurAkt} />)}
+      <Familie icon="⛔" titel={tt("NICHT VERFÜGBAR (SELBST GEMELDET)")} zeilen={gefiltert.nichtVerfuegbar} nurAktuelle={nurAkt} />
     </div>
   );
 }

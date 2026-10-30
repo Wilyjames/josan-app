@@ -194,7 +194,7 @@ describe("D41 UNIT — une référence au dépôt, jamais un second magasin", ()
   it("BANC DE SOURCE (pas un navigateur) : l'écran choisit dans le dépôt, sans champ de fichier", () => {
     const s = quelle("../../zeitbefund/components/Zeiterfassung.jsx");
     expect(s).toContain('data-anker="ze-abr-eingabe-beleg"');
-    expect(s).toContain('import("../../../lib/dokument/ablage.js")');
+    expect(s).toContain("useQuery({ ...dokumenteListeAbfrage(), enabled: !!offen })");   // K4-GPT-PERF-D2 : le dépôt par listenLeser.js (kv : la ligne, tables : les têtes), toujours à l'ouverture
     const zelle = s.slice(s.indexOf("function AbrechnungZelle"));
     expect(zelle).not.toMatch(/type="file"/);
   });

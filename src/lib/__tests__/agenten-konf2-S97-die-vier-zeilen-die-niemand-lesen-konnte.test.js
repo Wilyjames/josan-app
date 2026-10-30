@@ -68,7 +68,7 @@ const leereMem = () => { for (const k of Object.keys(MEM)) delete MEM[k]; };
 
 /** Le bloc de `persistAll`, tel qu'il est écrit dans l'écran. */
 const persistAllQuelle = () => APP.slice(
-  APP.indexOf("const persistAll=async(d)=>{"),
+  APP.indexOf("const persistAll=async(d,nur)=>{"),   // 30.10.2026 · W1-h 05-H1 : persistAll(d,nur) n'écrit que les semaines nommées (planTeilSchreiben.js).
   APP.indexOf("const saveWeekDebounced="));
 /** Le corps de `WarteschlangeFuss`, tel qu'il est écrit dans l'écran. */
 const fussQuelle = () => APP.slice(
@@ -134,7 +134,7 @@ describe("① S97/KONF2 · ce qui n'est pas parti se nomme, avec SON motif", () 
   it("et l'écran écrit bien CETTE règle-là (`repariert[0]`/`[1]`, le branchement)", () => {
     const bloc = persistAllQuelle();
     expect(bloc, "la boucle des semaines reste sous try/catch")
-      .toMatch(/for\(const w of d\.weeks\)\{\s*try\{await planungRepository\.writeWeek/);
+      .toMatch(/for\(const w of teil\.wochen\)\{\s*try\{await planungRepository\.writeWeek/);
     expect(bloc, "les refus sont toujours ramassés").toMatch(/fehler\.push/);
     expect(bloc, "et ce qui n'est pas parti se NOMME").toMatch(/fehler\.map\(f=>f\.was\)/);
     // Le neuf : la cause n'est plus prise sur `fehler[0]` quand elles diffèrent.
@@ -142,9 +142,10 @@ describe("① S97/KONF2 · ce qui n'est pas parti se nomme, avec SON motif", () 
     expect(bloc).toMatch(/fehler\.map\(f=>`\$\{f\.was\} — \$\{satzFuer\(f\)\}`\)/);
     expect(bloc, "les objets d'erreur restent disponibles").toMatch(/err\.teile=fehler/);
     // Les deux appelants qui ne pouvaient pas attendre gardent leur voix.
-    const alle = (APP.match(/persistAll\(nd\)/g) || []).length;
+    // 30.10.2026 · W1-h 05-H1 : addWeek/copyWeek passent `nur` (persistAll(nd,{…})).
+    const alle = (APP.match(/persistAll\(nd[,)]/g) || []).length;
     const bewacht = (APP.match(/await persistAll\(nd\)/g) || []).length;
-    const gefangen = (APP.match(/persistAll\(nd\)\.catch\(/g) || []).length;
+    const gefangen = (APP.match(/persistAll\(nd(?:,\{[^}]*\})?\)\.catch\(/g) || []).length;
     expect(gefangen, "addWeek ET copyWeek").toBe(2);
     expect(bewacht + gefangen, "aucun `persistAll(nd)` nu").toBe(alle);
     expect(APP).toMatch(/\[plan\] Woche nicht angelegt/);

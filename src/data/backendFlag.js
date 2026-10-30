@@ -15,7 +15,7 @@
 //  Cache mémoire best-effort, rafraîchi toutes les 5 minutes —
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
-import { DEMO } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
+import { DEMO, schreibQuittungTeamSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
 import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js";
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js";   // 28.10 EXT-33 A04 : le cache suit la source
 
@@ -60,7 +60,7 @@ function ladeKonfig() {
       // rapprochement à la lecture suit l'état des copies serveur
       // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
       const { data, error, status } = await supabase.from("app_config")
-        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur"]);   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture
+        .select("key,value").in("key", ["read_from", "kv_spiegel", "kollision_spur", "schreib_quittung"]);   // 29.10 : + le Schalter de la Kollisions-Spur, même lecture ; 30.10 K3-GPT-S03 : + celui de la Schreib-Quittung
       // n°339 — BALAYAGE DE FAMILLE : `error` n'était même pas destructuré.
       // Cette lecture repart toutes les 5 minutes ; sur une session morte
       // elle échouait en silence et l'app se rabattait sur 'kv' — la bonne
@@ -69,7 +69,13 @@ function ladeKonfig() {
       if (error || !Array.isArray(data)) { konfigSetzen(null); return; }
       const zeile = (k) => data.find((z) => z && z.key === k);
       konfigSetzen((zeile("read_from") && zeile("read_from").value) || null);
-      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); return data;
+      // NACHZUG r363.3m (K4-RETTUNG-BAU) : LES DEUX COTES RESTENT. Le train pose
+      // schreibQuittungTeamSetzen — la cle schreib_quittung est DEJA dans le .in()
+      // au-dessus (fusion propre) ; la jeter laisserait une ligne lue et ignoree.
+      // La branche rend `data` : c est son objet meme — appConfigZeilen() le relit
+      // pour que la planung ne redemande pas read_from (Audit 34 n°6, Auflage 4).
+      // Les deux ne se touchent pas : un setter de plus, puis la meme valeur rendue.
+      spiegelStandSetzen(zeile("kv_spiegel") ? zeile("kv_spiegel").value : null); kollisionSpurSetzen(zeile("kollision_spur") ? zeile("kollision_spur").value : null); schreibQuittungTeamSetzen(zeile("schreib_quittung") ? zeile("schreib_quittung").value : null); return data;
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   konfigLesung = lesen();
@@ -272,3 +278,10 @@ export function casJeEintrag(domain) {
 /** Banc : poser la carte `read_from` de CE navigateur comme si elle venait
  *  d'être lue (la relecture d'app_config ne repart que toutes les 5 minutes). */
 export function _readFromFuerBank(neu) { geladen = true; konfigSetzen(neu || null); }
+/** K4-KOLL-EVENTLOG (30.10.2026) — `read_from["verlauf:kv"] = "aus"`, lu SEULEMENT
+ *  en `read_from.verlauf = "dual"` : le journal cesse d'écrire son KV (insert seul
+ *  en table). Toute autre valeur, ou un autre mode : faux. Retour : retirer la
+ *  valeur (le cache se relit toutes les 5 minutes). */
+export function verlaufKvAus() {
+  return modusFuer("verlauf") === "dual" && !!konfig && konfig["verlauf:kv"] === "aus";
+}

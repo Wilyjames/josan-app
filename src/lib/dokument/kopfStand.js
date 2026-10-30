@@ -38,9 +38,18 @@ let tuerFehlt = false;
 let laufend = null;     // promesse en vol
 let letzter = null;     // { version, data, am, konto }
 let horcht = false;
+// NACHZUG r363.3m (K4-RETTUNG-BAU) : LES DEUX COTES RESTENT, ils ne parlent pas
+// de la meme chose. La branche tient la NAHT (la tete de notre fiche, demandee au
+// serveur) ; le train tient la raison du dernier `null` (K3-LN-MITTEL). Aucun des
+// deux ne lit l etat de l autre.
 let naht = null;        // K4-WELLE : { p, konto } — la tête de NOTRE fiche, demandée au serveur
 let nahtTuerFehlt = false;
 let nahtRpc = null;     // pour les bancs
+// K3-LN-MITTEL (Audit 12-8, K3-PRÜFER-D #36 6525035218 ②) : pourquoi la dernière lecture a rendu `null`.
+// « netz » (exception, 5xx, 408, 429) = la porte est tombée ; « anders » (refus de droit, réponse
+// invalide…) = elle a répondu. Le planFolger ne saute son passage que sur « netz ».
+let letzteStoerung = null;
+export const kopfStandStoerung = () => letzteStoerung;
 
 const standardRpc = async (name, args) => (await import("../../supabase.js")).supabase.rpc(name, args);
 const gueltig = (d) => !!d && typeof d === "object" && Object.prototype.hasOwnProperty.call(d, "liste")
@@ -53,16 +62,23 @@ function horchen() {
 }
 
 async function holen(rpc, konto) {
+  letzteStoerung = null;
   try {
     const { data, error, status } = await rpc(KOPF_STAND_RPC);
     if (error) {
       if (status === 404 || /PGRST202|42883/.test(String(error.code || ""))) { tuerFehlt = true; return undefined; }
+      letzteStoerung = istNetzStoerung(status) ? "netz" : "anders";
       return null;
     }
-    if (!gueltig(data)) return null;
+    if (!gueltig(data)) { letzteStoerung = "anders"; return null; }
     letzter = { version: data.version, data, am: Date.now(), konto };
     return data;
-  } catch { return null; }
+  } catch { letzteStoerung = "netz"; return null; }
+}
+/** Réseau ou serveur indisponible : 5xx, 408 (borne), 429 (trop de requêtes), ou pas de statut. */
+export function istNetzStoerung(status) {
+  const st = Number(status);
+  return !Number.isFinite(st) || st === 0 || st >= 500 || st === 408 || st === 429;
 }
 
 /** La réponse de la porte unique. `version` (facultatif) : celle de la ligne
@@ -141,5 +157,7 @@ async function naehen(basis, id, nach, konto) {
 }
 
 /** Pour les bancs. */
-export function _kopfStandVergessen() { tuerFehlt = false; laufend = null; letzter = null; naht = null; nahtTuerFehlt = false; }
+// NACHZUG r363.3m : OUBLIER, C EST TOUT OUBLIER. Les deux cotes ont ajoute un etat,
+// donc la remise a zero des bancs porte LES DEUX — sinon un banc herite de l autre.
+export function _kopfStandVergessen() { tuerFehlt = false; laufend = null; letzter = null; naht = null; nahtTuerFehlt = false; letzteStoerung = null; }
 export function _kopfStandNahtRpc(fn) { nahtRpc = typeof fn === "function" ? fn : null; }

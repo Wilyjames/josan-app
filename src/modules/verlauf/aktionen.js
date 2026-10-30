@@ -166,7 +166,7 @@ export const AKTION_LABEL = {
   ausgangsdokument_gesendet: "Ausgangsdokument versendet",
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
   // 30.09.2026 · Wortlaut 260 — une zone signée dans l'app, par sa personne.
-  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben",
+  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben", ausgangsdokument_unterschrift_nicht_uebernommen: "Unterschrift vom Server nicht übernommen",
   // 30.09.2026 · Wortlaut 263 — LE LN DIGITAL : la correction à la main du
   // Leistungsnachweis-Manager (②) et le retour du LN signé chez lui (⑥).
   ausgangsdokument_korrigiert: "Leistungsnachweis von Hand korrigiert",
@@ -279,6 +279,7 @@ export const AKTION_LABEL = {
   kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
+  baustellen_adresse_kopiert: "Baustellen-Adresse übernommen", // 30.10.2026 W1-h 06-H1 : l ancien nom vit encore ailleurs, l adresse est copiée
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",

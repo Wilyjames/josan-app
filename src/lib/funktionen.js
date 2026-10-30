@@ -255,6 +255,29 @@ export const funktionsName = (code) => {
  *  ne bouge jamais — quinze écrans la tiennent depuis leur premier rendu. */
 export const FUNKTIONEN = FUNKTIONS_KATALOG.map((f) => `${f.code} ${f.kuerzel}`);
 
+// ============================================================
+//  30.10.2026 — MELDUNG DES INHABERS NR. 10 : « Standardmäßig haben alle
+//  Mitarbeiter die Funktion Helfer. »
+//
+//  Une fiche NEUVE naît avec cette fonction (écran des Stammdaten, Dispo), et
+//  elle reste modifiable comme avant. Un homme dont la liste est VIDE se LIT
+//  comme Helfer (`funktionenVon`) — en lecture seulement : aucune fiche
+//  existante n'est réécrite, c'est au Inhaber d'en décider.
+//  Le CODE porte le standard, pas le sigle : un renommage (ARB → HELFER,
+//  Wortlaut 552) ne le déplace pas.
+// ============================================================
+export const STANDARD_FUNKTION_CODE = "200";
+export const standardFunktion = () => funktionsLabel(STANDARD_FUNKTION_CODE);
+/** Ce que les PORTES et les CALCULS lisent pour un homme : ses fonctions, ou
+ *  Helfer quand la liste est vide. `funktionenVon` (verwaltung/logic.js) garde
+ *  la donnée telle quelle — la Funktionsliste continue de compter « nicht
+ *  eingeordnet » (Wortlaut 259), et rien de dérivé ne s'écrit sur un Helfer
+ *  présumé. */
+export const mitStandardFunktion = (liste) => {
+  const l = Array.isArray(liste) ? liste.filter((x) => clean(x)) : [];
+  return l.length ? l : [standardFunktion()];
+};
+
 // ------------------------------------------------------------
 //  Les anciennes écritures — pour ne rien perdre du passé
 // ------------------------------------------------------------

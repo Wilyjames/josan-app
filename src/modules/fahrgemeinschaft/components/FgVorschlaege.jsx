@@ -25,7 +25,7 @@ import { frage } from "../../../lib/frage.js";
 import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 // 04.09.2026, constructeur R6 — les retours d'une décision sont des
 // ÉCRITURES : la matrice du domaine décide qui les tient, une seule fois.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG_PLAN_NICHT_GELADEN, tagImPlanGeladen } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-11
 // 04.09.2026, ronde « formatage » — LA VIRGULE ALLEMANDE DES DÉCIMALES.
 // `euro()` la pose depuis toujours sur les montants ; les kilomètres et les
 // litres sortaient bruts de JavaScript (« −12.35 km · 4.7 L · 7,89 € » : deux
@@ -48,7 +48,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   // Adresse → {lat,lon}|null : rempli en tâche de fond, jamais bloquant.
   const [koords, setKoords] = useState({});
 
-  const bedarf = useMemo(() => baustellenMitBedarf({ weeks, datumIso: datum }), [weeks, datum]);
+  const bedarf = useMemo(() => baustellenMitBedarf({ weeks, datumIso: datum }), [weeks, datum]); const planGeladen = useMemo(() => tagImPlanGeladen(weeks, datum), [weeks, datum]);   // 07-B-11
   const gewaehlt = zielBs || (bedarf[0] && bedarf[0].baustelle) || "";
 
   // §14 — à l'ouverture (et au changement de jour) : les FG confirmées du
@@ -238,19 +238,19 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               etiquette, rien ne disait ce qu'il choisit. */}
           <label className="lbl">{tt("Baustelle")}
           <JosanWahl className="inp no-print" data-anker="fg.baustelle-wahl" value={gewaehlt} onChange={(e) => setZielBs(e.target.value)}>
-            {!bedarf.length && <option value="">{tt("— an diesem Tag niemand zu zweit —")}</option>}
+            {!bedarf.length && <option value="">{planGeladen ? tt("— an diesem Tag niemand zu zweit —") : "— " + tt(FG_PLAN_NICHT_GELADEN) + " —"}</option>}
             {bedarf.map((b) => (
               <option key={b.baustelle} value={b.baustelle}>{b.baustelle} ({b.anzahl} 👷)</option>))}
           </JosanWahl></label>
           {/* S38 (11.09.2026) — sans Baustelle choisie il n'y a rien à
               analyser ; le sélecteur le dit à sa façon (« niemand zu
               zweit »), le bouton le dit à la sienne. */}
-          <button className="btn-ghost sm no-print" data-anker="fg.analyse" disabled={!gewaehlt || laeuft}
+          {darfIchSchreiben && <button className="btn-ghost sm no-print" data-anker="fg.analyse" disabled={!gewaehlt || laeuft}
             title={!gewaehlt ? tt("Zuerst eine Baustelle wählen") : ""} onClick={analysieren}>
-            {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>
+            {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>}
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
+          {!planGeladen && <div className="hint" data-testid="fg.plan-nicht-geladen">⚠ {tt(FG_PLAN_NICHT_GELADEN)}</div>}<div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
 
           {/* BUGS-947 S132-1 : FgSzenarien garde son resultat dans un
               useState et etait monte SANS clef. Les scenarios du chantier A
@@ -344,7 +344,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 </div>}
               {v.hinweis && <div className="warnrow">⚠️ {tt(v.hinweis)}</div>}
               <div className="uk-akt kf-lt-akt no-print">
-                {bestForm && bestForm.vorschlagId === v.id
+                {!darfIchSchreiben ? <span className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</span> : bestForm && bestForm.vorschlagId === v.id
                   ? <>
                     {/* 04.09.2026, règle (3) de Wilfrid · audit des champs,
                         territoire 3 : deux largeurs en px réinventées et un

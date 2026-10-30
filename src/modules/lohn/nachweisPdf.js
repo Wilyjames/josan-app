@@ -182,7 +182,7 @@ export function kopfTitelSchreiben(doc, titel, x, xEnde, y = 32, y2 = 41) {
 }
 
 /** Dessine UN mois sur le gabarit — la page courante du document. */
-function zeichneSeite(doc, autoTable, d) {
+export function zeichneSeite(doc, autoTable, d) {
   const W = doc.internal.pageSize.getWidth();
   const M = 24, contentW = W - 2 * M;
   const S = { font: "helvetica", textColor: INK, lineColor: LINIE, lineWidth: 0.6 };
@@ -346,7 +346,7 @@ function zeichneSeite(doc, autoTable, d) {
   } if (ohneIst.length) { doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43); doc.text(doc.splitTextToSize(`${tt("Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.")} ${ohneIst.map((t) => `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}`).join(", ")}`, contentW), M, notizY + (d.azk.unterdeckung ? 10 : 0)); } // T5 #13 : le feuillet dit sur quoi il a compte ; la MEME cle que l'ecran (5 langues), aucune neuve. 1:1 — ce bloc garde ses quatre lignes
 }
 
-async function neuesDok() {
+export async function neuesDok() {   // 15-M4 (W2-e) : aussi pour nachweisSammelPdf.js
   const { jsPDF } = await import("jspdf");
   const atm = await import("jspdf-autotable");
   return { doc: winAnsiSchuetzen(new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" })), // R34 : WinAnsi

@@ -95,6 +95,8 @@ describe("R3.4 · U6 · chunk disparu après la bascule", () => {
       expect(istVeralteterChunk(e), String(leer)).toBe(true);
     }
     const faul = fs.readFileSync(path.join(process.cwd(), "src/components/FaulerBildschirm.jsx"), "utf8");
-    expect(faul).toContain("React.lazy(() => Promise.resolve().then(lade).then(modulGeliefert))");
+    // K4-MA-SPINNER (Hotfix 15) : `lade` läuft über das einmalige Nachladen (lib/ladeWache.js#ladeMitNachladen) ; `modulGeliefert` bleibt im React.lazy-Pfad.
+    expect(faul).toContain("React.lazy(() => Promise.resolve().then(nachladen).then(modulGeliefert))");
+    expect(faul).toContain("ladeMitNachladen(lade, ");
   });
 });

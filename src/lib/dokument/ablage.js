@@ -553,7 +553,7 @@ const _ablageRoh = {
    *  de la clause 235 appellera à la naissance d'un chantier.
    *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
-  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, ohneGeste = false } = {}, { gebuendelt = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
+  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "", id = null, am = null, nurGeburt = false, ohneGeste = false } = {}, { gebuendelt = false } = {}) { // R3.5.5 : `ohneGeste` (planFolger, Koordinator #34 18:50Z) ; R3.4 · 27.10.2026 : `id`, `am` — le planFolger (planFolger.js) nomme une id déterministe et l'heure du changement du plan
     const nein = wache("nachfuehren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
@@ -586,7 +586,7 @@ const _ablageRoh = {
     // champ que `normDokument` complète ne doit pas passer pour un changement.
     zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
     // R35 · 27.10.2026 : le comparatif vit dans fassungInhalt.js — la signature (fassungStand.js) juge par LE MÊME.
-    if (fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return { art: "unveraendert", dokument: letzte };
+    if (fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return { art: "unveraendert", dokument: letzte }; if (nurGeburt) return { art: "unveraendert", gehalten: true, dokument: letzte };   // K4-PLANFOLGER-TIEFE · 30.10.2026 (PRÜFER-25 Auflage (b)) : `nurGeburt` — der Lade-Durchgang des planFolgers (`anlass: "laden"`) legt nur Geburten an ; eine bestehende Kette wird gehalten, nie versioniert, auch wenn seine Köpfe sie nicht sahen. Gesten (LnwTab, PhaseCSchirme, ketten/repository) rufen ohne die Marke (docs/PLANFOLGER-FRISCHE.md).
     const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
     if (r.refus) return r;
     // Le numéro d'AKTE a pu naître après la version précédente : la version
@@ -2197,12 +2197,12 @@ for (const [name, stelle] of [["papierLnAnlegen", 0], ["rueckgabe", 1]]) {
 // ============================================================
 export const DOKUMENTE_ZAEHLEN = Symbol.for("josan.dokumentAblage.zaehlen");
 const zaehlerStaende = new Map();
-async function dokumenteZaehlen(name, praedikat) {
+async function dokumenteZaehlen(name, praedikat, { nurZahl = false } = {}) {   // K3-PERF-LOHN-2 : nurZahl → serverZaehler.js
   if (typeof praedikat !== "function") throw new TypeError("dokumenteZaehlen : prédicat manquant");
   const kopf = await sKopf(DOKUMENTE_KEY);
   const marke = kopf && kopf.da && (kopf.v != null || kopf.am) ? [kopf.key, kopf.v, kopf.am].join("|") : null;
   const alt = zaehlerStaende.get(name);
-  if (marke && alt && alt.marke === marke) return alt.n; if (marke && !ausstehendeSchreibungen().some((x) => x.key === kopf.key)) { const s = await serverZaehlen(name, { version: kopf.v }); if (s != null) { zaehlerStaende.set(name, { marke, n: s }); return s; } } // R3.4 · 28.10.2026 (perf boot) : compté au serveur (serverZaehler.js), plus le catalogue entier à chaque démarrage
+  if (marke && alt && alt.marke === marke) return alt.n; if (marke && !ausstehendeSchreibungen().some((x) => x.key === kopf.key)) { const s = await serverZaehlen(name, { version: kopf.v, nurZahl }); if (s != null) { zaehlerStaende.set(name, { marke, n: s }); return s; } } // R3.4 · 28.10.2026 (perf boot) : compté au serveur (serverZaehler.js), plus le catalogue entier à chaque démarrage
   const n = (await lies()).filter((d) => praedikat(d)).length;
   if (marke && frischGelesen(DOKUMENTE_KEY) && !ausstehendeSchreibungen().some((x) => x.key === kopf.key)) zaehlerStaende.set(name, { marke, n });
   else zaehlerStaende.delete(name);

@@ -14,7 +14,7 @@
 import { dokumentAblage, DOKUMENTE_KEY } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 import { DEMO, istTeamModus, ausstehendeSchreibungen, aufSchreiben } from "../storage.js";
-import { kopfStandLesen } from "./kopfStand.js";
+import { kopfStandLesen, kopfStandStoerung, istNetzStoerung } from "./kopfStand.js";
 
 export const DOKUMENTE_KOEPFE_QK = ["dokumente", "koepfe"];
 import { KOPF_FELDER } from "./kopfWache.js"; export { KOPF_FELDER };   // K3-SCHALTER-D2 : la liste vit dans kopfWache.js (ablage.js la lit sans cycle)
@@ -65,18 +65,32 @@ function horchen() {
   try { aufSchreiben((key) => { if (key === DOKUMENTE_KEY) frisch = null; }); } catch { /* hors navigateur */ }
 }
 
-async function lesen(rpc, teilen = false) {
+// K3-LN-MITTEL · 30.10.2026 (Audit 12-8) — LA TÊTE TOMBÉE NE COÛTE PLUS LE
+// CATALOGUE AU planFolger. Réseau ou 5xx sur la porte des têtes : le menu
+// garde son repli (il doit montrer quelque chose) ; le planFolger, lui, reçoit
+// `KOEPFE_AUSGEFALLEN` et ne mesure pas ce passage (planFolger.js,
+// `nichtGemessen`) au lieu de lire ≈ 8 Mo au démarrage. Un serveur d'avant la
+// porte (404 sur les deux) garde le catalogue : sans lui, rien ne naîtrait là.
+export const KOEPFE_AUSGEFALLEN = "koepfe_ausgefallen";
+const ausgefallen = () => Object.assign(new Error("Dokument-Köpfe nicht lesbar"), { code: KOEPFE_AUSGEFALLEN });
+
+async function lesen(rpc, teilen = false, katalogRueckfall = true) {
   const ausServer = !DEMO && istTeamModus() && !tuerFehlt
     && !ausstehendeSchreibungen().some((x) => x && x.key === DOKUMENTE_KEY);
   if (ausServer) {
     // EXT-17 : la porte unique (têtes + nombre du badge, une lecture partagée) ; R3.4 contre un serveur d'avant
     const s = await kopfStandLesen({ rpc, frischMs: teilen ? TEILEN_MS : 0 });
     if (s && Array.isArray(s.liste)) return s.liste.map(normDokument).filter(Boolean);
-    if (s === undefined) try {
-      const { data, error, status } = await rpc("dokumente_koepfe_lesen");
-      if (error) { if (status === 404 || /PGRST202|42883/.test(String(error.code || ""))) tuerFehlt = true; }
-      else if (data && Array.isArray(data.liste)) return data.liste.map(normDokument).filter(Boolean);
-    } catch { /* réseau : le catalogue, comme avant */ }
+    if (s === null && !katalogRueckfall && kopfStandStoerung() === "netz") throw ausgefallen();   // refus de droit ou réponse invalide : le catalogue, comme avant (K3-PRÜFER-D ②)
+    if (s === undefined) {
+      let netz = false;
+      try {
+        const { data, error, status } = await rpc("dokumente_koepfe_lesen");
+        if (error) { if (status === 404 || /PGRST202|42883/.test(String(error.code || ""))) tuerFehlt = true; else netz = istNetzStoerung(status); }
+        else if (data && Array.isArray(data.liste)) return data.liste.map(normDokument).filter(Boolean);
+      } catch { netz = true; /* réseau : le catalogue, comme avant — sauf pour le planFolger */ }
+      if (netz && !katalogRueckfall) throw ausgefallen();
+    }
   }
   return (await dokumentAblage.liste()).map((d) => normDokument(dokumentKopf(d))).filter(Boolean);
 }
@@ -93,7 +107,7 @@ export async function dokumenteKoepfe({ rpc = standardRpc } = {}) {
 /** La lecture des têtes du planFolger : reprend une lecture fraîche (menu ou planFolger). */
 export function koepfeFuerPlanFolger({ rpc = standardRpc } = {}) {
   horchen();
-  return nochFrisch() || merken(lesen(rpc, true));
+  return nochFrisch() || merken(lesen(rpc, true, false));
 }
 
 /** Pour les bancs. */
