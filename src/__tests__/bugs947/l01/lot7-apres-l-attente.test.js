@@ -78,7 +78,10 @@ describe("S025-3 — un fichier orphelin ne passe plus pour un retrait reussi", 
   const corps = APP.slice(i, APP.indexOf(ENDE, i) + ENDE.length);
 
   it("l'effacement du fichier est ATTENDU", () => {
-    const appel = "sSet(\"file:\"+rec.fileId,null)";
+    // 30.10.2026 · K1-FILEINDEX (Inhaber « nettoie l'index ») — ANCRE DÉPLACÉE,
+    // PAS DÉSARMÉE : le binaire part par `dateiEntfernen` (lib/files.js), qui
+    // emporte aussi sa ligne de `state:fileindex`. Avant : `sSet("file:"+rec.fileId,null)`.
+    const appel = "dateiEntfernen(rec.fileId)";
     // Un seul appel, et il est attendu : on compte, plutot que de se fier
     // a une negation qui se laisse prendre par « await sSet(… ».
     expect(corps.split(appel).length - 1).toBe(1);
