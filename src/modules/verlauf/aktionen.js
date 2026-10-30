@@ -279,6 +279,7 @@ export const AKTION_LABEL = {
   kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
+  baustellen_adresse_kopiert: "Baustellen-Adresse übernommen", // 30.10.2026 W1-h 06-H1 : l ancien nom vit encore ailleurs, l adresse est copiée
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
