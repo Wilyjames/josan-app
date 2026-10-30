@@ -14,7 +14,7 @@
 // lecture a pu tomber en silence — le garde du verrou ne vaut que là.
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
-import { sGet, sSet, seriellesRepository, sSeriell, DEMO, istTeamModus } from "../../lib/storage.js"; import { sperrLesen, sperreUnbekanntMelden, sperreUnbekanntFehler } from "../../lib/sperrLesung.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { sperrSicher, sperreUnbekanntMelden, sperreUnbekanntFehler } from "../../lib/sperrLesung.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
@@ -171,7 +171,7 @@ const laufenderMonat = () => {
 const monatGeschlossen = (rec) => !!rec && rec.status !== "offen";
 
 const wennOffen = async (monat) => {
-  const { wert: ab, sicher } = await sperrLesen(BUERO_ABSCHLUSS_KEY, {}, { streng: true });   // K3 SPERRE-FAILCLOSED (16-K5) : une lecture pas sûre n'ouvre pas, même hors ligne
+  const ab = await sGet(BUERO_ABSCHLUSS_KEY, {}); const sicher = sperrSicher(BUERO_ABSCHLUSS_KEY, { streng: true });   // K3 SPERRE-FAILCLOSED (16-K5) : une lecture pas sûre n'ouvre pas, même hors ligne
   const rec = ab && ab[monat];
   if (monatGeschlossen(rec)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`); if (!sicher) { sperreUnbekanntMelden(BUERO_ABSCHLUSS_KEY, monat); throw sperreUnbekanntFehler(tt("Büro-Monat"), monat); }
 };
@@ -196,7 +196,7 @@ const _roh = {
   //  `alle()` est la lecture BRUTE : elle n'existe que pour les portes de ce
   //  dépôt, qui doivent retrouver une pièce jetée pour la restaurer.
   // ============================================================
-  async alle() {
+  eintragenViele(eintraege, opts) { return eintragenVieleRoh(eintraege, opts); }, async alle() {   // 16-M6 (30.10) : la saisie en lot — fin du fichier
     const l = await sGet(BUERO_KEY, []);
     return Array.isArray(l) ? l : [];
   },
@@ -1356,7 +1356,7 @@ export function bueroMitFoto(lohn, foto) {
 //  `eintragen` (source connue, heures > 0, clef d'envoi déjà vue → la ligne
 //  existante), et écrit UNE fois, avec UNE trace de Verlauf.
 //  Rend `{ geschrieben: [ligne…], fehler: [{ datum, message }] }`.
-//  Même file sérielle et même garde de domaine que les autres portes.
+//  Membre de `_roh` : même file sérielle et même garde de domaine (torWache « buero »).
 //  Banc : src/__tests__/k3-sperre/bereich16-mittel.test.js
 // ============================================================
 async function eintragenVieleRoh(eintraege, { akteur } = {}) {
@@ -1401,9 +1401,3 @@ async function eintragenVieleRoh(eintraege, { akteur } = {}) {
   }
   return { geschrieben, fehler };
 }
-const bueroWache = torWache("buero");
-bueroRepository.eintragenViele = (...a) => sSeriell(BUERO_KEY, () => {
-  const f = bueroWache("eintragen");
-  if (f) throw new Error(f);
-  return eintragenVieleRoh(...a);
-});

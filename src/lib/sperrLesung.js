@@ -23,13 +23,18 @@ export const SPERRE_UNBEKANNT_TEXT = "Sperrstand nicht lesbar — die Änderung 
 
 const offline = () => { try { return typeof navigator !== "undefined" && navigator.onLine === false; } catch { return false; } };
 
+/** Après un `sGet(key)` : peut-on se fier à ce qu'il a rendu pour OUVRIR le verrou ? */
+export function sperrSicher(key, { streng = false } = {}) {
+  let frisch;
+  try { frisch = !!frischGelesen(key); } catch { frisch = true; }   // doublure de banc sans `frischGelesen` : le comportement d avant
+  return frisch || (!streng && offline());
+}
+
 /** Lit une clé de verrou ; `sicher` dit si l'on peut s'y fier pour OUVRIR. */
 export async function sperrLesen(key, fb, { streng = false } = {}) {
   let wert;
   try { wert = await sGet(key, fb); } catch { return { wert: fb, sicher: false }; }
-  let frisch;
-  try { frisch = !!frischGelesen(key); } catch { frisch = true; }   // doublure de banc sans `frischGelesen` : le comportement d avant
-  return { wert, sicher: frisch || (!streng && offline()) };
+  return { wert, sicher: sperrSicher(key, { streng }) };
 }
 
 /** Le doute se voit : une trace et un événement (`josan:sperre-unbekannt`), sans rien bloquer d'autre. */
