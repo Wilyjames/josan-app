@@ -114,7 +114,7 @@ import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
 import DokumentLeser from "../../../components/DokumentLeser.jsx";
 import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js";
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
-import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js";
+import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
 import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js";
 
@@ -324,7 +324,7 @@ export default function DokumentAnsicht({
   kundenDirekt = null,
   onSchliessen, toast,
 }) {
-  const ein = useEinDokument(dokumentVomHost && dokumentVomHost.id, dokumentVomHost); const dokument = vomServer(ein) ? ein.dokument : dokumentVomHost; const kette = vomServer(ein) ? ein.kette : ketteVomHost; const [laeuft, setLaeuft] = useState(false);   // EXT-28 D2 : en tables, la fiche et sa chaîne du serveur ; sinon (kv, dual) ce que l'hôte passe
+  const ein = useEinDokument(dokumentVomHost && dokumentVomHost.id, dokumentVomHost); const dokument = vomServer(ein) ? ein.dokument : dokumentVomHost; const kette = useVolleVersionsKette(vomServer(ein) ? ein.kette : ketteVomHost, dokument && (dokument.wurzel || dokument.id)); const [laeuft, setLaeuft] = useState(false);   // EXT-28 D2 : en tables, la fiche et sa chaîne du serveur ; sinon (kv, dual) ce que l'hôte passe. K3-DOK-KETTE : et le crochet la complète de l'archive, comme MaDokument.jsx:133 — sans lui, `tables` + passage d'auslagerung montrait 1 version pour une chaîne de 5 (bévue D, #43 6534642391)
   const [refusText, setRefusText] = useState("");
   // Wortlaut 510 — le motif du geste « In der App unterschreiben » quand une
   // porte refuse : sous le bouton, en une phrase. `""` = rien à dire.

@@ -2606,6 +2606,10 @@
       "spalte:dokumente_versionen.zustand",
       "tabelle:dokumente_auslagerung_laeufe",
       "tabelle:dokumente_versionen"
+    ],
+    "20261031124001": [
+      "funktion:dokument_kette_archiv(p_key text, p_wurzel text, p_schon jsonb)",
+      "koerper:dokument_kette_archiv(p_key text, p_wurzel text, p_schon jsonb)"
     ]
   }
 }
