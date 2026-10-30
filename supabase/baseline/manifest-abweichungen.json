@@ -2515,6 +2515,9 @@
     "20261031099300": [
       "koerper:kv4_teile(p_text text, p_spec jsonb)"
     ],
+    "20261031099600": [
+      "koerper:app_state_ma_einblenden(p_voll jsonb, p_sicht jsonb, p_neu jsonb)"
+    ],
     "20261031099400": [
       "constraint:backfill_sicherungen.backfill_sicherungen_grund_check",
       "constraint:backfill_sicherungen.backfill_sicherungen_pkey",
