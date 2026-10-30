@@ -10,7 +10,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { berlinTag } from "../../lib/dates.js";
-import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe } from "./logic.js";
+import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe, plaetzeDeckelFehler } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 // VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
@@ -119,7 +119,7 @@ const _roh = {
     if (rfAnlegen) throw new Error(rfAnlegen);
     const fehler = fahrtFehler(daten);
     if (fehler) throw new Error(fehler);
-    fahrzeugPruefen(daten.fahrzeugId, daten.fahrzeuge);
+    fahrzeugPruefen(daten.fahrzeugId, daten.fahrzeuge); const deckel = plaetzeDeckelFehler(daten.plaetze, daten.fahrzeugId, daten.fahrzeuge); if (deckel) throw new Error(deckel);   // K14.9b
     // n°151 : la regle 7 du module — « sans Fuehrerschein VALIDE, personne ne
     // conduit » — vivait dans l analyse et le controle d actualite, et AUCUN
     // des deux ne gardait la porte de la creation. Ici, TOUT chemin passe :
@@ -1800,6 +1800,8 @@ function plaetzeNachFahrzeug(f, neu, patch) {
  *  passagers déjà à bord (Regel 8). Mute `neu`, lève. */
 function plaetzeVonHand(neu, patch) {
   if (!patch || !("plaetze" in patch)) return;
+  const deckel = plaetzeDeckelFehler(patch.plaetze, neu.fahrzeugId, patch.fahrzeuge);   // K14.9b : pas plus de places que de sièges
+  if (deckel) throw new Error(deckel);
   neu.plaetze = plaetzeVorgabe(patch.plaetze, neu.fahrzeugId, patch.fahrzeuge);
   if (ueberbelegt(neu))
     throw new Error(`Zu wenig Plätze (${neu.plaetze}) für ${(neu.mitfahrer || []).length} Mitfahrer — erst aussteigen lassen (Regel 8).`);

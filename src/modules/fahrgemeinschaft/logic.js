@@ -1614,3 +1614,19 @@ export function planEintraegeAm(weeks, datumIso) {
   }
   return out;
 }
+
+/** K14.9b (K4-COCKPIT-K14, 30.10.2026) — PAS PLUS DE PLACES QUE DE SIÈGES.
+ *  Une Fahrt dans un véhicule du Fuhrpark ne promet pas une place que la
+ *  voiture n'a pas : un nombre EXPRÈS au-delà de `sitzplaetze(fz)` est refusé,
+ *  avec le motif. Voiture privée ou véhicule inconnu : la maison ne connaît
+ *  pas ses sièges, rien n'est jugé. Rend le motif, ou null. */
+export function plaetzeDeckelFehler(plaetze, fahrzeugId, fahrzeuge) {
+  const n = +plaetze;
+  if (!(n > 0) || !fahrzeugId || fahrzeugId === "privat") return null;
+  const fz = (Array.isArray(fahrzeuge) ? fahrzeuge : []).find((x) => x && x.id === fahrzeugId);
+  if (!fz) return null;
+  const sitze = sitzplaetze(fz);
+  return Math.floor(n) > sitze
+    ? `Mehr Plätze (${Math.floor(n)}) als das Fahrzeug Sitze hat (${sitze}) — bitte höchstens ${sitze} eintragen.`
+    : null;
+}
