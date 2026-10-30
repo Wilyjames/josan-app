@@ -98,7 +98,7 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON,
 } from "../postfachFile.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import KorrekturGrundFeld from "./KorrekturGrundFeld.jsx"; // K10.14s
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -211,7 +211,7 @@ export default function LnPostfach({
   const [zuModell, setZuModell] = useState("");
   const [zuGrund, setZuGrund] = useState("");
   const [neuOffen, setNeuOffen] = useState(false);
-  const [neuHerkunft, setNeuHerkunft] = useState("");
+  const [neuHerkunft, setNeuHerkunft] = useState(""); const [korrFuer, setKorrFuer] = useState(""); // K10.14s : le motif se choisit
   const [vorschau, setVorschau] = useState(null);
   // 01.10.2026 · L3b — le motif commun des gestes du radar (§7) : confirmer
   // une attente, la retirer, nommer une exception, rouvrir une semaine. Un
@@ -694,10 +694,10 @@ export default function LnPostfach({
             title={!rechte.korrektur.darf ? rechtGrund("korrektur")
               : !d.dokumentId ? tt("Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.")
                 : tt("Den fehlenden Punkt benennen und die Korrektur anfordern.")}
-            onClick={() => d.dokumentId && mitPorte(() => dokumentAblage.korrekturAnfordern(d.dokumentId, {
-              von: wer, grund: korrekturGrund(d) }), "Korrektur angefordert")}>
+            onClick={() => d.dokumentId && setKorrFuer(korrFuer === d.id ? "" : d.id)}
+            aria-expanded={korrFuer === d.id}>
             ✎ {tt("Korrektur anfordern")}
-          </button>
+          </button>{korrFuer === d.id && d.dokumentId && <KorrekturGrundFeld vorschlag={korrekturGrund(d)} laeuft={laeuft} tt={tt} onAbbrechen={() => setKorrFuer("")} onSenden={async (grund) => { if (await mitPorte(() => dokumentAblage.korrekturAnfordern(d.dokumentId, { von: wer, grund }), "Korrektur angefordert")) setKorrFuer(""); }} />}
           {/* §10 — L'ARCHIVAGE EST UNE PROPOSITION. Le bouton ne s'ouvre qu'une
               fois le dossier accepté, sa semaine close et sa file vide ; sinon
               il reste là, grisé, et dit ce qui l'empêche. Rien ne s'efface. */}
@@ -785,7 +785,7 @@ export default function LnPostfach({
     if (d.offenePflicht.length) {
       return `${tt("Pflichtangaben fehlen")}: ${d.offenePflicht.join(", ")}`;
     }
-    return tt("Der Manager hat einen Mangel festgestellt.");
+    return "";   // K10.14s : aucun motif inventé — le manager le choisit (KorrekturGrundFeld)
   };
 
   // ------------------------------------------------------------
