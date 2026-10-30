@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T17:16:20.989Z",
+ "erzeugtAm": "2026-10-30T17:18:04.237Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -90586,6 +90586,7 @@
    ],
    "parCeQuElleAppelle": [
     "eintragBauen",
+    "funktionsLabel",
     "logEreignis",
     "logEreignisKv",
     "neueFicheSperre",
@@ -90593,8 +90594,7 @@
     "rid",
     "stammNeueFiche.halten",
     "stammNeueFiche.laeuft",
-    "tabelleAnhaengen",
-    "tabelleFehlt"
+    "standardFunktion"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:event_log",
