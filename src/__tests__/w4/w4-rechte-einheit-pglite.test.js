@@ -114,7 +114,7 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     const abw = [];
     // Les droits serveur historiques (rechte.write, mitarbeiter.write) ne sont
     // pas ressemés : leur égalité est le test suivant, ligne à ligne.
-    for (const e of rechteKatalog().filter((x) => !SERVER_VORHANDEN.has(x.recht))) {
+    for (const e of rechteKatalog().filter((x) => !SERVER_VORHANDEN.has(x.recht) && !NACH_W4.has(x.recht))) {   // NACH_W4 (30.10.2026, QCM B7 b schreiben.urlaubkonto) : semé APRÈS la W4 par SA migration — sa bank est la sienne (qcm/los-r1b-urlaubkonto-pglite)
       for (const d of ROLLEN) {
         const alt = e.art === "schreiben"
           ? schreibRollen(e.recht.slice(10), OVERRIDE).includes(d)

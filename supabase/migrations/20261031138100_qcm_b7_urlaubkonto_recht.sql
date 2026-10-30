@@ -26,11 +26,20 @@
 --  · la saat W4 (20261028030000, jouée) reste byte-égale :
 --    scripts/w4/rechte-saat.mjs NACH_W4 nomme le droit.
 -- Aucune table, aucune fonction, aucune policy : rien pour le manifeste.
+-- LA MATRICE DU SERVEUR (app_state_schreibmatrix) suit le code (banc
+-- josan-v2-001 ⑥, matrixAusDemCode) : verwaltung/repository.js porte les
+-- domaines de sa garde, carte `je` comprise, sur les clés qu'il écrit hors
+-- state:verwaltung — state:antraege, state:qualis, state:statistik. Le
+-- domaine `urlaubkonto` y entre comme einsatz_freigabe et meldungen avant
+-- lui. Aucune écriture nouvelle : ces trois clés portent déjà `meldungen`
+-- (les quinze profils). state:verwaltung reste jugée par verwaltung.write
+-- (app_state_schreibbar), que le Lohn porte (n°403).
 --
 -- ROLLBACK :
 --   delete from public.role_permissions where permission = 'schreiben.urlaubkonto';
---   delete from public.app_state_bereich_standard where bereich = 'urlaubkonto';
 --   delete from public.rechte_katalog where recht = 'schreiben.urlaubkonto';
+--   delete from public.app_state_schreibmatrix where bereich = 'urlaubkonto';
+--   delete from public.app_state_bereich_standard where bereich = 'urlaubkonto';
 --   (le client retombe alors sur le standard du code ; pour revenir à l'état
 --   d'avant, rejouer aussi le commit de roles.js / repository.js)
 -- =============================================================================
@@ -61,6 +70,11 @@ begin
   if to_regclass('public.app_state_bereich_standard') is not null then
     insert into public.app_state_bereich_standard (bereich, drole) values
       ('urlaubkonto', 'master'), ('urlaubkonto', 'chefin'), ('urlaubkonto', 'verwaltung'), ('urlaubkonto', 'lohn')
+    on conflict do nothing;
+  end if;
+  if to_regclass('public.app_state_schreibmatrix') is not null then
+    insert into public.app_state_schreibmatrix (grundschluessel, bereich) values
+      ('state:antraege', 'urlaubkonto'), ('state:qualis', 'urlaubkonto'), ('state:statistik', 'urlaubkonto')
     on conflict do nothing;
   end if;
 end

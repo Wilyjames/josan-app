@@ -324,7 +324,7 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     expect(schreibt).toEqual(["durchfuehrung", "zeitbefund", "abschluss", "buero", "dateien",
       "lohnkosten_ablage", "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
       "antraege", "abwesenheit", "nachrichten", "koordination", "akte", "dokument-senden",
-      "nichtkonformitaet_melden", "dossier", "meldungen", "lesequittung"]);
+      "nichtkonformitaet_melden", "dossier", "urlaubkonto", "meldungen", "lesequittung"]);   // + urlaubkonto : QCM B7 b (Inhaber 30.10.2026, « la paie … peut lire et écrire » les congés) — un domaine neuf DONNÉ, rien d autre ne bouge
     for (const eng of ["nichtkonformitaet", "nichtkonformitaet_abschluss"]) {
       expect(schreibt, `la Lohnbuchhaltung ne doit pas pouvoir « ${eng} »`).not.toContain(eng);
     }

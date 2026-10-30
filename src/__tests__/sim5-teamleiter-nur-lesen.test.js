@@ -106,7 +106,7 @@ const LOHN_ANSICHTEN = ["lohn", "lohnauto", "lohnmonat", "loehne"];
  *  la faute qu'il doit attraper. C'est la seule chose que ce lot promet aux
  *  quatorze autres profils : pas un octet de changement. */
 const BASELINE_AUTRES = {
-  "plan": ["chefin","einsatzleiter","master"], "stammdaten_import": ["chefin","master"],   // r35 (28.10.2026, Inhaber) : domaine NEUF, le Teamleiter garde l import ; les quatorze autres : master, chefin
+  "plan": ["chefin","einsatzleiter","master"], "urlaubkonto": ["chefin","lohn","master","verwaltung"] /* 30.10.2026 QCM B7 b (Inhaber) : domaine NEUF, le Teamleiter n y est pas */, "stammdaten_import": ["chefin","master"],   // r35 (28.10.2026, Inhaber) : domaine NEUF, le Teamleiter garde l import ; les quatorze autres : master, chefin
   "material": ["chefin","einsatzleiter","master","material"],
   "fuhrpark": ["chefin","fuhrpark","master"],
   "bestaetigung": ["chefin","einsatzleiter","master"],
@@ -365,7 +365,7 @@ describe("⑷ SIM5 — l'Administrator peut cocher/decocher le Teamleiter, Berei
 // ============================================================
 describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit", () => {
   it("les 53 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
-    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(55);   // 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)
+    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(56);   // 30.10.2026 QCM B7 b (Inhaber) : + urlaubkonto ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)
     // 6 + 26 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
     expect(NUR_LESEN.length + EIGEN.length).toBe(32);
     expect(new Set([...NUR_LESEN, ...EIGEN]).size).toBe(32);
