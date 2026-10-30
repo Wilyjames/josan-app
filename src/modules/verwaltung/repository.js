@@ -2888,7 +2888,7 @@ const kv = {
       mitarbeiterId: k.mitarbeiterId || null,
       fahrzeugId: k.fahrzeugId || null,
       verteilungsregel: k.verteilungsregel || "direkt",
-      erstelltRolle: k.erstelltRolle || "verwaltung",
+      erstelltRolle: k.erstelltRolle || "verwaltung", ...(k.dateiId !== undefined || k.fname !== undefined ? { dateiId: k.dateiId || null, fname: clean(k.fname) || null } : {}), /* 30.10.2026 · FEHLER 29 (QCM K19.8b = a) — UN JUSTIFICATIF EST POSSIBLE, ET IL N'EST PAS OBLIGATOIRE. Mesuré au navigateur (Cockpit K19, staging r363) : ni le formulaire ni cette liste de champs n'en avaient un ; un justificatif n'était donc pas « facultatif », il était IMPOSSIBLE, alors que la réponse tranchée dit « possible, pas obligatoire ». Ce n'est pas une régression : le champ n'a jamais existé. IL N'ENTRE QUE S'IL EST NOMMÉ : `felder` écrase ce qu'il touche (`{ ...alt, ...felder }`), et posé en dur `dateiId: null` DÉCROCHERAIT la pièce d'une position qu'on rouvre pour corriger un montant — une écriture qui retire ce que personne n'a demandé de retirer (R1). Qui n'en parle pas ne la touche pas ; qui l'efface explicitement (`dateiId: null`) l'efface. Tout tient sur CETTE ligne parce que trois bancs voisins épinglent le compte de lignes de ce fichier (« LES FICHIERS CITÉS NE BOUGENT PAS ») : le correctif ne le fait pas bouger. */
     };
     const alt = k.id && S.kostenPositionen.find((x) => x.id === k.id);
     // BUGS-947 · S204-6 — LA GARDE NE JUGEAIT QUE LA NOUVELLE DATE. Un coût
@@ -2908,7 +2908,7 @@ const kv = {
     const gleicherRuf = clientRequestId
       && S.kostenPositionen.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
-    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), ...felder, clientRequestId, createdAt: new Date().toISOString() };
+    const neu = alt ? { ...alt, ...felder } : { id: k.id || uid(), dateiId: null, fname: null, ...felder, clientRequestId, createdAt: new Date().toISOString() };
     await sSet(VERWALTUNG_KEY, {
       ...S,
       kostenPositionen: alt ? S.kostenPositionen.map((x) => (x.id === neu.id ? neu : x)) : [...S.kostenPositionen, neu],
