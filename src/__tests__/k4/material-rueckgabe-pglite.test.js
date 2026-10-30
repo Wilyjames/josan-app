@@ -21,6 +21,9 @@
 //  ⑤ Ausgabe vom MA (Mitnehmen, der heutige Weg des Scans) → übernommen,
 //     Lager rechnet sie ab.
 //  ⑥ MA quittiert eine Depot-Übergabe → übernommen (empfangBestaetigt).
+//  ⑦ Gegenprobe (Variante a, K4 #43) : ein ECHTER Wert für den verborgenen
+//     Schlüssel vorschlagEntscheidungen wird verweigert (42501), der Server
+//     bleibt — nur der leere Platzhalter des Clients wird übergangen.
 //  Alles zweimal : Lesen über den KV (kvs:material = kv) und über die Tabellen
 //  (kvs:material = tables, Prod seit 29.10 ; Deploy #43 6522565245 :
 //  `nachsenden_abgebrochen` / `verweigert` auf state:material).
@@ -263,5 +266,18 @@ for (const MODUS of ["kv", "tables"]) describe(`K4-MATERIAL-RUECKGABE · MA-Mate
     expect(matQueue(B.S)).toEqual([]);
     const b = (await server()).bewegungen.find((x) => x.id === "b-berta-depot");
     expect({ empfangBestaetigt: b.empfangBestaetigt, annahme: b.annahme }).toEqual({ empfangBestaetigt: true, annahme: "voll" });
+  }, 240000);
+  it("⑦ verborgener Schlüssel mit echtem Wert : 42501, der Server bleibt", async () => {
+    const B = await geraet(BERTA_U, { name: "Berta Muster", drole: "mitarbeiter" });
+    const sicht = await B.S.sGet(KEY, null);
+    expect(sicht && sicht.vorschlagEntscheidungen, "die MA-Sicht verbirgt den Schlüssel").toBeUndefined();
+    const vorher = (await admin("select value, version from public.app_state where key = $1", [KEY]))[0];
+    G.sub = BERTA_U;
+    const wert = { ...sicht, vorschlagEntscheidungen: { "art-sh2|nachbestellen": { status: "akzeptiert", wer: "Berta Muster", ts: new Date().toISOString() } } };
+    const r = await B.SB.supabase.rpc("app_state_eigen_schreiben", { p_key: KEY, p_wert: JSON.stringify(wert), p_version: Number(vorher.version) });
+    expect(r.error && r.error.code, JSON.stringify(r.error)).toBe("42501");
+    const nachher = (await admin("select value, version from public.app_state where key = $1", [KEY]))[0];
+    expect({ version: String(nachher.version), ve: JSON.parse(nachher.value).vorschlagEntscheidungen })
+      .toEqual({ version: String(vorher.version), ve: JSON.parse(vorher.value).vorschlagEntscheidungen });
   }, 240000);
 });

@@ -20,12 +20,14 @@
 -- blieb als « teil_verweigert » in der Warteschlange.
 --
 -- DER GRIFF (nur app_state_ma_einblenden, Rechte unverändert). Ein Schlüssel,
--- den der volle Wert trägt und die Sicht VERBIRGT, hat der MA nie gesehen :
--- was er dafür schickt, ist blind (ein Leerwert des Clients) — der volle Wert
--- bleibt. So stand es schon im Kopf der Funktion (« Unverändert gesehen → der
--- volle Wert bleibt (verborgene Felder …) ») ; für Objektschlüssel hielt der
--- Körper es nicht. Neue Schlüssel (weder voll noch Sicht) und alles, was die
--- Sicht zeigt, laufen wie bisher ; trg_15 urteilt danach unverändert.
+-- den der volle Wert trägt und die Sicht VERBIRGT, hat der MA nie gesehen.
+-- Schickt die Sitzung dafür nur den PLATZHALTER des Clients (leer : {} / [] /
+-- null), bleibt der volle Wert (Variante a, Entscheid K4 #43, nach der
+-- Merge-Probe K3 6524239037 mit W1B 099800). Ein ECHTER, abweichender Wert für
+-- einen verborgenen Schlüssel geht wie bisher durch, und trg_15 weist ihn ab
+-- (42501) — ein Fremdschreibversuch auf verborgene Zellen (state:ist) bleibt
+-- verweigert. Neue Schlüssel (weder voll noch Sicht) und alles, was die Sicht
+-- zeigt, laufen wie bisher ; trg_15 urteilt danach unverändert.
 -- Listen bleiben unverändert (verborgene Einträge mit derselben id : trg_15).
 --
 -- ROLLBACK : die Fassung aus 20261029180600 (Abschnitt 2) erneut einspielen.
@@ -53,8 +55,10 @@ begin
     for k, e in select x.key, x.value from jsonb_each(p_neu) x loop
       if p_sicht ? k then
         aus := aus || jsonb_build_object(k, public.app_state_ma_einblenden(p_voll -> k, p_sicht -> k, e));
-      elsif p_voll ? k then
-        -- K4 30.10.2026 : verborgen (voll ja, Sicht nein) — nie gesehen, der volle Wert bleibt.
+      elsif p_voll ? k and (e is null or jsonb_typeof(e) = 'null' or e = '{}'::jsonb or e = '[]'::jsonb) then
+        -- K4 30.10.2026 : verborgen (voll ja, Sicht nein) und nur der PLATZHALTER des Clients
+        -- (leer : {} / [] / null) — nie gesehen, der volle Wert bleibt. Ein echter Wert
+        -- für einen verborgenen Schlüssel geht wie bisher durch, trg_15 urteilt (42501).
         null;
       else
         aus := aus || jsonb_build_object(k, e);
