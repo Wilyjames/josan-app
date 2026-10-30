@@ -158,10 +158,12 @@ describe("EXT-13 · ④ (iv) après chaque écriture, la part d'à présent", ()
     expect(await part(KONTEN.ma), "la part de D : aucune").toBeNull();
     await q("update public.app_state_eigen_spec set spec = $1 where grundschluessel = 'state:material'", [spec]);
     await gleichTeil(KONTEN.ma, "droit rendu");
-    // … et le compte n'est plus un MA (son rôle reçoit une ligne de role_permissions) : jamais la part gardée
+    // … son rôle reçoit une ligne de role_permissions : K1-MA-SCHUTZ (Inhaber QCM S1, 20261031110600) — le type
+    // de compte décide, le compte RESTE un MA et garde sa part (avant : il cessait d'être MA, trg_15 se taisait)
     await q("insert into public.role_permissions (rolle, permission) values ('mitarbeiter', $1)", [recht.permission]);
     ohne = await tuer(db, KONTEN.ma, KEY);
-    expect(ohne.quelle, "le compte n'est plus MA : pas de part").not.toBe("eigen");
+    expect(ohne.quelle, "une ligne « mitarbeiter » : le compte reste MA, la part reste").toBe("eigen");
+    await gleichTeil(KONTEN.ma, "ligne « mitarbeiter » : toujours MA");
     await q("delete from public.role_permissions where rolle = 'mitarbeiter' and permission = $1", [recht.permission]);
     await gleichTeil(KONTEN.ma, "MA de nouveau");
     // le rôle : le compte reçoit un rôle Dispo → il lit la clé entière (tables), plus la part
