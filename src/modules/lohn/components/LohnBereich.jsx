@@ -1319,7 +1319,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
   return (
     <>
       <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle}>
-        <td className="b">{A.name}{konstatZaehlerText(konstatOffen) && <button type="button" className="wchip amber linkbtn" data-anker="lohn.monat-zeile.konstat-offen" style={{ marginLeft: 6 }} title={tt("Zur Durchführung")} onClick={(e) => { e.stopPropagation(); if (onKonstat) onKonstat(); }}>{konstatZaehlerText(konstatOffen)}</button>}
+        <td className="b">{A.name}{konstatZaehlerText(konstatOffen) && <button type="button" className="wchip amber linkbtn" data-testid="lohn-monat-konstat-offen" style={{ marginLeft: 6 }} title={tt("Zur Durchführung")} onClick={(e) => { e.stopPropagation(); if (onKonstat) onKonstat(); }}>{konstatZaehlerText(konstatOffen)}</button>}
           {/* 04.09.2026, S34 — le marqueur est DISCRET, pas une alarme : la
               ligne se lit, s'exporte et se paie une dernière fois. Ce qu'il
               change, c'est qu'on ne rehausse plus le taux d'un homme parti. */}
