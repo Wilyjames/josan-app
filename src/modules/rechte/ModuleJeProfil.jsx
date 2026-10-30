@@ -9,13 +9,13 @@
 //  ce qui reste (partagé avec un autre module). Speichern = `rechte_setzen`.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
+import { maSpalteGesperrt } from "../../lib/rechteMaSpalte.js";   // K1-MA-SCHUTZ · QCM S1.b
 import { DROLE_LABEL, DROLE_ORDER } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht } from "../../lib/rechte.js";
 import { modulListe, modusVon, modulAenderungen, modiFuer, MODUS_LABEL } from "../../lib/rechteModule.js";
 import { rechteKatalog } from "../../lib/rechteKatalog.js";
-import { maSpalteGesperrt } from "../../lib/rechteMaSpalte.js";   // K1-MA-SCHUTZ · QCM S1.b
 
 // Les 16 rôles du serveur : master = Administrator (tout, verrouillé), + mitarbeiter.
 export const MODUL_ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];

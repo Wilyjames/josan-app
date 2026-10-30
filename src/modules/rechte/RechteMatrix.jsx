@@ -9,11 +9,11 @@
 //  La vue « Vorschau » répond à « was sieht Rolle X ? ».
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
+import { maSpalteGesperrt } from "../../lib/rechteMaSpalte.js";   // K1-MA-SCHUTZ · QCM S1.b
 import { DROLE_LABEL, DROLE_ORDER } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht, katalogZusammen } from "../../lib/rechte.js";
-import { maSpalteGesperrt } from "../../lib/rechteMaSpalte.js";   // K1-MA-SCHUTZ · QCM S1.b
 
 // Les 16 rôles du serveur (enum `rolle`) : master = administrator, + mitarbeiter.
 export const ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];
