@@ -150,10 +150,10 @@ function groessteResteCt(werte) {
  *  Le cent se partage PAR FACTURE sur tous les Kästen de toutes les semaines :
  *  la somme des parts d'une facture vaut son Erlös, et le Erlös d'un Kasten
  *  vaut la somme de ses parts. */
-function erloesJeKasten(data, fin, rechnreg, week) {
+function erloesJeKasten(data, fin, rechnreg, week, schichtRechnung = null) {
   const wi = ((data && data.weeks) || []).findIndex((w) => w && w.tag === week.tag);
   if (wi < 0) return null;
-  const geld = buildGeld(data, fin, { rechnreg, nurErloes: true });
+  const geld = buildGeld(data, fin, { rechnreg, nurErloes: true, schichtRechnung });   // QCM A1 (K1-ERLOES)
   const spalten = new Map();   // nr → Map(`wi|bi` → Erlös roh)
   geld.valid.forEach((e) => {
     const q = geld.erloesQuellen[e.id];
@@ -203,7 +203,7 @@ export function erloesZeile(erloes, rechnr = "") {
   return `Erlös dieses Kastens (Woche): ${euro(erloes.betrag)} — ${teile.join(" · ")}`;
 }
 
-export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fin = null) {
+export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fin = null, schichtRechnung = null) {
   const bst = baustellenDerWoche(week);
   // n°274 — la même facture écrite à la main sur DEUX chantiers. `nrTreffer`
   // ci-dessous ne peut pas la voir : il compte les Baustellen que la LIGNE DU
@@ -211,7 +211,7 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
   // numéro. La détection traverse TOUTES les semaines, pas seulement celle
   // affichée — deux personnes ne travaillent pas forcément la même semaine.
   const doppelt = data ? doppelteZuordnung(data, rechnreg) : {};
-  const geldJeKasten = data ? erloesJeKasten(data, fin, rechnreg, week) : null;
+  const geldJeKasten = data ? erloesJeKasten(data, fin, rechnreg, week, schichtRechnung) : null;
   const rows = (rechnreg && rechnreg.rows) || [];
   const regByNr = {};
   rows.forEach((r) => { if (r && r.nr != null) regByNr[clean(r.nr)] = r; });

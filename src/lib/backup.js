@@ -111,7 +111,7 @@ export const STATE_KEYS = [
   // contient pas, elle laisse l'ancien.
   "state:lohnkosten", "state:material", "state:msgs",
   "state:notation", "state:notifstatus", "state:notifv2", "state:planungsfaelle", "state:psaq",
-  "state:qualis", "state:rechnreg", "state:rechnungzuordnung", "state:sakrakanal",
+  "state:qualis", "state:rechnreg", "state:rechnungzuordnung", "state:erloeszuordnung", "state:sakrakanal",
   "state:showroom", "state:sonstige_antraege", "state:statistik",
   // 30.09.2026 — phases E et F du concept (clause 219) : les Befunde de la
   // Wirtschaft (E1) et les décisions de logement (F2) sont des SAISIES : elles
@@ -583,7 +583,7 @@ const RESET_DEFAULTS = {
   "state:ln_postfach": { kwAbschluesse: [] },
   "state:msgs": [], "state:notation": { bewertungEreignisse: [], stellungnahmen: [] },
   "state:notifstatus": {}, "state:planungsfaelle": [], "state:psaq": {}, "state:qualis": [],
-  "state:rechnreg": { stand: "", rows: [] }, "state:rechnungzuordnung": {},
+  "state:rechnreg": { stand: "", rows: [] }, "state:rechnungzuordnung": {}, "state:erloeszuordnung": {},
   "state:sakrakanal": { messages: [] }, "state:showroom": [],
   "state:sonstige_antraege": { antraege: [], checkins: [] },
   "state:statistik": { zuordnungen: {}, eigeneKosten: [] },
