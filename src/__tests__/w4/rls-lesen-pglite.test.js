@@ -190,7 +190,12 @@ describe("W4 · lecture des clés personnelles", () => {
     expect(n.stellungnahmen.map((s) => s.id)).toEqual(["s1", "s3"]);
     expect(n.stellungnahmen[0]).toEqual({ id: "s1", betreff: "Verspätung", baustelle: "B-1", createdAt: "2026-10-10",
       status: "offen", verursacher: ["ma-1"], antworten: {} });
-    expect(n.regeln).toEqual({ puenktlich: 1 });
+    // 30.10.2026 · QCM K27.15b — ENTSCHEID DES INHABERS : « Calculer au serveur
+    // et ne plus envoyer le barème ». Der Maßstab verlässt die MA-Part ganz ;
+    // das Delta seines offenen Pünktlichkeitsvorschlags rechnet jetzt der
+    // Server (`notation_puenktlichkeit_delta`, Trigger
+    // trg_21_app_state_notation_vorschlag). Gemessen in `k4-qcm-nb1-pglite`.
+    expect(n.regeln, "kein Maßstab im Telefon (K27.15b)").toBeUndefined();
 
     const fp = (await eigen(MA1, "state:fuhrpark")).value;
     expect(fp.fahrzeuge.map((x) => x.id)).toEqual(["f1", "f2"]);

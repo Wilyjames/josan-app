@@ -88,7 +88,15 @@ const FZ_ALLE = ["fahrzeuge", "zuordnungen", "protokolle", "dokumente", "fuehrer
 const FZ_KOSTEN = ["kfzKosten", "versicherungen", "ereignisse"];
 const NOT_ALLE = ["stellungnahmen.id", "stellungnahmen.baustelle", "stellungnahmen.betreff", "stellungnahmen.status", "stellungnahmen.createdAt",
   "stellungnahmen.erstellt", "stellungnahmen.verursacher", "stellungnahmen.text", "stellungnahmen.beschreibung", "stellungnahmen.schuldfrage",
-  "bewertungEreignisse.id", "bewertungEreignisse.mitarbeiterId", "bewertungEreignisse.delta", "bewertungEreignisse.quelle", "regeln"];
+  // 30.10.2026 · QCM K26.7d — ENTSCHEID DES INHABERS : « Non : leur donner
+  // seulement un résumé sans détail par personne (⚠ retrait de vue) ».
+  // `mitarbeiterId`, `delta` und `quelle` VERLASSEN diese Liste : ohne Menü
+  // Notation bekommt ein Büroprofil nur noch die Zusammenfassung (`id`,
+  // `createdAt` — zählen und datieren). Der Kandidatenvergleich des
+  // Wochenplans schreibt dann « mit Ereignissen 0/N » mit seiner Warnklasse,
+  // also « nicht gemessen » statt « alle gleich gut » — genau der Verlust an
+  // Sicht, den der Inhaber angekreuzt hat. Gemessen in `k4-qcm-nb1-pglite`.
+  "bewertungEreignisse.id", "bewertungEreignisse.createdAt", "regeln"];
 // Was jeder gemessene Leser OHNE Menü braucht : Schlüssel → Profil → Pfade.
 const BEDARF = {
   "state:verwaltung": {
@@ -273,8 +281,25 @@ describe("r35 · A4 Dispo-Projektion — was wegfällt, und für wen", () => {
       .toEqual(["e1", "e-lohn"]);
   });
 
-  it("der Mitarbeiter behält seine Part (MA-Projektion unverändert)", async () => {
-    for (const k of Object.keys(RECHT)) expect(await sicht(MA, k), k).toEqual(VORHER.ma[k]);
+  it("der Mitarbeiter behält seine Part — bis auf den Maßstab, den K27.15b ihm nimmt", async () => {
+    // 30.10.2026 · QCM K27.15b — ENTSCHEID DES INHABERS : « Calculer au serveur
+    // et ne plus envoyer le barème ». Diese Bank spielt die Migrationen ab
+    // ERSTE NACH der VORHER-Aufnahme, also auch 20261031110800 : die MA-Part
+    // von `state:notation` verliert `regeln`. ALLES ANDERE bleibt Wort für
+    // Wort gleich — und genau das wird hier weiter gemessen, Schlüssel für
+    // Schlüssel, damit ein zweiter Verlust nicht unbemerkt mitfährt.
+    for (const k of Object.keys(RECHT)) {
+      const jetzt = await sicht(MA, k);
+      if (k !== "state:notation") { expect(jetzt, k).toEqual(VORHER.ma[k]); continue; }
+      expect(jetzt.wert, "der Maßstab ist weg").not.toHaveProperty("regeln");
+      expect(VORHER.ma[k].wert, "und er war vorher da").toHaveProperty("regeln");
+      const ohneRegeln = (x) => {
+        const rest = { ...(x.wert || {}) };
+        delete rest.regeln;
+        return { ...x, wert: rest };
+      };
+      expect(ohneRegeln(jetzt), "sonst unverändert").toEqual(ohneRegeln(VORHER.ma[k]));
+    }
   });
 
   it("③ Kopplung : Menü vergeben ⇒ ganz lesbar ; Menü entziehen ⇒ nur noch Projektion", async () => {

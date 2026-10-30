@@ -85,6 +85,10 @@ begin
   return v_starkD;
 end;
 $$;
+-- Keine Funktion des Hauses steht `anon` offen (Form von `hat_recht`,
+-- 20261028030000:128). Sie rechnet nur, aber sie verrät den Maßstab.
+revoke all on function public.notation_puenktlichkeit_delta(jsonb, text) from public, anon;
+grant execute on function public.notation_puenktlichkeit_delta(jsonb, text) to authenticated, service_role;
 comment on function public.notation_puenktlichkeit_delta(jsonb, text) is
   'QCM K27.15b (30.10.2026) : das Delta eines Pünktlichkeitsvorschlags, gerechnet am SERVER aus dem gespeicherten Maßstab. Spiegel von notation/logic.js#puenktlichkeitDelta, Standard des Hauses je Feld. Rechnet immer — ein unlesbarer Maßstab fällt Feld für Feld auf den Standard zurück, er schaltet die Rechnung nicht ab.';
 

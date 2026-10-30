@@ -2536,6 +2536,18 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031110800": [
+      "funktion:app_state_notation_vorschlag_delta()",
+      "funktion:notation_puenktlichkeit_delta(p_regeln jsonb, p_minuten text)",
+      "koerper:app_state_notation_vorschlag_delta()",
+      "koerper:notation_puenktlichkeit_delta(p_regeln jsonb, p_minuten text)",
+      "trigger:app_state.trg_21_app_state_notation_vorschlag"
+    ],
+    "20261031110900": [
+      "funktion:app_state_notation_korrektur_recht()",
+      "koerper:app_state_notation_korrektur_recht()",
+      "trigger:app_state.trg_19_app_state_notation_korrektur"
     ]
   }
 }
