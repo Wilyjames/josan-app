@@ -24,15 +24,17 @@ const BASIS = basisPruefen("https://josan-app-staging.josan-cockpit.workers.dev"
 /** Die Szenen: Rolle, Konto, Ansichten, und welche Punkte des Katalogs sie belegen. */
 export const SZENEN = [
   { rolle: "einsatzleiter", punkte: ["K0304.1", "K0304.6", "K0304.7", "K0304.12"], ansichten: ["lage", "plan", "unbest", "durchfuehrung"],
-    fokus: { plan: [1400, 2200] } },
+    fokus: { plan: [1400, 2200] }, kastenOeffnen: "plan" },
   { rolle: "gf", punkte: ["K0304.6", "K0304.7", "K0304.16"], ansichten: ["gfcockpit", "entscheidungen", "verlauf"] },
   { rolle: "statistiker", punkte: ["K0304.3", "K0304.7", "K0304.11", "K0304.18"], ansichten: ["rentab", "statzuord", "defizit"] },
   { rolle: "lnb", punkte: ["K0304.2", "K0304.7", "K0304.10", "K0304.17"], ansichten: ["ln"],
-    fokus: { ln: ["Rechnung", "Vorschlag", "akzeptiert"] } },
+    klick: { ln: process.env.K0304_LN_REITER || "Rechnungen" }, fokus: { ln: process.env.K0304_LN_REITER ? [] : ["Vorschlag", "zuordnen", "Zugeordnet"] } },
   { rolle: "fuhrpark", punkte: ["K0304.5", "K0304.7", "K0304.15"], ansichten: ["fzliste"] },
   { rolle: "projektmanager", punkte: ["K0304.7", "K0304.13"], ansichten: ["projekte"] },
   { rolle: "verwaltung", punkte: ["K0304.7", "K0304.14", "K0304.15"], ansichten: ["stamm", "dokumente"] },
-  { rolle: "material", punkte: ["K0304.7", "K0304.20"], ansichten: ["material", "matverfolgung"] },
+  { rolle: "material", punkte: ["K0304.7", "K0304.19", "K0304.20"], ansichten: ["material", "matverfolgung"],
+    wochen: ["/material/kw40-2026", "/material/kw41-2026", "/material/kw42-2026", "/material/kw43-2026", "/material/kw45-2026", "/material/kw46-2026", "/material/kw47-2026", "/material/kw48-2026"],
+    fokus: { material: ["ANNULLIERT", "Reservierung aufheben", "storniert"] } },
   { konto: "p-vt2609-m01", rolle: "mitarbeiter", punkte: ["K0304.4"], ma: ["heute", "plan", "stunden", "antr", "chat", "profil"] },
 ];
 
@@ -61,7 +63,8 @@ async function fotos(page, aus, name) {
   await page.setViewportSize({ width: 1440, height: 900 });
 }
 
-async function szeneSpielen(browser, sz, aus) {
+async function szeneSpielen(browser, szene, aus) {
+  let sz = szene;
   const konto = sz.konto || PROFIL_KONTO[sz.rolle];
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "de-DE", timezoneId: "Europe/Berlin" });
   const page = await ctx.newPage();
@@ -74,16 +77,35 @@ async function szeneSpielen(browser, sz, aus) {
     out.anmeldung = { lebt: a.lebt, zustand: a.zustand, grund: a.grund };
     if (!a.lebt) return out;
     await warten(1500);
+    if (process.env.K0304_WOCHEN && sz.wochen) sz = { ...sz, ansichten: sz.wochen };
     const ziele = sz.ma ? sz.ma.map((t) => ({ id: `ma-${t}`, pfad: maAdresseBauen(t) }))
-      : sz.ansichten.map((v) => ({ id: v, pfad: adresseBauen({ view: v, montag: null }) }));
+      : sz.ansichten.map((v) => (v.startsWith("/") ? { id: v.slice(1).replace(/\//g, "-"), pfad: v, fokusId: v.split("/")[1] }
+        : { id: v, pfad: adresseBauen({ view: v, montag: null }) }));
     for (const z of ziele) {
       await page.goto(BASIS + z.pfad, { waitUntil: "domcontentloaded", timeout: 45000 });
       await warten(Number(process.env.K0304_WARTEN || 4500));
       const l = await lesen(page);
       await fotos(page, aus, `${sz.rolle}-${z.id}`);
+      const k = sz.klick && sz.klick[z.id];
+      if (k) {
+        const knopf = page.locator("button", { hasText: new RegExp(`^\\s*${k}`) }).first();
+        if (await knopf.count()) { await knopf.click(); await warten(2500); await fotos(page, aus, `${sz.rolle}-${z.id}-${k.toLowerCase()}`); }
+        Object.assign(l, await lesen(page), { klick: k, geklickt: true });
+      }
+      if (sz.kastenOeffnen === z.id && process.env.K0304_KASTEN) {
+        // Lesend: die erste Schicht-Karte öffnen, das Ansprechpartner-Feld lesen, nichts speichern.
+        const karte = page.getByText(/^\s*\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}\s*$/).first();
+        if (await karte.count()) { await karte.scrollIntoViewIfNeeded().catch(() => {}); await karte.click(); await warten(2000); }
+        const ap = page.locator('[data-anker="kasten-ansprechpartner"]').first();
+        l.kasten = { geoeffnet: !!(await karte.count()), apFeld: !!(await ap.count()) && await ap.isVisible().catch(() => false),
+          apGefuellt: (await ap.count()) ? ((await ap.inputValue().catch(() => "")) || "").length > 0 : false };
+        if (l.kasten.apFeld) { await ap.scrollIntoViewIfNeeded().catch(() => {}); await warten(400); }
+        await fotos(page, aus, `${sz.rolle}-${z.id}-kasten`);
+        await page.keyboard.press("Escape").catch(() => {});
+      }
       out.schirme.push({ id: z.id, soll: z.pfad, ...l });
       // Fokus: zur ersten Stelle mit diesem Text scrollen und dort fotografieren.
-      for (const [k, wort] of ((sz.fokus && sz.fokus[z.id]) || []).entries()) {
+      for (const [k, wort] of ((sz.fokus && (sz.fokus[z.id] || sz.fokus[z.fokusId])) || []).entries()) {
         if (typeof wort === "number") {
           await page.evaluate((y) => { const m = document.querySelector("main") || document.scrollingElement; m.scrollTo ? m.scrollTo(0, y) : window.scrollTo(0, y); window.scrollTo(0, y); }, wort);
           await warten(700); await page.screenshot({ path: join(aus, `${sz.rolle}-${z.id}-fokus${k}-1440.png`) });
