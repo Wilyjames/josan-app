@@ -327,10 +327,16 @@ export function planFolgerSignatur(data, { ablage = null, wer = "", bilanz = nul
 export function planFolgerSatz(bilanz) {
   if (!bilanz || bilanz.nichtGemessen) return null;
   const ln = bilanz.ln.angelegt.length, ckl = bilanz.checkliste.angelegt.length;
-  if (!ln && !ckl) return null;
+  // K3-LN-MITTEL (Audit 12-4) : la phrase dit aussi ce qui n'est PAS né — les Baustellen sautées pour le LN
+  // (`<Baustelle>: lnw_…`) et les écritures refusées — au lieu de se taire quand rien n'est né.
+  const ohneLn = new Set((bilanz.uebersprungen || []).filter((u) => /: lnw_/.test(String(u))).map((u) => String(u).split(": lnw_")[0])).size;
+  const refus = ((bilanz.ln && bilanz.ln.refus) || []).length + ((bilanz.checkliste && bilanz.checkliste.refus) || []).length;
+  if (!ln && !ckl && !ohneLn && !refus) return null;
   const teile = [];
   if (ln) teile.push(`${ln} Leistungsnachweis(e)`);
   if (ckl) teile.push(`${ckl} Checkliste(n)`);
+  if (ohneLn) teile.push(`${ohneLn} Baustelle(n) ohne Leistungsnachweis`);
+  if (refus) teile.push(`${refus} nicht gespeichert`);
   return teile.join(" · ");
 }
 
