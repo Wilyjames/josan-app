@@ -5,29 +5,29 @@ Basis `ad11ace5f` (r363). Bank: `src/modules/zeitbefund/__tests__/cockpit-k08-an
 Schirm: Staging, Playwright, 1440 px und 390 px, Testkonten `p-rolle-einsatzleiter`, `p-vt2609-m01`
 (Fotos bleiben außerhalb des Repos, weil die Staging-Daten Personennamen zeigen).
 
-| Punkt | Rolle | Bildschirm | Handlung | Erwartet | Ergebnis | Befund | Fix-Zweig | Lücke |
-|---|---|---|---|---|---|---|---|---|
-| K08.1 | alle | Zeitbefund (Logik) | Befund anlegen | Plan, Zusage, Präsenz, Ist und Durchführung sind getrennte Felder | GRÜN | Bank |  |  |
-| K08.2 | alle | Zeitbefund (Logik) | Identität bilden | je Person + Schicht, ohne Schicht je Person + Tag | GRÜN | Bank |  |  |
-| K08.3 | Einsatzleitung | Zeiterfassung | Ist setzen | Wert trägt Herkunft (wer, wann, Kanal), ohne Kanal kein Befund | GRÜN | Bank |  |  |
-| K08.4 | Einsatzleitung | Durchführung › Zeiterfassung | „Planzeiten übernehmen“ | erst nach ausdrücklicher Bestätigung (Quelle „nach Plan“), Abbrechen schreibt nichts | GRÜN | Bank + Schirm 1440: Dialog „… ist eine Entscheidung — die Quelle heißt ‚nach Plan‘“, Abbrechen ohne Schreiben |  |  |
-| K08.5 | Einsatzleitung | Zeiterfassung | Schicht ohne Meldung ansehen | Präsenz „noch offen“, vergangene Schicht ohne Befund wird nicht bezahlt | GRÜN | Bank + Schirm: 13 Zeilen „NOCH OFFEN“ |  |  |
-| K08.6 | Mitarbeiter | Mein Plan (vergangene Schicht) | „Zeiten erfassen“ | MA meldet eigene abweichende Zeit, nie auf geprüfter Zelle, prüft nicht | GRÜN | Bank + Schirm 390: Knopf „Zeiten erfassen“ |  |  |
-| K08.7 | Mitarbeiter (Sakra) | Zeiterfassung, Sicht sakra | Team melden | nur eigenes Team, nur heute | GRÜN | Bank (Testkonto ohne Sakra-Einsatz heute) |  |  |
-| K08.8 | Mitarbeiter (Sakra) | Zeiterfassung, Sicht sakra | melden mit Grund | Sakra qualifiziert nicht; Kanal „sakra“ | GRÜN | Bank |  |  |
-| K08.9 | Einsatzleitung | Zeiterfassung | abwesend qualifizieren | Grund Pflicht, Kanal „einsatzleiter“ | GRÜN | Bank |  |  |
-| K08.10 | Sakra → Einsatzleitung | Glocke | abwesend melden | Einsatzleitung bekommt „bitte qualifizieren“ | GRÜN | Bank |  |  |
-| K08.11 | Einsatzleitung | Zeiterfassung | „Freigeben“ | nur Lohn, LNB, GF, Admin; grauer Knopf nennt den Grund | GRÜN | Bank + Schirm: grau, Titel „Nur die Lohnbuchhaltung, das LN-Management, die Geschäftsführung und der Administrator geben eine Ist-Zeit frei.“ |  |  |
-| K08.12 | Mitarbeiter | Mein Plan | Schicht bestätigen | Zusage gilt dem Planstand; neuer Ort → neu bestätigen; neue Uhrzeit wird angezeigt (Inhaber 22.10.) | GRÜN | Bank + Schirm: Pastille „NICHT BESTÄTIGT“ |  |  |
-| K08.13 | Mitarbeiter | Anträge › Check-in | „Ich bin vor Ort“ | Meldung mit Zeitpunkt jetzt, einmal je Schicht, im Verlauf | GRÜN | Bank + Schirm: Bereich „CHECK-IN — ICH BIN VOR ORT“ (Testkonto heute ohne Schicht) |  |  |
-| K08.14 | Einsatzleitung | Zeiterfassung | Ist erfassen | Ist liegt neben dem Plan | GRÜN | Bank + Schirm: Felder Ist von/bis offen |  |  |
-| K08.15 | Lohn / Einsatzleitung | Zeiterfassung | Ist ändern nach Freigabe | geänderte Zeit verliert die Freigabe | GRÜN | Bank |  |  |
-| K08.16 | Lohn / Mitarbeiter | Zeiterfassung, Mein Plan | Abweichung ansehen | Soll/Ist-Abweichung sichtbar | GRÜN | Bank + Schirm 390: „DIFFERENZ ±0:00“ |  |  |
-| K08.17 | Lohn | Lohn | Lohn rechnen | nur freigegebene Ist-Zeit zählt, sonst benannt | GRÜN | Bank |  |  |
-| K08.18 | Einsatzleitung | Zeiterfassung | Monat schließen | fehlende Angaben sind weder 0 h noch erledigt; Abschluss nennt Namen | GRÜN | Bank |  |  |
-| K08.18b | Mitarbeiter | Mein Plan (vergangene Schicht ohne Ist) | Karte lesen | ohne erfasste Ist-Zeit steht nicht „wie geplant“ | ROT | `src/legacy/App.jsx:21095` „🕒 Ist: wie geplant“ ohne Eintrag in state:ist (Schirm 390, KW 42/43) | `fix/cockpit-k08-ma-ist-offen` (Basis W1I `c343dc761`) | – |
-| K08.19 | Einsatzleitung | Zeiterfassung | korrigieren | Kategorie + Text Pflicht, alt→neu im Verlauf | GRÜN | Bank |  |  |
-| K08.20 | Mitarbeiter | Mein Plan › Notfall | Check-in / Standort | Check-in speichert keinen Standort; „Meinen Standort senden“ ist eigener Vorgang | GRÜN | Bank + Schirm: Notfall-Block getrennt |  |  |
+| Punkt | Rolle | Bildschirm | Handlung | Erwartet | Bank | Schirm | Ergebnis | Befund | Fix-Zweig | Lücke |
+|---|---|---|---|---|---|---|---|---|---|---|
+| K08.1 | alle | Durchführung › Zeiterfassung | Befund ansehen | Plan, Zusage, Präsenz, Ist und Durchführung getrennt | grün | grün | GRÜN | Spalten PLAN · IST (SAKRA/TEAM) · IST · ABWEICHUNG · PRÄSENZ · DURCHFÜHRUNG getrennt (1440 und 390) |  |  |
+| K08.2 | alle | Durchführung › Zeiterfassung | Zeilen ansehen | je Person + Schicht eine Zeile, ohne Schicht je Person + Tag | grün | grün | GRÜN | eine Zeile je Person und Schicht, nach Kasten gruppiert (KW 44: 13 Zeilen) |  |  |
+| K08.3 | Einsatzleitung | Zeiterfassung, Zelle › Enter | Herkunft lesen | Wert trägt Herkunft (wer, wann, Kanal) | grün | offen | offen | Detail öffnet und sagt bei leerem Wert „Dieser Wert trägt keine Herkunft.“; ein gesetzter Wert mit Herkunft ist auf Staging nicht vorhanden (keine Zeile mit Ist, keine TEST-COCKPIT-Person) |  |  |
+| K08.4 | Einsatzleitung | Durchführung › Zeiterfassung | „Planzeiten übernehmen“ | erst nach ausdrücklicher Bestätigung (Quelle „nach Plan“); Abbrechen schreibt nichts | grün | grün | GRÜN | Dialog „Planzeiten als Ist übernehmen ist eine Entscheidung — die Quelle heißt ‚nach Plan‘. Betroffen: 5“; Abbrechen, 0 Schreibanfragen |  |  |
+| K08.5 | Einsatzleitung | Zeiterfassung | Schicht ohne Meldung ansehen | Präsenz „noch offen“; vergangene Schicht ohne Befund wird nicht bezahlt | grün | grün | GRÜN | 13 Zeilen „NOCH OFFEN“ |  |  |
+| K08.6 | Mitarbeiter | Mein Plan, vergangene Schicht | „Zeiten erfassen“ | MA meldet eigene abweichende Zeit; nie auf geprüfter Zelle | grün | grün | GRÜN | 390: „Zeiten erfassen“ öffnet von/bis (vorbelegt mit Plan) und „speichern“; nicht gespeichert |  |  |
+| K08.7 | Mitarbeiter (Sakra) | Mein Plan › Zeiterfassung (Sicht sakra) | Team melden | nur eigenes Team, nur heute | grün | offen | offen | nicht spielbar: Testkonten ohne Sakra-Einsatz heute; heute (30.10.) liegt im abgeschlossenen Oktober |  |  |
+| K08.8 | Mitarbeiter (Sakra) | dito | melden | Sakra qualifiziert nicht; Kanal „sakra“ | grün | offen | offen | wie K08.7 |  |  |
+| K08.9 | Einsatzleitung | Zeiterfassung, Präsenz | „abwesend“ wählen | Grund Pflicht, ohne Grund wird nichts gesetzt | grün | grün | GRÜN | „abwesend“ öffnet Feld „Grund (Pflicht)“ und Hinweis „Grund eintragen — erst dann wird die Abwesenheit gesetzt.“; 0 Schreibanfragen (1440 und 390) |  |  |
+| K08.10 | Sakra → Einsatzleitung | Glocke | abwesend melden | Einsatzleitung bekommt „bitte qualifizieren“ | grün | offen | offen | wie K08.7 |  |  |
+| K08.11 | Einsatzleitung / Lohn | Zeiterfassung | „Freigeben“ | nur Lohn, LNB, GF, Admin; Knopf nennt den Grund | grün | grün | GRÜN | EL: grau „Nur die Lohnbuchhaltung, das LN-Management, die Geschäftsführung und der Administrator geben eine Ist-Zeit frei.“; Lohn: „Erst die Ist-Zeit speichern, dann freigeben.“ |  |  |
+| K08.12 | Mitarbeiter | Mein Plan | Schicht bestätigen | Zusage gilt dem Planstand; neuer Ort → neu bestätigen | grün | offen | offen | Pastille „NICHT BESTÄTIGT“ je Schicht sichtbar; Bestätigen nicht geklickt (VT2609-Kampagnendaten) |  |  |
+| K08.13 | Mitarbeiter | Anträge › Check-in | „Ich bin vor Ort“ | Meldung mit Zeitpunkt jetzt, einmal je Schicht | grün | offen | offen | Bereich „CHECK-IN — ICH BIN VOR ORT“ da; Testkonto heute ohne Schicht („Diese Woche keine eingeplanten Schichten.“) |  |  |
+| K08.14 | Einsatzleitung | Zeiterfassung | Ist erfassen | Ist liegt neben dem Plan | grün | grün | GRÜN | Spalten PLAN und IST nebeneinander, Felder Ist von/bis offen |  |  |
+| K08.15 | Lohn | Lohn-Monat › Zeiterfassung | Ist ändern | geänderte Zeit verliert die Freigabe | grün | offen | offen | Freigabe sperrt ungespeicherte Zeit; Verlust einer erteilten Freigabe braucht eine gespeicherte Ist-Zeit (keine auf Staging) |  |  |
+| K08.16 | Lohn / Mitarbeiter | Zeiterfassung, Mein Plan | Abweichung ansehen | Soll/Ist-Abweichung sichtbar | grün | grün | GRÜN | Spalte ABWEICHUNG; MA-Karte „DIFFERENZ ±0:00“ |  |  |
+| K08.17 | Lohn | Lohn-Monat | Lohn rechnen | nur freigegebene Ist-Zeit zählt, sonst benannt | grün | offen | offen | keine nicht freigegebene Ist-Zeit auf Staging |  |  |
+| K08.18 | Lohn | Lohn-Monat › Zeiterfassung | „Monat abschließen“ | fehlende Angaben weder 0 h noch erledigt; Abschluss nennt Namen | grün | grün | GRÜN | grau, Titel „Noch offen: …“ mit allen offenen Personen |  |  |
+| K08.18b | Mitarbeiter | Mein Plan, vergangene Schicht ohne Ist | Karte lesen | ohne erfasste Ist-Zeit nicht „wie geplant“ | grün (Fix) | rot | ROT | `src/legacy/App.jsx:21095` „🕒 Ist: wie geplant“ ohne Eintrag (390, KW 42/43); Fix gebaut, K3 GRÜN 6525761782, Nachtest nach Deploy | `fix/cockpit-k08-ma-ist-offen` @ `b99faba8c` (Basis W1I `c343dc761`) | – |
+| K08.19 | Einsatzleitung | Zeiterfassung | „Korrektur“ | Kategorie + Text Pflicht, im Verlauf | grün | grün | GRÜN | Dialog „Welche Kategorie? Ohne Kategorie lässt sich die Korrektur später nicht einordnen.“; Abbrechen, 0 Schreibanfragen |  |  |
+| K08.20 | Mitarbeiter | Mein Plan › Notfall | Check-in / Standort | Check-in speichert keinen Standort; Notfall-Standort eigener Vorgang | grün | grün | GRÜN | Block „🚨 Notfall · 112 · 📍 Meinen Standort senden“ getrennt vom Check-in |  |  |
 
 ## Befund K08.18b (ROT)
 
@@ -38,5 +38,7 @@ stillschweigend als null Stunden oder als vollständig erledigte Schicht interpr
 n'a rien dit“. Auf Staging gesehen bei `p-vt2609-m01`, auch auf einer Schicht mit Pastille „NICHT BESTÄTIGT“.
 
 ## Hinweise (kein Punkt des Kapitels)
+
+- Der Korrektur-Dialog verlangt die Kategorie als getippten Schlüssel (`tippfehler · falsche_person · …`), nicht als Auswahl.
 
 - Der Dialog „Planzeiten als Ist übernehmen“ trägt das Symbol 🗑, obwohl er nichts löscht.
