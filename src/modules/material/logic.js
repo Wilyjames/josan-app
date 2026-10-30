@@ -1788,7 +1788,7 @@ export function baustelleEnde(weeks, baustelleName) {
   for (const w of weeks || []) {
     const monday = w && w.monday ? revDate(w.monday) : null;
     if (!monday || isNaN(monday)) continue;
-    for (const b of w.blocks || []) {
+    for (const b of w.blocks || []) { if (!b) continue;   // K4-FIX-ENGPASS-NULL (AUDIT G16) : un bloc null se saute, comme dans materialVerlauf
       const titel = (b.titles || []).find(Boolean) || "";
       if (normName(titel) !== ziel) continue;
       for (let d = 0; d < 7; d++) {
@@ -2872,7 +2872,7 @@ export function materialKachel(weeks, { matmin = {}, inventar = null, bewegungen
   // reellement dehors (draussen/nachbestellen faux).
   const inv = hatInventar ? lagerInventar(inventar, verlauf, { now, bewegungen, verbrauch }) : [];
   return {
-    positionen: (weeks || []).reduce((s, w) => s + (w.blocks || []).reduce((x, b) => x + (b.mat || []).length, 0), 0),
+    positionen: (weeks || []).reduce((s, w) => s + ((w && w.blocks) || []).reduce((x, b) => x + ((b && b.mat) || []).length, 0), 0),   // K4-FIX-ENGPASS-NULL (AUDIT G16) : semaine ou bloc null = 0
     materialien: hatInventar ? inv.length : bestand.length,
     radar: planDraussenVorwochen(bestand, now).length,
     nachbestellen: hatInventar ? inventarRadar(inv).length : nachbestellRadar(bestand, matmin).length,
