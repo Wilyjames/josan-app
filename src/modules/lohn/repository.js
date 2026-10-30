@@ -56,7 +56,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // 11.09.2026 — la paie juge le mois TRAVAILLÉ, fonction par fonction et jour
 // par jour : `maPlanbarFuerEinsaetze` est cette règle, et elle vit chez la
 // Verwaltung comme tout le reste du dossier.
-import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";
+import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
 import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze } from "../../lib/lohnsaetze.js";
 // 30.09.2026 · MISSION E2 (Wortlaut 219) — la règle du taux daté vit dans son
 // module PUR : la porte la DEMANDE, elle ne la recopie pas (même geste que
@@ -514,7 +514,7 @@ const _lohnRepositoryRoh = {
     let vw;
     try {
       const { verwaltungRepository } = await import("../verwaltung/repository.js");
-      vw = await verwaltungRepository.uebersicht();
+      vw = await verwaltungRepository.uebersicht(); verwaltungCacheNachfuehren(vw);   // 15-M2 (W2-e) : la porte lit FRAIS (décision 13, K3-PRÜFER-E 6524703398) et rend sa lecture au cache de l'écran
     } catch (e) { console.warn("[lohn-freigabe] Dokumente unlesbar", e); return null; }
     const docs = ((vw && vw.maDokumente) || [])
       .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
@@ -522,7 +522,7 @@ const _lohnRepositoryRoh = {
     const p = lohnRes
       ? maPlanbarFuerEinsaetze(docs, typen,
         gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt || new Date())
-      : maPlanbar(docs, typen, funktionenVon(ma, vw && vw.maFunktionen), jetzt || new Date(), sd);
+      : maPlanbar(docs, typen, mitStandardFunktion(funktionenVon(ma, vw && vw.maFunktionen)), jetzt || new Date(), sd);
     if (!p || p.planbar) return null;
     return lohnDokumentSperrText(ma.name || id, p.gruende);
   },
@@ -530,11 +530,11 @@ const _lohnRepositoryRoh = {
   /** LE VERROU DE LA KLÄRUNG (BEFUND LNS-L01) — la phrase du refus, ou `null`.
    *  Une seule autorité sur le fait (`klaerung.js#offeneFaelleImMonat`, lue par
    *  `offeneFaelleLesen`) ; ici on ne fait que la POSER. Sans mois, rien à
-   *  juger : c'est `freigeben` qui exige le mois, pas cette lecture. */
-  async klaerungSperre({ monat } = {}) {
+   *  juger : c'est `freigeben` qui exige le mois, pas cette lecture. AUDIT 15-H2 : avec `name`, seuls les cas de CET homme (et ceux sans personne) retiennent. */
+  async klaerungSperre({ monat, name = null } = {}) {
     const m = clean(monat);
     if (!m) return null;
-    const offen = await offeneFaelleLesen(m);
+    const offen = await offeneFaelleLesen(m, name);
     return offen.length ? lohnKlaerungSperrText(offen) : null;
   },
 
@@ -580,7 +580,7 @@ const _lohnRepositoryRoh = {
     // que l'argent ne parte : ce mois a-t-il encore un point contesté ? Elle
     // vient APRÈS les trois autres pour que les refus déjà mesurés gardent leur
     // phrase (le mois clos et le document périmé nomment toujours leur cause).
-    const ks = await _lohnRepositoryRoh.klaerungSperre({ monat });
+    const ks = await _lohnRepositoryRoh.klaerungSperre({ monat, name });
     if (ks) throw new Error(ks);
     // 06.09.2026 — LA CINQUIÈME, et la dernière : cette ligne dit-elle un euro
     // vrai ? Elle vient APRÈS les quatre autres pour que les refus déjà mesurés
@@ -1056,4 +1056,19 @@ export function seedeDemoLohn(jetztD = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["lohn"] });
     queryClient.invalidateQueries({ queryKey: LOHN_KLAERUNG_QK });
   } catch { /* hors React */ }
+}
+
+// ============================================================
+//  30.10.2026 · W2-e LOHN-MONATSENDE, AUDIT 15-M2 — « JEDE FREIGABE LÄDT DIE
+//  GESAMTE VERWALTUNGS-ÜBERSICHT NEU ». La Dokument-Sperre est la SEULE
+//  autorité du verrou (décision 13) : elle lit TOUJOURS frais — un document
+//  retiré sur un autre appareil doit bloquer la Freigabe à l'instant
+//  (K3-PRÜFER-E 6524703398 : un cache de 30 s l'ouvrait). Le gain va donc à
+//  l'écran : la lecture fraîche de la porte remplace la donnée du cache
+//  `["verwaltung","uebersicht"]` (W2 P12) — l'écran n'a pas à relire derrière
+//  elle. Banc : __tests__/k3-lohn-monatsende-m2-m4-m6.test.js
+// ============================================================
+function verwaltungCacheNachfuehren(vw) {
+  try { if (vw) queryClient.setQueryData(["verwaltung", "uebersicht"], vw); }
+  catch { /* hors React */ }
 }

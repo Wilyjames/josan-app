@@ -239,7 +239,7 @@ describe("U5 écran ⑥ · les deux écrans ne fabriquent rien et ne taisent auc
   it("le Kunde que le nom ne nomme pas produit une ALERTE DE CHOIX (257)", () => {
     expect(KST).toMatch(/data-testid="kst-ungeregelt"/);
     expect(LNWV).toMatch(/entscheidung\.wahl\.map/);
-    expect(LNWV).toContain('tt("Dieser Kundenname nennt keine der drei Vorlagen. Solange keine gewählt ist, entsteht kein Nachweis.")');
+    expect(LNWV).toContain('tt("Dieser Kundenname nennt keine der drei Vorlagen. Der Nachweis wurde auf dem Standard-Vordruck angelegt; bitte den LNW-Typ beim Kunden bestätigen.")');
     for (const jsx of [KST, LNWV]) {
       expect(jsx, "un écran devine le type d'après le nom au lieu de passer par lib/kunden.js")
         .not.toMatch(/includes\("InfraGO"\)|includes\("FWD"\)/);

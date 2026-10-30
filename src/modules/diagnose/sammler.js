@@ -7,7 +7,7 @@
 //  réussi. C'est tout l'intérêt : on sait ce qu'on ne sait pas.
 // ============================================================
 import { BACKUP_KEYS } from "../../lib/backup.js";
-import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY } from "../../lib/geraete-schluessel.js";
+import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY, ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "../../lib/geraete-schluessel.js";
 import { MERK_KEY } from "../../lib/navigation/merkliste.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -59,7 +59,7 @@ export const ERLAUBTE_PREFIXE = [
   // Le controle le denoncait parce que la liste ne le connaissait pas ; on
   // ajoute la cle a la liste, jamais l'inverse.
   "josan:wochenplan:", "josan:planfolger:", "josan:geo:", "josan:kaskade:", /* R3.5 : session parquée après un refus du cache géo (lib/geo.js) ; R3.5.1 : reprise des cascades faite une fois par session (lib/kaskadeNachholen.js) */ // R3.4 Perf : signature du dernier passage propre du planFolger sur CET appareil (lib/dokument/planFolger.js)
-  "josan:dateien:", "josan:bestaetigung:", "josan:checkliste:", "josan:letzteRolle", "josan.lohnkosten_ablage.", /* 29.10.2026 K4-LESEN-LOHN (Koordinator #43 6495140528) : sessionStorage — Sperre nach 403/42501 du dépôt d'ouverture (statistik/lohnkosten.js SPERRE_KEY), sans données de personne ni montant *//* R3.5.5 EXT-27 : die zuletzt angemeldete Rolle auf CET appareil (lib/maSchlank.js, Vorladen bei ma_schlank) */ /* R34 · B5 : « Uhrzeit geändert » déjà vu, par changement, sur CET appareil (bestaetigung/logic.js uhrzeitMarke) */ // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY) ; 28.10.2026 R35 : le Zeitraum choisi par personne et Akte (lib/dokument/zeitraumKette.js, ZEITRAUM_MERK_PRAEFIX)
+  "josan:dateien:", "josan:entwurf:" /* AUDIT 14-H2 : brouillon de la saisie de contrôle, sessionStorage (lib/entwurfWache.js) */, "josan:bestaetigung:", "josan:checkliste:", "josan:letzteRolle", "josan.lohnkosten_ablage.", /* 29.10.2026 K4-LESEN-LOHN (Koordinator #43 6495140528) : sessionStorage — Sperre nach 403/42501 du dépôt d'ouverture (statistik/lohnkosten.js SPERRE_KEY), sans données de personne ni montant *//* R3.5.5 EXT-27 : die zuletzt angemeldete Rolle auf CET appareil (lib/maSchlank.js, Vorladen bei ma_schlank) */ /* R34 · B5 : « Uhrzeit geändert » déjà vu, par changement, sur CET appareil (bestaetigung/logic.js uhrzeitMarke) */ // 27.10.2026 W4 : dépôts au bucket à rattraper (lib/dateienSpeicher.js, NACHHOLEN_KEY) ; 28.10.2026 R35 : le Zeitraum choisi par personne et Akte (lib/dokument/zeitraumKette.js, ZEITRAUM_MERK_PRAEFIX)
   "spiegelstand:", // version du miroir, utilisée par la reprise hors ligne
   "ausstand:",   // file des écritures en attente (hors ligne)
   "diag:",       // journal d'erreurs de l'écran Diagnose
@@ -84,6 +84,9 @@ export const ERLAUBTE_PREFIXE = [
   // 14.10.2026 · URGENCE — née avec la porte à deux mondes et inscrite LE
   // MÊME JOUR : le monde (Mitarbeiter / Disposition) choisi à l'Anmeldung.
   ANMELDE_WELT_KEY,       // le monde choisi à la porte, pour la session en cours
+  // 30.10.2026 · K3-FIX-W1M-RECHTE (20-K4) — née avec la table des droits hors
+  // ligne et inscrite LE MÊME JOUR.
+  RECHTE_STAND_KEY,       // la table des droits lue en dernier, liée au compte
   // 01.10.2026 · L6 — née avec le LN hors ligne et inscrite LE MÊME JOUR : la
   // Mappe du jour, la file des gestes sans réseau et leur panier
   // (lib/geraete-schluessel.js, UNTERWEGS_*).

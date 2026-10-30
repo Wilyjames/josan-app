@@ -12722,7 +12722,7 @@
      "porte": "verwaltungRepository.urlaubSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2096",
+     "zeile": "src/modules/verwaltung/repository.js:2095",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",

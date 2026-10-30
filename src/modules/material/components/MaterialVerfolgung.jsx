@@ -15,7 +15,7 @@ import { frage } from "../../../lib/frage.js";
 // 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
 // UnterkunftHaeuser.jsx depuis la ronde 13) : le démenti d'une décision de
 // Rückgabe appartient au domaine `material`, pas à qui a le menu.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
@@ -92,7 +92,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // comportement d'aujourd'hui pour les appelants qui ne le passent pas
   // encore : App.jsx ouvre déjà cet écran aux seuls MATERIAL_SCHREIBT.
   drole = "material", startTab = "uebersicht" }) {
-  const darfIchSchreiben = darfSchreiben("material", drole);
+  const darfIchSchreiben = darfSchreiben("material", drole, schreibRechteAktuell());   // 11-K1 : la surcharge Stammdaten, comme darfStorno
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);

@@ -177,7 +177,7 @@ describe("P05 ② — le compteur du menu, retenu par empreinte du catalogue", (
 
   it("le badge de la coque compte par cette porte, sous une clef de cache invalidée par [\"dokumente\"]", () => {
     const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(APP).toContain('const dokBadgeQ=useQuery({queryKey:["dokumente","zaehler","offenePflicht"],queryFn:()=>dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht",(d)=>offenePflicht(d).length>0)});');
+    expect(APP).toContain('const dokBadgeQ=useQuery({queryKey:["dokumente","zaehler","offenePflicht"],queryFn:()=>dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht",(d)=>offenePflicht(d).length>0,{nurZahl:!brauchtQuelle(drole,LN_MENUE_QUELLEN)})});');   // K3-PERF-LOHN-2 : même clef, même porte ; le nombre seul pour un profil sans têtes de menu (badge-nur-zahl.test.js)
     expect(APP).toContain("const dokOffen=dokBadgeQ.data===undefined?undefined");
   });
 });

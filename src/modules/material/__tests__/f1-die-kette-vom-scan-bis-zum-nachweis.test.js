@@ -198,7 +198,7 @@ describe("F1 chaîne ② — le même bilan dans Material, la Checkliste et le L
     expect(zeile.soll).toBe("8 Stk");
     expect(zeile.ist).toBeNull();
     const ist = e.zuErgaenzen.find((o) => o.feld === "ist");
-    expect(ist.grund).toContain("Update 12");
+    expect(ist.grund).toContain("bestätigten Verbrauch");
     expect(ist.grund).toContain("F1 Probe-Sh2");
     expect(ist.grund).toContain("eine Lagerausgabe ist kein Verbrauch");
   });

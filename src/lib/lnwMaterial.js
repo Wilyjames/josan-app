@@ -440,10 +440,9 @@ export function artikelVon(id) {
  *  (cent barrieres) pour cent metres. Toute la famille metre de la maison
  *  (`einheitFamilie`, materialName.js) se lit donc « m » ; une autre unite
  *  reste telle qu'ecrite. */
-function einheitLesen(e) {
-  const s = txt(e);
-  return s && einheitFamilie(s) === "meter" ? "m" : s;
-}
+function einheitLesen(e) { const s = txt(e); return s && einheitFamilie(s) === "meter" ? "m" : s; }
+/** K4-FA-METER · l'unite du PLAN ne remplace le catalogue que s'il compte en pieces (FA « st » → « Meter ») ou dans sa famille : « 8 h MFW » ne devient jamais « 8 x MFW ». */
+export const planEinheit = (artikel, e) => { const s = txt(e), k = artikelVon(artikel), f = k && einheitFamilie(k.einheit); return !s || !f || f === "stück" || f === einheitFamilie(s) ? s : ""; };
 
 /** La lecture d'une ligne de commande, sans aucun repli. Rend `null` quand il
  *  n'y a rien a lire — `null` et `[]` ne se confondent pas. */
