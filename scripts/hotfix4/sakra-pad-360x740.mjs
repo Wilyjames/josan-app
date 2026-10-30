@@ -214,7 +214,7 @@ async function lauf() {
         // (3) der Knopf im Band und erreichbar
         if (!drin(m.knopf, m)) rot(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} außerhalb von ${BAND}`);
         else if (!m.aufDemKnopf) rot(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} liegt im Band, aber verdeckt: der Punkt in seiner Mitte trifft ${m.trafKlasse}`);
-        else gruen(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} im Band und frei${m.knopfAus ? " (noch gesperrt)" : ""}`);
+        else if (m.knopfAus && m.tinte > 0) rot(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} im Band und frei, aber nach dem Strich noch GESPERRT: der Knopf nimmt die Unterschrift nicht`); else gruen(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} im Band, frei und freigegeben`);
         // (5) das Pad bleibt unter dem Finger frei
         const pr = m.prob || [];
         const drauss = pr.filter((q) => !q.imSchirm);
