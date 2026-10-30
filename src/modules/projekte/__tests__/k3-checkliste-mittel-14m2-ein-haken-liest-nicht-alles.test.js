@@ -74,6 +74,21 @@ describe("14-M2 · ein Haken liest den Akten-Speicher nicht noch zweimal ganz", 
     expect(lesungen).toEqual({ raw: 0, zaehler: 0 });
   });
 
+  it("eine Lesung, die VOR dem Haken lief, überschreibt den Haken nicht mit dem alten Stand (K3-PRÜFER-H)", async () => {
+    for (const a of abos) a();
+    // Eine langsame Lesung : sie liest JETZT (ohne Haken) und antwortet erst nach dem Schreiben.
+    const langsam = new QueryObserver(queryClient, { queryKey: ["akten", "raw"], queryFn: async () => {
+      const alt = await sGet(AKTEN_KEY, null); await new Promise((r) => setTimeout(r, 60)); return alt; } });
+    abos = [langsam.subscribe(() => {})];
+    const lauf = langsam.refetch();
+    await new Promise((r) => setTimeout(r, 5));
+    await aktenRepository.punktGeprueft(NR, "A.2.1", true, DROIT);
+    await lauf.catch(() => {});
+    await new Promise((r) => setTimeout(r, 80));
+    const p = (queryClient.getQueryData(["akten", "raw"]).eintraege.find((e) => e.nummer === NR).pruefungen || {})["A.2.1"];
+    expect(p && p.geprueft, "der Haken bleibt im Cache").toBe(true);
+  });
+
   it("ohne geöffneten Schirm wird kein Cache-Eintrag erfunden", async () => {
     for (const a of abos) a();
     abos = [];

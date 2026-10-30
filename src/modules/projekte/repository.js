@@ -235,7 +235,7 @@ export const aktenRepository = {
     await logEreignis({ domaene: "projekte", aktion: "checkliste_punkt_geprueft", akteur: person || akteur,
       rolle, ref: nummer, details: { punkt: schluessel, geprueft: !!geprueft },
       vorher: alt ? JSON.stringify(alt) : null, nachher: JSON.stringify(neu), grund: clean(grund) });
-    try { queryClient.setQueryData(["akten", "raw"], (da) => (da === undefined ? da : gespeichert)); } catch { /* hors app */ }   // 14-M2 (Audit 30.10) : le registre ÉCRIT va au cache — plus d'invalidation de ["akten"], qui relisait state:akten ET state:dokumentationen en entier à chaque coche
+    try { await queryClient.cancelQueries({ queryKey: ["akten", "raw"] }); queryClient.setQueryData(["akten", "raw"], (da) => (da === undefined ? da : gespeichert)); } catch { /* hors app */ }   // 14-M2 (Audit 30.10) : le registre ÉCRIT va au cache — plus d'invalidation de ["akten"], qui relisait state:akten ET state:dokumentationen en entier à chaque coche ; une lecture EN COURS est annulée d'abord, sinon elle reposerait l'état d'avant la coche (K3-PRÜFER-H)
     return neu;
   },
   /** LA CONSOLIDATION, PAR LA PORTE (décision 3 : « la maison, par son
