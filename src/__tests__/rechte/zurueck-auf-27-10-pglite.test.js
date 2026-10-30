@@ -70,7 +70,7 @@ beforeAll(async () => {
 
   it("③ --ja mit der Prüfsumme der Vorschau : Sicherung, dann exakt der Stichtag ; Daten, KV, Katalog-Rest unberührt", async () => {
     const vor = await W.fingerabdruck();
-    const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: vorschau.pruefsumme, gross: true, log: still });
+    await W.db.exec(`select public.log_event('lohn.insert', 'lohnsaetze', null, '{}'::jsonb)`); const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: vorschau.pruefsumme, gross: true, log: still });   // fremdes Ereignis zwischen Vorschau und --ja : Prüfsumme bleibt gültig (K3-PRÜFER-H 6525388361)
     expect(b.geschrieben).toBe(true);
     sicherung = b.sicherungId;
     const alt = new Set(W.S27.rp.map((k) => k.split("|")[1]));

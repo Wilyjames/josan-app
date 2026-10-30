@@ -277,7 +277,7 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, sicher
   }
   const diff = unterschied(istRp, roh.rp, istPsr, roh.psr, neu, istStd, roh.std);
   if (roh.alt) probe = gegenprobe(diff, roh, roh.alt);
-  const summe = pruefsummeVon([stichtag, sicherungId, hashRp(istRp), hashPsr(istPsr), hashStd(istStd), maxId, diff.zurueck, diff.faellt, diff.psr, diff.std]);
+  const summe = pruefsummeVon([stichtag, sicherungId, hashRp(istRp), hashPsr(istPsr), hashStd(istStd), diff.zurueck, diff.faellt, diff.psr, diff.std]);
   const bericht = { modus, stichtag, heute: { rp: istRp.length, psr: istPsr.length }, ziel: { rp: roh.rp.length, psr: roh.psr.length },
     journal: { ereignisse: roh.ereignisse, ueberSchirm: roh.schirm, maxId }, diff, probe, pruefsumme: summe, sicherungId: null, geschrieben: false };
   berichtDrucken(bericht, log);
