@@ -72,7 +72,7 @@ import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, f
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
+import { backendFuer } from "../data/backendFlag.js"; import { normSd } from "./lohn.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
   stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben, bueroZeilenNachziehen,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
@@ -585,7 +585,11 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       if (letzteLohnsaetze === null) await lohnsaetzeLesen();
       await lohnZuerst(letzteLohnsaetze, neu);
     }
-    const ok = await schreiben(LOHNSAETZE_KEY, neu);
+    // K3-KOLL-LOHN (30.10.2026, #20 6521834160 Punkt 3) : nur bei echter Änderung.
+    // Bisher ging der GANZE Lohnteil bei jeder Fiche-Speicherung mit (135
+    // `ausstand_automatisch_zusammengefuehrt` an einem Tag) ; ungelesen geht er wie bisher.
+    const gleich = lohnTeilWieGelesen(sd);
+    const ok = gleich ? true : await schreiben(LOHNSAETZE_KEY, neu);
     if (ok === false) {
       // STAMM-REFUS-MUET-BEREITS-GEMELDET-01 — 23.10.2026, O4 (périmètre
       // étendu par écrit, CONSIGNES §0 bis 8aff7d93a).
@@ -616,7 +620,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       // parler. Je nomme la ligne, je n'y écris pas — ce fichier est à O1.
       throw new Error("Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.");
     }
-    lohnsaetzeMerken(neu);
+    if (!gleich) lohnsaetzeMerken(neu);
   }
   // ⑧ LES LIGNES D'ABORD, ET LEUR ÉCHEC SE DIT (F3, 01.10.2026).
   //
@@ -805,6 +809,23 @@ function lohnTeilGeaendert(sd) {
   const gelesen = lohnTeil(verschmelzen(letzterBlob, letzteLohnsaetze) || {});
   const jetzt = lohnTeil(sd || {});
   return LOHN_FELDER.some((f) => JSON.stringify(jetzt[f] ?? null) !== JSON.stringify(gelesen[f] ?? null));
+}
+
+/** K3-KOLL-LOHN : `true` quand le Lohnteil du geste dit la MÊME chose que ce que cette
+ *  page a lu de `state:lohnsaetze` — alors rien ne part. Sans lecture : `false`.
+ *  Les deux côtés passent par `normSd` avec le MÊME blob : l'écran porte toujours la
+ *  forme normalisée (règles de Zuschläge par défaut, `normFnSchluessel`), le magasin
+ *  peut porter la forme brute — comparer brut ne serait jamais égal. */
+function lohnTeilWieGelesen(sd) {
+  if (letzteLohnsaetze === null || typeof letzteLohnsaetze !== "object") return false;
+  const blob = ohneLohnTeil(sd || {});
+  const jetzt = lohnTeil(normSd(sd || {})), gelesen = lohnTeil(normSd(verschmelzen(blob, letzteLohnsaetze)));
+  return LOHN_FELDER.every((f) => stabil(jetzt[f] ?? null) === stabil(gelesen[f] ?? null));
+}
+function stabil(v) {
+  if (Array.isArray(v)) return "[" + v.map(stabil).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + stabil(v[k])).join(",") + "}";
+  return JSON.stringify(v === undefined ? null : v);
 }
 
 /** `true` : la clef de paie part (garde-fou ②). `false` : elle n'est pas
