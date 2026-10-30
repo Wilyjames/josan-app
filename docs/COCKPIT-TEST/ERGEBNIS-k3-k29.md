@@ -12,13 +12,13 @@ Ergebnis: GRÜN (Bank grün und am Schirm grün in 390 und 1280 px), ROT, FRAGE 
 | Punkt | Rolle | Bildschirm | Handlung | Erwartet | Ergebnis | Befund | Fix-Zweig | Lücke |
 |---|---|---|---|---|---|---|---|---|
 | K29.1 | Einsatzleiter | Wochenplan (`plan`) | Auftrag, Zeiten, Treffpunkt, Team festlegen | Schicht trägt Datum, Uhrzeit, Baustelle, Treffpunkt, Funktion | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
-| K29.2 | Einsatzleiter | Wochenplan / Personalakte | Voraussetzungen der Personen prüfen | Fehlender Nachweis ist nicht « gedeckt » | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
+| K29.2 | Einsatzleiter | Wochenplan / Personalakte | Voraussetzungen der Personen prüfen | Fehlender Nachweis ist nicht « gedeckt » | GRÜN | Bank grün; **am Schirm schreibend gespielt** (EL, KW 49, Kasten TEST-COCKPIT K29, HELFER): die App lehnt eine Person ohne Pflichtunterlagen ab (« kann nicht eingeplant werden — … (fehlt) ») und speichert sie nicht |  |  |
 | K29.3 | Material | Material (`material`, `matverfolgung`) | Material vorbereiten | Material-Rolle und EL haben den Schirm | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
 | K29.4 | Fuhrpark | Fahrzeuge / Zuordnung (`fzzuord`) | Fahrzeug vorbereiten | Fuhrpark und EL haben die Zuordnung | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
 | K29.5 | Fahrgemeinschaft | Fahrgemeinschaft | Fahrt vorbereiten | Schirm erreichbar | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
 | K29.6 | Unterkunft | Unterkunft | Unterkunft vorbereiten | Schirm erreichbar | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
-| K29.7 | Mitarbeiter → EL | MA-App Plan → Bestätigungen (`unbest`) | Planstand bestätigen | bestätigt = grün, an den Planstand gebunden; EL sieht den Stand | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
-| K29.8 | Mitarbeiter | MA-App Plan | nach relevanter Änderung erneut bestätigen | alte Bestätigung → « geändert » | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
+| K29.7 | Mitarbeiter → EL | MA-App Plan → Bestätigungen (`unbest`) | Planstand bestätigen | bestätigt = grün, an den Planstand gebunden; EL sieht den Stand | offen | Bank grün; Schirm lesend grün (390/1280). Schreibende Kette (MA bestätigt / Treffpunkt geändert / Absage / Ersatz) wartet auf ein einplanbares MA-Testkonto: FRAGE an den Deploy #43 6526492196 |  |  |
+| K29.8 | Mitarbeiter | MA-App Plan | nach relevanter Änderung erneut bestätigen | alte Bestätigung → « geändert » | offen | Bank grün; Schirm lesend grün (390/1280). Schreibende Kette (MA bestätigt / Treffpunkt geändert / Absage / Ersatz) wartet auf ein einplanbares MA-Testkonto: FRAGE an den Deploy #43 6526492196 |  |  |
 | K29.9 | Mitarbeiter | MA-App Plan / Profil | Unterlagen lesen | MA sieht Einsatz und Unterlagen | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
 | K29.10 | Mitarbeiter / Sakra | MA-App Heute / Durchführung | Anwesenheit erfassen | Befund hat eine Quelle; Plan ohne Bestätigungsschritt ist kein Ist | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
 | K29.11 | Teamleiter / EL | Durchführung | tatsächliche Durchführung erfassen | Abweichung Soll/Ist sichtbar | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
@@ -32,10 +32,10 @@ Ergebnis: GRÜN (Bank grün und am Schirm grün in 390 und 1280 px), ROT, FRAGE 
 
 | Punkt | Rolle | Bildschirm | Handlung | Erwartet | Ergebnis | Befund | Fix-Zweig | Lücke |
 |---|---|---|---|---|---|---|---|---|
-| K29.15 | Mitarbeiter | MA-App Plan | Schicht absagen | nur mit Grund | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
+| K29.15 | Mitarbeiter | MA-App Plan | Schicht absagen | nur mit Grund | offen | Bank grün; Schirm lesend grün (390/1280). Schreibende Kette (MA bestätigt / Treffpunkt geändert / Absage / Ersatz) wartet auf ein einplanbares MA-Testkonto: FRAGE an den Deploy #43 6526492196 |  |  |
 | K29.16 | Einsatzleiter | Bestätigungen (`unbest`) | Vorgang erhalten, Grund klären | abgelehnt = rot, Grund sichtbar | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
 | K29.17 | Einsatzleiter | Wochenplan / Anträge / Abwesenheiten | Ersatz suchen, Plan anpassen | Schirme bei der EL | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
-| K29.18 | Ersatz-MA → EL | MA-App / Bestätigungen | Bestätigung neu | Ersatz ist offen, nicht grün | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
+| K29.18 | Ersatz-MA → EL | MA-App / Bestätigungen | Bestätigung neu | Ersatz ist offen, nicht grün | offen | Bank grün; Schirm lesend grün (390/1280). Schreibende Kette (MA bestätigt / Treffpunkt geändert / Absage / Ersatz) wartet auf ein einplanbares MA-Testkonto: FRAGE an den Deploy #43 6526492196 |  |  |
 | K29.19 | Einsatzleiter | Fahrgemeinschaft / Unterkunft / Fahrzeug | Ressourcen erneut betrachten | Schirme bei der EL | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
 | K29.20 | Lohn | Lohn-Monat / Durchführung | abweichenden Zeitbefund einordnen | Korrektur nur mit Kategorie und Text | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
 | K29.21 | Material | Materialverfolgung | gebuchte Bewegungen bleiben | Storno widerruft nur die Reservierung | GRÜN | Bank grün; Schirm Staging 30.10. 15:0xZ grün in 390 und 1280 px (`spielen.mjs`, 62/62), lesend |  |  |
@@ -57,3 +57,4 @@ Ergebnis: GRÜN (Bank grün und am Schirm grün in 390 und 1280 px), ROT, FRAGE 
 
 ## Stand
 - 15:10Z: Bank 28/28 + K29.29 (rot auf r363). Schirm 62/62 grün (alle Schritte, beide Breiten). K29.29 ROT bis zum Nachspiel auf Staging. Schreibende Ketten (K29.8, K29.21 mit TEST-COCKPIT-Schicht) folgen; K3-COCKPIT-03-04 übernimmt sie für K0304.8/.19/.20.
+- 15:40Z: K29.2 schreibend am Schirm grün. K29.7/.8/.15/.18 zurück auf offen: Das Testkonto `p-rolle-mitarbeiter` ist mangels Pflichtunterlagen nicht einplanbar (richtiges Verhalten). FRAGE an den Deploy. K29.29 hat K3-GRÜN (PRÜFER-D), Weg (a) mit Basis `5c04500b7`.
