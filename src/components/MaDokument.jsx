@@ -127,7 +127,7 @@ export default function MaDokument({
     [alle, dokument, ein]);
   // Le gabarit se RECONSTRUIT par le modèle du document (`gabarite.js`) : un
   // champ `dokument.gabarit` n'existe sur aucun document rangé.
-  const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]); const eigeneGesten = useMemo(() => new Map(), []);   // K3-LN-MITTEL (Audit 13-M3) : une Kennung par geste (document, zone, trait), la même au double toucher et au nouvel essai
+  const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]); const unterschriftKennungen = useMemo(() => new Map(), []);   // K3-LN-MITTEL (Audit 13-M3) : une Kennung par geste (document, zone, trait), la même au double toucher et au nouvel essai
   // Les Schichten du document : c'est sur elles que se juge la zone d'une SA
   // ou d'une Sakra (Wortlaut 245 : le nom EFFECTIF de la ligne). `null` quand
   // le plan n'a pas été lu — et une zone de fonction se refuse alors, elle ne
@@ -377,7 +377,7 @@ export default function MaDokument({
         if (r.refus) return r;
         return { ausstehend: true, lokal: true, geste: r.geste, wiederholung: r.wiederholung === true };
       }
-      const { ereignisId, zeit } = eigeneGesteKennung(eigeneGesten, { dokId, zone, bild });   // Audit 13-M3 : même Kennung au double toucher et au nouvel essai
+      const { ereignisId, zeit } = eigeneGesteKennung(unterschriftKennungen, { dokId, zone, bild });   // Audit 13-M3 : même Kennung au double toucher et au nouvel essai
       const r = await dokumentAblage.unterschreiben(dokId, gabarit, {
         zone, bild, person, kundenName, einsaetze: einsaetze || [], ereignisId, zeit, });
       frisch();

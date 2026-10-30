@@ -27,16 +27,20 @@ describe("Audit 13-M3 — une Kennung par geste de signature propre", () => {
     expect(d.ereignisId).not.toBe(a.ereignisId);
   });
 
-  it("le chemin en ligne de MaDokument passe la Kennung et l'heure du geste à la porte", () => {
+  it("le chemin en ligne de MaDokument passe la Kennung et l'heure du geste à la porte", async () => {
     const SRC = fs.readFileSync(path.resolve(process.cwd(), "src/components/MaDokument.jsx"), "utf8");
-    expect(SRC).toContain("const { ereignisId, zeit } = eigeneGesteKennung(eigeneGesten, { dokId, zone, bild });");
+    expect(SRC).toContain("const { ereignisId, zeit } = eigeneGesteKennung(unterschriftKennungen, { dokId, zone, bild });");
     expect(SRC).toContain("zone, bild, person, kundenName, einsaetze: einsaetze || [], ereignisId, zeit, });");
     // la mémoire vit avant les retours anticipés (règle des hooks) et une seule fois par écran
     const zeilen = SRC.split("\n");
-    const merk = zeilen.findIndex((l) => l.includes("const eigeneGesten = useMemo(() => new Map(), [])"));
-    const ersteRueckkehr = zeilen.findIndex((l) => /^  if \(.*\) return/.test(l));
+    const merk = zeilen.findIndex((l) => l.includes("const unterschriftKennungen = useMemo(() => new Map(), [])"));
+    const ersteRueckkehr = zeilen.findIndex((l) => /^ {2}if \(.*\) return/.test(l));
     expect(merk).toBeGreaterThan(0);
     expect(merk).toBeLessThan(ersteRueckkehr);
-    expect(zeilen.length).toBe(509);   // 508 lignes + fin : zeilenneutral (MaDokument est cité par LAUF-4)
+    expect(zeilen.length).toBe(509);
+    // le fichier se compile (une constante redéclarée ne se voit pas à la lecture du texte)
+    // (mesuré : la première version de ce correctif redéclarait `eigeneGesten`, et ce banc-ci restait vert)
+    const { transformWithOxc } = await import("vite");
+    await expect(transformWithOxc(SRC, "MaDokument.jsx", { lang: "jsx" })).resolves.toBeTruthy();   // 508 lignes + fin : zeilenneutral (MaDokument est cité par LAUF-4)
   });
 });
