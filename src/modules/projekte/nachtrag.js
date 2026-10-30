@@ -157,6 +157,10 @@ export const NACHTRAG_UEBERGANG = {
 };
 /** QCM A5.b — ni recette ni demande : refusé, ou accordé puis annulé. */
 export const nachtragZaehltNicht = (n) => !!n && (n.status === "abgelehnt" || n.status === "storniert");
+/** QCM A5 — les statuts qui tiennent le projet (accordé, facturé) : il ne se supprime pas tant qu'il en a. */
+export const NACHTRAG_HAELT_PROJEKT = Object.freeze(["genehmigt", "abgerechnet"]);
+export const nachtragHaeltText = (n) => `Das Projekt hat ${n} genehmigte oder abgerechnete(n) Nachtrag/Nachträge. `
+  + "Erst stornieren, dann löschen.";
 
 /** null = le pas est permis, sinon le refus. */
 export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {

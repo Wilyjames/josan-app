@@ -18,14 +18,14 @@ import { tt } from "../../../i18n.js";
 import { euro, prozent, stunden, clean } from "../../../lib/format.js";
 import { FUNKTIONEN, weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { projekteRepository, PROJEKTE_QK, NACHTRAG_HAELT_PROJEKT, nachtragHaeltText } from "../repository.js";
+import { projekteRepository, PROJEKTE_QK } from "../repository.js";
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
 } from "../logic.js"; import { zahlDe } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
+import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen, NACHTRAG_HAELT_PROJEKT, nachtragHaeltText } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
@@ -326,10 +326,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
    *  indépendamment de la Maßnahme qui le regroupe — c'est la leçon du n°121,
    *  où confondre les deux aurait détruit ce que personne n'avait demandé. */
   const projektLoeschen = async () => {
-    const nomme = projekt.titel || projekt.pnr || projekt.id;
-    // QCM A5 : un avenant accordé ou facturé tient le projet (le repository et le serveur refusent aussi).
-    const halten = projektNachtraege.filter((n) => NACHTRAG_HAELT_PROJEKT.includes(n.status)).length;
-    if (halten) { toast && toast(tt(nachtragHaeltText(halten)), "err"); return; }
+    const nomme = projekt.titel || projekt.pnr || projekt.id; const halten = projektNachtraege.filter((n) => NACHTRAG_HAELT_PROJEKT.includes(n.status)).length; if (halten) { toast && toast(tt(nachtragHaeltText(halten)), "err"); return; }   // QCM A5 : l'accordé tient le projet (repository et serveur refusent aussi)
     const a = await frage({
       titel: tt("Projekt wirklich löschen?"), text: nomme, gefahr: true,
       // 04.09.2026, règle (1) de Wilfrid · audit A2-37 : « le plus proche de
@@ -367,18 +364,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     // vérifie le droit, le circuit, et dit ce que le pas entraîne.
     // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
     // lui ; le message revient par le `catch` et s'affiche tel quel.
-    let notiz = (entscheidGrund[n.id] || "").trim();
-    // QCM A5.b : stornieren statt löschen — mit Pflicht-Grund, im Verlauf.
-    if (status === "storniert") {
-      const a = await frage({
-        titel: tt("Nachtrag stornieren?"), text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`,
-        details: tt("Der Betrag zählt danach nicht mehr zum Erlös. Der Nachtrag bleibt mit Grund im Verlauf sichtbar."),
-        gefahr: true, okLabel: tt("stornieren"),
-        eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, platzhalter: tt("z. B. Kunde hat zurückgezogen") },
-      });
-      if (!a || !a.ok) return;
-      notiz = clean(a.text);
-    }
+    let notiz = (entscheidGrund[n.id] || "").trim(); if (status === "storniert") { const a = await frage({ titel: tt("Nachtrag stornieren?"), text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`, details: tt("Der Betrag zählt danach nicht mehr zum Erlös. Der Nachtrag bleibt mit Grund im Verlauf sichtbar."), gefahr: true, okLabel: tt("stornieren"), eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, platzhalter: tt("z. B. Kunde hat zurückgezogen") } }); if (!a || !a.ok) return; notiz = clean(a.text); }   // QCM A5.b : stornieren statt löschen, Pflicht-Grund
     // ============================================================
     //  04.09.2026 — DÉCISION DE LA SESSION (audit §F) : les décisions non
     //  destructrices mais IMPORTANTES, prises d'un clic direct avec motif,

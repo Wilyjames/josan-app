@@ -25,11 +25,7 @@ import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP,
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { nachtragUebergangFehler } from "./nachtrag.js";
-/** QCM A5 — les statuts qui tiennent le projet (accordé, facturé). */
-export const NACHTRAG_HAELT_PROJEKT = Object.freeze(["genehmigt", "abgerechnet"]);
-export const nachtragHaeltText = (n) => `Das Projekt hat ${n} genehmigte oder abgerechnete(n) Nachtrag/Nachträge. `
-  + "Erst stornieren, dann löschen.";
+import { nachtragUebergangFehler, NACHTRAG_HAELT_PROJEKT, nachtragHaeltText } from "./nachtrag.js";
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];
@@ -426,22 +422,7 @@ const _projekteRepositoryRoh = {
    *  ============================================================ */
   async loeschen(id, akteur, grund) {
     if (!clean(grund)) throw new Error("Grund angeben — die Löschung wird protokolliert");
-    // QCM A5 (30.10.2026, Inhaber, b) : « Bloquer la suppression tant qu'il y a
-    // des avenants approuvés (corbeille) et vérifier l'approbation côté
-    // serveur ». Un avenant accordé ou facturé tient le projet : on le
-    // storniert d'abord (A5.b). Les Nachträge partent AVANT le projet : si le
-    // serveur refuse (migration 20261031141700), le projet reste entier.
-    // Ce qui part passe par le Papierkorb (Listen-Wache, même migration).
-    let weg = 0;
-    await sSeriell(NACHTRAG_KEY, async () => {
-      const alle = await sGet(NACHTRAG_KEY, []);
-      const halten = alle.filter((n) => n && n.projektId === id && NACHTRAG_HAELT_PROJEKT.includes(n.status));
-      if (halten.length) throw new Error(nachtragHaeltText(halten.length));
-      const gehen = alle.filter((n) => n && n.projektId === id);
-      weg = gehen.length;
-      if (weg) await sSet(NACHTRAG_KEY, alle.filter((n) => !n || n.projektId !== id),
-        { entfernen: gehen.map((n) => n.id).filter(Boolean), grund: clean(grund) });
-    });
+    { const halten = (await sGet(NACHTRAG_KEY, [])).filter((n) => n && n.projektId === id && NACHTRAG_HAELT_PROJEKT.includes(n.status)); if (halten.length) throw new Error(nachtragHaeltText(halten.length)); }   // QCM A5 (Inhaber 30.10, b) : un avenant genehmigt/abgerechnet tient le projet — refusé ici et au serveur (20261031141700) ; ce qui part passe par le Papierkorb (Listen-Wache)
     let titel = "";
     let schonWeg = false;
     await sSeriell(PROJEKTE_KEY, async () => {
@@ -458,6 +439,12 @@ const _projekteRepositoryRoh = {
       await sSet(PROJEKTE_KEY, alle.filter((x) => x.id !== id), { entfernen: [id], grund: clean(grund) });
     });
     if (schonWeg) return;
+    let weg = 0;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      const bleiben = alle.filter((n) => !n || n.projektId !== id); weg = alle.length - bleiben.length;
+      if (weg) await sSet(NACHTRAG_KEY, bleiben, { entfernen: alle.filter((n) => n && n.projektId === id).map((n) => n.id).filter(Boolean), grund: clean(grund) });
+    });
     await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
       grund: clean(grund), ref: { projektId: id }, vorher: titel,
       details: { nachtraege: weg } });
@@ -665,9 +652,7 @@ const _projekteRepositoryRoh = {
       if (i < 0) throw new Error("Nachtrag nicht gefunden");
       const alt = alle[i].status;
       const fehler = nachtragUebergangFehler(alt, status, { istGf });
-      if (fehler) throw new Error(fehler);
-      // QCM A5.b : l'annulation d'un avenant accordé est TRACÉE — sans motif, pas d'annulation.
-      if (status === "storniert" && !clean(notiz)) throw new Error("Grund angeben — die Stornierung wird protokolliert");
+      if (fehler) throw new Error(fehler); if (status === "storniert" && !clean(notiz)) throw new Error("Grund angeben — die Stornierung wird protokolliert");   // QCM A5.b : l'annulation tracée exige son motif
       n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(),
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString() }] };
       alle[i] = n;

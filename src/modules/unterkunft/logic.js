@@ -601,6 +601,10 @@ export function vertragKostenImMonat(v, monat) {
   return R2(tagesKosten(v, tageImMonat(monat)) * tage);
 }
 
+/** A6 + K17.8 — l'échéance d'un contrat pour le plan de paiement : la même règle que le Soll ; avant MIETE_ANTEILIG_AB, comme avant. */
+export const planSollImMonat = (v, monat) => (String(monat).slice(0, 7) >= MIETE_ANTEILIG_AB
+  ? vertragKostenImMonat(v, monat) : (+(v && v.betrag) || 0) + (+(v && v.nebenkosten) || 0));
+
 /** A6 — le Soll d'un mois d'une maison, jour par jour : chaque jour paie le contrat
  *  ACTIF ce jour-là (`vertragAktivAm`, la même porte qu'avant). `tage` = jours couverts. */
 export function anteiligeMonatsKosten(u, vertraege = [], monat) {
