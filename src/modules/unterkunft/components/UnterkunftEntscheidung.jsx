@@ -221,9 +221,9 @@ export default function UnterkunftEntscheidung({
   // porte (torWache) refusait au clic. Le geste s'efface pour qui n'a pas le
   // droit, comme dans les trois onglets voisins. Sans profil (banc, appel
   // hors session) rien n'est jugé — même règle que la porte.
-  drole = null,
+  drole = null, schreibRechte = null,
 }) {
-  const darfIchSchreiben = drole == null || darfSchreiben("unterkunft", drole);
+  const darfIchSchreiben = drole == null || darfSchreiben("unterkunft", drole, schreibRechte);
   const [rueckblicke, setRueckblicke] = useState({});
   const [filter, setFilter] = useState("alle");
   const [neu, setNeu] = useState({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });

@@ -56,7 +56,9 @@ import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx"; import { baus
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
-  kraftstoffStamm = null }) {
+  kraftstoffStamm = null,
+  // K3-FIX-WAECHTER-SERVER (Audit 08-B8) : la surcharge des Stammdaten, transmise à TOUS les onglets
+  schreibRechte = null }) {
   // DÉCISION 51 du 01.10.2026 — L'ATTERRISSAGE SE FAIT SUR LA DÉCISION.
   // C'est le premier onglet, c'est l'objet du module, et l'Übersicht se
   // rejoint d'un clic. Une ligne, et le retour en arrière est la même ligne.
@@ -321,7 +323,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
              tableau vide : sinon la reevaluation dirait « la maison a disparu »
              alors qu elle n a rien lu. */
           zuordnungen={qZ.isSuccess ? zuordnungen : null}
-          kraftstoffWerte={kraftstoffWerte} drole={drole} />}
+          kraftstoffWerte={kraftstoffWerte} drole={drole} schreibRechte={schreibRechte} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen} sucheAufgaben={sucheSichtbarFuer(drole) && qEnt.isSuccess && Array.isArray(qEnt.data) ? planFreigaben({ entscheidungen: qEnt.data, tt, ortVon: (e) => ortDesDossiers(e, { faelle, baustellenAdr }) }).aufgaben : []}
@@ -336,27 +338,27 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
              qui parle (Verlauf) et sous quel rôle (garde de la porte), et
              le toast dit ce qui vient de se passer — les trois mêmes props
              que les trois autres vues reçoivent déjà. */
-          toast={toast} akteur={akteur} drole={drole}
+          toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte}
           oeffneHaus={oeffneHaus} />}
       {alleGeladen && seg === "haeuser" &&
         <UnterkunftHaeuser unterkuenfte={unterkuenfte} zuordnungen={zuordnungen} vertraege={vertraege}
           zahlungen={zahlungen}
           mitarbeiter={mitarbeiter} baustellen={baustellen} baustellenAdr={baustellenAdr}
-          toast={toast} akteur={akteur} drole={drole}
+          toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte}
           fokusHaus={fokusHaus} fokusLoeschen={() => setFokusHaus(null)} zuVertraegen={() => setSeg("vertraege")} />}
       {alleGeladen && seg === "zuordnungen" &&
         <UnterkunftZuordnungen unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           baustellen={baustellen} baustellenAdr={baustellenAdr} planEintraege={planEintraege}
           /* 04.09.2026, ronde ABC : la vue « beendete » et sa réouverture
              lisent la même matrice que les deux autres écrans. */
-          regeln={regeln} toast={toast} akteur={akteur} drole={drole} />}
+          regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
       {alleGeladen && seg === "vertraege" &&
         <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege}
           zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}
           /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du
              versé, suppression d'une échéance, réouverture d'un contrat)
              consultent la même matrice que l'écran des maisons. */
-          drole={drole} />}
+          drole={drole} schreibRechte={schreibRechte} />}
     </div>
   );
 }

@@ -178,7 +178,7 @@ const STATUS_FARBE = { Aktiv: "green", Voll: "blue", "Nicht verfügbar": "amber"
 
 export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   zahlungen = [], vertraege = [], mitarbeiter = [], baustellen = [], baustellenAdr = {}, toast,
-  akteur = "Verwaltung", drole = "verwaltung",
+  akteur = "Verwaltung", drole = "verwaltung", schreibRechte = null,
   // 04.09.2026, audit C-10 — la maison qu'une alerte de l'Übersicht a
   // désignée. C'est un FOCUS, pas un filtre de recherche : il s'annonce en
   // toutes lettres et se lève d'un clic, sinon on croit la liste vidée.
@@ -210,7 +210,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   //  elle dit non. LA LECTURE NE CHANGE PAS — la maison, ses occupants et
   //  son etat de paiement restent lisibles pour qui a le menu.
   // ============================================================
-  const darfIchSchreiben = darfSchreiben("unterkunft", drole);
+  const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
   // Wortlaut 47.6 : la distance se CALCULE (géocodage + route) — le champ
   // reste éditable, le calcul est une offre, pas une vérité imposée.
   // ============================================================

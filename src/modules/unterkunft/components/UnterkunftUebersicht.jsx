@@ -9,7 +9,7 @@
 //  ils se remplacent, ne s'empilent jamais (règle 19).
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
+import { tt } from "../../../i18n.js"; import { darfSchreiben } from "../../../lib/roles.js"; import { SucheAufgabenTafel } from "./UnterkunftSucheAufgaben.jsx";
 // 04.09.2026 (formatage) — `prozent` existait et cet écran ne l'appelait pas :
 // il écrivait « 7.14 % genutzt », un point là où toute la maison met une
 // virgule. `C` remplace les six couleurs posées en dur dans le JSX (dont un
@@ -138,7 +138,9 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   // savoir QUI parle (Verlauf) et sous quel rôle (garde de la porte) ; le
   // toast dit ce qui s'est passé. Sans ces trois-là, le panneau ne serait
   // qu'une lecture de plus.
-  toast = null, akteur = "Unterkunft", drole = "unterkunft" }) {
+  toast = null, akteur = "Unterkunft", drole = "unterkunft", schreibRechte = null }) {
+  // K3-FIX-WAECHTER-SERVER (Audit 08-B7) : « Noch aktuell » écrit — seulement pour qui écrit l'Unterkunft
+  const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
   /** La ligne d'alerte devient une porte — seulement si elle porte un id
    *  et si quelqu'un sait l'ouvrir. Sans les deux, elle reste du texte :
    *  un `role="button"` qui ne fait rien est pire que pas de bouton. */
@@ -764,10 +766,12 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                     <span className="mono b">{z.faellig
                       ? `${tt("seit")} ${z.faelligAm}`
                       : `${tt("in")} ${z.tageBisFaellig} ${tt("Tagen")}`}</span>
-                    <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
-                      disabled={nachfassLaeuft === z.belegungId}
-                      onClick={() => nachfassen(u.id, z)}>
-                      ⏰ {tt("Noch aktuell")}</button>
+                    {darfIchSchreiben
+                      ? <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
+                          disabled={nachfassLaeuft === z.belegungId}
+                          onClick={() => nachfassen(u.id, z)}>
+                          ⏰ {tt("Noch aktuell")}</button>
+                      : null /* le statut reste dit par la pastille de gauche */}
                   </div>))}
                 {lage.stumm.length > 0 &&
                   <div className="drow nachfass">
