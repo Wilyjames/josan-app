@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T22:42:34.313Z",
+ "erzeugtAm": "2026-10-30T22:54:15.939Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7416
+   "gestes": 7427
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 3162,
+  "liens": 3174,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7416,
-  "gestesPorteurs": 5502,
-  "liensOuverts": 3162,
+  "gestes": 7427,
+  "gestesPorteurs": 5513,
+  "liensOuverts": 3174,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 532,
+  "portesEcriture": 534,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13483,
+  "lectures": 13500,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -1564,6 +1564,32 @@
       "lien:anschlaegeRepository.migriereVomLegacy>lokal:verlauf:offen",
       "lien:anschlaegeRepository.migriereVomLegacy>tabelle:event_log",
       "lien:anschlaegeRepository.migriereVomLegacy>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
      ]
     },
     {
@@ -3549,6 +3575,19 @@
      ]
     },
     {
+     "id": "2026-11-26|lohn|ohne-grund|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|lohn|ohne-grund|azkKorrekturRepository.korrigieren#kontrolle",
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
@@ -3732,6 +3771,32 @@
       "lien:lohnExportRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnExportRepository.hinterlegen>tabelle:event_log",
       "lien:lohnExportRepository.hinterlegen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|passage|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|passage|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
      ]
     },
     {
@@ -5630,6 +5695,32 @@
       "lien:projekteRepository.nachtragStatus>tabelle:event_log",
       "lien:projekteRepository.nachtragStatus>tabelle:notifications",
       "lien:projekteRepository.nachtragStatus>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
      ]
     },
     {
@@ -11481,6 +11572,18 @@
     "auditMappeRepository.anlegen>lokal:verlauf:offen",
     "auditMappeRepository.anlegen>tabelle:event_log",
     "auditMappeRepository.anlegen>tabelle:papierkorb",
+    "azkEinstellungenRepository.setzen>kv:state:eventlog",
+    "azkEinstellungenRepository.setzen>kv:state:notifv2",
+    "azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+    "azkEinstellungenRepository.setzen>tabelle:event_log",
+    "azkEinstellungenRepository.setzen>tabelle:notifications",
+    "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+    "azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
     "azkKorrekturRepository.korrigieren>kv:state:eventlog",
     "azkKorrekturRepository.korrigieren>kv:state:notifv2",
     "azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -53959,6 +54062,32 @@
      ]
     },
     {
+     "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|monat-zu|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-03|lohn|monat-zu|azkKorrekturRepository.korrigieren#kontrolle",
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
@@ -54529,6 +54658,32 @@
       "lien:abschlussRepository.schliessen>tabelle:event_log",
       "lien:abschlussRepository.schliessen>tabelle:notifications",
       "lien:abschlussRepository.schliessen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|recht-entzogen|azkEinstellungenRepository.setzen#kontrolle",
+     "tor": "azkEinstellungenRepository.setzen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.setzen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.setzen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.setzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|recht-entzogen|azkEinstellungenRepository.zuruecknehmen#kontrolle",
+     "tor": "azkEinstellungenRepository.zuruecknehmen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+      "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+      "lien:azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb"
      ]
     },
     {
@@ -58081,6 +58236,18 @@
     "aktenRepository.setzen>tabelle:event_log",
     "aktenRepository.setzen>tabelle:papierkorb",
     "anschlaegeRepository.alsGelesen>kv:state:anschlag_lesungen",
+    "azkEinstellungenRepository.setzen>kv:state:eventlog",
+    "azkEinstellungenRepository.setzen>kv:state:notifv2",
+    "azkEinstellungenRepository.setzen>lokal:verlauf:offen",
+    "azkEinstellungenRepository.setzen>tabelle:event_log",
+    "azkEinstellungenRepository.setzen>tabelle:notifications",
+    "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
+    "azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
     "azkKorrekturRepository.korrigieren>kv:state:eventlog",
     "azkKorrekturRepository.korrigieren>kv:state:notifv2",
     "azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -90737,6 +90904,10 @@
     "auditMappeRepository.zurueckziehen>tabelle:papierkorb",
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:papierkorb",
+    "azkEinstellungenRepository.setzen>tabelle:event_log",
+    "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
     "azkKorrekturRepository.korrigieren>tabelle:event_log",
     "azkKorrekturRepository.korrigieren>tabelle:papierkorb",
     "azkKorrekturRepository.zuruecknehmen>tabelle:event_log",
@@ -91773,6 +91944,10 @@
     "auditMappeRepository.zurueckziehen>tabelle:papierkorb",
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:event_log",
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:papierkorb",
+    "azkEinstellungenRepository.setzen>tabelle:event_log",
+    "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
+    "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
     "azkKorrekturRepository.korrigieren>tabelle:event_log",
     "azkKorrekturRepository.korrigieren>tabelle:papierkorb",
     "azkKorrekturRepository.zuruecknehmen>tabelle:event_log",
