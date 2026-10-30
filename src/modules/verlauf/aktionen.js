@@ -166,7 +166,7 @@ export const AKTION_LABEL = {
   ausgangsdokument_gesendet: "Ausgangsdokument versendet",
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
   // 30.09.2026 · Wortlaut 260 — une zone signée dans l'app, par sa personne.
-  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben",
+  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben", ausgangsdokument_unterschrift_nicht_uebernommen: "Unterschrift vom Server nicht übernommen",
   // 30.09.2026 · Wortlaut 263 — LE LN DIGITAL : la correction à la main du
   // Leistungsnachweis-Manager (②) et le retour du LN signé chez lui (⑥).
   ausgangsdokument_korrigiert: "Leistungsnachweis von Hand korrigiert",
