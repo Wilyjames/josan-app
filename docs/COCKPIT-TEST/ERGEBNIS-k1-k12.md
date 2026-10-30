@@ -19,7 +19,7 @@ Ein einziger Aushang, Titel „TEST-COCKPIT K12 Aushang Lesestand (K12.11/K12.12
 | 5 | `p-rolle-teamleiter`, 1280 | ✎: Text auf „… Fassung 2 (Text geändert) …“, Grund „TEST-COCKPIT K12.12 Textänderung“, „Änderung speichern“ | „✎ Geändert am 30.10.2026 · p-rolle-teamleiter@… · TEST-COCKPIT K12.12 Textänderung · **1 · Bitte erneut lesen**“, Bilanz „**0/136 gelesen**“, „Die Lesebestätigungen bleiben erhalten.“ |
 | 6 | `p-rolle-teamleiter`, 1280 (neue Anmeldung) | Karte lesen | Wie Schritt 5, also gespeichert: 0/136, „1 · Bitte erneut lesen“ (die alte Unterschrift ist noch da, sie zählt nur nicht mehr) |
 | 7 | `p-rolle-mitarbeiter`, 390 (neue Anmeldung) | Chat › Schwarzes Brett | Text Fassung 2, „✎ Geändert am 30.10.2026 · … · ✎ **BITTE ERNEUT LESEN**“, der Knopf „gelesen & verstanden ✓“ ist wieder da |
-| 8 | `p-rolle-chefin`, 1280 | Verlauf | Zeile „📌 Schwarzes Brett · Aushang geändert · P Rolle Teamleiter · Teamleiter · 30.10.2026, 20:58“, Grund „💬 TEST-COCKPIT K12.12 Textänderung“ |
+| 8 | `p-rolle-chefin`, 1280 | Verlauf | Zeile „📌 Schwarzes Brett · Aushang geändert · P Rolle Teamleiter · Teamleiter · 30.10.2026, 20:58“ (Ortszeit = 19:58Z), Grund „💬 TEST-COCKPIT K12.12 Textänderung“ |
 
 Fotos `k12-*.png` liegen im Scratchpad und kommen nicht ins Repo.
 
@@ -53,4 +53,4 @@ Fotos `k12-*.png` liegen im Scratchpad und kommen nicht ins Repo.
 
 ## Stand
 
-- 30.10.2026 ~21:05Z: **18 Punkte · GRÜN 16 · ROT 1 (K12.15b, Fix wartet auf Deploy) · FRAGE 1 (K12.8b ✓ QCM a, LOS-T1) · offen 0.** K12.11/K12.12 mit einem einzigen Aushang „TEST-COCKPIT …“ am Schirm gespielt, nichts gelöscht.
+- 30.10.2026 ~20:00Z: **18 Punkte · GRÜN 16 · ROT 1 (K12.15b, Fix wartet auf Deploy) · FRAGE 1 (K12.8b ✓ QCM a, LOS-T1) · offen 0.** K12.11/K12.12 mit einem einzigen Aushang „TEST-COCKPIT …“ am Schirm gespielt, nichts gelöscht.
