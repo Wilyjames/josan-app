@@ -59,6 +59,12 @@ const FAELLE = [
     meins: (w, i) => ({ ...w, zuordnungen: setze(w.zuordnungen, e("z1", { bett: i })) }),
     fremd: (w, i) => ({ ...w, zuordnungen: setze(w.zuordnungen, e("z2", { bett: 100 + i })) }),
     gleich: (w) => ({ ...w, zuordnungen: setze(w.zuordnungen, e("z1", { bett: -1 })) }) },
+  ...[["state:unterkunft_vertraege", "vertraege"], ["state:unterkunft_zahlungen", "zahlungen"]].map(([key, p]) => ({
+    key, d: "unterkunft",
+    start: { [p]: [e("x1"), e("x2")] },
+    meins: (w, i) => ({ ...w, [p]: setze(w[p], e("x1", { betrag: i })) }),
+    fremd: (w, i) => ({ ...w, [p]: setze(w[p], e("x2", { betrag: 100 + i })) }),
+    gleich: (w) => ({ ...w, [p]: setze(w[p], e("x1", { betrag: -1 })) }) })),
   { key: "state:conf2", d: "bestaetigung",
     start: { "26.10_Anna": { ts: "t0", schichten: {} }, "26.10_Bert": { ts: "t0", schichten: {} } },
     meins: (w, i) => ({ ...w, "26.10_Anna": { ts: "m" + i, schichten: { b0: { st: "bestaetigt" } } } }),
@@ -180,7 +186,7 @@ describe("K3-KOLL-REST · Schreiben je Eintrag", () => {
       expect(err && err.kollision, f.key + " " + String(err)).toBe(true);
       expect(tuer()).toEqual([]);
     }
-  });
+  }, 120000);
 
   it("⑤ LAST : 8 Gesten je Schlüssel mit fremder Schreibung dazwischen — Kollisionen und ganze Schreibungen, ohne / mit Schalter", async () => {
     const N = 8;

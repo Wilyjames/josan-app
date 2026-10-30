@@ -2536,6 +2536,11 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031099650": [
+      "koerper:kv_eintraege_setzen(p_key text, p_aenderungen jsonb, p_version bigint)",
+      "koerper:kv_eintrag_cas_modus(p_key text)",
+      "koerper:kv_eintrag_spec(p_key text)"
     ]
   }
 }
