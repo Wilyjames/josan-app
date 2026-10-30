@@ -269,7 +269,7 @@ export const ZUSATZ_BACKUP_KEYS = [
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
   // 22.10.2026 — ISTZEITEN, sœurs de lohnklaerung : corrections AZK (ordre 1, 23 h) et Sonderfälle du plancher 8 h (volet 4, 15 h 05) — perdues à la restauration, des soldes AZK et des paies se réécriraient en silence.
-  "state:azkkorrektur", "state:lohnsonderfall",
+  "state:azkkorrektur", "state:lohnsonderfall", "state:azkeinstellungen",   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen) — perdus, les soldes changeraient
   "state:fahrgemeinschaft", "state:unterkunft", "state:distanzmatrix", "state:bareme", "state:steuerfaelle",
   // Konzept 07.08 : les quatre clés sœurs du module Unterkunft…
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",

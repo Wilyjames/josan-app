@@ -249,6 +249,9 @@ export const AKTION_LABEL = {
   // Lohnmanager a ses deux codes — poser et reprendre se lisent sous leur nom.
   azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
   azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
+  // 30.10.2026 · K1-AZK : les réglages de l'AZK (« gültig ab », append-only — lohn/azkEinstellungen.js).
+  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert",
+  azk_einstellung_zurueckgenommen: "AZK-Einstellung zurückgenommen",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
   // 25.09.2026 — LE FILET QUI N A PAS PU ETRE POSE. Une restauration ecrit

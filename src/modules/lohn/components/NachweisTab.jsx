@@ -20,7 +20,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 import { bueroRepository } from "../buero.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js"; import IstzeitFehltHinweis from "./IstzeitFehltHinweis.jsx"; // ABW-NULL-OHNE-IST-01 — pose EN FIN DE LIGNE : ce fichier est cite par numero de ligne dans docs/AUTOPILOT/VT2609 (159 citations sur la seule l.309), rien ne doit se decaler
 // 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
-import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js";
+import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY, azkEinstellungenFuer } from "../azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
 import { vmaLabel, mindestLabel } from "../nachweisVorlage.js";
@@ -48,13 +48,13 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   const q = useQuery({
     queryKey: ["nachweis", "quellen"],
     // R3.4 Lohn-Perf : les six lectures partent ENSEMBLE (en file : 6 allers-retours, 1,9 s à RTT 250).
-    queryFn: async () => { const [antraege, verwaltung, merk, azkKorrekturen, buero, bkonfig] = await Promise.all([
+    queryFn: async () => { const [antraege, verwaltung, merk, azkKorrekturen, buero, bkonfig, azkEinstellungen] = await Promise.all([
       sGet("state:antraege", []),
       sGet("state:verwaltung", {}),
       sGet(NACHWEIS_KEY, {}), sGet(AZK_KORREKTUR_KEY, []),
       bueroRepository.liste(),   // n°71 : jour après jour
       // n°143 : le Soll du bureau vient de SES Konditionen, pas du contrat.
-      bueroRepository.konfigListe()]); return { antraege, verwaltung, merk, azkKorrekturen, buero, bkonfig }; },
+      bueroRepository.konfigListe(), sGet(AZK_EINSTELLUNGEN_KEY, [])]); return { antraege, verwaltung, merk, azkKorrekturen, buero, bkonfig, azkEinstellungen }; },
   });
   const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {}, azkKorrekturen: [] }, [q.data]);
 
@@ -126,7 +126,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     };
     return azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist,
       kategorienVon, merk: quellen.merk || {}, maId: ma.id, bereich: aktiv,
-      sollStunden: sollAktiv,
+      sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
   }, [ma, monat, sd, einsaetze, ist, quellen, handWert, aktiv, nurBuero, sollAktiv]);
   const azkVormonat = handWert != null ? handWert : (autoWert || 0);
@@ -201,7 +201,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     // I1 · update 16 : le Stundenzettel imprime le DECOMPTE du Lohn-Manager quand
     // il en existe un (clause 222 : « le decompte commande la paie, le Nachweis… »).
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
-      kategorien: aufteilung.baustelleKategorien, azkVormonat,
+      kategorien: aufteilung.baustelleKategorien, azkVormonat, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) });
   }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero, quellen, sonderfaelle]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
 
@@ -216,7 +216,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // n°276 : la question se pose UNE fois, dans `ohneEigenenSollFuer` — le
       // panneau, la chaîne et le journal y lisent tous la même réponse.
       sollStunden: bueroSollMonat,
-      ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat),
+      ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat), azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "buero" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) });
   }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen]);
 
@@ -240,7 +240,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     };
     return azkJournalFuer({ name: ma.name, sd, einsaetze, ist, kategorienVon,
       merk: quellen.merk || {}, maId: ma.id, bisMonat: monat,
-      bereich: aktiv, sollStunden: sollAktiv,
+      bereich: aktiv, sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
   }, [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);
 
@@ -488,7 +488,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       un « Soll 0 » et une « Überschreitung 7,5 » se lisent comme
                       des mesures — ce sont des vides. On les montre comme tels ;
                       seules les heures FAITES restent un fait. */}
-                  <tr><td>{tt("Sollstunden (Vertrag)")}</td><td className="r tnum">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
+                  <tr><td>{n.azk.sollQuelle === "azk-einstellung" ? tt("Sollstunden (AZK-Einstellung)") : tt("Sollstunden (Vertrag)")}</td><td className="r tnum">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
                   <tr><td>{tt("Iststunden")}</td><td className="r tnum">{fs(n.azk.ist)}</td></tr>
                   <tr><td>{tt("Überschreitung")}</td><td className="r tnum">{ohneBezug ? "—" : fs(Math.max(0, n.azk.ist - n.azk.soll))}</td></tr>
                   {/* n°228 : un solde 0 est une information (règle de `fs`),
@@ -508,7 +508,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                 {n.azk.ohneBueroSoll &&
                   <div className="hint">{tt("Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.")}</div>}
                 {n.azk.unterdeckung &&
-                  <div className="hint rot">{tt("Unterdeckung: das Konto ist im Minus.")}</div>}
+                  <div className="hint rot">{tt("Unterdeckung: das Konto ist im Minus.")}</div>}{n.azk.ueberObergrenze && <div className="hint rot" data-testid="azk-ueber-obergrenze">{tt("Über der Obergrenze")} ({fs(n.azk.obergrenze)})</div>}{n.azk.unterUntergrenze && <div className="hint rot" data-testid="azk-unter-untergrenze">{tt("Unter der Untergrenze")} ({fs(n.azk.untergrenze)})</div>}
               </div>
             </div>
 
@@ -527,7 +527,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     {journal.map((b, i) => (
                       <tr key={i}>
                         <td className="tnum" data-lbl={tt("Datum")}>{b.datum}</td>
-                        <td className="b" data-lbl={tt("Bewegung")}>{b.art === "aufbau" ? tt("AZK Aufbau") : b.art === "abbau" ? tt("AZK Abbau") : tt("Korrektur (Hand)")}</td>
+                        <td className="b" data-lbl={tt("Bewegung")}>{b.art === "aufbau" ? tt("AZK Aufbau") : b.art === "abbau" ? tt("AZK Abbau") : b.art === "startsaldo" ? tt("AZK-Startsaldo") : tt("Korrektur (Hand)")}</td>
                         <td className="r tnum b" data-lbl={tt("Std.")}>{b.richtung}{fs(b.stunden)}</td>
                         <td className="fns" data-lbl={tt("Grund")}>{b.grund}</td>
                         <td data-lbl={tt("Schicht")}>{b.schicht || "—"}</td><td data-lbl={tt("Autor")}>{b.autor}</td>
