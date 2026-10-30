@@ -20430,7 +20430,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
       {/* 05.09 · FORME — troisième fiche de la même famille : tant que le
           Fuhrpark charge, l'écran affirmait « Aktuell ist dir kein Fahrzeug
           zugeordnet » et proposait d'en demander un. Squelette, sans un mot. */}
-      {fp.laedt
+      {fp.fehler?<LeseFehlerHinweis fehler onErneut={fp.erneut} className="hint" text={tt("Der Fuhrpark konnte nicht geladen werden — die Liste ist also nicht unbedingt leer.")}/>:fp.laedt
         ?<div className="skel-karte" aria-hidden="true">
           <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
         :meins?<div className="kf-item blau">

@@ -10,7 +10,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { fuhrparkRepository } from "./repository.js";
+import { fuhrparkRepository, FUHRPARK_KEY } from "./repository.js"; import { quelleNeuLaden } from "../../lib/leseFehlerHook.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { fahrzeugTuevQuelle, fuehrerscheinQuelle } from "../../lib/vorschau/fuhrpark.js";
 
 export function useFuhrpark() {
@@ -18,7 +18,7 @@ export function useFuhrpark() {
     queryKey: ["fuhrpark", "uebersicht"],
     queryFn: () => fuhrparkRepository.uebersicht(),
   });
-  const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [] };
+  const lf = leseFehlerFuer(FUHRPARK_KEY); const daten = q.data || { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [], versicherungen: [] };
 
   return useMemo(() => {
     // SIM5 ABW-FUHRPARK-01 — LA RELECTURE EST ATTENDUE : l ecran se repeint au
@@ -37,7 +37,7 @@ export function useFuhrpark() {
       // gescheitert ist, liefert dieser Hook das Ersatzobjekt mit
       // `fahrzeuge: []` — wer daraus Schlüsse zieht (der TÜV-Wächter räumt
       // Glocken ab), fragt zuerst hier.
-      geladen: !!q.isSuccess,
+      geladen: !!q.isSuccess, fehler: (!!q.isError && q.data === undefined) || (!!lf && !(daten.fahrzeuge || []).length), erneut: () => Promise.all([quelleNeuLaden(FUHRPARK_KEY), q.refetch()]).then(() => {}, () => {}), // W1-j (09-M3): gescheitert ohne Stand ≠ leer ; `sGet` wirft nie → Lesefehler-Stand (lib/leseFehler.js)
       fahrzeuge: daten.fahrzeuge,
       zuordnungen: daten.zuordnungen,
       einstellungen: daten.einstellungen,
@@ -101,7 +101,7 @@ export function useFuhrpark() {
       panneStatusSetzen: aktion(({ id, ...p }) => fuhrparkRepository.panneStatusSetzen(id, p)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, q.isSuccess]);
+  }, [q.data, q.isLoading, q.isSuccess, q.isError, q.refetch, lf]);
 }
 
 /** Verbrauch programmé (Auto & Bus) — repli du calcul quand aucun
