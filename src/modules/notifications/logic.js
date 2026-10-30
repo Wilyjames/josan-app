@@ -373,7 +373,7 @@ export function schichtVergangen(n, now = new Date()) {
  *   - n°191 : les actions à échéance tombent quand le jour est révolu. */
 /** K3-FIX-BEISEITE · 29.10.2026 — « Erinnerung » setzt die Frist AUF dem Eintrag (state:notifv2, `kv.erinnern`). Ein Mitarbeiter ändert dort nur seine eigenen (an ma:<id>, 20261027035900) : auf einem Rundruf (ma:*) oder einer Konto-Glocke sagte der Server 42501, und die Eingabe ging in den Papierkorb (Prod 28.10 14:14). Die Kopie, nie der Speicher, trägt `nichtErinnerbar` ; ohne Betrachter oder für die Disposition bleibt die Liste DIESELBE. */ export function erinnerungMarkieren(liste, who) { if (!Array.isArray(liste) || !who || who.art === "dispo") return liste; const eigen = "ma:" + String(who.id || ""); return liste.map((n) => (n && n.an !== eigen ? { ...n, nichtErinnerbar: true } : n)); } export function aktionenFuer(n, opts) {
   if (!n) return [];
-  let out = (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));   // K11.8 · 30.10.2026 : le registre suit le DESTINATAIRE (registerTyp, fin de fichier)
+  let out = registerAktionen(n);   // K11.8/K11.7 · 30.10.2026 : le registre suit le DESTINATAIRE et la CIBLE (registerTyp, registerAktionen, fin de fichier)
   // 477 : on ne répond qu'à une QUESTION — ni à une réponse (`ref.relais`),
   // ni à une question dont on ignore l'auteur (rien où renvoyer la réponse).
   if (out.some((a) => a.kind === "antworten") && ((n.ref && n.ref.relais) || !n.von))
@@ -630,4 +630,33 @@ const MA_REGISTER = { tankbeleg_fehlt: "beleg_fehlt" };
 function registerTyp(n) {
   const an = String((n && n.an) || "");
   return (an.startsWith("ma:") && MA_REGISTER[n.typ]) || n.typ;
+}
+
+// ============================================================
+//  COCKPIT-TEST K11.7 · 30.10.2026 — UN « BESTÄTIGEN » SANS SCHICHT NE
+//  CONFIRME RIEN.
+//
+//  Le déclencheur serveur `trg_70_benachrichtigung` (migration
+//  20260717100002, l.117) écrit `schicht_zuweisung` « Neue Schicht am … »
+//  SANS `ziel`. Mesuré sur Staging le 30.10 (m01, lecture seule) : 21 de ces
+//  cloches, toutes nées le 29.10 à 22:10, dont des Schichten passées, à côté
+//  des 20 cloches de l'app qui portent `ziel`. Sans `ziel.block`/`ziel.tag`,
+//  l'hôte du Mitarbeiter (App.jsx `onEntscheidung`) ne trouve aucune
+//  Schicht et rend `true` : la cloche passait « erledigt », la Bestätigung
+//  n'était JAMAIS écrite, et le bureau voyait toujours « offen ».
+//  `schichtVergangen` ne pouvait pas non plus désarmer une Schicht passée.
+//
+//  On n'offre donc plus ce qu'on ne sait pas faire : sans cible de Schicht,
+//  ni « Bestätigen » ni « Ablehnen », seulement « Im Plan öffnen », où la
+//  vraie Bestätigung se donne. La source des cloches (le déclencheur, les
+//  anciennes lignes) attend la décision K4-E05 ; on n'y touche pas ici.
+// ============================================================
+const SCHICHT_OHNE_ZIEL = Object.freeze([
+  { key: "plan", label: "Im Plan öffnen", kind: "nav", prim: true, ziel: { tab: "plan" } },
+]);
+function registerAktionen(n) {
+  const z = (n && n.ziel) || {};
+  if (FRIST_TYPEN.includes(n.typ) && (z.block == null || z.tag == null))
+    return SCHICHT_OHNE_ZIEL.map((a) => ({ ...a, ziel: { ...a.ziel } }));
+  return (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));
 }

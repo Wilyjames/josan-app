@@ -88,6 +88,18 @@ describe("Benachrichtigungen mit Ziel", () => {
     const n = { ...schichtZuweisungNotif("m1", "Kandel", { wi: 0, block: 0, tag: 1 }), id: "n1" };
     expect(aktionenFuer(n, { now: new Date(2026, 9, 1) }).map((a) => a.kind)).toContain("bestaetigen");
     expect(istOffen(n)).toBe(true);
+    //  Die Server-Glocke (Trigger `trg_70_benachrichtigung`) trägt KEIN ziel:
+    //  ein « Bestätigen » quittierte dort nur die Glocke (App.jsx:19848), nie
+    //  die Schicht. Ohne Schicht-Ziel also nur « Im Plan öffnen ».
+    for (const typ of ["schicht_zuweisung", "schicht_aenderung"]) {
+      const srv = { id: "srv1", an: "ma:m1", typ, prioritaet: "wichtig", titel: "Neue Schicht am 24.09.2026", ziel: null };
+      const a = aktionenFuer(srv, { now: new Date(2026, 9, 1) });
+      expect(a.map((x) => x.kind), typ).not.toContain("bestaetigen");
+      expect(a.map((x) => x.kind), typ).not.toContain("ablehnen");
+      expect(a.find((x) => x.prim)).toMatchObject({ kind: "nav", label: "Im Plan öffnen", ziel: { tab: "plan" } });
+    }
+    //  Mit Schicht-Ziel bleibt alles wie bisher.
+    expect(aktionenFuer(n, { now: new Date(2026, 9, 1) }).filter((x) => x.prim).map((x) => x.kind)).toEqual(["bestaetigen"]);
   });
 
   it("K11.8 Fehlender Beleg: die Mahnung an den Mitarbeiter führt zum Hochladen, nicht zur Büro-Ansicht", () => {
