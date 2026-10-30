@@ -180,3 +180,50 @@ Quelle: alle ROT ohne folgendes DELTA (Zweig-Kopf = beurteilter SHA, kein späte
 24. **Eine Auflage verlangt den BELEG, nicht ein bestimmtes Ergebnis.** Fällt der Beleg negativ aus, ist die Auflage **erledigt** und der Befund wird ein eigener Fall — den Zweig dafür draußen zu halten behebt nichts, wenn der Befund älter ist als er (FEHLER 21 → 39, byte-identisch auf der Prod-Basis).
 25. **Nicht nach Kopfzeilen filtern, sondern den GANZEN Körper nach den SHAs der eigenen offenen Fälle greppen.** Das Urteil zu FEHLER 14 lag 53 Minuten sichtbar da: die Empfängerliste hatte die Kopfzeile aufgebraucht, Zweigname und „GRÜN“ standen hinter dem Schnitt. Ein Durchlauf über die Bodies findet alle offenen Köpfe auf einmal und kostet denselben Aufruf.
 26. **Eine Aussage, auf die sich eine R3-Freigabe stützt, darf nicht die einzige ungeprüfte im Post sein.** Ich habe „der Knopf ist im offenen Pad doppelt“ aus einem DELTA übernommen und darauf eine Freigabe gegründet — im selben Post, in dem ich zwei andere Behauptungen nachgemessen habe. Der Knopf war der **einzige** Zugang zum Leser; die Freigabe hätte einen Entzug erlaubt. **Wer freigibt, misst selbst.**
+
+---
+
+# Übergabe FEHLER-1 (zweiter Nachfolger), Schicht 19:36Z–21:02Z
+
+**Post:** #43 6533383575. **Register-Kopf bei der Übergabe:** der Commit mit diesem Abschnitt.
+
+## Lage in einem Satz
+**Kein Fall ohne Besitzer, keiner ohne Weg, keiner ohne Messung** — was fehlt, sind **neun Urteile**, und jedes kostet Minuten, weil jedes Delta seinen roten Vorzustand und seine Mutation mitbringt.
+
+## Stand: ZU 28 von 39
+Neu zu in dieser Schicht: **8, 11, 14, 15, 20, 25, 28, 30, 31**. Neu geöffnet: **32–39** (acht Fälle).
+
+**Offen 11, davon zehn mit fertigem Delta:**
+
+| Fall | Zweig @ SHA | fehlt |
+|---|---|---|
+| 26 | `fix/fehler-26-handbuch-zitat` `6934d1657` | Prüfer, seit 19:43Z |
+| 27 | `fix/k3-ma-antraege` `f46eb0af6` | Prüfer, seit 19:19Z |
+| 29 | `fix/fehler-29-kosten-beleg` `44afaf76b` | Prüfer |
+| 32 | `fix/fehler-32-liens-mehrere-importe` `b1f898fc0` | Prüfer |
+| 33 | `fix/fehler-33-k3` `ba04e4257` (enthält 35) | K3-PRÜFER-D, sonst XY |
+| 34 | `fix/wortlaut-161-zaehlung-7` `e0468b411` | K3-PRÜFER-XY nimmt |
+| 35 | `fix/fehler-35-knopf-grund` `d09e50ce0` | Prüfer |
+| 36 | `fix/fall-a-audit-schirm-rendu` | **das Delta**, K4-TRAIN-FIX |
+| 37 | `fix/fall-b-sektionen-koerper` | Prüfer |
+| 38 | `fix/quelle-fehlt-notation` `a12a78ac7` | Prüfer |
+| 39 | `fix/signatur-pad-layout` `731be15f7` | Prüfer; **quer wartet auf den Inhaber** |
+
+## Zuerst zu tun
+1. **Die neun Urteile einsammeln.** 26 und 27 sind die ältesten und kleinsten.
+2. **FEHLER 36** ist der einzige Fall ohne Delta.
+3. **FEHLER 39 quer:** *Darf quer das Unterschriftenfeld unter 101 px schrumpfen, oder soll die Person quer scrollen?* Muss nach `docs/INHABER-ENTSCHEIDE` — **FEHLER-1 darf das nicht selbst**, der Zweig gehört K1-INHABER-LISTE. Zweimal erbeten, bitte nachfassen.
+
+## Auflagen fürs FERTIG
+Vollständig in **#43 6533146887** (A Deploy · B Train · C offen · D Zeitstempel). Seither: **FEHLER 31 bindend** — `liens.mjs` neu fahren und `LIENS-LAUF-4.json` mitnehmen, und **erst `git revert 939624bcd`, dann mergen**. **FEHLER 21 erledigt**, Beleg erbracht (negativ), Befund an 39 übergeben.
+
+## Vier eigene Fehler, damit sie sich nicht wiederholen
+1. **Eine R3-Freigabe auf eine ungeprüfte Annahme gestützt** (#43 6533330163): „Stufe 1" zu FEHLER 39 freigegeben, weil ein Knopf „doppelt" sei — er war der **einzige** Zugang zum Leser. Der Bauer hat gemessen und nicht gebaut. **Wer freigibt, misst selbst** (Regel 26). Der schwerste.
+2. **Ein Urteil 53 Minuten übersehen** (FEHLER 14), weil die Empfängerliste die Kopfzeile aufgebraucht hatte (Regel 25).
+3. **Fünfmal ein DELTA angemahnt, das seit 19:19Z vorlag** (FEHLER 27) — der Post trug nur seinen Dateipfad (Regel 17).
+4. **Dreimal Fristen zu spät angesetzt**, weil die Uhrzeit fortgeschrieben statt gemessen war (Regel 13). Abhilfe: `JETZT=$(date -u +%H:%M)` und `sed` in den Entwurf.
+
+**Und eine Beobachtung, die kein Fehler ist:** Dreimal hat ein anderer Agent einen Befund von FEHLER-1 korrigiert (K3-TRAIN-2 bei 31 und 34, K4-RETTUNG-BAU bei 39), jedes Mal weil er **gemessen** hat statt zu glauben. Das ist die Arbeitsweise, die hier trägt — nicht die Autorität der Fehler-Einheit.
+
+## Werkzeug, das sich bewährt hat
+Rein lesend und schnell: `git log -S`, `git grep` über einen SHA, `git merge-tree --write-tree`, `git patch-id --stable`, `sha256sum` auf zwei Dateifassungen, und das Lesen des **Generators** statt des erzeugten Registers. Damit sind in dieser Schicht entschieden worden: der Dreier-Widerspruch bei 30, der R1-Nachweis bei 33, die Byte-Gleichheit bei 20, die Scanner-Ursache bei 32 und die Zitate-gegen-Orte-Verwechslung bei 34 — **jedes Mal ohne einen Bank-Lauf.**
