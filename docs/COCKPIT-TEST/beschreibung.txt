@@ -1433,7 +1433,10 @@ Die wichtigsten Begriffe der Anwendung, in ihrem betrieblichen Zusammenhang erkl
 
   Cockpit                                    Verdichtete Lage mit Kennzahlen, offenen Punkten und Zugängen zur Bearbeitung.
 
-  Disposition                                Planung und laufende organisatorische Steuerung der Einsätze.
+  Disposition                                Die Büro-Seite der Anwendung: die Anmeldeart „Disposition“ (neben
+                                             „Mitarbeiter“) und jedes Profil mit Dispositions-Rolle, auch
+                                             Lohnbuchhaltung, Material oder Fuhrpark. Im engeren Sinn die Planung und
+                                             laufende organisatorische Steuerung der Einsätze.
 
   Baustelle / Schicht                        Einsatzort beziehungsweise zeitlich und personell bestimmter Einsatz.
 
@@ -1448,7 +1451,10 @@ Die wichtigsten Begriffe der Anwendung, in ihrem betrieblichen Zusammenhang erkl
 
   LN / LNW                                   Leistungsnachweis; Dokumentation erbrachter Leistung für Prüfung und Abrechnung.
 
-  Zeitbefund                                 Herkunftsbezogene Feststellung zu Anwesenheit und tatsächlicher Arbeitszeit.
+  Zeitbefund                                 Herkunftsbezogene Feststellung zu Anwesenheit und tatsächlicher
+                                             Arbeitszeit. Am Schirm heißt sie „Zeiterfassung“, „Präsenz“ oder
+                                             „Feststellung“; das Wort „Zeitbefund“ erscheint nur in Meldungen und im
+                                             Verlauf (zum Beispiel „Zeitbefund korrigiert“).
 
   PSA                                        Persönliche Schutzausrüstung; je nach Tätigkeit erforderliche Ausrüstung.
 
@@ -1459,14 +1465,20 @@ Die wichtigsten Begriffe der Anwendung, in ihrem betrieblichen Zusammenhang erkl
   Soll / Ist                                 Vorgesehener Rahmen im Vergleich zu gemeldeten beziehungsweise qualifizierten
                                              tatsächlichen Werten.
 
-  Nachtrag                                   Gesondert zu begründende und zu verfolgende zusätzliche Leistung beziehungsweise
-                                             Vertragsänderung.
+  Nachtrag                                   Das Wort hat in der Anwendung drei Bedeutungen: (1) Vertragsnachtrag in
+                                             „Projekte & Nachträge“, eine gesondert zu begründende und zu verfolgende
+                                             zusätzliche Leistung beziehungsweise Vertragsänderung; (2) späte Korrektur
+                                             nach dem Monatsabschluss („Nachtrag nach Monatsabschluss“, der Monat bleibt
+                                             geschlossen); (3) Nachtrag zu einer Tankgeld-Anfrage („Betrag des Nachtrags
+                                             €“, nachgereichter Beleg).
 
   Marge                                      Ergebnis im Verhältnis zum betrachteten Erlös; Aussagekraft hängt von den
                                              einbezogenen Daten ab.
 
-  Abweichung / NK                            Im QM geführter Fall, der Bewertung, Maßnahmen und Wirksamkeitsprüfung
-                                             verlangt.
+  Abweichung / NK                            Mehrere Kontexte. Im QM ein geführter Fall, der Bewertung, Maßnahmen und
+                                             Wirksamkeitsprüfung verlangt. Daneben bezeichnet die Anwendung so den
+                                             Unterschied zwischen Plan und Ist (Ist-Zeiten) und zwischen einem
+                                             gesendeten Betrag und dem Vorschlag (Kraftstoff).
 
   Freigabe                                   Berechtigte Bestätigung eines bestimmten Vorgangs oder einer Version.
 
@@ -1479,8 +1491,9 @@ Die wichtigsten Begriffe der Anwendung, in ihrem betrieblichen Zusammenhang erkl
 
 
    Eine Bezeichnung, mehrere Kontexte
-   Freigabe kann eine Vorlage, einen Zeitbefund, einen Lohnschritt oder ein Dokument betreffen. Entscheidend ist
-   immer, welches Objekt, welche Version und welcher nächste Prozessschritt gemeint sind.
+   Freigabe kann eine Vorlage, einen Zeitbefund, einen Lohnschritt oder ein Dokument betreffen. Ebenso hat Nachtrag
+   drei Bedeutungen und Abweichung mehrere Kontexte (siehe oben). Entscheidend ist immer, welches Objekt, welche Version
+   und welcher nächste Prozessschritt gemeint sind.
 
 
 
