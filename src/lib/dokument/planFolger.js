@@ -90,7 +90,7 @@ import { sKopf, DEMO, istTeamModus } from "../storage.js";
 import { hatRecht, rechteGeladen, rechteAbonnieren } from "../rechte.js";
 import { rechtOderStandard } from "../rechteSpeicher.js";
 import { SCHREIB_BEREICHE } from "../roles.js";
-import { koepfeFuerPlanFolger } from "./koepfe.js";
+import { koepfeFuerPlanFolger, KOEPFE_AUSGEFALLEN } from "./koepfe.js";
 import { nachfuehrenLetzte, dokumenteInvalidierungBuendeln } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 
@@ -401,6 +401,12 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
   const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;
   if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) return { ...leereBilanz(), geraetUebersprungen: true };
   const aufKoepfen = koepfeAbgleich(ablage);   // reprend une lecture fraîche des têtes (menu), sinon la lance (koepfe.js)
+  // K3-LN-MITTEL (Audit 12-8) : les têtes tombées (réseau, 5xx) → ce passage ne mesure rien, et ne retombe
+  // pas sur le catalogue entier (≈ 8 Mo) ; l'anlass « plan » reste pour le suivant (`planAnlassBleibt`).
+  if (aufKoepfen && !(typeof ablage[PLANFOLGER_STILL] === "function" && ablage[PLANFOLGER_STILL]())) {   // muet (lecteur) : pas de lecture des têtes, comme koepfeAbgleich
+    try { await koepfeFuerPlanFolger(); }
+    catch (e) { if (e && e.code === KOEPFE_AUSGEFALLEN) return { ...leereBilanz(), nichtGemessen: true, koepfeAusgefallen: true }; }
+  }
   const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass });
   const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;
   const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;
