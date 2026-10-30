@@ -48,6 +48,7 @@ export function useKraftstoff(me) {
       anfragen: daten.anfragen,
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
+      aufrechnungFreigeschaltet: !!daten.aufrechnungFreigeschaltet,   // 10-K3
       // Wortlaut 25.07 (25) : le fil du Tankbeleg doit être lisible ET répondable
       // ici. (24) : la coupure sur salaire proposée/confirmée le concernant.
       chats: daten.chats || [],

@@ -541,7 +541,10 @@ const kv = {
     const lohnabzuege = (S.lohnabzuege || [])
       .filter((l) => l.maId === maId)
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-    return { anfragen, bewegungen, saldo: saldoAus(bewegungen), chats, lohnabzuege };
+    // K3-FIX-WAECHTER-SERVER (Audit 10-K3) : son propre compte dit si l'Aufrechnung est ouverte —
+    // la projection MA garde `konten[maId]` (seuls les comptes des AUTRES sont retirés).
+    const aufrechnungFreigeschaltet = !!((S.konten || {})[maId] || {}).aufrechnungFreigeschaltet;
+    return { anfragen, bewegungen, saldo: saldoAus(bewegungen), chats, lohnabzuege, aufrechnungFreigeschaltet };
   },
 
   /** Le MA soumet — statut 'eingereicht', les montants restent des Vorschläge. */

@@ -123,3 +123,31 @@ describe("10-M4 · „TANKBELEG FEHLT“ führt zur Anfrage", () => {
     expect(lies("src/modules/kraftstoff/logic.js")).toContain('ziel: { tab: "antr", bereich: "kraftstoff" }');
   });
 });
+
+describe("10-K3 · der MA erfährt, ob die Aufrechnung für ihn freigeschaltet ist", async () => {
+  const { MEM, setDemo } = await import("../../lib/storage.js");
+  const { kraftstoffRepository, FUELREQ_KEY } = await import("../../modules/kraftstoff/repository.js");
+  const welt = (an) => ({ anfragen: [], transaktionen: [], belege: [], chats: [], lohnabzuege: [], rueckzahlungen: [],
+    bewegungen: [{ id: "bw-t1", maId: "ma-t1", betrag: -9.4, grund: "differenz", createdAt: "2026-10-02" }],
+    konten: { "ma-t1": { aufrechnungFreigeschaltet: an }, "ma-t2": { aufrechnungFreigeschaltet: true } } });
+  const setzen = (v) => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); MEM[FUELREQ_KEY] = JSON.parse(JSON.stringify(v)); };
+
+  it("uebersicht nennt den eigenen Stand (aus)", async () => {
+    setzen(welt(false));
+    const u = await kraftstoffRepository.uebersicht("ma-t1");
+    expect(u.saldo).toBe(-9.4);
+    expect(u.aufrechnungFreigeschaltet).toBe(false);
+  });
+  it("uebersicht nennt den eigenen Stand (an), nicht den eines Kollegen", async () => {
+    setzen(welt(true));
+    expect((await kraftstoffRepository.uebersicht("ma-t1")).aufrechnungFreigeschaltet).toBe(true);
+    setzen(welt(false));
+    expect((await kraftstoffRepository.uebersicht("ma-t1")).aufrechnungFreigeschaltet).toBe(false);
+  });
+  it("der Schirm wählt den Text nach dem Stand", () => {
+    const M = lies("src/modules/kraftstoff/components/MeineAnfragen.jsx");
+    expect(M).not.toContain("sobald freigeschaltet");
+    expect(M).toMatch(/aufrechnungFreigeschaltet\s*\?\s*tt\("Offene Differenz — wird mit der nächsten Freigabe verrechnet\."\)/);
+    expect(lies("src/modules/kraftstoff/hooks.js")).toContain("aufrechnungFreigeschaltet: !!daten.aufrechnungFreigeschaltet");
+  });
+});

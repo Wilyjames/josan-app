@@ -396,7 +396,7 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
 //  Verlauf restent lus ; déposer ou compléter un justificatif au nom du
 //  salarié — de l'argent — ne se monte pas dans la vue empruntée.
 export default function MeineAnfragen({ me, toast, nurLesen = false }) {
-  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
+  const { laedt, anfragen, bewegungen, saldo, aufrechnungFreigeschaltet, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
   //  23.10.2026 · Wortlaut de Wilfrid — le Beleg que l homme a envoye, il doit
   //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
   //  telechargement muet.
@@ -410,7 +410,10 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         <div className="kf-saldo-l">
           <span className="lbl" style={{ margin: 0 }}>{tt("Mein Kraftstoff-Konto")}</span>
           <b className="kf-saldo-v">{euro(saldo)}</b>
-          {saldo < 0 && <span className="kf-saldo-h">{tt("Offene Differenz — wird mit der nächsten Freigabe verrechnet, sobald freigeschaltet.")}</span>}
+          {/* 10-K3 : le texte dit si l'Aufrechnung est ouverte pour LUI, au lieu d une promesse conditionnelle */}
+          {saldo < 0 && <span className="kf-saldo-h" data-aufrechnung={aufrechnungFreigeschaltet ? "an" : "aus"}>{aufrechnungFreigeschaltet
+            ? tt("Offene Differenz — wird mit der nächsten Freigabe verrechnet.")
+            : tt("Offene Differenz — bitte mit dem Kraftstoff-Manager klären; ein Lohnabzug ist möglich.")}</span>}
         </div>
         {bewegungen.length > 0 &&
           <button className="linkbtn" onClick={() => setVerlaufOffen((v) => !v)}>
