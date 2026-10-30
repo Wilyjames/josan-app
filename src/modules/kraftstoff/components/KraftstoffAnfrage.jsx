@@ -15,7 +15,7 @@ import { stufeFehler } from "../stufeFehler.js";
 import { treffpunktVorschlag } from "../treffpunkt.js";
 import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
-import { adressePruefen, adresseAusText } from "../../../lib/geo.js";
+import { adressePruefen, adresseBlockiert, adresseAusText } from "../../../lib/geo.js";
 // ORDRE DE WILFRID (23.10, §0 bis) : « le systeme doit etre capable de tirer
 // l adresse de ce qui est ecrit ». AUCUNE AUTORITE NEUVE — la proposition
 // (recherche a la sortie du champ/Entrée, jamais à chaque frappe ; le
@@ -215,14 +215,14 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     if (!clean(adresse)) { setAdressStatus((s) => ({ ...s, [key]: "leer" })); return; }
     setAdressStatus((s) => ({ ...s, [key]: "prueft" }));
     const r = await adressePruefen(adresse);
-    setAdressStatus((s) => ({ ...s, [key]: r.status }));
+    setAdressStatus((s) => ({ ...s, [key]: adresseBlockiert(r) ? r.status : (r.status === "geprueft" ? "geprueft" : "ungeprueft") }));
   };
   // Simple fonction de rendu (pas un composant : l'état vit au parent).
   const adrChip = (k) => {
     const st = adressStatus[k];
     if (st === "prueft") return <span className="kf-ocr laeuft"> 🔍 {tt("wird geprüft …")}</span>;
     if (st === "geprueft") return <span className="kf-chip gruen"> ✓ {tt("Adresse geprüft")}</span>;
-    if (st === "unbekannt") return <span className="kf-chip rot"> ⚠ {tt("nicht gefunden — bitte echte deutsche Adresse")}</span>;
+    if (st === "unbekannt") return <span className="kf-chip rot"> ⚠ {tt("nicht gefunden — bitte echte deutsche Adresse")}</span>; if (st === "ungeprueft") return <span className="kf-chip"> ⏳ {tt("konnte gerade nicht geprüft werden — Berechnung folgt")}</span>; // AUDIT 10-H1 : source muette, rien ne bloque
     return null;
   };
 
@@ -489,8 +489,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       const geprueft = await Promise.all(zuPruefen.map(([, adr]) => adressePruefen(adr)));
       for (const [i, [key, adr, schrittNr]] of zuPruefen.entries()) {
         const r = geprueft[i];
-        setAdressStatus((s) => ({ ...s, [key]: r.status }));
-        if (r.status !== "geprueft") {
+        const blockiert = adresseBlockiert(r); setAdressStatus((s) => ({ ...s, [key]: blockiert || r.status === "geprueft" ? r.status : "ungeprueft" })); // AUDIT 10-H1 : source muette (429, panne, réseau) = pas une adresse inconnue
+        if (blockiert) {
           setFehler(`${tt("Adresse nicht gefunden oder unvollständig")}: „${clean(adr) || "—"}“ — ${tt("bitte eine exakte, echte deutsche Adresse angeben.")}`);
           toast && toast(tt("Anfrage blockiert — Adresse prüfen"), "err");
           setSchritt(schrittNr);
