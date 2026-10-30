@@ -1,0 +1,152 @@
+// ============================================================
+//  K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A (#43 6533023223, Ergänzung 6533064417)
+//  — LES VERSIONS DÉPASSÉES QUITTENT LA CLÉ CHAUDE, ET RIEN N'EST SUPPRIMÉ.
+//
+//  MESURÉ EN PRODUCTION (Deploy, lecture seule, 30.10.2026 20:15Z) :
+//  `state:dokumente` porte 1055 fiches et 8,4 Mo pour 171 CHAÎNES. 880 fiches
+//  (87 %, 7,3 Mo) sont des versions dépassées, jusqu'à 71 par chaîne, dont 674
+//  nées dans la seule semaine du 26.10 par le défaut du planFolger (corrigé
+//  depuis r363). La clé entière est lue au démarrage et réécrite à chaque geste.
+//
+//  CE FICHIER EST PUR. Il dit QUI peut partir, et il ne range rien : la porte
+//  serveur `dokument_version_archivieren` (migration 20261031124000) juge
+//  elle-même, par la MÊME règle, avant de déplacer quoi que ce soit — le banc
+//  `w4/k3-dokumente-vorversionen-pglite` compare les deux verdicts fiche par
+//  fiche. Une règle à deux endroits qui divergent, c'est deux règles ; ici les
+//  deux sont pesées l'une contre l'autre.
+//
+//  LA RÈGLE, EN UN MOT. Une fiche part SI elle ne fait pas foi dans sa chaîne
+//  (objekt.js#geltendeFassung) ET qu'elle n'a NI SIGNATURE NI SORTIE :
+//  pas de signature, pas de pièce de retour, pas de tirage, pas de
+//  distribution, pas d'Umlauf, pas de réponse, et un état qui ne dit pas
+//  qu'elle a quitté la maison. Sinon elle a un `haltegrund`, qui est NOMMÉ :
+//  « gehalten » sans motif ne se relit pas six mois plus tard.
+//
+//  L'INTERRUPTEUR EST FERMÉ. `read_from["dokumente:archiv"] = "an"` est ce qui
+//  allume le chemin neuf (lecture de la chaîne depuis l'archive, départ
+//  automatique de la version dépassée). Absent — c'est l'état de Prod et le
+//  Standard — RIEN ne change : la chaîne vient de la clé, comme aujourd'hui,
+//  et aucune fiche ne bouge. Le passage en masse, lui, ne dépend pas de cet
+//  interrupteur : c'est `scripts/daten/dokumente-vorversionen-auslagern.mjs`,
+//  et c'est Deploy qui le fait.
+//
+//  Bancs : src/__tests__/w4/k3-dokumente-vorversionen-pglite.test.js
+//          src/lib/dokument/__tests__/k3-versionen-archiv.test.js
+// ============================================================
+import {
+  normDokument, versionsOrdnung, geltendeFassung,
+  Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN,
+} from "./objekt.js";
+
+/** Le domaine de l'interrupteur. `read_from["dokumente:archiv"]`. */
+export const ARCHIV_DOMAENE = "dokumente:archiv";
+
+/** Les états qui disent, à eux seuls, que la fiche a quitté la maison. */
+const ZUSTAND_HAELT = [Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN];
+
+/** Vrai quand la valeur est « quelque chose » : ni absente, ni nulle, ni vide.
+ *  `[]` et `{}` ne sont PAS quelque chose — une liste vide d'Umlauf dit « rien
+ *  n'a circulé », exactement comme son absence (le serveur juge pareil :
+ *  `not in ('null', '[]', '{}')`). */
+const etwas = (v) => {
+  if (v === null || v === undefined) return false;
+  if (Array.isArray(v)) return v.length > 0;
+  if (typeof v === "object") return Object.keys(v).length > 0;
+  return !!v;
+};
+
+/**
+ *  POURQUOI cette fiche reste dans la clé chaude — ou `null` si elle peut
+ *  partir. `geltend` vient de l'appelant : c'est la chaîne qui le sait, pas la
+ *  fiche (objekt.js#geltendeFassung), et une fiche seule ne peut pas deviner
+ *  qu'une autre la dépasse.
+ *  L'ordre des motifs est celui du serveur, pour que les deux rendent le MÊME
+ *  mot sur une fiche qui en cumule deux.
+ */
+export function haltegrundVon(dok, { geltend = false } = {}) {
+  const d = normDokument(dok);
+  if (!d) return "unlesbar";
+  if (geltend) return "geltend";
+  if (etwas(d.unterschriften)) return "unterschrift";
+  if (etwas(d.rueckgabe)) return "rueckgabe";
+  if (etwas(d.ausgabe)) return "ausgabe";
+  if (etwas(d.verteilt)) return "verteilt";
+  if (etwas(d.umlauf)) return "umlauf";
+  if (etwas(d.rueckmeldung)) return "rueckmeldung";
+  if (ZUSTAND_HAELT.includes(d.zustand)) return "zustand:" + d.zustand;
+  return null;
+}
+
+/** Cette fiche peut-elle quitter la clé ? (`haltegrundVon` === null) */
+export function istAuslagerbar(dok, opts = {}) {
+  return haltegrundVon(dok, opts) === null;
+}
+
+/**
+ *  LE PLAN d'une liste entière : une ligne par fiche, avec sa racine, son
+ *  rang, si elle fait foi et son motif de rétention. C'est la copie cliente de
+ *  `dokumente_vorversionen_plan_text` (migration 20261031124000), et le banc
+ *  pglite pèse les deux l'une contre l'autre.
+ *  PUR : ne lit rien, n'écrit rien, ne range rien.
+ */
+export function auslagerPlan(liste) {
+  const fiches = (Array.isArray(liste) ? liste : []).map(normDokument).filter((d) => d && d.id);
+  const ketten = new Map();
+  for (const d of fiches) {
+    const w = d.wurzel || d.id;
+    if (!ketten.has(w)) ketten.set(w, []);
+    ketten.get(w).push(d);
+  }
+  const gilt = new Set();
+  for (const [, kette] of ketten) {
+    const g = geltendeFassung(kette.slice().sort(versionsOrdnung));
+    if (g) gilt.add(g.id);
+  }
+  return fiches.map((d) => {
+    const geltend = gilt.has(d.id);
+    return {
+      id: d.id, wurzel: d.wurzel || d.id, version: d.version, zustand: d.zustand,
+      geltend, haltegrund: haltegrundVon(d, { geltend }),
+    };
+  });
+}
+
+/** Les ids qui peuvent partir, dans l'ordre de la liste. */
+export function auslagerbareIds(liste) {
+  return auslagerPlan(liste).filter((p) => p.haltegrund === null).map((p) => p.id);
+}
+
+/** Les nombres de la vue d'avant, côté client (le script, lui, les demande au
+ *  serveur : `dokumente_vorversionen_vorschau`). Des NOMBRES, pas des valeurs. */
+export function auslagerBilanz(liste) {
+  const plan = auslagerPlan(liste);
+  const gruende = {};
+  for (const p of plan) {
+    if (p.haltegrund === null || p.geltend) continue;
+    gruende[p.haltegrund] = (gruende[p.haltegrund] || 0) + 1;
+  }
+  return {
+    gesamt: plan.length,
+    ketten: new Set(plan.map((p) => p.wurzel)).size,
+    geltend: plan.filter((p) => p.geltend).length,
+    auslagerbar: plan.filter((p) => p.haltegrund === null).length,
+    gehalten: plan.filter((p) => p.haltegrund !== null && !p.geltend).length,
+    haltegruende: gruende,
+  };
+}
+
+/**
+ *  LA CHAÎNE ENTIÈRE : celle de la clé, complétée par ce qui est parti.
+ *  `kv` est la chaîne que l'appelant a déjà (objekt.js#versionsKette) ;
+ *  `vomArchiv` rend les fiches archivées de cette racine. Une fiche présente
+ *  des deux côtés n'apparaît QU'UNE fois, et c'est celle de la CLÉ qui gagne :
+ *  elle est la source (le passage archive puis retire ; entre les deux, la
+ *  clé a le dernier mot).
+ *  Le tri est `versionsOrdnung`, le même partout — chemin KV = chemin serveur.
+ */
+export function ketteVereinen(kv, archiv) {
+  const aus = new Map();
+  for (const d of (Array.isArray(archiv) ? archiv : []).map(normDokument).filter(Boolean)) aus.set(d.id, d);
+  for (const d of (Array.isArray(kv) ? kv : []).map(normDokument).filter(Boolean)) aus.set(d.id, d);
+  return [...aus.values()].sort(versionsOrdnung);
+}
