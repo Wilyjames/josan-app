@@ -1,0 +1,248 @@
+#!/usr/bin/env node
+// ============================================================
+//  HOTFIX 4 · FEHLER 21 — LE PAD DE LA SAKRA APRÈS UN TRAIT, À 360 × 740,
+//  DANS L'APPLICATION QUI TOURNE.
+//
+//  Auflage avant déploiement, K3-PRÜFER-D (#36 6525085629, Befund 3), mot
+//  pour mot : « Das Sakra-Pad nach einem Strich bei 360×740 ist in der
+//  echten App nicht gemessen, nur in jsdom. Das muss vor dem Deploy auf
+//  einem Gerät oder in Playwright belegt werden. »
+//
+//  CE QUE LE BANC EXISTANT FAIT DÉJÀ, et pourquoi il ne suffit pas :
+//  `src/__tests__/hotfix4-signatur-pad-layout.test.jsx` tourne dans un VRAI
+//  Chromium, avec la VRAIE feuille et les VRAIS composants — mais rendus en
+//  markup STATIQUE (`page.setContent`), sans React qui vit derrière. Le
+//  garde-fou `padImBlick` y est réinjecté à la main, et la ligne qui
+//  apparaît après un trait y est REJOUÉE par un `div` inséré
+//  (`WACHSEN_VOR_FELD`). C'est une bonne mesure de la feuille ; ce n'est pas
+//  l'application. Ici : vite, l'écran du Mitarbeiter, le document ouvert, le
+//  pad ouvert par SON bouton, et un trait au DOIGT sur le canvas.
+//
+//  CE QUI EST MESURÉ, après le trait et sans que personne ne défile :
+//    (1) le trait a bien pris      — l'encre est sur le canvas (pixels lus).
+//    (2) le pad est dans la bande  — sous l'en-tête `.mahead`, au-dessus de
+//                                    la barre d'onglets `.tabbar`, dans la
+//                                    largeur de l'écran.
+//    (3) « Unterschrift speichern » est dans la bande, lui aussi, et il est
+//        ATTEIGNABLE : `elementFromPoint` à son centre tombe sur lui, pas
+//        sur un élément fixe posé par-dessus.
+//    (4) personne n'a défilé      — `scrollY` est le même avant et après la
+//        mesure ; le banc ne fait défiler à aucun moment.
+//
+//  Local seulement : vite + les mondes de démo, données inventées, réseau
+//  extérieur coupé par une route qui n'autorise que l'origine de vite.
+//  Pas de staging, pas de prod, rien d'écrit. Le serveur vite vit DANS cette
+//  exécution et est arrêté dans le `finally` — aucun processus ne survit.
+//
+//    node scripts/hotfix4/sakra-pad-360x740.mjs [--vp 360x740,844x390] [--mid fabian-nack] [--dump <dir>]
+//
+//  Sortie 0 = tout vert · 1 = ROT (une mesure échoue) · 2 = banc cassé
+//  (pas de Chromium, vite ne part pas, l'écran n'arrive pas). On distingue
+//  les deux : un banc cassé n'est pas un verdict sur le code.
+// ============================================================
+import { existsSync, mkdirSync } from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
+const VP = arg("vp", "360x740").split(",").map((x) => x.split("x").map(Number));
+const MID = arg("mid", "fabian-nack");
+const DUMP = arg("dump", "");
+const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
+const warte = (ms) => new Promise((r) => setTimeout(r, ms));
+const bericht = [];
+let code = 0;
+const sag = (s) => { console.log(s); bericht.push(s); };
+const rot = (s) => { code = Math.max(code, 1); sag("ROT  " + s); };
+const gruen = (s) => sag("grün " + s);
+const kaputt = (s) => { code = 2; sag("BANK " + s); };
+const nr = (x) => Math.round(x);
+
+/** Les rectangles, la bande libre, l'encre, et qui reçoit le clic au centre du bouton. */
+const MESSEN = () => {
+  const R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
+  const cv = document.querySelector("canvas.signatur-pad");
+  const k = document.querySelector('[data-anker="dokument.unterschrift-speichern"]');
+  if (!cv || !k) return { fehlt: !cv ? "canvas.signatur-pad" : "dokument.unterschrift-speichern" };
+  const kopf = document.querySelector(".mahead");
+  const fuss = document.querySelector(".tabbar");
+  const band = { o: kopf ? kopf.getBoundingClientRect().bottom : 0, u: fuss ? fuss.getBoundingClientRect().top : innerHeight };
+  // L'encre : on compte les pixels non transparents ET non blancs. Un canvas
+  // vide en rend 0 — c'est ce qui dit si le trait a pris.
+  let tinte = -1;
+  try {
+    const g = cv.getContext("2d");
+    const d = g.getImageData(0, 0, cv.width, cv.height).data;
+    tinte = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 16 && (d[i] < 240 || d[i + 1] < 240 || d[i + 2] < 240)) tinte++;
+  } catch (e) { tinte = -1; }
+  // Le pad reste-t-il libre sous le doigt ? Trois points dans son tiers bas :
+  // si une barre collante s y pose, c est la barre qui recoit le trait.
+  const prob = [0.2, 0.5, 0.8].map((fx) => {
+    const r = cv.getBoundingClientRect();
+    const x = Math.round(r.left + r.width * fx);
+    const y = Math.round(r.bottom - Math.max(6, r.height * 0.12));
+    const t = document.elementFromPoint(x, y);
+    // elementFromPoint rend null HORS de l ecran : ce n est pas « couvert »,
+    // c est « pas a l ecran » — et ca, c est le cas ② qui le dit. On le
+    // distingue, sinon ⑤ accuse une barre qui n existe pas.
+    const imSchirm = x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight;
+    return { x, y, imSchirm, aufDemPad: !!t && (t === cv || cv.contains(t)),
+      traf: t ? (t.className || t.tagName) + "" : (imSchirm ? "nichts" : "ausserhalb des Schirms") };
+  });
+  // Atteignable : le centre du bouton tombe-t-il sur lui (ou sur un enfant) ?
+  const kr = k.getBoundingClientRect();
+  const traf = document.elementFromPoint(Math.round(kr.left + kr.width / 2), Math.round(kr.top + kr.height / 2));
+  const aufDemKnopf = !!traf && (traf === k || k.contains(traf) || traf.contains(k));
+  const block = document.querySelector('[data-anker="dokument.unterschrift-pad"]');
+  return { vw: innerWidth, vh: innerHeight, pad: R(cv), knopf: R(k), band, tinte,
+    block: block ? R(block) : null, prob,
+    cw: cv.width, ch: cv.height, aufDemKnopf, trafKlasse: traf ? (traf.className || traf.tagName) + "" : "nichts",
+    scrollY: Math.round(window.scrollY), knopfAus: !!k.disabled };
+};
+
+const drin = (q, m) => q.l >= -0.5 && q.r <= m.vw + 0.5 && q.t >= m.band.o - 0.5 && q.b <= m.band.u + 0.5;
+const txt = (q) => `${nr(q.l)},${nr(q.t)}..${nr(q.r)},${nr(q.b)}`;
+
+async function lauf() {
+  if (!PFAD) { kaputt("kein Chromium im Container (CHROME_PATH / /opt/pw-browsers/chromium)"); return; }
+  let chromium;
+  try { ({ chromium } = await import("playwright")); }
+  catch (e) { kaputt("playwright fehlt: " + String(e && e.message).split("\n")[0]); return; }
+  let viteStarten;
+  try { ({ viteStarten } = await import("../r354/_harness.mjs")); }
+  catch (e) { kaputt("Harness fehlt: " + String(e && e.message).split("\n")[0]); return; }
+
+  let vite = null, browser = null;
+  try {
+    try { vite = await viteStarten(); }
+    catch (e) { kaputt("vite startet nicht: " + String(e && e.message).split("\n")[0]); return; }
+    const URSPRUNG = `http://127.0.0.1:${vite.port}`;
+    // --disable-gpu : im Container fiel Chromium sonst zufällig mit SEGV
+    // (SharedImageManager) — derselbe Vermerk steht in der jsdom-nahen Bank.
+    browser = await chromium.launch({ executablePath: PFAD, args: ["--headless", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"] });
+
+    for (const [w, h] of VP) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true,
+        deviceScaleFactor: 2, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+      // Rien ne sort : seule l'origine de vite passe.
+      await ctx.route("**/*", (r) => (r.request().url().startsWith(URSPRUNG) ? r.continue() : r.abort()));
+      const page = await ctx.newPage();
+      const fehler = [];
+      page.on("pageerror", (e) => fehler.push(String(e).slice(0, 200)));
+      try {
+        await page.goto(`${URSPRUNG}/?dev=ma&mid=${MID}`, { waitUntil: "domcontentloaded", timeout: 120000 });
+        if (!await page.waitForSelector('[data-anker="sakra-mappe-zu-dokument"]', { state: "attached", timeout: 120000 }).catch(() => null)) {
+          kaputt(`${w}x${h}: die Mappe des Mitarbeiters erscheint nicht (mid=${MID})`); await ctx.close(); continue;
+        }
+        await warte(4000);
+        await page.evaluate(() => { const b = document.querySelector(".fl-skip"); if (b) b.click(); });
+        await warte(600);
+        // Das Haus scrollt sanft (html{scroll-behavior:smooth}) : für die
+        // Messung sofort, damit kein Lauf auf eine Animation wartet.
+        await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; });
+
+        const auf = await page.evaluate(() => {
+          const e = [...document.querySelectorAll('[data-anker="sakra-mappe-zu-dokument"]')].find((x) => /^LNW-/.test(x.getAttribute("data-vorlage") || ""));
+          if (!e) return "kein LNW in der Mappe";
+          const b = e.querySelector('[data-anker="sakra-mappe-zu-oeffnen"]');
+          if (!b) return "LNW ohne Öffnen-Knopf";
+          b.click(); return "ok:" + e.getAttribute("data-vorlage");
+        });
+        if (!String(auf).startsWith("ok:")) { kaputt(`${w}x${h}: ${auf}`); await ctx.close(); continue; }
+        sag(`     ${w}x${h}: Leistungsnachweis offen (${String(auf).slice(3)})`);
+        await page.waitForSelector('[data-anker="dokument.pdf-ansicht"]', { state: "attached", timeout: 60000 }).catch(() => {});
+        await warte(1500);
+
+        // WIE EIN MENSCH : er scrollt selbst bis zu den Unterschriften —
+        // das ist SEIN Scrollen, es gehört zum Weg und wird nicht gemessen.
+        const hin = await page.evaluate(() => {
+          const z = document.querySelector('[data-anker="dokument.unterschriften"]');
+          if (!z) return "keine Sektion Unterschriften";
+          z.scrollIntoView({ block: "start", behavior: "instant" });
+          return "ok";
+        });
+        if (hin !== "ok") { kaputt(`${w}x${h}: ${hin}`); await ctx.close(); continue; }
+        await warte(700);
+        // Dann tippt er auf den Knopf — mit dem Finger, auf seine echten
+        // Koordinaten, nicht per el.click(): ein Tap ist eine Geste, und die
+        // Wache des Schirms unterscheidet sie von einem Aufruf.
+        const kn = page.locator('[data-anker="dokument.unterschrift-oeffnen"]').first();
+        if (!await kn.count()) { kaputt(`${w}x${h}: kein Knopf « In der App unterschreiben »`); await ctx.close(); continue; }
+        await kn.scrollIntoViewIfNeeded().catch(() => {});
+        await warte(400);
+        const kb = await kn.boundingBox();
+        if (!kb) { kaputt(`${w}x${h}: der Knopf hat keine Box`); await ctx.close(); continue; }
+        await page.touchscreen.tap(kb.x + kb.width / 2, kb.y + kb.height / 2);
+        if (!await page.waitForSelector("canvas.signatur-pad", { state: "attached", timeout: 30000 }).catch(() => null)) {
+          kaputt(`${w}x${h}: das Pad erscheint nicht`); await ctx.close(); continue;
+        }
+        // Die Wache des Öffnens läuft ab (dieselbe Wartezeit wie in der
+        // bestehenden Bank), dann ist der Strich der nächste Anstoß.
+        await warte(3400);
+
+        const box = await page.locator("canvas.signatur-pad").boundingBox();
+        if (!box) { kaputt(`${w}x${h}: das Pad hat keine Box`); await ctx.close(); continue; }
+
+        // EIN Strich, am Finger, wie die Auflage ihn meint.
+        await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2).catch(() => {});
+        const y0 = box.y + box.height * 0.62;
+        await page.mouse.move(box.x + 18, y0);
+        await page.mouse.down();
+        for (let i = 1; i <= 16; i++) {
+          await page.mouse.move(box.x + 18 + (box.width - 36) * i / 16, y0 - box.height * 0.3 * Math.sin((i / 16) * Math.PI));
+        }
+        await page.mouse.up();
+        await warte(1800);
+
+        const m = await page.evaluate(MESSEN);
+        if (m.fehlt) { kaputt(`${w}x${h}: ${m.fehlt} fehlt nach dem Strich`); await ctx.close(); continue; }
+        if (DUMP) { mkdirSync(DUMP, { recursive: true }); await page.screenshot({ path: path.join(DUMP, `sakra-pad-${w}x${h}.png`) }); }
+
+        const BAND = `0,${nr(m.band.o)}..${m.vw},${nr(m.band.u)}`;
+        const bandH = m.band.u - m.band.o;
+        sag(`     ${w}x${h}: Band ${nr(bandH)} px hoch (${nr(m.band.o)}..${nr(m.band.u)} von ${m.vh})`
+          + (m.block ? ` · Block « Pad + Aktionen » ${nr(m.block.h)} px hoch (${txt(m.block)})` : " · Block nicht gefunden")
+          + (m.block ? ` · passt der Block ins Band? ${m.block.h <= bandH + 0.5 ? "ja" : "NEIN, er ist " + nr(m.block.h - bandH) + " px zu hoch"}` : ""));
+        // (1) der Strich hat genommen
+        if (m.tinte < 0) kaputt(`${w}x${h} ①: die Tinte ist nicht lesbar (getImageData)`);
+        else if (m.tinte === 0) rot(`${w}x${h} ① der Strich hat nicht genommen: 0 Tinte-Pixel auf ${m.cw}x${m.ch}`);
+        else gruen(`${w}x${h} ① der Strich hat genommen: ${m.tinte} Tinte-Pixel auf ${m.cw}x${m.ch}`);
+        // (2) das Pad im Band
+        if (!drin(m.pad, m)) rot(`${w}x${h} ② Pad ${txt(m.pad)} außerhalb von ${BAND}`);
+        else gruen(`${w}x${h} ② Pad ${txt(m.pad)} im Band ${BAND}`);
+        // (3) der Knopf im Band und erreichbar
+        if (!drin(m.knopf, m)) rot(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} außerhalb von ${BAND}`);
+        else if (!m.aufDemKnopf) rot(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} liegt im Band, aber verdeckt: der Punkt in seiner Mitte trifft ${m.trafKlasse}`);
+        else gruen(`${w}x${h} ③ « Unterschrift speichern » ${txt(m.knopf)} im Band und frei${m.knopfAus ? " (noch gesperrt)" : ""}`);
+        // (5) das Pad bleibt unter dem Finger frei
+        const pr = m.prob || [];
+        const drauss = pr.filter((q) => !q.imSchirm);
+        const zu5 = pr.filter((q) => q.imSchirm && !q.aufDemPad);
+        if (drauss.length === pr.length) sag(`     ${w}x${h} ⑤ nicht beurteilbar: das Pad liegt nicht am Schirm — das sagt ②, nicht ⑤`);
+        else if (zu5.length) rot(`${w}x${h} ⑤ das Pad ist im unteren Drittel verdeckt: ${zu5.map((q) => `${q.x},${q.y} trifft ${q.traf}`).join(" · ")}`);
+        else gruen(`${w}x${h} ⑤ das Pad ist im unteren Drittel frei (${pr.length - drauss.length} von ${pr.length} Punkten am Schirm)`);
+        // (4) es kommt zur Ruhe. Der Schirm DARF das Pad heranholen — das ist
+        // seine Aufgabe (padImBlick). Was er nicht darf: danach weiter
+        // springen, während die Person unterschreibt. Zwei Lesungen, 1,6 s
+        // auseinander, ohne dass das Banc etwas anfasst.
+        await warte(1600);
+        const m2 = await page.evaluate(MESSEN);
+        const ruht = !m2.fehlt && Math.abs(m2.pad.t - m.pad.t) <= 1 && Math.abs(m2.knopf.t - m.knopf.t) <= 1 && m2.scrollY === m.scrollY;
+        if (!ruht) rot(`${w}x${h} ④ der Schirm kommt nicht zur Ruhe: Pad ${nr(m.pad.t)} → ${nr(m2.pad.t)}, Knopf ${nr(m.knopf.t)} → ${nr(m2.knopf.t)}, scrollY ${m.scrollY} → ${m2.scrollY}`);
+        else gruen(`${w}x${h} ④ der Schirm ruht: Pad und Knopf unverändert, scrollY ${m.scrollY}`);
+
+        if (fehler.length) sag(`     ${w}x${h}: ${fehler.length} Seitenfehler, erster: ${fehler[0]}`);
+      } finally { await ctx.close().catch(() => {}); }
+    }
+  } catch (e) {
+    kaputt("unerwartet: " + String((e && e.stack) || e).split("\n").slice(0, 2).join(" | "));
+  } finally {
+    if (browser) await browser.close().catch(() => {});
+    if (vite) vite.beenden();
+  }
+}
+
+await lauf();
+sag(code === 0 ? "ALLES GRÜN" : code === 1 ? "ROT" : "BANK KAPUTT (kein Urteil über den Code)");
+process.exit(code);

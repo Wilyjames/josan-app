@@ -4309,7 +4309,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* -- Fuhrpark 23.07 : signature sur téléphone + clauses du protocole -- */
 .signatur-wrap{border:1.5px dashed #C9A85E;border-radius:14px;background:#FFFDF8;padding:6px}
-.signatur-pad{display:block;width:100%;border-radius:10px;background:#fff;cursor:crosshair}
+.signatur-pad{display:block;width:100%;border-radius:10px;background:#fff;cursor:crosshair;height:var(--sig-h,150px);height:min(var(--sig-h,150px),max(72px,26dvh))/* HOTFIX 4 (#43) : la hauteur voulue (--sig-h, posee par SignaturPad), bornee a 26 % d un ecran bas ; padMessen lit la hauteur reelle */}
 .signatur-fuss{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 2px}
 [data-theme=dark] .signatur-wrap{background:#171D26;border-color:#8E7135}
 [data-theme=dark] .signatur-pad{background:#E9EDF2}
@@ -21356,7 +21356,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    ============================================================ */
 .dle-mitte{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
 .dle-mitte>.dle-flaeche{flex:1 1 auto;min-height:120px}
-.dle-pad{box-sizing:border-box;flex:0 0 auto;max-height:58%;overflow-y:auto;overscroll-behavior:contain;
+.dle-pad{box-sizing:border-box;flex:0 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;/* HOTFIX 4 (#43) : 58 % coupait Fertig a 360 x 740 (778 pour 740) ; le pad prend sa hauteur, la feuille garde ses 120 px */
  padding:var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom));
  border-top:1px solid var(--linie);background:var(--flaeche)}
 .dka-kpad{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
@@ -21364,7 +21364,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dka-kpad-name>span{font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--akzent-tx)}
 .dka-kpad-name>.inp{min-height:var(--tap);font-size:var(--fs-md)}
 .dka-kpad .signatur-pad{width:100%;box-sizing:border-box}
-.dka-kpad-fertig{min-height:var(--tap);width:100%}
+.dka-kpad-fertig{min-height:var(--tap);width:100%;position:sticky;bottom:0;z-index:1}
 .dka-bauue{white-space:normal}
 .dka-unterschrift-leiste{margin-top:var(--sp-2)}
 .dka-unterschrift-leiste>.dka-e-grund{flex:1 1 100%;margin:0}
@@ -21373,9 +21373,9 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 @media (max-height:500px) and (orientation:landscape){
  .dle-mitte{flex-direction:row}
  .dle-mitte>.dle-flaeche{min-height:0}
- .dle-pad{flex:0 0 46%;max-height:none;max-width:420px;border-top:0;border-left:1px solid var(--linie);
+ .dle-pad{flex:0 0 60%;max-height:none;max-width:560px;border-top:0;border-left:1px solid var(--linie);
   padding-bottom:var(--sp-2)}
- .dka-kpad{gap:var(--sp-1)}
+ .dka-kpad{gap:var(--sp-1) var(--sp-2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-auto-flow:row dense;align-items:start}.dka-kpad>.dka-kpad-name{grid-column:1}.dka-kpad>.signatur-wrap{grid-column:2;grid-row:1/span 3}.dka-kpad>.dka-kpad-fertig{grid-column:2;grid-row:4}.dka-kpad>[role=alert]{grid-column:1/-1/* HOTFIX 4 (#43) : couche, 337 px pour 394 de pad, Fertig a 394..439 sous le bord ; les noms a gauche, le trait et Fertig a droite */}
 }
 @media (min-width:1024px) and (min-height:600px){
  .dle-voile:has(.dle-pad){background:var(--flaeche)}

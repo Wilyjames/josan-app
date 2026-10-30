@@ -58,7 +58,7 @@ import { tt, ttFor } from "../../../i18n.js";
 // possible : la loi pure du geste (zone, état, nom proposé) et le pad du
 // Übergabeprotokoll, posé par-dessus la feuille dans le lecteur 475.
 import { bauueberwacherStand, BAUUEBERWACHER_TEXT } from "../../../lib/dokument/bauueberwacher.js";
-import SignaturPad from "../../../components/SignaturPad.jsx";
+import SignaturPad from "../../../components/SignaturPad.jsx"; import { padImBlick } from "../../../components/padInSicht.js"; // HOTFIX 4 : le champ et son bouton à l'œil, pas la feuille
 import { ereignisKennungNeu } from "../../../lib/dokument/kundenmodus.js";
 /** Clause 393 : ce que le Bauüberwacher lit sur l'appareil de la Sakra est en
  *  allemand d'office, quelle que soit la langue du téléphone (la même règle
@@ -350,7 +350,7 @@ export default function DokumentAnsicht({
     if (!zumPad.current || leser) return;
     zumPad.current = false;
     const el = padRef.current;
-    if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "center" });
+    if (el) return padImBlick(el); // HOTFIX 4 : le champ et son bouton restent dans la bande pendant que la page finit de se poser et apres chaque trait (padInSicht.js)
   }, [leser, zeichnen]);
   // Wortlaut 263 ② — le mode « Bearbeiten » est FERMÉ par défaut : on ouvre un
   // document pour le lire, et on demande à le corriger.
@@ -1656,7 +1656,7 @@ export default function DokumentAnsicht({
                         // La page qui PORTE la case : la Baustellenkontrolle signe sur sa page 2.
                         seite={ansicht && Array.isArray(ansicht.seiten) && ansicht.seiten.length
                           ? (ansicht.seiten[feldSeitenIndex(unterschriftFeld(d.vorlage, z.id))] || null) : null}
-                        feld={unterschriftFeld(d.vorlage, z.id)} label={z.label} bild={zeichnen.bild}
+                        feld={unterschriftFeld(d.vorlage, z.id)} label={z.label} bild={zeichnen.bild} blattFaltbar /* FEHLER 21 : la feuille repliée au départ, seul endroit qui le demande — il manque 95 px (360 × 740) pour le pad et « Unterschrift speichern » */
                         onChange={(bild) => setZeichnen((alt) => (alt ? { ...alt, bild } : alt))} />
                       <div className="dka-pad-akt">
                         {/* S38 : un bouton qui refuse dit POURQUOI, une phrase par cause. */}
