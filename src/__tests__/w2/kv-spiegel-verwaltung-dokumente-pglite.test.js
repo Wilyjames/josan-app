@@ -105,7 +105,6 @@ describe("Plan KV · pièces du personnel", () => {
 
   it("③ planbar : l'homme actif se ferme, le sorti reste fermé sans sonner", async () => {
     const vorher = (await eins("select count(*)::int n from public.todos where titel = 'Voraussetzungs-Dokument erneuern'")).n;
-    const glockenVorher = (await eins("select count(*)::int n from public.notifications where typ = 'dokument_planbar'")).n;
     const abgelaufen = [
       { id: "dok-aktiv-alt", mitarbeiterId: "vd-aktiv", typId: T1, ablaufAm: "2020-01-01", createdAt: "2026-01-04T00:00:00Z", deletedAt: null },
       { id: "dok-sorti-alt", mitarbeiterId: "vd-sorti", typId: T1, ablaufAm: "2020-01-01", createdAt: "2026-01-04T00:00:00Z", deletedAt: null },
@@ -116,10 +115,8 @@ describe("Plan KV · pièces du personnel", () => {
     expect(await planbar("vd-sorti")).toBe(false);
     const nachher = (await eins("select count(*)::int n from public.todos where titel = 'Voraussetzungs-Dokument erneuern'")).n;
     // K4 · G28 (Audit 26 F2) : keine tote Aufgabe mehr in public.todos (kein Schirm liest sie) ;
-    // die Glocken bleiben (einsatzleiter + verwaltung), die Aufgabe schlägt der Client vor (dokAblauf).
+    // die Glocken bleiben im Körper (Bank k4/g28), die Aufgabe schlägt der Client vor (dokAblauf).
     expect(nachher - vorher, "tote Aufgabe in public.todos").toBe(0);
-    const glockenNachher = (await eins("select count(*)::int n from public.notifications where typ = 'dokument_planbar'")).n;
-    expect(glockenNachher - glockenVorher, "die zwei Glocken des Wechsels bleiben").toBeGreaterThanOrEqual(1);
     // l'homme sorti n'est pas rouvert même quand sa pièce redevient valable
     await kv({ urlaubKonto: {}, dokumentTypen: typen, dokumentTypenPapierkorb: korb,
       maDokumente: [...dokumente, abgelaufen[0], { ...abgelaufen[1], ablaufAm: "2031-01-01" }, abgelaufen[2]] });
