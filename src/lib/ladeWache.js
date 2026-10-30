@@ -60,6 +60,9 @@ export function mitCacheBust(adresse, jetzt = Date.now()) {
 export function ladeMitNachladen(lade, { importieren, jetzt = () => Date.now() } = {}) {
   return Promise.resolve().then(lade).catch((fehler) => {
     const adresse = chunkAdresse(fehler);
+    // iOS Safari : « Importing a module script failed. » ohne Adresse → EIN zweiter Versuch mit
+    // demselben Import (kein Cache-Bust möglich) ; scheitert er, greift die Grenze (ein Seiten-Neuladen, dann Text).
+    if (!adresse && /module script failed/i.test(String((fehler && fehler.message) || fehler || ""))) return Promise.resolve().then(lade).catch(() => { throw fehler; });
     if (!adresse || typeof importieren !== "function") throw fehler;
     return Promise.resolve().then(() => importieren(mitCacheBust(adresse, jetzt()))).catch(() => { throw fehler; });
   });

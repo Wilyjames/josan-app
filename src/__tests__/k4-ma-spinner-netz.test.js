@@ -106,10 +106,59 @@ describe("③ Fauler Teil · Chunk-404 → einmal nachladen → Fehlertext", () 
     await expect(ladeMitNachladen(() => Promise.reject(fehler404), { importieren })).rejects.toBe(fehler404);
     expect(importieren).toHaveBeenCalledTimes(1);
   });
+  it("iOS Safari (ohne Adresse) : EIN zweiter Versuch mit demselben Import, sonst der erste Fehler", async () => {
+    const safari = new TypeError("Importing a module script failed.");
+    let n = 0;
+    const m = await ladeMitNachladen(() => (++n === 1 ? Promise.reject(safari) : Promise.resolve({ default: "ok" })), { importieren: vi.fn() });
+    expect(m.default).toBe("ok"); expect(n).toBe(2);
+    let k = 0;
+    await expect(ladeMitNachladen(() => { k++; return Promise.reject(safari); }, { importieren: vi.fn() })).rejects.toBe(safari);
+    expect(k).toBe(2);
+  });
   it("ein Fehler ohne Adresse (Programmfehler) wird nicht nachgeladen", async () => {
     const importieren = vi.fn();
     const e = new Error("boom");
     await expect(ladeMitNachladen(() => Promise.reject(e), { importieren })).rejects.toBe(e);
     expect(importieren).not.toHaveBeenCalled();
+  });
+});
+
+describe("④ 401-Flut (#43 6522743158) · genau ein Refresh, dann Abmeldung, keine Schleife", () => {
+  const warte = () => new Promise((r) => setTimeout(r, 0));
+  async function frisch(antworten) {
+    vi.resetModules();
+    const S = await import("../lib/sitzung-tot.js");
+    const aufrufe = [];
+    vi.stubGlobal("window", { storage: { sitzungBeenden: () => { aufrufe.push(S.sitzungErzwungen()); return Promise.resolve(antworten.shift()); } } });
+    return { S, aufrufe };
+  }
+  it("Refresh « gelingt », der Server sagt weiter 401 → zweiter Versuch ERZWINGT die Abmeldung ; 200 × 401 = 2 Aufrufe", async () => {
+    const { S, aufrufe } = await frisch([false, true]);
+    const t0 = Date.now();
+    expect(S.sitzungTotMelden(t0)).toBe(true);                       // 1. 401 → ein Refresh
+    for (let i = 0; i < 100; i++) S.sitzungTotMelden(t0);            // Welle während des Refresh : nichts
+    await warte();
+    for (let i = 0; i < 50; i++) expect(S.sitzungTotMelden(Date.now())).toBe(false);   // Schonfrist : alte Anfragen
+    expect(S.sitzungTotMelden(Date.now() + S.SITZUNG_SCHONFRIST_MS + 1)).toBe(true);    // wieder 401 → erzwungen
+    for (let i = 0; i < 50; i++) S.sitzungTotMelden(Date.now() + S.SITZUNG_SCHONFRIST_MS + 2);
+    await warte();
+    expect(aufrufe).toEqual([false, true]);   // [kein Zwang = Refresh, Zwang = Abmeldung ohne Refresh]
+    expect(S.sitzungTotSchonGemeldet(), "abgemeldet : der Riegel bleibt zu, keine Schleife").toBe(true);
+    vi.unstubAllGlobals();
+  });
+  it("Refresh scheitert vorübergehend (Promise abgelehnt) → nächster 401 erzwingt die Abmeldung", async () => {
+    vi.resetModules();
+    const S = await import("../lib/sitzung-tot.js");
+    const aufrufe = [];
+    vi.stubGlobal("window", { storage: { sitzungBeenden: () => { aufrufe.push(S.sitzungErzwungen()); return aufrufe.length === 1 ? Promise.reject(new Error("503")) : Promise.resolve(true); } } });
+    S.sitzungTotMelden(Date.now()); await warte();
+    S.sitzungTotMelden(Date.now() + 10_000); await warte();
+    expect(aufrufe).toEqual([false, true]);
+    vi.unstubAllGlobals();
+  });
+  it("supabase.js : Refresh mit Frist, erzwungen OHNE Refresh ; sitzungBeenden bleibt die eine Porte (Zeilen neutral)", () => {
+    const SUPA = lies("src/supabase.js");
+    expect(SUPA).toMatch(/sitzungErzwungen\(\) \? \{ data: null, error: \{ status: 401/);
+    expect(SUPA).toContain("await mitFrist((async () => await supabase.auth.refreshSession())(), 8000)");
   });
 });

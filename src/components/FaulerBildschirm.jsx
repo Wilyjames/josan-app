@@ -150,7 +150,7 @@ export function faul(lade) {
   // au montage de chaque instance : une saisie en cours n'est jamais remontée.
   let fertig = null;
   // R3.4 (U6) : un module livré vide devient une erreur de chunk périmé.
-  const nachladen = () => ladeMitNachladen(lade, { importieren: (u) => import(/* @vite-ignore */ u) }); const L = React.lazy(() => nachladen().then(modulGeliefert));   // K4-MA-SPINNER (Hotfix 15) : Chunk-Fehler (404 nach Deploy, alter SW) → EINMAL mit Cache-Bust nachladen, sonst Fehlertext der Grenze ; ein Chunk ohne Antwort → LadeWache
+  const nachladen = () => ladeMitNachladen(lade, { importieren: (u) => import(/* @vite-ignore */ u) }); const L = React.lazy(() => Promise.resolve().then(nachladen).then(modulGeliefert));   // K4-MA-SPINNER (Hotfix 15) : Chunk-Fehler (404 nach Deploy, alter SW) → EINMAL mit Cache-Bust nachladen, sonst Fehlertext der Grenze ; ein Chunk ohne Antwort → LadeWache
   const F = (props) => {
     const [direkt] = React.useState(() => fertig);
     return (
