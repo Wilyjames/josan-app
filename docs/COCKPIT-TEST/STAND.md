@@ -262,5 +262,5 @@ K3 meldet jeden Punkt einzeln. K4 nennt in den ERGEBNIS-Dateien nur die Zählung
 | Zeit (UTC) | Änderung | von |
 |---|---|---|
 | 2026-10-30 14:1x | Erste Fassung: Kapitel 03/04–30, Konto je Kapitel, Format für ERGEBNIS-*.md. Noch keine Testzweige `test/cockpit-*` auf dem Remote (ls-remote 14:1xZ) | K3-AUDIT-GESAMT |
-| 2026-10-30 14:4x | Stündlicher Weckruf: 18 ERGEBNIS-Dateien (K3 9, K4 9) und Stand-Zeilen auf #43 bis 14:40Z eingelesen. 308 Punkte in 21 Kapiteln. Fix-Zweige der ROT verknüpft, Cockpit-ROT auf Lücken-Zweigen auch in LUECKEN-STAND.md | K3-AUDIT-GESAMT |
+| 2026-10-30 14:4x | Stündlicher Weckruf: 18 ERGEBNIS-Dateien (K3 9, K4 9) und Stand-Zeilen auf #43 bis 14:40Z eingelesen. 426 Punkte in 21 Kapiteln. Fix-Zweige der ROT verknüpft, Cockpit-ROT auf Lücken-Zweigen auch in LUECKEN-STAND.md | K3-AUDIT-GESAMT |
 
