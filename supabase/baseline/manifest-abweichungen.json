@@ -2536,6 +2536,33 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031110400": [
+      "funktion:plan_leer_normal(p jsonb)",
+      "funktion:plan_spalten_ohne(p_blk jsonb, p_ln boolean, p_mat boolean)",
+      "funktion:plan_woche_nur_eigene_spalten(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_leer_normal(p jsonb)",
+      "koerper:plan_spalten_ohne(p_blk jsonb, p_ln boolean, p_mat boolean)",
+      "koerper:plan_woche_nur_eigene_spalten(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_woche_schreiben(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "policy:baustellen_hinweise.baustellen_hinweise_delete",
+      "policy:baustellen_hinweise.baustellen_hinweise_insert",
+      "policy:baustellen_hinweise.baustellen_hinweise_update",
+      "policy:plan_bloecke.plan_bloecke_delete",
+      "policy:plan_bloecke.plan_bloecke_insert",
+      "policy:plan_bloecke.plan_bloecke_update",
+      "policy:plan_wochen.plan_wochen_delete",
+      "policy:plan_wochen.plan_wochen_insert",
+      "policy:plan_wochen.plan_wochen_update",
+      "policy:schicht_zeilen.schicht_zeilen_delete",
+      "policy:schicht_zeilen.schicht_zeilen_insert",
+      "policy:schicht_zeilen.schicht_zeilen_update",
+      "policy:schichten.schichten_delete",
+      "policy:schichten.schichten_insert",
+      "policy:schichten.schichten_update",
+      "policy:zuweisungen.zuweisungen_delete",
+      "policy:zuweisungen.zuweisungen_insert",
+      "policy:zuweisungen.zuweisungen_update"
     ]
   }
 }
