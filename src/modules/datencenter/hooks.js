@@ -3,7 +3,7 @@
 //  le tri choisi (persisté). Aucune écriture métier.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { aufSchreiben } from "../../lib/storage.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
@@ -129,7 +129,7 @@ function useQuellenSynchron() {
 
 export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKategorie = null } = {}) {
   useQuellenSynchron();
-  const einstQ = useQuery({ queryKey: DATENCENTER_QK, queryFn: () => datencenterRepository.einstellungen() });
+  const einstQ = useQuery({ queryKey: DATENCENTER_QK, queryFn: () => datencenterRepository.einstellungen() }); const qc = useQueryClient();
   // 26.10.2026 · W2 P13 — une vue d'UNE catégorie (le sélecteur ouvert sur
   // les LN) ne lit que les sources de cette catégorie, reclassements de la
   // couche d'affichage compris (`quellenFuerKategorie`, qui attend donc les
@@ -141,7 +141,7 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
   const quellenQ = useQuery({
     queryKey: nurQuellen ? [...QUELLEN_QK, "nur", nurQuellen.join(",")] : QUELLEN_QK,
     queryFn: () => datencenterRepository.quellen(nurQuellen ? { nur: nurQuellen } : undefined),
-    enabled: !!einstQ.data || einstQ.isError, staleTime: 5 * 60_000,   // G5 : la couche d'affichage d'abord (elle borne les sources ; illisible → tout lire) ; le temps réel relit la source qui bouge, rouvrir ne relit plus tout après 30 s
+    enabled: !!einstQ.data || einstQ.isError, staleTime: 5 * 60_000, placeholderData: nurQuellen ? () => qc.getQueryData(QUELLEN_QK) : undefined,   // G5 : la couche d'affichage d'abord (elle borne les sources ; illisible → tout lire) ; le temps réel relit la source qui bouge, rouvrir ne relit plus tout après 30 s ; une lecture pleine déjà en cache sert d'attente (sur-ensemble, le voile filtre)
   });
   // Cycle de vie repris de l'Eingang — même sidecar, donc même historique.
   const statusQ = useQuery({ queryKey: ["dateien", "status"], queryFn: () => datencenterRepository.bearbStatusList() });

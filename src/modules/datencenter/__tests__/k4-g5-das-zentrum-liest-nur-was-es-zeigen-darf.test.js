@@ -14,6 +14,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { quellenFuerKategorien, quellenFuerKategorie } from "../quellenTeil.js";
 import { sichtbareKategorien } from "../logic.js";
 import { datencenterRepository } from "../repository.js";
+import { loeschProtokollLesen, loeschProtokollGemerkt, _loeschProtokollVergessen, LOESCH_PROTOKOLL_MS } from "../loeschProtokoll.js";
 
 const VERTRAULICHE_QUELLEN = ["state:lohn", "state:lohnexporte", "state:antraege", "state:verwaltung"];
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -60,22 +61,33 @@ describe("G5 ② der Hook ist verdrahtet", () => {
   });
   it("wartet auf die Anzeige-Schicht, liest bei deren Ausfall alles, hält 5 min", () => {
     expect(h).toMatch(/enabled: !!einstQ\.data \|\| einstQ\.isError, staleTime: 5 \* 60_000/);
+    expect(h).toMatch(/placeholderData: nurQuellen \? \(\) => qc\.getQueryData\(QUELLEN_QK\) : undefined/);
   });
 });
 
 describe("22-3 / 22-14", () => {
   const h = lies("../hooks.js");
   const v = lies("../components/DatencenterView.jsx");
-  it("22-3 : statusUngelesen aus statusQ.isError ; Kacheln « – », Stand gesperrt und benannt", () => {
+  it("22-3 : statusUngelesen aus statusQ.isError ; Kacheln « – », Stand als « nicht gelesen » benannt", () => {
     expect(h).toMatch(/statusUngelesen: !!statusQ\.isError/);
     for (const f of ["neu", "in_bearbeitung", "bearbeitet", "archiviert"])
       expect(v).toContain(`{dz.statusUngelesen ? "–" : dz.bilanz.${f}}`);
-    expect(v).toMatch(/disabled=\{!!dz\.papierkorb \|\| !darfDateien \|\| !!dz\.statusUngelesen\}/);
     expect(v).toMatch(/dz\.statusUngelesen && <div className="fns" data-testid=\{"stand-ungelesen-" \+ d\.id\}>\{tt\("Stand nicht gelesen"\)\}/);
   });
-  it("22-14 : das Lösch-Protokoll über useQuery, nicht bei jedem Öffnen frisch", () => {
-    expect(v).toMatch(/useQuery\(\{ queryKey: \["datencenter", "loeschprotokoll"\], queryFn: \(\) => sGet\(BAUSTELLE_DELETE_AUDIT_KEY, \[\]\), staleTime: 5 \* 60_000 \}\)/);
+  it("22-14 : das Lösch-Protokoll aus dem Zwischenspeicher, eigene Schreibung liest neu", () => {
+    expect(v).toMatch(/useState\(\(\) => loeschProtokollGemerkt\(\) \|\| \[\]\)/);
+    expect(v).toMatch(/aufSchreiben\(\(k\) => \{ if \(k === BAUSTELLE_DELETE_AUDIT_KEY\) lesen\(true\); \}\)/);
     expect(v).not.toMatch(/useEffect\(\(\) => \{ sGet\(BAUSTELLE_DELETE_AUDIT_KEY/);
-    expect(v).toMatch(/aufSchreiben\(\(k\) => \{ if \(k === BAUSTELLE_DELETE_AUDIT_KEY\) protokollNeu\(\); \}\)/);
+  });
+  it("22-14 : eine Lesung je 5 min, frisch auf Verlangen", async () => {
+    _loeschProtokollVergessen();
+    MEM["state:baustelle_delete_audit"] = [{ baustelle: "A" }];
+    expect(await loeschProtokollLesen()).toEqual([{ baustelle: "A" }]);
+    MEM["state:baustelle_delete_audit"] = [{ baustelle: "A" }, { baustelle: "B" }];
+    expect(await loeschProtokollLesen()).toHaveLength(1);            // aus dem Zwischenspeicher
+    expect(await loeschProtokollLesen(false, Date.now() + LOESCH_PROTOKOLL_MS + 1)).toHaveLength(2);
+    MEM["state:baustelle_delete_audit"] = [];
+    expect(await loeschProtokollLesen(true)).toEqual([]);           // frisch
+    expect(loeschProtokollGemerkt()).toEqual([]);
   });
 });

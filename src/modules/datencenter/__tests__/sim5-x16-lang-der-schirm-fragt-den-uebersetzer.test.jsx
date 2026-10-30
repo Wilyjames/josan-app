@@ -50,7 +50,7 @@ vi.mock("@tanstack/react-query", () => {
   const useQuery = (opts) => {
     const o = opts || {};
     const cle = Array.isArray(o.queryKey) ? o.queryKey.join("/") : "";
-    const data = cle === "datencenter/quellen"
+    const data = cle.startsWith("datencenter/quellen")   // G5 (30.10) : la vue lit les sources de SES catégories (clé « …/nur/… »)
       ? { fuelreq: { anfragen: [ANFRAGE] } }
       : cle === "datencenter"
         ? { sortFeld: "datum", sortRichtung: "desc", kategorien: null, dokumente: {} }

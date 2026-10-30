@@ -6,7 +6,7 @@
 //  Le classement est automatique (déduit de l'origine du document) ; le TRI
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { useQuery } from "@tanstack/react-query";   // 22-14 (30.10)
+import { useEffect, useMemo, useRef, useState } from "react"; import { loeschProtokollLesen, loeschProtokollGemerkt } from "../loeschProtokoll.js";   // 22-14 (30.10)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -14,7 +14,7 @@ import { C } from "../../../styles.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { getFile, downloadDataUrl } from "../../../lib/files.js";
-import { sGet, aufSchreiben } from "../../../lib/storage.js";
+import { aufSchreiben } from "../../../lib/storage.js";
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWorte.js";
@@ -93,8 +93,8 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // Wortlaut 04.08 (40) : la suppression est une cascade automatique « avec
   // une documentation ». Ce protocole est la SEULE chose qui survit à une
   // Baustelle supprimée — il doit donc être lisible, pas seulement stocké.
-  const protokollQ = useQuery({ queryKey: ["datencenter", "loeschprotokoll"], queryFn: () => sGet(BAUSTELLE_DELETE_AUDIT_KEY, []), staleTime: 5 * 60_000 });   // 22-14 (30.10) : en cache, plus relu à chaque ouverture
-  const protokoll = Array.isArray(protokollQ.data) ? protokollQ.data : []; const protokollNeu = protokollQ.refetch; useEffect(() => aufSchreiben((k) => { if (k === BAUSTELLE_DELETE_AUDIT_KEY) protokollNeu(); }), [protokollNeu]);   // une suppression écrite ici se relit tout de suite
+  const [protokoll, setProtokoll] = useState(() => loeschProtokollGemerkt() || []);   // 22-14 (30.10) : en cache (loeschProtokoll.js), plus relu à chaque ouverture
+  useEffect(() => { let ok = true; const lesen = (frisch) => loeschProtokollLesen(frisch).then((p) => { if (ok) setProtokoll(p); }).catch(() => {}); lesen(false); const ab = aufSchreiben((k) => { if (k === BAUSTELLE_DELETE_AUDIT_KEY) lesen(true); }); return () => { ok = false; ab(); }; }, []);   // une suppression écrite ici se relit tout de suite
   // PHASE C · 29.09.2026 — ouvrir l'objet Dokument derrière la ligne. Le refus
   // se DIT par un toast : cet écran n'a pas de bandeau d'erreur, et un clic
   // muet serait pire qu'un message.
@@ -661,7 +661,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           mais un controle pose sur une piece absente est un
                           controle qui ne veut rien dire. */}
                       <JosanWahl className="inp sm" data-anker={"datencenter.stand." + d.id} value={d.bearbStatus || "neu"}
-                        disabled={!!dz.papierkorb || !darfDateien || !!dz.statusUngelesen} title={dz.statusUngelesen ? tt("Bearbeitungsstand nicht gelesen") : undefined}
+                        disabled={!!dz.papierkorb || !darfDateien}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
