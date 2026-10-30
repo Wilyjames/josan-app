@@ -373,7 +373,7 @@ export function schichtVergangen(n, now = new Date()) {
  *   - n°191 : les actions à échéance tombent quand le jour est révolu. */
 /** K3-FIX-BEISEITE · 29.10.2026 — « Erinnerung » setzt die Frist AUF dem Eintrag (state:notifv2, `kv.erinnern`). Ein Mitarbeiter ändert dort nur seine eigenen (an ma:<id>, 20261027035900) : auf einem Rundruf (ma:*) oder einer Konto-Glocke sagte der Server 42501, und die Eingabe ging in den Papierkorb (Prod 28.10 14:14). Die Kopie, nie der Speicher, trägt `nichtErinnerbar` ; ohne Betrachter oder für die Disposition bleibt die Liste DIESELBE. */ export function erinnerungMarkieren(liste, who) { if (!Array.isArray(liste) || !who || who.art === "dispo") return liste; const eigen = "ma:" + String(who.id || ""); return liste.map((n) => (n && n.an !== eigen ? { ...n, nichtErinnerbar: true } : n)); } export function aktionenFuer(n, opts) {
   if (!n) return [];
-  let out = (AKTIONEN_REGISTRY[n.typ] || []).map((a) => ({ ...a }));
+  let out = (AKTIONEN_REGISTRY[registerTyp(n)] || []).map((a) => ({ ...a }));   // K11.8 · 30.10.2026 : le registre suit le DESTINATAIRE (registerTyp, fin de fichier)
   // 477 : on ne répond qu'à une QUESTION — ni à une réponse (`ref.relais`),
   // ni à une question dont on ignore l'auteur (rien où renvoyer la réponse).
   if (out.some((a) => a.kind === "antworten") && ((n.ref && n.ref.relais) || !n.von))
@@ -609,4 +609,25 @@ export function kvVerschwundeneIds(vorher, nachher) {
   const ids = (l) => (Array.isArray(l) ? l : []).map((n) => n && n.id).filter(Boolean).map(String);
   const bleibt = new Set(ids(nachher));
   return [...new Set(ids(vorher))].filter((id) => !bleibt.has(id));
+}
+
+// ============================================================
+//  COCKPIT-TEST K11.8 · 30.10.2026 — LA RELANCE « Tankbeleg fehlt » CHEZ
+//  LE MITARBEITER OUVRAIT L'ÉCRAN DU BUREAU.
+//
+//  `kraftstoffRepository.erinnern` écrit à `ma:<id>` le type
+//  `tankbeleg_fehlt`, celui que la Disposition reçoit aussi. Le registre
+//  ne connaissait que la lecture du bureau : « Mitarbeiter erinnern »,
+//  `ziel {view:"fuel"}`, qui REMPLAÇAIT l'adresse de l'avis
+//  (`{tab:"antr"}`) au clic. L'homme lisait qu'il devait se relancer
+//  lui-même, et le doigt n'arrivait pas au Beleg.
+//
+//  Un avis adressé à un Mitarbeiter prend donc la ligne du Mitarbeiter
+//  pour ce même fait : `beleg_fehlt`, « Tankbeleg hochladen » →
+//  Anträge › Kraftstoff. Ni type, ni producteur, ni droit ne change.
+// ============================================================
+const MA_REGISTER = { tankbeleg_fehlt: "beleg_fehlt" };
+function registerTyp(n) {
+  const an = String((n && n.an) || "");
+  return (an.startsWith("ma:") && MA_REGISTER[n.typ]) || n.typ;
 }
