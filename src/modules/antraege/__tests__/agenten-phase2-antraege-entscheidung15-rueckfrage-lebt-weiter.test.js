@@ -34,6 +34,7 @@ import { readFileSync } from "node:fs";
 import { antragStatusMeldung, abwesenheitUeberschneidung,
   ueberschneidungZeitraum, ueberschneidungWort } from "../../abwesenheit/logic.js";
 import { ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG } from "../logic.js";
+import { maStatusWort } from "../../abwesenheit/maAntragListe.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const ENTSCHEIDUNGEN = readFileSync(
@@ -109,8 +110,10 @@ describe("DÉCISION 15 ② la demande suspendue reste VISIBLE et REPRENABLE", ()
   });
 
   it("le Mitarbeiter, chez lui, lit « Rückfrage » et non le mot-machine", () => {
+    // K3-MA-AU-2 · 02-K1 (30.10.2026) : la pastille passe par `maStatusWort` (tous les états ont leur mot).
     expect(APP, "la seule pastille d'état qui affichait un mot-machine")
-      .toContain('tt(a.status==="rueckfrage"?"Rückfrage":a.status)');
+      .toContain('{tt(maStatusWort(a.status))}');
+    expect(maStatusWort("rueckfrage")).toBe("Rückfrage");
   });
 });
 

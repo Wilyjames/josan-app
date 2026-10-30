@@ -71,7 +71,8 @@ describe("02-M2 · Grund und Rückfrage", () => {
     expect(APP).toMatch(/<MaAntragAktionen antrag=\{a\}[^>]*zumChat=\{zumChat\}/);
     expect(APP).toMatch(/zumChat=\{\(\)=>\{setChatStart\(\{seg:"dispo"[^}]*\}\);setTab\("chat"\);\}\}/);
     expect(APP).toMatch(/<MaChat [^>]*start=\{chatStart\}/);
-    expect(APP).toMatch(/useState\(start&&start\.seg==="dispo"\?"dispo":"team"\)/);
+    expect(APP).toMatch(/useEffect\(\(\)=>\{if\(start&&start\.seg==="dispo"\)setSeg\("dispo"\);\},\[start\]\)/);
+    expect(APP).toMatch(/useEffect\(\(\)=>\{if\(tab!=="chat"\)setChatStart\(null\);\},\[tab\]\)/);   // Hinweis K3-PRÜFER-H : einmalig
   });
 });
 

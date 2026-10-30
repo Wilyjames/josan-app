@@ -19540,7 +19540,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
   // change, c'est l'écran sur lequel on ARRIVE — celui qui dit ce qui se passe
   // aujourd'hui, au lieu d'une semaine entière qu'il faut parcourir.
-  const[tab,setTab]=useState("heute");const[chatStart,setChatStart]=useState(null);
+  const[tab,setTab]=useState("heute");const[chatStart,setChatStart]=useState(null);useEffect(()=>{if(tab!=="chat")setChatStart(null);},[tab]);   /* K3-MA-AU-2 : « Antworten » gilt nur für diesen einen Wechsel */
   // ============================================================
   //  07.10.2026 · CLAUSE 407, LOT N6 — L'ONGLET DU MITARBEITER A UNE ADRESSE.
   //  (`/ma/<onglet>`, `lib/navigation/adresse.js`.) Le téléphone est son
@@ -20009,7 +20009,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} viewAs={viewAs} nurLesen={nurLesen} start={chatStart}/>}
+      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} start={chatStart} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
           être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce
@@ -21382,7 +21382,7 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
 // CORRECTION 18.07 (Wortlaut §4/l.141) : le segment « Team » regroupe désormais
 // par SCHICHT (module chat) — plus par Kalenderwoche. Le segment « Disposition »
 // (fil MA↔Dispo, state:msgs) reste inchangé.
-function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false,start=null}){
+function MaChat({data,name,me,msgs,setMsgs,toast,start=null,viewAs,nurLesen=false}){
   // n°303 · Wortlaut 162 — « pas de message de chat en son nom, pas de
   // “gelesen & verstanden” ». Les fils, eux, restent LUS de bout en bout :
   // le n°302 avait déjà retiré la quittance, il restait la plume.
@@ -21393,7 +21393,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false,start=nul
   // en « lu » au seul changement de segment, sous des yeux étrangers.
   const quittiert=maAnsichtLesequittung(viewAs).quittiert;
   const[edD,setEdD]=useState(null);const[edT,setEdT]=useState("");
-  const[seg,setSeg]=useState(start&&start.seg==="dispo"?"dispo":"team");   /* K3-MA-AU-2 · 02-M2 : « Antworten » auf eine Rückfrage öffnet den Faden zur Disposition */
+  const[seg,setSeg]=useState("team");useEffect(()=>{if(start&&start.seg==="dispo")setSeg("dispo");},[start]);   /* K3-MA-AU-2 · 02-M2 : « Antworten » auf eine Rückfrage öffnet den Faden zur Disposition — nur per Griff */
   const[dtopic,setDtopic]=useState("allgemein");
   const[txt,setTxt]=useState("");
   const endRef=useRef();
@@ -21464,7 +21464,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false,start=nul
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht,setAntraege=null,nurLesen=false,zumChat=null}){
+function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht,setAntraege=null,zumChat=null,nurLesen=false}){
   // n°303 · Wortlaut 162 — « pas d'Antrag (Vorschuss, Kraftstoff…) ». Les huit
   // entrées étaient ARMÉES, deux touchent de l'argent. La LISTE de ses demandes
   // et les réclamations de LN restent lues ; seules les portes de dépôt
