@@ -85,7 +85,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
   const stdKonto = ma ? vertragsWochenstunden(sd, ma, `${ab}-01`) : null;
 
   return (
-    <div className="kf-lt stk" data-anker="lohn-azk-einstellungen">
+    <div className="kf-lt stk" data-testid="azk-einstellungen">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⏱</span><span className="sec-t">{tt("AZK-EINSTELLUNGEN")}</span></div>
         <div className="sec-b">
@@ -138,7 +138,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
             <label className="fns" style={{ flex: "1 1 220px" }}>{tt("Grund")}{" "}
               <input className="inp" style={{ width: "100%" }} value={grund} placeholder={tt("optional")} onChange={(e) => setGrund(e.target.value)} />
             </label>
-            <button className="btn sm" data-anker="lohn-azk-einstellung-speichern" data-testid="azk-einstellung-speichern"
+            <button className="btn sm" data-testid="azk-einstellung-speichern"
               disabled={!!pruef.fehler} title={pruef.fehler ? pruef.fehler.map((f) => tt(f)).join(" · ") : ""} onClick={speichern}>
               {tt("Ab Monat speichern")}</button>
           </div>

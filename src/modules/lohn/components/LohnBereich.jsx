@@ -2754,7 +2754,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           {!nurSuivi && <>
             <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
             <button className={seg === "klaerung" ? "on" : ""} onClick={() => setSeg("klaerung")}>{tt("Klärung")}</button>
-            <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button> <button className={seg === "azk" ? "on" : ""} onClick={() => setSeg("azk")} data-anker="lohn-azk-einstellungen-tab">{tt("AZK-Einstellungen")}</button>
+            <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button> <button className={seg === "azk" ? "on" : ""} onClick={() => setSeg("azk")} data-testid="lohn-azk-einstellungen-tab">{tt("AZK-Einstellungen")}</button>
           </>}
         </div>
         <input className="inp search w-text" value={suche}

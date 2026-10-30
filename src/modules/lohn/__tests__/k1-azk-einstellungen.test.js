@@ -130,7 +130,9 @@ describe("K1-AZK · die Porte", () => {
 
   it("⑧b append-only : neue Zeile statt Überschreiben, Rücknahme markiert mit Grund", async () => {
     lohnbuero();
-    const a = await setzen(); await setzen({ werte: { wochenstunden: 30 } });
+    const a = await setzen();
+    expect(await setzen()).toMatchObject({ id: a.id, wiederholung: true });   // Doppelklick : keine zweite Zeile
+    await setzen({ werte: { wochenstunden: 30 } });
     await expect(azkEinstellungenRepository.zuruecknehmen({ id: a.id, grund: " " })).rejects.toThrow(EIN_GRUND_FEHLT);
     await azkEinstellungenRepository.zuruecknehmen({ id: a.id, grund: "Tippfehler", akteur: "Lora Lohn" });
     const alle = await azkEinstellungenRepository.alle();

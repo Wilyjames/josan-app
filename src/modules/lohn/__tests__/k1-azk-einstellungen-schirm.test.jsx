@@ -33,7 +33,7 @@ describe("K1-AZK · der Schirm", () => {
     const pm = zeig("fuhrpark");
     expect(pm).toContain("azk-einstellung-nur-lesen");
     expect(pm).toMatch(/<fieldset disabled/);
-    expect(pm).toContain('data-anker="lohn-azk-einstellungen"');
+    expect(pm).toContain('data-testid="azk-einstellungen"');
     expect(pm).toMatch(/type="month"[^>]*value="\d{4}-\d{2}"(?![^>]*disabled)/);   // der Monat bleibt wählbar
   });
 });

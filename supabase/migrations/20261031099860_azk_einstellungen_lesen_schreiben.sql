@@ -5,7 +5,7 @@
 -- Inhaber : « n'oublie pas les Einstellungen du AZK, avec le Grundlohn usw. »
 -- Der Client (src/modules/lohn/azkEinstellungen.js) führt eine LISTE
 -- append-only { id, ziel, name, ab, werte, grund, akteur, ts, zurueckgenommen } :
--- Soll (Tagesreferenz, Wochenstunden, Arbeitstage), Startsaldo, Grenzen,
+-- Soll (Wochenstunden, Arbeitstage ; die Tagesreferenz bleibt die der ÜZ-Regel), Startsaldo, Grenzen,
 -- Grundlohn-Art — je Mitarbeiter (maId) und als Standard, « gültig ab ».
 -- Personenbezogene Daten der Paie, wie die Korrekturen.
 --

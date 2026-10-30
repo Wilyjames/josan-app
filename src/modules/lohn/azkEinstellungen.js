@@ -82,6 +82,12 @@ const _roh = {
       ziel: z, name: clean(name), ab, werte: p.werte, grund: clean(grund), akteur: akteurVon(akteur),
       ts: new Date().toISOString(), zurueckgenommen: null,
     };
+    // Die Garde des Inhalts (wie azk.js, didem-19) : ein Rejeu ohne Schlüssel — Doppelklick, F5 beim
+    // Senden — legt keine zweite Zeile an. Gleicher Inhalt in derselben Minute, Rücknahmen ausgenommen.
+    const jetztMs = Date.parse(eintrag.ts), werteJson = JSON.stringify(p.werte);
+    const gleich = alle.find((x) => x && !x.zurueckgenommen && Math.abs(jetztMs - Date.parse(x.ts)) <= 60000
+      && String(x.ziel) === z && x.ab === ab && JSON.stringify(x.werte) === werteJson && x.grund === eintrag.grund && x.akteur === eintrag.akteur);
+    if (gleich) return { ...gleich, wiederholung: true };
     await sSet(AZK_EINSTELLUNGEN_KEY, [...alle, eintrag]);
     try {
       await logEreignis({ domaene: "lohn", aktion: "azk_einstellung_gesetzt", akteur: eintrag.akteur,
