@@ -252,8 +252,8 @@ export function wochenStatus(week, conf, conf2) {
 // ------------------------------------------------------------
 //  Agrégats / projections
 // ------------------------------------------------------------
-export const FARBE = { bestaetigt: "gruen", pendeln: "orange", geaendert: "orange", abgelehnt: "rot", offen: "rot" };
-export const farbeFuer = (st) => FARBE[st] || "rot";
+export const FARBE = { bestaetigt: "gruen", pendeln: "orange", geaendert: "orange", abgelehnt: "rot", offen: "orange" };   // QCM K07.12 : « orange, comme la description » — le rouge reste au refus
+export const farbeFuer = (st) => FARBE[st] || FARBE.offen;   // un état inconnu porte le MOT « offen » (UnbestaetigtBoard.jsx:737) — donc sa couleur
 
 // n°320 : ce que le salarié doit confirmer. Une espace surnuméraire et sa
 // semaine paraissait vide — donc « tout confirmé » sans qu'il ait rien vu.
@@ -442,8 +442,8 @@ export function standProPerson(week, statusMap) {
 
 /** LES MOTS des cinq états, là où vivent déjà leurs couleurs (`FARBE`).
  *  La Personalakte en tenait quatre à elle (`geaendert` manquait, et `offen`
- *  y était GRIS là où la maison le peint rouge) : un seul vocabulaire pour un
- *  seul fait. Chaque mot passe par `tt()` chez l'écran — ici, aucune i18n. */
+ *  y était GRIS là où la maison le peint orange depuis QCM K07.12) : un seul
+ *  vocabulaire pour un seul fait. Chaque mot passe par `tt()` chez l'écran — ici, aucune i18n. */
 export const STAND_WORT = {
   bestaetigt: "bestätigt",
   pendeln: "unsicher",

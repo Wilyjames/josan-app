@@ -584,7 +584,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               {(() => { const p = zaehlungPro.get(namensSchluessel(z.name));
                 return p ? <span className="ub-chip blau" title={tt("Schichten bestätigt")}>
                   {p.n}/{p.m}</span> : null; })()}
-              {chip(z.offen.length, "rot", "offen")}
+              {chip(z.offen.length, "orange", "offen")}   {/* QCM K07.12 */}
               {chip(z.pendeln.length, "orange", "unsicher")}
               {chip(z.geaendert.length, "orange", "neu zu bestätigen")}
               {chip(z.abgelehnt.length, "rot2", "abgelehnt")}

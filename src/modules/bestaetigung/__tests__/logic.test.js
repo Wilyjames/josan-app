@@ -187,12 +187,12 @@ describe("détection de changement de version (règle verte)", () => {
       { st: "bestaetigt", ts: "2026-07-16T12:00:00Z", v: 2, aktuelleVersion: 3 });
     expect(st.st).toBe("geaendert");
   });
-  it("couleurs : vert seulement bestätigt@courant ; pendeln/geaendert orange ; abgelehnt/offen rouge", () => {
+  it("couleurs : vert seulement bestätigt@courant ; pendeln/geaendert/offen orange ; abgelehnt rouge (QCM K07.12)", () => {
     expect(farbeFuer("bestaetigt")).toBe("gruen");
     expect(farbeFuer("pendeln")).toBe("orange");
     expect(farbeFuer("geaendert")).toBe("orange");
     expect(farbeFuer("abgelehnt")).toBe("rot");
-    expect(farbeFuer("offen")).toBe("rot");
+    expect(farbeFuer("offen")).toBe("orange");   // QCM K07.12 : « orange, comme la description »
   });
 });
 
