@@ -25,7 +25,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
 import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
-import { isoDay } from "../../lib/dates.js";
+import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze } from "./bueroPlausi.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
@@ -234,7 +234,7 @@ const _roh = {
     const net = stunden != null && stunden !== ""
       ? Math.max(0, +stunden || 0)
       : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
-    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
+    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben."); bueroStundenGrenze(net);   // W1-d (16-H1) : über 12 h bucht die Porte nicht (bueroPlausi.js)
     const ein = { id: rid(), maId, datum, von, bis, stunden: net, notiz, akteur: akteur || "Lohnbüro", ts: new Date().toISOString() };
     // Le champ n'entre que s'il a été DIT : une écriture sans source garde la
     // forme exacte qu'elle avait hier, et le magasin ne porte pas un « on ne
@@ -426,7 +426,7 @@ const _roh = {
       : (von != null || bis != null)
         ? Math.round((netMinutes(neuVon, neuBis) / 60) * 100) / 100
         : (+e.stunden || 0);
-    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
+    if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben."); bueroStundenGrenze(net);   // W1-d (16-H1) : dieselbe Grenze bei der Korrektur
     const jetzt = new Date().toISOString();
     const neu = { ...e, datum: neuDatum, von: neuVon, bis: neuBis, stunden: net,
       notiz: notiz != null ? notiz : e.notiz,
