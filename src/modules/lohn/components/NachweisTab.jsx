@@ -56,7 +56,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // n°143 : le Soll du bureau vient de SES Konditionen, pas du contrat.
       bueroRepository.konfigListe(), sGet(AZK_EINSTELLUNGEN_KEY, [])]); return { antraege, verwaltung, merk, azkKorrekturen, buero, bkonfig, azkEinstellungen }; },
   });
-  const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {}, azkKorrekturen: [], azkEinstellungen: [] }, [q.data]);
+  const quellen = useMemo(() => q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {}, azkKorrekturen: [] }, [q.data]);
 
   // n°143 — DEUX documents, jamais un mélange. Le moteur ne change pas : on
   // lui donne deux jeux de SOURCES disjoints.

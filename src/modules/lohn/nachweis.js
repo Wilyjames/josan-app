@@ -34,9 +34,7 @@ import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrec
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
-import { karteOder } from "../zeitbefund/leser.js";
-// 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change.
-import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
+import { karteOder } from "../zeitbefund/leser.js"; import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -258,18 +256,13 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const ma = maByName(sd, name) || { name };
   // Bloc 12 : le Soll vient du contrat, mais son VOLUME reste réglable
   // (sd.vertragStunden) — le catalogue ne fournit que les défauts.
-  const vertragRoh = vertragMitVolumen(ma, sd);
+  const vertragRoh = vertragMitVolumen(ma, sd); const azkEin = azkEinstellungAm(azkEinstellungen, monat, ma.id);   // K1-AZK : le Soll RÉGLÉ (Wochenstunden, ou Tagesreferenz × Arbeitstage) ; null sans réglage
   // n°143 : un Soll imposé remplace le volume du contrat — c'est ainsi que le
   // document Büro se juge contre SON propre Soll, sans toucher au reste.
-  // K1-AZK (30.10.2026) : un Soll RÉGLÉ par le Lohnmanager (Wochenstunden, ou Tagesreferenz × Arbeitstage,
-  // « gültig ab ») remplace le volume du contrat pour CE mois ; sans réglage, `azkEin.sollMonat` est null.
-  const azkEin = azkEinstellungAm(azkEinstellungen, monat, ma.id);
   const vertrag = (+sollStunden > 0)
     ? { ...(vertragRoh || { label: "Büro" }), stunden: +sollStunden, label: "Büro-Soll" }
     // n°63 : un document sans Soll propre n'emprunte PAS celui du chantier.
-    : ohneEigenenSoll ? null
-    : azkEin.sollMonat != null ? { ...(vertragRoh || { label: "AZK-Einstellung" }), stunden: azkEin.sollMonat, sollQuelle: "azk-einstellung" }
-    : vertragRoh;
+    : ohneEigenenSoll ? null : azkEin.sollMonat != null ? { ...(vertragRoh || { label: "AZK-Einstellung" }), stunden: azkEin.sollMonat, sollQuelle: "azk-einstellung" } : vertragRoh;   // K1-AZK : le réglage du Lohnmanager remplace le volume du contrat pour CE mois
   // BEFUND LNS-N02 : les taux du gabarit se jugent AU MOIS DU DOCUMENT, pas au
   // jour où quelqu'un l'ouvre — un mois clos garde ses valeurs (décision 3).
   const saetze = nachweisSaetze(sd, monat);
@@ -675,10 +668,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   if (azkKorr.length) {
     azk.korrektur = R2(azkKorr.reduce((s, k) => s + (+k.stunden || 0), 0));
     azk.neu = R2(azk.neu + azk.korrektur); azk.unterdeckung = azk.neu < 0;
-  }
-  // K1-AZK : la source du Soll, et les bornes réglées comme MARQUES (elles ne coupent rien — question au Inhaber).
-  if (vertrag && vertrag.sollQuelle) azk.sollQuelle = vertrag.sollQuelle;
-  Object.assign(azk, azkMerkmale(azk.neu, azkEin.werte));
+  } if (vertrag && vertrag.sollQuelle) azk.sollQuelle = vertrag.sollQuelle; Object.assign(azk, azkMerkmale(azk.neu, azkEin.werte));   // K1-AZK : la source du Soll, et les bornes réglées comme MARQUES (elles ne coupent rien)
 
   // ---------- 5. L'en-tête + les contrôles du template ----------
   const zusatzStunden = R2(Object.values(lohnkosten.funktionen).filter((x) => x.zusatz).reduce((s, x) => s + x.stunden, 0));
@@ -938,8 +928,7 @@ function azkStartMonat({ bis, name, einsaetze = [], merk = {}, maId = null,
     if (istBueroKey !== (bereich === "buero")) continue; // chaque compte sa mémoire
     beachte(istBueroKey ? t[2] : t[1]);
   }
-  for (const k of azkKorrekturen || []) if (k && !k.zurueckgenommen) beachte(k.monat);
-  for (const m of startMonate || []) beachte(m);   // K1-AZK : le mois d'un Startsaldo réglé
+  for (const k of azkKorrekturen || []) if (k && !k.zurueckgenommen) beachte(k.monat); for (const m of startMonate || []) beachte(m);   // K1-AZK : le mois d'un Startsaldo réglé
   return start;
 }
 
@@ -952,18 +941,15 @@ const monatsAbstand = (von, bis) => {
 };
 
 export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, tiefe = 12, bereich = null, sollStunden = null, ist = {}, azkKorrekturen = null, azkEinstellungen = null } = {}) {
+  merk = {}, maId = null, tiefe = 12, bereich = null, sollStunden = null, ist = {}, azkKorrekturen = null, azkEinstellungen = null } = {}) { const start = azkStartpunkte(azkEinstellungen, maId);   // K1-AZK : un Startsaldo réglé EST le Vormonat de son mois `ab`
   // R02 (03.09) : la chaîne descend jusqu'au premier mois qui porte quelque
   // chose — `tiefe` n'en est que le plancher. Le compte du bureau ne connaît
   // aucun Einsatz : sa fenêtre ne se règle que sur sa propre mémoire.
-  // K1-AZK : un Startsaldo réglé EST le Vormonat de son mois `ab` — la chaîne ne descend pas plus bas.
-  const start = azkStartpunkte(azkEinstellungen, maId);
   const spanne = monatsAbstand(azkStartMonat({ bis: monat, name, merk, maId, bereich,
     plancher: tiefe, einsaetze: bereich === "buero" ? [] : einsaetze, azkKorrekturen, startMonate: [...start.keys()] }), monat);
   const vormonatVon = (m, rest) => {
     const gespeichert = merk[azkMerkKey(maId, m, bereich)];
-    if (gespeichert && gespeichert.azkVormonat != null) return +gespeichert.azkVormonat || 0;
-    if (start.has(m)) return start.get(m).wert;
+    if (gespeichert && gespeichert.azkVormonat != null) return +gespeichert.azkVormonat || 0; if (start.has(m)) return start.get(m).wert;   // K1-AZK : la main d'abord, puis le Startsaldo — la chaîne ne descend pas plus bas
     if (rest <= 0) return 0;
     const davor = monatDavor(m);
     const vm = vormonatVon(davor, rest - 1);
@@ -999,9 +985,8 @@ export function azkVormonatAuto({ monat, name, sd, einsaetze = [], kategorienVon
 //  laisse passer le solde sans mouvement.
 // ============================================================
 export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () => [],
-  merk = {}, maId = null, bisMonat = null, bereich = null, sollStunden = null, ist = {}, azkKorrekturen = null, azkEinstellungen = null } = {}) {
+  merk = {}, maId = null, bisMonat = null, bereich = null, sollStunden = null, ist = {}, azkKorrekturen = null, azkEinstellungen = null } = {}) { const startpunkte = azkStartpunkte(azkEinstellungen, maId);   // K1-AZK
   const R = (x) => Math.round(x * 100) / 100;
-  const startpunkte = azkStartpunkte(azkEinstellungen, maId);   // K1-AZK
   // n°135 : le motif est la SEULE colonne du journal que le calcul écrit en
   // toutes lettres — les autres passent par le formateur de l'écran. Il
   // annonçait donc « Ist 7.5 h » sur un document où la même heure s'affiche
@@ -1032,8 +1017,7 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
     const m = istBueroKey ? t[2] : t[1];
     if (m) set.add(m);
   }
-  for (const k of azkKorrekturen || []) if (k && !k.zurueckgenommen && k.monat) set.add(k.monat);
-  for (const m of startpunkte.keys()) set.add(m);   // K1-AZK : le mois d'un Startsaldo
+  for (const k of azkKorrekturen || []) if (k && !k.zurueckgenommen && k.monat) set.add(k.monat); for (const m of startpunkte.keys()) set.add(m);   // K1-AZK : le mois d'un Startsaldo
   // n°227 : le journal parcourt les MÊMES mois que la chaîne automatique —
   // toute la fenêtre remontée depuis le mois affiché, pas seulement les mois
   // à Einsätze. Sans cela, un mois porté par ses seules catégories (Krank
@@ -1063,15 +1047,7 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
         schicht: hand.schicht || null, autor: hand.autor || "Hand (Lohnbüro)",
         davor: R(saldo), danach: R(wert) });
       saldo = wert;
-    } else if (!(hand && hand.azkVormonat != null) && startpunkte.has(monat) && R(startpunkte.get(monat).wert) !== R(saldo)) {
-      // K1-AZK : le Startsaldo réglé ouvre le compte de son mois — même règle que la chaîne (la main d'abord).
-      const sp = startpunkte.get(monat), e = sp.eintrag || {};
-      out.push({ datum: (e.ts || "").slice(0, 10) || monat, monat, art: "startsaldo",
-        stunden: R(Math.abs(sp.wert - saldo)), richtung: sp.wert > saldo ? "+" : "−",
-        grund: e.grund || "AZK-Startsaldo (Einstellung)", schicht: null, autor: e.akteur || "Lohnbüro",
-        davor: R(saldo), danach: R(sp.wert) });
-      saldo = sp.wert;
-    }
+    } else if (!(hand && hand.azkVormonat != null) && startpunkte.has(monat) && R(startpunkte.get(monat).wert) !== R(saldo)) { const sp = startpunkte.get(monat), e = sp.eintrag || {}; out.push({ datum: (e.ts || "").slice(0, 10) || monat, monat, art: "startsaldo", stunden: R(Math.abs(sp.wert - saldo)), richtung: sp.wert > saldo ? "+" : "−", grund: e.grund || "AZK-Startsaldo (Einstellung)", schicht: null, autor: e.akteur || "Lohnbüro", davor: R(saldo), danach: R(sp.wert) }); saldo = sp.wert; }   // K1-AZK : le Startsaldo réglé ouvre le compte de son mois — même règle que la chaîne (la main d'abord)
     // n°275 : le motif du journal cite des heures (« Ist 4 h unter Soll 80 h »).
     // Sans le constat, il citait le plan et contredisait le panneau au-dessus.
     // n°276 : il citait aussi un SOLL que le panneau déclare inapplicable. Un
@@ -1079,8 +1055,7 @@ export function azkJournalFuer({ name, sd, einsaetze = [], kategorienVon = () =>
     // tait comme le panneau, et pour la même raison.
     const n = nachweisMonat({ monat, name, sd, einsaetze: eig,
       kategorien: kategorienVon(monat), azkVormonat: saldo, sollStunden, ist, azkKorrekturen, azkEinstellungen,
-      ohneEigenenSoll: ohneEigenenSollFuer(bereich, sollStunden) });
-    const sollWort = n.azk.sollQuelle === "azk-einstellung" ? "(AZK-Einstellung)" : "(Vertrag)";
+      ohneEigenenSoll: ohneEigenenSollFuer(bereich, sollStunden) }); const sollWort = n.azk.sollQuelle === "azk-einstellung" ? "(AZK-Einstellung)" : "(Vertrag)";   // K1-AZK
     // Mois non tenu : azk immobile (n°227) — aucun aufbau/abbau à pousser.
     if (n.azk.aufbau > 0) {
       out.push({ datum: monat, monat, art: "aufbau", stunden: n.azk.aufbau, richtung: "+",
@@ -1130,8 +1105,7 @@ export function nachweisReihe({ name, sd, einsaetze = [], kategorienVon = () => 
     }
     for (const t of teile) {
       const kats = katsFuer(t.bereich, auf.nurBuero);
-      const kor = (azkKorrekturen || []).filter((k) => k && ((k.bereich === "buero") === (t.bereich === "buero"))); // 22.10 (23 h) : chaque page ne plie que les corrections de SON compte (n°143)
-      const ein = azkEinstellungenFuer(azkEinstellungen, { maId, bereich: t.bereich });   // K1-AZK : le Büro garde son propre Soll
+      const kor = (azkKorrekturen || []).filter((k) => k && ((k.bereich === "buero") === (t.bereich === "buero"))); const ein = azkEinstellungenFuer(azkEinstellungen, { maId, bereich: t.bereich }); // 22.10 (23 h) : chaque page ne plie que les corrections de SON compte (n°143) · K1-AZK : les réglages aussi (le Büro garde son Soll)
       const azkVormonat = azkVormonatAuto({ monat, name, sd, einsaetze: t.einsaetze,
         kategorienVon: kats, merk, maId, ist, bereich: t.bereich, sollStunden: t.soll, azkKorrekturen: kor, azkEinstellungen: ein });
       const n = nachweisMonat({ monat, name, sd, einsaetze: t.einsaetze,
