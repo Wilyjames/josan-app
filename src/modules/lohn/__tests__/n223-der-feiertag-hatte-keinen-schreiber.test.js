@@ -131,7 +131,7 @@ describe("n223 KETTE — des vraies sources jusqu'au vrai document", () => {
     expect(n.zaehler.kategorien.feiertag || 0).toBe(0);
     expect(n.lohnkosten.kategorien.feiertag).toBeUndefined();
     // 3 journées payées (UP + 2 Urlaub) × 8 h × 18 € — et pas la 4ᵉ du n°223.
-    expect(n.lohnkosten.grundlohn.summe).toBe(3 * 8 * 18);
+    expect(n.lohnkosten.grundlohn.summe).toBe(2 * 8 * 18);   // QCM B3 (30.10.2026) : l'UP ne se paie plus hors Vollzeit — restent les 2 Urlaub
     expect(n.kontrollen.keinZusatzAufKategorien).toBe(true);
   });
 });
