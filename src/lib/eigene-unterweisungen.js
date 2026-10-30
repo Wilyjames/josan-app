@@ -34,7 +34,7 @@
 //  pour la mesure et le motif. La table reste un complement, sans doublon.
 // ============================================================
 import { supabase } from "../supabase.js";
-import { sGet } from "./storage.js";
+import { sGet, kontoAktuell } from "./storage.js";
 // Le calcul d'echeance vit seul, sans client : un banc doit le lire sans DOM.
 import { unterweisungStand } from "./unterweisung-stand.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage, tabellenZeilenErgaenzen } from "./unterweisung-zeilen.js";
@@ -61,4 +61,23 @@ export async function eigeneUnterweisungen(maId) {
     if (error) return r;
     return tabellenZeilenErgaenzen(r, data || []);
   } catch { return r; }
+}
+
+// ============================================================
+//  30.10.2026 · K3 · Audit 04-12 — LE PROFIL NE RELIT PLUS SES UNTERWEISUNGEN
+//  À CHAQUE PASSAGE. Gardées 5 minutes par compte et par fiche ; un « je n'ai
+//  pas pu regarder » (`ok:false`) ne se garde pas.
+// ============================================================
+export const UNTERWEISUNG_MERKEN_MS = 5 * 60 * 1000;
+const unterweisungMerker = new Map();
+export function unterweisungenVergessen() { unterweisungMerker.clear(); }
+export async function eigeneUnterweisungenGemerkt(maId, { jetzt = Date.now(), konto = null } = {}) {
+  let k = konto;
+  if (k == null) { try { k = kontoAktuell(); } catch { k = null; } }
+  const schluessel = (k || "") + "|" + String(maId || "");
+  const da = k ? unterweisungMerker.get(schluessel) : null;
+  if (da && jetzt < da.bis) return da.wert;
+  const wert = await eigeneUnterweisungen(maId);
+  if (k && wert && wert.ok) unterweisungMerker.set(schluessel, { wert, bis: jetzt + UNTERWEISUNG_MERKEN_MS });
+  return wert;
 }

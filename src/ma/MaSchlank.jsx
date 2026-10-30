@@ -43,6 +43,10 @@ export default function MaSchlank(props) {
   const { account } = props;
   const schale = schaleFuer(account, typeof window !== "undefined" ? window.location : null);   // K3-MA : unbekannte Route → App
   const [voll, setVoll] = useState(!schale);
+  // K3 · 04-16 (30.10.2026) : le tap sur un onglet ne fait plus disparaître la
+  // coquille dans un écran vide ; elle reste, l'onglet dit qu'il s'ouvre, et
+  // l'App prend la main dès que son code est là (au plus tard comme avant).
+  const [gewaehlt, setGewaehlt] = useState(null);
   useEffect(() => {
     if (!schale) return undefined;
     let aus = false;
@@ -54,9 +58,9 @@ export default function MaSchlank(props) {
 
   const waehlen = (id) => {
     try { if (typeof window !== "undefined" && window.history) window.history.pushState(null, "", "/ma/" + id); } catch { /* Adresse gesperrt : App öffnet « heute » */ }
-    setVoll(true);
+    setGewaehlt(id);   // 04-16 : l'App s'ouvre quand son code est chargé (effet plus haut)
   };
-  const jetzt = (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || "heute";
+  const jetzt = gewaehlt || (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || "heute";
   const name = (account && (account.name || account.anzeigename)) || "";
   return (
     <div className="ma-schlank" data-anker="ma-schlank">
@@ -67,6 +71,7 @@ export default function MaSchlank(props) {
             style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}>{tt(wort)}</button>
         ))}
       </nav>
+      {gewaehlt ? <div role="status" aria-live="polite" data-testid="ma-schlank-oeffnet" style={{ padding: "12px 16px", color: C.ink }}>{tt("Wird geöffnet …")}</div> : null}
     </div>
   );
 }

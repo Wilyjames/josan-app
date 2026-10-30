@@ -116,3 +116,6 @@ export function schreibListeSetzen(supabase, bereich, alt, neu) {
   ];
   return aenderungen.length ? rechteSetzen(supabase, aenderungen) : Promise.resolve(false);
 }
+
+/** K3 · 04-13 (30.10.2026) : le profil posé pour cet onglet (`null` = pas encore connu). */
+export function rechteProfil() { return AKTUELL; }

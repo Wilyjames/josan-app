@@ -34,7 +34,7 @@ import { LOGO } from "../lib/logo.js";
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js";
 import { supabase } from "../supabase.js";
-import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
+import { eigeneUnterweisungenGemerkt as eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";   /* K3 · 04-12 : même nom à l'appel, lecture gardée 5 min */ import { verfSchreiber } from "../lib/entprellen.js";   // K3 · 04-12 / 04-15
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff } from "../lib/dates.js";
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
@@ -109,7 +109,7 @@ import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
   VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js";
 import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
-import { frage } from "../lib/frage.js"; import { MeineDokumente, AenderungMeldenKnopf, MaOhneAkte } from "../ma/MaProfilDokumente.jsx"; import { passwortFehlerText, dateiLaden, antragVorlageNehmen } from "../ma/profilHilfen.js"; import { nachweiseMitDatei } from "../modules/verwaltung/meineDokumente.js";   // K3 · Bereich 04 (30.10.2026)
+import { frage } from "../lib/frage.js"; import { MeineDokumente, AenderungMeldenKnopf, MaOhneAkte, ProfilSprungmarken } from "../ma/MaProfilDokumente.jsx"; import { passwortFehlerText, dateiLaden, antragVorlageNehmen } from "../ma/profilHilfen.js"; import { nachweiseMitDatei } from "../modules/verwaltung/meineDokumente.js";   // K3 · Bereich 04 (30.10.2026)
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
 import { echtzeitSammler, relesenAuftrag, relesenVereinen, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js"; import { einzelLauf, leseBuendel, wochenBehalten, wochenGleich } from "../lib/refreshLauf.js"; import { versionsTout } from "../lib/versionsTout.js";   // EGRESS-TOUT 29.10.2026   // W2 P03
 import { kanalZustand } from "../lib/kanalstatus.js";
@@ -2058,7 +2058,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       if(p)return p.then(()=>true).catch(e=>{zbFehlschlag("state:ist",setIstS,e);return false;});
     }
     return spiegelSchreiben("state:ist",n);};
-  const setVerf=(v)=>{setVerfS(v);spiegelSchreiben("state:verf",v);};
+  const setVerf=(v)=>{setVerfS(v);verfSchreiber.plane(()=>spiegelSchreiben("state:verf",v));};   // K3 · 04-15 : l'écran tout de suite, UNE écriture quand les doigts se reposent (lib/entprellen.js)
   // ============================================================
   //  28.09.2026 · UPDATE 14 — n°461 (b) : DEUX VESTIGES QUI S'ÉCRIVAIENT
   //  ENCORE.
@@ -21613,7 +21613,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   useEffect(()=>{if(!meId)return undefined;
     let lebt=true;meineLohnabrechnungen().then(r=>{if(lebt)setVomServer(r);}).catch(()=>{});
     return()=>{lebt=false;};},[meId]);
-  if(!me)return<MaOhneAkte toast={toast} nurLesen={nurLesen} passwortAendern={(pw)=>supabase.auth.updateUser({password:pw})}/>;   /* 04-7 : keine Sackgasse — Hinweis an die Disposition, Passwort bleibt änderbar */
+  if(!me)return<MaOhneAkte toast={toast} nurLesen={nurLesen} passwortAendern={(pw)=>supabase.auth.updateUser({password:pw})} push={<PushOptIn toast={toast}/>} ui={uiRoh} setUi={setUi}/>;   /* 04-7 : keine Sackgasse — Hinweis an die Disposition, Passwort bleibt änderbar */
   const meineQ=nachweiseMitDatei(qualisVon(qualis,me.id),meineDoks);   // B3 : null = pas lu · 04-1 : un Nachweis repris retrouve son fichier
   const addQuali=async()=>{if(nurLesen)return sperrHinweis();
     const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");
@@ -21641,9 +21641,9 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const meine=abrechnungenAnzeigen(vomServer,lohn.filter(l=>l.maId===me.id));
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     if(nurLesen){e.target.value="";return sperrHinweis();}
-    try{const d=await compressImage(f,256,0.85);
-      await sSet("foto:"+me.id,d);FOTO[me.id]=d;setBump(b=>b+1);toast(tt("Profilfoto gespeichert"));}
-    catch{toast(tt("Foto konnte nicht verarbeitet werden"),"err");}
+    let d;try{d=await compressImage(f,256,0.85);}catch{e.target.value="";return toast(tt("Foto konnte nicht verarbeitet werden"),"err");}   /* 04-10 : l'image illisible… */
+    try{await sSet("foto:"+me.id,d);FOTO[me.id]=d;setBump(b=>b+1);toast(tt("Profilfoto gespeichert"));}
+    catch(err){toast(tt(schreibFehlerText(err)),"err");}   /* …et le refus ou le hors-ligne du serveur ne se confondent plus */
     e.target.value="";};
   const down=async(l)=>{const r=await dateiLaden(l.fileId,{lesen:getFile,merken:true});const f=r.datei;   /* 04-11 : la dernière Abrechnung reste en mémoire */
     if(r.fehler)return toast(tt(r.fehler),"err");
@@ -21653,7 +21653,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     setBusyPw(true);const{error}=await supabase.auth.updateUser({password:p1});setBusyPw(false);
     if(error)return toast(tt(passwortFehlerText(error)),"warn");   /* 04-6 : jamais le texte brut (anglais) */
     setP1("");setP2("");toast(tt("Passwort geändert"));};
-  return(<div>
+  return(<div><ProfilSprungmarken/>
     <Sec n="☺" t="PROFILFOTO">
       <div className="prof-photo" key={bump}>
         <Avatar id={me.id} name={me.name} size={84}/>

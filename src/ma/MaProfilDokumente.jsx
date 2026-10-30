@@ -53,7 +53,7 @@ export function AenderungMeldenKnopf({ onOeffnen, gesperrt = {} }) {
 
 /** 04-7 — le compte n'est relié à aucune fiche : il garde le changement de
  *  mot de passe, et la phrase lui dit à qui s'adresser. */
-export function MaOhneAkte({ toast, nurLesen = false, passwortAendern }) {
+export function MaOhneAkte({ toast, nurLesen = false, passwortAendern, push = null, ui = null, setUi = null }) {
   const [p1, setP1] = useState(""); const [p2, setP2] = useState(""); const [busy, setBusy] = useState(false);
   const speichern = async () => {
     if (nurLesen) return;
@@ -75,5 +75,43 @@ export function MaOhneAkte({ toast, nurLesen = false, passwortAendern }) {
         <input className="inp" type="password" autoComplete="new-password" value={p2} disabled={nurLesen} onChange={(e) => setP2(e.target.value)} /></label>
       <button className="btn-prim" style={{ width: "auto" }} disabled={busy || nurLesen} onClick={speichern}>{tt("Passwort ändern")}</button>
     </div></div>}
+    {push && <div className="sec"><div className="sec-b">{push}</div></div>}
+    {ui && typeof setUi === "function" && <div className="sec"><div className="sec-b">
+      <button type="button" className="btn-ghost" style={{ width: "100%", justifyContent: "center" }} data-testid="profil-ohne-akte-thema"
+        onClick={() => setUi({ ...ui, theme: ui.theme === "dunkel" ? "hell" : "dunkel" })}>
+        {ui.theme === "dunkel" ? "☀️ " + tt("Auf hell umschalten") : "🌙 " + tt("Auf dunkel umschalten")}</button>
+    </div></div>}
   </div>);
+}
+
+// ============================================================
+//  04-15 (seconde moitié) — LE PROFIL EST LONG À 390 PX. Une ligne de
+//  sprungmarken en tête ; elle retrouve la section par son TITRE affiché
+//  (aucun attribut neuf posé sur les sections de l'hôte).
+// ============================================================
+export const PROFIL_ABSCHNITTE = [
+  ["Daten", "MEINE DATEN"], ["Nachweise", "MEINE NACHWEISE"], ["Dokumente", "MEINE DOKUMENTE"],
+  ["Verfügbarkeit", "MEINE VERFÜGBARKEIT"], ["Anzeige", "ANZEIGE"],
+];
+export function abschnittFinden(wurzel, titel, uebersetzen = tt) {
+  if (!wurzel || typeof wurzel.querySelectorAll !== "function") return null;
+  const ziele = [titel, uebersetzen(titel)].map((t) => String(t || "").toUpperCase()).filter(Boolean);
+  for (const k of wurzel.querySelectorAll(".sec")) {
+    const t = k.querySelector(".sec-t");
+    const text = String((t && t.textContent) || "").toUpperCase().trim();
+    if (ziele.some((z) => text.startsWith(z))) return k;
+  }
+  return null;
+}
+export function ProfilSprungmarken({ abschnitte = PROFIL_ABSCHNITTE }) {
+  const springen = (e, titel) => {
+    const wurzel = e.currentTarget.closest("div")?.parentElement || (typeof document !== "undefined" ? document : null);
+    const ziel = abschnittFinden(wurzel, titel) || (typeof document !== "undefined" ? abschnittFinden(document, titel) : null);
+    if (ziel && typeof ziel.scrollIntoView === "function") ziel.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  return (<nav className="no-print" data-testid="profil-sprungmarken" aria-label={tt("Abschnitte")}
+    style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "0 0 10px" }}>
+    {abschnitte.map(([wort, titel]) => (
+      <button key={titel} type="button" className="linkbtn" style={{ minHeight: 44 }} onClick={(e) => springen(e, titel)}>{tt(wort)}</button>))}
+  </nav>);
 }

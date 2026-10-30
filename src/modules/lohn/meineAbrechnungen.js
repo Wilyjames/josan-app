@@ -25,7 +25,7 @@
 //
 //  `null` = je ne sais pas · `[]` = je sais, et il n'y en a aucun.
 // ============================================================
-import { DEMO, istGlobalDemo, istTeamModus } from "../../lib/storage.js";
+import { DEMO, istGlobalDemo, istTeamModus, kontoAktuell } from "../../lib/storage.js";
 
 /** Une ligne du serveur, remise dans la forme que l'écran lit déjà
  *  (`{ id, monat, fname, fileId, ts }` — la même que le magasin). */
@@ -39,7 +39,7 @@ const ausReihe = (r) => ({
 
 /** Les bulletins du compte connecté, ou `null` si la porte étroite n'est pas
  *  disponible (pas de serveur, démonstration, migration pas encore posée). */
-export async function meineLohnabrechnungen() {
+async function lohnabrechnungenLesen() {   // K3 · 04-12 : la lecture nue ; `meineLohnabrechnungen` (fin du fichier) la garde 5 min
   // En démonstration, la vérité est locale : le magasin en main fait foi, et
   // une fonction serveur irait lire le monde RÉEL — exactement ce qu'une
   // démonstration ne doit jamais montrer.
@@ -62,3 +62,23 @@ export async function meineLohnabrechnungen() {
 export const abrechnungenAnzeigen = (vomServer, ausMagazin) =>
   [...(Array.isArray(vomServer) ? vomServer : (ausMagazin || []))]
     .sort((a, b) => String((b && b.monat) || "").localeCompare(String((a && a.monat) || "")));
+
+// ============================================================
+//  30.10.2026 · K3 · Audit 04-12 — CHAQUE PASSAGE PAR LE PROFIL RELISAIT LES
+//  BULLETINS. La réponse est gardée 5 minutes, PAR COMPTE (`kontoAktuell`) :
+//  un téléphone qui change de main ne montre jamais les bulletins d'avant.
+//  Seule une réponse sue (`[]` ou liste) se garde ; `null` (« je ne sais pas »)
+//  se redemande au prochain passage.
+// ============================================================
+export const LOHN_MERKEN_MS = 5 * 60 * 1000;
+const gemerkt = new Map();
+export function lohnabrechnungenVergessen() { gemerkt.clear(); }
+export async function meineLohnabrechnungen({ jetzt = Date.now() } = {}) {
+  let konto = null;
+  try { konto = kontoAktuell(); } catch { konto = null; }
+  const da = konto ? gemerkt.get(konto) : null;
+  if (da && jetzt < da.bis) return da.wert;
+  const wert = await lohnabrechnungenLesen();
+  if (konto && Array.isArray(wert)) gemerkt.set(konto, { wert, bis: jetzt + LOHN_MERKEN_MS });
+  return wert;
+}
