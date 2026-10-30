@@ -33,6 +33,26 @@
 //   lohn.zuschlaege_bearbeiten). Sie zu leeren hieße, neue Wachen für alle zu
 //   schließen ; das entscheidet der Inhaber getrennt (Doku, Abschnitt Wachen).
 //
+// INHABER-ENTSCHEIDE (QCM 30.10.2026, docs/INHABER-ENTSCHEIDE/QCM-2026-10-30.md auf
+// origin/docs/inhaber-entscheide ; Koordinator #43 6527934779, 6527959803, 6527972049) —
+// K1-RECHTE-27 :
+//   C1.a b  : auch die Änderungen am Rechte-Schirm seit dem Stichtag gehen zurück (Journal, wie bisher).
+//   C1.b b  : « retire » — die MA-Projektion (20261029180600/180700) fällt : SCHALTER « C1.b »
+//             (app_state_eigen_spec ohne « ma », state:fuhrpark ohne Weißliste) ; chat:konv und die
+//             Dispo-Marke als NEUE Migrationen 20261031127000 / 20261031127100.
+//             NICHT dazu : Bucket « nur eigene Dateien » (20261030360100), trg_15z (20261030260000).
+//   C1.c b  : die Regel « Menü weg = Ansicht weg » fällt : SCHALTER « C1.c » (ansicht_rechte.folgt_menue).
+//   C1.d.1 a: einsatzleiter|sonder.antrag_sonstige (Sonstige/Gespräch entscheiden wie am 27.10.).
+//   C1.d.2 a: SCHALTER « C1.d.2 » — die E-Mail-Gruppe von app:stammdaten wieder mit mitarbeiter.write allein.
+//   C1.d.3 a: kein Datenpunkt (Prüfpunkt in der Vorschau, siehe tankbelegOhneDateien).
+//   C1.d.4 a: qualitaetsmanagement|schreiben.dossier.
+//   C1.d.5 a: SCHALTER « C1.d.5 » — state:auditmappen wieder ohne Zeile der Schreibmatrix.
+//   C1.e a  : rechte_katalog.standard der drei daten_lesen (wie bisher).
+//   C1.f a  : die Plan-Spalten (plan_spalten_rechte) BLEIBEN wie heute — nichts zurück.
+//   K05.22 b: teamleiter|schreiben.plan nie im Ziel (der Server prüft es, fix/cockpit-k4-k05-plan-schreiben).
+// ERWARTUNG (Deploy 6527972049) : weicht eine Zahl ab (mehr als 29 Code-Zeilen, mehr als 14 Zeilen
+//   ohne Code aus dem Journal, mehr Entscheide/Schalter-Zeilen als benannt) : Exit 2, nichts geschrieben.
+//
 // Aufruf (Verbindung NUR beim Deploy ; im Repo keine Secrets) :
 //   SUPABASE_ACCESS_TOKEN=… node scripts/rechte/zurueck-auf-27-10.mjs --ref <ref> [--vorschau]
 //   SUPABASE_ACCESS_TOKEN=… node scripts/rechte/zurueck-auf-27-10.mjs --ref <ref> --ja --pruefsumme <aus der Vorschau> [--gross]
@@ -43,7 +63,7 @@
 //   node scripts/rechte/zurueck-auf-27-10.mjs --delta-erzeugen   → PGlite aus git : CODE_DELTA/STANDARD_27_10 (stdout) + Bank-Fixture (Migrationsliste)
 //
 // --vorschau schreibt nichts. --ja : 1) Sicherung des heutigen Stands beider
-// Tabellen in public.sicherungen (art vor_wiederherstellung, welt 'zugaenge',
+// Tabellen, der drei Standards und der SCHALTER-Zeilen (K1-RECHTE-27) in public.sicherungen (art vor_wiederherstellung, welt 'zugaenge',
 // quelle 'rechte-zurueck-27-10', inhalt = alle Zeilen ; KEINE sicherung_tabellen-
 // Zeile, damit wiederherstellung_tabellen() sie nie für einen Daten-Restore
 // nimmt), 2) Stand vom Stichtag herstellen, alles in EINER Transaktion, mit
@@ -85,6 +105,136 @@ export const CODE_DELTA = Object.freeze({
   faellt: ["administrator|schreiben.dossier","administrator|schreiben.stammdaten_import","administrator|sonder.antrag_tausch","administrator|sonder.papierkorb_lesen","einsatzleiter|schreiben.dossier","einsatzleiter|sonder.antrag_tausch","fahrgemeinschaft|schreiben.dossier","fuhrpark|schreiben.dossier","geschaeftsfuehrung|schreiben.dossier","geschaeftsfuehrung|schreiben.stammdaten_import","geschaeftsfuehrung|sonder.antrag_tausch","kraftstoff|schreiben.dossier","ln_manager|schreiben.dossier","lohn|schreiben.dossier","materialwirtschaft|schreiben.dossier","projektmanager|schreiben.dossier","statistiker|schreiben.dossier","teamleiter|schreiben.dossier","teamleiter|schreiben.stammdaten_import","teamleiter|sonder.antrag_tausch","unterkunft|schreiben.dossier","verwaltung|schreiben.dossier","verwaltung|sonder.papierkorb_lesen"],
 });
 export const STANDARD_27_10 = Object.freeze({"notation.daten_lesen":[],"fuhrpark.daten_lesen":[],"verwaltung.daten_lesen":[]});
+
+// ---------------------------------------------------------------------------
+// K1-RECHTE-27 : die Entscheide des Inhabers (QCM 30.10.2026). Je Zeile von
+// role_permissions : soll = true (kommt dazu), false (nie im Ziel). Es sind
+// Datenzeilen dieses Laufs, KEIN Code bindet ein Recht an eine Rolle.
+// ---------------------------------------------------------------------------
+export const ENTSCHEIDE = Object.freeze([
+  { id: "C1.d.1", rolle: "einsatzleiter", permission: "sonder.antrag_sonstige", soll: true,
+    grund: "Einsatzleitung entscheidet « Sonstige » und « Gespräch » wieder (kannBearbeiten fragt sonder.antrag_sonstige seit 46c055692 ; vorher zustaendigFuer)" },
+  { id: "C1.d.4", rolle: "qualitaetsmanagement", permission: "schreiben.dossier", soll: true,
+    grund: "QM schreibt state:dossiers wieder (Schreibmatrix seit 520318def / 20261030280000)" },
+  { id: "K05.22", rolle: "teamleiter", permission: "schreiben.plan", soll: false,
+    grund: "Retrait : der Teamleiter schreibt den Plan auf dem Server nicht (Tür plan.write UND schreiben.plan, 20261031110400)" },
+]);
+
+// Die Zahlen, ab denen der Lauf anhält (Deploy 6527972049 : « mehr als 29 Zeilen plus die 14 aus dem Journal »).
+export const ERWARTET = Object.freeze({ journalCode: 29, journalSchirm: 14, entscheide: ENTSCHEIDE.length, standard: STANDARD_RECHTE.length,
+  schalter: Object.freeze({ "C1.c": 19, "C1.b": 13, "C1.d.2": 1, "C1.d.5": 1 }) });
+
+// Stabile Form (Schlüssel sortiert) : jsonb ordnet die Schlüssel selbst, JS nicht.
+export const stabil = (v) => Array.isArray(v) ? `[${v.map(stabil).join(",")}]`
+  : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + stabil(v[k])).join(",")}}` : JSON.stringify(v === undefined ? null : v);
+const gleich = (a, b) => stabil(a) === stabil(b);
+
+// 20261029180600 §6 : die Weißliste der fremden Fahrzeuge (MA-Projektion « fuhrpark »).
+export const WEISSLISTE_FZ = Object.freeze(["id", "kennzeichen", "name", "typ", "verbrauch", "tuevBis", "status", "adac", "adacNummer", "adacBis", "sitze", "deletedAt", "createdAt"]);
+const fzWie2710 = (t) => { const rest = { ...t }; delete rest.fremd; delete rest.fremd_felder; return { ...rest, fremd: "voll", fremd_ohne: ["mitarbeiterId"] }; };
+
+/** C1.b : die Teil-Spec eines Schlüssels ohne die MA-Projektion — genau die ROLLBACK-Köpfe von
+ *  20261029180600/180700 (« spec - 'ma' », leere Zeile weg) und die Weißliste von state:fuhrpark zurück. */
+export function specOhneMa(k, v) {
+  const s0 = v && v.spec;
+  if (!s0 || typeof s0 !== "object" || Array.isArray(s0)) return v;
+  const s = { ...s0 };
+  delete s.ma;
+  if (k === "state:fuhrpark" && Array.isArray(s.teile))
+    s.teile = s.teile.map((t) => t && t.feld === "fahrzeuge" && t.fremd === "felder" && !("fremd_ohne" in t) && gleich(t.fremd_felder, WEISSLISTE_FZ) ? fzWie2710(t) : t);
+  if (!Object.keys(s).length) return null;
+  return gleich(s, s0) ? v : { spec: s, notiz: v.notiz == null ? null : v.notiz };
+}
+
+const zerlege = (k) => { const i = k.indexOf("|"); return [k.slice(0, i), k.slice(i + 1)]; };
+const textArr = (a) => `array[${a.map((x) => lit(x)).join(", ")}]::text[]`;
+const jlit = (v) => `${lit(JSON.stringify(v))}::jsonb`;
+
+// SCHALTER : Zeilen außerhalb von role_permissions, die die Entscheide zurückstellen. Jede : `lesen`
+// (nur SELECT, Zeilen { k, v }), `ziel(v, k)` (null = Zeile weg), `sql(k, v)` (setzen bzw. löschen).
+// nurAendern : der Schalter legt keine Zeile an und löscht keine (Rollback : nur die gesicherten Schlüssel).
+export const SCHALTER = Object.freeze([
+  { id: "C1.c", tabelle: "ansicht_rechte", nurAendern: true,
+    was: "Regel « Menü weg = Ansicht weg » aus : folgt_menue → false (trg_50_menue_weg nimmt kein Recht mehr mit)",
+    lesen: "select ansicht || '|' || permission as k, to_jsonb(folgt_menue) as v from public.ansicht_rechte",
+    ziel: (v) => (v === true ? false : v),
+    sql: (k, v) => { const [a, p] = zerlege(k); return `update public.ansicht_rechte set folgt_menue = ${v ? "true" : "false"} where ansicht = ${lit(a)} and permission = ${lit(p)};`; } },
+  { id: "C1.b", tabelle: "app_state_eigen_spec",
+    was: "MA-Projektion aus : Teil-Spec « ma » weg (leere Zeile weg), state:fuhrpark ohne Weißliste der fremden Fahrzeuge",
+    lesen: "select grundschluessel as k, jsonb_build_object('spec', spec, 'notiz', notiz) as v from public.app_state_eigen_spec",
+    ziel: (v, k) => specOhneMa(k, v),
+    sql: (k, v) => v === null ? `delete from public.app_state_eigen_spec where grundschluessel = ${lit(k)};`
+      : `insert into public.app_state_eigen_spec (grundschluessel, spec, notiz) values (${lit(k)}, ${jlit(v.spec)}, ${v.notiz == null ? "null" : lit(v.notiz)})
+  on conflict (grundschluessel) do update set spec = excluded.spec, notiz = excluded.notiz;` },
+  { id: "C1.d.2", tabelle: "app_state_feldgruppe", nurAendern: true,
+    was: "E-Mail einer MA-Karte wieder mit mitarbeiter.write allein (Rückweg von 20261029181000)",
+    lesen: "select grundschluessel || '|' || gruppe as k, to_jsonb(rechte) as v from public.app_state_feldgruppe where grundschluessel = 'app:stammdaten' and gruppe = 'email'",
+    ziel: (v) => (gleich(v, ["mitarbeiter.write&schreiben.verwaltung"]) ? ["mitarbeiter.write"] : v),
+    sql: (k, v) => { const [g, gr] = zerlege(k); return `update public.app_state_feldgruppe set rechte = ${textArr(v || [])} where grundschluessel = ${lit(g)} and gruppe = ${lit(gr)};`; } },
+  { id: "C1.d.5", tabelle: "app_state_schreibmatrix",
+    was: "state:auditmappen wieder ohne Zeile der Schreibmatrix (Rückweg von 20261030030100)",
+    lesen: "select grundschluessel || '|' || bereich as k, 'true'::jsonb as v from public.app_state_schreibmatrix where grundschluessel = 'state:auditmappen'",
+    ziel: (v, k) => (k === "state:auditmappen|audit_mappe" ? null : v),
+    sql: (k, v) => { const [g, b] = zerlege(k); return v === null ? `delete from public.app_state_schreibmatrix where grundschluessel = ${lit(g)} and bereich = ${lit(b)};`
+      : `insert into public.app_state_schreibmatrix (grundschluessel, bereich) values (${lit(g)}, ${lit(b)}) on conflict do nothing;`; } },
+]);
+const mitV = (rows) => rows.map((r) => ({ k: r.k, v: typeof r.v === "string" ? JSON.parse(r.v) : r.v }));
+
+/** Ziel je Schalter : im Lauf aus `ziel`, im Rollback aus der Sicherung. */
+export function schalterZiele(ist, gesichert = null) {
+  const z = {};
+  for (const s of SCHALTER) {
+    const heute = ist[s.id] || [];
+    if (gesichert) {
+      const g = new Map((gesichert[s.id] || []).map((r) => [r.k, r.v]));
+      z[s.id] = [...(gesichert[s.id] || []).map((r) => ({ k: r.k, v: r.v })),
+        ...heute.filter((r) => !g.has(r.k)).map((r) => ({ k: r.k, v: s.nurAendern ? r.v : null }))];
+    } else z[s.id] = heute.map((r) => ({ k: r.k, v: s.ziel(r.v, r.k) }));
+  }
+  return z;
+}
+export function schalterDiff(ist, ziel) {
+  const d = {};
+  for (const s of SCHALTER) {
+    const h = new Map((ist[s.id] || []).map((r) => [r.k, r.v]));
+    d[s.id] = (ziel[s.id] || []).filter((r) => (h.has(r.k) ? !gleich(h.get(r.k), r.v) : r.v !== null))
+      .map((r) => ({ k: r.k, heute: h.has(r.k) ? h.get(r.k) : null, ziel: r.v }));
+  }
+  return d;
+}
+
+/** Die Entscheide auf das Ziel (role_permissions) ; nur was sich ändert, steht in `liste`. */
+export function entscheideAnwenden(zielRp) {
+  const m = new Map(zielRp.map((r) => [rpKey(r), r])), liste = [];
+  for (const e of ENTSCHEIDE) {
+    const k = `${e.rolle}|${e.permission}`;
+    if (e.soll && !m.has(k)) { m.set(k, { rolle: e.rolle, permission: e.permission }); liste.push({ id: e.id, k, soll: true }); }
+    if (!e.soll && m.has(k)) { m.delete(k); liste.push({ id: e.id, k, soll: false }); }
+  }
+  return { rp: [...m.values()], liste };
+}
+
+/** C1.d.3 (Prüfpunkt, keine Datenzeile) : der Knopf « Tankbeleg zuordnen » fragt
+ *  schreiben.tankbeleg_zuordnung UND schreiben.dateien (46c055692). Am 27.10. hatten ihn
+ *  master, chefin, kraftstoff ; im Standard und in Prod (85caef48e) hat jeder Inhaber
+ *  von tankbeleg_zuordnung auch dateien. Wem es im Ziel fehlt, nennt die Vorschau. */
+export const tankbelegOhneDateien = (rp) => { const s = new Set(rp.map(rpKey));
+  return sortiert(rp.filter((r) => r.permission === "schreiben.tankbeleg_zuordnung" && !s.has(`${r.rolle}|schreiben.dateien`)).map((r) => r.rolle)); };
+
+/** Erwartung (Deploy 6527972049) : jede Zahl über der benannten Grenze hält den Lauf an. */
+export function erwartungPruefen(diffJ, diff) {
+  const zc = new Set(CODE_DELTA.zurueck);
+  const code = diffJ.zurueck.filter((k) => zc.has(k)).length;
+  const ohneCode = diffJ.zurueck.length + diffJ.faellt.length - code;
+  const schalter = Object.fromEntries(SCHALTER.map((s) => [s.id, (diff.schalter[s.id] || []).length]));
+  const abw = [];
+  if (code > ERWARTET.journalCode) abw.push(`Journal, Code-Zeilen ${code} > ${ERWARTET.journalCode}`);
+  if (ohneCode > ERWARTET.journalSchirm) abw.push(`Journal, Zeilen ohne Code (Schirm) ${ohneCode} > ${ERWARTET.journalSchirm}`);
+  if (diff.entscheide.length > ERWARTET.entscheide) abw.push(`Entscheide ${diff.entscheide.length} > ${ERWARTET.entscheide}`);
+  if (diff.std.length > ERWARTET.standard) abw.push(`Katalog-Standard ${diff.std.length} > ${ERWARTET.standard}`);
+  for (const s of SCHALTER) if (schalter[s.id] > ERWARTET.schalter[s.id]) abw.push(`Schalter ${s.id} ${schalter[s.id]} > ${ERWARTET.schalter[s.id]}`);
+  return { code, ohneCode, entscheide: diff.entscheide.length, standard: diff.std.length, schalter, abweichungen: abw };
+}
 
 // ---------------------------------------------------------------------------
 // Prüfsumme wie in SQL : md5 der sortierten Zeilen.
@@ -186,15 +336,45 @@ export function gegenprobe(diff, roh, alt) {
 // Schreiben : eine Transaktion, Prüfsumme, Sicherung, Stand herstellen.
 // ---------------------------------------------------------------------------
 const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
-export function sqlHerstellen({ zielRp, zielPsr, zielStd = [], hashRpVorher, hashPsrVorher, hashStdVorher = null, sicherungId, grund, stichtag }) {
+const kvWerte = (rows) => rows.length ? `select * from (values ${rows.map((r) => `(${lit(r.k)}, ${jlit(r.v)})`).join(", ")}) t(k, v)` : "select null::text as k, null::jsonb as v where false";
+/** Die Schalter in der Transaktion : vorher genau die Vorschau, dann setzen, am Ende genau das Ziel. */
+function sqlSchalter(schalterVorher, schalterZiel) {
+  if (!schalterVorher) return { pruefen: "", setzen: "", ende: "" };
+  const pr = [], se = [], en = [];
+  for (const s of SCHALTER) {
+    const vor = schalterVorher[s.id] || [], ziel = schalterZiel[s.id] || [];
+    pr.push(`exists ((${s.lesen}) except (${kvWerte(vor)})) or exists ((${kvWerte(vor)}) except (${s.lesen}))`);
+    for (const d of schalterDiff({ [s.id]: vor }, { [s.id]: ziel })[s.id]) se.push(s.sql(d.k, d.ziel));
+    const da = ziel.filter((r) => r.v !== null), weg = ziel.filter((r) => r.v === null).map((r) => r.k);
+    en.push(`exists ((${kvWerte(da)}) except (${s.lesen}))` + (s.nurAendern ? "" : ` or exists ((${s.lesen}) except (${kvWerte(da)}))`)
+      + (weg.length ? ` or exists (select 1 from (${s.lesen}) x where x.k in (${weg.map(lit).join(", ")}))` : ""));
+  }
+  return {
+    pruefen: `do $rz$ begin
+  if ${pr.join("\n     or ")} then
+    raise exception 'rechte-zurueck: Schalter-Zeilen seit der Vorschau geändert — nichts geschrieben' using errcode = '40001';
+  end if;
+end $rz$;`,
+    setzen: se.join("\n"),
+    ende: `do $rz$ begin
+  if ${en.join("\n     or ")} then
+    raise exception 'rechte-zurueck: Schalter-Ziel nicht erreicht — zurückgerollt' using errcode = 'P0001';
+  end if;
+end $rz$;`,
+  };
+}
+
+export function sqlHerstellen({ zielRp, zielPsr, zielStd = [], hashRpVorher, hashPsrVorher, hashStdVorher = null, sicherungId, grund, stichtag, schalterVorher = null, schalterZiel = {} }) {
   const werte = zielRp.map((r) => `(${lit(r.rolle)}, ${lit(r.permission)})`).join(",\n  ");
   const pwerte = zielPsr.map((r) => `(${lit(r.rolle)}, ${lit(r.spalte)}, ${r.darf_schreiben ? "true" : "false"})`).join(",\n  ");
+  const sch = sqlSchalter(schalterVorher, schalterZiel);
   return `begin;
 do $rz$ begin
   if (${SQL_HASH_RP}) <> ${lit(hashRpVorher)} or (${SQL_HASH_PSR}) <> ${lit(hashPsrVorher)}${hashStdVorher ? ` or (${SQL_HASH_STD}) <> ${lit(hashStdVorher)}` : ""} then
     raise exception 'rechte-zurueck: Zugangs-Tabellen seit der Vorschau geändert — nichts geschrieben' using errcode = '40001';
   end if;
 end $rz$;
+${sch.pruefen}
 insert into public.sicherungen (id, art, welt, quelle, grund, wer, schluessel, source_key, inhalt)
 select ${lit(sicherungId)}::uuid, 'vor_wiederherstellung', 'zugaenge', ${lit(QUELLE)}, ${lit(grund)},
        'scripts/rechte/zurueck-auf-27-10.mjs',
@@ -206,7 +386,10 @@ select ${lit(sicherungId)}::uuid, 'vor_wiederherstellung', 'zugaenge', ${lit(QUE
          'plan_spalten_rechte', (select coalesce(jsonb_agg(jsonb_build_object('rolle', rolle::text, 'spalte', spalte, 'darf_schreiben', darf_schreiben)
                                order by rolle::text, spalte), '[]'::jsonb) from public.plan_spalten_rechte),
          'rechte_katalog_standard', (select coalesce(jsonb_agg(jsonb_build_object('recht', recht, 'standard', standard) order by recht), '[]'::jsonb)
-                               from public.rechte_katalog where recht in (${STANDARD_RECHTE.map(lit).join(", ")})));
+                               from public.rechte_katalog where recht in (${STANDARD_RECHTE.map(lit).join(", ")}))${schalterVorher ? `,
+         'schalter', ${jlit(schalterVorher)}` : ""});
+-- K1-RECHTE-27 : die Schalter VOR den Zeilen (C1.c : folgt_menue aus, damit kein Menü-Entzug ein Recht mitnimmt)
+${sch.setzen}
 create temp table _rz_rp (rolle text not null, permission text not null) on commit drop;
 ${zielRp.length ? `insert into _rz_rp (rolle, permission) values\n  ${werte};` : ""}
 create temp table _rz_psr (rolle text not null, spalte text not null, darf_schreiben boolean not null) on commit drop;
@@ -229,6 +412,7 @@ do $rz$ begin
     raise exception 'rechte-zurueck: Ziel-Stand nicht erreicht — zurückgerollt' using errcode = 'P0001';
   end if;
 end $rz$;
+${sch.ende}
 commit;`;
 }
 export const sqlSicherungLesen = (id) => {
@@ -258,13 +442,16 @@ export const pruefsummeVon = (teile) => crypto.createHash("sha256").update(JSON.
 
 export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, sicherungId = null, gross = false, pruefsumme = null, log = console.log } = {}) {
   const istRp = await db.lesen(SQL_IST_RP), istPsr = await db.lesen(SQL_IST_PSR), istStd = await db.lesen(SQL_IST_STD);
+  const istSchalter = {};
+  for (const s of SCHALTER) istSchalter[s.id] = mitV(await db.lesen(s.lesen));
   const [{ m: maxId, beginn }] = await db.lesen(SQL_JOURNAL_MAX);
-  let roh, neu = [], probe = null;
+  let roh, neu = [], probe = null, diffJ = null, entscheide = [], psrBleibt = [];
   if (modus === "rollback") {
     const z = await db.lesen(sqlSicherungLesen(sicherungId));
     if (!z.length) throw Object.assign(new Error("Sicherung nicht gefunden (oder nicht von diesem Skript) : " + sicherungId), { exit: 1 });
     const inhalt = typeof z[0].inhalt === "string" ? JSON.parse(z[0].inhalt) : z[0].inhalt;
-    roh = { rp: inhalt.role_permissions, psr: inhalt.plan_spalten_rechte, std: inhalt.rechte_katalog_standard || [], ereignisse: 0, schirm: 0 };
+    roh = { rp: inhalt.role_permissions, psr: inhalt.plan_spalten_rechte, std: inhalt.rechte_katalog_standard || [], ereignisse: 0, schirm: 0,
+      schalter: schalterZiele(istSchalter, inhalt.schalter || Object.fromEntries(SCHALTER.map((s) => [s.id, istSchalter[s.id]]))) };
   } else {
     const luecke = journalDeckt(beginn, (await db.lesen(SQL_PARTITIONEN)).map((r) => r.grenze), stichtag);
     if (luecke) throw Object.assign(new Error(luecke), { exit: 2 });
@@ -274,12 +461,26 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, sicher
     roh.rp = m.ziel; neu = m.neu;
     roh.std = Object.entries(STANDARD_27_10).map(([recht, standard]) => ({ recht, standard }));
     roh.alt = alt;
+    // Gegenprobe und Erwartung am reinen Journal-Stand (vor den Entscheiden)
+    diffJ = unterschied(istRp, roh.rp, istPsr, roh.psr, neu);
+    probe = gegenprobe(diffJ, roh, alt);
+    // C1.f (a) : die Plan-Spalten bleiben wie heute ; die Vorschau nennt, was das Journal zurückstellen würde
+    psrBleibt = diffJ.psr; roh.psr = istPsr;
+    const e = entscheideAnwenden(roh.rp);
+    roh.rp = e.rp; entscheide = e.liste;
+    roh.schalter = schalterZiele(istSchalter);
   }
   const diff = unterschied(istRp, roh.rp, istPsr, roh.psr, neu, istStd, roh.std);
-  if (roh.alt) probe = gegenprobe(diff, roh, roh.alt);
-  const summe = pruefsummeVon([stichtag, sicherungId, hashRp(istRp), hashPsr(istPsr), hashStd(istStd), diff.zurueck, diff.faellt, diff.psr, diff.std]);
+  diff.entscheide = entscheide;
+  diff.schalter = schalterDiff(istSchalter, roh.schalter);
+  diff.psrBleibt = psrBleibt;
+  diff.anzahl += Object.values(diff.schalter).reduce((n, l) => n + l.length, 0);
+  const erwartung = diffJ ? erwartungPruefen(diffJ, diff) : null;
+  const hinweise = modus === "rollback" ? [] : tankbelegOhneDateien(roh.rp).map((r) => `C1.d.3 : ${r} hat schreiben.tankbeleg_zuordnung ohne schreiben.dateien — der Knopf « Tankbeleg zuordnen » fehlt ihm (dem Koordinator melden)`);
+  const summe = pruefsummeVon([stichtag, sicherungId, hashRp(istRp), hashPsr(istPsr), hashStd(istStd), diff.zurueck, diff.faellt, diff.psr, diff.std,
+    stabil(istSchalter), stabil(diff.schalter), diff.entscheide]);
   const bericht = { modus, stichtag, heute: { rp: istRp.length, psr: istPsr.length }, ziel: { rp: roh.rp.length, psr: roh.psr.length },
-    journal: { ereignisse: roh.ereignisse, ueberSchirm: roh.schirm, maxId }, diff, probe, pruefsumme: summe, sicherungId: null, geschrieben: false };
+    journal: { ereignisse: roh.ereignisse, ueberSchirm: roh.schirm, maxId }, diff, probe, erwartung, hinweise, pruefsumme: summe, sicherungId: null, geschrieben: false };
   berichtDrucken(bericht, log);
   // Leitstand K4 (#36 6524662287) : app_state_ma_sitzung() erkennt ein MA-Konto daran, dass
   // `mitarbeiter` KEINE Zeile in role_permissions hat ; eine Zeile schaltet trg_15 für alle MA ab.
@@ -288,6 +489,8 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, sicher
     + "eine solche Zeile schaltet die MA-Wache (trg_15, app_state_ma_sitzung) für alle Mitarbeiter ab — nie zurückspielen ; nichts geschrieben"), { exit: 2, bericht });
   if (probe && (probe.codeNichtJournal.length || probe.journalNichtCode.length))
     throw Object.assign(new Error("Gegenprobe nicht leer — Journal und Migrationen passen nicht zusammen ; nichts geschrieben"), { exit: 2, bericht });
+  if (erwartung && erwartung.abweichungen.length)
+    throw Object.assign(new Error(`Zahlen weichen von der Erwartung ab (${erwartung.abweichungen.join(" ; ")}) — anhalten und melden (Deploy 6527972049) ; nichts geschrieben`), { exit: 2, bericht });
   if (modus === "vorschau") return bericht;
   if (modus === "rollback" && !pruefsumme) { log("Vorschau des Rollbacks — nichts geschrieben. Schreiben mit --pruefsumme " + summe); return bericht; }
   if (pruefsumme !== summe) throw Object.assign(new Error(`Prüfsumme ${pruefsumme || "(fehlt)"} ≠ ${summe} : erst die Vorschau zeigen, dann mit deren --pruefsumme schreiben`), { exit: 2, bericht });
@@ -295,7 +498,8 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, sicher
   if (diff.anzahl > GROSS && !gross) throw Object.assign(new Error(`${diff.anzahl} Änderungen > ${GROSS} : nur mit --gross (Inhaber hat die Vorschau gesehen)`), { exit: 2 });
   const id = crypto.randomUUID();
   await db.schreiben(sqlHerstellen({ zielRp: roh.rp, zielPsr: roh.psr, zielStd: diff.std.map((x) => ({ recht: x.recht, standard: x.ziel })), hashRpVorher: hashRp(istRp), hashPsrVorher: hashPsr(istPsr), hashStdVorher: hashStd(istStd), sicherungId: id, stichtag,
-    grund: modus === "rollback" ? `vor Rollback auf Sicherung ${sicherungId}` : `Zugänge vor Rückstellung auf ${stichtag} (Inhaber #43 6522744937)` }));
+    schalterVorher: istSchalter, schalterZiel: roh.schalter,
+    grund: modus === "rollback" ? `vor Rollback auf Sicherung ${sicherungId}` : `Zugänge vor Rückstellung auf ${stichtag} (Inhaber #43 6522744937, QCM 30.10. C1.a–f, K05.22)` }));
   bericht.sicherungId = id; bericht.geschrieben = true;
   log(`GESCHRIEBEN. Sicherung des Stands davor : ${id}  (Rollback : Vorschau mit --rollback ${id}, dann mit deren --pruefsumme)`);
   return bericht;
@@ -313,14 +517,28 @@ export function berichtDrucken(b, log = console.log) {
       for (const [a, ps] of Object.entries(g)) log(`   ${was} · ${a} : ${sortiert(ps).join(", ")}`);
     }
   }
-  if (b.diff.std.length) log(`\n-- Katalog-Standard : ${b.diff.std.map((x) => `${x.recht} [${(x.heute || []).join(",")}] → [${(x.ziel || []).join(",")}]`).join(" · ")}`);
+  if (b.diff.std.length) log(`\n-- Katalog-Standard (C1.e) : ${b.diff.std.map((x) => `${x.recht} [${(x.heute || []).join(",")}] → [${(x.ziel || []).join(",")}]`).join(" · ")}`);
   if (b.diff.psr.length) log(`\n-- plan_spalten_rechte : ${b.diff.psr.map((x) => `${x.k} ${x.heute}→${x.ziel}`).join(" · ")}`);
+  if ((b.diff.psrBleibt || []).length) log(`\n-- plan_spalten_rechte BLEIBEN wie heute (C1.f a), das Journal hätte zurückgestellt : ${b.diff.psrBleibt.map((x) => `${x.k} ${x.heute}→${x.ziel}`).join(" · ")}`);
+  for (const e of b.diff.entscheide || []) log(`\n-- Entscheid ${e.id} : ${e.soll ? "kommt dazu" : "fällt weg"} ${e.k} (${(ENTSCHEIDE.find((x) => x.id === e.id) || {}).grund || ""})`);
+  for (const s of SCHALTER) {
+    const l = (b.diff.schalter || {})[s.id] || [];
+    if (!l.length) continue;
+    log(`\n-- Schalter ${s.id} · ${s.tabelle} : ${l.length} Zeile(n) — ${s.was}`);
+    for (const x of l.slice(0, 40)) log(`   ${x.k} : ${x.heute === null ? "(keine Zeile)" : stabil(x.heute).slice(0, 120)} → ${x.ziel === null ? "(Zeile weg)" : stabil(x.ziel).slice(0, 120)}`);
+  }
+  for (const h of b.hinweise || []) log(`\nHINWEIS ${h}`);
+  if (b.erwartung) log(`\nERWARTUNG (Deploy 6527972049) : Journal ${b.erwartung.code} Code (≤ ${ERWARTET.journalCode}) + ${b.erwartung.ohneCode} ohne Code (≤ ${ERWARTET.journalSchirm})`
+    + ` · Entscheide ${b.erwartung.entscheide} (≤ ${ERWARTET.entscheide}) · Standard ${b.erwartung.standard} (≤ ${ERWARTET.standard})`
+    + ` · ${SCHALTER.map((s) => `${s.id} ${b.erwartung.schalter[s.id]} (≤ ${ERWARTET.schalter[s.id]})`).join(" · ")}`
+    + (b.erwartung.abweichungen.length ? `\n   ABWEICHUNG : ${b.erwartung.abweichungen.join(" ; ")} — ANHALTEN UND MELDEN` : " — passt"));
   if (b.probe) {
     log(`\nGegenprobe Code-Delta (Migrationen ${ZIEL_COMMIT}..${HEUTE_COMMIT}) : im Code, nicht im Journal ${b.probe.codeNichtJournal.length} · im Journal, nicht im Code ${b.probe.journalNichtCode.length}`);
     for (const x of b.probe.codeNichtJournal.slice(0, 40)) log("   Code≠Journal " + x);
     for (const x of b.probe.journalNichtCode.slice(0, 80)) log("   Journal≠Code " + x);
   }
-  log(`\nSumme : ${b.diff.zurueck.length} zurück, ${b.diff.faellt.length} weg, ${b.diff.psr.length} Plan-Spalten, ${b.diff.std.length} Katalog-Standard.`);
+  log(`\nSumme : ${b.diff.zurueck.length} zurück, ${b.diff.faellt.length} weg (davon ${(b.diff.entscheide || []).length} Entscheide), ${b.diff.psr.length} Plan-Spalten, ${b.diff.std.length} Katalog-Standard, `
+    + `${SCHALTER.map((s) => `${((b.diff.schalter || {})[s.id] || []).length} ${s.id}`).join(", ")}.`);
   log(`PRÜFSUMME ${b.pruefsumme}   (für --ja bzw. --rollback : --pruefsumme ${b.pruefsumme})`);
 }
 
