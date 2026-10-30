@@ -207,7 +207,7 @@ describe("§E1 — clôturer garde avant et après (recette 6)", () => {
 });
 
 describe("§E1 — un mois clos refuse (clause 232, serrure du mois)", () => {
-  it("la clôture de septembre ferme les cinq portes écrivantes", async () => {
+  it("la clôture de septembre ferme les portes qui mesurent ; constat et tâche passent (QCM K0304.11b)", async () => {
     const b = await befundRepository.befundAnlegen(BEFUND, "Wilfrid");
     // Fermer le mois est un acte de la Geschäftsführung : on change d'acteur
     // de session pour de vrai, sinon c'est la garde de l'Abschluss qui
@@ -216,14 +216,17 @@ describe("§E1 — un mois clos refuse (clause 232, serrure du mois)", () => {
     await abschlussRepository.schliessen({ monat: "2026-09", akteur: "Chefin", rolle: "master" });
     expect(await abschlussRepository.istGeschlossen("2026-09")).toBe(true);
     setVerlaufAkteur({ name: "Wilfrid", rolle: "Statistiker", drole: "statistiker" });
-    await expect(befundRepository.befundAnlegen({ ...BEFUND, titel: "Zweiter Befund" }, "Wilfrid"))
-      .rejects.toThrow(/abgeschlossen/);
+    // QCM K0304.11b (Inhaber, 30.10.2026) : constat et tâche restent possibles
+    // dans un mois clos (marqués `nachAbschluss`) ; ce qui MESURE ou retire un
+    // Befund d'avant la clôture reste fermé.
+    const nach = await befundRepository.befundAnlegen({ ...BEFUND, titel: "Zweiter Befund" }, "Wilfrid");
+    expect(nach.nachAbschluss).toBe(true);
     await expect(befundRepository.befundAbschliessen({ id: b.id, nachherWert: -1,
       grund: "x", akteur: "Wilfrid" })).rejects.toThrow(/abgeschlossen/);
     await expect(befundRepository.befundZuruecknehmen({ id: b.id, grund: "x", akteur: "Wilfrid" }))
       .rejects.toThrow(/abgeschlossen/);
-    await expect(befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" }))
-      .rejects.toThrow(/abgeschlossen/);
+    const mitAufgabe = await befundRepository.aufgabeVerknuepfen({ id: b.id, akteur: "Wilfrid" });
+    expect(mitAufgabe.aufgabeNachAbschluss).toBe(true);
   });
 
   it("un mois INCONNU n'est pas un interdit : le doute ne refuse jamais", async () => {

@@ -240,7 +240,7 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
     nachtragGenehmigtCt, nachtragOffenCt,
     margeSicherCt, margeMoeglichCt,
     // la phrase qui empêche de confondre les deux
-    text: `${euro(R2(margeSicherCt / 100))} Marge gesichert`
+    text: `${euro(R2(margeSicherCt / 100))} Restbudget`   // QCM A2 (30.10.2026) : « Marge assurée » → « Budget restant », vrais coûts plus tard
       + (erloesMoeglichCt
         ? ` — bis ${euro(R2(margeMoeglichCt / 100))}, wenn ${euro(R2(erloesMoeglichCt / 100))} offene Erlöse kommen`
         : "")

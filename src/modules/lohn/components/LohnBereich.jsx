@@ -90,7 +90,7 @@ import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from ".
 import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js";
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
-import { darfLohn } from "../rechte.js";
+import { darfLohn } from "../rechte.js"; import { kategorienSpanne } from "../../statistik/lohnkosten.js";   // QCM A4
 import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx";
@@ -123,7 +123,7 @@ import {
   // a REJOINT la porte qui la consomme : elle doit connaître, comme la paie,
   // celui qui vient de partir. Voir `logic.js#lohnFreigabeId`.
   lohnFreigabeId,
-} from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat } from "../logic.js";
+} from "../logic.js"; import { konstatOffenImMonat, fremdeBestaetigungenJeWoche, bestaetigungsStandImMonat, lohnkostenJeBaustelle } from "../logic.js";
 // §8.2 — le Prüfassistent alimente AUSSI le contrôle de clôture (08.08).
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -1308,7 +1308,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       {nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
         : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
-          lohnRes={resA} drole={drole} toast={toast} goto={goto}
+          lohnRes={resA} drole={drole} toast={toast} goto={goto} lohnkostenRechnen={({ vonMonat, bisMonat }) => lohnkostenJeBaustelle({ einsaetze, sd, konfig, ist, befund, vonMonat, bisMonat, statusMap, kategorienJeMa: kategorienSpanne(kategorienJeMaFuer, vonMonat, bisMonat), sonderfaelle })}   /* QCM A4 : le coût salarial par chantier se dépose à la clôture */
           schreibRechte={(sd && sd.schreibrechte) || null} />}
     </div>
   );

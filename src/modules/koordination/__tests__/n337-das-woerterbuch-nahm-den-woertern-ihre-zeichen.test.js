@@ -1016,7 +1016,7 @@ describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les for
     // emise par un composant, sans quoi la sous-chaine ne prouverait rien.
     const COUSUES = [
       "Die Löschung wird im Verlauf protokolliert.",
-      "Marge gesichert",
+      "Restbudget",   // QCM A2 : vorher « Marge gesichert »
       "Nachtrag/Nachträge",
       "zugeordnete Baustelle(n) bleiben bestehen",
       "Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.",

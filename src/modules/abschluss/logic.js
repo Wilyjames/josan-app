@@ -17,7 +17,7 @@
 //  EXACT (`summe.brutto`), jamais `summe.bruttoGerundet`. Une seule autorité
 //  pour l'argent du mois, la même que l'Auszahlung, le CSV et le DATEV.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";   // QCM A7
 import { tt } from "../../i18n.js";
 import { lnKey } from "../ln/logic.js";
 
@@ -541,4 +541,17 @@ export function abschlussFehlerText(e) {
 export function stundenText(min) {
   const m = Number(min) || 0, a = Math.abs(m);
   return `${m < 0 ? "-" : ""}${Math.floor(a / 60)}:${String(a % 60).padStart(2, "0")}`;
+}
+
+// ============================================================
+//  30.10.2026 · QCM A7 (Inhaber) — « Clôturer le mois en cours : a) Autoriser
+//  avec un avertissement ». Fermer le mois COURANT reste permis (Q15,
+//  `zukunftFehler` dans repository.js) ; la question le DIT désormais : ce qui
+//  se passe après aujourd'hui manque à la photo et ne se corrige qu'après une
+//  réouverture. Jour de Berlin, comme la journée de paie. Vide hors mois courant.
+// ============================================================
+export const LAUFENDER_MONAT_WARNUNG = "Achtung: Dieser Monat läuft noch. Was nach heute geplant oder erfasst wird, fehlt im Schnappschuss und lässt sich erst nach dem Wiederöffnen ändern.";
+export function laufenderMonatWarnung(monat, heute = new Date()) {
+  const tag = berlinTag(heute);
+  return tag && istMonat(monat) && clean(monat) === tag.slice(0, 7) ? LAUFENDER_MONAT_WARNUNG : "";
 }

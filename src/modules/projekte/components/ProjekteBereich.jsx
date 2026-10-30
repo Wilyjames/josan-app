@@ -759,7 +759,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                  le `style` ne faisait que le redire, avec une marge en pixels. */
               <div className="kf-item-z pj-abstand">
                 <span className={"kf-chip " + (f.margeSicherCt < 0 ? "rot" : "gruen")}>
-                  {tt("Marge gesichert")}: {euro(f.margeSicherCt / 100)}</span>
+                  {tt("Restbudget")}: {euro(f.margeSicherCt / 100)}</span>
                 {f.erloesMoeglichCt > 0 &&
                   <span className="kf-chip orange">
                     {tt("möglich bis")}: {euro(f.margeMoeglichCt / 100)}</span>}

@@ -25,8 +25,8 @@ import { abschlussRepository } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stundenText,
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
   // plus bas, et `logic.js`.
-  geschlosseneMonate } from "../logic.js";
-import { monthLabel } from "../../../lib/dates.js";
+  geschlosseneMonate, laufenderMonatWarnung } from "../logic.js";
+import { monthLabel } from "../../../lib/dates.js"; import { lohnkostenBeimAbschluss, LOHNKOSTEN_QK } from "../../statistik/lohnkosten.js";   // QCM A4
 
 // 16.10.2026 · BUGS-947 S089-2 — le format des heures vit en logique pure
 // (`stundenText`) : il se trompait d'une heure entiere dans le negatif, et un
@@ -76,7 +76,7 @@ const ZIEL = {
 // La table des libelles en connait quatorze : on ecrit celui qui a agi.
 const akteurName = (drole) => tt(DROLE_LABEL[drole] || "Geschäftsführung");
 
-export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto,
+export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, drole, toast, goto, lohnkostenRechnen = null,   // QCM A4 : (vonMonat, bisMonat) → lohnkostenJeBaustelle, fourni par qui tient les taux
   // 02.09.2026 — decision de Wilfrid, les 245 : la surcharge de la matrice
   // (`stammdaten.schreibrechte`) entre par la porte, comme au Wochenplan
   // (App.jsx) et au Fuhrpark. Tant que l'écran parent ne la passe pas, `null`
@@ -177,7 +177,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
       titel: `${tt("Monat")} ${monatLabel} ${tt("endgültig schließen?")}`,
       text: tt("Ein Schnappschuss des Lohnstands wird festgehalten."),
       details: [
-        tt("Danach sind Stunden, Sätze und Zuschläge dieses Monats gesperrt."),
+        tt("Danach sind Stunden, Sätze und Zuschläge dieses Monats gesperrt."), tt(laufenderMonatWarnung(monat)),   // QCM A7 : le mois en cours se ferme, avec l'avertissement
         erzwungen && offen
           ? `${tt("Es sind noch")} ${offen} ${tt("Punkte offen — sie werden im Abschluss vermerkt.")}`
           : "",
@@ -195,7 +195,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         schreibRechte,
         erzwungen, schnappschuss: schnappschuss({ monat, lohnRes, pruefung }),
       });
-      toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
+      toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`); if (lohnkostenRechnen) lohnkostenBeimAbschluss(monat, lohnkostenRechnen).then((rs) => { const f = rs.find((r) => r.fehler); if (f) toast && toast(`${tt("Lohnkosten je Baustelle nicht hinterlegt")} (${f.key}): ${f.fehler}`, "warn"); if (rs.some((r) => r.geschrieben)) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK }); });   // QCM A4 : la photo du coût salarial se dépose à la clôture (statistik/lohnkosten.js#lohnkostenBeimAbschluss)
       laden();
     } catch (e) { toast && toast(abschlussFehlerText(e), "err"); }
     setBusy(false);

@@ -357,3 +357,69 @@ export function mitLohnkosten(res, agregat) {
     ergaenzt, fehlend, seaue,
   };
 }
+
+// ============================================================
+//  30.10.2026 · QCM A4 (Inhaber) — « Archivage du coût salarial : a)
+//  Automatiquement, pour toutes les périodes, à la clôture du mois de paie ».
+//
+//  Jusqu'ici l'agrégat ne se déposait que si quelqu'un d'habilité OUVRAIT la
+//  rentabilité de la période : un mois que personne n'avait regardé restait
+//  sans photo, et le Statistiker y lisait « ? ». La clôture du Lohn-Monat
+//  (MonatsAbschluss) dépose désormais elle-même, sans geste de plus :
+//    · le MOIS clos (`AAAA-MM`) ;
+//    · l'ANNÉE (`AAAA`), de janvier jusqu'au mois clos — la photo de l'année
+//      grandit à chaque clôture ; elle porte sa date comme toute photo.
+//  Semaine et jour restent déposés à l'ouverture (une semaine chevauche deux
+//  mois de paie : aucune clôture ne la finit).
+//  Le chiffre vient du calcul CENTRAL (`lohnkostenJeBaustelle`, lohn/logic.js)
+//  — la projection par chantier de `berechneLohnMonat`, aucun second moteur —
+//  et passe par la MÊME porte (`lohnkostenAblegen` : garde, idempotence,
+//  Verlauf). Jamais un nom, jamais un taux : des sommes par chantier.
+// ============================================================
+/** `lohnkostenJeBaustelle(...)` → agrégat `{ chantier: centimes, seaux }`. */
+export function lohnkostenAgregatVon(jeBaustelle) {
+  const r = jeBaustelle || {};
+  const zeilen = Object.values(r.baustellen || {}).map((g) => ({ baustelle: g && g.baustelle, lohn: g && g.gesamt }));
+  const o = r.ohneBaustelle || {};
+  return agregatVon(zeilen, { kategorien: o.kategorien || 0, mindest: o.mindest || 0 });
+}
+
+/** Les périodes que la clôture d'un mois dépose : le mois, puis l'année
+ *  jusqu'à lui. `[{ key, vonMonat, bisMonat }]`. Un mois illisible : rien. */
+export function abschlussPerioden(monat) {
+  const m = clean(monat);
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(m)) return [];
+  const jahr = m.slice(0, 4);
+  return [{ key: m, vonMonat: m, bisMonat: m }, { key: jahr, vonMonat: jahr + "-01", bisMonat: m }];
+}
+
+/** Le dépôt de la clôture. `rechne({ vonMonat, bisMonat })` rend le résultat
+ *  de `lohnkostenJeBaustelle` ; l'appelant le fournit (il tient les taux).
+ *  Ne jette jamais : la clôture est faite, le dépôt se DIT s'il échoue. */
+export async function lohnkostenBeimAbschluss(monat, rechne) {
+  const ergebnisse = [];
+  for (const p of abschlussPerioden(monat)) {
+    try {
+      const agregat = lohnkostenAgregatVon(rechne({ vonMonat: p.vonMonat, bisMonat: p.bisMonat }));
+      if (!Object.keys(agregat).length) { ergebnisse.push({ key: p.key, geschrieben: false, fehler: null, leer: true }); continue; }
+      const r = await lohnkostenAblegen(p.key, agregat);
+      ergebnisse.push({ key: p.key, geschrieben: !!(r && r.geschrieben), fehler: (r && r.fehler) || null });
+    } catch (e) { ergebnisse.push({ key: p.key, geschrieben: false, fehler: String((e && e.message) || e) }); }
+  }
+  return ergebnisse;
+}
+
+/** QCM A4 — les absences payées d'une SPANNE de mois, pour le seau
+ *  `kategorien` : `fuer(monat)` est la coupe d'un mois (Map nom → liste) que
+ *  le Lohn-Monat tient déjà ; on les met bout à bout, mois après mois. */
+export function kategorienSpanne(fuer, vonMonat, bisMonat) {
+  const out = new Map();
+  if (typeof fuer !== "function") return out;
+  const [vj, vm] = String(vonMonat || "").split("-").map(Number), [bj, bm] = String(bisMonat || "").split("-").map(Number);
+  if (!vj || !vm || !bj || !bm) return out;
+  for (let j = vj, m = vm; j < bj || (j === bj && m <= bm); m === 12 ? (j++, m = 1) : m++) {
+    const map = fuer(`${j}-${String(m).padStart(2, "0")}`);
+    for (const [name, kats] of (map instanceof Map ? map : [])) out.set(name, [...(out.get(name) || []), ...(kats || [])]);
+  }
+  return out;
+}
