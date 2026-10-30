@@ -288,8 +288,8 @@ describe("UNITÉ · ② Wortlaut 254 — la marque du Baustellenkasten, et « le
 
   it("Betra et SiPla absentes : le motif dit où et dans quel champ les saisir", () => {
     const e = entwurf([woche({ kasten: { massnahme: "josan" } })]);
-    expect(e.zuErgaenzen.find((z) => z.feld === "betra").grund).toContain("Feld « Betra »");
-    expect(e.zuErgaenzen.find((z) => z.feld === "sipla").grund).toContain("Feld « SiPla »");
+    expect(e.zuErgaenzen.find((z) => z.feld === "betra").grund).toContain("Feld „Betra“");
+    expect(e.zuErgaenzen.find((z) => z.feld === "sipla").grund).toContain("Feld „SiPla“");
   });
 });
 

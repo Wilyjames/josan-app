@@ -138,7 +138,7 @@ export const CHECKLISTE_QUELLE = "Josan_Baustellen_Checkliste_TEMPLATE_LEER.pdf"
  *  tait pas, et il ne se tranche pas ici (D3 §6, point 8). */
 export const CHECKLISTE_VERSIONSKONFLIKT =
   "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. "
-  + "Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.";
+  + "Maßgeblich ist das leere PDF (zwei Seiten mit Personal-Anlage).";
 
 /** Les numéros de ligne officiels des sections 1 à 3. Le PDF ne les imprime
  *  pas, le DOCX les confirme (D3 §0) : ils sont l'ADRESSE d'une ligne, et ils
@@ -997,12 +997,12 @@ function kopfFelder(bund, akte, fnMax) {
   const auftrag = [txt(bund.kunde), (bund.anrs || []).join(", ")].filter(Boolean).join(" ");
   if (txt(bund.kunde)) felder.auftraggeber = feld(auftrag, "plan", "Wochenplan · Kunde und A-Nummer");
   else offen.push(manko("auftraggeber", "Auftraggeber / Auftrag", true,
-    "Kein Kunde im Plan — er wird nicht erfunden und nicht als « ohne Kunde » gedruckt."));
+    "Kein Kunde im Plan — er wird nicht erfunden und nicht als „ohne Kunde“ gedruckt."));
 
   if (fnMax.text) felder.funktionAnzahl = feld(fnMax.text, "plan", "Wochenplan · Höchstzahl an einem Tag");
   else offen.push(manko("funktionAnzahl", "Funktion & Anzahl (max.)", false, "Keine Einsätze im Zeitraum."));
   for (const u of fnMax.unbekannte) {
-    offen.push(manko("funktionAnzahl", `Funktion « ${u} »`, false,
+    offen.push(manko("funktionAnzahl", `Funktion „${u}“`, false,
       "Dieses Kürzel der Disposition lässt sich keinem Funktionscode zuordnen — es steht roh da und wird nicht geraten."));
   }
   return { felder, offen };
@@ -1138,12 +1138,12 @@ function sektionBTabellen(bund, offen, stand, auftrag, doku, verbrauchIndex = nu
 
   if (!firma) {
     offen.push(manko("b2", "B.2.1 Fremdfirma", true,
-      "Eine Maßnahme dieser Gruppe ist als « nicht von Josan » markiert, die Fremdfirma ist aber nicht benannt. Sie wird nicht mit « Josan » gefüllt."));
+      "Eine Maßnahme dieser Gruppe ist als „nicht von Josan“ markiert, die Fremdfirma ist aber nicht benannt. Sie wird nicht mit „Josan“ gefüllt."));
   }
   offen.push(manko("b1", "B.1 Leistungsumfang", false,
     "Die App führt den Leistungsumfang nicht in Metern — von Hand einzutragen, nicht aus dem Material abgeleitet."));
   offen.push(manko("b2", "B.2.3 Ansprechpartner der Fremdfirma", false,
-    "Das Feld « ap » des Plans ist der Ansprechpartner des Auftraggebers von JOSAN."));
+    "Der Ansprechpartner aus dem Plan gehört zum Auftraggeber von JOSAN, nicht zur Fremdfirma."));
   return { b1, b2, b3, b4 };
 }
 
@@ -1204,11 +1204,11 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
   const s = auftrag.sektion;
   if (!doku.betra) {
     offen.push(manko("betra", s ? `${s}.3.1 Betra` : "Betra", false,
-      "Keine Betra hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eingetragen: Abschnitt « Art der Arbeit », Feld « Betra »."));
+      "Keine Betra hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eingetragen: Abschnitt „Art der Arbeit“, Feld „Betra“."));
   }
   if (!doku.sipla) {
     offen.push(manko("sipla", s ? `${s}.3.2 Sipla` : "Sipla", false,
-      "Keine SiPla hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eingetragen: Abschnitt « Art der Arbeit », Feld « SiPla »."));
+      "Keine SiPla hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eingetragen: Abschnitt „Art der Arbeit“, Feld „SiPla“."));
   }
   // La PSA n'a pas de quantité au plan : sa dotation par fonction part sous
   // EINSATZDETAILS (mesuré : elle déborde la colonne SOLL). La note ne se dit
@@ -1223,7 +1223,7 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
   const personal = personalAnlage(bund);
   if (!personal.length) {
     offen.push(manko("personal", "Personal-Anlage", true,
-      "Ohne Zeilen in der Anlage zeigt A.2.1 « Personal-Anlage » auf nichts — die Liste geht so nicht hinaus."));
+      "Ohne Zeilen in der Anlage zeigt A.2.1 „Personal-Anlage“ auf nichts — die Liste geht so nicht hinaus."));
   }
   // ② L'IST VIENT DU FAIT CONFIRMÉ, ET LA FEUILLE DIT CE QUI LUI MANQUE.
   //
@@ -1242,7 +1242,7 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
     // des cinq langues ne verrait qu'un fragment, et un fragment traduit ne
     // fait pas une phrase (banc `u3-checkliste-charte-und-sprachen`).
     offen.push(manko("ist", `Spalte IST (${ohneIst.map((z) => z.nr).join(", ")})`, false,
-      "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch."
+      "Der IST-Wert kommt aus dem bestätigten Verbrauch; für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch."
       + " " + ohneIst.map((z) => z.material).join(", ")));
   }
   // ① Les cases et les trois signatures : un geste humain, nommé. Le compte

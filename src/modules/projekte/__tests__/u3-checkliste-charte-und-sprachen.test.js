@@ -276,8 +276,11 @@ describe("U3 écran ⑥ · l'écran ne fabrique rien, et il dit ce qu'il ne sait
     expect(JSX, "aucun champ de saisie de signature").not.toMatch(/unterschrift.*<input/i);
   });
 
-  it("l'écran DIT pourquoi la colonne IST est vide (update 12 absent)", () => {
-    expect(JSX).toContain("Update 12");
+  // Audit 14-M4 (30.10.2026) : depuis R34 l'IST se remplit ; le hint ne se dit
+  // que si une ligne reste vide, sans le jargon « Update 12 » (k3-checkliste-texte).
+  it("l'écran DIT pourquoi une cellule IST est vide — et seulement alors", () => {
+    expect(JSX).not.toContain("Update 12");
+    expect(JSX).toContain("{istOffen && (");
     expect(JSX).toContain("Lagerausgabe ist kein Verbrauch");
   });
 

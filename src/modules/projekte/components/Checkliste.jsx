@@ -380,6 +380,7 @@ export default function Checkliste({
 
   const pflicht = entwurf.zuErgaenzen.filter((z) => z.pflicht);
   const offen = entwurf.zuErgaenzen.filter((z) => !z.pflicht);
+  const istOffen = entwurf.zuErgaenzen.some((z) => z.feld === "ist");
   // La largeur MESURÉE sert à quelque chose de réel : sur un téléphone de
   // chantier, la liste des manques s'ouvre à deux entrées plutôt que quatre.
   // Une classe `ckl-telefon` posée « au cas où », sans règle en face, aurait
@@ -557,10 +558,13 @@ export default function Checkliste({
         <Kontrolltabelle titel="B.4 Material" zeilen={entwurf.tabellen.b4} mitSollIst leer={KEIN_MATERIAL_GEPLANT}  ok={okSpalte} />
       </div>
 
-      {/* POURQUOI « IST » EST VIDE — dit une fois, clairement, à l'écran. */}
-      <div className="ckl-hinweis ckl-warn">
-        {tt("Die Spalte IST bleibt leer: sie kommt aus dem bestätigten Verbrauch (Update 12), den es noch nicht gibt. Eine Lagerausgabe ist kein Verbrauch.")}
-      </div>
+      {/* POURQUOI « IST » EST VIDE — dit seulement quand une ligne l'est encore
+          (Audit 14-M4) : depuis R34 la colonne se remplit du Verbrauch confirmé. */}
+      {istOffen && (
+        <div className="ckl-hinweis ckl-warn">
+          {tt("Für dieses Material ist noch kein bestätigter Verbrauch erfasst. Eine Lagerausgabe ist kein Verbrauch.")}
+        </div>
+      )}
       <div className="ckl-hinweis">
         {/* Le compte de CETTE feuille : ses lignes de matériel suivent le plan. */}
         {`${tt("Kein OK-Kästchen wird von der App gesetzt.")} (${entwurf.okKaesten}) `}
@@ -573,7 +577,7 @@ export default function Checkliste({
         <h4 className="ckl-h4 ckl-bandeau">{tt("Personal-Anlage")}</h4>
         {entwurf.personal.length === 0 ? (
           <div className="empty ckl-leer">
-            {tt("Keine Zeile in der Anlage. A.2.1 verweist auf « Personal-Anlage » — solange sie leer ist, zeigt der Verweis auf nichts und die Liste geht nicht hinaus.")}
+            {tt("Keine Zeile in der Anlage. A.2.1 verweist auf „Personal-Anlage“ — solange sie leer ist, zeigt der Verweis auf nichts und die Liste geht nicht hinaus.")}
           </div>
         ) : (
           <div className="ckl-tab-wrap">

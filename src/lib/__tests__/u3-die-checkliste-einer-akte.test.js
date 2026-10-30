@@ -336,7 +336,8 @@ describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
     expect(e.tabellen.b4.every((z) => z.ist === null), "la section qui s'applique : à compléter").toBe(true);
     expect(e.tabellen.a4.every((z) => z.ist === ENTFAELLT), "celle qui tombe : entfällt").toBe(true);
     const ist = e.zuErgaenzen.find((z) => z.feld === "ist");
-    expect(ist.grund).toContain("Update 12");
+    expect(ist.grund).toContain("bestätigten Verbrauch");
+    expect(ist.grund, "pas de jargon interne (Audit 14-M4)").not.toContain("Update 12");
     expect(ist.grund, "une sortie de stock n'est pas une consommation").toContain("Lagerausgabe");
   });
 
