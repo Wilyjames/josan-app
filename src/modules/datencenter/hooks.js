@@ -8,9 +8,9 @@ import { queryClient } from "../../data/queryClient.js";
 import { aufSchreiben } from "../../lib/storage.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { datencenterRepository, DATENCENTER_QK } from "./repository.js";
-import { ALLE_QUELLEN, quellenVereinen, quellenImFlugVergessen, quellenFuerKategorie } from "./quellenTeil.js";
+import { ALLE_QUELLEN, quellenVereinen, quellenImFlugVergessen, quellenFuerKategorie, quellenFuerKategorien } from "./quellenTeil.js";
 import { sammleDokumente, sortiereDokumente, filtereDokumente, zaehleNachKategorie, wendeOverlayAn,
-  nurMeineKategorien, nurSichtbareKategorien, bearbBilanz, datencenterBadge } from "./logic.js";
+  nurMeineKategorien, nurSichtbareKategorien, bearbBilanz, datencenterBadge, sichtbareKategorien } from "./logic.js";
 
 export const QUELLEN_QK = ["datencenter", "quellen"];
 
@@ -134,14 +134,14 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
   // les LN) ne lit que les sources de cette catégorie, reclassements de la
   // couche d'affichage compris (`quellenFuerKategorie`, qui attend donc les
   // réglages). Sans catégorie, ou origine inconnue : les seize, clé partagée.
-  const nurQuellen = useMemo(
-    () => (nurKategorie && einstQ.data ? quellenFuerKategorie(nurKategorie, einstQ.data.dokumente || {}) : null),
-    [nurKategorie, einstQ.data]);
+  const nurQuellen = useMemo(   // G5 (30.10.2026) : sans catégorie, les sources des catégories VISIBLES du profil (quellenTeil.js)
+    () => (nurKategorie && einstQ.data ? quellenFuerKategorie(nurKategorie, einstQ.data.dokumente || {}) : !nurKategorie && einstQ.data ? quellenFuerKategorien(sichtbareKategorien(drole), einstQ.data.dokumente || {}) : null),
+    [nurKategorie, einstQ.data, drole]);
   const teilweise = !!nurKategorie;
   const quellenQ = useQuery({
     queryKey: nurQuellen ? [...QUELLEN_QK, "nur", nurQuellen.join(",")] : QUELLEN_QK,
     queryFn: () => datencenterRepository.quellen(nurQuellen ? { nur: nurQuellen } : undefined),
-    enabled: !teilweise || !!einstQ.data,
+    enabled: !!einstQ.data || einstQ.isError, staleTime: 5 * 60_000,   // G5 : la couche d'affichage d'abord (elle borne les sources ; illisible → tout lire) ; le temps réel relit la source qui bouge, rouvrir ne relit plus tout après 30 s
   });
   // Cycle de vie repris de l'Eingang — même sidecar, donc même historique.
   const statusQ = useQuery({ queryKey: ["dateien", "status"], queryFn: () => datencenterRepository.bearbStatusList() });
@@ -258,7 +258,7 @@ export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKat
     // S104-3 : la couche de suivi (`statusQ`) est l'une des trois lectures
     // dont cet ecran depend — son chargement comptait pour rien, et l'ecran
     // se declarait pret en affichant des Stand vides.
-    laedt: einstQ.isLoading || quellenQ.isLoading || statusQ.isLoading || (teilweise && !quellenQ.data),
+    laedt: einstQ.isLoading || quellenQ.isLoading || statusQ.isLoading || (teilweise && !quellenQ.data), statusUngelesen: !!statusQ.isError,   // 22-3 : la couche de suivi illisible ne se lit pas « Neu »
     alle, alleSichtbar, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen,

@@ -139,3 +139,25 @@ export function quellenFuerKategorie(kat, overlayDokumente = null) {
   }
   return [...set].sort();
 }
+
+/**
+ *  30.10.2026 · K4-FIX-DATENCENTER-LADEN (Audit G5, 22-1, 22-4) — LES SOURCES
+ *  DES CATÉGORIES QU'UN PROFIL PEUT VOIR, ET PAS UNE DE PLUS.
+ *
+ *  L'écran sans catégorie lisait les seize sources pour tout profil, la paie
+ *  et la santé comprises, que le voile (`nurSichtbareKategorien`) cachait
+ *  ensuite dans le navigateur. Ici : l'union des sources de chaque catégorie
+ *  visible (`quellenFuerKategorie`, reclassements de la couche d'affichage
+ *  compris). Une seule catégorie que l'on ne sait pas borner (`null`) → tout
+ *  lire, comme avant : on ne retire jamais une pièce que l'on devait montrer.
+ */
+export function quellenFuerKategorien(kategorien, overlayDokumente = null) {
+  if (!Array.isArray(kategorien) || !kategorien.length) return null;
+  const set = new Set();
+  for (const kat of kategorien) {
+    const q = quellenFuerKategorie(kat, overlayDokumente);
+    if (!q) return null;
+    for (const x of q) set.add(x);
+  }
+  return [...set].sort();
+}
