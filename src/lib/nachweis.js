@@ -959,8 +959,8 @@ export function materialAusPlan(tage) {
       if (!name) continue;
       const art = artikelAusName(name, m.artikelId);
       const schluessel = art || name.toLowerCase();
-      const e = proArtikel.get(schluessel) || { artikel: art || name, name, tage: new Map() };
-      const menge = zahlVon(m.menge);
+      const e = proArtikel.get(schluessel) || { artikel: art || name, name, einheit: "", tage: new Map() };
+      const menge = zahlVon(m.menge); if (!e.einheit) e.einheit = txt(m.einheit); // K4-FA-METER : l'unité du plan (« Meter ») suit la commande
       const vorher = e.tage.has(datum) ? e.tage.get(datum) : null;
       e.tage.set(datum, vorher == null ? menge : (menge == null ? vorher : Math.max(vorher, menge)));
       proArtikel.set(schluessel, e);
@@ -972,7 +972,7 @@ export function materialAusPlan(tage) {
     const schliessen = () => {
       if (!lauf) return;
       const z = materialZeileNormalisieren({
-        artikel: e.artikel, menge: lauf.menge, von: lauf.von, bis: lauf.bis,
+        artikel: e.artikel, menge: lauf.menge, einheit: e.einheit, von: lauf.von, bis: lauf.bis,
         modus: MATERIAL_MODUS.AUFENTHALT,
       });
       if (z) out.push({ ...z, quelle: "plan", name: e.name });
