@@ -20036,9 +20036,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:175)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:176)",
    "tor": "lohnkostenRepository.hinterlegen",
-   "torOrt": "src/modules/statistik/lohnkosten.js:175",
+   "torOrt": "src/modules/statistik/lohnkosten.js:176",
    "eingabe": {
     "periodeKey": "2026-11",
     "agregat": {
@@ -20075,7 +20075,7 @@
      "porte": "lohnkostenRepository.hinterlegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/lohnkosten.js:200",
+     "zeile": "src/modules/statistik/lohnkosten.js:201",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",

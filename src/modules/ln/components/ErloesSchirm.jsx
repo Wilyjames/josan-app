@@ -18,6 +18,7 @@ import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import { DAYS_S } from "../../../lib/dates.js";
 import { sGet } from "../../../lib/storage.js";
+import { frage } from "../../../lib/frage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { ausgangNummern } from "../rechnung.js";
@@ -65,7 +66,11 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
         await erloesSchichtRepository.zuordnen({ keys: [s.key], nr, rechnreg, akteur: akteur(), baustelle: s.baustelle });
         melde(`${tt("Rechnung der Schicht zugeordnet")}: ${clean(nr)} · ${s.baustelle}`);
       } else {
-        await erloesSchichtRepository.entfernen({ keys: [s.key], akteur: akteur(), baustelle: s.baustelle });
+        const a = await frage({ titel: tt("Rechnung von der Schicht entfernen"),
+          text: `${s.baustelle} · ${s.datum}`, okLabel: tt("Entfernen"), gefahr: true,
+          eingabe: { label: tt("Begründung"), pflicht: true } });
+        if (!a || !a.ok) return;
+        await erloesSchichtRepository.entfernen({ keys: [s.key], akteur: akteur(), baustelle: s.baustelle, grund: a.text });
         melde(`${tt("Rechnung von der Schicht entfernt")} · ${s.baustelle}`);
       }
     } catch (e) {

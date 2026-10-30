@@ -14,7 +14,7 @@ import { torWache } from "../../lib/torwache.js";
 import { clean } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "./managementRepository.js";
-import { ERLOES_SCHICHT_KEY, ERLOES_SCHICHT_QK, ERLOES_BEREICH, schichtAusKey, zuordnungPruefen } from "./erloesSchicht.js";
+import { ERLOES_SCHICHT_KEY, ERLOES_SCHICHT_QK, schichtAusKey, zuordnungPruefen } from "./erloesSchicht.js";
 
 const invalidate = () => { try { queryClient.invalidateQueries({ queryKey: ERLOES_SCHICHT_QK }); } catch { /* hors React */ } };
 const gueltig = (keys) => [...new Set((keys || []).map(String))].filter((k) => schichtAusKey(k));
@@ -44,7 +44,10 @@ const _roh = {
     return { zuordnung: z, geaendert: neu.length };
   },
 
-  async entfernen({ keys = [], akteur = "", baustelle = "" }) {
+  /** Le retrait exige un MOTIF : il ôte un Geldeingang d'une Baustelle, et le
+   *  Verlauf doit dire pourquoi (gate-sweep MISSING REASON). */
+  async entfernen({ keys = [], akteur = "", baustelle = "", grund = "" }) {
+    if (!clean(grund)) throw new Error("Ohne Begründung lässt sich die Rechnung nicht von der Schicht entfernen.");
     const alt = (await sGet(ERLOES_SCHICHT_KEY, {})) || {};
     const weg = gueltig(keys).filter((k) => alt[k]);
     if (!weg.length) return { zuordnung: alt, geaendert: 0 };
@@ -52,7 +55,7 @@ const _roh = {
     weg.forEach((k) => { delete z[k]; });
     await sSet(ERLOES_SCHICHT_KEY, z);
     await logEreignis({ aktion: "erloes_schicht_entfernt", ...(akteur ? { akteur } : {}), ref: weg.join(","),
-      details: { baustelle: clean(baustelle), schichten: weg.map((k) => ({ schicht: k, nr: clean(alt[k].nr) })) } });
+      details: { baustelle: clean(baustelle), grund: clean(grund), schichten: weg.map((k) => ({ schicht: k, nr: clean(alt[k].nr) })) } });
     invalidate();
     return { zuordnung: z, geaendert: weg.length };
   },
@@ -60,5 +63,6 @@ const _roh = {
 
 export const erloesSchichtRepository = seriellesRepository(ERLOES_SCHICHT_KEY, _roh, {
   nurLesen: ["list"],
-  wache: torWache(ERLOES_BEREICH, { ohneWache: ["list"] }),
+  // Le domaine en LITTÉRAL (= ERLOES_BEREICH) : le Gate Sweep lit la porte dans CE fichier et ne résout pas un import.
+  wache: torWache("erloes_zuordnung", { ohneWache: ["list"] }),
 });

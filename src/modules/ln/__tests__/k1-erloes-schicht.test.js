@@ -166,8 +166,26 @@ describe("⑥ die Porte state:erloeszuordnung", () => {
     expect((await sGet(ES.ERLOES_SCHICHT_KEY, {}))[key(1, 0)]).toMatchObject({ nr: "RE-7", von: "Sina" });
     expect((await erloesSchichtRepository.zuordnen({ keys: [key(1, 0)], nr: "RE-7", rechnreg: REG })).geaendert).toBe(0);
     await expect(erloesSchichtRepository.zuordnen({ keys: [key(0, 0)], nr: "RE-9", rechnreg: REG })).rejects.toThrow(/storniert/);
-    await erloesSchichtRepository.entfernen({ keys: [key(1, 0)], akteur: "Sina" });
+    await erloesSchichtRepository.entfernen({ keys: [key(1, 0)], akteur: "Sina", grund: "falsche Schicht" });
     expect(await sGet(ES.ERLOES_SCHICHT_KEY, {})).toEqual({});
+  });
+  it("entfernen verlangt einen Grund : ohne Grund verweigert, nichts gelöscht ; der Grund steht im Verlauf", async () => {
+    const { erloesSchichtRepository } = await import("../erloesSchichtRepository.js");
+    const { verlaufListe } = await import("../../../lib/verlauf.js");
+    setVerlaufAkteur({ name: "Sina", rolle: "Statistiker", drole: "statistiker" });
+    await erloesSchichtRepository.zuordnen({ keys: [key(0, 0)], nr: "RE-7", rechnreg: REG, akteur: "Sina" });
+    for (const grund of [undefined, "", "   "])
+      await expect(erloesSchichtRepository.entfernen({ keys: [key(0, 0)], akteur: "Sina", grund })).rejects.toThrow(/Begründung/);
+    expect((await sGet(ES.ERLOES_SCHICHT_KEY, {}))[key(0, 0)]).toMatchObject({ nr: "RE-7" });
+    await erloesSchichtRepository.entfernen({ keys: [key(0, 0)], akteur: "Sina", grund: "  Doppelt erfasst " });
+    expect(await sGet(ES.ERLOES_SCHICHT_KEY, {})).toEqual({});
+    const z = (await verlaufListe()).find((e) => e.aktion === "erloes_schicht_entfernt");
+    expect(z && z.details && z.details.grund).toBe("Doppelt erfasst");
+  });
+  it("die Porte nennt ihren Bereich im Literal (der Gate Sweep löst keinen Import auf)", () => {
+    const src = readFileSync(join(process.cwd(), "src", "modules", "ln", "erloesSchichtRepository.js"), "utf8");
+    expect(src).toContain('torWache("erloes_zuordnung"');
+    expect(ES.ERLOES_BEREICH).toBe("erloes_zuordnung");
   });
   it("LN-Manager : zugeordnet", async () => {
     const { erloesSchichtRepository } = await import("../erloesSchichtRepository.js");

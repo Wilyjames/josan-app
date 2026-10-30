@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T06:40:10.362Z",
+ "erzeugtAm": "2026-10-30T19:50:50.011Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7411
+   "gestes": 7425
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 3153,
+  "liens": 3164,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7411,
-  "gestesPorteurs": 5497,
-  "liensOuverts": 3153,
+  "gestes": 7425,
+  "gestesPorteurs": 5509,
+  "liensOuverts": 3164,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 531,
+  "portesEcriture": 533,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13475,
+  "lectures": 13495,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -13729,6 +13729,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -13902,6 +13903,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -14092,6 +14094,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -14257,6 +14260,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -14464,6 +14468,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -17617,6 +17622,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -18948,6 +18954,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
     "backup.dashboardsZuruecksetzen>kv:state:erinner",
+    "backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -21364,6 +21371,30 @@
       "lien:dokumentregisterZeigerRepository.zeigerSetzenViele>lokal:verlauf:offen",
       "lien:dokumentregisterZeigerRepository.zeigerSetzenViele>tabelle:event_log",
       "lien:dokumentregisterZeigerRepository.zeigerSetzenViele>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|gf|veraltet|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
      ]
     },
     {
@@ -24629,6 +24660,30 @@
      ]
     },
     {
+     "id": "2026-11-28|qm|falscher-akteur|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|qm|falscher-akteur|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "qm",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-28|qm|falscher-akteur|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
      "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
      "akteur": "qm",
@@ -25403,6 +25458,78 @@
       "lien:zeitbefundNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:zeitbefundNamenRepository.umhaengen>tabelle:event_log",
       "lien:zeitbefundNamenRepository.umhaengen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|ohne-grund|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|ohne-grund|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|passage|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|passage|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|recht-entzogen|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-28|statistiker|recht-entzogen|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
      ]
     },
     {
@@ -28870,6 +28997,16 @@
     "entscheidungRepository.statusSetzen>lokal:verlauf:offen",
     "entscheidungRepository.statusSetzen>tabelle:event_log",
     "entscheidungRepository.statusSetzen>tabelle:papierkorb",
+    "erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.entfernen>kv:state:eventlog",
+    "erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+    "erloesSchichtRepository.entfernen>tabelle:event_log",
+    "erloesSchichtRepository.entfernen>tabelle:papierkorb",
+    "erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.zuordnen>kv:state:eventlog",
+    "erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+    "erloesSchichtRepository.zuordnen>tabelle:event_log",
+    "erloesSchichtRepository.zuordnen>tabelle:papierkorb",
     "faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
     "faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle",
     "faelleRepository.antwortZuruecknehmen>lokal:verlauf:offen",
@@ -62564,6 +62701,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -64144,6 +64282,30 @@
       "lien:entscheidungRepository.vorschlagen>tabelle:event_log",
       "lien:entscheidungRepository.vorschlagen>tabelle:notifications",
       "lien:entscheidungRepository.vorschlagen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-04|statistiker|ohne-m2|erloesSchichtRepository.entfernen#kontrolle",
+     "tor": "erloesSchichtRepository.entfernen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.entfernen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.entfernen>tabelle:event_log",
+      "lien:erloesSchichtRepository.entfernen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-04|statistiker|ohne-m2|erloesSchichtRepository.zuordnen#kontrolle",
+     "tor": "erloesSchichtRepository.zuordnen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+      "lien:erloesSchichtRepository.zuordnen>kv:state:eventlog",
+      "lien:erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:event_log",
+      "lien:erloesSchichtRepository.zuordnen>tabelle:papierkorb"
      ]
     },
     {
@@ -65932,6 +66094,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
     "backup.dashboardsZuruecksetzen>kv:state:erinner",
+    "backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -66413,6 +66576,16 @@
     "entscheidungRepository.wirkungErfassen>lokal:verlauf:offen",
     "entscheidungRepository.wirkungErfassen>tabelle:event_log",
     "entscheidungRepository.wirkungErfassen>tabelle:papierkorb",
+    "erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.entfernen>kv:state:eventlog",
+    "erloesSchichtRepository.entfernen>lokal:verlauf:offen",
+    "erloesSchichtRepository.entfernen>tabelle:event_log",
+    "erloesSchichtRepository.entfernen>tabelle:papierkorb",
+    "erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.zuordnen>kv:state:eventlog",
+    "erloesSchichtRepository.zuordnen>lokal:verlauf:offen",
+    "erloesSchichtRepository.zuordnen>tabelle:event_log",
+    "erloesSchichtRepository.zuordnen>tabelle:papierkorb",
     "faelleRepository.antwortZuruecknehmen>kv:state:eventlog",
     "faelleRepository.antwortZuruecknehmen>kv:state:steuerfaelle",
     "faelleRepository.antwortZuruecknehmen>lokal:verlauf:offen",
@@ -88172,6 +88345,7 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:dossiers",
       "lien:backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog",
       "lien:backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
       "lien:backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -88388,6 +88562,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
     "backup.dashboardsZuruecksetzen>kv:state:erinner",
+    "backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog",
     "backup.dashboardsZuruecksetzen>kv:state:eventlog_archiv",
     "backup.dashboardsZuruecksetzen>kv:state:fileindex",
@@ -89629,6 +89804,7 @@
     "backup.dashboardsZuruecksetzen>kv:state:dossiers",
     "backup.dashboardsZuruecksetzen>kv:state:elkontrolle",
     "backup.dashboardsZuruecksetzen>kv:state:erinner",
+    "backup.dashboardsZuruecksetzen>kv:state:erloeszuordnung",
     "backup.dashboardsZuruecksetzen>kv:state:fileindex",
     "backup.dashboardsZuruecksetzen>kv:state:finanzen",
     "backup.dashboardsZuruecksetzen>kv:state:fuelreq",
@@ -89699,6 +89875,8 @@
     "dossierRepository.wiederOeffnen>kv:state:koordination",
     "durchfuehrungRepository.alleDurchgefuehrt>kv:state:notation",
     "durchfuehrungRepository.setzen>kv:state:notation",
+    "erloesSchichtRepository.entfernen>kv:state:erloeszuordnung",
+    "erloesSchichtRepository.zuordnen>kv:state:erloeszuordnung",
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
     "fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
@@ -90376,7 +90554,7 @@
     "2026-11-26|master|rechte-rueckgabe|buero|lohn#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|entscheidung_vorschlag|statistiker#kontrolle"
    ],
-   "gestesCompte": 101,
+   "gestesCompte": 103,
    "acteSigne": {
     "schreiber": "App.setStammdaten"
    },
@@ -90843,6 +91021,10 @@
     "entscheidungRepository.vorschlagen>tabelle:papierkorb",
     "entscheidungRepository.wirkungErfassen>tabelle:event_log",
     "entscheidungRepository.wirkungErfassen>tabelle:papierkorb",
+    "erloesSchichtRepository.entfernen>tabelle:event_log",
+    "erloesSchichtRepository.entfernen>tabelle:papierkorb",
+    "erloesSchichtRepository.zuordnen>tabelle:event_log",
+    "erloesSchichtRepository.zuordnen>tabelle:papierkorb",
     "faelleRepository.antwortZuruecknehmen>tabelle:event_log",
     "faelleRepository.antwortZuruecknehmen>tabelle:papierkorb",
     "faelleRepository.antworten>tabelle:event_log",
@@ -91879,6 +92061,10 @@
     "entscheidungRepository.vorschlagen>tabelle:papierkorb",
     "entscheidungRepository.wirkungErfassen>tabelle:event_log",
     "entscheidungRepository.wirkungErfassen>tabelle:papierkorb",
+    "erloesSchichtRepository.entfernen>tabelle:event_log",
+    "erloesSchichtRepository.entfernen>tabelle:papierkorb",
+    "erloesSchichtRepository.zuordnen>tabelle:event_log",
+    "erloesSchichtRepository.zuordnen>tabelle:papierkorb",
     "faelleRepository.antwortZuruecknehmen>tabelle:event_log",
     "faelleRepository.antwortZuruecknehmen>tabelle:papierkorb",
     "faelleRepository.antworten>tabelle:event_log",
