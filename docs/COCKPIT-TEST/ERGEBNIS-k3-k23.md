@@ -4,27 +4,27 @@ Auftrag #20 6524717732 · Agent K3-COCKPIT-23 · Testzweig `test/cockpit-k3-k23`
 Quelle: `docs/COCKPIT-TEST/beschreibung.txt` @ `d199b2bca`, S. 23/32 (Zusammenhang: Kap. 03, 04, 05)
 Bank: `src/modules/koordination/__tests__/cockpit-k23-gf-teamkoordination.test.jsx` (ein `describe` je Punkt)
 
-Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordinator). Schirm = Staging, 390 px und Desktop, Präfix „TEST-COCKPIT“.
+Legende: GRÜN · ROT (Befund Datei:Zeile) · FRAGE (an den Koordinator) · offen. Ein ROT ist erst erledigt, wenn er nach dem Deploy auf Staging grün gespielt ist. Schirm = Staging, 390 px und 1280 px, Präfix „TEST-COCKPIT“.
 
-| Punkt | Rolle | Bildschirm | Handlung | Erwartet (Beschreibung) | Bank | Schirm | Ergebnis |
-|---|---|---|---|---|---|---|---|
-| K23.1 | GF | Zahlen-Cockpit (`gfcockpit`) › Gesamtlage, Dashboards je Abteilung | öffnen | Erlöse, Kosten, Ergebnis und eine Übersicht je Fachbereich | grün | grün (390 + 1280) | **GRÜN** |
-| K23.2 | GF | Zahlen-Cockpit › Kacheln | Metrik lesen | Zahl ist mit offenen Vorgängen verknüpft (`data-entscheidung`) | grün | grün (390 + 1280) | **GRÜN** |
-| K23.3 | GF | Zahlen-Cockpit › Kachel / Digest | Kachel oder „Öffnen“ tippen | führt von der Zusammenfassung zum Ursprung | grün | grün (390 + 1280) | **GRÜN** |
-| K23.4 | GF | Morgen-Digest › Vorgang | „Als Aufgabe“ | aus der Auffälligkeit wird eine Aufgabe (Verantwortlicher, Bezug) | grün | nur Bank (Staging-Fall nicht herstellbar ohne Schreiben in Fremdbereiche) | **GRÜN** |
-| K23.5 | GF | Morgen-Digest | lesen | bündelt fehlende Bestätigungen, offene Nachweise, auslaufende Unterlagen, problematische Aufträge, verspätete Rückgaben | grün | grün (390 + 1280) | **GRÜN** |
-| K23.6 | GF | Morgen-Digest › „Heute zuerst“ | lesen | Dringlichkeit statt Menge | grün | grün (390 + 1280) | **GRÜN** |
-| K23.7 | GF/TL | Morgen-Digest / Radar | — | wiederkehrender Punkt wird als organisatorisches Problem erkennbar | todo | — | **FRAGE** |
-| K23.8 | TL, GF | Koordination › Aufgabe zuweisen; GF › Aufgabe zuweisen | Aufgabe an Abteilung | ohne Empfänger keine Aufgabe; mit Abteilung dort sichtbar | grün | grün (390 + 1280) | **GRÜN** |
-| K23.9 | TL, GF | Aufgabe zuweisen | ohne Termin zuweisen | „braucht … einen Termin“ | todo | Aufgabe ohne Termin angenommen (1280) | **FRAGE** |
-| K23.10 | Abteilung → TL | Aufgabe › Organisation / Nachricht | Frist vorschlagen, TL akzeptiert, Antwort | vorgeschlagene Frist und Antwort halten die Rückkopplung offen | grün | nur Bank (Staging-Fall nicht herstellbar ohne Schreiben in Fremdbereiche) | **GRÜN** |
-| K23.11 | TL | Überwachung, Radar | lesen | Aufgaben und Entscheidungen werden verfolgt, überfällig nach maßgeblicher Frist | grün | grün (390 + 1280) | **GRÜN** |
-| K23.12 | TL | Ziele | Rückmeldung, Prüfung | Entwicklung vereinbarter Ziele; „gemeldet“ ist kein „erreicht“ | grün | grün (390 + 1280) | **GRÜN** |
-| K23.13 | Fachbereich → GF/TL | Bericht senden / Berichte lesen | Bericht mit Kennzahlen | Fachbereich fasst zusammen, Leitung liest | grün | nur Bank (Staging-Fall nicht herstellbar ohne Schreiben in Fremdbereiche) | **GRÜN** |
-| K23.14 | TL | Einsatztabelle, Material, Fuhrpark | schreiben versuchen | Übersicht ≠ Schreibrecht; Plan-Schreibrecht nur Admin, GF, Einsatzleitung | grün | grün (390 + 1280) | **GRÜN** |
-| K23.15 | GF | Morgen-Digest, Gesamtlage | ohne Messung öffnen | Lücken werden genannt („nicht gelesen“, „nicht gemessen“) | grün | nur Bank (Staging-Fall nicht herstellbar ohne Schreiben in Fremdbereiche) | **GRÜN** |
-| K23.16 | GF | Zahlen-Cockpit › Dashboards je Abteilung | ohne Messung öffnen | „Ein leerer Zähler ist keine Entwarnung“ — auch auf den Kacheln | **rot** | Staging misst alles → Fall tritt nicht auf; Bank rot | **ROT** |
-| K23.17 | GF | Zahlen-Cockpit › Kachel Einsatzleitung | lesen | die Zahl trägt den Namen dessen, was sie zählt | **rot** | **„0 Schichten“ neben „nicht bestätigt: 36“** (390 + 1280) | **ROT** (in Prüfung) |
+| Punkt | Rolle | Bildschirm | Handlung | Erwartet | Ergebnis | Befund | Fix-Zweig | Lücke |
+|---|---|---|---|---|---|---|---|---|
+| K23.1 | GF | Zahlen-Cockpit › Gesamtlage, Dashboards je Abteilung | öffnen | Erlöse, Kosten, Ergebnis und je Fachbereich eine Übersicht | GRÜN | Bank + Schirm 390/1280 | — | — |
+| K23.2 | GF | Zahlen-Cockpit › Kacheln | Metrik lesen | Zahl mit offenen Vorgängen verknüpft (`data-entscheidung`) | GRÜN | Bank + Schirm (4 Metriken zitieren Vorgänge) | — | — |
+| K23.3 | GF | Kachel / Morgen-Digest | Kachel bzw. „Öffnen“ tippen | von der Zusammenfassung zum Ursprung | GRÜN | Bank + Schirm (8 Kacheln klickbar) | — | — |
+| K23.4 | GF | Morgen-Digest › Vorgang | „Als Aufgabe“ | Auffälligkeit wird Aufgabe (Verantwortlicher, Bezug) | GRÜN | Bank (`uebernahmeAufgabe`) | — | — |
+| K23.5 | GF | Morgen-Digest | lesen | bündelt Bestätigungen, Nachweise, Unterlagen, Aufträge, Rückgaben | GRÜN | Bank + Schirm | — | — |
+| K23.6 | GF | Morgen-Digest › Heute zuerst | lesen | Dringlichkeit statt Menge | GRÜN | Bank + Schirm | — | — |
+| K23.7 | GF/TL | Morgen-Digest / Radar | — | wiederkehrender Punkt wird als organisatorisches Problem erkennbar | FRAGE | #43 6525181600: Kriterium und Folge offen; heute keine Wiederholungserkennung | — | — |
+| K23.8 | TL, GF | Aufgabe zuweisen | an Abteilung zuweisen | ohne Empfänger keine Aufgabe; mit Abteilung dort sichtbar | GRÜN | Bank + Schirm 1280 (TEST-COCKPIT-Aufgabe an Material) | — | — |
+| K23.9 | TL, GF | Aufgabe zuweisen | ohne Termin zuweisen | „braucht … einen Termin“ | FRAGE | #43 6525181600: Termin heute optional (`koordination/logic.js:149`) | — | — |
+| K23.10 | Abteilung → TL | Aufgabe › Organisation / Nachricht | Frist vorschlagen, akzeptieren, antworten | Rückkopplung bleibt offen, akzeptierte Frist maßgeblich | GRÜN | Bank | — | — |
+| K23.11 | TL | Koordination, Überwachung | lesen | Aufgaben und Entscheidungen verfolgt, überfällig nach maßgeblicher Frist | GRÜN | Bank + Schirm | — | — |
+| K23.12 | TL | Ziele | Rückmeldung, Prüfung | „gemeldet“ ist nicht „erreicht“ | GRÜN | Bank + Schirm | — | — |
+| K23.13 | Fachbereich → GF/TL | Bericht senden / Berichte | Bericht mit Kennzahlen | Fachbereich fasst zusammen, nur GF/Admin/TL lesen | GRÜN | Bank | — | — |
+| K23.14 | TL | Einsatztabelle, Material, Fuhrpark | schreiben | Übersicht ≠ Schreibrecht; Plan: Admin, GF, Einsatzleitung | GRÜN | Bank + Schirm (Plan als nur lesen markiert) | — | — |
+| K23.15 | GF | Morgen-Digest, Gesamtlage | ohne Messung | Lücken werden genannt („nicht gelesen“, „nicht gemessen“) | GRÜN | Bank | — | 23-3 (angrenzend, K4) |
+| K23.16 | GF | Zahlen-Cockpit › Dashboards je Abteilung | ohne Messung | leerer Zähler ist keine Entwarnung, auch auf Kacheln | ROT | `GfCockpit.jsx:291`, `:645`; `koordination/logic.js:1693/1696`: grüne 0 bzw. 0,00 € statt „nicht gemessen“. Fix-Bank grün, Schirm nach Deploy offen | `fix/cockpit-k23-kachel-luecke` @ `2892a16e9` (Basis `fix/luecken-statistik` @ `7b82368df`) | 23-3 (angrenzend, K4) |
+| K23.17 | GF | Zahlen-Cockpit › Kachel Einsatzleitung | lesen | Zahl trägt den Namen dessen, was sie zählt | ROT | Schirm 30.10: „0 Schichten · nicht bestätigt: 36“; `GfCockpit.jsx:291` zählt `wirk.zaehlt` (`woche.js:933`). Fix-Bank grün, Schirm nach Deploy offen | `fix/cockpit-k23-kachel-luecke` @ `2892a16e9` (Basis `fix/luecken-statistik` @ `7b82368df`) | — |
 
 ## Befunde
 
@@ -49,3 +49,5 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 - Schirm (Staging, Konten p-rolle-chefin/-teamleiter, 390 px + 1280 px): 26 grün, 0 rot. Dazu kommt Beobachtung K23.17 (rot).
   Eine Testaufgabe „TEST-COCKPIT K23 Aufgabe …“ an die Materialwirtschaft wurde angelegt; nichts wurde gelöscht oder überschrieben.
   Skript: `scripts/cockpit-test/k23-schirm.mjs`. Die Fotos liegen außerhalb des Repos, Personennamen sind maskiert.
+- Fix `fix/cockpit-k23-kachel-luecke` @ `2892a16e9`: Bank 24 grün. Nachbar-Lauf (koordination, statistik, n190, Szenarien 10/27b, n309): 1899 grün. eslint, `kontrollen --pruefen` und `db-manifest vergleich` ergeben Exit 0.
+  - `leser-anker-poser` ⑬ ist **auf der Basis `7b82368df` schon rot** (data-anker 2 479 statt 2 481). Auf `ad11ace5f` ist er grün; mein Fix ändert das nicht. Gemeldet an K4-L-STATISTIK.
