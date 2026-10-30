@@ -42,27 +42,41 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
  *  veut dire que l'homme choisit, pas que trois écrans existent. */
 const ACHSEN_WORT = { baustelle: "Baustelle", fahrzeug: "Fahrzeug", person: "Person" };
 
+/** Le titre d'une ligne : ce que son GROUPE ne dit pas déjà. Groupée par
+ *  chantier, la ligne nomme l'homme ; groupée par homme ou par véhicule, elle
+ *  nomme le chantier. Répéter le titre du groupe sur chaque ligne occupe la
+ *  place la plus lisible pour n'y rien apprendre. */
+function zeilenTitel(z, achse) {
+  if (z.besonderheit) return "⭐ " + tt("Besonderheit");
+  if (achse === "baustelle") return "👤 " + (z.person || tt("Ohne Namen"));
+  return "🛠 " + (z.baustelle || tt("Schicht"));
+}
+
+/** Ce qui descend sur la ligne du dessous : tout le reste, dans l'ordre, et
+ *  jamais ce qui vient d'être mis en titre — rien n'est retiré, la PLACE
+ *  change. */
+function zeilenZusatz(z, achse) {
+  const teile = achse === "baustelle" ? [z.baustelle] : [z.person || tt("Ohne Namen")];
+  teile.push(z.kennzeichen || (z.fahrzeugTyp === "bus" ? tt("Bus") : z.fahrzeugId ? tt("Fahrzeug") : null));
+  teile.push(z.tankstelle || null);
+  teile.push(z.kw ? periodenLabel(z.kw, "woche") : null);
+  return teile.filter(Boolean).join(" · ");
+}
+
 /** La ligne de la navigation : compacte, mais complète sur les trois axes. */
-function NavZeile({ z }) {
+function NavZeile({ z, achse }) {
   const st = statusInfo(z.status);
   return (
     <div className={"kf-item " + st.farbe} data-anker="kraftstoff.navi-zeile" data-id={z.id}>
       <div className="kf-item-h">
-        <b className="kf-item-t">
-          {z.besonderheit ? "⭐ " + tt("Besonderheit") : "🛠 " + (z.baustelle || tt("Schicht"))}
-        </b>
+        <b className="kf-item-t">{zeilenTitel(z, achse)}</b>
         {/* La CLASSE (st.farbe) ne distingue pas tous les statuts entre eux ;
             `data-status` porte la clé de `statusInfo`, jamais le mot traduit. */}
         <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span>
         {z.ohneBeleg && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
         <span className="kf-item-d">{z.iso ? z.iso.split("-").reverse().join(".") : "—"}</span>
       </div>
-      <div className="kf-item-g">
-        {[z.person || tt("Ohne Namen"),
-          z.kennzeichen || (z.fahrzeugTyp === "bus" ? tt("Bus") : z.fahrzeugId ? tt("Fahrzeug") : null),
-          z.tankstelle || null,
-          z.kw ? periodenLabel(z.kw, "woche") : null].filter(Boolean).join(" · ")}
-      </div>
+      <div className="kf-item-g">{zeilenZusatz(z, achse)}</div>
       <div className="kf-item-z">
         {z.betragFreigegeben != null
           ? <span className="kf-frei">✓ {tt("Freigegeben")}: <b>{euro(z.betragFreigegeben)}</b></span>
@@ -85,8 +99,10 @@ function Zaehler({ z, titel = null }) {
           : l.key === "offen" ? z.offen
             : l.key === "freigegeben" ? z.freigegeben : z.abgelehnt;
         // Un compteur à zéro se dit quand même : « 0 offen » est une réponse,
-        // et son absence se lit comme une colonne oubliée.
-        return <span key={l.key} className="kf-chip grau" data-lage={l.key}>{n} {tt(l.label)}</span>;
+        // et son absence se lit comme une colonne oubliée. Mais il reste GRIS :
+        // la couleur annonce un fait, et zéro n'en est pas un.
+        return <span key={l.key} className={"kf-chip " + (n > 0 ? l.farbe : "grau")}
+          data-lage={l.key}>{n} {tt(l.label)}</span>;
       })}
     </div>
   );
@@ -139,7 +155,7 @@ export default function KraftstoffNavigationsListe({ nav, kopf = null, onAchse =
                 </div>
                 <Zaehler z={g.zaehler} />
                 <div className="kf-liste">
-                  {g.zeilen.map((z) => <NavZeile key={z.id} z={z} />)}
+                  {g.zeilen.map((z) => <NavZeile key={z.id} z={z} achse={nav.achse} />)}
                 </div>
               </div>
             ))}

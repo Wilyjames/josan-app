@@ -49,11 +49,14 @@ import { anfrageZeitpunkt, belegFehlt, istGenehmigt, leitstandSortiert,
 
 /** Les quatre cases du compteur. `key` porte le CODE, jamais le mot traduit
  *  (même règle que `statusInfo`) ; `quer` dit celle qui traverse les autres. */
+//  `farbe` est celle que `statusInfo` donne DÉJÀ à ces mêmes faits : la
+//  navigation ne fonde pas un second code couleur. Un compteur à zéro la
+//  perd (voir `Zaehler`) — la couleur annonce un fait, pas une colonne.
 export const NAV_LAGEN = [
-  { key: "offen",       label: "offen",       quer: false },
-  { key: "freigegeben", label: "freigegeben", quer: false },
-  { key: "abgelehnt",   label: "abgelehnt",   quer: false },
-  { key: "ohne_beleg",  label: "ohne Beleg",  quer: true },
+  { key: "offen",       label: "offen",       quer: false, farbe: "orange" },
+  { key: "freigegeben", label: "freigegeben", quer: false, farbe: "gruen" },
+  { key: "abgelehnt",   label: "abgelehnt",   quer: false, farbe: "rot" },
+  { key: "ohne_beleg",  label: "ohne Beleg",  quer: true,  farbe: "rot" },
 ];
 
 /** Les trois axes de regroupement nommés par l'ordre. */

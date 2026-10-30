@@ -266,3 +266,81 @@ describe("⑧ la Navigation est atteignable depuis le Leitstand, et dit vrai pen
     expect(LT).toContain("onAchse={setNavAchse}");
   });
 });
+
+// ============================================================
+//  ⑨ LA LIGNE NE RÉPÈTE PAS LE TITRE DE SON GROUPE.
+//
+//  Mesuré à l'écran (1440 et 390 px, données de démonstration) : groupé par
+//  Baustelle, CHAQUE ligne du groupe « Mannheim Rbf » s'intitulait
+//  « 🛠 Mannheim Rbf ». Le titre est déjà au-dessus ; répété dix fois, il
+//  occupe la place la plus lisible de la ligne pour n'y rien apprendre, et
+//  l'homme doit chercher le NOM à droite, en petit.
+//
+//  La ligne porte donc ce que le groupe NE dit PAS : groupée par chantier
+//  elle nomme l'homme, groupée par homme ou par véhicule elle nomme le
+//  chantier. Les autres faits restent sur la ligne du dessous — rien n'est
+//  retiré, seule la PLACE change.
+// ============================================================
+describe("⑨ la ligne dit ce que le groupe ne dit pas", () => {
+  it("groupé par Baustelle, la ligne met l'HOMME en titre", () => {
+    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const i = h.indexOf('data-id="o"');
+    const zeile = h.slice(i, i + 500);
+    expect(zeile).toMatch(/kf-item-t">[^<]*Ahmet Öztürk/);
+    expect(zeile).toContain("Speyer Nord");   // le chantier reste lisible, plus bas
+  });
+
+  it("groupé par Person, la ligne met le CHANTIER en titre", () => {
+    const h = schirm({ nav: nav({ achse: "person" }) });
+    const i = h.indexOf('data-id="o"');
+    expect(h.slice(i, i + 500)).toMatch(/kf-item-t">[^<]*Speyer Nord/);
+  });
+
+  it("groupé par Fahrzeug, la ligne met le CHANTIER en titre et garde l'homme", () => {
+    const h = schirm({ nav: nav({ achse: "fahrzeug" }) });
+    const i = h.indexOf('data-id="o"');
+    const zeile = h.slice(i, i + 500);
+    expect(zeile).toMatch(/kf-item-t">[^<]*Speyer Nord/);
+    expect(zeile).toContain("Ahmet Öztürk");
+  });
+
+  it("une Besonderheit reste une Besonderheit, quel que soit l'axe", () => {
+    for (const achse of ["baustelle", "fahrzeug", "person"]) {
+      const h = schirm({ nav: nav({ achse }) });
+      const i = h.indexOf('data-id="x"');
+      expect(h.slice(i, i + 300)).toContain("Besonderheit");
+    }
+  });
+});
+
+// ============================================================
+//  ⑩ LES QUATRE COMPTEURS SE DISTINGUENT À L'ŒIL.
+//
+//  Mesuré : les quatre portaient la même classe grise. « 3 offen » et « 1
+//  ohne Beleg » — une décision à prendre et de l'argent sorti sans pièce —
+//  se lisaient exactement comme « 7 freigegeben ». Les couleurs sont celles
+//  que le module emploie déjà pour ces mêmes faits (`statusInfo`), aucune
+//  classe nouvelle : orange pour ce qui attend, vert pour ce qui est tranché,
+//  rouge pour un refus et pour une pièce qui manque.
+// ============================================================
+describe("⑩ les compteurs se distinguent", () => {
+  it("chaque compteur porte la couleur que le module donne déjà à ce fait", () => {
+    // La file de référence n'a aucun refus ; on en ajoute un, sinon la
+    // clause mesurerait la règle du zéro (ci-dessous) et non les couleurs.
+    const mitRefus = kraftstoffNavigation({
+      anfragen: [...ANFRAGEN, anfrage({ id: "r", status: "abgelehnt" })],
+      fahrzeuge: FAHRZEUGE, achse: "baustelle", zeitraum: { art: "alles" } });
+    const h = schirm({ nav: mitRefus });
+    expect(h).toMatch(/kf-chip orange" data-lage="offen"/);
+    expect(h).toMatch(/kf-chip gruen" data-lage="freigegeben"/);
+    expect(h).toMatch(/kf-chip rot" data-lage="abgelehnt"/);
+    expect(h).toMatch(/kf-chip rot" data-lage="ohne_beleg"/);
+  });
+
+  it("un compteur à ZÉRO ne crie pas : il reste gris", () => {
+    // Une file sans refus ne doit pas porter un « 0 abgelehnt » rouge —
+    // la couleur annonce un fait, pas une colonne.
+    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    expect(h).toMatch(/kf-chip grau" data-lage="abgelehnt">0 /);
+  });
+});
