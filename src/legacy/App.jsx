@@ -522,7 +522,7 @@ import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 // de la Dispo apres elle, replies en une rangee de depliants.
 import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx";
 import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
-import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from "../modules/schale/mitteilung-themen.js"; // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
+import { blockReihenfolge, bandInDerReihe, bandGefaltet } from "../lib/planung/dispoReihenfolge.js"; import { wochenIndex } from "../modules/schale/wochenziel.js"; import { startadressenMutation, startadressenAnzahl } from "../modules/schale/startadressen.js"; import ZeitumstellungHinweis from "../modules/schale/components/ZeitumstellungHinweis.jsx"; import { themenSatz, INVITE_AN_MITARBEITER, INVITE_AN_DISPOSITION, GESENDET_AN_STELLE } from "../modules/schale/mitteilung-themen.js";import { START_PLAN_FELD, startPlanMoeglich, startPlanGewaehlt, startWahlAnsicht, startWahlSetzen } from "../modules/schale/startWahl.js";   // QCM F15 (import pose sur une ligne existante — App.jsx est cite par numero de ligne)   // SIM5 X18 puis X16 : les pieces de la coque, posees sur la meme ligne — ce fichier est cite par ligne par le LAUF 4, il ne gagne aucune ligne.
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErfassen.jsx";
 import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
@@ -4033,7 +4033,7 @@ function Dispo(props){
   // est RENDU passe par `dispoSitzung`, qui confronte ce choix à la liste
   // fraîche du compte. Un droit retiré n'attend donc plus un tour de rendu :
   // le menu et l'écran tombent dans la même passe (trous (2) et (3) ci-dessus).
-  const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));
+  const[gewaehlteAnsicht,setView]=useState(()=>startAnsicht(drole));const startWahlGetan=useRef(false);useEffect(()=>{if(startWahlGetan.current)return;const w=startWahlAnsicht(props.dispoProfiles,props.account&&props.account.email,drole);if(!w)return;startWahlGetan.current=true;setView((alt)=>(alt===startAnsicht(drole)?startAnsicht(drole,w):alt));},[props.dispoProfiles,props.account,drole]);   // QCM F15 : le profil qui a coche « direkt auf den Plan » y entre des que sa fiche est lue ; sans la coche rien ne change, et un ecran deja quitte a la main n'est jamais repris
   const sitzung=dispoSitzung({drole,droleList:props.droleList,ansicht:gewaehlteAnsicht});
   const allow=sitzung.menu;
   const view=sitzung.ansicht;const[tabZiel,setTabZiel]=useState(null);   // W3f : l'onglet qu'un lien nomme (kurzwege.js)
@@ -17767,12 +17767,12 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const myProfile=(dispoProfiles||{})[em]||{};
   const[pName,setPName]=useState(myProfile.name||"");
   const[pTel,setPTel]=useState(myProfile.tel||"");
-  const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");
+  const[pGeb,setPGeb]=useState(myProfile.geburtstag||"");const[pStartPlan,setPStartPlan]=useState(()=>startPlanGewaehlt(dispoProfiles,em));const startPlanDa=startPlanMoeglich(drole);   // QCM F15 : la coche « direkt auf den Plan », eteinte par defaut
   const[bump,setBump]=useState(0);
-  useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
+  useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");setPStartPlan(mp[START_PLAN_FELD]===true);
      },[em,dispoProfiles&&dispoProfiles[em]]);
   const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}
-    setDispoProfiles&&setDispoProfiles({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}});
+    setDispoProfiles&&setDispoProfiles(startWahlSetzen({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}},em,startPlanDa&&pStartPlan));   // QCM F15 : le haken est pose ou RETIRE par startWahlSetzen (modules/schale/startWahl.js)
     toast&&toast(tt("Gespeichert"));};
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     try{const d=await compressImage(f,256,0.85);await sSet("foto:"+dpAvatarId(em),d);FOTO[dpAvatarId(em)]=d;setBump(b=>b+1);toast&&toast(tt("Profilfoto gespeichert"));}
@@ -17996,7 +17996,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
             <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Telefon")}<input className="inp" value={pTel} onChange={e=>setPTel(e.target.value)} placeholder="+49 …"/></label>
             <label className="lbl" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<DatumFeld className="inp" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
-          </div>
+          </div>{startPlanDa&&(<label className="k2-marke" data-testid="konto-start-plan" title={tt("Beim Öffnen der App direkt den Wochenplan zeigen statt der Lage.")}><input type="checkbox" checked={!!pStartPlan} onChange={e=>setPStartPlan(e.target.checked)}/>{tt("Direkt auf den Wochenplan starten")}</label>)}{/* QCM F15 : la coche vit dans la fiche du profil, eteinte par defaut */}
           <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
             <span className="role-chip" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
             <span style={{color:C.slate,fontSize:"var(--fs-md)",wordBreak:"break-all"}}>{account?.email||(demoOn?tt("demo@josan.app"):"—")}</span>
