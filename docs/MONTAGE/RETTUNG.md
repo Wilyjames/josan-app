@@ -180,9 +180,99 @@ Nicht gezählt sind Zweige, die gerade in Arbeit sind: `docs/montage`, `docs/mon
 
 **Keine neuen Posten.** Es gibt keinen verwaisten Posten mit zwei GRÜN, der konfliktfrei auf `6d694684f` geht. Alle 2×GRÜN-Inhalte der zerlegten Trains stecken schon in r363.3m `99a552090` (Abschnitt 2). Die Prüfung für FERTIG (R2) liegt bei K3-TRAIN-2: `--is-ancestor b8bed05fb <Kopf>`, Register-Generatoren, Shards.
 
+## 8. Phase 2: alle Präfixe seit 27.10. (Folgeauftrag Koordinator)
+
+Grundlage: das Inventar 6530209903 und ZUORDNUNG-106 kennen nur `fix/*` und `feat/*` seit 29.10. (Hinweis K1-INHABER-LISTE 6531341963, I-014, I-106). Hier sind deshalb **alle** `origin/*`-Zweige geprüft, deren Kopf seit 2026-10-27 datiert.
+
+Ausgenommen sind:
+- die Zeilen aus ZUORDNUNG-106;
+- alles, was in dieser Datei schon steht (Abschnitte 1–7, auch die `prep/schalter-*` aus Abschnitt 5);
+- `ext/*`, `audit/*`, `test/cockpit-*` und `docs/*` (Abschnitt 5).
+
+Köpfe per `ls-remote` um 19:15Z. r363.3m ist weiter `99a552090`.
+
+**Prüfmittel**
+1. Vorfahr-Test gegen Prod `3dad955a1` und r363.3m `99a552090`.
+2. App-Code: Änderungen unter `src/`, `supabase/` (auch Edge-Funktionen) oder `scripts/`, gemessen gegen die merge-base mit `99a552090`.
+3. `git cherry` gegen `99a552090`.
+4. Pick-Probe ohne Worktree: `git merge-tree --write-tree --merge-base=C^ 99a552090 C`. Liegt die Änderung schon im Kopf, ist das Ergebnis gleich dem Kopf-Baum.
+5. Zeilen-Abgleich: hinzugefügte Zeilen eines Commits gegen dieselbe Datei im Kopf. Bei Neubauten mit gleichem Titel werden die geänderten Zeilen beider Commits verglichen.
+
+### 8.0 Zahlen
+
+| Status | Zahl | Bemerkung |
+|---|---|---|
+| (a) Prod | 156 | 142 `fix/`, 4 `integration/`, 3 `release/`, 2 `claude/`, je 1 `feat/`, `feature/`, `hotfix/`, `perf/`, `staging/` |
+| (b) r363.2m / r363.3m | 21 | u. a. `perf/bundle-geteilt`, `perf/d01-fk-index`, `perf/lohn`, `perf/material`, `perf/stand-messung`, `prep/gpt-retest-p06-p10-p11`, `prep/s03-schreib-quittung` |
+| kein App-Code | 1 | `fix/r32-personalakte-qm-r32` `eaaa007e3` |
+| (c) Inhalt im Kopf, Nachweis Patch-ID oder Zeilen | 12 | Tabelle 8.1 |
+| (c\*) Neubau in Prod belegt, Prüfer bestätigt | 3 | Tabelle 8.2 |
+| **(d) verwaist** | **4** | Tabelle 8.3 (5 Namen, 2 davon auf demselben SHA) |
+| in Arbeit (QCM-Lose, kein RENDU) | 10 | Tabelle 8.4 |
+
+### 8.1 (c): Inhalt steckt in r363.3m `99a552090`
+
+| Zweig | Kopf | Nachweis |
+|---|---|---|
+| `fix/egress-koepfe-gesten` | `77432af5c` | `git cherry` −1/1; merge-tree GLEICH |
+| `fix/r31-css-responsive-gesamt` | `8e376e27a` | `git cherry` −12/12 (alle inhaltsgleich) |
+| `fix/r32-lesen-baenke` | `56359ce33` | `git cherry` −2/2; merge-tree GLEICH |
+| `fix/r355-apk-overscroll` | `ba0981fca` | `git cherry` −1/1; merge-tree GLEICH |
+| `fix/r355-k3-dok` | `7cdd5abad` | `git cherry` −1/1; merge-tree GLEICH |
+| `fix/r355-k3-luecke` | `fc76d0401` | `git cherry` −1/1; merge-tree GLEICH |
+| `fix/w4-lesen` | `3964ebb2d` | `git cherry` −2/2 |
+| `fix/stundenkonto-vertrag` | `c44003a2d` | `git cherry` −1. `3cf4ee78e` ≙ Prod `561ebd1ec` (277 geänderte Zeilen, 0 nur im Original). `75071a9ed` ≙ Prod `acb9572b7` (15/0). |
+| `fix/w3-menues-taux` | `d95230acc` | ≙ Prod `fb4182995` (10/0); der Pick-Konflikt liegt nur in `LIENS-*` |
+| `fix/r32-rls-felder` | `bdfd1ef55` | `git cherry` −7. `e30844191` ≙ Prod `80f08c214` (607 Zeilen, 2 nur im Original). `bdfd1ef55` ist nur ein Register-Lauf. |
+| `fix/r31-kosten-inventar-backticks` | `6b0a97297` | Der Build-Fix ist gleichwertig: `styles.js:3086` im Kopf hat keine Backticks mehr im Kommentar (« auto »). |
+| `fix/r355-k3-ext32` | `003ee6bb4` | Beide Rest-Commits sind Merges mit Eltern ⊂ Prod (`17a835df3`, `795670db1`). Prod nahm den Zweig auf `4210bd2f1` (r355 `54fe4bbb3`). Die Lösung in `ff565a41c` ist ein Nachzug auf einen älteren r355-Kopf, wie bei `7121997dc` (Abschnitt 3). |
+
+### 8.2 (c\*): Neubau in Prod, Patch-ID abweichend. Ein Prüfer bestätigt, dann gilt „überholt“ nach R1.
+
+| Zweig | Kopf | Neubau in Prod | Was noch fehlt | Besitzer |
+|---|---|---|---|---|
+| `fix/abwesenheit-wirkung` (I-014) | `58030daed` | `59a47408f` „R3.2 Abwesenheit: eine Wirkung für alle Türen“ (27.10. 08:25, ⊂ Prod); `src/modules/abwesenheit/wirkung.js` existiert | Die Bank `wirkung-eine-funktion-zwei-tueren.test.js` fehlt; nur 9 % der Zeilen sind wortgleich. Ein Prüfer vergleicht die Fälle (idempotent je Antrag, „krank im Urlaub“, MA-Nachricht). | K4-PRÜFER-3 |
+| `fix/w2-kv3` | `f64073164` | P1 `f64073164`: Migration `20261027001100` blob-gleich in Prod (`6ee54065b`). Stufe C (`bd8a9370a`, `77c7d51d5`, `b6cc403f3`, `f4101318d`) ist neu gebaut als `kvs_*` `20261027020000`–`020700` (kv3b `6ee54065b`, Lot 5 `0f3782106`). `20261027000300` ist blob-gleich. | Abgleich der alten Nummern `000200`–`001000` mit `0200xx`, z. B. `kvs_tankbelegzuordnung` → `020600_kvs_kraftstoff`? | K3-PRÜFER-V |
+| `fix/w4-rls-gesundheit` | `07e57a6c8` | `12aac7ff0` ≙ Prod `a55c9ee13` (176/1); `07e57a6c8` ≙ Prod `30144fd61` (17/0) | `ed1be3fba` (nur der Bank-Helfer `src/__tests__/w4/_ma-schreiben.js`, 68 % der Zeilen im Kopf), Pick sauber | K4-PRÜFER-3 |
+
+### 8.3 (d) verwaist
+
+Auf #36/#43 seit 27.10. gibt es zu keinem dieser Zweige ein Urteil.
+
+| Zweig | Kopf | Inhalt | Nachweis „fehlt“ | merge-tree `99a552090` | Weg zurück | Besitzer |
+|---|---|---|---|---|---|---|
+| `fix/r32-basis-gruen` | `aa3e7651e` | Release 3.2: integration/r32 grün (3.1-Lesesperre × R3.2-Feldprojektion × W4-Rechte), mit Migration `20261028050000_r32_feldprojektion_eigen_tuer.sql` | Die Migration fehlt im Kopf (auch unter anderem Namen); 6 % der Zeilen sind im Kopf | KONFLIKT (Bänke `w4/*`, Doku) | Prüfer klärt, ob `eigen_tuer` durch spätere W4/R3.2-Migrationen ersetzt ist. Sonst Delta auf den Kopf. | Urteil: K4-PRÜFER-3. Delta: K4-RETTUNG-BAU |
+| `fix/r33-modul-unterkunft-fuhrpark` = `fix/r34-material-knopf` | `f196b19c5` | R33 Material: ⇄ Transferieren ohne `schreiben.material` ausgegraut, mit Hinweis | 0 % der Zeilen im Kopf, Bank `r33-transferieren-ohne-recht-ausgegraut` fehlt. In Prod liegen nur verwandte R33-Commits (`1b4cea4f3`, `434952227`). | KONFLIKT `MaterialVerfolgung.jsx` | Urteil, danach Merge-Delta | Urteil: K3-PRÜFER-V. Delta: K4-RETTUNG-BAU |
+| `fix/r34-lohn-g1` | `057e346d6` | R3.4 G1: im Nachweis ergeben die Zeilen die Summe | 1 % der Zeilen im Kopf, Bank `r34-g1-nachweis-zeilen-summieren-aufs-gesamt` fehlt | KONFLIKT `e2b-octets-ohne-kondition.test.js` | Urteil, danach Merge-Delta (nur der Bank-Konflikt) | Urteil: K4-PRÜFER-3. Delta: K4-RETTUNG-BAU |
+| `fix/w2-rls-tbz-2` | `c0962fa5f` | W2: `state:tankbelegzuordnung`, ein MA ordnet nur eigene Belege zu (Migration `20261027040000_tankbeleg_zuordnung_nur_eigene`) | Die Migration fehlt; ein möglicher Nachfolger ist Prod `5b05f6a6c` (W4 RLS-Schreiben Phase 2, Anteil je Domäne in `tankbelegzuordnung`) | SAUBER | Prüfer: deckt `5b05f6a6c` die Regel ab, dann überholt. Sonst zwei Urteile und r363.4, Migration nach `121300` neu nummerieren. | K3-PRÜFER-V |
+
+### 8.4 In Arbeit (QCM-Lose, Stand 19:15Z, kein RENDU)
+
+Diese Zweige sind nicht verwaist. Sie haben Besitzer laut K1-INHABER-LISTE 6531341963. Die Urteile folgen nach dem RENDU: K4-PRÜFER-3 / K3-PRÜFER-V.
+
+| Zweig | Kopf | merge-tree `99a552090` | Besitzer laut Liste |
+|---|---|---|---|
+| `feat/qcm-los-a2` | `ef62e4956` | KONFLIKT Manifest | K1-QCM-LOS-B |
+| `feat/qcm-los-b1-up` | `422ab4df7` | KONFLIKT `LohnBereich.jsx` | K1-QCM-LOS-A |
+| `feat/qcm-los-u1` | `b426bc02b` | SAUBER | K1-QCM-LOS-A |
+| `feat/qcm-los-l1` | `1b31f251e` | SAUBER | K1-QCM-LOS-C |
+| `feat/qcm-los-doc1` | `cfe9cf8a0` | SAUBER | – (Texte) |
+| `feat/qcm-los-doc2` | `a41127391` | SAUBER | – (Glossar) |
+| `feat/qcm-m1` | `03ddcdbe7` | KONFLIKT `App.jsx` | K3-QCM-1 |
+| `feat/qcm-t1` | `5ad5ed3c6` | KONFLIKT `backendFlag.js` | K3-QCM-2 |
+| `feat/qcm-f1` | `cf332e112` | KONFLIKT `FuhrparkWaechter.jsx`, `fuhrpark/logic.js` | K3-QCM-3 |
+| `feat/qcm-g1` | `d2702ad86` | SAUBER (WIP) | – |
+
+### 8.5 MONTAGE BITTE (Phase 2)
+
+**Keine.** Kein neu gefundener Zweig hat zwei GRÜN.
+
 ## Verlauf
 - 19:05Z K1-RETTUNG: angelegt.
   - 32 `ext/train-*` inventarisiert, 9 zerlegt.
   - 102 `ext/*` und 92 weitere Zweige seit 27.10. (ohne `fix/`, `feat/`) gegen Prod, 2m und 3m geprüft.
   - ZUORDNUNG-106 @ `2743ba275` abgeglichen, Nachtrag `17ed4581e`.
   - Kein `rettung/*`-Zweig nötig.
+- 19:20Z K1-RETTUNG Phase 2: alle Präfixe seit 27.10. geprüft (1049 Köpfe).
+  - Neu: 12 (c), 3 (c*), 4 (d), 10 in Arbeit.
+  - Keine MONTAGE BITTE.
