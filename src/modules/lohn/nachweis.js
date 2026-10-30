@@ -649,12 +649,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // est retiré avec le régime. n°227 : un mois sans la moindre saisie (un
   // férié auto-généré n'en est pas une) ne meut PAS le compte — il traverse.
   const gefuehrt = zeilen.some((z) =>
-    z.art === "einsatz" || (z.art === "kategorie" && z.kategorie !== "feiertag"));
-  // 30.10.2026 · K1-LOHN-AZK-CSS — Inhaber (21:30 Paris, Foto 2) : sans Vertragsart mais AVEC un Grundlohn, le compte
-  // calcule contre la Standard-Referenz (azkStandardReferenz : 8 h × 5 jours, réglable par la règle ÜZ et l'AZK-Einstellung
-  // « Standard ») au lieu de se taire. Sans Grundlohn, ou pour le document Büro (n°63), le silence d'hier reste.
-  const stdRef = !vertrag && !ohneEigenenSoll && grundsatz > 0 ? azkStandardReferenz(sd, monat) : null;
-  const azkSoll = vertrag || (stdRef ? { label: "Standard-Referenz", stunden: stdRef.sollMonat, sollQuelle: "standard-referenz" } : null);
+    z.art === "einsatz" || (z.art === "kategorie" && z.kategorie !== "feiertag")); const stdRef = !vertrag && !ohneEigenenSoll && grundsatz > 0 ? azkStandardReferenz(sd, monat) : null, azkSoll = vertrag || (stdRef ? { label: "Standard-Referenz", stunden: stdRef.sollMonat, sollQuelle: "standard-referenz" } : null);   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 2) : sans Vertragsart mais AVEC Grundlohn, le compte calcule contre la Standard-Referenz (8 h × 5 jours, réglable : règle ÜZ, AZK-Einstellung « Standard ») au lieu de se taire ; sans Grundlohn ou au Büro (n°63), le silence d'hier
   const azk = azkSoll && gefuehrt
     ? azkMonat({ soll: azkSoll.stunden, ist: azkIstStunden, vormonat: azkVormonat })
     : azkSoll
@@ -673,12 +668,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   if (azkKorr.length) {
     azk.korrektur = R2(azkKorr.reduce((s, k) => s + (+k.stunden || 0), 0));
     azk.neu = R2(azk.neu + azk.korrektur); azk.unterdeckung = azk.neu < 0;
-  } if (azkSoll && azkSoll.sollQuelle) azk.sollQuelle = azkSoll.sollQuelle; Object.assign(azk, azkMerkmale(azk.neu, azkEin.werte));   // K1-AZK : la source du Soll, et les bornes réglées comme MARQUES (elles ne coupent rien)
-  // K1-LOHN-AZK-CSS — « le azk aufbau ou abbau doit prendre en compte le grundlohn du mitarbeiter » : Aufbau et Abbau
-  // portent leur euro = heures × Grundlohn (`grundsatz` = grundlohnAm, le taux de la ligne Grundlohn, sans Zuschläge).
-  // Une ÉVALUATION : elle n'entre pas dans Lohnkosten-Gesamt (n°282, l'AZK est un compte d'heures). Écran, PDF, Sammel-PDF lisent ces champs.
-  if (stdRef) azk.standardReferenz = stdRef;
-  if (grundsatz > 0) { azk.grundlohn = grundsatz; azk.aufbauEuro = geldLinie(azk.aufbau * grundsatz); azk.abbauEuro = geldLinie(azk.abbau * grundsatz); }
+  } if (azkSoll && azkSoll.sollQuelle) azk.sollQuelle = azkSoll.sollQuelle; Object.assign(azk, azkMerkmale(azk.neu, azkEin.werte)); if (stdRef) azk.standardReferenz = stdRef; if (grundsatz > 0) { azk.grundlohn = grundsatz; azk.aufbauEuro = geldLinie(azk.aufbau * grundsatz); azk.abbauEuro = geldLinie(azk.abbau * grundsatz); }   // K1-AZK : la source du Soll, et les bornes réglées comme MARQUES (elles ne coupent rien) · K1-LOHN-AZK-CSS (Inhaber : « le azk aufbau ou abbau doit prendre en compte le grundlohn du mitarbeiter ») : Aufbau/Abbau en euro = heures × Grundlohn (`grundsatz` = grundlohnAm, le taux de la ligne Grundlohn, sans Zuschläge) — une ÉVALUATION, hors Lohnkosten-Gesamt (n°282) ; écran, PDF et Sammel-PDF lisent ces champs
 
   // ---------- 5. L'en-tête + les contrôles du template ----------
   const zusatzStunden = R2(Object.values(lohnkosten.funktionen).filter((x) => x.zusatz).reduce((s, x) => s + x.stunden, 0));

@@ -2297,7 +2297,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             {/* 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 5) : deux options en texte courant → deux cartes de choix (kf-item, la choisie liserée bleu). */}
             <div className="kf-liste ganz" style={{ marginTop: 8 }}>
               <label className={"kf-item" + (!urlaubsentgelt13Wochen(sd) ? " blau" : "")} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
-                <input type="radio" name="urlaubsentgelt" checked={!urlaubsentgelt13Wochen(sd)} onChange={() => urlaubsentgeltSetzen(false)} />
+                <input type="radio" name="urlaubsentgelt" checked={!urlaubsentgelt13Wochen(sd)}
+                  onChange={() => urlaubsentgeltSetzen(false)} />
                 <span className="kf-item-t"><b>{tt("Standard: 8 Std. × Grundlohn")}</b><br /><span className="fns">{tt("ein Urlaubstag wird wie ein normaler Arbeitstag ohne Zuschläge bezahlt (Grundlohn am Urlaubstag).")}</span></span>
               </label>
               <label className={"kf-item" + (urlaubsentgelt13Wochen(sd) ? " blau" : "")} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
