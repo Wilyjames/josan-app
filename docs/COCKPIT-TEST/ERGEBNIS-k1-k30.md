@@ -27,7 +27,7 @@
 | K30.13 | Nachtrag (QCM: Glossar erweitern) | grün | Menü „Projekte & Nachträge“. Rentabilität: „⚖ Nachträge (genehmigt)“. | `k30-gf-projekte-1440.png` | GRÜN (FRAGE ✓ durch QCM) |
 | K30.14 | Marge = Ergebnis ÷ Erlös | grün | Wirtschaft (VT2609-B04): Ergebnis −602,82 € bei Erlösen von 18 500 € ergibt „Marge −3,3 %“ (−3,26 %, nachgerechnet). Rentabilität: „Grün ab Marge: 12 %“. | `k26-stat-wirtschaft-1440.png` | GRÜN |
 | K30.15 | Abweichung (QCM: Glossar ergänzen) | grün | Menü „Abweichungen & Maßnahmen“ (QM). Lage: „Die Abweichung ist im Lohn abgerechnet“. Kraftstoff-Prüfung: Spalte „Abweichung“. Mehrere Kontexte, wie im QCM entschieden. | `k30-kraftstoff-belege-1440.png` | GRÜN (FRAGE ✓ durch QCM) |
-| K30.16 | Freigabe in mehreren Kontexten | grün | Kraftstoff: „bereits freigegeben: 200,00 €“ und „Freigabe zur Prüfung der Funktion“. Wochenplan: Sperre bis zur Freigabe der Woche. | – | GRÜN |
+| K30.16 | Freigabe in mehreren Kontexten | grün | Kraftstoff: „bereits freigegeben: 200,00 €“ und „Freigabe zur Prüfung der Funktion“. Weitere Kontexte (Vorlagen, Lohn, Dokumente) deckt die Bank. | – | GRÜN |
 | K30.17 | PWA | grün | Die Anmeldeseite sagt „App installieren“. „PWA“ steht weder dort noch im Menü. | `k30-login-390.png` | GRÜN |
 | K30.18 | OCR = Unterstützung | grün | Kraftstoff › Belege & Konten: „OCR GELESEN“, „🔍 OCR übernehmen (79,83 €)“, „Der OCR-Wert ist nur ein Vorschlag — er wird nie automatisch übernommen.“ Ein Beleg ohne Ergebnis: „nichts erkannt · ⚠ unsicher: …“. | `k30-kraftstoff-belege-1440.png` | GRÜN |
 
