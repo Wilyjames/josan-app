@@ -42,6 +42,49 @@ export const BEIFAHRER_GRUND = Object.freeze({
   NICHTS: "nichts",                 // rien ici, rien ailleurs
 });
 
+/**
+ *  30.10.2026 · FEHLER 25 — LES ÉCRANS QUI PORTENT LA FILE EUX-MÊMES.
+ *
+ *  MESURÉ SUR STAGING r363 (Geschäftsführung, 1440 px, `/entscheidungen`) :
+ *  la bande écrivait « Hier ist nichts zu entscheiden; in deiner Lage wartet
+ *  etwas. (81) », et la même page listait en dessous « Entscheidungen · Alle
+ *  434 · Kritisch 324 » avec ses cartes ouvertes. Deux phrases de la maison
+ *  se contredisaient sur un seul écran.
+ *
+ *  POURQUOI, ET POURQUOI CE N'EST PAS UN CAS À PART. La bande ne garde que
+ *  les tâches dont le geste atterrit sur la vue affichée. Aucune règle de la
+ *  file ne VISE la file unique : elle est l'écran qui les montre toutes, pas
+ *  la cible d'un geste. `hier` y est donc toujours vide, et la bande tombait
+ *  sur `ANDERSWO` — « rien ici » — sur la page qui liste précisément tout.
+ *  C'est le même cas que l'écran du Kompass, nommé dès le premier jour :
+ *  « deux fois la même liste sur un écran serait du bruit. » La file unique
+ *  (`entscheidungen`, rendue par `Entscheidungsfeld`) et la Lage portent la
+ *  liste ; la bande s'y tait, et la pastille du tiroir y garde le compte
+ *  ENTIER, comme sur l'écran du Kompass.
+ *
+ *  CE QUE CELA NE TOUCHE PAS. Sur un écran d'exploitation (`cockpit`,
+ *  `durchfuehrung`, `plan`…) la phrase est VRAIE et reste : rien n'y
+ *  atterrit, et quelque chose attend ailleurs. Rien n'est retiré non plus sur
+ *  la file unique : aucune phrase du Kompass n'y visait cet écran, les leçons
+ *  de l'Erfahrung n'entrent que sur les écrans de planification
+ *  (`ERFAHRUNG_VIEWS`), celles du plan que sur le plan, et le compte
+ *  « ailleurs » continue de voyager dans `anderswo` — le tiroir garde donc
+ *  son chemin vers la Lage.
+ *
+ *  Banc : `modules/smart/__tests__/smart-band-warteschlange-kein-hier-nichts`.
+ */
+export const BEIFAHRER_FILE_ANSICHTEN = Object.freeze(["entscheidungen", "lage"]);
+
+/** Cet écran porte-t-il déjà la liste — le Kompass de ce profil, ou la file
+ *  unique ? Alors la bande se tait. `ziel` est ce que `kompassAnsicht` rend ;
+ *  la Lage se tait même quand le profil n'a pas le droit `lage`, parce que
+ *  l'écran qui l'affiche porte la liste de toute façon. */
+export function bandStumm(view, ziel) {
+  const v = txt(view);
+  if (!v) return false;
+  return v === txt(ziel) || BEIFAHRER_FILE_ANSICHTEN.includes(v);
+}
+
 /** La vue qui porte le Kompass de ce profil : la Lage quand il l'a, sinon
  *  l'écran d'accueil de la table du Kompass. */
 export function kompassAnsicht(profil, erlaubt) {
@@ -147,7 +190,7 @@ export function beifahrerFuer(profil, view, welt, opt = {}) {
     && !(a.aktion && txt(a.aktion.view) === v)).length;
   const stumm = Array.isArray(k.stumm) ? k.stumm.length : 0;
 
-  if (ziel && v === ziel) {
+  if (bandStumm(v, ziel)) {
     return { gelesen: true, grund: BEIFAHRER_GRUND.KOMPASS_HIER, saetze: [],
       weitere: 0, anderswo, dringend, stumm, kompassAnsicht: ziel };
   }
