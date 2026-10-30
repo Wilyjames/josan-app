@@ -79,14 +79,37 @@ export function absender(akteur = verlaufAkteur()) {
 export const E1_ZIEL_REFUS = "Ein Mitarbeiter schickt eine Glocke nur an die Disposition oder an sich selbst";
 export const E1_ID_REFUS = "Eine Glocke mit fester Kennung muss ihren Absender nennen";
 
-/** E1 ① — darf dieser Absender an dieses Ziel? Gibt den Refus, oder `null`. */
-export function zielFehler(an, abs = absender()) {
+// ------------------------------------------------------------
+//  DIE BENANNTE AUSNAHME — DIE NOTFALL-GLOCKE (Auflage des Koordinators zu
+//  E1, weitergegeben von K1-QCM-LOS-D, #36 20:11:33Z; Konflikt 6532235994).
+//
+//  N1 / `fix/w1g-notfall-glocke` gibt dem Mitarbeiter eine Glocke an den
+//  Sakra DERSELBEN Schicht — ein anderer Mitarbeiter also, Adresse
+//  `ma:<id>`. Genau diese Adresse verbietet E1. Die Ausnahme steht hier mit
+//  ihrem Namen, und sie hängt am TYP, nicht an einer Adressliste: der Typ
+//  sagt, WAS die Glocke ist, und nur dieses eine Was darf die Grenze
+//  überschreiten. Sicherheit vor Einschränkung.
+//
+//  WAS SIE NICHT PRÜFT, und warum nicht: ob der Empfänger wirklich der Sakra
+//  dieser Schicht ist. Das weiß der Schirm, der die Glocke anbietet — er
+//  stellt nur den Sakra der Schicht hin. Dieselbe Frage hier ein zweites Mal
+//  zu beantworten hieße, die Plan-Lesung in das Absender-Tor zu kopieren;
+//  zwei Richter über denselben Satz laufen auseinander, und der zweite irrt
+//  sich zuerst (dieselbe Begründung wie `belegFehlt`, aufraeumen.js).
+// ------------------------------------------------------------
+export const NOTFALL_TYP = "ma_notfall";
+
+/** E1 ① — darf dieser Absender an dieses Ziel? Gibt den Refus, oder `null`.
+ *  `n` ist die Glocke: ihr Ziel UND ihr Typ entscheiden (Notfall-Ausnahme). */
+export function zielFehler(n, abs = absender()) {
   if (!abs || abs.art !== "ma") return null;      // Büro und außerhalb einer Sitzung: wie heute
-  const ziel = clean(an);
+  const ziel = clean(n && n.an);
   if (!ziel) return null;                          // ohne Empfänger urteilt `pruefeEmpfaenger`
   if (ziel === DISPO_ZIEL) return null;
   if (ziel.startsWith(DISPO_PRAEFIX) && ziel.length > DISPO_PRAEFIX.length) return null;
   if (abs.marke && ziel === abs.marke) return null;
+  if (clean(n && n.typ) === NOTFALL_TYP && ziel.startsWith(MA_PRAEFIX)
+      && ziel.length > MA_PRAEFIX.length && ziel !== MA_PRAEFIX + "*") return null;
   return `${E1_ZIEL_REFUS} — „${ziel}“ ist keines von beiden.`;
 }
 
@@ -104,5 +127,5 @@ export function idFehler(n, abs = absender()) {
 
 /** Die beiden Urteile in einem: der erste Refus, oder `null`. */
 export function absenderFehler(n, abs = absender()) {
-  return zielFehler(n && n.an, abs) || idFehler(n, abs);
+  return zielFehler(n, abs) || idFehler(n, abs);
 }
