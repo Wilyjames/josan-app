@@ -152,7 +152,7 @@ import { namenEintraege, texteEintraege } from "../modules/einsatzsteuerung/name
 //  question que la fusion ne tranche pas va à l'écran, jamais au hasard ; la
 //  pastille dit qui tient un Kasten en ce moment.
 import PlanKonflikte from "../modules/einsatzsteuerung/components/PlanKonflikte.jsx";
-import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.jsx";
+import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.jsx"; import { praesenzSchlag } from "../modules/einsatzsteuerung/praesenzSchlag.js";   // QCM W1K.3 : le lecteur garde « wer plant gerade » (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
 //  W4 (clause 241 ④) : l'Assistent EXPLIQUE son classement et PROPOSE selon
 //  le style de la maison. Les trois libs sont pures ; le panneau n'écrit
 //  rien — ses deux gestes sortent et repassent par la porte de la saisie
@@ -7049,7 +7049,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   //  battements peuvent se perdre sans qu'un collègue disparaisse de l'écran.
   //  Best-effort de bout en bout : les deux portes ne lèvent jamais, elles
   //  RENDENT leur échec, et une présence qui ne s'écrit pas n'a jamais le
-  //  droit de manger une saisie.
+  //  droit de manger une saisie. QCM W1K.3 : ni de manger la LECTURE — « rendre l'indication aux profils en lecture seule » (praesenzSchlag.js).
   // ============================================================
   const[planPraesenz,setPlanPraesenz]=useState(null);
   const offenerKasten=openBi!=null&&week&&week.blocks[openBi]
@@ -7060,9 +7060,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     let lebt=true;
     const schlag=async()=>{
       try{
-        await planungRepository.praesenzSetzen(weekTag,offenerKasten);
-        const liste=await planungRepository.praesenzLesen(weekTag);
-        if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);
+        const pr=await praesenzSchlag(planungRepository,weekTag,offenerKasten);   // QCM W1K.3 : le refus du SETZEN ne mange plus le LESEN — la lecture appartient a tous (planung.js:1172 `nurLesen`)
+        if(pr.setzFehler||pr.leseFehler)console.warn("[plan] Präsenz",pr.setzFehler||"",pr.leseFehler||"");
+        if(lebt&&Array.isArray(pr.liste))setPlanPraesenz(pr.liste);
       }catch(e){/* best-effort : la présence ne fait jamais échouer le plan */
         console.warn("[plan] Präsenz",e);}};
     schlag();
