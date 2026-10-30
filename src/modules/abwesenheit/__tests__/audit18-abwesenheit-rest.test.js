@@ -135,3 +135,32 @@ describe("18-K5 · les commentaires disent la date de la règle", () => {
     expect(APP).toMatch(/uebertragGueltig → now < `\$\{jahr\}-04-01T00:00:00`/);
   });
 });
+
+// ============================================================
+//  18-K4, AUSKUNFT ZUM EGRESS (Prüfer W1A, #36 6527606868) — la sentinelle
+//  n'ajoute AUCUNE lecture : `Dispo` appelle déjà `useVerwaltung()` sans
+//  condition, en tête de son corps (`vwAssistent`, puis `vwSchale`), sur la
+//  même clé TanStack ["verwaltung","uebersicht"]. La sentinelle est montée
+//  DANS `Dispo` : elle lit le cache que la coquille a déjà demandé.
+// ============================================================
+describe("18-K4 · la sentinelle lit le cache que Dispo charge déjà", () => {
+  const debut = APP.indexOf("\nfunction Dispo(props){");
+  const fin = APP.indexOf("\nfunction ", debut + 10);
+  const dispo = APP.slice(debut, fin);
+  const HOOKS = lies("../../verwaltung/hooks.js");
+  const WAECHTER = lies("../../verwaltung/components/UebertragVerfallWaechter.jsx");
+
+  it("Dispo appelle `useVerwaltung()` sans condition, au niveau de son corps", () => {
+    expect(debut).toBeGreaterThan(0);
+    expect(dispo).toMatch(/\n {2}const vwAssistent=useVerwaltung\(\);/);
+    expect(dispo).toMatch(/\n {2}const vwSchale=useVerwaltung\(\);/);
+  });
+  it("la sentinelle est montée DANS Dispo", () => {
+    expect(dispo).toMatch(/<UebertragVerfallWaechter mitarbeiter=\{data\.stammdaten\.mitarbeiter\}\/>/);
+  });
+  it("même hook, même clé : aucune requête de plus", () => {
+    expect(WAECHTER).toMatch(/const vw = useVerwaltung\(\);/);
+    expect(HOOKS).toMatch(/queryKey: \["verwaltung", "uebersicht"\]/);
+    expect((WAECHTER.match(/useQuery|sGet\(|uebersicht\(/g) || [])).toHaveLength(0);
+  });
+});
