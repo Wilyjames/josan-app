@@ -538,7 +538,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
       // les trois autres veilleurs de cette liste.
-      "unterkunft/UnterkunftWaechter",
+      "unterkunft/UnterkunftWaechter", "verwaltung/UebertragVerfallWaechter", // 30.10 · Audit 18-K4 : le veilleur du report échu (01.04) — il booke la marque et sa ligne de Verlauf, il ne peint rien. Posé sur la ligne de son voisin : aucune ligne citée ne bouge.
       // 07.10.2026 · SMART v2 — cinq hôtes qui ne peignent que ce qu'on leur
       // donne, et dont le silence est la règle écrite dans le composant :
       // `ketten/AufgabenKetteBlock` sans code de chaîne connu (un bouton qui ne
