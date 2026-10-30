@@ -167,3 +167,74 @@ describe("14-H2 Delta · ein Entwurf auf veralteter Basis wird nie still überno
     expect(z.e.bemerkungen.bemerkung_7b).toBe("LOKAL");
   });
 });
+
+// ------------------------------------------------------------
+//  DELTA nach K1-PRÜFER-C (#43 6527633462) — EIN ANDERER BOGEN AN DERSELBEN
+//  INSTANZ IST KEINE NEUE FASSUNG. Die Eingaben von dok-A landeten sonst als
+//  Entwurf unter kontrolle:dok-B.
+// ------------------------------------------------------------
+describe("14-H2 Delta C · Bogenwechsel an derselben Instanz", () => {
+  const A = { id: "dok-A", felder: {}, tabellen: {}, unterschriften: [] };
+  const B = { id: "dok-B", felder: {}, tabellen: {}, unterschriften: [] };
+  afterEach(() => { entwurfLoeschen("kontrolle:dok-A"); entwurfLoeschen("kontrolle:dok-B"); });
+
+  it("Eingaben auf A, dann kommt B : A behält seinen Entwurf, B startet sauber", () => {
+    let z = entwurfStart(A, "kontrolle:dok-A");
+    z = { ...z, e: { ...z.e, modus: ERFASSUNG.APP, bemerkungen: { ...z.e.bemerkungen, bemerkung_7b: "NUR-A" } } };
+    entwurfSichern(A, z, "kontrolle:dok-A");
+    // derselbe Render-Durchgang : neuer Schlüssel, noch alter Zustand
+    entwurfSichern(B, z, "kontrolle:dok-B");
+    expect(entwurfLesen("kontrolle:dok-B"), "A's Eingaben nie unter B").toBeNull();
+    z = nachNeuemStand(B, z, "kontrolle:dok-B");
+    entwurfSichern(B, z, "kontrolle:dok-B");
+    expect(z.ueberholt).toBe(false);
+    expect(z.e.bemerkungen.bemerkung_7b).toBe("");
+    expect(entwurfLesen("kontrolle:dok-B")).toBeNull();
+    expect(entwurfLesen("kontrolle:dok-A").e.bemerkungen.bemerkung_7b, "A's Entwurf bleibt").toBe("NUR-A");
+  });
+
+  it("B hat einen eigenen Entwurf : der kommt", () => {
+    const b = erfassungLesen(B);
+    entwurfSchreiben("kontrolle:dok-B", { basis: erfassungNorm(b), e: { ...b, modus: ERFASSUNG.APP,
+      bemerkungen: { ...b.bemerkungen, bemerkung_7b: "NUR-B" } } });
+    const z = nachNeuemStand(B, entwurfStart(A, "kontrolle:dok-A"), "kontrolle:dok-B");
+    expect(z.e.bemerkungen.bemerkung_7b).toBe("NUR-B");
+  });
+});
+
+// ------------------------------------------------------------
+//  NACHARBEIT Koordinator (#43 6527646928) — NACH DEM SPEICHERN WEITERTIPPEN
+//  IST KEIN „ÜBERHOLT“. Die Basis zog nach dem Speichern nicht nach : der
+//  eigene, zurückkommende Stand galt als fremde Fassung.
+// ------------------------------------------------------------
+describe("14-H2 Nacharbeit · speichern, weitertippen, der eigene Stand kommt zurück", () => {
+  const K = "kontrolle:dok-14";
+  const DOK = { id: "dok-14", felder: {}, tabellen: {}, unterschriften: [] };
+  const mit = (z, text) => ({ ...z, e: { ...z.e, modus: ERFASSUNG.APP,
+    bemerkungen: { ...z.e.bemerkungen, bemerkung_7b: text } }, gespeichertStand: null });
+  afterEach(() => entwurfLoeschen(K));
+
+  it("kein „überholt“, die neuen Eingaben bleiben samt Entwurf", () => {
+    let z = mit(entwurfStart(DOK, K), "Wort");
+    z = nachGespeichert(z, z.e, K);
+    z = mit(z, "Wort zwei");             // weitergetippt, bevor der Stand zurück ist
+    entwurfSichern(DOK, z, K);
+    const DOK2 = erfassungAnwenden(DOK, { ...erfassungLesen(DOK), modus: ERFASSUNG.APP,
+      bemerkungen: { ...erfassungLesen(DOK).bemerkungen, bemerkung_7b: "Wort" } });
+    z = nachNeuemStand(DOK2, z, K);
+    entwurfSichern(DOK2, z, K);
+    expect(z.ueberholt).toBe(false);
+    expect(z.e.bemerkungen.bemerkung_7b).toBe("Wort zwei");
+    expect(istGeaendert(DOK2, z)).toBe(true);
+    expect(entwurfLesen(K).e.bemerkungen.bemerkung_7b).toBe("Wort zwei");
+  });
+
+  it("ein FREMDER Stand nach dem Speichern und Weitertippen bleibt „überholt“", () => {
+    let z = mit(entwurfStart(DOK, K), "Wort");
+    z = nachGespeichert(z, z.e, K);
+    z = mit(z, "Wort zwei");
+    const FREMD = erfassungAnwenden(DOK, { ...erfassungLesen(DOK), modus: ERFASSUNG.APP,
+      bemerkungen: { ...erfassungLesen(DOK).bemerkungen, bemerkung_7b: "VON-EINEM-ANDEREN" } });
+    expect(nachNeuemStand(FREMD, z, K).ueberholt).toBe(true);
+  });
+});

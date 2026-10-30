@@ -30,17 +30,19 @@ import { entwurfLesen, entwurfSchreiben, entwurfLoeschen } from "../../lib/entwu
 /** La saisie dans la forme que l'enregistrement produit (texte comparable). */
 export const erfassungNorm = (e) => JSON.stringify(erfassungLesen(erfassungAnwenden({}, e || {})));
 
-const frisch = (dok) => {
+// `schluessel` : le Bogen auquel ce brouillon appartient (delta C — un AUTRE
+// Bogen sur la même instance n'est pas une nouvelle version du même).
+const frisch = (dok, schluessel = null) => {
   const gespeichert = erfassungLesen(dok);
-  return { e: gespeichert, basis: erfassungNorm(gespeichert), ueberholt: false, gespeichertStand: null };
+  return { e: gespeichert, basis: erfassungNorm(gespeichert), ueberholt: false, gespeichertStand: null, schluessel };
 };
 
 /** L'ouverture : le brouillon de ce tab s'il y en a un (avec sa base), sinon le Bogen. */
 export function entwurfStart(dok, schluessel) {
-  const z = frisch(dok);
+  const z = frisch(dok, schluessel);
   const d = entwurfLesen(schluessel);
   if (!d || !d.e || typeof d.basis !== "string") return z;
-  return { e: d.e, basis: d.basis, ueberholt: d.basis !== z.basis, gespeichertStand: null };
+  return { e: d.e, basis: d.basis, ueberholt: d.basis !== z.basis, gespeichertStand: null, schluessel };
 }
 
 /** Y a-t-il quelque chose à enregistrer ? Ni le Bogen, ni ce qu'on vient d'envoyer. */
@@ -51,7 +53,7 @@ export function istGeaendert(dok, z) {
 
 /** Après chaque frappe : ranger le brouillon (avec sa base), ou l'effacer. */
 export function entwurfSichern(dok, z, schluessel) {
-  if (!schluessel) return;
+  if (!schluessel || z.schluessel !== schluessel) return;  // rendu de passage : jamais sous la clé d'un autre Bogen
   if (istGeaendert(dok, z)) entwurfSchreiben(schluessel, { basis: z.basis, e: z.e });
   else entwurfLoeschen(schluessel);
 }
@@ -59,21 +61,26 @@ export function entwurfSichern(dok, z, schluessel) {
 /** L'enregistrement a réussi : le brouillon n'a plus d'objet. */
 export function nachGespeichert(z, gesendet, schluessel) {
   if (schluessel) entwurfLoeschen(schluessel);
-  return { ...z, gespeichertStand: erfassungNorm(gesendet) };
+  // Nacharbeit (#43 6527646928) : ce qui vient de partir DEVIENT la base — taper
+  // ensuite, puis voir revenir sa propre version, n'est pas « überholt ».
+  const stand = erfassungNorm(gesendet);
+  return { ...z, gespeichertStand: stand, basis: stand };
 }
 
 /** Une autre version du Bogen arrive (le nôtre revenu, ou celui d'un autre). */
 export function nachNeuemStand(dokNeu, z, schluessel) {
-  const neu = frisch(dokNeu);
+  if (z.schluessel !== schluessel) return entwurfStart(dokNeu, schluessel);  // un AUTRE Bogen : son brouillon à lui, ou le Bogen
+  const neu = frisch(dokNeu, schluessel);
   const lokal = erfassungNorm(z.e);
   const uebernehmen = () => { if (schluessel) entwurfLoeschen(schluessel); return neu; };
   if (z.gespeichertStand !== null) return uebernehmen();  // notre enregistrement est revenu
   if (lokal === neu.basis || lokal === z.basis) return uebernehmen();  // rien de local à garder
+  if (neu.basis === z.basis) return { ...z, ueberholt: false };  // notre base revenue : la saisie continue dessus
   return { ...z, ueberholt: true };
 }
 
 /** « Entwurf verwerfen » : le Bogen tel qu'il est rangé. */
 export function entwurfVerwerfen(dok, schluessel) {
   if (schluessel) entwurfLoeschen(schluessel);
-  return frisch(dok);
+  return frisch(dok, schluessel);
 }
