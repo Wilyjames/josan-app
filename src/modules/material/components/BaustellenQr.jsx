@@ -19,7 +19,7 @@ import { bsQrLink, bsQrSchluessel } from "../baustellenQrLogik.js";
 import { useBaustellenQr, baustellenAusgabeBuchen } from "../baustellenQr.js";
 
 export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", wer = null, toast = null }) {
-  const { baustellenQr, erzeugen } = useBaustellenQr();
+  const { baustellenQr, erzeugen, entziehen } = useBaustellenQr();
   const darf = darfSchreiben("material", drole);
   const [frage, setFrage] = useState(null);   // clé de la Baustelle dont le renouvellement est demandé
   const [busy, setBusy] = useState(null);
@@ -31,6 +31,18 @@ export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", we
       const e = baustellenQr[key];
       await erzeugen({ baustelle: b, erwartet: (e && e.token) || "", wer, rolle: drole, gueltigeBaustellen: baustellen });
       toast && toast("✓ " + tt(e && e.token ? "Neuer Ausgabe-QR-Code erzeugt — der alte gilt nicht mehr" : "Ausgabe-QR-Code erzeugt") + " · " + b);
+      setFrage(null);
+    } catch (err) { toast && toast(tt(String((err && err.message) || "Fehler")), "err"); }
+    setBusy(null);
+  };
+  const sperren = async (b) => {
+    const key = bsQrSchluessel(b);
+    if (busy) return;
+    setBusy(key);
+    try {
+      const e = baustellenQr[key];
+      await entziehen({ baustelle: b, erwartet: (e && e.token) || "", wer, rolle: drole });
+      toast && toast("✓ " + tt("Ausgabe-QR-Code gesperrt — er gilt nicht mehr") + " · " + b);
       setFrage(null);
     } catch (err) { toast && toast(tt(String((err && err.message) || "Fehler")), "err"); }
     setBusy(null);
@@ -68,6 +80,7 @@ export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", we
                       ? <button className="linkbtn" style={{ marginTop: 4 }} data-anker="material.baustellen-qr-neu" onClick={() => setFrage(key)}>↻ {tt("Neuen QR-Code erzeugen")}</button>
                       : <div className="kf-chip orange" role="group">{tt("Der alte QR-Code wird ungültig. Neuen QR-Code erzeugen?")}{" "}
                           <button className="btn-ghost sm" disabled={!!busy} onClick={() => los(b)}>{tt("Ja, neu erzeugen")}</button>{" "}
+                          <button className="linkbtn" disabled={!!busy} data-anker="material.baustellen-qr-sperren" onClick={() => sperren(b)}>{tt("Nur sperren")}</button>{" "}
                           <button className="linkbtn" disabled={!!busy} onClick={() => setFrage(null)}>{tt("Abbrechen")}</button></div>)}
                 </div>
               </div>

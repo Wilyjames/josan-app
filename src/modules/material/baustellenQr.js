@@ -15,7 +15,7 @@
 //  Les Ausgaben elles-mêmes passent par `materialRepository.bewegungBuchen`,
 //  inchangée — une ligne de la liste, une Ausgabe.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
@@ -24,13 +24,15 @@ import { darfSchreiben } from "../../lib/roles.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { MATERIAL_KEY, materialRepository } from "./repository.js";
-import { bsQrNeu, bsQrSchluessel, bsAusgabeZeilen } from "./baustellenQrLogik.js";
+import { bsQrNeu, bsQrSchluessel, bsAusgabeZeilen, bsQrTokenAusText, bsQrAufloesen, BS_QR_ERSETZT, BS_QR_UNBEKANNT } from "./baustellenQrLogik.js";
+import { tt } from "../../i18n.js";
 
 export const BS_QR_OHNE_RECHT = "Nur die Materialverwaltung darf einen Baustellen-QR-Code erzeugen.";
 export const BS_QR_KEIN_FREIER = "Kein freier QR-Code gefunden — bitte noch einmal versuchen.";
 const kurz = (t) => (t ? "…" + String(t).slice(-4) : "—");
 
 const roh = {
+  /** @rueckweg baustellenQrEntziehen — le jeton posé se retire (la Baustelle n'a plus de QR valable) ; un jeton remplacé ne revient jamais (il a pu être photographié). */
   async baustellenQrErzeugen({ baustelle, erwartet, wer = null, rolle, schreibRechte, gueltigeBaustellen } = {}) {
     if (!darfSchreiben("material", clean(rolle), schreibRechte)) throw new Error(BS_QR_OHNE_RECHT);
     const name = clean(baustelle);
@@ -55,6 +57,29 @@ const roh = {
       nachher: `Ausgabe-QR ${kurz(neu.eintrag.token)}`,
       details: { baustelle: name, ersetzt: !!(jetzt && jetzt.token) } });
     return neu.eintrag;
+  },
+
+  /** @rueckweg baustellenQrErzeugen — le chemin de retour : la Baustelle n'a plus de QR d'Ausgabe valable.
+   *  Le jeton passe dans `alt` (refusé au scan, nommé « ersetzt ») ; même
+   *  droit, même CAS (`erwartet`), même trace. Sans jeton : rien n'est écrit. */
+  async baustellenQrEntziehen({ baustelle, erwartet, wer = null, rolle, schreibRechte } = {}) {
+    if (!darfSchreiben("material", clean(rolle), schreibRechte)) throw new Error(BS_QR_OHNE_RECHT);
+    const name = clean(baustelle);
+    const S = (await sGet(MATERIAL_KEY, null)) || {};
+    const alle = S.baustellenQr || {};
+    const key = bsQrSchluessel(name);
+    const jetzt = alle[key] || null;
+    if (!jetzt || !jetzt.token) return jetzt;
+    if (erwartet !== undefined && clean(erwartet) !== jetzt.token) return jetzt;
+    const mich = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || clean(wer) || null;
+    const ts = new Date().toISOString();
+    const eintrag = { ...jetzt, token: "", entzogenAm: ts, entzogenVon: mich, alt: [...(jetzt.alt || []), jetzt.token].slice(-50) };
+    const audit = [...(Array.isArray(S.audit) ? S.audit : []), { id: `bsqr-${ts}-weg`, aktion: "material_baustellen_qr_entzogen",
+      baustelle: jetzt.baustelle, wer: mich, ts, vorher: { token: kurz(jetzt.token) }, nachher: { token: "—" } }];
+    await sSet(MATERIAL_KEY, { ...S, baustellenQr: { ...alle, [key]: eintrag }, audit });
+    await logEreignis({ domaene: "material", aktion: "baustellen_qr_entzogen", akteur: mich, rolle: clean(rolle) || null, ref: jetzt.baustelle,
+      vorher: `Ausgabe-QR ${kurz(jetzt.token)}`, nachher: "kein Ausgabe-QR", details: { baustelle: jetzt.baustelle } });
+    return eintrag;
   },
 };
 
@@ -92,5 +117,36 @@ export function useBaustellenQr() {
       queryClient.invalidateQueries({ queryKey: ["material"] });
       return r;
     },
+    entziehen: async (a) => {
+      const r = await baustellenQrRepository.baustellenQrEntziehen(a);
+      queryClient.invalidateQueries({ queryKey: ["material"] });
+      return r;
+    },
   }), [q.data]);
+}
+
+/** « Mein Material » : le deep-link `?mat=bs.<jeton>` (App.jsx le passe comme
+ *  `openId`) et le scan d'un QR de Baustelle ouvrent la liste d'Ausgabe.
+ *  `openId` rendu est nul pour un QR de Baustelle : la recherche d'article
+ *  de l'écran ne le voit jamais. Un jeton remplacé ou inconnu est NOMMÉ. */
+export function useBaustellenQrDeep({ openIdRoh, laedt = false, nurLesen = false, toast = null, onOpenConsumed = null, sperrwort = "" } = {}) {
+  const { baustellenQr } = useBaustellenQr();
+  const [bsAusgabe, setBsAusgabe] = useState(null);
+  const bsDeep = bsQrTokenAusText(openIdRoh);
+  const bsOeffnen = (token) => {
+    const r = bsQrAufloesen(token, baustellenQr);
+    if (r.baustelle) {
+      if (nurLesen) { toast && toast(tt(sperrwort), "warn"); return; }
+      setBsAusgabe(r.baustelle); return;
+    }
+    toast && toast(tt(r.ersetzt ? BS_QR_ERSETZT : BS_QR_UNBEKANNT) + (r.ersetzt ? ` · ${r.ersetzt}` : ""), "err");
+  };
+  useEffect(() => {
+    if (!bsDeep || laedt) return;
+    let cancelled = false;
+    queueMicrotask(() => { if (cancelled) return; bsOeffnen(bsDeep); onOpenConsumed && onOpenConsumed(); });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bsDeep, laedt]);
+  return { openId: bsDeep ? null : openIdRoh, bsAusgabe, setBsAusgabe, bsOeffnen };
 }

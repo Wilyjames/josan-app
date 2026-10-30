@@ -73,6 +73,21 @@ describe("Meldung 11 ② · Porte baustellenQrErzeugen", () => {
     expect(S.inventar).toEqual([KEGEL]);
   });
 
+  it("Rückweg : sperren macht den Jeton ungültig, ein neuer Zug gibt einen NEUEN", async () => {
+    await sSet("state:material", { inventar: [KEGEL] });
+    const e1 = await R.baustellenQrRepository.baustellenQrErzeugen({ baustelle: BS, erwartet: "", rolle: "material" });
+    const weg = await R.baustellenQrRepository.baustellenQrEntziehen({ baustelle: BS, erwartet: e1.token, rolle: "material" });
+    expect(weg.token).toBe("");
+    let S = await sGet("state:material", null);
+    expect(L.bsQrAufloesen(e1.token, S.baustellenQr)).toEqual({ ersetzt: BS });
+    const nochmal = await R.baustellenQrRepository.baustellenQrEntziehen({ baustelle: BS, erwartet: e1.token, rolle: "material" });
+    expect(nochmal.token, "zweites Sperren schreibt nichts").toBe("");
+    const e2 = await R.baustellenQrRepository.baustellenQrErzeugen({ baustelle: BS, erwartet: "", rolle: "material" });
+    expect(e2.token).not.toBe(e1.token);
+    S = await sGet("state:material", null);
+    expect(S.audit.map((a) => a.aktion)).toEqual(["material_baustellen_qr_erzeugt", "material_baustellen_qr_entzogen", "material_baustellen_qr_erzeugt"]);
+  });
+
   it("ohne Schreibrecht : verweigert, nichts geschrieben", async () => {
     await sSet("state:material", { inventar: [KEGEL] });
     await expect(R.baustellenQrRepository.baustellenQrErzeugen({ baustelle: BS, erwartet: "", rolle: "mitarbeiter" }))
