@@ -25,14 +25,14 @@ import {
 } from "../logic.js"; import { zahlDe } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, NACHTRAG_AENDERBAR, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
+import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
 // WebView native et incapable de dire ce qu'on perd.
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
-import { nachtragEinreichen, nachtragAendern } from "../../../lib/befehle.metier.js";
+import { nachtragEinreichen, nachtragAendern } from "../../../lib/befehle.metier.js"; import { NACHTRAG_AENDERBAR } from "../nachtrag.js";   // K4 · G24
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx";
 
 const CODES = FUNKTIONEN.map(fnCode);
