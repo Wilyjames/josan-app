@@ -31,13 +31,33 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
+import { berlinTag } from "../../../lib/dates.js";
 import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import * as FP from "../logic.js";
 import { FAHRT_GESPERRTE_STATUS } from "../../fahrgemeinschaft/logic.js";
 
-const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
+// ------------------------------------------------------------
+//  DER TAG IST DER TAG DER FIRMA, NICHT DER DES RECHNERS.
+//
+//  Vorher stand hier `new Date(Date.now() + t*86400000).toISOString()` — also
+//  der Tag in UTC. Die Produktion fragt `berlinTag` (`lib/dates.js:380`):
+//  `ereignisDatumGrenze` (logic.js:1431) und `tuevWartungInfo` rechnen den Tag
+//  von Berlin. Zwischen Mitternacht und 01:00 Berliner Zeit sind das ZWEI
+//  VERSCHIEDENE TAGE, und die Bank fiel genau in dieser Stunde — gemessen am
+//  31.10.2026 um 00:18 CET (= 30.10. 23:18 UTC): erwartet „2031-10-30",
+//  gerechnet „2031-10-31". Eine Bank, die 23 von 24 Stunden grün ist, ist
+//  keine Wache, sondern eine Falle für den Nächsten.
+//
+//  Beide Helfer ankern deshalb auf dem BERLINER Tag und rechnen von MITTAG
+//  aus weiter: um 12:00 UTC liegt kein Datumsrand und keine Sommerzeit-Kante
+//  in Reichweite, also verschiebt auch ein Sprung über die Zeitumstellung den
+//  Tag nicht mehr.
+// ------------------------------------------------------------
+const heuteBerlin = () => berlinTag(new Date());
+const abMittag = (tagText) => new Date(`${tagText}T12:00:00Z`);
+const tag = (t) => { const d = abMittag(heuteBerlin()); d.setUTCDate(d.getUTCDate() + t); return d.toISOString().slice(0, 10); };
 const QUELLE = readFileSync(new URL("../logic.js", import.meta.url), "utf8");
 const WAECHTER = readFileSync(new URL("../components/FuhrparkWaechter.jsx", import.meta.url), "utf8");
 const SCHIRM = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
@@ -193,9 +213,13 @@ describe("REP.1 · abgelaufener TÜV sperrt die ZUTEILUNG, nicht nur die Karte",
 //          a) AU PLUS AUJOURD'HUI + 5 ANS
 // ════════════════════════════════════════════════════════════
 describe("REP.4 · das Ereignisdatum reicht höchstens heute + 5 Jahre", () => {
+  /* ABSICHTLICH ANDERS GERECHNET ALS DIE PRODUKTION. `ereignisDatumGrenze`
+     (logic.js:1431) setzt den Jahresteil als Text zusammen; hier läuft es
+     über die Datumsrechnung des Laufzeitsystems. Nur die Zeitzonen-Frage ist
+     dieselbe (`berlinTag`) — sonst prüfte die Klausel sich selbst. */
   const jahre = (n) => {
-    const d = new Date();
-    d.setFullYear(d.getFullYear() + n);
+    const d = abMittag(heuteBerlin());
+    d.setUTCFullYear(d.getUTCFullYear() + n);
     return d.toISOString().slice(0, 10);
   };
 
