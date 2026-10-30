@@ -86,9 +86,12 @@ const VW_ALLE = ["maDokumente.id", "maDokumente.mitarbeiterId", "maDokumente.typ
   "schulungen.bis", "maFunktionen"];
 const FZ_ALLE = ["fahrzeuge", "zuordnungen", "protokolle", "dokumente", "fuehrerscheine", "einstellungen"];
 const FZ_KOSTEN = ["kfzKosten", "versicherungen", "ereignisse"];
+// K26.7c (20261031110500) : Bericht (`text`) und Begründung der Schuldfrage liest
+// ausserhalb des Moduls niemand — der Wochenplan braucht nur den Status, das
+// Baustellen-Postfach fragt ohne notation.daten_lesen nicht mehr an (K4 Nr. 13).
 const NOT_ALLE = ["stellungnahmen.id", "stellungnahmen.baustelle", "stellungnahmen.betreff", "stellungnahmen.status", "stellungnahmen.createdAt",
-  "stellungnahmen.erstellt", "stellungnahmen.verursacher", "stellungnahmen.text", "stellungnahmen.beschreibung", "stellungnahmen.schuldfrage",
-  "bewertungEreignisse.id", "bewertungEreignisse.mitarbeiterId", "bewertungEreignisse.delta", "bewertungEreignisse.quelle", "regeln"];
+  "stellungnahmen.erstellt", "stellungnahmen.verursacher", "stellungnahmen.beschreibung", "stellungnahmen.schuldfrage.ma-2.status",
+  "stellungnahmen.schuldfrage.ma-2.entschiedenAm", "stellungnahmen.schuldfrage.ma-2.entschiedenVon", "bewertungEreignisse.id", "bewertungEreignisse.mitarbeiterId", "bewertungEreignisse.delta", "bewertungEreignisse.quelle", "regeln"];
 // Was jeder gemessene Leser OHNE Menü braucht : Schlüssel → Profil → Pfade.
 const BEDARF = {
   "state:verwaltung": {
