@@ -336,13 +336,16 @@ export function konditionSerien(liste) {
  *
  *  Ce n'est pas un `x || {}` : `sd.loehne` absent rend `sd.loehne` absent, et
  *  `rateFor` répond alors ce qu'il répondait déjà (0, « pas de fiche »). */
-export function loehneAm(sd, konditionen, datum) {
+export function loehneAm(sd, konditionen, datum, { vorrang } = {}) {
   const basis = sd && sd.loehne;
   const serien = konditionSerien(konditionen);
   if (!serien.length) return basis;
   const tag = konditionTag(datum);
   if (!tag) return basis;
+  const mitVorrang = vorrang == null ? stundenlohnVorrangAm(tag) : !!vorrang;
   let kopie = null;
+  const grundDatiert = new Set();
+  const festDatiert = new Map();
   for (const serie of serien) {
     // Le supplément de tous ne vit pas dans `loehne` : `funktionsZusaetzeAm`.
     if (OHNE_MITARBEITER[serie.art]) continue;
@@ -350,13 +353,41 @@ export function loehneAm(sd, konditionen, datum) {
     if (!k) continue;
     if (!kopie) kopie = { ...(basis || {}) };
     const zeile = { ...(kopie[k.mitarbeiterId] || {}) };
-    if (k.art === "grundlohn") zeile.std = k.wert;
-    else if (k.art === "fest") zeile[k.schluessel] = k.wert;
+    if (k.art === "grundlohn") { zeile.std = k.wert; grundDatiert.add(k.mitarbeiterId); }
+    else if (k.art === "fest") {
+      zeile[k.schluessel] = k.wert;
+      if (!festDatiert.has(k.mitarbeiterId)) festDatiert.set(k.mitarbeiterId, new Set());
+      festDatiert.get(k.mitarbeiterId).add(k.schluessel);
+    }
     else zeile.zusaetze = { ...(zeile.zusaetze || {}), [k.schluessel]: k.wert };
     kopie[k.mitarbeiterId] = zeile;
   }
+  // INHABER 30.10.2026 (« ce qui se fait sur stundenlohn doit überschreiben ») :
+  // ein in „Stundenlöhne“ datierter Grundlohn überschreibt die UNDATIERTEN
+  // festen Funktionssätze der alten Matrix desselben Mitarbeiters (auch eine
+  // alte „0“). Datierte feste Sätze bleiben. Nur ab STUNDENLOHN_VORRANG_AB :
+  // ein schon geschlossener Monat rechnet weiter wie bei seinem Abschluss.
+  if (mitVorrang) {
+    for (const maId of grundDatiert) {
+      const zeile = kopie[maId];
+      const behalten = festDatiert.get(maId) || new Set();
+      for (const key of Object.keys(zeile)) {
+        if (key === "std" || key === "zusaetze" || behalten.has(key)) continue;
+        delete zeile[key];
+      }
+    }
+  }
   return kopie || basis;
 }
+
+/** INHABER 30.10.2026 — AB WANN „Stundenlöhne“ die alte Matrix überschreibt.
+ *  Ein fester Stichtag, keine Liste geschlossener Monate : eine Liste, die mit
+ *  jedem Abschluss wächst, würde einen HEUTE offenen Monat nach seinem
+ *  Abschluss wieder auf die alte Regel kippen — sein Foto und seine
+ *  Nachrechnung gingen auseinander. Am 30.10.2026 ist Oktober offen ; alles
+ *  davor kann geschlossen sein und rechnet unverändert. */
+export const STUNDENLOHN_VORRANG_AB = "2026-10-01";
+export const stundenlohnVorrangAm = (tag) => !!tag && String(tag) >= STUNDENLOHN_VORRANG_AB;
 
 /** LE SUPPLÉMENT GLOBAL DES CODES EN VIGUEUR À UNE DATE (décision 46).
  *
@@ -385,9 +416,9 @@ export function funktionsZusaetzeAm(sd, konditionen, datum) {
  *  `berechneLohnMonat`, `nachweisMonat` et aux portes d'export pour qu'un
  *  mois se recalcule AVEC SON PROPRE BARÈME. Depuis la décision 46, le
  *  barème du jour comprend aussi le supplément global des codes. */
-export function sdAm(sd, konditionen, datum) {
+export function sdAm(sd, konditionen, datum, opts) {
   if (!sd) return sd;
-  const neuL = loehneAm(sd, konditionen, datum);
+  const neuL = loehneAm(sd, konditionen, datum, opts);
   const neuZ = funktionsZusaetzeAm(sd, konditionen, datum);
   const anders = {};
   if (neuL !== sd.loehne) anders.loehne = neuL;
