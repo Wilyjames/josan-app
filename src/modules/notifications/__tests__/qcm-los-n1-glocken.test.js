@@ -358,14 +358,17 @@ describe("E3 das Alter einer Glocke", () => {
     expect([...liste].sort(vergleicheZuErledigen).length).toBe(3);
   });
 
-  it("㉝ die Marke gehört der ANSICHT: der Speicher-Eintrag wird nicht angefasst", () => {
+  it("㉝ der Speicher-Eintrag wird NICHT angefasst — kein Feld, keine Kopie", () => {
     const alt = mk({ id: "altinfo", prioritaet: "info", created_at: tag(40) });
     const frisch = mk({ id: "neu", prioritaet: "info", created_at: tag(1) });
-    const aus = ALT.glockenAlter([alt, frisch]);
-    expect(aus[0]).not.toBe(alt);
-    expect(aus[0].archiviert).toBe(true);
-    expect(alt.archiviert).toBeUndefined();
-    expect(aus[1]).toBe(frisch);                 // unberührt heißt: dasselbe Objekt
+    const { infos, archiv } = ALT.gruppiereMitArchiv([alt, frisch]);
+    expect(archiv[0]).toBe(alt);                 // dasselbe Objekt, keine Kopie
+    expect(infos[0]).toBe(frisch);
+    expect(Object.keys(alt)).not.toContain("archiviert");
+    expect(Object.keys(alt)).not.toContain("hochgeholt");
+    // und keine Marken-Tür, die niemand drückt
+    expect(ALT_QUELLE).not.toMatch(/export function glockenAlter/);
+    expect(ALT_QUELLE).toContain("eine Tür, die niemand");
   });
 
   it("㉞ und die Glocke zeigt es: dritter Abschnitt „Archiv\", der Hinweis am Eintrag", () => {

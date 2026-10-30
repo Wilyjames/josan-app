@@ -86,21 +86,16 @@ export function hochHinweis(n, now = new Date()) {
   return `Seit ${Math.floor(tage)} Tagen ohne Quittung — bitte bestätigen`;
 }
 
-/** Die Kopie der Liste, jeder Eintrag mit seinem Urteil. NIE der Speicher:
- *  dieselbe Regel wie `erinnerungMarkieren` (logic.js:374) — eine Marke der
- *  Ansicht gehört nicht in `state:notifv2`, und ein Feld mehr im Eintrag
- *  würde `meldungUnveraendert` eine Änderung melden, die keine ist. */
-export function glockenAlter(liste, now = new Date()) {
-  if (!Array.isArray(liste)) return liste;
-  return liste.map((n) => {
-    if (!n) return n;
-    const archiviert = istArchivreif(n, now);
-    const hoch = istHochzuholen(n, now);
-    return archiviert || hoch
-      ? { ...n, ...(archiviert ? { archiviert: true } : {}), ...(hoch ? { hochgeholt: true } : {}) }
-      : n;
-  });
-}
+// ------------------------------------------------------------
+//  KEINE MARKE AM EINTRAG. Der naheliegende Weg wäre, jede Glocke mit
+//  `archiviert`/`hochgeholt` zu versehen und die Kopie durchzureichen. Zwei
+//  Gründe dagegen, und beide stehen schon im Haus: ein Feld mehr am Eintrag
+//  meldet `meldungUnveraendert` (repository.js:769) eine Änderung, die keine
+//  ist — und eine Marke, die niemand liest, ist eine Tür, die niemand
+//  drücken kann. Der Schirm fragt stattdessen DIREKT (`istHochzuholen`), und
+//  `gruppiereMitArchiv` reicht die EINTRÄGE SELBST weiter, nicht Kopien: der
+//  Speicher wird nirgends angefasst.
+// ------------------------------------------------------------
 
 /**
  * `gruppiere` des Entscheids E3: { zuErledigen, infos, archiv }.
