@@ -16909,7 +16909,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         {(()=>{const mi8=mindestJeTag(maMonat.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))})),{name:selMa,sonderfaelle:sfall.karte});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
-    {seg==="regeln"&&darfZuschlaegeBearbeiten(drole)&&<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten kein Schirm (Server: 20261031099500) */}
+    {seg==="regeln"&&darfZuschlaegeBearbeiten(drole)&&<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten kein Schirm (Server: 20261031099700) */}
     {/* ============================================================
         29.09.2026 · Z4, CLAUSE 226 — LA MÊME DONNÉE, LA PORTE `lohn`.
         Le mois affiché commande : `wochen` porte les semaines qui le

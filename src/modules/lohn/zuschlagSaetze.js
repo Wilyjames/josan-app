@@ -30,7 +30,7 @@
 //  RECHT : `lohn.zuschlaege_bearbeiten` (Katalog, einstellbar im Rechte-
 //  Schirm). Der Server verweigert jede Änderung von `zuschlaege`/`vma` in
 //  `state:lohnsaetze` ohne dieses Recht
-//  (20261031099500_lohn_zuschlaege_bearbeiten_recht.sql).
+//  (20261031099700_lohn_zuschlaege_bearbeiten_recht.sql).
 //  Bank : src/modules/lohn/__tests__/k3-zuschlag-saetze.test.js(x)
 // ============================================================
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";

@@ -16,7 +16,7 @@ export const ENDE = "-- <<< W4-SAAT";
 /** 29.10.2026 · Koordinator #36 6494868053 : 20261028030000 est JOUÉE en Prod — on ne la touche plus jamais.
  *  Les droits entrés au catalogue du code APRÈS elle ont leur ligne de catalogue dans LEUR migration ;
  *  le bloc W4 les ignore. `saatFehlt` garde la loi : un droit du code sans saat dans AUCUNE migration reste rouge. */
-export const NACH_W4 = new Set(["sonder.papierkorb_lesen", "lohn.zuschlaege_bearbeiten"]);   // 20261031097010 · 20261031099500 (K3-ZUSCHLAG-SAETZE)
+export const NACH_W4 = new Set(["sonder.papierkorb_lesen", "lohn.zuschlaege_bearbeiten"]);   // 20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)
 const MIG_DIR = path.join(process.cwd(), "supabase", "migrations");
 /** Les droits du catalogue du code sans ligne de catalogue dans aucune migration (bloc W4 compris). */
 export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSync(MIG_DIR).filter((f) => f.endsWith(".sql")).map((f) => fs.readFileSync(path.join(MIG_DIR, f), "utf8"))) {

@@ -1,7 +1,7 @@
 // ============================================================
 //  K3-ZUSCHLAG-SAETZE · 30.10.2026 (Inhaber Nr. 9, #20 6521778616) —
 //  OHNE DAS RECHT VERWEIGERT DER SERVER.
-//  (20261031099500_lohn_zuschlaege_bearbeiten_recht.sql)
+//  (20261031099700_lohn_zuschlaege_bearbeiten_recht.sql)
 //
 //  ① Standard : lohn, chefin (GF), master ändern die Zuschläge wie bisher.
 //  ② nimmt der Inhaber dem Lohn das Recht, verweigert der Server die
@@ -19,7 +19,7 @@ import path from "node:path";
 import { r32Base, ok, nein } from "../w4/_r32.js";
 import { setzen, schreiben, lesen } from "../w4/_ma-schreiben.js";
 
-const MIGRATION = "20261031099500_lohn_zuschlaege_bearbeiten_recht.sql";
+const MIGRATION = "20261031099700_lohn_zuschlaege_bearbeiten_recht.sql";
 const SQL = () => readFileSync(path.join(process.cwd(), "supabase", "migrations", MIGRATION), "utf8");
 const OHNE = process.env.K3_ZS_OHNE === "1";
 const RECHT = "lohn.zuschlaege_bearbeiten";
