@@ -391,3 +391,27 @@ describe("K10.17 · keine Aussage über qualifizierte elektronische Signatur", (
     expect(treffer).toEqual([]);
   });
 });
+
+// ------------------------------------------------------------
+//  K10.3s · AM SCHIRM (Staging, p-rolle-lnb, Leistungsnachweise › Kompass):
+//  „Leistungsnachweis ohne Zuordnung  kl:05.10-11.10.26|0#0“ — der Bearbeiter
+//  sieht den internen Schlüssel statt eines Namens, an dem er den LN erkennt.
+// ------------------------------------------------------------
+describe("K10.3s · ein LN ohne Zuordnung ist am Schirm lesbar benannt, nie mit seinem internen Schlüssel", () => {
+  const ohneKasten = {
+    id: "kl:05.10-11.10.26|0#0", herkunft: "klassisch", baustelle: undefined, anr: undefined,
+    baustelleKey: null, zeitraumBestaetigt: false, empfangAm: "2026-10-06T08:00:00.000Z",
+    klassischSchluessel: "05.10-11.10.26|0|0", dateien: [{ fileId: "f1", fname: `${P}-ln-scan.pdf` }],
+    aktion: { code: "zuordnen", grund: "Scan ohne Zuordnung" },
+  };
+  it("postfachQuellen (Kompass-Quelle) nennt keinen internen Schlüssel", async () => {
+    const { postfachQuellen } = await import("../../modules/ln/postfach.js");
+    const q = postfachQuellen({ dossiers: [ohneKasten], quellen: { plan: "gelesen" } });
+    const [e] = q.lnScanOhneZuordnung;
+    for (const feld of ["name", "titel"]) {
+      expect(e[feld], feld).not.toMatch(/^kl:|#\d|\|/);
+      expect(e[feld], feld).toBeTruthy();
+    }
+    expect(e.id).toBe(ohneKasten.id);
+  });
+});
