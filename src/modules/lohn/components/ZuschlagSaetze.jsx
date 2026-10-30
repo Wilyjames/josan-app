@@ -58,13 +58,13 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
       <div className="sec-h"><span className="sec-n">%</span>
         <span className="sec-t">{tt("ZUSCHLAGSSÄTZE AB DATUM — NACHT · SONNTAG · FEIERTAG · ÜZ · VERPFLEGUNG")}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h) ; zwei Einsätze am selben Tag werden nicht zusammengezählt (Frage an den Inhaber offen).")}</div>
+        <div className="hint">{tt("Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h) ; zwei Einsätze am selben Tag werden nicht zusammengezählt (Inhaber-Entscheid : je Einsatz). Die Tagesreferenz gilt für alle, auch in Teilzeit. Kein Samstagszuschlag.")}</div>
         {!darf && <div className="hint" data-testid="zs-nur-lesen">{tt(ZS_NUR_LESEN)}</div>}
         {darf && <div className="kf-lt-akt no-print">
           <JosanWahl className="inp w-text" value={wahl} aria-label={tt("Art")} data-testid="zs-art"
             onChange={(e) => { setWahl(e.target.value); setFehler([]); }}>
             <option value="">{tt("— Art wählen —")}</option>
-            {zeilen.map((z) => <option key={`${z.art}|${z.name}`} value={`${z.art}|${z.name}`}>{z.name}</option>)}
+            {zeilen.filter((z) => !z.gesperrt).map((z) => <option key={`${z.art}|${z.name}`} value={`${z.art}|${z.name}`}>{z.name}</option>)}
           </JosanWahl>
           <label className="fns">{tt("Satz")}{" "}
             <input className="inp w-menge" type="number" step={gewaehlt && gewaehlt.art === ART_VMA ? "0.01" : "0.1"} min="0" inputMode="decimal"

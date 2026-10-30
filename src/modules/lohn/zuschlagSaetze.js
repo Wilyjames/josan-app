@@ -33,14 +33,27 @@
 //  (20261031099700_lohn_zuschlaege_bearbeiten_recht.sql).
 //  Bank : src/modules/lohn/__tests__/k3-zuschlag-saetze.test.js(x)
 // ============================================================
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { lohnSchreibrecht } from "../../lib/lohnsaetze.js";   // QCM B1.7
 import { ZUSCHLAG_DEF, UEZ_TYP, UEZ_REFERENZ_STANDARD, referenzStundenVon, gueltigAbVon, regelGiltAm,
   zuschlagAusserKraftAm, mitFestenLohnarten, naechsteFreieLohnart, prozentSatz, vmaRegelAm } from "../../lib/lohn.js";
 
 export const ZUSCHLAG_RECHT = "lohn.zuschlaege_bearbeiten";
 /** Wer die Zuschlagssätze eintragen darf : die Tabelle entscheidet ; solange sie nicht gelesen ist, der Standard
- *  des Katalogs (Administrator, Geschäftsführung, Lohn — wer heute über `lohn.write` die Zuschläge schreibt). */
-export const darfZuschlaegeBearbeiten = (drole) => rechtOderStandard("lohn.zuschlaege_bearbeiten", drole, ["master", "chefin", "lohn"]);
+ *  des Katalogs (Administrator, Geschäftsführung, Lohn) UND jedes Profil, das heute die Paie schreibt.
+ *  QCM B1.7 (Inhaber 30.10.2026, Antwort b) : « ces trois, plus tous ceux qui modifient la paie aujourd'hui ».
+ *  « Wer heute die Paie schreibt » ist die Frage, die die Lohn-Tür selbst stellt (`lohnSchreibrecht`,
+ *  lib/lohnsaetze.js : die Paie sehen UND den Bereich « lohn » schreiben) — keine Rolle steht hier fest.
+ *  Server : dieselbe Saat (20261031099700 : jede Rolle mit lohn.write). */
+const ZS_STANDARD = Object.freeze(["master", "chefin", "lohn"]);
+export const darfZuschlaegeBearbeiten = (drole) => rechtOderStandard("lohn.zuschlaege_bearbeiten", drole,
+  lohnSchreibrecht(drole) ? [...ZS_STANDARD, String(drole)] : ZS_STANDARD);
+
+/** QCM B1.6 (Inhaber 30.10.2026, Antwort b « non ») : KEIN Samstagszuschlag. Die Regel « Samstag »
+ *  (Wochentag-Regel mit Tag 5, ZUSCHLAG_DEF z-sa, aus) bekommt an diesem Schirm keinen Satz : ein Satz
+ *  wäre der erste Schritt, sie einzuschalten. Sie bleibt in der Übersicht sichtbar (« aus »), nichts
+ *  wird gelöscht ; die Rechnung (lib/lohn.js) und die Konditionen bleiben unverändert. */
+export const istSamstagsZuschlag = (r) => !!r && r.typ === "tag" && Array.isArray(r.tage) && r.tage.map(Number).includes(5);
+export const SAMSTAG_AUS = "Kein Samstagszuschlag (Inhaber-Entscheid) — für diese Regel wird kein Satz eingetragen.";
 
 /** Ohne das Recht : lesen ja, ändern nein (Rechte-Regel #20 6491613069 ② — eine Ansicht geht nie verloren ;
  *  K3-PRÜFER-G 6522716428). Die Abschnitte stehen in einem `fieldset disabled` ; der Server (trg_12) sperrt. */
@@ -78,7 +91,8 @@ export function saetzeUebersicht(sd, heute) {
   const namen = [...new Set(regeln.filter((r) => r && r.typ !== UEZ_TYP).map((r) => String(r.name || "")))].filter(Boolean);
   const zeilen = namen.map((name) => {
     const jetzt = versionAm(regeln, name, heute);
-    return { art: ART_ZUSCHLAG, name, einheit: "%", jetzt: jetzt ? prozentSatz(jetzt.proz) : null,
+    const gesperrt = regeln.some((r) => r && String(r.name || "") === name && istSamstagsZuschlag(r));   // QCM B1.6
+    return { art: ART_ZUSCHLAG, name, einheit: "%", jetzt: jetzt ? prozentSatz(jetzt.proz) : null, ...(gesperrt ? { gesperrt: true } : {}),
       versionen: versionenVon(regeln, name).map(({ r }) => ({ ab: gueltigAbVon(r), wert: prozentSatz(r.proz), aktiv: !!r.aktiv })) };
   });
   const uezNamen = [...new Set(regeln.filter((r) => r && r.typ === UEZ_TYP).map((r) => String(r.name || "")))];
@@ -105,6 +119,8 @@ export function eingabePruefen(e, { sd = null, geschlossen = [] } = {}) {
   if (![ART_ZUSCHLAG, ART_UEZ, ART_VMA].includes(art)) f.push("Art wählen");
   if (art === ART_ZUSCHLAG && !regelnVon(sd).some((r) => r && r.typ !== UEZ_TYP && String(r.name || "") === String(e.name || "")))
     f.push("Diesen Zuschlag gibt es nicht");
+  if (art === ART_ZUSCHLAG && regelnVon(sd).some((r) => r && String(r.name || "") === String(e.name || "") && istSamstagsZuschlag(r)))
+    f.push(SAMSTAG_AUS);   // QCM B1.6
   const w = zahl(e && e.wert);
   if (art === ART_VMA) {
     if (!(w >= 0 && w <= 100) || nachkomma(e.wert) > 2) f.push("Satz: 0 bis 100 €, höchstens 2 Nachkommastellen");
