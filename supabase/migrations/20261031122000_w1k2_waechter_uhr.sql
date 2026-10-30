@@ -216,11 +216,13 @@ grant execute on function public.waechter_uhr_stand() to authenticated, service_
 --    pg_cron wird hier NICHT installiert (das tat die Uhr des Push am 25.09);
 --    fehlt sie, sagt die Migration es und ändert sonst nichts.
 -- ---------------------------------------------------------------------------
+-- `cron.schedule` auf einen Namen, den es schon gibt, ERSETZT ihn (pg_cron
+-- >= 1.4) : kein `unschedule` davor, genau wie die Uhr des Push und die drei
+-- Aufgaben vom 17./18.07 es tun. Ein Zweig, den PGlite nie spielt, soll so
+-- kurz sein wie möglich — er ist der einzige, den keine Bank liest.
 do $$
 begin
   if exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron') then
-    perform cron.unschedule('waechter-uhr')
-      where exists (select 1 from cron.job where jobname = 'waechter-uhr');
     perform cron.schedule('waechter-uhr', '*/5 * * * *',
       $job$ select public.waechter_uhr_ticken() $job$);
   else
