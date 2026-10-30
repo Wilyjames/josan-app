@@ -2539,6 +2539,9 @@
     ],
     "20261031123710": [
       "koerper:profiles_rolle_setzen()"
+    ],
+    "20261031123730": [
+      "koerper:rollen_von(uuid)"
     ]
   }
 }
