@@ -21,19 +21,30 @@
 --
 -- Rejouable : Zeilen nur im ersten Lauf (Wächter auf dem Katalog), Katalog
 -- on conflict do nothing.
+-- FEHLER 7 (K4-PRÜFER-REP, #43 6528369886) : der KATALOG kommt ZUERST, nach
+-- dem Muster von 20261031097000. Vorher schrieb die Migration zuerst
+-- role_permissions ; der Trigger rechte_katalog_nachziehen (W4) legte die
+-- Katalogzeile dabei als „Datenbank“ mit leerem standard/unentziehbar an, und
+-- der eigene Katalog-Insert fiel in on conflict do nothing (Master nicht
+-- geschützt). Jetzt vergibt nur der Lauf Zeilen, der die Katalogzeile selbst
+-- anlegt (returning) ; ein zweiter Lauf findet sie und vergibt nichts.
+-- Diese Migration war nirgends eingespielt (nicht in
+-- supabase/baseline/manifest-produktion.json, in keinem Train), daher die
+-- Korrektur an Ort und Stelle.
 -- ROLLBACK :
 --   delete from public.role_permissions where permission = 'sonder.reparatur_freigeben';
 --   delete from public.rechte_katalog where recht = 'sonder.reparatur_freigeben';
 -- =============================================================================
 
+with neu as (
+  insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
+    ('sonder.reparatur_freigeben', 'sonder', 'Fuhrpark', 'Reparatur freigeben',
+     'Gibt eine Reparatur-Rechnung des Fuhrparks frei oder lehnt sie mit Grund ab. Erst danach kann der Fuhrpark die Reparatur als erledigt schließen.',
+     array['master', 'chefin']::text[], array['master']::text[])
+  on conflict (recht) do nothing
+  returning recht
+)
 insert into public.role_permissions (rolle, permission)
-select r.rolle::public.rolle, 'sonder.reparatur_freigeben'
-from (values ('administrator'), ('geschaeftsfuehrung')) as r(rolle)
-where not exists (select 1 from public.rechte_katalog where recht = 'sonder.reparatur_freigeben')
+select r.rolle::public.rolle, neu.recht
+from neu cross join (values ('administrator'), ('geschaeftsfuehrung')) as r(rolle)
 on conflict do nothing;
-
-insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
-  ('sonder.reparatur_freigeben', 'sonder', 'Fuhrpark', 'Reparatur freigeben',
-   'Gibt eine Reparatur-Rechnung des Fuhrparks frei oder lehnt sie mit Grund ab. Erst danach kann der Fuhrpark die Reparatur als erledigt schließen.',
-   array['master', 'chefin']::text[], array['master']::text[])
-on conflict (recht) do nothing;
