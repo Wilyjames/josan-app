@@ -20,10 +20,12 @@
 --    ('mitarbeiter', <Recht>) — die Saat von ① oder ein Haken im Rechte-Schirm
 --    (heute schon möglich für sonder.verdienst_eigen) — schaltete damit die
 --    Mitarbeiter-Garde für JEDES Mitarbeiterkonto ab (gemessen : Bank ③④⑤ grün
---    für jeden Schreiber). Neu : ein MITARBEITER-RECHT (rechte_katalog.standard
---    enthält 'mitarbeiter') macht ein Konto nicht zur Dispositions-Sitzung. Sonst
+--    für jeden Schreiber). Neu (Vorschlag K3-RECHTE-MATRIX-PRÜFUNG #36 6524676524) :
+--    die KONTOART entscheidet — aktuelle_rollen() = {mitarbeiter} (rollen_von :
+--    profiles.role = 'mitarbeiter') ist eine MA-Sitzung, gleich welche Rechte die
+--    Rolle trägt ; « keine Zeile in role_permissions » bleibt als Rückfall. Sonst
 --    Wort für Wort EXT-13. Heute ändert das für kein Konto etwas (die Rolle
---    mitarbeiter hat keine Zeile ; jede Dispo-Rolle hat andere Rechte).
+--    mitarbeiter hat keine Zeile ; jedes Dispo-Konto hat seine Dispo-Rolle).
 --  ① das NEUE Recht `ln.sakra_aendern` (Katalog, deutsches Label) ; Standard :
 --    mitarbeiter (+ administrator, der jedes Recht trägt). Kein bestehendes
 --    Recht wird vergeben, entzogen oder zurückgesetzt. Die Zeilen fallen nur im
@@ -85,11 +87,11 @@ begin
   if coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' then return false; end if;
   -- EXT-13 : une fois, pas une par ligne de role_permissions
   v_rollen := public.aktuelle_rollen();
-  -- K3-SAKRA-LN-AENDERN : ein Mitarbeiter-Recht (Katalog-Standard « mitarbeiter ») zählt nicht
-  return not exists (select 1 from public.role_permissions rp
-                      where rp.rolle::text = any (v_rollen)
-                        and not exists (select 1 from public.rechte_katalog k
-                                         where k.recht = rp.permission and 'mitarbeiter' = any (k.standard)));
+  -- K3-SAKRA-LN-AENDERN : die KONTOART entscheidet (rollen_von : profiles.role = 'mitarbeiter'
+  -- → {mitarbeiter}) ; kein Rechte-Haken schaltet die Garde mehr ab. « Keine Zeile » bleibt Rückfall.
+  return v_rollen = array['mitarbeiter']::text[]
+      or not exists (select 1 from public.role_permissions rp
+                      where rp.rolle::text = any (v_rollen));
 end $function$;
 revoke all on function public.app_state_ma_sitzung() from public, anon, authenticated;
 
