@@ -3828,7 +3828,7 @@ export const EIGENE_VERLAUF_DOMAENEN={
 
 function WarteschlangeFuss({onHome,toast}){
   const[offen,setOffen]=useState(0);
-  const[zurueck,setZurueck]=useState(0);
+  const[,setZurueck]=useState(0);   // le compte « verweigert » ne s'affiche plus (30.10, #43)
   const[fremd,setFremd]=useState([]);
   // ============================================================
   //  04.09.2026 — S97 · L'ENTRÉE RETENUE S'ABANDONNE, ET ELLE VA AU
@@ -3927,10 +3927,10 @@ function WarteschlangeFuss({onHome,toast}){
         « open » ne fait que l'ouvrir) : le garde ne se démonte donc jamais, et
         son compteur ne se remet pas à zéro quand on referme le menu. */}
     <SitzungsWache onAbmelden={()=>{onHome&&onHome();}} />
-    {offen>0&&<div className="fuss-warte no-print" role="status">
-      <b>{offen}</b> {offen===1?tt("Änderung wartet"):tt("Änderungen warten")}
-      {zurueck>0&&<span className="fuss-warte-halt"> · <b>{zurueck}</b> {tt("verweigert — wartet auf dein OK")}</span>}
-    </div>}
+    {/* 30.10.2026 · ORDRE DU PROPRIÉTAIRE (#43) — plus de « 1 Änderung wartet » ici : la file part
+        seule, sans rien dire. Le compte reste dans Diagnose › SystemLupe (Warteschlange) ; l'entrée
+        refusée garde sa ligne nommée et « Verwerfen » juste dessous (S97, `halt`) ; `abmelden`
+        demande encore. Hors ligne, OfflineLeiste parle. Banc : k4/meldung-aenderung-wartet-weg. */}
     {/* S97 : une entrée retenue par nom, avec sa seule sortie honnête.
         05.09.2026, remesure — LE NOM ÉTAIT UNE CLEF DE MAGASIN. La ligne
         affichait `plan:week:14.09-20.09.26` : le scénario range « le conflit
