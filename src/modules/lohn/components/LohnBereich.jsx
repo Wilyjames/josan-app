@@ -67,7 +67,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
 import { funktionenVon } from "../../verwaltung/logic.js";
-import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js";
+import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY } from "../azkEinstellungenRegel.js"; import AzkEinstellungen from "./AzkEinstellungen.jsx"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
@@ -1658,12 +1658,12 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // Stammsatz a disparu (BueroTab.jsx l.530 et l.829) : même module,
       // même fait, et elle vit dans les cinq langues.
       if (!ma) { toast && toast(tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")); return; }
-      const [antraege, verwaltung, merk, buero, bkonfig, azkAlle] = await Promise.all([   // R3.3 : + les corrections AZK, comme l écran du Nachweis
+      const [antraege, verwaltung, merk, buero, bkonfig, azkAlle, azkEinAlle] = await Promise.all([   // R3.3 : + les corrections AZK, comme l écran du Nachweis
         sGet("state:antraege", []), sGet("state:verwaltung", {}),
         sGet("state:nachweis", {}), bueroRepository.liste(),
         // n°143 : le Soll du document Büro vient de SES Konditionen — sans lui,
         // la série jugerait les heures de bureau contre le contrat de chantier.
-        bueroRepository.konfigListe(), sGet(AZK_KORREKTUR_KEY, []),
+        bueroRepository.konfigListe(), sGet(AZK_KORREKTUR_KEY, []), sGet(AZK_EINSTELLUNGEN_KEY, []),
       ]);
       // n°277 : les mois de la série sont ceux des Einsätze ET ceux des jours
       // Büro validés. Un mois où le Mitarbeiter n'a fait QUE du bureau a bel et
@@ -1732,7 +1732,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // il compte donc les heures réellement constatées, jamais le plan.
       // n°277 : …et c'est bien « le MÊME » : deux documents par mois quand le
       // Mitarbeiter a fait les deux, jamais un total commun.
-      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll, befund, azkKorrekturen: (Array.isArray(azkAlle) ? azkAlle : []).filter((k) => k && String(k.maId) === String(ma.id)) });   // R3.3 : le MÊME document que l écran — décompte (befund) et corrections AZK compris
+      const ns = nachweisReihe({ name, sd, einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll, befund, azkKorrekturen: (Array.isArray(azkAlle) ? azkAlle : []).filter((k) => k && String(k.maId) === String(ma.id)), azkEinstellungen: Array.isArray(azkEinAlle) ? azkEinAlle : [] });   // R3.3 : le MÊME document que l écran — décompte (befund) et corrections AZK compris
       const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
       await nachweisVerlaufPdfErzeugen(ns);
       // n°378 : le document officiel remis a l'homme — il laisse QUI l'a
@@ -2755,6 +2755,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
             <button className={seg === "abzuege" ? "on" : ""} onClick={() => setSeg("abzuege")}>{tt("Abzüge")}</button>
             <button className={seg === "klaerung" ? "on" : ""} onClick={() => setSeg("klaerung")}>{tt("Klärung")}</button>
             <button className={seg === "konditionen" ? "on" : ""} onClick={() => setSeg("konditionen")}>{tt("Konditionen")}</button>
+            <button className={seg === "azk" ? "on" : ""} onClick={() => setSeg("azk")} data-anker="lohn-azk-einstellungen-tab">{tt("AZK-Einstellungen")}</button>
           </>}
         </div>
         <input className="inp search w-text" value={suche}
@@ -2779,6 +2780,8 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} drole={drole} goto={goto} />}
+      {/* 30.10.2026 · K1-AZK : les réglages de l'AZK, « gültig ab », par le Lohnmanager (porte : lohn/azkEinstellungen.js). */}
+      {seg === "azk" && <AzkEinstellungen sd={sd} toast={toast} />}
     </div>
   );
 }

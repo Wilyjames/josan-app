@@ -1,0 +1,164 @@
+// ============================================================
+//  30.10.2026 · K1-AZK — DER SCHIRM « AZK-EINSTELLUNGEN » (Lohn).
+//  Inhaber : « n'oublie pas les Einstellungen du AZK, avec le Grundlohn usw. »
+//  Der Lohnmanager stellt je Mitarbeiter oder als Standard für alle ein, ab
+//  welchem Monat was gilt. Jede Eingabe ist eine NEUE Zeile (append-only) ;
+//  « Zurücknehmen » markiert sie mit Grund. Porte : ../azkEinstellungen.js,
+//  Regel : ../azkEinstellungenRegel.js. Ohne Schreibrecht der Paie (torWache
+//  « lohn ») verweigert die Porte — wie bei der AZK-Korrektur.
+// ============================================================
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { tt } from "../../../i18n.js";
+import { sGet } from "../../../lib/storage.js";
+import { queryClient } from "../../../data/queryClient.js";
+import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, WAHL_TEXT, ZIEL_STANDARD, azkEinstellungAm, azkStartpunkte } from "../azkEinstellungenRegel.js";
+import { azkEinstellungenRepository, einstellungPruefen } from "../azkEinstellungen.js";
+import { vertragsWochenstunden } from "../vertragsWochen.js";
+
+const zahlDe = (x) => (x == null || x === "" ? "—" : String(x).replace(".", ","));
+const wertDe = (feld, w) => (w == null ? tt("Rückfall") : AZK_FELDER[feld] && AZK_FELDER[feld].art === "wahl" ? tt(WAHL_TEXT[w] || w) : zahlDe(w));
+const jetztMonat = () => new Date().toISOString().slice(0, 7);
+const LEER = Object.fromEntries(Object.keys(AZK_FELDER).map((f) => [f, ""]));
+
+export default function AzkEinstellungen({ sd, toast }) {
+  const mitarbeiter = (sd && sd.mitarbeiter) || [];
+  const q = useQuery({ queryKey: ["nachweis", "azk-einstellungen"], queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) });
+  const alle = useMemo(() => (Array.isArray(q.data) ? q.data : []), [q.data]);
+  const [ziel, setZiel] = useState(ZIEL_STANDARD);
+  const [ab, setAb] = useState(jetztMonat());
+  const [werte, setWerte] = useState(LEER);
+  const [grund, setGrund] = useState("");
+  const ma = mitarbeiter.find((m) => String(m.id) === String(ziel)) || null;
+  const istStandard = ziel === ZIEL_STANDARD;
+  const eingabe = Object.fromEntries(Object.entries(werte).filter(([, v]) => v !== ""));
+  const pruef = einstellungPruefen({ ziel, ab, werte: eingabe }, alle);
+  const eff = azkEinstellungAm(alle, ab, istStandard ? null : ziel);
+  const start = istStandard ? new Map() : azkStartpunkte(alle, ziel);
+  const verlauf = alle.filter((e) => e && String(e.ziel) === String(ziel)).slice().reverse();
+  const neuLaden = () => queryClient.invalidateQueries({ queryKey: ["nachweis"] });
+  const setW = (f) => (e) => setWerte((w) => ({ ...w, [f]: e.target.value }));
+
+  const speichern = async () => {
+    try {
+      await azkEinstellungenRepository.setzen({ ziel, name: ma ? ma.name : tt("Standard für alle"), ab, werte: eingabe, grund });
+      setWerte(LEER); setGrund("");
+      toast && toast(tt("AZK-Einstellung gespeichert ✓"));
+      neuLaden();
+    } catch (e) { toast && toast(tt(e.message || "Fehler"), "err"); }
+  };
+  const zurueck = async (e) => {
+    try {
+      const { frage } = await import("../../../lib/frage.js");
+      const a = await frage({ titel: tt("AZK-Einstellung zurücknehmen"), text: `${tt("ab")} ${e.ab}`,
+        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Zurücknehmen") });
+      if (!a || !a.ok) return;
+      await azkEinstellungenRepository.zuruecknehmen({ id: e.id, grund: a.text });
+      toast && toast(tt("AZK-Einstellung zurückgenommen ✓"));
+      neuLaden();
+    } catch (err) { toast && toast(tt(err.message || "Fehler"), "err"); }
+  };
+
+  const zahlFeld = (f, step = "0.5", aus = false) => (
+    <label className="fns" key={f}>{tt(AZK_FELDER[f].label)}{" "}
+      <input className="inp w-menge" type="number" step={step} inputMode="decimal" value={werte[f]} disabled={aus}
+        placeholder={eff.werte[f] != null ? zahlDe(eff.werte[f]) : ""} aria-label={tt(AZK_FELDER[f].label)} onChange={setW(f)} />
+    </label>);
+  const wahlFeld = (f) => (
+    <label className="fns" key={f}>{tt(AZK_FELDER[f].label)}{" "}
+      <JosanWahl className="inp w-text" value={werte[f]} onChange={setW(f)} aria-label={tt(AZK_FELDER[f].label)}>
+        <option value="">{tt("— unverändert —")}</option>
+        {AZK_FELDER[f].werte.map((w) => <option key={w} value={w}>{tt(WAHL_TEXT[w] || w)}</option>)}
+      </JosanWahl>
+    </label>);
+  const stdKonto = ma ? vertragsWochenstunden(sd, ma, `${ab}-01`) : null;
+
+  return (
+    <div className="kf-lt stk" data-anker="lohn-azk-einstellungen">
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">⏱</span><span className="sec-t">{tt("AZK-EINSTELLUNGEN")}</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Jede Eingabe gilt ab dem gewählten Monat und wird als neue Zeile gespeichert — ältere Monate rechnen weiter wie bisher. Leere Felder bleiben unverändert. Ohne Eintrag rechnet das AZK wie bisher (Soll aus dem Vertrag, voller Übertrag, Überstunden ins Konto).")}</div>
+          <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+            <label className="fns">{tt("Für")}{" "}
+              <JosanWahl className="inp w-text" value={ziel} onChange={(e) => { setZiel(e.target.value); setWerte(LEER); }} aria-label={tt("Mitarbeiter")}>
+                <option value={ZIEL_STANDARD}>{tt("Standard für alle")}</option>
+                {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+              </JosanWahl>
+            </label>
+            <label className="fns">{tt("gültig ab")}{" "}
+              <input className="inp" type="month" value={ab} aria-label={tt("gültig ab")} onChange={(e) => setAb(e.target.value)} />
+            </label>
+          </div>
+
+          <div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("Grundlohn")}</div>
+          <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
+            {wahlFeld("lohnArt")}{zahlFeld("monatslohn", "0.01")}
+          </div>
+          <div className="hint">{tt("Der Stundenlohn je Mitarbeiter wird unter Konditionen › Stundenlöhne gepflegt. Ein Monatslohn wird hier gespeichert und angezeigt; die Abrechnung rechnet bis zur Entscheidung des Inhabers weiter mit dem Stundenlohn.")}</div>
+
+          <div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("Sollstunden")}</div>
+          <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
+            {zahlFeld("tagesreferenz")}{zahlFeld("arbeitstage", "1")}{zahlFeld("wochenstunden")}
+          </div>
+          <div className="hint">{tt("Monats-Soll = Wochenstunden × 52 ÷ 12. Ohne Wochenstunden: Tagesreferenz (8 h) × Arbeitstage (5).")}
+            {eff.sollMonat != null && <> {tt("Ab diesem Monat")}: <b data-testid="azk-soll-monat">{zahlDe(eff.sollMonat)} h</b></>}
+            {stdKonto && <> · {tt("Stundenkonto")}: {zahlDe(stdKonto.stunden)} {tt("h/Woche")}</>}</div>
+
+          <div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("Konto")}</div>
+          <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
+            {zahlFeld("startSaldo", "0.25", istStandard)}{zahlFeld("obergrenze")}{zahlFeld("untergrenze")}
+          </div>
+          <div className="hint">{tt("Startsaldo = AZK Vormonat des gewählten Monats (nur je Mitarbeiter); ein von Hand gesetzter Vormonat im Nachweis geht vor. Ober- und Untergrenze werden im Nachweis angezeigt, aber nicht gekappt.")}
+            {start.size > 0 && <> {tt("Startpunkte")}: {[...start.entries()].map(([m, s]) => `${m}: ${zahlDe(s.wert)} h`).join(" · ")}</>}</div>
+
+          <div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("Übertrag und Überstunden")}</div>
+          <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
+            {wahlFeld("uebertragMonat")}{wahlFeld("uebertragJahr")}{wahlFeld("ueberstunden")}
+          </div>
+          <div className="hint">{tt("Weitere Regeln (Kappung, Verfall zum Jahresende, Auszahlung mit Faktor) folgen nach Entscheidung des Inhabers.")}</div>
+
+          <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 10 }}>
+            <label className="fns" style={{ flex: "1 1 220px" }}>{tt("Grund")}{" "}
+              <input className="inp" style={{ width: "100%" }} value={grund} placeholder={tt("optional")} onChange={(e) => setGrund(e.target.value)} />
+            </label>
+            <button className="btn sm" data-anker="lohn-azk-einstellung-speichern" data-testid="azk-einstellung-speichern"
+              disabled={!!pruef.fehler} title={pruef.fehler ? pruef.fehler.map((f) => tt(f)).join(" · ") : ""} onClick={speichern}>
+              {tt("Ab Monat speichern")}</button>
+          </div>
+          {pruef.fehler && Object.keys(eingabe).length > 0 && <div className="hint rot" data-testid="azk-einstellung-fehler">{pruef.fehler.map((f) => tt(f)).join(" · ")}</div>}
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">≡</span><span className="sec-t">{tt("GILT IM MONAT")} {ab}</span></div>
+        <div className="sec-b"><div className="table-scroll"><table className="tbl"><tbody>
+          {Object.keys(AZK_FELDER).filter((f) => f !== "startSaldo").map((f) => (
+            <tr key={f}><td>{tt(AZK_FELDER[f].label)}</td>
+              <td className="r tnum b">{eff.werte[f] != null ? wertDe(f, eff.werte[f]) : "—"}</td>
+              <td className="fns">{eff.quelle[f] ? `${eff.quelle[f].ziel === "ma" ? tt("Mitarbeiter") : tt("Standard")} ${tt("ab")} ${eff.quelle[f].ab}` : tt("wie bisher")}</td></tr>))}
+        </tbody></table></div></div>
+      </section>
+
+      <section className="sec">
+        <div className="sec-h"><span className="sec-n">↺</span><span className="sec-t">{tt("VERLAUF")}</span></div>
+        <div className="sec-b">{verlauf.length === 0 ? <div className="hint">{tt("Noch keine Einstellung.")}</div>
+          : <div className="table-scroll"><table className="tbl" data-testid="azk-einstellung-verlauf"><thead><tr>
+              <th>{tt("gültig ab")}</th><th>{tt("Werte")}</th><th>{tt("Grund")}</th><th>{tt("Autor")}</th><th>{tt("Datum")}</th><th>{tt("Status")}</th><th className="no-print" />
+            </tr></thead><tbody>
+              {verlauf.map((e) => (
+                <tr key={e.id} style={e.zurueckgenommen ? { opacity: 0.6 } : undefined}>
+                  <td className="tnum">{e.ab}</td>
+                  <td className="fns">{Object.entries(e.werte || {}).map(([f, w]) => `${tt((AZK_FELDER[f] || {}).label || f)}: ${wertDe(f, w)}`).join(" · ")}</td>
+                  <td className="fns">{e.grund || "—"}</td><td>{e.akteur}</td><td className="tnum">{String(e.ts || "").slice(0, 10)}</td>
+                  <td>{e.zurueckgenommen
+                    ? <span className="wchip" title={`${e.zurueckgenommen.akteur} — ${e.zurueckgenommen.grund}`}>{tt("zurückgenommen")}</span>
+                    : <span className="wchip blue">{tt("gilt")}</span>}</td>
+                  <td className="no-print">{!e.zurueckgenommen && <button className="btn-ghost sm" title={tt("AZK-Einstellung zurücknehmen")} onClick={() => zurueck(e)}>⎌</button>}</td>
+                </tr>))}
+            </tbody></table></div>}</div>
+      </section>
+    </div>
+  );
+}
