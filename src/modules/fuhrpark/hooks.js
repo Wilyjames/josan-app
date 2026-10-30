@@ -106,10 +106,12 @@ export function useFuhrpark() {
 
 /** Verbrauch programmé (Auto & Bus) — repli du calcul quand aucun
  *  véhicule précis n'est choisi (Stepper ④ « le type suffit »). */
-export function useVerbrauchEinstellungen() {
+export function useVerbrauchEinstellungen({ enabled = true } = {}) {
+  // W1-k · 30.10.2026 : `enabled` pour le veilleur Unterkunft éteint (08-B2).
   const q = useQuery({
     queryKey: ["fuhrpark", "einstellungen"],
     queryFn: () => fuhrparkRepository.einstellungen(),
+    enabled: !!enabled,
   });
   return q.data || {};
 }
