@@ -35,14 +35,17 @@ function kette({ verzoegerung = 40, dauer = 100 } = {}) {
   let server = kopie(d.weeks[0]);
   let basis = kopie(server);
   let file = null;
+  const konflikte = [];   // was App.jsx an `setPlanKonflikte` gibt
   file = schreibFile({
     verzoegerung,
     schreiben: async (tag, w) => {
       await warte(dauer);
-      server = planZusammenfuehren(basis, w, server).ergebnis;
+      const f = planZusammenfuehren(basis, w, server);
+      server = f.ergebnis;
       basis = kopie(server);
       const u = antwortUmbasieren(tag, w, kopie(server), file);
       d = serverWocheUebernehmen(d, tag, u.ersetzt, u.woche);
+      konflikte.push(...f.konflikte, ...u.konflikte);
     },
   });
   const eingabe = (tagIdx, feld, wert) => {
@@ -53,7 +56,7 @@ function kette({ verzoegerung = 40, dauer = 100 } = {}) {
   };
   const kollege = (tagIdx, feld, wert) => { server = kopie(server); server.blocks[0].days[tagIdx][feld] = wert; };
   const lies = (w, tagIdx, feld) => w.blocks[0].days[tagIdx][feld];
-  return { eingabe, kollege, file, schirm: () => d.weeks[0], server: () => server, lies };
+  return { eingabe, kollege, file, konflikte, schirm: () => d.weeks[0], server: () => server, lies };
 }
 
 describe("K07.1 · schnell getippte Kasten-Felder gehen nicht verloren", () => {
@@ -96,6 +99,20 @@ describe("K07.1 · schnell getippte Kasten-Felder gehen nicht verloren", () => {
         .toEqual(["TEST-COCKPIT EIGEN-1", "TEST-COCKPIT EIGEN-2", "TEST-COCKPIT EIGEN-3"]);
       expect(k.lies(w, 2, "tp")).toBe("TEST-COCKPIT KOLLEGE");
     }
+    expect(k.konflikte).toEqual([]);
+  });
+  it("ändern Kollege und Einsatzleitung während der Speicherung DASSELBE Feld, kommt der Konflikt auf den Schirm (W2 ②, K3-Prüfer)", async () => {
+    const k = kette();
+    k.eingabe(0, "kunde", "TEST-COCKPIT EIGEN-1");    // Speicherung 40–140 ms
+    await warte(50);
+    k.kollege(0, "tp", "TEST-COCKPIT KOLLEGE");       // derselbe Treffpunkt …
+    await warte(10);
+    k.eingabe(0, "tp", "TEST-COCKPIT EIGEN-TP");       // … wartet hier bei mir
+    await k.file.fertig(TAG);
+    const tp = k.konflikte.filter((x) => /tp/.test(JSON.stringify(x.pfad)));
+    expect(tp.length).toBeGreaterThan(0);
+    expect(JSON.stringify(tp[0])).toContain("TEST-COCKPIT EIGEN-TP");
+    expect(JSON.stringify(tp[0])).toContain("TEST-COCKPIT KOLLEGE");
   });
 });
 
@@ -105,7 +122,7 @@ describe("K07.1 · Helfer", () => {
   it("ohne wartende Eingabe kommt die Antwort des Servers auf den Schirm (Fusion W2 ①)", () => {
     const antwort = kopie(w); antwort.blocks[0].days[1].tp = "TEST-COCKPIT KOLLEGE";
     const u = antwortUmbasieren(TAG, w, antwort, ohneOffen);
-    expect(u).toEqual({ woche: antwort, ersetzt: w });
+    expect(u).toEqual({ woche: antwort, ersetzt: w, konflikte: [] });
     expect(serverWocheUebernehmen({ weeks: [w] }, TAG, u.ersetzt, u.woche).weeks[0]).toBe(antwort);
   });
   it("eine wartende Eingabe wird auf die Antwort umbasiert und neu eingeplant", () => {
@@ -135,7 +152,8 @@ describe("K07.1 · der Wochenplan benutzt die Helfer", () => {
     const i = src.indexOf("const r=await planungRepository.writeWeekZusammengefuehrt(tag,w);");
     expect(i).toBeGreaterThan(0);
     const fenster = src.slice(i, i + 900);
-    expect(fenster).toContain("const u=antwortUmbasieren(tag,w,r.woche,saveT.current);setData(d=>serverWocheUebernehmen(d,tag,u.ersetzt,u.woche));");
+    expect(fenster).toContain("const u=r&&r.woche?antwortUmbasieren(tag,w,r.woche,saveT.current):null;if(u)setData(d=>serverWocheUebernehmen(d,tag,u.ersetzt,u.woche));");
+    expect(fenster).toContain("const kl=[...((r&&r.konflikte)||[]),...((u&&u.konflikte)||[])];setPlanKonflikte(kl.length?{tag,liste:kl}:null);");
     expect(fenster).not.toMatch(/weeks\[i\]=r\.woche/);
   });
 });

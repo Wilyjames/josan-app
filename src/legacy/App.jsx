@@ -2367,12 +2367,12 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // ① La semaine FUSIONNÉE redevient la vérité de l'écran. `setData` est
       //    un setter de `useState` : stable, donc sûr dans cette fermeture
       //    née au premier rendu.
-      if(r&&r.woche){const u=antwortUmbasieren(tag,w,r.woche,saveT.current);setData(d=>serverWocheUebernehmen(d,tag,u.ersetzt,u.woche));}
+      const u=r&&r.woche?antwortUmbasieren(tag,w,r.woche,saveT.current):null;if(u)setData(d=>serverWocheUebernehmen(d,tag,u.ersetzt,u.woche));
       //    K07.1 (Cockpit-Test 30.10.2026) : une saisie plus récente qui attend
       //    dans la file est REBASÉE sur la réponse (fusion à trois voies) et
       //    replanifiée — ni elle ni le collègue ne se perdent (planAntwortUebernehmen.js).
       // ② Ce que la fusion n'a PAS tranché va à l'écran, jamais au hasard.
-      setPlanKonflikte(r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null);
+      const kl=[...((r&&r.konflikte)||[]),...((u&&u.konflikte)||[])];setPlanKonflikte(kl.length?{tag,liste:kl}:null);   // K07.1 : les conflits du rebasage aussi (W2 ②)
       planHinweiseMelden(r&&r.hinweise,tag,toast);return r;},
     // S10, confirmation du 05.09 au soir : `schreiben` passe par le RÉSEAU, et
     // une requête lancée pendant `pagehide` meurt avec la page. Le NOTAIRE, lui,

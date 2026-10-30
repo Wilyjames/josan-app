@@ -22,15 +22,23 @@
 import { planZusammenfuehren } from "./planMerge.js";
 
 /** Ce que la réponse d'une écriture devient. `file` est la Schreibfile.
- *  Rend `{ woche, ersetzt }` : la semaine à mettre à l'écran à la place de
+ *  Rend `{ woche, ersetzt, konflikte }` : la semaine à mettre à l'écran à la place de
  *  `ersetzt` (l'objet que l'écran doit encore montrer pour qu'on la pose). */
 export function antwortUmbasieren(tag, gesendet, serverWoche, file) {
   const offen = file && file.offenerWert ? file.offenerWert(tag) : undefined;
-  if (!serverWoche || !offen || offen === gesendet) return { woche: serverWoche, ersetzt: gesendet };
-  const woche = planZusammenfuehren(gesendet, offen, serverWoche).ergebnis;
-  file.plane(tag, woche);
-  return { woche, ersetzt: offen };
+  if (!serverWoche || !offen || offen === gesendet) return { woche: serverWoche, ersetzt: gesendet, konflikte: [] };
+  const f = planZusammenfuehren(gesendet, offen, serverWoche);
+  file.plane(tag, f.ergebnis);
+  // K3-Prüfer (#36 6526145987) : un même champ changé des deux côtés, la
+  // fusion garde le serveur (`werteFusion`) — le conflit REMONTE à l'écran
+  // (W2 ②), jamais tranché en silence.
+  return { woche: f.ergebnis, ersetzt: offen, konflikte: f.konflikte || [] };
 }
+//  FENÊTRE RESTANTE, nommée (K3-Prüfer, même revue) : `updateWeek` planifie
+//  DANS un updater de `setData`, que React exécute au rendu. Si la réponse
+//  arrive pendant qu'un tel updater attend encore, `offenerWert` ne le voit
+//  pas ; il planifiera ensuite une semaine sans le collègue. Quelques
+//  millisecondes contre les centaines d'une écriture — non fermée ici.
 
 /** L'écran prend `woche` seulement s'il montre encore `ersetzt` ; sinon il
  *  garde ce qu'il montre (une saisie plus récente, déjà dans la file). */
