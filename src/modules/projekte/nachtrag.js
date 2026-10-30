@@ -137,31 +137,18 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
 // Deux listes de statuts pour le même objet finissent toujours par diverger.
 export const NACHTRAG_STATUS_WORT = {
   erfasst: "Erfasst", pruefung: "In Prüfung", eingereicht: "Eingereicht",
-  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgerechnet: "Abgerechnet",
-  storniert: "Storniert",
+  genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgerechnet: "Abgerechnet", storniert: "Storniert",   // K4 · G24 : storniert (Block am Dateiende)
 };
 /** Le chemin autorisé : on ne soumet pas au client ce que personne n'a relu,
  *  et on ne facture pas ce que le client n'a pas accepté. */
-// K4 · G24 (30.10.2026, Audit 25 #3) — DER RÜCKWEG « storniert ». Ein falsch
-// erfasster Nachtrag blieb für immer und pendelte zwischen erfasst und Prüfung.
-// Storniert wird nur, was der Kunde noch nicht hat (erfasst, Prüfung) ; ein
-// abgelehnter geht wie bisher erst zurück in die Prüfung. Mit Grund (befehle.metier.js), im Verlauf, sichtbar —
-// nichts wird gelöscht. Eingereicht geht erst zurück in die Prüfung ;
-// genehmigt und abgerechnet bleiben GF-Entscheid und Rechnung, unberührt.
 export const NACHTRAG_UEBERGANG = {
   erfasst: ["pruefung", "storniert"],
   pruefung: ["eingereicht", "erfasst", "storniert"],
   eingereicht: ["genehmigt", "abgelehnt", "pruefung"],
   genehmigt: ["abgerechnet"],
   abgelehnt: ["pruefung"],   // un refus se retravaille, il ne s'efface pas (storno : erst über die Prüfung)
-  abgerechnet: [],
-  storniert: [],
+  abgerechnet: [], storniert: [],
 };
-/** K4 · G24 — die Status, in denen Betrag, Menge und Betreff noch geändert
- *  werden dürfen : was der Kunde noch nicht gesehen hat. */
-export const NACHTRAG_AENDERBAR = ["erfasst", "pruefung"];
-/** Status, die weder Erlös noch offene Forderung sind. */
-const NICHT_OFFEN = ["abgelehnt", "storniert"];
 
 /** null = le pas est permis, sinon le refus. */
 export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
@@ -315,3 +302,17 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
       + (offenCt ? `, ${euro(R2(offenCt / 100))} noch offen` : "")
       + (liegenGeblieben.length ? ` — ${liegenGeblieben.length} liegen seit über ${altAbTagen} Tagen` : "") };
 }
+
+// K4 · G24 (30.10.2026, Audit 25 #3) — DER RÜCKWEG « storniert ». Ein falsch
+// erfasster Nachtrag blieb für immer und pendelte zwischen erfasst und Prüfung.
+// Storniert wird nur, was der Kunde noch nicht hat (erfasst, Prüfung) ; ein
+// abgelehnter geht wie bisher erst zurück in die Prüfung. Mit Grund (befehle.metier.js), im Verlauf, sichtbar —
+// nichts wird gelöscht. Eingereicht geht erst zurück in die Prüfung ;
+// genehmigt und abgerechnet bleiben GF-Entscheid und Rechnung, unberührt.
+// FEHLER 14 (K3-PRÜFER-G 6525197971) : dieser Block steht am Dateiende, damit die
+// zitierten Zeilen (kontrollen.mjs, nachtragStatus → :160) nicht wandern.
+/** K4 · G24 — die Status, in denen Betrag, Menge und Betreff noch geändert
+ *  werden dürfen : was der Kunde noch nicht gesehen hat. */
+export const NACHTRAG_AENDERBAR = ["erfasst", "pruefung"];
+/** Status, die weder Erlös noch offene Forderung sind. */
+const NICHT_OFFEN = ["abgelehnt", "storniert"];

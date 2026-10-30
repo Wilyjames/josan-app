@@ -20800,7 +20800,7 @@
     "anker": [
      "pm-projekt-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:657 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.aendern : ansicht « projekte », chemin « Projekte › fiche du projet › Soll, Budget, Preise »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-bearbeiten"
@@ -20876,7 +20876,7 @@
     "anker": [
      "pm-projekt-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:485 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-anlegen"
@@ -28081,7 +28081,7 @@
     "anker": [
      "pm-projekt-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:698 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:723 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.loeschen : ansicht « projekte », chemin « Projekte › fiche du projet › Projekt löschen »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-loeschen"

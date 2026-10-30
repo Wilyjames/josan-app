@@ -54,7 +54,7 @@ describe("G27 · die Fristerinnerung hat einen Aufrufer", () => {
   it("eine fällige Aufgabe : der erste Tour sendet, die Glocke geht an den Träger", async () => {
     const t = await faellig();
     const tor = waechterTor();
-    const r = await erinnerung.fristErinnerungTour({ tor, todos: await offeneTodos(), gelesen: true, now: JETZT });
+    const r = await erinnerung.fristErinnerungTour({ tor, todos: await offeneTodos(), gelesen: true, geste: true, now: JETZT });
     expect(r).toBe(true);
     expect(await glocken(t)).toHaveLength(1);
     expect((await todoRepository.erinnerungsBuch())[t.id]).toBe("2026-09-29");
@@ -80,17 +80,17 @@ describe("G27 · genau einmal", () => {
     const tuer = vi.spyOn(todoRepository, "aufgabeErinnerungenSenden");
     const todos = await offeneTodos();
     await Promise.all([1, 2, 3].map(() =>
-      erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, now: JETZT })));
-    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, now: JETZT });
+      erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, geste: true, now: JETZT })));
+    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, geste: true, now: JETZT });
     expect(tuer).toHaveBeenCalledTimes(1);
   });
 
   it("ein zweites Mounten am selben Tag (neue Tür) : keine zweite Glocke, keine zweite Zeile", async () => {
     const t = await faellig();
     const todos = await offeneTodos();
-    await erinnerung.fristErinnerungTour({ tor: waechterTor(), todos, gelesen: true, now: JETZT });
+    await erinnerung.fristErinnerungTour({ tor: waechterTor(), todos, gelesen: true, geste: true, now: JETZT });
     const sende = vi.spyOn(notificationsRepository, "sende");
-    await erinnerung.fristErinnerungTour({ tor: waechterTor(), todos, gelesen: true, now: JETZT });
+    await erinnerung.fristErinnerungTour({ tor: waechterTor(), todos, gelesen: true, geste: true, now: JETZT });
     expect(sende).not.toHaveBeenCalled();
     expect(await glocken(t)).toHaveLength(1);
     expect(await spuren(t.id)).toHaveLength(1);
@@ -100,8 +100,8 @@ describe("G27 · genau einmal", () => {
     const t = await faellig();
     const todos = await offeneTodos();
     const tor = waechterTor();
-    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, now: JETZT });
-    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, now: new Date("2026-09-30T09:00:00.000Z") });
+    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, geste: true, now: JETZT });
+    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, geste: true, now: new Date("2026-09-30T09:00:00.000Z") });
     expect((await todoRepository.erinnerungsBuch())[t.id]).toBe("2026-09-30");
     expect(await glocken(t)).toHaveLength(1);
   });
@@ -111,8 +111,8 @@ describe("G27 · der Wächter schreibt nichts ohne Anlass", () => {
   it("Quelle nicht gelesen oder nichts fällig : kein Aufruf der Tür", async () => {
     const tuer = vi.spyOn(todoRepository, "aufgabeErinnerungenSenden");
     const tor = waechterTor();
-    expect(await erinnerung.fristErinnerungTour({ tor, todos: [], gelesen: false, now: JETZT })).toBe(false);
-    expect(await erinnerung.fristErinnerungTour({ tor, todos: [], gelesen: true, now: JETZT })).toBe(false);
+    expect(await erinnerung.fristErinnerungTour({ tor, todos: [], gelesen: false, geste: true, now: JETZT })).toBe(false);
+    expect(await erinnerung.fristErinnerungTour({ tor, todos: [], gelesen: true, geste: true, now: JETZT })).toBe(false);
     expect(tuer).not.toHaveBeenCalled();
   });
 
@@ -123,9 +123,45 @@ describe("G27 · der Wächter schreibt nichts ohne Anlass", () => {
     const tuer = vi.spyOn(todoRepository, "aufgabeErinnerungenSenden")
       .mockRejectedValue(new Error("Keine Schreibrechte für Aufgaben & Berichte"));
     const tor = waechterTor();
-    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, now: JETZT });
-    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, now: JETZT });
+    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, geste: true, now: JETZT });
+    await erinnerung.fristErinnerungTour({ tor, todos, gelesen: true, geste: true, now: JETZT });
     expect(tuer).toHaveBeenCalledTimes(1);
     expect(sende).not.toHaveBeenCalled();
+  });
+});
+
+// FEHLER 14 (K3-PRÜFER-G 6525197971) — kein Schreiben ohne Geste beim Start.
+describe("FEHLER 14 · ohne Geste schreibt der Start nichts", () => {
+  it("fällige Aufgabe, Quelle gelesen, aber noch keine Geste : kein Aufruf der Tür, keine Glocke", async () => {
+    const t = await faellig();
+    const tuer = vi.spyOn(todoRepository, "aufgabeErinnerungenSenden");
+    const todos = await offeneTodos();
+    expect(await erinnerung.fristErinnerungTour({ tor: waechterTor(), todos, gelesen: true, geste: false, now: JETZT })).toBe(false);
+    expect(await erinnerung.fristErinnerungTour({ tor: waechterTor(), todos, gelesen: true, now: JETZT })).toBe(false);
+    expect(tuer).not.toHaveBeenCalled();
+    expect(await glocken(t)).toHaveLength(0);
+    expect(await spuren(t.id)).toHaveLength(0);
+  });
+
+  it("die Geste zählt nur echt und im Inhalt ; danach gibt sie den Tour frei, einmal", () => {
+    const main = { closest: (s) => (s === "main.main" ? main : null) };
+    const menue = { closest: () => null };
+    let frei = 0;
+    const weg = erinnerung.aufErsteGeste(() => { frei++; });
+    expect(erinnerung.fristErinnerungGeste({ isTrusted: false, target: main })).toBe(false);
+    expect(erinnerung.fristErinnerungGeste({ isTrusted: true, target: menue })).toBe(false);
+    expect(frei).toBe(0);
+    expect(erinnerung.fristErinnerungGeste({ isTrusted: true, target: main })).toBe(true);
+    expect(erinnerung.fristErinnerungGeste({ isTrusted: true, target: main })).toBe(true);
+    expect(frei).toBe(1);
+    weg();
+    let spaeter = 0; erinnerung.aufErsteGeste(() => { spaeter++; });
+    expect(spaeter, "nach der Geste sofort frei").toBe(1);
+  });
+
+  it("der KoordinationWaechter gibt die Geste an den Tour weiter", () => {
+    const src = readFileSync(new URL("../../modules/koordination/components/KoordinationWaechter.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/aufErsteGeste\(\(\) => setGeste\(true\)\)/);
+    expect(src).toMatch(/fristErinnerungTour\(\{[^}]*\bgeste\b[^}]*\}\)/);
   });
 });

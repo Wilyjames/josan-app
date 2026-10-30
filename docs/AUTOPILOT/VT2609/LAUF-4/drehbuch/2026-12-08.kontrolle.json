@@ -1091,14 +1091,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Kollision: state:aufgabenerinnerung",
+    "motif": "Kollision: {key}",
     "quelle": "src/supabase.js:386",
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: state:aufgabenerinnerung",
+      "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/todo/repository.js:166"
+      "lacune": "aucune écriture de magasin lue dans src/modules/todo/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -1118,13 +1118,13 @@
      "zeile": "src/modules/todo/repository.js:166",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
-     "motif": "Kollision: state:aufgabenerinnerung",
+     "motif": "Kollision: {key}",
      "quelle": "src/supabase.js:386",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
-      "motif": "Kollision: state:aufgabenerinnerung",
-      "clefQuelle": "src/modules/todo/repository.js:166"
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/todo/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le registre porte l'écriture de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
     }

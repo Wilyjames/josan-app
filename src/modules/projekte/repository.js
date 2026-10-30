@@ -314,13 +314,6 @@ const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 const DOPPELKLICK_MS = 10000;
 const frischGeschrieben = (iso) => Date.now() - Date.parse(iso || "") < DOPPELKLICK_MS;
 
-/** K4 · G24 / Audit 25 #11 — ein Nachtrag fordert ein : weder Betrag noch
- *  Menge sind negativ (eine Gutschrift ist kein Nachtrag). */
-function nachtragPlausibel({ menge, betrag } = {}) {
-  if (betrag != null && betrag !== "" && (+betrag || 0) < 0) throw new Error("Der Betrag eines Nachtrags ist nicht negativ");
-  if (menge != null && menge !== "" && (+menge || 0) < 0) throw new Error("Die Menge eines Nachtrags ist nicht negativ");
-}
-
 const _projekteRepositoryRoh = {
   // ---------- Projekte ----------
   async liste() { return await sGet(PROJEKTE_KEY, []); },
@@ -605,8 +598,7 @@ const _projekteRepositoryRoh = {
   async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
     betrag = 0, begruendung = "", dateien = [] }, akteur) {
     if (!projektId) throw new Error("Projekt fehlt");
-    if (!clean(betreff)) throw new Error("Betreff angeben");
-    nachtragPlausibel({ menge, betrag });   // K4 · G24 / Audit 25 #11
+    if (!clean(betreff)) throw new Error("Betreff angeben"); nachtragPlausibel({ menge, betrag });   // K4 · G24 / Audit 25 #11
     let neu = null;
     let schon = null;
     await sSeriell(NACHTRAG_KEY, async () => {
@@ -753,3 +745,11 @@ const _projekteRepositoryRoh = {
 // libres : la Dokumentation et la statistique les consultent.
 export const projekteRepository = mitWache(_projekteRepositoryRoh, torWache("projekte"), { nurLesen: ["liste", "kataloge", "nachtraege"] });
 
+// FEHLER 14 (K3-PRÜFER-G 6525197971) : am Dateiende (Funktionsdeklaration, gehoben),
+// damit die vom Gate Sweep zitierten Zeilen davor nicht wandern.
+/** K4 · G24 / Audit 25 #11 — ein Nachtrag fordert ein : weder Betrag noch
+ *  Menge sind negativ (eine Gutschrift ist kein Nachtrag). */
+function nachtragPlausibel({ menge, betrag } = {}) {
+  if (betrag != null && betrag !== "" && (+betrag || 0) < 0) throw new Error("Der Betrag eines Nachtrags ist nicht negativ");
+  if (menge != null && menge !== "" && (+menge || 0) < 0) throw new Error("Die Menge eines Nachtrags ist nicht negativ");
+}

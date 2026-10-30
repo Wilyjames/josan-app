@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T06:40:10.362Z",
+ "erzeugtAm": "2026-10-30T18:53:14.666Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,16 +24,16 @@
   ]
  },
  "summe": {
-  "liens": 3153,
+  "liens": 3158,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7411,
   "gestesPorteurs": 5497,
   "liensOuverts": 3153,
   "liensFermes": 0,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 531,
+  "liensSansGeste": 5,
+  "portesSansGeste": 1,
+  "portesEcriture": 532,
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13475,
@@ -89340,7 +89340,46 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "projekteRepository.nachtragAendern",
+   "modul": "projekte",
+   "datei": "src/modules/projekte/repository.js",
+   "zeile": 641,
+   "profile": [
+    "master",
+    "gf",
+    "statistiker",
+    "projektmanager"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+     "zeile": 438,
+     "ecran": "ProjekteBereich",
+     "ansichten": [
+      "projekte"
+     ],
+     "ancres": [
+      "chefin-nachtrag",
+      "machbarkeit.tor",
+      "pm-baustellen-uebernehmen",
+      "pm-projekt-anlegen",
+      "pm-projekt-bearbeiten",
+      "pm-projekt-loeschen"
+     ],
+     "durch": "src/lib/befehle.metier.js#nachtragAendern"
+    }
+   ],
+   "liens": [
+    "projekteRepository.nachtragAendern>kv:state:eventlog",
+    "projekteRepository.nachtragAendern>kv:state:nachtraege",
+    "projekteRepository.nachtragAendern>lokal:verlauf:offen",
+    "projekteRepository.nachtragAendern>tabelle:event_log",
+    "projekteRepository.nachtragAendern>tabelle:papierkorb"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -91273,6 +91312,8 @@
     "projekteRepository.katalogSetzen>tabelle:papierkorb",
     "projekteRepository.loeschen>tabelle:event_log",
     "projekteRepository.loeschen>tabelle:papierkorb",
+    "projekteRepository.nachtragAendern>tabelle:event_log",
+    "projekteRepository.nachtragAendern>tabelle:papierkorb",
     "projekteRepository.nachtragErfassen>tabelle:event_log",
     "projekteRepository.nachtragErfassen>tabelle:papierkorb",
     "projekteRepository.nachtragStatus>tabelle:event_log",
@@ -92313,6 +92354,8 @@
     "projekteRepository.katalogSetzen>tabelle:papierkorb",
     "projekteRepository.loeschen>tabelle:event_log",
     "projekteRepository.loeschen>tabelle:papierkorb",
+    "projekteRepository.nachtragAendern>tabelle:event_log",
+    "projekteRepository.nachtragAendern>tabelle:papierkorb",
     "projekteRepository.nachtragErfassen>tabelle:event_log",
     "projekteRepository.nachtragErfassen>tabelle:papierkorb",
     "projekteRepository.nachtragStatus>tabelle:event_log",

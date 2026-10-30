@@ -40,7 +40,7 @@ import { eskalationsFaelligeAufgaben, aufgabePoseur, AUFGABE_ESKALATION_STUNDEN,
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_PRAEFIX,
   AUFGABE_ESKALATION_TYP } from "../../notifications/ereignisse.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung, waechterTor } from "../../notifications/waechterTor.js";
-import { fristErinnerungTour, msBisMorgen } from "../../todo/erinnerungsWaechter.js";
+import { fristErinnerungTour, msBisMorgen, aufErsteGeste } from "../../todo/erinnerungsWaechter.js";
 
 export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUNDEN }) {
   const ko = useKoordination();
@@ -121,14 +121,16 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
   // Mounten am selben Tag stumm (todo/erinnerungsWaechter.js).
   const [erinnerungTor] = useState(() => waechterTor());
   const [erinnerungTag, setErinnerungTag] = useState(() => Date.now());
+  const [geste, setGeste] = useState(false);   // FEHLER 14 : erst nach der ersten echten Geste im Inhalt
+  useEffect(() => aufErsteGeste(() => setGeste(true)), []);
   useEffect(() => {
     const h = setTimeout(() => setErinnerungTag(Date.now()), msBisMorgen(new Date()));
     return () => clearTimeout(h);
   }, [erinnerungTag]);
   useEffect(() => {
-    fristErinnerungTour({ tor: erinnerungTor, todos: ko.todos, gelesen: ko.gelesen, now: new Date() })
+    fristErinnerungTour({ tor: erinnerungTor, todos: ko.todos, gelesen: ko.gelesen, geste, now: new Date() })
       .catch((e) => console.warn("[koordination] fristerinnerung", e));
-  }, [ko.todos, ko.gelesen, erinnerungTag, erinnerungTor]);
+  }, [ko.todos, ko.gelesen, erinnerungTag, erinnerungTor, geste]);
 
   return null;
 }

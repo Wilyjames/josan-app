@@ -42,8 +42,8 @@ const OHNE_RECHT = /Keine Schreibrechte für Aufgaben/;
 
 /** Ein Tour des Wächters. `tor` = die Wächter-Tür des Mountens
  *  (`useRef(waechterTor())`). Rendet `true`, wenn die Tür gerufen wurde. */
-export async function fristErinnerungTour({ tor, todos, gelesen, now = new Date() }) {
-  if (!gelesen || !tor) return false;
+export async function fristErinnerungTour({ tor, todos, gelesen, geste, now = new Date() }) {
+  if (!gelesen || !tor || !geste) return false;   // FEHLER 14 : ohne Geste schreibt der Start nichts (s. u.)
   const signatur = fristErinnerungSignatur(todos, now);
   if (!signatur) return false;
   return tor.lauf(signatur, async () => {
@@ -63,4 +63,35 @@ export async function fristErinnerungTour({ tor, todos, gelesen, now = new Date(
 export function msBisMorgen(now = new Date()) {
   const morgen = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
   return Math.min(Math.max(morgen.getTime() - now.getTime(), 1000), 2147483000);
+}
+
+// FEHLER 14 (K3-PRÜFER-G #36 6525197971) — KEIN SCHREIBEN OHNE GESTE BEIM START.
+// Der Tour schrieb beim Mounten (glocke_senden, state:aufgabenerinnerung,
+// Verlauf), bevor jemand etwas tat. Wie der Geo-Cache (lib/geo.js, R3.5.5)
+// wartet er jetzt auf die erste echte Geste im Inhalt (`main.main`, nicht das
+// Menü ; pointerdown/keydown, isTrusted). Danach gilt sie für die Seitenladung.
+let gesteGesehen = false; const gesteHoerer = new Set();
+/** Der Horcher der Geste. Rendet `true`, wenn diese Geste zählt. */
+export function fristErinnerungGeste(ev) {
+  const t = ev && ev.target;
+  if (!ev || ev.isTrusted === false || !(t && t.closest && t.closest("main.main"))) return false;
+  if (!gesteGesehen) {
+    gesteGesehen = true;
+    if (typeof document !== "undefined" && document.removeEventListener) {
+      document.removeEventListener("pointerdown", fristErinnerungGeste, true);
+      document.removeEventListener("keydown", fristErinnerungGeste, true);
+    }
+    const l = [...gesteHoerer]; gesteHoerer.clear(); for (const f of l) f();
+  }
+  return true;
+}
+/** `f` läuft bei der ersten Geste (sofort, wenn sie schon war). Rendet das Abmelden. */
+export function aufErsteGeste(f) {
+  if (gesteGesehen) { f(); return () => {}; }
+  if (!gesteHoerer.size && typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("pointerdown", fristErinnerungGeste, true);
+    document.addEventListener("keydown", fristErinnerungGeste, true);
+  }
+  gesteHoerer.add(f);
+  return () => { gesteHoerer.delete(f); };
 }
