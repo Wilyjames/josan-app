@@ -502,7 +502,7 @@ import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbe
 //  `ZEITBEFUND_KEY` est la clé du sidecar — sans lui passé en `zusatz`, la
 //  carte ne lit QUE la proposition, et l'écart d'un euro reste invisible.
 // ============================================================
-import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js";import { maStundenTeilen, wocheImZeitraum } from "../modules/zeitbefund/maStundenZeitraum.js";import { stundenkontoGutschrift, abwesenheitsTage } from "../modules/lohn/stundenkontoGutschrift.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
+import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js";import { maStundenTeilen, wocheImZeitraum } from "../modules/zeitbefund/maStundenZeitraum.js";import { stundenkontoGutschrift, abwesenheitsTage } from "../modules/lohn/stundenkontoGutschrift.js";import { MA_IST_NICHT_ERFASST } from "../modules/zeitbefund/maIstAnzeige.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
 import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // `ungeseheneAbrechnungen` n'est PAS importée ici : la liste nommée est lue par
 // la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
@@ -21092,7 +21092,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                 return(<div className="mc-ln no-print" data-testid="mc-ln-ist">
                   <span className="fns" style={{fontWeight:800}}>{tt("🕒 Ist:")}</span>
                   {rec?<span className="fns">{rec.von}–{rec.bis} · {rec.st==="ok"?<span style={{color:C.green,fontWeight:800}}>{tt("bestätigt")}</span>:rec.st==="abgelehnt"?<span style={{color:C.red}}>{tt("abgelehnt")}</span>:tt("wird geprüft")}</span>
-                    :<span className="fns">{tt("wie geplant")}</span>}{zbAb&&<span className="wchip amber" data-anker="ma-ist-abgerechnet" title={(zbAb.label||zbAb.kategorie||"")+(zbAb.text?" — "+zbAb.text:"")}>{tt("Stunden vom Lohn-Manager abgerechnet")}: {fmtH(zbAb.minuten)} h</span>}
+                    :<span className="fns">{tt(MA_IST_NICHT_ERFASST)}</span>}{zbAb&&<span className="wchip amber" data-anker="ma-ist-abgerechnet" title={(zbAb.label||zbAb.kategorie||"")+(zbAb.text?" — "+zbAb.text:"")}>{tt("Stunden vom Lohn-Manager abgerechnet")}: {fmtH(zbAb.minuten)} h</span>}
                   {abwIst&&<span className={"wchip "+(abwIst.art==="gleich"?"green":"amber")}
                     title={`${tt("Differenz")}: ${tt("Ist")} / ${tt("geplant")}`}>{tt("Differenz")} {abwIst.text}</span>}
                   {/* n°303 : la saisie des Ist-Zeiten est une DÉCLARATION de
