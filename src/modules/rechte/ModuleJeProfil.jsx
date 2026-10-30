@@ -12,39 +12,24 @@ import { useEffect, useMemo, useState } from "react";
 import { DROLE_LABEL, DROLE_ORDER } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
-import { rechteSetzen, rollenMitRecht } from "../../lib/rechte.js";
-import { modulListe, modusVon, modulAenderungen, modiFuer, MODUS_LABEL } from "../../lib/rechteModule.js";
-import { rechteKatalog } from "../../lib/rechteKatalog.js";
+import { rechteSetzen } from "../../lib/rechte.js";
+import { modulListe, modusVon, modiFuer, MODUS_LABEL, rechteVonRolle, vorschauBerechnen } from "../../lib/rechteModule.js";
 
 // Les 16 rôles du serveur : master = Administrator (tout, verrouillé), + mitarbeiter.
+// eslint-disable-next-line react-refresh/only-export-components -- la liste des 16 rôles, lue par le banc w4-rechte-matrix-16-rollen
 export const MODUL_ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];
 const rolleLabel = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : DROLE_LABEL[r] || r);
 
-/** Les droits du rôle, lus dans la table vivante (Set de permissions). */
-export function rechteVonRolle(drole) {
-  const s = new Set();
-  for (const e of rechteKatalog()) if (rollenMitRecht(e.recht).includes(drole)) s.add(e.recht);
-  return s;
-}
-
-/** La Vorschau : les choix en attente appliqués l'un après l'autre. */
-export function vorschauBerechnen(drole, wahl, hat) {
-  let stand = new Set(hat); const aenderungen = [], hinweise = [];
-  for (const [ansicht, ziel] of Object.entries(wahl)) {
-    if (modusVon(ansicht, stand) === ziel) continue;
-    const r = modulAenderungen(drole, ansicht, ziel, stand);
-    aenderungen.push(...r.aenderungen); hinweise.push(...r.hinweise); stand = r.danach;
-  }
-  return { aenderungen, hinweise, danach: stand };
-}
-
 export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) => s, darf = true, rolleStart = "teamleiter" }) {
   const [rolle, setRolle] = useState(rolleStart);
-  const [wahl, setWahl] = useState({});
+  // K4-RECHTE-SCHIRM : la sélection en attente appartient à UN profil. Remise à zéro par un effet,
+  // elle valait un rendu de trop pour le profil suivant (Vorschau et erreur d'un autre profil).
+  const [wahlStand, setWahlStand] = useState({ rolle: rolleStart, w: {} });
+  const wahl = wahlStand.rolle === rolle ? wahlStand.w : {};
+  const setWahl = (f) => setWahlStand((s) => ({ rolle, w: typeof f === "function" ? f(s.rolle === rolle ? s.w : {}) : f }));
   const [laeuft, setLaeuft] = useState(false);
   const [, setStand] = useState(0);
   useEffect(() => rechteAbonnieren(() => setStand((n) => n + 1)), []);
-  useEffect(() => setWahl({}), [rolle]);
 
   const live = !!rechteTabelle();
   const admin = rolle === "master";
