@@ -2625,7 +2625,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -2714,7 +2714,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3218,7 +3218,7 @@
     "anker": [
      "kraftstoff.doppelbelege"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:70 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.doppelbelegFreigeben : ansicht « fuel », chemin « Kraftstoff › Leitstand › « Tankbeleg(e) als doppelt abgewiesen » › Zweitbeleg freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:72 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.doppelbelegFreigeben : ansicht « fuel », chemin « Kraftstoff › Leitstand › « Tankbeleg(e) als doppelt abgewiesen » › Zweitbeleg freigeben »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
@@ -3294,7 +3294,7 @@
     "anker": [
      "kraftstoff.doppelbelege"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:70 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.doppelVersuchVerwerfen : ansicht « fuel », chemin « Kraftstoff › Leitstand › « Tankbeleg(e) als doppelt abgewiesen » › Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:72 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.doppelVersuchVerwerfen : ansicht « fuel », chemin « Kraftstoff › Leitstand › « Tankbeleg(e) als doppelt abgewiesen » › Verwerfen »"
    },
    "nach": [
     "2026-12-03|master|rechte-entzug|kraftstoff|kraftstoff#kontrolle"
@@ -7925,7 +7925,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -7996,7 +7996,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:470 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:471 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
