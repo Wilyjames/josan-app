@@ -28,7 +28,7 @@ import { matrixZelle, stundenlohnAbweichungen } from "../stundensatz.js";
 const heute = () => heuteIso();
 
 /** Die Konditionen aus DEMSELBEN Store wie der Editor „Stundenlöhne“. */
-export function useStundenlohnKonditionen() {
+function useStundenlohnKonditionen() {
   const q = useQuery({ queryKey: LOHN_KONDITIONEN_QK, queryFn: () => lohnRepository.konditionen() });
   return Array.isArray(q.data) ? q.data : (konditionenAngewandt() || []);
 }

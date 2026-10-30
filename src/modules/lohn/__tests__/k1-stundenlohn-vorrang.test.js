@@ -137,4 +137,9 @@ describe("⑤ die Matrix zeigt den Satz nach dem Speichern, ohne Neuladen", () =
     expect(tabelle).toContain("<StundensatzAbweichungen sd={sd} />");
     expect(tabelle).not.toContain("satzText(L[f]");
   });
+  it("Lohn-Monat : die Herkunft unter dem Betrag liest den Satz DES TAGES, nicht die alte Matrix", () => {
+    const LB = lies("../components/LohnBereich.jsx");
+    expect(LB).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion, r.date);");
+    expect(LB).not.toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion);");
+  });
 });
