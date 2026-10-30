@@ -55,7 +55,7 @@ export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehme
       {leer && <p className="lnp-hinweis" role="status">{tt(KORREKTUR_OHNE_MANGEL)}</p>}
       <div className="lnp-akt">
         <button type="button" className="btn-ghost" data-anker="ln-postfach.korrektur-senden"
-          disabled={laeuft || leer} onClick={() => onKorrektur(grund.trim())}>
+          disabled={laeuft || leer} title={leer ? tt(KORREKTUR_OHNE_MANGEL) : ""} onClick={() => onKorrektur(grund.trim())}>
           ✎ {tt("Korrektur anfordern")}
         </button>
         <button type="button" className="btn-ghost" data-anker="ln-postfach.pruef-abbrechen"
