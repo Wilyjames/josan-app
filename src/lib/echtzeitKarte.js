@@ -31,7 +31,7 @@ export const ECHTZEIT_KARTE = {
   "state:auditmappen": [["auditmappen"]],
   "state:aufgabenerinnerung": [["ketten"],["koordination"]],
   "state:aufgabenerinnerung-zurueck": [["ketten"],["koordination"]],
-  "state:azkkorrektur": [["nachweis"]],
+  "state:azkkorrektur": [["lohn"],["nachweis"]],
   "state:bareme": [["einsatzsteuerung"],["sonstige_antraege"]],
   "state:baustellenfotos": [["anschlaege"],["dateien"],["datencenter"]],
   "state:baustellenfotos_papierkorb": [["anschlaege"],["dateien"],["datencenter"]],
