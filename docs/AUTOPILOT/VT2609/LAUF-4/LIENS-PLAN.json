@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T19:36:19.574Z",
+ "erzeugtAm": "2026-10-30T21:04:53.210Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -1396,6 +1396,34 @@
      ]
     },
     {
+     "id": "2026-11-26|gf|ohne-r2|bueroRepository.monatPruefen#kontrolle",
+     "tor": "bueroRepository.monatPruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.monatPruefen>kv:state:buero",
+      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
+      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
+      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.monatPruefen>tabelle:event_log",
+      "lien:bueroRepository.monatPruefen>tabelle:notifications",
+      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|ohne-r2|bueroRepository.pruefen#kontrolle",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|gf|ohne-r2|sonstigeAntraegeRepository.antragBearbeiten#kontrolle",
      "tor": "sonstigeAntraegeRepository.antragBearbeiten",
      "akteur": "gf",
@@ -1407,6 +1435,34 @@
       "lien:sonstigeAntraegeRepository.antragBearbeiten>tabelle:event_log",
       "lien:sonstigeAntraegeRepository.antragBearbeiten>tabelle:notifications",
       "lien:sonstigeAntraegeRepository.antragBearbeiten>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle",
+     "tor": "bueroRepository.monatPruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.monatPruefen>kv:state:buero",
+      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
+      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
+      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.monatPruefen>tabelle:event_log",
+      "lien:bueroRepository.monatPruefen>tabelle:notifications",
+      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -1681,20 +1737,6 @@
      ]
     },
     {
-     "id": "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle",
-     "tor": "bueroRepository.monatPruefen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:bueroRepository.monatPruefen>kv:state:buero",
-      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
-      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
-      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.monatPruefen>tabelle:event_log",
-      "lien:bueroRepository.monatPruefen>tabelle:notifications",
-      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle",
      "tor": "bueroRepository.monatSchliessen",
      "akteur": "gf",
@@ -1706,20 +1748,6 @@
       "lien:bueroRepository.monatSchliessen>tabelle:event_log",
       "lien:bueroRepository.monatSchliessen>tabelle:notifications",
       "lien:bueroRepository.monatSchliessen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|gf|veraltet|bueroRepository.pruefen#kontrolle",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -3695,34 +3723,6 @@
      ]
     },
     {
-     "id": "2026-11-26|lohn|ohne-r2|bueroRepository.monatPruefen#kontrolle",
-     "tor": "bueroRepository.monatPruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.monatPruefen>kv:state:buero",
-      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
-      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
-      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.monatPruefen>tabelle:event_log",
-      "lien:bueroRepository.monatPruefen>tabelle:notifications",
-      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|ohne-r2|bueroRepository.pruefen#kontrolle",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-11-26|lohn|ohne-r2|lohnExportRepository.hinterlegen#kontrolle",
      "tor": "lohnExportRepository.hinterlegen",
      "akteur": "lohn",
@@ -3837,20 +3837,6 @@
      ]
     },
     {
-     "id": "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle",
-     "tor": "bueroRepository.monatPruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.monatPruefen>kv:state:buero",
-      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
-      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
-      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.monatPruefen>tabelle:event_log",
-      "lien:bueroRepository.monatPruefen>tabelle:notifications",
-      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-11-26|lohn|passage|bueroRepository.monatSchliessen#kontrolle",
      "tor": "bueroRepository.monatSchliessen",
      "akteur": "lohn",
@@ -3862,20 +3848,6 @@
       "lien:bueroRepository.monatSchliessen>tabelle:event_log",
       "lien:bueroRepository.monatSchliessen>tabelle:notifications",
       "lien:bueroRepository.monatSchliessen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -4162,6 +4134,34 @@
       "lien:bueroRepository.konditionSetzen>lokal:verlauf:offen",
       "lien:bueroRepository.konditionSetzen>tabelle:event_log",
       "lien:bueroRepository.konditionSetzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
+     "tor": "bueroRepository.monatPruefen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:bueroRepository.monatPruefen>kv:state:buero",
+      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
+      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
+      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.monatPruefen>tabelle:event_log",
+      "lien:bueroRepository.monatPruefen>tabelle:notifications",
+      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|veraltet|bueroRepository.pruefen#kontrolle",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -9442,6 +9442,70 @@
      ]
     },
     {
+     "id": "2026-11-26|gf|buero-pruefen|M01#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|buero-pruefen|M03#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|buero-pruefen|M05#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|buero-pruefen|M10#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|gf|vorschuss-entscheiden|M01#v3",
      "tor": "sonstigeAntraegeRepository.antragBearbeiten",
      "akteur": "gf",
@@ -9843,70 +9907,6 @@
       "lien:bueroRepository.eintragen>lokal:verlauf:offen",
       "lien:bueroRepository.eintragen>tabelle:event_log",
       "lien:bueroRepository.eintragen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|buero-pruefen|M01#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|buero-pruefen|M03#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|buero-pruefen|M05#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-26|lohn|buero-pruefen|M10#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -52933,6 +52933,34 @@
      ]
     },
     {
+     "id": "2026-12-03|gf|monat-zu|bueroRepository.monatPruefen#kontrolle",
+     "tor": "bueroRepository.monatPruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.monatPruefen>kv:state:buero",
+      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
+      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
+      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.monatPruefen>tabelle:event_log",
+      "lien:bueroRepository.monatPruefen>tabelle:notifications",
+      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-03|gf|monat-zu|materialRepository.bewegungenLeeren#kontrolle",
      "tor": "materialRepository.bewegungenLeeren",
      "akteur": "gf",
@@ -54045,20 +54073,6 @@
      ]
     },
     {
-     "id": "2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle",
-     "tor": "bueroRepository.monatPruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.monatPruefen>kv:state:buero",
-      "lien:bueroRepository.monatPruefen>kv:state:eventlog",
-      "lien:bueroRepository.monatPruefen>kv:state:notifv2",
-      "lien:bueroRepository.monatPruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.monatPruefen>tabelle:event_log",
-      "lien:bueroRepository.monatPruefen>tabelle:notifications",
-      "lien:bueroRepository.monatPruefen>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-12-03|lohn|monat-zu|bueroRepository.monatSchliessen#kontrolle",
      "tor": "bueroRepository.monatSchliessen",
      "akteur": "lohn",
@@ -54070,20 +54084,6 @@
       "lien:bueroRepository.monatSchliessen>tabelle:event_log",
       "lien:bueroRepository.monatSchliessen>tabelle:notifications",
       "lien:bueroRepository.monatSchliessen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -94365,10 +94365,10 @@
    "2026-11-26|qm|falscher-akteur|bueroRepository.konditionSetzen#kontrolle"
   ],
   "lohn-buero-pruefen": [
-   "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle",
-   "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle",
-   "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle",
-   "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+   "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle",
+   "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle",
+   "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
+   "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
    "2026-11-26|qm|falscher-akteur|bueroRepository.monatPruefen#kontrolle",
    "2026-11-26|qm|falscher-akteur|bueroRepository.pruefen#kontrolle"
   ],

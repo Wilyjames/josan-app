@@ -20491,12 +20491,12 @@
    ]
   },
   {
-   "id": "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle",
+   "id": "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:31",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
@@ -20504,7 +20504,7 @@
    "torOrt": "src/modules/lohn/buero.js:523",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Sabine Krug",
+    "akteur": "Bettina Rau",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20529,13 +20529,13 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "gf",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
     },
     {
-     "profil": "master",
+     "profil": "gf",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "buero_monat_geprueft"
@@ -20639,7 +20639,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug : le haken de validation posé d'un coup sur toutes les lignes Büro non validées d'un mois (bueroRepository.monatPruefen), passage du geste",
+   "text": "Bettina Rau : le haken de validation posé d'un coup sur toutes les lignes Büro non validées d'un mois (bueroRepository.monatPruefen), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
     "ankerVorschlag": [
@@ -20727,7 +20727,7 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle"
+    "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -20738,12 +20738,12 @@
    }
   },
   {
-   "id": "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle",
+   "id": "2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:32",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
@@ -20751,9 +20751,9 @@
    "torOrt": "src/modules/lohn/buero.js:523",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Bettina Rau",
+    "akteur": "Sabine Krug",
     "_zweitesOnglet": {
-     "gelesenVor": "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle"
+     "gelesenVor": "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle"
     }
    },
    "erwartet": {
@@ -20773,13 +20773,13 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "gf",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
     },
     {
-     "profil": "gf",
+     "profil": "lohn",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
@@ -20815,7 +20815,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit bueroRepository.monatPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Sabine Krug, second onglet ouvert avant le passage, écrit bueroRepository.monatPruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnauto",
     "ankerVorschlag": [
@@ -20827,7 +20827,7 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle"
+    "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle"
    ]
   },
   {
@@ -21181,12 +21181,12 @@
    ]
   },
   {
-   "id": "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+   "id": "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:34",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
@@ -21194,7 +21194,7 @@
    "torOrt": "src/modules/lohn/buero.js:467",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
-    "akteur": "Sabine Krug",
+    "akteur": "Bettina Rau",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -21219,13 +21219,13 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "gf",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
     },
     {
-     "profil": "master",
+     "profil": "gf",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "buero_geprueft"
@@ -21321,7 +21321,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug : le haken de validation posé sur une ligne d'heures de bureau (geprueft) (bueroRepository.pruefen), passage du geste",
+   "text": "Bettina Rau : le haken de validation posé sur une ligne d'heures de bureau (geprueft) (bueroRepository.pruefen), passage du geste",
    "rezept": {
     "schirm": "lohnauto",
     "ankerVorschlag": [
@@ -21412,7 +21412,7 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+    "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ],
    "kontrollParameter": {
@@ -21424,12 +21424,12 @@
    }
   },
   {
-   "id": "2026-11-26|gf|veraltet|bueroRepository.pruefen#kontrolle",
+   "id": "2026-11-26|lohn|veraltet|bueroRepository.pruefen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:35",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
@@ -21437,9 +21437,9 @@
    "torOrt": "src/modules/lohn/buero.js:467",
    "eingabe": {
     "id": "<id de la ligne Büro de m03 du 26.11, rendue par eintragen>",
-    "akteur": "Bettina Rau",
+    "akteur": "Sabine Krug",
     "_zweitesOnglet": {
-     "gelesenVor": "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
+     "gelesenVor": "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle"
     }
    },
    "erwartet": {
@@ -21459,13 +21459,13 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "gf",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
     },
     {
-     "profil": "gf",
+     "profil": "lohn",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
@@ -21501,7 +21501,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit bueroRepository.pruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Sabine Krug, second onglet ouvert avant le passage, écrit bueroRepository.pruefen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "lohnauto",
     "ankerVorschlag": [
@@ -21513,7 +21513,7 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+    "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ]
   },
@@ -37555,7 +37555,7 @@
    ],
    "nach": [
     "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
+    "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -48853,7 +48853,7 @@
     "BE|lohn|lohn-buero-pruefung-aufheben"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
+    "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -49016,7 +49016,7 @@
     "BE|lohn|lohn-buero-pruefung-aufheben"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+    "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle",
     "2026-11-26|lohn|ohne-grund|bueroRepository.pruefungAufheben#kontrolle"
    ],
    "kontrollParameter": {
@@ -49104,7 +49104,7 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
+    "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -49211,7 +49211,7 @@
    ],
    "nach": [
     "2026-11-26|lohn|passage|bueroRepository.pruefungAufheben#kontrolle",
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
+    "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
@@ -65222,12 +65222,12 @@
    }
   },
   {
-   "id": "2026-11-26|lohn|ohne-r2|bueroRepository.monatPruefen#kontrolle",
+   "id": "2026-11-26|gf|ohne-r2|bueroRepository.monatPruefen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T23:01",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
@@ -65235,7 +65235,7 @@
    "torOrt": "src/modules/lohn/buero.js:523",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Sabine Krug",
+    "akteur": "Bettina Rau",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -65250,7 +65250,7 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "gf",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
@@ -65293,7 +65293,7 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle"
+    "2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle"
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -65308,12 +65308,12 @@
    }
   },
   {
-   "id": "2026-11-26|lohn|ohne-r2|bueroRepository.pruefen#kontrolle",
+   "id": "2026-11-26|gf|ohne-r2|bueroRepository.pruefen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T23:02",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
@@ -65321,7 +65321,7 @@
    "torOrt": "src/modules/lohn/buero.js:467",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
-    "akteur": "Sabine Krug",
+    "akteur": "Bettina Rau",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -65336,7 +65336,7 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "gf",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
@@ -65379,7 +65379,7 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
+    "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle",
     "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
    ],
    "kontrollParameter": {
