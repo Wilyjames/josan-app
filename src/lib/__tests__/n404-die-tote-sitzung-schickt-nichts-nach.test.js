@@ -164,8 +164,25 @@ describe("n°404 — UNIT/KETTE : ce qu'une session morte a refusé repart seul 
     // (collision, refus de droit) : il les RÈGLE seul. La cause, elle, se lit
     // toujours au même endroit, par la même liste.
     expect(src, "le rejeu lit la cause et règle seul ce qu'elle retenait").toContain('HALTEGRUENDE.has(o[key].grund)){try{if(await ausstandSelbstErledigen(key,o[key])==="gesendet")gesendet++;}');
-    expect(src, "…et « sitzung » n'est PLUS l'un de ces motifs retenus (14.10.2026)").toContain('const HALTEGRUENDE=new Set(["kollision","verweigert"])');
-    expect(src, "mais la cause reste écrite dans la file").toContain('const BEKANNTE_GRUENDE=new Set(["sitzung","kollision","verweigert"])');
+    // QCM O3 (30.10.2026) : « veraltet » a rejoint les motifs retenus — une
+    // saisie hors ligne trop vieille ne repart plus seule. Ce banc-ci ne pèse
+    // pas la LISTE, il pèse CE QU'IL A TOUJOURS PESÉ : « sitzung » n'y est
+    // pas, et les deux motifs de n°404 y sont. Il le demande donc à la liste
+    // telle qu'elle est écrite, au lieu de la recopier — sinon le prochain
+    // motif légitime le ferait rougir une fois de plus pour rien.
+    const halte = /const HALTEGRUENDE=new Set\(\[([^\]]*)\]\)/.exec(src);
+    expect(halte, "HALTEGRUENDE doit rester lisible dans la source").toBeTruthy();
+    const motive = halte[1].split(",").map((x) => x.trim().replace(/^"|"$/g, ""));
+    expect(motive, "…et « sitzung » n'est PLUS l'un de ces motifs retenus (14.10.2026)").not.toContain("sitzung");
+    expect(motive).toContain("kollision");
+    expect(motive).toContain("verweigert");
+    // QCM O3 : idem pour les causes CONNUES — « veraltet » s'y ajoute. Ce qui
+    // est pesé ici reste que la cause s'ECRIT dans la file et que « sitzung »
+    // en est une cause connue (c'est le sujet de n°404).
+    const bekannt = /const BEKANNTE_GRUENDE=new Set\(\[([^\]]*)\]\)/.exec(src);
+    expect(bekannt, "BEKANNTE_GRUENDE doit rester lisible dans la source").toBeTruthy();
+    const bekannteMotive = bekannt[1].split(",").map((x) => x.trim().replace(/^"|"$/g, ""));
+    for (const g of ["sitzung", "kollision", "verweigert"]) expect(bekannteMotive).toContain(g);
     expect(src, "la reconfirmation est exportée").toContain("export function ausstandBestaetigen(key)");
   });
 });

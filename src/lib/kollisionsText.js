@@ -128,6 +128,7 @@ const GRUND_SATZ = {
   sitzung: "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.",
   bestaetigt: "Von dir freigegeben — sie geht beim nächsten Versand raus.",
   netz: "Kein Netz — sie geht von allein raus, sobald du wieder online bist.",
+  veraltet: "Diese Eingabe lag zu lange ohne Netz — sie geht erst raus, wenn du sie noch einmal angesehen und freigegeben hast.",   /* QCM O3 (30.10.2026) */
 };
 
 /** La cause d'une entrée retenue, dite en une phrase. Une cause inconnue ne
