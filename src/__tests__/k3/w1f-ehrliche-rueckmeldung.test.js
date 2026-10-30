@@ -8,7 +8,7 @@
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const file = { liste: [] };
 vi.mock("../../lib/storage.js", async (orig) => ({
@@ -20,7 +20,7 @@ const { rueckmeldung, wartetInSchlange, erfolgsText, WARTET_TEXT } = await impor
 const { letzteSchreibfolge } = await import("../../lib/letzteSchreibfolge.js");
 const { planAnAlleSenden } = await import("../../modules/einsatzsteuerung/planSenden.js");
 
-const lies = (p) => readFileSync(resolve(__dirname, "../..", p), "utf8");
+const lies = (p) => readFileSync(fileURLToPath(new URL("../../" + p, import.meta.url)), "utf8");
 const APP = lies("legacy/App.jsx");
 const zwischen = (src, a, b) => { const i = src.indexOf(a); expect(i, a).toBeGreaterThan(-1); const j = src.indexOf(b, i + a.length); return src.slice(i, j < 0 ? undefined : j); };
 
