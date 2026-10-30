@@ -276,7 +276,7 @@ export const DISPO_ALLOW={
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
  // 30.09.2026 . Wortlaut 264 : « le Einsaztleiter doit avoir acces a tout ce qui concerne le material » : la vue « material » entre dans son menu, a cote de Material-QR.
- einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom","stamm"],  // §0 bis 23 h 25 (Wilfrid) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ; l'ecriture du registre reste au domaine « verwaltung » [master, chefin, verwaltung]
+ einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom","stamm","todosall"],  // §0 bis 23 h 25 (Wilfrid) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ; l'ecriture du registre reste au domaine « verwaltung » [master, chefin, verwaltung]   // QCM C5 (Inhaber b, 30.10.2026) : « Seulement attribuer des tâches » — Alle Aufgaben + Zuweisen ; die Ziele bleiben zu
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten
@@ -351,7 +351,7 @@ export const DISPO_ALLOW={
  // C'est un droit de VOIR. Le droit d'écrire reste séparé (`rechteDienst`) :
  // seul `durchfuehrung` a été ouvert à l'écriture, parce que Wilfrid l'a
  // nommé — « vue ET bearbeitet ».
- lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","unbest","durchfuehrung","fuel","antr","abwesenheiten","msgs","todos","konto","showroom"],
+ lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","unbest","durchfuehrung","fuel","antr","abwesenheiten","msgs","todos","konto","showroom","urlaubverw"],   // QCM B7 (Inhaber b, 30.10.2026) : « la paie voit les jours des congés »
  material:[...STATS_BASE,"material","matverfolgung","msgs","todos","konto","showroom"],
  lnb:[...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"],
  // n°108 : le Projektmanager — Projekte & Nachträge + le socle commun.

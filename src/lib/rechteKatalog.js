@@ -124,7 +124,7 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.postfach_foto", "Planung", "Baustellen-Postfach: Foto hochladen", "Lädt Baustellenfotos ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
     ["sonder.antraege_alle_sehen", "Kommunikation", "Alle Anträge sehen", "Sieht alle Anträge (Tausch, Vorschuss …), auch ohne sie entscheiden zu dürfen.", ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"]],
     ["sonder.antrag_krank", "Kommunikation", "Krankmeldung entscheiden", "Entscheidet über Krankmeldungen.", ["einsatzleiter", "chefin", "teamleiter", "master"]],
-    ["sonder.antrag_urlaub", "Kommunikation", "Urlaubsantrag entscheiden", "Entscheidet über Urlaubsanträge.", ["chefin", "teamleiter", "master", "lohn"]],
+    ["sonder.antrag_urlaub", "Kommunikation", "Urlaubsantrag entscheiden", "Entscheidet über Urlaubsanträge.", ["chefin", "teamleiter", "master", "lohn", "verwaltung"]],
     ["sonder.antrag_sonstige", "Kommunikation", "Sonstige Anträge entscheiden", "Entscheidet über die übrigen Anträge.", ["chefin", "teamleiter", "master"]],
     ["sonder.uk_suche_sehen", "Unterkunft & Fahrten", "Unterkunft: Suchaufgaben sehen", "Sieht die Tafel der offenen Unterkunfts-Suchen.", ["unterkunft"]],
     ["sonder.doku_alle_abteilungen", "Protokoll", "Dokumentation aller Abteilungen", "Erstellt die Dokumentation für jede Abteilung, nicht nur die eigene.", ["master", "chefin"]],
