@@ -479,6 +479,14 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // une liste ; son banc de livraison le mesure ainsi
       // (modules/einsatzsteuerung/__tests__/w2-plan-konflikte-und-praesenz-schirm).
       "einsatzsteuerung/PlanPraesenz",
+      // 30.10.2026 · QCM PK.1 — la liste des remplaçants du plan. Une
+      // semaine où personne n'a remplacé personne ne porte pas de liste :
+      // `if (!liste.anzahl) return null`, et le plan reste libre. Une
+      // section « aucun remplaçant » occuperait l'écran pour dire qu'il
+      // n'y a rien à dire. Elle PEINT dès qu'une cellule porte deux noms
+      // différents (gemeldet ≠ abgerechnet als) ; son banc de livraison le
+      // mesure ainsi (einsatzsteuerung/__tests__/qcm-pk-1-ersatz-liste).
+      "einsatzsteuerung/ErsatzListe",
       // 08.10.2026 · Wortlaut 474 — la rangée des dépliants de la Dispo n'est
       // qu'un rangement : au bureau (sans `telefon`) elle rend ses enfants
       // tels quels, et sans enfants elle ne rend rien. Elle peint au
