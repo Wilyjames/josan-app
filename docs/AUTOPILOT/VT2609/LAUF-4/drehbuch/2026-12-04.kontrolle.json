@@ -14710,7 +14710,7 @@
     "anker": [
      "kraftstoff.doppelbelege"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:70 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.doppelbelegFreigeben : ansicht « fuel », chemin « Kraftstoff › Leitstand › « Tankbeleg(e) als doppelt abgewiesen » › Zweitbeleg freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:72 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.doppelbelegFreigeben : ansicht « fuel », chemin « Kraftstoff › Leitstand › « Tankbeleg(e) als doppelt abgewiesen » › Zweitbeleg freigeben »"
    }
   },
   {
@@ -26786,7 +26786,7 @@
     "anker": [
      "kraftstoff.doppelbelege"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:70 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.doppelVersuchVerwerfen : ansicht « fuel », chemin « Kraftstoff › Leitstand › « Tankbeleg(e) als doppelt abgewiesen » › Verwerfen »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/LeitstandDoppelbelege.jsx:72 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.doppelVersuchVerwerfen : ansicht « fuel », chemin « Kraftstoff › Leitstand › « Tankbeleg(e) als doppelt abgewiesen » › Verwerfen »"
    }
   },
   {
