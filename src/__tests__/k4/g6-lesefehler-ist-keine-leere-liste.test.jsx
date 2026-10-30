@@ -113,7 +113,7 @@ describe("G6 ④ die Schirme sind verdrahtet", () => {
   it("Datencenter : Lesefehler und fehlende Quellen über der Liste, nicht « Noch keine Dokumente »", () => {
     const v = lies("../../modules/datencenter/components/DatencenterView.jsx");
     expect(v).toMatch(/dz\.quellenFehler \|\| dz\.statusFehler/);
-    expect(v).toMatch(/dz\.fehlendeQuellen\.length > 0/);
+    expect(v).toMatch(/\(dz\.fehlendeQuellen \|\| \[\]\)\.length > 0/);
     expect(v).toMatch(/!dz\.laedt && !dz\.quellenFehler && !zeilen\.length/);
     const h = lies("../../modules/datencenter/hooks.js");
     expect(h).toMatch(/quellenFehler: !!quellenQ\.isError/);

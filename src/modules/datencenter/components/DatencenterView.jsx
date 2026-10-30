@@ -609,9 +609,9 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
             <LeseFehlerHinweis fehler onErneut={() => dz.refresh()}
               text={dz.quellenFehler ? tt("Die Dokumente konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")
                 : tt("Der Bearbeitungsstand konnte nicht gelesen werden — „Neu“ und die Zähler können falsch sein.")} />}
-          {!dz.laedt && !dz.quellenFehler && dz.fehlendeQuellen.length > 0 &&
+          {!dz.laedt && !dz.quellenFehler && (dz.fehlendeQuellen || []).length > 0 &&
             <LeseFehlerHinweis fehler onErneut={() => dz.refresh()} className="vw-hinweis"
-              text={`${tt("Nicht gelesene Quellen")}: ${dz.fehlendeQuellen.map((k) => schluesselText(k).text).join(", ")} — ${tt("die Liste kann unvollständig sein.")}`} />}
+              text={`${tt("Nicht gelesene Quellen")}: ${(dz.fehlendeQuellen || []).map((k) => schluesselText(k).text).join(", ")} — ${tt("die Liste kann unvollständig sein.")}`} />}
           {!dz.laedt && !dz.quellenFehler && !zeilen.length &&
             <div className="empty vw-leer">
               <span className="empty-ic">🗄</span>
