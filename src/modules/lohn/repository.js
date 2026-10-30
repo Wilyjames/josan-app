@@ -514,7 +514,7 @@ const _lohnRepositoryRoh = {
     let vw;
     try {
       const { verwaltungRepository } = await import("../verwaltung/repository.js");
-      vw = await verwaltungUebersichtGeteilt(verwaltungRepository);   // 15-M2 (W2-e) : le cache de l'écran, pas une relecture par clic
+      vw = await verwaltungUebersichtGeteilt(() => verwaltungRepository.uebersicht());   // 15-M2 (W2-e) : le cache de l'écran, pas une relecture par clic
     } catch (e) { console.warn("[lohn-freigabe] Dokumente unlesbar", e); return null; }
     const docs = ((vw && vw.maDokumente) || [])
       .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
@@ -1068,7 +1068,7 @@ export function seedeDemoLohn(jetztD = new Date()) {
 //  l'écran (30 s). Banc : __tests__/k3-lohn-monatsende-m2-m4-m6.test.js
 // ============================================================
 export const VERWALTUNG_FRISCH_MS = 30000;
-async function verwaltungUebersichtGeteilt(repo) {
+async function verwaltungUebersichtGeteilt(lesen) {
   return queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"],
-    queryFn: () => repo.uebersicht(), staleTime: VERWALTUNG_FRISCH_MS });
+    queryFn: lesen, staleTime: VERWALTUNG_FRISCH_MS });
 }
