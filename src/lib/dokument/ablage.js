@@ -1449,7 +1449,7 @@ const _ablageRoh = {
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     if (!istLeistungsnachweisVorlage(dok.vorlage)) {
       return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
-    }
+    } if (!String(dok.baustelle || "").trim() || !(dok.zeitraum && String(dok.zeitraum.von || "").trim() && String(dok.zeitraum.bis || "").trim())) return { refus: refus("ohne_zuordnung") };   // QCM K10.3b (30.10.2026) : erst zuordnen, dann annehmen — dieselbe Regel wie postfach.js#naechsteAktion (ZUORDNEN)
     const hatPapier = !!(dok.rueckgabe && String(dok.rueckgabe.dateiId || "").trim());
     if (!dok.unterschriften.length && !hatPapier) return { refus: refus("nichts_zu_pruefen") };
     const letzte = dok.entscheidungen.filter((e) => e.art === D_ANGENOMMEN || e.art === D_KORREKTUR)

@@ -442,9 +442,9 @@ describe("§11 · les droits viennent de la matrice des portes", () => {
     expect(postfachRechte("").sehen.darf).toBe(false);
   });
 
-  it("accepter n'est pas encore contrôlé à part : la ligne le DIT au lieu de le simuler", () => {
+  it("accepter est contrôlé à part (QCM C2, Inhaber 30.10.2026 : droit séparé sonder.ln_postfach_entscheiden)", () => {
     const r = postfachRechte("lnb");
-    expect(r.annehmen.getrennt).toBe(false);
+    expect(r.annehmen.getrennt).toBe(true);
     expect(r.zuordnen.getrennt).toBe(true);
   });
 

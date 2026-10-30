@@ -397,6 +397,10 @@ async function vorDerFahrt() {
   });
   const a = await m.dokumentAblage.entwurfAnlegen({ ...r.entwurf, von: "Frida Muster" });
   expect(a.refus, "la porte range le brouillon").toBeUndefined();
+  // QCM K10.6b (Inhaber, 30.10.2026) : la Sakra signe un LN APRÈS la Freigabe
+  // du LN-Management — le monde d'avant la coupure la porte déjà.
+  const { freigabeEinspielen } = await import("../../__tests__/qcm-los-l2/_freigabe.js");
+  await freigabeEinspielen(a.dokument.id);
   const liste = await m.dokumentAblage.liste();
   expect(m.storage.frischGelesen(m.DOKUMENTE_KEY)).toBe(true);
   const kopie = m.M.mappeVorbereiten({

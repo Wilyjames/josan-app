@@ -187,7 +187,8 @@ describe("CHAÎNE · la demande du terrain allume la pastille, l'acceptation l'�
     .filter((e) => e.regel === "ln_korrektur_angefordert" && !e.nichtGemessen);
 
   it("de la porte `korrekturAnfordern` à la pastille, puis de `akzeptieren` à « erledigt »", async () => {
-    await sSet(DOKUMENTE_KEY, [dok()]);
+    // QCM K10.3b (Inhaber, 30.10.2026) : rattaché (chantier ET période), sinon « Annehmen » refuse.
+    await sSet(DOKUMENTE_KEY, [dok({ zeitraum: { von: "2026-10-05", bis: "2026-10-11" } })]);
     let w = await weltAus(T(7));
     expect(korrekturFakten(w)).toEqual([]);
     // Les autres sources « ln » ne sont pas posées par ce banc : la pastille

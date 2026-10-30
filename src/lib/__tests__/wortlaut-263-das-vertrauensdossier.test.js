@@ -163,8 +163,8 @@ const stand = (dok, gabarit) =>
   U.unterschriftenStand(dok, U.zonenVon(gabarit), { papier: U.papierPflichten(gabarit, dok) });
 
 /** Signe une zone, en pur, avec une preuve serveur complète. */
-const signe = (dok, gabarit, zone, person, opt = {}) =>
-  U.unterschreiben(dok, U.zonenVon(gabarit), {
+const signe = (dok, gabarit, zone, person, opt = {}) =>   // QCM K10.6b : ein Mitarbeiter unterschreibt nur eine freigegebene Fassung
+  U.unterschreiben(O.letzteFreigabe(dok) ? dok : mitDec(dok, ...(dok.entscheidungen || []), freigabeDec({ version: dok.version })), U.zonenVon(gabarit), {
     zone, person, bild: STRICH, zeit: JETZT, einsaetze: EINS(),
     empfangAm: SPAETER, inhaltEmpreinte: "abc123", papier: U.papierPflichten(gabarit, dok),
     ...opt,
@@ -656,7 +656,7 @@ describe("UNITÉ · §6.2 et §6.3 — les trois preuves, l'idempotence, et une 
     // pas Sakra : sa fonction est 100 SI. La zone le refuse, et nomme qui a le
     // droit.
     const leser = { name: "Cem Muster", maId: "ma-cem", drole: "mitarbeiter" };
-    const nein = U.darfZoneUnterschreiben(sakraZone, leser, dok, EINS());
+    const nein = U.darfZoneUnterschreiben(sakraZone, leser, mitDec(dok, freigabeDec()), EINS());   // QCM K10.6b : freigegeben, damit die Zuständigkeit urteilt
     expect(nein.code).toBe("nicht_zustaendig");
     expect(nein.personen).toEqual(["Berta Muster"]);
     // Et la porte pure refuse de même : le droit ne vient pas de la réception.
@@ -1059,7 +1059,7 @@ async function journalFertig() {
 
 /** Un LNW réellement rangé par la porte, et son gabarit reconstruit depuis le
  *  document — celui-là même que l'hôte passe aux portes. */
-async function abgelegt(typ = LNW_INFRAGO) {
+async function abgelegt(typ = LNW_INFRAGO, { frei = false } = {}) {   // QCM K10.6b (30.10.2026) : `frei` — freigegeben, bevor der Mitarbeiter unterschreibt
   const { dokumentAblage } = await import("../dokument/ablage.js");
   const { lnwEntwurf: LE, lnwPerioden: LP } = await import("../lnw.js");
   const { normKunde: NK } = await import("../kunden.js");
@@ -1069,7 +1069,8 @@ async function abgelegt(typ = LNW_INFRAGO) {
   const r = LE({ kunde, periode: LP({ von: "2026-10-05", bis: "2026-10-06" })[0], einsaetze: EINS(), kopf: KOPF });
   const a = await dokumentAblage.entwurfAnlegen({ ...r.entwurf, von: "Frida Muster" });
   expect(a.refus, "la porte range le brouillon").toBeUndefined();
-  return { dokumentAblage, dok: a.dokument, gabarit: gabaritFuerDokument(a.dokument), einsaetze: EINS() };
+  const dok = frei ? await (await import("../../__tests__/qcm-los-l2/_freigabe.js")).freigabeEinspielen(a.dokument.id) : a.dokument;
+  return { dokumentAblage, dok, gabarit: gabaritFuerDokument(dok), einsaetze: EINS() };
 }
 
 const FREI = { von: "Frida Muster", einsaetze: EINS(), empfaenger: LESER, profile: PROFILE };
@@ -1278,7 +1279,7 @@ describe("CHAÎNE · §3.6 et §6.3 — une seule signature par zone, un seul re
   it("deux appareils sur la même zone : le second est refusé, avec la version et l'heure", async () => {
     welt();
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt(LNW_INFRAGO, { frei: true });   // QCM K10.6b
     const geste = (ereignisId) => dokumentAblage.unterschreiben(dok.id, gabarit, {
       zone: "sakra", bild: STRICH, person: BERTA, einsaetze, ereignisId, zeit: JETZT,
     });
@@ -1296,7 +1297,7 @@ describe("CHAÎNE · §3.6 et §6.3 — une seule signature par zone, un seul re
   it("une révision périmée demande une nouvelle lecture", async () => {
     welt();
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt(LNW_INFRAGO, { frei: true });   // QCM K10.6b
     const rev = await dokumentAblage.revision();
     expect(rev, "le magasin ne rend pas sa révision").not.toBeNull();
     // Quelqu'un d'autre écrit entre la lecture de l'écran et son geste.
@@ -1310,7 +1311,9 @@ describe("CHAÎNE · §3.6 et §6.3 — une seule signature par zone, un seul re
     expect(r.refus.code).toBe("revision_kollision");
     expect(r.refus.erwartet).toBe(rev.v);
     expect(r.refus.aktuell).toBeGreaterThan(rev.v);
-    // Relue, la révision laisse passer.
+    // Relue, la révision laisse passer — la correction a retiré la Freigabe
+    // (QCM K10.6b : le LN-Management relibère avant la signature).
+    await (await import("../../__tests__/qcm-los-l2/_freigabe.js")).freigabeEinspielen(dok.id);
     const frisch = await dokumentAblage.revision();
     const ok = await dokumentAblage.unterschreiben(dok.id, gabarit, {
       zone: "sakra", bild: STRICH, person: BERTA, einsaetze, ereignisId: "ev-1", zeit: JETZT, revision: frisch,
@@ -1321,7 +1324,7 @@ describe("CHAÎNE · §3.6 et §6.3 — une seule signature par zone, un seul re
   it("chaque signature porte l'empreinte du PDF LIBÉRÉ, l'heure de réception, et son identifiant", async () => {
     const W = welt();
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt(LNW_INFRAGO, { frei: true });   // QCM K10.6b
     const f = await dokumentAblage.freigeben(dok.id, { ...FREI, gabarit });
     expect(f.refus).toBeUndefined();
     const r = await dokumentAblage.unterschreiben(dok.id, gabarit, {
@@ -1345,7 +1348,7 @@ describe("CHAÎNE · §3.6 et §6.3 — une seule signature par zone, un seul re
   it("le retour au manager est UNIQUE par version, et un nouvel essai le retrouve", async () => {
     const W = welt();
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt(LNW_INFRAGO, { frei: true });   // QCM K10.6b
     const signiere = (zone, opt = {}) => dokumentAblage.unterschreiben(dok.id, gabarit, {
       zone, bild: STRICH, person: BERTA, einsaetze, zeit: JETZT, ...opt,
     });
@@ -1373,7 +1376,7 @@ describe("CHAÎNE · §3.6 et §6.3 — une seule signature par zone, un seul re
   it("le retour DÉCLARE les obligations manuscrites encore ouvertes, dans la fiche et dans la cloche", async () => {
     const W = welt();
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt(LNW_FWD);
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt(LNW_FWD, { frei: true });   // QCM K10.6b
     expect((await dokumentAblage.unterschreiben(dok.id, gabarit, {
       zone: "auftraggeber", bild: STRICH, person: BERTA, einsaetze, zeit: JETZT,
       kundenName: KUNDE_NAME, ereignisId: "ev-1",
@@ -1396,7 +1399,7 @@ describe("CHAÎNE · §3.6 et §6.3 — une seule signature par zone, un seul re
   it("un scan de v1 qui arrive quand v2 circule rejoint v1, et ne valide pas v2", async () => {
     const W = welt();
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit } = await abgelegt();
+    const { dokumentAblage, dok, gabarit } = await abgelegt(LNW_INFRAGO, { frei: true });   // QCM K10.6b
     // v1 part, puis une correction fait v2.
     await dokumentAblage.versenden(dok.id, gabarit, { empfaenger: LESER, von: "Frida Muster" });
     const k = await dokumentAblage.korrigieren(dok.id, gabarit, {

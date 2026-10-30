@@ -236,14 +236,17 @@ describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
     expect(html).toContain("InfraGO");
     expect(html).toContain("Papier");
     expect(html).toContain("Papier erhalten");
-    // La prochaine action correspond au manque PRÉCIS : ici, l'InfraGO
-    // attend encore la signature du donneur d'ordre.
-    expect(html).toContain("Fehlende Unterschrift oder fehlende Seite gezielt anfordern");
+    // La prochaine action : le retour papier se VÉRIFIE d'abord (QCM K10.4b,
+    // Inhaber 30.10.2026) — l'InfraGO attend encore la signature du donneur
+    // d'ordre, la ligne le dit (« Unterschrift fehlt »), l'action est « Prüfen ».
+    expect(html).toContain("Prüfen, dann annehmen oder Korrektur anfordern");
+    expect(html).toContain("Unterschrift fehlt");
     // ET SON RESPONSABLE EST NOMMÉ… OU LE MANQUE L'EST. Le concept ne nomme
     // pas le « responsable de collecte » ; l'écran ne l'invente pas, il écrit
     // « nicht benannt » (§8 : « sans responsable ou échéance, le manque est
-    // nommé »).
-    expect(html).toContain("Zuständig: nicht benannt");
+    // nommé »). Avec « Prüfen » (QCM K10.4b), le profil est celui du contrôle
+    // et la personne manquante est nommée comme manque.
+    expect(html).toContain("Zuständig: LN-Management — Keine Person benannt");
   });
 
   it("là où la maison NOMME le responsable, il est écrit", () => {

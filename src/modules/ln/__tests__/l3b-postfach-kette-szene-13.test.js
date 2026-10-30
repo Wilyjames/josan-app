@@ -228,7 +228,9 @@ describe("CHAÎNE · §13 — la scène du concept, sur un monde inventé", () =
     // « La tâche demande cette preuve au responsable admissible. »
     auf = postfachAufgaben({ lesung: r.lesung, deckungsStand: r.deck, prioritaeten: r.stand.prioritaeten });
     const t = auf.aufgaben.find((a) => a.ref.id === d.id);
-    expect(t.regel).toBe("ln_unterschrift_fehlt");
+    // QCM K10.4b (Inhaber, 30.10.2026) : un retour papier se VÉRIFIE d'abord
+    // (« Prüfen ») — la tâche est le contrôle du retour, pas une demande de signature.
+    expect(t.regel).toBe("ln_ruecklauf_zu_pruefen");
     expect(t.verantwortlich).toMatchObject({ profil: "lnb", person: null });
     expect(anfrageEntwurf(d).manko.map((m) => m.code)).toContain("unterschrift_offen");
     // L'attente de A est couverte, mais pas encore acceptée.

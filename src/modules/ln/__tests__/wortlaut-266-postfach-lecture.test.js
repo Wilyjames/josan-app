@@ -298,7 +298,9 @@ describe("Wortlaut 266 · la table d'états du flux classique (§12, corrigée)"
     expect(d.kontrolle.am).toBe("2026-09-29T12:00:00.000Z");
     // Et ce n'est PAS une acceptation du nouveau parcours.
     expect(d.kontrolle.stand).not.toBe(KONTROLLE_ANGENOMMEN);
-    expect(d.aktion.code).toBe(AKTION.PRUEFEN);
+    // QCM K10.12b (Inhaber, 30.10.2026) : « l'acceptation du tableau suffit et
+    // la boîte la reprend » — pas de seconde vérification demandée.
+    expect(d.aktion.code).toBe(AKTION.NICHTS);
   });
 
   it("abgelehnt garde son motif, et la suite est un nouveau LN", () => {
@@ -423,7 +425,8 @@ describe("Wortlaut 266 · un retour mixte incomplet se dit, et son action nomme 
     expect(d.nachweise.vollstaendigkeit.gemessen).toBe(true);
     expect(d.nachweise.vollstaendigkeit.offenImApp).toEqual(["auftraggeber"]);
     expect(d.lageTeile.map((t) => t.code)).toContain("zone_offen");
-    expect(d.aktion.code).toBe(AKTION.UNTERSCHRIFT_ANFORDERN);
+    // QCM K10.4b (Inhaber, 30.10.2026) : un retour papier se vérifie d'abord (« Prüfen »).
+    expect(d.aktion.code).toBe(AKTION.PRUEFEN);
   });
 
   it("les obligations PAPIER du modèle sont nommées, pas effacées", () => {

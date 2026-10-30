@@ -397,7 +397,7 @@ function welt() {
 
 /** Un LNW InfraGO réellement rangé par la porte, et son gabarit reconstruit
  *  depuis le document — celui-là même que l'hôte passe aux portes. */
-async function abgelegt() {
+async function abgelegt({ frei = false } = {}) {   // QCM K10.6b (30.10.2026) : `frei` — der LN ist freigegeben, bevor der Mitarbeiter unterschreibt
   const { dokumentAblage } = await import("../dokument/ablage.js");
   const { lnwEntwurf: LE, lnwPerioden: LP } = await import("../lnw.js");
   const { normKunde: NK, LNW_INFRAGO: IG } = await import("../kunden.js");
@@ -409,7 +409,8 @@ async function abgelegt() {
   });
   const a = await dokumentAblage.entwurfAnlegen({ ...r.entwurf, von: "Beispiel" });
   expect(a.refus, "la porte range le brouillon").toBeUndefined();
-  return { dokumentAblage, dok: a.dokument, gabarit: gabaritFuerDokument(a.dokument), einsaetze: EINS() };
+  const dok = frei ? await (await import("../../__tests__/qcm-los-l2/_freigabe.js")).freigabeEinspielen(a.dokument.id) : a.dokument;
+  return { dokumentAblage, dok, gabarit: gabaritFuerDokument(dok), einsaetze: EINS() };
 }
 
 describe("CHAÎNE · Wortlaut 263 ② — la correction passe la porte, une fois, et se relit au magasin", () => {
@@ -472,7 +473,7 @@ describe("CHAÎNE · Wortlaut 263 ⑥ — la dernière signature rend le LN au m
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-10-07T09:00:00.000Z"));
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt({ frei: true });   // QCM K10.6b
     const a = await dokumentAblage.unterschreiben(dok.id, gabarit,
       { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
     expect([a.vollstaendig, a.rueckmeldung]).toEqual([false, undefined]);
@@ -507,7 +508,7 @@ describe("CHAÎNE · Wortlaut 263 ⑥ — la dernière signature rend le LN au m
   it("le geste explicite du receveur rejoue le retour ; sans signature, un refus nommé", async () => {
     welt();
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt({ frei: true });   // QCM K10.6b
     const ohne = await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Berta Muster" });
     expect(ohne.refus.code).toBe("ohne_unterschrift_kein_rueckweg");
     expect(GLOCKE.lots).toEqual([]);
@@ -526,7 +527,7 @@ describe("CHAÎNE · Wortlaut 263 ⑥ — la dernière signature rend le LN au m
   it("Wortlaut 312 : un tiers est refusé avec son motif ; le signataire et le profil qui tient les documents passent", async () => {
     welt();
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt({ frei: true });   // QCM K10.6b
     const { setVerlaufAkteur } = await import("../verlauf.js");
     await dokumentAblage.unterschreiben(dok.id, gabarit, { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
     const lotsAvant = GLOCKE.lots.length;
@@ -590,7 +591,7 @@ describe("CHAÎNE · Wortlaut 263 ⑤ — le vrai moteur PDF écrit la Blockschr
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-10-07T09:00:00.000Z"));
     vi.resetModules();
-    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt({ frei: true });   // QCM K10.6b
     const { dokumentPdfBytes, messeDokumentPdf } = await import("../dokument/pdf.js");
     const lies = async (d) => {
       const bytes = await dokumentPdfBytes(gabarit, d);

@@ -677,12 +677,12 @@ export default function LnPostfach({
             ✅ {tt("Bereit zur Unterschrift")}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.annehmen"
-            disabled={!rechte.annehmen.darf || laeuft || !d.dokumentId
+            disabled={!rechte.annehmen.darf || laeuft || !d.dokumentId || !d.baustelleKey || !d.zeitraumBestaetigt
               || (!d.nachweise.papier && !d.nachweise.digital)
               || d.kontrolle.stand === KONTROLLE_ANGENOMMEN}
             title={!rechte.annehmen.darf ? rechtGrund("annehmen")
               : !d.dokumentId ? tt("Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.")
-                : d.kontrolle.stand === KONTROLLE_ANGENOMMEN ? tt("Diese Fassung ist bereits angenommen — eine erneute Annahme schreibt nichts.")
+                : (!d.baustelleKey || !d.zeitraumBestaetigt) ? tt("Erst zuordnen: ohne Baustelle und Leistungszeitraum wird ein Leistungsnachweis nicht angenommen.") : d.kontrolle.stand === KONTROLLE_ANGENOMMEN ? tt("Diese Fassung ist bereits angenommen — eine erneute Annahme schreibt nichts.")
                   : (!d.nachweise.papier && !d.nachweise.digital) ? tt("Zu dieser Fassung liegt noch nichts vor, was geprüft werden könnte.")
                     : tt("Die geprüfte Fassung und ihre Nachweise annehmen.")}
             onClick={() => d.dokumentId && mitPorte(

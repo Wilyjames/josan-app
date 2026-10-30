@@ -41,7 +41,7 @@ import { lnwGabarit, FWD_UNTERSCHRIFTEN, INFRAGO_UNTERSCHRIFTEN } from "../lnwVo
 import {
   kontrolleGabarit, kontrolleVorbereiten, UMFANG_SCHICHT, KONTROLLE_INTERNE_VERSION, KONTROLLE_VORLAGE_ID,
 } from "../kontrolle.js";
-import { neuesDokument, normDokument, offenePflicht } from "../dokument/objekt.js";
+import { neuesDokument, normDokument, offenePflicht, entscheidungEintrag, D_FREIGABE } from "../dokument/objekt.js";
 import { zonenVon, darfZoneUnterschreiben, SAKRA_CODES, RECHT_ART } from "../dokument/unterschrift.js";
 import { gabaritFuerDokument, GABARIT_VORLAGEN } from "../dokument/gabarite.js";
 
@@ -221,7 +221,10 @@ describe("Wortlaut 260 · le DROIT sur un Leistungsnachweis InfraGO", () => {
   });
 
   it("la Sakra planifiée signe la zone SAKRA ; un 100 SI et un Einsatzleiter non planifié sont refusés, et le refus nomme qui a le droit", () => {
-    const { dok, zone } = lnw(LNW_INFRAGO);
+    const { dok: entwurf, zone } = lnw(LNW_INFRAGO);
+    // QCM K10.6b (Inhaber, 30.10.2026) : la zone Sakra s'ouvre APRÈS la Freigabe du LN-Management.
+    const dok = normDokument({ ...entwurf, entscheidungen: [entscheidungEintrag({ art: D_FREIGABE, am: "2026-10-05T07:00:00.000Z", von: "TEST-LNM", version: entwurf.version || 1 })] });
+    expect(darfZoneUnterschreiben(zone("sakra"), BERTA, entwurf, EINS_LNW()).code).toBe("freigabe_vor_unterschrift");
     expect(darfZoneUnterschreiben(zone("sakra"), BERTA, dok, EINS_LNW())).toBeNull();
     const cem = darfZoneUnterschreiben(zone("sakra"), CEM, dok, EINS_LNW());
     expect(cem.code).toBe("nicht_zustaendig");

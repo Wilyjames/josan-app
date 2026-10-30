@@ -122,11 +122,14 @@ describe("R35 MA-LN — plan changé → refus + cloche → lnb met à jour → 
     const w = lnMaWeiter({ dokument: v1, kette: await dokumentAblage.liste(), ueberholt: nein, pruefe });
     expect(w).toEqual({ art: "wechseln", id: v2.id });
 
-    // … et le MA signe v2, tout de suite, par la vraie porte
+    // … le LN-Management libère v2 (QCM K10.6b, Inhaber 30.10.2026 : signer
+    // APRÈS la Freigabe), et le MA signe v2, tout de suite, par la vraie porte
     const einsaetze = einsaetzeDesDokuments({ weeks: neu, stammdaten: SD }, v2);
     const { zonenVon, darfZoneUnterschreiben } = await import("../unterschrift.js");
     const gab = gabaritFuerDokument(v2);
-    const zone = zonenVon(gab, v2).find((z) => !darfZoneUnterschreiben(z, SAKRA, v2, einsaetze, { kundenName: "" }));
+    const f2 = await dokumentAblage.freigeben(v2.id, { von: "P-LN-Management", grund: "P-geprüft", gabarit: gab });
+    expect(f2.refus, JSON.stringify(f2.refus)).toBeUndefined();
+    const zone = zonenVon(gab, v2).find((z) => !darfZoneUnterschreiben(z, SAKRA, f2.dokument, einsaetze, { kundenName: "" }));
     expect(zone, "le MA a sa zone sur v2 (la quittance de v1 passe sur v2)").toBeTruthy();
     // la même zone, sur v1, se refuse encore (le juge de MaDokument passe AVANT la porte)
     expect(pruefe(v1)).not.toBe(null);
@@ -176,14 +179,13 @@ describe("R35 MA-LN — Freigabe statt Quittung : übernommen, wenn keine Pflich
     return { dokumentAblage, v1, v2, letzteFreigabe, zeile, nein: darfZoneUnterschreiben(zeile, SAKRA, v2, einsaetze, { kundenName: "" }), einsaetze, gab: gabaritFuerDokument(v2) };
   }
 
-  it("Pflichtangaben gleich (nur die Uhrzeit ändert sich) → Freigabe übernommen, im Verlauf, der MA unterschreibt", async () => {
+  it("QCM K10.16b (Inhaber, 30.10.2026) : Pflichtangaben gleich (nur die Uhrzeit ändert sich) → KEINE Übernahme, neue Freigabe ; danach unterschreibt der MA", async () => {
     const { dokumentAblage, v1, v2, letzteFreigabe, zeile, nein, einsaetze, gab } = await kette(plan(SPAETER, "06:00-14:00"));
-    const fr = letzteFreigabe(v2);
-    expect(fr && fr.von).toBe("P-LN-Management");
-    expect(fr.version).toBe(v2.version);
-    expect(fr.grund).toContain(`Freigabe übernommen aus v${v1.version}`);
-    expect(v2.verlauf.map((x) => x.grund)).toContain(`Freigabe übernommen aus v${v1.version}`);
-    expect(nein, JSON.stringify(nein)).toBe(null);
+    expect(letzteFreigabe(v2)).toBe(null);
+    expect(v2.verlauf.map((x) => x.grund)).not.toContain(`Freigabe übernommen aus v${v1.version}`);
+    expect(nein && nein.code).toBe("pflicht_vor_unterschrift");
+    const f2 = await dokumentAblage.freigeben(v2.id, { von: "P-LN-Management", grund: "Kunde telefonisch bestätigt", gabarit: gab });
+    expect(f2.refus, JSON.stringify(f2.refus)).toBeUndefined();
     const s = await dokumentAblage.unterschreiben(v2.id, gab, { zone: zeile.id, bild: STRICH, person: SAKRA, einsaetze, kundenName: "" });
     expect(s.refus, JSON.stringify(s.refus)).toBeUndefined();
   });

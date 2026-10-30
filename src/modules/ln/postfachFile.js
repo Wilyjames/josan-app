@@ -37,7 +37,7 @@
 //  dire « pas lu », jamais « vide », et aucun `x || {}` ne couvre un manque.
 // ============================================================
 import { entscheidungen } from "../../lib/entscheidungen.js";
-import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
+import { ansichtenVon, darfSchreiben } from "../../lib/roles.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // QCM C2
 import {
   postfachQuellen, AKTION, AKTION_TABELLE, ERWARTUNG_STAND, NICHT_GEMESSEN,
   KONTROLLE_ANGENOMMEN, KONTROLLE_OFFEN, HERKUNFT_DOKUMENT, HERKUNFT_KLASSISCH,
@@ -366,11 +366,11 @@ export const GESTEN = Object.freeze([
  *  déposer un fichier n'accorde pas automatiquement le droit d'accepter un
  *  LN »). L'écran ne simule pas un contrôle que la porte ne fait pas : il le
  *  dit, et la séparation est un arbitrage de Wilfrid (§15, délégations). */
-const NICHT_GETRENNT = new Set(["annehmen", "archivieren"]);
+const NICHT_GETRENNT = new Set([]);   /* QCM C2 (Inhaber, 30.10.2026) — « Droit séparé donné aux 9 mêmes profils ; vous retirez ensuite vous-même à l'écran Droits » : Annehmen, Archivieren und KW abschließen fragen ZUSÄTZLICH zu « dateien » das Recht LN_POSTFACH_RECHT (Migration 20261031131500), Standard = die neun Profile vom 30.10. — niemand gewinnt, niemand verliert */ export const LN_POSTFACH_RECHT = "sonder.ln_postfach_entscheiden"; export const LN_POSTFACH_STANDARD = Object.freeze(["master", "chefin", "teamleiter", "einsatzleiter", "kraftstoff", "fuhrpark", "verwaltung", "lohn", "lnb"]); export const LN_POSTFACH_GESTEN = Object.freeze(["annehmen", "archivieren", "abschluss"]);
 
 export const RECHT_TEXT = Object.freeze({
   sehen: "Dieses Profil sieht weder die Leistungsnachweise noch das Baustellen-Postfach.",
-  schreiben: "Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf.",
+  schreiben: "Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf.", entscheiden: "Annehmen, Archivieren und KW abschließen braucht das Recht „LN-Postfach: annehmen, archivieren, KW abschließen“.",   // QCM C2
 });
 
 /**
@@ -390,12 +390,12 @@ export function postfachRechte(drole, schreibRechte = null) {
       out[g] = { darf: sieht, bereich: null, grund: sieht ? null : RECHT_TEXT.sehen, getrennt: true };
       continue;
     }
-    const darf = sieht && schreibt;
+    const entscheidet = !LN_POSTFACH_GESTEN.includes(g) || rechtOderStandard(LN_POSTFACH_RECHT, p, LN_POSTFACH_STANDARD); const darf = sieht && schreibt && entscheidet;   // QCM C2
     out[g] = {
       darf, bereich: POSTFACH_BEREICH,
       // Le motif le plus PRÉCIS pour un geste d'écriture : le droit d'écrire
       // d'abord (c'est lui que la porte jugera), la vue ensuite.
-      grund: darf ? null : (!schreibt ? RECHT_TEXT.schreiben : RECHT_TEXT.sehen),
+      grund: darf ? null : (!schreibt ? RECHT_TEXT.schreiben : !sieht ? RECHT_TEXT.sehen : RECHT_TEXT.entscheiden),
       getrennt: !NICHT_GETRENNT.has(g),
     };
   }

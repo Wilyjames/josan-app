@@ -700,7 +700,7 @@ export function naechsteAktion(dossier) {
     || dossier.kontrolle.stand === KONTROLLE_UNBEKANNT) {
     return { code: AKTION.ABGLEICH_PRUEFEN, ...AKTION_TABELLE[AKTION.ABGLEICH_PRUEFEN] };
   }
-  if (dossier.kontrolle.stand === KONTROLLE_ANGENOMMEN) return nichts;
+  if (dossier.kontrolle.stand === KONTROLLE_ANGENOMMEN || dossier.kontrolle.stand === KONTROLLE_KLASSISCH) return nichts;   // QCM K10.12b (30.10.2026) : die Annahme auf der LN-Tafel genügt, das Postfach übernimmt sie
   // Un refus, historique ou non, laisse la prestation SANS justificatif
   // accepté : la suite est un nouveau LN, pas un contrôle du refus.
   if (dossier.kontrolle.stand === KONTROLLE_ABGELEHNT) {
@@ -709,7 +709,7 @@ export function naechsteAktion(dossier) {
   if (dossier.nachweise.papier || dossier.nachweise.digital
     || dossier.kontrolle.stand === KONTROLLE_KLASSISCH) {
     const v = dossier.nachweise.vollstaendigkeit;
-    if (v.gemessen && v.offenImApp && v.offenImApp.length) {
+    if (v.gemessen && v.offenImApp && v.offenImApp.length && !dossier.nachweise.papier) {   // QCM K10.4b (30.10.2026) : ein Papier-Rücklauf wird « geprüft » — die App misst keine Unterschrift auf Papier
       return { code: AKTION.UNTERSCHRIFT_ANFORDERN, ...AKTION_TABELLE[AKTION.UNTERSCHRIFT_ANFORDERN] };
     }
     if (dossier.kontrolle.stand === KONTROLLE_OFFEN || dossier.kontrolle.stand === KONTROLLE_KLASSISCH) {
@@ -1121,8 +1121,8 @@ export function attentenAusPlan(schichten, { einheit = EINHEIT_SCHICHT } = {}) {
  *  « contrôle attendu ».
  */
 function deckungsStandVon(d) {
-  if (d.kontrolle.stand === KONTROLLE_ANGENOMMEN && !d.neuPruefen) return ERWARTUNG_STAND.GEDECKT;
-  if (d.nachweise.papier || d.nachweise.digital || d.kontrolle.stand === KONTROLLE_KLASSISCH
+  if ((d.kontrolle.stand === KONTROLLE_ANGENOMMEN || d.kontrolle.stand === KONTROLLE_KLASSISCH) && !d.neuPruefen) return ERWARTUNG_STAND.GEDECKT;   // QCM K10.12b : auf der Tafel angenommen = gedeckt
+  if (d.nachweise.papier || d.nachweise.digital
     || (d.kontrolle.stand === KONTROLLE_ANGENOMMEN && d.neuPruefen)) {
     return ERWARTUNG_STAND.PRUEFUNG_ERWARTET;
   }

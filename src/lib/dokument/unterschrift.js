@@ -340,7 +340,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   // La libération est celle de CETTE version : un brouillon modifié après
   // coup perd la sienne (ablage.js), et le blocage revient.
   const offen = offenePflicht(d);
-  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) });
+  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) }); if (/^LNW-/i.test(txt(d.vorlage)) && !letzteFreigabe(d) && [RECHT_ART.ZEILE, RECHT_ART.FUNKTION].includes(zone.recht && zone.recht.art)) return refus("freigabe_vor_unterschrift");   // QCM K10.6b (30.10.2026, ⚠ retrait gewollt) : der MITARBEITER (eigene Zeile, Sakra-Zone) unterschreibt einen LN erst nach der Freigabe des LN-Managements ; Kunde und Büro-Zonen wie bisher
   const name = txt(person && person.name);
   if (!name) return refus("ohne_person");
   const r = zone.recht || {};

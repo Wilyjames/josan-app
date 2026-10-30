@@ -65,6 +65,8 @@ describe("R35 L1 ① — MA → signer → enregistré", () => {
     welt();
     vi.resetModules();
     const { dokumentAblage, dok, gabarit } = await abgelegt();
+    // QCM K10.6b (Inhaber, 30.10.2026) : signé APRÈS la Freigabe du LN-Management.
+    await (await import("../../__tests__/qcm-los-l2/_freigabe.js")).freigabeEinspielen(dok.id);
     // le fil de MaDokument : la porte, avec la personne et les Einsätze du document
     const faden = (id, a) => dokumentAblage.unterschreiben(id, gabarit, { ...a, person: BERTA, einsaetze: EINS() });
     const { r, nein } = await unterschriftSpeichernAusfuehren(faden, dok.id, { zone: "sakra", bild: STRICH, kundenName: "" });

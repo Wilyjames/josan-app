@@ -182,7 +182,7 @@ export const DOKUMENT_REFUS = {
   schon_archiviert:      "Dieser Leistungsnachweis ist bereits archiviert.",
   kein_sakra_auf_den_schichten:
     "Auf den Schichten dieses Dokuments steht niemand mit einem Code 150, 175, 325 oder 350 — nur diese Personen halten das Gerät, wenn der Kunde unterschreibt. Die Unterschrift auf dem Papier bleibt offen.",
-  pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
+  pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.", freigabe_vor_unterschrift: "Erst nach der Freigabe durch das LN-Management wird unterschrieben — diese Fassung ist noch ein Entwurf.", ohne_zuordnung: "Erst zuordnen: ohne Baustelle und Leistungszeitraum wird ein Leistungsnachweis nicht angenommen.",   // QCM K10.6b, K10.3b (30.10.2026)
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
   inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.", nur_kopf: "Das Dokument ist nicht vollständig geladen — bitte erneut öffnen und dann speichern.",   // nur_kopf : K3-SCHALTER-D2, kopfWache.js
   // 01.10.2026 · Q-B1 ⑥ — UNE FASSUNG N'A QU'UNE SUITE. Deux versions neuves
@@ -1084,19 +1084,19 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
   // la libération passe sur vN+1, au nom de qui l'a donnée, et le Verlauf le dit.
   // Une Pflichtangabe changée demande une libération neuve (la phrase du refus
   // nomme qui libère : unterschriftSpeichern.js#FREIGABE_DURCH_LN).
-  const frei = letzteFreigabe(d);
-  if (frei && offenePflicht(neu).length && pflichtSpur(d) === pflichtSpur(neu)) {
-    const text = `Freigabe übernommen aus v${d.version}`;
-    neu.entscheidungen = [{ ...frei, version: neu.version, grund: frei.grund ? `${text} — ${frei.grund}` : text }];
-    neu.verlauf = [...neu.verlauf, { von: Z_ENTWURF, nach: Z_ENTWURF, am: jetzt || null, wer: frei.von, grund: text }];
-  }
+  // QCM K10.16b (Inhaber, 30.10.2026) : « Non, nouvelle validation dès qu'un
+  // contenu validé change ». Die Freigabe geht NICHT mehr auf vN+1 über, auch
+  // wenn die offenen Pflichtangaben gleich bleiben : `entscheidungen: []` (oben)
+  // lässt sie hinter sich, und das LN-Management gibt die neue Fassung neu frei.
+  // (Bis 30.10. : R35-Entscheid 1 vom 28.10., « Freigabe übernommen aus vN ».)
+  // Bank : src/__tests__/qcm-los-l2/qcm-los-l2.test.js
   return { dokument: { ...neu, zustand: offenePflicht(neu).length ? Z_ZU_ERGAENZEN : Z_ENTWURF } };
 }
 
-/** Les Pflichtangaben ouvertes d'un document, sous une forme comparable. */
-function pflichtSpur(dok) {
-  return JSON.stringify(offenePflicht(dok).map((z) => [txt(z.feld), txt(z.label), txt(z.grund)]));
-}
+/** Les Pflichtangaben ouvertes d'un document, sous une forme comparable.
+ *  QCM K10.16b : neueVersion ne s'en sert plus (aucune libération ne passe) ;
+ *  la fonction reste exportée pour les lecteurs qui comparent deux versions. */
+export function pflichtSpur(dok) { return JSON.stringify(offenePflicht(dok).map((z) => [txt(z.feld), txt(z.label), txt(z.grund)])); }
 
 /** La chaîne complète d'une racine, de la version 1 à la dernière. */
 export function versionsKette(liste, wurzel) {

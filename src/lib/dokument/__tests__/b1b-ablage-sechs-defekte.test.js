@@ -137,6 +137,8 @@ describe("③ korrekturAnfordern — une demande identique encore ouverte", () =
     const p = await dokumentAblage.papierLnAnlegen({ datei: SCAN_A, von: "Anna Muster" });
     await anfrage(p.dokument.id);
     expect((await anfrage(p.dokument.id, { grund: "P-Datum stimmt nicht" })).wiederholung).toBe(false);
+    // QCM K10.3b (Inhaber, 30.10.2026) : d'abord rattacher, puis accepter.
+    expect((await dokumentAblage.zuordnen(p.dokument.id, { baustelle: "P-Bau|0", zeitraum: { von: "2026-10-05", bis: "2026-10-11" }, grund: "P-zugeordnet", von: "Anna Muster" })).refus).toBeUndefined();
     expect((await dokumentAblage.akzeptieren(p.dokument.id, { von: "Anna Muster" })).refus).toBeUndefined();
     expect((await anfrage(p.dokument.id)).wiederholung, "une demande fermée ne se repose plus").toBe(false);
     const [d] = await dokumente();
