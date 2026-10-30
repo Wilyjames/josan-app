@@ -56,7 +56,7 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
   - (b) Der Assistent bleibt rein lokal. Dann ist die KI-Brücke abzuschalten.
 
 **Befund 2 · K11.7 · ROT** (Schirm, Staging, nur gelesen)
-- **Was passiert:** Der Server-Trigger `trg …` in `supabase/migrations/20260717100002_p2_notification_triggers.sql:117` (`benachrichtige_mitarbeiter`) schreibt bei jeder Zuweisung `offen` eine Glocke `schicht_zuweisung` „Neue Schicht am …“ **ohne `ziel`**. Für m01 sind es 21 Stück, alle am 29.10. um 22:10 entstanden, auch für vergangene Schichten (24.09., 14.10.). Daneben stehen 20 Client-Glocken „Neue Schicht zugewiesen“ mit `ziel`.
+- **Was passiert:** Der Server-Trigger `trg_70_benachrichtigung` → `zuweisung_benachrichtigen()` in `supabase/migrations/20260717100002_p2_notification_triggers.sql:117` (`benachrichtige_mitarbeiter`) schreibt bei jeder Zuweisung `offen` eine Glocke `schicht_zuweisung` „Neue Schicht am …“ **ohne `ziel`**. Für m01 sind es 21 Stück, alle am 29.10. um 22:10 entstanden, auch für vergangene Schichten (24.09., 14.10.). Daneben stehen 20 Client-Glocken „Neue Schicht zugewiesen“ mit `ziel`.
 - **Folge 1:** `App.jsx:19848` (`if(z.block==null||z.tag==null)return true`) quittiert bei „✓ Bestätigen“ nur die Glocke. Die echte Bestätigung wird nicht geschrieben; das Büro sieht die Schicht weiter offen. Einen Server-Weg von `notifications.bestaetigt_am` zu `zuweisungen` gibt es nicht.
 - **Folge 2:** `schichtVergangen` (`notifications/logic.js:340`) braucht `ziel.weekTag/tag` und lässt deshalb die Knöpfe auch auf vergangenen Schichten stehen (n°191).
 - **Folge 3:** Ein Klick auf die Zeile führt nirgendwohin.
