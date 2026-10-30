@@ -121,6 +121,20 @@ describe("K3-LN-NAVI · die Eingangstafel zeigt, was die Lesung sagt", () => {
     expect(html).not.toContain('data-filter="baustelle"');
   });
 
+  it("der KW-Schalter sagt geradeheraus, ob er gerade eingrenzt", () => {
+    const w = welt();
+    const html = zeige({ lesung: w.lesung, kaesten: w.kaesten });
+    // Beim Öffnen: ALLE Wochen. Der Schalter der gemeinsamen Komponente
+    // zeigt die laufende Woche an, auch wenn keine gewählt ist — diese
+    // Zeile verhindert den Fehlschluss in beide Richtungen.
+    expect(html).toContain('data-testid="ln-eingang-kw-stand"');
+    expect(html).toContain("Alle Wochen");
+    expect(html).toContain("grenzt auf Wunsch");
+    // Ein ungeprüfter Nachweis aus einer früheren Woche steht also da.
+    expect(html).toContain("nord-kw40.pdf");
+    expect(html).toContain("buero-kw41.pdf");
+  });
+
   it("bei 390 px liegt die Navigation in einer Zeile mit Filter-Knopf", () => {
     const w = welt();
     const html = zeige({ lesung: w.lesung, kaesten: w.kaesten, schmal: true });

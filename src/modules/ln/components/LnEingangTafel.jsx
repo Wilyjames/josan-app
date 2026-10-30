@@ -325,12 +325,31 @@ export default function LnEingangTafel({
 
   // Suche und Chips über die gemeinsame Komponente; die KW danach, über den
   // GANZEN Leistungszeitraum (siehe Kopf der Datei).
-  const treffer = useMemo(() => {
-    if (!basis) return null;
-    const t = n.treffer(basis, SUCH_FELDER, { pruefer: PRUEFER });
-    const k = n.kw ? kwSchluessel(n.kw) : null;
-    return k ? t.filter((d) => kwsVonDossier(d).includes(k)) : t;
-  }, [basis, n]);
+  const ohneKw = useMemo(() => (basis ? n.treffer(basis, SUCH_FELDER, { pruefer: PRUEFER }) : null), [basis, n]);
+  const kwSchl = n.kw ? kwSchluessel(n.kw) : null;
+  const treffer = useMemo(
+    () => (!ohneKw ? null : (kwSchl ? ohneKw.filter((d) => kwsVonDossier(d).includes(kwSchl)) : ohneKw)),
+    [ohneKw, kwSchl]);
+
+  // WAS DER KW-SCHALTER VERSCHWEIGEN WÜRDE.
+  //
+  // `KwSchalter` der gemeinsamen Komponente zeigt die LAUFENDE Woche an,
+  // auch wenn gar keine Woche gewählt ist (`nav.kw === null`) : der Schalter
+  // sagt dann „KW 44“, während die Liste auch KW 43 trägt. Für einen Eingang
+  // ist das gefährlich in beide Richtungen — entweder man glaubt, gefiltert
+  // zu sein, und übersieht nichts; oder man glaubt es nicht und übersieht
+  // einen ungeprüften Nachweis aus einer früheren Woche.
+  //
+  // Diese Zeile sagt beides geradeheraus und gibt den Weg zurück, den die
+  // Komponente noch nicht hat (gemeldet an K1-NAVI auf #36). Bis dahin ist
+  // es die sichere Variante : angezeigt, nicht verschwiegen.
+  const ausserhalb = useMemo(() => {
+    if (!ohneKw || !kwSchl) return null;
+    const drin = new Set(treffer.map((d) => d.id));
+    const raus = ohneKw.filter((d) => !drin.has(d.id));
+    return { anzahl: new Set(raus.map((d) => d.id)).size,
+      offen: new Set(raus.filter((d) => zustandMetaVon(eingangsZustand(d)).offen).map((d) => d.id)).size };
+  }, [ohneKw, treffer, kwSchl]);
 
   const listen = useMemo(() => eingangsListen(treffer, { gemessen: !!(lesung && lesung.gemessen) }), [treffer, lesung]);
   const jeBaustelle = useMemo(() => gruppenNachBaustelleUndZeitraum(treffer, { achse }), [treffer, achse]);
@@ -366,6 +385,21 @@ export default function LnEingangTafel({
         filter={filter} gruppen={GRUPPEN} kw
         zaehler={{ treffer: treffer.length, gesamt: basis.length, einheit: EINHEIT }}
         leer={tt("Kein Leistungsnachweis in dieser Auswahl.")} />
+
+      {/* DER STAND DES KW-SCHALTERS, IN WORTEN. */}
+      <p className="lnp-hinweis" data-testid="ln-eingang-kw-stand">
+        {!kwSchl
+          ? tt("Alle Wochen — der KW-Schalter grenzt auf Wunsch auf eine Woche ein.")
+          : <>
+            {tt("Nur")} {kwText(kwSchl)}.{" "}
+            {ausserhalb && ausserhalb.anzahl
+              ? `${ausserhalb.anzahl} ${tt("Nachweise liegen außerhalb dieser Woche, davon")} ${ausserhalb.offen} ${tt("offen.")}`
+              : tt("Außerhalb dieser Woche liegt nichts.")}{" "}
+            <button type="button" className="linkbtn" data-testid="ln-eingang-alle-wochen"
+              title={tt("Die Einschränkung auf eine Kalenderwoche aufheben")}
+              onClick={() => n.setKw(null)}>{tt("Alle Wochen")}</button>
+          </>}
+      </p>
 
       {/* DIE HERKUNFT, IN ZAHLEN. Die vier Quellen des Auftrags stehen
           NEBENEINANDER und schließen sich aus : ihre Summe ist das Ganze. */}

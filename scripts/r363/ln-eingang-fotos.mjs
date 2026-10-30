@@ -35,6 +35,9 @@ const PORT = Number(arg("port", 5181));
 const AUS = path.resolve(arg("aus", path.join(process.env.BANK_TMP || "/tmp", "ln-eingang-fotos")));
 const BASIS = `http://localhost:${PORT}`;
 const ZIEL = `${BASIS}/ln/kw${KW}-${JAHR}?dev=dispo`;
+// Das Profil, das der Harnisch wählt. Der Standard ist das breiteste :
+// der Bildschirm soll gezeigt werden, nicht ein Rechte-Fall geprüft.
+const PROFIL = arg("profil", "Administrator");
 const CHROME = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && fs.existsSync(p));
 
 // LA GARDE : nur localhost. Eine Anmeldung an Staging oder Prod ist in
@@ -75,10 +78,46 @@ async function lauf() {
       page.on("pageerror", (e) => kaputt.push(String(e && e.message)));
       await page.goto(ZIEL, { waitUntil: "domcontentloaded" });
 
+      // DAS PROFIL. Das Konto des Harnischs trägt alle Profile, die App
+      // fragt daher « Profil wählen » — wie bei einem echten Master. Hier
+      // wird das Profil GEKLICKT, nicht umgangen : die Regel von App.jsx
+      // bleibt die Regel (`dev-harnisch.js`, Klausel 301).
+      const profil = page.getByRole("button").filter({ hasText: PROFIL }).first();
+      // Erst warten, bis die App STEHT : ein `count()` auf eine noch nicht
+      // gebootete Seite gibt 0, und die Wahl würde stumm übersprungen.
+      await Promise.race([
+        profil.waitFor({ state: "visible", timeout: 90000 }).catch(() => null),
+        page.locator('[data-anker="menue-eintrag-ln"]').first()
+          .waitFor({ state: "attached", timeout: 90000 }).catch(() => null),
+      ]);
+      if (await profil.count() > 0 && await profil.isVisible().catch(() => false)) {
+        await profil.click();
+        await page.waitForTimeout(2500);
+      }
+      // Nach der Wahl steht das MENÜ da. Der Eintrag « Leistungsnachweise »
+      // wird geklickt, wie ein Mensch es tut — kein Zustand wird von außen
+      // gesetzt, keine Garde übersprungen.
+      const menue = page.locator('[data-anker="menue-eintrag-ln"]').first();
+      await menue.waitFor({ state: "visible", timeout: 90000 });
+      // Die Adresse `/ln/kw…` hat den Schirm schon gewählt (`class="on"`).
+      // Dann wird NICHT geklickt : der Eintrag steht weit unten in der
+      // Seitenleiste, und ein Klick ins Leere bricht nur die Bank.
+      const schonAn = await menue.evaluate((el) => el.classList.contains("on"));
+      if (!schonAn) { await menue.scrollIntoViewIfNeeded(); await menue.click(); await page.waitForTimeout(2500); }
+
       // Der Reiter « Postfach » des LN-Managements.
       const postfach = page.getByRole("tab", { name: "Postfach", exact: true })
         .or(page.getByRole("button", { name: "Postfach", exact: true })).first();
-      await postfach.waitFor({ state: "visible", timeout: 60000 });
+      try {
+        await postfach.waitFor({ state: "visible", timeout: 90000 });
+      } catch (e) {
+        // Sagen, WAS am Schirm stand. Eine Bank, die nur « Timeout » sagt,
+        // kostet einen ganzen Lauf, um dasselbe noch einmal nicht zu wissen.
+        const knoepfe = (await page.locator("main button, section button").allInnerTexts()).slice(0, 40);
+        console.error("AM SCHIRM: " + knoepfe.join(" / ").replace(/\s+/g, " ").slice(0, 900));
+        await page.screenshot({ path: path.join(AUS, `${MARKE}-${name}-STECKEN.png`), fullPage: true });
+        throw e;
+      }
       await postfach.click();
       await page.locator('[data-anker="ln-postfach"]').first().waitFor({ state: "visible", timeout: 60000 });
       await page.waitForTimeout(600);
