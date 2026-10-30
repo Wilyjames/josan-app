@@ -30,6 +30,7 @@ import { ansichtenVon } from "../../lib/roles.js";
 import { modulListe, modusVon, modiFuer } from "../../lib/rechteModule.js";
 import { rechteVonRolle, vorschauBerechnen } from "../../lib/rechteModule.js";
 import RechteMatrix from "../../modules/rechte/RechteMatrix.jsx";
+import { KONTEN_ROLLE_OHNE_PROFIL_SQL } from "../../../scripts/rechte/konten-rolle-ohne-profil.mjs";   // FEHLER 20, zweite Auflage
 
 const ERSTE = "20261028030000_w4_rechte_einheit.sql";
 let db;
@@ -186,4 +187,40 @@ describe("K4-RECHTE-SCHIRM ⑥ Schirm", () => {
     expect(box && box[0]).toMatch(/disabled=""/);
   });
 
+});
+
+// FEHLER 20 · zweite Auflage K4-PRÜFER-RS (#43 6525688016 §3) : der Zähler
+// `konten_rolle_ohne_profil` ist F2 wortgleich (scripts/rechte/konten-rolle-ohne-profil.mjs).
+// Gemessen wird, um wie viel er je hinzugefügtem Konto steigt.
+describe("FEHLER 20 · Zähler konten_rolle_ohne_profil = F2", () => {
+  const zaehlen = async () => Number((await q(KONTEN_ROLLE_OHNE_PROFIL_SQL))[0].count);
+  async function konto(i, { drole, rolle, aktiv = true }) {
+    const id = uid(i);
+    await q("insert into auth.users (id, email) values ($1, $2)", [id, `${id.slice(-4)}@k4.test`]);
+    await q("insert into public.profiles (id, email, role, drole) values ($1, $2, 'disposition', 'lohn')", [id, `${id.slice(-4)}@k4.test`]);
+    await q("update public.profiles set drole = $2, rolle = $3::public.rolle, aktiv = $4 where id = $1", [id, drole, rolle, aktiv]);
+    const z = (await q("select drole, rolle::text as rolle, coalesce(aktiv, true) as aktiv from public.profiles where id = $1", [id]))[0];
+    expect(z, "die Ausgangslage des Kontos steht wie gesetzt").toEqual({ drole, rolle, aktiv });
+  }
+  const neue = [uid(20), uid(21), uid(22)];
+  afterAll(async () => {
+    await q("delete from public.profiles where id = any($1::uuid[])", [neue]);
+    await q("delete from auth.users where id = any($1::uuid[])", [neue]);
+  });
+
+  it("lohn → material (rolle bleibt lohn) : +1", async () => {
+    const vor = await zaehlen();
+    await konto(20, { drole: "material", rolle: "lohn" });
+    expect(await zaehlen()).toBe(vor + 1);
+  });
+  it("(i) ein Profil, das auf NULL abbildet : das Konto zählt (+1), es fällt nicht heraus", async () => {
+    const vor = await zaehlen();
+    await konto(21, { drole: null, rolle: "lohn" });
+    expect(await zaehlen()).toBe(vor + 1);
+  });
+  it("(ii) ein deaktiviertes Konto mit veralteter rolle zählt nicht (+0)", async () => {
+    const vor = await zaehlen();
+    await konto(22, { drole: "material", rolle: "lohn", aktiv: false });
+    expect(await zaehlen()).toBe(vor);
+  });
 });
