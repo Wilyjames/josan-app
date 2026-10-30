@@ -73,7 +73,7 @@ async function szeneSpielen(browser, sz, aus) {
       : sz.ansichten.map((v) => ({ id: v, pfad: adresseBauen({ view: v, montag: null }) }));
     for (const z of ziele) {
       await page.goto(BASIS + z.pfad, { waitUntil: "domcontentloaded", timeout: 45000 });
-      await warten(4500);
+      await warten(Number(process.env.K0304_WARTEN || 4500));
       const l = await lesen(page);
       await fotos(page, aus, `${sz.rolle}-${z.id}`);
       out.schirme.push({ id: z.id, soll: z.pfad, ...l });
