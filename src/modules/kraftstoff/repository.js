@@ -20,7 +20,7 @@
 //  seedeDemoKraftstoff() : 3 Anfragen (eingereicht / angenommen /
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
-import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
+import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { backendFuer } from "../../data/backendFlag.js";
@@ -115,7 +115,7 @@ const norm = (s) => {
   for (const k of LISTEN) o[k] = ALS_LISTE(o[k]);
   o.konten = (o.konten && typeof o.konten === "object" && !Array.isArray(o.konten)) ? o.konten : {};
   return o;
-};   let fuelreqLesung = null; const fuelreqGeteilt = (lesen) => { if (fuelreqLesung) return fuelreqLesung; const p = fuelreqLesung = lesen(); setTimeout(() => { if (fuelreqLesung === p) fuelreqLesung = null; }, 0); return p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois ; le tour suivant relit (jamais une valeur gardée) ; les écritures lisent toujours par `sGet`
+};   let fuelreqLesung = null; try { aufSchreiben(() => { fuelreqLesung = null; }); } catch { /* doublure de banc sans bus d'écritures */ } const seitherGeschrieben = (ab) => { try { return kuerzlichGeschrieben(FUELREQ_KEY, Date.now() - ab + 1); } catch { return true; } }; const fuelreqGeteilt = (lesen) => { const l = fuelreqLesung; if (l && !seitherGeschrieben(l.ab)) return l.p; const e = fuelreqLesung = { ab: Date.now(), p: null }; e.p = lesen(); const fertig = () => { if (fuelreqLesung === e) fuelreqLesung = null; }; Promise.resolve(e.p).then(fertig, fertig); return e.p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois — seulement TANT QU'ELLE EST EN VOL : rendue, elle est oubliée, et toute écriture de CE poste l'oublie aussi : achevée (`aufSchreiben`) ou seulement COMMENCÉE depuis son départ (`kuerzlichGeschrieben`) — la réponse d'une lecture partie avant l'écriture porte l'état d'avant (30.10, K4-ROT : une lecture gardée jusqu'au tour suivant rendait l'état d'AVANT l'écriture) ; les écritures lisent toujours par `sGet`
 
 // ------------------------------------------------------------
 //  COUPURE SUR SALAIRE (Wortlaut 25.07, point 24)
