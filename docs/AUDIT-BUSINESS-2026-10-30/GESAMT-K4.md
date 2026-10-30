@@ -101,7 +101,7 @@ Die Datei:Zeile-Angaben gelten für `ad11ace5f`. Die Spalte „Bereiche“ nennt
 | G37 | hoch | `src/legacy/App.jsx:930-935` → `src/lib/ui-schrift.js:130`, `src/styles/tokens.js:42` gegen `src/styles.js:4585-4589` | Die Telefon-Schriftstufe ist wirkungslos, weil `applyUi` die Schriftvariablen inline setzt. Gemessen bei 390 px: MA-Reiter 9 px. 49–65 % der Textknoten liegen unter 12 px (MA-Chat, MA-Profil, TL-Bestätigungen, TL-Durchführung). Das Tablet bekommt größere Schrift als das Telefon. | 36 #1 | Die Telefonstufe in `fsVariablen` einrechnen (`matchMedia`). Bank: Anteil Text < 12 px je Ansicht bei 390 px. | S, 2–3 h | n |
 | G38 | hoch | `supabase/functions/admin-accounts/index.ts:234-328`; `20261027040100_app_state_eigen.sql:70` | `invite` prüft nicht, ob eine Fiche schon ein Konto hat. Ein zweites Konto auf dieselbe Fiche liest deren Lohn-PDFs und Eigen-Teile. Aus dem Code hergeleitet, nicht live gemessen. | 38 #2, #13 | Entscheiden, ob eine Fiche mehrere Konten tragen darf. Wenn nein: Serverprüfung und Eindeutigkeit auf `profiles.mitarbeiter_id`. `drole = null` bei MA-Konten. | S, 2–3 h | j |
 | G39 | hoch | `supabase/migrations/20261029180700_r35_ma_fahrgemeinschaft_nachzug.sql:157` (`app_state_lesbar … else true`) | Der MA liest ganz (PGlite gemessen): `state:dispomsgs`, `state:notifv2`, `state:koordination`, `state:statistik`, `state:dokumente`, `file:dokp-*` (nicht-medizinische Personalakte) und weitere. Das ist teilweise als W4-Phase 2 bekannt. | 38 #3 | Reihenfolge der Phase 2 entscheiden, zuerst `state:dispomsgs`, `state:notifv2` und `file:dokp-*`. Kein Recht wird entzogen, das eine MA-Funktion braucht. | L, 16 h | j |
-| G40 | hoch | `supabase/migrations/20260902190000_q23_lohn_lesen_einsatzleitung.sql:43` | Das Einsatzleiter-Profil liest mit `lohn.select` neun Lohn- und Büroschlüssel ganz, darunter `lohnfreigabe`, `azkkorrektur` und `lohnkosten`. Die €-Maske wirkt nur im Client. | 38 #4 | Entscheiden: Soll die Einsatzleitung das ganz lesen? Alternative ist eine Projektion ohne € (verengt die Form, entzieht kein Recht). | M, 6 h | j |
+| G40 | hoch | `supabase/migrations/20260902190000_q23_lohn_lesen_einsatzleitung.sql:43` | Das Einsatzleiter-Profil liest mit `lohn.select` neun Lohn- und Büroschlüssel ganz, darunter `lohnfreigabe`, `azkkorrektur` und `lohnkosten`. Die €-Maske wirkt nur im Client; dass die EL Euro sieht, ist gewollt (Q23). | 38 #4 | Bewusst so durch Inhaber-Entscheid Q23 (02.09; Kopf der Migration: Der Suivi zeigt Euro, „c'est le sens de sa décision“). Keine Verengung vorschlagen. Offen ist nur die Kenntnisnahme, dass der Umfang neun Schlüssel ganz umfasst (auch `lohnfreigabe`, `azkkorrektur`), und ein Hinweis im Schirm. | M, 6 h | j |
 | G41 | hoch | `supabase/migrations/20261029140000_r33_lohnkosten_ablage_recht.sql:100`; Absicht in `20261027110000_w4_schreibmatrix_luecken.sql:24-28` | Ein Schlüssel ohne Zeile in der Schreibmatrix ist für jedes Profil schreibbar, das ihn lesen kann. QM, Statistik, Lohn, Verwaltung, PM, Unterkunft und Fahrgemeinschaft schreiben so `plan:week:*` ohne `plan.write`. Alle Dispo-Profile schreiben die Audit-Journale `state:admin_reset_audit` und `state:kaskade_journal`. Der Server prüft für `state:koordination` nur `schreiben.koordination` (26 F9). | 38 #5; 26 F9 | Entscheiden: Zeilen für `plan:week:*` (`plan.write`) und für die Journale (nur anhängen), oder den Standard „erlaubt“ für 3.x bewusst belassen. Die Wirkung auf den Plan hängt an `read_from` (G4). | M, 4 h | j |
 | G42 | hoch | `supabase/migrations/20260925090100_push_kette_die_uhr.sql:37` | Es gibt keinen regelmäßigen Datenqualitäts-Lauf: Auf Staging laufen nur Push-Crons. `kv_spiegel_fehler` (21 Einträge in 7 T) meldet niemand. Die Paritätsprüfung rauscht (leer gegen `NULL`). `kv-spiegel.mjs` deckt 51 von 113 Domänen ab, mit Prod als Standardziel und ohne `read only`-Rahmen. | 39 #1, #5, #6, #9 | Täglicher Lauf, nur lesend, nur Zähler, mit Alarm (Abfragen in 39 §3). Parität je Feld mit `nullif(btrim())`. `kv-spiegel.mjs` mit `read only`-Rahmen und ohne Standardziel. | M, 6–8 h | j |
 | G43 | hoch | `supabase/migrations/20260912170000_lohn_buero_prozesstabellen.sql:129-133`; `20260912140000_m1_….sql:369` | Die Personen-Identität hängt am Namen. `lohn_ma_uuid` löst über `lower(name)` auf und ignoriert `aktiv`: Auf Staging gibt es 25 Paare aus aktiver und ausgetretener Fiche. `wochen_bestaetigungen` ist eindeutig auf den Namensschlüssel, also teilen sich zwei aktive Namensgleiche eine Bestätigung. 44 Personen-Spalten haben keinen FK. | 39 #2, #4, #7, #8 | Tie-Break `aktiv desc, eintritt desc`. Den Namenszweig nur bei genau einem Treffer nutzen. Die Bestätigung zusätzlich an `mitarbeiter_id` binden. Beim Anlegen einer Fiche vor Namensgleichheit warnen. | M, 6–8 h | n |
@@ -117,6 +117,7 @@ Hinweis zu den Perf-Zweigen (Stand `git ls-remote` am 30.10.):
   - `perf/boot-ladewelle` @ `44e287076`. Inhalt laut Commit: Profil und `read_from` je einmal lesen (32 #6, 34 #6), Köpfe-Delta nach eigener Fiche (33 #5, Teil von G2/G3), Ablauf-Glocken mit Typfilter (29 #6).
   - `fix/glocke-senden-ausnahme` @ `62dec7379`: nur die benannte Bank-Ausnahme `glocken_waechter_senden` für die Start-Wächter.
 - Noch **nicht** auf `origin`: `perf/d2-dokumente-tables`, `perf/bundle-geteilt` und `fix/qcm-luecken`. Ihre Zuordnung folgt dem Auftrag, ihr Inhalt ist nicht geprüft.
+- **Nachtrag 30.10. ~12:00Z (Zweigstand):** `perf/boot-ladewelle` steht inzwischen auf `0d4b17514` und ist **ROT** (#43 6521578784, #36 6521588391); er fährt vorerst nicht. `perf/d2-dokumente-tables` (`833257424`), `perf/bundle-geteilt` (`0fef5bb15`) und `fix/qcm-luecken` (`6ad868bab`) liegen auf `origin`, jeweils mit zwei GRÜN. Der übrige Abschnitt beschreibt den Stand 09:19Z.
 - Bei keinem Zweig ist geprüft, ob er die zugeordneten Befunde vollständig schließt.
 
 ### 4.1 Egress / D2
@@ -160,11 +161,11 @@ Hinweis zu den Perf-Zweigen (Stand `git ls-remote` am 30.10.):
 ### 4.3 Rechte gegen RLS (nur Entscheidungen, kein Entzug)
 - **Server liefert mehr, als der Client zeigt:**
   - MA liest Dispo-Interna und `file:dokp-*` (G39);
-  - EL liest Lohn ganz (G40);
+  - EL liest Lohn ganz (G40; gewollt nach Inhaber-Entscheid Q23, nur Kenntnisnahme);
   - Schreibmatrix-Standard „erlaubt“ (G41);
   - Abteilungs-Postfächer im Chat für alle Dispo-Profile (38 #6);
   - `state:finanzen` für 8 Profile ohne Rentabilitätsrecht (38 #8).
-- **Masken nur im Client:** `lohnMaske` (G10), €-Maske für die EL (G40), Vertraulichkeitsschleier im Datencenter (G5), GF-Grenze für Nachträge (G25).
+- **Masken nur im Client:** `lohnMaske` (G10), Vertraulichkeitsschleier im Datencenter (G5), GF-Grenze für Nachträge (G25).
 - **Rechte ohne Serverprüfung:** 36 von 44 Sonderrechten prüft der Server nie. Ein Entzug versteckt nur den Knopf (38 #9). Werksreset: Client `sonder.werksreset`, Server `config.write` (38 #7).
 - **Glocke:** `glocke_senden` (G8) und Server-Dubletten (G9).
 - **Zweige:**
@@ -253,7 +254,7 @@ Hinweis zu den Perf-Zweigen (Stand `git ls-remote` am 30.10.):
 3. **Prod lesen (G4, G42):** Darf der Deploy-Agent Prod täglich nur lesend abfragen (`read_from`, Usage, DQ-Zähler)? — a) ja, täglich · b) nur einmalig jetzt · c) nein.
 4. **`glocke_senden` (G8):** Wie streng wird die Adressierung? — a) MA nur an `dispo` und sich selbst, `on conflict` nur gleicher Absender · b) nur Absenderprüfung · c) belassen.
 5. **Server-Schichtglocke (G9):** Wer ist die Quelle der Schicht- und Bestätigungsglocken? — a) nur die App, Trigger-Teil abschalten · b) nur der Server · c) beide, mit Dublettensperre.
-6. **Lohn im Verlauf (G10):** Werden Stundensätze je Person im Verlauf wie `state:lohnsaetze` behandelt (nur `lohn.saetze_lesen`)? — a) ja, auch serverseitig · b) nur im Client · c) nein.
+6. **Lohn im Verlauf (G10):** Werden Stundensätze je Person im Verlauf serverseitig maskiert wie heute schon im Client? Maßstab bleibt `sonder.verdienst_je_person`, wie bei der bestehenden Client-Maske; das ist kein Entzug, sondern schließt eine Lücke der bestehenden Maske (`GEHALT_AKTIONEN` erfasst `lohn_kondition_*` nicht). — a) ja, auch serverseitig · b) nur im Client · c) nein.
 7. **Globale Demo (G13):** Wie geht es mit ihr weiter? — a) Backends unter Demo auf `kv` zwingen · b) Einschalten sperren, solange ein Bereich `tables` liest · c) in Prod abschaffen.
 8. **Werksreset und Saat-Panel in Prod (30 #7, 38 #7, 40 #3):** Wie werden sie gesichert? — a) Umgebungssperre (zusätzliche Bestätigung in Prod) und Text „Betriebsdaten“; der Knopf folgt dem Serverrecht `config.write`, sodass die GF ihn ebenfalls sieht · b) nur Text und Position ändern · c) belassen.
 9. **Archivieren (G17):** Was nimmt Archivieren aus dem Umlauf, und führt der planFolger weiter nach? — a) die ganze Kette, ohne Nachführen · b) nur die Fassung, ohne Nachführen · c) nur die Fassung, mit Nachführen (heute).
@@ -264,7 +265,7 @@ Hinweis zu den Perf-Zweigen (Stand `git ls-remote` am 30.10.):
 14. **Einsatzleitung und Aufgaben (26 F6):** Darf die EL direkt zuweisen und Ziele setzen? — a) beides · b) nur zuweisen · c) nein (heute).
 15. **Mehrere Konten auf einer Fiche (G38):** Ist das erlaubt? — a) nein, Serverprüfung und Eindeutigkeit · b) ja, mit Warnung · c) belassen.
 16. **MA-Lesematrix Phase 2 (G39):** In welcher Reihenfolge? — a) zuerst `dispomsgs`, `notifv2`, `file:dokp-*` · b) alles auf einmal · c) später.
-17. **Einsatzleitung und Lohnschlüssel (G40):** Was liest die EL? — a) Projektion ohne € · b) ganz lesen (heute) · c) nur einzelne Schlüssel.
+17. **Einsatzleitung und Lohnschlüssel (G40):** Die EL liest Lohn mit `lohn.select`; das hat der Inhaber am 02.09. entschieden (Q23). Keine Option verengt dieses Recht. — a) bleibt wie entschieden, nur dokumentieren · b) zusätzlich Hinweis im Schirm, dass die EL Euro sieht.
 18. **Schreibmatrix-Lücken (G41):** Werden sie geschlossen? — a) `plan:week:*` an `plan.write`, Journale nur anhängen · b) nur die Journale · c) Standard „erlaubt“ für 3.x belassen.
 19. **Chat-Abteilungspostfächer (38 #6):** Werden sie serverseitig nach `chatAbteilungenFuer` getrennt? — a) ja · b) nein.
 20. **`state:finanzen` (38 #8):** Wird es nur mit `rentabilitaet.select` lesbar? — a) ja · b) nein.
@@ -275,7 +276,8 @@ Hinweis zu den Perf-Zweigen (Stand `git ls-remote` am 30.10.):
 25. **Deploy-Reload (33 #6, Wortlaut 371):** Wie oft wird nach einem Deploy neu geladen? — a) nur im Leerlauf · b) höchstens 1× je Stunde gebündelt · c) sofort (heute).
 
 **25 Entscheidungen.** Keine Option entzieht ein Recht. Alle 25 sind darauf geprüft.
-- 16–21 betreffen nur, was der Server heute **ohne** ein vergebenes Recht liefert oder erlaubt. Jedes Profil behält alle Rechte aus `role_permissions`.
+- 16 und 18–21 betreffen nur, was der Server heute **ohne** ein vergebenes Recht liefert oder erlaubt. Jedes Profil behält alle Rechte aus `role_permissions`.
+- 17 betrifft ein vergebenes Recht (`lohn.select` der EL, Inhaber-Entscheid Q23) und bietet deshalb nur Dokumentieren bzw. einen Hinweis an, keine Verengung.
 - 8, 10, 11, 13 und 22 nennen ausdrücklich, dass das bestehende Recht bzw. die Ansicht bleibt.
 - Option „ergänzen“ heißt immer, ein Recht hinzuzufügen.
 
@@ -313,5 +315,5 @@ Hinweis zu den Perf-Zweigen (Stand `git ls-remote` am 30.10.):
 - **Staging-Daten** enthalten Prüf-Bots und VT2609-Spuren. Die Größenordnungen gelten, die Prod-Werte können abweichen.
 - **Perf-Zweige:**
   - `perf/boot-ladewelle` (`44e287076`) und `fix/glocke-senden-ausnahme` (`62dec7379`) liegen auf `origin`. Nur ihre Commit-Beschreibung ist gelesen, keine Bank lief.
-  - `perf/d2-dokumente-tables`, `perf/bundle-geteilt` und `fix/qcm-luecken` lagen am 30.10. nicht auf `origin`.
+  - `perf/d2-dokumente-tables`, `perf/bundle-geteilt` und `fix/qcm-luecken` lagen am 30.10. um 09:19Z nicht auf `origin`; inzwischen liegen sie dort (Nachtrag in Abschnitt 4).
   - Ob ein Zweig die zugeordneten Befunde wirklich schließt, ist nicht geprüft.
