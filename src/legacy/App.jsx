@@ -502,7 +502,7 @@ import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbe
 //  `ZEITBEFUND_KEY` est la clé du sidecar — sans lui passé en `zusatz`, la
 //  carte ne lit QUE la proposition, et l'écart d'un euro reste invisible.
 // ============================================================
-import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
+import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";import { spiegelFuer } from "../modules/zeitbefund/spiegel.js";import { maStundenTeilen, wocheImZeitraum } from "../modules/zeitbefund/maStundenZeitraum.js"; // 22.10, ordre de Wilfrid (volet 3) : le miroir du Mitarbeiter — même arbitre que la paie
 import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // `ungeseheneAbrechnungen` n'est PAS importée ici : la liste nommée est lue par
 // la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
@@ -21239,49 +21239,49 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
   const all=useMemo(()=>allEinsaetze(data).filter(e=>gleicherName(e.name,name))
     .map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date&&e.wirk.zaehlt)
     .map(e=>({...e,sp:spiegelFuer(e,befund)})),[data,name,befund]);
-  const qNet=all.reduce((s,e)=>s+e.sp.echt,0);
+  const jetztMin=Math.floor(Date.now()/60000);const teil=useMemo(()=>maStundenTeilen(all,new Date(jetztMin*60000)),[all,jetztMin]);const zr=teil.zeitraum;const qNet=teil.imZeitraum.reduce((s,e)=>s+e.sp.echt,0);   // W1-i (Audit 03-H1/03-M4) : geleistet = Schicht beendet, Zukunft = « geplant » ; Gesamt, Wochen, Monate und Stundenkonto über einen FESTEN, genannten Zeitraum
   const mkNow=monthKey(new Date());
-  const monat=all.filter(e=>monthKey(e.date)===mkNow);
-  const mNet=monat.reduce((s,e)=>s+e.sp.echt,0);
+  const monat=teil.geleistet.filter(e=>monthKey(e.date)===mkNow);
+  const mNet=monat.reduce((s,e)=>s+e.sp.echt,0);const mPlan=teil.geplant.filter(e=>monthKey(e.date)===mkNow).reduce((s,e)=>s+e.sp.echt,0);
   // n°321 (perMA indexé par NOM : une espace finale et le Verlauf tombait à
   // 0:00 sous un en-tête à 15:00) puis 22.10, ordre de Wilfrid (volet 3) : le
   // Verlauf se regroupe depuis `all` — la MÊME liste refletée que l'en-tête.
-  const proWoche=useMemo(()=>{const je={};all.forEach(e=>{const o=je[e.wi]=je[e.wi]||{n:0,net:0};o.n++;o.net+=e.sp.echt;});
-    return data.weeks.map((w,i)=>({tag:w.tag,label:weekLabel(w),n:je[i]?je[i].n:0,net:je[i]?je[i].net:0}));},[data,all]);
-  const proTag=useMemo(()=>{const m={};all.forEach(e=>{const k=isoDay(e.date);
+  const proWoche=useMemo(()=>{const je={},pl={};teil.imZeitraum.forEach(e=>{const o=je[e.wi]=je[e.wi]||{n:0,net:0};o.n++;o.net+=e.sp.echt;});teil.geplant.forEach(e=>{pl[e.wi]=(pl[e.wi]||0)+e.sp.echt;});
+    return data.weeks.map((w,i)=>({tag:w.tag,label:weekLabel(w),monday:w.monday,n:je[i]?je[i].n:0,net:je[i]?je[i].net:0,plan:pl[i]||0})).filter(r=>wocheImZeitraum(r.monday,teil.zeitraum));},[data,teil]);
+  const proPlan=useMemo(()=>{const m={};teil.geplant.forEach(e=>{const k=isoDay(e.date);const o=m[k]=m[k]||{date:e.date,net:0,bst:new Set()};o.net+=e.sp.echt;o.bst.add(e.baustelle);});return Object.values(m).sort((a,b)=>a.date-b.date).slice(0,7);},[teil]);const proTag=useMemo(()=>{const m={};teil.geleistet.forEach(e=>{const k=isoDay(e.date);
     const o=m[k]=m[k]||{date:e.date,net:0,n:0,bst:new Set(),ist:0,abr:0};o.net+=e.sp.echt;o.n++;o.bst.add(e.baustelle);if(e.sp.abrechnung)o.abr++;else if(e.sp.istZeit)o.ist++;});
-    return Object.values(m).sort((a,b)=>b.date-a.date).slice(0,21);},[all]);
-  const proMonat=useMemo(()=>{const m={};all.forEach(e=>{const k=monthKey(e.date);
+    return Object.values(m).sort((a,b)=>b.date-a.date).slice(0,21);},[teil]);
+  const proMonat=useMemo(()=>{const m={};teil.imZeitraum.forEach(e=>{const k=monthKey(e.date);
     const o=m[k]=m[k]||{mk:k,net:0,n:0};o.net+=e.sp.echt;o.n++;});
-    return Object.values(m).sort((a,b)=>b.mk.localeCompare(a.mk));},[all]);
+    return Object.values(m).sort((a,b)=>b.mk.localeCompare(a.mk));},[teil]);
   return(<div data-anker="mitarbeiter-stunden">
     <div className="geld-hero">
       <div className="gh-l" data-anker="ma-stunden-kopf">{tt("NETTO-ARBEITSSTUNDEN")} · {monthLabel(mkNow)}</div>
       <div className="gh-v">{fmtH(mNet)} h</div>
-      <div className="gh-m">{monat.length} {tt("Einsätze")} · {tt("Gesamt")} {fmtH(qNet)} h</div>
+      <div className="gh-m">{monat.length} {tt("Einsätze")}{mPlan>0&&<span data-testid="ma-stunden-geplant"> · {tt("geplant")} {fmtH(mPlan)} h</span>} · <span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
     </div>
     <div className="seg2 wide">
       {[["tag",tt("Tag")],["woche",tt("Woche")],["monat",tt("Monat")]].map(([id,l])=>(
         <button key={id} className={seg===id?"on":""} onClick={()=>setSeg(id)}>{l}</button>))}
     </div>
-    <Sec n="⏱" t="VERLAUF" sub="Deine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Storniert & unbezahlte Ausfälle zählen nicht.">
-      {seg==="tag"&&(proTag.length?proTag.map(r=>(
+    <Sec n="⏱" t="VERLAUF" sub={`Deine Ist-Zeiten, wie die Lohnabrechnung sie rechnet — bestätigte Ist-Zeiten und Korrekturen des Lohnbüros sofort sichtbar, sonst der Plan. Gezählt wird erst, wenn die Schicht vorbei ist; künftige Schichten stehen als „geplant“. Woche und Monat: ${zr.label}. Storniert & unbezahlte Ausfälle zählen nicht.`}>
+      {seg==="tag"&&<>{proPlan.map(r=>(<div key={"p"+isoDay(r.date)} className="drow dim" data-testid="ma-stunden-tag-geplant"><span className="b" style={{minWidth:62}}>{dateLabel(r.date)}</span><span className="grow fns">{[...r.bst].join(" · ")}<span className="wchip">{tt("geplant")}</span></span><span className="mono">{fmtH(r.net)} h</span></div>))}{proTag.length?proTag.map(r=>(
         <div key={isoDay(r.date)} className="drow"><span className="b" style={{minWidth:62}}>{dateLabel(r.date)}</span>
           <span className="grow fns">{[...r.bst].join(" · ")}{r.abr?<span className="wchip amber" title={tt("Stunden vom Lohn-Manager abgerechnet")}>{tt("korrigiert")}</span>:r.ist?<span className="wchip green">{tt("Ist")}</span>:null}</span>
-          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>)}
+          <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>}</>}
       {seg==="woche"&&(proWoche.length?proWoche.map(r=>(
         <div key={r.tag} className={"drow"+(r.n?"":" dim")}><span className="grow b">{r.label}</span>
-          <span className="fns">{r.n} {tt("Einsätze")}</span>
+          <span className="fns">{r.n} {tt("Einsätze")}{r.plan>0&&<span className="wchip">+{fmtH(r.plan)} h {tt("geplant")}</span>}</span>
           <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Wochen geplant.")}</Empty>)}
       {seg==="monat"&&(proMonat.length?proMonat.map(r=>(
         <div key={r.mk} className="drow"><span className="grow b">{monthLabel(r.mk)}</span>
           <span className="fns">{r.n} {tt("Einsätze")}</span>
           <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>)}
     </Sec>
-    <Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub="Geleistete Netto-Stunden (ohne Pausen) je geladener Woche — erkennbar, ob Auslastung wächst oder fällt.">
+    <Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub={`Geleistete Netto-Stunden (ohne Pausen) je Woche, ${zr.label} — erkennbar, ob Auslastung wächst oder fällt.`}>
       <div className="drow"><span className="grow b">{tt("Netto-Stunden")}</span><span className="b mono">{fmtH(qNet)} h</span></div>
       <Spark values={proWoche.map(r=>r.net)} color={C.prim} h={56}/>
-      <div className="spark-legend"><span>{data.weeks[0]?.tag||""}</span><span>{data.weeks[data.weeks.length-1]?.tag||""}</span></div></Sec>
+      <div className="spark-legend"><span>{proWoche[0]?.tag||""}</span><span>{proWoche[proWoche.length-1]?.tag||""}</span></div></Sec>
     <Sec n="U" t="URLAUB & STUNDENKONTO">
       {(()=>{const ma=maByName(sd,name);
         // AUDIT 06.08 (JOSAN-P1-040) — ce bloc REFAISAIT tout le calcul des
@@ -21344,8 +21344,8 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
         // SON propre écran quand aucun droit ne se dérive de son contrat. Un
         // solde négatif inventé se croit — surtout quand il vous concerne.
         const restA=urlaubRestAnzeige(konto,now,std,belegtU);const rest=restA.wert;
-        const ziel=+sd.zielStunden||40;const sk=stundenkontoSoll(sd,ma,all,ziel);const skLbl=sk.fehlt?`${sk.wochen} ${tt("Wochen ×")} ${ziel} ${tt("h Ziel")}`:`${tt("Vertrag")} ${String(sk.von).replace(".",",")}${sk.bis!==sk.von?"–"+String(sk.bis).replace(".",","):""} ${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen")}`;const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</div>;   // 27.10.2026 (Inhaber) : le Soll suit le CONTRAT de ce Mitarbeiter, semaine servie par semaine servie (S025-7)
-        const soll=sk.sollMin;const saldo=qNet-soll;
+        const ziel=+sd.zielStunden||40;const kontoNet=teil.konto.reduce((s,e)=>s+e.sp.echt,0);const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);const skLbl=(sk.fehlt?`${sk.wochen} ${tt("Wochen ×")} ${ziel} ${tt("h Ziel")}`:`${tt("Vertrag")} ${String(sk.von).replace(".",",")}${sk.bis!==sk.von?"–"+String(sk.bis).replace(".",","):""} ${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen")}`)+" · "+zr.kontoLabel;const skFehlt=sk.fehlt&&<div className="hint" data-testid="stundenkonto-vertrag-fehlt">{tt("Vertragsstunden fehlen — gerechnet mit dem Standard. Die Lohnbuchhaltung trägt sie ein.")}</div>;   // 27.10.2026 (Inhaber) : le Soll suit le CONTRAT de ce Mitarbeiter, semaine servie par semaine servie (S025-7)
+        const soll=sk.sollMin;const saldo=kontoNet-soll;
         return(<>
           <div className="drow"><span className="grow b">{tt("Urlaubsanspruch")} {yr}</span><span className="mono">{anz.wert==null?"—":total+" "+tt("Tage")}</span></div>
           <div className="drow"><span className="grow b">{tt("Genommen")} {yr}</span><span className="mono">{usedThis} {tt("Tage")}

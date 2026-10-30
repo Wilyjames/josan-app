@@ -17,8 +17,9 @@ describe("S025-7 · le Soll du Stundenkonto comptait les semaines ou la personne
     // 27.10.2026 (Inhaber, Stundenkonto nach Vertrag) : le Soll passe par
     // `stundenkontoSoll`, qui garde LA MÊME règle — une fois par semaine
     // SERVIE (rejouée ci-dessous et dans vertragsWochen.test.js).
-    expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,all,ziel);");
-    expect(APP).toContain("        const soll=sk.sollMin;const saldo=qNet-soll;");
+    // W1-i (03-H1/03-M4) : Soll und Ist lesen dieselbe Liste — die abgeschlossenen Wochen des Zeitraums.
+    expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);");
+    expect(APP).toContain("        const soll=sk.sollMin;const saldo=kontoNet-soll;");
   });
 
   it("il compte la MEME source que qNet", () => {
@@ -26,7 +27,7 @@ describe("S025-7 · le Soll du Stundenkonto comptait les semaines ou la personne
     // minutes CONSTATEES (`e.sp.echt`, la carte des Zeitbefunde — n°275),
     // plus le plan nu (`e.net`). Le FAIT mesure ici reste le meme : le
     // compteur du Soll lit la MEME source que qNet.
-    expect(APP).toContain("const qNet=all.reduce((s,e)=>s+e.sp.echt,0);");
+    expect(APP).toContain("const kontoNet=teil.konto.reduce((s,e)=>s+e.sp.echt,0);");
     const i=APP.indexOf("const all=useMemo(()=>allEinsaetze(data).filter(e=>gleicherName(e.name,name))");
     expect(i).toBeGreaterThan(-1);
   });
