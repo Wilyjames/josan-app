@@ -244,11 +244,11 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
       || (uebernahmeRufRef.current = "r-" + Math.random().toString(36).slice(2, 12)
         + "-" + Date.now().toString(36));
     let ok = 0; const schlecht = []; const geschrieben = new Set();
-    // 30.10.2026 · 16-M6 — UN envoi pour le mois : une garde, une écriture, une trace (buero.js `eintragenViele`, fin du fichier)
+    // 30.10.2026 · 16-M6 — UN envoi pour le mois : une garde, une écriture, une trace (buero.js `eintragen({ sammel })`, fin du fichier)
     try {
-      const r = await bueroRepository.eintragenViele(neue.map((e) => ({ maId: e.maId, datum: e.datum, von: e.von, bis: e.bis,
+      const r = await bueroRepository.eintragen({ akteur: wer, sammel: neue.map((e) => ({ maId: e.maId, datum: e.datum, von: e.von, bis: e.bis,
           stunden: e.stunden, notiz: e.notiz, quelle: e.quelle,
-          clientRequestId: `${lotRuf}-${e.maId}-${e.datum}` })), { akteur: wer });
+          clientRequestId: `${lotRuf}-${e.maId}-${e.datum}` })) });
       for (const g of r.geschrieben) { ok++; geschrieben.add(g.datum); }
       for (const f of r.fehler) schlecht.push(`${berlinDatum(f.datum)}: ${f.message}`);
     } catch (err) { for (const e of neue) schlecht.push(`${berlinDatum(e.datum)}: ${err.message}`); }

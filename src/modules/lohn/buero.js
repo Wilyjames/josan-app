@@ -195,8 +195,8 @@ const _roh = {
   //   · `papierkorb()` — les écritures jetées, avec qui, quand et pourquoi.
   //  `alle()` est la lecture BRUTE : elle n'existe que pour les portes de ce
   //  dépôt, qui doivent retrouver une pièce jetée pour la restaurer.
-  // ==== @rueckweg loeschen — 16-M6 : chaque ligne du lot se retire par la corbeille, comme une saisie seule
-  eintragenViele(eintraege, opts) { return eintragenVieleRoh(eintraege, opts); }, async alle() {   // 16-M6 (30.10) : la saisie en lot — fin du fichier
+  // ============================================================
+  async alle() {
     const l = await sGet(BUERO_KEY, []);
     return Array.isArray(l) ? l : [];
   },
@@ -216,8 +216,8 @@ const _roh = {
   /** Saisie du Lohn-Managers. Heures : soit von/bis (net, avec Pausenregel),
    *  soit un nombre d'heures direct. */
   /** @rueckweg loeschen — une heure de bureau saisie se retire (corbeille). */
-  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null }) {
-    if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
+  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null, clientRequestId = null, sammel = null }) {
+    if (Array.isArray(sammel)) return eintragenVieleRoh(sammel, { akteur }); if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");   // 16-M6 (30.10) : « Monat übernehmen » = UN appel de cette porte (même garde, même file) — fin du fichier
     // Wortlaut 227 : une source qu'on ne connaît pas ne s'invente pas, et une
     // source qu'on ne reconnaît pas ne se range pas non plus en douce.
     if (quelle != null && !BUERO_QUELLEN.includes(quelle))
@@ -1351,12 +1351,12 @@ export function bueroMitFoto(lohn, foto) {
 //  EN UN ENVOI. Le calendrier appelait `eintragen` jour après jour : à chaque
 //  fois le verrou du mois, la Freigabe, la liste ENTIÈRE lue et réécrite, une
 //  ligne de Verlauf et une invalidation — ≈ 21 × 5 allers-retours par homme
-//  (10 à 25 s). `eintragenViele` pose les MÊMES gardes une fois par mois et
+//  (10 à 25 s). la saisie en lot pose les MÊMES gardes une fois par mois et
 //  par homme (verrou fail-closed, Freigabe), juge chaque journée comme
 //  `eintragen` (source connue, heures > 0, clef d'envoi déjà vue → la ligne
 //  existante), et écrit UNE fois, avec UNE trace de Verlauf.
 //  Rend `{ geschrieben: [ligne…], fehler: [{ datum, message }] }`.
-//  Membre de `_roh` : même file sérielle et même garde de domaine (torWache « buero »).
+//  Appelée par `eintragen({ sammel, akteur })` : la MÊME porte (file, torWache « buero », faits LAUF 4, sceaux).
 //  Banc : src/__tests__/k3-sperre/bereich16-mittel.test.js
 // ============================================================
 async function eintragenVieleRoh(eintraege, { akteur } = {}) {

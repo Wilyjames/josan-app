@@ -1,7 +1,7 @@
 // ============================================================
 //  30.10.2026 · K3 Bereich 16 mittel (Audit Business 16-M1, 16-M2, 16-M6).
 //
-//   M6 « Monat übernehmen » : `bueroRepository.eintragenViele` — 21 Tage in
+//   M6 « Monat übernehmen » : `bueroRepository.eintragen({ sammel })` — 21 Tage in
 //      EINER Schreibung von state:buero und EINER Verlauf-Zeile (vorher :
 //      21 × eintragen, je Liste ganz gelesen und geschrieben) ; gleiche
 //      Wächter : Büro-Monat zu → alles abgelehnt, nichts geschrieben ;
@@ -59,8 +59,7 @@ const buero = () => JSON.parse((DB.get("state:buero") || { value: "[]" }).value)
 describe("K3 · 16-M6 « Monat übernehmen » in einem Zug", () => {
   it("21 Tage : eine Schreibung von state:buero, alle gebucht", async () => {
     await laden();
-    expect(typeof B.bueroRepository.eintragenViele, "eintragenViele").toBe("function");
-    const r = await B.bueroRepository.eintragenViele(tage(21), { akteur: "Lohnbuero" });
+    const r = await B.bueroRepository.eintragen({ sammel: tage(21), akteur: "Lohnbuero" });
     expect(r.fehler).toEqual([]);
     expect(r.geschrieben).toHaveLength(21);
     expect(SETS.filter((k) => k === "state:buero"), "EINE Schreibung").toHaveLength(1);
@@ -70,8 +69,8 @@ describe("K3 · 16-M6 « Monat übernehmen » in einem Zug", () => {
 
   it("Rejeu mit denselben Schlüsseln : keine zweite Zeile, keine zweite Schreibung", async () => {
     await laden();
-    await B.bueroRepository.eintragenViele(tage(5), { akteur: "Lohnbuero" });
-    const r = await B.bueroRepository.eintragenViele(tage(5), { akteur: "Lohnbuero" });
+    await B.bueroRepository.eintragen({ sammel: tage(5), akteur: "Lohnbuero" });
+    const r = await B.bueroRepository.eintragen({ sammel: tage(5), akteur: "Lohnbuero" });
     expect(r.geschrieben).toHaveLength(5);
     expect(buero()).toHaveLength(5);
     expect(SETS.filter((k) => k === "state:buero")).toHaveLength(1);
@@ -80,7 +79,7 @@ describe("K3 · 16-M6 « Monat übernehmen » in einem Zug", () => {
   it("Büro-Monat geschlossen : alles abgelehnt, nichts geschrieben", async () => {
     await laden();
     DB.set(B.BUERO_ABSCHLUSS_KEY, { value: JSON.stringify({ "2026-09": { status: "geschlossen" } }), version: 2 });
-    const r = await B.bueroRepository.eintragenViele(tage(3), { akteur: "Lohnbuero" });
+    const r = await B.bueroRepository.eintragen({ sammel: tage(3), akteur: "Lohnbuero" });
     expect(r.geschrieben).toEqual([]);
     expect(r.fehler).toHaveLength(3);
     expect(r.fehler[0].message).toMatch(/geschlossen/);
@@ -90,7 +89,7 @@ describe("K3 · 16-M6 « Monat übernehmen » in einem Zug", () => {
   it("Sperrstand unlesbar : abgelehnt (fail-closed), nichts geschrieben", async () => {
     await laden();
     FAELLT.add(B.BUERO_ABSCHLUSS_KEY);
-    const r = await B.bueroRepository.eintragenViele(tage(2), { akteur: "Lohnbuero" });
+    const r = await B.bueroRepository.eintragen({ sammel: tage(2), akteur: "Lohnbuero" });
     expect(r.geschrieben).toEqual([]);
     expect(r.fehler[0].message).toMatch(/Sperrstand nicht lesbar/);
     expect(DB.has("state:buero")).toBe(false);
@@ -102,7 +101,7 @@ describe("K3 · 16-M6 « Monat übernehmen » in einem Zug", () => {
     DB.set("state:lohnfreigabe", { value: JSON.stringify({ [freigabeSchluessel("2026-09", "m2")]: { status: "freigegeben" } }), version: 2 });
     const liste = [...tage(2), { maId: "m2", datum: "2026-09-03", stunden: 4, quelle: "manuell", clientRequestId: "x-m2" },
       { maId: "m1", datum: "2026-09-04", von: "", bis: "", stunden: 0, quelle: "manuell", clientRequestId: "x-null" }];
-    const r = await B.bueroRepository.eintragenViele(liste, { akteur: "Lohnbuero" });
+    const r = await B.bueroRepository.eintragen({ sammel: liste, akteur: "Lohnbuero" });
     expect(r.geschrieben.map((e) => e.datum)).toEqual(["2026-09-01", "2026-09-02"]);
     expect(r.fehler.map((f) => f.datum)).toEqual(["2026-09-03", "2026-09-04"]);
     expect(r.fehler[0].message).toMatch(/freigegeben/);
@@ -110,7 +109,7 @@ describe("K3 · 16-M6 « Monat übernehmen » in einem Zug", () => {
 
   it("der Kalender ruft die Sammelbuchung, keine Schleife über eintragen", () => {
     const K = fs.readFileSync("src/modules/lohn/components/BueroKalender.jsx", "utf8");
-    expect(K).toMatch(/bueroRepository\.eintragenViele\(/);
+    expect(K).toMatch(/bueroRepository\.eintragen\(\{ akteur: wer, sammel: neue\.map\(/);
     expect(K).not.toMatch(/for \(const e of neue\) \{\s*try \{\s*await bueroRepository\.eintragen\(/);
   });
 });
