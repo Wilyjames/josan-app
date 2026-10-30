@@ -73,11 +73,11 @@ const kanon = (v) => (Array.isArray(v) ? v.map(kanon) : v && typeof v === "objec
   ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, kanon(v[k])])) : v);
 /** Der VORHER-Wert ohne genau die zwei Felder, die K26.7c wegnimmt. */
 const ohneBerichtUndBegruendung = (w) => ({ ...w, stellungnahmen: w.stellungnahmen.map((s) => {
-  const { text: _t, ...rest } = s;
+  const rest = { ...s }; delete rest.text;
   if (!s.schuldfrage || typeof s.schuldfrage !== "object") return rest;
   return { ...rest, schuldfrage: Object.fromEntries(Object.entries(s.schuldfrage).map(([k, v]) => {
     if (!v || typeof v !== "object") return [k, v];
-    const { begruendung: _b, ...r } = v;
+    const r = { ...v }; delete r.begruendung;
     return [k, r];
   })) };
 }) });
