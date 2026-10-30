@@ -136,9 +136,16 @@ describe("C6 · le circuit complet d'un Nachtrag, du PM à la GF", () => {
     expect(nachtragErloesCt(genehmigt), "genehmigt → l'Erlös compte enfin").toBe(betragCtVon(genehmigt));
     expect(nachtragErloesCt(genehmigt)).toBe(200000); // 2.000,00 € en centimes.
 
+    // 30.10.2026 · QCM K20.15/K21.17 — « abgerechnet » verlangt jetzt die
+    // Rechnungsnummer : eine Abrechnung ohne Nummer ist im Buch nicht
+    // auffindbar. Beides wird hier gemessen, der Refus und der Durchgang.
+    await expect(alsAkteur(CHEFIN, () => projekteRepository.nachtragStatus(
+      n.id, "abgerechnet", CHEFIN.name, "", { istGf: true })))
+      .rejects.toThrow(/Rechnungsnummer/);
     const abgerechnet = await alsAkteur(CHEFIN, () => projekteRepository.nachtragStatus(
-      n.id, "abgerechnet", CHEFIN.name, "", { istGf: true }));
+      n.id, "abgerechnet", CHEFIN.name, "", { istGf: true, rechnungNr: "RE-2026-0147" }));
     expect(abgerechnet.status).toBe("abgerechnet");
+    expect(abgerechnet.rechnungNr).toBe("RE-2026-0147");
     expect(nachtragErloesCt(abgerechnet), "abgerechnet reste compté — la créance ne redevient pas un espoir")
       .toBe(200000);
   });

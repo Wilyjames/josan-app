@@ -106,6 +106,8 @@ describe("S190-2 — le point decimal n'est plus mange", () => {
 // ------------------------------------------------------------
 const VORSCHLAG = (o = {}) => ({ baustelle: "P-947-BAU",
   problem: "Kraftstoff zu hoch", massnahme: "Ein Fahrzeug weniger",
+  // 30.10.2026 · QCM K20.15 : die Frist ist an der Entscheidung Pflicht.
+  frist: "2026-11-30",
   verantwortlich: "Winter", bereich: "kraftstoff", potenzialKosten: 2000, ...o });
 
 async function bis(status, daten = VORSCHLAG()) {

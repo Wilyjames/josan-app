@@ -682,6 +682,8 @@ export const AKTION_LABEL = {
   mitarbeiter_geaendert: "Mitarbeiter geändert",
   nachricht_gesendet: "Nachricht gesendet",
   // 12.09.2026 — l'archivage des anciennes conversations (ordre de Wilfrid).
+  // 30.10.2026, QCM K23.7 — der dritte gleiche Befund in 28 Tagen.
+  befund_wiederkehrend: "Befund kehrt wieder (dritte Meldung)",
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
   nachtrag_erfasst: "Nachtrag erfasst",

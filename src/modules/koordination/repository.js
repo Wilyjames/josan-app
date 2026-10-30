@@ -78,6 +78,7 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // qui naît à la place d une énième alarme. La porte ne recopie pas le
   // seuil : elle lit la règle.
   istWiederkehrend, wiederkehrTage, wiederkehrAufgabe, WIEDERKEHR_REF_TABELLE,
+  WIEDERKEHR_MAL, WIEDERKEHR_TAGE,
 } from "./logic.js";
 // ------------------------------------------------------------
 //  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
@@ -958,6 +959,18 @@ const kv = {
       }
     }
     await sSet(KOORD_KEY, { ...S, faktenVerlauf: verlauf });
+    // 30.10.2026 · QCM K23.7, doctrine n°158 — CE QUI EST FÄLLIG LAISSE UNE
+    // LIGNE. Le comptage des jours est de la tenue de livres : personne n'agit
+    // quand un écran s'ouvre, et une ligne par ouverture noierait le Verlauf.
+    // Mais « ce befund revient pour la troisième fois » est un CONSTAT du
+    // maison, daté, et c'est lui qui déclenche la tâche : il se trace, même si
+    // la tâche qui suit est refusée ou déjà ouverte.
+    for (const e of faellig) {
+      await spure({ aktion: "befund_wiederkehrend", ref: e.faktId,
+        nachher: e.text || null,
+        details: { faktId: e.faktId, text: e.text || null, ziel: e.ziel || null,
+          mal: WIEDERKEHR_MAL, fensterTage: WIEDERKEHR_TAGE, tag: heute } });
+    }
     // Les tâches passent par la PORTE des tâches — mêmes règles, même trace,
     // même cloche. Une tâche encore OUVERTE sur le même fait suffit : on
     // n'en empile pas une seconde.

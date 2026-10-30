@@ -173,6 +173,8 @@ describe("④ statusSetzen — un pas du cycle ne s'ecrit pas deux fois", () => 
   const vorschlag = async () => entscheidungRepository.vorschlagen({
     baustelle: "B01", bereich: "unterkunft", problem: "Leerstand",
     massnahme: "Haus wechseln", potenzialKosten: 400, potenzialErloes: 0,
+    // 30.10.2026 · QCM K20.15 : die Frist ist an der Entscheidung Pflicht.
+    frist: "2026-11-30",
     verantwortlich: "Verwaltung", verantwortlichDrole: "verwaltung" }, "GF");
 
   it("AVEC la clef : une seule ligne de verlauf pour un seul geste", async () => {

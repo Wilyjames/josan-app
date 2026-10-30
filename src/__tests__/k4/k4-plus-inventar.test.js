@@ -84,6 +84,11 @@ const INVENTAR = {
   "modules/lohn/components/LohnBereich.jsx | Stufe hinzufügen": "KOSMETISCH — leere Pausenstufe (wie Stammdaten)",
   "modules/notation/components/StellungnahmeBereich.jsx | Erfassen": "FORMULAR — onSave : RUF (StellungnahmeBereich.jsx:112)",
   "modules/pflichten/components/PflichtenDeckung.jsx | Nachweis hinzufügen": "FORMULAR — öffnet das Dokument-Formular der Verwaltung (speichernDok : RUF + BUSY)",
+  // 30.10.2026, QCM K21.13 — der Nachweis am Nachtrag. Der Knopf SCHREIBT
+  // nichts : er öffnet nur den Datei-Dialog. Geschrieben wird von
+  // « Speichern » über die Pforte, und die Zahl der Anlagen steht sichtbar
+  // daneben (« 📎 N Anlage(n) »).
+  "modules/projekte/components/ProjekteBereich.jsx | Datei anhängen": "ZUSTAND — öffnet nur den Datei-Dialog (nachweisDateiRef.current.click(), ProjekteBereich.jsx:1240) ; jede gewählte Datei erhält ihre eigene uid(), und geschrieben wird erst von « Speichern » über die Pforte nachtragNachweisSetzen (projekte/repository.js:771 ; Bank k4-qcm-g1 K21.13)",
   "modules/todo/components/TodoEcke.jsx | Aufgabe": "FORMULAR — todoSpeichern : RUF (TodoEcke.jsx:806)",
   "modules/todo/components/TodoEcke.jsx | Bericht": "FORMULAR — RUF (TodoEcke.jsx:122)",
   "modules/todo/components/TodoEcke.jsx | Übernehmen": "PORTE — vorschlagUebernehmen : neueVorschlaege + todoSpeichern mit RUF (todo/repository.js:75, BUGS-947 S195-3)",

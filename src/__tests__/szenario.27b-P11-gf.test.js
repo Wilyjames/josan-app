@@ -196,20 +196,23 @@ describe("D · escalades & Überwachung générale", () => {
     expect(E[0].text).toContain("7");
   });
   it("D5 · l'Überwachung montre l'avancée de CHAQUE tâche assignée", async () => {
-    await repo.todoSpeichern({ besitzerRolle: "material", titel: "Inventur", quelle: "zugewiesen", zugewiesenVon: "chefin" });
+    // 30.10.2026 · QCM K23.9 — un ordre CONFIÉ porte son Termin : chaque
+    // fixture « zugewiesen » de ce fichier en reçoit un. Ce qu'on se donne
+    // à soi-même (« selbst ») n'en a pas besoin, et n'en a pas reçu.
+    await repo.todoSpeichern({ besitzerRolle: "material", titel: "Inventur", quelle: "zugewiesen", zugewiesenVon: "chefin", deadline: "2026-11-30" });
     const u = ueberwachung((await repo.uebersicht()).todos, NOW);
     expect(u).toHaveLength(1);
     expect(u[0].organisationOffen).toBe(true);
   });
   it("D6 · la CHEFIN assigne — le porteur est notifié, elle garde la main", async () => {
     await repo.todoSpeichern({
-      besitzerRolle: "fuhrpark", titel: "Winterreifen planen", quelle: "zugewiesen", zugewiesenVon: "chefin" });
+      besitzerRolle: "fuhrpark", titel: "Winterreifen planen", quelle: "zugewiesen", zugewiesenVon: "chefin", deadline: "2026-11-30" });
     const n = await notificationsRepository.list({ art: "dispo", drole: "fuhrpark" });
     expect(n.some((x) => x.typ === "aufgabe_zugewiesen")).toBe(true);
   });
   it("D7 · l'organisation proposée REVIENT à la Chefin — elle accepte", async () => {
     const t = await repo.todoSpeichern({
-      besitzerRolle: "fuhrpark", titel: "X", quelle: "zugewiesen", zugewiesenVon: "chefin" });
+      besitzerRolle: "fuhrpark", titel: "X", quelle: "zugewiesen", zugewiesenVon: "chefin", deadline: "2026-11-30" });
     await repo.todoOrganisation({ id: t.id, organisationDeadline: "2026-08-10T00:00:00Z" });
     const nChefin = await notificationsRepository.list({ art: "dispo", drole: "chefin" });
     expect(nChefin.some((x) => x.typ === "aufgabe_organisation")).toBe(true);
@@ -306,21 +309,21 @@ describe("F · les actions de la GF & le digest du matin", () => {
   });
   it("F2 · une tâche erledigt SORT de l'Überwachung « ouverte »", async () => {
     const t = await repo.todoSpeichern({
-      besitzerRolle: "material", titel: "X", quelle: "zugewiesen", zugewiesenVon: "chefin" });
+      besitzerRolle: "material", titel: "X", quelle: "zugewiesen", zugewiesenVon: "chefin", deadline: "2026-11-30" });
     await repo.todoStatus({ id: t.id, status: "erledigt" });
     const u = ueberwachung((await repo.uebersicht()).todos, NOW);
     expect(u.find((x) => x.id === t.id).offen).toBe(false);
   });
   it("F3 · la VALIDATION FINALE porte le nom de la Chefin", async () => {
     const t = await repo.todoSpeichern({
-      besitzerRolle: "material", titel: "X", quelle: "zugewiesen", zugewiesenVon: "chefin" });
+      besitzerRolle: "material", titel: "X", quelle: "zugewiesen", zugewiesenVon: "chefin", deadline: "2026-11-30" });
     await repo.todoStatus({ id: t.id, status: "erledigt" });
     const g = await repo.todoStatus({ id: t.id, status: "geprueft", wer: "chefin" });
     expect(g.geprueftVon).toBe("chefin");
   });
   it("F4 · la Chefin écrit au porteur SUR la tâche — le fil garde tout", async () => {
     const t = await repo.todoSpeichern({
-      besitzerRolle: "material", titel: "X", quelle: "zugewiesen", zugewiesenVon: "chefin" });
+      besitzerRolle: "material", titel: "X", quelle: "zugewiesen", zugewiesenVon: "chefin", deadline: "2026-11-30" });
     await repo.todoNachricht({ id: t.id, von: "chefin", text: "Bis Freitag bitte" });
     await repo.todoNachricht({ id: t.id, von: "material", text: "Machen wir" });
     const neu = (await repo.uebersicht()).todos.find((x) => x.id === t.id);
@@ -328,8 +331,8 @@ describe("F · les actions de la GF & le digest du matin", () => {
   });
   it("F5 · SYNCHRO : deux assignations de la GF au même instant — les deux vivent", async () => {
     await Promise.all([
-      repo.todoSpeichern({ besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "chefin" }),
-      repo.todoSpeichern({ besitzerRolle: "fuhrpark", titel: "B", quelle: "zugewiesen", zugewiesenVon: "chefin" }),
+      repo.todoSpeichern({ besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "chefin", deadline: "2026-11-30" }),
+      repo.todoSpeichern({ besitzerRolle: "fuhrpark", titel: "B", quelle: "zugewiesen", zugewiesenVon: "chefin", deadline: "2026-11-30" }),
     ]);
     expect((await repo.uebersicht()).todos).toHaveLength(2);
   });

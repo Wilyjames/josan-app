@@ -99,7 +99,8 @@ describe("B) une tâche assignée doit faire un ALLER-RETOUR complet", () => {
   it("⑧ elle n'atterrit PAS chez les autres profils", async () => {
     await koordinationRepository.todoSpeichern({
       besitzerRolle: "kraftstoff", titel: "Belege prüfen",
-      quelle: "zugewiesen", zugewiesenVon: "teamleiter",
+      // 30.10.2026 · QCM K23.9 : un ordre CONFIÉ porte son Termin.
+      quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-07-31",
     });
     for (const d of ["lohn", "material", "lnb", "fuhrpark"]) {
       const n = await fuerDispo(d);
@@ -144,7 +145,8 @@ describe("B) une tâche assignée doit faire un ALLER-RETOUR complet", () => {
   it("⑪ terminer une tâche l'horodate — la surveillance a une fin datée", async () => {
     const t = await koordinationRepository.todoSpeichern({
       besitzerRolle: "kraftstoff", titel: "Belege prüfen", quelle: "zugewiesen",
-      zugewiesenVon: "teamleiter",
+      // 30.10.2026 · QCM K23.9 : un ordre CONFIÉ porte son Termin.
+      zugewiesenVon: "teamleiter", deadline: "2026-07-31",
     });
     await koordinationRepository.todoStatus({ id: t.id, status: "erledigt" });
     const nach = (await koordinationRepository.uebersicht()).todos.find((x) => x.id === t.id);
@@ -165,7 +167,8 @@ describe("B) une tâche assignée doit faire un ALLER-RETOUR complet", () => {
   it("⑬ un échange écrit sur la tâche est conservé", async () => {
     const t = await koordinationRepository.todoSpeichern({
       besitzerRolle: "kraftstoff", titel: "Belege prüfen", quelle: "zugewiesen",
-      zugewiesenVon: "teamleiter",
+      // 30.10.2026 · QCM K23.9 : un ordre CONFIÉ porte son Termin.
+      zugewiesenVon: "teamleiter", deadline: "2026-07-31",
     });
     await koordinationRepository.todoNachricht({ id: t.id, von: "Kraftstoff", text: "Bis Mittwoch machbar." });
     const nach = (await koordinationRepository.uebersicht()).todos.find((x) => x.id === t.id);

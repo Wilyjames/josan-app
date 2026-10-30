@@ -520,15 +520,18 @@ describe("E · véhicules en mouvement", () => {
 describe("F · la coordination du Teamleiter", () => {
   it("F1 · 8h00 : il assigne la tournée des tâches — chaque service est prévenu", async () => {
     await koordinationRepository.todoSpeichern({
-      besitzerRolle: "material", titel: "Inventur ATWS", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+    // 30.10.2026 · QCM K23.9 — un ordre CONFIÉ porte son Termin : chaque
+    // fixture « zugewiesen » de ce fichier en reçoit un. Ce qu'on se donne
+    // à soi-même (« selbst ») n'en a pas besoin, et n'en a pas reçu.
+      besitzerRolle: "material", titel: "Inventur ATWS", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" });
     await koordinationRepository.todoSpeichern({
-      besitzerRolle: "fuhrpark", titel: "TÜV-Liste prüfen", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+      besitzerRolle: "fuhrpark", titel: "TÜV-Liste prüfen", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" });
     expect((await glockeDispo("material")).some((n) => n.typ === "aufgabe_zugewiesen")).toBe(true);
     expect((await glockeDispo("fuhrpark")).some((n) => n.typ === "aufgabe_zugewiesen")).toBe(true);
   });
   it("F2 · 9h00 : le Material propose SON organisation — le Teamleiter la voit revenir", async () => {
     const t = await koordinationRepository.todoSpeichern({
-      besitzerRolle: "material", titel: "Inventur", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+      besitzerRolle: "material", titel: "Inventur", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" });
     await koordinationRepository.todoOrganisation({ id: t.id, organisationDeadline: "2026-08-07T00:00:00Z" });
     expect((await glockeDispo("teamleiter")).some((n) => n.typ === "aufgabe_organisation")).toBe(true);
   });
@@ -545,7 +548,7 @@ describe("F · la coordination du Teamleiter", () => {
   });
   it("F4 · 15h00 : erledigt → le Teamleiter contrôle et pose l'Endabnahme", async () => {
     const t = await koordinationRepository.todoSpeichern({
-      besitzerRolle: "material", titel: "Inventur", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+      besitzerRolle: "material", titel: "Inventur", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" });
     await koordinationRepository.todoStatus({ id: t.id, status: "erledigt", wer: "material" });
     const g = await koordinationRepository.todoStatus({ id: t.id, status: "geprueft", wer: "teamleiter" });
     expect(g.geprueftVon).toBe("teamleiter");
@@ -560,9 +563,9 @@ describe("F · la coordination du Teamleiter", () => {
   });
   it("F6 · l'Überwachung du soir : ce qui traîne se voit, ce qui est fait est sorti", async () => {
     const t1 = await koordinationRepository.todoSpeichern({
-      besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+      besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" });
     await koordinationRepository.todoSpeichern({
-      besitzerRolle: "lohn", titel: "B", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+      besitzerRolle: "lohn", titel: "B", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" });
     await koordinationRepository.todoStatus({ id: t1.id, status: "erledigt" });
     const u = ueberwachung((await koordinationRepository.uebersicht()).todos, new Date("2026-08-05"));
     expect(u.find((x) => x.titel === "A").offen).toBe(false);
@@ -570,7 +573,7 @@ describe("F · la coordination du Teamleiter", () => {
   });
   it("F7 · la tâche bloquée le dit TOUT DE SUITE — et repart quand ça se débloque", async () => {
     const t = await koordinationRepository.todoSpeichern({
-      besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+      besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" });
     // 30.09.2026 · D5 — LE MOTIF DU BLOCAGE EST DÛ ICI AUSSI (règle de D2,
     // `todo/aufgabe.js` : « Ohne Grund wird keine Aufgabe blockiert »). Le banc
     // passe le motif ; la garde ne s'affaiblit pas pour lui faire place.
@@ -581,7 +584,7 @@ describe("F · la coordination du Teamleiter", () => {
   });
   it("F8 · le fil de la tâche remplace les appels — question, réponse, tout est écrit", async () => {
     const t = await koordinationRepository.todoSpeichern({
-      besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+      besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" });
     await koordinationRepository.todoNachricht({ id: t.id, von: "teamleiter", text: "Stand?" });
     await koordinationRepository.todoNachricht({ id: t.id, von: "material", text: "Halb durch." });
     const neu = (await koordinationRepository.uebersicht()).todos.find((x) => x.id === t.id);
@@ -877,7 +880,7 @@ describe("I · la communication en continu", () => {
   });
   it("I7 · le fil d'une TÂCHE et le chat d'un SCHICHT ne se mélangent jamais", async () => {
     const t = await koordinationRepository.todoSpeichern({
-      besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
+      besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" });
     await koordinationRepository.todoNachricht({ id: t.id, von: "teamleiter", text: "Zur Aufgabe" });
     await chatRepository.senden(`s_${TAG}_b0_t0`, { id: "m1", text: "Zum Schicht", vonId: ANNA.id, vonName: ANNA.name });
     expect((await koordinationRepository.uebersicht()).todos[0].nachrichten).toHaveLength(1);
@@ -982,7 +985,7 @@ describe("J · 7h05 un lundi — tout le monde travaille EN MÊME TEMPS", () => 
     const rollen = ["material", "fuhrpark", "lohn", "kraftstoff", "verwaltung"];
     await Promise.all(Array.from({ length: 10 }, (_, i) =>
       koordinationRepository.todoSpeichern({
-        besitzerRolle: rollen[i % 5], titel: "T" + i, quelle: "zugewiesen", zugewiesenVon: "teamleiter" })));
+        besitzerRolle: rollen[i % 5], titel: "T" + i, quelle: "zugewiesen", zugewiesenVon: "teamleiter", deadline: "2026-11-30" })));
     const { todos } = await koordinationRepository.uebersicht();
     expect(todos).toHaveLength(10);
     for (const r of rollen) expect(todos.filter((t) => t.besitzerRolle === r)).toHaveLength(2);
