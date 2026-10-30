@@ -1,6 +1,6 @@
 # Reprise-Prompt Koordinator (Konto 3) · Stand 30.10.2026 07:25Z
 
-Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Laut Inhaber hat Konto 3 kein Nutzungsproblem.
+Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). **Inhaber 30.10. 08:00Z: Konto 1 bleibt Koordinator; Konto 3 nur, wenn Konto 1 keine Nutzung mehr hat.** Aufträge: #20 6517617715 (Business-Audit), 6517627775 (Abschnitt 5), 6517875601 (ChatGPT-Audit). Laut Inhaber hat Konto 3 kein Nutzungsproblem.
 
 ---
 
