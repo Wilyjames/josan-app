@@ -1514,7 +1514,7 @@ async function ausstandSendenIntern(){
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
         if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
-      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
+      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key,e);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
       // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
       // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
       if(!netzFehler)netzFehler=key;
@@ -2540,23 +2540,23 @@ async function teilVorlesen(key){
   if(s&&typeof s.teilVorlesen==="function"&&teilSchluessel(key))await s.teilVorlesen(key);
 }
 function teilWartet(eintrag){
-  return !!eintrag&&eintrag.grund==="teil_verweigert"&&Number.isFinite(eintrag.teilAm)&&Date.now()-eintrag.teilAm<TEIL_PAUSE_MS;
+  return !!eintrag&&eintrag.grund==="teil_verweigert"&&(teilAutoAus(eintrag)||Number.isFinite(eintrag.teilAm)&&Date.now()-eintrag.teilAm<TEIL_PAUSE_MS);   // K4-TEIL-ABGELEHNT : après TEIL_AUTO_MAX refus, plus de relance seule (fin du fichier)
 }
-function teilVerweigertMerken(key){
+function teilVerweigertMerken(key,e){
   const o=ausstandLesen();
   if(!o[key])return;
-  ausstandSchreiben({...o,[key]:{...o[key],grund:"teil_verweigert",teilAm:Date.now()}});
+  ausstandSchreiben({...o,[key]:{...o[key],grund:"teil_verweigert",teilAm:Date.now(),teilFehler:teilFehlerArt(e),teilVersuche:(Number(o[key].teilVersuche)||0)+1}});
   console.warn("[storage] Teil-Schreibung abgelehnt — bleibt in der Warteschlange:",key);
 }
 /** Les saisies d'une clé « à part » que le serveur a refusées : elles restent
  *  dans la file, le bandeau les dit. */
 export function teilAbgelehnteSchreibungen(){
-  return ausstehendeSchreibungen().filter((x)=>x.grund==="teil_verweigert");
+  return ausstehendeSchreibungen().filter((x)=>x.grund==="teil_verweigert").map(teilMitGrund);   // K4-TEIL-ABGELEHNT : avec le motif en allemand (fin du fichier)
 }
 /** « Erneut versuchen » : la pause tombe, la file repart maintenant. */
 export async function teilErneutSenden(){
   const o=ausstandLesen();let n=false;
-  for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0};n=true;}
+  for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0,teilVersuche:0};n=true;}
   if(n)ausstandSchreiben({...o});
   return ausstandSenden();
 }
@@ -2637,3 +2637,35 @@ export async function sChatBilanz(rohGruppen,mich=null,dedup=true){if(DEMO||!ist
 let werteKonto=null,kontoGen=0;
 export function kontoWerteVergessen(){kontoGen++;geprueftWerte.clear();Map.prototype.clear.call(versionen);versionen.parken=null;zuletztBekannt.clear();}
 function werteKontoAngleichen(){const id=kontoJetzt();if(id===werteKonto)return;const vorher=werteKonto;werteKonto=id;kontoWerteVergessen();if(vorher!==null){for(const k of Object.keys(MEM))delete MEM[k];memVersion.clear();memUnsicher.clear();spiegelVergessen();}}
+// ============================================================
+//  30.10.2026 · K4-TEIL-ABGELEHNT (r363.1, Koordinator #43 6522210824 /
+//  6522328030) — LE BANDEAU DIT POURQUOI, ET LA FILE NE MARTÈLE PLUS.
+//  « 1 Eingabe konnte nicht gesendet werden — Material » ne disait que la clé.
+//  `teil_verweigert` naît à UN seul endroit : le rejeu d'une clé « à part »
+//  (kvEigen.js, EIGEN_SCHLUESSEL) que le serveur refuse par un 4xx
+//  (`istVerweigert`, dans `ausstandSenden`). On garde désormais la NATURE du
+//  refus (code et statut, jamais le texte du serveur) et le bandeau la dit en
+//  allemand. Un refus qui revient TEIL_AUTO_MAX fois ne repart plus seul
+//  (« Automatisch wird es nicht mehr versucht ») ; « Erneut versuchen »
+//  remet le compteur à zéro. Une collision n'arrive pas ici (`istKollision`
+//  passe avant) ; `state:dokumente` et `state:lohnsaetze` ne sont pas des clés
+//  « à part ». Banc : lib/__tests__/k4-teil-abgelehnt-grund.test.js
+// ============================================================
+export const TEIL_AUTO_MAX=3;
+function teilAutoAus(eintrag){return !!eintrag&&(Number(eintrag.teilVersuche)||0)>=TEIL_AUTO_MAX;}
+function teilFehlerArt(e){
+  const code=String(e&&e.code||"").slice(0,12),st=Number(e&&e.status),msg=String(e&&e.message||"");
+  const art=e&&e.kollision?"kollision":code==="42501"||st===403||/Keine Berechtigung/i.test(msg)?"recht"
+    :code==="PGRST202"||code==="42883"||st===404?"fehlt":code==="54000"||st===413?"zu_gross"
+    :/^(22|23)/.test(code)?"form":"sonst";
+  return {art,code:code||null,status:Number.isFinite(st)?st:null};
+}
+const TEIL_GRUND_TEXT={recht:"keine Berechtigung für diesen Eintrag",kollision:"jemand anderes hat diesen Eintrag geändert",
+  form:"der Server hat den Inhalt als ungültig abgelehnt",zu_gross:"die Eingabe ist für den Server zu groß",
+  fehlt:"die Server-Funktion fehlt noch (Update ausstehend)"};
+function teilMitGrund(x){
+  const e=ausstandLesen()[x.key]||{},f=e.teilFehler||null;
+  const art=f&&f.art?f.art:null;
+  const teilText=!art?"vom Server abgelehnt":TEIL_GRUND_TEXT[art]||`vom Server abgelehnt (Code ${f.code||f.status||"?"})`;
+  return {...x,teilGrund:art,teilText,teilVersuche:Number(e.teilVersuche)||0,teilAutoAus:teilAutoAus(e)};
+}
