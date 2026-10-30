@@ -685,6 +685,12 @@ export const AKTION_LABEL = {
   faden_archiviert: "Unterhaltung archiviert",
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
   nachtrag_erfasst: "Nachtrag erfasst",
+  // 30.10.2026, QCM K21.13/K21.17 — deux actes NOMMÉS, et non laissés à la
+  // famille dynamique `nachtrag_<statut>` : « nachweis » et « zahlung » ne
+  // sont pas des statuts de Nachtrag, et « Nachtrag: nachweis » n'est pas de
+  // l'allemand (K-1676, ⑤).
+  nachtrag_nachweis_ergaenzt: "Nachweis am Nachtrag ergänzt",
+  nachtrag_zahlung_erfasst: "Zahlungseingang am Nachtrag erfasst",
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
   notification_bestaetigt: "Mitteilung bestätigt",

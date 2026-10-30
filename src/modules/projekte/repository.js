@@ -750,7 +750,7 @@ const _projekteRepositoryRoh = {
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
     });
-    await logEreignis({ domaene: "projekte", aktion: "nachtrag_zahlung", akteur,
+    await logEreignis({ domaene: "projekte", aktion: "nachtrag_zahlung_erfasst", akteur,
       ref: { nachtragId: id, nr: n.nr, projektId: n.projektId },
       nachher: String(Math.round((+betrag || 0) * 100) / 100),
       grund: clean(hinweis) || undefined });
@@ -780,7 +780,7 @@ const _projekteRepositoryRoh = {
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
     });
-    await logEreignis({ domaene: "projekte", aktion: "nachtrag_nachweis", akteur,
+    await logEreignis({ domaene: "projekte", aktion: "nachtrag_nachweis_ergaenzt", akteur,
       ref: { nachtragId: id, nr: n.nr, projektId: n.projektId },
       vorher: String(vorher), nachher: String(nw.anzahl),
       details: { dateien: nw.dateien.length, einsaetze: nw.einsaetze.length, lnIds: nw.lnIds.length } });
