@@ -10,7 +10,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 import { fuehrerscheinMeldungen, namenAusFuhrpark, FS_PRAEFIX } from "../fuehrerscheinWaechter.js";
 
-export default function FuehrerscheinWaechter({ fp }) {
+export default function FuehrerscheinWaechter({ fp = {} }) {
   const gesendet = useRef(new Set());
   const [tor] = useState(() => waechterTor());
   useEffect(() => {

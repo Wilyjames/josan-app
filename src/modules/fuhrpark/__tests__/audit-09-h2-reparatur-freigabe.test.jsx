@@ -20,7 +20,7 @@ import { setRechteZeilen, setRechteKatalog } from "../../../lib/rechteSpeicher.j
 import { rechteKatalog } from "../../../lib/rechteKatalog.js";
 import { fuhrparkRepository } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
-import { ReparaturFreigabe } from "../components/ReparaturFreigabe.jsx";
+import ReparaturFreigabe from "../components/ReparaturFreigabe.jsx";
 
 const GF = { rolle: "chefin", akteur: "Gerda Probe" };
 const FP = { rolle: "fuhrpark", akteur: "Fritz Probe" };

@@ -29,7 +29,7 @@ function useFormularSichtbar(offen) {
   return ref;
 }
 import { tt, ttSatz } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js"; import { ReparaturFreigabe } from "./ReparaturFreigabe.jsx"; import { AnfrageZuordnen } from "./AnfrageZuordnen.jsx"; import { kfzBetragRueckfrage } from "../plausibel.js"; import { darfFuehrerscheinPflegen } from "../fuehrerscheinRecht.js";   // 30.10.2026 · K3-REPARATUR (09-H2, K5, K4, M4) — auf einer Zeile : die Zeilen darunter bleiben (LAUF-4 zitiert sie)
+import { frage } from "../../../lib/frage.js"; import ReparaturFreigabe from "./ReparaturFreigabe.jsx"; import AnfrageZuordnen from "./AnfrageZuordnen.jsx"; import { mitBetragRueckfrage } from "./kfzBetragRueckfrage.js"; import { darfFuehrerscheinPflegen } from "../fuehrerscheinRecht.js";   // 30.10.2026 · K3-REPARATUR (09-H2, K5, K4, M4) — auf einer Zeile : die Zeilen darunter bleiben (LAUF-4 zitiert sie)
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
@@ -2088,7 +2088,7 @@ function KfzKostenTab({ fp, toast }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
-    try { if (kfzBetragRueckfrage(zahl(form.betrag)) && !await frage({ titel: tt("Ungewöhnlich hoher Betrag"), text: euro(zahl(form.betrag)), okLabel: tt("Trotzdem speichern") })) return;   // 09-K4
+    try {
       await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Kfz-Kosten gespeichert"));
       rufRef.current = null;
@@ -2161,7 +2161,7 @@ function KfzKostenTab({ fp, toast }) {
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
             </div>
             <div className="kf-lt-akt" style={{ marginTop: 8 }}>
-              <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>
+              <button className="btn-prim fp-einst-btn" onClick={() => mitBetragRueckfrage(zahl(form.betrag), speichern)}>{tt("Speichern")}</button>
               <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>

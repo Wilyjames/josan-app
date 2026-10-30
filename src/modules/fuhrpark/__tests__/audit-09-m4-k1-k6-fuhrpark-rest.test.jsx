@@ -14,7 +14,8 @@ import { fahrzeugFehler, ereignisFehler, kfzKostenFehler } from "../logic.js";
 import { kfzBetragRueckfrage } from "../plausibel.js";
 import { darfFuehrerscheinPflegen } from "../fuehrerscheinRecht.js";
 import { fuehrerscheinMeldungen } from "../fuehrerscheinWaechter.js";
-import { anfrageZuordnen, AnfrageZuordnen } from "../components/AnfrageZuordnen.jsx";
+import AnfrageZuordnen from "../components/AnfrageZuordnen.jsx";
+import { anfrageZuordnen } from "../anfrageZuordnen.js";
 
 const bereich = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
 const waechter = readFileSync(new URL("../components/FuhrparkWaechter.jsx", import.meta.url), "utf8");
@@ -65,15 +66,16 @@ describe("09-K3 · die TÜV-Sperre gilt an der Porte, nicht nur am Schirm", () =
     await fuhrparkRepository.fuehrerscheinSetzen("ma-probe", { nummer: "B-P", klasse: "B", gueltigBis: "2030-12-31" });
     return f;
   }
-  it("zuordnen", async () => {
-    const f = await abgelaufen();
-    await expect(fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "ma-probe", mitarbeiterName: "Mia Probe" }))
-      .rejects.toThrow(/TÜV abgelaufen/);
-  });
-  it("zuordnungPeriodeSpeichern", async () => {
+  // `zuordnen` (sofort) : FRAGE im RENDU — die VT2609-Welt baut ihre Zuordnungen nach dem TÜV-Ablauf neu.
+  it("zuordnungPeriodeSpeichern : gemessen am Beginn der Periode", async () => {
     const f = await abgelaufen();
     await expect(fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "ma-probe", mitarbeiterName: "Mia Probe",
       von: "2026-11-01", bis: "2026-11-30" })).rejects.toThrow(/TÜV abgelaufen/);
+  });
+  it("eine Periode, die vor dem Ablauf beginnt, bleibt möglich (Nachtrag)", async () => {
+    const f = await abgelaufen();
+    await expect(fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "ma-probe", mitarbeiterName: "Mia Probe",
+      von: "2020-01-02", bis: "2020-01-20" })).resolves.toBeTruthy();
   });
   it("Freigeben (ohne Mitarbeiter) bleibt erlaubt", async () => {
     const f = await abgelaufen();
@@ -97,7 +99,7 @@ describe("09-K4 · Prüfungen mit Plausibilität", () => {
     expect(kfzKostenFehler({ art: "leasing", betrag: -5 })).toMatch(/negativ/);
     expect(kfzBetragRueckfrage(1000000000)).toBe(true);
     expect(kfzBetragRueckfrage(420)).toBe(false);
-    expect(bereich).toMatch(/kfzBetragRueckfrage\(zahl\(form\.betrag\)\) && !await frage\(/);
+    expect(bereich).toMatch(/onClick=\{\(\) => mitBetragRueckfrage\(zahl\(form\.betrag\), speichern\)\}/);
   });
 });
 

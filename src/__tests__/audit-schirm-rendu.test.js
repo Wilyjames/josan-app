@@ -485,7 +485,8 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // téléphone autour des panneaux de PlanEdit ; son banc la mesure ainsi
       // (src/__tests__/wortlaut-474-portrait.test.js).
       "einsatzsteuerung/DispoFalten",
-      "fuhrpark/FuhrparkWaechter",        // les Wächter ne peignent que l'alerte
+      "fuhrpark/FuhrparkWaechter", "fuhrpark/FuehrerscheinWaechter",   // les Wächter ne peignent que l'alerte · 30.10.2026 (09-K6) : le permis, monté par FuhrparkWaechter
+      "fuhrpark/AnfrageZuordnen", "fuhrpark/ReparaturFreigabe",   // 30.10.2026 (09-K5, 09-H2) : sans demande / sans panne à la Leitung, rien à décider — peints par FuhrparkBereich (bancs audit-09-*)
       "koordination/KoordinationWaechter",
       "kraftstoff/DateiLink",              // `if (!dateiId) return null`
       "kraftstoff/KraftstoffWaechter", "kraftstoff/LeitstandDoppelbelege",   // 27.10.2026 (R3.2) : sans Beleg refusé comme doublon, rien à décider — il PEINT dès qu’un essai attend (kraftstoff/__tests__/r32-doppelbeleg-sperre)

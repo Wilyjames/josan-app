@@ -47,7 +47,7 @@ const SENDER = /notificationsRepository\.(sendeAlle|sende)\(|alarmGlockenSenden\
 const INVENTAR = {
   "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx": 1,
   "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx": 1,
-  "src/modules/fuhrpark/components/FuhrparkWaechter.jsx": 1,
+  "src/modules/fuhrpark/components/FuhrparkWaechter.jsx": 1, "src/modules/fuhrpark/components/FuehrerscheinWaechter.jsx": 1,   // 30.10.2026 (09-K6) : par lot (sendeAlle), derrière waechterTor
   "src/modules/koordination/components/KoordinationWaechter.jsx": 1,
   "src/modules/kraftstoff/components/KraftstoffWaechter.jsx": 1,
   "src/modules/kraftstoff/components/VerbrauchWoche.jsx": 1,

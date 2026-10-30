@@ -10,23 +10,12 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { anfrageZuordnen } from "../anfrageZuordnen.js";
 
-export function anfrageZuordnenAntwort(fahrzeug) {
-  const kz = fahrzeug ? `${fahrzeug.kennzeichen}${fahrzeug.name ? " · " + fahrzeug.name : ""}` : "";
-  return `Dir wurde das Fahrzeug ${kz} zugeordnet.`;
-}
-
-/** Zuordnen, dann die Anfrage schließen. Scheitert das Zuordnen, bleibt die Anfrage offen. */
-export async function anfrageZuordnen({ fp, anfrage, fahrzeug, akteur }) {
-  await fp.zuordnen({ fahrzeugId: fahrzeug.id, mitarbeiterId: anfrage.maId, mitarbeiterName: anfrage.maName,
-    akteur, erwartetMaId: fahrzeug.mitarbeiterId || null });
-  await fp.fahrzeugAnfrageErledigen({ id: anfrage.id, antwort: anfrageZuordnenAntwort(fahrzeug) });
-}
-
-export function AnfrageZuordnen({ fp, anfrage, akteur, toast }) {
+export default function AnfrageZuordnen({ fp = {}, anfrage = null, akteur = "", toast }) {
   const fahrzeuge = (fp.fahrzeuge || []).filter((f) => f.status !== "stillgelegt");
-  const [fzId, setFzId] = useState(anfrage.fahrzeugId || "");
-  if (!anfrage.maId || !fahrzeuge.length) return null;
+  const [fzId, setFzId] = useState((anfrage && anfrage.fahrzeugId) || "");
+  if (!anfrage || !anfrage.maId || !fahrzeuge.length) return null;
   const los = async () => {
     const fz = fahrzeuge.find((f) => f.id === fzId);
     if (!fz) { toast && toast(tt("Fahrzeug wählen"), "err"); return; }

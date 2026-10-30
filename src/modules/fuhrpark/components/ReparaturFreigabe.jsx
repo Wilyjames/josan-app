@@ -17,8 +17,9 @@ const wann = (iso) => {
   return `${dateLabel(d)} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 
-export function ReparaturFreigabe({ e, drole = "", akteur = "", panneAktion }) {
-  const f = e && e.freigabe;
+export default function ReparaturFreigabe({ e, drole = "", akteur = "", panneAktion = () => {} }) {
+  if (!e) return null;
+  const f = e.freigabe;
   const darf = darfReparaturFreigeben(drole);
   const ablehnen = async () => {
     const a = await frage({ titel: tt("Reparatur ablehnen?"), text: e.kennzeichen || "",

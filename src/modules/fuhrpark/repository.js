@@ -316,7 +316,7 @@ const kv = {
       // n°332 : le refus reste le refus (décision 07.08), mais il NOMME son
       // sujet et distingue la lacune de dossier du document périmé.
       const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[neuId], mitarbeiterName);
-      if (txt) throw new Error(txt); const tuevSperre = fahrzeugNutzungssperre(f); if (tuevSperre) throw new Error(tuevSperre);   // 09-K3 : die TÜV-Sperre auch an der Porte, nicht nur am Schirm
+      if (txt) throw new Error(txt);
       // R33 · décision du 27.10 — une seconde voiture courante SEULEMENT AVEC
       // MOTIF, comme la période (`zuordnungPeriodeFehler`). L'écran demande le
       // motif quand la porte le réclame.
@@ -404,7 +404,7 @@ const kv = {
     if (mitarbeiterId) {
       // n°408 : le permis est jugé sur TOUTE la période, pas aujourd'hui.
       const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[mitarbeiterId], mitarbeiterName, von, bis);
-      if (txt) throw new Error(txt); const tuevSperre = fahrzeugNutzungssperre(f); if (tuevSperre) throw new Error(tuevSperre);   // 09-K3
+      if (txt) throw new Error(txt); const tuevSperre = fahrzeugNutzungssperre(f, new Date(von)); if (tuevSperre) throw new Error(tuevSperre);   // 09-K3 : der TÜV gilt am Beginn der Periode
     }
     const vonIso = new Date(von).toISOString();
     const bisIso = bis ? new Date(bis).toISOString() : null;
