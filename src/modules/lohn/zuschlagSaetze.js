@@ -42,6 +42,10 @@ export const ZUSCHLAG_RECHT = "lohn.zuschlaege_bearbeiten";
  *  des Katalogs (Administrator, Geschäftsführung, Lohn — wer heute über `lohn.write` die Zuschläge schreibt). */
 export const darfZuschlaegeBearbeiten = (drole) => rechtOderStandard("lohn.zuschlaege_bearbeiten", drole, ["master", "chefin", "lohn"]);
 
+/** Ohne das Recht : lesen ja, ändern nein (Rechte-Regel #20 6491613069 ② — eine Ansicht geht nie verloren ;
+ *  K3-PRÜFER-G 6522716428). Die Abschnitte stehen in einem `fieldset disabled` ; der Server (trg_12) sperrt. */
+export const ZS_NUR_LESEN = "Nur lesen — Zuschlagssätze ändert nur, wer das Recht „Zuschlagssätze bearbeiten“ hat.";
+export const ZS_FS = Object.freeze({ border: 0, padding: 0, margin: 0, minWidth: 0 });
 export const UEZ_NAME = "Überstundenzuschlag (ÜZ)";
 export const VMA_NAME = "Verpflegung (VMA)";
 export const ART_ZUSCHLAG = "zuschlag", ART_UEZ = "uez", ART_VMA = "vma";
@@ -144,7 +148,7 @@ export function satzAbDatum(sd, e) {
   const basis = versionAm(regeln, name, ab) || (versionenVon(regeln, name).slice(-1)[0] || {}).r || null;
   const text = (r) => (r ? `${prozentSatz(r.proz)} %${uez ? ` über ${referenzStundenVon(r)} h/Tag` : ""}` : "—");
   const vorher = text(basis);
-  const felder = { proz: prozentSatz(zahl(e.wert)), gueltigAb: ab, aktiv: true };
+  const felder = { proz: prozentSatz(zahl(e.wert)), gueltigAb: ab, aktiv: basis ? !!basis.aktiv : true };   // K4 F2 / A4 : ein Satz schaltet eine ausgeschaltete Regel NICHT ein (Frage 7 an den Inhaber)
   if (uez) felder.referenzStunden = e.referenz != null && e.referenz !== "" ? zahl(e.referenz) : (basis ? referenzStundenVon(basis) : UEZ_REFERENZ_STANDARD);
   const gleich = regeln.findIndex((r) => r && String(r.name || "") === name && gueltigAbVon(r) === ab);
   if (gleich >= 0) regeln = regeln.map((r, i) => (i === gleich ? { ...r, ...felder } : r));

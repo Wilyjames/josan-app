@@ -34,6 +34,8 @@ const mit = (alt, f) => { const n = JSON.parse(JSON.stringify(alt)); f(n); retur
 
 beforeAll(async () => {
   db = await r32Base({ ohne: [MIGRATION] });
+  // Hinweis 2 (K3-PRÜFER-G) : hat der Inhaber lohn.write einem weiteren Profil gegeben, bekommt es das neue Recht mit.
+  await db.query("insert into public.role_permissions (rolle, permission) values ('verwaltung', 'lohn.write') on conflict do nothing");
   vorherZeilen = await zeilen();
   if (!OHNE) await db.exec(SQL());
   await setzen(db, KEY, START);
@@ -72,6 +74,12 @@ describe("③ Katalog und Zeilen", () => {
     const k = await q("select standard from public.rechte_katalog where recht = $1", [RECHT]);
     expect(k.length).toBe(1);
     expect([...k[0].standard].sort()).toEqual(["chefin", "lohn", "master"]);
+  });
+  it("Saat = wer lohn.write trägt (+ administrator) : auch das weitere Profil", async () => {
+    const traeger = (await q("select rolle::text r from public.role_permissions where permission = $1 order by 1", [RECHT])).map((r) => r.r);
+    const lw = (await q("select rolle::text r from public.role_permissions where permission = 'lohn.write' order by 1")).map((r) => r.r);
+    expect(traeger.filter((r) => r !== "lohn")).toEqual([...new Set([...lw, "administrator"])].filter((r) => r !== "lohn").sort());
+    expect(traeger).toContain("verwaltung");
   });
   it("nur das neue Recht ist dazugekommen", async () => {
     const jetzt = await zeilen();

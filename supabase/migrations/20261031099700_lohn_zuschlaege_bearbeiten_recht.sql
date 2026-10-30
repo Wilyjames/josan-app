@@ -9,9 +9,9 @@
 -- ganzen Blob. Neu :
 --   · Recht 'lohn.zuschlaege_bearbeiten' (Katalog, Gruppe Lohn, einstellbar
 --     im Rechte-Schirm ; unentziehbar nur für master wie jedes Recht).
---   · Standard-Zeilen : administrator, lohn — und geschaeftsfuehrung, weil
---     sie heute über lohn.write die Zuschläge schreibt (niemand verliert ;
---     FRAGE an den Inhaber im RENDU). Nur im ERSTEN Lauf (Wächter : die
+--   · Standard-Zeilen : jede Rolle mit lohn.write (heute administrator,
+--     geschaeftsfuehrung, lohn) + administrator — wer heute die Zuschläge
+--     schreibt, schreibt sie weiter. Nur im ERSTEN Lauf (Wächter : die
 --     Prüffunktion existiert noch nicht) — ein zweiter Lauf legt nichts
 --     wieder an, was der Inhaber inzwischen entzogen hat.
 --   · Auslöser trg_12_lohn_zuschlaege_recht : eine Schreibung von
@@ -37,9 +37,13 @@ insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standa
    array['master', 'chefin', 'lohn']::text[], array['master']::text[])
 on conflict (recht) do nothing;
 
+-- Saat 1:1 von wem heute schreibt (K3-PRÜFER-G 6522716428 Hinweis 2) : jede Rolle, die lohn.write trägt
+-- (Code-Standard : administrator, geschaeftsfuehrung, lohn) — hat der Inhaber lohn.write weiteren Profilen
+-- gegeben, behalten sie das Ändern der Zuschläge. Dazu administrator (hat jedes Recht).
 insert into public.role_permissions (rolle, permission)
-select r.rolle::public.rolle, 'lohn.zuschlaege_bearbeiten'
-from (values ('administrator'), ('geschaeftsfuehrung'), ('lohn')) as r(rolle)
+select distinct r.rolle, 'lohn.zuschlaege_bearbeiten'
+from (select rp.rolle from public.role_permissions rp where rp.permission = 'lohn.write'
+      union select 'administrator'::public.rolle) as r(rolle)
 where to_regprocedure('public.lohn_zuschlaege_recht_pruefen()') is null
 on conflict do nothing;   -- im zweiten Lauf fällt hier nichts (Wächter : die Funktion steht schon)
 

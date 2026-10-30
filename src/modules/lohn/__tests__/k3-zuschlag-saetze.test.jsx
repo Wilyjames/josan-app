@@ -1,3 +1,4 @@
+/* global process */
 // ============================================================
 //  K3-ZUSCHLAG-SAETZE · 30.10.2026 — DIE BANK DES INHABERS (Nr. 9,
 //  #20 6521778616 / Nachtrag 6521783276) :
@@ -14,6 +15,8 @@
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { zuschlaegeFuer, ZUSCHLAG_DEF, vmaRegelAm, lohnVoll } from "../../../lib/lohn.js";
 import { satzAbDatum, eingabePruefen, zuschlagSatzEintragen, darfZuschlaegeBearbeiten, saetzeUebersicht,
   ART_ZUSCHLAG, ART_UEZ, ART_VMA, UEZ_NAME } from "../zuschlagSaetze.js";
@@ -151,12 +154,29 @@ describe("⑦ Recht : ohne Recht kein Schirm, die Tür schreibt nichts", () => {
     expect(spur[0][2]).toBe("25 %");
     expect(spur[0][3]).toBe("30 % ab 01.11.2026");
   });
-  it("der Schirm : leer ohne Recht, da mit Recht", () => {
+  it("der Schirm : ohne Recht LESEND (QM sieht die Sätze, keine Eingabe) ; mit Recht mit Eingabe", () => {
     const r = (drole) => renderToStaticMarkup(createElement(ZuschlagSaetze, { sd: SD, setStammdaten: () => {}, drole, geschlossen: [] }));
-    expect(r("teamleiter")).toBe("");
+    const qm = r("qm");
+    expect(qm).toContain("Nachtzuschlag");
+    expect(qm).toContain("25 %");
+    expect(qm).toContain(UEZ_NAME);
+    expect(qm).toContain("zs-nur-lesen");
+    expect(qm).not.toContain("zs-uebernehmen");
+    expect(qm).not.toContain("<input");
     const mit = r("lohn");
-    expect(mit).toContain("zuschlag-saetze");
-    expect(mit).toContain("Nachtzuschlag");
-    expect(mit).toContain(UEZ_NAME);
+    expect(mit).toContain("zs-uebernehmen");
+    expect(mit).not.toContain("zs-nur-lesen");
+  });
+  it("die alten Abschnitte : ohne Recht in einem fieldset disabled, nie ausgeblendet (App.jsx, KonditionenTab)", () => {
+    const lb = readFileSync(path.join(process.cwd(), "src/modules/lohn/components/LohnBereich.jsx"), "utf8");
+    const app = readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    expect(lb.match(/<fieldset className="zs-lesend" disabled=\{!darfZ\}/g).length).toBe(3);
+    expect(lb).not.toMatch(/\{darfZ && </);
+    expect(app).toContain('<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)}');
+    expect(app).not.toContain('{darfZuschlaegeBearbeiten(drole)&&<button');
+  });
+  it("ein Satz schaltet eine ausgeschaltete Regel nicht ein (Samstag, K4 A4)", () => {
+    const n = ab(SD, { art: ART_ZUSCHLAG, name: "Samstagszuschlag", wert: "25", gueltigAb: "2026-11-01" });
+    expect(n.zuschlaege.regeln.filter((r) => r.name === "Samstagszuschlag").every((r) => r.aktiv === false)).toBe(true);
   });
 });

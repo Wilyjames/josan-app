@@ -4,8 +4,9 @@
 //  (Inhaber Nr. 9, Koordinator #20 6521778616 / 6521783276 ; Logik und Tür :
 //  ../zuschlagSaetze.js)
 //
-//  Ohne das Recht `lohn.zuschlaege_bearbeiten` gibt es diesen Schirm nicht
-//  (er rendert nichts) ; der Server verweigert ohnehin.
+//  Ohne das Recht `lohn.zuschlaege_bearbeiten` : nur lesen — Übersicht und
+//  Historie ohne Eingabe (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428) ;
+//  der Server (trg_12) verweigert ohnehin.
 // ============================================================
 import { useEffect, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -15,7 +16,7 @@ import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { geschlosseneMonate } from "../../abschluss/logic.js";
-import { darfZuschlaegeBearbeiten, saetzeUebersicht, eingabePruefen, zuschlagSatzEintragen, nochNichtInKraft, datumDe,
+import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, saetzeUebersicht, eingabePruefen, zuschlagSatzEintragen, nochNichtInKraft, datumDe,
   ART_UEZ, ART_VMA } from "../zuschlagSaetze.js";
 
 const komma = (x) => (x == null || Number.isNaN(x) ? "—" : String(x).replace(".", ","));
@@ -35,7 +36,6 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
     Promise.resolve(abschlussRepository.list()).then((alle) => { if (!aus) setGeschlossen(geschlosseneMonate(alle)); }).catch(() => {});
     return () => { aus = true; };
   }, [darf, geschlossenProp]);
-  if (!darf) return null;
   const geschlossen = geschlossenProp || geschlossenGeladen;
   const zeilen = saetzeUebersicht(sd, heute);
   const gewaehlt = zeilen.find((z) => `${z.art}|${z.name}` === wahl) || null;
@@ -58,8 +58,9 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
       <div className="sec-h"><span className="sec-n">%</span>
         <span className="sec-t">{tt("ZUSCHLAGSSÄTZE AB DATUM — NACHT · SONNTAG · FEIERTAG · ÜZ · VERPFLEGUNG")}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Stunden über der Tagesreferenz (Standard 8 h).")}</div>
-        <div className="kf-lt-akt no-print">
+        <div className="hint">{tt("Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h) ; zwei Einsätze am selben Tag werden nicht zusammengezählt (Frage an den Inhaber offen).")}</div>
+        {!darf && <div className="hint" data-testid="zs-nur-lesen">{tt(ZS_NUR_LESEN)}</div>}
+        {darf && <div className="kf-lt-akt no-print">
           <JosanWahl className="inp w-text" value={wahl} aria-label={tt("Art")} data-testid="zs-art"
             onChange={(e) => { setWahl(e.target.value); setFehler([]); }}>
             <option value="">{tt("— Art wählen —")}</option>
@@ -84,7 +85,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
             <DatumFeld className="inp w-datum" value={ab} onChange={(e) => setAb(clean(e.target.value))} />
           </label>
           <button className="btn sm" data-testid="zs-uebernehmen" onClick={uebernehmen} disabled={!gewaehlt}>{tt("Übernehmen")}</button>
-        </div>
+        </div>}
         {fehler.length > 0 && <div className="hint err" role="alert" data-testid="zs-fehler">{fehler.map((f) => tt(f)).join(" · ")}</div>}
         <div className="table-scroll"><table className="tbl tbl-karten">
           <thead><tr><th>{tt("Art")}</th><th className="r">{tt("Heute")}</th><th>{tt("Verlauf (gültig ab)")}</th></tr></thead>
