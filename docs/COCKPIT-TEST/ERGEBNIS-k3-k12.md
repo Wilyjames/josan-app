@@ -1,35 +1,42 @@
 # Cockpit-Test · Kapitel 12 · Dokumente, Akten und Verlauf (K3-COCKPIT-12)
 
 Auftrag: Inhaber #20 6524717732, über den Koordinator. Quelle: `docs/cockpit-test` @ `d199b2bca`, Beschreibung S. 12 (Grundlage Q1, Q2, Q8, Q17).
-Testzweig: `test/cockpit-k3-k12`, Basis r363 `ad11ace5f`. Staging: `josan-app-staging.josan-cockpit.workers.dev`, Konten `p-rolle-<rolle>@josan-test.invalid`.
+Testzweig: `test/cockpit-k3-k12`, Basis r363 `ad11ace5f`. Staging: `josan-app-staging.josan-cockpit.workers.dev`, Konten `p-rolle-<rolle>@josan-test.invalid`, Stand 30.10.2026.
 
 Bänke:
 - `src/__tests__/cockpit-k12/k12-dokumente-akten-verlauf.test.js` (vitest, Logik und Schirm-Quelltext)
-- `src/__tests__/cockpit-k12/k12-server-pglite.test.js` (PGlite, Papierkorb und event_log)
-- Schirm: `scripts/cockpit-k12/schirm-k12.mjs` (Playwright, Staging, 390 px und 1280 px, nur lesen)
+- `src/__tests__/cockpit-k12/k12-server-pglite.test.js` (PGlite, Papierkorb und event_log): EXIT 0, 4 grün
+- Schirm: `scripts/cockpit-k12/schirm-k12.mjs` (Playwright, Staging, 390 px und 1280 px, nur lesen, Namen im Foto maskiert; `K12_WARTE=10000` empfohlen). Die Fotos bleiben lokal und kommen nicht ins Repo.
 
-Stand: **Logik: 18 GRÜN, 1 FRAGE (K12.8b).** Die Spalte „Schirm“ wird nach dem Staging-Lauf gefüllt.
+**Stand: 18 Punkte. GRÜN 16, ROT 1 (Fix im RENDU), FRAGE 1.**
 
-| Nr. | Rolle | Bildschirm | Handlung | Erwartet | Bank | Logik | Schirm |
-|---|---|---|---|---|---|---|---|
-| K12.1 | Mitarbeiter → Kraftstoff, LNB, Admin | Datencenter | Ein MA lädt einen Tankbeleg hoch, andere Berechtigte suchen ihn | Die Akte ist für andere Berechtigte auffindbar | logik K12.1 | GRÜN | offen |
-| K12.2 | Admin | Datencenter | Liste ansehen | LN, Tankbelege, Personalunterlagen, Baustellenfotos und Fahrzeugunterlagen stehen je in ihrer Kategorie, mit Herkunft | logik K12.2 | GRÜN | offen |
-| K12.3 | Admin | Menü → Datencenter | Öffnen | Das Datencenter ist der übergreifende Zugang zu allen fachlichen Kategorien | logik K12.3 | GRÜN | offen |
-| K12.4 | Einsatzleiter | Baustellen-Postfach | Baustelle wählen | Die Unterlagen dieser Baustelle (LN/RE, Tank, Material, Fotos) stehen beisammen | logik K12.4 | GRÜN | offen |
-| K12.5 | Fuhrpark | Fahrzeugpostfach | Fahrzeug wählen | Die Unterlagen dieses Fahrzeugs | logik K12.5 | GRÜN | offen |
-| K12.6 | Admin, Fachprofil | Datencenter | Status setzen und filtern | Neu, In Bearbeitung (offen), Bearbeitet (erledigt), Archiviert sind getrennt | logik K12.6 | GRÜN | offen |
-| K12.7 | Admin | Datencenter + Postfach | Dokument im Datencenter umbenennen | Datei und Herkunft bleiben, die Quelle ist unverändert | logik K12.7 | GRÜN | offen |
-| K12.8 | Admin, GF, Verwaltung, MA | Datencenter-Papierkorb, Verwaltung › Papierkorb | Entfernen, wiederherstellen, endgültig leeren | Entfernen → Papierkorb; Wiederherstellen (Admin/GF); endgültig nur der Administrator; der Schirm bietet kein endgültiges Löschen an | logik K12.8, pglite K12.8 | GRÜN | offen |
-| K12.8b | Admin | Verwaltung › Papierkorb | Hinweis lesen | „Endgültig entfernt … nach 30 Tagen“ wird auch ausgeführt | logik K12.8b (`it.fails`) | **FRAGE** | n/a |
-| K12.9 | – | – | – | Nicht jedes Objekt hat denselben Lebenszyklus | logik K12.9 | GRÜN | n/a |
-| K12.10 | Mitarbeiter | MA › Aushänge / Mappe | Neues Dokument öffnen, dann bestätigen | Die Unterlage ist vor der Bestätigung offen lesbar und wird als „neu“ genannt | logik K12.10 | GRÜN | offen |
-| K12.11 | Mitarbeiter, Dispo | Schwarzes Brett | Lesen bestätigen | Lesestand, Version (Inhaltsstand) und Bestätigung gehören zusammen | logik K12.11 | GRÜN | offen |
-| K12.12 | Dispo → MA | Schwarzes Brett | Text ändern | Alte Bestätigung zählt nicht mehr, bleibt aber gespeichert; der MA sieht „geändert“ | logik K12.12 | GRÜN | offen |
-| K12.13 | Admin | Verlauf (global) | Zeile lesen | Bearbeiter, Rolle, Zeitpunkt, fachlicher Kontext | logik K12.13 | GRÜN | offen |
-| K12.14 | Admin | Verlauf | Zeile lesen | Grund und Zustandsänderung vorher → nachher | logik K12.14 | GRÜN | offen |
-| K12.15 | Admin | Verlauf › Richtigstellung | Eine Zeile richtigstellen | Neue Zeile; die ursprüngliche bleibt sichtbar und ist als richtiggestellt markiert; kein Löschen, auch serverseitig nicht | logik K12.15, pglite K12.15 | GRÜN | offen |
-| K12.16 | alle | alle Schirme | Texte lesen | Keine Behauptung einer externen Zertifizierung oder pauschal rechtssicheren Archivierung | logik K12.16 | GRÜN | offen |
+| Punkt | Rolle | Bildschirm | Handlung | Erwartet | Ergebnis | Befund | Fix-Zweig | Lücke |
+|---|---|---|---|---|---|---|---|---|
+| K12.1 | Mitarbeiter → Kraftstoff, LNB, Admin | Datencenter | Tankbeleg eines MA suchen, „Mein Bereich“ und „Ganzes Haus“ | Die Akte ist für andere Berechtigte auffindbar | GRÜN | Bank; Schirm Kraftstoff 390/1280: „Tankbelege (n)“ in beiden Sichten (bei 2,5 s Wartezeit noch leer, ab 10 s geladen) | – | – |
+| K12.2 | Admin | Datencenter | Liste ansehen | LN, Tankbelege, Mitarbeiter-Dokumente, Fahrzeug-Dokumente und Baustellen-Fotos je in ihrer Kategorie, mit Herkunft | GRÜN | Bank; Schirm 390/1280 | – | – |
+| K12.3 | Admin | Menü → Datencenter | Öffnen | Übergreifender Zugang, „Ganzes Haus“ | GRÜN | Bank; Schirm 390/1280 | – | – |
+| K12.4 | Einsatzleitung, Admin | Baustellen-Postfach | Öffnen | Die Unterlagen der Baustelle stehen beisammen | GRÜN | Bank (Foto → `postfach`-Schlüssel); Schirm 390/1280 | – | – |
+| K12.5 | Fuhrpark, Admin | Fahrzeugpostfach | Öffnen | Die Unterlagen des Fahrzeugs | GRÜN | Bank (`fzpostfach`, Fahrzeug-ID); Schirm 390/1280 | – | – |
+| K12.6 | Admin, Kraftstoff | Datencenter | Kacheln lesen | NEU, IN BEARBEITUNG (offen), BEARBEITET (erledigt), ARCHIVIERT getrennt; „Nur unerledigte“ | GRÜN | Bank; Schirm 390/1280 | – | – |
+| K12.7 | Admin | Datencenter | Dokument umbenennen (Bank) | Datei und Herkunft bleiben, die Quelle ist unverändert | GRÜN | Bank. Am Schirm nicht gespielt, weil Umbenennen eine bestehende Akte überschreibt (Staging-Regel) | – | – |
+| K12.8 | Admin, GF, Verwaltung, MA | Datencenter › Papierkorb; Dokumente & Befähigungen › Papierkorb | Entfernen, wiederherstellen, endgültig leeren | Entfernen → Papierkorb; Wiederherstellen Admin/GF; endgültig nur Administrator; kein „endgültig löschen“ am Schirm; MA sieht keinen Papierkorb; Verwaltung liest, stellt nicht wieder her | GRÜN | Bank + PGlite; Schirm Admin, Verwaltung, MA 390/1280 | – | – |
+| K12.8b | Admin | Dokumente & Befähigungen › Papierkorb | Hinweis lesen | „Endgültig entfernt … nach 30 Tagen“ wird auch ausgeführt | FRAGE | `PapierkorbAnsicht.jsx:59` verspricht 30 Tage; `papierkorb_frist_leeren()` (`20261030270000_ext21_papierkorb.sql:366`) wird von keinem `cron.schedule` gerufen. Bank `it.fails` | – | – |
+| K12.9 | – | – | – | Nicht jedes Objekt hat denselben Lebenszyklus | GRÜN | Bank | – | – |
+| K12.10 | Mitarbeiter | MA › Heute / Chat › Schwarzes Brett | „Lesen und bestätigen“ öffnen, NICHT bestätigen | Die Unterlage (Text, Anhang) ist vor der Bestätigung offen; „noch nicht bestätigt“ wird genannt | GRÜN | Bank; Schirm 390 (Lauf 1) und 1280 | – | – |
+| K12.11 | Mitarbeiter, Dispo | Schwarzes Brett | Lesen bestätigen | Lesestand, Inhaltsstand und Bestätigung gehören zusammen | GRÜN | Bank (`lesungGueltig`). Am Schirm nicht gespielt: Bestätigen schreibt; siehe FRAGE unten | – | – |
+| K12.12 | Dispo → MA | Schwarzes Brett | Text ändern | Alte Bestätigung zählt nicht mehr, bleibt gespeichert; MA sieht „geändert“ | GRÜN | Bank (`aushaengeZuBestaetigen` → „geaendert“). Am Schirm nicht gespielt, siehe FRAGE | – | – |
+| K12.13 | Admin | Verlauf | Zeile lesen | Bearbeiter, Rolle, Zeitpunkt, fachlicher Kontext | GRÜN | Bank; Schirm 390/1280 (Konto · Rolle, „TT.MM.JJJJ, hh:mm“, Bereich, Bezug) | – | – |
+| K12.14 | Admin | Verlauf | Zeile lesen | Grund und Zustandsänderung vorher → nachher | GRÜN | Bank; Schirm („… → …“ in der Zeile) | – | – |
+| K12.15 | Admin | Verlauf › „Diese Eintragung richtigstellen“ | Richtigstellen (Bank) | Neue Zeile; das Original bleibt und ist markiert; kein Löschen, auch serverseitig nicht | GRÜN | Bank + PGlite (event_log: kein UPDATE/DELETE für angemeldete Konten); Schirm: Knopf da, kein Löschknopf | – | – |
+| K12.15b | Admin | Verlauf | Kopftext lesen | Der Kopf widerspricht der Richtigstellung nicht | ROT | `src/modules/verlauf/components/VerlaufView.jsx:420` „Nur Lesen: ein Verlauf wird nie korrigiert.“ über „Diese Eintragung richtigstellen“ (Schirm 390/1280). RENDU #36 6525292757; erneut spielen nach dem Staging-Deploy | `fix/cockpit-k12-verlauf-kopf` | – |
+| K12.16 | alle | alle Schirme | Texte lesen | Keine Behauptung externer Zertifizierung oder pauschal rechtssicherer Archivierung | GRÜN | Bank (alle `tt()`-Texte der JSX); Schirm Datencenter | – | – |
 
-## FRAGE
+## FRAGE an den Koordinator
 
-**K12.8b · Papierkorb-Frist.** `PapierkorbAnsicht.jsx:59` sagt: „Endgültig entfernt werden sie nach 30 Tagen oder ausdrücklich durch den Administrator.“ `papierkorb_frist_leeren()` existiert (`20261030270000_ext21_papierkorb.sql:366`), mit dem Vermerk „aucun cron ici“. Keine Migration plant sie mit `cron.schedule` ein, und der Schirm hat auch keinen Knopf für das ausdrückliche Leeren (`papierkorb_leeren`, nur RPC). Die Frage: Soll ein Cron (pg_cron, täglich) die Frist ausführen, und soll der Administrator einen Knopf „Endgültig löschen“ bekommen? Oder soll der Text so geändert werden, dass nichts versprochen wird, was nicht läuft? Ich rate nicht, denn beides löscht endgültig Daten.
+1. **K12.8b · Papierkorb-Frist.** Der Schirm verspricht „Endgültig entfernt werden sie nach 30 Tagen oder ausdrücklich durch den Administrator.“ Dazu läuft weder ein Cron, noch gibt es für den Administrator einen Knopf (`papierkorb_leeren` ist nur als RPC da). Soll ein täglicher pg_cron die Frist ausführen und der Administrator einen Knopf „Endgültig löschen“ bekommen? Oder soll der Text geändert werden? Beides berührt endgültiges Löschen; ich rate nicht.
+2. **K12.11/K12.12 am Schirm.** Ganz am Schirm lassen sich diese Punkte nur mit Schreibgesten spielen: als Teamleitung einen Aushang „TEST-COCKPIT …“ anlegen, als MA bestätigen, den Text ändern und als MA „geändert“ sehen. Das ist ein eigener Testeintrag, er löst aber Glocken bei allen Mitarbeitern auf Staging aus, und das Ändern ist ein Überschreiben (dem eigenen Eintrag). Darf ich das spielen? Bis dahin sind beide Punkte über die Bank GRÜN.
+
+## Beobachtungen außerhalb von Kapitel 12 (an Leitstand-3)
+
+- **MA-Konto zeitweise „Kein Mitarbeiter-Datensatz“.** `p-rolle-mitarbeiter` zeigte bei 390 px in 2 von 4 Anmeldungen „Dieses Konto ist mit keinem Mitarbeiter verknüpft“, bei 1280 px im selben Lauf die volle MA-App. Möglich sind ein Lauf-Wettbewerb beim Laden des Profils oder ein paralleles Umhängen des Testkontos. Das gehört zu Kapitel 06.
+- **Verlauf mit Zeitstempeln in der Zukunft.** Auf Staging stehen 149 Zeilen vom 26.11.2026, 05:40 („Mitteilungen zurückgezogen“, p-rolle-master). Sie wurden mit der Uhr des Clients geschrieben (`logEreignis`: `ts || new Date()`), wahrscheinlich bei der Uhr-Simulation des LAUF 4. In der Anzeige stehen sie unter dem 30.10. Kein Befund zu K12.13, aber der Zeitpunkt im Verlauf ist die Uhr des Geräts, nicht die des Servers.
