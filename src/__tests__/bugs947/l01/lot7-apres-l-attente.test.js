@@ -35,7 +35,7 @@ describe("S013-4 — l'envoi a tous n'ecrase plus ce qui est arrive pendant la q
 
   it("la boite et les horloges d'envoi se posent sur la valeur fraiche", () => {
     expect(APP).toContain("const sendAll=()=>planAnAlleSenden({week,wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,eins,setMsgs,setWaState,toast});");
-    expect(SENDEN).toContain("setMsgs((p) => [...(p || []), ...add]);");
+    expect(SENDEN).toContain("setMsgs((p) => [...(p || []), ...add]), \"state:msgs\")");   // W1-f (30.10) : le verdict est attendu
     expect(SENDEN).toContain("setWaState((p) => { const ws = { ...(p || {}) };");
     expect(SENDEN).not.toContain("setMsgs([...(msgs");
     expect(SENDEN).not.toContain("const ws={...waState};");
