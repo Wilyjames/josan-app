@@ -19649,7 +19649,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         const positionen=postfachMaterial(w,bi,{inventar:maMat.inventar,bewegungen:maMat.bewegungen,rueckgaben:maMat.rueckgaben});
         out[`${w.tag}|${bi}`]=planBedarf(positionen).map(p=>({name:p.name,artikelId:p.artikelId||null,menge:p.menge,einheit:p.einheit}));});
     }
-    return out;},[data.weeks,maMat.nichtErhalten,maMat.inventar,maMat.bewegungen,maMat.rueckgaben]);
+    return out;},[data.weeks,maMat.nichtErhalten,maMat.inventar,maMat.bewegungen,maMat.rueckgaben]);const maMinute=Math.floor(Date.now()/60000);const maMappe=useMemo(()=>sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),welt:maWelt,materialJeKasten:maMaterialJeKasten,dokumente:maDokumente,person:maPerson}):null,[sakraMappeFn,data,name,lnState,maMat.inventar,maMat.bewegungen,maWelt,maMaterialJeKasten,maDokumente,maPerson,maMinute]);   // K3-LN-MITTEL (Audit 13-K2) : la Sakra-Mappe une fois par minute et par entrée, plus à chaque rendu (l'heure compte : une Schicht « en cours » se juge à la minute)
   // Recherche globale du Mitarbeiter (🔎 + Ctrl/Cmd+K) : mes Schichten, le
   // matériel, mes Anträge — navigation deep-link (semaine + Schicht en grand).
   const[maSuche,setMaSuche]=useState(false);
@@ -19963,11 +19963,11 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
-        mappe={sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,
-          materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),
-          // 01.10.2026 · S4 (§5) — l'en-tête et la demande du plan par Kasten.
-          welt:maWelt,materialJeKasten:maMaterialJeKasten,
-          dokumente:maDokumente,person:maPerson}):null}
+        mappe={maMappe}
+        /* 01.10.2026 · S4 (§5) — l'en-tête et la demande du plan par Kasten,
+           le matériel chez moi et par Kasten, les documents et la personne :
+           tout entre dans `maMappe` (useMemo plus haut, Audit 13-K2), calculée
+           une fois par minute et par entrée, plus à chaque rendu. */
         onDokument={setMaDokId}
         unterwegs={maAnzeige} maId={maPerson.maId} person={maPerson}
         // 01.10.2026 · S4 (§5) — LE GESTE « NICHT ERHALTEN ». En Nur-Ansicht,
