@@ -287,6 +287,32 @@ describe("REP.5 · eine einzige Warnstaffel 60/30/7 im ganzen Fuhrpark", () => {
     expect(fremde, "jede Tagesgrenze ist 60, 30 oder 7").toEqual([]);
   });
 
+  // ------------------------------------------------------------
+  //  ④ bis · Nachtrag aus dem Urteil von K3-PRÜFER-W (#43, 30.10.2026).
+  //
+  //  Seine Mutante MF5 blieb GRÜN: er schrieb `tage <= FUHRPARK_WARN_STUFEN[2]`
+  //  zurück auf `tage <= 7` — und ④ fand nichts, weil 7 eine Sprosse IST.
+  //  ④ prüft, dass jede Grenze eine Sprosse ist; sie prüft nicht, dass sie
+  //  AUS DER STAFFEL GELESEN wird. Der Rückfall in eine Zahl ist aber genau
+  //  der Weg, auf dem eine zweite Staffel entsteht — die Sache, die REP.5
+  //  abschafft. Also wird er hier benannt: jede Zeile, die eine Tagesgrenze
+  //  zieht, muss die Staffel beim Namen nennen.
+  // ------------------------------------------------------------
+  it("④ bis · und JEDE Leiter nennt die Staffel, statt die Zahl erneut hinzuschreiben", () => {
+    const blind = [];
+    for (const quelle of [{ n: "logic.js", t: QUELLE }, { n: "FuhrparkBereich.jsx", t: SCHIRM },
+      { n: "FuhrparkWaechter.jsx", t: WAECHTER }]) {
+      for (const [i, zeile] of quelle.t.split("\n").entries()) {
+        const code = zeile.replace(/\/\/.*$/, "").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+        if (code.trim().startsWith("*") || code.trim().startsWith("/*")) continue;
+        if (!/\btage\s*<=\s*\d/.test(code)) continue;          // nur die Leitern
+        if (!code.includes("FUHRPARK_WARN_STUFEN") && !code.includes("TUEV_STUFEN"))
+          blind.push(`${quelle.n}:${i + 1} → ${code.trim()}`);
+      }
+    }
+    expect(blind, "eine Leiter mit nackter Zahl ist eine zweite Staffel im Werden").toEqual([]);
+  });
+
   it("⑤ und die drei Zahlen stehen nur noch an EINER Stelle als Zahl", () => {
     const zeilen = QUELLE.split("\n")
       .map((l, i) => [i + 1, l.replace(/\/\/.*$/, "")])
@@ -329,12 +355,46 @@ describe("FP.2 · die Glocke geht auch an den, der den Wagen per Protokoll hat",
   });
 
   it("⑤ der Wächter liest diese Liste, statt zwei Namen selbst zu schreiben", () => {
-    expect(WAECHTER.includes("fuhrparkGlockeEmpfaenger(f.id, fp.protokolle)"),
+    expect(WAECHTER.includes("fuhrparkGlockeEmpfaenger(f, fp.protokolle, { abgelaufen })"),
       "die Empfänger kommen aus der Regel").toBe(true);
     expect(/const empfaenger = \[\s*"dispo:fuhrpark"/.test(WAECHTER),
       "und nicht mehr aus einer Liste im Schirm").toBe(false);
     expect(WAECHTER.includes("fp.protokolle, fp.geladen"),
       "die Protokolle wecken den Wächter mit").toBe(true);
+  });
+
+  // ------------------------------------------------------------
+  //  ⑥ ⑦ · Auflage (b) aus dem Urteil von K3-PRÜFER-W (#43, 30.10.2026).
+  //
+  //  Der Train (`e404daaac`, Business-Audit 09 M2) beantwortet dieselbe
+  //  Frage anders: er läutet beim Mann aus dem SPIEGEL `f.mitarbeiterId`,
+  //  aber nur bei ABGELAUFENEM TÜV. Keine der zwei Regeln enthält die
+  //  andere — ein Wagen, der per ZUORDNUNG bei jemandem steht, OHNE
+  //  Übernahme-Protokoll, fiele bei einer Seitenwahl still heraus.
+  //  Hier steht die Vereinigung, und diese zwei Klauseln halten BEIDE
+  //  Hälften fest, damit ein späterer Merge keine davon verliert.
+  // ------------------------------------------------------------
+  it("⑥ ohne Protokoll läutet der SPIEGEL — aber erst, wenn der TÜV abgelaufen ist", () => {
+    const fz = { id: "F1", mitarbeiterId: "MA-ZUORD" };
+    expect(FP.fuhrparkGlockeEmpfaenger(fz, [], { abgelaufen: true }),
+      "die Regel des Trains, Wort für Wort")
+      .toEqual(["dispo:fuhrpark", "dispo:chefin", "ma:MA-ZUORD"]);
+    expect(FP.fuhrparkGlockeEmpfaenger(fz, [], { abgelaufen: false }),
+      "eine Vorwarnung geht nicht an den Spiegel — mehr wäre eine dritte Regel")
+      .toEqual(["dispo:fuhrpark", "dispo:chefin"]);
+    expect(FP.fuhrparkGlockeEmpfaenger({ id: "F1" }, [], { abgelaufen: true }),
+      "ohne Spiegel wird niemand erfunden")
+      .toEqual(["dispo:fuhrpark", "dispo:chefin"]);
+  });
+
+  it("⑦ und das PROTOKOLL schlägt den Spiegel — der Akt sagt, wer den Wagen hat", () => {
+    const fz = { id: "F1", mitarbeiterId: "MA-ZUORD" };
+    expect(FP.fuhrparkGlockeEmpfaenger(fz, [prot()], { abgelaufen: true }).at(-1)).toBe("ma:MA-EINS");
+    expect(FP.fuhrparkGlockeEmpfaenger(fz, [prot()], { abgelaufen: false }).at(-1),
+      "und auf JEDER Sprosse, das ist FP.2").toBe("ma:MA-EINS");
+    // die blosse Id bleibt ein gültiger Aufruf (kein Spiegel, keine Erfindung)
+    expect(FP.fuhrparkGlockeEmpfaenger("F1", [], { abgelaufen: true }))
+      .toEqual(["dispo:fuhrpark", "dispo:chefin"]);
   });
 });
 

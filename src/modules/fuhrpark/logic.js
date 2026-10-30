@@ -1388,7 +1388,14 @@ export function meineFahrzeugProtokolle(bestand, wer) {
 export const FUHRPARK_WARN_STUFEN = TUEV_STUFEN;              // [60, 30, 7]
 
 /** Der deutsche Name je Sprosse. Nur diese drei Sprossen gibt es. */
-export const FUHRPARK_WARN_NAMEN = Object.freeze({ 60: "bald", 30: "dringend", 7: "kritisch" });
+// 31.10.2026 · Nachtrag K3-PRÜFER-W (#43) — „die eine Quelle ist genau
+// genommen eineinhalb": die drei Zahlen standen hier ein ZWEITES Mal als
+// Schlüssel. Wer die Staffel ändert, musste zwei Stellen anfassen, und ⑤
+// merkte es nicht (ein Schlüssel ist keine Reihe). Die Namen hängen jetzt
+// an den Sprossen selbst — von weit nach nah, in der Ordnung der Staffel.
+const FUHRPARK_WARN_WORTE = ["bald", "dringend", "kritisch"];
+export const FUHRPARK_WARN_NAMEN = Object.freeze(Object.fromEntries(
+  FUHRPARK_WARN_STUFEN.map((s, i) => [s, FUHRPARK_WARN_WORTE[i] || "kritisch"])));
 
 /** Die eine Leiter: aus Resttagen die Sprosse der einen Staffel.
  *  `abgelaufen` liegt unter der Staffel (ein überschrittenes Datum ist keine
@@ -1522,11 +1529,40 @@ export function fahrerPerProtokoll(protokolle, fahrzeugId) {
 }
 
 /** Die Empfänger einer Fuhrpark-Glocke zu einem Fahrzeug, in fester Ordnung:
- *  die zwei Büroprofile, dann der Fahrer per Protokoll (falls es einen gibt).
+ *  die zwei Büroprofile, dann der Mann, der den Wagen hat.
  *  Feste Ordnung, weil die Glocken-Ids daraus gebaut werden. */
 export const FUHRPARK_GLOCKE_BUERO = Object.freeze(["dispo:fuhrpark", "dispo:chefin"]);
 
-export function fuhrparkGlockeEmpfaenger(fahrzeugId, protokolle) {
+// ------------------------------------------------------------
+//  31.10.2026 · Auflage (b) von K3-PRÜFER-W (#43) — ZWEI ANTWORTEN AUF
+//  DIESELBE FRAGE, UND KEINE ENTHIELT DIE ANDERE.
+//
+//  Der Train (`e404daaac`, Business-Audit 09 M2, K3-FUHRPARK-M) läutet beim
+//  Mann aus dem SPIEGEL `f.mitarbeiterId`, aber nur wenn der TÜV ABGELAUFEN
+//  ist. Dieses Los (FP.2) läutet beim Mann aus dem AKT — dem letzten
+//  Übernahme-Protokoll — und auf JEDER Sprosse, weil der Inhaber genau das
+//  sagt: « cloche aussi pour qui a le véhicule PAR PROTOCOLE → a) Oui ».
+//
+//  Der Prüfer hat gemessen, was eine Seitenwahl kostet: nähme der Train
+//  mechanisch diese Seite, fiele ein Fall still weg — ein Wagen, der per
+//  ZUORDNUNG bei jemandem steht, OHNE Übernahme-Protokoll. Dort läutete es
+//  bei niemandem mehr.
+//
+//  Hier steht deshalb die VEREINIGUNG, und sie nimmt keiner der beiden
+//  Regeln etwas weg und erfindet nichts dazu:
+//    · Protokoll vorhanden  → dieser Mann, auf JEDER Sprosse (FP.2);
+//    · kein Protokoll, aber der Spiegel nennt einen Mann → dieser Mann,
+//      wenn der TÜV ABGELAUFEN ist (die Regel des Trains, Wort für Wort).
+//  Mehr als die zwei Regeln zusammen wäre eine dritte, die niemand
+//  entschieden hat.
+// ------------------------------------------------------------
+export function fuhrparkGlockeEmpfaenger(fahrzeug, protokolle, { abgelaufen = false } = {}) {
+  // Der Aufrufer darf weiter die blosse Id reichen (dann gibt es keinen Spiegel).
+  const fz = fahrzeug && typeof fahrzeug === "object" ? fahrzeug : null;
+  const fahrzeugId = fz ? fz.id : fahrzeug;
   const fahrer = fahrerPerProtokoll(protokolle, fahrzeugId);
-  return fahrer ? [...FUHRPARK_GLOCKE_BUERO, "ma:" + fahrer.maId] : [...FUHRPARK_GLOCKE_BUERO];
+  if (fahrer) return [...FUHRPARK_GLOCKE_BUERO, "ma:" + fahrer.maId];
+  const spiegel = clean(fz && fz.mitarbeiterId);
+  if (abgelaufen && spiegel) return [...FUHRPARK_GLOCKE_BUERO, "ma:" + spiegel];
+  return [...FUHRPARK_GLOCKE_BUERO];
 }

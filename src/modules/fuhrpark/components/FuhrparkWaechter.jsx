@@ -63,7 +63,7 @@ export default function FuhrparkWaechter() {
         //  l etat (etage franchi, ou perime).
         // ============================================================
         const key = `fz-tuev:${f.id}:${f.tuevBis || "-"}:${abgelaufen ? "abgelaufen" : stufe}`;
-        const empfaenger = fuhrparkGlockeEmpfaenger(f.id, fp.protokolle);   // FP.2 (QCM 30.10) : auch der Fahrer per Protokoll
+        const empfaenger = fuhrparkGlockeEmpfaenger(f, fp.protokolle, { abgelaufen });   /* FP.2 (QCM 30.10) : der Mann per Protokoll auf jeder Sprosse — und ohne Protokoll der Mann aus dem Spiegel, sobald der TÜV abgelaufen ist (Audit 09-M2, Auflage (b) K3-PRÜFER-W) */
         for (const an of empfaenger) soll.push(`${key}:${an}`);
         sig.push(`${key}|${f.kennzeichen || ""}|${f.name || ""}`);
         if (gesendet.current.has(key)) continue;
