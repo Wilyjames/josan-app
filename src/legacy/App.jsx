@@ -18961,7 +18961,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString(activeLocale())}catch{return"";}})()}</span></div>))}
       </div>}
       <div className="hint" style={{marginTop:10}}>{tt("Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt.")}</div></Sec>
-    <Sec n="€" t="PARAMETER" sprung="parameter"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
+    <Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
       <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" value={sd.verbrauch} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
         />{/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « module Carburant ») : ces trois valeurs ne se modifient plus qu'au module Kraftstoff ; ici on les LIT */}</label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}

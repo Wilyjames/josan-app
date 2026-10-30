@@ -27,7 +27,9 @@ export const STAMM_SPRUENGE = Object.freeze([
   { sprung: "kunden", label: "Kunden" },
   { sprung: "funktionen", label: "Funktionen" },
   { sprung: "regeln", label: "Regeln" },
-  { sprung: "parameter", label: "Parameter" },
+  // PARAMETER trägt kein eigenes Id (Nachbarzeile von W1-a) ; das Ziel ist
+  // der vorhandene Anker in diesem Abschnitt.
+  { sprung: "parameter", label: "Parameter", anker: "stamm.kraftstoff-parameter-lesend" },
   { sprung: "rechte", label: "Rechte" },
   { sprung: "export", label: "Excel" },
 ]);

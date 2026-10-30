@@ -113,7 +113,10 @@ describe("19-M2 / 19-K2 / 19-K4 · der gerenderte Schirm", () => {
     expect(html).toContain("DEMO-MODUS");
     // jeder Sprung der Leiste hat sein Ziel als direktes Kind des Schirms
     const ids = kinder.map((k) => (/id="([^"]+)"/.exec(k.attrs) || [])[1]).filter(Boolean);
-    for (const s of STAMM_SPRUENGE) expect(ids, s.sprung).toContain(`stamm-${s.sprung}`);
+    for (const s of STAMM_SPRUENGE) {
+      if (s.anker) expect(html, s.sprung).toContain("data-anker" + '="' + s.anker + '"');
+      else expect(ids, s.sprung).toContain(`stamm-${s.sprung}`);
+    }
     for (const s of STAMM_SPRUENGE) expect(html).toContain(`data-sprung="${s.sprung}"`);
   }, 300000);
 

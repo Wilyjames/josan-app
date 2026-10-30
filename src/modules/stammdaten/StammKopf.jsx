@@ -7,7 +7,10 @@ export default function StammKopf({ darf, tt = (s) => s }) {
   // „Schreibrechte“ erscheint nur mit dem Recht, Rechte zu ändern.
   const da = STAMM_SPRUENGE.map((s) => s.sprung).filter((s) => s !== "rechte" || (darf && darf.rechte));
   const springe = (s) => {
-    const el = typeof document !== "undefined" && document.getElementById(sprungId(s));
+    if (typeof document === "undefined") return;
+    const ziel = STAMM_SPRUENGE.find((x) => x.sprung === s);
+    const anker = ziel && ziel.anker && document.querySelector("[data-anker='" + ziel.anker + "']");
+    const el = anker ? (anker.closest("section") || anker) : document.getElementById(sprungId(s));
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const rechte = stammRechteZeile(darf);
