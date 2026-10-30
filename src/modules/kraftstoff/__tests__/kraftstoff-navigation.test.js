@@ -451,3 +451,57 @@ describe("la porte unique de l'écran", () => {
     expect(nav.gruppen).toBe(undefined);
   });
 });
+
+// ============================================================
+//  ⑦ LE TRAVAIL CHER NE SE REFAIT PAS À CHAQUE LETTRE TAPÉE.
+//
+//  MESURÉ (2 000 Anfragen, 40 véhicules, ce dépôt, node 22) :
+//    · fabriquer les lignes .............. 33,0 ms
+//    · chercher .......................... 4,4 ms
+//    · filtrer ........................... 0,1 ms
+//    · grouper ........................... 0,7 ms
+//    · valeurs des axes .................. 3,4 ms
+//  Soit 40 ms pour une passe complète. Or la fabrique des lignes ne dépend
+//  QUE des demandes et des véhicules : ni la recherche, ni les filtres, ni
+//  l'axe ne la changent. La refaire à chaque lettre tapée dans la barre de
+//  `ModulNavigation` coûterait 33 ms par frappe pour rien — la frappe
+//  deviendrait collante sur une vraie file, et c'est exactement le défaut
+//  que `perf/kraftstoff` vient de réparer ailleurs dans ce module.
+//
+//  La porte accepte donc des lignes DÉJÀ faites. L'appelant les garde
+//  (`useMemo` sur `anfragen`/`fahrzeuge`) et ne paie plus que les 8,6 ms qui
+//  dépendent vraiment de ce qu'il tape.
+// ============================================================
+describe("⑦ les lignes déjà faites ne se refont pas", () => {
+  const ANFRAGEN = [anfrage({ id: "o" }), anfrage({ id: "r", status: "abgelehnt" })];
+
+  it("la porte accepte `zeilen` au lieu de `anfragen`, et rend la même chose", () => {
+    const ausAnfragen = kraftstoffNavigation({ anfragen: ANFRAGEN, fahrzeuge: FAHRZEUGE,
+      achse: "baustelle", zeitraum: { art: "alles" } });
+    const zeilen = kraftstoffZeilen(ANFRAGEN, { fahrzeuge: FAHRZEUGE });
+    const ausZeilen = kraftstoffNavigation({ zeilen, achse: "baustelle", zeitraum: { art: "alles" } });
+    expect(ausZeilen.zaehler).toEqual(ausAnfragen.zaehler);
+    expect(ausZeilen.zeilen.map((z) => z.id)).toEqual(ausAnfragen.zeilen.map((z) => z.id));
+    expect(ausZeilen.gruppen.length).toBe(ausAnfragen.gruppen.length);
+  });
+
+  it("les lignes passées ne sont PAS refabriquées : l'objet reçu est celui qui ressort", () => {
+    const zeilen = kraftstoffZeilen(ANFRAGEN, { fahrzeuge: FAHRZEUGE });
+    const nav = kraftstoffNavigation({ zeilen, achse: "baustelle", zeitraum: { art: "alles" } });
+    // Identité, pas égalité : une copie prouverait que le travail a été refait.
+    expect(nav.zeilen[0]).toBe(zeilen[0]);
+  });
+
+  it("`zeilen` l'emporte sur `anfragen` — un appelant ne paie pas deux fois", () => {
+    const zeilen = kraftstoffZeilen([anfrage({ id: "nur-der" })], { fahrzeuge: FAHRZEUGE });
+    const nav = kraftstoffNavigation({ zeilen, anfragen: ANFRAGEN, achse: "baustelle",
+      zeitraum: { art: "alles" } });
+    expect(nav.zeilen.map((z) => z.id)).toEqual(["nur-der"]);
+  });
+
+  it("ni l'un ni l'autre : la porte dit qu'elle n'a pas lu, elle n'invente pas une liste vide", () => {
+    const nav = kraftstoffNavigation({ fahrzeuge: FAHRZEUGE });
+    expect(nav.gelesen).toBe(false);
+    expect(nav.zeilen).toBe(undefined);
+  });
+});

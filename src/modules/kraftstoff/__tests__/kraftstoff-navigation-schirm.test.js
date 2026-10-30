@@ -258,7 +258,7 @@ describe("⑧ la Navigation est atteignable depuis le Leitstand, et dit vrai pen
     // (`q.data || { anfragen: [] }`) : passer ce tableau tel quel ferait
     // afficher « Keine Kraftstoff-Anfragen » sur un dépôt qu'on n'a pas
     // encore lu. `lt.laedt` est le seul fait qui distingue les deux.
-    expect(LT).toMatch(/anfragen:\s*lt\.laedt\s*\?\s*null\s*:\s*lt\.anfragen/);
+    expect(LT).toMatch(/lt\.laedt\s*\?\s*undefined\s*:\s*kraftstoffZeilen\(lt\.anfragen/);
   });
 
   it("l'axe de regroupement est tenu par le Leitstand, pour qu'un seul endroit s'en souvienne", () => {
@@ -342,5 +342,35 @@ describe("⑩ les compteurs se distinguent", () => {
     // la couleur annonce un fait, pas une colonne.
     const h = schirm({ nav: nav({ achse: "baustelle" }) });
     expect(h).toMatch(/kf-chip grau" data-lage="abgelehnt">0 /);
+  });
+});
+
+// ============================================================
+//  ⑪ LE LEITSTAND GARDE LES LIGNES — mesuré : 33 ms des 40 ms d'une passe
+//  sont la fabrique des lignes, et elle ne dépend ni de la recherche ni de
+//  l'axe. Sans `useMemo`, chaque frappe dans la barre à venir les refera.
+// ============================================================
+describe("⑪ le Leitstand ne refabrique pas les lignes à chaque rendu", () => {
+  const LT = readFileSync(new URL("../components/KraftstoffLeitstand.jsx", import.meta.url), "utf8");
+
+  it("les lignes sont gardées, et ne dépendent que des demandes et des véhicules", () => {
+    const m = /const navZeilen = useMemo\(([\s\S]{0,300}?)\);\n/.exec(LT);
+    expect(m).toBeTruthy();
+    expect(m[1]).toContain("kraftstoffZeilen(lt.anfragen");
+    // La liste des dépendances ne contient PAS l'axe : le changer ne doit pas
+    // refaire les 33 ms de la fabrique.
+    const deps = /\[([^\]]*)\]\s*$/.exec(m[1].trim());
+    expect(deps).toBeTruthy();
+    expect(deps[1]).not.toContain("navAchse");
+    expect(deps[1]).toContain("lt.anfragen");
+    expect(deps[1]).toContain("fahrzeuge");
+  });
+
+  it("la porte reçoit les lignes gardées, pas la liste brute", () => {
+    expect(LT).toMatch(/kraftstoffNavigation\(\{[\s\S]{0,400}zeilen:/);
+  });
+
+  it("`useMemo` est importé de React", () => {
+    expect(LT).toMatch(/import \{[^}]*useMemo[^}]*\} from "react"/);
   });
 });

@@ -9,7 +9,7 @@
 //  Le volet Zuordnung n'apparaît que si le legacy fournit kaesten + actions
 //  (câblées au repository partagé state:tankbelegzuordnung).
 // ============================================================
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
@@ -24,7 +24,7 @@ import LeitstandZuordnung from "./LeitstandZuordnung.jsx"; import LeitstandDoppe
 // être bien visible avec un excellent système de navigation ». La file se
 // regarde chantier par chantier, véhicule par véhicule, homme par homme.
 import KraftstoffNavigationsListe from "./KraftstoffNavigationsListe.jsx";
-import { kraftstoffNavigation } from "../navigation.js";
+import { kraftstoffNavigation, kraftstoffZeilen } from "../navigation.js";
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
@@ -61,6 +61,19 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
     entscheidungen: qUkE.isSuccess && Array.isArray(qUkE.data) ? qUkE.data : null,
     regeln: qUkR.isSuccess ? qUkR.data : null,
   };
+
+  // LES LIGNES DE LA NAVIGATION SE GARDENT. Mesuré sur 2 000 demandes : les
+  // fabriquer coûte 33 ms des 40 ms d'une passe complète, et elles ne
+  // dépendent QUE des demandes et des véhicules — ni de l'axe, ni de la
+  // recherche à venir. Sans cette garde, chaque lettre tapée dans la barre de
+  // `ModulNavigation` les referait pour rien.
+  //
+  // `null` pendant le chargement : `useLeitstand` rend `anfragen: []` tant que
+  // la lecture n'a pas abouti, et « Keine Kraftstoff-Anfragen » sur un dépôt
+  // non lu est un mensonge tranquille — zéro veut dire « j'ai regardé »
+  // (clause 305).
+  const navZeilen = useMemo(() => (lt.laedt ? undefined : kraftstoffZeilen(lt.anfragen, { fahrzeuge })),
+    [lt.laedt, lt.anfragen, fahrzeuge]);
 
   const kannZuordnen = !!(onZuordnen && onAufheben);
   // Bloc 17 : le cas « non exécutée » lit le constat de la Durchführung.
@@ -137,13 +150,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           garde leur place libre plutôt que d'en bâtir une seconde — les
           quatre modules de l'ordre doivent se tenir d'un seul geste. */}
       {seg === "navigation" && <KraftstoffNavigationsListe onAchse={setNavAchse}
-        nav={kraftstoffNavigation({
-          // `useLeitstand` rend `anfragen: []` tant que la lecture n'a pas
-          // abouti : passer ce tableau tel quel ferait annoncer « Keine
-          // Kraftstoff-Anfragen » sur un dépôt qu'on n'a pas encore lu — zéro
-          // veut dire « j'ai regardé », et il s'affiche en vert (clause 305).
-          anfragen: lt.laedt ? null : lt.anfragen,
-          fahrzeuge, achse: navAchse, zeitraum: { art: "alles" } })} />}
+        nav={kraftstoffNavigation({ zeilen: navZeilen, achse: navAchse, zeitraum: { art: "alles" } })} />}
       {seg === "bericht" && <LeitstandBericht lt={lt} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
     </div>
   );

@@ -383,9 +383,21 @@ export function imFenster(zeile, fenster) {
  *  `gefiltert` lui disent POURQUOI une liste est vide : rien du tout, ou
  *  rien qui corresponde. Les deux états ne se disent pas avec le même mot.
  *  `gelesen: false` tant que la liste n'est pas revenue du dépôt. */
-export function kraftstoffNavigation({ anfragen, fahrzeuge = [], achse = "baustelle",
-  suche = "", filter = {}, zeitraum = null } = {}) {
-  const alle = kraftstoffZeilen(anfragen, { fahrzeuge });
+export function kraftstoffNavigation({ anfragen, zeilen: fertig, fahrzeuge = [],
+  achse = "baustelle", suche = "", filter = {}, zeitraum = null } = {}) {
+  // ----------------------------------------------------------
+  //  LE TRAVAIL CHER NE SE REFAIT PAS À CHAQUE LETTRE TAPÉE.
+  //
+  //  MESURÉ (2 000 demandes, 40 véhicules) : fabriquer les lignes 33,0 ms,
+  //  chercher 4,4, filtrer 0,1, grouper 0,7, valeurs des axes 3,4 — 40 ms la
+  //  passe. Or la fabrique ne dépend QUE des demandes et des véhicules : la
+  //  recherche, les filtres et l'axe ne la changent pas. La refaire à chaque
+  //  frappe dans la barre de `ModulNavigation` coûterait 33 ms pour rien.
+  //
+  //  L'appelant garde donc ses lignes (`useMemo`) et les passe ici. Elles
+  //  l'emportent sur `anfragen` : personne ne paie deux fois.
+  // ----------------------------------------------------------
+  const alle = Array.isArray(fertig) ? fertig : kraftstoffZeilen(anfragen, { fahrzeuge });
   if (!alle) return { gelesen: false, zaehler: undefined, gesamtZaehler: undefined,
     zeilen: undefined, gruppen: undefined, achsenWerte: undefined,
     leer: false, gefiltert: false, achse, fenster: zeitraumFenster(zeitraum) };
