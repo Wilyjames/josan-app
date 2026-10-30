@@ -24,7 +24,7 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 | K23.14 | TL | Einsatztabelle, Material, Fuhrpark | schreiben versuchen | Übersicht ≠ Schreibrecht; Plan-Schreibrecht nur Admin, GF, Einsatzleitung | grün | grün (390 + 1280) | **GRÜN** |
 | K23.15 | GF | Morgen-Digest, Gesamtlage | ohne Messung öffnen | Lücken werden genannt („nicht gelesen“, „nicht gemessen“) | grün | nur Bank (Staging-Fall nicht herstellbar ohne Schreiben in Fremdbereiche) | **GRÜN** |
 | K23.16 | GF | Zahlen-Cockpit › Dashboards je Abteilung | ohne Messung öffnen | „Ein leerer Zähler ist keine Entwarnung“ — auch auf den Kacheln | **rot** | Staging misst alles → Fall tritt nicht auf; Bank rot | **ROT** |
-| K23.17 | GF | Zahlen-Cockpit › Kachel Einsatzleitung | lesen | die Zahl trägt den Namen dessen, was sie zählt | offen | **„0 Schichten“ neben „nicht bestätigt: 36“** (390 + 1280) | **ROT** (in Prüfung) |
+| K23.17 | GF | Zahlen-Cockpit › Kachel Einsatzleitung | lesen | die Zahl trägt den Namen dessen, was sie zählt | **rot** | **„0 Schichten“ neben „nicht bestätigt: 36“** (390 + 1280) | **ROT** (in Prüfung) |
 
 ## Befunde
 
@@ -37,7 +37,7 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 **K23.17 ROT (Schirm, 30.10.) — „0 Schichten“ neben „nicht bestätigt: 36“ in derselben Woche.**
 - `GfCockpit.jsx:291`: `schichten: computeWeek(week).schichten`. Dort zählen nur Einsätze mit `wirk.zaehlt`, nicht die geplanten (`src/lib/woche.js:917`, `opts.basis` nicht gesetzt).
 - „nicht bestätigt“ zählt dagegen die geplanten Zeilen derselben Woche (`bestaetigung/hooks.js:150`).
-- Die GF liest deshalb eine Woche ohne Schichten, die zugleich 36 unbestätigte Schichten hat. Die Bank folgt; vor dem Fix wird BELEGT gemeldet.
+- Die GF liest deshalb eine Woche ohne Schichten, die zugleich 36 unbestätigte Schichten hat. Bank K23.17 rot (geplante, unbestätigte Schichten → Kachel 0).
 
 ## Fragen an den Koordinator
 
@@ -45,7 +45,7 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 - **K23.9:** „Ein Auftrag zur Bearbeitung braucht einen Verantwortlichen und einen Termin.“ Heute ist der Termin beim Zuweisen optional (`logic.js:149`). Die Aufgabe zeigt dann „ohne Termin“ (`todo/components/AufgabePanel.jsx:70`), und das Tutorial nennt es einen Fehler (`lib/tutorial/kapitel/chefin.js:70`). Soll der Termin beim Zuweisen Pflicht werden?
 
 ## Stand
-- Bank: 21 grün, 2 rot (K23.16), 2 todo (FRAGE).
+- Bank: 21 grün, 3 rot (K23.16 ×2, K23.17), 2 todo (FRAGE).
 - Schirm (Staging, Konten p-rolle-chefin/-teamleiter, 390 px + 1280 px): 26 grün, 0 rot. Dazu kommt Beobachtung K23.17 (rot).
   Eine Testaufgabe „TEST-COCKPIT K23 Aufgabe …“ an die Materialwirtschaft wurde angelegt; nichts wurde gelöscht oder überschrieben.
   Skript: `scripts/cockpit-test/k23-schirm.mjs`. Die Fotos liegen außerhalb des Repos, Personennamen sind maskiert.

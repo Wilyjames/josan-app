@@ -27,6 +27,15 @@ import {
 import { uebernahmeAufgabe, NICHT_GEMESSEN } from "../../../lib/entscheidungen.js";
 import { darfSchreiben, SCHREIB_BEREICHE, DISPO_PLAN_SCHREIBT } from "../../../lib/roles.js";
 import { ZahlenCockpit } from "../components/GfCockpit.jsx";
+import * as GfModul from "../components/GfCockpit.jsx";
+import { computeWeek, emptyBlock, setBestaetigungsTor, BESTAETIGUNG_PFLICHT_AB } from "../../../lib/woche.js";
+
+// Die Zahl « Schichten » der Kachel Einsatzleitung, so wie das Cockpit sie
+// berechnet. Gibt es die benannte Funktion (Fix), gilt sie ; sonst der
+// heutige Aufruf von GfCockpit.jsx:291 (computeWeek ohne Basis).
+const einsatzKachelSchichten = (week) => (typeof GfModul.einsatzKachelSchichten === "function"
+  ? GfModul.einsatzKachelSchichten(week)
+  : computeWeek(week).schichten);
 
 const P = "TEST-COCKPIT";
 const JETZT = "2026-10-30T07:00:00.000Z";
@@ -290,5 +299,33 @@ describe("K23.16 · Ein leerer Zähler ist keine Entwarnung — auch nicht auf d
     const zone = kachelZone(rendre(zahlenVon({ kacheln, geldFehler: true })));
     expect(zone, "Kachel zeigt 0 € trotz geldFehler").not.toMatch(/0,00\s*€/);
     expect(zone).toContain(NICHT_GEMESSEN);
+  });
+});
+
+// ------------------------------------------------------------
+//  K23.17 — am Schirm gefunden (Staging 30.10, p-rolle-chefin, 390 + 1280) :
+//  « 🧭 Einsatzleitung · 0 Schichten · ⚠ nicht bestätigt: 36 ». Dieselbe
+//  Familie wie n°190 (src/__tests__/n190-…) : die Kachel zählt nur, was
+//  `wirk.zaehlt` (bestätigt), « nicht bestätigt » zählt das Geplante.
+// ------------------------------------------------------------
+describe("K23.17 · GF · die Kachel Einsatzleitung zählt die geplanten Schichten der Woche", () => {
+  const PERDAY = () => Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" }));
+  const woche = () => {
+    const b = emptyBlock();
+    b.titles[3] = `${P} Baustelle C`; b.titles[4] = `${P} Baustelle C`;
+    b.days[3] = { ...b.days[3], uhrzeit: "07:00-15:00", status: "" };
+    b.days[4] = { ...b.days[4], uhrzeit: "07:00-15:00", status: "" };
+    b.pers = [{ perDay: PERDAY() }, { perDay: PERDAY() }];
+    b.pers[0].perDay[3] = { funktion: "100 SI", gemeldet: `${P}-MA-1`, abgerechnet: "", auto: "" };
+    b.pers[1].perDay[4] = { funktion: "100 SI", gemeldet: `${P}-MA-2`, abgerechnet: "", auto: "" };
+    return { tag: "26.10-01.11.26", monday: new Date(2026, 9, 26).toISOString(), blocks: [b] };
+  };
+  const mitTor = (fn) => {
+    setBestaetigungsTor({ conf: {}, conf2: {}, ab: BESTAETIGUNG_PFLICHT_AB });
+    try { return fn(); } finally { setBestaetigungsTor(null); }
+  };
+  it("zwei geplante, unbestätigte Schichten : die Kachel zeigt « 2 Schichten », nicht « 0 »", () => {
+    const k = mitTor(() => einsatzKachelSchichten(woche()));
+    expect(k, "die Kachel zählt nur Bestätigtes (woche.js:933, GfCockpit.jsx:291)").toBe(2);
   });
 });
