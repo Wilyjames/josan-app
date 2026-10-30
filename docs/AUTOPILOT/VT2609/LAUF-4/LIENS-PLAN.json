@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T06:40:10.362Z",
+ "erzeugtAm": "2026-10-30T19:48:07.334Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13475,
-  "ancresIntrouvables": 573
+  "ancresIntrouvables": 571
  },
  "parJour": {
   "2026-11-26": {
@@ -94942,14 +94942,6 @@
   "mitarbeiter-wecker": [
    "2026-11-30|mitarbeiter|funktion|mitarbeiter-wecker#v3"
   ],
-  "monat": [
-   "2026-11-26|k10-fuhrpark-monat#deckung",
-   "2026-11-26|k10-material-monat#deckung",
-   "2026-11-27|k10-fahrgemeinschaft-monat#deckung",
-   "2026-11-27|k10-verwaltung-refus-abschluss#deckung",
-   "2026-11-28|k10-statistiker-refus-abschluss#deckung",
-   "2026-11-28|k10-teamleiter-refus-abschluss#deckung"
-  ],
   "nav-fav-zeile": [
    "2026-11-29|einsatzleiter|nav-favoriten|unbest#v3"
   ],
@@ -95089,14 +95081,6 @@
    "2026-12-01|qm|ohne-n0|nachfassenRepository.nachfassen#kontrolle",
    "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle",
    "2026-12-01|statistiker|falscher-akteur|nachfassenRepository.nachfassen#kontrolle"
-  ],
-  "quartal": [
-   "2026-11-28|k10-fuhrpark-quartal#deckung",
-   "2026-11-28|k10-material-quartal#deckung",
-   "2026-11-29|k10-fahrgemeinschaft-quartal#deckung",
-   "2026-11-29|k10-statistiker-quartal#deckung",
-   "2026-11-30|k10-kraftstoff-quartal#deckung",
-   "2026-12-02|k10-verwaltung-quartal#deckung"
   ],
   "rentab": [
    "2026-11-26|k10-statistiker-rentab#deckung",
