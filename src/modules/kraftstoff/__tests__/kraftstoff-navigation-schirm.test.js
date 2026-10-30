@@ -25,6 +25,7 @@
 //   ⑥ la place de la navigation commune est prévue et ne contient rien.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import KraftstoffNavigationsListe from "../components/KraftstoffNavigationsListe.jsx";
@@ -191,5 +192,77 @@ describe("⑥ la place de la navigation commune", () => {
     expect(h).not.toContain("<input");
     expect(h).not.toContain("chip-pick");
     expect(h).not.toContain("Suche");
+  });
+});
+
+// ============================================================
+//  ⑦ LE CHOIX DE L'AXE — « gruppiert wahlweise nach Baustelle, Fahrzeug
+//  oder Person » (ordre K4, point 2).
+//
+//  « Wahlweise » veut dire que l'homme choisit, pas que trois écrans
+//  existent. Le choix se fait par `JosanWahl` (clause 459) : plus une seule
+//  liste native dans l'app. Et il est OFFERT par l'appelant (`onAchse`) —
+//  l'écran reste sans mémoire, pour que `useModulNavigation` puisse tenir
+//  cet état avec les autres quand la composante commune arrive.
+// ============================================================
+describe("⑦ le choix de l'axe de regroupement", () => {
+  it("c'est une liste de la MAISON, pas celle du système", () => {
+    const h = schirm({ nav: nav({ achse: "baustelle" }), onAchse: () => {} });
+    // Clause 459 : aucune liste native n'entre dans l'app. `JosanWahl` rend
+    // son bouton ; ses lignes vivent dans un portail qui n'existe qu'ouvert,
+    // donc un rendu statique ne peut mesurer que le bouton — et c'est bien
+    // le bouton qui dit si la liste est celle de la maison.
+    expect(h).toContain("jw-knopf");
+    expect(h).not.toContain("<select");
+  });
+
+  it("les TROIS axes sont bedienbar, chacun sous son mot allemand", () => {
+    for (const [achse, wort] of [["baustelle", "Baustelle"], ["fahrzeug", "Fahrzeug"], ["person", "Person"]]) {
+      const h = schirm({ nav: nav({ achse }), onAchse: () => {} });
+      expect(h).toContain(`title="${wort}"`);   // l'axe courant, nommé sur le bouton
+      expect(h).toContain("Gruppieren nach");
+    }
+  });
+
+  it("chaque axe regroupe VRAIMENT autrement — le choix n'est pas décoratif", () => {
+    const parBaustelle = schirm({ nav: nav({ achse: "baustelle" }), onAchse: () => {} });
+    const parFahrzeug = schirm({ nav: nav({ achse: "fahrzeug" }), onAchse: () => {} });
+    expect(parBaustelle).toContain('data-gruppe="26.10-01.11.26|0"');
+    expect(parFahrzeug).toContain('data-gruppe="f1"');
+    expect(parFahrzeug).not.toContain('data-gruppe="26.10-01.11.26|0"');
+  });
+
+  it("sans `onAchse`, aucune commande n'apparaît : l'écran ne décide pas à la place de l'appelant", () => {
+    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    expect(h).not.toContain("josanwahl");
+    expect(h).not.toContain("Gruppieren");
+  });
+});
+
+// ============================================================
+//  ⑧ LE CÂBLAGE DANS LE LEITSTAND — un écran juste que personne n'atteint
+//  ne sert à rien, et une liste vide affichée pendant le chargement est un
+//  mensonge tranquille (clause 305 : « non lu n'est pas zéro »).
+// ============================================================
+describe("⑧ la Navigation est atteignable depuis le Leitstand, et dit vrai pendant le chargement", () => {
+  const LT = readFileSync(new URL("../components/KraftstoffLeitstand.jsx", import.meta.url), "utf8");
+
+  it("un onglet mène à la Navigation", () => {
+    expect(LT).toContain('data-anker="kraftstoff.reiter-navigation"');
+    expect(LT).toContain('setSeg("navigation")');
+    expect(LT).toContain("KraftstoffNavigationsListe");
+  });
+
+  it("PENDANT le chargement, la file passe à `null` — l'écran dit « wird geladen », pas « keine »", () => {
+    // `useLeitstand` rend `anfragen: []` tant que la lecture n'a pas abouti
+    // (`q.data || { anfragen: [] }`) : passer ce tableau tel quel ferait
+    // afficher « Keine Kraftstoff-Anfragen » sur un dépôt qu'on n'a pas
+    // encore lu. `lt.laedt` est le seul fait qui distingue les deux.
+    expect(LT).toMatch(/anfragen:\s*lt\.laedt\s*\?\s*null\s*:\s*lt\.anfragen/);
+  });
+
+  it("l'axe de regroupement est tenu par le Leitstand, pour qu'un seul endroit s'en souvienne", () => {
+    expect(LT).toContain("navAchse");
+    expect(LT).toContain("onAchse={setNavAchse}");
   });
 });

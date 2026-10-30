@@ -34,7 +34,13 @@
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { statusInfo, periodenLabel } from "../logic.js";
-import { NAV_LAGEN } from "../navigation.js";
+import { NAV_LAGEN, GRUPPIER_ACHSEN } from "../navigation.js";
+// Clause 459 : plus une seule liste de choix NATIVE dans l'app.
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+
+/** Le mot allemand de chaque axe. Les trois sont offerts — « wahlweise »
+ *  veut dire que l'homme choisit, pas que trois écrans existent. */
+const ACHSEN_WORT = { baustelle: "Baustelle", fahrzeug: "Fahrzeug", person: "Person" };
 
 /** La ligne de la navigation : compacte, mais complète sur les trois axes. */
 function NavZeile({ z }) {
@@ -86,7 +92,19 @@ function Zaehler({ z, titel = null }) {
   );
 }
 
-export default function KraftstoffNavigationsListe({ nav, kopf = null }) {
+export default function KraftstoffNavigationsListe({ nav, kopf = null, onAchse = null }) {
+  // L'écran n'a PAS de mémoire : l'axe courant et son changement viennent de
+  // l'appelant. `useModulNavigation` (K1-NAVI) tiendra cet état avec les
+  // autres — un second endroit qui s'en souvient finirait par se contredire.
+  const achsenWahl = onAchse ? (
+    <label className="kf-item-g" data-anker="kraftstoff.navi-achse">
+      {tt("Gruppieren nach")}{" "}
+      <JosanWahl value={nav && nav.achse ? nav.achse : "baustelle"}
+        onChange={(e) => onAchse(e.target.value)}>
+        {GRUPPIER_ACHSEN.map((a) => <option key={a} value={a}>{tt(ACHSEN_WORT[a])}</option>)}
+      </JosanWahl>
+    </label>
+  ) : null;
   if (!nav || !nav.gelesen)
     return (
       <div className="kf-lt">
@@ -97,6 +115,7 @@ export default function KraftstoffNavigationsListe({ nav, kopf = null }) {
   return (
     <div className="kf-lt">
       {kopf}
+      {achsenWahl}
       <Zaehler z={nav.zaehler} />
       {/* La fenêtre cache une partie de la file : « 3 von 7 » se lit, « 3 »
           tout seul ne se lit pas. */}

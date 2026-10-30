@@ -20,6 +20,11 @@ import LeitstandBelege from "./LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
 import LeitstandZuordnung from "./LeitstandZuordnung.jsx"; import LeitstandDoppelbelege from "./LeitstandDoppelbelege.jsx";
+// ORDRE DE L'INHABER (30.10.2026) : « pareil pour le Kraftstoff.. ça doit
+// être bien visible avec un excellent système de navigation ». La file se
+// regarde chantier par chantier, véhicule par véhicule, homme par homme.
+import KraftstoffNavigationsListe from "./KraftstoffNavigationsListe.jsx";
+import { kraftstoffNavigation } from "../navigation.js";
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
@@ -38,7 +43,12 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   // standard : un droit retiré à l'écran des droits ne changeait rien ici.
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff", rolle: drole, schreibRechte });
   const { fahrzeuge } = useFahrzeuge();
-  const [seg, setSeg] = useState("anfragen"); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
+  const [seg, setSeg] = useState("anfragen");
+  // L'axe de regroupement vit ICI, pas dans l'écran de la liste : quand la
+  // composante commune `useModulNavigation` (K1-NAVI) arrivera, elle le
+  // tiendra avec la recherche et les filtres, et il n'y aura qu'un endroit à
+  // reprendre. Le défaut est le chantier — c'est le mot de l'ordre.
+  const [navAchse, setNavAchse] = useState("baustelle"); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
   const qUk = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const qUkE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
     queryFn: () => unterkunftEntscheidungRepository.liste() });
@@ -103,6 +113,8 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>
         <button className={seg === "verbrauch" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-verbrauch"
           aria-selected={seg === "verbrauch"} onClick={() => setSeg("verbrauch")}>📈 {tt("Verbrauch")}</button>
+        <button className={seg === "navigation" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-navigation"
+          aria-selected={seg === "navigation"} onClick={() => setSeg("navigation")}>🧭 {tt("Navigation")}</button>
         <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button><button className={seg === "einstellungen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-einstellungen" aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>⚙ {tt("Einstellungen")}</button>
       </div>
@@ -120,6 +132,18 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}
       {seg === "verbrauch" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
         preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} onEinstellungenOeffnen={() => setSeg("einstellungen")} />}
+      {/* La recherche, les chips et le sélecteur ◀ KW nn ▶ viendront de
+          `ModulNavigation` (K1-NAVI, `feat/modul-navigation`) : cet écran
+          garde leur place libre plutôt que d'en bâtir une seconde — les
+          quatre modules de l'ordre doivent se tenir d'un seul geste. */}
+      {seg === "navigation" && <KraftstoffNavigationsListe onAchse={setNavAchse}
+        nav={kraftstoffNavigation({
+          // `useLeitstand` rend `anfragen: []` tant que la lecture n'a pas
+          // abouti : passer ce tableau tel quel ferait annoncer « Keine
+          // Kraftstoff-Anfragen » sur un dépôt qu'on n'a pas encore lu — zéro
+          // veut dire « j'ai regardé », et il s'affiche en vert (clause 305).
+          anfragen: lt.laedt ? null : lt.anfragen,
+          fahrzeuge, achse: navAchse, zeitraum: { art: "alles" } })} />}
       {seg === "bericht" && <LeitstandBericht lt={lt} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
     </div>
   );
