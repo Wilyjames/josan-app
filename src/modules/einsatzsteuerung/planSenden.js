@@ -25,7 +25,7 @@
 //  Excel ou outil de la Dispo) n'envoie RIEN de lui-même ; seul ce geste,
 //  après la vérification d'un humain, parle aux hommes.
 // ============================================================
-import { frage } from "../../lib/frage.js";
+import { frage } from "../../lib/frage.js"; import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { tt } from "../../i18n.js";
 import { uid, namensSchluessel } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
@@ -213,11 +213,11 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
       text: planNachricht(n, week, einsaetze, wi, hinweise, stammdaten, { sprache: m.sprache || "", wochen }),
       ts: now, rd: true, rm: false }); });
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
-  setMsgs((p) => [...(p || []), ...add]);
+  const r = await rueckmeldung(setMsgs((p) => [...(p || []), ...add]), "state:msgs"); if (!r.ok) return false;   // W1-f · 05-K2 : refus → le refus a dit sa phrase ; ni « gesendet », ni waState, ni cloche
   setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });
-  //  Le toast dit l'envoi dès que les Mitteilungen sont posées : les cloches
-  //  suivent, et leur attente réseau ne retient plus l'écran.
-  toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`
+  //  Le toast dit l'envoi dès que les Mitteilungen sont ÉCRITES (W1-f, 30.10) :
+  //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
+  toast((r.wartet ? `${tt("Plan für")} ${add.length} ${tt("Mitarbeiter")}: ${tt(WARTET_TEXT)}` : `Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`)
     + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : ""));
   //  UN avis par homme planifie, jamais un par case : `zuweisungAvise` plie
   //  les cinq jours d'un meme homme en une seule cloche. Un echec de la porte

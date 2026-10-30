@@ -281,7 +281,7 @@ import { useNotifications as useSmartMeldungen } from "../modules/notifications/
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; // K3-MATERIAL 11-M1/11-K3
 import { faul } from "../components/FaulerBildschirm.jsx";
-import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js";
+import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js";
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
@@ -1962,7 +1962,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // de ce qui traînait déjà (module `lib/projektionen.js`).
     spiegelSchreiben("state:conf",n,{vorher:alt,anwenden:confAnwenden});};
   const setWaState=(v)=>{const n=frischerWert(frisch,"waState",v);setWaStateS(n);spiegelSchreiben("state:wa",n);};
-  const setMsgs=(v)=>{const n=frischerWert(frisch,"msgs",v);setMsgsS(n);spiegelSchreiben("state:msgs",n);};
+  const setMsgs=(v)=>{const n=frischerWert(frisch,"msgs",v);setMsgsS(n);return spiegelSchreiben("state:msgs",n);};   // W1-f : le verdict remonte (Plan senden)
   const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);setLohnS(n);spiegelSchreiben("state:lohn",n);};
   // n°278 : depuis que le Baustellen-Postfach lit les recettes saisies à la
   // main, une écriture ici doit l'atteindre TOUT DE SUITE — le balayage global
@@ -1982,8 +1982,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  là-bas qu'au balayage global des quinze secondes : « immédiatement » ne
   //  veut pas dire « dans un quart de minute » (n°39).
   const setQualis=(v)=>{const n=typeof v==="function"?v(frisch.current.qualis||qualis):v;if(!Array.isArray(n))return;   // B3 : jamais écrire un registre « pas lu »
-    frisch.current.qualis=n;setQualisS(n);spiegelSchreiben("state:qualis",n);
-    try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}};
+    frisch.current.qualis=n;setQualisS(n);const z=spiegelSchreiben("state:qualis",n);   // W1-f : le verdict remonte (addQuali)
+    try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}return z;};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
   const setLnState=(v)=>{const n=frischerWert(frisch,"lnState",v);setLnStateS(n);spiegelSchreiben("state:ln",n);};
   // ============================================================
@@ -20609,8 +20609,8 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     }
     // S04 — la porte pure décide (bloc au-dessus de `saveIst`), l'écran applique.
     const meldung=istMeldung({vorher:ist[e.id],plan:{von:e.von,bis:e.bis},ist:{von,bis},datum:dd||e.date||null});
+    const r=meldung.neu?await rueckmeldung(setIst(p=>({...(p||{}),[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net}})),"state:ist"):null;if(r&&!r.ok)return;   // W1-f · 03-H2 : la porte a refusé → ni Verlauf, ni cloche, ni « gespeichert »
     if(meldung.neu){
-      setIst(p=>({...(p||{}),[e.id]:{von,bis,st,ts:new Date().toISOString(),plan:e.net}}));
       logEreignis({domaene:"durchfuehrung",aktion:"ist_gemeldet",akteur:name,
         vorher:meldung.vorherText,nachher:meldung.nachherText,
         ref:{tag:week&&week.tag,bi:e.block,d:e.tag,schichtDatum:dd?isoDay(dd):null,
@@ -20623,7 +20623,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         text:`${name} · ${e.baustelle||"—"}${meldung.abw?" · "+meldung.abw.text:""}`,
         ziel:{view:"durchfuehrung"}}).catch(err=>console.warn("[ma] Ist-Glocke",err));
     }
-    toast(st==="ok"?tt("Ist-Zeit gespeichert (automatisch bestätigt)"):tt("Ist-Zeit gespeichert — Einsatzleitung prüft"));};
+    toast(st==="ok"?(r&&r.wartet?tt(WARTET_TEXT):tt("Ist-Zeit gespeichert (automatisch bestätigt)")):(r&&r.wartet?tt(WARTET_TEXT):tt("Ist-Zeit gespeichert — Einsatzleitung prüft")));};
   const all=useMemo(()=>week?weekEinsaetze(week):[],[week]);
   // n°320 — LE SITE QUE L'ÉCRAN A DÉNONCÉ. `nextShifts` réparé, le bloc
   // « NÄCHSTE SCHICHT » revenait, et la SEMAINE restait vide : compteur
@@ -20713,7 +20713,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         setMsgs(p=>[...(p||[]),{id:uid(),maId:me?.id,name,from:"ma",topic:"allgemein",
           text:`✕ ABGELEHNT · ${e2.baustelle} · ${tt(DAYS[e2.tag])}${dd2?" "+dateLabel(dd2):""}${grund?": "+grund:""}`,
           ts:new Date().toISOString(),rd:false,rm:true}]);}
-      toast(status==="bestaetigt"?tt("Schicht bestätigt ✓")
+      toast(wartetInSchlange(CONF2_KEY)?tt(WARTET_TEXT):status==="bestaetigt"?tt("Schicht bestätigt ✓")
         :status==="abgelehnt"?tt("Schicht abgelehnt — Einsatzleitung ist informiert")
         :tt("Als unsicher gespeichert"));}
     catch(err){toast(err.message,"err");}
@@ -20730,7 +20730,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
     bstLaufend.current.add("woche");
     setBstBusy(true);
     try{const n=await best.wocheBestaetigen();
-      if(n)toast(tt("Alle offenen Schichten bestätigt ✓"));}
+      if(n)toast(wartetInSchlange(CONF2_KEY)?tt(WARTET_TEXT):tt("Alle offenen Schichten bestätigt ✓"));}
     catch(err){toast(err.message,"err");}
     finally{bstLaufend.current.delete("woche");setBstBusy(false);}};
   const[open,setOpen]=useState({});
@@ -21574,7 +21574,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const nurLesenFeld=nurLesen?{readOnly:true,disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
   const updMe=(extra)=>{if(nurLesen)return sperrHinweis();
-    setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(m=>m.id===me.id?{...m,...extra}:m)});};
+    return setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(m=>m.id===me.id?{...m,...extra}:m)});};   // W1-f · 04-2 : la promesse dit le verdict
   const cycVerf=(iso)=>{if(nurLesen)return sperrHinweis();
     const my={...((verf||{})[me.id]||{})};
     const cur=my[iso];const nx=cur==="plus"?"nein":cur==="nein"?undefined:"plus";
@@ -21620,8 +21620,8 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");
     try{let fileId,fname;
       if(qf){const pf=await prepFile(qf,1400);fileId=uid();await saveFile(fileId,pf);fname=pf.name;}
-      setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}));
-      setQn("");setQd("");setQf(null);toast(tt("Nachweis gespeichert"));}
+      const r=await rueckmeldung(setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname})),"state:qualis");if(!r.ok){if(fileId)dateiEntfernen(fileId).catch(()=>{});return;}   // W1-f · 04-3 : refus → pas de fichier orphelin, pas de « gespeichert »
+      setQn("");setQd("");setQf(null);toast(r.wartet?tt(WARTET_TEXT):tt("Nachweis gespeichert"));}
     catch(err){toast(err.message,"err");}};
   // ============================================================
   //  24.09.2026 — « NOCH KEINE LOHNABRECHNUNGEN ABGELEGT » ETAIT FAUX.
@@ -21747,10 +21747,10 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       })()}
       <label className="lbl">{tt("Startpunkt / Adresse")}
         <input className="inp" defaultValue={me.start||""} placeholder={tt("Straße Nr., PLZ Ort")} {...nurLesenFeld}
-          onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.start||"")){updMe({start:v});toast(tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));}}}/></label>
+          onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.start||"")){rueckmeldung(updMe({start:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));else{try{e.target.value=me.start||"";}catch{/* démonté */}}}).catch(()=>{});}}}/></label>
       <label className="lbl">{tt("Telefon")}
         <input className="inp" inputMode="tel" defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} {...nurLesenFeld}
-          onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.tel||"")){updMe({tel:v});toast(tt("Telefon aktualisiert — Stammdaten angepasst ✓"));}}}/></label></Sec>
+          onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.tel||"")){rueckmeldung(updMe({tel:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Telefon aktualisiert — Stammdaten angepasst ✓"));else{try{e.target.value=formatTel(me.tel);}catch{/* démonté */}}}).catch(()=>{});}}}/></label></Sec>
     <Sec n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)"
       sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.">
       {meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
@@ -21827,11 +21827,11 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     <Sec n="🌐" t="GEBURTSTAG & NOTFALLKONTAKT">
       <label className="lbl">{tt("Geburtstag")} 🎂
         <DatumFeld className="inp" defaultValue={me.geburtstag||""} {...nurLesenFeld}
-          onBlur={e=>{if(nurLesen)return;const v=e.target.value;if(v!==(me.geburtstag||"")){updMe({geburtstag:v});toast(tt("Geburtstag gespeichert — wir denken an dich!"));}}}/></label>
+          onBlur={e=>{if(nurLesen)return;const v=e.target.value;if(v!==(me.geburtstag||"")){rueckmeldung(updMe({geburtstag:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Geburtstag gespeichert — wir denken an dich!"));else{try{e.target.value=me.geburtstag||"";}catch{/* démonté */}}}).catch(()=>{});}}}/></label>
       <label className="lbl">{tt("Notfallkontakt — Name")}
-        <input className="inp" defaultValue={me.notfallName||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.notfallName||"")){updMe({notfallName:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
+        <input className="inp" defaultValue={me.notfallName||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.notfallName||"")){rueckmeldung(updMe({notfallName:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallName||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
       <label className="lbl">{tt("Notfallkontakt — Telefon")}
-        <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.notfallTel||"")){updMe({notfallTel:v});toast(tt("Notfallkontakt gespeichert"));}}} placeholder={tt("+49 …")}/></label>
+        <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.notfallTel||"")){rueckmeldung(updMe({notfallTel:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallTel||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("+49 …")}/></label>
       <div className="hint">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div></Sec>
     <Sec n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN"
       sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.">

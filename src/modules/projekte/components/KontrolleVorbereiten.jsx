@@ -238,7 +238,7 @@ export default function KontrolleVorbereiten({
       const r = await onVorbereiten(entwurf, { gabarit, umfang: vorbereitung.umfang });
       if (r && r.refus) { setRefusText(r.refus.text || ""); return; }
       setRefusText("");
-      if (toast) toast(tt("Kontrollbogen vorbereitet — er liegt im Baustellen-Postfach."));
+      if (toast && (!r || !r.art || r.art === "angelegt")) toast(tt("Kontrollbogen vorbereitet — er liegt im Baustellen-Postfach."));   // W1-f · 14-M5 : « unveraendert »/« neue_version » ont déjà leur phrase
     } catch (e) {
       if (toast) toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err");
     } finally { setLaeuft(false); }
