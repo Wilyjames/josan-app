@@ -1,0 +1,130 @@
+// ============================================================
+//  KraftstoffNavigationsListe — « ça doit être bien visible avec un
+//  excellent système de navigation » (Inhaber, 30.10.2026).
+//
+//  CET ÉCRAN NE CALCULE RIEN. Il reçoit ce que `navigation.js` a rangé
+//  (compteurs, groupes, lignes) et le MONTRE. Un écran qui refait le compte
+//  finit par afficher un autre chiffre que celui du module.
+//
+//  LA BARRE DE RECHERCHE ET LES CHIPS N'APPARTIENNENT PAS À CE FICHIER.
+//  Elles viennent de la composante commune `ModulNavigation` (K1-NAVI), pour
+//  que les quatre modules de l'ordre — Material, Leistungsnachweis,
+//  Unterkunft, Kraftstoff — se tiennent d'un seul geste. Cet écran lui
+//  réserve sa place (`kopf`) et n'en fabrique pas une seconde : deux barres
+//  qui se ressemblent presque sont pires qu'une seule.
+//
+//  UNE LIGNE RESTE LISIBLE DANS N'IMPORTE QUEL REGROUPEMENT. Qui, quel
+//  véhicule, quel chantier, quelle station, combien — les cinq, toujours.
+//  Grouper par véhicule en cachant l'homme obligerait à ouvrir chaque carte
+//  pour savoir de qui l'on parle, et la navigation ne ferait que déplacer le
+//  travail.
+//
+//  « OHNE BELEG » SE VOIT SUR LA LIGNE, à côté du statut et non à sa place :
+//  c'est de l'argent sorti dont la pièce manque. Même marque et même mot que
+//  chez le Mitarbeiter (`MeineAnfragen`) — un même fait ne se nomme pas de
+//  deux façons selon l'écran.
+//
+//  LE VIDE DIT LEQUEL. « Rien du tout » et « rien qui corresponde » ne se
+//  disent pas avec le même mot : le second se répare en effaçant un filtre,
+//  et l'homme doit pouvoir le deviner sans chercher.
+//
+//  NON LU NE S'AFFICHE PAS EN ZÉRO (clause 305) : tant que la liste n'est
+//  pas revenue du dépôt, l'écran dit qu'il charge.
+// ============================================================
+import { tt } from "../../../i18n.js";
+import { euro, clean } from "../../../lib/format.js";
+import { statusInfo, periodenLabel } from "../logic.js";
+import { NAV_LAGEN } from "../navigation.js";
+
+/** La ligne de la navigation : compacte, mais complète sur les trois axes. */
+function NavZeile({ z }) {
+  const st = statusInfo(z.status);
+  return (
+    <div className={"kf-item " + st.farbe} data-anker="kraftstoff.navi-zeile" data-id={z.id}>
+      <div className="kf-item-h">
+        <b className="kf-item-t">
+          {z.besonderheit ? "⭐ " + tt("Besonderheit") : "🛠 " + (z.baustelle || tt("Schicht"))}
+        </b>
+        {/* La CLASSE (st.farbe) ne distingue pas tous les statuts entre eux ;
+            `data-status` porte la clé de `statusInfo`, jamais le mot traduit. */}
+        <span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span>
+        {z.ohneBeleg && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
+        <span className="kf-item-d">{z.iso ? z.iso.split("-").reverse().join(".") : "—"}</span>
+      </div>
+      <div className="kf-item-g">
+        {[z.person || tt("Ohne Namen"),
+          z.kennzeichen || (z.fahrzeugTyp === "bus" ? tt("Bus") : z.fahrzeugId ? tt("Fahrzeug") : null),
+          z.tankstelle || null,
+          z.kw ? periodenLabel(z.kw, "woche") : null].filter(Boolean).join(" · ")}
+      </div>
+      <div className="kf-item-z">
+        {z.betragFreigegeben != null
+          ? <span className="kf-frei">✓ {tt("Freigegeben")}: <b>{euro(z.betragFreigegeben)}</b></span>
+          : z.betragVorschlag != null
+            ? <span>{tt("Vorschlag")}: <b>{euro(z.betragVorschlag)}</b></span>
+            : <span className="leer">{tt("Betrag offen")}</span>}
+      </div>
+    </div>
+  );
+}
+
+/** Le compteur d'un groupe ou de la file entière, en mots de la maison. */
+function Zaehler({ z, titel = null }) {
+  if (!z) return null;
+  return (
+    <div className="kf-zahlen">
+      {titel && <span className="kf-item-g">{titel}</span>}
+      {NAV_LAGEN.map((l) => {
+        const n = l.key === "ohne_beleg" ? z.ohneBeleg
+          : l.key === "offen" ? z.offen
+            : l.key === "freigegeben" ? z.freigegeben : z.abgelehnt;
+        // Un compteur à zéro se dit quand même : « 0 offen » est une réponse,
+        // et son absence se lit comme une colonne oubliée.
+        return <span key={l.key} className="kf-chip grau" data-lage={l.key}>{n} {tt(l.label)}</span>;
+      })}
+    </div>
+  );
+}
+
+export default function KraftstoffNavigationsListe({ nav, kopf = null }) {
+  if (!nav || !nav.gelesen)
+    return (
+      <div className="kf-lt">
+        {kopf}
+        <div className="leer">⛽ {tt("Kraftstoff wird geladen …")}</div>
+      </div>
+    );
+  return (
+    <div className="kf-lt">
+      {kopf}
+      <Zaehler z={nav.zaehler} />
+      {/* La fenêtre cache une partie de la file : « 3 von 7 » se lit, « 3 »
+          tout seul ne se lit pas. */}
+      {nav.gesamtZaehler && nav.zaehler && nav.zaehler.gesamt !== nav.gesamtZaehler.gesamt &&
+        <div className="kf-item-g">
+          {nav.zaehler.gesamt} {tt("von")} {nav.gesamtZaehler.gesamt} {tt("Anfragen im Zeitraum")}
+        </div>}
+      {nav.leer
+        ? <div className="leer">
+            {nav.gefiltert
+              ? "🔍 " + tt("Nichts gefunden — Suche oder Filter zurücknehmen.")
+              : "⛽ " + tt("Keine Kraftstoff-Anfragen.")}
+          </div>
+        : <div className="kf-liste">
+            {nav.gruppen.map((g) => (
+              <div key={g.key} className="kf-item" data-anker="kraftstoff.navi-gruppe" data-gruppe={g.key}>
+                <div className="kf-item-h">
+                  <b className="kf-item-n">{g.ohneWert ? "○" : "▸"}</b>
+                  <b className="kf-item-t">{clean(g.label) || tt("Ohne Zuordnung")}</b>
+                  <span className="grp-badge">{g.zaehler.gesamt}</span>
+                </div>
+                <Zaehler z={g.zaehler} />
+                <div className="kf-liste">
+                  {g.zeilen.map((z) => <NavZeile key={z.id} z={z} />)}
+                </div>
+              </div>
+            ))}
+          </div>}
+    </div>
+  );
+}
