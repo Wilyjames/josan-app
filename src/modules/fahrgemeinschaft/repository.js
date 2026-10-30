@@ -298,7 +298,7 @@ const _roh = {
     const neu = { ...f, mitfahrer: [...(f.mitfahrer || []), { maId: maId || null, name: name || "" }] };
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "eingestiegen", akteur,
-      ref: id, details: { wer: name || maId, ziel: f.baustelle, datum: f.datum } });
+      ref: id, details: { wer: name || maId, ziel: f.baustelle, datum: f.datum } }); await handwegGlocke(neu, [{ maId: maId || null, name: name || "" }], "ein");   // 07-B-01
     invalidiere();
     return neu;
   },
@@ -328,7 +328,7 @@ const _roh = {
     const neu = { ...f, mitfahrer: bleiben };
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "ausgestiegen", akteur,
-      ref: id, details: { wer: maIdOderName, ziel: f.baustelle, datum: f.datum } });
+      ref: id, details: { wer: maIdOderName, ziel: f.baustelle, datum: f.datum } }); await handwegGlocke(neu, (f.mitfahrer || []).filter((m) => !bleiben.includes(m)), "aus");   // 07-B-01
     invalidiere();
     return neu;
   },
@@ -596,7 +596,7 @@ export const FAHRG_PROBLEM_KEY = "state:fahrgemeinschaft_probleme";
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[fahrgemeinschaft] notification", e); }
-}
+} /** 07-B-01 (Audit 30.10) : le Handweg « Fahrten » prévenait personne — celui qu'on fait monter/descendre et le conducteur l'apprennent (pas la Dispo : c'est elle qui fait le geste). */ async function handwegGlocke(f, wer, art) { const ein = art === "ein"; const text = `${f.zielOrt || f.baustelle} am ${f.datum}` + (f.abfahrtZeit ? ` · Abfahrt ${f.abfahrtZeit}` : "") + (f.abfahrtOrt ? ` · Treffpunkt: ${f.abfahrtOrt}` : ""); for (const m of wer || []) { if (m && m.maId) await melde({ id: `fahrt-${art}:${f.id}:${m.maId}`, an: "ma:" + m.maId, typ: "fahrgemeinschaft_geaendert", prioritaet: "wichtig", titel: ein ? "Fahrt: du fährst mit" : "Fahrt: du fährst nicht mehr mit", ziel: { view: "plan" }, text: `${text} · Fahrer: ${f.fahrerName || "—"}` }); if (f.fahrerId && f.fahrerId !== (m && m.maId)) await melde({ id: `fahrt-${art}:${f.id}:${f.fahrerId}:${(m && (m.maId || m.name)) || "?"}`, an: "ma:" + f.fahrerId, typ: "fahrgemeinschaft_geaendert", prioritaet: "wichtig", titel: ein ? "Fahrt: neuer Mitfahrer" : "Fahrt: Mitfahrer ausgestiegen", ziel: { view: "plan" }, text: `${text} · ${(m && m.name) || "—"}` }); } }
 
 /** §11.1 — l'émetteur retire sa cloche quand le fait est réglé. Best-effort
  *  comme `melde` : un échec de cloche ne fait jamais échouer l'acte métier, et

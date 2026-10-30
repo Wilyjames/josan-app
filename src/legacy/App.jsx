@@ -465,7 +465,7 @@ import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 import { kraftstoffOffenZahl, belegeFehlenZahl, adresseHinweis } from "../modules/kraftstoff/logic.js";
 import { unterkunftFehltListe } from "../modules/unterkunft/menue.js"; import UnterkunftWaechter from "../modules/unterkunft/components/UnterkunftWaechter.jsx";
 import FgSchichtIndikator from "../modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx";
-import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/repository.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, FG_PROBLEM_EMPFAENGER, fahrgemeinschaftRepository, FAHRG_QK } from "../modules/fahrgemeinschaft/repository.js"; import { meineHandFahrten } from "../modules/fahrgemeinschaft/meineFahrten.js"; import { maFgStatusAm, fgPlanGeaendert, planEintraegeAm, kraftstoffKonflikte, rolleAufTagen } from "../modules/fahrgemeinschaft/logic.js"; import { fahrtNachPlanaenderungListe } from "../modules/fahrgemeinschaft/menue.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
 import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from "../modules/durchfuehrung/abschluss.js";
@@ -20185,8 +20185,8 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
   // n°303 : « Ich komme », le signalement et le refus écrivent tous trois sous
   // SON nom. Le trajet, l'heure et le Treffpunkt restent affichés.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
-  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
-  const heuteIso=isoDay(new Date());
+  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});const handQ=useQuery({queryKey:FAHRG_QK,queryFn:()=>fahrgemeinschaftRepository.liste()});   // 07-B-01 : le Handweg « Fahrten » (le serveur ne livre au MA que les SIENNES, 20261029180700)
+  const heuteIso=isoDay(new Date());const hand=fgQ.isLoading?[]:meineHandFahrten(handQ.data,{maId:me?.id,name},heuteIso);
   const ich=(x)=>x&&((me?.id&&x.maId===me.id)||clean(x.name)===clean(name));
   const meine=(fgQ.data||[])
     .filter(f=>(f.status==="Bestätigt"||f.status==="Problem")&&f.datum>=heuteIso
@@ -20332,7 +20332,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false,weeks=null}){
             ✗ {tt("Kann nicht mitfahren")}</button>}
         </div>
       </div>);})
-      :<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+      :null}{hand.map(f=><div key={"h"+f.id} className="kf-item blau" data-testid="ma-fg-handfahrt"><div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b><span className="grow"/><span className="kf-chip blau">{f.binFahrer?tt("du fährst"):tt("du fährst mit")}</span></div><div className="uk-fakten" style={{marginTop:6}}>{f.abfahrtZeit&&<span>🕓 {tt("Abfahrt")}: {f.abfahrtZeit}</span>}{f.treffpunkt&&<span>📍 {tt("Treffpunkt")}: {f.treffpunkt}</span>}</div></div>)}{!fgQ.isLoading&&!handQ.isLoading&&!meine.length&&!hand.length&&<div className="hint">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
   </Sec>);
 }
 
