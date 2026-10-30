@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
 import { tuevMeldungStufen } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
-import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import FuehrerscheinWaechter from "./FuehrerscheinWaechter.jsx";   // 09-K6
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
@@ -105,4 +105,3 @@ export default function FuhrparkWaechter() {
 
   return <FuehrerscheinWaechter fp={fp} />;   // 09-K6 : le permis sonne comme le TÜV
 }
-import FuehrerscheinWaechter from "./FuehrerscheinWaechter.jsx";   // 30.10.2026 · K3-REPARATUR (09-K6) — en fin de fichier, les lignes du dessus ne bougent pas

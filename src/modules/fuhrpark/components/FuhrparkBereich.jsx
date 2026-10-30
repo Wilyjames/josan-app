@@ -29,7 +29,7 @@ function useFormularSichtbar(offen) {
   return ref;
 }
 import { tt, ttSatz } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { ReparaturFreigabe } from "./ReparaturFreigabe.jsx"; import { AnfrageZuordnen } from "./AnfrageZuordnen.jsx"; import { kfzBetragRueckfrage } from "../plausibel.js"; import { darfFuehrerscheinPflegen } from "../fuehrerscheinRecht.js";   // 30.10.2026 · K3-REPARATUR (09-H2, K5, K4, M4) — auf einer Zeile : die Zeilen darunter bleiben (LAUF-4 zitiert sie)
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
@@ -2346,7 +2346,3 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     </div>
   );
 }
-import { ReparaturFreigabe } from "./ReparaturFreigabe.jsx";   // 30.10.2026 · K3-REPARATUR (09-H2) — am Dateiende, die Zeilen oben bleiben (LAUF-4 zitiert sie)
-import { kfzBetragRueckfrage } from "../plausibel.js";   // 09-K4
-import { darfFuehrerscheinPflegen } from "../fuehrerscheinRecht.js";   // 09-M4
-import { AnfrageZuordnen } from "./AnfrageZuordnen.jsx";   // 09-K5

@@ -140,4 +140,8 @@ describe("09-K6 · der Führerschein-Ablauf hat eine Glocke", () => {
   it("der Wächter hängt am TÜV-Wächter (keine Zeile in App.jsx)", () => {
     expect(waechter).toMatch(/return <FuehrerscheinWaechter fp=\{fp\} \/>;/);
   });
+  it("zeilenneutral : FuhrparkBereich.jsx 2348, FuhrparkWaechter.jsx 107 (LAUF-4 zitiert die Zeilen)", () => {
+    expect(bereich.split("\n").length - 1).toBe(2348);
+    expect(waechter.split("\n").length - 1).toBe(107);
+  });
 });
