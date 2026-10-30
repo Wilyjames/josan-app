@@ -26,7 +26,7 @@ export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSyn
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */
 export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write",
   "lohn.vertragsstunden_pflegen",   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
-  "sonder.doku_schwellen", "sonder.papierkorb_lesen"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010
+  "sonder.doku_schwellen", "sonder.papierkorb_lesen", "ln.sakra_aendern"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010
 
 const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const arr = (l) => "array[" + l.map(lit).join(", ") + "]::text[]";
