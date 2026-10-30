@@ -21,6 +21,9 @@ import { entwurfLesen, entwurfSchreiben, entwurfLoeschen, entwurfAbmelden, offen
   vorDemSchliessen } from "../entwurfWache.js";
 import { erfassungLesen, ERFASSUNG } from "../kontrolleErfassung.js";
 import KontrolleErfassung from "../../modules/projekte/components/KontrolleErfassung.jsx";
+import { erfassungNorm, entwurfStart, istGeaendert, entwurfSichern, nachGespeichert, nachNeuemStand,
+  entwurfVerwerfen } from "../../modules/projekte/kontrolleEntwurf.js";
+import { erfassungAnwenden } from "../kontrolleErfassung.js";
 
 const fakeSpeicher = () => {
   const m = new Map();
@@ -70,7 +73,7 @@ describe("14-H2 · der Bogen", () => {
   it("ein Entwurf im Tab kommt beim Öffnen zurück, und der Bogen sagt „Ungespeichert“", () => {
     const entwurf = { ...erfassungLesen(DOK), modus: ERFASSUNG.APP,
       bemerkungen: { ...erfassungLesen(DOK).bemerkungen, bemerkung_7b: "ENTWURF-14H2" } };
-    entwurfSchreiben("kontrolle:dok-14", entwurf);
+    entwurfSchreiben("kontrolle:dok-14", { basis: erfassungNorm(erfassungLesen(DOK)), e: entwurf });
     const html = renderToStaticMarkup(<KontrolleErfassung dokument={DOK} darfSchreiben onSpeichern={() => null} />);
     expect(html).toContain("ENTWURF-14H2");
     expect(html).toContain('data-testid="kvb-erfassung-ungespeichert"');
@@ -86,5 +89,81 @@ describe("14-H2 · das Panel fragt vor dem Schließen", () => {
   it("`zu` geht durch vorDemSchliessen", () => {
     const src = readFileSync(new URL("../../modules/phasec/PhaseCSchirme.jsx", import.meta.url), "utf8");
     expect(src).toMatch(/const zu = async \(\) => \{ if \(await vorDemSchliessen\(\)\) phaseCSchliessen\(\); \};/);
+  });
+});
+
+// ------------------------------------------------------------
+//  DELTA nach K3-PRÜFER-H (#36 6523508104). Kein DOM im Depot (n406) : der
+//  Ablauf wird durch DIESELBEN Türen gespielt, die die Effekte von
+//  KontrolleErfassung aufrufen, in derselben Reihenfolge.
+// ------------------------------------------------------------
+describe("14-H2 Delta · Speichern mit „Wort “ hinterlässt nichts", () => {
+  const K = "kontrolle:dok-14";
+  const DOK = { id: "dok-14", felder: {}, tabellen: {}, unterschriften: [] };
+  const tippen = (z, text) => ({ ...z, e: { ...z.e, modus: ERFASSUNG.APP,
+    bemerkungen: { ...z.e.bemerkungen, bemerkung_7b: text } }, gespeichertStand: null });
+
+  it("tippen → Entwurf ; speichern → kein Entwurf ; neuer Stand kommt zurück → übernommen, nicht „überholt“", () => {
+    let z = entwurfStart(DOK, K);
+    z = tippen(z, "Wort ");
+    entwurfSichern(DOK, z, K);
+    expect(entwurfLesen(K), "der Entwurf liegt im Tab").not.toBeNull();
+    expect(offeneEntwuerfe()).toBe(1);
+    // onSpeichern ist gelungen
+    z = nachGespeichert(z, z.e, K);
+    entwurfSichern(DOK, z, K);   // der Effekt läuft noch auf dem alten Dokument
+    expect(istGeaendert(DOK, z), "nichts mehr zu speichern").toBe(false);
+    expect(entwurfLesen(K)).toBeNull();
+    expect(offeneEntwuerfe(), "Schließen fragt nicht mehr").toBe(0);
+    // der Magasin gibt den normalisierten Bogen zurück („Wort“ ohne Leerzeichen)
+    const DOK2 = erfassungAnwenden(DOK, z.e);
+    expect(DOK2.felder.bemerkung_7b.wert).toBe("Wort");
+    z = nachNeuemStand(DOK2, z, K);
+    entwurfSichern(DOK2, z, K);
+    expect(z.ueberholt).toBe(false);
+    expect(istGeaendert(DOK2, z)).toBe(false);
+    expect(entwurfLesen(K)).toBeNull();
+  });
+
+  it("auch ohne gespeichertStand : „Wort “ gegen gespeichertes „Wort“ ist keine Änderung", () => {
+    const DOK2 = erfassungAnwenden(DOK, { ...erfassungLesen(DOK), modus: ERFASSUNG.APP,
+      bemerkungen: { ...erfassungLesen(DOK).bemerkungen, bemerkung_7b: "Wort" } });
+    const z = tippen(entwurfStart(DOK2, K), "Wort ");
+    expect(istGeaendert(DOK2, z)).toBe(false);
+  });
+});
+
+describe("14-H2 Delta · ein Entwurf auf veralteter Basis wird nie still übernommen", () => {
+  const K = "kontrolle:dok-14";
+  const DOK = { id: "dok-14", felder: {}, tabellen: {}, unterschriften: [] };
+  it("Basis alt → beim Öffnen „überholt“, und der Bogen sagt es", () => {
+    const alt = erfassungLesen(DOK);
+    entwurfSchreiben(K, { basis: erfassungNorm(alt), e: { ...alt, modus: ERFASSUNG.APP,
+      bemerkungen: { ...alt.bemerkungen, bemerkung_7b: "MEIN-ENTWURF" } } });
+    // inzwischen hat ein anderer gespeichert
+    const NEU = erfassungAnwenden(DOK, { ...alt, modus: ERFASSUNG.APP,
+      bemerkungen: { ...alt.bemerkungen, bemerkung_7b: "VON-EINEM-ANDEREN" } });
+    const z = entwurfStart(NEU, K);
+    expect(z.ueberholt).toBe(true);
+    const html = renderToStaticMarkup(<KontrolleErfassung dokument={NEU} darfSchreiben onSpeichern={() => null} />);
+    expect(html).toContain("Der Bogen wurde inzwischen geändert");
+    // verwerfen → der neuere Stand
+    const v = entwurfVerwerfen(NEU, K);
+    expect(v.e.bemerkungen.bemerkung_7b).toBe("VON-EINEM-ANDEREN");
+    expect(entwurfLesen(K)).toBeNull();
+  });
+  it("Basis aktuell → nicht „überholt“", () => {
+    const alt = erfassungLesen(DOK);
+    entwurfSchreiben(K, { basis: erfassungNorm(alt), e: { ...alt, modus: ERFASSUNG.APP } });
+    expect(entwurfStart(DOK, K).ueberholt).toBe(false);
+  });
+  it("ein Bogen kommt neu, während lokal Ungespeichertes liegt → „überholt“, Eingaben bleiben", () => {
+    let z = entwurfStart(DOK, K);
+    z = { ...z, e: { ...z.e, modus: ERFASSUNG.APP, bemerkungen: { ...z.e.bemerkungen, bemerkung_7b: "LOKAL" } } };
+    const NEU = erfassungAnwenden(DOK, { ...erfassungLesen(DOK), modus: ERFASSUNG.APP,
+      bemerkungen: { ...erfassungLesen(DOK).bemerkungen, bemerkung_7b: "ANDERS" } });
+    z = nachNeuemStand(NEU, z, K);
+    expect(z.ueberholt).toBe(true);
+    expect(z.e.bemerkungen.bemerkung_7b).toBe("LOKAL");
   });
 });

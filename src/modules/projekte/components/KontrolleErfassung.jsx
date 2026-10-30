@@ -16,8 +16,7 @@
 //  jedes Wort durch `tt()`.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
-import { entwurfLesen, entwurfSchreiben, entwurfLoeschen, entwurfAbmelden } from "../../../lib/entwurfWache.js";
+import { tt } from "../../../i18n.js"; import { entwurfAbmelden } from "../../../lib/entwurfWache.js"; import { entwurfStart, istGeaendert, entwurfSichern, nachGespeichert, nachNeuemStand, entwurfVerwerfen } from "../kontrolleEntwurf.js"; // AUDIT 14-H2 : en fin de ligne, la l.35 (getFile) est citée par LAUF-4/liens
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { prepFile, getFile } from "../../../lib/files.js";
@@ -43,38 +42,31 @@ function FotoVorschau({ id }) {
 
 export default function KontrolleErfassung({ dokument, darfSchreiben = false, onSpeichern, onFoto, toast }) {
   const gespeichert = useMemo(() => erfassungLesen(dokument), [dokument]);
-  // AUDIT 14-H2 (30.10.2026) — la saisie ne se perd plus sans un mot : le
-  // brouillon vit par document dans ce tab (`lib/entwurfWache.js`), il revient
-  // à la réouverture, et la fermeture du panneau demande avant de partir.
+  // AUDIT 14-H2 (30.10.2026, delta H) — la saisie ne se perd plus sans un mot.
+  // Les décisions vivent dans `../kontrolleEntwurf.js` (pures, au banc) ; ici
+  // on ne fait que les appeler aux bons moments.
   const schluessel = dokument && dokument.id ? `kontrolle:${dokument.id}` : null;
-  const [e, setE] = useState(() => entwurfLesen(schluessel) || gespeichert);
+  const [z, setZ] = useState(() => entwurfStart(dokument, schluessel));
+  const e = z.e;
+  const setE = (f) => setZ((alt) => ({ ...alt, e: typeof f === "function" ? f(alt.e) : f, gespeichertStand: null }));
+  const ueberholt = z.ueberholt;
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState("");
-  const [ueberholt, setUeberholt] = useState(false);
-  const eRef = useRef(e);
-  useEffect(() => { eRef.current = e; });
+  const zRef = useRef(z);
+  useEffect(() => { zRef.current = z; });
   const vorherRef = useRef(gespeichert);
   // Ein anderer Bogen, oder eine neue Fassung desselben : das Formular folgt —
-  // AUSSER es trägt ungespeicherte Eingaben. Dann bleiben sie, und der Bogen
-  // sagt, dass er inzwischen geändert wurde (AUDIT 14-H2).
+  // AUSSER es trägt ungespeicherte Eingaben (dann „überholt“).
   useEffect(() => {
     const vorher = vorherRef.current; vorherRef.current = gespeichert;
     if (vorher === gespeichert) return;
-    const lokal = eRef.current;
-    const ungespeichert = JSON.stringify(lokal) !== JSON.stringify(vorher);
-    const gleich = JSON.stringify(lokal) === JSON.stringify(gespeichert);
-    if (ungespeichert && !gleich) { setUeberholt(true); return; }
-    const entwurf = entwurfLesen(schluessel);
-    setE(entwurf || gespeichert); setUeberholt(false); setFehler("");
-  }, [gespeichert, schluessel]);
+    setZ(nachNeuemStand(dokument, zRef.current, schluessel)); setFehler("");
+  }, [gespeichert, dokument, schluessel]);
 
   const gesperrt = !!(dokument && Array.isArray(dokument.unterschriften) && dokument.unterschriften.length);
   const kannAendern = darfSchreiben && !gesperrt && typeof onSpeichern === "function";
-  const geaendert = JSON.stringify(e) !== JSON.stringify(gespeichert);
-  useEffect(() => {
-    if (!schluessel) return;
-    if (geaendert) entwurfSchreiben(schluessel, e); else entwurfLoeschen(schluessel);
-  }, [schluessel, e, geaendert]);
+  const geaendert = istGeaendert(dokument, z);
+  useEffect(() => { entwurfSichern(dokument, z, schluessel); }, [dokument, z, schluessel]);
   useEffect(() => () => { if (schluessel) entwurfAbmelden(schluessel); }, [schluessel]);
 
   const speichern = async (naechste = e) => {
@@ -83,6 +75,7 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
     try {
       const r = await onSpeichern(naechste);
       if (r && r.refus) { setFehler(tt(r.refus.text || "Speichern abgelehnt.")); return; }
+      setZ((alt) => nachGespeichert(alt, naechste, schluessel));
       if (toast) {
         const nk = r && r.nk;
         const n = nk ? nk.erfasst.length + nk.massnahmen.length : 0;
@@ -234,7 +227,7 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
             title={laeuft ? tt("Wird gespeichert …") : !geaendert ? tt("Nichts geändert.") : ""}
             onClick={() => speichern()}>💾 {tt("Erfassung speichern")}</button>
           {geaendert && <button type="button" className="btn-ghost" disabled={laeuft} data-testid="kvb-erfassung-verwerfen"
-            onClick={() => { entwurfLoeschen(schluessel); setE(gespeichert); setUeberholt(false); }}>{tt("Entwurf verwerfen")}</button>}
+            onClick={() => setZ(entwurfVerwerfen(dokument, schluessel))}>{tt("Entwurf verwerfen")}</button>}
         </div>}
     </section>
   );
