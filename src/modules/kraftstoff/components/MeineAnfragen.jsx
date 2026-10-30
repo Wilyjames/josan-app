@@ -4,7 +4,7 @@
 //  la transaction (photo + montant saisi + OCR-Vorschlag lazy).
 //  Les DEUX montants (Vorschlag / freigegeben) restent visibles.
 // ============================================================
-import { useRef, useState } from "react";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
@@ -396,7 +396,7 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
 //  Verlauf restent lus ; déposer ou compléter un justificatif au nom du
 //  salarié — de l'argent — ne se monte pas dans la vue empruntée.
 export default function MeineAnfragen({ me, toast, nurLesen = false }) {
-  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
+  const { laedt, fehler: leseFehler, erneut, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
   //  23.10.2026 · Wortlaut de Wilfrid — le Beleg que l homme a envoye, il doit
   //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
   //  telechargement muet.
@@ -459,10 +459,11 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         <span className="kf-laden-t">{tt("Wird geladen …")}</span>
         <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
       </div>}
-      {!laedt && !anfragen.length &&
-        <div className="empty">
+      {!laedt && !anfragen.length && (leseFehler
+        ? <LeseFehlerHinweis fehler onErneut={erneut} text={tt("Deine Kraftstoff-Anfragen konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />
+        : <div className="empty">
           <span className="empty-ic">⛽</span>
-          {tt("Noch keine Kraftstoff-Anfrage — starte oben deine erste.")}</div>}
+          {tt("Noch keine Kraftstoff-Anfrage — starte oben deine erste.")}</div>)}
       {anfragen.map((a) => {
         const st = statusInfo(a.status);
         const fehlt = belegFehlt(a);

@@ -31,9 +31,10 @@ export function LeseFehlerHinweis({ quelle = null, fehler = false, onErneut = nu
     </div>);
 }
 
-/** Ein leerer Zustand, der bei einem Lesefehler von `quelle` zur Fehlerform wird. */
-export function LeerOderFehler({ quelle, onErneut = null, children }) {
+/** Ein leerer Zustand, der bei einem Lesefehler von `quelle` zur Fehlerform wird.
+ *  K1-FEHLERTEXTE (30.10) : `fehler` (z. B. `q.isError` einer Abfrage) erzwingt sie ebenso. */
+export function LeerOderFehler({ quelle = null, fehler = false, onErneut = null, className = "empty", children }) {
   const f = useLeseFehler(quelle);
-  if (f) return <LeseFehlerHinweis quelle={quelle} onErneut={onErneut} />;
-  return <div className="empty">{children}</div>;
+  if (f || fehler) return <LeseFehlerHinweis quelle={quelle} fehler={!!fehler} onErneut={onErneut} className={className} />;
+  return <div className={className}>{children}</div>;
 }

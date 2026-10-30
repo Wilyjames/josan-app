@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -330,7 +330,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
       if (verlassen.current) return;
       // Le formulaire NE SE FERME PAS et garde la saisie : l'homme corrige ce
       // qu'on vient de lui nommer, il ne retape pas huit champs.
-      setFehler(tt(e && e.message ? e.message : "Fahrzeug nicht gespeichert"));
+      setFehler(fehlerKlartext(tt(e && e.message ? e.message : "Fahrzeug nicht gespeichert")));
       // BUGS-947 S136-2 : `tt(undefined)` rend undefined — un rejet qui porte
       // une chaine nue (ou null) donnait un toast VIDE, et `e.message` sur un
       // rejet `null` jetait DANS le catch, laissant `busy` accroche. Le toast

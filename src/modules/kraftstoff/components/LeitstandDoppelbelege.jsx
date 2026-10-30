@@ -11,7 +11,7 @@
 //  Le droit est nommé (`kraftstoff.doppelbeleg_freigeben`) ; sans lui les
 //  boutons ne s'offrent pas, et la porte refuserait de toute façon.
 // ============================================================
-import { useState } from "react";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -28,6 +28,8 @@ export default function LeitstandDoppelbelege({ wer = "", drole, schreibRechte =
   const q = useQuery({ queryKey: DOPPELVERSUCHE_QK, queryFn: () => kraftstoffRepository.doppelVersuche() });
   const [busy, setBusy] = useState(null);
   const liste = Array.isArray(q.data) ? q.data : [];
+  // K1-FEHLERTEXTE (G6) : ohne Lesung ist « nichts anzeigen » falsch — es könnte ein Doppelbeleg warten.
+  if (q.isError && !liste.length) return <LeseFehlerHinweis fehler onErneut={() => q.refetch()} text={tt("Die doppelten Tankbelege konnten nicht geladen werden — bitte erneut laden.")} />;
   if (!liste.length) return null;
   const darf = darfDoppelbelegFreigeben(drole, schreibRechte);
   const fertig = () => {

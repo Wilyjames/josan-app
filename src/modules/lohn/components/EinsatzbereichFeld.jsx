@@ -8,7 +8,7 @@
 //  (Baustelle oder Büro) in die Wirkung fiele. Recht : `darfEinsatzbereich`
 //  (mitarbeiter.write ∪ lohn.write, wie am Server).
 // ============================================================
-import { useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
@@ -30,7 +30,7 @@ export default function EinsatzbereichFeld({ ma, sd, drole, mutiere, toast = nul
       if (!r.ok) { setFehler(r.fehler || ""); return; }
       toast && toast(`✓ ${ma.name} · ${tt("Einsatzbereich")}: ${tt(EINSATZBEREICH_LABEL[ziel])}`);
       setZiel(null); if (nachher) nachher(ziel);
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    } catch (e) { setFehler(fehlerKlartext(e && e.message ? e.message : String(e))); }
     finally { setLaeuft(false); }
   };
   return (

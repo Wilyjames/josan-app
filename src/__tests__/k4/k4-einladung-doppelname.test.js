@@ -111,17 +111,17 @@ describe("K4-BUERO-NAME ①–③ · « + Mitarbeiter » legt bei Doppelklick EI
 
 // ---------- ④ ⑤ ⑥ Einladen ----------
 async function kontoGesten({ invoke, liste = () => [], listeHaengt = false }) {
-  const ef = await modul("../../modules/verwaltung/einladung.js");
+  const ef = await modul("../../modules/verwaltung/einladung.js"); const fk = await modul("../../lib/fehlerKlartext.js");
   const stand = { busy: [], toasts: [], konten: null, listen: 0, fehler: null };
   const koerperAdmin = schnitt("const callAdmin=async(body)=>{", "const accOf=");
   const koerperInvite = schnitt("const inviteMA=async(m)=>{", "\n  // ====");
   const fabrik = new Function("supabase", "demoOn", "demoAdmin", "sd", "adminAntwortFehler", "adminMitFrist", "setKonten", "setKontenFehler",
-    "toast", "tt", "useEffect", "isAdmin", "darfEinladen", "setBusyK", "logEreignis", "verlaufAkteur", "location",
+    "toast", "tt", "useEffect", "isAdmin", "darfEinladen", "setBusyK", "logEreignis", "verlaufAkteur", "location", "fehlerKlartext",   // K1 : der Fehlerzustand geht über fehlerKlartext
     `${koerperAdmin};\n${koerperInvite};\nreturn { callAdmin, inviteMA, loadKonten };`);
   const g = fabrik({ functions: { invoke: (name, { body }) => { if (body.action === "list") { stand.listen++; if (listeHaengt) return new Promise(() => {}); return Promise.resolve({ data: { profiles: liste() } }); } return invoke(body); } } },
     false, null, {}, async (e) => e, ef.adminMitFrist, (k) => { stand.konten = k; }, (f) => { stand.fehler = f; },
     (t, art) => stand.toasts.push([t, art]), (s) => s, () => {}, true, true, (b) => stand.busy.push(b),
-    () => Promise.resolve(), () => ({ name: "Master Probe", rolle: "master" }), { origin: "http://bank" });
+    () => Promise.resolve(), () => ({ name: "Master Probe", rolle: "master" }), { origin: "http://bank" }, fk.fehlerKlartext);
   return { ...g, stand };
 }
 const MA = { id: "k1", name: "Kai Kettenprobe", email: "kai@k4p.test" };

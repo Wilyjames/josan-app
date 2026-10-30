@@ -236,6 +236,6 @@ describe("BUGS-947 L07 — Fuhrpark, les petites portes (S134 / S135 / S136)", (
       .toMatch(/toast && toast\(tt\(e && e\.message \? e\.message : "Fahrzeug nicht gespeichert"\), "err"\);/);
     // Et le champ garde la sienne.
     expect(t, "S136-2 : le champ aussi")
-      .toMatch(/setFehler\(tt\(e && e\.message \? e\.message : "Fahrzeug nicht gespeichert"\)\);/);
+      .toMatch(/setFehler\(fehlerKlartext\(tt\(e && e\.message \? e\.message : "Fahrzeug nicht gespeichert"\)\)\);/);   // K1 : via fehlerKlartext
   });
 });

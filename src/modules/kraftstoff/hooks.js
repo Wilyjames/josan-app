@@ -45,6 +45,7 @@ export function useKraftstoff(me) {
       queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
     return {
       laedt: q.isLoading,
+      fehler: !!q.isError, erneut: () => q.refetch(),   // K1-FEHLERTEXTE (G6) : eine gefallene Lesung ist keine leere Liste
       anfragen: daten.anfragen,
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
@@ -96,7 +97,7 @@ export function useKraftstoff(me) {
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [maId, maName, q.data, q.isLoading]);
+  }, [maId, maName, q.data, q.isLoading, q.isError]);
 }
 
 function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond
@@ -199,6 +200,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     };
     return {
       laedt: q.isLoading,
+      fehler: !!q.isError, erneut: () => q.refetch(),   // K1-FEHLERTEXTE (G6) : eine gefallene Lesung ist keine leere Liste
       anfragen: daten.anfragen,
       bewegungen: daten.bewegungen,
       konten: daten.konten,
@@ -266,7 +268,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       tankbelegWiederherstellen: revision((a) => kraftstoffRepository.tankbelegWiederherstellen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, bearbeiter, rolle, schreibRechte]);
+  }, [q.data, q.isLoading, q.isError, bearbeiter, rolle, schreibRechte]);
 }
 
 /** Badge de la sidebar Dispo : anfragen eingereicht + Belege zu prüfen. */

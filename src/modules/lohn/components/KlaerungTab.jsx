@@ -4,7 +4,7 @@
 //  DEPUIS le cas) → Antwort erhalten → geklärt → für Lohn freigegeben.
 //  Les candidats (Ausfall offen, nicht bestätigt) remontent d'eux-mêmes.
 // ============================================================
-import { useMemo, useState } from "react";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -285,7 +285,10 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               partir. Elle le dit. Et quand un filtre est posé — une recherche,
               ou les cas archivés — le vide n'est plus le même : il ne promet
               rien sur la Freigabe, il constate que la vue est vide. */}
-          {!faelle.length &&
+          {!faelle.length && q.isError &&
+            <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint lohn-leer klr-leer"
+              text={tt("Die Klärungsfälle konnten nicht geladen werden — ob die Freigabe blockiert ist, ist offen.")} />}
+          {!faelle.length && !q.isError &&
             <div className="hint lohn-leer klr-leer">
               {zeigeErledigte || String(suche || "").trim()
                 ? tt("Kein Fall gefunden.")

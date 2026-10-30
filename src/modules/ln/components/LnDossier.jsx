@@ -45,7 +45,7 @@
 //  CLAUSE 249 : la seule saisie libre de cet écran (le motif d'une décision)
 //  est un `GeduldigesFeld` — elle ne refuse pas lettre par lettre.
 // ============================================================
-import { useMemo, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
@@ -172,7 +172,7 @@ export default function LnDossier({
     } catch (e) {
       // Un échec de lecture est un ÉTAT, pas un vide : sans cette phrase,
       // l'absence de pages se lirait comme « ce Nachweis n'a rien dedans ».
-      setPdfFehler(String((e && e.message) || e));
+      setPdfFehler(fehlerKlartext(String((e && e.message) || e)));
       setSeiten([]);
     }
   }

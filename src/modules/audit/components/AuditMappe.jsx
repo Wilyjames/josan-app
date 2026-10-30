@@ -24,7 +24,7 @@
 //  Projekte passent par leur magasin ; tant qu'une requête n'a pas répondu,
 //  l'écran dit « Wird geladen … », et si elle échoue, « nicht gelesen ».
 // ============================================================
-import { useMemo, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -287,7 +287,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
       await Promise.all([qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK }), qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] })]);   // R3.4 Q3 : les maillons relus
       return r;
     } catch (e) {
-      setMeldung(tt("Nicht gespeichert") + ": " + String((e && e.message) || e));
+      setMeldung(fehlerKlartext(tt("Nicht gespeichert") + ": " + String((e && e.message) || e)));
       return null;
     } finally { setBusy(false); }
   };

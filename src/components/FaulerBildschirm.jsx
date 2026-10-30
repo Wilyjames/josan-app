@@ -95,6 +95,9 @@ class Grenze extends React.Component {
     return { fehler };
   }
   componentDidCatch(fehler) {
+    // K1-FEHLERTEXTE (37-5, 30.10) : der Rohtext (oft englisch, « Cannot read
+    // properties of undefined ») geht nur in die Konsole, nie auf den Schirm.
+    try { console.error("[Grenze] Renderfehler:", fehler); } catch { /* ohne Konsole */ }
     // Le rechargement se décide ICI, pas au rendu : `getDerivedStateFromError`
     // doit rester pur (React l'appelle deux fois en mode strict).
     if (versucheNeuLaden(fehler)) return;
@@ -118,7 +121,7 @@ class Grenze extends React.Component {
         <div style={{ opacity: 0.75, marginBottom: 10 }}>
           {veraltet
             ? tt("Die App wurde soeben aktualisiert, während dieses Fenster offen war. Nichts ist verloren.")
-            : String((fehler && fehler.message) || fehler)}
+            : tt("Ein Fehler ist aufgetreten. Bitte neu laden — bleibt der Fehler, bitte den Admin informieren.")}
         </div>
         <button className="btn-prim" onClick={() => location.reload()}>
           {tt("Neu laden")}

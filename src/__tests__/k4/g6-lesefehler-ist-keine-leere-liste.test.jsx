@@ -104,7 +104,7 @@ describe("G6 ④ die Schirme sind verdrahtet", () => {
   const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
   it("App.jsx : Empty kennt `quelle`, MA-Anträge/Nachrichten/Plan tragen ihre Quelle, « Erneut laden » relit par refresh", () => {
     const app = lies("../../legacy/App.jsx");
-    expect(app).toMatch(/function Empty\(\{children,quelle=null,onErneut=null\}\)/);
+    expect(app).toMatch(/function Empty\(\{children,quelle=null,onErneut=null(?:,fehler=false)?\}\)/);   // K1 : `fehler` dazu
     expect(app).toMatch(/<Empty quelle=\{\["state:antraege","state:sonstige_antraege"\]\}>\{tt\("Noch keine Anträge\."\)\}/);
     expect(app).toMatch(/<Empty quelle="state:msgs">\{tt\("Noch keine Mitteilungen mit der Disposition\."\)\}/);
     expect((app.match(/<Empty quelle="plan:week:\*">/g) || []).length).toBe(2);

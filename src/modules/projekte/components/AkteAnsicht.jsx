@@ -28,7 +28,7 @@
 //  vaut `[]` et se dit « aucun ». `null ≠ []` : c'est le n°450, et un « 0
 //  Dokumente » affiché sur une lecture refusée serait le même mensonge.
 // ============================================================
-import { useMemo, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -501,7 +501,7 @@ export default function AkteAnsicht({
           + (e && e.message ? ` (${e.message})` : ""));
       }
     } catch (e) {
-      setFehler(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden."));
+      setFehler(fehlerKlartext(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden.")));
     } finally { setLaeuft(""); }
   };
 

@@ -15,7 +15,7 @@
 //  n'est pas un dossier complet. Un refus (rien de choisi) se dit sur le
 //  bouton, dans son `title`.
 // ============================================================
-import { useMemo, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
@@ -52,7 +52,7 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
       setPaket(r);
       await nachweisPaketHerunterladen(r.manifest);
     } catch (e) {
-      setFehler(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden."));
+      setFehler(fehlerKlartext(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden.")));
     } finally { setLaeuft(false); }
   };
 

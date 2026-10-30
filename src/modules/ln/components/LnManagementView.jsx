@@ -12,7 +12,7 @@
 //  haken LN/RE du plan). Le LNView v1 reste accessible via l'onglet « Klassisch »
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { LeerOderFehler } from "../../../components/LeseFehler.jsx"; import { useEffect, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
@@ -328,7 +328,7 @@ export default function LnManagementView(props) {
 
   const wTage = week ? wochenTage(week) : [];
 
-  if (!week) return <div className="empty">{tt("Keine Woche vorhanden.")}</div>;
+  if (!week) return <LeerOderFehler quelle={["plan:index", "plan:week:*"]}>{tt("Keine Woche vorhanden.")}</LeerOderFehler>;   // K1-FEHLERTEXTE (G6)
 
   // ============================================================
   //  17.09.2026 — LE FIL DE DÉCISION QUI QUITTAIT L'ÉCRAN.

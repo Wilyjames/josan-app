@@ -38,7 +38,7 @@
 //  pour que la recette du registre des 191 pages (F7) vise une feuille et
 //  non une position. Elles sont listees dans le rapport de la mission.
 // ============================================================
-import { useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 // Wortlaut 257 : la regle du gabarit vit dans `lib/kunden.js` et LnwVorbereitung
 // la cite deja. Ce panneau la CITE lui aussi, il ne la recopie pas.
@@ -269,12 +269,12 @@ export default function NachweisPanel({
   const nwAendern = (fn) => {
     if (lesen || typeof onNachweisAendern !== "function") return;
     setFehler("");
-    try { onNachweisAendern(fn()); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    try { onNachweisAendern(fn()); } catch (e) { setFehler(fehlerKlartext(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
   const lnwAendern = (fn) => {
     if (lesen || typeof onLnwAendern !== "function") return;
     setFehler("");
-    try { onLnwAendern(fn()); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    try { onLnwAendern(fn()); } catch (e) { setFehler(fehlerKlartext(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
 
   // La Sakra POSEE, sinon celle qu'on PROPOSE — et les deux ne se confondent
@@ -589,7 +589,7 @@ export default function NachweisPanel({
                               try {
                                 onPersonAendern(schreibPlatz, lnwBuchstabeSetzen(p, e.target.value));
                               } catch (err) {
-                                setFehler(tt(err && err.message ? err.message : "Unbekannter Fehler"));
+                                setFehler(fehlerKlartext(tt(err && err.message ? err.message : "Unbekannter Fehler")));
                               }
                             }} />}
                         <span className="nw-mini">

@@ -46,7 +46,7 @@
 //  `eigentum`, `einweisung`, `arbeit`, `bemerkungen` ; le rapport de
 //  cette mission les liste avec la recette qui les joue.
 // ============================================================
-import { useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // 29.09.2026, reprise B2 — `tt` VIENT DU DICTIONNAIRE, PAS DE L APPELANT.
 // Le premier jet recevait `tt` en propriete, avec `(s) => s` par defaut. Deux
@@ -235,7 +235,7 @@ export default function SchichtDetail({
     if (lesen || typeof onAendern !== "function") return false;
     setFehler("");
     try { onAendern(fn()); return true; }
-    catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); return false; }
+    catch (e) { setFehler(fehlerKlartext(tt(e && e.message ? e.message : "Unbekannter Fehler"))); return false; }
   };
 
   const kopieStarten = (id) => { setFehler(""); setKopie({ hinweisId: id, auswahl: [] }); };
@@ -252,7 +252,7 @@ export default function SchichtDetail({
       const plan = kopiePlan(h, { vonTag: Number(tag), auswahl: kopie.auswahl });
       if (typeof onKopieren === "function") onKopieren(plan);
       setKopie(null); setFehler("");
-    } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    } catch (e) { setFehler(fehlerKlartext(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   };
 
   return (

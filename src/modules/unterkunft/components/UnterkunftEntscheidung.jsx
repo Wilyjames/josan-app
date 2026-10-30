@@ -60,7 +60,7 @@
 //    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern,
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -282,7 +282,7 @@ export default function UnterkunftEntscheidung({
       await qP.refetch();
       if (toast) toast(tt("Von JOSAN bestätigt."));
     } catch (e) {
-      setParamFehler((e && e.message) || tt("Die Bestätigung wurde nicht gespeichert."));
+      setParamFehler(fehlerKlartext((e && e.message) || tt("Die Bestätigung wurde nicht gespeichert.")));
     } finally { setBestaetigtLaeuft(false); }
   }
 
@@ -452,7 +452,7 @@ export default function UnterkunftEntscheidung({
       await unterkunftEntscheidungRepository.kandidatHinzufuegen(neu, akteur);
       setNeu({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
       if (toast) toast(tt("Kandidat eingetragen."));
-    } catch (e) { setNeuFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    } catch (e) { setNeuFehler(fehlerKlartext(tt(e && e.message ? e.message : "Unbekannter Fehler"))); }
   }
 
   async function kandidatEntfernen(d) {

@@ -6,7 +6,7 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { useState, useRef } from "react";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -800,8 +800,10 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
           <span className="kf-laden-t">{tt("Wird geladen …")}</span>
           <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
         </div>}
-        {!lt.laedt && !sortiert.length && <div className="empty">
-          <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div>}
+        {!lt.laedt && !sortiert.length && (lt.fehler
+          ? <LeseFehlerHinweis fehler onErneut={lt.erneut} text={tt("Die Kraftstoff-Anfragen konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />
+          : <div className="empty">
+          <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div>)}
         <div className="kf-liste">
           {/* BUGS-947 S146-8 — LA CARTE NE SE REMONTAIT JAMAIS. Sa clef etait
               `a.id` seul : `betrag`, `revBetrag`, `notiz` et `ukErgebnis` sont

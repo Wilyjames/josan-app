@@ -43,7 +43,7 @@
 //  composant qui porte son nom (`<ErfahrungAbschnitt`). Deux fichiers auraient
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
-import { useMemo, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -236,7 +236,7 @@ function Festhalten({ erfahrung, onSchreiben }) {
       });
       if (r && r.refus) { setRefus(r.refus.text || ""); return; }
       setRefus(""); setText("");
-    } catch (e) { setRefus((e && e.message) || "Aktion fehlgeschlagen"); }
+    } catch (e) { setRefus(fehlerKlartext((e && e.message) || "Aktion fehlgeschlagen")); }
     finally { setLaeuft(false); }
   };
   return (

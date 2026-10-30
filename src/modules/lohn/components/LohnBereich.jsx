@@ -16,7 +16,7 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
+import { LeerOderFehler } from "../../../components/LeseFehler.jsx"; import { PLAN_QUELLE } from "../../../lib/leseFehler.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -1205,7 +1205,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               {offeneKlaerungen.map((f) => `${f.name} (${tt(f.status)})`).join(" · ")}
               {" — "}{tt("erst wenn der Fall für Lohn freigegeben ist, ist dieser Punkt bezahlbar.")}
             </div>}
-          {!res.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze in diesem Monat.")}</div>}
+          {!res.rows.length && <LeerOderFehler quelle={PLAN_QUELLE} className="hint lohn-leer">{tt("Keine Einsätze in diesem Monat.")}</LeerOderFehler>}
           {!!res.rows.length && (
             /* 05.09.2026 — PREMIUM §9.2 : sous 620 px le mois devient des CARTES
                nommées (`tbl-karten` + `data-lbl` sur chaque cellule). Rien n'est
@@ -1793,7 +1793,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
           <div className="hint">{tt("Basis für den Export (Tag / Woche / Monat) — aufbereitet für den Steuerberater.")}</div>
           {/* n°225 : la règle de la colonne, dite avec la clé du n°224. */}
           <div className="hint">{tt("Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge.")}</div>
-          {!verlauf.rows.length && <div className="hint lohn-leer">{tt("Keine Einsätze für diesen Mitarbeiter.")}</div>}
+          {!verlauf.rows.length && <LeerOderFehler quelle={PLAN_QUELLE} className="hint lohn-leer">{tt("Keine Einsätze für diesen Mitarbeiter.")}</LeerOderFehler>}
           {!!verlauf.rows.length && (
             <div className="tbl-wrap ts-karten">
               <table className="tbl tbl-karten lohn-tbl">
@@ -1863,7 +1863,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
         <div className="sec-h"><span className="sec-n">M</span>
           <span className="sec-t">{tt("MONATS-DETAIL")} · {monthLabel(monthKey(anker))} — {name}</span></div>
         <div className="sec-b">
-          {!detail.length && <div className="hint lohn-leer">{tt("In diesem Monat keine Einsätze.")}</div>}
+          {!detail.length && <LeerOderFehler quelle={PLAN_QUELLE} className="hint lohn-leer">{tt("In diesem Monat keine Einsätze.")}</LeerOderFehler>}
           {!!detail.length && (
             <div className="tbl-wrap ts-karten">
               <table className="tbl tbl-karten lohn-tbl">

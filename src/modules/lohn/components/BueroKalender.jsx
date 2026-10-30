@@ -56,7 +56,7 @@
 //  Le banc de cet écran les compte, zone par zone et geste par geste — sans
 //  lui, une ancre retirée par distraction ne se verrait nulle part.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -323,6 +323,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
       {!!ma && antraege == null &&
         <div className="empty" data-anker="bk-leer-antraege">{tt("Anträge werden gelesen …")}
           <span className="empty-grund">{tt("Anträge noch nicht gelesen — ohne sie könnte ein Urlaubstag doppelt gezählt werden.")}</span></div>}
+      {!!ma && antraege != null && <LeseFehlerHinweis quelle="state:antraege" text={tt("Die Anträge konnten nicht gelesen werden — ohne sie könnte ein Urlaubstag doppelt gezählt werden.")} />}
       {!!ma && antraege != null && eintraege == null &&
         <div className="empty" data-anker="bk-leer-eintraege">{tt("Erfasste Büro-Tage werden gelesen …")}
           <span className="empty-grund">{tt("Erfasste Büro-Tage noch nicht gelesen — ohne sie könnte ein bereits erfasster Tag doppelt geschrieben werden.")}</span></div>}

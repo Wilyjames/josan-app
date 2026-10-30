@@ -31,7 +31,7 @@
 //  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
-import { useCallback, useMemo, useRef, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useCallback, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { nkListeNachGeste, nkGesteWort } from "../nkGeste.js";   // R3.4 Q1
 import { tt } from "../../../i18n.js";
@@ -199,7 +199,7 @@ export default function NkRegister({
     } catch (e) {
       // Une porte qui LÈVE est un défaut de la porte, pas de l'écran : on le
       // montre au lieu de blanchir la page.
-      setRefus({ code: "ausnahme", text: String((e && e.message) || e), geste: nom });
+      setRefus({ code: "ausnahme", text: fehlerKlartext(String((e && e.message) || e)), geste: nom });
       return null;
     } finally {
       setBusy(false);

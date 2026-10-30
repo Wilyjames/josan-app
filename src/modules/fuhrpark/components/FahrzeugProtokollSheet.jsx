@@ -6,7 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
-import { useRef, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -79,7 +79,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
       // Le sheet NE SE FERME PAS (il ne se fermait déjà pas) — mais désormais
       // il PARLE : le motif de la porte s'écrit sous le formulaire. Le toast
       // demeure : il alerte, il ne remplace pas l'écrit.
-      setFehler(tt(e && e.message ? e.message : "Nicht gespeichert"));
+      setFehler(fehlerKlartext(tt(e && e.message ? e.message : "Nicht gespeichert")));
       toast && toast(tt(e.message), "err");
     }
     finally { laeuft.current = false; setBusy(false); }

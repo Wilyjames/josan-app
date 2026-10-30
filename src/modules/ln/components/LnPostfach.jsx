@@ -64,7 +64,7 @@
 //  `.lnp-`), jetons de P0, aucune couleur en dur, une colonne sous 390 px,
 //  cibles de 44 px, focus visible. Chaque texte passe par `tt()`.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -936,7 +936,7 @@ export default function LnPostfach({
                   //  Le format est juge AVANT `prepFile` : rien n est range, pas
                   //  meme en memoire, d un fichier qui n est pas un PDF.
                   try { await nurPdfPruefen(f); await papierAnlegen(await prepFile(f)); }
-                  catch (err) { setFehler(err.nurPdf ? tt(err.message) + (err.datei ? ` · ${err.datei}` : "") : schreibFehlerText(err)); }
+                  catch (err) { setFehler(fehlerKlartext(err.nurPdf ? tt(err.message) + (err.datei ? ` · ${err.datei}` : "") : schreibFehlerText(err))); }
                   finally { e.target.value = ""; }
                 }} />
             </label>

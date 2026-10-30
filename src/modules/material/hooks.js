@@ -36,6 +36,9 @@ export function useMaterial() {
     };
     return {
       laedt: q.isLoading,
+      // K1-FEHLERTEXTE (30.10, G6) : eine gefallene Lesung ist kein leeres Lager — der Schirm sagt es, mit « Erneut laden ».
+      fehler: !!q.isError,
+      erneut: () => q.refetch(),
       inventar: daten.inventar || [],
       bewegungen: daten.bewegungen || [],
       rueckgaben: daten.rueckgaben || [],
@@ -105,7 +108,7 @@ export function useMaterial() {
       verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)), defektErledigen: aktion((a) => materialRepository.defektErledigen(a)), // 27.10.2026 · audit n°12 — réparer ou mettre au rebut une pièce defekt
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isError, q.refetch]);
 }
 
 /**
