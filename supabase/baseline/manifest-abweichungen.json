@@ -2536,6 +2536,9 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031099520": [
+      "koerper:uebernahme_bestaetigungen()"
     ]
   }
 }
