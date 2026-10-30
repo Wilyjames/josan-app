@@ -51,7 +51,7 @@ export const QUELLE_WORT = Object.freeze({
   monatNichtAbschliessbar: "Nicht abschließbarer Monat",
   nachweisLaeuftAb: "Ablaufende Nachweise",
   nichtErhaltenGemeldet: "Als nicht erhalten gemeldet",
-  nkFristUeberschritten: "Überschrittene Fristen von Abweichungen",
+  nkFristUeberschritten: "Überschrittene Fristen von Abweichungen", nkBewertungOffen: "Unbewertete neue Abweichungen",   // QCM E4
   nkWirksamkeitOffen: "Offene Wirksamkeitsprüfungen",
   pflichtVorEinsatz: "Pflichten vor dem Einsatz",
   problemSchichten: "Schichten auf Problem-Status",

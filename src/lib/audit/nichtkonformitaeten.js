@@ -307,9 +307,9 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
   //  de l entreprise est celui de Berlin — `berlinTag`, la porte de la maison.
   const heute = berlinTag(jetzt || new Date()) || clean(jetzt || "").slice(0, 10);
   const wirksamkeitOffen = [];
-  const fristUeberschritten = [];
+  const fristUeberschritten = []; const bewertungOffen = [];   // QCM E4 (30.10.2026) : « Liste de travail QM pour les écarts » — ein neuer Fall ohne Bewertung steht in der Arbeitsliste des QM, nicht nur in der Glocke (Audit 24-5)
   for (const n of alle) {
-    if (!n || n.abschluss) continue;
+    if (!n || n.abschluss) continue; if (!n.bewertung) bewertungOffen.push({ id: n.id, titel: clean(n.titel), ziel: n.ziel || null, erfasstAm: clean(n.erfasstAm) || null });
     const massnahmen = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
     // Une efficacité déjà confirmée ne demande plus rien ; une efficacité
     // vérifiée NON EFFICACE, si : le dossier attend une mesure qui agit.
@@ -330,7 +330,7 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
       });
     }
   }
-  return { wirksamkeitOffen, fristUeberschritten, stichtag: heute };
+  return { wirksamkeitOffen, fristUeberschritten, bewertungOffen, stichtag: heute };
 }
 
 /**
@@ -350,8 +350,8 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
  */
 export function nkQuellen(alle, { jetzt = null } = {}) {
   const s = nkOffeneSchritte(alle, { jetzt });
-  if (s === null) return { nkWirksamkeitOffen: undefined, nkFristUeberschritten: undefined };
-  return { nkWirksamkeitOffen: s.wirksamkeitOffen, nkFristUeberschritten: s.fristUeberschritten };
+  if (s === null) return { nkWirksamkeitOffen: undefined, nkFristUeberschritten: undefined, nkBewertungOffen: undefined };
+  return { nkWirksamkeitOffen: s.wirksamkeitOffen, nkFristUeberschritten: s.fristUeberschritten, nkBewertungOffen: s.bewertungOffen };   // QCM E4
 }
 
 /** Ce que l'Audit-Probe lit. Elle ne connaît pas le modèle complet : elle lit
@@ -491,11 +491,11 @@ export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin", "qm", "einsat
  *  Elles visaient `postfach`, qui ne montre pas le registre : la cloche menait
  *  à un écran où le fait n'est pas. Depuis QM2 elles visent le registre
  *  lui-même, et le lecteur voit le dossier dont on lui parle. */
-export const NK_ZIEL_VIEW = "abweichungen";
+export const NK_ZIEL_VIEW = "abweichungen"; /* QCM E4.b (Inhaber, 30.10.2026) : « Cloche QM pour chaque écart nouveau » → « Oui, règle propre ». Eine EIGENE Regel : jede neu erfasste Abweichung läutet beim QM mit eigenem Typ und eigener Kennung, unabhängig von der Liste NK_MELDEN_AN (fällt das QM dort einmal heraus, bleibt diese Glocke). Wer selbst QM ist und erfasst, wird nicht von sich selbst geweckt ; der gemeinsame Lauf überspringt das QM für dieses Ereignis, damit niemand zweimal läutet. */ export const NK_QM_NEU = Object.freeze({ an: "dispo:qm", rolle: "qm", typ: "nichtkonformitaet_qm_neu" }); export function nkQmNeuMeldung(n, herkunftWort = "") { return n && n.id ? { id: `nk-qm-neu:${n.id}`, an: NK_QM_NEU.an, typ: NK_QM_NEU.typ, prioritaet: "wichtig", titel: "Neue Abweichung — bitte bewerten", text: `${txt(n.titel)}${herkunftWort ? " · " + herkunftWort : ""}${n.ziel && n.ziel.bezeichnung ? " · " + n.ziel.bezeichnung : ""}`, ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id } } : null; }
 
-async function melde(n, rolle) {
+async function melde(n, rolle, ohne = []) {
   for (const an of NK_MELDEN_AN) {
-    if (an === rolle) continue;
+    if (an === rolle || ohne.includes(an)) continue;   // QCM E4.b : `ohne` — ein Empfänger mit eigener Regel für dieses Ereignis
     try { await notificationsRepository.sende({ ...n, an: "dispo:" + an, id: `${n.id}:${an}` }); }
     catch (e) { console.warn("[nichtkonformitaet] notification", e); }
   }
@@ -593,7 +593,7 @@ const _nkRoh = {
       titel: "Nichtkonformität erfasst",
       text: `${n.titel} · ${NK_HERKUNFT[h]}${n.ziel.bezeichnung ? " · " + n.ziel.bezeichnung : ""}`,
       ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
-    }, rolle);
+    }, rolle, [NK_QM_NEU.rolle]); if (rolle !== NK_QM_NEU.rolle) { try { await notificationsRepository.sende(nkQmNeuMeldung(n, NK_HERKUNFT[h])); } catch (e) { console.warn("[nichtkonformitaet] QM-Glocke", e); } }   // QCM E4.b : die eigene Regel des QM
     return { art: "erfasst", nichtkonformitaet: { ...n, status: nkStatus(n) } };
   },
 

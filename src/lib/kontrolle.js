@@ -850,3 +850,29 @@ export function schonVorbereitet(dokumente, { baustelle, tage } = {}) {
     return !!dt && dt.length === tg.length && dt.every((x, i) => x === tg[i]);
   });
 }
+
+// ============================================================
+//  30.10.2026 · QCM D8 (Inhaber, docs/INHABER-ENTSCHEIDE/QCM-2026-10-30.md) —
+//  « Contrôle QM par visite ou par chantier ? » → a) « Par visite ».
+//  Audit 14-M3 / LUECKEN-STAND E17 : « Je Besuch (Kette nach Besuchsdatum,
+//  wie die Checkliste nach Zeitraum) ».
+//
+//  Bis heute bekam der Bogen den Einsatzzeitraum der ganzen Gruppe
+//  (`art: "einsatzzeitraum"`) und blieb EINE Kette je Baustelle : ein zweiter
+//  Besuch wurde eine neue Version desselben Bogens und übernahm Mängel und
+//  Bewertungen des ersten. Jetzt schlüsselt der BESUCH die Kette : die Tage
+//  des Besuchs (`entwurf.zeitraum.von/bis`) als gewählter Zeitraum
+//  (zeitraumKette.js, `art: "gewaehlt"`), wie die Checkliste nach Zeitraum.
+//  Der Einsatzzeitraum der Baustelle (Klausel 236) reist daneben mit
+//  (`einsatzVon`, `einsatzBis`, `monate`). REIN.
+// ============================================================
+export const KONTROLLE_JE_BESUCH = "gewaehlt";
+export function kontrolleBesuchZeitraum(entwurfZeitraum, einsatz = null) {
+  const z = entwurfZeitraum && typeof entwurfZeitraum === "object" ? entwurfZeitraum : null;
+  const von = clean(z && z.von), bis = clean(z && z.bis) || von;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(von) || !/^\d{4}-\d{2}-\d{2}$/.test(bis) || von > bis) return z;
+  return {
+    ...z, von, bis, art: KONTROLLE_JE_BESUCH, label: von === bis ? `Besuch ${berlinDatum(von) || von}` : `Besuch ${berlinDatum(von) || von} – ${berlinDatum(bis) || bis}`,
+    ...(einsatz && einsatz.von && einsatz.bis ? { einsatzVon: einsatz.von, einsatzBis: einsatz.bis, monate: einsatz.monate || null } : {}),
+  };
+}

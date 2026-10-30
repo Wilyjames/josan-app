@@ -91,6 +91,9 @@ const QUELLEN = {
   nkFristUeberschritten: { produzent: ["../audit/nichtkonformitaeten.js", "nkQuellen"], menue: MENU_305,
     haken: ["../audit/nkLage.js", "useNkQuellen"],
     probe: (m) => m.nkQuellen([], { jetzt: JETZT }).nkFristUeberschritten },
+  nkBewertungOffen: { produzent: ["../audit/nichtkonformitaeten.js", "nkQuellen"], menue: MENU_305,   // QCM E4 (30.10.2026) : la règle nk_bewertung_offen
+    haken: ["../audit/nkLage.js", "useNkQuellen"],
+    probe: (m) => m.nkQuellen([], { jetzt: JETZT }).nkBewertungOffen },
 
   // · MENU-305, famille ③ : le Material ·
   materialNichtBereit: { produzent: ["../../modules/material/nichterhalten.js", "materialNichtBereitQuelle"], menue: MENU_305,
@@ -189,7 +192,7 @@ describe("MENU-305 · garde : chaque source de la file a son producteur", () => 
       "lnAbgelehnt2x", "lnFreigabeOhneEmpfaenger", "lnKorrekturAngefordert",
       "lnLeistungOhneNachweis", "lnRuecklaufZuPruefen", "lnScanOhneZuordnung",
       "lnUnterschriftFehlt", "lnZuordnungAbweichung",
-      "materialNichtBereit", "nkFristUeberschritten", "nkWirksamkeitOffen",
+      "materialNichtBereit", "nkBewertungOffen", "nkFristUeberschritten", "nkWirksamkeitOffen",
     ]);
     for (const [q, z] of meine) {
       expect(z.dette, `${q} : une source livrée ne porte pas de dette`).toBeUndefined();

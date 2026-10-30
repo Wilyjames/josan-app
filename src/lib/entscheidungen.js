@@ -814,7 +814,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     ziel: "abweichungen", besitzer: "qm",
     text: "Maßnahme zu einem Mangel ist überfällig",
     ursache: "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsmaßnahme ist verstrichen, und ihre Durchführung ist nicht gemeldet.",
-  },
+  }, { regel: "nk_bewertung_offen", herkunft: "lücke", quellen: ["nkBewertungOffen"], schwere: "orange", ic: "🆕", impakt: "sicherheit", schicht: "befund", ziel: "abweichungen", besitzer: "qm", text: "Neue Abweichung — bewerten", ursache: "Eine Abweichung ist erfasst und noch nicht bewertet ; ohne Bewertung beginnen weder Sofortmaßnahme noch Ursachenanalyse." },   // QCM E4 (Inhaber, 30.10.2026) : die Arbeitsliste des QM für neue Abweichungen (Audit 24-5)
   // · 01.10.2026 · K3 du Datencenter (concept v3 §10) : LA VEILLE DES DOCUMENTS ·
   //
   //  UNE RÈGLE, ET PAS SEPT. La veille connaît sept sortes d'anomalies

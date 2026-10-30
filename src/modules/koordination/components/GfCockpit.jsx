@@ -1197,7 +1197,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
     // vingt lignes plus haut.
     lohnAbrechnungUngesehen,
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
-    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined,   // QCM E4
   }), [zahlen.welt, lnPostfach, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen, nkOffen]);
   if (ko.laedt) return <CockpitSkelett />;
 

@@ -102,7 +102,7 @@ export const REGEL_DIMENSION = Object.freeze({
   // La conformité : non-conformités, documents, rapport critique
   // (`lib/audit/*`, le Compliance-Radar du concept v1 §7).
   nk_wirksamkeit_offen: DIMENSION.RADAR,
-  nk_frist_ueberschritten: DIMENSION.RADAR,
+  nk_frist_ueberschritten: DIMENSION.RADAR, nk_bewertung_offen: DIMENSION.RADAR,   // QCM E4
   dokument_auffaelligkeit: DIMENSION.RADAR,
   bericht_kritisch: DIMENSION.RADAR,
   // Produite par la chaîne de remplacement (concept v1 §6, SMART v1 §5).

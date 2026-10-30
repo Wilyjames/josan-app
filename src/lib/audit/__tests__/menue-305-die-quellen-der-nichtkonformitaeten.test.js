@@ -42,7 +42,7 @@ describe("UNITÉ · deux clés, un seul calcul", () => {
   it("non lue : deux `undefined`, et le monde laisse les deux clés absentes", () => {
     for (const roh of [undefined, null, {}, "x"]) {
       const q = nkQuellen(roh, { jetzt: HEUTE });
-      expect(q).toEqual({ nkWirksamkeitOffen: undefined, nkFristUeberschritten: undefined });
+      expect(q).toEqual({ nkWirksamkeitOffen: undefined, nkFristUeberschritten: undefined, nkBewertungOffen: undefined });   // QCM E4 (30.10.2026) : la troisième clé, même calcul
       expect(Object.keys(weltFuerKoordination(q))).toEqual([]);
     }
   });
@@ -58,7 +58,7 @@ describe("UNITÉ · deux clés, un seul calcul", () => {
     expect(q.nkFristUeberschritten).toEqual(s.fristUeberschritten);
     expect(q.nkWirksamkeitOffen).toHaveLength(1);
     expect(q.nkFristUeberschritten).toHaveLength(1);
-    expect(nkQuellen([], { jetzt: HEUTE })).toEqual({ nkWirksamkeitOffen: [], nkFristUeberschritten: [] });
+    expect(nkQuellen([], { jetzt: HEUTE })).toEqual({ nkWirksamkeitOffen: [], nkFristUeberschritten: [], nkBewertungOffen: [] });   // QCM E4
     expect(unbekannteQuellen(weltFuerKoordination(q))).toEqual([]);
   });
 
@@ -91,6 +91,11 @@ describe("CHAÎNE · le vrai registre, pas à pas jusqu'à la pastille", () => {
       titel: "GSM-R-Gerät fehlte bei der Kontrolle", beschreibung: "Drei vorgesehen, zwei vorhanden.",
       jetzt: "2026-10-01T08:00:00.000Z" })).nichtkonformitaet;
     expect(n && n.id).toBeTruthy();
+    // QCM E4 (Inhaber, 30.10.2026) : le cas neuf attend d'abord son évaluation
+    // (liste de travail du QM) ; évalué, il en sort.
+    w = await weltAus();
+    expect(nkFakten(w)).toEqual(["nk_bewertung_offen"]);
+    expect((await REG.bewerten({ id: n.id, schwere: "mittel", wesentlich: false, begruendung: "Ersatzgerät vorhanden" })).refus).toBeUndefined();
     const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "Gerät ersetzen", verantwortlich: "Theo Muster", frist: "2026-10-10" });
     expect(m.refus).toBeUndefined();
 

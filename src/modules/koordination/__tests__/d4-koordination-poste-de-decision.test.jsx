@@ -404,7 +404,10 @@ describe("② chaque entrée rendue porte les sept choses que le concept exige",
       // Fuhrpark, du Material et du Lohn. Le Teamleiter atteint « matverfolgung » :
       // ce cas a rougi seul quand la règle est arrivée, la garde tient.
       "fahrzeugTuevLaeuftAb", "fuehrerscheinLaeuftAb",
-      "materialRueckgabeUeberfaellig", "monatNichtAbschliessbar"]) tout[q] = [];
+      "materialRueckgabeUeberfaellig", "monatNichtAbschliessbar",
+      // 30.10.2026 · QCM E4 (Inhaber) : la liste de travail du QM (écarts pas
+      // encore évalués, vue « abweichungen »). Même cas, même raison.
+      "nkBewertungOffen"]) tout[q] = [];
     for (const q of ["bestaetigungOffen", "kraftstoffOffen", "belegeFehlen",
       "maNichtPlanbar", "todosUeberfaellig",
       // 30.09.2026 · E4 (update 16, Wortlaut 222) : le décompte du Lohn-Manager

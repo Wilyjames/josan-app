@@ -142,6 +142,8 @@ function weltAC23(zusatz = {}) {
     // ce qui ne le regarde pas.
     nkWirksamkeitOffen: [],
     nkFristUeberschritten: [],
+    // 30.10.2026 · QCM E4 : la liste de travail du QM, les écarts pas encore évalués.
+    nkBewertungOffen: [],
     // 01.10.2026 · K3 du Datencenter : LA VINGT-SEPTIÈME SOURCE, la veille des
     // documents. Une liste vide est une réponse : la veille a regardé.
     dokumentAuffaelligkeiten: [],
@@ -203,10 +205,15 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // Vorschau regarde aussi le Fuhrpark (TÜV, permis d'un conducteur planifié),
   // le Material (retour dû et dépassé) et le Lohn (mois qui ne pourra pas être
   // clos, à partir du 25). Quatre questions que les vingt-neuf ne posaient pas.
-  it("trente-trois règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(33);
+  // 30.10.2026 · QCM E4 (Inhaber) : TRENTE-QUATRE. Le registre ouvre une
+  // troisième règle, `nk_bewertung_offen`, et elle nomme SA question : « un
+  // écart neuf est-il évalué ? » — ni la vérification d'efficacité, ni la
+  // mesure en retard ; sans évaluation, aucune des deux n'existe encore.
+  it("trente-quatre règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(34);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(33);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(34);
+    expect(codes, "la règle du QM (QCM E4) manque").toContain("nk_bewertung_offen");
     expect(ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "konzept-smart-v2-j").map((r) => r.regel))
       .toEqual(["fahrzeug_tuev_laeuft_ab", "fuehrerschein_laeuft_ab",
         "material_rueckgabe_ueberfaellig", "monat_nicht_abschliessbar"]);
@@ -367,9 +374,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend TRENTE-TROIS « nicht gemessen » (clause 385), et aucun fait", () => {
+  it("un monde vide rend TRENTE-QUATRE « nicht gemessen » (clause 385, QCM E4), et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(33);
+    expect(f.length).toBe(34);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

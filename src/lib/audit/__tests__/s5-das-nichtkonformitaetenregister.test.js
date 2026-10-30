@@ -209,8 +209,11 @@ describe("CHAÎNE · la saisie, d'où qu'elle vienne", () => {
     const glocken = await notificationsRepository.meldungenVomTyp(["nichtkonformitaet"]);
     // 01.10.2026 · QM2 — le Qualitätsmanagement entre dans la liste, et celle
     // qui a saisi n'est toujours pas prévenue de son propre geste.
+    // 30.10.2026 · QCM E4.b (Inhaber) : le QM reçoit SA propre cloche
+    // (« nichtkonformitaet_qm_neu », règle propre), pas une copie de la liste commune.
     expect(glocken.map((g) => g.an).sort(), "pas chez celle qui a saisi")
-      .toEqual(["dispo:einsatzleiter", "dispo:qm", "dispo:teamleiter"]);
+      .toEqual(["dispo:einsatzleiter", "dispo:teamleiter"]);
+    expect((await notificationsRepository.meldungenVomTyp(["nichtkonformitaet_qm_neu"])).map((g) => g.an)).toEqual(["dispo:qm"]);
   });
 
   it("les sept origines de la lettre sont acceptées, et une huitième est refusée en nommant son motif", async () => {

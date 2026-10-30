@@ -43,7 +43,7 @@ import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaeste
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
-import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION } from "../../lib/kontrolle.js";
+import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION, kontrolleBesuchZeitraum } from "../../lib/kontrolle.js";
 // Wortlaut 270 ④ — la QM-Freigabe du modèle : son magasin et sa porte.
 import { qmFreigabeRepository, QM_FREIGABEN_QK, freigabeVon } from "../projekte/qmFreigabe.js";
 import { lnwPerioden } from "../../lib/lnw.js";
@@ -538,10 +538,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       // (clause 236 : « sa date est la période d'intervention du chantier »).
       // Les jours restent, parce que c'est eux que l'écran a mesurés ; seules
       // les bornes deviennent celles de la grappe entière.
-      const zeitraum = kontrollZeitraum
-        ? { ...(entwurf.zeitraum || {}), von: kontrollZeitraum.von, bis: kontrollZeitraum.bis,
-          monate: kontrollZeitraum.monate, art: "einsatzzeitraum" }
-        : (entwurf.zeitraum || null);
+      // QCM D8 (30.10.2026) : « par visite » — die Kette schlüsselt der BESUCH (Tage des Entwurfs) ;
+      // der Einsatzzeitraum der Baustelle reist daneben mit (lib/kontrolle.js#kontrolleBesuchZeitraum).
+      const zeitraum = kontrolleBesuchZeitraum(entwurf.zeitraum || null, kontrollZeitraum);
+      // (bis 30.10. : der Einsatzzeitraum der ganzen Gruppe, `art: "einsatzzeitraum"`, eine Kette je Baustelle)
       const r = await dokumentAblage.nachfuehren({
         ...entwurf, zeitraum,
         akte: entwurf.akte || (kontrollAkte && kontrollAkte.nummer) || null,
