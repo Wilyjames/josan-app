@@ -65,6 +65,11 @@ export async function backfillInPhasen(rufen, { phasen = BACKFILL_PHASEN, fehler
 //  aucun appel (« gesperrt »), sauf derrière le Schalter : alors les phases
 //  2–6 seules, et le statut dit « teilweise », jamais « fertig ». Une réponse
 //  d'une version < 13 arrête la suite ; un 409 se dit « verweigert ».
+//  DEPLOY (Auflage 1, K4-PRÜFER-Z #43 6517112746) : backfill v13 tourne AVANT
+//  ou AVEC cette app. Entre la lecture ici et l'appel, seul le 409 de v13
+//  ferme la course ; sous v12, rien côté serveur ne la ferme.
+//  Le Schalter : AUS sur Prod (et tout hôte inconnu), AN sur *.workers.dev et
+//  *staging* (umgebungVonHost) — Auflage 3, la bank ④b le fige.
 // ============================================================
 export const BACKFILL_MIN_VERSION = 13;
 

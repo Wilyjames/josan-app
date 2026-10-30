@@ -21,6 +21,7 @@ import { readFileSync } from "node:fs";
 import {
   backfillInPhasenGeschuetzt, diagBackfillTablesEntscheid, BACKFILL_MIN_VERSION,
 } from "../modules/diagnose/backfill.js";
+import { umgebungVonHost } from "../lib/umgebung.js";
 
 const ok = (phase, version = 13) => ({ data: { ok: true, stats: { version, phase, [`p${phase}`]: 1 } }, error: null });
 const spur = (antwort = ok) => {
@@ -118,6 +119,26 @@ describe("④ der Schalter VITE_DIAG_BACKFILL_TABLES", () => {
     expect(diagBackfillTablesEntscheid({ umgebung: "staging" })).toBe(true);
     expect(diagBackfillTablesEntscheid({ env: "aus", umgebung: "staging" })).toBe(false);
     expect(diagBackfillTablesEntscheid({ env: "an", umgebung: "produktion" })).toBe(true);
+  });
+});
+
+// Auflage 3 von K4-PRÜFER-Z (#43 6517112746) : die Weltwahl, Host für Host,
+// so wie diagBackfillSchalter.js sie zusammensetzt (umgebungVonHost → Entscheid).
+describe("④b der Schalter je Host (Auflage 3 K4-PRÜFER-Z)", () => {
+  const an = (host, env) => diagBackfillTablesEntscheid({ env, umgebung: umgebungVonHost(host) });
+  it("Prod-Hosts und unbekannte Hosts : AUS", () => {
+    for (const h of ["josan-cockpit.de", "www.josan-cockpit.de", "localhost", "127.0.0.1", ""]) expect(an(h), h).toBe(false);
+  });
+  it("*.workers.dev und *staging* : AN ; der Build-Wert `aus` schließt auch dort", () => {
+    for (const h of ["josan-app.wilyjames.workers.dev", "staging.josan-cockpit.de", "josan-staging.pages.dev"]) {
+      expect(an(h), h).toBe(true);
+      expect(an(h, "aus"), h).toBe(false);
+    }
+  });
+  it("die Verdrahtung : Build-Wert VITE_DIAG_BACKFILL_TABLES und umgebungVonHost(location.hostname)", () => {
+    const q = readFileSync(new URL("../lib/diagBackfillSchalter.js", import.meta.url), "utf8");
+    expect(q).toMatch(/umgebungVonHost\(typeof location !== "undefined" \? location\.hostname : ""/);
+    expect(q).toMatch(/diagBackfillTablesEntscheid\(\{ env: import\.meta\.env\.VITE_DIAG_BACKFILL_TABLES, umgebung: UMGEBUNG \}\)/);
   });
 });
 
