@@ -25,7 +25,7 @@ import {
   lauf, sqlHerstellen, hashRp, hashPsr, hashStd, SQL_HASH_RP, SQL_HASH_STD, SQL_IST_STD, STANDARD_27_10, CODE_DELTA,
   entscheideAnwenden, schalterZiele,
 } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
-import { LISTE, still, fehlerVon, welt } from "./_zurueck-welt.js";
+import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
 const W = welt();
 
@@ -52,7 +52,7 @@ beforeAll(async () => {
 
   it("② --vorschau schreibt nichts und druckt eine Prüfsumme ; Gegenprobe leer", async () => {
     const vor = await W.fingerabdruck();
-    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still });
+    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, log: still });
     expect(vorschau.geschrieben).toBe(false);
     expect(vorschau.pruefsumme).toMatch(/^[0-9a-f]{16}$/);
     expect(vorschau.probe).toEqual({ codeNichtJournal: [], journalNichtCode: [] });
@@ -62,7 +62,7 @@ beforeAll(async () => {
 
   it("③a --ja ohne oder mit falscher Prüfsumme : Exit 2, nichts geschrieben", async () => {
     for (const pruefsumme of [null, "0000000000000000"]) {
-      const e = await fehlerVon(lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme, gross: true, log: still }));
+      const e = await fehlerVon(lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme, gross: true, behaltenAb: NIE, log: still }));
       expect(e && e.exit).toBe(2);
     }
     expect(await W.rp()).toEqual(W.SH.rp);
@@ -71,7 +71,7 @@ beforeAll(async () => {
 
   it("③ --ja mit der Prüfsumme der Vorschau : Sicherung, dann exakt der Stichtag (+ Entscheide, Plan-Spalten bleiben, Schalter) ; Daten, KV, Katalog-Rest unberührt", async () => {
     const vor = await W.fingerabdruck();
-    await W.db.exec(`select public.log_event('lohn.insert', 'lohnsaetze', null, '{}'::jsonb)`); const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: vorschau.pruefsumme, gross: true, log: still });   // fremdes Ereignis zwischen Vorschau und --ja : Prüfsumme bleibt gültig (K3-PRÜFER-H 6525388361)
+    await W.db.exec(`select public.log_event('lohn.insert', 'lohnsaetze', null, '{}'::jsonb)`); const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: vorschau.pruefsumme, gross: true, behaltenAb: NIE, log: still });   // fremdes Ereignis zwischen Vorschau und --ja : Prüfsumme bleibt gültig (K3-PRÜFER-H 6525388361)
     expect(b.geschrieben).toBe(true);
     sicherung = b.sicherungId;
     const alt = new Set(W.S27.rp.map((k) => k.split("|")[1]));
@@ -93,10 +93,10 @@ beforeAll(async () => {
   });
 
   it("④ idempotent ; veraltete Transaktion abgelehnt ; Journal streng ; Gegenprobe nicht leer → Exit 2", async () => {
-    const v2 = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still });
+    const v2 = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, log: still });
     expect(v2.diff.anzahl).toBe(0);
     const n = Number((await W.q("select count(*) as n from public.sicherungen"))[0].n);
-    expect((await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: v2.pruefsumme, log: still })).geschrieben).toBe(false);
+    expect((await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: v2.pruefsumme, behaltenAb: NIE, log: still })).geschrieben).toBe(false);
     expect(Number((await W.q("select count(*) as n from public.sicherungen"))[0].n)).toBe(n);
     const sql = sqlHerstellen({ zielRp: [], zielPsr: [], hashRpVorher: hashRp([]), hashPsrVorher: hashPsr([]), hashStdVorher: hashStd([]), sicherungId: "00000000-0000-4000-8000-0000000000aa", grund: "t", stichtag: W.stichtag });
     await expect(W.db.exec(sql)).rejects.toThrow(/seit der Vorschau geändert/);
@@ -105,14 +105,14 @@ beforeAll(async () => {
     expect((await W.q(SQL_HASH_STD))[0].h).toBe(hashStd(await W.q(SQL_IST_STD)));
     // Journal leer (Stichtag in der Zukunft), Stichtag vor dem Beginn des Journals
     for (const stichtag of ["2099-01-01T00:00:00Z", "2000-01-01T00:00:00Z"])
-      expect((await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag, log: still }))).exit).toBe(2);
+      expect((await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag, behaltenAb: NIE, log: still }))).exit).toBe(2);
     // ein insert-Ereignis für eine Zeile, die es nicht gibt
     await W.db.exec(`select public.log_event('role_permissions.insert', 'role_permissions', null, '{"rolle":"lohn","permission":"gibt.es_nicht"}'::jsonb)`);
-    expect((await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still }))).message).toMatch(/nicht schlüssig/);
+    expect((await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, log: still }))).message).toMatch(/nicht schlüssig/);
     await W.db.exec("delete from public.event_log where payload->>'permission' = 'gibt.es_nicht'");
     // eine Änderung OHNE Schirm, die kein Code-Delta erklärt
     await W.db.exec("delete from public.role_permissions where rolle = 'lohn' and permission = 'plan.select'");
-    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still }));
+    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, log: still }));
     expect(e.exit).toBe(2);
     expect(e.bericht.probe.journalNichtCode).toContain("zurück lohn|plan.select");
     await W.db.exec("insert into public.role_permissions (rolle, permission) values ('lohn', 'plan.select')");
@@ -121,7 +121,7 @@ beforeAll(async () => {
   it("④b nie eine Zeile für rolle = 'mitarbeiter' (trg_15 / app_state_ma_sitzung) : Exit 2 mit Grund", async () => {
     expect(W.S27.rp.filter((k) => k.startsWith("mitarbeiter|"))).toEqual([]);
     await W.alsSchirm(`select public.log_event('role_permissions.delete', 'role_permissions', null, '{"rolle":"mitarbeiter","permission":"plan.select"}'::jsonb)`);
-    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still }));
+    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, log: still }));
     expect(e && e.exit).toBe(2);
     expect(e.message).toMatch(/rolle = 'mitarbeiter'.*plan\.select/);
     await W.db.exec("delete from public.event_log where payload->>'rolle' = 'mitarbeiter' and payload->>'permission' = 'plan.select'");
@@ -130,10 +130,10 @@ beforeAll(async () => {
 
   it("⑤ --rollback <id> mit Prüfsumme : wieder exakt heute, Daten unberührt", async () => {
     const vor = await W.fingerabdruck();
-    const rv = await lauf(W.exec, { modus: "rollback", sicherungId: sicherung, log: still });   // ohne Prüfsumme : nur Vorschau
+    const rv = await lauf(W.exec, { modus: "rollback", sicherungId: sicherung, behaltenAb: NIE, log: still });   // ohne Prüfsumme : nur Vorschau
     expect(rv.geschrieben).toBe(false);
     expect(await W.rp()).not.toEqual(W.SH.rp);
-    const b = await lauf(W.exec, { modus: "rollback", sicherungId: sicherung, pruefsumme: rv.pruefsumme, gross: true, log: still });
+    const b = await lauf(W.exec, { modus: "rollback", sicherungId: sicherung, pruefsumme: rv.pruefsumme, gross: true, behaltenAb: NIE, log: still });
     expect(b.geschrieben).toBe(true);
     expect([await W.rp(), await W.psr(), await W.std(), await W.schalter()]).toEqual([W.SH.rp, W.SH.psr, W.SH.std, W.SH.schalter]);
     expect(await W.fingerabdruck()).toEqual(vor);

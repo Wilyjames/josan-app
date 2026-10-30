@@ -60,6 +60,7 @@
 //   SUPABASE_ACCESS_TOKEN=… node scripts/rechte/zurueck-auf-27-10.mjs --ref <ref> --rollback <sicherungs-id> --pruefsumme <x>
 //     (die Prüfsumme druckt die Vorschau ; ohne passende Prüfsumme : Exit 2)
 //   Optionen : --stichtag 2026-10-27T23:00:00Z (Standard = 28.10. 00:00 Berlin)
+//              --behalten-ab 2026-10-29T23:00:00Z (Standard = 30.10. 00:00 Berlin : Schirm-Änderungen ab dann bleiben)
 //              --json (Vorschau maschinenlesbar)
 //   node scripts/rechte/zurueck-auf-27-10.mjs --delta-erzeugen   → PGlite aus git : CODE_DELTA/STANDARD_27_10 (stdout) + Bank-Fixture (Migrationsliste)
 //
@@ -84,6 +85,10 @@ export const STICHTAG = "2026-10-27T23:00:00Z";       // 28.10.2026 00:00 Europe
 export const ZIEL_COMMIT = "0440fc7d9";               // letzter Mainline-Commit vor 28.10. 00:00 MEZ
 export const HEUTE_COMMIT = "ad11ace5f";              // r363 Prod
 export const QUELLE = "rechte-zurueck-27-10";
+// Koordinator (Deploy #43 6529470853, 30.10.) : was am 30.10. (ab 00:00 Berlin) in der App am Rechte-Schirm
+// gesetzt oder entzogen wurde, ist neuerer Wille des Inhabers bzw. der Admins — es BLEIBT (eigene Gruppe
+// « heute in der App gesetzt, bleibt »). Ausnahme nur ein QCM-Retrait genau dieser Zeile (K05.22), markiert.
+export const BEHALTEN_AB = "2026-10-29T23:00:00Z";
 export const GROSS = 150;
 // K1 (#43 6524187269, Punkt 2) : der Katalog-STANDARD dieser drei Rechte wurde
 // mit dem Rückschnitt (20261029180500) gesetzt ; zurück auf den 27.10., sonst
@@ -267,13 +272,15 @@ export const sqlJournal = (stichtag) => {
 /** Spielt das Journal rückwärts ab : vom heutigen Stand zum Stand am Stichtag.
  *  STRENG (Prüfer-RZ) : ein insert, dessen Zeile heute fehlt, ein delete, dessen
  *  Zeile heute da ist, ein leeres Journal — Exit 2, nichts geschrieben. */
-export function rueckwaerts(istRp, istPsr, journal) {
+export function rueckwaerts(istRp, istPsr, journal, behaltenAb = null) {
   const fehl = (m) => { throw Object.assign(new Error("Journal nicht schlüssig : " + m), { exit: 2 }); };
   if (!journal.length) fehl("kein Ereignis seit dem Stichtag");
   const rp = new Map(istRp.map((r) => [rpKey(r), { rolle: r.rolle, permission: r.permission }]));
   const psr = new Map(istPsr.map((r) => [psrKey(r), { rolle: r.rolle, spalte: r.spalte, darf_schreiben: r.darf_schreiben }]));
   let schirm = 0;
   const herkunft = new Map();   // Schlüssel → ueber_schirm des ältesten Ereignisses
+  const heuteSchirm = new Set();  // Schlüssel, die ab behaltenAb am Schirm gesetzt/entzogen wurden
+  const ab = behaltenAb ? new Date(behaltenAb).getTime() : Infinity;   // new Date : ein Date-Objekt (PGlite) behält die Millisekunden
   for (const e of journal) {            // neueste zuerst
     const p = typeof e.payload === "string" ? JSON.parse(e.payload) : e.payload;
     const [tab, op] = e.typ.split(".");
@@ -286,8 +293,10 @@ export function rueckwaerts(istRp, istPsr, journal) {
     else if (op === "delete") { if (m.has(key(p))) fehl(`delete ${e.id} ${key(p)} ist heute da`); m.set(key(p), zeile(p)); }
     else if (op === "update") { if (!m.has(key(p.neu))) fehl(`update ${e.id} ${key(p.neu)} fehlt heute`); m.delete(key(p.neu)); m.set(key(p.alt), zeile(p.alt)); }
     if (tab === "role_permissions") herkunft.set(key(op === "update" ? p.alt : p), !!e.ueber_schirm);
+    if (tab === "role_permissions" && e.ueber_schirm && new Date(e.am).getTime() >= ab)
+      for (const z of op === "update" ? [p.alt, p.neu] : [p]) heuteSchirm.add(key(z));
   }
-  return { rp: [...rp.values()], psr: [...psr.values()], ereignisse: journal.length, schirm, herkunft };
+  return { rp: [...rp.values()], psr: [...psr.values()], ereignisse: journal.length, schirm, herkunft, heuteSchirm };
 }
 
 /** Prüfer-RZ : ein Recht « gab es » am Stichtag, wenn es im zurückgespielten
@@ -441,12 +450,12 @@ export function journalDeckt(beginn, grenzen, stichtag) {
 }
 export const pruefsummeVon = (teile) => crypto.createHash("sha256").update(JSON.stringify(teile)).digest("hex").slice(0, 16);
 
-export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, sicherungId = null, gross = false, pruefsumme = null, log = console.log } = {}) {
+export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, behaltenAb = BEHALTEN_AB, sicherungId = null, gross = false, pruefsumme = null, log = console.log } = {}) {
   const istRp = await db.lesen(SQL_IST_RP), istPsr = await db.lesen(SQL_IST_PSR), istStd = await db.lesen(SQL_IST_STD);
   const istSchalter = {};
   for (const s of SCHALTER) istSchalter[s.id] = mitV(await db.lesen(s.lesen));
   const [{ m: maxId, beginn }] = await db.lesen(SQL_JOURNAL_MAX);
-  let roh, neu = [], probe = null, diffJ = null, entscheide = [], psrBleibt = [];
+  let roh, neu = [], probe = null, diffJ = null, entscheide = [], psrBleibt = [], heute = [];
   if (modus === "rollback") {
     const z = await db.lesen(sqlSicherungLesen(sicherungId));
     if (!z.length) throw Object.assign(new Error("Sicherung nicht gefunden (oder nicht von diesem Skript) : " + sicherungId), { exit: 1 });
@@ -456,10 +465,19 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, sicher
   } else {
     const luecke = journalDeckt(beginn, (await db.lesen(SQL_PARTITIONEN)).map((r) => r.grenze), stichtag);
     if (luecke) throw Object.assign(new Error(luecke), { exit: 2 });
-    roh = rueckwaerts(istRp, istPsr, await db.lesen(sqlJournal(stichtag)));
+    roh = rueckwaerts(istRp, istPsr, await db.lesen(sqlJournal(stichtag)), behaltenAb);
     const alt = new Set(roh.rp.map((r) => r.permission));
     const m = zielMitNeuen(istRp, roh.rp);
     roh.rp = m.ziel; neu = m.neu;
+    // « heute in der App gesetzt, bleibt » (6529470853) : je Schlüssel, den der Schirm ab behaltenAb berührt hat, gilt HEUTE
+    const istK = new Set(istRp.map(rpKey)), zm = new Map(roh.rp.map((r) => [rpKey(r), r]));
+    for (const k of sortiert([...roh.heuteSchirm])) {
+      if (istK.has(k) === zm.has(k)) continue;
+      const [rolle, permission] = zerlege(k);
+      if (istK.has(k)) zm.set(k, { rolle, permission }); else zm.delete(k);
+      heute.push({ k, da: istK.has(k) });
+    }
+    roh.rp = [...zm.values()];
     roh.std = Object.entries(STANDARD_27_10).map(([recht, standard]) => ({ recht, standard }));
     roh.alt = alt;
     // Gegenprobe und Erwartung am reinen Journal-Stand (vor den Entscheiden)
@@ -469,23 +487,30 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, sicher
     const dj = unterschied(istRp, roh.rp, istPsr, roh.psr, neu);
     diffJ = { ...dj, zurueck: dj.zurueck.filter((k) => !ek.has(k)), faellt: dj.faellt.filter((k) => !ek.has(k)) };
     probe = gegenprobe(diffJ, roh, alt);
+    probe.codeNichtJournal = probe.codeNichtJournal.filter((x) => !roh.heuteSchirm.has(x.replace(/^zurück /, "")));   // heute am Schirm entzogen : bleibt (6529470853)
     // C1.f (a) : die Plan-Spalten bleiben wie heute ; die Vorschau nennt, was das Journal zurückstellen würde
     psrBleibt = diffJ.psr; roh.psr = istPsr;
     const e = entscheideAnwenden(roh.rp);
-    const istK = new Set(istRp.map(rpKey));
-    roh.rp = e.rp; entscheide = e.liste.filter((x) => istK.has(x.k) !== x.soll);   // nur, was gegen HEUTE etwas ändert
+    roh.rp = e.rp; entscheide = e.liste.filter((x) => istK.has(x.k) !== x.soll)   // nur, was gegen HEUTE etwas ändert
+      .map((x) => ({ ...x, heute: roh.heuteSchirm.has(x.k) }));                   // ein QCM-Retrait trifft eine heute gesetzte Zeile : markiert
     roh.schalter = schalterZiele(istSchalter);
   }
   const diff = unterschied(istRp, roh.rp, istPsr, roh.psr, neu, istStd, roh.std);
   diff.entscheide = entscheide;
   diff.schalter = schalterDiff(istSchalter, roh.schalter);
   diff.psrBleibt = psrBleibt;
+  diff.heute = heute;
   diff.anzahl += Object.values(diff.schalter).reduce((n, l) => n + l.length, 0);
   const erwartung = diffJ ? erwartungPruefen(diffJ, diff) : null;
   const hinweise = modus === "rollback" ? [] : tankbelegOhneDateien(roh.rp).map((r) => `C1.d.3 : ${r} hat schreiben.tankbeleg_zuordnung ohne schreiben.dateien — der Knopf « Tankbeleg zuordnen » fehlt ihm (dem Koordinator melden)`);
   const summe = pruefsummeVon([stichtag, sicherungId, hashRp(istRp), hashPsr(istPsr), hashStd(istStd), diff.zurueck, diff.faellt, diff.psr, diff.std,
-    stabil(istSchalter), stabil(diff.schalter), diff.entscheide]);
-  const bericht = { modus, stichtag, heute: { rp: istRp.length, psr: istPsr.length }, ziel: { rp: roh.rp.length, psr: roh.psr.length },
+    stabil(istSchalter), stabil(diff.schalter), diff.entscheide, behaltenAb, diff.heute]);
+  const ek2 = new Set(diff.entscheide.map((x) => x.k));
+  const zaehlung = { rueckkehr: diff.zurueck.filter((k) => !ek2.has(k)).length + diff.faellt.filter((k) => !ek2.has(k)).length,
+    qcmEntscheide: diff.entscheide.length, qcmRetraits: diff.entscheide.filter((x) => !x.soll).length,
+    qcmSchalter: Object.values(diff.schalter).reduce((n, l) => n + l.length, 0), standard: diff.std.length,
+    heuteBleibt: heute.length, heuteDa: heute.filter((x) => x.da).length, heuteWeg: heute.filter((x) => !x.da).length };
+  const bericht = { modus, stichtag, behaltenAb, zaehlung, heute: { rp: istRp.length, psr: istPsr.length }, ziel: { rp: roh.rp.length, psr: roh.psr.length },
     journal: { ereignisse: roh.ereignisse, ueberSchirm: roh.schirm, maxId }, diff, probe, erwartung, hinweise, pruefsumme: summe, sicherungId: null, geschrieben: false };
   berichtDrucken(bericht, log);
   // Leitstand K4 (#36 6524662287) : app_state_ma_sitzung() erkennt ein MA-Konto daran, dass
@@ -526,7 +551,11 @@ export function berichtDrucken(b, log = console.log) {
   if (b.diff.std.length) log(`\n-- Katalog-Standard (C1.e) : ${b.diff.std.map((x) => `${x.recht} [${(x.heute || []).join(",")}] → [${(x.ziel || []).join(",")}]`).join(" · ")}`);
   if (b.diff.psr.length) log(`\n-- plan_spalten_rechte : ${b.diff.psr.map((x) => `${x.k} ${x.heute}→${x.ziel}`).join(" · ")}`);
   if ((b.diff.psrBleibt || []).length) log(`\n-- plan_spalten_rechte BLEIBEN wie heute (C1.f a), das Journal hätte zurückgestellt : ${b.diff.psrBleibt.map((x) => `${x.k} ${x.heute}→${x.ziel}`).join(" · ")}`);
-  for (const e of b.diff.entscheide || []) log(`\n-- Entscheid ${e.id} : ${e.soll ? "kommt dazu" : "fällt weg"} ${e.k} (${(ENTSCHEIDE.find((x) => x.id === e.id) || {}).grund || ""})`);
+  for (const e of b.diff.entscheide || []) log(`\n-- Entscheid ${e.id}${e.soll ? "" : " (QCM-Retrait)"} : ${e.soll ? "kommt dazu" : "fällt weg"} ${e.k}${e.heute ? " — ⚠ TRIFFT EINE HEUTE IN DER APP GESETZTE ZEILE (Retrait geht vor)" : ""} (${(ENTSCHEIDE.find((x) => x.id === e.id) || {}).grund || ""})`);
+  if ((b.diff.heute || []).length) {
+    log(`\n-- heute in der App gesetzt, bleibt (Schirm ab ${b.behaltenAb}, 6529470853) : ${b.diff.heute.length} Zeile(n) — die Rückkehr zum 27.10. überschreibt sie nicht`);
+    for (const x of b.diff.heute) log(`   ${x.da ? "gesetzt, bleibt da" : "entzogen, bleibt weg"} : ${x.k}`);
+  }
   for (const s of SCHALTER) {
     const l = (b.diff.schalter || {})[s.id] || [];
     if (!l.length) continue;
@@ -544,7 +573,9 @@ export function berichtDrucken(b, log = console.log) {
     for (const x of b.probe.codeNichtJournal.slice(0, 40)) log("   Code≠Journal " + x);
     for (const x of b.probe.journalNichtCode.slice(0, 80)) log("   Journal≠Code " + x);
   }
-  log(`\nSumme : ${b.diff.zurueck.length} zurück, ${b.diff.faellt.length} weg (darin ${(b.diff.entscheide || []).length} Entscheide), ${b.diff.psr.length} Plan-Spalten, ${b.diff.std.length} Katalog-Standard, `
+  if (b.zaehlung) log(`\nZÄHLUNG : 27.10-Rückkehr ${b.zaehlung.rueckkehr} Zeilen · QCM-Entscheide ${b.zaehlung.qcmEntscheide} (davon Retraits ${b.zaehlung.qcmRetraits})`
+    + ` · QCM-Schalter ${b.zaehlung.qcmSchalter} · Katalog-Standard ${b.zaehlung.standard} · heute in der App gesetzt, bleibt ${b.zaehlung.heuteBleibt} (da ${b.zaehlung.heuteDa}, weg ${b.zaehlung.heuteWeg})`);
+  log(`Summe : ${b.diff.zurueck.length} zurück, ${b.diff.faellt.length} weg (darin ${(b.diff.entscheide || []).length} Entscheide), ${b.diff.psr.length} Plan-Spalten, ${b.diff.std.length} Katalog-Standard, `
     + `${SCHALTER.map((s) => `${((b.diff.schalter || {})[s.id] || []).length} ${s.id}`).join(", ")}.`);
   log(`PRÜFSUMME ${b.pruefsumme}   (für --ja bzw. --rollback : --pruefsumme ${b.pruefsumme})`);
 }
@@ -631,7 +662,7 @@ async function main(argv) {
   const ref = w("--ref"), token = process.env.SUPABASE_ACCESS_TOKEN;
   if (!ref || !token) { console.error("SUPABASE_ACCESS_TOKEN und --ref <ref> nötig (nur beim Deploy)."); process.exitCode = 1; return; }
   const modus = a("--rollback") ? "rollback" : a("--ja") ? "ja" : "vorschau";
-  const b = await lauf(apiDb(ref, token), { modus, sicherungId: w("--rollback"), stichtag: w("--stichtag") || STICHTAG,
+  const b = await lauf(apiDb(ref, token), { modus, sicherungId: w("--rollback"), stichtag: w("--stichtag") || STICHTAG, behaltenAb: w("--behalten-ab") || BEHALTEN_AB,
     pruefsumme: w("--pruefsumme"), gross: a("--gross"), log: a("--json") ? () => {} : console.log });
   if (a("--json")) console.log(JSON.stringify(b, null, 1));
 }

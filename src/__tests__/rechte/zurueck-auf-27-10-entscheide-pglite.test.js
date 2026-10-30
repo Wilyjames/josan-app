@@ -17,13 +17,16 @@
 //   ⑤ C1.b : une session MA lit state:material entière (comme le 27.10) ;
 //   ⑥ seconde Vorschau : 0 — même avec les propres lignes du lancement ;
 //   ⑦ --rollback : de nouveau exactement aujourd'hui (lignes et interrupteurs) ;
-//   ⑧ 20261031127000 : chat:konv:* lisible pour le MA sans participation.
+//   ⑧ 20261031127000 : chat:konv:* lisible pour le MA sans participation ;
+//   et (Koordinator, Deploy #43 6529470853) : ce que l'ÉCRAN a posé ou retiré
+//   « aujourd'hui » (après behaltenAb) RESTE — groupe à part ; un retrait du QCM
+//   sur exactement cette ligne (K05.22) l'emporte et est marqué.
 //  Rouge avant (7bbe44c26) : pas d'ENTSCHEIDE/SCHALTER (import rouge) ; les
 //  colonnes du plan reviennent ; les interrupteurs n'existent pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
-import { LISTE, still, fehlerVon, welt } from "./_zurueck-welt.js";
+import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
 const W = welt();
 const MA = "00000000-0000-4000-8000-0000027c1b01";
@@ -47,6 +50,13 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
       insert into auth.users (id, email) values ('${MA}', 'ma@k1r27.test') on conflict do nothing;
       insert into public.profiles (id, email, role, mitarbeiter_id, name, aktiv) values ('${MA}', 'ma@k1r27.test', 'mitarbeiter', 'm-27', 'Anna Muster', true)
         on conflict (id) do nothing;`);
+    // « heute in der App » (6529470853) : alles ab hier am Schirm bleibt
+    W.heuteAb = (await W.q("select clock_timestamp() as t"))[0].t.toISOString();
+    await W.alsSchirm(`
+      delete from public.role_permissions where rolle = 'geschaeftsfuehrung' and permission = 'ansicht.unterkunft';
+      insert into public.role_permissions (rolle, permission) values ('lohn', 'sonder.antrag_sonstige');
+      delete from public.role_permissions where rolle = 'teamleiter' and permission = 'schreiben.plan';
+      insert into public.role_permissions (rolle, permission) values ('teamleiter', 'schreiben.plan');`);
     W.SH = { rp: await W.rp(), psr: await W.psr(), std: await W.std(), schalter: await W.schalter() };
   }, 600000);
   afterAll(async () => { if (W.db) await W.db.close(); });
@@ -54,11 +64,18 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
 
   it("① Vorschau : drei Entscheide, Plan-Spalten bleiben, vier Schalter gezählt, Erwartung passt", async () => {
     expect(W.S27.rp).toContain("teamleiter|schreiben.plan");
-    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still });
-    expect(vorschau.diff.entscheide.map((e) => [e.id, e.k, e.soll])).toEqual([
-      ["C1.d.1", "einsatzleiter|sonder.antrag_sonstige", true],
-      ["C1.d.4", "qualitaetsmanagement|schreiben.dossier", true],
-      ["K05.22", "teamleiter|schreiben.plan", false]]);
+    expect(W.S27.rp).toContain("geschaeftsfuehrung|ansicht.unterkunft");
+    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, log: still });
+    expect(vorschau.diff.entscheide.map((e) => [e.id, e.k, e.soll, e.heute])).toEqual([
+      ["C1.d.1", "einsatzleiter|sonder.antrag_sonstige", true, false],
+      ["C1.d.4", "qualitaetsmanagement|schreiben.dossier", true, false],
+      ["K05.22", "teamleiter|schreiben.plan", false, true]]);   // der Retrait trifft eine heute gesetzte Zeile : markiert
+    // « heute in der App gesetzt, bleibt » : eigene Gruppe, die Rückkehr überschreibt sie nicht
+    expect(vorschau.diff.heute).toEqual([{ k: "geschaeftsfuehrung|ansicht.unterkunft", da: false }, { k: "lohn|sonder.antrag_sonstige", da: true }]);
+    expect(vorschau.diff.zurueck).not.toContain("geschaeftsfuehrung|ansicht.unterkunft");
+    expect(vorschau.diff.faellt).not.toContain("lohn|sonder.antrag_sonstige");
+    expect(vorschau.zaehlung).toMatchObject({ qcmEntscheide: 3, qcmRetraits: 1, heuteBleibt: 2, heuteDa: 1, heuteWeg: 1, standard: 3, qcmSchalter: 34 });
+    expect(vorschau.zaehlung.rueckkehr).toBe(29 + vorschau.erwartung.ohneCode);
     expect(vorschau.diff.psr).toEqual([]);
     expect(vorschau.diff.psrBleibt).toHaveLength(1);
     expect(Object.fromEntries(SCHALTER.map((s) => [s.id, vorschau.diff.schalter[s.id].length]))).toEqual({ "C1.c": 19, "C1.b": 13, "C1.d.2": 1, "C1.d.5": 1 });
@@ -76,7 +93,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(weg).toHaveLength(15);
     const werte = weg.map((k) => `('${k.split("|")[0]}', '${k.split("|")[1]}')`).join(", ");
     await W.alsSchirm(`delete from public.role_permissions where (rolle::text, permission) in (${werte});`);
-    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still }));
+    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, log: still }));
     expect(e && e.exit).toBe(2);
     expect(e.message).toMatch(/Zahlen weichen von der Erwartung ab.*ohne Code/);
     await W.alsSchirm(`insert into public.role_permissions (rolle, permission) values ${werte};`);
@@ -85,12 +102,14 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
   });
 
   it("③ --ja : genau die Entscheide ; Spec ohne « ma », Fuhrpark, E-Mail und Audit-Mappen wie am Stichtag", async () => {
-    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still });
-    const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: vorschau.pruefsumme, gross: true, log: still });
+    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, log: still });
+    const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, behaltenAb: W.heuteAb, pruefsumme: vorschau.pruefsumme, gross: true, log: still });
     expect(b.geschrieben).toBe(true);
     sicherung = b.sicherungId;
     const rp = await W.rp();
     for (const e of ENTSCHEIDE) expect(rp.includes(`${e.rolle}|${e.permission}`), e.id).toBe(e.soll);
+    expect(rp, "heute gesetzt, bleibt").toContain("lohn|sonder.antrag_sonstige");
+    expect(rp, "heute entzogen, bleibt weg").not.toContain("geschaeftsfuehrung|ansicht.unterkunft");
     expect(await W.psr()).toEqual(W.SH.psr);
     const sch = await W.schalter();
     expect(Object.values(sch["C1.c"]).every((v) => v === false)).toBe(true);
@@ -116,7 +135,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
   });
 
   it("⑥ zweite Vorschau : 0 Änderungen, keine Abweichung (auch mit den eigenen Zeilen des Laufs)", async () => {
-    const v2 = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, log: still });
+    const v2 = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, log: still });
     expect(v2.diff.anzahl).toBe(0);
     expect(v2.diff.entscheide).toEqual([]);
     expect(v2.erwartung.abweichungen).toEqual([]);

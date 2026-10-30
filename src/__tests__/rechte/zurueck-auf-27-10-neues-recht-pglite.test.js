@@ -5,7 +5,7 @@
 // Fichier à part : une seconde base PGlite dans le même processus dépasse la mémoire du banc.
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { lauf } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
-import { LISTE, still, fehlerVon, welt } from "./_zurueck-welt.js";
+import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
 describe("K4-RECHTE-ZURUECK · ⑥ ein Recht ohne Zeile am Stichtag wird nie angefasst (Prüfer-RZ 1)", () => {
   const V = welt();
@@ -15,7 +15,7 @@ describe("K4-RECHTE-ZURUECK · ⑥ ein Recht ohne Zeile am Stichtag wird nie ang
     expect(V.S27.rp.filter((k) => k.endsWith("|stammdaten.adressen_lesen"))).toHaveLength(0);
     const heute = (await V.rp()).filter((k) => k.endsWith("|stammdaten.adressen_lesen"));
     expect(heute.length).toBeGreaterThan(0);
-    const e = await fehlerVon(lauf(V.exec, { modus: "vorschau", stichtag: V.stichtag, log: still }));
+    const e = await fehlerVon(lauf(V.exec, { modus: "vorschau", stichtag: V.stichtag, behaltenAb: NIE, log: still }));
     const b = e ? e.bericht : null;
     expect(b).toBeTruthy();   // Gegenprobe nicht leer (Stichtag vor vielen Migrationen) : Abbruch, aber das Ziel ist gerechnet
     expect(b.diff.faellt.filter((k) => k.endsWith("|stammdaten.adressen_lesen"))).toEqual([]);

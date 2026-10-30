@@ -11,6 +11,8 @@ export const LISTE = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/__
 const AUSSER = new Set(["role_permissions", "plan_spalten_rechte", "sicherungen", "event_log", "event_idempotenz", "rechte_katalog", ...SCHALTER.map((s) => s.tabelle)]);
 const SCHIRM = "00000000-0000-4000-8000-00000000c0de";
 export const still = () => {};
+// K1-RECHTE-27 (6529470853) : « heute in der App gesetzt, bleibt » ab behaltenAb — NIE = keine Schirm-Änderung bleibt (alte Bänke)
+export const NIE = "2099-01-01T00:00:00Z";
 export const fehlerVon = async (p) => { try { await p; return null; } catch (e) { return e; } };
 
 export function welt() {

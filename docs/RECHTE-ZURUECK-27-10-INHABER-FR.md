@@ -18,6 +18,7 @@
 - **Classeurs d'audit : plus de blocage côté serveur** (C1.d.5). Dans l'application, ils restent préparés par l'Administrateur, la Direction et la Qualité, comme le 27.10.
 - **Colonnes du planning : vos cases restent comme aujourd'hui** (C1.f).
 - **Chef d'équipe : il n'écrit pas le planning côté serveur** (K05.22, retrait voulu).
+- **Ce que vous ou l'administrateur avez réglé aujourd'hui (30.10.) dans l'écran Droits reste tel quel** (environ 26 droits ajoutés et 2 retirés le matin). L'aperçu les montre à part ; seul le retrait voulu du planning pour le chef d'équipe (K05.22) passe avant, et il est signalé.
 - **Reste comme aujourd'hui :** le compte salarié qui porte aussi une marque de profil (par ex. Qualité). Le remettre comme le 27.10. lui retirerait l'écriture de cinq données ; ce retrait n'était pas dans le QCM.
 
 | Profil | revient (comme le 27.10) | reste nouveau (droit créé après le 27.10) | blocage — recommandation |

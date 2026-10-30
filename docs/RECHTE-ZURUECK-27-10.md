@@ -31,6 +31,13 @@ Quelle: `docs/INHABER-ENTSCHEIDE/QCM-2026-10-30.md` auf `origin/docs/inhaber-ent
 | C1.f | a) behalten | `plan_spalten_rechte` bleibt wie heute; die Vorschau zeigt, was das Journal zurückgestellt hätte |
 | K05.22 | b) Retrait | `teamleiter|schreiben.plan` nie im Ziel; die Server-Tür (`plan.write` UND `schreiben.plan`) baut `fix/cockpit-k4-k05-plan-schreiben` (`20261031110400`) |
 
+**Heute in der App gesetzt, bleibt (Koordinator, Deploy #43 6529470853):** In Prod stieg `role_permissions` am 30.10. zwischen 09:33 und 12:08Z durch Admin-Änderungen am Rechte-Schirm von 1832 auf 1858; dazu kamen zwei Entzüge (`geschaeftsfuehrung|ansicht.unterkunft`, `teamleiter|sonder.betriebsregeln`).
+- **ENTSCHIEDEN** (Regel: nichts entfernen, was heute bewusst gesetzt wurde): Jede Zeile, die der Schirm ab `--behalten-ab` (Standard `2026-10-29T23:00:00Z`, also 30.10. 00:00 Berlin) gesetzt oder entzogen hat, behält ihren heutigen Stand. Gesetzte Zeilen bleiben da, entzogene bleiben weg.
+- Die Vorschau zeigt sie als eigene Gruppe „heute in der App gesetzt, bleibt“. Sie zählen weder zur Erwartung noch zur Rückkehr.
+- Ausnahme ist nur ein QCM-Retrait genau dieser Zeile (K05.22). Er geht vor und ist im Diff markiert („⚠ trifft eine heute in der App gesetzte Zeile“).
+- Die Zeile `ZÄHLUNG` trennt vier Gruppen: 27.10-Rückkehr, QCM-Entscheide (davon Retraits) bzw. QCM-Schalter, Katalog-Standard, heute in der App gesetzt.
+- Die 14 QM-Zeilen vom 29.10. (05:08–15:33Z) liegen vor dieser Grenze und kommen nach C1.a zurück.
+
 **Nicht zurückgestellt, mit Grund:**
 - `20261029180800` (MA mit Dispo-Marke): Der Rückweg nähme einem MA-Konto mit Dispo-Marke das Schreiben von fünf Schlüsseln (Befund Q4 c). Das ist ein Entzug, den das QCM bei C1.b nicht nennt (kein ⚠ retrait). Er bleibt, bis jemand es ausdrücklich entscheidet.
 - `state:dokumente` je Tür (`20261030030200`): Im QCM gibt es dazu keine Frage, also bleibt das heutige Verhalten.
