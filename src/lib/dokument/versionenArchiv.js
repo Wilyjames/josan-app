@@ -169,6 +169,27 @@ export function ketteVereinen(kv, archiv) {
   return [...aus.values()].sort(versionsOrdnung);
 }
 
+/**
+ *  LA CHAÎNE D'UN ÉCRAN, COMPLÉTÉE — OU LA MÊME, À L'IDENTIQUE.
+ *
+ *  Rien à ajouter (archive vide, pas encore lue, porte en panne) : rend
+ *  `kette` ELLE-MÊME, la même référence. Ce n'est pas une optimisation : les
+ *  écrans passent la chaîne à des `useMemo` et à un `useEffect` qui fait
+ *  sauter MaDokument vers la version non dépassée (ablage R35) ; un tableau
+ *  neuf à chaque rendu relancerait ce saut en boucle. L'interrupteur éteint
+ *  doit être INVISIBLE, pas « presque invisible ».
+ *
+ *  C'est la décision entière du crochet `useVolleVersionsKette`
+ *  (useVersionenArchiv.js) : lui ne fait que lire l'archive et appeler ceci.
+ *  Elle est ici parce qu'elle se MESURE ici — le banc de la maison rend les
+ *  composants par `renderToStaticMarkup`, qui n'exécute aucun `useEffect` :
+ *  un banc de crochet y mesurerait l'état de départ et rien d'autre.
+ */
+export function ketteErgaenzt(kette, archiv) {
+  if (!Array.isArray(archiv) || !archiv.length) return kette;
+  return ketteVereinen(kette, archiv);
+}
+
 // ============================================================
 //  LE BRANCHEMENT. Tout ce qui suit touche au monde ; la règle au-dessus, non.
 //  Imports paresseux : ni supabase.js ni backendFlag.js au chargement (les

@@ -43,9 +43,24 @@
 --    seulement, exactement comme `dokumente_entfernen` (20261030250100) — et
 --    uniquement APRÈS avoir vérifié, au serveur, que la fiche est bien une
 --    version dépassée sans signature ni sortie et qu'elle est rangée dans
---    l'archive dans la MÊME transaction. Elle ne pose PAS
---    `josan.dokumente_entfernen` : le Papierkorb (trg_93) ne se déclenche
---    donc pas — ceci n'est pas une suppression.
+--    l'archive dans la MÊME transaction.
+--
+-- LE PAPIERKORB (trg_93, EXT-21) RESTE ENTIER, ET C'EST VOULU.
+-- Il dépose TOUTE fiche qui quitte la liste, sans exception et sans porte de
+-- sortie : c'est la leçon des 127 documents perdus le 28.10 — « rien ne
+-- disparaît de state:dokumente en silence ». Un passage de 880 fiches y
+-- laissera donc 880 lignes (quelle = 'dienst' pour service_role,
+-- 'schreiben' pour le client). MESURÉ au banc pglite ⑩, pas supposé.
+--
+-- JE NE LE CONTOURNE PAS. Le désarmer pour « faire propre » serait retirer
+-- précisément la garde qui a été payée par un incident. Mais une ligne de
+-- Papierkorb SE LIT à l'écran comme « retiré », et 880 d'un coup se liraient
+-- comme « quelqu'un a supprimé 880 documents ». Alors chaque ligne DIT
+-- pourquoi elle est là : les deux portes posent `josan.papierkorb_grund`
+-- autour de leur update, et le déclencheur le range dans `papierkorb.grund`
+-- (il le lit déjà — aucun mécanisme neuf). La ligne est donc une SECONDE
+-- copie de sécurité qui s'explique elle-même, pas une suppression.
+-- À DIRE À DEPLOY AVANT LE PASSAGE : la corbeille montrera ces lignes.
 --
 -- LE TEXTE, PAS jsonb (même raison qu'en 20261029160200) : `jsonb` range les
 -- clés d'un objet à sa façon. Une fiche relue n'aurait plus le texte que le
@@ -73,6 +88,8 @@
 --   drop function if exists public.dokumente_vorversionen_vorschau(text);
 --   drop function if exists public.dokumente_vorversionen_plan(text);
 --   drop function if exists public.dokumente_vorversionen_plan_text(text);
+--   drop function if exists public.dokumente_versionen_ts(text);
+--   drop function if exists public.dokumente_archiv_grund();
 --   delete from public.tabellen_klassen where tabelle in ('dokumente_versionen','dokumente_auslagerung_laeufe');
 --   drop table if exists public.dokumente_versionen;
 --   drop table if exists public.dokumente_auslagerung_laeufe;
@@ -146,6 +163,43 @@ comment on table public.dokumente_auslagerung_laeufe is
 alter table public.dokumente_auslagerung_laeufe enable row level security;
 -- (aucune policy : RLS active sans policy = aucun accès pour authenticated/anon ;
 --  service_role contourne la RLS, et c'est lui seul qui fait le passage.)
+
+-- ---------------------------------------------------------------------------
+--  ②bis UNE LECTURE D'HEURE À NOUS. `public.kv_ts` fait exactement ce qu'il
+--     faut, mais il est `grant execute … to service_role` SEUL
+--     (20260912160000) — et la porte du client est SECURITY INVOKER. Appelé
+--     par un navigateur, il lève « permission denied for function kv_ts ».
+--     Mesuré par le banc pglite ⑩, pas deviné.
+--     Je n'ÉLARGIS PAS les droits de kv_ts : toucher au droit d'une fonction
+--     existante sort du mandat (« bestehende bleiben unberührt »). Celle-ci
+--     est à moi, elle ne lit aucune table, et elle fait la même chose.
+-- ---------------------------------------------------------------------------
+-- Le motif que les deux portes posent pour le Papierkorb. UNE phrase, à UN
+-- endroit : deux formulations pour le même fait rendraient la corbeille
+-- illisible (« retiré » ici, « ausgelagert » là, pour la même chose).
+create or replace function public.dokumente_archiv_grund()
+returns text
+language sql
+immutable
+as $$ select 'DOK-SCHLANK: abgeloeste Vorversion ins Archiv dokumente_versionen ausgelagert, NICHT geloescht' $$;
+revoke all on function public.dokumente_archiv_grund() from public, anon;
+grant execute on function public.dokumente_archiv_grund() to authenticated, service_role;
+
+create or replace function public.dokumente_versionen_ts(p text)
+returns timestamptz
+language plpgsql
+immutable
+as $$
+begin
+  if p is null or btrim(p) = '' then return null; end if;
+  return p::timestamptz;
+exception when others then return null;   -- une heure illisible n'est pas une raison de refuser le rangement
+end;
+$$;
+revoke all on function public.dokumente_versionen_ts(text) from public, anon;
+grant execute on function public.dokumente_versionen_ts(text) to authenticated, service_role;
+comment on function public.dokumente_versionen_ts(text) is
+  'DOK-SCHLANK A : Text zu timestamptz, null bei Unlesbarem. Wie public.kv_ts, aber auch fuer authenticated -- der Client-Weg ist SECURITY INVOKER, und kv_ts gehoert service_role allein.';
 
 -- ---------------------------------------------------------------------------
 --  ③ LE PLAN — LA RÈGLE, UNE SEULE FOIS. Qui fait foi, qui est tenu, qui part.
@@ -363,8 +417,8 @@ begin
      erstellt_am, geaendert_am, daten_text, kv_version, lauf)
   select p_key, p.id, p.wurzel, (p.daten_text::jsonb) ->> 'vorgaenger', p.version,
          (p.daten_text::jsonb) ->> 'vorlage', (p.daten_text::jsonb) ->> 'akte', p.zustand,
-         public.kv_ts((p.daten_text::jsonb) ->> 'erstelltAm'),
-         public.kv_ts((p.daten_text::jsonb) ->> 'geaendertAm'),
+         public.dokumente_versionen_ts((p.daten_text::jsonb) ->> 'erstelltAm'),
+         public.dokumente_versionen_ts((p.daten_text::jsonb) ->> 'geaendertAm'),
          p.daten_text, p_version, v_lauf
     from _dok_plan p
    where p.haltegrund is null
@@ -386,10 +440,15 @@ begin
                               where p.haltegrund is null and p.id = e ->> 'id')) x;
   v_b_neu := octet_length(v_neu);
 
+  -- Le Papierkorb va déposer ces fiches (trg_93 : rien ne disparaît en
+  -- silence). On ne l'en empêche pas ; on lui DIT pourquoi, pour que la
+  -- corbeille ne se lise pas comme une suppression de 880 documents.
+  perform set_config('josan.papierkorb_grund', public.dokumente_archiv_grund() || ' (Lauf ' || v_lauf || ')', true);
   update public.app_state a
      set value = v_neu, version = p_version + 1, updated_at = now()
    where a.key = p_key and a.version = p_version
   returning a.version into v_ver;
+  perform set_config('josan.papierkorb_grund', '', true);
   if v_ver is null then return jsonb_build_object('ok', false, 'grund', 'kollision'); end if;
 
   update public.dokumente_auslagerung_laeufe
@@ -582,8 +641,8 @@ begin
      erstellt_am, geaendert_am, daten_text, kv_version, lauf)
   values (p_key, p.id, p.wurzel, (p.daten_text::jsonb) ->> 'vorgaenger', p.version,
           (p.daten_text::jsonb) ->> 'vorlage', (p.daten_text::jsonb) ->> 'akte', p.zustand,
-          public.kv_ts((p.daten_text::jsonb) ->> 'erstelltAm'),
-          public.kv_ts((p.daten_text::jsonb) ->> 'geaendertAm'),
+          public.dokumente_versionen_ts((p.daten_text::jsonb) ->> 'erstelltAm'),
+          public.dokumente_versionen_ts((p.daten_text::jsonb) ->> 'geaendertAm'),
           p.daten_text, p_version, 'automatisch')
   on conflict (key, id) do update
      set daten_text = excluded.daten_text, wurzel = excluded.wurzel,
@@ -599,11 +658,13 @@ begin
            where json_typeof(e) <> 'object' or coalesce(e ->> 'id', '') <> v_id) x;
 
   perform set_config('josan.dokumente_schrumpfen_erlaubt', 'ja', true);
+  perform set_config('josan.papierkorb_grund', public.dokumente_archiv_grund(), true);
   update public.app_state a
      set value = v_neu, version = p_version + 1, updated_at = now()
    where a.key = p_key and a.version = p_version
   returning a.version into v_ver;
   perform set_config('josan.dokumente_schrumpfen_erlaubt', '', true);
+  perform set_config('josan.papierkorb_grund', '', true);
   if v_ver is null then return jsonb_build_object('ok', false, 'grund', 'kollision'); end if;
 
   return jsonb_build_object('ok', true, 'id', v_id, 'wurzel', p.wurzel,

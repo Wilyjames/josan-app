@@ -148,6 +148,25 @@ describe("DOK-SCHLANK A · qui peut quitter la clé chaude", () => {
     expect(zaehler.geschrieben).toBe(0);   // lire une chaîne ne déplace RIEN
   });
 
+  it("⑦bis « Versionen anzeigen » : rien à ajouter ⇒ LA MÊME référence, sinon la chaîne entière", () => {
+    // Les écrans ne lisent pas `dokumentAblage.kette()` : ils calculent la
+    // chaîne sur le catalogue qu'ils ont en main (MaDokument.jsx,
+    // PhaseCSchirme.jsx). `ketteErgaenzt` est toute la décision du crochet.
+    const kv = [fiche("a-v71", { wurzel: "a", version: 71 })];
+    // Rien à ajouter : la MÊME référence. Pas une copie — les écrans passent
+    // cette chaîne à un `useEffect` qui fait sauter vers la version non
+    // dépassée ; un tableau neuf à chaque rendu relancerait le saut en boucle.
+    expect(A.ketteErgaenzt(kv, [])).toBe(kv);
+    expect(A.ketteErgaenzt(kv, null)).toBe(kv);
+    expect(A.ketteErgaenzt(kv, undefined)).toBe(kv);
+    // Prod : jusqu'à 71 versions sur une racine. 1 dans la clé, 70 sorties.
+    const archiv = Array.from({ length: 70 }, (_, i) => fiche(`a-v${i + 1}`, { wurzel: "a", version: i + 1 }));
+    const voll = A.ketteErgaenzt(kv, archiv);
+    expect(voll.length).toBe(71);
+    expect(voll.map((d) => d.version)).toEqual(Array.from({ length: 71 }, (_, i) => i + 1));
+    expect(new Set(voll.map((d) => d.id)).size).toBe(71);
+  });
+
   it("⑧ une porte absente ou en panne laisse la chaîne de la clé — elle ne jette pas", async () => {
     expect(await A.archivKette("k", { rpc: async () => { throw new Error("42883 function does not exist"); } })).toEqual([]);
     expect(await A.archivKette("k", { rpc: async () => ({ nichts: true }) })).toEqual([]);
