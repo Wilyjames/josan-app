@@ -885,7 +885,7 @@ export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()
 //  3) Urlaub-Verwaltung (§2.5) — cahier 25.07 : « Les jours de congé
 //  restants de l'année précédente doivent être automatiquement remis à
 //  zéro le 30 MARS de l'année suivante. »
-//  CORRECTION 04.08 : le code disait 31.03 — le Wortlaut fait foi (30.03),
+//  CORRECTION 04.08 (30.03), PUIS 27.10 (F3, Inhaber) : valable jusqu'au 31.03 inclus, zéro le 01.04 —
 //  et la remise à zéro est AUTOMATIQUE : le solde l'applique lui-même,
 //  personne n'a besoin d'aller corriger un compteur à la main.
 // ============================================================
@@ -965,7 +965,7 @@ export function urlaubRestAnzeige(konto, now = new Date(), standard = null, bele
  *  ANTÉRIEURE à celle qu'on affiche), et on n'en garde que `genommen`. Le
  *  reste — `jahr`, `uebertrag`, `genommenJahre`, `gebuchteAntraege` — vient du
  *  magasin, inchangé : un écran ne décide pas d'un passage d'année, il le
- *  montre. La mort du report au 30.03 continue donc de se juger sur l'année
+ *  montre. La mort du report (le 01.04) continue donc de se juger sur l'année
  *  ÉCRITE (`uebertragGueltig`), au plus prudent.
  *
  *  Idempotente par construction : une fois la reprise ÉCRITE, la poche de
@@ -1304,7 +1304,7 @@ export function jahreVonTagen(tage) {
  *
  *  Fonction PURE — rend `{ konto, uebernommen, vonJahr }` ; `uebernommen === 0`
  *  signifie « rien à reprendre », et `konto` est alors l'objet reçu, inchangé.
- *  L'`uebertrag` n'est pas touché ici : sa mort au 30.03 est une autre règle
+ *  L'`uebertrag` n'est pas touché ici : sa mort au 01.04 est une autre règle
  *  (`uebertragGueltig`), et le recalculer ici inventerait des jours. */
 export function jahresUebergang(konto, jahr) {
   const k = konto || {};
@@ -1326,9 +1326,9 @@ export function jahresUebergang(konto, jahr) {
   return { konto: { ...k, jahr: ziel, genommen, genommenJahre: poche }, uebernommen, vonJahr };
 }
 
-/** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.
- *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
- *  prend jusqu'au 29 inclus. */
+/** Date de remise à zéro du Übertrag pour un Jahr donné : LE 01.04.
+ *  Le report se prend jusqu'au 31.03 inclus (« gilt bis 31.03. ») ; le 01.04,
+ *  c'est zéro. (Audit 18-K5 : texte aligné sur la règle du 27.10, F3.) */
 export function uebertragVerfaelltAm(jahr) { return `${jahr}-04-01`; }   // 27.10.2026 (R3.2, F3, décision du propriétaire) : le report vaut JUSQU'AU 31.03 inclus — le 01.04, c'est zéro
 /** Le Übertrag est-il encore valable (jusqu'au 31.03 inclus du Jahr du compte) ? */
 export function uebertragGueltig(konto, now = new Date()) {

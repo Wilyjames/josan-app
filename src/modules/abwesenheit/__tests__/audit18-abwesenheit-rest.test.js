@@ -78,3 +78,60 @@ describe("18-M5 · le champ « Genommen » montre le registre à côté", () => 
     expect(zeile).toMatch(/abw-quelle|hint/);
   });
 });
+
+// ============================================================
+//  18-K4 · La déchéance du report (01.04) ne se bookait — marque et ligne de
+//          Verlauf — qu'à l'ouverture de l'écran « Urlaub ». Une sentinelle de
+//          la coquille Dispo la pose dès que le cache Verwaltung est lu
+//          (même requête TanStack que les autres écrans : aucune lecture de
+//          plus). Une année qu'un humain vient de démentir (marque vue puis
+//          retirée) n'est pas rebookée dans la session.
+// ============================================================
+describe("18-K4 · la déchéance du report se booke sans écran ouvert", () => {
+  it("la règle pure : après le 01.04, sans marque, jamais vue → booker", async () => {
+    const { verfallJetztBuchen } = await import("../../verwaltung/uebertragVerfall.js");
+    expect(verfallJetztBuchen({ jahr: 2027, heuteIso: "2027-03-31", marken: {}, gesehen: false })).toBe(false);
+    expect(verfallJetztBuchen({ jahr: 2027, heuteIso: "2027-04-01", marken: {}, gesehen: false })).toBe(true);
+    expect(verfallJetztBuchen({ jahr: 2027, heuteIso: "2027-04-02", marken: { 2027: "x" }, gesehen: true })).toBe(false);
+    // démentie dans la session : vue, puis retirée → on ne rebooke pas
+    expect(verfallJetztBuchen({ jahr: 2027, heuteIso: "2027-04-02", marken: {}, gesehen: true })).toBe(false);
+  });
+
+  it("les concernés : report > 0 et plus valable", async () => {
+    const { verfallBetroffene } = await import("../../verwaltung/uebertragVerfall.js");
+    const ma = [{ id: "a", name: "MA A" }, { id: "b", name: "MA B" }, { id: "c", name: "MA C" }];
+    const konten = { a: { uebertrag: 3, jahr: 2027 }, b: { uebertrag: 0, jahr: 2027 }, c: { uebertrag: 2, jahr: 2028 } };
+    expect(verfallBetroffene(ma, konten, new Date("2027-04-02T10:00:00"))).toEqual(["MA A (3)"]);
+  });
+
+  it("la sentinelle est montée dans la coquille, sur la ligne de celle des AU (lignes neutres)", () => {
+    expect(APP).toMatch(/<AbwesenheitWaechter [^\n]*\/><UebertragVerfallWaechter mitarbeiter=\{data\.stammdaten\.mitarbeiter\}\/>/);
+    expect(APP.split("\n")).toHaveLength(22521);
+  });
+});
+
+// ============================================================
+//  18-K5 · Le code dit « gilt bis 31.03. » (`uebertragVerfaelltAm` → 01.04),
+//          des commentaires disaient encore « 30 MARS ».
+// ============================================================
+describe("18-K5 · les commentaires disent la date de la règle", () => {
+  const LOGIC = lies("../../verwaltung/logic.js");
+  const REPO = lies("../../verwaltung/repository.js");
+  it("la doc de `uebertragVerfaelltAm` dit 01.04 / 31.03, plus « 30 MARS »", () => {
+    const i = LOGIC.indexOf("export function uebertragVerfaelltAm");
+    const doc = LOGIC.slice(LOGIC.lastIndexOf("/**", i), i);
+    expect(doc).not.toMatch(/30 MARS|30 mars|jusqu'au 29/);
+    expect(doc).toMatch(/01\.04/);
+    expect(doc).toMatch(/31\.03/);
+  });
+  it("aucune phrase « mort au 30.03 » ne survit dans la logique", () => {
+    expect(LOGIC).not.toMatch(/mort (du report )?au 30\.03/);
+  });
+  it("la porte `uebertragVerfallBuchen` documente le 01.04", () => {
+    const i = REPO.indexOf("async uebertragVerfallBuchen(");
+    expect(REPO.slice(i - 400, i)).toMatch(/remise à zéro du reliquat au 01\.04/);
+  });
+  it("le commentaire du n°132 dans App.jsx cite la règle actuelle", () => {
+    expect(APP).toMatch(/uebertragGueltig → now < `\$\{jahr\}-04-01T00:00:00`/);
+  });
+});

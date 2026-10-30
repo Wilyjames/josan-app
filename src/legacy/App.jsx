@@ -401,7 +401,7 @@ const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"
 // dans la porte : elle relit l'état des absences JUSTE AVANT d'écrire.
 // L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
 import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto } from "../modules/abwesenheit/wirkung.js";
-import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
+import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx"; import UebertragVerfallWaechter from "../modules/verwaltung/components/UebertragVerfallWaechter.jsx";   // Audit 18-K4
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; import { uhrzeitAenderungNotif } from "../modules/notifications/uhrzeitGlocke.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
@@ -5565,7 +5565,7 @@ function Dispo(props){
           {/* Sentinelle de l AU manquante (n°112) : l app promet « Die AU
               kannst du auch spaeter nachreichen » — et personne ne la
               reclamait. 3 / 7 / 14 jours, ids deterministes PORTANT le role. */}
-          <AbwesenheitWaechter antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/>
+          <AbwesenheitWaechter antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/>
           {/* 01.10.2026 · Wortlaut 322 : la Pruefung de l Unterkunft tourne toute
               seule, en arriere-plan ; elle inscrit des candidats, n engage rien. */}
           <UnterkunftWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} baustellenAdr={(data.stammdaten && data.stammdaten.baustellenAdr) || null}/>
@@ -21358,12 +21358,12 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
               Cette ligne annonçait « verfällt 31.03 » ; la note quatre lignes
               plus bas dit « verfällt am 30.03 ». La logique, elle, ne connaît
               qu'une date :
-                  uebertragGueltig → now < `${jahr}-03-30T00:00:00`
-              Le report expire donc le 30 mars AU MATIN. Un Mitarbeiter qui lit
-              « 31.03 » sur SON écran peut poser un jour le 30 en croyant son
-              report encore valable, et découvrir qu'il a été décompté de son
-              droit courant. Sur un solde de congés, un jour d'écart est un
-              litige, pas une coquille.
+                  uebertragGueltig → now < `${jahr}-04-01T00:00:00` (27.10, F3)
+              Le report vaut donc jusqu'au 31.03 inclus (Audit 18-K5) — et la
+              ligne ci-dessous dit « gilt bis 31.03. », la même date. (Le 14.08,
+              la règle tombait encore au 30.03 : l'écran et la logique ne
+              disaient pas le même jour. Sur un solde de congés, un jour d'écart
+              est un litige, pas une coquille.)
               Le code le savait — le commentaire du §7165 note déjà : « le
               Verfall tombait au 31.03, le Cahier dit le 30.03 ». La logique a
               été corrigée, l'affichage du Mitarbeiter ne l'a pas suivi.

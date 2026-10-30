@@ -2503,7 +2503,7 @@ const kv = {
     return { entfernt: true, vorher: alt, dateiEntfernt: !!(datei && datei.datei) };
   },
 
-  /** Bloc 10 : la remise à zéro du reliquat au 30.03 est DERIVÉE à la
+  /** Bloc 10 : la remise à zéro du reliquat au 01.04 est DERIVÉE à la
    *  lecture (urlaubRest — idempotente par construction, jamais exécutée
    *  deux fois). ICI on la DOCUMENTE : une seule trace par année, marque
    *  anti-double dans le magasin. */
@@ -2525,13 +2525,13 @@ const kv = {
   //  MESURÉ : `uebertragVerfallBuchen` pose `uebertragVerfallGebucht[jahr]` et
   //  sort au premier `if (marken[j]) return { schonGebucht: true }` — la marque
   //  est donc DÉFINITIVE. Posée sur la mauvaise année (ou par un système dont
-  //  l'horloge avait un jour d'avance sur le 30.03), elle dit à toute la maison
+  //  l'horloge avait un jour d'avance sur le 01.04), elle dit à toute la maison
   //  que le reliquat de l'an passé est perdu, et personne ne peut la démentir :
   //  ce sont des JOURS DE CONGÉ, donc de l'argent, sur tous les comptes à la
   //  fois. La marque se retire donc, nommément, par un rôle habilité, avec un
   //  motif ; l'annulation ne s'efface pas non plus — la trace garde les deux.
   //  Le verrou du mois porte sur MARS de l'année suivante, le mois où la
-  //  déchéance a été bookée (30.03) et dont la paie a pu déjà en tenir compte.
+  //  déchéance a été arrêtée (31.03) et dont la paie a pu déjà en tenir compte.
   // ------------------------------------------------------------
   async uebertragVerfallAufheben({ jahr, grund, akteur, drole } = {}) {
     rueckwegRolleWache(drole);
