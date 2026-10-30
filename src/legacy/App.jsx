@@ -435,7 +435,7 @@ import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository } from "../modules/chat/repository.js"; import { dispoIch, wocheZuKonvId } from "../modules/chat/logic.js";
 import { seedeDemoDateien } from "../modules/dateien/repository.js";
-import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; import FahrzeugProtokollSheet from "../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
+import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.jsx"; import FahrzeugProtokollSheet from "../modules/fuhrpark/components/FahrzeugProtokollSheet.jsx"; import { useFuhrpark, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/hooks.js"; import { fuehrerscheinStatus, meinFahrzeug, meineFahrzeugProtokolle, maTuevChip, maAdacText } from "../modules/fuhrpark/logic.js"; import { fuhrparkRepository } from "../modules/fuhrpark/repository.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
 // 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
@@ -20371,7 +20371,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
     // L'homme qui signale une panne doit relire la voiture ENTIÈRE avant de
     // l'envoyer — c'est le seul endroit où elle lui est renommée.
     const a=await frage({titel:tt("Panne melden"),gefahr:false,
-      text:`${fz.kennzeichen||""}${fz.name?" · "+fz.name:""}`.trim()||undefined,
+      text:`${fz.kennzeichen||""}${fz.name?" · "+fz.name:""}`.trim()||undefined,details:maAdacText(fz,dateLabel)||undefined, /* Audit 09-M6 (30.10.2026) : die ADAC-Nummer genau dann, wenn er sie braucht */
       eingabe:{label:"Was ist kaputt / was ist passiert? (Pflicht — der Fuhrpark schätzt danach die Reparaturkosten)",pflicht:true,mehrzeilig:true},
       okLabel:tt("Melden")});
     if(!a.ok)return;
@@ -20435,7 +20435,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
           <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
         :meins?<div className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🚗 {meins.kennzeichen}{meins.name?` · ${meins.name}`:""}</b>
-          <span className="grow"/><span className="kf-chip blau">{tt("bei mir")}</span></div>
+          <span className="grow"/><span className="kf-chip blau">{tt("bei mir")}</span>{(c=>c&&<span className={"kf-chip "+c.farbe} data-anker="ma-fz-tuev">{tt(c.text)} {dateLabel(c.datum)}</span>)(maTuevChip(meins))}</div>{maAdacText(meins,dateLabel)&&<div className="hint" data-anker="ma-fz-adac" style={{marginTop:4}}>{maAdacText(meins,dateLabel)}</div>}{/* Audit 09-M2 / 09-M6 (30.10.2026) : sein TÜV und sein ADAC auf SEINER Karte */}
         <div className="kf-lt-akt" style={{flexWrap:"wrap",gap:6,marginTop:6}}>
           <button className="btn-ghost sm" {...gesperrt} onClick={()=>{if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");setSheetFz(meins);}}>📝 {tt("Rückgabe / Protokoll")}</button>
           <button className="btn-ghost sm" {...gesperrt} onClick={()=>panneMelden(meins)}>⚠ {tt("Panne melden")}</button>
