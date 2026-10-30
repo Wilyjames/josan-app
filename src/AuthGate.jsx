@@ -587,8 +587,8 @@ export default function AuthGate() {
     // du profil (avant : après elle, un aller-retour de plus avant le menu, banc
     // scripts/r33/boot-bank). Même requête, même usage : best-effort, attendue
     // plus bas à sa place d'avant ; un rejet n'est jamais orphelin.
-    const drolesLesung = supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle().then((r) => r, () => null);
-    supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle()
+    const breit = supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv,droles").eq("id", session.user.id).maybeSingle(); const altBasis = (r) => !!(r && r.error && (/^(42703|PGRST204)$/.test(String(r.error.code || "")) || /droles/.test(String(r.error.message || "")))); const drolesLesung = breit.then((r) => (altBasis(r) ? supabase.from("profiles").select("droles").eq("id", session.user.id).maybeSingle().then((x) => x, () => null) : r), () => null);   // K4-WELLE 30.10 (Audit 34 Nr. 6) : EINE Lesung für Profil UND droles (vorher zwei in derselben Welle) ; Basis ohne Spalte → die zwei Lesungen von vorher
+    breit.then((r) => (altBasis(r) ? supabase.from("profiles").select("role,drole,mitarbeiter_id,email,aktiv").eq("id", session.user.id).maybeSingle() : (r && r.data && typeof r.data === "object" ? { ...r, data: Object.fromEntries(Object.entries(r.data).filter(([k]) => k !== "droles")) } : r)))
       .then(async ({ data, error, status }) => {
         if (cancel) return;
         // n°339 — BALAYAGE DE FAMILLE, mesuré à l'écran le 22.08 : un 401 sur

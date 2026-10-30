@@ -28,7 +28,7 @@
 //  avant. Une réponse n'est jamais rendue à un autre compte que celui qui l'a
 //  lue. Bank : src/__tests__/k3boot/k3-koepfe-stand-ohne-version.test.js
 // ============================================================
-import { aufSchreiben, sKopf, kontoAktuell } from "../storage.js";
+import { aufSchreiben, sKopf, kontoAktuell, aufFicheGeschrieben } from "../storage.js";
 
 export const KOPF_STAND_RPC = "dokumente_koepfe_stand_lesen";
 const DOKUMENTE_KEY = "state:dokumente";   // = ablage.js (sans import : ablage → serverZaehler → ici)
@@ -37,6 +37,8 @@ let tuerFehlt = false;
 let laufend = null;     // promesse en vol
 let letzter = null;     // { version, data, am, konto }
 let horcht = false;
+let geflickt = null;   // K4-WELLE : le `letzter` recousu après NOTRE fiche — la notification d'écriture qui suit ne l'efface pas
+let kopfRegel = null;  // `dokumentKopf` (koepfe.js, posée par lui : pas d'import, koepfe → ici)
 
 const standardRpc = async (name) => (await import("../../supabase.js")).supabase.rpc(name);
 const gueltig = (d) => !!d && typeof d === "object" && Object.prototype.hasOwnProperty.call(d, "liste")
@@ -44,7 +46,8 @@ const gueltig = (d) => !!d && typeof d === "object" && Object.prototype.hasOwnPr
 
 function horchen() {
   if (horcht) return; horcht = true;
-  try { aufSchreiben((key) => { if (key === DOKUMENTE_KEY) { letzter = null; laufend = null; } }); } catch { /* hors navigateur */ }
+  try { aufSchreiben((key) => { if (key === DOKUMENTE_KEY) { const schonen = !!geflickt && letzter === geflickt; geflickt = null; laufend = null; if (!schonen) letzter = null; } }); } catch { /* hors navigateur */ }
+  try { aufFicheGeschrieben(ficheEinnaehen); } catch { /* hors navigateur */ }
 }
 
 async function holen(rpc, konto) {
@@ -84,9 +87,65 @@ async function unveraendert(alt) {
   const k = await sKopf(DOKUMENTE_KEY);
   if (letzter !== alt) return false;   // une écriture locale l'a effacée pendant la question
   if (!k || !k.da || k.v == null || k.v !== alt.version) return false;
+  if (alt.amOffen) { alt.amOffen = false; alt.data = { ...alt.data, am: k.am == null ? null : k.am }; return true; }   // K4-WELLE : recousu après notre fiche — l'heure de la ligne est apprise au premier regard, comparée aux suivants
   const am = alt.data && alt.data.am;
   return am == null || k.am == null ? am == null && k.am == null : zeit(am) === zeit(k.am);
 }
 
+// ============================================================
+//  K4-GPT-PERF-WELLE · 30.10.2026 (Koordinator #43 6517876057, Audit 33 H2) —
+//  APRÈS NOTRE FICHE, LA TÊTE SE RECOUD ICI ; LE STAND NE REDESCEND PAS.
+//
+//  Staging : 3,88 Mo du stand ENTIER après chaque écriture de state:dokumente
+//  (master, chefin, teamleiter, lnb, qm : les têtes du menu sont montées).
+//  Quand l'écriture est la NÔTRE et passe par `dokument_setzen` (une fiche),
+//  le client sait tout ce que trg_97 calcule : la fiche, la version d'avant,
+//  celle d'après. Si la version d'après vaut exactement celle d'avant + 1
+//  (personne entre deux) et que le stand gardé est celui de la version d'avant,
+//  la tête de la fiche est remplacée (ou ajoutée) avec la MÊME règle
+//  (`dokumentKopf`, `dokument_offene_pflicht` mot pour mot) ; le lecteur suivant
+//  ne demande que la tête de la ligne (`sKopf`, quelques octets). Sinon (cas
+//  « fiche », autre compte, id doublé, règle absente) : rien, et la lecture
+//  entière comme avant. Aucune migration.
+//  Bank : src/__tests__/k4-welle/k4-welle-koepfe-delta.test.js
+// ============================================================
+/** Posée par koepfe.js (la règle de tête de 20261030350100). */
+export function kopfRegelSetzen(fn) { kopfRegel = typeof fn === "function" ? fn : null; }
+
+// public.dokument_offene_pflicht (20261030240000), mot pour mot ; btrim n'ôte que les espaces
+const sqlTrim = (s) => s.replace(/^ +| +$/g, "");
+const sqlText = (v) => (v == null ? "" : typeof v === "string" ? v : JSON.stringify(v));
+const istObjekt = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+function pflichtWahr(p) {
+  if (typeof p === "boolean") return p;
+  if (typeof p === "string") return p !== "";
+  if (typeof p === "number") return p !== 0;
+  return !!p && typeof p === "object";
+}
+export function kopfPflichtOffen(d) {
+  if (!istObjekt(d) || !Array.isArray(d.zuErgaenzen)) return false;
+  return d.zuErgaenzen.some((x) => istObjekt(x)
+    && (sqlTrim(sqlText(x.feld)) !== "" || sqlTrim(sqlText(x.label)) !== "")
+    && pflichtWahr(x.pflicht)
+    && !(istObjekt(x.quittung) && sqlTrim(sqlText(x.quittung.motiv)) !== ""));
+}
+
+function ficheEinnaehen({ key, dok, vor, nach, konto } = {}) {
+  if (key !== DOKUMENTE_KEY || !kopfRegel || !letzter || !istObjekt(dok) || typeof dok.id !== "string") return;
+  if (letzter.konto !== konto || vor == null || letzter.version !== vor || nach !== vor + 1) return;
+  const alt = letzter.data && letzter.data.liste;
+  if (!Array.isArray(alt) || !Number.isInteger(letzter.data.n)) return;
+  const treffer = [];
+  alt.forEach((e, i) => { if (istObjekt(e) && e.id != null && String(e.id) === dok.id) treffer.push(i); });
+  if (treffer.length > 1) return;   // id doublé : le serveur recalcule tout, nous aussi
+  const kopf = kopfRegel(dok);
+  const neuFlag = kopfPflichtOffen(dok);
+  const liste = alt.slice();
+  let n = letzter.data.n + (neuFlag ? 1 : 0);
+  if (treffer.length) { if (kopfPflichtOffen(alt[treffer[0]])) n -= 1; liste[treffer[0]] = kopf; } else liste.push(kopf);
+  letzter = { version: nach, data: { ...letzter.data, liste, n, version: nach, am: null }, am: Date.now(), konto, amOffen: true };
+  geflickt = letzter;
+}
+
 /** Pour les bancs. */
-export function _kopfStandVergessen() { tuerFehlt = false; laufend = null; letzter = null; }
+export function _kopfStandVergessen() { tuerFehlt = false; laufend = null; letzter = null; geflickt = null; }

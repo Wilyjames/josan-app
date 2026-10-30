@@ -29,14 +29,14 @@ import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { laeuftAbListe } from "./logic.js";
 
 const BUERO = { art: "dispo", drole: "verwaltung" };
-const istAblauf = (id) => id.startsWith("dok-ablauf:") || id.startsWith("dok-ablauf-ma:");
+const istAblauf = (id) => id.startsWith("dok-ablauf:") || id.startsWith("dok-ablauf-ma:"); const ABLAUF_TYPEN = ["dokument_ablauf"];   // K4-WELLE 30.10 (Audit 29 M) : nur dieser Typ trägt dok-ablauf-Ids — der Server (glocke_meldungen) filtert, statt alle Glocken des Hauses zu liefern
 
 /** Les ids déjà posés : chez le bureau (`schonDa`) et chez chaque porteur
  *  (`maSchonDa`), en UNE lecture. Même règle de livraison que `list(who)`. */
 export async function ablaufBestandLesen(maIds) {
   let alle = [];
   let fehler = false;
-  try { alle = ((await notificationsRepository.meldungenVomTyp()) || []).filter((m) => m && istAblauf(String(m.id || ""))); }
+  try { alle = ((await notificationsRepository.meldungenVomTyp(ABLAUF_TYPEN)) || []).filter((m) => m && istAblauf(String(m.id || ""))); }
   catch (e) { fehler = true; console.warn("[verwaltung] Ablauf-Meldungen lesen", e); }
   const schonDa = new Set(alle.filter((m) => wirdGeliefert(m, BUERO)).map((m) => String(m.id)));
   const maSchonDa = new Map();
