@@ -1815,7 +1815,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   // ============================================================
   // `undefined` tant que la lecture n'a pas eu lieu : la file dira « nicht
   // gemessen », jamais zéro.
-  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const nkQ = useQuery({ meta: { lesefehler: "Nichtkonformitäten" }, queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
   const nkOffen = useMemo(
     () => (nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() })),
     [nkQ.data]);

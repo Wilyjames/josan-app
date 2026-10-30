@@ -21,7 +21,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { QuellenFehler } from "../../components/LeseFehler.jsx";
 import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
 import { darfSchreiben, schreibRollen } from "../../lib/roles.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js";
@@ -1040,7 +1040,11 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
       data-anker="phasec.voile"
       onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
-      <div className="phc-panel" data-anker="phasec.panel">{inhalt}</div>
+      <div className="phc-panel" data-anker="phasec.panel">
+        {/* K1-FEHLERTEXTE-2 (G6) : « pas encore lu » attendait sinon pour toujours — die gefallene Quelle wird genannt. */}
+        <QuellenFehler quellen={[["Dokumente", dokQ.isError, dokQ.refetch], ["Projekte", projekteQ.isError, projekteQ.refetch],
+          ["Akten", aktenQ.isError, aktenQ.refetch], ["Akten-Zähler", diensteQ.isError, diensteQ.refetch]]} />
+        {inhalt}</div>
     </div>
   );
 }

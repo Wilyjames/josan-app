@@ -15,7 +15,7 @@ import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftTex
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js";
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
@@ -340,7 +340,7 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
   //  Un chantier absent de l'agregat reste compte comme manquant : un agregat
   //  partiel ne se fait pas passer pour un agregat complet.
   // ============================================================
-  const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const fkQ = useFirmenQuellen();
+  const lkQ = useQuery({ meta: { lesefehler: "Lohnkosten" }, queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const fkQ = useFirmenQuellen();
 
   const fertigOhne = useMemo(() => {
     return mitLohnAgregat(roh, lkQ.data);   // 27.10.2026 · Smoke R3 : la même règle sert le Cockpit (firmenkosten.js)
@@ -912,7 +912,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
 //  miroir exact des Rechnungen (l'invariant n°97 ne bouge pas).
 // ============================================================
 function NachtragErloesStreifen() {
-  const q = useQuery({ queryKey: [...PROJEKTE_QK, "erloes"], queryFn: async () => ({
+  const q = useQuery({ meta: { lesefehler: "Nachträge" }, queryKey: [...PROJEKTE_QK, "erloes"], queryFn: async () => ({
     projekte: await projekteRepository.liste(),
     nachtraege: await projekteRepository.nachtraege(),
   }) });
@@ -2072,6 +2072,13 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
           </div>
         </div>
       </section>
+    </div>
+  );
+  // K1-FEHLERTEXTE-2 (G6) : die Kosten nicht gelesen — kein Gewinn ohne Kosten, sondern « nicht geladen » + « Erneut laden ».
+  if (st.fehler) return (
+    <div className="kf-lt stk">
+      <LeseFehlerHinweis fehler onErneut={st.erneut}
+        text={tt("Die Kosten der Statistik konnten nicht geladen werden — ohne sie wären Gewinn und Marge falsch.")} />
     </div>
   );
 

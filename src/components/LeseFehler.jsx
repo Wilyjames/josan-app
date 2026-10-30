@@ -38,3 +38,14 @@ export function LeerOderFehler({ quelle = null, fehler = false, onErneut = null,
   if (f || fehler) return <LeseFehlerHinweis quelle={quelle} fehler={!!fehler} onErneut={onErneut} className={className} />;
   return <div className={className}>{children}</div>;
 }
+
+/** K1-FEHLERTEXTE-2 (30.10) — MEHRERE QUELLEN EINER ANSICHT. Je Quelle
+ *  `[Name, isError, refetch]` ; fällt eine, nennt der Hinweis sie beim Namen,
+ *  « Erneut laden » holt die gefallenen neu. Sonst rechnet die Ansicht ohne sie
+ *  (ein Lohn ohne Abwesenheiten, ein Dossier ohne Klärungen …) und sagt nichts. */
+export function QuellenFehler({ quellen = [], className = "hint", text = null }) {
+  const fehlt = quellen.filter((x) => x && x[1]);
+  if (!fehlt.length) return null;
+  return <LeseFehlerHinweis fehler className={className} onErneut={() => Promise.all(fehlt.map((x) => (typeof x[2] === "function" ? x[2]() : null)))}
+    text={`${tt("Nicht geladen")}: ${fehlt.map((x) => tt(x[0])).join(", ")} — ${text || tt("die Anzeige ist unvollständig.")}`} />;
+}

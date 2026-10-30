@@ -10,7 +10,7 @@
 import { useEffect, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { QuellenFehler } from "../../../components/LeseFehler.jsx";
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
@@ -346,6 +346,9 @@ export default function WirtschaftCockpit({ ctx }) {
 
   return (
     <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>
+      {/* K1-FEHLERTEXTE-2 (G6) : ohne Entscheidungen, Regeln oder Projekte rechnet das Cockpit mit dem Standard — es sagt es. */}
+      <QuellenFehler quellen={[["Entscheidungen", qE.isError, qE.refetch], ["Wirtschaftsregeln", qR.isError, qR.refetch],
+        ["Projekte", qPj.isError, qPj.refetch]]} />
       {/* ---------- §P : les alertes, d'abord ---------- */}
       {(alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">

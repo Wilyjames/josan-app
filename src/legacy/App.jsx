@@ -4300,7 +4300,7 @@ function Dispo(props){
   //  tant qu'il n'a pas lu, et c'est `null` qu'il faut passer — une liste
   //  vide dirait « on a regardé, il n'y a aucune Klärung », ce qui est le
   //  n°450 à l'échelle d'une case.
-  const zbKlaerQ=useQuery({queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
+  const zbKlaerQ=useQuery({meta:{lesefehler:"Klärungen"},queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
   const zbKlaerungen=zbKlaerQ.data===undefined?null:(zbKlaerQ.data||[]);
   const zbKlaerungOeffnen=(ref)=>{
     const nom=(ref&&clean(ref.name))||"";
@@ -4380,7 +4380,7 @@ function Dispo(props){
   //  aurait peint un menu calme sur une lecture qui n'a pas eu lieu, et
   //  c'est exactement le n°450.
   // ============================================================
-  const dokBadgeQ=useQuery({queryKey:["dokumente","zaehler","offenePflicht"],queryFn:()=>dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht",(d)=>offenePflicht(d).length>0)});   // W2 P05 (26.10.2026) : un NOMBRE, retenu par empreinte du catalogue (ablage.js) — plus les 604 fiches à chaque invalidation
+  const dokBadgeQ=useQuery({meta:{lesefehler:"Dokument-Zähler"},queryKey:["dokumente","zaehler","offenePflicht"],queryFn:()=>dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht",(d)=>offenePflicht(d).length>0)});   // W2 P05 (26.10.2026) : un NOMBRE, retenu par empreinte du catalogue (ablage.js) — plus les 604 fiches à chaque invalidation
   const dokOffen=dokBadgeQ.data===undefined?undefined
     :dokBadgeQ.data;
   const kundenOffen=(()=>{
@@ -4431,11 +4431,11 @@ function Dispo(props){
   // (Lohn) se branche depuis l'écran du Lohn, qui seul tient sa Prüfung.
   const fzVorschau=useFuhrparkVorschauQuellen(data?data.weeks:null,(data&&data.stammdaten&&Array.isArray(data.stammdaten.mitarbeiter))?data.stammdaten.mitarbeiter:null);
   const matVorschau=useMaterialVorschauQuellen(data?data.weeks:null);
-  const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
+  const ukMenueQ=useQuery({meta:{lesefehler:"Unterkünfte"},queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   // 02.10.2026 · SMART v1 §5 — les covoiturages confirmés, la MÊME clé que les
   // trois autres lecteurs de la coque : un seul cache, une seule vérité.
-  const fgMenueQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
-  const ltMenueQ=useQuery({queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
+  const fgMenueQ=useQuery({meta:{lesefehler:"Fahrgemeinschaften"},queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
+  const ltMenueQ=useQuery({meta:{lesefehler:"Tank-Leitstand"},queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
   // `useLeitstand` rend `q.data || {anfragen:[]}` : ce repli transforme une
   // liste NON LUE en zéro mesuré. On lit donc le succès de la requête.
   const anfragenMenue=ltMenueQ.isSuccess&&ltMenueQ.data?ltMenueQ.data.anfragen:undefined;
@@ -4490,7 +4490,7 @@ function Dispo(props){
   const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
   const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenBaustellen});
   const vwSchale=useVerwaltung();
-  const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});
+  const fzSchaleQ=useQuery({meta:{lesefehler:"Fuhrpark"},queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});
   const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
       baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
@@ -4596,7 +4596,7 @@ function Dispo(props){
   // Le bilan : les photos de la file, les décisions nommées (registre de la
   // Koordination, déjà lu par la coque), les reports, le journal.
   const bilanzW=useBilanzWochen({aktiv:bilanzSichtbar});
-  const verlaufBilanzQ=useQuery({queryKey:["eventlog","bilanz"],enabled:bilanzSichtbar,queryFn:()=>verlaufListe()});
+  const verlaufBilanzQ=useQuery({meta:{lesefehler:"Verlauf-Bilanz"},queryKey:["eventlog","bilanz"],enabled:bilanzSichtbar,queryFn:()=>verlaufListe()});
   const bilanzAkten=koSchale.gelesen?(koSchale.entscheidungen||[]):null;
   const bilanzFile=useMemo(()=>bilanzSichtbar?entscheidungenAlle({...menueWelt,...(bilanzAkten?{akten:bilanzAkten}:{})}):null,
     [bilanzSichtbar,menueWelt,bilanzAkten]);
@@ -4917,10 +4917,10 @@ function Dispo(props){
       .finally(()=>{dossierAbgleichLaeuft.current=false;});
   },[smartDossiers.liste,menueWelt,drole,dossierWoche]);
   // La chaîne du fait : lue seulement quand un dossier est ouvert.
-  const dossierKettenQ=useQuery({queryKey:["ketten","dossier-liste"],queryFn:()=>kettenRepository.liste(),enabled:!!dossierAkte});
+  const dossierKettenQ=useQuery({meta:{lesefehler:"Ketten"},queryKey:["ketten","dossier-liste"],queryFn:()=>kettenRepository.liste(),enabled:!!dossierAkte});
   const dossierKette=useMemo(()=>dossierAkte&&dossierKettenQ.isSuccess?ketteFuerFakt(dossierKettenQ.data,dossierAkte.fakt):null,
     [dossierAkte,dossierKettenQ.isSuccess,dossierKettenQ.data]);
-  const dossierKetteStandQ=useQuery({queryKey:["ketten","dossier-stand",dossierKette?dossierKette.id:""],
+  const dossierKetteStandQ=useQuery({meta:{lesefehler:"Ketten-Stand"},queryKey:["ketten","dossier-stand",dossierKette?dossierKette.id:""],
     queryFn:()=>kettenRepository.dossierStand({ketteId:dossierKette.id}),enabled:!!dossierKette});
   const dossierKetten=!dossierAkte||!dossierKettenQ.isSuccess?null
     :!dossierKette?{kette:null}:(dossierKetteStandQ.isSuccess?dossierKetteStandQ.data:null);
@@ -7248,7 +7248,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // seule lecture, pas une seconde source de vérité dans le monolithe. Si la
   // requête échoue, la liste reste vide et le terme retombe sur la fiche —
   // le doute ne fait pas taire l'infobulle.
-  const ukVertragQ=useQuery({queryKey:["unterkunft","vertraege"],queryFn:()=>unterkunftVertragRepository.liste()});
+  const ukVertragQ=useQuery({meta:{lesefehler:"Unterkunft-Verträge"},queryKey:["unterkunft","vertraege"],queryFn:()=>unterkunftVertragRepository.liste()});
   const ukVertraege=ukVertragQ.data||[];
   // REVUE 08.08 (§3.1) : sans les Zuordnungen, « places libres » compterait
   // les lits promis à une autre Baustelle — on proposerait une solution qui
@@ -7259,20 +7259,20 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // `planungsDistanz` repondait toujours « Entfernung nicht berechnet » — et
   // le motif avait l'air d'un manque de donnees alors que c'etait un manque
   // de MAGASIN. Six unites inertes pour un champ qui n'existait pas.
-  const distQ=useQuery({queryKey:DISTANZ_QK,queryFn:()=>distanzRepository.lesen()});
+  const distQ=useQuery({meta:{lesefehler:"Distanzen"},queryKey:DISTANZ_QK,queryFn:()=>distanzRepository.lesen()});
   const distanzMatrix=distQ.data||{};
   // U7.4 · L'HISTORIQUE DES BAREMES. Je passais `baremAnzeige([])` — une liste
   // vide EN DUR, faute d'endroit ou la ranger. Le bandeau disait donc vrai,
   // mais une verite qui ne pouvait jamais changer : c'est une autre facon de
   // ne rien dire.
-  const baremQ=useQuery({queryKey:BAREM_QK,queryFn:()=>baremRepository.lesen()});
+  const baremQ=useQuery({meta:{lesefehler:"Bareme"},queryKey:BAREM_QK,queryFn:()=>baremRepository.lesen()});
   const baremHistorie=baremQ.data||[];
   // U3.4 · LES REPONSES. Seul le FIL est persiste — la detection se recalcule
   // depuis les faits a chaque affichage. Ce qui doit survivre, c'est ce que
   // des humains ont dit : une reponse ne se recalcule pas.
-  const faedenQ=useQuery({queryKey:FAELLE_QK,queryFn:()=>faelleRepository.lesen()});
+  const faedenQ=useQuery({meta:{lesefehler:"Fälle"},queryKey:FAELLE_QK,queryFn:()=>faelleRepository.lesen()});
   const faelleFaeden=faedenQ.data||{};
-  const ukZuordQ=useQuery({queryKey:["unterkunft","zuordnungen"],
+  const ukZuordQ=useQuery({meta:{lesefehler:"Unterkunft-Zuordnungen"},queryKey:["unterkunft","zuordnungen"],
     queryFn:()=>unterkunftZuordnungRepository.liste()});
   const ukZuordnungen=ukZuordQ.data||[];
 
@@ -7428,7 +7428,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   };
   // Konzept 07.08 §7 : la 🏠 a QUATRE états — vorhanden · fehlt · Prüfung ·
   // nicht notwendig. Le seuil de « loin » vient des Regeln réglables.
-  const ukRegelnQ=useQuery({queryKey:["unterkunft","regeln"],queryFn:()=>unterkunftRegelnRepository.lesen()});
+  const ukRegelnQ=useQuery({meta:{lesefehler:"Unterkunft-Regeln"},queryKey:["unterkunft","regeln"],queryFn:()=>unterkunftRegelnRepository.lesen()});
   const ukRegeln=ukRegelnQ.data||REGELN_STANDARD;
   // Wortlaut 273 ③ (« le planning prévient, sans bloquer ») et concept du
   // 30.09 §9 (« Le Wochenplan affiche un indicateur simple »). Les demandes de
@@ -7436,8 +7436,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // mêmes portes que l'onglet Entscheidung, la distance par la matrice déjà
   // lue plus haut (seulement relevée : une distance devinée ne juge pas).
   // Un cache par rendu des données : un homme, une Baustelle, un jour.
-  const ukTankQ=useQuery({queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
-  const ukEntRegelnQ=useQuery({queryKey:["unterkunft","entscheidung-regeln"],queryFn:()=>unterkunftEntscheidungRegelnRepository.lesen()});
+  const ukTankQ=useQuery({meta:{lesefehler:"Tank-Leitstand"},queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
+  const ukEntRegelnQ=useQuery({meta:{lesefehler:"Unterkunft-Entscheidungsregeln"},queryKey:["unterkunft","entscheidung-regeln"],queryFn:()=>unterkunftEntscheidungRegelnRepository.lesen()});
   const ukTankCache=useMemo(()=>new Map(),[data.weeks,ukTankQ.data,ukEntRegelnQ.data,distQ.data,data.stammdaten,ukQ.data]);
   const tankSignalVon=(nmw,bName,bAdr,tagIso)=>{
     if(!nmw||!bName||!tagIso||!ukTankQ.isSuccess||!ukEntRegelnQ.isSuccess)return null;
@@ -7494,13 +7494,13 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const hausStufeVon=(nmw,uh,bAdr,bName)=>{
     if(uh)return unterkunftPasstZuBaustelle(uh.unterkunft,bName)?"vorhanden":"andere_baustelle";
     return ukPlanStufe({stufe:maHausStatus({maStart:startVon(nmw),baustellenAdr:bAdr,regeln:ukRegeln}).stufe,uh,berechtigt:elBerechtigt({marken:elMarken,dossiers:ukDossiers,maRef:nmw,baustelle:bName})}); /* SIM5 t9 24.10 · Wilfrid : « son cocher PRIME sur la détection automatique … la détection automatique n'arrive sur le planning que si elle a été freigegeben par l'Unterkunftmanager ». LA RÈGLE DU BESOIN NE CHANGE PAS — `maHausStatus` reste l'autorité unique ; `ukPlanStufe` (elPrime.js) dit seulement si le PLAN en parle, et les trois compteurs du plan suivent par `hausStufeSeau` sans qu'une ligne d'écran change. */
-  };const ukElMarkenQ=useQuery({queryKey:UK_EL_MARKE_QK,queryFn:()=>unterkunftElMarkeRepository.liste()});const elMarken=ukElMarkenQ.data||[];const ukElDossierQ=useQuery({queryKey:["unterkunft","entscheidungen"],queryFn:()=>unterkunftEntscheidungRepository.liste()});const ukDossiers=ukElDossierQ.data||[]; /* SIM5 t9 : les DEUX sources que la règle lit — la case de l'Einsatzleiter et les dossiers (la Freigabe du manager se LIT du dossier, elle ne se stocke pas deux fois). Clef de la maison pour les décisions, comme UnterkunftBereich. */
+  };const ukElMarkenQ=useQuery({meta:{lesefehler:"Unterkunft-EL-Marken"},queryKey:UK_EL_MARKE_QK,queryFn:()=>unterkunftElMarkeRepository.liste()});const elMarken=ukElMarkenQ.data||[];const ukElDossierQ=useQuery({meta:{lesefehler:"Unterkunft-Entscheidungen"},queryKey:["unterkunft","entscheidungen"],queryFn:()=>unterkunftEntscheidungRepository.liste()});const ukDossiers=ukElDossierQ.data||[]; /* SIM5 t9 : les DEUX sources que la règle lit — la case de l'Einsatzleiter et les dossiers (la Freigabe du manager se LIT du dossier, elle ne se stocke pas deux fois). Clef de la maison pour les décisions, comme UnterkunftBereich. */
   // Konzept FG 07.08 §20 : l'indicateur Fahrgemeinschaft par Mitarbeiter —
   // Fahrer / Mitfahrer / Problem — depuis les FG VALIDÉES, jamais un statut
   // de Schicht.
   const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
   const fgListe=fgQ.data||[];
-  const fgVorQ=useQuery({queryKey:["fahrgemeinschaft","vorschlaege"],queryFn:()=>fgVorschlagRepository.liste()});
+  const fgVorQ=useQuery({meta:{lesefehler:"Fahrgemeinschaft-Vorschläge"},queryKey:["fahrgemeinschaft","vorschlaege"],queryFn:()=>fgVorschlagRepository.liste()});
   const fgVorschlaegeListe=fgVorQ.data||[];
   const fgChipVon=(nmw,dd)=>{
     if(!nmw||!dd||(!fgListe.length&&!fgVorschlaegeListe.length))return null;
@@ -7524,8 +7524,8 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // sidecar Kraftstoff (state:fuelreq, Anfragen/Belege) + les Zuordnungen
   // Tankbeleg→Kasten (state:tankbelegzuordnung). Mêmes queryKeys que le hook
   // LN-Management → cache partagé, mise à jour immédiate après une Zuordnung.
-  const fuelreqQ=useQuery({queryKey:["ln","fuelreq"],queryFn:()=>sGet(FUELREQ_KEY,null)});
-  const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList()});
+  const fuelreqQ=useQuery({meta:{lesefehler:"Tankbelege"},queryKey:["ln","fuelreq"],queryFn:()=>sGet(FUELREQ_KEY,null)});
+  const tbZuordnungQ=useQuery({meta:{lesefehler:"Tankbeleg-Zuordnung"},queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList()});
   const fuelreq=fuelreqQ.data||null;
   const tbZuordnung=tbZuordnungQ.data||{};
   const tankbelegeAlle=useMemo(()=>tankbelegDateien(fuelreq,data.stammdaten,tbZuordnung),[fuelreq,data.stammdaten,tbZuordnung]);
@@ -14992,13 +14992,13 @@ function KraftstoffFuelView(props){
   // Baustelle DANS SON Leitstand (manuel/auto/pauschal). Cibles = Baustellenkästen
   // de toutes les semaines ; la Zuordnung persiste dans le sidecar PARTAGÉ
   // state:tankbelegzuordnung (même repository que le LN-Management, une seule source).
-  const tbZuordnungQ=useQuery({queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList(),enabled:siehtLeitstand});
+  const tbZuordnungQ=useQuery({meta:{lesefehler:"Tankbeleg-Zuordnung"},queryKey:TANKBELEG_ZUORDNUNG_QK,queryFn:()=>lnManagementRepository.tankbelegZuordnungList(),enabled:siehtLeitstand});
   const weeksAlle=props.data&&props.data.weeks;
   const kaesten=useMemo(()=>baustellenkaesten(weeksAlle),[weeksAlle]);
   // Konzept FG §16 : le Kraftstoff-Manager VOIT lui-même les équipes
   // validées à N véhicules qui déposent plus de N demandes — sans attendre
   // que l'Einsatzleitung ouvre son propre écran.
-  const fgKfQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste(),enabled:siehtLeitstand});
+  const fgKfQ=useQuery({meta:{lesefehler:"Fahrgemeinschaften"},queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste(),enabled:siehtLeitstand});
   const fgKonflikte=useMemo(()=>{
     const anfragen=(lt.anfragen||[])
       .filter(a=>!["abgelehnt","storniert"].includes(String(a&&a.status||"").toLowerCase()))
@@ -16251,7 +16251,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const[nurOk,setNurOk]=useState(false);
   // M6 (U-ZE-10) : les Klärungen de la case, même file que les autres
   // lecteurs. `undefined` → `null` : une lecture non faite ne compte pas zéro.
-  const zbKlaerQ=useQuery({queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
+  const zbKlaerQ=useQuery({meta:{lesefehler:"Klärungen"},queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
   const zbKlaerungen=zbKlaerQ.data===undefined?null:(zbKlaerQ.data||[]);
   const all=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)}))
     .filter(e=>e.date&&e.wirk.zaehlt),[data]);
@@ -19513,7 +19513,7 @@ function MaGrosseWarnung({data,name,me}){
   // aucune invalidation ne l'atteignait : le gros Warnung du n°110 (« elle ne
   // s'éteint que quand le LN est bearbeitet ») restait allumé jusqu'au
   // balayage des 15 s après le dépôt du Tankbeleg.
-  const fq=useQuery({queryKey:["kraftstoff","ma-warnung"],queryFn:()=>sGet(FUELREQ_KEY,{})});
+  const fq=useQuery({meta:{lesefehler:"Tank-Anfragen"},queryKey:["kraftstoff","ma-warnung"],queryFn:()=>sGet(FUELREQ_KEY,{})});
   const lnFehlt=useMemo(()=>lnFehltFuerMa({weeks:(data&&data.weeks)||[],name}),[data,name]);
   const belege=useMemo(()=>((fq.data&&fq.data.anfragen)||[])
     .filter(a=>((a.maId&&me&&a.maId===me.id)||clean(a.name||"")===clean(name||""))&&belegFehlt(a)),
@@ -19582,9 +19582,9 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // `undefined` = PAS ENCORE LU ; `[]` = lu et vide. La distinction voyage
   // jusqu'à la Mappe : un « aucun document » affiché sur une lecture qui n'a pas
   // eu lieu est un inconnu montré comme un fait (n°450).
-  const[maDokId,setMaDokId]=useState(null);const maPlanSig=useMemo(()=>maPlanSignatur(data,{name,maId:maByName(data.stammdaten,name)?.id}),[data,name]);const maDokQ=useQuery({queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig],queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id}}),frisch:m.maKatalogFrisch()}))});const maDokFehlt=!!(maDokId&&Array.isArray(maDokQ.data?.liste)&&!maDokQ.data.liste.some((d)=>d&&d.id===maDokId));const maDokExtraQ=useQuery({queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig,"auch",maDokId],enabled:maDokFehlt,queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id},auch:[maDokId]}),frisch:m.maKatalogFrisch()}))});const maDokDaten=(maDokFehlt&&maDokExtraQ.data)||maDokQ.data;   // R3.4 perf boot : seulement SES chaînes (maKatalog.js, 20261029160620), plus la fiche ouverte par un lien
+  const[maDokId,setMaDokId]=useState(null);const maPlanSig=useMemo(()=>maPlanSignatur(data,{name,maId:maByName(data.stammdaten,name)?.id}),[data,name]);const maDokQ=useQuery({meta:{lesefehler:"Meine Dokumente"},queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig],queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id}}),frisch:m.maKatalogFrisch()}))});const maDokFehlt=!!(maDokId&&Array.isArray(maDokQ.data?.liste)&&!maDokQ.data.liste.some((d)=>d&&d.id===maDokId));const maDokExtraQ=useQuery({meta:{lesefehler:"Meine Dokumente"},queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig,"auch",maDokId],enabled:maDokFehlt,queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id},auch:[maDokId]}),frisch:m.maKatalogFrisch()}))});const maDokDaten=(maDokFehlt&&maDokExtraQ.data)||maDokQ.data;   // R3.4 perf boot : seulement SES chaînes (maKatalog.js, 20261029160620), plus la fiche ouverte par un lien
   // L6 (01.10.2026) : la Mappe du jour vient de la lecture fraiche, sinon de la copie de l appareil, et le dit.
-  const maAnzeige=anzeigeDokumente({live:maDokDaten?maDokDaten.liste:undefined,frisch:maDokDaten?maDokDaten.frisch:frischGelesen(DOKUMENTE_KEY),konto:kontoAktuell(),jetzt:new Date()});
+  const maAnzeige=anzeigeDokumente({live:maDokDaten?maDokDaten.liste:(maDokQ.isError?null:undefined),frisch:maDokDaten?maDokDaten.frisch:frischGelesen(DOKUMENTE_KEY),konto:kontoAktuell(),jetzt:new Date()});   // K1-FEHLERTEXTE-2 (G6) : gefallen → die Gerätekopie oder « keine », nie ewig « lädt »
   const maDokumente=maAnzeige.dokumente;
   // QUI SIGNE : le nom du compte, son dossier et son profil. Jamais un
   // libellé de rôle — un rôle ne signe pas (Wortlaut 260).
@@ -20510,7 +20510,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   // M6 (U-ZE-10) : la vue Sakra MONTRE les fils de la case, elle n'en ouvre
   // aucun (le Mitarbeiter ne pose pas de Klärung : `onKlaerung` reste absent,
   // et son bouton porte déjà le motif). `undefined` → `null`.
-  const zbKlaerQ=useQuery({queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
+  const zbKlaerQ=useQuery({meta:{lesefehler:"Klärungen"},queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
   const zbKlaerungen=zbKlaerQ.data===undefined?null:(zbKlaerQ.data||[]);
   const tol=(()=>{const t=data.stammdaten.istToleranz;return(t===""||t==null||isNaN(+t))?15:+t;})();
   const upLn=async(ev)=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";

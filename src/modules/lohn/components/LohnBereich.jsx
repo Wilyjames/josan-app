@@ -16,7 +16,7 @@
 //  et que buildGeld) ; les conditions vivent dans stammdaten (édition via
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
-import { LeerOderFehler } from "../../../components/LeseFehler.jsx"; import { PLAN_QUELLE } from "../../../lib/leseFehler.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
+import { LeerOderFehler, QuellenFehler } from "../../../components/LeseFehler.jsx"; import { PLAN_QUELLE } from "../../../lib/leseFehler.js"; import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -1046,6 +1046,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 
   return (
     <div className="kf-lt stk">
+      <QuellenFehler className="hint lohn-leer" text={tt("die angezeigten Zahlen sind unvollständig.")} quellen={[["Verwaltung", vwQ.isError, vwQ.refetch], ["Anträge", antraegeQ.isError, antraegeQ.refetch],
+        ["Vorschüsse", vorQ.isError, vorQ.refetch], ["Klärungen", klaerQ.isError, klaerQ.refetch],
+        ["Monatsabschluss", abschlussQ.isError, abschlussQ.refetch], ["Freigaben", freigabenQ.isError, freigabenQ.refetch]]} />
       {/* §8.2 — LE PRÜFASSISTENT, EN TÊTE. On regarde d'abord ce qui cloche,
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
@@ -1771,6 +1774,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
 
   return (
     <div className="kf-lt stk">
+      <QuellenFehler className="hint lohn-leer" text={tt("die angezeigten Zahlen sind unvollständig.")} quellen={[["Verwaltung", vwQ.isError, vwQ.refetch], ["Anträge", antraegeQ.isError, antraegeQ.refetch],
+        ["Sonstige Anträge", vq.isError, vq.refetch], ["Freigaben", freigabenQ.isError, freigabenQ.refetch]]} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📈</span>
           <span className="sec-t">{tt("MITARBEITER-VERLAUF")}</span>
@@ -2207,6 +2212,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
      Zuschläge porte en plus son propre nom (`lohn-zuschlag-saetze`). */
   return (
     <div className="kf-lt stk" data-anker="lohn-konfig-auto">
+      <QuellenFehler className="hint lohn-leer" text={tt("die angezeigten Zahlen sind unvollständig.")} quellen={[["Verwaltung", vwQ.isError, vwQ.refetch]]} />
       {/* Bloc 13 : les quatre Zuschläge du template, réglables */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">%</span>
@@ -2761,6 +2767,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
           title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>
+      <QuellenFehler className="hint lohn-leer" text={tt("die angezeigten Zahlen sind unvollständig.")} quellen={[["Bestätigungen", confQ.isError, confQ.refetch], ["Verwaltung", abzVwQ.isError, abzVwQ.refetch], ["Anträge", abzAntraegeQ.isError, abzAntraegeQ.refetch]]} />
       {seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} monatZiel={tabZiel && tabZiel.monat ? tabZiel : null} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
       {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la

@@ -88,7 +88,7 @@ export async function leseFehlerErneut(keys, danach) {
 
 // ============================================================
 //  K1-FEHLERTEXTE-2 (30.10) — ABFRAGEN IM KANAL. Eine react-query-Abfrage mit
-//  `meta: { lesefehler: "<Name>" }` meldet sich hier als `abfrage:<Name>`
+//  `meta.lesefehler` (ein deutscher Name) meldet sich hier als `abfrage:<Name>`
 //  (data/queryClient.js). Das Band nennt sie beim Namen (kollisionsText.js).
 // ============================================================
 export const ABFRAGE_PRAEFIX = "abfrage:";

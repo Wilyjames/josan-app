@@ -10,7 +10,7 @@
 import { Fragment, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { QuellenFehler } from "../../../components/LeseFehler.jsx";
 import { frage } from "../../../lib/frage.js";
 import { euro } from "../../../lib/format.js";
 // 30.09.2026 : un jour se lit « 28.09.2026 », comme ailleurs dans le Lohn
@@ -505,6 +505,10 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
   return (
     <div className="kf-lt"><BueroPersonal sd={sd} drole={drole} toast={toast} mutiere={mutiereStammdaten} schreibRechte={schreibRechte} />
+      {/* K1-FEHLERTEXTE-2 (G6) : ohne Büro-Stunden, Abschluss oder Abwesenheiten ist der Monat nicht null — er ist nicht geladen. */}
+      <QuellenFehler className="hint lohn-leer" text={tt("die angezeigten Zahlen sind unvollständig.")}
+        quellen={[["Büro-Stunden", q.isError, q.refetch], ["Monatsabschluss", qAbschluss.isError, qAbschluss.refetch],
+          ["Anträge", abwQ.isError, abwQ.refetch], ["Verwaltung", abwVwQ.isError, abwVwQ.refetch]]} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🏢</span>
           <span className="sec-t">{tt("BÜRO-STUNDEN")} · {monthLabel(monat)}</span>

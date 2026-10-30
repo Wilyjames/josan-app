@@ -21,7 +21,7 @@ const ankerText = (a) => (a instanceof Date ? a.toISOString() : String(a || ""))
 export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden = [] }) {
   const st = useStatistik();
   const fkQ = useFirmenQuellen();
-  const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() });
+  const lkQ = useQuery({ meta: { lesefehler: "Lohnkosten" }, queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() });
   const schluessel = (perioden || []).map((p) => `${p.periode}|${ankerText(p.anker)}`).join(",");
   return useMemo(() => {
     if (!data || !data.weeks || !data.weeks.length || !(perioden || []).length) return null;

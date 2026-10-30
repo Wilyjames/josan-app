@@ -46,6 +46,9 @@ function dateien(d, out = []) {
 }
 const ende = (t, i) => { let d = 0; for (let j = i; j < t.length; j++) { if (t[j] === "(") d++; else if (t[j] === ")" && !--d) return j + 1; } return t.length; };
 const behandelt = (t, name) => new RegExp("\\b" + name + "\\.(isError|error)\\b").test(t);
+// Der Geltungsbereich einer Bindung : von der Abfrage bis zur nächsten Funktion am Zeilenanfang —
+// drei `vwQ` in drei Komponenten einer Datei zählen einzeln.
+const bereich = (t, i) => { const r = /\n(?:export\s+)?(?:default\s+)?(?:async\s+)?function[\s*]/g; r.lastIndex = i; const m = r.exec(t); return t.slice(i, m ? m.index : t.length); };
 
 export function abfragenZaehlen(root = SRC) {
   const liste = dateien(root);
@@ -73,7 +76,7 @@ export function abfragenZaehlen(root = SRC) {
       }
       const kanal = /\bmeta\s*:\s*\{[^}]*\blesefehler\s*:/.test(aufruf);
       let ok = kanal, wie = kanal ? "kanal" : null;
-      if (!ok && art === "var" && behandelt(t, name)) { ok = true; wie = "angezeigt"; }
+      if (!ok && art === "var" && behandelt(bereich(t, m.index), name)) { ok = true; wie = "angezeigt"; }
       if (!ok && art === "zerlegt" && /\b(isError|error)\b/.test(name)) { ok = true; wie = "angezeigt"; }
       if (!ok && art === "hook" && name) {
         const nutzer = [];

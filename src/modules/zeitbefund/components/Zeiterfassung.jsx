@@ -225,7 +225,7 @@ export default function Zeiterfassung({
   // (mesuré : la porte Durchführung recevait `durchfuehrung = null`, l'hôte
   // ne le lui transmettait pas, et le constat posé restait invisible). Un
   // magasin absent du stockage laisse la valeur de l'hôte, `null` compris.
-  const magazineQ = useQuery({ queryKey: [...ZEITBEFUND_QK, "magazine"],
+  const magazineQ = useQuery({ meta: { lesefehler: "Anwesenheit und Durchführung" }, queryKey: [...ZEITBEFUND_QK, "magazine"],
     queryFn: async () => {
       const [a, i, d] = await Promise.all([sGet("state:anwesen", null),
         sGet("state:ist", null), sGet("state:durchfuehrung", null)]);
@@ -247,7 +247,7 @@ export default function Zeiterfassung({
   // ["abschluss"] ; sous ["zeitbefund", "abschluesse"], un mois clos à
   // l'instant restait « ouvert » ici jusqu'au balayage global des 15 s. Même
   // clé et même lecture que DurchfuehrungBoard : une seule copie en cache.
-  const abschlussQ = useQuery({ queryKey: ["abschluss"],
+  const abschlussQ = useQuery({ meta: { lesefehler: "Monatsabschlüsse" }, queryKey: ["abschluss"],
     queryFn: () => abschlussRepository.list() });
 
   // ------------------------------------------------------------
@@ -1395,7 +1395,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   const [text, setText] = useState("");
   const [nachtragGrund, setNachtragGrund] = useState("");
   const [belegId, setBelegId] = useState("");
-  const dokQ = useQuery({ queryKey: ["dokumente"], queryFn: dokumenteLaden,
+  const dokQ = useQuery({ meta: { lesefehler: "Dokumente" }, queryKey: ["dokumente"], queryFn: dokumenteLaden,
     enabled: !!offen });
   const baustelleKey = z.ort && z.ort.weekTag != null && z.ort.bi != null
     ? `${z.ort.weekTag}|${z.ort.bi}` : "";

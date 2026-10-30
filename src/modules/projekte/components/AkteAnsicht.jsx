@@ -30,7 +30,7 @@
 // ============================================================
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { QuellenFehler } from "../../../components/LeseFehler.jsx";
 import { clean } from "../../../lib/format.js";
 // `dateLabel` vit dans dates.js (voir LnwTab.jsx) : le build le refuse depuis format.js.
 // `revDate` : `dateLabel` attend une Date ; une chaîne ISO lui ferait rendre
@@ -520,6 +520,11 @@ export default function AkteAnsicht({
 
   return (
     <section className="akt" aria-label={tt("Akte")} data-anker="akte.schirm">
+      {/* K1-FEHLERTEXTE-2 (G6) : « nicht bewertet » sagt nicht, dass die Lesung FIEL — der Hinweis nennt sie, mit « Erneut laden ». */}
+      <QuellenFehler quellen={[["Akten", aktenQ.isError, aktenQ.refetch], ["Akten-Zähler", zaehlerQ.isError, zaehlerQ.refetch],
+        ["Projekte", projekteQ.isError, projekteQ.refetch], ["Nichtkonformitäten", nkQ.isError, nkQ.refetch],
+        ["Qualifikationen", qualisQ.isError, qualisQ.refetch], ["Durchführung", durchQ.isError, durchQ.refetch],
+        ["Verlauf", verlaufQ.isError, verlaufQ.refetch], ["Unterkunft-Entscheidungsregeln", ukRegelnQ.isError, ukRegelnQ.refetch]]} />
       <header className="akt-kopf" data-anker="akte.kopf">
         <div className="akt-kopf-t">
           {/* 01.10.2026 · Wortlaut 311 : l'inconnu du titre porte le mot de

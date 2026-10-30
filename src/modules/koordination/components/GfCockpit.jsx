@@ -177,7 +177,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
   const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
-  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() });   // 26.10.2026 : les entrées de la Statistik « Jahr »
+  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ meta: { lesefehler: "Lohnkosten" }, queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() });   // 26.10.2026 : les entrées de la Statistik « Jahr »
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
@@ -1136,7 +1136,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // ============================================================
   // `undefined` tant que la lecture n'a pas eu lieu : la file dira « nicht
   // gemessen », jamais zéro.
-  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const nkQ = useQuery({ meta: { lesefehler: "Nichtkonformitäten" }, queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
   // ============================================================
   //  01.10.2026 · L3b (concept Postfach v1, §8) — « La file du Postfach et la
   //  file de décision générale pointent sur cette même tâche. » Les cinq

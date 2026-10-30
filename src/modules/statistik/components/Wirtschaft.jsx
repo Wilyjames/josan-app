@@ -35,7 +35,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
 // par Intl (l'heure d'été se déplace, un décalage écrit à la main mentirait).
@@ -234,7 +234,7 @@ function WirtschaftInhalt({ ctx }) {
   }, [zeile, doppelt, vergleich, stufen]);
 
   /* ---------- ⑥ SÉRIES ET BUDGET ---------- */
-  const qPj = useQuery({ queryKey: ["statistik", "projekte-budget"],
+  const qPj = useQuery({ meta: { lesefehler: "Projekt-Budgets" }, queryKey: ["statistik", "projekte-budget"],
     queryFn: async () => (await import("../../../lib/storage.js")).sGet("state:projekte", []) });
   const budget = useMemo(
     () => (zeile ? budgetAbweichung({ projekte: Array.isArray(qPj.data) ? qPj.data : [],
@@ -651,7 +651,9 @@ function WirtschaftInhalt({ ctx }) {
           </button>
         </div>
 
-        {befunde.length === 0
+        {befunde.length === 0 && qB.isError
+          ? <LeseFehlerHinweis fehler onErneut={() => qB.refetch()} className="wis-leer" />   /* K1-FEHLERTEXTE-2 (G6) */
+          : befunde.length === 0
           ? <div className="wis-leer" data-anker="wirtschaft.befunde.leer">
             {tt("Noch kein Befund auf dieser Baustelle.")}</div>
           : <ul className="wis-befunde" data-anker="wirtschaft.befunde.liste">

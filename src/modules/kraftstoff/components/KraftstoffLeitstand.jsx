@@ -38,11 +38,11 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   // standard : un droit retiré à l'écran des droits ne changeait rien ici.
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff", rolle: drole, schreibRechte });
   const { fahrzeuge } = useFahrzeuge();
-  const [seg, setSeg] = useState("anfragen"); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
-  const qUk = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
-  const qUkE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
+  const [seg, setSeg] = useState("anfragen"); const qRegeln = useQuery({ meta: { lesefehler: "Verbrauchsregeln" }, queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
+  const qUk = useQuery({ meta: { lesefehler: "Unterkünfte" }, queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
+  const qUkE = useQuery({ meta: { lesefehler: "Unterkunft-Entscheidungen" }, queryKey: ["unterkunft", "entscheidungen"],
     queryFn: () => unterkunftEntscheidungRepository.liste() });
-  const qUkR = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
+  const qUkR = useQuery({ meta: { lesefehler: "Unterkunft-Entscheidungsregeln" }, queryKey: ["unterkunft", "entscheidung-regeln"],
     queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
   // `null` = pas encore lu : la carte ne conclut pas « aucun lit » d'une
   // lecture qui n'a pas abouti.
@@ -54,7 +54,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
 
   const kannZuordnen = !!(onZuordnen && onAufheben);
   // Bloc 17 : le cas « non exécutée » lit le constat de la Durchführung.
-  const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => sGet(DURCH_KEY, {}) });
+  const durchQ = useQuery({ meta: { lesefehler: "Durchführung" }, queryKey: DURCH_QK, queryFn: () => sGet(DURCH_KEY, {}) });
   const durchfuehrungNicht = ({ tag, bi, d, pi, name }) => {
     const wk = (durchQ.data || {})[`${tag}_${name}`];
     const rec = wk && wk.schichten && wk.schichten[`b${bi}:t${d}:p${pi}`];

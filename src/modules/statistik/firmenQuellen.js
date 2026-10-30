@@ -24,5 +24,5 @@ export async function firmenQuellenLesen() {
 }
 
 export function useFirmenQuellen() {
-  return useQuery({ queryKey: FIRMEN_QUELLEN_QK, queryFn: firmenQuellenLesen });
+  return useQuery({ meta: { lesefehler: "Firmenkosten" }, queryKey: FIRMEN_QUELLEN_QK, queryFn: firmenQuellenLesen });   // K1-FEHLERTEXTE-2 (G6) : Hilfsdaten → Lesefehler-Kanal
 }

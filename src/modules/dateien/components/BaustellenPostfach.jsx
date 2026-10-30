@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js"; import { QuellenFehler } from "../../../components/LeseFehler.jsx";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
@@ -716,7 +716,7 @@ export default function BaustellenPostfach(props) {
   const kasten = useMemo(() => baustelleAusKey(weeks, sel), [weeks, sel]);
   const week = kasten ? weeks[kasten.wi] : null;
 
-  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();
+  const { fuelreq, tbZuordnung, fotos, quellen: sidecarQuellen } = usePostfachSidecars();
   const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });   // PF2 : lecture seule
   const anschlaegeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => sGet(ANSCHLAEGE_KEY, { items: [] }) });
 
@@ -1192,6 +1192,13 @@ export default function BaustellenPostfach(props) {
   const body = (
     <div className="ln-mgmt" data-anker="postfach">
       {refusZeile}
+      {/* K1-FEHLERTEXTE-2 (G6) : ein gefallener Teil des Dossiers ist kein leerer — er wird genannt, mit « Erneut laden ». */}
+      <QuellenFehler quellen={[...sidecarQuellen, ["Stellungnahmen", notationQ.isError, notationQ.refetch],
+        ["Nichtkonformitäten", nkQ.isError, nkQ.refetch], ["Aushänge", anschlaegeQ.isError, anschlaegeQ.refetch],
+        ["Klärungen", klaerQ.isError, klaerQ.refetch], ["Unterkünfte", ukQ.isError, ukQ.refetch],
+        ["Fahrgemeinschaften", fgQ.isError, fgQ.refetch], ["Sakra-Kanal", kanalQ.isError, kanalQ.refetch],
+        ["Dokumente", dokAbgQ.isError, dokAbgQ.refetch], ["Rechnungszuordnung", reZuordnungQ.isError, reZuordnungQ.refetch],
+        ["Finanzen", finQ.isError, finQ.refetch]]} />
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&
         <div className="plan-toolbar feld-reihe no-print">

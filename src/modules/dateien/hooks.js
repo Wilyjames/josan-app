@@ -25,6 +25,9 @@ function useDateiSidecars() {
     overlay: statusQ.data || {},
     fotos: fotosQ.data || {},
     laedt: fuelreqQ.isLoading || statusQ.isLoading,
+    // K1-FEHLERTEXTE-2 (G6) : je Quelle [Name, isError, refetch] — die Ansicht sagt « nicht geladen » (QuellenFehler).
+    quellen: [["Tankbelege", fuelreqQ.isError, fuelreqQ.refetch], ["Tankbeleg-Zuordnung", tbZuordnungQ.isError, tbZuordnungQ.refetch],
+      ["Dateistatus", statusQ.isError, statusQ.refetch], ["Fotos", fotosQ.isError, fotosQ.refetch]],
   };
 }
 

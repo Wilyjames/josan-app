@@ -13,7 +13,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { QuellenFehler } from "../../../components/LeseFehler.jsx";
 import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
   fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../repository.js";
 import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
@@ -281,6 +281,11 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
        `.uk-karte` et `.uk-akt` vivent aussi chez Lohn, Projekte et Statistik.
        Aucune classe existante ne bouge, aucune sonde ne perd sa prise. */
     <div className="kf-lt fg-bereich">
+      {/* K1-FEHLERTEXTE-2 (G6) : eine gefallene Quelle ist keine leere Liste — genannt, mit « Erneut laden ». */}
+      <QuellenFehler quellen={[["Fahrten", q.isError, q.refetch], ["Papierkorb", qK.isError, qK.refetch],
+        ["Vorschläge", qV.isError, qV.refetch], ["Bestätigte Fahrgemeinschaften", qF.isError, qF.refetch],
+        ["Regeln", qR.isError, qR.refetch], ["Probleme", qP.isError, qP.refetch],
+        ["Unterkünfte", qU.isError, qU.refetch], ["Tank-Anfragen", qKs.isError, qKs.refetch]]} />
       <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
         <button className={seg === "vorschlaege" ? "on" : ""} data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}>🎯 {tt("Vorschläge")}</button>
         <button className={seg === "fahrten" ? "on" : ""} data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}>🚗 {tt("Fahrten")}</button>

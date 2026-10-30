@@ -243,6 +243,7 @@ export function useStatistik() {
     };
     return {
       laedt: q.isLoading,
+      fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : ohne die Kosten wäre jeder Gewinn zu hoch
       zuordnungen: daten.zuordnungen,
       eigeneKosten: daten.eigeneKosten,
       papierkorb: daten.papierkorb || [],
@@ -271,5 +272,5 @@ export function useStatistik() {
       kostenmodellZuruecksetzen: aktion((a) => statistikRepository.kostenmodellZuruecksetzen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isError, q.refetch]);
 }
