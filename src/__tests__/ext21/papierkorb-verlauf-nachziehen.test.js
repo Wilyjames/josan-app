@@ -5,7 +5,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 const LOG = [];
 let MODUS = "kv";
-vi.mock("../../lib/verlaufTabelle.js", () => ({ verlaufModus: () => MODUS }));
+vi.mock("../../lib/verlaufTabelle.js", () => ({ verlaufModus: () => MODUS, verlaufNurEinfuegen: () => false }));   // K4-KOLL-EVENTLOG : la doublure suit la porte (insert seul : banc k4-eventlog-nur-insert ⑩)
 vi.mock("../../lib/verlauf.js", () => ({ logEreignis: async (e) => { LOG.push(e); return e; } }));
 import { papierkorbVerlaufNachziehen, PAPIERKORB_VERLAUF_DOMAENE } from "../../modules/papierkorb/repository.js";
 
