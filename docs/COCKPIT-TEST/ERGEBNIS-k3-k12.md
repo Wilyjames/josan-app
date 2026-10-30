@@ -38,5 +38,5 @@ Bänke:
 
 ## Beobachtungen außerhalb von Kapitel 12 (an Leitstand-3)
 
-- **MA-Konto zeitweise „Kein Mitarbeiter-Datensatz“.** `p-rolle-mitarbeiter` zeigte bei 390 px in 2 von 4 Anmeldungen „Dieses Konto ist mit keinem Mitarbeiter verknüpft“, bei 1280 px im selben Lauf die volle MA-App. Möglich sind ein Lauf-Wettbewerb beim Laden des Profils oder ein paralleles Umhängen des Testkontos. Das gehört zu Kapitel 06.
+- **MA-Konto zeitweise „Kein Mitarbeiter-Datensatz“.** `p-rolle-mitarbeiter` zeigte bei 390 px in 2 von 4 Anmeldungen „Dieses Konto ist mit keinem Mitarbeiter verknüpft“, bei 1280 px im selben Lauf die volle MA-App. Derselbe Befund wie **K29.29** (#43 6525677224): `app_state_eigen_lesen` läuft auf Staging in den Statement-Timeout 57014, und der Lesefehler wird als `keine_akte` angezeigt. Er wird dort geführt, nicht hier doppelt.
 - **Verlauf mit Zeitstempeln in der Zukunft.** Auf Staging stehen 149 Zeilen vom 26.11.2026, 05:40 („Mitteilungen zurückgezogen“, p-rolle-master). Sie wurden mit der Uhr des Clients geschrieben (`logEreignis`: `ts || new Date()`), wahrscheinlich bei der Uhr-Simulation des LAUF 4. In der Anzeige stehen sie unter dem 30.10. Kein Befund zu K12.13, aber der Zeitpunkt im Verlauf ist die Uhr des Geräts, nicht die des Servers.
