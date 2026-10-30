@@ -545,7 +545,7 @@ function archivFolgen(r, monat, setArchivStand, toast) {
 
 function ArchivHinweis({ stand }) {
   return (
-    <div className="hint" data-anker="lohn-abschluss-archiv"
+    <div className="hint" data-testid="lohn-abschluss-archiv"
       style={stand.typ === "err" ? { color: C.red, fontWeight: 700 } : undefined}>
       📚 {stand.laeuft ? tt("Monatsbücher werden archiviert …") : stand.text}
     </div>
