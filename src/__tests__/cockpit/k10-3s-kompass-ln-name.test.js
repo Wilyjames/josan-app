@@ -42,3 +42,22 @@ describe("K10.3s · die Kompass-Quelle sagt dasselbe wie der Postfach-Reiter", (
     expect(dossierName({ id: "x", baustelle: `${P} B` })).toBe(`${P} B`);
   });
 });
+
+// K3-PRÜFER-L (#36 6527471772): eine GELESENE Woche ohne jeden Kasten (der einzige
+// Kasten wurde aus dem Plan entfernt) ist nicht „ungelesen“ — der verwaiste
+// Upload bleibt in der Kompass-Quelle, lesbar benannt.
+describe("K10.3s ⑤ · gelesene Woche ohne Kasten", () => {
+  it("der verwaiste Upload verschwindet nicht still", async () => {
+    const { postfachRechnen } = await import("../../modules/ln/postfachLage.js");
+    const r = postfachRechnen({ dokumente: [], lnState: KLASSISCH, weeks: [{ tag: "05.10-11.10.26", blocks: [] }], stand: null, zeiger: null, schichten: [] });
+    const liste = r.quellen.lnScanOhneZuordnung;
+    expect(liste).toHaveLength(1);
+    expect(liste[0].name).toContain("Woche 05.10-11.10.26");
+    expect(liste[0].name).not.toMatch(/^kl:|#|\|/);
+  });
+  it("Menü-Lesung (nur die offene Woche 26.10) lässt den Upload der Woche 05.10 weiter aus", async () => {
+    const { postfachRechnen } = await import("../../modules/ln/postfachLage.js");
+    const r = postfachRechnen({ dokumente: [], lnState: KLASSISCH, weeks: [{ tag: "26.10-01.11.26", blocks: [] }], stand: null, zeiger: null, schichten: [] });
+    expect(r.quellen.lnScanOhneZuordnung).toEqual([]);
+  });
+});

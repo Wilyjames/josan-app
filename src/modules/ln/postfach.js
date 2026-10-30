@@ -762,7 +762,7 @@ export function postfachLesen({ dokumente = null, klassisch = null, kaesten = nu
   }
 
   const kl = ausKlassisch(klassisch, { kaesten, tafel: weeks ? lnTafelStaende(weeks, klassisch, { dokumente }) : null });
-  for (const e of kl.eintraege) dossiers.push(klassischPlanWoche(dossierAusKlassisch(e), e, kaesten));   // K10.3s : la semaine du dépôt a-t-elle été lue ?
+  for (const e of kl.eintraege) dossiers.push(klassischPlanWoche(dossierAusKlassisch(e), e, kaesten, weeks));   // K10.3s : la semaine du dépôt a-t-elle été lue ?
 
   for (const d of dossiers) {
     d.lageTeile = lageTeile(d);

@@ -20,12 +20,19 @@
 const txt = (v) => String(v == null ? "" : v).trim();
 
 /** Pose sur le dossier classique sa semaine et si le plan lu la contient :
- *  `true`/`false`, ou `null` quand aucun plan n'a été lu. */
-export function klassischPlanWoche(dossier, e, kaesten) {
+ *  `true`/`false`, ou `null` quand aucun plan n'a été lu.
+ *
+ *  K3-PRÜFER-L (#36 6527471772) — LA SEMAINE LUE SE LIT DES SEMAINES, PAS DES
+ *  KÄSTEN. Une semaine lue dont le seul Kasten a été retiré du plan n'a plus
+ *  aucun Kasten : déduite des Kästen, elle passait pour « non lue », et le
+ *  dépôt orphelin disparaissait de la file sans un mot. `weeks` (ce que
+ *  `postfachLesen` reçoit déjà) fait foi ; les Kästen ne servent qu'à défaut. */
+export function klassischPlanWoche(dossier, e, kaesten, weeks = null) {
   const woche = txt(e && e.weekTag) || null;
-  const gelesen = Array.isArray(kaesten)
-    ? (woche ? kaesten.some((k) => k && txt(k.weekTag) === woche) : null)
-    : null;
+  const gelesen = !woche ? null
+    : Array.isArray(weeks) ? weeks.some((w) => w && txt(w.tag) === woche)
+      : Array.isArray(kaesten) ? kaesten.some((k) => k && txt(k.weekTag) === woche)
+        : null;
   return { ...dossier, weekTag: woche, planWocheGelesen: gelesen };
 }
 
