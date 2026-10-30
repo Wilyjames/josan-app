@@ -61,7 +61,7 @@ import {
   voraussetzungsFunktionen, sperrChipText, funktionsLage,
   schulungenAngereichert, schulungenKosten, kommendeSchulungen, ALLGEMEIN,
   urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
-  belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
+  belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige, gebuchteUrlaubstage,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
   // S22 (05.09.2026) — les paliers d'alerte d'un type se SAISISSENT enfin.
@@ -2094,7 +2094,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           trois premiers alignait déjà juste ; le quatrième est
                           dans un `<td>` nu et c'est R1 qui l'aligne enfin. */}
                       <td className="r" data-lbl={tt("Anspruch")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.anspruch} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /></td>
-                      <td className="r" data-lbl={tt("Genommen")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} /></td>
+                      <td className="r" data-lbl={tt("Genommen")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} />{(() => { const reg = gebuchteUrlaubstage(vw.urlaubKonto[m.id]).filter((t) => t.startsWith(String(entwurf.jahr))).length; return <span className={"hint" + (String(reg) !== String(entwurf.genommen) ? " orange" : "")} title={tt("Aus genehmigten Urlaubsanträgen gebuchte Tage dieses Kontojahres")}> {tt("laut Register")}: {reg}</span>; })()}</td>{/* Audit 18-M5 : la saisie libre reste (soldes de reprise), mais l'écart au registre se voit. */}
                       <td className="r" data-lbl={tt("Übertrag")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
                       <td className="r" data-lbl={tt("Rest")}>—</td>
                       <td data-lbl={tt("Kontojahr")}><input className="inp cell w-menge" type="number" aria-label={tt("Kontojahr")} title={tt("Kontojahr")} value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} />{/^\d{4}$/.test(String(entwurf.jahr)) && <span className="hint"> {tt("Übertrag verfällt")} {uebertragVerfaelltAm(entwurf.jahr).split("-").reverse().join(".")}</span>}</td>{/* Audit 18-K1 : ce champ est l'ANNÉE du compte, il le dit ; la date de déchéance suit à côté. */}

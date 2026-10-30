@@ -59,3 +59,22 @@ describe("02-M6 · un dépôt, une lecture, une écriture de la cloche", () => {
     expect(bloc).toMatch(/typ:"antrag_neu"/);
   });
 });
+
+// ============================================================
+//  18-M5 · « Genommen » se réécrit à la main à côté du registre
+//          `gebuchteAntraege`. Le remplacer par une écriture de correction
+//          (± jours, motif) change le format du compte : FRAGE au Inhaber.
+//          Ce qui se fait sans rien réécrire : en édition, le champ dit ce que
+//          le REGISTRE compte pour l'année du compte, et l'écart se voit.
+// ============================================================
+describe("18-M5 · le champ « Genommen » montre le registre à côté", () => {
+  const zeile = VERW.split("\n").find((l) => l.includes("value={entwurf.genommen}")) || "";
+  it("le registre de l'année du compte est lu par `gebuchteUrlaubstage`", () => {
+    expect(VERW).toMatch(/gebuchteUrlaubstage,/);
+    expect(zeile).toMatch(/gebuchteUrlaubstage\(vw\.urlaubKonto\[m\.id\]\)\.filter\(\(t\) => t\.startsWith\(String\(entwurf\.jahr\)\)\)\.length/);
+  });
+  it("un écart entre saisie et registre est NOMMÉ, pas caché", () => {
+    expect(zeile).toMatch(/laut Register/);
+    expect(zeile).toMatch(/abw-quelle|hint/);
+  });
+});
