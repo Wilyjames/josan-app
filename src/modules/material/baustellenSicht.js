@@ -20,7 +20,8 @@
 //  bleiben, wie sie sind, und werden genauso gelesen.
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { berlinTeile } from "../../lib/dates.js";
+import { berlinTeile, berlinTag, berlinTagPlus } from "../../lib/dates.js";
+import { kwMontag } from "../gemeinsam/modulNavigation.js";
 import { offeneRueckgaben, traegerAnteile, einheitHalter, normName, matArtikelCode, mengeZahl } from "./logic.js";
 
 const R2 = (x) => Math.round((Number(x) || 0) * 100) / 100;
@@ -118,7 +119,7 @@ const norm = (s) => normName(s).normalize("NFD").replace(/[̀-ͯ]/g, "");
 /**
  * Suche und Filter der Sicht je Baustelle.
  *  suche     : Artikel, Nummer/QR-Code (auch „#3“ für die Einheit 3), Baustelle, Person
- *  baustelle : nur diese Baustelle
+ *  baustelle : nur diese Baustelle(n) — Name oder Liste
  *  status    : "offen" (nur Offenes) · "zurueck" (nur Zurückgebuchtes) · "" (beides)
  *  kategorie : Kategorie des Artikels
  *  von, bis  : Zeitraum (JJJJ-MM-TT) — Ausgabe seit / Rückgabe am
@@ -138,7 +139,8 @@ export function baustellenFiltern(gruppen = [], { suche = "", baustelle = "", st
     || (z.einheitNr != null && q === "#" + z.einheitNr);
   const out = [];
   for (const g of gruppen || []) {
-    if (baustelle && normName(g.baustelle) !== normName(baustelle)) continue;
+    const bsListe = (Array.isArray(baustelle) ? baustelle : [baustelle]).filter((b) => clean(b));
+    if (bsListe.length && !bsListe.some((b) => normName(b) === normName(g.baustelle))) continue;
     const bsPasst = !!q && norm(g.baustelle).includes(q);
     const positionen = status === "zurueck" ? [] : g.positionen.filter((p) =>
       (!kategorie || p.kategorie === kategorie) && imZeitraum(p.seit)
@@ -152,6 +154,20 @@ export function baustellenFiltern(gruppen = [], { suche = "", baustelle = "", st
       ueberfaellig: positionen.filter((p) => p.ueberfaellig).length });
   }
   return out;
+}
+
+/**
+ * Der Zustand der gemeinsamen Navigation (`useModulNavigation`, K1-NAVI) →
+ * der Filter dieser Sicht. Zeitraum: „kw“ = die gewählte KW (Mo–So),
+ * „7“/„30“ = die letzten n Kalendertage von Berlin bis heute.
+ */
+export function navFilter(nav, { heute = berlinTag(new Date()), plusTage = berlinTagPlus, montag = kwMontag } = {}) {
+  const f = (nav && nav.filter) || {};
+  let von = "", bis = "";
+  if (f.zeitraum === "kw" && nav.kw) { von = montag(nav.kw) || ""; bis = von ? plusTage(von, 6) : ""; }
+  else if (f.zeitraum === "7" || f.zeitraum === "30") { von = plusTage(heute, -Number(f.zeitraum)); bis = heute; }
+  return { suche: (nav && nav.suche) || "", baustelle: f.baustelle || "", status: f.status || "",
+    kategorie: f.kategorie || "", zeitraum: f.zeitraum || "", von, bis };
 }
 
 export const SAMMEL_ZUSTAENDE = ["ok", "defekt", "fehlt"];

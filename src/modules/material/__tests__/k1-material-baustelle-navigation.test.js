@@ -18,7 +18,7 @@ import { artikelStand, einheitDraussen } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import {
   baustellenGruppen, baustellenZaehler, baustellenFiltern, sammelRueckgabePlan,
-  sammelAusgabePlan, sammelAusfuehren, alterInTagen, SAMMEL_TUEREN,
+  sammelAusgabePlan, sammelAusfuehren, alterInTagen, SAMMEL_TUEREN, navFilter,
 } from "../baustellenSicht.js";
 import { _resetDemo as resetNotifications } from "../../notifications/repository.js";
 
@@ -268,6 +268,35 @@ describe("⑪ die Hauptansicht zeigt das Material je Baustelle", () => {
     expect(nurLesen).toContain('data-anker="material-je-baustelle"');
     expect(nurLesen).not.toContain('data-anker="material-sammel-rueckgabe-baustelle"');
     expect(nurLesen).not.toContain('data-anker="material-sammel-ausgabe-baustelle"');
+  });
+});
+
+
+describe("⑫ gemeinsame Navigation (K1-NAVI) steuert die Sicht je Baustelle", () => {
+  it("navFilter: Suche, Baustellen (mehrfach), Status, Kategorie, Zeitraum KW / letzte n Tage", () => {
+    const f = navFilter({ suche: "kegel", kw: { jahr: 2026, kw: 44 }, filter: { baustelle: ["Mainz"], status: "offen", kategorie: "absperrung", zeitraum: "kw" } });
+    expect(f).toMatchObject({ suche: "kegel", baustelle: ["Mainz"], status: "offen", kategorie: "absperrung", von: "2026-10-26", bis: "2026-11-01" });
+    expect(navFilter({ filter: { zeitraum: "7" } }, { heute: "2026-10-30" })).toMatchObject({ von: "2026-10-23", bis: "2026-10-30" });
+    expect(navFilter({ filter: {} })).toMatchObject({ von: "", bis: "", baustelle: "" });
+  });
+  it("Baustellen-Filter mit mehreren Baustellen", async () => {
+    const k = await artikel("Leitkegel", 20);
+    await aus(k, "Speyer Bf", 1); await aus(k, "Mainz", 1); await aus(k, "Worms", 1);
+    const gs = await gruppen();
+    expect(baustellenFiltern(gs, { baustelle: ["Mainz", "Worms"] }).map((g) => g.baustelle).sort()).toEqual(["Mainz", "Worms"]);
+  });
+  it("die Übersicht trägt die gemeinsame Kopfzeile über den Baustellen", async () => {
+    const k = await artikel("Leitkegel", 20);
+    await aus(k, "Speyer Bf", 1);
+    const u = await stand();
+    const mat = { ...u, rueckgaben: u.rueckgaben || [], verbrauch: u.verbrauch || [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], refresh: () => {} };
+    for (const n of Object.keys(materialRepository)) if (typeof mat[n] !== "function" && n !== "uebersicht") mat[n] = async () => {};
+    const html = renderToStaticMarkup(createElement(MaterialVerfolgung, { mat, weeks: [], mitarbeiter: [], wer: "Lager", toast: () => {}, drole: "material" }));
+    const i = html.indexOf('data-anker="material-je-baustelle"');
+    const navAt = html.indexOf("data-modnav", i);
+    expect(navAt).toBeGreaterThan(i);
+    expect(navAt).toBeLessThan(html.indexOf('data-anker="material-baustelle-gruppe"'));
+    expect(html).toContain("Artikel, Nummer/QR, Baustelle, Person suchen");
   });
 });
 

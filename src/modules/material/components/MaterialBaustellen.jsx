@@ -13,19 +13,23 @@
 //  dieselben Einzelbuchungen wie heute (baustellenSicht.js) — additiv,
 //  nichts migriert. Die Einzelbuchungen bleiben im Journal das Detail.
 //
-//  Such- und Filterleiste: kommt aus der gemeinsamen Komponente
-//  `ModulNavigation` (K1-NAVI, feat/modul-navigation). Bis zu deren
-//  RENDU nimmt diese Ansicht die Filter als Prop `filter` entgegen und
-//  baut KEINEN eigenen Balken; die Logik (`baustellenFiltern`) steht.
+//  Such- und Filterleiste: die gemeinsame Komponente `ModulNavigation`
+//  (K1-NAVI, feat/modul-navigation, RENDU #43 6534548131) — Suche
+//  (Artikel, Nummer/QR, Baustelle, Person), Filter (Baustelle, Status,
+//  Kategorie, Zeitraum mit KW-Schalter), Gruppierung je Baustelle. Die
+//  Regel selbst ist `baustellenFiltern` (baustellenSicht.js); ein Prop
+//  `filter` ersetzt den Zustand der Leiste (Bänke).
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
+import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { artikelStand, normName } from "../logic.js";
 import {
-  baustellenGruppen, baustellenZaehler, baustellenFiltern,
+  baustellenGruppen, baustellenZaehler, baustellenFiltern, navFilter,
   sammelRueckgabePlan, sammelAusgabePlan, sammelAusfuehren,
 } from "../baustellenSicht.js";
 
@@ -37,7 +41,21 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
   filter = null }) {
   const gruppenAlle = useMemo(() => baustellenGruppen({ inventar, bewegungen, rueckgaben, weeks, now: new Date() }),
     [inventar, bewegungen, rueckgaben, weeks]);
-  const gruppen = useMemo(() => (filter ? baustellenFiltern(gruppenAlle, filter) : gruppenAlle), [gruppenAlle, filter]);
+  const nav = useModulNavigation("material", { standard: { gruppe: "baustelle", filter: { baustelle: [], status: "", kategorie: "", zeitraum: "" } } });
+  const wirkFilter = useMemo(() => filter || navFilter(nav), [filter, nav]);
+  const gruppen = useMemo(() => baustellenFiltern(gruppenAlle, wirkFilter), [gruppenAlle, wirkFilter]);
+  const navFilterDefs = useMemo(() => {
+    const kat = new Map();
+    for (const g of gruppenAlle) for (const z of [...g.positionen, ...g.zurueck]) if (z.kategorie) kat.set(z.kategorie, (kat.get(z.kategorie) || 0) + 1);
+    return [
+      { id: "baustelle", label: "Baustelle", mehrfach: true, optionen: gruppenAlle.map((g) => ({ wert: g.baustelle, label: g.baustelle, anzahl: g.positionenOffen })) },
+      { id: "status", label: "Status", optionen: [{ wert: "offen", label: tt("offen"), anzahl: zaehlerAlle(gruppenAlle, "positionen") }, { wert: "zurueck", label: tt("zurück"), anzahl: zaehlerAlle(gruppenAlle, "zurueck") }] },
+      { id: "kategorie", label: "Kategorie", optionen: [...kat.entries()].sort((a, b) => a[0].localeCompare(b[0], "de")).map(([wert, anzahl]) => ({ wert, label: tt(wert), anzahl })) },
+      { id: "zeitraum", label: "Zeitraum", optionen: [{ wert: "kw", label: tt("gewählte KW") }, { wert: "7", label: tt("letzte 7 Tage") }, { wert: "30", label: tt("letzte 30 Tage") }] },
+    ];
+  }, [gruppenAlle]);
+  const treffer = gruppen.reduce((s, g) => s + g.positionen.length + g.zurueck.length, 0);
+  const gesamt = zaehlerAlle(gruppenAlle, "positionen") + zaehlerAlle(gruppenAlle, "zurueck");
   const zaehler = useMemo(() => baustellenZaehler(gruppenAlle), [gruppenAlle]);
   const [auf, setAuf] = useState(null);           // offene Baustelle (normName)
   const [modus, setModus] = useState(null);       // { bs, art: "rueckgabe" | "ausgabe" }
@@ -155,6 +173,9 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
         {zaehler.aeltesteTage != null && <span className="kf-chip grau" style={{ marginLeft: 6 }}>{tt("älteste")}: {tageText(zaehler.aeltesteTage)}</span>}
       </div>
       <div className="sec-b">
+        {!filter && <ModulNavigation nav={nav} suche="Artikel, Nummer/QR, Baustelle, Person suchen" filter={navFilterDefs}
+          gruppen={[{ id: "baustelle", label: "Baustelle" }]} kw={wirkFilter.zeitraum === "kw"}
+          zaehler={{ treffer, gesamt, einheit: ["Position", "Positionen"] }} leer="Kein Material in dieser Auswahl." />}
         <div className="hint">{tt("Je Baustelle: was dort ist (ausgegeben, noch nicht zurück), wie viel, bei wem und seit wie vielen Tagen. Ausgabe und Rückgabe gehen Baustelle für Baustelle in einem Schritt; jede Position bleibt im Journal einzeln sichtbar.")}</div>
         {darfSchreiben && (
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
@@ -165,7 +186,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
           </div>)}
         {modus && modus.art === "ausgabe" && !gruppen.some((g) => normName(g.baustelle) === normName(modus.bs)) && ausgabeFormular(modus.bs)}
         {!gruppen.length
-          ? <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt(filter ? "Nichts gefunden." : "Kein Material auf einer Baustelle.")}</span></div>
+          ? (gruppenAlle.length ? null : <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Kein Material auf einer Baustelle.")}</span></div>)
           : <div className="kf-liste" style={{ marginTop: 10 }}>
             {gruppen.map((g) => {
               const k = normName(g.baustelle);
@@ -241,3 +262,5 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     </section>
   );
 }
+
+function zaehlerAlle(gruppen, feld) { return gruppen.reduce((s, g) => s + g[feld].length, 0); }
