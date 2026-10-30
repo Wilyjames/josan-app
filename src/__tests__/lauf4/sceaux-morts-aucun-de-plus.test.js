@@ -98,6 +98,16 @@ const CONNUS = new Map(Object.entries({
   "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageEntfernen#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
   "2026-11-27|statistiker|falscher-akteur|verwaltungRepository.urlaubVorlageSetzen#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
   "2026-11-29|statistiker|falscher-akteur|verwaltungRepository.medizinischOeffnen#kontrolle": "verwaltung (r35 Q4, rejoué : qm falscher-akteur)",
+  // 30.10.2026, QCM B7 b (Inhaber : « la paie … peut lire et écrire » les congés, LOS-R1B) : urlaubSpeichern et
+  // urlaubJahrUebernehmen passent au domaine `urlaubkonto` (FAKTEN de kontrollen.mjs). Le LIVE RIGHT REMOVED
+  // se joue par domaine, au jour le plus tardif de ses portes : il quitte le 07.12 (domaine verwaltung) pour
+  // le 27.11 (domaine urlaubkonto). Les gestes de remplacement (2026-11-27 recht-entzogen ×2, rechte-entzug et
+  // rechte-rueckgabe urlaubkonto) sont au Drehbuch. 30.10.2026 (K1-R1-NACHZUG) : rejoués par le joueur du banc
+  // (banc-jourjeu, K2_JOUR=2026-11-27, depuis SCHNAPPSCHUSS-BANC-2026-11-26), fin de BEWEIS-BANC-2026-11-27.jsonl ;
+  // même verdict que les deux sceaux du 07.12 (LIVE RIGHT REMOVED vert, l'oracle du geste FAIL). Les deux lignes
+  // du 07.12 restent mortes jusqu'au rejeu du 07.12 à la pose (une ligne de preuve ne s'efface pas à la main).
+  "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle": "verwaltung (QCM B7 b, LOS-R1B : domaine urlaubkonto, rejoué le 27.11 ; ligne du 07.12 retirée au rejeu à la pose)",
+  "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle": "verwaltung (QCM B7 b, LOS-R1B : domaine urlaubkonto, rejoué le 27.11 ; ligne du 07.12 retirée au rejeu à la pose)",
   "2026-12-03|statistiker|falscher-akteur|abschlussRepository.oeffnen#kontrolle": "lohn (r35 Q4, rejoué : qm falscher-akteur)",
   "2026-12-03|statistiker|falscher-akteur|abschlussRepository.schliessen#kontrolle": "lohn (r35 Q4, rejoué : qm falscher-akteur)",
   "2026-12-03|statistiker|falscher-akteur|zeitbefundRepository.abrechnungSetzen#kontrolle": "zeitbefund (r35 Q4, rejoué : qm falscher-akteur)",

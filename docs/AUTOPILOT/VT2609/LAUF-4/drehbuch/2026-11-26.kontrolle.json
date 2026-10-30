@@ -34694,7 +34694,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Urlaubskonten (Anspruch, Übertrag)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
@@ -34716,10 +34716,10 @@
      "zeile": "src/modules/verwaltung/repository.js:3607",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Urlaubskonten (Anspruch, Übertrag)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": true,
-     "bereich": "verwaltung"
+     "bereich": "urlaubkonto"
     }
    ],
    "deckt": [

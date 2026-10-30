@@ -333,10 +333,14 @@ const SEIT_QM1 = Object.freeze([
   "auditmappe",
 ]);
 
+// 30.10.2026 · QCM LOS-R1 (Inhaber-Entscheide) : une vue EXISTANTE donnée à un profil de plus,
+// nommée ici avec sa décision — C5 b (l'Einsatzleitung attribue des tâches), B7 b (la paie voit les congés).
+const GEWAEHRT_QCM = Object.freeze({ einsatzleiter: ["todosall"], lohn: ["urlaubverw"] });
+
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
   for (const [profil, [vues, start]] of Object.entries(AUTRES)) {
     it(`${profil} garde ses ${vues} vues et son accueil « ${start} »`, () => {
-      const avantQM2 = DISPO_ALLOW[profil].filter((v) => !SEIT_QM1.includes(v));
+      const avantQM2 = DISPO_ALLOW[profil].filter((v) => !SEIT_QM1.includes(v) && !(GEWAEHRT_QCM[profil] || []).includes(v));
       expect(avantQM2, `${profil} a gagné ou perdu une vue hors de SEIT_QM1`)
         .toHaveLength(vues);
       // 07.10.2026 · clause 384 (réponse 1) : l'arrivée est la Lage pour tous ;

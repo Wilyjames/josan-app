@@ -2619,6 +2619,16 @@
       "spalte:waechter_uhr.letzter_lauf_ok",
       "spalte:waechter_uhr.letzter_tick",
       "spalte:waechter_uhr.uebernommen"
+    ],
+    "20261031138200": [
+      "policy:buero_konditionen.buero_konditionen_select",
+      "policy:buero_monatsabschluss.buero_monatsabschluss_select",
+      "policy:kraftstoff_lohnabzuege.kraftstoff_lohnabzuege_schreiben",
+      "policy:kraftstoff_lohnabzuege.kraftstoff_lohnabzuege_select"
+    ],
+    "20261031138300": [
+      "funktion:verlauf_ohne_fixgehalt(p text)",
+      "koerper:verlauf_ohne_fixgehalt(p text)"
     ]
   }
 }

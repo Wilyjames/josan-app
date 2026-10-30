@@ -35046,7 +35046,7 @@
      "ergebnis": "refus",
      "motif": "Keine Berechtigung für diese Korrektur",
      "quelle": "src/modules/koordination/repository.js:720",
-     "sieht": false,
+     "sieht": true,
      "garde": "eigen"
     }
    ],
@@ -35060,7 +35060,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf (sans le droit) tente koordinationRepository.todoPruefungAufheben : refus, l'action est absente de son écran",
+   "text": "Marek Wolf (sans le droit) tente koordinationRepository.todoPruefungAufheben : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "todosall",
     "anker": [

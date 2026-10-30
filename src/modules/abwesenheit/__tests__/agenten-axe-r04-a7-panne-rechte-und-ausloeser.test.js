@@ -67,8 +67,9 @@ describe("R04 · A1 — qui voit, qui approuve, qui corrige un compteur", () => 
     expect(ansichtenVon("einsatzleiter"), "l'Einsatzleitung ne corrige pas un compteur")
       .not.toContain("urlaubverw");
     expect(ansichtenVon("teamleiter")).not.toContain("urlaubverw");
-    expect(ansichtenVon("lohn"), "le Lohn LIT le compte par le Nachweis, il ne l'écrit pas")
-      .not.toContain("urlaubverw");
+    // 30.10.2026 · QCM B7 b (Inhaber) : « la paie voit les jours des congés » — le Lohn a l'écran du compte.
+    expect(ansichtenVon("lohn"), "le Lohn voit le compte des congés (QCM B7)")
+      .toContain("urlaubverw");
   });
 
   it("② la libération d'une Schicht est le droit de l'EINSATZLEITUNG, et de personne d'autre", () => {

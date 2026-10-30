@@ -26,7 +26,7 @@
 //  kosten_zuordnungen, stats_rentabilitaet_*). Aucune I/O ici — le
 //  repository (kv/tables) et le composant branchent ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
 import { LOHNART_GRUNDLOHN } from "../../lib/lohn.js";
@@ -773,7 +773,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     // (appelant ancien, banc) : on ne juge pas, comme avant.
     const ohneStunden = e.net != null && !(+e.net > 0) && !(+lohnBy[e.id] > 0);
     if (e.wirk && e.wirk.zaehlt && !ohneStunden) {
-      row.anzahl += 1;
+      row.anzahl += 1; (row._personen || (row._personen = new Set())).add(clean(e.name).toLowerCase() || String(e.id));   // QCM C7 : Personen je Baustelle
       row._tage.add(`${e.baustelle}|${e.wi}|${e.tag}`);
       if (!row._tagDatum) row._tagDatum = new Map();
       row._tagDatum.set(`${e.baustelle}|${e.wi}|${e.tag}`, eTag);
@@ -1474,7 +1474,7 @@ export function rentabilitaetJeBaustelle({
       defizit: r.erloesCt > 0 && gewinnCt < 0,
       // …et ce qui attend une facture se compte à part, sous son vrai nom.
       erloesFehlt: r.erloesCt === 0 && kostenCt > 0,
-      anzahl: r.anzahl, tage: r.tage,
+      anzahl: r.anzahl, tage: r.tage, personen: r._personen ? r._personen.size : 0, kleineGruppe: istKleineGruppe(r._personen ? r._personen.size : 0, r.lohnCt),
       _ct: { lohn: r.lohnCt, kraftstoff: r.kraftstoffCt, material: r.materialCt,
         sonstige: r.sonstigeCt, pauschal: r.pauschalCt, kosten: kostenCt,
         unterkunft: unterkunftCt, kfz: kfzCt, sonstigeRest: sonstigeRestCt,
