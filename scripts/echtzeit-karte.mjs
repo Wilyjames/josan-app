@@ -51,6 +51,9 @@ const NICHT_GELESEN = {
     "state:nichtkonformitaeten",   // BaustellenPostfach.jsx → audit/nichtkonformitaeten.js : la requête ["nichtkonformitaeten"]
     "file:*", "file:kfd-demo-ln7", "file:lnf-demo-kl",   // files.js (saveFile, écriture) et managementRepository.js : les octets, jamais le catalogue
   ],
+  // K4-GPT-PERF-D2 (30.10.2026) : ln/hooks.js lit ses documents par `dokumenteListeAbfrage()` (listenLeser.js) ; la fenêtre
+  // de la requête voisine ["fin","raw"] (sGet("state:finanzen")) l'attrapait. ["fin"] ne lit jamais state:dokumente.
+  fin: ["state:dokumente"],
 };
 const nichtGelesen = (wurzel, k) => (NICHT_GELESEN[wurzel] || []).includes(k);
 

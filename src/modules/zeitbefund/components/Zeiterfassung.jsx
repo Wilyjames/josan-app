@@ -37,7 +37,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useState, useRef } from "rea
 import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -1375,8 +1375,8 @@ const ROLLE_WORT = {
  *  formulaire s'ouvre : `lib/dokument/ablage.js` traîne le moteur PDF, et le
  *  charger avec la grille ferait payer à chaque ouverture de la Zeiterfassung
  *  une pièce que presque personne n'attache ([[chargement-95-morceaux-eager]]). */
-const dokumenteLaden = () => import("../../../lib/dokument/ablage.js")
-  .then((m) => m.dokumentAblage.liste());
+//  K4-GPT-PERF-D2 (33-egress M) : über den Listen-Leser (`dokumenteListeAbfrage`), immer noch erst beim Öffnen —
+//  kv/dual die Zeile wie bisher, tables die Köpfe (belegOptionen liest nur Kopf-Felder : id, wurzel, version, ausgabe, rueckgabe, vorlage, akte, baustelle).
 
 function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   darfSehen, refusSehen, eigeneRolle, onAbrechnen, onAbrechnungZurueck, onGesehen,
@@ -1395,8 +1395,8 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   const [text, setText] = useState("");
   const [nachtragGrund, setNachtragGrund] = useState("");
   const [belegId, setBelegId] = useState("");
-  const dokQ = useQuery({ queryKey: ["dokumente"], queryFn: dokumenteLaden,
-    enabled: !!offen });
+  const dokQ = useQuery({ ...dokumenteListeAbfrage(), enabled: !!offen });
+  // (K4-GPT-PERF-D2 : vorher eigener Schlüssel und der ganze Katalog, unter tables die ganze Zeile state:dokumente)
   const baustelleKey = z.ort && z.ort.weekTag != null && z.ort.bi != null
     ? `${z.ort.weekTag}|${z.ort.bi}` : "";
   // `null` = le dépôt n'est pas lu (fermé, en cours ou illisible) — jamais
