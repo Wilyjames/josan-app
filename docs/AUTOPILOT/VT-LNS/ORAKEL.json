@@ -28,18 +28,18 @@
   },
 
   "lohn_brut_je_mitarbeiter": {
-    "_": "Le BRUTTO de la surface CHANTIER (`berechneLohnMonat` + `mitAbzuegen`) : Schichten + absences PAYÉES au Grundlohn nu. Le Büro a sa propre paie (décision 29) et n'y entre pas. MIS À JOUR le 22.10.2026, ordre de Wilfrid (« il doit par jour travailler 8 heures au moins ») : depuis le Stichtag 22.10, les jours sous 8 h portent le plancher (Lohnart 1006) — octobre monte de +125,10 (NW02) et +198,10 (NW03), relus dans le moteur ; NW01 et septembre ne bougent pas.",
+    "_": "Le BRUTTO de la surface CHANTIER (`berechneLohnMonat` + `mitAbzuegen`) : Schichten + absences PAYÉES au Grundlohn nu. Le Büro a sa propre paie (décision 29) et n'y entre pas. MIS À JOUR le 22.10.2026, ordre de Wilfrid (« il doit par jour travailler 8 heures au moins ») : depuis le Stichtag 22.10, les jours sous 8 h portent le plancher (Lohnart 1006) — octobre monte de +125,10 (NW02) et +198,10 (NW03), relus dans le moteur ; NW01 et septembre ne bougent pas. MIS À JOUR le 30.10.2026, QCM B3 (Inhaber : « un mitarbeiter qui va au schulung est payer que s il est vollzeit ») : la UP de NW03 (Teilzeit, 8 h par mois au Grundlohn nu 15,20) n'est plus payée — −121,60 en septembre et en octobre, relu dans le moteur ; NW01 et NW02 (Vollzeit) ne bougent pas.",
     "NW01": { "2026-09": 3817.2, "2026-10": 4262.8, "kumuliert": 8080.0 },
     "NW02": { "2026-09": 3428.45, "2026-10": 3492.65, "kumuliert": 6921.1 },
-    "NW03": { "2026-09": 2877.8, "2026-10": 3106.7, "kumuliert": 5984.5 },
-    "summe_kumuliert": 20985.6
+    "NW03": { "2026-09": 2756.2, "2026-10": 2985.1, "kumuliert": 5741.3 },
+    "summe_kumuliert": 20742.4
   },
 
   "absenzen_bezahlt": {
-    "_": "La part du Brutto qui n'a AUCUN chantier : Krank / Urlaub / UP au Grundlohn nu. C'est exactement l'écart entre `lohn_brut` et `lohn_einsatz`. NW03 est en Teilzeit : son Krank est DOCUMENTÉ et NON payé (n°64).",
+    "_": "La part du Brutto qui n'a AUCUN chantier : Krank / Urlaub / UP au Grundlohn nu. C'est exactement l'écart entre `lohn_brut` et `lohn_einsatz`. NW03 est en Teilzeit : son Krank est DOCUMENTÉ et NON payé (n°64) ; depuis le QCM B3 (30.10.2026) sa UP aussi : il ne reste que l'Urlaub, 8 h × 15,20 par mois.",
     "NW01": { "2026-09": 480.0, "2026-10": 800.0, "kumuliert": 1280.0 },
     "NW02": { "2026-09": 512.0, "2026-10": 384.0, "kumuliert": 896.0 },
-    "NW03": { "2026-09": 243.2, "2026-10": 243.2, "kumuliert": 486.4 }
+    "NW03": { "2026-09": 121.6, "2026-10": 121.6, "kumuliert": 243.2 }
   },
 
   "buero_lohn": {
@@ -60,7 +60,7 @@
     "_": "Brutto − Abzüge, régime d'arrondi « none » : la ligne se referme sans Lohnart 2001. La somme des lignes du DATEV vaut l'Auszahlung au centime, pour les six (homme × mois).",
     "NW01": { "2026-09": 3492.2, "2026-10": 4262.8, "kumuliert": 7755.0 },
     "NW02": { "2026-09": 3228.45, "2026-10": 3492.65, "kumuliert": 6721.1 },
-    "NW03": { "2026-09": 2837.8, "2026-10": 3106.7, "kumuliert": 5944.5 }
+    "NW03": { "2026-09": 2716.2, "2026-10": 2985.1, "kumuliert": 5701.3 }
   },
 
   "zuschlaege_je_monat": {
@@ -78,13 +78,13 @@
   },
 
   "azk": {
-    "_": "Cahier §7. Le Vormonat de septembre est SAISI (+4,0 / −2,0 / +6,0) ; le NEU de septembre devient le Vormonat d'octobre par la chaîne. `soll` vient du contrat (Vollzeit 168 h, Teilzeit 100 h) ; `ist` compte les heures d'Einsatz PLUS les catégories documentées (payées ou non — n°104).",
+    "_": "Cahier §7. Le Vormonat de septembre est SAISI (+4,0 / −2,0 / +6,0) ; le NEU de septembre devient le Vormonat d'octobre par la chaîne. `soll` vient du contrat (Vollzeit 168 h, Teilzeit 100 h) ; `ist` compte les heures d'Einsatz PLUS les catégories documentées (payées ou non — n°104), SAUF la UP non payée : QCM W1I.5 (30.10.2026), la Schulung ne se crédite que si elle est du temps de travail payé — NW03 (Teilzeit) perd 8 h d'Ist par mois, d'où −8 en septembre et −16 au NEU d'octobre par la chaîne.",
     "NW01": { "2026-09": { "soll": 168, "ist": 183, "vormonat": 4, "aufbau": 15, "abbau": 0, "neu": 19 },
               "2026-10": { "soll": 168, "ist": 202.05, "vormonat": 19, "aufbau": 34.05, "abbau": 0, "neu": 53.05 } },
     "NW02": { "2026-09": { "soll": 168, "ist": 200, "vormonat": -2, "aufbau": 32, "abbau": 0, "neu": 30 },
               "2026-10": { "soll": 168, "ist": 195.93, "vormonat": 30, "aufbau": 27.93, "abbau": 0, "neu": 57.93 } },
-    "NW03": { "2026-09": { "soll": 100, "ist": 190.5, "vormonat": 6, "aufbau": 90.5, "abbau": 0, "neu": 96.5 },
-              "2026-10": { "soll": 100, "ist": 190.69, "vormonat": 96.5, "aufbau": 90.69, "abbau": 0, "neu": 187.19 } }
+    "NW03": { "2026-09": { "soll": 100, "ist": 182.5, "vormonat": 6, "aufbau": 82.5, "abbau": 0, "neu": 88.5 },
+              "2026-10": { "soll": 100, "ist": 182.69, "vormonat": 88.5, "aufbau": 82.69, "abbau": 0, "neu": 171.19 } }
   },
 
   "vma": {
