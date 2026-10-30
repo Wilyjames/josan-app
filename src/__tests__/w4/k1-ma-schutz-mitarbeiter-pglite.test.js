@@ -20,7 +20,13 @@
 //      hält derselbe Schutz — er hängt nicht an der Projektion.
 //   ⑦ die Migration ändert kein Recht und bindet kein Recht an eine Rolle ;
 //      die Form der beiden Funktionen bleibt.
-//  K1_MA_SCHUTZ_OHNE_FIX=1 : die Basis ohne 110600 (② ③ ④ ⑥ rot).
+//   ⑧ mit K3-SAKRA-LN-AENDERN (120300) : die Folge-Migration 20261031136600
+//      hält BEIDE Kontoart-Regeln (110600 und 120300) in einer Fassung.
+//  Die Rolle mitarbeiter darf Zeilen tragen, die der Katalog für Mitarbeiter
+//  vorsieht (Saat 120300 : ln.sakra_aendern) — jede andere ist verboten, und
+//  keine vorhandene verschwindet (AUSGANG, streng verglichen).
+//  K1_MA_SCHUTZ_OHNE_FIX=1 : die Basis ohne 110600 (② rot) ;
+//  K1_MA_SCHUTZ_OHNE_FOLGE=1 : ohne 136600 (⑧ rot).
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -31,6 +37,11 @@ import { baseAufbauen, aendern, U } from "./_ma-schreiben.js";
 
 const MIGRATION = "20261031110600_k1_ma_schutz_kontotyp.sql";
 const OHNE_FIX = process.env.K1_MA_SCHUTZ_OHNE_FIX === "1";
+const FOLGE = "20261031136600_k1_ma_schutz_nach_sakra.sql";
+const OHNE_FOLGE = process.env.K1_MA_SCHUTZ_OHNE_FOLGE === "1";
+// die Zeilen der Rolle mitarbeiter, mit denen die Welt beginnt : genau die Saat von 120300
+const AUSGANG_ERWARTET = ["ln.sakra_aendern"];
+let AUSGANG = null;
 const MIG_PFAD = path.join(process.cwd(), "supabase/migrations", MIGRATION);
 // die Fassung davor, Wort für Wort (20261030130300)
 const SITZUNG_ALT = fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261030130300_ext13_ma_sitzung_rollen_einmal.sql"), "utf8")
@@ -60,6 +71,11 @@ async function sitzung(sub) {
   finally { await db.query("select set_config('request.jwt.claims', '', false)"); }
 }
 const maZeilen = async () => (await q("select permission from public.role_permissions where rolle = 'mitarbeiter' order by 1")).map((r) => r.permission);
+// Zeilen der Rolle mitarbeiter, die der Katalog NICHT für Mitarbeiter vorsieht : immer leer
+const fremdeMaZeilen = async () => (await q(`select rp.permission from public.role_permissions rp
+    where rp.rolle = 'mitarbeiter' and not exists (select 1 from public.rechte_katalog k
+      where k.recht = rp.permission and 'mitarbeiter' = any (k.standard)) order by 1`)).map((r) => r.permission);
+const mitAusgang = (...dazu) => [...new Set([...AUSGANG, ...dazu])].sort();
 // MA-A (Anna) schreibt die Zelle von MA-B (Bert) : KW43, Block 0, Dienstag, Person 1
 const fremdeZelle = () => aendern(db, "anna", "state:ist", (m) => ({ ...m, KW43_0_1_1: { von: "07:00", bis: "23:00" } }), {});
 const eigeneZelle = () => aendern(db, "anna", "state:ist", (m) => ({ ...m, KW43_0_1_0: { von: "07:00", bis: "15:00" } }), {});
@@ -75,7 +91,7 @@ const WOCHE = {
 };
 
 beforeAll(async () => {
-  db = await baseAufbauen({ ohne: OHNE_FIX ? [MIGRATION] : [] });
+  db = await baseAufbauen({ ohne: [...(OHNE_FIX ? [MIGRATION] : []), ...(OHNE_FOLGE ? [FOLGE] : [])] });
   for (const [id, mail] of [[ADMIN, "admin@test"], [INAKTIV, "inaktiv@test"], [OHNE_PROFIL, "geist@test"]])
     await q("insert into auth.users (id, email) values ($1, $2)", [id, mail]);
   await q("insert into public.profiles (id, email, role, drole) values ($1, 'admin@test', 'disposition', 'master')", [ADMIN]);
@@ -85,8 +101,10 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("K1-MA-SCHUTZ · ① Ausgangslage", () => {
-  it("① keine Mitarbeiter-Zeile ; MA-Sitzung ; MA-A schreibt die eigene Zelle, die von MA-B nicht (42501)", async () => {
-    expect(await maZeilen()).toEqual([]);
+  it("① nur vorgesehene Mitarbeiter-Zeilen (Saat 120300) ; trotzdem MA-Sitzung ; MA-A schreibt die eigene Zelle, die von MA-B nicht (42501)", async () => {
+    AUSGANG = await maZeilen();
+    expect(AUSGANG).toEqual(AUSGANG_ERWARTET);
+    expect(await fremdeMaZeilen()).toEqual([]);
     expect(await sitzung(U.anna)).toBe(true);
     expect(await sitzung(U.dispo)).toBe(false);
     expect(await sitzung(ADMIN)).toBe(false);
@@ -109,7 +127,8 @@ describe("K1-MA-SCHUTZ · ② ③ (A) die Spalte « Mitarbeiter » ist am Server
     const f = await fehler(setzen([{ rolle: "teamleiter", recht: "sonder.werksreset", an: true }, { rolle: "mitarbeiter", recht: "ansicht.plan", an: true }]));
     expect(f && f.code).toBe("42501");
     expect((await q("select 1 from public.role_permissions where rolle = 'teamleiter' and permission = 'sonder.werksreset'")).length).toBe(0);
-    expect(await maZeilen()).toEqual([]);
+    expect(await maZeilen()).toEqual(AUSGANG);
+    expect(await fremdeMaZeilen()).toEqual([]);
     expect(await journal()).toBe(j0);
     expect(await sitzung(U.anna)).toBe(true);
     verweigert(await fremdeZelle());
@@ -125,16 +144,17 @@ describe("K1-MA-SCHUTZ · ② ③ (A) die Spalte « Mitarbeiter » ist am Server
   it("③ ein für Mitarbeiter vorgesehenes Recht (Katalog-Standard ∋ mitarbeiter) bleibt einstellbar — und die Wache bleibt an", async () => {
     const vorgesehen = (await q("select recht from public.rechte_katalog where 'mitarbeiter' = any (standard) order by 1")).map((r) => r.recht);
     expect(vorgesehen).toContain("sonder.verdienst_eigen");
+    expect(vorgesehen).toContain("ln.sakra_aendern");
     await setzen([{ rolle: "mitarbeiter", recht: "sonder.verdienst_eigen", an: true }]);
-    expect(await maZeilen()).toEqual(["sonder.verdienst_eigen"]);
+    expect(await maZeilen()).toEqual(mitAusgang("sonder.verdienst_eigen"));
     expect((await als(U.anna, () => q("select public.hat_recht('sonder.verdienst_eigen') v"), { rolle: "mitarbeiter" }))[0].v).toBe(true);
     // (B) : die Zeile schaltet die MA-Wache NICHT ab
     expect(await sitzung(U.anna)).toBe(true);
     expect(await sitzung(U.bert)).toBe(true);
     verweigert(await fremdeZelle());
-    // Entziehen geht immer (es gibt nichts)
+    // Entziehen geht immer (es gibt nichts) — und nimmt NUR diese Zeile : die Saat bleibt
     await setzen([{ rolle: "mitarbeiter", recht: "sonder.verdienst_eigen", an: false }]);
-    expect(await maZeilen()).toEqual([]);
+    expect(await maZeilen()).toEqual(AUSGANG);
   });
 });
 
@@ -152,8 +172,9 @@ describe("K1-MA-SCHUTZ · ④ ⑤ (B) die MA-Sitzung hängt am Kontotyp", () => 
       expect(await eigeneZelle()).toMatchObject({ ok: true });
       // Entziehen bleibt möglich : die Spalte lässt sich aufräumen
       await setzen([{ rolle: "mitarbeiter", recht: "ansicht.plan", an: false }]);
-      expect(await maZeilen()).toEqual([]);
-    } finally { await q("delete from public.role_permissions where rolle = 'mitarbeiter'"); }
+      expect(await maZeilen()).toEqual(AUSGANG);
+    } finally { await q("delete from public.role_permissions where rolle = 'mitarbeiter' and permission = 'ansicht.plan'"); }
+    expect(await maZeilen()).toEqual(AUSGANG);
   });
 
   it("⑤ ohne Mitarbeiter-Zeile : dieselbe Antwort wie die Fassung davor, für jedes Konto", async () => {
@@ -192,7 +213,7 @@ describe("K1-MA-SCHUTZ · ⑥ C1.b « retire » : der Schutz hängt nicht an der
       expect(await sitzung(U.anna)).toBe(true);
       verweigert(await fremdeZelle());
     } finally {
-      await q("delete from public.role_permissions where rolle = 'mitarbeiter'");
+      await q("delete from public.role_permissions where rolle = 'mitarbeiter' and permission = 'ansicht.plan'");
       await q("delete from public.app_state_eigen_spec");
       for (const z of spec) await q("insert into public.app_state_eigen_spec (grundschluessel, spec, notiz) values ($1, $2::jsonb, $3)", [z.grundschluessel, z.spec, z.notiz]);
     }
@@ -227,5 +248,22 @@ describe("K1-MA-SCHUTZ · ⑦ kein Recht geändert, keines an eine Rolle gebunde
       cfg: ["search_path=public, pg_temp"], lang: "plpgsql", anon: false, auth: false, svc: false });
     expect(await form("public.rechte_setzen(jsonb)")).toEqual({ args: "p_aenderungen jsonb", ret: "jsonb", v: "v", def: true,
       cfg: ["search_path=public, pg_temp"], lang: "plpgsql", anon: false, auth: true, svc: true });
+  });
+});
+
+describe("K1-MA-SCHUTZ · ⑧ zusammen mit K3-SAKRA-LN-AENDERN (120300) : eine Fassung, beide Kontoart-Regeln", () => {
+  it("⑧ die gültige app_state_ma_sitzung trägt profiles.role (110600) UND aktuelle_rollen = {mitarbeiter} (120300)", async () => {
+    const def = (await eins("select pg_get_functiondef('public.app_state_ma_sitzung()'::regprocedure) d")).d;
+    expect(def).toMatch(/p\.role = 'mitarbeiter'/);
+    expect(def).toMatch(/v_rollen = ARRAY\['mitarbeiter'::text\]|v_rollen = array\['mitarbeiter'\]::text\[\]/i);
+    expect(def).toMatch(/not exists \(select 1 from public\.role_permissions rp/);
+    expect((def.match(/aktuelle_rollen\(\)/g) || []).length, "ein Aufruf (EXT-13 ①)").toBe(1);
+    expect(await maZeilen()).toEqual(AUSGANG);
+  });
+
+  it("⑧b Konto ohne Profil mit Rolle mitarbeiter im Token, Mitarbeiter-Zeile vorhanden : MA-Sitzung (Regel 120300)", async () => {
+    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: OHNE_PROFIL, role: "authenticated", user_role: "mitarbeiter" })]);
+    try { expect((await eins("select public.app_state_ma_sitzung() s")).s).toBe(true); }
+    finally { await db.query("select set_config('request.jwt.claims', '', false)"); }
   });
 });
