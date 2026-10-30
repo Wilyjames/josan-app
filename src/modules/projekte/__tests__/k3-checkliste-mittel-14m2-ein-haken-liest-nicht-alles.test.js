@@ -89,6 +89,22 @@ describe("14-M2 · ein Haken liest den Akten-Speicher nicht noch zweimal ganz", 
     expect(p && p.geprueft, "der Haken bleibt im Cache").toBe(true);
   });
 
+  it("ein Haken WÄHREND der Erstlesung: die Daten kommen trotzdem an, mit dem Haken (K3-PRÜFER-G 6524998652)", async () => {
+    for (const a of abos) a();
+    abos = [];
+    queryClient.clear();
+    const erst = new QueryObserver(queryClient, { queryKey: ["akten", "raw"], queryFn: async () => {
+      const alt = await sGet(AKTEN_KEY, null); await new Promise((r) => setTimeout(r, 50)); return alt; } });
+    abos = [erst.subscribe(() => {})];
+    await new Promise((r) => setTimeout(r, 5));
+    await aktenRepository.punktGeprueft(NR, "A.2.1", true, DROIT);
+    await new Promise((r) => setTimeout(r, 120));
+    const q = queryClient.getQueryState(["akten", "raw"]);
+    expect(q.status, "nicht im Laden hängen geblieben").toBe("success");
+    const p = (queryClient.getQueryData(["akten", "raw"]).eintraege.find((e) => e.nummer === NR).pruefungen || {})["A.2.1"];
+    expect(p && p.geprueft).toBe(true);
+  });
+
   it("ohne geöffneten Schirm wird kein Cache-Eintrag erfunden", async () => {
     for (const a of abos) a();
     abos = [];
