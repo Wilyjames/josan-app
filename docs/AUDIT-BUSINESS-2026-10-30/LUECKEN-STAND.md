@@ -1,6 +1,6 @@
 # LÜCKEN-STAND · Business-Audit 01–40 und ChatGPT-Audit
 
-K3-AUDIT-GESAMT · Auftrag #20 6522288025 (Inhaber: „ALLE Lücken des Audits müssen korrigiert werden“) · Basis `ad11ace5f` · Stand 30.10.2026, 13:36Z.
+K3-AUDIT-GESAMT · Auftrag #20 6522288025 (Inhaber: „ALLE Lücken des Audits müssen korrigiert werden“) · Basis `ad11ace5f` · Stand 30.10.2026, 13:45Z.
 Quellen: die 40 Einzeldateien dieses Ordners (467 Befunde) und `docs/AUTOPILOT/AUDIT-CHATGPT-2026-10-26/STAND-30-10.md` (`audit/gpt-stand` @ `4cee33994`, 14 offene oder teilweise erledigte Punkte; die 25 erledigten fehlen hier).
 
 **So wird die Datei gepflegt:**
@@ -16,22 +16,22 @@ Quellen: die 40 Einzeldateien dieses Ordners (467 Befunde) und `docs/AUTOPILOT/A
 
 | Stand | blockierend | hoch | mittel | klein | Summe |
 |---|---:|---:|---:|---:|---:|
-| offen | 0 | 13 | 71 | 118 | 202 |
-| in Arbeit | 0 | 31 | 55 | 18 | 104 |
-| RENDU | 0 | 15 | 18 | 10 | 43 |
+| offen | 0 | 13 | 66 | 108 | 187 |
+| in Arbeit | 0 | 31 | 61 | 27 | 119 |
+| RENDU | 0 | 15 | 18 | 11 | 44 |
 | ROT | 0 | 18 | 6 | 7 | 31 |
 | 2×GRÜN | 0 | 2 | 1 | 0 | 3 |
 | im Train | 0 | 0 | 2 | 0 | 2 |
 | in Prod | 0 | 0 | 0 | 0 | 0 |
-| wartet auf Inhaber | 1 | 17 | 33 | 15 | 66 |
+| wartet auf Inhaber | 1 | 17 | 32 | 15 | 65 |
 | **Summe** | 1 | 96 | 186 | 168 | **451** |
 
 **Je Konto** (Lücken mit Owner-Entscheid zählen bei K1, weil K1-WELLE0 die Fragen sammelt):
 
 | Konto | offen | in Arbeit | RENDU | ROT | 2×GRÜN | im Train | in Prod | wartet auf Inhaber | Summe |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| K1 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 66 | 77 |
-| K3 | 98 | 64 | 30 | 12 | 3 | 0 | 0 | 0 | 207 |
+| K1 | 0 | 11 | 0 | 0 | 0 | 0 | 0 | 65 | 76 |
+| K3 | 83 | 79 | 31 | 12 | 3 | 0 | 0 | 0 | 208 |
 | K4 | 104 | 29 | 13 | 19 | 0 | 2 | 0 | 0 | 167 |
 
 Stand: `offen` → `in Arbeit` → `RENDU` (gepusht, Prüfung läuft; „1×GRÜN“ = ein Konto grün) → `ROT` oder `2×GRÜN` (zwei Konten grün auf genau dem SHA) → `im Train` → `in Prod`. Hängt eine Lücke an mehreren Zweigen, zählt der schwächste Stand.
@@ -199,7 +199,7 @@ Je Paket: ein Agent, zwei Prüfer (einer aus K3, einer aus K4), Bank vorher rot 
 | `perf/d2-dokumente-tables` @ 833257424 (GRÜN, r365) | 13-K3, 33-4 |
 | `perf/d2-dokumente-tables` @ 833257424 (GRÜN, r365) + K4-KOLL-DOKUMENTE | 33-1 |
 
-**Belegt, alle Konten** (Stand 30.10. 13:36Z). Die Pakete in § 2.1/2.2 bleiben als Schnitt bestehen; die Lücken stehen in § 4 mit Konto, Agent, Zweig und Stand.
+**Belegt, alle Konten** (Stand 30.10. 13:45Z; Urteile bis 13:36Z). Die Pakete in § 2.1/2.2 bleiben als Schnitt bestehen; die Lücken stehen in § 4 mit Konto, Agent, Zweig und Stand.
 
 | Konto | Agent | Zweig | SHA | Stand | Lücken | Quelle |
 |---|---|---|---|---|---|---|
@@ -207,11 +207,13 @@ Je Paket: ein Agent, zwei Prüfer (einer aus K3, einer aus K4), Bank vorher rot 
 | K1 | K1-OFFLINE | `fix/k1-offline-plan` |  | in Arbeit | 35-1, 35-7, 35-2, 35-3, 35-4, 35-5 | #43 6523993416, 6523757901 (von K4) |
 | K1 | K1-URLAUB-JAHR | `fix/k1-urlaub-jahreswechsel` |  | in Arbeit | 18-H1, 18-H4 | #43 6523993416 (von K3) |
 | K3 | K3-FIX-ABWESENHEIT-LISTE | `fix/abwesenheit-liste` | 5bd24e979 | RENDU · 1×GRÜN | 18-M3, 18-K2, 18-K3 | #20 6522792558 / #43 6524128470 |
+| K3 | K3-FIX-ABWESENHEIT-LISTE | `fix/k3-abwesenheit-rest` |  | in Arbeit | 18-K4, 18-K5 | Leitstand-3 13:43Z |
 | K3 | K3-FIX-CHECKLISTE-TEXTE | `fix/checkliste-texte` | 23848f0e6 | RENDU · 1×GRÜN | 14-M4, 14-K1, 14-K2 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-FIX-GPT-RETEST | `prep/gpt-retest-p06-p10-p11` | 50bd00c30 | RENDU · 1×GRÜN | GPT-P06, GPT-P10, GPT-P11 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-FIX-MA-AU | `fix/ma-au` |  | in Arbeit | 02-H1 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-FIX-MA-AU | `fix/k3-ma-antraege` |  | in Arbeit | 02-H3, 02-M1, 02-M2 | #43 6523992482 |
 | K3 | K3-FIX-W1A-DATENSCHUTZ | `fix/w1a-datenschutz` | 273b51fef | 2×GRÜN | 19-H1, 19-M1 | #20 6522792558 / #43 6524128470 |
+| K3 | K3-FIX-W1A-DATENSCHUTZ | `fix/k3-verwaltung-mittel` |  | in Arbeit | 19-M2, 19-K1, 19-K2, 19-K4 | Leitstand-3 13:43Z |
 | K3 | K3-FIX-W1B-MA-PROJEKTION | `fix/w1b-ma-projektion` | 8938ab126 | ROT | 01-B3, 08-B3 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-FIX-W1C-VERSIONEN | `fix/w1c-versions-geprueft` | 176b7be11 | RENDU · 1×GRÜN | 13-H1, 11-H1, 19-M3, 19-M4 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-FIX-W1D-GELD-BUERO | `fix/w1d-geld-buero` | 34929a45e | RENDU | 16-H1, 16-H2, 16-H3 | #20 6522792558 / #43 6524128470 |
@@ -220,20 +222,22 @@ Je Paket: ein Agent, zwei Prüfer (einer aus K3, einer aus K4), Bank vorher rot 
 | K3 | K3-FIX-W1F-RUECKMELDUNG | `fix/k3-ma-dokumente` |  | in Arbeit | 04-1, 04-4, 04-6, 04-7, 04-9, 04-11, 04-14 | #43 6523992482 |
 | K3 | K3-FIX-W1G-NOTFALL | `fix/w1g-notfall-glocke` | 4b99385a4 | RENDU · 1×GRÜN | 01-B2 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-FIX-W1H-PLAN-KASTEN | `fix/w1h-plan-kasten` |  | in Arbeit | 05-H1, 06-H1, 06-M2 | #20 6522792558 / #43 6524128470 |
-| K3 | K3-FIX-W1H-PLAN-KASTEN | `fix/k3-plan-woche` |  | in Arbeit | 05-M1, 05-M3, 05-M4, 05-K1, 05-K2, 05-K3, 06-K1, 06-K2, 06-K3 | #43 6523992482 |
+| K3 | K3-FIX-W1H-PLAN-KASTEN | `fix/k3-plan-woche` |  | in Arbeit | 05-M1, 05-M3, 05-M4, 05-K3, 06-K1, 06-K2, 06-K3 | #43 6523992482 |
 | K3 | K3-FIX-W1I-ZAHLEN-MA | `fix/w1i-zahlen-ma` | 7f76fd421 | RENDU · 1×GRÜN | 03-H1, 03-M4 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-FIX-W1J-FEHLERZUSTAND | `fix/w1j-fehlerzustaende` | ac9d08652 | RENDU | 08-B1, 09-M3, 17-M5 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-FIX-W1K-WAECHTER | `fix/w1k-waechter-gate` | 467e93fb2 | RENDU · 1×GRÜN | 08-B2, 10-M5, 10-K1, 05-K1 | #20 6522792558 / #43 6524128470 |
+| K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  | in Arbeit | 08-B4, 08-B7, 08-B8, 08-B9, 10-M1, 10-M2, 10-M4, 10-K3, 10-K4 | Leitstand-3 13:43Z |
 | K3 | K3-FIX-W1L-RIEGEL | `fix/w1l-riegel-a`, `fix/w1l-riegel-b`, `fix/w1l-riegel-c` | fcb01a9e9, abcbecc99, a4e05f3c0 | ROT | 15-H2, 07-B-02, 09-H1, 10-H1, 12-1, 12-2, 12-5, 14-H2, 17-H2 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-FIX-W1M-RECHTE | `fix/w1m-rechte-live` | f4ba17670 | RENDU · 1×GRÜN | 20-H1, 20-M1, 20-M7 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-GPT-S03 | `fix/k3-sperre-failclosed` |  | in Arbeit | 17-M4, 16-K5, 16-M1, 16-M2, 16-M6 | #43 6523992482 |
 | K3 | K3-GPT-S03 | `docs/k3-s03-staging` |  | 2×GRÜN `40403621f`; Staging-Test, dann Inhaber-OK | GPT-S03 | #43 6524128470 |
+| K3 | K3-HELFER-STANDARD | `fix/k3-checkliste-mittel` |  | nur der Teil ohne Inhaber-Entscheid | 14-M2 | Leitstand-3 13:43Z |
 | K3 | K3-KASTEN-LOESCHEN-2 | `fix/kasten-loeschen` |  | in Arbeit | 06-M3, 06-M4 | #20 6522792558 / #43 6524128470 |
 | K3 | K3-KOLL-LOHN | `fix/koll-lohnsaetze`, `fix/k3-saetze-gueltig` | acbf13e2f | in Arbeit | 17-H1, 17-M6, 17-M1, 17-M2, 17-M3 | #43 6523992482 |
 | K3 | K3-KOLL-REST | `fix/koll-rest` | 302d53330 | RENDU · 1×GRÜN | 01-B5 | RUN |
 | K3 | K3-LN-FILTER | `fix/k3-ln-mittel` |  | in Arbeit | 13-M1, 13-M2, 13-M3, 12-4, 12-6, 12-7, 12-8 | #43 6523992482 |
 | K3 | K3-M04-D01-2 | `perf/d01-fk-index`, `fix/m04-fixture-angleich` |  | in Arbeit | GPT-D01, GPT-M04 | #43 6524128470 |
-| K3 | K3-PERF-LOHN-2 | `perf/lohn` |  | in Arbeit | 15-M2, 15-M3, 16-M5 | #43 6524128470 |
+| K3 | K3-PERF-LOHN-2 | `perf/lohn` |  | in Arbeit | 15-M3, 16-M5 | #43 6524128470 |
 | K3 | K3-REPARATUR | `fix/k3-reparatur-freigabe` |  | in Arbeit | 09-H2 | #43 6523992482 (von K1) |
 | K3 | K3-SAMMELFREIGABE | `fix/k3-lohn-sammelfreigabe` |  | in Arbeit | 15-H1 | #43 6523992482 (von K1) |
 | K3 | K3-SPIEGEL-F2 | `fix/k3-fuhrpark-mittel` |  | in Arbeit | 09-M1, 09-M2, 09-M5, 09-M6 | #43 6523992482 |
@@ -245,9 +249,7 @@ Je Paket: ein Agent, zwei Prüfer (einer aus K3, einer aus K4), Bank vorher rot 
 
 **Überschneidungen** (eine Lücke bei zwei Agenten):
 
-- 15-M2: Agenten K3 · K3-PERF-LOHN-2 und K3-ZUSCHLAG-SAETZE
-- 05-K2: Agenten K3 · K3-FIX-W1F-RUECKMELDUNG und K3-FIX-W1H-PLAN-KASTEN
-- 05-K1: Agenten K3 · K3-FIX-W1H-PLAN-KASTEN und K3-FIX-W1K-WAECHTER
+- keine
 
 Übergaben zwischen Konten, kein Konflikt: 18-H1/H4 K3 → K1 (K3-FIX-URLAUB-JAHR archiviert, nichts gebaut); 35-* K4 → K1 (K1-OFFLINE); 37-1/2/6 K4 → K1 (Übergabe `5c04500b7`); 09-H2 und 15-H1 K1 → K3; Bereich 27 (Rest) und 25-* K1 → K4.
 
@@ -396,8 +398,8 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 05-M2 | mittel | `src/legacy/App.js` | Zwei Rechte-Autoritäten für denselben Plan: planen ja, senden nein (oder umgekehrt) | K3-FIX-PLAN-SENDEN | K3 | — | `fix/k3-plan-senden` (Vorschlag) |  |  | Ziel r365 | nein | offen · berührt Quelle = E22 |
 | 05-M3 | mittel | `src/legacy/App.js` | Jede Änderung an plan:index lässt jeden offenen Browser den ganzen Index nachlesen | K3-FIX-PLAN-WOCHE | K3 | K3-FIX-W1H-PLAN-KASTEN | `fix/k3-plan-woche` |  |  | Ziel r365 | nein | in Arbeit |
 | 05-M4 | mittel | `src/modules/einsatzsteuerung/planSenden.js:216` | „Plan an alle senden“ schreibt die ganze Mitteilungsliste als einen Blob | K3-FIX-PLAN-SENDEN | K3 | K3-FIX-W1H-PLAN-KASTEN | `fix/k3-plan-woche` |  |  | Ziel r365 | nein | in Arbeit |
-| 05-K1 | klein | `src/legacy/App.js` | Präsenz-Takt auch für Nur-Leser und im Hintergrund-Tab | K3-FIX-PLAN-WOCHE | K3 | K3-FIX-W1K-WAECHTER + K3-FIX-W1H-PLAN-KASTEN | `fix/w1k-waechter-gate`, `fix/k3-plan-woche` | w1k-waechter-gate 467e93fb2 | K3 GRÜN 6523254566 | Ziel r365 | nein | in Arbeit |
-| 05-K2 | klein | `src/modules/einsatzsteuerung/planSenden.js:216-221` | Erfolgs-Toast vor dem Speichern | K3-FIX-PLAN-SENDEN | K3 | K3-FIX-W1F-RUECKMELDUNG + K3-FIX-W1H-PLAN-KASTEN | `fix/w1f-ehrliche-rueckmeldung`, `fix/k3-plan-woche` |  |  | Ziel r365 | nein | in Arbeit |
+| 05-K1 | klein | `src/legacy/App.js` | Präsenz-Takt auch für Nur-Leser und im Hintergrund-Tab | K3-FIX-PLAN-WOCHE | K3 | K3-FIX-W1K-WAECHTER | `fix/w1k-waechter-gate` | 467e93fb2 | K3 GRÜN 6523254566 | Ziel r365 | nein | RENDU · 1×GRÜN |
+| 05-K2 | klein | `src/modules/einsatzsteuerung/planSenden.js:216-221` | Erfolgs-Toast vor dem Speichern | K3-FIX-PLAN-SENDEN | K3 | K3-FIX-W1F-RUECKMELDUNG | `fix/w1f-ehrliche-rueckmeldung` |  |  | Ziel r365 | nein | in Arbeit |
 | 05-K3 | klein | `src/legacy/App.js` | Leerer Mandant: Hinweis „Woche anlegen“ nur für den Administrator | K3-FIX-PLAN-KASTEN | K3 | K3-FIX-W1H-PLAN-KASTEN | `fix/k3-plan-woche` |  |  | Ziel r364 | nein | in Arbeit |
 | 06-H1 | hoch | `src/legacy/App.js` | Umbenennen verschiebt die Adresse bei jedem Tastendruck und nur für diese Woche | K3-FIX-PLAN-KASTEN | K3 | K3-FIX-W1H-PLAN-KASTEN | `fix/w1h-plan-kasten` |  |  | Ziel r364 | nein | in Arbeit |
 | 06-H2 | hoch | `src/legacy/App.js` | „Besondere Anforderungen“ hängen an der Positionsnummer der Woche | K3-FIX-KASTEN-HINWEISE | K1 | K1-WELLE0 | `fix/k3-kasten-hinweise` (Vorschlag) |  |  | Ziel r365 | nein | wartet auf Inhaber (E11) |
@@ -423,12 +425,12 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 08-B1 | hoch | `src/modules/unterkunft/components/UnterkunftBereich.js` | alleGeladen prüft nur isSuccess. Scheitert eine der fünf Abfragen (offline, Zeitüberschreitung, Rechte), bl … | K3-FIX-UNTERKUNFT | K3 | K3-FIX-W1J-FEHLERZUSTAND | `fix/w1j-fehlerzustaende` | ac9d08652 |  | Ziel r365 | nein | RENDU |
 | 08-B2 | hoch | `src/legacy/App.js` | Der Wächter ist ohne Rollenbedingung in der Dispo-Hülle montiert. Jede der 14 Dispo-Rollen (Lohn, Material, … | K3-FIX-WAECHTER-GATE | K3 | K3-FIX-W1K-WAECHTER | `fix/w1k-waechter-gate` | 467e93fb2 | K3 GRÜN 6523254566 | Ziel r364 | nein | RENDU · 1×GRÜN |
 | 08-B3 | hoch | `src/legacy/App.js` | Die MA-Projektion r35 nennt E1–E9 (plan, antraege, msgs, material, anwesen, ln, psaq, stammdaten, fahrgemei … | K3-FIX-MA-PROJEKTION | K3 | K3-FIX-W1B-MA-PROJEKTION | `fix/w1b-ma-projektion` | 8938ab126 | K3 ROT 6523911257 | Ziel r365 | nein | ROT |
-| 08-B4 | mittel | `src/modules/unterkunft/components/UnterkunftBereich.js` | Das Öffnen löst 13 Abfragen aus. _entscheidungen wird zweimal gelesen (liste, kandidatenListe), state:fuelr … | K3-FIX-UNTERKUNFT | K3 | — | `fix/k3-unterkunft` (Vorschlag) |  |  | Ziel r365 | nein | offen · berührt K3-KOLL-REST |
+| 08-B4 | mittel | `src/modules/unterkunft/components/UnterkunftBereich.js` | Das Öffnen löst 13 Abfragen aus. _entscheidungen wird zweimal gelesen (liste, kandidatenListe), state:fuelr … | K3-FIX-UNTERKUNFT | K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  |  | Ziel r365 | nein | in Arbeit |
 | 08-B5 | mittel | `src/modules/unterkunft/logic.js:1379–1405` | Für einen Teilmonat zählt die volle Monatsmiete: Ein Vertrag ab dem 20. findet am 15. nichts, am Monatsende … | — | K1 | K1-WELLE0 |  |  |  |  | nein | wartet auf Inhaber (E19) |
 | 08-B6 | mittel | `Messung oben; Long Tasks 2605 ms (unterkunft, 390 px)` | Der Boot liegt auf 390 px bei 6,4–6,7 s Median und damit über der Schwelle von 5 s. Die Ursache ist gemeins … | — | K4 | — | `perf/bundle-geteilt` | 0fef5bb15 | laut früherem Stand |  | nein | Dublette → 32-3 |
-| 08-B7 | klein | `src/modules/unterkunft/components/UnterkunftUebersicht.js` | Der Knopf „⏰ Noch aktuell“ wird ohne darfSchreiben gezeigt. Der Teamleiter darf sehen, aber nicht schreiben … | K3-FIX-UNTERKUNFT | K3 | — | `fix/k3-unterkunft` (Vorschlag) |  |  | Ziel r365 | nein | offen |
-| 08-B8 | klein | `src/legacy/App.js` | schreibRechte wird an FahrgemeinschaftBereich übergeben, an UnterkunftBereich nicht. Zwei Reiter erwarten e … | K3-FIX-UNTERKUNFT | K3 | — | `fix/k3-unterkunft` (Vorschlag) |  |  | Ziel r365 | nein | offen |
-| 08-B9 | klein | `src/modules/unterkunft/components/UnterkunftWaechter.js` | Die „automatische“ Prüfung und die Glocken (Unterkunft fehlt, Leerstand, Freigabe an den MA) entstehen nur … | K3-FIX-WAECHTER-SERVER | K3 | — | `fix/k3-waechter-server` (Vorschlag) |  |  | Ziel r366 | nein | offen |
+| 08-B7 | klein | `src/modules/unterkunft/components/UnterkunftUebersicht.js` | Der Knopf „⏰ Noch aktuell“ wird ohne darfSchreiben gezeigt. Der Teamleiter darf sehen, aber nicht schreiben … | K3-FIX-UNTERKUNFT | K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  |  | Ziel r365 | nein | in Arbeit |
+| 08-B8 | klein | `src/legacy/App.js` | schreibRechte wird an FahrgemeinschaftBereich übergeben, an UnterkunftBereich nicht. Zwei Reiter erwarten e … | K3-FIX-UNTERKUNFT | K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  |  | Ziel r365 | nein | in Arbeit |
+| 08-B9 | klein | `src/modules/unterkunft/components/UnterkunftWaechter.js` | Die „automatische“ Prüfung und die Glocken (Unterkunft fehlt, Leerstand, Freigabe an den MA) entstehen nur … | K3-FIX-WAECHTER-SERVER | K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  |  | Ziel r366 | nein | in Arbeit |
 | 09-H1 | hoch | `src/modules/fuhrpark/components/FuhrparkBereich.js` | Nur-Lese-Rollen: der <fieldset disabled> sperrt auch Lese-Gesten. | K3-FIX-FUHRPARK-LESEN | K3 | K3-FIX-W1L-RIEGEL | `fix/w1l-riegel-a`, `fix/w1l-riegel-b`, `fix/w1l-riegel-c` | w1l-riegel-a fcb01a9e9, w1l-riegel-b abcbecc99, w1l-riegel-c a4e05f3c0 | K3 ROT 6523487056; K3 GRÜN 6523269408; K3 GRÜN 6524062444 | Ziel r364 | nein | ROT |
 | 09-H2 | hoch | `src/modules/fuhrpark/repository.js:1532-1535` | „Reparatur-Rechnung zur Freigabe“ ohne Freigabe. | K3-FIX-FUHRPARK-FREIGABE | K3 | K3-REPARATUR | `fix/k3-reparatur-freigabe` |  |  | Ziel r364 | nein | in Arbeit |
 | 09-M1 | mittel | `src/modules/fuhrpark/logic.js:1133` | TÜV-Glocken stapeln sich (bis 6 je Fahrzeug). | K3-FIX-FUHRPARK-TUEV | K3 | K3-SPIEGEL-F2 | `fix/k3-fuhrpark-mittel` |  |  | Ziel r365 | nein | in Arbeit |
@@ -445,15 +447,15 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 09-K6 | klein | `src/lib/smart/katalog.js:185` | Führerschein-Ablauf hat keine Glocke. | K3-FIX-FUHRPARK-TUEV | K3 | — | `fix/k3-fuhrpark-tuev` (Vorschlag) |  |  | Ziel r365 | nein | offen |
 | 09-K7 | klein | `FuhrparkBereich.js` | Texte. | K3-FIX-FUHRPARK-LESEN | K3 | — | `fix/k3-fuhrpark-lesen` (Vorschlag) |  |  | Ziel r364 | nein | offen |
 | 10-H1 | hoch | `src/modules/kraftstoff/components/KraftstoffAnfrage.js` | Absenden hängt online an der öffentlichen Adresssuche, ohne Ausweg | K3-FIX-KRAFTSTOFF-MA | K3 | K3-FIX-W1L-RIEGEL | `fix/w1l-riegel-a`, `fix/w1l-riegel-b`, `fix/w1l-riegel-c` | w1l-riegel-a fcb01a9e9, w1l-riegel-b abcbecc99, w1l-riegel-c a4e05f3c0 | K3 ROT 6523487056; K3 GRÜN 6523269408; K3 GRÜN 6524062444 | Ziel r365 | nein | ROT |
-| 10-M1 | mittel | `supabase/migrations/20261027040770_app_state_lesen_antraege_kraftstoff_ma.sql:347–353` | Teamleiter und QM sehen Salden von 0,00 € statt „nicht sichtbar“ | K3-FIX-KRAFTSTOFF-LEITSTAND | K3 | — | `fix/k3-kraftstoff-leitstand` (Vorschlag) |  |  | Ziel r365 | nein | offen |
-| 10-M2 | mittel | `src/data/kvTabellenLesen.js:156–172` | Die versionierte Lesetür scheitert bei jedem Boot der Rolle Kraftstoff | K3-FIX-KRAFTSTOFF-LEITSTAND | K3 | — | `fix/k3-kraftstoff-leitstand` (Vorschlag) |  |  | Ziel r365 | nein | offen |
+| 10-M1 | mittel | `supabase/migrations/20261027040770_app_state_lesen_antraege_kraftstoff_ma.sql:347–353` | Teamleiter und QM sehen Salden von 0,00 € statt „nicht sichtbar“ | K3-FIX-KRAFTSTOFF-LEITSTAND | K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  |  | Ziel r365 | nein | in Arbeit |
+| 10-M2 | mittel | `src/data/kvTabellenLesen.js:156–172` | Die versionierte Lesetür scheitert bei jedem Boot der Rolle Kraftstoff | K3-FIX-KRAFTSTOFF-LEITSTAND | K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  |  | Ziel r365 | nein | in Arbeit |
 | 10-M3 | mittel | `src/modules/kraftstoff/repository.js:100–112` | state:fuelreq ist ein Blob ohne Archiv, und jede Entscheidung schreibt ihn ganz | — | K3/K4 | K3-KOLL-REST / K4-PERF-KRAFTSTOFF | `perf/kraftstoff` | e5a4fe085 | K3 ROT 6523619774 |  | nein | ROT |
-| 10-M4 | mittel | `src/legacy/App.js` | Die Warnung „TANKBELEG FEHLT“ beim MA führt nirgendwohin | K3-FIX-KRAFTSTOFF-MA | K3 | — | `fix/k3-kraftstoff-ma` (Vorschlag) |  |  | Ziel r365 | nein | offen |
+| 10-M4 | mittel | `src/legacy/App.js` | Die Warnung „TANKBELEG FEHLT“ beim MA führt nirgendwohin | K3-FIX-KRAFTSTOFF-MA | K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  |  | Ziel r365 | nein | in Arbeit |
 | 10-M5 | mittel | `src/legacy/App.js` | Der Mahnungs-Wächter läuft in jedem Dispo-Client, auch ohne Kraftstoff-Recht | K3-FIX-WAECHTER-GATE | K3 | K3-FIX-W1K-WAECHTER | `fix/w1k-waechter-gate` | 467e93fb2 | K3 GRÜN 6523254566 | Ziel r364 | nein | RENDU · 1×GRÜN |
 | 10-K1 | klein | `src/legacy/App.js` | Jede Dispo-Rolle liest den Kraftstoff-Leitstand beim Boot | — | K3 | K3-FIX-W1K-WAECHTER | `fix/w1k-waechter-gate` | 467e93fb2 | K3 GRÜN 6523254566 |  | nein | RENDU · 1×GRÜN |
 | 10-K2 | klein | `src/modules/kraftstoff/components/KraftstoffLeitstand.js` | Beim Öffnen des Leitstands laufen sechs Nebenlesungen, unabhängig vom Reiter | — | K4 | K4-PERF-KRAFTSTOFF | `perf/kraftstoff` | e5a4fe085 | K3 ROT 6523619774 |  | nein | ROT |
-| 10-K3 | klein | `src/modules/kraftstoff/components/MeineAnfragen.js` | „sobald freigeschaltet“ sagt dem MA nicht, ob es freigeschaltet ist | K3-FIX-KRAFTSTOFF-MA | K3 | — | `fix/k3-kraftstoff-ma` (Vorschlag) |  |  | Ziel r365 | nein | offen |
-| 10-K4 | klein | `src/modules/kraftstoff/repository.js:1245–1254` | Aufrechnung frisst die ganze Freigabe, und trotzdem kommen Beleg-Mahnungen | K3-FIX-KRAFTSTOFF-MA | K3 | — | `fix/k3-kraftstoff-ma` (Vorschlag) |  |  | Ziel r365 | nein | offen |
+| 10-K3 | klein | `src/modules/kraftstoff/components/MeineAnfragen.js` | „sobald freigeschaltet“ sagt dem MA nicht, ob es freigeschaltet ist | K3-FIX-KRAFTSTOFF-MA | K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  |  | Ziel r365 | nein | in Arbeit |
+| 10-K4 | klein | `src/modules/kraftstoff/repository.js:1245–1254` | Aufrechnung frisst die ganze Freigabe, und trotzdem kommen Beleg-Mahnungen | K3-FIX-KRAFTSTOFF-MA | K3 | K3-FIX-W1K-WAECHTER | `fix/k3-waechter-server` |  |  | Ziel r365 | nein | in Arbeit |
 | 11-H1 | hoch | `src/modules/material/repository.js:124` | Ein unbegrenzter KV-Blob für das ganze Modul, ohne Versionsprüfung | K3-FIX-VERSIONSPRUEFUNG | K3 | K3-FIX-W1C-VERSIONEN | `fix/w1c-versions-geprueft` | 176b7be11 | K3 GRÜN 6523727372 | Ziel r365 | nein | RENDU · 1×GRÜN |
 | 11-H2 | hoch | `src/modules/material/hooks.js:28-31` | Jede Material-Änderung löst eine Neuladekaskade aus | — | K4 | K4-PERF-MATERIAL | `perf/material` | e49b7a9b7 | K3 GRÜN 6524084084 |  | nein | RENDU · 1×GRÜN |
 | 11-M1 | mittel | `src/legacy/App.js` | „Rückgabe-Radar — DRAUSSEN: €“ rechnet den Stückpreis, nicht den Wert draußen | K3-FIX-MATERIAL-RADAR | K3 | — | `fix/k3-material-radar` (Vorschlag) |  |  | Ziel r365 | nein | offen |
@@ -488,7 +490,7 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 14-H2 | hoch | `src/modules/phasec/PhaseCSchirme.js` | Erfassung der Kontrolle geht ohne Warnung verloren | K3-FIX-KONTROLLE | K3 | K3-FIX-W1L-RIEGEL | `fix/w1l-riegel-a`, `fix/w1l-riegel-b`, `fix/w1l-riegel-c` | w1l-riegel-a fcb01a9e9, w1l-riegel-b abcbecc99, w1l-riegel-c a4e05f3c0 | K3 ROT 6523487056; K3 GRÜN 6523269408; K3 GRÜN 6524062444 | Ziel r364 | nein | ROT |
 | 14-H3 | hoch | `src/lib/storage.js:110` | Offline (kalt) erscheint „keine Version“ als Tatsache, mit Risiko einer doppelten Kette | K3-FIX-KONTROLLE | K3 | — | `fix/k3-kontrolle` (Vorschlag) |  |  | Ziel r364 | nein | offen |
 | 14-M1 | mittel | `src/lib/roles.js:1339` | Rechte ohne Oberfläche: abzeichnen ja, ablegen und vorbereiten nein | — | K1 | K1-WELLE0 |  |  |  |  | nein | wartet auf Inhaber (E16) |
-| 14-M2 | mittel | `src/modules/projekte/repository.js:216-235` | Ein OK-Kästchen schreibt den ganzen Akten-Speicher | — | K1 | K1-WELLE0 |  |  |  |  | nein | wartet auf Inhaber (E13) |
+| 14-M2 | mittel | `src/modules/projekte/repository.js:216-235` | Ein OK-Kästchen schreibt den ganzen Akten-Speicher | — | K3 | K3-HELFER-STANDARD | `fix/k3-checkliste-mittel` |  |  |  | nein | in Arbeit · Teil wartet auf Inhaber (E13) · nur der Teil ohne Inhaber-Entscheid |
 | 14-M3 | mittel | `src/modules/phasec/PhaseCSchirme.js` | Eine Kontrolle je Baustelle, aber der Schirm ist an eine Kalenderwoche gebunden | — | K1 | K1-WELLE0 |  |  |  |  | nein | wartet auf Inhaber (E17) |
 | 14-M4 | mittel | `src/modules/projekte/components/Checkliste.js` | Veralteter Hinweis zur IST-Spalte | K3-FIX-CHECKLISTE-TEXTE | K3 | K3-FIX-CHECKLISTE-TEXTE | `fix/checkliste-texte` | 23848f0e6 | K3 GRÜN 6523451775 | Ziel r365 | nein | RENDU · 1×GRÜN |
 | 14-M5 | mittel | `src/modules/projekte/components/KontrolleVorbereiten.js` | Zwei Erfolgsmeldungen, eine davon falsch, wenn nichts neu erzeugt wird | K3-FIX-KONTROLLE | K3 | K3-FIX-W1F-RUECKMELDUNG | `fix/w1f-ehrliche-rueckmeldung` |  |  | Ziel r364 | nein | in Arbeit |
@@ -499,7 +501,7 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 15-H1 | hoch | `src/modules/lohn/components/LohnBereich.js` | Keine Sammel-Freigabe: n Mitarbeiter = n Dialoge und n Ketten von mindestens 7 Netz-Schritten | K3-FIX-LOHN-SAMMELFREIGABE | K3 | K3-SAMMELFREIGABE | `fix/k3-lohn-sammelfreigabe` |  |  | Ziel r365 | nein | in Arbeit |
 | 15-H2 | hoch | `src/modules/lohn/repository.js:531-536` | Ein offener Klärungsfall sperrt die Freigabe des ganzen Monats, für alle | K3-FIX-LOHN-KLAERUNG | K3 | K3-FIX-W1L-RIEGEL | `fix/w1l-riegel-a`, `fix/w1l-riegel-b`, `fix/w1l-riegel-c` | w1l-riegel-a fcb01a9e9, w1l-riegel-b abcbecc99, w1l-riegel-c a4e05f3c0 | K3 ROT 6523487056; K3 GRÜN 6523269408; K3 GRÜN 6524062444 | Ziel r364 | nein | ROT |
 | 15-M1 | mittel | `src/lib/storage.js:788` | Konflikt beim gleichzeitigen Freigeben zeigt einen technischen KV-Schlüssel | K3-FIX-LOHN-SAMMELFREIGABE | K3 | — | `fix/k3-lohn-sammelfreigabe` (Vorschlag) |  |  | Ziel r365 | nein | offen |
-| 15-M2 | mittel | `src/modules/lohn/repository.js:500-504` | Jede Freigabe lädt die gesamte Verwaltungs-Übersicht neu | — | K3 | K3-ZUSCHLAG-SAETZE + K3-PERF-LOHN-2 | `fix/k3-lohn-nachweis-pdf`, `perf/lohn` |  |  |  | nein | in Arbeit |
+| 15-M2 | mittel | `src/modules/lohn/repository.js:500-504` | Jede Freigabe lädt die gesamte Verwaltungs-Übersicht neu | — | K3 | K3-ZUSCHLAG-SAETZE | `fix/k3-lohn-nachweis-pdf` |  |  |  | nein | in Arbeit |
 | 15-M3 | mittel | `LohnBereich.js` | Egress und Rechenlast wachsen mit der ganzen Historie statt mit dem Monat | — | K3 | K3-PERF-LOHN-2 | `perf/lohn` |  |  |  | nein | in Arbeit |
 | 15-M4 | mittel | `src/modules/lohn/components/NachweisTab.js` | Stundenzettel (Nachweis) nur einzeln, kein Monats-Sammel-PDF | K3-FIX-LOHN-NACHWEIS | K3 | K3-ZUSCHLAG-SAETZE | `fix/k3-lohn-nachweis-pdf` |  |  | Ziel r365 | nein | in Arbeit |
 | 15-M5 | mittel | `src/modules/lohn/components/LohnBereich.js` | QM und Einsatzleitung sehen den Baustellen-Lohn gar nicht, nur den Büro-Suivi | — | K1 | K1-WELLE0 |  |  |  |  | nein | wartet auf Inhaber (E18) |
@@ -547,18 +549,18 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 18-K1 | klein | `src/modules/verwaltung/components/VerwaltungBereich.js` | Spalte „Übertrag verfällt“ ist beim Bearbeiten ein Jahresfeld | K3-FIX-URLAUB-KONTO | K3 | — | `fix/k3-urlaub-konto` (Vorschlag) |  |  | Ziel r364 | nein | offen |
 | 18-K2 | klein | `src/modules/abwesenheit/components/AbwesenheitenView.js` | Liste „Urlaub (genehmigt)“ zeigt keine Tage | K3-FIX-ABWESENHEIT-LISTE | K3 | K3-FIX-ABWESENHEIT-LISTE | `fix/abwesenheit-liste` | 5bd24e979 | K3 GRÜN 6523289697 | Ziel r365 | nein | RENDU · 1×GRÜN |
 | 18-K3 | klein | `src/modules/abwesenheit/components/AbwesenheitenView.js` | AU nachreichen speichert die Datei vor der Prüfung | K3-FIX-ABWESENHEIT-LISTE | K3 | K3-FIX-ABWESENHEIT-LISTE | `fix/abwesenheit-liste` | 5bd24e979 | K3 GRÜN 6523289697 | Ziel r365 | nein | RENDU · 1×GRÜN |
-| 18-K4 | klein | `src/modules/verwaltung/repository.js:2510` | Übertragsverfall wird nur beim Öffnen des Schirms „Urlaub“ verbucht | K3-FIX-URLAUB-UEBERTRAG | K3 | — | `fix/k3-urlaub-uebertrag` (Vorschlag) |  |  | Ziel r364 | nein | offen |
-| 18-K5 | klein | `src/legacy/App.js` | Veraltete Kommentare zum Verfallstag | K3-FIX-URLAUB-UEBERTRAG | K3 | — | `fix/k3-urlaub-uebertrag` (Vorschlag) |  |  | Ziel r364 | nein | offen |
+| 18-K4 | klein | `src/modules/verwaltung/repository.js:2510` | Übertragsverfall wird nur beim Öffnen des Schirms „Urlaub“ verbucht | K3-FIX-URLAUB-UEBERTRAG | K3 | K3-FIX-ABWESENHEIT-LISTE | `fix/k3-abwesenheit-rest` |  |  | Ziel r364 | nein | in Arbeit |
+| 18-K5 | klein | `src/legacy/App.js` | Veraltete Kommentare zum Verfallstag | K3-FIX-URLAUB-UEBERTRAG | K3 | K3-FIX-ABWESENHEIT-LISTE | `fix/k3-abwesenheit-rest` |  |  | Ziel r364 | nein | in Arbeit |
 | 19-H1 | hoch | `docs/AUTOPILOT/EMAIL-ENTFERNEN-app_stammdaten-prod-2026-10-16T14-35-32-174Z.js` | Prod-Sicherungen mit Personen-Stammdaten liegen im Repository | K3-FIX-DATENSCHUTZ-REPO | K3 | K3-FIX-W1A-DATENSCHUTZ | `fix/w1a-datenschutz` | 273b51fef | K3 GRÜN 6523416407, K4 GRÜN 6524058957 | Ziel r364 | nein | 2×GRÜN · Teil wartet auf Inhaber (E02) |
 | 19-H2 | hoch | `src/legacy/App.js` | „Urlaub/J.“ in den Stammdaten wirkt nach dem ersten Speichern des Urlaubskontos nicht mehr, und ein leerer … | K3-FIX-URLAUB-KONTO | K3 | K3-FIX-W1E-URLAUB | `fix/w1e-urlaub` |  |  | Ziel r364 | nein | in Arbeit |
 | 19-M1 | mittel | `src/legacy/App.js` | Knopf „📲 App-Datei mit Daten (für Mitarbeiter)“ hat in Prod keine Wirkung | K3-FIX-STAMMDATEN-KLEIN | K3 | K3-FIX-W1A-DATENSCHUTZ | `fix/w1a-datenschutz` | 273b51fef | K3 GRÜN 6523416407, K4 GRÜN 6524058957 | Ziel r365 | nein | 2×GRÜN |
-| 19-M2 | mittel | `src/legacy/App.js` | Stammdaten: eine einzige Seite mit 15 Abschnitten, ohne Sprungnavigation; der Mitarbeiterteil steht weit unten | K3-FIX-STAMMDATEN-NAVI | K3 | — | `fix/k3-stammdaten-navi` (Vorschlag) |  |  | Ziel r366 | nein | offen |
+| 19-M2 | mittel | `src/legacy/App.js` | Stammdaten: eine einzige Seite mit 15 Abschnitten, ohne Sprungnavigation; der Mitarbeiterteil steht weit unten | K3-FIX-STAMMDATEN-NAVI | K3 | K3-FIX-W1A-DATENSCHUTZ | `fix/k3-verwaltung-mittel` |  |  | Ziel r366 | nein | in Arbeit |
 | 19-M3 | mittel | `src/legacy/App.js` | Egress: jede Stammdaten-Änderung schreibt den ganzen Blob, und alle verbundenen Dispo-Clients lesen ihn neu | K3-FIX-VERSIONSPRUEFUNG | K3 | K3-FIX-W1C-VERSIONEN | `fix/w1c-versions-geprueft` | 176b7be11 | K3 GRÜN 6523727372 | Ziel r365 | nein | RENDU · 1×GRÜN |
 | 19-M4 | mittel | `src/modules/verwaltung/repository.js:529-531` | Verwaltung: jede Aktion bedeutet Lesen-Ändern-Schreiben von state:verwaltung (rund 188 KB), danach eine neu … | K3-FIX-VERSIONSPRUEFUNG | K3 | K3-FIX-W1C-VERSIONEN | `fix/w1c-versions-geprueft` | 176b7be11 | K3 GRÜN 6523727372 | Ziel r365 | nein | RENDU · 1×GRÜN |
-| 19-K1 | klein | `src/legacy/App.js` | Parameterfelder schreiben bei jedem Tastendruck; ein leeres „Ziel-Stunden/Woche“ wird still zu 40 | K3-FIX-STAMMDATEN-KLEIN | K3 | — | `fix/k3-stammdaten-klein` (Vorschlag) |  |  | Ziel r365 | nein | offen |
-| 19-K2 | klein | `src/legacy/App.js` | Der Abschnitt „Demo-Modus“ steht ganz oben im Prod-Stammdatenschirm | K3-FIX-STAMMDATEN-KLEIN | K3 | — | `fix/k3-stammdaten-klein` (Vorschlag) |  |  | Ziel r365 | nein | offen |
+| 19-K1 | klein | `src/legacy/App.js` | Parameterfelder schreiben bei jedem Tastendruck; ein leeres „Ziel-Stunden/Woche“ wird still zu 40 | K3-FIX-STAMMDATEN-KLEIN | K3 | K3-FIX-W1A-DATENSCHUTZ | `fix/k3-verwaltung-mittel` |  |  | Ziel r365 | nein | in Arbeit |
+| 19-K2 | klein | `src/legacy/App.js` | Der Abschnitt „Demo-Modus“ steht ganz oben im Prod-Stammdatenschirm | K3-FIX-STAMMDATEN-KLEIN | K3 | K3-FIX-W1A-DATENSCHUTZ | `fix/k3-verwaltung-mittel` |  |  | Ziel r365 | nein | in Arbeit |
 | 19-K3 | klein | `` | teamleiter/390 px über der Bank-Schwelle von 5 s | — | K4 | — | `perf/bundle-geteilt` | 0fef5bb15 | laut früherem Stand |  | nein | Dublette → 32-3 |
-| 19-K4 | klein | `src/lib/roles.js:279` | Einsatzleiter sieht die Stammdaten mit gemischten Rechten; das ist nicht geklärt | K3-FIX-STAMMDATEN-KLEIN | K3 | — | `fix/k3-stammdaten-klein` (Vorschlag) |  |  | Ziel r365 | nein | offen |
+| 19-K4 | klein | `src/lib/roles.js:279` | Einsatzleiter sieht die Stammdaten mit gemischten Rechten; das ist nicht geklärt | K3-FIX-STAMMDATEN-KLEIN | K3 | K3-FIX-W1A-DATENSCHUTZ | `fix/k3-verwaltung-mittel` |  |  | Ziel r365 | nein | in Arbeit |
 | 20-H1 | hoch | `src/legacy/App.js` | Die Dispo-App folgt einer Rechte-Änderung nicht. | K3-FIX-RECHTE-LIVE | K3 | K3-FIX-W1M-RECHTE | `fix/w1m-rechte-live` | f4ba17670 | K3 GRÜN 6523239170 | Ziel r365 | nein | RENDU · 1×GRÜN |
 | 20-M1 | mittel | `src/lib/roles.js:650` | Der Startschirm folgt der Code-Liste, nicht der Live-Tabelle. | K3-FIX-RECHTE-LIVE | K3 | K3-FIX-W1M-RECHTE | `fix/w1m-rechte-live` | f4ba17670 | K3 GRÜN 6523239170 | Ziel r365 | nein | RENDU · 1×GRÜN |
 | 20-M2 | mittel | `src/modules/rechte/RechteMatrix.js` | Die Rechte-Seite bietet für die Rolle Mitarbeiter ~140 Haken ohne sichtbare Wirkung, und Menü-Haken koppeln … | — | K4/K3 | K4-RECHTE-SCHIRM / K3-RECHTE-MATRIX-PR |  |  |  |  | nein | in Arbeit |
@@ -828,3 +830,4 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 2026-10-30 12:3x | Welle 1 von Leitstand K3 (13 Agenten, #20 6522792558) als „in Arbeit“ eingetragen. 02-H2: das Warnschild kommt mit W1E, die Regel bleibt E04 | K3-AUDIT-GESAMT |
 | 2026-10-30 13:xx | Sechs weitere K3-Pakete als „in Arbeit“ eingetragen: URLAUB-JAHR, MA-AU, ABWESENHEIT-LISTE, KASTEN-LOESCHEN, CHECKLISTE-TEXTE, GPT-RETEST | K3-AUDIT-GESAMT |
 | 2026-10-30 13:5x | Spalten Konto, Agent, Zweig und Stand (#20 6523956998 §2). Neu eingetragen: BELEGT K3 (#43 6523992482), NEUSTART K3 (6524128470) und K4 (6524111986), K1-Pakete (6523993416), Urteile auf #36/#43 bis 13:36Z. Keine Überschneidung zwischen Konten, drei innerhalb von K3 | K3-AUDIT-GESAMT |
+| 2026-10-30 13:4x | Überschneidungen K3 entschieden (Leitstand-3): 15-M2 → ZUSCHLAG, 05-K1 → W1K, 05-K2 → W1F. 18-K4/K5 → ABWESENHEIT-LISTE (`fix/k3-abwesenheit-rest`). Neu belegt: W1K `fix/k3-waechter-server` (08-B4/B7/B8/B9, 10-M1/M2/M4/K3/K4), W1A `fix/k3-verwaltung-mittel` (19-M2/K1/K2/K4), HELFER `fix/k3-checkliste-mittel` (14-M2, Teil ohne Entscheid) | K3-AUDIT-GESAMT |
