@@ -98,7 +98,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
   // atteignaient — master, chefin, lohn : le compte monte, les droits ne
   // bougent pas. Deux domaines et non un, parce que retenir sur la paie d'UN
   // homme et faire sortir la paie de TOUS ne sont pas le meme acte.
-  it("les cinquante-cinq domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  it("les cinquante-cinq domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {   // 30.10.2026 QCM A1 (K1-ERLOES) : + erloes_zuordnung (Rechnung → Schicht), après `kosten` dans roles.js ; 56
     const b = Object.keys(SCHREIB_BEREICHE);
     // 13 h (superviseur ABC) : + lohn — la Freigabe du salaire, 20 domaines.
     // 05.09 (S72, nuit des 100 scénarios) : + anschlaege — le Schwarzes Brett
@@ -176,7 +176,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // avait ete ajoute au tableau et au motif « ; 50 », pas au titre). Il dit
     // maintenant le nombre que la premisse mesure, et c est la seule facon
     // qu un titre serve a quelque chose.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","lohnkosten_ablage","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","checkliste_abzeichnen","akte","dokument-senden","qm_freigabe","nachfassen","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","audit_mappe","dossier","kette","erfahrung","verlauf","verwaltung","stammdaten_import","meldungen","lesequittung"]);
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","erloes_zuordnung","lohnkosten_ablage","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","checkliste_abzeichnen","akte","dokument-senden","qm_freigabe","nachfassen","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","audit_mappe","dossier","kette","erfahrung","verlauf","verwaltung","stammdaten_import","meldungen","lesequittung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);
