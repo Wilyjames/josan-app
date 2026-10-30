@@ -33,7 +33,9 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   // r35 27.10.2026 — le Mitarbeiter ne lit que ses lignes ; « * » : toute la famille (20261029180600)
   "state:msgs", "state:material", "state:anwesen", "state:ln", "state:psaq", "state:fahrgemeinschaften", "plan:week:*",
   // r35 Nachzug — die drei Schwesterschlüssel der Fahrgemeinschaft (20261029180700)
-  "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme"]);
+  "state:fahrgemeinschaft", "state:fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_probleme",
+  // W1-b 30.10.2026 — Bestätigungen, Ist-Zeiten, Unterkunft : nur die eigenen (20261031099800)
+  "state:conf2", "state:conf", "state:ist", "state:unterkunft"]);
 
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 export const eigenSchluessel = (key) => { const g = grund(key);

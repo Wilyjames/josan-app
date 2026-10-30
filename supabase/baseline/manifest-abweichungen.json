@@ -2536,6 +2536,14 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031099800": [
+      "funktion:app_state_ma_conf_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text, p_v2 boolean)",
+      "funktion:app_state_ma_ist_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)",
+      "funktion:app_state_ma_unterkunft_sicht(p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_conf_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text, p_v2 boolean)",
+      "koerper:app_state_ma_ist_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_unterkunft_sicht(p_wert jsonb, p_id text, p_name text)"
     ]
   }
 }

@@ -28,7 +28,7 @@ async function als(sub, fn) {
 beforeAll(async () => { ({ db, tags } = await weltBauen()); }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
-const schluessel = () => [...EIGEN_SCHLUESSEL.filter((k) => !k.endsWith("*")), ...tags.slice(0, 25).map((t) => "plan:week:" + t), "state:conf", "gibt:es:nicht"];
+const schluessel = () => [...EIGEN_SCHLUESSEL.filter((k) => !k.endsWith("*")), ...tags.slice(0, 25).map((t) => "plan:week:" + t), "state:wa", "gibt:es:nicht"];
 
 describe("R3.5.5 · H4 : app_state_eigen_viele_lesen = N × app_state_eigen_lesen", () => {
   it("die Welt trägt Wochen und Parts", () => {
@@ -57,8 +57,8 @@ describe("R3.5.5 · H4 : app_state_eigen_viele_lesen = N × app_state_eigen_lese
 
   it("② fremd/unbekannt = null ; Duplikate und NULL weg ; leer = {}", async () => {
     const ma = KONTEN.find((k) => k.drole === "mitarbeiter");
-    const r = (await als(ma.id, () => q("select public.app_state_eigen_viele_lesen($1::text[]) r", [["state:conf", "gibt:es:nicht", "state:conf", null]])))[0].r;
-    expect(r).toEqual({ "state:conf": null, "gibt:es:nicht": null });
+    const r = (await als(ma.id, () => q("select public.app_state_eigen_viele_lesen($1::text[]) r", [["state:wa", "gibt:es:nicht", "state:wa", null]])))[0].r;
+    expect(r).toEqual({ "state:wa": null, "gibt:es:nicht": null });
     expect((await als(ma.id, () => q("select public.app_state_eigen_viele_lesen('{}'::text[]) r")))[0].r).toEqual({});
     expect((await als(ma.id, () => q("select public.app_state_eigen_viele_lesen(null) r")))[0].r).toEqual({});
   });

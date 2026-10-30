@@ -169,7 +169,7 @@ const ERWARTET = {
   "Berichte": "L–M L–M L–– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– L–M ––·",
   "Entscheidungen": "LSM LSM LS– L–– L–– L–– LS– L–– L–– L–– L–– L–– L–– L–– L–M L–·",
   "Dateien & Datencenter": "LSM LSM LSM LSM L–M L–M L–M LSM LSM LSM LSM L–M LSM L–M L–M L–·",
-  "Bestätigungen": "LSM LSM LS– LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LS– LSM Ls·",
+  "Bestätigungen": "LSM LSM LS– LS– LS– LS– LS– LS– LS– LSM LS– LS– LS– LS– LSM es·",   // W1-b (099800) : der MA liest nur seine Part
   "Diagnose / Sicherungen": "LSM LS– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––– ––Mᵗ ––·",
 };
 

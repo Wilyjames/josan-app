@@ -32,7 +32,7 @@ import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
 import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
-import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
+import { mappeVerwerfen } from "./lib/unterwegs-mappe.js"; import { spiegelVergessen, kontoWerteVergessen } from "./lib/storage.js"; import { spiegelKontoPruefen } from "./lib/spiegelKonto.js";   // SIM5 X14 — l'oubli du miroir appartient à son écrivain ; sur une seule ligne car AuthGate.jsx est cité par numéro de ligne (LAUF 4, l.909)
 // BUGS-947 · L16 X9 — les deux clefs du monde d'exercice, LUES de leur
 // module et jamais recopiees : un nom en dur divergerait au premier
 // renommage, et la demonstration survivrait de nouveau en silence.
@@ -392,7 +392,7 @@ export default function AuthGate() {
     // on ne démonte pas l'app toutes les heures.
     const leser = sitzungsLeser({ still: setSitzungStill, frist: () => sitzungWartefrist({ online: netzDa() }), lesen: () => supabase.auth.getSession().then(({ data }) => {
       setZustand(zustandBeiNeuerSitzung); setSession(data.session);
-      kontoMelden(kontoVonSitzung(data.session));        // 14.10 — l'appareil partagé
+      kontoMelden(kontoVonSitzung(data.session)); spiegelKontoPruefen(data.session && data.session.user && data.session.user.id);        // 14.10 — l'appareil partagé   // W1-b G32 — ein anderes Konto : der Spiegel des vorigen geht
       if (data.session) sitzungWarDa.current = true; cacheIdentitaet(data.session && data.session.user && data.session.user.id);     // n°338 · W2 A04
     }) }); sitzungNeu.current = leser.lauf; leser.lauf();   // W2 O02 — échéance + « Erneut versuchen »
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
@@ -403,7 +403,7 @@ export default function AuthGate() {
       // rendu (React 18 diffère), donc rien n'a encore pu lire la mémoire des
       // refus quand on l'ajuste ici. Et la règle de transition garde sa place
       // de première instruction, que le banc n°165 ⑫ exige voisine de l'appel.
-      kontoMelden(kontoVonSitzung(s)); cacheIdentitaet(s && s.user && s.user.id);   // W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
+      kontoMelden(kontoVonSitzung(s)); spiegelKontoPruefen(s && s.user && s.user.id); cacheIdentitaet(s && s.user && s.user.id);   // W2 A04 — autre compte/départ : cache vidé ; jeton renouvelé : rien
       if (s) sitzungWarDa.current = true;                // n°338
       if (event === "PASSWORD_RECOVERY") setRecovery(true);
       // n°338 — le seul endroit où l'on sait DIRE pourquoi le formulaire
@@ -412,7 +412,7 @@ export default function AuthGate() {
       if (event === "SIGNED_OUT") {
         // S57 — la mémoire hors ligne appartient à la SESSION qui l'a écrite.
         // Un départ, voulu ou subi, l'emporte : l'appareil suivant repart nu.
-        profilVergessen();
+        profilVergessen(); spiegelVergessen(); kontoWerteVergessen();   // W1-b G32 — auch der erlittene Abgang nimmt den Spiegel mit
         weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — le monde part avec la session
         const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
         abmeldungGewollt.current = false;
@@ -439,7 +439,7 @@ export default function AuthGate() {
       const sagen = abmeldungAnzeige({ gewollt: abmeldungGewollt.current, sitzungWarDa: sitzungWarDa.current });
       abmeldungGewollt.current = false;
       sitzungWarDa.current = false;
-      profilVergessen();   // S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
+      profilVergessen(); spiegelVergessen(); kontoWerteVergessen();   // W1-b G32 · S57 — même règle qu'au `SIGNED_OUT` : la session part, la mémoire aussi
       weltVergessen(); weltRef.current = null; setWelt(null);   // 14.10 — et le monde choisi à la porte
       setSession(null); setProfile(null); setZustand("laedt"); cacheIdentitaet(null);   // W2 A04
       if (sagen === "abgelaufen") setInfo(tt("Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."));

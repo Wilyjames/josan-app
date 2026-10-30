@@ -89,9 +89,21 @@ async function bauen(mitFix) {
   /** Le geste du client (supabase.js set) : une case changée, CAS sur la version. */
   const ist = async (sub, k, wert) => {
     const vor = await voll();
-    const neu = { ...vor.wert };
+    // W1-b (20261031099800) : die MA-Sitzung sieht die Zeile nicht mehr, sie liest
+    // ihre Part und schreibt über sie (supabase.js : « lu en part → écrit en part »).
+    const teil = await als(sub, async () => {
+      const z = await q("select 1 from public.app_state where key = 'state:ist'");
+      if (z.length) return null;
+      const [{ r }] = await q("select public.app_state_eigen_lesen('state:ist') r");
+      return r && r.value != null ? { wert: JSON.parse(r.value), version: Number(r.version) } : null;
+    });
+    const neu = { ...(teil ? teil.wert : vor.wert) };
     if (wert === null) delete neu[k]; else neu[k] = wert;
     try {
+      if (teil) {
+        await als(sub, () => q("select public.app_state_eigen_schreiben('state:ist', $1, $2)", [JSON.stringify(neu), teil.version]));
+        return { ok: true };
+      }
       const r = await als(sub, () => q(`update public.app_state set value = $2, version = $3
         where key = $1 and version = $4 returning version`, ["state:ist", JSON.stringify(neu), vor.version + 1, vor.version]));
       return r.length ? { ok: true } : { ok: false, code: "0ROWS" };

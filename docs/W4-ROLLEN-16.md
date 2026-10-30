@@ -88,7 +88,7 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Berichte <sub>–</sub> | L–M | L–M | L–– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––Mᵗ | ––· |
 | Entscheidungen <sub>state:statistik_entscheidungen</sub> | LSM | LSM | LS– | L–– | L–– | L–– | LS– | L–– | L–– | L–– | L–– | L–– | L–– | L–– | L–M | L–· |
 | Dateien & Datencenter <sub>state:datencenter</sub> | LSM | LSM | LSM | LSM | L–M | L–M | L–M | LSM | LSM | LSM | LSM | L–M | LSM | L–M | L–M | L–· |
-| Bestätigungen <sub>state:conf2</sub> | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LS– | LSMᵗ | Ls· |
+| Bestätigungen <sub>state:conf2</sub> | LSM | LSM | LS– | LS– | LS– | LS– | LS– | LS– | LS– | LSM | LS– | LS– | LS– | LS– | LSMᵗ | es· |
 | Diagnose / Sicherungen <sub>backup:x</sub> | LSM | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | ––· |
 
 > r35 (27.10.2026, Migration 20261029180500, Release 3.5) — A4: notation, fuhrpark und verwaltung liest ganz nur, wer das Menü hat (*.daten_lesen auf die Menü-Inhaber zurückgeschnitten, Kopplung Menü ⇒ Recht über `ansicht_rechte`). Ohne Menü: `e` = die benannte Dispo-Projektion (ganzer Wert minus Kosten ohne Statistik-/Cockpit-Menü, Gesundheit, Urlaubskonto, PSA). Benannte Ausnahmen am Recht (Lesezeile `a|b`): `schreiben.durchfuehrung` (bucht Bewertungen in notation) und `schreiben.abschluss` (Monatsabschluss archiviert alle Bücher) — heute nur lohn.
@@ -96,6 +96,8 @@ Zelle = **Lesen · Schreiben · Menü**:
 > r35 (27.10.2026, Migration 20261029180600, Release 3.5) — der Mitarbeiter sieht nur sich selbst: plan:week, msgs, material, anwesen, ln, psaq und fahrgemeinschaften liest die MA-Sitzung nur noch als Projektion (`e`), antraege und stammdaten mit enger MA-Teil-Spec. Ausnahmen (Entscheid E1–E9): Kollegen derselben Schicht im Plan, Sakra-Team am selben Block und Tag (Anwesenheit st/grund, Abwesenheit nur „abwesend“), LN-Kasten der eigenen Schicht, eigene Fahrten; andere in stammdaten nur {id, name}. chat:konv:* nur bei Beteiligung. Bank: r35-ma-nur-eigene-zeilen-pglite.
 
 > r35 Nachzug (27.10.2026, Migration 20261029180700, Release 3.5) — die drei Schwesterschlüssel der Fahrgemeinschaft: state:fahrgemeinschaft nur die eigenen Fahrten (Fahrer oder Mitfahrer), state:fahrgemeinschaft_vorschlaege nichts (ungeprüfte Vorschläge), state:fahrgemeinschaft_probleme nur die selbst gemeldeten (Melden hängt an). Bank: r35-fahrgemeinschaft-nachzug-pglite.
+
+> W1-b (30.10.2026, Migration 20261031099800, Audit 01-B3/03-H3/08-B3) — state:conf2, state:conf, state:ist und state:unterkunft liest die MA-Sitzung nur noch als Projektion (`e`): eigene Bestätigungen ganz, Kollegen am selben Block-Tag nur die Felder der Bestätigungs-Tür (st, ts, v, snap; ohne Gründe); Ist-Zeiten die eigene Schicht, der Sakra sein Team am selben Block-Tag; Unterkunft nur Häuser mit eigener Belegung ohne Geld, Eigentümer und fremde Belegungen. Bank: w1b-ma-projektion-pglite.
 
 Lesart einiger Zeilen:
 
