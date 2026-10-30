@@ -31,11 +31,11 @@ const journalLohn = (aktion, ref, vorher, nachher) => {
   try { logEreignis({ domaene: "lohn", aktion, ref, vorher: String(vorher ?? "—"), nachher: String(nachher ?? "—") }); } catch { /* der Verlauf hält das Schreiben nie auf */ }
 };
 
-/** Die übrigen Einstellungen : wo sie heute schon eingestellt werden (ein Ort, kein zweiter Editor). */
+/** Die übrigen Einstellungen : wo sie heute schon eingestellt werden (ein Ort, kein zweiter Editor). `testid` als Literal, nie berechnet (leser-anker-poser ⑬). */
 const WEGE = Object.freeze([
-  { id: "konditionen", reiter: "konditionen", titel: "Stundenlöhne und Konditionen mit Gültig-ab", text: "Stundenlohn als Standard und je Mitarbeiter, datierte Konditionen." },
-  { id: "pausen", reiter: "konditionen", titel: "Pausenregel, Ausfall bezahlt, Lohnarten", text: "Pausenregeln, Absenz × Lohn je Vertragsart, Lohnarten (DATEV) der Zuschläge." },
-  { id: "azk", reiter: "azk", titel: "AZK", text: "Grundlohn, Soll, Grenzen und Übertrag des Arbeitszeitkontos." },
+  { id: "konditionen", testid: "le-weg-konditionen", reiter: "konditionen", titel: "Stundenlöhne und Konditionen mit Gültig-ab", text: "Stundenlohn als Standard und je Mitarbeiter, datierte Konditionen." },
+  { id: "pausen", testid: "le-weg-pausen", reiter: "konditionen", titel: "Pausenregel, Ausfall bezahlt, Lohnarten", text: "Pausenregeln, Absenz × Lohn je Vertragsart, Lohnarten (DATEV) der Zuschläge." },
+  { id: "azk", testid: "le-weg-azk", reiter: "azk", titel: "AZK", text: "Grundlohn, Soll, Grenzen und Übertrag des Arbeitszeitkontos." },
 ]);
 
 export default function LohnEinstellungen({ sd, setStammdaten, drole, toast = null, journal = journalLohn, geschlossen: geschlossenProp = null, zuReiter = null }) {
@@ -146,7 +146,7 @@ export default function LohnEinstellungen({ sd, setStammdaten, drole, toast = nu
         <div className="sec-b">
           {WEGE.map((w) => (
             <div key={w.id} className="kf-lt-akt">
-              <button className="btn sm ghost" data-testid={`le-weg-${w.id}`} disabled={typeof zuReiter !== "function"}
+              <button className="btn sm ghost" data-testid={w.testid} disabled={typeof zuReiter !== "function"}
                 onClick={() => zuReiter && zuReiter(w.reiter)}>{tt(w.titel)} →</button>
               <span className="fns">{tt(w.text)}</span>
             </div>

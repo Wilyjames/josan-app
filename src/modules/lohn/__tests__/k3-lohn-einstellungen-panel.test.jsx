@@ -23,6 +23,7 @@ import { ART_ZUSCHLAG, ART_UEZ, ART_VMA } from "../zuschlagSaetze.js";
 import { einstellungPruefen, einstellungAbDatum, einstellungEintragen, beispielText, einstellungenUebersicht,
   EINHEIT_PROZENT, EINHEIT_EUR_H } from "../lohnEinstellungen.js";
 import LohnEinstellungen from "../components/LohnEinstellungen.jsx";
+import { formMessung } from "../../../../scripts/v10/lauf4/leser-anker-poser.mjs";
 
 const SD = { zuschlaege: JSON.parse(JSON.stringify(ZUSCHLAG_DEF)), vma: { modus: "auszahlung", satz: 14, schwelle: 8 } };
 const RATE = 15;
@@ -188,5 +189,11 @@ describe("⑦ der Schirm", () => {
     const src = readFileSync(path.join(HIER, "..", "components", "LohnBereich.jsx"), "utf8");
     expect(src).toMatch(/setSeg\("einstellungen"\)/);
     expect(src).toMatch(/seg === "einstellungen" && <LohnEinstellungen /);
+  });
+  it("K1-LOHN-PANEL ⑬ : keine cuite Kennung im Schirm (data-testid/data-anker ohne + und ohne Template, Messung von leser-anker-poser)", () => {
+    const datei = "src/modules/lohn/components/LohnEinstellungen.jsx";
+    const src = readFileSync(path.join(HIER, "..", "components", "LohnEinstellungen.jsx"), "utf8");
+    expect(formMessung(new Map([[datei, src]]))).toMatchObject({ gebackenTestid: 0, gebackenAnker: 0 });
+    for (const w of ["le-weg-konditionen", "le-weg-pausen", "le-weg-azk"]) expect(src).toContain(`"${w}"`);
   });
 });
