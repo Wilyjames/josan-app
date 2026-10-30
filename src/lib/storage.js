@@ -2351,7 +2351,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   spiegelStandMerken(key,versionen.get(key));
   nachKollision.delete(key);MEM[key]=wert;memVersion.set(key,versionen.get(key).v);spiegel(key,json);
   sitzungWiederDa();
-  ausstandErledigt(key,eintrag.json);basisVergessen(key);if(!h.durch)rejeuMelden(key,json);
+  ausstandErledigt(key,eintrag.json);basisVergessen(key);rejeuMelden(key,json);   // K1-OFFLINE G36 (Befund 4) : passée par l'envoi conditionnel (`h.durch`), la semaine rejoint AUSSI les tables
   meldeSchreiben(key);
   if(!imVerlauf)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
   return"gesendet";
