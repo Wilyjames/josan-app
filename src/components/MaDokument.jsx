@@ -61,7 +61,7 @@ import {
   GESTE_ART, GESTE_STATUS, GESTE_STATUS_CHIP, GESTE_ART_LABEL, UNTERWEGS_EREIGNIS,
   gesteErfassen, gesteGehtInDieFile, gestenLesen, zeitText,
 } from "../lib/unterwegs-mappe.js";
-import { inhaltSchluessel } from "../lib/dokument/unterwegs-sync.js";
+import { inhaltSchluessel } from "../lib/dokument/unterwegs-sync.js"; import { sakraFaeden } from "../lib/dokument/sakraAendern.js";   // K3-SAKRA-LN-AENDERN (Punkt 22) : der Sakra ändert seinen LN als neue Fassung
 
 /** L'état vide de la maison : ce qui manque, POURQUOI, et le geste qui sort
  *  de là. Les trois pièces, jamais une phrase seule (P2). */
@@ -485,7 +485,7 @@ export default function MaDokument({
         dokument={dokument} kette={kette} gabarit={gabarit}
         /* Un Mitarbeiter ne réécrit pas un document : ni champ, ni version, ni
            état. Ces trois-là ne sont pas « oubliés », ils sont refusés. */
-        darfSchreiben={false} darfSenden={false} empfaenger={null}
+        darfSchreiben={false} darfSenden={false} empfaenger={null} {...sakraFaeden({ dokument, kette, gabarit, data, person, nurLesen, onOeffnen, toast: sag })}
         akteur={clean(person && person.name)} toast={toast}
         /* Un clic sur une version l'OUVRE — il n'en crée pas une neuve. */
         onVersion={typeof onOeffnen === "function" ? onOeffnen : undefined}
