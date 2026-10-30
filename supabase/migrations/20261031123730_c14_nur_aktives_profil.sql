@@ -20,8 +20,15 @@
 -- fermée, et la clé posée à la main par le Deploy.
 --
 --   SCHALTER   app_config.key = 'rechte_nur_aktives_profil'
---   AUS        la clé n'existe pas (l'état après ce fichier), ou value = false
---   AN         value = true      ← seul le Deploy la pose, avec OK de l'Inhaber
+--   AUS        la clé n'existe pas (l'état après ce fichier), ou n'importe
+--              quelle autre valeur — y compris une valeur inattendue
+--   AN         value = true (ou « an », « on », « 1 »)
+--              ← seul le Deploy la pose, avec OK de l'Inhaber
+--
+-- La valeur est lue en TEXTE, jamais convertie en booléen : un `::boolean` sur
+-- une valeur inattendue ferait tomber CHAQUE contrôle de droits avec une
+-- exception, et un schalter ne doit jamais pouvoir casser la porte qu'il garde.
+-- Tout ce qui n'est pas un mot d'ouverture connu vaut donc AUS (banc ④).
 --
 -- LE TROU, MESURÉ. `rollen_von` fait aujourd'hui l'UNION de `profiles.rolle` et
 -- des rôles tirés de `array[drole] || droles`. Un compte qui porte
@@ -101,9 +108,12 @@ begin
 
   -- C14 (Inhaber, 30.10.2026) — le schalter. Clé absente = AUS = le
   -- comportement d'avant, mot pour mot. Seul le Deploy la pose.
+  -- Lecture en TEXTE, jamais `::boolean` : une valeur inattendue (« an », une
+  -- faute de frappe) ferait sinon tomber CHAQUE contrôle de droits avec une
+  -- exception. Ici, tout ce qui n'est pas un mot d'ouverture connu vaut AUS.
   v_nur_aktiv := coalesce(
-    (select (value #>> '{}')::boolean from public.app_config
-      where key = 'rechte_nur_aktives_profil'), false);
+    (select value #>> '{}' from public.app_config
+      where key = 'rechte_nur_aktives_profil'), 'false') in ('true', 'an', 'on', '1');
 
   if v_nur_aktiv then
     -- SCHALTER AN : seul le profil ACTIF compte. Les autres profils du compte

@@ -58,6 +58,16 @@ async function schalter(wert) {
   );
 }
 
+/** Le schalter posé TEL QUEL, pour mesurer les valeurs qu'un Deploy pourrait
+ *  écrire par erreur. */
+async function schalterRoh(json) {
+  await db.query(
+    `insert into public.app_config (key, value) values ($1, $2::jsonb)
+       on conflict (key) do update set value = excluded.value`,
+    [SCHLUESSEL, json],
+  );
+}
+
 /** Les rôles vus par `aktuelle_rollen()`, donc par les policies. */
 async function alsKonto(id) {
   await db.query("select set_config('request.jwt.claims', $1, false)",
@@ -134,9 +144,25 @@ describe("C14 · das aktive Profil entscheidet", () => {
     expect(await rollenVon(null)).toEqual(vorher.nullId);
   });
 
-  it("④ SCHALTER sur false : pareil — seul « true » ouvre la règle", async () => {
+  it("④ seules les valeurs d'ouverture connues ouvrent — et rien ne casse", async () => {
     await schalter(false);
-    expect(await rollenVon(U.multi)).toEqual(vorher.multi);
+    expect(await rollenVon(U.multi), "false : AUS").toEqual(vorher.multi);
+
+    // UNE VALEUR INATTENDUE NE DOIT PAS CASSER LA PORTE QU'ELLE GARDE. Lue en
+    // texte, pas en booléen : un `::boolean` ici ferait tomber CHAQUE contrôle
+    // de droits avec une exception.
+    for (const roh of ['"aus"', '"vielleicht"', '0', '"TRUE"', 'null', '{"an":true}']) {
+      await schalterRoh(roh);
+      expect(await rollenVon(U.multi), `value = ${roh} : AUS, et aucune exception`)
+        .toEqual(vorher.multi);
+    }
+
+    // Les mots d'ouverture, eux, ouvrent — « an » est l'idiome de la maison
+    // (kollision_spur, 20261031090000 ligne 108).
+    for (const roh of ['true', '"true"', '"an"', '"on"', '"1"']) {
+      await schalterRoh(roh);
+      expect(await rollenVon(U.multi), `value = ${roh} : AN`).toEqual(["lohn"]);
+    }
     await schalter(null);
   });
 
