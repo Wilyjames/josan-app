@@ -170,7 +170,8 @@ describe("K27 · Interne Sicht der Büroprofile", () => {
     await zuruecksetzen();
     expect(schreiber.length).toBeGreaterThan(0);
     // Gemessen, nicht gewünscht : diese Profile können Notenpunkte am Server entfernen, ohne das Korrekturrecht.
-    if (process.env.K4_MESSUNG) fs.appendFileSync(process.env.K4_MESSUNG, JSON.stringify({ k: "K27.6b", schreiber, ohneKorrektur }) + "\n");
+    const ziel = globalThis.process && globalThis.process.env.K4_MESSUNG;
+    if (ziel) fs.appendFileSync(ziel, JSON.stringify({ k: "K27.6b", schreiber, ohneKorrektur }) + "\n");
     expect(schreiber).toEqual(["master", "chefin", "teamleiter", "einsatzleiter", "lohn"]);
     expect(ohneKorrektur).toEqual(["lohn"]);   // Ausnahme r35 : schreiben.abschluss (Monatsabschluss archiviert alle Bücher)
   });
