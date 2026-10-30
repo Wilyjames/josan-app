@@ -19,11 +19,10 @@ Köpfe per `git ls-remote origin` am **2026-10-30 18:35Z**. Jeder der 106 Zweige
 |---|---|
 | Train r363.3 | 27 |
 | Train r363.4 (Welle 2 / Migration) | 7 |
-| wartet auf Urteil | 33 |
+| wartet auf Urteil | 41 |
 | FEHLER n | 18 |
-| überholt durch | 6 |
-| verworfen | 4 |
-| noch in Erfassung (Beleg folgt) | 11 |
+| überholt durch | 8 |
+| verworfen | 5 |
 | **Summe** | **106** |
 
 ## Vorfahren-Belege (Lage der Köpfe)
@@ -43,8 +42,8 @@ Köpfe per `git ls-remote origin` am **2026-10-30 18:35Z**. Jeder der 106 Zweige
 | `fix/cockpit-k09-anfordern-name` | `7564d176b` | K3-COCKPIT-09 | **wartet auf Urteil** — Delta-Urteil auf `7564d176b` fehlt (beide Konten) | 2×GRÜN nur auf `dd4537712` (REIHENFOLGE §2d, Fußliste) |
 | `fix/cockpit-k10-kompass-name` | `1ff24099c` | K3-COCKPIT-10 | **wartet auf Urteil** — nur 1×K3 auf dem Delta; 2. Konto fehlt | REIHENFOLGE §2d Fußliste; 6527536159, 6527632827, 6527738990 |
 | `fix/cockpit-k10-kompass-name-lnf` | `5598a160c` | K3-COCKPIT-10 | **wartet auf Urteil** — nur 1×K3 auf dem Delta; K1-PRÜFER-L zugeteilt, kein Urteil | Zuteilung 6528844313; REIHENFOLGE §2d Fußliste |
-| `fix/cockpit-k10-korrektur-grund` | `1664964ef` | K3-COCKPIT-10 | ⏳ *in Erfassung* — Beleg folgt | Treffer 6525686167, 6525714125, 6525873750, 6525681168 noch nicht je SHA belegt |
-| `fix/cockpit-k10-korrektur-grund-lnf` | `69895d657` | K3-COCKPIT-10 | ⏳ *in Erfassung* — Beleg folgt | K1-PRÜFER-L zugeteilt (6528844313); Treffer 6527015222, 6528862757 offen |
+| `fix/cockpit-k10-korrektur-grund` | `1664964ef` | K3-COCKPIT-10 | **überholt durch** `fix/cockpit-k10-korrektur-grund-lnf` `69895d657` | ROT K3-PRÜFER-D 6525871511 („nur wegen der Basis und des Konflikts mit `fix/k3-ln-mittel`"); das Urteil 6526285214 sagt ausdrücklich „**Ersetzt** `1664964ef`". Kein Vorfahr und nicht inhaltsgleich (`git cherry` 0/1, Neubau auf `fix/k3-ln-mittel` `24aef085e`), darum gilt die Quelle des Entscheids. |
+| `fix/cockpit-k10-korrektur-grund-lnf` | `69895d657` | K3-COCKPIT-10 | **wartet auf Urteil** — **zweites Urteil fehlt**; zwei Prüfer haben genommen und nichts gepostet, seit 17:30Z | GRÜN K3-PRÜFER-D 6526285214 (Delta `24aef085e..69895d657`, Konflikt aus dem ROT ist weg); „Ich nehme" K3-PRÜFER-W1A 6527848497 (Ausnahme 2×K3) und K1-PRÜFER-L 6528862757 — beide ohne Urteil |
 | `fix/cockpit-k11-belegziel` | `d387eac48` | K3-COCKPIT-11 | **Train r363.3** | 6526030681 (K3) · 6528369410 (K4) auf `d387eac48`; K11.8 (6526360637) |
 | `fix/cockpit-k11-schichtglocke` | `1db3e476b` | K3-COCKPIT-11 | **verworfen** — Entscheid Leitstand-3: Variante (c) (K4-E05 bzw. Lücken 29-1/29-3/29-9); der Zweig bleibt **nur als Beleg** stehen | K3-COCKPIT-11 Stand 6526360637 (ROT K11.7); Grund: 12 Fremd-Bänke schreiben „nie auf Vermutung entschärfen“ |
 | `fix/cockpit-k12-verlauf-kopf` | `6d71c3c81` | K3-COCKPIT-12 | **Train r363.3** | 6525810819 (K3) · 6528369410 (K4) auf `6d71c3c81` |
@@ -53,7 +52,7 @@ Köpfe per `git ls-remote origin` am **2026-10-30 18:35Z**. Jeder der 106 Zweige
 | `fix/cockpit-k29-ma-lesefehler-2` | `b9d94386a` | K3-COCKPIT-29 | **Train r363.3** — NOTFALL-Nacharbeit, erst nach dem Nachzug r363.2m (braucht `5c04500b7`) | 6527863722 (K3) · 6528637511 (K4) auf `b9d94386a`; r363.3 festgelegt 6527536334 |
 | `fix/cockpit-k07-schnelle-eingabe` | `8224efc8d` | K3-COCKPIT-07 | **wartet auf Urteil** — **zweites Konto (K3 oder K4) fehlt** auf `8224efc8d`, seit 18:19Z | FEHLER 2+4 **ZU** 18:19Z (6530268915) mit GRÜN K1-PRÜFER-P 6530071968; die ROT 6527375865/6525694388 lagen auf `91c727346`/`668ecf98d` |
 | `fix/cockpit-k4-k05-plan-schreiben` | `332ce2760` | K4-FIX-K0522 | **wartet auf Urteil** — **zweites Konto (K3 oder K4) fehlt**, seit 18:12Z; Migration `110400` | GRÜN K1-PRÜFER-N 6530066679: „Ein erstes Urteil auf diesem SHA habe ich nicht gefunden“; RENDU 6528368650, Liste 6528508133 |
-| `fix/cockpit-k4-k13-aufrechnung-tor` | `d32c6633e` | K4-COCKPIT | ⏳ *in Erfassung* — Beleg folgt | Fix K13.14b aus dem K4-COCKPIT-Stand 6525326880; Urteile je SHA noch nicht belegt |
+| `fix/cockpit-k4-k13-aufrechnung-tor` | `d32c6633e` | K4-COCKPIT | **wartet auf Urteil** — **beide Urteile fehlen** seit dem Stand 6525326880 | BELEGT 6525032264; Bank `k4-k13-14b-aufrechnung-tor` Basis rc 1 (2/3 rot), Kopf rc 0 (3/3), 11 Nachbarn grün, eslint 0, zeilenneutral; kein Urteil auf #36/#43 |
 | `fix/cockpit-k4-k20-kunde` | `392dbe033` | K4-FIX-K207 | **FEHLER 24** | ROT K1-PRÜFER-N 6530199423 auf `440c46f47`; DELTA `392dbe033` (6530247311); Nachprüfung K1-PRÜFER-N offen |
 | `fix/cockpit-k4-k26-notation-projektion` | `eea145405` | K4-FIX-K267C | **wartet auf Urteil** — **zweites Konto (K3 oder K4) fehlt**, seit 18:00Z | GRÜN K1-PRÜFER-O 6529953010 (Auflage zur Reihenfolge, nicht blockierend); RENDU 6528675136 |
 | `feat/d2-egress-messung` | `78bdb6014` | K4-GPT-PERF-D2 | **überholt durch** `perf/d2-dokumente-tables` `833257424` | `--is-ancestor 78bdb6014 833257424` ✓ (18:35Z); `833257424` hat 2×GRÜN (6521032165 · 6520962530) und steht in REIHENFOLGE §2d |
@@ -90,7 +89,7 @@ Köpfe per `git ls-remote origin` am **2026-10-30 18:35Z**. Jeder der 106 Zweige
 | `fix/k4-engpass-null-block` | `6833ae98b` | K4-FIX-ENGPASS-NULL | **Train r363.3** | 6525247374 (K3) · 6528369410 (K4) auf `6833ae98b` |
 | `fix/k4-mobile-schrift` | `dba4493c9` | K4-FIX-MOBILE-SCHRIFT | **Train r363.3** | 6525961586 (K3-PRÜFER-H) · 6530224594 (K1-PRÜFER-M) auf `dba4493c9`; Aufnahme 6530272621 |
 | `fix/koll-rest` | `ccf32e92b` | K3-KOLL-REST | **Train r363.4** — Welle 2, Migration `099650`; Manifest-Auflage erfüllt | FEHLER 22 **ZU** 18:40Z; 6527378438 (K3-PRÜFER-C) · 6530599997 (K1-PRÜFER-H) auf `ccf32e92b`; „Ich nehme“ 6529904750 |
-| `fix/kv-spiegel-f2-domaenen` | `5a972e091` | K3-SPIEGEL-F2 | ⏳ *in Erfassung* — Beleg folgt | Werkzeug- und Runbook-Zweig für den F2-Lauf 21:00Z (`docs/schalter/f2-gruppe8-lohn-buero.md`, 6524364664); laut REIHENFOLGE §3 wird das Werkzeug **von diesem Zweig** gefahren, nicht vom Prod-Kopf |
+| `fix/kv-spiegel-f2-domaenen` | `5a972e091` | K3-SPIEGEL-F2 | **wartet auf Urteil** — Delta-Urteil auf `5a972e091` fehlt (beide Konten); **der Zweig ist trotzdem in Gebrauch** | GRÜN PRÜFER-23 6503042111 gilt nur für `9da5cb918`; FERTIG-Runbook Leitstand-3 6524364664. Laut REIHENFOLGE §3 wird das Werkzeug für den F2-Lauf 21:00Z **von diesem Zweig** gefahren, nicht vom Prod-Kopf — er muss für den Lauf nicht in einen Train |
 | `feat/lohn-einstellungen-panel` | `ebf2bd5bd` | K1-LOHN-PANEL | **FEHLER 18** | ROT K3-PRÜFER-J + K3-PRÜFER-G 6527618076/6527628034 auf `b3a4bc63e`; DELTA `ebf2bd5bd` 18:05Z (6529973204); Nachprüfung K3-PRÜFER-G/J offen |
 | `feat/lohn-zuschlaege-selbst` | `a7a5c7d9a` | K1-QCM-B | **wartet auf Urteil** — Delta `b44fedfaf..a7a5c7d9a` (QCM B1.1–B1.7), **zwei GRÜN fehlen** | „bewusst draußen“ 6530272621; der ältere SHA `b44fedfaf` hat 6524711836 · 6528369410; DELTA 6529446519 |
 | `fix/luecken-aufgaben` | `a45bd0b3c` | K4-L-AUFGABEN (ÜBERNAHME K1-BAU-FEHLER) | **FEHLER 14** | ROT K3-PRÜFER-G 6525197971 auf `a45bd0b3c` (K4-PRÜFER-LAUF GRÜN 6528369410); **FRIST** Delta → Leitstand-3 (6530268915); Kopf unverändert |
@@ -100,37 +99,37 @@ Köpfe per `git ls-remote origin` am **2026-10-30 18:35Z**. Jeder der 106 Zweige
 | `fix/luecken-fehlertexte-k1b` | `ef0eed99f` | Koordinator → K3-Bauer | **FEHLER 8** | zweiter Kopf desselben Falls (Teil-Delta 6529093345); `liens.test` offen wie `-k1` |
 | `fix/luecken-statistik` | `e89779548` | K4 | **wartet auf Urteil** — **zweites Konto fehlt**; K1-PRÜFER-N zugeteilt (17:20Z), kein Urteil | K4-RENDU-Liste 6528508133, Zuteilung 6528844313; REIHENFOLGE §2d Fußliste; sperrt `cockpit-k23-kachel-luecke` |
 | `fix/ma-au` | `c051df0b0` | K3-MA-AU-2 | **überholt durch** `fix/k3-ma-antraege` `3e34f607a` | `--is-ancestor c051df0b0 3e34f607a` ✓ (18:35Z); Basis-Angabe in 6528550533 |
-| `feat/ma-oberflaeche` | `4e108e481` | K4-MA-OBERFLAECHE | ⏳ *in Erfassung* — Beleg folgt | Treffer 6507817093, 6509993512, 6510065813 noch nicht je SHA belegt |
+| `feat/ma-oberflaeche` | `4e108e481` | K4-MA-OBERFLAECHE | **verworfen** — angehalten vor Schritt 2: die Kopplung des MA-Blocks ist deutlich größer als der Plan annahm; auf dem Zweig steht **nur** `docs/MA-OBERFLAECHE.md` (Bestandsaufnahme), an der App ist nichts geändert | ZWISCHENSTAND 6507817093 („Ich halte hier an"); K4 6509993512: „Der pausierte `feat/ma-oberflaeche` @ `4e108e481` (nur Doku) bleibt unverändert", der Nachfolger `perf/ma-weg-direkt` wurde nie gepusht und gelöscht. Die Bestandsaufnahme bleibt als Beleg auf dem Zweig |
 | `fix/ma-schutz-mitarbeiter` | `9e13ac910` | K1-MA-SCHUTZ | **wartet auf Urteil** — **beide Urteile fehlen**; Prio-Liste des Koordinators, K3-Prüfer gesucht | Prio-Liste 6530534538 (K4 stellt keinen Prüfer mehr, 6530176073); Treffer 6530532828, 6530572292, 6530622044 |
 | `fix/material-qr-je-baustelle` | `f801eb713` | K4 | **wartet auf Urteil** — **zweites Konto fehlt**; K1-PRÜFER-O zugeteilt (17:20Z) | K4-RENDU-Liste 6528508133, RENDU 6528368650, Zuteilung 6528844313; REIHENFOLGE §2d Fußliste |
 | `fix/material-rueckgabe` | `946d272f4` | K4-MATERIAL-RUECKGABE | **wartet auf Urteil** — **K3- oder K1-Urteil auf dem Endstand fehlt** (NOTFALL Nr. 14) | K4-PRÜFER-MR GRÜN 6528369410 auf `946d272f4`; K3-GRÜN 6524357544 gilt nur für `ca241f0db`; REIHENFOLGE §2a |
 | `fix/m04-fixture-angleich` | `f175eb61e` | K3-M04-D01-2 | **Train r363.4** — Welle 2 (Migration/Manifest) | 6524717454 (K3) · 6524967712 (K4-M04) auf `f175eb61e` |
 | `feat/mitarbeiter-zusammenfuehren` | `bcabbb672` | K3-DUPLIKATE-WERKZEUG | **Train r363.3** — alte Basis `f710cf89a`, vorher `merge-tree` prüfen | 6518340046 (K3) · 6518487578 (K4) auf `bcabbb672` |
-| `fix/perf-boot-5s` | `0abb6dc2b` | K4-PERF-BOOT | ⏳ *in Erfassung* — Beleg folgt | GRÜN Delta PRÜFER-12 6499955040 und 6499974371; nur `docs/PERF-BOOT-MESSUNG.md`/`.json`, keine Quelle; zweites Konto noch nicht belegt |
+| `fix/perf-boot-5s` | `0abb6dc2b` | K4-PERF-BOOT | **wartet auf Urteil** — nur 1×K4; zweites Konto fehlt | GRÜN Delta PRÜFER-12 6499955040 (vorher `4766b8e00` ROT 6498927867, Delta 6498967932); Archiv-Meldung K4 6499974371 nennt `0abb6dc2b` als letzten Stand. Auf dem Zweig stehen nur `docs/PERF-BOOT-MESSUNG.md` und `.json`, keine Quelle |
 | `feat/qcm-los-a1` | `3074351c0` | K1-QCM-LOS-A | **wartet auf Urteil** — **beide Urteile fehlen** | RENDU-Treffer 6529899861, 6530254599; Prio-Liste 6530534538 |
 | `feat/qcm-los-b1` | `be0815cf2` | K1-QCM-LOS-B | **wartet auf Urteil** — **beide Urteile fehlen** | Prio-Liste 6530534538 |
 | `feat/qcm-los-s2` | `86bd720b6` | K1-QCM-LOS-B | **wartet auf Urteil** — **beide Urteile fehlen** | RENDU-Treffer 6529628991; LOS-S1 war ohne Zweig (6529448442) |
 | `fix/qcm-luecken` | `6ad868bab` | K4-QCM-LUECKEN | **Train r363.3** | 6519739508 (K3) · 6520100301 (K4) auf `6ad868bab` |
 | `fix/qr-neu-erzeugen` | `e107f6313` | K1-BAU-FEHLER | **FEHLER 13** | ROT K3-PRÜFER-H 6525882659 auf `fc82522f3` (HOTFIX Nr. 5); DELTA `e107f6313` 18:25Z (6530415333), ⑬ EXIT 1→0; Nachprüfung K3 offen |
-| `fix/quelle-fehlt-notation` | `d082e332d` | K4-FIX-K267C | ⏳ *in Erfassung* — Beleg folgt | Treffer 6525306001, 6528675136, 6529953010 noch nicht je SHA belegt |
+| `fix/quelle-fehlt-notation` | `d082e332d` | K4-QUELLE-NOTATION | **wartet auf Urteil** — **beide Urteile fehlen** seit RENDU 6525306001 (Meldung Nr. 13) | 6 Dateien +217/−13, neu `lib/kvLeseRecht.js`, kein Recht geändert, keine Rollenliste im Code. **Sperrt eine Reihenfolge:** Auflage 1 des GRÜN K1-PRÜFER-O 6529953010 verlangt, `cockpit-k4-k26-notation-projektion` nur zusammen mit oder nach `d082e332d` zu nehmen |
 | `fix/r355-k3-ext34` | `0767670b4` | K4-ALTZWEIGE | **überholt durch** `fix/k4-alt-ext34` `0acab28f1` | kein Vorfahr (neu auf `c845f8548` gebaut); `git cherry` 1/1 Commit inhaltsgleich (18:35Z); Zuordnung laut Abschluss 6494130338 |
 | `fix/r355-k3-s03` | `9f1ec3470` | K3-BOOT | **verworfen** — Migration `20261030400100` ist in Prod, die Basis `system` gilt; der Zweig bleibt stehen | Abschluss der Altzweige 6494130338 (Nachbau `fix/k4-alt-s03` ebenfalls verworfen), Grund 6493888779 |
 | `fix/r355-k3-warm` | `baa5c70e4` | K3-WARM | **überholt durch** `fix/k4-alt-warm` `85104d9cc` | kein Vorfahr (neu auf `c845f8548` gebaut); `git cherry` 1/2 Commits inhaltsgleich (18:35Z); Zuordnung laut Abschluss 6494130338 (RENDU 6493834449, Gegenprobe PRÜFER-4) |
 | `fix/rechte-schirm` | `930a47ade` | K1-BAU-FEHLER | **FEHLER 20** | Auflage „Bank M2“ K4-PRÜFER-RS 6525688016 auf `2f9c8de5e` (2×GRÜN lag vor); ÜBERNAHME K1-BAU-FEHLER 18:27Z (6530442547); DELTA `930a47ade` 18:30Z (6530517883) |
 | `fix/rechte-zurueck-27-10` | `26a405648` | K1-RECHTE-27 | **wartet auf Urteil** — **zweites Konto fehlt**; Prio 1 der Koordinator-Liste | REIHENFOLGE §3: Kopf braucht ein zweites Urteil; Prio-Liste 6530534538; C1.a–e 6527934779, C1.b retire 6527959803 |
 | `feat/sakra-ln-aendern` | `f69c47201` | K3-SAKRA-LN-AENDERN | **FEHLER 19** | ROT K3-PRÜFER-C 6527457919 + Auflage vor Deploy (Befund 5) auf `0578e9304`; Kopf steht jetzt auf `f69c47201`, K1-PRÜFER-F prüft das Delta nach (6530605981) |
-| `fix/schalter-skripte-execute` | `58d26ab59` | K4-SCHALTER-VERLAUF | ⏳ *in Erfassung* — Beleg folgt; `--is-ancestor 58d26ab59 806cbe167` ✓ (⊂ `verlauf-trocken-distinct`) | Treffer 6500428109, 6500504878, 6502455063, 6503042111 noch nicht je SHA belegt |
+| `fix/schalter-skripte-execute` | `58d26ab59` | K4 | **überholt durch** `fix/verlauf-trocken-distinct` `806cbe167` | `--is-ancestor 58d26ab59 806cbe167` ✓ (18:35Z); das Urteil 6502455063 nennt die Basis `9cdf04e0f` = `a87aea4a3` + `58d26ab59`. Eigenes GRÜN PRÜFER-18 6500504878 (nur das Delta `5f2b3bd10..58d26ab59`) |
 | `fix/signatur-pad-layout` | `2ada75234` | K4 | **FEHLER 21** | Auflage vor Deploy K3-PRÜFER-D 6525085629 (Befund 3) auf `2552117ad`; **FRIST** Delta → Leitstand-3 (6530268915); Kopf unverändert; K1-PRÜFER-N zugeteilt 6528844313 |
 | `fix/staging-schichten-aus-eventlog` | `2bad99fc3` | K4-SCHICHTEN-WIEDERHER | **wartet auf Urteil** — nur 1×K4; zweites Konto fehlt | GRÜN Delta PRÜFER-21 6510754269 (nur `scripts/staging/schichten-aus-eventlog.mjs` + Bank, keine Migration) |
 | `fix/teil-abgelehnt-grund` | `b653a408a` | K1-BAU-FEHLER | **FEHLER 12** | ROT K4-PRÜFER-TA 6525306001 auf `5f3cb02d6`; DELTA `b653a408a` 18:02Z (6529897796); Nachprüfung K3 offen |
-| `fix/tout-feinschliff` | `00a5bad51` | K3-TOUT-2 | ⏳ *in Erfassung* — Beleg folgt | Treffer 6516023434, 6516025228, 6524128470 noch nicht je SHA belegt |
-| `fix/verlauf-trocken-distinct` | `806cbe167` | K4-VERLAUF-TROCKEN | ⏳ *in Erfassung* — Beleg folgt | Treffer 6502161432, 6502455063, 6503042111 noch nicht je SHA belegt |
+| `fix/tout-feinschliff` | `00a5bad51` | K3-TOUT-2 | **wartet auf Urteil** — **beide Urteile fehlen** seit der FREI-Meldung 6516025228 („Wartet auf PRÜFER-19/20") | RENDU 6516023434, Basis `a87aea4a3` (= r358), konfliktfrei gegen `ext/train-r362`; Neustart-Liste 6524128470 |
+| `fix/verlauf-trocken-distinct` | `806cbe167` | K4-VERLAUF-TROCKEN | **wartet auf Urteil** — nur 1×K4; zweites Konto fehlt | GRÜN PRÜFER-23 6502455063 (Basis `9cdf04e0f`, nur Bank, kein Lauf gegen ein Projekt); RENDU 6502108163 |
 | `fix/w1a-datenschutz` | `273b51fef` | K3-FIX-W1A-DATENSCHUTZ | **Train r363.3** | 6523416407 (K3) · 6524058957 (K4) auf `273b51fef` |
 | `fix/w1b-ma-projektion` | `80fbf9a7f` | K3-FIX-W1B-MA-PROJEKTION | **verworfen** — **gesperrt (C1.b „retire“)**: die MA-Projektion `180600`/`180700`/`180800` fällt weg, nur als neue Migration; Bucket `360100` und `trg_15z` bleiben | Inhaber-Entscheid C1.b 6527959803, Sperre 6529215679; FEHLER 23 **ZU, GEWOLLT** (6530139452); „bewusst draußen“ 6530272621; Entscheid 6530252938 |
 | `fix/w1c-versions-geprueft` | `176b7be11` | K3-FIX-W1C-VERSIONEN | **Train r363.3** | 6523727372 (K3) · 6524348186 (K4) auf `176b7be11` |
 | `fix/w1d-geld-buero` | `34929a45e` | K3-FIX-W1D-GELD-BUERO | **Train r363.3** | 6524155386 (K3) · 6524912228 (K4) auf `34929a45e` |
 | `fix/w1e-urlaub` | `06cd4c6c7` | K3-FIX-W1E-URLAUB | **Train r363.3** — Stufe 1 bleibt bei K4/K3-TRAIN (Bestätigung Koordinator offen) | 6525470890 (K3) · 6527807422 (K4) auf `06cd4c6c7`; dazu K4-W1E 6526342812 |
-| `fix/w1f-ehrliche-rueckmeldung` | `5b326569e` | K3-W1F-2 | ⏳ *in Erfassung* — Beleg folgt | Delta-Urteil K3-PRÜFER-G 6526745091 auf `61ab358e3..5b326569e` (vorher ROT 6526415975); Urteilszeile noch nicht eindeutig belegt |
+| `fix/w1f-ehrliche-rueckmeldung` | `5b326569e` | K3-W1F-2 | **wartet auf Urteil** — nur 1×K3; **zweites Konto fehlt** | GRÜN K3-PRÜFER-G 6526745091 auf dem Delta `61ab358e3..5b326569e` (dort sein ROT 6526415975 ist behoben); DELTA 6526567655 |
 | `fix/w1g-notfall-glocke` | `4b99385a4` | K3-FIX-W1G-NOTFALL | **Train r363.3** — **vor** `k3-ma-start-rest` | 6523265010 (K3) · 6524288068 (K4) auf `4b99385a4`; Klärung in 6530272621 |
 | `fix/w1h-plan-kasten` | `75d732a6b` | K3-FIX-W1H-PLAN-KASTEN | **Train r363.4** — Welle 2, Migration `099850`, zusammen mit `k3-plan-woche` | 6524759940 (K3) · 6524955682 (K4) auf `75d732a6b` |
 | `fix/w1i-zahlen-ma` | `7f76fd421` | K3-FIX-W1I-ZAHLEN-MA | **Train r363.3** — **vor** `k3-ma-stunden-rest` | 6524017516 (K3) · 6525124318 (K4) auf `7f76fd421` |
@@ -145,3 +144,4 @@ Köpfe per `git ls-remote origin` am **2026-10-30 18:35Z**. Jeder der 106 Zweige
 ## Verlauf
 - 18:20Z K3-ZUORDNUNG: ANGENOMMEN (6530602806).
 - 18:45Z K3-ZUORDNUNG: Datei angelegt. 106 Namen aus dem Inventar gegen `ls-remote` aufgelöst (alle eindeutig), 106 × 6 Vorfahren-Tests gegen Prod- und Train-Köpfe (kein Treffer), Vorfahren-Tests der 106 untereinander, #36 und #43 vollständig gelesen (2619 Kommentare). 95 Zeilen belegt, 11 noch in Erfassung (Urteile je SHA werden nachgetragen).
+- 19:05Z K3-ZUORDNUNG: die letzten 11 Zeilen belegt. **106/106 belegt, keine Zeile mehr offen.** Neu: `fix/koll-rest` und `fix/k3-waechter-server` sind train-reif (an K3-TRAIN-2 gemeldet); `fix/cockpit-k10-korrektur-grund` und `fix/schalter-skripte-execute` sind überholt; `feat/ma-oberflaeche` ist verworfen (angehalten, nur Doku).
