@@ -93,6 +93,41 @@ export function quelleLesenFrisch(racine = RACINE) {
   return q;
 }
 
+/**
+ *  30.10.2026 · FEHLER 32 — LES DÉBUTS DE CHAQUE `import` D'UNE MÊME INSTRUCTION.
+ *
+ *  MESURÉ (B1 de K4-PRÜFER-3, 6531991026) : deux entrées
+ *  `*>kv:state:baustelle_delete_audit` portaient `appelants: 0` et
+ *  l'hypothèse « à instruire, et peut-être à rayer », alors que l'écran
+ *  appelle bien le lecteur. `analysieren` traite une instruction comme UNE
+ *  ligne, prenait le PREMIER `from "…"` et abandonnait le reste (`continue`) ;
+ *  le second import de la ligne n'existait donc pas pour le registre.
+ *
+ *  ET CE N'EST PAS UN CAS ISOLÉ : le dépôt écrit 218 lignes dans 107 fichiers
+ *  avec plusieurs imports, EXPRÈS, parce que des fichiers sont cités par
+ *  numéro de ligne (`AuthGate.jsx:35`, `backendFlag.js:18`, `App.jsx:74`).
+ *  La réparation est donc celle de l'OUTIL, et aucune ligne n'est coupée.
+ *
+ *  CE QUE CETTE FONCTION EST : le repérage, et rien d'autre. Elle rend les
+ *  offsets du mot `import` de chaque instruction d'import du segment, dans
+ *  l'ordre. Un `import(` (import dynamique), un `import.meta` et un mot qui
+ *  FINIT par « import » n'en sont pas : seul un début d'instruction compte —
+ *  début du segment, ou après `;` ou `}`.
+ *
+ *  Banc : `src/__tests__/lauf4/fehler32-liens-mehrere-importe.test.js`.
+ */
+export function importAnfaenge(seg) {
+  const s = String(seg == null ? "" : seg);
+  const re = /(?:^|[;}])\s*import(?=[\s"'{*])/g;
+  const aus = [];
+  let m;
+  while ((m = re.exec(s))) {
+    aus.push(m.index + m[0].indexOf("import"));
+    re.lastIndex = m.index + m[0].length;
+  }
+  return aus;
+}
+
 /** La n-ième occurrence (0-based) d'un motif dans une chaîne ; rend l'index ou -1. */
 function nteStelle(s, re, n) {
   const g = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
@@ -2239,13 +2274,28 @@ const ECRANS = (() => {
       if ((m = /^import\s*(?=[\w${*"'])/.exec(kopf))) {
         ausgeschlossen.push([st.a, st.e]);
         const seg = n.slice(st.a, st.e);
-        const fm = /\bfrom\s*["']/.exec(seg) || /^import\s*["']/.exec(seg);
-        if (!fm) continue;
-        const qOff = st.a + fm.index + fm[0].length - 1;
-        const q = stringAb(raw, qOff);
-        if (!q) continue;
-        const klausel = /\bfrom\s*["']/.test(seg) ? seg.slice(6, fm.index).trim() : "";
-        statisch.push({ art: "import", spez: q.wert, klausel, zeile: st.von });
+        //  30.10.2026 · FEHLER 32 — TOUS LES IMPORTS DE L'INSTRUCTION, PAS
+        //  SEULEMENT LE PREMIER. Ici se trouvait un `continue` après le
+        //  premier `from "…"` : sur une ligne qui porte deux imports — le
+        //  dépôt en a 218, exprès, parce que des fichiers sont cités par
+        //  numéro de ligne — le second ne liait rien, et son lecteur
+        //  manquait au registre sous la forme la plus trompeuse qui soit,
+        //  `appelants: 0` avec « peut-être à rayer » (B1, 6531991026).
+        //  `importAnfaenge` repère les débuts ; la lecture de la chaîne, la
+        //  clause et la ligne restent EXACTEMENT ce qu'elles étaient, une
+        //  fois par import au lieu d'une fois par instruction.
+        const anf = importAnfaenge(seg);
+        for (let ia = 0; ia < anf.length; ia++) {
+          const s0 = anf[ia];
+          const teil = seg.slice(s0, ia + 1 < anf.length ? anf[ia + 1] : seg.length);
+          const fm = /\bfrom\s*["']/.exec(teil) || /^import\s*["']/.exec(teil);
+          if (!fm) continue;
+          const qOff = st.a + s0 + fm.index + fm[0].length - 1;
+          const q = stringAb(raw, qOff);
+          if (!q) continue;
+          const klausel = /\bfrom\s*["']/.test(teil) ? teil.slice(6, fm.index).trim() : "";
+          statisch.push({ art: "import", spez: q.wert, klausel, zeile: st.von });
+        }
         continue;
       }
       if ((m = /^export\s*(\*|\{)/.exec(kopf))) {

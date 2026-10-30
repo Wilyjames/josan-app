@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-10-30T19:36:19.574Z",
+ "erzeugtAm": "2026-10-30T20:45:41.189Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "6fdd35fcd440"
+   "empreinte": "7bcb6ff8a275"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 3160,
+  "liens": 3164,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7416,
   "gestesPorteurs": 5502,
-  "liensOuverts": 3160,
+  "liensOuverts": 3164,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -13746,6 +13746,7 @@
      "deckt": [
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
       "lien:backup.adminProtokolleLoeschen>kv:state:material",
       "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
       "lien:backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -13907,6 +13908,7 @@
      "deckt": [
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
       "lien:backup.adminProtokolleLoeschen>kv:state:material",
       "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
       "lien:backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -14097,6 +14099,7 @@
      "deckt": [
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
       "lien:backup.adminProtokolleLoeschen>kv:state:material",
       "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
       "lien:backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -14262,6 +14265,7 @@
      "deckt": [
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
       "lien:backup.adminProtokolleLoeschen>kv:state:material",
       "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
       "lien:backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -14469,6 +14473,7 @@
      "deckt": [
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
       "lien:backup.adminProtokolleLoeschen>kv:state:material",
       "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
       "lien:backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -17717,6 +17722,7 @@
      "deckt": [
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
       "lien:backup.adminProtokolleLoeschen>kv:state:material",
       "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
       "lien:backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -18967,6 +18973,7 @@
     "anschlaegeRepository.erstellen>tabelle:papierkorb",
     "backup.adminProtokolleLoeschen>kv:state:eventlog",
     "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+    "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
     "backup.adminProtokolleLoeschen>kv:state:material",
     "backup.adminProtokolleLoeschen>kv:state:notifv2",
     "backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -19982,6 +19989,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
       "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:event_log",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:papierkorb"
@@ -20058,6 +20066,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
       "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:event_log",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:papierkorb"
@@ -20161,6 +20170,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
       "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:event_log",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:papierkorb"
@@ -21972,6 +21982,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:event_log",
       "lien:lohnkostenRepository.hinterlegen>tabelle:papierkorb"
@@ -22050,6 +22061,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
       "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:event_log",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:papierkorb"
@@ -23518,6 +23530,7 @@
      "akteur": "master",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:event_log",
       "lien:lohnkostenRepository.hinterlegen>tabelle:papierkorb"
@@ -23750,6 +23763,7 @@
      "akteur": "master",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:event_log",
       "lien:lohnkostenRepository.hinterlegen>tabelle:papierkorb"
@@ -24359,6 +24373,7 @@
      "akteur": "projektmanager",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:event_log",
       "lien:lohnkostenRepository.hinterlegen>tabelle:papierkorb"
@@ -25437,6 +25452,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
       "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:event_log",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:papierkorb"
@@ -29319,6 +29335,7 @@
     "lohnRepository.freigeben>tabelle:notifications",
     "lohnRepository.freigeben>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
+    "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
     "lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
     "lohnkostenRepository.hinterlegen>tabelle:event_log",
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
@@ -29555,6 +29572,7 @@
     "sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications",
     "sonstigeAntraegeRepository.checkinBuchen>tabelle:papierkorb",
     "unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+    "unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
     "unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
     "unterkunftElMarkeRepository.setzen>tabelle:event_log",
     "unterkunftElMarkeRepository.setzen>tabelle:papierkorb",
@@ -40475,6 +40493,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log",
       "lien:unterkunftRegelnRepository.setzen>tabelle:papierkorb"
@@ -42369,6 +42388,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log",
       "lien:unterkunftRegelnRepository.setzen>tabelle:papierkorb"
@@ -42874,6 +42894,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:event_log",
       "lien:lohnkostenRepository.hinterlegen>tabelle:papierkorb"
@@ -43280,6 +43301,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log",
       "lien:unterkunftRegelnRepository.setzen>tabelle:papierkorb"
@@ -43367,6 +43389,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log",
       "lien:unterkunftRegelnRepository.setzen>tabelle:papierkorb"
@@ -46118,6 +46141,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log",
       "lien:unterkunftRegelnRepository.setzen>tabelle:papierkorb"
@@ -46839,6 +46863,7 @@
     "lohnRepository.vmaRegelSetzen>tabelle:notifications",
     "lohnRepository.vmaRegelSetzen>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
+    "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
     "lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
     "lohnkostenRepository.hinterlegen>tabelle:event_log",
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
@@ -47255,6 +47280,7 @@
     "unterkunftEntscheidungRepository.entscheidungZuruecknehmen>tabelle:notifications",
     "unterkunftEntscheidungRepository.entscheidungZuruecknehmen>tabelle:papierkorb",
     "unterkunftRegelnRepository.setzen>kv:state:eventlog",
+    "unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
     "unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
     "unterkunftRegelnRepository.setzen>tabelle:event_log",
     "unterkunftRegelnRepository.setzen>tabelle:papierkorb",
@@ -60548,6 +60574,7 @@
      "akteur": "einsatzleiter",
      "deckt": [
       "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
       "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:event_log",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:papierkorb"
@@ -62604,6 +62631,7 @@
      "deckt": [
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
       "lien:backup.adminProtokolleLoeschen>kv:state:material",
       "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
       "lien:backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -63094,6 +63122,7 @@
      "akteur": "master",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:event_log",
       "lien:lohnkostenRepository.hinterlegen>tabelle:papierkorb"
@@ -64557,6 +64586,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log",
       "lien:unterkunftRegelnRepository.setzen>tabelle:papierkorb"
@@ -65986,6 +66016,7 @@
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:papierkorb",
     "backup.adminProtokolleLoeschen>kv:state:eventlog",
     "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+    "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
     "backup.adminProtokolleLoeschen>kv:state:material",
     "backup.adminProtokolleLoeschen>kv:state:notifv2",
     "backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -67116,6 +67147,7 @@
     "lohnRepository.nachweisErzeugt>tabelle:notifications",
     "lohnRepository.nachweisErzeugt>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
+    "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
     "lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
     "lohnkostenRepository.hinterlegen>tabelle:event_log",
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
@@ -67552,6 +67584,7 @@
     "unterkunft.problemMelden>tabelle:notifications",
     "unterkunft.problemMelden>tabelle:papierkorb",
     "unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+    "unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
     "unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
     "unterkunftElMarkeRepository.setzen>tabelle:event_log",
     "unterkunftElMarkeRepository.setzen>tabelle:papierkorb",
@@ -67571,6 +67604,7 @@
     "unterkunftEntscheidungRepository.kandidatHinzufuegen>tabelle:event_log",
     "unterkunftEntscheidungRepository.kandidatHinzufuegen>tabelle:papierkorb",
     "unterkunftRegelnRepository.setzen>kv:state:eventlog",
+    "unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
     "unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
     "unterkunftRegelnRepository.setzen>tabelle:event_log",
     "unterkunftRegelnRepository.setzen>tabelle:papierkorb",
@@ -72410,6 +72444,7 @@
      "akteur": "master",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:event_log",
       "lien:lohnkostenRepository.hinterlegen>tabelle:papierkorb"
@@ -73442,6 +73477,7 @@
     "lohnRepository.nachweisErzeugt>tabelle:notifications",
     "lohnRepository.nachweisErzeugt>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
+    "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
     "lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
     "lohnkostenRepository.hinterlegen>tabelle:event_log",
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
@@ -74184,6 +74220,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
       "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:event_log",
       "lien:unterkunftElMarkeRepository.setzen>tabelle:papierkorb"
@@ -74283,6 +74320,7 @@
      "akteur": "unterkunft",
      "deckt": [
       "lien:unterkunftRegelnRepository.setzen>kv:state:eventlog",
+      "lien:unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
       "lien:unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
       "lien:unterkunftRegelnRepository.setzen>tabelle:event_log",
       "lien:unterkunftRegelnRepository.setzen>tabelle:papierkorb"
@@ -76432,6 +76470,7 @@
     "statistikRepository.zuordnungSetzen>tabelle:event_log",
     "statistikRepository.zuordnungSetzen>tabelle:papierkorb",
     "unterkunftElMarkeRepository.setzen>kv:state:eventlog",
+    "unterkunftElMarkeRepository.setzen>kv:state:unterkunft:elmarke",
     "unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
     "unterkunftElMarkeRepository.setzen>tabelle:event_log",
     "unterkunftElMarkeRepository.setzen>tabelle:papierkorb",
@@ -76475,6 +76514,7 @@
     "unterkunftEntscheidungRepository.schrittSetzen>tabelle:event_log",
     "unterkunftEntscheidungRepository.schrittSetzen>tabelle:papierkorb",
     "unterkunftRegelnRepository.setzen>kv:state:eventlog",
+    "unterkunftRegelnRepository.setzen>kv:state:unterkunft_regeln",
     "unterkunftRegelnRepository.setzen>lokal:verlauf:offen",
     "unterkunftRegelnRepository.setzen>tabelle:event_log",
     "unterkunftRegelnRepository.setzen>tabelle:papierkorb",
@@ -88212,6 +88252,7 @@
      "deckt": [
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog",
       "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+      "lien:backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
       "lien:backup.adminProtokolleLoeschen>kv:state:material",
       "lien:backup.adminProtokolleLoeschen>kv:state:notifv2",
       "lien:backup.adminProtokolleLoeschen>tabelle:event_log",
@@ -88442,6 +88483,7 @@
    "liens": [
     "backup.adminProtokolleLoeschen>kv:state:eventlog",
     "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv",
+    "backup.adminProtokolleLoeschen>kv:state:eventlog_archiv_stand",
     "backup.adminProtokolleLoeschen>kv:state:material",
     "backup.adminProtokolleLoeschen>kv:state:notifv2",
     "backup.adminProtokolleLoeschen>tabelle:event_log",
