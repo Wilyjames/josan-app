@@ -35,3 +35,11 @@ export async function vorabNehmen(vorab, lies) {
   if (vorab) { const r = await vorab; if (!r.e) return r.v; }
   return lies();
 }
+
+/** Für supabase.js#getViele : eine Lesung der Teile (`echt` = kvEigen.js#eigenVieleLesen), die für
+ *  `liste` JETZT startet (mit den Zeilen). Gerufen mit `offen ⊆ liste` nimmt sie das Vorab-Ergebnis,
+ *  sonst (kein Hinweis, andere Liste, Fehler) liest sie wie bisher. Gleiche Unterschrift wie `echt`. */
+export function vorabLeser(echt, client, liste, opts) {
+  const vorab = liste.length ? vorabStarten(() => echt(client, liste, opts)) : null;
+  return (c, offen, o) => vorabNehmen(vorab && offen.every((k) => liste.includes(k)) ? vorab : null, () => echt(c, offen, o));
+}

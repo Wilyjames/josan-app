@@ -56,7 +56,7 @@ describe("R3.5.5 · H4 : eigenVieleLesen", () => {
   it("⑤ supabase.js#getViele bündelt", () => {
     const SRC = fs.readFileSync(path.join(process.cwd(), "src/supabase.js"), "utf8");
     expect(SRC).toMatch(/import \{ eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen \} from "\.\/lib\/kvEigen\.js";/);
-    expect(SRC).toMatch(/const teile = await (vorabNehmen\(.*\(\) => )?eigenVieleLesen\(supabase, offen,/);   // W2-k 01-B6 (30.10.) : gebündelt, auch wenn der Teil vorab startet (lib/teilVorab.js)
+    expect(SRC).toContain("const teile = await eigenVieleLesen(supabase, offen,");
     expect(SRC).not.toContain("await Promise.all(liste.filter((k) => !aus[k] && eigenSchluessel(k)).map(async (k) => { const t = await eigenTeil(k, sig);");
   });
 });
