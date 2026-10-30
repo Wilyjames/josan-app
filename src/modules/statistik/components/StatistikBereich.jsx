@@ -61,6 +61,7 @@ import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
 import KostenInventar from "./KostenInventar.jsx";
 import WirtschaftCockpit from "./WirtschaftCockpit.jsx";
+import KundenAuswertung from "./KundenAuswertung.jsx";   // K20.7 : Rentabilität je Kunde (Summe, Filter, Sortierung)
 // 30.09.2026 · §E1 — l'écran Wirtschaft (update 9 du concept, Wortlaut 219).
 import Wirtschaft from "./Wirtschaft.jsx";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -1420,6 +1421,8 @@ export function RentabilitaetTab({ ctx, goto }) {
                   </li>))}
               </ul>
             </div>}
+          {/* K20.7 : die Auswertung je Kunde — Summe der Zeilen oben, gleiche Sortierung. */}
+          <KundenAuswertung zeilen={res.zeilen} sortBy={sortBy} lohnUnbekannt={lohnUnbekannt} />
           {/* ============================================================
                 22.10.2026 · A17 — CE QUI EST PAYÉ SANS CHANTIER SE MONTRE ICI,
                 UNE LIGNE PAR SEAU.
@@ -1473,6 +1476,7 @@ function sortLabel(f) {
     case "kosten": return "Kosten";
     case "marge":  return "Marge";
     case "name":   return "Name";
+    case "kunde":  return "Kunde (A–Z)";   // K20.7
     default:       return f;
   }
 }

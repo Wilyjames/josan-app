@@ -1543,7 +1543,9 @@ export function rentabilitaetJeBaustelle({
   };
 }
 
-export const SORT_FELDER = ["gewinn", "erloes", "kosten", "marge", "name"];
+// K20.7 (Cockpit-Test K4) : « kunde » kommt HINTEN dazu — die Proben lesen
+// die Sortier-Optionen nach ihrem Rang.
+export const SORT_FELDER = ["gewinn", "erloes", "kosten", "marge", "name", "kunde"];
 export function sortiereRentabilitaet(zeilen, sortBy = "gewinn") {
   const arr = [...(zeilen || [])];
   switch (sortBy) {
@@ -1551,9 +1553,59 @@ export function sortiereRentabilitaet(zeilen, sortBy = "gewinn") {
     case "kosten": return arr.sort((a, b) => b.kosten - a.kosten);
     case "marge":  return arr.sort((a, b) => (a.marge ?? 999) - (b.marge ?? 999));
     case "name":   return arr.sort((a, b) => String(a.baustelle).localeCompare(String(b.baustelle), "de"));
+    case "kunde":  return arr.sort((a, b) => kundeVergleich(kundeSchluessel(a), kundeSchluessel(b))
+      || String(a.baustelle).localeCompare(String(b.baustelle), "de"));
     case "gewinn":
     default:       return arr.sort((a, b) => a.gewinn - b.gewinn); // déficit d'abord
   }
+}
+
+// ============================================================
+//  K20.7 (Cockpit-Test K4) — AUSWERTUNG NACH KUNDE.
+//
+//  Die Beschreibung verspricht « nach Kunde ausgewertet » ; der Kunde stand
+//  nur als Spalte. `rentabilitaetJeKunde` fasst die BESTEHENDEN Zeilen von
+//  `rentabilitaetJeBaustelle` je Kunde zusammen — keine neue Datenquelle,
+//  dieselben Kennzahlen, auf den Cent (Summe in Cent, wie der Motor).
+//  Zeilen ohne Kunde (leer, nur Leerzeichen, ohne Feld) bilden die Gruppe
+//  « ohne Kunde ». `kunde` filtert (null = alle, "" = « ohne Kunde »),
+//  `sortBy` sortiert wie die Baustellen ; « name »/« kunde » = alphabetisch,
+//  « ohne Kunde » zuletzt. Reine Funktion.
+// ============================================================
+export const OHNE_KUNDE = "ohne Kunde";
+export const kundeSchluessel = (r) => String((r && r.kunde) || "").trim();
+function kundeVergleich(a, b) {
+  if (!a !== !b) return a ? -1 : 1;   // « ohne Kunde » zuletzt
+  return a.localeCompare(b, "de");
+}
+export const KUNDE_KENNZAHLEN = ["erloes", "lohn", "kraftstoff", "material", "unterkunft",
+  "sonstige", "pauschalUmlage", "kfz", "sonstigeRest", "kosten", "gewinn"];
+export function rentabilitaetJeKunde(zeilen = [], { kunde = null, sortBy = "gewinn" } = {}) {
+  const map = new Map();
+  for (const r of zeilen || []) {
+    const key = kundeSchluessel(r);
+    let g = map.get(key);
+    if (!g) {
+      g = { kunde: key, label: key || OHNE_KUNDE, ohneKunde: !key, baustellen: [],
+        defizitaer: 0, erloesFehlt: 0, _ct: Object.fromEntries(KUNDE_KENNZAHLEN.map((f) => [f, 0])) };
+      map.set(key, g);
+    }
+    g.baustellen.push(r.baustelle);
+    for (const f of KUNDE_KENNZAHLEN) g._ct[f] += ct(r[f]);
+    if (r.defizit) g.defizitaer += 1;
+    if (r.erloesFehlt) g.erloesFehlt += 1;
+  }
+  const alle = [...map.values()].sort((a, b) => kundeVergleich(a.kunde, b.kunde)).map((g) => ({
+    kunde: g.kunde, label: g.label, ohneKunde: g.ohneKunde,
+    baustellen: g.baustellen, anzahlBaustellen: g.baustellen.length,
+    defizitaer: g.defizitaer, erloesFehlt: g.erloesFehlt,
+    ...Object.fromEntries(KUNDE_KENNZAHLEN.map((f) => [f, eur2(g._ct[f])])),
+    marge: g._ct.erloes > 0 ? Math.round((g._ct.gewinn / g._ct.erloes) * 1000) / 10 : null,
+  }));
+  const kunden = alle.map((g) => ({ kunde: g.kunde, label: g.label, ohneKunde: g.ohneKunde }));
+  const gefiltert = kunde == null ? alle : alle.filter((g) => g.kunde === String(kunde).trim());
+  const gruppen = (sortBy === "name" || sortBy === "kunde") ? gefiltert : sortiereRentabilitaet(gefiltert, sortBy);
+  return { gruppen, kunden, sortBy };
 }
 
 // ============================================================
