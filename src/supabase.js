@@ -9,7 +9,7 @@ import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./lib/kanalstatus.
 // en a besoin. Module-feuille sans aucun import, lui aussi (n°98).
 import { sitzungsSchluessel, sitzungMagazinLeeren } from "./lib/sitzungsmagazin.js"; import { tabellenSchluessel, ueberTabellenLesen, tuerKontoSetzen } from "./data/kvTabellenLesen.js"; let leseModus = null; const parTuer = (k) => tabellenSchluessel([k], leseModus).length > 0; tuerKontoSetzen(() => aktuellesKonto);   /* R3.4 P5a : le tampon de la porte suit le compte connecté */ import("./data/backendFlag.js").then((m) => { leseModus = m.modusFuer; }).catch((e) => console.warn("[w4-lesen] backendFlag nicht ladbar — alles bleibt beim KV", e));   // 27.10.2026 W4 Lese-Umstellung : les clés miroitées se relisent par leurs tables (read_from["kvs:<d>"]) ; backendFlag par import dynamique (n°98) ; ligne neutre : supabase.js est cité par numéro de ligne (LAUF 4)
 // W4 (27.10.2026) — la part du Mitarbeiter des clés partagées (lib/kvEigen.js). Module-feuille sans import (n°98).
-import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { vorabStarten, vorabNehmen, vorabLeser } from "./lib/teilVorab.js"; const eigenVieleAusKv = eigenVieleLesen;   // W2-k 01-B6 : getViele verdeckt eigenVieleLesen lokal (Z. 280)
+import { eigenSchluessel, eigenGedaechtnis, eigenLesen, eigenSchreiben, eigenVieleLesen } from "./lib/kvEigen.js"; import { vorabStarten, vorabNehmen, vorabLeser } from "./lib/teilVorab.js"; import { sitzungErzwungen } from "./lib/sitzung-tot.js"; import { mitFrist } from "./lib/ladeWache.js"; const eigenVieleAusKv = eigenVieleLesen;   /* VEREINIGUNG beim Nachzug auf e3a055abb (K4-RETTUNG-BAU) : W2-k 01-B6 - getViele verdeckt eigenVieleLesen lokal (Z. 280) - UND K4-MA-SPINNER (Hotfix 15). Keine Seite weicht. */
 
 // ------------------------------------------------------------
 //  UN SEUL BUILD, DEUX MONDES (10.09.2026).
@@ -462,7 +462,7 @@ const SUPABASE_SPEICHER = {
     // déconnecté, et la file repart seule. Seul un refus définitif (4xx, ou
     // « refresh token » / « session » dans le motif) ferme la porte comme avant.
     try {
-      const { data, error } = await supabase.auth.refreshSession();
+      const { data, error } = sitzungErzwungen() ? { data: null, error: { status: 401, message: "session: 401 nach Refresh ohne Wirkung" } } : await mitFrist((async () => await supabase.auth.refreshSession())(), 8000).catch(() => ({ data: null, error: { status: 0, message: "Refresh: Zeitüberschreitung" } }));   // K4-MA-SPINNER : genau EIN Refresh je 401-Welle, mit Frist ; danach Abmeldung
       if (!error && data && data.session) { console.info("[auth] Sitzung erneuert — niemand wird abgemeldet"); return false; }
       const st = error && Number(error.status);
       if (error && !(st >= 400 && st < 500) && !/refresh token|session/i.test(String(error.message || ""))) {
@@ -934,7 +934,7 @@ function intentKlient(key, wert) {
         b[m] = (...a) => { const r = f(...a); return r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; };
       }
       return b;
-    },
+    }, rpc(fn, args, o) { const r = basis.rpc(fn, args, o); return fn === "app_state_eigen_schreiben" && r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; },   // K3-GPT-S03 (30.10) : l'écriture EN PART (lib/kvEigen.js) porte aussi l'intention — sinon jamais de quittance pour elle
   });
 }
 SUPABASE_SPEICHER.quittung = async function quittung(intent) {

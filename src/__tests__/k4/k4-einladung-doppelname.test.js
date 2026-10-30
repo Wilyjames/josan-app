@@ -59,10 +59,11 @@ async function stammGesten({ schreiben }) {
   const sperre = nf.neueFicheSperre ? nf.neueFicheSperre() : undefined;
   const koerper = schnitt("const add=()=>{", ";const neueFicheZeigen=");
   let n = 0;
-  const fabrik = new Function("mitarbeiterSchreiben", "setMaSuche", "toast", "tt", "schreibFehlerText", "neueFicheZeigen", "uid", "logEreignis", "stammNeueFiche",
+  const fn = await modul("../../lib/funktionen.js");   // Meldung 10 (30.10) : la fiche neuve naît Helfer — `standardFunktion` est un import de App.jsx
+  const fabrik = new Function("mitarbeiterSchreiben", "setMaSuche", "toast", "tt", "schreibFehlerText", "neueFicheZeigen", "uid", "logEreignis", "stammNeueFiche", "standardFunktion",
     `${koerper};\nreturn { add };`);
   return fabrik(schreiben, () => {}, () => {}, (s) => s, (e) => String(e), () => {}, () => "neu" + (++n),
-    () => Promise.resolve(), sperre);
+    () => Promise.resolve(), sperre, fn.standardFunktion);
 }
 
 describe("K4-BUERO-NAME ①–③ · « + Mitarbeiter » legt bei Doppelklick EINE Fiche an", () => {

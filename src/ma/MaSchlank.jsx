@@ -44,6 +44,12 @@ const S = {
   symbol: { width: 22, height: 22, flex: "0 0 auto" },
   wort: { maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   an: { color: C.primDeep },
+  // VEREINIGUNG beim Nachzug auf e3a055abb (K4-RETTUNG-BAU, Auftrag 6531623638) :
+  // nav/knopf/an sind auf beiden Seiten dieselben Schluessel, und ihre Ersetzung
+  // IST die beurteilte Aenderung dieses Zweigs (W2-k 36-10, zwei GRUEN) - also gilt
+  // seine Fassung. Vom Train kommt ein NEUER Schluessel hinzu, den der Zweig nicht
+  // kennt; er bleibt unveraendert stehen, damit die Schale weiter sagt, dass sie laedt.
+  laedt: { margin: 0, padding: "12px 16px", color: C.muted, fontFamily: "var(--jf)" },   // 01-B12 : la coque dit qu'elle charge
 };
 
 export default function MaSchlank(props) {
@@ -74,6 +80,7 @@ export default function MaSchlank(props) {
             style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}><span aria-hidden="true" style={S.symbol} /><span style={S.wort}>{tt(wort)}</span></button>
         ))}
       </nav>
+      <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geladen …")}</p>
     </div>
   );
 }

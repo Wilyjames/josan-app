@@ -248,7 +248,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   //  attend un geste. La collision se fusionne et repart seule, le refus de
   //  droit va à la corbeille de la file, la session morte repart après la
   //  connexion (storage.js, fin du fichier : `ausstandSelbstErledigen`).
-  //  Rien n'est caché : le pied du tiroir compte toujours ce qui part, et
+  //  Rien n'est caché : la Diagnose (SystemLupe) compte ce qui part, et
   //  le Verlauf dit chaque règlement automatique. HORS LIGNE seulement, une
   //  ligne grise dit que l'écran montre du déjà-chargé, sans aucun bouton :
   //  c'est un fait à savoir, pas une question.

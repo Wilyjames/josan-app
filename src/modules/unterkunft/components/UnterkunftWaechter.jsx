@@ -91,7 +91,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     queryFn: () => fgVorschlagRepository.liste(), enabled: !!aktiv });
   const qD = useQuery({ queryKey: DISTANZ_QK,
     queryFn: () => distanzRepository.lesen(), enabled: !!aktiv });
-  const verbrauch = useVerbrauchEinstellungen();
+  const verbrauch = useVerbrauchEinstellungen({ enabled: !!aktiv });   // W1-k : éteint, il ne lit rien
   // Lot G du 455 : les deux avis du concept §16 (besoin ouvert, Leerstand) lisent
   // les contrats et les réglages du module, sous les MÊMES clés que l'écran.
   const qVt = useQuery({ queryKey: ["unterkunft", "vertraege"],

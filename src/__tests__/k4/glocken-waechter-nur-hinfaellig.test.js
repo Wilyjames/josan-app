@@ -166,8 +166,9 @@ for (const stellung of ["kv", "aus"]) {
     it("FuhrparkWaechter : ① kein Soll-Rückzug, ② genau die hinfälligen", async () => {
       fuhrpark();
       const gesendetSoll = await sollVon(() => FuhrparkWaechter());
-      // Stufe 60 und 30 sind beide überschritten : beide stehen im Soll, je zwei Empfänger
-      expect(gesendetSoll.map((n) => n.id).sort()).toEqual([30, 60].flatMap((st) => ["chefin", "fuhrpark"].map((r) => `fz-tuev:A:${TUEV_A}:${st}:dispo:${r}`)).sort());
+      // Stufe 60 und 30 sind beide überschritten ; seit Audit 09-M1 (K3-FUHRPARK-M, 30.10.2026)
+      // steht nur die TIEFSTE erreichte Stufe im Soll, je zwei Empfänger (vorher beide : bis 6 Glocken)
+      expect(gesendetSoll.map((n) => n.id).sort()).toEqual([30].flatMap((st) => ["chefin", "fuhrpark"].map((r) => `fz-tuev:A:${TUEV_A}:${st}:dispo:${r}`)).sort());
       posiere([...gesendetSoll, ...FUHRPARK_HINFAELLIG]);
       FuhrparkWaechter();
       await warte();

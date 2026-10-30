@@ -179,7 +179,11 @@ describe("R08 · renommer une Baustelle laisse son adresse orpheline (A10)", () 
     expect(baustellenAdresse(carnetApresRenommage, "P-R08-BAUSTELLE"),
       "aucun orphelin ne survit sous l'ancien nom (A10)").toBe("");
     // Et le geste est bien dans la source, pas seulement dans ce rejeu :
-    expect(setTitle).toContain("delete adrBuch[altTitel]");
-    expect(setTitle).toContain("adrBuch[neuTitel]=alteAdr");
+    // 30.10.2026 · W1-h 06-H1 : le geste vit au blur (titelSitzt, dans la même
+    // tranche) et sa règle dans src/lib/adresseUmbenennen.js.
+    expect(setTitle).toContain("adresseNachUmbenennen(");
+    const REGEL = readFileSync(path.join(process.cwd(), "src", "lib", "adresseUmbenennen.js"), "utf8");
+    expect(REGEL).toContain("if (!kopieren) delete buch[a];");
+    expect(REGEL).toContain("buch[n] = adresse;");
   });
 });

@@ -117,7 +117,7 @@ const NUR_NACH_GESTE = new Set([
   // dans le filtre pour désigner la semaine).
   "ln-postfach.prio-form", "ln-postfach.prio-stufe", "ln-postfach.prio-grund", "ln-postfach.prio-speichern",
   "ln-postfach.vorschlaege", "ln-postfach.vorschlag-uebernehmen",
-  "ln-postfach.pruefen-hinweise", "ln-postfach.anfrage", "ln-postfach.anfrage-text", "ln-postfach.anfrage-kopieren",
+  "ln-postfach.pruefen-hinweise", "ln-postfach.anfrage", "ln-postfach.anfrage-text", "ln-postfach.anfrage-kopieren", "ln-postfach.anfrage-senden" /* K3-LN-MITTEL (Audit 13-K1) : à côté de « Kopieren » */,
   "ln-postfach.kw-oeffnen", "ln-postfach.nachpruefung",
 ]);
 

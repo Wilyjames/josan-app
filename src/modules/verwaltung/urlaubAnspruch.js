@@ -1,0 +1,43 @@
+// ============================================================
+//  30.10.2026 · K3-FIX W1-e (Audit 19-H2) — DER ANSPRUCH IM KONTO IST NUR
+//  DIE ABWEICHUNG.
+//
+//  Das Formular „Urlaubskonto“ füllt das Feld mit dem Standard vor
+//  (`urlaubsAnspruchStandard`: „Urlaub/J.“ der Stammdaten, sonst der Vertrag)
+//  und schrieb diese Zahl beim Speichern fest in `urlaubKonto.anspruch`. Ab dann
+//  gewann das Konto in `urlaubRest`: eine spätere Änderung von „Urlaub/J.“
+//  (24 → 30) änderte den Rest still nicht. Ein geleertes Feld wurde zu 0, der
+//  Rest negativ.
+//
+//  Regel: leer oder gleich dem Standard → `""` („aus Stammdaten/Vertrag“);
+//  nur eine echte Abweichung wird als Zahl gespeichert.
+// ============================================================
+import { vertragsAnspruch } from "../../lib/vertrag.js";
+
+const leer = (v) => v == null || String(v).trim() === "";
+
+/** Was als `anspruch` ins Konto geht: `""` oder die abweichende Zahl.
+ *  Keine Zahl (Komma, Text) bleibt die Eingabe — `urlaubFehler` nennt den Grund. */
+export function anspruchZumSpeichern(eingabe, standard = null) {
+  if (leer(eingabe)) return "";
+  const n = Number(String(eingabe).trim());
+  if (!Number.isFinite(n)) return eingabe;
+  if (standard != null && n === +standard) return "";
+  return n;
+}
+
+/** Woher der Standard kommt — für den Hinweis neben dem Feld. */
+export function anspruchQuelle(ma) {
+  const eigen = ma && ma.urlaubTage;
+  if (!leer(eigen) && Number.isFinite(Number(eigen)) && Number(eigen) >= 0)
+    return { wert: Number(eigen), quelle: "Stammdaten „Urlaub/J.“" };
+  const v = vertragsAnspruch(ma);
+  return v == null ? { wert: null, quelle: null } : { wert: v, quelle: "Vertrag" };
+}
+
+/** Der Hinweis unter dem Feld. */
+export function anspruchHinweis(ma) {
+  const q = anspruchQuelle(ma);
+  if (q.wert == null) return "Leer = kein Standard (weder „Urlaub/J.“ noch Vertrag)";
+  return `Leer oder ${q.wert} = aus ${q.quelle}`;
+}

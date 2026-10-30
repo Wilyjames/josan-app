@@ -72,7 +72,7 @@ import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, f
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
+import { backendFuer } from "../data/backendFlag.js"; import { normSd } from "./lohn.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
   stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben, bueroZeilenNachziehen,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
@@ -347,7 +347,7 @@ async function lohnZuerst(altLs, neuLs) {
   if (!liste.length) return;
   try { await lohnSchreiben(liste); }
   catch (e) {
-    if (e && e.code === "satz_geaendert") {
+    if (e && e.code === "satz_geaendert") { if (await tabelleNachziehen(altLs, neuLs)) return;   // K3-STUNDENLOHN (Nr. 12) : une table EN RETARD sur le KV n'est pas une collision (voir en fin de fichier)
       const k = new Error(KOLLISION_MELDUNG);
       k.kollision = true; k.satz = e.ref || null; k.cause = e;
       throw k;
@@ -585,7 +585,11 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       if (letzteLohnsaetze === null) await lohnsaetzeLesen();
       await lohnZuerst(letzteLohnsaetze, neu);
     }
-    const ok = await schreiben(LOHNSAETZE_KEY, neu);
+    // K3-KOLL-LOHN (30.10.2026, #20 6521834160 Punkt 3) : nur bei echter Änderung.
+    // Bisher ging der GANZE Lohnteil bei jeder Fiche-Speicherung mit (135
+    // `ausstand_automatisch_zusammengefuehrt` an einem Tag) ; ungelesen geht er wie bisher.
+    const gleich = lohnTeilWieGelesen(sd);
+    const ok = gleich ? true : await schreiben(LOHNSAETZE_KEY, neu);
     if (ok === false) {
       // STAMM-REFUS-MUET-BEREITS-GEMELDET-01 — 23.10.2026, O4 (périmètre
       // étendu par écrit, CONSIGNES §0 bis 8aff7d93a).
@@ -616,7 +620,7 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       // parler. Je nomme la ligne, je n'y écris pas — ce fichier est à O1.
       throw new Error("Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.");
     }
-    lohnsaetzeMerken(neu);
+    if (!gleich) lohnsaetzeMerken(neu);
   }
   // ⑧ LES LIGNES D'ABORD, ET LEUR ÉCHEC SE DIT (F3, 01.10.2026).
   //
@@ -805,6 +809,33 @@ function lohnTeilGeaendert(sd) {
   const gelesen = lohnTeil(verschmelzen(letzterBlob, letzteLohnsaetze) || {});
   const jetzt = lohnTeil(sd || {});
   return LOHN_FELDER.some((f) => JSON.stringify(jetzt[f] ?? null) !== JSON.stringify(gelesen[f] ?? null));
+}
+
+/** K3-KOLL-LOHN : `true` quand le Lohnteil du geste dit la MÊME chose que ce que cette
+ *  page a lu de `state:lohnsaetze` — alors rien ne part. Sans lecture : `false`.
+ *  Les deux côtés passent par `normSd` avec le MÊME blob : l'écran porte toujours la
+ *  forme normalisée (règles de Zuschläge par défaut, `normFnSchluessel`), le magasin
+ *  peut porter la forme brute — comparer brut ne serait jamais égal. */
+function lohnTeilWieGelesen(sd) {
+  if (letzteLohnsaetze === null || typeof letzteLohnsaetze !== "object") return false;
+  const gleich = (x, y) => LOHN_FELDER.every((f) => stabil(x[f] ?? null) === stabil(y[f] ?? null));
+  const roh = lohnTeil(sd || {});
+  if (gleich(roh, letzteLohnsaetze)) return true;
+  // Tabellenmodus (K4-PRÜFER-KL, #43 6523117215) : `lohnZuerst` hat schon den Unterschied
+  // roh ↔ Schirm an die Tabelle geschickt ; der KV muss nachziehen, sonst trägt die nächste
+  // Speicherung ein veraltetes `alt` und der Server antwortet `satz_geaendert`. Nur roh gleich.
+  if (lohnBackend() === "tables") return false;
+  // `normSd` perd de l'information (un nombre nu dans `loehne`, `ab`…) : on ne compare
+  // normalisé QUE si le geste est déjà sous cette forme — sinon un vrai changement
+  // pourrait s'éluder. Dans le doute, la clé part (comme avant).
+  const jetzt = lohnTeil(normSd(sd || {}));
+  if (!gleich(jetzt, roh)) return false;
+  return gleich(jetzt, lohnTeil(normSd(verschmelzen(ohneLohnTeil(sd || {}), letzteLohnsaetze))));
+}
+function stabil(v) {
+  if (Array.isArray(v)) return "[" + v.map(stabil).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + stabil(v[k])).join(",") + "}";
+  return JSON.stringify(v === undefined ? null : v);
 }
 
 /** `true` : la clef de paie part (garde-fou ②). `false` : elle n'est pas
@@ -1063,4 +1094,54 @@ function ohneKonfigTeil(blob, drole) {
   const out = { ...blob };
   for (const k of KONFIG_FELDER_STRENG) delete out[k];
   return out;
+}
+
+// ============================================================
+//  K3-STUNDENLOHN · 30.10.2026 — MELDUNG DES INHABERS NR. 12 (#20 6521827583) :
+//  « Man kann den individuellen Stundenlohn nicht eintragen. »
+//
+//  `lohnZuerst` envoie chaque taux avec la valeur LUE DANS LE KV (`alt`) ;
+//  `lohnsatz_schreiben` la compare à la TABLE (20261010150000:179). Quand la
+//  table traîne derrière le KV — un état du KV que l'ancien miroir n'a pas
+//  repris (le constat `lese_abw lohnsaetze`, K4 #43 6522290457) — chaque saisie
+//  de ce taux tombait en `satz_geaendert` : message de collision, KV intact,
+//  le champ revenait à l'ancien chiffre, et le rechargement n'y changeait rien
+//  (le rapprochement à la lecture est éteint, quellenRegister.js `aktiv:false`).
+//
+//  ICI : avant de dire « collision », on relit le KV. S'il porte encore ce que
+//  la page a lu, personne n'est passé entre-temps : c'est la table qui est en
+//  retard. Elle est alors amenée au nouvel état (le KV gagne, comme
+//  `lohnsaetze_uebernehmen`), chaque ligne avec ce qu'ELLE porte comme `alt` —
+//  la même porte, le même droit, la même transaction. Si le KV a bougé, c'est
+//  une vraie collision : `false`, et l'appelant la dit comme avant. Un second
+//  refus de la porte reste lui aussi une collision. Banc :
+//  `__tests__/stundenlohn/k3-stundenlohn-individuell-pglite.test.js`.
+// ============================================================
+async function tabelleNachziehen(altLs, neuLs) {
+  let kv, ist;
+  try { kv = await sGet(LOHNSAETZE_KEY, null); ist = await lohnZeilenLesen(); }
+  catch { return false; }
+  // K4-PRÜFER-SL 6523498889 : `sGet` vient de reposer la version CAS de la clé — l'écriture qui suit ne verra donc
+  // plus un changement d'autrui. On exige le KV ENTIER tel que la page l'a lu (taux, zuschlaege, vma, tout champ),
+  // clés triées (jsonb réordonne). Le moindre écart : collision, comme avant.
+  if (!gleicherWert(kv, altLs)) return false;
+  const liste = lohnAenderungen(lohnKarte(neuLs), ist);
+  try { if (liste.length) await lohnSchreiben(liste); }
+  catch (e) { if (e && e.code === "satz_geaendert") return false; throw e; }
+  abgleichZaehlen("lohn", "nachgezogen");
+  // Une écriture groupée dans les barèmes laisse sa trace, comme `lohnAbgleichen` (K3-PRÜFER-G 6522868275, ①).
+  if (liste.length) {
+    try {
+      await logEreignis({ domaene: "lohn", aktion: "lohn_tabellen_nachgezogen", ref: "state:lohnsaetze",
+        details: { anzahl: liste.length, grund: "Tabelle hinkte dem KV nach (beim Speichern nachgezogen)" } });
+    } catch { /* journal best-effort */ }
+  }
+  return true;
+}
+
+/** Égalité de valeur JSON, indépendante de l'ordre des clés (jsonb les réordonne). */
+function gleicherWert(a, b) {
+  const norm = (v) => (Array.isArray(v) ? v.map(norm)
+    : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, norm(v[k])])) : v);
+  return JSON.stringify(norm(a ?? null)) === JSON.stringify(norm(b ?? null));
 }

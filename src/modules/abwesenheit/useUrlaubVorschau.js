@@ -1,0 +1,33 @@
+// 30.10.2026 · K3-FIX W1-e (Audit 18-H2) — liest Konto, Standard und Feiertage
+// für die Vorschau auf der Antragskarte. Die Regel steht in ./urlaubGenehmigung.js.
+import { useCallback, useEffect, useState } from "react";
+import { sGet } from "../../lib/storage.js";
+import { belegteTageAusFakten } from "../verwaltung/logic.js";
+import { useVerwaltung } from "../verwaltung/hooks.js";
+import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
+import { maByName } from "../../lib/lohn.js";
+import { feiertageZeitraum, feiertageFuerKonto } from "./wirkung.js";
+import { urlaubGenehmigungVorschau } from "./urlaubGenehmigung.js";
+
+/** (antrag) → Vorschau, oder `null` (kein Urlaub, Daten laden noch).
+ *  `antraege` + `state:buero` : der Rest „vorher“ ist der effektive Rest wie im
+ *  Urlaub-Schirm (n°235) — ein Krank mit AU im Urlaub gibt seine Tage zurück. */
+export function useUrlaubVorschau(data, antraege = []) {
+  const vw = useVerwaltung();
+  const sd = data && data.stammdaten;
+  const [buero, setBuero] = useState([]);
+  useEffect(() => {
+    let ok = true;
+    sGet("state:buero", []).then((l) => { if (ok) setBuero(Array.isArray(l) ? l : []); }).catch(() => {});
+    return () => { ok = false; };
+  }, [vw.urlaubKonto]);
+  return useCallback((a) => {
+    if (!a || a.typ !== "urlaub" || vw.laedt) return null;
+    const m = maByName(sd, a.name);
+    const konto = m ? (vw.urlaubKonto || {})[m.id] || null : null;
+    const belegtDurch = m && konto ? belegteTageAusFakten({ ma: m, antraege, buero,
+      schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sd, konto) }) : null;
+    return urlaubGenehmigungVorschau({ antrag: a, konto, standard: m ? urlaubsAnspruchStandard(m) : null,
+      feiertage: feiertageZeitraum(sd, a.von, a.bis || a.von), belegtDurch });
+  }, [vw.laedt, vw.urlaubKonto, vw.schulungen, sd, antraege, buero]);
+}

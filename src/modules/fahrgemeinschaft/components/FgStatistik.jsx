@@ -17,7 +17,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import { fgRegelnRepository } from "../repository.js";
-import { fgStatistik, fgRegelnMitStandard } from "../logic.js";
+import { fgStatistik, fgRegelnMitStandard } from "../logic.js"; import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03
 
 // ============================================================
 //  04.09.2026, ronde « formatage » — LES CHIFFRES DE CE MODULE PARLAIENT
@@ -54,7 +54,7 @@ const kv = (s) => "kv" + (String(s).length > 9 ? " long" : "");
 // `fgRegelnMitStandard` existe exactement pour ça — le repository l'applique
 // déjà à la lecture ; l'écran, qui peut recevoir moins, doit l'appliquer
 // aussi. Un seuil non réglé se lit à sa valeur STANDARD, jamais « undefined ».
-export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [], regeln: regelnRoh = {}, toast, akteur }) {
+export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [], regeln: regelnRoh = {}, toast, akteur, drole = "", schreibRechte = null }) { const darfIchSchreiben = darfSchreiben("fahrgemeinschaft", drole, schreibRechte);
   const st = useMemo(() => fgStatistik(fahrgemeinschaften, vorschlaege), [fahrgemeinschaften, vorschlaege]);
   const regeln = useMemo(() => fgRegelnMitStandard(regelnRoh), [regelnRoh]);
   const [form, setForm] = useState(null);
@@ -167,7 +167,7 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
                 {/* Le geste vit dans la rangée d'actions de la maison, jamais
                     au milieu des faits qu'il modifie. */}
                 <div className="kf-lt-akt no-print" style={{ marginTop: 10 }}>
-                  <button className="btn-ghost sm" onClick={() => setForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button>
+                  {darfIchSchreiben ? <button className="btn-ghost sm" onClick={() => setForm({ ...regeln })}>✏ {tt("Regeln ändern")}</button> : <span className="hint" data-testid="fg.nur-lesen">{tt(FG_NUR_LESEN)}</span>}
                 </div>
               </>
             : <div className="fgrid no-print" style={{ marginTop: 8 }}>

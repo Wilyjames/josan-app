@@ -22,7 +22,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
-import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
+import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js"; import { vorDemSchliessen } from "../../lib/entwurfWache.js";
 import { darfSchreiben, schreibRollen } from "../../lib/roles.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
@@ -244,7 +244,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const week = kasten ? weeks[kasten.wi] || null : null;
 
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
-  const zu = () => phaseCSchliessen();
+  const zu = async () => { if (await vorDemSchliessen()) phaseCSchliessen(); }; // AUDIT 14-H2 : une saisie non enregistrée demande avant de fermer
 
   // 29.09.2026 — LA CONSOLIDATION, BRANCHÉE. La Checkliste n'écrit rien : elle
   // rend son geste « Akte anlegen » à son appelant (en-tête de Checkliste.jsx),
