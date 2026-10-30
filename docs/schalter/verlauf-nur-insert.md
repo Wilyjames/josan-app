@@ -55,7 +55,7 @@ Die Browser übernehmen den Schalter nach höchstens 5 min (`backendFlag.js`).
 ## Nachher (nach 1 h)
 - `kv_kollision_zaehler`: `state:eventlog` und `state:eventlog_<Tranche>` steigen nicht mehr.
 - **Erwartetes kurzes Nachlaufen, kein Fehlschlag:** Einträge, die schon **vor** dem Umschalten in einer Geräte-Warteschlange (`ausstand:schreiben`) standen, schreiben beim Nachsenden **einmal** noch `state:eventlog*` (Rejeu, ggf. mit Zusammenführung). Der Zähler und die Version von `state:eventlog` können deshalb kurz weiterlaufen, bis jedes Gerät einmal nachgesendet hat. Danach hört es auf, denn kein Gerät schreibt mehr neu dorthin.
-- `ausstand_automatisch_zusammengefuehrt` mit `ref like 'state:eventlog%'` → 0. Höchstens noch Restläufer aus schon wartenden Warteschlangen.
+- `ausstand_automatisch_zusammengefuehrt` mit `ref_text like 'state:eventlog%'` → 0. Höchstens noch Restläufer aus schon wartenden Warteschlangen.
 - `app_state.version` von `state:eventlog` steht still (nach dem Nachlaufen oben).
 
 ## Rückweg (immer erlaubt)
