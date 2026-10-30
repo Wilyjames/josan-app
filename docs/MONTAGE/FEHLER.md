@@ -261,7 +261,7 @@ Rein lesend und schnell: `git log -S`, `git grep` über einen SHA, `git merge-tr
 **ÜBERNAHME-Post:** #43 6533541489. **Übergabe des Vorgängers:** 6533383575, Kopf `0bfe7a26a`.
 
 ## Lage
-**ZU 30 von 39** (34 @ 21:09Z, **35 @ 21:18Z**). Offen **9** — jeder mit fertigem, gepushtem Delta; **seit 21:19Z hat jeder einen Prüfer** (Leitstand K4 6533675994 + 6533683832). Was jetzt zählt, ist die **Reihenfolge**, nicht die Besetzung.
+**ZU 30 von 40** (34 @ 21:09Z, **35 @ 21:18Z**). Offen **10**: neun mit fertigem, gepushtem Delta und **seit 21:19Z hat jeder einen Prüfer** (Leitstand K4 6533675994 + 6533683832) — dazu der neue **FEHLER 40** (`feat/qcm-pa1` `fda9147e3`, eröffnet 21:24Z, Delta bis 22:16Z), der als einziger noch keines hat. Für die neun zählt jetzt die **Reihenfolge**, nicht die Besetzung.
 
 | Fall | Zweig @ SHA (`ls-remote` 21:14Z) | Prüfer | Delta seit |
 |---|---|---|---|
