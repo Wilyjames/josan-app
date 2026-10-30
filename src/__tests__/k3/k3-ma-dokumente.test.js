@@ -136,8 +136,8 @@ describe("04-9 — Änderung melden", () => {
 describe("04-14 (ohne Text) — „noch N Tage“ läuft durch tt", () => {
   it("kein roher Satz im Template", () => {
     const p = profil();
-    expect(p).not.toMatch(/`noch \$\{dl\} \$\{dl===1\?"Tag":"Tage"\}`/);
-    expect(p).toMatch(/tt\("noch"\)/);
+    // ttSatz : la phrase porte un nombre — le gabarit se traduit (garde r34 : le littéral reste)
+    expect(p).toMatch(/ttSatz\(`noch \$\{dl\} \$\{dl===1\?"Tag":"Tage"\}`\)/);
   });
 });
 

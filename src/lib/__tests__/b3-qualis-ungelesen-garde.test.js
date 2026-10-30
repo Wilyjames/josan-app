@@ -249,7 +249,9 @@ export const HOTE_LIGNES = [
     posee: (hote) => hote.includes('onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button>}</div>);})') },
   { id: "maprofil-liste",
     vorher: `const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));`,
-    nachher: `const meineQ=qualisVon(qualis,me.id);   // B3 : null = pas lu` },
+    nachher: `const meineQ=qualisVon(qualis,me.id);   // B3 : null = pas lu`,
+    // K3 · 04-1 (30.10.2026) : la même lecture, enveloppée pour que le Nachweis repris retrouve son fichier.
+    posee: (t) => t.includes("const meineQ=nachweiseMitDatei(qualisVon(qualis,me.id),meineDoks);") },
   { id: "maprofil-tor",
     vorher: `const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");`,
     nachher: `const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");\n    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");` },

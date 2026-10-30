@@ -256,7 +256,8 @@ describe("⑮ ⑯ `App.jsx` — le bulletin de paie devient VISIBLE des deux cô
   });
 
   it("⑯ côté Mitarbeiter (`MaProfil`) : idem", () => {
-    const b = geste(APP, "const down=async(l)=>{const f=await getFile(l.fileId);\n    if(!f)return toast(tt(\"Datei nicht gefunden\"),\"err\");\n    downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};\n  const savePassword",
+    // K3 · 04-11 (30.10.2026) : le même geste lit par `dateiLaden` (absent / hors ligne / refus distincts, dernier bulletin gardé).
+    const b = geste(APP, "const down=async(l)=>{const r=await dateiLaden(l.fileId,{lesen:getFile,merken:true});const f=r.datei;",
       "// ---------- V13: Erst-Login");
     // Chez l'homme, le MEME geste sert sa qualification ET son bulletin : il
     // s'appelle donc `maAnsehen`, et pas `lohnAnsehen`. Le banc nomme ce qui

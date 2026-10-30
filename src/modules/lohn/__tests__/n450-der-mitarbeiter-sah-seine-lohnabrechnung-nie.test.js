@@ -146,7 +146,7 @@ describe("③ l'écran du Mitarbeiter lit par la porte étroite", () => {
     // Le crochet vit AVANT le retour anticipé « Profil nicht gefunden » :
     // un crochet conditionnel casse l'ordre des rendus (react-hooks).
     expect(APP.indexOf("const[vomServer,setVomServer]=useState(null);"))
-      .toBeLessThan(APP.indexOf('if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;'));
+      .toBeLessThan(APP.indexOf("if(!me)return<MaOhneAkte "));   // K3 · 04-7 (30.10.2026) : le retour anticipé n'est plus une impasse, il reste le même point
   });
   it("le message d'absence n'a pas changé — il ne devient vrai que par la migration", () => {
     expect(APP).toContain("Noch keine Lohnabrechnungen abgelegt");

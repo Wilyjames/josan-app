@@ -60,7 +60,7 @@ export function MaOhneAkte({ toast, nurLesen = false, passwortAendern }) {
     if (p1.length < 6) return toast(tt("Passwort: mindestens 6 Zeichen"), "warn");
     if (p1 !== p2) return toast(tt("Passwörter stimmen nicht überein"), "warn");
     setBusy(true);
-    let error = null;
+    let error;
     try { ({ error } = await passwortAendern(p1)); } catch (e) { error = e; }
     setBusy(false);
     if (error) return toast(tt(passwortFehlerText(error)), "warn");
