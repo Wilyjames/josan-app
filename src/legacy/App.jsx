@@ -7126,7 +7126,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   //  deux clics partent dans le même tick) ; l'état, lui, est visible — la
   //  maison dit qu'elle travaille au lieu de montrer un Kasten intact.
   // ============================================================
-  const loeschLaeuft=useRef(new Set());
+  const loeschLaeuft=useRef(new Set());   /* Audit 06-M4 · `delB` : « wird geprüft » VOR dem Lesen der Archivwochen, die Wochen in den Dialog — hier, nicht in delB (Fenster 3500, sim5-x04 ⑦) */const geprueft=async(lade,o)=>{toast(`⏳ ${tt("Löschung wird geprüft …")}`);const p=await lade(data.weeks,o);const w=loeschplanWochenText(p);if(w)p.zaehlung=`${p.zaehlung||""}\n\n${w}`;return p;};
   // 05.09.2026 — LE MÊME VERROU, DE L'AUTRE CÔTÉ DU GESTE. `delB` tient un
   // verrou SYNCHRONE (un `ref`, pas un `useState` : deux clics partis dans le
   // même tick lisent la même valeur). « + Baustelle » n'en avait aucun — deux
@@ -8638,16 +8638,16 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // Wortlaut 40 (réaffirmé le 04.08) : suppression manuelle = TOUT est
     // exclu, dans toute l'application — la cascade complète, toujours.
     const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
-    if(!nurZeile)toast(`⏳ ${tt("Löschung wird geprüft …")}`);const plan=nurZeile
+    const plan=nurZeile
       ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
-      :await baustellenLoeschplanAlle(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});if(plan.stopp){toast(plan.stopp,"err");return;}const zuMonat=await planMonatsStopp(plan.quellWochen,plan.refs);if(zuMonat){toast(zuMonat,"err");return;}
+      :await geprueft(baustellenLoeschplanAlle,{weekTag:week.tag,bi,baustelle:originalTitel});if(plan.stopp){toast(plan.stopp,"err");return;}const zuMonat=await planMonatsStopp(plan.quellWochen,plan.refs);if(zuMonat){toast(zuMonat,"err");return;}
     // Cascade : toute l'app ; Kästen → Papierkorb.
     if(nurZeile){
       if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
         details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden.")}`,
         wort:tt("LÖSCHEN"),okLabel:tt("OK, Zeile löschen")}))return;
     }else if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
-      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen${plan.zaehlung||""}${loeschplanWochenText(plan)?`\n\n${loeschplanWochenText(plan)}`:""}\n\n${tt("Diese Löschung betrifft die ganze Anwendung.")}\n${tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
+      details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen${plan.zaehlung||""}\n\n${tt("Diese Löschung betrifft die ganze Anwendung.")}\n${tt("Gelöschtes liegt 30 Tage im Papierkorb und kann von Administrator/Geschäftsführung wiederhergestellt werden.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     // Le mot est écrit, la maison part : le verrou s'arme AVANT le premier
     // `await`, et l'écran le dit (bord (1) du récit : après un « Abbrechen »,

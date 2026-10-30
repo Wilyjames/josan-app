@@ -91,14 +91,21 @@ describe("06-M4 · der Dialog nennt die betroffenen Wochen", () => {
     expect(cascade.loeschplanWochenText({ refs: [] })).toBe("");
   });
 
-  it("App.jsx: Dialog trägt die Wochenliste, „wird geprüft …“ steht vor dem Lesen", () => {
+  it("App.jsx: der Helfer bei loeschLaeuft prüft sichtbar und hängt die Wochen an den Dialog", () => {
     const src = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    const i = src.indexOf("tt(\"Baustelle wirklich vollständig löschen?\")");
-    expect(i).toBeGreaterThan(0);
-    expect(src.slice(i, i + 900)).toContain("loeschplanWochenText(plan)");
-    const lesen = src.indexOf(":await baustellenLoeschplanAlle(data.weeks");
-    const geprueft = src.lastIndexOf("Löschung wird geprüft …", lesen);
-    expect(geprueft).toBeGreaterThan(0);
-    expect(lesen - geprueft).toBeLessThan(400);
+    const h = src.indexOf("const geprueft=async(lade,o)=>{");
+    expect(h).toBeGreaterThan(0);
+    const helfer = src.slice(h, src.indexOf("\n", h));
+    // „wird geprüft …“ steht VOR dem Lesen der Archivwochen
+    expect(helfer.indexOf("Löschung wird geprüft …")).toBeGreaterThan(0);
+    expect(helfer.indexOf("Löschung wird geprüft …")).toBeLessThan(helfer.indexOf("await lade(data.weeks,o)"));
+    expect(helfer).toContain("loeschplanWochenText(p)");
+    expect(helfer).toMatch(/p\.zaehlung=/);
+    // delB nutzt den Helfer, und der Dialog zeigt `plan.zaehlung`
+    const d = src.indexOf("const delB=async(bi,{nurZeile=false}={})=>{");
+    const delB = src.slice(d, d + 4000);
+    expect(delB).toContain(":await geprueft(baustellenLoeschplanAlle,{weekTag:week.tag,bi,baustelle:originalTitel})");
+    const i = delB.indexOf("tt(\"Baustelle wirklich vollständig löschen?\")");
+    expect(delB.slice(i, i + 400)).toContain("${plan.zaehlung||\"\"}");
   });
 });

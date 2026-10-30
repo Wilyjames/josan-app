@@ -4,7 +4,7 @@
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
 import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js"; import { listenFormen, fehlendeEintraege } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) · 3.5.4 : les clés de la Listen-Wache
-import { FILEINDEX_KEY } from "./fileindex.js";
+import { FILEINDEX_KEY } from "./fileindex.js"; import { weekLabel } from "./dates.js";
 import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
@@ -2533,7 +2533,7 @@ function paarSchreiben(key, wert) {
 //  der Kästen und ob die Woche außerhalb des Fensters liegt (`plan.ausserhalb`).
 //  Rein : liest nur den Plan.
 // ============================================================
-import { weekLabel } from "./dates.js";
+// (import weekLabel : oben, Zeile 7)
 
 export function loeschplanWochen(plan) {
   const wochen = (plan && Array.isArray(plan.quellWochen)) ? plan.quellWochen : [];
