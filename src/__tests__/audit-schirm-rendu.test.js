@@ -280,7 +280,7 @@ const SANS_PROP = new Set([
 const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 
 /** Écrans qui n'exportent pas de composant par défaut (jeux d'exports nommés). */
-const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/sammelRueckfrage"]); // Fall A (30.10.2026) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l'objet `{titel, text, details}` que `frage()` attend, PAS un écran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — et c'est le dessein, pas un oubli. Rien n'est assoupli : ⑧ rougit le jour où elle exporte un défaut.
+const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/sammelRueckfrage"]); // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
 
 const POISONS = ["undefined", "[object Object]", "NaN", "Invalid Date"];
 
@@ -617,7 +617,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès
       // qu'on la nourrit (modules/ln/__tests__/w2-pflicht-quittung, Q ③).
       "ln/PflichtOffen", "ln/LnEinreichungen", // R35 N1 (28.10.2026) : `if (!liste.length) return null` — sans remise, la box n'a rien à lister ; elle PEINT nourrie (modules/ln/__tests__/r35-n1-pf1-ein-ln-eine-lesung, N1 ③). Posée sur la ligne de sa voisine : aucune ligne citée ne bouge.
-      "verwaltung/SchulungOrtFeld", "lohn/SammelFreigabeKnopf", // Fall A (30.10.2026) : `if (kandidaten.length < 2) return null` (SammelFreigabeKnopf.jsx l.26). Le sac de ce banc ne porte PAS `zeilen` : le defaut `zeilen = []` (l.19) s applique, `kandidaten` est vide, et une « Sammel »-Freigabe de moins de deux lignes n a pas d objet. CE N EST PAS le droit qui le tait, MESURE et non suppose : ce banc sert `darf: true` (l.202 ci-dessus), donc `if (!darf) return null` (l.22, defaut `darf = false` l.20) ne joue pas ici — le fichier le dit pour l ecran reel (« Sichtbar nur mit dem bestehenden Recht `lohn` », l.7-8), le banc, lui, a le droit. Il PEINT des qu on lui passe deux candidats. Pose sur la ligne de sa voisine : aucune ligne citee ne bouge.
+      "verwaltung/SchulungOrtFeld",
       // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
       // du Unterkunft-Manager. `if (!liste.length) return null` : une section
       // vide dirait « il y a du travail » là où il n'y en a pas, et la règle de
@@ -628,11 +628,11 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // NOURRI (le nom en tête, le lieu, les nuits) :
       // modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.
       "unterkunft/UnterkunftSucheAufgaben", "unterkunft/MaUnterkunftKommend", // R34 U5 : `if (!liste.length) return null` — sans séjour à venir, rien à dire ; NOURRI : modules/unterkunft/__tests__/r34-u5-ma-sieht-kommende-unterkunft
-      "verwaltung/SchulungOrtFeld", "audit/NachfassMarke", // TRAIN 5 (23.10) : `if (!eintrag || !eintrag.ts) return null` — sans relance posee, la carte du decideur n a rien a dire ; une marque vide affirmerait un pointage qui n a pas eu lieu. Elle PEINT des qu on lui passe un regard, et son banc le mesure ainsi (src/__tests__/t5a-qm-nachfassen-glocke-urlaub-leitstand, bloc ②). Posee sur la ligne de sa voisine : aucune ligne citee ne bouge.
+      "verwaltung/SchulungOrtFeld", "audit/NachfassMarke", "lohn/SammelFreigabeKnopf", /* Fall A (30.10.2026, K4-TRAIN-FIX) : `if (kandidaten.length < 2) return null` (lohn/SammelFreigabeKnopf.jsx l.26). Le sac de ce banc ne porte PAS `zeilen` : le defaut `zeilen = []` (l.19) s applique, `kandidaten` est vide, et une « Sammel »-Freigabe de moins de deux lignes n a pas d objet. CE N EST PAS le droit qui le tait, MESURE et non suppose : ce banc sert `darf: true` (l.202 de ce fichier), donc `if (!darf) return null` (l.22, defaut `darf = false` l.20) ne joue pas ici ; le droit `lohn` vaut pour l ecran reel (SammelFreigabeKnopf.jsx l.7-8), pas pour ce sac. Il PEINT des qu on lui passe deux candidats et le droit, et son banc le mesure ainsi — modules/lohn/__tests__/k3-lohn-sammelfreigabe-15-h1, qui attend `data-anker="lohn.sammelfreigabe"` dans le HTML. Pose sur la ligne de sa voisine : aucune ligne citee ne bouge. */ // TRAIN 5 (23.10) : `if (!eintrag || !eintrag.ts) return null` — sans relance posee, la carte du decideur n a rien a dire ; une marque vide affirmerait un pointage qui n a pas eu lieu. Elle PEINT des qu on lui passe un regard, et son banc le mesure ainsi (src/__tests__/t5a-qm-nachfassen-glocke-urlaub-leitstand, bloc ②). Posee sur la ligne de sa voisine : aucune ligne citee ne bouge.
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces quarante-six s'est rallumé").toEqual([...new Set(VIDE_PAR_DESSEIN)].sort()); // 23.10 : le message disait « vingt-cinq » quand la liste en portait 33 — un compte perime egare le prochain lecteur du rouge. 36 avec mes trois. (Et `schale/ZeitumstellungHinweis` y est declare DEUX fois, l.516 et l.584, par deux lots qui ne se voyaient pas : le `Set` l'absorbe, je le nomme sans y toucher pour ne deplacer aucune ligne citee.)
+      "un écran s'est éteint, ou l'un de ces trente-sept s'est rallumé").toEqual([...new Set(VIDE_PAR_DESSEIN)].sort()); // 23.10 : le message disait « vingt-cinq » quand la liste en portait 33 — un compte perime egare le prochain lecteur du rouge. 36 avec mes trois. (Et `schale/ZeitumstellungHinweis` y est declare DEUX fois, l.516 et l.584, par deux lots qui ne se voyaient pas : le `Set` l'absorbe, je le nomme sans y toucher pour ne deplacer aucune ligne citee.)
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {
