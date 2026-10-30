@@ -119,3 +119,79 @@ describe("K05.4b · l'ancien rôle serveur einsatzplaner", () => {
     expect(await profileAbbild()).toEqual(vorher.profile);
   });
 });
+
+// ============================================================================
+//  ⑦ LA CLAUSE DANS L'ORDRE DU RÉEL — ajoutée le 30.10.2026 (Delta R3, après
+//  le ROUGE de K3-PRÜFER-QCM, #43 6533964353).
+//
+//  POURQUOI UN SECOND DÉCOR. Le banc ci-dessus joue la graine AVANT la
+//  migration (ligne 60, puis NEU ligne 78). Dans cet ordre, `delete` passe
+//  après la graine et le retrait tient toujours — c'est la raison pour
+//  laquelle aucun banc du lot ne pouvait voir la fuite. L'en-tête de la
+//  migration, elle, nomme l'autre ordre comme la réalité mesurée :
+//  « toutes les migrations, PUIS la graine ». C'est l'ordre d'un `db reset`,
+//  d'un staging neuf, d'un prod remonté.
+//
+//  L'ordre du banc ci-dessus n'est PAS modifié (il mesure l'avant/après de la
+//  migration, ce qui demande cet ordre-là) : cet essai AJOUTE le second ordre
+//  dans sa propre base, pour que la fuite ne puisse plus repasser.
+//
+//  Rouge sur `70f2260e7` (la graine semait 12 lignes, dont 5 d'écriture),
+//  vert après le retrait des 12 lignes de `supabase/seed.sql`.
+// ============================================================================
+describe("K05.4b · dans l'ordre du réel : toutes les migrations, PUIS la graine", () => {
+  let db2;
+  const q2 = async (sql, p) => (await db2.query(sql, p)).rows;
+
+  beforeAll(async () => {
+    db2 = new PGlite({ extensions: { pgcrypto } });
+    await db2.exec(DECOR);
+    for (const f of migrationsListe()) await spielen(db2, f);   // TOUTES, NEU comprise
+    await db2.exec(fs.readFileSync(SEED, "utf8"));               // PUIS la graine
+    await supabaseTischrechte(db2);
+  });
+  afterAll(async () => { if (db2) await db2.close(); });
+
+  it("⑦ la graine ne rend aucun droit à einsatzplaner — count(*) = 0", async () => {
+    const rechte = (await q2(
+      "select permission from public.role_permissions where rolle::text = $1 order by permission",
+      [ROLLE],
+    )).map((r) => r.permission);
+    expect(
+      rechte,
+      "la graine est le jeu de données standard : elle ne doit pas re-semer le rôle retiré",
+    ).toEqual([]);
+
+    const [{ n }] = await q2(
+      "select count(*)::int n from public.role_permissions where rolle::text = $1", [ROLLE]);
+    expect(n).toBe(0);
+  });
+
+  it("⑦b aucun droit d'ÉCRITURE ne revient par la graine", async () => {
+    const schreibend = (await q2(
+      `select permission from public.role_permissions
+         where rolle::text = $1 and permission ~ '\\.(write|anlegen|planen|erfassen)$'
+         order by permission`, [ROLLE])).map((r) => r.permission);
+    expect(
+      schreibend,
+      "plan.write est précisément le droit que l'Inhaber a repris en K05.4b",
+    ).toEqual([]);
+  });
+
+  it("⑦c la valeur d'enum reste — le retrait porte sur les droits, pas sur l'enum", async () => {
+    const [{ n }] = await q2(
+      `select count(*)::int n from pg_enum e join pg_type t on t.oid = e.enumtypid
+         where t.typname = 'rolle' and e.enumlabel = $1`, [ROLLE]);
+    expect(n, "une valeur d'enum ne se retire pas (la graine la garde)").toBe(1);
+  });
+
+  it("⑦d les autres rôles gardent bien leurs droits de graine — la clause ne mesure pas une base vide", async () => {
+    const [{ n }] = await q2(
+      "select count(*)::int n from public.role_permissions where rolle::text = 'einsatzleiter'");
+    expect(n, "einsatzleiter garde ses droits : la graine a bien été jouée").toBeGreaterThan(0);
+    const [{ w }] = await q2(
+      `select count(*)::int w from public.role_permissions
+         where rolle::text = 'einsatzleiter' and permission = 'plan.write'`);
+    expect(w, "einsatzleiter porte plan.write dans le standard après le retrait").toBe(1);
+  });
+});
