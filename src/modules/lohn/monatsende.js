@@ -12,6 +12,7 @@
 import { tt } from "../../i18n.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkMerkKey, istBueroKategorie, nachweisAufteilung } from "./nachweis.js";
 import { azkKorrekturenFuer } from "./azk.js";
+import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";   // K1-AZK : die AZK-Einstellungen (Soll, Startsaldo, Grenzen), wie NachweisTab
 import { istFreigegeben } from "./repository.js";
 
 // ---------- 15-M6 ----------
@@ -47,11 +48,12 @@ export function nachweisBaustelleFuer({ ma, monat, sd, einsaetze = [], ist = {},
   const merkKey = azkMerkKey(ma.id, monat, "baustelle");
   const hand = merk[merkKey] != null ? +merk[merkKey].azkVormonat || 0 : null;
   const azkKorrekturen = azkKorrekturenFuer(q.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" });
+  const azkEinstellungen = azkEinstellungenFuer(q.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" });   // K1-AZK (fix/azk-sammelpdf) : sonst rechnete das Sammel-PDF mit dem Vertrags-Soll, das Einzel-PDF mit der Einstellung
   const azkVormonat = hand != null ? hand : (azkVormonatAuto({ monat, name: ma.name, sd, einsaetze, ist,
     kategorienVon: (m) => katVon(m).filter((k) => !istBueroKategorie(k)), merk, maId: ma.id, bereich: "baustelle",
-    sollStunden: null, azkKorrekturen }) || 0);
+    sollStunden: null, azkKorrekturen, azkEinstellungen }) || 0);
   return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
-    kategorien: aufteilung.baustelleKategorien, azkVormonat, azkKorrekturen });
+    kategorien: aufteilung.baustelleKategorien, azkVormonat, azkKorrekturen, azkEinstellungen });
 }
 
 /** Die Nachweise für das Sammel-PDF : je Mitarbeiter, dessen Lohn für `monat` FREIGEGEBEN ist, sein

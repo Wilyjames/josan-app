@@ -24,9 +24,16 @@ import { readFileSync } from "node:fs";
 const SRC = readFileSync(new URL("../nachweis.js", import.meta.url), "utf8");
 
 describe("n°135 · le motif du journal AZK écrit en allemand", () => {
+  // 30.10.2026 · K1-AZK, FEHLER 6 (K3-PRÜFER-E #36 6525957829) : le motif nomme désormais la SOURCE du Soll —
+  //  « (Vertrag) » comme avant, « (AZK-Einstellung) » quand le Lohnmanager l'a réglé. Le pin admet les deux
+  //  écritures, et garde « (Vertrag) » comme mot par défaut ; ② et ③ restent inchangés.
   it("① les deux motifs passent par le formateur, plus par l'interpolation nue", () => {
-    expect(SRC, "l'Aufbau").toMatch(/grund: `Ist \$\{hDe\(n\.azk\.ist\)\} h über Soll \$\{hDe\(n\.azk\.soll\)\} h \(Vertrag\)`/);
-    expect(SRC, "l'Abbau").toMatch(/grund: `Ist \$\{hDe\(n\.azk\.ist\)\} h unter Soll \$\{hDe\(n\.azk\.soll\)\} h \(Vertrag\)`/);
+    const quelle = String.raw`(?:\(Vertrag\)|\$\{sollWort\})`;
+    expect(SRC, "l'Aufbau").toMatch(new RegExp(String.raw`grund: \`Ist \$\{hDe\(n\.azk\.ist\)\} h über Soll \$\{hDe\(n\.azk\.soll\)\} h ` + quelle + "`"));
+    expect(SRC, "l'Abbau").toMatch(new RegExp(String.raw`grund: \`Ist \$\{hDe\(n\.azk\.ist\)\} h unter Soll \$\{hDe\(n\.azk\.soll\)\} h ` + quelle + "`"));
+    if (SRC.includes("${sollWort}")) {   // la source du Soll : « (Vertrag) » sans réglage AZK
+      expect(SRC).toMatch(/const sollWort = n\.azk\.sollQuelle === "azk-einstellung" \? "\(AZK-Einstellung\)" : "\(Vertrag\)";/);
+    }
   });
 
   it("② plus aucun nombre brut dans un motif de mouvement", () => {
