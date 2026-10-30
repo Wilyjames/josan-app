@@ -43,7 +43,7 @@ describe("Audit 13-K1 — la signature manquante se demande dans l'app", () => {
   it("le bouton du Postfach envoie par la porte, sous le droit « Korrektur anfordern »", () => {
     const JSX = SRC("src/modules/ln/components/LnPostfach.jsx");
     expect(JSX).toContain('data-anker="ln-postfach.anfrage-senden" disabled={!rechte.korrektur.darf');
-    expect(JSX).toContain("mitPorte(() => unterschriftAnfordern({ dossier: offenesDossier");
+    expect(JSX).toContain("mitPorte(async () => { const r = await unterschriftAnfordern({ dossier: offenesDossier");   // Nachtrag ② : la phrase vient de anforderungMeldung
     expect(JSX.split("\n").length).toBe(1308);   // 1307 lignes + fin : zeilenneutral
   });
 });

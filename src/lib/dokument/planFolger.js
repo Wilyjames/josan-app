@@ -331,17 +331,27 @@ export function planFolgerSignatur(data, { ablage = null, wer = "", bilanz = nul
 export function planFolgerSatz(bilanz) {
   if (!bilanz || bilanz.nichtGemessen) return null;
   const ln = bilanz.ln.angelegt.length, ckl = bilanz.checkliste.angelegt.length;
-  // K3-LN-MITTEL (Audit 12-4) : la phrase dit aussi ce qui n'est PAS né — les Baustellen sautées pour le LN
-  // (`<Baustelle>: lnw_…`) et les écritures refusées — au lieu de se taire quand rien n'est né.
-  const ohneLn = new Set((bilanz.uebersprungen || []).filter((u) => /: lnw_/.test(String(u))).map((u) => String(u).split(": lnw_")[0])).size;
-  const refus = ((bilanz.ln && bilanz.ln.refus) || []).length + ((bilanz.checkliste && bilanz.checkliste.refus) || []).length;
-  if (!ln && !ckl && !ohneLn && !refus) return null;
+  if (!ln && !ckl) return null;
   const teile = [];
   if (ln) teile.push(`${ln} Leistungsnachweis(e)`);
   if (ckl) teile.push(`${ckl} Checkliste(n)`);
-  if (ohneLn) teile.push(`${ohneLn} Baustelle(n) ohne Leistungsnachweis`);
-  if (refus) teile.push(`${refus} nicht gespeichert`);
   return teile.join(" · ");
+}
+
+/** K3-LN-MITTEL (Audit 12-4 ; Nachtrag ③, K3-PRÜFER-B 6527176968) — LE TOAST DU PASSAGE, chaque partie
+ *  sous son mot : ce qui est NÉ (« Aus dem Wochenplan abgeleitet »), les Baustellen SAUTÉES pour le LN
+ *  (`<Baustelle>: lnw_…`), les écritures REFUSÉES. Avant, « abgeleitet » précédait aussi ce qui n'était
+ *  pas né. `null` quand il n'y a rien à dire, ou quand le passage n'a rien mesuré. */
+export function planFolgerMeldung(bilanz, { abgeleitet = "Aus dem Wochenplan abgeleitet" } = {}) {
+  if (!bilanz || bilanz.nichtGemessen) return null;
+  const geboren = planFolgerSatz(bilanz);
+  const ohneLn = new Set((bilanz.uebersprungen || []).filter((u) => /: lnw_/.test(String(u))).map((u) => String(u).split(": lnw_")[0])).size;
+  const refus = ((bilanz.ln && bilanz.ln.refus) || []).length + ((bilanz.checkliste && bilanz.checkliste.refus) || []).length;
+  const teile = [];
+  if (geboren) teile.push(`${abgeleitet}: ${geboren}`);
+  if (ohneLn) teile.push(`Ohne Leistungsnachweis: ${ohneLn} Baustelle(n)`);
+  if (refus) teile.push(`Nicht gespeichert: ${refus}`);
+  return teile.length ? teile.join(" — ") : null;
 }
 
 // ============================================================
