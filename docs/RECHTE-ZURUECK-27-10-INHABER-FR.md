@@ -29,4 +29,5 @@
 **Remarques**
 - **Pourquoi « lecture complète » :** le 28.10., ces profils ont perdu la lecture complète des évaluations, du parc auto et de l'administration quand ils n'avaient pas le menu correspondant. Elle revient pour 13 profils. Le planificateur (ancien rôle) la retrouve aussi.
 - **Le profil Salarié ne reçoit jamais de droit dans cette liste.** Une seule ligne suffirait à couper sa protection pour tous les salariés ; le script refuse donc d'en écrire une.
+- **Colonnes du planning de la semaine :** ici, il n'y a pas de « droit nouveau » à protéger. Chaque case cochée ou décochée à l'écran depuis le 27.10. revient à l'état du 27.10. Aucune mise à jour du programme n'a touché ces colonnes depuis ; seuls vos changements à l'écran sont concernés, et c'est voulu.
 - **Les nouveaux droits créés depuis** ne sont pas retirés. Par exemple les majorations de salaire, quand cette fonction arrivera. Les retirer bloquerait les nouvelles fonctions pour tout le monde.
