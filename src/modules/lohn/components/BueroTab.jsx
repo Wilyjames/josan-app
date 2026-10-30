@@ -196,10 +196,10 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  « Einsatzleiter » n'a PAS été choisie. Les deux colonnes € de la
   //  ventilation se ferment donc à tout autre profil — Einsatzleitung et QM
   //  compris, photo du mois clos (📷) comprise. Les HEURES restent : on masque
-  //  le prix, pas le travail. `!drole` (banc, montage sans profil) reste le
-  //  repli de ce fichier.
+  //  le prix, pas le travail. Sans profil (banc, montage) : AUCUN montant —
+  //  liste blanche (K4-QCM-LUECKEN 30.10.2026, Lücke 3).
   // ------------------------------------------------------------
-  const euroJePerson = !drole || siehtLohnJePerson(drole);   // W4 → hatRecht('sonder.verdienst_je_person')
+  const euroJePerson = siehtLohnJePerson(drole);   // W4 → hatRecht('sonder.verdienst_je_person')
   const NUR_LOHN_JE_PERSON = tt("Euro je Mitarbeiter: nur Geschäftsführung, Administration und Lohnbuchhaltung.");
   const STRICH = <span className="fns" data-testid="buero-euro-gesperrt" title={NUR_LOHN_JE_PERSON}>—</span>;
   // CHOIX SECONDAIRE, LECTURE LA PLUS PRUDENTE (non tranché par Q16) : tant
