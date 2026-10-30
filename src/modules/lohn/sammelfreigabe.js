@@ -24,7 +24,7 @@
 //  frischer Lesung (storage.js#mitWiederholung). Verlauf und Glocke kommen erst
 //  NACH dem geglückten `sSet`.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository, istKollision } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -194,3 +194,17 @@ export const lohnSammelRepository = seriellesRepository(LOHN_KONFIG_KEY, _roh, {
   nurLesen: ["sammelPruefen"],
   wache: torWache("lohn"),
 });
+
+// ============================================================
+//  AUDIT 15-M1 (Logik) — DIE KOLLISION BEIM FREIGEBEN. `state:lohnfreigabe` ist
+//  EINE Karte für alle ; geben zwei Berechtigte kurz nacheinander frei, endet
+//  der zweite nach den CAS-Wiederholungen (storage.js#mitWiederholung) mit einer
+//  Kollision. Dann wird die Freigabe-Liste neu geladen, damit der Schirm den
+//  Stand des anderen zeigt. Rend `true` bei Kollision : der deutsche Text dazu
+//  kommt von K1 (15-M1, Text), bis dahin bleibt die Meldung der Tür.
+// ============================================================
+export function freigabeFehler(e) {
+  if (!istKollision(e)) return false;
+  try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); } catch { /* hors React */ }
+  return true;
+}

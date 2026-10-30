@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { istFreigegeben } from "../repository.js";
-import { lohnSammelRepository } from "../sammelfreigabe.js";
+import { lohnSammelRepository, freigabeFehler } from "../sammelfreigabe.js";
 import { sammelRueckfrage } from "./sammelRueckfrage.jsx";
 
 export default function SammelFreigabeKnopf({ monat, zeilen = [], sd = null, lohnRes = null, freigaben = {},
@@ -38,7 +38,7 @@ export default function SammelFreigabeKnopf({ monat, zeilen = [], sd = null, loh
         akteur: akteurPerson(verlaufAkteur()) || tt("Lohnbuchhaltung"), drole, schreibRechte, stammdaten: sd, lohnRes });
       const rest = r.draussen.length ? ` · ${r.draussen.length} ${tt("nicht freigegeben")}: ${r.draussen.map((z) => `${z.name} — ${z.grund}`).join(" · ")}` : "";
       toast && toast(`${r.freigegeben.length} ${tt("Löhne freigegeben")}${rest}`, r.draussen.length ? "err" : undefined);
-    } catch (e) { toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }
+    } catch (e) { freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }
     finally { setLaeuft(false); }
   };
   return (
