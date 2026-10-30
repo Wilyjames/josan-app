@@ -8,22 +8,23 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 
 | Punkt | Rolle | Bildschirm | Handlung | Erwartet (Beschreibung) | Bank | Schirm | Ergebnis |
 |---|---|---|---|---|---|---|---|
-| K23.1 | GF | Zahlen-Cockpit (`gfcockpit`) › Gesamtlage, Dashboards je Abteilung | öffnen | Erlöse, Kosten, Ergebnis und eine Übersicht je Fachbereich | grün | offen | — |
-| K23.2 | GF | Zahlen-Cockpit › Kacheln | Metrik lesen | Zahl ist mit offenen Vorgängen verknüpft (`data-entscheidung`) | grün | offen | — |
-| K23.3 | GF | Zahlen-Cockpit › Kachel / Digest | Kachel oder „Öffnen“ tippen | führt von der Zusammenfassung zum Ursprung | grün | offen | — |
-| K23.4 | GF | Morgen-Digest › Vorgang | „Als Aufgabe“ | aus der Auffälligkeit wird eine Aufgabe (Verantwortlicher, Bezug) | grün | offen | — |
-| K23.5 | GF | Morgen-Digest | lesen | bündelt fehlende Bestätigungen, offene Nachweise, auslaufende Unterlagen, problematische Aufträge, verspätete Rückgaben | grün | offen | — |
-| K23.6 | GF | Morgen-Digest › „Heute zuerst“ | lesen | Dringlichkeit statt Menge | grün | offen | — |
+| K23.1 | GF | Zahlen-Cockpit (`gfcockpit`) › Gesamtlage, Dashboards je Abteilung | öffnen | Erlöse, Kosten, Ergebnis und eine Übersicht je Fachbereich | grün | grün (390 + 1280) | **GRÜN** |
+| K23.2 | GF | Zahlen-Cockpit › Kacheln | Metrik lesen | Zahl ist mit offenen Vorgängen verknüpft (`data-entscheidung`) | grün | grün (390 + 1280) | **GRÜN** |
+| K23.3 | GF | Zahlen-Cockpit › Kachel / Digest | Kachel oder „Öffnen“ tippen | führt von der Zusammenfassung zum Ursprung | grün | grün (390 + 1280) | **GRÜN** |
+| K23.4 | GF | Morgen-Digest › Vorgang | „Als Aufgabe“ | aus der Auffälligkeit wird eine Aufgabe (Verantwortlicher, Bezug) | grün | nur Bank (Staging-Fall nicht herstellbar ohne Schreiben in Fremdbereiche) | **GRÜN** |
+| K23.5 | GF | Morgen-Digest | lesen | bündelt fehlende Bestätigungen, offene Nachweise, auslaufende Unterlagen, problematische Aufträge, verspätete Rückgaben | grün | grün (390 + 1280) | **GRÜN** |
+| K23.6 | GF | Morgen-Digest › „Heute zuerst“ | lesen | Dringlichkeit statt Menge | grün | grün (390 + 1280) | **GRÜN** |
 | K23.7 | GF/TL | Morgen-Digest / Radar | — | wiederkehrender Punkt wird als organisatorisches Problem erkennbar | todo | — | **FRAGE** |
-| K23.8 | TL, GF | Koordination › Aufgabe zuweisen; GF › Aufgabe zuweisen | Aufgabe an Abteilung | ohne Empfänger keine Aufgabe; mit Abteilung dort sichtbar | grün | offen | — |
-| K23.9 | TL, GF | Aufgabe zuweisen | ohne Termin zuweisen | „braucht … einen Termin“ | todo | — | **FRAGE** |
-| K23.10 | Abteilung → TL | Aufgabe › Organisation / Nachricht | Frist vorschlagen, TL akzeptiert, Antwort | vorgeschlagene Frist und Antwort halten die Rückkopplung offen | grün | offen | — |
-| K23.11 | TL | Überwachung, Radar | lesen | Aufgaben und Entscheidungen werden verfolgt, überfällig nach maßgeblicher Frist | grün | offen | — |
-| K23.12 | TL | Ziele | Rückmeldung, Prüfung | Entwicklung vereinbarter Ziele; „gemeldet“ ist kein „erreicht“ | grün | offen | — |
-| K23.13 | Fachbereich → GF/TL | Bericht senden / Berichte lesen | Bericht mit Kennzahlen | Fachbereich fasst zusammen, Leitung liest | grün | offen | — |
-| K23.14 | TL | Einsatztabelle, Material, Fuhrpark | schreiben versuchen | Übersicht ≠ Schreibrecht; Plan-Schreibrecht nur Admin, GF, Einsatzleitung | grün | offen | — |
-| K23.15 | GF | Morgen-Digest, Gesamtlage | ohne Messung öffnen | Lücken werden genannt („nicht gelesen“, „nicht gemessen“) | grün | offen | — |
-| K23.16 | GF | Zahlen-Cockpit › Dashboards je Abteilung | ohne Messung öffnen | „Ein leerer Zähler ist keine Entwarnung“ — auch auf den Kacheln | **rot** | offen | **ROT** |
+| K23.8 | TL, GF | Koordination › Aufgabe zuweisen; GF › Aufgabe zuweisen | Aufgabe an Abteilung | ohne Empfänger keine Aufgabe; mit Abteilung dort sichtbar | grün | grün (390 + 1280) | **GRÜN** |
+| K23.9 | TL, GF | Aufgabe zuweisen | ohne Termin zuweisen | „braucht … einen Termin“ | todo | Aufgabe ohne Termin angenommen (1280) | **FRAGE** |
+| K23.10 | Abteilung → TL | Aufgabe › Organisation / Nachricht | Frist vorschlagen, TL akzeptiert, Antwort | vorgeschlagene Frist und Antwort halten die Rückkopplung offen | grün | nur Bank (Staging-Fall nicht herstellbar ohne Schreiben in Fremdbereiche) | **GRÜN** |
+| K23.11 | TL | Überwachung, Radar | lesen | Aufgaben und Entscheidungen werden verfolgt, überfällig nach maßgeblicher Frist | grün | grün (390 + 1280) | **GRÜN** |
+| K23.12 | TL | Ziele | Rückmeldung, Prüfung | Entwicklung vereinbarter Ziele; „gemeldet“ ist kein „erreicht“ | grün | grün (390 + 1280) | **GRÜN** |
+| K23.13 | Fachbereich → GF/TL | Bericht senden / Berichte lesen | Bericht mit Kennzahlen | Fachbereich fasst zusammen, Leitung liest | grün | nur Bank (Staging-Fall nicht herstellbar ohne Schreiben in Fremdbereiche) | **GRÜN** |
+| K23.14 | TL | Einsatztabelle, Material, Fuhrpark | schreiben versuchen | Übersicht ≠ Schreibrecht; Plan-Schreibrecht nur Admin, GF, Einsatzleitung | grün | grün (390 + 1280) | **GRÜN** |
+| K23.15 | GF | Morgen-Digest, Gesamtlage | ohne Messung öffnen | Lücken werden genannt („nicht gelesen“, „nicht gemessen“) | grün | nur Bank (Staging-Fall nicht herstellbar ohne Schreiben in Fremdbereiche) | **GRÜN** |
+| K23.16 | GF | Zahlen-Cockpit › Dashboards je Abteilung | ohne Messung öffnen | „Ein leerer Zähler ist keine Entwarnung“ — auch auf den Kacheln | **rot** | Staging misst alles → Fall tritt nicht auf; Bank rot | **ROT** |
+| K23.17 | GF | Zahlen-Cockpit › Kachel Einsatzleitung | lesen | die Zahl trägt den Namen dessen, was sie zählt | offen | **„0 Schichten“ neben „nicht bestätigt: 36“** (390 + 1280) | **ROT** (in Prüfung) |
 
 ## Befunde
 
@@ -33,6 +34,11 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 - `GfCockpit.jsx:644` (`c.haupt`) zeigt die Euro-Beträge der Kacheln (Kraftstoff, Fuhrpark, Verwaltung, Lohn, Statistiker) als „0,00 €“, obwohl `geldFehler` gesetzt ist. Die Gesamtlage darüber sagt für denselben Fall richtig „nicht gemessen“ (Z. 448).
 - Bank: K23.16 (2 Fälle), heute rot.
 
+**K23.17 ROT (Schirm, 30.10.) — „0 Schichten“ neben „nicht bestätigt: 36“ in derselben Woche.**
+- `GfCockpit.jsx:291`: `schichten: computeWeek(week).schichten`. Dort zählen nur Einsätze mit `wirk.zaehlt`, nicht die geplanten (`src/lib/woche.js:917`, `opts.basis` nicht gesetzt).
+- „nicht bestätigt“ zählt dagegen die geplanten Zeilen derselben Woche (`bestaetigung/hooks.js:150`).
+- Die GF liest deshalb eine Woche ohne Schichten, die zugleich 36 unbestätigte Schichten hat. Die Bank folgt; vor dem Fix wird BELEGT gemeldet.
+
 ## Fragen an den Koordinator
 
 - **K23.7:** Ab wann gilt ein Punkt als „wiederkehrend“ (wie oft, in welchem Zeitraum)? Und was soll dann statt einer weiteren Erinnerung entstehen, z. B. eine Aufgabe an den Teamleiter „organisatorisch klären“? Heute kennt der Digest keine Wiederholung.
@@ -40,4 +46,6 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 
 ## Stand
 - Bank: 21 grün, 2 rot (K23.16), 2 todo (FRAGE).
-- Schirm: offen, Staging-Zugang wird gesucht.
+- Schirm (Staging, Konten p-rolle-chefin/-teamleiter, 390 px + 1280 px): 26 grün, 0 rot. Dazu kommt Beobachtung K23.17 (rot).
+  Eine Testaufgabe „TEST-COCKPIT K23 Aufgabe …“ an die Materialwirtschaft wurde angelegt; nichts wurde gelöscht oder überschrieben.
+  Skript: `scripts/cockpit-test/k23-schirm.mjs`. Die Fotos liegen außerhalb des Repos, Personennamen sind maskiert.
