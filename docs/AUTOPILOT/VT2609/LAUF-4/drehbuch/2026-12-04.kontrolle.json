@@ -5187,7 +5187,7 @@
     "anker": [
      "dokument.rueckgabe-waehlen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1732 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1737 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
    },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
@@ -16000,7 +16000,7 @@
     "anker": [
      "dokument.rueckgabe-waehlen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1732 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1737 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.rueckgabe : ansicht « plan », chemin « Akte › Dokument-Ansicht › Rückgabe hinterlegen »"
    }
   },
   {
@@ -16126,7 +16126,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1668 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1673 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",

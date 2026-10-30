@@ -1657,6 +1657,11 @@ export default function DokumentAnsicht({
                         seite={ansicht && Array.isArray(ansicht.seiten) && ansicht.seiten.length
                           ? (ansicht.seiten[feldSeitenIndex(unterschriftFeld(d.vorlage, z.id))] || null) : null}
                         feld={unterschriftFeld(d.vorlage, z.id)} label={z.label} bild={zeichnen.bild}
+                        // FEHLER 21 : DANS LE PAD, la feuille est repliée au départ. C'est
+                        // le seul endroit qui le demande, et c'est ici qu'il manque 95 px
+                        // (360 × 740) pour que le pad et « Unterschrift speichern » tiennent
+                        // ensemble sous l'en-tête et au-dessus de la barre d'onglets.
+                        blattFaltbar
                         onChange={(bild) => setZeichnen((alt) => (alt ? { ...alt, bild } : alt))} />
                       <div className="dka-pad-akt">
                         {/* S38 : un bouton qui refuse dit POURQUOI, une phrase par cause. */}
