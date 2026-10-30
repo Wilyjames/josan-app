@@ -8,7 +8,7 @@ Bänke:
 - `src/__tests__/cockpit-k12/k12-server-pglite.test.js` (PGlite, Papierkorb und event_log): EXIT 0, 4 grün
 - Schirm: `scripts/cockpit-k12/schirm-k12.mjs` (Playwright, Staging, 390 px und 1280 px, nur lesen, Namen im Foto maskiert; `K12_WARTE=10000` empfohlen). Die Fotos bleiben lokal und kommen nicht ins Repo.
 
-**Stand: 18 Punkte. Bank grün 17 (K12.8b `it.fails`), Schirm grün 14 (2 n/a). Ergebnis: GRÜN 14, ROT 1 (K12.15b, Fix K3-GRÜN 6525810819, K4 offen), FRAGE 1, offen 2 (K12.11/K12.12, Schirm wartet auf FRAGE 2).** GRÜN = Bank UND Schirm grün (Koordinator #20 6525754955).
+**Stand: 18 Punkte. Bank grün 17 (K12.8b `it.fails`), Schirm grün 14 (2 n/a). Ergebnis: GRÜN 14, ROT 1 (K12.15b, Fix 2× GRÜN, wartet auf Train und Deploy), FRAGE 1, offen 2 (K12.11/K12.12, Schirm wartet auf FRAGE 2).** GRÜN = Bank UND Schirm grün (Koordinator #20 6525754955).
 
 | Punkt | Rolle | Bildschirm | Handlung | Erwartet | Bank | Schirm | Ergebnis | Befund | Fix-Zweig | Lücke |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ Bänke:
 | K12.13 | Admin | Verlauf | Zeile lesen | Bearbeiter, Rolle, Zeitpunkt, fachlicher Kontext | GRÜN | GRÜN | GRÜN | Bank; Schirm 390/1280 (Konto · Rolle, „TT.MM.JJJJ, hh:mm“, Bereich, Bezug) | – | – |
 | K12.14 | Admin | Verlauf | Zeile lesen | Grund und Zustandsänderung vorher → nachher | GRÜN | GRÜN | GRÜN | Bank; Schirm („… → …“ in der Zeile) | – | – |
 | K12.15 | Admin | Verlauf › „Diese Eintragung richtigstellen“ | Richtigstellen (Bank) | Neue Zeile; das Original bleibt und ist markiert; kein Löschen, auch serverseitig nicht | GRÜN | GRÜN | GRÜN | Bank + PGlite (event_log: kein UPDATE/DELETE für angemeldete Konten); Schirm: Knopf da, kein Löschknopf | – | – |
-| K12.15b | Admin | Verlauf | Kopftext lesen | Der Kopf widerspricht der Richtigstellung nicht | GRÜN im Fix-Zweig | ROT (bis Deploy) | ROT | `src/modules/verlauf/components/VerlaufView.jsx:420` „Nur Lesen: ein Verlauf wird nie korrigiert.“ über „Diese Eintragung richtigstellen“ (Schirm 390/1280). RENDU #36 6525292757; erneut spielen nach dem Staging-Deploy | `fix/cockpit-k12-verlauf-kopf` | – |
+| K12.15b | Admin | Verlauf | Kopftext lesen | Der Kopf widerspricht der Richtigstellung nicht | GRÜN im Fix-Zweig | ROT (bis Deploy) | ROT | `src/modules/verlauf/components/VerlaufView.jsx:420` „Nur Lesen: ein Verlauf wird nie korrigiert.“ über „Diese Eintragung richtigstellen“ (Schirm 390/1280). RENDU #36 6525292757; Prüfer: K3-PRÜFER-J GRÜN 6525810819, K3-PRÜFER-W1H GRÜN 6526968330 (Ausnahme 2×K3); bereit für den Train, erneut spielen nach dem Staging-Deploy | `fix/cockpit-k12-verlauf-kopf` | – |
 | K12.16 | alle | alle Schirme | Texte lesen | Keine Behauptung externer Zertifizierung oder pauschal rechtssicherer Archivierung | GRÜN | GRÜN | GRÜN | Bank (alle `tt()`-Texte der JSX); Schirm Datencenter | – | – |
 
 ## FRAGE an den Koordinator
