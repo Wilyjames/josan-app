@@ -212,7 +212,7 @@ export const aktenRepository = {
     const sitzung = verlaufAkteur();
     const person = akteurPerson(sitzung) || akteurPerson(akteur);
     const rolle = (sitzung && (sitzung.rolle || sitzung.drole)) || null;
-    const { alt, neu, schon } = await sSeriell(AKTEN_KEY, async () => {
+    const { alt, neu, schon, gespeichert } = await sSeriell(AKTEN_KEY, async () => {
       const register = normAktenRegister(await sGet(AKTEN_KEY, null));
       const i = register.eintraege.findIndex((e) => e && clean(e.nummer) === nummer);
       if (i < 0) throw punktOhneAkte();
@@ -229,13 +229,13 @@ export const aktenRepository = {
       const eintraege = register.eintraege.slice();
       eintraege[i] = { ...eintraege[i], pruefungen: { ...(eintraege[i].pruefungen || {}), [schluessel]: nachher } };
       await sSet(AKTEN_KEY, { eintraege });
-      return { schon: false, alt: vorher, neu: nachher };
+      return { schon: false, alt: vorher, neu: nachher, gespeichert: { eintraege } };
     });
     if (schon) return neu;
     await logEreignis({ domaene: "projekte", aktion: "checkliste_punkt_geprueft", akteur: person || akteur,
       rolle, ref: nummer, details: { punkt: schluessel, geprueft: !!geprueft },
       vorher: alt ? JSON.stringify(alt) : null, nachher: JSON.stringify(neu), grund: clean(grund) });
-    try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    try { const q = queryClient.getQueryCache().find({ queryKey: ["akten", "raw"], exact: true }); if (q) { const laeuft = q.state.fetchStatus === "fetching"; queryClient.setQueryData(["akten", "raw"], (da) => (da && Array.isArray(da.eintraege) ? { ...da, eintraege: da.eintraege.map((e) => (e && clean(e.nummer) === nummer ? { ...e, pruefungen: { ...(e.pruefungen || {}), [schluessel]: neu } } : e)) } : gespeichert)); if (laeuft) queryClient.invalidateQueries({ queryKey: ["akten", "raw"], exact: true }); } } catch { /* hors app */ }   // 14-M2 (Audit 30.10) : la coche ÉCRITE va au cache — plus d'invalidation de ["akten"], qui relisait state:akten ET state:dokumentationen en entier à chaque coche ; FEHLER 5 (K4-PRÜFER-CM) : on PATCHE l'entrée dans le cache ACTUEL au lieu de le remplacer par le registre d'avant logEreignis (sinon la coche d'un autre appareil, relue par son écho, disparaît) ; une lecture EN COURS n'est plus annulée mais relancée (elle lit le registre avec la coche, K3-PRÜFER-H) ; sans cache lisible (première lecture), le registre écrit prend sa place (K3-PRÜFER-G) — sans écran ouvert, rien n'est créé
     return neu;
   },
   /** LA CONSOLIDATION, PAR LA PORTE (décision 3 : « la maison, par son
