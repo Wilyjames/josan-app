@@ -53,9 +53,9 @@ export async function edgeFehler(error, data) {
 function ladeKonfig() {
   if (geladen || DEMO || typeof window === "undefined" || !window.storage) return;
   geladen = true;
-  const lesen = async () => {
+  const lesen = async (darf) => {   // 30.10 K1-ABGEMELDET-POLL : `darf` (./sitzungsPoll.js) — sans session, pas de requête
     try {
-      const supabase = await sb();
+      const supabase = await sb(); if (darf && !(await darf(supabase.auth))) return "aus";
       // R3.3 · Perf P2 : `kv_spiegel` vient dans la MÊME lecture — le
       // rapprochement à la lecture suit l'état des copies serveur
       // (quellenRegister.abgleichBeimLesen), sans aller-retour de plus.
@@ -73,7 +73,7 @@ function ladeKonfig() {
     } catch { /* app_config indisponible : on reste sur 'kv' */ }
   };
   // 30.10 K1-ABGEMELDET-POLL (Deploy 22:22Z) : sans session, ni lecture ni minuterie ; 401 ou SIGNED_OUT → arrêt ; SIGNED_IN/TOKEN_REFRESHED → reprise. Connecté : comme avant.
-  try { const poll = sitzungsPoll({ lesen, ms: 5 * 60 * 1000, auth: async () => (await sb()).auth }); poll.abonnieren().then(() => poll.starten()); } catch { /* hors navigateur */ }
+  try { const poll = sitzungsPoll({ lesen, ms: 5 * 60 * 1000 }); poll.starten(); } catch { /* hors navigateur */ }
 }
 
 // ---------------------------------------------------------------------------

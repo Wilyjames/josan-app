@@ -17,58 +17,70 @@
 //  Kein Zwangs-Logout, nichts wird gelöscht : der zuletzt gelesene Stand
 //  bleibt, wie er war.
 //
-//  Ohne Import : `auth` wird gereicht (dynamischer Import, n°98), der Takt
-//  ebenso — ein Banc kann ihn mit Fake-Timern lesen.
+//  Ohne Import : `lesen` reicht den Auth-Client, den es ohnehin holt
+//  (dynamischer Import, n°98), an `darf` ; der Takt wird gereicht — ein Banc
+//  liest ihn mit Fake-Timern.
 // ============================================================
 
 export const POLL_NEUSTART_EREIGNISSE = ["SIGNED_IN", "TOKEN_REFRESHED"];
 
-/** @param lesen  async () => true, wenn die Sitzung tot ist (401) ; sonst egal
- *  @param ms     Takt in Millisekunden
- *  @param auth   async () => supabase.auth (getSession, onAuthStateChange) */
-export function sitzungsPoll({ lesen, ms, auth, takt = (fn, t) => setInterval(fn, t), stopp = (id) => clearInterval(id) }) {
-  let uhr = null; let startet = false; let nochmal = null; let tot = false; let abo = null;
+/** @param lesen  async (darf) => true bei 401, "aus" ohne Sitzung ; `lesen` ruft
+ *                `await darf(client.auth)` mit dem Client, den es ohnehin holt —
+ *                kein zweiter Import, kein Umweg vor der ersten Lesung.
+ *  @param ms     Takt in Millisekunden */
+export function sitzungsPoll({ lesen, ms, takt = (fn, t) => setInterval(fn, t), stopp = (id) => clearInterval(id) }) {
+  let uhr = null; let tot = false; let abo = null;
+  // Der Stand der Sitzung : null = unbekannt, true/false = bekannt (Auth-Ereignisse
+  // setzen ihn, sonst `getSession`). Bekannt-angemeldet : keine Prüfung mehr im Takt.
+  let stand = null;
 
-  const hatSitzung = async () => {
-    try { const a = await auth(); const { data } = await a.getSession(); return !!(data && data.session); }
-    catch { return false; }
-  };
   const halt = () => { if (uhr != null) { stopp(uhr); uhr = null; } };
-  const lauf = async () => { let r = false; try { r = await lesen(); } catch { /* lesen fängt selbst */ } if (r === true) { tot = true; halt(); } };
-  const schlag = async () => {
-    if (!(await hatSitzung())) { halt(); return; }
-    if (uhr == null) return;               // inzwischen gestoppt (401, SIGNED_OUT)
-    await lauf();
-  };
-
-  /** @param sitzung  die Sitzung aus dem Ereignis, falls bekannt (spart getSession im Callback) */
-  const starten = async (sitzung) => {
-    if (uhr != null) return;
-    if (startet) { nochmal = sitzung || nochmal || true; return; }
-    startet = true;
+  const abonnieren = (a) => {
+    if (abo || !a || typeof a.onAuthStateChange !== "function") return;
+    abo = true;
     try {
-      if (!sitzung && !(await hatSitzung())) return;
-      tot = false;
-      uhr = takt(schlag, ms);
-      await lauf();
-    } finally {
-      startet = false;
-      const n = nochmal; nochmal = null;
-      if (n && uhr == null && !tot) starten(n === true ? undefined : n);
-    }
-  };
-
-  const abonnieren = async () => {
-    if (abo) return;
-    try {
-      const a = await auth();
       const r = a.onAuthStateChange((ereignis, s) => {
-        if (ereignis === "SIGNED_OUT" || !s) { halt(); return; }
+        if (ereignis === "SIGNED_OUT" || !s) { stand = false; halt(); return; }
+        stand = true;
         if (POLL_NEUSTART_EREIGNISSE.includes(ereignis) || (ereignis === "INITIAL_SESSION" && !tot)) starten(s);
       });
       abo = (r && r.data && r.data.subscription) || true;
     } catch { /* ohne Ereignisse : der Takt hält trotzdem bei 401 und ohne Sitzung */ }
   };
+  /** Darf jetzt gelesen werden ? Synchron, wenn der Stand bekannt ist. */
+  const darf = (a) => {
+    abonnieren(a);
+    if (stand !== null) return stand;
+    // Client ohne Auth-API (kein `getSession`) : keine Auskunft über die Sitzung → wie bisher, der 401-Stopp gilt weiter.
+    if (!a || typeof a.getSession !== "function") return true;
+    const vorher = stand;
+    return Promise.resolve().then(() => a.getSession()).then(({ data } = {}) => {
+      const r = !!(data && data.session);
+      if (stand === vorher) stand = r;       // ein Ereignis WÄHREND der Prüfung hat Vorrang
+      return stand === true;
+    }, () => false);
+  };
+  const lauf = async () => {
+    let r = false;
+    try { r = await lesen(darf); } catch { /* lesen fängt selbst */ }
+    if (r === true) { tot = true; halt(); } else if (r === "aus") halt();
+  };
+  const schlag = () => {
+    if (uhr == null) return undefined;
+    if (stand === false) { halt(); return undefined; }
+    return lauf();
+  };
 
-  return { starten, halt, abonnieren, laeuft: () => uhr != null };
+  /** Wie bisher : der Takt steht SOFORT, die erste Lesung folgt im selben Zug —
+   *  ohne Sitzung fällt der Takt vor dem ersten Request.
+   *  @param sitzung  die Sitzung aus dem Ereignis, falls bekannt */
+  const starten = (sitzung) => {
+    if (sitzung) stand = true;
+    if (uhr != null) return Promise.resolve();
+    tot = false;
+    uhr = takt(schlag, ms);
+    return Promise.resolve(schlag());
+  };
+
+  return { starten, halt, darf, laeuft: () => uhr != null };
 }
