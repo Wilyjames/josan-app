@@ -6,7 +6,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { notationRepository, NOTATION_KEY } from "./repository.js"; import { useKvLesenErlaubt } from "../../lib/kvLeseRecht.js";   // K4-QUELLE-NOTATION (Meldung Nr. 13) : ohne notation.daten_lesen keine Anfrage
+import { notationRepository } from "./repository.js";   // K4-NOTATION-BAU (30.10.2026, ROT 6531963988 B2) : der Leser fragt IMMER — der Server liefert die ganze Zeile oder die Dispo-Projektion
 
 // 05.09.2026 — décision n°20 de Wilfrid (« Pünktlichkeit : proposition puis
 // décision humaine »). Le repli du hook doit porter le MÊME jeu de clefs que
@@ -16,10 +16,10 @@ import { notationRepository, NOTATION_KEY } from "./repository.js"; import { use
 const LEER = { bewertungEreignisse: [], stellungnahmen: [], notenVorschlaege: [],
   regeln: null, regelnEigen: false };
 
-export function useNotation() { const lesbar = useKvLesenErlaubt(NOTATION_KEY);   // K4-QUELLE-NOTATION : das Recht des Kontos (role_permissions), keine Rollenliste
+export function useNotation() {
   const q = useQuery({
     queryKey: ["notation", "uebersicht"],
-    queryFn: () => notationRepository.uebersicht(), enabled: lesbar,
+    queryFn: () => notationRepository.uebersicht(),
   });
   const daten = q.data || LEER;
 

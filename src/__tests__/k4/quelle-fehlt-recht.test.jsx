@@ -8,11 +8,19 @@
 //  → OfflineLeiste. Ebenso Baustellen-Postfach und die Dokumentation
 //  (Bücher Einsatzleitung, Koordination).
 //
-//  ① material (ohne notation.daten_lesen) : keine Anfrage, kein Band ;
+//  UMGESTELLT K4-NOTATION-BAU · 30.10.2026 nach dem Urteil ROT von
+//  K1-PRÜFER-R (6531963988) : der erste Griff unterdrückte die ANFRAGE und
+//  nahm damit still die Dispo-Projektion weg (B2), und er las das Ganz-Recht
+//  aus EINEM Recht nach dem Namen des Schlüssels statt aus der Lesezeile der
+//  Matrix (B1). Das Soll ist jetzt :
+//  ① material (ohne Menü-Recht) : die Anfrage geht weiter raus, und das Band
+//    nennt die eingeschränkte Sicht — keinen Lesefehler ;
 //  ② eine Rolle MIT dem Recht, die trotzdem eine leere Projektion bekommt
 //    (echter Lesefehler) : das Band bleibt ;
-//  ③ eine Verweigerung wegen Recht (auch fuhrpark/verwaltung) : kein Band.
-//  Die Rechte kommen aus der Tabelle (role_permissions), nie aus einer Liste.
+//  ③ ein fehlendes Ganz-Recht (auch fuhrpark/verwaltung) : kein Lesefehler.
+//  Die Rechte kommen aus der Tabelle (role_permissions), nie aus einer Liste ;
+//  WELCHE Rechte ein Schlüssel kennt, sagt der Spiegel der Lesematrix
+//  (kvLeseRecht.js#STATE_GANZ_RECHTE) — Bank quelle-fehlt-lesematrix.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterAll } from "vitest";
 import { createElement } from "react";
@@ -41,9 +49,15 @@ const ZEILEN = [
   ...["administrator", "geschaeftsfuehrung", "teamleiter", "einsatzleiter"].map((rolle) => ({ rolle, permission: "notation.daten_lesen" })),
   ...["administrator", "geschaeftsfuehrung", "fuhrpark"].map((rolle) => ({ rolle, permission: "fuhrpark.daten_lesen" })),
   ...["administrator", "geschaeftsfuehrung", "verwaltung"].map((rolle) => ({ rolle, permission: "verwaltung.daten_lesen" })),
+  ...["administrator", "geschaeftsfuehrung", "lohn"].map((rolle) => ({ rolle, permission: "schreiben.abschluss" })),
+  ...["administrator", "geschaeftsfuehrung", "lohn", "teamleiter"].map((rolle) => ({ rolle, permission: "schreiben.durchfuehrung" })),
   { rolle: "materialwirtschaft", permission: "ansicht.material" },
 ];
-const KATALOG = ["notation.daten_lesen", "fuhrpark.daten_lesen", "verwaltung.daten_lesen", "ansicht.material"];
+// Die benannten Ausnahmen der Lesezeile gehören in den Katalog (gesät in
+// 20261028030000:251) : erst wenn die Tabelle zu JEDEM Recht der Zeile etwas
+// sagt, ist ein Nein ein gewusstes Nein (kvLeseRecht.js#kvGanzLesbar).
+const KATALOG = ["notation.daten_lesen", "fuhrpark.daten_lesen", "verwaltung.daten_lesen",
+  "schreiben.durchfuehrung", "schreiben.abschluss", "ansicht.material"];
 
 // Der Server : die Projektion ist leer, der Schlüssel trägt Daten → quelle_fehlt.
 const serverLeer = { rpc: async () => ({ data: { value: "{}", version: 3, quelle_fehlt: true }, error: null, status: 200 }) };
@@ -67,16 +81,18 @@ const planRendern = () => renderToStaticMarkup(createElement(PlanLeser));
 const band = () => renderToStaticMarkup(createElement(OfflineLeiste));
 const notationAnfragen = () => ANFRAGEN.filter((k) => Array.isArray(k) && k[0] === "notation").length + spion.mock.calls.length;
 
-describe("① material : keine Anfrage auf state:notation, kein Band", () => {
-  it("useNotation (PlanEdit) fragt nicht", () => {
+describe("① material : die Anfrage geht raus, das Band nennt die eingeschränkte Sicht", () => {
+  it("useNotation (PlanEdit) fragt — der Server liefert die Dispo-Projektion (ROT 6531963988 B2)", () => {
     als("material");
     planRendern();
-    expect(notationAnfragen()).toBe(0);
+    expect(notationAnfragen()).toBeGreaterThan(0);
   });
-  it("selbst wenn eine Projektion « Quelle fehlt » sagte : das Band schweigt", async () => {
+  it("eine LEERE Projektion ist kein Lesefehler, sondern eine eingeschränkte Sicht", async () => {
     als("material");
     await eigenLesen(serverLeer, "state:notation");
-    expect(band()).not.toContain("Quelle fehlt");
+    const html = band();
+    expect(html).not.toContain("Quelle fehlt");
+    expect(html).toContain("Eingeschränkte Sicht");
   });
 });
 
@@ -96,10 +112,12 @@ describe("② eine Rolle MIT Recht : liest, und ein echter Lesefehler zeigt das 
 });
 
 describe("③ eine Verweigerung wegen Recht ist kein « Quelle fehlt »", () => {
-  it("material · state:fuhrpark ohne fuhrpark.daten_lesen : kein Band", async () => {
+  it("material · state:fuhrpark ohne Ganz-Recht : kein Lesefehler", async () => {
     als("material");
     await eigenLesen(serverLeer, "state:fuhrpark");
-    expect(band()).not.toContain("Quelle fehlt");
+    const html = band();
+    expect(html).not.toContain("Quelle fehlt");
+    expect(html).toContain("Eingeschränkte Sicht");
   });
   it("ein 403/42501 wirft und meldet nichts", async () => {
     als("teamleiter");
@@ -113,16 +131,16 @@ describe("③ eine Verweigerung wegen Recht ist kein « Quelle fehlt »", () => 
   });
 });
 
-describe("④ jeder Leser von state:notation außerhalb des Moduls fragt das Recht", () => {
+describe("④ kein Leser von state:notation wird mehr unterdrückt (ROT 6531963988 B1/B2)", () => {
   const lies = (p) => readFileSync(fileURLToPath(new URL("../../" + p, import.meta.url)), "utf8");
-  it("Baustellen-Postfach : die Abfrage hängt am Recht", () => {
+  it("Baustellen-Postfach : die Abfrage hängt an keinem Recht", () => {
     const s = lies("modules/dateien/components/BaustellenPostfach.jsx");
-    expect(s).toMatch(/queryKey: \["notation", "raw"\][^\n]*enabled: notationLesbar/);
-    expect(s).toMatch(/const notationLesbar = useKvLesenErlaubt\(NOTATION_KEY\)/);
+    expect(s).toMatch(/queryKey: \["notation", "raw"\]/);
+    expect(s).not.toMatch(/queryKey: \["notation", "raw"\][^\n]*enabled:/);
   });
-  it("Dokumentation : Einsatzleitung und Koordination lesen notation nur mit Recht", () => {
+  it("Dokumentation : Einsatzleitung und Koordination lesen notation ohne Riegel", () => {
     const s = lies("modules/dokumentation/repository.js");
-    expect((s.match(/sGet\(NOTATION_KEY/g) || []).length).toBe(2);
-    expect((s.match(/kvLesenErlaubt\(NOTATION_KEY\) \? sGet\(NOTATION_KEY, \{\}\) : \{\}/g) || []).length).toBe(2);
+    expect((s.match(/sGet\(NOTATION_KEY, \{\}\)/g) || []).length).toBe(2);
+    expect(s).not.toMatch(/kvLesenErlaubt\(NOTATION_KEY\)/);
   });
 });
