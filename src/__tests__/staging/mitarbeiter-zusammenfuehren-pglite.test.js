@@ -99,7 +99,7 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(await fingerabdruck()).toEqual(vorher);
     expect(r.exit).toBe(0);
     expect(r.geschrieben).toBe(false);
-    expect(r.paare[0].zeilen).toBe(11);
+    expect(r.paare[0].zeilen).toBe(10);
     expect(r.paare[0].spalten["public.bank_nur_katalog.wer"]).toBe(2);
     expect(r.paare[0].spalten["public.profiles.mitarbeiter_uuid"]).toBeUndefined();
   });
@@ -118,7 +118,7 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     // Urlaub : 12-01 umgehängt, 12-02 kollidiert und bleibt am Duplikat (nichts gelöscht).
     expect(await amDup("public.urlaub_buchungen")).toBe(1);
     expect(await amAktiv("public.urlaub_buchungen")).toBe(2);
-    expect(r.ergebnis.umgehaengt).toBe(10);
+    expect(r.ergebnis.umgehaengt).toBe(9);
     expect(r.ergebnis.konflikte).toBe(1);
     // Sicherung : genau eine neue Zeile, sie trägt die Zeilen VOR der Änderung.
     expect(await n(`select count(*)::int n from public.sicherungen`)).toBe(sVorher + 1);
@@ -152,6 +152,8 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     const vorher = await fingerabdruck();
     const r = await lauf({ paare: [[AKTIV2, BEIDE_AKTIV], [DUP, AKTIV]], ja: true });
     expect(r.exit).toBe(3);
+    // Ein Duplikat in zwei Paaren (zwei mögliche Ziele) : ebenfalls unklar.
+    expect((await lauf({ paare: [[DUP, AKTIV], [DUP, AKTIV2]], ja: true })).exit).toBe(3);
     expect(await fingerabdruck()).toEqual(vorher);
   });
 
@@ -165,7 +167,7 @@ describe("K3-DUPLIKATE · scripts/staging/mitarbeiter-zusammenfuehren.mjs", () =
     expect(paareLesen(JSON.stringify([[DUP, AKTIV]]))).toEqual([[DUP, AKTIV]]);
     expect(() => paareLesen("abc def")).toThrow();
     expect(() => paareLesen(`${DUP} ${DUP}`)).toThrow();
-    expect(() => paareLesen(`${DUP} ${AKTIV}\n${DUP} ${AKTIV2}`)).toThrow();
+    expect(() => paareLesen(`${DUP} ${AKTIV}\n${AKTIV} ${DUP}`)).toThrow();
   });
 
   it("⑥ CLI : Prod ohne --prod → 2, fremde Ref → 2, kein Token → 1 — ohne Netz", () => {
