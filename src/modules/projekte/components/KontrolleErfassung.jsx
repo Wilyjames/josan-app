@@ -89,7 +89,7 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
         toast(n ? `${tt("Erfassung gespeichert")} · ${tt("Nichtkonformitäten-Register nachgeführt")}` : tt("Erfassung gespeichert"));
         if (nk && nk.ohneRecht.length) toast(tt("Mängel mit Frist bleiben auf dem Bogen: das Recht für das Nichtkonformitäten-Register fehlt."), "warn");
       }
-    } catch (err) {
+    } catch {
       setFehler(tt("Speichern fehlgeschlagen."));
     } finally { setLaeuft(false); }
   };
