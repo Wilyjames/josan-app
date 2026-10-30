@@ -23,7 +23,7 @@ export default function AnfrageZuordnen({ fp = {}, anfrage = null, akteur = "", 
       toast && toast("✓ " + tt("Fahrzeug zugeordnet — der Mitarbeiter wurde benachrichtigt")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  return (<span className="kf-lt-akt no-print" data-anker="fuhrpark-anfrage-zuordnen" data-id={anfrage.id}>
+  return (<span className="kf-lt-akt no-print" data-testid="fuhrpark-anfrage-zuordnen" data-id={anfrage.id}>
     <JosanWahl className="inp" aria-label={tt("Fahrzeug")} value={fzId} onChange={(e) => setFzId(e.target.value)}>
       <option value="">{tt("Fahrzeug wählen")}</option>
       {fahrzeuge.map((f) => <option key={f.id} value={f.id}>{f.kennzeichen}{f.name ? " · " + f.name : ""}</option>)}
