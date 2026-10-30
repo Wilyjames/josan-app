@@ -79,6 +79,25 @@ describe("05-M3 · plan:index liest nur die Differenz", () => {
     expect(r.gelesen).toEqual([tagVon(5)]);
   });
 
+  it("⑥ readWeek wirft : der Index-Stand rückt nicht vor, der nächste Lauf liest die neue Woche wieder", async () => {
+    let d = { weeks: range(0, 3).map((i) => woche(i)) };
+    const indexStand = { current: range(0, 3).map(tagVon) };
+    let wirft = true; const gelesen = [];
+    const planungRepository = { listWeeks: async () => range(0, 4).map(tagVon),
+      readWeek: async (t) => { gelesen.push(t); if (wirft) throw new Error("Netz"); return woche(Number(t.slice(1)), 1); } };
+    const deps = { tout: false, keys: new Set(["plan:index"]), indexStand, planungRepository, inBloecken, inTipparbeit: () => false,
+      planBasisUebernehmen: () => {}, indexDifferenz, indexMischen, wochenBehalten, verankerRef: { current: null }, setWi: () => {},
+      wocheNeuVerankern: (a, b, i) => i, setData: (fn) => { d = fn(d); } };
+    const n = Object.keys(deps);
+    const lauf = () => new Function(...n, `"use strict"; return (async () => { ${BLOC} })();`)(...n.map((k) => deps[k]));
+    await expect(lauf()).rejects.toThrow("Netz");
+    expect(indexStand.current.length, "Stand nicht vorgerückt").toBe(3);
+    wirft = false;
+    await lauf();
+    expect(gelesen).toEqual([tagVon(3), tagVon(3)]);
+    expect(d.weeks.length).toBe(4);
+  });
+
   it("⑤ indexDifferenz ohne bekannten Index : null (alles wie vorher)", () => {
     expect(indexDifferenz(null, ["a"])).toBeNull();
     expect(indexDifferenz(["a", "b"], ["b", "c"])).toEqual({ neu: ["c"], weg: ["a"] });
