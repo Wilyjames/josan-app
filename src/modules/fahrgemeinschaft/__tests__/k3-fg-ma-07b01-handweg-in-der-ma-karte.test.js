@@ -42,6 +42,14 @@ describe("07-B-01 ① · der Handweg läutet die Glocke", () => {
     expect((await glocken("ma-f")).length).toBe(1);
   });
 
+  it("ein, aus, WIEDER ein: das zweite « ein » läutet neu (K3-PRÜFER-H, Hinweis 3)", async () => {
+    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: "ma-m", name: "Mia Muster" }, "EL");
+    await fahrgemeinschaftRepository.aussteigen("F-1", "ma-m", "EL");
+    await fahrgemeinschaftRepository.einsteigen("F-1", { maId: "ma-m", name: "Mia Muster" }, "EL");
+    const ein = (await glocken("ma-m")).filter((n) => /du fährst mit$/.test(n.titel));
+    expect(ein.length, "zwei « ein »-Glocken, nicht eine wiederverwendete").toBe(2);
+  });
+
   it("ohne maId (nur Name) keine Glocke an niemanden erfunden — der Fahrer erfährt es trotzdem", async () => {
     await fahrgemeinschaftRepository.einsteigen("F-1", { maId: null, name: "Gast Muster" }, "EL");
     expect((await glocken("ma-f")).length).toBe(1);
