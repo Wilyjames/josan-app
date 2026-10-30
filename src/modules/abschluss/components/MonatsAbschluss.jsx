@@ -238,7 +238,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(false);
   };
 
-  const lese = leseZustand([q]); const lf = useLeseFehler(ABSCHLUSS_KEY); if (lese.zustand === "fehler" || lf) return <section className="sec"><LeseFehlerHinweis fehler className="hint" onErneut={() => Promise.all([quelleNeuLaden(ABSCHLUSS_KEY), lese.erneut()])} text={tt("Abschluss-Stand nicht lesbar — ob der Monat offen oder geschlossen ist, ist unbekannt.")} /></section>; if (laedt) return <section className="sec"><div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div></section>; // W1-j (17-M5): Lesefehler ist kein offener Monat, beim Laden Skelett statt nichts
+  const lese = leseZustand([q]); const lf = useLeseFehler(ABSCHLUSS_KEY); if (lese.zustand === "fehler" || lf) return <section className="sec"><div className="sec-b"><LeseFehlerHinweis fehler className="hint" onErneut={() => Promise.all([quelleNeuLaden(ABSCHLUSS_KEY), lese.erneut()])} text={tt("Abschluss-Stand nicht lesbar — ob der Monat offen oder geschlossen ist, ist unbekannt.")} /></div></section>; if (laedt) return <section className="sec"><div className="sec-b"><div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div></div></section>; // W1-j (17-M5): Lesefehler ist kein offener Monat, beim Laden Skelett statt nichts
 
   return (
     <section className="sec">
