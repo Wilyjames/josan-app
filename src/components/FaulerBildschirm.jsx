@@ -23,7 +23,7 @@ import { tt } from "../i18n.js";
 import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS, modulGeliefert } from "../lib/chunkFehler.js";
 import { nachDerEingabe } from "../lib/updateOhneKlick.js";
 // S88 — la saisie en cours passe avant le rechargement automatique.
-import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
+import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js"; import LadeWache from "./LadeWache.jsx"; import { ladeMitNachladen } from "../lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15)
 
 const MARKE = "diag:neuladen";
 
@@ -150,24 +150,24 @@ export function faul(lade) {
   // au montage de chaque instance : une saisie en cours n'est jamais remontée.
   let fertig = null;
   // R3.4 (U6) : un module livré vide devient une erreur de chunk périmé.
-  const L = React.lazy(() => Promise.resolve().then(lade).then(modulGeliefert));
+  const nachladen = () => ladeMitNachladen(lade, { importieren: (u) => import(/* @vite-ignore */ u) }); const L = React.lazy(() => Promise.resolve().then(nachladen).then(modulGeliefert));   // K4-MA-SPINNER (Hotfix 15) : Chunk-Fehler (404 nach Deploy, alter SW) → EINMAL mit Cache-Bust nachladen, sonst Fehlertext der Grenze ; ein Chunk ohne Antwort → LadeWache
   const F = (props) => {
     const [direkt] = React.useState(() => fertig);
     return (
     <Grenze>{direkt ? React.createElement(direkt, props) : (
-      <React.Suspense fallback={
+      <React.Suspense fallback={<LadeWache kompakt>
         <div className="skel-karte skel-lade" aria-busy="true">
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />
           <div className="skel skel-z kurz" />
           <span className="fns">{tt("Wird geladen …")}</span>
-        </div>}>
+        </div></LadeWache>}>
         <L {...props} />
       </React.Suspense>)}
     </Grenze>
     );
   };
-  F.vorladen = () => Promise.resolve().then(lade).then(modulGeliefert)
+  F.vorladen = () => nachladen().then(modulGeliefert)
     .then((m) => { fertig = m.default; return m; });
   return F;
 }
