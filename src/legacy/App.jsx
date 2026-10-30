@@ -93,7 +93,7 @@ import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitTe
 // 28.09.2026 · UPDATE 14, n°461 — les deux clefs qui ne portent aucune saisie.
 import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
-import { schreibFile } from "../lib/schreibfile.js"; import { antwortUmbasieren, serverWocheUebernehmen } from "../lib/planAntwortUebernehmen.js";
+import { schreibFile } from "../lib/schreibfile.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
@@ -2372,7 +2372,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       //    dans la file est REBASÉE sur la réponse (fusion à trois voies) et
       //    replanifiée — ni elle ni le collègue ne se perdent (planAntwortUebernehmen.js).
       // ② Ce que la fusion n'a PAS tranché va à l'écran, jamais au hasard.
-      const kl=r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null;const ku=(u&&u.konflikte)||[];setPlanKonflikte(ku.length?{tag,liste:[...((kl&&kl.liste)||[]),...ku]}:kl);   // K07.1 : les conflits du rebasage aussi (W2 ②)
+      const kl=r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null;const ko=umbasierteKonflikte(tag,(kl&&kl.liste)||[]);setPlanKonflikte(ko.length?{tag,liste:ko}:null);   // K07.1 : les conflits du rebasage restent ouverts jusqu'au choix (W2 ②)
       planHinweiseMelden(r&&r.hinweise,tag,toast);return r;},
     // S10, confirmation du 05.09 au soir : `schreiben` passe par le RÉSEAU, et
     // une requête lancée pendant `pagehide` meurt avec la page. Le NOTAIRE, lui,
@@ -12179,7 +12179,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         if(r&&r.woche)updateWeek(weekTag,w=>{Object.assign(w,r.woche);});
         setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
-      onSchliessen={()=>setPlanKonflikte&&setPlanKonflikte(null)}/></div>}
+      onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}/></div>}
     {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
     {/* 01.10.2026 · LE GARDE-FOU QUI CACHAIT LE MANQUE (mesuré par l'agent L3).
         `lnState||{}` transformait « le flux classique n'a pas été lu » en « lu,

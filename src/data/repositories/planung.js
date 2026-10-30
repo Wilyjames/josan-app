@@ -962,7 +962,7 @@ const _planungRepositoryRoh = {
       let geschrieben;
       try { geschrieben = await wocheSchreiben(tag, f.ergebnis, server); }   // R34 · R1′ : le droit contre la MÊME semaine que la fusion
       catch (e) { basisZurueck(tag, basis); throw e; }
-      _konflikte.set(tag, f.konflikte);
+      _konflikte.set(tag, umbasierteKonflikte(tag, f.konflikte));   // K07.1 : les conflits du rebasage restent ouverts
       // LA TRACE, seulement quand il s'est VRAIMENT passé quelque chose entre
       // deux personnes : une semaine enregistrée sans que le serveur ait bougé
       // ne raconte rien (le journal se remplirait toutes les 400 ms de frappe).
@@ -985,7 +985,7 @@ const _planungRepositoryRoh = {
    *  quand aucune fusion n'a eu lieu, `[]` quand il n'y en avait aucun. La
    *  différence compte : « pas encore mesuré » n'est pas « aucun ». */
   offeneKonflikte(tag) {
-    return _konflikte.has(tag) ? _konflikte.get(tag) : null;
+    return _konflikte.has(tag) ? umbasierteKonflikte(tag, _konflikte.get(tag)) : null;
   },
 
   // ------------------------------------------------------------
@@ -995,14 +995,14 @@ const _planungRepositoryRoh = {
   //  pas. `grund` est inscrit au journal tel qu'il vient de l'écran.
   // ------------------------------------------------------------
   async planKonfliktWahlSetzen(tag, pfad, wahl, grund) {
-    const offen = _konflikte.get(tag) || [];
+    const offen = umbasierteKonflikte(tag, _konflikte.get(tag) || []);   // K07.1
     // L'ADRESSE STABLE D'UN CONFLIT, C'EST SON CHEMIN : deux réponses au même
     // conflit ne peuvent pas s'empiler, la seconde ne le trouve plus.
     const wo = offen.findIndex((x) => x && x.pfad === pfad);
     // Un conflit qu'on ne connaît pas ne se tranche pas à l'aveugle — et le
     // second clic sur le même bouton retrouve exactement ce refus-là.
     if (wo < 0) return { gesetzt: false, grund: "unbekannter Pfad" };
-    const k = offen[wo];
+    const k = offen[wo]; umbasierterKonfliktErledigt(tag, pfad);
     const bleibt = offen.filter((x) => x && x.pfad !== pfad);
     if (wahl !== "meins") {
       _konflikte.set(tag, bleibt);
@@ -1372,3 +1372,4 @@ export async function rejeuInDieTabellen(key, json) {
   return true;
 }
 aufRejeu(rejeuInDieTabellen);
+import { umbasierteKonflikte, umbasierterKonfliktErledigt } from "../../lib/planAntwortUebernehmen.js";   // K07.1 — import en bas : les lignes du haut sont citées par numéro

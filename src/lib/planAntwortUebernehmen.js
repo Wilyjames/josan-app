@@ -29,16 +29,51 @@ export function antwortUmbasieren(tag, gesendet, serverWoche, file) {
   if (!serverWoche || !offen || offen === gesendet) return { woche: serverWoche, ersetzt: gesendet, konflikte: [] };
   const f = planZusammenfuehren(gesendet, offen, serverWoche);
   file.plane(tag, f.ergebnis);
+  merken(tag, f.konflikte || []);
   // K3-Prüfer (#36 6526145987) : un même champ changé des deux côtés, la
   // fusion garde le serveur (`werteFusion`) — le conflit REMONTE à l'écran
   // (W2 ②), jamais tranché en silence.
   return { woche: f.ergebnis, ersetzt: offen, konflikte: f.konflikte || [] };
 }
+//  LES CONFLITS DU REBASAGE RESTENT OUVERTS JUSQU'AU CHOIX (K1-Prüfer, #43
+//  6527375865). L'écriture qui suit le rebasage ne voit plus de conflit (la
+//  semaine replanifiée porte déjà la valeur du serveur) : sans mémoire, le
+//  panneau se refermait et le dépôt ne connaissait pas le chemin (« unbekannter
+//  Pfad » au clic). Ils vivent donc ICI, par semaine, jusqu'à ce que
+//  l'utilisateur tranche (`umbasierterKonfliktErledigt`) ou ferme le panneau
+//  (`umbasierteKonflikteVerwerfen`) ; le dépôt (`planung.js`) et l'écran les
+//  lisent par `umbasierteKonflikte`.
+const _umbasiert = new Map();   // tag → Map(pfad → conflit)
+function merken(tag, liste) {
+  if (!liste.length) return;
+  const m = _umbasiert.get(tag) || new Map();
+  for (const k of liste) if (k && k.pfad != null) m.set(k.pfad, k);
+  _umbasiert.set(tag, m);
+}
+/** `liste` (les conflits d'une fusion), complétée des conflits du rebasage
+ *  encore ouverts pour ce tag — un même chemin n'y figure qu'une fois. */
+export function umbasierteKonflikte(tag, liste = []) {
+  const m = _umbasiert.get(tag);
+  if (!m || !m.size) return liste;
+  const da = new Set(liste.map((x) => x && x.pfad));
+  return liste.concat([...m.values()].filter((k) => !da.has(k.pfad)));
+}
+export function umbasierterKonfliktErledigt(tag, pfad) {
+  const m = _umbasiert.get(tag);
+  if (m) m.delete(pfad);
+}
+export function umbasierteKonflikteVerwerfen(tag) { _umbasiert.delete(tag); }
+
 //  FENÊTRE RESTANTE, nommée (K3-Prüfer, même revue) : `updateWeek` planifie
 //  DANS un updater de `setData`, que React exécute au rendu. Si la réponse
 //  arrive pendant qu'un tel updater attend encore, `offenerWert` ne le voit
 //  pas ; il planifiera ensuite une semaine sans le collègue. Quelques
 //  millisecondes contre les centaines d'une écriture — non fermée ici.
+//  ET L'ÉCRAN NE SE « RÉPARE » PLUS PAR LA RÉPONSE (K1-Prüfer, N2) : si un
+//  autre chemin remplace l'objet semaine pendant une écriture (l'écho temps
+//  réel quand l'écriture dépasse la fenêtre `kuerzlichGeschrieben` de
+//  1600 ms, un rechargement complet), `r.woche` ne revient plus à l'écran ;
+//  la semaine montrée vient alors elle-même du serveur. Rare, non fermé ici.
 
 /** L'écran prend `woche` seulement s'il montre encore `ersetzt` ; sinon il
  *  garde ce qu'il montre (une saisie plus récente, déjà dans la file). */

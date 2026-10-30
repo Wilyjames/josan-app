@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 import { schreibFile } from "../lib/schreibfile.js";
 import { emptyBlock } from "../lib/woche.js";
 import { planZusammenfuehren } from "../lib/planMerge.js";
-import { antwortUmbasieren, serverWocheUebernehmen } from "../lib/planAntwortUebernehmen.js";
+import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierterKonfliktErledigt, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
 
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const TAG = "02.11-08.11.26";
@@ -35,7 +35,8 @@ function kette({ verzoegerung = 40, dauer = 100 } = {}) {
   let server = kopie(d.weeks[0]);
   let basis = kopie(server);
   let file = null;
-  const konflikte = [];   // was App.jsx an `setPlanKonflikte` gibt
+  umbasierteKonflikteVerwerfen(TAG);
+  let panel = [];   // was App.jsx nach JEDER Antwort an `setPlanKonflikte` gibt (ersetzt, nicht angehängt)
   file = schreibFile({
     verzoegerung,
     schreiben: async (tag, w) => {
@@ -45,7 +46,7 @@ function kette({ verzoegerung = 40, dauer = 100 } = {}) {
       basis = kopie(server);
       const u = antwortUmbasieren(tag, w, kopie(server), file);
       d = serverWocheUebernehmen(d, tag, u.ersetzt, u.woche);
-      konflikte.push(...f.konflikte, ...u.konflikte);
+      panel = umbasierteKonflikte(tag, f.konflikte);
     },
   });
   const eingabe = (tagIdx, feld, wert) => {
@@ -56,7 +57,7 @@ function kette({ verzoegerung = 40, dauer = 100 } = {}) {
   };
   const kollege = (tagIdx, feld, wert) => { server = kopie(server); server.blocks[0].days[tagIdx][feld] = wert; };
   const lies = (w, tagIdx, feld) => w.blocks[0].days[tagIdx][feld];
-  return { eingabe, kollege, file, konflikte, schirm: () => d.weeks[0], server: () => server, lies };
+  return { eingabe, kollege, file, panel: () => panel, schirm: () => d.weeks[0], server: () => server, lies };
 }
 
 describe("K07.1 · schnell getippte Kasten-Felder gehen nicht verloren", () => {
@@ -99,7 +100,7 @@ describe("K07.1 · schnell getippte Kasten-Felder gehen nicht verloren", () => {
         .toEqual(["TEST-COCKPIT EIGEN-1", "TEST-COCKPIT EIGEN-2", "TEST-COCKPIT EIGEN-3"]);
       expect(k.lies(w, 2, "tp")).toBe("TEST-COCKPIT KOLLEGE");
     }
-    expect(k.konflikte).toEqual([]);
+    expect(k.panel()).toEqual([]);
   });
   it("ändern Kollege und Einsatzleitung während der Speicherung DASSELBE Feld, kommt der Konflikt auf den Schirm (W2 ②, K3-Prüfer)", async () => {
     const k = kette();
@@ -109,10 +110,41 @@ describe("K07.1 · schnell getippte Kasten-Felder gehen nicht verloren", () => {
     await warte(10);
     k.eingabe(0, "tp", "TEST-COCKPIT EIGEN-TP");       // … wartet hier bei mir
     await k.file.fertig(TAG);
-    const tp = k.konflikte.filter((x) => /tp/.test(JSON.stringify(x.pfad)));
-    expect(tp.length).toBeGreaterThan(0);
+    // Die Folgespeicherung der umbasierten Woche meldet selbst keinen Konflikt mehr:
+    // das Panel ist trotzdem noch offen (K1-Prüfer, #43 6527375865) …
+    const tp = k.panel().filter((x) => /tp/.test(JSON.stringify(x.pfad)));
+    expect(tp.length).toBe(1);
     expect(JSON.stringify(tp[0])).toContain("TEST-COCKPIT EIGEN-TP");
     expect(JSON.stringify(tp[0])).toContain("TEST-COCKPIT KOLLEGE");
+    // … und das Repository kennt den Pfad (dieselbe Vereinigung wie planung.js:998)
+    expect(umbasierteKonflikte(TAG, []).map((x) => x.pfad)).toContain(tp[0].pfad);
+    // „meins“ oder „server“ erledigt ihn, Schließen verwirft alle
+    umbasierterKonfliktErledigt(TAG, tp[0].pfad);
+    expect(umbasierteKonflikte(TAG, [])).toEqual([]);
+  });
+  it("Kollege schreibt, EINE Eingabe wartet, danach keine weitere: beide bleiben (K1-Prüfer N1)", async () => {
+    const k = kette();
+    k.eingabe(0, "kunde", "TEST-COCKPIT EIGEN-1");    // Speicherung 40–140 ms
+    await warte(50);
+    k.kollege(2, "tp", "TEST-COCKPIT KOLLEGE");
+    await warte(10);
+    k.eingabe(0, "anr", "TEST-COCKPIT EIGEN-2");       // wartet, danach Ruhe
+    await k.file.fertig(TAG);
+    for (const w of [k.schirm(), k.server()]) {
+      expect([k.lies(w, 0, "kunde"), k.lies(w, 0, "anr"), k.lies(w, 2, "tp")])
+        .toEqual(["TEST-COCKPIT EIGEN-1", "TEST-COCKPIT EIGEN-2", "TEST-COCKPIT KOLLEGE"]);
+    }
+    expect(k.panel()).toEqual([]);
+  });
+  it("Schließen des Panels verwirft die offenen Konflikte des Umbasierens", () => {
+    umbasierteKonflikteVerwerfen(TAG);
+    const basis = leereWoche();
+    const offen = kopie(basis); offen.blocks[0].days[0].tp = "A";
+    const antwort = kopie(basis); antwort.blocks[0].days[0].tp = "B";
+    antwortUmbasieren(TAG, basis, antwort, { offenerWert: () => offen, plane: () => {} });
+    expect(umbasierteKonflikte(TAG, []).length).toBe(1);
+    umbasierteKonflikteVerwerfen(TAG);
+    expect(umbasierteKonflikte(TAG, [])).toEqual([]);
   });
 });
 
@@ -153,7 +185,13 @@ describe("K07.1 · der Wochenplan benutzt die Helfer", () => {
     expect(i).toBeGreaterThan(0);
     const fenster = src.slice(i, i + 1400);
     expect(fenster).toContain("const u=r&&r.woche?antwortUmbasieren(tag,w,r.woche,saveT.current):null;if(u)setData(d=>serverWocheUebernehmen(d,tag,u.ersetzt,u.woche));");
-    expect(fenster).toContain("const ku=(u&&u.konflikte)||[];setPlanKonflikte(ku.length?{tag,liste:[...((kl&&kl.liste)||[]),...ku]}:kl);");
+    expect(fenster).toContain("const ko=umbasierteKonflikte(tag,(kl&&kl.liste)||[]);setPlanKonflikte(ko.length?{tag,liste:ko}:null);");
+    expect(src).toContain("onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}");
+    const repo = readFileSync(new URL("../data/repositories/planung.js", import.meta.url), "utf8");
+    expect(repo).toContain("_konflikte.set(tag, umbasierteKonflikte(tag, f.konflikte));");
+    expect(repo).toContain("const offen = umbasierteKonflikte(tag, _konflikte.get(tag) || []);");
+    expect(repo).toContain("const k = offen[wo]; umbasierterKonfliktErledigt(tag, pfad);");
+    expect(repo).toContain("return _konflikte.has(tag) ? umbasierteKonflikte(tag, _konflikte.get(tag)) : null;");
     expect(fenster).not.toMatch(/weeks\[i\]=r\.woche/);
   });
 });
