@@ -11,9 +11,9 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
-import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, papierkorbZeile, PAPIERKORB_GRUND as GRUND } from "../logic.js";
+import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, PAPIERKORB_GRUND as GRUND } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
 import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
-import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, PAPIERKORB_QK } from "../repository.js";
+import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, papierkorbEndgueltigLoeschen, papierkorbEndgueltigVerlaufNachziehen, PAPIERKORB_QK } from "../repository.js";
 
 // 3.5.5 (EXT-21) : les phrases des refus du serveur (GRUND) vivent dans
 // logic.js (PAPIERKORB_GRUND) — un composant n'exporte que des composants
@@ -25,9 +25,12 @@ import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehe
 
 const wannText = (iso) => (iso ? berlinZeit(iso) : "—");
 
-export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen = papierkorbLesen, wiederherstellen = papierkorbWiederherstellen }) {
+export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen = papierkorbLesen, wiederherstellen = papierkorbWiederherstellen, endgueltig = papierkorbEndgueltigLoeschen, fragen = frage }) {
   const darfLesen = darfPapierkorbLesen(drole);
   const darfZurueck = darfPapierkorbWiederherstellen(drole);
+  // QCM K12.8b (Inhaber 30.10.2026) : « bouton « Supprimer définitivement »
+  // réservé à l'administrateur ». Spiegel der Porte `papierkorb_leeren`.
+  const darfEndgueltig = darfPapierkorbEndgueltigLoeschen(drole);
   const qc = useQueryClient();
   const q = useQuery({ queryKey: PAPIERKORB_QK, queryFn: lesen, enabled: darfLesen });
   const [laeuft, setLaeuft] = useState(null);
@@ -53,10 +56,55 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
     } finally { setLaeuft(null); }
   }
 
+  // ============================================================
+  //  QCM K12.8b — DIE ENDGÜLTIGE LÖSCHUNG, EINE ZEILE, MIT DEM WORT.
+  //
+  //  Sie ist nicht rückgängig zu machen: die Zeile verlässt den Papierkorb
+  //  und wandert NICHT in die Sicherung der täglichen Purge (die gilt der
+  //  Frist, nicht dem Griff — `papierkorb_leeren` löscht, Migration
+  //  20261030270000). Darum verlangt die Box das getippte Wort LÖSCHEN und
+  //  nicht nur einen Druck: `frage({ wort })` ist für genau diesen Fall
+  //  gebaut (lib/frage.js: « taper « LÖSCHEN » est un acte volontaire,
+  //  toucher un bouton ne l'est pas toujours »).
+  //
+  //  Das Urteil fällt am Server. Der Knopf ist der Spiegel — er erspart dem
+  //  Administrator den Weg zu einem Refus, er ERSETZT ihn nicht.
+  // ============================================================
+  async function endgueltigLoeschen(z) {
+    const ja = await fragen({
+      titel: tt("Endgültig löschen?"),
+      gefahr: true,
+      text: z.was,
+      details: tt("Dieser Eintrag verlässt den Papierkorb sofort und für immer. Er kommt nicht in die Sicherung der täglichen Purge — die gilt nur für Einträge, die 30 Tage alt geworden sind. Es gibt keinen Weg zurück."),
+      wort: "LÖSCHEN",
+      okLabel: tt("Endgültig löschen"),
+    });
+    if (!ja) return;
+    setLaeuft(z.id);
+    try {
+      const roh = (q.data || []).find((x) => x.id === z.id);
+      const r = await endgueltig(z.id);
+      if (r && r.ok) {
+        toast(tt("Endgültig gelöscht") + `: ${z.was}`);
+        try { await papierkorbEndgueltigVerlaufNachziehen(roh, z.was); } catch { /* journal */ }
+      } else {
+        // `papierkorb_leeren` gibt `found` zurück: false heißt, die Zeile war
+        // schon fort (ein zweiter Klick, ein anderer Posten, die Purge).
+        toast(tt("Der Eintrag war schon fort — nichts gelöscht."), "err");
+      }
+      await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
+    } catch (e) {
+      toast(String((e && e.message) || e), "err");
+    } finally { setLaeuft(null); }
+  }
+
   return (
     <section className="card" data-testid="papierkorb">
       <h3>🗑 {tt("Papierkorb")}</h3>
-      <p className="muted">{tt("Gelöschte Einträge liegen hier zuerst. Endgültig entfernt werden sie nach 30 Tagen oder ausdrücklich durch den Administrator.")}</p>
+      {/* QCM K12.8b : der Satz sagt jetzt auch, dass die Frist-Purge täglich
+          läuft und eine Sicherung schreibt — und dass der ausdrückliche Griff
+          des Administrators das NICHT tut. Beides gehört zur Zusage. */}
+      <p className="muted">{tt("Gelöschte Einträge liegen hier zuerst. Nach 30 Tagen holt sie ein täglicher Lauf heraus und legt sie vorher in eine Sicherung. Der Administrator kann einen Eintrag ausdrücklich endgültig löschen — dieser Griff schreibt keine Sicherung.")}</p>
       {fehler && <div className="hint orange" role="status" data-testid="papierkorb-fehler">{fehler}</div>}
       {zeilen === null ? <div className="muted">{tt("Lädt …")}</div>
         : zeilen.length === 0 ? <div className="muted" data-testid="papierkorb-leer">{tt("Der Papierkorb ist leer.")}</div>
@@ -76,6 +124,12 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
                     : darfZurueck && (
                       <button type="button" className="btn-ghost sm" data-testid="papierkorb-wiederherstellen"
                         disabled={laeuft === z.id} onClick={() => zurueck(z)}>↩ {tt("Wiederherstellen")}</button>)}
+                  {/* QCM K12.8b : auch neben einer schon wiederhergestellten
+                      Zeile — sie liegt weiter im Papierkorb und zählt für die
+                      Frist. Nur der Administrator sieht den Knopf. */}
+                  {darfEndgueltig && (
+                    <button type="button" className="btn-danger sm" data-testid="papierkorb-endgueltig"
+                      disabled={laeuft === z.id} onClick={() => endgueltigLoeschen(z)}>🗑 {tt("Endgültig löschen")}</button>)}
                 </td>
               </tr>))}
           </tbody></table>)}

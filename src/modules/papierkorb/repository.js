@@ -44,3 +44,41 @@ export async function papierkorbVerlaufNachziehen(roh, was) {
     ref: roh.id, vorher: "im Papierkorb", nachher: "wiederhergestellt" + (was ? `: ${was}` : ""),
     grund: roh.grund || null, details: { papierkorb_id: roh.id, domaene: roh.domaene, eintrag_id: roh.eintrag_id || null } });
 }
+
+// ============================================================
+//  QCM K12.8b (Inhaber-Entscheid 30.10.2026) — DER AUSDRÜCKLICHE GRIFF.
+//  « bouton « Supprimer définitivement » réservé à l'administrateur »
+//
+//  Die Porte gibt es seit EXT-21 (`papierkorb_leeren`, 20261030270000) und
+//  sie urteilt selbst: ohne die Rolle 'administrator' wirft sie 42501. Was
+//  fehlte, war der Weg dorthin — der Schirm hatte keinen Knopf, und die
+//  Kopfzeile der Ansicht schrieb es auch so hin: « pas de vidage ».
+//
+//  Der Client schreibt die Tabelle nie selbst; hier steht nur der Aufruf
+//  und die Zeile im Verlauf, aus demselben Grund wie bei der
+//  Wiederherstellung: solange der Verlauf dieses Postens noch das KV liest
+//  (Modus « kv » oder « dual »), schreibt der Server seine Zeile dorthin
+//  nicht, und die Tat wäre im Journal, das der Posten liest, unsichtbar.
+//  Eine endgültige Löschung, die niemand im Verlauf findet, ist genau die
+//  Zeile, die später niemand erklären kann.
+// ============================================================
+
+export async function papierkorbEndgueltigLoeschen(id) {
+  const { data, error } = await (await client()).rpc("papierkorb_leeren", { p_id: id });
+  if (error) throw error;
+  return { ok: data === true, gefunden: data === true };
+}
+
+/** Dieselbe Regel wie `papierkorbVerlaufNachziehen`: in « tables » hat der
+ *  Server die Zeile schon geschrieben, sonst legt sie der Posten nach. Das
+ *  Literal `papierkorb_endgueltig_geloescht` steht AN DER TÜR (Wache k1676),
+ *  und sein deutsches Label in modules/verlauf/aktionen.js. */
+export async function papierkorbEndgueltigVerlaufNachziehen(roh, was) {
+  if (!roh) return null;
+  const { verlaufModus } = await import("../../lib/verlaufTabelle.js");
+  if (verlaufModus() === "tables") return null;
+  const { logEreignis } = await import("../../lib/verlauf.js");
+  return logEreignis({ domaene: PAPIERKORB_VERLAUF_DOMAENE(roh.domaene), aktion: "papierkorb_endgueltig_geloescht",
+    ref: roh.id, vorher: "im Papierkorb", nachher: "endgültig gelöscht" + (was ? `: ${was}` : ""),
+    grund: roh.grund || null, details: { papierkorb_id: roh.id, domaene: roh.domaene, eintrag_id: roh.eintrag_id || null } });
+}
