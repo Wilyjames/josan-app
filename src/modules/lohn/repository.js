@@ -514,7 +514,7 @@ const _lohnRepositoryRoh = {
     let vw;
     try {
       const { verwaltungRepository } = await import("../verwaltung/repository.js");
-      vw = await verwaltungUebersichtGeteilt(() => verwaltungRepository.uebersicht());   // 15-M2 (W2-e) : le cache de l'écran, pas une relecture par clic
+      vw = await verwaltungRepository.uebersicht(); verwaltungCacheNachfuehren(vw);   // 15-M2 (W2-e) : la porte lit FRAIS (décision 13, K3-PRÜFER-E 6524703398) et rend sa lecture au cache de l'écran
     } catch (e) { console.warn("[lohn-freigabe] Dokumente unlesbar", e); return null; }
     const docs = ((vw && vw.maDokumente) || [])
       .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
@@ -1060,15 +1060,15 @@ export function seedeDemoLohn(jetztD = new Date()) {
 
 // ============================================================
 //  30.10.2026 · W2-e LOHN-MONATSENDE, AUDIT 15-M2 — « JEDE FREIGABE LÄDT DIE
-//  GESAMTE VERWALTUNGS-ÜBERSICHT NEU ». La Dokument-Sperre lit l'Übersicht par
-//  la clé que l'écran tient déjà (`["verwaltung","uebersicht"]`, W2 P12 :
-//  useVerwaltung, LohnBereich Q_VERWALTUNG) : une donnée fraîche de moins de
-//  30 s se reprend, une écriture locale (useVerwaltung → invalidateQueries) la
-//  rend périmée, et la lecture suivante repart au magasin. Même staleTime que
-//  l'écran (30 s). Banc : __tests__/k3-lohn-monatsende-m2-m4-m6.test.js
+//  GESAMTE VERWALTUNGS-ÜBERSICHT NEU ». La Dokument-Sperre est la SEULE
+//  autorité du verrou (décision 13) : elle lit TOUJOURS frais — un document
+//  retiré sur un autre appareil doit bloquer la Freigabe à l'instant
+//  (K3-PRÜFER-E 6524703398 : un cache de 30 s l'ouvrait). Le gain va donc à
+//  l'écran : la lecture fraîche de la porte remplace la donnée du cache
+//  `["verwaltung","uebersicht"]` (W2 P12) — l'écran n'a pas à relire derrière
+//  elle. Banc : __tests__/k3-lohn-monatsende-m2-m4-m6.test.js
 // ============================================================
-export const VERWALTUNG_FRISCH_MS = 30000;
-async function verwaltungUebersichtGeteilt(lesen) {
-  return queryClient.fetchQuery({ queryKey: ["verwaltung", "uebersicht"],
-    queryFn: lesen, staleTime: VERWALTUNG_FRISCH_MS });
+function verwaltungCacheNachfuehren(vw) {
+  try { if (vw) queryClient.setQueryData(["verwaltung", "uebersicht"], vw); }
+  catch { /* hors React */ }
 }

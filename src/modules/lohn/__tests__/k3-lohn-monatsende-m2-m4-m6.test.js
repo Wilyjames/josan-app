@@ -37,22 +37,21 @@ const schicht = (name, tag, { offen = false } = {}) => ({ id: `s-${name}-${tag}`
 const SD2 = { mitarbeiter: [{ id: "u1", name: "Test Eins", vertrag: "vollzeit_168" }, { id: "u2", name: "Test Zwei", vertrag: "vollzeit_168" }],
   loehne: { u1: { std: 15 }, u2: { std: 16 } } };
 
-describe("15-M2 · die Dokument-Sperre liest die Übersicht nicht je Klick neu", () => {
-  it("zwei Prüfungen hintereinander : ein Lesen", async () => {
+describe("15-M2 · die Pforte liest frisch (Entscheidung 13), der Schirm-Cache bekommt ihren Stand", () => {
+  it("jede Prüfung liest frisch — auch bei frischem Cache", async () => {
     const spy = vi.spyOn(verwaltungRepository, "uebersicht");
     await lohnRepository.dokumentSperre({ mitarbeiterId: MA });
-    await lohnRepository.dokumentSperre({ mitarbeiterId: MA });
-    expect(spy).toHaveBeenCalledTimes(1);
-    spy.mockRestore();
-  });
-  it("nach einer Änderung (Cache ungültig) wird frisch gelesen", async () => {
-    const spy = vi.spyOn(verwaltungRepository, "uebersicht");
-    await lohnRepository.dokumentSperre({ mitarbeiterId: MA });
-    await queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
     await lohnRepository.dokumentSperre({ mitarbeiterId: MA });
     expect(spy).toHaveBeenCalledTimes(2);
-    spy.mockRestore();
   });
+  it("die frische Lesung landet im Cache des Schirms ([\"verwaltung\",\"uebersicht\"])", async () => {
+    queryClient.setQueryData(["verwaltung", "uebersicht"], { veraltet: true });
+    await lohnRepository.dokumentSperre({ mitarbeiterId: MA });
+    const c = queryClient.getQueryData(["verwaltung", "uebersicht"]);
+    expect(c.veraltet).toBeUndefined();
+    expect(Array.isArray(c.maDokumente)).toBe(true);
+  });
+  // Der Fall « anderswo entfernt sperrt sofort » : vt-lns-lohn-klaerung-freigabe ③ (K3-PRÜFER-E 6524703398).
 });
 
 describe("15-M6 · Konstat offen je Mitarbeiter", () => {
