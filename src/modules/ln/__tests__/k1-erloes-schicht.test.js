@@ -18,7 +18,7 @@
 //   ③ nur Nummern aus dem Rechnungsausgang, kein Storno, keine Gutschrift ;
 //   ④ G1 : Geldeingang je Baustelle ;
 //   ⑤ das NEUE Recht `schreiben.erloes_zuordnung`, Standard Statistiker +
-//     LN-Manager (+ Administrator), nicht fest im Code : die Überschreibung
+//     LN-Manager (+ Administrator, GF wie überall), nicht fest im Code : die Überschreibung
 //     der Rechte-Tabelle wirkt ; bestehende Bereiche unverändert ;
 //   ⑥ die Porte : ohne Recht verweigert, mit Recht geschrieben + Verlauf.
 // ============================================================
@@ -123,22 +123,22 @@ describe("④ G1 : Geldeingang je Baustelle", () => {
 });
 
 describe("⑤ das neue Recht : Standard Statistiker + LN-Manager, einstellbar", () => {
-  it("Bereich erloes_zuordnung mit Standard master, statistiker, lnb", () => {
-    expect(SCHREIB_BEREICHE[ES.ERLOES_BEREICH].standard).toEqual(["master", "statistiker", "lnb"]);
+  it("Bereich erloes_zuordnung mit Standard Statistiker + LN-Manager (master, chefin wie überall)", () => {
+    expect(SCHREIB_BEREICHE[ES.ERLOES_BEREICH].standard).toEqual(["master", "chefin", "statistiker", "lnb"]);
     expect(darfSchreiben("erloes_zuordnung", "statistiker")).toBe(true);
     expect(darfSchreiben("erloes_zuordnung", "lnb")).toBe(true);
-    for (const p of ["chefin", "teamleiter", "lohn", "einsatzleiter", "projektmanager"])
+    for (const p of ["teamleiter", "lohn", "einsatzleiter", "projektmanager", "qm", "verwaltung"])
       expect(darfSchreiben("erloes_zuordnung", p), p).toBe(false);
   });
   it("nicht fest im Code : die Rechte-Tabelle kann es geben und nehmen", () => {
     expect(darfSchreiben("erloes_zuordnung", "statistiker", { erloes_zuordnung: ["master", "lnb"] })).toBe(false);
-    expect(darfSchreiben("erloes_zuordnung", "chefin", { erloes_zuordnung: ["master", "chefin"] })).toBe(true);
+    expect(darfSchreiben("erloes_zuordnung", "teamleiter", { erloes_zuordnung: ["master", "teamleiter"] })).toBe(true);
   });
   it("der Katalog führt schreiben.erloes_zuordnung (Gruppe Statistik)", () => {
     const e = rechteKatalog().find((x) => x.recht === "schreiben.erloes_zuordnung");
     expect(e).toBeTruthy();
     expect(e.gruppe).toBe("Statistik");
-    expect(e.standard).toEqual(["master", "statistiker", "lnb"]);
+    expect(e.standard).toEqual(["master", "chefin", "statistiker", "lnb"]);
   });
   it("bestehende Bereiche unverändert (ln, kosten, plan)", () => {
     expect(SCHREIB_BEREICHE.ln.standard).toEqual(["master", "chefin", "lnb"]);

@@ -2,8 +2,8 @@
 //  K1-ERLOES (30.10.2026, QCM A1/G1) — state:erloeszuordnung hat ein NEUES,
 //  benanntes Recht `schreiben.erloes_zuordnung` (Migration 20261031099910).
 //  Für JEDE Rolle der Datenbank, über die REST-Porte (authenticated, RLS) :
-//   ① schreiben (app_state_schreibbar) : genau Administrator, Statistiker,
-//     LN-Manager — und genau die Rollen, die das Recht in role_permissions
+//   ① schreiben (app_state_schreibbar) : genau Statistiker, LN-Manager
+//     (+ Administrator und GF, die wie heute überall schreiben) — und genau die Rollen, die das Recht in role_permissions
 //     tragen (einstellbar, nicht fest an Rollen) ;
 //   ② lesen : wie state:finanzen (finanzen.daten_lesen, scharf) ;
 //   ③ der Katalog kennt das Recht mit seinem Standard ;
@@ -66,9 +66,9 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("K1-ERLOES · state:erloeszuordnung, Recht schreiben.erloes_zuordnung", () => {
-  it("① schreiben genau mit dem neuen Recht : Standard Administrator, Statistiker, LN-Manager", async () => {
+  it("① schreiben genau mit dem neuen Recht : Standard Statistiker, LN-Manager (+ Administrator, GF)", async () => {
     expect(dispoRollen.length).toBeGreaterThan(5);
-    expect(await traeger("schreiben.erloes_zuordnung")).toEqual(["administrator", "ln_manager", "statistiker"]);
+    expect(await traeger("schreiben.erloes_zuordnung")).toEqual(["administrator", "geschaeftsfuehrung", "ln_manager", "statistiker"]);
     const darf = new Set(await traeger("schreiben.erloes_zuordnung"));
     for (const r of dispoRollen) expect(await schreibbar(r, "state:erloeszuordnung"), r).toBe(darf.has(r));
     expect(await schreibbar("statistiker", "state:erloeszuordnung")).toBe(true);
@@ -90,7 +90,7 @@ describe("K1-ERLOES · state:erloeszuordnung, Recht schreiben.erloes_zuordnung",
   });
   it("③ der Katalog nennt das Recht mit Standard Statistiker + LN-Manager", async () => {
     const [k] = await q("select art, gruppe, standard from public.rechte_katalog where recht = 'schreiben.erloes_zuordnung'");
-    expect(k).toEqual({ art: "schreiben", gruppe: "Statistik", standard: ["master", "statistiker", "lnb"] });
+    expect(k).toEqual({ art: "schreiben", gruppe: "Statistik", standard: ["master", "chefin", "statistiker", "lnb"] });
   });
   it("④ kein bestehendes Recht ändert sich", async () => {
     for (const r of ALT) expect(await traeger(r), r).toEqual(vorher[r]);

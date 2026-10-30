@@ -10,8 +10,8 @@
 -- Die Zuordnung lebt im Schlüssel state:erloeszuordnung (Karte
 -- `<weekTag>|<bi>|<d>` → { nr, von, ts }, src/modules/ln/erloesSchicht.js).
 -- Geschrieben wird er durch EIN neues, benanntes Recht :
---   schreiben.erloes_zuordnung — Standard : Statistiker, LN-Manager
---   (Administrator bekommt es wie jedes Recht, rechte_katalog_nachziehen).
+--   schreiben.erloes_zuordnung — Standard : Statistiker, LN-Manager ; dazu
+--   Administrator und Geschäftsführung, die wie heute in jedem Bereich schreiben.
 -- Einstellbar in der Rechte-Tabelle (rechte_setzen). KEIN bestehendes Recht
 -- ändert sich : weder plan.write noch schreiben.ln noch schreiben.kosten.
 -- Lesen : wie state:finanzen (finanzen.daten_lesen, scharf) — alle Profile der
@@ -35,12 +35,12 @@ begin
     insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
       ('schreiben.erloes_zuordnung', 'schreiben', 'Statistik', 'Erlös-Zuordnung (Rechnung → Schicht)',
        'Darf im Bereich „Erlös-Zuordnung (Rechnung → Schicht)“ schreiben: anlegen, ändern, löschen. Ohne dieses Recht nur lesen.',
-       array['master', 'statistiker', 'lnb']::text[], array['master']::text[])
+       array['master', 'chefin', 'statistiker', 'lnb']::text[], array['master', 'chefin']::text[])
     on conflict (recht) do nothing;
   end if;
   if to_regclass('public.app_state_bereich_standard') is not null then
     insert into public.app_state_bereich_standard (bereich, drole) values
-      ('erloes_zuordnung', 'master'), ('erloes_zuordnung', 'statistiker'), ('erloes_zuordnung', 'lnb')
+      ('erloes_zuordnung', 'master'), ('erloes_zuordnung', 'chefin'), ('erloes_zuordnung', 'statistiker'), ('erloes_zuordnung', 'lnb')
     on conflict do nothing;
   end if;
   if to_regclass('public.app_state_schreibmatrix') is not null then
@@ -60,6 +60,7 @@ $do$;
 
 insert into public.role_permissions (rolle, permission) values
   ('administrator', 'schreiben.erloes_zuordnung'),
+  ('geschaeftsfuehrung', 'schreiben.erloes_zuordnung'),
   ('statistiker',   'schreiben.erloes_zuordnung'),
   ('ln_manager',    'schreiben.erloes_zuordnung')
 on conflict do nothing;

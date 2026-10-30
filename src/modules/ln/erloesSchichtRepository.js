@@ -6,7 +6,7 @@
 //    · zuordnen : une Nr. du Rechnungsausgang sur une ou plusieurs Schichten ;
 //    · entfernen : la Nr. quitte ces Schichten (@rueckweg de zuordnen).
 //  Le droit : `schreiben.erloes_zuordnung` (roles.js SCHREIB_BEREICHE,
-//  standard Statistiker + LN-Manager, Inhaber QCM A1) — la garde de la porte
+//  standard Statistiker + LN-Manager, Inhaber QCM A1 ; master/chefin comme partout) — la garde de la porte
 //  (torWache) ici, la matrice serveur (migration 20261031099910) là-bas.
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";

@@ -32,7 +32,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 export const ERLOES_SCHICHT_KEY = "state:erloeszuordnung";
 export const ERLOES_SCHICHT_QK = ["erloeszuordnung"];
 /** Le domaine d'écriture (roles.js SCHREIB_BEREICHE) — le droit
- *  `schreiben.erloes_zuordnung`, standard Statistiker + LN-Manager. */
+ *  `schreiben.erloes_zuordnung`, standard Statistiker + LN-Manager (+ master/chefin). */
 export const ERLOES_BEREICH = "erloes_zuordnung";
 
 export const schichtKey = (wtag, bi, d) => `${clean(wtag)}|${bi}|${d}`;
