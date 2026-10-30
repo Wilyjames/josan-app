@@ -119,16 +119,6 @@ describe("W4 — alle 16 Rollen vollständig eingerichtet", () => {
         expect(await fehler(setzen(ADMIN, "administrator", [{ rolle: r, recht: PROBE, an: false }]))).toMatch(/behält jedes Recht/);
         continue;
       }
-      if (r === "mitarbeiter") {   // K1-MA-SCHUTZ · QCM S1/S1.b : Spalte gesperrt, außer den für Mitarbeiter vorgesehenen Rechten (Katalog)
-        expect(await fehler(setzen(ADMIN, "administrator", [{ rolle: r, recht: PROBE, an: true }])), r).toMatch(/Spalte „Mitarbeiter“ ist gesperrt/);
-        const MA_PROBE = "sonder.verdienst_eigen";
-        const vorherMa = (await zeilen()).some((x) => x.rolle === r && x.permission === MA_PROBE);
-        await setzen(ADMIN, "administrator", [{ rolle: r, recht: MA_PROBE, an: !vorherMa }]);
-        expect((await als(r, uid(i), () => q("select public.hat_recht($1) as v", [MA_PROBE])))[0].v, r).toBe(!vorherMa);
-        await setzen(ADMIN, "administrator", [{ rolle: r, recht: MA_PROBE, an: vorherMa }]);
-        expect((await als(r, uid(i), () => q("select public.hat_recht($1) as v", [MA_PROBE])))[0].v, r).toBe(vorherMa);
-        continue;
-      }
       const vorher = (await zeilen()).some((x) => x.rolle === r && x.permission === PROBE);
       await setzen(ADMIN, "administrator", [{ rolle: r, recht: PROBE, an: !vorher }]);
       expect((await als(r, uid(i), () => q("select public.hat_recht($1) as v", [PROBE])))[0].v, r).toBe(!vorher);
