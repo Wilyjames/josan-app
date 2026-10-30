@@ -25,11 +25,11 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
   const { gruppen } = rentabilitaetJeKunde(zeilen, { kunde: filter, sortBy });
   if (!zeilen.length) return null;
   return (
-    <div className="st-kunden" data-testid="renta-je-kunde">
+    <div className="sec" data-testid="renta-je-kunde">
       <div className="sec-h"><span className="sec-n">👥</span>
         <span className="sec-t">{tt("RENTABILITÄT JE KUNDE")}</span>
         <span className="grow" />
-        <label className="st-kundel">{tt("Kunde")}
+        <label className="st-sortl">{tt("Kunde")}
           <JosanWahl className="inp" value={gueltig ? wahl : ALLE} onChange={(e) => setWahl(e.target.value)}>
             <option value={ALLE}>{tt("Alle Kunden")}</option>
             {kunden.map((k) => <option key={"k:" + k.kunde} value={"k:" + k.kunde}>{k.ohneKunde ? tt(k.label) : k.label}</option>)}
