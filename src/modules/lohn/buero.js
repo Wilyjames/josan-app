@@ -471,7 +471,7 @@ const _roh = {
     // le même garde-fou que `bearbeiten` porte déjà (`!x.geloescht`).
     const alt = await _roh.alle();
     const e = alt.find((x) => x.id === id && !x.geloescht);
-    if (!e) throw new Error("Eintrag nicht gefunden"); const vierAugen = vierAugenFehler(e, akteur); if (vierAugen) throw new Error(vierAugen);   // QCM B6 : quatre yeux obligatoires
+    if (!e) throw new Error("Eintrag nicht gefunden");
     // BUGS-947 · S161-8 — LA VALIDATION N'AVAIT QU'UN SEUL DES TROIS VERROUS.
     // Elle est le geste qui FAIT COMPTER ces heures pour la paie (« seules
     // les heures VALIDÉES font foi », Bloc 15) : c'est de l'argent. Elle ne
@@ -493,7 +493,7 @@ const _roh = {
     await wennOffen(String(e.datum).slice(0, 7));
     const sperre = await lohnRepository.freigabeSperre({
       monat: String(e.datum).slice(0, 7), mitarbeiterId: e.maId });
-    if (sperre) throw new Error(sperre);
+    if (sperre) throw new Error(sperre); const vierAugen = vierAugenFehler(e, akteur); if (vierAugen) throw new Error(vierAugen);   // QCM B6 : quatre yeux obligatoires (après profil, mois clos et Freigabe : leurs refus gardent leur mot)
     const neu = { ...e, geprueft: { von: akteur || "Lohnbüro", ts: new Date().toISOString() } };
     await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await logEreignis({ domaene: "lohn", aktion: "buero_geprueft", akteur: neu.geprueft.von,

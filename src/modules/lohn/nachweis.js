@@ -436,7 +436,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // AZK Auf/Ab sont exclus : ce sont les MOUVEMENTS du compte, les compter
   // dans l'Ist serait circulaire.
   const azkKategorien = R2(zeilen
-    .filter((z) => z.art === "kategorie" && !["azk_auf", "azk_ab"].includes(z.kategorie) && !(z.kategorie === "up" && katLohn.je.up && !katLohn.je.up.bezahlt))   // QCM W1I.5 : la Schulung ne se crédite que si elle est du temps de travail PAYÉ (B3 : Vollzeit)
+    .filter((z) => z.art === "kategorie" && !["azk_auf", "azk_ab"].includes(z.kategorie))
     .reduce((s, z) => s + z.std, 0));
   const azkIstStunden = R2(einsatzStd + azkKategorien);
   // n°230 : chaque `summe` ci-dessous est une LIGNE D'ARGENT (une Lohnart du

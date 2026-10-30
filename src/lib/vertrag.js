@@ -108,14 +108,14 @@ export function zuschlaegeErlaubt(ma) {
 //  « on doit pouvoir einstellen flexiblement quand le urlaub est payer,
 //  quand le krankheit est payer » — une grille Vertragsart × catégorie.
 //  Le STANDARD reste le Wortlaut n°64 : Krank payé UNIQUEMENT en Vollzeit ;
-//  UP (Schulung) aussi depuis le QCM B3 ; Urlaub/Feiertag/Büro payés pour tous. sd.absenzRegeln =
+//  Urlaub/Feiertag/UP/Büro payés pour tous. sd.absenzRegeln =
 //  { [vertragsartId]: { [kategorieId]: true|false } } — une case réglée
 //  dévie du standard pour CE contrat ; case absente = standard.
 export function absenzBezahlt(sd, ma, kategorieId) {
   const vertrag = String((ma && ma.vertrag) || "");
   const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];
   if (regel && regel[kategorieId] != null) return !!regel[kategorieId];
-  if (kategorieId === "krank") return krankBezahlt(ma); if (kategorieId === "up") return istVollzeit(ma);   // QCM B3 (Inhaber, 30.10.2026) : « un mitarbeiter qui va au schulung est payer que s il est vollzeit » — Standard, la grille reste réglable
+  if (kategorieId === "krank") return krankBezahlt(ma);
   return true;
 }
 
