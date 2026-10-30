@@ -48,7 +48,11 @@ export function rechteVorschau(drole, katalog = rechteKatalog()) {
 // ------------------------------------------------------------
 //  Lecture + temps réel. Un échec garde l'état d'avant (jamais « personne »).
 // ------------------------------------------------------------
-export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
+// K4-RECHTE-SCHIRM · 30.10.2026 : deux lectures en vol (un Haken, puis un autre ; ou le Haken et l'écho
+// Realtime) — la plus ANCIENNE ne recouvre jamais une plus récente déjà posée (le Haken « sautait » en arrière).
+let LESUNG_NR = 0, GESETZT_NR = 0;
+export async function rechteLaden(supabase, seite = 1000) {
+  const nr = ++LESUNG_NR;   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
   // R3.4 · 28.10.2026 (perf login, Staging 3.4) : les pages partent PAR DEUX, en parallèle — la 2e page
   // (au-delà de 1000 lignes) attendait la 1re, un aller-retour de plus sur le chemin du menu (2676–3022 puis 3028–3513 ms).
   const lies = async (ab) => { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1); if (error) throw error; return data || []; };
@@ -58,7 +62,10 @@ export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.
     if (error) throw error; k.push(...(data || []).map((z) => z && z.recht)); if (!data || data.length < seite) return k; } } catch (e) { console.warn("[rechte] catalogue", e); return null; } })();
   const zeilen = []; for (let ab = 0; ; ab += 2 * seite) { const [a, b] = await Promise.all([lies(ab), lies(ab + seite)]);
     zeilen.push(...a); if (a.length < seite) break; zeilen.push(...b); if (b.length < seite) break; }
-  setRechteKatalog(await katalog);
+  const k = await katalog;
+  if (nr < GESETZT_NR) return rechteGeladen();
+  GESETZT_NR = nr;
+  setRechteKatalog(k);
   return setRechteZeilen(zeilen);
 }
 
