@@ -91,16 +91,6 @@ export const verworfeneFaelle = (liste) => (liste || []).filter((f) => f.verworf
 export const offeneFaelleImMonat = (liste, monat) =>
   offeneFaelle(liste).filter((f) => !monat || f.monat === monat);
 
-/** AUDIT 15-H2 (30.10.2026) — die offenen Fälle des Monats, die DIESE Person
- *  halten : ihre eigenen, und die ohne Person (die halten den ganzen Monat).
- *  Ohne Person in der Frage hält jeder offene Fall — im Zweifel geht kein
- *  Geld raus. Dieselbe Autorität (`offeneFaelleImMonat`), nur enger gelesen. */
-export const offeneFaelleFuerPerson = (liste, monat, name) => {
-  const offen = offeneFaelleImMonat(liste, monat);
-  if (!clean(name)) return offen;
-  return offen.filter((f) => !clean(f.name) || gleicherName(f.name, name));
-};
-
 // ============================================================
 //  05.09.2026 — DÉCISION 26b DE WILFRID : UN CAS A UN NUMÉRO LISIBLE.
 //
@@ -777,3 +767,15 @@ export const lohnKlaerungRepository = seriellesRepository(LOHN_KLAERUNG_KEY, _ro
     je: { antworten: "durchfuehrung" },
   }),
 });
+
+// AUDIT 15-H2 (30.10.2026) — en fin de fichier : les lignes au-dessus sont citées par numéro
+// (LAUF-4/drehbuch), rien ne se décale.
+/** AUDIT 15-H2 (30.10.2026) — die offenen Fälle des Monats, die DIESE Person
+ *  halten : ihre eigenen, und die ohne Person (die halten den ganzen Monat).
+ *  Ohne Person in der Frage hält jeder offene Fall — im Zweifel geht kein
+ *  Geld raus. Dieselbe Autorität (`offeneFaelleImMonat`), nur enger gelesen. */
+export const offeneFaelleFuerPerson = (liste, monat, name) => {
+  const offen = offeneFaelleImMonat(liste, monat);
+  if (!clean(name)) return offen;
+  return offen.filter((f) => !clean(f.name) || gleicherName(f.name, name));
+};

@@ -530,10 +530,7 @@ const _lohnRepositoryRoh = {
   /** LE VERROU DE LA KLÄRUNG (BEFUND LNS-L01) — la phrase du refus, ou `null`.
    *  Une seule autorité sur le fait (`klaerung.js#offeneFaelleImMonat`, lue par
    *  `offeneFaelleLesen`) ; ici on ne fait que la POSER. Sans mois, rien à
-   *  juger : c'est `freigeben` qui exige le mois, pas cette lecture.
-   *  AUDIT 15-H2 : avec `name`, seuls les cas de CET homme (et ceux sans
-   *  personne) retiennent — un litige chez Lili ne retient plus la paie de
-   *  Marek ni le DATEV de tout le mois. */
+   *  juger : c'est `freigeben` qui exige le mois, pas cette lecture. AUDIT 15-H2 : avec `name`, seuls les cas de CET homme (et ceux sans personne) retiennent. */
   async klaerungSperre({ monat, name = null } = {}) {
     const m = clean(monat);
     if (!m) return null;
