@@ -628,5 +628,5 @@ Je FRAGE eine Zeile auf Französisch (#20 6525754955 §6). Hat das Kapitel eine 
 |---|---|---|
 | 2026-10-30 14:1x | Erste Fassung: Kapitel 03/04–30, Konto je Kapitel, Format für ERGEBNIS-*.md. Noch keine Testzweige `test/cockpit-*` auf dem Remote (ls-remote 14:1xZ) | K3-AUDIT-GESAMT |
 | 2026-10-30 14:4x | Stündlicher Weckruf: 18 ERGEBNIS-Dateien (K3 9, K4 9) und Stand-Zeilen auf #43 bis 14:40Z eingelesen. 426 Punkte in 21 Kapiteln. Fix-Zweige der ROT verknüpft, Cockpit-ROT auf Lücken-Zweigen auch in LUECKEN-STAND.md | K3-AUDIT-GESAMT |
-| 2026-10-30 15:4x | Neue Vorgaben #20 6525754955 §5–6: Bank grün, Schirm grün und GRÜN (beides) getrennt gezählt; K4-KATALOG-Dateien je Punkt eingelesen; Abschnitt „Fragen an den Inhaber“ (37 Zeilen, Französisch, 36 von K3-AUDIT-GESAMT übersetzt) | K3-AUDIT-GESAMT |
+| 2026-10-30 15:0x | Neue Vorgaben #20 6525754955 §5–6: Bank grün, Schirm grün und GRÜN (beides) getrennt gezählt; K4-KATALOG-Dateien je Punkt eingelesen; Abschnitt „Fragen an den Inhaber“ (37 Zeilen, Französisch, 36 von K3-AUDIT-GESAMT übersetzt) | K3-AUDIT-GESAMT |
 
