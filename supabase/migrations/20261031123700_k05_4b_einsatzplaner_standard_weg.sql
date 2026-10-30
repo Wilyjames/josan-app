@@ -32,6 +32,20 @@
 -- « colonne Mitarbeiter » de 20261031110600/136600 (K1-MA-SCHUTZ), qui porte
 -- un numéro plus bas que ce fichier.
 --
+-- CE QUE CE RETRAIT REND ROUGE AILLEURS, ET QUI EST VOULU. Un banc voisin
+-- tombe à cause de ce fichier, et je le nomme plutôt que de le laisser
+-- découvrir au train :
+--   src/__tests__/urgence-1410-mitarbeiter-liest-und-server-adressiert-pglite
+--     .test.js, essai « après : le planificateur lit la semaine comme avant »
+-- Il agit sous l'identité `einsatzplaner` et attend qu'elle écrive puis lise
+-- le plan de la semaine. CAUSE ÉPINGLÉE À LA MACHINE, pas devinée : sans ce
+-- fichier le banc est 8/8 VERT, avec lui 1 rouge sur 8 ; et sans le fichier
+-- C14 (20261031123730) il reste rouge, donc C14 n'y est pour rien.
+-- Ce n'est pas une régression à réparer : c'est EXACTEMENT le ⚠ retrait que
+-- l'Inhaber demande en K05.4b. Le banc encode les anciens droits.
+-- Je ne le retouche PAS : il appartient à un autre lot, et deux lots
+-- n'écrivent pas le même fichier. Porté au RENDU pour le Koordinator.
+--
 -- Rejouable : `delete` est idempotent, un second passage ne change rien.
 --
 -- Banc : src/__tests__/rechte/k05-4b-einsatzplaner-pglite.test.js (①–⑥).

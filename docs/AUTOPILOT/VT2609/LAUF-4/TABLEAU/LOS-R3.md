@@ -6,6 +6,17 @@ identifiants de `docs/INHABER-ENTSCHEIDE/QCM-2026-10-30.md` : K05.4b, C16, C13,
 C15 et C14. Aucun PR, aucun merge, aucun déploiement, aucun schalter posé,
 aucune suppression, aucun passage de données : je ne pousse que sur ma branche.
 
+**30.10.2026, un banc voisin rouge, cause épinglée à la machine.**
+`src/__tests__/urgence-1410-mitarbeiter-liest-und-server-adressiert-pglite.test.js`,
+essai « après : le planificateur lit la semaine comme avant », tombe. Il agit
+sous l'identité `einsatzplaner` et attend qu'elle écrive puis lise le plan de la
+semaine. La cause est K05.4b, pas C14, et ce n'est pas deviné : sans
+`20261031123700` le banc est 8/8 vert, avec lui 1 rouge sur 8 ; et sans
+`20261031123730` il reste rouge. C'est exactement le ⚠ retrait que l'Inhaber
+demande en K05.4b, et ce banc encode les anciens droits. Je ne le retouche pas,
+il appartient à un autre lot. Les voisins de `rollen_von`, eux, sont verts : 102
+fichiers, 1800 verts, 1 rouge (celui-là), 2 échecs attendus.
+
 **30.10.2026, C14 livré, le cinquième et dernier identifiant.**
 `20261031123730_c14_nur_aktives_profil.sql`. Le trou mesuré : `rollen_von`
 (20261028030000, ligne 90 et suivantes) fait l'UNION de `profiles.rolle` et des
