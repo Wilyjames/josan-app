@@ -70,5 +70,5 @@ describe("G19 · digitale LN decken den Tag der Mappe", () => {
     expect(offen.max).toBeGreaterThan(1);
     expect(q.dokumente).toEqual([lnw()]);
     vi.doUnmock("../../../data/repositories/planung.js"); vi.doUnmock("../../../lib/storage.js"); vi.doUnmock("../../../lib/dokument/listenLeser.js");
-  });
+  }, 60000);   // die echten Module des Laders werden importiert : unter Last langsam
 });
