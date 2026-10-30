@@ -324,7 +324,12 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
       expect((M.rechte[srv(d)] || new Set()).size, d).toBeGreaterThan(0);
     }
     expect(M.rollen.mitarbeiter).toEqual(["mitarbeiter"]);
-    expect(M.rechte.mitarbeiter).toBeUndefined();   // il lit par projection, écrit entrée par entrée
+    // il lit par projection, écrit entrée par entrée. 30.10.2026 · K3-SAKRA-LN-AENDERN (Punkt 22) : la rôle
+    // mitarbeiter ne porte QUE des droits Mitarbeiter (catalogue : standard « mitarbeiter ») ; aucun droit de
+    // Disposition. Sa session reste MA par la sorte du compte (app_state_ma_sitzung, 20261031120300).
+    for (const p of M.rechte.mitarbeiter || []) {
+      expect((await q("select 'mitarbeiter' = any (standard) m from public.rechte_katalog where recht = $1", [p]))[0]?.m, p).toBe(true);
+    }
     const profil = (await q("select drole from public.app_state_dispo_profil")).map((r) => r.drole).sort();
     expect(profil).toEqual([...ALLE_PROFILE].sort());
     for (const r of await q("select bereich, drole from public.app_state_bereich_standard"))

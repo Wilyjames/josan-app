@@ -158,10 +158,11 @@ describe("EXT-13 · ④ (iv) après chaque écriture, la part d'à présent", ()
     expect(await part(KONTEN.ma), "la part de D : aucune").toBeNull();
     await q("update public.app_state_eigen_spec set spec = $1 where grundschluessel = 'state:material'", [spec]);
     await gleichTeil(KONTEN.ma, "droit rendu");
-    // … et le compte n'est plus un MA (son rôle reçoit une ligne de role_permissions) : jamais la part gardée
+    // … et son rôle reçoit une ligne de role_permissions : 30.10.2026 · K3-SAKRA-LN-AENDERN (20261031120300,
+    // proposition K3-RECHTE-MATRIX-PRÜFUNG #36 6524676524) — la SORTE DU COMPTE décide : il reste MA, sa part
+    // reste la même (avant, une seule ligne éteignait la garde de tous les MA).
     await q("insert into public.role_permissions (rolle, permission) values ('mitarbeiter', $1)", [recht.permission]);
-    ohne = await tuer(db, KONTEN.ma, KEY);
-    expect(ohne.quelle, "le compte n'est plus MA : pas de part").not.toBe("eigen");
+    await gleichTeil(KONTEN.ma, "une ligne de droit ne fait pas d'un MA un profil Dispo");
     await q("delete from public.role_permissions where rolle = 'mitarbeiter' and permission = $1", [recht.permission]);
     await gleichTeil(KONTEN.ma, "MA de nouveau");
     // le rôle : le compte reçoit un rôle Dispo → il lit la clé entière (tables), plus la part
