@@ -78,7 +78,11 @@ describe("W3f (B) · un seul éditeur des Stundensätze", () => {
   });
   it("sur téléphone, une fonction sans taux propre ne prend pas de ligne", () => {
     const tabelle = KOND.slice(KOND.indexOf("{/* Stundensätze je Funktion */}"), KOND.indexOf("{/* Zuschlag-Sätze */}"));
-    expect(tabelle).toContain('className={L[f] === "" || L[f] == null ? "r mono satz-leer" : "r mono"}');
+    // INHABER 30.10.2026 (K1-LOHN-STUNDENLOHN) : die Zelle kommt aus `matrixZelle` ; nur eine Funktion OHNE
+    // jeden Satz ist `satz-leer` — ein geerbter Satz („15 (Std.)“) und eine echte 0 bleiben sichtbar.
+    expect(tabelle).toContain("<StundensatzMatrix sd={sd}");
+    expect(lies("../modules/lohn/components/StundensatzMatrix.jsx")).toContain("className={`r mono ${z.klasse}`.trim()}");
+    expect(lies("../modules/lohn/stundensatz.js")).toContain('if (s.satz == null) return { ...s, text: "·", klasse: "satz-leer"');
     expect(lies("../styles.js")).toMatch(/@media\(max-width:620px\)\{[^\n]*\.tbl\.tbl-karten\.lohn-tbl tbody td\.satz-leer\[data-lbl\]\{display:none\}/);   // plus fort que `.tbl.tbl-karten.lohn-tbl tbody td[data-lbl]{display:flex}`
   });
   it("les Stammdaten montrent les taux sous un fieldset désactivé, avec le lien", () => {

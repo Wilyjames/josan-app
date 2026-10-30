@@ -30,7 +30,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum
 // qu'elle était orpheline — ni le mot, ni le jour. `austrittsDatum` est la
 // seule source qui puisse encore le dire, la fiche ayant disparu.
 import { austrittsDatum } from "../../../lib/stammdaten.js";
-import { allEinsaetze, blockDays, FUNKTIONEN } from "../../../lib/woche.js";
+import { allEinsaetze, blockDays } from "../../../lib/woche.js";
 import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm, AUSFALL_OHNE_ZUSCHLAEGE_AB } from "../../../lib/lohn.js";
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
 // dans le champ de date de la maison, ici comme dans l'éditeur Stammdaten.
@@ -66,7 +66,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
 // Grundlohn sur une fonction qu'il ne tient peut-être jamais. `funktionenVon`
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
-import { funktionenVon } from "../../verwaltung/logic.js";
+import { funktionenVon } from "../../verwaltung/logic.js"; import StundensatzMatrix, { StundensatzAbweichungen } from "./StundensatzMatrix.jsx";   // Inhaber 30.10.2026 : die Matrix liest Stundenlöhne
 import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
@@ -1433,7 +1433,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               seule autorite pour le nombre et pour sa provenance. */}
           <td className="r fns tnum" data-lbl={tt("Grundlohn")}>{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}
             {(() => {
-              const h = satzHerkunft(sd || {}, A.maId, r.funktion);
+              const h = satzHerkunft(sd || {}, A.maId, r.funktion, r.date);   // Inhaber 30.10.2026 : der Satz DES TAGES (Stundenlöhne, gültig ab), wie der Betrag daneben — nicht die alte Matrix
               if (h.art === "kein_satz") return null;
               return (<div className="fns" style={{ opacity: .75 }}>
                 {eur(h.satz)}{tt("/h")}
@@ -1904,7 +1904,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
 // comparée au blur — hors composant pour rester hors du rendu React.
 const spurVorher = {};
 // Un taux en lecture : « 16,50 » (virgule allemande), ou le signe du vide.
-const satzText = (v, leer) => (v === "" || v == null ? leer : String(+v).replace(".", ","));
+// Inhaber 30.10.2026 : dit désormais `matrixZelle` (stundensatz.js) — le taux DU JOUR, « 15 (Std.) » hérité, « 0 € » marqué.
 
 function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) {
   const konfig = kf.konfig;
@@ -2367,10 +2367,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
           <div className="hint" role="note" data-testid="kond-saetze-nur-lesen">🔒 {tt("Nur lesen — Stundensätze werden unter „Stundenlöhne“ geändert, mit „gültig ab“.")}
             {goto && <button type="button" className="btn-ghost sm" style={{ marginLeft: 8 }} data-testid="kond-saetze-zum-editor"
               onClick={() => goto("loehne")}>{tt("Zu den Stundenlöhnen")}</button>}</div>
-          <div className="tbl-wrap ts-karten"><table className="tbl loehne tbl-karten lohn-tbl">
-            <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
-              {FUNKTIONEN.map((f) => <th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
-            </tr></thead>
+          <StundensatzAbweichungen sd={sd} />
+          {/* INHABER 30.10.2026 — die Matrix liest „Stundenlöhne“ (gültig ab) über `matrixZelle`
+              und denselben Store LOHN_KONDITIONEN_QK : nach dem Speichern ohne Neuladen.
+              24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) : unter dem Namen die Funktionen,
+              die DIESER Mitarbeiter ausübt (Verwaltung › Unterlagenkasten). */}
             {/* 03.09.2026 (17 h) — LE MÊME ACTE SOUS DEUX CLÉS, C'EST FINI.
                 `legacy/App.jsx` (l.6506 / l.6522, l'écran jumeau des Stammdaten)
                 écrit `grundlohn_geaendert` / `fester_stundensatz_geaendert` depuis
@@ -2380,22 +2381,21 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                 coupaient le filtre du Verlauf en deux. Les formes à espace
                 rejoignent AKTION_HISTORISCH (verlauf/aktionen.js) — le journal de
                 production en porte, elles restent lisibles pour toujours. */}
-            <tbody>{sd.mitarbeiter.map((m) => {
-              const L = (sd.loehne || {})[m.id] || {};
-              // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — la liste
-              // que la cellule du nom ne portait jamais : les fonctions que
-              // CET homme exerce (Verwaltung › Unterlagenkasten › «
-              // Funktionen »), pour savoir sur QUELLE colonne un Festsatz
-              // aurait un effet réel. Vide tant que `vwQ` n'a pas répondu ou
-              // que personne ne lui en a assigné — le tableau reste lisible.
-              const fn = funktionenVon(m, vwQ.data && vwQ.data.maFunktionen);
-              return (<tr key={m.id}><td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}
-                <div className="hint fn-liste">{fn.length ? fn.join(", ") : tt("keine Funktion hinterlegt")}</div></td>
-                <td className="r mono" data-lbl={tt("Std.")}>{satzText(L.std, "—")}</td>
-                {/* Sur téléphone (cartes), une fonction sans taux propre ne prend pas de ligne : `satz-leer` (styles.js, ≤ 620 px). */}
-                {FUNKTIONEN.map((f) => <td key={f} className={L[f] === "" || L[f] == null ? "r mono satz-leer" : "r mono"} data-lbl={f}>{satzText(L[f], "·")}</td>)}
-              </tr>);
-            })}</tbody></table></div>
+          <StundensatzMatrix sd={sd} funktionenVonMa={(m) => funktionenVon(m, vwQ.data && vwQ.data.maFunktionen)} />
+          {/* ============================================================
+              INHABER 30.10.2026 (K1-LOHN-STUNDENLOHN) — CE QUE LA MATRICE LIT.
+              Avant : `sd.loehne` brut (la vieille matrice), « · » pour un taux
+              hérité, aucune version datée, aucun abonnement à
+              LOHN_KONDITIONEN_QK — l'écran ne bougeait pas après un
+              enregistrement sous « Stundenlöhne ». La paie, elle, lisait déjà
+              le taux du jour (`sdZumTag` → `loehneAm`), case par case.
+              Maintenant : chaque case vient de `matrixZelle` (stundensatz.js),
+              la même lecture que la paie — « 15 (Std.) » gris quand le taux
+              est hérité, « 0 € » marqué quand un vrai zéro est saisi, « · »
+              seulement sans aucun taux. Rien n'est écrit d'ici ; les écarts
+              entre vieille matrice et « Stundenlöhne » sont listés au-dessus,
+              en lecture seule (`StundensatzAbweichungen`).
+              ============================================================ */}
         </div>
       </section>
 

@@ -220,7 +220,7 @@ describe("S08 · KONF2 ⑤ — un champ d'argent n'est plus offert a qui ne peut
 describe("S08 · KONF2 ④ — ce que la premiere passe a pose reste pose", () => {
   it("la composition geerbt/eigen tient dans les DEUX vues", () => {
     expect(APP).toContain("const h=satzHerkunft(sd,id,r.funktion,r.date);");
-    expect(BEREICH).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion);");
+    expect(BEREICH).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion, r.date);");   // Inhaber 30.10.2026 : der Satz des Tages, wie APP
     for (const src of [APP, BEREICH]) {
       expect(src).toContain('tt("geerbt")');
       expect(src).toContain('tt("fest")');
