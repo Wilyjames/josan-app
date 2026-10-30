@@ -50,7 +50,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js";
-import { abwesenheitUeberschneidung, abwesenheitDatumFehler, auNachreichenFehler, mitAuNachgereicht } from "./logic.js";
+import { abwesenheitUeberschneidung, abwesenheitDatumFehler, auNachreichenFehler, mitAuNachgereicht } from "./logic.js"; import { zurueckziehenFehler, mitZurueckgezogen } from "./maAntragListe.js";   // K3-MA-AU-2 · 02-M1
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 
 /** Urlaub/Krank vivent ici — la cle que `setAntraege` ecrit (App.jsx). */
@@ -187,6 +187,21 @@ const kv = {
     const fehler = auNachreichenFehler(a, { fileId });
     if (fehler) return { ok: false, fehler, antrag: a, antraege: frisch };
     const liste = mitAuNachgereicht(frisch, id, { fileId, fname, akteur, jetzt });
+    return { ok: await durchSchreiber(schreibe, liste), fehler: null, antrag: a, antraege: liste };
+  },
+
+  /**
+   * K3-MA-AU-2 · 02-M1 (Audit 30.10.2026) — LA PORTE DU RETRAIT. Le
+   * Mitarbeiter retire SA demande encore ouverte. La porte relit l'état
+   * frais : une demande décidée entre-temps ne se retire plus.
+   * → { ok, fehler, antrag, antraege }
+   */
+  async zurueckziehen({ id, akteur = null, jetzt = null, schreibe } = {}) {
+    const frisch = await frischeListe();
+    const a = frisch.find((x) => x && x.id === id) || null;
+    const fehler = zurueckziehenFehler(a);
+    if (fehler) return { ok: false, fehler, antrag: a, antraege: frisch };
+    const liste = mitZurueckgezogen(frisch, id, { akteur, jetzt });
     return { ok: await durchSchreiber(schreibe, liste), fehler: null, antrag: a, antraege: liste };
   },
 

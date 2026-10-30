@@ -400,7 +400,7 @@ const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"
 // secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit
 // dans la porte : elle relit l'état des absences JUSTE AVANT d'écrire.
 // L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
-import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import MaAuNachreichen from "../modules/abwesenheit/components/MaAuNachreichen.jsx"; import { auDateiSichern, krankOhneDateiWort } from "../modules/abwesenheit/maAu.js"; /* K3-FIX-MA-AU 02-H1/H3 */ import { abwesenheitWirkung, feiertageFuerKonto } from "../modules/abwesenheit/wirkung.js";
+import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import MaAuNachreichen from "../modules/abwesenheit/components/MaAuNachreichen.jsx"; import { auDateiSichern, krankOhneDateiWort } from "../modules/abwesenheit/maAu.js"; /* K3-FIX-MA-AU 02-H1/H3 */ import MaAntragAktionen from "../modules/abwesenheit/components/MaAntragAktionen.jsx"; import { maStatusWort, formularAusgeben } from "../modules/abwesenheit/maAntragListe.js"; /* K3-MA-AU-2 02-M1/M2/K1/K4 */ import { abwesenheitWirkung, feiertageFuerKonto } from "../modules/abwesenheit/wirkung.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
@@ -19540,7 +19540,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
   // change, c'est l'écran sur lequel on ARRIVE — celui qui dit ce qui se passe
   // aujourd'hui, au lieu d'une semaine entière qu'il faut parcourir.
-  const[tab,setTab]=useState("heute");
+  const[tab,setTab]=useState("heute");const[chatStart,setChatStart]=useState(null);
   // ============================================================
   //  07.10.2026 · CLAUSE 407, LOT N6 — L'ONGLET DU MITARBEITER A UNE ADRESSE.
   //  (`/ma/<onglet>`, `lib/navigation/adresse.js`.) Le téléphone est son
@@ -20009,7 +20009,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name} befund={befund}/>}
-      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
+      {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} viewAs={viewAs} nurLesen={nurLesen} start={chatStart}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
           être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce
@@ -20026,7 +20026,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;
           if(idx>=0)setWi(idx);
           if(z&&z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});
-          setTab("plan");}}/>}
+          setTab("plan");}} zumChat={()=>{setChatStart({seg:"dispo",t:Date.now()});setTab("chat");}}/>}
       {/* 05.09.2026 (ECART ABBILDUNG) — IL REPOND LUI-MEME, DEPUIS SON
           TELEPHONE. La cloche « Stellungnahme erbeten » atterrit ICI depuis le
           n°205 (`ziel:{tab:"antr",modal:"gespraech"}`) : la question arrivait
@@ -21382,7 +21382,7 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
 // CORRECTION 18.07 (Wortlaut §4/l.141) : le segment « Team » regroupe désormais
 // par SCHICHT (module chat) — plus par Kalenderwoche. Le segment « Disposition »
 // (fil MA↔Dispo, state:msgs) reste inchangé.
-function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
+function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false,start=null}){
   // n°303 · Wortlaut 162 — « pas de message de chat en son nom, pas de
   // “gelesen & verstanden” ». Les fils, eux, restent LUS de bout en bout :
   // le n°302 avait déjà retiré la quittance, il restait la plume.
@@ -21393,7 +21393,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
   // en « lu » au seul changement de segment, sous des yeux étrangers.
   const quittiert=maAnsichtLesequittung(viewAs).quittiert;
   const[edD,setEdD]=useState(null);const[edT,setEdT]=useState("");
-  const[seg,setSeg]=useState("team");
+  const[seg,setSeg]=useState(start&&start.seg==="dispo"?"dispo":"team");   /* K3-MA-AU-2 · 02-M2 : « Antworten » auf eine Rückfrage öffnet den Faden zur Disposition */
   const[dtopic,setDtopic]=useState("allgemein");
   const[txt,setTxt]=useState("");
   const endRef=useRef();
@@ -21464,7 +21464,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht,setAntraege=null,nurLesen=false}){
+function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht,setAntraege=null,nurLesen=false,zumChat=null}){
   // n°303 · Wortlaut 162 — « pas d'Antrag (Vorschuss, Kraftstoff…) ». Les huit
   // entrées étaient ARMÉES, deux touchent de l'argent. La LISTE de ses demandes
   // et les réclamations de LN restent lues ; seules les portes de dépôt
@@ -21547,13 +21547,13 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
             langue ; il le relit dans SA langue. Le texte qu'il a écrit, lui,
             ne passe par aucun dictionnaire. */}
         <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{(()=>{const d=antragDetailTeile(a);
-          return <>{d.art?tt(d.art):""}{d.text}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von}→${a.bis||a.von}`:""}{a.fileId?tt("· 📎 AU"):""}</span><MaAuNachreichen antrag={a} name={name} setAntraege={setAntraege} toast={toast} nurLesen={nurLesen}/></div>
+          return <>{d.art?tt(d.art):""}{d.text}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von}→${a.bis||a.von}`:""}{a.fileId?tt("· 📎 AU"):""}</span><MaAuNachreichen antrag={a} name={name} setAntraege={setAntraege} toast={toast} nurLesen={nurLesen}/><MaAntragAktionen antrag={a} name={name} setAntraege={setAntraege} toast={toast} nurLesen={nurLesen} zumChat={zumChat}/></div>
         {/* 05.09.2026 · décision 15 — le seul état dont le nom-machine n'est
             pas un mot allemand. Les cinq autres (« eingereicht », « genehmigt »
             …) sont des clefs i18n depuis toujours ; « rueckfrage » ne l'est
             pas, et l'homme aurait lu le mot-machine sur SA demande. La clef
             « Rückfrage » existe déjà dans les cinq langues. */}
-        <span className={"st-chip "+a.status}>{tt(a.status==="rueckfrage"?"Rückfrage":a.status)}</span></div>);})}</div>
+        <span className={"st-chip "+a.status} data-testid="ma-antrag-status">{tt(maStatusWort(a.status))}</span></div>);})}</div>
       :<Empty>{tt("Noch keine Anträge.")}</Empty>}
   </div>);
 }
@@ -22014,13 +22014,13 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
             +"Das unterschriebene Formular kann als Foto/PDF dem Antrag beigefügt werden.</p>"
             +"<div class=\"sig\"><div>Unterschrift Mitarbeiter</div><div>Unterschrift Verwaltung</div></div>"
             +"<scr"+"ipt>window.print()</scr"+"ipt></body></html>";
-          const w2=window.open("","_blank");if(w2){w2.document.write(html);w2.document.close();}
+          const aus=formularAusgeben(html,{oeffnen:(...x)=>window.open(...x),herunterladen:downloadText});if(aus.meldung)setFehler(tt(aus.meldung));   /* K3-MA-AU-2 · 02-K4 : WebView/PWA → Datei, sonst Meldung */
         }}>📄 {tt("Urlaubsantrag-Formular herunterladen / drucken")}</button>
         <label className="lbl">{tt("Art")}</label>
         <JosanWahl className="inp" value={art} onChange={e=>setArt(e.target.value)}>
           {["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"].map(a=><option key={a} value={a}>{tt(a)}</option>)}</JosanWahl>
         <div className="row2"><div><label className="lbl">{tt("Von")}</label><DatumFeld className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
-          <div><label className="lbl">{tt("Bis")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
+          <div><label className="lbl">{tt("Bis")}</label><DatumFeld className="inp" value={bis} min={von||undefined} onChange={e=>setBis(e.target.value)}/></div></div>
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Familienfeier")}/>
         <label className="lbl">{tt("Dokument (optional — z. B. Nachweis / Buchung)")}</label>
@@ -22030,7 +22030,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         {fname&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Datei entfernen")}</button>}</>}
       {typ==="krank"&&<>
         <div className="row2"><div><label className="lbl">{tt("Krank von")}</label><DatumFeld className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
-          <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
+          <div><label className="lbl">{tt("Bis (voraussichtlich)")}</label><DatumFeld className="inp" value={bis} min={von||undefined} onChange={e=>setBis(e.target.value)}/></div></div>
         <label className="lbl">{tt("AU-Bescheinigung (Foto oder PDF)")}</label>
         <label className="btn-ghost filebtn full">{I.camera}<span>{fname||tt("Foto / PDF auswählen")}</span>
           <input ref={fRef} type="file" accept="image/*,application/pdf" style={{display:"none"}}

@@ -440,7 +440,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  devient blanc, il tombe dans cette liste et ce banc rougit : c'est la
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
-      "abwesenheit/AbwesenheitWaechter", "abwesenheit/MaAuNachreichen",   // rien à signaler → pas de bandeau · K3-FIX-MA-AU (30.10) : MaAuNachreichen rend `null` sans Krankmeldung ouverte ni écrivain ; NOURRI : modules/abwesenheit/__tests__/k3-ma-au-nachreichen-schirm
+      "abwesenheit/AbwesenheitWaechter", "abwesenheit/MaAuNachreichen", "abwesenheit/MaAntragAktionen",   // rien à signaler → pas de bandeau · K3-FIX-MA-AU (30.10) : MaAuNachreichen rend `null` sans Krankmeldung ouverte ni écrivain ; NOURRI : modules/abwesenheit/__tests__/k3-ma-au-nachreichen-schirm · K3-MA-AU-2 (30.10) : MaAntragAktionen rend `null` sans demande ; NOURRI : modules/abwesenheit/__tests__/k3-ma-antraege-schirm
       "anschlaege/AushangWarnung",         // `if (!offen.length) return null`
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
       // 07.10.2026 — le bloc de la Mappe « Aushänge zu bestätigen » se tait

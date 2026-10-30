@@ -1328,6 +1328,8 @@ export const AKTION_LABEL = {
   // `plan_halb_gespeichert` (App.jsx:22534) : l ecriture du plan n a passe
   // QU EN PARTIE, et chaque Hinweis dit lequel. Le detail est dans `grund`.
   plan_halb_gespeichert: "Plan nur teilweise gespeichert",
+  // K3-MA-AU-2 · 02-M1 (30.10.2026) : der MA zieht seinen offenen Antrag zurück.
+  antrag_zurueckgezogen: "Antrag vom Mitarbeiter zurückgezogen",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
