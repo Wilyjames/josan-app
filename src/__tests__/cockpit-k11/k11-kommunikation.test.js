@@ -8,6 +8,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { maSchichten, chatAbteilungenFuer, darfAbteilungChat, abteilungEmpfaenger } from "../../modules/chat/logic.js";
 import { sichtbarFuer, leserTokens, aushaengeZuBestaetigen, anschlagEmpfaenger } from "../../modules/anschlaege/logic.js";
 import { aktionenFuer, gruppiere, istOffen, sicheresZiel, tieflinkLesen } from "../../modules/notifications/logic.js";
@@ -157,7 +158,7 @@ describe("Aufgaben und Kompass", () => {
 
 describe("Der Josan-Assistent", () => {
   it("K11.15 Erkennung und Formulierung sind lokal: kein Netzaufruf in lib/assistent", () => {
-    const dir = path.resolve(__dirname, "../../lib/assistent");
+    const dir = fileURLToPath(new URL("../../lib/assistent/", import.meta.url));
     for (const f of ["grammatik.js", "formulierung.js", "planTuer.js"]) {
       const src = fs.readFileSync(path.join(dir, f), "utf8");
       expect(src, f).not.toMatch(/\bfetch\s*\(|supabase|XMLHttpRequest|functions\.invoke/);

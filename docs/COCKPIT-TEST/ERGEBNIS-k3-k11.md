@@ -27,8 +27,8 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 | K11.10 | Mitarbeiter, Lohn | Glocke | Glocke öffnen | „Als Nächstes“ und ZU ERLEDIGEN nach Priorität (kritisch vor wichtig), Infos getrennt | grün | grün: „Tankbeleg seit zwei Wochen offen · kritisch“ oben | GRÜN |
 | K11.11 | Mitarbeiter | MA › Glocke › „Öffnen“ | Klick | Landet im Vorgang, nicht auf der Startseite | grün | grün: „Tankbeleg seit zwei Wochen offen“ → „Zurück zu den Anträgen · Meine Anfragen · Kraftstoff-Konto“ | GRÜN |
 | K11.12 | Lohn | SMART › Lage › KOMPASS | ansehen | Auffälligkeiten (Tankbeleg fehlt, Anfrage offen, Schicht unbestätigt) mit Verantwortlich/Frist/Abschluss | grün | grün: KOMPASS 3 Karten, „Öffnen/Vertagen“ | GRÜN |
-| K11.13 | Büro | Meine Aufgaben › Vorschläge | „＋ Übernehmen“ | Erst die Übernahme macht daraus eine Aufgabe, mit Termin am Ereignis | grün | ausstehend | GRÜN (Bank) |
-| K11.14 | Teamleiter | Koordination › Überwachung | ansehen | Zugewiesene Aufgaben mit offen/überfällig/Organisation offen | grün | ausstehend | GRÜN (Bank) |
+| K11.13 | Büro | Meine Aufgaben › Vorschläge | „＋ Übernehmen“ | Erst die Übernahme macht daraus eine Aufgabe, mit Termin am Ereignis | grün | grün (Kraftstoff): „SYSTEM-VORSCHLÄGE (11)“, je „＋ Übernehmen“ und „📅 bis 08.10.26 · ÜBERFÄLLIG“ (Termin am Ereignis). Auf Staging nicht übernommen, weil der Titel keinen Präfix trägt | GRÜN |
+| K11.14 | Teamleiter | Koordination › Überwachung | ansehen | Zugewiesene Aufgaben mit offen/überfällig/Organisation offen | grün | grün (390/desk): „ÜBERWACHUNG — ZUGEWIESENE AUFGABEN (34)“ mit Status, „ÜBERFÄLLIG“, „Organisation noch nicht vorgeschlagen / akzeptieren“ | GRÜN |
 | K11.15 | alle | Assistent | Satz, den der lokale Motor nicht kennt | Erkennung lokal; Schirm sagt „ohne externes Sprachmodell“ | grün (lib/assistent ohne Netz) | Einsatzleiter, „Erzähl mir bitte einen Witz über Gleisbau“: Aufruf `/functions/v1/assistent-ki`, Antwort „Quelle: KI“, darunter derselbe Satz „…ohne externes Sprachmodell“ | **FRAGE** (FRAGE 1) |
 | K11.16 | Einsatzleiter | Josan-Assistent | „Wo finde ich die Tankbelege?“ | Verstehen und Finden: Hinweis bzw. Weg zum Schirmbild | grün | grün: „Öffnen und zeigen · Das passiert nach deinem Ja: Den Schirm öffnen, der das zeigt“ | GRÜN |
 | K11.17 | Einsatzleiter | Josan-Assistent | „Plane … am … auf …“ | Vorschau; ohne ausdrückliches Ja wird nichts geschrieben | grün | grün: „Im Plan schreiben · nach deinem Ja: Die Person in die freie Zeile der Schicht schreiben · Ja, ausführen · Nein“ (auf Staging kein Ja gedrückt) | GRÜN |
@@ -57,4 +57,4 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 
 ## Stand
 
-20 Punkte · GRÜN 18 · ROT 1 · FRAGE 1 · Fix-Zweige: `fix/cockpit-k11-belegziel`.
+20 Punkte · GRÜN 18 · ROT 1 · FRAGE 1 · Fix-Zweige: `fix/cockpit-k11-belegziel` @ `d387eac48` (Bank 20/20; kontrollen --pruefen, lauf4 kontrollen/liens, leser-anker-poser, w4-rechte, Präfix-Bänke 118/118, db-manifest vergleich, eslint, Nachbarn notifications 553/553: alle EXIT 0). Nach dem Staging-Deploy wird K11.8 am Schirm nachgespielt.
