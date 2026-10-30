@@ -171,7 +171,7 @@ describe("K1 ④ die wichtigsten Listen sagen « nicht geladen » statt « leer 
     expect(m("kraftstoff/components/LeitstandDoppelbelege.jsx")).toMatch(/if \(q\.isError && !liste\.length\) return <LeseFehlerHinweis/);
     expect(m("lohn/components/KlaerungTab.jsx")).toMatch(/!faelle\.length && q\.isError &&\n\s*<LeseFehlerHinweis/);
     expect(m("lohn/components/KlaerungTab.jsx")).toMatch(/!faelle\.length && !q\.isError &&/);
-    expect(m("lohn/components/LohnabzuegeTab.jsx")).toMatch(/\(vq\.isError\n\s*\? <LeseFehlerHinweis/);
+    expect(m("lohn/components/LohnabzuegeTab.jsx")).toMatch(/\(vq\.isError \? <LeseFehlerHinweis/);
     expect(m("lohn/components/BueroKalender.jsx")).toMatch(/<LeseFehlerHinweis quelle="state:antraege"/);
     expect((m("lohn/components/LohnBereich.jsx").match(/<LeerOderFehler quelle=\{PLAN_QUELLE\} className="hint lohn-leer">/g) || []).length).toBe(3);
     expect(m("ln/components/LnManagementView.jsx")).toMatch(/if \(!week\) return <LeerOderFehler quelle=\{\["plan:index", "plan:week:\*"\]\}>/);

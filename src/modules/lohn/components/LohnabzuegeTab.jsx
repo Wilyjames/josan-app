@@ -470,9 +470,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Jeder gewährte Vorschuss steht hier mit Name, Datum und Betrag. Er wird beim GEHALT AM 15. abgezogen: bis zum 15. gewährt → 15. dieses Monats; danach → 15. des Folgemonats. Der Klick „am 15. abgezogen“ schließt den Vorgang, hält ihn im Verlauf fest und informiert den Mitarbeiter.")}</div>
-        {!vorschuesse.length && (vq.isError
-          ? <LeseFehlerHinweis fehler onErneut={() => vq.refetch()} className="hint lohn-leer" text={tt("Die Vorschuss-Anträge konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />
-          : <div className="hint lohn-leer">{tt("Keine Vorschuss-Anträge.")}</div>)}
+        {!vorschuesse.length && (vq.isError ? <LeseFehlerHinweis fehler onErneut={() => vq.refetch()} className="hint lohn-leer" text={tt("Die Vorschuss-Anträge konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} /> : <div className="hint lohn-leer">{tt("Keine Vorschuss-Anträge.")}</div>)}
         {!!vorschuesse.length &&
           /* 05.09.2026 — PREMIUM §9.2 : neuf colonnes d'argent ne se lisent pas
              sur 360 px. Sous 620 px chaque avance devient une carte dont chaque
