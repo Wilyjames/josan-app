@@ -12,6 +12,7 @@ import { maStartUrteil, maStartLeseFehler, MA_START_QUELLE } from "../../lib/maS
 import { maStartZiel } from "../../lib/profil-laden.js";
 import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from "../../lib/leseFehler.js";
 import { normSd } from "../../lib/lohn.js";
+import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 
 const KONTO = { role: "mitarbeiter", mitarbeiterId: "TEST-COCKPIT-ma", email: "p-rolle-mitarbeiter@josan-test.invalid" };
 const leer = () => normSd(null).mitarbeiter;   // was der Kaltstart nach einem gefallenen sGet in der Hand hat
@@ -19,6 +20,14 @@ afterEach(() => _leseFehlerVergessen());
 const urteil = (a) => maStartUrteil(maStartZiel(a));
 
 describe("K29.29 · MA-Start bei Lesefehler der Stammdaten", () => {
+  it("die Quelle ist genau der Schlüssel, aus dem der Kaltstart die Akte liest (stammdatenLesen)", () => {
+    expect(MA_START_QUELLE).toBe("app:stammdaten");
+    expect(MA_START_QUELLE).toBe(STAMMDATEN_KEY);
+  });
+  it("ein Ausfall von « app:stammdaten » (wörtlich gemeldet) wird erkannt", () => {
+    leseFehlerMelden("app:stammdaten", { status: 500 });
+    expect(urteil({ ...KONTO, mitarbeiter: leer() }).ziel).toBe("lesefehler");
+  });
   it("gefallene Lesung (57014) : nicht « keine_akte », sondern « lesefehler »", () => {
     leseFehlerMelden(MA_START_QUELLE, { status: 500, message: "canceling statement due to statement timeout" });
     expect(urteil({ ...KONTO, mitarbeiter: leer() }).ziel).toBe("lesefehler");
