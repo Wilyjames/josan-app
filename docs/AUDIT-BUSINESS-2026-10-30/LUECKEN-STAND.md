@@ -15,8 +15,8 @@ Quellen: die 40 Einzeldateien dieses Ordners (467 Befunde) und `docs/AUTOPILOT/A
 
 | Status | blockierend | hoch | mittel | klein | Summe |
 |---|---:|---:|---:|---:|---:|
-| offen | 0 | 40 | 121 | 140 | 301 |
-| in Arbeit | 0 | 39 | 32 | 13 | 84 |
+| offen | 0 | 36 | 114 | 134 | 284 |
+| in Arbeit | 0 | 43 | 39 | 19 | 101 |
 | wartet auf Inhaber | 1 | 17 | 33 | 15 | 66 |
 | in Prod | 0 | 0 | 0 | 0 | 0 |
 | **Summe** | 1 | 96 | 186 | 168 | **451** |
@@ -201,6 +201,12 @@ Je Paket: ein Agent, zwei Prüfer (einer aus K3, einer aus K4), Bank vorher rot 
 | K3-FIX-W1K-WAECHTER | `fix/w1k-waechter-gate` | 08-B2, 10-M5, 10-K1, 05-K1 |
 | K3-FIX-W1L-RIEGEL | `fix/w1l-riegel-a/b/c` | 15-H2, 07-B-02, 09-H1, 10-H1, 12-1, 12-2, 12-5, 14-H2, 17-H2 |
 | K3-FIX-W1M-RECHTE | `fix/w1m-rechte-live` | 20-H1, 20-M1, 20-M7 |
+| K3-FIX-URLAUB-JAHR | `fix/urlaub-uebertrag → fix/urlaub-jahreslauf` | 18-H1, 18-K4, 18-K5, 18-H4 |
+| K3-FIX-MA-AU | `fix/ma-au` | 02-H1, 02-H3 |
+| K3-FIX-ABWESENHEIT-LISTE | `fix/abwesenheit-liste` | 18-M3, 18-K2, 18-K3 |
+| K3-FIX-KASTEN-LOESCHEN | `fix/kasten-loeschen` | 06-M3, 06-M4 |
+| K3-FIX-CHECKLISTE-TEXTE | `fix/checkliste-texte` | 14-M4, 14-K1, 14-K2 |
+| K3-FIX-GPT-RETEST | `prep/gpt-retest-p06-p10-p11` | GPT-P06, GPT-P10, GPT-P11 |
 
 Ebenfalls laufend, ohne eigene Audit-Lücke: die Notfälle (K4-MA-SPINNER, K4-SIGNATUR, K4-SIGNATUR-LAYOUT, K4-MATERIAL-RUECKGABE, K4-HOTFIX-WARTET), K4-ZIELE-ALLE, K4-QR-NEU, K4-FA-METER, K4-KOLL-EVENTLOG, K4-KOLL-DOKUMENTE, K3-ZUSCHLAG-SAETZE, K3-HELFER-STANDARD, K3-LN-FILTER, K3-STUNDENLOHN. Sie stehen in „nach / Abhängigkeit“, wo ein Paket ihre Dateien berührt. **Die Notfälle haben Vorrang.**
 
@@ -300,9 +306,9 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 01-B10 | klein | `src/legacy/App.js` | Abfragetexte ohne tt() | K3-FIX-MA-MELDUNGEN | `fix/k3-ma-meldungen` |  |  |  | nein | offen |
 | 01-B11 | klein | `src/legacy/App.js` | Die MA-Meldungen bauen auf dem Stand aus der Closure auf ([...msgs, neu]) | K3-FIX-MA-MELDUNGEN | `fix/k3-ma-meldungen` |  |  |  | nein | offen |
 | 01-B12 | klein | `src/ma/MaSchlank.js` | Die Schale (falls angeschaltet) zeigt keinen Ladehinweis | K3-FIX-MA-SCHALE | `fix/k3-ma-schale` |  |  |  | nein | offen |
-| 02-H1 | hoch | `src/legacy/App.js` | Der MA kann die AU nicht nachreichen. | K3-FIX-MA-AU | `fix/k3-ma-au` |  |  |  | nein | offen |
+| 02-H1 | hoch | `src/legacy/App.js` | Der MA kann die AU nicht nachreichen. | K3-FIX-MA-AU | `fix/ma-au` |  |  |  | nein | in Arbeit · K3-FIX-MA-AU · `fix/ma-au` |
 | 02-H2 | hoch | `src/legacy/App.js` | „Sonstiges“ (und „Fortbildung“) wird bezahlt, aber nicht vom Urlaubskonto abgezogen. Der MA wählt die Art s … | — | `fix/w1e-urlaub` |  |  |  | nein | in Arbeit · K3-FIX-W1E-URLAUB · `fix/w1e-urlaub` |
-| 02-H3 | hoch | `src/legacy/App.js` | Eine Krankmeldung mit AU-Foto geht im Funkloch überhaupt nicht raus. | K3-FIX-MA-AU | `fix/k3-ma-au` |  |  |  | nein | offen |
+| 02-H3 | hoch | `src/legacy/App.js` | Eine Krankmeldung mit AU-Foto geht im Funkloch überhaupt nicht raus. | K3-FIX-MA-AU | `fix/ma-au` |  |  |  | nein | in Arbeit · K3-FIX-MA-AU · `fix/ma-au` |
 | 02-M1 | mittel | `src/legacy/App.js` | Der MA kann einen eigenen offenen Antrag nicht zurückziehen. | K3-FIX-MA-ANTRAG-LISTE | `fix/k3-ma-antrag-liste` |  |  |  | nein | offen |
 | 02-M2 | mittel | `src/legacy/App.js` | Ablehnungsgrund und Rückfrage sind beim MA in „Anträge“ nicht zu sehen. | K3-FIX-MA-ANTRAG-LISTE | `fix/k3-ma-antrag-liste` |  |  |  | nein | offen |
 | 02-M3 | mittel | `src/legacy/App.js` | Weder Resturlaub noch Tageszahl beim Beantragen und Entscheiden. Überziehen wird nicht gewarnt. | K3-FIX-URLAUB-RIEGEL | `fix/k3-urlaub-riegel` |  |  |  | nein | Dublette → 18-H2 |
@@ -354,8 +360,8 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 06-H2 | hoch | `src/legacy/App.js` | „Besondere Anforderungen“ hängen an der Positionsnummer der Woche | K3-FIX-KASTEN-HINWEISE | `fix/k3-kasten-hinweise` |  |  |  | nein | wartet auf Inhaber (E11) |
 | 06-M1 | mittel | `src/legacy/App.js` | Globales Löschen übergeht die Rollen-Prüfung der Kaskade | — |  |  |  |  | nein | wartet auf Inhaber (E10) |
 | 06-M2 | mittel | `src/legacy/App.js` | Hinweis-Feld schreibt je Taste die ganze Map und ist nicht monatsgesperrt | K3-FIX-PLAN-KASTEN | `fix/w1h-plan-kasten` |  |  |  | nein | in Arbeit · K3-FIX-W1H-PLAN-KASTEN · `fix/w1h-plan-kasten` |
-| 06-M3 | mittel | `src/lib/baustelleCascade.js:991-997` | Löschen bricht wegen späterer LN ab, ohne Ausweg | K3-FIX-KASTEN-LOESCHEN | `fix/k3-kasten-loeschen` |  |  |  | nein | offen |
-| 06-M4 | mittel | `src/legacy/App.js` | „Baustelle überall löschen“ arbeitet nach Namen und zeigt nur eine Zahl | K3-FIX-KASTEN-LOESCHEN | `fix/k3-kasten-loeschen` |  |  |  | nein | offen |
+| 06-M3 | mittel | `src/lib/baustelleCascade.js:991-997` | Löschen bricht wegen späterer LN ab, ohne Ausweg | K3-FIX-KASTEN-LOESCHEN | `fix/kasten-loeschen` |  |  |  | nein | in Arbeit · K3-FIX-KASTEN-LOESCHEN · `fix/kasten-loeschen` |
+| 06-M4 | mittel | `src/legacy/App.js` | „Baustelle überall löschen“ arbeitet nach Namen und zeigt nur eine Zahl | K3-FIX-KASTEN-LOESCHEN | `fix/kasten-loeschen` |  |  |  | nein | in Arbeit · K3-FIX-KASTEN-LOESCHEN · `fix/kasten-loeschen` |
 | 06-K1 | klein | `src/legacy/App.js` | „×“ (alles löschen) direkt neben „✕ Zuklappen“ | K3-FIX-PLAN-KASTEN | `fix/k3-plan-kasten` |  |  |  | nein | offen |
 | 06-K2 | klein | `src/modules/einsatzsteuerung/components/BaustelleEigentum.js` | Maßnahme „gilt für alle Tage dieser Baustelle“, gespeichert aber je Kasten und Woche | K3-FIX-PLAN-KASTEN | `fix/k3-plan-kasten` |  |  |  | nein | offen |
 | 06-K3 | klein | `src/lib/roles.js:922` | Teamleiter sieht den Kasten nur lesend, ohne Hinweis warum | K3-FIX-PLAN-KASTEN | `fix/k3-plan-kasten` |  |  |  | nein | offen |
@@ -441,10 +447,10 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 14-M1 | mittel | `src/lib/roles.js:1339` | Rechte ohne Oberfläche: abzeichnen ja, ablegen und vorbereiten nein | — |  |  |  |  | nein | wartet auf Inhaber (E16) |
 | 14-M2 | mittel | `src/modules/projekte/repository.js:216-235` | Ein OK-Kästchen schreibt den ganzen Akten-Speicher | — |  |  |  |  | nein | wartet auf Inhaber (E13) |
 | 14-M3 | mittel | `src/modules/phasec/PhaseCSchirme.js` | Eine Kontrolle je Baustelle, aber der Schirm ist an eine Kalenderwoche gebunden | — |  |  |  |  | nein | wartet auf Inhaber (E17) |
-| 14-M4 | mittel | `src/modules/projekte/components/Checkliste.js` | Veralteter Hinweis zur IST-Spalte | K3-FIX-CHECKLISTE-TEXTE | `fix/k3-checkliste-texte` |  |  |  | nein | offen |
+| 14-M4 | mittel | `src/modules/projekte/components/Checkliste.js` | Veralteter Hinweis zur IST-Spalte | K3-FIX-CHECKLISTE-TEXTE | `fix/checkliste-texte` |  |  |  | nein | in Arbeit · K3-FIX-CHECKLISTE-TEXTE · `fix/checkliste-texte` |
 | 14-M5 | mittel | `src/modules/projekte/components/KontrolleVorbereiten.js` | Zwei Erfolgsmeldungen, eine davon falsch, wenn nichts neu erzeugt wird | K3-FIX-KONTROLLE | `fix/w1f-ehrliche-rueckmeldung` |  |  |  | nein | in Arbeit · K3-FIX-W1F-RUECKMELDUNG · `fix/w1f-ehrliche-rueckmeldung` |
-| 14-K1 | klein | `src/modules/projekte/components/Checkliste.js` | Französische Anführungszeichen im deutschen Text | K3-FIX-CHECKLISTE-TEXTE | `fix/k3-checkliste-texte` |  |  |  | nein | offen |
-| 14-K2 | klein | `src/lib/checkliste.js:141` | Interne Begriffe im Nutzertext | K3-FIX-CHECKLISTE-TEXTE | `fix/k3-checkliste-texte` |  |  |  | nein | offen |
+| 14-K1 | klein | `src/modules/projekte/components/Checkliste.js` | Französische Anführungszeichen im deutschen Text | K3-FIX-CHECKLISTE-TEXTE | `fix/checkliste-texte` |  |  |  | nein | in Arbeit · K3-FIX-CHECKLISTE-TEXTE · `fix/checkliste-texte` |
+| 14-K2 | klein | `src/lib/checkliste.js:141` | Interne Begriffe im Nutzertext | K3-FIX-CHECKLISTE-TEXTE | `fix/checkliste-texte` |  |  |  | nein | in Arbeit · K3-FIX-CHECKLISTE-TEXTE · `fix/checkliste-texte` |
 | 14-K3 | klein | `src/modules/projekte/components/KontrolleErfassung.js` | Kein Speichern-Hinweis bei Seitenwechsel in der Erfassung | K3-FIX-KONTROLLE | `fix/k3-kontrolle` |  |  |  | nein | offen |
 | 14-K4 | klein | `src/modules/projekte/components/KontrolleErfassung.js` | Fotos werden einzeln und unkomprimiert geladen | K3-FIX-KONTROLLE | `fix/k3-kontrolle` |  |  |  | nein | offen |
 | 15-H1 | hoch | `src/modules/lohn/components/LohnBereich.js` | Keine Sammel-Freigabe: n Mitarbeiter = n Dialoge und n Ketten von mindestens 7 Netz-Schritten | K3-FIX-LOHN-SAMMELFREIGABE | `fix/k3-lohn-sammelfreigabe` |  |  |  | nein | offen |
@@ -486,20 +492,20 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | 17-K3 | klein | `dokumentation/repository.js:1213` | zusammenstellen läuft mit drole: "master" | K3-FIX-ABSCHLUSS-HINTERGRUND | `fix/k3-abschluss-hintergrund` |  |  |  | nein | offen |
 | 17-K4 | klein | `repository.js:186-189` | Jede Sperrprüfung liest das ganze Abschluss-Objekt | — |  |  |  |  | nein | wartet auf Inhaber (E13) |
 | 17-K5 | klein | `repository.js:66` | Schreibweise im Rechte-Toast | K3-FIX-ABSCHLUSS-DIALOG | `fix/k3-abschluss-dialog` |  |  |  | nein | offen |
-| 18-H1 | hoch | `src/modules/verwaltung/logic.js:1309` | Jahreswechsel: Übertrag wird nicht berechnet, verfallener Übertrag lebt wieder auf | K3-FIX-URLAUB-UEBERTRAG | `fix/k3-urlaub-uebertrag` |  |  |  | nein | offen |
+| 18-H1 | hoch | `src/modules/verwaltung/logic.js:1309` | Jahreswechsel: Übertrag wird nicht berechnet, verfallener Übertrag lebt wieder auf | K3-FIX-URLAUB-UEBERTRAG | `fix/urlaub-uebertrag → fix/urlaub-jahreslauf` |  |  |  | nein | in Arbeit · K3-FIX-URLAUB-JAHR · `fix/urlaub-uebertrag → fix/urlaub-jahreslauf` |
 | 18-H2 | hoch | `src/legacy/App.js` | Genehmigen ohne Resturlaub: keine Anzeige, keine Warnung, falsche Rollen | K3-FIX-URLAUB-RIEGEL | `fix/w1e-urlaub` |  |  |  | nein | in Arbeit · K3-FIX-W1E-URLAUB · `fix/w1e-urlaub` |
 | 18-H3 | hoch | `src/modules/abwesenheit/wirkung.js:116` | Glocke „Krank im Urlaub — Urlaubskonto prüfen“ führt die Lohn-Rolle ins Leere | K3-FIX-URLAUB-RIEGEL | `fix/w1e-urlaub` |  |  |  | nein | in Arbeit · K3-FIX-W1E-URLAUB · `fix/w1e-urlaub` |
-| 18-H4 | hoch | `src/legacy/App.js` | Kein automatischer Jahreswechsel: Konten bleiben im Vorjahr stehen | K3-FIX-URLAUB-JAHRESLAUF | `fix/k3-urlaub-jahreslauf` |  |  |  | nein | offen |
+| 18-H4 | hoch | `src/legacy/App.js` | Kein automatischer Jahreswechsel: Konten bleiben im Vorjahr stehen | K3-FIX-URLAUB-JAHRESLAUF | `fix/urlaub-uebertrag → fix/urlaub-jahreslauf` |  |  |  | nein | in Arbeit · K3-FIX-URLAUB-JAHR · `fix/urlaub-uebertrag → fix/urlaub-jahreslauf` |
 | 18-M1 | mittel | `src/lib/vertrag.js:52` | Teilzeit: 12 Tage Standard bei Zählung Montag bis Freitag | — |  |  |  |  | nein | wartet auf Inhaber (E05) |
 | 18-M2 | mittel | `src/lib/vertrag.js:52` | Kein anteiliger Anspruch bei Eintritt oder Austritt | — |  |  |  |  | nein | wartet auf Inhaber (E05) |
-| 18-M3 | mittel | `src/modules/abwesenheit/components/AbwesenheitenView.js` | Übersicht Abwesenheiten ohne Filter, Kalender und Export | K3-FIX-ABWESENHEIT-LISTE | `fix/k3-abwesenheit-liste` |  |  |  | nein | offen |
+| 18-M3 | mittel | `src/modules/abwesenheit/components/AbwesenheitenView.js` | Übersicht Abwesenheiten ohne Filter, Kalender und Export | K3-FIX-ABWESENHEIT-LISTE | `fix/abwesenheit-liste` |  |  |  | nein | in Arbeit · K3-FIX-ABWESENHEIT-LISTE · `fix/abwesenheit-liste` |
 | 18-M4 | mittel | `src/modules/abwesenheit/repository.js:57` | Egress: ganze Blobs für Abwesenheit und Konto | — |  |  |  |  | nein | wartet auf Inhaber (E13) |
 | 18-M5 | mittel | `src/modules/verwaltung/components/VerwaltungBereich.js` | „Genommen“ von Hand änderbar neben dem automatischen Register | K3-FIX-URLAUB-KONTO | `fix/k3-urlaub-konto` |  |  |  | nein | offen |
 | 18-K1 | klein | `src/modules/verwaltung/components/VerwaltungBereich.js` | Spalte „Übertrag verfällt“ ist beim Bearbeiten ein Jahresfeld | K3-FIX-URLAUB-KONTO | `fix/k3-urlaub-konto` |  |  |  | nein | offen |
-| 18-K2 | klein | `src/modules/abwesenheit/components/AbwesenheitenView.js` | Liste „Urlaub (genehmigt)“ zeigt keine Tage | K3-FIX-ABWESENHEIT-LISTE | `fix/k3-abwesenheit-liste` |  |  |  | nein | offen |
-| 18-K3 | klein | `src/modules/abwesenheit/components/AbwesenheitenView.js` | AU nachreichen speichert die Datei vor der Prüfung | K3-FIX-ABWESENHEIT-LISTE | `fix/k3-abwesenheit-liste` |  |  |  | nein | offen |
-| 18-K4 | klein | `src/modules/verwaltung/repository.js:2510` | Übertragsverfall wird nur beim Öffnen des Schirms „Urlaub“ verbucht | K3-FIX-URLAUB-UEBERTRAG | `fix/k3-urlaub-uebertrag` |  |  |  | nein | offen |
-| 18-K5 | klein | `src/legacy/App.js` | Veraltete Kommentare zum Verfallstag | K3-FIX-URLAUB-UEBERTRAG | `fix/k3-urlaub-uebertrag` |  |  |  | nein | offen |
+| 18-K2 | klein | `src/modules/abwesenheit/components/AbwesenheitenView.js` | Liste „Urlaub (genehmigt)“ zeigt keine Tage | K3-FIX-ABWESENHEIT-LISTE | `fix/abwesenheit-liste` |  |  |  | nein | in Arbeit · K3-FIX-ABWESENHEIT-LISTE · `fix/abwesenheit-liste` |
+| 18-K3 | klein | `src/modules/abwesenheit/components/AbwesenheitenView.js` | AU nachreichen speichert die Datei vor der Prüfung | K3-FIX-ABWESENHEIT-LISTE | `fix/abwesenheit-liste` |  |  |  | nein | in Arbeit · K3-FIX-ABWESENHEIT-LISTE · `fix/abwesenheit-liste` |
+| 18-K4 | klein | `src/modules/verwaltung/repository.js:2510` | Übertragsverfall wird nur beim Öffnen des Schirms „Urlaub“ verbucht | K3-FIX-URLAUB-UEBERTRAG | `fix/urlaub-uebertrag → fix/urlaub-jahreslauf` |  |  |  | nein | in Arbeit · K3-FIX-URLAUB-JAHR · `fix/urlaub-uebertrag → fix/urlaub-jahreslauf` |
+| 18-K5 | klein | `src/legacy/App.js` | Veraltete Kommentare zum Verfallstag | K3-FIX-URLAUB-UEBERTRAG | `fix/urlaub-uebertrag → fix/urlaub-jahreslauf` |  |  |  | nein | in Arbeit · K3-FIX-URLAUB-JAHR · `fix/urlaub-uebertrag → fix/urlaub-jahreslauf` |
 | 19-H1 | hoch | `docs/AUTOPILOT/EMAIL-ENTFERNEN-app_stammdaten-prod-2026-10-16T14-35-32-174Z.js` | Prod-Sicherungen mit Personen-Stammdaten liegen im Repository | K3-FIX-DATENSCHUTZ-REPO | `fix/w1a-datenschutz` |  |  |  | nein | in Arbeit · K3-FIX-W1A-DATENSCHUTZ · `fix/w1a-datenschutz` |
 | 19-H2 | hoch | `src/legacy/App.js` | „Urlaub/J.“ in den Stammdaten wirkt nach dem ersten Speichern des Urlaubskontos nicht mehr, und ein leerer … | K3-FIX-URLAUB-KONTO | `fix/w1e-urlaub` |  |  |  | nein | in Arbeit · K3-FIX-W1E-URLAUB · `fix/w1e-urlaub` |
 | 19-M1 | mittel | `src/legacy/App.js` | Knopf „📲 App-Datei mit Daten (für Mitarbeiter)“ hat in Prod keine Wirkung | K3-FIX-STAMMDATEN-KLEIN | `fix/w1a-datenschutz` |  |  |  | nein | in Arbeit · K3-FIX-W1A-DATENSCHUTZ · `fix/w1a-datenschutz` |
@@ -764,9 +770,9 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 | GPT-P18 | hoch | `src/styles.js` | CSS minifizieren, Tokens trennen, je Domäne laden | — |  |  |  |  | nein | in Arbeit: K4-GPT-PERF-BUNDLE (+ 34-2) |
 | GPT-P20 | mittel | `src/main.jsx:164` | registerNachfuehrung an die Nutzungsorte verlegen | — |  |  |  |  | nein | in Arbeit: K4-GPT-PERF-BUNDLE |
 | GPT-O01 | klein | `public/sw.js:38` | Bank „Build-Assets ≤ MAX_ASSETS“ vor jedem Split | — |  |  |  |  | nein | in Arbeit: K4-GPT-PERF-BUNDLE |
-| GPT-P06 | mittel | `src/lib/outboxIdb.js:30` | Staging-Retest v2:outbox_idb, dann Schalter-Entscheid | K3-FIX-GPT-RETEST | `fix/k3-gpt-retest` |  |  |  | nein | offen |
-| GPT-P10 | mittel | `src/modules/chat/repository.js:1557` | Staging-Retest chat:bilanz = server, Offline-Spiegel entscheiden | K3-FIX-GPT-RETEST | `fix/k3-gpt-retest` |  |  |  | nein | offen |
-| GPT-P11 | mittel | `src/modules/chat/repository.js:1557` | wie P10 (gleicher Schalter) | K3-FIX-GPT-RETEST | `fix/k3-gpt-retest` |  |  |  | nein | offen |
+| GPT-P06 | mittel | `src/lib/outboxIdb.js:30` | Staging-Retest v2:outbox_idb, dann Schalter-Entscheid | K3-FIX-GPT-RETEST | `prep/gpt-retest-p06-p10-p11` |  |  |  | nein | in Arbeit · K3-FIX-GPT-RETEST · `prep/gpt-retest-p06-p10-p11` |
+| GPT-P10 | mittel | `src/modules/chat/repository.js:1557` | Staging-Retest chat:bilanz = server, Offline-Spiegel entscheiden | K3-FIX-GPT-RETEST | `prep/gpt-retest-p06-p10-p11` |  |  |  | nein | in Arbeit · K3-FIX-GPT-RETEST · `prep/gpt-retest-p06-p10-p11` |
+| GPT-P11 | mittel | `src/modules/chat/repository.js:1557` | wie P10 (gleicher Schalter) | K3-FIX-GPT-RETEST | `prep/gpt-retest-p06-p10-p11` |  |  |  | nein | in Arbeit · K3-FIX-GPT-RETEST · `prep/gpt-retest-p06-p10-p11` |
 | GPT-P14 | klein | `src/modules/notifications/repository.js:1178` | Notifications-Liste paginiert mit Cursor | K4-FIX-GLOCKE-LESEN | `fix/k4-glocke-lesen` |  |  |  | nein | offen |
 | GPT-P15 | mittel | `src/lib/verlaufTabelle.js:42` | Prod-Wert verlaufModus lesend feststellen; Umzug VERLAUF abschließen | K4-FIX-VERLAUF-LESEN | `fix/k4-verlauf-lesen` |  |  |  | nein | offen |
 
@@ -777,3 +783,4 @@ Sortiert nach Bereich, dann nach der Reihenfolge der Einzeldatei. „Ort“ ist 
 |---|---|---|
 | 2026-10-30 12:1x | Erste Fassung: 481 Einträge, Pakete K3/K4 geschnitten, Entscheide gesammelt | K3-AUDIT-GESAMT |
 | 2026-10-30 12:3x | Welle 1 von Leitstand K3 (13 Agenten, #20 6522792558) als „in Arbeit“ eingetragen. 02-H2: das Warnschild kommt mit W1E, die Regel bleibt E04 | K3-AUDIT-GESAMT |
+| 2026-10-30 13:xx | Sechs weitere K3-Pakete als „in Arbeit“ eingetragen: URLAUB-JAHR, MA-AU, ABWESENHEIT-LISTE, KASTEN-LOESCHEN, CHECKLISTE-TEXTE, GPT-RETEST | K3-AUDIT-GESAMT |
