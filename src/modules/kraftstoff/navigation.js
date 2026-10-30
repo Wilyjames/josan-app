@@ -45,7 +45,7 @@
 import { clean, zahlAusDe, slug } from "../../lib/format.js";
 import { berlinTag } from "../../lib/dates.js";
 import { anfrageZeitpunkt, belegFehlt, istGenehmigt, leitstandSortiert,
-  periodenKey } from "./logic.js";
+  periodenKey, betragDerAnfrage, kmDerAnfrage } from "./logic.js";
 
 /** Les quatre cases du compteur. `key` porte le CODE, jamais le mot traduit
  *  (même règle que `statusInfo`) ; `quer` dit celle qui traverse les autres. */
@@ -100,6 +100,11 @@ export function kraftstoffZeile(a, { fahrzeuge = [] } = {}) {
   const zeitpunkt = anfrageZeitpunkt(a);
   const freigegeben = a.betragFreigegeben == null ? null : +a.betragFreigegeben;
   const vorschlag = a.betragVorschlag == null ? null : +a.betragVorschlag;
+  // « PAS de montant » n'est pas « zéro ». `betragDerAnfrage` rend 0 dans les
+  // deux cas — c'est juste pour les Kosten, qui additionnent — mais un écran
+  // doit pouvoir écrire « Betrag offen » au lieu d'un « 0,00 € » qui ferait
+  // croire à une demande chiffrée à rien.
+  const chiffriert = freigegeben != null || vorschlag != null;
   return {
     id: a.id,
     anfrage: a,                       // la carte garde sa source : l'écran décide
@@ -115,12 +120,18 @@ export function kraftstoffZeile(a, { fahrzeuge = [] } = {}) {
     baustelle: clean(a.schichtInfo && a.schichtInfo.baustelle),
     baustelleKey: baustelleKeyVon(a),
     tankstelle: tankstelleVon(a),
-    // Le montant qui compte est celui qui est SORTI quand il existe ; le
-    // Vorschlag ne vaut que tant que personne n'a tranché. Les deux restent
-    // lisibles à côté : une navigation qui n'en montre qu'un cache l'écart.
-    betrag: freigegeben != null ? freigegeben : vorschlag,
+    // LE MONTANT EST CELUI DU MODULE, pas un second calcul. C'est
+    // `betragDerAnfrage` qui remonte dans les Kosten du Statistiker
+    // (Wortlaut 19.07) : une navigation qui refait la règle afficherait un
+    // jour d'autres euros que la Rentabilität de la même Baustelle, et
+    // personne ne saurait lequel croire. Les deux montants restent lisibles
+    // à côté — une liste qui n'en montre qu'un cache l'écart de la Freigabe.
+    betrag: chiffriert ? betragDerAnfrage(a) : null,
     betragFreigegeben: freigegeben,
     betragVorschlag: vorschlag,
+    // Les km de l'ordre (« Wege ») : le serveur d'abord, le recalcul hors
+    // ligne ensuite — `kmDerAnfrage` le sait déjà.
+    km: kmDerAnfrage(a),
     besonderheit: !!a.besonderheit,
     iso: berlinTag(zeitpunkt) || "",
     kw: periodenKey(zeitpunkt, "woche"),

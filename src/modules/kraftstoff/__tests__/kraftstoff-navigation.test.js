@@ -32,6 +32,8 @@ import {
   NAV_LAGEN, kwVerschieben, kwHeute, zeitraumFenster, imFenster,
   kraftstoffAchsenWerte, kraftstoffNavigation,
 } from "../navigation.js";
+// Les autorités du module, confrontées à ce que la navigation rend.
+import { betragDerAnfrage, kmDerAnfrage } from "../logic.js";
 
 const FAHRZEUGE = [
   { id: "f1", kennzeichen: "SP-JO 123", name: "Caddy" },
@@ -503,5 +505,65 @@ describe("⑦ les lignes déjà faites ne se refont pas", () => {
     const nav = kraftstoffNavigation({ fahrzeuge: FAHRZEUGE });
     expect(nav.gelesen).toBe(false);
     expect(nav.zeilen).toBe(undefined);
+  });
+});
+
+// ============================================================
+//  ⑧ LA NAVIGATION NE RECALCULE PAS CE QUE LE MODULE SAIT DÉJÀ DIRE.
+//
+//  Deux faits avaient ici une seconde définition, écrite de ma main :
+//   · LE MONTANT. `betragDerAnfrage` (logic.js) est l'autorité — c'est ce
+//     montant-là qui remonte dans les Kosten du Statistiker (Wortlaut 19.07).
+//     Une navigation qui le recalcule finirait par afficher d'autres euros
+//     que la Rentabilität de la même Baustelle, et personne ne saurait lequel
+//     croire. La règle est la même ; ce n'est pas une raison pour l'écrire
+//     deux fois — c'est la raison pour laquelle la divergence passerait
+//     inaperçue le jour où l'une des deux change.
+//   · LES KILOMÈTRES. `kmDerAnfrage` sait déjà que le serveur l'emporte et
+//     que, hors ligne, le trajet se recalcule (simple ×2 si aller-retour,
+//     plus les Umwege).
+//
+//  Ce que la navigation garde en propre : « il n'y a PAS de montant » ≠
+//  « le montant est zéro ». `betragDerAnfrage` rend 0 dans les deux cas,
+//  parce que les Kosten additionnent ; un écran, lui, doit pouvoir dire
+//  « Betrag offen » plutôt qu'afficher « 0,00 € » sur une demande que
+//  personne n'a encore chiffrée.
+// ============================================================
+describe("⑧ une seule autorité pour le montant et pour les km", () => {
+  it("le montant est CELUI du module, au centime", () => {
+    for (const a of [anfrage({ betragFreigegeben: 14.2 }), anfrage({ betragVorschlag: 9.99 }),
+                     anfrage({ betragVorschlag: 0, betragFreigegeben: null })]) {
+      const z = kraftstoffZeile(a, { fahrzeuge: FAHRZEUGE });
+      expect(z.betrag).toBe(betragDerAnfrage(a));
+    }
+  });
+
+  it("aucun montant du tout : `null`, pas 0 — « Betrag offen » n'est pas « 0,00 € »", () => {
+    const z = kraftstoffZeile(anfrage({ betragVorschlag: null, betragFreigegeben: null }),
+      { fahrzeuge: FAHRZEUGE });
+    expect(z.betrag).toBe(null);
+    expect(betragDerAnfrage({ betragVorschlag: null, betragFreigegeben: null })).toBe(0);
+  });
+
+  it("un montant de ZÉRO réglé reste zéro — il a été chiffré", () => {
+    const z = kraftstoffZeile(anfrage({ betragVorschlag: null, betragFreigegeben: 0 }),
+      { fahrzeuge: FAHRZEUGE });
+    expect(z.betrag).toBe(0);
+  });
+
+  it("les km sont CEUX du module : le serveur d'abord, le recalcul ensuite", () => {
+    const vomServer = anfrage({ rest: { kmBerechnet: 165.8, kmEinfach: 78.2, hinRueck: true } });
+    expect(kraftstoffZeile(vomServer, { fahrzeuge: FAHRZEUGE }).km).toBe(kmDerAnfrage(vomServer));
+    expect(kraftstoffZeile(vomServer, { fahrzeuge: FAHRZEUGE }).km).toBe(165.8);
+
+    // Hors ligne : pas de kmBerechnet — le trajet se recalcule (×2 + Umwege).
+    const offline = anfrage({ rest: { kmEinfach: 40, hinRueck: true,
+      umwege: [{ adresse: "Baumarkt", grund: "Material", km: 5 }] } });
+    expect(kraftstoffZeile(offline, { fahrzeuge: FAHRZEUGE }).km).toBe(kmDerAnfrage(offline));
+    expect(kraftstoffZeile(offline, { fahrzeuge: FAHRZEUGE }).km).toBe(85);
+  });
+
+  it("rien pour calculer les km : `null`, et la ligne ne prétend pas à zéro km", () => {
+    expect(kraftstoffZeile(anfrage(), { fahrzeuge: FAHRZEUGE }).km).toBe(null);
   });
 });

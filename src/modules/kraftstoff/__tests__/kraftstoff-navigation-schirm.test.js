@@ -374,3 +374,33 @@ describe("⑪ le Leitstand ne refabrique pas les lignes à chaque rendu", () => 
     expect(LT).toMatch(/import \{[^}]*useMemo[^}]*\} from "react"/);
   });
 });
+
+// ============================================================
+//  ⑫ LES WEGE SE VOIENT (ordre K4, point 1 : « Wege/Toleranz »).
+//
+//  Les kilomètres sont la raison du montant : c'est d'eux que sort le
+//  Vorschlag (km × Verbrauch/100 × Preis, plus la Weg-Toleranz). Les cacher
+//  dans une navigation du carburant obligerait à ouvrir chaque carte pour
+//  comprendre pourquoi une demande coûte 24,87 € et sa voisine 13,00 €.
+//
+//  Ce sont les km DÉJÀ au dossier (`kmDerAnfrage`) — aucune source d'adresses
+//  n'est fabriquée ici ; celle de K1-UNTERKUNFT-ADRESSEN (`baustellenAdresse`)
+//  viendra par-dessus, elle ne remplace pas ce qui est buché.
+// ============================================================
+describe("⑫ les km de la demande se lisent sur la ligne", () => {
+  const MIT_KM = [anfrage({ id: "km", rest: { kmBerechnet: 165.8 } })];
+  const navKm = (o = {}) => kraftstoffNavigation({ anfragen: MIT_KM, fahrzeuge: FAHRZEUGE,
+    zeitraum: { art: "alles" }, ...o });
+
+  it("les km s'affichent en nombre allemand, avec leur unité", () => {
+    const h = schirm({ nav: navKm() });
+    expect(h).toContain("165,8");
+    expect(h).toContain("km");
+  });
+
+  it("sans km au dossier, la ligne n'invente pas un zéro", () => {
+    const h = schirm({ nav: nav({ achse: "baustelle" }) });
+    const i = h.indexOf('data-id="o"');
+    expect(h.slice(i, i + 500)).not.toMatch(/0 km|0,0 km/);
+  });
+});

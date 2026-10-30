@@ -78,6 +78,10 @@ function NavZeile({ z, achse }) {
       </div>
       <div className="kf-item-g">{zeilenZusatz(z, achse)}</div>
       <div className="kf-item-z">
+        {/* Les Wege : d'eux sort le montant (km × Verbrauch/100 × Preis, plus
+            la Weg-Toleranz). Sans eux, on ne peut pas lire pourquoi une
+            demande coûte 24,87 € et sa voisine 13,00 €. */}
+        {z.km != null && <span>≈ {String(z.km).replace(".", ",")} km</span>}
         {z.betragFreigegeben != null
           ? <span className="kf-frei">✓ {tt("Freigegeben")}: <b>{euro(z.betragFreigegeben)}</b></span>
           : z.betragVorschlag != null
