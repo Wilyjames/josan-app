@@ -10,7 +10,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { berlinTag } from "../../lib/dates.js";
-import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt } from "./logic.js";
+import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 // VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
@@ -139,7 +139,7 @@ const _roh = {
       // Bloc 25 : la DESTINATION est un champ propre (défaut : la Baustelle).
       zielOrt: daten.zielOrt || daten.baustelle || "",
       fahrzeugId: daten.fahrzeugId || null, fahrerId: daten.fahrerId || null,
-      fahrerName: daten.fahrerName || "", plaetze: +daten.plaetze || 0,
+      fahrerName: daten.fahrerName || "", plaetze: plaetzeVorgabe(daten.plaetze, daten.fahrzeugId, daten.fahrzeuge), // 07-B-02
       mehrfahrzeugGrund: schonDa > 0 ? String(daten.mehrfahrzeugGrund).trim() : null,
       mitfahrer: [], ts: new Date().toISOString() };
     await sSet(FAHRG_KEY, { fahrten: [...alt, f] });
@@ -191,6 +191,13 @@ const _roh = {
     // sinon la règle ne tiendrait qu'à la création, et une modification
     // suffirait à y mettre la voiture qui est au garage.
     if (patch && "fahrzeugId" in patch) fahrzeugPruefen(neu.fahrzeugId, patch.fahrzeuge); if (patch && "fahrzeugId" in patch) plaetzeNachFahrzeug(f, neu, patch); // n°11
+    // AUDIT 07-B-02 — les places se corrigent à la main ; vide = celles du
+    // véhicule, et jamais moins que les passagers déjà à bord (Regel 8).
+    if (patch && "plaetze" in patch) {
+      neu.plaetze = plaetzeVorgabe(patch.plaetze, neu.fahrzeugId, patch.fahrzeuge);
+      if (ueberbelegt(neu))
+        throw new Error(`Zu wenig Plätze (${neu.plaetze}) für ${(neu.mitfahrer || []).length} Mitfahrer — erst aussteigen lassen (Regel 8).`);
+    }
     // « Le changement de conducteur (TEST 78) contourne la porte du permis »
     // — 02.09.2026, agents. La phrase juste au-dessus vaut MOT POUR MOT pour
     // le CONDUCTEUR : Wortlaut 170 / décision Q16 du 26.08 — personne ne

@@ -402,6 +402,20 @@ export function sitzplaetze(fahrzeug) {
   return SITZE_STANDARD[clean(fahrzeug && fahrzeug.typ)] || SITZE_STANDARD.auto;
 }
 
+/** AUDIT 07-B-02 (30.10.2026) — LES PLACES D'UNE FAHRT QUAND PERSONNE NE LES
+ *  DIT. `+plaetze || 0` donnait 0 à un champ vide : chaque « Einsteigen »
+ *  finissait sur « Auto ist voll ». Un nombre > 0 vaut ; sinon les places du
+ *  véhicule (`sitzplaetze`, comme `fahrtAusVorschlag`) ; un Privatauto ou un
+ *  véhicule hors liste prend la valeur « auto ». Seule une Fahrt SANS
+ *  véhicule reste à 0. */
+export function plaetzeVorgabe(plaetze, fahrzeugId, fahrzeuge) {
+  const n = +plaetze;
+  if (n > 0) return Math.floor(n);
+  if (!fahrzeugId) return 0;
+  const fz = (Array.isArray(fahrzeuge) ? fahrzeuge : []).find((x) => x && x.id === fahrzeugId);
+  return fz ? sitzplaetze(fz) : SITZE_STANDARD.auto;
+}
+
 /** La clé de zone d'habitation : la PLZ si on l'a, sinon le nom de la ville. */
 export function wohnzone(adresse) {
   const plz = plzVon(adresse);

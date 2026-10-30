@@ -408,3 +408,8 @@ export async function adressePruefen(adresse){
   // refus, et `geprueft: false` dit que rien n'a ete mesure.
   return{status:"unbekannt",grund:grund||null,geprueft:false};
 }
+// AUDIT 10-H1 (30.10.2026) — LA REGLE DE REPLI, UNE SEULE. Bloquer seulement
+// ce qui est SU : une adresse vide, ou une adresse que les sources ont
+// declaree inconnue (`grund === null`). Une source muette (429, 5xx, reseau)
+// ne sait rien : on continue comme hors ligne, « Berechnung folgt ».
+export const adresseBlockiert=(r)=>!r||r.status==="leer"||(r.status!=="geprueft"&&!r.grund);

@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
   fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../repository.js";
 import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
-  planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, kraftstoffKonflikte,
+  planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, plaetzeVorgabe, kraftstoffKonflikte,
   FG_REGELN_STANDARD, fahrtenOhneSchicht } from "../logic.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
@@ -200,6 +200,9 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       privatAuto: bearbeiten.fahrzeugId === "privat",
       abfahrtZeit: bearbeiten.abfahrtZeit || "",
       abfahrtOrt: bearbeiten.abfahrtOrt || "",
+      // AUDIT 07-B-02 — les places ne partent que si on les a touchées : sinon
+      // un changement de véhicule garde sa règle (n°11, places du véhicule).
+      ...(String(bearbeiten.plaetze ?? "") !== String(f.plaetze ?? "") ? { plaetze: bearbeiten.plaetze } : {}),
       fahrzeuge, fuehrerscheine: fpk.fuehrerscheine || {},
       ...recht,
     };
@@ -469,7 +472,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   <button className="btn-ghost sm" title={tt("Fahrer, Fahrzeug oder Abfahrt korrigieren — der Führerschein wird erneut geprüft")}
                     onClick={() => setBearbeiten(bearbeiten && bearbeiten.id === f.id ? null : {
                       id: f.id, fahrerId: f.fahrerId || "", fahrzeugId: f.fahrzeugId || "",
-                      abfahrtZeit: f.abfahrtZeit || "", abfahrtOrt: f.abfahrtOrt || "" })}>
+                      abfahrtZeit: f.abfahrtZeit || "", abfahrtOrt: f.abfahrtOrt || "",
+                      plaetze: f.plaetze ?? "" })}>
                     ✎ {tt("Fahrt bearbeiten")}</button>}
               </div>
               {bearbeiten && bearbeiten.id === f.id &&
@@ -493,6 +497,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   <label>{tt("Abfahrtsort")}
                     <input className="inp" value={bearbeiten.abfahrtOrt}
                       onChange={(e) => setBearbeiten({ ...bearbeiten, abfahrtOrt: e.target.value })} /></label>
+                  <label>{tt("Plätze")}
+                    <input className="inp" type="number" min={1} value={bearbeiten.plaetze}
+                      placeholder={String(plaetzeVorgabe("", bearbeiten.fahrzeugId, fahrzeuge) || "")}
+                      onChange={(e) => setBearbeiten({ ...bearbeiten, plaetze: e.target.value })} /></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setBearbeiten(null)}>{tt("Abbrechen")}</button>
                     <button className="btn-prim fp-einst-btn"
@@ -571,7 +579,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                   })}
                 </JosanWahl></label>
               <label>{tt("Plätze")}
-                <input className="inp" type="number" value={form.plaetze}
+                <input className="inp" type="number" min={1} value={form.plaetze}
+                  placeholder={String(plaetzeVorgabe("", form.fahrzeugId, fahrzeuge) || "")}
                   onChange={(e) => setForm({ ...form, plaetze: e.target.value })} /></label>
               <label>{tt("Abfahrt")}
                 <input className="inp" value={form.abfahrtZeit}

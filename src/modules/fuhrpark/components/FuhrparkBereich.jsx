@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, createElement, useContext, useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -643,7 +643,7 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
       <div className="sec-h"><span className="sec-n">🚐</span>
         <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
         <span className="sec-act">
-          <button className="btn-ghost sm" onClick={() => setOffen(true)}>{tt("Öffnen")}</button>
+          <LeseKnopf className="btn-ghost sm" onClick={() => setOffen(true)}>{tt("Öffnen")}</LeseKnopf>
         </span>
       </div>
       {/* La question de l'outil reste dite fermé (clé du lot L208, banc n337 ⑱). */}
@@ -666,17 +666,17 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
         <span className="sec-t">{tt("WELCHES FAHRZEUG")}</span>
         {best && <span className="kf-chip gruen">★ {best.kennzeichen}</span>}
         <span className="sec-act no-print">
-          <button className="btn-ghost sm" onClick={() => setOffen(false)}>{tt("Schließen")}</button>
+          <LeseKnopf className="btn-ghost sm" onClick={() => setOffen(false)}>{tt("Schließen")}</LeseKnopf>
         </span>
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Ein Vorschlag, keine Zuweisung. Fahrzeuge, in die das Team nicht passt oder die nicht fahren dürfen, stehen gar nicht erst in der Liste.")}</div>
         <div className="drow no-print">
           <label className="lbl">{tt("Personen")}
-            <input className="inp sm w-menge" type="number" min="1" inputMode="numeric"
+            <LeseFeld className="inp sm w-menge" type="number" min="1" inputMode="numeric"
               value={personen} onChange={(e) => setPersonen(e.target.value)} /></label>
           <label className="lbl">{tt("Strecke (km)")}
-            <input className="inp sm w-menge" type="number" min="0" inputMode="numeric"
+            <LeseFeld className="inp sm w-menge" type="number" min="0" inputMode="numeric"
               value={km} onChange={(e) => setKm(e.target.value)} /></label>
         </div>
         {!liste.length
@@ -878,7 +878,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
           title={tt("Führerschein")}>🪪 {tt(fsAktuell.label)}</span>}
         <span className="grow" />
         {eintraege.length > 0 &&
-          <button className="linkbtn no-print" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</button>}
+          <LeseKnopf className="linkbtn no-print" onClick={() => setHistorie((x) => !x)}>🕓 {tt("Historie")} ({eintraege.length})</LeseKnopf>}
       </div>
       {sperre && <div className="kf-abl">⛔ {tt(sperre)}</div>}
       {!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}
@@ -973,7 +973,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
           {bestand.verwaist > 0 && <span className="kf-chip orange" title={bestand.verwaisteIds.join(", ")}>
             {bestand.verwaist} {tt("Einträge ohne Mitarbeiter")}</span>}
         </div>
-        <input className="inp search" style={{ margin: "8px 0" }} placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={(e) => setQ(e.target.value)} />
+        <LeseFeld className="inp search" style={{ margin: "8px 0" }} placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={(e) => setQ(e.target.value)} />
         {edit && <div className="kf-item blau" style={{ marginBottom: 8 }}>
           <div className="fp-form">
             <label className="lbl">{tt("Führerschein-Nr.")} *<input className="inp" value={edit.nummer || ""} onChange={(e) => setEdit({ ...edit, nummer: e.target.value })} /></label>
@@ -1064,6 +1064,33 @@ function LeseKnopf({ className = "", onClick, title, children, style, ...rest })
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); los(); } }}>
       {children}
     </span>
+  );
+}
+
+// AUDIT 09-H1 (30.10.2026) — LE MÊME ÉCHAPPEMENT POUR UNE SAISIE QUI N'ÉCRIT
+// RIEN (filtre, calcul). Sous le garde, un `<input>` est gris quoi qu'on fasse
+// (`readOnly` n'y change rien, et le garde ne se perce pas d'un portail —
+// banc R33). Hors lecture seule, c'est l'`<input>` de toujours ; en lecture
+// seule, une zone `role="textbox"` éditable qui n'est pas un contrôle de
+// formulaire. `onChange` reçoit `{ target: { value } }`, comme d'un input.
+const NurLesenKontext = createContext(false);
+function LeseFeld({ value, onChange, className = "", style, placeholder, inputMode, ...rest }) {
+  const nurLesen = useContext(NurLesenKontext);
+  const ref = useRef(null);
+  useEffect(() => {
+    // Le texte ne se réécrit que s'il diffère : sinon le curseur sauterait.
+    if (nurLesen && ref.current && ref.current.textContent !== String(value ?? ""))
+      ref.current.textContent = String(value ?? "");
+  }, [nurLesen, value]);
+  // L'étiquette est celle de l'APPELANT (« Personen », « Strecke (km) » dans
+  // leur <label>, la loupe par son placeholder) : ce composant n'en invente pas.
+  if (!nurLesen)
+    return createElement("input", { className, style, placeholder, inputMode, value, onChange, ...rest });
+  return (
+    <span ref={ref} className={className} role="textbox" tabIndex={0} contentEditable
+      suppressContentEditableWarning aria-placeholder={placeholder} inputMode={inputMode}
+      style={{ display: "inline-block", ...style }}
+      onInput={(e) => onChange && onChange({ target: { value: e.currentTarget.textContent || "" } })} />
   );
 }
 
@@ -1499,7 +1526,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
                 {/* Wortlaut 23.07 (6) : le Protokoll signé sur PAPIER s'uploade
                     ICI, à la Zuordnung — directement dans le Fahrzeugpostfach. */}
                 <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Übergabeprotokoll hochladen")}</button>
-                <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: null })}>📮 {tt("Fahrzeugpostfach")} ({(fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length})</button>
+                <LeseKnopf className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: null })}>📮 {tt("Fahrzeugpostfach")} ({(fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length})</LeseKnopf>
                 {/* n°289 : même porte, même motif montré (vérifié à l'écran). */}
                 <button className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
                   if (fe) toast && toast(tt(fe), "warn"); }}>🖨 {tt("Fahrzeug-QR drucken")}</button>
@@ -1878,12 +1905,12 @@ function EreignisseTab({ fp, toast }) {
                     {e.panneStatus === "geschaetzt" && <>
                       <button className="btn-ghost sm" disabled={busy} onClick={() => rechnungAnhaengen(e)}>📎 {e.rechnungDateiName || tt("Rechnung anhängen")}</button>
                       {e.rechnungDateiId &&
-                        <button className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Öffnen")}</button>}
+                        <LeseKnopf className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Öffnen")}</LeseKnopf>}
                       <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-panne-leitung" data-id={e.id} onClick={() => panneAktion(e.id, { panneStatus: "an_leitung" })}>
                         ➡ {tt("Rechnung an die Leitung senden")}</button></>}
                     {e.panneStatus === "an_leitung" && <>
                       {e.rechnungDateiId &&
-                        <button className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Rechnung ansehen")}</button>}
+                        <LeseKnopf className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Rechnung ansehen")}</LeseKnopf>}
                       <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "erledigt" })}>✓ {tt("Erledigt")}</button></>}
                   </div>);
                 })()}
@@ -2340,9 +2367,9 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
       <div className="hint" style={{ marginBottom: 8 }}>
         👁 {tt("Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern.")}
       </div>
-      <fieldset disabled style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+      <NurLesenKontext.Provider value={true}><fieldset disabled style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         {inhalt}
-      </fieldset>
+      </fieldset></NurLesenKontext.Provider>
     </div>
   );
 }
