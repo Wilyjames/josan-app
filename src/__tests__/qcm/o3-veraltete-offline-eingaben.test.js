@@ -105,7 +105,7 @@ describe("O3 ③ « veraltet » ist ein Haltegrund — festgehalten, nicht wegge
   });
 
   it("der Rejeu hält sie fest und SENDET NICHT — vor dem Selbst-Erledigen-Zweig", () => {
-    const i = SRC.indexOf('if(o[key]&&o[key].grund==="veraltet"){continue;}');
+    const i = SRC.indexOf('if(o[key]&&o[key].grund==="veraltet")continue;');
     const j = SRC.indexOf("if(o[key]&&HALTEGRUENDE.has(o[key].grund)){");
     expect(i, "die O3-Wache muss im Rejeu stehen").toBeGreaterThan(0);
     expect(j).toBeGreaterThan(0);
@@ -117,7 +117,7 @@ describe("O3 ③ « veraltet » ist ein Haltegrund — festgehalten, nicht wegge
   });
 
   it("die Zeile wird nirgends geworfen: kein delete, kein Leeren in der O3-Wache", () => {
-    const i = SRC.indexOf("// QCM O3 : zu alt → festhalten");
+    const i = SRC.indexOf("QCM O3 : zu alt → festhalten");
     const teil = SRC.slice(i, i + 700);
     expect(teil).not.toMatch(/delete o\[key\]|ausstandVerwerfen|=\s*\{\}/);
   });

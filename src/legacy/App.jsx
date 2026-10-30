@@ -126,7 +126,7 @@ import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import SitzungsWache from "../components/SitzungsWache.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund, qualisMitDokumenten } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
-import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js";   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
+import { frischGelesen, kontoAktuell } from "../lib/storage.js"; import { heuteKarteBauen, heuteKarteSchreiben } from "../modules/einsatzsteuerung/maHeuteKarte.js";   /* QCM MSK.A : die Heute-Karte fuer den schlanken Einstieg */ import { entfernenAnkuendigen } from "../lib/schrumpfRefus.js";   // EXT-19 3.5.4 (Listen-Wache) : un retrait voulu s'annonce
 import { anzeigeDokumente } from "../lib/unterwegs-mappe.js"; import { nachweisSicht, qualisZumSchreiben } from "../lib/befaehigungen.js";   // Dokumente & Befähigungen (27.10.2026)
 // ============================================================
 //  W5 · 30.09.2026 — L'INTÉGRATION DE LA PHASE W (clause 241).
@@ -20763,7 +20763,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
   // une clé de personne ne se fabrique plus qu'à un seul endroit.
   const key=week?wKey(week.tag,name):"";
   const total=eins.filter(geplanteSchicht).reduce((s,e)=>s+e.net,0); /* W3 : « 1 Einsätze · 0:00 h » — une Schicht encore à confirmer reste PLANIFIÉE (woche.js:1066) ; la paie, elle, ne lit pas ce compteur */
-  const upcoming=useMemo(()=>nextShifts(data,name),[data,name]);
+  const upcoming=useMemo(()=>nextShifts(data,name),[data,name]); /* QCM MSK.A : die volle App legt dem schlanken Einstieg « Heute » und die naechste Schicht als kleine Karte aufs Geraet (ma/maSchale.js liest sie). NIE unter `nurLesen`/viewAs: die Karte traegt das ANGEMELDETE Konto, und unter geliehener Ansicht gehoerte sie dem Falschen — genau der Fall « geteiltes Telefon ». */ const maHeuteKonto=nurLesen?null:kontoAktuell();useEffect(()=>{if(!maHeuteKonto)return;heuteKarteSchreiben(heuteKarteBauen({zeilen:upcoming.map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit})),konto:maHeuteKonto,heute:isoDay(new Date())}));},[upcoming,maHeuteKonto]);
   const next=upcoming[0];const now=new Date();
   // n°303 : même famille que les DEUX gardes existantes (`🔔 BENACHRICHTIGUNGEN`
   // et `✱ Passwort ändern`, absentes sous `viewAs`) — la permission demandée

@@ -27,7 +27,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { C } from "../styles/tokens.js";
-import { MA_REITER, schaleFuer } from "./maSchale.js";
+import { MA_REITER, schaleFuer, heuteKarteLesen } from "./maSchale.js";   // MSK.A : die Leseseite der Heute-Karte, im selben Chunk
 
 const ladeApp = () => import("../legacy/App.jsx");
 const App = faul(ladeApp);
@@ -37,6 +37,22 @@ const S = {
   nav: { display: "flex", overflowX: "auto", gap: 4, padding: "0 8px", borderBottom: `1px solid ${C.line}`, fontFamily: "var(--jf)" },
   knopf: { flex: "0 0 auto", padding: "10px 12px", border: 0, background: "none", font: "inherit", fontSize: "var(--fs-lg)", color: C.ink, cursor: "pointer" },
   an: { borderBottom: `2px solid ${C.prim}`, color: C.primDeep },
+  // MSK.A : « Heute » und die nächste Schicht. Inline, ohne neue Klasse —
+  // `design.klassen-existieren` bleibt damit unberührt.
+  karte: { padding: "16px", fontFamily: "var(--jf)", color: C.ink },
+  kTitel: { fontSize: "var(--fs-sm)", opacity: 0.7, marginBottom: 4 },
+  kOrt: { fontWeight: 600, fontSize: "var(--fs-lg)" },
+  kZeit: { fontVariantNumeric: "tabular-nums" },
+  kNaechste: { marginTop: 14, paddingTop: 12, borderTop: `1px solid ${C.line}` },
+};
+
+// MSK.A — der heutige Tag, hier gerechnet : diese Datei darf nichts aus
+// `src/` importieren (sonst käme der Chunk `geteilt` nach, F4). Dieselbe
+// Rechnung wie `lib/dates.js#isoDay`, auf der Uhr des Telefons (MSP.2 : die
+// Telefone stehen auf deutscher Zeit).
+const heuteIso = (d = new Date()) => {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 };
 
 export default function MaSchlank(props) {
@@ -57,6 +73,8 @@ export default function MaSchlank(props) {
     setVoll(true);
   };
   const jetzt = (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || "heute";
+  // MSK.A : nur auf « Heute », nur die Karte DIESES Kontos von HEUTE.
+  const karte = jetzt === "heute" ? heuteKarteLesen({ konto: account && account.id, heute: heuteIso() }) : null;
   const name = (account && (account.name || account.anzeigename)) || "";
   return (
     <div className="ma-schlank" data-anker="ma-schlank">
@@ -67,6 +85,24 @@ export default function MaSchlank(props) {
             style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}>{tt(wort)}</button>
         ))}
       </nav>
+      {karte ? (
+        <div style={S.karte} data-testid="ma-schlank-heute">
+          <div style={S.kTitel}>{tt("Heute")}</div>
+          {karte.heute ? (
+            <div data-testid="ma-schlank-heute-zeile">
+              <div style={S.kOrt}>{karte.heute.ort}</div>
+              {karte.heute.zeit ? <div style={S.kZeit}>{karte.heute.zeit}</div> : null}
+            </div>
+          ) : <div>{tt("Heute kein Einsatz.")}</div>}
+          {karte.naechste ? (
+            <div style={S.kNaechste} data-testid="ma-schlank-naechste">
+              <div style={S.kTitel}>{tt("Nächste Schicht")}</div>
+              <div style={S.kOrt}>{karte.naechste.ort}</div>
+              <div style={S.kZeit}>{karte.naechste.tag}{karte.naechste.zeit ? " · " + karte.naechste.zeit : ""}</div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
