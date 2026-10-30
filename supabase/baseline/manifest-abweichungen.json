@@ -1666,6 +1666,11 @@
       "koerper:material_code_zaehlung(p_inventar jsonb)",
       "trigger:app_state.trg_18_app_state_material_code"
     ],
+    "20261031110300": [
+      "funktion:material_artikel_code_von(p_artikel jsonb)",
+      "koerper:material_artikel_code_von(p_artikel jsonb)",
+      "koerper:material_code_zaehlung(p_inventar jsonb)"
+    ],
     "20261029180800": [
       "koerper:app_state_drole()",
       "koerper:eigene_meldungs_kanaele()",

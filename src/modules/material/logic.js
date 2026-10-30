@@ -709,6 +709,8 @@ export const MAT_BEWEGUNG_TYP = ["ausgabe", "rueckgabe"];
 
 /** Code court lisible (étiquette + saisie manuelle si pas de scan). */
 export function matArtikelCode(artikel) {
+  const k = matQrKennung(artikel);   // K4-QR-NEU : un QR renouvelé porte son propre code
+  if (k) return "M-" + k;
   const id = String((artikel && artikel.id) || "").replace(/[^a-zA-Z0-9]/g, "");
   return "M-" + (id.slice(-6).toUpperCase() || "000000");
 }
@@ -808,7 +810,8 @@ function matTrefferListe(t, list) {
   if (kurz.length) return kurz;
   const suf = String(t).replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
   if (suf.length >= 4) {
-    const endet = (list || []).filter((a) => a && String(a.id).toLowerCase().endsWith(suf));
+    // K4-QR-NEU : un article au QR renouvelé ne se lit plus par la fin de son id.
+    const endet = (list || []).filter((a) => a && !matQrKennung(a) && String(a.id).toLowerCase().endsWith(suf));
     if (endet.length) return endet;
   }
   return [];
@@ -839,15 +842,23 @@ function matTrefferListe(t, list) {
  *  Rien n'est tranché ici : `{ artikel: [], ids: Set(), einheitNr: null }`
  *  quand le texte ne résout rien. */
 export function scanTreffer(text, inventar = []) {
-  const leer = { artikel: [], ids: new Set(), einheitNr: null };
+  const leer = { artikel: [], ids: new Set(), einheitNr: null, ersetzt: [] };
   let t = String(text == null ? "" : text).trim();
   const unitMatch = t.match(/[?&]unit=(\d+)/i);
   let einheitNr = unitMatch ? Math.max(1, parseInt(unitMatch[1], 10)) : null;
   const m = t.match(/[?&]mat=([^&\s]+)/i);
-  if (m) t = decodeURIComponent(m[1]);
+  let linkKennung = null;
+  if (m) { let roh; try { roh = decodeURIComponent(m[1]); } catch { roh = m[1]; } const lt = matLinkTeile(roh); t = lt.id; linkKennung = lt.kennung; }
   if (!t) return leer;
   const list = inventar || [];
   let treffer = matTrefferListe(t, list);
+  // K4-QR-NEU : un QR qui n'est plus celui de l'article est NOMMÉ « ersetzt »,
+  // jamais ouvert — un seul QR valable par article.
+  if (linkKennung !== null && treffer.length) {
+    const ersetzt = treffer.filter((a) => !matLinkGilt(a, linkKennung));
+    treffer = treffer.filter((a) => matLinkGilt(a, linkKennung));
+    if (!treffer.length) return { ...leer, ersetzt: ersetzt.map((a) => clean(a.name) || a.id) };
+  }
   if (!treffer.length) {
     // Le suffixe d'unité n'est essayé qu'EN DERNIER : un id qui finirait
     // vraiment par « -007 » garde la priorité sur cette lecture.
@@ -858,7 +869,7 @@ export function scanTreffer(text, inventar = []) {
     }
   }
   if (!treffer.length) return leer;
-  return { artikel: treffer, ids: new Set(treffer.map((a) => a.id)), einheitNr };
+  return { artikel: treffer, ids: new Set(treffer.map((a) => a.id)), einheitNr, ersetzt: [] };
 }
 
 /** Résout un texte scanné/saisi vers l'id d'un SEUL article — le verdict du
@@ -868,8 +879,8 @@ export function scanTreffer(text, inventar = []) {
  *  · { artikelId: null, mehrdeutig:[noms] }  → PLUSIEURS : à refuser en les
  *    nommant. L'appelant ne doit JAMAIS en choisir un. */
 export function scanArtikel(text, inventar = []) {
-  const { artikel, einheitNr } = scanTreffer(text, inventar);
-  if (!artikel.length) return null;
+  const { artikel, einheitNr, ersetzt } = scanTreffer(text, inventar);
+  if (!artikel.length) return ersetzt && ersetzt.length ? { artikelId: null, einheitNr, mehrdeutig: [], ersetzt } : null;
   if (artikel.length > 1)
     return { artikelId: null, einheitNr, mehrdeutig: artikel.map((a) => clean(a.name) || a.id) };
   return { artikelId: artikel[0].id, einheitNr, mehrdeutig: [] };
@@ -3087,4 +3098,82 @@ export function entlasteteTraeger(bewegungen, bewegung) {
 function einheitAnderswo(artikelId, einheitNr, bewegungen, baustelle) {
   const halter = einheitHalter(artikelId, einheitNr, bewegungen);
   return !!halter && normName(clean(halter.baustelle) || "—") !== normName(clean(baustelle) || "—");
+}
+
+// ============================================================
+//  K4-QR-NEU · 30.10.2026 (Koordinator #43, Meldung 5) — « Die App muss bei
+//  Kollisionen einen neuen QR-Code erzeugen können. »
+//
+//  Le code d'étiquette dérivait de l'id SEULE (`matArtikelCode`) : deux
+//  articles dont l'id finit pareil (M-MAGNET, M-SIGNAL) portaient le même
+//  code POUR TOUJOURS — l'id ne change jamais, rien ne pouvait le changer.
+//  Le lecteur refusait en nommant (n°287), et l'homme restait planté là.
+//
+//  `qrKennung` (6 signes) : le code d'un article, tiré à la demande
+//  (« Neuen QR-Code erzeugen »). Il REMPLACE le code dérivé de l'id — un seul
+//  code valable à la fois. Le QR porte `?mat=<id>~<Kennung>` : l'ancien QR
+//  (sans Kennung ou avec une autre) est REFUSÉ et nommé « ersetzt », jamais
+//  ouvert en silence. Le tirage est borné (pas de boucle sans fin) et évite
+//  tous les codes portés, l'ancien et les anciens de l'article compris.
+//  Le serveur tient la même règle (migration 20261031110300, trg_18).
+// ============================================================
+const MAT_QR_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // ni I/O/0/1 : on les confond à la main
+export const MAT_QR_ERSETZT = "Dieser QR-Code wurde ersetzt — bitte das neue Etikett verwenden.";
+export const MAT_QR_KEIN_FREIER = "Kein freier QR-Code gefunden — bitte noch einmal versuchen.";
+
+/** La Kennung en vigueur d'un article, "" s'il porte encore le code dérivé de l'id. */
+export function matQrKennung(artikel) {
+  const k = String((artikel && artikel.qrKennung) || "").toUpperCase();
+  return /^[A-Z0-9]{6}$/.test(k) ? k : "";   // regex en ligne : appelée par matArtikelCode, peut-être avant la fin du module
+}
+
+/** Tire une Kennung libre pour `artikel` : ni un code porté par un autre
+ *  article, ni l'actuel, ni un ancien de l'article. "" après `versuche`
+ *  tirages ratés — l'appelant refuse en le disant, il ne boucle pas. */
+export function matQrKennungNeu(artikel, inventar = [], zufall = Math.random, versuche = 24) {
+  const belegt = new Set((inventar || []).filter((a) => a && (!artikel || a.id !== artikel.id)).map(matArtikelCode));
+  if (artikel) {
+    belegt.add(matArtikelCode(artikel));
+    belegt.add(matArtikelCode({ id: artikel.id }));
+    for (const alt of artikel.qrKennungAlt || []) belegt.add("M-" + String(alt).toUpperCase());
+  }
+  const n = MAT_QR_ALPHABET.length;
+  for (let i = 0; i < versuche; i++) {
+    let k = "";
+    for (let j = 0; j < 6; j++) k += MAT_QR_ALPHABET[Math.min(n - 1, Math.max(0, Math.floor(Number(zufall()) * n) || 0))];
+    if (!belegt.has("M-" + k)) return k;
+  }
+  return "";
+}
+
+/** L'article après un nouveau QR : la Kennung neuve, l'ancienne rangée dans
+ *  `qrKennungAlt` (elle ne revient jamais). null si aucun code libre. */
+export function matQrNeu(artikel, inventar = [], { zufall = Math.random, jetzt = new Date() } = {}) {
+  const k = matQrKennungNeu(artikel, inventar, zufall);
+  if (!k) return null;
+  const vorher = matQrKennung(artikel) || matArtikelCode({ id: artikel.id }).slice(2);
+  const alt = [...(artikel.qrKennungAlt || []), vorher].filter(Boolean).slice(-20);
+  return { ...artikel, qrKennung: k, qrKennungAlt: alt, qrNeuAm: new Date(jetzt).toISOString() };
+}
+
+/** Sépare la valeur `mat=` d'un lien en { id, kennung } (kennung "" si absente). */
+function matLinkTeile(wert) {
+  const s = String(wert == null ? "" : wert);
+  const m = s.match(/^(.*)~([A-Za-z0-9]{6})$/);
+  return m ? { id: m[1], kennung: m[2].toUpperCase() } : { id: s, kennung: "" };
+}
+
+/** Le lien est-il le QR EN VIGUEUR de cet article ? */
+function matLinkGilt(artikel, kennung) {
+  return (kennung || "") === matQrKennung(artikel);
+}
+
+/** La cible d'un deep-link `?mat=` déjà extrait de l'URL (App → `openId`) :
+ *  { artikel, ersetzt } — `ersetzt` quand l'article existe mais que ce QR
+ *  n'est plus le sien. */
+export function matDeepZiel(wert, inventar = []) {
+  const { id, kennung } = matLinkTeile(wert);
+  const a = (inventar || []).find((x) => x && x.id === id) || null;
+  if (!a) return { artikel: null, ersetzt: false };
+  return matLinkGilt(a, kennung) ? { artikel: a, ersetzt: false } : { artikel: null, ersetzt: true };
 }

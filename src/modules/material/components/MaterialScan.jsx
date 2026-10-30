@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
-import { scanArtikel } from "../logic.js";
+import { scanArtikel, MAT_QR_ERSETZT } from "../logic.js";
 import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";
 import { plattformVon } from "../../assistent/stimme.js";
 
@@ -40,6 +40,8 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
     }
     const hit = scanArtikel(text, inventar);
     if (!hit) { toast && toast(tt("Kein Artikel zu diesem Code gefunden"), "err"); return false; }
+    // K4-QR-NEU : un QR renouvelé — l'ancien est nommé, jamais ouvert.
+    if (hit.ersetzt && hit.ersetzt.length) { toast && toast(tt(MAT_QR_ERSETZT) + ": " + hit.ersetzt.join(" / "), "err"); return false; }
     // n°287 : deux articles peuvent porter le même code court. On ne tranche
     // pas à la place de l'homme — on NOMME ceux qui se disputent le code.
     if (hit.mehrdeutig && hit.mehrdeutig.length) {

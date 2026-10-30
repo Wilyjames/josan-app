@@ -14,7 +14,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter } from "../logic.js";
+import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null }) {
@@ -156,7 +156,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   // n°299 : le texte de l'étiquette a UNE autorité (`matEinheitCode`) — la
   // fiche rouverte après lecture ne réécrit plus la règle de son côté.
   const code = matEinheitCode(artikel, einheitNr);
-  const link = matDeepLink(artikel.id, undefined, einheitNr);
+  const link = matDeepLink(artikel.id, undefined, einheitNr, matQrKennung(artikel));   // K4-QR-NEU : le QR en vigueur
   const draussenListe = Object.entries(stand.jeBaustelle);
 
   const buchen = async (typ) => {
