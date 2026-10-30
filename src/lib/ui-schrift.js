@@ -92,10 +92,10 @@ export function stufeVerschieben(prozent, richtung) {
 
 /** Les variables à poser sur la racine pour ce pourcentage. Les tailles
  *  restent des px entiers : un demi-pixel rend les petites lettres floues. */
-export function fsVariablen(prozent) {
+export function fsVariablen(prozent, telefon = telefonSchirm()) {   // K4-FIX-MOBILE-SCHRIFT (G37) : la marche Telefon entre ICI (voir fin de fichier)
   const p = naechsteStufe(prozent) / 100;
   const out = {};
-  for (const [nom, px] of Object.entries(FS_SKALA)) out[nom] = `${Math.max(7, Math.round(px * p))}px`;
+  for (const [nom, px] of Object.entries(FS_SKALA)) out[nom] = `${Math.max(7, Math.round((telefon ? Math.max(px, TELEFON_FS[nom] || 0) : px) * p))}px`;
   // Clause 441 (et non 437, le Planungsassistent) : la largeur du MENU suit le même cran que la police. Sans
   // elle, le texte grandissait dans un contenant écrit en pixels, et cinq
   // libellés se coupaient au cran 140 %. Le plancher n'est pas 7 px comme
@@ -126,7 +126,7 @@ export function normUi(u) {
 export function schriftAnwenden(wurzel, u) {
   if (!wurzel || !wurzel.style) return null;
   const n = normUi(u);
-  const vars = fsVariablen(n.fsProzent);
+  const vars = fsVariablen(n.fsProzent, telefonBeobachten(wurzel, u));
   for (const [nom, wert] of Object.entries(vars)) wurzel.style.setProperty(nom, wert);
   wurzel.style.setProperty("--jf", schriftVon(n.schrift).stack);
   if (wurzel.dataset) {
@@ -350,4 +350,50 @@ export function lokaleAnzeigeLoeschen(feld) {
     // ont deja repare le 30.09 (D5) ; cette troisieme ecriture etait restee nue.
     return anzeigeSchreiben(GERAET(), (l) => { delete l[feld]; return l; });
   } catch { return false; }
+}
+
+// ============================================================
+//  K4-FIX-MOBILE-SCHRIFT · 30.10.2026 — AUDIT G37 (LUECKEN-STAND 36-1).
+//
+//  La marche « Telefon » de la feuille (`@media(max-width:640px)`, styles.js,
+//  « ① L'ÉCHELLE ») ne s'appliquait JAMAIS : `schriftAnwenden` pose les
+//  `--fs-*` EN LIGNE sur la racine, et un style en ligne bat toute règle de
+//  la feuille. Mesuré à 390 px : onglets du Mitarbeiter à 9 px, 49–65 % des
+//  nœuds de texte sous 12 px — et une tablette (sans marche) lisait plus
+//  grand qu'un téléphone.
+//
+//  La marche entre donc dans le calcul : sous 640 px, le BAS de l'échelle
+//  part des planchers du téléphone (les mêmes chiffres que la feuille), et
+//  le cran CHOISI par le lecteur s'applique par-dessus — il n'est ni écrasé
+//  ni remis à 100 %. Les titres (lg … 5xl) ne bougent pas. Un changement de
+//  largeur (rotation, fenêtre) recalcule, une seule écoute pour la page.
+// ============================================================
+export const TELEFON_MEDIA = "(max-width:640px)";
+export const TELEFON_FS = { "--fs-3xs": 11, "--fs-xxs": 11.5, "--fs-xs": 12, "--fs-sm": 13, "--fs-md": 14 };
+
+/** `true` quand l'écran est un téléphone (même seuil que la feuille). */
+export function telefonSchirm() {
+  try {
+    const mm = globalThis.matchMedia;
+    return typeof mm === "function" ? !!mm.call(globalThis, TELEFON_MEDIA).matches : false;
+  } catch { return false; }
+}
+
+let schriftZuletzt = null;
+let schriftHoerer = null;
+/** Retient la dernière racine et le dernier réglage, et pose UNE écoute sur
+ *  le seuil : au passage téléphone ↔ large, les variables sont recalculées
+ *  avec le même réglage du lecteur. Rend l'état actuel du seuil. */
+function telefonBeobachten(wurzel, u) {
+  schriftZuletzt = { wurzel, u };
+  try {
+    const mm = globalThis.matchMedia;
+    if (!schriftHoerer && typeof mm === "function") {
+      const mq = mm.call(globalThis, TELEFON_MEDIA);
+      schriftHoerer = () => { if (schriftZuletzt) schriftAnwenden(schriftZuletzt.wurzel, schriftZuletzt.u); };
+      if (typeof mq.addEventListener === "function") mq.addEventListener("change", schriftHoerer);
+      else if (typeof mq.addListener === "function") mq.addListener(schriftHoerer);
+    }
+  } catch { /* sans matchMedia : la largeur reste celle du bureau */ }
+  return telefonSchirm();
 }
