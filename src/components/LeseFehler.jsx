@@ -2,40 +2,14 @@
 //  30.10.2026 · K4-L-FEHLERTEXTE (Audit G6, 37-2) — « KONNTE NICHT GELADEN
 //  WERDEN » STATT « KEINE EINTRÄGE ».
 //
-//  `useLeseFehler(quelle)` hört auf den Lesefehler-Stand (`lib/leseFehler.js`,
-//  gespeist von `sGet`). `LeseFehlerHinweis` ist die Fehlerform eines leeren
+//  `useLeseFehler(quelle)` (lib/leseFehlerHook.js) hört auf den Lesefehler-Stand
+//  (`lib/leseFehler.js`, gespeist von `sGet`). `LeseFehlerHinweis` ist die Fehlerform eines leeren
 //  Zustands : deutscher Satz, « Erneut laden ». Ohne eigenes `onErneut` liest
 //  der Knopf die gefallenen Schlüssel neu und invalidiert deren Abfragen.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { tt } from "../i18n.js";
-import { aufLeseFehler, leseFehlerFuer, leseFehlerErneut } from "../lib/leseFehler.js";
-import { invalidierungFuer } from "../lib/echtzeitAbgleich.js";
-import { queryClient } from "../data/queryClient.js";
-
-const schluessel = (quelle) => (quelle == null ? [] : Array.isArray(quelle) ? quelle : [quelle]).filter((k) => typeof k === "string" && k);
-
-/** Der aktuelle Lesefehler einer Quelle (Schlüssel oder Liste), sonst `null`. */
-export function useLeseFehler(quelle) {
-  const kennung = schluessel(quelle).join("|");
-  const [f, setF] = useState(() => (kennung ? leseFehlerFuer(kennung.split("|")) : null));
-  useEffect(() => {
-    if (!kennung) { setF(null); return undefined; }
-    const keys = kennung.split("|");
-    setF(leseFehlerFuer(keys));
-    return aufLeseFehler(() => setF(leseFehlerFuer(keys)));
-  }, [kennung]);
-  return f;
-}
-
-/** Die gefallenen Schlüssel neu lesen und ihre Abfragen auffrischen. */
-export function quelleNeuLaden(quelle) {
-  return leseFehlerErneut(schluessel(quelle), (keys) => {
-    const inv = invalidierungFuer({ keys });
-    if (inv.alle) return queryClient.invalidateQueries();
-    return Promise.all(inv.queryKeys.map((qk) => queryClient.invalidateQueries({ queryKey: qk })));
-  });
-}
+import { useLeseFehler, quelleNeuLaden } from "../lib/leseFehlerHook.js";
 
 /**
  * Die Fehlerform eines leeren Zustands.
