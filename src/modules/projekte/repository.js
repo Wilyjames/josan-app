@@ -212,7 +212,7 @@ export const aktenRepository = {
     const sitzung = verlaufAkteur();
     const person = akteurPerson(sitzung) || akteurPerson(akteur);
     const rolle = (sitzung && (sitzung.rolle || sitzung.drole)) || null;
-    const { alt, neu, schon } = await sSeriell(AKTEN_KEY, async () => {
+    const { alt, neu, schon, gespeichert } = await sSeriell(AKTEN_KEY, async () => {
       const register = normAktenRegister(await sGet(AKTEN_KEY, null));
       const i = register.eintraege.findIndex((e) => e && clean(e.nummer) === nummer);
       if (i < 0) throw punktOhneAkte();
@@ -229,13 +229,13 @@ export const aktenRepository = {
       const eintraege = register.eintraege.slice();
       eintraege[i] = { ...eintraege[i], pruefungen: { ...(eintraege[i].pruefungen || {}), [schluessel]: nachher } };
       await sSet(AKTEN_KEY, { eintraege });
-      return { schon: false, alt: vorher, neu: nachher };
+      return { schon: false, alt: vorher, neu: nachher, gespeichert: { eintraege } };
     });
     if (schon) return neu;
     await logEreignis({ domaene: "projekte", aktion: "checkliste_punkt_geprueft", akteur: person || akteur,
       rolle, ref: nummer, details: { punkt: schluessel, geprueft: !!geprueft },
       vorher: alt ? JSON.stringify(alt) : null, nachher: JSON.stringify(neu), grund: clean(grund) });
-    try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    try { queryClient.setQueryData(["akten", "raw"], (da) => (da === undefined ? da : gespeichert)); } catch { /* hors app */ }   // 14-M2 (Audit 30.10) : le registre ÉCRIT va au cache — plus d'invalidation de ["akten"], qui relisait state:akten ET state:dokumentationen en entier à chaque coche
     return neu;
   },
   /** LA CONSOLIDATION, PAR LA PORTE (décision 3 : « la maison, par son
