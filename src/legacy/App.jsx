@@ -151,7 +151,7 @@ import { namenEintraege, texteEintraege } from "../modules/einsatzsteuerung/name
 //  W2 (clause 241 ②) : plusieurs planificateurs sur la même semaine. La
 //  question que la fusion ne tranche pas va à l'écran, jamais au hasard ; la
 //  pastille dit qui tient un Kasten en ce moment.
-import PlanKonflikte from "../modules/einsatzsteuerung/components/PlanKonflikte.jsx";
+import PlanKonflikte from "../modules/einsatzsteuerung/components/PlanKonflikte.jsx"; import ErsatzListe from "../modules/einsatzsteuerung/components/ErsatzListe.jsx";   // QCM PK.1 (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
 import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.jsx"; import { praesenzSchlag } from "../modules/einsatzsteuerung/praesenzSchlag.js";   // QCM W1K.3 : le lecteur garde « wer plant gerade » (import pose sur une ligne existante — App.jsx est cite par numero de ligne)
 //  W4 (clause 241 ④) : l'Assistent EXPLIQUE son classement et PROPOSE selon
 //  le style de la maison. Les trois libs sont pures ; le panneau n'écrit
@@ -12179,7 +12179,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         if(r&&r.woche)updateWeek(weekTag,w=>{Object.assign(w,r.woche);});
         setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
-      onSchliessen={()=>setPlanKonflikte&&setPlanKonflikte(null)}/></div>}
+      onSchliessen={()=>setPlanKonflikte&&setPlanKonflikte(null)}/></div>}{/* QCM PK.1 : « seulement la liste des remplaçants » — une LECTURE, au plan, qui ne rend rien si personne n'a remplace personne */}<ErsatzListe woche={week}/>
     {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
     {/* 01.10.2026 · LE GARDE-FOU QUI CACHAIT LE MANQUE (mesuré par l'agent L3).
         `lnState||{}` transformait « le flux classique n'a pas été lu » en « lu,
