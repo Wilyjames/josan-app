@@ -196,3 +196,32 @@ export async function dateiNamen(ids,einzeln=getFile){
   }
   return out;
 }
+
+// ============================================================
+//  30.10.2026 · K1-OFFLINE — Audit 02-H3 (GESAMT Nr. 12) : LA KRANKMELDUNG
+//  AVEC PHOTO PART AUSSI DANS LE FUNKLOCH.
+//
+//  Mesuré par l'audit (App.jsx, dépôt du Mitarbeiter) : `saveFile` passe
+//  AVANT la demande ; hors ligne, le binaire ne peut pas attendre (n°416,
+//  storage.js) et lève — la demande n'était donc PAS écrite non plus, et le
+//  Mitarbeiter malade lisait `err.message` (« TypeError: Failed to fetch »).
+//  Sans photo, la même demande serait entrée dans la file.
+//
+//  La règle, et seulement pour la Krankmeldung : si la pièce jointe tombe
+//  parce qu'il n'y a PAS DE RÉSEAU (`istNetzAusfall`), la demande part sans
+//  elle (elle attend dans la file comme toute saisie) et l'écran le dit en
+//  allemand. Un refus du serveur (taille, droit, session) lève comme avant :
+//  rien n'est écrit, le motif est dit. Le binaire n'entre toujours PAS dans
+//  la file (n°416 inchangé).
+//  Banc : src/lib/__tests__/k1-offline-krank-foto-funkloch.test.js
+// ============================================================
+import { istNetzAusfall } from "./netzAusfall.js";
+export const KRANK_AU_OHNE_NETZ_TEXT = "Krankmeldung gespeichert — sie wird gesendet, sobald Netz da ist. Das AU-Foto konnte ohne Netz nicht hochgeladen werden: bitte die AU nachreichen.";
+export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (kein Netz)";
+/** La pièce jointe d'une Krankmeldung : `{ gespeichert: true }`, ou
+ *  `{ gespeichert: false, ohneNetz: true }` quand le réseau manque. Tout
+ *  autre échec lève, comme `saveFile`. */
+export async function anhangOderOhneNetz(id,f){
+  try{await saveFile(id,f);return{gespeichert:true};}
+  catch(e){if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}
+}

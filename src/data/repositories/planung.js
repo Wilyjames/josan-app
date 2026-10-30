@@ -895,9 +895,9 @@ const _planungRepositoryRoh = {
     }
     // Wortlaut 532 : la semaine relue des tables (et ses empreintes, gardées
     // pour l'écriture suivante). Une semaine pas encore dans les tables se lit
-    // au KV : la première écriture l'y déposera en entier.
+    const tabellenLesen = tabellenLesenOderGeraet;   // au KV : la première écriture l'y déposera en entier. K1-OFFLINE G35 : sans réseau, la lecture rend la marque GERAETE_KOPIE → la copie de l'appareil (fin du fichier)
     const [w, ausKv] = await Promise.all([tabellenLesen(tag), kv.readWeek(tag)]);
-    // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).
+    if (w && w[GERAETE_KOPIE]) { if (!ausKv) throw w.fehler; planAusGeraetMelden(tag); if (basis) basisMerken(tag, ausKv); return ausKv; } planAusGeraetVorbei(tag);   // 26.10.2026 W2 P03 — la RPC et la copie KV partent ensemble (avant : en série, 2 allers par semaine).
     const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;   // S02 : le rapprochement est un pas NOMMÉ, coupable par domaine au registre
     if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
@@ -1365,11 +1365,164 @@ export async function rejeuInDieTabellen(key, json) {
   let woche;
   try { woche = unpackWeek(typeof json === "string" ? JSON.parse(json) : json); } catch { return false; }
   if (!woche) return false;
-  const w = await tabellenLesen(tag);
-  if (w && (gleichwertig(ohneStand(w), ohneStand(woche)) || kvKopieIstAermer(tag, w, woche))) return false;
-  const gespeichert = await tabellenSchreiben(tag, woche);
-  basisMerken(tag, gespeichert, { vomServer: true });
+  const roh = typeof json === "string" ? json : JSON.stringify(json);
+  // K1-OFFLINE G36 : un échec ne finit plus dans la console. La semaine
+  // retenue reste sur l'appareil, son motif est dit en allemand (fin du
+  // fichier, `planRejeuOffen`), et une coupure réseau se retente seule.
+  try {
+    const w = await tabellenLesen(tag);
+    if (w && gleichwertig(ohneStand(w), ohneStand(woche))) { rejeuOffenErledigt(tag); return false; }
+    if (w && kvKopieIstAermer(tag, w, woche)) { rejeuOffenMerken(tag, roh, { code: "kv_aermer" }); return false; }
+    const gespeichert = await tabellenSchreiben(tag, woche);
+    basisMerken(tag, gespeichert, { vomServer: true });
+  } catch (e) { logSyncFehler(tag, e); rejeuOffenMerken(tag, roh, e); return false; }
+  rejeuOffenErledigt(tag);
+  planGeschriebenMelden(tag);   // K1-OFFLINE G36 (Befund 2) : même signal que wocheSchreiben/writeWeek — le planFolger dérive la fassung
   return true;
 }
 aufRejeu(rejeuInDieTabellen);
 import { umbasierteKonflikte, umbasierterKonfliktErledigt } from "../../lib/planAntwortUebernehmen.js";   // K07.1 — import en bas : les lignes du haut sont citées par numéro
+
+// ============================================================
+//  30.10.2026 · K1-OFFLINE — Audit GESAMT Nr. 12 (G35, G36).
+//  Défini ici, en bas : les lignes de ce fichier sont citées par numéro.
+//
+//  G35 · LE MITARBEITER QUI OUVRE L'APP SANS RÉSEAU VOIT SA SEMAINE.
+//  Mesuré par l'audit (35-offline-rejeu.md, Befund 1) : `tabellenLesen`
+//  levait `plan_woche_lesen: TypeError: Failed to fetch`, `readWeek` levait,
+//  `wochenLesen` rendait `[null]` — et l'homme sur la Baustelle ne voyait
+//  aucune Schicht, alors que la copie KV de la semaine (le miroir de
+//  l'appareil, lu par `sGet` hors ligne) était là. Désormais : une LECTURE
+//  sans réponse du serveur (`istNetzAusfall` : fetch coupé, borne échue,
+//  navigateur hors ligne) rend la copie de l'appareil, et le dit
+//  (`planAusGeraet`, que le bandeau lit : « Du siehst zuletzt geladene
+//  Daten. »). Sans copie, l'erreur remonte comme avant. Toute AUTRE erreur
+//  du serveur remonte comme avant (urgence-1410 ③). L'écriture reste
+//  stricte : la copie de l'appareil n'est jamais une base de fusion
+//  (`basisMerken` sans `vomServer` exige une lecture fraîche).
+//
+//  G36 · LE REJEU DE LA SEMAINE NE SE PERD PLUS EN SILENCE.
+//  La file retire l'entrée quand le KV a pris (storage.js, `ausstandErledigt`
+//  puis `rejeuMelden`) ; le pas vers les tables tombait ensuite sans témoin
+//  (Befund 3). La semaine retenue est gardée ici, sur l'appareil, avec son
+//  motif allemand, jusqu'à ce qu'elle passe ou que la personne l'acquitte.
+//  Une coupure réseau se retente au retour du réseau ; un refus du serveur
+//  attend « Erneut versuchen » ; une copie plus pauvre (KASTEN-01) n'est
+//  jamais réécrite, elle est seulement DITE.
+//  Bancs : src/data/__tests__/k1-offline-plan-kaltstart.test.js,
+//          src/data/__tests__/k1-offline-plan-rejeu.test.js
+// ============================================================
+import { istNetzAusfall } from "../../lib/netzAusfall.js";
+const GERAETE_KOPIE = Symbol("geraeteKopie");
+/** La lecture des tables que `readWeek` emploie : la même, sauf qu'une
+ *  coupure réseau rend la marque `GERAETE_KOPIE` au lieu de lever. */
+function tabellenLesenOderGeraet(tag) {
+  return tabellenLesen(tag).catch((e) => {
+    if (!istNetzAusfall(e)) throw e;
+    return { [GERAETE_KOPIE]: true, fehler: e };
+  });
+}
+const _ausGeraet = new Set();
+const _ausGeraetHoerer = new Set();
+function ausGeraetSagen() { const l = [..._ausGeraet]; for (const f of [..._ausGeraetHoerer]) { try { f(l); } catch (e) { console.warn("[planung] ausGeraet", e); } } }
+function planAusGeraetMelden(tag) { if (_ausGeraet.has(tag)) return; _ausGeraet.add(tag); ausGeraetSagen(); }
+function planAusGeraetVorbei(tag) { if (!_ausGeraet.delete(tag)) return; ausGeraetSagen(); }
+/** Les semaines que CET écran montre depuis la copie de l'appareil. */
+export function planAusGeraet() { return [..._ausGeraet]; }
+export function aufPlanAusGeraet(f) { if (typeof f !== "function") return () => {}; _ausGeraetHoerer.add(f); return () => { _ausGeraetHoerer.delete(f); }; }
+/** Pour les bancs. */
+export function _planAusGeraetLeeren() { _ausGeraet.clear(); }
+
+export const PLAN_REJEU_OFFEN_KEY = "v2:planung:rejeu_offen";
+/** Les motifs du rejeu retenu, dits en clair. Les refus des tables gardent
+ *  leur phrase (`PLAN_TABELLEN_REFUS`). */
+export const PLAN_REJEU_TEXT = Object.freeze({
+  netz: "Kein Netz — die Woche ist auf diesem Gerät gespeichert und wird in den Plan übertragen, sobald Netz da ist.",
+  kv_aermer: "Die nachgesendete Woche hat weniger Kästen als der Plan auf dem Server. Sie wurde nicht übernommen, damit nichts gelöscht wird. Bitte die Woche öffnen und prüfen.",
+  ueberholt: "Die Woche wurde inzwischen neu gespeichert. Die nachgesendete Fassung wird nicht mehr übertragen — bitte die Woche öffnen und prüfen.",
+  recht: "Keine Berechtigung, den Wochenplan zu schreiben. Die Woche wurde nicht übernommen.",
+  unbekannt: "Die Woche konnte nicht in den Plan übertragen werden.",
+});
+function rejeuGrund(e) {
+  const code = String((e && e.code) || "");
+  if (code === "kv_aermer") return { grund: "kv_aermer", text: PLAN_REJEU_TEXT.kv_aermer, erneut: false };
+  if (istNetzAusfall(e)) return { grund: "netz", text: PLAN_REJEU_TEXT.netz, erneut: true };
+  if (code === "ueberholt") return { grund: "ueberholt", text: PLAN_REJEU_TEXT.ueberholt, erneut: false };
+  if (istRechtRefus(e)) return { grund: "recht", text: PLAN_REJEU_TEXT.recht, erneut: false };
+  if (PLAN_TABELLEN_REFUS[code]) return { grund: code, text: PLAN_TABELLEN_REFUS[code], erneut: true };
+  return { grund: "unbekannt", text: PLAN_REJEU_TEXT.unbekannt, erneut: true };
+}
+function rejeuOffenLesen() {
+  try { const o = JSON.parse(localStorage.getItem(PLAN_REJEU_OFFEN_KEY) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; }
+}
+const _rejeuOffenHoerer = new Set();
+function rejeuOffenSchreiben(o) {
+  try { localStorage.setItem(PLAN_REJEU_OFFEN_KEY, JSON.stringify(o)); } catch { /* pas de disque : la liste de l'écran reste */ }
+  _rejeuOffenSpeicher = o;
+  const l = planRejeuOffen();
+  for (const f of [..._rejeuOffenHoerer]) { try { f(l); } catch (e) { console.warn("[planung] rejeuOffen", e); } }
+}
+let _rejeuOffenSpeicher = null;   // si le disque refuse, la liste vit au moins dans cette page
+function rejeuOffenAktuell() { const o = rejeuOffenLesen(); return Object.keys(o).length || !_rejeuOffenSpeicher ? o : _rejeuOffenSpeicher; }
+// K1-OFFLINE (ROT 6525285606) · R24/A10⑧ « RIEN NE PART SOUS LE MAUVAIS
+// COMPTE », comme la file (storage.js, `kontoJetzt`) : chaque semaine retenue
+// porte le compte connecté à l'instant où elle a été retenue (même source,
+// `kontoAktuell`). Seules celles du compte connecté sont montrées et
+// renvoyées ; celles d'un autre compte (ou de quelqu'un, quand personne
+// n'est connecté) restent sur l'appareil, ni envoyées ni jetées, et
+// reviennent quand ce compte revient. Sans compte connu (mode local, page
+// d'avant), l'entrée n'est pas marquée et se comporte comme avant.
+// Rangement : `<konto>|<tag>` (sans compte : `<tag>`), pour qu'une semaine
+// d'un autre compte n'écrase jamais celle-ci, ni l'inverse.
+import { kontoAktuell } from "../../lib/storage.js";
+function rejeuFach(tag, konto) { return konto ? konto + "|" + tag : tag; }
+function rejeuMeins(e) { return !!e && (!e.konto || e.konto === kontoAktuell()); }
+/** Les entrées du compte connecté : `[{ fach, tag, e }]`. */
+function rejeuMeine() {
+  const o = rejeuOffenAktuell();
+  return Object.keys(o).filter((f) => rejeuMeins(o[f])).map((f) => ({ fach: f, tag: o[f].tag || f, e: o[f] }));
+}
+function rejeuOffenMerken(tag, json, e) {
+  const g = rejeuGrund(e);
+  const konto = kontoAktuell();
+  const n = { ...rejeuOffenAktuell() };
+  if (konto && n[tag] && !n[tag].konto) delete n[tag];   // l'entrée sans marque de cette semaine devient celle de ce compte
+  n[rejeuFach(tag, konto)] = { tag, konto: konto || null, json, grund: g.grund, text: g.text, erneut: g.erneut, am: new Date().toISOString() };
+  rejeuOffenSchreiben(n);
+}
+function rejeuOffenErledigt(tag) {
+  const o = rejeuOffenAktuell();
+  const weg = rejeuMeine().filter((x) => x.tag === tag).map((x) => x.fach);   // jamais l'entrée d'un autre compte
+  if (!weg.length) return;
+  const n = { ...o }; for (const f of weg) delete n[f]; rejeuOffenSchreiben(n);
+}
+/** Les semaines rejouées que les tables n'ont PAS prises, du compte connecté : `{ tag, grund, text, erneut, am }`. */
+export function planRejeuOffen() {
+  return rejeuMeine().map(({ tag, e }) => ({ tag, grund: e.grund, text: e.text, erneut: e.erneut !== false, am: e.am || null }));
+}
+export function aufPlanRejeuOffen(f) { if (typeof f !== "function") return () => {}; _rejeuOffenHoerer.add(f); return () => { _rejeuOffenHoerer.delete(f); }; }
+/** « Erneut versuchen » : chaque semaine retenue repart par le même chemin.
+ *  `nurNetz` : seulement celles qu'une coupure a retenues (retour du réseau).
+ *  Rend le nombre de semaines passées. */
+export async function planRejeuErneut({ nurNetz = false } = {}) {
+  let durch = 0;
+  for (const { fach, tag } of rejeuMeine()) {
+    const e = rejeuOffenAktuell()[fach];   // relu à chaque tour : une attente plus haut a pu changer le compte connecté
+    if (!rejeuMeins(e) || e.erneut === false || (nurNetz && e.grund !== "netz")) continue;
+    // La semaine retenue ne repart que si la copie KV la porte encore : une
+    // écriture plus récente (d'ici ou d'ailleurs) ne se fait pas écraser par
+    // une fassung périmée — elle est dite « überholt » (Befund 5).
+    let jetzt = null, meine = null;
+    try { jetzt = await sGet("plan:week:" + tag, null); meine = JSON.parse(e.json); } catch { /* illisible : on retente tel quel */ }
+    if (jetzt && meine && !gleichwertig(ohneStand(unpackWeek(jetzt)), ohneStand(unpackWeek(meine)))) { rejeuOffenMerken(tag, e.json, { code: "ueberholt" }); continue; }
+    if (!rejeuMeins(e)) continue;   // le compte a changé pendant la lecture : rien ne part sous le mauvais compte
+    if (await rejeuInDieTabellen("plan:week:" + tag, e.json)) durch++;
+  }
+  return durch;
+}
+/** « Verstanden » : la personne a lu le motif ; l'entrée quitte la liste
+ *  (la semaine reste dans la copie KV, rien n'est effacé ailleurs). */
+export function planRejeuVerstanden(tag) { rejeuOffenErledigt(tag); }
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("online", () => { planRejeuErneut({ nurNetz: true }).catch((e) => console.warn("[planung] rejeu erneut", e)); });
+}
