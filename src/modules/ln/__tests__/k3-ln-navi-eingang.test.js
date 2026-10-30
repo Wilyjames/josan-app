@@ -36,6 +36,7 @@ import {
   gruppenNachBaustelleUndZeitraum,
   eingangSuchHeu, eingangFiltern, luecken, eingangsTafel,
 } from "../eingangNavigation.js";
+import { kwSchluessel } from "../../gemeinsam/modulNavigation.js";
 
 // ------------------------------------------------------------
 //  DIE ERFUNDENEN WELTEN.
@@ -214,7 +215,7 @@ describe("K3-LN-NAVI · eingeordnet nach Baustelle und KW", () => {
     const alle = dossiers();
     const d = alle.find((x) => x.zeitraumBestaetigt);
     expect(kwVonDossier(d).nachEmpfang).toBe(false);
-    expect(kwVonDossier(d).schluessel).toMatch(/^\d{4}-KW\d{2}$/);
+    expect(kwVonDossier(d).schluessel).toMatch(/^\d{4}-W\d{2}$/);
     const ohne = { zeitraumBestaetigt: false, empfangAm: "2026-10-02T08:00:00.000Z" };
     expect(kwVonDossier(ohne)).toMatchObject({ nachEmpfang: true, kw: 40, jahr: 2026 });
     expect(kwVonDossier({})).toBeNull();
@@ -223,7 +224,7 @@ describe("K3-LN-NAVI · eingeordnet nach Baustelle und KW", () => {
   it("ein Zeitraum über zwei Wochen gehört zu BEIDEN", () => {
     const d = { zeitraumBestaetigt: true, zeitraum: { von: "2026-10-01", bis: "2026-10-06" },
       tage: ["2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06"] };
-    expect(kwsVonDossier(d)).toEqual(["2026-KW40", "2026-KW41"]);
+    expect(kwsVonDossier(d)).toEqual(["2026-W40", "2026-W41"]);
   });
 
   it("Gruppen je Baustelle, darin die Perioden des Postfachs, mit Zählern", () => {
@@ -237,7 +238,7 @@ describe("K3-LN-NAVI · eingeordnet nach Baustelle und KW", () => {
       // Die zweite Ebene ist NICHT neu geschrieben : es ist `nachZeitraum`.
       expect(x.perioden.achse).toBe(ACHSE_WOCHE);
       expect(x.perioden.gruppen.length).toBeGreaterThan(0);
-      for (const p of x.perioden.gruppen) expect(p.schluessel).toMatch(/^\d{4}-KW\d{2}$/);
+      for (const p of x.perioden.gruppen) expect(p.schluessel).toMatch(/^\d{4}-W\d{2}$/);
       expect(Object.keys(x.zustaende).sort()).toEqual([...LN_EINGANG_ZUSTAND].sort());
       expect(x.quellen.gesamt).toBe(x.anzahl);
     }
@@ -246,7 +247,7 @@ describe("K3-LN-NAVI · eingeordnet nach Baustelle und KW", () => {
     const nord = g.gruppen.find((x) => x.baustelle === "P-Baustelle Nord");
     expect(nord.identGenau).toBe(true);
     expect(nord.baustelleKeys.length).toBe(2);
-    expect(nord.perioden.gruppen.map((p) => p.schluessel)).toEqual(["2026-KW40", "2026-KW41"]);
+    expect(nord.perioden.gruppen.map((p) => p.schluessel)).toEqual(["2026-W40", "2026-W41"]);
   });
 
   it("die Identität einer Baustelle ist Name UND A-Nummer (Entscheidung 24.07)", () => {
@@ -293,7 +294,7 @@ describe("K3-LN-NAVI · eingeordnet nach Baustelle und KW", () => {
     expect(g.grund).toBe(NICHT_GEMESSEN);
     expect(g.gruppen).toBeNull();
     expect(kwAuswahl(null)).toBeNull();
-    expect(kwAuswahl(dossiers())).toEqual(["2026-KW40", "2026-KW41"]);
+    expect(kwAuswahl(dossiers())).toEqual(["2026-W40", "2026-W41"]);
   });
 });
 
@@ -317,7 +318,7 @@ describe("K3-LN-NAVI · die Suche findet, was der Inhaber nennt", () => {
     expect(eingangFiltern(l.dossiers, { suche: "LN-9001" }).length).toBe(1);
   });
 
-  it("„KW 41“, „kw41“ und „2026-KW41“ finden dieselbe Woche", () => {
+  it("„KW 41“, „kw41“ und „2026-W41“ finden dieselbe Woche", () => {
     const alle = dossiers();
     const n = eingangFiltern(alle, { suche: "2026-KW41" }).length;
     expect(n).toBeGreaterThan(0);
@@ -330,7 +331,7 @@ describe("K3-LN-NAVI · die Suche findet, was der Inhaber nennt", () => {
     const beide = eingangFiltern(alle, { suche: "P-Mitarbeiter A kw40" });
     const nurPerson = eingangFiltern(alle, { suche: "P-Mitarbeiter A" });
     expect(beide.length).toBeLessThanOrEqual(nurPerson.length);
-    expect(beide.every((d) => kwsVonDossier(d).includes("2026-KW40"))).toBe(true);
+    expect(beide.every((d) => kwsVonDossier(d).includes("2026-W40"))).toBe(true);
     // Zwei Wörter, die nie zusammen auftreten, finden nichts — und das ist
     // eine gemessene Leere, keine nicht gelesene Quelle.
     expect(eingangFiltern(alle, { suche: "P-Mitarbeiter A P-Buero B" })).toEqual([]);
@@ -367,14 +368,36 @@ describe("K3-LN-NAVI · die Filter des Auftrags: Zustand, Quelle, Baustelle, KW"
 
   it("nach KW und nach Baustelle, und die beiden zusammen", () => {
     const alle = dossiers();
-    const kw40 = eingangFiltern(alle, { kw: "2026-KW40" });
-    const kw41 = eingangFiltern(alle, { kw: "2026-KW41" });
+    const kw40 = eingangFiltern(alle, { kw: "2026-W40" });
+    const kw41 = eingangFiltern(alle, { kw: "2026-W41" });
     expect(kw40.length).toBe(4);
     expect(kw41.length).toBe(1);
     const bk = alle.find((d) => d.baustelle === "P-Baustelle Sued").baustelleKey;
     const sued = eingangFiltern(alle, { baustelle: bk });
     expect(sued.length).toBe(2);
-    expect(eingangFiltern(alle, { baustelle: bk, kw: "2026-KW41" })).toEqual([]);
+    expect(eingangFiltern(alle, { baustelle: bk, kw: "2026-W41" })).toEqual([]);
+  });
+
+  // ------------------------------------------------------------
+  //  K4-PRÜFER-12 · #43 6535724555 — DIE ZWEI SCHLÜSSEL, DIE NIE PASSTEN.
+  //
+  //  Der Schirm bildet den Schlüssel über `kwSchluessel` der GEMEINSAMEN
+  //  Komponente; diese Schicht gab ihn in einem eigenen Format. Beide Bänke
+  //  waren grün, weil jede nur ihre eigene Seite prüfte. Diese Zusicherung
+  //  hält die beiden Seiten aneinander: sie bildet den Schlüssel mit
+  //  DERSELBEN Funktion wie der Schirm. Driftet eine der beiden Seiten,
+  //  wird sie rot — nicht erst der Bildschirm.
+  // ------------------------------------------------------------
+  it("der Schlüssel der gemeinsamen Komponente TRIFFT die Woche des Dossiers", () => {
+    const alle = dossiers();
+    const schirmSchluessel = kwSchluessel({ jahr: 2026, kw: 40 });
+    expect(kwAuswahl(alle)).toContain(schirmSchluessel);
+    for (const d of alle) {
+      for (const s of kwsVonDossier(d)) expect(s).toBe(kwSchluessel(s));
+    }
+    const treffer = eingangFiltern(alle, { kw: schirmSchluessel });
+    expect(treffer.length).toBe(4);
+    expect(treffer.every((d) => kwsVonDossier(d).includes(schirmSchluessel))).toBe(true);
   });
 
   it("die Kriterien des Postfachs wirken unverändert weiter", () => {
@@ -404,10 +427,10 @@ describe("K3-LN-NAVI · die Lücken „ohne LN“ je Baustelle und Woche", () =>
     expect(l.gemessen).toBe(true);
     expect(l.gruppen.map((g) => g.baustelle)).toEqual(["P-Baustelle Nord", "P-Baustelle Sued"]);
     const nord = l.gruppen[0];
-    expect(nord.wochen.map((w) => w.schluessel)).toEqual(["2026-KW40", "2026-KW41"]);
+    expect(nord.wochen.map((w) => w.schluessel)).toEqual(["2026-W40", "2026-W41"]);
     expect(nord.wochen.map((w) => w.offen)).toEqual([1, 1]);
     const sued = l.gruppen[1];
-    expect(sued.wochen.find((w) => w.schluessel === "2026-KW40").offen).toBe(2);
+    expect(sued.wochen.find((w) => w.schluessel === "2026-W40").offen).toBe(2);
     expect(l.gesamtOffen).toBe(4);
     expect(l.gesamtErwartet).toBe(4);
   });
@@ -460,7 +483,7 @@ describe("K3-LN-NAVI · die EINE Lesung für den Bildschirm", () => {
     expect(t.listen.listen.length).toBe(LN_EINGANG_ZUSTAND.length);
     expect(t.gruppen.gruppen.length).toBe(2);
     expect(t.quellen.gesamt).toBe(t.gesamt);
-    expect(t.kwAuswahl).toEqual(["2026-KW40", "2026-KW41"]);
+    expect(t.kwAuswahl).toEqual(["2026-W40", "2026-W41"]);
     // Ohne gelesene Manager-Entscheidungen bleibt die Deckung ungemessen.
     expect(t.luecken.gemessen).toBe(false);
     expect(t.luecken.grund).toBe(NICHT_GEMESSEN);
@@ -473,7 +496,7 @@ describe("K3-LN-NAVI · die EINE Lesung für den Bildschirm", () => {
     expect(t.gesamt).toBe(w.lesung.dossiers.length);
     // Das KW-Angebot kommt aus der GANZEN Lesung, nicht aus dem Filterrest :
     // sonst verschwindet die Woche, in die man gerade springen will.
-    expect(t.kwAuswahl).toEqual(["2026-KW40", "2026-KW41"]);
+    expect(t.kwAuswahl).toEqual(["2026-W40", "2026-W41"]);
   });
 
   it("keine Lesung gibt „nicht gemessen“ auf der ganzen Linie", () => {

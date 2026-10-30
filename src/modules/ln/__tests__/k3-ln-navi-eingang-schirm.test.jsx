@@ -47,6 +47,27 @@ const LN_STATE = {
 const welt = () => postfachRechnen({ dokumente: [], lnState: LN_STATE, weeks: WOCHEN });
 const zeige = (props) => renderToStaticMarkup(createElement(LnEingangTafel, props));
 
+// ------------------------------------------------------------
+//  EINE GEWÄHLTE WOCHE, AM SCHIRM.
+//
+//  Ein Klick auf ◀ ▶ oder „Heute“ setzt `nav.kw`, und die gemeinsame
+//  Komponente merkt den Stand unter `app:modulnav:<modul>`. Ein statischer
+//  Render liest ihn von dort — hier steht also derselbe Zustand wie nach dem
+//  Klick, ohne ein zweites Mal nachzubauen, was die Komponente schon tut.
+// ------------------------------------------------------------
+const setzeSpeicher = (s) =>
+  Object.defineProperty(globalThis, "localStorage", { value: s, configurable: true, writable: true });
+
+function zeigeMitKw(props, kw) {
+  const merk = { "app:modulnav:ln-eingang": JSON.stringify({ v: 1, filter: {}, gruppe: "zustand", kw }) };
+  const vorher = globalThis.localStorage;
+  setzeSpeicher({ getItem: (k) => (k in merk ? merk[k] : null), setItem: () => {} });
+  try { return zeige(props); } finally { setzeSpeicher(vorher); }
+}
+
+/** Wie viele Nachweis-Zeilen der Schirm WIRKLICH trägt. */
+const zeilen = (html) => html.split('data-testid="ln-eingang-zeile"').length - 1;
+
 describe("K3-LN-NAVI · die Eingangstafel zeigt, was die Lesung sagt", () => {
   it("die vier Quellen stehen am Schirm, jede mit ihrer Zahl", () => {
     const w = welt();
@@ -89,8 +110,8 @@ describe("K3-LN-NAVI · die Eingangstafel zeigt, was die Lesung sagt", () => {
     const w = welt();
     const html = zeige({ lesung: w.lesung, kaesten: w.kaesten });
     expect(html).toContain('data-testid="ln-eingang-baustelle"');
-    expect(html).toContain('data-periode="2026-KW40"');
-    expect(html).toContain('data-periode="2026-KW41"');
+    expect(html).toContain('data-periode="2026-W40"');
+    expect(html).toContain('data-periode="2026-W41"');
     expect(html).toContain("A-N1");
   });
 
@@ -133,6 +154,38 @@ describe("K3-LN-NAVI · die Eingangstafel zeigt, was die Lesung sagt", () => {
     // Ein ungeprüfter Nachweis aus einer früheren Woche steht also da.
     expect(html).toContain("nord-kw40.pdf");
     expect(html).toContain("buero-kw41.pdf");
+  });
+
+  // ------------------------------------------------------------
+  //  K4-PRÜFER-12 · #43 6535724555 — DER KW-FILTER LEERTE DEN SCHIRM.
+  //
+  //  Der Schirm bildete den Schlüssel über `kwSchluessel` der gemeinsamen
+  //  Komponente (`2026-W40`), das Modul gab ihn als `2026-W40` — jeder
+  //  Klick auf eine Woche zeigte null Zeilen. Keine Bank sah es, weil keine
+  //  die beiden Formate gegeneinander hielt. Diese hier hält sie: sie
+  //  verlangt, dass eine gewählte Woche EINGRENZT, und nicht leert.
+  // ------------------------------------------------------------
+  it("ein Klick auf eine Woche zeigt genau die Nachweise DIESER Woche — nicht null", () => {
+    const w = welt();
+    const props = { lesung: w.lesung, kaesten: w.kaesten };
+    const alle = zeige(props);
+    const kw40 = zeigeMitKw(props, { jahr: 2026, kw: 40 });
+    const kw41 = zeigeMitKw(props, { jahr: 2026, kw: 41 });
+
+    // „Alle Wochen“ zeigt alle — der Rückweg greift.
+    expect(zeilen(alle)).toBe(5);
+    // Eine gewählte Woche ÄNDERT die Trefferzahl, ohne sie auf null zu setzen.
+    expect(zeilen(kw40)).toBe(4);
+    expect(zeilen(kw41)).toBe(1);
+    expect(zeilen(kw40) + zeilen(kw41)).toBe(zeilen(alle));
+    // Und es sind GENAU die Nachweise dieser Woche, nicht die der anderen.
+    expect(kw40).toContain("nord-kw40.pdf");
+    expect(kw40).not.toContain("buero-kw41.pdf");
+    expect(kw41).toContain("buero-kw41.pdf");
+    expect(kw41).not.toContain("nord-kw40.pdf");
+    // Der Stand nennt die Woche in der Hausschrift, nie als rohen Schlüssel.
+    expect(kw40).toContain("KW 40 / 2026");
+    expect(kw40).not.toContain("Nur 2026-");
   });
 
   it("bei 390 px liegt die Navigation in einer Zeile mit Filter-Knopf", () => {

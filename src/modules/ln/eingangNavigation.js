@@ -40,9 +40,62 @@ import {
   ERWARTUNG_STAND, Z_ARCHIVIERT,
   kwVonIso, filtern, nachZeitraum, zaehlen,
 } from "./postfach.js";
+import { kwSchluessel } from "../gemeinsam/modulNavigation.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const ids = (liste) => new Set((Array.isArray(liste) ? liste : []).map((d) => d && d.id).filter(Boolean));
+
+// ------------------------------------------------------------
+//  EIN WOCHENSCHLÜSSEL IM GANZEN MODUL.
+//
+//  K4-PRÜFER-12 (#43 6535724555) : der Schirm bildete den Schlüssel über
+//  `kwSchluessel` der gemeinsamen Komponente (`2026-W40`), diese Schicht gab
+//  ihn als `2026-KW40`. `includes()` war damit nie wahr, und jeder Klick auf
+//  eine Woche leerte den Schirm, statt ihn einzugrenzen.
+//
+//  ENTSCHIEDEN (R3, Leitstand-3) : es gilt EIN Format, das der gemeinsamen
+//  Komponente. Sie bleibt unberührt — sie hat GRÜN und vier Module hängen an
+//  ihr. `postfach.js` behält sein `2026-KW40` ebenfalls, denn dieser
+//  Schlüssel steht in der DATENSCHICHT (der Wochen-Abschluss,
+//  `postfachRepository.js KW_MUSTER`) : ihn dort zu ändern hieße,
+//  gespeicherte Zeilen umzudeuten. Er wird deshalb HIER, an der Grenze
+//  dieser Schicht, in die Hausform gebracht — an einer Stelle, nicht an
+//  sieben. Nach außen gibt diese Datei nur noch `2026-W40`.
+// ------------------------------------------------------------
+const KW_POSTFACH = /^(\d{4})-KW(\d{2})$/;
+
+/** Der Wochenschlüssel des Postfachs in der Hausform. Alles andere (ein Tag,
+ *  ein Monat, ein Jahr, `ohne_datum`) geht unverändert durch. */
+export function kwNavSchluessel(s) {
+  const m = KW_POSTFACH.exec(txt(s));
+  return m ? kwSchluessel({ jahr: Number(m[1]), kw: Number(m[2]) }) : txt(s);
+}
+
+/** `nachZeitraum` des Postfachs, mit den Wochenschlüsseln dieser Schicht.
+ *  Nur die Achse WOCHE kennt zwei Formate; die drei anderen sind gleich.
+ *  Die Querverweise einer Gruppe (`beginntIn`, `bis`) zeigen selbst auf
+ *  Gruppenschlüssel und werden mitgezogen — sonst zeigte `beginntIn` auf
+ *  einen Schlüssel, den keine Gruppe mehr trägt. Nichts wird verändert:
+ *  die Kopien sind flach, die Dossiers bleiben dieselben Objekte. */
+function periodenNav(perioden, achse) {
+  if (achse !== ACHSE_WOCHE) return perioden;
+  const nav = (x) => (x == null ? x : kwNavSchluessel(x));
+  return {
+    ...perioden,
+    gruppen: perioden.gruppen.map((g) => ({
+      ...g,
+      schluessel: nav(g.schluessel),
+      eintraege: g.eintraege.map((e) => ({
+        ...e,
+        bis: nav(e.bis),
+        imGruppe: e.imGruppe ? { ...e.imGruppe, beginntIn: nav(e.imGruppe.beginntIn) } : e.imGruppe,
+        fortsetzungMarke: e.fortsetzungMarke
+          ? { ...e.fortsetzungMarke, beginntIn: nav(e.fortsetzungMarke.beginntIn) }
+          : e.fortsetzungMarke,
+      })),
+    })),
+  };
+}
 
 // ------------------------------------------------------------
 //  DIE VIER QUELLEN, DIE DER INHABER SEHEN WILL.
@@ -228,10 +281,10 @@ export function kwVonDossier(d) {
   if (!d || typeof d !== "object") return null;
   if (d.zeitraumBestaetigt && d.zeitraum && txt(d.zeitraum.von)) {
     const k = kwVonIso(txt(d.zeitraum.von));
-    if (k) return { ...k, nachEmpfang: false };
+    if (k) return { ...k, schluessel: kwSchluessel(k), nachEmpfang: false };
   }
   const k = kwVonIso(txt(d.empfangAm).slice(0, 10));
-  return k ? { ...k, nachEmpfang: true } : null;
+  return k ? { ...k, schluessel: kwSchluessel(k), nachEmpfang: true } : null;
 }
 
 /** ALLE Wochenschlüssel, die ein Dossier berührt. */
@@ -245,7 +298,9 @@ export function kwsVonDossier(d) {
   const out = [];
   for (const t of tage) {
     const k = kwVonIso(t);
-    if (k && !out.includes(k.schluessel)) out.push(k.schluessel);
+    if (!k) continue;
+    const s = kwSchluessel(k);
+    if (s && !out.includes(s)) out.push(s);
   }
   return out;
 }
@@ -331,7 +386,7 @@ export function gruppenNachBaustelleUndZeitraum(dossiers, { achse = ACHSE_WOCHE 
     x.baustelle.localeCompare(y.baustelle, "de") || x.ident.localeCompare(y.ident));
   for (const g of gruppen) {
     g.anzahl = ids(g.dossiers).size;
-    g.perioden = nachZeitraum(g.dossiers, a);
+    g.perioden = periodenNav(nachZeitraum(g.dossiers, a), a);
     g.zustaende = eingangsListen(g.dossiers).zaehler;
     g.quellen = quellenZaehler(g.dossiers);
     g.baustelleKeys.sort();
@@ -359,7 +414,7 @@ export function gruppenNachZeitraum(dossiers, { achse = ACHSE_WOCHE } = {}) {
     return { gemessen: false, grund: NICHT_GEMESSEN, achse: null, gruppen: null, ohneZeitraum: null };
   }
   const a = ACHSEN.includes(achse) ? achse : ACHSE_WOCHE;
-  const perioden = nachZeitraum(dossiers, a);
+  const perioden = periodenNav(nachZeitraum(dossiers, a), a);
   const gruppen = perioden.gruppen.map((p) => {
     // Nur was in dieser Periode BEGINNT, zählt hier — eine Fortsetzung
     // wird in `nachZeitraum` eigens gezählt und doppelt nie eine Summe.
@@ -407,9 +462,12 @@ export function eingangSuchHeu(d) {
   if (txt(d.empfangAm)) zeit.push(txt(d.empfangAm).slice(0, 10));
   for (const s of kwsVonDossier(d)) {
     zeit.push(s);
-    const m = /KW(\d{2})$/.exec(s);
+    const m = /-W(\d{2})$/.exec(s);
     // „KW 44“, „kw44“ und „44“ sollen dieselbe Woche finden : so tippt man sie.
-    if (m) zeit.push(`kw${Number(m[1])}`, `kw ${Number(m[1])}`);
+    // `2026-KW44` bleibt als SCHREIBWEISE suchbar — sie steht an den anderen
+    // Schirmen des Postfachs und wird so getippt. Eine Schreibweise im
+    // Heuhaufen ist kein zweiter Schlüssel : verglichen wird allein `s`.
+    if (m) zeit.push(`kw${Number(m[1])}`, `kw ${Number(m[1])}`, `${s.slice(0, 4)}-KW${m[1]}`);
   }
   return [
     d.baustelle, d.anr, d.anrAufDemBlatt, d.kunde, d.nummer, d.id, d.akte,
@@ -483,7 +541,7 @@ export function luecken(deckungsStand, { kaesten = null } = {}) {
   };
   const holWoche = (g, e) => {
     const k = kwVonIso(txt(e.datum));
-    const s = k ? k.schluessel : "ohne_datum";
+    const s = k ? kwSchluessel(k) : "ohne_datum";
     if (!g.wochen.has(s)) {
       g.wochen.set(s, {
         schluessel: s, kw: k ? k.kw : null, jahr: k ? k.jahr : null,

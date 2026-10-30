@@ -134,6 +134,80 @@ async function lauf() {
         pruefe(`${name}:zustandslisten`, zustaende >= 7, `${zustaende} Zustandslisten (erwartet 7)`);
         pruefe(`${name}:luecken`, await page.locator('[data-testid="ln-eingang-luecken"], [data-testid="ln-eingang-luecken-ungemessen"]').count() > 0,
           "der Lücken-Block sagt entweder seine Zahlen oder « nicht gemessen »");
+        // ------------------------------------------------------------
+        //  DER KW-SCHALTER GRENZT EIN — ER LEERT NICHT.
+        //  (K4-PRÜFER-12, #43 6535724555.) Der Schirm bildete seinen
+        //  Schlüssel über die gemeinsame Komponente (`2026-W40`), das Modul
+        //  gab ihn als `2026-KW40` : jede Woche zeigte null. Hier wird es am
+        //  echten Schirm gemessen, mit Demodaten — Zeilen VORHER (alle
+        //  Wochen), Zeilen NACHHER (eine Woche), und der Rückweg.
+        // ------------------------------------------------------------
+        const zZeilen = () => page.locator('[data-testid="ln-eingang-zeile"]').count();
+        const alleZeilen = await zZeilen();
+        pruefe(`${name}:kw-vorher`, alleZeilen > 0, `alle Wochen : ${alleZeilen} Zeilen`);
+
+        // Die Wochen, die der Schirm selbst nennt. Eine davon wird besucht —
+        // ◀ ins Blaue hinein landet in einer Woche, die auch echt leer ist.
+        const perioden = await page.locator('[data-testid="ln-eingang-periode"]')
+          .evaluateAll((els) => els.map((e) => e.getAttribute("data-periode")));
+        const wochen = [...new Set(perioden.filter((x) => /^\d{4}-(KW|W)\d{2}$/.test(String(x))))].sort();
+        pruefe(`${name}:kw-schluessel-hausform`,
+          wochen.length > 0 && wochen.every((w) => /^\d{4}-W\d{2}$/.test(w)),
+          `${wochen.length} Wochen am Schirm : ${wochen.join(" ") || perioden.join(" ")} (Hausform \`JJJJ-Wnn\`)`);
+
+        if (wochen.length) {
+          const schalter = page.locator('[data-modnav="kw"]').first();
+          if (!(await schalter.isVisible().catch(() => false))) {
+            const zahn = page.locator("button.fsearch-fbtn").first();
+            if (await zahn.count()) { await zahn.click(); await page.waitForTimeout(400); }
+          }
+          const zurueck = schalter.locator("button", { hasText: "◀" }).first();
+          const vor = schalter.locator("button", { hasText: "▶" }).first();
+          const amSchalter = async () =>
+            Number((await schalter.locator(".wm-kw").first().innerText()).replace(/\D+/g, ""));
+          // Auf eine Woche GEHEN, geklickt wie ein Mensch. Steht der Schalter
+          // schon auf ihr, wird einmal hin und zurück geklickt : sonst bliebe
+          // `nav.kw` null, und gemessen wäre « alle Wochen » statt einer Woche.
+          const gehAuf = async (kwZiel) => {
+            let schritte = (await amSchalter()) - kwZiel;
+            if (schritte === 0) { await zurueck.click(); await page.waitForTimeout(250); schritte = -1; }
+            for (let i = 0; i < Math.abs(schritte); i += 1) {
+              await (schritte > 0 ? zurueck : vor).click();
+              await page.waitForTimeout(250);
+            }
+          };
+
+          const gemessen = [];
+          for (const w of wochen) {
+            const kwZiel = Number(w.slice(-2));
+            await gehAuf(kwZiel);
+            const stand = (await page.locator('[data-testid="ln-eingang-kw-stand"]').first().innerText())
+              .replace(/\s+/g, " ").trim();
+            gemessen.push({ w, kwZiel, zeilen: await zZeilen(), stand });
+          }
+          const satz = gemessen.map((g) => `${g.w} ${g.zeilen}`).join(" · ");
+
+          // DER BEFUND : eine gewählte Woche zeigt ihre Nachweise, nicht null.
+          const leere = gemessen.filter((g) => g.zeilen === 0);
+          pruefe(`${name}:kw-nachher`, leere.length === 0,
+            `vorher alle Wochen ${alleZeilen} Zeilen · nachher je Woche ${satz}`);
+          // Und sie GRENZT EIN : mindestens eine Woche zeigt weniger als alle.
+          pruefe(`${name}:kw-grenzt-ein`, gemessen.some((g) => g.zeilen < alleZeilen),
+            `${satz} gegen ${alleZeilen}`);
+          // Der Stand nennt die Woche in der Hausschrift, nie als rohen Schlüssel.
+          const rohe = gemessen.filter((g) => !g.stand.includes(`KW ${g.kwZiel}`) || g.stand.includes(g.w));
+          pruefe(`${name}:kw-stand-hausschrift`, rohe.length === 0,
+            rohe.length ? `« ${rohe[0].stand.slice(0, 140)} »` : `« ${gemessen[0].stand.slice(0, 140)} »`);
+          // Und der Rückweg gibt alle Wochen wieder her.
+          const zurueckKnopf = page.locator('[data-testid="ln-eingang-alle-wochen"]').first();
+          if (await zurueckKnopf.count()) {
+            await zurueckKnopf.click();
+            await page.waitForTimeout(400);
+            const wieder = await zZeilen();
+            pruefe(`${name}:kw-rueckweg`, wieder === alleZeilen, `${wieder} von ${alleZeilen} Zeilen zurück`);
+          }
+        }
+
         // Bei 390 px darf NICHTS waagerecht aus dem Bild laufen.
         if (breite === 390) {
           const ueber = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

@@ -45,8 +45,11 @@ import {
 // die der ganzen Tafel — importiert, nicht nachgebaut.
 const gruppierenFuerListe = (dossiers, achse) => gruppenNachBaustelleUndZeitraum(dossiers, { achse });
 
+// Der EINE Wochenschlüssel des Moduls, in der Hausschrift. Das Format ist
+// das der gemeinsamen Komponente (`kwSchluessel` → `2026-W40`) — siehe
+// `eingangNavigation.js`, Kopf von `kwNavSchluessel`.
 const kwText = (schluessel) => {
-  const m = /^(\d{4})-KW(\d{2})$/.exec(String(schluessel || ""));
+  const m = /^(\d{4})-W(\d{2})$/.exec(String(schluessel || ""));
   return m ? `${tt("KW")} ${Number(m[2])} / ${m[1]}` : String(schluessel || "");
 };
 
