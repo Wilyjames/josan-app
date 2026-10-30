@@ -667,8 +667,8 @@ export function startAnsicht(drole){
   // pour cet écran et pour lui seul : la Lage porte le Kompass du profil et
   // mène à son écran de métier en un clic. L'écran de métier, lui, reste
   // déclaré dans DROLE_START et se lit par `metierAnsicht`.
-  if(allow.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
-  return (s&&allow.includes(s))?s:(allow[0]||"cockpit");}
+  const menu=ansichtenVon(drole);   /* K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M1) : l'accueil se choisit dans le menu VIVANT (role_permissions) — un écran retiré n'est plus jamais l'accueil ; sans table, le menu est la liste du code, et rien ne change */if(menu.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
+  return (s&&menu.includes(s))?s:(menu[0]||(allow.length?"konto":"cockpit"));}
 /** L'écran de MÉTIER d'un profil (la table DROLE_START), celui par lequel il
  *  entrait avant la Lage et vers lequel sa Lage mène. */
 export function metierAnsicht(drole){

@@ -11,8 +11,10 @@
 //  Nommage : `<domaine>.select|write` (droits serveur historiques),
 //  `schreiben.<bereich>`, `ansicht.<vue>`, `lesen.<…>`, `sonder.<nom>`.
 // ============================================================
-import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
+import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
 import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
+import { gemerkteWelt, WELT_MA } from "./profil-laden.js";
+import { ANMELDE_WELT_KEY } from "./geraete-schluessel.js";
 
 export { rechteGeladen, rechteAbonnieren };
 
@@ -62,8 +64,20 @@ export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.
   return setRechteZeilen(zeilen);
 }
 
+/** K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M7) : la session ouverte par
+ *  l'onglet « Mitarbeiter » (choix rangé par AuthGate AVANT la porte). La vue
+ *  salarié ne juge aucun menu : elle ne lit la table qu'à la PREMIÈRE question
+ *  d'un droit (`liveRollen`), jamais au login. Sans choix rangé : comme avant. */
+function maWeltSitzung(s) {
+  try { return gemerkteWelt(JSON.parse(localStorage.getItem(ANMELDE_WELT_KEY) || "null"), s && s.user && s.user.email) === WELT_MA; }
+  catch { return false; }
+}
+
 let KANAL = null;
-export function starteRechte(supabase) {
+/** `entprellen` (ms) : les événements temps réel d'une même rafale (un
+ *  « Speichern » de 20 droits = 40+ lignes) se lisent en UNE lecture, au plus
+ *  `entprellen` après le premier (Audit 20-M7). */
+export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   if (!supabase || KANAL) return;
   // R3.4 · 28.10.2026 (perf boot) — UNE lecture au démarrage, pas deux.
   // Boot-bank (RTT 250) : `role_permissions` (60 Ko) lu deux fois de suite —
@@ -84,14 +98,26 @@ export function starteRechte(supabase) {
     if (konto && gelesenFuer === konto) return Promise.resolve();
     return lesen(konto);
   };
-  const geaendert = () => (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer));
+  // 20-M7 · la vue salarié dort : ni lecture au login, ni relecture temps réel,
+  // tant qu'aucun écran n'a demandé un droit. La première question la réveille.
+  let ruhend = null;   // konto de la session « Mitarbeiter » pas encore lue, sinon null
+  const sitzung = (s) => {
+    const konto = s.user && s.user.id;
+    if (maWeltSitzung(s) && gelesenFuer !== konto) { ruhend = konto; setRechteBedarf(() => { if (ruhend === konto) { ruhend = null; setRechteBedarf(null); neu(konto); } }); return; }
+    ruhend = null; setRechteBedarf(null); neu(konto);
+  };
+  let uhr = null;
+  const geaendert = () => {
+    if (ruhend || uhr) return;
+    uhr = setTimeout(() => { uhr = null; (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer)); }, entprellen);
+  };
   try {
-    supabase.auth.onAuthStateChange((evt, s) => { if (s) neu(s.user && s.user.id); else { gelesenFuer = null; setRechteZeilen([]); } });
+    supabase.auth.onAuthStateChange((evt, s) => { if (s) sitzung(s); else { gelesenFuer = null; ruhend = null; setRechteBedarf(null); setRechteZeilen([]); } });
     KANAL = supabase.channel("rechte_rt")
       .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
       .subscribe();
   } catch (e) { console.warn("[rechte] temps réel", e); }
-  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) neu(r.data.session.user && r.data.session.user.id); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
+  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) sitzung(r.data.session); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
 }
 
 /** Change des droits côté serveur, en une transaction. `aenderungen` =

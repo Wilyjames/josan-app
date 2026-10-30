@@ -78,7 +78,7 @@ export const rechteGeladen = () => TABELLE !== null;
  *  par le propriétaire : `[]`, personne — jamais le standard du code (K3-D2,
  *  29.10.2026 : « es kommt nur zurück, wenn ich es entscheide »). */
 export function liveRollen(recht) {
-  if (!TABELLE) return null;
+  if (!TABELLE) { if (BEDARF) BEDARF(); return null; }
   const s = TABELLE.get(recht);
   if (s) return [...s];
   return KATALOG && KATALOG.has(recht) ? [] : null;
@@ -92,7 +92,16 @@ export function rechtOderStandard(recht, drole, standardListe) {
 }
 
 export function rechteAbonnieren(fn) { HOERER.add(fn); return () => HOERER.delete(fn); }
-function melden() { for (const fn of HOERER) { try { fn(); } catch { /* un abonné ne casse pas les autres */ } } }
+/** K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-H1) : un numéro qui change à
+ *  chaque pose de la table ou du catalogue — l'instantané de
+ *  `useSyncExternalStore(rechteAbonnieren, rechteStand)` (lib/rechteLive.js). */
+let STAND = 0;
+export const rechteStand = () => STAND;
+/** 20-M7 : appelé par `liveRollen` tant que la table n'est pas lue — la session
+ *  « Mitarbeiter » (lib/rechte.js) ne lit la table qu'à la première question. */
+let BEDARF = null;
+export function setRechteBedarf(fn) { BEDARF = typeof fn === "function" ? fn : null; }
+function melden() { STAND++; for (const fn of HOERER) { try { fn(); } catch { /* un abonné ne casse pas les autres */ } } }
 
 /** La table entière (lecture seule) : Map<permission, Set<drole>> ou null. */
 export const rechteTabelle = () => TABELLE;
