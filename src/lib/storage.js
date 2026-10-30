@@ -428,7 +428,7 @@ function versionWertMerken(key,r,stand){
   if(r&&r.am&&stand&&stand.da&&stand.v!=null)geprueftWerte.set(key,{v:stand.v,am:r.am,raw:r.value});else geprueftWerte.delete(key);}
 async function gleicheVersion(key){
   const g=geprueftWerte.get(key);if(!g)return undefined;
-  const k=await sKopf(key);
+  const vorher=versionen.get(key);if(!vorher||vorher.v!==g.v){geprueftWerte.delete(key);return undefined;}const k=await sKopf(key);   // W1-c : eigene Schreibung (Version schon anders) → kein Kopf-Rundweg, gleich die volle Lesung
   const bekannt=versionen.get(key);
   if(!k||!k.da||k.v==null||k.v!==g.v||k.am!==g.am||!bekannt||bekannt.v!==g.v){geprueftWerte.delete(key);return undefined;}
   try{return JSON.parse(g.raw);}catch{geprueftWerte.delete(key);return undefined;}}

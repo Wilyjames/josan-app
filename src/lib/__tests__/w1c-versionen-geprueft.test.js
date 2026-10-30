@@ -59,6 +59,14 @@ describe("W1-c — Versionsprüfung für dokumente, material, stammdaten, person
     await S.sSet(k, NEU(k, 7));
     expect(await S.sGet(k, null)).toEqual(NEU(k, 7));
   });
+  it.each(KEYS)("%s : nach eigener Schreibung kein Kopf-Rundweg (Version schon anders) — gleich die volle Lesung", async (k) => {
+    await aufbauen(); welt.legen(k, WERT[k]); await S.sGet(k, null);
+    await S.sSet(k, NEU(k, 7)); const kopfVor = welt.n.kopf.filter((x) => x === k).length;
+    expect(await S.sGet(k, null)).toEqual(NEU(k, 7));
+    expect(welt.n.kopf.filter((x) => x === k).length - kopfVor).toBe(0);
+    expect(await S.sGet(k, null)).toEqual(NEU(k, 7));
+    expect(welt.n.kopf.filter((x) => x === k).length - kopfVor, "danach wieder nur der Kopf").toBe(1);
+  });
   it("dokumente : gelöschte Fiche (sEntfernen) → neu gelesen, die Fiche ist weg", async () => {
     await aufbauen(); const k = "state:dokumente"; welt.legen(k, [{ id: "d1" }, { id: "d2" }]); await S.sGet(k, []);
     await S.sEntfernen(k, ["d1"]);

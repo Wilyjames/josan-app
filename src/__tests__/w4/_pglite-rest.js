@@ -54,7 +54,7 @@ function von(tabelle) {
       const konflikt = st.op === "upsert" ? ` on conflict (key) do update set ${ks.map((k) => `${ident(k)} = excluded.${ident(k)}`).join(",")}` : "";
       r = await sql(`insert into public.${ident(tabelle)} (${ks.map(ident).join(",")}) values (${vs.join(",")})${konflikt} returning *`, params);
     }
-    G.protokoll.push({ tabelle, op: st.op, key: (st.p && st.p.key) || (st.f.find((x) => x[0] === "key") || [])[2], status: r.error ? status(r.error) : 200, fehler: r.error && r.error.message, zeilen: r.rows ? r.rows.length : 0 });
+    G.protokoll.push({ tabelle, op: st.op, cols: st.cols, key: (st.p && st.p.key) || (st.f.find((x) => x[0] === "key") || [])[2], status: r.error ? status(r.error) : 200, fehler: r.error && r.error.message, zeilen: r.rows ? r.rows.length : 0 });
     if (r.error) return { data: null, error: r.error, status: status(r.error) };
     const zeilen = st.op === "select" || st.ret ? r.rows : null;
     return { data: einzeln ? (zeilen && zeilen[0]) || null : zeilen, error: null, status: 200 };
