@@ -34,9 +34,16 @@ const App = faul(ladeApp);
 
 const S = {
   kopf: { display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", fontWeight: 600, fontFamily: "var(--jf)" },
-  nav: { display: "flex", overflowX: "auto", gap: 4, padding: "0 8px", borderBottom: `1px solid ${C.line}`, fontFamily: "var(--jf)" },
-  knopf: { flex: "0 0 auto", padding: "10px 12px", border: 0, background: "none", font: "inherit", fontSize: "var(--fs-lg)", color: C.ink, cursor: "pointer" },
-  an: { borderBottom: `2px solid ${C.prim}`, color: C.primDeep },
+  // W2-k · 36-10 (Audit 30.10.) : dieselbe Lage wie die Leiste der App (styles.js l.804-806 : unten fest, 7 gleiche
+  // Knöpfe, Symbol über Wort, ≤ 520 px) — kein waagrechtes Rollen, kein abgeschnittenes « Profil », ≥ 48 px hoch,
+  // und kein Sprung, wenn die App übernimmt. Das Symbol ist ein leerer Platz gleicher Größe (die Symbole wohnen in App.jsx).
+  nav: { position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 520, display: "flex",
+    background: "rgba(255,255,255,.92)", borderTop: `1px solid ${C.line}`, zIndex: 30, paddingBottom: "env(safe-area-inset-bottom)", fontFamily: "var(--jf)" },
+  knopf: { flex: "1 1 0", minWidth: 0, minHeight: 48, display: "flex", flexDirection: "column", alignItems: "center", gap: 3, padding: "9px 0 8px",
+    border: 0, background: "none", font: "inherit", fontSize: 11, fontWeight: 800, color: C.slate, cursor: "pointer", overflow: "hidden" },
+  symbol: { width: 22, height: 22, flex: "0 0 auto" },
+  wort: { maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  an: { color: C.primDeep },
 };
 
 export default function MaSchlank(props) {
@@ -64,7 +71,7 @@ export default function MaSchlank(props) {
       <nav className="tabbar" data-anker="ma-tabbar" style={S.nav}>
         {MA_REITER.map(([id, wort]) => (
           <button key={id} type="button" data-anker={"ma-tab-" + id} className={jetzt === id ? "on" : ""}
-            style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}>{tt(wort)}</button>
+            style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}><span aria-hidden="true" style={S.symbol} /><span style={S.wort}>{tt(wort)}</span></button>
         ))}
       </nav>
     </div>

@@ -116,3 +116,26 @@ export function maStartPlan(role, { win = typeof window !== "undefined" ? window
 
 /** Für die Bänke. */
 export function _maStartPlanVergessen() { if (wache) wache.aus(); wache = null; }
+
+// ============================================================
+//  W2-k · 01-B1 c (Audit 30.10.2026) — WAS NUR « HEUTE » BRAUCHT, WARTET, BIS DER MA STEHT.
+//  Seit Punkt 21 ist der Start der Plan ; er braucht keinen faulen Bildschirm
+//  (MaPlan, App.jsx l.20492, rendert ohne faul()). Die vier Chunks und die
+//  Katalog-Köpfe der « Heute »-Ansicht (lib/maStartVorladen.js) liefen trotzdem
+//  mitten im Boot und teilten Leitung, Verbindungen und CPU mit ihm.
+//  `wennMaSteht(fn)` ruft `fn` einmal, sobald die MA-Reiter stehen und kein
+//  Boot-Schirm mehr da ist (spätestens nach 30 s) — danach ist der Tipp auf
+//  « Heute » so schnell wie vorher.
+// ============================================================
+export function wennMaSteht(fn, { win = typeof window !== "undefined" ? window : null, spaetestens = 30000 } = {}) {
+  const doc = win && win.document;
+  if (!doc || typeof win.MutationObserver !== "function") { fn(); return false; }
+  const steht = () => maSteht(doc) && !(doc.querySelector && doc.querySelector(".boot"));
+  if (steht()) { fn(); return false; }
+  let fertig = false; let uhr = null;
+  const beob = new win.MutationObserver(() => { if (steht()) los(); });
+  const los = () => { if (fertig) return; fertig = true; beob.disconnect(); clearTimeout(uhr); setTimeout(fn, 0); };
+  beob.observe(doc.body || doc.documentElement, { childList: true, subtree: true });
+  uhr = setTimeout(los, spaetestens);
+  return true;
+}
