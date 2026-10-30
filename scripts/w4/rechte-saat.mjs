@@ -16,7 +16,7 @@ export const ENDE = "-- <<< W4-SAAT";
 /** 29.10.2026 · Koordinator #36 6494868053 : 20261028030000 est JOUÉE en Prod — on ne la touche plus jamais.
  *  Les droits entrés au catalogue du code APRÈS elle ont leur ligne de catalogue dans LEUR migration ;
  *  le bloc W4 les ignore. `saatFehlt` garde la loi : un droit du code sans saat dans AUCUNE migration reste rouge. */
-export const NACH_W4 = new Set(["sonder.papierkorb_lesen"]);   // 20261031097010
+export const NACH_W4 = new Set(["sonder.papierkorb_lesen", "schreiben.urlaubkonto"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)
 /** 30.10.2026 · QCM LOS-R1 (Inhaber-Entscheide B7, C5) : ein Recht der W4 bekommt NACH ihr einen Profil-Standard
  *  mehr. Der W4-Block bleibt byte-gleich (er schreibt den Standard OHNE diese Profile) ; die Gewährung und die
  *  neue Katalogzeile trägt die genannte Migration — `standardNachW4Fehlt` hält das rot, wenn sie fehlt. */

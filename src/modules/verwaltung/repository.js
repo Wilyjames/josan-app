@@ -3605,7 +3605,7 @@ export const verwaltungRepository = seriellesRepository(VERWALTUNG_KEY, _verwalt
   // DEUX GESTES SYSTEME restent dehors (le catalogue standard, la fusion des
   // doublons) et une LECTURE (`einsatzFreigaben`).
   wache: torWache("verwaltung", {
-    je: { einsatzFreigabeAnfordern: "antraege" /* 24.10.2026 — la saisine suit le DECIDEUR de l Antrag, pas le domaine abwesenheit : elle ecrit urlaubFreigaben (le flux d Antrag), et le Teamleiter, decideur nomme (S30, antraege rendu), declenchait cette suite en silence-echec depuis le retrait d abwesenheit (App.jsx urlaubGenehmigtWirkung, catch avale). Mesure : droits-pass. */, einsatzFreigabeEntscheiden: "einsatz_freigabe", einsatzFreigabeZurueckziehen: "einsatz_freigabe", dokumentAblaufMelden: "meldungen" },
+    je: { einsatzFreigabeAnfordern: "antraege" /* 24.10.2026 — la saisine suit le DECIDEUR de l Antrag, pas le domaine abwesenheit : elle ecrit urlaubFreigaben (le flux d Antrag), et le Teamleiter, decideur nomme (S30, antraege rendu), declenchait cette suite en silence-echec depuis le retrait d abwesenheit (App.jsx urlaubGenehmigtWirkung, catch avale). Mesure : droits-pass. */, einsatzFreigabeEntscheiden: "einsatz_freigabe", einsatzFreigabeZurueckziehen: "einsatz_freigabe", dokumentAblaufMelden: "meldungen", urlaubSpeichern: "urlaubkonto", urlaubJahrUebernehmen: "urlaubkonto" /* 30.10.2026 QCM B7 b : le compte de congés a son domaine (roles.js `urlaubkonto`) */ },
     // `personalakteTrennen` (17.09) : le demenagement des donnees sensibles
     // vers `state:personalakte` (n^o403) tourne au CHARGEMENT de l'ecran, pour
     // le profil qui se trouve la, et il est idempotent — il ne decide rien et

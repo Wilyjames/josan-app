@@ -97,7 +97,7 @@ export const MODUL_KARTE = Object.freeze({
   stamm:           { liest: ["mitarbeiter.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung", "stammdaten_import"] },
   dokumente:       { liest: ["dokumente.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung"] },
   schulungen:      { liest: ["schulungen.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung"] },
-  urlaubverw:      { liest: ["urlaub.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung", "abwesenheit"] },
+  urlaubverw:      { liest: ["urlaub.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung", "abwesenheit", "urlaubkonto"] },   // QCM B7 b (30.10.2026) : le compte de congés
   bestaetigungen:  { liest: ["plan.select"], schreibt: ["verwaltung"] },
   kosten:          { liest: ["kosten.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung"] },
   psakleidung:     { liest: ["psa.select", "verwaltung.daten_lesen"], schreibt: ["verwaltung"] },
