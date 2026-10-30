@@ -374,7 +374,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
-import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
+import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; import { maKennungen } from "../lib/maKennungen.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -3036,7 +3036,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       <img className="boot-logo" src="/logo.png" alt="Josan Cockpit"/>
       <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
       <div className="boot-bar"><span/></div>
-      <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/>
+      <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/><BootWache/>
     </div></div>;
 
   // Wortlaut 42 : quand la démo globale est branchée, TOUT LE MONDE le voit.

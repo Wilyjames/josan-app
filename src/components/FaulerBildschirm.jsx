@@ -24,6 +24,8 @@ import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS, modulGeliefert }
 import { nachDerEingabe } from "../lib/updateOhneKlick.js";
 // S88 — la saisie en cours passe avant le rechargement automatique.
 import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
+import LadeWache from "./LadeWache.jsx";
+import { ladeMitNachladen } from "../lib/ladeWache.js";
 
 const MARKE = "diag:neuladen";
 
@@ -150,24 +152,28 @@ export function faul(lade) {
   // au montage de chaque instance : une saisie en cours n'est jamais remontée.
   let fertig = null;
   // R3.4 (U6) : un module livré vide devient une erreur de chunk périmé.
-  const L = React.lazy(() => Promise.resolve().then(lade).then(modulGeliefert));
+  // K4-MA-SPINNER (Hotfix 15) : ein gescheiterter Chunk (404 nach dem Deploy, alter
+  // Service-Worker) wird EINMAL mit Cache-Bust nachgeladen ; scheitert auch das, zeigt
+  // die Grenze ihren Fehlertext. Ein Chunk, der nie antwortet : die LadeWache unten.
+  const nachladen = () => ladeMitNachladen(lade, { importieren: (u) => import(/* @vite-ignore */ u) });
+  const L = React.lazy(() => nachladen().then(modulGeliefert));
   const F = (props) => {
     const [direkt] = React.useState(() => fertig);
     return (
     <Grenze>{direkt ? React.createElement(direkt, props) : (
-      <React.Suspense fallback={
+      <React.Suspense fallback={<LadeWache kompakt>
         <div className="skel-karte skel-lade" aria-busy="true">
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />
           <div className="skel skel-z kurz" />
           <span className="fns">{tt("Wird geladen …")}</span>
-        </div>}>
+        </div></LadeWache>}>
         <L {...props} />
       </React.Suspense>)}
     </Grenze>
     );
   };
-  F.vorladen = () => Promise.resolve().then(lade).then(modulGeliefert)
+  F.vorladen = () => nachladen().then(modulGeliefert)
     .then((m) => { fertig = m.default; return m; });
   return F;
 }
