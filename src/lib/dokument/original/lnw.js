@@ -163,6 +163,13 @@ const INFRAGO_SPALTEN = Object.freeze([
   { feld: "gsmr", x: 401, max: 22, ausrichtung: "center" },
   { feld: "eg", x: 449, max: 22, ausrichtung: "center" },
   { feld: "sh2", x: 497, max: 22, ausrichtung: "center" },
+  // LN-ZUSCHLAG (30.10.2026) : SVS, ÜZ, NZ, FZ — mesurés sur le vierge (traits
+  // à 540,8 · 564,8 · 588 · 611,8 · 635,8 · 659,8 · 678 pt). NK, SZ et PKW/km
+  // n'ont pas d'entrée : le système n'y écrit jamais.
+  { feld: "svs", x: 541.8, max: 22, ausrichtung: "center" },
+  { feld: "uez", x: 589, max: 21.8, ausrichtung: "center" },
+  { feld: "nz", x: 612.8, max: 22, ausrichtung: "center" },
+  { feld: "fz", x: 660.8, max: 16.2, ausrichtung: "center" },
   { feld: "bemerkungen", x: 685, max: 120, zeilenMax: 2, size: 6.5, min: 4.5 },
 ]);
 

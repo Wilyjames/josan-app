@@ -113,10 +113,10 @@ export default function LnwVorbereitung({
     const r = lnwVorbereiten({
       kunde, einsaetze, ist, befund, personalnummern, material,
       sakraProTag, gemeldetProTag, bemerkungProTag,
-      akte, baustelleKey, kopf,
+      akte, baustelleKey, kopf, sd: stammdaten || null, // LN-ZUSCHLAG 30.10 : SVS/NZ/FZ/ÜZ suivent les règles de l'App
     }); return lnwPlanErgaenztAlle(r, ergaenzen); // W2 : la MÊME fassung que le planFolger
   }, [entscheidung, kunde, einsaetze, ist, befund, personalnummern, material,
-    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen]);
+    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf, ergaenzen, stammdaten]);
 
   // ============================================================
   //  07.10.2026 · Wortlaut 410 ① à ③ — LE DERNIER ÉTAT MODIFIÉ PRIME.
