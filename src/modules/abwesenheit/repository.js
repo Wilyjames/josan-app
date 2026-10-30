@@ -50,7 +50,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js";
-import { abwesenheitUeberschneidung, abwesenheitDatumFehler } from "./logic.js";
+import { abwesenheitUeberschneidung, abwesenheitDatumFehler, auNachreichenFehler, mitAuNachgereicht } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 
 /** Urlaub/Krank vivent ici — la cle que `setAntraege` ecrit (App.jsx). */
@@ -171,6 +171,23 @@ const kv = {
       : x));
     return { ok: await durchSchreiber(schreibe, liste), rueckfrage: false,
       verdikt: null, konflikt: null, antrag: a, antraege: liste, fehlt: false };
+  },
+
+  /**
+   * K3-FIX-MA-AU · 02-H1 (Audit 30.10.2026) — LA PORTE DE L'AU NACHGEREICHT.
+   * Le Mitarbeiter (et plus seulement le bureau) dépose la pièce de SA
+   * Krankmeldung. La porte relit l'état frais : la règle (`auNachreichenFehler`)
+   * juge l'Antrag tel qu'il est MAINTENANT, et `mitAuNachgereicht` repart de
+   * la liste fraîche — une AU déjà déposée n'est jamais remplacée.
+   * → { ok, fehler, antrag, antraege }
+   */
+  async auNachreichen({ id, fileId, fname = "", akteur = null, jetzt = null, schreibe } = {}) {
+    const frisch = await frischeListe();
+    const a = frisch.find((x) => x && x.id === id) || null;
+    const fehler = auNachreichenFehler(a, { fileId });
+    if (fehler) return { ok: false, fehler, antrag: a, antraege: frisch };
+    const liste = mitAuNachgereicht(frisch, id, { fileId, fname, akteur, jetzt });
+    return { ok: await durchSchreiber(schreibe, liste), fehler: null, antrag: a, antraege: liste };
   },
 
 };
