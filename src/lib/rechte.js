@@ -11,10 +11,10 @@
 //  Nommage : `<domaine>.select|write` (droits serveur historiques),
 //  `schreiben.<bereich>`, `ansicht.<vue>`, `lesen.<…>`, `sonder.<nom>`.
 // ============================================================
-import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
+import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
 import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
 import { gemerkteWelt, WELT_MA } from "./profil-laden.js";
-import { ANMELDE_WELT_KEY } from "./geraete-schluessel.js";
+import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js";
 
 export { rechteGeladen, rechteAbonnieren };
 
@@ -73,6 +73,30 @@ function maWeltSitzung(s) {
   catch { return false; }
 }
 
+/** K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-K4) : la table lue en dernier,
+ *  gardée dans l'appareil POUR CE COMPTE. Hors ligne, ou quand la lecture
+ *  échoue avant toute table, on pose celle-ci au lieu du standard du code :
+ *  un menu que le propriétaire a retiré ne revient pas avec le réseau qui
+ *  tombe. Jamais à la place d'une lecture réussie ; jamais pour un autre compte. */
+export function rechteStandMerken(konto) {
+  const { zeilen, katalog } = rechteRoh();
+  if (!konto || !Array.isArray(zeilen) || !zeilen.length) return false;
+  const rechte = {};
+  for (const z of zeilen) if (z && z.rolle && typeof z.permission === "string") (rechte[z.rolle] = rechte[z.rolle] || []).push(z.permission);
+  try { localStorage.setItem(RECHTE_STAND_KEY, JSON.stringify({ konto, am: new Date().toISOString(), rechte, katalog: katalog || null })); return true; }
+  catch { return false; }   // stockage plein ou refusé : rien de pire qu'avant
+}
+export function rechteStandNehmen(konto) {
+  if (!konto || rechteGeladen()) return false;
+  let roh;
+  try { roh = JSON.parse(localStorage.getItem(RECHTE_STAND_KEY) || "null"); } catch { return false; }
+  if (!roh || roh.konto !== konto || !roh.rechte || typeof roh.rechte !== "object") return false;
+  const zeilen = [];
+  for (const [rolle, l] of Object.entries(roh.rechte)) if (Array.isArray(l)) for (const permission of l) zeilen.push({ rolle, permission });
+  setRechteKatalog(Array.isArray(roh.katalog) ? roh.katalog : null);
+  return setRechteZeilen(zeilen);
+}
+
 let KANAL = null;
 /** `entprellen` (ms) : les événements temps réel d'une même rafale (un
  *  « Speichern » de 20 droits = 40+ lignes) se lisent en UNE lecture, au plus
@@ -88,7 +112,8 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   let imFlug = null, gelesenFuer = null;
   const lesen = (konto) => {
     const p = rechteLaden(supabase)
-      .then(() => { gelesenFuer = konto; }, (e) => { console.warn("[rechte] lecture", e); })
+      .then((ok) => { gelesenFuer = konto; if (ok) rechteStandMerken(konto); else rechteStandNehmen(konto); },
+        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto); })   // 20-K4 : hors ligne, la table lue en dernier
       .finally(() => { if (imFlug === p) imFlug = null; });
     imFlug = p;
     return p;

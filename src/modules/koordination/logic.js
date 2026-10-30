@@ -2035,7 +2035,7 @@ export function aufgabeWiedergeoeffnetNotifs(t, { nr = 1, grund = "", wer = "", 
 export function darfPruefungAufheben(todo, wer) {
   const r = String(wer || "");
   if (!r) return false;
-  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER) || r === "teamleiter") return true;
+  if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER) || rechtOderStandard("sonder.pruefung_aufheben", r, ["teamleiter", "master"])) return true;   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M5) : le Teamleiter par un DROIT (20261031121300, standard = teamleiter), plus par son nom
   return !!(todo && todo.geprueftVon && todo.geprueftVon === r);
 }
 
