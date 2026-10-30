@@ -76,6 +76,6 @@ Am Schirm (Staging, `p-rolle-lnb`, LN-Postfach, am eigenen TEST-COCKPIT-Scan): E
 
 ## Stand
 
-- 24 Punkte. Bank: grün 19 (davon 2 nur auf dem Fix-Zweig), FRAGE 5. Schirm: grün 9, rot 3 (K10.3s, K10.14, K10.14s, Retest nach Staging-Deploy), offen 7, FRAGE 5.
-- Ergebnis: GRÜN 9, ROT 3, offen 7 (Schirm), FRAGE 5.
+- 24 Punkte. Bank: grün 19 (davon 2 nur auf dem Fix-Zweig), FRAGE 5. Schirm: grün 8, rot 3 (K10.3s, K10.14, K10.14s, Retest nach Staging-Deploy), offen 8, FRAGE 5.
+- Ergebnis: GRÜN 8, ROT 3, offen 8 (Schirm), FRAGE 5.
 - Fix-Zweige auf `24aef085e`: `fix/cockpit-k10-kompass-name-lnf` @ `54ff3cbfb`, `fix/cockpit-k10-korrektur-grund-lnf` (Kontrollen laufen). Die alten Zweige auf `ad11ace5f` gehen nicht in den Train.
