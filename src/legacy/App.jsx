@@ -99,7 +99,7 @@ import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
 // régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
-import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
+import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js"; import { eigeneBueroTage } from "../modules/verwaltung/bueroTageEigene.js";   /* QCM W1I.3 */
 // 01.10.2026 · G5 : la prévision du régime de blocage, par son chemin (elle est
 // pure et sans écran, donc elle n'a pas besoin d'être chargée à la demande).
 import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from "../modules/verwaltung/regimeVorschau.js";
@@ -21278,7 +21278,7 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
           <span className="fns">{r.n} {tt("Einsätze")}</span>
           <span className="b mono">{fmtH(r.net)} h</span></div>)):<Empty>{tt("Noch keine Einsätze.")}</Empty>)}
     </Sec>
-    <Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub="Geleistete Netto-Stunden (ohne Pausen) je geladener Woche — erkennbar, ob Auslastung wächst oder fällt.">
+    <Sec n="☑" t="BESTÄTIGTE BÜROTAGE" sub="Deine bestätigten Bürotage — nur deine eigenen, nur das Datum."><div data-testid="ma-buerotage">{(()=>{const tage=eigeneBueroTage({buero:bueroU,maId:(maByName(sd,name)||{}).id});return tage.length?tage.map(t=>(<div key={t} className="drow"><span className="grow b">{dateLabel(new Date(t+"T06:00:00"))}</span></div>)):<Empty>{tt("Noch keine bestätigten Bürotage.")}</Empty>;})()}</div></Sec><Sec n="Q" t="NETTO-STUNDEN JE WOCHE" sub="Geleistete Netto-Stunden (ohne Pausen) je geladener Woche — erkennbar, ob Auslastung wächst oder fällt.">
       <div className="drow"><span className="grow b">{tt("Netto-Stunden")}</span><span className="b mono">{fmtH(qNet)} h</span></div>
       <Spark values={proWoche.map(r=>r.net)} color={C.prim} h={56}/>
       <div className="spark-legend"><span>{data.weeks[0]?.tag||""}</span><span>{data.weeks[data.weeks.length-1]?.tag||""}</span></div></Sec>
