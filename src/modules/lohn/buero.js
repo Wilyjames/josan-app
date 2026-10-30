@@ -195,7 +195,7 @@ const _roh = {
   //   · `papierkorb()` — les écritures jetées, avec qui, quand et pourquoi.
   //  `alle()` est la lecture BRUTE : elle n'existe que pour les portes de ce
   //  dépôt, qui doivent retrouver une pièce jetée pour la restaurer.
-  // ============================================================
+  // ==== @rueckweg loeschen — 16-M6 : chaque ligne du lot se retire par la corbeille, comme une saisie seule
   eintragenViele(eintraege, opts) { return eintragenVieleRoh(eintraege, opts); }, async alle() {   // 16-M6 (30.10) : la saisie en lot — fin du fichier
     const l = await sGet(BUERO_KEY, []);
     return Array.isArray(l) ? l : [];
@@ -1360,6 +1360,19 @@ export function bueroMitFoto(lohn, foto) {
 //  Banc : src/__tests__/k3-sperre/bereich16-mittel.test.js
 // ============================================================
 async function eintragenVieleRoh(eintraege, { akteur } = {}) {
+  // La pièce déjà écrite que ce geste REJOUE, ou null — les deux gardes de `eintragen` :
+  // la clef d'envoi, sinon (sans clef) le contenu entier dans la minute.
+  const schonGeschrieben = (ein, alt) => {
+    if (ein.clientRequestId) return alt.find((x) => x && x.clientRequestId === ein.clientRequestId) || null;
+    const jetztMs = Date.parse(ein.ts);
+    const wie = (x) => String(x == null ? "" : x).trim();
+    const gleicherInhalt = Number.isFinite(jetztMs) && alt.find((x) => x && !x.geloescht && !x.clientRequestId
+      && Math.abs(jetztMs - Date.parse(x.ts)) <= 60000 && x.maId === ein.maId && x.datum === ein.datum && +x.stunden === ein.stunden
+      && wie(x.von) === wie(ein.von) && wie(x.bis) === wie(ein.bis) && wie(x.notiz) === wie(ein.notiz)
+      && (x.quelle == null ? null : x.quelle) === (ein.quelle == null ? null : ein.quelle));
+    if (gleicherInhalt) return gleicherInhalt;
+    return null;
+  };
   const liste = Array.isArray(eintraege) ? eintraege : [];
   const fehler = [], neu = [], geschrieben = [];
   const tor = new Map();   // "monat|maId" → message du refus, ou null
@@ -1383,11 +1396,11 @@ async function eintragenVieleRoh(eintraege, { akteur } = {}) {
         : Math.round((netMinutes(e.von || "", e.bis || "") / 60) * 100) / 100;
       if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
       const ruf = String(e.clientRequestId || "").trim() || null;
-      const schon = ruf && (alt.find((x) => x && x.clientRequestId === ruf) || neu.find((x) => x.clientRequestId === ruf));
-      if (schon) { geschrieben.push(schon); continue; }
       const ein = { id: rid(), maId: e.maId, datum, von: e.von || "", bis: e.bis || "", stunden: net, notiz: e.notiz || "", akteur: akteur || "Lohnbüro", ts };
       if (e.quelle != null) ein.quelle = e.quelle;
       if (ruf) ein.clientRequestId = ruf;
+      const schon = schonGeschrieben(ein, [...alt, ...neu]);   // même adresse que `eintragen` : clef d'envoi, sinon contenu entier dans la minute
+      if (schon) { geschrieben.push(schon); continue; }
       neu.push(ein); geschrieben.push(ein);
     } catch (err) { fehler.push({ datum, message: err.message }); }
   }
