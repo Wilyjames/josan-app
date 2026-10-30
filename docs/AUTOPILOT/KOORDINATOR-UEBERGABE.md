@@ -163,7 +163,7 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 
 ## 5. Verbleibende Schritte (Stand 07:25Z; jeder Prod-Schritt mit eigenem OK in der Deploy-Sitzung)
 **A. Jetzt**
-1. **r363 einspielen:** `ext/train-r363` @ `ad11ace5f`, GRÜN; 16/16 Shards, Train-Prüfer K3-PRÜFER-A und K4-PRÜFER-X. FERTIG ging um 07:20Z an den Deploy. Inhalt: r362 plus planFolger-Hotfix `2c1680ab3`, nur Client. Staging → 16 Rollen → Prod. Danach im Prod-Sweep prüfen, dass bei den 7 Dispo-Rollen kein `dokument_setzen state:dokumente` mehr erscheint.
+1. **✅ r363 PROD LIVE 07:31Z** (index-Br921Cer, Sweep 15/15, dokument_setzen 0, rp 1832, dokumente 733/733). War: `ext/train-r363` @ `ad11ace5f`, GRÜN; 16/16 Shards, Train-Prüfer K3-PRÜFER-A und K4-PRÜFER-X. FERTIG ging um 07:20Z an den Deploy. Inhalt: r362 plus planFolger-Hotfix `2c1680ab3`, nur Client. Staging → 16 Rollen → Prod. Danach im Prod-Sweep prüfen, dass bei den 7 Dispo-Rollen kein `dokument_setzen state:dokumente` mehr erscheint.
 
 **B. Heute**
 2. **F2 Gruppe 8 `lohn_buero`**, abends nach der 24-h-Regel. K3 bereitet Runbook und Prüfung vor.
