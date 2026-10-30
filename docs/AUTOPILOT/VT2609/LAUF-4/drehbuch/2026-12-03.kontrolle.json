@@ -10098,12 +10098,12 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle",
+   "id": "2026-12-03|gf|monat-zu|bueroRepository.monatPruefen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T20:01",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.monatPruefen (src/modules/lohn/buero.js:523)",
@@ -10111,7 +10111,7 @@
    "torOrt": "src/modules/lohn/buero.js:523",
    "eingabe": {
     "monat": "2026-11",
-    "akteur": "Sabine Krug"
+    "akteur": "Bettina Rau"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -10120,7 +10120,7 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "gf",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
@@ -10151,7 +10151,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug écrit bueroRepository.monatPruefen daté de novembre après la clôture : refus",
+   "text": "Bettina Rau écrit bueroRepository.monatPruefen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
     "ankerVorschlag": [
@@ -10231,12 +10231,12 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle",
+   "id": "2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T20:03",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bueroRepository.pruefen (src/modules/lohn/buero.js:467)",
@@ -10244,7 +10244,7 @@
    "torOrt": "src/modules/lohn/buero.js:467",
    "eingabe": {
     "id": "<id d'une ligne Büro de m01 datée du 27.11>",
-    "akteur": "Sabine Krug"
+    "akteur": "Bettina Rau"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -10253,7 +10253,7 @@
    },
    "lesen": [
     {
-     "profil": "lohn",
+     "profil": "gf",
      "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen",
      "ort": "Lohn (automatisch) › Büro"
@@ -10284,7 +10284,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug écrit bueroRepository.pruefen daté de novembre après la clôture : refus",
+   "text": "Bettina Rau écrit bueroRepository.pruefen daté de novembre après la clôture : refus",
    "rezept": {
     "schirm": "lohnauto",
     "ankerVorschlag": [
@@ -16309,7 +16309,7 @@
     "BE|lohn|lohn-buero-pruefung-aufheben"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle"
+    "2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle"
    ]
   },
   {
