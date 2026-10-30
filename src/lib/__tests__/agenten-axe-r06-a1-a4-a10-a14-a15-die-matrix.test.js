@@ -28,7 +28,7 @@ import {
   STATS_BASE, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, BILANZ_SECS, ROLE_TOPICS, TOPICS,
   KEIN_PROFIL, KEIN_PROFIL_TEXT,
   istProfil, ansichtenVon, startAnsicht, metierAnsicht, droleListe, bilanzAbschnitte,
-  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, istAdmin, themenVon, BETRIEBSREGELN_ROLLEN } from "../roles.js";
+  schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, istAdmin, themenVon } from "../roles.js";
 
 const PROFILE = Object.keys(DISPO_ALLOW);
 const BEREICHE = Object.keys(SCHREIB_BEREICHE);
