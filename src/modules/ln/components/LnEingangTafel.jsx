@@ -10,26 +10,35 @@
 //  Bank abgewichen.
 //
 //  ============================================================
-//  WAS HIER (NOCH) NICHT IST, UND WARUM.
-//  Es gibt hier KEINEN Such- und KEINEN Filterbalken. Die gemeinsame
-//  Komponente `ModulNavigation` von K1-NAVI (`feat/modul-navigation`) trägt
-//  Kopfzeile, Chips, Gruppenschalter und KW-Schalter für alle vier Module,
-//  damit die App aus einem Guss ist. Sie wird per Merge geholt, sobald dort
-//  ein RENDU steht. Bis dahin zeigt diese Tafel ihre Listen UNTEREINANDER,
-//  je Zustand — das ist Einordnung, nicht Filterung, und es nimmt der
-//  gemeinsamen Komponente nichts weg.
+//  SUCHE, FILTER, GRUPPIERUNG UND KW KOMMEN AUS EINER HAND.
 //
-//  Der `filter`-Prop ist der Platz, an dem sie andockt : ihr Zustand wird
-//  unverändert an `eingangsTafel` weitergegeben.
+//  Kein eigener Such- oder Filterbalken : die gemeinsame Komponente
+//  `ModulNavigation` von K1-NAVI (RENDU #43 6534548131) trägt Kopfzeile,
+//  Chips, Gruppenschalter und KW-Schalter — dieselben wie Material,
+//  Unterkunft und Kraftstoff, damit die App aus einem Guss ist. Auch die
+//  390-px-Form (eine Zeile + Filter-Sheet) ist ihre, nicht unsere.
+//
+//  WAS DIESES MODUL BEISTEUERT, und nur das : die vier Prüfer, die nur hier
+//  gelten (Zustand, Quelle, Baustelle-Identität), der Heuhaufen der Suche
+//  (Person, Dateiname, Zeitraum, KW) und die KW-Prüfung über einen GANZEN
+//  Leistungszeitraum. Ein Nachweis über zwei Wochen steht in beiden — die
+//  `datum`-Achse der gemeinsamen Komponente kennt nur EIN Datum, und ein
+//  Nachweis, der in der falschen Woche verschwindet, ist ein verlorener
+//  Nachweis.
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { NICHT_GEMESSEN, ACHSE_WOCHE } from "../postfach.js";
+import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
+import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
+import { kwSchluessel } from "../../gemeinsam/modulNavigation.js";
 import {
-  eingangsTafel, quelleVonDossier, quelleGeerbt, quelleMetaVon,
-  kwVonDossier, gruppenNachBaustelleUndZeitraum,
-  LN_EINGANG_QUELLE, QUELLE_UNBEKANNT,
+  eingangsListen, luecken as lueckenVon, quellenZaehler,
+  eingangSuchHeu, eingangsZustand, zustandMetaVon, baustelleIdent,
+  quelleVonDossier, quelleGeerbt, quelleMetaVon,
+  kwVonDossier, kwsVonDossier, gruppenNachBaustelleUndZeitraum, gruppenNachZeitraum,
+  LN_EINGANG_QUELLE, LN_EINGANG_ZUSTAND, QUELLE_UNBEKANNT,
 } from "../eingangNavigation.js";
 
 // Die Einordnung einer EINZELNEN Zustandsliste : dieselbe reine Funktion wie
@@ -54,13 +63,15 @@ function QuelleMarke({ dossier }) {
 
 /** Eine Zeile der Eingangstafel : was es ist, woher es kommt, für wen und
  *  für wann. Die Entscheidungen bleiben im Postfach — diese Tafel ordnet ein. */
-function Zeile({ dossier: d }) {
+function Zeile({ dossier: d, mitZustand = false }) {
   const kw = kwVonDossier(d);
+  const zm = mitZustand ? zustandMetaVon(eingangsZustand(d)) : null;
   const datei = (Array.isArray(d.dateien) ? d.dateien : []).map((x) => x && x.fname).filter(Boolean)[0] || null;
   const person = (d.eingang && d.eingang.von) || null;
   return (
     <li className="lnp-zeile" data-testid="ln-eingang-zeile" data-dossier={d.id}>
       <span className="lnp-titel">{d.baustelle || tt("Ohne Baustelle")}</span>
+      {zm ? <span className="lnp-nr" data-testid="ln-eingang-zeile-zustand">{zm.ic} {tt(zm.label)}</span> : null}
       <QuelleMarke dossier={d} />
       <span className="lnp-meta" data-testid="ln-eingang-zeile-meta">
         {d.nummer ? `${tt("Nr.")} ${d.nummer} · ` : ""}
@@ -78,7 +89,7 @@ function Zeile({ dossier: d }) {
 
 /** Eine Baustelle, darin ihre Perioden. Die Perioden kommen von
  *  `nachZeitraum` des Postfachs : dieselbe Einordnung wie überall. */
-function BaustellenGruppe({ gruppe }) {
+function BaustellenGruppe({ gruppe, mitZustand = false }) {
   return (
     <div className="lnp-gruppe" data-testid="ln-eingang-baustelle" data-ident={gruppe.ident}>
       <div className="lnp-g-kopf" data-testid="ln-eingang-baustelle-kopf">
@@ -97,7 +108,7 @@ function BaustellenGruppe({ gruppe }) {
               : null}
           </div>
           <ul className="lnp-liste">
-            {p.eintraege.filter((e) => e.imGruppe.beginnt).map((e) => <Zeile key={e.dossier.id} dossier={e.dossier} />)}
+            {p.eintraege.filter((e) => e.imGruppe.beginnt).map((e) => <Zeile key={e.dossier.id} dossier={e.dossier} mitZustand={mitZustand} />)}
           </ul>
         </div>))}
       {gruppe.perioden.ohneZeitraum.length ? (
@@ -106,7 +117,7 @@ function BaustellenGruppe({ gruppe }) {
             {tt("Ohne Leistungszeitraum und ohne Empfangsdatum — diese Nachweise lassen sich in keine Periode einordnen.")}
           </p>
           <ul className="lnp-liste">
-            {gruppe.perioden.ohneZeitraum.map((d) => <Zeile key={d.id} dossier={d} />)}
+            {gruppe.perioden.ohneZeitraum.map((d) => <Zeile key={d.id} dossier={d} mitZustand={mitZustand} />)}
           </ul>
         </div>) : null}
     </div>);
@@ -185,22 +196,149 @@ function LueckenBlock({ luecken }) {
     </section>);
 }
 
+/** Die Einordnung Baustelle → Periode, für eine ganze Trefferliste. */
+function NachBaustelle({ gruppen }) {
+  return (
+    <div data-testid="ln-eingang-nach-baustelle">
+      {gruppen.gruppen.map((g) => <BaustellenGruppe key={g.ident} gruppe={g} mitZustand />)}
+      {gruppen.ohneBaustelle.anzahl ? (
+        <div className="lnp-gruppe" data-testid="ln-eingang-ohne-baustelle">
+          <div className="lnp-g-kopf">
+            <b>{tt("Noch keiner Baustelle zugeordnet")}</b>
+            <span className="lnp-zahl"><b>{gruppen.ohneBaustelle.anzahl}</b>{tt("Nachweise")}</span>
+            <span className="lnp-hinweis">{tt(gruppen.ohneBaustelle.satz)}</span>
+          </div>
+          <ul className="lnp-liste">
+            {gruppen.ohneBaustelle.dossiers.map((d) => <Zeile key={d.id} dossier={d} mitZustand />)}
+          </ul>
+        </div>) : null}
+    </div>);
+}
+
+/** Die umgekehrte Einordnung : Periode → Baustelle. */
+function NachZeitraum({ gruppen }) {
+  return (
+    <div data-testid="ln-eingang-nach-zeitraum">
+      {gruppen.gruppen.map((p) => (
+        <section className="lnp-gruppe" key={p.schluessel} data-testid="ln-eingang-periode" data-periode={p.schluessel}>
+          <div className="lnp-g-kopf">
+            <b>{kwText(p.schluessel)}</b>
+            <span className="lnp-zahl"><b>{p.anzahl}</b>{tt("Nachweise")}</span>
+            {p.fortsetzungen
+              ? <span className="lnp-hinweis">{p.fortsetzungen} {tt("laufen aus einer früheren Periode weiter.")}</span>
+              : null}
+          </div>
+          {p.baustellen.map((g) => (
+            <div className="lnp-in" key={g.ident} data-testid="ln-eingang-baustelle" data-ident={g.ident}>
+              <div className="lnp-kopf">
+                <b>{g.baustelle}</b>
+                {g.anr ? <span className="lnp-nr">{g.anr}</span> : null}
+                <span className="lnp-zahl"><b>{g.anzahl}</b>{tt("Nachweise")}</span>
+              </div>
+              <ul className="lnp-liste">
+                {g.dossiers.map((d) => <Zeile key={d.id} dossier={d} mitZustand />)}
+              </ul>
+            </div>))}
+          {p.ohneBaustelle.anzahl ? (
+            <div className="lnp-in" data-testid="ln-eingang-ohne-baustelle">
+              <p className="lnp-hinweis">{tt(p.ohneBaustelle.satz)}</p>
+              <ul className="lnp-liste">
+                {p.ohneBaustelle.dossiers.map((d) => <Zeile key={d.id} dossier={d} mitZustand />)}
+              </ul>
+            </div>) : null}
+        </section>))}
+      {gruppen.ohneZeitraum.anzahl ? (
+        <div className="lnp-gruppe" data-testid="ln-eingang-ohne-periode">
+          <p className="lnp-hinweis">{tt(gruppen.ohneZeitraum.satz)}</p>
+          <ul className="lnp-liste">
+            {gruppen.ohneZeitraum.dossiers.map((d) => <Zeile key={d.id} dossier={d} mitZustand />)}
+          </ul>
+        </div>) : null}
+    </div>);
+}
+
+// ------------------------------------------------------------
+//  WAS DIE GEMEINSAME KOMPONENTE VON DIESEM MODUL BRAUCHT.
+//
+//  Die Prüfer gelten NUR hier : `eintrag[id]` gibt es auf einem Dossier
+//  nicht, der Zustand und die Quelle werden GELESEN (eingangNavigation.js).
+//  Ein unbekannter Wert filtert nichts — eine Fehleingabe leert keinen
+//  Bildschirm.
+// ------------------------------------------------------------
+const PRUEFER = Object.freeze({
+  zustand: (d, w) => eingangsZustand(d) === String(w),
+  quelle: (d, w) => quelleVonDossier(d) === String(w),
+  baustelle: (d, w) => { const x = baustelleIdent(d); return !!x && x.ident === String(w); },
+});
+const SUCH_FELDER = [eingangSuchHeu];
+const EINHEIT = ["Nachweis", "Nachweise"];
+const GRUPPEN = Object.freeze([
+  { id: "zustand", label: "Zustand" },
+  { id: "baustelle", label: "Baustelle" },
+  { id: "kw", label: "KW" },
+  { id: "keine", label: "Keine" },
+]);
+
+/** Die Baustellen der Lesung als Filter-Optionen : eine Baustelle, nicht ein
+ *  Stellungs-Schlüssel je Woche. */
+function baustellenOptionen(dossiers) {
+  const m = new Map();
+  for (const d of Array.isArray(dossiers) ? dossiers : []) {
+    const x = baustelleIdent(d);
+    if (!x || !d.baustelleKey) continue;
+    const e = m.get(x.ident) || { wert: x.ident, label: x.titel || d.baustelleKey, anzahl: 0 };
+    e.anzahl += 1;
+    m.set(x.ident, e);
+  }
+  return [...m.values()].sort((a, b) => String(a.label).localeCompare(String(b.label), "de"));
+}
+
 /**
  *  DIE TAFEL.
  *
  *  `lesung` ist die Lesung des Postfachs (`postfachLesen`/`postfachRechnen`),
- *  `deckungsStand` deren Deckung, `kaesten` die Kästen des Plans. `filter`
- *  ist der Zustand, den die gemeinsame Komponente von K1-NAVI später hält.
- *  Keiner dieser Werte wird hier geschrieben.
+ *  `deckungsStand` deren Deckung, `kaesten` die Kästen des Plans.
+ *  `vorFilter` ist ein FESTER Vorfilter des Aufrufers (das Baustellen-
+ *  Postfach gibt hier seine Baustelle) — er ist nicht abwählbar und steht
+ *  deshalb nicht als Chip. `schmal` zwingt die Telefonform (Bänke).
+ *  Geschrieben wird hier nichts.
  */
 export default function LnEingangTafel({
-  lesung = null, deckungsStand = null, kaesten = null, filter = {}, achse = ACHSE_WOCHE,
+  lesung = null, deckungsStand = null, kaesten = null, vorFilter = null,
+  achse = ACHSE_WOCHE, schmal,
 }) {
-  const tafel = useMemo(
-    () => eingangsTafel(lesung, { filter, achse, deckungsStand, kaesten }),
-    [lesung, filter, achse, deckungsStand, kaesten]);
+  // ENTSCHIEDEN: die KW steht beim Öffnen auf „alle Wochen“, nicht auf
+  // „heute“. Ein ungeprüfter Nachweis aus KW 40 darf nicht verschwinden,
+  // weil heute KW 44 ist — der KW-Schalter ist da, er greift auf Wunsch.
+  // `schmal` undefined = das Fenster entscheidet (Regel der gemeinsamen
+  // Komponente, 560 px). Eine Bank kann die Telefonform erzwingen.
+  const n = useModulNavigation("ln-eingang", { standard: { gruppe: "zustand", kw: null }, schmal });
 
-  if (!tafel.gemessen && !tafel.listen) {
+  const alle = Array.isArray(lesung && lesung.dossiers) ? lesung.dossiers : null;
+
+  // Der feste Vorfilter des Aufrufers zuerst : er ist keine Wahl des Lesers.
+  const basis = useMemo(() => {
+    if (!alle) return null;
+    const bk = vorFilter && vorFilter.baustelleKey ? String(vorFilter.baustelleKey) : "";
+    return bk ? alle.filter((d) => String(d.baustelleKey || "") === bk) : alle;
+  }, [alle, vorFilter]);
+
+  // Suche und Chips über die gemeinsame Komponente; die KW danach, über den
+  // GANZEN Leistungszeitraum (siehe Kopf der Datei).
+  const treffer = useMemo(() => {
+    if (!basis) return null;
+    const t = n.treffer(basis, SUCH_FELDER, { pruefer: PRUEFER });
+    const k = n.kw ? kwSchluessel(n.kw) : null;
+    return k ? t.filter((d) => kwsVonDossier(d).includes(k)) : t;
+  }, [basis, n]);
+
+  const listen = useMemo(() => eingangsListen(treffer, { gemessen: !!(lesung && lesung.gemessen) }), [treffer, lesung]);
+  const jeBaustelle = useMemo(() => gruppenNachBaustelleUndZeitraum(treffer, { achse }), [treffer, achse]);
+  const jeZeitraum = useMemo(() => gruppenNachZeitraum(treffer, { achse }), [treffer, achse]);
+  const quellen = useMemo(() => quellenZaehler(treffer), [treffer]);
+  const lueck = useMemo(() => lueckenVon(deckungsStand, { kaesten }), [deckungsStand, kaesten]);
+
+  if (!basis) {
     return (
       <div className="empty" data-testid="ln-eingang-ungemessen">{tt(NICHT_GEMESSEN)}
         <span className="empty-grund">
@@ -209,39 +347,61 @@ export default function LnEingangTafel({
       </div>);
   }
 
-  const q = tafel.quellen;
+  const filter = [
+    { id: "zustand", label: tt("Zustand"), mehrfach: true,
+      optionen: LN_EINGANG_ZUSTAND.map((z) => ({ wert: z, label: tt(zustandMetaVon(z).label), anzahl: listen.zaehler[z] })) },
+    { id: "quelle", label: tt("Quelle"), mehrfach: true,
+      optionen: [...LN_EINGANG_QUELLE, QUELLE_UNBEKANNT]
+        .map((q) => ({ wert: q, label: tt(quelleMetaVon(q).label), anzahl: quellen[q] })) },
+  ];
+  if (!(vorFilter && vorFilter.baustelleKey)) {
+    filter.push({ id: "baustelle", label: tt("Baustelle"), mehrfach: true, optionen: baustellenOptionen(basis) });
+  }
+
   return (
     <div className="lnp-liste" data-testid="ln-eingang">
 
+      <ModulNavigation nav={n}
+        suche={tt("Baustelle, Person, Kunde, Nummer, Datei oder KW suchen")}
+        filter={filter} gruppen={GRUPPEN} kw
+        zaehler={{ treffer: treffer.length, gesamt: basis.length, einheit: EINHEIT }}
+        leer={tt("Kein Leistungsnachweis in dieser Auswahl.")} />
+
       {/* DIE HERKUNFT, IN ZAHLEN. Die vier Quellen des Auftrags stehen
-          NEBENEINANDER und werden nicht addiert interpretiert : sie schließen
-          sich aus, ihre Summe ist das Ganze. */}
+          NEBENEINANDER und schließen sich aus : ihre Summe ist das Ganze. */}
       <div className="lnp-zahlen" data-testid="ln-eingang-quellen">
         {LN_EINGANG_QUELLE.map((k) => (
           <span className="lnp-zahl" key={k} data-testid="ln-eingang-quellen-zahl" data-quelle={k}>
-            <b>{q[k]}</b>{tt(quelleMetaVon(k).label)}
+            <b>{quellen[k]}</b>{tt(quelleMetaVon(k).label)}
           </span>))}
-        {q[QUELLE_UNBEKANNT]
+        {quellen[QUELLE_UNBEKANNT]
           ? <span className="lnp-zahl" data-testid="ln-eingang-quellen-unbekannt">
-            <b>{q[QUELLE_UNBEKANNT]}</b>{tt(quelleMetaVon(QUELLE_UNBEKANNT).label)}
+            <b>{quellen[QUELLE_UNBEKANNT]}</b>{tt(quelleMetaVon(QUELLE_UNBEKANNT).label)}
           </span>
           : null}
-        <span className="lnp-zahl"><b>{tafel.gezeigt}</b>{tt("von")} {tafel.gesamt}</span>
-        {q.geerbt
+        {quellen.geerbt
           ? <span className="lnp-hinweis">
-            {q.geerbt} {tt("Quellen stammen aus der Altlesung (Einreichung mit Datei, ohne Quellenfeld).")}
+            {quellen.geerbt} {tt("Quellen stammen aus der Altlesung (Einreichung mit Datei, ohne Quellenfeld).")}
           </span>
           : null}
       </div>
 
-      {tafel.teilweise ? (
+      {lesung.teilweise ? (
         <p className="lnp-warn" role="status" data-testid="ln-eingang-teilweise">
           {tt("Diese Lesung ist unvollständig — die Zahlen des Eingangs sind teilweise.")}
         </p>) : null}
 
-      {/* EINE LISTE JE ZUSTAND, in der Arbeitsreihenfolge. */}
-      {tafel.listen.listen.map((l) => <ZustandsListe key={l.zustand} liste={l} achse={achse} />)}
+      {n.gruppe === "zustand"
+        ? listen.listen.map((l) => <ZustandsListe key={l.zustand} liste={l} achse={achse} />)
+        : n.gruppe === "baustelle"
+          ? <NachBaustelle gruppen={jeBaustelle} />
+          : n.gruppe === "kw"
+            ? <NachZeitraum gruppen={jeZeitraum} />
+            : (
+              <ul className="lnp-liste" data-testid="ln-eingang-flach">
+                {treffer.map((d) => <Zeile key={d.id} dossier={d} mitZustand />)}
+              </ul>)}
 
-      <LueckenBlock luecken={tafel.luecken} />
+      <LueckenBlock luecken={lueck} />
     </div>);
 }

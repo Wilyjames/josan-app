@@ -244,7 +244,7 @@ export default function LnPostfach({
   const gefiltert = useMemo(() => filtern(lesung.dossiers, {
     suche, modell: fModell, traeger: fTraeger, kontrolle: fKontrolle, von, bis,
     nurNichtZugeordnet: nurOffen, ...(maFilter.nurMa ? { eingang: EINGANG_MITARBEITER, maStatus: maFilter.status, mitarbeiter: maFilter.person, baustelle: maFilter.baustelle } : {}),
-  }), [lesung, suche, fModell, fTraeger, fKontrolle, von, bis, nurOffen, maFilter]); const eingangFilter = useMemo(() => ({ suche, modell: fModell, traeger: fTraeger, kontrolle: fKontrolle, von, bis, nurNichtZugeordnet: nurOffen, ...(maFilter.nurMa ? { eingang: EINGANG_MITARBEITER, maStatus: maFilter.status, mitarbeiter: maFilter.person, baustelle: maFilter.baustelle } : {}) }), [suche, fModell, fTraeger, fKontrolle, von, bis, nurOffen, maFilter]);   // K3-LN-NAVI : les champs DEJA la, aucun second balken
+  }), [lesung, suche, fModell, fTraeger, fKontrolle, von, bis, nurOffen, maFilter]);
   // Le COMPTE se lit sur la lecture entière, pas sur la liste filtrée : une
   // file dont le nombre change quand on l ouvre ne dit plus combien il en
   // reste. Il vaut `null` tant que rien n est lu, jamais zéro par défaut.
@@ -867,9 +867,9 @@ export default function LnPostfach({
           {kaesten === null ? ` ${tt("Plan")} — ${tt(NICHT_GEMESSEN)}.` : ""}
         </p>)}
 
-      {zahlenBlock()} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={lesung} deckungsStand={rechnung.deck} kaesten={kaesten} filter={eingangFilter} achse={achse} />)}
+      {zahlenBlock()} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={lesung} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} />)}
 
-      <div className="lnp-filter" data-anker="ln-postfach.filter">
+      {sicht !== SICHT_EINGANG && (<div className="lnp-filter" data-anker="ln-postfach.filter">
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
           placeholder={tt("Baustelle, A-Nr., Kunde oder LN-Nummer")}
           aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />
@@ -900,7 +900,7 @@ export default function LnPostfach({
           data-anker="ln-postfach.filter-von" onChange={(e) => setVon(e.target.value)} />
         <DatumFeld className="inp" value={bis} aria-label={tt("Zeitraum bis")}
           data-anker="ln-postfach.filter-bis" onChange={(e) => setBis(e.target.value)} /> <MaEingangFilter dossiers={lesung.dossiers} wert={maFilter} setWert={setMaFilter} eingebettet={!!clean(baustelleKey)} />
-      </div>
+      </div>)}
 
       {fehler && <div className="lnp-refus" role="alert" data-anker="ln-postfach.refus">{fehler}</div>}
 

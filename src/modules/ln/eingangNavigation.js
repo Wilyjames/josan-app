@@ -348,6 +348,40 @@ export function gruppenNachBaustelleUndZeitraum(dossiers, { achse = ACHSE_WOCHE 
   };
 }
 
+/**
+ *  DIE UMGEKEHRTE EINORDNUNG : ZEITRAUM, DANN BAUSTELLE — für den
+ *  Gruppierungs-Schalter der gemeinsamen Komponente („KW“ statt
+ *  „Baustelle“). Die erste Ebene ist wieder `nachZeitraum`, die zweite
+ *  wieder `baustelleIdent` : keine dritte Regel.
+ */
+export function gruppenNachZeitraum(dossiers, { achse = ACHSE_WOCHE } = {}) {
+  if (!Array.isArray(dossiers)) {
+    return { gemessen: false, grund: NICHT_GEMESSEN, achse: null, gruppen: null, ohneZeitraum: null };
+  }
+  const a = ACHSEN.includes(achse) ? achse : ACHSE_WOCHE;
+  const perioden = nachZeitraum(dossiers, a);
+  const gruppen = perioden.gruppen.map((p) => {
+    // Nur was in dieser Periode BEGINNT, zählt hier — eine Fortsetzung
+    // wird in `nachZeitraum` eigens gezählt und doppelt nie eine Summe.
+    const beginnend = p.eintraege.filter((e) => e.imGruppe.beginnt).map((e) => e.dossier);
+    const je = gruppenNachBaustelleUndZeitraum(beginnend, { achse: a });
+    return {
+      schluessel: p.schluessel, achse: a,
+      anzahl: ids(beginnend).size, fortsetzungen: p.fortsetzungen,
+      zaehler: p.zaehler, zustaende: eingangsListen(beginnend).zaehler,
+      quellen: quellenZaehler(beginnend),
+      baustellen: je.gruppen, ohneBaustelle: je.ohneBaustelle,
+    };
+  });
+  return {
+    gemessen: true, grund: null, achse: a, gruppen,
+    ohneZeitraum: {
+      dossiers: perioden.ohneZeitraum, anzahl: ids(perioden.ohneZeitraum).size,
+      satz: "Ohne Leistungszeitraum und ohne Empfangsdatum — diese Nachweise lassen sich in keine Periode einordnen.",
+    },
+  };
+}
+
 // ------------------------------------------------------------
 //  DIE SUCHE.
 //
