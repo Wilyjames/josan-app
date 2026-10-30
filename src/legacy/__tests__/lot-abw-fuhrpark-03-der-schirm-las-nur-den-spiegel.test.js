@@ -190,8 +190,9 @@ describe("ABW-FUHRPARK-03 · L'ÉCRAN DÉCIDE SUR L'ACTE, PLUS SUR LE SEUL MIROI
 
 describe("ABW-FUHRPARK-03 · KETTE — la règle est appelée, le motif du défaut a disparu", () => {
   it("⑥ App.jsx importe la règle depuis la surface du module, pas une copie locale", () => {
-    expect(APP).toMatch(/import\s*\{[^}]*\bmeinFahrzeug\b[^}]*\}\s*from\s*["']\.\.\/modules\/fuhrpark\/index\.js["']/);
-    expect(APP).toMatch(/import\s*\{[^}]*\bmeineFahrzeugProtokolle\b[^}]*\}\s*from\s*["']\.\.\/modules\/fuhrpark\/index\.js["']/);
+    // K3-MA-SCHRITT (30.10.2026) : direkt aus der Regel-Datei des Moduls, kein Barrel.
+    expect(APP).toMatch(/import\s*\{[^}]*\bmeinFahrzeug\b[^}]*\}\s*from\s*["']\.\.\/modules\/fuhrpark\/logic\.js["']/);
+    expect(APP).toMatch(/import\s*\{[^}]*\bmeineFahrzeugProtokolle\b[^}]*\}\s*from\s*["']\.\.\/modules\/fuhrpark\/logic\.js["']/);
   });
 
   it("⑦ la forme exacte du défaut n'est plus nulle part dans App.jsx", () => {

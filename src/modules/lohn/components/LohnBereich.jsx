@@ -100,7 +100,7 @@ import { useLohnabzuege, useVerbrauchsWochen } from "../../kraftstoff/hooks.js";
 // Pruefassistent, lue par la meme porte que le Leitstand du Kraftstoff.
 import { verbrauchPruefPunkte, wochenTage } from "../../kraftstoff/verbrauchSchaetzung.js";
 // P8 : la clôture vit là où les chiffres du mois se forment.
-import { MonatsAbschluss, abschlussPruefung, abschlussRepository } from "../../abschluss/index.js";
+import MonatsAbschluss from "../../abschluss/components/MonatsAbschluss.jsx"; import { abschlussPruefung } from "../../abschluss/logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,

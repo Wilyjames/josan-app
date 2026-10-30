@@ -28,10 +28,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import {
-  pflichtenFuer, deckungenVon, deckungsScore, offeneEntscheidungen,
-  DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ, PFLICHT_ART, GRENZE,
-} from "../../../lib/pflichten/index.js";
+import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js";
 
 /** La couleur de la pastille, par résultat. `nicht_bewertet` est BLEU — ni vert
  *  (ce serait un faux vert) ni rouge (ce serait un reproche). */

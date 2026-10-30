@@ -316,7 +316,7 @@ describe("④ setDay — un jour passé « Storniert » éteint les demandes ouv
     // Le motif du storno voyage avec la cascade.
     expect(bloc).toMatch(/akteur:\(verlaufAkteur\(\)&&verlaufAkteur\(\)\.name\)\|\|drole\|\|null,grund\}/);
     // L'appel est bien un appel D'ÉCRAN : le nom du dépôt est importé ici.
-    expect(APP).toMatch(/import \{ seedeDemoSonstigeAntraege, sonstigeAntraegeRepository,/);
+    expect(APP).toMatch(/import \{ seedeDemoSonstigeAntraege, sonstigeAntraegeRepository \} from "\.\.\/modules\/antraege\/repository\.js"/);   // K3-MA-SCHRITT : direkter Pfad
   });
 
   it("la porte ferme la demande ENCORE OUVERTE, et elle seule", async () => {

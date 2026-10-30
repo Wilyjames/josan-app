@@ -45,8 +45,8 @@ import LnPostfach from "../../ln/components/LnPostfach.jsx";
 // Wortlaut 36 (Bloc 4.6) : l'OSMOSE — les nouveaux modules rejoignent le
 // dossier du chantier sans double saisie.
 import { klaerungRepository, KLAERUNG_QK } from "../../ln/klaerung.js";
-import { unterkunftRepository, UNTERKUNFT_QK, belegungAm } from "../../unterkunft/index.js";
-import { fahrgemeinschaftRepository, FAHRG_QK } from "../../fahrgemeinschaft/index.js";
+import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js"; import { belegungAm } from "../../unterkunft/logic.js";
+import { fahrgemeinschaftRepository, FAHRG_QK } from "../../fahrgemeinschaft/repository.js";
 import { rechnungRepository } from "../../ln/rechnungRepository.js";
 import { ausgangNummern } from "../../ln/rechnung.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";

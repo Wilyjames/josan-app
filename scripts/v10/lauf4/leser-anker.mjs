@@ -95,13 +95,18 @@ export function leseBaum(racine = RACINE) {
       for (let i = 0; i < zeilen.length; i++) {
         const l = zeilen[i];
         const d2 = RE_DEF.exec(l); if (d2) defs.push({ nom: d2[1] || d2[2], von: i + 1 });
-        const f = RE_FAUL.exec(l); if (f) imports.set(f[1], f[2]);
         const rx = RE_REEXPORT.exec(l);
         if (rx) for (const n of rx[1].split(",").map((x) => x.trim().split(/\s+as\s+/).pop()).filter((x) => /^[A-Z]/.test(x))) reexports.set(n, rx[2]);
-        const im = RE_IMPORT.exec(l);
-        if (im) {
-          if (im[1]) imports.set(im[1], im[3]);
-          if (im[2]) for (const n of im[2].split(",").map((x) => x.trim().split(/\s+as\s+/).pop()).filter((x) => /^[A-Z]/.test(x))) imports.set(n, im[3]);
+        // 30.10.2026 (K3-MA-SCHRITT) — PLUSIEURS IMPORTS SUR UNE LIGNE. App.jsx importe en direct
+        // (plus de baril) et garde ses 22520 lignes : une ligne porte alors « import A …; import B …;
+        // const C=faul(…) ». Chaque instruction se lit, pas seulement la première.
+        for (const seg of l.startsWith("import") || l.startsWith("const") || l.startsWith("export") ? l.split(/;\s*(?=import\s|const\s|export\s)/) : [l]) {
+          const f = RE_FAUL.exec(seg); if (f) imports.set(f[1], f[2]);
+          const im = RE_IMPORT.exec(seg);
+          if (im) {
+            if (im[1]) imports.set(im[1], im[3]);
+            if (im[2]) for (const n of im[2].split(",").map((x) => x.trim().split(/\s+as\s+/).pop()).filter((x) => /^[A-Z]/.test(x))) imports.set(n, im[3]);
+          }
         }
       }
       for (let k = 0; k < defs.length; k++) defs[k].bis = k + 1 < defs.length ? defs[k + 1].von - 1 : zeilen.length;

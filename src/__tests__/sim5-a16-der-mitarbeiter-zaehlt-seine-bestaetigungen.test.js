@@ -59,7 +59,7 @@ describe("A16 · l'écran LIT le juge, il ne le refait pas", () => {
   });
 
   it("② le juge arrive par la porte du module, pas par un chemin de fichier", () => {
-    const imp = SRC.slice(0, SRC.indexOf("\n", SRC.indexOf("from \"../modules/bestaetigung/index.js\"")));
+    const imp = SRC.slice(0, SRC.indexOf("\n", SRC.indexOf("from \"../modules/bestaetigung/logic.js\"")));   // K3-MA-SCHRITT : die Datei des Moduls, kein Barrel
     expect(imp).toMatch(/zaehlungVon/);
     expect(imp).toMatch(/unbestaetigteVon/);
     // Et PAS de clause « la coque n'importe jamais logic.js » : elle serait

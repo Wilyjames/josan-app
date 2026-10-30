@@ -20,7 +20,7 @@ import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
   planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, kraftstoffKonflikte,
   FG_REGELN_STANDARD, fahrtenOhneSchicht } from "../logic.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
-import { useFuhrpark, fahrzeugNutzungssperre } from "../../fuhrpark/index.js";
+import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
