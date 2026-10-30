@@ -1,0 +1,34 @@
+# K4 · Cockpit-Test Kapitel 21 — Projekte, Soll/Ist und Nachträge
+
+Quelle: `docs/COCKPIT-TEST/beschreibung.txt` (Zweig `docs/cockpit-test`), Zeilen 995–1032. Basis Prod `ad11ace5f`.
+Bank: `src/__tests__/cockpit/k4-k21-projekte.test.js` (vitest; `it.fails` = ROT gefunden). Lauf Basis: EXIT=0, 14 grün, 4 erwartet rot.
+Phase A: nur lokal. Schirm-Abläufe (Phase B) vorbereitet, **nicht ausgeführt**.
+
+| Kxx.n | Aussage (kurz) | Rolle/Profil | Bildschirm | Handlung | Erwartung | Code (Datei:Zeile) | Bank | Ergebnis | Befund |
+|---|---|---|---|---|---|---|---|---|---|
+| K21.1 | Projekt verbindet mehrere Baustellen/Einsätze zu einer Maßnahme | Projektmanager | Projekte › Projekt | zwei A-Nummern am Projekt | Ist enthält beide Baustellen, eine Monatssicht | `src/modules/projekte/logic.js:75`, `:109` | K21.1 | GRÜN | — |
+| K21.2 | Anlegen mit Kunde, Nummer, Budget, Grundangaben | Projektmanager | Projekte › „Neues Projekt“ | Felder ausfüllen, Anlegen | Projekt mit Kunde, Nr, A-Nr, Zeitraum, Budget ; ohne Titel/Nr abgewiesen | `src/modules/projekte/repository.js:321` | K21.2 | GRÜN | — |
+| K21.3 | Verbindung über Projektnummer oder Auftragsbezug | — (Regel) | — | Einsatz mit P-Nr bzw. A-Nr | gehört dazu ; nie über den Kunden allein | `logic.js:75` | K21.3 | GRÜN | — |
+| K21.4 | Erkannte Nummern im Plan werden zur Übernahme angeboten | Projektmanager | Projekte › Vorschläge / Projekt › Baustellen-Vorschläge | Plan mit unbekannter Nr | Vorschlag mit P-Nr, A-Nr, Kunde | `logic.js:522`, `:88` ; `ProjekteBereich.jsx:218`, `:252` | K21.4 | GRÜN | — |
+| K21.5 | Ein Vorschlag erzeugt noch kein Projekt | Projektmanager | Projekte | Liste öffnen | kein Projekt ohne Klick ; Anlegen nur `onClick` | `ProjekteBereich.jsx:577` | K21.5 | GRÜN | — |
+| K21.6 | Rahmen gegen Ist gegenübergestellt | Projektmanager, GF | Projekt › Budget | Projekt öffnen | Rahmen = Budget + genehmigte Nachträge ; Verbraucht, Rest | `logic.js:308` | K21.6 | GRÜN | Die Marge-Anzeige gehört zu K20 (G22). |
+| K21.7 | Wochen-, Monats-, Jahressichten | Projektmanager | Projekt › KW/Monat/Jahr | umschalten | drei Perioden-Sichten | `logic.js:109` ; `ProjekteBereich.jsx:926` | K21.7 | GRÜN | — |
+| K21.8 | Abweichungen früh erkennen | Projektmanager | Projekt › Budget-Hinweis | Verbrauch 80 % / 100 % | Hinweis „80 %“ bzw. „überschritten“ | `logic.js:425` | K21.8 | GRÜN | — |
+| K21.9 | Ist aus der tatsächlichen Entwicklung | Projektmanager | Projekt › Verbraucht | künftige Schicht im Plan | zählt nicht als Ist | `logic.js:159` (`zaehlt \|\| unbestaetigt`, keine Datumsgrenze) | K21.9 (`it.fails`) | **ROT** | Schicht 06/2027 → 1125 € „verbraucht“, fließt in Kandidaten und Kunden-PDF (Audit 25 #2 / G23). Fix in `fix/luecken-statistik` (anderer Agent). M, 6 h. |
+| K21.10 | Ohne genaues Soll keine aussagekräftige Abweichung | Projektmanager | Projektliste, Projekt | Projekt ohne Soll/Budget/Preis | „—“ bzw. „offen“/„ohne Preis“, nie 0 | `logic.js:308` ; `ProjekteBereich.jsx:528` | K21.10 | GRÜN | — |
+| K21.11 | Machbarkeit führt Personal, Funktionen, Ressourcen, Wirtschaft zusammen | Projektmanager | Projekt › Machbarkeit prüfen | Simulation | fehlt eine Quelle → „nicht beurteilbar“ ; schreibt nichts | `src/lib/zwilling/machbarkeit.js:328` ; `MachbarkeitPanel.jsx:1` | K21.11 | GRÜN | — |
+| K21.12 | Kandidat (Engpass/Nachtrag) braucht fachliche Bewertung | Projektmanager | Projekt › Nachtrag-Kandidaten | Mehrstunden | Kandidat erscheint, wird nicht von selbst erfasst | `logic.js:332` ; `ProjekteBereich.jsx:1063` | K21.12 | GRÜN | — |
+| K21.13 | Nachtrag mit betroffenen Einsätzen und Nachweisen | Projektmanager | Projekt › Nachtrag erfassen | Nachweis anhängen | Anhang / LN-/Einsatzbezug | `repository.js:598` (`dateien` ohne Oberfläche) ; `export.js:48` | K21.13 (`it.fails`) | **ROT** | Kein Anhang, kein Einsatz-/LN-Bezug ; das Kunden-PDF behauptet „Nachweis lückenlos“ (Audit 25 #7). M, ca. 4 h — nicht gebaut. |
+| K21.14 | Kreislauf erfasst → eingereicht → genehmigt/abgelehnt → abgerechnet | Projektmanager, GF | Projekt › Nachträge | Statusknöpfe | Übergänge laut Kreislauf (plus „Prüfung“) | `src/modules/projekte/nachtrag.js:144`, `:154` | K21.14 | GRÜN | Code kennt zusätzlich „In Prüfung“ (Konzept §9.3) — kein Widerspruch. |
+| K21.15 | PM bereitet vor ; interne Erfassung ≠ Kundenzustimmung | Projektmanager | Projekt › Nachträge | erfassen, einreichen | kein Erlös vor „genehmigt“ ; Genehmigen verlangt `nachtrag_entscheiden` | `nachtrag.js:191`, `:208` ; `src/lib/befehle.metier.js:217` | K21.15 | GRÜN | — |
+| K21.16 | (dto.) Entscheidung auch am Server geschützt | Projektmanager | — (API) | KV-Schreiben „genehmigt“ | Server prüft `nachtrag.entscheiden` | `supabase/migrations/20261016090000_bugs947_001_app_state_rechte_serverseitig.sql:452` | K21.16 (`it.fails`) | **ROT** | `state:nachtraege` nur an den Bereich `projekte` gebunden ; GF-Grenze nur im Client (Audit 25 #6 / G25 — **Entscheid Inhaber**). M, ca. 4 h. |
+| K21.17 | Nach Genehmigung Rechnung und Zahlung gesondert | GF, LN-Management | Projekt › Nachträge ; LN | „abgerechnet“ | eigener Schritt, Meldung an Abrechnung | `nachtrag.js:144` ; `repository.js:687` | K21.17 | **FRAGE** (Bank grün für den Teil, der existiert) | Siehe FRAGE F21-1. |
+| K21.18 | Vom Anlass bis zur Abrechnung verfolgbar — auch ein Fehler | Projektmanager | Projekt › Nachträge | falschen Betrag korrigieren/stornieren | Ändern in erfasst/Prüfung, Status „storniert“ mit Verlauf | `logic.js:34` ; `repository.js:598` | K21.18 (`it.fails`) | **ROT** | **ROT auf Prod, Fix in `fix/luecken-aufgaben` @ `a45bd0b3c`** (G24, Bank dort rot→grün). |
+
+## FRAGEN
+- **F21-1 (K21.17):** „Auch nach einer Genehmigung müssen die tatsächliche Rechnung und gegebenenfalls der Zahlungsvorgang gesondert betrachtet werden.“ — Der Code kennt nur den Schritt „abgerechnet“ (ohne Rechnungsnummer, ohne Zahlung) und meldet „abrechenbar“ an das LN-Management. Soll „abgerechnet“ eine Rechnungsnummer verlangen, und soll ein Zahlungseingang am Nachtrag erfasst werden? (Audit 25 #14, Entscheid Inhaber.)
+
+## Schirm-Ablauf (Phase B, vorbereitet — nicht ausgeführt)
+- **390 px (Projektmanager):** ☰ › Projekte › Karte „Ausbau …“ › Abschnitt Budget (Rahmen, Verbraucht, Rest) › KW/Monat/Jahr › Nachtrag-Kandidaten › „⚖ Erfassen“ › Nachträge › „→ zur Prüfung geben“ › „→ einreichen“. Prüfen: Knöpfe „genehmigt/abgelehnt“ fehlen beim PM ; künftige Schicht in Verbraucht (K21.9).
+- **Desktop (GF):** Projekte › Projekt › Nachträge › Grund eintragen › „→ genehmigt (Kunde)“ › Rückfrage „Bist du sicher?“ › Toast „Erlös“ ; danach „→ abgerechnet“. Prüfen: Glocke „abrechenbar“ beim LN-Management (K21.17).
+- **Desktop (PM):** Projekte › Vorschläge (unbekannte Nummern) › Liste bleibt ohne Klick unverändert (K21.5) › Machbarkeit prüfen ohne geladene Quellen → „nicht beurteilbar“ (K21.11).
