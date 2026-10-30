@@ -123,6 +123,14 @@ NW02 (Vollzeit) 512,00 puis 384,00. NW03 est en **Teilzeit** : son Krank est
 documenté et **non payé** (n°64) — 243,20 € par mois, soit 16 h × 15,20 €
 (Urlaub + UP seulement).
 
+> **30.10.2026 · QCM B3** (Inhaber : « un mitarbeiter qui va au schulung est
+> payer que s il est vollzeit ») : la UP de NW03 (Teilzeit) n'est plus payée.
+> Il ne reste que l'Urlaub, **121,60 € par mois** (8 h × 15,20) ; le Brutto de
+> NW03 baisse de 121,60 € en septembre et en octobre (2.877,80 → 2.756,20 ;
+> 2.985,10 en octobre, plancher du 22.10 compris). La ligne 1001 quitte son
+> DATEV (6 → 5 lignes). Les valeurs relues dans le moteur sont dans
+> `ORAKEL.json` et `ORAKEL-LOHN.json` ; le tableau ci-dessus garde l'état du 05.09.
+
 *Les Abzüge* réduisent l'**Auszahlung**, jamais les Lohnkosten : les 18.000 €
 de chantier ne bougent pas d'un centime. NW01 porte **deux** lignes de Lohnart
 2000 distinctes, avec leurs deux motifs (S52) : `Vorschuss · Vorschuss August`
@@ -163,6 +171,13 @@ septembre devient **automatiquement** le Vormonat d'octobre.
 
 L'`ist` compte les Einsätze **plus** les catégories documentées, payées ou non
 (n°104) : un jour de maladie ne coûte pas des heures de compte à NW03.
+
+> **30.10.2026 · QCM W1I.5** (« Jours de formation crédités ? » — a) « Oui, si la
+> formation est du temps de travail payé ») : la UP **non payée** reste
+> documentée mais ne se crédite plus. NW03 : ist 09 190,50 → **182,50**, aufbau
+> 90,50 → 82,50, neu 09 96,50 → **88,50** ; ist 10 190,69 → 182,69, aufbau
+> 90,69 → 82,69, neu 10 187,19 → **171,19** (−8 h par mois, −16 h par la chaîne).
+> NW01 et NW02 (Vollzeit, UP payée) ne bougent pas.
 
 ---
 

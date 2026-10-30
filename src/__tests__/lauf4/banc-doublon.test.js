@@ -160,7 +160,7 @@ describe("LAUF 4 · constat ① · deux saisies du même Bürotag font deux jour
     // payée deux fois) n'existe plus : une seule ligne est entrée.
     expect(apres.erfasst - avant.erfasst).toBeCloseTo(uneFois, 2);
     expect(apres.stunden).toBe(0);
-    for (const e of lignes) await bueroRepository.pruefen(e.id, "VT2609 Lohn · Sabine Krug");
+    for (const e of lignes) await bueroRepository.pruefen(e.id, "VT2609 Lohn · Prüfer");   // QCM B6 : vier Augen
     const m = bueroMonatJeMitarbeiter(await weltLesen(), MONAT)[maVon(MA).id];
     expect(m.stunden).toBeCloseTo(uneFois, 2);
   }, 300000);

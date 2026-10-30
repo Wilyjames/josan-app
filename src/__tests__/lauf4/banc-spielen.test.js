@@ -10,7 +10,7 @@
 //
 //  CE BANC LE PROUVE sur les gestes d'essai de src/__tests__/lauf4/fixtures/
 //  (14 le 26.11, 4 le 27.11 ; l'Einsatzleitung pose, le Mitarbeiter confirme,
-//  la Lohn saisit, contrôle et relit, la GF accorde, trois refus attendus
+//  la Lohn saisit et relit, la GF contrôle (QCM B6) et accorde, trois refus attendus
 //  sous un mauvais rôle), puis sur le Drehbuch RÉEL du 26.11
 //  (docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.v3.json).
 //
@@ -117,9 +117,9 @@ const ESSAIS_26 = [
   "2026-11-26|einsatzleiter|schicht-setzen|M01-B05",
   "2026-11-26|einsatzleiter|schicht-setzen|M02-B05",
   "2026-11-26|einsatzleiter|schicht-setzen|M03-B01",
+  "2026-11-26|gf|buero-pruefen|M01",   // QCM B6 (30.10.2026) : quatre yeux, la GF valide ce que la Lohn a saisi
   "2026-11-26|gf|vorschuss-genehmigen|M01",
   "2026-11-26|lohn|buero-eintragen|M01",
-  "2026-11-26|lohn|buero-pruefen|M01",
   "2026-11-26|lohn|schicht-setzen-refus|M05-B02",
   "2026-11-26|lohn|stunden-relesen|M01",
   "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01",

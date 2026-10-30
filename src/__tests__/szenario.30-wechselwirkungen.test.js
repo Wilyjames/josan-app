@@ -155,7 +155,7 @@ describe("8 · le panneau n°104 — quand l'absence est-elle payée, par Vertra
     expect(absenzBezahlt(sd, { vertrag: "vollzeit_168" }, "krank")).toBe(true);
     expect(absenzBezahlt(sd, { vertrag: "teilzeit_80" }, "krank")).toBe(false);
     expect(absenzBezahlt(sd, { vertrag: "teilzeit_80" }, "urlaub")).toBe(true);
-    expect(absenzBezahlt(sd, { vertrag: "geringfuegig_36" }, "up")).toBe(true);
+    expect(absenzBezahlt(sd, { vertrag: "geringfuegig_36" }, "up")).toBe(false);   // QCM B3 (30.10.2026) : Schulung nur bei Vollzeit bezahlt
   });
 
   it("8.2 · une case réglée dévie : le Krank Teilzeit devient payable — et le Nachweis suit", () => {
