@@ -107,3 +107,19 @@ describe("10-M1 · fehlende Beträge sind „nicht sichtbar“, nicht 0,00 €",
     expect(h).not.toContain("kf-frei-tgl");
   });
 });
+
+describe("10-M4 · „TANKBELEG FEHLT“ führt zur Anfrage", () => {
+  const APP = lies("src/legacy/App.jsx");
+  it("die Warnung trägt einen Knopf, der denselben Weg nimmt wie die Glocke", () => {
+    const i = APP.indexOf("function MaGrosseWarnung(");
+    const W = APP.slice(i, APP.indexOf("\nfunction ", i + 10));
+    expect(W).toMatch(/onBelegOeffnen&&<button [^>]*data-anker="ma\.warnung\.beleg-hochladen" onClick=\{onBelegOeffnen\}>📷 \{tt\("Beleg jetzt hochladen"\)\}<\/button>/);
+  });
+  it("beide Aufrufe (Heute, Plan) öffnen Anträge → Kraftstoff", () => {
+    const n = APP.match(/<MaGrosseWarnung data=\{data\} name=\{name\} me=\{me\} onBelegOeffnen=\{\(\)=>\{setTab\("antr"\);setAntrOeffne\(\{bereich:"kraftstoff",t:Date\.now\(\)\}\);\}\}\/>/g) || [];
+    expect(n).toHaveLength(2);
+  });
+  it("die Glocke der Mahnung nennt dasselbe Ziel", () => {
+    expect(lies("src/modules/kraftstoff/logic.js")).toContain('ziel: { tab: "antr", bereich: "kraftstoff" }');
+  });
+});

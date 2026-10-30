@@ -19507,7 +19507,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
 //  Schichten (Sakra/BÜP) n'est pas bearbeitet, et tant qu'un Tankbeleg
 //  reste dû après une Auszahlung, ça CRIE en tête de son plan.
 // ============================================================
-function MaGrosseWarnung({data,name,me}){
+function MaGrosseWarnung({data,name,me,onBelegOeffnen=null}){   // K3-FIX-WAECHTER-SERVER (10-M4) : le Warnung ouvre le même chemin que la cloche (tab antr, bereich kraftstoff)
   // Racine « kraftstoff » : ce warnung LIT state:fuelreq, donc il doit se
   // rafraîchir quand le Kraftstoff écrit. Sous sa propre racine « ma-warnung »,
   // aucune invalidation ne l'atteignait : le gros Warnung du n°110 (« elle ne
@@ -19523,7 +19523,7 @@ function MaGrosseWarnung({data,name,me}){
     {lnFehlt.length>0&&<div>🚨 <b>{tt("LEISTUNGSNACHWEIS FEHLT")} ({lnFehlt.length})</b> — {lnFehlt.slice(0,3).map(f=>`${f.baustelle} · ${dateLabel(revDate(f.datum))}`).join(" · ")}{lnFehlt.length>3?" …":""}
       <span className="warn-gross-sub">{tt("Bitte den LN in der App hochladen — die Warnung bleibt, bis er bearbeitet ist.")}</span></div>}
     {belege.length>0&&<div>⛽ <b>{tt("TANKBELEG FEHLT")} ({belege.length})</b> — {tt("Geld wurde ausgezahlt, der Beleg fehlt noch.")}
-      <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span></div>}
+      <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span>{onBelegOeffnen&&<button className="btn-ghost sm" data-anker="ma.warnung.beleg-hochladen" onClick={onBelegOeffnen}>📷 {tt("Beleg jetzt hochladen")}</button>}</div>}
   </div>);
 }
 
@@ -20001,8 +20001,8 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           nurLesen={nurLesen} toast={toast} onAbmelden={viewAs?null:onHome} unterwegs={maAnzeige}
           onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
-      {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me}/>}
-      {tab==="plan"&&<MaGrosseWarnung data={data} name={name} me={me}/>}
+      {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me} onBelegOeffnen={()=>{setTab("antr");setAntrOeffne({bereich:"kraftstoff",t:Date.now()});}}/>}
+      {tab==="plan"&&<MaGrosseWarnung data={data} name={name} me={me} onBelegOeffnen={()=>{setTab("antr");setAntrOeffne({bereich:"kraftstoff",t:Date.now()});}}/>}
       {tab==="plan"&&<MaPlan wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState})} data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgsSicht} setMsgs={setMsgsSicht}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
