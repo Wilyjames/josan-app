@@ -27,10 +27,7 @@ const wannText = (iso) => (iso ? berlinZeit(iso) : "—");
 
 export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen = papierkorbLesen, wiederherstellen = papierkorbWiederherstellen, endgueltig = papierkorbEndgueltigLoeschen, fragen = frage }) {
   const darfLesen = darfPapierkorbLesen(drole);
-  const darfZurueck = darfPapierkorbWiederherstellen(drole);
-  // QCM K12.8b (Inhaber 30.10.2026) : « bouton « Supprimer définitivement »
-  // réservé à l'administrateur ». Spiegel der Porte `papierkorb_leeren`.
-  const darfEndgueltig = darfPapierkorbEndgueltigLoeschen(drole);
+  const darfZurueck = darfPapierkorbWiederherstellen(drole); const darfEndgueltig = darfPapierkorbEndgueltigLoeschen(drole);   // QCM K12.8b (Inhaber 30.10.2026) : « bouton « Supprimer définitivement » réservé à l'administrateur », Spiegel der Porte papierkorb_leeren. Auf der bestehenden Zeile, weil LIENS-LAUF-4 vier liens an Zeile 46 dieser Datei ankert (die Verlaufszeile in `zurueck`) — diese Datei bleibt oberhalb davon zeilenneutral
   const qc = useQueryClient();
   const q = useQuery({ queryKey: PAPIERKORB_QK, queryFn: lesen, enabled: darfLesen });
   const [laeuft, setLaeuft] = useState(null);
