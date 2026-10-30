@@ -1688,18 +1688,18 @@ export function abteilungsKacheln(d = {}) {
   const ez = d.einsatz || {};
   K.push({
     rolle: "einsatzleiter", ic: abteilungIc("einsatzleiter"), titel: "Einsatzleitung",
-    haupt: anzahlText(num(ez.schichten), "Schicht", "Schichten"),
+    haupt: ez.schichten == null ? NICHT_GEMESSEN_KACHEL : anzahlText(num(ez.schichten), "Schicht", "Schichten"),   // K23.16 (Cockpit-Test) : nicht gemessen ≠ 0
     metriken: [
-      { label: "nicht bestätigt", wert: num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },
+      { label: "nicht bestätigt", wert: ez.unbestaetigt == null ? NICHT_GEMESSEN_KACHEL : num(ez.unbestaetigt), alarm: num(ez.unbestaetigt) > 0 },   // K23.16 : ein leerer Zähler ist keine Entwarnung
       { label: "Stellungnahmen", wert: num(ez.stellungnahmen) },
     ],
-    farbe: chip(num(ez.unbestaetigt)),
+    farbe: ez.unbestaetigt == null ? "grau" : chip(num(ez.unbestaetigt)),
   });
 
   const kf = d.kraftstoff || {};
   K.push({
     rolle: "kraftstoff", ic: abteilungIc("kraftstoff"), titel: "Kraftstoff",
-    haupt: euro(num(kf.betrag)),
+    haupt: euro(num(kf.betrag)), hauptGeld: true,   // K23.16 : bei geldFehler sagt die Kachel « nicht gemessen » (GfCockpit, kachelHaupt)
     metriken: [
       { label: "offene Anfragen", wert: num(kf.offen), alarm: num(kf.offen) > 0 },
       { label: "Belege fehlen", wert: num(kf.belegeFehlen), alarm: num(kf.belegeFehlen) > 0 },
@@ -1710,7 +1710,7 @@ export function abteilungsKacheln(d = {}) {
   const fp = d.fuhrpark || {};
   K.push({
     rolle: "fuhrpark", ic: abteilungIc("fuhrpark"), titel: "Fuhrpark",
-    haupt: euro(num(fp.kfzKosten)),
+    haupt: euro(num(fp.kfzKosten)), hauptGeld: true,
     metriken: [
       { label: "Fahrzeuge", wert: num(fp.fahrzeuge) },
       { label: "TÜV fällig", wert: num(fp.tuevFaellig), alarm: num(fp.tuevFaellig) > 0 },
@@ -1721,7 +1721,7 @@ export function abteilungsKacheln(d = {}) {
   const vw = d.verwaltung || {};
   K.push({
     rolle: "verwaltung", ic: abteilungIc("verwaltung"), titel: "Verwaltung",
-    haupt: euro(num(vw.kosten)),
+    haupt: euro(num(vw.kosten)), hauptGeld: true,
     metriken: [
       { label: "nicht planbar", wert: num(vw.nichtPlanbar), alarm: num(vw.nichtPlanbar) > 0 },
       // n°335 : ce compte est celui de `laeuftAbListe`, dont l'en-tete de la
@@ -1737,7 +1737,7 @@ export function abteilungsKacheln(d = {}) {
   const lo = d.lohn || {};
   K.push({
     rolle: "lohn", ic: abteilungIc("lohn"), titel: "Lohnbuchhaltung",
-    haupt: euro(num(lo.summe)),
+    haupt: euro(num(lo.summe)), hauptGeld: true,
     metriken: [
       { label: "Mitarbeiter", wert: num(lo.mitarbeiter) },
       { label: "Netto-Stunden", wert: Math.round(num(lo.stunden)) },
@@ -2159,3 +2159,14 @@ export function darfAufgabePruefen(t, rolle) {
   const p = aufgabePoseur(t);
   return !!p && p === r;
 }
+
+// ============================================================
+//  COCKPIT-TEST K23.16 (30.10.2026) — « EIN LEERER ZÄHLER IST KEINE
+//  ENTWARNUNG, WENN DIE MESSUNG GAR NICHT VORLIEGT » (Beschreibung S. 23).
+//  Le mot que la file et la Gesamtlage écrivent déjà (`NICHT_GEMESSEN`,
+//  lib/entscheidungen.js) : une Kachel dont le chiffre n'a pas été lu le dit,
+//  au lieu d'une 0 verte. Déclaré ici, en fin de fichier (lignes citées par
+//  le Drehbuch), et lu par `abteilungsKacheln` plus haut (`const` levée à
+//  l'appel, jamais à la déclaration de la fonction).
+// ============================================================
+export const NICHT_GEMESSEN_KACHEL = "nicht gemessen";

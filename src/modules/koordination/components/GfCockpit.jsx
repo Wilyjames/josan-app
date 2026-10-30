@@ -288,7 +288,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
 
     const kacheln = abteilungsKacheln({
-      einsatz: { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 },
+      einsatz: { schichten: week ? einsatzKachelSchichten(week) : undefined, unbestaetigt: (week && !ub.laedt) ? ub.badge : undefined },   // K23.16/K23.17 : geplant gezählt, nicht gemessen bleibt undefined (wie bestaetigungOffen unten)
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
       fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
       verwaltung: { kosten: verwaltungKosten, nichtPlanbar: npl.length, dokLaeuftAb: dokAb.length },
@@ -642,7 +642,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                 <div className="kf-item-h">
                   <b className="kf-item-t">{c.ic} {tt(c.titel)}</b>
                 </div>
-                <div className="gf-kachel-haupt">{c.haupt}</div>
+                <div className="gf-kachel-haupt">{kachelLuecke(c, geldStumm) || <>{c.haupt}</>}</div>
                 {/* 05.09.2026 — l'alarme prend son rouge à la palette (C.red,
                     classe `gf-metrik.alarm`) : `var(--rot,#b3261e)` n'a jamais
                     existé comme jeton, le repli sortait un rouge étranger. */}
@@ -669,7 +669,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}
                         data-regel={regel || undefined}
                         data-entscheidung={ids || undefined}>
-                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>
+                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{typeof m.wert === "string" ? tt(m.wert) : m.wert}</b></span>
                     );
                   })}
                 </div>
@@ -1234,4 +1234,34 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
     case "gfcockpit":
     default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} welt={welt} istErreichbar={istErreichbar} />;
   }
+}
+
+// ============================================================
+//  COCKPIT-TEST K23.16 / K23.17 (30.10.2026) — LES KACHELN DISENT LEURS LACUNES.
+//  En fin de fichier : les lignes de ce fichier sont citées par le Drehbuch.
+//
+//  K23.17 — mesuré à l'écran (Staging, p-rolle-chefin, 390 + 1280) :
+//  « 🧭 Einsatzleitung · 0 Schichten · ⚠ nicht bestätigt: 36 ». La Kachel
+//  comptait `computeWeek(week)` — la base « was zählt » (`wirk.zaehlt`), où
+//  une Schicht non confirmée pèse zéro —, et la métrique d'à côté comptait le
+//  plan. Même famille que n°190 (lib/woche.js, base « geplant ») : la carte
+//  de l'Einsatzleitung répond à « qu'est-ce qui est prévu ? », comme le
+//  Wochenbericht (legacy/App.jsx, computeWeek … { basis:"geplant" }). Le
+//  calcul de l'argent ne change pas : il ne lit pas cette fonction.
+//
+//  K23.16 — quand l'argent n'a pas été mesuré (`geldFehler`), la Gesamtlage
+//  dit « nicht gemessen » ; les Kacheln en euro le disent aussi, au lieu
+//  de « 0,00 € ». Un texte de Kachel s'affiche traduit.
+// ============================================================
+export function einsatzKachelSchichten(week) {
+  return computeWeek(week, (e) => e.ab || e.gm, { basis: "geplant" }).schichten;
+}
+
+// Rend le mot de la lacune, traduit, ou `null` : le chiffre principal mesuré
+// reste rendu tel quel, hors traduction (constat n°336 ⑧, inchangé).
+function kachelLuecke(c, geldStumm) {
+  // Le Gewinn de la carte Statistiker est de l'argent aussi ; sa ligne
+  // (logic.js, `st.gewinn === null`, K4-Lücke G15) reste celle de K4.
+  if (geldStumm && (c.hauptGeld || c.rolle === "statistiker")) return tt("nicht gemessen");
+  return c.haupt === "nicht gemessen" ? tt(c.haupt) : null;
 }
