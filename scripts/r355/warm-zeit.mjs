@@ -14,7 +14,7 @@
 //  Modi (--modi) : sw (HTTP-Cache + SW), http (SW blockiert, nur HTTP-Cache).
 //  Gemessen : bedienbar, Antworten aus SW / HTTP-Cache / Netz, Netz-Bytes,
 //  ScriptDuration + TaskDuration (CDP), lange Tasks.
-//    node scripts/r355/warm-zeit.mjs [--rollen mitarbeiter] [--geraete 390] [--modi sw,http] [--laeufe 3] [--schwelle 3000] [--bis schale|app]
+//    node scripts/r355/warm-zeit.mjs [--rollen mitarbeiter] [--geraete 390] [--modi sw,http] [--laeufe 3] [--schwelle 3000] [--bis schale|app] [--dokumente kv|dual|tables]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = rot ; 2 = Bank kaputt. DONNÉES INVENTÉES, nur localhost.
 // ============================================================
 import fs from "node:fs";
@@ -172,6 +172,13 @@ if (DATEIEN_FILE != null) {
   if (!["kv", "dual", "storage"].includes(DATEIEN_FILE)) { console.error("--dateien-file kv|dual|storage"); process.exit(2); }
   await db.query("update public.app_config set value = value || jsonb_build_object('dateien_file', $1::text) where key = 'read_from'", [DATEIEN_FILE]);
 }
+// --dokumente kv|dual|tables (K4-GPT-PERF-D2, #43 6517876057 Punkt 5) : read_from["kvs:dokumente"] wie der D2-Schalter ; ohne = nicht gesetzt (kv).
+const DOKUMENTE_MODUS = arg("dokumente", null);
+if (DOKUMENTE_MODUS != null) {
+  if (!["kv", "dual", "tables"].includes(DOKUMENTE_MODUS)) { console.error("--dokumente kv|dual|tables"); process.exit(2); }
+  await db.query("update public.app_config set value = value || jsonb_build_object('kvs:dokumente', $1::text) where key = 'read_from'", [DOKUMENTE_MODUS]);
+}
+const DOK_ANFRAGE = /(^|[(,"\[])(demo:)?state:dokumente([),"\]]|$)/;   // Anfragen, die die ganze Zeile state:dokumente tragen
 // --kopf-alt : die Köpfe nach der Regel VOR 20261030350100 (ihr Rückweg, aus dem Kopf der Migration) — die Vorher-Messung.
 if (flag("kopf-alt")) {
   const mig = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261030350100_ext27_dokument_kopf_ohne_bild.sql"), "utf8");
@@ -269,6 +276,7 @@ async function messen(drole, geraet, browser, modus) {
   const ev = {}; await bisBedienbar(page, ev);
   const m = Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((x) => [x.name, x.value]));
   const lt = await page.evaluate(() => window.__lt || []).catch(() => []);
+  if (NACHLAUF && ev.bedienbar != null) await ruhe(NACHLAUF);   // K4-GPT-PERF-D2 : dok_* zählt auch, was nach « bedienbar » bis zur Ruhe kommt
   const bis = ev.bedienbar ?? 1e9;
   const st = statisch.filter((x) => x.s <= bis); const sbq = reqs.filter((x) => x.s <= bis);
   const js = st.filter((x) => /\.m?js$/.test(x.k));
@@ -286,7 +294,8 @@ async function messen(drole, geraet, browser, modus) {
   const nichtSw = herkunft.alle || 0;
   return { rolle: drole, geraet, modus, bedienbar: ev.bedienbar ?? null, schale: ev.schale ?? null, erst, sw: sw1,
     aus_sw: herkunft.sw, aus_http_cache: Math.max(0, nichtSw - st.length), uebers_netz: st.length, netz_js_n: js.length, netz_kb: Math.round(st.reduce((a, x) => a + x.b, 0) / 1024),
-    supabase_n: sbq.length, supabase_kb: Math.round(sbq.reduce((a, x) => a + x.b, 0) / 1024), datei_n: sbq.filter((x) => DATEI_ANFRAGE.test(x.k)).length,
+    supabase_n: sbq.length, supabase_kb: Math.round(sbq.reduce((a, x) => a + x.b, 0) / 1024), supabase_kb_roh: Math.round(sbq.reduce((a, x) => a + (x.roh || 0), 0) / 1024),
+    dok_n: reqs.filter((x) => DOK_ANFRAGE.test(x.k)).length, dok_kb_roh: Math.round(reqs.filter((x) => DOK_ANFRAGE.test(x.k)).reduce((a, x) => a + (x.roh || 0), 0) / 1024), datei_n: sbq.filter((x) => DATEI_ANFRAGE.test(x.k)).length,
     script_ms: Math.round((m.ScriptDuration || 0) * 1000), task_ms: Math.round((m.TaskDuration || 0) * 1000),
     lt_summe: lt.filter(([t]) => t <= bis).reduce((a, [, d]) => a + d, 0), lt_max: Math.max(0, ...lt.filter(([t]) => t <= bis).map(([, d]) => d)),
     ...(TOKEN_NEU ? { remount, nach_refresh_sb: nachRefreshSb } : {}),
@@ -304,7 +313,7 @@ for (const geraet of GERAETE) for (const rolle of ROLLEN) for (const modus of MO
     const { netz, sb: s2, ...kurz } = e; console.error(JSON.stringify(kurz)); if (flag("verbose") && i === 0) console.error(["  netz:", ...netz, "  supabase:", ...s2].join("\n")); }
   const md = (k) => median(l.map((x) => x[k]));
   zeilen.push({ rolle, geraet, modus, bis: BIS, bedienbar: md("bedienbar"), schale: md("schale"), aus_sw: md("aus_sw"), aus_http_cache: md("aus_http_cache"), uebers_netz: md("uebers_netz"), netz_kb: md("netz_kb"),
-    supabase_n: md("supabase_n"), supabase_kb: md("supabase_kb"), datei_n: md("datei_n"), script_ms: md("script_ms"), task_ms: md("task_ms"), lt_summe: md("lt_summe"), fremd: Math.max(...l.map((x) => x.fremd)),
+    supabase_n: md("supabase_n"), supabase_kb: md("supabase_kb"), supabase_kb_roh: md("supabase_kb_roh"), dok_n: md("dok_n"), dok_kb_roh: md("dok_kb_roh"), datei_n: md("datei_n"), script_ms: md("script_ms"), task_ms: md("task_ms"), lt_summe: md("lt_summe"), fremd: Math.max(...l.map((x) => x.fremd)),
     ...(TOKEN_NEU ? { remount: Math.max(...l.map((x) => x.remount ?? 99)), nach_refresh_sb: Math.max(...l.map((x) => x.nach_refresh_sb ?? 999)) } : {}) });
 }
 await browser.close(); server.close(); sb.close(); await db.close();

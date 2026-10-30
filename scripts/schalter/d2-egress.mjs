@@ -2,7 +2,7 @@
 // scripts/schalter/d2-egress.mjs — SCHALTER D2 · EGRESS-MESSUNG (K4-EGRESS-D2,
 // #43 6516519764 Punkt 3). LOKAL, PGlite, KEIN NETZ, KEIN PROD-WERT.
 // =============================================================================
-//   node scripts/schalter/d2-egress.mjs [--welt 2610|2910] [--n <Fiches>] [--json]
+//   node scripts/schalter/d2-egress.mjs [--welt 2610|2910] [--n <Fiches>] [--stand vorher|nachher] [--json]
 //   NODE_USE_ENV_PROXY=1 node scripts/schalter/d2-egress.mjs --staging   (optional, nur lesen)
 //
 // · WAS GEMESSEN WIRD: die Bytes und die Zahl der Anfragen, die der Client für
@@ -172,8 +172,31 @@ export const SZENARIEN = Object.freeze({
     // kv/dual: Liste liest die Zeile neu; Menü: sKopf (Version neu) + Köpfe. tables: sKopf + Köpfe.
     anfragen: (m) => (m === "tables" ? [{ art: "kopf" }, { art: "koepfe" }] : [{ art: "zeile" }, { art: "kopf" }, { art: "koepfe" }]),
   },
+  // K4-GPT-PERF-D2 (#43 6517876057 Punkt 5, Audit 33-egress M / 22-datencenter H1) : die Leser, die listenLeser.js
+  // umgingen. `stand` = "nachher" (Standard, der Code dieses Zweigs) | "vorher" (Code bis 78bdb6014 : unter tables
+  // weiter die ganze Zeile). kv/dual : in beiden Ständen die Zeile, wie heute.
+  lnManagement: {
+    titel: "LN-Management öffnen (> 30 s nach Boot; useLnManagement, ln/hooks.js)",
+    // nachher tables : Schlüssel ["dokumente","koepfe"] (mit dem Menü geteilt), staleTime → kopfStand : sKopf, gleiche Version → gehalten.
+    anfragen: (m, c, stand = "nachher") => (m === "tables" && stand === "nachher" ? [{ art: "kopf" }] : [{ art: "zeile" }]),
+  },
+  datencenter: {
+    titel: "Datencenter öffnen (Quelle state:dokumente, datencenter/repository.js)",
+    anfragen: (m, c, stand = "nachher") => (m === "tables" && stand === "nachher" ? [{ art: "kopf" }] : [{ art: "zeile" }]),
+  },
+  zeiterfassung: {
+    titel: "Zeiterfassung: Formular « Abrechnung » öffnen (Beleg-Auswahl)",
+    anfragen: (m, c, stand = "nachher") => (m === "tables" && stand === "nachher" ? [{ art: "kopf" }] : [{ art: "zeile" }]),
+  },
+  schreibungLn: {
+    titel: "je fremde Schreibung, LN-Management offen (Echo [\"dokumente\"] : Liste + Menü)",
+    anfragen: (m, c, stand = "nachher") => (m === "tables" && stand === "nachher" ? [{ art: "kopf" }, { art: "koepfe" }] : [{ art: "zeile" }, { art: "kopf" }, { art: "koepfe" }]),
+  },
 });
 export const SITZUNG = Object.freeze(["boot", "lnTab", "dokumentation", "planFolger"]);
+/** K4-GPT-PERF-D2 : eine Büro-Sitzung mit den früheren Umgehern (Sitzung + LN-Management + Datencenter + Zeiterfassung). */
+export const SITZUNG_BUERO = Object.freeze([...SITZUNG, "lnManagement", "datencenter", "zeiterfassung"]);
+export const STAENDE = Object.freeze(["vorher", "nachher"]);
 
 /** Der Kontext der Szenarien aus der Welt: die erste Baustellen-Gruppe, die längste Kette. */
 export function kontext(doks) {
@@ -190,14 +213,14 @@ export function kontext(doks) {
  * Misst alle Szenarien × Modi. `fuehren(anfrage, modus)` → Antworttext (string) oder null.
  * Rückgabe: { [modus]: { [szenario]: { anfragen, bytes }, sitzung: {...} } }
  */
-export async function messen({ fuehren, ctx, modi = MODI, setzeModus = async () => {} }) {
+export async function messen({ fuehren, ctx, modi = MODI, setzeModus = async () => {}, stand = "nachher" }) {
   const aus = {};
   for (const m of modi) {
     await setzeModus(m);
     aus[m] = {};
     for (const [name, s] of Object.entries(SZENARIEN)) {
       let bytes = 0, anfragen = 0;
-      for (const a of s.anfragen(m, ctx)) {
+      for (const a of s.anfragen(m, ctx, stand)) {
         const t = await fuehren(a, m);
         anfragen += 1;
         if (t == null) continue;
@@ -206,6 +229,8 @@ export async function messen({ fuehren, ctx, modi = MODI, setzeModus = async () 
       aus[m][name] = { anfragen, bytes };
     }
     aus[m].sitzung = SITZUNG.reduce((s, k) => ({ anfragen: s.anfragen + aus[m][k].anfragen, bytes: s.bytes + aus[m][k].bytes }),
+      { anfragen: 0, bytes: 0 });
+    aus[m].sitzungBuero = SITZUNG_BUERO.reduce((s, k) => ({ anfragen: s.anfragen + aus[m][k].anfragen, bytes: s.bytes + aus[m][k].bytes }),
       { anfragen: 0, bytes: 0 });
   }
   return aus;
@@ -277,14 +302,14 @@ export function pgliteFuehren(db, sub = MASTER) {
 }
 
 /** Eine ganze Messung auf PGlite. */
-export async function pgliteMessen({ n, zielBytes, db: dbIn } = {}) {
+export async function pgliteMessen({ n, zielBytes, db: dbIn, stand = "nachher" } = {}) {
   const db = dbIn || await pgliteBasis();
   try {
     const doks = weltBauen({ n, zielBytes });
     await pgliteWelt(db, doks);
     const ctx = kontext(doks);
-    const mess = await messen({ fuehren: pgliteFuehren(db), ctx, setzeModus: (m) => pgliteModus(db, m) });
-    return { welt: weltKennzahlen(doks), ctx: { gruppe: ctx.gruppe.length, kette: doks.filter((d) => d.wurzel === ctx.offen.wurzel).length }, mess };
+    const mess = await messen({ fuehren: pgliteFuehren(db), ctx, setzeModus: (m) => pgliteModus(db, m), stand });
+    return { stand, welt: weltKennzahlen(doks), ctx: { gruppe: ctx.gruppe.length, kette: doks.filter((d) => d.wurzel === ctx.offen.wurzel).length }, mess };
   } finally { if (!dbIn) await db.close(); }
 }
 
@@ -340,7 +365,7 @@ function tabelle(r) {
   z.push("| Szenario | kv: Anfr. / kB | dual: Anfr. / kB | tables: Anfr. / kB | tables/kv |");
   z.push("|---|---|---|---|---|");
   const a = anteile(r.mess, "tables");
-  for (const k of [...Object.keys(SZENARIEN), "sitzung"]) {
+  for (const k of [...Object.keys(SZENARIEN), "sitzung", "sitzungBuero"]) {
     const c = (m) => `${r.mess[m][k].anfragen} / ${kb(r.mess[m][k].bytes)}`;
     z.push(`| ${k} | ${c("kv")} | ${c("dual")} | ${c("tables")} | ${a[k] == null ? "–" : a[k] + " %"} |`);
   }
@@ -361,12 +386,14 @@ async function main() {
   if (!beleg) { console.error("d2-egress : --welt 2610 | 2910"); process.exit(2); }
   const n = Number(opt("--n") || beleg.n || PROD_BELEG[2610].n);
   if (!(n > 0)) { console.error("d2-egress : --n > 0"); process.exit(2); }
-  const r = await pgliteMessen({ n, zielBytes: beleg.bytes });
+  const codeStand = opt("--stand") || "nachher";
+  if (!STAENDE.includes(codeStand)) { console.error("d2-egress : --stand vorher | nachher"); process.exit(2); }
+  const r = await pgliteMessen({ n, zielBytes: beleg.bytes, stand: codeStand });
   r.beleg = { stand, ...beleg, nAngenommen: beleg.n == null };
   r.annahmen = WELT_ANNAHMEN;
   if (argv.includes("--json")) console.log(JSON.stringify(r));
   else {
-    console.log(`D2-Egress · lokal gemessen (PGlite), kein Prod-Wert. Größe der Zeile belegt: ${beleg.quelle}${beleg.n == null ? `; n=${n} ANGENOMMEN` : ""}.`);
+    console.log(`D2-Egress · lokal gemessen (PGlite), kein Prod-Wert. Stand des Codes: ${codeStand}. Größe der Zeile belegt: ${beleg.quelle}${beleg.n == null ? `; n=${n} ANGENOMMEN` : ""}.`);
     console.log(tabelle(r));
   }
 }

@@ -226,7 +226,7 @@ const _datencenterRepositoryRoh = {
         //  ferait un aller de plus sans rien ajouter. Lecture isolée comme ses
         //  quatorze voisines : un magasin illisible fournit zéro pièce, il ne
         //  vide pas le centre.
-        nimm("state:dokumente", [], () => sGet("state:dokumente", [])),
+        nimm("state:dokumente", [], () => import("../../lib/dokument/listenLeser.js").then((m) => (m.koepfeAktiv() ? m.dokumenteListeAbfrage().queryFn() : sGet("state:dokumente", [])))),   // K4-GPT-PERF-D2 (22-datencenter H1) : unter tables die Köpfe (sammleDokumente/veille lesen nur Kopf-Felder), sonst die Zeile wie bisher
       ]);
     const mitarbeiter = ((stamm && Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : []))
       .filter(Boolean).map((m) => ({ id: m.id, name: m.name || "" }));
