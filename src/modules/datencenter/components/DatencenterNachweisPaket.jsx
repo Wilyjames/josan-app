@@ -20,7 +20,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
 import { nachweisPaketVorbereiten } from "../nachweisPaketVorbereiten.js";
-import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
+import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../../../lib/dokument/geraet.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -51,6 +51,13 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
       });
       setPaket(r);
       await nachweisPaketHerunterladen(r.manifest);
+      // G21 (Audit 22 #5) — die lesbare PDF-Fassung kommt mit, wie in der Akte :
+      // JSON zuerst (das prüfbare Stück) ; scheitert das PDF, ist das Manifest
+      // schon gespeichert, und der Schirm sagt, was fehlt.
+      try { await nachweisPaketPdfHerunterladen(r.manifest, { erstelltVon: r.manifest.erstelltVon || null }); }
+      catch (e) {
+        setFehler(tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.") + (e && e.message ? ` (${e.message})` : ""));
+      }
     } catch (e) {
       setFehler(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden."));
     } finally { setLaeuft(false); }

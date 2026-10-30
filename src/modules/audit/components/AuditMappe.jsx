@@ -40,6 +40,8 @@ import {
 import {
   auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH,
 } from "../../../data/repositories/auditMappe.js";
+import { mappePaketVorbereiten } from "../mappePaket.js";   // G21 : le paquet AUS der Mappe (Umfang → Kästen, Lücken → Prüfpunkte)
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
 
 const STAND_WORT = {
@@ -243,6 +245,8 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
   const [busy, setBusy] = useState(false);
   const [meldung, setMeldung] = useState("");
   const [rueckzugGrund, setRueckzugGrund] = useState("");
+  const [paketLauf, setPaketLauf] = useState(false);
+  const [paketStand, setPaketStand] = useState(null);
 
   const darf = darfSchreiben(AUDIT_MAPPE_BEREICH, drole, schreibRechte);
   const grund = darf ? "" : `${tt("Dein Profil darf in diesem Bereich nicht schreiben")}: ${tt(SCHREIB_BEREICHE[AUDIT_MAPPE_BEREICH].label)}`;
@@ -290,6 +294,30 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
       setMeldung(tt("Nicht gespeichert") + ": " + String((e && e.message) || e));
       return null;
     } finally { setBusy(false); }
+  };
+
+  // G21 (Audit 24 #2) — DIE MAPPE ÜBERGIBT UMFANG UND LÜCKEN. Dieselbe Tür
+  // wie Datencenter und Akte ; JSON zuerst (das prüfbare Stück), dann das PDF.
+  // Nur lesen und herunterladen : die Mappe wird nicht geschrieben.
+  const paketAusMappe = async () => {
+    if (paketLauf || !mappe) return;
+    setPaketLauf(true);
+    setPaketStand(null);
+    try {
+      const r = await mappePaketVorbereiten({ mappe, ketten, baustellen: mappeZusammenfuehren(mappe.baustellen, baustellen),
+        weeks: quellen && Array.isArray(quellen.weeks) ? quellen.weeks : [], stichtag, drole: drole || null,
+        von: akteurPerson(verlaufAkteur() || {}) || null });
+      if (r && r.refus) { setPaketStand({ fehler: tt(r.refus.text) }); return; }
+      const m = r.manifest;
+      const geraet = await import("../../../lib/dokument/geraet.js");
+      await geraet.nachweisPaketHerunterladen(m);
+      let pdfFehler = "";
+      try { await geraet.nachweisPaketPdfHerunterladen(m, { erstelltVon: m.erstelltVon || null }); }
+      catch (e) { pdfFehler = tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.") + (e && e.message ? ` (${e.message})` : ""); }
+      setPaketStand({ kaesten: (m.ziele || []).length, luecken: (m.luecken || []).length, vollstaendig: !!m.vollstaendig, fehler: pdfFehler });
+    } catch (e) {
+      setPaketStand({ fehler: tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden.") });
+    } finally { setPaketLauf(false); }
   };
 
   const anlegen = async () => {
@@ -517,7 +545,19 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                 <span className="amp-z amp-z-stumm">{pakete.summe.ungemessen}</span><span>{tt("nicht gemessen")}</span>
               </div>
               : null}
-            <p className="amp-satz">{tt("Das Nachweis-Paket entsteht im Datencenter. Die Mappe übergibt ihren Umfang und ihre Lücken, ohne einen Teil davon zu verschweigen.")}</p>
+            <p className="amp-satz">{tt("Das Nachweis-Paket aus dieser Mappe trägt ihren Umfang (die Kästen ihrer Baustellen im Zeitraum) und jedes Glied als Prüfpunkt: Lücken und nicht Gemessenes stehen im Manifest, nichts wird verschwiegen.")}</p>
+            <button type="button" className="amp-btn" data-anker="auditmappe.paket.vorbereiten"
+              onClick={paketAusMappe} disabled={paketLauf || !ketten.length}
+              title={!ketten.length ? tt("Noch kein Umfang festgelegt.") : tt("JSON-Manifest mit Prüfsummen und PDF-Fassung herunterladen")}>
+              {paketLauf ? tt("Wird vorbereitet …") : tt("Nachweis-Paket aus dieser Mappe")}</button>
+            {paketStand
+              ? <p className="amp-satz" role="status" data-anker="auditmappe.paket.stand">
+                {paketStand.kaesten != null
+                  ? `${tt("Nachweis-Paket vorbereitet")}: ${paketStand.kaesten} ${tt("Kästen")} · ${tt("Lücken")}: ${paketStand.luecken} · ${paketStand.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}`
+                  : null}
+                {paketStand.fehler ? <span className="amp-warn"> {paketStand.fehler}</span> : null}
+              </p>
+              : null}
             {onGehZu
               ? <button type="button" className="amp-btn" data-anker="auditmappe.paket.datencenter"
                 onClick={() => onGehZu("datencenter")}>{tt("Zum Datencenter")}</button>

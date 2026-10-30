@@ -150,7 +150,7 @@ describe("Z7 · la case sur la feuille", () => {
       expect(i, t).toBeGreaterThan(-1);
       expect(src.slice(src.lastIndexOf("await frage({", i), i), t).toMatch(/gefahr: false/);
     }
-    const arch = src.indexOf('titel: tt("Leistungsnachweis archivieren?")');
+    const arch = src.indexOf('titel: istLnw ? tt("Leistungsnachweis archivieren?")');   // 21-F12 : le mot suit la Vorlage
     expect(src.slice(src.lastIndexOf("await frage({", arch), arch), "l'archivage garde l'alerte").toMatch(/gefahr: true/);
     // Et le nombre décide du mot : « 1 Person », pas « 1 Personen ».
     expect(src).toMatch(/anzahl === 1 \? "Person" : "Personen"/);

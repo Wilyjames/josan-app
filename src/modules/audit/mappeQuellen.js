@@ -32,6 +32,8 @@ import { blockDays, weekEinsaetze } from "../../lib/woche.js";
 import { MAILLON_STAND } from "../../lib/audit/auditMappe.js";
 import { nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";
 import { lnTagGedeckt } from "../ln/dossier.js";
+import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
+import { sidFuer } from "../../lib/schichtId.js";
 
 const txt = (v) => clean(v);
 const schluesselVon = (anr, titel) => txt(anr) || txt(titel);
@@ -112,7 +114,8 @@ function tageDerBaustelle(weeks, aNummer, stichtag, planSchluessel = []) {
       const d = dayDate(w.monday, x.tag);
       const tag = d ? isoDay(d) : null;
       if (!tag || (stichtag && tag > stichtag)) continue;
-      out.push({ weekTag: w.tag, bi: x.block, d: x.tag, tag, titel: txt(x.name), planLn: !!x.ln,
+      const zelle = (w.blocks[x.block] && w.blocks[x.block].days && w.blocks[x.block].days[x.tag]) || {};
+      out.push({ weekTag: w.tag, bi: x.block, d: x.tag, tag, titel: txt(x.name), planLn: !!x.ln, sid: sidFuer(zelle.sid, w.tag, x.block, x.tag),
         schichten: einsaetze.filter((e) => e.block === x.block && e.tag === x.tag) });
     }
   }
@@ -125,18 +128,29 @@ const anteil = (n, m, wort) => `${n} von ${m} ${wort}`;
  *  forme de `befunde` (code → stand, `code_hinweis`), rien pour un maillon
  *  dont la source manque. */
 export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnState = null, durchfuehrung = null,
-  elkontrolle = null, nks = null, stichtag = null } = {}) {
+  elkontrolle = null, nks = null, stichtag = null, dokumente = undefined } = {}) {
   const out = {};
   if (!Array.isArray(weeks) || !txt(aNummer)) return out;
   const tage = tageDerBaustelle(weeks, txt(aNummer), stichtag, planSchluessel);
   if (!tage.length) return out;
 
+  // G19 (Audit 21 F3) — ZWEI QUELLEN. Ein Tag ist auch gedeckt, wenn ein
+  // UNTERSCHRIEBENER digitaler LN (`state:dokumente`, abgeleitet, Wortlaut 516)
+  // seine Schicht trägt — dieselbe Lesung wie Postfach und LN-Ansicht
+  // (`lib/dokument/abgeleitet.js`). Ein LN „zu unterschreiben“ deckt nicht.
+  // `dokumente === null` (Quelle nicht lesbar): ein ungedeckter Tag bleibt
+  // „nicht gemessen“, nie ein falsches „fehlt“. Nicht übergeben (undefined):
+  // nur `state:ln`, wie bisher.
   if (lnState && typeof lnState === "object") {
-    const ohne = tage.filter((t) => !lnTagGedeckt(lnState, t.weekTag, t.bi, t.d, { planX: t.planLn }));
-    out.leistungsnachweis = ohne.length ? MAILLON_STAND.FEHLT : MAILLON_STAND.DA;
-    out.leistungsnachweis_hinweis = ohne.length
-      ? `${anteil(ohne.length, tage.length, "Tagen ohne angenommenen LN")}: ${ohne.map((t) => t.tag).join(", ")}`
-      : anteil(tage.length, tage.length, "Tagen mit LN");
+    const digital = abgeleiteteLnIndex(dokumente);
+    const digitalUnterschrieben = (t) => { const a = abgeleiteterLn(digital, t.sid); return !!a && a.lnStatus === "unterschrieben"; };
+    const ohne = tage.filter((t) => !lnTagGedeckt(lnState, t.weekTag, t.bi, t.d, { planX: t.planLn }) && !digitalUnterschrieben(t));
+    if (!(ohne.length && dokumente === null)) {
+      out.leistungsnachweis = ohne.length ? MAILLON_STAND.FEHLT : MAILLON_STAND.DA;
+      out.leistungsnachweis_hinweis = ohne.length
+        ? `${anteil(ohne.length, tage.length, "Tagen ohne angenommenen LN")}: ${ohne.map((t) => t.tag).join(", ")}`
+        : anteil(tage.length, tage.length, "Tagen mit LN");
+    }
   }
 
   if (durchfuehrung && typeof durchfuehrung === "object") {
@@ -197,6 +211,8 @@ export function mitMessHinweisen(befunde, gemessen = {}) {
   return out;
 }
 
+const WOCHEN_PAKET = 6;
+
 /** Le chargeur des sources — LECTURE SEULE (`sGet`, `readWeek`), une source
  *  illisible rend `null` et son maillon reste « nicht gemessen ». */
 export async function mappeQuellenLaden() {
@@ -206,20 +222,28 @@ export async function mappeQuellenLaden() {
   const { DURCH_KEY } = await import("../durchfuehrung/logic.js");
   const { KONTROLLE_KEY } = await import("../durchfuehrung/kontrolle.js");
   const { NK_KEY } = await import("../../lib/audit/nichtkonformitaeten.js");
+  const { dokumenteListeAbfrage } = await import("../../lib/dokument/listenLeser.js");
   const sicher = async (fn) => { try { return await fn(); } catch { return null; } };
+  // G19 · F9 / 24 #6 — die Wochen PARALLEL, in Paketen (statt einer Rundreise
+  // je Woche nacheinander); die Reihenfolge des Index bleibt erhalten. Alle
+  // Wochen, weil die Umfangsliste (Q2) aus dem ganzen Plan entsteht.
   const weeks = await sicher(async () => {
     const tags = await planungRepository.listWeeks();
     if (!Array.isArray(tags)) return null;
     const out = [];
-    for (const tag of tags) {
-      const w = await sicher(() => planungRepository.readWeek(tag, { basis: false }));
-      if (w) out.push(w);
+    for (let i = 0; i < tags.length; i += WOCHEN_PAKET) {
+      const paket = await Promise.all(tags.slice(i, i + WOCHEN_PAKET).map((tag) => sicher(() => planungRepository.readWeek(tag, { basis: false }))));
+      for (const w of paket) if (w) out.push(w);
     }
     return out;
   });
-  const [lnState, durchfuehrung, elkontrolle, nks] = await Promise.all([
+  // G19 — `state:dokumente` über denselben Listen-Leser wie Postfach und
+  // LN-Ansicht (Köpfe unter tables; sie tragen `sids`, Zustand, Unterschriften).
+  const [lnState, durchfuehrung, elkontrolle, nks, dokumente] = await Promise.all([
     sicher(() => sGet(LN_KEY, {})), sicher(() => sGet(DURCH_KEY, {})),
     sicher(() => sGet(KONTROLLE_KEY, {})), sicher(() => sGet(NK_KEY, [])),
+    sicher(() => dokumenteListeAbfrage().queryFn()),
   ]);
-  return { weeks, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null };
+  return { weeks, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null,
+    dokumente: Array.isArray(dokumente) ? dokumente : null };
 }

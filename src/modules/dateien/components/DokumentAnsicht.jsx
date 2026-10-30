@@ -73,7 +73,7 @@ import { prepFile } from "../../../lib/files.js";
 import { UNTERSCHREITUNG_HINWEIS, zahlSchreiben } from "../../../lib/lnwMaterial.js";
 import {
   ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, offenePflicht,
-  istEingefroren, uebergangPruefen, DOKUMENT_REFUS,
+  istEingefroren, uebergangPruefen, DOKUMENT_REFUS, geltendeFassung, versionsOrdnung,
   DOKUMENT_ZUSTAENDE, Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "../../../lib/dokument/objekt.js";
 import { normGabarit, unterschriftZeile } from "../../../lib/dokument/pdf.js";
@@ -961,7 +961,7 @@ export default function DokumentAnsicht({
   const archivieren = () => mitLauf(async () => {
     const a = await frage({
       gefahr: true,
-      titel: tt("Leistungsnachweis archivieren?"),
+      titel: istLnw ? tt("Leistungsnachweis archivieren?") : tt("Dokument archivieren?"), // 21-F12 : le mot suit la Vorlage
       text: tt("Die Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Archivieren"),
@@ -969,7 +969,7 @@ export default function DokumentAnsicht({
     if (!a || !a.ok) return;
     const r = onArchivieren && await onArchivieren(d.id, { grund: clean(a.text), von: akteur });
     if (melde(r)) return;
-    toast && toast(tt("Leistungsnachweis archiviert."));
+    toast && toast(istLnw ? tt("Leistungsnachweis archiviert.") : tt("Dokument archiviert."));
   });
 
   const neueVersion = () => mitLauf(async () => {
@@ -1148,7 +1148,7 @@ export default function DokumentAnsicht({
             title={rueckwegGrund ? tt(rueckwegGrund)
               : tt("Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.")}>
             ↩ {tt("An den LN-Manager zurück")}</button>}
-        {darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&
+        {darfSchreiben && !uebergangPruefen(d.zustand, Z_GESENDET) && /* G18 : nur, was das Modell erlaubt (nie aus „abgelehnt“/„zurück erhalten“) */
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.versenden" data-testid="dka-senden"
             title={tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}
             onClick={() => zustandSetzen(Z_GESENDET, tt("Dokument versenden"))}>
@@ -1161,14 +1161,14 @@ export default function DokumentAnsicht({
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.abgelehnt" data-testid="dka-abgelehnt"
             onClick={() => zustandSetzen(Z_ABGELEHNT, tt("Dokument wurde abgelehnt"))}>
             ✕ {tt("Ablehnung erfassen")}</button>}
-        {darfSchreiben && eingefroren &&
+        {darfSchreiben && (eingefroren || d.zustand === Z_ABGELEHNT) && /* G18 : die Korrektur eines abgelehnten Dokuments ist eine neue, verkettete Version */
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.neue-version" data-testid="dka-neue-version"
             onClick={neueVersion}>＋ {tt("Neue Version anlegen")}</button>}
       </div>
 
-      {eingefroren &&
-        <div className="dka-hinweis">
-          {tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.")}
+      {(eingefroren || d.zustand === Z_ABGELEHNT) &&
+        <div className="dka-hinweis" data-testid="dka-hinweis-version">
+          {eingefroren ? tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.") : tt("Dieses Dokument wurde abgelehnt. Die Korrektur entsteht als neue, verkettete Version; diese Fassung bleibt unverändert.")}
         </div>}
 
       {/* ============================================================
@@ -1743,14 +1743,14 @@ export default function DokumentAnsicht({
       <section className="dka-block" data-anker="dokument.versionen">
         <h4>{tt("Versionen")} <span className="dka-zahl">({(kette.length ? kette : [d]).length})</span></h4>
         <ol className="dka-versionen" data-testid="dka-versionen">
-          {(kette.length ? kette : [d]).map((v) => (
+          {(kette.length ? kette : [d]).map((v, _i, alle) => ( /* 21-F7 : « gilt », Rettungsfassung, Vorgänger per id */
             <li key={v.id} className={"dka-version" + (v.id === d.id ? " aktuell" : "")}>
               <button className="dka-v-btn" onClick={() => onVersion && onVersion(v.id)}
-                data-anker="dokument.version-oeffnen" data-testid={"dka-version-" + v.version}>
-                <b>{tt("Version")} {v.version}</b>
+                data-anker="dokument.version-oeffnen" data-testid={"dka-version-" + v.version + (alle.filter((x) => x.version === v.version).length > 1 ? "-" + v.id : "")}>
+                <b>{tt("Version")} {v.version}</b>{alle.length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) === v && <span className="wchip green" data-testid="dka-version-gilt">{tt("gilt")}</span>}{alle.filter((x) => x.version === v.version).length > 1 && geltendeFassung([...alle].sort(versionsOrdnung)) !== v && <span className="dka-e-grund" data-testid="dka-version-rettung">{tt("Rettungsfassung")}</span>}
                 <span className={"wchip " + chipVon(v.zustand)}>{tt(v.zustand)}</span>
                 {v.erstelltAm && <span className="dka-e-grund">{berlinDatum(v.erstelltAm)}</span>}
-                {v.vorgaenger && <span className="dka-e-grund">{tt("folgt auf Version")} {v.version - 1}</span>}
+                {v.vorgaenger && <span className="dka-e-grund">{tt("folgt auf Version")} {(alle.find((x) => x.id === v.vorgaenger) || { version: tt("nicht in dieser Kette") }).version}</span>}
               </button>
             </li>
           ))}
