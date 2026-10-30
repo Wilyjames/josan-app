@@ -17,7 +17,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { materialAusPlan } from "../nachweis.js";
-import { bemerkungBefund } from "../lnwMaterial.js";
+import { bemerkungBefund, VORLAGE } from "../lnwMaterial.js";
 
 const tag = (datum, ...mat) => ({ datum, mat });
 const tage = ["2026-10-20", "2026-10-21", "2026-10-22"];
@@ -54,9 +54,33 @@ describe("K4-FA-METER — l'unité du plan arrive dans la commande du LN", () =>
 
   it("un jour sans unité ne fait pas perdre celle des autres jours", () => {
     const plan = faImPlan("Meter");
-    plan[1].mat[0].einheit = "";
+    plan[2].mat[0].einheit = ""; // le DERNIER jour : un écrasement sans garde perdrait « Meter »
     const z = materialAusPlan(plan);
     expect(z).toHaveLength(1);
     expect(z[0].einheit).toBe("Meter");
+  });
+
+  // DELTA (revue K4, #43 6523181517) : une unité du plan d'une AUTRE famille
+  // n'écrase pas une unité de catalogue qui ne compte pas en pièces.
+  const mfwImPlan = (einheit) => tage.map((d) => tag(d, { tag: 0, artikelId: "", name: "MFW", menge: "8", einheit }));
+
+  it("MFW + « Stück » au plan → « 8 h MFW », jamais « 8 x MFW »", () => {
+    const material = materialAusPlan(mfwImPlan("Stück"));
+    expect(material).toHaveLength(1);
+    expect(material[0].artikel).toBe("mfw");
+    expect(material[0].einheit).toBe("h");
+    const b = bemerkungBefund({ vorlage: VORLAGE.INFRAGO, material, tag: tage[1], gemeldet: null });
+    expect(b.text).toMatch(/8 h MFW/);
+    expect(b.text).not.toMatch(/8 x MFW/);
+  });
+
+  it("MFW + « Meter » au plan → l'heure du catalogue tient aussi", () => {
+    expect(materialAusPlan(mfwImPlan("Meter"))[0].einheit).toBe("h");
+  });
+
+  it("témoin : « h » au plan pour la MFW reste « h », un article hors catalogue garde l'unité du plan", () => {
+    expect(materialAusPlan(mfwImPlan("h"))[0].einheit).toBe("h");
+    const hors = tage.map((d) => tag(d, { tag: 0, artikelId: "", name: "Bauzaun", menge: "40", einheit: "Meter" }));
+    expect(materialAusPlan(hors)[0].einheit).toBe("Meter");
   });
 });
