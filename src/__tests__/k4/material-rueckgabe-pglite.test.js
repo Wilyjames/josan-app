@@ -158,8 +158,9 @@ for (const MODUS of ["kv", "tables"]) describe(`K4-MATERIAL-RUECKGABE · MA-Mate
   let ganzId;
   it("① MA gibt ganz zurück (4 von 4) : am Server, keine Ablehnung, nichts wartet", async () => {
     const { B, neu, fehler } = await maGibtZurueck("art-sh2", 4);
+    // Prod (Deploy #43 6522743158) : « 403 POST rpc/app_state_eigen_schreiben » — hier zuerst die Antwort der Tür
+    expect(fehlerAm().map((p) => ({ rpc: p.rpc, status: p.status, fehler: p.fehler })), "keine Ablehnung am Server").toEqual([]);
     expect(fehler).toBeNull();
-    expect(fehlerAm(), JSON.stringify(fehlerAm())).toEqual([]);
     expect(B.S.teilAbgelehnteSchreibungen(), "Banner « konnte nicht gesendet werden — Material »").toEqual([]);
     expect(matQueue(B.S)).toEqual([]);
     const s = await server();
