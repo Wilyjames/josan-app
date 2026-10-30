@@ -192,6 +192,11 @@ describe("⑦ l'entrée du fil porte les deux : la carte de l'ordre et la citati
 describe("⑧ l'écran peint la citation à côté de la carte de l'ordre", () => {
   const SCHIRM = readFileSync(fileURLToPath(new URL("../components/AssistentFrage.jsx", import.meta.url)), "utf8");
   it("la réponse ne se tait derrière un ordre que s'il n'y a pas de citation", () => {
-    expect(SCHIRM).toMatch(/\{x\.befehl && !x\.f \? null : <Antwort/);
+    expect(SCHIRM).toMatch(/\{\s*x\.befehl\s*&&\s*!x\.f\s*\?\s*null\s*:\s*<Antwort/);
+  });
+  // La carte de l'ordre reste là, citation ou pas : la rendre conditionnelle à
+  // `!x.f` retirerait son « ja » précisément quand un manuel répond (R3).
+  it("la carte de l'ordre ne dépend que de l'ordre, jamais de la citation", () => {
+    expect(SCHIRM).toMatch(/\{\s*x\.befehl\s*\?\s*\(\s*<AuftragKarte/);
   });
 });
