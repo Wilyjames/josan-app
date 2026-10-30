@@ -2,6 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { cssKommentarePlugin } from './scripts/lib/css-kommentare.mjs'   // R3.5.5 EXT-27 P18 : les commentaires CSS de styles.js restent au dépôt, pas au paquet
 import { fileURLToPath } from 'node:url'
+import fs from 'node:fs'
+import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.mjs'   // K4-GPT-PERF-BUNDLE 30.10.2026 : le découpage depuis le graphe
 
 // La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
 const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
@@ -21,9 +23,13 @@ const AUSSCHLUSS = [
       '_staging-prod-mirror-*/**', '.codex_*/**', '.claude/**'
 ]
 
+// 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
+const PLAN = chunkPlan()
+const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import.meta.url), 'utf8'))
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), cssKommentarePlugin()],
+  plugins: [react(), cssKommentarePlugin()].concat(PLAN.plugin, assetGrenze(MAX_ASSETS)),
 
   // ----------------------------------------------------------------
   //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
@@ -64,11 +70,11 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [
-            { name: 'start', tags: ['$initial'], priority: 30 },
-            { name: 'vendor', test: /node_modules/, priority: 20, minShareCount: 2 },
-            { name: 'geteilt', test: /\/src\//, priority: 10, minShareCount: 2 },
-          ],
+          // 30.10.2026 (K4-GPT-PERF-BUNDLE, audit 34 n° 1/3/4) : six groupes, calculés depuis
+          // le graphe des modules — voir scripts/lib/chunk-plan.mjs (start = $initial + rechte.js ;
+          // vendor-start et stil gardent leur empreinte d'un train à l'autre ; geteilt-spaet =
+          // le partagé que seuls les écrans à la demande chargent). Banc : k4-chunk-plan.test.js
+          groups: PLAN.gruppen,
         },
       },
     },
