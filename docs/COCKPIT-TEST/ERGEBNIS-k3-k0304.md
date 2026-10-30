@@ -43,7 +43,7 @@ Legende Ergebnis: GRÜN · ROT · FRAGE · offen. Ein ROT ist erst erledigt, wen
 
 - 15:25Z: K0304.9, .10, .12, .17 am Schirm grün. Zählung: 21 Punkte · GRÜN 16 · ROT 1 (K0304.4, bekannt, Fix r363.1b) · FRAGE 1 (K0304.11b) · OFFEN 3 (.8, .19, .20 über K29).
 
-- 15:30Z: Banken für K0304.4, .6, .14, .15 ergänzt. **Bank grün 21 von 21, Schirm grün 17**; Schirm ROT 1 (K0304.4, bekannt), FRAGE 1 (K0304.11b), offen 3 (.8, .19, .20 über K29).
+- 15:30Z: Banken für K0304.4, .6, .14, .15 ergänzt. **Bank grün 21 von 21, Schirm grün 16**; Schirm ROT 1 (K0304.4, bekannt), FRAGE 1 (K0304.11b), offen 3 (.8, .19, .20 über K29).
 
 ## Fragen an den Inhaber
 - K0304.11b : Une anomalie économique découverte après la clôture du mois doit-elle pouvoir devenir un constat et une tâche sans rouvrir le mois (aujourd'hui l'app refuse : « Monat ist abgeschlossen — kein neuer Befund ») ? (recommandation : autoriser le constat et la tâche dans un mois clos, sans toucher aux chiffres du mois)
