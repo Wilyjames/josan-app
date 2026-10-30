@@ -35,6 +35,8 @@ const PLAN = {
     { k: "K12.15", view: "verlauf", muss: [/Diese Eintragung richtigstellen/], keins: [/Eintrag löschen|🗑/] },
     { k: "K12.15-text", view: "verlauf", keins: [/ein Verlauf wird nie korrigiert/] },
     { k: "K12.8", view: "dokumente", muss: [/Papierkorb/, /Gelöschte Einträge liegen hier zuerst/], keins: [/endgültig löschen/i] },
+    // Nur lesen : « Details » der ersten Zeile öffnet die Fiche (Herkunft, Versionen, Wer nutzt es).
+    { k: "K12.7", view: "datencenter", klickSel: "[data-anker='datencenter.fiche.oeffnen']", muss: [/Herkunft/, /Versionen/, /Wer nutzt es/] },
     { k: "K12.16", view: "datencenter", keins: [/revisionssicher|GoBD-konform|zertifiziert/i] },
   ],
   verwaltung: [
@@ -92,6 +94,10 @@ async function main() {
         if (p.view) {
           if (!(await oeffnen(page, p.view))) { zeile(false, `${p.k} ${k} : Menüeintrag « ${p.view} » fehlt`); continue; }
           await page.waitForTimeout(Number(process.env.K12_WARTE || 2500));
+        }
+        if (p.klickSel) {
+          await page.locator(p.klickSel).first().click({ timeout: 8000 }).catch(() => {});
+          await page.waitForTimeout(3000);
         }
         if (p.klick) {
           await page.getByRole("button", { name: new RegExp(p.klick) }).first().click({ timeout: 8000 }).catch(() => {});
