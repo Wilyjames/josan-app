@@ -20489,7 +20489,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
 }
 
 // ---------- MA · PLAN ----------
-function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,mutiereAnwesen,schichtZiel,nurLesen=false,befund=null,
+function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,mutiereAnwesen,schichtZiel,nurLesen=false,befund=null,
   // Z4 (clause 226) — les trois magasins qui manquaient a la vue sakra.
   antraege=null,durchfuehrung=null,conf2=null}){
   // n°303 · Wortlaut 162 — l'onglet Plan portait 17 boutons ARMÉS et aucun

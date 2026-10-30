@@ -23,10 +23,10 @@ describe("① 01-B9 — Ist-Zeit in der Nacht der Zeitumstellung", () => {
     expect(Z.slice(i, i + 4).join("\n")).toMatch(/const istN=netMinutes\(von,bis,dd\);/);
   });
   // Die Uhr der Bank kann UTC sein : die Umstellung gibt es nur in Berlin.
-  const tzVorher = process.env.TZ;
-  afterEach(() => { if (tzVorher === undefined) delete process.env.TZ; else process.env.TZ = tzVorher; });
+  const tzVorher = globalThis.process.env.TZ;
+  afterEach(() => { if (tzVorher === undefined) delete globalThis.process.env.TZ; else globalThis.process.env.TZ = tzVorher; });
   it("die Rechnung: Plan und Ist gleich, ohne Datum 60 min daneben", () => {
-    process.env.TZ = "Europe/Berlin";
+    globalThis.process.env.TZ = "Europe/Berlin";
     const so = dayDate("2026-10-19", 5);   // Samstag 24.10.2026, 22:00–06:00 über die Umstellung (Berlin, 25.10. 03:00)
     const plan = netMinutes("22:00", "06:00", so);
     expect(netMinutes("22:00", "06:00", so)).toBe(plan);

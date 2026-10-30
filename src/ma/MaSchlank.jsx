@@ -68,7 +68,7 @@ export default function MaSchlank(props) {
             style={jetzt === id ? { ...S.knopf, ...S.an } : S.knopf} onClick={() => waehlen(id)}>{tt(wort)}</button>
         ))}
       </nav>
-      <p role="status" aria-live="polite" data-anker="ma-schlank-laedt" style={S.laedt}>{tt("Wird geladen …")}</p>
+      <p role="status" aria-live="polite" style={S.laedt}>{tt("Wird geladen …")}</p>
     </div>
   );
 }
