@@ -35,7 +35,7 @@
 // ============================================================
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { lohnSchreibrecht } from "../../lib/lohnsaetze.js";   // QCM B1.7
 import { ZUSCHLAG_DEF, UEZ_TYP, UEZ_REFERENZ_STANDARD, referenzStundenVon, gueltigAbVon, regelGiltAm,
-  zuschlagAusserKraftAm, mitFestenLohnarten, naechsteFreieLohnart, prozentSatz, vmaRegelAm } from "../../lib/lohn.js";
+  zuschlagAusserKraftAm, mitFestenLohnarten, naechsteFreieLohnart, prozentSatz, vmaRegelAm, eurProStundeVon, EUR_PRO_STUNDE_MAX } from "../../lib/lohn.js";
 
 export const ZUSCHLAG_RECHT = "lohn.zuschlaege_bearbeiten";
 /** Wer die Zuschlagssätze eintragen darf : die Tabelle entscheidet ; solange sie nicht gelesen ist, der Standard
@@ -62,6 +62,10 @@ export const ZS_FS = Object.freeze({ border: 0, padding: 0, margin: 0, minWidth:
 export const UEZ_NAME = "Überstundenzuschlag (ÜZ)";
 export const VMA_NAME = "Verpflegung (VMA)";
 export const ART_ZUSCHLAG = "zuschlag", ART_UEZ = "uez", ART_VMA = "vma";
+/** K1-LOHN-ZUSCHLAG (Inhaber 30.10. 20:30Z, QCM B1.2) : die Einheit eines Satzes — % vom Grundlohn (Standard) oder € pro Stunde. */
+export const EINHEIT_PROZ = "proz", EINHEIT_EUR = "eur";
+const einheitZeichen = (r) => (eurProStundeVon(r) != null ? "€/h" : "%");
+const satzVon = (r) => { const e = eurProStundeVon(r); return e != null ? e : prozentSatz(r.proz); };
 
 const zahl = (x) => { const s = String(x == null ? "" : x).trim().replace(",", "."); return s === "" ? NaN : Number(s); };
 const nachkomma = (x) => { const s = String(x == null ? "" : x).trim().replace(",", "."); const i = s.indexOf("."); return i < 0 ? 0 : s.length - i - 1; };
@@ -92,15 +96,15 @@ export function saetzeUebersicht(sd, heute) {
   const zeilen = namen.map((name) => {
     const jetzt = versionAm(regeln, name, heute);
     const gesperrt = regeln.some((r) => r && String(r.name || "") === name && istSamstagsZuschlag(r));   // QCM B1.6
-    return { art: ART_ZUSCHLAG, name, einheit: "%", jetzt: jetzt ? prozentSatz(jetzt.proz) : null, ...(gesperrt ? { gesperrt: true } : {}),
-      versionen: versionenVon(regeln, name).map(({ r }) => ({ ab: gueltigAbVon(r), wert: prozentSatz(r.proz), aktiv: !!r.aktiv })) };
+    return { art: ART_ZUSCHLAG, name, einheit: jetzt ? einheitZeichen(jetzt) : "%", jetzt: jetzt ? satzVon(jetzt) : null, ...(gesperrt ? { gesperrt: true } : {}),
+      versionen: versionenVon(regeln, name).map(({ r }) => ({ ab: gueltigAbVon(r), wert: satzVon(r), einheit: einheitZeichen(r), aktiv: !!r.aktiv })) };
   });
   const uezNamen = [...new Set(regeln.filter((r) => r && r.typ === UEZ_TYP).map((r) => String(r.name || "")))];
   const uezName = uezNamen[0] || UEZ_NAME;
   const uezJetzt = versionAm(regeln, uezName, heute);
-  zeilen.push({ art: ART_UEZ, name: uezName, einheit: "%", jetzt: uezJetzt ? prozentSatz(uezJetzt.proz) : null,
+  zeilen.push({ art: ART_UEZ, name: uezName, einheit: uezJetzt ? einheitZeichen(uezJetzt) : "%", jetzt: uezJetzt ? satzVon(uezJetzt) : null,
     referenz: uezJetzt ? referenzStundenVon(uezJetzt) : null,
-    versionen: versionenVon(regeln, uezName).map(({ r }) => ({ ab: gueltigAbVon(r), wert: prozentSatz(r.proz), aktiv: !!r.aktiv, referenz: referenzStundenVon(r) })) });
+    versionen: versionenVon(regeln, uezName).map(({ r }) => ({ ab: gueltigAbVon(r), wert: satzVon(r), einheit: einheitZeichen(r), aktiv: !!r.aktiv, referenz: referenzStundenVon(r) })) });
   const vma = (sd && sd.vma) || {};
   const vj = vmaRegelAm(sd || {}, heute);
   const vb = vmaRegelAm({ vma: { ...vma, versionen: [] } }, "1900-01-01");   // der Wert vor jeder Version (« seit jeher »)
@@ -125,19 +129,23 @@ export function eingabePruefen(e, { sd = null, geschlossen = [] } = {}) {
   if (art === ART_VMA) {
     if (!(w >= 0 && w <= 100) || nachkomma(e.wert) > 2) f.push("Satz: 0 bis 100 €, höchstens 2 Nachkommastellen");
     if (e.schwelle != null && e.schwelle !== "") { const s = zahl(e.schwelle); if (!(s > 0 && s <= 24) || nachkomma(e.schwelle) > 2) f.push("Schwelle: mehr als 0 bis 24 h"); }
+  } else if (art && e.einheit === EINHEIT_EUR) {   // K1-LOHN-ZUSCHLAG : € pro Stunde
+    if (!(w >= 0 && w <= EUR_PRO_STUNDE_MAX) || nachkomma(e.wert) > 2) f.push(`Satz: 0 bis ${EUR_PRO_STUNDE_MAX} € pro Stunde, höchstens 2 Nachkommastellen`);
   } else if (art) {
     if (!(w >= 0 && w <= 300) || nachkomma(e.wert) > 1) f.push("Satz: 0 bis 300 %, höchstens 1 Nachkommastelle");
   }
   if (art === ART_UEZ && e.referenz != null && e.referenz !== "") {
     const r = zahl(e.referenz); if (!(r > 0 && r <= 24) || nachkomma(e.referenz) > 2) f.push("Tagesreferenz: mehr als 0 bis 24 h");
   }
-  const ab = String((e && e.gueltigAb) || "");
-  if (!echtesDatum(ab)) f.push("„gültig ab“ fehlt oder ist kein Datum");
-  else {
-    const zu = (geschlossen || []).map(String).filter((m) => m >= ab.slice(0, 7)).sort()[0];
-    if (zu) f.push(`Der Monat ${zu} ist geschlossen — ein „gültig ab“ ab dem Folgemonat wählen oder den Monat wieder öffnen`);
-  }
+  f.push(...abDatumFehler((e && e.gueltigAb) || "", geschlossen));
   return f;
+}
+/** « gültig ab » : ein echtes Datum, und kein geschlossener Monat an oder nach ihm. */
+function abDatumFehler(abRoh, geschlossen) {
+  const ab = String(abRoh || "");
+  if (!echtesDatum(ab)) return ["„gültig ab“ fehlt oder ist kein Datum"];
+  const zu = (geschlossen || []).map(String).filter((m) => m >= ab.slice(0, 7)).sort()[0];
+  return zu ? [`Der Monat ${zu} ist geschlossen — ein „gültig ab“ ab dem Folgemonat wählen oder den Monat wieder öffnen`] : [];
 }
 
 let _n = 0;
@@ -162,9 +170,12 @@ export function satzAbDatum(sd, e) {
   const uez = e.art === ART_UEZ;
   const name = uez ? (regeln.find((r) => r && r.typ === UEZ_TYP) || {}).name || UEZ_NAME : String(e.name);
   const basis = versionAm(regeln, name, ab) || (versionenVon(regeln, name).slice(-1)[0] || {}).r || null;
-  const text = (r) => (r ? `${prozentSatz(r.proz)} %${uez ? ` über ${referenzStundenVon(r)} h/Tag` : ""}` : "—");
+  const text = (r) => (r ? `${String(satzVon(r)).replace(".", ",")} ${einheitZeichen(r)}${uez ? ` über ${referenzStundenVon(r)} h/Tag` : ""}` : "—");
   const vorher = text(basis);
-  const felder = { proz: prozentSatz(zahl(e.wert)), gueltigAb: ab, aktiv: basis ? !!basis.aktiv : true };   // K4 F2 / A4 : ein Satz schaltet eine ausgeschaltete Regel NICHT ein (Frage 7 an den Inhaber)
+  const eur = e.einheit === EINHEIT_EUR;   // K1-LOHN-ZUSCHLAG : € pro Stunde ; der %-Wert der Basis bleibt als Rückfall stehen
+  const felder = eur ? { einheit: EINHEIT_EUR, eurProStunde: zahl(e.wert), proz: basis ? basis.proz : 0, gueltigAb: ab, aktiv: basis ? !!basis.aktiv : true }
+    : { proz: prozentSatz(zahl(e.wert)), gueltigAb: ab, aktiv: basis ? !!basis.aktiv : true,   // K4 F2 / A4 : ein Satz schaltet eine ausgeschaltete Regel NICHT ein (Frage 7 an den Inhaber)
+      ...(basis && basis.einheit === EINHEIT_EUR ? { einheit: EINHEIT_PROZ } : {}) };
   if (uez) felder.referenzStunden = e.referenz != null && e.referenz !== "" ? zahl(e.referenz) : (basis ? referenzStundenVon(basis) : UEZ_REFERENZ_STANDARD);
   const gleich = regeln.findIndex((r) => r && String(r.name || "") === name && gueltigAbVon(r) === ab);
   if (gleich >= 0) regeln = regeln.map((r, i) => (i === gleich ? { ...r, ...felder } : r));
@@ -194,6 +205,83 @@ export async function zuschlagSatzEintragen({ sd, eingabe, drole, geschlossen = 
       journal(vma ? "vma_regel_geaendert" : "zuschlag_regel_geaendert",
         { regel: vma ? "VMA" : r.name, feld: "Satz", gueltigAb: datumDe(eingabe.gueltigAb) }, r.vorher, `${r.nachher} ab ${datumDe(eingabe.gueltigAb)}`);
     } catch { /* der Verlauf hält das Schreiben nie auf */ }
+  }
+  return r;
+}
+
+// ============================================================
+//  30.10.2026 · K1-LOHN-ZUSCHLAG — « LE UZ C'EST APRÈS 8H CORRIGE » (Inhaber 20:30Z).
+//  In Prod steht eine Regel « Ü… » als WOCHENTAG-Regel über Mo–So, 25 %, aktiv.
+//  `zuschlaegeFuer` (lib/lohn.js) zählt bei Typ « tag » JEDE gelebte Minute eines
+//  angehakten Wochentags : diese Regel zahlt also 25 % auf ALLE Stunden, ab der
+//  ersten (Bank k1-lohn-zuschlag-euro-uez ②). Der ÜZ gilt erst NACH der Tages-
+//  referenz (Typ `ueberstunden`, Standard 8 h, je Einsatz : QCM B1.1 b, B1.4 b).
+//  Der Schirm markiert eine solche Regel rot ; der Knopf legt eine NEUE Version
+//  gleichen Namens ab Datum an (Typ ueberstunden, gleicher Satz, gleiche Lohnart).
+//  Nichts wird gelöscht : die alte Version bleibt in der Historie und rechnet
+//  weiter für alles vor dem Datum. Ein Datum in einem geschlossenen Monat wird
+//  verweigert. Prod-Daten : scripts/daten/uez-nach-8h.mjs (Vorschau, --ja, --rollback).
+// ============================================================
+export const UEZ_NAME_RE = /^\s*(Ü|UEZ|UEBERSTUND)/i;
+export const UEZ_FALSCH = "ÜZ gilt erst nach 8 h — umwandeln";
+export const UEZ_UMWANDELN = "In ÜZ nach 8 h umwandeln";
+const ALLE_TAGE = [0, 1, 2, 3, 4, 5, 6];
+/** Eine ÜZ-Regel, die als Wochentag-Regel über alle 7 Tage angelegt ist (zahlt auf jede Stunde). */
+export const uezAlsWochentag = (r) => !!r && r.typ === "tag" && UEZ_NAME_RE.test(String(r.name || ""))
+  && Array.isArray(r.tage) && ALLE_TAGE.every((d) => r.tage.map(Number).includes(d));
+/** Die Regel `i` ist falsch angelegt UND noch nicht durch eine spätere ÜZ-Version gleichen Namens abgelöst. */
+export function uezFalschAngelegt(regeln, i) {
+  const liste = Array.isArray(regeln) ? regeln : [];
+  const r = liste[i];
+  if (!uezAlsWochentag(r)) return false;
+  return !liste.some((x, j) => j !== i && x && x.typ === UEZ_TYP && String(x.name || "") === String(r.name || "")
+    && gueltigAbVon(x) && gueltigAbVon(x) > gueltigAbVon(r));
+}
+/** Die datierte ÜZ-Version, die eine Wochentag-Regel `i` ablöst (oder `null`) — für den Vermerk « abgelöst ab … ». */
+export function uezAbloesung(regeln, i) {
+  const liste = Array.isArray(regeln) ? regeln : [];
+  const r = liste[i];
+  if (!uezAlsWochentag(r)) return null;
+  const n = liste.filter((x, j) => j !== i && x && x.typ === UEZ_TYP && String(x.name || "") === String(r.name || "")
+    && gueltigAbVon(x) && gueltigAbVon(x) > gueltigAbVon(r)).sort((a, b) => gueltigAbVon(a).localeCompare(gueltigAbVon(b)));
+  return n[0] || null;
+}
+/** Vorschlag für « gültig ab » : der 1. des laufenden Monats, sonst des ersten offenen Monats danach. */
+export function uezVorschlagAb(heute, geschlossen = []) {
+  const zu = new Set((geschlossen || []).map(String));
+  let [j, m] = String(heute).slice(0, 7).split("-").map(Number);
+  for (let n = 0; n < 24 && zu.has(`${j}-${String(m).padStart(2, "0")}`); n++) { m += 1; if (m > 12) { m = 1; j += 1; } }
+  return `${j}-${String(m).padStart(2, "0")}-01`;
+}
+/** Der neue Stand : die Regel `i` bekommt eine Version « Überstunden (nach X h/Tag) » ab `gueltigAb`. */
+export function uezNach8hUmwandeln(sd, i, { gueltigAb, referenz = UEZ_REFERENZ_STANDARD, geschlossen = [] } = {}) {
+  const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;
+  const regeln = mitFestenLohnarten(Z.regeln || []);   // n°292 : die Lohnarten zuerst einfrieren
+  const alt = regeln[i];
+  const fehler = [];
+  if (!uezFalschAngelegt(regeln, i)) fehler.push("Diese Regel ist keine ÜZ-Regel über alle Wochentage");
+  fehler.push(...abDatumFehler(gueltigAb, geschlossen));
+  if (alt && regeln.some((x) => x && String(x.name || "") === String(alt.name || "") && gueltigAbVon(x) === String(gueltigAb)))
+    fehler.push("Für dieses Datum gibt es schon eine Version dieser Regel");
+  const ref = zahl(referenz);
+  if (!(ref > 0 && ref <= 24)) fehler.push("Tagesreferenz: mehr als 0 bis 24 h");
+  if (fehler.length) { const err = new Error(fehler.join(" · ")); err.code = "eingabe"; err.fehler = fehler; throw err; }
+  const neu = { ...alt, id: neueId("uez"), typ: UEZ_TYP, tage: [], von: "", bis: "", referenzStunden: ref, gueltigAb: String(gueltigAb) };
+  return { sd: { ...sd, zuschlaege: { ...Z, regeln: [...regeln, neu] } }, name: alt.name,
+    vorher: `${String(satzVon(alt)).replace(".", ",")} ${einheitZeichen(alt)} auf alle Stunden (Wochentag Mo–So)`,
+    nachher: `${String(satzVon(neu)).replace(".", ",")} ${einheitZeichen(neu)} nach ${String(ref).replace(".", ",")} h/Tag ab ${datumDe(gueltigAb)}` };
+}
+/** DIE TÜR des Knopfs : Recht, Prüfung, Schreiben, Verlauf (wie zuschlagSatzEintragen). */
+export async function uezUmwandelnEintragen({ sd, i, drole, gueltigAb, referenz, geschlossen = [], schreiben, journal = null }) {
+  if (!darfZuschlaegeBearbeiten(drole)) {
+    const err = new Error("Keine Berechtigung — Zuschlagssätze ändert nur, wer das Recht „Zuschlagssätze bearbeiten“ hat.");
+    err.code = "kein_recht"; throw err;
+  }
+  const r = uezNach8hUmwandeln(sd, i, { gueltigAb, referenz, geschlossen });
+  await schreiben(r.sd);
+  if (typeof journal === "function") {
+    try { journal("zuschlag_regel_geaendert", { regel: r.name || "—", feld: "Art", gueltigAb: datumDe(gueltigAb) }, r.vorher, r.nachher); }
+    catch { /* der Verlauf hält das Schreiben nie auf */ }
   }
   return r;
 }
