@@ -13,7 +13,7 @@
 //  und bietet « Erneut laden » (components/LeseFehler.jsx#LeseFehlerHinweis).
 //  Eine gefundene Akte bleibt eine gefundene Akte, auch wenn eine Nachlesung fiel.
 // ============================================================
-import { leseFehlerFuer } from "./leseFehler.js";
+import { leseFehlerFuer, leseFehlerErneut } from "./leseFehler.js";
 
 /** Der Schlüssel, aus dem die Akte des Mitarbeiters gelesen wird. */
 export const MA_START_QUELLE = "app:stammdaten";
@@ -30,3 +30,13 @@ export function maStartUrteil(ziel, { fehler = leseFehlerFuer(MA_START_QUELLE) }
 
 /** Ist die Lesung der Stammdaten gerade gefallen ? (für den Text des Ersatzschirms) */
 export const maStartLeseFehler = () => !!leseFehlerFuer(MA_START_QUELLE);
+
+/** « Erneut laden » des Ersatzschirms : die Stammdaten neu lesen (eine gelungene Lesung
+ *  löscht den Lesefehler, lib/leseFehler.js) und die App IMMER auffrischen lassen
+ *  (`refresh({keys:["app:stammdaten"]})`, App.jsx `frischLesen`), auch wenn der Fehler
+ *  inzwischen schon gelöscht ist — sonst bliebe `data.stammdaten` die leere Liste.
+ *  Nacharbeit Leitstand-3 (30.10.2026) zu K29.29. */
+export async function maStartNeuLaden(refresh, { erneut = leseFehlerErneut } = {}) {
+  try { await erneut([MA_START_QUELLE]); } catch { /* der Schirm bleibt beim Hinweis */ }
+  if (typeof refresh === "function") await refresh({ keys: [MA_START_QUELLE] });
+}

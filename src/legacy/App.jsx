@@ -313,7 +313,7 @@ import { tagesSpanne } from "../lib/spanne.js";
 // disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
 import { adminAntwortFehler } from "../lib/kontenFehler.js"; import { adminMitFrist } from "../modules/verwaltung/einladung.js"; import { stammNeueFiche } from "../modules/verwaltung/neueFiche.js";   // K4-BUERO-NAME : Frist des Einladungs-Panels, eine Fiche je Doppelklick
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
-import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js"; import { maStartUrteil, maStartLeseFehler, MA_START_QUELLE } from "../lib/maStartLesung.js";   // K29.29 : un Lesefehler n'est pas « keine_akte »
+import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE, sitzungsWelt, maWeltEinstieg, WELT_MA } from "../lib/profil-laden.js"; import { maStartUrteil, maStartLeseFehler, maStartNeuLaden, MA_START_QUELLE } from "../lib/maStartLesung.js";   // K29.29 : un Lesefehler n'est pas « keine_akte »
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
 import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
   // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
@@ -3127,7 +3127,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     return(<div className="app-bg"><style>{css}</style>{demoBanner}
       <div style={{minHeight:"100svh",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:14,padding:24,textAlign:"center",fontFamily: "var(--jf)"}}>
         <div style={{fontWeight:700,fontSize:"var(--fs-3xl)" }}>{maLeseFehler?tt("Deine Daten konnten nicht geladen werden"):tt("Kein Mitarbeiter-Datensatz")}</div>
-        {maLeseFehler?<LeseFehlerHinweis quelle={MA_START_QUELLE} fehler className="hint" text={tt("Die Verbindung hat gerade nicht geantwortet. Dein Konto ist in Ordnung — bitte erneut laden.")}/>:<div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>}
+        {maLeseFehler?<LeseFehlerHinweis quelle={MA_START_QUELLE} fehler className="hint" onErneut={()=>maStartNeuLaden(frischLesen.current)} text={tt("Die Verbindung hat gerade nicht geantwortet. Dein Konto ist in Ordnung — bitte erneut laden.")}/>:<div style={{color:C.slate,maxWidth:340,fontSize:"var(--fs-lg)",lineHeight:1.55}}>{tt("Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.")}</div>}
         {account.email&&<div className="hint" style={{fontSize:"var(--fs-sm)"}}>{account.email}</div>}
         {onSignOut&&<button className="linkbtn" onClick={onSignOut}>{tt("Abmelden")}</button>}
       </div></div>);
