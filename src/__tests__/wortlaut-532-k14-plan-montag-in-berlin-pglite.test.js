@@ -115,7 +115,8 @@ const woche = (tag, monday) => ({
     d: [0, 1, 2, 3, 4, 5, 6].map((d) => tag7(`k14-${tag}-${d}`)),
     p: [[["150 SA", "Anna Muster", "", ""], null, null, null, null, null, null]], m: [] }],
 });
-const schreiben = (w) => als("einsatzplaner", PLANER, async () =>
+// K05.22 (20261031110400) : écrire le plan demande aussi schreiben.plan — la Alt-Rolle einsatzplaner ne l'a pas ; l'Einsatzleitung écrit.
+const schreiben = (w) => als("einsatzleiter", PLANER, async () =>
   (await eins("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [w.tag, JSON.stringify(w)])).r);
 const montagIn = async (tag) => (await eins("select monday::text as m from public.plan_wochen where tag = $1", [tag])).m;
 const datenIn = async (tag) => (await q(
@@ -280,7 +281,7 @@ describe("K14 ③ · la réparation des lignes déjà écrites", () => {
     const l = (await als("einsatzplaner", PLANER, async () =>
       (await eins("select public.plan_woche_lesen($1) as r", [A])).r));
     l.woche.blocks[0].d[0][0] = "06:00 - 14:00";
-    const r = await als("einsatzplaner", PLANER, async () =>
+    const r = await als("einsatzleiter", PLANER, async () =>
       (await eins("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r",
         [A, JSON.stringify(l.woche), JSON.stringify(l.gelesen)])).r);
     expect(r.ok, JSON.stringify(r)).toBe(true);

@@ -149,7 +149,9 @@ describe("urgence 1410 · ① plan_woche_lesen", () => {
     expect(r).toEqual({ woche: null, gelesen: null, version: null, grund: "kein_recht" });
   });
   it("après : le planificateur lit la semaine comme avant (écrite d'abord)", async () => {
-    const w = await als("einsatzplaner", PLANER, async () =>
+    // K05.22 (20261031110400) : écrire le plan demande aussi schreiben.plan — la
+    // Alt-Rolle einsatzplaner ne l'a pas ; l'Einsatzleitung écrit, le planificateur lit.
+    const w = await als("einsatzleiter", PLANER, async () =>
       (await eins("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [TAG, JSON.stringify(WOCHE())])).r);
     expect(w.ok, JSON.stringify(w)).toBe(true);
     const r = await lesenAls("einsatzplaner", PLANER, TAG);

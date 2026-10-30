@@ -85,7 +85,8 @@ async function als(rolle, sub, fn) {
     await db.query("select set_config('request.jwt.claim.sub', '', false)");
   }
 }
-const schreiben = (woche, gelesen, rolle = "einsatzplaner") => als(rolle, PLANER, async () =>
+// K05.22 (20261031110400) : écrire le plan demande aussi schreiben.plan — la Alt-Rolle einsatzplaner ne l'a pas ; l'Einsatzleitung écrit.
+const schreiben = (woche, gelesen, rolle = "einsatzleiter") => als(rolle, PLANER, async () =>
   (await eins("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r",
     [woche.tag, JSON.stringify(woche), gelesen ? JSON.stringify(gelesen) : null])).r);
 const lesen = (tag) => als("einsatzplaner", PLANER, async () =>
