@@ -1,6 +1,6 @@
 # Cockpit-Test · Kapitel 10 — Leistungsnachweise und Unterschriften
 
-Auftrag #20 6524717732 · Agent K3-COCKPIT-10 · Basis r363 `ad11ace5f` · Quelle `docs/cockpit-test` @ `d199b2bca`, Seite 10/32.
+Auftrag #20 6524717732 · Agent K3-COCKPIT-10 · Basis r363 `ad11ace5f`; Fix-Zweige auf LN-FILTER `fix/k3-ln-mittel` @ `24aef085e` (Entscheid Leitstand-3) · Quelle `docs/cockpit-test` @ `d199b2bca`, Seite 10/32.
 Bank: `src/__tests__/cockpit/k10-ln-unterschriften.test.js` (vitest, echte Türen gegen den echten `storage.js` im Speicher).
 Testdaten: Präfix „TEST-COCKPIT“, keine echten Namen.
 
@@ -8,32 +8,32 @@ Profile: **LNB** = `p-rolle-lnb` (LN-Management), **Sakra/MA** = Mitarbeiterkont
 
 ## Katalog
 
-| Punkt | Aussage (Beschreibung) | Profil · Schirm | Handlung | Erwartet | Bank | Schirm | Ergebnis |
-|---|---|---|---|---|---|---|---|
-| K10.1 | Ein gemeinsames LN-Postfach für Scans und digital vorbereitete Dokumente | LNB · LN-Management › Postfach | Scan hochladen; LN digital vorbereiten | Beide im selben Postfach | grün | grün: Reiter „Postfach“ „Alle Leistungsnachweise an einem Ort, digital wie auf Papier“, Filter „Digital und Papier“, 390 px + Desktop | GRÜN |
-| K10.2 | Vorlagen InfraGO, FWD, FSG | LNB · LN-Vorbereitung | je Modell einen Entwurf | Modell erkannt | grün | grün: Filter „Alle Vorlagen“ → InfraGO, FWD, FSG, Vorlage unbekannt | GRÜN |
-| K10.3 | Zuordnung zu Auftrag, Baustelle, Schicht, Leistungszeitraum | LNB · Postfach › Zuordnen | Scan ohne Zuordnung → zuordnen | Erst „Zuordnen“, danach Baustelle/ANr/Schicht/Zeitraum | grün | grün: TEST-COCKPIT-Scan → „Zuordnen“ öffnet Baustelle, Leistungszeitraum von/bis, Vorlage, Grund; „bestätigen muss ein Mensch“ (nicht bestätigt) | GRÜN |
-| K10.3b | Annahme eines nicht zugeordneten Scans | LNB · Postfach | „✔ Annehmen“ an Scan ohne Baustelle/Zeitraum | ? | Probe | Knopf aktiv; Tür nimmt an | **FRAGE** |
-| K10.3s | (Schirm) LN ohne Zuordnung im Kompass | LNB · Leistungsnachweise › Kompass | Schirm öffnen | gleiche Zahl wie Postfach-Reiter, lesbarer Name | rot → grün auf Fix | **rot**: Kompass 3× „ohne Zuordnung“ mit `kl:05.10-11.10.26\|0#0`, Postfach-Reiter „0 nicht zugeordnet“ | **ROT** → `fix/cockpit-k10-kompass-name` @ `e0a2da668`, K3-PRÜFER-B **GRÜN** (6525696520), K4 offen |
-| K10.4 | Sechs Stufen Vorbereiten → Prüfen → Freigeben → Adressieren → Annahme → Abdeckung | LNB · Postfach | ganze Kette | jede Stufe für sich, am Ende „gedeckt“ | grün | offen | GRÜN (Bank) |
-| K10.4b | (Teil von K10.4) Papier-Rücklauf eines digital vorbereiteten LN | LNB · Postfach | Rücklauf als Papier | nächste Handlung „Prüfen“? | skip | – | **FRAGE** |
-| K10.5 | Angaben aus dem Plan fließen in die Vorbereitung | LNB · LN-Vorbereitung | Entwurf aus Einsätzen | Person, Von/Bis aus dem Plan | grün | offen | GRÜN (Bank) |
-| K10.6 | Beteiligte unterschreiben selbst auf dem Gerät | Sakra · Mappe › Unterschrift | fremde Person / ohne Strich / richtig | 2× Refus, 1× Unterschrift mit Gerätezeit | grün | grün (lesend): MA „Heute › Zur Unterschrift › Öffnen und unterschreiben“ → „✍ In der App unterschreiben“, „✍ Bauüberwacher unterschreiben lassen“; Kampagnen-LN nicht unterschrieben | GRÜN |
-| K10.6b | Unterschrift „im vorgesehenen Ablauf“ | MA · Heute › Zur Unterschrift | LN öffnen | Unterschrift erst nach Freigabe? | – | Entwurf „noch nicht freigegeben“, trotzdem „In der App unterschreiben“ angeboten | **FRAGE** |
-| K10.7 | Dokumentversion, Beteiligte, Bearbeitungsschritte zusammengeführt | Sakra · Mappe | unterschreiben | Version, Name, Ereignis-Id, Inhalts-Empreinte, Verlaufsschritt | grün | grün: „Version 45“, „Unterschriften 0 / 2“, Lage, Umlauf, Rückgabe, Kontrolle | GRÜN |
-| K10.8 | Vorbereitete Datei ≠ unterschriebene Fassung | LNB · Postfach | vor/nach Unterschrift lesen | Träger leer → „digital“, Fassung eingefroren | grün | grün: Kopf „ENTWURF“, „Entwurf — noch nicht freigegeben“, „Unterschrift fehlt noch“ | GRÜN |
-| K10.9 | Upload = nur „Datei eingegangen“ | LNB · Postfach | Scan hochladen | Kontrolle „offen“, Abdeckung „Prüfung erwartet“, nicht gedeckt | grün | grün: TEST-COCKPIT-Scan → „Nicht zugeordnet · Papier erhalten · Prüfung durch den Manager steht aus“, nächste Handlung „Zuordnen“ | GRÜN |
-| K10.10 | Interne Freigabe bestätigt nur ihre Stufe | LNB · LN-Vorbereitung › Freigeben | freigeben | „Bereit zur Unterschrift“, Zustand „Entwurf“, Kontrolle „offen“ | grün | grün (Text): „Die Vorbereitung ist KEIN angenommener Leistungsnachweis … sie geht zur Unterschrift“ | GRÜN |
-| K10.11 | Versand braucht Empfänger und Kanal | LNB · Versenden | ohne Empfänger / ohne Adresse | Refus `keine_empfaenger` | grün | offen | GRÜN (Bank) |
-| K10.12 | Kundenannahme und Abdeckung gesondert | LNB · Postfach › Abdeckung | angenommen vs. nur unterschrieben | gedeckt / Prüfung erwartet / LN fehlt | grün | offen | GRÜN (Bank) |
-| K10.12b | Klassischer LN „auf der LN-Tafel akzeptiert“ | LNB · Postfach | Karte lesen | ? | – | Karte sagt „akzeptiert / im klassischen Ablauf geprüft“ UND „Nächste Handlung: Prüfen, dann annehmen“; Abdeckung „Prüfung erwartet“ | **FRAGE** |
-| K10.13 | Mehrere Unterlagen decken einen Zeitraum | LNB · Postfach › Abdeckung | zwei LN je ein Tag | einer allein: 1 offen; beide: 0 offen | grün | offen | GRÜN (Bank) |
-| K10.14 | Fehlende/unpassende Unterlagen begründet zurück | LNB · Postfach › Korrektur anfordern | ohne / mit Grund | Refus `ohne_genannten_mangel`; Grund im Dossier; abgelehnt deckt nicht | grün | siehe K10.14s | GRÜN (Bank) |
-| K10.14s | (Schirm) Korrektur anfordern am TEST-COCKPIT-Scan | LNB · Postfach | „✎ Korrektur anfordern“ | Grund wählen/nennen, erst dann senden | rot → grün auf Fix | **rot**: Klick schreibt sofort mit erfundenem Grund „Der Manager hat einen Mangel festgestellt.“ | **ROT** → Dublette von Audit 13-M1 (`fix/k3-ln-mittel`, K3-LN-FILTER); eigener Zweig `fix/cockpit-k10-korrektur-grund` @ `1664964ef` zurückgezogen, Vorschlag (b) an den Koordinator (#36 6525686167) |
-| K10.15 | Korrektur auf dem richtigen Dokumentstand | LNB · Neue Version | zweimal von v1 | v2 mit Vorgänger; zweites Mal `schon_nachfolger` | grün | offen | GRÜN (Bank) |
-| K10.16 | Geänderter freigegebener Inhalt: Bestätigungen nicht ungeprüft übertragen | LNB · Neue Version | v2 nach Freigabe+Unterschrift+Annahme | v2 ohne Unterschriften, Entscheidungen, Freigabe | grün | offen | GRÜN (Bank) |
-| K10.16b | dito, wenn offene Pflichtangaben gleich bleiben | LNB · Neue Version | Zeiten geändert, Pflichtangabe offen | Freigabe nicht ungeprüft auf v2? | skip | – | **FRAGE** |
-| K10.17 | Keine Aussage über QES / automatische rechtliche Anerkennung | alle · alle Schirme | Texte durchsuchen | kein QES/eIDAS/„rechtsgültig unterschrieben“ | grün | offen | GRÜN (Bank) |
+| Punkt | Rolle | Bildschirm | Handlung | Erwartet | Ergebnis | Befund | Fix-Zweig | Lücke |
+|---|---|---|---|---|---|---|---|---|
+| K10.1 | LNB | Leistungsnachweise › Postfach | Scan hochladen; LN digital vorbereiten | Scan und digitaler LN im selben Postfach | GRÜN | Bank grün; Schirm: „Alle Leistungsnachweise an einem Ort, digital wie auf Papier“ | — | — |
+| K10.2 | LNB | Leistungsnachweise › Postfach › Filter Vorlage | je Modell Entwurf; Filter öffnen | InfraGO, FWD, FSG unterstützt | GRÜN | Bank grün; Schirm: Filter InfraGO, FWD, FSG, Vorlage unbekannt | — | — |
+| K10.3 | LNB | Postfach › Zuordnen | Scan ohne Zuordnung → Zuordnen | Baustelle/ANr, Schicht, Leistungszeitraum; Mensch bestätigt | GRÜN | Bank grün; Schirm: Dialog Baustelle, Zeitraum von/bis, Vorlage, Grund (am TEST-COCKPIT-Scan, nicht bestätigt) | — | — |
+| K10.3b | LNB | Postfach | „Annehmen“ an Scan ohne Zuordnung | ? | FRAGE | Annahme vor Zuordnung möglich (`ablage.js:1444`) | — | — |
+| K10.3s | LNB | Leistungsnachweise › Kompass | Schirm öffnen | gleiche Zahl wie Postfach, lesbarer Name | ROT | Kompass 3× „ohne Zuordnung“ mit `kl:05.10-11.10.26\|0#0`, Postfach 0 (`postfachLage.js:132`, `postfach.js:1301/1324`); Staging-Retest offen | `fix/cockpit-k10-kompass-name-lnf` (Basis `24aef085e`) | — |
+| K10.4 | LNB | Postfach | Kette Vorbereiten → Abdeckung | jede Stufe für sich, am Ende gedeckt | GRÜN | Bank grün (Kette); Schirm nur lesend (Reiter Zu tun / Nach Zeitraum / Deckung) | — | — |
+| K10.4b | LNB | Postfach | Papier-Rücklauf eines digitalen LN | nächste Handlung „Prüfen“? | FRAGE | heute „Unterschrift anfordern“ (`postfach.js:712`) | — | — |
+| K10.5 | LNB | LNW-Vorbereitung | Entwurf aus Einsätzen | Person, Von/Bis aus dem Plan | GRÜN | Bank grün | — | — |
+| K10.6 | MA | Heute › Zur Unterschrift | LN öffnen | Unterschrift selbst am Gerät | GRÜN | Bank grün; Schirm lesend: „In der App unterschreiben“ (Kampagnen-LN nicht unterschrieben) | — | — |
+| K10.6b | MA | Heute › Zur Unterschrift | LN öffnen | Unterschrift erst nach Freigabe? | FRAGE | Entwurf nicht freigegeben, Unterschrift angeboten (`unterschrift.js:335`) | — | — |
+| K10.7 | MA | LN-Ansicht | LN öffnen | Version, Beteiligte, Schritte zusammen | GRÜN | Bank grün; Schirm: Version 45, Unterschriften 0/2, Lage, Umlauf, Rückgabe, Kontrolle | — | — |
+| K10.8 | MA/LNB | LN-Ansicht | LN öffnen | vorbereitet ≠ unterschrieben | GRÜN | Bank grün; Schirm: „ENTWURF — noch nicht freigegeben“ | — | — |
+| K10.9 | LNB | Postfach | TEST-COCKPIT-Scan hochladen | nur „eingegangen“, nicht angenommen | GRÜN | Bank grün; Schirm: „Papier erhalten · Prüfung durch den Manager steht aus · nicht zugeordnet“ | — | — |
+| K10.10 | LNB | LNW-Vorbereitung › Freigeben | freigeben | Freigabe ≠ Versand ≠ Annahme | GRÜN | Bank grün; Schirm: „Die Vorbereitung ist KEIN angenommener Leistungsnachweis“ | — | — |
+| K10.11 | LNB | Versenden | ohne Empfänger / ohne Adresse | kein Versand | GRÜN | Bank grün (`keine_empfaenger`); Schirm nicht gespielt (kein eigener freigegebener LN) | — | — |
+| K10.12 | LNB | Postfach › Deckung | angenommen vs. nur unterschrieben | gedeckt / Prüfung erwartet / LN fehlt | GRÜN | Bank grün | — | — |
+| K10.12b | LNB | Postfach | klassischer LN „auf der LN-Tafel akzeptiert“ | zweite Annahme nötig? | FRAGE | Karte: akzeptiert UND „Prüfen, dann annehmen“ (`postfach.js:716/1125`) | — | — |
+| K10.13 | LNB | Postfach › Deckung | zwei LN je ein Tag | Zeitraum gemeinsam gedeckt | GRÜN | Bank grün | — | — |
+| K10.14 | LNB | Postfach › Korrektur anfordern | ohne / mit Grund | Refus ohne Grund; Grund im Dossier | GRÜN | Bank grün (Tür); Schirm siehe K10.14s | — | 13-M1 |
+| K10.14s | LNB | Postfach › Korrektur anfordern | Klick am TEST-COCKPIT-Scan | Grund wählen/nennen, dann senden | ROT | Klick schrieb sofort mit erfundenem Grund (`LnPostfach.jsx:698/788`); Ablauf in `fix/k3-ln-mittel` (13-M1), Gründe-Liste als Delta; Staging-Retest offen | `fix/k3-ln-mittel` + `fix/cockpit-k10-korrektur-grund-lnf` (Basis `24aef085e`) | 13-M1 |
+| K10.15 | LNB | Neue Version | zweimal von v1 | nur eine Folgefassung | GRÜN | Bank grün (`schon_nachfolger`) | — | — |
+| K10.16 | LNB | Neue Version | v2 nach Freigabe/Unterschrift/Annahme | nichts ungeprüft übertragen | GRÜN | Bank grün | — | — |
+| K10.16b | LNB | Neue Version | Zeiten geändert, Pflichtangabe gleich offen | Freigabe nicht automatisch? | FRAGE | „Freigabe übernommen aus v1“ (R35, `objekt.js:1079`) | — | — |
+| K10.17 | alle | alle Schirme | Texte durchsuchen | keine QES-/Rechtsgültigkeits-Aussage | GRÜN | Bank grün (Quelltext durchsucht) | — | — |
 
 „Schirm offen“: das Spielen auf Staging folgt (Playwright, 390 px und Desktop); die Spalte wird nachgetragen.
 
@@ -68,4 +68,5 @@ Am Schirm (Staging, `p-rolle-lnb`, LN-Postfach, am eigenen TEST-COCKPIT-Scan): E
 
 ## Stand
 
-- 25 Punkte (17 + 8 Teilpunkte): GRÜN 17 (Bank; Schirm grün K10.1, K10.2, K10.3, K10.6, K10.7, K10.8, K10.9, K10.10), ROT 2 (K10.3s, K10.14s, je ein Fix-Zweig, RENDU #36), FRAGE 5 (K10.3b, K10.4b, K10.6b, K10.12b, K10.16b).
+- 24 Punkte: GRÜN 17, ROT 2 (K10.3s, K10.14s; beide mit Fix-Zweig auf `24aef085e`, Staging-Retest steht aus), FRAGE 5 (K10.3b, K10.4b, K10.6b, K10.12b, K10.16b).
+- Die alten Zweige `fix/cockpit-k10-kompass-name` und `fix/cockpit-k10-korrektur-grund` (Basis `ad11ace5f`) gehen nicht in den Train.
