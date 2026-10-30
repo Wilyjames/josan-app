@@ -26,7 +26,7 @@
 import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
-import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId } from "./verlaufTabelle.js";
+import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen } from "./verlaufTabelle.js";
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -432,7 +432,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   const modusJetzt = verlaufModus();
   if (modusJetzt === "kv") return verlaufGemerkt(e, kvLauf);
   const zurTabelle = (ev) => tabelleAnhaengen(ev);
-  if (modusJetzt === "dual") {
+  if (modusJetzt === "dual" && !verlaufNurEinfuegen()) {   // K4-KOLL-EVENTLOG (30.10) : 'dual' + read_from["verlauf:kv"]="aus" → l'insert seul, comme 'tables' (plus d'écriture entière de state:eventlog, cause des collisions)
     return verlaufGemerkt(e, async () => {
       const ev = await kvLauf();
       zurTabelle(ev).catch((err) => console.warn("[verlauf] copie en table non écrite (dual)", err));
@@ -785,7 +785,7 @@ export async function zugriffVerweigert(
     schluessel = zugriffSchluessel({ domaene, porte, rolle }, jetzt);
     if (ZUGRIFF_GESEHEN.has(schluessel)) return null;
     if (ZUGRIFF_GESEHEN.size >= ZUGRIFF_GESEHEN_MAX) ZUGRIFF_GESEHEN.clear(); ZUGRIFF_GESEHEN.add(schluessel);   // W3 · 27.10 : la marque se pose AVANT l'attente — trente refus simultanés (planFolger d'un profil sans droit « dateien ») passaient tous le `has` pendant la lecture, et la file du Verlauf s'engorgeait plusieurs minutes
-    const tabellen = verlaufModus() === "tables", log = tabellen ? [] : await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : le doublon se juge sur ce qui est en route aussi · r35 (27.10.2026, Entscheid a) : en 'tables' le KV ne se lit plus, le doublon se juge au SERVEUR (id tirée de la clé, verlauf_anhaengen idempotent)
+    const tabellen = verlaufModus() === "tables" || verlaufNurEinfuegen(), log = tabellen ? [] : await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : le doublon se juge sur ce qui est en route aussi · r35 (27.10.2026, Entscheid a) : en 'tables' le KV ne se lit plus, le doublon se juge au SERVEUR (id tirée de la clé, verlauf_anhaengen idempotent)
     const schon = (Array.isArray(log) ? log : []).some((e) =>
       e && e.aktion === ZUGRIFF_VERWEIGERT && e.details && e.details.schluessel === schluessel);
     /* (la marque est posée plus haut ; l'échec la retire toujours, S087-5) */
@@ -954,7 +954,7 @@ async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-01 : voi
 
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
 export async function verlaufListe(domaene = null, spanne = null) {
-  if (verlaufModus() !== "tables") return verlaufListeKv(domaene, spanne);
+  if (verlaufModus() !== "tables") return verlaufNurEinfuegen() ? kvMitTabelle(verlaufListeKv(domaene, spanne), tabellenTeil(domaene, spanne, liveGrenze(), null, EVENTLOG_MAX)) : verlaufListeKv(domaene, spanne);   // K4-KOLL-EVENTLOG : le KV figé + la table (une page)
   // r35 (27.10.2026, Entscheid a) — en 'tables', LA TABLE SEULE. Le KV
   // (fenêtre vive, tranches, archive) n'est plus relu : `verlauf_uebernahme_aus_kv`
   // l'a copié dans la table avant la bascule (docs/BETRIEB-VERLAUF-TABELLE.md),
@@ -965,7 +965,7 @@ export async function verlaufListe(domaene = null, spanne = null) {
 }
 
 export async function verlaufArchiv(domaene = null, spanne = null) {
-  if (verlaufModus() !== "tables") return verlaufArchivKv(domaene, spanne);
+  if (verlaufModus() !== "tables") return verlaufNurEinfuegen() ? kvMitTabelle(verlaufArchivKv(domaene, spanne), tabellenTeil(domaene, spanne, null, liveGrenze())) : verlaufArchivKv(domaene, spanne);   // K4-KOLL-EVENTLOG : idem pour l'archive (lue au clic)
   return tabellenTeil(domaene, spanne, null, liveGrenze());   // r35 : la table seule, comme verlaufListe
 }
 
@@ -973,7 +973,7 @@ export async function verlaufArchiv(domaene = null, spanne = null) {
  *  `ab`/`vor` bornent côté table ; une spanne lisible borne en plus. r35 : la
  *  table est la seule source en 'tables' — un échec ou une coupe rend ce qui
  *  a été lu, MARQUÉ `unvollstaendig` (VerlaufView l'affiche). */
-async function tabellenTeil(domaene, spanne, ab, vor) {
+async function tabellenTeil(domaene, spanne, ab, vor, max = null) {   // K4-KOLL-EVENTLOG : `max` = une fenêtre bornée à dessein (pas une lecture tombée)
   const weit = spanneWeit(spanne);
   let von = ab, bis = vor;
   if (weit) {
@@ -984,9 +984,9 @@ async function tabellenTeil(domaene, spanne, ab, vor) {
     if (von >= bis) return [];
   }
   try {
-    const { eintraege, abgeschnitten } = await tabelleLesen({ domaene, von, bis });
-    if (abgeschnitten) console.warn("[verlauf] table du journal tronquée à " + eintraege.length + " entrées");
-    return verlaufMarkiert(eintraege, abgeschnitten);
+    const { eintraege, abgeschnitten } = await tabelleLesen({ domaene, von, bis, ...(max ? { max } : {}) });
+    if (abgeschnitten && !max) console.warn("[verlauf] table du journal tronquée à " + eintraege.length + " entrées");
+    return verlaufMarkiert(eintraege, abgeschnitten && !max);
   } catch (e) {
     console.warn("[verlauf] table du journal non lue — Quelle fehlt", e);
     return verlaufMarkiert([], true);
@@ -1527,4 +1527,12 @@ function verlaufMarkiert(arr, luecke) {
     try { Object.defineProperty(arr, "unvollstaendig", { value: true, enumerable: false }); } catch { /* figé : la console l'a dit */ }
   }
   return arr;
+}
+/** K4-KOLL-EVENTLOG (30.10.2026, #43 6521833843) — 'dual' + `read_from["verlauf:kv"] = "aus"` :
+ *  le KV du journal ne reçoit plus rien (figé), la table reçoit tout. La lecture
+ *  unit les deux par l'id (`vereinigen`), le plus récent d'abord ; une des deux
+ *  lectures tombée se DIT (`unvollstaendig`). */
+async function kvMitTabelle(kvLesen, tabelleLesenP) {
+  const [kv, tab] = await Promise.all([kvLesen, tabelleLesenP]);
+  return verlaufMarkiert(vereinigen(kv, tab), !!(kv && kv.unvollstaendig) || !!(tab && tab.unvollstaendig));
 }
