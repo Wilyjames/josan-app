@@ -2249,8 +2249,8 @@ const kv = {
   },
 
   /** Freischaltung de l'Aufrechnung par MA (cahier §15) — miroir de la RPC. */
-  async aufrechnungFreischalten({ maId, an }) {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+  async aufrechnungFreischalten({ maId, an, rolle = null, schreibRechte = null }) {
+    const rfAF = entscheidungsRechtFehler(rolle, schreibRechte); if (rfAF) throw new Error(rfAF); const S = norm(await sGet(FUELREQ_KEY, null));   // Cockpit K13.14b (30.10) : la porte juge le droit, pas seulement l'écran
     // 17.09.2026 (Gate Sweep ⑦) — LE MÊME ÉTAT, REPOSÉ, N'EST PAS UNE NOUVELLE
     // DÉCISION. Cette porte touche le SALAIRE et fait sonner le Mitarbeiter :
     // un second clic lui annonçait une seconde fois une compensation déjà

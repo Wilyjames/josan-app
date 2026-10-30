@@ -581,7 +581,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                 if (lohnLaeuft(s.maId)) return;
                 lohnNimm(s.maId);
                 try {
-                  await lt.aufrechnungFreischalten({ maId: s.maId, an });
+                  await lt.aufrechnungFreischalten({ maId: s.maId, an, rolle: drole, schreibRechte: (lt && lt.schreibRechte) || null });
                   toast && toast(an
                     ? `✓ ${tt("Aufrechnung freigeschaltet")} — ${s.name}`
                     : `${tt("Aufrechnung gestoppt")} — ${s.name}`);
