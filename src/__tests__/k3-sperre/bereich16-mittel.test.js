@@ -133,7 +133,7 @@ describe("K3 · 16-M2 DATEV (Büro) nennt den Büro-Monat", () => {
   it("BueroTab : der Export liest den Baustellen-Abschluss nicht mehr", () => {
     const T = fs.readFileSync("src/modules/lohn/components/BueroTab.jsx", "utf8");
     expect(T).toMatch(/await bueroExportOffenBestaetigt\(\{ geschlossen, monat, frage \}\)/);
-    expect(T).toMatch(/const vermerk = bueroExportVermerk\(bAbschluss\);/);
+    expect(T).toMatch(/try \{ vermerk = bueroExportVermerk\(bAbschluss\); \}/);
     expect(T).not.toMatch(/vermerk = abschlussVermerk\(await abschlussRepository\.fuerMonat\(monat\)/);
   });
 });

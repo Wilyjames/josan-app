@@ -519,11 +519,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               // 30.10.2026 · 16-M2 — le vermerk dit l'état du BÜRO-Monat
               // (`bAbschluss`, state:bueroabschluss), plus celui du chantier :
               // un fichier ne porte plus « geschlossen » sur un bureau ouvert.
-              // Bureau ouvert : une question avant le fichier
-              // (lohn/bueroExportVermerk.js).
-              if (!(await bueroExportOffenBestaetigt({ geschlossen, monat, frage }))) return;
-              const vermerk = bueroExportVermerk(bAbschluss);
+              // Bureau ouvert : une question avant le fichier (lohn/bueroExportVermerk.js).
               // (avant : abschlussVermerk(abschlussRepository.fuerMonat(monat), baustelle))
+              if (!(await bueroExportOffenBestaetigt({ geschlossen, monat, frage }))) return; let vermerk = null;
+              try { vermerk = bueroExportVermerk(bAbschluss); }
+              catch (e) { console.warn("[buero] Abschluss-Vermerk", e); }
               const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast });   // EXT-06b : Prüfliste DATEV-Personalnummer
               const zeilen = csv.trim().split("\n").length - 1;
               if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");
