@@ -165,7 +165,7 @@ import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleE
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
 //  Les portes ne faiblissent pas : elles refusent exactement ce qu'elles
 //  refusaient, seulement plus tard et une fois.
-import GeduldigesFeld from "../components/GeduldigesFeld.jsx";
+import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf from "../modules/stammdaten/StammKopf.jsx";import { STAMM_ORDNUNG, sprungId, zielStundenNormal } from "../modules/stammdaten/stammSchirm.js";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */
 import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js";
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
@@ -879,7 +879,7 @@ function Spark({values,color=C.prim,h=44,fmt}){const roh=Array.isArray(values)?v
 // pas seulement son contenu ; et les onglets de Stammdaten (Kunden) comme
 // ceux du module ln sont montés dans une `Sec`. L'attribut est facultatif :
 // une section qui n'en passe pas rend exactement ce qu'elle rendait.
-function Sec({n,t,sub,children,actions,anker}){return(<section className="sec" data-anker={anker||undefined}>
+function Sec({n,t,sub,children,actions,anker,ordnung,sprung}){return(<section className="sec" id={sprung?sprungId(sprung):undefined} style={ordnung!=null?{order:ordnung}:undefined} data-anker={anker||undefined}>
   <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{ttSatz(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
   {sub&&<div className="sec-sub">{ttSatz(sub)}</div>}<div className="sec-b">{children}</div></section>);}   /* X16 : `ttSatz` et non `tt` — un titre de section porte parfois un nombre (« MITARBEITER (5) — … »), et une phrase qui porte un nombre n'est pas une clef ; sans gabarit, `ttSatz` retombe exactement sur `tt`. */
@@ -18927,8 +18927,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       meldeZugangEntzug(acc.id,acc.name||acc.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
-  return(<div>
-    {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
+  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
+    {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" ordnung={STAMM_ORDNUNG.demo} sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
       <div className="rowbtns">
         {demoOn
           ? <button className="btn-prim" onClick={()=>setDemoMode&&setDemoMode(false)}>🎭 {tt("Demo-Modus beenden")}</button>
@@ -18936,7 +18936,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               text:tt("Die App zeigt Beispiel-Daten. Deine echten Daten bleiben unberührt."),okLabel:tt("Starten")}))setDemoMode&&setDemoMode(true);}}>🎭 {tt("Demo-Modus starten")}</button>}
       </div>
       {demoOn&&<div className="hint" style={{marginTop:8,color:C.prim,fontWeight:700}}>{tt("🎭 Demo-Modus ist aktiv.")}</div>}</Sec>}
-    <Sec n="⇄" t="EXCEL · EXPORT / IMPORT · APP-WEITERGABE">
+    <Sec n="⇄" t="EXCEL · EXPORT / IMPORT · APP-WEITERGABE" sprung="export">
       <div className="rowbtns"><button className="btn-dark" onClick={onExport}>{I.excel}<span>{tt("Excel exportieren")}</span></button>
         {importDarf&&<button className="btn-ghost" onClick={onImport}>{tt("Excel importieren")}</button>}{!importDarf&&<span className="fns" data-testid="stamm-import-nur-schreiber" style={{color:C.amber,alignSelf:"center"}}>· {tt("Import: nur mit Schreibrecht für die Einsatztabelle oder die Stammdaten.")}</span>}
         {importSharePoint&&importDarf&&<button className="btn-ghost" onClick={importSharePoint}>{tt("☁ SharePoint importieren")}</button>}
@@ -18961,26 +18961,26 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             <span className="fns">{im.n} {tt("Wochen")} · {(()=>{try{return new Date(im.ts).toLocaleDateString(activeLocale())}catch{return"";}})()}</span></div>))}
       </div>}
       <div className="hint" style={{marginTop:10}}>{tt("Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt.")}</div></Sec>
-    <Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
+    <Sec n="€" t="PARAMETER" sprung="parameter"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">
       <label className="lbl">{tt("Verbrauch l/100 km")}<input className="inp" type="number" value={sd.verbrauch} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
         />{/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « module Carburant ») : ces trois valeurs ne se modifient plus qu'au module Kraftstoff ; ici on les LIT */}</label>
       <label className="lbl">{tt("Verbrauch Bus l/100 km")}<input className="inp" type="number" step="0.1" value={sd.verbrauchBus??12} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
         /></label>
       <label className="lbl">{tt("Kraftstoffpreis €/l")}<input className="inp" type="number" step="0.01" value={sd.preis} readOnly disabled title={tt("Wird im Modul Kraftstoff geändert (Auswertung › Woche)")}
         /></label><div className="hint" data-anker="stamm.kraftstoff-parameter-lesend">{tt("Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche).")}{onZiel&&<> <button className="linkbtn" onClick={()=>onZiel({view:"fuel"})}>{tt("→ Kraftstoff")}</button></>}</div>
-      <label className="lbl">{tt("Telefon Chefin (WhatsApp-Berichte)")}<input className="inp" value={sd.chefTel||""} placeholder="+49 …"
-        onChange={e=>setStammdaten({...sd,chefTel:e.target.value})}/></label>
-      <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<input className="inp" type="number" value={sd.zielStunden||40}
-        onChange={e=>setStammdaten({...sd,zielStunden:+e.target.value||40})}/></label></fieldset></Sec>
+      <label className="lbl">{tt("Telefon Chefin (WhatsApp-Berichte)")}<StammTextFeld className="inp" wert={sd.chefTel||""} placeholder="+49 …"
+        onSpeichern={v=>setStammdaten({...sd,chefTel:v})}/></label>
+      <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<StammTextFeld className="inp" type="number" inputMode="decimal" wert={sd.zielStunden||40} normalisieren={zielStundenNormal(sd.zielStunden)}
+        onSpeichern={v=>setStammdaten({...sd,zielStunden:v})}/></label></fieldset></Sec>
     <Sec n="📱" t="JOSAN — SOZIALE MEDIEN" sub="Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.">
       <fieldset disabled={!stammDarf} className="nur-lesen param-grid">
-        <label className="lbl">Facebook<input className="inp" value={sd.social?.facebook||""} placeholder="https://facebook.com/…"
-          onChange={e=>setStammdaten({...sd,social:{...(sd.social||{}),facebook:e.target.value}})}/></label>
-        <label className="lbl">Instagram<input className="inp" value={sd.social?.instagram||""} placeholder="https://instagram.com/…"
-          onChange={e=>setStammdaten({...sd,social:{...(sd.social||{}),instagram:e.target.value}})}/></label>
-        <label className="lbl">TikTok<input className="inp" value={sd.social?.tiktok||""} placeholder="https://tiktok.com/@…"
-          onChange={e=>setStammdaten({...sd,social:{...(sd.social||{}),tiktok:e.target.value}})}/></label></fieldset></Sec>
-    <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}><div className="hint" role="note" data-testid="stamm-pause-nur-lesen" style={{marginBottom:8}}>🔒 {tt("Nur lesen — die Pausenregel wird unter Lohn (automatisch) › Konditionen geändert.")}{onZiel&&ansichtenVon(drole).includes("lohnauto")&&!NUR_SUIVI_ROLLEN.includes(drole)&&<button type="button" className="btn-ghost sm" style={{marginLeft:8}} data-testid="stamm-pause-zum-editor" onClick={()=>onZiel({view:"lohnauto",tab:"konditionen"})}>{tt("Zu den Konditionen")}</button>}</div><fieldset disabled className="nur-lesen" data-testid="stamm-pause-feld">
+        <label className="lbl">Facebook<StammTextFeld className="inp" wert={sd.social?.facebook||""} placeholder="https://facebook.com/…"
+          onSpeichern={v=>setStammdaten({...sd,social:{...(sd.social||{}),facebook:v}})}/></label>
+        <label className="lbl">Instagram<StammTextFeld className="inp" wert={sd.social?.instagram||""} placeholder="https://instagram.com/…"
+          onSpeichern={v=>setStammdaten({...sd,social:{...(sd.social||{}),instagram:v}})}/></label>
+        <label className="lbl">TikTok<StammTextFeld className="inp" wert={sd.social?.tiktok||""} placeholder="https://tiktok.com/@…"
+          onSpeichern={v=>setStammdaten({...sd,social:{...(sd.social||{}),tiktok:v}})}/></label></fieldset></Sec>
+    <Sec n="⏸" t="PAUSENREGEL — FREI WÄHLBAR" sprung="regeln" sub={'Eigene Stufen: „ab X Std Arbeit → Y Min Pause". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60.'}><div className="hint" role="note" data-testid="stamm-pause-nur-lesen" style={{marginBottom:8}}>🔒 {tt("Nur lesen — die Pausenregel wird unter Lohn (automatisch) › Konditionen geändert.")}{onZiel&&ansichtenVon(drole).includes("lohnauto")&&!NUR_SUIVI_ROLLEN.includes(drole)&&<button type="button" className="btn-ghost sm" style={{marginLeft:8}} data-testid="stamm-pause-zum-editor" onClick={()=>onZiel({view:"lohnauto",tab:"konditionen"})}>{tt("Zu den Konditionen")}</button>}</div><fieldset disabled className="nur-lesen" data-testid="stamm-pause-feld">
       {/* 03.09 (16 h) : les deux `pauseSpur(…)` portaient « pausenregel
           geaendert » ; la clé souligné existait déjà (module Konditionen).
           Le balayage lit désormais `spur`/`pauseSpur`. */}
@@ -19198,7 +19198,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         un gabarit d'après le nom du client : un Kunde non réglé produit une
         décision visible, jamais un « c'est sûrement du FWD ».
         ============================================================ */}
-    <Sec n="🤝" t="KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT" anker="stammdaten.kunden"
+    <Sec n="🤝" t="KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT" anker="stammdaten.kunden" sprung="kunden"
       sub="Welches Leistungsnachweis-Muster gilt je Kunde, mit welcher Version, welcher Periodizität und welchen Regeln für Ausfallschichten. Ein ungeregelter Kunde wird nicht geraten — er wird gefragt.">
       <KundenStammdaten stammdaten={sd} setStammdaten={setStammdaten}
         darfSchreiben={darfRegelnAendern} toast={toast}/>
@@ -19254,7 +19254,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         standard du domaine ; l'Administrator n'est jamais décochable
         (garde-fou de `schreibRollen`, qui le remet toujours) ; « Standard »
         efface la surcharge et rend la règle du Wortlaut. */}
-    {darfRechteRegeln&&<Sec anker="stammdaten.schreibrechte" n="🔑" t="SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN"
+    {darfRechteRegeln&&<Sec anker="stammdaten.schreibrechte" sprung="rechte" n="🔑" t="SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN"
       sub={'Standard = Regel des Wortlauts. Ein Haken ersetzt die Standard-Liste dieses Bereichs; der Administrator bleibt immer dabei. Die letzte Rolle lässt sich nicht abwählen — eine leere Liste würde nichts ändern, der Standard bliebe stehen.'}>
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Bereich")}</th><th>{tt("Rollen")}</th><th/></tr></thead>
@@ -19277,7 +19277,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
             <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
         </tbody></table></div></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.alle_rechte" n="🛡" t="ALLE RECHTE — LESEN, SCHREIBEN, MENÜS, SONDERRECHTE" sub="Eine Quelle für Bildschirm und Server: ein Haken wirkt sofort. Der Administrator behält jedes Recht; die letzte Rolle eines Rechts und das eigene Recht „Rechte ändern“ lassen sich nicht entfernen."><RechteMatrix supabase={supabase} toast={toast} tt={tt}/></Sec>}{darfRechteRegeln&&<Sec anker="stammdaten.module_je_profil" n="🧩" t="MODULE JE PROFIL — KEIN · LESEN · SCHREIBEN · LESEN + SCHREIBEN" sub="Je Profil jedes Modul (Menüeintrag) einstellen: Lesen gibt Menü und Leserechte, Schreiben die Schreib-Bereiche. Beträge, Sätze und Gesundheit kommen nie über „Lesen“ — eigener Schalter oben. Vorschau, dann Speichern."><ModuleJeProfil supabase={supabase} toast={toast} tt={tt}/></Sec>}
-    <Sec anker="stammdaten.mitarbeiter" n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
+    <Sec anker="stammdaten.mitarbeiter" sprung="mitarbeiter" ordnung={STAMM_ORDNUNG.mitarbeiter} n="MA" t={`MITARBEITER (${sd.mitarbeiter.length})`}>
       {/* ============================================================
           04.09.2026 — RONDE RESPONSIVE · LE GRAND TABLEAU MITARBEITER.
           Wilfrid, 20 h 25 : « rends d'urgence toute l'application mobile
@@ -19422,7 +19422,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         lirait « 14 Schichten, zuletzt le … ». `heuteIso()` est l'autorité
         unique du jour courant en heure locale (n°252).
         ============================================================ */}
-    <Sec n="🧩" t="Mitarbeiter nach Funktion einordnen" anker="stammdaten.funktionen"
+    <Sec n="🧩" t="Mitarbeiter nach Funktion einordnen" anker="stammdaten.funktionen" sprung="funktionen"
       sub="Alle Mitarbeiter mit ihren bestätigten Funktionen. Was das System vorschlägt, steht mit seiner Quelle und seinem Beleg daneben — ein Vorschlag ist keine Bestätigung: erst „Übernehmen“ schreibt in die Akte.">
       <FunktionsListe stammdaten={sd} qualis={qualis} wochen={data.weeks}
         maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} heute={heuteIso()}
@@ -19436,7 +19436,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     {isAdmin&&<Sec n="🔐" t="DISPOSITION-ZUGÄNGE — TEAM-ROLLEN"
       sub="Umgezogen: Team-Rollen einladen, zuweisen und verwalten jetzt gebündelt im Bereich Mein Konto.">
       <div className="hint">{tt("👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt")} <b>{tt("Mein Konto")}</b>.</div></Sec>}
-    <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER"
+    <Sec n="🎓" t="NACHWEISE & ZERTIFIKATE JE MITARBEITER" sprung="nachweise"
       sub="Übersicht: Sehtest, Tauglichkeit, ärztliche Atteste, Schulungen … Erfassen und prüfen unter Personal → Dokumente & Befähigungen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil.">
       <ZertPflege sd={sd} qualis={qualis} setQualis={setQualis} toast={toast}/></Sec>
     {/* ============================================================

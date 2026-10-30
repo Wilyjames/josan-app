@@ -71,7 +71,7 @@ describe("① app:stammdaten — das Écran bietet je Feldgruppe genau, was der 
       expect(STAMM, t).toContain(`{darfRegelnAendern&&funktionenDarf&&<Sec n="${t.startsWith("KOMB") ? "🔢" : "🧩"}" t="${t}"`);
   });
   it("PARAMETER und SOZIALE MEDIEN : gesperrt ohne die Gruppe « stamm »", () => {
-    expect(STAMM).toContain('<Sec n="€" t="PARAMETER"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">');
+    expect(STAMM).toContain('<Sec n="€" t="PARAMETER" sprung="parameter"><fieldset disabled={!stammDarf} className="nur-lesen param-grid">');   // 30.10.2026 · Audit 19-M2 : + Sprungziel
     expect(STAMM).toContain('<fieldset disabled={!stammDarf} className="nur-lesen param-grid">');
     expect((STAMM.match(/<fieldset disabled=\{!stammDarf\} className="nur-lesen param-grid">/g) || []).length).toBe(2);
   });
