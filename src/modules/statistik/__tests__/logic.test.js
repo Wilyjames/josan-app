@@ -78,7 +78,7 @@ function baustelle(name, id, kunde = "K", tag = 0) {
 }
 
 describe("periodenKey / inPeriode — PeriodSwitch", () => {
-  it("expose les 4 périodes", () => expect(PERIODEN).toEqual(["tag", "woche", "monat", "jahr"]));
+  it("expose les 5 périodes (K4-Lücke G16 : + quartal)", () => expect(PERIODEN).toEqual(["tag", "woche", "monat", "quartal", "jahr"]));
   it("clé jour / mois / année", () => {
     expect(periodenKey("2026-07-20", "tag")).toBe("2026-07-20");
     expect(periodenKey("2026-07-20", "monat")).toBe("2026-07");
