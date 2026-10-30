@@ -37,6 +37,15 @@
 --     Migrationen, Seeds und der Dienst. Gleiche Form wie
 --     `app_state_teilrecht_garde` (20261027050000:470).
 --   · Eine unlesbare ALTE Zeile : dann ist nichts zu schützen.
+--   · DER DEMO-RAUM IST NICHT DAS BUCH. Die Wache hängt nur an
+--     `state:notation`, nicht an `demo:state:notation` — gemessen, nicht
+--     vermutet : mit beiden Schlüsseln brach `demoRaumLeeren`
+--     (demo/global.js:540, die Geste « Demo-Raum leeren »), die jede
+--     `demo:`-Zeile auf `null` setzt. Für die Wache verschwindet dabei jeder
+--     Punkt, und sie wies die Geste ab — ein geschützter Übungsraum, der die
+--     Übung verhindert. Der Gegenstand des Entscheids ist die ECHTE Note
+--     eines Mitarbeiters ; die Demo-Zeile wird vom Haus im Ganzen geleert.
+--     Bank : `ext26/listen-wache-restfunde-pglite` ③ und `k4-qcm-nb1-pglite` ⑧.
 --
 --  ROLLBACK : drop trigger trg_19_app_state_notation_korrektur on public.app_state;
 -- ============================================================
@@ -117,7 +126,7 @@ drop trigger if exists trg_19_app_state_notation_korrektur on public.app_state;
 create trigger trg_19_app_state_notation_korrektur
   before update or delete on public.app_state
   for each row
-  when (old.key in ('state:notation', 'demo:state:notation'))
+  when (old.key = 'state:notation')
   execute function public.app_state_notation_korrektur_recht();
 
 -- A01 : eine Trigger-Funktion ist für die Rollen des Clients nie aufrufbar.

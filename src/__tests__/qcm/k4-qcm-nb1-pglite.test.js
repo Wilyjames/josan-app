@@ -248,4 +248,20 @@ describe("K27.6b — « Non, vérifier aussi au serveur »", () => {
     expect(await schreib(KONTO.lohn, WERT())).toBe("ok");
     expect(await schreib(KONTO.lohn, WERT())).toBe("ok");
   });
+
+  it("⑧ der DEMO-Raum ist nicht das Buch : dort leert das Haus im Ganzen, und die Wache schweigt", async () => {
+    // Gemessen, weil es mich einen Nachbarn gekostet hat : mit der Wache auch
+    // auf `demo:state:notation` wies sie `demoRaumLeeren` ab, die jede
+    // `demo:`-Zeile auf `null` setzt — ein Übungsraum, der die Übung
+    // verhindert. Der Entscheid schützt die ECHTE Note.
+    await q(`insert into public.app_state (key, value, version) values ('demo:state:notation', $1, 1)
+             on conflict (key) do update set value = excluded.value`, [JSON.stringify(WERT())]);
+    const r = await als(KONTO.einsatzleiter, async () => {
+      try { return (await q("update public.app_state set value = 'null' where key = 'demo:state:notation' returning key")).length ? "ok" : "stumm"; }
+      catch (e) { return "FEHLER: " + e.message; }
+    });
+    expect(r, "der Demo-Raum lässt sich leeren").toBe("ok");
+    // … und das echte Buch ist davon unberührt geblieben.
+    expect((await roh()).bewertungEreignisse.length).toBeGreaterThan(0);
+  });
 });

@@ -108,7 +108,14 @@ begin
   -- wie app_state_teilrecht_garde, 20261027050000:470).
   if v_claims = '' or coalesce(v_claims::jsonb ->> 'role', '') = 'service_role' then return new; end if;
   begin v := new.value::jsonb; exception when others then return new; end;
-  if jsonb_typeof(v -> 'notenVorschlaege') <> 'array' then return new; end if;
+  -- `is distinct from`, NICHT `<>` : bei `value = 'null'` (die Geste « Demo-Raum
+  -- leeren » schreibt genau das, demo/global.js:556) gibt `v -> 'notenVorschlaege'`
+  -- NULL, `jsonb_typeof(NULL)` ist NULL, und `NULL <> 'array'` ist NULL — also
+  -- NICHT wahr. Der Trigger lief weiter und `jsonb_set` warf « cannot set path
+  -- in scalar ». Gemessen von `k4-qcm-nb1-pglite` ⑧ und von
+  -- `ext26/listen-wache-restfunde-pglite` ③, nicht von mir vermutet.
+  if jsonb_typeof(v) is distinct from 'object' then return new; end if;
+  if jsonb_typeof(v -> 'notenVorschlaege') is distinct from 'array' then return new; end if;
   select coalesce(jsonb_agg(
            case when p ->> 'quelle' = 'puenktlichkeit' and p ->> 'status' = 'vorgeschlagen'
                 then p || jsonb_build_object('delta',
