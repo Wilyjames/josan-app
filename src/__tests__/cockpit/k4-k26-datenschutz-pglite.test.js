@@ -184,7 +184,8 @@ describe("K26 · Sensible Informationen brauchen den passenden Kontext", () => {
       const r = await als(KONTO[d], () => q("select notfall_tel from public.mitarbeiter where source_key = 'ma-2'"));
       if (r.length && r[0].notfall_tel) notfall.push(d);
     }
-    if (process.env.K4_MESSUNG) fs.appendFileSync(process.env.K4_MESSUNG, JSON.stringify({ k: "K26.7d", ohneMenue, notfall }) + "\n");
+    const ziel = globalThis.process && globalThis.process.env.K4_MESSUNG;
+    if (ziel) fs.appendFileSync(ziel, JSON.stringify({ k: "K26.7d", ohneMenue, notfall }) + "\n");
     expect(ohneMenue).toEqual(["unterkunft", "fahrgemeinschaft", "statistiker", "kraftstoff", "fuhrpark", "verwaltung",
       "lohn", "material", "lnb", "projektmanager"]);
     expect(notfall).toEqual(ALLE_PROFILE);   // alle 15 Büroprofile lesen den Notfallkontakt jedes MA
