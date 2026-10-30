@@ -1032,3 +1032,18 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
 };
 /** Banc : la base et la porte comme au premier appel. */
 SUPABASE_SPEICHER._eintragFuerBank = () => { eintragBasis.clear(); eintragTuerFehlt = false; return eintragBasis; };
+// K3-COCKPIT-08 · K08.3b (30.10.2026, fin de fichier : liens LAUF 4) — la
+// première écriture d'une clé « à part » dont la ligne manque encore part par
+// REST et tombe sur la SELECT-Policy (403) ; après ce refus, la part l'écrit
+// (lib/kvEigen.js#teilRueckfall). Le refus d'une clé lue entière reste un refus.
+const teilRueckfallSet = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
+  try { return await teilRueckfallSet.call(this, key, value, erwartung); }
+  catch (e) {
+    const { teilRueckfall } = await import("./lib/kvEigen.js");   // pas d'import statique ici : la ligne 12 est celle que les trains complètent, et des bancs relisent cette fin de fichier par new Function
+    if (!teilRueckfall(key, e, erwartung)) throw e;
+    const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
+    eigenGelesen.merken(aktuellesKonto, key);
+    return r;
+  }
+};

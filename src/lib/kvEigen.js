@@ -132,3 +132,22 @@ export function quelleWiederDa(key) { if (QUELLE_FEHLT.delete(grund(key))) quell
 export const quelleFehltListe = () => [...QUELLE_FEHLT];
 /** Hört auf « Quelle fehlt » ; rend la fonction qui se désabonne. */
 export function aufQuelleFehlt(f) { QUELLE_HOERER.add(f); return () => QUELLE_HOERER.delete(f); }
+
+// ============================================================
+//  K3-COCKPIT-08 · K08.3b (30.10.2026) — DIE ERSTE SCHREIBUNG EINES
+//  TEIL-SCHLÜSSELS, DESSEN ZEILE NOCH FEHLT.
+//
+//  Gemessen am Schirm (Staging, Einsatzleitung) : state:zeitbefunde fehlte,
+//  app_state_eigen_lesen rendet `null`, `eigenGelesen` blieb leer — `set` nahm
+//  REST (`insert … select("version")`), das RETURNING scheiterte an der
+//  SELECT-Policy (Lesematrix scharf) : 403, Herkunft und Korrekturen verloren.
+//  Der Server legt die Zeile über die Part selbst an (20261029180600). Die
+//  Regel : nur ein Teil-Schlüssel, nur wenn die Sitzung die Zeile NICHT ganz
+//  gelesen hat, nur nach einem Rechte-Refus (42501/403) — sonst bleibt er.
+//  Banc : src/__tests__/cockpit-k08/k08-3b-zusatz-erstschreiben-*.test.js
+// ============================================================
+export function teilRueckfall(key, fehler, erwartung) {
+  if (!eigenSchluessel(key) || !fehler || fehler.kollision) return false;
+  if (erwartung && erwartung.da) return false;
+  return fehler.code === "42501" || fehler.status === 403;
+}
