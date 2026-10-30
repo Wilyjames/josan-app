@@ -81,8 +81,8 @@ function Fakt({ k, v, breit }) {
     </div>);
 }
 
-export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
-  const [monat, setMonat] = useState(monthKey(new Date()));
+export default function KlaerungTab({ einsaetze, sd, toast, suche, drole, gemeinsamerMonat = null, onMonat = null }) {
+  const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // 16-M1 (30.10) : le mois vient de LohnBereich et y retourne
   const [zeigeErledigte, setZeigeErledigte] = useState(false);
   // Formulaire « Fall anlegen »
   const [fName, setFName] = useState("");

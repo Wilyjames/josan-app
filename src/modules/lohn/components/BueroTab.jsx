@@ -39,7 +39,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import BueroKalender from "./BueroKalender.jsx";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
-import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js";
+import { abschlussRepository } from "../../abschluss/repository.js"; import { bueroExportVermerk, bueroExportOffenBestaetigt } from "../bueroExportVermerk.js";   // 16-M2 (30.10)
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
 // `LohnBereich.jsx#exportSpur` (l.145) promet en toutes lettres : « UNE SEULE
 // PORTE […] les sept boutons d'export du module passent par ici, donc aucun ne
@@ -57,8 +57,8 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
-export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null, sonderfaelle = undefined, onZiel = null, mutiereStammdaten = null }) {
-  const [monat, setMonat] = useState(monthKey(new Date()));
+export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null, sonderfaelle = undefined, onZiel = null, mutiereStammdaten = null, gemeinsamerMonat = null, onMonat = null }) {
+  const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // 16-M1 (30.10) : le mois vient de LohnBereich et y retourne
   const [form, setForm] = useState({ maId: "", datum: "", von: "", bis: "", stunden: "", notiz: "" });
   // Wortlaut 227 : les DEUX options de saisie, dans le même onglet. « tag »
   // est celle d'hier et reste le défaut — personne ne perd son geste en
@@ -516,14 +516,14 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           {darfExportieren ? <button className="btn-ghost sm no-print"
             title={tt("Eigener DATEV-Export für die Bürolöhne — getrennt vom Baustellen-Export")}
             onClick={async () => {
-              // n°238 : l'état du MOIS (Monatsabschluss), lu au moment d'écrire
-              // le fichier — même autorité que les quatre portes du n°231, et
-              // la même paire d'arguments (`abschluss`, Lohn Baustelle vivant).
-              // Un magasin illisible ne bloque pas l'export : le vermerk reste
-              // `null` et les trois colonnes sortent vides.
-              let vermerk = null;
-              try { vermerk = abschlussVermerk(await abschlussRepository.fuerMonat(monat), baustelle); }
-              catch (e) { console.warn("[buero] Abschluss-Vermerk", e); }
+              // 30.10.2026 · 16-M2 — le vermerk dit l'état du BÜRO-Monat
+              // (`bAbschluss`, state:bueroabschluss), plus celui du chantier :
+              // un fichier ne porte plus « geschlossen » sur un bureau ouvert.
+              // Bureau ouvert : une question avant le fichier
+              // (lohn/bueroExportVermerk.js).
+              if (!(await bueroExportOffenBestaetigt({ geschlossen, monat, frage }))) return;
+              const vermerk = bueroExportVermerk(bAbschluss);
+              // (avant : abschlussVermerk(abschlussRepository.fuerMonat(monat), baustelle))
               const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast });   // EXT-06b : Prüfliste DATEV-Personalnummer
               const zeilen = csv.trim().split("\n").length - 1;
               if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");

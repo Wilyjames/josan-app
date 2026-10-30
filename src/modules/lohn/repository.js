@@ -16,7 +16,7 @@
 //    'tables' → miroir best-effort (app_config) non consommé tant que la
 //               bascule tables n'est pas câblée.
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; import { sperrLesen, sperreUnbekanntMelden, sperreUnbekanntFehler } from "../../lib/sperrLesung.js";
 import { torWache } from "../../lib/torwache.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 // BEFUND LNS-005 : le régime du VMA, son autorité de lecture et sa forme.
@@ -477,9 +477,9 @@ const _lohnRepositoryRoh = {
    *  test écrit ailleurs finirait par dire autre chose (`buero.js#eintragen`
    *  et `#bearbeiten` la posent avant d'écrire une heure). */
   async freigabeSperre({ monat, mitarbeiterId }) {
-    const alle = await _lohnRepositoryRoh.freigaben();
+    const { wert: fw, sicher } = await sperrLesen(LOHN_FREIGABE_KEY, {}, { streng: true }); const alle = fw && typeof fw === "object" && !Array.isArray(fw) ? fw : {};   // K3 SPERRE-FAILCLOSED (16-K5)
     const f = alle[freigabeSchluessel(monat, mitarbeiterId)] || null;
-    if (!f || f.status !== FREIGEGEBEN) return null;
+    if (!f || f.status !== FREIGEGEBEN) { if (sicher) return null; sperreUnbekanntMelden(LOHN_FREIGABE_KEY, clean(monat)); return sperreUnbekanntFehler(tt("Lohnfreigabe"), clean(monat)).message; }
     return `${tt("Der Lohn ist freigegeben")} (${clean(monat)}) — ${tt("erst Freigabe zurücknehmen (mit Grund)")}`;
   },
 

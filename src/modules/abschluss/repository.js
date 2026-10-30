@@ -6,7 +6,7 @@
 //  reste montrable. Effacer la photo à la réouverture rendrait la clôture
 //  inutile — il suffirait de rouvrir pour faire disparaître le passé.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { sperrLesen, sperreUnbekanntMelden } from "../../lib/sperrLesung.js";   // K3 SPERRE-FAILCLOSED (30.10)
 import { torWache } from "../../lib/torwache.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -393,8 +393,8 @@ const kv = {
   /** Le mois est-il verrouillé ? Une seule question, posée partout où l'on
    *  s'apprête à modifier quelque chose de daté. */
   async istGeschlossen(monat) {
-    const a = await kv.fuerMonat(monat);
-    return !!(a && a.status === "geschlossen");
+    const s = await sperrStandVon(monat);   // K3 SPERRE-FAILCLOSED (30.10, 17-M4) : « unbekannt » n'ouvre pas — la règle, fin du fichier
+    return s !== "offen";
   },
 };
 
@@ -405,3 +405,23 @@ export const abschlussRepository = seriellesRepository(ABSCHLUSS_KEY, kv,
   // le demande maintenant elle-meme, et plus seulement l'ecran.
   wache: torWache("abschluss"),
 });
+
+// ============================================================
+//  30.10.2026 · K3 SPERRE-FAILCLOSED (Audit 17-M4, 16-K5) — LE MOIS EST
+//  « zu », « offen » OU « unbekannt ». `istGeschlossen` (la question posée
+//  par la cinquantaine de gardes de la maison) en est la lecture fail-closed :
+//  seul « offen » ouvre. Avant, une lecture tombée (401, délai, 5xx) rendait
+//  le repli `{}` — le mois clos se lisait ouvert, et chaque garde qui
+//  attrapait l'erreur ouvrait en plus. Hors ligne, le dernier état connu fait
+//  foi (lib/sperrLesung.js) ; `streng` le refuse aussi.
+// ============================================================
+async function sperrStandVon(monat, { streng = false } = {}) {
+  const { wert, sicher } = await sperrLesen(ABSCHLUSS_KEY, {}, { streng });
+  const a = (wert || {})[monat] || null;
+  if (a && a.status === "geschlossen") return "zu";
+  if (sicher) return "offen";
+  sperreUnbekanntMelden(ABSCHLUSS_KEY, monat);
+  return "unbekannt";
+}
+/** Le stand du verrou, pour qui veut DIRE le doute (écran) au lieu de le taire. */
+abschlussRepository.sperrStand = sperrStandVon;

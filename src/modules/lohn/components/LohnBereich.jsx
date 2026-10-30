@@ -340,7 +340,7 @@ export function kategorienJeMaBauer({ antraege = null, verwaltung = null, sd, ei
   };
 }
 
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined,
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined, gemeinsamerMonat = null, onMonat = null,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
   // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
@@ -400,7 +400,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // L'atterrissage ne bouge pas : le mois courant s'il porte des données,
   // sinon le DERNIER mois qui en porte — jamais un écran vide à l'ouverture.
   // BUGS-947 (S165-1) : derive, pas un effet — le POURQUOI juste apres.
-  const [mkGewaehlt, setMk] = useState(null); const [zielT, setZielT] = useState(null); if (monatZiel && monatZiel.monat && monatZiel.t !== zielT) { setZielT(monatZiel.t); setMk(monatZiel.monat); }   // 27.10.2026 (liste n°5) : un lien qui nomme le mois l'ouvre (« Monat abschließen », la tuile « Lohnsumme ») — ajusté au rendu, pas dans un effet
+  const [mkGewaehlt, setMk] = useState(gemeinsamerMonat || null); useEffect(() => { if (mkGewaehlt && onMonat) onMonat(mkGewaehlt); }, [mkGewaehlt, onMonat]); /* 16-M1 : le mois choisi suit d'un onglet à l'autre */ const [zielT, setZielT] = useState(null); if (monatZiel && monatZiel.monat && monatZiel.t !== zielT) { setZielT(monatZiel.t); setMk(monatZiel.monat); }   // 27.10.2026 (liste n°5) : un lien qui nomme le mois l'ouvre (« Monat abschließen », la tuile « Lohnsumme ») — ajusté au rendu, pas dans un effet
   const mk = mkGewaehlt
     || (monateMitDaten.includes(monatJetzt)
       ? monatJetzt
@@ -2608,7 +2608,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // LA LISTE EST NOMMÉE ICI ET LUE À CETTE SOURCE par le banc : une liste
   // recopiée dans un test cesse d'être vraie au premier changement.
   const nurSuivi = NUR_SUIVI_ROLLEN.includes(drole);
-  const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat");
+  const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat"); const [lohnMonat, setLohnMonat] = useState(null);   // 30.10.2026 · 16-M1 : UN mois pour tous les segments (Monat, Nachweis, Büro, Klärung) — plus de re-choix à chaque onglet
   const [zielT, setZielT] = useState(() => Symbol("ungesehen")); const zielJetzt = tabZiel && tabZiel.t; if (zielJetzt !== zielT) { setZielT(zielJetzt); if (tabZiel && tabZiel.tab && !nurSuivi) setSeg(tabZiel.tab); }   // R355 (5) : derselbe Auslöser wie der frühere Effect (`tabZiel.t`), aber beim Rendern angeglichen — kein synchrones setState im Effect (react-hooks/set-state-in-effect)
   // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
   // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets
@@ -2761,13 +2761,13 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
           title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>
-      {seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} monatZiel={tabZiel && tabZiel.monat ? tabZiel : null} />}
+      {seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} monatZiel={tabZiel && tabZiel.monat ? tabZiel : null} gemeinsamerMonat={lohnMonat} onMonat={setLohnMonat} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
       {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
-      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />}
-      {seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
+      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} gemeinsamerMonat={lohnMonat} onMonat={setLohnMonat} />}
+      {seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} gemeinsamerMonat={lohnMonat} onMonat={setLohnMonat} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
           la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et
@@ -2775,7 +2775,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           finissent toujours par ne plus dire pareil. */}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
         einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} sonderfaelle={sonderfaelle} />}
-      {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
+      {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} gemeinsamerMonat={lohnMonat} onMonat={setLohnMonat} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}
       {seg === "konditionen" && <KonditionenTab sd={sd} setStammdaten={setStammdaten} kf={kf} toast={toast} drole={drole} goto={goto} />}

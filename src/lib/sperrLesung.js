@@ -1,0 +1,46 @@
+// ============================================================
+//  30.10.2026 · K3 SPERRE-FAILCLOSED (Audit Business 17-M4, 16-K5 ;
+//  GESAMT-K3 Welle 3 « Sperre fail-closed als eine Regel »).
+//
+//  `sGet` rend, quand la lecture tombe, le dernier état connu ou le REPLI
+//  (`{}`) — pour un verrou de mois, le repli veut dire « ouvert ». Un 401, un
+//  délai dépassé, une 5xx : le mois clos devenait modifiable, et l'écriture
+//  partait en file pour se rejouer plus tard dans le mois payé (fail-open).
+//
+//  UNE SEULE RÈGLE pour les trois verrous (Monatsabschluss, Büro-Abschluss,
+//  Lohn-Freigabe) :
+//   · `sperrLesen(key, fb, { streng })` rend `{ wert, sicher }`. Sûr = la
+//     lecture a ATTEINT le serveur (`frischGelesen`). Hors ligne
+//     (navigator.onLine === false), le dernier état connu fait foi — sauf en
+//     mode `streng` (l'argent du Büro et de la paie : 16-K5).
+//   · un verrou lu « pas sûr » ne s'ouvre PAS : il est « unbekannt », et qui
+//     écrit refuse (`sperreUnbekanntFehler`) — jamais une mise en file.
+//  Bancs : src/__tests__/k3-sperre/sperre-failclosed.test.js
+// ============================================================
+import { sGet, frischGelesen } from "./storage.js";
+
+export const SPERRE_UNBEKANNT_TEXT = "Sperrstand nicht lesbar — die Änderung ist gesperrt, bis er wieder gelesen werden kann. Bitte erneut versuchen.";
+
+const offline = () => { try { return typeof navigator !== "undefined" && navigator.onLine === false; } catch { return false; } };
+
+/** Lit une clé de verrou ; `sicher` dit si l'on peut s'y fier pour OUVRIR. */
+export async function sperrLesen(key, fb, { streng = false } = {}) {
+  let wert;
+  try { wert = await sGet(key, fb); } catch { return { wert: fb, sicher: false }; }
+  let frisch;
+  try { frisch = !!frischGelesen(key); } catch { frisch = true; }   // doublure de banc sans `frischGelesen` : le comportement d avant
+  return { wert, sicher: frisch || (!streng && offline()) };
+}
+
+/** Le doute se voit : une trace et un événement (`josan:sperre-unbekannt`), sans rien bloquer d'autre. */
+export function sperreUnbekanntMelden(key, monat) {
+  try { console.warn(`[sperre] ${key} ${monat || ""} : Stand nicht lesbar — gesperrt (fail-closed)`); } catch { /* sans console */ }
+  try { if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent("josan:sperre-unbekannt", { detail: { key, monat: monat || null } })); } catch { /* hors navigateur */ }
+}
+
+/** Le refus d'une écriture dont le verrou n'a pas pu être lu. */
+export function sperreUnbekanntFehler(was, monat) {
+  const e = new Error(`${was} ${monat}: ${SPERRE_UNBEKANNT_TEXT}`);
+  e.sperreUnbekannt = true;
+  return e;
+}

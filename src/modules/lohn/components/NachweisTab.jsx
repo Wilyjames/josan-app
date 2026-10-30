@@ -34,9 +34,9 @@ const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
  *  imprime une PLAGE HORAIRE à côté d'un EURO ; les deux doivent venir de la
  *  même durée. La porte de paie lisait déjà le réel, ce Nachweis lisait le
  *  plan : 4 h · 88,00 € contre 7,5 h · 165,00 € pour la même Schicht. */
-export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null, sonderfaelle = undefined }) {
+export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null, sonderfaelle = undefined, gemeinsamerMonat = null, onMonat = null }) {
   const [name, setName] = useState("");
-  const [monat, setMonat] = useState(monthKey(new Date()));
+  const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // 16-M1 (30.10) : le mois vient de LohnBereich et y retourne
   // Wortlaut n°143 (09.08) : « un mitarbeiter qui travaille au bureau peut
   // aussi aller au baustelle .. mais dans ce cas il a DEUX nachweis
   // INDÉPENDANTS l'un de l'autre ». Le Büro n'est pas une catégorie d'absence :

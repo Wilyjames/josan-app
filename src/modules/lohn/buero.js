@@ -14,7 +14,7 @@
 // lecture a pu tomber en silence — le garde du verrou ne vaut que là.
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
-import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
+import { sGet, sSet, seriellesRepository, sSeriell, DEMO, istTeamModus } from "../../lib/storage.js"; import { sperrLesen, sperreUnbekanntMelden, sperreUnbekanntFehler } from "../../lib/sperrLesung.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
@@ -171,9 +171,9 @@ const laufenderMonat = () => {
 const monatGeschlossen = (rec) => !!rec && rec.status !== "offen";
 
 const wennOffen = async (monat) => {
-  const ab = await sGet(BUERO_ABSCHLUSS_KEY, {});
+  const { wert: ab, sicher } = await sperrLesen(BUERO_ABSCHLUSS_KEY, {}, { streng: true });   // K3 SPERRE-FAILCLOSED (16-K5) : une lecture pas sûre n'ouvre pas, même hors ligne
   const rec = ab && ab[monat];
-  if (monatGeschlossen(rec)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`);
+  if (monatGeschlossen(rec)) throw new Error(`${tt("Büro-Monat")} ${monat} ${tt("ist geschlossen.")}`); if (!sicher) { sperreUnbekanntMelden(BUERO_ABSCHLUSS_KEY, monat); throw sperreUnbekanntFehler(tt("Büro-Monat"), monat); }
 };
 
 const _roh = {
@@ -1345,3 +1345,65 @@ export function bueroMitFoto(lohn, foto) {
   }
   return out;
 }
+
+// ============================================================
+//  30.10.2026 · K3 Bereich 16 (Audit Business 16-M6) — « MONAT ÜBERNEHMEN »
+//  EN UN ENVOI. Le calendrier appelait `eintragen` jour après jour : à chaque
+//  fois le verrou du mois, la Freigabe, la liste ENTIÈRE lue et réécrite, une
+//  ligne de Verlauf et une invalidation — ≈ 21 × 5 allers-retours par homme
+//  (10 à 25 s). `eintragenViele` pose les MÊMES gardes une fois par mois et
+//  par homme (verrou fail-closed, Freigabe), juge chaque journée comme
+//  `eintragen` (source connue, heures > 0, clef d'envoi déjà vue → la ligne
+//  existante), et écrit UNE fois, avec UNE trace de Verlauf.
+//  Rend `{ geschrieben: [ligne…], fehler: [{ datum, message }] }`.
+//  Même file sérielle et même garde de domaine que les autres portes.
+//  Banc : src/__tests__/k3-sperre/bereich16-mittel.test.js
+// ============================================================
+async function eintragenVieleRoh(eintraege, { akteur } = {}) {
+  const liste = Array.isArray(eintraege) ? eintraege : [];
+  const fehler = [], neu = [], geschrieben = [];
+  const tor = new Map();   // "monat|maId" → message du refus, ou null
+  const alt = await _roh.alle();
+  const ts = new Date().toISOString();
+  for (const e of liste) {
+    const datum = String((e && e.datum) || "");
+    try {
+      if (!e || !e.maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
+      if (e.quelle != null && !BUERO_QUELLEN.includes(e.quelle)) throw new Error(tt("Unbekannte Quelle"));
+      const monat = datum.slice(0, 7), torKey = monat + "|" + e.maId;
+      if (!tor.has(torKey)) {
+        let grund = null;
+        try { await wennOffen(monat); } catch (err) { grund = err.message; }
+        if (!grund) grund = await lohnRepository.freigabeSperre({ monat, mitarbeiterId: e.maId });
+        tor.set(torKey, grund || null);
+      }
+      if (tor.get(torKey)) throw new Error(tor.get(torKey));
+      const net = e.stunden != null && e.stunden !== ""
+        ? Math.max(0, +e.stunden || 0)
+        : Math.round((netMinutes(e.von || "", e.bis || "") / 60) * 100) / 100;
+      if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
+      const ruf = String(e.clientRequestId || "").trim() || null;
+      const schon = ruf && (alt.find((x) => x && x.clientRequestId === ruf) || neu.find((x) => x.clientRequestId === ruf));
+      if (schon) { geschrieben.push(schon); continue; }
+      const ein = { id: rid(), maId: e.maId, datum, von: e.von || "", bis: e.bis || "", stunden: net, notiz: e.notiz || "", akteur: akteur || "Lohnbüro", ts };
+      if (e.quelle != null) ein.quelle = e.quelle;
+      if (ruf) ein.clientRequestId = ruf;
+      neu.push(ein); geschrieben.push(ein);
+    } catch (err) { fehler.push({ datum, message: err.message }); }
+  }
+  if (neu.length) {
+    await sSet(BUERO_KEY, [...alt, ...neu]);
+    const tage = neu.map((x) => x.datum).sort();
+    await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: akteur || "Lohnbüro",
+      ref: `${neu[0].maId}|${tage[0]}..${tage[tage.length - 1]}`,
+      details: { anzahl: neu.length, stunden: Math.round(neu.reduce((s, x) => s + x.stunden, 0) * 100) / 100, tage, sammel: true } });
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+  }
+  return { geschrieben, fehler };
+}
+const bueroWache = torWache("buero");
+bueroRepository.eintragenViele = (...a) => sSeriell(BUERO_KEY, () => {
+  const f = bueroWache("eintragen");
+  if (f) throw new Error(f);
+  return eintragenVieleRoh(...a);
+});

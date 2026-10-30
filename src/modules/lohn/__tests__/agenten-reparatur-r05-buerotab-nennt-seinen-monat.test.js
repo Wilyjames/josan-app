@@ -64,7 +64,7 @@ describe("R05 ① — la SOURCE : le bouton nomme le mois qu'il affiche", () => 
     // `monat` est l'état du `<input type="month">` de ce panneau — le même que
     // celui qui calcule la ventilation affichée (`bueroLohnMonat(... monat ...)`)
     // et le même que celui qui lit le verrou. Un écran, un mois.
-    expect(SCHIRM).toMatch(/const \[monat, setMonat\] = useState\(monthKey\(new Date\(\)\)\)/);
+    expect(SCHIRM).toMatch(/const \[monat, setMonat(?:Lokal)?\] = useState\((?:gemeinsamerMonat \|\| )?monthKey\(new Date\(\)\)\)/);   // 30.10 · 16-M1 : le mois partagé de LohnBereich, toujours l'état du sélecteur
     expect(SCHIRM).toMatch(/type="month" value=\{monat\} onChange=\{\(e\) => setMonat\(e\.target\.value\)\}/);
     expect(SCHIRM).toMatch(/bueroLohnMonat\(liste, sd, monat, bkonfig\)/);
   });
