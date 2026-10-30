@@ -58,7 +58,7 @@ import { tt, ttFor } from "../../../i18n.js";
 // possible : la loi pure du geste (zone, état, nom proposé) et le pad du
 // Übergabeprotokoll, posé par-dessus la feuille dans le lecteur 475.
 import { bauueberwacherStand, BAUUEBERWACHER_TEXT } from "../../../lib/dokument/bauueberwacher.js";
-import SignaturPad from "../../../components/SignaturPad.jsx";
+import SignaturPad from "../../../components/SignaturPad.jsx"; import { padInSicht } from "../../../components/padInSicht.js"; // HOTFIX 4 : le champ et son bouton à l'œil, pas la feuille
 import { ereignisKennungNeu } from "../../../lib/dokument/kundenmodus.js";
 /** Clause 393 : ce que le Bauüberwacher lit sur l'appareil de la Sakra est en
  *  allemand d'office, quelle que soit la langue du téléphone (la même règle
@@ -350,7 +350,7 @@ export default function DokumentAnsicht({
     if (!zumPad.current || leser) return;
     zumPad.current = false;
     const el = padRef.current;
-    if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "center" });
+    if (el) { const nach = () => requestAnimationFrame(() => padInSicht(el)); padInSicht(el); window.addEventListener("popstate", () => setTimeout(nach, 60), { once: true }); for (const i of el.querySelectorAll("img")) if (!i.complete) i.addEventListener("load", nach, { once: true }); } // HOTFIX 4 : le lecteur se ferme par history.back(), dont la restauration du defilement venait APRES
   }, [leser, zeichnen]);
   // Wortlaut 263 ② — le mode « Bearbeiten » est FERMÉ par défaut : on ouvre un
   // document pour le lire, et on demande à le corriger.
