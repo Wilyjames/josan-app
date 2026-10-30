@@ -238,9 +238,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(false);
   };
 
-  if (laedt) return null;
-  // K1-FEHLERTEXTE-2 (G6) : der Stand des Monats nicht gelesen — kein « offen », sondern « nicht geladen ».
-  if (q.isError) return <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Der Monatsabschluss konnte nicht geladen werden — ob der Monat offen oder geschlossen ist, ist gerade nicht bekannt.")} />;
+  if (laedt) return null; if (q.isError) return <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Der Monatsabschluss konnte nicht geladen werden — ob der Monat offen oder geschlossen ist, ist gerade nicht bekannt.")} />;   // K1-FEHLERTEXTE-2 (G6) : der Stand des Monats nicht gelesen — kein « offen », sondern « nicht geladen »
 
   return (
     <section className="sec">

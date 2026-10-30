@@ -651,9 +651,7 @@ function WirtschaftInhalt({ ctx }) {
           </button>
         </div>
 
-        {befunde.length === 0 && qB.isError
-          ? <LeseFehlerHinweis fehler onErneut={() => qB.refetch()} className="wis-leer" />   /* K1-FEHLERTEXTE-2 (G6) */
-          : befunde.length === 0
+        {befunde.length === 0 && qB.isError ? <LeseFehlerHinweis fehler onErneut={() => qB.refetch()} className="wis-leer" /> : befunde.length === 0   /* K1-FEHLERTEXTE-2 (G6) */
           ? <div className="wis-leer" data-anker="wirtschaft.befunde.leer">
             {tt("Noch kein Befund auf dieser Baustelle.")}</div>
           : <ul className="wis-befunde" data-anker="wirtschaft.befunde.liste">

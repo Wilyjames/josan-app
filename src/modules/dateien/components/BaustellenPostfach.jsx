@@ -836,7 +836,7 @@ export default function BaustellenPostfach(props) {
   //  que les trois ecrans lisent la MEME reponse ; l'autorite est donc dans
   //  `lib/geld.js`, pas un troisieme filtre recopie ici.
   // ------------------------------------------------------------
-  const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null) });
+  const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null) }); const postfachQuellen = [...sidecarQuellen, ["Stellungnahmen", notationQ.isError, notationQ.refetch], ["Nichtkonformitäten", nkQ.isError, nkQ.refetch], ["Aushänge", anschlaegeQ.isError, anschlaegeQ.refetch], ["Klärungen", klaerQ.isError, klaerQ.refetch], ["Unterkünfte", ukQ.isError, ukQ.refetch], ["Fahrgemeinschaften", fgQ.isError, fgQ.refetch], ["Sakra-Kanal", kanalQ.isError, kanalQ.refetch], ["Dokumente", dokAbgQ.isError, dokAbgQ.refetch], ["Rechnungszuordnung", reZuordnungQ.isError, reZuordnungQ.refetch], ["Finanzen", finQ.isError, finQ.refetch]];   // K1-FEHLERTEXTE-2 (G6) : je Quelle [Name, isError, refetch] (QuellenFehler)
   const manuelleRechnungen = useMemo(
     () => (kasten ? manuelleRechnungenFuer(finQ.data, { title: kasten.title, anrs: kasten.anrs || [] }) : []),
     [finQ.data, kasten]);
@@ -1191,14 +1191,7 @@ export default function BaustellenPostfach(props) {
 
   const body = (
     <div className="ln-mgmt" data-anker="postfach">
-      {refusZeile}
-      {/* K1-FEHLERTEXTE-2 (G6) : ein gefallener Teil des Dossiers ist kein leerer — er wird genannt, mit « Erneut laden ». */}
-      <QuellenFehler quellen={[...sidecarQuellen, ["Stellungnahmen", notationQ.isError, notationQ.refetch],
-        ["Nichtkonformitäten", nkQ.isError, nkQ.refetch], ["Aushänge", anschlaegeQ.isError, anschlaegeQ.refetch],
-        ["Klärungen", klaerQ.isError, klaerQ.refetch], ["Unterkünfte", ukQ.isError, ukQ.refetch],
-        ["Fahrgemeinschaften", fgQ.isError, fgQ.refetch], ["Sakra-Kanal", kanalQ.isError, kanalQ.refetch],
-        ["Dokumente", dokAbgQ.isError, dokAbgQ.refetch], ["Rechnungszuordnung", reZuordnungQ.isError, reZuordnungQ.refetch],
-        ["Finanzen", finQ.isError, finQ.refetch]]} />
+      {refusZeile}<QuellenFehler quellen={postfachQuellen} />{/* K1-FEHLERTEXTE-2 (G6) : ein gefallener Teil des Dossiers ist kein leerer — er wird genannt, mit « Erneut laden » */}
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&
         <div className="plan-toolbar feld-reihe no-print">

@@ -26,9 +26,6 @@ const SRC = new URL("../../", import.meta.url).pathname;
 
 // Datei (relativ zu src/) → Bindungsname → Begründung. Klein halten.
 const AUSNAHMEN = {
-  "modules/diagnose/components/DiagnoseView.jsx": {
-    "*": "Diagnose zeigt Rohzustände absichtlich selbst (Ausnahme seit K1-FEHLERTEXTE).",
-  },
   "modules/unterkunft/components/UnterkunftEntscheidung.jsx": {
     qLauf: "Sitzungs-Cache des Wächter-Laufs : queryFn gibt null zurück, es gibt nichts zu lesen und nichts, das fallen kann.",
   },

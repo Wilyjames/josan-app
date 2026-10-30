@@ -375,8 +375,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
   };
   if (!me) return <div className="hint">{tt("Kein Mitarbeiter.")}</div>;
   return (
-    <div className="kf-lt">
-      {sa.fehler && <LeseFehlerHinweis fehler onErneut={sa.erneut} className="hint" text={tt("Deine Anträge konnten nicht geladen werden — die Liste ist nicht unbedingt leer.")} />}{/* K1-FEHLERTEXTE-2 (G6) */}
+    <div className="kf-lt">{sa.fehler && <LeseFehlerHinweis fehler onErneut={sa.erneut} className="hint" text={tt("Deine Anträge konnten nicht geladen werden — die Liste ist nicht unbedingt leer.")} />}{/* K1-FEHLERTEXTE-2 (G6) */}
       {ansicht === "checkin" && <section className="sec">
         <div className="sec-h"><span className="sec-n">📍</span>
           <span className="sec-t">{tt("CHECK-IN — ICH BIN VOR ORT")}</span>

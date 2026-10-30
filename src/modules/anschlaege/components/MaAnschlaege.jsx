@@ -29,7 +29,6 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
   );
   const an = useAnschlaege(leser);
   const [vorschau, setVorschau] = useState(null);
-
   if (an.fehler) return <LeseFehlerHinweis fehler onErneut={an.erneut} className="hint" text={tt("Die Aushänge konnten nicht geladen werden.")} />;   // K1-FEHLERTEXTE-2 (G6)
   if (an.liste.length === 0) return null;
 

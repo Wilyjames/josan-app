@@ -520,10 +520,7 @@ export default function UnterkunftEntscheidung({
         <span className="hint">
           {tt("Je Mitarbeiter und geplanter Einsatz: Bedarf, Wirtschaftlichkeit und Dringlichkeit mit Formel. Es wird nichts gebucht.")}
         </span>
-      </div>
-      {/* K1-FEHLERTEXTE-2 (G6) : ohne Entscheidungen oder Regeln schweigt die Seite sonst — ein Lesefehler sagt sich. */}
-      {(qE.isError || qP.isError) &&
-        <LeseFehlerHinweis fehler onErneut={() => Promise.all([qE.isError && qE.refetch(), qP.isError && qP.refetch()])} />}
+      </div>{/* K1-FEHLERTEXTE-2 (G6) : ohne Entscheidungen oder Regeln schweigt die Seite sonst — ein Lesefehler sagt sich. */}{(qE.isError || qP.isError) && <LeseFehlerHinweis fehler onErneut={() => Promise.all([qE.isError && qE.refetch(), qP.isError && qP.refetch()])} />}
 
       {/* ============================================================
           WORTLAUT 322 — CE QUE LA PRÜFUNG AUTOMATIQUE A FAIT, ET CE QU'ELLE A

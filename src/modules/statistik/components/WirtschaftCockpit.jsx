@@ -345,10 +345,7 @@ export default function WirtschaftCockpit({ ctx }) {
   }, [springe]);
 
   return (
-    <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>
-      {/* K1-FEHLERTEXTE-2 (G6) : ohne Entscheidungen, Regeln oder Projekte rechnet das Cockpit mit dem Standard — es sagt es. */}
-      <QuellenFehler quellen={[["Entscheidungen", qE.isError, qE.refetch], ["Wirtschaftsregeln", qR.isError, qR.refetch],
-        ["Projekte", qPj.isError, qPj.refetch]]} />
+    <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>{/* K1-FEHLERTEXTE-2 (G6) : ohne Entscheidungen, Regeln oder Projekte rechnet das Cockpit mit dem Standard — es sagt es. */}<QuellenFehler quellen={[["Entscheidungen", qE.isError, qE.refetch], ["Wirtschaftsregeln", qR.isError, qR.refetch], ["Projekte", qPj.isError, qPj.refetch]]} />
       {/* ---------- §P : les alertes, d'abord ---------- */}
       {(alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">

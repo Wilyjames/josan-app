@@ -187,8 +187,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
       {!!ohneRecht && (
         <p className="hint orange" role="status" data-testid="lohn-konditionen-schreibwache-refus">🔒 {ohneRecht}</p>
       )}
-      {befund.stand === "unbekannt" && q.isError && <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="kge-leer" />}{/* K1-FEHLERTEXTE-2 (G6) */}
-      {befund.stand === "unbekannt" && !q.isError && (
+      {befund.stand === "unbekannt" && q.isError && <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="kge-leer" />}{/* K1-FEHLERTEXTE-2 (G6) */}{befund.stand === "unbekannt" && !q.isError && (
         <p className="kge-leer" data-anker="kondition.unbekannt">{tt("Noch nicht gemessen — die Konditionen wurden nicht gelesen.")}</p>
       )}
       {befund.stand === "leer" && (

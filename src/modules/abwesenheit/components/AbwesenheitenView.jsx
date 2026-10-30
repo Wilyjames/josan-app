@@ -176,7 +176,6 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
     }
     setBusy(null);
   };
-
   if (q.isError) return <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Die Einsatz-Freigaben konnten nicht geladen werden — offene Konflikte zwischen Urlaub und Schicht sind gerade nicht sichtbar.")} />;   // K1-FEHLERTEXTE-2 (G6)
   if (!offen.length && !entschieden.length) return null;
   return (
