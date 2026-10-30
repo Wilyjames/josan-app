@@ -531,7 +531,8 @@ export function berichtDrucken(b, log = console.log) {
     const l = (b.diff.schalter || {})[s.id] || [];
     if (!l.length) continue;
     log(`\n-- Schalter ${s.id} · ${s.tabelle} : ${l.length} Zeile(n) — ${s.was}`);
-    for (const x of l.slice(0, 40)) log(`   ${x.k} : ${x.heute === null ? "(keine Zeile)" : stabil(x.heute).slice(0, 120)} → ${x.ziel === null ? "(Zeile weg)" : stabil(x.ziel).slice(0, 120)}`);
+    const zeig = (v) => (v === null ? null : stabil(v && typeof v === "object" && "spec" in v ? v.spec : v));   // C1.b : die Spec, nicht die Notiz
+    for (const x of l.slice(0, 40)) log(`   ${x.k} : ${x.heute === null ? "(keine Zeile)" : zeig(x.heute).slice(0, 140)} → ${x.ziel === null ? "(Zeile weg)" : zeig(x.ziel).slice(0, 140)}`);
   }
   for (const h of b.hinweise || []) log(`\nHINWEIS ${h}`);
   if (b.erwartung) log(`\nERWARTUNG (Deploy 6527972049) : Journal ${b.erwartung.code} Code (≤ ${ERWARTET.journalCode}) + ${b.erwartung.ohneCode} ohne Code (≤ ${ERWARTET.journalSchirm})`
@@ -543,7 +544,7 @@ export function berichtDrucken(b, log = console.log) {
     for (const x of b.probe.codeNichtJournal.slice(0, 40)) log("   Code≠Journal " + x);
     for (const x of b.probe.journalNichtCode.slice(0, 80)) log("   Journal≠Code " + x);
   }
-  log(`\nSumme : ${b.diff.zurueck.length} zurück, ${b.diff.faellt.length} weg (davon ${(b.diff.entscheide || []).length} Entscheide), ${b.diff.psr.length} Plan-Spalten, ${b.diff.std.length} Katalog-Standard, `
+  log(`\nSumme : ${b.diff.zurueck.length} zurück, ${b.diff.faellt.length} weg (darin ${(b.diff.entscheide || []).length} Entscheide), ${b.diff.psr.length} Plan-Spalten, ${b.diff.std.length} Katalog-Standard, `
     + `${SCHALTER.map((s) => `${((b.diff.schalter || {})[s.id] || []).length} ${s.id}`).join(", ")}.`);
   log(`PRÜFSUMME ${b.pruefsumme}   (für --ja bzw. --rollback : --pruefsumme ${b.pruefsumme})`);
 }
