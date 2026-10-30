@@ -218,6 +218,20 @@ describe("W1-b · Schreiben über die Projektion verliert nichts", () => {
     expect(v).toEqual({ "KW44_bert beispiel": "2026-10-26T09:00:00Z|wa", "KW44_carla clever": "2026-10-26T10:00:00Z|dispo" });
   });
 
+  it("unterkunft : ein Schreibversuch über die Part (der MA-Schirm schreibt hier nie) verliert nichts Verborgenes", async () => {
+    // Problem melden geht als Glocke (unterkunftProblemMelden), nicht in state:unterkunft. Ob die
+    // Schreibregel den Versuch annimmt oder ablehnt : Miete, Eigentümer, Notiz, Zahlungen und fremde
+    // Belegungen bleiben.
+    try {
+      await schreibt(MA1, "state:unterkunft", (w) => { w.unterkuenfte[0].belegungen[0].bett = "B9"; return w; });
+    } catch { /* abgelehnt : ebenso gut */ }
+    const v = await A.voll("state:unterkunft");
+    const [nord, sued] = v.unterkuenfte;
+    expect(nord).toMatchObject({ kostenMonat: 900, eigentuemer: "Eigner E", notiz: "UK-Notiz", zahlungen: WERTE["state:unterkunft"].unterkuenfte[0].zahlungen });
+    expect(nord.belegungen[1]).toEqual(WERTE["state:unterkunft"].unterkuenfte[0].belegungen[1]);
+    expect(sued).toEqual(WERTE["state:unterkunft"].unterkuenfte[1]);
+  });
+
   it("ist : Bert meldet seine Zeit am Tag 2 ; Annas und Carlas Zellen bleiben", async () => {
     await schreibt(MA2, "state:ist", (w) => ({ ...w, "KW44_0_2_1": { ...w["KW44_0_2_1"], bis: "15:30" } }));
     const v = await A.voll("state:ist");
