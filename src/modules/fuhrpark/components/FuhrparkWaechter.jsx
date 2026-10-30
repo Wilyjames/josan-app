@@ -10,7 +10,7 @@
 //  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
-import { tuevMeldungStufen } from "../logic.js";
+import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 
@@ -63,7 +63,7 @@ export default function FuhrparkWaechter() {
         //  l etat (etage franchi, ou perime).
         // ============================================================
         const key = `fz-tuev:${f.id}:${f.tuevBis || "-"}:${abgelaufen ? "abgelaufen" : stufe}`;
-        const empfaenger = ["dispo:fuhrpark", "dispo:chefin"];
+        const empfaenger = fuhrparkGlockeEmpfaenger(f.id, fp.protokolle);   // FP.2 (QCM 30.10) : auch der Fahrer per Protokoll
         for (const an of empfaenger) soll.push(`${key}:${an}`);
         sig.push(`${key}|${f.kennzeichen || ""}|${f.name || ""}`);
         if (gesendet.current.has(key)) continue;
@@ -101,7 +101,7 @@ export default function FuhrparkWaechter() {
       for (const k of neueKeys) gesendet.current.add(k);
       await notificationsRepository.raeumeAuf({ praefix: "fz-tuev:", typen: ["fz_tuev"], sollIds: soll });
     }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
-  }, [fp.fahrzeuge, fp.geladen]);
+  }, [fp.fahrzeuge, fp.protokolle, fp.geladen]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
 
   return null;
 }

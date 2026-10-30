@@ -39,7 +39,7 @@ import {
   ereignisFehler, kfzKostenFehler,
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
-  fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText,
+  fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
 } from "./logic.js";
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
@@ -1232,7 +1232,7 @@ const kv = {
     if (!fz) throw new Error("Fahrzeug nicht gefunden");
     if (p.art === "uebernahme") {
       const sperre = fahrzeugNutzungssperre(fz);
-      if (sperre) throw new Error(sperre);
+      if (sperre) throw new Error(sperre);   const stSperre = uebernahmeStatusSperre(fz); if (stSperre) throw new Error(stSperre);   // K15.2b (QCM 30.10) : Werkstatt/stillgelegt — Übernahme verweigert, wie bei der Fahrgemeinschaft
       const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[p.maId], p.maName);
       if (txt) throw new Error(txt);
     }

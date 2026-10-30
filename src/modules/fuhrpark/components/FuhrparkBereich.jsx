@@ -55,7 +55,7 @@ import {
   // 05.09.2026 au soir, S45 KONF2 — le MOT et la DATE du refus, pris à la
   // source unique du dépôt : décision 26c, « abgelaufen seit 30.06.2026 ».
   fuehrerscheinSperrTeile,
-  fahrzeugWarnung,
+  fahrzeugWarnung, FUHRPARK_WARN_STUFEN,
   fahrzeugAuswahlLabel,
   // 05.09.2026, S46 — l'emport CHIFFRÉ de la suppression (boîte + trace).
   fahrzeugKaskadeUmfang, fahrzeugKaskadeText,
@@ -216,7 +216,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
           <span className={"kf-chip " + tuev.farbe} title={tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
             TÜV {tagLbl(f.tuevBis)}
             {tuev.stufe === "abgelaufen" ? " · " + tt("abgelaufen")
-              : tuev.tage <= 30 ? ` · ${tuev.tage} ${tt("Tage")}` : ""}
+              : tuev.tage <= FUHRPARK_WARN_STUFEN[1] ? ` · ${tuev.tage} ${tt("Tage")}` : ""}   {/* REP.5 : 30 */}
           </span>
         )}
       </div>
