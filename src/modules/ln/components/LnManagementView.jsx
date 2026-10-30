@@ -1280,7 +1280,7 @@ export default function LnManagementView(props) {
                l'écriture ne l'est pas. */
             drole={drole}
             schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
-            toast={toast}/>
+            toast={toast} onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "stammdaten.kunden" }) : undefined}/>
         </Sec>}
 
       {/* ---------- 30.09.2026 · Wortlaut 266 : LE LEISTUNGSNACHWEIS-POSTFACH ---------- */}

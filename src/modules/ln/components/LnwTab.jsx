@@ -102,7 +102,7 @@ export default function LnwTab({
   // versionner. L'envoi dans l'app a son domaine à lui, ouvert aux quatorze
   // profils, et il se lit dans la matrice — d'où le rôle et les droits
   // d'écriture de la maison, qui descendent maintenant jusqu'ici.
-  akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast,
+  akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast, onZuStammdaten = undefined, // AUDIT 12-2 : le chemin retour vers les Kundenstammdaten
 }) {
   // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
   // matrice entre sous le sien, `darfBereich`, pour qu'aucune des deux ne
@@ -493,7 +493,7 @@ export default function LnwTab({
             schirm: PHASEC_SCHIRME.DOKUMENT,
             dokumentId: d && typeof d === "object" ? d.id : d,
           })}
-          baustelleKey={(grundlage && grundlage.baustelleKey) || gewaehlt.key} baustellen={grundlage ? grundlage.baustellen : null} ergaenzen={grundlage ? grundlage.offen : null} onQuittieren={darfSchreiben ? quittierenGeste : undefined}
+          baustelleKey={(grundlage && grundlage.baustelleKey) || gewaehlt.key} baustellen={grundlage ? grundlage.baustellen : null} ergaenzen={grundlage ? grundlage.offen : null} onQuittieren={darfSchreiben ? quittierenGeste : undefined} onZuStammdaten={onZuStammdaten}
           /* `dokumente` vaut `[]` seulement quand la lecture a EU LIEU : une
              liste non lue reste `null`, et l'écran ne dira pas « aucun ». */
           dokumente={dokumenteVoll}
