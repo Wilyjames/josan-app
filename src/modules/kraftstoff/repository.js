@@ -115,7 +115,7 @@ const norm = (s) => {
   for (const k of LISTEN) o[k] = ALS_LISTE(o[k]);
   o.konten = (o.konten && typeof o.konten === "object" && !Array.isArray(o.konten)) ? o.konten : {};
   return o;
-};
+};   let fuelreqLesung = null; const fuelreqGeteilt = () => { if (fuelreqLesung) return fuelreqLesung; const p = fuelreqLesung = sGet(FUELREQ_KEY, null); setTimeout(() => { if (fuelreqLesung === p) fuelreqLesung = null; }, 0); return p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois ; le tour suivant relit (jamais une valeur gardée) ; les écritures lisent toujours par `sGet`
 
 // ------------------------------------------------------------
 //  COUPURE SUR SALAIRE (Wortlaut 25.07, point 24)
@@ -513,7 +513,7 @@ const kv = {
   /** Tout ce que voit le MA : SES anfragen (jointes transaction + beleg),
    *  son saldo (dérivé des bewegungen — invariant §2.3) et l'historique. */
   async uebersicht(maId) {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+    const S = norm(await fuelreqGeteilt());
     const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
     // 04.09.2026 — la corbeille du Tankbeleg : une pièce retirée sort des
     // listes vivantes, elle n'est plus détruite. Sans ce filtre, elle
@@ -1081,7 +1081,7 @@ const kv = {
   /** Clause 419 ④ : le seuil d alerte, en pour cent au-dessus de
    *  l estimation de la semaine. Absent = le defaut de la maison (20 %). */
   async verbrauchRegeln() {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+    const S = norm(await fuelreqGeteilt());
     const r = S.verbrauchRegeln || {};
     return { schwelleProzent: +r.schwelleProzent > 0 ? +r.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD,
       // Weg-Toleranz (ordre du 24.10) : % ajouté au TRAJET dans le Vorschlag
@@ -1172,7 +1172,7 @@ const kv = {
   },
 
   async leitstand() {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+    const S = norm(await fuelreqGeteilt());
     const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
     // 04.09.2026 — la corbeille du Tankbeleg (voir `uebersicht`) : le Leitstand
     // ne montre pas ce qui a été retiré. Le Papierkorb a sa propre porte.
@@ -2242,7 +2242,7 @@ const kv = {
 
   /** Ce que voit la Lohnbuchhaltung : les coupures d'un mois (toutes par défaut). */
   async lohnabzuege(monat = null) {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+    const S = norm(await fuelreqGeteilt());
     return (S.lohnabzuege || [])
       .filter((l) => !monat || l.monat === monat)
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
@@ -2858,7 +2858,7 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "doppelVersuche"],
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
   // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
   // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
   // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG
@@ -3396,7 +3396,7 @@ async function doppelVersuchVerwerfenTor({ versuchId, grund, bearbeiter = "", ro
 /** Ce que le Leitstand décide encore : les refus ouverts, et les libérations
  *  qui attendent leur second Beleg (elles se reprennent par « Verwerfen »). */
 async function doppelVersucheLesen() {
-  const S = norm(await sGet(FUELREQ_KEY, null));
+  const S = norm(await fuelreqGeteilt());
   const wartend = (v) => v.status === "freigegeben"
     && ALS_LISTE(S.doppelFreigaben).some((f) => f && f.id === v.freigabeId && !f.verbrauchtVon);
   return ALS_LISTE(S.doppelVersuche).filter((v) => v && (v.status === "offen" || wartend(v)))
