@@ -94,3 +94,25 @@ export async function mappePaketVorbereiten({ mappe, ketten, baustellen, weeks, 
   return tuer({ ziel: ziele[0], ziele, zeitraum, weeks: weeks || [], befunde: mappePaketBefunde(ketten),
     von, drole, einstellungen });
 }
+
+/** Der Knopf der Mappe : vorbereiten, dann JSON (das prüfbare Stück) und PDF
+ *  herunterladen, wie in der Akte. Rendert den Stand für den Schirm :
+ *  `{ kaesten, luecken, vollstaendig, fehler }` oder `{ fehler }`. Wirft nie.
+ *  `geraet` und `vorbereiten` sind für den Banc injizierbar. */
+export async function mappePaketHerunterladen(args = {}, { geraet = null } = {}) {
+  try {
+    let von = args.von;
+    if (von == null) { const v = await import("../../lib/verlauf.js"); von = v.akteurPerson(v.verlaufAkteur() || {}) || null; }
+    const r = await mappePaketVorbereiten({ ...args, von });
+    if (r && r.refus) return { fehler: r.refus.text };
+    const m = r.manifest;
+    const g = geraet || await import("../../lib/dokument/geraet.js");
+    await g.nachweisPaketHerunterladen(m);
+    let fehler = "";
+    try { await g.nachweisPaketPdfHerunterladen(m, { erstelltVon: m.erstelltVon || null }); }
+    catch (e) { fehler = "Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden." + (e && e.message ? ` (${e.message})` : ""); }
+    return { kaesten: (m.ziele || []).length, luecken: (m.luecken || []).length, vollstaendig: !!m.vollstaendig, fehler };
+  } catch (e) {
+    return { fehler: e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden." };
+  }
+}

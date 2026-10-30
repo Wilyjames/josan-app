@@ -50,14 +50,7 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
         zeitraum: { von, bis }, weeks: weeks || [], von: akteur, drole, einstellungen,
       });
       setPaket(r);
-      await nachweisPaketHerunterladen(r.manifest);
-      // G21 (Audit 22 #5) — die lesbare PDF-Fassung kommt mit, wie in der Akte :
-      // JSON zuerst (das prüfbare Stück) ; scheitert das PDF, ist das Manifest
-      // schon gespeichert, und der Schirm sagt, was fehlt.
-      try { await nachweisPaketPdfHerunterladen(r.manifest, { erstelltVon: r.manifest.erstelltVon || null }); }
-      catch (e) {
-        setFehler(tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.") + (e && e.message ? ` (${e.message})` : ""));
-      }
+      await nachweisPaketHerunterladen(r.manifest); try { await nachweisPaketPdfHerunterladen(r.manifest, { erstelltVon: r.manifest.erstelltVon || null }); } catch (e) { setFehler(tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.") + (e && e.message ? ` (${e.message})` : "")); }   // G21 · 22 #5 : le PDF lisible part avec, comme dans l'Akte ; le JSON d'abord (la pièce qui prouve)
     } catch (e) {
       setFehler(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden."));
     } finally { setLaeuft(false); }

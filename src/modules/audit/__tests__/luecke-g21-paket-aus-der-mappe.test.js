@@ -74,11 +74,25 @@ describe("G21 · die Tür bekommt Umfang, Zeitraum und Lücken", () => {
     const r = await MP.mappePaketVorbereiten({ mappe: {}, ketten: [], baustellen: [{ aNummer: "A-404" }], weeks: [WOCHE], vorbereiten: async () => { throw new Error("darf nicht laufen"); } });
     expect(r.refus.code).toBe("ohne_kasten");
   });
-  it("der Schirm hat den Knopf, lädt JSON und PDF, und sagt nur, was er tut", () => {
+  it("der Schirm hat den Knopf und ruft den Helfer der Mappe", () => {
     expect(SRC).toMatch(/data-anker="auditmappe\.paket\.vorbereiten"/);
-    expect(SRC).toMatch(/mappePaketVorbereiten\(/);
-    expect(SRC).toMatch(/nachweisPaketHerunterladen\(/);
-    expect(SRC).toMatch(/nachweisPaketPdfHerunterladen\(/);
+    expect(SRC).toMatch(/mappePaketHerunterladen\(/);
+  });
+  it("der Helfer lädt erst JSON, dann PDF, und meldet Kästen, Lücken und einen PDF-Fehler", async () => {
+    const reihe = [];
+    const geraet = { nachweisPaketHerunterladen: async () => { reihe.push("json"); },
+      nachweisPaketPdfHerunterladen: async () => { reihe.push("pdf"); throw new Error("kein jsPDF"); } };
+    const st = await MP.mappePaketHerunterladen({ mappe: {}, ketten: KETTEN, baustellen: [{ aNummer: "A-1" }], weeks: [WOCHE], von: "Pia",
+      vorbereiten: async () => ({ manifest: { ziele: [{}], luecken: [{}, {}], vollstaendig: false } }) }, { geraet });
+    expect(reihe).toEqual(["json", "pdf"]);
+    expect(st).toMatchObject({ kaesten: 1, luecken: 2, vollstaendig: false });
+    expect(st.fehler).toMatch(/Manifest ist gespeichert/);
+    expect(await MP.mappePaketHerunterladen({ mappe: {}, ketten: [], baustellen: [], weeks: [], von: "Pia" }, { geraet })).toEqual({ fehler: expect.stringMatching(/kein Ziel/) });
+  });
+  it("Zeilen neutral: AuditMappe und DatencenterNachweisPaket behalten ihre Zeilenzahl (Register-Anker)", () => {
+    const n = (f) => fs.readFileSync(path.resolve(f), "utf8").split("\n").length - 1;
+    expect(n("src/modules/audit/components/AuditMappe.jsx")).toBe(548);
+    expect(n("src/modules/datencenter/components/DatencenterNachweisPaket.jsx")).toBe(118);
   });
 });
 
