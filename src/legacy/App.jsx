@@ -4380,7 +4380,7 @@ function Dispo(props){
   //  aurait peint un menu calme sur une lecture qui n'a pas eu lieu, et
   //  c'est exactement le n°450.
   // ============================================================
-  const dokBadgeQ=useQuery({queryKey:["dokumente","zaehler","offenePflicht"],queryFn:()=>dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht",(d)=>offenePflicht(d).length>0)});   // W2 P05 (26.10.2026) : un NOMBRE, retenu par empreinte du catalogue (ablage.js) — plus les 604 fiches à chaque invalidation
+  const dokBadgeQ=useQuery({queryKey:["dokumente","zaehler","offenePflicht"],queryFn:()=>dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht",(d)=>offenePflicht(d).length>0,{nurZahl:!brauchtQuelle(drole,LN_MENUE_QUELLEN)})});   // W2 P05 (26.10.2026) : un NOMBRE, retenu par empreinte du catalogue (ablage.js) — plus les 604 fiches à chaque invalidation
   const dokOffen=dokBadgeQ.data===undefined?undefined
     :dokBadgeQ.data;
   const kundenOffen=(()=>{
