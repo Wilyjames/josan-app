@@ -4,7 +4,8 @@
 //   ① ohne Eintrag (oder nur fremde / spätere Einträge) : nachweisMonat
 //     rechnet GENAU wie vorher — kein bestehender Monat ändert sich ;
 //   ② Soll aus Wochenstunden (Standard), MA vor Standard, vor `ab` der Vertrag ;
-//   ③ Soll aus Tagesreferenz × Arbeitstage ;
+//   ③ Soll aus Arbeitstage × Tagesreferenz — die Tagesreferenz ist die der
+//     ÜZ-Regel (EINE Referenz, K3 #43 6524555703), kein eigenes Feld ;
 //   ④ Startsaldo = Vormonat seines Monats ; die Kette steigt nicht tiefer,
 //     der Journal endet auf demselben Saldo ; ein Hand-Vormonat geht vor ;
 //   ⑤ Grenzen sind Merkmale, sie kappen nichts (azkKette bleibt wahr) ;
@@ -19,9 +20,10 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../lib/roles.js";
+import * as LOHN from "../../../lib/lohn.js";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
 import { nachweisMonat, azkVormonatAuto, azkJournalFuer, nachweisReihe, azkMerkKey } from "../nachweis.js";
-import { azkEinstellungenFuer, azkEinstellungAm, ZIEL_STANDARD } from "../azkEinstellungenRegel.js";
+import { azkEinstellungenFuer, azkEinstellungAm, tagesreferenzAm, ZIEL_STANDARD } from "../azkEinstellungenRegel.js";
 
 vi.mock("../../notifications/repository.js", async (orig) => {
   const echt = await orig();
@@ -58,9 +60,22 @@ describe("K1-AZK · die Regel in Nachweis und Kette", () => {
     expect(nw("2026-11", M).kontrollen.azkKette).toBe(true);
   });
 
-  it("③ Soll aus Tagesreferenz × Arbeitstage", () => {
-    expect(nw("2026-11", [zeile(MA_ID, "2026-11", { tagesreferenz: 7.5, arbeitstage: 4 })]).azk.soll).toBe(130);
+  it("③ Soll aus Arbeitstage × Tagesreferenz der ÜZ-Regel ; kein zweites Feld", () => {
     expect(nw("2026-11", [zeile(MA_ID, "2026-11", { arbeitstage: 4 })]).azk.soll).toBe(138.67);   // 8 h × 4 × 52 ÷ 12
+    expect(azkEinstellungAm([], "2026-11", MA_ID, SD).tagesreferenz).toEqual({ stunden: 8, ab: null });   // ohne ÜZ-Regel : 8 h
+    // Die ÜZ-Regel von feat/lohn-zuschlaege-selbst : 7,5 h ab 01.11. ; der Oktober bleibt bei 8 h.
+    const uez = { id: "z-uez", name: "Überstundenzuschlag (ÜZ)", typ: "ueberstunden", proz: 25, aktiv: true, referenzStunden: 7.5, gueltigAb: "2026-11-01", lohnart: 8104 };
+    const sdU = { ...SD, zuschlaege: { regeln: [uez], feiertage: [] } };
+    const L = [zeile(MA_ID, "2026-10", { arbeitstage: 4 })];
+    const mitU = (monat) => nachweisMonat({ monat, name: NAME, sd: sdU, einsaetze: EIN, azkEinstellungen: L }).azk.soll;
+    expect(mitU("2026-10")).toBe(138.67);
+    if (typeof LOHN.referenzStundenVon === "function") {   // nach dem Train (feat/lohn-zuschlaege-selbst im Socle)
+      expect(tagesreferenzAm(sdU, "2026-11")).toEqual({ stunden: 7.5, ab: "2026-11-01" });
+      expect(mitU("2026-11")).toBe(130);   // 7,5 h × 4 × 52 ÷ 12
+    } else {   // vorher : es gibt keine ÜZ-Regel in der App, die Referenz ist der Standard
+      expect(tagesreferenzAm(sdU, "2026-11")).toEqual({ stunden: 8, ab: null });
+      expect(mitU("2026-11")).toBe(138.67);
+    }
   });
 
   it("④ Startsaldo : Vormonat seines Monats, Kette und Journal gleich, Hand geht vor", () => {
@@ -139,6 +154,7 @@ describe("K1-AZK · die Porte", () => {
     lohnbuero();
     await expect(setzen({ werte: { uebertragJahr: "verfall" } })).rejects.toThrow(/nicht wählbar/);
     await expect(setzen({ werte: { ueberstunden: "auszahlung" } })).rejects.toThrow(/nicht wählbar/);
+    await expect(setzen({ werte: { tagesreferenz: 7.5 } })).rejects.toThrow(/Unbekanntes Feld/);   // EINE Referenz : die der ÜZ-Regel
     await expect(setzen({ ziel: ZIEL_STANDARD, werte: { startSaldo: 10 } })).rejects.toThrow(/nur je Mitarbeiter/);
     await expect(setzen({ werte: { untergrenze: 50, obergrenze: 10 } })).rejects.toThrow(EIN_GRENZEN);
     await expect(setzen({ ab: "2026-13" })).rejects.toThrow(/Monat/);

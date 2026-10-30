@@ -5,13 +5,19 @@
 //  welchem Monat was gilt. Jede Eingabe ist eine NEUE Zeile (append-only) ;
 //  « Zurücknehmen » markiert sie mit Grund. Porte : ../azkEinstellungen.js,
 //  Regel : ../azkEinstellungenRegel.js. Ohne Schreibrecht der Paie (torWache
-//  « lohn ») verweigert die Porte — wie bei der AZK-Korrektur.
+//  « lohn ») verweigert die Porte — wie bei der AZK-Korrektur ; der Schirm
+//  bleibt dann LESEND (fieldset disabled), er verschwindet nicht.
+//  Was anderswo gepflegt wird, wird hier nur GELESEN : der Stundenlohn
+//  (Konditionen › Stundenlöhne, grundlohnAm) und die Tagesreferenz (die
+//  ÜZ-Regel, tagesreferenzAm — EINE Referenz, K3 #43 6524555703).
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
+import { darfSchreiben } from "../../../lib/roles.js";
+import { grundlohnAm } from "../../../lib/lohn.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { AZK_EINSTELLUNGEN_KEY, AZK_FELDER, WAHL_TEXT, ZIEL_STANDARD, azkEinstellungAm, azkStartpunkte } from "../azkEinstellungenRegel.js";
 import { azkEinstellungenRepository, einstellungPruefen } from "../azkEinstellungen.js";
@@ -22,7 +28,11 @@ const wertDe = (feld, w) => (w == null ? tt("Rückfall") : AZK_FELDER[feld] && A
 const jetztMonat = () => new Date().toISOString().slice(0, 7);
 const LEER = Object.fromEntries(Object.keys(AZK_FELDER).map((f) => [f, ""]));
 
-export default function AzkEinstellungen({ sd, toast }) {
+const FS = Object.freeze({ border: 0, padding: 0, margin: 0, minWidth: 0 });
+
+export default function AzkEinstellungen({ sd, toast, drole = null }) {
+  // Ohne Session-Profil entscheidet die Porte (torWache schweigt dort) ; mit Profil : die Matrix « lohn ».
+  const darf = drole == null || darfSchreiben("lohn", drole, (sd && sd.schreibrechte) || null);
   const mitarbeiter = (sd && sd.mitarbeiter) || [];
   const q = useQuery({ queryKey: ["nachweis", "azk-einstellungen"], queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) });
   const alle = useMemo(() => (Array.isArray(q.data) ? q.data : []), [q.data]);
@@ -34,7 +44,7 @@ export default function AzkEinstellungen({ sd, toast }) {
   const istStandard = ziel === ZIEL_STANDARD;
   const eingabe = Object.fromEntries(Object.entries(werte).filter(([, v]) => v !== ""));
   const pruef = einstellungPruefen({ ziel, ab, werte: eingabe }, alle);
-  const eff = azkEinstellungAm(alle, ab, istStandard ? null : ziel);
+  const eff = azkEinstellungAm(alle, ab, istStandard ? null : ziel, sd);
   const start = istStandard ? new Map() : azkStartpunkte(alle, ziel);
   const verlauf = alle.filter((e) => e && String(e.ziel) === String(ziel)).slice().reverse();
   const neuLaden = () => queryClient.invalidateQueries({ queryKey: ["nachweis"] });
@@ -79,6 +89,7 @@ export default function AzkEinstellungen({ sd, toast }) {
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⏱</span><span className="sec-t">{tt("AZK-EINSTELLUNGEN")}</span></div>
         <div className="sec-b">
+          {!darf && <div className="hint" data-testid="azk-einstellung-nur-lesen">{tt("Nur lesen — AZK-Einstellungen ändert nur, wer im Lohn schreiben darf.")}</div>}
           <div className="hint">{tt("Jede Eingabe gilt ab dem gewählten Monat und wird als neue Zeile gespeichert — ältere Monate rechnen weiter wie bisher. Leere Felder bleiben unverändert. Ohne Eintrag rechnet das AZK wie bisher (Soll aus dem Vertrag, voller Übertrag, Überstunden ins Konto).")}</div>
           <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6, marginTop: 8 }}>
             <label className="fns">{tt("Für")}{" "}
@@ -92,17 +103,21 @@ export default function AzkEinstellungen({ sd, toast }) {
             </label>
           </div>
 
+          <fieldset disabled={!darf} style={FS}>{/* lesend : Wer und Monat bleiben wählbar, nur die Eingabe ist gesperrt */}
           <div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("Grundlohn")}</div>
           <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
             {wahlFeld("lohnArt")}{zahlFeld("monatslohn", "0.01")}
           </div>
-          <div className="hint">{tt("Der Stundenlohn je Mitarbeiter wird unter Konditionen › Stundenlöhne gepflegt. Ein Monatslohn wird hier gespeichert und angezeigt; die Abrechnung rechnet bis zur Entscheidung des Inhabers weiter mit dem Stundenlohn.")}</div>
+          <div className="hint">{ma && <>{tt("Stundenlohn")}: <b data-testid="azk-stundenlohn">{grundlohnAm(sd, ma.id, `${ab}-01`) > 0 ? `${zahlDe(grundlohnAm(sd, ma.id, `${ab}-01`))} €/h` : "—"}</b> · </>}
+            {tt("Der Stundenlohn je Mitarbeiter wird unter Konditionen › Stundenlöhne gepflegt. Ein Monatslohn wird hier gespeichert und angezeigt; die Abrechnung rechnet bis zur Entscheidung des Inhabers weiter mit dem Stundenlohn.")}</div>
 
           <div className="ln-panel-t" style={{ marginTop: 10 }}>{tt("Sollstunden")}</div>
           <div className="kf-lt-akt no-print" style={{ flexWrap: "wrap", gap: 6 }}>
-            {zahlFeld("tagesreferenz")}{zahlFeld("arbeitstage", "1")}{zahlFeld("wochenstunden")}
+            {zahlFeld("arbeitstage", "1")}{zahlFeld("wochenstunden")}
           </div>
-          <div className="hint">{tt("Monats-Soll = Wochenstunden × 52 ÷ 12. Ohne Wochenstunden: Tagesreferenz (8 h) × Arbeitstage (5).")}
+          <div className="hint">{tt("Tagesreferenz")}: <b data-testid="azk-tagesreferenz">{zahlDe(eff.tagesreferenz.stunden)} h</b>{" "}
+            ({eff.tagesreferenz.ab == null ? tt("Standard") : `${tt("ÜZ-Regel")} ${eff.tagesreferenz.ab ? `${tt("ab")} ${eff.tagesreferenz.ab}` : tt("seit jeher")}`}) — {tt("gepflegt unter Konditionen › Zuschläge (ÜZ-Regel), hier nur gelesen.")}{" "}
+            {tt("Monats-Soll = Wochenstunden × 52 ÷ 12. Ohne Wochenstunden: Tagesreferenz × Arbeitstage × 52 ÷ 12.")}
             {eff.sollMonat != null && <> {tt("Ab diesem Monat")}: <b data-testid="azk-soll-monat">{zahlDe(eff.sollMonat)} h</b></>}
             {stdKonto && <> · {tt("Stundenkonto")}: {zahlDe(stdKonto.stunden)} {tt("h/Woche")}</>}</div>
 
@@ -128,6 +143,7 @@ export default function AzkEinstellungen({ sd, toast }) {
               {tt("Ab Monat speichern")}</button>
           </div>
           {pruef.fehler && Object.keys(eingabe).length > 0 && <div className="hint rot" data-testid="azk-einstellung-fehler">{pruef.fehler.map((f) => tt(f)).join(" · ")}</div>}
+          </fieldset>
         </div>
       </section>
 
@@ -155,7 +171,7 @@ export default function AzkEinstellungen({ sd, toast }) {
                   <td>{e.zurueckgenommen
                     ? <span className="wchip" title={`${e.zurueckgenommen.akteur} — ${e.zurueckgenommen.grund}`}>{tt("zurückgenommen")}</span>
                     : <span className="wchip blue">{tt("gilt")}</span>}</td>
-                  <td className="no-print">{!e.zurueckgenommen && <button className="btn-ghost sm" title={tt("AZK-Einstellung zurücknehmen")} onClick={() => zurueck(e)}>⎌</button>}</td>
+                  <td className="no-print">{!e.zurueckgenommen && darf && <button className="btn-ghost sm" title={tt("AZK-Einstellung zurücknehmen")} onClick={() => zurueck(e)}>⎌</button>}</td>
                 </tr>))}
             </tbody></table></div>}</div>
       </section>

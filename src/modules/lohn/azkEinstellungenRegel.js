@@ -10,8 +10,10 @@
 //     fix/stundenlohn-individuell) ;
 //   · die Wochenstunden des STUNDENKONTOS je MA : `sd.vertragsWochenstunden`
 //     (vertragsWochen.js) — sie wirken nur auf die Anzeige des Stundenkontos ;
-//   · die Tagesreferenz des ÜZ-Zuschlags : `referenzStunden` der Regel vom
-//     Typ `ueberstunden` (feat/lohn-zuschlaege-selbst) — ein GELDsatz ;
+//   · die Tagesreferenz : `referenzStunden` der Regel vom Typ `ueberstunden`
+//     (state:lohnsaetze, feat/lohn-zuschlaege-selbst, « gültig ab » mit
+//     Historie). EINE Referenz (K3 #43 6524555703) : das AZK LIEST sie über
+//     `referenzStundenVon` (tagesreferenzAm) und legt KEIN zweites Feld an ;
 //   · die manuelle AZK-Korrektur : azk.js (`state:azkkorrektur`).
 //
 //  DAS MAGAZIN : `state:azkeinstellungen`, eine LISTE append-only wie die
@@ -27,9 +29,10 @@
 //
 //  WAS DIE RECHNUNG DARAUS NIMMT (nachweis.js, nur der Baustellen-Nachweis —
 //  der Büro-Nachweis hat sein eigenes Soll, n°143) :
-//   · Soll : Wochenstunden, sonst Tagesreferenz × Arbeitstage ; Monat =
-//     Woche × 52 ÷ 12 (die Umrechnung, die vertragsWochen.js schon kennt,
-//     dort ×12÷52). Ohne diese drei Felder : der Vertrag, wie heute.
+//   · Soll : Wochenstunden, sonst Arbeitstage × Tagesreferenz (die der
+//     ÜZ-Regel am 1. des Monats, ohne Regel 8 h) ; Monat = Woche × 52 ÷ 12
+//     (die Umrechnung, die vertragsWochen.js schon kennt, dort ×12÷52).
+//     Ohne Wochenstunden und Arbeitstage : der Vertrag, wie heute.
 //   · Startsaldo : der Vormonat des Monats `ab` — die Kette steigt nicht
 //     tiefer. Ein von Hand gesetzter Vormonat (state:nachweis) geht vor.
 //   · Ober-/Untergrenze : nur ein MERKMAL am Saldo (keine Kappung — offene
@@ -42,9 +45,11 @@
 //  Bank : src/modules/lohn/__tests__/k1-azk-einstellungen.test.js
 // ============================================================
 
+import * as LOHN from "../../lib/lohn.js";   // Namensraum : `referenzStundenVon` kommt mit feat/lohn-zuschlaege-selbst (tagesreferenzAm)
+
 export const AZK_EINSTELLUNGEN_KEY = "state:azkeinstellungen";
 export const ZIEL_STANDARD = "standard";
-export const TAGESREFERENZ_STANDARD = 8;
+export const TAGESREFERENZ_STANDARD = LOHN.UEZ_REFERENZ_STANDARD || 8;   // derselbe Standard wie die ÜZ-Regel
 export const ARBEITSTAGE_STANDARD = 5;
 
 const MONAT_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -60,7 +65,6 @@ const zahl = (x) => {
 export const AZK_FELDER = Object.freeze({
   lohnArt: { label: "Grundlohn", art: "wahl", werte: ["stunde", "monat"] },
   monatslohn: { label: "Monatslohn (€)", art: "zahl", min: 0.01, max: 100000 },
-  tagesreferenz: { label: "Tagesreferenz (h)", art: "zahl", min: 0.5, max: 24 },
   arbeitstage: { label: "Arbeitstage je Woche", art: "ganz", min: 1, max: 7 },
   wochenstunden: { label: "Wochenstunden (h)", art: "zahl", min: 1, max: 168 },
   startSaldo: { label: "AZK-Startsaldo (h)", art: "zahl", min: -9999, max: 9999, nurMa: true },
@@ -101,8 +105,25 @@ export function azkEinstellungenFuer(alle, { maId, bereich } = {}) {
     .filter((e) => e && (e.ziel === ZIEL_STANDARD || (maId != null && String(e.ziel) === String(maId))));
 }
 
-/** Die im Monat geltenden Werte eines MA : `{ werte: {feld: wert}, quelle: {feld: {ziel, ab}} }`. */
-export function azkEinstellungAm(liste, monat, maId = null) {
+/** Die Tagesreferenz (h/Tag) im Monat : die der ÜZ-Regel (`typ: "ueberstunden"`, `referenzStunden`) in Kraft am
+ *  ersten Tag des Monats — dieselbe Auswahl wie die Lohnberechnung (zuschlagAusserKraftAm, regelStichtag), gelesen
+ *  mit `referenzStundenVon` (feat/lohn-zuschlaege-selbst). Ohne ÜZ-Regel, oder solange jener Zweig nicht im Socle
+ *  ist : 8 h, der Standard beider Seiten. Rend `{ stunden, ab }` (`ab` : « gültig ab » der Regel, "" = seit jeher, null = Standard). */
+export function tagesreferenzAm(sd, monat) {
+  const von = LOHN.referenzStundenVon;
+  const regeln = sd && sd.zuschlaege && Array.isArray(sd.zuschlaege.regeln) ? sd.zuschlaege.regeln : [];
+  if (typeof von !== "function" || !monatOk(monat)) return { stunden: TAGESREFERENZ_STANDARD, ab: null };
+  const typ = LOHN.UEZ_TYP || "ueberstunden";
+  const raus = LOHN.zuschlagAusserKraftAm(regeln, LOHN.regelStichtag(monat));
+  const inKraft = regeln.map((r, i) => ({ r, i })).filter(({ r, i }) => r && r.typ === typ && r.aktiv && !raus.has(i))
+    .sort((a, b) => LOHN.gueltigAbVon(a.r).localeCompare(LOHN.gueltigAbVon(b.r)));
+  const r = inKraft.length ? inKraft[inKraft.length - 1].r : null;
+  return r ? { stunden: von(r), ab: LOHN.gueltigAbVon(r) } : { stunden: TAGESREFERENZ_STANDARD, ab: null };
+}
+
+/** Die im Monat geltenden Werte eines MA : `{ werte: {feld: wert}, quelle: {feld: {ziel, ab}}, tagesreferenz, sollMonat }`.
+ *  `sd` : für die Tagesreferenz der ÜZ-Regel (ohne `sd` : 8 h). */
+export function azkEinstellungAm(liste, monat, maId = null, sd = null) {
   const aktiv = aktivBis(liste, monat);
   const werte = {}, quelle = {};
   for (const feld of Object.keys(AZK_FELDER)) {
@@ -114,14 +135,14 @@ export function azkEinstellungAm(liste, monat, maId = null) {
       if (letzte && letzte.werte[feld] != null) { werte[feld] = letzte.werte[feld]; quelle[feld] = { ziel: ziel === ZIEL_STANDARD ? "standard" : "ma", ab: letzte.ab }; break; }
     }
   }
-  return { werte, quelle, sollMonat: sollMonatAus(werte) };
+  const tagesreferenz = tagesreferenzAm(sd, monat);
+  return { werte, quelle, tagesreferenz, sollMonat: sollMonatAus(werte, tagesreferenz.stunden) };
 }
 
-/** Das Monats-Soll aus Wochenstunden bzw. Tagesreferenz × Arbeitstage ; `null` = keins eingestellt. */
-export function sollMonatAus(werte = {}) {
+/** Das Monats-Soll aus Wochenstunden bzw. Arbeitstage × Tagesreferenz ; `null` = keins eingestellt. */
+export function sollMonatAus(werte = {}, tagesreferenz = TAGESREFERENZ_STANDARD) {
   const w = +werte.wochenstunden > 0 ? +werte.wochenstunden
-    : (werte.tagesreferenz != null || werte.arbeitstage != null)
-      ? (+werte.tagesreferenz || TAGESREFERENZ_STANDARD) * (+werte.arbeitstage || ARBEITSTAGE_STANDARD)
+    : werte.arbeitstage != null ? (+tagesreferenz || TAGESREFERENZ_STANDARD) * (+werte.arbeitstage || ARBEITSTAGE_STANDARD)
       : null;
   return w == null ? null : R2((w * 52) / 12);
 }
