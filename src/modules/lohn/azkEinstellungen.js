@@ -11,7 +11,8 @@
 //   · « gültig ab » in einem GESCHLOSSENEN Monat, oder vor einem, wird
 //     verweigert : ein abgeschlossener Monat rechnet weiter wie abgerechnet ;
 //   · jede Schreibung steht im Verlauf ; der MA, dessen Konto sich bewegt,
-//     erfährt es über die Glocke.
+//     erfährt es über die Glocke (Setzen und Rücknahme) ; ein Doppelklick
+//     legt keine zweite Zeile an (Garde des Inhalts, wie azk.js).
 // ============================================================
 import { seriellesRepository, sGet, sSet } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
@@ -121,6 +122,13 @@ const _roh = {
         ref: { ziel: alt.ziel, ab: alt.ab }, vorher: werteText(alt.werte || {}), nachher: marke.grund, grund: marke.grund,
         details: { ziel: alt.ziel, ab: alt.ab, werte: alt.werte || {} } });
     } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    if (alt.ziel !== ZIEL_STANDARD) {   // wie azk.js : der MA, dessen Konto sich bewegt, erfährt auch die Rücknahme
+      try {
+        await notificationsRepository.sende({ an: "ma:" + alt.ziel, typ: "azk_einstellung", prioritaet: "info",
+          id: `azk-einstellung-zurueck:${alt.id}`, titel: tt("AZK-Einstellung zurückgenommen"),
+          text: `${tt("ab")} ${alt.ab}: ${werteText(alt.werte || {})} — ${marke.grund}`, ziel: { tab: "stunden" } });
+      } catch { /* la cloche ne défait pas une écriture déjà vraie */ }
+    }
     return { id: alt.id, zurueckgenommen: marke };
   },
 };

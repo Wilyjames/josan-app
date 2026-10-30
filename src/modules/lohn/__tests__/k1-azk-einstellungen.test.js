@@ -27,8 +27,9 @@ import { azkEinstellungenFuer, azkEinstellungAm, tagesreferenzAm, ZIEL_STANDARD 
 
 vi.mock("../../notifications/repository.js", async (orig) => {
   const echt = await orig();
-  return { ...echt, notificationsRepository: { ...echt.notificationsRepository, sende: async (n) => n, zurueckziehen: async () => {} } };
+  return { ...echt, notificationsRepository: { ...echt.notificationsRepository, sende: async (n) => { GLOCKEN.push(n); return n; }, zurueckziehen: async () => {} } };
 });
+const GLOCKEN = [];   // die Glocken, die die Porte läutet (die Fabrik oben liest sie erst beim Aufruf)
 const { azkEinstellungenRepository, EIN_GRUND_FEHLT, EIN_GRENZEN } = await import("../azkEinstellungen.js");
 
 const NAME = "P-K1-AZK", MA_ID = "m-k1-azk";
@@ -116,7 +117,7 @@ describe("K1-AZK · die Regel in Nachweis und Kette", () => {
 });
 
 describe("K1-AZK · die Porte", () => {
-  beforeEach(() => { setDemo(true); setGlobalDemo(false); for (const k of Object.keys(MEM)) delete MEM[k]; setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
+  beforeEach(() => { GLOCKEN.length = 0; setDemo(true); setGlobalDemo(false); for (const k of Object.keys(MEM)) delete MEM[k]; setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
   afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
   const lohnbuero = () => setVerlaufAkteur({ person: "Lora Lohn", drole: "lohn" });
   const setzen = (x = {}) => azkEinstellungenRepository.setzen({ ziel: MA_ID, name: NAME, ab: "2026-11", werte: { wochenstunden: 38.5 }, akteur: "Lora Lohn", ...x });
@@ -139,6 +140,7 @@ describe("K1-AZK · die Porte", () => {
     expect(alle).toHaveLength(2);
     expect(alle[0].zurueckgenommen).toMatchObject({ grund: "Tippfehler" });
     expect(alle[0].werte).toEqual({ wochenstunden: 38.5 });
+    expect(GLOCKEN.filter((g) => g.an === "ma:" + MA_ID).map((g) => g.titel)).toEqual(["AZK-Einstellung", "AZK-Einstellung", "AZK-Einstellung zurückgenommen"]);
     const aktionen = (await verlaufListe()).map((v) => v.aktion);
     expect(aktionen).toEqual(expect.arrayContaining(["azk_einstellung_gesetzt", "azk_einstellung_zurueckgenommen"]));
   });
