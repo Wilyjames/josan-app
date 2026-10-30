@@ -40,12 +40,26 @@ beforeAll(async () => {
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
 
+  // LES DROITS PAR DÉFAUT DE SUPABASE, que `supabaseTischrechte` ne pose pas et
+  // qu'aucune migration ne porte : en vrai, Supabase les règle pour `anon` et
+  // `authenticated`, et c'est POUR ÇA qu'une table créée après coup leur donne
+  // quelque chose. PGlite part avec `pg_default_acl` vide, donc sans cette
+  // ligne le banc ne pourrait pas voir la part durable du verrou (mesuré : la
+  // mutation « alter default privileges retiré » survivait). On simule donc la
+  // condition de production, puis on vérifie que le verrou la referme.
+  await db.exec("alter default privileges in schema public grant select, insert, update, delete on tables to anon;");
+
   vorher.anonUsage = await hatSchemaUsage("anon");
   vorher.anonTabellen = await tabellenRechte("anon");
   vorher.anonFunktionen = await funktionsRechte("anon");
   vorher.authUsage = await hatSchemaUsage("authenticated");
   vorher.authTabellen = await tabellenRechte("authenticated");
   vorher.serviceUsage = await hatSchemaUsage("service_role");
+
+  // AVANT : une table créée maintenant donne déjà quelque chose à anon.
+  await db.exec("create table public.c15_probe_vorher (id int primary key);");
+  vorher.neueTabelleAnon = (await q(`select count(*)::int n from information_schema.role_table_grants
+      where grantee = 'anon' and table_schema = 'public' and table_name = 'c15_probe_vorher'`))[0].n;
 
   await spielen(db, NEU);
 });
@@ -69,7 +83,11 @@ describe("C15 · die anonyme Tür", () => {
     expect(await funktionsRechte("anon")).toBe(0);
   });
 
-  it("④ APRÈS : une table créée APRÈS COUP ne donne rien à anon", async () => {
+  it("④ AVANT une table neuve donnait des droits à anon, APRÈS plus rien", async () => {
+    // Le trou durable, mesuré : avec les droits par défaut de Supabase, une
+    // table créée après coup donnait 4 droits à anon.
+    expect(vorher.neueTabelleAnon, "avant le verrou, une table neuve donnait quelque chose")
+      .toBeGreaterThan(0);
     await db.exec("create table public.c15_probe_morgen (id int primary key);");
     const g = await q(`select count(*)::int n from information_schema.role_table_grants
                          where grantee = 'anon' and table_schema = 'public' and table_name = 'c15_probe_morgen'`);
