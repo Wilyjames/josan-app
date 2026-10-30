@@ -99,6 +99,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
 
     return {
       laedt: q.isLoading,
+      fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : ohne LN-Stand ist kein Status bekannt
       eintraege,
       bilanz: lnBilanz(eintraege),
       // Wortlaut 24.07 : accès dès qu'on répond d'AU MOINS UN LN — une équipe
@@ -106,7 +107,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
       eligible: istLnPflichtig(data, name),
       einreichen, entfernen, refresh,
     };
-  }, [q.isLoading, eintraege, data, name]);
+  }, [q.isLoading, q.isError, q.refetch, eintraege, data, name]);
 }
 
 // ============================================================
@@ -133,16 +134,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
   const verlaufQ = useQuery({ queryKey: ["eventlog", "ln"], queryFn: () => lnManagementRepository.verlaufListe("ln") });
   const fuelreqQ = useQuery({ queryKey: ["ln", "fuelreq"], queryFn: () => sGet(FUELREQ_KEY, null) });
   // Sidecar d'audit du rapprochement Rechnung (state:rechnungzuordnung).
-  const zuordnungQ = useQuery({ queryKey: RECHNUNG_QK, queryFn: () => rechnungRepository.list() });
+  const zuordnungQ = useQuery({ meta: { lesefehler: "Rechnungszuordnung" }, queryKey: RECHNUNG_QK, queryFn: () => rechnungRepository.list() });
   // Sidecar Tankbeleg → Baustellenkasten (+ note) — state:tankbelegzuordnung.
-  const tbZuordnungQ = useQuery({ queryKey: TANKBELEG_ZUORDNUNG_QK, queryFn: () => lnManagementRepository.tankbelegZuordnungList() });
+  const tbZuordnungQ = useQuery({ meta: { lesefehler: "Tankbeleg-Zuordnung" }, queryKey: TANKBELEG_ZUORDNUNG_QK, queryFn: () => lnManagementRepository.tankbelegZuordnungList() });
   // Réclamations de LN en cours (Wortlaut 24.07 : une Anfrage, pas un message).
-  const anfragenQ = useQuery({ queryKey: LNANFRAGE_QK, queryFn: () => lnAnfrageRepository.list() });
+  const anfragenQ = useQuery({ meta: { lesefehler: "LN-Anfragen" }, queryKey: LNANFRAGE_QK, queryFn: () => lnAnfrageRepository.list() });
   // n°279 : les recettes SAISIES A LA MAIN (state:finanzen). MÊME queryKey que
   // le Baustellen-Postfach — un seul cache, donc les deux écrans ne peuvent pas
   // diverger, et l'invalidation de `["fin"]` après une saisie les rafraîchit
   // tous les deux.
-  const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null) });
+  const finQ = useQuery({ meta: { lesefehler: "Finanzen" }, queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null) });
 
   // 516 : les Leistungsnachweise DÉRIVÉS du plan (507) vivent dans la
   // Dokumentenablage ; la liste et les boxes les lisent, sous la MÊME clé de
@@ -1288,6 +1289,9 @@ export function useLnManagement(data, week, wi, opts = {}) {
       tankbelegZuordnungFreigeben, tankbelegZuordnungVerwerfen,
       verlauf: verlaufQ.data || [],
       laedt: verlaufQ.isLoading,
+      // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste — die Ansicht sagt « nicht geladen » + « Erneut laden ».
+      fehler: { dok: !!dokQ.isError, tank: !!fuelreqQ.isError, verlauf: !!verlaufQ.isError },
+      erneut: { dok: () => dokQ.refetch(), tank: () => fuelreqQ.refetch(), verlauf: () => verlaufQ.refetch() },
       akzeptieren, akzeptanzZurueck, entkoppeln, ablehnen, neuZuordnen, alsErhalten, reSetzen,
       sakraAnschreiben, anmahnen, dateiLoeschen, dateiWiederherstellen, tankbelegDateiLoeschen,
       // Rechnung
@@ -1303,7 +1307,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // `alleWochenListe` (S154-4) : la liste de TOUTES les semaines, que le
     // panneau du §8.1 lit pour le Mehrerlöspotenzial.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, alleWochenListe, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]);
+  }, [liste, alleWochenListe, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data, dokQ.isError, fuelreqQ.isError, verlaufQ.isError]);
 }
 
 // ============================================================
@@ -1368,6 +1372,7 @@ export function useSakraKanal(data, mich = {}) {
     };
     return {
       laedt: storeQ.isLoading,
+      fehler: !!storeQ.isError, erneut: () => storeQ.refetch(),   // K1-FEHLERTEXTE-2 (G6)
       mitglieder,
       nachrichten,
       gepinnt,
@@ -1377,5 +1382,5 @@ export function useSakraKanal(data, mich = {}) {
       senden, pinnen, alsGelesen,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mitglieder, nachrichten, gepinnt, bilanz, michId, darfPinnen, storeQ.isLoading]);
+  }, [mitglieder, nachrichten, gepinnt, bilanz, michId, darfPinnen, storeQ.isLoading, storeQ.isError]);
 }

@@ -9,7 +9,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeerOderFehler } from "../../../components/LeseFehler.jsx";
 import { berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { nachrichtZiele } from "../kanal.js";
@@ -182,7 +182,7 @@ export default function SakraKanal({ data, mich, toast }) {
                         <div>{m.text}</div>
                       </div>);
                   })
-                : <div className="empty">{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</div>}
+                : <LeerOderFehler fehler={kanal.fehler} onErneut={kanal.erneut}>{tt("Noch keine Nachrichten — starte die Unterhaltung mit den Sakras und BÜPs.")}</LeerOderFehler>}
               <div ref={endRef} />
             </div>
             <div className="kanal-compose no-print">

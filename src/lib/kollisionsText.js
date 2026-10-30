@@ -108,7 +108,7 @@ const FESTE_SCHLUESSEL = {
   if (Object.prototype.hasOwnProperty.call(FESTE_SCHLUESSEL, roh)) {
     return { text: tt(FESTE_SCHLUESSEL[roh]), roh };
   }
-  const woche = /^plan:week:(.+)$/.exec(roh);
+  const woche = /^plan:week:(.+)$/.exec(roh); const abfrage = /^abfrage:(.+)$/.exec(roh); if (abfrage) return { text: tt(abfrage[1]), roh };   // K1-FEHLERTEXTE-2 : eine gefallene Abfrage (data/queryClient.js) heißt, wie sie sich nennt
   if (woche) return { text: `${tt("Wochenplan")} ${woche[1]}`, roh };
   if (/^file:/.test(roh)) return { text: tt("Datei"), roh };
   if (/^foto:/.test(roh)) return { text: tt("Foto"), roh };

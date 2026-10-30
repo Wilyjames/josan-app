@@ -264,7 +264,7 @@ export default function LnManagementView(props) {
   });
   // 04.09.2026 — corriger une décision de Klärung déjà close (fil ciblé).
   const [korrKlaer, setKorrKlaer] = useState(null);
-  const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
+  const klaerQ = useQuery({ meta: { lesefehler: "Klärungen" }, queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
   const alleKlaerungen = klaerQ.data || [];
   // 30.09.2026 · P5 (clause 237) — LE REGISTRE DES DOSSIERS, POUR L'ONGLET
   // LNW. Mêmes clés et même couture que l'hôte des panneaux de la phase C :
@@ -273,9 +273,9 @@ export default function LnManagementView(props) {
   // pas qu'il n'y a pas de dossier.
   const lnDossiers = useLnDossiers(data && data.weeks);
   const zurueck = lnDossiers.lesung ? zurueckgemeldetOffen(lnDossiers.lesung.dossiers) : null;
-  const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
-  const diensteQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
-  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
+  const aktenQ = useQuery({ meta: { lesefehler: "Akten" }, queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
+  const diensteQ = useQuery({ meta: { lesefehler: "Akten-Zähler" }, queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
+  const projekteQ = useQuery({ meta: { lesefehler: "Projekte" }, queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
   const [schreibTxt, setSchreibTxt] = useState("");
   // P4-Korr : panneau « Manuell zuordnen » d'une Baustellenbox (édition période).
   const [zeitraumZiel, setZeitraumZiel] = useState(null); // box.key ciblée
@@ -1467,7 +1467,7 @@ export default function LnManagementView(props) {
                   <span className="grow fns">✍ {tt((LN_STATUS_META[e.lnStatus] || {}).label || "")} · {tt("Version")} {e.dokument.version}
                     {e.dokument.offen ? ` · ${tt("Noch zu ergänzen")}: ${e.dokument.offen}` : ""}</span>
                 </div>))
-              : <div className="empty">{tt("Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.")}</div>;
+              : <LeerOderFehler fehler={mgmt.fehler.dok} onErneut={mgmt.erneut.dok}>{tt("Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.")}</LeerOderFehler>;
           })()}
 
           {/* ============================================================
@@ -1504,7 +1504,7 @@ export default function LnManagementView(props) {
                   onClick={() => ansicht.oeffnen(b.dateiId, tt("Tankbeleg"))}>👁 {tt("öffnen")}</button>
                 <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}>🗑 {tt("löschen")}</button>
               </div>))
-            : <div className="empty">{tt("Keine Tankbelege mit Datei.")}</div>}
+            : <LeerOderFehler fehler={mgmt.fehler.tank} onErneut={mgmt.erneut.tank}>{tt("Keine Tankbelege mit Datei.")}</LeerOderFehler>}
         </Sec>}
 
       {/* ---------- Verlauf « qui a fait quoi » ---------- */}
@@ -1548,7 +1548,7 @@ export default function LnManagementView(props) {
                     <span className="fns">{v.akteur} · {v.ts ? new Date(v.ts).toLocaleString(activeLocale()) : ""}</span>
                   </div>);
               })}</div>
-            : <div className="empty">{tt("Noch keine Aktionen protokolliert.")}</div>}
+            : <LeerOderFehler fehler={mgmt.fehler.verlauf} onErneut={mgmt.erneut.verlauf}>{tt("Noch keine Aktionen protokolliert.")}</LeerOderFehler>}
         </Sec>}
 
       {/* ---------- E3 · LE DOSSIER DE LN (update 11) ----------

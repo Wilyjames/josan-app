@@ -64,7 +64,7 @@ import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useMem
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { darfSchreiben } from "../../../lib/roles.js";
-import { tt, ttSatz } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
 // agenten-datumfeld) — l'ouvrier lirait « tt.mm.jjjj » ; DatumFeld garde la
@@ -521,6 +521,9 @@ export default function UnterkunftEntscheidung({
           {tt("Je Mitarbeiter und geplanter Einsatz: Bedarf, Wirtschaftlichkeit und Dringlichkeit mit Formel. Es wird nichts gebucht.")}
         </span>
       </div>
+      {/* K1-FEHLERTEXTE-2 (G6) : ohne Entscheidungen oder Regeln schweigt die Seite sonst — ein Lesefehler sagt sich. */}
+      {(qE.isError || qP.isError) &&
+        <LeseFehlerHinweis fehler onErneut={() => Promise.all([qE.isError && qE.refetch(), qP.isError && qP.refetch()])} />}
 
       {/* ============================================================
           WORTLAUT 322 — CE QUE LA PRÜFUNG AUTOMATIQUE A FAIT, ET CE QU'ELLE A

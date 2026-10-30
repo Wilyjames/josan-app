@@ -3,9 +3,38 @@
 //  Inoffensif tant qu'aucun composant n'utilise useQuery :
 //  le Provider est monté dans main.jsx, rien d'autre ne change.
 // ============================================================
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, QueryCache } from "@tanstack/react-query";
+import { leseFehlerMelden, leseFehlerFrei, leseFehlerAbfrageSetzen, leseFehlerAbfragenVergessen, ABFRAGE_PRAEFIX } from "../lib/leseFehler.js";
+
+// ============================================================
+//  30.10.2026 · K1-FEHLERTEXTE-2 (Audit G6, 37-2) — EINE GEFALLENE ABFRAGE
+//  IST KEINE LEERE ANZEIGE.
+//  Eine Abfrage, die nur Hilfsdaten lädt (Zähler, Regeln, Zuordnungen …) und
+//  keinen eigenen leeren Zustand hat, trägt `meta.lesefehler` (ein deutscher
+//  Name). Fällt sie (nach den Wiederholungen), meldet der Cache sie in den
+//  Lesefehler-Kanal (`abfrage:<Name>`) — das Band « Quelle fehlt » nennt sie ;
+//  eine gelungene Lesung (oder das Verschwinden der letzten Abfrage dieses
+//  Namens) löscht den Eintrag. « Erneut laden » holt diese Abfragen neu.
+//  Listen zeigen ihren Fehler selbst (`q.isError` → « Konnte nicht geladen
+//  werden » + « Erneut laden »). Bank : __tests__/k1/k1-usequery-fehlerzustand.
+// ============================================================
+const kanalName = (query) => {
+  const n = query && query.meta && query.meta.lesefehler;
+  return typeof n === "string" && n ? ABFRAGE_PRAEFIX + n : null;
+};
+const gleicheGefallen = (cache, name) => cache.getAll().some((q) => kanalName(q) === name && q.state.status === "error");
+const abfrageCache = new QueryCache({
+  onError: (error, query) => { const n = kanalName(query); if (n) leseFehlerMelden(n, error); },
+  onSuccess: (_data, query) => { const n = kanalName(query); if (n && !gleicheGefallen(abfrageCache, n)) leseFehlerFrei(n); },
+});
+abfrageCache.subscribe((ev) => {
+  if (!ev || ev.type !== "removed") return;
+  const n = kanalName(ev.query);
+  if (n && !gleicheGefallen(abfrageCache, n)) leseFehlerFrei(n);
+});
 
 export const queryClient = new QueryClient({
+  queryCache: abfrageCache,
   defaultOptions: {
     queries: {
       // Les invalidations viennent du broadcast ciblé (src/data/broadcast.js),
@@ -44,6 +73,7 @@ export function cacheIdentitaet(neu, client = queryClient) {
   if (vorher === undefined && client.getQueryCache().getAll().length === 0) return false;
   client.cancelQueries().catch(() => {});
   client.clear();
+  leseFehlerAbfragenVergessen();   // K1-FEHLERTEXTE-2 : die gefallenen Abfragen gehörten der alten Identität
   return true;
 }
 // Pour les bancs : repartir d'une page neuve.
@@ -67,5 +97,12 @@ export function cacheQuelle(karte, client = queryClient) {
   if (vorher === undefined || vorher === neu) return false;
   client.cancelQueries().catch(() => {});
   client.clear();
+  leseFehlerAbfragenVergessen();   // K1-FEHLERTEXTE-2 : wie bei cacheIdentitaet
   return true;
 }
+
+// K1-FEHLERTEXTE-2 : « Erneut laden » für `abfrage:<Name>` — die Abfragen dieses Namens neu holen.
+leseFehlerAbfrageSetzen((namen) => {
+  const ziel = new Set(namen);
+  return queryClient.refetchQueries({ predicate: (q) => ziel.has(kanalName(q)) });
+});

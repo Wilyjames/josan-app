@@ -29,7 +29,7 @@
 import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { clean } from "../../../lib/format.js";
 // `dateLabel` est LE formateur de date de la maison, et il vit dans dates.js :
 // l'importer depuis format.js passait sous vitest (export absent lu comme
@@ -424,6 +424,10 @@ export default function LnwTab({
         <li>{tt("Vorbereitung anlegen und prüfen")}</li>
         <li>{tt("Zur Unterschrift senden")}</li>
       </ol>
+
+      {dokQ.isError &&
+        <LeseFehlerHinweis fehler onErneut={() => dokQ.refetch()}
+          text={tt("Die Dokumente konnten nicht geladen werden — vorhandene Vorbereitungen fehlen hier vielleicht.")} />}
 
       {!gewaehlt && (
         <div className="empty" data-anker="lnw.leer">

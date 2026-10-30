@@ -93,9 +93,9 @@ export function postfachRechnen({
 export function useLnPostfachQuellen({ weeks = null, lnState = null, aktiv = true } = {}) {
   // R3.4 · 28.10.2026 (perf boot) : les TÊTES des fiches (koepfe.js) — ce que
   // ces sources lisent, sans le contenu (r34-ln-menue-koepfe).
-  const dokQ = useQuery({ queryKey: DOKUMENTE_KOEPFE_QK, queryFn: () => dokumenteKoepfe(), enabled: aktiv });
-  const standQ = useQuery({ queryKey: LN_POSTFACH_STAND_QK, queryFn: () => lnPostfachRepository.stand(), enabled: aktiv });
-  const zeigerQ = useQuery({ queryKey: LN_ZEIGER_QK, queryFn: () => registerRepository.zeiger(), enabled: aktiv });
+  const dokQ = useQuery({ meta: { lesefehler: "Dokument-Köpfe" }, queryKey: DOKUMENTE_KOEPFE_QK, queryFn: () => dokumenteKoepfe(), enabled: aktiv });
+  const standQ = useQuery({ meta: { lesefehler: "LN-Postfach-Stand" }, queryKey: LN_POSTFACH_STAND_QK, queryFn: () => lnPostfachRepository.stand(), enabled: aktiv });
+  const zeigerQ = useQuery({ meta: { lesefehler: "LN-Register-Zeiger" }, queryKey: LN_ZEIGER_QK, queryFn: () => registerRepository.zeiger(), enabled: aktiv });
   return useMemo(() => {
     const leer = {
       lnScanOhneZuordnung: undefined, lnFreigabeOhneEmpfaenger: undefined,
@@ -131,7 +131,7 @@ export function useLnPostfachQuellen({ weeks = null, lnState = null, aktiv = tru
 export function useLnMenueQuellen({ week = null, lnState = null, aktiv = true } = {}) {
   const wochen = useMemo(() => (week ? [week] : null), [week]);
   const postfach = useLnPostfachQuellen({ weeks: wochen, lnState, aktiv });
-  const dokQ = useQuery({ queryKey: DOKUMENTE_KOEPFE_QK, queryFn: () => dokumenteKoepfe(), enabled: aktiv });
+  const dokQ = useQuery({ meta: { lesefehler: "Dokument-Köpfe" }, queryKey: DOKUMENTE_KOEPFE_QK, queryFn: () => dokumenteKoepfe(), enabled: aktiv });
   return useMemo(() => (aktiv ? lnMenueQuellen({
     postfach, dokumente: dokQ.data, lnState, schwelle: LN_ESKALATION_SCHWELLE,
   }) : {}), [aktiv, postfach, dokQ.data, lnState]);

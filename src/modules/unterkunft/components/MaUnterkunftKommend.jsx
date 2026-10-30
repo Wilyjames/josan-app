@@ -10,7 +10,7 @@
 //  gagne que le montage, posé sur des lignes existantes. Aucun montant.
 // ============================================================
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../repository.js";
 import { maUnterkunftAm, kommendeAufenthalte } from "../logic.js";
 
@@ -31,6 +31,7 @@ export function SchichtUnterkunftAnzeige({ unterkuenfte = [], maId = "", name = 
 
 export function SchichtUnterkunft(props) {
   const q = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: lies });
+  if (q.isError) return <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Unterkunft konnte nicht geladen werden.")} />;   // K1-FEHLERTEXTE-2 (G6)
   return <SchichtUnterkunftAnzeige unterkuenfte={q.data || []} {...props} />;
 }
 
@@ -55,6 +56,7 @@ export function MaUnterkunftKommendListe({ unterkuenfte = [], maId = "", name = 
 
 export function MaUnterkunftKommend(props) {
   const q = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: lies });
+  if (q.isError) return <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Kommende Unterkünfte konnten nicht geladen werden.")} />;   // K1-FEHLERTEXTE-2 (G6)
   return <MaUnterkunftKommendListe unterkuenfte={q.data || []} {...props} />;
 }
 

@@ -11,7 +11,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK } from "../repository.js"; import { planFreigaben, sucheSichtbarFuer } from "../planFreigabe.js"; import { ortDesDossiers } from "../planFreigabe.js"; import { mitElBerechtigung } from "../elPrime.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js";
@@ -83,7 +83,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"], queryFn: () => unterkunftZuordnungRepository.liste() });
   const qV = useQuery({ queryKey: ["unterkunft", "vertraege"], queryFn: () => unterkunftVertragRepository.liste() });
   const qZa = useQuery({ queryKey: ["unterkunft", "zahlungen"], queryFn: () => unterkunftZahlungRepository.liste() });
-  const qR = useQuery({ queryKey: ["unterkunft", "regeln"], queryFn: () => unterkunftRegelnRepository.lesen() }); const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() }); const qEl = useQuery({ queryKey: UK_EL_MARKE_QK, queryFn: () => unterkunftElMarkeRepository.liste() });
+  const qR = useQuery({ queryKey: ["unterkunft", "regeln"], queryFn: () => unterkunftRegelnRepository.lesen() }); const qEnt = useQuery({ meta: { lesefehler: "Unterkunft-Entscheidungen" }, queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() }); const qEl = useQuery({ meta: { lesefehler: "Unterkunft-EL-Marken" }, queryKey: UK_EL_MARKE_QK, queryFn: () => unterkunftElMarkeRepository.liste() });
   const unterkuenfte = useMemo(() => qU.data || [], [qU.data]);
   const zuordnungen = useMemo(() => qZ.data || [], [qZ.data]);
   const vertraege = useMemo(() => qV.data || [], [qV.data]);
@@ -91,9 +91,9 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const regeln = qR.data || REGELN_STANDARD;
   // `null` tant que la lecture n'a pas abouti : « pas encore lu » n'est pas
   // « aucun Tank », et la ligne Tankgeld le dira au lieu d'afficher un vide.
-  const qK = useQuery({ queryKey: ["kraftstoff", "leitstand"], queryFn: () => kraftstoffRepository.leitstand() });
+  const qK = useQuery({ meta: { lesefehler: "Tank-Leitstand" }, queryKey: ["kraftstoff", "leitstand"], queryFn: () => kraftstoffRepository.leitstand() });
   const tankAnfragen = qK.isSuccess && qK.data && Array.isArray(qK.data.anfragen) ? qK.data.anfragen : null;
-  const qD = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen() });
+  const qD = useQuery({ meta: { lesefehler: "Distanzen" }, queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen() });
   const distanzMatrix = qD.data || null;
   // 01.10.2026 — LES VOITURES DU COVOITURAGE (concept §8 : « carburant par
   // véhicule et trajet, hébergement selon les personnes »). Les MÊMES clés que
@@ -101,15 +101,15 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // conduit ». `null` tant que la lecture n'a pas abouti : sans elle on ne
   // conclut pas qu'un homme conduit lui-même, et `rolleAufTagen` rend alors
   // `gemessen: false`.
-  const qFG = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"],
+  const qFG = useQuery({ meta: { lesefehler: "Fahrgemeinschaften" }, queryKey: ["fahrgemeinschaft", "bestaetigt"],
     queryFn: () => fahrgemeinschaftenRepository.liste() });
-  const qFGV = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege"],
+  const qFGV = useQuery({ meta: { lesefehler: "Fahrgemeinschaft-Vorschläge" }, queryKey: ["fahrgemeinschaft", "vorschlaege"],
     queryFn: () => fgVorschlagRepository.liste() });
   const fgListe = qFG.isSuccess && Array.isArray(qFG.data) ? qFG.data : null;
   const fgVorschlaege = useMemo(() => (qFGV.data || []), [qFGV.data]);
   // Concept du 30.09, §3 : « Ajouter manuellement un candidat ». Ils vivent
   // dans la clé des décisions, et rejoignent les cas tirés du plan.
-  const qKand = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
+  const qKand = useQuery({ meta: { lesefehler: "Unterkunft-Kandidaten" }, queryKey: ["unterkunft", "entscheidung-kandidaten"],
     queryFn: () => unterkunftEntscheidungRepository.kandidatenListe() });
   const kandidaten = useMemo(() => (qKand.data || []).filter((k) => k && !k.entfernt), [qKand.data]);
 
@@ -124,6 +124,8 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   //   l'ÉMISSION des avis — n°316 — et compte cinq sources différentes.)
   // ============================================================
   const alleGeladen = qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess;
+  // K1-FEHLERTEXTE-2 (G6) : fällt eine der fünf, wartet der Squelette nicht ewig — « Konnte nicht geladen werden » + « Erneut laden ».
+  const hauptGefallen = [qU, qZ, qV, qZa, qR].filter((q) => q.isError);
 
   // §6 — qui est planifié où : l'Einsatzplanung nourrit le calcul du besoin.
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
@@ -301,7 +303,10 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
       </div>
 
-      {!alleGeladen &&
+      {!alleGeladen && hauptGefallen.length > 0 &&
+        <LeseFehlerHinweis fehler={qU.isError || qZ.isError || qV.isError || qZa.isError || qR.isError}
+          onErneut={() => Promise.all(hauptGefallen.map((q) => q.refetch()))} />}
+      {!alleGeladen && !hauptGefallen.length &&
         <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />

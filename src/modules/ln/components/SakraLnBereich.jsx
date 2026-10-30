@@ -7,7 +7,7 @@
 //  neu hochladen ». Notification récapitulative à l'ouverture.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { dateLabel, DAYS_S } from "../../../lib/dates.js";
 // 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
 // pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le clic sur un
@@ -34,7 +34,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 //  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
 //  retirer un Leistungsnachweis au nom du salarié ne se fait pas ici.
 export default function SakraLnBereich({ data, name, me, toast, onSync, onZurueck, nurLesen = false }) {
-  const { laedt, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync });
+  const { laedt, fehler, erneut, eintraege, bilanz, einreichen, entfernen } = useSakraLn(data, name, { onSync });
   const fileRef = useRef();
   const [ziel, setZiel] = useState(null);   // eintrag ciblé par le sélecteur de fichier
   const [busy, setBusy] = useState("");      // key en cours d'upload
@@ -166,6 +166,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
 
       <div className="kf-liste">
         {laedt && <div className="hint">{tt("Wird geladen …")}</div>}
+        {fehler && <LeseFehlerHinweis fehler onErneut={erneut} className="hint" text={tt("Der Stand deiner Leistungsnachweise konnte nicht geladen werden — der angezeigte Status ist vielleicht nicht aktuell.")} />}
         {!laedt && !eintraege.length &&
           <div className="empty">{tt("Für dich als Sakra sind aktuell keine Schichten mit Leistungsnachweis geplant.")}</div>}
 

@@ -173,9 +173,9 @@ export default function LnPostfach({
   const wer = akteurPerson(akteur) || akteurPerson(verlaufAkteur()) || null;
 
   const dokQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js) — postfachRechnen ne lit que la tête
-  const kwQ = useQuery({ queryKey: LN_POSTFACH_QK, queryFn: () => lnPostfachRepository.list() });
-  const standQ = useQuery({ queryKey: LN_POSTFACH_STAND_QK, queryFn: () => lnPostfachRepository.stand() });
-  const zeigerQ = useQuery({ queryKey: LN_ZEIGER_QK, queryFn: () => registerRepository.zeiger() });
+  const kwQ = useQuery({ meta: { lesefehler: "LN-Postfach-Wochen" }, queryKey: LN_POSTFACH_QK, queryFn: () => lnPostfachRepository.list() });
+  const standQ = useQuery({ meta: { lesefehler: "LN-Postfach-Stand" }, queryKey: LN_POSTFACH_STAND_QK, queryFn: () => lnPostfachRepository.stand() });
+  const zeigerQ = useQuery({ meta: { lesefehler: "LN-Register-Zeiger" }, queryKey: LN_ZEIGER_QK, queryFn: () => registerRepository.zeiger() });
   const frisch = () => {
     try { qc.invalidateQueries({ queryKey: DOKUMENTE_QK }); } catch { /* hors React */ }
     try { qc.invalidateQueries({ queryKey: LN_POSTFACH_QK }); } catch { /* hors React */ }

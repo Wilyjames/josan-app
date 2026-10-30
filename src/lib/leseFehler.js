@@ -75,12 +75,29 @@ export function leseFehlerLeserSetzen(fn) { leser = typeof fn === "function" ? f
 export async function leseFehlerErneut(keys, danach) {
   const muster = keys == null ? null : (Array.isArray(keys) ? keys : [keys]).filter((k) => typeof k === "string" && k).map(grund);
   const passt = (fk) => !muster || muster.some((g) => (g.endsWith("*") ? fk.startsWith(g.slice(0, -1)) : fk === g));
-  const ziel = leseFehlerListe().map((f) => f.key).filter(passt);
+  const alle = leseFehlerListe().map((f) => f.key).filter(passt);
+  // K1-FEHLERTEXTE-2 : `abfrage:<Name>` ist kein Speicher-Schlüssel — die Abfragen selbst werden neu geholt.
+  const abfragen = alle.filter(istAbfrage);
+  const ziel = alle.filter((k) => !istAbfrage(k));
+  if (abfrageRelesen && abfragen.length) { try { await abfrageRelesen(abfragen); } catch { /* der Stand bleibt sichtbar */ } }
   if (leser) await Promise.all(ziel.map((k) => Promise.resolve().then(() => leser(k, null)).catch(() => null)));
   if (relesen && ziel.length) { try { await relesen(ziel); } catch { /* der Stand bleibt sichtbar */ } }
   if (typeof danach === "function") { try { await danach(ziel); } catch { /* der Schirm entscheidet */ } }
   return leseFehlerListe().some((f) => passt(f.key));
 }
+
+// ============================================================
+//  K1-FEHLERTEXTE-2 (30.10) — ABFRAGEN IM KANAL. Eine react-query-Abfrage mit
+//  `meta: { lesefehler: "<Name>" }` meldet sich hier als `abfrage:<Name>`
+//  (data/queryClient.js). Das Band nennt sie beim Namen (kollisionsText.js).
+// ============================================================
+export const ABFRAGE_PRAEFIX = "abfrage:";
+const istAbfrage = (k) => k.startsWith(ABFRAGE_PRAEFIX);
+let abfrageRelesen = null;
+/** `data/queryClient.js` setzt hier das Neuholen der Abfragen ein (kein Importkreis). */
+export function leseFehlerAbfrageSetzen(fn) { abfrageRelesen = typeof fn === "function" ? fn : null; }
+/** Ein Wechsel der Identität oder Quelle leert den Cache : seine gefallenen Abfragen gelten nicht mehr. */
+export function leseFehlerAbfragenVergessen() { for (const k of [...FEHLER.keys()]) if (istAbfrage(k)) leseFehlerFrei(k); }
 
 /** Nur für Bänke. */
 export function _leseFehlerVergessen() {

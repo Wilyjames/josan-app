@@ -75,28 +75,28 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   // LES CLÉS SONT CELLES DU MODULE, à la lettre : React Query ne refait donc
   // aucune requête quand l'écran est ouvert en même temps, et le veilleur ne
   // fabrique pas une seconde lecture du même magasin.
-  const qU = useQuery({ queryKey: UNTERKUNFT_QK,
+  const qU = useQuery({ meta: { lesefehler: "Unterkünfte" }, queryKey: UNTERKUNFT_QK,
     queryFn: () => unterkunftRepository.liste(), enabled: !!aktiv });
-  const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"],
+  const qZ = useQuery({ meta: { lesefehler: "Unterkunft-Zuordnungen" }, queryKey: ["unterkunft", "zuordnungen"],
     queryFn: () => unterkunftZuordnungRepository.liste(), enabled: !!aktiv });
-  const qK = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
+  const qK = useQuery({ meta: { lesefehler: "Unterkunft-Kandidaten" }, queryKey: ["unterkunft", "entscheidung-kandidaten"],
     queryFn: () => unterkunftEntscheidungRepository.kandidatenListe(), enabled: !!aktiv });
-  const qR = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
+  const qR = useQuery({ meta: { lesefehler: "Unterkunft-Entscheidungsregeln" }, queryKey: ["unterkunft", "entscheidung-regeln"],
     queryFn: () => unterkunftEntscheidungRegelnRepository.lesen(), enabled: !!aktiv });
-  const qLt = useQuery({ queryKey: ["kraftstoff", "leitstand"],
+  const qLt = useQuery({ meta: { lesefehler: "Tank-Leitstand" }, queryKey: ["kraftstoff", "leitstand"],
     queryFn: () => kraftstoffRepository.leitstand(), enabled: !!aktiv });
-  const qFg = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"],
+  const qFg = useQuery({ meta: { lesefehler: "Fahrgemeinschaften" }, queryKey: ["fahrgemeinschaft", "bestaetigt"],
     queryFn: () => fahrgemeinschaftenRepository.liste(), enabled: !!aktiv });
-  const qFgV = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege"],
+  const qFgV = useQuery({ meta: { lesefehler: "Fahrgemeinschaft-Vorschläge" }, queryKey: ["fahrgemeinschaft", "vorschlaege"],
     queryFn: () => fgVorschlagRepository.liste(), enabled: !!aktiv });
-  const qD = useQuery({ queryKey: DISTANZ_QK,
+  const qD = useQuery({ meta: { lesefehler: "Distanzen" }, queryKey: DISTANZ_QK,
     queryFn: () => distanzRepository.lesen(), enabled: !!aktiv });
   const verbrauch = useVerbrauchEinstellungen();
   // Lot G du 455 : les deux avis du concept §16 (besoin ouvert, Leerstand) lisent
   // les contrats et les réglages du module, sous les MÊMES clés que l'écran.
-  const qVt = useQuery({ queryKey: ["unterkunft", "vertraege"],
+  const qVt = useQuery({ meta: { lesefehler: "Unterkunft-Verträge" }, queryKey: ["unterkunft", "vertraege"],
     queryFn: () => unterkunftVertragRepository.liste(), enabled: !!aktiv });
-  const qRg = useQuery({ queryKey: ["unterkunft", "regeln"],
+  const qRg = useQuery({ meta: { lesefehler: "Unterkunft-Regeln" }, queryKey: ["unterkunft", "regeln"],
     queryFn: () => unterkunftRegelnRepository.lesen(), enabled: !!aktiv });
 
   const qc = useQueryClient();
@@ -264,7 +264,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   //  du meme magasin. Et RIEN tant qu'elle n'a pas abouti : une liste vide
   //  inventee se lirait « tout est regle » et balaierait les avis de tous.
   // ============================================================
-  const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
+  const qEnt = useQuery({ meta: { lesefehler: "Unterkunft-Entscheidungen" }, queryKey: ["unterkunft", "entscheidungen"],
     queryFn: () => unterkunftEntscheidungRepository.liste(), enabled: !!aktiv });
   useEffect(() => {
     if (!aktiv) return;
