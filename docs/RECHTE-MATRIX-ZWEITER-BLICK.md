@@ -56,7 +56,7 @@ Grundsätze meines Entwurfs:
 | **Materialwirtschaft** (`material`) | **Material, nicht Notation** | **=** `schreiben.material`, Server `material.status`, `material.katalog.write`; **kein** `ansicht.notation`/`schreiben.notation` im Standard, so soll es bleiben | Beispiel des Inhabers ist im Code-Standard bereits erfüllt. Im Prod-Abzug prüfen, dass `ansicht.notation` für `materialwirtschaft` fehlt. |
 | **LN-Management** (`lnb`) | **LN-Freigabe**, LN anfordern, Postfach LN/Rechnung, Ist-Freigabe | **=** `schreiben.ln`, `ln.bearbeiten`, `sonder.ist_freigabe`, `sonder.postfach_ln/_rechnung` · **+ neu** `schreiben.ln_postfach` (Träger) · **+ Vergabe (Entscheid)** `schreiben.dokument_archivieren` (heute nur master, chefin; „Archiv Sackgasse“) | LN-Freigabe ist gedeckt. Das Archivieren des eigenen Fachobjekts fehlt dem Profil, dessen Arbeit es ist. |
 | **Projektmanager** | Projekte, Nachträge einreichen, Checkliste | **=** · **+ neu** `nachtrag.genehmigt_loeschen` (Standard heute = Träger von `nachtrag.write`) · **Option ⚠ − wäre weg** dieses neue Recht für `projektmanager` (G25 „PM löscht genehmigte Nachträge“) | Erst schneiden (kein Verlust), dann entscheidet der Inhaber, ob der PM es behält. |
-| **Qualitätsmanagement** (`qm`) | alles lesen ohne €, schreiben nur QM-Bereiche | **=** Prod-Stand nach Inhaber-Entscheid 27.10 (`20261028030300`) · **+ Code-Standard nachziehen**: `standardMatrix()` kennt `schreiben.akte` für qm nicht, Prod schon (Entscheid ③) · **Frage** `qmcockpit` als Fachschirm (20-K3) · A9: das Pflegen der Sätze fällt mit `lohn.saetze_pflegen` weg, es war nie gewollt | Code-Standard und Prod-Entscheid weichen ab. „Standard“ setzt sonst eines Tages auf den alten Stand zurück. |
+| **Qualitätsmanagement** (`qm`) | alles lesen ohne €, schreiben nur QM-Bereiche | **=** Prod-Stand nach Inhaber-Entscheid 27.10 (`20261028030300`) · ~~+ Code-Standard nachziehen: `schreiben.akte`~~ **Korrektur nach Teil C:** `schreiben.akte` wurde QM mit `20261029144000_r33_qm_ohne_akte.sql` wieder genommen, Code und Prod stimmen hier also überein · **Frage** `qmcockpit` als Fachschirm (20-K3) · A9: das Pflegen der Sätze fällt mit `lohn.saetze_pflegen` weg, es war nie gewollt | Der Code-Standard (68 Menüs) und der Prod-Ist (−14 Menüs am 29.10.) weichen weiter ab. „Standard“ am Schirm würde den alten Stand zurücksetzen. |
 | **Mitarbeiter** | eigene App | **=** `sonder.verdienst_eigen` (ohne Oberfläche, 20-M3) · Schirm: Dispo-Haken für MA ausblenden (20-M2), **kein** Entzug | Die Haken wirken nur auf den Server (`ansicht_rechte`-Kopplung). Ausblenden ist kein Rechte-Entzug. |
 | **Sakra / Bauüberwacher** (kein Profil) | Unterschrift auf dem Gerät des Sakra | **=** bleibt objektbezogen (Sakra je LN/Schicht, `NachweisPanel.jsx:516–562`; Regel `kundenModusPruefen`, `MaDokument.jsx:399`) · kein Profilrecht nötig | Sakra ist eine Funktion je Schicht, der Bauüberwacher ein Externer ohne Konto. Ein Profilrecht würde jedem Mitarbeiter das Unterschreiben-Lassen geben. Wer den Sakra wählt, regelt `nurLesen` des LN-Panels (`NachweisPanel.jsx:173`), also das Schreibrecht des Gastschirms. |
 
@@ -64,6 +64,44 @@ Grundsätze meines Entwurfs:
 
 ---
 
-## Teil C · Vergleich mit dem K4-Vorschlag (`audit/rechte-matrix`, `docs/RECHTE-MATRIX-VORSCHLAG.md`)
+## Teil C · Vergleich mit dem K4-Vorschlag (`audit/rechte-matrix` @ `4c1d83eed`, `docs/RECHTE-MATRIX-VORSCHLAG.md`)
 
-*Wird ergänzt, sobald der K4-Vorschlag auf #43 liegt. Teil B oben ist vorher entstanden (eigener Commit).*
+Teil A und B sind vorher entstanden (Commit `c8545fc95`). Gelesen habe ich K4 erst danach.
+**Übereinstimmung:** beide Ist-Zahlen (Code-Standard, 182 Rechte, 1 054 Zeilen), die 16 Profile, die Beispiele des Inhabers (Material ohne Notation, LN-Freigabe gedeckt, Ziele an alle ohne neues Recht, Unterschrift an der Vorlage-Zone und nicht an `role_permissions`), `sonder.pruefung_aufheben` statt der festen Teamleiter-Regel, der Antrags-Rückfall auf `sonder.antrag_sonstige`, die Option EL `lohn.select` und das neue `schreiben.ln_postfach` mit der Verengung als Entscheid. **Das Einspiel-Verfahren von K4 (Teil 4, je Profil, Sicherung, Rollback aus dem Vorher/Nachher-Vergleich) trage ich ohne Einwand mit.**
+
+### C1 · Abweichungen, die ein „− wäre weg“ verdecken oder betreffen ⚠
+
+| # | Profil | K4 | K3 (zweiter Blick) | Begründung |
+|---|---|---|---|---|
+| C1.1 | **Geschäftsführung** | `lohn.zuschlaege_bearbeiten` mit Standard **`lohn`, `master`** | Standard **`master`, `chefin`, `lohn`** | **⚠ − wäre weg für `chefin`.** Wer `ansicht.loehne` hat, pflegt heute die Zuschläge (`darfLohnsaetze`, `src/lib/lohnsaetze.js:157`, `LOHN_FELDER` :112), und die GF hat das Menü. Sperrt das neue Recht diese Geste, verliert die GF sie. Das verstößt gegen K4s eigene Regel 3 („1:1 an alle, die die Geste heute haben“). Entweder `chefin` säen oder als „− (Entscheid)“ ausweisen. |
+| C1.2 | **Qualitätsmanagement** | QM „=“ (Prod-Ist) | **Geste prüfen** | Nach derselben 1:1-Regel hätte auch QM die Zuschlags-Geste, weil QM in Prod alle Menüs hat (inkl. `ansicht.loehne`), und der Client bietet sie an (Befund A9). Gewollt ist das nach dem Entscheid 27.10 („nur lesend, ohne €“) nicht. Vorschlag: das neue Recht **nicht** an QM säen und das im Vorschlag als bewusste Ausnahme nennen (QM hatte die Geste nie gewollt). Den Schreibweg auf dem Server live prüfen. |
+| C1.3 | **Projektmanager** | „= 36 … Das Löschrecht bleibt; der Status ‚genehmigt‘ wird künftig über `nachtrag_entscheiden` geprüft … kein Entzug“ | **⚠ − wäre weg (Entscheid)**: „genehmigten Nachtrag löschen“ | Heute kann der PM genehmigte Nachträge löschen (G25). Prüft der Server künftig `nachtrag_entscheiden`, verliert der PM diese Geste. Das ist ein Entzug einer heutigen Fähigkeit, auch wenn keine Zeile in `role_permissions` fällt. Nach der Inhaber-Regel gehört das auf die Entscheid-Liste. |
+| C1.4 | **Einsatzleitung, Teamleiter** | `schreiben.ln_postfach` 1:1 an alle mit `dateien` + `postfach`, auch EL/TL; „−“ nur bei Lohn, Kraftstoff, Fuhrpark, Verwaltung | **K4 übernehmen** (meine Standardliste in Teil B ließ EL weg, ein verdecktes −) | K4 ist hier richtiger. Ich ergänze: Für EL und TL fragt der Vorschlag nicht, ob sie LN annehmen sollen. K4 schreibt bei der EL „entscheidet der Inhaber danach“, das sollte in die Entscheid-Liste. |
+
+### C2 · Je Profil: weitere Abweichungen
+
+| Profil | K4 | K3 | Begründung / Empfehlung |
+|---|---|---|---|
+| **alle (Person statt Profil)** | „Eine Rechte-Tabelle je Person gibt es nicht“; Abfrage F zählt `rolle`/`drole`/Mehrprofil | **Befund A1–A3:** `profiles.rolle` ist eine zweite Rollenquelle je Konto, die bei einem Profilwechsel **nicht** nachgezogen wird | **Größte Abweichung.** K4 hat die Tabellen geprüft, aber nicht `rollen_von` (`20261028030000:92`) und den Trigger (`n389:106`). Abfrage F gruppiert nach `rolle` und `drole`, **erkennt aber die Abweichung nicht**. Ergänzung F2, nur Zähler: `select count(*) from profiles where role <> 'mitarbeiter' and coalesce(aktiv,true) and rolle is not null and rolle <> all (array(select rolle_aus_drole(role,d) from unnest(array[drole]||coalesce(droles,'{}')) d where rolle_aus_drole(role,d) is not null));` → Zahl der Konten mit Rechten außerhalb ihres Profils. |
+| **alle (Mehrprofil)** | „Summe seiner Profile (A03, Union)“ | **A5:** Der Server rechnet die Summe, der Client fast überall nur das aktive Profil | Inhaber-Frage: aktives Profil oder Summe (6521880742 Soll 3 lässt beides offen). Danach **eine** Regel in Client und Server. Dazu A4: Der Rollenwechsel im Admin löscht Zweitprofile (`admin-accounts/index.ts:475`). |
+| **Lohnbuchhaltung** | `lohn.zuschlaege_bearbeiten` (nur Zuschläge, ÜZ-Satz, 8 h) | `lohn.saetze_pflegen` (alle `LOHN_FELDER`: Sätze, Zuschläge, Funktionszusätze, VMA) | Heute hängt die ganze Gruppe an **einem** Tor (`darfLohnsaetze`). Schneidet man nur die Zuschläge heraus, bleiben die Stundenlöhne am Menü-Haken und damit beim QM-Problem (C1.2). Empfehlung: ein Recht für alle `LOHN_FELDER` oder zwei Rechte, aber beide vom Menü gelöst. |
+| **Teamleiter** | + Entscheid `personalkosten.select` (Entscheid 11) | – | K4 übernehmen (aggregiert, kein € je Person). |
+| **Einsatzleitung** | + Entscheid `schreiben.ziele` (26 F6) | – | K4 übernehmen als Entscheid-Punkt. |
+| **Statistiker** | + Entscheid Kraftstoff-€ für Block 04 (Entscheid 22) | `sonder.lohnkosten_anfordern` (neu) + Erlös-Import (Entscheid) | Beide ergänzen sich. Meine zwei sind neue Gesten (G14, G1): ein neues Recht erst mit ihrem Feature-Zweig, nicht in der Matrix vorab. K4s „G14 ist ein Ablage-Thema“ teile ich für heute. |
+| **Fuhrpark** | + Entscheid Kraftstoff-€ (Block 04) | – | K4 übernehmen. |
+| **Geschäftsführung** | 1 neu | + `fuhrpark.reparatur_freigeben` (09-H2), + `sonder.lohnkosten_anfordern` | Neue Gesten: erst mit ihrem Zweig. Als Merkposten aufnehmen, kein Diff heute. |
+| **Verwaltung** | nur „−“ LN-Postfach | + Entscheid `sonder.antrag_urlaub` (Urteil Verwaltung „darf Urlaub nicht genehmigen“) | In die Entscheid-Liste aufnehmen. Das Recht besteht, eine neue Vergabe also nur mit Entscheid. |
+| **LN-Management** | = | + Entscheid `schreiben.dokument_archivieren` („Archiv Sackgasse“, heute nur master/chefin) | In die Entscheid-Liste aufnehmen. |
+| **Qualitätsmanagement** | `schreiben.akte` fiel mit `20261029144000` | (meine Teil-B-Zeile war falsch, korrigiert) | **K4 hat recht.** Offen bleibt die Abweichung Code-Standard ↔ Prod bei den Menüs, sonst setzt „Standard“ zurück. Vorschlag: `rechte_katalog.standard` für QM auf den Prod-Ist ziehen (Text-Migration, kein Recht geändert). |
+| **Material, Unterkunft, Fahrgemeinschaft, Mitarbeiter, Administrator** | = | = | Keine Abweichung. Mitarbeiter: K4s Herleitung der Unterschrift (`unterschrift.js` Zonen, Funktion 150/175, Kunde) ist genauer als meine, ich übernehme sie. |
+
+### C3 · Für den Inhaber: eine Liste „− wäre weg“ (beide Vorschläge zusammen)
+
+| # | Profil | Was ginge weg | Quelle | Empfehlung K3 |
+|---|---|---|---|---|
+| 1 | Einsatzleitung | `lohn.select` ganz → Projektion ohne € | K4 + K3 | Maskieren statt entziehen |
+| 2–5 | Lohn, Kraftstoff, Fuhrpark, Verwaltung | `schreiben.ln_postfach` (LN annehmen, archivieren, KW abschließen) | K4 + K3 | entziehen (13-H2), Datei-Ablage bleibt |
+| 6 | Projektmanager | genehmigten Nachtrag löschen | **nur K3** (C1.3) | entziehen, mit Storno-Weg statt Löschen |
+| 7 | Geschäftsführung | Zuschläge pflegen, falls `lohn.zuschlaege_bearbeiten` ohne `chefin` gesät wird | **nur K3** (C1.1) | **nicht** entziehen: `chefin` säen |
+| 8 | einzelne Konten | Rechte einer Rolle außerhalb ihres Profils über `profiles.rolle` | **nur K3** (A1–A3) | erst zählen (F2), nur melden. Je Konto entscheidet der Inhaber. |
+| (9) | Einsatzleitung, Teamleiter | `schreiben.ln_postfach` | offen bei K4 | Inhaber fragen (C1.4) |
