@@ -1670,7 +1670,7 @@ function WartungTab({ fp }) {
 // ============================================================
 //  ⑤ Ereignisse (Panne / Unfall / Wartung / TÜV) — CRUD + Anhang
 // ============================================================
-function EreignisseTab({ fp, toast }) {
+function EreignisseTab({ fp, toast, drole = "", akteur = "" }) {
   const fileRef = useRef(null);
   const [form, setForm] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -1875,16 +1875,16 @@ function EreignisseTab({ fp, toast }) {
                       </label>
                       <button className="btn-ghost sm" data-anker="fuhrpark-panne-schaetzen" data-id={e.id} onClick={() => panneSchaetzen(e)}>
                         💶 {tt("Kosten schätzen")}</button></>}
-                    {e.panneStatus === "geschaetzt" && <>
+                    {(e.panneStatus === "geschaetzt" || e.panneStatus === "abgelehnt") && <><ReparaturFreigabe e={e} drole={drole} akteur={akteur} panneAktion={panneAktion} />
                       <button className="btn-ghost sm" disabled={busy} onClick={() => rechnungAnhaengen(e)}>📎 {e.rechnungDateiName || tt("Rechnung anhängen")}</button>
                       {e.rechnungDateiId &&
                         <button className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Öffnen")}</button>}
                       <button className="btn-prim fp-einst-btn" data-anker="fuhrpark-panne-leitung" data-id={e.id} onClick={() => panneAktion(e.id, { panneStatus: "an_leitung" })}>
                         ➡ {tt("Rechnung an die Leitung senden")}</button></>}
-                    {e.panneStatus === "an_leitung" && <>
+                    {(e.panneStatus === "an_leitung" || e.panneStatus === "freigegeben") && <>
                       {e.rechnungDateiId &&
                         <button className="linkbtn no-print" onClick={() => rechnungOeffnen(e)}>👁 {tt("Rechnung ansehen")}</button>}
-                      <button className="btn-ghost sm" onClick={() => panneAktion(e.id, { panneStatus: "erledigt" })}>✓ {tt("Erledigt")}</button></>}
+                      <ReparaturFreigabe e={e} drole={drole} akteur={akteur} panneAktion={panneAktion} /></>}   {/* 09-H2 : Freigabe der GF, „Erledigt“ erst danach */}
                   </div>);
                 })()}
               </div>
@@ -2325,7 +2325,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     case "fzfuehrerschein": return <div className="jt-tor" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} /></div>;
     case "fzadac":     return <div className="jt-tor" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} />;
-    case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
+    case "fzereignis": return <EreignisseTab fp={fp} toast={toast} drole={drole} akteur={akteur} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
@@ -2346,3 +2346,4 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     </div>
   );
 }
+import { ReparaturFreigabe } from "./ReparaturFreigabe.jsx";   // 30.10.2026 · K3-REPARATUR (09-H2) — am Dateiende, die Zeilen oben bleiben (LAUF-4 zitiert sie)

@@ -103,6 +103,7 @@ export const SONDERRECHTE = Object.freeze([
   { recht: "sonder.fuehrerschein_pflegen", gruppe: "Fuhrpark", label: "Führerscheine pflegen",
     erklaerung: "Trägt Führerscheine ein, ändert Klassen und Ablaufdaten.",
     standard: ["master", "fuhrpark"] },   // 27.10.2026 : = porteurs de fuhrpark.write (20261028010000), GF ajoutée à tort
+  { recht: "sonder.reparatur_freigeben", gruppe: "Fuhrpark", label: "Reparatur freigeben", erklaerung: "Gibt eine Reparatur-Rechnung des Fuhrparks frei oder lehnt sie mit Grund ab. Erst danach kann der Fuhrpark die Reparatur als erledigt schließen.", standard: ["master", "chefin"] },   // 30.10.2026 · K3-REPARATUR (09-H2) : semé par 20261031120100 ; = qui reçoit la cloche « zur Freigabe »
   // 27.10.2026 · W4, 2e vague : les listes écrites dans les modules et l'écran,
   // reprises 1:1 (le standard = la liste du code, le banc les compare).
   ...[

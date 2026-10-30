@@ -1138,11 +1138,11 @@ export function tuevMeldungStufen(fahrzeug, now = new Date()) {
 //  Wortlaut 23.07 — (4) PANNEN : MA documente → Fuhrpark schätzt →
 //  Rechnung an die Leitung. Statuts du cycle sur l'Ereignis (typ panne).
 // ============================================================
-export const PANNE_STATUS = ["gemeldet", "geschaetzt", "an_leitung", "erledigt"];
+export const PANNE_STATUS = ["gemeldet", "geschaetzt", "an_leitung", "freigegeben", "abgelehnt", "erledigt"];   // 30.10.2026 · 09-H2 : Freigabe der GF vor „erledigt“
 export function panneStatusInfo(s) {
   switch (s) {
     case "geschaetzt": return { label: "Kosten geschätzt", farbe: "blau" };
-    case "an_leitung": return { label: "Rechnung bei der Leitung", farbe: "orange" };
+    case "an_leitung": return { label: "Rechnung bei der Leitung", farbe: "orange" }; case "freigegeben": return { label: "Reparatur freigegeben", farbe: "gruen" }; case "abgelehnt": return { label: "Reparatur abgelehnt", farbe: "rot" };
     case "erledigt":   return { label: "erledigt", farbe: "gruen" };
     case "gemeldet":
     default:           return { label: "vom Mitarbeiter gemeldet", farbe: "rot" };

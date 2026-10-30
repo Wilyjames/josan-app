@@ -30,6 +30,8 @@ export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write",
 
 const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const arr = (l) => "array[" + l.map(lit).join(", ") + "]::text[]";
+// 30.10.2026 · K3-REPARATUR (09-H2) : sonder.reparatur_freigeben a sa ligne de catalogue et sa saat dans 20261031120100.
+NACH_W4.add("sonder.reparatur_freigeben"); SERVER_VORHANDEN.add("sonder.reparatur_freigeben");
 
 export function saatBlock() {
   const k = rechteKatalog().filter((e) => !NACH_W4.has(e.recht));   // Koordinator 6494868053 : W4 jouée, jamais retouchée
