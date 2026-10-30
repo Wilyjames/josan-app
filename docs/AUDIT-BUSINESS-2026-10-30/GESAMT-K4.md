@@ -1,13 +1,13 @@
 # GESAMT K4 · Business-Audit 30.10.2026, Bereiche 21–40
 
-- **Bereiche:** 21–40 (Leitstand K4). Bereich 32 (Boot-Messung, 16 Rollen) ist **ausstehend**: Zum Zeitpunkt der Konsolidierung lag `audit/business-32` nicht auf `origin`. Er wird nachgetragen.
+- **Bereiche:** 21–40 (Leitstand K4), alle 20 Berichte. Bereich 32 (Boot-Messung, 16 Rollen) wurde nachgetragen.
 - **Basis:** `ad11ace5f` (`ext/train-r363`, Prod-Commit).
 - **Methode:**
   - 20 Agenten, nur lesend, je ein Bereich, je ein Bericht auf eigenem Zweig.
-  - Code gelesen, lokale Proben (Node, Vitest, PGlite über alle Migrationen) und ein Playwright-Lauf (Bereich 36, erfundene Welt).
+  - Code gelesen, lokale Proben (Node, Vitest, PGlite über alle Migrationen), ein Playwright-Lauf (Bereich 36, erfundene Welt) und die Boot-Bank kalt und warm für alle 16 Rollen (Bereich 32, PGlite-Double, Netzmodell RTT 150 ms, 1,5 MB/s, 390 px mit CPU ×4).
   - Staging nur lesend über die Management-API, in `begin transaction read only … rollback`, nur Zähler (Bereiche 26, 28, 29, 33, 39).
   - Prod nur lesend und nur punktuell (Bereiche 23, 26, 30). In mehreren Sitzungen wurde die Prod-Lesung verweigert und nicht umgangen.
-  - Diese Datei fasst 19 Berichte zusammen und dedupliziert sie. Sie enthält keine neue Messung.
+  - Diese Datei fasst 20 Berichte zusammen und dedupliziert sie. Sie enthält keine neue Messung.
 - **Datum:** 30.10.2026.
 - **Konsolidierung:** K4-AUDIT-GESAMT für die Koordination. K3 führt sie in `GESAMT.md` zusammen.
 
@@ -22,7 +22,7 @@
 - Offline sieht ein Mitarbeiter nach einem Kaltstart keinen Plan (35).
 
 **Schnell ist die Arbeit nicht:**
-- Jede Rolle lädt vor dem ersten Klick ≈ 2 MB gz JS, und ein Mitarbeiter wartet bei 390 px lokal über 5 s (34).
+- Jede Rolle lädt vor dem ersten Klick ≈ 2 MB gz JS (34). Am Desktop sind alle 16 Rollen im Ziel (kalt ≈ 4 s, warm ≤ 2,5 s). Bei 390 px reißt der Mitarbeiter kalt die 5-s-Grenze (5,26 s), und warm liegen 15 von 16 Rollen über 3 s. Die Ursache ist vor allem CPU (Parse/Eval von `geteilt`), beim MA zusätzlich die Wellen nach dem Menü (32; lokal gemessen, kein Prod-Wert).
 - Jede Schreibung in `state:dokumente` lässt jeden Büro-Tab mehrere MB neu laden (33).
 - Wo etwas schiefgeht, sieht der Nutzer oft rohe englische Texte oder eine leere Liste statt einer Fehlermeldung (37).
 
@@ -43,7 +43,7 @@ Zählung B/H/M/K = blockierend / hoch / mittel / klein, wie im jeweiligen Berich
 | 29 | Benachrichtigungen und Glocke | mit Einschränkungen | 0/2/5/4 | `audit/business-29@176f319ce` |
 | 30 | Diagnose (System-Health) | mit Einschränkungen | 0/1/6/6 | `audit/business-30@0c514b85a` |
 | 31 | Login, Abmelden, Kontowechsel | mit Einschränkungen | 0/3/5/7 | `audit/business-31@332d7090d` |
-| 32 | Boot-Messung (16 Rollen) | **ausstehend** | – | nicht auf `origin` |
+| 32 | Boot-Messung (16 Rollen) | mit Einschränkungen | 0/3/2/3 | `audit/business-32@2655e3ab5` |
 | 33 | Egress je Schirm | mit Einschränkungen | 0/3/3/6 | `audit/business-33@5de7f3774` |
 | 34 | Ladewelle und Bundle | mit Einschränkungen | 0/2/3/4 | `audit/business-34@cd99ca7ee` |
 | 35 | Offline und Rejeu | mit Einschränkungen | 0/3/5/3 | `audit/business-35@05de52e7c` |
@@ -52,9 +52,9 @@ Zählung B/H/M/K = blockierend / hoch / mittel / klein, wie im jeweiligen Berich
 | 38 | Sicherheit und RLS gegen Rechte | mit Einschränkungen | 0/5/4/6 | `audit/business-38@4b83a554e` |
 | 39 | Datenqualität | mit Einschränkungen | 0/4/6/4 | `audit/business-39@501d907a8` |
 | 40 | Demo gegen Prod | mit Einschränkungen | 0/1/3/7 | `audit/business-40@e0a839a7a` |
-| | **Summe (19 Berichte)** | 2 × nein, 17 × mit Einschränkungen, 1 ausstehend | **1/48/87/87** (223) | |
+| | **Summe (20 Berichte)** | 2 × nein, 18 × mit Einschränkungen | **1/51/89/90** (231) | |
 
-Nach der Deduplizierung bleiben **1 blockierender und 43 hohe Befunde** (Abschnitt 3). Mittlere und kleine Befunde werden hier nicht einzeln dedupliziert, sondern nur in den Querschnitt-Themen (Abschnitt 4) zusammengezogen.
+Nach der Deduplizierung bleiben **1 blockierender und 44 hohe Befunde** (Abschnitt 3). Mittlere und kleine Befunde werden hier nicht einzeln dedupliziert, sondern nur in den Querschnitt-Themen (Abschnitt 4) zusammengezogen.
 
 ## 3. Blockierende und hohe Befunde (dedupliziert)
 
@@ -94,8 +94,8 @@ Die Datei:Zeile-Angaben gelten für `ad11ace5f`. Die Spalte „Bereiche“ nennt
 | G30 | hoch | `src/AuthGate.jsx:830`, `src/modules/notifications/push.js:183, :212-213` | Die automatische Abmeldung nach 25 min ruft `pushAbmelden()` auf. Danach bekommt der Mitarbeiter dauerhaft keine Plan-Benachrichtigungen mehr, bis er sie von Hand einschaltet. Niemand sagt es ihm. | 31 #1 | Bei `grund:"inaktiv"` kein `pushAbmelden`, oder nach dem Login neu abonnieren. Hinweis nach der Auto-Abmeldung. | S, 2 h | n |
 | G31 | hoch | `src/components/SitzungsWache.jsx:49` | Die 25-min-Regel greift nach einem Kaltstart, nach Neuladen oder nach einem Deploy-Reload nicht, denn der Zeitpunkt lebt nur im Speicher. Auf einem geteilten Gerät bleibt die Sitzung des Vorgängers voll offen. | 31 #2 | Letzte Aktivität (Zeitstempel und Konto-ID) in `localStorage`. Ist sie älter als 25 min, sofort `signOut`. | S, 2–3 h | n |
 | G32 | hoch | `src/AuthGate.jsx:412-420, :438-446`, `src/lib/storage.js:2639` | Nach einem erlittenen Abgang (Ablauf, Widerruf, 401) bleibt der `spiegel:*` liegen. Konto B liest dann offline den Wert von A (Sonde grün). Bei Schlüsseln, die die RLS je Konto zuschneidet, sieht ein MA so die Fassung einer Disposition. | 31 #3 | In beiden Zweigen `spiegelVergessen(); kontoWerteVergessen();`. Den Spiegel mit seinem Konto markieren. | S, 2 h | n |
-| G33 | hoch | `src/supabase.js:608`, `vite.config.js:70` | `import("./lib/rechte.js")` im Einstieg zieht den ganzen `geteilt`-Chunk (1 138 KiB gz) vor die Maske. Die Rechte-Lesung wartet darauf (MA/390: Token 1,6 s → Rechte 2,66 s). | 34 #1, #6; 33 #7 | `rechte.js`/`rechteKatalog.js` in den Start-Chunk (+≈ 6 KB gz). Doppelte Lesungen von `profiles` und `read_from` zusammenlegen. Relevé beim Boot statt erster Filet-Tick „alles“. | S, 2–4 h | n |
-| G34 | hoch | `src/legacy/App.jsx` (357 statische Modul-Importe), `vite.config.js:68-70` | Die statische App-Hülle wiegt ≈ 1,4 MB gz für jede Rolle. `geteilt` mischt Boot-Code mit 116 Modulen (≈ 200 KB gz), die nur faule Schirme brauchen. Jeder Deploy ändert die Hashes von `index`, `App` und `geteilt` (≈ 1,8 MB gz neu je Person). | 34 #2, #3, #4, #7; 40 #8 | `geteilt-spaet` (≈ 200 KB), 15 Schirme faul (≈ 118 KB), LN-Postfachlage (≈ 50 KB), Demo-Module (≈ 8 KB), `vendor-start` und eigener `styles`-Chunk (warm ≈ 140–280 KB). Die SW-Grenze `MAX_ASSETS = 120` mitziehen. | M–L, 8–12 h | n |
+| G33 | hoch | `src/supabase.js:608`, `vite.config.js:70` | `import("./lib/rechte.js")` im Einstieg zieht den ganzen `geteilt`-Chunk (1 138 KiB gz) vor die Maske. Die Rechte-Lesung wartet darauf (MA/390: Token 1,6 s → Rechte 2,66 s). | 34 #1, #6; 33 #7; 32 #6, #7 | `rechte.js`/`rechteKatalog.js` in den Start-Chunk (+≈ 6 KB gz). Doppelte Lesungen von `profiles` und `read_from` zusammenlegen, `app:demoglobal` ins KV-Bündel. Relevé beim Boot statt erster Filet-Tick „alles“. | S, 2–4 h | n |
+| G34 | hoch | `src/legacy/App.jsx` (357 statische Modul-Importe), `vite.config.js:68-70` | Die statische App-Hülle wiegt ≈ 1,4 MB gz für jede Rolle. `geteilt` mischt Boot-Code mit 116 Modulen (≈ 200 KB gz), die nur faule Schirme brauchen. Jeder Deploy ändert die Hashes von `index`, `App` und `geteilt` (≈ 1,8 MB gz neu je Person). Gemessen (32): Warm bei 390 px liegen 14 von 15 Dispo-Rollen über 3 s (Median 3,1–3,6 s), obwohl nur ≈ 76 KB übers Netz gehen. Script-Zeit 0,85–1,46 s, Long Tasks 0,8–1,8 s. Kalt nimmt der Desktop den Anmelde-Klick erst nach 2,3–2,6 s an, die Maske steht nach ≈ 1,15 s. Kalt bei 390 px laufen 5 Dispo-Rollen einzeln über 5 s. | 34 #2, #3, #4, #7; 40 #8; 32 #3, #4, #5 | `geteilt-spaet` (≈ 200 KB), 15 Schirme faul (≈ 118 KB), LN-Postfachlage (≈ 50 KB), Demo-Module (≈ 8 KB), `vendor-start` und eigener `styles`-Chunk (warm ≈ 140–280 KB). Die SW-Grenze `MAX_ASSETS = 120` mitziehen. Vorher einen CPU-Trace unter ×4, danach mit 3+ Läufen und Brotli nachmessen (32). | L, 16–24 h | n |
 | G35 | hoch | `src/data/repositories/planung.js:520-524, :890-899, :1292-1304` | Unter `read_from.planung = tables` (Team-Standard) wirft `plan_woche_lesen` bei einem Netzfehler. Ein MA, der die App ohne Netz neu startet, sieht keine Woche, obwohl die KV-Kopie auf dem Gerät liegt, und kann nichts bestätigen. Die Bank `urgence-1410` ③ legt dieses Werfen fest. | 35 #1 | Beim **Lesen** Netz- und Fristfehler wie 42501 behandeln: KV-Spiegel mit „Stand vom …“ zeigen. Schreiben bleibt streng. Bank ③ anpassen. | S–M, 3–4 h | n |
 | G36 | hoch | `src/data/repositories/planung.js:1360-1373`, `src/lib/storage.js:1473, :1278, :2354` | Der Plan-Rejeu hat drei Lücken. Er meldet `planGeschriebenMelden` nicht, also entsteht keine neue Dokumentfassung. Der Eintrag verlässt die Schlange **vor** dem Tabellen-Schreiben, und ein Fehler landet nur in `console.warn`. Bei `h.durch` gibt es gar keinen Tabellen-Rejeu. Die Woche steht dann nur im KV. | 35 #2, #3, #4, #5 | Signal nach `tabellenSchreiben`. Den Eintrag erst danach entfernen oder den Fehler als Banner zeigen. `rejeuMelden` auch bei `h.durch`. Fingerabdrücke aus der Erfassungszeit mitgeben. | M, 4–6 h | n |
 | G37 | hoch | `src/legacy/App.jsx:930-935` → `src/lib/ui-schrift.js:130` gegen `src/styles.js:4585-4589` | Die Telefon-Schriftstufe ist wirkungslos, weil `applyUi` die Schriftvariablen inline setzt. Gemessen bei 390 px: MA-Reiter 9 px. 49–65 % der Textknoten liegen unter 12 px (MA-Chat, MA-Profil, TL-Bestätigungen, TL-Durchführung). Das Tablet bekommt größere Schrift als das Telefon. | 36 #1 | Die Telefonstufe in `fsVariablen` einrechnen (`matchMedia`). Bank: Anteil Text < 12 px je Ansicht bei 390 px. | S, 2–3 h | n |
@@ -106,8 +106,9 @@ Die Datei:Zeile-Angaben gelten für `ad11ace5f`. Die Spalte „Bereiche“ nennt
 | G42 | hoch | `supabase/migrations/20260925090100_push_kette_die_uhr.sql:37` | Es gibt keinen regelmäßigen Datenqualitäts-Lauf: Auf Staging laufen nur Push-Crons. `kv_spiegel_fehler` (21 Einträge in 7 T) meldet niemand. Die Paritätsprüfung rauscht (leer gegen `NULL`). `kv-spiegel.mjs` deckt 51 von 113 Domänen ab, mit Prod als Standardziel und ohne `read only`-Rahmen. | 39 #1, #5, #6, #9 | Täglicher Lauf, nur lesend, nur Zähler, mit Alarm (Abfragen in 39 §3). Parität je Feld mit `nullif(btrim())`. `kv-spiegel.mjs` mit `read only`-Rahmen und ohne Standardziel. | M, 6–8 h | j |
 | G43 | hoch | `supabase/migrations/20260912170000_lohn_buero_prozesstabellen.sql:129-133`; `20260912140000_m1_….sql:369` | Die Personen-Identität hängt am Namen. `lohn_ma_uuid` löst über `lower(name)` auf und ignoriert `aktiv`: Auf Staging gibt es 25 Paare aus aktiver und ausgetretener Fiche. `wochen_bestaetigungen` ist eindeutig auf den Namensschlüssel, also teilen sich zwei aktive Namensgleiche eine Bestätigung. 44 Personen-Spalten haben keinen FK. | 39 #2, #4, #7, #8 | Tie-Break `aktiv desc, eintritt desc`. Den Namenszweig nur bei genau einem Treffer nutzen. Die Bestätigung zusätzlich an `mitarbeiter_id` binden. Beim Anlegen einer Fiche vor Namensgleichheit warnen. | M, 6–8 h | n |
 | G44 | hoch | `supabase/migrations/20261027030500_planbar_folgt_sperrregel.sql:68, :94` | Die Sperrregel liest `mitarbeiter.funktionen`. Auf Staging ist die Spalte bei 117 von 136 Fichen leer, während der KV Funktionen trägt. Eine an Funktionen gebundene Dokument-Sperre greift für diese Personen nicht (Compliance). | 39 #3 | Zuerst auf Prod zählen. Dann `funktionen` in `getragene_felder` aufnehmen oder aus `ma_funktionen` lesen. | M, 4 h | n |
+| G45 | hoch | `src/supabase.js:210-214, :233, :241, :288` | Die MA-Ladewelle ist zu lang. Kalt bei 390 px wird der MA nach 5262 ms (5075–5448) bedienbar, beide Läufe über 5 s, keine Verbesserung gegenüber r362. Warm sind es 3944 ms bei 36 Anfragen in 9–10 Wellen. Nach dem Menü laufen noch 3 Wellen (≈ 0,7–0,8 s). Eine davon entsteht nur, weil `state:material`/`fuhrpark`/`verwaltung` erst per leerem GET (RLS) und dann per `app_state_eigen_lesen` gelesen werden. | 32 #1, #2; 34 #5 | Für `mitarbeiter` die Eigen-Schlüssel direkt über `app_state_eigen_viele_lesen` lesen. `dokumente_ketten_lesen` und die Anschlag-Lesungen in die erste KV-Welle ziehen. Erwartet (nicht gemessen): kalt ≈ 4,4–4,6 s, warm ≈ 3,1 s. | M, 6–10 h | n |
 
-**Zählung nach Deduplizierung:** 1 blockierend, 43 hoch (aus 49 Einzelbefunden B+H). 15 davon brauchen einen Inhaber-Entscheid.
+**Zählung nach Deduplizierung:** 1 blockierend, 44 hoch (aus 52 Einzelbefunden B+H). 15 davon brauchen einen Inhaber-Entscheid.
 
 ## 4. Querschnitt-Themen
 
@@ -124,11 +125,18 @@ Hinweis zu den Perf-Zweigen: `perf/d2-dokumente-tables`, `perf/boot-ladewelle`, 
   - `getViele` ohne `neq`-Puffer (33 #9).
 - **`dual` ist teurer als `kv`** (≈ 1,6 ×). Die dual-Phasen von `dokumente`, `verlauf` und `dateien*` kurz halten.
 - **Hebel in den Köpfen:** `zuErgaenzen`, nicht `verlauf` (28 gegen 33).
+- **D2 ist kein Boot-Hebel (32):** Keine Rolle liest `state:dokumente` vor „bedienbar“. Supabase-Volumen bis bedienbar: 75–77 KB (Dispo), 53–54 KB (MA). D2 wirkt auf Echo, Listen und Öffnen, nicht auf den Start. Ob die Listen-Leser die ganze Zeile direkt **nach** dem Boot ziehen, ist nicht gemessen (Nachlauf ausgefallen).
 - **Zweige:** `perf/d2-dokumente-tables` (G2: Schalter, LN-Management und Zeiterfassung auf `listenLeser`). Köpfe-Delta (G3), eigenes Speichern (33 #5) und Glocken-Ablauf haben noch keinen Zweig.
 
 ### 4.2 Boot / Bundle / Wellen
-- **Ladegröße:** Jede Rolle lädt vor dem ersten Klick ≈ 2,0–2,1 MB gz. `mitarbeiter` ist lokal bei 390 px nach ≈ 5,1 s bedienbar, mit 37 Anfragen in 8 Wellen. Dispo-Rollen haben 20–23 Anfragen in 5–6 Wellen (34; Messung vom 29.10. auf `a87aea4a3`, nicht neu gemessen).
-- **Wartekette:** `rechte.js` zieht `geteilt` vor die Maske (G33). Die App-Hülle ist statisch ≈ 1,4 MB gz (G34). Der MA bekommt 4 Lesungen extra (GET, dann Eigen-RPC; 34 #5).
+- **Ladegröße:** Jede Rolle lädt vor dem ersten Klick ≈ 2,0–2,1 MB gz, davon `geteilt` 1142 KB gz (≈ 56 %; 32, 34).
+- **Zeiten auf `ad11ace5f` (32, lokal, kein Prod-Wert, 2 Läufe je Zelle):**
+  - Desktop: alle 16 Rollen im Ziel, kalt 3,8–4,2 s, warm 1,8–1,9 s (MA warm 2,5 s).
+  - 390 px kalt: Dispo-Mediane 3,9–4,9 s, aber 5 Rollen mit Einzelläufen über 5 s, also ohne Reserve. MA 5,26 s, über dem Ziel.
+  - 390 px warm: 15 von 16 Rollen über 3 s (Dispo 3,1–3,6 s, nur `qm` mit 2,95 s darunter, MA 3,94 s).
+  - Anfragen: Dispo 20–23 Supabase-Anfragen in 5–6 Wellen, MA 37 in 7–9 (kalt).
+- **Ursache:** Bei 390 px vor allem CPU. Warm gehen nur ≈ 76 KB übers Netz, die Zeit steckt in Parse/Eval von `geteilt` und `App` (G34). Beim MA kommt die Wellenkette nach dem Menü hinzu (G45).
+- **Wartekette:** `rechte.js` zieht `geteilt` vor die Maske (G33). Die App-Hülle ist statisch ≈ 1,4 MB gz (G34). Der MA bekommt 4 Lesungen extra (GET, dann Eigen-RPC; G45). Warm werden Logo, Favicon, `sw.js` und `index.html` per 304 revalidiert (32 #8, unkritisch).
 - **Gesamtpotenzial B–F:** ≈ 16–18 % gz. Dazu nach jedem Deploy ≈ 140–280 KB weniger (warm).
 - **Risiken:**
   - Ausführungsreihenfolge und TDZ;
@@ -136,10 +144,10 @@ Hinweis zu den Perf-Zweigen: `perf/d2-dokumente-tables`, `perf/boot-ladewelle`, 
   - Zeilenzitat-Bänke.
 - **Diagnose-Chunk:** 4,2 MB roh mit öffentlichem Prüfstand-JSON (30 #9). Er betrifft nur master und qm.
 - **Zweige:**
-  - `perf/boot-ladewelle`: G33, 34 #5, #6, 33 #7.
-  - `perf/bundle-geteilt`: G34, 34 #3, #4, #7, 40 #8.
+  - `perf/boot-ladewelle`: G33, G45, 33 #7.
+  - `perf/bundle-geteilt`: G34 (mit 32 #3–#5), 34 #3, #4, #7, 40 #8.
   - Beide berühren `vite.config.js` und müssen abgestimmt werden.
-- **Bereich 32** (Boot je Rolle) fehlt. Ohne ihn gibt es für `ad11ace5f` keine Zeitwerte je Rolle.
+- **Erwartung ohne Messung:** Halbiert sich die Wirkung von `geteilt`, liegt Dispo warm bei 390 px unter 3 s (32). Der Umbau der MA-Welle bringt den MA kalt auf ≈ 4,4–4,6 s.
 
 ### 4.3 Rechte gegen RLS (nur Entscheidungen, kein Entzug)
 - **Server liefert mehr, als der Client zeigt:**
@@ -263,7 +271,12 @@ Hinweis zu den Perf-Zweigen: `perf/d2-dokumente-tables`, `perf/boot-ladewelle`, 
 
 ## 7. Nicht geprüft / offen
 
-- **Bereich 32 (Boot-Messung, 16 Rollen):** ausstehend. Bootzeiten je Rolle (390 px und Desktop, kalt und warm) fehlen für `ad11ace5f` ganz. Alle anderen Bereiche haben keinen Browser-Zeitlauf gemacht (Lock, Bank-Build). Die Wellenzahlen in 34 stammen von `a87aea4a3`.
+- **Boot-Zeiten (32):**
+  - Nur 2 gezählte Läufe je Zelle, auf einer geteilten Maschine.
+  - Die Warm-Bank hat keinen Lastwächter. Ein erster Warm-Block brach durch einen OOM-Kill ab, seine Werte für `material` und `lnb` sind verworfen.
+  - Kalt mit gzip statt Brotli. Kein echtes Telefon, kein DNS/TLS, erfundene Welt.
+  - Nicht gemessen: Nachladen nach „bedienbar“ (D2-Nachlauf, Lock) und die Antwortzeit des ersten Klicks in der App.
+  - Die anderen Bereiche haben keinen Browser-Zeitlauf gemacht. Die Wellenzahlen in 34 stammen von `a87aea4a3`.
 - **Prod-Schalter:** `read_from` je Domäne, `*:kv`, `archive_auf_abruf`, `teil_scharf`, `scharf` der Lesematrix, `app:demoglobal`, `ma_schlank`, `outbox_idb` und `schreib_quittung` sind nicht gelesen. Bedingt gelten deshalb G13, G29, G41 und 27 #5.
 - **Verweigerte Prod-Lesungen:** In den Sitzungen 27, 29, 30 und 33 wurde die Prod-Lesung verweigert (Sicherheitsfilter oder anon `42501`). Sie wurde nicht umgangen. 21, 22, 24, 25, 28, 31, 34, 35, 36, 37, 38, 39 und 40 lasen Prod nicht. Nur 23, 26 und 30 (Edge-Function-Metadaten) lasen Prod punktuell.
 - **Prod-Egress:** Es gibt keine Tageszahl seit r358. Die Hochrechnung in 33 beruht auf Annahmen (12 Büro-Konten, 187 Schreibungen/Tag ± 30 %). Storage-Downloads sind nicht modelliert.
