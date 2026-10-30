@@ -42,9 +42,13 @@ const PLAN = {
   ],
   mitarbeiter: [
     { k: "K12.8", view: null, keins: [/Papierkorb/] },
+    { k: "K12.10", view: null, muss: [/Aushänge zu bestätigen/, /noch nicht bestätigt/] },
+    // Öffnet den Leser, bestätigt NICHT (nichts wird geschrieben).
+    { k: "K12.10-leser", view: null, klick: "Lesen und bestätigen", muss: [/bestätig/i] },
   ],
   kraftstoff: [
     { k: "K12.1", view: "datencenter", muss: [/Tankbelege \(\d+\)/] },
+    { k: "K12.1-haus", view: "datencenter", klick: "Ganzes Haus", muss: [/Tankbelege \(\d+\)/] },
   ],
   fuhrpark: [
     { k: "K12.5", view: "fzpostfach", muss: [/Fahrzeug/i] },
@@ -87,7 +91,7 @@ async function main() {
       for (const p of PLAN[rolle] || []) {
         if (p.view) {
           if (!(await oeffnen(page, p.view))) { zeile(false, `${p.k} ${k} : Menüeintrag « ${p.view} » fehlt`); continue; }
-          await page.waitForTimeout(2500);
+          await page.waitForTimeout(Number(process.env.K12_WARTE || 2500));
         }
         if (p.klick) {
           await page.getByRole("button", { name: new RegExp(p.klick) }).first().click({ timeout: 8000 }).catch(() => {});
