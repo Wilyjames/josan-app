@@ -1,4 +1,4 @@
-# Reprise-Prompt Koordinator (Konto 3) · Stand 29.10.2026 23:45Z
+# Reprise-Prompt Koordinator (Konto 3) · Stand 30.10.2026 05:45Z
 
 Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Laut Inhaber hat Konto 3 kein Nutzungsproblem.
 
@@ -11,7 +11,7 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 2. Die letzten 2 Stunden auf den Draft-PRs **#20** (Leitstand K3 „Ersatz“), **#36** (K3-Agenten) und **#43** (Leitstand K4 und K4-Agenten). Lies nur, poste noch nichts.
 
 **Dann diese 5 Schritte:**
-1. **Kanal-Wache starten.** Das Skript steht in Abschnitt 8 der Übergabe: ein Monitor über #20, #36 und #43, alle 30 s, gleitendes Fenster −20 min. Ihn alle 30 min neu starten.
+1. **Kanäle lesen.** #20, #36 und #43 von Hand lesen, Abfragen siehe Abschnitt 8 der Übergabe; als Wecker `send_later`. Einen Monitor nur, wenn der Inhaber ihn will.
 2. **Deploy-Agent erreichen.** Er läuft in Sitzung `session_01ENCU7yPgYkZ52FeVVhNgsB` (Konto 1). Prüfe, ob `send_message` aus Konto 3 dort ankommt, mit einer Zeile: „Koordinator Konto 3 übernimmt, bitte Stand in einer Zeile.“ Kommt keine Antwort, sag dem Inhaber, dass Deploy-Meldungen über ihn laufen müssen.
 3. **Übernahme melden**, je eine Zeile auf #20 und #43: „**Koordinator (Konto 3) → alle:** übernehme ab <Zeit>Z von Konto 1, Regeln und Aufträge gelten unverändert.“
 4. **Die Übergabe fortschreiben**: alle 30 min `KOORDINATOR-UEBERGABE.md` und diese Datei auf `ext/koordinator-uebergabe` aktualisieren und pushen. Der Inhaber verlangt das.
@@ -25,13 +25,22 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 - Jeder Fix hat eine Bank, die vorher rot und nachher grün ist. Jeder RENDU geht an einen unabhängigen Prüfer. Zeilen neutral: App.jsx 22520, styles.js 21440, roles.js 1901. Einzige Ausnahme: App.jsx bei K4-MA-OBERFLAECHE, Entscheid des Inhabers.
 - Behaupte nichts, was nicht gemessen ist, zum Beispiel „Boot unter 5 s“.
 
-**Stand beim Schreiben (23:45Z), Einzelheiten in der Übergabe, Abschnitte 3, 3a und 4:**
-- **Prod:** r360 `c19dd136e`. F2-Spiegel der Gruppen 1–7 an. Gruppe 8 kommt morgen.
-- **VORFALL backfill erledigt (23:40Z):** Prod und Staging haben backfill v13 (Phase 1 verweigert unter tables). Staging-Schichten wiederhergestellt (1974, identisch).
-- **r361** GRÜN, wird nicht allein ausgerollt.
-- **r362** (K3-TRAIN): r361 plus kleiner MA-Schritt (K3-MA-SCHRITT) plus backfill-Fix, dazu TOUT-2, falls freigegeben. Die Shards machst du.
+**Stand beim Schreiben (30.10. 05:45Z), Einzelheiten in der Übergabe, Abschnitte 3, 3a, 3b und 5:**
+- **Prod:** r362 `f710cf89a` (`index-vZ_nLJ9I`) seit 05:34Z. Darin: backfill-Schutz (v13, Phase 1 verweigert unter tables) und kleiner MA-Schritt. F2-Spiegel der Gruppen 1–7 an.
+- **⚠ Offener Befund (3b):** Beim Boot wollen 7 Dispo-Rollen `dokument_setzen state:dokumente` schreiben (im Sweep geblockt). Das tritt auch auf r360 auf und hängt vom Datum ab. Verdacht: planFolger, neue Version. **K4 DOK-BOOT** klärt nur lesend (#43 6515725237). Danach Stopp oder Hotfix nur mit Prüfer und OK.
+- **Erledigt in der Nacht:**
+  - Vorfall backfill: Staging und Prod geschützt, 1624 Staging-Schichten zurück (identisch);
+  - Doku-Rettung vom Inhaber abgenommen (3/3);
+  - Duplikate alle 6 Gruppen entschieden.
+- **Als Nächstes:**
+  - F2 Gruppe 8 (30.10. abends, 24-h-Regel);
+  - Werkzeug zum Zusammenführen der Duplikate bauen lassen;
+  - **Egress** 343/250 GB, Grace bis 26.11. (D2 dokumente → tables);
+  - QCM-Entscheide vom 27.10. prüfen.
 - **Wartet auf den Inhaber:**
-  - in der Deploy-Sitzung: jeder Prod-Schritt und F2 Gruppe 8 (24-h-Regel). Duplikate sind entschieden (Werkzeug fehlt), die Stichprobe ist abgenommen;
-  - in der Sitzung K3-TOUT-2: die Freigabe von TOUT-2.
-- **Für dich offen:** prüfen, ob die QCM-Entscheide vom 27.10. umgesetzt sind.
-- **Zustellverzug** bei `send_message` an den Deploy: bis zu 80 min (20:04 → 22:11Z). Wichtiges zusätzlich über den Inhaber bestätigen lassen.
+  - in der Deploy-Sitzung jeder Prod-Schritt;
+  - Gruppe F der Duplikate (6 leere Probe-Fichen);
+  - Freigabe von TOUT-2 (in dessen Sitzung);
+  - MA-Stufe 1a/1b.
+- **Zustellverzug** bei `send_message` an den Deploy: bis zu 80 min (gestern bis zu 26 min). Wichtiges zusätzlich über den Inhaber bestätigen lassen.
+- **Wache ohne Monitor:** Der Inhaber hat das Neustarten des Monitors abgelehnt. Lies die Kanäle zu den Schlüsselmomenten von Hand und nutze `send_later` als Wecker.

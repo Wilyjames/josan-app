@@ -1,4 +1,4 @@
-# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 29.10.2026 22:35Z
+# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 30.10.2026 05:45Z
 
 Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
 Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
@@ -69,12 +69,12 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 - Eine Kreuzung entscheidet das **frühere „Ich nehme“**.
 - Nach einem ROT prüft derselbe Prüfer das Delta plus die festen Wachen.
 
-## 3. Prod-Stand jetzt (20:52Z, Wache des Deploy-Agenten)
-- **Release r360** `c19dd136e` (`index-BWvufCRE`), **live seit etwa 19:54Z**. Es enthält r359 `401d07651`, das nie allein in Prod war (Entscheid des Inhabers „allons au r360“).
-  - Migration `20261031099300_kv4_leeres_objekt.sql` ist eingespielt. Rollback: alte Definition aus `20261027010000`, Z. 77–145.
-  - Edge Function `backfill` Version 12 liegt im Repo, ist aber **noch nicht ausgerollt**. Der Deploy rollt sie gerade aus: Staging, dann Prod mit OK.
-  - Egress auf Staging (master, 5 min Leerlauf): **0,28 MB/min, vorher 1,03 MB/min mit r358 (−73 %)**. Die Köpfe-RPC fällt im Leerlauf weg.
-  - Boot bleibt bei etwa 19,8 MB: genau 1 volle Lesung `state:dokumente` (11,9 MB), 1× Köpfe-Stand (3,88 MB), dazu nur Versionsabfragen.
+## 3. Prod-Stand jetzt (30.10. 05:45Z, Wache des Deploy-Agenten)
+- **Release r362** `f710cf89a` (`index-vZ_nLJ9I`), **live seit 05:34Z**. Es enthält r361 `29d46975c` (perf-Werkzeug), den backfill-Schutz `12282c3af` und den kleinen MA-Schritt `0580990cb` (`geteilt` −82 KB gz).
+  - Erstes Einspielen um 05:03Z, dann **Rollback auf r360 um 05:20Z** wegen des Dokument-Befunds (Abschnitt 3b). Derselbe Befund zeigte sich auch auf r360; deshalb spielte der Deploy r362 auf Entscheid des Inhabers um 05:34Z wieder ein.
+  - Edge Function `backfill` **v13** (Plattform v28) und Migration `20261031099400` sind seit 23:40Z in Prod. Phase 1 verweigert unter tables (Probe 409).
+  - `role_permissions` 1832, schichten 420 (md5 unverändert), `state:dokumente` v5431.
+  - Vorher: r360 `c19dd136e` (`index-BWvufCRE`), Leerlauf-Egress −73 %. Der Boot bleibt bei etwa 19,8 MB (1× `state:dokumente` voll, 11,9 MB).
 - **Schalter:**
 
 | Schalter | Stand |
@@ -90,7 +90,19 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
   - **Gruppe 8 (`lohn_buero`) wartet** laut Runbook, bis 1–7 **24 h ohne Abweichung** stehen, also frühestens 30.10. abends.
 - **Verlauf** übernommen, GLEICH. Sicherung `sicherung.eventlog_kv_20261029` (Prod 109, Staging 75 Zeilen) **bleibt bis 28.11.2026**, danach fragt der Deploy den Inhaber.
 - `role_permissions` 1832, Dokumente 732/732, Parität aller Domänen 0.
-- **Trains:** r356 `c0f9c6a22`, r357 `c7e0a2b6c`, r358 `a87aea4a3`, (r359 `401d07651` nur Staging), **r360 `c19dd136e` Prod**.
+- **Trains:** r357 `c7e0a2b6c`, r358 `a87aea4a3`, (r359 `401d07651` nur Staging), r360 `c19dd136e`, (r361 `29d46975c` nie allein), **r362 `f710cf89a` Prod**.
+
+## 3b. ⚠ BEFUND 30.10. 05:10Z: Boot will `state:dokumente` schreiben
+- Im Prod-Sweep wird `rpc/dokument_setzen[state:dokumente]` vom Wächter geblockt: master, chefin, teamleiter und einsatzleiter je 4, lnb, fuhrpark und kraftstoff je 2. Der Auslöser kommt kurz nach dem Boot, auf jedem Schirm.
+- Das war nie zuvor so (Sweeps gestern 0). Auch r360 zeigt es, die Ursache liegt also nicht in r362; der Befund hängt vom Datum oder von den Daten ab. Echte Schreibungen bis 05:35Z: 0.
+- **Verdacht des Koordinators:** der planFolger (`lib/dokument/planFolger.js`, App.jsx Z. 1373, nur Dispo-Profile). Er führt LN und Checkliste beim Laden des Plans nach, wie der Inhaber es entschieden hat (Wortlaut 507/452/516). Eine neue Version deckt die Sweep-Ausnahme `planfolger_geburt` nicht.
+  - Dafür spricht: Laut `event_log` gibt es `ausgangsdokument_version` an jedem Tag über den ganzen Tag verteilt (27.10. um 07h 35, um 09h 70). Bestätigt ist es nicht.
+- **K4 DOK-BOOT** klärt das nur lesend (#43 6515725237, Hinweise 6515816973):
+  - welche Automatik schreibt;
+  - ob dabei Versionen verloren gehen;
+  - ob die 8 Rettungs-Ketten berührt sind;
+  - welcher Stopp am kleinsten ist.
+- r362 bleibt in Prod. Ein Stopp oder Hotfix kommt nur nach dem RENDU, mit Prüfer und OK des Inhabers.
 
 
 ## 3a. ⚠ VORFALL backfill Phase 1 (Staging, 22:10Z)
@@ -138,13 +150,11 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
   - Etwa 15–20 min je Gruppe.
 - Runbooks und Prüfskripte: `fix/schalter-skripte-execute` @ `58d26ab59` (`docs/schalter/{f2,f1e,notif,verlauf,d2}.md`, `scripts/schalter/*-pruefen.mjs`).
 
-### 4.2 r361, r362 und MA
-- **r361** `29d46975c` (nur perf-Werkzeug und Doku): **GRÜN** PRÜFER-22. Der Inhaber hat in der Deploy-Sitzung entschieden, es **nicht allein auszurollen**. Es kommt mit dem nächsten Train.
-- **MA-Oberfläche:**
-  - Bestandsaufnahme durch K4: `docs/MA-OBERFLAECHE.md` auf `feat/ma-oberflaeche` @ `4e108e481`. 2671 Zeilen, 38 Props, etwa 3 Tage für den vollen Umbau. Der größte Hebel ist `geteilt` (Barrels, CSS).
-  - **Entscheid des Inhabers:** zuerst der **kleine Schritt**, **in Konto 3** (K3-MA-SCHRITT, `perf/ma-weg-direkt` von `29d46975c`): Barrels auf direkte Pfade, Material, Anträge und Profil faul laden. Ohne Schalter, ohne Umzug der Wurzel, gemessen mit `boot-messung.mjs`. Prüfer von K4.
-- **r362 baut K3-TRAIN:** `29d46975c` plus `perf/ma-weg-direkt` plus `fix/backfill-e01-sicher`, dazu TOUT-2, falls der Inhaber ihn freigibt. Die Shards macht der Koordinator.
-- **„On attend demain“** (Inhaber, 22:33Z): F2 Gruppe 8 und weitere Prod-Schritte kommen morgen. Die Agenten bauen weiter, damit morgen alles bereitliegt.
+### 4.2 r362 und MA (erledigt)
+- **r362** `f710cf89a`: Train-Urteil GRÜN, Shards 8/8 (#36 6512280024). **Prod seit 05:34Z.**
+- **Kleiner MA-Schritt** `0580990cb` (K3-MA-SCHRITT, GRÜN PRÜFER-24): `geteilt` −82 KB gz. Gemessen lokal: MA/390 5148 → 4878 ms, Desktop 3986 → 3729 ms. **Die Ziele (≤ 3 s warm, ≤ 5 s kalt) sind damit nicht deutlich erreicht.** Der größere Hebel bleibt die Ladewelle (37 Anfragen in 8 Wellen) und der Rest von `geteilt` (1135 KB gz). Über Stufe 1a/1b entscheidet der Inhaber.
+- Sichtbar: Im Reiter „Anträge“ (MA) erscheint beim ersten Öffnen kurz ein Lade-Skelett.
+- TOUT-2 ist nicht in r362, weil eine Freigabe fehlt.
 
 ### 4.3 Wer noch aktiv ist
 - **Konto 3:** K3-TRAIN (frei), K3-SPIEGEL-F2 (bis F2 Gruppe 8 durch ist) und K3-TOUT-2 (wartet auf den Inhaber). Alle anderen sind archiviert. Neue K3-Sitzungen erlaubt (Inhaber: Konto 3 hat kein Nutzungsproblem).
@@ -152,12 +162,14 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 - **Lehre:** Neue Sitzungen pushen oder posten manchmal nur nach einem Wort des Inhabers in der eigenen Sitzung. Deshalb Eiliges an K4 im Leitstand geben.
 
 ## 5. Danach (Reihenfolge, jeder Schritt mit eigenem OK in der Deploy-Sitzung)
-1. Edge Function `backfill`: Staging, dann Prod (läuft gerade).
-2. r361: sobald FERTIG, Staging, 16 Rollen, Prod.
-3. F2 Gruppe 8 `lohn_buero`, frühestens 30.10. abends (24-h-Regel).
-4. Die Lese-Schalter danach Domäne für Domäne auf tables: lohnsaetze, F2, D2 dokumente (vorher echte Messung mit `d2-pruefen.mjs`). Verlauf nur auf Entscheid des Inhabers.
-5. **Nächster Egress-Hebel:** Beim Boot kommt `state:dokumente` noch 1× voll (11,9 MB). Das löst D2 dokumente → tables.
-6. MA-Oberfläche (K4) als eigener Train.
+1. **Befund 3b** klären (K4 DOK-BOOT), bei Bedarf Stopp oder Hotfix.
+2. **F2 Gruppe 8** `lohn_buero`, frühestens 30.10. abends (24-h-Regel nach den Gruppen 5–7).
+3. **Duplikate:** ein Werkzeug zum Zusammenführen bauen lassen (Historie Planung/Lohn auf die aktive Fiche, das zweite Login-Konto bei E). Probelauf, Sicherung, Prüfer. Zur Gruppe F (6 leere Probe-Fichen) entscheidet der Inhaber.
+4. **Egress:** 343 von 250 GB, Grace bis 26.11.2026. Der Hebel ist D2 dokumente → tables (Boot liest `state:dokumente` 1× voll, 11,9 MB). Vorher eine echte Messung mit `d2-pruefen.mjs`.
+5. Die Lese-Schalter Domäne für Domäne auf tables: lohnsaetze, F2, D2. Verlauf nur auf Entscheid des Inhabers.
+6. Diagnose-Knopf backfill: die App-Seite (Hinweis 4 von PRÜFER-24) in einem späteren Train.
+7. MA-Oberfläche Stufe 1a/1b, nur nach Entscheid des Inhabers.
+8. Prüfen, ob die QCM-Entscheide vom 27.10. umgesetzt sind.
 
 ## 6. Entscheide des Inhabers, Stand 20:05Z
 - **Duplikate** (mitarbeiter_email 6, mitarbeiter_name 11): Der Deploy zeigt die Paare **nur in seiner Sitzung**, der Inhaber entscheidet Paar für Paar. Nichts auf GitHub, nichts zusammenführen ohne OK.
