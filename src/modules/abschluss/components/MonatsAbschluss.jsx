@@ -12,7 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
 import { euro, euroOderStrich } from "../../../lib/format.js";
-import { C } from "../../../styles.js";
+import { C } from "../../../styles.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import LeseFehler from "../../../components/LeseFehler.jsx";
 // 04.09.2026 — RÈGLE (1) DE WILFRID (13 h 30) : « avant un acte qui peut être
 // très important, on doit demander si elle est sûre ET dire que c'est
 // irréversible ». Fermer un mois de paie est l'exemple que la règle cite mot
@@ -238,7 +238,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     setBusy(false);
   };
 
-  if (laedt) return null;
+  const lese = leseZustand([q]); if (lese.zustand === "fehler") return <section className="sec"><LeseFehler text="Abschluss-Stand nicht lesbar" onErneut={lese.erneut} anker="lohn-abschluss.fehler" /></section>; if (laedt) return <section className="sec"><div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div></section>; // W1-j (17-M5): Lesefehler ist kein offener Monat, beim Laden Skelett statt nichts
 
   return (
     <section className="sec">

@@ -81,7 +81,7 @@ import { periodeGrundKlaeren } from "../periodeGrund.js";
 // 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
-import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx";
+import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import LeseFehler from "../../../components/LeseFehler.jsx";
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -2285,7 +2285,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
       <span className="kf-laden-t">{tt("Wird geladen …")}</span>
       <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
     </div>
-  );
+  ); if (fp.fehler) return <LeseFehler text="Fuhrpark konnte nicht geladen werden" onErneut={fp.erneut} anker="fuhrpark.fehler" />; // W1-j (09-M3): Lesefehler ist kein leerer Fuhrpark
 
   // Wortlaut 24.07 (23) : le Kraftstoff-Manager voit TOUT le Fuhrpark mais
   // n'y écrit RIEN. Le serveur l'impose déjà (pas de permission

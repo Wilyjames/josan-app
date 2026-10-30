@@ -21,7 +21,7 @@ import { unterkunftRepository, unterkunftZuordnungRepository,
 import { REGELN_STANDARD } from "../logic.js";
 import { niemandVorOrt } from "../../../lib/woche.js";
 import { gleicherName } from "../../../lib/format.js";
-import { heuteIso } from "../../../lib/dates.js";
+import { heuteIso } from "../../../lib/dates.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import LeseFehler from "../../../components/LeseFehler.jsx";
 // F2 (update 13, Wortlaut 219) : la Schicht de nuit se lit dans l'horaire du
 // plan, et pas ailleurs. La règle est pure, donc le banc la joue telle quelle.
 // WORTLAUT 269 — « le module unterkunft doit être également lié au
@@ -123,7 +123,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   //  (Ce drapeau est distinct de la prop `geladen` de l'Übersicht, qui garde
   //   l'ÉMISSION des avis — n°316 — et compte cinq sources différentes.)
   // ============================================================
-  const alleGeladen = qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess;
+  const lese = leseZustand([qU, qZ, qV, qZa, qR]); const alleGeladen = lese.zustand === "bereit"; // W1-j (08-B1): `isSuccess` allein liess das Skelett OHNE ENDE stehen; Fehler → Text und „Erneut versuchen“, offline → letzter Stand
 
   // §6 — qui est planifié où : l'Einsatzplanung nourrit le calcul du besoin.
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
@@ -301,7 +301,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
       </div>
 
-      {!alleGeladen &&
+      {lese.zustand === "fehler" && <LeseFehler text="Unterkünfte konnten nicht geladen werden" onErneut={lese.erneut} anker="unterkunft.fehler" />}{lese.veraltet && <LeseFehler veraltet onErneut={lese.erneut} anker="unterkunft.veraltet" />}{lese.zustand === "laedt" &&
         <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />

@@ -37,7 +37,7 @@ export function useFuhrpark() {
       // gescheitert ist, liefert dieser Hook das Ersatzobjekt mit
       // `fahrzeuge: []` — wer daraus Schlüsse zieht (der TÜV-Wächter räumt
       // Glocken ab), fragt zuerst hier.
-      geladen: !!q.isSuccess,
+      geladen: !!q.isSuccess, fehler: !!q.isError && q.data === undefined, erneut: () => q.refetch().then(() => {}, () => {}), // W1-j (Audit 09-M3): gescheitert ohne Stand ≠ leer
       fahrzeuge: daten.fahrzeuge,
       zuordnungen: daten.zuordnungen,
       einstellungen: daten.einstellungen,
@@ -101,7 +101,7 @@ export function useFuhrpark() {
       panneStatusSetzen: aktion(({ id, ...p }) => fuhrparkRepository.panneStatusSetzen(id, p)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, q.isSuccess]);
+  }, [q.data, q.isLoading, q.isSuccess, q.isError, q.refetch]);
 }
 
 /** Verbrauch programmé (Auto & Bus) — repli du calcul quand aucun
