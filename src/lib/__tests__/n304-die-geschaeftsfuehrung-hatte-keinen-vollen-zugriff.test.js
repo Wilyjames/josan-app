@@ -109,7 +109,7 @@ describe("n304 · UNIT — istAdmin dit le niveau Administrator, et rien d'autre
 // ==================================================
 //  SOURCE — là où le défaut vivait, et là où la divergence renaîtrait
 // ==================================================
-describe("n304 · SOURCE — une seule autorité, huit sites, une exception nommée", () => {
+describe("n304 · SOURCE — une seule autorité, sept sites, une exception nommée", () => {
   it("⑥ les DEUX montages de MaterialVerfolgung passent la décision de l'autorité", () => {
     expect(zaehl(APP, "admin={istAdmin(drole)}")).toBe(2);
     expect(zaehl(APP, "<MaterialVerfolgung ")).toBe(2);
