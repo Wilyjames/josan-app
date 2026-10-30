@@ -8,7 +8,12 @@ Quellen:
 
 Verweise: `NN-Befund` zeigt auf eine Einzeldatei (z. B. `13-H1`). `G<n>` zeigt auf die deduplizierte Liste in `GESAMT-K4.md` §3. `W1-x` zeigt auf ein Paket in `GESAMT-K3.md`.
 
-**Bereich 32 (Boot-Messung aller 16 Rollen) fehlt.** `audit/business-32` lag bei der Konsolidierung nicht auf `origin`. Die Zeitwerte unten stammen aus den lokalen Bank-Läufen der Bereiche 01–20.
+**Nachtrag 30.10.:** Bereich 32 (Boot-Messung aller 16 Rollen, `audit/business-32` @ `2655e3ab5`) liegt jetzt als `32-boot-messung.md` in diesem Ordner. Er hat 0 blockierende, 3 hohe, 2 mittlere und 3 kleine Befunde und bestätigt § 7:
+- MA auf 390 px kalt 5,26 s, warm 3,94 s.
+- Dispo-Rollen auf 390 px warm 3,1–3,6 s, also über 3 s; nur `qm` liegt mit 2,95 s darunter.
+- Desktop: alle Rollen kalt ≈ 4 s, warm ≤ 2,5 s.
+
+Alle Lücken samt Paketen führt `LUECKEN-STAND.md`.
 
 ## 1. Gesamturteil
 
