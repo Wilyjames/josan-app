@@ -7,26 +7,26 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-30T23:09:02.543Z",
- "kopf": "a20b4e112b166d93cca01dad4980d5c2d1766c74",
+ "gemessenAm": "2026-10-30T23:27:20.142Z",
+ "kopf": "544b949ce65fbc9f027d351f579232f5676bc904",
  "sockel": "71d168f346bc7d7fcc036f99ee8a46e85d37535b",
- "ligneEtat": "4444 des 7427 gestes jouables, 59,8 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
+ "ligneEtat": "4447 des 7431 gestes jouables, 59,8 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
  "synthese": {
-  "text": "jouables 4444/7427 (59,8 %), à blanc 450 de plus (recette à écrire), écartés 1397, fautifs 1586, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7427,
-  "spielbar": 4444,
+  "text": "jouables 4447/7431 (59,8 %), à blanc 451 de plus (recette à écrire), écartés 1397, fautifs 1587, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7431,
+  "spielbar": 4447,
   "prozent": 59.8,
-  "nurTrocken": 450,
+  "nurTrocken": 451,
   "ausgeschlossen": 1397,
-  "fehlerhaft": 1586,
+  "fehlerhaft": 1587,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
-  "tageFertig": 13,
+  "tageFertig": 12,
   "tageLeer": 0,
-  "gestenGelesen": 7427,
+  "gestenGelesen": 7431,
   "ursachen": {
-   "aucune recette": 978,
+   "aucune recette": 979,
    "essai interdit sans ancre": 546,
    "basis fautif": 68,
    "WRONG ACTOR sans basis": 52,
@@ -36,8 +36,8 @@
   "topObstacles": [
    {
     "cause": "aucune recette",
-    "jours": 14,
-    "fautifs": 978
+    "jours": 15,
+    "fautifs": 979
    },
    {
     "cause": "essai interdit sans ancre",
@@ -53,8 +53,8 @@
   "obstaclesComplets": [
    {
     "cause": "aucune recette",
-    "jours": 14,
-    "fautifs": 978
+    "jours": 15,
+    "fautifs": 979
    },
    {
     "cause": "essai interdit sans ancre",
@@ -120,7 +120,7 @@
     ]
    },
    "verwaltungRepository": {
-    "occurrences": 40,
+    "occurrences": 41,
     "portes": [
      "verwaltungRepository.dokumentAnfordern",
      "verwaltungRepository.dokumentLoeschen",
@@ -740,6 +740,12 @@
      "verwaltungRepository.psaBestellungSpeichern"
     ]
    },
+   "urlaubverw": {
+    "occurrences": 5,
+    "portes": [
+     "verwaltungRepository.urlaubSpeichern"
+    ]
+   },
    "Dokumente & Scheine": {
     "occurrences": 4,
     "portes": [
@@ -772,12 +778,6 @@
      "notationRepository.bewertungLoeschen",
      "notationRepository.bewertungZuruecknehmen",
      "notationRepository.schuldEntscheiden"
-    ]
-   },
-   "urlaubverw": {
-    "occurrences": 4,
-    "portes": [
-     "verwaltungRepository.urlaubSpeichern"
     ]
    },
    "abwesenheiten": {
@@ -860,12 +860,14 @@
    },
    "woche3": {
     "gesamt": 424,
-    "spielbar": 415,
+    "spielbar": 414,
     "ausgeschlossen": 9,
-    "fehlerhaft": 0,
-    "nurTrocken": 0,
+    "fehlerhaft": 1,
+    "nurTrocken": 1,
     "schema": 0,
-    "ursachen": {}
+    "ursachen": {
+     "aucune recette": 1
+    }
    },
    "stoerung": {
     "gesamt": 177,
@@ -877,8 +879,8 @@
     "ursachen": {}
    },
    "kontrolle": {
-    "gesamt": 3307,
-    "spielbar": 1501,
+    "gesamt": 3309,
+    "spielbar": 1503,
     "ausgeschlossen": 220,
     "fehlerhaft": 1586,
     "nurTrocken": 450,
@@ -902,8 +904,8 @@
     "ursachen": {}
    },
    "deckung": {
-    "gesamt": 834,
-    "spielbar": 831,
+    "gesamt": 836,
+    "spielbar": 833,
     "ausgeschlossen": 3,
     "fehlerhaft": 0,
     "nurTrocken": 0,
@@ -1158,16 +1160,16 @@
   },
   {
    "tag": "2026-11-27",
-   "gesamt": 555,
-   "spielbar": 259,
+   "gesamt": 561,
+   "spielbar": 264,
    "ausgeschlossen": 202,
-   "fehlerhaft": 94,
+   "fehlerhaft": 95,
    "nurTrocken": 28,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
     "aucune recette": 59,
-    "essai interdit sans ancre": 21,
+    "essai interdit sans ancre": 22,
     "WRONG ACTOR sans basis": 11,
     "basis fautif": 11,
     "gabarit sans valeurs": 2,
@@ -1193,15 +1195,15 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 248,
-     "spielbar": 125,
+     "gesamt": 252,
+     "spielbar": 128,
      "ausgeschlossen": 29,
-     "fehlerhaft": 94,
+     "fehlerhaft": 95,
      "nurTrocken": 28,
      "schema": 0,
      "ursachen": {
       "aucune recette": 59,
-      "essai interdit sans ancre": 21,
+      "essai interdit sans ancre": 22,
       "WRONG ACTOR sans basis": 11,
       "basis fautif": 11,
       "gabarit sans valeurs": 2,
@@ -1209,8 +1211,8 @@
      }
     },
     "deckung": {
-     "gesamt": 39,
-     "spielbar": 39,
+     "gesamt": 41,
+     "spielbar": 41,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -1742,15 +1744,15 @@
   },
   {
    "tag": "2026-12-07",
-   "gesamt": 240,
-   "spielbar": 189,
+   "gesamt": 238,
+   "spielbar": 188,
    "ausgeschlossen": 9,
-   "fehlerhaft": 42,
+   "fehlerhaft": 41,
    "nurTrocken": 3,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "essai interdit sans ancre": 32,
+    "essai interdit sans ancre": 31,
     "aucune recette": 10
    },
    "quellen": {
@@ -1773,14 +1775,14 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 113,
-     "spielbar": 64,
+     "gesamt": 111,
+     "spielbar": 63,
      "ausgeschlossen": 7,
-     "fehlerhaft": 42,
+     "fehlerhaft": 41,
      "nurTrocken": 3,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 32,
+      "essai interdit sans ancre": 31,
       "aucune recette": 10
      }
     },
@@ -2108,22 +2110,26 @@
   {
    "tag": "2026-12-15",
    "gesamt": 119,
-   "spielbar": 110,
+   "spielbar": 109,
    "ausgeschlossen": 9,
-   "fehlerhaft": 0,
-   "nurTrocken": 0,
+   "fehlerhaft": 1,
+   "nurTrocken": 1,
    "schema": 0,
    "ordnung": 0,
-   "ursachen": {},
+   "ursachen": {
+    "aucune recette": 1
+   },
    "quellen": {
     "woche3": {
      "gesamt": 61,
-     "spielbar": 60,
+     "spielbar": 59,
      "ausgeschlossen": 1,
-     "fehlerhaft": 0,
-     "nurTrocken": 0,
+     "fehlerhaft": 1,
+     "nurTrocken": 1,
      "schema": 0,
-     "ursachen": {}
+     "ursachen": {
+      "aucune recette": 1
+     }
     },
     "stoerung": {
      "gesamt": 9,
