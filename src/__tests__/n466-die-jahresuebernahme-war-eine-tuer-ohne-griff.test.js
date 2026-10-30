@@ -73,10 +73,14 @@ describe("n°466 · la reprise d'année a une poignée, et sa panne se dit", () 
   });
 
   it("⑤ la porte, elle, n'a pas changé : elle reste idempotente et elle trace", () => {
-    const i = PORTE.indexOf("async urlaubJahrUebernehmen(maId, jahr, akteur)");
+    // 30.10.2026 · K1 (18-H4) : la porte prend `opts` (droit du contrat, faits) et bascule
+    // aussi un compte SANS poche ; elle reste idempotente (rien à faire, rien d'écrit).
+    const i = PORTE.indexOf("async urlaubJahrUebernehmen(maId, jahr, akteur, opts = {})");
     expect(i, "la porte existe toujours").toBeGreaterThan(0);
     const corps = bisNaechsteMethode(PORTE, i);
-    expect(corps).toContain("urlaub_jahreswechsel");            // la trace
-    expect(corps).toMatch(/if \(!ueb\.uebernommen\) return \{ uebernommen: 0/); // rien à reporter, rien d'écrit
+    // 30.10.2026 · K1 : la ligne est écrite par `jahreswechselSpur` (jahreswechsel.js), commune aux trois portes.
+    expect(corps).toContain("await spure(jahreswechselSpur(");    // la trace
+    expect(readFileSync(join(RACINE, "src/modules/verwaltung/jahreswechsel.js"), "utf8")).toContain('aktion: "urlaub_jahreswechsel"');
+    expect(corps).toMatch(/if \(!ueb\.uebernommen && !ueb\.gewechselt\) return \{ uebernommen: 0/); // rien à reporter, rien d'écrit
   });
 });

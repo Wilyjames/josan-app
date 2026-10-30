@@ -21326,17 +21326,17 @@ function MaStunden({data,name,befund}){ // 22.10, ordre de Wilfrid (volet 3) : l
         // ============================================================
         const kontoRoh=(vwMa.urlaubKonto||{})[ma&&ma.id]||{};
         const now=new Date();
-        const anzJ=urlaubKontoAnzeige(kontoRoh,now);
-        const konto=anzJ.konto;
         const std=urlaubsAnspruchStandard(ma||{});
-        const anz=urlaubAnspruchAnzeige(konto,std);
-        const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());
-        const total=anz.wert==null?0:anz.wert;
-        // n°235 : ce qu'il a RÉELLEMENT pris — un jour repris par un Krank ou
-        // par une journée de bureau n'est pas un congé pris. Même autorité que
-        // le Nachweis, pour que les deux écrans disent le même nombre.
+        // n°235 : ce qu'il a RÉELLEMENT pris — un jour repris par un Krank ou par une journée de bureau n'est pas un congé pris (même autorité que le Nachweis).
         const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,
-          schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,konto)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris
+          schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,kontoRoh)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris
+        // 30.10.2026 (18-H1/H4) : le passage d'année EN LECTURE prend le droit du contrat et ces faits — le report de l'an passé est celui que la Verwaltung écrira.
+        const anzJ=urlaubKontoAnzeige(kontoRoh,now,{standard:std,belegtDurch:belegtU});
+        const konto=anzJ.konto;
+        const anz=urlaubAnspruchAnzeige(konto,std);
+        const yr=konto.jahr||now.getFullYear();
+        const total=anz.wert==null?0:anz.wert;
+        // 18-H4 : l'année du titre est celle du compte MONTRÉ (un compte sans poche disait « Urlaubsanspruch 2026 » en 2027).
         const genU=urlaubGenommenEffektiv(konto,belegtU);
         const usedThis=genU.effektiv;
         const uebertrag=uebertragGueltig(konto,now)?(+konto.uebertrag||0):0;

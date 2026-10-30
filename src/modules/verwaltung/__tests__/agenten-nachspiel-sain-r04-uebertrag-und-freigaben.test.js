@@ -119,7 +119,10 @@ describe("R04 ③a · SAIN — aucune porte n'ecrit un Uebertrag sans son annee"
     const r = await verwaltungRepository.urlaubJahrUebernehmen("P-SAIN-A4", 2027, "Verwaltung");
     expect(r.uebernommen, "la poche 2027 s'ouvre").toBeGreaterThan(0);
     const k = await kontoImLager("P-SAIN-A4");
-    expect(+k.uebertrag).toBe(4);
+    // 30.10.2026 · K1 (18-H1) : le report de 2025 (4) est mort le 01.04.2026 ; il
+    // ne revit pas en 2027. Le report écrit est le reste de 2026 : 24 − 4 = 20.
+    expect(+k.uebertrag).toBe(20);
+    expect(+k.uebertragJahre[2026], "l'ancien report est rangé, pas perdu").toBe(4);
     expect(+k.jahr, "l'annee visee est ECRITE").toBe(2027);
   });
 

@@ -76,7 +76,8 @@ describe("Q22 affichage · le tableau général dit 18 avant toute ouverture de 
 
     // Ce que fait la ligne du tableau général (mêmes arguments que l'écran).
     const rest = urlaubRestAnzeige(k, IM_JAHR_2027, 24, {});
-    expect(rest.wert, "24 − 6 : les jours de janvier comptent, la fiche n'a pas eu à s'ouvrir").toBe(18);
+    // 30.10.2026 · K1 (18-H1/H4) : le reste de 2026 (24 − 4 = 20) passe en report jusqu'au 31.03.2027.
+    expect(rest.wert, "24 + 20 − 6 : les jours de janvier comptent, la fiche n'a pas eu à s'ouvrir").toBe(38);
     expect(rest.unbekannt, "le droit est connu — 24 saisis").toBe(false);
   });
 
@@ -88,8 +89,9 @@ describe("Q22 affichage · le tableau général dit 18 avant toute ouverture de 
     expect(anz.vonJahr, "et l'écran sait de quelle année ils viennent").toBe(2026);
     const gen = urlaubGenommenEffektiv(anz.konto, {});
     expect(gen.effektiv, "Genommen affiché").toBe(6);
-    // 24 (Anspruch) + 0 (Übertrag) − 6 (Genommen) = 18 (Rest) : la ligne se lit.
-    expect(24 + 0 - gen.effektiv).toBe(urlaubRestAnzeige(k, IM_JAHR_2027, 24, {}).wert);
+    // 24 (Anspruch) + 20 (Übertrag, reste de 2026 — K1, 18-H1) − 6 (Genommen) = 38 (Rest) : la ligne se lit.
+    expect(anz.konto.uebertrag).toBe(20);
+    expect(24 + anz.konto.uebertrag - gen.effektiv).toBe(urlaubRestAnzeige(k, IM_JAHR_2027, 24, {}).wert);
   });
 
   it("le solde de l'année ÉCRITE ne bouge pas : en 2026 la ligne dit toujours 20", async () => {
@@ -138,7 +140,8 @@ describe("Q22 affichage · avant et après la reprise, un seul chiffre", () => {
 
     const apres = urlaubRestAnzeige(k2, IM_JAHR_2027, 24, {}).wert;
     expect(apres, "le chiffre écrit est celui qu'on affichait déjà").toBe(avant);
-    expect(apres).toBe(18);
+    // 30.10.2026 · K1 (18-H1/H4) : le reste de 2026 (24 − 4 = 20) passe en report jusqu'au 31.03.2027.
+    expect(apres).toBe(38);
     expect(urlaubKontoAnzeige(k2, IM_JAHR_2027).uebernommen,
       "plus rien à replier : la poche 2027 est vidée").toBe(0);
   });
@@ -163,11 +166,14 @@ describe("Q22 affichage · les gardes", () => {
     expect(urlaubRestAnzeige(k, IM_JAHR_2027, 24).wert).toBe(22);
   });
 
-  it("une fiche en retard SANS poche pour l'année affichée garde son compteur", () => {
+  it("une fiche en retard SANS poche pour l'année affichée passe quand même à l'année affichée", () => {
+    // 30.10.2026 · K1 (18-H4) : « garde son compteur » était le défaut — le compte
+    // restait sur 2026 (Rest 20 en 2027, « Urlaubsanspruch 2026 »). Les 4 jours
+    // appartiennent à 2026 ; 2027 ouvre avec 24 et le reste 2026 (20) en report.
     const k = { anspruch: 24, genommen: 4, jahr: 2026 };
     expect(urlaubKontoAnzeige(k, IM_JAHR_2027).uebernommen).toBe(0);
-    expect(urlaubRestAnzeige(k, IM_JAHR_2027, 24).wert,
-      "on n'invente pas une remise à zéro que personne n'a demandée").toBe(20);
+    expect(urlaubKontoAnzeige(k, IM_JAHR_2027).konto).toMatchObject({ jahr: 2027, genommen: 0, uebertrag: 20 });
+    expect(urlaubRestAnzeige(k, IM_JAHR_2027, 24).wert).toBe(44);
   });
 
   it("un compte sans année écrite, un compte vide, un `now` absurde : rien ne casse", () => {
@@ -184,7 +190,7 @@ describe("Q22 affichage · les gardes", () => {
 
   it("un `now` donné en chaîne (comme le fait un appelant pressé) est compris", () => {
     const k = { anspruch: 24, genommen: 4, jahr: 2026, genommenJahre: { 2027: 6 } };
-    expect(urlaubRestAnzeige(k, "2027-02-02T09:00:00", 24).wert).toBe(18);
+    expect(urlaubRestAnzeige(k, "2027-02-02T09:00:00", 24).wert).toBe(38);   // 30.10.2026 · K1 : 24 + 20 (reste 2026) − 6
   });
 });
 
@@ -194,12 +200,16 @@ describe("Q22 affichage · les gardes", () => {
 describe("Q22 affichage · le 30.03 se juge sur l'année ÉCRITE", () => {
   it("un Übertrag 2026 périmé ne revit pas parce que l'écran replie la poche", () => {
     const k = { anspruch: 24, genommen: 4, uebertrag: 3, jahr: 2026, genommenJahre: { 2027: 6 } };
-    // Si l'affichage faisait passer le compte à 2027, le report redeviendrait
-    // valide jusqu'au 30.03.2027 et le solde dirait 21. L'écran ne décide pas
-    // d'un passage d'année : il ne replie QUE les jours pris.
-    expect(urlaubRestAnzeige(k, IM_JAHR_2027, 24).wert).toBe(18);
+    // Le défaut que ce banc gardait : l'Übertrag 3 (de 2025) revivant jusqu'au
+    // 31.03.2027 — le solde dirait 21 (24 + 3 − 6). 30.10.2026 · K1 (18-H1) :
+    // l'affichage passe à 2027 avec le report CALCULÉ du reste de 2026
+    // (24 − 4 = 20), jamais avec l'ancien 3 : 24 + 20 − 6 = 38, et le 01.04 : 18.
+    expect(urlaubRestAnzeige(k, IM_JAHR_2027, 24).wert).not.toBe(21);
+    expect(urlaubRestAnzeige(k, IM_JAHR_2027, 24).wert).toBe(38);
+    expect(urlaubRestAnzeige(k, new Date("2027-04-01T09:00:00"), 24).wert).toBe(18);
+    expect(urlaubKontoAnzeige(k, IM_JAHR_2027).konto.uebertrag, "l'ancien 3 ne revit pas").toBe(20);
     expect(urlaubKontoAnzeige(k, IM_JAHR_2027).konto.jahr,
-      "l'année affichée reste celle du magasin").toBe(2026);
+      "l'année affichée est celle du compte montré").toBe(2027);
   });
 });
 
@@ -210,7 +220,7 @@ describe("Q22 affichage · le tableau général de l'onglet Urlaub applique la r
   it("VerwaltungBereich.jsx importe et appelle `urlaubKontoAnzeige`", () => {
     expect(JSX, "la règle vient du module, elle n'est pas recopiée à l'écran")
       .toMatch(/import[\s\S]*urlaubKontoAnzeige[\s\S]*from "\.\.\/logic\.js"/);
-    expect(JSX).toMatch(/urlaubKontoAnzeige\(kRoh,\s*now\)/);
+    expect(JSX).toMatch(/urlaubKontoAnzeige\(kRoh,\s*now[,)]/);   // 30.10.2026 · K1 : + { standard, belegtDurch }
   });
 
   it("les cellules Anspruch/Genommen/Rest lisent le compte REPLIÉ, le formulaire le compte BRUT", () => {

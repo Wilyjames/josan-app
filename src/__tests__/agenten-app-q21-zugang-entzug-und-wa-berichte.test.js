@@ -240,7 +240,8 @@ describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () =>
   });
 
   it("la poche est repliée UNE fois, en lecture, et tout le bloc lit ce compte-là", () => {
-    expect(bloc()).toContain("const anzJ=urlaubKontoAnzeige(kontoRoh,now);");
+    // 30.10.2026 · K1 (18-H1/H4) : le passage d'année en lecture reçoit le droit du contrat et les faits.
+    expect(bloc()).toContain("const anzJ=urlaubKontoAnzeige(kontoRoh,now,{standard:std,belegtDurch:belegtU});");
     expect(bloc()).toContain("const konto=anzJ.konto;");
     // Le « Genommen » affiche ne peut plus venir d'un autre compte que le
     // « Rest » juste dessous : c'est la contradiction que le tableau de la
@@ -251,7 +252,9 @@ describe("Q22 · les congés du salarié : quatre lignes, un seul compte", () =>
   });
 
   it("l'année affichée suit le chiffre affiché", () => {
-    expect(bloc()).toContain("const yr=anzJ.uebernommen?now.getFullYear():(kontoRoh.jahr||now.getFullYear());");
+    // 30.10.2026 · K1 (18-H4) : l'ancienne ligne suivait la POCHE, et un compte sans poche
+    // titrait « Urlaubsanspruch 2026 » en 2027. Le compte montré porte désormais son année.
+    expect(bloc()).toContain("const yr=konto.jahr||now.getFullYear();");
   });
 
   it("la règle vient du module — l'écran ne la recopie pas", () => {

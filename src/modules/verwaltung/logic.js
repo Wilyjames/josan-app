@@ -10,7 +10,7 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js";
-import { isoDay, berlinDatum } from "../../lib/dates.js";
+import { isoDay, berlinDatum } from "../../lib/dates.js"; import { jahresUebergangRechnen } from "./jahreswechsel.js";   // 30.10.2026 · 18-H1/H4 : la règle du passage d'année vit dans un fichier NEUF (1:1)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
@@ -941,7 +941,7 @@ export function urlaubRestAnzeige(konto, now = new Date(), standard = null, bele
   const k = konto || {};
   const roh = k.anspruch;
   const unbekannt = (roh == null || String(roh).trim() === "") && standard == null;
-  const anz = urlaubKontoAnzeige(k, now).konto;
+  const anz = urlaubKontoAnzeige(k, now, { standard, belegtDurch }).konto;   // 18-H1 : le report de l'an passé se calcule avec le MÊME droit et les MÊMES faits
   return { wert: urlaubRest(anz, now, standard, belegtDurch), unbekannt };
 }
 
@@ -962,30 +962,30 @@ export function urlaubRestAnzeige(konto, now = new Date(), standard = null, bele
  *  n'écrit rien, ne trace rien, ne touche pas au magasin. Elle rend le compte
  *  TEL QUE LA REPRISE L'ÉCRIRA quand la fiche s'ouvrira : même fonction pure
  *  `jahresUebergang`, même garde que l'écran (le compte est resté sur une année
- *  ANTÉRIEURE à celle qu'on affiche), et on n'en garde que `genommen`. Le
- *  reste — `jahr`, `uebertrag`, `genommenJahre`, `gebuchteAntraege` — vient du
- *  magasin, inchangé : un écran ne décide pas d'un passage d'année, il le
- *  montre. La mort du report au 30.03 continue donc de se juger sur l'année
- *  ÉCRITE (`uebertragGueltig`), au plus prudent.
+ *  ANTÉRIEURE à celle qu'on affiche). 30.10.2026 · 18-H1/H4 : « on n'en garde
+ *  que `genommen` » ÉTAIT LES DEUX VÉRITÉS (22 dans la liste, 25 à la fiche, et
+ *  un compte sans poche resté sur l'an passé). On rend désormais le compte
+ *  ENTIER tel qu'il sera écrit — année, genommen, report calculé du reste de
+ *  l'an passé (`opts` = { standard, belegtDurch }, les mêmes que l'écriture).
  *
  *  Idempotente par construction : une fois la reprise ÉCRITE, la poche de
  *  l'année visée vaut 0 et cette lecture ne change plus rien — le tableau
  *  affiche le même chiffre avant et après, il n'y a pas deux vérités.
  *
- *  Rend { konto, uebernommen, vonJahr } — `uebernommen === 0` signifie
- *  « rien à replier », et `konto` est alors l'objet reçu, inchangé. */
-export function urlaubKontoAnzeige(konto, now = new Date()) {
+ *  Rend { konto, uebernommen, vonJahr, gewechselt } — `gewechselt` : le passage
+ *  n'est pas encore ÉCRIT ; sans passage, `konto` est l'objet reçu, inchangé. */
+export function urlaubKontoAnzeige(konto, now = new Date(), opts = {}) {
   const k = konto || {};
   const d = now instanceof Date ? now : new Date(now);
   const jahr = isNaN(d) ? new Date().getFullYear() : d.getFullYear();
   const von = +k.jahr || 0;
   // Pas d'année écrite, ou fiche déjà à jour (voire en avance sur l'écran) :
   // rien à replier. On ne ramène JAMAIS un compte en arrière pour l'afficher.
-  if (!(von > 0) || von >= jahr) return { konto: k, uebernommen: 0, vonJahr: von || null };
-  const ueb = jahresUebergang(k, jahr);
-  if (!ueb.uebernommen) return { konto: k, uebernommen: 0, vonJahr: ueb.vonJahr };
-  return { konto: { ...k, genommen: ueb.konto.genommen },
-    uebernommen: ueb.uebernommen, vonJahr: ueb.vonJahr };
+  if (!(von > 0) || von >= jahr) return { konto: k, uebernommen: 0, vonJahr: von || null, gewechselt: false };
+  const ueb = jahresUebergang(k, jahr, opts || {});
+  // Lecture pure : rien n'est écrit ni tracé ; l'écriture reste aux portes.
+  return { konto: ueb.konto, uebernommen: ueb.uebernommen, vonJahr: ueb.vonJahr,
+    gewechselt: ueb.gewechselt };
 }
 
 /** Ce qu'il faut AFFICHER comme Anspruch : la saisie si elle existe, sinon le
@@ -1299,31 +1299,31 @@ export function jahreVonTagen(tage) {
  *  2026 rend exactement 4), et la reprise reste idempotente : une poche vidée
  *  ne se replie pas deux fois.
  *
- *  Un compte SANS poche pour l'année visée n'est pas touché : on n'écrase
- *  jamais un `genommen` saisi à la main par un zéro que personne n'a demandé.
+ *  30.10.2026 · K1-URLAUB-JAHR (Audit 18-H1/H4, Frist 01.01.2027) — LE
+ *  PASSAGE VERS UNE ANNÉE PLUS TARDIVE EST UN VRAI JAHRESWECHSEL. Mesuré : le
+ *  compte {2026, Anspruch 24, genommen 10, Übertrag 3, poche {2027: 2}} passait
+ *  en 2027 avec Übertrag 3 — le report de 2025, mort le 01.04.2026, revivait
+ *  jusqu'au 31.03.2027 (Rest 25) et les 14 jours restants de 2026 manquaient.
+ *  Et « un compte SANS poche n'est pas touché » laissait le compte sur l'an
+ *  passé (Rest 14, « Urlaubsanspruch 2026 » en février 2027) : le `genommen`
+ *  d'un compte appartient à SON année. Désormais, année après année :
+ *   · Übertrag = max(0, urlaubRest(an passé au 31.12.)) — avec `opts.standard`
+ *     (le droit du contrat) et `opts.belegtDurch` (les jours repris par Krank) ;
+ *   · l'ancien report reste dans `uebertragJahre[an passé]` (Rückweg) ;
+ *   · le `genommen` de l'an passé rentre dans sa poche, l'année nouvelle
+ *     reprend la sienne (0 sans poche). Revenir à l'année d'avant rend
+ *     genommen ET report d'origine. Le même-année et le retour gardent la
+ *     règle de Q22 ci-dessus.
  *
- *  Fonction PURE — rend `{ konto, uebernommen, vonJahr }` ; `uebernommen === 0`
- *  signifie « rien à reprendre », et `konto` est alors l'objet reçu, inchangé.
- *  L'`uebertrag` n'est pas touché ici : sa mort au 30.03 est une autre règle
- *  (`uebertragGueltig`), et le recalculer ici inventerait des jours. */
-export function jahresUebergang(konto, jahr) {
-  const k = konto || {};
-  const ziel = +jahr || +k.jahr || new Date().getFullYear();
-  const vonJahr = +k.jahr || null;
-  const poche = { ...(k.genommenJahre || {}) };
-  const uebernommen = +poche[String(ziel)] || 0;
-  if (!(uebernommen > 0)) return { konto: k, uebernommen: 0, vonJahr };
-  poche[String(ziel)] = 0;
-  // Même année : la poche se replie SUR le compteur (cas rare — des jours de
-  // l'année en cours mis de côté par un autre chemin).
-  let genommen = (+k.genommen || 0) + uebernommen;
-  if (vonJahr && vonJahr !== ziel) {
-    // Vraie bascule : l'année qui s'ouvre ne porte QUE ses jours, et l'année
-    // qu'on quitte range les siens dans sa poche — rien ne disparaît.
-    poche[String(vonJahr)] = (+poche[String(vonJahr)] || 0) + (+k.genommen || 0);
-    genommen = uebernommen;
-  }
-  return { konto: { ...k, jahr: ziel, genommen, genommenJahre: poche }, uebernommen, vonJahr };
+ *  Fonction PURE — rend `{ konto, uebernommen, vonJahr, gewechselt }` ;
+ *  `uebernommen` = jours repris de la poche, `gewechselt` = l'année a changé.
+ *  Sans poche ni changement d'année, `konto` est l'objet reçu, inchangé. La
+ *  règle vit dans `./jahreswechsel.js` (fichier neuf : ce fichier-ci est cité
+ *  ligne par ligne), et `urlaubRest` lui est passé pour éviter un cycle.
+ *  Les questions ouvertes au propriétaire (date de mort du report, ordre de
+ *  consommation, Teilzeit, prorata) sont dans le RENDU K1 du 30.10.2026. */
+export function jahresUebergang(konto, jahr, opts = {}) {
+  return jahresUebergangRechnen(konto, jahr, opts || {}, urlaubRest);
 }
 
 /** Date de remise à zéro du Übertrag pour un Jahr donné : LE 30 MARS.

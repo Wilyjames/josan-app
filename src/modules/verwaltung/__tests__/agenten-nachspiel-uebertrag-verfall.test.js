@@ -100,8 +100,11 @@ describe("NACHSPIEL R04③ ⓑ — le report meurt-il au 1er janvier ?", () => {
       { anspruch: 24, genommen: 2, uebertrag: 5, jahr: 2026 }, "Verwaltung");
     await verwaltungRepository.urlaubJahrUebernehmen(MA, 2027, "Verwaltung");
     const k = kontoAus();
+    // 30.10.2026 · K1 (18-H1) : le report 2025 (5), mort le 01.04.2026, ne revit pas ;
+    // le report de 2027 est le reste de 2026 (24 − 2), et l'ancien est rangé.
     expect(+k.uebertrag || 0,
-      "aucune porte ne recharge le report en changeant d'année").toBe(5);
+      "le report en changeant d'année est le reste de l'an passé, jamais l'ancien").toBe(22);
+    expect(+k.uebertragJahre[2026]).toBe(5);
     expect(uebertragGueltig(k, new Date("2027-01-02T09:00:00")),
       "si l'année écrite a bougé, le 30.03 se juge sur la NOUVELLE — jamais sur l'horloge seule")
       .toBe(k.jahr === 2027);

@@ -469,7 +469,13 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
     expect(k.genommen, "la saisie fait foi quand il n'y a rien à reprendre").toBe(2);
     const u = await verwaltungRepository.urlaubJahrUebernehmen("P-R04-JAHR7", 2028, "System");
     expect(u.uebernommen).toBe(0);
-    expect(u.konto.jahr, "sans poche, la porte de lecture n'écrit rien du tout").toBe(2027);
+    // 30.10.2026 · K1 (18-H4) : « sans poche, rien » laissait le compte sur l'an passé
+    // (Rest 14 et « Urlaubsanspruch 2026 » en 2027). Le compte passe, et RIEN ne se
+    // perd : les 2 jours de 2027 sont dans leur poche, le reste de 2027 devient report.
+    expect(u.konto.jahr).toBe(2028);
+    expect(+u.konto.genommen).toBe(0);
+    expect(+u.konto.genommenJahre[2027]).toBe(2);
+    expect(u.konto.uebertrag).toBe(22);
   });
 });
 

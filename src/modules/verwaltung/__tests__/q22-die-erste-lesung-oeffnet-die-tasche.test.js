@@ -80,8 +80,11 @@ describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
     // AVANT que la porte de première lecture n'ait écrit quoi que ce soit.
     expect(urlaubRest(vorher, new Date("2027-02-02T09:00:00"), 24, {}),
       "sans reprise ni repli d'affichage, le calcul est trop généreux").toBe(20);
+    // 30.10.2026 · K1 (18-H1) : le reste de 2026 (24 − 4 = 20) passe en report
+    // jusqu'au 31.03.2027 — 24 + 20 − 6 en février, 24 − 6 = 18 après le 01.04.
     expect(urlaubRestAnzeige(vorher, new Date("2027-02-02T09:00:00"), 24, {}).wert,
-      "l'AFFICHAGE, lui, ne ment plus en attendant l'ouverture de la fiche").toBe(18);
+      "l'AFFICHAGE, lui, ne ment plus en attendant l'ouverture de la fiche").toBe(38);
+    expect(urlaubRestAnzeige(vorher, new Date("2027-04-02T09:00:00"), 24, {}).wert).toBe(18);
 
     // ---- L'OUVERTURE DE LA FICHE EN 2027 (ce que fait désormais l'onglet) ----
     await verwaltungRepository.urlaubJahrUebernehmen(MA, 2027, "Verwaltung");
@@ -91,11 +94,14 @@ describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
     // Les trois nombres que l'écran affiche, lus par SES helpers.
     const anspr = urlaubAnspruchAnzeige(k, 24);
     const gen = urlaubGenommenEffektiv(k, {});
-    const rest = urlaubRestAnzeige(k, new Date("2027-02-02T09:00:00"), 24, {});
+    const rest = urlaubRestAnzeige(k, new Date("2027-04-02T09:00:00"), 24, {});
     expect(anspr.wert).toBe(24);
     expect(gen.effektiv, "les six jours de janvier sont enfin comptés").toBe(6);
     expect(rest.unbekannt).toBe(false);
+    // 30.10.2026 · K1 (18-H1) : lu après le 31.03.2027 (le report de 2026 est mort) ;
+    // en février, le reste 2026 s'y ajoute : 24 + 20 − 6 = 38.
     expect(rest.wert, "24 − 6 : le solde que Wilfrid a demandé").toBe(18);
+    expect(urlaubRestAnzeige(k, new Date("2027-02-02T09:00:00"), 24, {}).wert).toBe(38);
     // Rien n'a disparu : l'année quittée garde ses quatre jours par écrit.
     expect(k.genommenJahre["2026"]).toBe(4);
   });
@@ -125,7 +131,7 @@ describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
 describe("Q22 · la porte de première lecture est reliée à l'écran", () => {
   it("`hooks.js` expose `urlaubJahrUebernehmen`, à côté de `urlaubSpeichern`", () => {
     expect(HOOKS, "sans passe-plat, aucun écran ne peut appeler la porte")
-      .toMatch(/urlaubJahrUebernehmen:\s*aktion\(\(maId, jahr, akteur\) =>\s*verwaltungRepository\.urlaubJahrUebernehmen\(maId, jahr, akteur\)\)/);
+      .toMatch(/urlaubJahrUebernehmen:\s*aktion\(\(maId, jahr, akteur, opts\) =>\s*verwaltungRepository\.urlaubJahrUebernehmen\(maId, jahr, akteur, opts\)\)/);   // 30.10.2026 · K1 (18-H1) : + `opts` (droit du contrat, faits)
     // `aktion(...)` invalide ["verwaltung"] : le solde affiché est celui d'APRÈS.
     const i = HOOKS.indexOf("urlaubJahrUebernehmen: aktion(");
     const j = HOOKS.indexOf("urlaubSpeichern: aktion(");
@@ -139,7 +145,7 @@ describe("Q22 · la porte de première lecture est reliée à l'écran", () => {
     expect(JSX).toMatch(/\+k\.jahr >= jahr\) return;/);
     // L'année visée est l'année COURANTE, et le nom de qui regarde est passé
     // (n°227 : le compte ne bouge jamais sans un humain).
-    expect(JSX).toMatch(/vw\.urlaubJahrUebernehmen\(maId, jahr, \(verlaufAkteur\(\) && verlaufAkteur\(\)\.name\) \|\| "System"\)/);
+    expect(JSX).toMatch(/vw\.urlaubJahrUebernehmen\(maId, jahr, \(verlaufAkteur\(\) && verlaufAkteur\(\)\.name\) \|\| "System", kontoOpts\(maId\)\)/);   // 30.10.2026 · K1 (18-H1) : + le droit du contrat et les faits
     // 12.10.2026 · n°466 — l'appel est SORTI de l'effet dans `uebernehmen(maId)`,
     // pour qu'une panne se rejoue (l'effet ne dépend pas de `uebernahmeFehler`).
     // Ce qui est gardé ici ne change pas : l'année visée est l'année courante,

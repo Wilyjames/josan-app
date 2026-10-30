@@ -215,7 +215,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel,
-  jahresUebergang } from "./logic.js";
+  jahresUebergang } from "./logic.js"; import { jahreswechselSpur, jahreswechselAlleBerechnen } from "./jahreswechsel.js";   // 30.10.2026 · 18-H1/H4 : fichier NEUF (ce fichier est cité ligne par ligne)
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -2032,7 +2032,7 @@ const kv = {
     // compte 2026 genommen 4 + poche {2027:6} ; à l'ouverture de 2027 le
     // compte porte genommen 6, solde 18, et la poche 2026 garde ses 4.
     const zielJahr = konto.jahr || new Date().getFullYear();
-    const ueb = jahresUebergang(bisher, zielJahr);
+    const ueb = jahresUebergang(bisher, zielJahr, { standard: konto.standard ?? null });   // 18-H1 : le passage calcule aussi le report du reste de l'an passé (`konto.standard` = droit du contrat, s'il est passé)
     // ------------------------------------------------------------
     //  03.09.2026 — LE FORMULAIRE ÉCRIT DÉSORMAIS SA DIFFÉRENCE, PAS SON
     //  CHIFFRE (défaut mesuré le 03.09, R04 · transversal/concurrence).
@@ -2099,20 +2099,20 @@ const kv = {
       }
       return (saisie == null ? 0 : saisie) === (+frisch || 0);
     };
-    if (bisher.jahr === zielJahr && !ueb.uebernommen
+    if (bisher.jahr === zielJahr && !ueb.uebernommen && !ueb.gewechselt
       && zielErreicht("anspruch", bisher.anspruch)
       && zielErreicht("genommen", bisher.genommen)
       && zielErreicht("uebertrag", bisher.uebertrag)) return { ...bisher };
     const k = {
       ...bisher,
-      ...(ueb.uebernommen ? { genommenJahre: ueb.konto.genommenJahre } : {}),
+      ...(ueb.uebernommen || ueb.gewechselt ? { genommenJahre: ueb.konto.genommenJahre, ...(ueb.konto.uebertragJahre ? { uebertragJahre: ueb.konto.uebertragJahre } : {}) } : {}),
       anspruch: feld("anspruch", bisher.anspruch),
       // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
-      // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
+      // fiche du nouvel an ne peut pas les remettre à zéro sans mentir. 18-H4 : après un passage, la différence saisie − basis s'applique au compte de l'année QUI S'OUVRE.
       genommen: ueb.uebernommen
         ? ueb.konto.genommen
-        : feld("genommen", bisher.genommen),
-      uebertrag: feld("uebertrag", bisher.uebertrag),
+        : feld("genommen", (ueb.gewechselt ? ueb.konto : bisher).genommen),
+      uebertrag: feld("uebertrag", (ueb.gewechselt ? ueb.konto : bisher).uebertrag),
       jahr: zielJahr,
       ...herkunftFelder(wer),
     };
@@ -2125,12 +2125,12 @@ const kv = {
         anspruch: k.anspruch, genommen: k.genommen, uebertrag: k.uebertrag } });
     // n°158 : le passage d'année DÉPLACE des jours de congé — c'est un fait
     // distinct de la correction manuelle, il a sa propre ligne.
-    if (ueb.uebernommen) await spure({ aktion: "urlaub_jahreswechsel", akteur: wer,
-      ref: { mitarbeiterId: maId, jahr: k.jahr },
-      vorher: `${ueb.vonJahr || "?"}: genommen ${+bisher.genommen || 0}`,
-      nachher: `${k.jahr}: genommen ${k.genommen}`,
-      details: { mitarbeiterId: maId, vonJahr: ueb.vonJahr, jahr: k.jahr,
-        uebernommen: ueb.uebernommen, genommenJahre: k.genommenJahre } });
+    if (ueb.uebernommen || ueb.gewechselt) await spure(jahreswechselSpur(maId, wer, bisher, k, ueb));
+    // 30.10.2026 · K1 (18-H1/H4) : la ligne vit dans `jahreswechsel.js#jahreswechselSpur`
+    // — la même pour les trois portes (formulaire, première lecture, Jahreslauf) —
+    // et elle garde désormais l'ANCIEN report à côté du nouveau, avec le reste de
+    // l'an passé (`restVorjahr`) : le Rückweg se lit dans le Verlauf. Un passage
+    // sans poche (18-H4) a sa ligne lui aussi : il déplace des jours de congé.
     return k;
   },
 
@@ -2141,26 +2141,26 @@ const kv = {
    *  solde. Elle ne touche RIEN quand il n'y a pas de poche pour l'année visée
    *  — appelée cent fois, elle n'écrit qu'une fois (et donc ne trace qu'une
    *  fois : pas de Verlauf qui grossit à chaque ouverture d'écran). */
-  async urlaubJahrUebernehmen(maId, jahr, akteur) {
+  async urlaubJahrUebernehmen(maId, jahr, akteur, opts = {}) {   // 30.10.2026 · 18-H4 : bascule aussi un compte SANS poche ; `opts` = { standard, belegtDurch } — le report écrit est celui que l'écran affichait
     if (!maId) throw new Error("Mitarbeiter wählen");
     const ziel = +jahr || new Date().getFullYear();
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const bisher = (S.urlaubKonto || {})[maId] || null;
     if (!bisher) return { uebernommen: 0, konto: null };
-    const ueb = jahresUebergang(bisher, ziel);
-    if (!ueb.uebernommen) return { uebernommen: 0, konto: bisher };
+    const ueb = jahresUebergang(bisher, ziel, opts || {});
+    if (!ueb.uebernommen && !ueb.gewechselt) return { uebernommen: 0, konto: bisher };
     const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || "System";
     const k = { ...ueb.konto, ...herkunftFelder(wer) };
     await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto: { ...S.urlaubKonto, [maId]: k } });
-    await spure({ aktion: "urlaub_jahreswechsel", akteur: wer,
-      ref: { mitarbeiterId: maId, jahr: k.jahr },
-      vorher: `${ueb.vonJahr || "?"}: genommen ${+bisher.genommen || 0}`,
-      nachher: `${k.jahr}: genommen ${k.genommen}`,
-      details: { mitarbeiterId: maId, vonJahr: ueb.vonJahr, jahr: k.jahr,
-        uebernommen: ueb.uebernommen, genommenJahre: k.genommenJahre } });
+    await spure(jahreswechselSpur(maId, wer, bisher, k, ueb));
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return { uebernommen: ueb.uebernommen, konto: k };
+    return { uebernommen: ueb.uebernommen, gewechselt: !!ueb.gewechselt, konto: k };
   },
+  async urlaubJahreswechselAlle({ jahr, konten = {}, akteur } = {}) {   // 30.10.2026 · 18-H4 — LE JAHRESLAUF POUR TOUS : un geste humain (bouton de l'onglet Urlaub, avec aperçu) bascule chaque compte resté sur une année antérieure ; une écriture, une ligne de Verlauf par compte ; idempotent
+    const ziel = +jahr || new Date().getFullYear(); const S = norm(await sGet(VERWALTUNG_KEY, null)); const wer = clean(akteur) || (verlaufAkteur() && verlaufAkteur().name) || "System";
+    const { urlaubKonto, gewechselt } = jahreswechselAlleBerechnen(S.urlaubKonto, ziel, konten, herkunftFelder(wer), jahresUebergang); if (!gewechselt.length) return { jahr: ziel, gewechselt: [] };
+    await sSet(VERWALTUNG_KEY, { ...S, urlaubKonto }); for (const g of gewechselt) await spure(jahreswechselSpur(g.maId, wer, g.bisher, urlaubKonto[g.maId], g.ueb)); try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { jahr: ziel, gewechselt: gewechselt.map((g) => ({ maId: g.maId, vonJahr: g.ueb.vonJahr, uebertrag: urlaubKonto[g.maId].uebertrag, genommen: urlaubKonto[g.maId].genommen })) }; },
 
   // ---------- Kosten ----------
   /** Décompte des jours d'un congé APPROUVÉ sur le compte du Mitarbeiter.
@@ -3527,9 +3527,9 @@ const _verwaltungRepositoryRoh = {
   async schulungWiederherstellen(args) { return kv.schulungWiederherstellen(args); },
 
   async urlaubSpeichern(maId, konto, akteur) { return kv.urlaubSpeichern(maId, konto, akteur); },
-  // Q22 (03.09.2026) — le passage d'année sans le formulaire : la poche
-  // `genommenJahre` de l'année qui s'ouvre se replie dans `genommen`.
-  async urlaubJahrUebernehmen(maId, jahr, akteur) { return kv.urlaubJahrUebernehmen(maId, jahr, akteur); },
+  // Q22 (03.09.2026) — le passage d'année sans le formulaire ; 18-H4 (30.10.2026) : et le Jahreslauf de tous les comptes.
+  async urlaubJahrUebernehmen(maId, jahr, akteur, opts) { return kv.urlaubJahrUebernehmen(maId, jahr, akteur, opts); },
+  async urlaubJahreswechselAlle(args) { return kv.urlaubJahreswechselAlle(args); },
   // Décompte automatique d'un congé approuvé (correction 25.07).
   async urlaubVerbuchen(args) { return kv.urlaubVerbuchen(args); },
   async urlaubStornieren(args) { return kv.urlaubStornieren(args); },

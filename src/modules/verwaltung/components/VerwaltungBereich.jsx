@@ -23,7 +23,7 @@ import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung 
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
-import RueckwegKnopf from "./RueckwegKnopf.jsx"; import PapierkorbAnsicht from "../../papierkorb/components/PapierkorbAnsicht.jsx";   // EXT-21 · 28.10.2026 (Hotfix 3.5.2) : le Papierkorb des Ausgangsdokumente, sous « Dokumente » — rien sans droit de lecture
+import RueckwegKnopf from "./RueckwegKnopf.jsx"; import UrlaubJahreswechselKnopf from "./UrlaubJahreswechselKnopf.jsx"; /* 30.10.2026 · 18-H4 : le Jahreslauf pour tous, fichier NEUF (1:1) */ import PapierkorbAnsicht from "../../papierkorb/components/PapierkorbAnsicht.jsx";   // EXT-21 · 28.10.2026 (Hotfix 3.5.2) : le Papierkorb des Ausgangsdokumente, sous « Dokumente » — rien sans droit de lecture
 import BestaetigungenTab from "./BestaetigungenTab.jsx";
 import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "../repository.js"; import { ablaufEingabeNeu } from "../ablaufBestand.js";
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
@@ -1749,11 +1749,11 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   // n°235 : les jours Büro VALIDÉS passent avant l'Urlaub, comme au Nachweis —
   // sans eux le solde ignorerait un homme venu travailler au bureau pendant
   // son congé.
-  const [bueroTage, setBueroTage] = useState([]); const [sdU, setSdU] = useState(null);   // 27.10.2026 (R3.2) : les fériés de la maison
+  const [bueroTage, setBueroTage] = useState([]); const [sdU, setSdU] = useState(null); const [faktenDa, setFaktenDa] = useState(false);   // 27.10.2026 (R3.2) : les fériés de la maison. 30.10.2026 · 18-H1 : aucun report n'est ÉCRIT avant que les jours réellement pris soient lus (`faktenDa`)
   useEffect(() => {
     let ok = true;
-    sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); }).catch(() => {});
-    sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); }).catch(() => {}); sGet("app:stammdaten", null).then((v) => { if (ok) setSdU(v); }).catch(() => {});
+    const a = sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); }).catch(() => {});
+    const b = sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); }).catch(() => {}); const c = sGet("app:stammdaten", null).then((v) => { if (ok) setSdU(v); }).catch(() => {}); Promise.all([a, b, c]).then(() => { if (ok) setFaktenDa(true); });
     return () => { ok = false; };
   }, [vw.urlaubKonto]);
   // n°235 — pour CHAQUE Mitarbeiter : qu'est devenu chacun de ses jours ?
@@ -1766,7 +1766,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sdU, (vw.urlaubKonto || {})[m.id]) });
     }
     return out;
-  }, [mitarbeiter, antraege, bueroTage, vw.schulungen, vw.urlaubKonto, sdU]);
+  }, [mitarbeiter, antraege, bueroTage, vw.schulungen, vw.urlaubKonto, sdU]); const kontoOpts = (maId) => { const m = mitarbeiter.find((x) => x.id === maId); return { standard: m ? urlaubsAnspruchStandard(m) : null, belegtDurch: belegtParMa[maId] || {} }; };   // 18-H1/H4 : le passage d'année (lu ou écrit) prend le droit du contrat et ces faits
   const ansicht = useDateiAnsicht({ toast }); //  23.10.2026 — LE FORMULAIRE DEPOSE PAR L HOMME SE LIT : la Verwaltung decide sur lui, et il tombait dans le dossier des telechargements.
   const formularOeffnen = async (a) => {
     if (!a.fileId) return toast && toast(tt("Kein Formular beigefügt"), "err");
@@ -1857,19 +1857,19 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   const uebernehmen = (maId, { nochmal = false } = {}) => {
     const jahr = now.getFullYear();
     const k = maId ? vw.urlaubKonto[maId] : null;
-    if (!k || !(+k.jahr > 0) || +k.jahr >= jahr) return;
+    if (!k || !(+k.jahr > 0) || +k.jahr >= jahr) return; if (!faktenDa) return;   // 18-H1 : pas de report écrit avant les faits
     const marke = `${maId}:${jahr}`;
     if (nochmal) uebernahmeGemacht.current.delete(marke);
     else if (uebernahmeGemacht.current.has(marke)) return;
     if (!vw.urlaubJahrUebernehmen) return;
     uebernahmeGemacht.current.add(marke);
-    vw.urlaubJahrUebernehmen(maId, jahr, (verlaufAkteur() && verlaufAkteur().name) || "System")
+    vw.urlaubJahrUebernehmen(maId, jahr, (verlaufAkteur() && verlaufAkteur().name) || "System", kontoOpts(maId))
       .catch(() => setUebernahmeFehler((s) => ({ ...s, [maId]: true })));
   };
   useEffect(() => {
     uebernehmen(dossierMa);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dossierMa, vw.urlaubKonto]);
+  }, [dossierMa, vw.urlaubKonto, faktenDa]);
 
   const start = (m) => {
     const k = vw.urlaubKonto[m.id] || { anspruch: "", genommen: "", uebertrag: "", jahr: now.getFullYear() };
@@ -1983,7 +1983,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                   {!wartet && gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
                     title={gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                     {tt("gebucht")} {gen.gebucht} · −{gen.verdraengt} {tt("verdrängt")}</span>}</span>
-                <span>{tt("Übertrag")}: <b>{k.uebertrag ?? "—"}</b></span>
+                <span>{tt("Übertrag")}: <b>{wartet ? "…" : (k.uebertrag ?? "—")}</b></span>
                 {/* n°215 : même règle qu'au tableau — un solde sans droit
                     connu se dit « — », il ne s'invente pas en négatif. */}
                 <span>{tt("Rest")}: <b>{wartet ? "…" : (() => { const r = urlaubRestAnzeige(k, now, std, belegt);
@@ -2037,7 +2037,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         {/* 05.09.2026, premium — le compte de conges se lit en CARTES sous
             620 px : sept colonnes de chiffres, chacune nommee par son
             `data-lbl`. Un solde sans son etiquette n est pas un solde. */}
-        <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+        <UrlaubJahreswechselKnopf vw={vw} mitarbeiter={mitarbeiter} now={now} kontoOpts={kontoOpts} faktenDa={faktenDa} wacheFehler={wacheFehler} toast={toast} akteur={akteur} /><div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
           <table className="tbl tbl-karten vw-tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Anspruch")}</th><th className="r">{tt("Genommen")}</th>
               <th className="r">{tt("Übertrag")}</th><th className="r">{tt("Rest")}</th><th>{tt("Übertrag verfällt")}</th><th /></tr></thead>
@@ -2056,7 +2056,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 // l'ouverture de la fiche, l'écran cesse seulement de mentir en
                 // l'attendant. Le compte BRUT (`kRoh`) reste celui que le
                 // formulaire d'édition ouvre — `start(m)` le lit au magasin.
-                const anzJahr = urlaubKontoAnzeige(kRoh, now);
+                const std = urlaubsAnspruchStandard(m); const belegt = belegtParMa[m.id] || {}; const anzJahr = urlaubKontoAnzeige(kRoh, now, { standard: std, belegtDurch: belegt });   // 18-H1/H4 : le droit du contrat et les jours réellement pris entrent dans le report de l'an passé — même calcul que l'écriture
                 const k = anzJahr.konto;
                 // AUDIT 06.08 (JOSAN-P1-036) — `urlaubRest` sans son 3e argument
                 // suppose un Anspruch de ZÉRO. Or le n°64.2 dit que le droit se
@@ -2074,10 +2074,10 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 // contrat ne dérive AUCUN droit, le reste tombait en négatif.
                 // Les deux cellules lisent désormais les helpers d'affichage,
                 // ceux que la fiche individuelle utilise 70 lignes plus haut.
-                const std = urlaubsAnspruchStandard(m);
+                // (`std`, le droit du contrat, est lu plus haut avec `belegt` : le passage d'année en a besoin.)
                 const anspr = urlaubAnspruchAnzeige(k, std);
-                // n°235 : le solde se calcule sur ce qui a été RÉELLEMENT pris.
-                const belegt = belegtParMa[m.id] || {};
+                // n°235 : le solde se calcule sur ce qui a été RÉELLEMENT pris
+                // (`belegt`, même source que la fiche).
                 const gen = urlaubGenommenEffektiv(k, belegt);
                 const restA = urlaubRestAnzeige(k, now, std, belegt);
                 const uebGueltig = uebertragGueltig(k, now);
@@ -2114,7 +2114,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           title={tt("Gebucht") + ": " + gen.gebucht + " · "
                             + gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                           −{gen.verdraengt} {tt("verdrängt")}</span>}</td>
-                      <td className="r" data-lbl={tt("Übertrag")}>{+k.uebertrag || 0}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : tt("verfallen")}</span>}</td>
+                      <td className="r" data-lbl={tt("Übertrag")}>{+k.uebertrag || 0}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : tt("verfallen")}</span>}{anzJahr.gewechselt && <span className="kf-chip" style={{ marginLeft: 6 }} data-testid="verwaltung-urlaub-wechsel-offen" title={tt("Rest des Vorjahres — wird mit dem Jahreswechsel gebucht.")}>↻ {anzJahr.vonJahr} → {now.getFullYear()}</span>}</td>
                       {/* ronde RESPONSIVE : l'encre du reste negatif vient de
                           `.tbl td.rot` (jeton du theme), plus d'un #A2332F. */}
                       <td title={restA.unbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}
