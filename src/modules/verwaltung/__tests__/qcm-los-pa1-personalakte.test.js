@@ -59,7 +59,6 @@ try { NK = await import("../notfallkontakt.js"); } catch { /* auf der Basis noch
 try { PN = await import("../pflichtNachzug.js"); } catch { /* auf der Basis noch nicht gebaut */ }
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-const inTagen = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
