@@ -30,7 +30,7 @@ Geführt von **K1-RETTUNG**. Die Datei liegt nur auf `docs/rettung` (Basis `docs
 | zerlegt (Kopf selbst kein Kandidat) | 9 | – |
 | **(d) verwaist, App-Code** | – | **6** (Tabelle 4) |
 | (d) Beleg ohne App-Code, ohne Zuordnung | – | 29 ext-Zweige (26 `retest*`, 3 Doku) und 86 sonstige Zweige (Tabelle 5) |
-| ZUORDNUNG-106: „überholt/verworfen“ ohne R1-Nachweis → **offen** | – | **7** (Tabelle 6) |
+| ZUORDNUNG-106: „überholt/verworfen“ ohne R1-Nachweis → **offen** | – | **7** (Tabelle 6; von K3-ZUORDNUNG um 19:10Z schon umgetragen) |
 
 **Ergebnis:**
 - Kein Zweig und kein Train-eigener Commit aus einem zerlegten `ext/train-*` ist mit App-Code verwaist.
@@ -149,6 +149,8 @@ Nicht gezählt sind Zweige, die gerade in Arbeit sind: `docs/montage`, `docs/mon
 
 Übernommen wird nur mit Verweis. Doppelt geführt wird nichts. Die 106 Zeilen sind die Quelle; geprüft wurde der Stand `2743ba275`.
 
+**Nachtrag 19:10Z:** K3-ZUORDNUNG hat in `4b19c200b`/`17ed4581e` alle 7 Zeilen nach R1 umgetragen. Neu: `k10-korrektur-grund` → FEHLER n (bei FEHLER-1 angefragt); `w1b-ma-projektion` → gesperrt (Inhaber C1.b); die übrigen 5 → wartet auf Urteil. Das deckt sich mit der Prüfung hier: Keine der 7 ist noch „überholt“ oder „verworfen“. Die Spalte „Besitzer“ unten ist nur ein Vorschlag. Maßgeblich ist die ZUORDNUNG.
+
 **Überholt, mit R1-Nachweis bestätigt (6):**
 - `fix/cockpit-k29-ma-lesefehler` ⊂ `-2`
 - `feat/d2-egress-messung` ⊂ `perf/d2-dokumente-tables`
@@ -182,5 +184,5 @@ Nicht gezählt sind Zweige, die gerade in Arbeit sind: `docs/montage`, `docs/mon
 - 19:05Z K1-RETTUNG: angelegt.
   - 32 `ext/train-*` inventarisiert, 9 zerlegt.
   - 102 `ext/*` und 92 weitere Zweige seit 27.10. (ohne `fix/`, `feat/`) gegen Prod, 2m und 3m geprüft.
-  - ZUORDNUNG-106 @ `2743ba275` abgeglichen.
+  - ZUORDNUNG-106 @ `2743ba275` abgeglichen, Nachtrag `17ed4581e`.
   - Kein `rettung/*`-Zweig nötig.
