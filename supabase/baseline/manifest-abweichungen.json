@@ -5,8 +5,7 @@
     "spalte:profiles.created_at": "Idem : baseline dev plus stricte (NOT NULL default now()).",
     "spalte:profiles.email": "NOT NULL de la plateforme non rattrapé (20261026200100) : des bancs PGlite posent des profils sans email. À rattraper quand les jeux d'essai suivront le contrat.",
     "spalte:profiles.role": "Idem : NOT NULL non rattrapé, bancs PGlite.",
-    "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper.",
-    "policy:profiles.auth_admin_liest_profile": "Le rôle supabase_auth_admin n'existe pas sous PGlite ; 20261026200100 pose la policy là où le rôle existe."
+    "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper."
   },
   "ausstehend": {
     "20261029110100": [
