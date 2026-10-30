@@ -64,11 +64,12 @@ describe("W4 — Module je Profil: 16 Rollen × Module × 4 Modi", () => {
       .toMatch(/behält jedes Recht/);
   });
 
-  it("③ 15 Rollen × jedes Modul × jeder Modus: Server und Bildschirm sagen denselben Modus", async () => {
+  it("③ 14 Rollen (ohne Mitarbeiter, ③b) × jedes Modul × jeder Modus: Server und Bildschirm sagen denselben Modus", async () => {
     const abw = [];
     let n = 0;
     for (const [i, r] of ROLLEN.entries()) {
       if (r === "administrator") continue;
+      if (r === "mitarbeiter") continue;   // K1-MA-SCHUTZ · QCM S1.b : Spalte gesperrt — eigener Fall ③b
       const d = ROLLE_ZU_DROLE[r];
       const ursprung = await rechteVon(r);
       for (const m of modulListe()) {
@@ -123,6 +124,23 @@ describe("W4 — Module je Profil: 16 Rollen × Module × 4 Modi", () => {
     expect(abw).toEqual([]);
     expect(n).toBeGreaterThan(15 * 60 * 2);
   }, 600000);
+
+  it("③b Mitarbeiter (QCM S1.b): jedes Modul gesperrt — der Server lehnt ab, keine Zeile entsteht", async () => {
+    const ursprung = await rechteVon("mitarbeiter");
+    let n = 0;
+    for (const m of modulListe()) {
+      const ziel = m.modi.includes("beides") ? "beides" : "lesen";
+      const { aenderungen } = modulAenderungen("mitarbeiter", m.ansicht, ziel, ursprung);
+      const geben = aenderungen.filter((a) => a.an);
+      if (!geben.length) continue;
+      const e = await fehler(als("administrator", ADMIN, () =>
+        q("select public.rechte_setzen($1::jsonb)", [JSON.stringify(geben.map((a) => ({ rolle: "mitarbeiter", recht: a.recht, an: true })))])));
+      expect(e, m.ansicht).toMatch(/Spalte „Mitarbeiter“ ist gesperrt/);
+      n += 1;
+    }
+    expect(n).toBe(modulListe().length);
+    expect(await rechteVon("mitarbeiter")).toEqual(ursprung);
+  });
 
   it("④ Schreiben ohne Lesen verweigert das Lesen; Kein nimmt Menü und Schreiben", async () => {
     const r = "kraftstoff", d = "kraftstoff", sub = uid(ROLLEN.indexOf(r));

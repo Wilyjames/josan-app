@@ -2536,6 +2536,10 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031110600": [
+      "koerper:app_state_ma_sitzung()",
+      "koerper:rechte_setzen(p_aenderungen jsonb)"
     ]
   }
 }

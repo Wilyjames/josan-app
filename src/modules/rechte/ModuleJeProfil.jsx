@@ -15,6 +15,7 @@ import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht } from "../../lib/rechte.js";
 import { modulListe, modusVon, modulAenderungen, modiFuer, MODUS_LABEL } from "../../lib/rechteModule.js";
 import { rechteKatalog } from "../../lib/rechteKatalog.js";
+import { maSpalteGesperrt } from "../../lib/rechteMaSpalte.js";   // K1-MA-SCHUTZ · QCM S1.b
 
 // Les 16 rôles du serveur : master = Administrator (tout, verrouillé), + mitarbeiter.
 export const MODUL_ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];
@@ -91,7 +92,7 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
                     {m.maskiert.length > 0 && <div className="muted" style={{ fontSize: "0.8em" }}>{tt("Beträge/Sätze/Gesundheit: eigener Schalter in „Alle Rechte“")}</div>}
                   </div>
                   <JosanWahl className="inp" data-anker={"module." + m.ansicht + "." + rolle} value={soll}
-                    disabled={admin || !darf || !live || laeuft}
+                    disabled={admin || !darf || !live || laeuft || maSpalteGesperrt(rolle, "ansicht." + m.ansicht)}
                     onChange={(ev) => setWahl((w) => ({ ...w, [m.ansicht]: ev.target.value }))}>
                     {(admin ? [ist] : modiFuer(rolle, m)).map((x) => <option key={x} value={x}>{tt(MODUS_LABEL[x])}</option>)}
                   </JosanWahl>

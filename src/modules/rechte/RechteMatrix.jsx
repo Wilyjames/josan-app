@@ -13,6 +13,7 @@ import { DROLE_LABEL, DROLE_ORDER } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht, katalogZusammen } from "../../lib/rechte.js";
+import { maSpalteGesperrt } from "../../lib/rechteMaSpalte.js";   // K1-MA-SCHUTZ · QCM S1.b
 
 // Les 16 rôles du serveur (enum `rolle`) : master = administrator, + mitarbeiter.
 export const ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];
@@ -86,6 +87,8 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
         {`${tt(rolleLabel(rolle))}: ${anzahl} / ${katalog.length} ${tt("Rechte")}`}
         {!live && " · " + tt("Standard aus dem Code (Server-Tabelle nicht geladen) — Änderungen erst nach dem Laden möglich.")}
       </div>
+      {rolle === "mitarbeiter" && <div className="muted" data-anker="rechte.ma-gesperrt">
+        {tt("Spalte „Mitarbeiter“ gesperrt: nur Rechte, die für Mitarbeiter vorgesehen sind, lassen sich geben. Entziehen geht immer.")}</div>}
       {[...gruppen.entries()].map(([g, liste]) => (
         <details key={g} open={!!suche || nurVorschau}>
           <summary><b>{tt(g)}</b> <span className="muted">({liste.filter((e) => hat(e.recht, rolle)).length}/{liste.length})</span></summary>
@@ -96,7 +99,8 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
               return (
                 <li key={e.recht} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
                   <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an}
-                    disabled={!darf || laeuft === e.recht || (an && gesperrt(e)) || e.recht === "rechte.write"}
+                    disabled={!darf || laeuft === e.recht || (an && gesperrt(e)) || e.recht === "rechte.write"
+                      || (!an && maSpalteGesperrt(rolle, e.recht, e))}
                     onChange={(ev) => umschalten(e, ev.target.checked)} style={{ marginTop: 3 }} />
                   <div style={{ minWidth: 0 }}>
                     <div><b>{tt(e.label)}</b> <code className="muted" style={{ fontSize: "0.8em" }}>{e.recht}</code></div>
