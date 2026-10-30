@@ -39,4 +39,4 @@ Agent **K3-COCKPIT-07** · Auftrag #20 6524717732 · Quelle `docs/COCKPIT-TEST/b
 
 ## Fragen an den Inhaber
 
-- **K07.12 (FR):** La description dit « orange = en attente, vert = confirmé, rouge = refusé » ; l'application montre « en attente » en ROUGE (comme un refus) et réserve l'orange à « incertain / à reconfirmer » (règle du 18.07 « rouge non confirmé / vert confirmé »). Laquelle vaut : faut-il passer « en attente » à l'orange (et donc distinguer en attente et refusé sur la grande carte) ?
+- K07.12 : La description dit « orange = en attente » mais l'application montre une confirmation en attente en ROUGE (comme un refus, règle du 18.07 « rouge non confirmé / vert confirmé »), si bien qu'en attente et refusé se confondent sur la grande carte — faut-il passer « en attente » à l'orange ? (recommandation : en attente = orange, refusé = rouge, « à reconfirmer » garde l'orange avec son libellé, comme le dit la description)
