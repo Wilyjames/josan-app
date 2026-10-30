@@ -514,7 +514,7 @@ const _lohnRepositoryRoh = {
     let vw;
     try {
       const { verwaltungRepository } = await import("../verwaltung/repository.js");
-      vw = await verwaltungRepository.uebersicht();
+      vw = await verwaltungRepository.uebersicht(); verwaltungCacheNachfuehren(vw);   // 15-M2 (W2-e) : la porte lit FRAIS (décision 13, K3-PRÜFER-E 6524703398) et rend sa lecture au cache de l'écran
     } catch (e) { console.warn("[lohn-freigabe] Dokumente unlesbar", e); return null; }
     const docs = ((vw && vw.maDokumente) || [])
       .filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
@@ -1056,4 +1056,19 @@ export function seedeDemoLohn(jetztD = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["lohn"] });
     queryClient.invalidateQueries({ queryKey: LOHN_KLAERUNG_QK });
   } catch { /* hors React */ }
+}
+
+// ============================================================
+//  30.10.2026 · W2-e LOHN-MONATSENDE, AUDIT 15-M2 — « JEDE FREIGABE LÄDT DIE
+//  GESAMTE VERWALTUNGS-ÜBERSICHT NEU ». La Dokument-Sperre est la SEULE
+//  autorité du verrou (décision 13) : elle lit TOUJOURS frais — un document
+//  retiré sur un autre appareil doit bloquer la Freigabe à l'instant
+//  (K3-PRÜFER-E 6524703398 : un cache de 30 s l'ouvrait). Le gain va donc à
+//  l'écran : la lecture fraîche de la porte remplace la donnée du cache
+//  `["verwaltung","uebersicht"]` (W2 P12) — l'écran n'a pas à relire derrière
+//  elle. Banc : __tests__/k3-lohn-monatsende-m2-m4-m6.test.js
+// ============================================================
+function verwaltungCacheNachfuehren(vw) {
+  try { if (vw) queryClient.setQueryData(["verwaltung", "uebersicht"], vw); }
+  catch { /* hors React */ }
 }
