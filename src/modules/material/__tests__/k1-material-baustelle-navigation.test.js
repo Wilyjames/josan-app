@@ -9,6 +9,9 @@
 // ⑩ Rechte der Türen unverändert.
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import MaterialVerfolgung from "../components/MaterialVerfolgung.jsx";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { materialRepository } from "../repository.js";
 import { artikelStand, einheitDraussen } from "../logic.js";
@@ -239,6 +242,32 @@ describe("⑩ Rechte der Türen unverändert", () => {
   it("die Sammel-Ansicht wird nur mit Schreibrecht bedienbar", () => {
     const src = readFileSync(new URL("../components/MaterialBaustellen.jsx", import.meta.url), "utf8");
     expect(src).toMatch(/darfSchreiben\s*&&/);
+  });
+});
+
+
+describe("⑪ die Hauptansicht zeigt das Material je Baustelle", () => {
+  const ansicht = async (drole) => {
+    const u = await stand();
+    const mat = { ...u, inventar: u.inventar, bewegungen: u.bewegungen, rueckgaben: u.rueckgaben || [], verbrauch: u.verbrauch || [],
+      vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], refresh: () => {} };
+    for (const k of Object.keys(materialRepository)) if (typeof mat[k] !== "function" && k !== "uebersicht") mat[k] = async () => {};
+    return renderToStaticMarkup(createElement(MaterialVerfolgung, { mat, weeks: [], mitarbeiter: [], wer: "Lager", toast: () => {}, drole }));
+  };
+  it("Übersicht: je Baustelle eine Gruppe mit Zähler; Sammel-Gesten nur mit Schreibrecht", async () => {
+    const k = await artikel("Leitkegel", 20);
+    await aus(k, "Speyer Bf", 4, "Timon");
+    await aus(k, "Mainz", 1, "Jonas");
+    const html = await ansicht("material");
+    expect(html).toContain('data-anker="material-je-baustelle"');
+    expect((html.match(/data-anker="material-baustelle-gruppe"/g) || []).length).toBe(2);
+    expect(html).toContain('data-baustelle="Speyer Bf"');
+    expect(html).toContain('data-anker="material-sammel-rueckgabe-baustelle"');
+    expect(html).toContain('data-anker="material-sammel-ausgabe-baustelle"');
+    const nurLesen = await ansicht("teamleiter");
+    expect(nurLesen).toContain('data-anker="material-je-baustelle"');
+    expect(nurLesen).not.toContain('data-anker="material-sammel-rueckgabe-baustelle"');
+    expect(nurLesen).not.toContain('data-anker="material-sammel-ausgabe-baustelle"');
   });
 });
 

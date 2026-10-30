@@ -49,6 +49,7 @@ import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
 import MaterialBaustellen from "./MaterialBaustellen.jsx";
+import { einheitenAufBaustelle } from "../baustellenSicht.js";
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
 // afficher uniquement le nom de la Baustelle. Chaque entrée doit avoir une
@@ -606,19 +607,21 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             gueltigeBaustellen: baustellen });
           gebucht += 1;
         }
-        // ce qui est intact
+        // ce qui est intact — 30.10.2026 · K1-MATERIAL : une unité QR rentre COMME unité (einheitNr), sinon son registre la dit dehors pour toujours
+        const nrFrei = einheitenAufBaustelle(z.artikelId, z.baustelle, bewegungen);
+        const zurueckBuchen = async (menge, zustand, notiz) => {
+          let rest = menge;
+          while (rest >= 1 && nrFrei.length) { await mat.bewegungBuchen({ artikelId: z.artikelId, typ: "rueckgabe", baustelle: z.baustelle, menge: 1, einheitNr: nrFrei.shift(), wer, zustand, notiz }); rest -= 1; }
+          if (rest > 0) await mat.bewegungBuchen({ artikelId: z.artikelId, typ: "rueckgabe", baustelle: z.baustelle, menge: rest, wer, zustand, notiz });
+        };
         if (z.zurueck > 0) {
-          await mat.bewegungBuchen({ artikelId: z.artikelId, typ: "rueckgabe",
-            baustelle: z.baustelle, menge: z.zurueck, wer, zustand: "einsatzbereit",
-            notiz: tt("Sammel-Rückgabe") + (gruende ? " — " + gruende : "") });
+          await zurueckBuchen(z.zurueck, "einsatzbereit", tt("Sammel-Rückgabe") + (gruende ? " — " + gruende : ""));
           gebucht += 1;
         }
         // ce qui revient cassé revient quand même
         const defekt = z.ausnahmen.find((a) => a.art === "defekt");
         if (defekt) {
-          await mat.bewegungBuchen({ artikelId: z.artikelId, typ: "rueckgabe",
-            baustelle: z.baustelle, menge: defekt.menge, wer, zustand: "defekt",
-            notiz: tt("Sammel-Rückgabe — defekt") + (defekt.notiz ? " · " + defekt.notiz : "") });
+          await zurueckBuchen(defekt.menge, "defekt", tt("Sammel-Rückgabe — defekt") + (defekt.notiz ? " · " + defekt.notiz : ""));
           gebucht += 1;
         }
         // ce qui n'est pas revenu N'EST PAS revenu : la position reste
