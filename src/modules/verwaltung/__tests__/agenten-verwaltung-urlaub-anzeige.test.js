@@ -66,8 +66,8 @@ async function kontoDesFalls(maId) {
 // ============================================================
 //  ① LE CAS DE WILFRID — SANS OUVRIR LA FICHE
 // ============================================================
-describe("Q22 affichage · le tableau général dit 18 avant toute ouverture de fiche", () => {
-  it("Anspruch 24, congé 28.12.2026→08.01.2027 : en 2027 le solde AFFICHÉ vaut 18", async () => {
+describe("Q22 affichage · le tableau général compte janvier avant toute ouverture de fiche (K1 : 38 en février, 18 dès le 01.04)", () => {
+  it("Anspruch 24, congé 28.12.2026→08.01.2027 : en février 2027 le solde AFFICHÉ vaut 38 (24 + report 20 − 6)", async () => {
     const MA = "P-Q22-TAB1";
     const k = await kontoDesFalls(MA);
     expect(k.jahr, "la fiche est restée sur l'année d'avant : personne ne l'a ouverte").toBe(2026);
@@ -128,7 +128,7 @@ describe("Q22 affichage · l'écran regarde, il ne décide pas", () => {
 //  ③ IDEMPOTENCE — LE MÊME CHIFFRE AVANT ET APRÈS LA REPRISE RÉELLE
 // ============================================================
 describe("Q22 affichage · avant et après la reprise, un seul chiffre", () => {
-  it("18 avant l'ouverture de la fiche, 18 après — la poche ne compte pas deux fois", async () => {
+  it("38 avant l'ouverture de la fiche, 38 après — la poche ne compte pas deux fois", async () => {
     const MA = "P-Q22-TAB5";
     const k = await kontoDesFalls(MA);
     const avant = urlaubRestAnzeige(k, IM_JAHR_2027, 24, {}).wert;

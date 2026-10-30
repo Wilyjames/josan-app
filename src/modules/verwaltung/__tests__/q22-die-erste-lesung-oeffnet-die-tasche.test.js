@@ -57,7 +57,7 @@ const spurenFuer = async (maId) =>
 //  ① LE CAS DE WILFRID, DE BOUT EN BOUT
 // ============================================================
 describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
-  it("Anspruch 24, congé 28.12.2026→08.01.2027, ouverture en 2027 : le solde AFFICHÉ vaut 18", async () => {
+  it("Anspruch 24, congé 28.12.2026→08.01.2027, ouverture en 2027 : le solde AFFICHÉ vaut 18 dès le 01.04 (38 en février, avec le report 2026)", async () => {
     const MA = "P-Q22-ECRAN1";
     // La Verwaltung a ouvert le compte 2026 avec le droit du contrat.
     await verwaltungRepository.urlaubSpeichern(MA, { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 }, "Verwaltung");

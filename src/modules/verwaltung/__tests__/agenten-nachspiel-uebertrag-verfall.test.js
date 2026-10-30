@@ -95,7 +95,7 @@ describe("NACHSPIEL R04③ ⓑ — le report meurt-il au 1er janvier ?", () => {
     expect(urlaubRest(k, new Date("2027-01-02T09:00:00"))).toBe(24);
   });
 
-  it("la reprise d'année n'invente ni ne ressuscite un report", async () => {
+  it("la reprise d'année ne ressuscite pas l'ancien report : le nouveau est le reste de l'an passé (K1, 18-H1)", async () => {
     await verwaltungRepository.urlaubSpeichern(MA,
       { anspruch: 24, genommen: 2, uebertrag: 5, jahr: 2026 }, "Verwaltung");
     await verwaltungRepository.urlaubJahrUebernehmen(MA, 2027, "Verwaltung");

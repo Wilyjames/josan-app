@@ -1898,7 +1898,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         uebertrag: zahl(entwurf.uebertrag) ?? 0, jahr: +entwurf.jahr || now.getFullYear(),
         // ce que la fiche affichait à l'ouverture — le repository en tire la
         // différence, et n'écrase donc pas ce qui a bougé entre-temps.
-        basis: entwurf.basis || null,
+        basis: entwurf.basis || null, ...kontoOpts(maId),   // 18-H1 : un passage d'année par le formulaire calcule le report avec le MÊME droit et les MÊMES faits que la liste
       }, akteur);
       toast && toast("✓ " + tt("Urlaubskonto gespeichert"));
       setEdit(null);

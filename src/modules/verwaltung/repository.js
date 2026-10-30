@@ -2032,7 +2032,7 @@ const kv = {
     // compte 2026 genommen 4 + poche {2027:6} ; à l'ouverture de 2027 le
     // compte porte genommen 6, solde 18, et la poche 2026 garde ses 4.
     const zielJahr = konto.jahr || new Date().getFullYear();
-    const ueb = jahresUebergang(bisher, zielJahr, { standard: konto.standard ?? null });   // 18-H1 : le passage calcule aussi le report du reste de l'an passé (`konto.standard` = droit du contrat, s'il est passé)
+    const ueb = jahresUebergang(bisher, zielJahr, { standard: konto.standard ?? null, belegtDurch: konto.belegtDurch ?? null });   // 18-H1 : le passage calcule aussi le report du reste de l'an passé (`standard` = droit du contrat, `belegtDurch` = les faits, passés par l'écran ; jamais écrits au compte)
     // ------------------------------------------------------------
     //  03.09.2026 — LE FORMULAIRE ÉCRIT DÉSORMAIS SA DIFFÉRENCE, PAS SON
     //  CHIFFRE (défaut mesuré le 03.09, R04 · transversal/concurrence).

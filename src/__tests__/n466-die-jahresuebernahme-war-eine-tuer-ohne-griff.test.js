@@ -72,7 +72,7 @@ describe("n°466 · la reprise d'année a une poignée, et sa panne se dit", () 
     expect(SCHIRM).toContain('data-anker="verwaltung-urlaubskonto-bearbeiten"');
   });
 
-  it("⑤ la porte, elle, n'a pas changé : elle reste idempotente et elle trace", () => {
+  it("⑤ la porte reste idempotente et elle trace (K1 : + `opts`, et un compte sans poche passe aussi)", () => {
     // 30.10.2026 · K1 (18-H4) : la porte prend `opts` (droit du contrat, faits) et bascule
     // aussi un compte SANS poche ; elle reste idempotente (rien à faire, rien d'écrit).
     const i = PORTE.indexOf("async urlaubJahrUebernehmen(maId, jahr, akteur, opts = {})");

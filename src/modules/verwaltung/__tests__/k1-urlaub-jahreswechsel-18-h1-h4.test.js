@@ -29,11 +29,14 @@ import { verwaltungRepository } from "../repository.js";
 import { jahresUebergang, urlaubRest, urlaubRestAnzeige, urlaubKontoAnzeige } from "../logic.js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import UrlaubJahreswechselKnopf from "../components/UrlaubJahreswechselKnopf.jsx";
 
-const JSX = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-const HOOKS = readFileSync(new URL("../hooks.js", import.meta.url), "utf8");
-const KNOPF = readFileSync(new URL("../components/UrlaubJahreswechselKnopf.jsx", import.meta.url), "utf8");
+// Der Knopf ist eine NEUE Datei: lazy geladen, damit der Banc auf ad11ace5f
+// Test für Test rot wird (und nicht als Ganzes am fehlenden Import scheitert).
+const lies = (rel) => { try { return readFileSync(new URL(rel, import.meta.url), "utf8"); } catch { return ""; } };
+const JSX = lies("../components/VerwaltungBereich.jsx");
+const HOOKS = lies("../hooks.js");
+const KNOPF = lies("../components/UrlaubJahreswechselKnopf.jsx");
+const knopfModul = () => import("../components/UrlaubJahreswechselKnopf.jsx").then((m) => m.default);
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
 const FEB_2027 = new Date("2027-02-01T09:00:00");
@@ -167,6 +170,22 @@ describe("18-H4 · kein Konto bleibt im Vorjahr stehen", () => {
       basis: { anspruch: 24, genommen: 10, uebertrag: 3 } }, "Verwaltung");
     expect([k.jahr, +k.genommen, k.uebertrag]).toEqual([2027, 0, 14]);
   });
+
+  it("das Formular rechnet den Übertrag mit denselben Fakten wie die Liste (Krank mit AU), und schreibt sie nicht ins Konto", async () => {
+    const MA = "P-K1-H1-FORM-AU";
+    await verwaltungRepository.urlaubSpeichern(MA, { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 }, "Verwaltung");
+    await verwaltungRepository.urlaubVerbuchen({ maId: MA, antragId: "A-K1-FAU", von: "2026-06-08", bis: "2026-06-12", akteur: "Verwaltung" });
+    const roh = (await verwaltungRepository.uebersicht()).urlaubKonto[MA];
+    expect(+roh.genommen).toBe(5);
+    const belegtDurch = { "2026-06-10": "Krank" };
+    expect(urlaubRestAnzeige(roh, FEB_2027, 24, belegtDurch).wert, "Liste: 24 + (24 − 4)").toBe(44);
+    const k = await verwaltungRepository.urlaubSpeichern(MA, { anspruch: 24, genommen: 5, uebertrag: 0, jahr: 2027,
+      basis: { anspruch: 24, genommen: 5, uebertrag: 0 }, standard: 24, belegtDurch }, "Verwaltung");
+    expect([k.jahr, +k.genommen, k.uebertrag], "Formular: derselbe Übertrag wie die Liste").toEqual([2027, 0, 20]);
+    expect(k.belegtDurch, "die Fakten werden nicht ins Konto geschrieben").toBeUndefined();
+    expect(k.standard).toBeUndefined();
+    expect(JSX, "das Formular gibt Vertrag und Fakten mit").toMatch(/basis: entwurf\.basis \|\| null, \.\.\.kontoOpts\(maId\)/);
+  });
 });
 
 describe("18-H1/H4 · die Schirme lesen dieselbe Regel", () => {
@@ -187,19 +206,21 @@ describe("18-H1/H4 · die Schirme lesen dieselbe Regel", () => {
 
 describe("18-H4 · der Knopf „Jahreswechsel für alle buchen“", () => {
   const MA = [{ id: "m1", name: "Muster A" }, { id: "m2", name: "Muster B" }];
-  const knopf = (urlaubKonto, extra = {}) => renderToStaticMarkup(createElement(UrlaubJahreswechselKnopf, {
+  const knopf = async (urlaubKonto, extra = {}) => renderToStaticMarkup(createElement(await knopfModul(), {
     vw: { urlaubKonto, urlaubJahreswechselAlle: async () => ({ gewechselt: [] }) }, mitarbeiter: MA, now: FEB_2027,
     kontoOpts: () => ({ standard: 24, belegtDurch: {} }), faktenDa: true, wacheFehler: null, toast: () => {}, akteur: "Verwaltung", ...extra }));
 
-  it("nennt die Konten im Vorjahr und bietet den Lauf an", () => {
-    const html = knopf({ m1: BELEG_H4(), m2: { jahr: 2027, anspruch: 24, genommen: 0 } });
+  it("nennt die Konten im Vorjahr und bietet den Lauf an", async () => {
+    const html = await knopf({ m1: BELEG_H4(), m2: { jahr: 2027, anspruch: 24, genommen: 0 } });
     expect(html).toContain('data-anker="verwaltung-urlaub-jahreswechsel-alle"');
     expect(html).toMatch(/1 Urlaubskonten stehen noch im Vorjahr/);
     expect(html).toContain("Jahreswechsel 2027");
   });
 
-  it("schweigt, wenn kein Konto im Vorjahr steht; ohne Schreibrecht kein Knopf", () => {
-    expect(knopf({ m1: { jahr: 2027, anspruch: 24 } })).toBe("");
-    expect(knopf({ m1: BELEG_H4() }, { wacheFehler: "gesperrt" })).not.toContain("verwaltung-urlaub-jahreswechsel-alle");
+  it("schweigt, wenn kein Konto im Vorjahr steht; ohne Schreibrecht kein Knopf", async () => {
+    expect(await knopf({ m1: { jahr: 2027, anspruch: 24 } })).toBe("");
+    const gesperrt = await knopf({ m1: BELEG_H4() }, { wacheFehler: "gesperrt" });
+    expect(gesperrt).toContain("Urlaubskonten stehen noch im Vorjahr");
+    expect(gesperrt).not.toContain("verwaltung-urlaub-jahreswechsel-alle");
   });
 });

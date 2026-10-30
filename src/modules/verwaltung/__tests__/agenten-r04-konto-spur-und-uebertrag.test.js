@@ -461,14 +461,14 @@ describe("R04 · A12 — une absence à cheval sur le 31.12", () => {
     expect(w.length, "une seule ligne de passage d'année").toBe(1);
   });
 
-  it("Q22 — un compte SANS poche n'est pas touché : aucun genommen saisi n'est écrasé", async () => {
+  it("Q22 — un compte SANS poche passe à l'année visée (K1, 18-H4) : aucun genommen saisi n'est perdu, il est rangé dans sa poche", async () => {
     await verwaltungRepository.urlaubSpeichern("P-R04-JAHR7",
       { anspruch: 24, genommen: 5, uebertrag: 0, jahr: 2026 }, "Verwaltung");
     const k = await verwaltungRepository.urlaubSpeichern("P-R04-JAHR7",
       { anspruch: 24, genommen: 2, uebertrag: 0, jahr: 2027 }, "Verwaltung");
     expect(k.genommen, "la saisie fait foi quand il n'y a rien à reprendre").toBe(2);
     const u = await verwaltungRepository.urlaubJahrUebernehmen("P-R04-JAHR7", 2028, "System");
-    expect(u.uebernommen).toBe(0);
+    expect(u.uebernommen, "aucune poche 2028 à replier").toBe(0);
     // 30.10.2026 · K1 (18-H4) : « sans poche, rien » laissait le compte sur l'an passé
     // (Rest 14 et « Urlaubsanspruch 2026 » en 2027). Le compte passe, et RIEN ne se
     // perd : les 2 jours de 2027 sont dans leur poche, le reste de 2027 devient report.
