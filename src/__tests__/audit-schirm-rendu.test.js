@@ -617,7 +617,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès
       // qu'on la nourrit (modules/ln/__tests__/w2-pflicht-quittung, Q ③).
       "ln/PflichtOffen", "ln/LnEinreichungen", // R35 N1 (28.10.2026) : `if (!liste.length) return null` — sans remise, la box n'a rien à lister ; elle PEINT nourrie (modules/ln/__tests__/r35-n1-pf1-ein-ln-eine-lesung, N1 ③). Posée sur la ligne de sa voisine : aucune ligne citée ne bouge.
-      "verwaltung/SchulungOrtFeld",
+      "verwaltung/SchulungOrtFeld", "verwaltung/UrlaubJahreswechselKnopf", // K1 · 30.10.2026 (18-H4) : `if (!liste.length) return null` — aucun compte resté sur l'an passé, rien à proposer ; un bandeau vide dirait « Jahreswechsel offen » à tort. NOURRI : modules/verwaltung/__tests__/k1-urlaub-jahreswechsel-18-h1-h4 (« nennt die Konten im Vorjahr »). Posé sur la ligne de sa voisine : aucune ligne citée ne bouge.
       // 23.10.2026 · O6, A15 ② — le panneau des tâches « chercher le logement »
       // du Unterkunft-Manager. `if (!liste.length) return null` : une section
       // vide dirait « il y a du travail » là où il n'y en a pas, et la règle de

@@ -35,8 +35,9 @@ function jahreswechselVorschau(liste, urlaubKonto, jahr, kontoOpts) {
   });
 }
 
-export default function UrlaubJahreswechselKnopf({ vw, mitarbeiter, now, kontoOpts, faktenDa, wacheFehler, toast, akteur }) {
-  const jahr = now.getFullYear();
+export default function UrlaubJahreswechselKnopf({ vw = {}, mitarbeiter = [], now = new Date(), kontoOpts = () => ({}), faktenDa = false, wacheFehler = null, toast, akteur }) {
+  // Rendu sans props (banc audit-schirm-rendu) : rien à nommer, rien ne tombe.
+  const jahr = (now instanceof Date && !isNaN(now) ? now : new Date()).getFullYear();
   const liste = kontenImVorjahr(mitarbeiter, vw.urlaubKonto, jahr);
   if (!liste.length || !vw.urlaubJahreswechselAlle) return null;
   const buchen = async () => {
