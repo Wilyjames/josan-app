@@ -1,0 +1,96 @@
+// ============================================================
+//  K4 · Meldung 11 — LA PORTE DU QR D'AUSGABE PAR BAUSTELLE.
+//
+//  `baustellenQrErzeugen` pose (ou renouvelle) le jeton d'une Baustelle dans
+//  `state:material.baustellenQr`. Même file que le module (sSeriell sur
+//  state:material) et même garde de domaine (`torWache("material")`) ; le
+//  droit est celui de l'écriture Material (`darfSchreiben("material")`),
+//  aucun rôle n'est nommé ici.
+//   · CAS : `erwartet` = le jeton que l'écran montrait ("" s'il n'y en avait
+//     pas). Si le magasin en porte déjà un autre, un autre clic ou un autre
+//     poste l'a renouvelé : on rend l'entrée telle quelle, sans second tirage.
+//   · L'ancien jeton cesse de valoir (rangé dans `alt`, refusé au scan).
+//   · Le Verlauf le tient : `logEreignis` (baustellen_qr_erzeugt / _ersetzt)
+//     ET une ligne dans le journal privé `audit` du module.
+//  Les Ausgaben elles-mêmes passent par `materialRepository.bewegungBuchen`,
+//  inchangée — une ligne de la liste, une Ausgabe.
+// ============================================================
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { queryClient } from "../../data/queryClient.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
+import { darfSchreiben } from "../../lib/roles.js";
+import { clean } from "../../lib/format.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
+import { MATERIAL_KEY, materialRepository } from "./repository.js";
+import { bsQrNeu, bsQrSchluessel, bsAusgabeZeilen } from "./baustellenQrLogik.js";
+
+export const BS_QR_OHNE_RECHT = "Nur die Materialverwaltung darf einen Baustellen-QR-Code erzeugen.";
+export const BS_QR_KEIN_FREIER = "Kein freier QR-Code gefunden — bitte noch einmal versuchen.";
+const kurz = (t) => (t ? "…" + String(t).slice(-4) : "—");
+
+const roh = {
+  async baustellenQrErzeugen({ baustelle, erwartet, wer = null, rolle, schreibRechte, gueltigeBaustellen } = {}) {
+    if (!darfSchreiben("material", clean(rolle), schreibRechte)) throw new Error(BS_QR_OHNE_RECHT);
+    const name = clean(baustelle);
+    if (!name) throw new Error("Baustelle wählen");
+    if (Array.isArray(gueltigeBaustellen) && !gueltigeBaustellen.some((b) => bsQrSchluessel(b) === bsQrSchluessel(name)))
+      throw new Error("Diese Baustelle existiert nicht mehr in der Einsatzplanung");
+    const S = (await sGet(MATERIAL_KEY, null)) || {};
+    const alle = S.baustellenQr || {};
+    const key = bsQrSchluessel(name);
+    const jetzt = alle[key] || null;
+    if (erwartet !== undefined && clean(erwartet) !== ((jetzt && jetzt.token) || "")) return jetzt;
+    const mich = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || clean(wer) || null;
+    const neu = bsQrNeu(alle, name, { wer: mich });
+    if (!neu) throw new Error(BS_QR_KEIN_FREIER);
+    const aktion = jetzt && jetzt.token ? "baustellen_qr_ersetzt" : "baustellen_qr_erzeugt";
+    const audit = [...(Array.isArray(S.audit) ? S.audit : []), { id: `bsqr-${neu.eintrag.erzeugtAm}-${neu.eintrag.token.slice(-4)}`,
+      aktion: "material_" + aktion, baustelle: name, wer: mich, ts: neu.eintrag.erzeugtAm,
+      vorher: { token: kurz(jetzt && jetzt.token) }, nachher: { token: kurz(neu.eintrag.token) } }];
+    await sSet(MATERIAL_KEY, { ...S, baustellenQr: { ...alle, [key]: neu.eintrag }, audit });
+    await logEreignis({ domaene: "material", aktion, akteur: mich, rolle: clean(rolle) || null, ref: name,
+      vorher: jetzt && jetzt.token ? `Ausgabe-QR ${kurz(jetzt.token)}` : null,
+      nachher: `Ausgabe-QR ${kurz(neu.eintrag.token)}`,
+      details: { baustelle: name, ersetzt: !!(jetzt && jetzt.token) } });
+    return neu.eintrag;
+  },
+};
+
+export const baustellenQrRepository = seriellesRepository(MATERIAL_KEY, roh, { wache: torWache("material") });
+
+/** Une Ausgabe par ligne, sur la Baustelle du QR, par la porte d'Ausgabe
+ *  existante. S'arrête à la première ligne refusée et dit laquelle ; les
+ *  lignes déjà écrites restent écrites (chacune est une Ausgabe complète). */
+export async function baustellenAusgabeBuchen({ buchen = (a) => materialRepository.bewegungBuchen(a), inventar = [],
+  zeilen: eingabe = [], baustelle, wer, empfaenger, empfaengerId = null, gueltigeBaustellen, zustand, notiz } = {}) {
+  const { zeilen, fehler } = bsAusgabeZeilen(eingabe, inventar);
+  if (fehler) throw new Error(fehler);
+  const gebucht = [];
+  for (const z of zeilen) {
+    try {
+      gebucht.push(await buchen({ artikelId: z.artikelId, typ: "ausgabe", baustelle, menge: z.menge, wer, empfaenger,
+        empfaengerId, gueltigeBaustellen, zustand, notiz }));
+    } catch (e) {
+      const a = inventar.find((x) => x && x.id === z.artikelId);
+      const err = new Error(`${(a && a.name) || z.artikelId}: ${(e && e.message) || "Fehler"}`);
+      err.gebucht = gebucht;
+      throw err;
+    }
+  }
+  return gebucht;
+}
+
+/** Les QR de Baustelle, lus dans la même requête que `useMaterial`. */
+export function useBaustellenQr() {
+  const q = useQuery({ queryKey: ["material", "inventar"], queryFn: () => materialRepository.uebersicht() });
+  return useMemo(() => ({
+    baustellenQr: (q.data && q.data.baustellenQr) || {},
+    erzeugen: async (a) => {
+      const r = await baustellenQrRepository.baustellenQrErzeugen(a);
+      queryClient.invalidateQueries({ queryKey: ["material"] });
+      return r;
+    },
+  }), [q.data]);
+}

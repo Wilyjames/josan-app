@@ -12,6 +12,7 @@ import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js"; import { materialPlanMonatStopp } from "../logic.js"; import { abschlussRepository } from "../../abschluss/repository.js";   // SIM5 ABW-X04 : la cloture du mois avant la Planmenge
 import { effektiveZelle } from "../../../lib/woche.js";
 import { berlinZeit } from "../../../lib/dates.js";
+import { bsQrTokenAusText, bsQrAufloesen, BS_QR_ERSETZT, BS_QR_UNBEKANNT } from "../baustellenQrLogik.js"; import { useBaustellenQr } from "../baustellenQr.js"; import { BaustellenAusgabeSheet } from "./BaustellenQr.jsx";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode } from "../../../components/QrCode.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -89,13 +90,30 @@ function meineBaustellen(weeks, maName) {
 //  matériel, le rendre, accepter ou REFUSER une remise sont des actes qui
 //  chargent ou déchargent une personne : ils ne naissent que d'elle. Restent
 //  lus : ce qu'elle détient, ses QR, son Verlauf, ses remises en attente.
-export default function MaterialMaBereich({ maName, maId, weeks = [], toast, openId, openEinheit=null, onOpenConsumed, updateWeek, nurLesen = false }) {
+export default function MaterialMaBereich({ maName, maId, weeks = [], toast, openId: openIdRoh, openEinheit=null, onOpenConsumed, updateWeek, nurLesen = false }) {
   const mat = useMaterial();
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
   const mein = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
   const baustellen = useMemo(() => meineBaustellen(weeks, maName), [weeks, maName]);
+  // Meldung 11 — LE QR D'AUSGABE PAR BAUSTELLE. Le deep-link Material porte
+  // aussi `?mat=bs.<jeton>` : il ouvre la liste d'Ausgabe de la Baustelle,
+  // jamais la recherche d'un article (d'où `openId` filtré ici).
+  const bsDeep = bsQrTokenAusText(openIdRoh); const openId = bsDeep ? null : openIdRoh;
+  const { baustellenQr } = useBaustellenQr(); const [bsAusgabe, setBsAusgabe] = useState(null);
+  const bsOeffnen = (token) => {
+    const r = bsQrAufloesen(token, baustellenQr);
+    if (r.baustelle) { if (nurLesen) { toast && toast(tt(MA_ANSICHT_SPERRWORT), "warn"); return; } setBsAusgabe(r.baustelle); return; }
+    toast && toast(tt(r.ersetzt ? BS_QR_ERSETZT : BS_QR_UNBEKANNT) + (r.ersetzt ? ` · ${r.ersetzt}` : ""), "err");
+  };
+  useEffect(() => {
+    if (!bsDeep || mat.laedt) return;
+    let cancelled = false;
+    queueMicrotask(() => { if (cancelled) return; bsOeffnen(bsDeep); onOpenConsumed && onOpenConsumed(); });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bsDeep, mat.laedt]);
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
   // BUGS-947 · S171-5 — `undefined === undefined` EST VRAI, ET `"" === ""` AUSSI.
   //
@@ -475,8 +493,13 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
       )}
       {scan && (
         <MaterialScan inventar={inventar} toast={toast}
+          onBaustelle={(token) => { setScan(false); bsOeffnen(token); }}
           onErkannt={(id,unit) => { setScan(false); const a = inventar.find((x) => x.id === id); if (a) {setAktivEinheit(unit);setAktiv(a);} }}
           onClose={() => setScan(false)} />
+      )}
+      {bsAusgabe && (
+        <BaustellenAusgabeSheet baustelle={bsAusgabe} inventar={inventar} bewegungen={bewegungen} mat={mat} maName={maName} maId={maId}
+          gueltigeBaustellen={baustellen.length ? baustellen : undefined} toast={toast} nurLesen={nurLesen} onClose={() => setBsAusgabe(null)} />
       )}
       {vorschau && <DateiVorschau file={vorschau} name={vorschau.name} onClose={() => setVorschau(null)} />}
     </div>

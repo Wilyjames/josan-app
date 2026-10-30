@@ -11,8 +11,9 @@ import { clean } from "../../../lib/format.js";
 import { scanArtikel } from "../logic.js";
 import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";
 import { plattformVon } from "../../assistent/stimme.js";
+import { bsQrTokenAusText } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 
-export default function MaterialScan({ inventar = [], onErkannt, onClose, toast }) {
+export default function MaterialScan({ inventar = [], onErkannt, onClose, toast, onBaustelle = null }) {
   const [code, setCode] = useState("");
   const [kamera, setKamera] = useState(false);
   // Clause 537 : la phrase d'un échec de la caméra et son code brut. Elle
@@ -37,6 +38,12 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
       && jetzt - letzterScan.current.ts < 5000) {
       toast && toast(tt("Doppelter Scan ignoriert — dieser Code wurde eben schon erkannt"), "warn");
       return false;
+    }
+    // Meldung 11 : un QR d'Ausgabe de Baustelle ouvre la liste de cette Baustelle.
+    const bsToken = bsQrTokenAusText(text);
+    if (bsToken) {
+      if (!onBaustelle) { toast && toast(tt("Baustellen-QR-Code — die Ausgabe je Baustelle bucht man unter „Mein Material“"), "warn"); return false; }
+      letzterScan.current = { code: clean(text), ts: jetzt }; stopKamera(); setKamera(false); onBaustelle(bsToken); return true;
     }
     const hit = scanArtikel(text, inventar);
     if (!hit) { toast && toast(tt("Kein Artikel zu diesem Code gefunden"), "err"); return false; }

@@ -15,7 +15,7 @@ import { frage } from "../../../lib/frage.js";
 // 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
 // UnterkunftHaeuser.jsx depuis la ronde 13) : le démenti d'une décision de
 // Rückgabe appartient au domaine `material`, pas à qui a le menu.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import { BaustellenQrVerwaltung } from "./BaustellenQr.jsx"; import { bsQrTokenAusText } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
@@ -85,14 +85,14 @@ function PruefFoto({ fileId, name, onLoaded, onOpen }) {
       onLoad={onLoaded} onError={() => setFehler(true)} /></button>;
 }
 
-export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], wer, toast, openId, openEinheit=null, onOpenConsumed,
+export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], wer, toast, openId: openIdRoh, openEinheit=null, onOpenConsumed,
   admin = false, darfStorno = false, onPlanMengeAendern, // 04.09 (13 h) : darfStorno = darfSchreiben("material", drole) — le storno n est plus reserve a admin
   // 04.09.2026, R7 — le rôle, pour les gestes NEUFS de cet écran (la révision
   // d'une décision de Rückgabe). Le défaut « material » garde le
   // comportement d'aujourd'hui pour les appelants qui ne le passent pas
   // encore : App.jsx ouvre déjà cet écran aux seuls MATERIAL_SCHREIBT.
   drole = "material", startTab = "uebersicht" }) {
-  const darfIchSchreiben = darfSchreiben("material", drole);
+  const darfIchSchreiben = darfSchreiben("material", drole); const bsDeep = bsQrTokenAusText(openIdRoh), openId = bsDeep ? null : openIdRoh; useEffect(() => { if (!bsDeep) return; queueMicrotask(() => { toast && toast(tt("Baustellen-QR-Code — die Ausgabe je Baustelle bucht der Mitarbeiter unter „Mein Material“"), "warn"); onOpenConsumed && onOpenConsumed(); }); }, [bsDeep]); // eslint-disable-line react-hooks/exhaustive-deps -- Meldung 11 : un QR de Baustelle n'est pas un article
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
@@ -1603,7 +1603,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           {!druckGesperrt && !druckEtiketten
             && <span className="kf-chip rot">🚫 {tt("Keine Etiketten für diese Auswahl — nichts zu drucken")}</span>}
         </div>
-        {admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
+        <BaustellenQrVerwaltung baustellen={baustellen} drole={drole} wer={wer} toast={toast} />{admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
           <div className="fns">{tt("Nur aktivierte Kategorien erhalten einen eigenen QR-Code pro physischem Stück, zum Beispiel GMSR 1 bis GMSR 6.")}</div>
           <div className="mat-qr-switches">{kategorien.map((k)=>{const on=!!mat.qrEinzelKategorien?.[k];return <label key={k} className={`mat-qr-switch ${on?"on":""}`}>
             <input type="checkbox" checked={on} onChange={(e)=>qrKategorieRuf(qrRufe,mat,k,e.target.checked,wer,toast)}/>{matKategorieIcon(k)} {tt(matKategorieLabel(k))}</label>;})}</div></div>}
@@ -1705,7 +1705,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 //  même geste en vol rend le MÊME envoi ; il se relâche au retour, et le geste
 //  suivant frappe sa propre clef. Un refus de la porte se dit (toast), il ne
 //  s'avale pas en promesse rejetée.
-// ============================================================
+// eslint-disable-next-line react-refresh/only-export-components -- vorbestehend (Basis ad11ace5f), Helfer neben dem Schirm
 export function qrKategorieRuf(rufe, mat, kategorie, aktiv, wer, toast = null) {
   const schluessel = `${kategorie}:${aktiv ? 1 : 0}`;
   const offen = rufe.current.get(schluessel);
