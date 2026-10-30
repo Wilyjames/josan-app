@@ -523,6 +523,7 @@ export async function sGetViele(rohKeys,fb){
       versionen.set(key,stand);spiegelStandMerken(key,stand);
       if(frisch)nachKollision.delete(key);
       const wartend=ausstandWert(key);
+      leseFehlerFrei(key);   // K1-FEHLERTEXTE (G6) : la lecture groupée réussie efface aussi le Lesefehler, comme `sGet`
       if(wartend!=null){aus[k]=withFallback(JSON.parse(wartend),fb);return;}
       if(z&&z.value!=null){spiegelGelesen(key,z.value);versionWertMerken(key,z,stand);aus[k]=withFallback(JSON.parse(z.value),fb);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
       geprueftWerte.delete(key);aus[k]=repliKopie(fb);});
@@ -581,8 +582,13 @@ export async function sGetPraefix(rohPraefix){werteKontoAngleichen();
     if(typeof window.storage.getPraefix!=="function"){
       throw new Error("sGetPraefix : ce backend ne sait pas lire par préfixe");
     }
-    const r=await window.storage.getPraefix(praefix);
-    sitzungWiederDa();
+    // K1-FEHLERTEXTE (30.10, G6) : une lecture de famille tombée se DIT comme
+    // dans `sGet` (lib/leseFehler.js, clef `praefix*`), puis lève comme avant ;
+    // une lecture réussie efface le Lesefehler de la famille.
+    let r;
+    try{r=await window.storage.getPraefix(praefix);}
+    catch(e){if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(praefix+"*",e);throw e;}
+    sitzungWiederDa();leseFehlerFrei(praefix+"*");
     const zeilen=[];
     for(const z of (r&&Array.isArray(r.zeilen)?r.zeilen:[])){
       if(!z||typeof z.key!=="string"||z.value==null)continue;
@@ -2582,7 +2588,7 @@ function schreibQuittungAn(){try{return typeof localStorage!=="undefined"&&local
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen(sGet);   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
+import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen((k,fb)=>k.endsWith("*")?sGetPraefix(k.slice(0,-1)):sGet(k,fb));   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
 async function quittungErledigt(key,e){
   if(!schreibQuittungAn()||!e||!e.intent||typeof window==="undefined"||!window.storage||typeof window.storage.quittung!=="function")return false;
   let q;try{q=await window.storage.quittung(e.intent);}catch{return false;}

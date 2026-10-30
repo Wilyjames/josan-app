@@ -35,7 +35,8 @@ export function leseFehlerMelden(key, e) {
   if (!k) return;
   const neu = !FEHLER.has(k);
   FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || "") });
-  if (online() && !VON_UNS_IM_BAND.has(k)) { VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } }
+  // K1-FEHLERTEXTE : eine Familie (`praefix*`, aus `sGetPraefix`) hat keinen lesbaren Namen fürs Band ; ihr Schirm zeigt den Fehler selbst.
+  if (online() && !k.endsWith("*") && !VON_UNS_IM_BAND.has(k)) { VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } }
   if (neu) melden();
 }
 
@@ -86,3 +87,6 @@ export function _leseFehlerVergessen() {
   for (const k of VON_UNS_IM_BAND) { try { quelleWiederDa(k); } catch { /* */ } }
   VON_UNS_IM_BAND.clear(); FEHLER.clear(); melden();
 }
+
+/** K1-FEHLERTEXTE (30.10) : die Quelle des Wochenplans (Übersicht + jede Woche) — für « Keine Woche / keine Einsätze ». */
+export const PLAN_QUELLE = Object.freeze(["plan:index", "plan:week:*"]);
