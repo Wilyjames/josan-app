@@ -138,9 +138,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
   // savoir QUI parle (Verlauf) et sous quel rôle (garde de la porte) ; le
   // toast dit ce qui s'est passé. Sans ces trois-là, le panneau ne serait
   // qu'une lecture de plus.
-  toast = null, akteur = "Unterkunft", drole = "unterkunft", schreibRechte = null }) {
-  // K3-FIX-WAECHTER-SERVER (Audit 08-B7) : « Noch aktuell » écrit — seulement pour qui écrit l'Unterkunft
-  const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
+  toast = null, akteur = "Unterkunft", drole = "unterkunft", schreibRechte = null }) { const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);   // 08-B7 : « Noch aktuell » écrit — seulement pour qui écrit l'Unterkunft
   /** La ligne d'alerte devient une porte — seulement si elle porte un id
    *  et si quelqu'un sait l'ouvrir. Sans les deux, elle reste du texte :
    *  un `role="button"` qui ne fait rien est pire que pas de bouton. */
@@ -766,12 +764,10 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                     <span className="mono b">{z.faellig
                       ? `${tt("seit")} ${z.faelligAm}`
                       : `${tt("in")} ${z.tageBisFaellig} ${tt("Tagen")}`}</span>
-                    {darfIchSchreiben
-                      ? <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
-                          disabled={nachfassLaeuft === z.belegungId}
-                          onClick={() => nachfassen(u.id, z)}>
-                          ⏰ {tt("Noch aktuell")}</button>
-                      : null /* le statut reste dit par la pastille de gauche */}
+                    {darfIchSchreiben && <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
+                      disabled={nachfassLaeuft === z.belegungId}
+                      onClick={() => nachfassen(u.id, z)}>
+                      ⏰ {tt("Noch aktuell")}</button>}
                   </div>))}
                 {lage.stumm.length > 0 &&
                   <div className="drow nachfass">

@@ -43,8 +43,8 @@ import {
   unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftVertragRepository, unterkunftRegelnRepository,
-  UNTERKUNFT_QK, UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus,
-} from "../repository.js";
+  UNTERKUNFT_QK,
+} from "../repository.js"; import { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } from "../entscheidungRoh.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";

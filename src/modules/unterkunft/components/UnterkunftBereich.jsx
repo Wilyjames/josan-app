@@ -14,7 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
-  unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK, UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } from "../repository.js"; import { planFreigaben, sucheSichtbarFuer } from "../planFreigabe.js"; import { ortDesDossiers } from "../planFreigabe.js"; import { mitElBerechtigung } from "../elPrime.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js";
+  unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK } from "../repository.js"; import { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } from "../entscheidungRoh.js"; import { planFreigaben, sucheSichtbarFuer } from "../planFreigabe.js"; import { ortDesDossiers } from "../planFreigabe.js"; import { mitElBerechtigung } from "../elPrime.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js";
 // 01.10.2026 — `bettFuerBaustelle` remplace `maUnterkunftAm` NU : un lit
 // rattaché à un AUTRE chantier n'est pas un lit ici, et cet écran le prenait
 // pour tel (le dossier sortait en « Unterkunft vorhanden » sans comparaison).

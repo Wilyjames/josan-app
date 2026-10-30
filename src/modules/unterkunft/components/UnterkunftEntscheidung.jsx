@@ -79,8 +79,7 @@ const deZahl = (n) => String(n).replace(".", ",");
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftZuordnungRepository,
-  UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus,
-} from "../repository.js";
+} from "../repository.js"; import { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus } from "../entscheidungRoh.js";
 import {
   entscheidungFuerMitarbeiter, entscheidungenSortieren, parameterMarken,
   unterkunftKosten, ersparnisRechnen, PARAMETER_MARKE, QUELLE_LABEL,

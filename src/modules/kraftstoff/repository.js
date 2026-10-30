@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis } from "./logic.js"; import { vollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -541,10 +541,7 @@ const kv = {
     const lohnabzuege = (S.lohnabzuege || [])
       .filter((l) => l.maId === maId)
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-    // K3-FIX-WAECHTER-SERVER (Audit 10-K3) : son propre compte dit si l'Aufrechnung est ouverte —
-    // la projection MA garde `konten[maId]` (seuls les comptes des AUTRES sont retirés).
-    const aufrechnungFreigeschaltet = !!((S.konten || {})[maId] || {}).aufrechnungFreigeschaltet;
-    return { anfragen, bewegungen, saldo: saldoAus(bewegungen), chats, lohnabzuege, aufrechnungFreigeschaltet };
+    return { anfragen, bewegungen, saldo: saldoAus(bewegungen), chats, lohnabzuege, aufrechnungFreigeschaltet: !!((S.konten || {})[maId] || {}).aufrechnungFreigeschaltet };   // 10-K3 : son propre compte (la projection MA garde konten[maId]) dit si l'Aufrechnung est ouverte
   },
 
   /** Le MA soumet — statut 'eingereicht', les montants restent des Vorschläge. */

@@ -26,13 +26,6 @@ const senden = (db, wer, liste) => als(db, wer, "select public.glocke_senden($1:
 const zurueck = (db, wer, ids) => als(db, wer, "select public.glocke_zurueckziehen($1::text[]) n", [ids]);
 const zeilen = async (db, q) => (await db.query(
   "select quelle_id, titel, zurueckgezogen_am, gelesen_am, empfaenger_id from public.notifications where quelle_id = $1", [q])).rows;
-const dienst = async (db, liste) => {   // ohne Konto: Saat wie ein Cron
-  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: U.master, role: "authenticated" })]);
-  const r = await db.query("select public.glocke_senden($1::jsonb) r", [JSON.stringify(liste)]);
-  await db.query("select set_config('request.jwt.claims', '', false)");
-  return r;
-};
-
 let db;
 beforeAll(async () => { db = await r32Base(); }, 300000);
 afterAll(async () => { if (db) await db.close(); });
@@ -91,6 +84,16 @@ describe("Zurückziehen", () => {
     const r = await zurueck(db, "lohn", ["uk-freigabe:x", "andere:y"]);
     expect(r.rows[0].n).toBe((await zeilen(db, "andere:y")).length);
     expect((await zeilen(db, "uk-freigabe:x")).every((z) => z.zurueckgezogen_am === null)).toBe(true);
+  });
+});
+
+describe("Ohne Konto (service_role, Cron, Edge Function)", () => {
+  it("eine Wächter-Glocke ohne Konto wird geschrieben und zurückgezogen", async () => {
+    await db.query("select set_config('request.jwt.claims', '', false)");
+    await db.query(`insert into public.notifications (empfaenger_id, an, typ, titel, quelle_id) values ($1, 'dispo:unterkunft', 'nachricht', 'Cron', 'uk-pruefung:cron-1')`, [U.unterkunft]);
+    expect((await zeilen(db, "uk-pruefung:cron-1")).length).toBe(1);
+    await db.query("update public.notifications set zurueckgezogen_am = now() where quelle_id = 'uk-pruefung:cron-1'");
+    expect((await zeilen(db, "uk-pruefung:cron-1"))[0].zurueckgezogen_am).not.toBeNull();
   });
 });
 

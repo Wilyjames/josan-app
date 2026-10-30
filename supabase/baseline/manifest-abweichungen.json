@@ -2536,6 +2536,13 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031121000": [
+      "funktion:notifications_waechter_schutz()",
+      "funktion:waechter_glocke_recht(p_quelle text)",
+      "koerper:notifications_waechter_schutz()",
+      "koerper:waechter_glocke_recht(p_quelle text)",
+      "trigger:notifications.trg_10_waechter_recht"
     ]
   }
 }

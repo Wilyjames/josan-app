@@ -9,7 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { betragSichtbar, belegVollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js";   // K3-FIX-WAECHTER-SERVER (10-M1, 10-K4)
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -817,20 +817,6 @@ export function belegFehltSeitTagen(anfrage, now = new Date()) {
 //  `soll` ignore le cache de session à dessein (n°266) : c'est ce que la
 //  règle émettrait MAINTENANT, la seule liste qui autorise un retrait.
 // ------------------------------------------------------------
-// K3-FIX-WAECHTER-SERVER (Audit 10-K4) : quand l'Aufrechnung mange TOUTE la
-// Freigabe, le MA lit « Gesendet: 0,00 € » et pourtant on lui réclame le
-// Tankbeleg. C'est juste (il a tanké, la dette est soldée par ce plein) ; le
-// texte le dit désormais au lieu de laisser deux messages se contredire.
-export const VOLL_VERRECHNET_HINWEIS = "Vollständig mit offener Differenz verrechnet — der Tankbeleg ist trotzdem nötig.";
-export function vollVerrechnet({ auszahlung, aufrechnung } = {}) {
-  return rund2(+auszahlung || 0) === 0 && rund2(+aufrechnung || 0) > 0;
-}
-/** Le même fait, lu sur le Tankbeleg (`betragGesendet` = versé, `betragAusgezahlt` = libéré). */
-export function belegVollVerrechnet(beleg) {
-  if (!beleg || beleg.betragAusgezahlt == null || beleg.betragGesendet == null) return false;
-  return vollVerrechnet({ auszahlung: beleg.betragGesendet, aufrechnung: rund2((+beleg.betragAusgezahlt || 0) - (+beleg.betragGesendet || 0)) });
-}
-
 export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
   const meldungen = [];
   const soll = [];
@@ -854,8 +840,7 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
         id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
         prioritaet: stufe.prioritaet,
         titel: stufe.titel,
-        text: (seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text)
-          + (belegVollVerrechnet(beleg) ? " " + VOLL_VERRECHNET_HINWEIS : ""),   // 10-K4
+        text: (seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text) + (belegVollVerrechnet(beleg) ? " " + VOLL_VERRECHNET_HINWEIS : ""),   // 10-K4 : la Freigabe entièrement compensée se dit
         ziel: { tab: "antr", bereich: "kraftstoff" },
       });
     }
@@ -931,27 +916,15 @@ export function saldenListe({ anfragen, bewegungen, konten } = {}) {
   ].filter(Boolean));
   return [...ids].map((maId) => {
     const bew = (bewegungen || []).filter((b) => b.maId === maId)
-      .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-    // K3-FIX-WAECHTER-SERVER (Audit 10-M1) : sans `kraftstoff.bearbeiten` ni
-    // `lohn.betraege_lesen`, le serveur retire le montant des mouvements des
-    // autres et leur compte (spec 040770). Un montant absent n'est pas 0 € :
-    // le solde et l'Aufrechnung deviennent `null`, l'écran dit « nicht sichtbar ».
-    const sichtbar = bew.every(betragSichtbar);
+      .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || ""))); const sichtbar = bew.every(betragSichtbar);   // 10-M1 : un montant retiré par le serveur n'est pas 0 €
     return {
       maId,
       name: namen.get(maId) || maId,
-      saldo: sichtbar ? saldoAus(bew) : null,
+      saldo: sichtbar ? saldoAus(bew) : null, betragSichtbar: sichtbar,
       aufrechnung: sichtbar ? !!((konten || {})[maId] || {}).aufrechnungFreigeschaltet : null,
-      betragSichtbar: sichtbar,
       bewegungen: bew,
     };
   }).sort((a, b) => (a.saldo ?? 0) - (b.saldo ?? 0) || a.name.localeCompare(b.name));
-}
-
-/** Le montant d'un mouvement est-il lu (et non retiré par le serveur) ? */
-export function betragSichtbar(b) {
-  const v = b && b.betrag;
-  return v !== undefined && v !== null && v !== "" && Number.isFinite(+v);
 }
 
 // ---------- Bericht : volets Baustellen vs Besonderheiten ----------

@@ -65,7 +65,7 @@ describe("08-B4 · state:unterkunft_entscheidungen wird einmal gelesen", () => {
   });
   it("Messung: drei Leser, eine Lesung (vorher zwei)", async () => {
     const { QueryClient, QueryObserver } = await import("@tanstack/react-query");
-    const { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } = await import("../../modules/unterkunft/repository.js");
+    const { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } = await import("../../modules/unterkunft/entscheidungRoh.js");
     let n = 0;
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const queryFn = async () => { n++; return { entscheidungen: [{ id: "e1" }], kandidaten: [{ id: "k1" }, { id: "k2", entfernt: true }] }; };
@@ -153,7 +153,7 @@ describe("10-K3 · der MA erfährt, ob die Aufrechnung für ihn freigeschaltet i
 });
 
 describe("10-K4 · ganz verrechnete Freigabe: die Glocke erklärt, warum der Beleg trotzdem nötig ist", async () => {
-  const L = await import("../../modules/kraftstoff/logic.js");
+  const L = { ...(await import("../../modules/kraftstoff/logic.js")), ...(await import("../../modules/kraftstoff/k3Hinweise.js")) };
   it("die Regel", () => {
     expect(L.vollVerrechnet({ auszahlung: 0, aufrechnung: 20 })).toBe(true);
     expect(L.vollVerrechnet({ auszahlung: 5, aufrechnung: 15 })).toBe(false);

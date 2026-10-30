@@ -410,10 +410,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
         <div className="kf-saldo-l">
           <span className="lbl" style={{ margin: 0 }}>{tt("Mein Kraftstoff-Konto")}</span>
           <b className="kf-saldo-v">{euro(saldo)}</b>
-          {/* 10-K3 : le texte dit si l'Aufrechnung est ouverte pour LUI, au lieu d une promesse conditionnelle */}
-          {saldo < 0 && <span className="kf-saldo-h" data-aufrechnung={aufrechnungFreigeschaltet ? "an" : "aus"}>{aufrechnungFreigeschaltet
-            ? tt("Offene Differenz — wird mit der nächsten Freigabe verrechnet.")
-            : tt("Offene Differenz — bitte mit dem Kraftstoff-Manager klären; ein Lohnabzug ist möglich.")}</span>}
+          {saldo < 0 && <span className="kf-saldo-h" data-aufrechnung={aufrechnungFreigeschaltet ? "an" : "aus"}>{aufrechnungFreigeschaltet ? tt("Offene Differenz — wird mit der nächsten Freigabe verrechnet.") : tt("Offene Differenz — bitte mit dem Kraftstoff-Manager klären; ein Lohnabzug ist möglich.")}</span>}{/* 10-K3 : le texte dit si l'Aufrechnung est ouverte pour LUI */}
         </div>
         {bewegungen.length > 0 &&
           <button className="linkbtn" onClick={() => setVerlaufOffen((v) => !v)}>

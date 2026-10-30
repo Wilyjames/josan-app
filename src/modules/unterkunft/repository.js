@@ -4,7 +4,7 @@
 //  Chaque opération passe par la trace universelle (cahier §1) : quoi,
 //  quand, qui, ancien → nouveau, motif. Écritures sérialisées.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { ukEntscheidungenAus, ukKandidatenAus } from "./entscheidungRoh.js";
 import { torWache } from "../../lib/torwache.js";
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -1901,21 +1901,7 @@ function prognoseSauber(p) {
   return out.pendelnEuro == null ? null : out;
 }
 
-// K3-FIX-WAECHTER-SERVER (Audit 08-B4) : LA CLÉ SE LIT UNE FOIS. L'écran, ses
-// onglets et le veilleur lisaient `liste` et `kandidatenListe` sous deux clés
-// de requête : deux lectures du même objet. Ils partagent désormais
-// `UK_ENTSCHEIDUNG_ROH_QK` (une lecture) et en tirent leur liste par `select`.
-export const UK_ENTSCHEIDUNG_ROH_QK = Object.freeze(["unterkunft", "entscheidung-roh"]);
-export const ukEntscheidungenAus = (roh) => (roh && Array.isArray(roh.entscheidungen) ? roh.entscheidungen : []);
-export const ukKandidatenAus = (roh) => (roh && Array.isArray(roh.kandidaten) ? roh.kandidaten : []);
-
-const _entscheidungen = {
-  /** Les deux listes de la clé, d'une seule lecture. */
-  async beides() {
-    const s = await entscheidungRoh();
-    return { entscheidungen: ukEntscheidungenAus(s), kandidaten: ukKandidatenAus(s) };
-  },
-
+const _entscheidungen = { async beides() { const s = await entscheidungRoh(); return { entscheidungen: ukEntscheidungenAus(s), kandidaten: ukKandidatenAus(s) }; },   // K3-FIX-WAECHTER-SERVER (08-B4) : les deux listes d'une seule lecture (entscheidungRoh.js)
   async liste() {
     const s = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
     return Array.isArray(s.entscheidungen) ? s.entscheidungen : [];
