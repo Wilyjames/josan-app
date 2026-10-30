@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { LOHN_BRUTTO_HINWEIS } from "../bruttoHinweis.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -982,7 +982,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       const vmk = freigabeVermerk(A0, tt);
       const dok = neuesDokument({
         titel: tt("Lohn-Monat"), untertitel: monthLabel(mk),
-        meta: [[tt("Monat"), monthLabel(mk)], [tt("Mitarbeiter"), String(S.mitarbeiter || A0.rows.length)]],
+        meta: [[tt("Monat"), monthLabel(mk)], [tt("Mitarbeiter"), String(S.mitarbeiter || A0.rows.length)], [tt("Hinweis"), tt(LOHN_BRUTTO_HINWEIS)]],   // QCM K18.25
         dateiname: dateiName("Lohn", "pdf", mk),
         bloecke: [
           kpiBlock([
@@ -1023,7 +1023,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       const A0 = freigabeAuswahl(resA, istFreiFuerExport);
       const S = A0.summe; const miAn = aufstockungAn(A0.rows);   // R3.3 : même colonne que le PDF
       const vmk = freigabeVermerk(A0, tt);
-      const untertitel = monthLabel(mk) + (vmk ? " · " + vmk : "");
+      const untertitel = monthLabel(mk) + (vmk ? " · " + vmk : "") + " · " + tt(LOHN_BRUTTO_HINWEIS);   // QCM K18.25 : im Kopf des Excel
       await erzeugePremiumExcel({
         titel: tt("Lohn-Monat"), untertitel, dateiname: dateiName("Lohn", "xlsx", mk),
         blaetter: [{
@@ -1282,7 +1282,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                     <td className="r tnum" data-lbl={tt("Abzüge")}><b>{summeGezeigt.abzuege ? minus(eur(-summeGezeigt.abzuege)) : "–"}</b></td>
                     <td className={"r tnum" + (summeGezeigt.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
                       <b>{minus(eur(summeGezeigt.auszahlung))}</b></td><td />
-                  </tr>
+                  </tr><tr><td colSpan={20} className="hint" data-testid="lohn-brutto-hinweis">{tt(LOHN_BRUTTO_HINWEIS)}</td></tr>{/* QCM K18.25 : feste Zeile unter der Summe */}
                 </tbody>
               </table>
             </div>

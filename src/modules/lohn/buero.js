@@ -25,7 +25,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
 import { netMinutes, grundlohnAm, kategorienLohn } from "../../lib/lohn.js"; import { kategorienAusDaten } from "./nachweis.js"; import { istBuero } from "../../lib/einsatzbereich.js";   // F0 (R354) : die bezahlten Abwesenheiten des Büro-Personals (siehe Dateiende)
-import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze } from "./bueroPlausi.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag
+import { isoDay } from "../../lib/dates.js"; import { bueroStundenGrenze, bueroUeberlappungGrenze } from "./bueroPlausi.js";   // W1-d (16-H1) : Obergrenze der Stunden je Eintrag
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
 import { VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
@@ -309,7 +309,7 @@ const _roh = {
       });
       if (gleicherInhalt) return gleicherInhalt;
     }
-    await sSet(BUERO_KEY, [...alt, ein]);
+    bueroUeberlappungGrenze(alt, ein); await sSet(BUERO_KEY, [...alt, ein]);   // QCM W1D.1 : keine Überschneidung am selben Tag (Server: 20261031142900)
     await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: ein.akteur,
       ref: `${maId}|${datum}`, details: { stunden: net, notiz } });
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
@@ -360,7 +360,7 @@ const _roh = {
     await wennOffen(String(e.datum).slice(0, 7));
     const neu = { ...e, geloescht: false, deletedAt: null,
       wiederhergestelltVon: akteur || "Lohnbüro", wiederhergestelltAm: new Date().toISOString() };
-    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    bueroUeberlappungGrenze(alt, neu); await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));   // QCM W1D.1 : auch das Zurückholen
     await logEreignis({ domaene: "lohn", aktion: "buero_wiederhergestellt",
       akteur: neu.wiederhergestelltVon, ref: `${e.maId}|${e.datum}`,
       vorher: "geloescht", nachher: e.geprueft ? "geprueft" : "offen",
@@ -436,7 +436,7 @@ const _roh = {
       korrigiert: { von: akteur || "Lohnbüro", ts: jetzt, grund: String(grund).trim(),
         warStunden: +e.stunden || 0, warDatum: e.datum,
         warGeprueftVon: (e.geprueft && e.geprueft.von) || null } };
-    await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));
+    bueroUeberlappungGrenze(alt, neu); await sSet(BUERO_KEY, alt.map((x) => (x.id === id ? neu : x)));   // QCM W1D.1 : auch die Korrektur
     await logEreignis({ domaene: "lohn", aktion: "buero_bearbeitet", akteur: neu.korrigiert.von,
       ref: `${e.maId}|${e.datum}`,
       vorher: `${e.datum} · ${e.stunden} h`, nachher: `${neu.datum} · ${neu.stunden} h`,

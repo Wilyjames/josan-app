@@ -27,6 +27,8 @@
 // ============================================================
 import { tt } from "../../i18n.js";
 import { netMinutes, grundlohnAm } from "../../lib/lohn.js";
+import { gleicherName } from "../../lib/format.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
 
 /** Ab hier fragt der Schirm nach (ArbZG § 3 Satz 1: 8 h, verlängerbar auf 10 h). */
 export const BUERO_STUNDEN_RUECKFRAGE = 10;
@@ -52,11 +54,57 @@ export function bueroStundenGrenze(net) {
     throw new Error(`${fh(net)} h ${tt("an einem Tag sind nicht möglich")} — ${tt("höchstens")} ${BUERO_STUNDEN_MAX} h. ${tt("Bitte Stundenzahl oder von/bis prüfen.")}`);
 }
 
+/** QCM W1D.1 (30.10.2026, Inhaber a: « Refuser au serveur ») — der lebende
+ *  Eintrag desselben MA am selben Tag, dessen von/bis sich mit `kandidat`
+ *  überschneidet (Mitternacht wie in `bueroRueckfragen`), sonst null. Ohne
+ *  von/bis (nur Stundenzahl) gibt es nichts zu überschneiden. Der Server
+ *  (Migration 20261031142900) urteilt mit derselben Regel. */
+export function bueroUeberlappung(alt = [], { id = null, maId, datum, von = "", bis = "" } = {}) {
+  const a = minuten(von), b = minuten(bis);
+  if (a == null || b == null) return null;
+  const ende = b <= a ? b + 1440 : b;
+  return (alt || []).find((e) => {
+    if (!e || e.geloescht || (id != null && e.id === id) || e.maId !== maId || e.datum !== datum) return false;
+    const x = minuten(e.von), y = minuten(e.bis);
+    if (x == null || y == null) return false;
+    const yEnde = y <= x ? y + 1440 : y;
+    return a < yEnde && x < ende;
+  }) || null;
+}
+
+/** QCM W1D.1 — die Porte bucht keine Überschneidung (wirft, sonst nichts). */
+export function bueroUeberlappungGrenze(alt, kandidat) {
+  const u = bueroUeberlappung(alt, kandidat);
+  if (u) throw new Error(`${kandidat.von}–${kandidat.bis} ${tt("überschneidet sich mit")} ${u.von}–${u.bis} ${tt("am selben Tag")} — ${tt("nicht gebucht")}.`);
+}
+
+/** QCM W1D.3 — die Baustellen, auf denen der MA an `datum` eingeplant ist
+ *  (storniert/gelöscht zählt nicht, wie `einsatzTageVon`). `einsaetze` =
+ *  allEinsaetze, der Name kommt aus den Stammdaten. Rend die Baustellen-Namen. */
+export function bueroEinsaetzeAmTag(einsaetze = [], sd = null, maId, datum) {
+  const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
+  if (!ma || !ma.name || !datum) return [];
+  const out = new Set();
+  for (const e of einsaetze || []) {
+    if (!e || !gleicherName(e.name, ma.name)) continue;
+    if (e.wirk && !e.wirk.zaehlt) continue;
+    const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag);
+    if (!d || isNaN(d) || isoDay(d) !== String(datum).slice(0, 10)) continue;
+    out.add(String(e.baustelle || tt("Baustelle")));
+  }
+  return [...out];
+}
+
 /** Die Rückfragen vor dem Speichern. `alt` = lebende Einträge (`liste()`),
  *  `ohneId` = der Eintrag, der gerade korrigiert wird (zählt nicht doppelt).
  *  Rend `[{ code, text }]` — leer = nichts zu fragen. */
-export function bueroRueckfragen({ alt = [], maId, datum, von = "", bis = "", stunden = null, ohneId = null } = {}) {
+export function bueroRueckfragen({ alt = [], maId, datum, von = "", bis = "", stunden = null, ohneId = null, einsaetze = [], sd = null } = {}) {
   const fragen = [];
+  // QCM W1D.3 (Inhaber a) : eine Baustelle am selben Tag — sonst zahlt man denselben Tag zweimal
+  const plan = bueroEinsaetzeAmTag(einsaetze, sd, maId, datum);
+  if (plan.length)
+    fragen.push({ code: "einsatz",
+      text: `${tt("Am selben Tag eingeplant")}: ${plan.join(", ")}. ${tt("Büro-Stunden trotzdem zusätzlich erfassen?")}` });
   const net = bueroNetto({ von, bis, stunden });
   const mitUhr = !(stunden != null && stunden !== "");
   const a = minuten(von), b = minuten(bis);

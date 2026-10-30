@@ -2536,6 +2536,13 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031142900": [
+      "funktion:app_state_buero_ueberlappung()",
+      "funktion:buero_minuten(p text)",
+      "koerper:app_state_buero_ueberlappung()",
+      "koerper:buero_minuten(p text)",
+      "trigger:app_state.trg_19b_app_state_buero_ueberlappung"
     ]
   }
 }
