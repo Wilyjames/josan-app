@@ -54,7 +54,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
     }
   };
   return (
-    <section className="sec" data-anker="lohn-zuschlag-saetze-ab-datum" data-testid="zuschlag-saetze">
+    <section className="sec" data-testid="zuschlag-saetze">
       <div className="sec-h"><span className="sec-n">%</span>
         <span className="sec-t">{tt("ZUSCHLAGSSÄTZE AB DATUM — NACHT · SONNTAG · FEIERTAG · ÜZ · VERPFLEGUNG")}</span></div>
       <div className="sec-b">
