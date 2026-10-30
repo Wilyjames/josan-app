@@ -4,7 +4,7 @@
 // afin que LN, fichiers, factures et notifications continuent de viser la bonne
 // carte. Un audit minimal est conserve, sans conserver les donnees supprimees.
 import { sGet, sSet, sSeriell, DEMO, istGlobalDemo } from "./storage.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js"; import { listenFormen, fehlendeEintraege } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) · 3.5.4 : les clés de la Listen-Wache
-import { FILEINDEX_KEY } from "./fileindex.js";
+import { FILEINDEX_KEY } from "./fileindex.js"; import { weekLabel } from "./dates.js";
 import { logEreignis, verlaufAkteur } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
@@ -2523,4 +2523,34 @@ function paarSchreiben(key, wert) {
     const frisch = await sGet(key, null);
     return sSet(key, wert(frisch));
   });
+}
+
+// ============================================================
+//  AUDIT BUSINESS 30.10.2026 · 06-M4 — DER DIALOG NENNT DIE WOCHEN.
+//  „Baustelle überall löschen“ arbeitet nach Namen : jeder gleichnamige Kasten
+//  fällt, auch in Archivwochen außerhalb des Fensters. Der Dialog nannte nur
+//  eine Zahl. `loeschplanWochen` sagt WELCHE Wochen, nach Datum, mit der Zahl
+//  der Kästen und ob die Woche außerhalb des Fensters liegt (`plan.ausserhalb`).
+//  Rein : liest nur den Plan.
+// ============================================================
+// (import weekLabel : oben, Zeile 7)
+
+export function loeschplanWochen(plan) {
+  const wochen = (plan && Array.isArray(plan.quellWochen)) ? plan.quellWochen : [];
+  const ausserhalb = new Set((plan && plan.ausserhalb) || []);
+  const zahl = new Map();
+  for (const r of (plan && plan.refs) || []) if (r && r.weekTag) zahl.set(r.weekTag, (zahl.get(r.weekTag) || 0) + 1);
+  const zeit = (w) => { const t = Date.parse((w && w.monday) || ""); return Number.isFinite(t) ? t : Infinity; };
+  return [...zahl].map(([tag, kaesten]) => {
+    const w = wochen.find((x) => x && x.tag === tag) || { tag };
+    return { tag, label: weekLabel(w), kaesten, archiv: ausserhalb.has(tag), zeit: zeit(w) };
+  }).sort((a, b) => a.zeit - b.zeit).map(({ tag, label, kaesten, archiv }) => ({ tag, label, kaesten, archiv }));
+}
+
+/** Der Block für den Dialog, oder "" wenn der Plan keinen Kasten trifft. */
+export function loeschplanWochenText(plan) {
+  const liste = loeschplanWochen(plan);
+  if (!liste.length) return "";
+  return `Betroffene Wochen (${liste.length}):\n` + liste.map((w) =>
+    `· ${w.label} — ${w.kaesten} ${w.kaesten === 1 ? "Kasten" : "Kästen"}${w.archiv ? " · Archiv" : ""}`).join("\n");
 }
