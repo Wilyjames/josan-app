@@ -114,8 +114,10 @@ describe("R3 · l'interrupteur ne commande pas la lecture", () => {
   const ABLAGE = lies("lib/dokument/ablage.js");
 
   it("le crochet ne consulte plus `archivAktiv` — ni en garde, ni en import", () => {
+    // Nulle part : ni dans l'effet, ni dans le chargeur `archivNachladen`.
     expect(HOOK).not.toContain("archivAktiv");
-    expect(HOOK, "et il lit bien l'archive").toContain("await archivKette(w)");
+    expect(HOOK, "et il lit bien l'archive").toMatch(/await archivKette\(w\b/);
+    expect(HOOK, "par un chargeur mesurable hors de React").toContain("export async function archivNachladen(");
   });
 
   it("`ablage.kette` (LIRE) n'a plus de garde ; `vorgaengerAuslagern` (ÉCRIRE) la garde", () => {

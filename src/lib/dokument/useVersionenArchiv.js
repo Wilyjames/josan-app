@@ -38,17 +38,27 @@ const geladen = new Map();   // wurzel → la chaîne d'archive déjà lue (l'ou
 /** La chaîne de `wurzel`, complétée par l'archive — TOUJOURS, sans regarder
  *  l'interrupteur. Rend `kette` TELLE QUELLE quand l'archive est vide, en
  *  panne, ou pas encore lue : l'écran montre ce qu'il a, jamais rien. */
+/** CE QUE FAIT L'EFFET, hors de React — donc mesurable. L'archive d'une racine
+ *  est lue UNE fois (puis mémorisée), et cette lecture ne consulte AUCUN
+ *  interrupteur : c'est LA place où une telle garde serait remise, et le banc
+ *  `k3dok/kv-volle-kette-ohne-schalter` rougit si elle y revient. */
+export async function archivNachladen(wurzel, opts = {}) {
+  const w = String(wurzel == null ? "" : wurzel).trim();
+  if (!w) return [];
+  const a = geladen.has(w) ? geladen.get(w) : await archivKette(w, opts);
+  geladen.set(w, a);
+  return a;
+}
+
 export function useVolleVersionsKette(kette, wurzel) {
   const w = String(wurzel == null ? "" : wurzel).trim();
   const [aus, setAus] = useState(() => geladen.get(w) || null);
   useEffect(() => {
     if (!w) return undefined;
     let weg = false;
-    (async () => {
-      const a = geladen.has(w) ? geladen.get(w) : await archivKette(w);
-      geladen.set(w, a);
-      if (!weg) setAus(a && a.length ? a : null);
-    })().catch(() => { /* une chaîne qui ne se complète pas reste celle de la clé */ });
+    archivNachladen(w)
+      .then((a) => { if (!weg) setAus(a && a.length ? a : null); })
+      .catch(() => { /* une chaîne qui ne se complète pas reste celle de la clé */ });
     return () => { weg = true; };
   }, [w]);
   // La décision est PURE et vit dans versionenArchiv.js#ketteErgaenzt (rien à
@@ -60,3 +70,13 @@ export function useVolleVersionsKette(kette, wurzel) {
 
 /** Banc : oublier les chaînes d'archive déjà lues. */
 export function _versionenArchivVergessen() { geladen.clear(); }
+
+/** Banc : poser une chaîne d'archive comme DÉJÀ lue, pour mesurer ce que les
+ *  écrans rendent une fois l'archive en main. Les bancs de la maison rendent
+ *  par `renderToStaticMarkup`, qui n'exécute AUCUN `useEffect` : sans cela, le
+ *  rechargement ne serait pas mesurable à l'écran. L'état initial du crochet
+ *  lit cette carte (c'est aussi ce qui fait qu'une seconde ouverture montre la
+ *  chaîne tout de suite), donc un rendu serveur suffit alors. */
+export function _versionenArchivLegen(wurzel, kette) {
+  geladen.set(String(wurzel == null ? "" : wurzel).trim(), kette || []);
+}
