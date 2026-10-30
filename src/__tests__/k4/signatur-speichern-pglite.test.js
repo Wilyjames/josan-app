@@ -26,6 +26,13 @@
 //                     Kennung → die Unterschrift wird nicht übernommen, und das
 //                     Gerät SAGT es (deutscher Satz), statt « gespeichert ».
 //                     Nichts hängt in der Warteschlange.
+//  ⑤ Konfliktpfad (Deploy #43 6521349954) : eine fremde Schreibung erhöht die
+//                     Version ZWISCHEN dem Lesen und dem dokument_setzen der
+//                     Signatur (Sakra, dann Bauüberwacher). Der Client liest neu,
+//                     setzt die Fiche neu auf und landet ; nichts bleibt in der
+//                     Warteschlange. (Grün auch auf ad11ace5f für die Sakra-Zone :
+//                     der Konflikt ist NICHT die Ursache ; die Kundenzone landet
+//                     erst mit der Migration.)
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -85,7 +92,8 @@ async function geraet(sub, akteur) {
   const K = await import("../../lib/dokument/kundenmodus.js");
   const U = await import("../../lib/dokument/unterschrift.js");
   const GB = await import("../../lib/dokument/gabarite.js");
-  return { S, A, K, U, GB };
+  const SB = await import("../../supabase.js");
+  return { S, A, K, U, GB, SB };
 }
 
 let gabarit, dok;
@@ -109,7 +117,7 @@ beforeAll(async () => {
     periode: LNW.lnwPerioden({ von: "2026-10-05", bis: "2026-10-05" })[0], einsaetze: EINS(), kopf: { baustelle: "Musterstadt", anr: "A-SIG-1" } });
   gabarit = r.gabarit;
   dok = (id) => ({ ...O.neuesDokument({ id, ...r.entwurf, jetzt: "2026-10-05T06:00:00.000Z" }), zustand: "gesendet" });
-  await admin("insert into public.app_state (key, value, version) values ($1, $2, 7)", [KEY, JSON.stringify([dok("lnw-sig"), dok("lnw-dora")])]);
+  await admin("insert into public.app_state (key, value, version) values ($1, $2, 7)", [KEY, JSON.stringify([dok("lnw-sig"), dok("lnw-dora"), dok("lnw-kol")])]);
   await admin("insert into public.app_config (key, value) values ('kv_spiegel', '{\"dokumente\":\"an\"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value");
   await admin("select public.kv_spiegel_angleichen('dokumente', true)");
   for (const m of ["warn", "log", "info"]) vi.spyOn(console, m).mockImplementation(() => {});
@@ -174,5 +182,40 @@ describe("K4-SIGNATUR · Unterschriften von Sakra und Bauüberwacher kommen am S
       expect(r.refus.text).toMatch(/nicht übernommen/);
     }
     expect(dokuQueue(D.S)).toEqual([]);
+  }, 120000);
+
+  it("⑤ Konflikt : fremde Schreibung zwischen Lesen und dokument_setzen — neu gelesen, Fiche neu aufgesetzt, gelandet, nichts wartet", async () => {
+    const K5 = await geraet(BERTA_U, { name: "Berta Muster", drole: "mitarbeiter" });
+    await K5.S.sGet(KEY, []);
+    const echt = K5.SB.supabase.rpc;
+    let fremd = 0;
+    K5.SB.supabase.rpc = function (name, args) {
+      if (name === "dokument_setzen" && fremd < 2) {
+        fremd += 1;
+        const p = (async () => {
+          const v = JSON.parse((await admin("select value from public.app_state where key = $1", [KEY]))[0].value);
+          await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify([...v, { id: "fremd-" + fremd, zustand: "Entwurf" }]), KEY]);
+          return echt.call(K5.SB.supabase, name, args);
+        })();
+        return { abortSignal() { return this; }, then: (a, b) => p.then(a, b) };
+      }
+      return echt.call(K5.SB.supabase, name, args);
+    };
+    try {
+      const sa = await K5.A.dokumentAblage.unterschreiben("lnw-kol", gabarit, { zone: "sakra", bild: STRICH, person: BERTA, einsaetze: EINS() });
+      expect(sa.refus, JSON.stringify(sa.refus)).toBeUndefined();
+      const zone = K5.K.kundenZonen(gabarit)[0];
+      const sitzung = K5.K.kundenModusSitzung({ dokument: (await K5.S.sGet(KEY, [])).find((d) => d.id === "lnw-kol"), zone, person: BERTA, am: new Date().toISOString() });
+      const r = await K5.K.kundenModusSchreiben({ ablage: K5.A.dokumentAblage, dokumentId: "lnw-kol", gabarit, sitzung, person: BERTA, einsaetze: EINS(),
+        bild: STRICH, kundenName: "FRAU BEISPIEL", angaben: { organisation: "DB InfraGO" }, ereignisId: "ev-bau-5", zeit: new Date().toISOString(),
+        warteschlange: K5.S.ausstehendeSchreibungen, dokumenteKey: KEY });
+      expect(r.refus, JSON.stringify(r.refus)).toBeUndefined();
+    } finally { K5.SB.supabase.rpc = echt; }
+    expect(fremd, "zwei fremde Schreibungen haben das Rennen gewonnen").toBe(2);
+    const s = await serverDok("lnw-kol");
+    expect({ zustand: s.zustand, zonen: s.unterschriften.map((u) => u.zone) }).toEqual({ zustand: "unterschrieben", zonen: ["sakra", "auftraggeber"] });
+    const alle = JSON.parse((await admin("select value from public.app_state where key = $1", [KEY]))[0].value).map((d) => d.id);
+    expect(alle, "die fremden Fiches bleiben").toEqual(expect.arrayContaining(["fremd-1", "fremd-2"]));
+    expect(dokuQueue(K5.S)).toEqual([]);
   }, 120000);
 });
