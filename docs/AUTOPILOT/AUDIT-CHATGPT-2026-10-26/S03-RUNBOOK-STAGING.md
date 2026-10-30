@@ -38,23 +38,23 @@ Rechte: **kein** neues Recht. Es wird kein `role_permissions` berührt und kein 
 
 ## 3. Ablauf
 
-**Schritt 1: trocken**
+**Schritt 1: Plan (ohne Flag)**
 
 ```
-node scripts/s03/schreib-quittung-staging.mjs --trocken
+node scripts/s03/schreib-quittung-staging.mjs
 ```
 
-Das zeigt den Plan, ohne Netz. Mit `S03_ZIEL_REF=<Prod-Ref>` gibt das Skript Ausgang 2 und ruft nichts auf.
+Ohne `--schreiben` (oder mit `--trocken`) zeigt das Skript **nur den Plan**, ohne Netz, auch wenn alle Variablen gesetzt sind. Mit `S03_ZIEL_REF=<Prod-Ref>` gibt es Ausgang 2 und ruft nichts auf.
 
 **Schritt 2: Server-Ebene, unabhängig vom Schalter**
 
 ```
 S03_ZIEL_REF=sbiwnyrmfroabvnbjslj SUPABASE_ANON_KEY=… \
 S03_MASTER_EMAIL=… S03_MASTER_PASSWORT=… …   (16 Rollen) \
-  node scripts/s03/schreib-quittung-staging.mjs
+  node scripts/s03/schreib-quittung-staging.mjs --schreiben
 ```
 
-Das Skript spricht PostgREST so, wie der Client es bei Schalter AN tut (mit Kopf) und bei Schalter AUS (ohne Kopf). Erwartet wird Ausgang **0** mit 115 grünen Zeilen bei 16 Rollen. Je Rolle:
+Geschrieben wird **nur mit `--schreiben`**. Das Skript spricht PostgREST so, wie der Client es bei Schalter AN tut (mit Kopf) und bei Schalter AUS (ohne Kopf). Erwartet wird Ausgang **0** mit 115 grünen Zeilen bei 16 Rollen. Je Rolle:
 
 | Stufe | Schreibweg | Erwartete Quittung |
 |---|---|---|
@@ -69,14 +69,14 @@ Das Skript spricht PostgREST so, wie der Client es bei Schalter AN tut (mit Kopf
 
 Ausgänge:
 - **0**: grün.
-- **1**: Angaben fehlen.
+- **1**: Angaben fehlen. Ohne `S03_ZIEL_REF` greift zuerst Ausgang 2.
 - **2**: Ziel ist nicht Staging.
 - **3**: Der CORS-Preflight lässt den Kopf nicht zu. **STOPP, nicht einschalten.** Mit Schalter AN fiele jede Schreibung im Browser aus und bliebe in der Warteschlange. Das Skript schreibt in diesem Fall nichts.
 - **4**: Quittung oder Wache falsch.
 - **5**: Der Rückweg weicht ab.
 - **6**: Die Migration fehlt oder die Anmeldung scheitert.
 
-Spuren: Jeder Lauf hinterlässt 16 Datei-Zeilen `file:s03probe-<lauf>-<rolle>` ohne Verweis. Das ist die einzige frische Schlüsselart, die auch das Mitarbeiterkonto anlegen darf. Das Skript löscht nichts. Die Quittungen verfallen nach einem Tag.
+Spuren: Jeder Lauf hinterlässt 16 Datei-Zeilen `file:s03probe-<lauf>-<rolle>` ohne Verweis. Das ist die einzige frische Schlüsselart, die auch das Mitarbeiterkonto anlegen darf. Das Skript löscht nichts. Die Quittungen verfallen nach einem Tag. Zählung und Aufräumen: Schritt 8.
 
 **Schritt 3: Schalter AN auf Staging (Deploy)**, nur nach Ausgang 0:
 
@@ -108,7 +108,23 @@ update public.app_config set value = '"aus"'::jsonb where key = 'schreib_quittun
 2. Saisies, die schon eine Intention in der Warteschlange tragen, laufen ohne Kopf und ohne Frage weiter: der Weg von heute.
 3. `"aus"` bremst auch Geräte mit lokalem `"1"`.
 
-**Schritt 7: Endstand.** Den in Abschnitt 2, Punkt 3 notierten Ist-Stand wiederherstellen. Gab es keine Zeile, dann `delete from public.app_config where key = 'schreib_quittung';`, das ist Sache des Deploy. Danach `node scripts/s03/schreib-quittung-staging.mjs` noch einmal: Ausgang 0.
+**Schritt 7: Endstand.** Den in Abschnitt 2, Punkt 3 notierten Ist-Stand wiederherstellen. Gab es keine Zeile, dann `delete from public.app_config where key = 'schreib_quittung';`, das ist Sache des Deploy. Danach `node scripts/s03/schreib-quittung-staging.mjs --schreiben` noch einmal: Ausgang 0.
+
+**Schritt 8: Spuren zählen und aufräumen (Deploy, nur Staging)**
+
+Zählen (lesend). Erwartet: 16 je Lauf.
+
+```sql
+select count(*) from public.app_state where key like 'file:s03probe-%';
+```
+
+Aufräumen, Sache des Deploy und nur auf Staging. Das löscht ausschließlich die Prüfzeilen der Läufe:
+
+```sql
+delete from public.app_state where key like 'file:s03probe-%';
+```
+
+Danach ergibt die Zählung 0. Andere Schlüssel sind nicht betroffen.
 
 ## 4. Prod (nur der Deploy, mit eigenem OK des Inhabers)
 
@@ -135,5 +151,5 @@ curl -si -X OPTIONS "https://<ref>.supabase.co/rest/v1/app_state?key=eq.x" \
 | Bank | Inhalt | ohne Fix | mit Fix |
 |---|---|---|---|
 | `src/__tests__/s03/s03-schreib-quittung-aktivierung.test.js` | Team-Schalter, Part-Schreibung, AUS | 5 rot / 6 | 6/6 |
-| `src/__tests__/s03/s03-schreib-quittung-16-rollen-pglite.test.js` | Das Staging-Skript gegen PGlite mit allen Migrationen: Sperren, CORS-Urteil, 16 Rollen, Wachen, Rückweg, ohne Migration (Ausgang 6), Part-Schreibung des Mitarbeiters | rot (das Skript fehlt) | 8/8 |
+| `src/__tests__/s03/s03-schreib-quittung-16-rollen-pglite.test.js` | Das Staging-Skript gegen PGlite mit allen Migrationen: Sperren, ohne `--schreiben` kein Aufruf, CORS-Urteil, 16 Rollen, Wachen, Rückweg, ohne Migration (Ausgang 6), Part-Schreibung des Mitarbeiters | rot (das Skript fehlt) | 9/9 |
 | `src/lib/__tests__/ext33-s03-schreib-quittung.test.js` | Vorhandene Bank | 4/4 | 4/4 |

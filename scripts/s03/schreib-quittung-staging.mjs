@@ -29,13 +29,14 @@
 //    [S03_ORIGIN=https://josan-app-staging.josan-cockpit.workers.dev]
 //    [S03_ROLLEN=master,chefin,…]   (Teilmenge ; Standard alle 16)
 //    [S03_WACHE_KEY=state:lohnsaetze]   (muss auf Staging bestehen)
-//      node scripts/s03/schreib-quittung-staging.mjs [--trocken]
+//      node scripts/s03/schreib-quittung-staging.mjs --schreiben
 //
-//  --trocken : druckt den Plan, kein Netz (auch ohne Konten).
+//  Ohne --schreiben (oder mit --trocken) : NUR der Plan, kein Netz, auch ohne
+//  Konten (Regel „Schreiben nur mit Flag“, PRÜFER-D 6518571043).
 //
 //  AUSGANG :
 //    0  alles grün : CORS, Quittung je Rolle, Wachen, Rückweg-Parität.
-//    1  Angaben fehlen (vor jedem Netz).
+//    1  Angaben fehlen (vor jedem Netz ; ohne S03_ZIEL_REF greift zuerst 2).
 //    2  Ziel-Ref ist nicht Staging (Prod oder jede andere) — vor jedem Netz.
 //    3  CORS : der Preflight lässt `x-schreib-intent` nicht zu → NICHT
 //       aktivieren (jede Schreibung mit Schalter AN fiele im Browser aus).
@@ -107,7 +108,7 @@ export function quittungUrteil({ geschrieben, key, version }, q) {
   return { ok: true };
 }
 
-/** Der Plan, wie das Runbook ihn nennt (auch für --trocken). */
+/** Der Plan, wie das Runbook ihn nennt (ohne --schreiben nur dieser). */
 export function plan(rollen = ROLLEN) {
   return [
     "V  Vorbedingungen : Ziel-Ref Staging, anon-Schlüssel, Konten ; rpc schreib_quittung antwortet (Migration 20261030400100)",
@@ -155,11 +156,17 @@ export function klient({ ref, anon, fetch: f = globalThis.fetch }) {
 const zeilen = (r) => (Array.isArray(r.json) ? r.json.length : 0);
 
 /** Der ganze Lauf. Gibt { exit, bericht[] } zurück ; wirft nie. */
-export async function lauf({ env, fetch: f, log = () => {}, lauf: laufId = randomUUID().slice(0, 8) }) {
+/** Ohne `schreiben: true` nur der Plan : kein einziger Aufruf. */
+export async function lauf({ env, fetch: f, log = () => {}, lauf: laufId = randomUUID().slice(0, 8), schreiben = false }) {
   const bericht = [];
   const merk = (stufe, ok, text) => { bericht.push({ stufe, ok, text }); log(`${ok ? "OK " : "KO "} ${stufe.padEnd(4)} ${text}`); };
   const halt = refPruefen(env.S03_ZIEL_REF);
   if (halt) { merk("V", false, halt.grund); return { exit: halt.exit, bericht }; }
+  if (!schreiben) {
+    for (const z of plan(env.S03_ROLLEN ? liste(env.S03_ROLLEN).filter((r) => ROLLEN.includes(r)) : ROLLEN)) log(z);
+    log("(nur der Plan — geschrieben wird nur mit --schreiben)");
+    return { exit: 0, bericht };
+  }
   const anon = txt(env.SUPABASE_ANON_KEY);
   const rollen = env.S03_ROLLEN ? liste(env.S03_ROLLEN).filter((r) => ROLLEN.includes(r)) : ROLLEN;
   const { konten, fehlt } = kontenLesen(env, rollen);
@@ -276,13 +283,15 @@ function fetchKaputt(k, t, key) { return k.aendern(t, key, { name: "s03-probe.tx
 const istHaupt = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (istHaupt) {
   const env = process.env;
-  if (process.argv.includes("--trocken")) {
+  const schreiben = process.argv.includes("--schreiben") && !process.argv.includes("--trocken");
+  if (!schreiben) {
     const h = refPruefen(env.S03_ZIEL_REF || STAGING);
     if (h) { console.error(h.grund); process.exit(h.exit); }
     for (const z of plan(env.S03_ROLLEN ? liste(env.S03_ROLLEN) : ROLLEN)) console.log(z);
+    console.log("(nur der Plan — geschrieben wird nur mit --schreiben)");
     process.exit(0);
   }
-  const { exit, bericht } = await lauf({ env, fetch: globalThis.fetch, log: (z) => console.log(z) });
+  const { exit, bericht } = await lauf({ env, fetch: globalThis.fetch, log: (z) => console.log(z), schreiben: true });
   const gruen = bericht.filter((b) => b.ok).length, rot = bericht.filter((b) => !b.ok).length;
   console.log(`\nS03-STAGING : ${gruen} grün, ${rot} rot · Ausgang ${exit}`);
   process.exit(exit);

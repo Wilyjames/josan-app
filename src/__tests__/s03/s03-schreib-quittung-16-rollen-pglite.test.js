@@ -105,14 +105,23 @@ describe("K3-GPT-S03 · ① Sperren vor jedem Netz", () => {
     const log = [];
     const f = postgrest(null, { log });
     expect(refPruefen(PRODUKTION).exit).toBe(2);
-    expect((await lauf({ env: { ...ENV, S03_ZIEL_REF: PRODUKTION }, fetch: f })).exit).toBe(2);
-    expect((await lauf({ env: { ...ENV, S03_ZIEL_REF: "abc" }, fetch: f })).exit).toBe(2);
+    expect((await lauf({ env: { ...ENV, S03_ZIEL_REF: PRODUKTION }, fetch: f, schreiben: true })).exit).toBe(2);
+    expect((await lauf({ env: { ...ENV, S03_ZIEL_REF: "abc" }, fetch: f, schreiben: true })).exit).toBe(2);
     const ohne = { ...ENV }; delete ohne.S03_QM_PASSWORT;
     expect(kontenLesen(ohne).fehlt).toEqual(["qm"]);
-    expect((await lauf({ env: ohne, fetch: f })).exit).toBe(1);
+    expect((await lauf({ env: ohne, fetch: f, schreiben: true })).exit).toBe(1);
     expect(log, "kein Netz").toEqual([]);
   });
-  it("--trocken : alle Stufen, alle 16 Rollen", () => {
+  it("ohne --schreiben (schreiben: false) : nur der Plan, kein einziger Aufruf — auch mit allen Angaben", async () => {
+    const log = [], zeilen = [];
+    const r = await lauf({ env: ENV, fetch: postgrest(null, { log }), log: (z) => zeilen.push(z) });
+    expect(r.exit).toBe(0);
+    expect(log, "kein fetch, also kein POST/PATCH").toEqual([]);
+    expect(zeilen.join("\n")).toContain("nur mit --schreiben");
+    expect((await lauf({ env: { ...ENV, S03_ZIEL_REF: PRODUKTION }, fetch: postgrest(null, { log }) })).exit, "Prod-Ref auch im Plan : 2").toBe(2);
+    expect(log).toEqual([]);
+  });
+  it("Plan : alle Stufen, alle 16 Rollen", () => {
     const p = plan().join("\n");
     for (const s of ["V ", "C ", "W1", "W2", "W3", "W4", "A "]) expect(p).toContain(s);
     for (const r of ROLLEN) expect(p).toContain(` ${r} :`);
@@ -142,13 +151,13 @@ describe("K3-GPT-S03 · ③④ der Lauf auf der Bank", () => {
 
   it("② CORS rot → Ausgang 3, keine Schreibung", async () => {
     const log = [];
-    const r = await lauf({ env: ENV, fetch: postgrest(db, { cors: CORS_EDGE, log }), lauf: "cors" });
+    const r = await lauf({ env: ENV, fetch: postgrest(db, { cors: CORS_EDGE, log }), lauf: "cors", schreiben: true });
     expect(r.exit).toBe(3);
     expect(log.filter((z) => /^(POST|PATCH) \/rest\/v1\/app_state/.test(z)), "nichts geschrieben").toEqual([]);
   });
 
   it("③ 16 Rollen : Quittungen, Wachen, Rückweg → Ausgang 0", async () => {
-    const r = await lauf({ env: ENV, fetch: postgrest(db), lauf: "bank" });
+    const r = await lauf({ env: ENV, fetch: postgrest(db), lauf: "bank", schreiben: true });
     const rot = r.bericht.filter((b) => !b.ok);
     expect(rot, JSON.stringify(rot.slice(0, 3))).toEqual([]);
     expect(r.exit).toBe(0);
@@ -170,11 +179,11 @@ describe("K3-GPT-S03 · ③④ der Lauf auf der Bank", () => {
   it("③ Teilmenge ; fremde Schlüssel unberührt ; ohne Wache-Schlüssel wird W2 übersprungen", async () => {
     await db.query("insert into public.app_state (key, value, version) values ('state:tabs', '{\"x\":1}', 7) on conflict (key) do nothing");
     const vor = (await db.query("select value, version from public.app_state where key = 'state:tabs'")).rows[0];
-    const r = await lauf({ env: { ...ENV, S03_ROLLEN: "master,mitarbeiter" }, fetch: postgrest(db), lauf: "zwei" });
+    const r = await lauf({ env: { ...ENV, S03_ROLLEN: "master,mitarbeiter" }, fetch: postgrest(db), lauf: "zwei", schreiben: true });
     expect(r.exit).toBe(0);
     expect((await db.query("select count(*)::int n from public.app_state where key like 'file:s03probe-zwei-%'")).rows[0].n).toBe(2);
     expect((await db.query("select value, version from public.app_state where key = 'state:tabs'")).rows[0]).toEqual(vor);
-    const ohne = await lauf({ env: { ...ENV, S03_ROLLEN: "master", S03_WACHE_KEY: "state:lohn_gibt_es_nicht" }, fetch: postgrest(db), lauf: "wache" });
+    const ohne = await lauf({ env: { ...ENV, S03_ROLLEN: "master", S03_WACHE_KEY: "state:lohn_gibt_es_nicht" }, fetch: postgrest(db), lauf: "wache", schreiben: true });
     expect(ohne.exit).toBe(0);
     expect(ohne.bericht.filter((b) => b.stufe === "W2")).toEqual([]);
     expect((await db.query("select count(*)::int n from public.app_state where key = 'state:lohn_gibt_es_nicht'")).rows[0].n, "nichts angelegt").toBe(0);
@@ -186,7 +195,7 @@ describe("K3-GPT-S03 · ④ ohne die Migration", () => {
     const db = await welt({ ohne: [S03_MIGRATION] });
     try {
       const log = [];
-      const r = await lauf({ env: ENV, fetch: postgrest(db, { log }), lauf: "ohne" });
+      const r = await lauf({ env: ENV, fetch: postgrest(db, { log }), lauf: "ohne", schreiben: true });
       expect(r.exit).toBe(6);
       expect(log.filter((z) => /^(POST|PATCH) \/rest\/v1\/app_state/.test(z))).toEqual([]);
     } finally { await db.close(); }
