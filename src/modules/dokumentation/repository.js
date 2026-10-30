@@ -24,7 +24,7 @@ import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten } from "../../lib/verlauf.js";   // K4-NOTATION-BAU (ROT 6531963988 B1) : state:notation wird IMMER gelesen — lohn liest ganz (Lesezeile), die anderen die Projektion
 import { DROLE_LABEL } from "../../lib/roles.js";
 import {
   abteilungVon, dokuFehler, periodeSpanne, dokuDateiname,
@@ -1546,3 +1546,7 @@ export const dokumentationRepository = mitWache(_dokumentationRepositoryRoh, tor
 
 /** Alias de banc (décision ⑭) : mesurer la règle sans passer par l'écran. */
 export const bilderBlockFuerTest = bilderBlockFuer;
+/** Alias de banc (K4-NOTATION-BAU, 30.10.2026) : les LECTEURS d'une Abteilung
+ *  mesurés sans l'écran — le banc quelle-fehlt-lesematrix lit `notation` tel
+ *  que le livre le reçoit (Einsatzleitung, Koordination). */
+export const LESER_FUER_TEST = LESER;

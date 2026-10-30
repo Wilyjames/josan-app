@@ -716,7 +716,7 @@ export default function BaustellenPostfach(props) {
   const kasten = useMemo(() => baustelleAusKey(weeks, sel), [weeks, sel]);
   const week = kasten ? weeks[kasten.wi] : null;
 
-  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();
+  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();   // K4-NOTATION-BAU (ROT 6531963988 B2) : kein Riegel — der Server liefert ganz oder die Projektion
   const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });   // PF2 : lecture seule
   const anschlaegeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => sGet(ANSCHLAEGE_KEY, { items: [] }) });
 
