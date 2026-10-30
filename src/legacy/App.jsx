@@ -7060,9 +7060,9 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     let lebt=true;
     const schlag=async()=>{
       try{
-        const pr=await praesenzSchlag(planungRepository,weekTag,offenerKasten);   // QCM W1K.3 : le refus du SETZEN ne mange plus le LESEN — la lecture appartient a tous (planung.js:1172 `nurLesen`)
-        if(pr.setzFehler||pr.leseFehler)console.warn("[plan] Präsenz",pr.setzFehler||"",pr.leseFehler||"");
-        if(lebt&&Array.isArray(pr.liste))setPlanPraesenz(pr.liste);
+        const pr=await praesenzSchlag({praesenzSetzen:(t,k)=>planungRepository.praesenzSetzen(t,k),   // QCM W1K.3 : chaque porte garde SA ligne (LIENS-LAUF-4 ancre les deux liens a 7063 et 7064)
+          praesenzLesen:(t)=>planungRepository.praesenzLesen(t)},weekTag,offenerKasten);   // l'ordre et l'isolement vivent dans praesenzSchlag : le refus du SETZEN ne mange plus le LESEN (planung.js:1172 `nurLesen`)
+        if(pr.setzFehler||pr.leseFehler)console.warn("[plan] Präsenz",pr.setzFehler||"",pr.leseFehler||"");if(lebt&&Array.isArray(pr.liste))setPlanPraesenz(pr.liste);
       }catch(e){/* best-effort : la présence ne fait jamais échouer le plan */
         console.warn("[plan] Präsenz",e);}};
     schlag();

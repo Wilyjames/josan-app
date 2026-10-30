@@ -117,9 +117,21 @@ describe("QCM W1K.3 — die Lesung hängt nicht am Schreiben", () => {
 
   it("⑦ QUELLE — App.jsx ruft den Schlag und kettet die zwei Türen nicht mehr", () => {
     expect(APP, "der Schlag ist importiert").toContain('from "../modules/einsatzsteuerung/praesenzSchlag.js"');
-    expect(APP, "und gerufen").toMatch(/praesenzSchlag\(planungRepository,\s*weekTag/);
-    const kette = APP.split("\n").filter((l) => l.includes("praesenzSetzen(weekTag"));
-    expect(kette, "kein `await praesenzSetzen(weekTag…)` mehr im Schirm").toEqual([]);
+    const zeile = APP.split("\n").find((l) => l.includes("praesenzSchlag({"));
+    expect(zeile, "und gerufen").toBeTruthy();
+    // Die zwei Türen werden am SCHIRM genannt, weil das Liens-Register des
+    // LAUF 4 den Schirm liest (liens.test ⑧ : ein Geste, den der Schirm
+    // nicht mehr nennt, verliert seinen lien). Die REIHENFOLGE und die
+    // Trennung liegen im Schlag, nicht hier.
+    expect(zeile, "die schreibende Tür").toContain("planungRepository.praesenzSetzen(");
+    // Jede Tür behält IHRE Zeile: LIENS-LAUF-4 ankert die zwei liens an
+    // App.jsx:7063 und :7064. Die lesende steht also direkt darunter.
+    const alle = APP.split("\n");
+    const i = alle.findIndex((l) => l.includes("praesenzSchlag({"));
+    expect(alle[i + 1], "die lesende Tür, in ihrer eigenen Zeile").toContain("planungRepository.praesenzLesen(");
+    expect(alle[i + 1]).toContain("weekTag");
+    const kette = APP.split("\n").filter((l) => /await\s+planungRepository\.praesenzSetzen\(/.test(l));
+    expect(kette, "kein `await` mehr DIREKT auf dem Schreiben — das war die Kette").toEqual([]);
   });
 
   it("⑧ QUELLE — `praesenzLesen` bleibt `nurLesen`: eine Lesung wird nie verweigert", () => {
