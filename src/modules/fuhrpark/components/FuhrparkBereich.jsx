@@ -59,7 +59,7 @@ import {
   fahrzeugAuswahlLabel,
   // 05.09.2026, S46 — l'emport CHIFFRÉ de la suppression (boîte + trace).
   fahrzeugKaskadeUmfang, fahrzeugKaskadeText,
-} from "../logic.js";
+} from "../logic.js"; import { tuevNeuEintragen } from "../tuevNeu.js";
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
 import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effizienzAnzeige } from "../effizienz.js";
 // La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
@@ -1531,7 +1531,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
 // ============================================================
 //  ④ TÜV & Wartung — Erinnerungen J-60 / J-30
 // ============================================================
-function WartungTab({ fp }) {
+function WartungTab({ fp, toast, nurLesen = false }) {
   const now = new Date();
   const faellig = wartungFaellig(fp.fahrzeuge, now);
   const alle = useMemo(() => [...fp.fahrzeuge]
@@ -1552,9 +1552,9 @@ function WartungTab({ fp }) {
       ? `${tt("abgelaufen")} · ${Math.abs(tuev.tage)} ${tt("Tage überfällig")}`
       : `${tt("in")} ${tuev.tage} ${tt("Tagen")}`}`,
     details: `${tt("Status")}: ${tt(statusInfo(f.status).label)}\n`
-      + tt("Das TÜV-Datum wird im Menü „Fahrzeugliste“ am Fahrzeug geändert."),
-    gefahr: false, okLabel: tt("Schließen"),
-  });
+      + tt(nurLesen ? "Das TÜV-Datum wird im Menü „Fahrzeugliste“ am Fahrzeug geändert." : "Neuer TÜV? Datum hier eintragen — es gilt sofort und steht danach als Ereignis „TÜV“ in der Liste."),
+    gefahr: false, okLabel: tt(nurLesen ? "Schließen" : "Neues TÜV-Datum eintragen"), ...(nurLesen ? {} : { abbrechenLabel: tt("Schließen"), eingabe: { label: tt("Neues TÜV-Datum (TT.MM.JJJJ)"), platzhalter: "TT.MM.JJJJ" } }),   // Audit 09-M5 (30.10.2026)
+  }).then((a) => (a && a.ok ? tuevNeuEintragen(fp, f, a.text, toast) : null));
   const ereignisLesen = (e) => frage({
     titel: `${ereignisTypInfo(e.typ).ic} ${tt(ereignisTypLabel(e.typ))} · ${e.kennzeichen || ""}`,
     text: `${tagLbl(e.datum)}${Number(e.kosten) > 0 ? " · " + euro(Number(e.kosten)) : ""}`,
@@ -2324,7 +2324,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     case "fzpostfach":  return <div className="jt-tor" data-anker="fzpostfach"><PostfachTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzfuehrerschein": return <div className="jt-tor" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} /></div>;
     case "fzadac":     return <div className="jt-tor" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
-    case "fzwartung":  return <WartungTab fp={fp} />;
+    case "fzwartung":  return <WartungTab fp={fp} toast={toast} nurLesen={nurLesen} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} />;
     case "fzfahrten":  return <FahrtenTab fp={fp} mitarbeiter={ma} data={data} />;
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
