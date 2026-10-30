@@ -150,8 +150,12 @@ describe("Décision de la session · « Bist du sicher ? » avant genehmigt / ab
 describe("A2-37 · la suppression d'un Projekt dit enfin que rien ne revient", () => {
   const fn = bloc("const projektLoeschen = async", "const erfassen = async");
 
+  // QCM A5 (30.10.2026, Inhaber, « (corbeille) ») : le projet et ses
+  // Nachträge passent désormais par le Papierkorb — la phrase dit ce qui
+  // revient, et ne promet plus l'irréversible.
   it("la phrase manquante est là", () => {
-    expect(fn).toMatch(UNWIDERRUFLICH);
+    expect(fn).toMatch(/kommen in den Papierkorb/);
+    expect(fn).not.toMatch(UNWIDERRUFLICH);
   });
 
   it("ce qui était déjà tenu ne se perd pas : rouge, mot, motif, acte nommé", () => {

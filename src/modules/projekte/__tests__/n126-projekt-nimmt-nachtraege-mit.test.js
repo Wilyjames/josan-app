@@ -36,8 +36,11 @@ beforeEach(() => {
   ];
   // Forme réelle, vérifiée en production le 13.08 : un TABLEAU NU.
   MEM[NACHTRAG_KEY] = [
-    { id: "n1", nr: "N-001", projektId: "p-a", status: "genehmigt", betrag: 950 },
-    { id: "n2", nr: "N-002", projektId: "p-a", status: "abgerechnet", betrag: 500 },
+    // QCM A5 (30.10.2026, Inhaber) : un avenant genehmigt/abgerechnet TIENT le
+    // projet (⑧). Les avenants qui partent avec lui sont donc ceux d'avant
+    // l'accord, refusés ou stornierts (A5.b).
+    { id: "n1", nr: "N-001", projektId: "p-a", status: "storniert", betrag: 950 },
+    { id: "n2", nr: "N-002", projektId: "p-a", status: "eingereicht", betrag: 500 },
     { id: "n3", nr: "N-003", projektId: "p-a", status: "abgelehnt", betrag: 200 },
     { id: "n9", nr: "N-009", projektId: "p-b", status: "genehmigt", betrag: 111 },
   ];
@@ -50,7 +53,7 @@ describe("n°126 · un projet emporte ses avenants", () => {
       "un avenant sans son projet ne veut plus rien dire").toEqual([]);
   });
 
-  it("② quel que soit leur statut — même « abgerechnet »", async () => {
+  it("② quel que soit leur statut hors accordé/facturé — même « storniert »", async () => {
     await projekteRepository.loeschen("p-a", "Test", "Testdaten");
     const nrs = (MEM[NACHTRAG_KEY] || []).map((n) => n.nr);
     for (const n of ["N-001", "N-002", "N-003"]) expect(nrs).not.toContain(n);
@@ -77,6 +80,15 @@ describe("n°126 · un projet emporte ses avenants", () => {
     // que le n°125 (b) m'a appris à ne plus le supposer.
     await projekteRepository.loeschen("p-a", "Test", "Testdaten");
     expect(Array.isArray(MEM[NACHTRAG_KEY])).toBe(true);
+  });
+
+  it("⑧ QCM A5 : un avenant genehmigt ou abgerechnet bloque la suppression, rien ne bouge", async () => {
+    for (const status of ["genehmigt", "abgerechnet"]) {
+      MEM[NACHTRAG_KEY] = [{ id: "n1", nr: "N-001", projektId: "p-a", status, betrag: 950 }];
+      await expect(projekteRepository.loeschen("p-a", "Test", "Testdaten")).rejects.toThrow(/stornieren/);
+      expect(MEM[NACHTRAG_KEY].length).toBe(1);
+      expect((MEM[PROJEKTE_KEY] || []).map((p) => p.id)).toContain("p-a");
+    }
   });
 
   it("⑦ un projet SANS avenant se supprime sans bruit", async () => {

@@ -73,6 +73,9 @@ export const LISTEN_FORMEN = Object.freeze({
   "state:antraege": [id_("id")],
   "state:sonstige_antraege": [{ teil: "antraege", pfad: ["antraege"], form: "liste", id: "id" },
     { teil: "checkins", pfad: ["checkins"], form: "liste", id: "id" }],
+  // QCM A5 (30.10.2026) : un projet supprimé et ses Nachträge passent par le Papierkorb (20261031141700).
+  "state:projekte": [id_("id")],
+  "state:nachtraege": [id_("id")],
 });
 export const grundSchluessel = (k) => String(k || "").replace(/^demo:/, "");
 export const listenFormen = (k) => LISTEN_FORMEN[grundSchluessel(k)] || null;

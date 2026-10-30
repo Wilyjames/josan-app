@@ -30,7 +30,8 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   hausKonflikte, hausWarnungText,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
-  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT } from "./logic.js";
+  nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT,
+  MIETE_ANTEILIG_AB, vertragKostenImMonat } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
@@ -1656,7 +1657,9 @@ const _zahlungenNeu = {
       let z;
       try {
         z = await _zahlungenNeu.planen({ unterkunftId: v.unterkunftId, vertragId: v.id,
-          monat, faelligAm: `${monat}-01`, betragSoll: (+v.betrag || 0) + (+v.nebenkosten || 0) }, akteur);
+          monat, faelligAm: `${monat}-01`,
+          // QCM A6 + K17.8 : au jour près et selon le cycle, la même règle que le Soll (logic.js) ; avant MIETE_ANTEILIG_AB comme avant
+          betragSoll: monat >= MIETE_ANTEILIG_AB ? vertragKostenImMonat(v, monat) : (+v.betrag || 0) + (+v.nebenkosten || 0) }, akteur);
       } catch (e) {
         if (e && e.monatGeschlossen) { uebersprungen.push({ monat, grund: e.message }); continue; }
         throw e;

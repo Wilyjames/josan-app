@@ -15,10 +15,10 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
 // maison — « 0,0 h », jamais « 0.0 h » (format.js, à la suite du n°90).
-import { euro, prozent, stunden } from "../../../lib/format.js";
+import { euro, prozent, stunden, clean } from "../../../lib/format.js";
 import { FUNKTIONEN, weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
-import { projekteRepository, PROJEKTE_QK } from "../repository.js";
+import { projekteRepository, PROJEKTE_QK, NACHTRAG_HAELT_PROJEKT, nachtragHaeltText } from "../repository.js";
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
@@ -40,8 +40,8 @@ const CODES = FUNKTIONEN.map(fnCode);
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
 // lisent tous `stand.stufe`. Une seule table, pas trois `? :` recopiés.
 const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau", ohne_preis: "orange" };   // R3.4 P1
-const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau" };
-const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben" };
+const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau", storniert: "grau" };
+const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben", storniert: "stornieren" };
 
 /** La barre de budget — verte, ambre à 80 %, rouge au-delà de 100 %. */
 // ============================================================
@@ -327,6 +327,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
    *  où confondre les deux aurait détruit ce que personne n'avait demandé. */
   const projektLoeschen = async () => {
     const nomme = projekt.titel || projekt.pnr || projekt.id;
+    // QCM A5 : un avenant accordé ou facturé tient le projet (le repository et le serveur refusent aussi).
+    const halten = projektNachtraege.filter((n) => NACHTRAG_HAELT_PROJEKT.includes(n.status)).length;
+    if (halten) { toast && toast(tt(nachtragHaeltText(halten)), "err"); return; }
     const a = await frage({
       titel: tt("Projekt wirklich löschen?"), text: nomme, gefahr: true,
       // 04.09.2026, règle (1) de Wilfrid · audit A2-37 : « le plus proche de
@@ -336,7 +339,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       // dit qu'on gardera la TRACE de l'acte, pas la Maßnahme.
       details: `${projektNachtraege.length} ${tt("Nachtrag/Nachträge")} · `
         + `${(projekt.baustellen || []).length} ${tt("zugeordnete Baustelle(n) bleiben bestehen")}\n\n`
-        + tt("Dieser Schritt ist unwiderruflich: das Projekt und seine Nachträge kommen nicht in den Papierkorb.") + "\n"
+        + tt("Das Projekt und seine Nachträge kommen in den Papierkorb (wiederherstellen: Administration oder Geschäftsführung).") + "\n"
         + tt("Die Löschung wird im Verlauf protokolliert."),
       wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, platzhalter: tt("z. B. Testdaten") },
@@ -364,7 +367,18 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     // vérifie le droit, le circuit, et dit ce que le pas entraîne.
     // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
     // lui ; le message revient par le `catch` et s'affiche tel quel.
-    const notiz = (entscheidGrund[n.id] || "").trim();
+    let notiz = (entscheidGrund[n.id] || "").trim();
+    // QCM A5.b : stornieren statt löschen — mit Pflicht-Grund, im Verlauf.
+    if (status === "storniert") {
+      const a = await frage({
+        titel: tt("Nachtrag stornieren?"), text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`,
+        details: tt("Der Betrag zählt danach nicht mehr zum Erlös. Der Nachtrag bleibt mit Grund im Verlauf sichtbar."),
+        gefahr: true, okLabel: tt("stornieren"),
+        eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, platzhalter: tt("z. B. Kunde hat zurückgezogen") },
+      });
+      if (!a || !a.ok) return;
+      notiz = clean(a.text);
+    }
     // ============================================================
     //  04.09.2026 — DÉCISION DE LA SESSION (audit §F) : les décisions non
     //  destructrices mais IMPORTANTES, prises d'un clic direct avec motif,

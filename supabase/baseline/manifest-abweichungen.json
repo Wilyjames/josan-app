@@ -2536,6 +2536,12 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031141700": [
+      "funktion:app_state_nachtrag_wache()",
+      "koerper:app_state_nachtrag_wache()",
+      "trigger:app_state.trg_19n_app_state_nachtrag_wache",
+      "trigger:app_state.trg_19n_app_state_nachtrag_wache_weg"
     ]
   }
 }

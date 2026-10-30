@@ -138,6 +138,7 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
 export const NACHTRAG_STATUS_WORT = {
   erfasst: "Erfasst", pruefung: "In Prüfung", eingereicht: "Eingereicht",
   genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgerechnet: "Abgerechnet",
+  storniert: "Storniert",
 };
 /** Le chemin autorisé : on ne soumet pas au client ce que personne n'a relu,
  *  et on ne facture pas ce que le client n'a pas accepté. */
@@ -145,10 +146,17 @@ export const NACHTRAG_UEBERGANG = {
   erfasst: ["pruefung"],
   pruefung: ["eingereicht", "erfasst"],
   eingereicht: ["genehmigt", "abgelehnt", "pruefung"],
-  genehmigt: ["abgerechnet"],
+  // QCM A5.b (30.10.2026, Inhaber : « Remplacer la suppression par une
+  // annulation tracée ») : un Nachtrag accordé ne s'efface plus, il se
+  // STORNIERT, avec motif (repository) et ligne au Verlauf. Le serveur garde
+  // la même règle (migration 20261031141700).
+  genehmigt: ["abgerechnet", "storniert"],
   abgelehnt: ["pruefung"],   // un refus se retravaille, il ne s'efface pas
   abgerechnet: [],
+  storniert: [],
 };
+/** QCM A5.b — ni recette ni demande : refusé, ou accordé puis annulé. */
+export const nachtragZaehltNicht = (n) => !!n && (n.status === "abgelehnt" || n.status === "storniert");
 
 /** null = le pas est permis, sinon le refus. */
 export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
@@ -214,7 +222,7 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
 
   const nachtragGenehmigtCt = (nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0);
   const nachtragOffenCt = (nachtraege || [])
-    .filter((n) => n && n.status !== "abgelehnt" && !nachtragErloesCt(n))
+    .filter((n) => n && !nachtragZaehltNicht(n) && !nachtragErloesCt(n))
     .reduce((s, n) => s + betragCtVon(n), 0);   // n°114(b) : euros OU centimes
 
   // ce qui est ACQUIS, et rien d'autre
@@ -271,7 +279,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     zaehler[n.status] += 1;
     const erloes = nachtragErloesCt(n);
     if (erloes) genehmigtCt += erloes;
-    else if (n.status !== "abgelehnt") offenCt += betragCtVon(n);
+    else if (!nachtragZaehltNicht(n)) offenCt += betragCtVon(n);
     // Test final 10.08 · S-099 — LE OUI DU CLIENT NE SE FACTURAIT PAS TOUT SEUL.
     //
     // Ne dormaient officiellement que `erfasst` et `pruefung` — des brouillons.

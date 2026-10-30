@@ -558,9 +558,69 @@ export function vertragsHinweis(u, vertraege = null, datum = new Date(),
   return { ende, quelle, art: tage <= fenster ? "endet_bald" : null, tage };
 }
 
+// ============================================================
+//  QCM A6 + K17.8 (30.10.2026, Inhaber) — LE LOYER AU JOUR PRÈS, SELON LE CYCLE.
+//  A6 a) « Au jour près (prorata), même règle partout » ; K17.8 a) « convertir
+//  en coût mensuel selon le cycle ». Une seule règle, lue par le Soll du mois
+//  (`sollKostenMonat` : paiements, Statistik, Aufteilung, Dokumentation) et par
+//  le plan de paiement (`repository.planErzeugen`).
+//  À PARTIR DE `MIETE_ANTEILIG_AB` seulement : un mois d'avant garde son Soll
+//  au centime (« le Soll d'un mois clos ne bouge pas en silence », monatsTore.js).
+//  Les cycles `pauschal` et `pro_person` restent comme aujourd'hui (le montant
+//  entier du mois couvert) : le QCM ne les tranche pas.
+// ============================================================
+export const MIETE_ANTEILIG_AB = "2026-11";
+const TAGE_JE_MONAT = 365 / 12;
+const zyklusVon = (v) => clean(v && v.zyklus) || "monatlich";
+const ZYKLUS_GANZ = new Set(["pauschal", "pro_person"]);
+const tageImMonat = (monat) => new Date(+String(monat).slice(0, 4), +String(monat).slice(5, 7), 0).getDate();
+
+/** K17.8 — le coût MENSUEL d'un contrat selon son cycle (par semaine ×365/12/7, par nuit ×365/12). */
+export function vertragMonatsBetrag(v) {
+  if (!v) return 0;
+  const b = +v.betrag || 0, nk = +v.nebenkosten || 0, z = zyklusVon(v);
+  if (z === "woechentlich") return R2(b * TAGE_JE_MONAT / 7 + nk);
+  if (z === "pro_nacht") return R2(b * TAGE_JE_MONAT + nk);
+  return R2(b + nk);
+}
+
+/** A6 — le coût d'UN jour d'un contrat dans un mois de `tage` jours (les Nebenkosten sont mensuelles). */
+function tagesKosten(v, tage) {
+  const b = +v.betrag || 0, nk = +v.nebenkosten || 0, z = zyklusVon(v);
+  if (z === "woechentlich") return b / 7 + nk / tage;
+  if (z === "pro_nacht") return b + nk / tage;
+  return (b + nk) / tage;
+}
+
+/** A6 — le coût d'un contrat dans le mois « AAAA-MM », jour par jour (bornes incluses). */
+export function vertragKostenImMonat(v, monat) {
+  if (!v || !monat) return 0;
+  const tage = naechteImMonat(v.von, v.bis, monat);
+  if (!tage) return 0;
+  if (ZYKLUS_GANZ.has(zyklusVon(v))) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  return R2(tagesKosten(v, tageImMonat(monat)) * tage);
+}
+
+/** A6 — le Soll d'un mois d'une maison, jour par jour : chaque jour paie le contrat
+ *  ACTIF ce jour-là (`vertragAktivAm`, la même porte qu'avant). `tage` = jours couverts. */
+export function anteiligeMonatsKosten(u, vertraege = [], monat) {
+  const n = tageImMonat(monat);
+  let summe = 0, tage = 0;
+  const ganz = new Set();
+  for (let d = 1; d <= n; d++) {
+    const v = vertragAktivAm(vertraege || [], u && u.id, `${monat}-${String(d).padStart(2, "0")}`);
+    if (!v) continue;
+    tage += 1;
+    if (ZYKLUS_GANZ.has(zyklusVon(v))) { if (!ganz.has(v.id || v)) { ganz.add(v.id || v); summe += (+v.betrag || 0) + (+v.nebenkosten || 0); } }
+    else summe += tagesKosten(v, n);
+  }
+  return { betrag: R2(summe), tage };
+}
+
 export function monatsKostenAm(u, vertraege = null, datum = new Date()) {
   const v = vertragAktivAm(vertraege || [], u && u.id, datum);
-  if (v) return R2((+v.betrag || 0) + (+v.nebenkosten || 0));
+  // K17.8 : le cycle fait le coût mensuel — à partir de MIETE_ANTEILIG_AB, avant : comme avant
+  if (v) return tag(datum).slice(0, 7) >= MIETE_ANTEILIG_AB ? vertragMonatsBetrag(v) : R2((+v.betrag || 0) + (+v.nebenkosten || 0));
   // n°150 : le repli legacy ne lisait AUCUNE date. Mesuré au TEST 51 — une
   // Unterkunft dont le contrat court du 2027-02-01 au 2027-03-31 était comptée
   // 900,00 €/Monat le 14.08.2026, cinq mois et demi AVANT son début, et
@@ -1397,6 +1457,11 @@ export function sollKostenMonat(u, vertraege = [], monat) {
   //  centime et par la même porte.
   // ============================================================
   if (!monat) return monatsKostenAm(u, vertraege, new Date());
+  // QCM A6 : au jour près ; sans contrat sur aucun jour, le repli legacy ci-dessous, inchangé
+  if (String(monat).slice(0, 7) >= MIETE_ANTEILIG_AB) {
+    const a = anteiligeMonatsKosten(u, vertraege, String(monat).slice(0, 7));
+    if (a.tage) return a.betrag;
+  }
   const mitte = monatsKostenAm(u, vertraege, `${monat}-15`);
   if (mitte > 0) return mitte;
   for (const tagImMonat of [`${monat}-01`, monatsEnde(monat)]) {
