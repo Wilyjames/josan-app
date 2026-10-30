@@ -51,8 +51,13 @@
 //   C1.e a  : rechte_katalog.standard der drei daten_lesen (wie bisher).
 //   C1.f a  : die Plan-Spalten (plan_spalten_rechte) BLEIBEN wie heute — nichts zurück.
 //   K05.22 b: teamleiter|schreiben.plan nie im Ziel (der Server prüft es, fix/cockpit-k4-k05-plan-schreiben).
-// ERWARTUNG (Deploy 6527972049) : weicht eine Zahl ab (mehr als 29 Code-Zeilen, mehr als 14 Zeilen
-//   ohne Code aus dem Journal, mehr Entscheide/Schalter-Zeilen als benannt) : Exit 2, nichts geschrieben.
+// ERWARTUNG (Deploy 6527972049 ; Regel des Inhabers : ein Daten-Lauf stoppt, wenn die Zahlen abweichen,
+//   in BEIDE Richtungen ; K1-PRÜFER-Q #43 6531020556 Befund 2 — K1-RECHTE-27b) : jede Zahl muss GENAU
+//   stimmen (29 Code-Zeilen, 14 Zeilen ohne Code aus dem Journal, die Entscheide, der Standard und die
+//   Schalter-Zeilen wie benannt). Zu viele ODER zu wenige : Exit 2, nichts geschrieben.
+//   NACH DEM LAUF (--ja, --rollback) : der Stand muss genau das Ziel sein und genau so viele Zeilen
+//   müssen sich geändert haben wie gezählt — sonst Exit 2 mit dem Rückweg (--rollback <id>).
+//   Die zweite Vorschau nach dem Lauf : --nachher (dann ist überall 0 die Erwartung).
 //
 // Aufruf (Verbindung NUR beim Deploy ; im Repo keine Secrets) :
 //   SUPABASE_ACCESS_TOKEN=… node scripts/rechte/zurueck-auf-27-10.mjs --ref <ref> [--vorschau]
@@ -62,6 +67,9 @@
 //   Optionen : --stichtag 2026-10-27T23:00:00Z (Standard = 28.10. 00:00 Berlin)
 //              --behalten-ab 2026-10-29T23:00:00Z (Standard = 30.10. 00:00 Berlin : Schirm-Änderungen ab dann bleiben)
 //              --json (Vorschau maschinenlesbar)
+//              --nachher (zweite Vorschau nach dem Lauf : Erwartung 0 überall)
+//              --erwartung journalSchirm=13,entscheide=2 (einzelne Zahlen der ERWARTUNG ersetzen ; nur nach
+//                Meldung einer ABWEICHUNG und dem OK des Koordinators — sonst gilt ERWARTET genau)
 //   node scripts/rechte/zurueck-auf-27-10.mjs --delta-erzeugen   → PGlite aus git : CODE_DELTA/STANDARD_27_10 (stdout) + Bank-Fixture (Migrationsliste)
 //
 // --vorschau schreibt nichts. --ja : 1) Sicherung des heutigen Stands beider
@@ -72,7 +80,8 @@
 // Prüfsumme gegen die Vorschau (hat sich etwas geändert : Abbruch, nichts
 // geschrieben). Idempotent : ist nichts zu tun, schreibt --ja nichts.
 // --rollback <id> : Stand aus der Sicherung zurück (vorher wieder eine Sicherung).
-// Exit : 0 ok · 1 Aufruf/Verbindung · 2 Abbruch (Prüfsumme, Größe ohne --gross).
+// Exit : 0 ok · 1 Aufruf/Verbindung · 2 Abbruch (Prüfsumme, Größe ohne --gross, Zahlen weichen ab —
+//        vorher oder nach dem Lauf ; nach dem Lauf mit dem Rückweg --rollback <id>).
 // =============================================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -126,9 +135,25 @@ export const ENTSCHEIDE = Object.freeze([
     grund: "Retrait : der Teamleiter schreibt den Plan auf dem Server nicht (Tür plan.write UND schreiben.plan, 20261031110400)" },
 ]);
 
-// Die Zahlen, ab denen der Lauf anhält (Deploy 6527972049 : « mehr als 29 Zeilen plus die 14 aus dem Journal »).
+// Die Zahlen, die GENAU stimmen müssen (Deploy 6527972049 : « 29 Zeilen plus die 14 aus dem Journal » ;
+// Inhaber : anhalten bei jeder Abweichung, zu viele wie zu wenige — K1-RECHTE-27b).
 export const ERWARTET = Object.freeze({ journalCode: 29, journalSchirm: 14, entscheide: ENTSCHEIDE.length, standard: STANDARD_RECHTE.length,
   schalter: Object.freeze({ "C1.c": 19, "C1.b": 13, "C1.d.2": 1, "C1.d.5": 1 }) });
+// Die zweite Vorschau nach dem Lauf (--nachher) : nichts mehr zu tun, überall 0.
+export const NACHHER = Object.freeze({ journalCode: 0, journalSchirm: 0, entscheide: 0, standard: 0,
+  schalter: Object.freeze(Object.fromEntries(Object.keys(ERWARTET.schalter).map((k) => [k, 0]))) });
+/** --erwartung « journalSchirm=13,C1.c=19 » : einzelne Zahlen ersetzen ; ein unbekannter Name oder keine ganze Zahl : Exit 1. */
+export function erwartungLesen(text, basis = ERWARTET) {
+  const e = { ...basis, schalter: { ...basis.schalter } };
+  for (const teil of String(text || "").split(",").map((x) => x.trim()).filter(Boolean)) {
+    const m = /^([A-Za-z0-9.]+)=(\d+)$/.exec(teil);
+    if (!m) throw Object.assign(new Error(`--erwartung : « ${teil} » ist nicht Name=Zahl`), { exit: 1 });
+    if (m[1] in e.schalter) e.schalter[m[1]] = Number(m[2]);
+    else if (m[1] !== "schalter" && m[1] in e) e[m[1]] = Number(m[2]);
+    else throw Object.assign(new Error(`--erwartung : « ${m[1]} » gibt es nicht (${[...Object.keys(e).filter((k) => k !== "schalter"), ...Object.keys(e.schalter)].join(", ")})`), { exit: 1 });
+  }
+  return e;
+}
 
 // Stabile Form (Schlüssel sortiert) : jsonb ordnet die Schlüssel selbst, JS nicht.
 export const stabil = (v) => Array.isArray(v) ? `[${v.map(stabil).join(",")}]`
@@ -227,19 +252,38 @@ export function entscheideAnwenden(zielRp) {
 export const tankbelegOhneDateien = (rp) => { const s = new Set(rp.map(rpKey));
   return sortiert(rp.filter((r) => r.permission === "schreiben.tankbeleg_zuordnung" && !s.has(`${r.rolle}|schreiben.dateien`)).map((r) => r.rolle)); };
 
-/** Erwartung (Deploy 6527972049) : jede Zahl über der benannten Grenze hält den Lauf an. */
-export function erwartungPruefen(diffJ, diff) {
+/** Erwartung (Deploy 6527972049, Inhaber) : jede Zahl, die von der benannten abweicht — zu viele ODER zu wenige —, hält den Lauf an. */
+export const abweichung = (was, n, soll) => (n === soll ? null : `${was} ${n} ${n < soll ? "<" : ">"} ${soll} (${n < soll ? "zu wenige" : "zu viele"})`);
+export function erwartungPruefen(diffJ, diff, erwartet = ERWARTET) {
   const zc = new Set(CODE_DELTA.zurueck);
   const code = diffJ.zurueck.filter((k) => zc.has(k)).length;
   const ohneCode = diffJ.zurueck.length + diffJ.faellt.length - code;
   const schalter = Object.fromEntries(SCHALTER.map((s) => [s.id, (diff.schalter[s.id] || []).length]));
-  const abw = [];
-  if (code > ERWARTET.journalCode) abw.push(`Journal, Code-Zeilen ${code} > ${ERWARTET.journalCode}`);
-  if (ohneCode > ERWARTET.journalSchirm) abw.push(`Journal, Zeilen ohne Code (Schirm) ${ohneCode} > ${ERWARTET.journalSchirm}`);
-  if (diff.entscheide.length > ERWARTET.entscheide) abw.push(`Entscheide ${diff.entscheide.length} > ${ERWARTET.entscheide}`);
-  if (diff.std.length > ERWARTET.standard) abw.push(`Katalog-Standard ${diff.std.length} > ${ERWARTET.standard}`);
-  for (const s of SCHALTER) if (schalter[s.id] > ERWARTET.schalter[s.id]) abw.push(`Schalter ${s.id} ${schalter[s.id]} > ${ERWARTET.schalter[s.id]}`);
-  return { code, ohneCode, entscheide: diff.entscheide.length, standard: diff.std.length, schalter, abweichungen: abw };
+  const abw = [abweichung("Journal, Code-Zeilen", code, erwartet.journalCode),
+    abweichung("Journal, Zeilen ohne Code (Schirm)", ohneCode, erwartet.journalSchirm),
+    abweichung("Entscheide", diff.entscheide.length, erwartet.entscheide),
+    abweichung("Katalog-Standard", diff.std.length, erwartet.standard),
+    ...SCHALTER.map((s) => abweichung(`Schalter ${s.id}`, schalter[s.id], erwartet.schalter[s.id]))].filter(Boolean);
+  return { code, ohneCode, entscheide: diff.entscheide.length, standard: diff.std.length, schalter, soll: erwartet, abweichungen: abw };
+}
+
+/** Nach dem Lauf (K1-RECHTE-27b) : der Stand ist genau das Ziel, und es haben sich genau so viele Zeilen
+ *  geändert wie die Vorschau gezählt hat — nicht mehr, nicht weniger. Gibt die Abweichungen zurück. */
+export async function nachDemLaufPruefen(db, vorher, ziel, diff) {
+  const rp = await db.lesen(SQL_IST_RP), psr = await db.lesen(SQL_IST_PSR), std = await db.lesen(SQL_IST_STD);
+  const sch = {};
+  for (const s of SCHALTER) sch[s.id] = mitV(await db.lesen(s.lesen));
+  // eine Schalter-Zeile, die es nachher nicht mehr gibt, zählt als « Zeile weg » (v = null)
+  const mitWeg = (vor, nach) => Object.fromEntries(SCHALTER.map((s) => { const n = new Set((nach[s.id] || []).map((r) => r.k));
+    return [s.id, [...(nach[s.id] || []), ...(vor[s.id] || []).filter((r) => !n.has(r.k)).map((r) => ({ k: r.k, v: null }))]]; }));
+  const geaendert = unterschied(vorher.rp, rp, vorher.psr, psr, [], vorher.std, std), geaendertS = schalterDiff(vorher.schalter, mitWeg(vorher.schalter, sch));
+  const offen = unterschied(rp, ziel.rp, psr, ziel.psr, [], std, ziel.std), offenS = schalterDiff(sch, ziel.schalter);
+  const nOffen = offen.anzahl + Object.values(offenS).reduce((n, l) => n + l.length, 0);
+  return [abweichung("role_permissions geändert", geaendert.zurueck.length + geaendert.faellt.length, diff.zurueck.length + diff.faellt.length),
+    abweichung("plan_spalten_rechte geändert", geaendert.psr.length, diff.psr.length),
+    abweichung("Katalog-Standard geändert", geaendert.std.length, diff.std.length),
+    ...SCHALTER.map((s) => abweichung(`Schalter ${s.id} geändert`, geaendertS[s.id].length, (diff.schalter[s.id] || []).length)),
+    nOffen ? `vom Ziel fehlen noch ${nOffen} Zeile(n)` : null].filter(Boolean);
 }
 
 // ---------------------------------------------------------------------------
@@ -450,7 +494,7 @@ export function journalDeckt(beginn, grenzen, stichtag) {
 }
 export const pruefsummeVon = (teile) => crypto.createHash("sha256").update(JSON.stringify(teile)).digest("hex").slice(0, 16);
 
-export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, behaltenAb = BEHALTEN_AB, sicherungId = null, gross = false, pruefsumme = null, log = console.log } = {}) {
+export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, behaltenAb = BEHALTEN_AB, sicherungId = null, gross = false, pruefsumme = null, erwartet = ERWARTET, log = console.log } = {}) {
   const istRp = await db.lesen(SQL_IST_RP), istPsr = await db.lesen(SQL_IST_PSR), istStd = await db.lesen(SQL_IST_STD);
   const istSchalter = {};
   for (const s of SCHALTER) istSchalter[s.id] = mitV(await db.lesen(s.lesen));
@@ -501,7 +545,7 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, behalt
   diff.psrBleibt = psrBleibt;
   diff.heute = heute;
   diff.anzahl += Object.values(diff.schalter).reduce((n, l) => n + l.length, 0);
-  const erwartung = diffJ ? erwartungPruefen(diffJ, diff) : null;
+  const erwartung = diffJ ? erwartungPruefen(diffJ, diff, erwartet) : null;
   const hinweise = modus === "rollback" ? [] : tankbelegOhneDateien(roh.rp).map((r) => `C1.d.3 : ${r} hat schreiben.tankbeleg_zuordnung ohne schreiben.dateien — der Knopf « Tankbeleg zuordnen » fehlt ihm (dem Koordinator melden)`);
   const summe = pruefsummeVon([stichtag, sicherungId, hashRp(istRp), hashPsr(istPsr), hashStd(istStd), diff.zurueck, diff.faellt, diff.psr, diff.std,
     stabil(istSchalter), stabil(diff.schalter), diff.entscheide, behaltenAb, diff.heute]);
@@ -521,7 +565,8 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, behalt
   if (probe && (probe.codeNichtJournal.length || probe.journalNichtCode.length))
     throw Object.assign(new Error("Gegenprobe nicht leer — Journal und Migrationen passen nicht zusammen ; nichts geschrieben"), { exit: 2, bericht });
   if (erwartung && erwartung.abweichungen.length)
-    throw Object.assign(new Error(`Zahlen weichen von der Erwartung ab (${erwartung.abweichungen.join(" ; ")}) — anhalten und melden (Deploy 6527972049) ; nichts geschrieben`), { exit: 2, bericht });
+    throw Object.assign(new Error(`Zahlen weichen von der Erwartung ab (${erwartung.abweichungen.join(" ; ")}) — anhalten und melden (Deploy 6527972049) ; nichts geschrieben`
+      + " ; Rückweg : keiner nötig, der Stand ist unverändert (nach einem früheren Lauf : --rollback <dessen Sicherungs-id>)"), { exit: 2, bericht });
   if (modus === "vorschau") return bericht;
   if (modus === "rollback" && !pruefsumme) { log("Vorschau des Rollbacks — nichts geschrieben. Schreiben mit --pruefsumme " + summe); return bericht; }
   if (pruefsumme !== summe) throw Object.assign(new Error(`Prüfsumme ${pruefsumme || "(fehlt)"} ≠ ${summe} : erst die Vorschau zeigen, dann mit deren --pruefsumme schreiben`), { exit: 2, bericht });
@@ -533,6 +578,14 @@ export async function lauf(db, { modus = "vorschau", stichtag = STICHTAG, behalt
     grund: modus === "rollback" ? `vor Rollback auf Sicherung ${sicherungId}` : `Zugänge vor Rückstellung auf ${stichtag} (Inhaber #43 6522744937, QCM 30.10. C1.a–f, K05.22)` }));
   bericht.sicherungId = id; bericht.geschrieben = true;
   log(`GESCHRIEBEN. Sicherung des Stands davor : ${id}  (Rollback : Vorschau mit --rollback ${id}, dann mit deren --pruefsumme)`);
+  // NACH DEM LAUF (Inhaber : anhalten bei jeder Abweichung) : Ziel erreicht, und genau so viele Änderungen wie gezählt
+  bericht.nachDemLauf = await nachDemLaufPruefen(db, { rp: istRp, psr: istPsr, std: istStd, schalter: istSchalter }, { rp: roh.rp, psr: roh.psr, std: roh.std, schalter: roh.schalter }, diff);
+  if (bericht.nachDemLauf.length) {
+    log(`\nNACH DEM LAUF : ABWEICHUNG : ${bericht.nachDemLauf.join(" ; ")} — ANHALTEN UND MELDEN\n   Rückweg : --rollback ${id} (Vorschau), dann --rollback ${id} --pruefsumme <aus deren Vorschau>`);
+    throw Object.assign(new Error(`Nach dem Lauf weichen die Zahlen ab (${bericht.nachDemLauf.join(" ; ")}) — anhalten und melden ; `
+      + `Rückweg : --rollback ${id} (Vorschau), dann --rollback ${id} --pruefsumme <aus deren Vorschau>`), { exit: 2, bericht });
+  }
+  log("NACH DEM LAUF : Ziel erreicht, Zahlen wie in der Vorschau — passt");
   return bericht;
 }
 
@@ -564,9 +617,10 @@ export function berichtDrucken(b, log = console.log) {
     for (const x of l.slice(0, 40)) log(`   ${x.k} : ${x.heute === null ? "(keine Zeile)" : zeig(x.heute).slice(0, 140)} → ${x.ziel === null ? "(Zeile weg)" : zeig(x.ziel).slice(0, 140)}`);
   }
   for (const h of b.hinweise || []) log(`\nHINWEIS ${h}`);
-  if (b.erwartung) log(`\nERWARTUNG (Deploy 6527972049) : Journal ${b.erwartung.code} Code (≤ ${ERWARTET.journalCode}) + ${b.erwartung.ohneCode} ohne Code (≤ ${ERWARTET.journalSchirm})`
-    + ` · Entscheide ${b.erwartung.entscheide} (≤ ${ERWARTET.entscheide}) · Standard ${b.erwartung.standard} (≤ ${ERWARTET.standard})`
-    + ` · ${SCHALTER.map((s) => `${s.id} ${b.erwartung.schalter[s.id]} (≤ ${ERWARTET.schalter[s.id]})`).join(" · ")}`
+  const soll = (b.erwartung && b.erwartung.soll) || ERWARTET;
+  if (b.erwartung) log(`\nERWARTUNG (Deploy 6527972049, genau) : Journal ${b.erwartung.code} Code (= ${soll.journalCode}) + ${b.erwartung.ohneCode} ohne Code (= ${soll.journalSchirm})`
+    + ` · Entscheide ${b.erwartung.entscheide} (= ${soll.entscheide}) · Standard ${b.erwartung.standard} (= ${soll.standard})`
+    + ` · ${SCHALTER.map((s) => `${s.id} ${b.erwartung.schalter[s.id]} (= ${soll.schalter[s.id]})`).join(" · ")}`
     + (b.erwartung.abweichungen.length ? `\n   ABWEICHUNG : ${b.erwartung.abweichungen.join(" ; ")} — ANHALTEN UND MELDEN` : " — passt"));
   if (b.probe) {
     log(`\nGegenprobe Code-Delta (Migrationen ${ZIEL_COMMIT}..${HEUTE_COMMIT}) : im Code, nicht im Journal ${b.probe.codeNichtJournal.length} · im Journal, nicht im Code ${b.probe.journalNichtCode.length}`);
@@ -662,8 +716,9 @@ async function main(argv) {
   const ref = w("--ref"), token = process.env.SUPABASE_ACCESS_TOKEN;
   if (!ref || !token) { console.error("SUPABASE_ACCESS_TOKEN und --ref <ref> nötig (nur beim Deploy)."); process.exitCode = 1; return; }
   const modus = a("--rollback") ? "rollback" : a("--ja") ? "ja" : "vorschau";
+  const erwartet = erwartungLesen(w("--erwartung"), a("--nachher") ? NACHHER : ERWARTET);
   const b = await lauf(apiDb(ref, token), { modus, sicherungId: w("--rollback"), stichtag: w("--stichtag") || STICHTAG, behaltenAb: w("--behalten-ab") || BEHALTEN_AB,
-    pruefsumme: w("--pruefsumme"), gross: a("--gross"), log: a("--json") ? () => {} : console.log });
+    pruefsumme: w("--pruefsumme"), gross: a("--gross"), erwartet, log: a("--json") ? () => {} : console.log });
   if (a("--json")) console.log(JSON.stringify(b, null, 1));
 }
 

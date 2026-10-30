@@ -18,6 +18,13 @@
 //   ⑥ seconde Vorschau : 0 — même avec les propres lignes du lancement ;
 //   ⑦ --rollback : de nouveau exactement aujourd'hui (lignes et interrupteurs) ;
 //   ⑧ 20261031127000 : chat:konv:* lisible pour le MA sans participation ;
+//   K1-RECHTE-27b (K1-PRÜFER-Q #43 6531020556, Befund 2 ; Inhaber : stopper si les chiffres
+//   s'écartent, dans les DEUX sens) :
+//   ①b MOINS de lignes qu'attendu → Exit 2 « zu wenige », rien écrit (Vorschau et --ja) ;
+//   ⑥ sans --nachher, une seconde Vorschau à 0 s'écarte aussi → Exit 2 ;
+//   ⑨ après le lancement : une ligne de moins changée qu'annoncé → Exit 2 avec le
+//     chemin de retour (--rollback <id>), qui rend exactement aujourd'hui.
+//   Rouge sur 26a405648 (seulement « > ») ; vert sur la tête.
 //   et (Koordinator, Deploy #43 6529470853) : ce que l'ÉCRAN a posé ou retiré
 //   « aujourd'hui » (après behaltenAb) RESTE — groupe à part ; un retrait du QCM
 //   sur exactement cette ligne (K05.22) l'emporte et est marqué.
@@ -25,10 +32,12 @@
 //  colonnes du plan reviennent ; les interrupteurs n'existent pas.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
+import { lauf, SCHALTER, ENTSCHEIDE, ERWARTET, NACHHER, erwartungLesen } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
 import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
 const W = welt();
+// K1-RECHTE-27b : die Erwartung gilt GENAU ; dieses Fixture hat 1 Zeile ohne Code (Menü QM am Schirm, vor behaltenAb), sonst die Zahlen von ERWARTET
+const ERW = erwartungLesen("journalSchirm=1");
 const MA = "00000000-0000-4000-8000-0000027c1b01";
 const ohneDispo = (v) => { if (!v || !v.spec) return v; const s = { ...v.spec }; delete s.dispo; return { ...v, spec: s }; };
 const alsMa = async (sql, p = []) => {
@@ -65,7 +74,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
   it("① Vorschau : drei Entscheide, Plan-Spalten bleiben, vier Schalter gezählt, Erwartung passt", async () => {
     expect(W.S27.rp).toContain("teamleiter|schreiben.plan");
     expect(W.S27.rp).toContain("geschaeftsfuehrung|ansicht.unterkunft");
-    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, log: still });
+    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, erwartet: ERW, log: still });
     expect(vorschau.diff.entscheide.map((e) => [e.id, e.k, e.soll, e.heute])).toEqual([
       ["C1.d.1", "einsatzleiter|sonder.antrag_sonstige", true, false],
       ["C1.d.4", "qualitaetsmanagement|schreiben.dossier", true, false],
@@ -81,11 +90,31 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(Object.fromEntries(SCHALTER.map((s) => [s.id, vorschau.diff.schalter[s.id].length]))).toEqual({ "C1.c": 19, "C1.b": 13, "C1.d.2": 1, "C1.d.5": 1 });
     expect(vorschau.erwartung.abweichungen).toEqual([]);
     expect(vorschau.erwartung.code).toBe(29);
-    expect(vorschau.erwartung.ohneCode).toBeGreaterThan(0);
-    expect(vorschau.erwartung.ohneCode).toBeLessThanOrEqual(ERWARTET.journalSchirm);
+    expect(vorschau.erwartung.ohneCode).toBe(ERW.journalSchirm);
     expect(vorschau.hinweise).toEqual([]);
     expect(vorschau.probe).toEqual({ codeNichtJournal: [], journalNichtCode: [] });
     expect([await W.rp(), await W.psr(), await W.schalter()]).toEqual([W.SH.rp, W.SH.psr, W.SH.schalter]);
+  });
+
+  it("①b weniger Zeilen als erwartet → Exit 2 « zu wenige », nichts geschrieben (Vorschau und --ja)", async () => {
+    // die Zahlen von Prod (14 ohne Code) gegen dieses Fixture (1) : zu wenige
+    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, log: still }));
+    expect(e && e.exit).toBe(2);
+    expect(e.message).toMatch(/Zahlen weichen von der Erwartung ab.*ohne Code \(Schirm\) 1 < 14 \(zu wenige\)/);
+    expect(e.message).toMatch(/Rückweg/);
+    expect(e.bericht.erwartung.abweichungen).toEqual([`Journal, Zeilen ohne Code (Schirm) 1 < ${ERWARTET.journalSchirm} (zu wenige)`]);
+    // ein Schalter mit einer Zeile weniger als benannt
+    const e2 = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, erwartet: erwartungLesen("journalSchirm=1,C1.c=20"), log: still }));
+    expect(e2 && e2.exit).toBe(2);
+    expect(e2.bericht.erwartung.abweichungen).toEqual(["Schalter C1.c 19 < 20 (zu wenige)"]);
+    // --ja mit der Prüfsumme der Vorschau : hält VOR dem Schreiben an
+    const e3 = await fehlerVon(lauf(W.exec, { modus: "ja", stichtag: W.stichtag, behaltenAb: W.heuteAb, pruefsumme: vorschau.pruefsumme, gross: true,
+      erwartet: erwartungLesen("journalSchirm=1,entscheide=4"), log: still }));
+    expect(e3 && e3.exit).toBe(2);
+    expect(e3.bericht.erwartung.abweichungen).toEqual(["Entscheide 3 < 4 (zu wenige)"]);
+    expect(e3.bericht.geschrieben).toBe(false);
+    expect([await W.rp(), await W.psr(), await W.schalter()]).toEqual([W.SH.rp, W.SH.psr, W.SH.schalter]);
+    expect(Number((await W.q("select count(*) as n from public.sicherungen"))[0].n)).toBe(0);
   });
 
   it("② Erwartung : 15 weitere Entzüge am Schirm → Exit 2 « Zahlen weichen ab », nichts geschrieben", async () => {
@@ -102,9 +131,10 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
   });
 
   it("③ --ja : genau die Entscheide ; Spec ohne « ma », Fuhrpark, E-Mail und Audit-Mappen wie am Stichtag", async () => {
-    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, log: still });
-    const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, behaltenAb: W.heuteAb, pruefsumme: vorschau.pruefsumme, gross: true, log: still });
+    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, erwartet: ERW, log: still });
+    const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, behaltenAb: W.heuteAb, pruefsumme: vorschau.pruefsumme, gross: true, erwartet: ERW, log: still });
     expect(b.geschrieben).toBe(true);
+    expect(b.nachDemLauf).toEqual([]);
     sicherung = b.sicherungId;
     const rp = await W.rp();
     for (const e of ENTSCHEIDE) expect(rp.includes(`${e.rolle}|${e.permission}`), e.id).toBe(e.soll);
@@ -134,11 +164,14 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect((await alsMa("select public.app_state_lesbar('state:material') as l"))[0].l).toBe(true);
   });
 
-  it("⑥ zweite Vorschau : 0 Änderungen, keine Abweichung (auch mit den eigenen Zeilen des Laufs)", async () => {
-    const v2 = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, log: still });
+  it("⑥ zweite Vorschau (--nachher) : 0 Änderungen, keine Abweichung (auch mit den eigenen Zeilen des Laufs) ; ohne --nachher : Exit 2", async () => {
+    const v2 = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, erwartet: NACHHER, log: still });
     expect(v2.diff.anzahl).toBe(0);
     expect(v2.diff.entscheide).toEqual([]);
     expect(v2.erwartung.abweichungen).toEqual([]);
+    const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, erwartet: ERW, log: still }));
+    expect(e && e.exit).toBe(2);
+    expect(e.bericht.erwartung.abweichungen).toContain("Journal, Code-Zeilen 0 < 29 (zu wenige)");
   });
 
   it("⑦ --rollback : wieder genau heute — Zeilen, Plan-Spalten, Standard und Schalter", async () => {
@@ -146,6 +179,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(rv.geschrieben).toBe(false);
     const b = await lauf(W.exec, { modus: "rollback", sicherungId: sicherung, pruefsumme: rv.pruefsumme, gross: true, log: still });
     expect(b.geschrieben).toBe(true);
+    expect(b.nachDemLauf).toEqual([]);
     expect([await W.rp(), await W.psr(), await W.std(), await W.schalter()]).toEqual([W.SH.rp, W.SH.psr, W.SH.std, W.SH.schalter]);
     expect((await alsMa("select public.app_state_lesbar('state:material') as l"))[0].l, "die Projektion ist wieder da").toBe(false);
   });
@@ -153,5 +187,27 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
   it("⑧ 20261031127000 : chat:konv:* liest der MA auch ohne Beteiligung (C1.b, wie am 27.10.)", async () => {
     expect((await alsMa("select public.app_state_ma_verborgen('chat:konv:fremd_k1r27') as v"))[0].v).toBe(false);
     expect((await alsMa("select public.app_state_lesbar('chat:konv:fremd_k1r27') as l"))[0].l).toBe(true);
+  });
+
+  it("⑨ nach dem Lauf eine Zeile weniger geändert als gezählt → Exit 2 mit dem Rückweg ; der Rückweg gibt genau heute", async () => {
+    expect([await W.rp(), await W.schalter()]).toEqual([W.SH.rp, W.SH.schalter]);
+    const v = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, erwartet: ERW, log: still });
+    expect(v.diff.entscheide.map((x) => x.id)).toContain("K05.22");
+    // nach dem Schreiben kommt teamleiter|schreiben.plan wieder (wie ein Trigger oder ein zweiter Schreiber) : eine Änderung weniger
+    const sabotiert = { lesen: W.exec.lesen, schreiben: async (sql) => { await W.exec.schreiben(sql);
+      await W.db.exec("insert into public.role_permissions (rolle, permission) values ('teamleiter', 'schreiben.plan') on conflict do nothing"); } };
+    const e = await fehlerVon(lauf(sabotiert, { modus: "ja", stichtag: W.stichtag, behaltenAb: W.heuteAb, pruefsumme: v.pruefsumme, gross: true, erwartet: ERW, log: still }));
+    expect(e && e.exit).toBe(2);
+    const id = e.bericht.sicherungId;
+    expect(id).toMatch(/^[0-9a-f-]{36}$/);
+    expect(e.message).toMatch(/Nach dem Lauf weichen die Zahlen ab/);
+    expect(e.message).toContain(`Rückweg : --rollback ${id}`);
+    const n = v.diff.zurueck.length + v.diff.faellt.length;
+    expect(e.bericht.nachDemLauf).toEqual([`role_permissions geändert ${n - 1} < ${n} (zu wenige)`, "vom Ziel fehlen noch 1 Zeile(n)"]);
+    // der angebotene Rückweg
+    const rv = await lauf(W.exec, { modus: "rollback", sicherungId: id, log: still });
+    const r = await lauf(W.exec, { modus: "rollback", sicherungId: id, pruefsumme: rv.pruefsumme, gross: true, log: still });
+    expect(r.nachDemLauf).toEqual([]);
+    expect([await W.rp(), await W.psr(), await W.std(), await W.schalter()]).toEqual([W.SH.rp, W.SH.psr, W.SH.std, W.SH.schalter]);
   });
 });

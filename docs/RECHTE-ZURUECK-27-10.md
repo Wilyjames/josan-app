@@ -42,13 +42,20 @@ Quelle: `docs/INHABER-ENTSCHEIDE/QCM-2026-10-30.md` auf `origin/docs/inhaber-ent
 - `20261029180800` (MA mit Dispo-Marke): Der Rückweg nähme einem MA-Konto mit Dispo-Marke das Schreiben von fünf Schlüsseln (Befund Q4 c). Das ist ein Entzug, den das QCM bei C1.b nicht nennt (kein ⚠ retrait). Er bleibt, bis jemand es ausdrücklich entscheidet.
 - `state:dokumente` je Tür (`20261030030200`): Im QCM gibt es dazu keine Frage, also bleibt das heutige Verhalten.
 
-**Erwartung (Deploy 6527972049):** Das Skript hält mit Exit 2 an und schreibt nichts, wenn eine Zahl über diesen Grenzen liegt:
-- Journal: höchstens 29 Code-Zeilen und 14 Zeilen ohne Code;
-- Entscheide: höchstens 3;
-- Standard: höchstens 3;
-- Schalter: C1.c ≤ 19, C1.b ≤ 13, C1.d.2 ≤ 1, C1.d.5 ≤ 1.
+**Erwartung (Deploy 6527972049; Regel des Inhabers: ein Daten-Lauf stoppt, wenn die Zahlen abweichen, in beide Richtungen; K1-PRÜFER-Q #43 6531020556, Befund 2; K1-RECHTE-27b):** Jede Zahl muss **genau** stimmen. Liegt eine darüber **oder darunter**, hält das Skript mit Exit 2 an und schreibt nichts. Die Zahlen:
+- Journal: 29 Code-Zeilen und 14 Zeilen ohne Code;
+- Entscheide: 3;
+- Standard: 3;
+- Schalter: C1.c 19, C1.b 13, C1.d.2 1, C1.d.5 1.
 
-Die Vorschau druckt die Zeile `ERWARTUNG`.
+Die Vorschau druckt die Zeile `ERWARTUNG` mit `(= x)` je Zahl. Bei einer Abweichung steht darunter `ABWEICHUNG: … (zu viele)` bzw. `(zu wenige)`. Weil nichts geschrieben wurde, ist kein Rückweg nötig; nach einem früheren Lauf gilt `--rollback <dessen Sicherungs-id>`.
+
+**Nach dem Lauf** (`--ja` und `--rollback`): Gleich nach dem Schreiben liest das Skript den Stand neu. Er muss genau das Ziel sein, und es müssen sich genau so viele Zeilen geändert haben, wie die Vorschau gezählt hat (`role_permissions`, Plan-Spalten, Standard, jeder Schalter). Weicht etwas ab, zu viele oder zu wenige, endet es mit Exit 2 und druckt den Rückweg: `--rollback <id>` (Vorschau), dann `--rollback <id> --pruefsumme <x>`.
+
+- `--nachher`: die zweite Vorschau nach dem Lauf. Ihre Erwartung ist überall 0. Ohne `--nachher` hält eine Vorschau mit lauter Nullen ebenfalls mit Exit 2 an (zu wenige).
+- `--erwartung name=zahl,…` (z. B. `entscheide=2`): ersetzt einzelne Zahlen. Nur nach gemeldeter ABWEICHUNG und dem OK des Koordinators.
+- `--behalten-ab` bleibt unverändert: Was der Schirm ab dieser Grenze gesetzt oder entzogen hat, zählt weder zur Rückkehr noch zur Erwartung.
+- **ENTSCHIEDEN** (Wortlaut des Inhabers, dann Regel 4): „genau“ statt „höchstens“. Die Zahl der Entscheide ist 3. Hat der Teamleiter in Prod heute kein `schreiben.plan`, zählt die Vorschau 2 und hält an. Das ist so gewollt: anhalten, melden, und erst mit OK `--erwartung entscheide=2`.
 
 ## 1. Stichtag und Quellen
 
@@ -162,6 +169,7 @@ Client und Server haben eine gemeinsame Quelle: `src/lib/rechteKatalog.js` mit 1
 - **Bänke:**
   - `src/__tests__/rechte/zurueck-auf-27-10-pglite.test.js` (7 Fälle): ① Ausgangslage, ② Vorschau mit Prüfsumme, ③a ohne oder mit falscher Prüfsumme Exit 2, ③ `--ja` genau Stichtag samt Standard, Daten/KV/Katalog-Rest unverändert, ④ idempotent, strenges Journal, Gegenprobe, ④b keine `mitarbeiter`-Zeile, ⑤ Rollback.
   - `…-neues-recht-pglite.test.js` (⑥): Stichtag vor `040750`, `stammdaten.adressen_lesen` bleibt.
+  - `…-entscheide-pglite.test.js` (①–⑨): die Entscheide; ①b **weniger Zeilen als erwartet → Exit 2** (Vorschau und `--ja`, nichts geschrieben); ⑥ zweite Vorschau mit `--nachher`; ⑨ nach dem Lauf eine Zeile weniger geändert → Exit 2 mit Rückweg, der Rückweg gibt genau heute (K1-RECHTE-27b).
   - Fixture: `zurueck-auf-27-10.migrationen.json` (nur die Liste).
 - **Risiko:** Ist die W4-Saat (`20261028030000`) in Prod erst **nach** dem Stichtag eingespielt worden, hat keines ihrer Rechte eine Zeile am Stichtag. Diese Rechte bleiben dann unberührt (Regel oben); die Gegenprobe zeigt es.
 
@@ -244,7 +252,7 @@ Diese md5 mit der von `git show de20c45fb:supabase/migrations/20261028030000_w4_
 ## 8. Ablauf für den Deploy (Stand QCM: keine neue Rückfrage beim Inhaber, 6527972049)
 
 1. **Staging**, nur lesend: `SUPABASE_ACCESS_TOKEN=… node scripts/rechte/zurueck-auf-27-10.mjs --ref <Staging-Ref>`, dazu B1, B2 und C1.
-2. **Prod Vorschau**, nur lesend: dieselbe Zeile mit `<Prod-Ref>`, die Ausgabe in #43 posten, **mit der PRÜFSUMME**. Steht unter `ERWARTUNG` eine ABWEICHUNG (Exit 2): **anhalten und melden**. Das OK des Inhabers liegt mit dem QCM vor (6527972049).
-3. **Staging `--ja --pruefsumme <x>`**, dann prüfen: eine zweite Vorschau meldet „0 zurück, 0 weg“, B1 zeigt die neuen Zeilen, Rundgang je Profil. Die Sicherungs-ID notieren.
+2. **Prod Vorschau**, nur lesend: dieselbe Zeile mit `<Prod-Ref>`, die Ausgabe in #43 posten, **mit der PRÜFSUMME**. Steht unter `ERWARTUNG` eine ABWEICHUNG (Exit 2), **zu viele oder zu wenige**: **anhalten und melden**. Das OK des Inhabers liegt mit dem QCM vor (6527972049).
+3. **Staging `--ja --pruefsumme <x>`**. Das Skript prüft selbst „NACH DEM LAUF“; bei Exit 2 dort den gedruckten Rückweg nehmen und melden. Dann prüfen: eine zweite Vorschau **mit `--nachher`** meldet „0 zurück, 0 weg“, B1 zeigt die neuen Zeilen, Rundgang je Profil. Die Sicherungs-ID notieren.
 4. **Prod `--ja --pruefsumme <x aus der Prod-Vorschau>`**, dann prüfen wie unter 3. Danach am Schirm auf Staging spielen: MA-Material und Rückgabe, die MA-App (6527959803). Die Sicherungs-ID in #43 posten.
 5. **Rollback** bei Bedarf: `--rollback <id>` (Vorschau), dann `--rollback <id> --pruefsumme <x>`.

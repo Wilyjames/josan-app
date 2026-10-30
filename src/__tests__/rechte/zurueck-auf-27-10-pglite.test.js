@@ -23,11 +23,13 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import {
   lauf, sqlHerstellen, hashRp, hashPsr, hashStd, SQL_HASH_RP, SQL_HASH_STD, SQL_IST_STD, STANDARD_27_10, CODE_DELTA,
-  entscheideAnwenden, schalterZiele,
+  entscheideAnwenden, schalterZiele, erwartungLesen, NACHHER,
 } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
 import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
 const W = welt();
+// K1-RECHTE-27b : die Erwartung gilt GENAU (Inhaber) ; dieses Fixture : 2 Menüs QM am Schirm, ohne schreiben.plan beim TL
+const ERW = erwartungLesen("journalSchirm=2,entscheide=2");
 
 describe("K4-RECHTE-ZURUECK · Zugänge wie am 27.10.", () => {
 beforeAll(async () => {
@@ -52,8 +54,9 @@ beforeAll(async () => {
 
   it("② --vorschau schreibt nichts und druckt eine Prüfsumme ; Gegenprobe leer", async () => {
     const vor = await W.fingerabdruck();
-    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, log: still });
+    vorschau = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, erwartet: ERW, log: still });
     expect(vorschau.geschrieben).toBe(false);
+    expect(vorschau.erwartung.abweichungen).toEqual([]);
     expect(vorschau.pruefsumme).toMatch(/^[0-9a-f]{16}$/);
     expect(vorschau.probe).toEqual({ codeNichtJournal: [], journalNichtCode: [] });
     expect(vorschau.journal.ueberSchirm).toBeGreaterThan(0);
@@ -62,8 +65,9 @@ beforeAll(async () => {
 
   it("③a --ja ohne oder mit falscher Prüfsumme : Exit 2, nichts geschrieben", async () => {
     for (const pruefsumme of [null, "0000000000000000"]) {
-      const e = await fehlerVon(lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme, gross: true, behaltenAb: NIE, log: still }));
+      const e = await fehlerVon(lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme, gross: true, behaltenAb: NIE, erwartet: ERW, log: still }));
       expect(e && e.exit).toBe(2);
+      expect(e.message).toMatch(/Prüfsumme/);
     }
     expect(await W.rp()).toEqual(W.SH.rp);
     expect(Number((await W.q("select count(*) as n from public.sicherungen"))[0].n)).toBe(0);
@@ -71,8 +75,9 @@ beforeAll(async () => {
 
   it("③ --ja mit der Prüfsumme der Vorschau : Sicherung, dann exakt der Stichtag (+ Entscheide, Plan-Spalten bleiben, Schalter) ; Daten, KV, Katalog-Rest unberührt", async () => {
     const vor = await W.fingerabdruck();
-    await W.db.exec(`select public.log_event('lohn.insert', 'lohnsaetze', null, '{}'::jsonb)`); const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: vorschau.pruefsumme, gross: true, behaltenAb: NIE, log: still });   // fremdes Ereignis zwischen Vorschau und --ja : Prüfsumme bleibt gültig (K3-PRÜFER-H 6525388361)
+    await W.db.exec(`select public.log_event('lohn.insert', 'lohnsaetze', null, '{}'::jsonb)`); const b = await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: vorschau.pruefsumme, gross: true, behaltenAb: NIE, erwartet: ERW, log: still });   // fremdes Ereignis zwischen Vorschau und --ja : Prüfsumme bleibt gültig (K3-PRÜFER-H 6525388361)
     expect(b.geschrieben).toBe(true);
+    expect(b.nachDemLauf).toEqual([]);
     sicherung = b.sicherungId;
     const alt = new Set(W.S27.rp.map((k) => k.split("|")[1]));
     // K1-RECHTE-27 : Stichtag + neue Rechte, dann die Entscheide (C1.d.1, C1.d.4, K05.22) ; die Plan-Spalten BLEIBEN (C1.f a)
@@ -93,10 +98,10 @@ beforeAll(async () => {
   });
 
   it("④ idempotent ; veraltete Transaktion abgelehnt ; Journal streng ; Gegenprobe nicht leer → Exit 2", async () => {
-    const v2 = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, log: still });
+    const v2 = await lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: NIE, erwartet: NACHHER, log: still });   // zweite Vorschau : --nachher
     expect(v2.diff.anzahl).toBe(0);
     const n = Number((await W.q("select count(*) as n from public.sicherungen"))[0].n);
-    expect((await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: v2.pruefsumme, behaltenAb: NIE, log: still })).geschrieben).toBe(false);
+    expect((await lauf(W.exec, { modus: "ja", stichtag: W.stichtag, pruefsumme: v2.pruefsumme, behaltenAb: NIE, erwartet: NACHHER, log: still })).geschrieben).toBe(false);
     expect(Number((await W.q("select count(*) as n from public.sicherungen"))[0].n)).toBe(n);
     const sql = sqlHerstellen({ zielRp: [], zielPsr: [], hashRpVorher: hashRp([]), hashPsrVorher: hashPsr([]), hashStdVorher: hashStd([]), sicherungId: "00000000-0000-4000-8000-0000000000aa", grund: "t", stichtag: W.stichtag });
     await expect(W.db.exec(sql)).rejects.toThrow(/seit der Vorschau geändert/);
@@ -135,6 +140,7 @@ beforeAll(async () => {
     expect(await W.rp()).not.toEqual(W.SH.rp);
     const b = await lauf(W.exec, { modus: "rollback", sicherungId: sicherung, pruefsumme: rv.pruefsumme, gross: true, behaltenAb: NIE, log: still });
     expect(b.geschrieben).toBe(true);
+    expect(b.nachDemLauf).toEqual([]);
     expect([await W.rp(), await W.psr(), await W.std(), await W.schalter()]).toEqual([W.SH.rp, W.SH.psr, W.SH.std, W.SH.schalter]);
     expect(await W.fingerabdruck()).toEqual(vor);
   });
