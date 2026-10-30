@@ -201,3 +201,31 @@ describe("K09.21 · PSA hängt am Personalbestand", () => {
     expect(l.map((a) => a.id)).toEqual(["p1"]);
   });
 });
+
+// ------------------------------------------------------------
+//  K09.3 / K09.4 am Weg: Der Mitarbeiter legt im Profil einen Nachweis ab
+//  (« MEINE NACHWEISE », state:qualis). Die Verwaltung sieht ihn unter
+//  « 📥 Eingereichte Nachweise » und übernimmt ihn ; die Pièce kommt
+//  « noch nicht kontrolliert » an und zählt erst nach der Prüfung.
+// ------------------------------------------------------------
+describe("K09.3 · Eingereicht → übernommen → noch nicht kontrolliert", () => {
+  it("nachweisUebernehmen legt das Dokument ungeprüft an, mit Quelle und Ablauf", async () => {
+    const { MEM, setDemo, sGet, sSet } = await import("../../lib/storage.js");
+    const { setVerlaufAkteur } = await import("../../lib/verlauf.js");
+    const { nachweisUebernehmen } = await import("../../modules/verwaltung/nachweisUebernahme.js");
+    const { VERWALTUNG_KEY } = await import("../../modules/verwaltung/repository.js");
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    setDemo(true);
+    setVerlaufAkteur({ name: "TEST-COCKPIT Verwaltung", rolle: "verwaltung", drole: "verwaltung" });
+    await sSet(VERWALTUNG_KEY, { dokumentTypen: [], maDokumente: [] });
+    await nachweisUebernehmen({ id: "q1", maId: "ma-t", name: "TEST-COCKPIT Sehtest", ablauf: "2027-03-01", fileId: "f1" });
+    const S = await sGet(VERWALTUNG_KEY, null);
+    const d = (S.maDokumente || []).find((x) => x.mitarbeiterId === "ma-t");
+    expect(d).toMatchObject({ ablaufAm: "2027-03-01", quelle: expect.objectContaining({ art: "qualis", id: "q1" }) });
+    // die Datei selbst liegt im geschützten Teil, state:personalakte (K09.15)
+    const akte = await sGet("state:personalakte", null);
+    expect(akte && akte.dokumente && akte.dokumente[d.id]).toMatchObject({ dateiId: "f1" });
+    expect(dokumentPruefung(d)).toBe("ungeprueft");
+    setVerlaufAkteur(null);
+  });
+});
