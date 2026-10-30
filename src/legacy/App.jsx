@@ -12917,7 +12917,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       okLabel:tt("Zurücknehmen")});
     if(!a||!a.ok)return;
     try{
-      await bestaetigungRepository.antwort({tag:week.tag,name:cur,maId:clean(z.e&&z.e.maId)||null,schichtKey:z.schichtKey,   /* QCM 30.10.2026 · E1 */
+      await bestaetigungRepository.antwort({tag:week.tag,name:cur,maId:(z.e&&z.e.maId)||null,schichtKey:z.schichtKey,   /* QCM 30.10.2026 · E1 */
         status:"offen",grund:a.text,quelle:"dispo-tag",
         alleSchichten:bstAlleSchichten(week,cur)});
       const m=maByName(data.stammdaten,cur);
@@ -19879,7 +19879,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
                 if(!a.ok)return false;
                 grund=a.text.trim();
               }
-              await bestaetigungRepository.antwort({tag:w.tag,name:e.name,maId:clean(e.maId)||null,monday:w.monday,   /* QCM 30.10.2026 · E1 */
+              await bestaetigungRepository.antwort({tag:w.tag,name:e.name,maId:e.maId||null,monday:w.monday,   /* QCM 30.10.2026 · E1 */
                 schichtKey:bstKey(e),status:kind==="ablehnen"?"abgelehnt":"bestaetigt",grund,
                 snap:bstSchnappschuss(e,w.monday),alleSchichten:bstAlleSchichten(w,e.name),
                 zuweisungId:e.zuweisungId||null,baustelle:e.baustelle,
