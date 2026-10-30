@@ -2536,6 +2536,11 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031099500": [
+      "funktion:lohn_zuschlaege_recht_pruefen()",
+      "koerper:lohn_zuschlaege_recht_pruefen()",
+      "trigger:app_state.trg_12_lohn_zuschlaege_recht"
     ]
   }
 }

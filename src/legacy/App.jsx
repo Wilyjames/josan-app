@@ -287,7 +287,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrVon, datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx";
 import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten } from "../modules/lohn/zuschlagSaetze.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -16670,7 +16670,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       <div className="seg2">
         <button className={seg==="alle"?"on":""} onClick={()=>setSeg("alle")}>{tt("Alle Mitarbeiter")}</button>
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Mitarbeiter-Verlauf")}</button>
-        <button className={seg==="regeln"?"on":""} onClick={()=>setSeg("regeln")}>{tt("Zuschläge & Feiertage")}</button>
+        {darfZuschlaegeBearbeiten(drole)&&<button className={seg==="regeln"?"on":""} onClick={()=>setSeg("regeln")}>{tt("Zuschläge & Feiertage")}</button>}
         {/* 29.09.2026 · Z4, clause 226 — LE LOHN-MONAT OUVRE LE MÊME ÉCRAN.
             Un onglet de plus, aucun de retiré : la paie saisissait ses heures
             par sa propre porte, elle les saisit maintenant par celle du
@@ -16909,7 +16909,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         {(()=>{const mi8=mindestJeTag(maMonat.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))})),{name:selMa,sonderfaelle:sfall.karte});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
-    {seg==="regeln"&&<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/>}
+    {seg==="regeln"&&darfZuschlaegeBearbeiten(drole)&&<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten kein Schirm (Server: 20261031099500) */}
     {/* ============================================================
         29.09.2026 · Z4, CLAUSE 226 — LA MÊME DONNÉE, LA PORTE `lohn`.
         Le mois affiché commande : `wochen` porte les semaines qui le

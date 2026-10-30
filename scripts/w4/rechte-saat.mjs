@@ -16,7 +16,7 @@ export const ENDE = "-- <<< W4-SAAT";
 /** 29.10.2026 · Koordinator #36 6494868053 : 20261028030000 est JOUÉE en Prod — on ne la touche plus jamais.
  *  Les droits entrés au catalogue du code APRÈS elle ont leur ligne de catalogue dans LEUR migration ;
  *  le bloc W4 les ignore. `saatFehlt` garde la loi : un droit du code sans saat dans AUCUNE migration reste rouge. */
-export const NACH_W4 = new Set(["sonder.papierkorb_lesen"]);   // 20261031097010
+export const NACH_W4 = new Set(["sonder.papierkorb_lesen", "lohn.zuschlaege_bearbeiten"]);   // 20261031097010 · 20261031099500 (K3-ZUSCHLAG-SAETZE)
 const MIG_DIR = path.join(process.cwd(), "supabase", "migrations");
 /** Les droits du catalogue du code sans ligne de catalogue dans aucune migration (bloc W4 compris). */
 export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSync(MIG_DIR).filter((f) => f.endsWith(".sql")).map((f) => fs.readFileSync(path.join(MIG_DIR, f), "utf8"))) {
@@ -26,7 +26,7 @@ export function saatFehlt(katalog = rechteKatalog(), migrationen = fs.readdirSyn
 /** Droits serveur déjà semés par leurs migrations : on ne les ressème pas. */
 export const SERVER_VORHANDEN = new Set(["rechte.write", "mitarbeiter.write",
   "lohn.vertragsstunden_pflegen",   // 27.10.2026 : semé par 20261028040000 (Stundenkonto)
-  "sonder.doku_schwellen", "sonder.papierkorb_lesen"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010
+  "sonder.doku_schwellen", "sonder.papierkorb_lesen", "lohn.zuschlaege_bearbeiten"]);   // 27.10.2026 · r33 : semé par 20261029130000 (Dokumentation, Schwellen) · 29.10.2026 Koordinator #36 6493013719 (A5) : sonder.papierkorb_lesen semé par 20261031097010
 
 const lit = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const arr = (l) => "array[" + l.map(lit).join(", ") + "]::text[]";

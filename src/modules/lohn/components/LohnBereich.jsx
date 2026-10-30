@@ -40,7 +40,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
 import { sGet } from "../../../lib/storage.js";
-import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten } from "../zuschlagSaetze.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
 // branche UNE SEULE FOIS, dans `exportSpur` — voir le bloc de cette fonction.
@@ -1906,7 +1906,7 @@ const spurVorher = {};
 // Un taux en lecture : « 16,50 » (virgule allemande), ou le signe du vide.
 const satzText = (v, leer) => (v === "" || v == null ? leer : String(+v).replace(".", ","));
 
-function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) {
+function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const darfZ = darfZuschlaegeBearbeiten(drole);   // K3-ZUSCHLAG-SAETZE : lohn.zuschlaege_bearbeiten
   const konfig = kf.konfig;
   // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
   // chaque homme exerce, pour les nommer sous son nom au tableau des
@@ -2207,8 +2207,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
      Zuschläge porte en plus son propre nom (`lohn-zuschlag-saetze`). */
   return (
     <div className="kf-lt stk" data-anker="lohn-konfig-auto">
-      {/* Bloc 13 : les quatre Zuschläge du template, réglables */}
-      <section className="sec">
+      {/* Bloc 13 : les quatre Zuschläge du template, réglables */}<ZuschlagSaetze sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast} journal={journal} />{/* K3-ZUSCHLAG-SAETZE (30.10.2026) : ohne lohn.zuschlaege_bearbeiten kein Schirm für die Sätze — der Server verweigert ohnehin. */}
+      {darfZ && <><section className="sec">
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS)")}</span></div>
         <div className="sec-b">
@@ -2232,7 +2232,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             })}
           </div>
         </div>
-      </section>
+      </section></>}
 
       {/* n°104 : l'interaction Absenz × Lohn, réglable par Vertragsart */}
       {/* 14.10.2026, ANC3 — `lohn-absenzen-lohn` (15 cit.) : « la ligne d'une
@@ -2403,7 +2403,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
       {/* 14.10.2026, ANC3 — `lohn-zuschlag-saetze` (1 cit.) : les taux de Zuschlag
           (Bezeichnung, Prozent, Typ, Nacht, Feiertage) et la Lohnart DATEV, tous
           nus. */}
-      <section className="sec" data-anker="lohn-zuschlag-saetze">
+      {darfZ && <><section className="sec" data-anker="lohn-zuschlag-saetze">
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLAG-SÄTZE")}</span></div>
         <div className="sec-b">
@@ -2493,10 +2493,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
           <div className="hint">{tt("Nacht = Zeitfenster (z. B. 22:00–06:00) · Sonntag/Samstag/Feiertag nach Wochentag bzw. Feiertagsliste.")}</div>
           <div className="hint">{tt("Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.")}</div>
         </div>
-      </section>
+      </section></>}
 
       {/* BEFUND LNS-005 : le VMA — versé, ou seulement imprimé. */}
-      <section className="sec">
+      {darfZ && <><section className="sec">
         <div className="sec-h"><span className="sec-n">🍽</span>
           <span className="sec-t">{tt("VERPFLEGUNGSMEHRAUFWAND (VMA)")}</span></div>
         <div className="sec-b">
@@ -2536,7 +2536,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             title={vmaEntwurf ? "" : tt("Keine Änderung zu speichern")}
             onClick={vmaSpeichern}>{tt("VMA-Regel speichern")}</button>
         </div>
-      </section>
+      </section></>}
 
       {/* Pausenregeln */}
       <section className="sec">

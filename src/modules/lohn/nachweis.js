@@ -29,7 +29,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
-import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen } from "../../lib/lohn.js";
+import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
@@ -188,11 +188,11 @@ const ZUSCHLAG_SPALTE = { Nachtzuschlag: "nz", Sonntagszuschlag: "sz", Feiertags
 
 function zuschlagStunden(sd, e, date) {
   const zu = zuschlaegeFuer(sd, e, date, 1);
-  const out = { nz: 0, sz: 0, fz: 0, teile: [] };
+  const out = { uez: 0, nz: 0, sz: 0, fz: 0, teile: [] };
   for (const r of zu.list || []) {
     // Les règles configurables portent un TYP : nacht → NZ ; tag(dimanche)
     // → SZ ; feiertag → FZ. Une règle Samstag n'a pas de colonne au template.
-    const spalte = ZUSCHLAG_SPALTE[r.name];
+    const spalte = r.typ === UEZ_TYP ? "uez" : ZUSCHLAG_SPALTE[r.name];   // K3-ZUSCHLAG-SAETZE : le ÜZ saisi par le Lohnmanager remplit la colonne ÜZ du gabarit
     if (!spalte) continue;
     out[spalte] += r.h;
     out.teile.push({ spalte, prozent: prozentSatz(r.proz), h: r.h });   // ORDRE PAIE n°3 — le gabarit LNW/PDF lit CE taux
@@ -313,7 +313,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
       // R02 (03.09.2026) : `std` est l'heure de l'ÉCRAN (2 décimales) ; les
       // MINUTES exactes voyagent à côté d'elle, parce que l'argent du
       // Grundlohn se calcule sur la vraie durée (n°65) et non sur l'affichage.
-      std, netMin: +eff.net || 0, uez: 0, nz: zs.nz, sz: zs.sz, fz: zs.fz,
+      std, netMin: +eff.net || 0, uez: zs.uez || 0, nz: zs.nz, sz: zs.sz, fz: zs.fz,
       // BEFUND LNS-N02 : le taux de CHAQUE panier d'heures majorées, tel que
       // le moteur daté l'a rendu. La colonne du gabarit reste un nombre
       // d'heures ; le pourcentage qui les paie voyage à côté d'elles.
