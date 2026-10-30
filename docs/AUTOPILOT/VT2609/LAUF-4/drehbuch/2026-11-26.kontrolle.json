@@ -68,7 +68,7 @@
     "anker": [
      "pm-projekt-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:537 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/ProjekteBereich.jsx:460 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projekteRepository.anlegen : ansicht « projekte », chemin « Projekte › ➕ Neues Projekt »"
    },
    "funktion": [
     "BE|projektmanager|pm-projekt-anlegen"
@@ -12182,7 +12182,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -12260,7 +12260,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -12304,7 +12304,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1642"
+      "clefQuelle": "src/modules/koordination/repository.js:1558"
      },
      {
       "was": "état final",
@@ -12341,7 +12341,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1642"
+      "clefQuelle": "src/modules/koordination/repository.js:1558"
      },
      "endzustand": "leseHistorie porte les deux lecteurs (Marco Lenz puis Bettina Rau) ; gelesenAm/gelesenVon du premier conservés ; statut gelesen ; une seule cloche bericht_gelesen (la seconde, rejouée sur l'état frais, n'est plus un premier regard) ; deux lignes de Verlauf"
     }
@@ -12362,7 +12362,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -12519,7 +12519,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -12597,7 +12597,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -12699,7 +12699,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -12877,7 +12877,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -12963,7 +12963,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -13015,7 +13015,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1426"
+      "clefQuelle": "src/modules/koordination/repository.js:1342"
      },
      {
       "was": "état final",
@@ -13052,7 +13052,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1426"
+      "clefQuelle": "src/modules/koordination/repository.js:1342"
      },
      "endzustand": "les deux rapports (Einsatzleitung et Lohn) sont dans state:koordination ; la seconde écriture, rejouée sur l'état frais, s'ajoute après la première ; deux lignes bericht_erstellt, six cloches bericht_gemeldet, rien de perdu"
     }
@@ -13073,7 +13073,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -13349,7 +13349,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:631"
+      "clefQuelle": "src/modules/koordination/repository.js:612"
      },
      {
       "was": "état final",
@@ -13386,7 +13386,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:631"
+      "clefQuelle": "src/modules/koordination/repository.js:612"
      },
      "endzustand": "la seconde Frist (02.12) est rejouée sur l'état frais vorgeschlagen et remplace la première ; organisationDeadline finale 02.12 ; statusVerlauf n'a qu'une ligne offen→in_arbeit ; deux lignes de Verlauf et deux cloches chez le Teamleiter"
     }
@@ -13679,7 +13679,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:787"
+      "clefQuelle": "src/modules/koordination/repository.js:768"
      },
      {
       "was": "état final",
@@ -13716,7 +13716,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:787"
+      "clefQuelle": "src/modules/koordination/repository.js:768"
      },
      "endzustand": "l'organisation est akzeptiert une seule fois, avec la date de la première écriture ; la seconde, rejouée sur l'état frais, voit l'acceptation datée et rend la tâche sans écrire : une ligne de Verlauf, une cloche"
     }
@@ -14042,7 +14042,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:383"
+      "clefQuelle": "src/modules/koordination/repository.js:364"
      },
      {
       "was": "état final",
@@ -14079,7 +14079,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:383"
+      "clefQuelle": "src/modules/koordination/repository.js:364"
      },
      "endzustand": "les deux tâches (Einsatzleitung et Lohn) sont dans state:koordination : la seconde, rejouée sur l'état frais, s'ajoute après la première ; deux lignes aufgabe_angelegt, deux cloches aufgabe_zugewiesen, rien de perdu"
     }
@@ -14386,7 +14386,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1055"
+      "clefQuelle": "src/modules/koordination/repository.js:971"
      },
      {
       "was": "état final",
@@ -14423,7 +14423,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1055"
+      "clefQuelle": "src/modules/koordination/repository.js:971"
      },
      "endzustand": "les deux Ziele sont dans state:koordination (la seconde écriture, rejouée sur l'état frais, s'ajoute) ; deux lignes ziel_angelegt, une cloche ziel_zugewiesen chez le LN-Management et une chez l'Einsatzleitung, rien de perdu"
     }
@@ -27044,7 +27044,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nachtraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:637"
+      "clefQuelle": "src/modules/projekte/repository.js:626"
      },
      {
       "was": "état final",
@@ -27081,7 +27081,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:nachtraege",
-      "clefQuelle": "src/modules/projekte/repository.js:637"
+      "clefQuelle": "src/modules/projekte/repository.js:626"
      },
      "endzustand": "la lecture et le calcul du numéro sont rejoués dans la file de state:nachtraege après la collision : deux avenants N-001 et N-002 du projet, rien de perdu, jamais le même numéro deux fois"
     }
@@ -27478,7 +27478,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nachtraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:687"
+      "clefQuelle": "src/modules/projekte/repository.js:659"
      },
      {
       "was": "état final",
@@ -27517,7 +27517,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:nachtraege",
-      "clefQuelle": "src/modules/projekte/repository.js:687"
+      "clefQuelle": "src/modules/projekte/repository.js:659"
      },
      "endzustand": "l'avenant reste « eingereicht » (la première écriture) ; la table de transitions refuse « Eingereicht → Erfasst » sur l'état frais relu après la collision ; une seule paire de cloches"
     }
@@ -67397,7 +67397,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -67466,7 +67466,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",

@@ -1642,7 +1642,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -1813,7 +1813,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -1989,7 +1989,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -3086,7 +3086,7 @@
     "anker": [
      "koordination.koordination.todo-pruefung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:879 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/TeamleiterBereich.jsx:870 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben »"
    },
    "funktion": [
     "BE|gf|chefin-pruefung-aufheben",
@@ -3354,7 +3354,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"

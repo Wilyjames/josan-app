@@ -7374,7 +7374,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -7457,7 +7457,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -7506,7 +7506,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1705"
+      "clefQuelle": "src/modules/koordination/repository.js:1621"
      },
      {
       "was": "état final",
@@ -7543,7 +7543,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1705"
+      "clefQuelle": "src/modules/koordination/repository.js:1621"
      },
      "endzustand": "les deux pièces sont sur le rapport, datées et signées chacune par sa main (le second ajout, rejoué sur l'état frais, s'ajoute après le premier) ; deux lignes de Verlauf, huit cloches, rien de perdu"
     }
@@ -7564,7 +7564,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -7845,7 +7845,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1584"
+      "clefQuelle": "src/modules/koordination/repository.js:1500"
      },
      {
       "was": "état final",
@@ -7882,7 +7882,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1584"
+      "clefQuelle": "src/modules/koordination/repository.js:1500"
      },
      "endzustand": "bearbeitungsHistorie porte neu→in_bearbeitung puis in_bearbeitung→erledigt (la seconde est rejouée sur l'état frais, son « von » est in_bearbeitung) ; statut final erledigt ; leseHistorie porte les deux lecteurs ; gelesenAm/gelesenVon du premier conservés ; une seule cloche bericht_gelesen"
     }
@@ -8180,7 +8180,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:825"
+      "clefQuelle": "src/modules/koordination/repository.js:806"
      },
      {
       "was": "état final",
@@ -8217,7 +8217,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:825"
+      "clefQuelle": "src/modules/koordination/repository.js:806"
      },
      "endzustand": "les deux messages sont dans le fil dans l'ordre d'écriture (le second, rejoué sur l'état frais, s'ajoute après le premier) ; deux lignes de Verlauf, rien de perdu"
     }
@@ -20448,7 +20448,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:215 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:208 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -20540,7 +20540,7 @@
     "anker": [
      "bericht-leser-anlage-senden"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:506 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageNachreichen : ansicht « koord », chemin « Koordination › Bericht-Leser › Anhang nachreichen »"
    },
    "funktion": [
     "U|bericht-leser|bl-r2"
@@ -29103,7 +29103,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -29187,7 +29187,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -29232,7 +29232,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:1741"
+      "clefQuelle": "src/modules/koordination/repository.js:1657"
      },
      {
       "was": "état final",
@@ -29269,7 +29269,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:1741"
+      "clefQuelle": "src/modules/koordination/repository.js:1657"
      },
      "endzustand": "la pièce est archivée une seule fois, avec la date de la première écriture ; la seconde, rejouée sur l'état frais, retrouve la pièce déjà archivée et rend le rapport sans écrire : une ligne de Verlauf ; le binaire reste au Datencenter"
     }
@@ -29290,7 +29290,7 @@
     "anker": [
      "einsatzleiter-todos-ziele-bericht"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:258 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/todo/components/TodoEcke.jsx:153 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
@@ -29490,7 +29490,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:koordination",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/koordination/repository.js:882"
+      "clefQuelle": "src/modules/koordination/repository.js:863"
      },
      {
       "was": "état final",
@@ -29529,7 +29529,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:koordination",
-      "clefQuelle": "src/modules/koordination/repository.js:882"
+      "clefQuelle": "src/modules/koordination/repository.js:863"
      },
      "endzustand": "la tâche est supprimée une seule fois (motif du premier clic au Verlauf) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus la tâche et est refusée"
     }
