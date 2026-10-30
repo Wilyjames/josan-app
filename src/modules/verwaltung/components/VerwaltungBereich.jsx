@@ -3082,8 +3082,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
         <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
       </div>
     </div>
-  );
-  if (vw.fehler) return <LeseFehlerHinweis fehler onErneut={vw.erneut} text={tt("Die Verwaltung konnte nicht geladen werden — die Listen sind nicht leer, sie wurden nicht gelesen.")} />;   // K1-FEHLERTEXTE-2 (G6)
+  ); if (vw.fehler) return <LeseFehlerHinweis fehler onErneut={vw.erneut} text={tt("Die Verwaltung konnte nicht geladen werden — die Listen sind nicht leer, sie wurden nicht gelesen.")} />;   // K1-FEHLERTEXTE-2 (G6)
 
   // 14.10.2026, ANC3 — LES SIX RACINES D'ÉCRAN DE LA VERWALTUNG, au DISPATCH.
   //  Chaque écran porte le nom de la vue lui-même (décision ④, forme K16), comme

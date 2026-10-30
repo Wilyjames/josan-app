@@ -123,9 +123,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   //  (Ce drapeau est distinct de la prop `geladen` de l'Übersicht, qui garde
   //   l'ÉMISSION des avis — n°316 — et compte cinq sources différentes.)
   // ============================================================
-  const alleGeladen = qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess;
-  // K1-FEHLERTEXTE-2 (G6) : fällt eine der fünf, wartet der Squelette nicht ewig — « Konnte nicht geladen werden » + « Erneut laden ».
-  const hauptGefallen = [qU, qZ, qV, qZa, qR].filter((q) => q.isError);
+  const alleGeladen = qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess; const hauptGefallen = [qU, qZ, qV, qZa, qR].filter((q) => q.isError);   // K1-FEHLERTEXTE-2 (G6) : fällt eine der fünf, wartet der Squelette nicht ewig
 
   // §6 — qui est planifié où : l'Einsatzplanung nourrit le calcul du besoin.
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
@@ -303,10 +301,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
       </div>
 
-      {!alleGeladen && hauptGefallen.length > 0 &&
-        <LeseFehlerHinweis fehler={qU.isError || qZ.isError || qV.isError || qZa.isError || qR.isError}
-          onErneut={() => Promise.all(hauptGefallen.map((q) => q.refetch()))} />}
-      {!alleGeladen && !hauptGefallen.length &&
+      {!alleGeladen && hauptGefallen.length > 0 && <LeseFehlerHinweis fehler={qU.isError || qZ.isError || qV.isError || qZa.isError || qR.isError} onErneut={() => Promise.all(hauptGefallen.map((q) => q.refetch()))} />}{!alleGeladen && !hauptGefallen.length &&
         <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />

@@ -3,7 +3,7 @@
 //  Inoffensif tant qu'aucun composant n'utilise useQuery :
 //  le Provider est monté dans main.jsx, rien d'autre ne change.
 // ============================================================
-import { QueryClient, QueryCache } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
 import { leseFehlerMelden, leseFehlerFrei, leseFehlerAbfrageSetzen, leseFehlerAbfragenVergessen, ABFRAGE_PRAEFIX } from "../lib/leseFehler.js";
 
 // ============================================================
@@ -23,18 +23,21 @@ const kanalName = (query) => {
   return typeof n === "string" && n ? ABFRAGE_PRAEFIX + n : null;
 };
 const gleicheGefallen = (cache, name) => cache.getAll().some((q) => kanalName(q) === name && q.state.status === "error");
-const abfrageCache = new QueryCache({
-  onError: (error, query) => { const n = kanalName(query); if (n) leseFehlerMelden(n, error); },
-  onSuccess: (_data, query) => { const n = kanalName(query); if (n && !gleicheGefallen(abfrageCache, n)) leseFehlerFrei(n); },
-});
-abfrageCache.subscribe((ev) => {
-  if (!ev || ev.type !== "removed") return;
-  const n = kanalName(ev.query);
-  if (n && !gleicheGefallen(abfrageCache, n)) leseFehlerFrei(n);
-});
+// Über die Ereignisse des Caches (kein eigener QueryCache : Bänke, die react-query
+// nachbilden, kennen nur QueryClient). `updated` + `error`/`success` = Ende einer Lesung.
+function kanalAnschliessen(client) {
+  const cache = client && typeof client.getQueryCache === "function" ? client.getQueryCache() : null;
+  if (!cache || typeof cache.subscribe !== "function") return;
+  cache.subscribe((ev) => {
+    const n = ev && kanalName(ev.query);
+    if (!n) return;
+    const art = ev.type === "updated" && ev.action ? ev.action.type : ev.type;
+    if (art === "error") leseFehlerMelden(n, ev.action.error);
+    else if ((art === "success" || art === "removed") && !gleicheGefallen(cache, n)) leseFehlerFrei(n);
+  });
+}
 
 export const queryClient = new QueryClient({
-  queryCache: abfrageCache,
   defaultOptions: {
     queries: {
       // Les invalidations viennent du broadcast ciblé (src/data/broadcast.js),
@@ -101,7 +104,8 @@ export function cacheQuelle(karte, client = queryClient) {
   return true;
 }
 
-// K1-FEHLERTEXTE-2 : « Erneut laden » für `abfrage:<Name>` — die Abfragen dieses Namens neu holen.
+// K1-FEHLERTEXTE-2 : der Kanal hört mit ; « Erneut laden » für `abfrage:<Name>` holt die Abfragen dieses Namens neu.
+kanalAnschliessen(queryClient);
 leseFehlerAbfrageSetzen((namen) => {
   const ziel = new Set(namen);
   return queryClient.refetchQueries({ predicate: (q) => ziel.has(kanalName(q)) });

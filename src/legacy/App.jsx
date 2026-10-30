@@ -32,7 +32,7 @@ import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js";   // 30.10 G7/G6
+import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js"; import { useAbfrageImKanal } from "../lib/leseFehlerHook.js";   // 30.10 G7/G6
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff } from "../lib/dates.js";
@@ -4380,7 +4380,7 @@ function Dispo(props){
   //  aurait peint un menu calme sur une lecture qui n'a pas eu lieu, et
   //  c'est exactement le n°450.
   // ============================================================
-  const dokBadgeQ=useQuery({meta:{lesefehler:"Dokument-Zähler"},queryKey:["dokumente","zaehler","offenePflicht"],queryFn:()=>dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht",(d)=>offenePflicht(d).length>0)});   // W2 P05 (26.10.2026) : un NOMBRE, retenu par empreinte du catalogue (ablage.js) — plus les 604 fiches à chaque invalidation
+  const dokBadgeQ=useQuery({queryKey:["dokumente","zaehler","offenePflicht"],queryFn:()=>dokumentAblage[DOKUMENTE_ZAEHLEN]("offenePflicht",(d)=>offenePflicht(d).length>0)});useAbfrageImKanal(dokBadgeQ,"Dokument-Zähler");   // W2 P05 (26.10.2026) : un NOMBRE, retenu par empreinte du catalogue (ablage.js) — plus les 604 fiches à chaque invalidation
   const dokOffen=dokBadgeQ.data===undefined?undefined
     :dokBadgeQ.data;
   const kundenOffen=(()=>{
@@ -19582,9 +19582,9 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // `undefined` = PAS ENCORE LU ; `[]` = lu et vide. La distinction voyage
   // jusqu'à la Mappe : un « aucun document » affiché sur une lecture qui n'a pas
   // eu lieu est un inconnu montré comme un fait (n°450).
-  const[maDokId,setMaDokId]=useState(null);const maPlanSig=useMemo(()=>maPlanSignatur(data,{name,maId:maByName(data.stammdaten,name)?.id}),[data,name]);const maDokQ=useQuery({meta:{lesefehler:"Meine Dokumente"},queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig],queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id}}),frisch:m.maKatalogFrisch()}))});const maDokFehlt=!!(maDokId&&Array.isArray(maDokQ.data?.liste)&&!maDokQ.data.liste.some((d)=>d&&d.id===maDokId));const maDokExtraQ=useQuery({meta:{lesefehler:"Meine Dokumente"},queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig,"auch",maDokId],enabled:maDokFehlt,queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id},auch:[maDokId]}),frisch:m.maKatalogFrisch()}))});const maDokDaten=(maDokFehlt&&maDokExtraQ.data)||maDokQ.data;   // R3.4 perf boot : seulement SES chaînes (maKatalog.js, 20261029160620), plus la fiche ouverte par un lien
+  const[maDokId,setMaDokId]=useState(null);const maPlanSig=useMemo(()=>maPlanSignatur(data,{name,maId:maByName(data.stammdaten,name)?.id}),[data,name]);const maDokQ=useQuery({queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig],queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id}}),frisch:m.maKatalogFrisch()}))});useAbfrageImKanal(maDokQ,"Meine Dokumente");const maDokFehlt=!!(maDokId&&Array.isArray(maDokQ.data?.liste)&&!maDokQ.data.liste.some((d)=>d&&d.id===maDokId));const maDokExtraQ=useQuery({meta:{lesefehler:"Meine Dokumente"},queryKey:[...DOKUMENTE_QK,"ma",name,maPlanSig,"auch",maDokId],enabled:maDokFehlt,queryFn:()=>import("../lib/dokument/maKatalog.js").then(async(m)=>({liste:await m.maDokumenteLesen({data,person:{name,maId:maByName(data.stammdaten,name)?.id},auch:[maDokId]}),frisch:m.maKatalogFrisch()}))});const maDokDaten=(maDokFehlt&&maDokExtraQ.data)||(maDokQ.isError&&maDokQ.data===undefined?{liste:null,frisch:false}:maDokQ.data);   // R3.4 perf boot : seulement SES chaînes (maKatalog.js, 20261029160620), plus la fiche ouverte par un lien
   // L6 (01.10.2026) : la Mappe du jour vient de la lecture fraiche, sinon de la copie de l appareil, et le dit.
-  const maAnzeige=anzeigeDokumente({live:maDokDaten?maDokDaten.liste:(maDokQ.isError?null:undefined),frisch:maDokDaten?maDokDaten.frisch:frischGelesen(DOKUMENTE_KEY),konto:kontoAktuell(),jetzt:new Date()});   // K1-FEHLERTEXTE-2 (G6) : gefallen → die Gerätekopie oder « keine », nie ewig « lädt »
+  const maAnzeige=anzeigeDokumente({live:maDokDaten?maDokDaten.liste:undefined,frisch:maDokDaten?maDokDaten.frisch:frischGelesen(DOKUMENTE_KEY),konto:kontoAktuell(),jetzt:new Date()});   // K1-FEHLERTEXTE-2 (G6) : gefallen → die Gerätekopie oder « keine », nie ewig « lädt »
   const maDokumente=maAnzeige.dokumente;
   // QUI SIGNE : le nom du compte, son dossier et son profil. Jamais un
   // libellé de rôle — un rôle ne signe pas (Wortlaut 260).

@@ -4,8 +4,9 @@
 //   ① Statisch : jede `useQuery` in `src/` behandelt `isError` — ihr Fehler
 //     wird angezeigt (`X.isError` / `X.error`, z. B. `<Empty fehler>` mit
 //     « Erneut laden » oder `fehler`/`erneut` eines Hooks), sie meldet sich in
-//     den Lesefehler-Kanal (`meta: { lesefehler: "<Name>" }`, Band « Quelle
-//     fehlt ») oder sie steht begründet in AUSNAHMEN.
+//     den Lesefehler-Kanal (`meta: { lesefehler: "<Name>" }` oder
+//     `useAbfrageImKanal(X, "<Name>")`, Band « Quelle fehlt ») oder sie steht
+//     begründet in AUSNAHMEN.
 //   ② Der Kanal : eine gefallene `meta.lesefehler`-Abfrage steht im
 //     Lesefehler-Stand (`abfrage:<Name>`) und im Band ; eine gelungene Lesung
 //     löscht sie ; « Erneut laden » holt die Abfrage neu, ohne einen
@@ -71,7 +72,9 @@ export function abfragenZaehlen(root = SRC) {
         const h = [...t.slice(0, m.index).matchAll(/(?:function\s+(use\w+)|(?:const|let)\s+(use\w+)\s*=)/g)].pop();
         name = h ? h[1] || h[2] : null;
       }
-      const kanal = /\bmeta\s*:\s*\{[^}]*\blesefehler\s*:/.test(aufruf);
+      // Kanal : `meta.lesefehler` in den Optionen, oder `useAbfrageImKanal(X, "<Name>")` (Optionen von Bänken wörtlich festgehalten).
+      const kanal = /\bmeta\s*:\s*\{[^}]*\blesefehler\s*:/.test(aufruf)
+        || (art === "var" && new RegExp("\\buseAbfrageImKanal\\(\\s*" + name + "\\s*,").test(bereich(t, m.index)));
       let ok = kanal, wie = kanal ? "kanal" : null;
       if (!ok && art === "var" && behandelt(bereich(t, m.index), name)) { ok = true; wie = "angezeigt"; }
       if (!ok && art === "zerlegt" && /\b(isError|error)\b/.test(name)) { ok = true; wie = "angezeigt"; }
@@ -108,7 +111,11 @@ describe("K1-2 ① jede useQuery behandelt isError", () => {
   });
   it("jeder Kanalname ist ein deutscher Klartext, kein Schlüssel", () => {
     const namen = [];
-    for (const f of dateien(SRC)) for (const m of readFileSync(f, "utf8").matchAll(/\bmeta\s*:\s*\{[^}]*\blesefehler\s*:\s*(["'`])([^"'`]*)\1/g)) namen.push(m[2]);
+    for (const f of dateien(SRC)) {
+      const t = readFileSync(f, "utf8");
+      for (const m of t.matchAll(/\bmeta\s*:\s*\{[^}]*\blesefehler\s*:\s*(["'`])([^"'`]*)\1/g)) namen.push(m[2]);
+      for (const m of t.matchAll(/\buseAbfrageImKanal\(\s*\w+\s*,\s*(["'`])([^"'`]*)\1/g)) namen.push(m[2]);
+    }
     expect(namen.length).toBeGreaterThan(0);
     for (const n of namen) { expect(n).toMatch(/^[A-ZÄÖÜ]/); expect(n).not.toMatch(/[:_]|^state|^app/); }
   });

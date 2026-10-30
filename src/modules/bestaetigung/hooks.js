@@ -72,7 +72,7 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     [week, q.data]
   );
 
-  return useMemo(() => {
+  const basis = useMemo(() => {
     const refresh = () =>
       queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] });
 
@@ -116,7 +116,7 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     };
 
     return {
-      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
+      laedt: q.isLoading,
       statusMap,
       conf2: daten.conf2,
       statusVon: (e) => statusMap.get(e.id) || { st: "offen" },
@@ -139,7 +139,7 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     // tag + statusMap résument week/données ; onLegacy est stable côté appelant.
     // `minute` (S096-7) : `faellige` et `nichtBestaetigbar` lisent l'heure.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, statusMap, q.isLoading, q.isError, q.refetch, name, minute]);
+  }, [tag, statusMap, q.isLoading, name, minute]); return useMemo(() => ({ ...basis, fehler: !!q.isError, erneut: q.refetch }), [basis, q.isError, q.refetch]);   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
 }
 
 // ============================================================
