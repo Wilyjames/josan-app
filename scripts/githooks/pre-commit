@@ -211,4 +211,19 @@ if [ -n "$SEINE" ]; then
   echo "$SEINE" | sed 's/^/         /' >&2
 fi
 
+# ============================================================
+#  30.10.2026 · Audit 19-H1 (W1-a Datenschutz) — KEINE PROD-SICHERUNG INS REPO.
+#  `.gitignore` hält neue Sicherungen draußen ; diese Wache fängt das
+#  `git add -f` und Sicherungen unter fremdem Namen (Inhalt welt=prod).
+#  Sie blockiert NUR bei einem echten Fund ; fehlt node, warnt sie.
+# ============================================================
+if command -v node >/dev/null 2>&1; then
+  TOP=$(git rev-parse --show-toplevel 2>/dev/null)
+  if [ -n "$TOP" ] && [ -f "$TOP/scripts/datenschutz/prod-sicherungen.mjs" ]; then
+    (cd "$TOP" && node scripts/datenschutz/prod-sicherungen.mjs --index) || exit 1
+  fi
+else
+  echo "prod-sicherungen : node absent du PATH — garde INACTIF sur ce commit." >&2
+fi
+
 exit 0

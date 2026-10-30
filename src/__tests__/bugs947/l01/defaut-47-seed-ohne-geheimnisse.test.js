@@ -21,7 +21,6 @@
 //  inadvertance serait prise sur le fait.
 // ============================================================
 import { describe, expect, it } from "vitest";
-import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import { readFileSync } from "node:fs";
 import { seedStammdaten, SEED_VERBOTEN, SEED_VERBOTEN_MA, SEED_MITARBEITER_FELDER } from "../../../lib/bugs947/seedAusgabe.js";
 import { ROLLEN_DEF } from "../../../lib/roles.js";
@@ -151,14 +150,15 @@ describe("defaut 47 · ce qui part encore, pour que le plan se lise", () => {
 describe("defaut 47 · l'ecran passe bien par la liste blanche", () => {
   it("l'ancien etalement de stammdaten a disparu d'exportSeedApp", () => {
     expect(APP).not.toContain('stammdaten:{...data.stammdaten,dispoPin:"x"+Math.random().toString(36).slice(2,10),rollen:{...ROLLEN_DEF}},');
-    expect(APP).toContain('stammdaten:seedStammdaten(data.stammdaten,{rollen:ROLLEN_DEF}),');
+    // 30.10.2026 · Audit 19-M1 : exportSeedApp ist entfernt, es gibt keinen Seed-Export mehr.
+    expect(APP).not.toContain('stammdaten:seedStammdaten(');
     expect(APP).not.toContain('dispoPin:"x"+Math.random()');
   });
 
-  it("le fichier reste bien celui qu'on remet aux employes", () => {
-    const i = APP.indexOf("function exportSeedApp(data,hinweise,toast){");
-    expect(i).toBeGreaterThan(-1);
-    expect(koerperAb(APP, i)).toContain("App-Datei mit eingebetteten Daten erzeugt — an die Mitarbeiter weitergeben");
+  // 30.10.2026 · Audit 19-M1 (W1-a) : die App-Datei für Mitarbeiter ist entfernt.
+  it("es gibt keine App-Datei mehr, die man den Mitarbeitern weitergibt", () => {
+    expect(APP.indexOf("function exportSeedApp(")).toBe(-1);
+    expect(APP).not.toContain("App-Datei mit eingebetteten Daten erzeugt — an die Mitarbeiter weitergeben");
   });
 });
 
