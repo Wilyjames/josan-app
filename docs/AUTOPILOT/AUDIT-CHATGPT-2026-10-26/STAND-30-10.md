@@ -36,7 +36,7 @@ Bänke des vitest-Laufs: `ext33-a04-backend-wechsel`, `ext33-s02-lesen-schreibt-
 | ID | Kern | Status r363 | Beleg | was fehlt |
 |---|---|---|---|---|
 | A01 | interne SQL-Helfer für `authenticated` ausführbar | **erledigt** | Migr. `20261026100000_a01_*` · test:db „A01 — helpers internes fermés“ (agg_ma_stunden_delta, agg_kosten_baustelle_delta, zuweisung_antwort_anwenden, log_event, partitionen … refusé) | — (36 RLS-Prädikate/RPCs bewusst offen, Inventar EXT-33) |
-| A02 | konfig/backfill prüfen `aktiv` nicht | **erledigt** (Code) | `supabase/functions/konfig/index.ts:41-42`, `backfill/index.ts:103-104` (`aktiv = false` verliert die Hand) · `d26c57a48` | Edge-Deploy-Stand auf Prod nicht gelesen |
+| A02 | konfig/backfill prüfen `aktiv` nicht | **erledigt** (Code) | Wache `supabase/functions/konfig/index.ts:47`, `backfill/index.ts:109` (`prof?.aktiv !== false`; Lesung `:42` / `:104`) · `d26c57a48` | Edge-Deploy-Stand auf Prod nicht gelesen |
 | A03 | Mehrrollen-Vertrag uneinheitlich | **erledigt** | Migr. `20261026200600_a03_*` · test:db „A03 — rôles additionnés“ | — |
 | A04 | QueryClient nicht nach Identität getrennt | **erledigt** | `src/data/queryClient.js:63` `cacheQuelle` + `cacheIdentitaet`, `src/AuthGate.jsx:10` · Bank `ext33-a04-backend-wechsel` | — |
 | P01 | planFolger liest `state:dokumente` je Aufruf (P×B) | **erledigt** | `af9fd08f6`, `698f84af8`, r363 `2c1680ab3` (planfolger-laden-keine-version) · Bank `r35-planfolger-auf-koepfen` | — |
@@ -59,7 +59,7 @@ Bänke des vitest-Laufs: `ext33-a04-backend-wechsel`, `ext33-s02-lesen-schreibt-
 | P18 | CSS-String im Eingangs-Bundle | **teilweise** | Build entfernt Kommentare (`scripts/lib/css-kommentare.mjs`); `src/styles.js` = 1 477 779 B · Build `geteilt` 1 165 206 B gz | nicht je Domäne geladen, nicht minifiziert; Abnahme am gemessenen Paket |
 | P19 | i18n-Dictionary 5,6 MB | **erledigt** | WP4 `15552a9bc` (nur Deutsch) | — |
 | P20 | registerNachfuehrung sofort im Bootstrap | **offen** | `src/main.jsx:164` importiert und startet `registerNachfuehrerStarten` beim Start | Produzenten an die Nutzungsorte verlegen, Graph messen |
-| P21 | PlanEdit/Suche rechnen alles neu | **erledigt** | `f4ece9234` | — |
+| P21 | PlanEdit/Suche rechnen alles neu | **erledigt** | `f4ece9234` · Bank `src/lib/__tests__/w2-p17-p21-boot-und-loupe.test.js` | — |
 | S01 | Quellenmatrix je Domäne/Operation | **erledigt** | `23e20cbad`, `02e2fad98` (`src/data/quellenRegister.js`) | — |
 | S02 | Lesen löst Schreiben aus | **erledigt** | `src/data/quellenRegister.js:16,84` `abgleichBeimLesen` · `01715c608` · Bank `ext33-s02-lesen-schreibt-nie` | — |
 | S03 | Timeouts / Schreib-Intention mit Quittung | **teilweise** | AbortSignal im Train · Migr. `20261030400100_ext33_s03_schreib_quittung.sql`, `src/lib/storage.js:2566-2580` · test:db „EXT-33 S03“ · Bank `ext33-s03-schreib-quittung` | Schalter `v2:schreib_quittung` **AUS**; Staging-Test (CORS des Headers, Quittung, Wache, 16 Rollen) + Runbook fehlen |
@@ -85,17 +85,21 @@ Aufwand: S < ½ Tag, M ≈ 1 Tag, L > 1 Tag.
 | S03 | teilweise | hoch | M | K3-GPT-S03 | Schalter `v2:schreib_quittung` auf Staging mit Deploy testen (CORS, Quittung, Wache, 16 Rollen), Runbook mit Rollback; Prod nur mit OK des Inhabers |
 | M04 | teilweise | mittel | M | K3-GPT-M04-D01 | Mess-Skript lesend auf Staging, dann Fixture an Prod-Schemata/Rechte angleichen (db-manifest + Bank) |
 | D01 | teilweise | mittel | M | K3-GPT-M04-D01 | aus 297 FK / doppelten Policies nur das mit EXPLAIN-Gewinn, als neue Migration |
-| P17 | teilweise | hoch | L | K4-GPT-PERF-STAND (Messung) + K4-GPT-PERF-WELLE | 16 Rollen kalt/warm 390 px/Desktop gegen ≤ 3 s / ≤ 5 s (heute `mitarbeiter`/390 5100 ms lokal); Kern je Profil, weniger Wellen |
+| P17 | teilweise | hoch | L | K4-GPT-PERF-STAND (Messung) + K4-GPT-PERF-WELLE | 16 Rollen kalt **und warm**, 390 px/Desktop gegen ≤ 3 s warm / ≤ 5 s kalt; Agenten messen nur lokal und auf Staging, Prod misst der Deploy oder der Inhaber. `PERF-BOOT-MESSUNG.md` misst nur kalt (`mitarbeiter`/390 5100 ms lokal), warm ist ungemessen. Kern je Profil, weniger Wellen |
 | P03 | teilweise | mittel | M | K4-GPT-PERF-WELLE | Rattrapage nach Cursor/Version statt ganzer Köpfe (Köpfe nur als Delta) |
-| P09 | teilweise | mittel | L | K4-GPT-PERF-D2 | Dateien/Dokumente aus Tabelle bzw. Objekt-Storage statt KV; Schalter `read_from.dateien` / `read_from.dokumente` erst nach Staging-Retest |
-| P18 | teilweise | hoch | L | K4-GPT-PERF-BUNDLE | `styles.js` (1,48 MB Quelle) und `geteilt` (1 165 206 B gz) je Domäne/Rolle laden |
-| P20 | offen | mittel | M | K4-GPT-PERF-BUNDLE | `src/main.jsx:164` `registerNachfuehrung` aus dem Start an die Nutzungsorte |
+| P09 | teilweise | mittel | L | neu (eigener Lauf; nicht PERF-D2, die bleibt bei `state:dokumente`) | Binärdateien `file:` (22 Schlüssel, 8,87 MB) in den Objekt-Storage migrieren, mit Parität, Sicherung und Rückweg; Schalter `read_from.dateien` erst nach Staging-Retest |
+| P18 | teilweise | hoch | L | K4-GPT-PERF-BUNDLE | Palette/Tokens von der Feuille trennen, CSS minifizieren, `styles.js` (1,48 MB Quelle) und `geteilt` (1 165 206 B gz) je Domäne/Rolle laden; Sichtprüfung |
+| P20 | offen | mittel | M | K4-GPT-PERF-BUNDLE | erst messen (Netz und Graph beim Boot, inkl. der 128 direkten App-Imports), dann verlegen: `src/main.jsx:164` startet `registerNachfuehrung` per dynamischem `import()` sofort beim Boot → Start an die Nutzungsorte, leichter Hörer erst nach der Sitzung (aus P02) |
 | O01 | teilweise | niedrig | S | K4-GPT-PERF-BUNDLE | Bank „Build-Assets ≤ `MAX_ASSETS`“ (heute 106/120) vor jedem Split |
 | P06 | teilweise | mittel | S | neu | Staging-Retest `v2:outbox_idb` (Chromium + Telefon), dann Schalter-Entscheid |
 | P10 | teilweise | mittel | S | neu | Staging-Retest `chat:bilanz` = server (16 Rollen), Abweichung Offline-Spiegel entscheiden |
 | P11 | teilweise | mittel | S | neu | mit P10 (gleicher Schalter, tables-Weg EXT-38) |
 | P14 | teilweise | niedrig | M | neu | Notifications-Liste paginiert mit Cursor statt alle Seiten parallel |
 | P15 | teilweise | mittel | M | neu | Prod-Wert `verlaufModus` lesend feststellen; Umzug VERLAUF (dual → tables) abschließen |
+
+Für den Deploy: A02 und E01 sind nur im Code erledigt; der Edge-Deploy von konfig/backfill auf Prod gehört in die Deploy-Auflagen.
+
+Korrektur 30.10 nach den Urteilen K3-PRÜFER-D (#36 6518182322, GRÜN) und K4-PRÜFER-Z2 (#43 6518420296, GRÜN mit Auflagen 1–4): P09-Zuordnung, P20/P17/P18-Restzeilen, P21-Bank, A02-Zeilen, Deploy-Auflage A02/E01. Keine Einstufung geändert.
 
 Nicht geprüft (Grenze dieses Standes): Prod- und Staging-Werte der Schalter, Edge-Deploy-Stand von
 konfig/backfill, Prod-Messung der Ladezeit. Nur lokale Läufe auf `ad11ace5f`.
