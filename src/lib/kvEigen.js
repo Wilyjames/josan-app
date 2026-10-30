@@ -40,6 +40,8 @@ export const eigenSchluessel = (key) => { const g = grund(key);
   return EIGEN_SCHLUESSEL.some((k) => (k.endsWith("*") ? g.startsWith(k.slice(0, -1)) : g === k)); };
 
 const OHNE_RPC = (error, status) => !!error && (error.code === "PGRST202" || error.code === "42883" || status === 404);
+/** Das Bündel war dem Server zu schwer (statement timeout, 5xx) : stückeln statt aufgeben. */
+const ZU_SCHWER = (error, status) => !!error && (error.code === "57014" || [500, 502, 503, 504].includes(Number(status != null ? status : error.status)));
 
 /** La mémoire « lu en part » d'un magasin : `merken`, `hat`, `vergessen`. */
 export function eigenGedaechtnis() {
@@ -86,11 +88,23 @@ export async function eigenVieleLesen(client, keys, { abbruch = (q) => q, mitSta
   const teile = [];
   for (let i = 0; i < liste.length; i += EIGEN_VIELE_MAX) teile.push(liste.slice(i, i + EIGEN_VIELE_MAX));
   const rest = [];
-  await Promise.all(teile.map(async (teil) => {
+  // K1-FEHLER-EIGEN-VIELE (30.10.2026) : ein Bündel, das am Server scheitert (statement timeout 57014 / 5xx),
+  // wird halbiert und erneut gelesen, zuletzt einzeln (je Schlüssel ein eigenes Budget) — nichts fällt weg ;
+  // erst ein Fehler des Einzelaufrufs kommt beim Aufrufer an. Andere Fehler wie bisher.
+  const lesen = async (teil) => {
+    if (vieleFehlt) { rest.push(...teil); return; }
     const { data, error, status } = await abbruch(client.rpc("app_state_eigen_viele_lesen", { p_keys: teil }));
-    if (error) { if (OHNE_RPC(error, status)) { vieleFehlt = true; rest.push(...teil); return; } throw mitStatus(error, status); }
+    if (error) {
+      if (OHNE_RPC(error, status)) { vieleFehlt = true; rest.push(...teil); return; }
+      if (!ZU_SCHWER(error, status)) throw mitStatus(error, status);
+      if (teil.length === 1) { aus[teil[0]] = await einzeln(teil[0]); return; }
+      const h = Math.ceil(teil.length / 2);
+      await lesen(teil.slice(0, h)); await lesen(teil.slice(h));
+      return;
+    }
     for (const k of teil) aus[k] = teilAusAntwort(k, data && typeof data === "object" ? data[k] : null);
-  }));
+  };
+  await Promise.all(teile.map(lesen));
   if (rest.length) await alleEinzeln(rest);
   return aus;
 }

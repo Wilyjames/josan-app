@@ -2539,6 +2539,9 @@
     ],
     "20261031099500": [
       "koerper:app_state_ma_dokumente(p_alt jsonb, p_neu jsonb, p_id text, p_name text)"
+    ],
+    "20261031144500": [
+      "koerper:app_state_ma_wochen_zellen(p_praefix text, p_tags text[], p_id text, p_name text)"
     ]
   }
 }
