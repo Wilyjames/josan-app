@@ -163,27 +163,44 @@ describe("LAUF 4 · gardien ② · la famille des textes figés (avis + titre de
 
   let titreAvisNeu, titreFil;
 
-  it("colonne JUSTE : la Zuweisung écrit l'avis « Neue Schicht am 23.11.2026 » et le titre du fil", async () => {
+  // ============================================================
+  //  QCM 30.10.2026 · E2 (Inhaber) — « Cloches « équipe » et « confirmation »
+  //  en double → L'APP SEULE, ET RETIRER LES ANCIENNES CLOCHES DU SERVEUR ».
+  //
+  //  Diese beiden Klauseln prüften, dass der TRIGGER den Avis schreibt. Genau
+  //  den nimmt der Entscheid weg (Migration 20261031123601). Die Klauseln sind
+  //  deshalb auf den neuen Wahrheitsstand gepinnt — und dabei SCHÄRFER
+  //  geworden, nicht schwächer:
+  //   · der Trigger schreibt die Glocke nicht mehr (neu),
+  //   · der Fadentitel, den derselbe Trigger-Block schreibt, bleibt und bleibt
+  //     eingefroren — das war und ist der Gegenstand dieser Wache,
+  //   · die Strecke selbst geht nicht verloren: die App schickt dieselbe
+  //     Glocke (`notifications/ereignisse.js:459`), und zwar HINTER dem Tor
+  //     „Plan an alle senden" (App.jsx:8882, Anordnung des Inhabers vom
+  //     24.10.) — ein Tor, das der Server-Trigger nie kannte.
+  // ============================================================
+  it("E2 · la Zuweisung n'écrit PLUS d'avis côté serveur ; le titre du fil, lui, est écrit et figé", async () => {
     await q("insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2)", [schichtId, maId]);
-    const avis = await eins(
-      "select titel from public.notifications where empfaenger_id = $1 and typ = 'schicht_zuweisung' order by created_at desc limit 1",
+    const avis = await q(
+      "select titel from public.notifications where empfaenger_id = $1 and typ = 'schicht_zuweisung'",
       [profilMa]);
-    titreAvisNeu = avis.titel;
-    expect(titreAvisNeu).toBe("Neue Schicht am 23.11.2026");
+    expect(avis.length, "E2 : le déclencheur ne double plus la cloche de l'app").toBe(0);
+    titreAvisNeu = null;
     const konv = await eins("select titel from public.konversationen where typ = 'schicht' and ref_id = $1", [schichtId]);
     titreFil = konv.titel;
     expect(titreFil).toBe("Gardien2 Baustelle · 23.11.2026");
   });
 
-  it("la colonne se décale d'un jour ; les deux textes DÉJÀ ÉCRITS restent FIGÉS, inchangés", async () => {
+  it("la colonne se décale d'un jour ; le texte DÉJÀ ÉCRIT reste FIGÉ, inchangé", async () => {
     await decaleDeUnJour(schichtId);
     expect((await eins("select datum::text as d from public.schichten where id = $1", [schichtId])).d).toBe("2026-11-22");
-    const avis = await eins(
-      "select titel from public.notifications where empfaenger_id = $1 and typ = 'schicht_zuweisung' order by created_at desc limit 1",
-      [profilMa]);
-    expect(avis.titel, "l'avis déjà envoyé ne se réécrit pas").toBe(titreAvisNeu);
     const konv = await eins("select titel from public.konversationen where typ = 'schicht' and ref_id = $1", [schichtId]);
     expect(konv.titel, "le titre du fil est figé à sa création").toBe(titreFil);
+    // et l'avis ne REVIENT pas non plus par la bande : aucune ligne, avant comme après.
+    const avis = await q(
+      "select titel from public.notifications where empfaenger_id = $1 and typ = 'schicht_zuweisung'",
+      [profilMa]);
+    expect(avis.length).toBe(0);
   });
 
   it("colonne DÉCALÉE : l'annulation écrit « Die Schicht am 22.11.2026 findet nicht statt », la date fausse, pour toujours", async () => {

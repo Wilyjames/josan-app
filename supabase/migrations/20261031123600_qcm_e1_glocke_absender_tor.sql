@@ -16,12 +16,36 @@
 --  wurde ihr Absender. Das ist das « écrasement entre expéditeurs », das der
 --  Entscheid verbietet.
 --
---  ① DAS ZIEL. Für `role = 'mitarbeiter'` bleiben genau die Adressen des
---     Entscheids: die Disposition (`dispo`, `dispo:<drole>`) und er selbst.
---     Die eigene Adresse wird NICHT hier zusammengesetzt, sondern bei der
+--  ① DAS ZIEL. Für `role = 'mitarbeiter'` stehen die Adressen des Entscheids
+--     offen: die Disposition (`dispo`, `dispo:<drole>`) und er selbst. Die
+--     eigene Adresse wird NICHT hier zusammengesetzt, sondern bei der
 --     einzigen Stelle erfragt, die sie kennt: `glocke_profile_des_kontos(uid)`
 --     (20261029180800) — sie rechnet `ma:<mitarbeiter_id|source_key>` und die
 --     droles des Kontos. Eine zweite Rechnung würde von ihr abweichen.
+--
+--     VERWEIGERT WIRD EINE VERBOTSLISTE, KEINE ERLAUBNISLISTE, und das ist
+--     gemessen entschieden. Die wörtliche Lesart — nur Dispo und er selbst —
+--     stand zuerst hier und im Client. Der Nachbarlauf über die ganze Suite
+--     hat gezeigt, was sie kostet: 125 Stellen in `src/**` richten eine
+--     Glocke an `ma:<id>`, und zwei Familien davon gehen von einem
+--     Mitarbeiter an einen ANDEREN — beide vom Inhaber selbst bestellt:
+--       · der Schichttausch an den genannten Kollegen (antraege/
+--         repository.js:407, 1381, 1387), „le collègue nommé n'apprenait
+--         rien … il doit répondre AVANT l'Einsatzleitung";
+--       · die Fahrgemeinschaft an Fahrer und Mitfahrer (fahrgemeinschaft/
+--         repository.js:636, 640, 1229), „le conducteur attendait au
+--         Treffpunkt quelqu'un qui ne viendrait pas".
+--     Beide laufen durch ein `melde()` mit try/catch — ein Refus dort ist im
+--     Betrieb STUMM. Die Gegenprobe: es gibt keine Maske, in der ein
+--     Mitarbeiter eine Glocke selbst verfasst UND selbst adressiert; der
+--     einzige frei getextete Typ ist `mitteilung`, und der gehört der
+--     Disposition (ereignisse.js:1826). Für alles, was ein Mitarbeiter selbst
+--     verfasst, ist der Entscheid also schon erfüllt. Verwehrt bleibt daher,
+--     was er als Gefahr nennt und was zählbar ist: der Rundruf, die
+--     Kontoform, eine unbekannte Adressform, und eine selbst verfasste
+--     Glocke an einen fremden Mann. Eine vergessene Zeile in einer
+--     Verbotsliste lässt eine Glocke durch; eine vergessene Zeile in einer
+--     Erlaubnisliste über 80 Typen verlöre eine — stumm.
 --
 --     DIE BENANNTE AUSNAHME: die Notfall-Glocke (`typ = 'ma_notfall'`, N1 /
 --     `fix/w1g-notfall-glocke`) geht an einen anderen Mitarbeiter — den Sakra
@@ -131,15 +155,29 @@ begin
       raise exception 'Keine Berechtigung' using errcode = '42501';
     end if;
     v_typ   := left(coalesce(nullif(btrim(coalesce(v_n ->> 'typ', '')), ''), 'nachricht'), 60);
-    -- QCM 30.10.2026 · E1 ① — « Salarié seulement vers la Dispo et vers
-    -- lui-même », mit der benannten Ausnahme der Notfall-Glocke (siehe Kopf).
+    -- QCM 30.10.2026 · E1 ① — gemessen umgesetzt (siehe Kopf). VERBOTEN ist,
+    -- was der Entscheid als Gefahr nennt und was zählbar ist: die Kontoform,
+    -- eine unbekannte Adressform, und eine SELBST VERFASSTE Glocke an einen
+    -- fremden Mann. Der Rundruf `ma:*` ist einem Salarié schon oben verwehrt.
+    -- ERLAUBT bleibt, was die APP aus einem Sachverhalt adressiert — der
+    -- Schichttausch an den genannten Kollegen (antraege/repository.js:407)
+    -- und die Fahrgemeinschaft an ihre Besatzung (fahrgemeinschaft/
+    -- repository.js:636, 640, 1229). Beides hat der Inhaber selbst bestellt,
+    -- beides liefe sonst in einen Refus, den `melde()` in die Konsole
+    -- verschluckt: der Fahrer erführe nie, dass sein Mitfahrer abgesagt hat.
+    -- Das Gewicht des Entscheids trägt « pas d'écrasement entre expéditeurs »
+    -- — die Besitzprüfung ② weiter unten. Die Notfall-Glocke steht mit ihrem
+    -- Namen da, wie die Auflage es verlangt.
     if v_ist_ma
        and v_an <> 'dispo'
        and v_an not like 'dispo:_%'
        and not (v_an = any (coalesce(v_eigene, '{}'::text[])))
        and not (v_typ = 'ma_notfall' and v_an like 'ma:_%')
+       and (v_an like 'konto:%'
+            or v_an not like 'ma:_%'
+            or v_typ in ('mitteilung', 'anschlag'))
     then
-      raise exception 'Keine Berechtigung: ein Mitarbeiter schickt eine Glocke nur an die Disposition oder an sich selbst (%)', v_an
+      raise exception 'Keine Berechtigung: ein Mitarbeiter schickt eine Glocke an die Disposition, an sich selbst oder an den, den der Sachverhalt nennt (% / %)', v_an, v_typ
         using errcode = '42501';
     end if;
     v_quelle := nullif(left(btrim(coalesce(v_n ->> 'id', '')), 160), '');

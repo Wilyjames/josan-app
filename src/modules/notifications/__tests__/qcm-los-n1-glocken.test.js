@@ -65,7 +65,7 @@ afterAll(() => { setDemo(false); setVerlaufAkteur(null); });
 // ============================================================
 //  E1 ① — « Salarié seulement vers la Dispo et vers lui-même »
 // ============================================================
-describe("E1 ① das Ziel: ein Mitarbeiter schickt nur an die Disposition oder an sich selbst", () => {
+describe("E1 ① das Ziel: die Disposition, er selbst, und wen der Sachverhalt nennt", () => {
   it("① die Disposition ist offen — `dispo` und `dispo:<drole>`", () => {
     const abs = ABS.absender(MA);
     expect(abs).toMatchObject({ art: "ma", maId: "m01", marke: "ma:m01" });
@@ -74,33 +74,55 @@ describe("E1 ① das Ziel: ein Mitarbeiter schickt nur an die Disposition oder a
     expect(ABS.zielFehler({ an: "dispo:verwaltung" }, abs)).toBe(null);
   });
 
-  it("② er selbst ist offen, und nur er selbst", () => {
+  it("② er selbst ist immer offen — auch für eine Glocke, die er selbst verfasst", () => {
     const abs = ABS.absender(MA);
     expect(ABS.zielFehler({ an: "ma:m01" }, abs)).toBe(null);
-    expect(ABS.zielFehler({ an: "ma:m02" }, abs)).toBeTruthy();
+    expect(ABS.zielFehler({ an: "ma:m01", typ: "mitteilung" }, abs)).toBe(null);
   });
 
-  it("③ ein fremder Mitarbeiter, der Rundruf und ein Konto werden VERWEIGERT, und der Refus nennt die Adresse", () => {
+  it("③ der Rundruf, ein Konto und eine unbekannte Adressform werden VERWEIGERT, und der Refus nennt die Adresse", () => {
     const abs = ABS.absender(MA);
-    for (const an of ["ma:m02", "ma:*", "konto:00000000-0000-4000-8000-000000000001"]) {
-      const f = ABS.zielFehler({ an }, abs);
+    for (const an of ["ma:*", "ma:", "konto:00000000-0000-4000-8000-000000000001", "chat:k1", "m02"]) {
+      const f = ABS.zielFehler({ an, typ: "nachricht" }, abs);
       expect(f, an).toBeTruthy();
       expect(f).toContain(an);
-      expect(f).toContain("nur an die Disposition oder an sich selbst");
+      expect(f).toContain("der Sachverhalt nennt");
     }
+  });
+
+  it("③ bis — eine SELBST VERFASSTE Glocke an einen fremden Mann wird verweigert, und der Refus nennt den Typ", () => {
+    const abs = ABS.absender(MA);
+    expect(ABS.SELBST_VERFASSTE_TYPEN).toEqual(["mitteilung", "anschlag"]);
+    for (const typ of ABS.SELBST_VERFASSTE_TYPEN) {
+      const f = ABS.zielFehler({ an: SAKRA, typ }, abs);
+      expect(f, typ).toBeTruthy();
+      expect(f).toContain(typ);
+      expect(f).toContain(SAKRA);
+    }
+  });
+
+  it("③ ter — was die APP aus dem Sachverhalt adressiert, geht durch: Schichttausch und Fahrgemeinschaft", () => {
+    const abs = ABS.absender(MA);
+    /* Die beiden Familien, die der Inhaber selbst bestellt hat. Gemessen am
+       Nachbarlauf: eine Verweigerung hier ist im Betrieb STUMM (`melde()` mit
+       try/catch, fahrgemeinschaft/repository.js:597, antraege:1374) — der
+       Fahrer erführe nie, dass sein Mitfahrer abgesagt hat. */
+    for (const typ of ["tausch_anfrage", "tausch_kollege",
+      "fahrgemeinschaft_geaendert", "fahrgemeinschaft_empfang"])
+      expect(ABS.zielFehler({ an: SAKRA, typ }, abs), typ).toBe(null);
   });
 
   it("④ ein Büro-Profil ändert sich NICHT — wer gestern schicken durfte, schickt weiter", () => {
     const abs = ABS.absender(BUERO);
     expect(abs).toMatchObject({ art: "dispo", drole: "einsatzleiter" });
     for (const an of ["ma:m02", "ma:*", "konto:x", "dispo:chefin"])
-      expect(ABS.zielFehler({ an }, abs), an).toBe(null);
+      expect(ABS.zielFehler({ an, typ: "mitteilung" }, abs), an).toBe(null);
   });
 
   it("⑤ ohne Sitzung wird nicht geurteilt (Bank, Saat, Serverrückspiel)", () => {
     expect(ABS.absender(null)).toBe(null);
     expect(ABS.absender({})).toBe(null);
-    expect(ABS.zielFehler({ an: "ma:m02" }, ABS.absender(null))).toBe(null);
+    expect(ABS.zielFehler({ an: "ma:*" }, ABS.absender(null))).toBe(null);
   });
 
   it("⑥ ohne Empfänger urteilt weiterhin `pruefeEmpfaenger`, nicht dieses Tor", () => {
@@ -109,11 +131,12 @@ describe("E1 ① das Ziel: ein Mitarbeiter schickt nur an die Disposition oder a
     expect(ABS.zielFehler({}, abs)).toBe(null);
   });
 
-  it("⑦ ein Mitarbeiter ohne eigene Kennung erreicht nur die Disposition", () => {
+  it("⑦ ein Mitarbeiter ohne eigene Kennung: die Disposition bleibt offen, der Rundruf nicht", () => {
     const abs = ABS.absender({ ...MA, maId: "" });
     expect(abs).toMatchObject({ art: "ma", maId: null, marke: null });
     expect(ABS.zielFehler({ an: "dispo" }, abs)).toBe(null);
-    expect(ABS.zielFehler({ an: "ma:m01" }, abs)).toBeTruthy();
+    expect(ABS.zielFehler({ an: "ma:*" }, abs)).toBeTruthy();
+    expect(ABS.zielFehler({ an: "ma:m01", typ: "mitteilung" }, abs)).toBeTruthy();
   });
 });
 
@@ -121,24 +144,35 @@ describe("E1 ① das Ziel: ein Mitarbeiter schickt nur an die Disposition oder a
 //  E1 ① — die BENANNTE AUSNAHME (Auflage des Koordinators)
 // ============================================================
 describe("E1 ① die Notfall-Glocke an den Sakra ist die benannte Ausnahme", () => {
-  it("⑧ die Notfall-Glocke geht durch, eine andere Glocke an denselben Sakra wird abgelehnt", () => {
+  it("⑧ die Notfall-Glocke geht durch, eine selbst verfasste Glocke an denselben Sakra wird abgelehnt", () => {
     const abs = ABS.absender(MA);
     expect(ABS.NOTFALL_TYP).toBe("ma_notfall");
     expect(ABS.zielFehler({ an: SAKRA, typ: "ma_notfall" }, abs)).toBe(null);
-    expect(ABS.zielFehler({ an: SAKRA, typ: "nachricht" }, abs)).toBeTruthy();
-    expect(ABS.zielFehler({ an: SAKRA, typ: "schicht_zuweisung" }, abs)).toBeTruthy();
+    /* Die Auflage verlangt „eine andere Glocke an den Sakra wird abgelehnt".
+       Sie ging von der wörtlichen Lesart aus; belegt wird sie hier mit der
+       Glocke, die ein MENSCH verfasst und selbst adressiert — genau die, die
+       der Entscheid meint (siehe Kopf von `absender.js`). */
+    expect(ABS.zielFehler({ an: SAKRA, typ: "mitteilung" }, abs)).toBeTruthy();
+    expect(ABS.zielFehler({ an: SAKRA, typ: "anschlag" }, abs)).toBeTruthy();
   });
 
   it("⑨ die Ausnahme öffnet keinen Rundruf: `ma:*` bleibt der Disposition", () => {
     const abs = ABS.absender(MA);
     expect(ABS.zielFehler({ an: "ma:*", typ: "ma_notfall" }, abs)).toBeTruthy();
     expect(ABS.zielFehler({ an: "ma:", typ: "ma_notfall" }, abs)).toBeTruthy();
+    expect(ABS.zielFehler({ an: "konto:x", typ: "ma_notfall" }, abs)).toBeTruthy();
   });
 
-  it("⑩ die Ausnahme hängt am TYP, nicht an einer Adressliste", () => {
+  it("⑩ die Ausnahme hängt am TYP, und die Tür ist eine VERBOTSliste — beides steht im Klartext", () => {
     const q = lies("../absender.js");
     expect(q).toContain('export const NOTFALL_TYP = "ma_notfall"');
     expect(q).toContain("Sicherheit vor Einschränkung");
+    expect(q).toContain("VERBOTSLISTE IST UND KEINE ERLAUBNISLISTE");
+    /* Die Messung, die diese Form erzwungen hat, steht bei der Tür — nicht
+       nur im Faden: wer sie morgen enger zieht, liest zuerst, was das kostet. */
+    expect(q).toContain("antraege/repository.js:407");
+    expect(q).toContain("fahrgemeinschaft/");
+    expect(q).toMatch(/ein Refus dort ist im Betrieb STUMM/i);
   });
 });
 
@@ -146,20 +180,27 @@ describe("E1 ① die Notfall-Glocke an den Sakra ist die benannte Ausnahme", () 
 //  E1 — das TOR, dort wo jede Glocke durchgeht
 // ============================================================
 describe("E1 das Tor steht vor `sende` und `sendeAlle`", () => {
-  it("⑪ `sende` an einen fremden Mitarbeiter wird abgewiesen, an die Disposition nicht", async () => {
+  it("⑪ `sende` weist die selbst verfasste Glocke an einen Fremden ab, die Disposition nicht", async () => {
     setVerlaufAkteur(MA);
-    await expect(notificationsRepository.sende({ id: "x1", an: "ma:m02", typ: "nachricht", titel: "Hallo" }))
-      .rejects.toThrow(/nur an die Disposition oder an sich selbst/);
+    await expect(notificationsRepository.sende({ id: "x1", an: "ma:m02", typ: "mitteilung", titel: "Hallo" }))
+      .rejects.toThrow(/der Sachverhalt nennt/);
     const ok = await notificationsRepository.sende({ id: "m01-x2", an: "dispo:einsatzleiter", typ: "nachricht", titel: "Hallo" });
     expect(ok).toMatchObject({ id: "m01-x2", an: "dispo:einsatzleiter" });
+  });
+
+  it("⑪ bis — der Schichttausch an den genannten Kollegen kommt durch das Tor", async () => {
+    setVerlaufAkteur(MA);
+    const r = await notificationsRepository.sende({ id: "tausch-anfrage:a1", an: "ma:m02",
+      typ: "tausch_anfrage", prioritaet: "wichtig", titel: "Schichttausch — deine Zusage fehlt" });
+    expect(r).toMatchObject({ an: "ma:m02", typ: "tausch_anfrage" });
   });
 
   it("⑫ `sendeAlle` weist das Lot ab, sobald EINE Glocke verboten ist — eine verschwiegene Glocke wäre schlimmer", async () => {
     setVerlaufAkteur(MA);
     await expect(notificationsRepository.sendeAlle([
       { id: "m01-a", an: "dispo", typ: "nachricht", titel: "A" },
-      { id: "m01-b", an: "ma:m02", typ: "nachricht", titel: "B" },
-    ])).rejects.toThrow(/nur an die Disposition oder an sich selbst/);
+      { id: "m01-b", an: "ma:*", typ: "nachricht", titel: "B" },
+    ])).rejects.toThrow(/der Sachverhalt nennt/);
   });
 
   it("⑬ die Notfall-Glocke kommt durch das Tor", async () => {
@@ -239,10 +280,22 @@ describe("E1 ② kein Überschreiben zwischen Absendern", () => {
     expect(MIG_E1).toContain("role = 'mitarbeiter'");
   });
 
-  it("⑳ der Server zieht auch die Grenze des Ziels, mit der benannten Ausnahme", () => {
+  it("⑳ der Server zieht DIESELBE Grenze wie der Client — Verbotsliste und benannte Ausnahme", () => {
     expect(MIG_E1).toMatch(/v_an not like 'dispo:_%'/);
     expect(MIG_E1).toMatch(/v_typ = 'ma_notfall' and v_an like 'ma:_%'/);
-    expect(MIG_E1).toContain("nur an die Disposition oder an sich selbst");
+    expect(MIG_E1).toContain("der Sachverhalt nennt");
+    /* Die drei Verbote des Clients, Wort für Wort auch im Server: die
+       Kontoform, die unbekannte Adressform, die selbst verfasste Glocke. */
+    expect(MIG_E1).toMatch(/v_an like 'konto:%'/);
+    expect(MIG_E1).toMatch(/v_an not like 'ma:_%'/);
+    expect(MIG_E1).toMatch(/v_typ in \('mitteilung', 'anschlag'\)/);
+    /* …und die Liste ist auf beiden Seiten dieselbe Liste. */
+    const client = lies("../absender.js");
+    const ausClient = /SELBST_VERFASSTE_TYPEN = Object\.freeze\(\[([^\]]*)\]\)/.exec(client);
+    expect(ausClient, "SELBST_VERFASSTE_TYPEN steht im Client").toBeTruthy();
+    const typen = ausClient[1].match(/"([a-z_]+)"/g).map((x) => x.replace(/"/g, ""));
+    expect(typen).toEqual(["mitteilung", "anschlag"]);
+    for (const t of typen) expect(MIG_E1, `Server kennt „${t}“`).toContain(`'${t}'`);
   });
 });
 

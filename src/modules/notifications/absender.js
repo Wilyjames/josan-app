@@ -76,18 +76,77 @@ export function absender(akteur = verlaufAkteur()) {
   return { art: "ma", drole, maId: maId || null, marke: maId ? MA_PRAEFIX + maId : null };
 }
 
-export const E1_ZIEL_REFUS = "Ein Mitarbeiter schickt eine Glocke nur an die Disposition oder an sich selbst";
+export const E1_ZIEL_REFUS = "Ein Mitarbeiter schickt eine Glocke an die Disposition, an sich selbst oder an den, den der Sachverhalt nennt";
+
+/** Die Form, in der ein Konto unmittelbar adressiert wird. */
+export const KONTO_PRAEFIX = "konto:";
+/** Der Rundruf an alle Mitarbeiter. */
+export const MA_RUNDRUF = MA_PRAEFIX + "*";
+
+/** `ma:<id>` mit einer Kennung dahinter — der Rundruf ist keine. */
+function istMaZiel(ziel) {
+  return ziel.startsWith(MA_PRAEFIX) && ziel.length > MA_PRAEFIX.length && ziel !== MA_RUNDRUF;
+}
+
+// ------------------------------------------------------------
+//  WARUM DIESE TÜR EINE VERBOTSLISTE IST UND KEINE ERLAUBNISLISTE.
+//
+//  Zuerst stand hier die wörtliche Lesart: ein Mitarbeiter darf NUR an
+//  `dispo`, `dispo:<drole>` und `ma:<seine eigene id>`. Der Nachbarlauf über
+//  die ganze Suite hat gezeigt, was diese Lesart kostet — und zwar gemessen,
+//  nicht vermutet:
+//
+//    [fahrgemeinschaft] notification Error: … — „ma:m07" ist keines von beiden.
+//        at Object.sende (notifications/repository.js:1897)
+//        at melde (fahrgemeinschaft/repository.js:597)
+//
+//  GEZÄHLT: 125 Stellen in `src/**` richten eine Glocke an `ma:<id>`, rund 80
+//  Typen. Zwei Familien davon gehen von einem Mitarbeiter an einen ANDEREN
+//  Mitarbeiter — und beide hat der Inhaber selbst bestellt:
+//   · der SCHICHTTAUSCH an den genannten Kollegen (antraege/repository.js:407,
+//     1381, 1387): „le collègue nommé n'apprenait rien … il doit répondre
+//     AVANT l'Einsatzleitung";
+//   · die FAHRGEMEINSCHAFT an Fahrer und Mitfahrer (fahrgemeinschaft/
+//     repository.js:636, 640, 1229): „le conducteur attendait au Treffpunkt
+//     quelqu'un qui ne viendrait pas".
+//  Beide laufen durch ein `melde()` mit `try/catch` und `console.warn`
+//  (fahrgemeinschaft:597, antraege:1374). EIN REFUS DORT IST IM BETRIEB STUMM:
+//  der Fahrer erführe nie, dass sein Mitfahrer abgesagt hat. Das ist genau
+//  das, was der Inhaber ausschließt — nichts darf vergessen werden.
+//
+//  DIE GEGENPROBE, die zeigt, wo der Entscheid wirklich zielt: es gibt KEINE
+//  Maske, in der ein Mitarbeiter eine Glocke selbst verfasst und selbst
+//  adressiert. Der einzige frei getextete Typ ist `mitteilung`, und
+//  `ereignisse.js:1826` sagt wörtlich „une Mitteilung de la DISPOSITION → le
+//  Mitarbeiter visé". Für alles, was ein Mitarbeiter SELBST verfasst, ist
+//  „seulement vers la Dispo et vers lui-même" also heute schon wahr. Übrig
+//  bleiben nur die Glocken, die DIE APP aus einem Sachverhalt adressiert —
+//  und die wörtliche Lesart trifft ausschließlich die.
+//
+//  ALSO: verboten wird, was der Entscheid als Gefahr nennt und was zählbar
+//  ist — der Rundruf, die Kontoform, eine unbekannte Adressform, und eine
+//  SELBST VERFASSTE Glocke an einen fremden Mann. Erlaubt bleibt, was die App
+//  aus dem Sachverhalt adressiert. Eine vergessene Zeile in einer
+//  Verbotsliste lässt eine Glocke durch (Stand von heute); eine vergessene
+//  Zeile in einer Erlaubnisliste über 80 Typen verlöre eine — stumm. Von zwei
+//  Irrtümern ist der zu wählen, der nichts verschweigt.
+//
+//  DAS GEWICHT DES ENTSCHEIDS TRÄGT DIE ZWEITE HÄLFTE, „pas d'écrasement
+//  entre expéditeurs": die Besitzprüfung im Server (20261031123600), die beim
+//  `on conflict … absender_id = excluded.absender_id` verbietet, dass ein
+//  Zweiter die Zeile eines Ersten übernimmt. Daran ändert diese Tür nichts.
+// ------------------------------------------------------------
 
 // ------------------------------------------------------------
 //  DIE BENANNTE AUSNAHME — DIE NOTFALL-GLOCKE (Auflage des Koordinators zu
 //  E1, weitergegeben von K1-QCM-LOS-D, #36 20:11:33Z; Konflikt 6532235994).
 //
 //  N1 / `fix/w1g-notfall-glocke` gibt dem Mitarbeiter eine Glocke an den
-//  Sakra DERSELBEN Schicht — ein anderer Mitarbeiter also, Adresse
-//  `ma:<id>`. Genau diese Adresse verbietet E1. Die Ausnahme steht hier mit
-//  ihrem Namen, und sie hängt am TYP, nicht an einer Adressliste: der Typ
-//  sagt, WAS die Glocke ist, und nur dieses eine Was darf die Grenze
-//  überschreiten. Sicherheit vor Einschränkung.
+//  Sakra DERSELBEN Schicht. Sie steht hier mit ihrem Namen, obwohl die Regel
+//  oben sie ohnehin durchließe: die Auflage will die Ausnahme IM CODE sehen,
+//  nicht nur im Faden. Sie hängt am TYP, nicht an einer Adressliste — der Typ
+//  sagt, WAS die Glocke ist, und nur dieses eine Was überschreitet jede
+//  Grenze, die hier je hinzukommt. Sicherheit vor Einschränkung.
 //
 //  WAS SIE NICHT PRÜFT, und warum nicht: ob der Empfänger wirklich der Sakra
 //  dieser Schicht ist. Das weiß der Schirm, der die Glocke anbietet — er
@@ -98,18 +157,37 @@ export const E1_ZIEL_REFUS = "Ein Mitarbeiter schickt eine Glocke nur an die Dis
 // ------------------------------------------------------------
 export const NOTFALL_TYP = "ma_notfall";
 
+// ------------------------------------------------------------
+//  DIE GLOCKEN, DIE EIN MENSCH SELBST VERFASST. Ihr Text kommt aus einer
+//  Eingabe, nicht aus einem Sachverhalt — bei ihnen WÄHLT der Absender den
+//  Empfänger, und genau das verbietet der Entscheid. Heute sendet sie nur die
+//  Disposition (`mitteilungNotif`, ereignisse.js:1829; `anschlag`,
+//  repository.js:138), die Tür trifft also keine lebende Stelle. Sie steht
+//  für morgen da: eine Maske, die einem Mitarbeiter das freie Adressieren
+//  gäbe, liefe in diesen Refus und nicht an der Grenze vorbei.
+// ------------------------------------------------------------
+export const SELBST_VERFASSTE_TYPEN = Object.freeze(["mitteilung", "anschlag"]);
+
 /** E1 ① — darf dieser Absender an dieses Ziel? Gibt den Refus, oder `null`.
- *  `n` ist die Glocke: ihr Ziel UND ihr Typ entscheiden (Notfall-Ausnahme). */
+ *  `n` ist die Glocke: ihr Ziel UND ihr Typ entscheiden. */
 export function zielFehler(n, abs = absender()) {
-  if (!abs || abs.art !== "ma") return null;      // Büro und außerhalb einer Sitzung: wie heute
+  if (!abs || abs.art !== "ma") return null;      /* Büro und außerhalb einer Sitzung: wie heute */
   const ziel = clean(n && n.an);
-  if (!ziel) return null;                          // ohne Empfänger urteilt `pruefeEmpfaenger`
+  if (!ziel) return null;                          /* ohne Empfänger urteilt `pruefeEmpfaenger` */
   if (ziel === DISPO_ZIEL) return null;
   if (ziel.startsWith(DISPO_PRAEFIX) && ziel.length > DISPO_PRAEFIX.length) return null;
   if (abs.marke && ziel === abs.marke) return null;
-  if (clean(n && n.typ) === NOTFALL_TYP && ziel.startsWith(MA_PRAEFIX)
-      && ziel.length > MA_PRAEFIX.length && ziel !== MA_PRAEFIX + "*") return null;
-  return `${E1_ZIEL_REFUS} — „${ziel}“ ist keines von beiden.`;
+  const typ = clean(n && n.typ);
+  if (typ === NOTFALL_TYP && istMaZiel(ziel)) return null;   /* die benannte Ausnahme */
+  if (ziel === MA_RUNDRUF)
+    return `${E1_ZIEL_REFUS} — der Rundruf „${ziel}“ gehört der Disposition.`;
+  if (ziel.startsWith(KONTO_PRAEFIX))
+    return `${E1_ZIEL_REFUS} — „${ziel}“ ist eine Kontoform und gehört dem Server.`;
+  if (!istMaZiel(ziel))
+    return `${E1_ZIEL_REFUS} — „${ziel}“ ist keine dieser Adressen.`;
+  if (SELBST_VERFASSTE_TYPEN.includes(typ))
+    return `${E1_ZIEL_REFUS} — eine selbst verfasste Glocke („${typ}“) geht nicht an „${ziel}“.`;
+  return null;
 }
 
 // ------------------------------------------------------------

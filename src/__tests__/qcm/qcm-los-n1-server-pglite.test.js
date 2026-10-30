@@ -100,32 +100,51 @@ describe("E1 ① der Server zieht die Grenze, nicht nur der Client", () => {
     expect(new Set(ids)).toEqual(new Set(["e1:dispo", "e1:dispo-rolle", "e1:selbst"]));
   });
 
-  it("② ein fremder Mitarbeiter wird VERWEIGERT, und nichts ist geschrieben", async () => {
-    await expect(senden([{ id: "e1:fremd", an: "ma:MA-002", typ: "nachricht", titel: "An den anderen" }]))
-      .rejects.toThrow(/nur an die Disposition oder an sich selbst/);
+  it("② eine SELBST VERFASSTE Glocke an einen Fremden wird VERWEIGERT, und nichts ist geschrieben", async () => {
+    await expect(senden([{ id: "e1:fremd", an: "ma:MA-002", typ: "mitteilung", titel: "An den anderen" }]))
+      .rejects.toThrow(/der Sachverhalt nennt/);
+    await expect(senden([{ id: "e1:fremd2", an: "ma:MA-002", typ: "anschlag", titel: "An den anderen" }]))
+      .rejects.toThrow(/der Sachverhalt nennt/);
     expect(await zeilen()).toHaveLength(0);
   });
 
-  it("③ ein Konto und der Rundruf werden VERWEIGERT", async () => {
+  it("② bis — was die APP aus dem Sachverhalt adressiert, kommt an (Schichttausch, Fahrgemeinschaft)", async () => {
+    /* Server und Client ziehen dieselbe Grenze. Die beiden Familien hat der
+       Inhaber selbst bestellt (antraege/repository.js:407, fahrgemeinschaft/
+       repository.js:636) — ein Refus hier hielte den Mann an der Straße. */
+    const r = await senden([
+      { id: "tausch-anfrage:t1", an: "ma:MA-002", typ: "tausch_anfrage", titel: "Schichttausch" },
+      { id: "fg-empfang:f1", an: "ma:MA-002", typ: "fahrgemeinschaft_empfang", titel: "Mitfahrer bestätigt" },
+    ]);
+    expect(r.empfaenger).toBeGreaterThanOrEqual(2);
+    expect((await zeilen()).map((z) => z.typ).sort())
+      .toEqual(["fahrgemeinschaft_empfang", "tausch_anfrage"]);
+  });
+
+  it("③ ein Konto, der Rundruf und eine unbekannte Adressform werden VERWEIGERT", async () => {
     await expect(senden([{ id: "e1:konto", an: "konto:" + DISPO, typ: "nachricht", titel: "An ein Konto" }]))
       .rejects.toThrow(/Keine Berechtigung/);
     await expect(senden([{ id: "e1:alle", an: "ma:*", typ: "nachricht", titel: "An alle" }]))
       .rejects.toThrow(/Keine Berechtigung/);
+    await expect(senden([{ id: "e1:form", an: "chat:k1", typ: "nachricht", titel: "Falsche Form" }]))
+      .rejects.toThrow(/Keine Berechtigung/);
     expect(await zeilen()).toHaveLength(0);
   });
 
-  it("④ die BENANNTE AUSNAHME: die Notfall-Glocke an den Sakra geht durch, eine andere Glocke an ihn nicht", async () => {
+  it("④ die BENANNTE AUSNAHME: die Notfall-Glocke an den Sakra geht durch, eine selbst verfasste an ihn nicht", async () => {
     const r = await senden([{ id: "ma-notfall:MA-001", an: "ma:MA-002",
       typ: "ma_notfall", prioritaet: "kritisch", titel: "Notfall auf der Schicht" }]);
     expect(r.empfaenger).toBe(1);
     expect((await zeilen())[0]).toMatchObject({ typ: "ma_notfall", an: "ma:MA-002" });
     await expect(senden([{ id: "nicht-notfall:MA-001", an: "ma:MA-002",
-      typ: "nachricht", titel: "Nur so" }])).rejects.toThrow(/nur an die Disposition oder an sich selbst/);
+      typ: "mitteilung", titel: "Nur so" }])).rejects.toThrow(/der Sachverhalt nennt/);
     expect(await zeilen()).toHaveLength(1);
   });
 
-  it("⑤ die Ausnahme öffnet keinen Rundruf", async () => {
+  it("⑤ die Ausnahme öffnet keinen Rundruf und kein Konto", async () => {
     await expect(senden([{ id: "notfall-alle", an: "ma:*", typ: "ma_notfall", titel: "Notfall" }]))
+      .rejects.toThrow(/Keine Berechtigung/);
+    await expect(senden([{ id: "notfall-konto", an: "konto:" + DISPO, typ: "ma_notfall", titel: "Notfall" }]))
       .rejects.toThrow(/Keine Berechtigung/);
   });
 
