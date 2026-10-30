@@ -213,7 +213,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
         {f.adac && <span className="kf-chip gruen" title={(f.adacNummer ? tt("ADAC-Nr.") + " " + f.adacNummer : "") + (f.adacBis ? " · " + tt("bis") + " " + f.adacBis : "")}>{tt("🛟 ADAC")}</span>}
         {tuev && (
-          <span className={"kf-chip " + tuev.farbe} title={tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
+          <span className={"kf-chip " + tuev.farbe} title={tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Im Radar „TÜV & Wartung“ gilt das Erinnerungsfenster: orange ≤ 60 · rot ≤ 30.")}>
             TÜV {tagLbl(f.tuevBis)}
             {tuev.stufe === "abgelaufen" ? " · " + tt("abgelaufen")
               : tuev.tage <= 30 ? ` · ${tuev.tage} ${tt("Tage")}` : ""}
@@ -946,8 +946,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
 
 // ---- Wortlaut 23.07 (1) : FÜHRERSCHEIN-DATENBANK — contrôle du permis de
 //      chaque Mitarbeiter avant toute remise de véhicule. ----
-function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
-  const [q, setQ] = useState("");
+function FuehrerscheinPanel({ fp, mitarbeiter, toast, drole = "" }) {
+  const [q, setQ] = useState(""); const darfPflegen = !drole || darfFuehrerscheinPflegen(drole);   // 09-M4
   const [edit, setEdit] = useState(null); // {maId,nummer,klasse,gueltigBis}
   const liste = (mitarbeiter || []).filter((m) => !q || clean(m.name).toLowerCase().includes(clean(q).toLowerCase()));
   // n°333 : le compteur parle des HOMMES du tableau, pas des clés du magasin.
@@ -961,7 +961,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
       <div className="sec-h"><span className="sec-n">🪪</span>
         <span className="sec-t">{tt("FÜHRERSCHEIN-DATENBANK")} ({bestand.erfasst}/{bestand.gesamt})</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>
+        <div className="hint">{tt("Der Führerschein JEDES Mitarbeiters wird hier geprüft und erfasst — ohne gültigen Führerschein keine Fahrzeug-Übernahme (auch nicht per QR).")}</div>{!darfPflegen && <div className="hint" data-anker="fuhrpark-fuehrerschein-nur-lesen">👁 {tt("Nur lesen: Führerscheine pflegt, wer das Recht „Führerscheine pflegen“ hat.")}</div>}
         {/* n°333 : les quatre états, comptés sur le MÊME ensemble que le
             tableau — et les entrées qui n'appartiennent à personne se disent
             au lieu d'être silencieusement retirées du compte. */}
@@ -1016,7 +1016,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
               <td className="fns" data-l={tt("Gültig bis")}>{f?.gueltigBis ? fuehrerscheinDatumLabel(f.gueltigBis) : "—"}</td>
               <td data-l={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
               <td data-l={tt("Auto")}>{f?.privatAuto ? <span className="kf-chip gruen">🚙 {tt("privat")}</span> : <span className="fns">—</span>}</td>
-              <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>✎</button></td>
+              <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" disabled={!darfPflegen} title={darfPflegen ? undefined : tt("Kein Recht „Führerscheine pflegen“")} onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>✎</button></td>
             </tr>);
           })}</tbody></table></div>
       </div>
@@ -1309,7 +1309,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                   ne s'affiche : c'est la demande d'un véhicule en général. */}
               {a.kennzeichen && <span className="kf-chip grau">🚗 {a.kennzeichen}</span>}
               <span className="kf-chip grau">📅 {dateLabel(new Date(a.createdAt))}</span>
-              <button className="btn-prim fp-einst-btn no-print" data-anker="fuhrpark-anfrage-beantworten" data-id={a.id} onClick={() => beantworten(a)}>✓ {tt("Beantworten")}</button></div>
+              <button className="btn-prim fp-einst-btn no-print" data-anker="fuhrpark-anfrage-beantworten" data-id={a.id} onClick={() => beantworten(a)}>✓ {tt("Beantworten")}</button><AnfrageZuordnen fp={fp} anfrage={a} akteur={akteur} toast={toast} /></div>   {/* 09-K5 */}
             <div className="kf-item-g">{a.grund}</div>
           </div>
         ))}
@@ -1476,7 +1476,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
   const [protFz, setProtFz] = useState(null);
   const [postfach, setPostfach] = useState(null); // {f, artStart}
   return (<>
-    <FuehrerscheinPanel fp={fp} mitarbeiter={mitarbeiter} toast={toast} />
+    <FuehrerscheinPanel fp={fp} mitarbeiter={mitarbeiter} toast={toast} drole={drole} />
     {/* Konzept Optimierung 08.08 §4.1 — QUEL VÉHICULE POUR CE TRAJET.
         La recommandation existait, testée, et n'était appelée nulle part :
         personne ne pouvait s'en servir. Elle vit ici, là où l'on attribue
@@ -1574,7 +1574,7 @@ function WartungTab({ fp }) {
         <div className="sec-h"><span className="sec-n">⏰</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Erinnerung J-60 / J-30: orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen.")}</div>
+          <div className="hint">{tt("Erinnerung per Glocke J-60 / J-30 / J-7. Farben hier: orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen. Die TÜV-Ampel der Fahrzeugliste zeigt orange ≤ 30 · rot ≤ 7.")}</div>
           {!faellig.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein Fahrzeug im Erinnerungsfenster (J-60/J-30).")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {faellig.map(({ fahrzeug: f, tuev }) => (
@@ -2088,7 +2088,7 @@ function KfzKostenTab({ fp, toast }) {
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
-    try {
+    try { if (kfzBetragRueckfrage(zahl(form.betrag)) && !await frage({ titel: tt("Ungewöhnlich hoher Betrag"), text: euro(zahl(form.betrag)), okLabel: tt("Trotzdem speichern") })) return;   // 09-K4
       await fp.kfzKostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
       toast && toast("✓ " + tt("Kfz-Kosten gespeichert"));
       rufRef.current = null;
@@ -2322,7 +2322,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     // Wortlaut 23.07 (9) : le paquet Fuhrpark en MENUS PRINCIPAUX.
     case "fzprotokoll": return <div className="jt-tor" data-anker="fzprotokoll"><ProtokollTab fp={fp} mitarbeiter={ma} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} /></div>;
     case "fzpostfach":  return <div className="jt-tor" data-anker="fzpostfach"><PostfachTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
-    case "fzfuehrerschein": return <div className="jt-tor" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} /></div>;
+    case "fzfuehrerschein": return <div className="jt-tor" data-anker="fzfuehrerschein"><FuehrerscheinPanel fp={fp} mitarbeiter={ma} toast={toast} drole={drole} /></div>;
     case "fzadac":     return <div className="jt-tor" data-anker="fzadac"><AdacTab fp={fp} toast={toast} drole={drole} akteur={akteur} /></div>;
     case "fzwartung":  return <WartungTab fp={fp} />;
     case "fzereignis": return <EreignisseTab fp={fp} toast={toast} drole={drole} akteur={akteur} />;
@@ -2347,3 +2347,6 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   );
 }
 import { ReparaturFreigabe } from "./ReparaturFreigabe.jsx";   // 30.10.2026 · K3-REPARATUR (09-H2) — am Dateiende, die Zeilen oben bleiben (LAUF-4 zitiert sie)
+import { kfzBetragRueckfrage } from "../plausibel.js";   // 09-K4
+import { darfFuehrerscheinPflegen } from "../fuehrerscheinRecht.js";   // 09-M4
+import { AnfrageZuordnen } from "./AnfrageZuordnen.jsx";   // 09-K5

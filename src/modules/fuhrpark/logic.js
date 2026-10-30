@@ -10,7 +10,7 @@
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { kalenderDatumFehler } from "./plausibel.js";   // 09-K4
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
 import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage } from "../kraftstoff/logic.js";
@@ -270,7 +270,7 @@ export function fahrzeugFehler(f, vorhandene = []) {
   if (x.typ !== "auto" && x.typ !== "bus") return "Fahrzeugtyp wählen";
   if (x.verbrauch != null && String(x.verbrauch) !== "" && !(+x.verbrauch > 0))
     return "Verbrauch muss größer 0 sein";
-  if (x.status != null && !FAHRZEUG_STATUS.includes(x.status)) return "Unbekannter Status";
+  if (x.status != null && !FAHRZEUG_STATUS.includes(x.status)) return "Unbekannter Status"; const tdf = kalenderDatumFehler(x.tuevBis, "TÜV-Datum"); if (tdf) return tdf;   // 09-K4
   if (vorhandene.some((v) => v && v.id !== x.id && kennzeichenNorm(v.kennzeichen) === kz))
     return "Kennzeichen bereits vergeben";
   return null;
@@ -630,7 +630,7 @@ export function ereignisFehler(e) {
   const x = e || {};
   if (!x.fahrzeugId) return "Fahrzeug wählen";
   if (!EREIGNIS_TYPEN.includes(x.typ)) return "Ereignistyp wählen";
-  if (!x.datum) return "Datum ist Pflicht";
+  if (!x.datum) return "Datum ist Pflicht"; const df = kalenderDatumFehler(x.datum); if (df) return df;   // 09-K4
   if (!clean(x.beschreibung)) return "Beschreibung ist Pflicht";
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
   return null;
@@ -676,7 +676,7 @@ export function kfzKostenFehler(k) {
   const x = k || {};
   if (!KFZ_KOSTEN_ART.includes(x.art)) return "Kostenart wählen";
   if (x.betrag == null || String(x.betrag) === "" || isNaN(+x.betrag)) return "Betrag ist Pflicht";
-  if (+x.betrag < 0) return "Betrag darf nicht negativ sein";
+  if (!(+x.betrag > 0)) return +x.betrag < 0 ? "Betrag darf nicht negativ sein" : "Betrag muss größer 0 sein";   // 09-K4 : 0 € ist keine Kostenposition
   return null;
 }
 

@@ -323,7 +323,7 @@ describe("④ le Fuhrpark — le parc et ses échéances", () => {
   });
 
   it("131 · le cycle de la panne suit quatre états nommés", () => {
-    expect(PANNE_STATUS).toEqual(["gemeldet", "geschaetzt", "an_leitung", "erledigt"]);
+    expect(PANNE_STATUS).toEqual(["gemeldet", "geschaetzt", "an_leitung", "freigegeben", "abgelehnt", "erledigt"]);   // 30.10.2026 · 09-H2 : Freigabe der GF vor „erledigt“ (Koordinator #20 6523956998 §3)
     expect(panneStatusInfo("an_leitung").label).toMatch(/Leitung/);
   });
 

@@ -40,7 +40,7 @@ import {
   zuordnungMitPeriode, zuordnungPeriodeFehler, periodeBearbeiten, periodeLoeschen,
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
   fahrzeugKaskadeUmfang, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText,
-} from "./logic.js"; import { reparaturFreigabeFehler, reparaturFreigabeFelder, reparaturFreigabeSpur, reparaturFreigabeMelden } from "./reparaturFreigabe.js";   // 30.10.2026 · K3-REPARATUR (09-H2)
+} from "./logic.js"; import { reparaturFreigabeFehler, reparaturFreigabeFelder, reparaturFreigabeSpur, reparaturFreigabeMelden } from "./reparaturFreigabe.js"; import { fuehrerscheinRechtFehler } from "./fuehrerscheinRecht.js";   // 30.10.2026 · K3-REPARATUR (09-H2, 09-M4)
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
@@ -316,7 +316,7 @@ const kv = {
       // n°332 : le refus reste le refus (décision 07.08), mais il NOMME son
       // sujet et distingue la lacune de dossier du document périmé.
       const txt = fuehrerscheinSperrText((await fuehrerscheineLesen(S))[neuId], mitarbeiterName);
-      if (txt) throw new Error(txt);
+      if (txt) throw new Error(txt); const tuevSperre = fahrzeugNutzungssperre(f); if (tuevSperre) throw new Error(tuevSperre);   // 09-K3 : die TÜV-Sperre auch an der Porte, nicht nur am Schirm
       // R33 · décision du 27.10 — une seconde voiture courante SEULEMENT AVEC
       // MOTIF, comme la période (`zuordnungPeriodeFehler`). L'écran demande le
       // motif quand la porte le réclame.
@@ -404,7 +404,7 @@ const kv = {
     if (mitarbeiterId) {
       // n°408 : le permis est jugé sur TOUTE la période, pas aujourd'hui.
       const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[mitarbeiterId], mitarbeiterName, von, bis);
-      if (txt) throw new Error(txt);
+      if (txt) throw new Error(txt); const tuevSperre = fahrzeugNutzungssperre(f); if (tuevSperre) throw new Error(tuevSperre);   // 09-K3
     }
     const vonIso = new Date(von).toISOString();
     const bisIso = bis ? new Date(bis).toISOString() : null;
@@ -1033,7 +1033,7 @@ const kv = {
     // portes à qui n'a plus le droit d'en ouvrir aucune. `neu` (juste dessous)
     // recopie champ par champ — le droit n'entre pas dans le dossier.
     const rf = fuhrparkRechtFehler(daten && daten.rolle, daten && daten.schreibRechte);
-    if (rf) throw new Error(rf);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') (le serveur le juge déjà, migration 20261028010000)
+    if (rf) throw new Error(rf); const rfFs = fuehrerscheinRechtFehler(daten && daten.rolle); if (rfFs) throw new Error(rfFs);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') (le serveur le juge déjà, migration 20261028010000) · 09-M4 : le client aussi
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fuehrerscheine || {})[maId] || {}; const altSicht = (await fuehrerscheineLesen(S))[maId] || alt;   // 27.10 : le permis vit AU LIEU (Dokumente & Befähigungen) — la garde juge ce qui y est

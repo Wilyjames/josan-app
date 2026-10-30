@@ -103,5 +103,6 @@ export default function FuhrparkWaechter() {
     }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
   }, [fp.fahrzeuge, fp.geladen]);
 
-  return null;
+  return <FuehrerscheinWaechter fp={fp} />;   // 09-K6 : le permis sonne comme le TÜV
 }
+import FuehrerscheinWaechter from "./FuehrerscheinWaechter.jsx";   // 30.10.2026 · K3-REPARATUR (09-K6) — en fin de fichier, les lignes du dessus ne bougent pas
