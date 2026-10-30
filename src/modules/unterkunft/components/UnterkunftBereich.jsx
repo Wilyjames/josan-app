@@ -52,11 +52,11 @@ import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
 import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
-import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal wohnt nicht auf Montage
+import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import UnterkunftWoche from "./UnterkunftWoche.jsx"; import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx";   /* K1 30.10 : KW für KW + zentrales Adressen-Panel */   // EXT-15 : Büro-Personal wohnt nicht auf Montage
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
-  kraftstoffStamm = null }) {
+  kraftstoffStamm = null, stammdaten = null, mutiereStammdaten = null }) {
   // DÉCISION 51 du 01.10.2026 — L'ATTERRISSAGE SE FAIT SUR LA DÉCISION.
   // C'est le premier onglet, c'est l'objet du module, et l'Übersicht se
   // rejoint d'un clic. Une ligne, et le retour en arrière est la même ligne.
@@ -299,6 +299,9 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <button className={seg === "haeuser" ? "on" : ""} data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
         <button className={seg === "zuordnungen" ? "on" : ""} data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
         <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
+        {/* K1 30.10 (Inhaber 22:55) : « navigation Kalenderwoche par Kalenderwoche » et « mettre les adresses des Baustellen » depuis le module. */}
+        <button className={seg === "woche" ? "on" : ""} data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>📅 {tt("Woche")}</button>
+        <button className={seg === "adressen" ? "on" : ""} data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>📍 {tt("Baustellen-Adressen")}</button>
       </div>
 
       {lese.zustand === "fehler" && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Die Unterkünfte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />}{alleGeladen && (lese.veraltet || !!lf) && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Nicht alle Unterkunfts-Daten wurden gelesen — angezeigt wird der zuletzt bekannte Stand.")} />}{lese.zustand === "laedt" &&
@@ -350,6 +353,12 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           /* 04.09.2026, ronde ABC : la vue « beendete » et sa réouverture
              lisent la même matrice que les deux autres écrans. */
           regeln={regeln} toast={toast} akteur={akteur} drole={drole} />}
+      {alleGeladen && seg === "woche" &&
+        <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks}
+          mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}
+      {seg === "adressen" &&
+        <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten}
+          drole={drole} toast={toast} />}
       {alleGeladen && seg === "vertraege" &&
         <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege}
           zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}

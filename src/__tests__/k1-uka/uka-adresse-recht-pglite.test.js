@@ -9,6 +9,7 @@
 //  schreibt, schreibt weiter, die Unterkunft kommt dazu, sonst niemand ; ein
 //  anderes Feld bleibt beim alten Recht ; ein Wiederlauf legt Entzogenes nicht an.
 // ============================================================
+/* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
