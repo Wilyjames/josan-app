@@ -421,7 +421,7 @@ function versionAusLesung(key,r,losAm){
 //  lecture GROUPÉE (`sGetViele` : démarrage, filet `leseBuendel`) applique la
 //  même règle — elle relisait ces valeurs en entier à chaque passe.
 // ============================================================
-const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung","state:notifv2","state:conf2"]);   // EGRESS-NOTIF-2 : notifv2 (299 kB), conf2 (120 kB) — et `sGetViele` suit la même règle (plus bas)
+const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung","state:notifv2","state:conf2","state:dokumente","state:material","app:stammdaten","state:personalakte"]);   // EGRESS-NOTIF-2 : notifv2 (299 kB), conf2 (120 kB) — et `sGetViele` suit la même règle (plus bas) · K3-FIX-W1C-VERSIONEN (30.10.2026, Audit « Muster A ») : + dokumente (4,4–11,9 Mo, relu à chaque signature), material, stammdaten, personalakte — `dokument_setzen` et `dokumente_entfernen` montent version et heure
 const geprueftWerte=new Map();
 function versionWertMerken(key,r,stand){
   if(!VERSIONS_GEPRUEFT.has(key))return;
