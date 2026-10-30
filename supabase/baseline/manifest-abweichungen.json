@@ -9,6 +9,9 @@
     "policy:profiles.auth_admin_liest_profile": "Le rôle supabase_auth_admin n'existe pas sous PGlite ; 20261026200100 pose la policy là où le rôle existe."
   },
   "ausstehend": {
+    "20261031110200": [
+      "enum:nachtrag_status"
+    ],
     "20261029110100": [
       "funktion:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)",
       "funktion:r33_umbenennen_karte(p_karte jsonb, p_form text, p_a text, p_neu text)",

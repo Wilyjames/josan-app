@@ -25,7 +25,7 @@ import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP,
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
-import { nachtragUebergangFehler } from "./nachtrag.js";
+import { nachtragUebergangFehler, NACHTRAG_AENDERBAR, NACHTRAG_STATUS_WORT } from "./nachtrag.js";
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];
@@ -314,6 +314,13 @@ const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 const DOPPELKLICK_MS = 10000;
 const frischGeschrieben = (iso) => Date.now() - Date.parse(iso || "") < DOPPELKLICK_MS;
 
+/** K4 · G24 / Audit 25 #11 — ein Nachtrag fordert ein : weder Betrag noch
+ *  Menge sind negativ (eine Gutschrift ist kein Nachtrag). */
+function nachtragPlausibel({ menge, betrag } = {}) {
+  if (betrag != null && betrag !== "" && (+betrag || 0) < 0) throw new Error("Der Betrag eines Nachtrags ist nicht negativ");
+  if (menge != null && menge !== "" && (+menge || 0) < 0) throw new Error("Die Menge eines Nachtrags ist nicht negativ");
+}
+
 const _projekteRepositoryRoh = {
   // ---------- Projekte ----------
   async liste() { return await sGet(PROJEKTE_KEY, []); },
@@ -599,6 +606,7 @@ const _projekteRepositoryRoh = {
     betrag = 0, begruendung = "", dateien = [] }, akteur) {
     if (!projektId) throw new Error("Projekt fehlt");
     if (!clean(betreff)) throw new Error("Betreff angeben");
+    nachtragPlausibel({ menge, betrag });   // K4 · G24 / Audit 25 #11
     let neu = null;
     let schon = null;
     await sSeriell(NACHTRAG_KEY, async () => {
@@ -630,6 +638,54 @@ const _projekteRepositoryRoh = {
       ref: { projektId, nachtragId: neu.id, nr: neu.nr, typ }, nachher: neu.betreff });
     invalidiere();
     return neu;
+  },
+
+  /** K4 · G24 (30.10.2026, Audit 25 #3) — ÄNDERN, SOLANGE DER KUNDE ES NICHT HAT.
+   *  Nur in « erfasst » und « Prüfung » (NACHTRAG_AENDERBAR) ; mit Grund ; jede
+   *  Änderung landet als Schritt im `verlauf` des Nachtrags (von = nach = Status,
+   *  `aenderung` = { feld: { alt, neu } }) und als Ereignis `nachtrag_geaendert`.
+   *  Genehmigt, abgerechnet, eingereicht, storniert : unverändert, der Status
+   *  bleibt sichtbar. */
+  async nachtragAendern(id, felder = {}, akteur, grund = "") {
+    if (!clean(grund)) throw new Error("Grund der Änderung angeben — er steht im Verlauf");
+    const erlaubt = ["betreff", "menge", "einheit", "betrag", "begruendung"];
+    let n = null;
+    let aenderung = null;
+    await sSeriell(NACHTRAG_KEY, async () => {
+      const alle = await sGet(NACHTRAG_KEY, []);
+      const i = alle.findIndex((x) => x && x.id === id);
+      if (i < 0) throw new Error("Nachtrag nicht gefunden");
+      const alt = alle[i];
+      if (!NACHTRAG_AENDERBAR.includes(alt.status))
+        throw new Error(`Ein Nachtrag in „${NACHTRAG_STATUS_WORT[alt.status] || alt.status}“ ist nicht mehr änderbar — nur in „Erfasst“ oder „In Prüfung“`);
+      const neuWerte = {};
+      for (const k of erlaubt) {
+        if (!(k in felder) || felder[k] === undefined) continue;
+        let v = felder[k];
+        if (k === "betrag") v = Math.round((+v || 0) * 100) / 100;
+        else if (k === "menge") v = +v || 0;
+        else v = clean(v);
+        neuWerte[k] = v;
+      }
+      if ("betreff" in neuWerte && !neuWerte.betreff) throw new Error("Betreff angeben");
+      nachtragPlausibel({ menge: neuWerte.menge, betrag: neuWerte.betrag });
+      aenderung = {};
+      for (const [k, v] of Object.entries(neuWerte))
+        if ((alt[k] ?? (k === "betrag" || k === "menge" ? 0 : "")) !== v) aenderung[k] = { alt: alt[k] ?? null, neu: v };
+      if (!Object.keys(aenderung).length) throw new Error("Keine Änderung — der Nachtrag ist schon so erfasst");
+      const jetzt = new Date().toISOString();
+      n = { ...alt, ...neuWerte, geaendertTs: jetzt,
+        verlauf: [...(alt.verlauf || []), { von: alt.status, nach: alt.status, aenderung,
+          akteur: akteurPerson(akteur), notiz: clean(grund), ts: jetzt }] };
+      alle[i] = n;
+      await sSet(NACHTRAG_KEY, alle);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "nachtrag_geaendert", akteur, grund: clean(grund),
+      vorher: Object.entries(aenderung).map(([k, v]) => `${k}: ${v.alt ?? "—"}`).join(" · "),
+      nachher: Object.entries(aenderung).map(([k, v]) => `${k}: ${v.neu}`).join(" · "),
+      ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag } });
+    invalidiere();
+    return n;
   },
 
   /** §9.3 — le circuit : erfasst → pruefung → eingereicht → genehmigt/

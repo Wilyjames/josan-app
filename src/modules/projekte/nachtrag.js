@@ -138,17 +138,30 @@ export function nachtragErkennen({ plan = {}, ist = {}, saetze = {} } = {}, rege
 export const NACHTRAG_STATUS_WORT = {
   erfasst: "Erfasst", pruefung: "In Prüfung", eingereicht: "Eingereicht",
   genehmigt: "Genehmigt", abgelehnt: "Abgelehnt", abgerechnet: "Abgerechnet",
+  storniert: "Storniert",
 };
 /** Le chemin autorisé : on ne soumet pas au client ce que personne n'a relu,
  *  et on ne facture pas ce que le client n'a pas accepté. */
+// K4 · G24 (30.10.2026, Audit 25 #3) — DER RÜCKWEG « storniert ». Ein falsch
+// erfasster Nachtrag blieb für immer und pendelte zwischen erfasst und Prüfung.
+// Storniert wird nur, was der Kunde noch nicht hat (erfasst, Prüfung) ; ein
+// abgelehnter geht wie bisher erst zurück in die Prüfung. Mit Grund (befehle.metier.js), im Verlauf, sichtbar —
+// nichts wird gelöscht. Eingereicht geht erst zurück in die Prüfung ;
+// genehmigt und abgerechnet bleiben GF-Entscheid und Rechnung, unberührt.
 export const NACHTRAG_UEBERGANG = {
-  erfasst: ["pruefung"],
-  pruefung: ["eingereicht", "erfasst"],
+  erfasst: ["pruefung", "storniert"],
+  pruefung: ["eingereicht", "erfasst", "storniert"],
   eingereicht: ["genehmigt", "abgelehnt", "pruefung"],
   genehmigt: ["abgerechnet"],
-  abgelehnt: ["pruefung"],   // un refus se retravaille, il ne s'efface pas
+  abgelehnt: ["pruefung"],   // un refus se retravaille, il ne s'efface pas (storno : erst über die Prüfung)
   abgerechnet: [],
+  storniert: [],
 };
+/** K4 · G24 — die Status, in denen Betrag, Menge und Betreff noch geändert
+ *  werden dürfen : was der Kunde noch nicht gesehen hat. */
+export const NACHTRAG_AENDERBAR = ["erfasst", "pruefung"];
+/** Status, die weder Erlös noch offene Forderung sind. */
+const NICHT_OFFEN = ["abgelehnt", "storniert"];
 
 /** null = le pas est permis, sinon le refus. */
 export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
@@ -214,7 +227,7 @@ export function forecast({ budgetCt = 0, istKostenCt = 0, restKostenCt = 0,
 
   const nachtragGenehmigtCt = (nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0);
   const nachtragOffenCt = (nachtraege || [])
-    .filter((n) => n && n.status !== "abgelehnt" && !nachtragErloesCt(n))
+    .filter((n) => n && !NICHT_OFFEN.includes(n.status) && !nachtragErloesCt(n))
     .reduce((s, n) => s + betragCtVon(n), 0);   // n°114(b) : euros OU centimes
 
   // ce qui est ACQUIS, et rien d'autre
@@ -271,7 +284,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     zaehler[n.status] += 1;
     const erloes = nachtragErloesCt(n);
     if (erloes) genehmigtCt += erloes;
-    else if (n.status !== "abgelehnt") offenCt += betragCtVon(n);
+    else if (!NICHT_OFFEN.includes(n.status)) offenCt += betragCtVon(n);
     // Test final 10.08 · S-099 — LE OUI DU CLIENT NE SE FACTURAIT PAS TOUT SEUL.
     //
     // Ne dormaient officiellement que `erfasst` et `pruefung` — des brouillons.

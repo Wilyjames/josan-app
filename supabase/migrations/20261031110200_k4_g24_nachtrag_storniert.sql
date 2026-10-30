@@ -1,0 +1,13 @@
+-- =============================================================================
+-- K4 · Lücke G24 (30.10.2026, Audit 25 #3) — der Status « storniert » eines
+-- Nachtrags, auch in der Aufzählung des Servers.
+-- =============================================================================
+-- public.nachtrag_status nimmt NACHTRAG_STATUS aus src/modules/projekte/logic.js
+-- MOT POUR MOT (20260912220000, Abschnitt 0). Die App kennt jetzt den Rückweg
+-- « storniert » (erfasst/Prüfung/abgelehnt → storniert, mit Grund, nichts wird
+-- gelöscht) ; ohne diesen Wert würde eine Übernahme von state:nachtraege in
+-- public.nachtraege an einem stornierten Nachtrag scheitern.
+-- Nur ein Wert kommt hinzu. Keine Daten werden umgeschrieben.
+-- ROLLBACK : ein Enum-Wert lässt sich nicht entfernen ; er bleibt ungenutzt.
+-- =============================================================================
+alter type public.nachtrag_status add value if not exists 'storniert';

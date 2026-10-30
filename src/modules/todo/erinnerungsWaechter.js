@@ -1,0 +1,66 @@
+// ============================================================
+//  K4 · Lücke G27 (30.10.2026, Audit 26 F1) — DIE FRISTERINNERUNG BEKOMMT
+//  IHREN AUFRUFER.
+//
+//  GEMESSEN (Basis r363) : `todoRepository.aufgabeErinnerungenSenden` hatte im
+//  ganzen `src/` keinen Aufrufer, `state:aufgabenerinnerung` gab es weder in
+//  Prod noch auf Staging. Eine Frist löste nie eine Glocke aus ; es gab nur die
+//  24-h-Eskalation « keine Antwort » des KoordinationWaechter.
+//
+//  WO. Im vorhandenen KoordinationWaechter (Dispo-Hülle), nicht in einem neuen
+//  Server-Cron : die Regel (`aufgabenErinnerungen`), das Register und die Tür
+//  leben im Client, und die Glocke ist die App-Glocke (G9 : die Server-Glocken
+//  ohne Ziel sind ein eigener Entscheid des Inhabers).
+//
+//  GENAU EINMAL — drei Riegel, jeder mit seinem Banc
+//  (src/__tests__/k4/g27-fristerinnerung-genau-einmal.test.js) :
+//   ① die Wächter-Tür (`waechterTor`) : ein Tour zur Zeit je Wächter, und ein
+//     Tour mit derselben Signatur (Tag + fällige Aufgaben) läuft nicht noch
+//     einmal ;
+//   ② die File des Registers (`sSeriell(ERINNERUNG_KEY)` im Repository) : zwei
+//     Touren nebeneinander lesen nacheinander ;
+//   ③ das Register selbst (`{ <aufgabeId>: <Tag> }`) : ein zweites Mounten am
+//     selben Tag findet die Erinnerung und sendet nichts.
+//
+//  KEIN SCHREIBEN OHNE ANLASS : solange die Quelle nicht gelesen ist oder
+//  nichts fällig ist, wird die Tür nicht gerufen. Ein Profil ohne Schreibrecht
+//  auf Aufgaben wird von der Tür VOR jeder Schreibung abgewiesen ; das zählt
+//  als erledigter Tour (kein Rejeu, keine Fehlermeldung).
+// ============================================================
+import { isoDay } from "../../lib/dates.js";
+import { aufgabenErinnerungen } from "./aufgabe.js";
+import { todoRepository } from "./repository.js";
+
+/** Die Signatur eines Tours : der Tag und die heute fälligen Erinnerungen.
+ *  Leer, wenn nichts fällig ist. */
+export function fristErinnerungSignatur(todos, now = new Date()) {
+  const ids = aufgabenErinnerungen(todos || [], now).map((n) => n.id).sort();
+  return ids.length ? isoDay(now) + "|" + ids.join(";") : "";
+}
+
+const OHNE_RECHT = /Keine Schreibrechte für Aufgaben/;
+
+/** Ein Tour des Wächters. `tor` = die Wächter-Tür des Mountens
+ *  (`useRef(waechterTor())`). Rendet `true`, wenn die Tür gerufen wurde. */
+export async function fristErinnerungTour({ tor, todos, gelesen, now = new Date() }) {
+  if (!gelesen || !tor) return false;
+  const signatur = fristErinnerungSignatur(todos, now);
+  if (!signatur) return false;
+  return tor.lauf(signatur, async () => {
+    try {
+      await todoRepository.aufgabeErinnerungenSenden({ now });
+    } catch (e) {
+      // Die Tür weist ein Profil ohne Schreibrecht ab, bevor sie schreibt :
+      // derselbe Tour, wiederholt, änderte nichts.
+      if (OHNE_RECHT.test(String((e && e.message) || e))) return;
+      throw e;
+    }
+  });
+}
+
+/** Millisekunden bis kurz nach Mitternacht (lokaler Tag, wie `isoDay`) :
+ *  ein neuer Tag ist eine neue Erinnerung. */
+export function msBisMorgen(now = new Date()) {
+  const morgen = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 5);
+  return Math.min(Math.max(morgen.getTime() - now.getTime(), 1000), 2147483000);
+}

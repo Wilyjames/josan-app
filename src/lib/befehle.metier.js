@@ -243,6 +243,9 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     // ============================================================
     if (status === "abgelehnt" && !String(notiz || "").trim())
       return "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
+    // K4 · G24 : ein Storno ist ein Rückweg, kein Löschen — und er sagt warum.
+    if (status === "storniert" && !String(notiz || "").trim())
+      return "Ein Storno braucht seinen Grund — er steht im Verlauf des Nachtrags";
     return nachtragUebergangFehler(nachtrag.status, status,
       { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]) });
   },
@@ -259,6 +262,34 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
   ],
   verlauf: OHNE("écrit par le repository, avec l'ancien et le nouveau statut"),
   meldungen: OHNE("le repository sonne : eingereicht → la GF ; décidé → le Projektmanager"),
+  invalidieren: () => [["projekte"], ["statistik"]],
+});
+
+// ------------------------------------------------------------
+//  ⑦b nachtragAendern — K4 · G24 (30.10.2026, Audit 25 #3)
+// ------------------------------------------------------------
+/** Betrag, Menge, Betreff eines Nachtrags korrigieren, solange der Kunde ihn
+ *  nicht hat (erfasst, Prüfung). Recht : `nachtrag` — dasselbe wie Erfassen. */
+export const nachtragAendern = befehlDefinieren("nachtragAendern", {
+  bereich: "nachtrag",
+  titel: "Nachtrag ändern",
+  rechte: ({ drole }, rechte) => rechte.fehler("nachtrag", drole),
+  pruefen: ({ nachtrag, felder, grund }) => {
+    if (!nachtrag || !nachtrag.id) return "Nachtrag fehlt";
+    if (!felder || !Object.keys(felder).length) return "Keine Änderung";
+    if (!String(grund || "").trim()) return "Grund der Änderung angeben — er steht im Verlauf";
+    return null;
+  },
+  schreiben: ({ nachtrag, felder, akteur, grund }) =>
+    projekteRepository.nachtragAendern(nachtrag.id, felder, akteur, grund),
+  auswirkungen: ({ nachtrag }) => [
+    { was: "erloes", betrag: 0,
+      text: nachtrag && nachtrag.status === "pruefung"
+        ? "Geänderter Nachtrag — vor dem Einreichen noch einmal prüfen"
+        : "Solange der Kunde nicht zugestimmt hat, ist das eine Forderung — kein Erlös" },
+  ],
+  verlauf: OHNE("écrit par le repository : verlauf du Nachtrag (alt/neu) et événement nachtrag_geaendert"),
+  meldungen: OHNE("une correction avant soumission ne réveille personne"),
   invalidieren: () => [["projekte"], ["statistik"]],
 });
 

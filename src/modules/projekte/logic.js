@@ -31,7 +31,7 @@ export const KATALOG_KEY = "state:kundenkataloge";
 // §9.3 (08.08.2026) : « Entwurf → Prüfung → Eingereicht → décision GF ».
 // L'étape « pruefung » manquait — on soumettait au client ce que personne
 // n'avait relu. Elle s'insère ici, dans la SEULE liste de statuts du module.
-export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet"];
+export const NACHTRAG_STATUS = ["erfasst", "pruefung", "eingereicht", "genehmigt", "abgelehnt", "abgerechnet", "storniert"];   // K4 · G24 : « storniert » = der Rückweg eines falsch erfassten Nachtrags (nachtrag.js NACHTRAG_UEBERGANG)
 export const NACHTRAG_TYP = {
   stunden: "Stunden über Soll",
   funktion_fremd: "Funktion außerhalb des Solls",
@@ -332,7 +332,7 @@ export function budgetStand(projekt, ist, nachtraege = []) {
 export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [] } = {}) {
   if (!projekt || !ist) return [];
   const schon = new Set((vorhandene || [])
-    .filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt")
+    .filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt" && n.status !== "storniert")   // K4 · G24 : storniert gibt frei wie abgelehnt
     .map((n) => n.ref).filter(Boolean));
   const out = [];
   const mach = (ref, typ, betreff, menge, einheit, betrag, detail) => {

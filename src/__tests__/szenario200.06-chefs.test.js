@@ -202,11 +202,12 @@ describe("⑥ le Projektmanager — budget, Ist, avenants", () => {
     expect([...ordre].sort()).toEqual(ordre);
   });
 
-  it("190 · le circuit d'un avenant a six états nommés", () => {
+  it("190 · le circuit d'un avenant a sept états nommés", () => {
     // §9.3 (08.08.2026) : « Prüfung » s'insère entre erfasst et eingereicht —
     // on ne soumet pas au client ce que personne n'a relu.
+    // K4 · G24 (30.10.2026) : + « storniert », le chemin de retour d'un avenant mal saisi.
     expect(NACHTRAG_STATUS).toEqual(["erfasst", "pruefung", "eingereicht",
-      "genehmigt", "abgelehnt", "abgerechnet"]);
+      "genehmigt", "abgelehnt", "abgerechnet", "storniert"]);
   });
 
   it("191 · le registre fusionne un chantier saisi AVEC et SANS client (n°111)", () => {

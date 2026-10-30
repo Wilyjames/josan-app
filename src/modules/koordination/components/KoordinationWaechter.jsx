@@ -39,7 +39,8 @@ import { eskalationsFaelligeAufgaben, aufgabePoseur, AUFGABE_ESKALATION_STUNDEN,
   naechsteEskalationsZeit } from "../logic.js";
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_PRAEFIX,
   AUFGABE_ESKALATION_TYP } from "../../notifications/ereignisse.js";
-import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung, waechterTor } from "../../notifications/waechterTor.js";
+import { fristErinnerungTour, msBisMorgen } from "../../todo/erinnerungsWaechter.js";
 
 export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUNDEN }) {
   const ko = useKoordination();
@@ -111,6 +112,23 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
       console.warn("[koordination] waechter", e);
     });
   }, [notifs, ko.gelesen]);
+
+  // K4 · G27 (30.10.2026, Audit 26 F1) — DIE FRISTERINNERUNG. « Heute fällig »
+  // und « überfällig » gehen an den Träger der Aufgabe : die Tür
+  // (`todoRepository.aufgabeErinnerungenSenden`) existierte seit dem 29.09,
+  // nur rief sie niemand. Ein Tour je Tag und je Stand der fälligen Aufgaben,
+  // über eine eigene Wächter-Tür ; das Register der Tür macht ein zweites
+  // Mounten am selben Tag stumm (todo/erinnerungsWaechter.js).
+  const [erinnerungTor] = useState(() => waechterTor());
+  const [erinnerungTag, setErinnerungTag] = useState(() => Date.now());
+  useEffect(() => {
+    const h = setTimeout(() => setErinnerungTag(Date.now()), msBisMorgen(new Date()));
+    return () => clearTimeout(h);
+  }, [erinnerungTag]);
+  useEffect(() => {
+    fristErinnerungTour({ tor: erinnerungTor, todos: ko.todos, gelesen: ko.gelesen, now: new Date() })
+      .catch((e) => console.warn("[koordination] fristerinnerung", e));
+  }, [ko.todos, ko.gelesen, erinnerungTag, erinnerungTor]);
 
   return null;
 }

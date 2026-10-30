@@ -25,14 +25,14 @@ import {
 } from "../logic.js"; import { zahlDe } from "../logic.js";
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
-import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
+import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, NACHTRAG_AENDERBAR, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
 // WebView native et incapable de dire ce qu'on perd.
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
-import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
+import { nachtragEinreichen, nachtragAendern } from "../../../lib/befehle.metier.js";
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx";
 
 const CODES = FUNKTIONEN.map(fnCode);
@@ -40,8 +40,8 @@ const CODES = FUNKTIONEN.map(fnCode);
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
 // lisent tous `stand.stufe`. Une seule table, pas trois `? :` recopiés.
 const STUFE_FARBE = { ok: "gruen", warnung: "orange", ueber: "rot", offen: "grau", ohne_preis: "orange" };   // R3.4 P1
-const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau" };
-const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben" };
+const STATUS_CHIP = { erfasst: "grau", pruefung: "orange", eingereicht: "orange", genehmigt: "gruen", abgelehnt: "rot", abgerechnet: "blau", storniert: "grau" };
+const AKTION_LABEL = { eingereicht: "einreichen", genehmigt: "genehmigt (Kunde)", abgelehnt: "abgelehnt (Kunde)", abgerechnet: "abgerechnet", erfasst: "zurück zu erfasst", pruefung: "zur Prüfung geben", storniert: "stornieren" };
 
 /** La barre de budget — verte, ambre à 80 %, rouge au-delà de 100 %. */
 // ============================================================
@@ -175,6 +175,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // n°115 : le motif de la DÉCISION — id du Nachtrag -> texte. Il part dans
   // le `verlauf` et dans l'événement ; sans lui, un refus reste inexplicable.
   const [entscheidGrund, setEntscheidGrund] = useState({});
+  // K4 · G24 : ein Nachtrag in « erfasst/Prüfung » wird hier korrigiert (id + Felder).
+  const [aendern, setAendern] = useState(null);
   const [registerSuche, setRegisterSuche] = useState("");
   const [registerKunde, setRegisterKunde] = useState(null); // Kunde déplié
   // n°108 : un Nachtrag que la machine ne voit pas — saisie LIBRE.
@@ -364,7 +366,20 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     // vérifie le droit, le circuit, et dit ce que le pas entraîne.
     // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
     // lui ; le message revient par le `catch` et s'affiche tel quel.
-    const notiz = (entscheidGrund[n.id] || "").trim();
+    let notiz = (entscheidGrund[n.id] || "").trim();
+    // K4 · G24 — der Storno fragt nach, nennt den Nachtrag und verlangt den
+    // Grund : er steht danach im Verlauf, und der Nachtrag bleibt sichtbar.
+    if (status === "storniert") {
+      const a = await frage({
+        titel: tt("Nachtrag stornieren?"),
+        text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`,
+        details: tt("Der Nachtrag bleibt mit dem Status „Storniert“ sichtbar und zählt weder als Forderung noch als Erlös. Dieser Schritt ist endgültig."),
+        gefahr: true, okLabel: tt("Stornieren"),
+        eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, platzhalter: tt("z. B. doppelt erfasst") },
+      });
+      if (!a || !a.ok) return;
+      notiz = String(a.text || "").trim();
+    }
     // ============================================================
     //  04.09.2026 — DÉCISION DE LA SESSION (audit §F) : les décisions non
     //  destructrices mais IMPORTANTES, prises d'un clic direct avec motif,
@@ -415,6 +430,16 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       const erloes = auswirkungen.find((a) => a.was === "erloes");
       toast && toast(tt("Gespeichert ✓") + (erloes ? " · " + tt(erloes.text) : ""));
       setEntscheidGrund((g) => ({ ...g, [n.id]: "" }));
+    } catch (e) { toast && toast(e.message, "err"); }
+  };
+  const aendernSpeichern = async (n) => {
+    const f = aendern || {};
+    try {
+      await nachtragAendern({ nachtrag: n, akteur, drole, grund: f.grund,
+        felder: { betreff: f.betreff, menge: +f.menge || 0, einheit: f.einheit,
+          betrag: +f.betrag || 0, begruendung: f.begruendung } });
+      setAendern(null);
+      toast && toast(tt("Nachtrag geändert ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const pdf = async (n) => {
@@ -1127,20 +1152,54 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.map((s) => (
                     <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert={s} onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
+                  {darfSchreiben && NACHTRAG_AENDERBAR.includes(n.status) && (!aendern || aendern.id !== n.id) && (
+                    <button className="btn-ghost sm" data-anker="projekte.nachtrag-aendern" onClick={() => setAendern({ id: n.id,
+                      betreff: n.betreff || "", menge: n.menge || "", einheit: n.einheit || "", betrag: n.betrag ?? "",
+                      begruendung: n.begruendung || "", grund: "" })}>✎ {tt("Ändern")}</button>)}
                 </div>
+                {/* K4 · G24 — Korrektur, solange der Kunde den Nachtrag nicht hat. */}
+                {darfSchreiben && aendern && aendern.id === n.id && (
+                  <div className="fgrid no-print pj-abstand">
+                    <label className="f2">{tt("Betreff")}
+                      <input className="inp" value={aendern.betreff} onChange={(e) => setAendern({ ...aendern, betreff: e.target.value })} /></label>
+                    <label>{tt("Menge")}
+                      <input className="inp w-menge" type="number" step="0.5" min="0" value={aendern.menge} onChange={(e) => setAendern({ ...aendern, menge: e.target.value })} /></label>
+                    <label>{tt("Einheit")}
+                      <input className="inp w-kurz" value={aendern.einheit} onChange={(e) => setAendern({ ...aendern, einheit: e.target.value })} /></label>
+                    <label>{tt("Betrag €")}
+                      <input className="inp w-betrag" type="number" step="0.01" min="0" value={aendern.betrag} onChange={(e) => setAendern({ ...aendern, betrag: e.target.value })} /></label>
+                    <label className="f2">{tt("Begründung (kommt ins Dokument)")}
+                      <input className="inp" value={aendern.begruendung} onChange={(e) => setAendern({ ...aendern, begruendung: e.target.value })} /></label>
+                    <label className="f2">{tt("Grund der Änderung (Pflicht, steht im Verlauf)")}
+                      <input className="inp" value={aendern.grund} onChange={(e) => setAendern({ ...aendern, grund: e.target.value })} /></label>
+                    <div className="fakt">
+                      <button className="btn-ghost sm" onClick={() => setAendern(null)}>{tt("Abbrechen")}</button>
+                      <button className="btn-dark" data-anker="projekte.nachtrag-aendern-speichern" onClick={() => aendernSpeichern(n)}>{tt("Speichern")}</button>
+                    </div>
+                  </div>)}
                 {/* Et une fois décidé, le motif se LIT — sinon on l'aurait
                     écrit pour un journal que personne n'ouvre. */}
                 {(() => {
                   const d = [...(n.verlauf || [])].reverse()
-                    .find((v) => (v.nach === "abgelehnt" || v.nach === "genehmigt") && String(v.notiz || "").trim());
+                    .find((v) => (v.nach === "abgelehnt" || v.nach === "genehmigt" || v.nach === "storniert") && v.von !== v.nach && String(v.notiz || "").trim());
                   return d ? (
-                    <div className="fns">⚖ {tt(d.nach === "abgelehnt" ? "Abgelehnt" : "Genehmigt")}
+                    <div className="fns">⚖ {tt(NACHTRAG_STATUS_WORT[d.nach] || d.nach)}
                       {/* Les dossiers d'avant le 01.10 portent un libellé de
                           profil dans ce champ : il ne se rend pas comme un nom.
                           Le vrai auteur de ces mouvements est au Verlauf, qui
                           l'a toujours écrit par `akteurPerson`. */}
                       {akteurPerson(d.akteur) ? ` · ${akteurPerson(d.akteur)}` : ""} — {d.notiz}</div>
                   ) : null;
+                })()}
+                {/* K4 · G24 — die letzte Korrektur liest sich, mit Grund und alt → neu. */}
+                {(() => {
+                  const aend = (n.verlauf || []).filter((v) => v && v.aenderung);
+                  const l = aend[aend.length - 1];
+                  if (!l) return null;
+                  const was = Object.entries(l.aenderung).map(([k, v]) => k === "betrag"
+                    ? `${tt("Betrag")} ${euro(v.alt)} → ${euro(v.neu)}` : `${tt(k === "menge" ? "Menge" : k === "betreff" ? "Betreff" : k === "einheit" ? "Einheit" : "Begründung")}`).join(", ");
+                  return <div className="fns" data-anker="projekte.nachtrag-geaendert">✎ {tt("Geändert")}{aend.length > 1 ? ` (${aend.length}×)` : ""}
+                    {akteurPerson(l.akteur) ? ` · ${akteurPerson(l.akteur)}` : ""} — {was}{l.notiz ? ` · ${l.notiz}` : ""}</div>;
                 })()}
               </div>);
           })}
