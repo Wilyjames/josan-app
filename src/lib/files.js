@@ -109,7 +109,7 @@ export async function dateiIndexieren(id){
 export async function dateiEntfernen(id){
   const dateiId=String(id||"");
   if(!dateiId)return{datei:false,zeile:false};
-  const vorher=await sGet("file:"+dateiId,null);
+  const kopf=await sKopf("file:"+dateiId),vorher=kopf?null:await sGet("file:"+dateiId,null);   // K1-KLEIN 30.10 : le reçu (quelques octets) au lieu du binaire entier, comme `saveFile` (W2 P09) ; sans reçu, la relecture entière d'avant
   await sSet("file:"+dateiId,null);
   const zeile=await sSeriell(FILEINDEX_KEY,async()=>{
     const roh=await sGet(FILEINDEX_KEY,[]);
@@ -125,7 +125,7 @@ export async function dateiEntfernen(id){
     await sSet(FILEINDEX_KEY,bleibt);
     return true;
   });
-  return{datei:!!(vorher&&vorher.data),zeile};
+  return{datei:kopf?kopf.da:!!(vorher&&vorher.data),zeile};
 }
 export async function getFile(id){return await sGet("file:"+id,null);}
 // 30.09.2026 · K0 (clause 267) — LE VERDICT D'INTÉGRITÉ D'UN FICHIER, SANS RIEN

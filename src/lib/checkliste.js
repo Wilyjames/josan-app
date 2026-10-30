@@ -859,6 +859,7 @@ export function materialSorte(m) {
 /** Un nombre de la saisie allemande, ou `null`. Meme regle que `zahlVon`
  *  (lnwMaterial.js, nachweis.js) : le point groupe les milliers. */
 function sollMenge(v) {
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;   // K1-KLEIN 30.10 : un nombre n'est pas relu comme texte
   let t = txt(v);
   if (!t) return null;
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
