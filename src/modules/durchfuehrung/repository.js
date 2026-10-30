@@ -43,6 +43,7 @@ import { korrekturPruefen } from "./abschluss.js";
 // `verwaltung/repository.js` le fait pour ses cloches de documents.
 import { tt } from "../../i18n.js";
 import { DURCH_KEY, DURCH_QK, dwKey, DURCH_STATUS, grundLabel, ausfallGrundFehler,
+  ausfallNoteDelta,
   // 06.09.2026 · décision 38 — la règle de la Meldung du Sakra vit en logique
   // pure (motif reconduit, clic sans effet, état d'avant sous ses deux formes) :
   // la porte l'APPELLE, elle ne la recopie pas (doctrine S-072).
@@ -423,10 +424,20 @@ const _durchfuehrungRepositoryRoh = {
         ziel: { tab: "plan" },
       });
       // Note de fiabilité : une seule fois par Schicht (refId = la clé).
+      //
+      // 30.10.2026 · QCM K27.4b — LE MOTIF COMMANDE LE MALUS (`ausfallNoteDelta`,
+      // logic.js). « Krank gemeldet » et « Einsatz kurzfristig storniert » ne
+      // coûtent plus rien. Et quand ils ne coûtent rien, on ne se contente pas
+      // de ne RIEN écrire : on RETIRE le point déjà posé, par la porte que la
+      // maison a déjà pour cela (`nimmNoteZurueck`, scénario 1B). Sans ce
+      // retrait, corriger le motif de « nicht erschienen » en « krank »
+      // laisserait le −5 en place — l'accusation survivrait à sa correction.
       if (maId) {
-        try {
+        const delta = ausfallNoteDelta(grund);
+        if (!delta) await nimmNoteZurueck(maId, tag, schichtKey);
+        else try {
           await notationRepository.bewertungEinmalig({
-            mitarbeiterId: maId, quelle: "manuell", delta: -5,
+            mitarbeiterId: maId, quelle: "manuell", delta,
             refTabelle: "durchfuehrung", refId: `${tag}:${schichtKey}`,
             notiz: `Schicht nicht durchgeführt${wo}${warum ? " — " + warum : ""}`,
             erstelltVon: akteur || "Einsatzplanung",
