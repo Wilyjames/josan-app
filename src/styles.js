@@ -3365,7 +3365,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .stk .st-warnhint{background:${C.amberSoft};color:${C.amber};font-weight:600}
 /* Formulaire eigene Kosten */
 .stk .st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;margin-top:10px}
-.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
+.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}.stk .st-form label.chk{flex-direction:row;align-items:center;gap:8px;min-height:42px;text-transform:none;letter-spacing:0;font-size:var(--fs-sm)}/* 30.10.2026 K1-LOHN-AZK-CSS (Inhaber, Foto 5) : case et legende en ligne, alignees sur les champs voisins */
 .stk .st-form .btn{align-self:end;height:42px}
 /* Verdict Defizit-Analyse */
 .stk .st-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-size:var(--fs-md);margin-bottom:14px}

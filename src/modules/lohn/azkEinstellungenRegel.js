@@ -177,6 +177,17 @@ export function sollMonatAus(werte = {}, tagesreferenz = TAGESREFERENZ_STANDARD)
   return w == null ? null : R2((w * 52) / 12);
 }
 
+/** 30.10.2026 · K1-LOHN-AZK-CSS — Inhaber (21:30 Paris, Foto 2) : ein Konto OHNE Vertragsart, aber MIT Grundlohn,
+ *  rechnet sichtbar mit der STANDARD-REFERENZ statt gar nicht : die Tagesreferenz der ÜZ-Regel (ohne Regel 8 h,
+ *  QCM B1.4 « 8 h pour tous ») × 5 Arbeitstage, Monat = Woche × 52 ÷ 12 (dieselbe Umrechnung wie `sollMonatAus`).
+ *  Einstellbar : über die ÜZ-Regel (`referenzStunden`) und, vorrangig, über eine Standard-Zeile dieser Einstellungen
+ *  (dann gilt `sollQuelle: "standard"` und diese Referenz wird gar nicht gebraucht). */
+export function azkStandardReferenz(sd, monat) {
+  const t = tagesreferenzAm(sd, monat);
+  return { tagesreferenz: t.stunden, arbeitstage: ARBEITSTAGE_STANDARD, wochenstunden: R2(t.stunden * ARBEITSTAGE_STANDARD),
+    sollMonat: sollMonatAus({ arbeitstage: ARBEITSTAGE_STANDARD }, t.stunden) };
+}
+
 /** Die Startpunkte eines MA : Map `ab` → `{ wert, eintrag }` (jüngste Zeile je Monat ; `null` hebt auf). */
 export function azkStartpunkte(liste, maId) {
   const out = new Map();

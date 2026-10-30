@@ -22,6 +22,9 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js";
+// 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 3) : les Kacheln parlent allemand — « 1.182,25 h », « 27.121,92 € » (toLocaleString de-DE), plus « 1182.25 ».
+const zahlDe = (x) => (Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE");
+const euroDe = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 
 const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 
@@ -147,9 +150,9 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
             l'écart au mois précédent. Trois chiffres, pas un tableau. */}
         <div className="kf-zahlen" style={{ marginTop: 10 }}>
-          <div className="kf-zahl"><b className="tnum">{euro(sim.brutto)}</b>
+          <div className="kf-zahl"><b className="tnum">{euroDe(sim.brutto)}</b>
             <span>{tt("Brutto gesamt")}</span></div>
-          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{sim.stunden} h</b>{sim.abwesenheitStunden > 0 && <small className="tnum"> + {sim.abwesenheitStunden} h {tt("bezahlte Abwesenheit")}</small>}{konstatOffen > 0 && <small className="kf-chip amber" data-anker="lohn-pa-konstat-offen">⏳ {konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</small>}{bstStand && bstStand.unbestaetigt > 0 && <small className="kf-chip amber" data-anker="lohn-pa-unbestaetigt">✋ {bstStand.unbestaetigt} {tt("Schichten nicht bestätigt — nicht bezahlt")}{bstStand.fremd > 0 ? ` · ${bstStand.fremd} ${tt("Bestätigungen unter Namen, die im Plan fehlen")}` : ""}</small>}
+          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlDe(sim.stunden)} h</b>{sim.abwesenheitStunden > 0 && <small className="tnum"> + {zahlDe(sim.abwesenheitStunden)} h {tt("bezahlte Abwesenheit")}</small>}
             <span>{tt("Stunden")}</span></div>
           {/* S08 — la tuile reste a l'ecran meme a 0 : c'est le passage de 1 a
               0 qui se mesure, et un chiffre qui s'efface ne se lit pas. */}
@@ -162,23 +165,30 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
               nommée, et le total après retenues paraît dès qu'il en existe
               UNE — pas seulement un Vorschuss. */}
           {sim.vorschuesse > 0 &&
-            <div className="kf-zahl"><b className="tnum red">−{euro(sim.vorschuesse)}</b>
+            <div className="kf-zahl"><b className="tnum red">−{euroDe(sim.vorschuesse)}</b>
               <span>{tt("Vorschüsse offen")}</span></div>}
           {sim.kraftstoff > 0 &&
-            <div className="kf-zahl"><b className="tnum red">−{euro(sim.kraftstoff)}</b>
+            <div className="kf-zahl"><b className="tnum red">−{euroDe(sim.kraftstoff)}</b>
               <span>{tt("Kraftstoff-Abzüge offen")}</span></div>}
           {sim.abzuege > 0 &&
-            <div className="kf-zahl"><b className="tnum">{euro(sim.auszahlung)}</b>
+            <div className="kf-zahl"><b className="tnum">{euroDe(sim.auszahlung)}</b>
               <span>{tt("voraussichtliche Auszahlung")}</span></div>}
           {sim.veraenderung != null &&
             <div className="kf-zahl">
               <b className={"tnum " + (sim.veraenderung > 0 ? "red" : "green")}>
-                {sim.veraenderung > 0 ? "+" : ""}{euro(sim.veraenderung)}</b>
-              <span>{tt("gegenüber Vormonat")} ({sim.veraenderungProzent} %)</span></div>}
+                {sim.veraenderung > 0 ? "+" : ""}{euroDe(sim.veraenderung)}</b>
+              <span>{tt("gegenüber Vormonat")}{sim.veraenderungProzent != null ? ` (${zahlDe(sim.veraenderungProzent)} %)` : ""}</span></div>}
           {sim.ausfallStunden > 0 &&
-            <div className="kf-zahl"><b className="tnum amber">{sim.ausfallStunden} h</b>
+            <div className="kf-zahl"><b className="tnum amber">{zahlDe(sim.ausfallStunden)} h</b>
               <span>{tt("Ausfallschichten")}</span></div>}
         </div>
+        {/* Foto 3 : les deux sous-avis de la Kachel « Stunden » la faisaient éclater (et, flex oblige, toute la rangée
+            avec elle). Ils se lisent maintenant SOUS la rangée, une ligne chacun, dans l'avis orange existant. */}
+        {(konstatOffen > 0 || (bstStand && bstStand.unbestaetigt > 0)) &&
+          <div className="hint orange" style={{ marginTop: 8 }}>
+            {konstatOffen > 0 && <div data-anker="lohn-pa-konstat-offen">⏳ {konstatOffen} {tt("Schichten ohne Durchführungs-Konstat — nicht bezahlt bis geklärt")}</div>}
+            {bstStand && bstStand.unbestaetigt > 0 && <div data-anker="lohn-pa-unbestaetigt">✋ {bstStand.unbestaetigt} {tt("Schichten nicht bestätigt — nicht bezahlt")}{bstStand.fremd > 0 ? ` · ${bstStand.fremd} ${tt("Bestätigungen unter Namen, die im Plan fehlen")}` : ""}</div>}
+          </div>}
 
         {(anomalien.length > 0 || nullEuro.length > 0) &&
           <div className="pa-tabs no-print" role="tablist" data-anker="lohn-pruef-gruppierung">

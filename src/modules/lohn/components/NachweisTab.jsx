@@ -488,7 +488,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       un « Soll 0 » et une « Überschreitung 7,5 » se lisent comme
                       des mesures — ce sont des vides. On les montre comme tels ;
                       seules les heures FAITES restent un fait. */}
-                  <tr><td>{n.azk.sollQuelle === "azk-einstellung" ? tt("Sollstunden (AZK-Einstellung)") : tt("Sollstunden (Vertrag)")}</td><td className="r tnum">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
+                  <tr><td>{n.azk.sollQuelle === "azk-einstellung" ? tt("Sollstunden (AZK-Einstellung)") : n.azk.sollQuelle === "standard-referenz" ? tt("Sollstunden (Standard-Referenz)") : tt("Sollstunden (Vertrag)")}</td><td className="r tnum">{ohneBezug ? "—" : fs(n.azk.soll)}</td></tr>
                   <tr><td>{tt("Iststunden")}</td><td className="r tnum">{fs(n.azk.ist)}</td></tr>
                   <tr><td>{tt("Überschreitung")}</td><td className="r tnum">{ohneBezug ? "—" : fs(Math.max(0, n.azk.ist - n.azk.soll))}</td></tr>
                   {/* n°228 : un solde 0 est une information (règle de `fs`),
@@ -496,15 +496,22 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       s'affichait « — », identique à « rien ». Aufbau/Abbau
                       gardent le « — » du template : là, 0 = pas de mouvement. */}
                   <tr><td>{tt("AZK Vormonat")}</td><td className="r tnum">{fs(n.azk.vormonat)}</td></tr>
-                  <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r tnum">{fh(n.azk.aufbau)}</td></tr>
-                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r tnum">{fh(n.azk.abbau)}</td></tr>
-                  <tr><td className="b">{tt("AZK NEU")}</td><td className={"r tnum b" + (n.azk.unterdeckung ? " red" : "")}>{fs(n.azk.neu)}</td></tr>
-                </tbody></table>
+                  {/* 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 2) : Aufbau/Abbau tragen den Betrag mit dem Grundlohn (nachweis.js). */}
+                  <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r tnum">{fh(n.azk.aufbau)}{n.azk.aufbauEuro ? <><br /><span className="fns">{euro(n.azk.aufbauEuro)}</span></> : null}</td></tr>
+                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r tnum">{fh(n.azk.abbau)}{n.azk.abbauEuro ? <><br /><span className="fns">{euro(n.azk.abbauEuro)}</span></> : null}</td></tr>
+                </tbody>
+                {/* Foto 2 : la cellule « b » en tête de ligne devenait une colonne collante BLANCHE (styles.js, .table-scroll td.b:first-child)
+                    plus étroite que la carte, la valeur dehors. La ligne de solde est un pied de tableau (kos-sum) : toute la largeur. */}
+                <tfoot><tr className="kos-sum"><td><b>{tt("AZK NEU")}</b></td><td className={"r tnum b" + (n.azk.unterdeckung ? " red" : "")}>{fs(n.azk.neu)}</td></tr></tfoot></table>
                 </div>
                 {n.azk.nichtGefuehrt &&
                   <div className="hint">{tt("Nicht geführter Monat (nur automatische Feiertage) — das Konto bewegt sich nicht, der Saldo läuft durch.")}</div>}
+                {n.azk.grundlohn > 0 && (n.azk.aufbau > 0 || n.azk.abbau > 0) &&
+                  <div className="fns">{tt("Aufbau/Abbau bewertet mit dem Grundlohn")} {euro(n.azk.grundlohn)}/h {tt("(ohne Zuschläge)")}</div>}
                 {n.azk.ohneVertrag &&
                   <div className="hint">{tt("Kein Vertrag hinterlegt — das AZK rechnet erst, wenn die Vertragsart (Konditionen/Stundenlöhne) gesetzt ist.")}</div>}
+                {n.azk.standardReferenz &&
+                  <div className="hint orange">{tt("Vertragsart fehlt — gerechnet mit der Standard-Referenz")} {fs(n.azk.standardReferenz.sollMonat)} h ({fs(n.azk.standardReferenz.wochenstunden)} h/{tt("Woche")}); {tt("bitte Vertrag setzen.")}</div>}
                 {n.azk.ohneBueroSoll &&
                   <div className="hint">{tt("Kein Büro-Soll hinterlegt — dieses Konto rechnet erst mit eigenen Büro-Konditionen. Der Baustellen-Vertrag gilt hier NICHT.")}</div>}
                 {n.azk.unterdeckung &&
