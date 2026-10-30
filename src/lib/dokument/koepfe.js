@@ -14,7 +14,7 @@
 import { dokumentAblage, DOKUMENTE_KEY } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 import { DEMO, istTeamModus, ausstehendeSchreibungen, aufSchreiben } from "../storage.js";
-import { kopfStandLesen, kopfRegelSetzen } from "./kopfStand.js";
+import { kopfStandLesen } from "./kopfStand.js";
 
 export const DOKUMENTE_KOEPFE_QK = ["dokumente", "koepfe"];
 import { KOPF_FELDER } from "./kopfWache.js"; export { KOPF_FELDER };   // K3-SCHALTER-D2 : la liste vit dans kopfWache.js (ablage.js la lit sans cycle)
@@ -44,7 +44,7 @@ function kopfUnterschrift(u) {
   return { ...u, bild: KOPF_BILD };
 }
 
-let tuerFehlt = false; kopfRegelSetzen(dokumentKopf);   // K4-WELLE 30.10 : kopfStand.js recoud une tête après NOTRE fiche avec la même règle
+let tuerFehlt = false;
 const standardRpc = async (name) => (await import("../../supabase.js")).supabase.rpc(name);
 
 // R3.5 · 28.10.2026 (perf, coordination (1) + Zusatz) — UNE lecture des têtes

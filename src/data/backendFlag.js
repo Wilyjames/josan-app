@@ -74,7 +74,7 @@ function ladeKonfig() {
   };
   konfigLesung = lesen();
   try { setInterval(lesen, 5 * 60 * 1000); } catch { /* hors navigateur */ }
-} /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const z = await konfigLesung; return Array.isArray(z) ? z : undefined; }
+} /** K4-WELLE : les lignes de la lecture groupée du démarrage (read_from, kv_spiegel, kollision_spur), ou undefined (pas de mode équipe, lecture tombée) — la planung les reprend au lieu de relire read_from. */ export async function appConfigZeilen() { ladeKonfig(); const p = konfigLesung; konfigLesung = null; const z = await p; return Array.isArray(z) ? z : undefined; }   // R5 (K4-PRÜFER-W) : la lecture du démarrage sert UNE fois ; un nouvel essai de la planung relit lui-même
 
 // ---------------------------------------------------------------------------
 //  PURGE du drapeau de recette (24.07) — CAUSE de « rien ne fonctionne plus ».

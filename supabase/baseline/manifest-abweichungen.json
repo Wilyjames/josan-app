@@ -2539,6 +2539,10 @@
     ],
     "20261031099500": [
       "koerper:app_state_ma_dokumente(p_alt jsonb, p_neu jsonb, p_id text, p_name text)"
+    ],
+    "20261031099600": [
+      "funktion:dokumente_kopf_stand_fiche(p_id text)",
+      "koerper:dokumente_kopf_stand_fiche(p_id text)"
     ]
   }
 }

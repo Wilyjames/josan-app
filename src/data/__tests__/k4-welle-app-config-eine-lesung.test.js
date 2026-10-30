@@ -12,7 +12,8 @@
 //     Entscheidungen wie vorher (planung = tables, lohn = tables) ;
 //   ② Gegenprobe : die gebündelte Lesung scheitert → die Planung fragt selbst
 //     (wie vorher), und ihre Entscheidung steht ;
-//   ③ Gegenprobe : read_from ohne planung → derselbe Grund wie vorher.
+//   ③ Gegenprobe : read_from ohne planung → derselbe Grund wie vorher ;
+//   ④ R5 (K4-PRÜFER-W) : die Boot-Lesung dient nur der ERSTEN Lesung.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
@@ -69,6 +70,16 @@ describe("K4-WELLE · app_config einmal je Boot", () => {
     const { P } = await frisch();
     expect(await P.planungBackendBereit()).toBe("tables");
     expect(faux.anfragen.some((a) => a.wert === "read_from")).toBe(true);
+  });
+
+  it("④ R5 : die Boot-Lesung dient EINMAL — ein späterer Versuch der Planung liest selbst (Schalter danach gesetzt)", async () => {
+    faux.zeilen = [{ key: "read_from", value: { lohn: "tables" } }];
+    const { P } = await frisch();
+    await P.planungBackendBereit();
+    expect(P.planungKonfigGrund()).toBe("read_from.planung nicht gesetzt");
+    faux.zeilen = [{ key: "read_from", value: { planung: "tables" } }];
+    expect(await P.planungBackendBereit(), "das spätere Schalten greift").toBe("tables");
+    expect(faux.anfragen.some((a) => a.wert === "read_from"), "die Planung hat selbst gelesen").toBe(true);
   });
 
   it("③ Gegenprobe : read_from ohne planung → Grund wie vorher", async () => {
