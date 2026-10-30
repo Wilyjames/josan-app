@@ -93,7 +93,7 @@ import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitTe
 // 28.09.2026 · UPDATE 14, n°461 — les deux clefs qui ne portent aucune saisie.
 import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
-import { schreibFile } from "../lib/schreibfile.js";
+import { schreibFile } from "../lib/schreibfile.js"; import { serverWocheUebernehmen } from "../lib/planAntwortUebernehmen.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe } from "../lib/geo.js";
 import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
@@ -2367,10 +2367,10 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       // ① La semaine FUSIONNÉE redevient la vérité de l'écran. `setData` est
       //    un setter de `useState` : stable, donc sûr dans cette fermeture
       //    née au premier rendu.
-      if(r&&r.woche)setData(d=>{if(!d||!d.weeks)return d;
-        const i=d.weeks.findIndex(x=>x&&x.tag===tag);
-        if(i<0)return d;
-        const weeks=d.weeks.slice();weeks[i]=r.woche;return{...d,weeks};});
+      if(r&&r.woche)setData(d=>serverWocheUebernehmen(d,tag,w,r.woche));
+      //    K07.1 (Cockpit-Test 30.10.2026) : la réponse ne remplace l'écran que
+      //    s'il montre ENCORE la semaine envoyée ; sinon une saisie plus récente
+      //    y attend, et c'est son écriture qui fusionnera à son tour (W2 ①).
       // ② Ce que la fusion n'a PAS tranché va à l'écran, jamais au hasard.
       setPlanKonflikte(r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null);
       planHinweiseMelden(r&&r.hinweise,tag,toast);return r;},
