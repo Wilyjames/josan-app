@@ -99,6 +99,7 @@ Letzter Lauf: 29.10.2026 04:54Z. Keine Secrets in dieser Datei.
 ## Train
 - `ext/train-r355` @ **`eb0bc4953`** (03:07Z, LIENS-LAUF-4 neu erzeugt → Shard 5 grün) ← `adce026ec` ← `169ff58d6` ← `dde4696a7`.
 - **3.5.5 FERTIG `eb0bc4953`** um 03:10Z, ersetzt `96462dfc0` (#19 6486826936). **STAGING FREI 3.5.5 `eb0bc4953`** um 03:13Z, Client `index-DWUcNFue.js`, keine neue Migration (#19 6486868540).
+- **Stand 00:40Z:** Ruhig, keine Änderung. Kein Crossing.
 - **Stand 00:24Z:** ext/train-r362 @ f710cf89a. Kein Crossing.
 - **Stand 00:07Z:** Ruhig nach Vorfall-Ende. K3-MA-SCHRITT (perf/ma-weg-direkt) läuft normal, ~82 KB gz kleiner. Kein Crossing.
 - **Stand 23:49Z:** **VORFALL BACKFILL ABGESCHLOSSEN.** Paket A (Phase-1-Schutz) ist auf **Prod eingespielt** (23:40Z, mit Inhaber-OK in der Deploy-Sitzung): Migration `20261031099400` + backfill v13. Probe `{"phase":1}` → 409, nichts geschrieben, schichten/md5 unverändert. Staging war schon zuvor identisch wiederhergestellt (23:38Z). **Kadenz zurück auf 15 min.** Nebenbefund `glocke_senden` (kein Fehler, PRÜFER-22 ordnet ein) bleibt als Beobachtung, kein Risiko.
