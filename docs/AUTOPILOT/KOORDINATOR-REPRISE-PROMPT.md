@@ -1,4 +1,4 @@
-# Reprise-Prompt Koordinator (Konto 3) · Stand 30.10.2026 05:45Z
+# Reprise-Prompt Koordinator (Konto 3) · Stand 30.10.2026 07:25Z
 
 Den Text ab der Linie in eine neue Sitzung einfügen (Repo Wilyjames/josan-app). Sie ist für Konto 3, Entscheid des Inhabers. Laut Inhaber hat Konto 3 kein Nutzungsproblem.
 
@@ -28,7 +28,8 @@ Du bist ab jetzt der **Koordinator** des Projekts josan-app (Repo Wilyjames/josa
 **Stand beim Schreiben (30.10. 05:45Z), Einzelheiten in der Übergabe, Abschnitte 3, 3a, 3b und 5:**
 - **Prod:** r362 `f710cf89a` (`index-vZ_nLJ9I`) seit 05:34Z. Darin: backfill-Schutz (v13, Phase 1 verweigert unter tables) und kleiner MA-Schritt. F2-Spiegel der Gruppen 1–7 an.
 - **⚠ Offener Befund (3b):** Beim Boot wollen 7 Dispo-Rollen `dokument_setzen state:dokumente` schreiben (im Sweep geblockt). Das tritt auch auf r360 auf und hängt vom Datum ab. Verdacht: planFolger, neue Version. **K4 DOK-BOOT** klärt nur lesend (#43 6515725237). Danach Stopp oder Hotfix nur mit Prüfer und OK.
-- **06:00Z, läuft:** Der Inhaber hat sich für den Hotfix planFolger entschieden („on installe“). **K3-TRAIN baut r363** = `f710cf89a` + `70dc03db6`. Die Shards laufen in K3 (1–4) und K4 (5–8), je 3 Prüfer pro Konto (#20 6516121621, #43 6516121826). FERTIG an den Deploy schickt K3-TRAIN, nur Client. **Ziel: Prod vor 08:00Z** (Meeting des Inhabers). Weitere Aufträge:
+- **07:25Z:** r363 `ad11ace5f` GRÜN (16/16 Shards, 2 Train-Prüfer), FERTIG an den Deploy um 07:20Z; er wartet auf das OK des Inhabers. **Die verbleibenden Schritte stehen in Übergabe, Abschnitt 5 (A–D).**
+- **06:00Z (historisch):** Der Inhaber hat sich für den Hotfix planFolger entschieden („on installe“). **K3-TRAIN baut r363** = `f710cf89a` + `70dc03db6`. Die Shards laufen in K3 (1–4) und K4 (5–8), je 3 Prüfer pro Konto (#20 6516121621, #43 6516121826). FERTIG an den Deploy schickt K3-TRAIN, nur Client. **Ziel: Prod vor 08:00Z** (Meeting des Inhabers). Weitere Aufträge:
   - K4-MA-BESTAETIGUNG-SCHLEIFE: 1149 Updates eines MA um 03:00Z;
   - K4-PLANFOLGER-TIEFE: Auflagen (a), (b) und (c), nicht in r363;
   - K3-DUPLIKATE-WERKZEUG.

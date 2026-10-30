@@ -1,4 +1,4 @@
-# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 30.10.2026 05:45Z
+# Übergabe Koordinator (Konto 1 → Konto 3) · Stand 30.10.2026 07:25Z
 
 Diese Datei ist für die Koordinator-Sitzung auf Konto 3, die von Konto 1 übernimmt. Sie enthält keine Secrets, keine PINs, keine Namen und keine Inhalte von Dokumenten.
 Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als laufendes Protokoll. **Bei Widerspruch gilt diese Datei, bis du sie selbst fortschreibst.**
@@ -161,15 +161,32 @@ Daneben führt der RELAIS (Konto 3) `docs/AUTOPILOT/KOORDINATION-STAND.md` als l
 - **Konto 4:** Der Leitstand läuft. Prüfer und Shards arbeiten **im Leitstand**: PRÜFER-22 (r361) und K4-MA-OBERFLAECHE.
 - **Lehre:** Neue Sitzungen pushen oder posten manchmal nur nach einem Wort des Inhabers in der eigenen Sitzung. Deshalb Eiliges an K4 im Leitstand geben.
 
-## 5. Danach (Reihenfolge, jeder Schritt mit eigenem OK in der Deploy-Sitzung)
-1. **Befund 3b** klären (K4 DOK-BOOT), bei Bedarf Stopp oder Hotfix.
-2. **F2 Gruppe 8** `lohn_buero`, frühestens 30.10. abends (24-h-Regel nach den Gruppen 5–7).
-3. **Duplikate:** ein Werkzeug zum Zusammenführen bauen lassen (Historie Planung/Lohn auf die aktive Fiche, das zweite Login-Konto bei E). Probelauf, Sicherung, Prüfer. Zur Gruppe F (6 leere Probe-Fichen) entscheidet der Inhaber.
-4. **Egress:** 343 von 250 GB, Grace bis 26.11.2026. Der Hebel ist D2 dokumente → tables (Boot liest `state:dokumente` 1× voll, 11,9 MB). Vorher eine echte Messung mit `d2-pruefen.mjs`.
-5. Die Lese-Schalter Domäne für Domäne auf tables: lohnsaetze, F2, D2. Verlauf nur auf Entscheid des Inhabers.
-6. Diagnose-Knopf backfill: die App-Seite (Hinweis 4 von PRÜFER-24) in einem späteren Train.
-7. MA-Oberfläche Stufe 1a/1b, nur nach Entscheid des Inhabers.
-8. Prüfen, ob die QCM-Entscheide vom 27.10. umgesetzt sind.
+## 5. Verbleibende Schritte (Stand 07:25Z; jeder Prod-Schritt mit eigenem OK in der Deploy-Sitzung)
+**A. Jetzt**
+1. **r363 einspielen:** `ext/train-r363` @ `ad11ace5f`, GRÜN; 16/16 Shards, Train-Prüfer K3-PRÜFER-A und K4-PRÜFER-X. FERTIG ging um 07:20Z an den Deploy. Inhalt: r362 plus planFolger-Hotfix `2c1680ab3`, nur Client. Staging → 16 Rollen → Prod. Danach im Prod-Sweep prüfen, dass bei den 7 Dispo-Rollen kein `dokument_setzen state:dokumente` mehr erscheint.
+
+**B. Heute**
+2. **F2 Gruppe 8 `lohn_buero`**, abends nach der 24-h-Regel. K3 bereitet Runbook und Prüfung vor.
+3. **r364** (K3-TRAIN bereitet vor), mit den GRÜN-Zweigen, die nicht in r363 sind:
+   - `fix/planfolger-tiefe` @ `2dee16066`: Auflagen (a)/(b)/(c), GRÜN K3-PRÜFER-C;
+   - `fix/diagnose-backfill-app` @ `bd992d2b5`: GRÜN K3-PRÜFER-D, K4-PRÜFER-Z GRÜN mit Auflagen;
+   - `fix/ma-bestaetigung-schleife` @ `d78689e01`: 1149 Updates eines MA um 03:00Z; das Delta ist bei K4-PRÜFER-Z/K3-PRÜFER-B GRÜN, vor dem Merge den Stand prüfen;
+   - Glocken-Ausnahme im Sweep (K4, beauftragt).
+   Shards erst, wenn r363 in Prod ist.
+4. **Duplikate zusammenführen:** Werkzeug `feat/mitarbeiter-zusammenfuehren` @ `96e939e6b`, GRÜN bei K3 und K4 (mit Auflagen). K3 schreibt den Bedien-Text. Der Deploy fährt Vorschau → Sicherung → `--ja`, Staging zuerst, dann Prod, je mit OK. Die Gruppen A–E sind entschieden. Zur **Gruppe F** (6 leere Probe-Fichen) entscheidet der Inhaber; K3-DUPLIKATE-F hat eine Frage offen.
+5. **Bestehende veraltete Prod-Ketten** (Liste aus `fix/planfolger-tiefe`, nur md5-Präfixe): Der Inhaber entscheidet, ob sie per Geste im LnwTab nachgeführt werden.
+
+**C. Diese Woche**
+6. **Egress 343/250 GB, Grace bis 26.11.:**
+   - K4 misst D2 dokumente → tables (`perf/d2-dokumente-tables`), damit der Boot `state:dokumente` (11,9 MB) nicht mehr voll lädt;
+   - zweiter Hebel: Köpfe und Ladewelle (`perf/boot-ladewelle`).
+7. **Lese-Schalter auf tables**, Domäne für Domäne: lohnsaetze (K3 bereitet vor), dann F2, dann D2. Verlauf nur auf Entscheid des Inhabers.
+8. **QCM vom 27.10.:** Die Stand-Prüfung K4-QCM-STAND ist GRÜN (K3-PRÜFER-D). Fehlendes kommt als kleine Fix-Zweige von K4.
+9. **MA Stufe 1a/1b:** K4 schreibt nur den Entscheid-Text. Der Inhaber entscheidet.
+
+**D. Bedienung**
+- Agenten: K3 und K4 laufen mit vielen Agenten, je RENDU zwei Prüfer (einer aus K3, einer aus K4). Shards **nicht** mehr als 3 parallel im K4-Container; sonst gibt es Timeouts und Worker-Abstürze. Lieber K3-Sitzungen mit eigenem Container nehmen.
+- Konto 1 hat kaum noch Nutzung. **Konto 3 übernimmt** nach `KOORDINATOR-REPRISE-PROMPT.md`.
 
 ## 6. Entscheide des Inhabers, Stand 20:05Z
 - **Duplikate** (mitarbeiter_email 6, mitarbeiter_name 11): Der Deploy zeigt die Paare **nur in seiner Sitzung**, der Inhaber entscheidet Paar für Paar. Nichts auf GitHub, nichts zusammenführen ohne OK.
