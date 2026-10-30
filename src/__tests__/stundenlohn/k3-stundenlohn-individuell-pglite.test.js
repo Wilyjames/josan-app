@@ -36,7 +36,7 @@ vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {},
 }));
 // Die zwei Wege, die das Gerät nicht hat : der KV (app_state) und die Tür der Tabelle — beide gehen an PGlite.
-const H = vi.hoisted(() => ({ db: null, wer: "lohn", U: null, verlauf: [], abgewiesen: 0 }));
+const H = vi.hoisted(() => ({ db: null, wer: "lohn", U: null, verlauf: [], abgewiesen: 0, ver: new Map() }));
 vi.mock("../../lib/verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: async (e) => { H.verlauf.push(e); return e; } }));
 async function als(wer, fn) {
   await H.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: H.U[wer], role: "authenticated" })]);
@@ -46,7 +46,9 @@ async function als(wer, fn) {
 vi.mock("../../lib/storage.js", async (orig) => {
   const o = await orig();
   return { ...o, DEMO: false, zeilenZuerst: () => false, dualSchreiben: () => false,
-    sGet: async (k, fb) => { const r = (await H.db.query("select value from public.app_state where key = $1", [k])).rows[0];
+    // wie storage.js:452 : jede Lesung setzt die CAS-Version der Seite neu
+    sGet: async (k, fb) => { const r = (await H.db.query("select value, version from public.app_state where key = $1", [k])).rows[0];
+      if (r) H.ver.set(k, Number(r.version));
       return r ? (typeof r.value === "string" ? JSON.parse(r.value) : r.value) : fb; } };
 });
 vi.mock("../../data/backendFlag.js", async (orig) => ({ ...(await orig()), backendFuer: (d) => (d === "lohn" ? "tables" : "kv") }));
@@ -86,10 +88,14 @@ const quelle = `${KEY}|loehne|${ANNA}|grundlohn`;
 const tabelle = async () => Number((await H.db.query("select satz from public.lohn_stundensaetze where source_key = $1", [quelle])).rows[0]?.satz);
 const kvStd = async () => (await lesen(H.db, KEY)).value.loehne[ANNA].std;
 
-/** Der KV-Schreiber des Schirms (spiegelSchreiben) : CAS auf die gelesene Version, als die Rolle. */
+/** Der KV-Schreiber des Schirms (spiegelSchreiben) : CAS auf die zuletzt GELESENE Version (H.ver), als die Rolle. */
 const kvSchreiber = (wer) => async (key, value) => {
-  const r = await aendern(H.db, wer, key, () => value);
-  return r.ok ? true : false;
+  try {
+    const r = await als(wer, () => H.db.query("update public.app_state set value = $2, version = version + 1, updated_at = now() where key = $1 and version = $3 returning version",
+      [key, JSON.stringify(value), H.ver.get(key)]));
+    if (!r.rows.length) return false;
+    H.ver.set(key, Number(r.rows[0].version)); return true;
+  } catch { return false; }
 };
 /** Was die Seite gelesen hat, dann die Eingabe « Std. » — der Weg von `setLohnSatz` → `setStammdaten`. */
 async function eintragen(wer, std) {
@@ -141,6 +147,22 @@ describe("K3-STUNDENLOHN · individueller Stundenlohn unter read_from.lohn = tab
     const e = await fehlerVon(L.stammdatenSchreiben(neu, { schreiben: kvSchreiber("lohn"), drole: "lohn" }));
     expect(e && e.message).toBe(KOLLISION_MELDUNG);
     expect([await kvStd(), await tabelle()], "nichts vom abgewiesenen Geste geschrieben").toEqual([26, 26]);
+  });
+
+  it("③b ein fremder Zuschlag zwischen Lesen und Speichern, Tabelle im Rückstand : Kollision, der Zuschlag bleibt (K4-PRÜFER-SL)", async () => {
+    H.wer = "lohn"; setVerlaufAkteur({ drole: "lohn", name: "Test lohn" });
+    L.lohnsaetzeVergessen();
+    const sd = await L.stammdatenLesen();   // die Seite liest, Zuschlag leer
+    const kv = (await lesen(H.db, KEY)).value;
+    await setzen(H.db, KEY, { ...kv, zuschlaege: { ...(kv.zuschlaege || {}), fremd: 30 } });   // ein anderer Mensch
+    await H.db.query("update public.lohn_stundensaetze set satz = 17 where source_key = $1", [quelle]);   // und die Tabelle hinkt
+    const neu = { ...sd, loehne: { ...sd.loehne, [ANNA]: { std: 31 } } };
+    const e = await fehlerVon(L.stammdatenSchreiben(neu, { schreiben: kvSchreiber("lohn"), drole: "lohn" }));
+    expect(e && e.message).toBe(KOLLISION_MELDUNG);
+    const nach = (await lesen(H.db, KEY)).value;
+    expect([nach.zuschlaege.fremd, nach.loehne[ANNA].std], "der fremde Zuschlag ist nicht überschrieben").toEqual([30, 26]);
+    // zurück auf den Stand von ③ für ④/⑤
+    await H.db.query("update public.lohn_stundensaetze set satz = 26 where source_key = $1", [quelle]);
   });
 
   it("④ die Abrechnung rechnet den eingetragenen Satz ; mit « gültig ab » erst ab diesem Tag", async () => {

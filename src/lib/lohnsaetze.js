@@ -1090,7 +1090,10 @@ async function tabelleNachziehen(altLs, neuLs) {
   let kv, ist;
   try { kv = await sGet(LOHNSAETZE_KEY, null); ist = await lohnZeilenLesen(); }
   catch { return false; }
-  if (lohnAenderungen(lohnKarte(kv), lohnKarte(altLs)).length) return false;
+  // K4-PRÜFER-SL 6523498889 : `sGet` vient de reposer la version CAS de la clé — l'écriture qui suit ne verra donc
+  // plus un changement d'autrui. On exige le KV ENTIER tel que la page l'a lu (taux, zuschlaege, vma, tout champ),
+  // clés triées (jsonb réordonne). Le moindre écart : collision, comme avant.
+  if (!gleicherWert(kv, altLs)) return false;
   const liste = lohnAenderungen(lohnKarte(neuLs), ist);
   try { if (liste.length) await lohnSchreiben(liste); }
   catch (e) { if (e && e.code === "satz_geaendert") return false; throw e; }
@@ -1103,4 +1106,11 @@ async function tabelleNachziehen(altLs, neuLs) {
     } catch { /* journal best-effort */ }
   }
   return true;
+}
+
+/** Égalité de valeur JSON, indépendante de l'ordre des clés (jsonb les réordonne). */
+function gleicherWert(a, b) {
+  const norm = (v) => (Array.isArray(v) ? v.map(norm)
+    : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, norm(v[k])])) : v);
+  return JSON.stringify(norm(a ?? null)) === JSON.stringify(norm(b ?? null));
 }
