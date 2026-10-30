@@ -48,6 +48,7 @@ import {
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
+import MaterialBaustellen from "./MaterialBaustellen.jsx";
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
 // afficher uniquement le nom de la Baustelle. Chaque entrée doit avoir une
@@ -826,6 +827,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <Kpi l="Menge draußen" v={kz.mengeDraussen} c={C.ink} />
           <Kpi l="Überfällig" v={kz.ueberfaellig} c={kz.ueberfaellig ? C.red : C.green} />
         </div>
+        {/* 30.10.2026 · Inhaber-Auftrag — die Hauptansicht gruppiert nach Baustelle: Ausgabe und Rückgabe Baustelle für Baustelle (MaterialBaustellen.jsx, baustellenSicht.js). */}
+        <MaterialBaustellen mat={mat} inventar={inventar} bewegungen={bewegungen} rueckgaben={rueckgaben} verbrauch={mat.verbrauch} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast} darfSchreiben={darfIchSchreiben} baustellen={baustellen} geplanteAuf={geplanteAuf} />
 
         {/* ---------- Bloc 18 : L'APERÇU ECHTZEIT — huit colonnes ---------- */}
         <section className="sec">

@@ -978,7 +978,7 @@ const kv = {
     if (eben && eben.artikelId === artikelId && eben.typ === typ
       && normName(eben.baustelle) === normName(baustelle)
       && Number(eben.menge) === m && Number(eben.einheitNr || 0) === (unit || 0)
-      && clean(eben.empfaenger || "") === (typ === "ausgabe" ? clean(empfaenger || "") : "")
+      && clean(eben.empfaenger || "") === (typ === "ausgabe" ? clean(empfaenger || "") : "") && (clean(eben.zustand) || "einsatzbereit") === (clean(zustand) || "einsatzbereit") // 30.10.2026 · K1-MATERIAL — 1 ok + 1 defekt zurück sind ZWEI Buchungen, kein Doppel-Scan
       && Date.now() - new Date(eben.ts).getTime() < 10000)
       throw new Error("Doppelter Scan erkannt — diese Buchung wurde eben schon erfasst");
     const neu = {
