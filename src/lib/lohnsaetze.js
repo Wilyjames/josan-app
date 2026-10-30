@@ -821,6 +821,10 @@ function lohnTeilWieGelesen(sd) {
   const gleich = (x, y) => LOHN_FELDER.every((f) => stabil(x[f] ?? null) === stabil(y[f] ?? null));
   const roh = lohnTeil(sd || {});
   if (gleich(roh, letzteLohnsaetze)) return true;
+  // Tabellenmodus (K4-PRÜFER-KL, #43 6523117215) : `lohnZuerst` hat schon den Unterschied
+  // roh ↔ Schirm an die Tabelle geschickt ; der KV muss nachziehen, sonst trägt die nächste
+  // Speicherung ein veraltetes `alt` und der Server antwortet `satz_geaendert`. Nur roh gleich.
+  if (lohnBackend() === "tables") return false;
   // `normSd` perd de l'information (un nombre nu dans `loehne`, `ab`…) : on ne compare
   // normalisé QUE si le geste est déjà sous cette forme — sinon un vrai changement
   // pourrait s'éluder. Dans le doute, la clé part (comme avant).
