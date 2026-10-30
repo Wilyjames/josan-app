@@ -58,6 +58,12 @@ describe("08-B1 · Unterkunft", { timeout: 30000 }, () => {
     expect(html).toMatch(/Erneut versuchen/);
     expect(html).not.toMatch(/skel-karte/);
   });
+  it("offline mit Stand im Cache: letzter Stand mit Band, kein Fehlerschirm (Prüfer-Hinweis 2)", async () => {
+    const html = await rendere(pfad, { toast: () => {} }, () => ({ ...FEHLER, data: [] }));
+    expect(html).toMatch(/data-zustand="veraltet"/);
+    expect(html).toMatch(/zuletzt gelesene Stand/);
+    expect(html).not.toMatch(/Unterkünfte konnten nicht geladen werden/);
+  });
   it("beim Laden bleibt das Skelett", async () => {
     const html = await rendere(pfad, { toast: () => {} }, () => LAEDT);
     expect(html).toMatch(/skel-karte/);
@@ -76,6 +82,12 @@ describe("09-M3 · Fuhrpark", () => {
     expect(html).not.toMatch(/Noch keine Fahrzeuge/);
     expect(html).toMatch(/Fuhrpark konnte nicht geladen werden/);
     expect(html).toMatch(/Erneut versuchen/);
+  });
+  it("offline mit Stand im Cache: der letzte Stand, kein Fehlerschirm (Prüfer-Hinweis 1)", async () => {
+    const stand = { fahrzeuge: [{ id: "fz-1", kennzeichen: "TEST-W1J-1", name: "Testbus" }], zuordnungen: [], einstellungen: {} };
+    const html = await rendere(pfad, { view: "fahrzeuge", mitarbeiter: [], data: null, toast: () => {}, drole: "verwaltung" }, () => ({ ...FEHLER, data: stand }));
+    expect(html).not.toMatch(/Fuhrpark konnte nicht geladen werden/);
+    expect(html).toMatch(/TEST-W1J-1/);
   });
   it("MA-Ansicht (App.jsx): der Fehlerzweig steht vor „kein Fahrzeug zugeordnet“", () => {
     const app = readFileSync(fileURLToPath(new URL("../legacy/App.jsx", import.meta.url)), "utf8");
