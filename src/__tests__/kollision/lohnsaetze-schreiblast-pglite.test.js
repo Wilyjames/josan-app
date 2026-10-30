@@ -130,6 +130,20 @@ describe("K3-KOLL-LOHN — eine Fiche speichern schreibt den Lohnschlüssel nich
     expect(n.schreib[LOHNSAETZE_KEY]).toBe(1);
   });
 
+  it("ein Satz in Rohform (nackte Zahl) geändert : er geht — normSd verschluckt keine Änderung", async () => {
+    const n = zaehler(); const A = geraet(n);
+    await db.exec("delete from app_state");
+    const roh = { loehne: { x1: 18, x2: 17 } };
+    await db.query("insert into app_state values ($1, $2, 1), ($3, $4, 1)",
+      [STAMMDATEN_KEY, JSON.stringify(SD0()), LOHNSAETZE_KEY, JSON.stringify(roh)]);
+    MEM[STAMMDATEN_KEY] = SD0(); MEM[LOHNSAETZE_KEY] = roh;
+    await A.sehen(STAMMDATEN_KEY); await A.sehen(LOHNSAETZE_KEY);
+    await stammdatenLesen();
+    await stammdatenSchreiben({ ...SD0(), loehne: { x1: 19, x2: 17 } }, { schreiben: A.schreiben, drole: "master" });
+    expect(n.schreib[LOHNSAETZE_KEY]).toBe(1);
+    expect((await lesen(LOHNSAETZE_KEY)).value.loehne.x1).toBe(19);
+  });
+
   it("ohne Lesen dieser Seite geht der Lohnteil wie bisher (nichts wird vermutet)", async () => {
     const n = zaehler(); const A = geraet(n);
     await A.sehen(STAMMDATEN_KEY); await A.sehen(LOHNSAETZE_KEY);

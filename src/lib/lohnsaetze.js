@@ -818,9 +818,15 @@ function lohnTeilGeaendert(sd) {
  *  peut porter la forme brute — comparer brut ne serait jamais égal. */
 function lohnTeilWieGelesen(sd) {
   if (letzteLohnsaetze === null || typeof letzteLohnsaetze !== "object") return false;
-  const blob = ohneLohnTeil(sd || {});
-  const jetzt = lohnTeil(normSd(sd || {})), gelesen = lohnTeil(normSd(verschmelzen(blob, letzteLohnsaetze)));
-  return LOHN_FELDER.every((f) => stabil(jetzt[f] ?? null) === stabil(gelesen[f] ?? null));
+  const gleich = (x, y) => LOHN_FELDER.every((f) => stabil(x[f] ?? null) === stabil(y[f] ?? null));
+  const roh = lohnTeil(sd || {});
+  if (gleich(roh, letzteLohnsaetze)) return true;
+  // `normSd` perd de l'information (un nombre nu dans `loehne`, `ab`…) : on ne compare
+  // normalisé QUE si le geste est déjà sous cette forme — sinon un vrai changement
+  // pourrait s'éluder. Dans le doute, la clé part (comme avant).
+  const jetzt = lohnTeil(normSd(sd || {}));
+  if (!gleich(jetzt, roh)) return false;
+  return gleich(jetzt, lohnTeil(normSd(verschmelzen(ohneLohnTeil(sd || {}), letzteLohnsaetze))));
 }
 function stabil(v) {
   if (Array.isArray(v)) return "[" + v.map(stabil).join(",") + "]";
