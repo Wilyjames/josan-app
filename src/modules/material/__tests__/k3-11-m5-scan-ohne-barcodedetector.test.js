@@ -9,6 +9,7 @@ import QRCode from "qrcode";
 import jsQR from "jsqr";
 import { qrLeserArt, dekodiereBild, qrLeserErstellen } from "../qrLeser.js";
 import { matDeepLink } from "../../../lib/qr.js";
+import { kameraGrund } from "../kamera.js";
 
 const SCAN = readFileSync(new URL("../components/MaterialScan.jsx", import.meta.url), "utf8");
 
@@ -65,6 +66,23 @@ describe("11-M5 · QR-Scan ohne BarcodeDetector", () => {
     expect(SCAN).toMatch(/import \{ qrLeserErstellen \} from "\.\.\/qrLeser\.js";/);
     expect(SCAN).toMatch(/detector = await qrLeserErstellen\(window\)/);
     expect(SCAN).toMatch(/const wert = await detector\.lesen\(videoRef\.current\);/);
+  });
+
+  it("jsQR lädt nicht (Chunk-404, offline): kein „Kamera verweigert“, sondern der allgemeine Rückfall", async () => {
+    const fehler = new TypeError("Failed to fetch dynamically imported module");
+    const win = { document: { createElement: () => ({ getContext: () => ({}) }) } };
+    await expect(qrLeserErstellen(win, { laden: () => Promise.reject(fehler) })).rejects.toBe(fehler);
+    // Selbst wenn er als Zugriffsfehler gewertet würde: kein Ablehnungsgrund.
+    for (const pf of [null, "ios", "android"]) expect(kameraGrund(fehler, pf)).toBe(null);
+    // Und im Schirm: `zugriff = false` fällt NACH getUserMedia und VOR qrLeserErstellen.
+    const gum = SCAN.indexOf("navigator.mediaDevices.getUserMedia");
+    const zu = SCAN.indexOf("zugriff = false;", gum);
+    const leser = SCAN.indexOf("detector = await qrLeserErstellen(window)", gum);
+    expect(gum).toBeGreaterThan(0);
+    expect(zu).toBeGreaterThan(gum);
+    expect(leser).toBeGreaterThan(zu);
+    expect(SCAN).toMatch(/const grund = zugriff \? kameraGrund\(e, plattformVon\(\)\) : null;/);
+    expect(SCAN).toMatch(/!grund \? tt\("Kamera nicht verfügbar — bitte Code manuell eingeben"\)/);
   });
 
   it("jsQR nur per dynamischem Import (eigener Chunk)", () => {

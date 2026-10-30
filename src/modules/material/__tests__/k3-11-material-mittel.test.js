@@ -80,12 +80,13 @@ describe("11-K2 · Sieben Reiter auf 390 px: eine Zeile, die waagerecht scrollt"
     const i = APP.indexOf('data-anker="mat-volet-woche"');
     expect(APP.slice(Math.max(0, i - 120), i)).toMatch(/<div className="seg2 mat-reiter">/);
   });
-  it("≤ 430 px: nowrap + overflow-x, und das Raster ≤ 620 px lässt mat-reiter aus", () => {
-    const i = STYLES.indexOf("@media(max-width:430px){\n .seg2.wrap.ln-reiter");
+  it("≤ 430 px: eigener Block nowrap + overflow-x; ln-Block unberührt; das Raster ≤ 620 px lässt mat-reiter aus", () => {
+    const i = STYLES.indexOf("@media(max-width:430px){.seg2.mat-reiter{");
     expect(i).toBeGreaterThan(0);
-    const block = STYLES.slice(i, STYLES.indexOf("\n}\n", i) + 3);
-    expect(block).toMatch(/\.seg2\.mat-reiter\{flex-wrap:nowrap|,\.seg2\.mat-reiter\{flex-wrap:nowrap/);
+    const block = STYLES.slice(i, STYLES.indexOf("}}", i) + 2);
+    expect(block).toMatch(/\.seg2\.mat-reiter\{flex-wrap:nowrap;overflow-x:auto;/);
     expect(block).toMatch(/\.seg2\.mat-reiter>button\{flex:none\}/);
+    expect(STYLES).toContain("@media(max-width:430px){\n .seg2.wrap.ln-reiter{flex-wrap:nowrap;");
     expect(STYLES).toMatch(/\.seg2:not\(\.ln-reiter\):not\(\.mat-reiter\)\{display:grid/);
     expect(STYLES).toMatch(/\.seg2:not\(\.ln-reiter\):not\(\.mat-reiter\)>button\{min-width:0/);
   });

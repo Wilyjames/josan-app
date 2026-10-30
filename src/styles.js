@@ -2915,11 +2915,11 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
    .seg2 button{flex:1 1 auto} du bloc telephone. Au bureau, rien ne
    change : la rangee revient a la ligne comme avant. */
 @media(max-width:430px){
- .seg2.wrap.ln-reiter,.seg2.mat-reiter{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
+ .seg2.wrap.ln-reiter{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
   scrollbar-width:thin;max-width:100%}
- .seg2.wrap.ln-reiter>button,.seg2.mat-reiter>button{flex:none}
+ .seg2.wrap.ln-reiter>button{flex:none}
 }
-[data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}
+[data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}@media(max-width:430px){.seg2.mat-reiter{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;max-width:100%}.seg2.mat-reiter>button{flex:none}}/* 11-K2 : les sept onglets Material défilent comme ln-reiter, bloc à part */
 [data-theme=dark] .ln-panel{background:#1B222D;border-color:#2E3947}
 [data-theme=dark] .ln-card-t,[data-theme=dark] .ln-panel-t{color:#D8DFE9}
 [data-theme=dark] .ln-vrow{border-color:#232C39}
