@@ -174,7 +174,8 @@ describe("JOSAN-V2-L17 — un pas de mois se compte en mois", () => {
   });
 
   it("la source pose bien `setDate(1)` avant de changer de mois", () => {
-    expect(SRC).toMatch(/d\.setDate\(1\);\s*\n\s*d\.setMonth\(d\.getMonth\(\) \+ richtung\);/);
+    // K4-Lücke G16 : le pas vaut 3 mois en « quartal » — `setDate(1)` reste AVANT `setMonth`.
+    expect(SRC).toMatch(/d\.setDate\(1\);\s*\n\s*d\.setMonth\(d\.getMonth\(\) \+ richtung \* \(periode === "quartal" \? 3 : 1\)\);/);
   });
 
   it("et avant de changer d annee — le 29 fevrier a le meme piege", () => {

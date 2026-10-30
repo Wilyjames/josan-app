@@ -304,7 +304,11 @@ describe("BUGS-947 L11 · S140-6 — un zero qui n'a pas ete mesure n'est pas un
       .toContain("const geldStumm = !!zahlen.geldFehler");
     expect(GF_COCKPIT, "les montants ne passent pas par le filtre de la mesure")
       .toMatch(/const geld = \(wert\) => \(geldStumm \? tt\("nicht gemessen"\) : euro\(wert\)\)/);
-    for (const champ of ["geld(k.erloese)", "geld(k.kostenGesamt)", "geld(k.gewinn)",
+    // 30.10.2026 · K4-Lücke G15 : Kosten et Gewinn contiennent le Lohn ; ils passent par
+    // `geldMitLohn`, qui se tait AUSSI quand le Lohn manque — et toujours quand `geldStumm`.
+    expect(GF_COCKPIT, "geldMitLohn ne se tait plus avec geldStumm")
+      .toMatch(/const lohnStumm = geldStumm \|\| !!zahlen\.lohnFehlt; const geldMitLohn = \(wert\) => \(lohnStumm \? tt\("nicht gemessen"\) : euro\(wert\)\)/);
+    for (const champ of ["geld(k.erloese)", "geldMitLohn(k.kostenGesamt)", "geldMitLohn(k.gewinn)",
       "geld(p.betrag)"]) {
       expect(GF_COCKPIT, `${champ} chiffre encore une mesure qui n'a pas eu lieu`)
         .toContain(champ);
@@ -312,7 +316,9 @@ describe("BUGS-947 L11 · S140-6 — un zero qui n'a pas ete mesure n'est pas un
   });
 
   it("…et la MARGE se tait : un pourcentage de zeros non mesures est faux", () => {
-    expect(GF_COCKPIT).toContain("!geldStumm && k.marge != null");
+    // K4-Lücke G15 : `lohnStumm` (= geldStumm || Lohn fehlt) — la marge se tait dans les deux cas.
+    expect(GF_COCKPIT).toContain("const lohnStumm = geldStumm || !!zahlen.lohnFehlt;");
+    expect(GF_COCKPIT).toContain("!lohnStumm && k.marge != null");
   });
 
   it("le libelle est celui que la maison emploie DEJA (aucune clef neuve a i18n)", () => {

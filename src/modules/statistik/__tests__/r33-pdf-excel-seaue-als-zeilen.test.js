@@ -35,7 +35,8 @@ describe("R3.3 Statistik — PDF/Excel: die Töpfe ohne Baustelle stehen als Zei
     const excel = src.slice(src.indexOf("const excel = async"), src.indexOf("Export DATEV"));
     expect(pdf).toMatch(/const res = resExport;/);
     expect(excel).toMatch(/const res = resExport;/);
-    expect(src).toMatch(/const exportZeilen = \[\.\.\.res\.zeilen, \.\.\.seauExportZeilen\(res\)\]/);
-    expect(src).toMatch(/const resExport = \{ \.\.\.res, zeilen: exportZeilen \}/);
+    // K4-Lücke G15/G16 : les lignes Baustelle viennent de la sicht d'export, les Töpfe restent.
+    expect(src).toMatch(/const exportZeilen = \[\.\.\.sicht\.res\.zeilen, \.\.\.seauExportZeilen\(res\)\]/);
+    expect(src).toMatch(/const resExport = \{ \.\.\.sicht\.res, zeilen: exportZeilen \}/);
   });
 });
