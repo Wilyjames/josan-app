@@ -2536,6 +2536,12 @@
       "spalte:backfill_sicherungen.tag",
       "spalte:backfill_sicherungen.zeile",
       "tabelle:backfill_sicherungen"
+    ],
+    "20261031123400": [
+      "funktion:backfill_schicht_leer(p_id uuid)",
+      "funktion:backfill_woche_ersetzen(p_tag text, p_schichten jsonb, p_loeschen boolean, p_lauf uuid, p_nur_leere boolean, p_probe boolean)",
+      "koerper:backfill_schicht_leer(p_id uuid)",
+      "koerper:backfill_woche_ersetzen(p_tag text, p_schichten jsonb, p_loeschen boolean, p_lauf uuid, p_nur_leere boolean, p_probe boolean)"
     ]
   }
 }

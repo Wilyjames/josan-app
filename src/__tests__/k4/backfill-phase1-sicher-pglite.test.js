@@ -278,7 +278,7 @@ describe("④ kv + trocken : die Zählung stimmt, nichts geschrieben", () => {
 });
 
 describe("⑤ kv ohne loeschen : fehlende Schichten bleiben, nur gezählt", () => {
-  it("Mittwoch bleibt mit Kaskaden ; Montag überschrieben, sein Vorher steht in der Sicherung", async () => {
+  it("Mittwoch bleibt mit Kaskaden ; der Montag mit Inhalt wird nicht mehr überschrieben (QCM D12)", async () => {
     await readFrom({ planung: "kv" });
     const vorher = await stand();
     const r = await rufen({ phase: 1 });
@@ -292,8 +292,45 @@ describe("⑤ kv ohne loeschen : fehlende Schichten bleiben, nur gezählt", () =
     expect(mi(nachher.schicht_zeilen)).toEqual(mi(vorher.schicht_zeilen));
     expect(mi(nachher.zuweisungen)).toEqual(mi(vorher.zuweisungen));
     expect(mi(nachher.leistungsnachweise)).toEqual(mi(vorher.leistungsnachweise));
-    expect(nachher.schichten.find((s) => s.id === S_MO).von).toBe("07:00:00");
+    // 30.10.2026 · QCM D12 (Entscheid des Inhabers, QCM-2026-10-30.md) :
+    // « Recopie vers les nouvelles tables sans écraser → a) Seulement les
+    // lignes vides ». Der Montag TRÄGT etwas (seine Zeit, seine Zuweisung,
+    // seine Enkel), also fasst der Backfill ihn nicht mehr an — und darum
+    // steht hier auch kein Foto « ueberschreiben » mehr. Nichts ist
+    // weggefallen: die Wache auf DAS FOTO VOR DEM ÜBERSCHREIBEN steht
+    // unverändert im Fall ⑤b darunter, der das Überschreiben ausdrücklich
+    // verlangt (`p_nur_leere => false`) — der einzige Weg, auf dem es jetzt
+    // noch passiert. Der Aufruf der deployten v12 hat vier Argumente und
+    // landet auf dem sicheren Standard.
+    expect(nachher.schichten.find((s) => s.id === S_MO).von, "Montag: der Tabellen-Wert bleibt (QCM D12)").toBe("06:00:00");
+    expect(nachher.schichten.find((s) => s.id === S_MO)).toEqual(vorher.schichten.find((s) => s.id === S_MO));
     const lauf = r.body.stats.sicherungLauf;
+    const mo = await q(`select zeile from public.backfill_sicherungen where lauf_id = $1 and tabelle = 'schichten' and grund = 'ueberschreiben'`, [lauf]);
+    expect(mo, "nichts überschrieben, also nichts zu fotografieren").toEqual([]);
+    // Und die Zuweisung des Montags wird nicht ersetzt: ihre Enkel bleiben.
+    // (Der Dienstag ist neu und bringt seine eigene Zuweisung mit — gezählt
+    // wird darum je Schicht, nicht die ganze Tabelle.)
+    const moZ = (x) => x.filter((z) => z.schicht_id === S_MO);
+    expect(moZ(nachher.zuweisungen)).toEqual(moZ(vorher.zuweisungen));
+    expect(nachher.checkins.find((c) => c.zuweisung_id === Z[S_MO]), "Montag nicht angefasst: der Checkin bleibt").toBeTruthy();
+    expect(nachher.checkins.find((c) => c.zuweisung_id === Z[S_MI]), "Mittwoch: Checkin bleibt").toBeTruthy();
+    const geloeschtGesichert = await q(`select count(*)::int n from public.backfill_sicherungen where lauf_id = $1 and grund = 'loeschen'`, [lauf]);
+    expect(geloeschtGesichert[0].n).toBe(0);
+  });
+});
+
+describe("⑤b das Foto VOR dem Überschreiben, wenn das Überschreiben ausdrücklich verlangt wird (QCM D12)", () => {
+  it("p_nur_leere => false : Montag überschrieben, sein Vorher und seine Enkel stehen in der Sicherung", async () => {
+    const vorher = await stand();
+    const lauf = "11111111-1111-4111-8111-111111111111";
+    const koerper = [{ source_key: `plan:${T}:b0:t0`, baustelle_id: BST, datum: "2026-11-02",
+      von: "07:00", bis: "15:00", typ: null, status: "geplant", kritisch: false, notiz: null,
+      zuweisungen: [{ mitarbeiter_id: MA, funktion: "SIPO" }] }];
+    const r = (await q(`select public.backfill_woche_ersetzen($1, $2::jsonb, false, $3::uuid, false, false) r`,
+      [T, JSON.stringify(koerper), lauf]))[0].r;
+    expect(r).toMatchObject({ nur_leere: false, probe: false, uebersprungen: 0, schichten: 1 });
+    const nachher = await stand();
+    expect(nachher.schichten.find((s) => s.id === S_MO).von).toBe("07:00:00");
     const mo = await q(`select zeile from public.backfill_sicherungen where lauf_id = $1 and tabelle = 'schichten' and grund = 'ueberschreiben'`, [lauf]);
     expect(mo.map((x) => x.zeile.id)).toEqual([S_MO]);
     expect(mo[0].zeile.von).toBe("06:00:00");
@@ -306,8 +343,7 @@ describe("⑤ kv ohne loeschen : fehlende Schichten bleiben, nur gezählt", () =
     expect((await enkel("psa_quittungen")).map((z) => z.zuweisung_id), "Enkel psa_quittungen (Rekursion)").toEqual([Z[S_MO]]);
     expect(nachher.checkins.find((c) => c.zuweisung_id === Z[S_MO]), "der Checkin ging mit der ersetzten Zuweisung").toBeUndefined();
     expect(nachher.checkins.find((c) => c.zuweisung_id === Z[S_MI]), "Mittwoch: Checkin bleibt").toBeTruthy();
-    const geloeschtGesichert = await q(`select count(*)::int n from public.backfill_sicherungen where lauf_id = $1 and grund = 'loeschen'`, [lauf]);
-    expect(geloeschtGesichert[0].n).toBe(0);
+    expect(vorher.schichten.find((s) => s.id === S_MO).von).toBe("06:00:00");
   });
 });
 
@@ -350,7 +386,12 @@ describe("⑦ die Migration allein : der Aufruf der deployten v12 (zwei Argument
     expect(nachher.zuweisungen).toEqual(vorher.zuweisungen);
   });
   it("Rechte : nur service_role führt die neuen Funktionen aus", async () => {
-    for (const f of ["public.backfill_woche_ersetzen(text, jsonb, boolean, uuid)", "public.backfill_sicherung_ablegen(uuid, text, text, text, uuid[], integer)"]) {
+    // QCM D12 (30.10.2026) : die Signatur trägt jetzt p_nur_leere und p_probe.
+    // Die alte vierstellige fällt mit der Migration, damit der Aufruf mit vier
+    // Argumenten nicht zweideutig wird — die Rechte sind unverändert.
+    for (const f of ["public.backfill_woche_ersetzen(text, jsonb, boolean, uuid, boolean, boolean)",
+      "public.backfill_schicht_leer(uuid)",
+      "public.backfill_sicherung_ablegen(uuid, text, text, text, uuid[], integer)"]) {
       const [x] = await q(`select has_function_privilege('service_role', $1, 'EXECUTE') s, has_function_privilege('authenticated', $1, 'EXECUTE') a,
                                   has_function_privilege('anon', $1, 'EXECUTE') n`, [f]);
       expect(x, f).toEqual({ s: true, a: false, n: false });
