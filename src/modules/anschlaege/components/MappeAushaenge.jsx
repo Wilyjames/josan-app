@@ -55,8 +55,8 @@ export function MappeAushaengeListe({ offen = null, onGehZu = null }) {
 }
 
 function MappeAushaengeGelesen({ leser, onGehZu }) {
-  const storeQ = RQ.useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => anschlaegeRepository.list() });
-  const lesQ = RQ.useQuery({ queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen() });
+  const storeQ = RQ.useQuery({ meta: { lesefehler: "Aushänge" }, queryKey: ANSCHLAEGE_QK, queryFn: () => anschlaegeRepository.list() });
+  const lesQ = RQ.useQuery({ meta: { lesefehler: "Aushang-Lesungen" }, queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen() });
   const offen = aushaengeZuBestaetigen(
     storeQ.isSuccess ? storeQ.data : null, lesQ.isSuccess ? (lesQ.data || {}) : null, leser);
   return <MappeAushaengeListe offen={offen} onGehZu={onGehZu} />;

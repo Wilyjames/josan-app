@@ -8,7 +8,7 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js"; import { LeerOderFehler } from "../../../components/LeseFehler.jsx";
 import { frage } from "../../../lib/frage.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -305,7 +305,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
 
         <div className="an-liste">
           {an.liste.length === 0
-            ? <div className="empty">{tt("Noch keine Anschläge.")}</div>
+            ? <LeerOderFehler fehler={an.fehler} onErneut={an.erneut}>{tt("Noch keine Anschläge.")}</LeerOderFehler>   /* K1-FEHLERTEXTE-2 (G6) */
             : an.liste.map((a) => {
                 const gelesen = an.hatGelesen(a.id);
                 //  S62 — cet avis me vise-t-il, MOI, aujourd'hui ? (même règle

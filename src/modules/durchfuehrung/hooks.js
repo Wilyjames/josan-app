@@ -31,7 +31,7 @@ export function useDurchfuehrung(week, { jetzt } = {}) {
   }, []);
 
   return {
-    laedt: q.isLoading, state: q.data || {}, liste, bilanz: zahlen, badge: badge(liste), busy, abgesagt,
+    laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch, state: q.data || {}, liste, bilanz: zahlen, badge: badge(liste), busy, abgesagt,   // K1-FEHLERTEXTE-2 (G6) : fehler/erneut
     setzen: (a) => aktion(() => durchfuehrungRepository.setzen(a)),
     alleDurchgefuehrt: (a) => aktion(() => durchfuehrungRepository.alleDurchgefuehrt(a)),
     refresh: q.refetch,

@@ -187,8 +187,8 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
   darfSpeichern, akteur, toast }) {
   const vw = useVerwaltung();
   const mat = useMaterial();
-  const qE = useQuery({ queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() });
-  const qP = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"], queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
+  const qE = useQuery({ meta: { lesefehler: "Unterkunft-Entscheidungen" }, queryKey: ["unterkunft", "entscheidungen"], queryFn: () => unterkunftEntscheidungRepository.liste() });
+  const qP = useQuery({ meta: { lesefehler: "Unterkunft-Entscheidungsregeln" }, queryKey: ["unterkunft", "entscheidung-regeln"], queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
   const ergebnis = useMemo(() => machbarkeit({
     auftrag: lauf.auftrag,
     weeks: Array.isArray(weeks) ? weeks : null,

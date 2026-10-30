@@ -10,7 +10,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { euro, euroOderStrich } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID (13 h 30) : « avant un acte qui peut être
@@ -152,7 +152,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   //  catalogue dans les six langues ; la graphie des mois vient de
   //  `monthLabel`, qui suit déjà la langue active.
   // ============================================================
-  const alleQ = useQuery({
+  const alleQ = useQuery({ meta: { lesefehler: "Monatsabschlüsse" },
     queryKey: ["abschluss"],
     queryFn: () => abschlussRepository.list(),
   });
@@ -239,6 +239,8 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   };
 
   if (laedt) return null;
+  // K1-FEHLERTEXTE-2 (G6) : der Stand des Monats nicht gelesen — kein « offen », sondern « nicht geladen ».
+  if (q.isError) return <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Der Monatsabschluss konnte nicht geladen werden — ob der Monat offen oder geschlossen ist, ist gerade nicht bekannt.")} />;
 
   return (
     <section className="sec">

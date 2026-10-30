@@ -23,7 +23,7 @@ export function useLohnKonfig() {
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["lohn"] });
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       konfig,
       konfigSetzen: async (patch) => {
         const r = await lohnRepository.konfigSetzen(patch);
@@ -33,7 +33,7 @@ export function useLohnKonfig() {
       refresh,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isError, q.refetch]);
 }
 
 // ============================================================
@@ -73,7 +73,7 @@ export function useLohnSonderfaelle() {
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["lohn", "sonderfaelle"] });
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       karte,
       setzen: async (args) => {
         const r = await (await import("./sonderfall.js")).sonderfallRepository.setzen(args);
@@ -88,5 +88,5 @@ export function useLohnSonderfaelle() {
       refresh,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isError, q.refetch]);
 }

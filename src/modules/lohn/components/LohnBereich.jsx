@@ -1048,7 +1048,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     <div className="kf-lt stk">
       <QuellenFehler className="hint lohn-leer" text={tt("die angezeigten Zahlen sind unvollständig.")} quellen={[["Verwaltung", vwQ.isError, vwQ.refetch], ["Anträge", antraegeQ.isError, antraegeQ.refetch],
         ["Vorschüsse", vorQ.isError, vorQ.refetch], ["Klärungen", klaerQ.isError, klaerQ.refetch],
-        ["Monatsabschluss", abschlussQ.isError, abschlussQ.refetch], ["Freigaben", freigabenQ.isError, freigabenQ.refetch]]} />
+        ["Monatsabschluss", abschlussQ.isError, abschlussQ.refetch], ["Freigaben", freigabenQ.isError, freigabenQ.refetch],
+        ["Tank-Abzüge", az.fehler, az.erneut]]} />
       {/* §8.2 — LE PRÜFASSISTENT, EN TÊTE. On regarde d'abord ce qui cloche,
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
@@ -1775,7 +1776,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   return (
     <div className="kf-lt stk">
       <QuellenFehler className="hint lohn-leer" text={tt("die angezeigten Zahlen sind unvollständig.")} quellen={[["Verwaltung", vwQ.isError, vwQ.refetch], ["Anträge", antraegeQ.isError, antraegeQ.refetch],
-        ["Sonstige Anträge", vq.isError, vq.refetch], ["Freigaben", freigabenQ.isError, freigabenQ.refetch]]} />
+        ["Sonstige Anträge", vq.isError, vq.refetch], ["Freigaben", freigabenQ.isError, freigabenQ.refetch],
+        ["Tank-Abzüge", kfz.fehler, kfz.erneut]]} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📈</span>
           <span className="sec-t">{tt("MITARBEITER-VERLAUF")}</span>
@@ -2767,7 +2769,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           placeholder={tt("Mitarbeiter suchen …")} onChange={(e) => setSuche(e.target.value)}
           title={tt("Gilt in allen Lohn-Bereichen: Monat, Verlauf, Nachweis/AZK, Büro, Abzüge")}/>
       </div>
-      <QuellenFehler className="hint lohn-leer" text={tt("die angezeigten Zahlen sind unvollständig.")} quellen={[["Bestätigungen", confQ.isError, confQ.refetch], ["Verwaltung", abzVwQ.isError, abzVwQ.refetch], ["Anträge", abzAntraegeQ.isError, abzAntraegeQ.refetch]]} />
+      <QuellenFehler className="hint lohn-leer" text={tt("die angezeigten Zahlen sind unvollständig.")} quellen={[["Lohn-Konfiguration", kf.fehler, kf.erneut], ["Sonderfälle", sfall.fehler, sfall.erneut], ["Bestätigungen", confQ.isError, confQ.refetch], ["Verwaltung", abzVwQ.isError, abzVwQ.refetch], ["Anträge", abzAntraegeQ.isError, abzAntraegeQ.refetch]]} />
       {seg === "monat" && <MonatTab {...gemein} fremdJeWoche={fremdJeWoche} monatZiel={tabZiel && tabZiel.monat ? tabZiel : null} />}
       {seg === "verlauf" && <VerlaufTab {...gemein} />}
       {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la

@@ -31,7 +31,7 @@ export function useNotation() {
       return r;
     };
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       bewertungEreignisse: daten.bewertungEreignisse || [],
       stellungnahmen: daten.stellungnahmen || [],
       // 05.09.2026 — décision n°20 : les points de note CONSTATÉS PAR LA
@@ -71,7 +71,7 @@ export function useNotation() {
       bewertungLoeschen: aktion((a) => notationRepository.bewertungLoeschen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isError, q.refetch]);
 }
 
 // ============================================================
@@ -97,7 +97,7 @@ export function useMeineStellungnahmen(mitarbeiterId) {
   });
   const liste = q.data;
   return useMemo(() => ({
-    laedt: q.isLoading,
+    laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
     liste: liste || [],
     // Ce qu'on attend ENCORE de lui — le seul compteur dont il ait besoin.
     offen: (liste || []).filter((s) => s.status === "offen" && !s.beantwortet),
@@ -106,5 +106,5 @@ export function useMeineStellungnahmen(mitarbeiterId) {
       queryClient.invalidateQueries({ queryKey: ["notation"] });
       return r;
     },
-  }), [liste, q.isLoading]);
+  }), [liste, q.isLoading, q.isError, q.refetch]);
 }

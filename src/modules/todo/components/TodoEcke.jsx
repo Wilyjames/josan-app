@@ -14,7 +14,7 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
 // `aufgabeLoeschenMitFrage`.
 import { frage } from "../../../lib/frage.js";
@@ -815,6 +815,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
   };
 
   if (td.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+  if (td.fehler) return <LeseFehlerHinweis fehler onErneut={td.erneut} className="hint" />;   // K1-FEHLERTEXTE-2 (G6)
 
   return (
     <div className="kf-lt">

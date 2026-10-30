@@ -28,7 +28,7 @@
 //  `logic.js#CHAT_ABTEILUNGEN`, une seule autorité pour les deux bouts.
 // ============================================================
 import { useState, useMemo } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeerOderFehler } from "../../../components/LeseFehler.jsx";
 import { useAbteilungPosteingang } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../logic.js";
@@ -167,10 +167,11 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
       )}
 
       {sichtbar.length === 0 ? (
-        <div className="hint">{zeigeArchiv
+        /* K1-FEHLERTEXTE-2 (G6) : die Abfrage meldet sich im Kanal (`abfrage:Abteilungs-Posteingang`) — gefallen heißt « nicht geladen » */
+        <LeerOderFehler quelle="abfrage:Abteilungs-Posteingang" className="hint">{zeigeArchiv
           ? tt("Keine archivierte Unterhaltung.")
           : (maGewaehlt ? tt("Von diesem Mitarbeiter liegt hier nichts Offenes.")
-            : tt("Noch keine Nachricht von einem Mitarbeiter an deine Abteilung."))}</div>
+            : tt("Noch keine Nachricht von einem Mitarbeiter an deine Abteilung."))}</LeerOderFehler>
       ) : (
         <div className="chat-schichtliste">
           {sichtbar.map((f) => (

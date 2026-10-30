@@ -32,7 +32,7 @@ import { useState } from "react";
 // `LANG` est une liaison VIVE du module i18n (réassignée par `setActiveLang`,
 // n°348) : la lire au moment de l'envoi donne la langue dans laquelle il vient
 // d'écrire, pas celle du chargement de l'écran.
-import { tt, LANG } from "../../../i18n.js";
+import { tt, LANG } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
 import { useMeineStellungnahmen } from "../hooks.js";
@@ -89,6 +89,7 @@ export default function MaStellungnahme({ me, toast, nurLesen = false }) {
   const st = useMeineStellungnahmen(me && me.id);
   // Rien à dire ⇒ rien à l'écran. Un panneau vide sur le téléphone d'un homme
   // qui n'a aucune affaire lui apprendrait seulement que la maison en tient.
+  if (st.fehler) return <LeseFehlerHinweis fehler onErneut={st.erneut} className="hint" text={tt("Deine Stellungnahmen konnten nicht geladen werden.")} />;   // K1-FEHLERTEXTE-2 (G6)
   if (st.laedt || !st.liste.length) return null;
   // S179-1 : la carte attend le verdict. `true` = écrit, le champ peut se
   // vider ; `false` = rien n'est parti, le texte reste.

@@ -93,7 +93,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   // une absence que personne n'avait constatée. Même clé de requête que le
   // board (`DURCH_QK`) : le repository l'invalide à chaque constat, les deux
   // panneaux du même écran ne peuvent donc pas diverger d'un clic.
-  const durchQ = useQuery({ queryKey: DURCH_QK, queryFn: () => durchfuehrungRepository.list() });
+  const durchQ = useQuery({ meta: { lesefehler: "Durchführung" }, queryKey: DURCH_QK, queryFn: () => durchfuehrungRepository.list() });
   const wochenTag = (week && week.tag) || null;
   useEffect(() => { let ok = true;
     klaerungRepository.liste().then((l) => { if (ok) setKlaerungen(l || []); }).catch(() => {});
@@ -479,7 +479,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             const nb = feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "";
             // R3.3 · F5 : « ok » (= payé sur l'Ist) seulement par un profil qui libère (sonder.ist_freigabe).
             const st = istMarkeNachKorrektur({ rolle: drole, vorher: jetzt[pk] || null, von: nv, bis: nb });
-            const { st: _altSt, ...ohneSt } = jetzt[pk] || {};
+            const { st: _altSt, ...ohneSt } = jetzt[pk] || {}; // eslint-disable-line no-unused-vars -- K1-FEHLERTEXTE-2 : « st » wird bewusst abgestreift
             const neu = { ...jetzt, [pk]: { ...ohneSt, ...(st ? { st } : {}), von: nv, bis: nb } };
             istRef.current = neu;
             if (el) el.value = wert;

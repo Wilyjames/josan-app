@@ -32,7 +32,7 @@ export function useFuhrpark() {
       return r;
     };
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       // R33 : « gelesen » ist nicht « leer ». Solange `uebersicht()` lädt oder
       // gescheitert ist, liefert dieser Hook das Ersatzobjekt mit
       // `fahrzeuge: []` — wer daraus Schlüsse zieht (der TÜV-Wächter räumt
@@ -101,13 +101,13 @@ export function useFuhrpark() {
       panneStatusSetzen: aktion(({ id, ...p }) => fuhrparkRepository.panneStatusSetzen(id, p)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, q.isSuccess]);
+  }, [q.data, q.isLoading, q.isError, q.refetch, q.isSuccess]);
 }
 
 /** Verbrauch programmé (Auto & Bus) — repli du calcul quand aucun
  *  véhicule précis n'est choisi (Stepper ④ « le type suffit »). */
 export function useVerbrauchEinstellungen() {
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Verbrauchseinstellungen" },
     queryKey: ["fuhrpark", "einstellungen"],
     queryFn: () => fuhrparkRepository.einstellungen(),
   });
@@ -122,7 +122,7 @@ export function useVerbrauchEinstellungen() {
 //  n'a été lu (une source absente se dit « nicht gemessen », jamais zéro).
 // ============================================================
 export function useFuhrparkVorschauQuellen(weeks, mitarbeiter) {
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Fuhrpark" },
     queryKey: ["fuhrpark", "uebersicht"],
     queryFn: () => fuhrparkRepository.uebersicht(),
   });

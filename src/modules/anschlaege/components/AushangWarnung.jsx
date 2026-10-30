@@ -34,8 +34,8 @@ import {
 import { offeneLesebestaetigungen } from "../logic.js";
 
 export default function AushangWarnung({ personen = [], istSakra = () => false }) {
-  const storeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => anschlaegeRepository.list() });
-  const lesQ = useQuery({ queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen() });
+  const storeQ = useQuery({ meta: { lesefehler: "Aushänge" }, queryKey: ANSCHLAEGE_QK, queryFn: () => anschlaegeRepository.list() });
+  const lesQ = useQuery({ meta: { lesefehler: "Aushang-Lesungen" }, queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen() });
   // ------------------------------------------------------------
   //  BUGS-947 S090-1 — LE PREDICAT MANQUAIT AUX DEPS, ET LA REGLE ETAIT
   //  DESACTIVEE AU-DESSUS DU TROU.

@@ -56,7 +56,7 @@ export function erinnerungNotifs(anschlag, offen = []) {
  */
 export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen = null } = {}) {
   const storeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => anschlaegeRepository.list() });
-  const lesQ = useQuery({ queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen() });
+  const lesQ = useQuery({ meta: { lesefehler: "Aushang-Lesungen" }, queryKey: LESUNGEN_QK, queryFn: () => anschlaegeRepository.lesungen() });
 
   // Temps réel : une annonce créée/lue ailleurs rafraîchit les deux stores.
   useEffect(() => subscribeBroadcast(ANSCHLAEGE_TOPIC, [ANSCHLAEGE_QK, LESUNGEN_QK]), []);
@@ -103,7 +103,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
   return useMemo(() => {
     const refetch = () => Promise.all([storeQ.refetch(), lesQ.refetch()]).then(() => {}, (e) => console.warn("[anschlaege] Auffrischung", e));
     return {
-      laedt: storeQ.isLoading,
+      laedt: storeQ.isLoading, fehler: !!storeQ.isError, erneut: storeQ.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       liste,
       lesungen,
       ungelesen,
@@ -237,5 +237,5 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, lesungen, ungelesen, mId, mKeys, storeQ.isLoading]);
+  }, [liste, lesungen, ungelesen, mId, mKeys, storeQ.isLoading, storeQ.isError, storeQ.refetch]);
 }

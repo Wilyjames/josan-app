@@ -101,7 +101,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
 
   // `null` ≠ `[]` : tant que la lecture n'a pas rendu un tableau, on ne sait
   // pas s'il existe un Urlaub approuvé sur ce mois (voir l'en-tête).
-  const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
+  const antraegeQ = useQuery({ meta: { lesefehler: "Anträge" }, queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
   const antraege = Array.isArray(antraegeQ.data) ? antraegeQ.data : null;
   // Le même refus pour les écritures du mois : un tableau, ou rien. Un
   // `[]` fabriqué pendant la lecture dirait « aucun jour n'est saisi »

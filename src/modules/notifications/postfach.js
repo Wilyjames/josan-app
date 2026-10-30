@@ -301,7 +301,7 @@ export function usePostfach(who, { offen = true } = {}) {   // EXT-04 : la cloch
   const [box, setBox] = useState(() => postfachId(who));
   const alles = istAllesSeher(who);
   if (alles && !unionHorcher) unionHorcherSetzen();
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Postfach" },
     queryKey: POSTFACH_UNION_QK,
     queryFn: postfachUnionRoh,
     enabled: alles,

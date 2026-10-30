@@ -31,7 +31,7 @@
 // ============================================================
 import { useCallback, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { isoDay } from "../../../lib/dates.js";
 import { baustelleDesTages, baustellenListe } from "../maMeldung.js";
@@ -224,7 +224,9 @@ export default function MaAbweichungMelden({
       {/* CE QU'IL A SIGNALÉ, ET RIEN D'AUTRE. Trois états, jamais un zéro
           inventé : non lu, lu et vide, lu. */}
       <div className="mam-liste" data-anker="ma.abweichung.meine">
-        {!gelesen
+        {!gelesen && frage.isError
+          ? <LeseFehlerHinweis fehler onErneut={() => frage.refetch()} className="mam-leer" />   /* K1-FEHLERTEXTE-2 (G6) : gefallen ≠ noch nicht gelesen */
+          : !gelesen
           ? <p className="mam-leer" data-anker="ma.abweichung.ungelesen">{tt("nicht gemessen")}</p>
           : meine.length === 0
             ? <p className="mam-leer" data-anker="ma.abweichung.keine">

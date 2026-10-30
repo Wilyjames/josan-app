@@ -5,7 +5,7 @@
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { dateLabel } from "../../../lib/dates.js";
 import { euro, clean } from "../../../lib/format.js";
 import { getFile } from "../../../lib/files.js";
@@ -453,6 +453,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
   const typen = ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)); // n°96 : voir ≠ décider
   const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
+  if (sa.fehler) return <LeseFehlerHinweis fehler onErneut={sa.erneut} />;   // K1-FEHLERTEXTE-2 (G6) : nicht gelesen ist nicht « keine Anträge »
 
   return (
     <div className="kf-lt antrag-dispo-split">

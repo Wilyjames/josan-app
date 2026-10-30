@@ -18,7 +18,7 @@ export function useSonstigeAntraege() {
   const daten = q.data || LEER;
   // 04.09.2026 (ronde 7) — LA CORBEILLE, par sa propre porte : le modèle de
   // lecture courant reste « deux collections, pas une de plus » (R18/A7).
-  const qp = useQuery({
+  const qp = useQuery({ meta: { lesefehler: "Anträge-Papierkorb" },
     queryKey: ["sonstige_antraege", "papierkorb"],
     queryFn: () => sonstigeAntraegeRepository.papierkorb(),
   });
@@ -32,7 +32,7 @@ export function useSonstigeAntraege() {
       .then(() => {}, (e) => console.warn("[antraege] Auffrischung", e));
     const aktion = (fn) => async (...args) => { const r = await fn(...args); await refresh(); return r; };
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       antraege: daten.antraege || [],
       // 04.09.2026 (ronde 7) — la corbeille : ce qui a été supprimé est
       // toujours là, et revient. Une demande porte un montant et le motif
@@ -68,5 +68,5 @@ export function useSonstigeAntraege() {
         aktion((a) => sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, qp.data]);
+  }, [q.data, q.isLoading, q.isError, q.refetch, qp.data]);
 }

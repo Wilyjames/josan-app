@@ -43,9 +43,9 @@ export function auffaelligkeitenAusQuellen({ quellen = null, register = null, ze
 
 /** Le crochet du cockpit. */
 export function useDokumentAuffaelligkeiten(weeks = []) {
-  const q = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen() });
-  const r = useQuery({ queryKey: ["dokumentregister"], queryFn: () => registerRepository.liste() });
-  const z = useQuery({ queryKey: ["dokumentregister", "zeiger"], queryFn: () => registerRepository.zeiger() });
+  const q = useQuery({ meta: { lesefehler: "Datencenter-Quellen" }, queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen() });
+  const r = useQuery({ meta: { lesefehler: "Dokumentregister" }, queryKey: ["dokumentregister"], queryFn: () => registerRepository.liste() });
+  const z = useQuery({ meta: { lesefehler: "Dokumentregister-Zeiger" }, queryKey: ["dokumentregister", "zeiger"], queryFn: () => registerRepository.zeiger() });
   return useMemo(() => auffaelligkeitenAusQuellen({ quellen: q.data, register: r.data, zeiger: z.data, weeks }),
     [q.data, r.data, z.data, weeks]);
 }

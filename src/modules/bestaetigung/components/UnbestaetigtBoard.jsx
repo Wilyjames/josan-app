@@ -14,7 +14,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { frage } from "../../../lib/frage.js";
 import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
 import { maByName } from "../../../lib/lohn.js";
@@ -551,6 +551,8 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 
   return (<div className="ub">
+    {/* K1-FEHLERTEXTE-2 (G6) : ungelesen ist nicht « alle haben bestätigt » */}
+    {ub.fehler && <LeseFehlerHinweis fehler onErneut={ub.erneut} text={tt("Die Bestätigungen konnten nicht geladen werden — wer bestätigt hat, ist gerade nicht bekannt.")} />}
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
     <section className="sec" data-anker="einsatzleiter-unbest-board-lecture">
       <div className="sec-h"><span className="sec-n">!</span>

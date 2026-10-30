@@ -233,7 +233,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
 export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu = null }) {
   const qc = useQueryClient();
   const mappenQ = useQuery({ queryKey: AUDIT_MAPPE_QK, queryFn: () => MAGASIN.liste() });
-  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() }); const quellenQ = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden }); const quellen = quellenQ.data || null;   // R3.4 Q2/Q3 : le plan et ses magasins (LN, Durchführung, Kontrolle, NK), lecture seule
+  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() }); const quellenQ = useQuery({ meta: { lesefehler: "Audit-Quellen" }, queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden }); const quellen = quellenQ.data || null;   // R3.4 Q2/Q3 : le plan et ses magasins (LN, Durchführung, Kontrolle, NK), lecture seule
   const [gewaehlt, setGewaehlt] = useState("");
   const [titel, setTitel] = useState("");
   const [form, setForm] = useState({ von: "", bis: "", kunde: "", stichprobe: "", graine: "" });

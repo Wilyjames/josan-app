@@ -16,6 +16,6 @@ import { useQuery } from "@tanstack/react-query";
 import { nichtkonformitaetenRepository, NK_QK, nkQuellen } from "./nichtkonformitaeten.js";
 
 export function useNkQuellen() {
-  const q = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const q = useQuery({ meta: { lesefehler: "Nichtkonformitäten" }, queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
   return useMemo(() => nkQuellen(q.data, { jetzt: new Date().toISOString() }), [q.data]);
 }

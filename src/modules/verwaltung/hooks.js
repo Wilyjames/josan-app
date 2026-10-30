@@ -34,7 +34,7 @@ export function useVerwaltung() {
       return r;
     };
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       dokumentTypen: daten.dokumentTypen,
       maDokumente: daten.maDokumente,
       schulungen: daten.schulungen,
@@ -139,5 +139,5 @@ export function useVerwaltung() {
       psaLieferungStornieren: aktion((a) => verwaltungRepository.psaLieferungStornieren(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading]);
+  }, [q.data, q.isLoading, q.isError, q.refetch]);
 }

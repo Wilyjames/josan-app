@@ -5,7 +5,7 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { uid, gleicherName, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -376,6 +376,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, toast, 
   if (!me) return <div className="hint">{tt("Kein Mitarbeiter.")}</div>;
   return (
     <div className="kf-lt">
+      {sa.fehler && <LeseFehlerHinweis fehler onErneut={sa.erneut} className="hint" text={tt("Deine Anträge konnten nicht geladen werden — die Liste ist nicht unbedingt leer.")} />}{/* K1-FEHLERTEXTE-2 (G6) */}
       {ansicht === "checkin" && <section className="sec">
         <div className="sec-h"><span className="sec-n">📍</span>
           <span className="sec-t">{tt("CHECK-IN — ICH BIN VOR ORT")}</span>

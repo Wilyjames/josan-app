@@ -45,7 +45,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { clean, euro } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -187,7 +187,8 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
       {!!ohneRecht && (
         <p className="hint orange" role="status" data-testid="lohn-konditionen-schreibwache-refus">🔒 {ohneRecht}</p>
       )}
-      {befund.stand === "unbekannt" && (
+      {befund.stand === "unbekannt" && q.isError && <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="kge-leer" />}{/* K1-FEHLERTEXTE-2 (G6) */}
+      {befund.stand === "unbekannt" && !q.isError && (
         <p className="kge-leer" data-anker="kondition.unbekannt">{tt("Noch nicht gemessen — die Konditionen wurden nicht gelesen.")}</p>
       )}
       {befund.stand === "leer" && (

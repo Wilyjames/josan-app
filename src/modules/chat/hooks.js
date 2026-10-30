@@ -77,7 +77,7 @@ export function useKonversation(konvId, michId, { michName } = {}) {
 /** Badges non-lus par fil de Schicht (une lecture par konvId, dédiée au badge). */
 export function useSchichtUnread(konvIds, michId) {
   const key = (konvIds || []).join(",");
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Chat-Ungelesen" },
     queryKey: ["chat-unread", michId || "?", key],
     queryFn: async () => {
       const kv = chatBackend() === "kv", srv = !chatBilanzServer() ? null : kv ? await chatUngelesenServer(konvIds || [], michId).catch(() => null) : await chatUngelesenTables(konvIds || []).catch(() => null); // EXT-32 P11 (interrupteur, éteint) : le bilan au serveur, sans le fil ; EXT-38 : en tables, une requête pour N fils · 26.10.2026 · W2 P11 — en KV le badge compte le fil lu par SA requête (chatQK) : un cache pour badge et fil, plus de seconde lecture du même contenu
@@ -95,7 +95,7 @@ export function useSchichtUnread(konvIds, michId) {
  *  la maison (react-query), pour que le rafraîchissement, le cache et
  *  l'invalidation se comportent comme partout ailleurs. */
 export function useMeineAbteilungsFaeden(name, michId, marke = 0) {
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Abteilungs-Chats" },
     queryKey: ["chat-abt-ma", name || "?", michId || "?", marke],
     queryFn: () => chatRepository.meineAbteilungsFaeden({ name, michId }),
     enabled: !!name,
@@ -104,7 +104,7 @@ export function useMeineAbteilungsFaeden(name, michId, marke = 0) {
 }
 
 export function useAbteilungPosteingang(drole, michId, marke = 0) {
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Abteilungs-Posteingang" },
     queryKey: ["chat-abt-buero", drole || "?", michId || "?", marke],
     queryFn: () => chatRepository.abteilungPosteingang({ drole, michId }),
     enabled: !!drole,

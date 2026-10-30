@@ -122,7 +122,7 @@ export function useMaterial() {
  *  pastille et l'alerte de l'écran comptent la même population.
  */
 export function useMaterialMenueQuellen(weeks) {
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Material" },
     queryKey: ["material", "inventar"],
     queryFn: () => materialRepository.uebersicht(),
   });
@@ -146,7 +146,7 @@ export function useMaterialMenueQuellen(weeks) {
 //  `lib/vorschau/material.js`, `undefined` tant que rien n'a été lu.
 // ============================================================
 export function useMaterialVorschauQuellen(weeks) {
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Material" },
     queryKey: ["material", "inventar"],
     queryFn: () => materialRepository.uebersicht(),
   });

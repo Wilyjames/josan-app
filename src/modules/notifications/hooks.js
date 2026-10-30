@@ -50,7 +50,7 @@ export async function glockeVorab(qc, key, patch, nur = null) {
 export function useNotifications(who, { userId, lesemarkierung = false } = {}) {
   const key = notifKey(who);
   // r33 · Etappe 3 — gibt es einen „Alle gelesen“-Lot zum Zurücknehmen? (lesemarkierungOffen.js)
-  const lm = useQuery(lesemarkierungAbfrage(who, lesemarkierung));
+  const lm = useQuery({ ...lesemarkierungAbfrage(who, lesemarkierung), meta: { lesefehler: "Lesemarkierung" } });   // K1-FEHLERTEXTE-2 (G6) : Hilfsdaten → Lesefehler-Kanal
   const q = useQuery({
     queryKey: ["notifications", key],
     queryFn: () => notificationsRepository.list(who),

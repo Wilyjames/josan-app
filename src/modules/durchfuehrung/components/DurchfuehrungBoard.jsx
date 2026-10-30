@@ -14,7 +14,7 @@
 import { useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
@@ -79,12 +79,12 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // une personne dans chaque écriture ; la personne de la session d'abord, le
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Einsatzplanung");
-  const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
+  const klaerQ = useQuery({ meta: { lesefehler: "Klärungen" }, queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
   const offeneFragen = offeneKlaerungen(klaerQ.data || []).filter((k) => k.status === "offen");
   const [antwortFuer, setAntwortFuer] = useState(null);
   const [antwortTxt, setAntwortTxt] = useState("");
   // Bloc 13 : les questions du Lohnbüros (« Frage gesendet ») attendent ici.
-  const lohnKlaerQ = useQuery({ queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepository.liste() });
+  const lohnKlaerQ = useQuery({ meta: { lesefehler: "Lohn-Klärungen" }, queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepository.liste() });
   const lohnFragen = (lohnKlaerQ.data || []).filter((f) => f.status === "Frage gesendet");
   const [lohnAntwortFuer, setLohnAntwortFuer] = useState(null);
   const [lohnAntwortTxt, setLohnAntwortTxt] = useState("");
@@ -99,7 +99,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const maIdVon = (name) => { const m = maByName(sd, name); return (m && m.id) || null; };
   // §5.2 — les clôtures de mois : lues AVANT le retour anticipé, sinon le
   // hook ne s'appellerait pas au même rang à chaque rendu.
-  const abschluesse = useQuery({ queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
+  const abschluesse = useQuery({ meta: { lesefehler: "Monatsabschlüsse" }, queryKey: ["abschluss"], queryFn: () => abschlussRepository.list() });
 
   if (!week) return <div className="empty">{tt("Keine Woche geladen.")}</div>;
 
@@ -516,7 +516,8 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           <span className="sec-t">{tt("BEENDETE SCHICHTEN")} ({sichtbar.length})</span></div>
         <div className="sec-b">
           {df.laedt && <div className="hint">{tt("Lädt …")}</div>}
-          {!df.laedt && !sichtbar.length &&
+          {df.fehler && <LeseFehlerHinweis fehler onErneut={df.erneut} />}{/* K1-FEHLERTEXTE-2 (G6) : ohne Erfassung ist nichts « offen » oder « erfasst » */}
+          {!df.laedt && !df.fehler && !sichtbar.length &&
             <div className="empty">{filter === "offen"
               ? tt("Nichts offen — alle beendeten Schichten sind erfasst.")
               : tt("Noch keine Schicht dieser Woche ist beendet.")}</div>}

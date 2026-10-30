@@ -116,7 +116,7 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     };
 
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       statusMap,
       conf2: daten.conf2,
       statusVon: (e) => statusMap.get(e.id) || { st: "offen" },
@@ -139,7 +139,7 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
     // tag + statusMap résument week/données ; onLegacy est stable côté appelant.
     // `minute` (S096-7) : `faellige` et `nichtBestaetigbar` lisent l'heure.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, statusMap, q.isLoading, name, minute]);
+  }, [tag, statusMap, q.isLoading, q.isError, q.refetch, name, minute]);
 }
 
 // ============================================================
@@ -171,7 +171,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
     const offeneRueck = daten.rueck.filter((r) => r.st === "offen");
     const offeneFaelle = daten.faelle.filter((f) => f.status === "offen");
     return {
-      laedt: q.isLoading || best.laedt,
+      laedt: q.isLoading || best.laedt, fehler: !!q.isError || !!best.fehler, erneut: () => Promise.all([q.refetch(), best.fehler ? best.erneut() : null]),   // K1-FEHLERTEXTE-2 (G6)
       zeilen,                       // MA en attente (offen/pendeln/geändert)
       rueck: daten.rueck, offeneRueck,
       faelle: daten.faelle, offeneFaelle,
@@ -183,5 +183,5 @@ export function useUnbestaetigt(week, { waState } = {}) {
       refresh,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tag, zeilen, q.data, q.isLoading, best.laedt, best.statusMap]);
+  }, [tag, zeilen, q.data, q.isLoading, q.isError, q.refetch, best.laedt, best.fehler, best.erneut, best.statusMap]);
 }

@@ -4,7 +4,7 @@
 //  + validité), avec accusé de lecture « gelesen & verstanden ✓ ».
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { getFile } from "../../../lib/files.js";
 import { frage } from "../../../lib/frage.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
@@ -30,6 +30,7 @@ export default function MaAnschlaege({ me, istSakra = false, toast, quittiert = 
   const an = useAnschlaege(leser);
   const [vorschau, setVorschau] = useState(null);
 
+  if (an.fehler) return <LeseFehlerHinweis fehler onErneut={an.erneut} className="hint" text={tt("Die Aushänge konnten nicht geladen werden.")} />;   // K1-FEHLERTEXTE-2 (G6)
   if (an.liste.length === 0) return null;
 
   // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A2-36 : « motif via `eingabe`,

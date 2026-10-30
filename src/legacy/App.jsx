@@ -7240,7 +7240,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const fpk=useFuhrpark();
   // Cahier §9 (Bloc 3.1) : la 🏠 à côté de chaque Mitarbeiter du plan —
   // où dort-il ce jour-là, d'après le module Unterkunft.
-  const ukQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
+  const ukQ=useQuery({meta:{lesefehler:"Unterkünfte"},queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   const unterkuenfte=ukQ.data||[];
   // n°254 : la colonne 🏠 doit dire « si c'est abgelaufen » (Wortlaut 06.08), et
   // depuis le n°253 c'est le CONTRAT qui le sait — pas le champ de la fiche.
@@ -7498,7 +7498,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   // Konzept FG 07.08 §20 : l'indicateur Fahrgemeinschaft par Mitarbeiter —
   // Fahrer / Mitfahrer / Problem — depuis les FG VALIDÉES, jamais un statut
   // de Schicht.
-  const fgQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
+  const fgQ=useQuery({meta:{lesefehler:"Fahrgemeinschaften"},queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
   const fgListe=fgQ.data||[];
   const fgVorQ=useQuery({meta:{lesefehler:"Fahrgemeinschaft-Vorschläge"},queryKey:["fahrgemeinschaft","vorschlaege"],queryFn:()=>fgVorschlagRepository.liste()});
   const fgVorschlaegeListe=fgVorQ.data||[];

@@ -12,7 +12,7 @@
 // ============================================================
 import { useCallback, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { clean } from "../../../lib/format.js";
@@ -768,6 +768,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   if (no.laedt) return <NotationSkelett />;
+  if (no.fehler) return <LeseFehlerHinweis fehler onErneut={no.erneut} />;   // K1-FEHLERTEXTE-2 (G6) : nicht gelesen ist nicht « keine Stellungnahme »
 
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue (`notation`,
      58 cit., KONTROLLE ; décision ④, forme K16), comme `BilanzSchirm.jsx:39`. */

@@ -617,7 +617,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   // R3.4 · F1 — le permis et les périodes du parc, par la MÊME requête (et le
   // même cache) que l'écran Fuhrpark. Non lu ou refusé → `null` : la carte ne
   // dit rien plutôt que « kein Führerschein » pour tout le monde.
-  const fpQ = useQuery({ queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }, queryClient);   // le client de l'app nommé : la carte se rend aussi hors Provider (bancs SCHIRM)
+  const fpQ = useQuery({ meta: { lesefehler: "Fuhrpark" }, queryKey: ["fuhrpark", "uebersicht"], queryFn: () => fuhrparkRepository.uebersicht() }, queryClient);   // le client de l'app nommé : la carte se rend aussi hors Provider (bancs SCHIRM)
   const fahrerDaten = fpQ.isSuccess && fpQ.data
     ? { fuehrerscheine: fpQ.data.fuehrerscheine || null, zuordnungen: fpQ.data.zuordnungen || null } : null;
   const darfEntscheiden = darfSchreiben("kraftstoff", drole, rechte);

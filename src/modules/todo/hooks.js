@@ -28,7 +28,7 @@ export function useMeineTodos(wer = {}) {
     };
     const alle = daten.todos || [];
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       alleTodos: alle,
       meine: meineTodos(alle, wer),
       refresh,
@@ -40,5 +40,5 @@ export function useMeineTodos(wer = {}) {
       vorschlagUebernehmen: aktion((a) => todoRepository.vorschlagUebernehmen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q.data, q.isLoading, wer.rolle, wer.id]);
+  }, [q.data, q.isLoading, q.isError, q.refetch, wer.rolle, wer.id]);
 }

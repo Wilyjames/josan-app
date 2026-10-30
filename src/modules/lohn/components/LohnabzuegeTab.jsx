@@ -638,8 +638,8 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
         {az.laedt && <div className="skel-karte" aria-busy="true">
           <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
         </div>}
-        {!az.laedt && !az.liste.length &&
-          <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
+        {!az.laedt && !az.liste.length && (az.fehler ? <LeseFehlerHinweis fehler onErneut={az.erneut} className="hint lohn-leer" /> :   /* K1-FEHLERTEXTE-2 (G6) */
+          <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>)}
         {/* Bloc 11 : recherche globale par Mitarbeiter. */}
         {az.liste.filter((l) => !suche || String(l.maName || l.name || "").toLowerCase().includes(String(suche).toLowerCase())).map((l) => (
           <AbzugZeile key={l.id} l={l} bestaetigen={az.bestaetigen} ablehnen={az.ablehnen}

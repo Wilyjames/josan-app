@@ -129,7 +129,7 @@ function useQuellenSynchron() {
 
 export function useDatencenter(weeks, { drole = "", nurMeineStart = true, nurKategorie = null } = {}) {
   useQuellenSynchron();
-  const einstQ = useQuery({ queryKey: DATENCENTER_QK, queryFn: () => datencenterRepository.einstellungen() });
+  const einstQ = useQuery({ meta: { lesefehler: "Datencenter-Einstellungen" }, queryKey: DATENCENTER_QK, queryFn: () => datencenterRepository.einstellungen() });
   // 26.10.2026 · W2 P13 — une vue d'UNE catégorie (le sélecteur ouvert sur
   // les LN) ne lit que les sources de cette catégorie, reclassements de la
   // couche d'affichage compris (`quellenFuerKategorie`, qui attend donc les

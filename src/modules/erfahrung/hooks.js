@@ -18,7 +18,7 @@ import { lektionenFuerLage } from "./lageQuellen.js";
 export const ERFAHRUNG_QK = ["erfahrung", "quellen"];
 
 export function useErfahrungsQuellen({ mitLn = false } = {}) {
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Erfahrung" },
     queryKey: [...ERFAHRUNG_QK, mitLn ? "ln" : "basis"],
     queryFn: () => erfahrungsQuellenLesen({ mitLn }),
     staleTime: 30000,

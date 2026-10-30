@@ -57,8 +57,9 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   // ABSENTE au moteur, qui ne cherche pas là où il n'a rien à lire. Sans cela
   // la loupe écrirait « Nichts gefunden. » sur une lecture qui n'a pas eu lieu
   // (n°450, « un inconnu montré comme un fait »).
-  const aktenQ = useQuery({ queryKey: AKTEN_QK, queryFn: () => aktenRepository.lesen() });
-  const dokQ = useQuery(dokumenteListeAbfrage());
+  // K1-FEHLERTEXTE-2 (G6) : Hilfsdaten der Suche → Lesefehler-Kanal (Band « Quelle fehlt ») ; die Suche selbst bleibt.
+  const aktenQ = useQuery({ meta: { lesefehler: "Akten" }, queryKey: AKTEN_QK, queryFn: () => aktenRepository.lesen() });
+  const dokQ = useQuery({ ...dokumenteListeAbfrage(), meta: { lesefehler: "Dokumente" } });
   const akten = aktenQ.data === undefined ? null : aktenQ.data;
   const dokumente = dokQ.data === undefined ? null : dokQ.data;
   const results = useMemo(

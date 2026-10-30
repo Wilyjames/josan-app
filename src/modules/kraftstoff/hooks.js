@@ -273,7 +273,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
 
 /** Badge de la sidebar Dispo : anfragen eingereicht + Belege zu prüfen. */
 export function useLeitstandBadge(enabled) {
-  const q = useQuery({
+  const q = useQuery({ meta: { lesefehler: "Tank-Leitstand" },
     queryKey: ["kraftstoff", "leitstand"],
     queryFn: () => kraftstoffRepository.leitstand(),
     enabled: !!enabled,
@@ -380,7 +380,7 @@ export function useMeineSchichten(name, sd) {
       return schichtAuswahl(out, today0());
     },
   });
-  return { schichten: q.data || [], laedt: q.isLoading };
+  return { schichten: q.data || [], laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch };   // K1-FEHLERTEXTE-2 (G6)
 }
 
 /** Vue LOHNBUCHHALTUNG (Wortlaut 25.07, 24) : les coupures proposées par le
@@ -398,7 +398,7 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
     };
     const liste = q.data || [];
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, fehler: !!q.isError, erneut: q.refetch,   // K1-FEHLERTEXTE-2 (G6) : eine gefallene Lesung ist keine leere Liste
       liste,
       offen: liste.filter((l) => l.status === "vorgeschlagen"),
       bestaetigen: async (args) => {
@@ -423,5 +423,5 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       },
       refresh,
     };
-  }, [q.data, q.isLoading, bearbeiter, rolle]);
+  }, [q.data, q.isLoading, q.isError, q.refetch, bearbeiter, rolle]);
 }

@@ -7,7 +7,7 @@
 //  l'Anfrage part sans km (« Berechnung folgt »).
 // ============================================================
 import { fehlerKlartext } from "../../../lib/fehlerKlartext.js"; import { useEffect, useMemo, useRef, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel } from "../../../lib/dates.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -226,7 +226,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     return null;
   };
 
-  const { schichten, laedt: schichtenLaedt } = useMeineSchichten(name, sd);
+  const { schichten, laedt: schichtenLaedt, fehler: schichtenFehler, erneut: schichtenErneut } = useMeineSchichten(name, sd);
   // Clause 419 ② : la Schicht du jour, PROPOSEE. Le Mitarbeiter confirme d un
   // geste ; rien ne se choisit a sa place.
   // BUGS-947 S145-2 : le memo ne listait que `[schichten]`, donc `heuteIso()`
@@ -304,7 +304,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // se tait à 0 — rien ne nommait le manque, et le Leitstand mesurait son
   // Abweichung sur ce faux. La discipline est celle de la Wochenschätzung
   // (`bereit` exige la lecture, hooks.js) ; la porte vit dans vorschlagRegel.js.
-  const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() });
+  const regelnQ = useQuery({ meta: { lesefehler: "Verbrauchsregeln" }, queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() });
   const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
   const vorschlag = vorschlagMitRegel({ kmGesamt: route ? route.kmGesamt : null,
     verbrauchL100: verbrauch, preisEurL: preis, regeln: regelnQ.data });
@@ -650,7 +650,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             )}
             <div className="kfs-list">
               {schichtenLaedt && <div className="hint">{tt("Schichten werden geladen …")}</div>}
-              {!schichtenLaedt && !schichten.length &&
+              {schichtenFehler && <LeseFehlerHinweis fehler onErneut={schichtenErneut} className="hint" text={tt("Deine Schichten konnten nicht geladen werden — die Liste ist nicht unbedingt leer.")} />}{/* K1-FEHLERTEXTE-2 (G6) */}
+              {!schichtenLaedt && !schichtenFehler && !schichten.length &&
                 <div className="hint">
                   {tt("Keine anstehende Schicht gefunden — wähle Besonderheit und beschreibe die Fahrt.")}
                   {/* Une liste vide sans explication laisse croire à une panne :

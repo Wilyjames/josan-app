@@ -51,7 +51,7 @@ const giltAb = (ab, heute) => (ab && ab !== heute ? ` · ${tt("gilt ab")} ${tag(
 export default function BueroPersonal({ sd, drole, toast = null, mutiere = null, schreibRechte = null }) {
   const qc = useQueryClient();
   const sieht = siehtBueroPersonal(drole);
-  const q = useQuery({ queryKey: [...BUERO_QK, "personal-konfig"], queryFn: () => bueroRepository.konfigListe(), enabled: sieht });
+  const q = useQuery({ meta: { lesefehler: "Büro-Konfiguration" }, queryKey: [...BUERO_QK, "personal-konfig"], queryFn: () => bueroRepository.konfigListe(), enabled: sieht });
   const qv = useQuery({ queryKey: [...BUERO_QK, "dispo-verzeichnis"], queryFn: () => sGet(DISPO_VERZEICHNIS_KEY, {}), enabled: sieht });
   const konfig = q.data || {};
   const [geloeschte, setGeloeschte] = useState(false); const liste = useMemo(() => bueroPersonalListe(sd, qv.data || {}, { mitGeloeschten: geloeschte && darfGeloeschteSehen(drole) }), [sd, qv.data, geloeschte, drole]);

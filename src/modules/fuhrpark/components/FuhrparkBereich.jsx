@@ -28,7 +28,7 @@ function useFormularSichtbar(offen) {
   }, [offen]);
   return ref;
 }
-import { tt, ttSatz } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -2286,6 +2286,7 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
       <div className="skel skel-z lang" /><div className="skel skel-z mittel" /><div className="skel skel-z kurz" />
     </div>
   );
+  if (fp.fehler) return <LeseFehlerHinweis fehler onErneut={fp.erneut} text={tt("Der Fuhrpark konnte nicht geladen werden — die Fahrzeuge wurden nicht gelesen, die Liste ist also nicht leer.")} />;   // K1-FEHLERTEXTE-2 (G6)
 
   // Wortlaut 24.07 (23) : le Kraftstoff-Manager voit TOUT le Fuhrpark mais
   // n'y écrit RIEN. Le serveur l'impose déjà (pas de permission

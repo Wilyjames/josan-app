@@ -12,7 +12,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
-import { tt, activeLocale } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -3083,6 +3083,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
       </div>
     </div>
   );
+  if (vw.fehler) return <LeseFehlerHinweis fehler onErneut={vw.erneut} text={tt("Die Verwaltung konnte nicht geladen werden — die Listen sind nicht leer, sie wurden nicht gelesen.")} />;   // K1-FEHLERTEXTE-2 (G6)
 
   // 14.10.2026, ANC3 — LES SIX RACINES D'ÉCRAN DE LA VERWALTUNG, au DISPATCH.
   //  Chaque écran porte le nom de la vue lui-même (décision ④, forme K16), comme
