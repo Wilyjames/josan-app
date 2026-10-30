@@ -148,7 +148,7 @@ describe("10-K3 · der MA erfährt, ob die Aufrechnung für ihn freigeschaltet i
     const M = lies("src/modules/kraftstoff/components/MeineAnfragen.jsx");
     expect(M).not.toContain("sobald freigeschaltet");
     expect(M).toMatch(/aufrechnungFreigeschaltet\s*\?\s*tt\("Offene Differenz — wird mit der nächsten Freigabe verrechnet\."\)/);
-    expect(lies("src/modules/kraftstoff/hooks.js")).toContain("aufrechnungFreigeschaltet: !!daten.aufrechnungFreigeschaltet");
+    expect(lies("src/modules/kraftstoff/hooks.js")).toMatch(/export function useAufrechnungFreigeschaltet\(me\)[\s\S]{0,300}queryKey: \["kraftstoff", "uebersicht", maId \|\| "\?"\][\s\S]{0,200}select: \(d\) => !!\(d && d\.aufrechnungFreigeschaltet\)/);
   });
 });
 

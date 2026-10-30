@@ -19,7 +19,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis } from "../logic.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
-import { useKraftstoff } from "../hooks.js";
+import { useKraftstoff, useAufrechnungFreigeschaltet } from "../hooks.js";
 import TransaktionsChat from "./TransaktionsChat.jsx";
 
 const BEWEGUNG_LABEL = {
@@ -396,11 +396,11 @@ function BelegNachreichen({ anfrage, onErgaenzen, toast }) {
 //  Verlauf restent lus ; déposer ou compléter un justificatif au nom du
 //  salarié — de l'argent — ne se monte pas dans la vue empruntée.
 export default function MeineAnfragen({ me, toast, nurLesen = false }) {
-  const { laedt, anfragen, bewegungen, saldo, aufrechnungFreigeschaltet, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
+  const { laedt, anfragen, bewegungen, saldo, chats, lohnabzuege, belegEinreichen, belegErgaenzen, chatSenden } = useKraftstoff(me);
   //  23.10.2026 · Wortlaut de Wilfrid — le Beleg que l homme a envoye, il doit
   //  pouvoir le REVOIR. Son propre justificatif de carburant lui revenait en
   //  telechargement muet.
-  const ansicht = useDateiAnsicht({ toast });
+  const ansicht = useDateiAnsicht({ toast }); const aufrechnungFreigeschaltet = useAufrechnungFreigeschaltet(me);   // 10-K3 : la même requête, aucune lecture de plus
   const [verlaufOffen, setVerlaufOffen] = useState(false);
 
   return (

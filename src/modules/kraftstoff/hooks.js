@@ -47,7 +47,7 @@ export function useKraftstoff(me) {
       laedt: q.isLoading,
       anfragen: daten.anfragen,
       bewegungen: daten.bewegungen,
-      saldo: daten.saldo, aufrechnungFreigeschaltet: !!daten.aufrechnungFreigeschaltet,   // 10-K3
+      saldo: daten.saldo,
       // Wortlaut 25.07 (25) : le fil du Tankbeleg doit être lisible ET répondable
       // ici. (24) : la coupure sur salaire proposée/confirmée le concernant.
       chats: daten.chats || [],
@@ -422,4 +422,17 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       refresh,
     };
   }, [q.data, q.isLoading, bearbeiter, rolle]);
+}
+
+/** K3-FIX-WAECHTER-SERVER (Audit 10-K3) : l'Aufrechnung du MA est-elle ouverte ?
+ *  La MÊME requête que `useKraftstoff` (même clé, même porte) : aucune lecture de plus. */
+export function useAufrechnungFreigeschaltet(me) {
+  const maId = (me && me.id) || null;
+  const q = useQuery({
+    queryKey: ["kraftstoff", "uebersicht", maId || "?"],
+    queryFn: () => kraftstoffRepository.uebersicht(maId),
+    enabled: !!maId,
+    select: (d) => !!(d && d.aufrechnungFreigeschaltet),
+  });
+  return !!q.data;
 }
