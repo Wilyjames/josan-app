@@ -1376,15 +1376,15 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const id=setTimeout(()=>{
       if(planFolgerLauf.current){planFolgerWartet.current=true;return;}
       planFolgerLauf.current=true;
-      import("../lib/dokument/planFolger.js").then(async({planFolgenAufGeraet,planFolgerSatz,planFolgerSignatur,planAnlassBleibt})=>{const wer=session.drole+"|"+(account?.email||"");const sig=planFolgerSignatur(data,{ablage:dokumentAblage,wer});if(sig&&planFolgerSigRef.current===sig)return;const anlass=planGeschrieben.current?"plan":"laden";planGeschrieben.current=false;   // K4 · DOK-BOOT 30.10.2026 : ohne eigenes Plan-Schreiben nur Geburten (planFolger.js)
+      import("../lib/dokument/planFolger.js").then(async({planFolgenAufGeraet,planFolgerMeldung,planFolgerSignatur,planAnlassBleibt})=>{const wer=session.drole+"|"+(account?.email||"");const sig=planFolgerSignatur(data,{ablage:dokumentAblage,wer});if(sig&&planFolgerSigRef.current===sig)return;const anlass=planGeschrieben.current?"plan":"laden";planGeschrieben.current=false;   // K4 · DOK-BOOT 30.10.2026 : ohne eigenes Plan-Schreiben nur Geburten (planFolger.js)
         const von=verlaufAkteur()?.name||DROLE_LABEL[session.drole]||"Disposition";   // 26.10.2026 · perf WP2 : refresh rebâtit data.weeks à contenu égal ; même plan, Stammdaten, profil et révision du catalogue → aucun passage (mesuré : 104 lectures de state:dokumente en 4 min)
         const b=await planFolgenAufGeraet(data,{ablage:dokumentAblage,von,wer,anlass});if(planAnlassBleibt(anlass,b))planGeschrieben.current=true;planFolgerSigRef.current=planFolgerSignatur(data,{ablage:dokumentAblage,wer,bilanz:b});
-        const satz=planFolgerSatz(b);
+        const satz=planFolgerMeldung(b,{abgeleitet:tt("Aus dem Wochenplan abgeleitet")});   // Nachtrag ③ (K3-PRÜFER-B) : la phrase composée, chaque partie sous son mot
         // La trace de la derivation, lisible dans la console : combien de grappes,
         // ce qui est ne, ce qui s est relie, ce qui a ete passe et pourquoi.
         if(!b.nichtGemessen)console.info("[planFolger]",JSON.stringify({grappen:b.grappen,ln:b.ln,checkliste:b.checkliste,uebersprungen:b.uebersprungen}));
         if(satz&&planFolgerSatzRef.current!==satz){planFolgerSatzRef.current=satz;
-          toast(`${tt("Aus dem Wochenplan abgeleitet")}: ${satz}`);}
+          toast(tt(satz));}
       }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;if(planFolgerWartet.current){planFolgerWartet.current=false;setPlanFolgerAnstoss(x=>x+1);}});
     },planFolgerSigRef.current===null?0:2000);   // R3.5 · 28.10.2026 (perf) : au démarrage sans pause (les têtes du menu sont partagées, koepfe.js) ; ensuite 2 s, l'anti-rebond des écritures du plan
     return()=>clearTimeout(id);
