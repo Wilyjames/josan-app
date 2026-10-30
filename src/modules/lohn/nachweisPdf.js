@@ -182,7 +182,7 @@ export function kopfTitelSchreiben(doc, titel, x, xEnde, y = 32, y2 = 41) {
 }
 
 /** Dessine UN mois sur le gabarit — la page courante du document. */
-function zeichneSeite(doc, autoTable, d) {
+export function zeichneSeite(doc, autoTable, d) {
   const W = doc.internal.pageSize.getWidth();
   const M = 24, contentW = W - 2 * M;
   const S = { font: "helvetica", textColor: INK, lineColor: LINIE, lineWidth: 0.6 };
@@ -346,7 +346,7 @@ function zeichneSeite(doc, autoTable, d) {
   } if (ohneIst.length) { doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(180, 57, 43); doc.text(doc.splitTextToSize(`${tt("Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.")} ${ohneIst.map((t) => `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}`).join(", ")}`, contentW), M, notizY + (d.azk.unterdeckung ? 10 : 0)); } // T5 #13 : le feuillet dit sur quoi il a compte ; la MEME cle que l'ecran (5 langues), aucune neuve. 1:1 — ce bloc garde ses quatre lignes
 }
 
-async function neuesDok() {
+export async function neuesDok() {   // 15-M4 (W2-e) : aussi pour nachweisSammelPdf.js
   const { jsPDF } = await import("jspdf");
   const atm = await import("jspdf-autotable");
   return { doc: winAnsiSchuetzen(new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" })), // R34 : WinAnsi
@@ -420,24 +420,6 @@ export async function nachweisVerlaufPdfErzeugen(ns, { dateiname } = {}) {
   const spanne = daten.length === 1 ? erster.monat : `${erster.monat}_bis_${letzter.monat}`;
   const name = dateiname
     || `Nachweis_${String(erster.mitarbeiter).replace(/\s+/g, "_")}_${spanne}.pdf`;
-  doc.save(name);
-  return name;
-}
-
-// ============================================================
-//  30.10.2026 · W2-e LOHN-MONATSENDE, AUDIT 15-M4 — « STUNDENZETTEL NUR
-//  EINZELN, KEIN MONATS-SAMMEL-PDF ». Toutes les feuilles d'un mois dans UN
-//  fichier : une page de Vorlage par Mitarbeiter (la MÊME `zeichneSeite`, la
-//  même marque que la série du Verlauf, `verlaufSeiten`). `ns` vient de
-//  `monatsende.js#sammelNachweise`. `bytes` : les octets, pour le banc.
-// ============================================================
-export async function nachweisSammelPdfErzeugen(ns, { monat, dateiname, bytes = false } = {}) {
-  const daten = verlaufSeiten(ns);
-  if (!daten.length) throw new Error("Kein freigegebener Nachweis in diesem Monat");
-  const { doc, autoTable } = await neuesDok();
-  daten.forEach((d, i) => { if (i) doc.addPage(); zeichneSeite(doc, autoTable, d); });
-  if (bytes) return { bytes: new Uint8Array(doc.output("arraybuffer")), seiten: doc.getNumberOfPages(), blaetter: daten.length };
-  const name = dateiname || `Nachweise_Baustelle_${monat || daten[0].kopf.monat}_alle.pdf`;
   doc.save(name);
   return name;
 }

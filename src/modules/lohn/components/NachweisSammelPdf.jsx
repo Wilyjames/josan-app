@@ -21,7 +21,7 @@ export default function NachweisSammelPdf({ monat, sd, einsaetze, ist = {}, befu
     setLaeuft(true);
     try {
       const liste = sammelNachweise({ sd, monat, einsaetze, ist, befund, quellen, freigaben });
-      const { nachweisSammelPdfErzeugen } = await import("../nachweisPdf.js");
+      const { nachweisSammelPdfErzeugen } = await import("../nachweisSammelPdf.js");
       const datei = await nachweisSammelPdfErzeugen(liste.map((x) => x.n), { monat });
       toast && toast(`${tt("PDF erzeugt ✓")} · ${liste.length} ${tt("Nachweise")}`);
       // Wie das Einzel-PDF : der Fakt nach dem Fakt (n°119), best-effort.

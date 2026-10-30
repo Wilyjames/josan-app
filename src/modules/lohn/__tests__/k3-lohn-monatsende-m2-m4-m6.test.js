@@ -96,7 +96,7 @@ describe("15-M4 · Sammel-PDF", () => {
   });
   it("ein PDF, je Mitarbeiter ein Blatt", async () => {
     const l = monatsende.sammelNachweise({ sd: SD2, monat: "2026-10", einsaetze: ein, freigaben: frei("u1", "u2") });
-    const { nachweisSammelPdfErzeugen } = await import("../nachweisPdf.js");
+    const { nachweisSammelPdfErzeugen } = await import("../nachweisSammelPdf.js");
     const r = await nachweisSammelPdfErzeugen(l.map((y) => y.n), { monat: "2026-10", bytes: true });
     expect(r.blaetter).toBe(2);
     expect(r.seiten).toBeGreaterThanOrEqual(2);
