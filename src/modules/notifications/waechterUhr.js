@@ -28,7 +28,6 @@
 //  Glocke im Magazin (KV) oder in der Demo, wird der Server gar nicht erst
 //  gefragt: kein Netzverkehr, kein Warten, keine neue Fehlerquelle.
 // ============================================================
-import { supabase } from "../../supabase.js";
 import { notificationsBackend } from "./repository.js";
 
 /** Die vier Familien, bei ihrem Präfix genannt — demselben Wort, das die
@@ -89,10 +88,22 @@ export async function waechterUhrLesen({ tor = null, jetztMs = () => Date.now() 
 }
 
 /** Die echte Tür. In der Demo und im Magazin-Modus gibt es nichts zu holen:
- *  ein Server-Lauf schreibt in die TABELLE, und dort liest dann niemand. */
+ *  ein Server-Lauf schreibt in die TABELLE, und dort liest dann niemand.
+ *
+ *  `supabase.js` wird LAZY geholt, wie `notifications/repository.js` es tut
+ *  (`sbLaden`, l.1056): sie setzt beim Laden `window.storage` (n°99), und ein
+ *  Wächter muss sich auch ohne Fenster einlesen lassen — der Banc
+ *  `audit-schirm-rendu` malt jeden Schirm im Knoten. */
+let sbLaden = null;
+const sb = () => {
+  if (!sbLaden) sbLaden = import("../../supabase.js").then((m) => m.supabase,
+    (e) => { sbLaden = null; throw e; });
+  return sbLaden;
+};
+
 async function echteTuer() {
   if (notificationsBackend() !== "tables") return WAECHTER_UHR_AUS;
-  const { data, error } = await supabase.rpc("waechter_uhr_stand");
+  const { data, error } = await (await sb()).rpc("waechter_uhr_stand");
   if (error) throw error;
   return data;
 }
