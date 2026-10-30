@@ -19523,7 +19523,7 @@ function MaGrosseWarnung({data,name,me,onBelegOeffnen=null}){   // K3-FIX-WAECHT
     {lnFehlt.length>0&&<div>🚨 <b>{tt("LEISTUNGSNACHWEIS FEHLT")} ({lnFehlt.length})</b> — {lnFehlt.slice(0,3).map(f=>`${f.baustelle} · ${dateLabel(revDate(f.datum))}`).join(" · ")}{lnFehlt.length>3?" …":""}
       <span className="warn-gross-sub">{tt("Bitte den LN in der App hochladen — die Warnung bleibt, bis er bearbeitet ist.")}</span></div>}
     {belege.length>0&&<div>⛽ <b>{tt("TANKBELEG FEHLT")} ({belege.length})</b> — {tt("Geld wurde ausgezahlt, der Beleg fehlt noch.")}
-      <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span>{onBelegOeffnen&&<button className="btn-ghost sm" data-anker="ma.warnung.beleg-hochladen" onClick={onBelegOeffnen}>📷 {tt("Beleg jetzt hochladen")}</button>}</div>}
+      <span className="warn-gross-sub">{tt("Beleg fotografieren und in der Tank-Anfrage einreichen.")}</span>{onBelegOeffnen&&<button className="btn-ghost sm" onClick={onBelegOeffnen}>📷 {tt("Beleg jetzt hochladen")}</button>}</div>}
   </div>);
 }
 

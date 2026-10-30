@@ -1901,12 +1901,12 @@ function prognoseSauber(p) {
   return out.pendelnEuro == null ? null : out;
 }
 
-const _entscheidungen = { async beides() { const s = await entscheidungRoh(); return { entscheidungen: ukEntscheidungenAus(s), kandidaten: ukKandidatenAus(s) }; },   // K3-FIX-WAECHTER-SERVER (08-B4) : les deux listes d'une seule lecture (entscheidungRoh.js)
+const _entscheidungen = {
   async liste() {
     const s = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
     return Array.isArray(s.entscheidungen) ? s.entscheidungen : [];
   },
-
+  async beides() { const s = await entscheidungRoh(); return { entscheidungen: ukEntscheidungenAus(s), kandidaten: ukKandidatenAus(s) }; },   // K3-FIX-WAECHTER-SERVER (08-B4) : les deux listes d'une seule lecture (entscheidungRoh.js)
   /** Les candidats ajoutés à la main (concept §3), retirés compris : un
    *  retrait garde son motif, il ne s'efface pas. */
   async kandidatenListe() {

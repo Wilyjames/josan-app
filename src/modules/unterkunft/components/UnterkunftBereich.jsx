@@ -109,9 +109,9 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const fgVorschlaege = useMemo(() => (qFGV.data || []), [qFGV.data]);
   // Concept du 30.09, §3 : « Ajouter manuellement un candidat ». Ils vivent
   // dans la clé des décisions, et rejoignent les cas tirés du plan.
-  const qKand = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn: () => unterkunftEntscheidungRepository.beides(),
-    select: ukKandidatenAus });
-  const kandidaten = useMemo(() => (qKand.data || []).filter((k) => k && !k.entfernt), [qKand.data]);
+  const qKand = useQuery({ select: ukKandidatenAus,   // 08-B4 : la même lecture que les onglets et le veilleur
+    queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn: () => unterkunftEntscheidungRepository.beides() });
+  const kandidaten = useMemo(() => (Array.isArray(qKand.data) ? qKand.data : []).filter((k) => k && !k.entfernt), [qKand.data]);
 
   // ============================================================
   //  05.09.2026, ronde PREMIUM — LE VIDE QUI RESSEMBLAIT À UN FAIT.

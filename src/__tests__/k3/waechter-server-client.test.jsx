@@ -113,7 +113,7 @@ describe("10-M4 · „TANKBELEG FEHLT“ führt zur Anfrage", () => {
   it("die Warnung trägt einen Knopf, der denselben Weg nimmt wie die Glocke", () => {
     const i = APP.indexOf("function MaGrosseWarnung(");
     const W = APP.slice(i, APP.indexOf("\nfunction ", i + 10));
-    expect(W).toMatch(/onBelegOeffnen&&<button [^>]*data-anker="ma\.warnung\.beleg-hochladen" onClick=\{onBelegOeffnen\}>📷 \{tt\("Beleg jetzt hochladen"\)\}<\/button>/);
+    expect(W).toMatch(/onBelegOeffnen&&<button className="btn-ghost sm" onClick=\{onBelegOeffnen\}>📷 \{tt\("Beleg jetzt hochladen"\)\}<\/button>/);
   });
   it("beide Aufrufe (Heute, Plan) öffnen Anträge → Kraftstoff", () => {
     const n = APP.match(/<MaGrosseWarnung data=\{data\} name=\{name\} me=\{me\} onBelegOeffnen=\{\(\)=>\{setTab\("antr"\);setAntrOeffne\(\{bereich:"kraftstoff",t:Date\.now\(\)\}\);\}\}\/>/g) || [];
@@ -148,7 +148,8 @@ describe("10-K3 · der MA erfährt, ob die Aufrechnung für ihn freigeschaltet i
     const M = lies("src/modules/kraftstoff/components/MeineAnfragen.jsx");
     expect(M).not.toContain("sobald freigeschaltet");
     expect(M).toMatch(/aufrechnungFreigeschaltet\s*\?\s*tt\("Offene Differenz — wird mit der nächsten Freigabe verrechnet\."\)/);
-    expect(lies("src/modules/kraftstoff/hooks.js")).toMatch(/export function useAufrechnungFreigeschaltet\(me\)[\s\S]{0,300}queryKey: \["kraftstoff", "uebersicht", maId \|\| "\?"\][\s\S]{0,200}select: \(d\) => !!\(d && d\.aufrechnungFreigeschaltet\)/);
+    expect(lies("src/modules/kraftstoff/hooks.js")).toMatch(/export function useAufrechnungFreigeschaltet\(me\)[\s\S]{0,300}queryKey: \["kraftstoff", "uebersicht", maId \|\| "\?"\][\s\S]{0,200}select: aufrechnungAus/);
+    expect(lies("src/modules/kraftstoff/hooks.js")).toContain("const aufrechnungAus = (d) => !!(d && d.aufrechnungFreigeschaltet);");
   });
 });
 

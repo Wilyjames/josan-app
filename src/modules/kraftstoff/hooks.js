@@ -426,13 +426,13 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
 
 /** K3-FIX-WAECHTER-SERVER (Audit 10-K3) : l'Aufrechnung du MA est-elle ouverte ?
  *  La MÊME requête que `useKraftstoff` (même clé, même porte) : aucune lecture de plus. */
+const aufrechnungAus = (d) => !!(d && d.aufrechnungFreigeschaltet);
 export function useAufrechnungFreigeschaltet(me) {
   const maId = (me && me.id) || null;
   const q = useQuery({
     queryKey: ["kraftstoff", "uebersicht", maId || "?"],
     queryFn: () => kraftstoffRepository.uebersicht(maId),
-    enabled: !!maId,
-    select: (d) => !!(d && d.aufrechnungFreigeschaltet),
+    enabled: !!maId, select: aufrechnungAus,
   });
   return !!q.data;
 }

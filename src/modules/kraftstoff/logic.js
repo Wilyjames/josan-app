@@ -9,7 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean } from "../../lib/format.js"; import { betragSichtbar, belegVollVerrechnet, VOLL_VERRECHNET_HINWEIS } from "./k3Hinweise.js";   // K3-FIX-WAECHTER-SERVER (10-M1, 10-K4)
+import { clean } from "../../lib/format.js"; import { betragSichtbar, mitVollHinweis } from "./k3Hinweise.js";   // K3-FIX-WAECHTER-SERVER (10-M1, 10-K4)
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -836,13 +836,13 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     const seitWort = seit ? berlinDatum(seit) : null;
     if (a.maId) {
       soll.push(key);
-      meldungen.push({
+      meldungen.push(mitVollHinweis(beleg, {   // 10-K4 : la Freigabe entièrement compensée se dit
         id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
         prioritaet: stufe.prioritaet,
         titel: stufe.titel,
-        text: (seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text) + (belegVollVerrechnet(beleg) ? " " + VOLL_VERRECHNET_HINWEIS : ""),   // 10-K4 : la Freigabe entièrement compensée se dit
+        text: seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text,
         ziel: { tab: "antr", bereich: "kraftstoff" },
-      });
+      }));
     }
     // Passé deux semaines, ce n'est plus au Mitarbeiter seul de s'en occuper.
     if (stufe.tage >= 14) {

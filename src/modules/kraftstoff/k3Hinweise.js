@@ -33,3 +33,8 @@ export function belegVollVerrechnet(beleg) {
   if (!beleg || beleg.betragAusgezahlt == null || beleg.betragGesendet == null) return false;
   return vollVerrechnet({ auszahlung: beleg.betragGesendet, aufrechnung: rund2(beleg.betragAusgezahlt) - rund2(beleg.betragGesendet) });
 }
+
+/** La relance du MA, complétée quand la Freigabe a été entièrement compensée. */
+export function mitVollHinweis(beleg, meldung) {
+  return belegVollVerrechnet(beleg) ? { ...meldung, text: `${meldung.text} ${VOLL_VERRECHNET_HINWEIS}` } : meldung;
+}

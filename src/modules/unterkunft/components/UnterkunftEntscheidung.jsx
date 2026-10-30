@@ -240,8 +240,8 @@ export default function UnterkunftEntscheidung({
   const [paramFehler, setParamFehler] = useState("");
   const [bestaetigtLaeuft, setBestaetigtLaeuft] = useState(false);
 
-  const qE = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn: () => unterkunftEntscheidungRepository.beides(),
-    select: ukEntscheidungenAus });   // 08-B4 : la même lecture que le cockpit
+  const qE = useQuery({ select: ukEntscheidungenAus,   // 08-B4 : la même lecture que le cockpit
+    queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn: () => unterkunftEntscheidungRepository.beides() });
   const qP = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
     queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
   // `null` N'EST PAS `[]`. Tant que la lecture n'a pas abouti, on ne dit pas
