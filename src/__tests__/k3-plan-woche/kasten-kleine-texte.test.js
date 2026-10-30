@@ -40,7 +40,7 @@ describe("Plan/Kasten · kleine Befunde", () => {
 
   it("④ 06-K3 : Nur-Lesen sagt warum (Kopfzeile und Name-Feld)", () => {
     expect(NUR_LESEN_PLAN).toMatch(/^Nur lesen — /);
-    expect(APP).toContain('{nurLesen&&<span className="hint" data-anker="kasten.nur-lesen">{tt(NUR_LESEN_PLAN)}</span>}');
+    expect(APP).toContain('{nurLesen&&<span className="hint" data-testid="kasten.nur-lesen">{tt(NUR_LESEN_PLAN)}</span>}');
     expect(APP).toContain("title={kastenUrteil(bi)||(nurLesen?tt(NUR_LESEN_PLAN):undefined)}");
   });
 });

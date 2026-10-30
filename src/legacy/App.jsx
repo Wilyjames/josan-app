@@ -9989,7 +9989,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           {!nurLesen&&<button className="k2-mini danger" disabled={loeschtBi===bi} data-anker="kasten.baustelle-loeschen"
             title={loeschtBi===bi?tt("wird gelöscht …"):tt("Baustelle überall löschen: alle Wochen, mit allem, was dazugehört")}
             onClick={()=>delB(bi)}>{loeschtBi===bi?"⏳":"🗑 "+tt("Baustelle")}</button>}{/* 06-K1 : beschriftet wie „🗑 Zeile“, nicht ein „×“ neben „✕ Zuklappen“ */}
-          {nurLesen&&<span className="hint" data-anker="kasten.nur-lesen">{tt(NUR_LESEN_PLAN)}</span>}<button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>{/* 06-K3 */}
+          {nurLesen&&<span className="hint" data-testid="kasten.nur-lesen">{tt(NUR_LESEN_PLAN)}</span>}<button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>{/* 06-K3 */}
       <div className="k2-strip"><span className="k2-ic">⚑</span>
         <StabilesFeld className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")}
           value={hinweise[hk]||""} readOnly={nurLesen} onChange={e=>{if(!nurLesen)setHinweise({...hinweise,[hk]:e.target.value});}}/></div>
