@@ -90,6 +90,7 @@ function KwSchalter({ nav, onKw }) {
       <button type="button" className="wm-navi-knopf" aria-label={tt("Nächste Woche")} title={tt("Nächste Woche")}
         onClick={() => geh(() => nav.kwSchritt(1), schritt(1))}>▶</button>
       <button type="button" className="wm-navi-knopf" aria-pressed={istHeute} disabled={istHeute}
+        title={istHeute ? tt("Die laufende Woche wird schon gezeigt") : tt("Zur laufenden Woche")}
         onClick={() => geh(() => nav.kwHeute(), heute)}>{tt("Heute")}</button>
       <span className="wm-range">{label.split(" · ")[1] || ""}</span>
     </span>);
