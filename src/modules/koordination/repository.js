@@ -1183,7 +1183,7 @@ const kv = {
     if (z.rolle)
       await melde(zielZugewiesenNotif(z.rolle, { zielId: id, titel: z.titel,
         periode: z.periode, datum: z.datum, status, urteil: true,
-        nachbesserung: nb || null }));
+        nachbesserung: nb || null })); else if (z.an) await melde(zielGesendetNotif(z.an, { zielId: id, titel: z.titel, periode: z.periode, datum: z.datum, status, urteil: true, nachbesserung: nb || null }));   // HOTFIX Nr. 3 : le verdict sonne aussi à l'adresse
     // 04.09.2026 (19 h 55) — LA QUESTION EST RÉPONDUE, LA CLOCHE PART. Le
     // poseur avait été appelé par la Rückmeldung ; il vient de trancher, donc
     // l'avis « bitte prüfen » ne dit plus rien de vrai et il est RETIRÉ
@@ -1235,7 +1235,7 @@ const kv = {
     }
     // 04.09.2026 (19 h 55) — la TROISIÈME cloche du Ziel : celle qui remonte.
     // Un poseur invité à « prüfen » un objectif effacé cliquerait dans le vide.
-    if (z) await ziehZurueck(`ziel:${id}:rueckmeldung`);
+    if (z) await ziehZurueck(`ziel:${id}:rueckmeldung`); if (z && z.an) { await ziehZurueck(`ziel:${id}:${z.an}`); await ziehZurueck(`ziel:${id}:${z.an}:status`); }   // HOTFIX Nr. 3 : la cloche d'une adresse (dispo, ma:*, ma:<id>) part avec le Ziel
     return { id };
   },
 

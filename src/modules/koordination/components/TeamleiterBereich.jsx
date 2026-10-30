@@ -1906,6 +1906,8 @@ function ZielEmpfaengerWahl({ form, setForm, mitarbeiter = [], akteur = "" }) {
         : anzahl === 1
         ? tt("Wird als 1 Ziel gesendet.")
         : tt("Wird als {n} Ziele gesendet — jeder Empfänger erhält es genau einmal.").replace("{n}", String(anzahl))}</div>
+      {(e.alleMitarbeiter || e.dispoPersonal) &&
+        <div className="hint">{tt("Ein gemeinsames Ziel: die erste Rückmeldung gilt für alle.")}</div>}
     </fieldset>
   );
 }

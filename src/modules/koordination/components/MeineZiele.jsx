@@ -218,7 +218,7 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
   // R3.3 — un objectif rendu `unzureichend` hier, ou posé pour demain, reste
   // lisible (et remeldable) au lieu de disparaître : voir logic.js.
   const weitereZiele = drole
-    ? zieleAusserhalbDerPeriode(ziele, heute).filter((z) => z.rolle === drole) : [];
+    ? zieleAusserhalbDerPeriode(ziele, heute).filter((z) => z.rolle === drole || z.an === "dispo") : [];   // HOTFIX Nr. 3 : comme l.77
   const nichts = () => {};
   return (
     <>
