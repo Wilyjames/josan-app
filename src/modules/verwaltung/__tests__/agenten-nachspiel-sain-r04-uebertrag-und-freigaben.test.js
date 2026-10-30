@@ -170,10 +170,15 @@ describe("R04 ③b · SAIN — le report perit le 30.03, le 1er janvier ne lui r
   });
 
   it("le compte de l'annee EN COURS, lui, garde son report jusqu'au 30.03 de SON annee", async () => {
-    await verwaltungRepository.urlaubSpeichern("P-SAIN-B2", { anspruch: 24, uebertrag: 5, jahr: 2027 });
+    // 30.10.2026 · QCM U2 (propriétaire) : à partir du report 2027, l'expiration ne vaut
+    // qu'après l'avertissement inscrit au compte. Le compte averti (avant le 01.04) perd
+    // son report au 01.04, et c'est toujours la seule date ; sans avertissement, il le garde.
+    await verwaltungRepository.urlaubSpeichern("P-SAIN-B2", { anspruch: 24, uebertrag: 5, jahr: 2027, uebertragHinweisAm: "2027-01-15" });
     const k = await kontoImLager("P-SAIN-B2");
     expect(urlaubRest(k, new Date("2027-01-02T09:00:00")), "janvier 2027 : le report de 2027 est vivant").toBe(29);
     expect(urlaubRest(k, new Date("2027-04-01T00:00:00")), "30.03.2027 : il tombe, et c'est la seule date").toBe(24);
+    await verwaltungRepository.urlaubSpeichern("P-SAIN-B3", { anspruch: 24, uebertrag: 5, jahr: 2027 });
+    expect(urlaubRest(await kontoImLager("P-SAIN-B3"), new Date("2027-04-01T00:00:00")), "U2 : sans avertissement, rien ne tombe").toBe(29);
   });
 });
 

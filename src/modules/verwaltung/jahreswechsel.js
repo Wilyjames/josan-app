@@ -28,8 +28,8 @@
 //     das neue Jahr beginnt mit seiner eigenen Tasche (0 ohne Tasche).
 //   · Anspruch bleibt wie er ist (Eintrag oder Vertrag).
 //  Nichts verschwindet : zurück ins Vorjahr gibt genommen und Übertrag von
-//  vorher. Fachlich OFFEN beim Inhaber (RENDU K1) : Verfallsdatum und
-//  Verbrauchsreihenfolge des Übertrags, Teilzeit, anteiliger Anspruch.
+//  vorher. Verfall und Verbrauchsreihenfolge : QCM U1–U3, unten. Fachlich
+//  OFFEN beim Inhaber (RENDU K1) : Teilzeit, anteiliger Anspruch.
 // ============================================================
 
 /** Fonction PURE. `restAm(konto, now, standard, belegtDurch)` = `urlaubRest`
@@ -99,20 +99,88 @@ export function jahreswechselSpur(maId, wer, bisher, k, ueb) {
       ...(ueb.restVorjahr != null ? { restVorjahr: ueb.restVorjahr } : {}) } };
 }
 
-/** 18-H4 — le Jahreslauf de TOUS les comptes restés sur une année antérieure
- *  à `ziel`. Pur : rend le nouveau `urlaubKonto` et la liste des passages ;
- *  la porte du repository écrit une fois et trace une ligne par compte.
- *  `konten` = { maId → { standard, belegtDurch } } (le droit du contrat et les
- *  faits, fournis par l'écran) ; `uebergang` = `jahresUebergang`. */
-export function jahreswechselAlleBerechnen(urlaubKonto, ziel, konten, herkunft, uebergang) {
-  const neu = { ...(urlaubKonto || {}) };
-  const gewechselt = [];
-  for (const [maId, bisher] of Object.entries(urlaubKonto || {})) {
-    if (!bisher || !(+bisher.jahr > 0) || +bisher.jahr >= ziel) continue;
-    const ueb = uebergang(bisher, ziel, (konten || {})[maId] || {});
-    if (!ueb.gewechselt) continue;
-    neu[maId] = { ...ueb.konto, ...(herkunft || {}) };
-    gewechselt.push({ maId, bisher, ueb });
-  }
-  return { urlaubKonto: neu, gewechselt };
+/** 18-H4 (DELTA ROT 6525456155, Befund 1) — le Jahreslauf de TOUS les comptes
+ *  passe par la porte qui existe déjà, `urlaubJahrUebernehmen`, compte après
+ *  compte (bouton `UrlaubJahreswechselKnopf.jsx`) : aucune porte d'écriture
+ *  nouvelle, le Gate Sweep et le registre des liens restent ce qu'ils sont.
+ *  Chaque appel est idempotent et trace sa ligne. */
+
+// ============================================================
+//  30.10.2026 · QCM DU PROPRIÉTAIRE U1–U3 (docs/INHABER-ENTSCHEIDE/QCM-2026-10-30.md)
+//   U1 a) report complet et automatique du reste — note : « après le 31.03 de
+//         l'année suivante tout s'annule » : ce qui reste du report à cette
+//         date tombe EN ENTIER (pas de report partiel au-delà du 31.03).
+//   U2 a) avertissement PAR COMPTE ; l'expiration ne vaut qu'après
+//         l'avertissement. Un compte averti avant le 01.04 perd au 01.04 tout
+//         ce qui reste du report (U1) ; un compte non averti garde son report,
+//         qui entre au 31.12 dans le reste de l'année, donc dans le report
+//         suivant. L'avertissement s'inscrit au compte, par année :
+//         `uebertragHinweise[jahr] = "AAAA-MM-JJ"` (formulaire du compte).
+//         Vaut pour le report de 2027 et des années suivantes : avant, aucun
+//         avertissement ne pouvait s'inscrire, et le report 2025, mort le
+//         01.04.2026, reste mort (rien ne revit, comportement d'aujourd'hui).
+//   U3 a) le report se consomme D'ABORD : les jours de congé de l'année du
+//         compte pris avant le 01.04 (jours datés, ceux que Krank n'a pas
+//         repris) usent le report avant le droit de l'année. Au 01.04, seul
+//         le report NON consommé tombe.
+// ============================================================
+export const UEBERTRAG_HINWEIS_AB = 2027;
+const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
+
+/** U2 — la date de l'avertissement inscrit pour le report de `jahr` (défaut :
+ *  l'année du compte), ou `null`. */
+export function uebertragHinweisAm(konto, jahr) {
+  const k = konto || {};
+  const v = (k.uebertragHinweise || {})[String(+jahr || +k.jahr || "")];
+  return typeof v === "string" && ISO_TAG.test(v) ? v : null;
+}
+
+/** U1/U2 — l'expiration du report joue-t-elle à `now` ? `verfaelltAm(jahr)` =
+ *  le jour où le report est mort (le 01.04, `logic.js#uebertragVerfaelltAm`). */
+export function uebertragVerfallWirkt(konto, now, verfaelltAm) {
+  const k = konto || {};
+  const d = new Date(now);
+  const jahr = +k.jahr || d.getFullYear();
+  const am = verfaelltAm(jahr);
+  if (d < new Date(`${am}T00:00:00`)) return false;
+  if (jahr < UEBERTRAG_HINWEIS_AB) return true;
+  const h = uebertragHinweisAm(k, jahr);
+  return !!h && h < am;
+}
+
+/** U3 — la part du report CONSOMMÉE avant son expiration : les jours datés de
+ *  l'année du compte avant `verfaelltAmIso`, sans ceux qu'un fait plus fort a
+ *  repris, jamais plus que le report ni que les jours pris. Un compteur saisi
+ *  à la main sans jours datés ne consomme rien (comportement d'aujourd'hui). */
+export function uebertragVerbraucht(konto, tage, belegtDurch, verfaelltAmIso, genommen) {
+  const k = konto || {};
+  const u = Math.max(0, +k.uebertrag || 0);
+  if (!u) return 0;
+  const jahr = String(+k.jahr || new Date().getFullYear());
+  const b = belegtDurch || {};
+  const vor = (tage || []).filter((t) => String(t).slice(0, 4) === jahr && String(t) < verfaelltAmIso
+    && !(b[t] && b[t] !== "Urlaub")).length;
+  return Math.min(u, vor, Math.max(0, +genommen || 0));
+}
+
+/** U2 — ce que le formulaire fait de l'avertissement saisi pour `jahr` :
+ *  `undefined` = champ absent, rien ne change ; "" = retiré ; "AAAA-MM-JJ" =
+ *  inscrit. Rend la nouvelle table `uebertragHinweise`, ou `null` si rien ne
+ *  change. */
+export function uebertragHinweisSetzen(bisher, jahr, am) {
+  if (am === undefined || am === null) return null;
+  const v = String(am).trim();
+  if (v && !ISO_TAG.test(v)) throw new Error("Hinweisdatum ungültig (TT.MM.JJJJ)");
+  const j = String(+jahr || "");
+  const alt = { ...((bisher && bisher.uebertragHinweise) || {}) };
+  if ((alt[j] || "") === v) return null;
+  if (v) alt[j] = v; else delete alt[j];
+  return alt;
+}
+
+/** Befund 2 (ROT 6525456155) — la sperre des faits : vraie SEULEMENT quand
+ *  les trois lectures ont réussi. Une lecture échouée (hors ligne, 5xx,
+ *  délai) rend `false` : aucun report ne s'écrit sur des faits absents. */
+export function faktenSperre(lesungen) {
+  return Promise.all(lesungen || []).then(() => true, () => false);
 }

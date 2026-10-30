@@ -78,8 +78,9 @@ describe("n°466 · la reprise d'année a une poignée, et sa panne se dit", () 
     const i = PORTE.indexOf("async urlaubJahrUebernehmen(maId, jahr, akteur, opts = {})");
     expect(i, "la porte existe toujours").toBeGreaterThan(0);
     const corps = bisNaechsteMethode(PORTE, i);
-    // 30.10.2026 · K1 : la ligne est écrite par `jahreswechselSpur` (jahreswechsel.js), commune aux trois portes.
-    expect(corps).toContain("await spure(jahreswechselSpur(");    // la trace
+    // 30.10.2026 · K1 : la ligne est écrite par `jahreswechselSpur` (jahreswechsel.js), commune aux portes ;
+    // DELTA ROT 6525456155 ① : le code reste écrit EN LITTÉRAL à la porte (relevé k1676 ⑨).
+    expect(corps).toContain('await spure({ ...jahreswechselSpur(maId, wer, bisher, k, ueb), aktion: "urlaub_jahreswechsel" })');    // la trace
     expect(readFileSync(join(RACINE, "src/modules/verwaltung/jahreswechsel.js"), "utf8")).toContain('aktion: "urlaub_jahreswechsel"');
     expect(corps).toMatch(/if \(!ueb\.uebernommen && !ueb\.gewechselt\) return \{ uebernommen: 0/); // rien à reporter, rien d'écrit
   });

@@ -9,8 +9,11 @@
 //
 //  Ce bandeau nomme les comptes restés en arrière et offre UN geste humain,
 //  avec aperçu (compte par compte : report calculé, jours déjà pris dans
-//  l'année nouvelle). La porte `urlaubJahreswechselAlle` écrit une fois et
-//  trace une ligne par compte ; rejouée, elle ne trouve plus rien à faire.
+//  l'année nouvelle). DELTA ROT 6525456155 ① : le geste passe par la porte
+//  qui existe déjà, `urlaubJahrUebernehmen`, compte après compte — aucune
+//  porte d'écriture nouvelle. Chaque appel écrit et trace une fois ; rejoué,
+//  le lot ne trouve plus rien à faire. ② : sans les faits lus (lecture
+//  échouée comprise), pas de bouton actif.
 //  Fichier NEUF : `VerwaltungBereich.jsx` est cité ligne par ligne (1:1).
 // ============================================================
 import { tt } from "../../../i18n.js";
@@ -35,31 +38,34 @@ function jahreswechselVorschau(liste, urlaubKonto, jahr, kontoOpts) {
   });
 }
 
-export default function UrlaubJahreswechselKnopf({ vw = {}, mitarbeiter = [], now = new Date(), kontoOpts = () => ({}), faktenDa = false, wacheFehler = null, toast, akteur }) {
+export default function UrlaubJahreswechselKnopf({ vw = {}, mitarbeiter = [], now = new Date(), kontoOpts = () => ({}), faktenDa = false, faktenFehler = false, wacheFehler = null, toast, akteur }) {
   // Rendu sans props (banc audit-schirm-rendu) : rien à nommer, rien ne tombe.
   const jahr = (now instanceof Date && !isNaN(now) ? now : new Date()).getFullYear();
   const liste = kontenImVorjahr(mitarbeiter, vw.urlaubKonto, jahr);
-  if (!liste.length || !vw.urlaubJahreswechselAlle) return null;
+  if (!liste.length || !vw.urlaubJahrUebernehmen) return null;
   const buchen = async () => {
     const zeilen = jahreswechselVorschau(liste, vw.urlaubKonto, jahr, kontoOpts);
     const ja = await frage({ titel: tt("Jahreswechsel für alle Urlaubskonten buchen?"),
       text: `${liste.length} ${tt("Konten")} → ${jahr}`,
       details: zeilen.slice(0, 15).join("\n") + (zeilen.length > 15 ? `\n… +${zeilen.length - 15}` : "")
-        + "\n\n" + tt("Der Rest des Vorjahres wird als Übertrag gebucht (gilt bis 31.03.). Die Tage und der alte Übertrag des Vorjahres bleiben im Konto abgelegt; jeder Wechsel steht im Verlauf."),
+        + "\n\n" + tt("Der Rest des Vorjahres wird vollständig als Übertrag gebucht. Er wird zuerst verbraucht und verfällt am 31.03. vollständig, wenn der Mitarbeiter vorher darauf hingewiesen wurde (Hinweis im Konto). Die Tage und der alte Übertrag des Vorjahres bleiben im Konto abgelegt; jeder Wechsel steht im Verlauf."),
       okLabel: tt("Jahreswechsel buchen"), gefahr: false });
     if (!ja) return;
+    const wer = (verlaufAkteur() && verlaufAkteur().name) || akteur || "Verwaltung";
+    let gebucht = 0;
     try {
-      const konten = Object.fromEntries(liste.map((m) => [m.id, kontoOpts(m.id)]));
-      const r = await vw.urlaubJahreswechselAlle({ jahr, konten,
-        akteur: (verlaufAkteur() && verlaufAkteur().name) || akteur || "Verwaltung" });
-      toast && toast("✓ " + tt("Jahreswechsel gebucht") + ": " + ((r && r.gewechselt) || []).length + " " + tt("Konten"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      for (const m of liste) {
+        const r = await vw.urlaubJahrUebernehmen(m.id, jahr, wer, kontoOpts(m.id));
+        if (r && r.gewechselt) gebucht++;
+      }
+      toast && toast("✓ " + tt("Jahreswechsel gebucht") + ": " + gebucht + " " + tt("Konten"));
+    } catch (e) { toast && toast(tt(e.message) + (gebucht ? ` (${gebucht} ${tt("Konten")} ${tt("gebucht")})` : ""), "err"); }
   };
   return (
     <div className="hint orange no-print" role="status" style={{ marginTop: 10 }} data-testid="verwaltung-urlaub-im-vorjahr">
       ⚠ {liste.length} {tt("Urlaubskonten stehen noch im Vorjahr. Die Liste zeigt sie schon im neuen Jahr; gebucht ist der Wechsel noch nicht.")}{" "}
-      {!wacheFehler && <button className="btn-ghost sm" data-anker="verwaltung-urlaub-jahreswechsel-alle"
-        disabled={!faktenDa} title={faktenDa ? "" : tt("Anträge werden noch geladen …")}
+      {!wacheFehler && <button className="btn-ghost sm" data-testid="verwaltung-urlaub-jahreswechsel-alle"
+        disabled={!faktenDa} title={faktenDa ? "" : faktenFehler ? tt("Anträge konnten nicht gelesen werden — kein Jahreswechsel ohne die genommenen Tage.") : tt("Anträge werden noch geladen …")}
         onClick={buchen}>↻ {tt("Jahreswechsel")} {jahr} {tt("für alle buchen")}</button>}
     </div>
   );

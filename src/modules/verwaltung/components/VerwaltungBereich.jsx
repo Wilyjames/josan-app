@@ -23,7 +23,7 @@ import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung 
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
-import RueckwegKnopf from "./RueckwegKnopf.jsx"; import UrlaubJahreswechselKnopf from "./UrlaubJahreswechselKnopf.jsx"; /* 30.10.2026 · 18-H4 : le Jahreslauf pour tous, fichier NEUF (1:1) */ import PapierkorbAnsicht from "../../papierkorb/components/PapierkorbAnsicht.jsx";   // EXT-21 · 28.10.2026 (Hotfix 3.5.2) : le Papierkorb des Ausgangsdokumente, sous « Dokumente » — rien sans droit de lecture
+import RueckwegKnopf from "./RueckwegKnopf.jsx"; import UrlaubJahreswechselKnopf from "./UrlaubJahreswechselKnopf.jsx"; import { faktenSperre, uebertragHinweisAm, UEBERTRAG_HINWEIS_AB } from "../jahreswechsel.js"; /* 30.10.2026 · 18-H4 : le Jahreslauf pour tous, fichier NEUF (1:1) ; ROT 6525456155 ② et QCM U2 */ import PapierkorbAnsicht from "../../papierkorb/components/PapierkorbAnsicht.jsx";   // EXT-21 · 28.10.2026 (Hotfix 3.5.2) : le Papierkorb des Ausgangsdokumente, sous « Dokumente » — rien sans droit de lecture
 import BestaetigungenTab from "./BestaetigungenTab.jsx";
 import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "../repository.js"; import { ablaufEingabeNeu } from "../ablaufBestand.js";
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
@@ -1749,11 +1749,11 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   // n°235 : les jours Büro VALIDÉS passent avant l'Urlaub, comme au Nachweis —
   // sans eux le solde ignorerait un homme venu travailler au bureau pendant
   // son congé.
-  const [bueroTage, setBueroTage] = useState([]); const [sdU, setSdU] = useState(null); const [faktenDa, setFaktenDa] = useState(false);   // 27.10.2026 (R3.2) : les fériés de la maison. 30.10.2026 · 18-H1 : aucun report n'est ÉCRIT avant que les jours réellement pris soient lus (`faktenDa`)
+  const [bueroTage, setBueroTage] = useState([]); const [sdU, setSdU] = useState(null); const [faktenDa, setFaktenDa] = useState(false); const [faktenFehler, setFaktenFehler] = useState(false);   // 27.10.2026 (R3.2) : les fériés de la maison. 30.10.2026 · 18-H1 : aucun report n'est ÉCRIT avant que les jours réellement pris soient lus (`faktenDa`) ; ROT 6525456155 ② : une lecture ÉCHOUÉE n'ouvre pas la sperre (`faktenFehler`)
   useEffect(() => {
     let ok = true;
-    const a = sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); }).catch(() => {});
-    const b = sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); }).catch(() => {}); const c = sGet("app:stammdaten", null).then((v) => { if (ok) setSdU(v); }).catch(() => {}); Promise.all([a, b, c]).then(() => { if (ok) setFaktenDa(true); });
+    const a = sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); });
+    const b = sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); }); const c = sGet("app:stammdaten", null).then((v) => { if (ok) setSdU(v); }); faktenSperre([a, b, c]).then((da) => { if (ok) { setFaktenDa(da); setFaktenFehler(!da); } });
     return () => { ok = false; };
   }, [vw.urlaubKonto]);
   // n°235 — pour CHAQUE Mitarbeiter : qu'est devenu chacun de ses jours ?
@@ -1877,14 +1877,14 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     // prérempli quand aucun Anspruch n'a été saisi ; la main garde le dernier mot.
     const std = urlaubsAnspruchStandard(m);
     setEntwurf({ anspruch: (k.anspruch ?? "") === "" && std != null ? std : (k.anspruch ?? ""),
-      genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear(),
+      genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear(), uebertragHinweisAm: uebertragHinweisAm(k) || "",   // QCM U2 : l'avertissement du compte pour son année
       // 03.09.2026 — CE QUE L'ÉCRAN AVAIT SOUS LES YEUX EN OUVRANT LA FICHE.
       // Le formulaire envoyait ses quatre chiffres tels quels : une approbation
       // de congé passée pendant la saisie était écrasée par le `genommen` lu à
       // l'OUVERTURE. On envoie désormais aussi la base — le repository écrit la
       // DIFFÉRENCE, si bien qu'un champ auquel personne n'a touché n'écrase
       // rien (voir `urlaubSpeichern`).
-      basis: { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "" } });
+      basis: { anspruch: k.anspruch ?? "", genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", uebertragHinweisAm: uebertragHinweisAm(k) || "" } });
     setEdit(m.id);
   };
   // 02.09.2026, agents (R04) — n°227 : le compte ne bouge jamais sans un humain.
@@ -1895,7 +1895,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     try {
       await vw.urlaubSpeichern(maId, {
         anspruch: zahl(entwurf.anspruch) ?? 0, genommen: zahl(entwurf.genommen) ?? 0,
-        uebertrag: zahl(entwurf.uebertrag) ?? 0, jahr: +entwurf.jahr || now.getFullYear(),
+        uebertrag: zahl(entwurf.uebertrag) ?? 0, jahr: +entwurf.jahr || now.getFullYear(), ...((entwurf.uebertragHinweisAm ?? "") !== ((entwurf.basis || {}).uebertragHinweisAm ?? "") ? { uebertragHinweisAm: entwurf.uebertragHinweisAm || "" } : {}),   // QCM U2 : l'avertissement ne part que s'il a été touché
         // ce que la fiche affichait à l'ouverture — le repository en tire la
         // différence, et n'écrase donc pas ce qui a bougé entre-temps.
         basis: entwurf.basis || null, ...kontoOpts(maId),   // 18-H1 : un passage d'année par le formulaire calcule le report avec le MÊME droit et les MÊMES faits que la liste
@@ -2037,7 +2037,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         {/* 05.09.2026, premium — le compte de conges se lit en CARTES sous
             620 px : sept colonnes de chiffres, chacune nommee par son
             `data-lbl`. Un solde sans son etiquette n est pas un solde. */}
-        <UrlaubJahreswechselKnopf vw={vw} mitarbeiter={mitarbeiter} now={now} kontoOpts={kontoOpts} faktenDa={faktenDa} wacheFehler={wacheFehler} toast={toast} akteur={akteur} /><div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+        <UrlaubJahreswechselKnopf vw={vw} mitarbeiter={mitarbeiter} now={now} kontoOpts={kontoOpts} faktenDa={faktenDa} faktenFehler={faktenFehler} wacheFehler={wacheFehler} toast={toast} akteur={akteur} /><div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
           <table className="tbl tbl-karten vw-tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Anspruch")}</th><th className="r">{tt("Genommen")}</th>
               <th className="r">{tt("Übertrag")}</th><th className="r">{tt("Rest")}</th><th>{tt("Übertrag verfällt")}</th><th /></tr></thead>
@@ -2097,7 +2097,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                       <td className="r" data-lbl={tt("Genommen")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} /></td>
                       <td className="r" data-lbl={tt("Übertrag")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
                       <td className="r" data-lbl={tt("Rest")}>—</td>
-                      <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>
+                      <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /> <input className="inp cell" type="date" data-testid="verwaltung-urlaub-hinweis" aria-label={tt("Hinweis auf den Verfall gegeben am")} title={tt("Hinweis auf den Verfall gegeben am")} value={entwurf.uebertragHinweisAm || ""} onChange={(e) => setEntwurf({ ...entwurf, uebertragHinweisAm: e.target.value })} /></td>
                       <td className="no-print">{!wacheFehler && <button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button>} <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
                       <td className="r" data-lbl={tt("Anspruch")} title={anspr.ausVertrag ? tt("aus Vertrag") : ""}>{anspr.wert == null ? "—" : anspr.wert}</td>
@@ -2121,7 +2121,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                         data-lbl={tt("Rest")}
                         className={"r b " + (!restA.unbekannt && restA.wert < 0 ? "rot" : "")}>
                         {restA.unbekannt ? "—" : restA.wert}</td>
-                      <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
+                      <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}{(+k.uebertrag > 0) && (+k.jahr || now.getFullYear()) >= UEBERTRAG_HINWEIS_AB && <span className="kf-chip" style={{ marginLeft: 6 }} data-testid="verwaltung-urlaub-hinweis-stand" title={tt("Der Übertrag verfällt nur nach einem Hinweis an den Mitarbeiter (vor dem 01.04.).")}>{uebertragHinweisAm(k) ? tt("Hinweis") + " " + uebertragHinweisAm(k).split("-").reverse().join(".") : tt("ohne Hinweis: kein Verfall")}</span>}</td>
                       <td className="no-print">{!wacheFehler && <button className="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten"
                         onClick={() => start(m)}>✎ {tt("bearbeiten")}</button>}</td>
                     </>}

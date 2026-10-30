@@ -125,8 +125,6 @@ export function useVerwaltung() {
       // aucun écran ne pouvait l'appeler : six jours de congé pris restaient
       // invisibles au solde — de l'argent.
       urlaubJahrUebernehmen: aktion((maId, jahr, akteur, opts) => verwaltungRepository.urlaubJahrUebernehmen(maId, jahr, akteur, opts)),
-      // 18-H4 (30.10.2026) : le Jahreslauf de tous les comptes, derrière le bouton de l'onglet Urlaub.
-      urlaubJahreswechselAlle: aktion((a) => verwaltungRepository.urlaubJahreswechselAlle(a)),
       kostenSpeichern: aktion((a) => verwaltungRepository.kostenSpeichern(a)),
       kostenLoeschen: aktion((a, opts) => verwaltungRepository.kostenLoeschen(a, opts)),
       kostenWiederherstellen: aktion((a) => verwaltungRepository.kostenWiederherstellen(a)),

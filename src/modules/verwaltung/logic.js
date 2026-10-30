@@ -10,7 +10,7 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js";
-import { isoDay, berlinDatum } from "../../lib/dates.js"; import { jahresUebergangRechnen } from "./jahreswechsel.js";   // 30.10.2026 · 18-H1/H4 : la règle du passage d'année vit dans un fichier NEUF (1:1)
+import { isoDay, berlinDatum } from "../../lib/dates.js"; import { jahresUebergangRechnen, uebertragVerfallWirkt, uebertragVerbraucht } from "./jahreswechsel.js";   // 30.10.2026 · 18-H1/H4 et QCM U1–U3 : la règle du passage d'année et du report vit dans un fichier NEUF (1:1)
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
@@ -904,7 +904,7 @@ export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()
  *  Sans ce 4e argument le calcul reste exactement celui d'avant. */
 export function urlaubRest(konto, now = new Date(), standard = null, belegtDurch = null) {
   const k = konto || {};
-  const uebertrag = uebertragGueltig(k, now) ? (+k.uebertrag || 0) : 0;
+  const uebertrag = uebertragGueltig(k, now) ? (+k.uebertrag || 0) : uebertragVerbraucht(k, gebuchteUrlaubstage(k), belegtDurch, uebertragVerfaelltAm(+k.jahr || new Date(now).getFullYear()), belegtDurch ? urlaubGenommenEffektiv(k, belegtDurch).effektiv : (+k.genommen || 0));   // QCM U3 (30.10.2026) : le report se consomme D'ABORD — expiré, il garde la part déjà prise avant le 01.04 (jours datés), seul le reste tombe
   const roh = k.anspruch;
   const anspruch = (roh == null || String(roh).trim() === "")
     ? (standard == null ? 0 : +standard)
@@ -1330,12 +1330,12 @@ export function jahresUebergang(konto, jahr, opts = {}) {
  *  « Remis à zéro le 30 mars » = le 30, c'est déjà zéro — le report se
  *  prend jusqu'au 29 inclus. */
 export function uebertragVerfaelltAm(jahr) { return `${jahr}-04-01`; }   // 27.10.2026 (R3.2, F3, décision du propriétaire) : le report vaut JUSQU'AU 31.03 inclus — le 01.04, c'est zéro
-/** Le Übertrag est-il encore valable (jusqu'au 31.03 inclus du Jahr du compte) ? */
+/** Le Übertrag est-il encore valable (jusqu'au 31.03 inclus du Jahr du compte) ? QCM U1/U2 (30.10.2026) : à partir du report 2027, l'expiration ne vaut qu'après l'avertissement inscrit au compte (`uebertragHinweise[jahr]`, avant le 01.04) ; averti, tout le reste tombe au 01.04. */
 export function uebertragGueltig(konto, now = new Date()) {
   const k = konto || {};
   if (!(+k.uebertrag > 0)) return false;
-  const jahr = k.jahr || now.getFullYear();
-  return new Date(now) < new Date(`${uebertragVerfaelltAm(jahr)}T00:00:00`);
+  // (l'année et la date du 01.04 : `jahreswechsel.js#uebertragVerfallWirkt`, avec `uebertragVerfaelltAm` ci-dessus)
+  return !uebertragVerfallWirkt(k, now, uebertragVerfaelltAm);
 }
 export function urlaubFehler(k) {
   for (const f of ["anspruch", "genommen", "uebertrag"]) {

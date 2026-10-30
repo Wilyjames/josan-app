@@ -203,10 +203,13 @@ describe("Q22 affichage · le 30.03 se juge sur l'année ÉCRITE", () => {
     // Le défaut que ce banc gardait : l'Übertrag 3 (de 2025) revivant jusqu'au
     // 31.03.2027 — le solde dirait 21 (24 + 3 − 6). 30.10.2026 · K1 (18-H1) :
     // l'affichage passe à 2027 avec le report CALCULÉ du reste de 2026
-    // (24 − 4 = 20), jamais avec l'ancien 3 : 24 + 20 − 6 = 38, et le 01.04 : 18.
+    // (24 − 4 = 20), jamais avec l'ancien 3 : 24 + 20 − 6 = 38. Le 01.04 (QCM U2) : 38
+    // sans avertissement, 18 avertissement inscrit (jours de poche NON datés : U3 n'en
+    // consomme rien, comme aujourd'hui).
     expect(urlaubRestAnzeige(k, IM_JAHR_2027, 24).wert).not.toBe(21);
     expect(urlaubRestAnzeige(k, IM_JAHR_2027, 24).wert).toBe(38);
-    expect(urlaubRestAnzeige(k, new Date("2027-04-01T09:00:00"), 24).wert).toBe(18);
+    expect(urlaubRestAnzeige(k, new Date("2027-04-01T09:00:00"), 24).wert).toBe(38);
+    expect(urlaubRestAnzeige({ ...k, uebertragHinweise: { 2027: "2027-02-01" } }, new Date("2027-04-01T09:00:00"), 24).wert).toBe(18);
     expect(urlaubKontoAnzeige(k, IM_JAHR_2027).konto.uebertrag, "l'ancien 3 ne revit pas").toBe(20);
     expect(urlaubKontoAnzeige(k, IM_JAHR_2027).konto.jahr,
       "l'année affichée est celle du compte montré").toBe(2027);

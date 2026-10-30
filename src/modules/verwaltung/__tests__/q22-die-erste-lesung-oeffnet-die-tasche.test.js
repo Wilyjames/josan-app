@@ -57,7 +57,7 @@ const spurenFuer = async (maId) =>
 //  ① LE CAS DE WILFRID, DE BOUT EN BOUT
 // ============================================================
 describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
-  it("Anspruch 24, congé 28.12.2026→08.01.2027, ouverture en 2027 : le solde AFFICHÉ vaut 18 dès le 01.04 (38 en février, avec le report 2026)", async () => {
+  it("Anspruch 24, congé 28.12.2026→08.01.2027, ouverture en 2027 : 38 en février (report complet, QCM U1) ; après le 01.04, 38 sans avertissement (U2), 24 avec (U3 : les 6 jours de janvier ont usé le report)", async () => {
     const MA = "P-Q22-ECRAN1";
     // La Verwaltung a ouvert le compte 2026 avec le droit du contrat.
     await verwaltungRepository.urlaubSpeichern(MA, { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 }, "Verwaltung");
@@ -80,11 +80,12 @@ describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
     // AVANT que la porte de première lecture n'ait écrit quoi que ce soit.
     expect(urlaubRest(vorher, new Date("2027-02-02T09:00:00"), 24, {}),
       "sans reprise ni repli d'affichage, le calcul est trop généreux").toBe(20);
-    // 30.10.2026 · K1 (18-H1) : le reste de 2026 (24 − 4 = 20) passe en report
-    // jusqu'au 31.03.2027 — 24 + 20 − 6 en février, 24 − 6 = 18 après le 01.04.
+    // 30.10.2026 · K1 (18-H1) et QCM U1 du propriétaire (« report complet automatique ») :
+    // le reste de 2026 (24 − 4 = 20) passe en report — 24 + 20 − 6 = 38 en février.
+    // Le 18 du cas Q22 était le chiffre SANS report ; U1 a tranché (ROT 6525456155 ③).
     expect(urlaubRestAnzeige(vorher, new Date("2027-02-02T09:00:00"), 24, {}).wert,
       "l'AFFICHAGE, lui, ne ment plus en attendant l'ouverture de la fiche").toBe(38);
-    expect(urlaubRestAnzeige(vorher, new Date("2027-04-02T09:00:00"), 24, {}).wert).toBe(18);
+    expect(urlaubRestAnzeige(vorher, new Date("2027-04-02T09:00:00"), 24, {}).wert, "U2 : sans avertissement, le report ne tombe pas").toBe(38);
 
     // ---- L'OUVERTURE DE LA FICHE EN 2027 (ce que fait désormais l'onglet) ----
     await verwaltungRepository.urlaubJahrUebernehmen(MA, 2027, "Verwaltung");
@@ -98,10 +99,13 @@ describe("Q22 · la fiche ouverte en 2027 porte les jours de janvier", () => {
     expect(anspr.wert).toBe(24);
     expect(gen.effektiv, "les six jours de janvier sont enfin comptés").toBe(6);
     expect(rest.unbekannt).toBe(false);
-    // 30.10.2026 · K1 (18-H1) : lu après le 31.03.2027 (le report de 2026 est mort) ;
-    // en février, le reste 2026 s'y ajoute : 24 + 20 − 6 = 38.
-    expect(rest.wert, "24 − 6 : le solde que Wilfrid a demandé").toBe(18);
+    // 30.10.2026 · QCM U1–U3 : lu après le 31.03.2027. Sans avertissement (U2) le report
+    // vit encore : 24 + 20 − 6 = 38. Averti avant le 01.04, il tombe — mais les six jours
+    // de janvier l'ont usé D'ABORD (U3) : 24 + 6 − 6 = 24, le droit 2027 reste entier.
+    expect(rest.wert, "U2 : sans avertissement, 24 + 20 − 6").toBe(38);
     expect(urlaubRestAnzeige(k, new Date("2027-02-02T09:00:00"), 24, {}).wert).toBe(38);
+    const averti = { ...k, uebertragHinweise: { 2027: "2027-01-20" } };
+    expect(urlaubRestAnzeige(averti, new Date("2027-04-02T09:00:00"), 24, {}).wert, "U1+U3 : averti, le report tombe après avoir payé janvier").toBe(24);
     // Rien n'a disparu : l'année quittée garde ses quatre jours par écrit.
     expect(k.genommenJahre["2026"]).toBe(4);
   });

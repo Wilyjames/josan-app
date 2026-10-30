@@ -58,7 +58,9 @@ describe("18-H1 · der Übertrag kommt aus dem Rest des Vorjahres", () => {
     expect(u.konto.genommen, "die zwei Januartage aus der Tasche").toBe(2);
     expect(u.konto.uebertrag, "24 − 10 aus 2026; der verfallene Übertrag 2025 zählt nicht").toBe(14);
     expect(urlaubRest(u.konto, FEB_2027)).toBe(24 + 14 - 2);
-    expect(urlaubRest(u.konto, APR_2027), "ab 01.04.2027 verfällt der Übertrag").toBe(22);
+    // QCM U2 (DELTA) : ab 01.04.2027 verfällt der Übertrag nur nach dem Hinweis im Konto.
+    expect(urlaubRest(u.konto, APR_2027), "ohne Hinweis verfällt nichts").toBe(36);
+    expect(urlaubRest({ ...u.konto, uebertragHinweise: { 2027: "2027-01-10" } }, APR_2027), "mit Hinweis verfällt der Übertrag").toBe(22);
   });
 
   it("eine Wahrheit: die Liste vor dem Öffnen der Akte rechnet wie die Buchung", () => {
@@ -147,19 +149,19 @@ describe("18-H4 · kein Konto bleibt im Vorjahr stehen", () => {
     expect(w[0].details.uebertragNeu).toBe(14);
   });
 
-  it("der Jahreslauf für alle: ein Aufruf, jedes alte Konto einmal, aktuelle bleiben", async () => {
+  it("der Jahreslauf für alle (über die bestehende Tür, Konto für Konto): jedes alte Konto einmal, aktuelle bleiben", async () => {
+    // DELTA ROT 6525456155 ①: keine neue Schreibtür — der Knopf ruft `urlaubJahrUebernehmen` je Konto.
     await verwaltungRepository.urlaubSpeichern("P-K1-ALLE-A", { anspruch: 24, genommen: 10, uebertrag: 3, jahr: 2026 }, "Verwaltung");
     await verwaltungRepository.urlaubSpeichern("P-K1-ALLE-B", { anspruch: 12, genommen: 2, uebertrag: 0, jahr: 2026 }, "Verwaltung");
     await verwaltungRepository.urlaubSpeichern("P-K1-ALLE-C", { anspruch: 24, genommen: 1, uebertrag: 5, jahr: 2027 }, "Verwaltung");
-    const r = await verwaltungRepository.urlaubJahreswechselAlle({ jahr: 2027, akteur: "Verwaltung",
-      konten: { "P-K1-ALLE-A": { standard: 24 }, "P-K1-ALLE-B": { standard: 12 } } });
-    expect(r.gewechselt.map((x) => x.maId).sort()).toEqual(["P-K1-ALLE-A", "P-K1-ALLE-B"]);
+    const lauf = async () => { const out = []; for (const [maId, opts] of [["P-K1-ALLE-A", { standard: 24 }], ["P-K1-ALLE-B", { standard: 12 }], ["P-K1-ALLE-C", { standard: 24 }]]) {
+      const r = await verwaltungRepository.urlaubJahrUebernehmen(maId, 2027, "Verwaltung", opts); if (r.gewechselt) out.push(maId); } return out; };
+    expect((await lauf()).sort()).toEqual(["P-K1-ALLE-A", "P-K1-ALLE-B"]);
     const S = (await verwaltungRepository.uebersicht()).urlaubKonto;
     expect([S["P-K1-ALLE-A"].jahr, S["P-K1-ALLE-A"].uebertrag]).toEqual([2027, 14]);
     expect([S["P-K1-ALLE-B"].jahr, S["P-K1-ALLE-B"].uebertrag]).toEqual([2027, 10]);
     expect(S["P-K1-ALLE-C"], "schon in 2027: unberührt").toMatchObject({ jahr: 2027, genommen: 1, uebertrag: 5 });
-    const zwei = await verwaltungRepository.urlaubJahreswechselAlle({ jahr: 2027, akteur: "Verwaltung", konten: {} });
-    expect(zwei.gewechselt.length, "idempotent").toBe(0);
+    expect((await lauf()).length, "idempotent").toBe(0);
     expect((await spurenFuer("P-K1-ALLE-A")).filter((e) => e.aktion === "urlaub_jahreswechsel").length).toBe(1);
   });
 
@@ -198,21 +200,21 @@ describe("18-H1/H4 · die Schirme lesen dieselbe Regel", () => {
     expect(JSX).toMatch(/urlaubKontoAnzeige\(kRoh, now, \{ standard: std, belegtDurch: belegt \}\)/);
     expect(JSX).toContain("<UrlaubJahreswechselKnopf ");
     expect(JSX).toMatch(/vw\.urlaubJahrUebernehmen\(maId, jahr, [^\n]*kontoOpts\(maId\)\)/);
-    expect(KNOPF).toContain('data-anker="verwaltung-urlaub-jahreswechsel-alle"');
-    expect(KNOPF).toContain("vw.urlaubJahreswechselAlle(");
-    expect(HOOKS).toMatch(/urlaubJahreswechselAlle:\s*aktion\(/);
+    expect(KNOPF).toContain('data-testid="verwaltung-urlaub-jahreswechsel-alle"');   // DELTA ROT ①/⑬: kein neuer data-anker
+    expect(KNOPF).toContain("vw.urlaubJahrUebernehmen(m.id, jahr, wer, kontoOpts(m.id))");   // DELTA ROT ①: die bestehende Tür
+    expect(HOOKS).not.toMatch(/urlaubJahreswechselAlle/);
   });
 });
 
 describe("18-H4 · der Knopf „Jahreswechsel für alle buchen“", () => {
   const MA = [{ id: "m1", name: "Muster A" }, { id: "m2", name: "Muster B" }];
   const knopf = async (urlaubKonto, extra = {}) => renderToStaticMarkup(createElement(await knopfModul(), {
-    vw: { urlaubKonto, urlaubJahreswechselAlle: async () => ({ gewechselt: [] }) }, mitarbeiter: MA, now: FEB_2027,
+    vw: { urlaubKonto, urlaubJahrUebernehmen: async () => ({ gewechselt: false }) }, mitarbeiter: MA, now: FEB_2027,
     kontoOpts: () => ({ standard: 24, belegtDurch: {} }), faktenDa: true, wacheFehler: null, toast: () => {}, akteur: "Verwaltung", ...extra }));
 
   it("nennt die Konten im Vorjahr und bietet den Lauf an", async () => {
     const html = await knopf({ m1: BELEG_H4(), m2: { jahr: 2027, anspruch: 24, genommen: 0 } });
-    expect(html).toContain('data-anker="verwaltung-urlaub-jahreswechsel-alle"');
+    expect(html).toContain('data-testid="verwaltung-urlaub-jahreswechsel-alle"');
     expect(html).toMatch(/1 Urlaubskonten stehen noch im Vorjahr/);
     expect(html).toContain("Jahreswechsel 2027");
   });
