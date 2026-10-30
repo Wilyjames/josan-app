@@ -21,9 +21,9 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 | K11.4 | Lohn | Mitteilungen › Schwarzes Brett; Glocke | „gelesen & verstanden ✓“ | Bestätigung je Person; offen, bis bestätigt; nach Inhaltsänderung wieder offen | GRÜN | GRÜN | GRÜN | Bank grün; Schirm: grün: Karte springt auf „GELESEN ✓“; Glocke „Neuer Aushang am Schwarzen Brett“ an `dispo:*` |  |  |
 | K11.5 | Chefin → alle Rollen | Glocke (Tabelle `notifications`) | wie K11.3 | Glocke nur an `dispo:<drole>`, kein `ma:` | GRÜN | GRÜN | GRÜN | Bank grün; Schirm: grün: Empfänger alle `dispo:*` |  |  |
 | K11.6 | Mitarbeiter | MA › Glocke | Glocke öffnen | Neue/geänderte Schicht erscheint mit Ziel im Plan | GRÜN | GRÜN | GRÜN | Bank grün; Schirm: grün: „34× Neue Schicht am 24.09.2026“ unter ZU ERLEDIGEN |  |  |
-| K11.7 | Mitarbeiter | MA › Glocke | Schicht-Glocke | „Bestätigen/Ablehnen“ angeboten, bleibt offen bis entschieden | GRÜN | offen | offen | Bank grün; Schirm: grün |  |  |
+| K11.7 | Mitarbeiter | MA › Glocke | Schicht-Glocke | „Bestätigen/Ablehnen“ angeboten, bleibt offen bis entschieden | GRÜN | ROT | ROT | Befund 2: Schirm m01 (390/desk) „Neue Schicht am 24.09.2026 … ✓ Bestätigen ✕ Ablehnen“ auf vergangener Schicht. Server-Trigger `20260717100002_p2_notification_triggers.sql:117` schreibt `schicht_zuweisung` ohne `ziel` (m01: 21 Stück, alle 29.10. 22:10, neben 20 Client-Glocken mit ziel). `App.jsx:19848` quittiert dann nur die Glocke, keine echte Bestätigung; `logic.js:340` kann nicht entschärfen | `fix/cockpit-k11-schichtglocke` (BELEGT, wartet auf OK) | — |
 | K11.8 | Mitarbeiter (nach „Erinnern“ durch Kraftstoff) | MA › Glocke › „Tankbeleg fehlt — bitte einreichen“ | Haupt-Knopf drücken | Führt zu Anträge › Kraftstoff (Beleg hochladen) | ROT | offen | ROT | Befund 1: `notifications/logic.js:292/376` (Register der Disposition für `ma:`-Avis); Bank rot auf `ad11ace5f`. Schirm: `tankbeleg_mahnung` führt richtig zu Anträge › Kraftstoff. `tankbeleg_fehlt` gibt es auf Staging noch nicht (0 von 2309) | `fix/cockpit-k11-belegziel` @ `d387eac48` | verwandt 10-M4 |
-| K11.9 | Mitarbeiter | MA › Glocke | Rückgabe fällig | Glocke an den Träger, Ziel Material | GRÜN | offen | offen | Bank grün; Schirm: (Staging: `material_rueckgabe_faellig` an `dispo:material` gesehen) |  |  |
+| K11.9 | Mitarbeiter | MA › Glocke | Rückgabe fällig | Glocke an den Träger, Ziel Material | GRÜN | GRÜN | GRÜN | Schirm m01 (390/desk): „Material-Rückgabe fällig · VT2609 Absperrmaterial · 1 · … bitte ins Lager zurückbringen · Öffnen“ |  |  |
 | K11.10 | Mitarbeiter, Lohn | Glocke | Glocke öffnen | „Als Nächstes“ und ZU ERLEDIGEN nach Priorität (kritisch vor wichtig), Infos getrennt | GRÜN | GRÜN | GRÜN | Bank grün; Schirm: grün: „Tankbeleg seit zwei Wochen offen · kritisch“ oben |  |  |
 | K11.11 | Mitarbeiter | MA › Glocke › „Öffnen“ | Klick | Landet im Vorgang, nicht auf der Startseite | GRÜN | GRÜN | GRÜN | Bank grün; Schirm: grün: „Tankbeleg seit zwei Wochen offen“ → „Zurück zu den Anträgen · Meine Anfragen · Kraftstoff-Konto“ |  |  |
 | K11.12 | Lohn | SMART › Lage › KOMPASS | ansehen | Auffälligkeiten (Tankbeleg fehlt, Anfrage offen, Schicht unbestätigt) mit Verantwortlich/Frist/Abschluss | GRÜN | GRÜN | GRÜN | Bank grün; Schirm: grün: KOMPASS 3 Karten, „Öffnen/Vertagen“ |  |  |
@@ -33,7 +33,7 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
 | K11.16 | Einsatzleiter | Josan-Assistent | „Wo finde ich die Tankbelege?“ | Verstehen und Finden: Hinweis bzw. Weg zum Schirmbild | GRÜN | GRÜN | GRÜN | Bank grün; Schirm: grün: „Öffnen und zeigen · Das passiert nach deinem Ja: Den Schirm öffnen, der das zeigt“ |  |  |
 | K11.17 | Einsatzleiter | Josan-Assistent | „Plane … am … auf …“ | Vorschau; ohne ausdrückliches Ja wird nichts geschrieben | GRÜN | GRÜN | GRÜN | Bank grün; Schirm: grün: „Im Plan schreiben · nach deinem Ja: Die Person in die freie Zeile der Schicht schreiben · Ja, ausführen · Nein“ (auf Staging kein Ja gedrückt) |  |  |
 | K11.18 | Einsatzleiter | Josan-Assistent | Planungsauftrag ohne Voraussetzung | Ablehnung mit Grund (Qualifikation, doppelt) | GRÜN | offen | offen | Bank grün; Schirm: — |  |  |
-| K11.19 | Einsatzleiter | Josan-Assistent | Auftrag ohne Schicht bzw. ohne freie Zeile | „neuer Kasten wird nicht angelegt“ / „neue Zeilen legt Josan nicht an“ | GRÜN | offen | offen | Bank grün; Schirm: — |  |  |
+| K11.19 | Einsatzleiter | Josan-Assistent | Auftrag ohne Schicht bzw. ohne freie Zeile | „neuer Kasten wird nicht angelegt“ / „neue Zeilen legt Josan nicht an“ | GRÜN | GRÜN | GRÜN | Schirm Einsatzleiter: „Plane … auf TEST-COCKPIT Nirgendwo“ → Ja → „Nicht vollständig ausgeführt … nicht durchgeführt“, nichts geschrieben (Verlauf ohne `schicht_zugewiesen` von Josan). Nebenbefund: der Grund lautet „Es fehlt der Name des Kastens“ statt „keine Schicht“ |  |  |
 | K11.20 | Mitarbeiter | Heute › „Frage an Josan“ 🎤 | Diktat | Nur mit Browser-API und Mikrofonfreigabe; verweigertes Mikrofon wird benannt | GRÜN | GRÜN | GRÜN | Bank grün; Schirm: grün: 🎤 „Frage einsprechen“ sichtbar |  |  |
 
 ## Befunde
@@ -55,10 +55,17 @@ Legende: **GRÜN** · **ROT** (Befund Datei:Zeile) · **FRAGE** (an den Koordina
   - (a) Die KI-Umformulierung bleibt. Dann sind Beschreibung und Schirmsatz anzupassen.
   - (b) Der Assistent bleibt rein lokal. Dann ist die KI-Brücke abzuschalten.
 
+**Befund 2 · K11.7 · ROT** (Schirm, Staging, nur gelesen)
+- **Was passiert:** Der Server-Trigger `trg …` in `supabase/migrations/20260717100002_p2_notification_triggers.sql:117` (`benachrichtige_mitarbeiter`) schreibt bei jeder Zuweisung `offen` eine Glocke `schicht_zuweisung` „Neue Schicht am …“ **ohne `ziel`**. Für m01 sind es 21 Stück, alle am 29.10. um 22:10 entstanden, auch für vergangene Schichten (24.09., 14.10.). Daneben stehen 20 Client-Glocken „Neue Schicht zugewiesen“ mit `ziel`.
+- **Folge 1:** `App.jsx:19848` (`if(z.block==null||z.tag==null)return true`) quittiert bei „✓ Bestätigen“ nur die Glocke. Die echte Bestätigung wird nicht geschrieben; das Büro sieht die Schicht weiter offen. Einen Server-Weg von `notifications.bestaetigt_am` zu `zuweisungen` gibt es nicht.
+- **Folge 2:** `schichtVergangen` (`notifications/logic.js:340`) braucht `ziel.weekTag/tag` und lässt deshalb die Knöpfe auch auf vergangenen Schichten stehen (n°191).
+- **Folge 3:** Ein Klick auf die Zeile führt nirgendwohin.
+- **Vorschlag:** Fix im Client: ohne Schicht-Ziel kein Bestätigen/Ablehnen, nur „Im Plan öffnen“. Die Ursache (doppelter Erzeuger, Massen-INSERT) ist eine Server- bzw. Fachfrage an den Koordinator.
+
 ## Fragen an den Inhaber
 
 - K11.15 : L'assistant appelle l'IA (`assistent-ki`, « Quelle: KI ») quand il ne comprend pas une phrase, alors que l'écran affiche « ohne externes Sprachmodell » et que la description dit « lokale Erkennungsmuster » — garde-t-on la reformulation IA (et on corrige description et phrase) ou l'assistant reste-t-il purement local ? (recommandation : garder l'IA, décision du 27.10, et corriger la phrase d'écran en « Erkennung in der App; unverstandene Sätze formuliert eine KI um »)
 
 ## Stand
 
-20 Punkte · Bank grün 19, Schirm grün 14 · Ergebnis: GRÜN 14 · ROT 1 · FRAGE 1 · offen 4 (Schirm: K11.7, K11.9, K11.18, K11.19) · Fix-Zweige: `fix/cockpit-k11-belegziel` @ `d387eac48` (Bank 20/20; kontrollen --pruefen, lauf4 kontrollen/liens, leser-anker-poser, w4-rechte, Präfix-Bänke 118/118, db-manifest vergleich, eslint, Nachbarn notifications 553/553: alle EXIT 0). Nach dem Staging-Deploy wird K11.8 am Schirm nachgespielt.
+20 Punkte · Bank grün 19, Schirm grün 16 · Ergebnis: GRÜN 16 · ROT 2 (K11.7, K11.8) · FRAGE 1 · offen 1 (Schirm: K11.18) · Fix-Zweige: `fix/cockpit-k11-belegziel` @ `d387eac48` (Bank 20/20; kontrollen --pruefen, lauf4 kontrollen/liens, leser-anker-poser, w4-rechte, Präfix-Bänke 118/118, db-manifest vergleich, eslint, Nachbarn notifications 553/553: alle EXIT 0). Nach dem Staging-Deploy wird K11.8 am Schirm nachgespielt.
