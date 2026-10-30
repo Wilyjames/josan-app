@@ -37,14 +37,16 @@ function basis({ mitDroles = true, fehler = null } = {}) {
   const log = [];
   const supabase = {
     from(t) {
-      return { select(cols) { return { eq(k, v) { return { maybeSingle() {
+      // wie postgrest-js : der Builder ist ein THENABLE, das bei JEDEM `.then()` eine Anfrage schickt
+      return { select(cols) { return { eq(k, v) { return { maybeSingle() { return { then(ok, nein) {
         log.push({ t, cols, k, v });
         const spalten = cols.split(",");
-        if (fehler) return Promise.resolve({ data: null, error: fehler, status: 500 });
-        if (!mitDroles && spalten.includes("droles")) return Promise.resolve({ data: null, error: { code: "42703", message: "column profiles.droles does not exist" }, status: 400 });
-        const data = {}; for (const s of spalten) data[s] = ZEILE[s];
-        return Promise.resolve({ data, error: null, status: 200 });
-      } }; } }; } };
+        let p;
+        if (fehler) p = Promise.resolve({ data: null, error: fehler, status: 500 });
+        else if (!mitDroles && spalten.includes("droles")) p = Promise.resolve({ data: null, error: { code: "42703", message: "column profiles.droles does not exist" }, status: 400 });
+        else { const data = {}; for (const s of spalten) data[s] = ZEILE[s]; p = Promise.resolve({ data, error: null, status: 200 }); }
+        return p.then(ok, nein);
+      } }; } }; } }; } };
     },
   };
   return { supabase, log };
