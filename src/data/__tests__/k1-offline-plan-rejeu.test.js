@@ -86,6 +86,7 @@ describe("K1-OFFLINE G36 · der Plan-Rejeu verliert nichts still", () => {
     expect(html).toContain(TAG);
     expect(html).toContain("Dieser Kasten wurde gerade von jemand anderem geändert.");
     expect(html).toMatch(/Erneut versuchen/);
+    expect(html, "ein Refus des Servers lässt sich auch quittieren").toMatch(/Verstanden/);
   });
 
   it("③ Kein Netz beim Rejeu → „Kein Netz …“, und beim Erneut-Versuchen geht die Woche in die Tabellen", async () => {
