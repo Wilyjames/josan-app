@@ -31,6 +31,9 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { SCHREIB_BEREICHE, darfSchreiben } from "../../../lib/roles.js";
 import { rechteKatalog } from "../../../lib/rechteKatalog.js";
 import * as ES from "../erloesSchicht.js";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import process from "node:process";
 
 const TAG = "21.09-27.09.26";
 const MONTAG = new Date(2026, 8, 21);
@@ -170,5 +173,17 @@ describe("⑥ die Porte state:erloeszuordnung", () => {
     const { erloesSchichtRepository } = await import("../erloesSchichtRepository.js");
     setVerlaufAkteur({ name: "Lea", rolle: "LN-Manager", drole: "lnb" });
     expect((await erloesSchichtRepository.zuordnen({ keys: [key(0, 1)], nr: "RE-8", rechnreg: REG })).geaendert).toBe(1);
+  });
+});
+
+describe("⑦ FinanzenView (Kosten & Erlöse) liest dieselbe Schicht-Zuordnung", () => {
+  it("App.jsx übergibt schichtRechnung an buildGeld, mit der Abfrage im Abhängigkeits-Array", () => {
+    const app = readFileSync(join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
+    const i = app.indexOf("function FinanzenView(");
+    expect(i).toBeGreaterThan(-1);
+    const z = app.slice(i).split("\n").find((l) => l.includes("const G=useMemo(()=>buildGeld(")) || "";
+    expect(z).toContain("schichtRechnung:schichtRechnungKarte(ezQ.data)");
+    expect(z).toContain("ezQ.data]");
+    expect(z).toContain("queryKey:ERLOES_SCHICHT_QK");
   });
 });
