@@ -1364,8 +1364,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   //  droit d'écriture est refusé en silence, compté dans le bilan. Chargé à
   //  la demande : App.jsx ne tire pas lnw.js et checkliste.js au démarrage.
   // ============================================================
-  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const kopierRef=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);
-  const planFolgerSatzRef=useRef("");const planFolgerSigRef=useRef(null);useEffect(()=>planGeschriebenAbonnieren(()=>setPlanFolgerAnstoss(x=>x+1)),[]);   // R3.3 P2 : en plus du chargement, la dérivation suit chaque écriture du plan de CETTE session (planung.js#planGeschriebenAbonnieren)
+  const planFolgerLauf=useRef(false);const planFolgerWartet=useRef(false);const frisch=useRef({});const verankerRef=useRef(null);const kopierRef=useRef(null);const[planFolgerAnstoss,setPlanFolgerAnstoss]=useState(0);const planGeschrieben=useRef(false);
+  const planFolgerSatzRef=useRef("");const planFolgerSigRef=useRef(null);useEffect(()=>planGeschriebenAbonnieren(()=>{planGeschrieben.current=true;setPlanFolgerAnstoss(x=>x+1);}),[]);   // R3.3 P2 : en plus du chargement, la dérivation suit chaque écriture du plan de CETTE session (planung.js#planGeschriebenAbonnieren)
   // 516 : la dérivation part AU CHARGEMENT de toute session de la Disposition
   // (data.weeks change de « rien » à « lu », l'effet part), pas seulement à
   // un changement du plan, et pour tout compte dont la session lit le plan
@@ -1376,9 +1376,9 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     const id=setTimeout(()=>{
       if(planFolgerLauf.current){planFolgerWartet.current=true;return;}
       planFolgerLauf.current=true;
-      import("../lib/dokument/planFolger.js").then(async({planFolgenAufGeraet,planFolgerSatz,planFolgerSignatur})=>{const wer=session.drole+"|"+(account?.email||"");const sig=planFolgerSignatur(data,{ablage:dokumentAblage,wer});if(sig&&planFolgerSigRef.current===sig)return;
+      import("../lib/dokument/planFolger.js").then(async({planFolgenAufGeraet,planFolgerSatz,planFolgerSignatur})=>{const wer=session.drole+"|"+(account?.email||"");const sig=planFolgerSignatur(data,{ablage:dokumentAblage,wer});if(sig&&planFolgerSigRef.current===sig)return;const anlass=planGeschrieben.current?"plan":"laden";planGeschrieben.current=false;   // K4 · DOK-BOOT 30.10.2026 : ohne eigenes Plan-Schreiben nur Geburten (planFolger.js)
         const von=verlaufAkteur()?.name||DROLE_LABEL[session.drole]||"Disposition";   // 26.10.2026 · perf WP2 : refresh rebâtit data.weeks à contenu égal ; même plan, Stammdaten, profil et révision du catalogue → aucun passage (mesuré : 104 lectures de state:dokumente en 4 min)
-        const b=await planFolgenAufGeraet(data,{ablage:dokumentAblage,von,wer});planFolgerSigRef.current=planFolgerSignatur(data,{ablage:dokumentAblage,wer,bilanz:b});
+        const b=await planFolgenAufGeraet(data,{ablage:dokumentAblage,von,wer,anlass});planFolgerSigRef.current=planFolgerSignatur(data,{ablage:dokumentAblage,wer,bilanz:b});
         const satz=planFolgerSatz(b);
         // La trace de la derivation, lisible dans la console : combien de grappes,
         // ce qui est ne, ce qui s est relie, ce qui a ete passe et pourquoi.
