@@ -935,6 +935,7 @@ function intentKlient(key, wert) {
       }
       return b;
     },
+    rpc(fn, args, o) { const r = basis.rpc(fn, args, o); return fn === "app_state_eigen_schreiben" && r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; },   // K3-GPT-S03 (30.10) : l'écriture EN PART (lib/kvEigen.js) porte aussi l'intention — sinon jamais de quittance pour elle
   });
 }
 SUPABASE_SPEICHER.quittung = async function quittung(intent) {

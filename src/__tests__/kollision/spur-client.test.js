@@ -127,7 +127,7 @@ describe("Kollisions-Spur · Client", () => {
 
   it("⑤ backendFlag lit kollision_spur dans la même lecture que read_from", () => {
     const bf = readFileSync(new URL("../../data/backendFlag.js", import.meta.url), "utf8");
-    expect(bf).toMatch(/\.in\("key", \["read_from", "kv_spiegel", "kollision_spur"\]\)/);
+    expect(bf).toMatch(/\.in\("key", \["read_from", "kv_spiegel", "kollision_spur"(, "schreib_quittung")?\]\)/);   // 30.10 K3-GPT-S03 : + la Schreib-Quittung, même lecture
     expect(bf).toMatch(/kollisionSpurSetzen\(zeile\("kollision_spur"\) \? zeile\("kollision_spur"\)\.value : null\)/);
   });
 });
