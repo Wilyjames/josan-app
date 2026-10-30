@@ -70,9 +70,9 @@ export default function BaustelleEigentum({ eigentum = null, onChange, nurLesen 
       + (wert === EIGENTUM_WERT.FREMD ? ((e && e.firma) || tt(WERT_TEXT.fremd)) : tt(WERT_TEXT.josan));
   return (
     <div className="bei bei-kompakt" data-anker="baustelle-eigentum"
-      title={tt("Gilt für alle Tage dieser Baustelle. Personal, Material und Leistung folgen dieser Angabe.")}>
+      title={tt("Gilt für alle Tage dieses Kastens in dieser Woche. Personal, Material und Leistung folgen dieser Angabe.")}>
       <span className="bei-titel">{tt("Maßnahme")}</span>
-      <span title={folge || tt("Gilt für alle Tage dieser Baustelle. Personal, Material und Leistung folgen dieser Angabe.")}
+      <span title={folge || tt("Gilt für alle Tage dieses Kastens in dieser Woche. Personal, Material und Leistung folgen dieser Angabe.")}
         className={"wchip " + (WERT_CHIP[wert] || "amber")} data-anker="baustelle-eigentum.stand">{tt(WERT_TEXT[wert] || WERT_TEXT.unbekannt)}</span>
       {!lesen && (
         <div className="bei-seg" role="group" aria-label={tt("Eigentum der Maßnahme")}>

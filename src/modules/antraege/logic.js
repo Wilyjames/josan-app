@@ -320,7 +320,7 @@ export function siehtAltAntrag(drole, typ) { return typ !== "tausch" && typ !== 
 /** Ce profil traite-t-il ce type d'Antrag ? */
 export function kannBearbeiten(drole, typ) {
   if (ENTSCHEID_RECHT[typ]) return rechtOderStandard(ENTSCHEID_RECHT[typ][0], drole, ENTSCHEID_RECHT[typ][1]);   // Koordinator #36 6493013719 (29.10) : urlaub/krank/sonstige/gespraech/vorschuss fragen das Recht, das der Server prüft — Standard wie vorher
-  if (drole === "master" || drole === "teamleiter" || drole === "chefin") return true;   // ein unbekannter Typ : wie vorher. Tausch → sonder.antrag_tausch (Koordinator 6493588078, 20261031097000)
+  if (rechtOderStandard("sonder.antrag_sonstige", drole, ["chefin", "teamleiter", "master"])) return true;   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M5) : ein unbekannter Typ fragt sonder.antrag_sonstige (Standard = die alte feste Liste). Tausch → sonder.antrag_tausch (Koordinator 6493588078, 20261031097000)
   return zustaendigFuer(typ).includes(drole);
 }
 

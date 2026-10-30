@@ -5,8 +5,7 @@
     "spalte:profiles.created_at": "Idem : baseline dev plus stricte (NOT NULL default now()).",
     "spalte:profiles.email": "NOT NULL de la plateforme non rattrapé (20261026200100) : des bancs PGlite posent des profils sans email. À rattraper quand les jeux d'essai suivront le contrat.",
     "spalte:profiles.role": "Idem : NOT NULL non rattrapé, bancs PGlite.",
-    "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper.",
-    "policy:profiles.auth_admin_liest_profile": "Le rôle supabase_auth_admin n'existe pas sous PGlite ; 20261026200100 pose la policy là où le rôle existe."
+    "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper."
   },
   "ausstehend": {
     "20261029110100": [
@@ -2540,9 +2539,33 @@
     "20261031099500": [
       "koerper:app_state_ma_dokumente(p_alt jsonb, p_neu jsonb, p_id text, p_name text)"
     ],
+    "20261031099520": [
+      "koerper:uebernahme_bestaetigungen()"
+    ],
     "20261031099600": [
       "funktion:dokumente_kopf_stand_fiche(p_id text)",
       "koerper:dokumente_kopf_stand_fiche(p_id text)"
+    ],
+    "20261031099850": [
+      "koerper:plan_woche_schreiben_kern(p_tag text, p_woche jsonb, p_gelesen jsonb)"
+    ],
+    "20261031120500": [
+      "index:anwesenheit_befunde_schicht_id_d01_idx",
+      "index:anwesenheit_selbstmeldungen_schicht_id_d01_idx",
+      "index:durchfuehrung_befunde_schicht_id_d01_idx",
+      "index:einsatz_kontrollen_schicht_id_d01_idx",
+      "index:ist_zeiten_schicht_id_d01_idx",
+      "index:ln_klaerungen_schicht_id_d01_idx",
+      "index:lohn_klaerungsfaelle_schicht_id_d01_idx",
+      "index:planungs_faelle_schicht_id_d01_idx",
+      "index:planungs_faelle_zuweisung_id_d01_idx",
+      "index:schicht_bestaetigungen_schicht_zeile_id_d01_idx",
+      "index:schicht_bestaetigungen_zuweisung_id_d01_idx",
+      "index:schicht_zeilen_zuweisung_id_d01_idx",
+      "index:sonstige_antraege_schicht_id_d01_idx",
+      "index:stellungnahmen_schicht_id_d01_idx",
+      "index:whatsapp_rueckmeldungen_schicht_id_d01_idx",
+      "index:zeitbefunde_schicht_id_d01_idx"
     ]
   }
 }

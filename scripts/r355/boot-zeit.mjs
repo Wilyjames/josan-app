@@ -25,7 +25,7 @@
 //
 //    node scripts/r355/boot-zeit.mjs [--rollen master,lohn,chefin,mitarbeiter] [--geraete desktop,390]
 //        [--laeufe 3] [--rtt 150] [--bw 1.5e6] [--cpu 4] [--schwelle 5000] [--dist <dir>] [--neu-bauen]
-//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt] [--archivwochen 40] [--archiv-schalter an] [--ma-schlank an] [--kodierung br]
+//        [--json <datei>] [--verbose] [--nachlauf 3000] [--gz-max 5] [--vorlauf master|nein] [--dokumente kv|dual|tables] [--ansichten lohnmonat,kraftstoff] [--kraftstoff-saat 12] [--unterschriften 60] [--kopf-alt] [--archivwochen 40] [--archiv-schalter an] [--ma-schlank an] [--kodierung br]
 //  Ausgang 0 = alle Mediane ≤ Schwelle ; 1 = über der Schwelle (rot) ; 2 = Bank kaputt.
 //  DONNÉES INVENTÉES. Kein echtes Konto, kein Netz : alles außer localhost wird abgebrochen.
 // ============================================================
@@ -172,6 +172,13 @@ if (DATEIEN_FILE != null) {
   if (!["kv", "dual", "storage"].includes(DATEIEN_FILE)) { console.error("--dateien-file kv|dual|storage"); process.exit(2); }
   await db.query("update public.app_config set value = value || jsonb_build_object('dateien_file', $1::text) where key = 'read_from'", [DATEIEN_FILE]);
 }
+// --dokumente kv|dual|tables (K4-GPT-PERF-D2, #43 6517876057 Punkt 5) : read_from["kvs:dokumente"] wie der D2-Schalter ; ohne = nicht gesetzt (kv).
+const DOKUMENTE_MODUS = arg("dokumente", null);
+if (DOKUMENTE_MODUS != null) {
+  if (!["kv", "dual", "tables"].includes(DOKUMENTE_MODUS)) { console.error("--dokumente kv|dual|tables"); process.exit(2); }
+  await db.query("update public.app_config set value = value || jsonb_build_object('kvs:dokumente', $1::text) where key = 'read_from'", [DOKUMENTE_MODUS]);
+}
+const DOK_ANFRAGE = /(^|[(,"\[])(demo:)?state:dokumente([),"\]]|$)/;   // Anfragen, die die ganze Zeile state:dokumente tragen (KV, auch im Bündel)
 // --kopf-alt : die Köpfe nach der Regel VOR 20261030350100 (ihr Rückweg, aus dem Kopf der Migration) — die Vorher-Messung.
 if (flag("kopf-alt")) {
   const mig = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261030350100_ext27_dokument_kopf_ohne_bild.sql"), "utf8");
@@ -272,7 +279,10 @@ async function messen(drole, geraet, browser, nachlauf = NACHLAUF) {
     rolle: drole, geraet, ...ev, login_bis_bedienbar: ev.bedienbar != null ? ev.bedienbar - klick : null,
     statisch_n: st.length, statisch_kb_gz: Math.round(sum(st) / 1024), statisch_kb_roh: Math.round(st.reduce((a, x) => a + x.roh, 0) / 1024),
     kopf_roh: reqs.filter((x) => /koepfe/.test(x.k)).map((x) => x.roh), kopf_gz: reqs.filter((x) => /koepfe/.test(x.k)).map((x) => x.b),
-    supabase_n: sb.length, supabase_kb_gz: Math.round(sum(sb) / 1024), wellen: wellen(sb.filter((x) => x.s >= klick)), datei_n: sb.filter((x) => DATEI_ANFRAGE.test(x.k)).length,
+    supabase_n: sb.length, supabase_kb_gz: Math.round(sum(sb) / 1024), supabase_kb_roh: Math.round(sb.reduce((a, x) => a + (x.roh || 0), 0) / 1024),
+    // ganze Sitzung bis Ruhe (mit --nachlauf) : alle Supabase-Antworten und die, die state:dokumente tragen
+    gesamt_kb_roh: Math.round(reqs.reduce((a, x) => a + (x.roh || 0), 0) / 1024),
+    dok_n: reqs.filter((x) => DOK_ANFRAGE.test(x.k)).length, dok_kb_roh: Math.round(reqs.filter((x) => DOK_ANFRAGE.test(x.k)).reduce((a, x) => a + (x.roh || 0), 0) / 1024), wellen: wellen(sb.filter((x) => x.s >= klick)), datei_n: sb.filter((x) => DATEI_ANFRAGE.test(x.k)).length,
     lt_summe: lt.filter(([t]) => t <= bis).reduce((a, [, d]) => a + d, 0), lt_max: Math.max(0, ...lt.filter(([t]) => t <= bis).map(([, d]) => d)),
     fremd: fremd.length, fehler: reqs.filter((x) => x.st >= 400).map((x) => `${x.st} ${x.m} ${x.k}`).slice(0, 8),
     ablauf: [...st.map((x) => ({ ...x, typ: "S" })), ...sb.map((x) => ({ ...x, typ: "R" }))].sort((a, b) => a.s - b.s)

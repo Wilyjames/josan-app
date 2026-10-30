@@ -25,7 +25,7 @@
 //  Le retour en arrière = remettre le drapeau ; le KV n'est jamais vidé ici.
 // ============================================================
 import { istTeamModus, DEMO } from "./storage.js";
-import { modusFuer } from "../data/backendFlag.js";
+import { modusFuer, verlaufKvAus } from "../data/backendFlag.js";
 
 export const VERLAUF_DOMAENE = "verlauf";
 /** Plafond d'une lecture entière (pages de 500) : au-delà, on le DIT. */
@@ -148,4 +148,15 @@ export function zugriffId(schluessel) {
     b = Math.imul(b ^ c, 0x5bd1e995) >>> 0;
   }
   return "zv-" + a.toString(36) + "-" + b.toString(36);
+}
+
+/** K4-KOLL-EVENTLOG (30.10.2026, #43 6521833843) — LE JOURNAL EN INSERT SEUL.
+ *  Vrai en 'dual' quand `read_from["verlauf:kv"] = "aus"` : la ligne part à la
+ *  table seule (`verlauf_anhaengen`), plus jamais en réécrivant `state:eventlog`
+ *  (et ses archives, et son compteur) — la tranche que TOUS les postes
+ *  réécrivaient entière à chaque acte, d'où les collisions. Absent : 'dual'
+ *  inchangé. Runbook : docs/schalter/verlauf-nur-insert.md. */
+export function verlaufNurEinfuegen() {
+  if (verlaufModus() !== "dual") return false;
+  try { return verlaufKvAus(); } catch { return false; }
 }

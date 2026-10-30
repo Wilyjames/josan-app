@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-30T06:40:10.362Z",
+ "erzeugtAm": "2026-10-30T18:52:29.298Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7411
+   "gestes": 7416
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 3153,
+  "liens": 3160,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7411,
-  "gestesPorteurs": 5497,
-  "liensOuverts": 3153,
+  "gestes": 7416,
+  "gestesPorteurs": 5502,
+  "liensOuverts": 3160,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 531,
+  "portesEcriture": 532,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13475,
+  "lectures": 13483,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -2214,6 +2214,20 @@
      ]
     },
     {
+     "id": "2026-11-26|gf|veraltet|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "gf",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|gf|veraltet|materialRepository.bewegungBuchen#kontrolle",
      "tor": "materialRepository.bewegungBuchen",
      "akteur": "gf",
@@ -3928,6 +3942,20 @@
       "lien:lohnRepository.freigeben>tabelle:event_log",
       "lien:lohnRepository.freigeben>tabelle:notifications",
       "lien:lohnRepository.freigeben>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|lohn|passage|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
      ]
     },
     {
@@ -6069,6 +6097,20 @@
       "lien:lohnRepository.freigeben>tabelle:event_log",
       "lien:lohnRepository.freigeben>tabelle:notifications",
       "lien:lohnRepository.freigeben>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|qm|falscher-akteur|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "qm",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
      ]
     },
     {
@@ -11978,6 +12020,13 @@
     "lohnRepository.freigeben>tabelle:event_log",
     "lohnRepository.freigeben>tabelle:notifications",
     "lohnRepository.freigeben>tabelle:papierkorb",
+    "lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+    "lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+    "lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+    "lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+    "lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+    "lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+    "lohnSammelRepository.sammelFreigeben>tabelle:papierkorb",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
     "materialRepository.ausgabeStornieren>kv:state:notifv2",
@@ -54216,6 +54265,20 @@
      ]
     },
     {
+     "id": "2026-12-03|lohn|monat-zu|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-03|lohn|monat-zu|sonderfallRepository.aufheben#kontrolle",
      "tor": "sonderfallRepository.aufheben",
      "akteur": "lohn",
@@ -54664,6 +54727,20 @@
       "lien:lohnRepository.vmaRegelSetzen>tabelle:event_log",
       "lien:lohnRepository.vmaRegelSetzen>tabelle:notifications",
       "lien:lohnRepository.vmaRegelSetzen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|lohn|recht-entzogen|lohnSammelRepository.sammelFreigeben#kontrolle",
+     "tor": "lohnSammelRepository.sammelFreigeben",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+      "lien:lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+      "lien:lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+      "lien:lohnSammelRepository.sammelFreigeben>tabelle:papierkorb"
      ]
     },
     {
@@ -58756,6 +58833,13 @@
     "lohnRepository.vmaRegelSetzen>tabelle:event_log",
     "lohnRepository.vmaRegelSetzen>tabelle:notifications",
     "lohnRepository.vmaRegelSetzen>tabelle:papierkorb",
+    "lohnSammelRepository.sammelFreigeben>kv:state:eventlog",
+    "lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
+    "lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+    "lohnSammelRepository.sammelFreigeben>lokal:verlauf:offen",
+    "lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+    "lohnSammelRepository.sammelFreigeben>tabelle:notifications",
+    "lohnSammelRepository.sammelFreigeben>tabelle:papierkorb",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
     "materialRepository.ausgabeStornieren>kv:state:notifv2",
@@ -90586,6 +90670,7 @@
    ],
    "parCeQuElleAppelle": [
     "eintragBauen",
+    "funktionsLabel",
     "logEreignis",
     "logEreignisKv",
     "neueFicheSperre",
@@ -90593,8 +90678,7 @@
     "rid",
     "stammNeueFiche.halten",
     "stammNeueFiche.laeuft",
-    "tabelleAnhaengen",
-    "tabelleFehlt"
+    "standardFunktion"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:event_log",
@@ -91147,6 +91231,8 @@
     "lohnRepository.nachweisErzeugt>tabelle:papierkorb",
     "lohnRepository.vmaRegelSetzen>tabelle:event_log",
     "lohnRepository.vmaRegelSetzen>tabelle:papierkorb",
+    "lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+    "lohnSammelRepository.sammelFreigeben>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>tabelle:event_log",
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
     "materialRepository.ausgabeStornieren>tabelle:event_log",
@@ -91619,6 +91705,7 @@
     "rechte_setzen"
    ],
    "parCeQuElleAppelle": [
+    "BEDARF",
     "KATALOG.has",
     "TABELLE.get",
     "bereichDef",
@@ -91627,8 +91714,7 @@
     "mitarbeiterAlphabetisch",
     "notificationsRepository.sende",
     "rechteGeladen",
-    "rechteKatalog",
-    "rechteSetzen"
+    "rechteKatalog"
    ],
    "liensParCeQuElleAppelle": [
     "abschlussRepository.oeffnen>tabelle:event_log",
@@ -92185,6 +92271,8 @@
     "lohnRepository.nachweisErzeugt>tabelle:papierkorb",
     "lohnRepository.vmaRegelSetzen>tabelle:event_log",
     "lohnRepository.vmaRegelSetzen>tabelle:papierkorb",
+    "lohnSammelRepository.sammelFreigeben>tabelle:event_log",
+    "lohnSammelRepository.sammelFreigeben>tabelle:papierkorb",
     "lohnkostenRepository.hinterlegen>tabelle:event_log",
     "lohnkostenRepository.hinterlegen>tabelle:papierkorb",
     "materialRepository.ausgabeStornieren>tabelle:event_log",

@@ -28,7 +28,7 @@ import { sGet } from "../../../lib/storage.js";
 import FgVorschlaege from "./FgVorschlaege.jsx";
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
-import FgStatistik from "./FgStatistik.jsx";
+import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-10
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -224,8 +224,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       const passagiere = v.mitglieder.filter((p) => p.maId !== fahrer.maId);
       const passen = passagiere.slice(0, Math.max(0, +neu.plaetze || 0));
       const draussen = passagiere.slice(passen.length);
-      for (const p of passen)
-        await fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name, ...recht }, akteur);
+      const besetzt = await mitfahrerEinsetzen(passen,   // 07-B-10 : un Einsteigen refusé en route nomme qui est monté et qui non
+        p => fahrgemeinschaftRepository.einsteigen(neu.id, { maId: p.maId, name: p.name, ...recht }, akteur)); if (besetzt.fehler) { toast && toast(teilErfolgSatz(besetzt, tt), "warn"); return; }
       toast && toast(tt("Fahrgemeinschaft angelegt ✓") + ` — ${1 + passen.length} 👥`
         + (draussen.length ? ` · ${draussen.length} ${tt("ohne Platz — zweites Auto nötig")}` : ""),
       draussen.length ? "warn" : undefined);
@@ -316,7 +316,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
 
       {seg === "nichtoptimiert" &&
         <FgNichtOptimiert zusammen={zusammen} leer={leer} doppel={doppel}
-          erkannt={erkannt} konflikte={konflikte} onFahrtAusVorschlag={fahrtAusVorschlag} />}
+          erkannt={erkannt} konflikte={konflikte} onFahrtAusVorschlag={fahrtAusVorschlag} darfIchSchreiben={darfIchSchreiben} />}
 
       {seg === "probleme" &&
         /* BUGS-947 S131-5 : le parent juge avec `darfSchreiben(..., drole,
@@ -328,7 +328,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
 
       {seg === "statistik" &&
         <FgStatistik fahrgemeinschaften={fahrgemeinschaften} vorschlaege={vorschlaege}
-          regeln={regeln} toast={toast} akteur={akteur} />}
+          regeln={regeln} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "fahrten" && <>
       <section className="sec">
@@ -405,9 +405,9 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                     }}>{tt("Einsteigen")}</button>
                     <button className="btn-ghost sm" onClick={() => setZustieg(null)}>{tt("Abbrechen")}</button>
                   </>
-                  : <button className="btn-ghost sm" onClick={() => setZustieg({ fahrtId: f.id, maId: "" })}>+ {tt("Mitfahrer")}</button>}
+                  : darfIchSchreiben && <button className="btn-ghost sm" onClick={() => setZustieg({ fahrtId: f.id, maId: "" })}>+ {tt("Mitfahrer")}</button>}
                 {(f.mitfahrer || []).map((m) => (
-                  <button key={m.maId || m.name} className="btn-ghost sm" title={tt("aussteigen")}
+                  <button key={m.maId || m.name} className="btn-ghost sm" title={darfIchSchreiben ? tt("aussteigen") : tt(FG_NUR_LESEN)} disabled={!darfIchSchreiben}
                     onClick={async () => {
                       // 02.09.2026, agents : la descente refuse désormais un
                       // homme qui n'est pas à bord (vue périmée, double clic).
@@ -419,7 +419,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>
                     ↩ {m.name || m.maId}</button>))}
-                <button className="btn-ghost sm" onClick={async () => {
+                {darfIchSchreiben && <button className="btn-ghost sm" onClick={async () => {
                   // 24.09.2026 — la boîte NOMME la Fahrt comme sa carte (Baustelle,
                   // conducteur) : `f.fahrer` n'existe pas sur la Fahrt de l'écran,
                   // elle retombait toujours sur l'UUID (mesuré sur le staging).
@@ -453,7 +453,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                     await fahrgemeinschaftRepository.loeschen(f.id, akteur, a.text, recht);
                     toast && toast(tt("Fahrt gelöscht — Akt im Verlauf."));
                   } catch (err) { toast && toast(err.message, "err"); }
-                }}>🗑</button>
+                }}>🗑</button>}
                 {/* ============================================================
                     04.09.2026, constructeur R7 — G8 porte ROUGE ④ et
                     ronde-6-offen n°19 : « le ✎ Fahrt bearbeiten : `_roh.aendern`
@@ -535,8 +535,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
               </div>))}
           </details>}
 
-          {/* ---------- Neue Fahrt ---------- */}
-          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+          {/* ---------- Neue Fahrt ---------- (07-B-03 : seulement pour qui écrit) */}{!darfIchSchreiben && <div className="hint no-print" data-testid="fg.nur-lesen" style={{ marginTop: 14 }}>{tt(FG_NUR_LESEN)}</div>}
+          {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
             <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Fahrt")} · {datum}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
               <label className="f2">{tt("Ziel (Baustelle)")}
@@ -594,7 +594,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                 <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       </section>
       </>}

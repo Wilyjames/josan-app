@@ -54,10 +54,10 @@ function kastenZeile(weeks, v) {
 export function lagerPositionen(zeilen, inventar = [], {
   weeks = [], now = new Date(), ende = () => null, ohneAusgang = () => false, mengeZahl = Number,
 } = {}) {
-  const box = artikelZuName("Box", inventar);
+  const box = artikelZuName("Box", inventar); const zuName = new Map(), enden = new Map(); const treffen = (n, id) => { const k = `${typeof n}:${n}\u0001${typeof id}:${id}`; if (!zuName.has(k)) zuName.set(k, artikelZuName(n, inventar, id)); return zuName.get(k); }; const endeVon = (bs) => { if (!enden.has(bs)) enden.set(bs, ende(bs)); return enden.get(bs); }; // K4-PERF-MATERIAL 30.10 : un rattachement par (nom, id) et une fin par Baustelle, pas par ligne
   const gruppen = new Map();
   const nehmen = (v, { name, artikelId, menge, einheit, quelle }) => {
-    const treffer = artikelZuName(name, inventar, artikelId);
+    const treffer = treffen(name, artikelId);
     const art = treffer.artikel;
     const k = (art ? `a:${art.id}` : `n:${materialSchluessel(materialBasis(name).basis)}`) + `|${plie(v.baustelle)}`;
     if (!gruppen.has(k)) {
@@ -85,11 +85,11 @@ export function lagerPositionen(zeilen, inventar = [], {
     if (!v || !clean(v.name) || !clean(v.baustelle)) continue;
     // Un jour storniert ou Ausfall ne sort pas de matériel (n°182, Wortlaut 116).
     if (ohneAusgang(v.dayStatus)) continue;
-    const e = ende(v.baustelle);
+    const e = endeVon(v.baustelle);
     if (e && e < now) continue; // chantier passé : pas d'alerte
     nehmen(v, { name: v.name, artikelId: v.artikelId, menge: mengeZahl(v.menge) || 0, einheit: v.einheit, quelle: "plan" });
     const m = kastenZeile(weeks, v);
-    const art = artikelZuName(v.name, inventar, v.artikelId).artikel;
+    const art = treffen(v.name, v.artikelId).artikel;
     const bx = m && istAtws(m, art) ? boxenZahl(m.boxen) : null;
     if (bx > 0) {
       nehmen(v, { name: box.artikel ? box.artikel.name : "Box", artikelId: box.artikel ? box.artikel.id : "",

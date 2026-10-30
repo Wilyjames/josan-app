@@ -28,7 +28,7 @@ const ANKUNFT_MIT_EINLADUNG = typeof window !== "undefined"
 import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzeige,
   merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang, kontoAusProfil,
   weltGueltig, weltZugang, sitzungsWelt, merkbareWelt, gemerkteWelt } from "./lib/profil-laden.js";
-import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
+import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js"; import LadeWache from "./components/LadeWache.jsx"; import { ladeGrund, ladeWacheText, profilWacheAusgang } from "./lib/ladeWache.js";   // K4-MA-SPINNER (Hotfix 15) : kein Spinner ohne Ende
 import { PROFIL_OFFLINE_KEY, ANMELDE_WELT_KEY } from "./lib/geraete-schluessel.js";
 // L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
 // Mappe du jour gardée pour unterwegs.
@@ -289,7 +289,7 @@ export default function AuthGate() {
   //    "kein_profil" le serveur a répondu : ce compte n'a pas de rôle
   //    "ok"          profil lu
   // ============================================================
-  const [zustand, setZustand] = useState("laedt");
+  const [zustand, setZustand] = useState("laedt"); const [ladeGrundS, setLadeGrundS] = useState(null);   // K4-MA-SPINNER : der GRUND eines Lade-/Anmeldefehlers (lib/ladeWache.js#ladeGrund), sichtbar im Fehlerschirm
   const [versuch, setVersuch] = useState(0);           // « Erneut versuchen » relance l'effet
   // 14.10.2026 · URGENCE (Wilfrid, Wortlaut 550) — l'onglet n'est plus cosmétique :
   // celui qui est allumé, laissé ou choisi, LIE la session à son monde
@@ -397,7 +397,7 @@ export default function AuthGate() {
     }) }); sitzungNeu.current = leser.lauf; leser.lauf();   // W2 O02 — échéance + « Erneut versuchen »
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setZustand(zustandBeiNeuerSitzung);
-      setSession(s);
+      setSession(s); setLadeGrundS(null);
       // 14.10 — l'appareil partagé. Dans le MÊME tour synchrone que
       // l'événement : les deux lignes au-dessus ne font que programmer un
       // rendu (React 18 diffère), donc rien n'a encore pu lire la mémoire des
@@ -554,7 +554,7 @@ export default function AuthGate() {
     if (werJetzt) profilFuer.current = werJetzt;
     let cancel = false;
     let erledigt = false;            // un fait est tombé — le veilleur peut dormir
-    let durchDenNotausgang = false;  // on est entré par la mémoire de l'appareil
+    let durchDenNotausgang = false; let sitzungTotGesehen = false;  // on est entré par la mémoire de l'appareil · K4-MA-SPINNER : 401/JWT gesehen, Ende der Sitzung noch nicht eingetreten
     // ============================================================
     //  05.09.2026 · S57 — LE VEILLEUR.
     //
@@ -572,15 +572,15 @@ export default function AuthGate() {
     const uhr = setTimeout(() => {
       if (cancel || erledigt) return;
       erledigt = true;
-      const gemerkt = profilErinnert(session.user.id);
-      if (profilNotausgang({ gemerkt }) === "offline_weiter") {
+      const gemerkt = profilErinnert(session.user.id); const ausgang = profilWacheAusgang({ sitzungTot: sitzungTotGesehen, gemerkt: profilNotausgang({ gemerkt }) === "offline_weiter" ? gemerkt : null });
+      if (ausgang === "offline_weiter") {
         // 14.10 — le monde choisi à la porte vaut aussi dans le tunnel.
         const w = weltDerSitzung(session, gemerkt.role);
         const zugang = weltZugang({ welt: w, role: gemerkt.role });
         if (!zugang.ok) { weltVerweigern(zugang.grund); return; }
         durchDenNotausgang = true;
         setWelt(w); setProfile(gemerkt); setZustand("ok");
-      } else { setProfile(null); setZustand("fehler"); }
+      } else { setLadeGrundS(ausgang === "sitzung" ? "sitzung" : "server"); setProfile(null); setZustand("fehler"); }
     }, profilWartefrist({ online: netzDa() }));
     const fertig = () => { erledigt = true; clearTimeout(uhr); };
     // R3.3 perf P1 (27.10.2026) : la lecture des multi-profils part AVEC celle
@@ -600,7 +600,7 @@ export default function AuthGate() {
         // compte ; personne ne lui avait appris à ne plus accuser le câble.
         // On ne pose aucun état : `SIGNED_OUT` va suivre et l'écran de
         // connexion dira l'expiration, comme au n°338.
-        if (istSitzungTot(error, status)) { fertig(); sitzungTotMelden(); return; }
+        if (istSitzungTot(error, status)) { sitzungTotGesehen = true; sitzungTotMelden(); return; }   // K4-MA-SPINNER : KEIN fertig() — endet die Sitzung nicht (schon gemeldet, Refresh « gelungen » und wieder 401, Refresh hängt), spricht der Veilleur
         const erg = profilLadeErgebnis({ error, data });
         if (erg.zustand === "ok") maStartVorladen(data && data.role);   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
         if (erg.zustand === "ok") maSchlankNachProfil(data && data.role);   // R3.5.5 EXT-27 : Schalter ma_schlank   // R3.5.5 EXT-27 H6 : les écrans « Heute » du MA partent avec le profil (lib/maStartVorladen.js)
@@ -611,7 +611,7 @@ export default function AuthGate() {
           // lecture qui arrive en retard ne démonte pas l'app : il ne dit
           // rien du compte (n°57), et l'homme est au milieu d'une saisie.
           // Un « kein_profil », lui, est une RÉPONSE du serveur : elle passe.
-          if (erg.zustand === "fehler" && durchDenNotausgang) return;
+          if (erg.zustand === "fehler" && durchDenNotausgang) return; setLadeGrundS(erg.zustand === "fehler" ? ladeGrund(error, status) : null);
           // n°165 : le fait établi est REPORTÉ tel quel — jamais réduit à un
           // profil nul, dont l'écran ne peut plus dire s'il vient d'un refus
           // du serveur ou d'un câble arraché.
@@ -647,7 +647,7 @@ export default function AuthGate() {
       .catch(() => {
         fertig();
         if (cancel || durchDenNotausgang) return;
-        setZustand("fehler");
+        setLadeGrundS("server"); setZustand("fehler");
         setProfile(null);
       });
     return () => { cancel = true; clearTimeout(uhr); };
@@ -1022,11 +1022,11 @@ export default function AuthGate() {
   //  styles.js) : la coquille se reconnait d'un ecran a l'autre. Le mot ne
   //  change pas, la hauteur passe a 100svh (barre d'URL affichee : 100vh deborde
   //  sur un telephone), et le bandeau « Kein Netz » garde sa place au-dessus.
-  const loadingScreen = (txt) => (
+  const loadingScreen = (txt) => (<LadeWache key={txt} grund={ladeGrundS} onAbmelden={session ? signOut : null}>
     <div style={{ minHeight: "100svh", background: "radial-gradient(1100px 560px at 50% -12%,#17253C 0%,#0C1826 56%,#070E17 100%)", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", textAlign: "center", color: "#8894A2", fontFamily: "var(--jf)", fontSize: "var(--fs-lg)", fontWeight: 600 }}>
       <NetzBand />
       <span>{txt}</span>
-    </div>
+    </div></LadeWache>
   );
   const sitzungStilleScreen = () => (<div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}><NetzBand /><div style={{ fontSize: 44 }}>📡</div><div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div><div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Die Sitzung ließ sich noch nicht laden. Bitte Internet prüfen und erneut versuchen.")}</div><button onClick={() => { if (sitzungNeu.current) sitzungNeu.current(); }} style={{ marginTop: 8, padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button></div>);   // W2 O02 — la première lecture de session a dit son silence
   // 1) Session en cours de chargement
@@ -1070,10 +1070,10 @@ export default function AuthGate() {
     if (zeigen === "netz") return (
       <div style={{ minHeight: "100svh", background: "#0A1523", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16, padding: 24, textAlign: "center", color: "#D8DFE9", fontFamily: "var(--jf)" }}>
         <div style={{ fontSize: 44 }}>📡</div>
-        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{tt("Keine Verbindung zum Server")}</div>
-        <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
+        <div style={{ fontWeight: 700, fontSize: "var(--fs-2xl)" }}>{ladeGrundS && ladeGrundS !== "server" ? tt(ladeWacheText(ladeGrundS)) : tt("Keine Verbindung zum Server")}</div>
+        <div style={{ color: "#8A97A6", maxWidth: 360, fontSize: "var(--fs-lg)", lineHeight: 1.55 }}>{ladeGrundS && ladeGrundS !== "server" ? tt("Bitte erneut versuchen. Hilft das nicht: abmelden und neu anmelden.") : tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.")}</div>
         <div style={{ display: "flex", gap: 10, marginTop: 8, flexWrap: "wrap", justifyContent: "center" }}>
-          <button onClick={() => { setProfile(undefined); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
+          <button onClick={() => { setProfile(undefined); setLadeGrundS(null); setZustand("laedt"); setVersuch((n) => n + 1); }} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(212,188,133,.5)", borderRadius: 12, background: "linear-gradient(135deg,#D4BC85,#B99A56)", color: "#12253D", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Erneut versuchen")}</button>
           <button onClick={signOut} style={{ padding: "11px 22px", minHeight: 44, border: "1px solid rgba(255,255,255,.2)", borderRadius: 12, background: "rgba(255,255,255,.08)", color: "#fff", fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>{tt("Abmelden")}</button>
         </div>
       </div>

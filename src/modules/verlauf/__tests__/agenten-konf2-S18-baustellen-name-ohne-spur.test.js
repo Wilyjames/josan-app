@@ -185,7 +185,7 @@ describe("S18 KONF2 · nommer une Baustelle laisse sa ligne — le trou du ROUGE
     // Le focus garde son ancien service : il sélectionne le contenu.
     expect(APP).toMatch(/const titelFokus=\(bi,e\)=>\{namensWache\.current\.fokus\(bi,e\.target\.value\);e\.currentTarget\.select\(\);\};/);
     // Le blur écrit, et le journal ne bloque jamais une saisie.
-    expect(APP).toMatch(/const titelSitzt=\(bi,e\)=>\{[\s\S]{0,400}?logEreignis\(eintrag\)\.catch\(\(\)=>\{\}\);\};/);
+    expect(APP).toMatch(/const titelSitzt=\(bi,e\)=>\{[\s\S]{0,400}?logEreignis\(eintrag\)\.catch\(\(\)=>\{\}\);/);
     // Lecture seule : on ne journalise pas un acte qui n'a pas eu lieu.
     expect(APP).toMatch(/if\(!eintrag\|\|nurLesen\)return;/);
     // …et `setTitle` reste muet : aucune écriture par frappe n'a été ajoutée.
@@ -193,10 +193,11 @@ describe("S18 KONF2 · nommer une Baustelle laisse sa ligne — le trou du ROUGE
       APP.indexOf("const titelFokus=(bi,e)=>{"));
     expect(setTitleKorpus.length, "le corps de setTitle a bien été retrouvé").toBeGreaterThan(200);
     const schreibungen = setTitleKorpus.match(/logEreignis\(/g) || [];
-    expect(schreibungen.length,
-      "setTitle part à CHAQUE frappe : une seule écriture y est tolérée, celle du carnet d'adresses")
-      .toBe(1);
-    expect(setTitleKorpus).toMatch(/aktion:"baustellen_adresse_verschoben"/);
+    // 30.10.2026 · W1-h 06-H1 : le carnet d'adresses suit le nom AU BLUR
+    // (titelSitzt) ; setTitle n'écrit plus rien du tout.
+    expect(schreibungen.length, "setTitle part à CHAQUE frappe : aucune écriture n'y est tolérée").toBe(0);
+    const sitzt = APP.slice(APP.indexOf("const titelSitzt=(bi,e)=>{"), APP.indexOf("const setAddr=(bi,v)=>{"));
+    expect(sitzt).toMatch(/"baustellen_adresse_verschoben"/);
   });
 
   it("⑩ CE QUI N'A PAS ÉTÉ DÉFAIT : la naissance du Kasten garde sa ligne (S01)", () => {

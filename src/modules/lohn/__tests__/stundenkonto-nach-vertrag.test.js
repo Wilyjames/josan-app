@@ -72,7 +72,7 @@ describe("wochenstundenSetzen — la donnée réglée", () => {
 
 describe("les écrans", () => {
   it("MaStunden : le Soll passe par stundenkontoSoll, le libellé dit le contrat", () => {
-    expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,all,ziel);");
+    expect(APP).toContain("const sk=stundenkontoSoll(sd,ma,teil.konto,ziel);");   // W1-i (03-H1/03-M4)
     expect(APP).toContain('`${tt("Vertrag")} ${String(sk.von).replace(".",",")}');
     expect(APP).toContain('${tt("h/Woche ×")} ${sk.wochen} ${tt("Wochen")}`');
     expect(APP).toContain('{tt("Stundenkonto —")} {skLbl}</span>');
