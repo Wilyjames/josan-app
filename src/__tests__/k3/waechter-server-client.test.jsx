@@ -151,3 +151,27 @@ describe("10-K3 · der MA erfährt, ob die Aufrechnung für ihn freigeschaltet i
     expect(lies("src/modules/kraftstoff/hooks.js")).toContain("aufrechnungFreigeschaltet: !!daten.aufrechnungFreigeschaltet");
   });
 });
+
+describe("10-K4 · ganz verrechnete Freigabe: die Glocke erklärt, warum der Beleg trotzdem nötig ist", async () => {
+  const L = await import("../../modules/kraftstoff/logic.js");
+  it("die Regel", () => {
+    expect(L.vollVerrechnet({ auszahlung: 0, aufrechnung: 20 })).toBe(true);
+    expect(L.vollVerrechnet({ auszahlung: 5, aufrechnung: 15 })).toBe(false);
+    expect(L.vollVerrechnet({ auszahlung: 0, aufrechnung: 0 })).toBe(false);
+  });
+  it("die Mahnung nennt den Grund nur im ganz verrechneten Fall", () => {
+    const jetzt = new Date("2026-10-20T10:00:00Z");
+    const a = (id, gesendet, ausgezahlt) => ({ id, maId: "ma-t1", name: "Test", status: "freigegeben",
+      transaktion: { id: "tx-" + id, gesendetAm: "2026-10-01T10:00:00Z" },
+      beleg: { id: "bl-" + id, status: "fehlt", betragGesendet: gesendet, betragAusgezahlt: ausgezahlt, createdAt: "2026-10-01T10:00:00Z" },
+      freigegebenAm: "2026-10-01T10:00:00Z", gesendetAm: "2026-10-01T10:00:00Z" });
+    const { meldungen } = L.tankbelegMahnungen([a("v", 0, 20), a("t", 5, 20)], jetzt);
+    const ma = meldungen.filter((m) => m.an === "ma:ma-t1");
+    expect(ma.length).toBe(2);
+    expect(ma.find((m) => m.id.includes("bl-v")).text).toContain(L.VOLL_VERRECHNET_HINWEIS);
+    expect(ma.find((m) => m.id.includes("bl-t")).text).not.toContain(L.VOLL_VERRECHNET_HINWEIS);
+  });
+  it("die Freigabe-Glocke nimmt denselben Hinweis statt „Bitte Tankbeleg einreichen.“", () => {
+    expect(lies("src/modules/kraftstoff/repository.js")).toContain('+ (vollVerrechnet({ auszahlung, aufrechnung }) ? " " + VOLL_VERRECHNET_HINWEIS : " Bitte Tankbeleg einreichen."),');
+  });
+});

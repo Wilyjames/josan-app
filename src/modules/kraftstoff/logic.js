@@ -817,6 +817,20 @@ export function belegFehltSeitTagen(anfrage, now = new Date()) {
 //  `soll` ignore le cache de session à dessein (n°266) : c'est ce que la
 //  règle émettrait MAINTENANT, la seule liste qui autorise un retrait.
 // ------------------------------------------------------------
+// K3-FIX-WAECHTER-SERVER (Audit 10-K4) : quand l'Aufrechnung mange TOUTE la
+// Freigabe, le MA lit « Gesendet: 0,00 € » et pourtant on lui réclame le
+// Tankbeleg. C'est juste (il a tanké, la dette est soldée par ce plein) ; le
+// texte le dit désormais au lieu de laisser deux messages se contredire.
+export const VOLL_VERRECHNET_HINWEIS = "Vollständig mit offener Differenz verrechnet — der Tankbeleg ist trotzdem nötig.";
+export function vollVerrechnet({ auszahlung, aufrechnung } = {}) {
+  return rund2(+auszahlung || 0) === 0 && rund2(+aufrechnung || 0) > 0;
+}
+/** Le même fait, lu sur le Tankbeleg (`betragGesendet` = versé, `betragAusgezahlt` = libéré). */
+export function belegVollVerrechnet(beleg) {
+  if (!beleg || beleg.betragAusgezahlt == null || beleg.betragGesendet == null) return false;
+  return vollVerrechnet({ auszahlung: beleg.betragGesendet, aufrechnung: rund2((+beleg.betragAusgezahlt || 0) - (+beleg.betragGesendet || 0)) });
+}
+
 export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
   const meldungen = [];
   const soll = [];
@@ -840,7 +854,8 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
         id: key, an: "ma:" + a.maId, typ: "tankbeleg_mahnung",
         prioritaet: stufe.prioritaet,
         titel: stufe.titel,
-        text: seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text,
+        text: (seitWort ? `${stufe.text} (offen seit ${seitWort})` : stufe.text)
+          + (belegVollVerrechnet(beleg) ? " " + VOLL_VERRECHNET_HINWEIS : ""),   // 10-K4
         ziel: { tab: "antr", bereich: "kraftstoff" },
       });
     }
