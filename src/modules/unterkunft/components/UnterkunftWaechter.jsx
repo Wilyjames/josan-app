@@ -43,7 +43,7 @@ import {
   unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftVertragRepository, unterkunftRegelnRepository,
-  UNTERKUNFT_QK,
+  UNTERKUNFT_QK, UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus,
 } from "../repository.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
@@ -79,8 +79,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     queryFn: () => unterkunftRepository.liste(), enabled: !!aktiv });
   const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"],
     queryFn: () => unterkunftZuordnungRepository.liste(), enabled: !!aktiv });
-  const qK = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
-    queryFn: () => unterkunftEntscheidungRepository.kandidatenListe(), enabled: !!aktiv });
+  const qK = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn: () => unterkunftEntscheidungRepository.beides(),
+    select: ukKandidatenAus, enabled: !!aktiv });   // 08-B4 : la même lecture que l'écran
   const qR = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
     queryFn: () => unterkunftEntscheidungRegelnRepository.lesen(), enabled: !!aktiv });
   const qLt = useQuery({ queryKey: ["kraftstoff", "leitstand"],
@@ -264,8 +264,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   //  du meme magasin. Et RIEN tant qu'elle n'a pas abouti : une liste vide
   //  inventee se lirait « tout est regle » et balaierait les avis de tous.
   // ============================================================
-  const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
-    queryFn: () => unterkunftEntscheidungRepository.liste(), enabled: !!aktiv });
+  const qEnt = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn: () => unterkunftEntscheidungRepository.beides(),
+    select: ukEntscheidungenAus, enabled: !!aktiv });
   useEffect(() => {
     if (!aktiv) return;
     if (!qEnt.isSuccess || !Array.isArray(qEnt.data)) return;

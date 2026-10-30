@@ -86,7 +86,7 @@ describe("La liste filtrée est le piège, et voici le dégât qu'elle ferait", 
 describe("Le veilleur tient son contrat", () => {
   it("il lit la liste ENTIÈRE des candidats, retirés compris", () => {
     // Le témoin d'abord : si l'appel disparaît, le cas le dit.
-    expect(SRC, "le veilleur ne lit plus les candidats").toMatch(/kandidatenListe\(\)/);
+    expect(SRC, "le veilleur ne lit plus les candidats").toMatch(/unterkunftEntscheidungRepository\.beides\(\),\s*select: ukKandidatenAus/);   // K3-FIX-WAECHTER-SERVER (08-B4) : la même lecture que l'écran, `ukKandidatenAus` rend la liste ENTIÈRE
     // Et il ne filtre pas les retirés AVANT de juger.
     const avantLeJugement = CODE.slice(0, CODE.indexOf("pruefungLauf({"));
     expect(avantLeJugement.length, "l appel au tour est introuvable").toBeGreaterThan(200);

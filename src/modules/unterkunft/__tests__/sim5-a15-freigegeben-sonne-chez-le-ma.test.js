@@ -172,8 +172,8 @@ describe("A15 ② — le veilleur pose l'avis (motif de la maison)", () => {
   const CODE = sansCommentaires(SRC);
 
   it("⑦ UnterkunftWaechter lit les dossiers sous la cle du MODULE", () => {
-    expect(CODE).toMatch(/queryKey:\s*\["unterkunft",\s*"entscheidungen"\]/);
-    expect(CODE).toMatch(/unterkunftEntscheidungRepository\.liste\(\)/);
+    // K3-FIX-WAECHTER-SERVER (08-B4) : la clé du module est désormais UNE lecture partagée avec l'écran
+    expect(CODE).toMatch(/queryKey:\s*UK_ENTSCHEIDUNG_ROH_QK,\s*queryFn:\s*\(\)\s*=>\s*unterkunftEntscheidungRepository\.beides\(\),\s*select:\s*ukEntscheidungenAus/);
   });
 
   it("⑧ il emet par `freigabeGlocken` et balaie sous SON prefixe, avec la liste de survie", () => {

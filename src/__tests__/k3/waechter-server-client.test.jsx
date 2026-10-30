@@ -54,3 +54,26 @@ describe("08-B8 · schreibRechte erreicht alle Reiter", () => {
     }
   });
 });
+
+describe("08-B4 · state:unterkunft_entscheidungen wird einmal gelesen", () => {
+  it("Cockpit, Entscheidung und Wächter teilen einen Abfrage-Schlüssel", () => {
+    for (const f of ["UnterkunftBereich", "UnterkunftEntscheidung", "UnterkunftWaechter"]) {
+      const C = lies(`src/modules/unterkunft/components/${f}.jsx`);
+      expect(C, f).toContain("queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn: () => unterkunftEntscheidungRepository.beides()");
+      expect(C, f).not.toMatch(/queryKey: \["unterkunft", "entscheidung(en|-kandidaten)"\]/);
+    }
+  });
+  it("Messung: drei Leser, eine Lesung (vorher zwei)", async () => {
+    const { QueryClient, QueryObserver } = await import("@tanstack/react-query");
+    const { UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus, ukKandidatenAus } = await import("../../modules/unterkunft/repository.js");
+    let n = 0;
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const queryFn = async () => { n++; return { entscheidungen: [{ id: "e1" }], kandidaten: [{ id: "k1" }, { id: "k2", entfernt: true }] }; };
+    const beob = [ukEntscheidungenAus, ukKandidatenAus, ukEntscheidungenAus, ukKandidatenAus]
+      .map((select) => new QueryObserver(qc, { queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn, select }));
+    const werte = await Promise.all(beob.map((o) => new Promise((ok) => { const ab = o.subscribe((r) => { if (r.isSuccess) { ab(); ok(r.data); } }); })));
+    expect(n).toBe(1);
+    expect(werte[0]).toEqual([{ id: "e1" }]);
+    expect(werte[1]).toHaveLength(2);   // retirés compris : le veilleur en a besoin, l'écran filtre lui-même
+  });
+});

@@ -79,6 +79,7 @@ const deZahl = (n) => String(n).replace(".", ",");
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
   unterkunftZuordnungRepository,
+  UK_ENTSCHEIDUNG_ROH_QK, ukEntscheidungenAus,
 } from "../repository.js";
 import {
   entscheidungFuerMitarbeiter, entscheidungenSortieren, parameterMarken,
@@ -240,8 +241,8 @@ export default function UnterkunftEntscheidung({
   const [paramFehler, setParamFehler] = useState("");
   const [bestaetigtLaeuft, setBestaetigtLaeuft] = useState(false);
 
-  const qE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
-    queryFn: () => unterkunftEntscheidungRepository.liste() });
+  const qE = useQuery({ queryKey: UK_ENTSCHEIDUNG_ROH_QK, queryFn: () => unterkunftEntscheidungRepository.beides(),
+    select: ukEntscheidungenAus });   // 08-B4 : la même lecture que le cockpit
   const qP = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
     queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
   // `null` N'EST PAS `[]`. Tant que la lecture n'a pas abouti, on ne dit pas
