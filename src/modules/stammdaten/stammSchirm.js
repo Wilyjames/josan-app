@@ -25,6 +25,7 @@ export const STAMM_SPRUENGE = Object.freeze([
   { sprung: "mitarbeiter", label: "Mitarbeiter" },
   { sprung: "nachweise", label: "Nachweise" },
   { sprung: "kunden", label: "Kunden" },
+  { sprung: "adressen", label: "Baustellen-Adressen" },   // K1 30.10 : le panneau central des adresses de chantier
   { sprung: "funktionen", label: "Funktionen" },
   { sprung: "regeln", label: "Regeln" },
   // PARAMETER trägt kein eigenes Id (Nachbarzeile von W1-a) ; das Ziel ist
