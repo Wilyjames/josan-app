@@ -58,8 +58,8 @@ describe("ⓐ `lnSelbstHochladen` — le depot du LN-Manager est en PDF, lui aus
     expect(i, "l input du depot direct existe toujours").toBeGreaterThan(0);
     const ligne = MGMT_VUE.slice(i, MGMT_VUE.indexOf("/>", i));
     expect(ligne, "plus d `image/*` dans le selecteur du LN-Manager").not.toContain("image/*");
-    expect(ligne).toContain("accept={PDF_ACCEPT}");
-    expect(MGMT_VUE, "l autorite est importee").toContain("PDF_ACCEPT");
+    expect(ligne).toContain("accept={LN_ACCEPT}");   // QCM D9 (30.10.2026) : PDF oder Foto, das Foto wird auf dem Geraet zum PDF (fotoPdf.js)
+    expect(MGMT_VUE, "l autorite est importee").toContain("LN_ACCEPT");
   });
 
   it("le format est juge AVANT `prepFile`/`saveFile`, dans le hook", () => {
@@ -90,7 +90,7 @@ describe("ⓑ `LnPostfach` — meme le SCAN d un Nachweis papier est en PDF", ()
     expect(i, "l entree du Nachweis papier existe toujours").toBeGreaterThan(0);
     const bloc = POSTFACH.slice(POSTFACH.lastIndexOf("<input", i), i);
     expect(bloc, "plus d `image/*` : un scan se convertit en PDF d abord").not.toContain("image/*");
-    expect(bloc).toContain("accept={PDF_ACCEPT}");
+    expect(bloc).toContain("accept={LN_ACCEPT}");   // QCM D9
   });
 
   it("le format est juge AVANT `prepFile` — donc avant que le scan soit range", () => {
@@ -135,7 +135,7 @@ describe("ⓒ les QUATRE depots de Leistungsnachweis lisent la MEME autorite", (
         ? src.slice(src.lastIndexOf("<input", i), i)
         : src.slice(i, src.indexOf("/>", i));
       expect(fenster, `${nom} : son \`accept\` propose encore l image`).not.toContain("image/*");
-      expect(fenster, `${nom} : son \`accept\` vient de l autorite`).toContain("PDF_ACCEPT");
+      expect(fenster, `${nom} : son \`accept\` vient de l autorite`).toContain("LN_ACCEPT");   // QCM D9 : fotoPdf.js
     }
   });
 

@@ -144,7 +144,7 @@ describe("① `nurPdf` — le verdict se prend sur les octets", () => {
 describe("② `SakraLnBereich` — l'écran du Sakra ne propose plus que le PDF", () => {
   it("`accept` vient de l'autorité, et ne nomme plus `image/*`", () => {
     expect(SAKRA, "l'autorité est importée").toContain('from "../../../lib/dokument/nurPdf.js"');
-    expect(SAKRA, 'l\'`accept` littéral est remplacé par la constante').toContain("accept={PDF_ACCEPT}");
+    expect(SAKRA, 'l\'`accept` littéral est remplacé par la constante').toContain("accept={LN_ACCEPT}");   // QCM D9 (30.10.2026) : Foto erlaubt, auf dem Geraet zum PDF (fotoPdf.js)
     expect(SAKRA, "plus aucune photo proposée au sélecteur").not.toContain('accept="image/*,application/pdf"');
     expect(PDF_ACCEPT).toBe("application/pdf,.pdf");
   });
@@ -280,7 +280,7 @@ describe("⑤ `MaPlan.upLn` (legacy) — le second chemin du Sakra est fermé au
     expect(i, "l'input du dépôt LN de la vue Sakra existe toujours").toBeGreaterThan(0);
     const ligne = APP.slice(i, APP.indexOf("/>", i));
     expect(ligne, "plus d'`image/*` dans le sélecteur du Sakra").not.toContain("image/*");
-    expect(ligne).toContain("accept={PDF_ACCEPT}");
+    expect(ligne).toContain("accept={LN_ACCEPT}");   // QCM D9 (30.10.2026) : Foto erlaubt, auf dem Geraet zum PDF (fotoPdf.js)
   });
 
   it("son refus se dit, traduit", () => {

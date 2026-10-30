@@ -75,7 +75,7 @@ import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 // SCAN d un Nachweis papier. La regle coute ici quelque chose, et Wilfrid l a
 // tranchee en connaissant le mot « tout » : celui qui range un papier le
 // convertit en PDF d abord. L autorite est celle des quatre chemins.
-import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
+import { nurPdfPruefen } from "../../../lib/dokument/nurPdf.js"; import { DIGITAL_HINWEIS } from "../logic.js"; import { LN_ACCEPT, fotosAlsPdf } from "../../../lib/dokument/fotoPdf.js";   // QCM D6, D9
 import { schreibFehlerText } from "../../../lib/storage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -573,7 +573,7 @@ export default function LnPostfach({
               : tt("Leistungszeitraum ungeklärt")}
           </span>
           <span className="wchip slate">{d.modellBekannt ? d.modell : tt("Vorlage unbekannt")}</span>
-          <span className="wchip slate">{d.herkunftText ? tt(d.herkunftText) : d.traeger ? tt(traegerWort(d.traeger)) : tt(NICHT_GEMESSEN)}</span>
+          <span className="wchip slate" title={!d.herkunftText && d.traeger === "digital" ? tt(DIGITAL_HINWEIS) : undefined}>{d.herkunftText ? tt(d.herkunftText) : d.traeger ? tt(traegerWort(d.traeger)) : tt(NICHT_GEMESSEN)}</span>
           <span className="wchip slate">{tt(d.herkunft === "klassisch" ? "Klassischer Ablauf" : "Dokument")}</span>
           {marke && marke.marke ? <span className="wchip amber">{tt(marke.marke)}</span> : null}
           {marke && marke.bis ? <span className="wchip slate">{tt("bis")} {marke.bis}</span> : null}
@@ -909,7 +909,7 @@ export default function LnPostfach({
         <button type="button" className="btn-ghost" data-anker="ln-postfach.papier-anlegen"
           disabled={!darfOrdnen || laeuft}
           title={darfOrdnen
-            ? tt("Einen gescannten Leistungsnachweis als PDF-Datei erfassen, der noch kein Dokument hat — nur PDF wird angenommen.")
+            ? tt("Einen gescannten Leistungsnachweis als PDF-Datei oder Foto erfassen, der noch kein Dokument hat — ein Foto wird auf dem Gerät in ein PDF umgewandelt.")
             : tt("Einen Papier-Leistungsnachweis legt nur an, wer die Dokumente dieses Postfachs schreiben darf.")}
           onClick={() => setNeuOffen(!neuOffen)}>
           ＋ {tt("Papier-Leistungsnachweis erfassen")}
@@ -928,14 +928,14 @@ export default function LnPostfach({
             </label>
             <label className="lnp-feld lnp-breit">
               <span className="lnp-label">{tt("Datei")}</span>
-              <input className="inp" type="file" accept={PDF_ACCEPT}
+              <input className="inp" type="file" accept={LN_ACCEPT}
                 data-anker="ln-postfach.papier-datei" disabled={laeuft}
                 onChange={async (e) => {
                   const f = e.target.files && e.target.files[0];
                   if (!f) return;
                   //  Le format est juge AVANT `prepFile` : rien n est range, pas
                   //  meme en memoire, d un fichier qui n est pas un PDF.
-                  try { await nurPdfPruefen(f); await papierAnlegen(await prepFile(f)); }
+                  try { const fPdf = await fotosAlsPdf(f); await nurPdfPruefen(fPdf); await papierAnlegen(await prepFile(fPdf)); }   // QCM D9
                   catch (err) { setFehler(err.nurPdf ? tt(err.message) + (err.datei ? ` · ${err.datei}` : "") : schreibFehlerText(err)); }
                   finally { e.target.value = ""; }
                 }} />

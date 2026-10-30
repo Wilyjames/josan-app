@@ -30,7 +30,7 @@ import { lnLohnWirkungText, ersterZuMonat, useGeschlosseneMonate } from "../lnMo
 // ci-dessous). Il ouvre desormais une vue.
 // 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — le depot
 // direct du LN-Manager rejoint les deux chemins du Sakra.
-import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
+import { LN_ACCEPT } from "../../../lib/dokument/fotoPdf.js";   // QCM D9 : PDF oder Foto (das Foto wird im Hook zum PDF)
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { euroOderStrich } from "../../../lib/format.js";
@@ -108,7 +108,7 @@ function QuelleChip({ quelle }) {
   if (!quelle) return null;
   const m = quelleMeta(quelle);
   return <span className="wchip" style={{ background: C.primPale, color: C.prim }}
-    title={tt("Herkunft des Leistungsnachweises")}>{tt("Quelle")}: {m.ic} {tt(m.label)}</span>;
+    title={tt(m.hinweis || "Herkunft des Leistungsnachweises")} data-anker="lnb-quelle" data-quelle={quelle}>{tt("Quelle")}: {m.ic} {tt(m.label)}{m.zusatz ? <> · {tt(m.zusatz)}</> : null}</span>;   // QCM D6 : « Digital » mit klarem Hinweis
 }
 function ContactActions({ tel, mail }) {
   if (!tel && !mail) return null;
@@ -1148,7 +1148,7 @@ export default function LnManagementView(props) {
       {ansicht.datei &&
         <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
       {/* Input caché — upload direct d'un LN par le LN-Manager (source c, §92) */}
-      <input ref={fileInput} type="file" accept={PDF_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />
+      <input ref={fileInput} type="file" accept={LN_ACCEPT} style={{ display: "none" }} onChange={onFilePicked} />
 
       {/* n°110 : LE GROS WARNUNG — tant que le LN n'est pas bearbeitet,
           il crie ici, chez le Mitarbeiter (Sakra/BÜP) et chez le

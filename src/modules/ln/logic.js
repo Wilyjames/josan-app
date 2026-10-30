@@ -175,11 +175,12 @@ export const lnFarbe = (status) => (LN_STATUS_META[status] || LN_STATUS_META.ang
 //                        par Einsatzzeitraum.
 //  Rétrocompatibilité : un rec v1 sans champ `quelle` = fourni par le Sakra.
 // ------------------------------------------------------------
-export const LN_QUELLE = ["sakra", "mitarbeiter", "ln_manager"];
+export const LN_QUELLE = ["sakra", "mitarbeiter", "ln_manager"]; /* QCM D6 : der Satz zu « Digital » — eine Stelle für Tafel und Postfach */ export const DIGITAL_HINWEIS = "Digital: Leistungsnachweis aus dem Plan, Unterschrift in der App. Kein Upload und keine Eingabe durch den Mitarbeiter."; export const DIGITAL_ZUSATZ = "Unterschrift in der App, kein Upload des Mitarbeiters";
 export const LN_QUELLE_META = {
   sakra:       { label: "Sakra",         kurz: "SA",  ic: "🦺" },
   mitarbeiter: { label: "Mitarbeiter",   kurz: "MA",  ic: "👷" },
   ln_manager:  { label: "LN-Management", kurz: "LNM", ic: "🗂" },
+  plan:        { label: "Digital", kurz: "DIG", ic: "✍", hinweis: DIGITAL_HINWEIS, zusatz: DIGITAL_ZUSATZ },   // QCM D6 (30.10.2026) : in der App unterschrieben bleibt « Digital », mit klarem Hinweis — nicht « Sakra »
 };
 /** Source d'un LN (défaut rétrocompatible : 'sakra' pour les recs v1). */
 export const quelleVon = (rec) => (rec && rec.quelle) || "sakra";

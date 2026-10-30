@@ -90,7 +90,7 @@ import { sha256VonDatenUrl } from "./empreinte.js";
 // (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
 // à porter le gabarit pour que les quatre vérifications du §3.3 aient lieu.
 // Aucun cycle : `gabarite.js` ne lit ni cette porte ni le magasin.
-import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument } from "./kopfWache.js";
+import { gabaritFuerDokument } from "./gabarite.js"; import { kopfStattDokument } from "./kopfWache.js"; import { folgeLnPlan, ganzeKette } from "./folgeLn.js";   // QCM D4 (30.10.2026)
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht, istProfil } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -214,7 +214,7 @@ const setze = (liste, dok) => {
   const kopie = liste.slice();
   kopie[i] = dok;
   return kopie;
-};  /* R3.3 P3 : le document seul pour dokument_setzen (storage → setTeil), un seul point */ const nurDok = (dok, ohneGeste = false) => (ohneGeste ? { dok, ohneGeste: true } : { dok });   /* R3.5.5 (EXT-25 Nachtrag2) : `ohneGeste` — la naissance du planFolger, refusée, ne va pas en file (storage.js sSet) */
+};  /* R3.3 P3 : le document seul pour dokument_setzen (storage → setTeil), un seul point */ const nurDok = (dok, ohneGeste = false) => (ohneGeste ? { dok, ohneGeste: true } : { dok }); /* QCM D4 ③ : « Archivieren » nimmt beim LN die ganze Kette (alle Fassungen, Folge-LN) aus dem Umlauf — eine Fassung, die den Übergang nicht erlaubt, bleibt */ const ketteArchivieren = async (liste, alt, { von = null, grund = "" } = {}) => { if (!istLnwVorlage(alt && alt.vorlage)) return liste; let l = liste; for (const d of ganzeKette(liste, alt)) { const r = zustandSetzen(d, Z_ARCHIVIERT, { jetzt: new Date().toISOString(), von, grund }); if (r.refus) continue; l = setze(l, r.dokument); await sSet(DOKUMENTE_KEY, l, nurDok(r.dokument)); dokumentSpur("ausgangsdokument_archiviert", r.dokument, { von: d.zustand, grund: grund || null, version: d.version, mitKetteVon: alt.id }); } return l; };   /* R3.5.5 (EXT-25 Nachtrag2) : `ohneGeste` — la naissance du planFolger, refusée, ne va pas en file (storage.js sSet) */
 
 // L'ENVELOPPE PORTE LE CODE AU PREMIER RANG, ET ELLE EST NOMMÉE AU BALAYAGE.
 // Leçon de `klaerungSpur` (05.09, écart Abbildung) : une enveloppe que le
@@ -569,13 +569,13 @@ const _ablageRoh = {
       .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
         && (!nr || String(d.anr || "").trim().toLowerCase() === nr) && zeitraumKetteGleich(d.zeitraum, zeitraum)) // R35 : une chaîne par Zeitraum choisi (zeitraumKette.js)
       .sort(versionsOrdnung), hoechste = kandidaten[kandidaten.length - 1], kette = hoechste ? (hoechste.wurzel || hoechste.id) : null;   // 29.10.2026 (Koordinator #36 6497736891) : la chaîne = celle de la plus haute, comme avant ;
-    const letzte = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null;   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
+    const letzte0 = kette ? geltendeFassung(kandidaten.filter((d) => (d.wurzel || d.id) === kette && (d.version || 1) === (hoechste.version || 1))) : null; const d4 = istLnwVorlage(vorlage) ? folgeLnPlan(kandidaten, { tabellen, sids, ohneGeste }) : { art: "normal" }; if (d4.art === "archiviert" || d4.art === "eingefroren") return { art: "unveraendert", dokument: d4.dokument, [d4.art]: true }; if (d4.art === "folge") { tabellen = d4.tabellen; sids = d4.sids; } const letzte = d4.art === "folge" ? d4.basis : letzte0;   // QCM D4 (folgeLn.js) : signierte Fassung eingefroren, neue Tage in den Folge-LN, archivierte Kette ohne Geste nicht nachgeführt   // dans CETTE chaîne, la base = la plus haute version, comme avant ; seulement si PLUSIEURS fassungen la portent, celle qui FAIT FOI (objekt.js#geltendeFassung) — Koordinator #36 6498153114 (a)
     const jetzt = String(am || "").trim() || new Date().toISOString();
     if (!letzte) {
       const dok = neuesDokument({
         id: String(id || "").trim() || "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
-      });
+      }); if (d4.art === "folge") dok.folgeVon = d4.folgeVon;   // QCM D4 : ein neuer Folge-LN zeigt auf die signierte Fassung
       await sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste));
       schnappMerken(setze(liste, dok));   // R3.5.5 : le cliché suit l'écriture de ce tab (version neuve)
       invalidierenOderMerken(gebuendelt);
@@ -591,7 +591,7 @@ const _ablageRoh = {
     if (r.refus) return r;
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
-    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
+    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null, ...(d4.art === "folge" && Array.isArray(sids) ? { sids } : {}) };
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
@@ -1517,7 +1517,7 @@ const _ablageRoh = {
     if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const r = zustandSetzen(alt, nach, { jetzt: new Date().toISOString(), von, grund });
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument)); if (nach === Z_ARCHIVIERT) await ketteArchivieren(setze(liste, r.dokument), alt, { von, grund });   // QCM D4 ③
     invalidateDokumente();
     if (nach === Z_GESENDET) dokumentSpur("ausgangsdokument_gesendet", r.dokument, { grund: grund || null });
     else if (nach === Z_ABGELEHNT) dokumentSpur("ausgangsdokument_abgelehnt", r.dokument, { grund: grund || null });
@@ -1558,7 +1558,7 @@ const _ablageRoh = {
     const person = akteurPerson(von);
     const r = zustandSetzen(alt, Z_ARCHIVIERT, { jetzt: new Date().toISOString(), von: person, grund: clean(grund) });
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument)); await ketteArchivieren(setze(liste, r.dokument), alt, { von: person, grund: clean(grund) });   // QCM D4 ③
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_archiviert", r.dokument, {
       von: alt.zustand, wer: person, grund: clean(grund), version: alt.version,

@@ -580,7 +580,7 @@ export function normDokument(d) {
   return {
     id: txt(d.id),
     wurzel: txt(d.wurzel) || txt(d.id),
-    vorgaenger: txt(d.vorgaenger) || null,
+    vorgaenger: txt(d.vorgaenger) || null, ...(txt(d.folgeVon) ? { folgeVon: txt(d.folgeVon) } : {}),   // QCM D4 (30.10.2026) : der Folge-LN zeigt auf die signierte Fassung (folgeLn.js) ; nur wenn gesetzt
     version: Number(d.version) > 0 ? Number(d.version) : 1,
     modellVersion: Number(d.modellVersion) > 0 ? Number(d.modellVersion) : DOKUMENT_MODELL_VERSION,
     vorlage: txt(d.vorlage),
