@@ -151,9 +151,9 @@ describe("K07.1 · der Wochenplan benutzt die Helfer", () => {
     const src = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
     const i = src.indexOf("const r=await planungRepository.writeWeekZusammengefuehrt(tag,w);");
     expect(i).toBeGreaterThan(0);
-    const fenster = src.slice(i, i + 900);
+    const fenster = src.slice(i, i + 1400);
     expect(fenster).toContain("const u=r&&r.woche?antwortUmbasieren(tag,w,r.woche,saveT.current):null;if(u)setData(d=>serverWocheUebernehmen(d,tag,u.ersetzt,u.woche));");
-    expect(fenster).toContain("const kl=[...((r&&r.konflikte)||[]),...((u&&u.konflikte)||[])];setPlanKonflikte(kl.length?{tag,liste:kl}:null);");
+    expect(fenster).toContain("const ku=(u&&u.konflikte)||[];setPlanKonflikte(ku.length?{tag,liste:[...((kl&&kl.liste)||[]),...ku]}:kl);");
     expect(fenster).not.toMatch(/weeks\[i\]=r\.woche/);
   });
 });
