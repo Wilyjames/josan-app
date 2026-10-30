@@ -135,11 +135,15 @@ describe("K4-KOLL-EVENTLOG · 'dual' + verlauf:kv=aus — la lecture", () => {
     expect(l.unvollstaendig).toBeUndefined();
   });
 
-  it("⑧ la table de la fenêtre vive se lit en UNE page (≤ 500), sans se dire « incomplète »", async () => {
+  it("⑧ la fenêtre vive lit la table comme 'tables' (≤ 5000) : rien de plus jeune que 14 jours ne tombe entre liste et archive ; une coupe se DIT (K3-PRÜFER-E #36 ①)", async () => {
     for (let i = 0; i < 520; i++) zustand.tabelle.push({ id: "t" + i, ts: new Date(Date.now() - i * 60000).toISOString(), domaene: "test", aktion: "y", akteur: "A" });
     const l = await verlaufListe("test");
-    expect(l).toHaveLength(500);
-    expect(l.unvollstaendig, "la fenêtre bornée n'est pas une lecture tombée").toBeUndefined();
+    expect(l).toHaveLength(520);
+    expect(l.some((e) => e.id === "t519"), "la 520e ligne, hors des 500 plus récentes, reste lisible").toBe(true);
+    expect(l.unvollstaendig, "lecture entière : pas de marque").toBeUndefined();
+    expect((await verlaufArchiv("test")).some((e) => e.id === "t519"), "la fenêtre vive n'est pas l'archive").toBe(false);
+    for (let i = 520; i < 5020; i++) zustand.tabelle.push({ id: "t" + i, ts: new Date(Date.now() - i * 60000).toISOString(), domaene: "test", aktion: "y", akteur: "A" });
+    expect((await verlaufListe("test")).unvollstaendig, "au delà de 5000, la coupe se dit").toBe(true);
   });
 
   it("⑨ l'archive = l'archive KV UNIE à la table d'avant la frontière des LIVE_TAGE", async () => {

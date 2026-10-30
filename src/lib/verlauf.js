@@ -954,7 +954,7 @@ async function verlaufListeKv(domaene = null, spanne = null) {   // OPT-01 : voi
 
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
 export async function verlaufListe(domaene = null, spanne = null) {
-  if (verlaufModus() !== "tables") return verlaufNurEinfuegen() ? kvMitTabelle(verlaufListeKv(domaene, spanne), tabellenTeil(domaene, spanne, liveGrenze(), null, EVENTLOG_MAX)) : verlaufListeKv(domaene, spanne);   // K4-KOLL-EVENTLOG : le KV figé + la table (une page)
+  if (verlaufModus() !== "tables") return verlaufNurEinfuegen() ? kvMitTabelle(verlaufListeKv(domaene, spanne), tabellenTeil(domaene, spanne, liveGrenze(), null)) : verlaufListeKv(domaene, spanne);   // K4-KOLL-EVENTLOG : le KV figé + la table, lue comme en 'tables' (≤ 5000, une coupe se dit — K3-PRÜFER-E #36 ①)
   // r35 (27.10.2026, Entscheid a) — en 'tables', LA TABLE SEULE. Le KV
   // (fenêtre vive, tranches, archive) n'est plus relu : `verlauf_uebernahme_aus_kv`
   // l'a copié dans la table avant la bascule (docs/BETRIEB-VERLAUF-TABELLE.md),
@@ -973,7 +973,7 @@ export async function verlaufArchiv(domaene = null, spanne = null) {
  *  `ab`/`vor` bornent côté table ; une spanne lisible borne en plus. r35 : la
  *  table est la seule source en 'tables' — un échec ou une coupe rend ce qui
  *  a été lu, MARQUÉ `unvollstaendig` (VerlaufView l'affiche). */
-async function tabellenTeil(domaene, spanne, ab, vor, max = null) {   // K4-KOLL-EVENTLOG : `max` = une fenêtre bornée à dessein (pas une lecture tombée)
+async function tabellenTeil(domaene, spanne, ab, vor) {
   const weit = spanneWeit(spanne);
   let von = ab, bis = vor;
   if (weit) {
@@ -984,9 +984,9 @@ async function tabellenTeil(domaene, spanne, ab, vor, max = null) {   // K4-KOLL
     if (von >= bis) return [];
   }
   try {
-    const { eintraege, abgeschnitten } = await tabelleLesen({ domaene, von, bis, ...(max ? { max } : {}) });
-    if (abgeschnitten && !max) console.warn("[verlauf] table du journal tronquée à " + eintraege.length + " entrées");
-    return verlaufMarkiert(eintraege, abgeschnitten && !max);
+    const { eintraege, abgeschnitten } = await tabelleLesen({ domaene, von, bis });
+    if (abgeschnitten) console.warn("[verlauf] table du journal tronquée à " + eintraege.length + " entrées");
+    return verlaufMarkiert(eintraege, abgeschnitten);
   } catch (e) {
     console.warn("[verlauf] table du journal non lue — Quelle fehlt", e);
     return verlaufMarkiert([], true);

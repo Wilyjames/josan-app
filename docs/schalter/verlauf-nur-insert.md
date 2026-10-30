@@ -18,7 +18,7 @@ Er wirkt **nur** zusammen mit `read_from.verlauf = "dual"`. Unter `kv` oder `tab
 |---|---|---|
 | Schreiben | KV ganz (CAS) + Tabelle | **nur** `verlauf_anhaengen` (Insert, idempotent über die id) |
 | `state:eventlog*` | bei jeder Zeile gelesen und geschrieben | weder gelesen noch geschrieben (eingefroren) |
-| Fenster (`verlaufListe`) | KV | KV (eingefroren) ∪ Tabelle (eine Seite ≤ 500, letzte 14 Tage), ohne Doppel über die id |
+| Fenster (`verlaufListe`) | KV | KV (eingefroren) ∪ Tabelle (letzte 14 Tage, gelesen wie unter `tables`: bis 5 000 Zeilen, ein Schnitt wird als `unvollstaendig` markiert), ohne Doppel über die id |
 | Archiv (`verlaufArchiv`) | KV | KV ∪ Tabelle vor der 14-Tage-Grenze (nur beim Klick) |
 | Refus der Tabelle | Kopie geht still verloren | Zeile bleibt im Depot (`verlauf:offen`), `verlaufNachholen` sendet nach |
 | Papierkorb-Zeile | Client | Server (wie unter `tables`) |
@@ -26,7 +26,7 @@ Er wirkt **nur** zusammen mit `read_from.verlauf = "dual"`. Unter `kv` oder `tab
 Rechte ändern sich nicht. Daten werden nicht umgeschrieben. Der KV bleibt stehen, wie er ist.
 
 **Grenzen:**
-- `verlaufArchivGezielt` (Richtigstellungs-Marke) liest weiter nur den KV. Eine Zeile, die nur in der Tabelle steht, kommt dort erst nach 14 Tagen an. Deshalb innerhalb von 14 Tagen auf `tables` weiterschalten, sobald H1 (K4-AUDIT-28) behoben ist.
+- **`verlaufArchivGezielt`** (Richtigstellungs-Marke) liest unter dem Schalter weiter **nur das KV-Archiv**. Das ist richtig, solange die Tabellen-Zeilen jünger als 14 Tage sind, also im ganzen geplanten Zeitraum: Sie stehen im Fenster, nicht im Archiv. Deshalb innerhalb von 14 Tagen auf `tables` weiterschalten, sobald H1 (K4-AUDIT-28) behoben ist; dort liest `verlaufArchivGezielt` die Tabelle.
 - Fremde Geräte bekommen keine Echtzeit-Invalidierung über `state:eventlog` mehr. Der Verlauf frischt sich beim Öffnen auf, so wie unter `tables`.
 
 ## Messung (PGlite, Bank `src/__tests__/k4/eventlog-kollision-last-pglite.test.js`)
@@ -54,8 +54,9 @@ Die Browser übernehmen den Schalter nach höchstens 5 min (`backendFlag.js`).
 
 ## Nachher (nach 1 h)
 - `kv_kollision_zaehler`: `state:eventlog` und `state:eventlog_<Tranche>` steigen nicht mehr.
+- **Erwartetes kurzes Nachlaufen, kein Fehlschlag:** Einträge, die schon **vor** dem Umschalten in einer Geräte-Warteschlange (`ausstand:schreiben`) standen, schreiben beim Nachsenden **einmal** noch `state:eventlog*` (Rejeu, ggf. mit Zusammenführung). Der Zähler und die Version von `state:eventlog` können deshalb kurz weiterlaufen, bis jedes Gerät einmal nachgesendet hat. Danach hört es auf, denn kein Gerät schreibt mehr neu dorthin.
 - `ausstand_automatisch_zusammengefuehrt` mit `ref like 'state:eventlog%'` → 0. Höchstens noch Restläufer aus schon wartenden Warteschlangen.
-- `app_state.version` von `state:eventlog` steht still.
+- `app_state.version` von `state:eventlog` steht still (nach dem Nachlaufen oben).
 
 ## Rückweg (immer erlaubt)
 ```sql
