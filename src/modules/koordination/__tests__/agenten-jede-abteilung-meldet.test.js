@@ -97,7 +97,10 @@ describe("② Le formulaire « Bericht an die Leitung » — rendu pour tous, si
     // (`akteur`) — « l auteur voit toujours SES Berichte » et « accuse visible
     // chez l auteur » demandent tous deux de savoir QUI ecrit. Le banc se
     // RESSERRE : le montage reste SANS condition de role, et il signe.
-    expect(TODOECKE).toMatch(/<BerichtBox drole=\{drole\} toast=\{toast\} akteur=\{kontoId \|\| ""\} \/>/);
+    // 30.10.2026 · QCM K23.13b — la boite recoit en plus le monde que ses
+    // Kennzahlen mesurent (semaine, LN, effectif, plan). Le montage reste SANS
+    // condition de role : c est ce que ce banc garde, et il le garde encore.
+    expect(TODOECKE).toMatch(/<BerichtBox drole=\{drole\} toast=\{toast\} akteur=\{kontoId \|\| ""\}\s*\n\s*week=\{week\} lnState=\{lnState\} mitarbeiter=\{mitarbeiter\} data=\{data\} \/>/);
     // Aucun `drole === …` ni `.includes(drole)` ne garde ce montage.
     const i = TODOECKE.indexOf("<BerichtBox");
     const zeile = TODOECKE.slice(TODOECKE.lastIndexOf("\n", i), TODOECKE.indexOf("\n", i));

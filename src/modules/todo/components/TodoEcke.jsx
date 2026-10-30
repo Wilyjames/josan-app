@@ -12,7 +12,7 @@
 //      → remonte à l'Überwachung du demandeur (Teamleiter/GF). Fil de
 //      messages bidirectionnel tout au long.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
@@ -32,7 +32,11 @@ import MeineZiele from "../../koordination/components/MeineZiele.jsx";
 // soit de la semaine ». La période, sa date et le refus d'une période inventée
 // vivent dans la logique de koordination — l'écran refuse EXACTEMENT ce que la
 // porte refuse (A1), avec la même fonction, pas avec une copie de ses règles.
-import { berichtFehler, berichtPeriode, montagVon, BERICHT_PERIODEN } from "../../koordination/logic.js";
+import { berichtFehler, berichtPeriode, montagVon, BERICHT_PERIODEN,
+  // 30.10.2026 · QCM K23.13b — les Kennzahlen d'un Bericht sont celles de la
+  // TUILE de l'Abteilung, et la table de leurs clés vit dans koordination :
+  // le rapport et le Zahlen-Cockpit comptent la même chose.
+  kachelKennzahlen, kennzahlWert } from "../../koordination/logic.js";
 import BerichtChips from "../../koordination/components/BerichtChips.jsx";
 // 05.09.2026 (09 h 05), ordre de Wilfrid — la pièce jointe d'un Bericht et
 // l'accusé de lecture chez l'auteur : les MÊMES morceaux que la boîte de la
@@ -41,11 +45,17 @@ import { BerichtGelesenZeile, BerichtAnlagen } from "../../koordination/componen
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { uid } from "../../../lib/format.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
+import { useFuhrpark } from "../../fuhrpark/hooks.js";
+import { useMaterial } from "../../material/hooks.js";
+import { wartungFaellig, kfzKostenSumme } from "../../fuhrpark/logic.js";
+import { nichtPlanbar, kostenSumme } from "../../verwaltung/logic.js";
+import { materialKachel } from "../../material/logic.js";
+import { computeWeek } from "../../../lib/woche.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
 import { laeuftAbListe } from "../../verwaltung/logic.js";
-import { lnManagementListe, arbeitsliste } from "../../ln/management.js";
+import { lnManagementListe, arbeitsliste, mgmtBilanz } from "../../ln/management.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   TODO_PRIO, statusInfo, quelleInfo, prioInfo, istUeberfaellig,
@@ -87,7 +97,93 @@ const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 //  fois. Le hint le dit à celui qui saisit, plutôt que de corriger sa date en
 //  silence.
 // ============================================================
-function BerichtBox({ drole, toast, akteur = "" }) {
+// ============================================================
+//  30.10.2026 · QCM K23.13b — LES CHIFFRES DE LA TUILE, JOINTS SANS SAISIE.
+//
+//  CE COMPOSANT NE S'AFFICHE QU'AVEC LE FORMULAIRE, et c'est voulu : il
+//  interroge Fuhrpark et Material en plus de ce que cet écran lit déjà, et
+//  ces deux lectures n'ont aucune raison de partir chaque fois qu'un profil
+//  ouvre ses tâches. Monté avec le formulaire, démonté avec lui.
+//
+//  IL N'ÉCRIT RIEN QU'IL N'AIT LU. Chaque clé n'est posée que si l'écran a
+//  vraiment mesuré sa valeur ; `kachelKennzahlen` jette le reste. Les chiffres
+//  de tuile qui viennent de l'agrégation ARGENT de la direction (le Lohn de
+//  l'année, le Gewinn du Statistiker, le Betrag Kraftstoff) ne sont pas
+//  mesurés ici : leur clé reste ABSENTE, et le lecteur du rapport ne montre
+//  donc rien à leur place — jamais un zéro, qui se lirait comme une mesure.
+//
+//  LA PERSONNE VOIT CE QUI PART. « Sans saisie » ne veut pas dire « à son
+//  insu » : le band montre les chiffres joints, en lecture seule, et dit
+//  quand il n'y en a aucun.
+// ============================================================
+function BerichtKennzahlenBand({ drole, week, lnState, mitarbeiter, data, onGemessen }) {
+  const lt = useLeitstand({ enabled: true });
+  const vw = useVerwaltung();
+  const fp = useFuhrpark();
+  const mat = useMaterial();
+  const ub = useUnbestaetigt(week, {});
+  const kz = useMemo(() => {
+    const anfragen = lt.anfragen || [];
+    const weeks = (data && Array.isArray(data.weeks)) ? data.weeks : null;
+    const sd = (data && data.stammdaten) || null;
+    const ma = mitarbeiter || [];
+    // Chaque bloc ne nomme QUE ce qu'il a lu. `undefined` = pas mesuré.
+    const welt = {
+      einsatzleiter: {
+        schichten: week ? computeWeek(week).schichten : undefined,
+        // Même doctrine que le Zahlen-Cockpit (n°450) : `ub.badge` sans
+        // semaine ou pendant la lecture n'est pas un zéro mesuré.
+        unbestaetigt: (week && !ub.laedt) ? ub.badge : undefined,
+      },
+      kraftstoff: lt.laedt ? {} : {
+        offen: anfragen.filter((a) => a.status === "eingereicht").length,
+        belegeFehlen: anfragen.filter((a) => belegFehlt(a)).length,
+      },
+      fuhrpark: fp.geladen ? {
+        kfzKosten: kfzKostenSumme(fp.kfzKosten),
+        fahrzeuge: (fp.fahrzeuge || []).length,
+        tuevFaellig: wartungFaellig(fp.fahrzeuge).length,
+      } : {},
+      verwaltung: vw.laedt ? {} : {
+        kosten: kostenSumme(vw.kostenPositionen),
+        nichtPlanbar: nichtPlanbar(ma, vw.maDokumente, vw.dokumentTypen,
+          vw.maFunktionen, new Date(), sd).length,
+        dokLaeuftAb: laeuftAbListe(vw.maDokumente, vw.dokumentTypen, ma).length,
+      },
+      // L'effectif est MESURÉ (il arrive par les Stammdaten) ; le Lohn de
+      // l'année et les heures nettes viennent de l'agrégation de la
+      // direction, que cet écran ne fait pas.
+      lohn: { mitarbeiter: ma.length || undefined },
+      lnb: week ? (() => { const b = mgmtBilanz(lnManagementListe(week, lnState || {}));
+        return { offen: b.ohneLn, gesamt: b.gesamt, abgelehnt: b.abgelehnt }; })() : {},
+      // `materialKachel` compte `nachbestellen` SANS seuils quand l'inventaire
+      // QR existe (`inventarRadar`) ; sans inventaire il lui faudrait les
+      // `matmin` de la direction, que cet écran n'a pas. Pas d'inventaire,
+      // pas de chiffre — plutôt que trois chiffres faux.
+      material: (!mat.laedt && weeks && (mat.inventar || []).length)
+        ? (() => { const k = materialKachel(weeks, { inventar: mat.inventar,
+            bewegungen: mat.bewegungen });
+          return { positionen: k.positionen, radar: k.radar, nachbestellen: k.nachbestellen }; })()
+        : {},
+      // Statistiker : toute sa tuile vient de l'agrégation argent de l'année.
+      // Rien n'est mesuré ici, donc rien n'est joint.
+      statistiker: {},
+    };
+    return kachelKennzahlen(drole, welt[drole] || {});
+  }, [drole, week, lnState, mitarbeiter, data, lt.anfragen, lt.laedt, vw, fp, mat, ub.badge, ub.laedt]);
+  useEffect(() => { onGemessen(kz); }, [kz, onGemessen]);
+  const paare = kz ? Object.keys(kz) : [];
+  return (
+    <div className="hint" data-anker="bericht-form-kennzahlen">
+      {paare.length
+        ? <>📊 {tt("Kennzahlen der Abteilungs-Kachel — gehen automatisch mit")}: {paare
+            .map((k) => `${k} ${kennzahlWert(k, kz[k])}`).join(" · ")}</>
+        : <>📊 {tt("Keine Kennzahl dieser Abteilungs-Kachel ist auf diesem Schirm gemessen — es geht keine mit.")}</>}
+    </div>
+  );
+}
+
+function BerichtBox({ drole, toast, akteur = "", week = null, lnState = null, mitarbeiter = null, data = null }) {
   // 05.09.2026 (09 h 05) — l'auteur DIT QUI IL EST : la porte lui rend SES
   // rapports (et ceux de son Abteilung), jamais ceux des autres — c'est la
   // moitié « l'auteur voit toujours SES Berichte » de l'ordre du matin.
@@ -107,6 +203,11 @@ function BerichtBox({ drole, toast, akteur = "" }) {
   const rufRef = useRef(null);
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // K23.13b : `useCallback` parce que le band le lit dans un `useEffect` —
+  // une fonction neuve à chaque rendu le relancerait sans fin.
+  const kennzahlenGemessen = useCallback((kz) => {
+    setF((x) => (x ? { ...x, kennzahlen: kz || null } : x));
+  }, []);
   const senden = async () => {
     try {
       // Le lundi est posé UNE fois, ici, à l'envoi : ce qui part est ce que
@@ -120,6 +221,10 @@ function BerichtBox({ drole, toast, akteur = "" }) {
       if (fehler) throw new Error(fehler);
       await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum,
         autor: akteur || null, clientRequestId: ruf(),
+        // 30.10.2026 · QCM K23.13b — les chiffres de la tuile, pris à
+        // l'instant de l'envoi, SANS saisie. `null` quand rien n'est mesuré :
+        // le lecteur n'affiche alors aucune section de Kennzahlen.
+        kennzahlen: f.kennzahlen || null,
         // 29.09.2026 · MISSION D3 (update 6) — D'OÙ PARLE CE RAPPORT. Le
         // lecteur unique montre la Baustelle et la Schicht (`sid`) ; sans un
         // endroit pour les ÉCRIRE, les deux champs resteraient vides à
@@ -159,6 +264,11 @@ function BerichtBox({ drole, toast, akteur = "" }) {
       </div>
       {f && <div className="sec-b">
         <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} />
+        {/* K23.13b — le band vit DANS le formulaire et seulement là : il ne
+            demande rien, il DIT ce qui part. `BerichtFormular` garde sa
+            signature (son banc le rend seul, sans dépôt ni état). */}
+        <BerichtKennzahlenBand drole={drole} week={week} lnState={lnState}
+          mitarbeiter={mitarbeiter} data={data} onGemessen={kennzahlenGemessen} />
       </div>}
       {!f && !!meine.length && <div className="sec-b">
         <div className="hint">{tt("Meine Berichte")}</div>
@@ -744,7 +854,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
 // ============================================================
 //  Écran
 // ============================================================
-export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter }) {
+export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbeiter, data = null }) {
   const wer = useMemo(() => ({ rolle: drole, id: kontoId || null }), [drole, kontoId]);
   const td = useMeineTodos(wer);
   const vorschlaege = useVorschlaege({ drole, week, lnState, mitarbeiter, todos: td.alleTodos });
@@ -930,7 +1040,8 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {/* 05.09.2026 — `kontoId` est le NOM de l'auteur au sens de la maison
           (l'adresse du compte) : il signe son rapport, et la porte lui rend
           les siens même s'il change d'Abteilung. */}
-      <BerichtBox drole={drole} toast={toast} akteur={kontoId || ""} />
+      <BerichtBox drole={drole} toast={toast} akteur={kontoId || ""}
+        week={week} lnState={lnState} mitarbeiter={mitarbeiter} data={data} />
       {/* Wortlaut #22 : TROIS zones — la JOURNÉE (heute + überfällig), les
           Aufgaben MIT FRIST (jusqu'à erledigen), puis le reste (ohne Frist). */}
       {(() => {

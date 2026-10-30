@@ -10,7 +10,7 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query";
@@ -65,6 +65,9 @@ import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 import { kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../../statistik/logic.js";
 import { useMaterial } from "../../material/hooks.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+// 30.10.2026 · QCM K23.7 — le JOUR où le digest a vu ses faits (l'autorité du
+// jour de la maison, jamais un `toISOString().slice(0,10)` recopié).
+import { isoDay } from "../../../lib/dates.js";
 import {
   KOORD_ROLLEN, TODO_PRIO,
   gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard, fristPflichtFuerAuftrag,
@@ -484,6 +487,44 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   //  ou financier, retard. Le nombre n'est pas l'urgence.
   // ============================================================
   const digest = digestSicht(akteur, welt, dg);
+  // ============================================================
+  //  30.10.2026 · QCM K23.7 — CE QUE LE DIGEST A VU, DIT UNE FOIS PAR JOUR.
+  //
+  //  C'est le déclencheur que la règle attendait : la répétition ne peut se
+  //  mesurer que si quelqu'un NOTE que le fait était là. L'écran du digest
+  //  est ce quelqu'un — il tient déjà la file, mesurée, avec les
+  //  identifiants que les trois vues partagent.
+  //
+  //  UNE FOIS PAR JOUR, et la clef de l'effet le dit : le jour plus la liste
+  //  des faits. Deux passages du même matin ne font pas deux occurrences (la
+  //  porte dédouble aussi, par sécurité) ; un fait qui disparaît de la file
+  //  n'est plus noté, et son compteur s'éteint tout seul en sortant de la
+  //  fenêtre de quatre semaines.
+  //
+  //  RIEN N'EST ÉCRIT SANS MESURE : `digest.gelesen` faux (le monde n'a pas
+  //  été lu) ou aucune fait mesuré, et la porte n'est pas appelée.
+  // ============================================================
+  const faktenSchluessel = digest.gelesen
+    ? digest.fakten.map((f) => f.id).sort().join(" ") : "";
+  const faktenTag = isoDay(new Date());
+  // `ko` peut MANQUER (un banc qui rend ce cockpit pour mesurer autre chose
+  // n'a pas d'intégrateur) : rien n'est noté alors, et rien ne casse.
+  const koFakten = (ko && ko.faktenGesehen) || null;
+  useEffect(() => {
+    if (!faktenSchluessel || !koFakten) return;
+    const ids = faktenSchluessel.split(" ").filter(Boolean);
+    const fakten = ids.map((id) => {
+      const f = digest.fakten.find((x) => x && x.id === id);
+      return { id, text: (f && f.text) || "", ziel: (f && f.ziel) || null };
+    });
+    // Best-effort : noter ce qu'on a vu ne doit JAMAIS casser l'écran de la
+    // direction (même doctrine que les cloches après écriture).
+    Promise.resolve(koFakten({ fakten, tag: faktenTag }))
+      .catch((e) => console.warn("[koordination] K23.7 faktenGesehen", e));
+    // `digest.fakten` n'est pas une dépendance : la CLEF le résume, et l'objet
+    // est neuf à chaque rendu — il relancerait l'effet sans fin.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [faktenSchluessel, faktenTag, koFakten]);
   // ============================================================
   //  01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS DE LA GESCHÄFTSFÜHRUNG.
   //

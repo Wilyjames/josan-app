@@ -74,6 +74,10 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   darfAnlageNachreichen, anlageFehler, berichtAnlageNachgereichtNotifs, berichtText,
   // 27.10.2026 · R3.3 — les états finaux d une Aufgabe (Inhaber-Entscheid).
   istEndzustand, aufgabeWiedergeoeffnetNotifs, wiederoeffnenNr,
+  // 30.10.2026 · QCM K23.7 — la répétition d un fait de la file, et la tâche
+  // qui naît à la place d une énième alarme. La porte ne recopie pas le
+  // seuil : elle lit la règle.
+  istWiederkehrend, wiederkehrTage, wiederkehrAufgabe, WIEDERKEHR_REF_TABELLE,
 } from "./logic.js";
 // ------------------------------------------------------------
 //  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
@@ -166,9 +170,16 @@ const uid = () =>
 // celui-ci porte celles qui ne ferment rien. Les mêler aurait fait
 // disparaître de la file un fait simplement repoussé — « un refus répété
 // n'efface pas une obligation active », et un report encore moins.
-const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [] };
+// 30.10.2026 · QCM K23.7 — `faktenVerlauf` : par fait de la file, les JOURS où
+// il a été vu. C'est la seule mémoire que la répétition demande, et elle est
+// bornée (la fenêtre fait quatre semaines, et un signalement remet le compteur
+// à zéro). Elle entre dans `LEER` pour que les magasins d'avant aujourd'hui la
+// lisent comme une liste vide, et non comme `undefined`.
+const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [],
+  faktenVerlauf: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}),
-  entscheidungAufschuebe: (s && s.entscheidungAufschuebe) || [] });
+  entscheidungAufschuebe: (s && s.entscheidungAufschuebe) || [],
+  faktenVerlauf: (s && Array.isArray(s.faktenVerlauf)) ? s.faktenVerlauf : [] });
 const jetzt = () => new Date().toISOString();
 
 // ------------------------------------------------------------
@@ -901,6 +912,71 @@ const kv = {
   },
 
   // ---------- ZIELE ----------
+  // ------------------------------------------------------------
+  //  30.10.2026 · QCM K23.7 — LA PORTE QUI SE SOUVIENT, ET CE QU'ELLE FAIT
+  //  AU TROISIÈME JOUR.
+  //
+  //  L'écran du Morgen-Digest dit CE QU'IL MONTRE (les faits mesurés de la
+  //  file, avec leur identifiant) et le JOUR où il le montre. Cette porte :
+  //   · ajoute le jour au journal du fait, UNE fois par jour (un second
+  //     passage le même matin n'est pas une seconde occurrence) ;
+  //   · au troisième jour distinct dans la fenêtre, pose UNE Aufgabe pour le
+  //     Teamleiter — « organisatorisches Problem klären » ;
+  //   · puis REMET LE COMPTEUR DE CE FAIT À ZÉRO. Sans cela, la condition
+  //     resterait vraie pendant des semaines et la tâche renaîtrait le
+  //     lendemain de sa clôture : la répétition suivante doit se reconstituer
+  //     par trois jours NEUFS. Les signalements restent datés (`gemeldet`),
+  //     pour qu'on puisse lire combien de fois ce point est remonté.
+  //
+  //  ELLE N'ÉCRIT RIEN SANS FAIT MESURÉ : une liste vide ne touche pas le
+  //  journal, et un écran qui n'a pas lu la file n'appelle pas cette porte.
+  // ------------------------------------------------------------
+  async faktenGesehen({ fakten = [], tag = null } = {}) {
+    const heute = clean(tag) || isoDay(new Date());
+    const gesehen = (Array.isArray(fakten) ? fakten : [])
+      .map((f) => ({ faktId: clean(f && f.id), text: clean(f && f.text),
+        ziel: clean(f && f.ziel) || null }))
+      .filter((f) => f.faktId);
+    if (!gesehen.length) return { neueAufgaben: [] };
+    const S = norm(await sGet(KOORD_KEY, null));
+    const verlauf = [...S.faktenVerlauf];
+    const faellig = [];
+    for (const f of gesehen) {
+      const i = verlauf.findIndex((e) => e && e.faktId === f.faktId);
+      const alt = i >= 0 ? verlauf[i] : { faktId: f.faktId, tage: [], gemeldet: [] };
+      // Le texte le plus RÉCENT du fait l'emporte : une règle qui précise son
+      // libellé ne doit pas laisser la tâche parler d'hier.
+      const tage = wiederkehrTage([...(alt.tage || []), heute]);
+      const eintrag = { ...alt, text: f.text || alt.text || "", ziel: f.ziel || alt.ziel || null, tage };
+      if (istWiederkehrend(tage)) {
+        faellig.push(eintrag);
+        // Compteur remis à zéro, signalement daté.
+        verlauf[i >= 0 ? i : verlauf.length] = { ...eintrag, tage: [],
+          gemeldet: [...(alt.gemeldet || []), jetzt()] };
+      } else {
+        verlauf[i >= 0 ? i : verlauf.length] = eintrag;
+      }
+    }
+    await sSet(KOORD_KEY, { ...S, faktenVerlauf: verlauf });
+    // Les tâches passent par la PORTE des tâches — mêmes règles, même trace,
+    // même cloche. Une tâche encore OUVERTE sur le même fait suffit : on
+    // n'en empile pas une seconde.
+    const neueAufgaben = [];
+    for (const e of faellig) {
+      const schonOffen = S.todos.some((t) => t && t.refTabelle === WIEDERKEHR_REF_TABELLE
+        && t.refId === e.faktId && !istEndzustand(t) && t.status !== "erledigt");
+      if (schonOffen) continue;
+      const vorlage = wiederkehrAufgabe(e);
+      if (!vorlage) continue;
+      try { neueAufgaben.push(await kv.todoSpeichern(vorlage)); }
+      catch (err) { console.warn("[koordination] K23.7 Aufgabe", err); }
+    }
+    // `todoSpeichern` rafraîchit déjà quand il a écrit ; le journal des faits
+    // vit dans la MÊME clef, donc l'écran le relit avec.
+    queryClient.invalidateQueries({ queryKey: ["koordination"] });
+    return { neueAufgaben };
+  },
+
   async zielSpeichern(z) {
     const fehler = zielFehler(z);
     if (fehler) throw new Error(fehler);
@@ -1959,6 +2035,9 @@ const _koordinationRepositoryRoh = {
   // le droit `berichte_lesen` aux rapports remontés.
   async uebersicht(a) { return kv.uebersicht(a); },
   async todoSpeichern(a) { return kv.todoSpeichern(a); },
+  // 30.10.2026 · QCM K23.7 — ce que le digest a VU, et la tâche qui naît de
+  // la répétition.
+  async faktenGesehen(a) { return kv.faktenGesehen(a); },
   async todoStatus(a) { return kv.todoStatus(a); },
   async todoOrganisation(a) { return kv.todoOrganisation(a); },
   async todoOrganisationAkzeptieren(a) { return kv.todoOrganisationAkzeptieren(a); },

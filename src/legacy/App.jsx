@@ -6124,7 +6124,7 @@ function Dispo(props){
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           toast={props.toast} onGoto={go}/>}
         {view==="todos"&&<TodoEcke drole={drole} kontoId={emLow(props.account?.email)||null} toast={props.toast}
-          week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter}/>}
+          week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter} data={data}/>}   {/* K23.13b 30.10.2026 : der Bericht nimmt die Kennzahlen seiner Abteilungs-Kachel mit (Plan + Stammdaten) */}
         {/* P5 (§2.6) : Notation & Stellungnahme — note objective (bestätigt-Quote +
             Pünktlichkeit) & manuelle, Verursacher senkt die Note. Nur Dispo/Leitung. */}
         {view==="notation"&&<StellungnahmeBereich toast={props.toast} akteur={drole}

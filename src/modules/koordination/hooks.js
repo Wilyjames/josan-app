@@ -87,6 +87,9 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       entscheidungAufschuebe: q.data === undefined ? null : (daten.entscheidungAufschuebe || []),
       refresh,
       todoSpeichern: aktion((a) => koordinationRepository.todoSpeichern(a)),
+      // 30.10.2026 · QCM K23.7 — l'écran du Morgen-Digest note ce qu'il a VU ;
+      // au troisième jour, la porte pose la tâche au Teamleiter.
+      faktenGesehen: aktion((a) => koordinationRepository.faktenGesehen(a)),
       // 07.10.2026 · Q5 — LE FIL D UN FAIT DELEGUE. Ordre de Wilfrid : « il
       // doit pouvoir avoir un chat avec le gerant du profil concerné ». La
       // porte est ici, chez l integrateur, comme les trois autres : l ecran

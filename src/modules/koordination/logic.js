@@ -204,6 +204,88 @@ export function todoFehler(t, bisher = null) {
   return null;
 }
 
+// ============================================================
+//  30.10.2026 · QCM K23.7 (Entscheid des Inhabers : « Même fait 3 fois en
+//  4 semaines → une tâche au chef d'équipe "problème d'organisation à
+//  régler" »).
+//
+//  CE QUI ETAIT MESURE (Cockpit-Test K3, Kapitel 23, FRAGE) : « ein
+//  wiederkehrender Punkt wird als organisatorisches Problem erkennbar ». Le
+//  digest et le radar ne connaissaient AUCUNE répétition : ils rendent la
+//  file du jour, et le même fait — la même Schicht non confirmée, le même
+//  Tankbeleg manquant — revenait chaque matin sous la même forme. Trois
+//  semaines de rappels identiques disent qu'il y a un problème
+//  d'ORGANISATION ; le logiciel ne disait que « encore une alarme ».
+//
+//  CE QUI COMPTE EST UN JOUR, PAS UNE OUVERTURE D'ÉCRAN. « Trois fois »
+//  compte trois JOURS distincts où le fait était là : sans cela, trois clics
+//  du même matin feraient un problème d'organisation, et la règle se
+//  déclencherait pour une habitude de navigation.
+//
+//  L'IDENTIFIANT EST CELUI DE LA FILE (`e.id`), le même dans les trois vues
+//  (`faktenIds`, sichten.js) : « le même fait » veut dire LE MÊME, pas « de
+//  la même sorte » — cinq Baustellen sans LN sont cinq problèmes, pas un
+//  problème répété cinq fois.
+// ============================================================
+/** La table que `refTabelle` nomme pour ces tâches — un seul mot, pour que la
+ *  porte et l'écran cherchent au même endroit. */
+export const WIEDERKEHR_REF_TABELLE = "koordination_wiederkehr";
+
+/** Combien de fois, et dans quelle fenêtre — les deux nombres de l'entscheid,
+ *  nommés une fois pour la porte, l'écran et le banc. */
+export const WIEDERKEHR_MAL = 3;
+export const WIEDERKEHR_TAGE = 28;   // 4 semaines
+
+/** Les jours (ISO) d'un fait qui tombent dans la fenêtre, dédoublés. */
+export function wiederkehrTage(tage, { jetzt = new Date(), fenster = WIEDERKEHR_TAGE } = {}) {
+  const grenze = new Date(jetzt.getTime() - fenster * 24 * 3600 * 1000);
+  const ab = berlinTag(grenze);
+  return [...new Set((Array.isArray(tage) ? tage : [])
+    .map((t) => clean(t)).filter((t) => t && t >= ab))].sort();
+}
+
+/** K23.7 — ce fait est-il WIEDERKEHREND ? Trois jours distincts dans les
+ *  quatre dernières semaines. */
+export function istWiederkehrend(tage, opts = {}) {
+  const mal = opts.mal || WIEDERKEHR_MAL;
+  return wiederkehrTage(tage, opts).length >= mal;
+}
+
+/** K23.7 — les faits du journal qui ont franchi le seuil, avec les jours qui
+ *  le prouvent. L'écran et la porte lisent la MÊME fonction. */
+export function wiederkehrendeFakten(verlauf, opts = {}) {
+  return (Array.isArray(verlauf) ? verlauf : [])
+    .map((e) => ({ ...e, tage: wiederkehrTage(e && e.tage, opts) }))
+    .filter((e) => istWiederkehrend(e.tage, opts))
+    .sort((a, b) => b.tage.length - a.tage.length
+      || String(a.faktId || "").localeCompare(String(b.faktId || "")));
+}
+
+/** K23.7 — CE QUI NAÎT À LA PLACE D'UNE ÉNIÈME ALARME : une Aufgabe pour le
+ *  Teamleiter, qui dit que le problème n'est plus le fait mais sa RÉPÉTITION.
+ *
+ *  `quelle: "auto_vorschlag"` — elle naît d'une mesure, personne ne l'a
+ *  confiée : K23.9 ne lui demande donc pas de Termin (« facultative pour ses
+ *  propres tâches »), et le Teamleiter fixe la date quand il s'en saisit.
+ *  `refTabelle`/`refId` renvoient au FAIT : la porte s'en sert pour ne pas
+ *  poser deux fois la même, et l'écran pour remonter à la source. */
+export function wiederkehrAufgabe(eintrag) {
+  const e = eintrag || {};
+  const faktId = clean(e.faktId);
+  if (!faktId) return null;
+  const was = clean(e.text) || faktId;
+  return {
+    titel: `Organisatorisches Problem klären: ${was}`,
+    beschreibung: `Derselbe Punkt ${(e.tage || []).length}× in ${WIEDERKEHR_TAGE / 7} Wochen`
+      + ` (${(e.tage || []).join(", ")}). Nicht noch eine Erinnerung — die Wiederholung ist das Problem.`,
+    besitzerRolle: "teamleiter",
+    prioritaet: "wichtig",
+    quelle: "auto_vorschlag",
+    refTabelle: WIEDERKEHR_REF_TABELLE,
+    refId: faktId,
+  };
+}
+
 /** La tâche TELLE QU'ELLE SERA, pour les quatre champs dont la règle K23.9
  *  dépend : la charge utile gagne quand elle les NOMME, l'ancien tient
  *  sinon — la règle de conservation de `todoSpeichern`, pas une seconde. */
@@ -1290,6 +1372,69 @@ export function berichtAbsaetze(b) {
 /** Les Kennzahlen d'un rapport, en lignes — `[]` quand il n'en porte pas.
  *  Une clé sans valeur ne devient pas `0` : `wert` reste ce que la source a
  *  écrit, et l'écran décide de son format. */
+// ============================================================
+//  30.10.2026 · QCM K23.13b (Entscheid des Inhabers : « Les chiffres de la
+//  tuile du service joints automatiquement, sans saisie »).
+//
+//  CE QUI ETAIT MESURE (Cockpit-Test K3, Kapitel 23, FRAGE) : la description
+//  dit que les Fachbereiche « fassen Informationen UND KENNZAHLEN in
+//  Berichten zusammen ». Le lecteur savait les lire (`berichtKennzahlen`,
+//  juste en dessous), le magasin savait les garder (`berichtSpeichern`,
+//  `kennzahlen: b.kennzahlen || null`), et `kennzahlWert` savait même
+//  distinguer un euro d'une heure. Mais AUCUN écran ne les produisait : le
+//  seul `kennzahlen` de la maison venait de la saisie de démonstration. Un
+//  déclencheur manquant, exactement — une règle juste que rien n'appelle
+//  quand le fait arrive.
+//
+//  ET LA DÉCISION DIT « SANS SAISIE » : les chiffres ne sont pas un champ de
+//  plus à remplir. Ce sont CEUX DE LA TUILE du service — la même mesure que
+//  la GF lit sur son Zahlen-Cockpit, prise à l'instant de l'envoi. Un rapport
+//  ne peut donc plus dire autre chose que la tuile, et c'est tout le propos :
+//  « une carte du Zahlen-Cockpit n'est jamais recopiée sous un autre titre ».
+//
+//  CE QUI N'EST PAS MESURÉ N'ENTRE PAS. La table ci-dessous nomme les clés de
+//  chaque tuile ; `kachelKennzahlen` ne garde que celles dont l'écran a
+//  vraiment lu la valeur. Une clé absente reste ABSENTE — jamais un zéro, qui
+//  se lirait comme une mesure (c'est le tort K23.16, nommé par le même
+//  chapitre du Cockpit-Test).
+// ============================================================
+/** Les clés que porte la tuile de chaque Abteilung, dans l'ordre où elle les
+ *  montre : le chiffre principal d'abord, puis ses métriques. Ce sont les
+ *  clés que `abteilungsKacheln` lit dans son monde `d` — une seule table de
+ *  noms, sinon le rapport et la tuile compteraient deux choses. */
+export const KACHEL_KENNZAHLEN = Object.freeze({
+  einsatzleiter: Object.freeze(["schichten", "unbestaetigt", "stellungnahmen"]),
+  kraftstoff: Object.freeze(["betrag", "offen", "belegeFehlen"]),
+  fuhrpark: Object.freeze(["kfzKosten", "fahrzeuge", "tuevFaellig"]),
+  verwaltung: Object.freeze(["kosten", "nichtPlanbar", "dokLaeuftAb"]),
+  lohn: Object.freeze(["summe", "mitarbeiter", "stunden"]),
+  lnb: Object.freeze(["offen", "gesamt", "abgelehnt"]),
+  material: Object.freeze(["positionen", "radar", "nachbestellen"]),
+  statistiker: Object.freeze(["gewinn", "plus", "minus", "ohneErloes"]),
+});
+
+/** K23.13b — les Kennzahlen d'un Bericht, prises de la tuile de l'Abteilung.
+ *  `gemessen` ne contient QUE ce que l'écran a lu ; tout le reste est absent.
+ *  Rend `null` quand rien n'a été mesuré : `berichtSpeichern` écrit alors
+ *  `null`, et le lecteur n'affiche aucune section — il ne montre pas une
+ *  liste vide, qui se lirait « aucune Kennzahl » au lieu de « pas mesuré ».
+ *  Une Abteilung sans tuile (chefin, teamleiter) n'en a pas non plus. */
+export function kachelKennzahlen(abteilung, gemessen = {}) {
+  const schluessel = KACHEL_KENNZAHLEN[clean(abteilung)];
+  if (!schluessel) return null;
+  const g = gemessen && typeof gemessen === "object" ? gemessen : {};
+  const out = {};
+  for (const k of schluessel) {
+    const v = g[k];
+    // Ni `undefined` (pas lu), ni `null` (lu et vide : la tuile ne sait pas
+    // l'afficher non plus), ni NaN (un calcul qui a raté n'est pas un
+    // chiffre). `0` ENTRE : c'est une mesure, et « 0 mesuré » est un fait.
+    if (typeof v !== "number" || !Number.isFinite(v)) continue;
+    out[k] = v;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 export function berichtKennzahlen(b) {
   const x = b || {};
   const k = x.kennzahlen;

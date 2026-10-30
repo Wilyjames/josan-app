@@ -74,6 +74,9 @@ export {
   leserBreiteKlemmen, leserBreiteLesen, leserBreiteSchreiben,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,
   fristPflichtFuerAuftrag,
+  // 30.10.2026 · QCM K23.13b — les Kennzahlen d'un Bericht viennent de la
+  // tuile de l'Abteilung, sans saisie.
+  KACHEL_KENNZAHLEN, kachelKennzahlen,
   eskalationen, periodenKey, periodenLabel,
   // 05.09.2026 · S74 — l'alarme qui nomme son objet, et l'escalade des
   // Aufgaben restées sans la moindre réponse.
