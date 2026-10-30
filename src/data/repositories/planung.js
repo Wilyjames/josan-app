@@ -1463,36 +1463,58 @@ function rejeuOffenSchreiben(o) {
 }
 let _rejeuOffenSpeicher = null;   // si le disque refuse, la liste vit au moins dans cette page
 function rejeuOffenAktuell() { const o = rejeuOffenLesen(); return Object.keys(o).length || !_rejeuOffenSpeicher ? o : _rejeuOffenSpeicher; }
+// K1-OFFLINE (ROT 6525285606) · R24/A10⑧ « RIEN NE PART SOUS LE MAUVAIS
+// COMPTE », comme la file (storage.js, `kontoJetzt`) : chaque semaine retenue
+// porte le compte connecté à l'instant où elle a été retenue (même source,
+// `kontoAktuell`). Seules celles du compte connecté sont montrées et
+// renvoyées ; celles d'un autre compte (ou de quelqu'un, quand personne
+// n'est connecté) restent sur l'appareil, ni envoyées ni jetées, et
+// reviennent quand ce compte revient. Sans compte connu (mode local, page
+// d'avant), l'entrée n'est pas marquée et se comporte comme avant.
+// Rangement : `<konto>|<tag>` (sans compte : `<tag>`), pour qu'une semaine
+// d'un autre compte n'écrase jamais celle-ci, ni l'inverse.
+import { kontoAktuell } from "../../lib/storage.js";
+function rejeuFach(tag, konto) { return konto ? konto + "|" + tag : tag; }
+function rejeuMeins(e) { return !!e && (!e.konto || e.konto === kontoAktuell()); }
+/** Les entrées du compte connecté : `[{ fach, tag, e }]`. */
+function rejeuMeine() {
+  const o = rejeuOffenAktuell();
+  return Object.keys(o).filter((f) => rejeuMeins(o[f])).map((f) => ({ fach: f, tag: o[f].tag || f, e: o[f] }));
+}
 function rejeuOffenMerken(tag, json, e) {
   const g = rejeuGrund(e);
-  rejeuOffenSchreiben({ ...rejeuOffenAktuell(), [tag]: { json, grund: g.grund, text: g.text, erneut: g.erneut, am: new Date().toISOString() } });
+  const konto = kontoAktuell();
+  const n = { ...rejeuOffenAktuell() };
+  if (konto && n[tag] && !n[tag].konto) delete n[tag];   // l'entrée sans marque de cette semaine devient celle de ce compte
+  n[rejeuFach(tag, konto)] = { tag, konto: konto || null, json, grund: g.grund, text: g.text, erneut: g.erneut, am: new Date().toISOString() };
+  rejeuOffenSchreiben(n);
 }
 function rejeuOffenErledigt(tag) {
   const o = rejeuOffenAktuell();
-  if (!o[tag]) return;
-  const n = { ...o }; delete n[tag]; rejeuOffenSchreiben(n);
+  const weg = rejeuMeine().filter((x) => x.tag === tag).map((x) => x.fach);   // jamais l'entrée d'un autre compte
+  if (!weg.length) return;
+  const n = { ...o }; for (const f of weg) delete n[f]; rejeuOffenSchreiben(n);
 }
-/** Les semaines rejouées que les tables n'ont PAS prises : `{ tag, grund, text, erneut, am }`. */
+/** Les semaines rejouées que les tables n'ont PAS prises, du compte connecté : `{ tag, grund, text, erneut, am }`. */
 export function planRejeuOffen() {
-  const o = rejeuOffenAktuell();
-  return Object.keys(o).map((tag) => ({ tag, grund: o[tag].grund, text: o[tag].text, erneut: o[tag].erneut !== false, am: o[tag].am || null }));
+  return rejeuMeine().map(({ tag, e }) => ({ tag, grund: e.grund, text: e.text, erneut: e.erneut !== false, am: e.am || null }));
 }
 export function aufPlanRejeuOffen(f) { if (typeof f !== "function") return () => {}; _rejeuOffenHoerer.add(f); return () => { _rejeuOffenHoerer.delete(f); }; }
 /** « Erneut versuchen » : chaque semaine retenue repart par le même chemin.
  *  `nurNetz` : seulement celles qu'une coupure a retenues (retour du réseau).
  *  Rend le nombre de semaines passées. */
 export async function planRejeuErneut({ nurNetz = false } = {}) {
-  const o = rejeuOffenAktuell();
   let durch = 0;
-  for (const tag of Object.keys(o)) {
-    const e = o[tag];
-    if (!e || e.erneut === false || (nurNetz && e.grund !== "netz")) continue;
+  for (const { fach, tag } of rejeuMeine()) {
+    const e = rejeuOffenAktuell()[fach];   // relu à chaque tour : une attente plus haut a pu changer le compte connecté
+    if (!rejeuMeins(e) || e.erneut === false || (nurNetz && e.grund !== "netz")) continue;
     // La semaine retenue ne repart que si la copie KV la porte encore : une
     // écriture plus récente (d'ici ou d'ailleurs) ne se fait pas écraser par
     // une fassung périmée — elle est dite « überholt » (Befund 5).
     let jetzt = null, meine = null;
     try { jetzt = await sGet("plan:week:" + tag, null); meine = JSON.parse(e.json); } catch { /* illisible : on retente tel quel */ }
     if (jetzt && meine && !gleichwertig(ohneStand(unpackWeek(jetzt)), ohneStand(unpackWeek(meine)))) { rejeuOffenMerken(tag, e.json, { code: "ueberholt" }); continue; }
+    if (!rejeuMeins(e)) continue;   // le compte a changé pendant la lecture : rien ne part sous le mauvais compte
     if (await rejeuInDieTabellen("plan:week:" + tag, e.json)) durch++;
   }
   return durch;
