@@ -129,7 +129,7 @@ describe("R3.4 · planFolger : passage retenu par l'appareil", () => {
 
   it("⑥ la coque appelle planFolgenAufGeraet avec wer", () => {
     const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
-    expect(APP).toContain("const b=await planFolgenAufGeraet(data,{ablage:dokumentAblage,von,wer});");
+    expect(APP).toContain("const b=await planFolgenAufGeraet(data,{ablage:dokumentAblage,von,wer,anlass});");   // K4 · DOK-BOOT 30.10.2026 : + anlass
     expect(APP).not.toContain("await planFolgen(data,{ablage:dokumentAblage,von})");
   });
 });

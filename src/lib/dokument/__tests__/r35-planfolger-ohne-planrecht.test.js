@@ -86,7 +86,7 @@ describe("R3.5 · planFolger seulement avec le droit d'écrire le plan", () => {
     const fs = await import("node:fs"); const path = await import("node:path"); const process = (await import("node:process")).default;
     const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(APP).toContain('const wer=session.drole+"|"+(account?.email||"");');
-    expect(APP).toContain("planFolgenAufGeraet(data,{ablage:dokumentAblage,von,wer})");
+    expect(APP).toContain("planFolgenAufGeraet(data,{ablage:dokumentAblage,von,wer,anlass})");   // K4 · DOK-BOOT 30.10.2026 : + anlass
     tabelle();
     const { a, z } = gezaehlt();
     await planFolgenAufGeraet(data, { ablage: a, von: "T", wer: "einsatzleiter|e@x", kopf, lager: lagerNeu() });
