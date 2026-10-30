@@ -36,7 +36,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // visuel » : le calendrier du mois vient À CÔTÉ de « Büro-Tag erfassen », il
 // ne le remplace pas. Les deux écrivent le même `state:buero` par la même
 // porte, et la validation du mois ne change pas d'un octet.
-import BueroKalender from "./BueroKalender.jsx";
+import BueroKalender from "./BueroKalender.jsx"; import { bueroRueckfragen, bueroOhneSatzPruefliste, bueroOhneSatzVerweigern } from "../bueroPlausi.js";   // W1-d (16-H1/H2/H3) : Rückfrage vor dem Speichern, Prüfliste vor DATEV
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js";
@@ -438,9 +438,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const rufRef = useRef(null);
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
-
+  const rueckfrageJa = async (fragen) => !fragen.length || !!(await frage({ titel: tt("Büro-Stunden prüfen"), text: tt("Bitte bestätigen:"), details: fragen.map((f) => f.text).join("\n"), okLabel: tt("Trotzdem speichern") }));   // W1-d (16-H1, 16-H2) : über 10 h, über Mitternacht, schon erfasster Tag, Überlappung — erst nach einem Ja ; die harte Grenze (12 h) hält die Porte
   const speichern = async () => {
-    try {
+    try { if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, maId: form.maId, datum: form.datum, von: form.von, bis: form.bis, stunden: form.stunden }))) return;
       await bueroRepository.eintragen({ ...form, akteur: wer, clientRequestId: ruf() });
       rufRef.current = null;
       setForm({ maId: form.maId, datum: form.datum, von: "", bis: "", stunden: "", notiz: "" });
@@ -524,7 +524,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               let vermerk = null;
               try { vermerk = abschlussVermerk(await abschlussRepository.fuerMonat(monat), baustelle); }
               catch (e) { console.warn("[buero] Abschluss-Vermerk", e); }
-              const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast });   // EXT-06b : Prüfliste DATEV-Personalnummer
+              const csv = bueroCsvDatev(buero, sd, monat, vermerk); const pnrFehler = datevPnrPrueflisteBuero(buero, sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); const ohneSatz = bueroOhneSatzPruefliste(buero, liste, sd, monat); if (ohneSatz.length) return bueroOhneSatzVerweigern(ohneSatz, { frage, oeffne: onZiel, toast });   // W1-d (16-H3) : kein MA fehlt still   // EXT-06b : Prüfliste DATEV-Personalnummer
               const zeilen = csv.trim().split("\n").length - 1;
               if (!zeilen) return toast && toast(tt("Keine validierten Bürostunden in diesem Monat"), "warn");
               const a = document.createElement("a");
@@ -799,7 +799,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                               title={korrGrund.trim() ? "" : tt("Grund ist Pflicht")}
                               onClick={async () => {
                                 try {
-                                  await bueroRepository.bearbeiten({ id: e.id, ...korrForm,
+                                  if (!await rueckfrageJa(bueroRueckfragen({ alt: liste, ohneId: e.id, maId: e.maId, datum: (korrForm.datum && String(korrForm.datum).trim()) || e.datum, von: korrForm.von, bis: korrForm.bis, stunden: korrForm.stunden }))) return; await bueroRepository.bearbeiten({ id: e.id, ...korrForm,
                                     grund: korrGrund, akteur: wer, rolle: drole || null, schreibRechte });
                                   setKorrFuer(null); setKorrGrund("");
                                   toast && toast(tt("Büro-Stunden korrigiert"));
