@@ -106,3 +106,30 @@ describe("07-B-11 · Plan nicht geladen", () => {
     expect(vorschlaegeHtml("einsatzleiter")).toContain(FG_PLAN_NICHT_GELADEN);
   });
 });
+
+// Hinweis K3-PRÜFER-J (6526112462, Mutation M2) : B-10 auch am Schirm — `fahrtAusVorschlag`
+// VERBATIM aus FahrgemeinschaftBereich.jsx, der zweite Einsteigen-Aufruf wirft.
+describe("07-B-10 · am Schirm", () => {
+  it("fahrtAusVorschlag : Teil-Erfolg als Warnung mit allen Namen, kein Erfolgs-Toast", async () => {
+    const { readFileSync } = await import("node:fs");
+    const SRC = readFileSync(new URL("../../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx", import.meta.url), "utf8");
+    const a = SRC.indexOf("const fahrtAusVorschlag = async (v) => {");
+    const b = SRC.indexOf("const maName =", a);
+    expect(a).toBeGreaterThan(-1);
+    const body = SRC.slice(a + "const fahrtAusVorschlag = ".length, b).trim().replace(/;$/, "");
+    const toasts = []; let n = 0;
+    const deps = {
+      fahrgemeinschaftRepository: {
+        anlegen: async () => ({ id: "f1", plaetze: 4 }),
+        einsteigen: async () => { n++; if (n === 2) throw new Error("Monat abgeschlossen"); },
+      },
+      toast: (m, art) => toasts.push({ m, art }), tt: (s) => s, sitzplaetze: () => 4, fahrzeuge: [], fpk: {}, recht: {},
+      akteur: "x", mitfahrerEinsetzen, teilErfolgSatz,
+    };
+    const k = Object.keys(deps);
+    const fn = new Function(...k, `"use strict"; return (${body});`)(...k.map((x) => deps[x]));
+    await fn({ datum: DATUM, baustellen: ["BS-1"], uhrzeit: "06:00", fahrerKandidaten: [{ maId: "a", name: "A", art: "privat" }],
+      mitglieder: [{ maId: "a", name: "A" }, { maId: "b", name: "B" }, { maId: "c", name: "C" }, { maId: "d", name: "D" }] });
+    expect(toasts).toEqual([{ m: "Fahrt angelegt, aber nicht vollständig besetzt: eingestiegen B · nicht eingestiegen C — Monat abgeschlossen · noch offen D", art: "warn" }]);
+  });
+});
