@@ -39,7 +39,7 @@ const G = {
   schreibrechte: (s) => ({ ...s, schreibrechte: { plan: ["einsatzleiter", "teamleiter"] } }),
   dispoPin: (s) => ({ ...s, dispoPin: "0000" }),
   loehne: (s) => ({ ...s, loehne: { "anna-a": 99 } }),
-  baustellenAdr: (s) => ({ ...s, baustellenAdr: { ...s.baustellenAdr, "Baustelle B": "Weg 2, 67346 Speyer" } }),   // K1 30.10.2026 (20261031146100)
+  baustellenAdr: (s) => ({ ...s, baustellenAdr: { ...s.baustellenAdr, "Baustelle A": "Weg 9, 67346 Speyer" } }),   // K1 30.10.2026 (20261031146100)
   zurueck: (s) => s,
 };
 //  r35 (28.10.2026, Inhaber, Option A) : schreiben.stammdaten_import (master, chefin, teamleiter)

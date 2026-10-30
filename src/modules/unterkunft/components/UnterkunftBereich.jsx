@@ -298,10 +298,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <button className={seg === "uebersicht" ? "on" : ""} data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
         <button className={seg === "haeuser" ? "on" : ""} data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
         <button className={seg === "zuordnungen" ? "on" : ""} data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
-        <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
-        {/* K1 30.10 (Inhaber 22:55) : « navigation Kalenderwoche par Kalenderwoche » et « mettre les adresses des Baustellen » depuis le module. */}
-        <button className={seg === "woche" ? "on" : ""} data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>📅 {tt("Woche")}</button>
-        <button className={seg === "adressen" ? "on" : ""} data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>📍 {tt("Baustellen-Adressen")}</button>
+        <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button> <button className={seg === "woche" ? "on" : ""} data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>📅 {tt("Woche")}</button> <button className={seg === "adressen" ? "on" : ""} data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>📍 {tt("Baustellen-Adressen")}</button>{/* K1 30.10 (Inhaber 22:55) : KW für KW + Baustellen-Adressen aus dem Modul ; 1:1 (sim5-a15 ⑤) */}
       </div>
 
       {lese.zustand === "fehler" && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Die Unterkünfte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />}{alleGeladen && (lese.veraltet || !!lf) && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Nicht alle Unterkunfts-Daten wurden gelesen — angezeigt wird der zuletzt bekannte Stand.")} />}{lese.zustand === "laedt" &&
@@ -353,19 +350,13 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           /* 04.09.2026, ronde ABC : la vue « beendete » et sa réouverture
              lisent la même matrice que les deux autres écrans. */
           regeln={regeln} toast={toast} akteur={akteur} drole={drole} />}
-      {alleGeladen && seg === "woche" &&
-        <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks}
-          mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}
-      {seg === "adressen" &&
-        <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten}
-          drole={drole} toast={toast} />}
       {alleGeladen && seg === "vertraege" &&
         <UnterkunftVertraege unterkuenfte={unterkuenfte} vertraege={vertraege}
           zahlungen={zahlungen} regeln={regeln} toast={toast} akteur={akteur}
           /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du
              versé, suppression d'une échéance, réouverture d'un contrat)
              consultent la même matrice que l'écran des maisons. */
-          drole={drole} />}
+          drole={drole} />} {alleGeladen && seg === "woche" && <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{seg === "adressen" && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}
     </div>
   );
 }
