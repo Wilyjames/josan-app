@@ -36,7 +36,7 @@ vi.mock("../../supabase.js", () => ({
   supabase: null, IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {},
 }));
 // Die zwei Wege, die das Gerät nicht hat : der KV (app_state) und die Tür der Tabelle — beide gehen an PGlite.
-const H = vi.hoisted(() => ({ db: null, wer: "lohn", U: null, verlauf: [] }));
+const H = vi.hoisted(() => ({ db: null, wer: "lohn", U: null, verlauf: [], abgewiesen: 0 }));
 vi.mock("../../lib/verlauf.js", async (orig) => ({ ...(await orig()), logEreignis: async (e) => { H.verlauf.push(e); return e; } }));
 async function als(wer, fn) {
   await H.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: H.U[wer], role: "authenticated" })]);
@@ -66,7 +66,7 @@ vi.mock("../../data/repositories/stammdatenTabellen.js", async (orig) => {
       try { return await als(H.wer, async () => (await H.db.query("select public.lohnsatz_schreiben($1::jsonb) r", [JSON.stringify(liste)])).rows[0].r); }
       catch (err) {
         const e = new Error("lohnsatz_schreiben: " + err.message);
-        if (err.code === "40001" || /satz_geaendert/.test(err.message || "")) { e.code = "satz_geaendert"; e.ref = err.detail || null; }
+        if (err.code === "40001" || /satz_geaendert/.test(err.message || "")) { e.code = "satz_geaendert"; e.ref = err.detail || null; H.abgewiesen++; }
         else if (err.code === "42501") e.code = "kein_recht";
         throw e;
       }
@@ -121,17 +121,20 @@ describe("K3-STUNDENLOHN · individueller Stundenlohn unter read_from.lohn = tab
       "die Sammelschreibung steht im Verlauf").toEqual([["lohn", "state:lohnsaetze", true]]);
     L.lohnsaetzeVergessen();
     expect((await L.stammdatenLesen()).loehne[ANNA].std, "nach dem Neuladen").toBe(23.75);
-    // und die nächste Eingabe geht ohne Umweg durch
+    // und die nächsten Eingaben gehen ohne Umweg durch : kein satz_geaendert mehr, das Nachziehen verdeckt nichts (K4-PRÜFER-KL 6523117215 ③)
+    H.abgewiesen = 0;
     expect(await fehlerVon(eintragen("lohn", 24))).toBeNull();
-    expect([await kvStd(), await tabelle()]).toEqual([24, 24]);
+    expect(await fehlerVon(eintragen("lohn", 24.5))).toBeNull();
+    expect([await kvStd(), await tabelle()]).toEqual([24.5, 24.5]);
+    expect(H.abgewiesen, "Speicherungen nach dem Nachziehen ohne 409").toBe(0);
   });
 
   it("③ eine echte Kollision bleibt abgewiesen : der KV hat sich seit dem Lesen bewegt", async () => {
     H.wer = "lohn"; setVerlaufAkteur({ drole: "lohn", name: "Test lohn" });
     L.lohnsaetzeVergessen();
-    const sd = await L.stammdatenLesen();   // die Seite liest 24
+    const sd = await L.stammdatenLesen();   // die Seite liest 24,5
     // ein anderer Lohnmanager setzt 26 (KV und Tabelle, der normale Weg)
-    await H.db.query("select public.lohnsatz_schreiben($1::jsonb)", [JSON.stringify([{ ref: ANNA, art: "grundlohn", funktion: null, satz: 26, alt: 24 }])]).catch(() => {});
+    await H.db.query("select public.lohnsatz_schreiben($1::jsonb)", [JSON.stringify([{ ref: ANNA, art: "grundlohn", funktion: null, satz: 26, alt: 24.5 }])]).catch(() => {});
     await setzen(H.db, KEY, { ...(await lesen(H.db, KEY)).value, loehne: { ...(await lesen(H.db, KEY)).value.loehne, [ANNA]: { std: 26 } } });
     await H.db.query("update public.lohn_stundensaetze set satz = 26 where source_key = $1", [quelle]);
     const neu = { ...sd, loehne: { ...sd.loehne, [ANNA]: { std: 30 } } };
