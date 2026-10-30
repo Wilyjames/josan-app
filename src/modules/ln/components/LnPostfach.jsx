@@ -89,7 +89,7 @@ import {
   deckung, kwSchliessbar, kwVonIso, kwSpanneVonTag,
   ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN, quelleStandWort,
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
-  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, vonMitarbeiter, mitarbeiterAuswahl, baustellenAuswahl,
+  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, baustellenAuswahl,
 } from "../postfach.js";
 import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js";
 import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js";
@@ -1267,10 +1267,15 @@ function standFarbe(stand) {
 //  les ancres relevées au-dessus gardent leurs lignes (Gate Sweep).
 // ============================================================
 function MaEingangFilter({ dossiers, wert, setWert, eingebettet }) {
-  const ma = (Array.isArray(dossiers) ? dossiers : []).filter(vonMitarbeiter);
+  const ma = useMemo(() => (Array.isArray(dossiers) ? dossiers : []).filter(vonMitarbeiter), [dossiers]);
+  const personen = useMemo(() => mitarbeiterAuswahl(ma), [ma]);
+  const baustellen = useMemo(() => baustellenAuswahl(ma), [ma]);
+  // Chaque statut dit SON nombre : un « 0 » se lit comme zéro mesuré, et une
+  // option sans résultat reste à sa place, grisée (S38), au lieu de répondre
+  // « aucun » à une question que les données ne peuvent pas porter.
+  const anzahl = useMemo(() => Object.fromEntries(MA_STATUS.map((s) => [s, ma.filter((d) => maStatusTrifft(d, s)).length])), [ma]);
   const setze = (feld) => (e) => setWert({ ...wert, [feld]: feld === "nurMa" ? e.target.checked : e.target.value });
   const zu = !wert.nurMa;
-  const grund = zu ? tt("Erst „Von Mitarbeitern eingegangen“ ankreuzen") : undefined;
   return (
     <>
       <label className="lnp-nur" data-anker="ln-postfach.filter-ma">
@@ -1278,22 +1283,25 @@ function MaEingangFilter({ dossiers, wert, setWert, eingebettet }) {
           aria-label={tt("Von Mitarbeitern eingegangen")} />
         <span>{tt("Von Mitarbeitern eingegangen")} ({ma.length})</span>
       </label>
-      <JosanWahl className="inp" value={wert.status} aria-label={tt("Status")} disabled={zu} title={grund}
+      <JosanWahl className="inp" value={wert.status} aria-label={tt("Status")} disabled={zu}
         data-anker="ln-postfach.filter-ma-status" onChange={setze("status")}>
         <option value="">{tt("Jeder Status")}</option>
-        {MA_STATUS.map((s) => <option key={s} value={s}>{tt(MA_STATUS_TEXT[s])}</option>)}
+        {MA_STATUS.map((s) => <option key={s} value={s} disabled={!anzahl[s] && wert.status !== s}>{tt(MA_STATUS_TEXT[s])} ({anzahl[s]})</option>)}
       </JosanWahl>
-      <JosanWahl className="inp" value={wert.person} aria-label={tt("Mitarbeiter")} disabled={zu} title={grund}
+      <JosanWahl className="inp" value={wert.person} aria-label={tt("Mitarbeiter")} disabled={zu}
         data-anker="ln-postfach.filter-ma-person" onChange={setze("person")}>
         <option value="">{tt("Alle Mitarbeiter")}</option>
-        {mitarbeiterAuswahl(ma).map((n) => <option key={n} value={n}>{n}</option>)}
+        {personen.map((n) => <option key={n} value={n}>{n}</option>)}
       </JosanWahl>
       <JosanWahl className="inp" value={wert.baustelle} aria-label={tt("Baustelle")} disabled={zu || eingebettet}
-        title={eingebettet ? tt("Dieses Postfach zeigt bereits eine Baustelle") : grund}
         data-anker="ln-postfach.filter-ma-baustelle" onChange={setze("baustelle")}>
         <option value="">{tt("Alle Baustellen")}</option>
-        {baustellenAuswahl(ma).map((b) => <option key={b.key} value={b.key}>{b.titel}</option>)}
+        {baustellen.map((b) => <option key={b.key} value={b.key}>{b.titel}</option>)}
       </JosanWahl>
+      <p className="lnp-hinweis" data-anker="ln-postfach.filter-ma-hinweis">
+        {zu ? tt(MA_HINWEIS_ZU) : tt(MA_HINWEIS_SIGNIERT)}
+        {eingebettet ? ` ${tt("Die Baustelle ist durch dieses Postfach schon gewählt.")}` : ""}
+      </p>
     </>
   );
 }

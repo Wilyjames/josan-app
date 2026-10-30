@@ -21,7 +21,7 @@ import { lnKey } from "../logic.js";
 import { postfachRechnen } from "../postfachLage.js";
 import {
   filtern, vonMitarbeiter, maStatusTrifft, MA_STATUS, mitarbeiterAuswahl, baustellenAuswahl,
-  EINGANG_MITARBEITER,
+  EINGANG_MITARBEITER, MA_HINWEIS_SIGNIERT,
 } from "../postfach.js";
 
 const TAG = "28.09-04.10.26";
@@ -37,14 +37,18 @@ function block(titel, anr) {
   return b;
 }
 const WOCHE = { tag: TAG, monday: MONTAG, blocks: [block("P-Baustelle Nord", "A-N1"), block("P-Baustelle Sued", "A-S1")] };
-const rec = (o) => ({ fileId: "f-" + o.wer + o.st, fname: "LN.pdf", ts: "2026-10-28T10:00:00.000Z", ...o });
+// LA FORME RÉELLE de `upLn` (MaPlan, App.jsx) : `von`/`bis`/`tage`, PAS de
+// `zeitraum` — la période vient alors du plan (postfachAdapter.js), le chemin
+// que le staging prend vraiment (Auflage c du K4-Prüfer, #43 6522521525).
+const upLn = (o) => ({ fileId: "f-" + o.wer + o.st, fname: "LN.pdf", ts: "2026-10-28T10:00:00.000Z",
+  quelle: "mitarbeiter", baustelle: "", anr: "", ...o });
 
 // Quatre remises : trois de Mitarbeitern (reçue, acceptée, renvoyée), une du Sakra.
 const LN_STATE = {
-  [lnKey(TAG, 0, 1)]: rec({ st: "hochgeladen", quelle: "mitarbeiter", wer: "P-Mitarbeiter A", zeitraum: { von: "2026-09-29", bis: "2026-09-29" } }),
-  [lnKey(TAG, 0, 3)]: rec({ st: "geprueft", quelle: "mitarbeiter", wer: "P-Mitarbeiter B", zeitraum: { von: "2026-10-01", bis: "2026-10-01" } }),
-  [lnKey(TAG, 1, 1)]: rec({ st: "abgelehnt", quelle: "mitarbeiter", wer: "P-Mitarbeiter A", motiv: "unleserlich", zeitraum: { von: "2026-09-29", bis: "2026-09-29" } }),
-  [lnKey(TAG, 1, 3)]: rec({ st: "hochgeladen", quelle: "sakra", wer: "P-Sakra C", zeitraum: { von: "2026-10-01", bis: "2026-10-01" } }),
+  [lnKey(TAG, 0, 1)]: upLn({ st: "hochgeladen", wer: "P-Mitarbeiter A", von: "2026-09-29", bis: "2026-09-29", tage: [1] }),
+  [lnKey(TAG, 0, 3)]: upLn({ st: "geprueft", wer: "P-Mitarbeiter B", von: "2026-10-01", bis: "2026-10-01", tage: [3] }),
+  [lnKey(TAG, 1, 1)]: upLn({ st: "abgelehnt", wer: "P-Mitarbeiter A", motiv: "unleserlich", von: "2026-09-29", bis: "2026-09-29", tage: [1] }),
+  [lnKey(TAG, 1, 3)]: upLn({ st: "hochgeladen", quelle: "sakra", wer: "P-Sakra C", von: "2026-10-01", bis: "2026-10-01", tage: [3] }),
 };
 const dossiers = () => postfachRechnen({ dokumente: [], lnState: LN_STATE, weeks: [WOCHE] }).lesung.dossiers;
 const wer = (liste) => liste.map((d) => `${d.eingang.von}|${d.kontrolle.stand}`).sort();
@@ -92,6 +96,30 @@ describe("K3-LN-FILTER — les LN reçus des Mitarbeitern se filtrent", () => {
       .toEqual(["P-Mitarbeiter A|offen"]);
     expect(wer(filtern(alle, { eingang: EINGANG_MITARBEITER, von: "2026-10-01", bis: "2026-10-04" })))
       .toEqual(["P-Mitarbeiter B|klassisch_geprueft"]);
+  });
+
+  it("le bouton « digital erfasst » du MaPlan écrit `quelle: mitarbeiter` ; un rec ancien sans quelle reste dehors", () => {
+    const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    expect(APP).toContain('{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}');
+    expect(APP.split("\n").length).toBe(22521);   // 22520 lignes + la fin de fichier : zeilenneutral
+    const welt = (r) => postfachRechnen({ dokumente: [], lnState: { [lnKey(TAG, 0, 1)]: r }, weeks: [WOCHE] }).lesung.dossiers;
+    const neu = welt({ st: "digital", wer: "P-Mitarbeiter D", quelle: "mitarbeiter", ts: "2026-10-28T11:00:00.000Z" });
+    expect(wer(filtern(neu, { eingang: EINGANG_MITARBEITER, maStatus: "eingegangen" }))).toEqual(["P-Mitarbeiter D|offen"]);
+    const alt = welt({ st: "digital", wer: "P-Mitarbeiter D", ts: "2026-10-28T11:00:00.000Z" });   // v1 : sans quelle = Sakra (quelleVon)
+    expect(filtern(alt, { eingang: EINGANG_MITARBEITER })).toEqual([]);
+  });
+
+  it("un LN signé DANS l'app n'a pas d'arrivée : il n'est pas un Mitarbeiter-Eingang, et l'écran le DIT", () => {
+    // forme du dossier d'un document signé : `eingang: null` (objekt.js), signature portée
+    const signiert = { herkunft: "dokument", eingang: null, kontrolle: { stand: "offen" }, nachweise: { digital: true } };
+    expect(vonMitarbeiter(signiert)).toBe(false);
+    expect(filtern([signiert], { eingang: EINGANG_MITARBEITER, maStatus: "signiert" })).toEqual([]);
+    expect(MA_HINWEIS_SIGNIERT).toContain("In der App unterschriebene LN haben keinen Mitarbeiter-Eingang");
+    const JSX = fs.readFileSync(path.resolve(process.cwd(), "src/modules/ln/components/LnPostfach.jsx"), "utf8");
+    expect(JSX).toContain('data-anker="ln-postfach.filter-ma-hinweis"');
+    // chaque statut montre son nombre, et une option sans résultat est grisée
+    expect(JSX).toContain("{tt(MA_STATUS_TEXT[s])} ({anzahl[s]})");
+    expect(JSX).toContain("disabled={!anzahl[s] && wert.status !== s}");
   });
 
   it("l'écran du Postfach porte le filtre et le passe à `filtern`", () => {

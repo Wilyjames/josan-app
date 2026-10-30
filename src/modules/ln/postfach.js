@@ -1013,6 +1013,13 @@ export const MA_STATUS_TEXT = Object.freeze({
   zurueckgegeben: "Zurückgegeben",
   angenommen: "Angenommen",
 });
+// Ce que le filtre NE PEUT PAS voir, dit à l'écran (pas dans un `title`,
+// invisible au toucher) : un LN signé DANS l'app n'a pas d'arrivée
+// (`eingang: null`, objekt.js — « une naissance n'est pas une réception »),
+// donc aucun Mitarbeiter qui l'aurait remis. « Signiert » ne trouve que les
+// remises de Mitarbeitern qui portent une signature digitale.
+export const MA_HINWEIS_ZU = "Erst „Von Mitarbeitern eingegangen“ ankreuzen, dann wirken Status, Mitarbeiter und Baustelle.";
+export const MA_HINWEIS_SIGNIERT = "„Signiert“ zählt nur Mitarbeiter-Einreichungen mit digitaler Unterschrift. In der App unterschriebene LN haben keinen Mitarbeiter-Eingang: sie stehen unter Träger „Digital“.";
 export const vonMitarbeiter = (d) => !!(d && d.eingang && txt(d.eingang.quelle) === EINGANG_MITARBEITER);
 /** Un statut inconnu ne filtre RIEN : une faute d'appel ne vide pas l'écran. */
 export function maStatusTrifft(d, status) {
