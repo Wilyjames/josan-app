@@ -2540,6 +2540,14 @@
     "20261031110600": [
       "koerper:app_state_ma_sitzung()",
       "koerper:rechte_setzen(p_aenderungen jsonb)"
+    ],
+    "20261031120300": [
+      "funktion:app_state_ma_dokumente_basis(p_alt jsonb, p_neu jsonb, p_id text, p_name text)",
+      "funktion:ln_sakra_fassung_grund(p_alt jsonb, p_dok jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_dokumente(p_alt jsonb, p_neu jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_dokumente_basis(p_alt jsonb, p_neu jsonb, p_id text, p_name text)",
+      "koerper:app_state_ma_sitzung()",
+      "koerper:ln_sakra_fassung_grund(p_alt jsonb, p_dok jsonb, p_id text, p_name text)"
     ]
   }
 }

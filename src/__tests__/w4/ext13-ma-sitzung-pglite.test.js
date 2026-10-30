@@ -73,13 +73,27 @@ describe("EXT-13 · ① ② un appel des rôles, la même réponse", () => {
     const faelle = [["ohne claims", ""], ["service_role", JSON.stringify({ role: "service_role" })],
       ...[KONTEN.master, KONTEN.lohn, KONTEN.ma].map((k) => [k.email, JSON.stringify({ sub: k.id, role: "authenticated" })])];
     const antworten = {};
+    // 30.10.2026 · K3-SAKRA-LN-AENDERN (20261031120300) : la fonction d'avant jugeait aux LIGNES de droits —
+    // une ligne de la rôle mitarbeiter (p. ex. ln.sakra_aendern) éteignait la garde de TOUS les MA ; la
+    // nouvelle juge à la sorte du compte (aktuelle_rollen = {mitarbeiter}), « aucune ligne » en repli. On compare donc : la nouvelle, lignes Mitarbeiter présentes =
+    // l'ancienne, ces lignes retirées (le monde qu'elle connaissait) ; et le trou est montré à part.
+    const ohneMaRechte = async (sql) => {
+      await db.exec("begin");
+      try { await q("delete from public.role_permissions where rolle = 'mitarbeiter'"); return await eins(sql); }
+      finally { await db.exec("rollback"); }
+    };
     for (const [name, c] of faelle) {
       await q("select set_config('request.jwt.claims', $1, false)", [c]);
-      const r = await eins("select public.app_state_ma_sitzung() neu, pg_temp.sitzung_alt() alt");
+      const r = await eins("select public.app_state_ma_sitzung() neu");
+      const a = await ohneMaRechte("select pg_temp.sitzung_alt() alt");
       await q("select set_config('request.jwt.claims', '', false)");
-      expect(r.neu, name).toBe(r.alt);
+      expect(r.neu, name).toBe(a.alt);
       antworten[name] = r.neu;
     }
+    await q("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: KONTEN.ma.id, role: "authenticated" })]);
+    const loch = await eins("select public.app_state_ma_sitzung() neu, pg_temp.sitzung_alt() alt, exists (select 1 from public.role_permissions where rolle = 'mitarbeiter') zeile");
+    await q("select set_config('request.jwt.claims', '', false)");
+    expect(loch, "avec une ligne Mitarbeiter : l'ancienne fonction perdait le MA, la nouvelle le garde").toEqual({ neu: true, alt: false, zeile: true });
     expect(antworten).toMatchObject({ "ohne claims": false, service_role: false, [KONTEN.ma.email]: true, [KONTEN.master.email]: false });
   });
 });
@@ -137,7 +151,9 @@ describe("EXT-13 · ③ ④ la forme de la fonction, la matrice des 16 rôles", 
     const neu = await matrix();
     await db.exec("begin");
     let alt;
-    try { await db.exec(SITZUNG_ALT); alt = await matrix(); } finally { await db.exec("rollback"); }
+    // 30.10.2026 · K3-SAKRA-LN-AENDERN : l'ancienne fonction dans SON monde — sans les lignes de droits
+    // Mitarbeiter (20261031120300), qu'elle comptait à tort comme un profil de Disposition (voir ②).
+    try { await q("delete from public.role_permissions where rolle = 'mitarbeiter'"); await db.exec(SITZUNG_ALT); alt = await matrix(); } finally { await db.exec("rollback"); }
     expect(Object.keys(neu)).toHaveLength(16 * (schluessel.length + 1));
     expect(neu).toEqual(alt);
     // la matrice dit quelque chose : le MA a des parts et des refus, la Dispo lit

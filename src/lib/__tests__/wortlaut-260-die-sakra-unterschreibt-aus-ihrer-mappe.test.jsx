@@ -439,8 +439,16 @@ describe("Wortlaut 260 et 263 ⑥ · MaDokument — le pad pour la personne, jam
     const h = rendre({ id: "lnw-ma", dokumente: DOK(), data: DATA, person: BERTA });
     for (const tot of ["dokument.neue-version", "dokument.rueckgabe-waehlen",
       "dokument.app-senden", "dokument.versenden", "dokument.empfaenger-waehlen",
-      "dokument.bearbeiten", "dokument.unterschrieben", "dokument.abgelehnt"]) {
+      "dokument.unterschrieben", "dokument.abgelehnt"]) {
       expect(h, `${tot} ne doit pas paraître chez le Mitarbeiter`).not.toContain(`data-anker="${tot}"`);
+    }
+    // 30.10.2026 · K3-SAKRA-LN-AENDERN (Punkt 22, Inhaber : « Der Sakra muss den LN selbst ändern können ») :
+    // « Bearbeiten » NUR für den Sakra DIESES LN (Berta, 150 SA im Kasten) — als neue Fassung (sakraAendern.js).
+    // Ein Mitarbeiter, der nicht Sakra des LN ist, sieht es weiterhin nicht.
+    expect(h, "der Sakra des LN ändert ihn (Punkt 22)").toContain('data-anker="dokument.bearbeiten"');
+    const nichtSakra = rendre({ id: "lnw-ma", dokumente: DOK(), data: DATA, person: { name: "Cem Muster", maId: null } });
+    for (const tot of ["dokument.bearbeiten", "dokument.neue-version", "dokument.versenden"]) {
+      expect(nichtSakra, `${tot} ne doit pas paraître chez un Mitarbeiter qui n'est pas Sakra`).not.toContain(`data-anker="${tot}"`);
     }
     // La SECTION « Unterschriebene Rückgabe » reste, elle : c'est une LECTURE,
     // et elle dit honnêtement qu'aucune pièce n'est déposée. Ce qui manque,

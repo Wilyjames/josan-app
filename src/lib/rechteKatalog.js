@@ -144,6 +144,8 @@ export const SONDERRECHTE = Object.freeze([
     // 27.10.2026 · r33 (décision d de la coordination) : les seuils de la Dokumentation, une liste écrite
     // dans le module (["master","chefin"]) devient un droit nommé (20261029130000) ; saat 1:1.
     ["sonder.doku_schwellen", "Protokoll", "Dokumentation: Schwellen regeln", "Stellt die Schwellen der Dokumentation ein (ab wann eine Abweichung im Buch erscheint).", ["master", "chefin"]], ["sonder.papierkorb_lesen", "Personal & Kosten", "Papierkorb: gelöschte Dokumente sehen", "Sieht im Papierkorb die gelöschten Dokumente (braucht zusätzlich das Schreibrecht „Dateien“). Voller Zugriff sieht alles.", ["master", "verwaltung"]],   // 29.10.2026 · Koordinator #36 6493013719 (A5) : semé par 20261031097010
+    // 30.10.2026 · K3-SAKRA-LN-AENDERN (Koordinator #20 6523654296, Punkt 22) : semé par 20261031120300 ; le Sakra est un compte Mitarbeiter
+    ["ln.sakra_aendern", "Leistungsnachweise", "Sakra: Leistungsnachweis der eigenen Baustelle ändern", "Der Sakra ändert den digitalen Leistungsnachweis seiner Baustelle (Zeiten, Personen, Material, Bemerkungen), solange der Kunde nicht unterschrieben und der LN-Manager ihn nicht angenommen hat. Jede Änderung wird eine neue Fassung; die alte bleibt erhalten.", ["mitarbeiter"]],
   ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
 ]);
 
