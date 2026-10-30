@@ -171,7 +171,7 @@ export function planAbleiten(data, gruppe) {
  */
 /** R3.5.5 · EXT-27 : un passage = UNE invalidation de ["dokumente"] (ablage.js, `dokumenteInvalidierungBuendeln`). */
 export function planFolgen(data, opts = {}) { return dokumenteInvalidierungBuendeln(() => planFolgenDurchgang(data, opts)); }
-async function planFolgenDurchgang(data, { ablage, von = "Disposition" } = {}) {
+async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
     // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
@@ -230,7 +230,10 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition" } = {}) {
       const letzte = p.letzte(auftrag);
       const stand = letzterStand({ planStaende, periode: planPeriode(auftrag.zeitraum), dokument: letzte });
       if (letzte) {
-        if (stand.veraltet !== true) return { art: "unveraendert", gehalten: true, dokument: letzte };
+        // K4 · DOK-BOOT 30.10.2026 (#43 6515725237) : ein Lade-Durchgang (`anlass: "laden"`, keine Geste)
+        // legt nie eine NEUE VERSION an — der Wächter deckt nur die Geburt (`planfolger_geburt`, leseAufrufe.js).
+        // Die neue Version entsteht beim Plan-Schreiben DIESER Sitzung (planGeschriebenAbonnieren) oder per Geste.
+        if (stand.veraltet !== true || anlass === "laden") return { art: "unveraendert", gehalten: true, dokument: letzte };
         auftrag = { ...auftrag, von: stand.von || PLANFOLGER_VON_PLAN, am: stand.am, id: "dok-" + empreinte(JSON.stringify([letzte.id, stand.am])) };
       } else {
         const id = "dok-" + empreinte(JSON.stringify([auftrag.vorlage, auftrag.akte || null, auftrag.anr || null,
@@ -383,7 +386,7 @@ const rechteDa = (frist) => new Promise((fertig) => {
   weg = rechteAbonnieren(() => { if (rechteGeladen()) { clearTimeout(uhr); weg(); fertig(true); } });
 });
 
-export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS } = {}) {
+export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", wer = "", anlass = null, kopf = () => sKopf("state:dokumente"), lager = geraetLager(), darf = darfPlanFolgen, rechteFrist = PLANFOLGER_RECHTE_FRIST_MS } = {}) {
   if (!DEMO && istTeamModus() && !(await rechteDa(rechteFrist))) return { ...leereBilanz(), ohneRecht: true, nichtGemessen: true };
   if (!darf(String(wer || "").split("|")[0])) return { ...leereBilanz(), ohneRecht: true };
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
@@ -393,7 +396,7 @@ export async function planFolgenAufGeraet(data, { ablage, von = "Disposition", w
   const sig = inhalt && vorher ? [PLANFOLGER_REGEL, inhalt, vorher].join("|") : null;
   if (sig && lager && ruhig(() => lager.getItem(schluessel)) === sig) return { ...leereBilanz(), geraetUebersprungen: true };
   const aufKoepfen = koepfeAbgleich(ablage);   // reprend une lecture fraîche des têtes (menu), sinon la lance (koepfe.js)
-  const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von });
+  const bilanz = await planFolgen(data, { ablage: aufKoepfen || ablage, von, anlass });
   const sauber = !bilanz.nichtGemessen && !bilanz.ln.refus.length && !bilanz.checkliste.refus.length;
   const geschrieben = bilanz.ln.angelegt.length + bilanz.ln.neue_version.length + bilanz.checkliste.angelegt.length + bilanz.checkliste.neue_version.length;
   // Retenu seulement si propre, sans écriture, et le catalogue n'a pas bougé pendant le passage.
