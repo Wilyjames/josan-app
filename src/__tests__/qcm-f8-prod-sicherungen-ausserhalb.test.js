@@ -34,6 +34,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
+import process from "node:process";
 import {
   sicherungZiel, sicherungsOrdner, istProdSicherung, prodSicherungenIn,
   imDepot, ORDNER_ENV, ORDNER_STANDARD, PROD_SICHERUNG,
@@ -169,7 +170,7 @@ describe("③ Keine der fünf Stellen schreibt mehr in den Quellbaum", () => {
   it("im ganzen Depot schreibt kein Skript mehr eine Produktions-Sicherung in den Baum", () => {
     // `git grep` endet mit 1, wenn es nichts findet — und genau das ist hier
     // das gute Ergebnis. Darum der Umweg über try/catch statt eines Codes.
-    let treffer = [];
+    let treffer;
     try {
       treffer = execFileSync("git", ["-C", WURZEL, "grep", "-nE",
         "resolve\\(process\\.cwd\\(\\), *`docs/AUTOPILOT/[A-Z0-9-]*(SAUVEGARDE|ERSETZT|ENTFERNEN|ERGAENZT|SPUR)",
