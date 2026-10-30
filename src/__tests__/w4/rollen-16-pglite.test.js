@@ -136,7 +136,7 @@ const ERWARTET = {
   "Personalakte": "LS– LS– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– e–– ––·",
   // r35 (27.10.2026, 20261029180500) — A4 : sans menu, « e » = la projection Dispo (notation/fuhrpark/verwaltung) ;
   // lohn lit les trois entières (exceptions nommées : schreiben.durchfuehrung, schreiben.abschluss).
-  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– e–– e–– e–– e–– e–– LSM LS– e–– e–– e–– L–M e–·",
+  "Verwaltung (Dossiers, Urlaub, Schulung, PSA)": "LSM LSM LS– LS– e–– e–– e–– e–– e–– LSM LSM e–– e–– e–– L–M e–·",   // QCM B7 b (30.10.2026) : lohn LS– → LSM (menu « Urlaub »)
   "Gesundheit (AU/medizinisch)": "L–M L–M L–– L–– ––– ––– ––– ––– ––– L–M ––– ––– ––– ––– ––Mᵗ ––·",
   "Lohn (Freigabe, Nachweis, Konfig)": "LSM LSM ––– L–M ––– ––– ––– ––– ––– ––– LSM ––– ––– ––– ––Mᵗ ––·",
   "Lohnsätze (Stundensätze je Person)": "LS– LS– ––– ––– ––– ––– ––– ––– ––– ––– LS– ––– ––– ––– ––– ––·",
@@ -495,7 +495,7 @@ describe("W4 · les 16 rôles contre Release 3.2", () => {
   // — heute über die Menü-Inhaber hinaus nur lohn.
   const A4_BEDARF = { "state:notation": ["notation"], "state:fuhrpark": FZ,
     "state:verwaltung": ["dokumente", "schulungen", "urlaubverw", "psakleidung", "kosten", "medizinisch", "stamm"] };
-  const A4_AUSNAHME = ["lohn:state:notation", "lohn:state:fuhrpark", "lohn:state:verwaltung"];
+  const A4_AUSNAHME = ["lohn:state:notation", "lohn:state:fuhrpark"];   // QCM B7 b (30.10.2026) : lohn:state:verwaltung n est plus une exception — il porte le menu « Urlaub »
   const a4Ohne = (bedarf) => {
     const ohne = [];
     for (const [k, views] of Object.entries(bedarf))

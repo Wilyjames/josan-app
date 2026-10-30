@@ -60,7 +60,7 @@ Zelle = **Lesen · Schreiben · Menü**:
 | Planung (Wochenplan) <sub>plan:week:x</sub> | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSM | LSMᵗ | Ls· |
 | Stammdaten (Personal-Fiche) <sub>app:stammdaten</sub> | LSM | LSM | eSM | eSM | e–– | e–– | e–– | e–– | e–– | eSM | e–– | e–– | e–– | e–– | e–– | es· |
 | Personalakte <sub>state:personalakte</sub> | LS– | LS– | ––– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | ––– | ––– | ––· |
-| Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | LS– | LS– | e–– | e–– | e–– | e–– | e–– | LSM | LS– | e–– | e–– | e–– | L–Mᵗ | e–· |
+| Verwaltung (Dossiers, Urlaub, Schulung, PSA) <sub>state:verwaltung</sub> | LSM | LSM | LS– | LS– | e–– | e–– | e–– | e–– | e–– | LSM | LSM | e–– | e–– | e–– | L–Mᵗ | e–· |
 | Gesundheit (AU/medizinisch) <sub>–</sub> | L–M | L–M | L–– | L–– | ––– | ––– | ––– | ––– | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––· |
 | Lohn (Freigabe, Nachweis, Konfig) <sub>state:lohnfreigabe, state:nachweis, state:lohnkonfig</sub> | LSM | LSM | ––– | L–M | ––– | ––– | ––– | ––– | ––– | ––– | LSM | ––– | ––– | ––– | L–M | ––· |
 | Lohnsätze (Stundensätze je Person) <sub>state:lohnsaetze, state:lohnkonditionen</sub> | LS– | LS– | ––– | l–– | ––– | ––– | ––– | ––– | ––– | ––– | LS– | ––– | ––– | ––– | L–– | ––· |
