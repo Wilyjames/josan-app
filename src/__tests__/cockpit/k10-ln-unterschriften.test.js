@@ -415,3 +415,19 @@ describe("K10.3s · ein LN ohne Zuordnung ist am Schirm lesbar benannt, nie mit 
     expect(e.id).toBe(ohneKasten.id);
   });
 });
+
+// ------------------------------------------------------------
+//  K10.14s · AM SCHIRM (Staging, p-rolle-lnb, LN-Postfach): „✎ Korrektur
+//  anfordern“ schickt ohne Rückfrage den erfundenen Grund „Der Manager hat
+//  einen Mangel festgestellt.“ (LnPostfach.jsx:698/788). Fix-Zweig:
+//  fix/cockpit-k10-korrektur-grund.
+// ------------------------------------------------------------
+describe("K10.14s · das Postfach erfindet keinen Rückgabegrund", () => {
+  it("der Knopf ruft die Tür nicht direkt, und es gibt keinen Standardgrund", () => {
+    const s = readFileSync(join(process.cwd(), "src/modules/ln/components/LnPostfach.jsx"), "utf8");
+    const i = s.indexOf('data-anker="ln-postfach.korrektur"');
+    expect(i).toBeGreaterThan(0);
+    expect(s.slice(i, s.indexOf("</button>", i))).not.toMatch(/korrekturAnfordern\(/);
+    expect(s).not.toMatch(/Der Manager hat einen Mangel festgestellt/);
+  });
+});

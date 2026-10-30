@@ -48,8 +48,8 @@ try {
   await page.waitForTimeout(2500);
   await foto(page, `${KONTO}-start-desktop`);
   // Navigation „Leistungsnachweise“.
-  const nav = page.getByText("Leistungsnachweise", { exact: true }).first();
-  await nav.click({ timeout: 15000 });
+  const nav = page.getByText(arg("--nav", "Leistungsnachweise"), { exact: true }).first();
+  if (await nav.count()) await nav.click({ timeout: 15000 }); else bericht.push({ nav: "nicht gefunden" });
   await page.waitForTimeout(2500);
   await foto(page, `${KONTO}-ln-desktop`);
   bericht.push({ ln_text: (await page.evaluate(() => document.body.innerText)).slice(0, 3000) });
@@ -59,11 +59,50 @@ try {
     try {
       const knopf = page.getByRole("button", { name: t, exact: true }).first();
       if (await knopf.count()) await knopf.click({ timeout: 10000 }); else await page.getByText(t, { exact: false }).first().click({ timeout: 10000 });
-      await page.waitForTimeout(2000);
+      await page.waitForTimeout(Number(arg("--warten", "2000")));
       await foto(page, `${KONTO}-k${i + 1}-desktop`);
       bericht.push({ klick: t, text: (await page.evaluate(() => (document.querySelector("main") || document.body).innerText)).slice(0, 2500) });
     } catch (e) { bericht.push({ klick: t, fehler: String(e.message).slice(0, 160) }); }
   }
+  // --upload DATEI: Papier-LN erfassen (nur Testdateien „TEST-COCKPIT…“), dann „Nur nicht zugeordnete“.
+  const upload = arg("--upload");
+  if (upload) {
+    if (!/TEST-COCKPIT/.test(upload)) throw new Error("--upload nur mit TEST-COCKPIT-Datei");
+    await page.getByRole("button", { name: "＋ Papier-Leistungsnachweis erfassen" }).first().click({ timeout: 10000 });
+    await page.fill('[data-anker="ln-postfach.papier-herkunft"]', "TEST-COCKPIT Schirmtest K10");
+    await page.setInputFiles('[data-anker="ln-postfach.papier-datei"]', upload);
+    // Bis die Warteschlange leer ist („… Änderung wartet“), höchstens 90 s.
+    for (let i = 0; i < 45; i++) {
+      await page.waitForTimeout(2000);
+      const wartet = await page.evaluate(() => /Änderung(en)? wartet/.test(document.body.innerText));
+      if (!wartet && i > 1) break;
+    }
+    bericht.push({ warteschlange: await page.evaluate(() => (document.body.innerText.match(/[^\n]*Änderung(en)? wartet[^\n]*/) || ["leer"])[0]) });
+    await foto(page, `${KONTO}-upload-desktop`);
+    const nz = page.getByText(/Nur nicht zugeordnete/).first();
+    bericht.push({ nurNichtZugeordnet: await nz.innerText().catch(() => null) });
+    await nz.click().catch(() => {});
+    await page.waitForTimeout(3000);
+    await foto(page, `${KONTO}-upload-liste-desktop`);
+    const t = await page.evaluate(() => document.body.innerText);
+    const i = t.indexOf("TEST-COCKPIT Schirmtest K10");
+    bericht.push({ upload: i >= 0 ? t.slice(Math.max(0, i - 300), i + 700) : "TEST-COCKPIT-Eintrag nicht gefunden", fehlerText: (t.match(/[^\n]*(Fehler|nicht möglich|abgelehnt)[^\n]*/g) || []).slice(0, 5) });
+  }
+  // --korrektur: am (einzigen) nicht zugeordneten TEST-COCKPIT-Scan „Korrektur anfordern“,
+  // erst ohne Grund absenden, dann mit „TEST-COCKPIT …“-Grund.
+  if (args.includes("--korrektur")) {
+    await page.getByText(/Nur nicht zugeordnete/).first().click();
+    await page.waitForTimeout(2500);
+    const karte = page.locator("text=Ohne Baustelle").first().locator("xpath=ancestor::*[.//button[contains(., 'Korrektur anfordern')]][1]");
+    await karte.getByRole("button", { name: /Korrektur anfordern/ }).first().click({ timeout: 10000 });
+    await page.waitForTimeout(2000);
+    await foto(page, `${KONTO}-korrektur-dialog-desktop`);
+    const t = await page.evaluate(() => document.body.innerText);
+    const i = t.indexOf("Korrektur");
+    bericht.push({ korrekturDialog: t.slice(Math.max(0, t.lastIndexOf("Ohne Baustelle")), t.lastIndexOf("Ohne Baustelle") + 1500), i });
+  }
+  // --optionen: die Auswahllisten der Seite (Vorlagen, Träger, Prüfung, Ablehnungsgründe).
+  if (args.includes("--optionen")) bericht.push({ optionen: await page.evaluate(() => [...document.querySelectorAll("main select")].map((x) => [...x.options].map((o) => o.text.trim()))) });
   bericht.push({ knoepfe: await page.evaluate(() => [...document.querySelectorAll("main button, main [role=tab]")].map((b) => b.innerText.trim()).filter((x) => x && x.length < 40).slice(0, 120)) });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(1500);
