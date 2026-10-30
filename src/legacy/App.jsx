@@ -340,7 +340,7 @@ import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funkt
 // ============================================================
 import { kombiLabel, kombiOptionen, kombiLohnHinweis, kombinationenVon, kombinationGrund,
   kombinationAngelegtEreignis, kombinationEntferntEreignis, kombinationKollisionEreignis,
-  KOMBINATIONEN_STANDARD } from "../lib/funktionen.js";
+  KOMBINATIONEN_STANDARD, standardFunktion } from "../lib/funktionen.js";
 // Update 2 — les deux écrans qui n'existaient pas : le panneau plein d'une
 // cellule, et l'aperçu qui précède toute écriture d'un classeur de Dispo. Ils
 // n'écrivent rien : ils rendent ce qu'ils ont fabriqué à cet appelant-ci, et
@@ -18567,7 +18567,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // borne. La fiche apparaît aussitôt dans le plan, la paie et l'Unterkunft ;
   // six mois plus tard, personne ne pouvait dire d'où elle venait.
   const neuerMitarbeiterMitSpur=()=>{const offen=stammNeueFiche.laeuft();if(offen)return offen;   // K4-BUERO-NAME (gemessen : Doppelklick = zwei Fichen « Neuer Mitarbeiter ») : der zweite Klick bekommt DIESELBE Fiche, ohne zweite Spur
-    const m={id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:""};
+    const m={id:uid(),name:"Neuer Mitarbeiter",start:"",tel:"",email:"",funktionen:[standardFunktion()]};   // Meldung 10 (30.10) : « Standardmäßig haben alle Mitarbeiter die Funktion Helfer » — änderbar wie bisher
     logEreignis({domaene:"stammdaten",aktion:"mitarbeiter_angelegt",ref:m.id,
       vorher:null,nachher:m.name,details:{id:m.id}}).catch(()=>{});
     return stammNeueFiche.halten(m);};const neueFicheZeigen=(id)=>{if(typeof document==="undefined")return;setTimeout(()=>{const tr=document.querySelector('table.stamm-mitarbeiter tbody tr[data-ma-id="'+id+'"]');const el=tr&&tr.querySelector("input");if(!el)return;try{tr.scrollIntoView({block:"center",behavior:"smooth"});}catch{tr.scrollIntoView();}el.focus();if(el.select)el.select();},80);};   // 25.10 (Wilfrid, « on ne peut pas ajouter de nouveaux Mitarbeiter ») : avec 87 fiches, la carte neuve naissait hors de l ecran — on l amene sous les yeux et on pose le curseur dans son Name. Le champ a le FOCUS : la garde de `StammTextFeld` (ecriture programmee) ne part donc pas toute seule.
