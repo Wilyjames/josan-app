@@ -1,0 +1,196 @@
+// ============================================================
+//  30.10.2026 · AUDIT 15-H1 (W2-e) — DIE SAMMEL-FREIGABE DES LOHN-MONATS.
+//
+//  Heute : n Mitarbeiter = n Rückfragen und n Ketten von sieben Netz-Schritten
+//  (`repository.js#freigeben` : monatZu → dokumentSperre → klaerungSperre →
+//  freigaben → sSet → Verlauf → Glocke). Hier : EINE Prüfung, die die Liste
+//  zeigt (wer geht, wer bleibt draußen und warum), EINE Rückfrage, EIN `sSet`.
+//
+//  DIESELBEN FÜNF SPERREN, IN DERSELBEN REIHENFOLGE, MIT DERSELBEN PHRASE wie
+//  die Einzel-Freigabe (Monat zu · Dokument · Klärung · ohne Satz · bereits
+//  freigegeben). Die gemeinsamen Lesungen (Monat, Freigaben, Klärung,
+//  Verwaltung, Stammdaten) laufen EINMAL je Lauf, nicht je Person. Die Texte
+//  und reinen Regeln kommen aus repository.js / klaerung.js / verwaltung —
+//  keine zweite Regel, nur eine zweite Zusammensetzung ; die Bank
+//  `__tests__/k3-lohn-sammelfreigabe-15-h1.test.js` hält beide gleich.
+//
+//  DIESELBEN DATEN : je Person derselbe Satz in `state:lohnfreigabe`, derselbe
+//  Verlauf-Eintrag (`lohn_freigegeben`), dieselbe Glocke (deterministische id)
+//  wie n Einzel-Freigaben. Das Recht ist das bestehende (`lohn`, torWache und
+//  `lohnRolleFehler`) — kein neues Recht.
+//
+//  DIESELBE FILE : `seriellesRepository(LOHN_KONFIG_KEY, …)` — dieselbe Schlange
+//  wie `lohnRepository` ; eine Kollision (CAS) spielt den ganzen Lauf neu, mit
+//  frischer Lesung (storage.js#mitWiederholung). Verlauf und Glocke kommen erst
+//  NACH dem geglückten `sSet`.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { queryClient } from "../../data/queryClient.js";
+import { clean } from "../../lib/format.js";
+import { tt } from "../../i18n.js";
+import {
+  LOHN_KONFIG_KEY, LOHN_FREIGABE_KEY, LOHN_FREIGABE_QK, FREIGEGEBEN,
+  freigabeSchluessel, lohnDokumentSperrText, lohnKlaerungSperrText,
+  lohnOhneSatzSperrText, lohnZeilenVon, gearbeiteteFunktionen,
+} from "./repository.js";
+import * as klaerung from "./klaerung.js";
+import { lohnBlocker } from "./pruefassistent.js";
+import { lohnRolleFehler } from "./rechte.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js";
+import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon } from "../verwaltung/logic.js";
+import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
+
+/** Dieselbe Frische wie der Schirm (Q_VERWALTUNG, 30 s) — nur für die Vorschau. */
+const VERWALTUNG_QK = ["verwaltung", "uebersicht"];
+const VERWALTUNG_FRISCH_MS = 30000;
+
+const monatZuText = (m) =>
+  `${tt("Der Monat")} ${m} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`;
+
+/** Die Klärungs-Fälle, die DIESE Person halten. Mit 15-H2 (`offeneFaelleFuerPerson`)
+ *  nur ihre eigenen und die ohne Person ; ohne 15-H2 der ganze Monat — wie die
+ *  Einzel-Freigabe auf demselben Stand. */
+const klaerungFuer = (liste, monat, name) => (typeof klaerung.offeneFaelleFuerPerson === "function"
+  ? klaerung.offeneFaelleFuerPerson(liste, monat, name)
+  : klaerung.offeneFaelleImMonat(liste, monat));
+
+/** `repository.js#dokumentSperre`, für viele Personen über EINE Lesung. */
+function dokumentGrund({ ma, name, vw, sd, lohnRes, jetzt }) {
+  if (!ma || !vw) return null;
+  const docs = (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === ma.id && !d.deletedAt);
+  const typen = vw.dokumentTypen || [];
+  const p = lohnRes
+    ? maPlanbarFuerEinsaetze(docs, typen, gearbeiteteFunktionen(lohnRes, ma.id, name || ma.name), sd, jetzt)
+    : maPlanbar(docs, typen, funktionenVon(ma, vw.maFunktionen), jetzt, sd);
+  if (!p || p.planbar) return null;
+  return lohnDokumentSperrText(ma.name || ma.id, p.gruende);
+}
+
+/** `repository.js#ohneSatzSperre`, rein. */
+function ohneSatzGrund({ lohnRes, mitarbeiterId, name }) {
+  if (!lohnRes) return null;
+  const zeilen = lohnZeilenVon(lohnRes, mitarbeiterId, name);
+  if (!zeilen.length) return null;
+  const b = lohnBlocker({ rows: zeilen });
+  if (!(b.ohneSatz > 0)) return null;
+  const namen = b.namen.length ? b.namen : [clean(name) || clean(mitarbeiterId)];
+  return lohnOhneSatzSperrText(namen, b.ohneSatz);
+}
+
+/** DIE PRÜFUNG — eine Autorität für Vorschau und Schreiben.
+ *  `kandidaten` : [{ name, mitarbeiterId, auszahlung? }].
+ *  Rend { monat, monatZu, frei, draussen, schon, alle } :
+ *  - frei : die freigegeben würden ; draussen : [{ …, grund }] ; schon : bereits freigegeben ;
+ *  - alle : die gelesene Freigabe-Karte (für das Schreiben im selben Lauf). */
+async function pruefen({ monat, kandidaten = [], stammdaten = null, lohnRes = null, frisch = false, jetzt = null }) {
+  const m = clean(monat);
+  const leer = { monat: m, monatZu: null, frei: [], draussen: [], schon: [], alle: {} };
+  if (!m) return { ...leer, monatZu: tt("Monat ist Pflicht") };
+  if (await abschlussRepository.istGeschlossen(m)) return { ...leer, monatZu: monatZuText(m) };
+  let sd = stammdaten;
+  try { if (!sd) sd = await sGet(STAMMDATEN_KEY, null); } catch { sd = null; }
+  const [alleRoh, faelleRoh, vw] = await Promise.all([
+    sGet(LOHN_FREIGABE_KEY, {}),
+    sGet(klaerung.LOHN_KLAERUNG_KEY, []).catch((e) => { console.warn("[lohn-sammelfreigabe] Fälle unlesbar", e); return []; }),
+    (async () => {
+      try {
+        const { verwaltungRepository } = await import("../verwaltung/repository.js");
+        return frisch ? await verwaltungRepository.uebersicht()
+          : await queryClient.fetchQuery({ queryKey: VERWALTUNG_QK,
+            queryFn: () => verwaltungRepository.uebersicht(), staleTime: VERWALTUNG_FRISCH_MS });
+      } catch (e) { console.warn("[lohn-sammelfreigabe] Dokumente unlesbar", e); return null; }
+    })(),
+  ]);
+  const alle = alleRoh && typeof alleRoh === "object" && !Array.isArray(alleRoh) ? alleRoh : {};
+  const faelle = klaerung.nummeriert(Array.isArray(faelleRoh) ? faelleRoh : []);
+  const mitarbeiter = (sd && sd.mitarbeiter) || [];
+  const t = jetzt || new Date();
+  const frei = []; const draussen = []; const schon = []; const gesehen = new Set();
+  for (const k of kandidaten || []) {
+    const name = clean(k && k.name);
+    const id = clean(k && k.mitarbeiterId);
+    const z = { name, mitarbeiterId: id, auszahlung: k && k.auszahlung != null ? k.auszahlung : null,
+      ...(k && k.hinweis ? { hinweis: String(k.hinweis) } : {}) };
+    if (!id) { draussen.push({ ...z, grund: tt("Mitarbeiter ist Pflicht") }); continue; }
+    if (gesehen.has(id)) continue;
+    gesehen.add(id);
+    const ma = mitarbeiter.find((x) => x && (x.id === id || x.maId === id));
+    const ds = dokumentGrund({ ma, name, vw, sd, lohnRes, jetzt: t });
+    if (ds) { draussen.push({ ...z, grund: ds }); continue; }
+    const offen = klaerungFuer(faelle, m, name);
+    if (offen.length) { draussen.push({ ...z, grund: lohnKlaerungSperrText(offen) }); continue; }
+    const os = ohneSatzGrund({ lohnRes, mitarbeiterId: id, name });
+    if (os) { draussen.push({ ...z, grund: os }); continue; }
+    const f = alle[freigabeSchluessel(m, id)];
+    if (f && f.status === FREIGEGEBEN) { schon.push(z); continue; }
+    frei.push(z);
+  }
+  return { monat: m, monatZu: null, frei, draussen, schon, alle };
+}
+
+const _roh = {
+  /** DIE VORSCHAU — was freigegeben würde und was nicht, mit Grund. Liest nur. */
+  async sammelPruefen(args = {}) {
+    const plan = await pruefen({ ...args, frisch: false });
+    delete plan.alle;
+    return plan;
+  },
+
+  /** DIE SAMMEL-FREIGABE — `nur` : die ids, die die Rückfrage gezeigt hat. Wer
+   *  inzwischen gesperrt ist, bleibt draußen und wird genannt ; wer inzwischen
+   *  frei wäre, aber nicht gezeigt wurde, geht NICHT mit. */
+  async sammelFreigeben({ monat, kandidaten = [], nur = null, akteur, drole = null, schreibRechte = null,
+    stammdaten = null, lohnRes = null }) {
+    const rf = lohnRolleFehler("lohn", drole, schreibRechte);
+    if (rf) throw new Error(rf);
+    if (!clean(monat)) throw new Error(tt("Monat ist Pflicht"));
+    const plan = await pruefen({ monat, kandidaten, stammdaten, lohnRes, frisch: true });
+    if (plan.monatZu) throw new Error(plan.monatZu);
+    const bestaetigt = Array.isArray(nur) ? new Set(nur.map(clean)) : null;
+    const gehen = []; const draussen = [...plan.draussen];
+    for (const z of plan.frei) {
+      if (bestaetigt && !bestaetigt.has(z.mitarbeiterId)) {
+        draussen.push({ ...z, grund: tt("Nicht in der bestätigten Liste — bitte neu prüfen") });
+      } else gehen.push(z);
+    }
+    if (!gehen.length) return { freigegeben: [], draussen, schon: plan.schon };
+    const von = clean(akteur) || tt("Lohnbuchhaltung");
+    const ts = new Date().toISOString();
+    const neu = {};
+    const recs = gehen.map((z) => {
+      const k = freigabeSchluessel(plan.monat, z.mitarbeiterId);
+      const alt = plan.alle[k] || null;
+      const rec = {
+        monat: plan.monat, mitarbeiterId: z.mitarbeiterId,
+        name: z.name || (alt && alt.name) || "",
+        status: FREIGEGEBEN,
+        freigegebenVon: von,
+        freigabeTs: ts,
+        freigabeZurueckVon: (alt && alt.freigabeZurueckVon) || null,
+        freigabeZurueckTs: (alt && alt.freigabeZurueckTs) || null,
+        freigabeZurueckGrund: (alt && alt.freigabeZurueckGrund) || null,
+      };
+      neu[k] = rec;
+      return { k, rec, vorher: (alt && alt.status) || "offen" };
+    });
+    await sSet(LOHN_FREIGABE_KEY, { ...plan.alle, ...neu });
+    await Promise.all(recs.map(({ k, rec, vorher }) => logEreignis({ domaene: "lohn", aktion: "lohn_freigegeben",
+      akteur: von, ref: k, vorher, nachher: rec.status,
+      details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null } })));
+    try {
+      await notificationsRepository.sendeAlle(recs.map(({ k, rec }) => ({ an: "ma:" + rec.mitarbeiterId,
+        typ: "lohn_freigabe", prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
+        titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`, ziel: { tab: "stunden" } })));
+    } catch (e) { console.warn("[lohn-sammelfreigabe]", e); }
+    try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); } catch { /* hors React */ }
+    return { freigegeben: recs.map((x) => x.rec), draussen, schon: plan.schon };
+  },
+};
+
+export const lohnSammelRepository = seriellesRepository(LOHN_KONFIG_KEY, _roh, {
+  nurLesen: ["sammelPruefen"],
+  wache: torWache("lohn"),
+});
