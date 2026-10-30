@@ -947,7 +947,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_erinnert",
-     "quelle": "src/modules/todo/repository.js:167"
+     "quelle": "src/modules/todo/repository.js:97"
     },
     {
      "porte": "todoRepository.aufgabeErinnerungenSenden",
@@ -4464,7 +4464,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?",
-    "quelle": "src/modules/todo/repository.js:186"
+    "quelle": "src/modules/todo/repository.js:199"
    },
    "lesen": [],
    "kontrollen": [
@@ -4479,7 +4479,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?",
-     "quelle": "src/modules/todo/repository.js:186"
+     "quelle": "src/modules/todo/repository.js:199"
     }
    ],
    "deckt": [
@@ -4580,7 +4580,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für diese Aufgabe steht keine Erinnerung offen",
-      "quelle": "src/modules/todo/repository.js:194"
+      "quelle": "src/modules/todo/repository.js:210"
      },
      "gelesen": "un seul retrait : une seule ligne aufgabe_erinnerung_zurueckgenommen et une seule suppression du registre ; le second appel ne retrouve plus l'aufgabeId au registre et lève"
     },
@@ -4592,7 +4592,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même tâche, le registre ne porte plus l'aufgabeId : la porte lève au lieu d'annoncer un succès, rien n'est écrit ni retiré de plus",
-     "quelle": "src/modules/todo/repository.js:194"
+     "quelle": "src/modules/todo/repository.js:210"
     },
     {
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
@@ -4602,7 +4602,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "aufgabe_erinnerung_zurueckgenommen",
-     "quelle": "src/modules/todo/repository.js:207"
+     "quelle": "src/modules/todo/repository.js:223"
     },
     {
      "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
