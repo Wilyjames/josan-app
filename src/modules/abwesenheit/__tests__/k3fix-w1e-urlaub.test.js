@@ -159,3 +159,16 @@ describe("19-H2 · reine Regel für den Anspruch", () => {
     expect(anspruchHinweis({})).toMatch(/kein Standard/);
   });
 });
+
+describe("Antragskarte · die Zeile malt Rest und Warnschild", () => {
+  it("Rest vorher → nachher und ⚠ bezahlt, nicht vom Konto", async () => {
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { UrlaubVorschauZeile } = await import("../components/UrlaubGenehmigungZeile.jsx");
+    const html = (v) => renderToStaticMarkup(createElement(UrlaubVorschauZeile, { v, id: "a1" }));
+    expect(html({ art: "anrechenbar", tage: 5, folgejahr: 0, vorher: 2, nachher: -3, insMinus: true }))
+      .toMatch(/Rest 2 → -3 \(−5 Tag\(e\)\) · ⚠ Konto geht ins Minus/);
+    expect(html({ art: "bezahltNichtVomKonto", tage: 0 })).toMatch(/Sonstiges\/Fortbildung = bezahlt, nicht vom Urlaubskonto/);
+    expect(html(null)).toBe("");
+  });
+});

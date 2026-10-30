@@ -441,6 +441,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
       "abwesenheit/AbwesenheitWaechter",   // rien à signaler → pas de bandeau
+      "abwesenheit/UrlaubGenehmigungZeile", // 30.10.2026 · W1-e : ohne Vorschau `v` (kein Urlaub) nichts; gemalt in abwesenheit/__tests__/k3fix-w1e-urlaub
       "anschlaege/AushangWarnung",         // `if (!offen.length) return null`
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
       // 07.10.2026 — le bloc de la Mappe « Aushänge zu bestätigen » se tait

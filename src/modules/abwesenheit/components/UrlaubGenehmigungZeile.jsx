@@ -14,3 +14,4 @@ export function UrlaubVorschauZeile({ v, id }) {
     </div>
   );
 }
+export default UrlaubVorschauZeile;
