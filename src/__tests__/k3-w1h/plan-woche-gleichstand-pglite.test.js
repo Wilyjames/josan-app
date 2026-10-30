@@ -1,18 +1,18 @@
 // ============================================================
 //  K3-FIX W1-h · 30.10.2026 — Audit 05-H1 (Server) : PAS DE SAUT DE VERSION
-//  À ÉGALITÉ (20261031099800_w1h_plan_woche_gleichstand.sql).
+//  À ÉGALITÉ (20261031099850_w1h_plan_woche_gleichstand.sql).
 //
 //  ① relire puis réécrire la MÊME semaine → ok, geschrieben [], version et
 //    updated_at inchangés ;
 //  ② un Kasten changé → version + 1 ; ③ seul le kopf changé → + 1 ;
 //  ④ structure changée (Kasten retiré) → + 1 ; ⑤ semaine neuve → écrite.
-//  ROUGE SANS LE FIX : W1H_OHNE=1 (la base sans 099800).
+//  ROUGE SANS LE FIX : W1H_OHNE=1 (la base sans 099850).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import process from "node:process";
 import { r32Base } from "../w4/_r32.js";
 
-const MIGRATION = "20261031099800_w1h_plan_woche_gleichstand.sql";
+const MIGRATION = "20261031099850_w1h_plan_woche_gleichstand.sql";
 const OHNE = process.env.W1H_OHNE === "1";
 const ADMIN = "00000000-0000-4000-8000-0000000e1a01";
 

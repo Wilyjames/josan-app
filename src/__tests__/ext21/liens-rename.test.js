@@ -76,7 +76,7 @@ describe("② le dépôt", () => {
     const kern = k.funktionen.filter((f) => f.name === "plan_woche_schreiben_kern" && !f.entfernt);
     expect(kern.length).toBe(1);
     // 30.10.2026 · W1-h 05-H1 : le noyau est redéfini (pas de saut de version à égalité).
-    expect(kern[0].datei).toBe("supabase/migrations/20261031099800_w1h_plan_woche_gleichstand.sql");
+    expect(kern[0].datei).toBe("supabase/migrations/20261031099850_w1h_plan_woche_gleichstand.sql");
     const t = k.tabellenVonRpc("plan_woche_schreiben");
     for (const tb of ["plan_wochen", "plan_bloecke", "schichten", "schicht_zeilen", "baustellen", "papierkorb"]) expect(t.schreibt, tb).toContain(tb);
     expect(k.tabellenVonRpc("papierkorb_wiederherstellen").schreibt).toEqual(expect.arrayContaining(["app_state", "papierkorb", "event_log"]));
