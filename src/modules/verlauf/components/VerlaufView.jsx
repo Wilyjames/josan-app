@@ -417,7 +417,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
             <button className="btn-ghost sm" onClick={csvExport}>⬇ {tt("CSV")}</button>
           </span>
         </div>
-        <div className="sec-sub">{tt("Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert.")}</div>
+        <div className="sec-sub">{tt("Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: kein Eintrag wird überschrieben oder gelöscht — eine Richtigstellung kommt als neue Zeile dazu.")}</div>
         <div className="sec-b">
           <div className="kpis">
             {/* DÉCISION 42 — « 500+ » quand la fenêtre vive est pleine : le
