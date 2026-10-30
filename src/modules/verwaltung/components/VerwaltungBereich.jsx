@@ -17,7 +17,7 @@ import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js"; /* 23.10.2026 · Wortlaut : « visible etreouvrable..lorsquon clik dessus » — le geste d ouverture est celui de la maison, une fois */ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js";
+import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js"; import { anspruchZumSpeichern, anspruchHinweis } from "../urlaubAnspruch.js"; import { feiertageFuerKonto } from "../../abwesenheit/wirkung.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js"; import { schulungKonfliktSatz, schulungKonfliktMelden } from "../schulungPose.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
@@ -1877,7 +1877,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     // prérempli quand aucun Anspruch n'a été saisi ; la main garde le dernier mot.
     const std = urlaubsAnspruchStandard(m);
     setEntwurf({ anspruch: (k.anspruch ?? "") === "" && std != null ? std : (k.anspruch ?? ""),
-      genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear(),
+      genommen: k.genommen ?? "", uebertrag: k.uebertrag ?? "", jahr: k.jahr || now.getFullYear(), std, hinweis: anspruchHinweis(m),   // 30.10.2026 · W1-e (19-H2) : gleich dem Standard → "" gespeichert
       // 03.09.2026 — CE QUE L'ÉCRAN AVAIT SOUS LES YEUX EN OUVRANT LA FICHE.
       // Le formulaire envoyait ses quatre chiffres tels quels : une approbation
       // de congé passée pendant la saisie était écrasée par le `genommen` lu à
@@ -1894,7 +1894,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
     try {
       await vw.urlaubSpeichern(maId, {
-        anspruch: zahl(entwurf.anspruch) ?? 0, genommen: zahl(entwurf.genommen) ?? 0,
+        anspruch: anspruchZumSpeichern(entwurf.anspruch, entwurf.std), genommen: zahl(entwurf.genommen) ?? 0,
         uebertrag: zahl(entwurf.uebertrag) ?? 0, jahr: +entwurf.jahr || now.getFullYear(),
         // ce que la fiche affichait à l'ouverture — le repository en tire la
         // différence, et n'écrase donc pas ce qui a bougé entre-temps.
@@ -2093,14 +2093,14 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           d'elle-même sous 390 px. Le `<td className="r">` des
                           trois premiers alignait déjà juste ; le quatrième est
                           dans un `<td>` nu et c'est R1 qui l'aligne enfin. */}
-                      <td className="r" data-lbl={tt("Anspruch")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.anspruch} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /></td>
+                      <td className="r" data-lbl={tt("Anspruch")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.anspruch} placeholder={entwurf.std == null ? "" : String(entwurf.std)} title={tt(entwurf.hinweis || "")} onChange={(e) => setEntwurf({ ...entwurf, anspruch: e.target.value })} /><div className="fns" data-testid="urlaub-anspruch-quelle">{tt(entwurf.hinweis || "")}</div></td>
                       <td className="r" data-lbl={tt("Genommen")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.genommen} onChange={(e) => setEntwurf({ ...entwurf, genommen: e.target.value })} /></td>
                       <td className="r" data-lbl={tt("Übertrag")}><input className="inp cell w-menge" type="number" min="0" value={entwurf.uebertrag} onChange={(e) => setEntwurf({ ...entwurf, uebertrag: e.target.value })} /></td>
                       <td className="r" data-lbl={tt("Rest")}>—</td>
                       <td data-lbl={tt("Übertrag verfällt")}><input className="inp cell w-menge" type="number" value={entwurf.jahr} onChange={(e) => setEntwurf({ ...entwurf, jahr: e.target.value })} /></td>
                       <td className="no-print">{!wacheFehler && <button className="linkbtn" onClick={() => speichern(m.id)}>✓ {tt("Speichern")}</button>} <button className="linkbtn" onClick={() => setEdit(null)}>✕</button></td>
                     </> : <>
-                      <td className="r" data-lbl={tt("Anspruch")} title={anspr.ausVertrag ? tt("aus Vertrag") : ""}>{anspr.wert == null ? "—" : anspr.wert}</td>
+                      <td className="r" data-lbl={tt("Anspruch")} title={anspr.ausVertrag ? tt(anspruchHinweis(m)) : anspr.wert == null ? "" : tt("abweichend vom Standard gespeichert")}>{anspr.wert == null ? "—" : anspr.wert}</td>
                       {/* n°235 : le nombre RÉSERVÉ reste visible — c'est le
                           procès-verbal — mais celui qui compte est l'effectif,
                           et l'écart est NOMMÉ jour par jour. */}

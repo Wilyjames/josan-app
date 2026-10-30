@@ -1,0 +1,161 @@
+// ============================================================
+//  30.10.2026 · K3-FIX W1-e Urlaub — Audit 19-H2, 18-H2, 18-H3, 02-H2, 02-K3.
+//  Teil 1 spielt die echten Türen (Repository, Glocke) und war vor dem Fix rot.
+//  Teil 2 prüft die neuen reinen Regeln (Vorschau, Texte, Anspruch).
+// ============================================================
+import { describe, it, expect, beforeEach, vi } from "vitest";
+import { MEM, setDemo } from "../../../lib/storage.js";
+import { verwaltungRepository } from "../../verwaltung/repository.js";
+import { urlaubRest } from "../../verwaltung/logic.js";
+import { notificationsRepository } from "../../notifications/repository.js";
+import { zielErreichbar } from "../../notifications/logic.js";
+import { krankImUrlaubWirkung } from "../wirkung.js";
+import { urlaubGenehmigungVorschau, vorschauZeile, genehmigungDetails, stornoDetails,
+  bezahltNichtVomKonto, urlaubKontoZiel } from "../urlaubGenehmigung.js";
+import { anspruchZumSpeichern, anspruchQuelle, anspruchHinweis } from "../../verwaltung/urlaubAnspruch.js";
+import { readFileSync } from "node:fs";
+
+beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
+const JETZT = new Date("2026-06-15T12:00:00");
+const konto = async (id) => ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[id];
+
+describe("19-H2 · ein leerer Anspruch bleibt „aus Stammdaten/Vertrag“", () => {
+  it("① leeres Feld wird als \"\" gespeichert, nicht als 0 — der Rest folgt dem Standard", async () => {
+    await verwaltungRepository.urlaubSpeichern("w1e-m1", { anspruch: "", genommen: 5, uebertrag: 0, jahr: 2026 }, "Bank");
+    const k = await konto("w1e-m1");
+    expect(k.anspruch).toBe("");
+    expect(urlaubRest(k, JETZT, 24)).toBe(19);
+    // „Urlaub/J.“ 24 → 30 in den Stammdaten: der Rest zieht mit.
+    expect(urlaubRest(k, JETZT, 30)).toBe(25);
+  });
+  it("② ein früher fest gespeicherter Standard wird beim Speichern wieder \"\"", async () => {
+    await verwaltungRepository.urlaubSpeichern("w1e-m2", { anspruch: 24, genommen: 0, uebertrag: 0, jahr: 2026 }, "Bank");
+    expect((await konto("w1e-m2")).anspruch).toBe(24);
+    await verwaltungRepository.urlaubSpeichern("w1e-m2", { anspruch: anspruchZumSpeichern("24", 24), genommen: 0, uebertrag: 0, jahr: 2026,
+      basis: { anspruch: 24, genommen: 0, uebertrag: 0 } }, "Bank");
+    expect((await konto("w1e-m2")).anspruch).toBe("");
+  });
+  it("③ eine echte Abweichung bleibt eine Zahl", async () => {
+    await verwaltungRepository.urlaubSpeichern("w1e-m3", { anspruch: anspruchZumSpeichern("28", 24), genommen: 0, uebertrag: 0, jahr: 2026 }, "Bank");
+    expect((await konto("w1e-m3")).anspruch).toBe(28);
+  });
+  it("④ das Formular schickt die Abweichung, nicht `?? 0`", () => {
+    const src = readFileSync("src/modules/verwaltung/components/VerwaltungBereich.jsx", "utf8");
+    expect(src).not.toMatch(/anspruch: zahl\(entwurf\.anspruch\) \?\? 0/);
+    expect(src).toMatch(/anspruchZumSpeichern\(entwurf\.anspruch, entwurf\.std\)/);
+  });
+});
+
+describe("18-H3 · die Glocke „Urlaubskonto prüfen“ hat für jede Rolle ein erreichbares Ziel", () => {
+  it("① Lohn landet auf einem Schirm aus seinem Menü, Verwaltung weiter auf „Urlaub“", () => {
+    const gesendet = [];
+    const spy = vi.spyOn(notificationsRepository, "sende").mockImplementation(async (n) => { gesendet.push(n); return n; });
+    try {
+      const urlaub = { id: "w1e-u", typ: "urlaub", status: "genehmigt", name: "BANK-MA", von: "2026-08-17", bis: "2026-08-19" };
+      const r = krankImUrlaubWirkung({ id: "w1e-k", typ: "krank", name: "BANK-MA", von: "2026-08-18", bis: "2026-08-18" }, { antraege: [urlaub] });
+      expect(r.tage).toBe(1);
+    } finally { spy.mockRestore(); }
+    const an = (rolle) => gesendet.find((n) => n.an === "dispo:" + rolle);
+    expect(zielErreichbar(an("lohn"), { art: "dispo", drole: "lohn" })).toBe(true);
+    expect(an("lohn").ziel).toEqual({ view: "abwesenheiten" });
+    expect(an("verwaltung").ziel).toEqual({ view: "urlaubverw" });
+    expect(zielErreichbar(an("verwaltung"), { art: "dispo", drole: "verwaltung" })).toBe(true);
+  });
+  it("② ohne passenden Schirm: kein Ziel statt eines toten Klicks", () => {
+    expect(urlaubKontoZiel(["urlaubverw", "abwesenheiten"])).toEqual({ view: "urlaubverw" });
+    expect(urlaubKontoZiel(["abwesenheiten"])).toEqual({ view: "abwesenheiten" });
+    expect(urlaubKontoZiel(["plan"])).toBeNull();
+  });
+});
+
+describe("02-K3 · der Text der Rückfrage folgt der Art", () => {
+  const u = (art) => ({ id: "a", typ: "urlaub", name: "X", von: "2026-06-22", bis: "2026-06-26", art });
+  it("① die alten festen Ternäre sind aus der Antragsliste raus", () => {
+    const src = readFileSync("src/legacy/App.jsx", "utf8");
+    expect(src).not.toMatch(/details:a\.typ==="urlaub"\s*\?tt\("Die beantragten Tage werden vom Urlaubskonto abgezogen/);
+    expect(src).not.toMatch(/details:a\.typ==="urlaub"\s*\?tt\("Die Urlaubstage werden dem Konto wieder gutgeschrieben/);
+  });
+  it("② Urlaub zieht ab, Unbezahlt/Fortbildung/Sonstiges nicht", () => {
+    expect(genehmigungDetails(u("Urlaub"), null)).toMatch(/vom Urlaubskonto abgezogen/);
+    expect(genehmigungDetails(u(null), null)).toMatch(/vom Urlaubskonto abgezogen/);
+    for (const art of ["Unbezahlt frei", "Fortbildung", "Sonstiges"])
+      expect(genehmigungDetails(u(art), null)).not.toMatch(/werden vom Urlaubskonto abgezogen/);
+    expect(genehmigungDetails(u("Sonstiges"), null)).toMatch(/bezahlt, aber NICHT vom Urlaubskonto/);
+    expect(genehmigungDetails({ typ: "vorschuss" }, null)).toBe("Der Antrag wird genehmigt. Der Mitarbeiter wird benachrichtigt.");
+  });
+  it("③ Storno: nur eine anrechenbare Art schreibt Tage gut", () => {
+    expect(stornoDetails(u("Urlaub"))).toMatch(/gutgeschrieben/);
+    expect(stornoDetails(u("Fortbildung"))).not.toMatch(/gutgeschrieben/);
+    expect(stornoDetails({ typ: "vorschuss" })).not.toMatch(/gutgeschrieben/);
+  });
+});
+
+describe("02-H2 · Warnschild „bezahlt, nicht vom Konto“", () => {
+  it("Sonstiges und Fortbildung ja, Urlaub und Unbezahlt nein", () => {
+    expect(bezahltNichtVomKonto({ typ: "urlaub", art: "Sonstiges" })).toBe(true);
+    expect(bezahltNichtVomKonto({ typ: "urlaub", art: "Fortbildung" })).toBe(true);
+    expect(bezahltNichtVomKonto({ typ: "urlaub", art: "Urlaub" })).toBe(false);
+    expect(bezahltNichtVomKonto({ typ: "urlaub", art: "Unbezahlt frei" })).toBe(false);
+    expect(bezahltNichtVomKonto({ typ: "krank", art: "Sonstiges" })).toBe(false);
+    expect(vorschauZeile(urlaubGenehmigungVorschau({ antrag: { typ: "urlaub", art: "Sonstiges" }, konto: {} })))
+      .toBe("⚠ Sonstiges/Fortbildung = bezahlt, nicht vom Urlaubskonto");
+  });
+});
+
+describe("18-H2 · Rest vorher → nachher bei der Genehmigung", () => {
+  // 22.–26.06.2026 = Mo–Fr, 5 Werktage
+  const antrag = { id: "neu", typ: "urlaub", art: "Urlaub", name: "X", von: "2026-06-22", bis: "2026-06-26" };
+  it("① rechnet wie `urlaubVerbuchen`: Werktage, ohne Feiertage", () => {
+    const v = urlaubGenehmigungVorschau({ antrag, konto: { jahr: 2026, genommen: 10 }, standard: 24, now: JETZT });
+    expect(v).toMatchObject({ art: "anrechenbar", tage: 5, vorher: 14, nachher: 9, insMinus: false });
+    expect(vorschauZeile(v)).toBe("Rest 14 → 9 (−5 Tag(e))");
+    const f = urlaubGenehmigungVorschau({ antrag, konto: { jahr: 2026, genommen: 10 }, standard: 24, feiertage: ["2026-06-24"], now: JETZT });
+    expect(f.tage).toBe(4);
+  });
+  it("② die Vorschau stimmt mit der echten Buchung überein", async () => {
+    await verwaltungRepository.urlaubSpeichern("w1e-v", { anspruch: "", genommen: 10, uebertrag: 0, jahr: 2026 }, "Bank");
+    const k = await konto("w1e-v");
+    const v = urlaubGenehmigungVorschau({ antrag, konto: k, standard: 24, now: JETZT });
+    const r = await verwaltungRepository.urlaubVerbuchen({ maId: "w1e-v", antragId: "neu", von: antrag.von, bis: antrag.bis, art: "Urlaub", akteur: "Bank" });
+    expect(r.tage).toBe(v.tage);
+    expect(urlaubRest(await konto("w1e-v"), JETZT, 24)).toBe(v.nachher);
+  });
+  it("③ ins Minus: Warnung", () => {
+    const v = urlaubGenehmigungVorschau({ antrag, konto: { jahr: 2026, genommen: 22 }, standard: 24, now: JETZT });
+    expect(v).toMatchObject({ vorher: 2, nachher: -3, insMinus: true });
+    expect(vorschauZeile(v)).toMatch(/Konto geht ins Minus/);
+    expect(genehmigungDetails(antrag, v)).toMatch(/Rest 2 → -3/);
+  });
+  it("④ schon gebuchte Tage zählen nicht doppelt, ein gebuchter Antrag nichts", () => {
+    const k = { jahr: 2026, genommen: 2, gebuchteAntraege: { alt: { tage: 2, tageListe: ["2026-06-22", "2026-06-23"], von: "2026-06-22", bis: "2026-06-23" } } };
+    expect(urlaubGenehmigungVorschau({ antrag, konto: k, standard: 24, now: JETZT }).tage).toBe(3);
+    expect(urlaubGenehmigungVorschau({ antrag: { ...antrag, id: "alt" }, konto: k, standard: 24, now: JETZT }).art).toBe("schonGebucht");
+  });
+  it("⑤ kein Konto oder kein Anspruch: keine erfundene Zahl", () => {
+    expect(vorschauZeile(urlaubGenehmigungVorschau({ antrag, konto: null, standard: 24 }))).toBe("Kein Urlaubskonto gefunden — Rest nicht prüfbar");
+    const v = urlaubGenehmigungVorschau({ antrag, konto: { jahr: 2026 }, standard: null, now: JETZT });
+    expect(v.vorher).toBeNull();
+    expect(vorschauZeile(v)).toMatch(/Rest unbekannt/);
+  });
+  it("⑥ Tage über den 31.12 gehen ins Folgejahr, nicht in diesen Rest", () => {
+    const a = { ...antrag, von: "2026-12-28", bis: "2027-01-08" };
+    const v = urlaubGenehmigungVorschau({ antrag: a, konto: { jahr: 2026, genommen: 0 }, standard: 24, now: JETZT });
+    expect(v.tage + v.folgejahr).toBe(10);
+    expect(v.tage).toBe(4);
+    expect(vorschauZeile(v)).toMatch(/\+6 im Folgejahr/);
+  });
+});
+
+describe("19-H2 · reine Regel für den Anspruch", () => {
+  it("leer/gleich Standard → \"\", sonst Zahl; Quelle wird genannt", () => {
+    expect(anspruchZumSpeichern("", 24)).toBe("");
+    expect(anspruchZumSpeichern("  ", 24)).toBe("");
+    expect(anspruchZumSpeichern(24, 24)).toBe("");
+    expect(anspruchZumSpeichern("30", 24)).toBe(30);
+    expect(anspruchZumSpeichern("0", 24)).toBe(0);
+    expect(anspruchZumSpeichern("20", null)).toBe(20);
+    expect(anspruchZumSpeichern("12,5", 24)).toBe("12,5");
+    expect(anspruchQuelle({ urlaubTage: 30, vertrag: "vollzeit" })).toEqual({ wert: 30, quelle: "Stammdaten „Urlaub/J.“" });
+    expect(anspruchHinweis({})).toMatch(/kein Standard/);
+  });
+});

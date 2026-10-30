@@ -400,7 +400,7 @@ const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"
 // secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit
 // dans la porte : elle relit l'état des absences JUSTE AVANT d'écrire.
 // L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
-import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto } from "../modules/abwesenheit/wirkung.js";
+import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
@@ -13160,7 +13160,7 @@ const ANTRAG_META={urlaub:{label:"Urlaub / Abwesenheit",ic:"🏖",c:C.blue},
   // des autres Anträge de cette famille.
   sonstige:{label:"Sonstiger Antrag",ic:"📝",c:C.slate}};
 function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
-  const limited=nurUrlaubKrank(drole);   /* Koordinator #36 6493013719 : wer Urlaub/Krank entscheidet, aber keine sonstigen Anträge (Standard: einsatzleiter, lohn) */
+  const limited=nurUrlaubKrank(drole);const urlaubVorschau=useUrlaubVorschau(data);/* W1-e (18-H2) */   /* Koordinator #36 6493013719 : wer Urlaub/Krank entscheidet, aber keine sonstigen Anträge (Standard: einsatzleiter, lohn) */
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
   // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
@@ -13537,7 +13537,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
               {/* n°475 (constat VT2609 n°10) : le TYPE est une clef de
                   dictionnaire, le texte de l'homme n'en est pas une. */}
               <div className="antrag-d">{(()=>{const d=antragDetailTeile(a);
-                return <>{d.art?tt(d.art):""}{d.text}</>;})()}</div>
+                return <>{d.art?tt(d.art):""}{d.text}</>;})()}</div>{a.typ==="urlaub"&&((st==="eingereicht"||st==="in_pruefung"||st==="rueckfrage")||bezahltNichtVomKonto(a))&&<UrlaubVorschauZeile v={urlaubVorschau(a)} id={a.id}/>}
               <div className="antrag-m">{(a.erstellt||a.ts)?new Date(a.erstellt||a.ts).toLocaleDateString(activeLocale()):"—"}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>{(st==="eingereicht"||st==="in_pruefung")&&<NachfassMarke eintrag={(nfRegarde||{})[a.id]} anker="antr.nachgefasst"/>}
               {/* Konzept Optimierung 08.08 §2.4/§3.3 — AVANT de décider, ce
                   que cette absence va toucher, et ce qu'on peut y faire.
@@ -13592,7 +13592,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
               {/* S38 (11.09.2026) — SOURCE UNIQUE : l'infobulle reprend mot
                   pour mot la phrase déjà visible une ligne plus haut. Deux
                   formulations pour le même refus feraient deux vérités. */}
-              <button className="ok" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>setStatus(a.id,"genehmigt")}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
+              <button className="ok" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={async()=>{const v=urlaubVorschau(a);if(v&&v.insMinus&&!await frage({titel:tt("Urlaubskonto geht ins Minus"),text:`${a.name||""} · ${tt(vorschauZeile(v))}`,okLabel:tt("Trotzdem genehmigen")}))return;setStatus(a.id,"genehmigt");}}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
               <button className="no" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
@@ -13608,9 +13608,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                     if(!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(label)||""}`,
                       /* Même défaut, même bloc : approuver un Vorschuss ou un
                          Tausch n'a jamais retiré un jour d'un compte de congés. */
-                      details:a.typ==="urlaub"
-                        ?tt("Die beantragten Tage werden vom Urlaubskonto abgezogen. Der Mitarbeiter wird benachrichtigt.")
-                        :tt("Der Antrag wird genehmigt. Der Mitarbeiter wird benachrichtigt."),
+                      /* 30.10.2026 · W1-e (02-K3, 18-H2) : der Text folgt der Art
+                         (`istUrlaubAnrechenbar`) und nennt den Rest vorher → nachher. */
+                      details:tt(genehmigungDetails(a,urlaubVorschau(a))),
                       gefahr:true,okLabel:tt("Ja, genehmigen")}))return;
                     setStatus(a.id,"genehmigt");}}>{tt("→ genehmigen")}</button>}
                   {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:C.red}} onClick={()=>antragAblehnen(a)}>{tt("→ ablehnen")}</button>}
@@ -13628,9 +13628,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
                          faux pour un Vorschuss, et un motif obligatoire se
                          donne devant une conséquence exacte, pas devant une
                          phrase de congé. */
-                      details:a.typ==="urlaub"
-                        ?tt("Die Urlaubstage werden dem Konto wieder gutgeschrieben. Der Mitarbeiter wird benachrichtigt.")
-                        :tt("Der genehmigte Antrag wird zurückgenommen. Der Mitarbeiter wird benachrichtigt."),
+                      /* 30.10.2026 · W1-e (02-K3) : nur eine anrechenbare Art gibt
+                         Tage zurück — Unbezahlt, Fortbildung, Sonstiges nicht. */
+                      details:tt(stornoDetails(a)),
                       gefahr:true,okLabel:tt("Ja, stornieren"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
                     if(!r||!r.ok)return;
                     setStatus(a.id,"storniert",(r.text||"").trim());}}>{tt("→ stornieren")}</button>}

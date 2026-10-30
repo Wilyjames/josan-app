@@ -2087,8 +2087,7 @@ const kv = {
     // `zielErreicht` comparait 6 a 0 : jamais atteint, donc la garde ne fermait
     // jamais, donc la difference des AUTRES champs se re-appliquait a chaque
     // depart du meme formulaire — deux jours de conge par clic.
-    // UN CHAMP AUQUEL PERSONNE N'A TOUCHE N'A AUCUNE CIBLE A ATTEINDRE : il est
-    // arrive par construction. Un champ vraiment modifie continue d'etre juge
+    // UN CHAMP AUQUEL PERSONNE N'A TOUCHE N'A AUCUNE CIBLE A ATTEINDRE : il est arrive par construction. Un champ vraiment modifie continue d'etre juge
     // sur la valeur fraiche, donc deux onglets qui changent deux champs
     // differents gardent chacun le sien.
     const zielErreicht = (name, frisch) => {
@@ -2099,14 +2098,15 @@ const kv = {
       }
       return (saisie == null ? 0 : saisie) === (+frisch || 0);
     };
+    const anspruchStandard = konto.anspruch != null && String(konto.anspruch).trim() === "";   // 30.10.2026 · W1-e (19-H2) : `anspruch: ""` heißt „aus Stammdaten/Vertrag“ und wird als "" gespeichert, nicht als 0 (sonst wird der Rest negativ)
     if (bisher.jahr === zielJahr && !ueb.uebernommen
-      && zielErreicht("anspruch", bisher.anspruch)
+      && (anspruchStandard ? (bisher.anspruch == null || String(bisher.anspruch).trim() === "") : zielErreicht("anspruch", bisher.anspruch))
       && zielErreicht("genommen", bisher.genommen)
       && zielErreicht("uebertrag", bisher.uebertrag)) return { ...bisher };
     const k = {
       ...bisher,
       ...(ueb.uebernommen ? { genommenJahre: ueb.konto.genommenJahre } : {}),
-      anspruch: feld("anspruch", bisher.anspruch),
+      anspruch: anspruchStandard ? "" : feld("anspruch", bisher.anspruch),
       // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
       // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
       genommen: ueb.uebernommen
@@ -2120,7 +2120,7 @@ const kv = {
     await spure({ aktion: "urlaubkonto_korrigiert", akteur: wer,
       ref: { mitarbeiterId: maId, jahr: k.jahr },
       vorher: `${+bisher.anspruch || 0}/${+bisher.genommen || 0}/${+bisher.uebertrag || 0}`,
-      nachher: `${k.anspruch}/${k.genommen}/${k.uebertrag}`,
+      nachher: `${k.anspruch === "" ? "Standard" : k.anspruch}/${k.genommen}/${k.uebertrag}`,
       details: { mitarbeiterId: maId, jahr: k.jahr,
         anspruch: k.anspruch, genommen: k.genommen, uebertrag: k.uebertrag } });
     // n°158 : le passage d'année DÉPLACE des jours de congé — c'est un fait
