@@ -148,14 +148,52 @@ describe("urgence 1410 · ① plan_woche_lesen", () => {
     const r = await lesenAls("mitarbeiter", MA, TAG);
     expect(r).toEqual({ woche: null, gelesen: null, version: null, grund: "kein_recht" });
   });
+  // 30.10.2026 — K05.4b (Inhaber, QCM du 30.10, « einsatzplaner désactivé par
+  // défaut », ⚠ retrait). Ce banc jouait le rôle `einsatzplaner`, à qui
+  // `20260718990000_seed_config.sql:40` donnait `plan.write` dans le standard.
+  // `20261031123700_k05_4b_einsatzplaner_standard_weg.sql` lui retire ses 34
+  // droits, donc l'identité ne porte plus la porte. L'ESSAI N'A PAS CHANGÉ DE
+  // SENS : il mesure toujours qu'un planificateur écrit puis relit la semaine
+  // comme avant. Seule l'identité change, pour une qui porte `plan.write` dans
+  // le standard APRÈS le retrait : `einsatzleiter`
+  // (`20260718990000_seed_config.sql:41`, intacte). Rien n'est affaibli ; le
+  // retrait lui-même est désormais tenu par un essai à lui, juste en dessous.
   it("après : le planificateur lit la semaine comme avant (écrite d'abord)", async () => {
-    const w = await als("einsatzplaner", PLANER, async () =>
+    const w = await als("einsatzleiter", PLANER, async () =>
       (await eins("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [TAG, JSON.stringify(WOCHE())])).r);
     expect(w.ok, JSON.stringify(w)).toBe(true);
-    const r = await lesenAls("einsatzplaner", PLANER, TAG);
+    const r = await lesenAls("einsatzleiter", PLANER, TAG);
     expect(r.woche).toBeTruthy();
     expect(r.grund).toBeUndefined();
     expect(r.woche.tag).toBe(TAG);
+  });
+
+  it("après K05.4b : `einsatzplaner` n'a PLUS la porte — le retrait est tenu par une bank", async () => {
+    // La valeur d'enum existe toujours ; ce sont ses droits qui sont partis.
+    const n = Number((await eins(
+      "select count(*) as n from public.role_permissions where rolle = 'einsatzplaner'::public.rolle")).n);
+    expect(n, "K05.4b retire les 34 lignes, valeur d'enum conservée").toBe(0);
+
+    // RIEN N'EST AFFAIBLI : l'identité qui reprend l'essai ci-dessus garde ses
+    // droits, et le droit en jeu lui appartient bien dans le standard
+    // (20260718990000_seed_config.sql:41, que K05.4b ne touche pas).
+    const el = Number((await eins(
+      "select count(*) as n from public.role_permissions where rolle = 'einsatzleiter'::public.rolle")).n);
+    expect(el, "einsatzleiter garde ses droits").toBeGreaterThan(0);
+    const ela = Number((await eins(
+      `select count(*) as n from public.role_permissions
+        where rolle = 'einsatzleiter'::public.rolle and permission = 'plan.write'`)).n);
+    expect(ela, "et plan.write en fait partie").toBe(1);
+
+    // MESURÉ, pas supposé : l'écriture ne rend pas { ok: false }, elle LÈVE —
+    // `plan_woche_schreiben` délègue au noyau, qui refuse par exception.
+    const e = await als("einsatzplaner", PLANER, () => fehler(
+      eins("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [TAG, JSON.stringify(WOCHE())])));
+    expect(e, "l'écriture lui est refusée").toMatch(/Keine Berechtigung, den Wochenplan zu schreiben/);
+
+    const r = await lesenAls("einsatzplaner", PLANER, TAG);
+    expect(r.grund, "et la lecture rend kein_recht, sans exception").toBe("kein_recht");
+    expect(r.woche).toBe(null);
   });
 });
 
