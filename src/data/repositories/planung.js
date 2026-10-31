@@ -523,7 +523,7 @@ async function tabellenLesen(tag) {
   if (istRechtRefus(error)) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
   wurf(error, "plan_woche_lesen");
   if (!data || !data.woche) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
-  _gelesen.set(tag, data.gelesen || null); _rohMerken(tag, data);   // FRISCHE WOCHE (fin du fichier)
+  _gelesen.set(tag, data.gelesen || null); _rohMerken(tag, data);   // FRISCHE WOCHE (fin du fichier) · UMZUG D9 : les empreintes d'avant le fix passent par ② (Kästen tels que rendus)
   return unpackWeek(data.woche);
 }
 
@@ -532,13 +532,13 @@ async function tabellenLesen(tag) {
  *  autres Kästen. Un refus lève une erreur qui porte son `code`. */
 async function tabellenSchreiben(tag, week) {
   const supabase = await sb();
-  const { data, error } = await supabase.rpc("plan_woche_schreiben", {
-    p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,   // FRISCHE WOCHE : la forme que la relecture rend ; un Kasten non touché part tel que le serveur l'a rendu (fin du fichier)
+  const { data, error } = await _d9PlanRpc(supabase, {   // UMZUG D9 : plan_woche_schreiben, bei schreib_zeile.plan_week = ein plan_woche_schreiben_zeile (Kopie serverseitig, fin du fichier)
+    p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,   // UMZUG D9 : la forme CANONIQUE (pack∘unpack∘pack), celle que la relecture rend — l empreinte d un Kasten non touché reste celle du serveur (fin du fichier)
   });
   wurf(error, "plan_woche_schreiben");
   // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
   // empreintes, pour que l'essai suivant ne se refuse pas une seconde fois.
-  if (data && data.gelesen) { _gelesen.set(tag, data.gelesen); _rohMerken(tag, data); }   // FRISCHE WOCHE (fin du fichier)
+  if (data && data.gelesen) { _gelesen.set(tag, data.gelesen); _rohMerken(tag, data); } kvVomServerMerken(tag, data);   // FRISCHE WOCHE · UMZUG D9 (fin du fichier)
   if (!data || data.ok !== true) {
     const code = (data && data.code) || "unbekannt";
     const e = new Error(PLAN_TABELLEN_REFUS[code] || `plan_woche_schreiben: ${code}`);
@@ -860,7 +860,7 @@ const wocheAblage = {
       // navigateurs. La semaine rendue porte aussi les gestes des autres sur
       // les autres Kästen : c'est elle qui devient la base (W2).
       const gespeichert = await tabellenSchreiben(tag, week);
-      await kvKopie(tag, gespeichert);
+      if (!kvVomServerNehmen(tag)) await kvKopie(tag, gespeichert);   // UMZUG D9 : la copie est déjà au serveur (schreib_zeile.plan_week = ein), aucun blob de la semaine
       basisMerken(tag, gespeichert, { vomServer: true });
       return gespeichert;
     }
@@ -1527,6 +1527,43 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
   window.addEventListener("online", () => { planRejeuErneut({ nurNetz: true }).catch((e) => console.warn("[planung] rejeu erneut", e)); });
 }
 
+// ============================================================
+//  UMZUG D9 (31.10.2026) — plan:week:* SANS BLOB DE LA SEMAINE.
+//  Interrupteur `read_from["schreib_zeile.plan_week"] = "ein"` (KERN,
+//  backendFlag.schreibZeile), STANDARD AUS. Allumé (et seulement en
+//  `tables`) : `tabellenSchreiben` appelle `plan_woche_schreiben_zeile`
+//  (migration 20261031540300), qui écrit les Kästen comme avant (CAS par
+//  Kasten, `kasten_geaendert`) PUIS la copie `plan:week:<tag>` = la semaine du
+//  serveur, dans la même transaction, sous le verrou de la semaine. Le
+//  navigateur ne réécrit plus la semaine entière (`kvKopie`) : deux planeurs
+//  sur deux Kästen ne se croisent plus sur la copie. Réponse `kv: "client"`
+//  (interrupteur coupé au serveur) ou `kv: "fehler"` : `kvKopie` comme
+//  aujourd'hui. Porte absente (PGRST202) : `plan_woche_schreiben`, comme
+//  aujourd'hui. KASTEN-01 : inchangé (la copie EST la semaine du serveur).
+//  Ajouté EN FIN DE FICHIER : les lignes du haut sont citées par numéro.
+// ============================================================
+import { schreibZeile as _d9SchreibZeile, modusFuer as _d9Modus } from "../backendFlag.js";
+import { schreibAbsichtMerken as _d9Absicht, versionVergessen as _d9VersionVergessen } from "../../lib/storage.js";
+const _d9KvServer = new Set();
+let _d9TuerFehlt = false;
+function _d9An(tag) { try { return !_d9TuerFehlt && _d9Modus("planung") === "tables" && _d9SchreibZeile("plan_week") && !_d9TeilGelesen("plan:week:" + tag); } catch { return false; } }   // R12 B2 : NUR in `tables` — en `dual` le KV fait foi, le serveur ne doit pas l'écraser avec les tables
+// Eigen-Schlüssel (plan:week:* steht in kvEigen EIGEN_SCHLUESSEL) : en part gelesen → nie die Tür (Wache wie D5).
+function _d9TeilGelesen(key) { try { const st = typeof window !== "undefined" && window.storage; return !!(st && typeof st.alsTeilGelesen === "function" && st.alsTeilGelesen(key)); } catch { return false; } }
+async function _d9PlanRpc(supabase, args) {
+  if (!_d9An(args && args.p_tag)) return supabase.rpc("plan_woche_schreiben", args);
+  const r = await supabase.rpc("plan_woche_schreiben_zeile", args);
+  if (r && r.error && (r.error.code === "PGRST202" || r.error.code === "42883" || r.status === 404)) { _d9TuerFehlt = true; return supabase.rpc("plan_woche_schreiben", args); }
+  return r;
+}
+function kvVomServerMerken(tag, data) {
+  if (data && data.ok === true && data.kv === "server") {
+    _d9KvServer.add(tag); _kvOffen.delete(tag);
+    try { _d9Absicht("plan:week:" + tag); _d9VersionVergessen("plan:week:" + tag); } catch { /* témoin : la relecture suivante prend la version du serveur */ }
+  } else _d9KvServer.delete(tag);
+}
+function kvVomServerNehmen(tag) { return _d9KvServer.delete(tag); }
+/** Banc : la porte comme au premier appel. */
+export function _d9PlanFuerBank() { _d9TuerFehlt = false; _d9KvServer.clear(); }
 // ============================================================
 //  FRISCHE WOCHE (31.10.2026, Hotfix auf r363.5) — L'EMPREINTE D'UN KASTEN
 //  NON TOUCHÉ.
