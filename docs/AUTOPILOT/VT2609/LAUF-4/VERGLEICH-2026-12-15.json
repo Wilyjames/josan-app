@@ -1,11 +1,13 @@
 {
   "herkunft": {
-    "kopf": "b2b88f0b2b01870e71f308c3c7007170f020f197",
-    "kopfKurz": "b2b88f0b2",
+    "kopf": "9340967791250ed543a76cc51ace3e7014c33ab5",
+    "kopfKurz": "934096779",
     "quellenSauber": false,
     "quellenUnrein": [
+      "docs/AUTOPILOT/VT2609/LAUF-4/JOUBAR-TABELLE.json",
       "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-14.woche3.json",
-      "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-15.woche3.json"
+      "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-15.woche3.json",
+      "src/diagnose/gate-sweep.json"
     ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
