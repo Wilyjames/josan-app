@@ -65,6 +65,7 @@
 --   select public.kv_spiegel_ausloeser_bauen();
 --   delete from public.kv_zeilen_domaenen where los = 'D6';
 --   drop function if exists public.plan_index_setzen(jsonb, jsonb);
+--   drop function if exists public.umzug_d6_tag_ende(text);
 --   drop function if exists public.umzug_d6_vorschau();
 --   drop function if exists public.umzug_d6_zeile(text, text, text);
 --   drop function if exists public.umzug_d6_ziel(text);
@@ -292,10 +293,30 @@ select public.umzug_d6_ziel(k) ->> 'domaene', '^' || k || '$', public.umzug_d6_z
                     'state:psaq', 'state:hinweise', 'state:msgs']) k
 on conflict (domaene) do update set muster = excluded.muster, spec = excluded.spec, los = excluded.los;
 
+-- ⑦a das Wochenende eines Wochen-Tags „dd.mm-dd.mm.yy“ (gleich lib/ladeplan.js tagEnde) ; null = unlesbar
+create or replace function public.umzug_d6_tag_ende(p_tag text)
+returns date
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  m text[] := regexp_match(coalesce(p_tag, ''), '-(\d{2})\.(\d{2})\.(\d{2})$');
+begin
+  if m is null then return null; end if;
+  return make_date(case when m[3]::int < 70 then 2000 else 1900 end + m[3]::int, m[2]::int, m[1]::int);
+exception when others then
+  return null;
+end;
+$$;
+revoke all on function public.umzug_d6_tag_ende(text) from public, anon;
+grant execute on function public.umzug_d6_tag_ende(text) to authenticated, service_role;
+
 -- ⑦ die Tür von plan:index : Wochen-Tags hinzufügen / entfernen, CAS JE TAG.
 --    · p_hinzu : ein Tag, der schon da ist, bleibt (idempotent : zwei Geräte,
---      die dieselbe Woche anlegen, bekommen dieselbe Zeile) ; neue Tags werden
---      HINTEN angehängt, die übrigen bleiben in ihrer Reihenfolge ;
+--      die dieselbe Woche anlegen, bekommen dieselbe Zeile) ; ein neuer Tag
+--      kommt an seine CHRONOLOGISCHE Stelle (⑦a, wie indexMitWoche), die
+--      übrigen bleiben in ihrer Reihenfolge ;
 --    · p_weg : ein Tag, der nicht (mehr) da ist → {ok:false, grund:'konflikt',
 --      id} und NICHTS geschrieben (das andere Gerät hat ihn schon entfernt) ;
 --    · Schalter schreib_zeile.plan_index AUS → {ok:false, grund:'aus'} ;
@@ -316,6 +337,7 @@ declare
   v_l    jsonb;
   v_neu  jsonb;
   v_ver  bigint;
+  v_pos  bigint;
   t      text;
 begin
   if (p_hinzu_j is not null and jsonb_typeof(p_hinzu_j) <> 'array') or (p_weg_j is not null and jsonb_typeof(p_weg_j) <> 'array')
@@ -351,8 +373,22 @@ begin
   select coalesce(jsonb_agg(e order by o), '[]'::jsonb) into v_neu
     from jsonb_array_elements(v_l) with ordinality x(e, o)
    where not (jsonb_typeof(e) = 'string' and (e #>> '{}') = any (coalesce(p_weg, '{}')));
+  -- REGEL (Write-Skew, Reihenfolge) : plan:index ist chronologisch ; ein neuer
+  -- Tag steht vor dem ersten Tag mit späterem Wochenende (gleich
+  -- lib/ladeplan.js indexMitWoche / tagEnde), sonst hinten.
   foreach t in array coalesce(p_hinzu, '{}') loop
-    if not (v_neu @> jsonb_build_array(t)) then v_neu := v_neu || jsonb_build_array(t); end if;
+    if not (v_neu @> jsonb_build_array(t)) then
+      select min(o) into v_pos from jsonb_array_elements(v_neu) with ordinality x(e, o)
+       where public.umzug_d6_tag_ende(t) is not null and jsonb_typeof(e) = 'string'
+         and public.umzug_d6_tag_ende(e #>> '{}') > public.umzug_d6_tag_ende(t);
+      if v_pos is null then
+        v_neu := v_neu || jsonb_build_array(t);
+      else
+        select coalesce(jsonb_agg(z order by o2), '[]'::jsonb) into v_neu from (
+          select e z, (o * 2)::bigint o2 from jsonb_array_elements(v_neu) with ordinality x(e, o)
+          union all select to_jsonb(t), (v_pos * 2 - 1)::bigint) q;
+      end if;
+    end if;
   end loop;
   if v_neu = v_l then
     return jsonb_build_object('ok', true, 'version', v_db, 'domaene', 'plan_index');

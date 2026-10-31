@@ -55,6 +55,24 @@ Die Grep-Bank `d6-schreibstellen` prüft zwei Dinge:
 - Nur `src/supabase.js` schreibt direkt in `app_state`.
 - Kein Modul ruft `window.storage.set` mit einem D6-Schlüssel an `sSet` vorbei.
 
+## Write-Skew: Regeln über mehrere Einträge (Pflicht-Nachtrag Review U5)
+
+Beim Schreiben je Zeile kollidieren nur noch Schreibungen auf **dieselbe** Zeile. Für jede Regel, die mehr als einen Eintrag betrifft, ist hier die Lösung festgelegt. Die Bank steht in `d6-zeilen-pglite`, Abschnitt „Write-Skew“. Zwei Geräte versuchen dort gleichzeitig, die Regel zu verletzen. Gerät B schreibt dabei ebenfalls durch die Tür.
+
+| # | Domäne | Regel (Code) | Lösung | Bank |
+|---|---|---|---|---|
+| R1 | conf2 | „Woche bestätigen“ setzt alle Schichten und `gedeckt` einer Person; eine Schicht-Antwort derselben Person läuft gleichzeitig (`bestaetigung/repository.js:198/254`) | Die Regel betrifft nur einen Eintrag (`<woche>_<name>`). Die Zeile ist die Einheit, `alt` hält sie. | R1: eine Kollision dieser Zeile, B steht |
+| R2 | warueck | Derselbe Rückruf wird nicht zweimal erfasst: gleiche `id` oder gleiche `clientRequestId` ergibt den vorhandenen Eintrag (`repository.js:632/646`). Das ist eine Eindeutigkeit über ein Nicht-id-Feld. | **(a)** Eine Geste, die einen Eintrag gebiert, nimmt den heutigen Weg mit CAS des ganzen Schlüssels (`d6Anmelden.js` `D6_BLOB_GESTEN`). Statuswechsel an einem vorhandenen Eintrag gehen je Zeile. | R2: nie zwei Einträge, benannte Kollision. Gegenprobe ohne die Regel: rot. |
+| R2b | warueck | Statusübergang offen → validiert / verworfen / zurückgenommen (`repository.js:736/767/840`) | Die Regel betrifft nur einen Eintrag, `alt` hält sie. | R2b |
+| R3 | erinner | „Schon erinnert“ (Fenster `REJEU_FENSTER_MS`), Stufe = Länge der Liste (`repository.js:708`) | Die Regel betrifft nur einen Eintrag (`<woche>_<name>`, gröber angemeldet). | R3: kein doppelter Zähler |
+| R4 | zeitbefunde | Ein Befund je Schicht und Person | Die Eindeutigkeit ist die id (`s:<sid>\|p:<person>`). Eine Geburt mit `alt: null` kollidiert. Das Umhängen von Namen ist eine einzige Änderung über mehrere Zeilen und wird ganz oder gar nicht geschrieben. | R4 |
+| R5 | wa | „Schon gesendet“ je Woche und Person (`planSenden.js` `nurNeue`) | Die Regel betrifft nur einen Eintrag. | R5 |
+| R6 | durchfuehrung | Die Massengeste „Alle als durchgeführt“ darf ein „nicht durchgeführt“ nicht überschreiben (`durchfuehrung/repository.js:560ff`) | Jede Schicht liegt im Eintrag ihrer Person. Die Massengeste ist **eine** Änderung über mehrere Zeilen mit `alt` je Zeile, also ganz oder gar nicht. | R6: Kollision, nichts geschrieben, B steht |
+| R7 | plan:index | Die Reihenfolge ist chronologisch (`ladeplan.js indexMitWoche`), jeder Tag kommt nur einmal vor | **(c)** Server: `plan_index_setzen` fügt chronologisch ein (`umzug_d6_tag_ende`) und ist idempotent. Entfernen verlangt, dass der Tag noch da ist. | R7 und R7b. Gegenprobe ohne die Regel (Anhängen am Ende): rot. |
+| — | ist, anwesen | Ist-Summen und Stunden | Es gibt keine Regel beim Schreiben. Summen werden beim Lesen gebildet. Jede Zelle ist ein eigener Eintrag. | (a)/(b) je Domäne |
+| — | elkontrolle, psaq, hinweise, verf, msgs | Keine Regel über mehrere Einträge gefunden (`.some`/`.find`/Summen geprüft). msgs-Geburten tragen eine eindeutige `uid()`. | — | (a)/(b) je Domäne |
+| — | conf (v1), conf2 ↔ warueck | `conf[k]` folgt „alle Schichten grün“ aus conf2. „Validieren“ schreibt conf2 und warueck. | Diese Regeln gehen über **zwei Schlüssel**. Das CAS des Schlüssels hat sie auch heute nicht geschützt, der Umzug verschlechtert hier nichts. Sie bleiben offen und gehören zum KERN (`pruefen` / mehrere Schlüssel). | — |
+
 ## Vorschau (nur lesen, service_role / SQL-Editor)
 
 ```sql

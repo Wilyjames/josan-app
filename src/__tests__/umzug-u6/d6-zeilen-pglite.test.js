@@ -348,3 +348,123 @@ for (const f of FAELLE) {
     });
   });
 }
+
+// ============================================================
+//  WRITE-SKEW (Pflicht-Nachtrag Review U5) — je Regel über mehrere Einträge :
+//  zwei Geräte versuchen GLEICHZEITIG, sie zu verletzen ; genau eines kommt
+//  durch, das andere bekommt eine benannte Kollision (oder die Regel hält).
+//  Gerät B schreibt dabei ebenfalls durch die Tür (kv_zeilen_setzen, `alt`).
+//  Liste und Lösung : docs/schalter/umzug-u6.md, Abschnitt Write-Skew.
+// ============================================================
+const tuerB = async (key, aend) => (await alsKonto(B, "select public.kv_zeilen_setzen($1, $2::jsonb) r",
+  [key, JSON.stringify(aend.map((x) => ({ teil: "", id: x.id, alt: x.alt, neu: x.neu == null ? null : JSON.stringify(x.neu) })))]))[0].r;
+const frischStart = async (key, wert) => {
+  await schalter({ ["schreib_zeile." + D6_ZIELE[key].domaene]: "ein" });
+  await roh("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), key]);
+  S._resetFuerTests && S._resetFuerTests();
+  return S.sGet(key, null, { frisch: true });
+};
+const W = "19.10-25.10.26";
+
+describe("D6 · Write-Skew : Regeln über mehrere Einträge", { timeout: 120000 }, () => {
+  it("R1 conf2 : Woche bestätigen (alle Schichten + gedeckt) gegen gleichzeitige Schicht-Antwort derselben Person → eine Kollision dieser Zeile, B steht", async () => {
+    const k = W + "_anna probe";
+    const start = { [k]: { schichten: { "b8:t1": { st: "offen" }, "b8:t2": { st: "offen" } }, ts: "1" }, [W + "_bert probe"]: { schichten: {}, ts: "1" } };
+    const r = await frischStart("state:conf2", start);
+    const bEintrag = { ...start[k], schichten: { ...start[k].schichten, "b8:t2": { st: "abgelehnt", grund: "krank" } }, ts: "2" };
+    expect((await tuerB("state:conf2", [{ id: k, alt: start[k], neu: bEintrag }])).ok).toBe(true);
+    const woche = { ...r[k], schichten: { "b8:t1": { st: "bestaetigt" }, "b8:t2": { st: "bestaetigt" } }, gedeckt: { am: "3", schluessel: ["b8:t1", "b8:t2"] }, ts: "3" };
+    const e = await S.sSet("state:conf2", { ...r, [k]: woche }).then(() => null, (x) => x);
+    expect(e && e.kollision, nachweis(e)).toBe(true);
+    expect(e.zeilenKonflikt).toEqual({ teil: "", id: k });
+    expect((await zeile("state:conf2")).wert[k]).toEqual(bEintrag);
+  });
+
+  it("R2 warueck : derselbe Rückruf (gleiche clientRequestId) von zwei Geräten gleichzeitig erfasst → nie zwei Einträge", async () => {
+    const start = [{ id: "wr1", tag: W, name: "Anna Probe", st: "offen" }];
+    const r = await frischStart("state:warueck", start);
+    // Gerät B erfasst (Geburt : heutiger Weg, CAS des Schlüssels)
+    expect(await bSchreibt("state:warueck", [...start, { id: "wr-b", tag: W, name: "Bert Probe", st: "offen", clientRequestId: "ruf-1" }])).toHaveLength(1);
+    G.protokoll.length = 0;
+    const e = await S.sSet("state:warueck", [...r, { id: "wr-a", tag: W, name: "Bert Probe", st: "offen", clientRequestId: "ruf-1" }]).then(() => null, (x) => x);
+    const w = (await zeile("state:warueck")).wert;
+    expect(w.filter((x) => x.clientRequestId === "ruf-1"), nachweis(e) + " · " + JSON.stringify(w)).toHaveLength(1);
+    expect(e && e.kollision, "benannte Kollision des Schlüssels").toBe(true);
+    expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen"), "Geburt nicht durch die Tür").toEqual([]);
+  });
+
+  it("R2b warueck : Statuswechsel offen → validiert an DEMSELBEN Rückruf von zwei Geräten → einer gewinnt, der andere Kollision", async () => {
+    const start = [{ id: "wr1", tag: W, name: "Anna Probe", st: "offen" }, { id: "wr2", tag: W, name: "Bert Probe", st: "offen" }];
+    const r = await frischStart("state:warueck", start);
+    expect((await tuerB("state:warueck", [{ id: "wr1", alt: start[0], neu: { ...start[0], st: "verworfen" } }])).ok).toBe(true);
+    const e = await S.sSet("state:warueck", r.map((x) => (x.id === "wr1" ? { ...x, st: "validiert" } : x))).then(() => null, (x) => x);
+    expect(e && e.zeilenKonflikt).toEqual({ teil: "", id: "wr1" });
+    expect((await zeile("state:warueck")).wert[0].st).toBe("verworfen");
+  });
+
+  it("R3 erinner : « schon erinnert » (Fenster) für dieselbe Person von zwei Geräten → eine Kollision, kein doppelter Zähler", async () => {
+    const k = W + "_Anna Probe";
+    const start = { [k]: ["2026-10-18T10:00:00Z"] };
+    const r = await frischStart("state:erinner", start);
+    expect((await tuerB("state:erinner", [{ id: k, alt: start[k], neu: [...start[k], "2026-10-19T10:00:00Z"] }])).ok).toBe(true);
+    const e = await S.sSet("state:erinner", { ...r, [k]: [...r[k], "2026-10-19T10:00:05Z"] }).then(() => null, (x) => x);
+    expect(e && e.zeilenKonflikt).toEqual({ teil: "", id: k });
+    expect((await zeile("state:erinner")).wert[k]).toHaveLength(2);
+  });
+
+  it("R4 zeitbefunde : EIN Befund je Schicht+Person — zwei Geräte legen denselben gleichzeitig an → eine Kollision", async () => {
+    const id = "s:sid-9|p:anna";
+    const r = await frischStart("state:zeitbefunde", (await zeile("state:zeitbefunde")).wert);   // Listen-Wache : nichts entfernen
+    expect(r[id]).toBeUndefined();
+    const bef = (q) => ({ sid: "sid-9", tag: "2026-10-20", person: { maId: "m1", name: "Anna" }, ort: { weekTag: W, d: 1, bi: 8, pi: 0 }, quellen: { [q]: {} }, korrekturen: [] });
+    expect((await tuerB("state:zeitbefunde", [{ id, alt: null, neu: bef("b") }])).ok).toBe(true);
+    const e = await S.sSet("state:zeitbefunde", { ...r, [id]: bef("a") }).then(() => null, (x) => x);
+    expect(e && e.zeilenKonflikt).toEqual({ teil: "", id });
+    expect((await zeile("state:zeitbefunde")).wert[id].quellen).toEqual({ b: {} });
+  });
+
+  it("R5 wa : « schon gesendet » je Woche+Person — zwei Geräte senden gleichzeitig → eine Kollision", async () => {
+    const k = W + "_anna probe";
+    const r = await frischStart("state:wa", {});
+    expect((await tuerB("state:wa", [{ id: k, alt: null, neu: "2026-10-18T10:00:00Z" }])).ok).toBe(true);
+    const e = await S.sSet("state:wa", { ...r, [k]: "2026-10-18T10:00:01Z" }).then(() => null, (x) => x);
+    expect(e && e.zeilenKonflikt).toEqual({ teil: "", id: k });
+  });
+
+  it("R6 durchfuehrung : Massengeste « alle durchgeführt » gegen gleichzeitiges « nicht durchgeführt » einer Schicht → alles oder nichts, B steht", async () => {
+    const ka = W + "_anna probe", kb = W + "_bert probe";
+    const start = { [ka]: { schichten: {} }, [kb]: { schichten: {} } };
+    const r = await frischStart("state:durchfuehrung", start);
+    const nd = { schichten: { "b8:t1": { st: "nicht_durchgefuehrt", grundId: "krank" } } };
+    expect((await tuerB("state:durchfuehrung", [{ id: kb, alt: start[kb], neu: nd }])).ok).toBe(true);
+    const alle = { schichten: { "b8:t1": { st: "durchgefuehrt" } } };
+    const e = await S.sSet("state:durchfuehrung", { [ka]: alle, [kb]: alle }).then(() => null, (x) => x);
+    expect(e && e.kollision, nachweis(e)).toBe(true);
+    const w = (await zeile("state:durchfuehrung")).wert;
+    expect(w[kb]).toEqual(nd);
+    expect(w[ka], "alles oder nichts").toEqual(start[ka]);
+  });
+
+  it("R7 plan:index : Reihenfolge chronologisch — zwei Geräte legen gleichzeitig zwei Wochen an → beide an ihrer Stelle", async () => {
+    const start = ["05.10-11.10.26", "19.10-25.10.26", "02.11-08.11.26"];
+    const r = await frischStart("plan:index", start);
+    // Gerät B (Tür) : 12.10 ; Gerät A (Browser) : 26.10
+    expect((await alsKonto(B, "select public.plan_index_setzen($1::jsonb, '[]'::jsonb) r", [JSON.stringify(["12.10-18.10.26"])]))[0].r.ok).toBe(true);
+    const e = await S.sSet("plan:index", [...r.slice(0, 2), "26.10-01.11.26", r[2]]).then(() => null, (x) => x);
+    expect(nachweis(e)).toBeNull();
+    expect((await zeile("plan:index")).wert).toEqual(["05.10-11.10.26", "12.10-18.10.26", "19.10-25.10.26", "26.10-01.11.26", "02.11-08.11.26"]);
+    expect(ganz("plan:index"), "nicht der ganze Wert").toEqual([]);
+  });
+
+  it("R7b plan:index : dieselbe Woche von zwei Geräten → genau einmal ; dieselbe Woche entfernen → eine Kollision", async () => {
+    const r = await frischStart("plan:index", ["05.10-11.10.26"]);
+    expect((await alsKonto(B, "select public.plan_index_setzen($1::jsonb, '[]'::jsonb) r", [JSON.stringify(["12.10-18.10.26"])]))[0].r.ok).toBe(true);
+    await S.sSet("plan:index", [...r, "12.10-18.10.26"]);
+    expect((await zeile("plan:index")).wert).toEqual(["05.10-11.10.26", "12.10-18.10.26"]);
+    const r2 = await frischStart("plan:index", ["05.10-11.10.26", "12.10-18.10.26"]);
+    expect((await alsKonto(B, "select public.plan_index_setzen('[]'::jsonb, $1::jsonb) r", [JSON.stringify(["12.10-18.10.26"])]))[0].r.ok).toBe(true);
+    const e = await S.sSet("plan:index", r2.filter((x) => x !== "12.10-18.10.26")).then(() => null, (x) => x);
+    expect(e && e.zeilenKonflikt).toEqual({ teil: "", id: "12.10-18.10.26" });
+    expect((await zeile("plan:index")).wert).toEqual(["05.10-11.10.26"]);
+  });
+});

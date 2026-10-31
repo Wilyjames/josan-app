@@ -40,17 +40,35 @@ export function entferntEintraege(basis, wert) {
   return Object.keys(basis).some((k) => !Object.prototype.hasOwnProperty.call(wert, k));
 }
 
+// WRITE-SKEW (Pflicht-Nachtrag Review U5) : state:warueck — « derselbe Rückruf
+// wird nicht zweimal erfasst » (repository.js erfassen : gleiche id ODER gleiche
+// clientRequestId → der vorhandene Eintrag) ist eine Eindeutigkeit über ein
+// Nicht-id-Feld. Je Zeile würden zwei gleichzeitige Erfassungen (zwei neue ids)
+// beide durchgehen. Lösung (a) : eine Geste, die einen Eintrag GEBIERT, nimmt
+// den heutigen Weg (CAS des ganzen Schlüssels) ; Statuswechsel an einem
+// vorhandenen Eintrag (validieren / verwerfen / zurücknehmen) gehen je Zeile.
+export function neueEintraege(basis, wert) {
+  if (!Array.isArray(basis) || !Array.isArray(wert)) return false;
+  const da = new Set(basis.map((e) => e && e.id));
+  return wert.some((e) => !e || !da.has(e.id));
+}
+// je Schlüssel : welche Geste den heutigen Weg nimmt (sonst die Zeile)
+export const D6_BLOB_GESTEN = Object.freeze({
+  "state:zeitbefunde": entferntEintraege,   // Listen-Wache (Ankündigung)
+  "state:warueck": neueEintraege,           // Write-Skew clientRequestId
+});
+
 // Die 14 Domänen der generischen Tür (kv_zeilen_setzen) : wie zeilenDomaeneAnmelden,
-// plus die Wache « en part » und die Listen-Wache.
+// plus die Wache « en part » und die Gesten des heutigen Wegs.
 for (const [key, z] of Object.entries(D6_ZIELE)) {
   if (!z.form) continue;
   const spec = { domaene: z.domaene, teile: [{ teil: "", pfad: null, form: z.form }] };
-  const wache = D6_LISTEN_WACHE.includes(key);
+  const blob = D6_BLOB_GESTEN[key] || null;
   zeilenTuerSetzen({
     domaene: z.domaene,
     passt: (k) => String(k || "") === key && !alsTeilGelesen(k),
     an: () => zeileSchreibenAn(z.domaene),
-    schreiben: (k, wert, basis) => (wache && entferntEintraege(basis, wert) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec)),
+    schreiben: (k, wert, basis) => (blob && blob(basis, wert) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec)),
   });
 }
 
