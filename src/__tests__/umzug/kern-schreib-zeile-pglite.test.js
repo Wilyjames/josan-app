@@ -669,7 +669,7 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     expect(mess.rpc, "ohne erkennbare Basis : nicht die Tür").toBe(rpcVor);
   });
 
-  it("(b5) Deploy B5 + U2, korrigiert nach R13 B1 : schreibt ein Auslöser um (Tür meldet `basis`), rechnet die wartende Geste gegen das, WORAUS sie gebaut ist (das Gesendete) — die Umschreibung bleibt stehen", async () => {
+  it("(b5) Deploy B5 + U2 : schreibt ein Auslöser EIGENE Zeilen um (Tür meldet `basis` nach Vertrag), ist das die nächste Basis — auch für die wartende Geste dahinter", async () => {
     await frisch(KARTE_EIN);
     const BK = "state:u1b5";
     await q("delete from public.app_state where key = $1", [BK]);
@@ -692,7 +692,7 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     });
     console.log("[U1-KERN] (b5) " + JSON.stringify({ basen, wert: await serverWert(BK) }));
     expect(basen[0]).toBe("[]");
-    expect(basen[1], "die wartende Geste rechnet gegen das Gesendete (P3 : der gespeicherte Text trägt fremde Zeilen)").toBe(JSON.stringify([{ id: "b5-1" }]));
+    expect(basen[1], "die wartende Geste rechnet gegen die Basis der Tür (eigene Zeile mit ihrem gespeicherten Text)").toBe(JSON.stringify([{ id: "b5-1", geprueft: true }]));
     expect(await serverWert(BK), "die Umschreibung des Auslösers bleibt").toEqual([{ id: "b5-1", geprueft: true }, { id: "b5-2", geprueft: true }]);
   });
 
@@ -871,5 +871,52 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     console.log("[U1-KERN] (w2) " + JSON.stringify({ konflikte: konflikte(), rpc: mess.rpc, rpc1, wert: await serverWert() }));
     expect(konflikte(), "keine zweite Kollision gegen die verworfene Basis").toBe(1);
     expect(mess.rpc, "die Tür wird für diese Attente nicht mehr gerufen (der heutige Weg der Bestätigung)").toBe(rpc1);
+  });
+
+  it("(gs) v2f Vertrag der Tür-Basis : ein Auslöser stempelt die EIGENE Zeile → nächste Änderung ohne falsche Kollision, der alte Cache geht nicht noch einmal ; fremde Zeilen der Projektion nie in der Basis", async () => {
+    await q("create table if not exists public.u1_gs_zaehler (n int)");
+    await q("delete from public.u1_gs_zaehler"); await q("insert into public.u1_gs_zaehler values (0)");
+    await q(`create or replace function public.u1_gs_wache() returns trigger language plpgsql as $f$
+      begin
+        if new.key = '${KEY}' then
+          if exists (select 1 from jsonb_array_elements(new.value::jsonb) e where e ->> 'id' = 'gs-3' and not (e ? 'stempel')) then update public.u1_gs_zaehler set n = n + 1; end if;
+          new.value := (select coalesce(jsonb_agg(case when e ->> 'id' = 'gs-3' then e || '{"stempel": "wache"}'::jsonb else e end), '[]'::jsonb)::text from jsonb_array_elements(new.value::jsonb) e);
+        end if;
+        return new;
+      end $f$`);
+    await q("drop trigger if exists u1_gs_wache on public.app_state");
+    await q("create trigger u1_gs_wache before update on public.app_state for each row execute function public.u1_gs_wache()");
+    const umschreibungen = async () => Number((await q("select n from public.u1_gs_zaehler"))[0].n);
+    try {
+      await frisch(KARTE_EIN);
+      await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "gs-1", z: "neu" }, { id: "gs-3", z: "neu" }])]);
+      await q("update public.u1_gs_zaehler set n = 0");
+      const A = await geraet(0, KARTE_EIN);
+      const setze = (l, d) => l.map((e) => (e.id === d.id ? d : e));
+      const r = await imGeraet(A, async () => {
+        const l0 = await A.S.sGet(KEY, []);
+        const l1 = setze(l0, { id: "gs-3", z: "unterschrieben" });
+        const aus = [];
+        const g = async (l) => { try { await A.S.sSet(KEY, l); aus.push("ok"); } catch (e) { aus.push("fehler " + e.message); } };
+        await g(l1);                                                   // die Wache stempelt gs-3
+        const u1 = await umschreibungen();
+        const l2 = setze(l1, { id: "gs-1", z: "gesendet" });
+        await g(l2);                                                   // alter Cache (gs-3 ohne Stempel), ändert NUR gs-1
+        const u2 = await umschreibungen();
+        await g(setze(l2, { id: "gs-3", z: "archiviert" }));           // gs-3 wirklich geändert (wie die App : flache Kopie des Caches)
+        return { aus, u1, u2 };
+      });
+      const wert = await serverWert();
+      console.log("[U1-KERN] (gs) " + JSON.stringify({ r, wert }));
+      expect(r.aus, "keine falsche Kollision").toEqual(["ok", "ok", "ok"]);
+      expect(r.u1).toBe(1);
+      expect(r.u2, "gs-3 ging mit dem alten Cache NICHT noch einmal an den Server").toBe(1);
+      expect(wert.find((e) => e.id === "gs-1").z).toBe("gesendet");
+      expect(wert.find((e) => e.id === "gs-3")).toMatchObject({ z: "archiviert", stempel: "wache" });
+    } finally {
+      await q("drop trigger if exists u1_gs_wache on public.app_state");
+      await q("drop function if exists public.u1_gs_wache()");
+      await q("drop table if exists public.u1_gs_zaehler");
+    }
   });
 });

@@ -29,9 +29,18 @@
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
 import { schreibZeile } from "../data/backendFlag.js";
-import { eintragAenderungenNachSpec, eintragAltNachSpec } from "./kvEintraege.js";
+import { eintragAenderungenNachSpec, eintragAltNachSpec, basisMitGespeichert } from "./kvEintraege.js";
 
 export const ZEILEN_DOMAENEN = new Map();
+
+// v2f : les lignes réécrites par un déclencheur, par clé : { gesendet (texte envoyé), gespeichert (texte stocké) }
+const UMGESCHRIEBEN = new Map();
+function umschreibungMerken(key, unterschiede) {
+  let m = UMGESCHRIEBEN.get(key);
+  if (!m) { m = new Map(); UMGESCHRIEBEN.set(key, m); }
+  for (const u of unterschiede) if (u.alt != null && u.neu != null) m.set((u.teil || "") + "\u0000" + u.id, { gesendet: JSON.stringify(u.alt), gespeichert: u.neu });
+  while (m.size > 500) m.delete(m.keys().next().value);
+}
 
 /** Der Schalter der Domäne, für DIESEN Browser (nur im Team-Modus). */
 export function zeileSchreibenAn(domaene) {
@@ -58,6 +67,13 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen
   if (basis === undefined) return ZEILE_BLOB;   // nichts gelesen : keine Basis, der heutige Weg
   const d = eintragAenderungenNachSpec(spec, JSON.stringify(basis === null ? leer(spec.teile) : basis), JSON.stringify(wert));
   if (!d) return ZEILE_BLOB;
+  // v2f (U2 B2, généralisé) : une ligne que le déclencheur a réécrite et que la geste porte encore telle qu'ENVOYÉE
+  // (vieux cache) n'est pas un changement de la personne — elle ne repart pas (pas de double écriture, la réécriture reste)
+  const um = UMGESCHRIEBEN.get(key);
+  if (um && um.size) {
+    d.aenderungen = d.aenderungen.filter((x) => { const u = um.get((x.teil || "") + "\u0000" + x.id); return !(u && x.alt != null && x.neu === u.gesendet && JSON.stringify(x.alt) === u.gespeichert); });
+    if (!d.aenderungen.length) return { ok: true, zeilen: [], nichts: true };
+  }
   // v2e (Write-Skew) : lignes de CONTRÔLE — {teil, id, alt?} ; alt absent = l'entrée telle que la base de génération la montre
   if (Array.isArray(pruefen) && pruefen.length) {
     const basisText = JSON.stringify(basis === null ? leer(spec.teile) : basis);
@@ -85,7 +101,19 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen
     if (tuerFehlt(error)) { console.warn("[schreibZeile] kv_zeilen_setzen fehlt — der heutige Weg", key); return ZEILE_BLOB; }
     throw Object.assign(new Error("kv_zeilen_setzen : " + (error.message || error.code)), { cause: error, code: error.code });
   }
-  if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true, ...(typeof data.basis === "string" ? { basis: data.basis } : {}) };   // v2d (B5) : le texte stocké quand un déclencheur a réécrit
+  if (data && data.ok) {
+    // v2d (B5) + v2f (R13 B1) : un déclencheur a réécrit → la base suivante = l'ENVOYÉ, où seules NOS lignes prennent le texte stocké
+    let basisNeu;
+    if (typeof data.basis === "string") {
+      const schreib = d.aenderungen.filter((x) => !x.pruefen);
+      // la base D'OÙ la geste est partie (G), où ses lignes écrites prennent leur texte stocké — les autres lignes restent celles de G
+      // (une réécriture connue y reste ; les lignes étrangères du texte stocké n'y entrent jamais)
+      basisNeu = basisMitGespeichert(spec, JSON.stringify(basis === null ? leer(spec.teile) : basis), data.basis, schreib);
+      const k = eintragAenderungenNachSpec(spec, JSON.stringify(wert), basisNeu || "null");
+      if (k) umschreibungMerken(key, k.aenderungen);
+    }
+    return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true, ...(typeof basisNeu === "string" ? { basis: basisNeu } : {}) };
+  }
   if (data && data.grund === "aus") return ZEILE_BLOB;   // Server noch AUS (Schalter nur hier umgelegt) : der heutige Weg
   const k = new Error(`Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
   k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "", ...(data && data.pruefen ? { pruefen: true } : {}) };

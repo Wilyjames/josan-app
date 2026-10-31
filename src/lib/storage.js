@@ -2768,7 +2768,7 @@ async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp){
   if(r===ZEILE_BLOB)return r;
   if(r===ZEILE_WARTET){console.warn("[storage] hors ligne — la ligne attend dans la file:",key);return;}
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
-  const gespeichert=r&&typeof r.basis==="string"?r.basis:json;spiegel(key,json);zeileGeschrieben(key,json,gespeichert);   /* v2e (LOW) : le miroir suit la ligne écrite, comme le blob */zeileHerkunft(key,val,json,zeileUhr());   // K1-UMZUG-U2 (cd46da526) + Deploy B5 : `basis` = le texte STOCKÉ quand un déclencheur a réécrit → ZEILE_STAND. R13 B1 (P3) : les objets de `val` viennent de `json`, PAS du texte stocké (il porte des lignes étrangères — projection) ; sinon la geste suivante du même état React les remettrait en silence
+  const gespeichert=r&&typeof r.basis==="string"?r.basis:json;spiegel(key,json);zeileGeschrieben(key,json,gespeichert);   /* v2e (LOW) : le miroir suit la ligne écrite, comme le blob */zeileHerkunft(key,val,gespeichert,zeileUhr());   // K1-UMZUG-U2 (cd46da526) + B5 + v2f (R13 B1) : `basis` d'une porte = l'ENVOYÉ où SEULES les lignes de la geste portent leur texte stocké (contrat des portes, kvEintraege.basisMitGespeichert ; la porte U2 le tient déjà) — jamais les lignes étrangères d'une projection. C'est la base suivante : ZEILE_STAND, attente plus récente, génération de `val`
   return r;
 }
 // KERN v2b : la ligne est écrite. La base devient `json` — pour CE navigateur (ZEILE_STAND, et pas une
@@ -2776,11 +2776,11 @@ async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp){
 // de ce qui n'est pas encore écrit).
 const ZEILE_ZEIT=new Map();
 function zeileGeschrieben(key,json,gespeichert){
-  const b=typeof gespeichert==="string"?gespeichert:json;   // B5 : ZEILE_STAND = le texte stocké
+  const b=typeof gespeichert==="string"?gespeichert:json;   // B5 / v2f : la base que la porte rend (contrat)
   ZEILE_STAND.set(key,b);ZEILE_ZEIT.set(key,zeileUhr());
   const o=ausstandLesen();if(!o[key]||!zeileKontoPasst(o[key]))return;
   if(o[key].json===json){ausstandErledigt(key,json);return;}
-  ausstandSchreiben({...o,[key]:{...o[key],zeileBasis:json}});   // R13 B1 (P3) : l'attente plus récente est bâtie sur CE QU'ON A ENVOYÉ (json), pas sur le texte stocké — il porte des lignes étrangères (projection) qu'elle remettrait ou effacerait en silence. Prix : au pire une collision nommée sur une ligne réécrite, jamais une perte
+  ausstandSchreiben({...o,[key]:{...o[key],zeileBasis:b}});   // v2f : la base de la porte (contrat : sans lignes étrangères)
 }
 async function zeilenTuerNachsenden(key,eintrag){
   if(!eintrag)return true;   // l'attente est déjà partie (un geste vivant l'a emportée, K3)
