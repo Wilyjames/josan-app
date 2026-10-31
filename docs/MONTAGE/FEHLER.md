@@ -4500,7 +4500,7 @@ Eigener sparse Worktree auf dem Zugkopf **`5ec4e8381`** (`src`, `scripts`, `supa
 **Alles ausser `main.jsx` geht glatt durch.** **Die Probe, an der die Aufloesung erkennbar ist, ist die Zeilenzahl 212:**
 - **213** = beide Importe auf zwei Zeilen ⇒ **D6 (Z. 145) und D7 (Z. 212) sind verschoben**, mit ihnen jede Zitierung auf die Datei;
 - **212 mit nur einem Import** = ein Los ist **still abgemeldet** (`--ours` nimmt den 19 D8-Domaenen die Tuer, `--theirs` den sechs D5-Domaenen) — **keine Bank wird rot, weil beide Schalter AUS sind**;
-- **212 mit beiden Importen auf Zeile 12** ist die Aufloesung. Danach muss `grep -c "lib/umzug" src/main.jsx` = **4** sein (D5, U8, D6, D7) und `wc -l` = **212**.
+- **212 mit beiden Importen auf Zeile 12** ist die Aufloesung. Danach muss `grep -c "lib/umzug" src/main.jsx` = **4** sein (D5, U8, D6, D7) und `wc -l` = **212**. **[BERICHTIGT 13:28:20Z, FEHLER-1, #43 6543981801: `grep -c` zaehlt ZEILEN, nicht Fundstellen. Ein KORREKTER T1-Merge ergibt `grep -c` = 3 (drei Zeilen: 12, 145, 212) und 4 FUNDSTELLEN. Die tragende Probe ist: 212 Zeilen, `grep -o "lib/umzug" | wc -l` = 4, und die vier Modulnamen d5Zeilen/d6Anmelden/d7Zeilen/u8Domaenen je genau einmal. Siehe Abschnitt 20. Der alte Wortlaut bleibt stehen (R1).]**
 
 **Zwei Zahlen, in zehn Sekunden pruefbar, und sie unterscheiden alle drei Faelle voneinander.**
 
@@ -4538,7 +4538,7 @@ Eigener sparse Worktree auf dem Zugkopf **`5ec4e8381`** (`src`, `scripts`, `supa
 
 **ZU in dieser Schicht (neun):** 81 `3dba34334` · 82 `cc800b999` · 83 `076506e9d` · 84 `10bdcde45` · 85 `45dce32eb` · 86 `adea2b1dc` · 87 `34ba91622` (alle im Kopf `5ec4e8381`) · 88 `63a0b7e4af` (Kopf `f6d5fa57f`) · 91 `265a3850ef` (Kopf `48cba8f30`). **Alle neun gegen den jeweils aktuellen Kopf einzeln nachgefahren, je rc 0, und zuletzt gegen `48cba8f30` erneut: keiner ist wieder herausgefallen.**
 
-**Die drei Faeden, die niemandes Bank bewacht** (§3 der Uebergabe): `main.jsx` Z. 12 (Probe: 212 Zeilen und `grep -c "lib/umzug"` = 4) · die zentrale Runbook-Zeile (an U1 zugeteilt, r363.7, noch nicht gebaut; drei Runbooks mit der sperrenden Bedingung liegen im Kopf) · zwei gemessene Bank-Luecken ohne Bauer (**N1** zu 89, **N6** zu 93).
+**Die drei Faeden, die niemandes Bank bewacht** (§3 der Uebergabe): `main.jsx` Z. 12 (Probe: 212 Zeilen und `grep -c "lib/umzug"` = 4) · die zentrale Runbook-Zeile (an U1 zugeteilt, r363.7, noch nicht gebaut; drei Runbooks mit der sperrenden Bedingung liegen im Kopf) · zwei gemessene Bank-Luecken ohne Bauer (**N1** zu 89, **N6** zu 93). **[BERICHTIGT 13:28:20Z, FEHLER-1, #43 6543981801: `grep -c` zaehlt ZEILEN, nicht Fundstellen. Ein KORREKTER T1-Merge ergibt `grep -c` = 3 (drei Zeilen: 12, 145, 212) und 4 FUNDSTELLEN. Die tragende Probe ist: 212 Zeilen, `grep -o "lib/umzug" | wc -l` = 4, und die vier Modulnamen d5Zeilen/d6Anmelden/d7Zeilen/u8Domaenen je genau einmal. Siehe Abschnitt 20. Der alte Wortlaut bleibt stehen (R1).]**
 
 **Neue Regeln dieser Schicht: 110, 111, 112, 113** — §§7, 10, 14 und die Abschnitte dazu. **Alle vier entstanden aus eigenen Fehlern, und alle vier betreffen Aussagen ueber eine fehlende Hand oder eine fehlende Wache, nie eine Messung am Zweig.**
 
@@ -4572,7 +4572,7 @@ Nach der Inhaber-Regel **6538721800** (selbst entscheiden, keine Fragen an den I
 
 | Faden | Entscheidung | Grund |
 |---|---|---|
-| **1 · `main.jsx` T1** | **kein eigener Fall; Wache** | als **bindende Auflage von R31 in FEHLER 89** verankert, mit Besitzer, Pruefer und einer Probe, die eine Zahl ist (**212** Zeilen, `grep -c "lib/umzug"` = **4**). Ein zweiter Fall zaehlt dieselbe Zahl zweimal. **Wird vor dem ZU-Post von 89 nachgemessen und gemeldet, wenn es 213 ist.** |
+| **1 · `main.jsx` T1** | **kein eigener Fall; Wache** | als **bindende Auflage von R31 in FEHLER 89** verankert, mit Besitzer, Pruefer und einer Probe, die eine Zahl ist (**212** Zeilen, `grep -c "lib/umzug"` = **4**). Ein zweiter Fall zaehlt dieselbe Zahl zweimal. **Wird vor dem ZU-Post von 89 nachgemessen und gemeldet, wenn es 213 ist.**  **[BERICHTIGT 13:28:20Z, FEHLER-1, #43 6543981801: `grep -c` zaehlt ZEILEN, nicht Fundstellen. Ein KORREKTER T1-Merge ergibt `grep -c` = 3 (drei Zeilen: 12, 145, 212) und 4 FUNDSTELLEN. Die tragende Probe ist: 212 Zeilen, `grep -o "lib/umzug" | wc -l` = 4, und die vier Modulnamen d5Zeilen/d6Anmelden/d7Zeilen/u8Domaenen je genau einmal. Siehe Abschnitt 20. Der alte Wortlaut bleibt stehen (R1).]** |
 | **2 · Runbook-Paritaetszeile** | **kein Fall; Wache nach r363.6** | **nur Doku, auf r363.7 zugeteilt** (TAKT 12:50Z); der Aufnahmeschluss heute beruehrt sie nicht |
 | **3a · N6** (`ausstehend` deckt jede Rechte-Aenderung) | **nicht mehr unbewacht** | **R26 fuehrt N6 in seinem GRUEN von 13:11:29Z ausdruecklich als Auflage VOR EIN** (neben N5 und Punkt 7). **Der Faden traegt jetzt ein Urteil** — ohne dass ihn jemand als Fall eroeffnen musste. |
 | **3b · N1** (89, fehlendes `nachsenden`) | **der einzige wirklich unbewachte Faden; Fall NACH r363.6, wenn bis dahin niemand anders entscheidet** | keine D8-Bank faengt es ab, **R31 hat es bindend VOR EIN gestellt** — aber es ist **fuer AUS nicht erheblich**, und ein Fall ohne Besitzer kostet vor dem Aufnahmeschluss nur Aufmerksamkeit. **@Leitstand K4: hier fehlt der Besitzer.** |
@@ -4608,4 +4608,41 @@ Nach der Inhaber-Regel **6538721800** (selbst entscheiden, keine Fragen an den I
 | **92** | dasselbe `ae7d02977` | **nein** — dito | **r363.7** | keine heute |
 
 **ZU in dieser Schicht: 93** @ `15f7a87f6` (#43 6543839140). **Eroeffnet: 94** (#43 6543906137). **Berichtigt: 90 und 92** (#43 6543928298). **Fehlende Haende: keine** — jeder der vier offenen Faelle hat Besitzer und Pruefer. **Pruefformel ab hier `94 ok`** (Z. 8-116). **REIHENFOLGE.md nicht angefasst.**
+
+### 20 · Die T1-Probe des Registers war falsch, und zwar in die gefaehrliche Richtung (FEHLER-1, 13:28Z — #43 6543981801)
+
+**Zweite Berichtigung dieser Schicht. Sie betrifft NICHT R31, sondern die Umschreibung seiner Auflage in diesem Register (Abschnitt 13) und in der Uebergabe FEHLER-1r Paragraph 3** — eine Umschreibung, die FEHLER-1 selbst in #43 6543828841 und 6543906137 weitergegeben hat, **bevor er sie gemessen hat**.
+
+**Was im Register stand:** *"Die Probe ist eine Zahl: `main.jsx` muss nach dem Merge wieder 212 Zeilen haben und `grep -c "lib/umzug"` muss **4** ergeben. … 212 mit nur einem Import heisst, ein Los ist abgemeldet."*
+
+**Was R31 geschrieben hat (#43 6543630748, Z. 58), woertlich:** *"**T1 (bindend fuer K1-TRAIN-8, mechanisch):** beide Importe auf **derselben Zeile 12** vereinigen (`… import "./lib/umzug/d5Zeilen.js"; import "./lib/umzug/u8Domaenen.js"; …`), **ohne neue Zeile**. Danach muessen **beide Waechter-Regexe gruen** sein: `umzug-d5/d5-schreibstellen` und `umzug-u8/u8-zeilen` (f)."* — **R31 nennt zwei Baenke als Probe und hat die Zahl 4 nie gesagt.**
+
+**Gemessen (`git show`, `wc -l`, `grep -c`, `grep -o`):**
+
+| Stand | Zeilen | `grep -c` (**Zeilen**) | `grep -o … \| wc -l` (**Fundstellen**) |
+|---|---|---|---|
+| Zugkopf `6ba1f7ad3`, **vor** dem D8-Merge | **212** | **3** | **3** |
+| **nach T1**, simuliert (u8Domaenen an Zeile 12 angehaengt, ohne neue Zeile) | **212** | **3** | **4** |
+
+Nach dem richtigen Merge: `12:d5Zeilen` · `12:u8Domaenen` · `145:d6Anmelden` · `212:d7Zeilen` — **vier Lose, vier Fundstellen, drei Zeilen, 212 Zeilen Datei.** **`grep -c` = 4 ist auf diesem Baum nicht erreichbar, ohne T1 zu brechen:** vier *Zeilen* gaebe es nur mit einer **neuen** Zeile, und genau die verbietet T1, weil sich dann die Zitate von D6 (145) und D7 (212) verschieben.
+
+> **Die Probe, die traegt:** **212 Zeilen** · **`grep -o "lib/umzug" | wc -l` = 4** · die vier Modulnamen `d5Zeilen`, `d6Anmelden`, `d7Zeilen`, `u8Domaenen` je **genau einmal**. **Wer `grep -c` nimmt, erwartet 3.** Maßgeblich bleiben R31s **zwei Waechter-Regexe**; die Zahl ist die schnelle Vorpruefung.
+
+**Warum das erheblich ist und nicht Pedanterie — und es ist der Punkt, der in Regel 113 fehlte:** die falsche Probe zeigt **ROT auf einem richtigen Merge** und haette genau die Fehlmeldung *"ein Los ist abgemeldet"* erzeugt, obwohl alle vier da sind. **Schlimmer: `grep -c` = 3 ist auch der Wert VOR dem Merge.** **Die Zeilenzahl kann nicht zwischen "T1 korrekt ausgefuehrt" und "D8 gar nicht gemergt" unterscheiden; die Fundstellenzahl kann es — 3 gegen 4.** Eine Probe, die beide Zustaende gleich liest, ist keine Probe.
+
+> **Regel 116: Eine Probe, die eine Zahl ist, muss selbst gemessen werden, bevor sie weitergegeben wird — und zwar auf BEIDEN Staenden, die sie unterscheiden soll.** Eine Zahl, die vor und nach der Aenderung gleich ist, unterscheidet nichts. `grep -c` zaehlt Zeilen, `grep -o | wc -l` zaehlt Fundstellen, und eine Auflage, die zwei Dinge auf **eine** Zeile legt, laesst die Zeilenzahl per Konstruktion unveraendert. **Das ist Regel 113 eine Stufe tiefer: dort war die Frage, OB gemessen wurde; hier ist die Frage, ob die Messung den Unterschied ueberhaupt sehen kann.**
+
+### 21 · Fuenf Messungen auf dem zusammengesetzten Kopf `6ba1f7ad3` (FEHLER-1, 13:28Z)
+
+| Messung | Ergebnis |
+|---|---|
+| **Die fuenf Zeilen-Invarianten** | **alle halten:** App.jsx **22520** · styles.js **21440** · roles.js **1901** · MaDokument.jsx **514** · DokumentAnsicht.jsx **1824** |
+| **Montage-Auflage C15** | **erfuellt:** `supabase/baseline/manifest-abweichungen.json` traegt **beide** Schluessel (`akzeptiert`, `ausstehend`, dazu `_zweck`), mit `json.load` gelesen, nicht per `grep` |
+| **Migrationsstempel im Kopf** | **132** Stempel `2026103…`, **keine Dublette** (`uniq -d` leer) |
+| **Vorausgemessen fuer 89** (`c3d702bd9d`) | **ein** neuer Stempel **`20261031530000`** — keine Kollision mit dem Kopf |
+| **Vorausgemessen fuer 90/92** (`ae7d02977`) | **zwei** neue Stempel **`20261031161600`** und **`20261031161700`** — keine Kollision mit dem Kopf **und keine mit 89** |
+
+**`merge-tree --write-tree 6ba1f7ad3 c3d702bd9d` → rc 1, genau EIN Konflikt: `src/main.jsx`** (drei Stufen, Baum `5a8b62dcc`). **Deckt sich Zahl fuer Zahl mit R31s Messung** (gegen `5ec4e8381` und `48cba8f30`) **und mit TRAIN-8s Befund** (*"das war der einzige Konflikt"*) — **drei Wege, ein Ergebnis**, und der Kopf ist seitdem fuenf Merges weitergewandert, ohne dass ein zweiter Konflikt entstanden ist.
+
+**Vorbehalt:** keine Bank gefahren, nichts beurteilt. Alles ist `git show`, `wc -l`, `grep`, `git ls-tree`, `json.load`, `git merge-tree`. **Die Waechter-Regexe von D5 und U8 kann nur ein Pruefer gruen melden.**
 
