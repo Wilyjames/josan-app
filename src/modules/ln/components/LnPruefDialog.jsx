@@ -15,10 +15,17 @@
 //  Classes existantes seulement (`lnp-form`, `lnp-hinweis`, `lnp-akt`).
 // ============================================================
 import { tt } from "../../../i18n.js";
+import KorrekturGrundFeld from "./KorrekturGrundFeld.jsx";
 
 export const KORREKTUR_OHNE_MANGEL = "Ohne genannten Mangel wird keine Korrektur angefordert.";
 
-export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehmen, onKorrektur }) {
+//  B-06 · K1E-08 (K1-Entscheide 31.10.2026) — `grundListe` : le réglage du LN
+//  (`sd.lnKorrekturGrundListe`). AUS (standard) : le texte libre d'aujourd'hui,
+//  inchangé. AN : `KorrekturGrundFeld` (la liste des motifs de la maison, note
+//  libre pour chaque motif, « Sonstiges » exige sa note) ; `onKorrektur(text,
+//  code)`. `onGrundListeSetzen(an)` : la ligne du réglage, seulement si
+//  l'appelant sait l'écrire.
+export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehmen, onKorrektur, grundListe = false, onGrundListeSetzen = null }) {
   if (!wert) return null;
   const schliessen = () => setWert(null);
   if (wert.art === "annehmen") {
@@ -45,6 +52,25 @@ export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehme
   }
   const grund = String(wert.grund == null ? "" : wert.grund);
   const leer = !grund.trim();
+  const einstellung = typeof onGrundListeSetzen === "function" && (
+    <div className="lnp-feld" data-testid="ln-korrektur-grundliste-einstellung">
+      <label className="chk">
+        <input type="checkbox" checked={!!grundListe} disabled={laeuft}
+          data-testid="ln-korrektur-grundliste" onChange={(e) => onGrundListeSetzen(e.target.checked)} />
+        {tt("Korrektur-Gründe als Auswahlliste anbieten")}
+      </label>
+      <span className="lnp-hinweis">{tt("Einstellung für das ganze LN-Postfach. Standard: freier Text. Mit der Liste bleibt die Notiz frei; „Sonstiges“ braucht eine Notiz.")}</span>
+    </div>);
+  if (grundListe) {
+    return (
+      <div role="dialog" data-anker="ln-postfach.pruef-dialog" data-art="korrektur" data-grundliste="an">
+        <KorrekturGrundFeld vorschlag={grund} laeuft={laeuft} tt={tt}
+          onSenden={(text, code) => onKorrektur(text, code)} onAbbrechen={schliessen}>
+          {einstellung || null}
+        </KorrekturGrundFeld>
+      </div>
+    );
+  }
   return (
     <div className="lnp-form" role="dialog" data-anker="ln-postfach.pruef-dialog" data-art="korrektur">
       <label className="lnp-feld lnp-breit">
@@ -63,6 +89,7 @@ export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehme
           {tt("Abbrechen")}
         </button>
       </div>
+      {einstellung || null}
     </div>
   );
 }

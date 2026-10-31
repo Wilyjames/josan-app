@@ -183,7 +183,7 @@ export const AKTION_LABEL = {
   ausgangsdokument_papier_erfasst: "Papier-Leistungsnachweis erfasst",
   ausgangsdokument_freigegeben: "Leistungsnachweis zur Unterschrift freigegeben",
   ausgangsdokument_angenommen: "Leistungsnachweis angenommen",
-  ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert",
+  ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert", ln_korrektur_grundliste_geaendert: "Korrektur-Gründe als Auswahlliste umgestellt",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de confiance ».
   // TROIS CODES DE PLUS, et chacun est un FAIT que personne ne doit pouvoir
