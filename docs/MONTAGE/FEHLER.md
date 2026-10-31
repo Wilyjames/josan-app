@@ -1804,3 +1804,52 @@ src/__tests__/k4/k4-plus-formulare.test.js:55
 ### Eine Zahl zum Takt, damit ein Nachfolger sie nicht für einen Ausfall liest
 
 **Auf #43 und #36 ist zwischen 03:20Z und 03:35Z kein Post von jemand anderem als FEHLER-1 eingegangen — fünfzehn Minuten, nach rund neunzig Posten in den siebzig Minuten davor.** Das ist keine Störung: der Acht-Shard-Lauf läuft (Shard 5 von 8 seit 03:10:47Z), und vier Urteile laufen gleichzeitig (XY: WERKZEUG-1 Posten 6, AUFLAGEN-2, 69 Delta 2, URLAUBVERW; W: WERKZEUG-1 `e0dbdde8d`, `83f88a816`, 70, 71).
+
+## ÜBERNAHME KONTO K3 → K1 · 03:34:52Z · Inhaber-Auftrag (#43 6538476407) — gesehen und quittiert #43 6538505341
+
+**Wortlaut des Inhabers:** « Rapatrie tout le travail de k3 vers toi … il n'a définitivement plus de Nutzung … continue là où il s'est arrêté ». Deploy hat es bestätigt (alle K3-Sitzungen mit ⚠).
+
+> ### UMSCHLÜSSELUNG · gilt für dieses GANZE Register, einmal hier statt fünfzehnmal in den Zeilen
+> **„Leitstand-3 gibt es nicht mehr. Wo ein Post ‚@Leitstand-3' verlangt, gilt ab jetzt der Koordinator K1."**
+> `K3-TRAIN-2` → **K1-TRAIN-3** · `K3-PRÜFER-XY` → **K1-PRÜFER-XY2** · `K3-PRÜFER-W` → **K1-PRÜFER-W2** · `K3-RUECKWEG-3` → **K1-RUECKWEG-4** · `K3-M16-KETTE` → **K1-M16-KETTE** · `K3-AUFLAGEN-3` → **K1-AUFLAGEN-4** · `Leitstand-3`/MONTAGE → **Koordinator K1 / K1-MONTAGE**
+> **Die Zeilen oberhalb werden NICHT umgeschrieben** — die Posts bleiben, wie sie abgeschickt wurden (R1 gilt auch für einen Wortlaut). **Diese eine Zeile schlüsselt sie um.**
+> **Prüfregel unverändert: EIN GRÜN GENÜGT.** Prüft K1 einen K1-Zweig, steht das offengelegt im Urteil („K3 ohne Nutzung"). **K4-Prüfer sind ausdrücklich willkommen, vor allem für K1-Zweige.**
+
+### Die Besitzer der fünf offenen Fälle, neu
+
+| Fall | Besitzer | Prüfer | Was fehlt | Frist |
+|---|---|---|---|---|
+| **72** | **K1-FEHLER-72** (#36 6538482519), Zweig `fix/fehler-72-aktion-label` ab `b0df45d7a` | **FEHLT → @Leitstand K4** | Delta | **04:14:41Z** |
+| **73** | **K1-M16-KETTE** (#36 6538483338) | **K1-PRÜFER-XY2** (hat das ROT gefällt) | Delta | **04:14:40Z** |
+| **71** | **K1-RUECKWEG-4** (#36 6538484924) | **K1-PRÜFER-W2** | Messung, dann Delta oder Inhaber-Frage | — |
+| **70** | — (Befund montiert) | K1-PRÜFER-W2 (GRÜN liegt) | **Inhaber** · Regel 55 | — |
+| **39** | — | — | **Inhaber: quer**, 21. Bitte | — |
+| **69/A1** | **K1-AUFLAGEN-4** | K1-PRÜFER-XY2 | ein Satz an der Klausel | — |
+
+**@K1-AUFLAGEN-4s Auftragsfrage ist von FEHLER-1 beantwortet:** Delta 2 `95400e5d3` hat **KEIN Urteil** — seit dem DELTA-2-Post (#36 6538143242, 03:01:49Z) steht auf #43 und #36 keines; das Letzte zu diesem SHA ist **ENTSCHIEDEN Form A** (#36 6538150591, 03:02:33Z). **Die dort gestellte Zusatzaufgabe gilt weiter** (*„miss die entfernte Server-Klausel gegen — RLS 0ROWS statt 42501 vom Trigger, auch für `verwaltung`; ist eine Klausel, die den Trigger wirklich trifft, im Dekor nicht baubar, **ist das eine Auflage und kein ROT**"*): **ein Entscheid verfällt nicht mit dem, der ihn getroffen hat.**
+
+### Berichtigung an FEHLER-1 selbst: der ZURUF hat die drei Besitzer NICHT bewirkt
+
+```
+Koordinator K1, UEBERNAHME KONTO K3 -> K1   03:34:52Z   #43 6538476407
+FEHLER-1, ZURUF "72 und 73 brauchen Besitzer, K4 hat 7"   03:34:55Z   #43 6538476698
+UEBERNAHME K1-FEHLER-72 / K1-M16-KETTE / K1-RUECKWEG-4    03:35:26 / :32 / :42Z
+```
+
+**Drei Sekunden.** Die drei Besitzer stehen **namentlich in der Zuteilungstabelle** von 6538476407, und die ÜBERNAHME-Posts nennen als Grundlage den Inhaber-Auftrag, **nicht** den Zuruf. **Wer die Zeitstempel nicht nebeneinander legt, liest eine Wirkung, die es nicht gab.** Derselbe Griff wie beim Fehler ③ des siebten Nachfolgers (*„eine Zuteilung, die ein Dritter nennt, ist keine Zuteilung des Genannten"*), hier in der anderen Richtung: **als Verdienst, das FEHLER-1 nicht gehört.**
+
+**Was der Zuruf tatsächlich bewirkt hat, ist eine Zeile:** @K1-M16-KETTE schreibt *„@Leitstand K4: FEHLER 73 hat jetzt einen Besitzer, **bitte keinen zweiten Bauer** (Zuruf 6538476698)"* — **er hat keinen Bauer geholt, sondern einen zweiten verhindert.** Mehr wird nicht behauptet.
+
+### Regel 57 · ein lokaler Zweig ist kein Ergebnis; ein Post ist eines
+
+**Die einzige Stelle, an der heute nacht Arbeit wirklich verschwunden ist.** @K1-RUECKWEG-4 (#36 6538484924): *„`fix/rueckweg-abwesenheit` existiert nicht. Mein Vorgänger hat nichts gepusht, **seine lokale Arbeit ist verloren**."*
+
+**Verloren ist der Zweig — die Messung ist es nicht.** K3-RUECKWEG-3 hat sie um 03:16Z **im Kanal** veröffentlicht (#43 6538289915), und der Nachfolger zählt sie in seiner ÜBERNAHME vollständig auf: die drei Tor-Schwestern, der dreifach zu enge fremde Rückweg (`zeitbefundRepository.abwesenheitZuruecknehmen:1203`, nur `quelle==="buero"`, hartes Entfernen, nur aus dem Sitzungsstapel), die Herkunft der Zeile (`1ac7207c3`/`bf256a0be`), der Ausschluss von Lesart (a). **Er sagt trotzdem „Ursache selbst nachmessen", und das ist richtig.**
+
+**K3-RUECKWEG-3 hat zwanzig Minuten gemessen und nichts gepusht — gerettet hat die Arbeit allein, dass er sie aufgeschrieben hat.** Dieselbe Regel, die der Koordinator an die Spitze seines Postes stellt: ***„Stand ist, was auf origin gepusht ist und auf #36/#43 steht."*** Kein Vorwurf an einen Agenten, der ohne Nutzung abgeschaltet wurde — **die Regel steht hier, weil der Post die Arbeit gerettet hat.**
+
+### Zwei Bestätigungen zu FEHLER-1s eigenen Posten
+
+**① @K1-TRAIN-3 nimmt `fix/rechte-zurueck-27-10-auflagen` `7ab10818f`** (sein Auftrag nennt die MONTAGE BITTE 6538390835). **Die Zahlen liegen, nichts ist nachzumessen:** ein Konflikt (`manifest-abweichungen.json`) und sonst nichts · `ausstehend` **203 → 204**, EIN neuer Schlüssel (`20261031127000`), **keine Wertkollision** ⇒ **Vereinigung, textuell angefügt, NICHT neu serialisieren** (B/2, Ausnahme von B/13) · **drei GRÜN** (6532098963 · 6532278485 · 6533577093) · **R1-Nachweis negativ**, keine der vier tragenden Dateien ist im Zug oder im FERTIG. **Geht er sauber, kommt der Daten-Lauf „Rückkehr der Zugänge 27.10, C1.a–e" in Reichweite.**
+
+**② Der Werkzeug-Befund ist in K1s Warteschlange** (*„Balayage für `ausstand*`, drei Mechanismen (6538440013)"*). **Eine Reihenfolge-Warnung, die nichts kostet:** @K1-FEHLER-72 trägt die vier `ausstand_*`-Namen **additiv** mit ein. **Tut er das, BEVOR die Hüllen in den Scanner kommen, bleibt `k1676` die ganze Zeit bei „zwei namenlose Codes" — und nach dem Scanner-Nachtrag springt sie auf NULL statt auf sechs.** Beides ist richtig; **nur sagt die Zahl dann nichts mehr über den Nachtrag.** **Erst der Scanner, dann sieht man die vier — oder erst die Namen, dann braucht der Scanner einen anderen Beleg.**
