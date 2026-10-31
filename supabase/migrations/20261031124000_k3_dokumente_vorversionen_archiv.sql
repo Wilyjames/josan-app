@@ -811,7 +811,7 @@ declare
     '{"id":"probe-v2","wurzel":"probe","vorgaenger":"probe-v1","version":2,"vorlage":"probe","zustand":"Entwurf","ausgabe":{"dateiId":"f1"}},' ||
     '{"id":"probe-v3","wurzel":"probe","vorgaenger":"probe-v2","version":3,"vorlage":"probe","zustand":"Entwurf"},' ||
     '{"id":"allein","wurzel":"allein","version":1,"vorlage":"probe","zustand":"archiviert"}]';
-  n_weg int; n_halt int; g text;
+  n_weg int; n_halt int; g text; fehlend text[];
 begin
   -- AUCUNE ÉCRITURE : la règle se prouve sur du TEXTE inventé. La vraie clé
   -- n'est pas lue, pas écrite, pas effleurée par cette migration.
@@ -844,10 +844,16 @@ begin
   end if;
 
   -- ⑤ : aucune table du schéma public ne reste sans classe (garde ②④ du banc wache2).
-  if exists (
-    select 1 from pg_class c join pg_namespace ns on ns.oid = c.relnamespace
-     where ns.nspname = 'public' and c.relkind in ('r', 'p') and not c.relispartition
-       and not exists (select 1 from public.tabellen_klassen t where t.tabelle = c.relname)) then
-    raise exception 'DOK-SCHLANK : il reste des tables sans classe';
+  -- LA GARDE NOMME LES TABLES, comme les trois plus anciennes de cette famille
+  -- (array_to_string(fehlend, ', ')) : un « il reste des tables sans classe »
+  -- sans nom laisse celui qui le lit rouvrir la requête à la main pour savoir
+  -- LAQUELLE, et c'est précisément ce que la sortie d'usine refusera plus tard
+  -- sans pouvoir dire pourquoi.
+  select coalesce(array_agg(c.relname order by c.relname), '{}') into fehlend
+    from pg_class c join pg_namespace ns on ns.oid = c.relnamespace
+   where ns.nspname = 'public' and c.relkind in ('r', 'p') and not c.relispartition
+     and not exists (select 1 from public.tabellen_klassen t where t.tabelle = c.relname);
+  if array_length(fehlend, 1) > 0 then
+    raise exception 'DOK-SCHLANK : il reste des tables sans classe: %', array_to_string(fehlend, ', ');
   end if;
 end $$;
