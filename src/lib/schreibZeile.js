@@ -1,0 +1,79 @@
+// ============================================================
+//  K1-UMZUG-U1 · KERN (31.10.2026, Koordinator #43 6541892984, KV-PLAN
+//  « Étape 6 ») — DIE ZEILE STATT DES BLOBS, für jede Domäne.
+//
+//  Eine Domäne meldet sich mit EINEM Aufruf an :
+//
+//    zeilenDomaeneAnmelden({ domaene: "dossiers", re: /^state:dossiers$/,
+//      teile: [{ teil: "", pfad: null, form: "liste" }] });
+//
+//  (dieselbe Spezifikation wie lib/kvEintraege.js SPEC ; auf dem Server
+//  dieselbe Zeile in `kv_zeilen_domaenen`, Migration 20261031160000, in der
+//  Migration DES LOSES). Danach gilt, NUR bei
+//  `read_from["schreib_zeile.<domaene>"] = "ein"` (Standard AUS) :
+//    · `sSet(key, wert)` rechnet die Änderungen je Eintrag gegen den Wert, den
+//      dieser Browser zuletzt gelesen/geschrieben hat, und schickt NUR sie an
+//      `kv_zeilen_setzen` (CAS je Zeile über `alt`). Der Server schreibt die
+//      Zeile (`kv_zeilen`, mit Version) und zieht die KV-Kopie in derselben
+//      Transaktion nach — mit den Rechten des Aufrufers (Rechte unverändert).
+//    · zwei Geräte an zwei Einträgen : keine Kollision mehr ;
+//    · dieselbe Zeile inzwischen geändert : Kollision (`k.kollision`,
+//      `k.zeilenKonflikt`), NICHTS wird überschrieben ;
+//    · nicht als Einträge ausdrückbar (Struktur, kein gelesener Stand) oder
+//      Server noch AUS : der heutige Weg (ZEILE_BLOB), unverändert ;
+//    · Netz weg : die Schlange wie heute (ZEILE_WARTET).
+//  Schalter AUS : nichts davon läuft (storage.js prüft nur `an()`).
+// ============================================================
+import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
+import { schreibZeile } from "../data/backendFlag.js";
+import { eintragAenderungenNachSpec } from "./kvEintraege.js";
+
+export const ZEILEN_DOMAENEN = new Map();
+
+/** Der Schalter der Domäne, für DIESEN Browser (nur im Team-Modus). */
+export function zeileSchreibenAn(domaene) {
+  if (DEMO || !istTeamModus()) return false;
+  try { return schreibZeile(domaene); } catch { return false; }
+}
+
+/** Netz statt Antwort : kein Code, oder der Fehler des Browsers. */
+export function netzFehler(error) {
+  const m = String((error && error.message) || error || "");
+  return !(error && error.code) && /fetch|network|netz|load failed|timeout/i.test(m);
+}
+
+const leer = (teile) => (teile[0] && teile[0].pfad === null && teile[0].form === "liste" ? [] : {});
+
+/** Die Tür der generischen Domäne : Änderungen je Eintrag → kv_zeilen_setzen. */
+export async function zeileSchreiben(key, wert, basis, spec) {
+  if (basis === undefined) return ZEILE_BLOB;   // nichts gelesen : keine Basis, der heutige Weg
+  const d = eintragAenderungenNachSpec(spec, JSON.stringify(basis === null ? leer(spec.teile) : basis), JSON.stringify(wert));
+  if (!d) return ZEILE_BLOB;
+  const { supabase } = await import("../supabase.js");
+  let antwort;
+  try { antwort = await supabase.rpc("kv_zeilen_setzen", { p_key: key, p_aenderungen: d.aenderungen }); }
+  catch (e) { if (netzFehler(e)) return ZEILE_WARTET; throw e; }
+  const { data, error } = antwort || {};
+  if (error) {
+    if (netzFehler(error)) return ZEILE_WARTET;
+    throw Object.assign(new Error("kv_zeilen_setzen : " + (error.message || error.code)), { cause: error, code: error.code });
+  }
+  if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true };
+  if (data && data.grund === "aus") return ZEILE_BLOB;   // Server noch AUS (Schalter nur hier umgelegt) : der heutige Weg
+  const k = new Error(`Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
+  k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "" };
+  throw k;
+}
+
+/** Meldet eine Domäne an (Client-Seite). `re` auf den Schlüssel ohne `demo:` ;
+ *  `demo:` bleibt immer beim heutigen Weg. */
+export function zeilenDomaeneAnmelden({ domaene, re, teile }) {
+  const spec = { domaene, teile };
+  ZEILEN_DOMAENEN.set(domaene, { domaene, re, teile });
+  zeilenTuerSetzen({
+    domaene,
+    passt: (key) => !String(key || "").startsWith("demo:") && re.test(String(key || "")),
+    an: () => zeileSchreibenAn(domaene),
+    schreiben: (key, wert, basis) => zeileSchreiben(key, wert, basis, spec),
+  });
+}

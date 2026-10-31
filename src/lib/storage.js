@@ -464,7 +464,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // on aurait montré à quelqu'un que sa saisie n'existe pas.
       const wartend=ausstandWert(key);
       if(wartend!=null)return withFallback(JSON.parse(wartend),fb);
-      if(r&&r.value!=null){spiegelGelesen(key,r.value);versionWertMerken(key,r,stand);return withFallback(JSON.parse(r.value),fb);}
+      if(r&&r.value!=null){spiegelGelesen(key,r.value);versionWertMerken(key,r,stand);zeileGelesen(key,r.value);return withFallback(JSON.parse(r.value),fb);}
       geprueftWerte.delete(key);return repliKopie(fb);   // 03.09 (14 h) : « clé absente » — un repli par appelant
     }catch(e){ // hors ligne / réseau : dernier état connu
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
@@ -767,6 +767,7 @@ function seriellSchreiben(key,fn){
 }
 
 export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKontoAngleichen();const kGen=kontoGen;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
+  if(zeilenTuerZu(key)){const zt=await zeilenTuerSchreiben(key,val);if(zt!==ZEILE_BLOB)return zt;}   // K1-UMZUG-U1 KERN : bei schreib_zeile.<domaene> = ein schreibt die Tür der Domäne die Zeile, nicht den Blob (fin du fichier)
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
   // qu'une vraie collision. (Avant `MEM` et avant l'horodatage : ce refus ne
@@ -1441,6 +1442,7 @@ async function ausstandSendenIntern(){
     // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
     // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
     if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}
+    if(zeilenTuerZu(key)){try{if(await zeilenTuerNachsenden(key,o[key])){gesendet++;continue;}}catch(f){if(!netzFehler)netzFehler=f;continue;}}   // K1-UMZUG-U1 KERN : ce qui attend part par la porte de la ligne (fin du fichier)
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
@@ -2668,4 +2670,52 @@ function teilMitGrund(x){
   const art=f&&f.art?f.art:null;
   const teilText=!art?"vom Server abgelehnt":TEIL_GRUND_TEXT[art]||`vom Server abgelehnt (Code ${f.code||f.status||"?"})`;
   return {...x,teilGrund:art,teilText,teilVersuche:Number(e.teilVersuche)||0,teilAutoAus:teilAutoAus(e)};
+}
+
+// ============================================================
+//  K1-UMZUG-U1 · KERN (31.10.2026, Koordinator #43 6541892984, KV-PLAN
+//  « Étape 6 ») — LA PORTE DE LA LIGNE, POUR CHAQUE DOMAINE.
+//
+//  Inhaber 31.10 (#43 6541726201) : « chaque domaine doit avoir sa ligne ».
+//  Mesuré (Deploy #43 6541757205) : les collisions viennent de ce que le
+//  client écrit la valeur ENTIÈRE avec le CAS de la clé.
+//
+//  UN domaine s'annonce ici (`zeilenTuerSetzen`) avec :
+//    · passt(key)  — les clés qui sont les siennes ;
+//    · an()        — son interrupteur (`read_from["schreib_zeile.<d>"]`,
+//                    backendFlag.schreibZeile), STANDARD AUS ;
+//    · schreiben(key, val, basis) — la ligne part par SA porte (RPC) ; rend
+//      ZEILE_BLOB quand le geste ne s'exprime pas en lignes (alors le chemin
+//      d'aujourd'hui, inchangé) ; `{ nachlesen: true }` = la clé porte
+//      d'autres lignes que les nôtres : sa version n'est plus la nôtre
+//      (même doctrine que `cas: "fiche"`, EXT-28 D2). Le geste suivant se
+//      calcule contre ce que CE navigateur a lu ou écrit en dernier
+//      (`ZEILE_STAND`), jamais contre une relecture : une ligne d'un autre
+//      poste qu'on n'a pas vue n'est ni effacée ni réécrite ; ZEILE_WARTET = réseau tombé : la valeur
+//      entre dans la file (comme aujourd'hui) et repart par `nachsenden` ;
+//    · nachsenden(key, json) — facultatif : ce qui attendait dans la file part
+//      par la porte au lieu du blob.
+//  Interrupteur AUS, ou aucune porte annoncée : `sSet` et le rejeu font
+//  EXACTEMENT ce qu'ils faisaient (la seule différence est un test faux).
+//  Générique (kv_zeilen_setzen) : lib/schreibZeile.js. eventlog : lib/verlauf.js.
+// ============================================================
+export const ZEILE_BLOB=Symbol("zeile-blob"),ZEILE_WARTET=Symbol("zeile-wartet");
+const ZEILEN_TUEREN=[];
+export function zeilenTuerSetzen(t){if(!t||!t.domaene)return;const i=ZEILEN_TUEREN.findIndex((x)=>x.domaene===t.domaene);if(i>=0)ZEILEN_TUEREN.splice(i,1,t);else ZEILEN_TUEREN.push(t);}
+function zeilenTuerFuer(key){if(DEMO||!istTeamModus())return null;for(const t of ZEILEN_TUEREN){try{if(t.passt(key)&&t.an())return t;}catch{/* porte fermée = chemin d'aujourd'hui */}}return null;}
+function zeilenTuerZu(key){return ZEILEN_TUEREN.length>0&&!!zeilenTuerFuer(key);}
+const ZEILE_STAND=new Map();function zeileGelesen(key,json){try{if(ZEILEN_TUEREN.length&&zeilenTuerFuer(key))ZEILE_STAND.set(key,json);}catch{/* témoin */}}
+async function zeilenTuerSchreiben(key,val){
+  const t=zeilenTuerFuer(key);if(!t)return ZEILE_BLOB;
+  const basis=ZEILE_STAND.has(key)?JSON.parse(ZEILE_STAND.get(key)):undefined;   // ce que CE navigateur a lu ou écrit en dernier : le geste se calcule contre lui (CAS de la ligne)
+  const r=await t.schreiben(key,val,basis);
+  if(r===ZEILE_BLOB)return r;
+  if(r===ZEILE_WARTET){MEM[key]=val;LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();ausstandMerken(key,JSON.stringify(val),"netz",versionen.get(key)||spiegelStandLesen(key));return;}   // réseau tombé : la valeur attend dans la file, le rejeu la rend à la porte (zeilenTuerNachsenden)
+  LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();try{if(schreibBeobachter)schreibBeobachter(key);}catch{/* témoin */}
+  if(r&&r.nachlesen){MEM[key]=val;ZEILE_STAND.set(key,JSON.stringify(val));versionen.delete(key);nachKollision.add(key);}   // la version de la clé a bougé (d'autres lignes) : plus de blob sur l'ancienne version (n°428), la prochaine lecture rouvre
+  return r;
+}
+async function zeilenTuerNachsenden(key,eintrag){
+  const t=zeilenTuerFuer(key);if(!t||typeof t.nachsenden!=="function"||!eintrag)return false;
+  await t.nachsenden(key,eintrag.json);ausstandErledigt(key,eintrag.json);return true;
 }
