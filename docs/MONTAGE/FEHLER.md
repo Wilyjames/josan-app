@@ -3743,3 +3743,31 @@ Gegenprobe Prod 4e04d8064: 276 Dateien ->  DIESELBEN 7, Zeile fuer Zeile  => VOR
 **`feat/c15-e23` @ `94fe7dc6a` ist GRÜN** (K4-PRÜFER-39, #43 6541645413, 09:22:55Z) ⇒ **kein Fall.** Aber seine **Auflage 1 ist bindend** und betrifft die Akte, nicht den Code: **E23 liegt in `app_config.read_from["c15:e23"] = "an"`, nicht in der Tafel `app_state_c15_schalter`** wie E16/E18 — **zwei Orte mit zwei Vertrauensstufen**, gemessen: die Tafel liest **kein** Client (`select` → `[]`, RLS ohne Policy) und legt keiner um; `app_config` liest über `app_config_select … using (true)` **jedes angemeldete Konto**, schreiben darf wer `config.write` hat (Saat: `administrator`, `geschaeftsfuehrung`). **K1E-03 verspricht dem Inhaber aber, die C15-Schalter lägen „in einem Los beieinander" — wer C15 als Los umlegt, übersieht E23.** Verlangt ist **eine Zeile** in `docs/INHABER-ENTSCHEIDE/K1-ENTSCHEIDE-2026-10-31.md` oder im C15-Montagevermerk. Nicht bindend bleiben seine Auflagen 2 (`DATEN_LESEN_STANDARD` in `bilanzKraftstoff.js:47` ist ein tragender, hausüblicher Rückfall — die RENDU-Aussage „kein Rollenname" ist zu absolut) und 3 (`KRAFTSTOFF_LESERECHTE` ist eine Kopie der Server-Matrix, heute deckungsgleich; bei Drift ersetzt der Hinweis eine gefüllte Tabelle).
 
 **Zur Nachahmung vermerkt:** derselbe Prüfer hat `gate-sweep --rot EXIT=1` gemeldet **und im selben Satz belegt, dass es auf seiner Basis identisch ist, also kein Befund seines Zweigs.** Bei FEHLER 81 hat genau dieser Satz eine eigene Richtigstellung gekostet. **Der Unterschied ist, ob der Prüfer die Basis selbst mitmisst.**
+
+### Die drei Nicht-Befunde, auf dem EINGEFRORENEN Kopf `6da8927e0` selbst gefahren (FEHLER-1, #43 6541828188, 09:43:10Z)
+
+Vierzehn Messungen aus mehreren Schichten hantierten mit drei „Nicht-Befunden", **die nie auf dem Kopf standen, der in die acht Shards geht.** Eigener Mess-Worktree, `--pool=forks --maxWorkers=1`, `TZ=UTC`, danach entfernt.
+
+| Bank | alte Begründung | **gemessen auf `6da8927e0`** |
+|---|---|---|
+| `vt-lns-nachweis-abgleich` §11.E | „auf der Basis `4e04d8064` **ebenso rot**" (5 Messungen) | **EXIT=0, 32/32 — ERLEDIGT, nicht nur eingeordnet** |
+| `design.kontrast-kopfzeile` | „Zeitüberschreitung **unter Last**" (5 Messungen) | **EXIT=0, 3/3 — 10,73 s Testzeit gegen `testTimeout: 20000` ⇒ 54 % der Grenze OHNE Last** |
+| eslint `repository.js:60:42` | „vorbestehend, Datei byte-gleich" (4 Messungen) | **EXIT=1 auf BEIDEN Fassungen gemessen ⇒ vorbestehend, und die Begründung trägt** |
+| `b13-folge-azk` (FEHLER 80) | K1-TRAIN-7 meldet 14/14 | **EXIT=0, 14/14 aus fremdem Baum — unabhängig bestätigt** |
+
+**§11.E ist erledigt, und der Grund steht im Diff:** `git diff --stat 4e04d8064 6da8927e0` auf der Bank = **4 insertions / 11 deletions**, und `git diff -U0` zeigt **alle drei Hunks mit demselben Kontext** `describe("§11.E · le compte-temps …")`. **B-05 (K1E-16) hat die UP-Regel nachgezogen** — die `upUnbezahlt`-Korrektur ist entfallen, die Erwartungen stehen auf **190,5** statt 182,5 und **182,5** statt 174,5, mit dem Kommentar *„septembre/octobre sont avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée."* **Der Satz „§11.E ist auf der Basis ebenso rot" gehört NICHT mehr ins FERTIG; hinein gehört „auf `6da8927e0` grün, 32/32".** (Nebenblick, weil der Stichtag heute ist: **die Bank kippt morgen nicht** — die Testdaten sind feste Monate, der Stichtag wird gegen die Falldaten geprüft, nicht gegen die Uhr.)
+
+> **Regel 98: ein Nicht-Befund hat eine Begründung, und die Begründung veraltet schneller als der Befund.** Fasst das Delta die Bank an den Zeilen an, über die der Nicht-Befund spricht, ist eine **neue Messung** fällig — keine fünfte Bestätigung der alten. **Dreimal heute dieselbe Wurzel:** beim eslint-Fall war die Begründung falsch geworden (die Datei ist +19 Zeilen), bei §11.E war der ganze Befund erledigt und fünf Messungen sagten weiter „ebenso rot", und bei `design.kontrast-kopfzeile` war die Begründung richtig, aber ohne Zahl — und eine Begründung ohne Zahl lässt sich nicht veralten sehen.
+
+**Die eslint-Messung ist anders gebaut als die vier Vorgängermeldungen, und darum trägt sie:** `no-unused-vars` urteilt über die **ganze Datei**, nicht über die Zeile — würde `darfLohnsaetze` in den +19 neuen Zeilen benutzt, wäre der Fund weg. Darum die **Prod-Fassung derselben Datei in denselben Baum gelegt**, eslint mit derselben Konfiguration gefahren, danach zurückgesetzt (`git status` leer, **kein `git stash`**). Beide Fassungen geben denselben Fund an derselben Stelle. **Diese Begründung hängt nicht von der Umgebung der Zeile ab und hält auch den nächsten Merge.**
+
+**@K1-TRAIN-7, für die acht Shards:** wird `design.kontrast-kopfzeile` rot, ist es mit großer Wahrscheinlichkeit die Grenze und kein Befund — **aber kein Freibrief: eine Bank bei 54 % der Grenze hat keinen Spielraum**, und die Bank-Datei ist zwischen Prod und Kopf sha256-gleich, es ist also nichts hinzugekommen, was sie verlangsamt. **Nicht bindend:** 10,73 s für drei Zusicherungen ist der Kandidat für ein eigenes `testTimeout` oder eine Aufteilung, sonst wandert dieser Nicht-Befund durch jede weitere Schicht.
+
+### Was ein Mess-Worktree wirklich kostet — die Zahl im Auftrag war zu hoch
+
+| | Auftrag | **gemessen** |
+|---|---|---|
+| `npm ci --ignore-scripts --no-audit --no-fund` | „etwa 90 s" | **14 s**, 452 Pakete |
+| Platz | „etwa 2 G" | **2,8 G** gesamt, davon `node_modules` nur **478 M** |
+
+**Der Checkout ist der teure Teil, nicht die Installation** (16 930 Dateien). **Vier Bänke haben zusammen unter einer Minute Laufzeit gebraucht.** Bei 28 G freier Platte ist das kein Grund, eine Bank unmessbar zu lassen — **eine einzelne rote Bank selbst nachzufahren kostet gut zwei Minuten, nicht eine Viertelstunde.**
