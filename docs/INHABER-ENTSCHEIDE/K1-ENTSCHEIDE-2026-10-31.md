@@ -371,7 +371,7 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
 - **Entscheidung:**
   - AZK-Aufbau und -Abbau werden **zum Grundlohn** des Mitarbeiters bewertet (wie schon am 30.10. verlangt: « le azk aufbau ou abbau doit prendre en compte le grundlohn du mitarbeiter »).
   - **Sie werden bezahlt.** Ob und wie (je Richtung Auf/Ab, ab welchem Monat), stellt **der Lohn-Manager** im Lohn-Panel ein — er entscheidet, nicht der Code.
-  - Standardwerte (vom Lohn-Manager jederzeit änderbar): **Abbau bezahlt = EIN**; **Aufbau bezahlt = AUS**, weil Wortlaut (154) vom 19.08. gilt: « les heures supplementaire vont au compteur » — Überzeit geht ins Konto. Stichtag der Einstellungen: Standard 01.11.2026, einstellbar, damit schon gerechnete Monate nicht still verschoben werden.
+  - Standardwerte (vom Lohn-Manager jederzeit änderbar): **Abbau bezahlt = EIN**; **Aufbau bezahlt = AUS**, weil Wortlaut vom 19.08.2026 gilt (ANFORDERUNGEN-WORTLAUT.md:600): « les heres supplementaire vont tjrs au compteur » — Überzeit geht ins Konto. Stichtag der Einstellungen: Standard 01.11.2026, einstellbar, damit schon gerechnete Monate nicht still verschoben werden.
 - **Was gebaut werden muss:** ja — Bauliste **B-13** `feat/azk-auszahlung-einstellungen`: Einstellungen im Lohn-Panel (Abbau bezahlt, Aufbau bezahlt, Stichtag), Bewertung zum Grundlohn, Übernahme in Lohn-Monat und DATEV; der Test 8.4 („verrou dur … réglage ou pas“) war keine Inhaber-Regel und wird auf die Einstellungen umgestellt.
 - **Schalter:** Einstellungen des Lohn-Managers.
 
