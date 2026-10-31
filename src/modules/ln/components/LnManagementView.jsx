@@ -78,7 +78,7 @@ import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
 import { projekteRepository } from "../../projekte/repository.js"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
-import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { lnArWorte, LN_AR_STAND } from "../ausgabeRueckgabe.js";   // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe je Baustelle und KW
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -1197,7 +1197,7 @@ export default function LnManagementView(props) {
       </div>
 
       <div className="plan-toolbar no-print">
-        <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {ar.rueckgabe.some((e) => e.status === "offen") && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{ar.rueckgabe.filter((e) => e.status === "offen").length}</span>}</button>
+        <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {ar.rueckgabe.some((e) => e.status === "zurueck") && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{ar.rueckgabe.filter((e) => e.status === "zurueck").length}</span>}</button>
           <button className={seg === "zeitraum" ? "on" : ""} onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge" title={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`} aria-label={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`}>{boxBilanz.ohneLn}</span>}</button>
           <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
@@ -1242,7 +1242,7 @@ export default function LnManagementView(props) {
         {(seg === "offen" || seg === "zeitraum") && <button className="btn-dark" onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
         {seg === "zeitraum" && <div className="conf-pill">{boxBilanz.komplett}/{boxBilanz.gesamt} {tt("Boxen komplett")}</div>}
         {seg === "offen" && <div className="conf-pill">{bilanz.komplett}/{bilanz.gesamt} {tt("komplett")}</div>}
-      </div> {/* ---------- K1-AUSGABE-RUECKGABE : Ausgabe ↔ Rückgabe, je Baustelle, nach KW ---------- */} {seg === "ar" && <Sec n="⇄" t="LEISTUNGSNACHWEISE · AUSGABE UND RÜCKGABE" anker="ln.ausgabe-rueckgabe" sub="Links, was an Sakra und Mitarbeiter ausgegeben ist (ein LN je Baustelle und Woche), rechts, was ausgefüllt oder unterschrieben zurückgekommen ist. Je Baustelle, Woche für Woche."> <AusgabeRueckgabe nav={arNav} onKw={arOnKw} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Nachweis", "Nachweise"]} worte={{ ausgabeUnter: "LN-Pflicht je Baustelle und Woche, an Sakra/MA ausgegeben.", rueckgabeUnter: "Ausgefüllt oder unterschrieben zurück: zu prüfen, angenommen, abgelehnt.", leerAusgabe: "In dieser Woche ist kein LN ausgegeben.", leerRueckgabe: "In dieser Woche ist noch kein LN zurückgekommen." }} status={{ id: "status", label: "Stand", optionen: [{ wert: "offen", label: "offen" }, { wert: "zurueck", label: "zurück" }, { wert: "erledigt", label: "erledigt" }] }} /> </Sec>}
+      </div> {/* ---------- K1-AUSGABE-RUECKGABE : Ausgabe ↔ Rückgabe, je Baustelle, nach KW ---------- */} {seg === "ar" && <Sec n="⇄" t="LEISTUNGSNACHWEISE · AUSGABE UND RÜCKGABE" anker="ln.ausgabe-rueckgabe" sub="Links, was an Sakra und Mitarbeiter ausgegeben ist (ein LN je Baustelle und Woche), rechts, was ausgefüllt oder unterschrieben zurückgekommen ist. Je Baustelle, Woche für Woche."> <AusgabeRueckgabe nav={arNav} onKw={arOnKw} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Nachweis", "Nachweise"]} worte={lnArWorte(arNav.filter)} status={LN_AR_STAND} /> </Sec>}
 
       {/* ---------- File par Baustellenbox : LN sur Leistungszeitraum (P4-Korr) ---------- */}
       {seg === "zeitraum" &&

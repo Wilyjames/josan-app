@@ -15,6 +15,15 @@
 //   · RÜCKGABE = der ausgefüllte/unterschriebene LN, der zurückgekommen ist :
 //                `eingereicht` (zu prüfen), `abgelehnt`, `akzeptiert`,
 //                `unterschrieben`.
+//
+//  DER STAND, EIN WORTSCHATZ FÜR BEIDE SEITEN (DELTA K1-BAU-AR2, Auflage (1)
+//  aus #43 6542130872) — derselbe wie Kraftstoff und Material :
+//    offen     — nichts zurück (`angefordert`, `abgeleitet`) oder die
+//                Rückgabe abgelehnt, die Pflicht ist wieder offen ;
+//    zurueck   — zurück, zu prüfen (`eingereicht`) ;
+//    erledigt  — angenommen oder unterschrieben.
+//  Ausgabe und Rückgabe EINER Box tragen denselben Stand : der eine Filter der
+//  Ordnungsleiste zeigt auf beiden Seiten dieselben Boxen.
 //  Gelesen wird NUR, was `lnBaustellenboxen` schon liest (dieselbe Regel wie
 //  der Reiter « Ohne LN (Zeitraum) ») ; keine zweite Statusregel, nichts wird
 //  geschrieben. Die Woche einer Box ist die ihres Wochenblatts, als
@@ -26,6 +35,32 @@ import { kwVon, kwSchluessel, datumDe } from "../gemeinsam/modulNavigation.js";
 
 export const LN_ZURUECK = Object.freeze(["eingereicht", "akzeptiert", "unterschrieben"]);
 export const LN_RUECKGABE = Object.freeze(["eingereicht", "abgelehnt", "akzeptiert", "unterschrieben"]);
+
+/** Der Stand einer LN-Box : « offen » | « zurueck » | « erledigt ». */
+export function lnStand(lnStatus) {
+  if (lnStatus === "eingereicht") return "zurueck";
+  if (lnStatus === "akzeptiert" || lnStatus === "unterschrieben") return "erledigt";
+  return "offen";
+}
+
+/** Die Stand-Knöpfe der Ordnungsleiste, derselbe Wortschatz für beide Spalten (wie Kraftstoff, Material). */
+export const LN_AR_STAND = Object.freeze({ id: "status", label: "Stand", optionen: Object.freeze([
+  Object.freeze({ wert: "offen", label: "offen" }),
+  Object.freeze({ wert: "zurueck", label: "zurück · zu prüfen" }),
+  Object.freeze({ wert: "erledigt", label: "erledigt" }),
+]) });
+
+/** Die Worte des Reiters. Unter einem Stand- oder Baustellenfilter behauptet
+ *  der Leertext keine Wochen-Tatsache (#43 6542130872, Auflage 1). */
+export function lnArWorte(filter = {}) {
+  const gefiltert = !!(filter && (String(filter.status || "").trim() || String(filter.baustelle || "").trim()));
+  return {
+    ausgabeUnter: "LN-Pflicht je Baustelle und Woche, an Sakra/MA ausgegeben.",
+    rueckgabeUnter: "Ausgefüllt oder unterschrieben zurück: zu prüfen, angenommen, abgelehnt.",
+    leerAusgabe: gefiltert ? "Kein ausgegebener LN passt zu dieser Auswahl." : "In dieser Woche ist kein LN ausgegeben.",
+    leerRueckgabe: gefiltert ? "Kein zurückgekommener LN passt zu dieser Auswahl." : "In dieser Woche ist noch kein LN zurückgekommen.",
+  };
+}
 
 const AUSGABE_MARKE = {
   angefordert: { text: "noch draußen", ton: "amber" },
@@ -64,7 +99,7 @@ export function lnAusgabeRueckgabe(weeks, lnState = {}, sd = null, dokumente = n
     for (const box of lnBaustellenboxen(week, lnState || {}, sd, dokumente)) {
       if (!box.nachweisPflichtig) continue;
       const st = box.lnStatus;
-      const zurueck = LN_ZURUECK.includes(st);
+      const zurueck = LN_ZURUECK.includes(st), stand = lnStand(st);
       const basis = { baustelle: box.title, datum: box.von, kws, lnStatus: st, box, ohneDatum: true };
       const titel = `LN ${zeitraum(box)}`.trim();
       const meta = [box.kunde, box.anr].filter(Boolean);
@@ -72,14 +107,14 @@ export function lnAusgabeRueckgabe(weeks, lnState = {}, sd = null, dokumente = n
         ...basis, id: `a:${box.key}`, titel,
         meta: [...meta, box.sakra ? `Sakra ${box.sakra}` : ""].filter(Boolean),
         marke: zurueck ? AUSGABE_MARKE.zurueck : (AUSGABE_MARKE[st] || AUSGABE_MARKE.angefordert),
-        offen: !zurueck, status: zurueck ? "zurueck" : "offen",
+        offen: !zurueck, status: stand,
       });
       if (LN_RUECKGABE.includes(st)) {
         const q = quelleWort(box);
         rueckgabe.push({
           ...basis, id: `r:${box.key}`, titel,
           meta: [...meta, q ? `Quelle: ${q}` : ""].filter(Boolean),
-          marke: RUECKGABE_MARKE[st], status: st === "eingereicht" ? "offen" : "erledigt",
+          marke: RUECKGABE_MARKE[st], status: stand,
         });
         if (st === "eingereicht" && box.quelle === "mitarbeiter") {
           maAnfragen.push({ ...basis, id: `m:${box.key}`, titel, meta: [...meta, "vom Mitarbeiter eingereicht"], marke: RUECKGABE_MARKE.eingereicht });
