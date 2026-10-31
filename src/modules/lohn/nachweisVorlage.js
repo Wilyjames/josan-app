@@ -185,8 +185,8 @@ export function nachweisVorlageDaten(n) {
       total: x.stunden, menge: x.bezahlt ? x.satz : 0, summe: x.bezahlt && x.summe ? null : x.summe, farbe: VORLAGE_FARBEN[id] });
   }
   const azkSatz = n.azk.grundlohn > 0 ? n.azk.grundlohn : null;   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber) : la ligne porte le Grundlohn (Menge) et l'ÉVALUATION en euro (`bewertung`, imprimée entre parenthèses) — la Summe reste vide : ce n'est toujours pas une ligne de paie · AZK Auf/Ab : des compteurs — jamais des lignes de paie (Summe vide).
-  lz.push({ label: "AZK Auf", total: R2(n.azk.aufbau), menge: azkSatz, summe: null, bewertung: azkSatz != null ? n.azk.aufbauEuro : null, farbe: VORLAGE_FARBEN.azk });
-  lz.push({ label: "AZK Ab", total: R2(n.azk.abbau), menge: azkSatz, summe: null, bewertung: azkSatz != null ? n.azk.abbauEuro : null, farbe: VORLAGE_FARBEN.azk });
+  const azkAus = n.azk.auszahlung || null; lz.push({ label: "AZK Auf", total: R2(n.azk.aufbau), menge: azkSatz, summe: null, bewertung: azkSatz != null ? n.azk.aufbauEuro : null, farbe: VORLAGE_FARBEN.azk });   // 31.10.2026 · B-13 (K1E-17) : ab dem Stichtag und nur wenn der Lohn-Manager den Abbau bezahlen lässt, trägt „AZK Ab“ die BEZAHLTEN Stunden × Grundlohn als Summe (in Gesamt), sonst bleibt es Bewertung ; „AZK Auf“ bleibt immer Bewertung (die Stunden sind im Einsatzlohn)
+  lz.push({ label: "AZK Ab", total: R2(n.azk.abbau), menge: azkSatz, summe: azkAus && azkAus.abbauStunden ? azkAus.abbauEuro : null, bewertung: azkSatz != null && !(azkAus && azkAus.abbauStunden && !azkAus.abbauUnbezahlt) ? n.azk.abbauEuro : null, farbe: VORLAGE_FARBEN.azk });
   // ============================================================
   //  06.09.2026 — DÉCISION 39 DE WILFRID : UN MOIS À CHEVAL SUR DEUX VERSIONS
   //  D'UNE RÈGLE DE ZUSCHLAG IMPRIME LES DEUX.

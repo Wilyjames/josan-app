@@ -180,13 +180,39 @@ describe("8 · le panneau n°104 — quand l'absence est-elle payée, par Vertra
     expect(n.lohnkosten.grundlohn.summe, "l'argent ne suit pas").toBe(0);
   });
 
-  it("8.4 · le verrou dur tient : AZK Auf/Ab ne se paient JAMAIS, réglage ou pas", () => {
-    const sdBoese = normSd({
+  // 31.10.2026 · B-13 (K1E-17) — UMGESTELLT UND UMBENANNT. Dieser Test hieß
+  // « le verrou dur tient : AZK Auf/Ab ne se paient JAMAIS, réglage ou pas ».
+  // Das war KEINE Inhaber-Regel : n°282 ist eine Defekt-Nummer (der
+  // Rückbau des Regimes « ÜZ ausbezahlt », 20.08), kein Wort des Inhabers.
+  // Der Inhaber hat am 31.10.2026 entschieden (K1-ENTSCHEIDE-2026-10-31.md,
+  // K1E-17) : « l azk ab/aufbau c est par rapport au grundlohn..c est payer
+  // mais laisse tout ces parametre au lohnmanager ». Ob AZK Auf/Ab bezahlt
+  // werden, entscheiden also die Einstellungen des Lohn-Managers
+  // (`sd.azkAuszahlung` : Abbau bezahlt, Aufbau ausgezahlt, gilt ab) — nie die
+  // Absenz-Grille n°104, und vor dem Stichtag nie.
+  it("8.4 · AZK Auf/Ab folgen den Einstellungen des Lohn-Managers (B-13), nicht der Absenz-Grille", () => {
+    const sdGrille = normSd({
       mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "vollzeit_168" }],
       loehne: { m1: { std: 15 } },
       absenzRegeln: { vollzeit_168: { azk_auf: true, azk_ab: true } } });
-    const n = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdBoese, einsaetze: [] });
-    expect(n.lohnkosten.gesamt).toBe(0);
+    // vor dem Stichtag (Standard 01.11.2026) : die Grille bezahlt nichts, kein AZK-Geld
+    const aug = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdGrille, einsaetze: [] });
+    expect(aug.lohnkosten.gesamt).toBe(0);
+    expect(aug.lohnkosten.azkAuszahlung).toBeUndefined();
+    // ab dem Stichtag : 8 h Krank (bezahlt) gegen 168 h Soll → 160 h Abbau. Standard : NICHTS
+    // bezahlt (jede Geld-Einstellung steht auf AUS, Delta zu ROT K1-PRÜFER-R6 #43 6540168103) ;
+    // « AZK-Abbau wird bezahlt » EIN : nur aus bezahlbarem Guthaben — hier keins → 0 € ;
+    // erst « auch ohne Guthaben » bezahlt die 160 h zum Grundlohn 15 €.
+    const kat = [{ datum: "2026-11-03", kuerzel: "Krank", stunden: 8 }];
+    const nov = (azkAuszahlung) => nachweisMonat({ monat: "2026-11", name: "Lili", sd: { ...sdGrille, ...(azkAuszahlung ? { azkAuszahlung } : {}) }, einsaetze: [], kategorien: kat });
+    const std = nov(null);
+    expect(std.azk.abbau).toBe(160);
+    expect(std.lohnkosten.azkAuszahlung, "Standard : kein AZK-Geld").toBeUndefined();
+    expect(std.lohnkosten.gesamt, "8 h Krank × 15 €").toBe(120);
+    expect(nov({ abbauBezahlt: true }).lohnkosten.gesamt, "ohne Guthaben : nichts").toBe(120);
+    const ohne = nov({ abbauBezahlt: true, abbauOhneGuthaben: true });
+    expect(ohne.lohnkosten.azkAuszahlung.abbauEuro, "160 h × 15 €").toBe(2400);
+    expect(ohne.lohnkosten.gesamt).toBe(2520);
   });
 });
 

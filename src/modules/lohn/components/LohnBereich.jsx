@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import { azkAuszahlungBauer } from "../azkAuszahlungMonat.js"; import { azkAuszahlungEinstellungen } from "../azkAuszahlungRegel.js";   // EXT-15 · B-13 (K1E-17)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -460,11 +460,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // prétend dire ce qui a été versé.
   const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze }),
     [antraegeQ.data, vwQ.data, sd, einsaetze]);
-  const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk), [kategorienJeMaFuer, mk]);
+  const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk), [kategorienJeMaFuer, mk]); const azkEinstQ = useQuery({ queryKey: ["nachweis", "azk-einstellungen"], queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) }); const azkAbbauBezahlt = azkAuszahlungEinstellungen(sd).abbauBezahlt; const azkKetteQ = useQuery({ queryKey: ["nachweis", "azk-auszahlung-kette"], enabled: azkAbbauBezahlt, queryFn: async () => { const [merk, azkKorrekturen] = await Promise.all([sGet("state:nachweis", {}), sGet(AZK_KORREKTUR_KEY, [])]); return { merk, azkKorrekturen }; } }); const azkAuszahlungFuer = useMemo(() => azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstellungen: azkEinstQ.data || [], merk: (azkKetteQ.data && azkKetteQ.data.merk) || {}, azkKorrekturen: (azkKetteQ.data && azkKetteQ.data.azkKorrekturen) || [] }), [sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstQ.data, azkKetteQ.data]);   // 31.10.2026 · B-13 (K1E-17) : das AZK-Geld je Mitarbeiter (Abbau bezahlt aus bezahlbarem Guthaben, zum Grundlohn, mit der echten Kette : Vormonat, Hand-Vormonat, Korrekturen) — gerechnet vom Nachweis, nur wenn der Lohn-Manager den Abbau bezahlen lässt und ab dem Stichtag ; sonst eine leere Karte
 
   const res = useMemo(
-    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund, sonderfaelle }),
-    [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa, befund, sonderfaelle]
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund, sonderfaelle, azkAuszahlungJeMa: azkAuszahlungFuer(mk) }),
+    [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa, befund, sonderfaelle, azkAuszahlungFuer]
   ); const konstatOffenAnzahl = useMemo(() => konstatOffenImMonat({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); const konstatJeName = useMemo(() => konstatOffenJeName({ einsaetze, konfig, ist, befund, monat: mk, statusMap }), [einsaetze, konfig, ist, befund, mk, statusMap]); /* 15-M6 : la même porte, par homme */ const bstStand = useMemo(() => bestaetigungsStandImMonat({ einsaetze, monat: mk, fremdJeWoche }), [einsaetze, mk, fremdJeWoche]);   // 27.10.2026 : D2, ce que la paie retient, dit au Prüfassistent ; Smoke R3 : et pourquoi 0 Einsätze
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
@@ -582,8 +582,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   }, [mk, imFenster]);
   const vormonatRes = useMemo(() => (vormonat   // E, 26.10.2026 : le mois précédent se calcule UNE fois — le Brutto de la comparaison et la mémoire du Prüfassistent lisent le même objet
     ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap,
-      kategorienJeMa: kategorienJeMaFuer(vormonat), befund, sonderfaelle })
-    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, sonderfaelle]); const vormonatBrutto = vormonatRes ? vormonatRes.summe.brutto : null;
+      kategorienJeMa: kategorienJeMaFuer(vormonat), befund, sonderfaelle, azkAuszahlungJeMa: azkAuszahlungFuer(vormonat) })
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer]); const vormonatBrutto = vormonatRes ? vormonatRes.summe.brutto : null;
   // 07.10.2026 · SMART v2 §7.5.6 — LA MÉMOIRE DU PRÜFASSISTENT : les deux mois
   // d'avant, calculés par la MÊME fonction que le mois courant. Sans mois
   // précédent (premier mois de la liste), la liste est vide et la mémoire
@@ -593,9 +593,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     return [eins, vorMonat(eins)].filter(imFenster).map((m) => ({
       monat: m,
       res: m === vormonat && vormonatRes ? vormonatRes : berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap,
-        kategorienJeMa: kategorienJeMaFuer(m), befund, sonderfaelle }),
+        kategorienJeMa: kategorienJeMaFuer(m), befund, sonderfaelle, azkAuszahlungJeMa: azkAuszahlungFuer(m) }),
     }));
-  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, vormonat, vormonatRes, sonderfaelle]);
+  }, [mk, imFenster, einsaetze, sd, konfig, ist, statusMap, kategorienJeMaFuer, befund, vormonat, vormonatRes, sonderfaelle, azkAuszahlungFuer]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
@@ -890,7 +890,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  qui part en silence est la faute que le n°231 a corrigée dans l'autre
   //  sens. On NOMME le compte avant, et on laisse trancher.
   // ============================================================
-  const datev = async () => {
+  const datev = async () => { if (azkAbbauBezahlt && (azkKetteQ.isLoading || azkEinstQ.isLoading)) { toast && toast(tt("AZK-Kette wird geladen — DATEV-Export gleich noch einmal starten.")); return; }   // B-13 A5 (R6) : die Zeile 1007 braucht die geladene AZK-Kette ; vorher kein Export
    try {
     const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(auswahl.rows.map((A) => A.name), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast });   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei
     if (auswahl.ohneFreigabe.length) {
@@ -1336,7 +1336,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
           {kats && kats.Feiertag > 0 && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}>🎌 {kats.Feiertag} {tt("Feiertag")}</span>}
           {/* n°224 : l'argent des catégories payées, nommé à côté des jours —
               c'est lui qui explique l'écart entre Grundlohn et Brutto. */}
-          {A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}
+          {A.katBetrag > 0 && <span className="wchip" style={{ marginLeft: 6 }}>{tt("Abw. bez.")} {eur(A.katBetrag)}</span>}{A.azkAuszahlung > 0 && <span className="wchip" data-testid="lohn-azk-bezahlt-chip" style={{ marginLeft: 6 }}>{tt("AZK bez.")} {eur(A.azkAuszahlung)}</span>}{/* B-13 (K1E-17) */}
         </td>
         <td className="r tnum" data-lbl={tt("Einsätze")}>{A.count}</td>
         <td className="r tnum" data-lbl={tt("Netto h")}>{fmtH(A.netMin)}</td>
@@ -2319,7 +2319,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               </label>
             </div>
             <div className="hint" style={{ marginTop: 4 }}>{tt("Beispiel: Grundlohn 18 €/Std., in den 13 Wochen davor viele Nachtschichten — Durchschnitt 21 €/Std. Standard: 8 × 18 € = 144 € pro Urlaubstag. Durchschnitt: 8 × 21 € = 168 € pro Urlaubstag. Die Zahl der Urlaubstage auf dem Urlaubskonto ändert sich dadurch nicht.")}</div>
-          </div>
+          </div><AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} />{/* 31.10.2026 · B-13 (K1E-17) : AZK-Abbau bezahlt / auch ohne Guthaben / Aufbau ausgezahlt (alle Std AUS) / gilt ab (Std 01.11.2026) — der Lohn-Manager entscheidet */}
         </div>
       </section>
 

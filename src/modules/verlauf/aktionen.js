@@ -1052,7 +1052,7 @@ export const AKTION_LABEL = {
   //  depuis le 17.08.
   // ----------------------------------------------------------
   absenz_regel_geaendert: "Abwesenheitsregel geändert", urlaubsentgelt_geaendert: "Urlaubsentgelt-Regel geändert", up_regel_ab_geaendert: "UP-Regel-Stichtag geändert",
-  absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt",
+  absenz_regeln_standard: "Abwesenheitsregeln zurückgesetzt", azk_auszahlung_geaendert: "AZK-Auszahlungsregel geändert",   // B-13 (K1E-17) : Abbau bezahlt / Aufbau ausgezahlt / gilt ab
   lohn_regel_geaendert: "Lohnregel geändert",
   nachweis_satz_geaendert: "Nachweissatz geändert",
   pausenregel_geaendert: "Pausenregel geändert",

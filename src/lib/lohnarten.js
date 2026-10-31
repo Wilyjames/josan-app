@@ -41,3 +41,17 @@ export const MINDEST_LOHNART = 1006;
  *  CSV, PDF) : deux orthographes feraient deux colonnes chez le
  *  Steuerberater. */
 export const MINDEST_BEZEICHNUNG = "Mindestverguetung 8 h (Aufstockung)";
+
+// ============================================================
+//  31.10.2026 · B-13 (K1E-17) — DAS AZK-GELD. Inhaber, 31.10.2026 (K1E-17,
+//  docs/INHABER-ENTSCHEIDE/K1-ENTSCHEIDE-2026-10-31.md) : « l azk ab/aufbau
+//  c est par rapport au grundlohn..c est payer mais laisse tout ces parametre
+//  au lohnmanager ». Der BEZAHLTE AZK-Abbau ist eine LINIE des Blocks 1000,
+//  die naechste freie Nummer nach dem Plancher (1006) ; Betrag = Stunden x
+//  Grundlohn, nur aus bezahlbarem Guthaben (modules/lohn/azkAuszahlungRegel.js).
+//  Der Aufbau hat KEINE Linie : seine Stunden sind im Einsatzlohn bezahlt.
+//  Gleiche Doktrin wie oben : die Nummer lebt HIER, nie in der Porte, die sie
+//  schreibt (Defekt n°292).
+// ============================================================
+export const AZK_ABBAU_LOHNART = 1007;
+export const AZK_ABBAU_BEZEICHNUNG = "AZK-Abbau (bezahlt, Grundlohn)";
