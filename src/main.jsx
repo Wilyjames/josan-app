@@ -209,3 +209,4 @@ import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNa
 //     de leur sang comme du moût ; et toute chair saura que je suis
 //     l'Éternel, ton sauveur, ton rédempteur, le puissant de Jacob.
 // ============================================================
+import "./lib/umzug/d7Zeilen.js";   // K1-UMZUG-D7 (31.10.2026) : Anträge/LN/Lohn melden ihre Zeilen-Tür beim KERN an (Schalter schreib_zeile.<d>, Standard AUS) ; am Dateiende : Zeilen werden zitiert
