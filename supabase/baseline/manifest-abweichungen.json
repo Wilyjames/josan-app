@@ -3081,6 +3081,11 @@
       "spalte:kv_zeilen_fremd.schluessel",
       "spalte:kv_zeilen_fremd.version",
       "tabelle:kv_zeilen_fremd"
+    ],
+    "20261031161950": [
+      "constraint:kv_zeilen_domaenen.kv_zeilen_domaenen_muster_gueltig",
+      "funktion:kv_zeilen_muster_gueltig(p_muster text)",
+      "koerper:kv_zeilen_muster_gueltig(p_muster text)"
     ]
   }
 }
