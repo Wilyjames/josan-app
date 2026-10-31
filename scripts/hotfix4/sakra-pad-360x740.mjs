@@ -59,6 +59,7 @@
 //         DokumentAnsicht.jsx sie rendert ; die Demo-Welt hat keine
 //         Kunden-Zone) : das Pad bleibt quer ≥ Basis, mit und ohne Blatt ;
 //         reicht der Platz nicht, scrollt die Ansicht (K1E-15 Rückfall).
+//    (6t) Toasts : .toasts liegt über der Ansicht (Auflage 5).
 //    (12) Escape : quer schließt es die Ansicht wie « Abbrechen » (und die
 //         Scroll-Sperre ist gelöst) ; hochkant bleibt das Pad offen
 //         (heutiges Verhalten, kein Zug geht durch ein Versehen verloren).
@@ -178,6 +179,7 @@ const MESSEN = () => {
     const alpha = /rgba?\(([^)]*)\)/.test(bg) ? (bg.match(/rgba?\(([^)]*)\)/)[1].split(",")[3] ?? "1") : "0";
     voll = { pos: getComputedStyle(block).position, rect: R(block), kopf: mitteTrifft(kopf), fuss: mitteTrifft(fuss), kn,
       z: zi(block), zKopf: zi(kopf), zFuss: zi(fuss), deckend: Number(alpha) >= 0.999, bg,
+      zToasts: document.querySelector(".toasts") ? zi(document.querySelector(".toasts")) : null,
       sh: block.scrollHeight, ch: block.clientHeight, sw: block.scrollWidth, cw: block.clientWidth,
       ab: ab ? R(ab) : null, blatt: (() => { const f = block.querySelector(".vu-blatt"); return f && f.getClientRects().length ? R(f) : null; })() };
     band.o = 0; band.u = innerHeight;
@@ -336,6 +338,11 @@ async function lauf() {
             else gruen(`${w}x${h} ⑧${wo} Abbrechen ${txt(a)} links, Speichern ${txt(s.q)} rechts, beide ${nr(a.h)} px, unter dem Pad`);
           };
           pruefeVoll(m2.voll || m.voll, "");
+          // Auflage 5 : Toasts liegen über der Ansicht (sonst verschluckt sie den Grund eines Refus).
+          { const v = m2.voll || m.voll;
+            if (v && v.zToasts == null) sag(`     ${w}x${h} ⑥t kein .toasts im DOM — nicht beurteilbar`);
+            else if (v && !(v.zToasts > v.z)) rot(`${w}x${h} ⑥t .toasts z ${v.zToasts} liegt unter der Ansicht z ${v.z}`);
+            else if (v) gruen(`${w}x${h} ⑥t .toasts z ${v.zToasts} über der Ansicht z ${v.z}`); }
           sag(`     ${w}x${h}: Pad ${nr(m.pad.w)}x${nr(m.pad.h)} px`);
           // (9) das Blatt aufklappen — falls der Schalter da ist.
           const sch = page.locator('[data-anker="vorlage-unterschrift-blatt-schalter"]').first();
