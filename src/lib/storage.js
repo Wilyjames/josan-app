@@ -1158,17 +1158,48 @@ export function ausstandBestaetigen(key){
 //  le graphe est déjà monté : le module ne dépend de rien, la porte trace.
 // ============================================================
 const AUSSTAND_KORB_KEY="ausstand:papierkorb";
-let korbCache=null;
+let korbCache=null;let korbListenCache=null;
+// K1-BAU-MAT3 · 31.10.2026 (Auflage M1, Deploy) — LE PAPIERKORB EN LISTE PAR CLÉ, comme `ueberschriebeneWerte`.
+// Avant : `korb[key] = eintrag` — une deuxième mise de côté de la même clé écrasait la première (Prod 30.10 : 3 × state:material,
+// seule la dernière restait). Désormais chaque clé porte la LISTE de ses entrées, la plus récente en dernier ; une ancienne
+// valeur unique se lit comme une liste d'un seul élément. Sur le disque, une liste d'UN élément reste écrite comme avant
+// (l'objet seul : rien ne change tant qu'il n'y a qu'une entrée). Rien n'est jamais retiré d'autre que l'entrée qu'on règle.
+function korbListenLesen(){
+  if(korbListenCache)return korbListenCache;
+  let o;
+  try{const v=localStorage.getItem(AUSSTAND_KORB_KEY);const x=v?JSON.parse(v):{};o=x&&typeof x==="object"&&!Array.isArray(x)?x:{};}
+  catch{o={};}
+  const l={};
+  for(const k of Object.keys(o)){const x=o[k];const a=(Array.isArray(x)?x:[x]).filter((e)=>e&&typeof e==="object");if(a.length)l[k]=a;}
+  korbListenCache=l;return l;
+}
+/** La vue d'avant : clé → l'entrée la PLUS RÉCENTE (tous les lecteurs d'avant restent tels quels). */
 function korbLesen(){
   if(korbCache)return korbCache;
-  try{const v=localStorage.getItem(AUSSTAND_KORB_KEY);korbCache=v?JSON.parse(v):{};}
-  catch{korbCache={};}
-  return korbCache;
+  const l=korbListenLesen();const o={};
+  for(const k of Object.keys(l))o[k]=l[k][l[k].length-1];
+  korbCache=o;return o;
 }
-function korbSchreiben(o){
-  try{localStorage.setItem(AUSSTAND_KORB_KEY,JSON.stringify(o));korbCache=o;return true;}
+function korbListenSchreiben(l){
+  const roh={};for(const k of Object.keys(l))if(l[k]&&l[k].length)roh[k]=l[k].length===1?l[k][0]:l[k];
+  try{localStorage.setItem(AUSSTAND_KORB_KEY,JSON.stringify(roh));korbListenCache=l;korbCache=null;return true;}
   catch{return false;/* quota : on ne DÉPOSE rien, donc on ne retire rien */}
 }
+/** Écrit la vue « la plus récente par clé » : une clé présente remplace SA dernière entrée, une clé absente perd SA dernière
+ *  entrée seulement (Wiederherstellen) — les entrées plus anciennes de la même clé restent. */
+function korbSchreiben(o){
+  const alt=korbListenLesen();const l={};
+  for(const k of new Set([...Object.keys(alt),...Object.keys(o)])){
+    const a=alt[k]||[];
+    if(o[k]&&typeof o[k]==="object")l[k]=a.length?[...a.slice(0,-1),o[k]]:[o[k]];
+    else if(a.length>1)l[k]=a.slice(0,-1);
+  }
+  return korbListenSchreiben(l);
+}
+/** M1 — dépose UNE entrée de plus sous la clé, sans toucher les précédentes. */
+function korbAnhaengen(key,eintrag){const alt=korbListenLesen();return korbListenSchreiben({...alt,[key]:[...(alt[key]||[]),eintrag]});}
+/** Le Papierkorb complet : clé → liste (copie), la plus récente en dernier. */
+export function papierkorbListen(){const l=korbListenLesen();const o={};for(const k of Object.keys(l))o[k]=l[k].map((e)=>({...e}));return o;}
 /** La ligne de Verlauf de la file — écrite par le journal de la maison, jamais
  *  par une copie locale de son format. Un journal indisponible JETTE : c'est
  *  l'appelant qui décide alors de ne rien retirer (règle ③). */
@@ -1204,9 +1235,7 @@ export async function ausstandVerwerfen(key,grund,akteur){
   catch(f){return{ok:false,fehler:"Verlauf nicht erreichbar — nichts wurde verworfen",
     ursache:String(f&&f.message||f)};}
   // ④ le dépôt d'abord : quota plein → l'entrée reste où elle est.
-  const korb={...korbLesen()};
-  korb[key]={...e,verworfenAm:Date.now(),verworfenGrund:motiv,verworfenVon:akteur||null};
-  if(!korbSchreiben(korb))
+  if(!korbAnhaengen(key,{...e,verworfenAm:Date.now(),verworfenGrund:motiv,verworfenVon:akteur||null}))   // M1 : en liste, jamais par-dessus une entrée précédente
     return{ok:false,fehler:"Kein Platz im Papierkorb — der Eintrag bleibt in der Warteschlange"};
   const n={...o};delete n[key];
   ausstandSchreiben(n);
@@ -2258,10 +2287,9 @@ export function ueberschriebeneWerte(){
     for(const k of Object.keys(o))if(!Array.isArray(o[k]))o[k]=[o[k]];return o;}catch{return{};}
 }
 async function verweigertBeiseitelegen(key,eintrag){
-  const korb={...korbLesen()};
-  korb[key]={...eintrag,verworfenAm:Date.now(),
+  const neu={...eintrag,verworfenAm:Date.now(),
     verworfenGrund:BEISEITE_GRUND,verworfenVon:null,gesehen:false};   /* K3-FIX-BEISEITE 29.10 : `gesehen:false` — chaque mise de côté se dit (OfflineLeiste), même la deuxième après « Wiederherstellen » */
-  if(!korbSchreiben(korb))return"offen";
+  if(!korbAnhaengen(key,neu))return"offen";   // K1-BAU-MAT3 (M1) : la 2e et la 3e mise de côté s'ajoutent, la 1re reste
   const n={...ausstandLesen()};delete n[key];ausstandSchreiben(n);basisVergessen(key);
   spurOhneWarten({aktion:"ausstand_automatisch_beiseitegelegt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},details:{ursache:"verweigert"}});meldeSchreiben(key);   // K3-FIX-BEISEITE : le bus réveille la Leiste et le pied du tiroir — la mise de côté n'est plus muette
   return"beiseitegelegt";
@@ -2672,4 +2700,5 @@ function teilMitGrund(x){
 // K1-MATERIAL-FIX (31.10.2026, Teil A) — l'entrée en file d'une clé pour le compte connecté : `{ json, grund, teilVersuche, server }`
 // (server = le dernier état lu du serveur, le miroir) ou null ; sans entrée en file, la saisie « automatisch beiseitegelegt » au Papierkorb
 // (grund « beiseitegelegt », K1-MATERIAL-FIX-2 : c'est là que Prod les a mises, 3 × le 30.10). Lecture seule : ni la file ni le Papierkorb ne sont touchés.
-export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;const key=echteKey(rohKey);const id=kontoAngleichen();let e=ausstandLesen()[key];if(!e||typeof e.json!=="string"){const k=korbLesen()[key];e=k&&k.verworfenGrund===BEISEITE_GRUND&&typeof k.json==="string"&&(!k.konto||!id||k.konto===id)?{...k,grund:"beiseitegelegt"}:null;}if(!e)return null;let server=null;try{server=typeof localStorage!=="undefined"?localStorage.getItem("spiegel:"+key):null;}catch{/* miroir illisible : server reste null */}return {json:e.json,grund:e.grund||"netz",teilVersuche:Number(e.teilVersuche)||0,server};}
+// K1-BAU-MAT3 (M1) : le Papierkorb est une liste par clé — `alle` porte les AUTRES saisies mises de côté de la clé (la plus récente reste `json`).
+export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;const key=echteKey(rohKey);const id=kontoAngleichen();const beiseite=(korbListenLesen()[key]||[]).filter((k)=>k.verworfenGrund===BEISEITE_GRUND&&typeof k.json==="string"&&(!k.konto||!id||k.konto===id));let e=ausstandLesen()[key];if(!e||typeof e.json!=="string"){const k=beiseite[beiseite.length-1];e=k?{...k,grund:"beiseitegelegt"}:null;}if(!e)return null;const alle=beiseite.map((k)=>k.json).filter((j)=>j!==e.json);let server=null;try{server=typeof localStorage!=="undefined"?localStorage.getItem("spiegel:"+key):null;}catch{/* miroir illisible : server reste null */}return {json:e.json,grund:e.grund||"netz",teilVersuche:Number(e.teilVersuche)||0,server,alle};}
