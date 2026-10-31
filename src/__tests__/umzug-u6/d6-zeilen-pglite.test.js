@@ -45,11 +45,11 @@ const SPIEGEL = [...new Set(FAELLE.map((f) => f.spiegel))];
 // OBJEKTEN, die sGet zurückgab (WeakMap). Domänen, deren Einträge EINFACHE WERTE sind (Text, Zeitstempel :
 // state:conf, state:wa, state:hinweise ; plan:index = Liste von Texten), tragen nach `{ ...alt, [k]: "x" }`
 // kein erkennbares Objekt → immer ZEILE_BLOB (heutiger Weg, CAS des Schlüssels ; nichts geht verloren,
-// aber die Tür läuft nie). Erwartet rot, bis der KERN auch diese Werte zuordnet.
-const EINFACHE_WERTE = ["state:conf", "state:wa", "state:hinweise", "plan:index"];
+// aber die Tür läuft nie). Seit KERN v2g (A) « Herkunft einfacher Werte » (31ca0dbe9) ordnet der KERN
+// auch diese Werte zu : die 22 Fälle ((a)(b)(e)(f)(h) × conf/wa/hinweise/plan:index, R7, R7b plan:index)
+// laufen durch → Liste leer, sie laufen als it (R42 B2).
 const KERN_ROT = Object.freeze(new Set([
-  ...EINFACHE_WERTE.flatMap((k) => ["(a)", "(b)", "(e)", "(f)", "(h)"].map((t) => t + " " + k)),
-  "R7 plan:index", "R7b plan:index",
+  // leer seit KERN v2g (A) / v2h 31ca0dbe9.
 ]));
 const fall = (tag, key) => (KERN_ROT.has(tag + " " + key) ? it.fails : it);
 
