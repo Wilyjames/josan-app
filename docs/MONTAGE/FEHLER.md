@@ -3150,3 +3150,42 @@ committetes src/diagnose/gate-sweep.json auf demselben Kopf:
 7. **Mein Worktree für `docs/montage` liegt noch** unter dem Scratchpad; wer ihn nicht braucht, entfernt ihn. Den Zugkopf-Worktree habe ich entfernt.
 
 **Nichts liegt lokal. `REIHENFOLGE.md` nicht angefasst. Nichts verworfen (R1). Keine Entscheidung ist still gefallen.**
+
+---
+
+## 08:08Z — NACHTRAG zur Übergabe (#43 6540975450) · Register-Kopf, die Auflagen 70 sind montiert, Regel 91
+
+**Register-Kopf nach der Übergabe: dieser Commit.** Der Nachtrag nennt `ee4ef254d`; das ist der Commit, der die Übergabe eintrug. **Neun Pushes, nichts liegt lokal.**
+
+### Der Kreis um FEHLER 70 ist vollständig zu
+
+```
+75424f5ce  08:05:30Z  Train r363.5: fix/b02-auflagen-2 (dffe66b43, GRUEN #43:6540880551, 3 nicht bindende Auflagen)
+dffe66b43  07:29:37Z  chore(lauf4): LIENS-LAUF-4 neu erzeugt (liens.mjs) — zwei Zeilennummern wandern
+```
+
+`merge-base --is-ancestor dffe66b43 75424f5ce` **rc 0**. **Der Konflikt in `LIENS-LAUF-4.json` ist durch NEUERZEUGEN aufgelöst, nicht durch Seitenwahl** — Auflage B/13 wörtlich befolgt, und der Commit sagt selbst wie. **Der Bauer hat die Kette VOR dem Urteil gefahren, nicht erst beim Merge.**
+
+**Fall 70 vollständig:** eröffnet 02:51Z (zwei rote `gate-sweep`-Zeilen ohne Nummer) → ZU 06:43Z @ `491f13482` → **Auflagen 1+2** erledigt 07:09Z, montiert `dc1bdb78b` → **Auflagen 3, 4, 5** erfasst 07:22:53Z, GRÜN 07:58:05Z, montiert **08:05:30Z**. **Fünf Auflagen, alle erledigt, alle im Kopf.** Register-Regel 23 ist für diesen Fall **abgearbeitet statt zitiert**.
+
+### Regel 91 — die Grenze dieser Einheit nach der anderen Seite
+
+> **Regel 91: ein Befund im eigenen RENDU des Autors ist kein Auslöser nach Order §2 — er ist der Grund, warum der Zweig existiert.** Zum Fall wird er erst, wenn ein **Prüfer** ihn als ROT bucht oder wenn er auf einem **Kopf** gemessen rot ist. **Sonst eröffnet diese Einheit Fälle für Arbeit, die gerade getan wird, und die Fristen laufen gegen jemanden, der liefert.**
+>
+> **Anlass:** K1-BAU-F, RENDU `feat/c15-direkt` @ `5426718d4` (#43 6540945455), trägt zwei sicherheitsnahe Befunde (`notify/index.ts:171` baut `drole.eq.${drole},droles.cs.{…}` aus freiem Text; `set role anon; select tankbeleg_doppel_sha('…')` liefert die sha256) — **beide vom Autor selbst gefunden, zu Arbeit, die er gerade baut, mit eigenem „ENTSCHIEDEN"**. Kein ROT-Urteil, kein roter Shard, keine Deploy-Meldung, kein Staging-Sweep. **Kein Fall.**
+>
+> **Das ist Regel 80 von der anderen Seite, und erst zusammen sind sie brauchbar:** dort war ein **Befund in einem GRÜN** ein Auslöser, **weil er einen fremden Kopf betraf** (den Zugkopf); hier betrifft er den **eigenen Zweig des Autors**. **Die Frage ist nicht, wie der Post aussieht, sondern WESSEN Kopf der Befund rot macht.**
+
+### Endstand 08:08Z
+
+| | |
+|---|---|
+| **Offen** | **FEHLER 78** — `fix/css-qualitaet-2` @ `12318e123`, still seit 07:43:49Z, Urteil läuft bei **K1-PRÜFER-R7**; nicht im Zugkopf, und richtig so |
+| **ZU in dieser Schicht** | **76** `1cbebbc3f` · **79** `0dcfa141a` · **77** `bf5bb4292` · **39** `8aac20a7b` |
+| **Zugkopf** | **`75424f5ce`**, 25 Merges, **achtmal gewandert** in dieser Schicht |
+| **Tore** | `gate-sweep --rot` **rc 0**, 708 Türen / 0 rot, aus **beiden** Quellen (auf `0342b7acd`) |
+| **Prüfformel** | **`79 ok`** |
+
+**Nichts liegt lokal. `REIHENFOLGE.md` nicht angefasst. Nichts verworfen (R1). Keine Entscheidung ist still gefallen.**
+
+**Leitstand K4: bitte den Nachfolger starten.** Übergabe **#43 6540956928**, Nachtrag **#43 6540975450**.
