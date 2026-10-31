@@ -35,7 +35,7 @@ export const SIGNATUR_QUER_CSS = `
 @media ${SIGNATUR_QUER_MEDIA}{
 html:has(.dka-pad),html:has(.dka-pad) body{overflow:hidden;overscroll-behavior:none}
 .dka-pad{position:fixed;inset:0;z-index:10040;box-sizing:border-box;margin:0;gap:0;
- display:grid;grid-template-columns:0 minmax(0,1fr) auto auto;grid-template-rows:auto auto minmax(0,1fr) auto auto;
+ display:grid;grid-template-columns:0 minmax(0,1fr) auto auto;grid-template-rows:auto auto minmax(auto,1fr) auto auto;
  padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
  background:var(--grund);color:var(--tinte);border-radius:0;box-shadow:none;overflow:auto;overscroll-behavior:contain}
 /* B-04 v3 : die linke Spalte (Blatt, Name) nimmt höchstens 40 % — und nie so viel, dass das Pad unter die
@@ -61,7 +61,7 @@ html:has(.dka-pad),html:has(.dka-pad) body{overflow:hidden;overscroll-behavior:n
 .dka-pad>.dka-lesen{grid-column:4;margin-right:var(--sp-2)}
 .dka-pad>.dka-pad-name{grid-row:2/4;grid-column:1;align-self:start;min-height:0;max-height:100%;overflow:auto;
  margin:0;padding:var(--sp-3) 0 var(--sp-3) var(--sp-4);box-sizing:border-box}
-.dka-pad:has(.vu-blatt)>.dka-pad-name{grid-row:2;max-height:none}
+.dka-pad:has(.vu-blatt)>.dka-pad-name{grid-row:2;max-height:none;min-height:auto;overflow:visible/* B-04 v3 : sonst schrumpft Reihe 2 bei Platznot auf 0 und schneidet das Namensfeld ab */}
 .dka-pad>.vu>.vu-blatt{grid-row:2/4;grid-column:1;align-self:stretch;min-height:0;overflow:auto;overscroll-behavior:contain;
  margin:var(--sp-3) 0 var(--sp-3) var(--sp-4);background:var(--flaeche)}
 .dka-pad:has(>.dka-pad-name)>.vu>.vu-blatt{grid-row:3}
@@ -69,9 +69,12 @@ html:has(.dka-pad),html:has(.dka-pad) body{overflow:hidden;overscroll-behavior:n
 .dka-pad>.vu>.vu-pad>.signatur-wrap{grid-row:2/4;grid-column:2/-1;display:flex;flex-direction:column;min-width:0;min-height:0;
  box-sizing:border-box;margin:var(--sp-3) var(--sp-4)}
 /* B-04 v3 : nie niedriger als hochkant auf einem niedrigen Schirm (Basis 896357c0c) ; drückt ein langer Fehler
-   mit Name-Kasten mehr, greift overflow:auto der Ansicht — der Rückfall « scrollen » aus K1E-15. */
+   mit Name-Kasten mehr, wächst die Pad-Reihe (minmax(auto,1fr)) und overflow:auto der Ansicht greift — der
+   Rückfall « scrollen » aus K1E-15 ; nichts legt sich über « Löschen ». */
 .dka-pad .signatur-pad{flex:1 1 0;min-height:min(var(--sig-h,150px),max(72px,26dvh));height:auto}
-.dka-pad>.vu>.vu-pad>.signatur-wrap{min-height:auto}
+/* B-04 v3 : ein Element über zwei Reihen mit 1fr bekommt keine automatische Mindesthöhe — darum eine ausdrückliche :
+   die Pad-Mindesthöhe + Fußzeile (Löschen, 44 px) + Polster 2 × 6 px + Rahmen 2 × 1,5 px. So wächst die Reihe mit. */
+.dka-pad>.vu>.vu-pad>.signatur-wrap{min-height:calc(min(var(--sig-h,150px),max(72px,26dvh)) + var(--tap) + var(--sp-3) + 3px)}
 /* B-04 v3 : Toasts über der Ansicht (sie lag bei 10040 über .toasts 100), oben, damit sie die Fußleiste nicht decken. */
 html:has(.dka-pad) .toasts{z-index:10045;top:calc(var(--sp-7) + env(safe-area-inset-top));bottom:auto}
 .dka-pad>[role=alert]{grid-row:4;grid-column:1/-1;margin:0 var(--sp-4) var(--sp-2)}

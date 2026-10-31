@@ -55,6 +55,13 @@
 //         In allen Formaten, hochkant eingeschlossen.
 //    (11) Nichts kleiner (K1E-15) : quer ist das Pad mit UND ohne Blatt
 //         mindestens so groß wie auf der Basis 896357c0c.
+//    (13) Name-Kasten + langer Fehler (synthetisch ins laufende DOM, wie
+//         DokumentAnsicht.jsx sie rendert ; die Demo-Welt hat keine
+//         Kunden-Zone) : das Pad bleibt quer ≥ Basis, mit und ohne Blatt ;
+//         reicht der Platz nicht, scrollt die Ansicht (K1E-15 Rückfall).
+//    (12) Escape : quer schließt es die Ansicht wie « Abbrechen » (und die
+//         Scroll-Sperre ist gelöst) ; hochkant bleibt das Pad offen
+//         (heutiges Verhalten, kein Zug geht durch ein Versehen verloren).
 //    (6) misst jetzt zusätzlich die Geometrie : z-index der Ansicht über
 //         Kopf und Tab-Leiste, deckender Grund — nicht nur den Treffer, der
 //         « vakuum » grün war, wenn der Kopf weggescrollt ist.
@@ -381,6 +388,44 @@ async function lauf() {
             else if (!ok(z1) || !ok(z2)) rot(`${w}x${h} ⑩ der Zug wird verzerrt oder geht verloren: ${txt3}`);
             else gruen(`${w}x${h} ⑩ Kreis bleibt Kreis (±${ASPEKT_TOL}): ${txt3}`);
           }
+        }
+
+        // (13) NAME-KASTEN + LANGER FEHLER — quer, synthetisch, mit und ohne Blatt.
+        if (m.quer && BASIS[`${w}x${h}`]) {
+          const b = BASIS[`${w}x${h}`];
+          const sch = page.locator('[data-anker="vorlage-unterschrift-blatt-schalter"]').first();
+          const rein = () => page.evaluate(() => {
+            const p = document.querySelector(".dka-pad");
+            const l = document.createElement("label"); l.className = "dka-pad-name"; l.setAttribute("data-bank", "13");
+            l.innerHTML = "<span>Name des Unterzeichners beim Kunden</span><input class=\"inp\"><small class=\"fns\">Bitte in Blockschrift, wie auf dem Vordruck.</small>";
+            p.querySelector(".dka-pad-dok").after(l);
+            const f = document.createElement("div"); f.className = "dka-refus"; f.setAttribute("role", "alert"); f.setAttribute("data-bank", "13");
+            f.textContent = "Die Unterschrift konnte nicht gespeichert werden: ".concat("Der Server hat die Anfrage abgelehnt, weil die Zone inzwischen von einer anderen Person bearbeitet wurde. ".repeat(3));
+            p.appendChild(f);
+          });
+          const mass = () => page.evaluate(() => { const r = document.querySelector("canvas.signatur-pad").getBoundingClientRect(); const p = document.querySelector(".dka-pad"); return { w: r.width, h: r.height, sh: p.scrollHeight, ch: p.clientHeight }; });
+          await rein(); await warte(500);
+          const ohne = await mass();
+          let mit = null;
+          if (await sch.count()) { await sch.click(); await warte(800); mit = await mass(); if (DUMP) await page.screenshot({ path: path.join(DUMP, `sakra-pad-${w}x${h}-name-fehler-blatt.png`) }); await sch.click(); await warte(500); }
+          await page.evaluate(() => document.querySelectorAll("[data-bank='13']").forEach((e) => e.remove()));
+          const zu = [["ohne Blatt", ohne], ["mit Blatt", mit]].filter(([, q]) => q && (q.w < b[0] - 0.5 || q.h < b[1] - 0.5));
+          const t13 = [["ohne Blatt", ohne], ["mit Blatt", mit]].filter(([, q]) => q).map(([n, q]) => `${n} ${nr(q.w)}x${nr(q.h)}${q.sh > q.ch + 1 ? " (Ansicht scrollt)" : ""}`).join(" · ");
+          if (zu.length) rot(`${w}x${h} ⑬ Name + langer Fehler drücken das Pad unter die Basis ${b[0]}x${b[1]}: ${t13}`);
+          else gruen(`${w}x${h} ⑬ Name + langer Fehler: Pad ≥ Basis ${b[0]}x${b[1]}: ${t13}`);
+        }
+
+        // (12) ESCAPE — quer wie « Abbrechen », hochkant unverändert.
+        {
+          await page.keyboard.press("Escape"); await warte(700);
+          const e = await page.evaluate(() => ({ pad: !!document.querySelector("canvas.signatur-pad"),
+            ov: getComputedStyle(document.documentElement).overflow }));
+          if (m.quer) {
+            if (e.pad) rot(`${w}x${h} ⑫ Escape schließt die Vollbild-Ansicht nicht`);
+            else if (e.ov === "hidden") rot(`${w}x${h} ⑫ nach Escape ist die Ansicht zu, aber die Seite bleibt gesperrt (overflow ${e.ov})`);
+            else gruen(`${w}x${h} ⑫ Escape schließt die Ansicht wie « Abbrechen », Seite wieder frei (overflow ${e.ov})`);
+          } else if (!e.pad) rot(`${w}x${h} ⑫ hochkant schließt Escape das Pad — heutiges Verhalten verändert`);
+          else gruen(`${w}x${h} ⑫ hochkant bleibt das Pad bei Escape offen (heutiges Verhalten)`);
         }
 
         if (fehler.length) sag(`     ${w}x${h}: ${fehler.length} Seitenfehler, erster: ${fehler[0]}`);

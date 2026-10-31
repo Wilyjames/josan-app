@@ -116,7 +116,7 @@ import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/origina
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js";
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
-import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js";
+import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js"; import { usePadEscape } from "../../../components/padEscape.js";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -345,7 +345,7 @@ export default function DokumentAnsicht({
   const [kundePad, setKundePad] = useState(null);
   const [bauueRefus, setBauueRefus] = useState("");
   const zumPad = useRef(false);
-  const padRef = useRef(null);
+  const padRef = useRef(null); usePadEscape(!!zeichnen && !leser && !laeuft, () => setZeichnen(null)); // B-04 v3 : Escape schliesst die Ansicht quer wie « Abbrechen » (padEscape.js)
   useEffect(() => {
     if (!zumPad.current || leser) return;
     zumPad.current = false;
