@@ -92,5 +92,7 @@ export const QUALITAET_CSS = `
 @media(max-width:620px){
  .kf-lt-akt>label.fns{flex-direction:column;align-items:flex-start;gap:var(--sp-1)}
  .kf-lt-akt>label.fns>.inp{flex:0 0 auto;max-width:100%}
+ .kf-lt-akt>label.fns>.datum-feld{min-width:12.5rem}
+ .kf-lt-akt:has(>label.fns){align-items:flex-end;margin-bottom:var(--sp-3)}
 }
 `;
