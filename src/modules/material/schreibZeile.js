@@ -62,6 +62,31 @@ const SPEC = { domaene: "material", teile: MATERIAL_ZEILEN_TEILE };
 const RE = /^state:material$/;
 zeilenDomaeneAnmelden({ domaene: "material", re: RE, teile: MATERIAL_ZEILEN_TEILE });
 // dieselbe Tür des KERNS (kv_zeilen_setzen), nur mit dem leeren Teil wie `norm` (siehe materialBasis)
+/** WRITE-SKEW (Deploy-Review KERN v2, 31.10. 11:07Z ; Koordinator : « BLOB-Teil mit Schlüssel-CAS wie heute, bis
+ *  U1 `pruefen` liefert ») — diese Teile tragen Regeln über MEHRERE Einträge : Bestand im Lager (artikelStand über
+ *  bewegungen/verbrauch), Obergrenze der Rückgabe (rueckgabeFehler, offeneRueckgabeMenge), Einheit nur an einem Ort
+ *  (einheitFehler), « schon erfasst » (Scan-/Ereignis-Abdruck in bewegungen/verbrauch), unterwegs/Übergabe
+ *  (uebergabeUnterwegsMenge), Storno/Transfer (stornoStand, transferQuelle), Code je Artikel eindeutig
+ *  (matCodeVergebenFehler), Baustellen-QR-Jeton eindeutig (bsQrNeu), offene Nicht-erhalten-Meldung je Schicht.
+ *  Je Zeile kollidieren nur gemeinsame Zeilen : zwei Geräte könnten die letzte Einheit zweimal ausgeben. Ändert eine
+ *  Geste einen dieser Teile, geht sie den HEUTIGEN Weg (ganzer Wert, CAS des Schlüssels : die zweite kollidiert, wird
+ *  auf dem frischen Stand neu geprüft, genau eine gewinnt). Nur Gesten, die allein audit / vorschlagEntscheidungen /
+ *  qrEinzelKategorien / geloeschteStammdaten ändern, gehen als Zeile. Jede Zeilen-Schreibung hebt die Version des
+ *  Schlüssels : eine Blob-Geste dahinter kollidiert und prüft ihre Regeln neu. */
+export const MATERIAL_REGEL_TEILE = Object.freeze(["inventar", "bewegungen", "rueckgaben", "verbrauch", "nichtErhalten", "baustellenQr"]);
+const LEER_TEIL = (pfad) => (MATERIAL_ZEILEN_TEILE.find((x) => x.pfad === pfad) || {}).form === "liste" ? [] : {};
+export function regelTeilGeaendert(basis, wert) {
+  if (!basis || !wert || typeof basis !== "object" || typeof wert !== "object") return true;
+  const t = (o, k) => JSON.stringify(Object.prototype.hasOwnProperty.call(o, k) ? o[k] : LEER_TEIL(k));
+  return MATERIAL_REGEL_TEILE.some((k) => t(basis, k) !== t(wert, k));
+}
+/** Die Tür für material : Regel-Teil geändert → der heutige Weg ; sonst die Zeilen. */
+function materialSchreiben(key, wert, basis, ent) {
+  const b = materialBasis(basis);
+  if (b === undefined || regelTeilGeaendert(b, wert)) return ZEILE_BLOB;
+  return zeileSchreiben(key, wert, b, SPEC, ent);
+}
+
 /** KERN v2 (#43 6542276989, D9 b) : ein Konto mit Teilsicht (MA liest state:material « en part ») bleibt beim
  *  heutigen Eigen-Weg (app_state_eigen_schreiben) — die Tür würde eine unsichtbare Einheit als entfernt lesen. */
 export const materialTeilsicht = () => {
@@ -72,12 +97,12 @@ zeilenTuerSetzen({
   domaene: "material",
   passt: (key) => !String(key || "").startsWith("demo:") && RE.test(String(key || "")),
   an: () => zeileSchreibenAn("material") && !materialTeilsicht(),
-  schreiben: (key, wert, basis, ent) => zeileSchreiben(key, wert, materialBasis(basis), SPEC, ent),
+  schreiben: (key, wert, basis, ent) => materialSchreiben(key, wert, basis, ent),
   // KERN v2 (D5 e) : was offline wartet, geht als Zeilen ab der Basis von vor dem Funkloch ; ohne Basis : der heutige Weg
   nachsenden: (key, json, eintrag) => {
     if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
     let wert, basis;
     try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
-    return zeileSchreiben(key, wert, materialBasis(basis), SPEC, null);
+    return materialSchreiben(key, wert, basis, null);
   },
 });

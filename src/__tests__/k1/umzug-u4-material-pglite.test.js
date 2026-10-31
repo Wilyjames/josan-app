@@ -36,7 +36,19 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 
 vi.mock("@supabase/supabase-js", async () => {
   const m = globalThis.__k1U4Rest || (globalThis.__k1U4Rest = await import("../w4/_pglite-rest.js"));
-  return m.supabaseModul();
+  const mod = m.supabaseModul();
+  return { ...mod, createClient: (...a) => { const c = mod.createClient(...a);
+    return new Proxy(c, { get(t, k) {
+      // DAS RENNEN (Write-Skew) : ein Gerät hat gelesen, BEVOR das andere schrieb, und schreibt danach. `__u4Merken = sub`
+      // hält die nächste Lesung dieses Kontos fest, `__u4Alt = sub` gibt sie ihm während seiner Geste wieder (sie rechnet darauf).
+      if (k === "rpc") return (name, args) => {
+        const sub = m.G.sub, lesen = /^kv_tabellen_lesen/.test(String(name));
+        if (lesen && globalThis.__u4Alt === sub && globalThis.__u4Lesung) return Promise.resolve(globalThis.__u4Lesung);
+        const q = t.rpc(name, args);
+        if (lesen && globalThis.__u4Merken === sub) return Promise.resolve(q).then((r) => { globalThis.__u4Lesung = r; globalThis.__u4Merken = null; return r; });
+        return q;
+      };
+      return t[k]; } }); } };
 });
 const { G } = globalThis.__k1U4Rest || (globalThis.__k1U4Rest = await import("../w4/_pglite-rest.js"));
 vi.mock("../../modules/notifications/repository.js", () => ({
@@ -89,7 +101,7 @@ const START = () => ({
   ],
   rueckgaben: [], verbrauch: [], nichtErhalten: [],
   vorschlagEntscheidungen: { "art-sh2|nachbestellen": { status: "abgelehnt", wer: "Mona Lager", ts: vor(5) } },
-  qrEinzelKategorien: {},
+  qrEinzelKategorien: {}, geloeschteStammdaten: [],
   baustellenQr: { musterstadt: { baustelle: BS, token: "bsqr-u4-1", erzeugtAm: vor(2), alt: [] } },
   audit: [{ id: "a-1", aktion: "ausgabe_gebucht", zielId: "b-berta-sh2", wer: "Mona Lager", ts: vor(20) }],
 });
@@ -285,102 +297,141 @@ describe("U4 material · Schalter AUS (Standard) : heutiges Verhalten", () => {
 describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => {
   beforeAll(async () => { await zuruecksetzen(); await schalter(true); lsMaps.clear(); }, 120000);
 
-  it("(a) Lena liest, Mona schreibt, Lena schreibt eine ANDERE Einheit auf ihrem alten Stand : kein Blob, 0 Kollisionen, beides am Server", async () => {
-    const B = await lena();
-    B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
-    await B.S.sGet(KEY, null);
-    const A = await mona();
-    A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
-    await A.S.sGet(KEY, null);
-    G.protokoll.length = 0;
-    await A.M.inventarFeld("art-sh2", "preis", 45);
-    await ruhe();
-    B.an();
-    let fehler = null;
-    try {
-      await B.M.bewegungBuchen({ artikelId: "art-fern", typ: "ausgabe", baustelle: BS, menge: 1, wer: "Lena Lager",
-        empfaenger: "Berta Muster", empfaengerId: "ma-berta", gueltigeBaustellen: [BS] });
-    } catch (e) { fehler = String(e && e.message); }
-    await ruhe();
-    expect(fehler).toBe(null);
-    expect(blob().map((p) => `${p.op}:${p.zeilen}`), "kein Gerät schreibt den ganzen Wert").toEqual([]);
-    expect(kollisionen().length).toBe(0);
-    expect(tuerRufe().filter((p) => p.status === 200).length).toBeGreaterThanOrEqual(2);
-    const n = await server();
-    expect(n.inventar.find((a) => a.id === "art-sh2").preis).toBe(45);
-    expect(n.bewegungen.some((b) => b.artikelId === "art-fern" && b.wer === "Lena Lager")).toBe(true);
-  }, 240000);
-
-  it("(b) beide ändern dieselbe Einheit : der zweite sieht die Kollision (nicht still), der erste Wert bleibt", async () => {
-    const B = (await lena()); B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+  /** Zwei Lager-Geräte, beide lesen denselben Stand ; danach schreibt erst A, dann B auf SEINEM alten Stand. */
+  async function zweiGeraete() {
+    lsMaps.clear();
+    const B = await lena(); B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
     await B.S.sGet(KEY, null);
     const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
     await A.S.sGet(KEY, null);
     G.protokoll.length = 0;
-    await A.M.inventarFeld("art-lampe", "preis", 81);
+    return { A, B };
+  }
+  const versuch = async (fn) => { try { return { ok: await fn(), fehler: null }; } catch (e) { return { ok: null, fehler: e }; } };
+
+  it("(a) zwei Geräte, zwei verschiedene Einstellungen (qrEinzelKategorien + audit, ohne Regel-Teil) : als Zeilen, kein Blob, 0 Kollisionen, beides am Server", async () => {
+    await zuruecksetzen();
+    const { A, B } = await zweiGeraete();
+    await A.M.qrEinzelKategorieSetzen("Signale", true, "Mona Lager");
     await ruhe();
     B.an();
-    let fehler = null;
-    try { await B.M.inventarFeld("art-lampe", "preis", 82); } catch (e) { fehler = e; }
+    const rb = await versuch(() => B.M.qrEinzelKategorieSetzen("Kommunikation", true, "Lena Lager"));
     await ruhe();
+    expect(rb.fehler && String(rb.fehler.message)).toBe(null);
+    expect(blob().map((p) => `${p.op}:${p.zeilen}`), "kein Gerät schreibt den ganzen Wert").toEqual([]);
+    expect(kollisionen().length).toBe(0);
+    expect(tuerRufe().filter((p) => p.status === 200).length).toBe(2);
     const n = await server();
-    const st = n.inventar.find((a) => a.id === "art-lampe").preis;
-    // entweder genannt (Kollision) oder auf dem frischen Stand neu gemacht — nie still überschrieben ohne Spur
-    if (st === 82) expect(tuerRufe().some((p) => p.status === 200), "neu gemacht über die Tür").toBe(true);
-    else { expect(st).toBe(81); expect(fehler && fehler.kollision, String(fehler && fehler.message)).toBe(true); }
-    expect(blob().filter((p) => p.zeilen === 1).length, "kein ganzer Wert geschrieben").toBe(0);
+    expect(n.qrEinzelKategorien).toEqual({ Signale: true, Kommunikation: true });
+    expect(n.audit.filter((x) => x.aktion === "qr_einzel_kategorie").length).toBe(2);
   }, 240000);
 
-  it("(g) ein älterer Wert ohne Listen-Teile (verbrauch, nichtErhalten fehlen) : die Geste geht trotzdem als Zeile, kein Blob", async () => {
+  it("(b) dieselbe Einstellung von zwei Geräten : der zweite sieht die Kollision oder macht es auf dem frischen Stand neu — nie still", async () => {
+    await zuruecksetzen();
+    const { A, B } = await zweiGeraete();
+    await A.M.qrEinzelKategorieSetzen("Sicherung", true, "Mona Lager");
+    await ruhe();
+    B.an();
+    const rb = await versuch(() => B.M.qrEinzelKategorieSetzen("Sicherung", false, "Lena Lager"));
+    await ruhe();
+    const n = await server();
+    if (n.qrEinzelKategorien.Sicherung === false) expect(n.audit.filter((x) => x.aktion === "qr_einzel_kategorie").length, "beide Entscheidungen im Journal").toBe(2);
+    else expect(rb.fehler && rb.fehler.kollision, String(rb.fehler && rb.fehler.message)).toBe(true);
+    expect(blob().filter((p) => p.zeilen === 1).length, "kein ganzer Wert").toBe(0);
+  }, 240000);
+
+  it("(g) ein älterer Wert ohne Teile (verbrauch, nichtErhalten, qrEinzelKategorien fehlen) : eine Einstellung geht trotzdem als Zeile, kein Blob", async () => {
     const alt = START(); delete alt.verbrauch; delete alt.nichtErhalten; delete alt.qrEinzelKategorien;
     await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [t(alt), KEY]);
     lsMaps.clear();
     const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
     await A.S.sGet(KEY, null);
     G.protokoll.length = 0;
-    await A.M.inventarFeld("art-fern", "mindest", 3);
+    await A.M.qrEinzelKategorieSetzen("Signale", true, "Mona Lager");
     await ruhe();
     expect(blob().map((p) => `${p.op}:${p.zeilen}`), "kein Blob").toEqual([]);
-    expect(tuerRufe().filter((p) => p.status === 200).length).toBeGreaterThanOrEqual(1);
-    expect((await server()).inventar.find((a) => a.id === "art-fern").mindest).toBe(3);
+    expect(tuerRufe().filter((p) => p.status === 200).length).toBe(1);
+    expect((await server()).qrEinzelKategorien).toEqual({ Signale: true });
   }, 240000);
 
-  it("(h) Querschreiber Baustellen-QR (baustellenQr.js) : geht durch dieselbe Tür, kein Blob ; ein Lager-Gerät mit altem Stand bucht daneben ohne Kollision", async () => {
-    await zuruecksetzen(); lsMaps.clear();
-    const B = await lena(); B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
-    await B.S.sGet(KEY, null);
-    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
-    await A.S.sGet(KEY, null);
+  // ============================================================
+  //  WRITE-SKEW (Deploy-Review KERN v2, Pflicht je Los) : zwei Geräte wollen
+  //  dieselbe Regel über MEHRERE Einträge verletzen → genau eins gewinnt.
+  // ============================================================
+  /** DAS RENNEN : B liest (festgehalten), A macht seine Geste und schreibt, dann macht B seine Geste auf SEINER
+   *  Lesung von vorher (wie ein Gerät, dessen Geste lief, während A schrieb). Je Zeile gewännen beide. */
+  async function rennen(A, B, gesteA, gesteB) {
+    B.an(); globalThis.__u4Merken = B.sub; await B.S.sGet(KEY, null);
+    expect(globalThis.__u4Lesung, "B hat vom Server gelesen (festgehalten)").toBeTruthy();
+    A.an(); const ra = await versuch(gesteA); await ruhe();
+    B.an(); globalThis.__u4Alt = B.sub; const rb = await versuch(gesteB); await ruhe();
+    globalThis.__u4Alt = null; globalThis.__u4Merken = null; globalThis.__u4Lesung = null;
+    return { ra, rb };
+  }
+
+  it("(k) Bestand : die letzte Einheit (Lager 1) von zwei Geräten im Rennen ausgegeben → genau eine Ausgabe", async () => {
+    const w = START(); w.inventar = w.inventar.map((a) => (a.id === "art-lampe" ? { ...a, bestand: 1 } : a));
+    await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [t(w), KEY]);
+    const { A, B } = await zweiGeraete();
+    const aus = (D, wer) => () => D.M.bewegungBuchen({ artikelId: "art-lampe", typ: "ausgabe", baustelle: BS, menge: 1, wer,
+      empfaenger: "Berta Muster", empfaengerId: "ma-berta", gueltigeBaustellen: [BS] });
+    const { ra, rb } = await rennen(A, B, aus(A, "Mona Lager"), aus(B, "Lena Lager"));
+    expect(ra.fehler && String(ra.fehler.message)).toBe(null);
+    const n = await server();
+    expect(n.bewegungen.filter((b) => b.artikelId === "art-lampe" && b.typ === "ausgabe").map((b) => b.wer),
+      `genau eine Ausgabe der letzten Einheit (B : ${rb.fehler ? rb.fehler.message : "angenommen"})`).toEqual(["Mona Lager"]);
+    expect(rb.fehler, "die zweite wird abgewiesen, nicht still").not.toBe(null);
+  }, 240000);
+
+  it("(l) Rückgabe-Obergrenze : 4 draußen, zwei Geräte buchen im Rennen je 3 zurück → genau eine Rückbuchung", async () => {
+    await zuruecksetzen();
+    const { A, B } = await zweiGeraete();
+    const rueck = (D, wer) => () => D.M.bewegungBuchen({ artikelId: "art-sh2", typ: "rueckgabe", baustelle: BS, menge: 3, wer,
+      empfaenger: "Berta Muster", empfaengerId: "ma-berta", gueltigeBaustellen: [BS] });
+    const { ra, rb } = await rennen(A, B, rueck(A, "Mona Lager"), rueck(B, "Lena Lager"));
+    expect(ra.fehler && String(ra.fehler.message)).toBe(null);
+    const zurueck = (await server()).bewegungen.filter((b) => b.artikelId === "art-sh2" && b.typ === "rueckgabe").reduce((x, b) => x + b.menge, 0);
+    expect(zurueck, `nie mehr zurück als draußen (B : ${rb.fehler ? rb.fehler.message : "angenommen"})`).toBe(3);
+    expect(rb.fehler).not.toBe(null);
+  }, 240000);
+
+  it("(m) « schon erfasst » : derselbe Verbrauch (gleiches Ereignis) von zwei Geräten im Rennen → genau ein Eintrag", async () => {
+    await zuruecksetzen();
+    const { A, B } = await zweiGeraete();
+    const verb = (D) => () => D.M.verbrauchBuchen({ artikelId: "art-sh2", menge: 1, ereignisId: "ev-u4-1", akteur: "Mona Lager", rolle: "material",
+      schicht: { sid: "s-u4-1", baustelle: BS, tag: new Date(JETZT).toISOString().slice(0, 10) } });
+    const { ra, rb } = await rennen(A, B, verb(A), verb(B));
+    expect(ra.fehler && String(ra.fehler.message)).toBe(null);
+    expect((await server()).verbrauch.length, `genau einer (B : ${rb.fehler ? rb.fehler.message : "angenommen"})`).toBe(1);
+  }, 240000);
+
+  it("(h) Querschreiber Baustellen-QR (Regel : Jeton eindeutig) : der heutige Weg mit Schlüssel-CAS ; eine Ausgabe vom alten Stand daneben geht nicht verloren", async () => {
+    await zuruecksetzen();
+    const { A, B } = await zweiGeraete();
     const Q = (await import("../../modules/material/baustellenQr.js")).baustellenQrRepository;
-    G.protokoll.length = 0;
+    A.an();
     await Q.baustellenQrErzeugen({ baustelle: "Beispielhausen", wer: "Mona Lager", rolle: "material" });
     await ruhe();
     B.an();
     await B.M.bewegungBuchen({ artikelId: "art-lampe", typ: "ausgabe", baustelle: BS, menge: 1, wer: "Lena Lager",
       empfaenger: "Berta Muster", empfaengerId: "ma-berta", gueltigeBaustellen: [BS] });
     await ruhe();
-    expect(blob().map((p) => `${p.op}:${p.zeilen}`), "kein Blob").toEqual([]);
-    expect(kollisionen().length).toBe(0);
+    expect(tuerRufe(), "Regel-Teile : keine Zeilen-Tür").toEqual([]);
     const n = await server();
     expect(Object.keys(n.baustellenQr).sort()).toEqual(["beispielhausen", "musterstadt"]);
     expect(n.bewegungen.some((b) => b.artikelId === "art-lampe" && b.wer === "Lena Lager")).toBe(true);
   }, 240000);
 
-  it("(i) Entfernen (bewegungLoeschen) über die Tür : die Einheit ist am Server weg, KV und Zeilen gleich (Deploy-Befund 7 zum KERN)", async () => {
+  it("(i) Entfernen (bewegungLoeschen, Regel-Teil) : der heutige Weg, die Einheit ist am Server weg", async () => {
     await zuruecksetzen(); lsMaps.clear();
     const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
     await A.S.sGet(KEY, null);
     G.protokoll.length = 0;
-    let fehler = null;
-    try { await A.M.bewegungLoeschen("b-berta-sh2", "Mona Lager", "Fehlbuchung (Bank)"); } catch (e) { fehler = String(e && e.message); }
+    const r = await versuch(() => A.M.bewegungLoeschen("b-berta-sh2", "Mona Lager", "Fehlbuchung (Bank)"));
     await ruhe();
-    expect(fehler).toBe(null);
-    expect(blob().map((p) => `${p.op}:${p.zeilen}`), "kein Blob").toEqual([]);
-    const n = await server();
-    expect(n.bewegungen.some((b) => b.id === "b-berta-sh2"), "am Server entfernt").toBe(false);
-    const z = await admin("select daten from public.kv_zeilen where schluessel = $1 and teil = 'bewegungen' and eintrag_id = 'b-berta-sh2'", [KEY]);
-    expect(z.length === 0 || z[0].daten === null, "die Zeile ist als entfernt gebucht").toBe(true);
-    // (Parität der ganzen Domäne hier nicht : zuruecksetzen() schreibt den KV als Admin an der Tür vorbei — siehe (e))
+    expect(r.fehler && String(r.fehler.message)).toBe(null);
+    expect(tuerRufe()).toEqual([]);
+    expect((await server()).bewegungen.some((b) => b.id === "b-berta-sh2"), "am Server entfernt").toBe(false);
   }, 240000);
 
   it("(j) MA-Konto (Teilsicht) bei EIN : die Rückgabe geht wie heute über die enge Tür, nie über kv_zeilen_setzen ; sie steht in der Prüfung", async () => {
