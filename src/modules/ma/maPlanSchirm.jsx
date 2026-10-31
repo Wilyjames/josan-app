@@ -52,3 +52,62 @@ export function MaLnZeile({ lnFehlt = [], belege = [], onLn = null, onBeleg = nu
     </div>
   );
 }
+
+// ============================================================
+//  r363.7.2 · MA-PLAN RUHIG (Auflagen R56 #43 6549778142, Punkte 5 und 6).
+//  Wecker, Push und Fahrzeug standen als drei große Kacheln mit Emoji unter
+//  den Hinweisen. Jetzt EINE Gruppe « Erinnerungen & Anfahrt » : drei
+//  schlichte Zeilen mit Strich-Icons, alles bleibt antippbar, dieselben
+//  Klassen (.wecker-row/.btn-ics/.btn-notif/.autochip, die Proben lesen
+//  sie), dieselben Wortlaute (tt-Schlüssel unverändert, nur das führende
+//  Emoji wird nicht mehr gezeigt). « Freie Tage » als dezente Zeile.
+// ============================================================
+
+/** Führendes Emoji (und Leerraum) eines Wortlauts weglassen ; der Text bleibt. */
+export const ohneEmoji = (s) => String(s == null ? "" : s).replace(/^[\p{Extended_Pictographic}️‍\s]+/u, "");
+
+const PFADE = {
+  uhr: <><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3" /></>,
+  glocke: <><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></>,
+  auto: <><path d="M5 17h14M5 17a2 2 0 1 1-4 0v-5l2-5h18l2 5v5a2 2 0 1 1-4 0" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></>,
+  tage: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 9h18M8 2v4M16 2v4" /></>,
+};
+export function MaIcon({ n }) {
+  return <svg className="ma-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{PFADE[n]}</svg>;
+}
+
+/** Die Gruppe « Erinnerungen & Anfahrt » : Wecker (.ics), Push, Fahrzeug — eine Karte, drei Zeilen. */
+export function MaErinnerungen({ onIcs, notif = "", onNotif, nurLesen = false, sperrwort = "", fahrzeugStart = null, children = null }) {
+  const aktiv = notif === "aktiv";
+  return (
+    <section className="ma-erinnerungen" data-anker="ma-plan-erinnerungen" aria-label={tt("Erinnerungen & Anfahrt")}>
+      <h3 className="ma-er-kopf">{tt("Erinnerungen & Anfahrt")}</h3>
+      <div className="wecker-row">
+        <button type="button" className="btn-ics" onClick={onIcs}>
+          <MaIcon n="uhr" /><span className="ma-er-t">{ohneEmoji(tt("⏰ Wecker laden (.ics)"))}<small>{tt("3 Tage · 1 Tag · 2 Std vorher")}</small></span><span className="warn-zeile-pfeil" aria-hidden="true">›</span></button>
+        <button type="button" className={"btn-notif " + (aktiv ? "on" : "")} onClick={onNotif} data-anker="ma-plan.push"
+          title={nurLesen ? tt(sperrwort) : undefined} disabled={nurLesen || !["aktiv", "inaktiv", "verweigert"].includes(notif)}>
+          <MaIcon n="glocke" /><span className="ma-er-t">{aktiv ? tt("Push ist aktiv") : tt("Push aufs Handy")}<small>{aktiv ? tt("aktiv") : notif === "verweigert" ? tt("Im Browser blockiert") : notif === "inaktiv" ? tt("antippen") : tt("nicht verfügbar")}</small></span><span className="warn-zeile-pfeil" aria-hidden="true">›</span></button>
+      </div>
+      {fahrzeugStart ? <div className="autochip" data-anker="ma-plan-fahrzeug"><MaIcon n="auto" /><span className="ma-er-t">{ohneEmoji(tt("🚗 Fahrzeug · Start:"))} {fahrzeugStart}</span></div> : null}
+      {children}
+    </section>
+  );
+}
+
+/** « Freie Tage » als dezente Zeile (dieselben Klassen .frei-strip/.fs-l/.fs-day). */
+export function MaFreieTage({ tage = [] }) {
+  if (!tage.length) return null;
+  return (
+    <div className="frei-strip" data-anker="ma-plan-freie-tage">
+      <MaIcon n="tage" /><span className="fs-l">{tt("Freie Tage:")}</span>
+      {tage.map((x) => <span key={x.key} className="fs-day">{x.label}</span>)}
+    </div>
+  );
+}
+
+/** Die Leiste unter dem Plan klebt NUR, wenn « Wochenplan bestätigen » zu zeigen ist ; sonst steht sie im Fluss. */
+export function cbarKlasse({ week, best, eins = [] }) {
+  const knopf = !!(best && best.faellige && best.faellige.length && !best.alleGruen && eins.some((e) => (e.wirk && e.wirk.zaehlt) || e.unbestaetigt));
+  return "cbar" + (week && !knopf ? " cbar-status" : "");
+}

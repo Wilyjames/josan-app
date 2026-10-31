@@ -373,7 +373,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
-import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt } from "../modules/ma/maPlanSchirm.jsx"; import { lnZiel } from "../modules/ma/lnZiel.js";   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms
+import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js"; import { MaLnZeile, MaTreffpunkt, MaErinnerungen, MaFreieTage, cbarKlasse } from "../modules/ma/maPlanSchirm.jsx"; import { lnZiel } from "../modules/ma/lnZiel.js";   // r363.7 · MA-PLAN : die ruhigen Zeilen des Plan-Schirms
 import { planungRepository, planBasisUebernehmen, istRechtRefus, planungBackendBereit, wochenLesen } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx"; import LadeWache from "../components/LadeWache.jsx"; const BootWache=()=><LadeWache kompakt>{null}</LadeWache>;   // K4-MA-SPINNER (Hotfix 15) : der Boot-Schirm spricht nach ≈ 10 s (Grund + Neu laden), ohne das Laden abzubrechen
 import { maPasst } from "../lib/maSuche.js"; import { maKennungen } from "../lib/maKennungen.js"; // 25.10 (Wilfrid) : SAP-Nr. et Share-ID se LISENT du Wochenplan — plus de champ de fiche, donc plus de `kennungWert` ici (import en fin de ligne existante, 1:1)
 import { queryClient } from "../data/queryClient.js";
@@ -20858,19 +20858,19 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
             sa propre carte. Elle ne dit plus le nombre : il est déjà écrit deux
             fois au-dessus. Elle dit ce qu'il faut FAIRE. */}
         {u==="d3"&&<div className="next-psa soft">{tt("Einsatz rückt näher — Anfahrt & Ausrüstung prüfen.")}</div>}</div>);})()}{lnZeile}{josanZeile}
-    <div className="wecker-row">
-      <button className="btn-ics" onClick={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICS(name,data,hinweise),"text/calendar");toast(tt("Kalender geladen"));}}>
-        {tt("⏰ Wecker laden (.ics)")}<small>{tt("3 Tage · 1 Tag · 2 Std vorher")}</small></button>
-      <button className={"btn-notif "+(notif==="aktiv"?"on":"")} onClick={askNotif} data-anker="ma-plan.push"
-        title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} disabled={nurLesen||!["aktiv","inaktiv","verweigert"].includes(notif)}>
-        {notif==="aktiv"?"🔔 "+tt("Push ist aktiv"):"🔕 "+tt("Push aufs Handy")}<small>{notif==="aktiv"?tt("aktiv"):notif==="verweigert"?tt("Im Browser blockiert"):notif==="inaktiv"?tt("antippen"):tt("nicht verfügbar")}</small></button></div>
-    {me?.start&&eins.some(e=>e.auto)&&<div className="autochip">{tt("🚗 Fahrzeug · Start:")} {me.start}</div>}
+    {/* r363.7.2 · MA-PLAN RUHIG (R56 #43 6549778142, Auflage 5) : Wecker, Push und Fahrzeug als EINE Gruppe
+        « Erinnerungen & Anfahrt » (maPlanSchirm.jsx MaErinnerungen) — drei schlichte Zeilen mit Strich-Icons,
+        alles bleibt antippbar, dieselben Klassen und Wortlaute ; « Freie Tage » als dezente Zeile (MaFreieTage). */}
+    <MaErinnerungen notif={notif} onNotif={askNotif} nurLesen={nurLesen} sperrwort={MA_ANSICHT_SPERRWORT}
+      onIcs={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICS(name,data,hinweise),"text/calendar");toast(tt("Kalender geladen"));}}
+      fahrzeugStart={me?.start&&eins.some(e=>e.auto)?me.start:null}/>
     {week&&(()=>{const freie=DAYS.map((day,d)=>({day,d,dd:dayDate(week.monday,d)}))
         .filter(x=>!eins.some(e=>e.tag===x.d)&&!isAbsent(abs,name,x.dd));
-      return freie.length?(<div className="frei-strip">
-        <span className="fs-l">🌿 {tt("Freie Tage:")}</span>
-        {freie.map(x=>(<span key={x.d} className="fs-day">{tt(DAYS_S[x.d])} {x.dd?dateLabel(x.dd):""}</span>))}
-      </div>):null;})()}
+      return <MaFreieTage tage={freie.map(x=>({key:x.d,label:tt(DAYS_S[x.d])+" "+(x.dd?dateLabel(x.dd):"")}))}/>;})()}
+    {/* « Freie Tage » steht NACH der Gruppe, als eigene leise Zeile (gehört nicht zu den Erinnerungen). */}
+    {/* Grund : Foto des Inhabers « surchargé et moche » — drei große Kacheln mit Emoji unter den Hinweiszeilen.
+        Nichts entfernt : .ics, Push (mit Sperre der Ansicht), Fahrzeug-Start, freie Tage bleiben, gleiche Bedingungen.
+        Bank : src/__tests__/r3637-ma-plan-schirm.test.jsx ⑤ (Render der Gruppe). */}
     {/* §3.4 : ce qui est arrive APRES « Ganze Woche bestaetigen » se nomme. */}
     {week&&(()=>{const ns=best.neueSeit();
       // n°222, BALAYAGE DE FAMILLE : ce bandeau comptait `offene` comme la
@@ -21133,7 +21133,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         </div>);}):<Empty quelle="plan:week:*">{tt("Noch keine Wochen geplant.")}</Empty>}
       {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty>{tt("Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿")}</Empty>}
     </div>
-    <div className={"cbar"+(week&&!(best.faellige.length&&!best.alleGruen&&eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))?" cbar-status":"")}>{week&&(()=>{  /* r363.7 · MA-PLAN : nur der Knopf « Wochenplan bestätigen » klebt ; « bestätigt » und die Hinweise sind ein Status im Fluss (cbar-status), nie über der Karte. P2 : barre récap du tri-état (l'action passe par le repository) */
+    <div className={cbarKlasse({week,best,eins})}>{week&&(()=>{  /* r363.7 · MA-PLAN : nur der Knopf « Wochenplan bestätigen » klebt ; « bestätigt » und die Hinweise sind ein Status im Fluss (cbar-status), nie über der Karte. P2 : barre récap du tri-état (l'action passe par le repository) */
       // Test final 09.08 · S-002 : une Schicht PAS ENCORE confirmée porte
       // `zaehlt:false` — c'est la porte de confirmation (woche.js:215), pas une
       // absence de Schicht. En ne testant que `zaehlt`, cette barre annonçait
