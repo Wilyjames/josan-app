@@ -40,6 +40,7 @@ import { zustandSetzen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { argumenteBauen } from "../../../scripts/v10/lauf4/banc/aufrufer.mjs";
 import { akteurVonDrole, alsSitzung } from "../../../scripts/v10/lauf4/banc/akteure.mjs";
 import { maVon } from "../vt2609/welt/welt.js";
+import { SCHREIB_BEREICHE, schreibRollen } from "../../lib/roles.js";
 import { verwaltungRepository } from "../../modules/verwaltung/repository.js";
 
 const TOR = "verwaltungRepository.urlaubSpeichern";
@@ -68,6 +69,35 @@ beforeAll(async () => {
 }, 300000);
 afterAll(() => vi.useRealTimers());
 
+// ------------------------------------------------------------
+//  LA QUESTION DU PRÜFER, RÉPONDUE PAR UNE MESURE (VORBEFUND #36 6536781170)
+// ------------------------------------------------------------
+//  K3-PRÜFER-XY demande, avec raison, si la Lohn a le droit d'ÉCRIRE un
+//  compte de congés — et prévient que rendre la cellule verte en OFFRANT ce
+//  droit serait un cadeau que l'Inhaber n'a pas fait. L'avertissement est
+//  juste, et le présent correctif n'offre rien : il ne touche aucune liste de
+//  droits. Mais la prémisse de la question se mesure, et elle ne tient pas :
+//  `urlaubkonto` EST une clef de `SCHREIB_BEREICHE` (roles.js:1746, et
+//  l'objet court de l.1095 à l.1752 — voir le commentaire de l.1608, « SCHREIB
+//  _BEREICHE finit l.1752 »), et `lohn` y est. La porte n'est plus jugée sur
+//  `verwaltung` : la carte `je` de verwaltung/repository.js:3608 y route
+//  `urlaubSpeichern`, et torwache.js:66 fait gagner la carte —
+//  `const b = (je && je[porte]) || bereich`.
+//  Le mot de l'Inhaber est cité en entier à roles.js:1746 : « la paie voit les
+//  jours des congés ET PEUT LIRE ET ÉCRIRE » (QCM B7 b, 30.10.2026, migration
+//  20261031138100). Ce banc fige la mesure pour que la question ne se repose
+//  pas sur une lecture de ligne.
+describe("FEHLER 53 · le droit d'écrire un compte de congés, mesuré", () => {
+  it("« urlaubkonto » est un domaine d'ÉCRITURE, et lohn y est — sans rien toucher ici", () => {
+    expect(Object.keys(SCHREIB_BEREICHE)).toContain("urlaubkonto");
+    expect(schreibRollen("urlaubkonto")).toEqual(["master", "chefin", "verwaltung", "lohn"]);
+    // Et le domaine « verwaltung », lui, ne l'a PAS : l'écriture du registre y
+    // reste à [master, chefin, verwaltung]. Les deux faits cohabitent, et
+    // c'est exactement pourquoi la carte `je` existe.
+    expect(schreibRollen("verwaltung")).not.toContain("lohn");
+  });
+});
+
 describe("FEHLER 53 · l'appel de urlaubSpeichern", () => {
   it("un homme que le monde porte : trois positions, l'homme résolu en son id", async () => {
     const nom = maVon(MA).name;
@@ -84,6 +114,10 @@ describe("FEHLER 53 · l'appel de urlaubSpeichern", () => {
     expect(built.args[2]).toBe(akteur.name);
   });
 
+  // Le geste est joué par la LOHN d'un bout à l'autre de ce fichier
+  // (`akteurVonDrole("lohn")`), donc l'assertion qui suit est aussi la réponse
+  // la plus dure à la question du Prüfer : la garde laisse passer la Lohn, et
+  // ce n'est pas une liste que j'ai changée — c'est la carte `je` du 30.10.
   it("et la vraie porte, appelée avec ces positions, écrit le compte sans lever", async () => {
     const nom = maVon(MA).name;
     const e = eingabeDuGeste(nom);
