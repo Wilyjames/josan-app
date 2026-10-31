@@ -72,7 +72,7 @@ const DAY_M01 = FIXTURE.day_shifts.find((s) => s.employee === "M01");
 // `expected_rate_cents: 2200` que la fixture attend pour M01.
 const sdComplet = normSd({
   mitarbeiter: [{ id: "m1", name: "Alice Muster", vertrag: "vollzeit" }],
-  loehne: { m1: { std: M01.grundlohn_cents / 100 } }, azkAuszahlung: { abbauBezahlt: false },   // B-13 (K1E-17) : diese Bank misst nicht das AZK-Geld — der Abbau-Schalter (Standard EIN ab 01.11.2026) ist hier aus, damit ihre Zahl bleibt ; die Wechselwirkung hält b13-azk-auszahlung-einstellungen
+  loehne: { m1: { std: M01.grundlohn_cents / 100 } },
   funktionsZusaetze: { 150: M01.function_bonus_cents / 100 },
 });
 // Le MÊME jeu, Grundlohn retiré — rien d'autre ne change.

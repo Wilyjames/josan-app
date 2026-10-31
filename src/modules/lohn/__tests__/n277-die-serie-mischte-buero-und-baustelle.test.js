@@ -73,7 +73,7 @@ const NUR_BUERO = { id: "n277-nur", name: "P-N277-NUR-BUERO", vertrag: "teilzeit
 
 const SD = {
   mitarbeiter: [BEIDES, MIT_SOLL, NUR_BUERO],
-  loehne: { "n277-beides": { std: 15 }, "n277-mit": { std: 15 }, "n277-nur": { std: 15 } }, azkAuszahlung: { abbauBezahlt: false },   // B-13 (K1E-17) : diese Bank misst nicht das AZK-Geld — der Abbau-Schalter (Standard EIN ab 01.11.2026) ist hier aus, damit ihre Zahl bleibt ; die Wechselwirkung hält b13-azk-auszahlung-einstellungen
+  loehne: { "n277-beides": { std: 15 }, "n277-mit": { std: 15 }, "n277-nur": { std: 15 } },
   funktionsZusaetze: { 100: 7 },
 };
 

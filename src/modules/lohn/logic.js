@@ -34,7 +34,7 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
 // là où l'écran la lit. Une seule autorité pour un fait critique.
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
-import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG, MINDEST_LOHNART, MINDEST_BEZEICHNUNG, AZK_ABBAU_LOHNART, AZK_ABBAU_BEZEICHNUNG, AZK_AUFBAU_LOHNART, AZK_AUFBAU_BEZEICHNUNG } from "../../lib/lohnarten.js";
+import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG, MINDEST_LOHNART, MINDEST_BEZEICHNUNG, AZK_ABBAU_LOHNART, AZK_ABBAU_BEZEICHNUNG } from "../../lib/lohnarten.js";
 // 29.09.2026 · Z3, clause 226 — LA PAIE NE LIT PLUS `state:ist` À LA MAIN.
 // `ist[e.id]` apparaissait trois fois dans ce fichier, chaque fois écrit
 // autrement. Les trois posent maintenant la même question à la même carte, et
@@ -443,7 +443,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
   // production). Chaque ligne d'argent du mois passe par `geldLinie`, le
   // Brutto n'est QUE la somme de ces lignes ; les euros par Einsatz
   // (`A.rows[].L`) restent exacts (corollaire du n°65).
-  if (azkAuszahlungJeMa instanceof Map) { for (const [name, a] of azkAuszahlungJeMa) { if (!a || !(+a.betrag > 0)) continue; const k = namensSchluessel(name); const A = map[k] || (map[k] = neuA(name)); A.azkAbbauStunden = rund2(+a.abbauStunden || 0); A.azkAbbauEuro = geldLinie(+a.abbauEuro || 0); A.azkAufbauStunden = rund2(+a.aufbauStunden || 0); A.azkAufbauEuro = geldLinie(+a.aufbauEuro || 0); A.azkAuszahlung = geldLinie(A.azkAbbauEuro + A.azkAufbauEuro); } } for (const A of Object.values(map)) {   // 31.10.2026 · B-13 (K1E-17) : d'abord l'AZK-Geld (Abbau bezahlt / Aufbau ausgezahlt, zum Grundlohn, ab Stichtag) — gerechnet hat es der Nachweis, hier wird es nur übernommen (eine Zahl, zwei Leser : Lohn-Monat und DATEV)
+  if (azkAuszahlungJeMa instanceof Map) { for (const [name, a] of azkAuszahlungJeMa) { if (!a || !(+a.betrag > 0)) continue; const k = namensSchluessel(name); const A = map[k] || (map[k] = neuA(name)); A.azkAbbauStunden = rund2(+a.abbauStunden || 0); A.azkAbbauEuro = geldLinie(+a.abbauEuro || 0); A.azkAuszahlung = A.azkAbbauEuro; } } for (const A of Object.values(map)) {   // 31.10.2026 · B-13 (K1E-17) : d'abord l'AZK-Geld (Abbau bezahlt aus bezahlbarem Guthaben, zum Grundlohn, ab Stichtag ; der Aufbau erzeugt nie Geld — er ist im Einsatzlohn) — gerechnet hat es der Nachweis, hier wird es nur übernommen (eine Zahl, zwei Leser : Lohn-Monat und DATEV)
     // 22.10, ordre de Wilfrid (15 h 05) : le PLANCHER DE 8 H par journée, une
     // ligne d'argent propre (Lohnart 1006), les minutes réelles intactes. La
     // règle est DATÉE (MINDEST_PFLICHT_AB, le jour de l'ordre) : avant son
@@ -1546,7 +1546,7 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
     if (A.mindest) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: A.mindestLohnart || MINDEST_LOHNART,
         bezeichnung: MINDEST_BEZEICHNUNG, stunden: +h2(A.mindestMin || 0), tage: +A.mindestTage || 0, betrag: rund2(A.mindest) });
-    } if (A.azkAbbauEuro) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AZK_ABBAU_LOHNART, bezeichnung: AZK_ABBAU_BEZEICHNUNG, stunden: rund2(A.azkAbbauStunden || 0), betrag: rund2(A.azkAbbauEuro) }); if (A.azkAufbauEuro) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AZK_AUFBAU_LOHNART, bezeichnung: AZK_AUFBAU_BEZEICHNUNG, stunden: rund2(A.azkAufbauStunden || 0), betrag: rund2(A.azkAufbauEuro) });   // 31.10.2026 · B-13 (K1E-17) : das AZK-Geld, je Richtung eine Lohnart-Zeile (1007 Abbau, 1008 Aufbau, lib/lohnarten.js), Stunden × Grundlohn ; keine Zeile zu 0 € (n°224)
+    } if (A.azkAbbauEuro) zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: AZK_ABBAU_LOHNART, bezeichnung: AZK_ABBAU_BEZEICHNUNG, stunden: rund2(A.azkAbbauStunden || 0), betrag: rund2(A.azkAbbauEuro) });   // 31.10.2026 · B-13 (K1E-17) : das AZK-Geld des Abbaus, eine Lohnart-Zeile (1007, lib/lohnarten.js), Stunden × Grundlohn ; keine Zeile zu 0 € (n°224)
     // n°113 — la retenue part chez le Steuerberater avec le reste, sous une
     // Lohnart à elle (2000, stable) et en NÉGATIF : c'est un montant qu'on
     // retire, et un export qui ne le dit pas fait virer le brut entier.

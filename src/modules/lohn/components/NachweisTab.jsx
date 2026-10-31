@@ -20,7 +20,7 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 import { bueroRepository } from "../buero.js"; import { monatsendeSchichten, NACHTSCHICHT_MONATSENDE_TEXT } from "../monatsgrenze.js";   // 15-K4
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js"; import IstzeitFehltHinweis from "./IstzeitFehltHinweis.jsx"; // ABW-NULL-OHNE-IST-01 — pose EN FIN DE LIGNE : ce fichier est cite par numero de ligne dans docs/AUTOPILOT/VT2609 (159 citations sur la seule l.309), rien ne doit se decaler
 // 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
-import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY, azkEinstellungenFuer } from "../azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
+import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY, azkEinstellungenFuer } from "../azkEinstellungenRegel.js"; import { azkGuthabenBezahlbarFuer } from "../azkAuszahlungMonat.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen)
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
 // écran la demandent, ils ne la recopient pas (gabarit pur, pas nachweisPdf.js).
 import { vmaLabel, mindestLabel } from "../nachweisVorlage.js"; import NachweisSammelPdf from "./NachweisSammelPdf.jsx";   // 15-M4 (W2-e)
@@ -129,7 +129,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }) });
   }, [ma, monat, sd, einsaetze, ist, quellen, handWert, aktiv, nurBuero, sollAktiv]);
-  const azkVormonat = handWert != null ? handWert : (autoWert || 0);
+  const azkVormonat = handWert != null ? handWert : (autoWert || 0); const azkGuthaben = useMemo(() => (ma ? azkGuthabenBezahlbarFuer({ monat, name: ma.name, sd, einsaetze: aktiv === "buero" ? [] : einsaetze, ist, merk: quellen.merk || {}, maId: ma.id, bereich: aktiv, sollStunden: sollAktiv, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: aktiv }), azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: aktiv }), kategorienVon: (m) => { const alle = kategorienAusDaten({ monat: m, ma, antraege: quellen.antraege || [], schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], buero: quellen.buero || [], feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd }); return aktiv !== "buero" ? alle.filter((k) => !istBueroKategorie(k)) : (nurBuero ? alle : alle.filter(istBueroKategorie)); } }) : null), [ma, monat, sd, einsaetze, ist, quellen, aktiv, nurBuero, sollAktiv]);   // 31.10.2026 · B-13 (K1E-17) : das bezahlbare AZK-Guthaben (nur wenn der Lohn-Manager den Abbau bezahlen lässt ; sonst null, keine Rechnung)
 
   // n°228 : la décision (« poser » ou « champ vidé = la chaîne reprend la
   // main ») vit dans `azkMerkSchreiben` — l'écran ne fait que l'appliquer.
@@ -201,16 +201,16 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
     // I1 · update 16 : le Stundenzettel imprime le DECOMPTE du Lohn-Manager quand
     // il en existe un (clause 222 : « le decompte commande la paie, le Nachweis… »).
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
-      kategorien: aufteilung.baustelleKategorien, azkVormonat, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), 
+      kategorien: aufteilung.baustelleKategorien, azkVormonat, azkGuthabenBezahlbar: aktiv !== "buero" ? azkGuthaben : null, azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "baustelle" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "baustelle" }) });
-  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero, quellen, sonderfaelle]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
+  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero, quellen, sonderfaelle, aktiv, azkGuthaben]);   // R3.3 : nachweisMonat lit le drapeau des Sonderfaelle — la carte chargée relance le calcul
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;
     // Le document Büro ignore les Einsätze — c'est ce qui le rend indépendant —
     // et se juge contre son propre Soll.
     return nachweisMonat({ monat, name: ma.name, sd, einsaetze: [],
-      kategorien: aufteilung.bueroKategorien, azkVormonat,
+      kategorien: aufteilung.bueroKategorien, azkVormonat, azkGuthabenBezahlbar: aktiv === "buero" ? azkGuthaben : null,
       // n°63 : sans Konditionen Büro, ce document ne se juge contre RIEN — et
       // surtout pas contre le contrat de chantier.
       // n°276 : la question se pose UNE fois, dans `ohneEigenenSollFuer` — le
@@ -218,7 +218,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       sollStunden: bueroSollMonat,
       ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat), azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "buero" }), 
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) });
-  }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen]);
+  }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen, aktiv, azkGuthaben]);
 
   const n = aktiv === "buero" ? nBuero : nBaustelle;
   // n°63 : le compte n'a AUCUNE référence — ni contrat, ni Soll propre au
@@ -445,7 +445,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     <td className="r tnum" data-lbl={tt("Total (h)")}>{n.lohnkosten.vmaTage || "—"}</td>
                     <td className="r tnum" data-lbl={tt("Menge (€)")}>{n.lohnkosten.vmaSatz ? euro(n.lohnkosten.vmaSatz) : "—"}</td>
                     <td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.vma)}</td></tr>
-                  {n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.abbauStunden > 0 && <tr data-testid="nachweis-azk-bezahlt-abbau"><td data-lbl={tt("Funktion")}>{tt("AZK Abbau (bezahlt)")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.azkAuszahlung.abbauStunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.azkAuszahlung.grundlohn)}</td><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.azkAuszahlung.abbauEuro)}</td></tr>}{n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.aufbauStunden > 0 && <tr data-testid="nachweis-azk-bezahlt-aufbau"><td data-lbl={tt("Funktion")}>{tt("AZK Aufbau (ausgezahlt)")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.azkAuszahlung.aufbauStunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.azkAuszahlung.grundlohn)}</td><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.azkAuszahlung.aufbauEuro)}</td></tr>}{/* 31.10.2026 · B-13 (K1E-17) : ab dem Stichtag die BEZAHLTE AZK-Bewegung, Stunden × Grundlohn — sie zählt in Lohnkosten-Gesamt */}<tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Gesamt")}</td><td /><td />
+                  {n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.abbauStunden > 0 && <tr data-testid="nachweis-azk-bezahlt-abbau"><td data-lbl={tt("Funktion")}>{tt("AZK Abbau (bezahlt)")}</td><td className="r tnum" data-lbl={tt("Total (h)")}>{fh(n.lohnkosten.azkAuszahlung.abbauStunden)}</td><td className="r tnum" data-lbl={tt("Menge (€)")}>{euro(n.lohnkosten.azkAuszahlung.grundlohn)}</td><td className="r tnum" data-lbl={tt("Summe")}>{euro(n.lohnkosten.azkAuszahlung.abbauEuro)}</td></tr>}{/* 31.10.2026 · B-13 (K1E-17) : ab dem Stichtag die BEZAHLTE AZK-Bewegung, Stunden × Grundlohn — sie zählt in Lohnkosten-Gesamt */}<tr><td className="b" data-lbl={tt("Funktion")}>{tt("Lohnkosten-Gesamt")}</td><td /><td />
                     <td className="r tnum b" data-lbl={tt("Summe")}>{euro(n.lohnkosten.gesamt)}</td></tr>
                 </tbody></table>
                 </div>
@@ -497,7 +497,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                       gardent le « — » du template : là, 0 = pas de mouvement. */}
                   <tr><td>{tt("AZK Vormonat")}</td><td className="r tnum">{fs(n.azk.vormonat)}</td></tr>
                   <tr><td>{tt("AZK Aufbau (−)")}</td><td className="r tnum">{fh(n.azk.aufbau)}{n.azk.aufbauEuro ? <><br /><span className="fns">{euro(n.azk.aufbauEuro)}</span></> : null}</td></tr>{/* 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 2) : Aufbau/Abbau tragen den Betrag mit dem Grundlohn (nachweis.js) */}
-                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r tnum">{fh(n.azk.abbau)}{n.azk.abbauEuro ? <><br /><span className="fns">{euro(n.azk.abbauEuro)}</span></> : null}</td></tr>{n.azk.ausgezahlt > 0 && <tr><td>{tt("AZK ausgezahlt (−)")}</td><td className="r tnum">{fh(n.azk.ausgezahlt)}</td></tr>}{/* B-13 : ausgezahlter Aufbau verlässt das Konto */}
+                  <tr><td>{tt("AZK Abbau (+)")}</td><td className="r tnum">{fh(n.azk.abbau)}{n.azk.abbauEuro ? <><br /><span className="fns">{euro(n.azk.abbauEuro)}</span></> : null}</td></tr>{n.azk.ausgezahlt > 0 && <tr><td>{tt("AZK Aufbau nicht ins Konto (−)")}</td><td className="r tnum">{fh(n.azk.ausgezahlt)}</td></tr>}{n.azk.auszahlung && n.azk.auszahlung.abbauUnbezahlt > 0 && <tr data-testid="nachweis-azk-abbau-grund"><td colSpan={2} className="fns">{fh(n.azk.auszahlung.abbauUnbezahlt)} {tt("h Abbau nicht bezahlt")}: {tt(n.azk.auszahlung.grund)}</td></tr>}{/* B-13 : „Aufbau ausgezahlt“ nimmt die Mehrstunden aus dem Konto, ohne zweites Geld ; nicht bezahlter Abbau nennt seinen Grund */}
                 </tbody>{/* Foto 2 : la cellule « b » en tête de ligne devenait une colonne collante BLANCHE (styles.js, .table-scroll td.b:first-child) plus étroite que la carte, la valeur dehors. La ligne de solde est un pied de tableau (kos-sum) : toute la largeur. */}
                 <tfoot><tr className="kos-sum"><td><b>{tt("AZK NEU")}</b></td><td className={"r tnum b" + (n.azk.unterdeckung ? " red" : "")}>{fs(n.azk.neu)}</td></tr></tfoot></table>
                 </div>{n.azk.grundlohn > 0 && (n.azk.aufbau > 0 || n.azk.abbau > 0) && <div className="fns">{tt("Aufbau/Abbau bewertet mit dem Grundlohn")} {euro(n.azk.grundlohn)}/h {tt("(ohne Zuschläge)")}</div>}

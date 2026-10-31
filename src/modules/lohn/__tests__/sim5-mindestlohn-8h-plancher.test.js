@@ -26,7 +26,7 @@ const NAME = "P-SIM5-PLANCHER";
 const KONFIG = { nurBestaetigt: false };
 const SD = normSd({
   mitarbeiter: [{ id: "m1", name: NAME, personalnr: "P-810", vertrag: "vollzeit_168" }],
-  loehne: { m1: { std: 20 } }, azkAuszahlung: { abbauBezahlt: false },   // B-13 (K1E-17) : diese Bank misst nicht das AZK-Geld — der Abbau-Schalter (Standard EIN ab 01.11.2026) ist hier aus, damit ihre Zahl bleibt ; die Wechselwirkung hält b13-azk-auszahlung-einstellungen
+  loehne: { m1: { std: 20 } },
   zuschlaege: { regeln: [], feiertage: [] }, // le banc mesure le plancher, pas les majorations
 });
 

@@ -1,58 +1,72 @@
 // ============================================================
-//  31.10.2026 · B-13 (K1E-17) — AZK-AUFBAU UND -ABBAU: BEZAHLT, ZUM GRUNDLOHN,
-//  EINGESTELLT VOM LOHN-MANAGER.
+//  31.10.2026 · B-13 (K1E-17) — AZK-ABBAU UND -AUFBAU: EINSTELLUNGEN DES
+//  LOHN-MANAGERS, BEWERTET ZUM GRUNDLOHN.
 //
 //  Wortlaut des Inhabers, 31.10.2026 (docs/INHABER-ENTSCHEIDE/
-//  K1-ENTSCHEIDE-2026-10-31.md, K1E-17, auf origin/docs/inhaber-entscheide) :
+//  K1-ENTSCHEIDE-2026-10-31.md:370, K1E-17, origin/docs/inhaber-entscheide,
+//  Commit 3695d5c22) :
 //      « l azk ab/aufbau c est par rapport au grundlohn..c est payer mais
 //        laisse tout ces parametre au lohnmanager »
 //      « Laisse le parametre au lohnmanager c est lui qui decide »
 //
-//  DREI EINSTELLUNGEN (Lohn › Konditionen › Absenzen & Lohn), in
-//  `sd.azkAuszahlung = { abbauBezahlt, aufbauAusgezahlt, ab }` ; ein Feld,
-//  das fehlt, ist der Standard (der Standard selbst wird nicht gespeichert) :
-//   · abbauBezahlt      — Standard EIN (K1E-17) : die Stunden, die das Konto
-//                          im Monat abgibt (Ist unter Soll), werden zum
-//                          Grundlohn bezahlt ; das Konto sinkt wie bisher.
-//   · aufbauAusgezahlt  — Standard AUS, weil der Wortlaut vom 19.08.2026 gilt
-//                          (docs/ANFORDERUNGEN-WORTLAUT.md:600) :
-//                          « les heres supplementaire vont tjrs au compteur ».
-//                          EIN : die Aufbau-Stunden des Monats werden zum
-//                          Grundlohn ausgezahlt und verlassen das Konto im
-//                          selben Monat wieder — nie beides zugleich (Konto
-//                          UND Geld), die Regel des n°46.
-//   · ab                — Stichtag, Standard 01.11.2026. Ein Monat folgt den
-//                          Einstellungen, wenn sein ERSTER TAG am Stichtag oder
-//                          danach liegt (wie die UP-Regel von B-05). Frühere
-//                          Monate rechnen unverändert, auch neu gerechnet ;
-//                          es gibt keine Datenmigration und keine Rückrechnung.
+//  GEMESSEN (Bank b13 ⓪) : jede Ist-Stunde wird im Monat, in dem sie
+//  gearbeitet wird, als EINSATZLOHN bezahlt (`lohnkosten.grundlohn` zahlt alle
+//  Ist-Stunden, auch die über dem Soll). Ein Aufbau-Guthaben besteht also aus
+//  Stunden, die SCHON BEZAHLT sind. Daraus die harte Grenze (Koordinator,
+//  Delta zu ROT K1-PRÜFER-R6 #43 6540168103) : keine Stunde wird über alle
+//  Monate zweimal bezahlt, keine Auszahlung über ein echtes positives Guthaben.
 //
-//  BEWERTUNG : Stunden × GRUNDLOHN des Mitarbeiters (`grundlohnAm`, die Zeile
-//  Grundlohn des Nachweises) — nie der Stundensatz mit Funktionszusatz, nie
-//  ein Zuschlag. Das Geld ist EINE Lohnart-Zeile je Richtung, einmal gerundet
-//  (`geldLinie`, n°230) ; Lohn-Monat und DATEV lesen dieselbe Zahl.
+//  VIER EINSTELLUNGEN in `sd.azkAuszahlung` ; ein fehlendes Feld ist der
+//  Standard (der Standard wird nicht gespeichert). Jede Einstellung, die
+//  neues Geld erzeugt, steht im Standard auf AUS — der Lohn-Manager schaltet.
+//   · abbauBezahlt       — Standard AUS. EIN : die Stunden, die das Konto im
+//                          Monat abgibt (Ist unter Soll), werden zum Grundlohn
+//                          bezahlt, HÖCHSTENS bis zum bezahlbaren Guthaben :
+//                          dem Teil des positiven Saldos, der NICHT schon als
+//                          Einsatzlohn bezahlt ist (Startsaldo, von Hand
+//                          gesetzter Vormonat, Korrektur-Zeilen des
+//                          Lohn-Managers — `azkGuthabenAusJournal`). Aufbau-
+//                          Stunden aus Einsätzen sind nie bezahlbar : sie
+//                          wurden mit dem Einsatzlohn bezahlt. Das Konto sinkt
+//                          wie bisher ; begrenzt wird nur das Geld.
+//   · abbauOhneGuthaben  — Standard AUS. EIN (nur zusammen mit abbauBezahlt) :
+//                          der ganze Abbau wird bezahlt, auch ohne Guthaben —
+//                          ausdrücklich Geld für nicht gearbeitete, nicht im
+//                          Konto liegende Stunden.
+//   · aufbauAusgezahlt   — Standard AUS (Wortlaut 19.08.2026,
+//                          docs/ANFORDERUNGEN-WORTLAUT.md:600 : « les heres
+//                          supplementaire vont tjrs au compteur »). EIN : die
+//                          Mehrstunden gehen NICHT ins Konto — sie sind mit dem
+//                          Einsatzlohn schon ausgezahlt. KEIN zweites Geld.
+//   · ab                 — Stichtag, Standard 01.11.2026. Ein Monat folgt den
+//                          Einstellungen, wenn sein ERSTER Tag am Stichtag oder
+//                          danach liegt. Frühere Monate rechnen unverändert ;
+//                          keine Datenmigration, keine Rückrechnung.
 //
-//  Kein neues Recht : die Felder stehen im Konditionen-Schirm des Lohns und
-//  schreiben die Stammdaten wie die Absenz-Regeln daneben (bestehendes Recht).
+//  BEWERTUNG : Stunden × GRUNDLOHN (`grundlohnAm`, die Grundlohn-Zeile des
+//  Nachweises), nie der Stundensatz mit Funktionszusatz, nie ein Zuschlag ;
+//  eine Geldzeile (`geldLinie`, n°230), Lohnart 1007 im DATEV.
 //  Diese Datei ist rein : weder Magazin noch Netz.
 // ============================================================
+import { geldLinie } from "../../lib/lohn.js";
 
 export const AZK_AUSZAHLUNG_AB_STANDARD = "2026-11-01";
-export const AZK_ABBAU_BEZAHLT_STANDARD = true;
+export const AZK_ABBAU_BEZAHLT_STANDARD = false;
+export const AZK_ABBAU_OHNE_GUTHABEN_STANDARD = false;
 export const AZK_AUFBAU_AUSGEZAHLT_STANDARD = false;
-
-import { geldLinie } from "../../lib/lohn.js";
 
 const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+const bool = (v, std) => (typeof v === "boolean" ? v : std);
 
-/** Die drei Einstellungen, mit ihren Standards aufgefüllt. */
+/** Die vier Einstellungen, mit ihren Standards aufgefüllt. */
 export function azkAuszahlungEinstellungen(sd) {
   const roh = (sd && sd.azkAuszahlung && typeof sd.azkAuszahlung === "object") ? sd.azkAuszahlung : {};
   const ab = typeof roh.ab === "string" && ISO_TAG.test(roh.ab.trim()) ? roh.ab.trim() : AZK_AUSZAHLUNG_AB_STANDARD;
   return {
-    abbauBezahlt: typeof roh.abbauBezahlt === "boolean" ? roh.abbauBezahlt : AZK_ABBAU_BEZAHLT_STANDARD,
-    aufbauAusgezahlt: typeof roh.aufbauAusgezahlt === "boolean" ? roh.aufbauAusgezahlt : AZK_AUFBAU_AUSGEZAHLT_STANDARD,
+    abbauBezahlt: bool(roh.abbauBezahlt, AZK_ABBAU_BEZAHLT_STANDARD),
+    abbauOhneGuthaben: bool(roh.abbauOhneGuthaben, AZK_ABBAU_OHNE_GUTHABEN_STANDARD),
+    aufbauAusgezahlt: bool(roh.aufbauAusgezahlt, AZK_AUFBAU_AUSGEZAHLT_STANDARD),
     ab,
   };
 }
@@ -60,32 +74,95 @@ export function azkAuszahlungEinstellungen(sd) {
 /** Folgt der Monat („YYYY-MM“ oder ein Datum darin) den Einstellungen ? */
 export function azkAuszahlungGilt(sd, monat) {
   const m = /^\s*(\d{4})-(\d{2})/.exec(String(monat == null ? "" : monat));
-  if (!m) return false;   // ohne Monat : nichts bezahlen — das heutige Verhalten
+  if (!m) return false;   // ohne Monat : nichts — das heutige Verhalten
   return `${m[1]}-${m[2]}-01` >= azkAuszahlungEinstellungen(sd).ab;
 }
 
-/** Das Geld des Monats aus der AZK-Bewegung : `null` vor dem Stichtag, ohne
- *  Grundlohn oder ohne Bewegung — dann ändert sich nichts. `azk` = das Konto
- *  des Monats (aufbau/abbau in Stunden), `grundlohn` = €/h der Grundlohn-Zeile. */
-export function azkAuszahlungFuer(sd, monat, azk, grundlohn) {
-  if (!azk || !(+grundlohn > 0) || !azkAuszahlungGilt(sd, monat)) return null;
+/** Braucht die Rechnung des Monats das bezahlbare Guthaben (die Kette) ? Nur
+ *  wenn Abbau bezahlt EIN ist und nicht „auch ohne Guthaben“. */
+export function azkBrauchtGuthaben(sd, monat) {
+  if (!azkAuszahlungGilt(sd, monat)) return false;
   const e = azkAuszahlungEinstellungen(sd);
-  const abbauStunden = e.abbauBezahlt ? R2(Math.max(0, +azk.abbau || 0)) : 0;
-  const aufbauStunden = e.aufbauAusgezahlt ? R2(Math.max(0, +azk.aufbau || 0)) : 0;
-  if (!abbauStunden && !aufbauStunden) return null;
-  const abbauEuro = geldLinie(abbauStunden * grundlohn);
-  const aufbauEuro = geldLinie(aufbauStunden * grundlohn);
-  return { ab: e.ab, grundlohn: +grundlohn, abbauStunden, abbauEuro, aufbauStunden, aufbauEuro,
-    betrag: geldLinie(abbauEuro + aufbauEuro) };
+  return e.abbauBezahlt && !e.abbauOhneGuthaben;
 }
 
-// Der Schreiber der drei Felder (components/AzkAuszahlungFelder.jsx).
-const STANDARD = { abbauBezahlt: AZK_ABBAU_BEZAHLT_STANDARD, aufbauAusgezahlt: AZK_AUFBAU_AUSGEZAHLT_STANDARD, ab: AZK_AUSZAHLUNG_AB_STANDARD };
-const TEXT = { abbauBezahlt: "AZK-Abbau wird bezahlt", aufbauAusgezahlt: "AZK-Aufbau wird ausgezahlt", ab: "AZK-Auszahlung gilt ab" };
+/** Wie viele Abbau-Stunden werden bezahlt ? `saldoVor` = Saldo vor dem Abbau
+ *  (Vormonat + Korrekturen des Monats), `guthaben` = bezahlbares Guthaben. */
+export function azkAbbauBezahltStunden(sd, monat, { abbau = 0, saldoVor = 0, guthaben = 0 } = {}) {
+  if (!azkAuszahlungGilt(sd, monat)) return 0;
+  const e = azkAuszahlungEinstellungen(sd);
+  const h = R2(Math.max(0, +abbau || 0));
+  if (!e.abbauBezahlt || !h) return 0;
+  if (e.abbauOhneGuthaben) return h;
+  return R2(Math.max(0, Math.min(h, +guthaben || 0, +saldoVor || 0)));
+}
+
+/** Das AZK des Monats nach den Einstellungen : `null` vor dem Stichtag oder
+ *  wenn nichts eingeschaltet / nichts zu tun ist. `azk` = das Konto des
+ *  Monats (aufbau/abbau/vormonat/korrektur in Stunden), `grundlohn` = €/h der
+ *  Grundlohn-Zeile, `guthaben` = bezahlbares Guthaben (null = unbekannt = 0). */
+export function azkAuszahlungFuer(sd, monat, azk, grundlohn, guthaben = null) {
+  if (!azk || !azkAuszahlungGilt(sd, monat)) return null;
+  const e = azkAuszahlungEinstellungen(sd);
+  const abbau = R2(Math.max(0, +azk.abbau || 0));
+  const aufbau = R2(Math.max(0, +azk.aufbau || 0));
+  const abbauFrage = e.abbauBezahlt && abbau > 0;
+  const aufbauNichtImKonto = e.aufbauAusgezahlt ? aufbau : 0;
+  if (!abbauFrage && !aufbauNichtImKonto) return null;
+  const satz = +grundlohn > 0 ? +grundlohn : 0;
+  const saldoVor = R2((+azk.vormonat || 0) + (+azk.korrektur || 0));
+  const abbauStunden = abbauFrage && satz ? azkAbbauBezahltStunden(sd, monat, { abbau, saldoVor, guthaben }) : 0;
+  const abbauEuro = geldLinie(abbauStunden * satz);
+  const abbauUnbezahlt = abbauFrage ? R2(abbau - abbauStunden) : 0;
+  const grund = !abbauUnbezahlt ? null
+    : !satz ? "kein Grundlohn"
+    : abbauStunden > 0 ? "nur so viel bezahlbares Guthaben (Startsaldo/Korrekturen) — Aufbau-Stunden sind mit dem Einsatzlohn schon bezahlt"
+    : "kein bezahlbares Guthaben — Aufbau-Stunden sind mit dem Einsatzlohn schon bezahlt";
+  return { ab: e.ab, grundlohn: satz, abbauStunden, abbauEuro, abbauUnbezahlt, grund, aufbauNichtImKonto, betrag: abbauEuro };
+}
+
+/** Das bezahlbare Guthaben VOR dem Abbau des Monats `monat`, aus dem
+ *  AZK-Journal (nachweis.js#azkJournalFuer, chronologisch, bis `monat`).
+ *  Bezahlbar ist nur, was nicht als Einsatzlohn bezahlt wurde : positive
+ *  Bewegungen „startsaldo“, „korrektur“ (Vormonat von Hand) und
+ *  „korrektur-zeile“. Ein bezahlter Abbau verbraucht es ; am Monatsende ist es
+ *  nie größer als der positive Saldo. Aufbau (aus Einsätzen) erhöht es nie. */
+const HAND = new Set(["startsaldo", "korrektur", "korrektur-zeile"]);
+export function azkGuthabenAusJournal(journal, monat, sd) {
+  const jeMonat = new Map();
+  for (const b of journal || []) {
+    if (!b || !b.monat || b.monat > monat) continue;
+    if (!jeMonat.has(b.monat)) jeMonat.set(b.monat, []);
+    jeMonat.get(b.monat).push(b);
+  }
+  if (!jeMonat.has(monat)) jeMonat.set(monat, []);
+  let guthaben = 0; let saldo = 0;
+  for (const m of [...jeMonat.keys()].sort()) {
+    const bew = jeMonat.get(m);
+    let saldoVor = saldo;
+    for (const b of bew) {
+      if (!HAND.has(b.art)) continue;
+      const d = R2((+b.danach || 0) - (+b.davor || 0));
+      saldoVor = R2(saldoVor + d);
+      if (d > 0) guthaben = R2(guthaben + d);
+    }
+    if (m === monat) return R2(Math.max(0, Math.min(guthaben, saldoVor)));
+    const abbau = bew.filter((b) => b.art === "abbau").reduce((s, b) => s + (+b.stunden || 0), 0);
+    guthaben = R2(Math.max(0, guthaben - azkAbbauBezahltStunden(sd, m, { abbau, saldoVor, guthaben })));
+    if (bew.length) saldo = R2(+bew[bew.length - 1].danach || 0);
+    guthaben = R2(Math.min(guthaben, Math.max(0, saldo)));
+  }
+  return 0;
+}
+
+// Der Schreiber der Felder (components/AzkAuszahlungFelder.jsx).
+const STANDARD = { abbauBezahlt: AZK_ABBAU_BEZAHLT_STANDARD, abbauOhneGuthaben: AZK_ABBAU_OHNE_GUTHABEN_STANDARD, aufbauAusgezahlt: AZK_AUFBAU_AUSGEZAHLT_STANDARD, ab: AZK_AUSZAHLUNG_AB_STANDARD };
+export const AZK_AUSZAHLUNG_TEXT = { abbauBezahlt: "AZK-Abbau wird bezahlt", abbauOhneGuthaben: "AZK-Abbau auch ohne Guthaben bezahlen", aufbauAusgezahlt: "AZK-Aufbau wird ausgezahlt", ab: "AZK-Auszahlung gilt ab" };
 
 /** Die Regel zuerst, der Zeuge danach (S164-5). Ein Wert gleich dem Standard
  *  wird nicht gespeichert ; ohne Feld gilt der Standard. */
 export function azkAuszahlungSetzen(sd, setStammdaten, journal, feld, wert) {
+  if (!(feld in STANDARD)) return;
   if (feld === "ab" && !ISO_TAG.test(String(wert || ""))) return;
   const vorher = azkAuszahlungEinstellungen(sd)[feld];
   if (wert === vorher) return;
@@ -94,5 +171,5 @@ export function azkAuszahlungSetzen(sd, setStammdaten, journal, feld, wert) {
   const neu = { ...sd }; if (Object.keys(roh).length) neu.azkAuszahlung = roh; else delete neu.azkAuszahlung;
   setStammdaten(neu);
   const wort = (x) => (typeof x === "boolean" ? (x ? "ja" : "nein") : x);
-  if (journal) journal("azk_auszahlung_geaendert", { regel: TEXT[feld] }, wort(vorher), wort(wert));
+  if (journal) journal("azk_auszahlung_geaendert", { regel: AZK_AUSZAHLUNG_TEXT[feld] }, wort(vorher), wort(wert));
 }
