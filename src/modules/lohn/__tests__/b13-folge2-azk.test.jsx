@@ -189,7 +189,7 @@ describe("③ R6-Notizen", () => {
     expect(imPanel(sdMit(null), leer)).toBe(html(sdMit(null), null));
     expect(leer.getQueryCache().find({ queryKey: AZK_AUSZAHLUNG_KETTE_QK }), "alle Schalter AUS : keine Abfrage").toBeUndefined();
     const L = lies("../components/LohnBereich.jsx");
-    expect(zeilen(L)).toBe(2784);
+    expect(zeilen(L)).toBe(2807);   // r363.6 (K1-TRAIN-8, Montage-Delta) : 2784 auf der Basis c76a514ae ; B-05 (649488cf0, 2807) liegt seit r363.5 im Zug, wie b13-folge-azk.test.jsx:132
     expect(L).toContain("<AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} />");
   });
   it("(b) das Etikett im Grund-Dialog ist ein Etikett, kein graues Kästchen", () => {

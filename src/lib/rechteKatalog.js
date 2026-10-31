@@ -162,7 +162,7 @@ export const SONDERRECHTE = Object.freeze([
 // nur im Bildschirm: ein Entzug blendet aus, der Server lehnt nicht ab.
 export const SERVER_GEPRUEFT = Object.freeze([
   "rechte.write", "sonder.vollzugriff", "mitarbeiter.write", "sonder.mitarbeiter_einladen",
-  "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen",
+  "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen", "sonder.chat_alle_abteilungen", "sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_urlaub", "sonder.woche_abrechnen",   // r363.6 (K1-TRAIN-8, Montage-Delta) : E19 (20261031160500) und E21 (20261031160600) lassen den Server diese fünf selbst prüfen ; Bank ① misst sie im Zug ; auf dieser Zeile, damit keine Zitation verrutscht
 ]);
 
 /** C15 · E21 : wahr, wenn das Recht ein Sonderrecht ist, das der Server nicht prüft. */
