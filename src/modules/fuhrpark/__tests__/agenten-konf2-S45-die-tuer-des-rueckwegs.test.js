@@ -295,7 +295,7 @@ describe("S45 · le ROUGE de la confirmation, nommé pour ce qu'il est", () => {
     // et l'ecran passe bien PAR cette porte : sans cet appel, le fait ci-dessus
     // ne dirait plus rien de « + Mitarbeiter ».
     expect(APP, "App.jsx appelle l'anlage du module M16")
-      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+      .toContain("const neuerMitarbeiterMitSpur=()=>ficheMitSpurAnlegen({");
     // Et pourquoi le libellé change entre deux passages : sans permis il porte
     // « ⛔ … », avec un permis valable il n'est QUE le nom.
     expect(BEREICH).toContain("fahrerOptionLabel(m.name, fsVon(m.id), tt)");

@@ -166,6 +166,6 @@ describe("S21 — faux rouge : le bouton de creation existe", () => {
       .toEqual(["mitarbeiter_angelegt"]);
     expect(spuren[0]).toMatchObject({ domaene: "stammdaten", ref: "f82-b1", nachher: "Neuer Mitarbeiter" });
     expect(APP, "`add` passe par l'anlage du module M16")
-      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+      .toContain("const neuerMitarbeiterMitSpur=()=>ficheMitSpurAnlegen({");
   });
 });

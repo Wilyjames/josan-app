@@ -59,7 +59,7 @@ describe("Meldung 10 — Helfer ist die Standardfunktion", () => {
     // nichts mehr über das Stammdaten-Formular).
     const src = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     expect(src, "App.jsx ruft die Anlage über das Modul")
-      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+      .toContain("const neuerMitarbeiterMitSpur=()=>ficheMitSpurAnlegen({");
   });
 
   it("bestehende Fichen werden beim Lesen NICHT umgeschrieben", () => {

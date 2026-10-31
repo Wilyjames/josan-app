@@ -62,6 +62,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { standardFunktion } from "../../../lib/funktionen.js";
+import { neueMitarbeiterFiche, neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../mitarbeiterAnlegen.js";
 import {
   CODES_LANGUE, PREFIXE_TEMOIN,
   lireSpracheMA, lireSpracheAncienne,
@@ -260,13 +262,34 @@ describe("S21/KONF2 ④ — L6 : le geste de creation est une LIGNE, et il se re
     // 25.10.2026 — borne DERIVEE (lecon L01/R22). Le fait mesure : le geste
     // demarre par l'appel direct, sans etape intermediaire. Ce qui suit sur la
     // ligne a change (hotfix STAMM-NEUE-FICHE-ZWEIMAL) ; le fait, non.
+    // 31.10.2026 · FEHLER 82 / B1 (K1-PRUEFER-R11) — M16 (`5f227f484`) a sorti
+    // l'anlage d'App.jsx vers src/modules/verwaltung/mitarbeiterAnlegen.js.
+    // La fermeture ne s'ouvre plus par `=()=>{` mais par
+    // `=()=>ficheMitSpurAnlegen(`, et les deux bornes de TEXTE ci-dessous
+    // n'avaient plus aucun treffer dans App.jsx. Pire : la marque de FIN
+    // rendait -1, `blocAdd` courait jusqu'au bout du fichier et le
+    // `not.toMatch` s'allumait sur un « Speichern » d'un tout autre ecran —
+    // un rouge qui ne disait rien du geste. Le fait mesure est intact.
     const iAdd = APP.indexOf("const add=()=>{const m=neuerMitarbeiterMitSpur();");
     expect(iAdd, "le geste demarre bien par un appel direct, sans etape intermediaire").toBeGreaterThan(-1);
-    const finAdd = APP.indexOf("const neuerMitarbeiterMitSpur=()=>{", iAdd);
+    const finAdd = APP.indexOf("const neuerMitarbeiterMitSpur=()=>ficheMitSpurAnlegen({", iAdd);
+    // la marque de fin DOIT tomber apres `add` : sinon `blocAdd` serait vide ou
+    // tout le fichier, et la borne ne mesurerait plus rien (c'est le defaut B1).
+    expect(finAdd, "la fermeture qui appelle le module ferme bien le bloc d'`add`").toBeGreaterThan(iAdd);
     const blocAdd = APP.slice(iAdd, finAdd);
     expect(blocAdd, "aucune boite ne s'interpose").not.toMatch(/frage\(|Speichern/);
-    expect(APP).toMatch(/const m=\{id:uid\(\),name:"Neuer Mitarbeiter",start:"",tel:"",email:"",funktionen:\[standardFunktion\(\)\]\}/);   // Meldung 10 (30.10) : la fiche neuve naît Helfer
-    expect(APP, "et la creation porte sa premiere borne au Verlauf").toMatch(/aktion:"mitarbeiter_angelegt"/);
+    // Meldung 10 (30.10) : la fiche neuve naît Helfer — mesure a la FICHE, la ou
+    // elle naît depuis M16, et non plus sur le texte d'App.jsx.
+    expect(neueMitarbeiterFiche({ uid: () => "f82-b1" }))
+      .toEqual({ id: "f82-b1", name: "Neuer Mitarbeiter", start: "", tel: "", email: "", funktionen: [standardFunktion()] });
+    // et la creation porte sa premiere borne au Verlauf — mesuree au
+    // comportement, par la porte que `add` appelle.
+    const spuren = [];
+    ficheMitSpurAnlegen({ sperre: null, uid: () => "f82-b1",
+      logEreignis: (z) => { spuren.push(z); return Promise.resolve(); } });
+    expect(spuren.map((z) => z.aktion), "la creation porte sa premiere borne au Verlauf")
+      .toEqual(["mitarbeiter_angelegt"]);
+    expect(spuren[0]).toMatchObject({ domaene: "stammdaten", ref: "f82-b1", vorher: null, nachher: "Neuer Mitarbeiter" });
   });
 
   it("les deux mesures L5/L6 sont SORTIES du bloc idempotent — sinon elles ne se reprennent jamais", () => {
