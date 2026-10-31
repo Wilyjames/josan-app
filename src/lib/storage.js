@@ -2824,7 +2824,7 @@ async function zeilenTuerNachsenden(key,eintrag){
   if(r===ZEILE_BLOB||r===false)return false;   // pas de base de ligne (attente d'avant la porte) ou porte absente : le rejeu d'aujourd'hui
   if(r===ZEILE_WARTET)throw new TypeError("Failed to fetch");   // toujours hors ligne : l'attente reste
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
-  {const g=r&&typeof r.basis==="string"?r.basis:eintrag.json;zeileTextV(key,g,r&&r.version);zeileGeschrieben(key,eintrag.json,g,r&&r.version);}return true;   // K1-UMZUG-U2 + B5 : `basis` comme plus haut
+  if(r&&r.verworfen){const o=ausstandLesen();if(o[key]&&zeileKontoPasst(o[key])&&o[key].json===eintrag.json)ausstandErledigt(key,eintrag.json);return true;}{const g=r&&typeof r.basis==="string"?r.basis:eintrag.json;zeileTextV(key,g,r&&r.version);zeileGeschrieben(key,eintrag.json,g,r&&r.version);}return true;   // K1-UMZUG-U2 + B5 : `basis` comme plus haut · r363.7.1 (Deploy LOW 4) : une attente VERWORFEN n'a rien écrit — elle sort de la file, mais ne devient JAMAIS la base (ZEILE_STAND reste le dernier lu)
 }
 
 // ============================================================
@@ -2886,3 +2886,4 @@ function zeileBasisAusVerlauf(key,st,val){try{
   return st;
 }catch{return null;}}
 export function _zeileFensterFuerBank(ms){/* banc : le temps passe */for(const h of ZEILE_VERLAUF.values())for(const e of h.rows.values())if(e.wechsel)e.wechsel-=ms;}
+export function _zeileStandFuerBank(key){/* banc (r363.7.1, LOW 4) : lecture seule de la base de ligne */return ZEILE_STAND.get(key);}
