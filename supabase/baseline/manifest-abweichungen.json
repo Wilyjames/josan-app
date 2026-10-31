@@ -3151,6 +3151,11 @@
       "koerper:d9_plan_tabellen_fuehren()",
       "koerper:plan_woche_schreiben_zeile(p_tag text, p_woche jsonb, p_gelesen jsonb)"
     ],
-    "20261031520100": []
+    "20261031520100": [],
+    "20261031560300": [
+      "koerper:eventlog_kv_anfuegen(p_eintraege jsonb)",
+      "koerper:eventlog_kv_tranche_anhaengen(p_key text, p_eintraege jsonb)",
+      "koerper:verlauf_seite(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
+    ]
   }
 }
