@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js";
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER } from "./logic.js";   // K4-QR-NEU
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -801,7 +801,7 @@ const kv = {
     const clientRequestId = !artikel.id ? (clean(artikel.clientRequestId) || null) : null;
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
-    if (gleicherRuf) return gleicherRuf;
+    if (gleicherRuf) return gleicherRuf; if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
     const neu = alt ? { ...alt, ...felder } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
       ...S,
@@ -3071,4 +3071,27 @@ function artikelIdMitEindeutigemCode(artikel, inventar, altbestand) {
   const codeFehler = altbestand ? "" : matCodeVergebenFehler({ id: neueId }, inventar);
   if (codeFehler) throw new Error(codeFehler);
   return neueId;
+}
+// ============================================================
+//  K4-QR-NEU · 30.10.2026 — « NEUEN QR-CODE ERZEUGEN ». Passe par la porte
+//  `inventarSpeichern` (même droit `materialRechtFehler`, même file) avec
+//  `qrNeu: true`. Elle ne réécrit QUE la Kennung : jamais les champs du
+//  formulaire qu'un écran périmé porterait. `qrErsetzt` = la Kennung que
+//  l'écran montrait ("" pour le code dérivé de l'id) : si le magasin en porte
+//  déjà une autre, un autre clic ou un autre poste l'a renouvelée — on rend
+//  l'article tel quel, sans second tirage (pas deux QR coup sur coup).
+// ============================================================
+async function qrNeuErzeugen(alt, artikel, S, rolle) {
+  if (artikel.qrErsetzt !== undefined && String(artikel.qrErsetzt || "").toUpperCase() !== matQrKennung(alt)) return alt;
+  const neu = matQrNeu(alt, S.inventar);
+  if (!neu) throw new Error(MAT_QR_KEIN_FREIER);
+  const ts = neu.qrNeuAm;
+  const wer = akteurPerson(verlaufAkteur()) || null;
+  const audit = [...S.audit, { id: uid(), aktion: "material_qr_neu", zielId: alt.id, artikelId: alt.id,
+    artikel: alt.name, wer, ts, vorher: { code: matArtikelCode(alt) }, nachher: { code: matArtikelCode(neu) } }];
+  await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.map((a) => (a && a.id === alt.id ? neu : a)), audit });
+  await logEreignis({ domaene: "material", aktion: "artikel_qr_neu", akteur: wer, rolle: rolle || null, ref: alt.id,
+    vorher: `${alt.name} · ${matArtikelCode(alt)}`, nachher: `${neu.name} · ${matArtikelCode(neu)}`,
+    details: { name: alt.name, codeVorher: matArtikelCode(alt), codeNachher: matArtikelCode(neu) } });
+  return neu;
 }
