@@ -199,18 +199,26 @@ export function objektDomaeneBank({ it, expect, D, KEY, W0, neuId, neuWert, aend
     const z = await zeile(KEY);
     expect(z.v).toBe(v + 2);
     expect(z.wert).toEqual({ ...W0(), [i1]: vonA, [i2]: vonB, [neuId]: neuWert });
-    expect(await U.S.sGet(KEY, null), "nach cas fiche neu gelesen").toEqual(z.wert);
+    const gelesen = await U.S.sGet(KEY, null);   // FEHLER 100 (KERN v2h, v2c⑤) : die nächste Geste baut auf DIESER Lesung (ihren Knoten), nicht auf der Bank-Abfrage z.wert
+    expect(gelesen, "nach cas fiche neu gelesen").toEqual(z.wert);
     const t = await zeilen();
     expect(t[i1]).toEqual(vonA);
     expect(t[i2]).toEqual(vonB);
     expect(t[neuId]).toEqual(neuWert);
     G.protokoll.length = 0;
-    const nochmal = aendern(z.wert[neuId], "A2");
-    await U.S.sSet(KEY, { ...z.wert, [neuId]: nochmal });
+    const nochmal = aendern(gelesen[neuId], "A2");
+    await U.S.sSet(KEY, { ...gelesen, [neuId]: nochmal });
     expect(tuer(KEY)).toHaveLength(1);
     expect(ganz(KEY)).toEqual([]);
     expect((await zeile(KEY)).wert[i2]).toEqual(vonB);
     expect((await zeilen())[neuId]).toEqual(nochmal);
+    // Gegenprobe (KERN v2c⑤ / Deploy c1b) : ein Wert aus der Bank-Abfrage (kein gelesener Knoten) geht als ganzer Wert mit CAS, nichts verloren
+    await U.S.sGet(KEY, null);
+    G.protokoll.length = 0;
+    const roh2 = (await zeile(KEY)).wert, dritt = aendern(roh2[neuId], "A3");
+    await U.S.sSet(KEY, { ...roh2, [neuId]: dritt });
+    expect({ tuer: tuer(KEY).length, ganz: ganz(KEY).length }).toEqual({ tuer: 0, ganz: 1 });
+    expect((await zeile(KEY)).wert).toEqual({ ...roh2, [neuId]: dritt });
   });
 
   it("(b) zwei Geräte, DERSELBE Eintrag → Kollision erkannt und genannt, nichts überschrieben, kein Rückfall", async () => {
