@@ -14,6 +14,13 @@
 --     schreibt, schreibt sie weiter. Nur im ERSTEN Lauf (Wächter : die
 --     Prüffunktion existiert noch nicht) — ein zweiter Lauf legt nichts
 --     wieder an, was der Inhaber inzwischen entzogen hat.
+--     QCM R1 (Inhaber 30.10.2026, « sauf QM ⚠ retrait ») : qualitaetsmanagement
+--     ist AUSGENOMMEN, auch wenn der Inhaber ihm lohn.write gegeben hat.
+--     Entscheid R3 vom 31.10.2026 (Leitstand-3, #43 6537628637) auf den Befund
+--     #43 6537616907 : B1.7 und R1 widersprechen sich an QM, vorläufig gilt R1.
+--     Derselbe Griff wie in 20261031137000 (R1, lohn.saetze_pflegen), damit die
+--     Saat nicht schwächer ist als die Tür im Code (lib/lohnsaetze.js).
+--     OFFEN beim Inhaber : sagt er „B1.7 geht vor", fällt diese Ausnahme wieder.
 --   · Auslöser trg_12_lohn_zuschlaege_recht : eine Schreibung von
 --     state:lohnsaetze (auch demo:), deren `zuschlaege` oder `vma` sich
 --     gegenüber dem gespeicherten Wert ändert, verlangt das Recht. Die
@@ -40,9 +47,14 @@ on conflict (recht) do nothing;
 -- Saat 1:1 von wem heute schreibt (K3-PRÜFER-G 6522716428 Hinweis 2) : jede Rolle, die lohn.write trägt
 -- (Code-Standard : administrator, geschaeftsfuehrung, lohn) — hat der Inhaber lohn.write weiteren Profilen
 -- gegeben, behalten sie das Ändern der Zuschläge. Dazu administrator (hat jedes Recht).
+-- AUSGENOMMEN qualitaetsmanagement : QCM R1 ist ein markierter Entzug (⚠ retrait), und er gilt auch
+-- dann, wenn QM lohn.write trägt (Entscheid R3, Leitstand-3 #43 6537628637 — vorläufig bis zur Antwort
+-- des Inhabers). Hinweis 2 bleibt für jede ANDERE Rolle unverändert.
 insert into public.role_permissions (rolle, permission)
 select distinct r.rolle, 'lohn.zuschlaege_bearbeiten'
-from (select rp.rolle from public.role_permissions rp where rp.permission = 'lohn.write'
+from (select rp.rolle from public.role_permissions rp
+       where rp.permission = 'lohn.write'
+         and rp.rolle::text <> 'qualitaetsmanagement'   -- QCM R1 ⚠ retrait
       union select 'administrator'::public.rolle) as r(rolle)
 where to_regprocedure('public.lohn_zuschlaege_recht_pruefen()') is null
 on conflict do nothing;   -- im zweiten Lauf fällt hier nichts (Wächter : die Funktion steht schon)
