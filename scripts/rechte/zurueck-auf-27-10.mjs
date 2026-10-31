@@ -128,6 +128,30 @@ export const STANDARD_27_10 = Object.freeze({"notation.daten_lesen":[],"fuhrpark
 // role_permissions : soll = true (kommt dazu), false (nie im Ziel). Es sind
 // Datenzeilen dieses Laufs, KEIN Code bindet ein Recht an eine Rolle.
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// K4-RECHTE-ZURUECK-2 : die 16 Rechte-Migrationen, die der Zug seit ad11ace5f
+// mitbringt (ad11ace5f..b0df45d7a). Sie sind Entscheide des Inhabers NACH dem
+// Stichtag — der Rückweg dreht sie NICHT still zurück (Rechte-Regel #20
+// 6491613069 : ein bestehendes Recht ändert sich nur durch einen QCM-Entscheid).
+// Beide Gruppen stehen als Datenzeilen in ENTSCHEIDE ; `schonSo` heißt : heute
+// ist der Stand schon so, der Eintrag hält ihn nur fest und zählt darum nicht
+// in ERWARTET.entscheide.
+// ---------------------------------------------------------------------------
+// K05.4b (20261031123700_k05_4b_einsatzplaner_standard_weg) : « delete from
+// role_permissions where rolle = 'einsatzplaner' » — alle Zeilen weg, und im
+// Kopf der Migration ausdrücklich « Ne pas le re-semer : les droits par défaut
+// viennent du catalogue (rechte_katalog.standard) ». Am 27.10. hatte die Rolle
+// 37 Zeilen (34 davon noch auf ad11ace5f, 3 hatte 20261029180500 schon
+// genommen). Das Journal würde alle 37 zurückstellen ; der Rückweg darf sie
+// nicht wieder vergeben. Darum je Zeile ein Retrait.
+const K05_4B_EINSATZPLANER = Object.freeze(["abschluss.summen_lesen", "anschlaege.select", "anschlaege.write", "antraege.daten_lesen", "baustellen.write", "chat.archiv.select", "dateien.write", "dispo.kollegen_lesen", "distanz.write", "durchfuehrung.select", "durchfuehrung.write", "einsatzsteuerung.select", "erinnerungen.select", "finanzen.daten_lesen", "fuhrpark.daten_lesen", "interne_post.write", "kraftstoff.daten_lesen", "material.planen", "material.select", "mitarbeiter.select", "mitteilungen.select", "mitteilungen.write", "nachweise.select", "notation.daten_lesen", "plan.anlegen", "plan.select", "plan.write", "presence.select", "projekte.daten_lesen", "stammdaten.adressen_lesen", "unterkunft.daten_lesen", "verlauf.alle_lesen", "verwaltung.daten_lesen", "verwaltung.write", "whatsapp.erfassen", "whatsapp.select", "zeitbefund.select"]);
+// QCM R1 (20261031150000_qcm_r1_rechte, FEHLER 69 : « R1 geht vor », #43
+// 6538582210) : diese Zeilen liegen auf Rechten, die es am 27.10. schon gab —
+// der Rückweg würde sie entziehen. R1 geht vor, sie bleiben.
+// (lohn|verwaltung.daten_lesen braucht keinen Eintrag : R1 gibt genau das
+//  zurück, was 20261029180500 genommen hatte, Ziel und HEUTE sind gleich.)
+const QCM_R1_ZEILEN = Object.freeze([["einsatzleiter", "ansicht.todosall"], ["einsatzleiter", "todos.alle_lesen"], ["einsatzleiter", "todos.zuweisen"], ["lohn", "ansicht.urlaubverw"], ["verwaltung", "sonder.antrag_urlaub"]]);
+
 export const ENTSCHEIDE = Object.freeze([
   { id: "C1.d.1", rolle: "einsatzleiter", permission: "sonder.antrag_sonstige", soll: true,
     grund: "Einsatzleitung entscheidet « Sonstige » und « Gespräch » wieder (kannBearbeiten fragt sonder.antrag_sonstige seit 46c055692 ; vorher zustaendigFuer)" },
@@ -135,11 +159,22 @@ export const ENTSCHEIDE = Object.freeze([
     grund: "QM schreibt state:dossiers wieder (Schreibmatrix seit 520318def / 20261030280000)" },
   { id: "K05.22", rolle: "teamleiter", permission: "schreiben.plan", soll: false,
     grund: "Retrait : der Teamleiter schreibt den Plan auf dem Server nicht (Tür plan.write UND schreiben.plan, 20261031110400)" },
+  ...K05_4B_EINSATZPLANER.map((permission) => ({ id: "K05.4b", rolle: "einsatzplaner", permission, soll: false, schonSo: true,
+    grund: "Retrait : K05.4b hat dem Einsatzplaner alle Zeilen genommen (20261031123700, « Ne pas le re-semer ») — der Rückweg vergibt sie nicht wieder" })),
+  ...QCM_R1_ZEILEN.map(([rolle, permission]) => ({ id: "QCM.R1", rolle, permission, soll: true, schonSo: true,
+    grund: "R1 geht vor (FEHLER 69, #43 6538582210) : 20261031150000 hat diese Zeile nach dem Stichtag gesetzt — sie bleibt" })),
 ]);
 
 // Die Zahlen, die GENAU stimmen müssen (Deploy 6527972049 : « 29 Zeilen plus die 14 aus dem Journal » ;
 // Inhaber : anhalten bei jeder Abweichung, zu viele wie zu wenige — K1-RECHTE-27b).
-export const ERWARTET = Object.freeze({ journalCode: 29, journalSchirm: 14, entscheide: ENTSCHEIDE.length, standard: STANDARD_RECHTE.length,
+// K4-RECHTE-ZURUECK-2 : auf dem Zugkopf b0df45d7a sind es 25 Code-Zeilen statt 29 —
+//   · 37 Zeilen gehen an K05.4b (Retrait, s. oben), darunter die 3 einsatzplaner|*.daten_lesen,
+//     die vorher mitgezählt haben ;
+//   · lohn|verwaltung.daten_lesen zählt nicht mehr : QCM R1 (20261031150000) gibt sie heute
+//     schon zurück, Ziel und HEUTE sind gleich (FEHLER 69, « R1 geht vor »).
+// `entscheide` zählt nur die Einträge, die etwas ändern — die schonSo-Einträge halten nur
+// den heutigen Stand fest (Deploy: die Zahl 25 gehört in die Bedingung 6533606814).
+export const ERWARTET = Object.freeze({ journalCode: 25, journalSchirm: 14, entscheide: ENTSCHEIDE.filter((e) => !e.schonSo).length, standard: STANDARD_RECHTE.length,
   schalter: Object.freeze({ "C1.c": 19, "C1.b": 13, "C1.d.2": 1, "C1.d.5": 1 }) });
 // Die zweite Vorschau nach dem Lauf (--nachher) : nichts mehr zu tun, überall 0.
 export const NACHHER = Object.freeze({ journalCode: 0, journalSchirm: 0, entscheide: 0, standard: 0,

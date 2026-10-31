@@ -35,7 +35,9 @@ describe("K1-RECHTE-27c · --erwartung : nur eigene Namen, jede Überschreibung 
 
   it("③ jede gesetzte Zahl ist als Überschreibung vermerkt (Name, Standard, Wert) ; die Grundlage bleibt", () => {
     const e = erwartungLesen("journalSchirm=13,entscheide=2,C1.c=18");
-    expect([e.journalSchirm, e.entscheide, e.schalter["C1.c"], e.journalCode, e.schalter["C1.b"]]).toEqual([13, 2, 18, 29, 13]);
+    // K4-RECHTE-ZURUECK-2 : journalCode ist auf dem Zugkopf b0df45d7a 25 (nicht 29) — K05.4b nimmt 37 Zeilen
+    // als Retrait heraus, und lohn|verwaltung.daten_lesen gibt QCM R1 heute schon zurück (FEHLER 69).
+    expect([e.journalSchirm, e.entscheide, e.schalter["C1.c"], e.journalCode, e.schalter["C1.b"]]).toEqual([13, 2, 18, 25, 13]);
     expect(e.ueberschrieben).toEqual([
       { name: "journalSchirm", standard: 14, wert: 13 },
       { name: "entscheide", standard: 3, wert: 2 },
