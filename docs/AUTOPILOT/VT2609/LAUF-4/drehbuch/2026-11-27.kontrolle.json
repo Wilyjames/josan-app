@@ -1822,7 +1822,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1219"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1252"
      },
      {
       "was": "état final",
@@ -1859,7 +1859,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1219"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1252"
      },
      "endzustand": "empfangen porte les Zusagen de m07 et de m15 : la seconde écriture relit la pièce fraîche avant d'ajouter son horodatage, rien n'est perdu"
     }
@@ -16802,7 +16802,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1269"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1302"
      },
      {
       "was": "état final",
@@ -16841,7 +16841,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1269"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1302"
      },
      "endzustand": "la Zusage est retirée une seule fois, rangée dans empfangZurueckgezogen avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de Zusage"
     }
@@ -17276,7 +17276,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1328"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1361"
      },
      {
       "was": "état final",
@@ -17313,7 +17313,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1328"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1361"
      },
      "endzustand": "absagen porte les deux passagers (m15 et m07), statut Problem : la seconde écriture relit la pièce fraîche avant d'ajouter son absage, rien n'est perdu"
     }

@@ -747,7 +747,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:warueck",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:650"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:651"
      },
      {
       "was": "état final",
@@ -784,7 +784,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:warueck",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:650"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:651"
      },
      "endzustand": "la file state:warueck porte les deux retours (Emre Kaya et Kamil Nowak) : la seconde écriture, rejouée par sSeriell sur l'état frais, relit la file avant d'y ajouter le sien"
     }
@@ -1100,7 +1100,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:erinner",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:716"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:717"
      },
      {
       "was": "état final",
@@ -1137,7 +1137,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:erinner",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:716"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:717"
      },
      "endzustand": "state:erinner porte un cran pour Emre Kaya, Kamil Nowak et Oliver Grant : la seconde mutation, rejouée sur l'état frais, relit state:erinner avant d'y ajouter le sien"
     }
@@ -1430,7 +1430,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:planungsfaelle",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:877"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:878"
      },
      {
       "was": "état final",
@@ -1467,7 +1467,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:planungsfaelle",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:877"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:878"
      },
      "endzustand": "le cas est entschieden une seule fois (auteur et heure du premier) ; la seconde écriture, rejouée sur l'état frais, trouve le cas déjà tranché et le rend"
     }
@@ -6099,7 +6099,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_regeln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1500"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1533"
      },
      {
       "was": "état final",
@@ -6136,7 +6136,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaft_regeln",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1500"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1533"
      },
      "endzustand": "le formulaire renvoie tous ses champs : la seconde écriture, rejouée sur l'état frais, pose ses valeurs lues avant (zeitToleranzMin 60, umwegMaxKm 15, kraftstoffPreis 1,8) par-dessus celles du premier onglet ; seul umwegMaxMin 25 est neuf, le dernier onglet l'emporte sur tous les champs"
     }
@@ -23979,7 +23979,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1366"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1399"
     }
    },
    "erwartet": {
@@ -24968,7 +24968,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:warueck",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:848"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:849"
      },
      {
       "was": "état final",
@@ -25005,7 +25005,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:warueck",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:848"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:849"
      },
      "endzustand": "le retour est verworfen une seule fois, avec le motif du premier ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour offen et rend null"
     }
@@ -26578,7 +26578,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1366"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1399"
      },
      {
       "was": "état final",
@@ -26602,7 +26602,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1366"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1399"
      },
      "endzustand": "B06 et B02 sont en Problem : la seconde écriture relit la liste fraîche avant de changer ses statuts, rien n'est perdu"
     }
@@ -26645,7 +26645,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1366"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1399"
     }
    },
    "erwartet": {

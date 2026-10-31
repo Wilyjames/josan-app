@@ -2157,7 +2157,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1174"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1207"
      },
      {
       "was": "état final",
@@ -2194,7 +2194,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1174"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1207"
      },
      "endzustand": "le statut est Beendet : le dernier écrivain gagne, la porte ne compare pas à l'état lu ; deux lignes status_gesetzt au Verlauf, la pièce reste unique"
     }
@@ -15641,7 +15641,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:822"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:855"
     }
    },
    "erwartet": {
@@ -15914,7 +15914,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:1415"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:1448"
     }
    },
    "erwartet": {
@@ -16024,7 +16024,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:795"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:828"
     }
    },
    "erwartet": {
@@ -28467,7 +28467,7 @@
      "filter": {
       "key": "eq.state:fahrgemeinschaften"
      },
-     "quelle": "src/modules/fahrgemeinschaft/repository.js:822"
+     "quelle": "src/modules/fahrgemeinschaft/repository.js:855"
     }
    },
    "erwartet": {
@@ -28584,7 +28584,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:822"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:855"
      },
      {
       "was": "état final",
@@ -28621,7 +28621,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:822"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:855"
      },
      "endzustand": "les deux pièces Abgelehnt (B03 et B04) sont dans state:fahrgemeinschaften : la seconde écriture, rejouée sur la liste fraîche après la collision, ajoute sa pièce à celle du premier onglet, rien n'est perdu"
     }
@@ -28843,7 +28843,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:910"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:943"
      },
      {
       "was": "état final",
@@ -28882,7 +28882,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:910"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:943"
      },
      "endzustand": "la pièce est en « Änderung erforderlich » une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit le statut déjà changé"
     }
@@ -35618,7 +35618,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:942"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:975"
      },
      {
       "was": "état final",
@@ -35657,7 +35657,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:942"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:975"
      },
      "endzustand": "la Fahrgemeinschaft est Bestätigt une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit le statut Bestätigt"
     }

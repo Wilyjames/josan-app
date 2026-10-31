@@ -536,7 +536,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:517"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:518"
      },
      {
       "was": "état final",
@@ -573,7 +573,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:517"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:518"
      },
      "endzustand": "les deux décalages sont appliqués l'un après l'autre sur l'état frais (blocs à partir de 3, puis à partir de 5) ; sSeriell relit conf2 avant de rejouer la seconde mutation"
     }
@@ -3629,7 +3629,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaften",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1199"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1232"
      },
      {
       "was": "état final",
@@ -3666,7 +3666,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaften",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1199"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1232"
      },
      "endzustand": "durchgefuehrt est faux : le dernier écrivain gagne, la porte ne compare pas à l'état lu ; deux lignes au Verlauf (durchgefuehrt puis durchfuehrung_zurueckgenommen), la Fahrgemeinschaft reste unique"
     }
@@ -4022,7 +4022,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_probleme",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1580"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1613"
      },
      {
       "was": "état final",
@@ -4059,7 +4059,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaft_probleme",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1580"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1613"
      },
      "endzustand": "les deux cas sont geklaert : la seconde écriture relit la liste fraîche avant de changer son cas, rien n'est perdu"
     }
@@ -31001,7 +31001,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:569"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:570"
      },
      {
       "was": "état final",
@@ -31038,7 +31038,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:569"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:570"
      },
      "endzustand": "les deux rangées sont effacées de conf2 (Kasten 2 et Kasten 3) ; la seconde mutation, rejouée sur l'état frais, relit conf2 avant de réécrire"
     }
@@ -32118,7 +32118,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fahrgemeinschaft_probleme",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1608"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1641"
      },
      {
       "was": "état final",
@@ -32155,7 +32155,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:fahrgemeinschaft_probleme",
-      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1608"
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1641"
      },
      "endzustand": "le cas est offen une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur l'état frais, trouve le cas déjà offen et le rend sans rien écrire"
     }
