@@ -24,7 +24,7 @@ import { darfSchreiben } from "../../lib/roles.js";
 import { clean } from "../../lib/format.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { MATERIAL_KEY, materialRepository } from "./repository.js";
-import { bsQrNeu, bsQrSchluessel, bsAusgabeZeilen, bsQrTokenAusText, bsQrAufloesen, BS_QR_ERSETZT, BS_QR_UNBEKANNT } from "./baustellenQrLogik.js";
+import { bsQrNeu, bsQrSchluessel, bsAusgabeZeilen, bsQrTokenAusText, bsQrAufloesen, BS_QR_ERSETZT, BS_QR_UNBEKANNT, BS_QR_SCHALTER, BS_QR_AUS } from "./baustellenQrLogik.js"; import { schalterAn } from "../../data/backendFlag.js";   // K1-MATERIAL-FIX-2 : derrière un Schalter, Standard AUS
 import { tt } from "../../i18n.js";
 
 export const BS_QR_OHNE_RECHT = "Nur die Materialverwaltung darf einen Baustellen-QR-Code erzeugen.";
@@ -134,6 +134,7 @@ export function useBaustellenQrDeep({ openIdRoh, laedt = false, nurLesen = false
   const [bsAusgabe, setBsAusgabe] = useState(null);
   const bsDeep = bsQrTokenAusText(openIdRoh);
   const bsOeffnen = (token) => {
+    if (!baustellenQrAn()) { toast && toast(tt(BS_QR_AUS), "warn"); return; }   // K1-MATERIAL-FIX-2 : Schalter AUS — on le DIT, on n'ouvre rien
     const r = bsQrAufloesen(token, baustellenQr);
     if (r.baustelle) {
       if (nurLesen) { toast && toast(tt(sperrwort), "warn"); return; }
@@ -150,3 +151,7 @@ export function useBaustellenQrDeep({ openIdRoh, laedt = false, nurLesen = false
   }, [bsDeep, laedt]);
   return { openId: bsDeep ? null : openIdRoh, bsAusgabe, setBsAusgabe, bsOeffnen };
 }
+
+/** K1-MATERIAL-FIX-2 : le Ausgabe-QR je Baustelle n'est visible que si le Schalter
+ *  read_from["material:baustellen_qr"] vaut « an » (Standard AUS, rien n'est effacé). */
+export function baustellenQrAn() { try { return schalterAn(BS_QR_SCHALTER); } catch { return false; } }

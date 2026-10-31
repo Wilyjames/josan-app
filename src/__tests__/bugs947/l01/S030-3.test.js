@@ -16,7 +16,9 @@ const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "u
 describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfragen", () => {
   it("la Bilanz recoit les Fahrtanfragen", () => {
     expect(APP).not.toContain("    {showSec(\"04\")&&<FuelSec week={week} sd={sd}/>}");
-    expect(APP).toContain("    {showSec(\"04\")&&<FuelSec week={week} sd={sd} anfragen={anfragen}/>}");
+    // B-07 C15 E23 (31.10.2026, Nachzug) : derselbe Aufruf, jetzt im Zweig ohne den Hinweis
+    // « Keine Berechtigung » (Schalter read_from["c15:e23"], Standard AUS) — anfragen bleibt dabei.
+    expect(APP).toContain("    {showSec(\"04\")&&(bilanz04OhneBerechtigung(drole)?<Sec n=\"04\" t=\"AUTO · KRAFTSTOFF\"><Empty>{tt(BILANZ04_HINWEIS)}</Empty></Sec>:<FuelSec week={week} sd={sd} anfragen={anfragen}/>)}");
     // R3.4 S5 : la Bilanz reçoit aussi `lnState` (LN accepté = LN).
     expect(APP).toContain("function Bilanz({week,sd,drole,anfragen,lnState}){");
   });

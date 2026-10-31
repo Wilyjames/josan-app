@@ -23,6 +23,7 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js";
+import { positionsUmbau } from "../../lib/umzug/d6Ziele.js";   // UMZUG U6 R9 : Umnummerierung über den heutigen Weg
 import { isoWeek } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
@@ -513,8 +514,8 @@ const _bestaetigungRepositoryRoh = {
     // ci-dessus l'ignore (elle ne commence pas par `tag + "_"`).
     if (ruf) neu.__verschiebungen = { ...(conf2.__verschiebungen || {}),
       [tag]: { ...rufe, [ruf]: verschoben } };
-    if (!verschoben) { if (ruf) await sSet(CONF2_KEY, neu); return 0; }
-    await sSet(CONF2_KEY, neu);
+    if (!verschoben) { if (ruf) await positionsUmbau(() => sSet(CONF2_KEY, neu)); return 0; }
+    await positionsUmbau(() => sSet(CONF2_KEY, neu));   // UMZUG U6 R9 : Duplikation nummeriert um
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
       vorher: `b>=${ab}`, nachher: `b>=${ab + 1}`,
       details: { tag, abBlock: ab, verschoben } });
@@ -566,7 +567,7 @@ const _bestaetigungRepositoryRoh = {
     // (gate-sweep.json, contrôle MISSING REASON) et par le banc du Wortlaut
     // 456 ③. Elle est désormais couverte par celle du dessus.
     if (r.zahl.entfernt && !sauberGrund) return { ...r.zahl, refus: "ohne_grund" };
-    await sSet(CONF2_KEY, r.speicher[CONF2_KEY]);
+    await positionsUmbau(() => sSet(CONF2_KEY, r.speicher[CONF2_KEY]));   // UMZUG U6 R9 : Zeilen-Löschung nummeriert um
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
       // 18.10.2026 · train 4 — le motif vivait dans `details`, invisible à la
       // colonne Grund que l'écran du Verlauf relit : il monte au premier

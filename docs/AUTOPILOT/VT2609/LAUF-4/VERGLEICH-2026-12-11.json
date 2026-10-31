@@ -1,9 +1,11 @@
 {
   "herkunft": {
-    "kopf": "f23fd4db9a6a735bbcb7f43a8484383ad582fcc2",
-    "kopfKurz": "f23fd4db9",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "57584d26410bb0c886734d89868657173c1ea3eb",
+    "kopfKurz": "57584d264",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "src/diagnose/gate-sweep.json"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-11T22:59:00.000Z"
@@ -27,12 +29,12 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 35,
+    "A": 36,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 2,
     "I": 2,
-    "M": 44,
+    "M": 42,
     "OFFEN": 47
   },
   "offen": 82,
@@ -707,11 +709,11 @@
       "id": "2026-12-11|teamleiter|koord-cockpit|onboarding-M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : neu, offen) ; 5 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : neu, offen) ; 7 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : offen, geprueft)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "4 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : neu, offen) ; 5 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : offen, erledigt)"
+        "motif": "4 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : neu, offen) ; 7 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : offen, geprueft)"
       },
       "ecran": null,
       "orakel": {
@@ -1049,12 +1051,13 @@
     },
     {
       "id": "2026-12-11|verwaltung|aufgabe-erledigt|onboarding-M16#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « Eintritt M16: Dokumente und Konto (Teamleiter, 10. » au monde (5 au registre)",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« status » : oracle \"erledigt\", banc \"Eintritt M16: Dokumente und Konto (Teamleiter, 10.12)\"",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "aucune Aufgabe « Eintritt M16: Dokumente und Konto (Teamleiter, 10. » au monde (5 au registre)"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
       },
       "ecran": null,
       "orakel": {
@@ -2938,12 +2941,13 @@
     },
     {
       "id": "2026-12-11|teamleiter|aufgabe-pruefen|onboarding-M16#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « Eintritt M16: Dokumente und Konto » au monde (5 au registre)",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : DOUBLE CLICK, IDEMPOTENCE",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "aucune Aufgabe « Eintritt M16: Dokumente und Konto » au monde (5 au registre)"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
       },
       "ecran": null,
       "orakel": {
@@ -2964,7 +2968,11 @@
             "soll": "Teamleiter"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
+      ]
     },
     {
       "id": "2026-12-11|teamleiter|wirkung-erfassen|B04#woche3",
@@ -3048,11 +3056,11 @@
       "id": "2026-12-11|lohn|pruefassistent|2026-12#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Lohn-Monat 2026-12 (partiel), aucune ne porte « Dezember partiel » ; 120 ligne(s) au données de base, aucune ne porte « M16 40,80 € ab 14.12 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « Dezember » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Lohn-Monat 2026-12 (partiel), aucune ne porte « Dezember partiel » ; 121 ligne(s) au données de base, aucune ne porte « M16 40,80 € ab 14.12 » (aucun montant sur ces lignes) ; 121 ligne(s) au données de base, aucune ne porte « Dezember » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au Lohn-Monat 2026-12 (partiel), aucune ne porte « Dezember partiel » ; 120 ligne(s) au données de base, aucune ne porte « M16 40,80 € ab 14.12 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « Dezember » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "0 ligne(s) au Lohn-Monat 2026-12 (partiel), aucune ne porte « Dezember partiel » ; 121 ligne(s) au données de base, aucune ne porte « M16 40,80 € ab 14.12 » (aucun montant sur ces lignes) ; 121 ligne(s) au données de base, aucune ne porte « Dezember » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -3079,11 +3087,11 @@
       "id": "2026-12-11|gf|wochenbilanz|KW50#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 87 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 89 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 89 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "87 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
+        "motif": "89 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 89 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -3237,11 +3245,11 @@
       "id": "2026-12-11|master|verlauf-tag|2026-12-11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)",
+      "motif": "le monde ne porte pas l'objet du geste : 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)"
+        "motif": "475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
       },
       "ecran": null,
       "orakel": {

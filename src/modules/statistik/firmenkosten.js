@@ -114,9 +114,9 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     for (const v of Object.values(je)) bueroEur += geldLinie(v.betrag);
   }
 
-  // B-13 Folge : das AZK-Geld ist ein MONATS-Geld (wie der Büro-Fixlohn) — nur ganze, begonnene Monate.
+  // B-13 Folge : das AZK-Geld ist ein MONATS-Geld (wie der Büro-Fixlohn) — nur ganze Monate · Folge-2 (R6) : nur ABGESCHLOSSENE (der laufende Monat hätte am 3. fast nur Abbau).
   // `azk` = { merk, azkKorrekturen, azkEinstellungen } (firmenQuellen) ; ohne : 0.
-  const azkMonate = azk && ganzeMonate ? monate.filter((m) => m <= jetzt) : [];
+  const azkMonate = azk && ganzeMonate ? monate.filter((m) => m < jetzt) : [];
   const azkEur = azkMonate.length ? azkAuszahlungStatistik({ sd, einsaetze, antraege, schulungen, ist, befund,
     merk: azk.merk || {}, azkKorrekturen: azk.azkKorrekturen || [], azkEinstellungen: azk.azkEinstellungen || [], monate: azkMonate }).betrag : 0;
 

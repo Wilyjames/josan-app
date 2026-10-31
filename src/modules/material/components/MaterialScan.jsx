@@ -8,10 +8,10 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
-import { scanArtikel } from "../logic.js";
+import { scanArtikel, MAT_QR_ERSETZT } from "../logic.js";
 import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";
 import { plattformVon } from "../../assistent/stimme.js"; import { qrLeserErstellen } from "../qrLeser.js"; // 11-M5 : BarcodeDetector ou jsQR
-import { bsQrTokenAusText } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
+import { bsQrTokenAusText, BS_QR_AUS, BS_QR_SCHALTER } from "../baustellenQrLogik.js"; import { schalterAn } from "../../../data/backendFlag.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 
 export default function MaterialScan({ inventar = [], onErkannt, onClose, toast, onBaustelle = null }) {
   const [code, setCode] = useState("");
@@ -42,11 +42,14 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast,
     // Meldung 11 : un QR d'Ausgabe de Baustelle ouvre la liste de cette Baustelle.
     const bsToken = bsQrTokenAusText(text);
     if (bsToken) {
+      if (!schalterAn(BS_QR_SCHALTER)) { toast && toast(tt(BS_QR_AUS), "warn"); return false; }   // K1-MATERIAL-FIX-2 : Schalter AUS
       if (!onBaustelle) { toast && toast(tt("Baustellen-QR-Code — die Ausgabe je Baustelle bucht man unter „Mein Material“"), "warn"); return false; }
       letzterScan.current = { code: clean(text), ts: jetzt }; stopKamera(); setKamera(false); onBaustelle(bsToken); return true;
     }
     const hit = scanArtikel(text, inventar);
     if (!hit) { toast && toast(tt("Kein Artikel zu diesem Code gefunden"), "err"); return false; }
+    // K4-QR-NEU : un QR renouvelé — l'ancien est nommé, jamais ouvert.
+    if (hit.ersetzt && hit.ersetzt.length) { toast && toast(tt(MAT_QR_ERSETZT) + ": " + hit.ersetzt.join(" / "), "err"); return false; }
     // n°287 : deux articles peuvent porter le même code court. On ne tranche
     // pas à la place de l'homme — on NOMME ceux qui se disputent le code.
     if (hit.mehrdeutig && hit.mehrdeutig.length) {

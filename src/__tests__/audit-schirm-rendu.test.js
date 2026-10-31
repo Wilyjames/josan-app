@@ -280,7 +280,15 @@ const SANS_PROP = new Set([
 const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 
 /** Écrans qui n'exportent pas de composant par défaut (jeux d'exports nommés). */
-const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/sammelRueckfrage"]); // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
+const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/ZuschlagRegelZusatz", "lohn/sammelRueckfrage"]);   // Fall B (31.10.2026, FEHLER 83) : ZuschlagRegelZusatz.jsx porte TROIS composants nommes (ZuschlagEinheitWahl, UezSchwelle, UezHinweis) et aucun defaut — une seule fiche pour les trois zusatzes de la table « Zuschlag-Regeln », pour qu App.jsx reste neutre en lignes (en-tete l.14-15). Comme BerichtEingang : pas d ecran par defaut, mais des ecrans. Rien n est assoupli — les trois sont PEINTS et mesures dans la clause (art « ohne-default »), la tolerance ne porte que sur l absence de defaut. // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
+//  Fall B bis (31.10.2026, FEHLER 83) : un export NOMMÉ qui tombe faute d'une
+//  prop que le sac ne porte pas. C'est la même classe que `SANS_PROP` — le
+//  composant n'a pas de défaut sur cette prop — mais la clef est le COMPOSANT,
+//  pas le fichier, et `SANS_PROP` ne peut pas la porter (l'art du fichier est
+//  « ohne-default », pas « absturz », et le ⑧ la déclarerait périmée).
+//  Mesuré : BerichtFilterLeiste lit `f.status` sans défaut sur `f`.
+//  Rien n'est assoupli : le ⑧ rougit le jour où ce composant ne tombe plus.
+const SANS_PROP_NOMME = new Set(["koordination/BerichtEingang/BerichtFilterLeiste"]);
 
 const POISONS = ["undefined", "[object Object]", "NaN", "Invalid Date"];
 
@@ -315,7 +323,39 @@ async function _rendre(pfad, sac) {
   try { mod = await MODULES[pfad](); }
   catch (e) { return { nom, art: "import", detail: String((e && e.message) || e) }; }
   const C = mod.default;
-  if (typeof C !== "function") return { nom, art: "ohne-default" };
+  if (typeof C !== "function") {
+    //  31.10.2026 · FEHLER 83 — UN FICHIER SANS DEFAUT N'EST PAS UN FICHIER
+    //  SANS ECRAN. `lohn/ZuschlagRegelZusatz` et `koordination/BerichtEingang`
+    //  portent trois et quatre composants React NOMMES et aucun defaut : le
+    //  glob les voyait, le rendu les laissait tomber, et leur nom dans
+    //  `SANS_DEFAUT` les aurait excuses EN SILENCE. On peint donc chaque
+    //  export nomme qui est un composant (convention React : majuscule) ;
+    //  `art` reste « ohne-default », car c'est le FAIT du fichier et le ⑧
+    //  s'appuie dessus.
+    const props0 = {};
+    for (const n of noms) if (n in sac) props0[n] = sac[n];
+    const benannt = Object.keys(mod)
+      .filter((k) => typeof mod[k] === "function" && /^[A-Z]/.test(k)).sort();
+    const gift = [], cris = [], doublons = [], chutes = [], chutesToutes = [], peints = [];
+    let extrait = "";
+    for (const k of benannt) {
+      const b = await peindre(mod[k], props0);
+      if (b.err) {
+        chutesToutes.push(nom + "/" + k);
+        if (!SANS_PROP_NOMME.has(nom + "/" + k))
+          chutes.push(k + " : " + String((b.err && b.err.message) || b.err)
+            + " (props absentes : " + noms.filter((n) => !(n in sac)).join(", ") + ")");
+        continue;
+      }
+      peints.push(k);
+      for (const g of b.gift) gift.push(k + " → " + g);
+      for (const c of b.cris) cris.push(k + " → " + c);
+      for (const d of b.doublons) doublons.push(k + " → " + d);
+      if (!extrait && b.extrait) extrait = b.extrait;
+    }
+    return { nom, art: "ohne-default", benannt, peints, gift, cris, doublons,
+      chutes, chutesToutes, extrait };
+  }
 
   const props = {};
   for (const n of noms) if (n in sac) props[n] = sac[n];
@@ -325,7 +365,19 @@ async function _rendre(pfad, sac) {
   //  refabriqué à chaque passe serait un composant neuf à chaque fois.
   const h = HOTES[nom];
   const Racine = h ? function Hote(p) { return createElement(C, { ...p, [h[0]]: h[1]() }); } : C;
+  const b = await peindre(Racine, props);
+  if (b.err) return { nom, art: "absturz", detail: String((b.err && b.err.message) || b.err),
+    fehlt: noms.filter((n) => !(n in sac)) };
+  return { nom, art: "ok", laenge: b.html.length, gift: b.gift, extrait: b.extrait,
+    cris: b.cris, doublons: b.doublons };
+}
 
+/**
+ * Peint UN composant et rapporte ce qu'il a montré : poisons, cris de React,
+ * clefs en double. Sorti de `_rendre` le 31.10.2026 (FEHLER 83) pour servir
+ * AUSSI aux exports NOMMÉS d'un fichier sans composant par défaut.
+ */
+async function peindre(Racine, props) {
   const cris = [];
   const vraiErr = console.error, vraiWarn = console.warn;
   DOUBLONS = [];
@@ -346,17 +398,14 @@ async function _rendre(pfad, sac) {
     }
     if (!neuf) break;
   }
-  if (err) return { nom, art: "absturz", detail: String((err && err.message) || err),
-    fehlt: noms.filter((n) => !(n in sac)) };
-
+  if (err) return { err };
   const gift = POISONS.filter((p) => html.includes(p))
     .map((p) => p + " ×" + (html.split(p).length - 1));
   const extrait = gift.length
     ? html.slice(Math.max(0, html.indexOf(gift[0].split(" ×")[0]) - 120),
       html.indexOf(gift[0].split(" ×")[0]) + 60).replace(/\s+/g, " ")
     : "";
-  return { nom, art: "ok", laenge: html.length, gift, extrait,
-    cris: [...new Set(cris)], doublons: [...new Set(DOUBLONS)] };
+  return { html, gift, extrait, cris: [...new Set(cris)], doublons: [...new Set(DOUBLONS)] };
 }
 
 describe("AUDIT · le monde VT2609 est bien en mémoire", () => {
@@ -385,6 +434,23 @@ for (const [modul, pfade] of Object.entries(PAR_MODUL)) {
         }
         if (r.art === "ohne-default") {
           expect(SANS_DEFAUT.has(nom), nom + " : aucun composant par défaut").toBe(true);
+          //  31.10.2026 · FEHLER 83 — la tolérance ne dispense pas du rendu :
+          //  les exports NOMMÉS qui sont des composants sont peints, et ce
+          //  qu'ils montrent est mesuré comme pour n'importe quel écran. Sans
+          //  cela, un nom dans `SANS_DEFAUT` serait un blanc-seing muet.
+          expect(r.chutes, nom + " : export(s) nommé(s) qui tombent au rendu — "
+            + r.chutes.join(" | ")).toEqual([]);
+          expect(r.gift, nom + " montre un poison : " + r.gift.join(", ")
+            + " — « " + r.extrait + " »").toEqual([]);
+          expect(r.cris, nom + " fait crier React : " + r.cris.join(" | ")).toEqual([]);
+          expect(r.doublons, nom + " rend deux enfants sous la même clef : "
+            + r.doublons.join(", ")).toEqual([]);
+          //  Et la tolérance ne peut pas devenir un vide : un fichier excusé
+          //  qui porte des composants nommés doit en avoir peint au moins un.
+          if (r.benannt.length)
+            expect(r.peints.length, nom + " : aucun des " + r.benannt.length
+              + " export(s) nommé(s) n'a été peint — la tolérance ne mesure plus rien")
+              .toBeGreaterThan(0);
           return;
         }
         if (r.art === "absturz") {
@@ -427,6 +493,11 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
         && !RAPPORT.some((r) => r.nom === n && r.art === "import")).map((n) => "SANS_IMPORT: " + n),
       ...[...SANS_DEFAUT].filter((n) => noms.has(n)
         && !RAPPORT.some((r) => r.nom === n && r.art === "ohne-default")).map((n) => "SANS_DEFAUT: " + n),
+      //  31.10.2026 · FEHLER 83 — la tolérance par COMPOSANT nommé vieillit
+      //  comme les autres : le jour où il ne tombe plus, elle doit partir.
+      ...[...SANS_PROP_NOMME].filter((n) => noms.has(n.slice(0, n.lastIndexOf("/")))
+        && !RAPPORT.some((r) => (r.chutesToutes || []).includes(n)))
+        .map((n) => "SANS_PROP_NOMME: " + n),
     ];
     expect(perimees,
       "tolérance(s) qui n'excusent plus rien, à retirer : " + perimees.join(" | ")).toEqual([]);

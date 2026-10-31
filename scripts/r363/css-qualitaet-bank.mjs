@@ -105,6 +105,9 @@ export const SCHIRME = [
   // r363.6 · K1-CSS-AUDIT-2 : die Schirme der offenen Mängel
   ["lohn-monat", "lohnauto", ["Lohn-Monat"]],
   ["lohn-klaerung", "lohnauto", ["Klärung"]],
+  // r363.6 · K1-PLAN-SCHIRM : der Wochenplan (Telefon bequem, Rechner premium ;
+  // die eigenen Telefon-Messungen in scripts/r363/wochenplan-schirm-bank.mjs)
+  ["wochenplan", "plan", []],
 ];
 const GROESSEN = [[1440, 900, "1440"], [390, 844, "390"]];
 

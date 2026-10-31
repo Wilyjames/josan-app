@@ -288,3 +288,5 @@ const roh = {
 
 export const _dossierRepositoryRoh = roh;
 export const dossierRepository = seriellesRepository(DOSSIER_KEY, roh, { nurLesen: ["liste"], wache: torWache("dossier"), still: ["abgleichen"], verweigert: rechtRefus });   // R3.5.1 · 28.10.2026 : le domaine `dossier` (sans qm) ; le constat d ouverture `abgleichen` est sauté sans trace sans le droit (0 écriture, 0 Verlauf)
+// K1-UMZUG-U2 (31.10.2026, fin de fichier) — la porte de la ligne de state:dossiers au KERN (schreib_zeile.dossiers, AUS par défaut).
+import "./zeilenTuer.js";

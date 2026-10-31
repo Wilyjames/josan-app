@@ -79,3 +79,31 @@ export function azkVormonatVerlaufGrund({ name = "", monat = "", zurueck = false
     : `AZK Vormonat ${name} · ${monat} von Hand gesetzt`;
   return leer(grund) ? basis : `${basis} — ${String(grund).trim()}`;
 }
+
+/*  31.10.2026 · B-13 Folge-2 (r363.6, R6-Notiz) — ALTE HAND-VORMONATE OHNE
+ *  GRUND. Was von Hand gesetzt wurde, solange „Abbau bezahlen“ AUS war, trägt
+ *  keinen Grund — und wird mit dem Einschalten Geldquelle (das bezahlbare
+ *  Guthaben zählt die Hand-Vormonate ALLER Monate, `azkGuthabenAusJournal`).
+ *  „Ohne Grund“ = leer ODER der Standardtext, den `azkMerkSchreiben` bei AUS
+ *  schreibt („AZK Vormonat von Hand gesetzt“, AZK_VORMONAT_GRUND_STANDARD).
+ *  Das Panel NENNT sie (Hinweis) ; es ändert nichts von selbst.
+ *  `merk` = state:nachweis ({ `${maId}|${monat}` | `${maId}|buero|${monat}` :
+ *  { azkVormonat, autor?, datum?, grund? } }). Rend [{ schluessel, maId,
+ *  monat, bereich, name }] (sortiert), `name` aus den Stammdaten, wenn bekannt. */
+export function azkVormonateOhneGrund(merk, sd = null) {
+  const out = [];
+  const mas = (sd && sd.mitarbeiter) || [];
+  for (const [schluessel, h] of Object.entries(merk && typeof merk === "object" ? merk : {})) {
+    if (!h || typeof h !== "object" || h.azkVormonat == null || String(h.azkVormonat).trim() === "") continue;
+    if (!leer(h.grund) && String(h.grund).trim() !== AZK_VORMONAT_GRUND_STANDARD) continue;   // bei AUS schreibt azkMerkSchreiben den Standardtext — das ist KEIN Grund
+    const t = schluessel.split("|");
+    const buero = t.length === 3 && t[1] === "buero";
+    const maId = t[0]; const monat = buero ? t[2] : t[1];
+    const ma = mas.find((x) => x && String(x.id) === String(maId));
+    out.push({ schluessel, maId, monat: monat || "", bereich: buero ? "buero" : "baustelle", name: (ma && ma.name) || maId });
+  }
+  return out.sort((a, b) => (a.monat < b.monat ? -1 : a.monat > b.monat ? 1 : a.name.localeCompare(b.name)));
+}
+
+export const azkVormonateOhneGrundText = (n) =>
+  `${n} ${n === 1 ? tt("Hand-Vormonat") : tt("Hand-Vormonate")} ${tt("ohne Grund – bitte prüfen")}`;

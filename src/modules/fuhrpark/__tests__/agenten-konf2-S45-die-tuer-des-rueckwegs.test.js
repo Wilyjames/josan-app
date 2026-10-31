@@ -61,6 +61,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { bezugText } from "../../../lib/konsequenzen.js";
+import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../../verwaltung/mitarbeiterAnlegen.js";
 import { SCHREIB_BEREICHE, FUHRPARK_SCHREIBT, schreibRollen } from "../../../lib/roles.js";
 import {
   fuehrerscheinSperre, fuehrerscheinStatus, fuehrerscheinSperrText,
@@ -277,7 +278,24 @@ describe("S45 · le ROUGE de la confirmation, nommé pour ce qu'il est", () => {
     // Pourquoi le Verlauf ne portait QUE « Mitarbeiter geändert » : c'est la
     // signature d'une fiche remplie champ par champ, un événement par champ.
     expect(APP).toContain('aktion:"mitarbeiter_geaendert"');
-    expect(APP).toContain('aktion:"mitarbeiter_angelegt"');
+    // 31.10.2026 — M16 (`5f227f484`) a sorti l'anlage d'App.jsx vers
+    // src/modules/verwaltung/mitarbeiterAnlegen.js. La borne qui epinglait le
+    // TEXTE de la trace dans App.jsx pointait donc dans le vide (FEHLER 82).
+    // Le FAIT mesure ici est inchange : « + Mitarbeiter » ECRIT sa premiere
+    // ligne `mitarbeiter_angelegt`. On le mesure maintenant au COMPORTEMENT,
+    // par la porte que l'ecran appelle — une borne qui ne casse plus au
+    // prochain demenagement (lecon L01/R22, modele m16-kette-wurzel:72).
+    const spuren = [];
+    ficheMitSpurAnlegen({ sperre: null, uid: () => "f82-a1",
+      logEreignis: (z) => { spuren.push(z); return Promise.resolve(); } });
+    expect(spuren.map((z) => z.aktion), "la fiche neuve trace son anlage")
+      .toEqual(["mitarbeiter_angelegt"]);
+    expect(spuren[0]).toMatchObject({ domaene: "stammdaten", ref: "f82-a1", vorher: null,
+      nachher: "Neuer Mitarbeiter" });
+    // et l'ecran passe bien PAR cette porte : sans cet appel, le fait ci-dessus
+    // ne dirait plus rien de « + Mitarbeiter ».
+    expect(APP, "App.jsx appelle l'anlage du module M16")
+      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
     // Et pourquoi le libellé change entre deux passages : sans permis il porte
     // « ⛔ … », avec un permis valable il n'est QUE le nom.
     expect(BEREICH).toContain("fahrerOptionLabel(m.name, fsVon(m.id), tt)");

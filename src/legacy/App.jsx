@@ -26,7 +26,7 @@ import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
 import { weltFuerKoordination } from "../modules/koordination/sichten.js";
-import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY } from "../lib/geraete-schluessel.js";
+import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
 import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
@@ -279,7 +279,7 @@ import { useKoordination } from "../modules/koordination/hooks.js";
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
-import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
+import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from "../lib/files.js";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
@@ -604,7 +604,7 @@ import { FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelW
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustellenLoeschplanAlle, loeschplanWochenText, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
-  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen } from "../lib/duplikationFrisch.js"; import { offenerKastenSchritt } from "../lib/offenerKasten.js";
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js"; import { duplikationSchreiben } from "../lib/duplikationSchreiben.js"; import { positionsUmbau } from "../lib/umzug/d6Ziele.js"; import { wocheNochFrisch, DUPLIZIEREN_VERALTET, kastenKennungen, duplikatGespeichert, DUPLIKAT_NICHT_NACHGEZOGEN, duplikatAnlegen } from "../lib/duplikationFrisch.js"; import { offenerKastenSchritt } from "../lib/offenerKasten.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, istGlobalDemo, kuerzlichGeschrieben, antwortAnwenden, sGetViele } from "../lib/storage.js";   // W2 P03 : sGetViele (relecture groupée)
@@ -719,7 +719,7 @@ const MaSonstigeAntraege=faul(()=>import("../modules/antraege/components/MaSonst
 const SchwarzesBrett=faul(()=>import("../modules/anschlaege/components/SchwarzesBrett.jsx"));
 const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaege.jsx"));
 // 12.09.2026, décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
-const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));
+const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));const MaterialAusgabeRueckgabe=faul(()=>import("../modules/material/components/MaterialAusgabeRueckgabe.jsx")); /* K1-AUSGABE-RUECKGABE 31.10 : an diese Zeile geklebt, App.jsx bleibt zeilenneutral */
 const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.jsx"));
 // 30.09.2026 · F1 (update 12, clause 219) — « Material-Lage mit Verbrauch » :
 // le plan contre le geste, une ligne par article, et la seule colonne qui
@@ -6485,7 +6485,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
-  const [sprung,setSprung]=useState(0);
+  const [sprung,setSprung]=useState(0);const [fokus,setFokus]=useState(0);const [ansicht,setAnsichtRoh]=useState(()=>{try{return localStorage.getItem(WOCHENPLAN_ANSICHT_KEY)==="woche"?"woche":"tag";}catch{return "tag";}});const setAnsicht=(v)=>{setAnsichtRoh(v);try{localStorage.setItem(WOCHENPLAN_ANSICHT_KEY,v);}catch{/* stockage refusé : la vue vaut pour cette visite */}};const [menu,setMenu]=useState(null);   /* r363.6 Telefon : un jour au pouce, la semaine en option, les gestes secondaires dans une feuille */
   // Wortlaut 374, lot E (concept §7) : au téléphone, la grille s'ouvre sur
   // AUJOURD'HUI, et la barre des jours colle sous l'en-tête de l'écran (qui
   // colle lui-même, et dont la hauteur varie : elle est mesurée).
@@ -6496,7 +6496,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   const [dichte,setDichteRoh]=useState(()=>{try{const v=localStorage.getItem(WOCHENPLAN_DICHTE_KEY);return ["uebersicht","normal","detail"].includes(v)?v:"detail";}catch{return "detail";}});
   const setDichte=(v)=>{setDichteRoh(v);try{localStorage.setItem(WOCHENPLAN_DICHTE_KEY,v);}catch{/* stockage refusé : la densité vaut pour cette visite */}};
   const tagFuer=(w)=>{if(!w||!w.monday)return -1;const h=isoDay(new Date());for(let d=0;d<7;d++){const dt=dayDate(w.monday,d);if(dt&&isoDay(dt)===h)return d;}return -1;};
-  const zuTag=(d)=>{try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
+  const zuTag=(d)=>{setFokus(d);try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
     if(k)sc.scrollTo({left:Math.max(0,k.offsetLeft-(zl?zl.offsetWidth+8:0)),behavior:"instant"});}catch(e){console.warn("[plan] zum Tag",e);}};
   // Wortlaut 455, lot E (concept §5.1) : « Ctrl+D sur une case sélectionnée »
   // duplique le jour, comme « ⧉ ». La case choisie est la dernière cliquée ou
@@ -6746,7 +6746,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
       <span className="wm-dichte no-print" role="group" aria-label={tt("Ansicht")} data-anker="wochenplan.dichte">
         {[["uebersicht","Übersicht"],["normal","Normal"],["detail","Detail"]].map(([k,l])=>(
           <button key={k} type="button" className={"pa2-chip"+(dichte===k?" pa2-chip-an":"")} aria-pressed={dichte===k} onClick={()=>setDichte(k)}>{tt(l)}</button>))}
-      </span>
+      </span><span className="wm-ansicht no-print" role="group" aria-label={tt("Ansicht am Telefon")} data-anker="wochenplan.ansicht">{[["tag","Tag"],["woche","Woche"]].map(([k,l])=>(<button key={k} type="button" className={"pa2-chip"+(ansicht===k?" pa2-chip-an":"")} aria-pressed={ansicht===k} onClick={()=>setAnsicht(k)}>{tt(l)}</button>))}</span>
       {unvollstaendig>0&&<span className="wm-luecken-leiste no-print" data-anker="wochenplan.unvollstaendig">
         <button type="button" className={"wm-luecken-zahl"+(nurLuecken?" an":"")} aria-pressed={nurLuecken}
           title={nurLuecken?tt("Alle Schichten zeigen"):tt("Nur unvollständige Schichten zeigen")}
@@ -6770,12 +6770,12 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         d'elles est incomplète ; un appui amène la grille sur ce jour. */}
     <div className="wm-tage-leiste no-print" role="group" aria-label={tt("Tag wählen")} data-anker="wochenplan.tage">
       {days.map(({d,dt})=>{const n=zeilen.filter(z=>z.karten[d]).length;const rot=zeilen.some(z=>z.karten[d]&&z.karten[d].luecken.length);
-        return(<button key={d} type="button" className={"wm-tag-knopf"+tagKlasse(d,dt)} onClick={()=>zuTag(d)}
+        return(<button key={d} type="button" className={"wm-tag-knopf"+tagKlasse(d,dt)+(d===fokus?" wm-fokus":"")} aria-pressed={d===fokus} onClick={()=>zuTag(d)}
           aria-label={tt(DAYS[d])+(n?" · "+n+" "+(n===1?tt("Schicht"):tt("Schichten")):"")+(rot?" · "+tt("unvollständig"):"")}>
           <b>{tt(DAYS_S[d])}</b><span>{dt?String(dt.getDate()).padStart(2,"0"):""}</span>
           <i className="wm-tag-zahl">{n||""}{rot&&<span className="wm-tag-rot" aria-hidden="true"/>}</i></button>);})}
     </div>
-    <div className="wm-scroll" ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen wm-linien" data-anker="wochenplan.raster">
+    <div className="wm-scroll" data-ansicht={ansicht} ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen wm-linien" data-anker="wochenplan.raster">
       {/* Wortlaut 411 : « la colonne baustelle n a pas sa place ». Plus de
           colonne d'étiquette : la grille ne montre que les lignes et les jours,
           et la Baustelle porte son bandeau DANS sa ligne. */}
@@ -6799,7 +6799,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
           {L.deckung.map(x=>x.befund.map((f,i)=>(
             <span key={x.d+"-"+i} className="wm-band-tag wm-zl-deckung" title={tt("Rund um die Uhr: Abdeckung der 24 Stunden")}>
               ⚠ {tt(DAYS_S[x.d])} {f.art==="luecke"?tt("Lücke"):tt("Überlappung")} {f.von}–{f.bis}</span>)))}
-          <span className="wm-band-tun no-print">
+          {menu===L.schluessel&&<div className="wm-blatt-schleier no-print" aria-hidden="true" onClick={e=>{e.stopPropagation();setMenu(null);}}/>}<span className={"wm-band-tun no-print"+(menu===L.schluessel?" wm-blatt-offen":"")} role={menu===L.schluessel?"dialog":undefined} aria-label={menu===L.schluessel?(L.titel||tt("Baustelle")):undefined} onClickCapture={e=>{if(menu!=null&&!e.target.closest(".wm-mehr"))setMenu(null);}}><b className="wm-blatt-titel">{L.titel||tt("(ohne Namen)")}</b>
             {/* Wortlaut 400 : « ou est l option programmer fruh , spaet ,
                 nacht? ». La porte se voit sur chaque ligne, avec ses mots ;
                 « ＋ Schicht » ouvre la feuille complète (ancre gardée). */}
@@ -6850,13 +6850,13 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               onClick={e=>{e.stopPropagation();onLoeschen(L.kopf.bi,true);}}>🗑 {tt("Zeile")}</button>}
             {onLoeschen&&<button type="button" className="wm-zl-plus wm-zl-loeschen" data-anker="wochenplan.baustelle-loeschen"
               title={tt("Baustelle überall löschen: alle Wochen, mit allem, was dazugehört")}
-              onClick={e=>{e.stopPropagation();onLoeschen(L.kopf.bi,false);}}>🗑 {tt("Baustelle")}</button>}
+              onClick={e=>{e.stopPropagation();onLoeschen(L.kopf.bi,false);}}>🗑 {tt("Baustelle")}</button>}<button type="button" className="wm-blatt-zu" onClick={e=>{e.stopPropagation();setMenu(null);}}>{tt("Schließen")}</button><button type="button" className="wm-mehr" data-anker="wochenplan.mehr" aria-haspopup="dialog" aria-expanded={menu===L.schluessel} title={tt("Weitere Aktionen")} aria-label={tt("Weitere Aktionen")+" · "+(L.titel||tt("Baustelle"))} onClick={e=>{e.stopPropagation();setMenu(m=>m===L.schluessel?null:L.schluessel);}}>⋯</button>
           </span>
         </div>
         {/* Wortlaut 406 : Früh, Spät et Nacht restent dans la MÊME ligne, dans
             la case du jour, chacune à sa hauteur, alignées sur les sept jours. */}
         <div className="wm-woche">
-          {days.map(({d,dt})=>(<div key={d} data-tag={d} className={"wm-fach"+tagKlasse(d,dt)}>
+          {days.map(({d,dt})=>(<div key={d} data-tag={d} className={"wm-fach"+tagKlasse(d,dt)+(d===fokus?" wm-fokus":"")}>
             {L.spuren.map(z=>{const c=z.karten[d];
               // SMART §7.4.7 : la case porte l'ancre où mène une phrase du Beifahrer
               // (lib/smart/beifahrerPlan.js fabrique la même, d'un seul fabricant).
@@ -6878,7 +6878,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         <div className="wm-band"><div className="wm-zl wm-zl-neu"><b className="wm-zl-name">＋ {tt("Neue Baustelle")}</b><span className="wm-zl-zahl">{tt("am gewählten Tag")}</span></div></div>
         <div className="wm-woche">
         {days.map(({d,dt})=>(
-          <div key={"n"+d} className={"wm-zelle wm-leer wm-neu"+tagKlasse(d,dt)}>
+          <div key={"n"+d} className={"wm-zelle wm-leer wm-neu"+tagKlasse(d,dt)+(d===fokus?" wm-fokus":"")}>
             <button type="button" className="wm-slot" disabled={!onAddDay}
               style={{font:"inherit",color:"inherit"}} title={tt("Baustelle hinzufügen")}
               onClick={()=>onAddDay&&onAddDay(d)}>
@@ -9485,7 +9485,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const alt=await sGet("state:durchfuehrung",{});
       const r=nachZeilenLoeschungReindexieren({weekTag:tagW,speicher:{"state:durchfuehrung":alt||{}}},bi,pi);
       if(r.geaendert.length){const neu=r.speicher["state:durchfuehrung"];
-        await sSeriell("state:durchfuehrung",()=>sSet("state:durchfuehrung",neu));setDurchfuehrung(neu);}
+        await positionsUmbau(()=>sSeriell("state:durchfuehrung",()=>sSet("state:durchfuehrung",neu)));setDurchfuehrung(neu);}   // UMZUG U6 R9 : Zeilen-Löschung nummeriert um, heutiger Weg
     }catch(e){console.warn("[plan] zeile-reindex",e);
       toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}})();
   };
@@ -11934,7 +11934,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const clearAll=()=>{setSearch("");setFilters({status:"",kunde:"",ma:"",funktion:"",auto:false});};
       return(<div className="fsearch no-print">
         <div className="fsearch-bar"><span className="fsearch-ic">🔍</span>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
+          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={telefon?tt("Baustelle, Name, A-Nr. …"):tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")} aria-label={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
           <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}>⚙ {tt("Filter")}{nf?` · ${nf}`:""}</button>
           {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
         {filterOpen&&<div className="fsearch-facets">
@@ -12374,7 +12374,7 @@ function Bilanz({week,sd,drole,anfragen,lnState}){
       <tbody>{Object.entries(S.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
         <tr key={n}><td className="b" data-lbl={tt("Mitarbeiter")}>{n}</td><td className="fns" data-lbl={tt("Funktionen")}>{[...v.fns].join(", ")}</td>
         <td className="r" data-lbl={tt("Einsätze")}>{v.count}</td><td className="r pet" data-lbl={tt("Netto h")}>{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
-    {showSec("04")&&<FuelSec week={week} sd={sd} anfragen={anfragen}/>}
+    {showSec("04")&&(bilanz04OhneBerechtigung(drole)?<Sec n="04" t="AUTO · KRAFTSTOFF"><Empty>{tt(BILANZ04_HINWEIS)}</Empty></Sec>:<FuelSec week={week} sd={sd} anfragen={anfragen}/>)}   {/* C15 E23 (K1E-03) : Schalter read_from["c15:e23"], Standard AUS */}
     {showSec("05")&&<Sec n="05" t="ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"><ByDay items={EB} render={(e,i)=>(
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span>
         <span className="grow fns">{e.baustelle}</span><span className="mono">{e.uhrzeit}</span><span className="pet mono">{fmtH(e.net)}</span></div>)}/></Sec>}
@@ -15610,7 +15610,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
-  return(<div>
+  return(<div><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
     <div className="plan-toolbar no-print">
       <div className="seg2 mat-reiter">
         <button className={seg==="woche"?"on":""} data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
@@ -15627,7 +15627,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
         {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
             ce que le matériel coûte pour rien. */}
         <button className={seg==="lage"?"on":""} onClick={()=>setSeg("lage")}>📉 {tt("Lage & Analyse")}</button><button className={seg==="abgleich"?"on":""} data-anker="mat-volet-abgleich" onClick={()=>setSeg("abgleich")}>⚖️ {tt("Lager-Abgleich")}</button></div>
-      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}
+      {seg==="woche"&&week&&<div className="conf-pill">📦 {total} {tt("Positionen ·")} {weekLabel(week)}</div>}<button type="button" className={"chip-pick"+(seg==="ar"?" on":"")} aria-pressed={seg==="ar"} data-anker="mat-volet-ausgabe-rueckgabe" onClick={()=>setSeg(seg==="ar"?"woche":"ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>{/* K1-AUSGABE-RUECKGABE 31.10 : NEUE Ansicht neben den Reitern (die sieben Reiter bleiben unverändert), Standard bleibt « Woche » */}
     </div>
     {/* §6.5 — la cascade se voit AUSSI là où l'on planifie : c'est en
         annulant qu'on doit apprendre ce que ça déclenche, pas en allant
@@ -15637,7 +15637,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       <button className="linkbtn no-print" style={{marginLeft:8}}
         onClick={()=>setSeg("bestand")}>{tt("Was mit jeder Position passiert")}</button>
     </div>}
-    {seg==="abgleich"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
+    {seg==="abgleich"&&<LagerAbgleich mat={mat} weeks={data.weeks} updateWeek={updateWeek} kannSchreiben={kannMaterial} now={heute} toast={toast}/>}{seg==="ar"&&<MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week}/>}{seg==="woche"&&engpass.length>0&&<section className="mat-engpass" data-anker="material-engpass-avant-einsatz"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
       {/* 08.10.2026 · Wortlaut 457 : « Rien dans l app ne doit etre long a caise des donnés ». Une ligne par
           matériel (le nom, ce qui manque), le détail au dépli ; la liste défile dans sa borne
@@ -20850,7 +20850,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         <div className="next-main" data-anker="ma-plan-naechste"><b>{next.baustelle}</b><span>{next.uhrzeit} · {funktionAnzeige(next.funktion,next.zweitfunktion)}</span></div>
         {next.tp&&(()=>{const t=treffpunktTeile(next.tp);return(
           <div className="next-psa soft tp-zeile">📍 {t.text}
-            {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
+            {t.url?<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>:treffpunktRoute(next.tp)&&<a className="tp-link" href={treffpunktRoute(next.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
           </div>);})()}
         {(u==="d1"||u==="today")&&<div className="next-psa">{tt("⚑ Bereitlegen:")} {psaFuer(data.stammdaten,next.funktion,next.zweitfunktion).slice(0,3).map(tt).join(" · ")} …</div>}
         {/* Le seau « d3 » couvre 2 ET 3 jours : la phrase annonçait « In 3 Tagen »
@@ -20903,7 +20903,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
               <div className="mc-r"><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span><span className="mc-k">{sm.kunde}{sm.anr?` · ${sm.anr}`:""}</span></div>
               {e.tp&&(()=>{const t=treffpunktTeile(e.tp);return(
                 <div className="mc-line tp-zeile">{tt("📍 Treffpunkt:")} {t.text&&<b>{t.text}</b>}
-                  {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
+                  {t.url?<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>:treffpunktRoute(e.tp)&&<a className="tp-link" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
                 </div>);})()}
               {sm.ap&&<div className="mc-line">{tt("👤 Ansprechpartner:")} <b>{sm.ap}</b></div>}
               {/* n°322 : sur un nom divergent, le Sakra se voyait annoncé comme
@@ -20931,7 +20931,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                   ses propres classes et ses propres mots. */}
               <RichtigstellungMarke bezug={{weekTag:week.tag,bi:e.block,tag:d}}/>
               <div className="mc-actions no-print">
-                {treffpunktRoute(e.tp)&&<a className="linkbtn" href={treffpunktRoute(e.tp)} target="_blank" rel="noreferrer">{tt("🗺 Route")}</a>}
+                {/* r363.6 Δ2 (K1, 31.10.) : « 🗺 Route » steht jetzt in der Treffpunkt-Zeile oben, derselbe Link (treffpunktRoute) */}
                 {(()=>{const t=(sm.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">
@@ -21109,7 +21109,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
                       <button className="linkbtn" onClick={()=>{Promise.resolve(saveIst(e,dd,v,b2)).catch(err=>console.warn("[ma] Ist-Zeit",err));delete istTipp.current[e.id];setIstOpen({...istOpen,[e.id]:false});}}>{tt("speichern")}</button></span>);})()}
                 </div>);})()}
               {geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setProb({baustelle:e.baustelle,tag:d,date:dd});setPtxt("");}}>{tt("⚠ Problem auf dieser Baustelle melden")}</button>}
-              {geplanteSchicht(e)&&<button className="btn-problem" style={{background:"#FCF2E7",borderColor:"#EFD8BD",color:C.amber}} {...gesperrt}
+              {geplanteSchicht(e)&&<button className="btn-problem ma-kann-nicht" {...gesperrt}
                 onClick={async()=>{if(nurLesen)return sperrHinweis();
                   const a=await frage({titel:tt("Kann nicht — Einsatzleitung informieren"),
                     text:`${e.baustelle} · ${tt(DAYS[d])}${dd?" "+dateLabel(dd):""}`,

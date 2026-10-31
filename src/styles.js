@@ -4,7 +4,7 @@
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
 import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js"; import { QUALITAET_CSS } from "./styles/qualitaet.js";
-export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
 // 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
 // Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
 // commentaires). main.jsx n'en voulait que la couleur C, et l'importait
@@ -3895,7 +3895,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* ---------- Material-Verfolgung QR (mobile-first) ---------- */
 .mat-verf .mat-qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.mat-verf .mat-qr-karte{display:flex;gap:12px;align-items:center}
+.mat-verf .mat-qr-karte{display:flex;gap:12px;align-items:center}.mat-qr-eindeutig{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:var(--st-ok-fl);color:var(--st-ok);font-size:var(--fs-xxs);font-weight:700}.mat-qr-doppelt{margin:0 0 12px;padding:14px 16px;border:1px solid var(--st-gefahr);border-left-width:4px;border-radius:14px;background:var(--st-gefahr-fl);color:${C.ink}}.mat-qr-doppelt-kopf{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}.mat-qr-doppelt-ico{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--st-gefahr);color:#fff;font-size:var(--fs-md)}.mat-qr-doppelt-kopf b{display:block;color:var(--st-gefahr);font-size:var(--fs-md);line-height:1.3}.mat-qr-doppelt-kopf small{display:block;margin-top:3px;color:var(--tx-muted);font-size:var(--fs-xxs);line-height:1.4}.mat-qr-doppelt-liste{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.mat-qr-doppelt-zeile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:11px;background:var(--flaeche);box-shadow:0 1px 3px rgba(26,39,56,.08)}.mat-qr-doppelt-code{padding:4px 9px;border-radius:8px;background:var(--st-gefahr-fl);color:var(--st-gefahr);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;font-size:var(--fs-sm);letter-spacing:.5px;white-space:nowrap}.mat-qr-doppelt-artikel{display:flex;flex-direction:column;gap:6px;min-width:0}.mat-qr-doppelt-eintrag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;min-width:0}.mat-qr-doppelt-eintrag b{font-size:var(--fs-sm);overflow-wrap:anywhere}.mat-qr-doppelt-eintrag .btn-ghost,.mat-qr-doppelt-eintrag .linkbtn{margin-top:0!important}.mat-qr-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px}.mat-qr-werkzeug>.linkbtn,.mat-qr-werkzeug>.btn-ghost{margin-top:0!important}.mat-qr-aendern{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:10px 12px;border:1px solid var(--st-neutral-fl);border-radius:12px;background:var(--st-neutral-fl)}.mat-qr-aendern-feld{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-xxs);font-weight:700;color:var(--tx-muted)}.mat-qr-aendern-eingabe{display:flex;align-items:stretch;border:1px solid #CBD2DC;border-radius:10px;background:#fff;overflow:hidden}.mat-qr-aendern-eingabe:focus-within{border-color:var(--st-info);box-shadow:0 0 0 3px var(--st-info-fl)}.mat-qr-aendern-praefix{display:flex;align-items:center;padding:0 10px;background:#F1F3F6;color:var(--tx-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800}.mat-qr-aendern-eingabe input{flex:1;min-width:0;min-height:40px;border:0!important;outline:0;padding:0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--fs-md);font-weight:800;letter-spacing:2px;text-transform:uppercase;background:transparent;color:${C.ink}}.mat-qr-aendern-hinweis{font-size:var(--fs-xxs);line-height:1.4;color:var(--tx-muted)}.mat-qr-aendern-hinweis.fehler{color:var(--st-gefahr);font-weight:700}.mat-qr-aendern-hinweis.ok{color:var(--st-ok);font-weight:700}.mat-qr-aendern-akt{display:flex;align-items:center;gap:12px}.mat-qr-verlauf{margin-top:4px;font-size:var(--fs-xxs);color:var(--tx-muted)}.mat-qr-verlauf s{margin-left:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.8}[data-theme=dark] .mat-qr-doppelt{color:#E6EAF0}[data-theme=dark] .mat-qr-aendern-eingabe{background:#11161D;border-color:#3A4452}[data-theme=dark] .mat-qr-aendern-praefix{background:#222A35}[data-theme=dark] .mat-qr-aendern-eingabe input{color:#E6EAF0}
 .mat-verf .mat-qr-karte .qr-wrap{flex:0 0 auto}
 .mat-verf .seg2.wrap{flex-wrap:wrap}
 .mat-verf .seg2 button{white-space:nowrap}
@@ -7173,7 +7173,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .frage-t{margin:var(--sp-2) 0 0;font-size:var(--fs-lg);line-height:1.5}
 .frage-det{margin-top:var(--sp-3);white-space:pre-line}
 .frage-blk{margin-top:var(--sp-3)}
-.frage-lbl{margin-bottom:var(--sp-2)}
+.frage-lbl{margin-bottom:var(--sp-2)}.frage-blk>.hint.frage-lbl{background:transparent;padding:0;margin-top:0;border-radius:0;font-weight:600}/* B-13 Folge-2 (R6) : das Etikett über dem Feld ist ein Etikett, kein graues Kästchen, das wie ein zweites Eingabefeld aussieht */
 .frage-geheim{display:flex;gap:var(--sp-2);align-items:stretch}
 .inp.frage-voll{width:100%;max-width:100%}
 @media(max-width:560px){
@@ -21382,7 +21382,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .dle-pad{max-height:46%}
 }
 /* ---- fin WORTLAUT 513 ---- */
-/* B-04 v2 : Unterschrift quer im Vollbild, eigene Datei (src/styles/signatur-quer.js) */${SIGNATUR_QUER_CSS}
+/* B-04 v2 : Unterschrift quer im Vollbild, eigene Datei (src/styles/signatur-quer.js) */${SIGNATUR_QUER_CSS}${UK_BEDARF_CSS}
 /* ============================================================
    WORTLAUT 512, 08.10.2026 : LES LISTES RENDENT LEURS LIGNES ECRASEES.
    « regarde les erreur c est a corriger....il ya bcp d erreur comme ca

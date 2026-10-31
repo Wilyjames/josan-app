@@ -15,7 +15,7 @@ import { frage } from "../../../lib/frage.js";
 // 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
 // UnterkunftHaeuser.jsx depuis la ronde 13) : le démenti d'une décision de
 // Rückgabe appartient au domaine `material`, pas à qui a le menu.
-import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { BaustellenQrVerwaltung } from "./BaustellenQr.jsx"; import { bsQrTokenAusText } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
+import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { BaustellenQrVerwaltung } from "./BaustellenQr.jsx"; import { baustellenQrAn } from "../baustellenQr.js"; import { QrDoppelte, QrCodeAendern, QrVerlauf } from "./MaterialQrCodes.jsx"; import { bsQrTokenAusText, BS_QR_AUS } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 import { C } from "../../../styles.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
@@ -43,7 +43,7 @@ import {
   // LAGER lisent la même autorité que les portes qui, depuis ce matin, ne le
   // font plus pour un transfert.
   transferQuelle,
-  stornoReichweite, matCodeMehrdeutig, scanTreffer, ueberfaelligGrundLabel,
+  stornoReichweite, matCodeMehrdeutig, scanTreffer, ueberfaelligGrundLabel, matQrKennung, matDeepZiel, MAT_QR_ERSETZT,
 } from "../logic.js";
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
@@ -94,7 +94,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // comportement d'aujourd'hui pour les appelants qui ne le passent pas
   // encore : App.jsx ouvre déjà cet écran aux seuls MATERIAL_SCHREIBT.
   drole = "material", startTab = "uebersicht" }) {
-  const darfIchSchreiben = darfSchreiben("material", drole, schreibRechteAktuell());   /* 11-K1 : la surcharge Stammdaten, comme darfStorno */ const bsDeep = bsQrTokenAusText(openIdRoh), openId = bsDeep ? null : openIdRoh; useEffect(() => { if (!bsDeep) return; queueMicrotask(() => { toast && toast(tt("Baustellen-QR-Code — die Ausgabe je Baustelle bucht der Mitarbeiter unter „Mein Material“"), "warn"); onOpenConsumed && onOpenConsumed(); }); }, [bsDeep]); // eslint-disable-line react-hooks/exhaustive-deps -- Meldung 11 : un QR de Baustelle n'est pas un article
+  const darfIchSchreiben = darfSchreiben("material", drole, schreibRechteAktuell());   /* 11-K1 : la surcharge Stammdaten, comme darfStorno */ const bsDeep = bsQrTokenAusText(openIdRoh), openId = bsDeep ? null : openIdRoh; useEffect(() => { if (!bsDeep) return; queueMicrotask(() => { toast && toast(tt(baustellenQrAn() ? "Baustellen-QR-Code — die Ausgabe je Baustelle bucht der Mitarbeiter unter „Mein Material“" : BS_QR_AUS), "warn"); onOpenConsumed && onOpenConsumed(); }); }, [bsDeep]); // eslint-disable-line react-hooks/exhaustive-deps -- Meldung 11 : un QR de Baustelle n'est pas un article
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
@@ -342,12 +342,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
 
   useEffect(() => {
     if (!openId || !inventar.length) return;
-    const a = inventar.find((x) => x.id === openId);
+    const ziel = matDeepZiel(openId, inventar), a = ziel.artikel;   // K4-QR-NEU : un QR renouvelé rend l'ancien caduc
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
       if (a) { setAktivEinheit(openEinheit); setAktiv(a); setTab("artikel"); }
-      else toast && toast(tt("Artikel nicht gefunden (QR veraltet?)"), "warn");
+      else toast && toast(tt(ziel.ersetzt ? MAT_QR_ERSETZT : "Artikel nicht gefunden (QR veraltet?)"), "warn");
       onOpenConsumed && onOpenConsumed();
     });
     return () => { cancelled = true; };
@@ -401,7 +401,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   const druckEtiketten = useMemo(() => etikettenAnzahl(druckAuswahl, mat.qrEinzelKategorien), [druckAuswahl, mat.qrEinzelKategorien]);
   const druckGesperrt = !inventar.length || (druckArt !== "alle" && !druckWert);
   const etikettenListe = (auswahl) => auswahl.flatMap((a) => qrEinheiten(a, mat.qrEinzelKategorien).map((nr) => ({
-    value: matDeepLink(a.id, undefined, nr), name: a.name + (nr ? ` ${nr}` : ""),
+    value: matDeepLink(a.id, undefined, nr, matQrKennung(a)), name: a.name + (nr ? ` ${nr}` : ""),
     code: matEinheitCode(a, nr),
     sub: `${a.gruppe || matKategorieLabel(a.kategorie)} · ${matKategorieLabel(a.kategorie)}`, badge: matKategorieIcon(a.kategorie),
   })));
@@ -1609,7 +1609,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           {!druckGesperrt && !druckEtiketten
             && <span className="kf-chip rot">🚫 {tt("Keine Etiketten für diese Auswahl — nichts zu drucken")}</span>}
         </div>
-        <BaustellenQrVerwaltung baustellen={baustellen} drole={drole} wer={wer} toast={toast} />{admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
+        {baustellenQrAn() && <BaustellenQrVerwaltung baustellen={baustellen} drole={drole} wer={wer} toast={toast} />}<QrDoppelte inventar={inventar} darf={darfIchSchreiben} NeuKnopf={QrNeuKnopf} knopfProps={{ mat, drole, toast }} />{admin && <div className="mat-qr-settings no-print"><b>◈ {tt("Individuelle QR-Codes je Kategorie")}</b>
           <div className="fns">{tt("Nur aktivierte Kategorien erhalten einen eigenen QR-Code pro physischem Stück, zum Beispiel GMSR 1 bis GMSR 6.")}</div>
           <div className="mat-qr-switches">{kategorien.map((k)=>{const on=!!mat.qrEinzelKategorien?.[k];return <label key={k} className={`mat-qr-switch ${on?"on":""}`}>
             <input type="checkbox" checked={on} onChange={(e)=>qrKategorieRuf(qrRufe,mat,k,e.target.checked,wer,toast)}/>{matKategorieIcon(k)} {tt(matKategorieLabel(k))}</label>;})}</div></div>}
@@ -1625,7 +1625,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               : <div className="mat-qr-grid">
                   {liste.map(({ a, st, code }) => (
                     <div key={a.id} className="kf-item mat-qr-karte">
-                      <QrCode value={matDeepLink(a.id)} size={96} badge={matKategorieIcon(a.kategorie)} />
+                      <QrCode value={matDeepLink(a.id, undefined, null, matQrKennung(a))} size={96} badge={matKategorieIcon(a.kategorie)} />
                       <div>
                         <b>{a.name}</b>
                         <div className="fns">{code} · {matKategorieLabel(a.kategorie)}</div>
@@ -1633,7 +1633,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                             l'étiquette se fabrique, on DIT qu'elle est ambiguë —
                             sinon personne ne peut le corriger à la source. */}
                         {(() => { const zw = matCodeMehrdeutig(a, inventar);
-                          return zw.length ? <div className="kf-chip rot">⚠ {tt("Code nicht eindeutig")} · {tt("auch")}: {zw.join(" / ")}</div> : null; })()}
+                          return zw.length ? <div className="kf-chip rot">⚠ {tt("Code nicht eindeutig")} · {tt("auch")}: {zw.join(" / ")}</div> : null; })()}{darfIchSchreiben && <div className="mat-qr-werkzeug"><QrNeuKnopf artikel={a} mat={mat} drole={drole} toast={toast} mehrdeutig={matCodeMehrdeutig(a, inventar).length > 0} /><QrCodeAendern artikel={a} inventar={inventar} mat={mat} drole={drole} toast={toast} /></div>}<QrVerlauf artikel={a} />
                         <div className="fns">{tt("Gruppe")}: <b>{a.gruppe || tt("Sonstiges")}</b></div>
                         <div className="fns"><b>{st.imLager}</b> {tt("im Lager")}{st.draussen ? ` · ${st.draussen} ${tt("draußen")}` : ""}</div>
                         {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {etikettenAnzahl(a,mat.qrEinzelKategorien)} {tt("Etiketten")}</div>}
@@ -1724,4 +1724,38 @@ export function qrKategorieRuf(rufe, mat, kategorie, aktiv, wer, toast = null) {
     .finally(() => { rufe.current.delete(schluessel); });
   rufe.current.set(schluessel, lauf);
   return lauf;
+}
+
+// ============================================================
+//  K4-QR-NEU · 30.10.2026 — LE BOUTON « NEUEN QR-CODE ERZEUGEN ».
+//  Deux temps : la question (l'ancien Etikett devient caduc), puis l'envoi
+//  par la porte `inventarSpeichern` avec `qrNeu` et la Kennung que l'écran
+//  montre (`qrErsetzt`) : un double clic ou un second poste ne tire pas deux
+//  codes. Pendant l'envoi le bouton est fermé ; un refus est dit.
+// ============================================================
+function QrNeuKnopf({ artikel, mat, drole, toast = null, mehrdeutig = false }) {
+  const [frage, setFrage] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const los = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const neu = await mat.inventarSpeichern({ ...artikel, rolle: drole, qrNeu: true, qrErsetzt: matQrKennung(artikel) });
+      toast && toast(`${tt("Neuer QR-Code erzeugt")}: ${matArtikelCode(neu || artikel)} — ${tt("bitte das neue Etikett drucken")}`);
+      setFrage(false);
+    } catch (e) {
+      toast && toast(tt(String((e && e.message) || "Fehler")), "err");
+    } finally { setBusy(false); }
+  };
+  if (!frage) return (
+    <button className={mehrdeutig ? "btn-ghost sm" : "linkbtn"} style={{ marginTop: 4 }} data-anker="material.qr-neu"
+      onClick={() => setFrage(true)}>↻ {tt("Neuen QR-Code erzeugen")}</button>
+  );
+  return (
+    <div className="kf-chip orange" role="group" data-anker="material.qr-neu-frage">
+      {tt("Das alte Etikett wird ungültig. Neuen QR-Code erzeugen?")}{" "}
+      <button className="btn-ghost sm" disabled={busy} data-anker="material.qr-neu-ja" onClick={los}>{tt("Ja, neu erzeugen")}</button>{" "}
+      <button className="linkbtn" disabled={busy} onClick={() => setFrage(false)}>{tt("Abbrechen")}</button>
+    </div>
+  );
 }
