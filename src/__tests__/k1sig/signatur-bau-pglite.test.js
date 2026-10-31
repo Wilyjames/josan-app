@@ -13,7 +13,8 @@
 //                nach dem Nachsenden fehlt sie am Server → die Liste der nicht
 //                übernommenen Unterschriften nennt sie (nichts verschwindet still).
 //  ④ Nachsenden: Dora mit der Geräte-Kennung → am Server, die Liste bleibt leer.
-//  ⑤ ohne Akte : Emil (keine mitarbeiter_id, E-Mail nicht in den Stammdaten) —
+//  ⑤ ohne Akte : Emil (keine mitarbeiter_id, E-Mail nicht in den Stammdaten ; R60 B1 : NUR
+//                ohne Profil-Id — Dora mit roher Id ist zugeordnet, ②) —
 //                das Gerät erkennt « ohne Akte », der Refus sagt « Dein Konto ist
 //                keinem Mitarbeiter-Datensatz zugeordnet », der Strich bleibt (kein
 //                « gespeichert »), nichts wartet.
@@ -170,6 +171,9 @@ describe("K1-BAU-SIGNATUR · die Unterschrift des MA-Kontos landet am Server, od
     process.stderr.write(`[K1SIG-BAU] ② maId=${person.maId} refus=${JSON.stringify(r.refus || null)} amServer=${s.unterschriften.length}\n`);
     expect(r.refus, JSON.stringify(r.refus)).toBeUndefined();
     expect(s.unterschriften.map((u) => ({ zone: u.zone, maId: u.maId }))).toEqual([{ zone: "sakra", maId: "alt-dora" }]);
+    // R60 B1 : Profil-Id gesetzt (nicht in den Stammdaten) = zugeordnet — kein Streifen « ohne Akte », kein falscher Grund
+    expect(D.KN.kontoOhneAkte({ konto: KONTO.dora, mitarbeiter: STD }), "Dora ist am Server zugeordnet (rohe Id)").toBe(false);
+    expect(person.ohneAkte).toBeUndefined();
     expect(dokuQueue(D.S)).toEqual([]);
   }, 120000);
 

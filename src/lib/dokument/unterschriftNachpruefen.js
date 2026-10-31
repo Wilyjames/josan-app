@@ -71,14 +71,16 @@ export function aufNichtUebernommen(fn) { hoerer.add(fn); return () => hoerer.de
 export async function nachgesendetPruefen(key = DOK, { holen = null } = {}) {
   const offen = liste(MERK);
   if (!offen.length) return { geprueft: 0, fehlen: [] };
-  try { if (ausstehendeSchreibungen().some((x) => x && typeof x.key === "string" && x.key.endsWith(DOK))) return { geprueft: 0, fehlen: [] }; }
+  try { if (ausstehendeSchreibungen().some((x) => x && typeof x.key === "string" && x.key.endsWith(DOK))) return { geprueft: 0, fehlen: [], wartet: true }; }
   catch { /* Warteschlange unlesbar : wie leer */ }
   let server;
   try {
     const r = holen ? await holen(key) : await window.storage.get(key, true);
-    server = r && r.value != null ? (typeof r.value === "string" ? JSON.parse(r.value) : r.value) : (Array.isArray(r) ? r : []);
-  } catch { return { geprueft: 0, fehlen: [] }; }   // Lesefehler : nichts entschieden, gemerkt bis zum nächsten Mal
-  if (!Array.isArray(server)) return { geprueft: 0, fehlen: [] };
+    // R60 N3 : keine Antwort ist kein « leer » — nur ein Schlüssel ohne Wert ist eine leere Liste.
+    if (r == null) return { geprueft: 0, fehlen: [], lesefehler: true };
+    server = Array.isArray(r) ? r : r.value != null ? (typeof r.value === "string" ? JSON.parse(r.value) : r.value) : [];
+  } catch { return { geprueft: 0, fehlen: [], lesefehler: true }; }   // Lesefehler : nichts entschieden, gemerkt bis zum nächsten Mal
+  if (!Array.isArray(server)) return { geprueft: 0, fehlen: [], lesefehler: true };
   const fehlen = offen.filter((e) => { const d = server.find((x) => x && x.id === e.id); return !(d && traegtUnterschrift(d, e.u)); });
   schreiben(MERK, []);
   if (fehlen.length) {
@@ -98,21 +100,34 @@ export async function nachgesendetPruefen(key = DOK, { holen = null } = {}) {
 // `state:dokumente` leer ist — sonst wartet sie ; danach ist der Merkzettel leer
 // und der Takt hält an. Kein Lesen ohne gemerkte Unterschrift.
 export const NACHPRUEF_TAKT_MS = 5000;
+// R60 N1 (#43 6550128702) : scheitert die Lesung, wird der Abstand verdoppelt
+// (5 s → 10 → 20 → … höchstens 5 min) ; eine gelungene Lesung setzt ihn zurück.
+export const NACHPRUEF_TAKT_MAX_MS = 300000;
 let takt = null;
 let laeuft = false;
-const pruefenJetzt = () => {
-  if (laeuft || !liste(MERK).length) { if (!liste(MERK).length) taktHalten(); return undefined; }
+let fehlerZahl = 0;
+const leer = () => !liste(MERK).length;
+/** Der Abstand bis zur nächsten Lesung im Takt (ms). */
+export function nachpruefAbstand() { return Math.min(NACHPRUEF_TAKT_MS * 2 ** fehlerZahl, NACHPRUEF_TAKT_MAX_MS); }
+const pruefenJetzt = async () => {
+  if (laeuft) return undefined;
+  if (leer()) { taktHalten(); fehlerZahl = 0; return undefined; }
   laeuft = true;
-  return nachgesendetPruefen(DOK).finally(() => { laeuft = false; if (!liste(MERK).length) taktHalten(); });
+  try {
+    const r = await nachgesendetPruefen(DOK);
+    if (r && r.lesefehler) fehlerZahl = Math.min(fehlerZahl + 1, 16); else if (r && r.geprueft) fehlerZahl = 0;
+    return r;
+  } finally { laeuft = false; if (leer()) { taktHalten(); fehlerZahl = 0; } }
 };
-function taktStarten() {
-  if (takt || typeof setInterval !== "function") return;
-  takt = setInterval(() => { pruefenJetzt(); }, NACHPRUEF_TAKT_MS);
+function planen() {
+  if (takt || typeof setTimeout !== "function") return;
+  takt = setTimeout(async () => { takt = null; await pruefenJetzt(); if (!leer()) planen(); }, nachpruefAbstand());
   if (takt && typeof takt.unref === "function") takt.unref();
 }
-function taktHalten() { if (takt) { clearInterval(takt); takt = null; } }
+function taktStarten() { planen(); }
+function taktHalten() { if (takt) { clearTimeout(takt); takt = null; } }
 
 aufRejeu((key) => (typeof key === "string" && key.endsWith(DOK) ? pruefenJetzt() : undefined));
-aufSchreiben((key) => { if (typeof key === "string" && key.endsWith(DOK) && liste(MERK).length) setTimeout(pruefenJetzt, 0); });
+aufSchreiben((key) => { if (typeof key === "string" && key.endsWith(DOK) && !leer()) setTimeout(pruefenJetzt, 0); });
 try { if (typeof window !== "undefined" && window && typeof window.addEventListener === "function") window.addEventListener("online", () => { pruefenJetzt(); }); } catch { /* ohne Fenster */ }
-if (liste(MERK).length) taktStarten();   // nach dem Neuladen : was vor dem Schließen gemerkt war
+if (!leer()) taktStarten();   // nach dem Neuladen : was vor dem Schließen gemerkt war

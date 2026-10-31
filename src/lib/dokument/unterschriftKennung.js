@@ -54,13 +54,17 @@ export function unterschriftMaId({ konto = null, mitarbeiter = null, nameId = nu
 // geladene Stammdaten oder ohne Profilangaben wird NICHTS behauptet.
 export const KONTO_OHNE_AKTE_TEXT = "Dein Konto ist keinem Mitarbeiter-Datensatz zugeordnet. Bitte Büro informieren.";
 
-/** `true` nur, wenn sicher: Profilangaben da, Stammdaten geladen, kein Treffer. */
+/** `true` nur, wenn sicher: Profilangaben da, Stammdaten geladen, kein Treffer.
+ *  R60 B1 (#43 6550128702) : eine GESETZTE Profil-`mitarbeiter_id` ordnet das
+ *  Konto immer zu — der Server nimmt dann die rohe Id (`ma_id := coalesce(
+ *  v_e->>'id', v_mid)`), und die MA-Wache behält die Unterschrift. Ohne Akte ist
+ *  nur ein Konto OHNE Profil-Id, dessen E-Mail in den Stammdaten nicht trifft. */
 export function kontoOhneAkte({ konto = null, mitarbeiter = null } = {}) {
   const mid = txt(konto && konto.mitarbeiter_id);
   const email = txt(konto && konto.email).toLowerCase();
-  if (!mid && !email) return false;
+  if (mid || !email) return false;
   if (!Array.isArray(mitarbeiter) || !mitarbeiter.length) return false;
-  return !mitarbeiter.some((x) => x && ((mid && txt(x.id) === mid) || (email && txt(x.email).toLowerCase() === email)));
+  return !mitarbeiter.some((x) => x && txt(x.email).toLowerCase() === email);
 }
 
 /** Die Person für die Unterschrift: dieselbe wie `person`, nur mit der
