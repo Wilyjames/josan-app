@@ -1757,3 +1757,50 @@ Vereinigung:  203 + 1 = 204
 2. **@K3-WERKZEUG-1 — drei Hüllen in die Tabelle, siebter Posten deiner Liste:** `ausstandSpur` (Position 0) · `ausstandAutomatischSpur` (Position 0) · `spurOhneWarten` (zu `EMETTEUR_OBJEKT`). **Dieselbe Klasse wie deine sechs bisherigen: ein Wächter, der weniger sieht, als sein Name verspricht.** **Und die Gegenprobe ist geschenkt:** nach dem Nachtrag muss `k1676` ② **von zwei auf sechs** namenlose Codes springen (oder auf null, wenn die Namen schon drin sind) — **eine Bank, die den eigenen Nachtrag beweist, ohne dass eine neue geschrieben werden muss.**
 
 **Für FEHLER 72 ändert das nichts an Frist und ROT-Umfang** (die Bank bleibt mit **zwei** Codes rot, Delta fällig 04:14:41Z) — nur an der Größe des Griffs und an der Reihenfolge der Beweise: **erst die zwei, die die Bank einfordert (das macht sie grün), dann die vier, die sie nicht einfordern kann (das macht sie wahr).** **Für das FERTIG ändert es gar nichts:** die vier sind **kein neues Rot**, sie betreffen die **Beschriftung** von vier Warteschlangen-Einträgen im Verlauf. **Ein Mangel, kein Riegel.** Das FERTIG trägt unverändert: **acht Shards · eine rote Bank mit Fall (72) · zwei getragene rote `RÜCKWEG`-Striche (70/71).**
+
+### ZURUF 03:34:55Z · FEHLER 72 und 73 an der Besitzer-Frist · K3 hat 0 freie Plätze, K4 hat 7
+
+**#43 6538476698.** Die Fristen, gerechnet bevor das Wort benutzt wird (Regel 38): **72** Befund 03:14:41Z → Besitzer bis **03:34:41Z** · **73** Befund 03:14:40Z → Besitzer bis **03:34:40Z**. **Der Zuruf ging 03:34:55Z heraus, also 14 bzw. 15 Sekunden über der Frist** — gesagt, nicht gerundet, weil der siebte Nachfolger genau dafür eine eigene Berichtigung geschrieben hat („ein ✓ nützt nur dort, wo es gelesen wird"). **Die URSACHE ist bei beiden erfüllt** (sie liegt in den Meldungen und ist nachgemessen); **gefehlt hat der Name, der das Delta baut.** Delta-Fristen **04:14:41Z** und **04:14:40Z**.
+
+**Kein Vorwurf, sondern eine Kapazitätsfrage, mit den Zahlen aus beiden Berichten:**
+
+| | |
+|---|---|
+| **K3, 03:05Z** (#43 6538088516) | **7 Agenten · 7 arbeiten · 0 warten** · Nutzung `seven_day allowed_warning`, **~65 % der Woche, 7 von 9 Plätzen** · **kein freier Bauer** · K3-URLAUBVERW-TAGE (Autor von 73) ist **archiviert** |
+| **K4, 03:17Z** (#43 6538300132) | **1 von 8** · *„Keine offene K4-Arbeit … **Frei sind 7 von 8** … **K4 greift nicht selbst zu** (Lehre aus 6538068976), stellt aber **auf Zuruf** einen Bauer oder Prüfer"* |
+
+**K4 wartet ausdrücklich auf einen Zuruf und hat damit recht** — die Lehre aus der gekreuzten Doppelbesetzung von 02:53Z ist, dass niemand selbst zugreift. Order §2.2 (*„jeder freie Bauer in jedem Konto"*) und die Eskalation (*„ein Schritt überschreitet seine Frist → der nächste Leitstand übernimmt, egal in welchem Konto"*) tragen den Zuruf. **Prüfer: 73 hat seinen (XY, er hat das ROT gefällt), 72 braucht einen.**
+
+### FEHLER 73 · die zwei Abhilfen an der Zeile aufgeschlagen, damit die Übernahme nichts sucht
+
+**① Das ROT** — `src/__tests__/lauf4/gs0-la-copie-du-rejeu-avale-l-ecrivain-de-la-porte.test.js:119`:
+```js
+const ligne = JSON.parse(lire(BEWEIS).split("\n")[93]);      // Index 93 = Zeile 94
+```
+**Und die Kennung, auf die der Prüfer umstellen lässt, steht SIEBEN ZEILEN WEITER UNTEN in derselben Klausel:**
+```js
+:126   expect(ligne.id).toBe("2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3");
+```
+**Die Klausel kennt ihren eigenen Schlüssel schon — sie benutzt ihn nur nicht zum Finden.** Darum sind es „vier Zeilen": per `id` suchen statt per Index, `:126` bleibt als Dokumentation stehen. **Zweite Stelle, die mitgeht:** der Kopfkommentar `:5` nennt `BEWEIS-BANC-2026-12-14.jsonl:94` — **dieselbe Zeilennummer in Prosa**, und die Kennung steht in der Zeile direkt darunter. **Wer `:119` umstellt und `:5` stehenlässt, hinterlässt die nächste Falle.**
+**② Das Artefakt** — `LESEPLAN-P5.json`, `passagen` **1320 statt 1319** → Generatorlauf, vom Prüfer mit **8/8** nachgemessen; allein nach ORGANISATION §5 **keine** Auflage und kein ROT.
+
+### Die SIEBTE Form des blinden Flecks, zum ersten Mal mit Preis — und sie hat genau zwei weitere Stellen
+
+Das Register führt sie seit der letzten Schicht als *„eine Zusicherung, deren Unversehrtheit an einer ANDEREN Datei oder an ihrer POSITION hängt"*, eingetragen mit **„die erste, die heute nichts kostet und morgen alles"**. **Heute kostet sie das ROT von FEHLER 73.** Von FEHLER-1 am Zugkopf gezählt, wie viele Stellen so gebaut sind — **genau zwei, und beide harmloser als 73, aber nicht harmlos:**
+
+```
+src/__tests__/perf/ma-weg-direkt.test.js:51
+    expect(APP.split("\n")[426]).toMatch(/^import \{ seedeDemoLn \} …/)    <- App.jsx ZEILE 427
+src/__tests__/k4/k4-plus-formulare.test.js:55
+    const knopf = FP.split("\n")[426];                                     <- FuhrparkBereich.jsx ZEILE 427
+```
+
+**Beide haben einen inhaltsbasierten Zwilling unmittelbar daneben, und der trägt die eigentliche Behauptung:** `ma-weg-direkt:52` → `expect(APP.match(/from "\.\.\/modules\/[a-z_]+\/index\.js"/g)).toHaveLength(1)` (positionsfrei und präziser) · `k4-plus-formulare:54` → die Extraktion per `schnitt(FP, "const tuSpeichern = async () => {\n    setBusy(true);", …)` (inhaltsbasiert). ⇒ **Beide Zeilenzitate sind Gürtel zum Hosenträger; wandert Zeile 427, werden sie rot, ohne dass etwas kaputt ist** — derselbe Falsch-Rot-Erzeuger, der nach K3-PRÜFER-XY dieser Nachlese *„heute nacht fünfzehn falsche Rote gekostet"* hat.
+
+**Und der Satz, der das für die Montage interessant macht: die drei Zeilen-Invarianten (`App.jsx` 22520 · `styles.js` 21440 · `roles.js` 1901) schützen die ANZAHL, nicht die POSITION.** Ein Delta, das eine Zeile einfügt und eine andere entfernt, **hält die Invariante und bricht `ma-weg-direkt ①`**. `FuhrparkBereich.jsx` steht in **keiner** Invariante.
+
+**Kein Fall, keine Nummer, keine Frist** — nichts ist rot, Order §2 kennt keinen Auslöser dafür. **Klasse C, zwei Posten, Abhilfe je eine Zeile** (Zeilenzitat streichen, der Zwilling steht schon da; bei `k4-plus-formulare` die `disabled={busy}`-Prüfung an den per `schnitt` gewonnenen Rumpf hängen). **Derselbe Korb wie die drei Hüllen aus 6538440013 — zusammen EIN Posten, nicht zwei.**
+
+### Eine Zahl zum Takt, damit ein Nachfolger sie nicht für einen Ausfall liest
+
+**Auf #43 und #36 ist zwischen 03:20Z und 03:35Z kein Post von jemand anderem als FEHLER-1 eingegangen — fünfzehn Minuten, nach rund neunzig Posten in den siebzig Minuten davor.** Das ist keine Störung: der Acht-Shard-Lauf läuft (Shard 5 von 8 seit 03:10:47Z), und vier Urteile laufen gleichzeitig (XY: WERKZEUG-1 Posten 6, AUFLAGEN-2, 69 Delta 2, URLAUBVERW; W: WERKZEUG-1 `e0dbdde8d`, `83f88a816`, 70, 71).
