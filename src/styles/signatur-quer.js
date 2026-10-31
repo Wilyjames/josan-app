@@ -40,8 +40,9 @@ html:has(.dka-pad),html:has(.dka-pad) body{overflow:hidden;overscroll-behavior:n
  background:var(--grund);color:var(--tinte);border-radius:0;box-shadow:none;overflow:auto;overscroll-behavior:contain}
 .dka-pad:has(>.dka-pad-name),.dka-pad:has(.vu-blatt){grid-template-columns:minmax(0,40%) minmax(0,1fr) auto auto}
 .dka-pad::before,.dka-pad::after{content:"";grid-column:1/-1;background:var(--flaeche)}
+/* die beiden Leisten-Flächen malen VOR den Knöpfen (order:-1), sonst deckt die untere sie zu */
 .dka-pad::before{grid-row:1;border-bottom:1px solid var(--linie)}
-.dka-pad::after{grid-row:5;border-top:1px solid var(--linie)}
+.dka-pad::after{grid-row:5;order:-1;border-top:1px solid var(--linie)}
 .dka-pad>.vu,.dka-pad>.vu>.vu-pad{display:contents}
 .dka-pad>.vu>.vu-pad>.lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dka-pad>.dka-pad-dok{grid-row:1;grid-column:1/3;display:flex;align-items:baseline;gap:var(--sp-2);min-width:0;margin:0;
@@ -53,6 +54,7 @@ html:has(.dka-pad),html:has(.dka-pad) body{overflow:hidden;overscroll-behavior:n
  margin:calc(var(--sp-1) + env(safe-area-inset-top)) 0 var(--sp-1);padding:0 var(--sp-3);border:0;border-radius:var(--r-s);
  background:none;box-shadow:none;color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:var(--fw-text);
  text-decoration:underline;text-underline-offset:3px;white-space:nowrap;transform:none}
+.dka-pad>.vu>button:is(:hover,:active,:focus,[aria-expanded=true]),.dka-pad>.dka-lesen:is(:hover,:active,:focus){background:none;box-shadow:none;transform:none}
 .dka-pad>.vu>button{grid-column:3}
 .dka-pad>.dka-lesen{grid-column:4;margin-right:var(--sp-2)}
 .dka-pad>.dka-pad-name{grid-row:2/4;grid-column:1;align-self:start;min-height:0;max-height:100%;overflow:auto;
@@ -61,6 +63,7 @@ html:has(.dka-pad),html:has(.dka-pad) body{overflow:hidden;overscroll-behavior:n
 .dka-pad>.vu>.vu-blatt{grid-row:2/4;grid-column:1;align-self:stretch;min-height:0;overflow:auto;overscroll-behavior:contain;
  margin:var(--sp-3) 0 var(--sp-3) var(--sp-4);background:var(--flaeche)}
 .dka-pad:has(>.dka-pad-name)>.vu>.vu-blatt{grid-row:3}
+.dka-pad>.vu>.vu-blatt>.vu-legende{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .dka-pad>.vu>.vu-pad>.signatur-wrap{grid-row:2/4;grid-column:2/-1;display:flex;flex-direction:column;min-width:0;min-height:0;
  box-sizing:border-box;margin:var(--sp-3) var(--sp-4)}
 .dka-pad .signatur-pad{flex:1 1 0;min-height:0;height:auto}

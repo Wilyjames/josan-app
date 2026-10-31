@@ -88,7 +88,16 @@ const lesen = (knopf) => page.evaluate((knopf) => {
   const kopf = document.querySelector(".mahead"), fuss = document.querySelector(".tabbar"), box = cv.closest(".dle-pad");
   const band = { o: kopf ? kopf.getBoundingClientRect().bottom : 0, u: fuss ? fuss.getBoundingClientRect().top : innerHeight };
   if (box) { const b = box.getBoundingClientRect(); band.o = Math.max(band.o, b.top); band.u = Math.min(band.u, b.bottom); }
-  return { vw: innerWidth, vh: innerHeight, pad: R(cv), knopf: R(k), band,
+  // B-04 v2 : quer ist der Block des MA-Geräts eine fixierte Vollbild-Ansicht über Kopf und Tab-Leiste —
+  // sein Band ist der ganze Schirm, und er muss den Kopf wirklich decken.
+  const blk = cv.closest(".dka-pad");
+  let voll = null;
+  if (blk && getComputedStyle(blk).position === "fixed") {
+    const trifft = (e) => { if (!e) return true; const r = e.getBoundingClientRect(); const t = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(Math.max(0, r.top) + Math.min(r.height, innerHeight) / 2)); return !!t && blk.contains(t); };
+    band.o = 0; band.u = innerHeight;
+    voll = { kopf: trifft(kopf), fuss: trifft(fuss), scrollt: blk.scrollHeight > blk.clientHeight + 1 };
+  }
+  return { vw: innerWidth, vh: innerHeight, pad: R(cv), knopf: R(k), band, voll,
     bild: { w: cv.width, h: cv.height, cw: cv.clientWidth, ch: cv.clientHeight } };
 }, knopf);
 const drin = (q, m) => q.l >= -0.5 && q.r <= m.vw + 0.5 && q.t >= m.band.o - 0.5 && q.b <= m.band.u + 0.5;
@@ -150,6 +159,9 @@ for (const G of GROESSEN) {
       const m = await lesen('[data-anker="dokument.unterschrift-speichern"]');
       expect(drin(m.pad, m), `Pad ${text(m.pad)} außerhalb von 0,${Math.round(m.band.o)}..${m.vw},${Math.round(m.band.u)}`).toBe(true);
       expect(drin(m.knopf, m), `Speichern ${text(m.knopf)} außerhalb von 0,${Math.round(m.band.o)}..${m.vw},${Math.round(m.band.u)}`).toBe(true);
+      // B-04 v2 : quer (niedriger Querbildschirm) die Vollbild-Ansicht, hochkant der Block in der Seite wie bisher.
+      if (w > hh && hh <= 500) expect(m.voll, "quer: das Pad ist eine Vollbild-Ansicht, die Kopf und Tab-Leiste deckt und nicht scrollt").toEqual({ kopf: true, fuss: true, scrollt: false });
+      else expect(m.voll, "hochkant: kein Vollbild").toBe(null);
     });
 
     it("das Bild hinter dem Canvas hat das Seitenverhältnis des Canvas am Schirm (kein Strecken, keine Stauchung)", async () => {
@@ -172,7 +184,8 @@ for (const G of GROESSEN) {
 // ------------------------------------------------------------
 // Juste au-dessus du champ, dans la partie visible : l'ancrage du défilement
 // de Chromium ne le compense pas (comme la ligne qui apparaît après un trait).
-const WACHSEN_VOR_FELD = (px) => { const d = document.createElement("div"); d.style.height = px + "px"; d.textContent = "nach dem Strich"; const f = document.querySelector(".signatur-wrap"); f.parentNode.insertBefore(d, f); };
+// B-04 v2 : in der fixierten Vollbild-Ansicht (quer) wächst nichts im Pad ; was nach dem Strich wächst, wächst dahinter in der Seite.
+const WACHSEN_VOR_FELD = (px) => { const d = document.createElement("div"); d.style.height = px + "px"; d.textContent = "nach dem Strich"; const f0 = document.querySelector(".signatur-wrap"); const b = f0.closest(".dka-pad"); const f = b && getComputedStyle(b).position === "fixed" ? b : f0; f.parentNode.insertBefore(d, f); };
 const WACHSEN = (px) => { const d = document.createElement("div"); d.style.height = px + "px"; d.textContent = "spät geladen"; const z = document.querySelector(".dka-block"); z.insertBefore(d, z.firstChild); };
 for (const G of [[360, 740], [844, 390]]) {
   const [w, hh] = G;

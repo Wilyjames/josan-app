@@ -34,7 +34,21 @@
 //  Pas de staging, pas de prod, rien d'écrit. Le serveur vite vit DANS cette
 //  exécution et est arrêté dans le `finally` — aucun processus ne survit.
 //
-//    node scripts/hotfix4/sakra-pad-360x740.mjs [--vp 360x740,844x390] [--mid fabian-nack] [--dump <dir>]
+//  B-04 v2 (31.10.2026) : QUER (niedriger Querbildschirm, Höhe ≤ 500 px) ist
+//  das Pad eine VOLLBILD-ANSICHT über der ganzen App. Dort ist die Bande der
+//  ganze Schirm, und es kommen hinzu :
+//    (6) die Ansicht ist fixiert und deckt den Schirm, also Kopf und
+//        Tab-Leiste : die Mitte von `.mahead` und `.tabbar` trifft die Ansicht.
+//    (7) jeder Knopf und Link der Ansicht liegt ganz am Schirm und ist frei
+//        (elementFromPoint an seiner Mitte), und die Ansicht scrollt nicht
+//        (scrollHeight ≤ clientHeight) : kein Scrollen nötig.
+//    (8) die Fußleiste : « Abbrechen » links, « Unterschrift speichern »
+//        rechts, gleich hoch, auf einer Linie.
+//    (9) « Blatt anzeigen » : ein Tap klappt das Blatt in der Ansicht auf,
+//        es liegt am Schirm, (7) und (8) gelten weiter.
+//  Hochkant gelten (1)–(5) wie bisher.
+//
+//    node scripts/hotfix4/sakra-pad-360x740.mjs [--vp 360x740,844x390,740x360,667x375] [--mid fabian-nack] [--dump <dir>]
 //
 //  Sortie 0 = tout vert · 1 = ROT (une mesure échoue) · 2 = banc cassé
 //  (pas de Chromium, vite ne part pas, l'écran n'arrive pas). On distingue
@@ -46,7 +60,7 @@ import process from "node:process";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 // B-04 K1E-15 : le couche (844 x 390, FEHLER 21 quer) fait partie du banc par defaut.
-const VP = arg("vp", "360x740,844x390").split(",").map((x) => x.split("x").map(Number));
+const VP = arg("vp", "360x740,844x390,740x360,667x375").split(",").map((x) => x.split("x").map(Number));
 const MID = arg("mid", "fabian-nack");
 const DUMP = arg("dump", "");
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
@@ -96,7 +110,32 @@ const MESSEN = () => {
   const traf = document.elementFromPoint(Math.round(kr.left + kr.width / 2), Math.round(kr.top + kr.height / 2));
   const aufDemKnopf = !!traf && (traf === k || k.contains(traf) || traf.contains(k));
   const block = document.querySelector('[data-anker="dokument.unterschrift-pad"]');
-  return { vw: innerWidth, vh: innerHeight, pad: R(cv), knopf: R(k), band, tinte,
+  // B-04 v2 : quer ist der Block eine fixierte Vollbild-Ansicht.
+  const quer = innerWidth > innerHeight && innerHeight <= 500;
+  let voll = null;
+  if (quer && block) {
+    const mitteTrifft = (e) => {
+      if (!e || !e.getClientRects().length) return "Ansicht";   // nicht da : nichts zu decken
+      const r = e.getBoundingClientRect();
+      const o = Math.max(0, r.top), u = Math.min(innerHeight, r.bottom), li = Math.max(0, r.left), re = Math.min(innerWidth, r.right);
+      if (u - o < 1 || re - li < 1) return "Ansicht";            // nicht am Schirm : nichts zu decken
+      const t = document.elementFromPoint(Math.round((li + re) / 2), Math.round((o + u) / 2));
+      return t && block.contains(t) ? "Ansicht" : (t ? (t.className || t.tagName) + "" : "nichts");
+    };
+    const kn = [...block.querySelectorAll("button,input,a[href]")].filter((e) => e.getClientRects().length).map((e) => {
+      const r = e.getBoundingClientRect();
+      const t = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
+      return { text: (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 40), q: R(e),
+        ganz: r.left >= -0.5 && r.top >= -0.5 && r.right <= innerWidth + 0.5 && r.bottom <= innerHeight + 0.5,
+        frei: !!t && (t === e || e.contains(t)) };   // streng : der Block selbst (oder sein ::after) zählt NICHT als frei
+    });
+    const ab = block.querySelector('[data-anker="dokument.unterschrift-abbrechen"]');
+    voll = { pos: getComputedStyle(block).position, rect: R(block), kopf: mitteTrifft(kopf), fuss: mitteTrifft(fuss), kn,
+      sh: block.scrollHeight, ch: block.clientHeight, sw: block.scrollWidth, cw: block.clientWidth,
+      ab: ab ? R(ab) : null, blatt: (() => { const f = block.querySelector(".vu-blatt"); return f && f.getClientRects().length ? R(f) : null; })() };
+    band.o = 0; band.u = innerHeight;
+  }
+  return { vw: innerWidth, vh: innerHeight, pad: R(cv), knopf: R(k), band, tinte, quer, voll,
     block: block ? R(block) : null, prob,
     cw: cv.width, ch: cv.height, aufDemKnopf, trafKlasse: traf ? (traf.className || traf.tagName) + "" : "nichts",
     scrollY: Math.round(window.scrollY), knopfAus: !!k.disabled };
@@ -232,6 +271,40 @@ async function lauf() {
         const ruht = !m2.fehlt && Math.abs(m2.pad.t - m.pad.t) <= 1 && Math.abs(m2.knopf.t - m.knopf.t) <= 1 && m2.scrollY === m.scrollY;
         if (!ruht) rot(`${w}x${h} ④ der Schirm kommt nicht zur Ruhe: Pad ${nr(m.pad.t)} → ${nr(m2.pad.t)}, Knopf ${nr(m.knopf.t)} → ${nr(m2.knopf.t)}, scrollY ${m.scrollY} → ${m2.scrollY}`);
         else gruen(`${w}x${h} ④ der Schirm ruht: Pad und Knopf unverändert, scrollY ${m.scrollY}`);
+
+        if (m.quer) {
+          const pruefeVoll = (v, wo) => {
+            if (!v) { rot(`${w}x${h} ⑥${wo} der Block fehlt`); return; }
+            const deckt = v.pos === "fixed" && v.rect.l <= 0.5 && v.rect.t <= 0.5 && v.rect.r >= m.vw - 0.5 && v.rect.b >= m.vh - 0.5;
+            if (!deckt || v.kopf !== "Ansicht" || v.fuss !== "Ansicht") rot(`${w}x${h} ⑥${wo} keine Vollbild-Ansicht: position ${v.pos}, Block ${txt(v.rect)}, Mitte Kopf trifft ${v.kopf}, Mitte Tab-Leiste trifft ${v.fuss}`);
+            else gruen(`${w}x${h} ⑥${wo} Vollbild-Ansicht ${txt(v.rect)} deckt Kopf und Tab-Leiste`);
+            const schlecht = v.kn.filter((x) => !x.ganz || !x.frei);
+            if (schlecht.length) rot(`${w}x${h} ⑦${wo} nicht ganz sichtbar oder verdeckt: ${schlecht.map((x) => `« ${x.text} » ${txt(x.q)}${x.ganz ? "" : " (ragt hinaus)"}${x.frei ? "" : " (verdeckt)"}`).join(" · ")}`);
+            else if (v.sh > v.ch + 1 || v.sw > v.cw + 1) rot(`${w}x${h} ⑦${wo} die Ansicht muss scrollen: ${v.sw}x${v.sh} für ${v.cw}x${v.ch}`);
+            else gruen(`${w}x${h} ⑦${wo} ${v.kn.length} Knöpfe/Links ganz am Schirm und frei, kein Scrollen (${v.cw}x${v.ch}): ${v.kn.map((x) => x.text).join(" | ")}`);
+            const a = v.ab, s = v.kn.find((x) => /Unterschrift speichern/.test(x.text));
+            if (!a || !s) rot(`${w}x${h} ⑧${wo} Fußleiste unvollständig`);
+            else if (!(a.r <= s.q.l) || Math.abs(a.h - s.q.h) > 0.5 || Math.abs(a.t - s.q.t) > 0.5 || a.b < m.pad.b) rot(`${w}x${h} ⑧${wo} Fußleiste schief: Abbrechen ${txt(a)}, Speichern ${txt(s.q)}`);
+            else gruen(`${w}x${h} ⑧${wo} Abbrechen ${txt(a)} links, Speichern ${txt(s.q)} rechts, beide ${nr(a.h)} px, unter dem Pad`);
+          };
+          pruefeVoll(m2.voll || m.voll, "");
+          sag(`     ${w}x${h}: Pad ${nr(m.pad.w)}x${nr(m.pad.h)} px`);
+          // (9) das Blatt aufklappen — falls der Schalter da ist.
+          const sch = page.locator('[data-anker="vorlage-unterschrift-blatt-schalter"]').first();
+          if (await sch.count()) {
+            const sb = await sch.boundingBox();
+            await page.touchscreen.tap(sb.x + sb.width / 2, sb.y + sb.height / 2);
+            await warte(1200);
+            const m3 = await page.evaluate(MESSEN);
+            if (!m3.voll || !m3.voll.blatt) rot(`${w}x${h} ⑨ « Blatt anzeigen » klappt kein Blatt auf`);
+            else if (m3.voll.blatt.w < 40 || m3.voll.blatt.h < 40 || m3.voll.blatt.b > m.vh + 0.5) rot(`${w}x${h} ⑨ das Blatt liegt nicht sichtbar in der Ansicht: ${txt(m3.voll.blatt)}`);
+            else gruen(`${w}x${h} ⑨ das Blatt ${txt(m3.voll.blatt)} liegt neben dem Pad ${txt(m3.pad)}`);
+            if (m3.voll) pruefeVoll(m3.voll, "+Blatt");
+            if (DUMP) await page.screenshot({ path: path.join(DUMP, `sakra-pad-${w}x${h}-blatt.png`) });
+            const sb2 = await sch.boundingBox();
+            if (sb2) { await page.touchscreen.tap(sb2.x + sb2.width / 2, sb2.y + sb2.height / 2); await warte(600); }
+          } else sag(`     ${w}x${h} ⑨ kein Blatt-Schalter (keine Feuille geladen)`);
+        }
 
         if (fehler.length) sag(`     ${w}x${h}: ${fehler.length} Seitenfehler, erster: ${fehler[0]}`);
       } finally { await ctx.close().catch(() => {}); }
