@@ -33,6 +33,8 @@ export const KRAFTSTOFF_ZEILEN = Object.freeze([
   ] },
   // eine Zeile je Beleg (Schlüssel = Beleg-id) ; Schreiber : Leitstand-Zuordnung und LN-Management
   { domaene: "tankbelegzuordnung", re: /^state:tankbelegzuordnung$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  // eine Zeile je Woche (Schlüssel = Woche) ; Schreiber : legacy/App.jsx spiegelSchreiben nach calcFuelWeek
+  { domaene: "fuelwk", re: /^state:fuelwk$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
 ]);
 
 /** Liest DIESER Browser den Schlüssel « en part » (Mitarbeiter) ? Im Zweifel ja. */
