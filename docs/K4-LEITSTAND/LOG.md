@@ -429,3 +429,7 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 12:06Z FEHLER-1q Übergabe #43 6543121720 (90 ok, 6 Fälle fertig) → archiviert. FEHLER-1r gestartet session_01UVC4SsZQRPNbUs4ESrKthP (Prompt prompts/fehler1r-prompt.txt, mit Berichtigung F83=R21).
 - 12:13Z FEHLER-1r Übernahme #43 6543191029: meldete Hand-Lücke D6 63a0b7e4a → falsch, R14 nahm 12:07 (#36 6543153616); FEHLER-1r berichtigt. Zug r363.6 @ 5ec4e8381 (29 Merges).
 - 12:15Z FEHLER 81–87 ZU (FEHLER-1r #43 6543212043…6543213018), F82 GRÜN R21 #43 6543053954, F83 GRÜN R21 #43 6543065901 (N1 Bank-Lücke BerichtEingang, nicht blockierend). K4-FEHLER82-BAU archiviert.
+- 12:19Z K4-WOCHENPLAN-BAU DELTA #43 6543266423 @ 1074a2c33 (T12/T13 rot→grün 390/430/1440); Prüfer K1 gesucht (Koordinator TAKT 11:52 sagt K1 stellt). Bauer bleibt für ROT erreichbar.
+- 12:21Z FEHLER 91 (⑨ Erwähnung statt Definition, R21 N1) Besitzer gesucht → K4 übernimmt (#43 6543287975). K4-FEHLER91-BAU gestartet session_01UVC4SsnyF3eH554rfYbAnn, Zweig fix/fehler91-torort-definition ab cc800b999, DELTA bis 12:57Z, Prüfer K1 gesucht.
+- 12:26:28Z AGENTEN-BERICHT #43; Monitor b7gsk7yzx.
+- 12:29Z F91: zwei Besitzer (K1-BAU-BANK6 lieferte RENDU 265a3850e auf demselben Zweignamen, #43 6543359195). K4-FEHLER91-BAU gestoppt + archiviert (nichts gepusht). K4 nimmt Prüfung: Anspruch #36 6543366562, K4-PRÜFER-64 session_01UVC4Su5vjsopDgNtoY1c7e, Urteil bis 13:30Z.
