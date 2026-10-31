@@ -192,17 +192,22 @@ describe("K4-RECHTE-SCHIRM ⑥ Schirm", () => {
 // FEHLER 20 · zweite Auflage K4-PRÜFER-RS (#43 6525688016 §3) : der Zähler
 // `konten_rolle_ohne_profil` ist F2 wortgleich (scripts/rechte/konten-rolle-ohne-profil.mjs).
 // Gemessen wird, um wie viel er je hinzugefügtem Konto steigt.
+// C13 (Inhaber, 20261031123710) : ein Profilwechsel zieht `rolle` jetzt mit — neue Drift
+// entsteht so nicht mehr. Die Drift, die VOR C13 in der Datenbank liegt, räumt C13 bewusst
+// nicht auf, sie zählt dieser Zähler. Darum legt `konto` sie so an, wie sie dort liegt :
+// erst der Profilwechsel, dann `rolle` allein (ein UPDATE ohne Profilwechsel lässt sie stehen).
 describe("FEHLER 20 · Zähler konten_rolle_ohne_profil = F2", () => {
   const zaehlen = async () => Number((await q(KONTEN_ROLLE_OHNE_PROFIL_SQL))[0].count);
   async function konto(i, { drole, rolle, aktiv = true }) {
     const id = uid(i);
     await q("insert into auth.users (id, email) values ($1, $2)", [id, `${id.slice(-4)}@k4.test`]);
     await q("insert into public.profiles (id, email, role, drole) values ($1, $2, 'disposition', 'lohn')", [id, `${id.slice(-4)}@k4.test`]);
-    await q("update public.profiles set drole = $2, rolle = $3::public.rolle, aktiv = $4 where id = $1", [id, drole, rolle, aktiv]);
+    await q("update public.profiles set drole = $2, aktiv = $3 where id = $1", [id, drole, aktiv]);
+    await q("update public.profiles set rolle = $2::public.rolle where id = $1", [id, rolle]);
     const z = (await q("select drole, rolle::text as rolle, coalesce(aktiv, true) as aktiv from public.profiles where id = $1", [id]))[0];
     expect(z, "die Ausgangslage des Kontos steht wie gesetzt").toEqual({ drole, rolle, aktiv });
   }
-  const neue = [uid(20), uid(21), uid(22)];
+  const neue = [uid(20), uid(21), uid(22), uid(23)];
   afterAll(async () => {
     await q("delete from public.profiles where id = any($1::uuid[])", [neue]);
     await q("delete from auth.users where id = any($1::uuid[])", [neue]);
@@ -221,6 +226,16 @@ describe("FEHLER 20 · Zähler konten_rolle_ohne_profil = F2", () => {
   it("(ii) ein deaktiviertes Konto mit veralteter rolle zählt nicht (+0)", async () => {
     const vor = await zaehlen();
     await konto(22, { drole: "material", rolle: "lohn", aktiv: false });
+    expect(await zaehlen()).toBe(vor);
+  });
+  it("(iii) C13 : ein Profilwechsel allein hinterlässt keine Drift (+0), rolle folgt dem Profil", async () => {
+    const vor = await zaehlen();
+    const id = uid(23);
+    await q("insert into auth.users (id, email) values ($1, $2)", [id, `${id.slice(-4)}@k4.test`]);
+    await q("insert into public.profiles (id, email, role, drole) values ($1, $2, 'disposition', 'lohn')", [id, `${id.slice(-4)}@k4.test`]);
+    await q("update public.profiles set drole = 'material' where id = $1", [id]);
+    const z = (await q("select rolle::text as rolle from public.profiles where id = $1", [id]))[0];
+    expect(z.rolle, "rolle folgt dem neuen Profil").toBe("materialwirtschaft");
     expect(await zaehlen()).toBe(vor);
   });
 });
