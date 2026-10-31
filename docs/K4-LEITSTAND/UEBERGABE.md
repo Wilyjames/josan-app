@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **12:31Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **12:42Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -22,8 +22,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 |---|---|---|---|---|
 | `session_01UVC4SsZQRPNbUs4ESrKthP` | FEHLER-1r | Fehler-Einheit, Register `docs/montage` (`90 ok`), Fälle 81–90; Vorgänger-Übergabe #43 6543121720 | gestartet 12:05Z | Übergabe nach ~75 min (~13:20Z) → Nachfolger „FEHLER-1s“ aus `prompts/fehler1r-prompt.txt` |
 | `session_01UVC4Sswj6tqdwtARHsTRmn` | K4-PRÜFER-63 | LN-Auflage DELTA `61862a719` (#36 6542741424); Anspruch vom Leitstand vorab gepostet (#36 6542749311) | R20 hat um 11:32Z schon GRÜN (#43 6542819610); P63 schließt kurz ab (Anweisung 11:35Z) | FERTIG → archivieren |
-| `session_01UVC4SrBuaBBS9oAyHEKGbu` | K4-WOCHENPLAN-BAU | bindende Auflage P55: Ansicht „Woche“ am Telefon; DELTA `fix/wochenplan-woche-zeit-telefon` @ **`1074a2c33`** (#43 6543266423) | DELTA liegt, wartet auf **K1-Prüfer** (beim Koordinator erbeten, #43 6543343107) | bei ROT baut er nach; bei GRÜN archivieren |
-| `session_01UVC4Su5vjsopDgNtoY1c7e` | K4-PRÜFER-64 | FEHLER 91 `fix/fehler91-torort-definition` @ `265a3850e` (K1-BAU-BANK6, RENDU #43 6543359195); Anspruch vom Leitstand #36 6543366562; K1-PRÜFER-R32 prüft unabhängig mit (#36 6543379118) | gestartet 12:29Z, Urteil bis 13:30Z | FERTIG → archivieren |
+| `session_01UVC4Su5vjsopDgNtoY1c7e` | K4-PRÜFER-64 | FEHLER 91 `fix/fehler91-torort-definition` @ `265a3850e` (K1-BAU-BANK6, RENDU #43 6543359195); Anspruch vom Leitstand #36 6543366562; K1-PRÜFER-R32 prüft unabhängig mit (#36 6543379118) | R32 hat um 12:38Z schon GRÜN (#43 6543463427); P64 schließt kurz ab (Anweisung 12:40Z) | FERTIG → archivieren |
 
 **Geplante Runde:** 12:57Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.
 
@@ -39,7 +38,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 9. **Nicht K4:** FEHLER 89 (D8 `c8db2636e`, Besitzer Deploy D8, Prüfer R18); Unterkunft-DELTA `45dce32eb` → R24; MAT3 DELTA 2/2 `817257bc5` → Deploy.
 10. **FEHLER 88** (`feat/umzug-u6-zeiten`, Los D6 = Deploy): Besitzer fehlte; gehört Deploy.
 
-**Zug:** r363.5 FERTIG auf `6da8927e0` (#43 6543031129). K1-TRAIN-8 montiert `ext/train-r363.6`, Aufnahmeschluss 14:00Z (#36 6543065357). Kopf um 12:10Z `5ec4e8381` (29 Merges). **FEHLER 81–87 ZU** (FEHLER-1r, #43 6543212043 … 6543213018; F82 GRÜN R21 6543053954, F83 GRÜN R21 6543065901). Offen: F88 (D6, neuer Kopf `63a0b7e4a` mit KERN-Nachzug, R14 nimmt #36 6543153616, Urteil bis 13:30Z), F89 (D8, GRÜN mit bindender Merge-Auflage), F90 (KERN v2c, U1, R13, Delta-Frist 12:51Z).
+**Zug:** r363.5 FERTIG auf `6da8927e0` (#43 6543031129). K1-TRAIN-8 montiert `ext/train-r363.6`, Aufnahmeschluss 14:00Z (#36 6543065357). Kopf um 12:36Z `f6d5fa57f` (34 Merges). FEHLER 91 `265a3850e` GRÜN R32 (#43 6543463427, Ziel r363.7). FEHLER 92 offen (KERN B5-`basis`, Besitzer U1, Prüfer R13, blockierend für EIN). **FEHLER 81–87 ZU** (FEHLER-1r, #43 6543212043 … 6543213018; F82 GRÜN R21 6543053954, F83 GRÜN R21 6543065901). Offen: F88 (D6, neuer Kopf `63a0b7e4a` mit KERN-Nachzug, R14 nimmt #36 6543153616, Urteil bis 13:30Z), F89 (D8, GRÜN mit bindender Merge-Auflage), F90 (KERN v2c, U1, R13, Delta-Frist 12:51Z).
 
 **FEHLER 91** (⑨ Erwähnung statt Definition): K4 hatte den Besitz genommen (#43 6543287975), aber K1-BAU-BANK6 lieferte gleichzeitig. K4 ist zurückgetreten, die K4-Bausitzung ist archiviert und hat nichts gepusht. Jetzt prüft K4 (P64).
 
@@ -52,7 +51,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 - **E22-14** (P56, #43 6542472028): Rollennamen-Mutation bleibt grün → Fixture 16. Profil + Zusicherung (K1-BAU-F3). N2: `authenticated`-Grant auf `c15_tuer_zu` nur in einer Migration für alle Türen.
 - **E23** (P39, #43 6541645413): Zeile `read_from["c15:e23"]` in `K1-ENTSCHEIDE-2026-10-31.md`.
 - **Material A** (P50, #43 6542493695): `p_audit` nimmt `wer`/`maId` vom Client (K1-MATERIAL-FIX-2; betrifft auch U4).
-- **Wochenplan** (P55, #43 6542449998): Ansicht „Woche“ am Telefon schneidet „05:00-1…“ ab; keine Bank misst es.
+- ~~**Wochenplan** (P55)~~ ERLEDIGT: DELTA `1074a2c33` GRÜN durch R28 (#43 6543390711); K4-WOCHENPLAN-BAU archiviert.
 - **Postfach** (P57, #43 6542610663): 2 bindende Auflagen; Reparatur von `gemeinsam` nur in **einem** Zweig.
 - **Akten** (P57, #43 6542641613): 1 bindende Auflage.
 - **FEHLER 84**: Konto ohne Profil liest `chat:konv:*` mit (entschieden „wie 27.10“). Eine Zeile von K1-ENTSCHEIDER vor dem Deploy von r363.6 erbeten.
