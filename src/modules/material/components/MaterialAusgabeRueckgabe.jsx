@@ -17,7 +17,7 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx";
 import { useOrdnung } from "../../gemeinsam/useOrdnung.js";
-import { materialAusgabeRueckgabe } from "../ausgabeRueckgabe.js";
+import { materialAusgabeRueckgabe, materialArWorte, MATERIAL_AR_STAND } from "../ausgabeRueckgabe.js";
 
 export default function MaterialAusgabeRueckgabe({ mat, weeks = [], week = null, teil = "ar" }) {
   const laedt = !mat || mat.laedt;
@@ -36,9 +36,7 @@ export default function MaterialAusgabeRueckgabe({ mat, weeks = [], week = null,
       <div className="sec-sub">{tt("Links, was an Baustellen und Mitarbeiter ausgegeben wurde, rechts, was zurückgekommen ist oder als Rückgabe geprüft wird. Je Baustelle, Woche für Woche.")}</div>
       <div className="sec-b">
         <AusgabeRueckgabe nav={nav} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Buchung", "Buchungen"]}
-          worte={{ ausgabeUnter: "Ausgabe-Buchungen an Baustelle oder Person.", rueckgabeUnter: "Rückgabe-Buchungen (ok, defekt, fehlt) und eingereichte Rückgaben in Prüfung.",
-            leerAusgabe: "In dieser Woche wurde nichts ausgegeben.", leerRueckgabe: "In dieser Woche ist nichts zurückgekommen." }}
-          status={{ id: "status", label: "Stand", optionen: [{ wert: "offen", label: "offen" }, { wert: "zurueck", label: "zurück" }, { wert: "erledigt", label: "erledigt" }] }} />
+          worte={materialArWorte(nav.filter)} status={MATERIAL_AR_STAND} />
       </div>
     </section>);
 }
