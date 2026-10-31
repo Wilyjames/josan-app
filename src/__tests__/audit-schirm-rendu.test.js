@@ -773,3 +773,52 @@ describe("AUDIT · le même monde, sans les droits", () => {
       "chute(s) propres au lecteur sans droit : " + tombes.join(" | ")).toEqual([...SANS_PROP].sort());
   }, 180000);
 });
+
+// ============================================================
+//  31.10.2026 · K1-BAU-R3637B (r363.7) — Auflage K1-PRÜFER-R29 (#43 6543760287) :
+//  la clause « chaque composant exporté, sur chaque règle » de K1-BAU-BANK6
+//  (`bbd7710b7`) revient, EN PLUS de FEHLER 83. Le ⑦ peint les exports nommés
+//  de `lohn/ZuschlagRegelZusatz` UNE fois, avec le sac (donc sans `r`) : un
+//  poison qui n'apparaît que lorsqu'une règle est là lui échappe (mesuré par
+//  R29 : `{r ? String(r.gibtEsNicht) : null}` dans UezSchwelle → F83 vert).
+//  Ici chaque export-composant est peint pour CHAQUE règle Zuschlag (celles du
+//  monde, puis celles de lib/lohn.js#ZUSCHLAG_DEF), via `peindre` — mêmes
+//  poisons, cris et clefs. Ne double pas F83 : SANS_DEFAUT et ⑧ restent seuls
+//  juges du défaut ; cette clause ne mesure que la profondeur par règle.
+// ============================================================
+describe("AUDIT · lohn/ZuschlagRegelZusatz — ses exports nommés, peints règle par règle", () => {
+  it("chaque composant exporté, sur chaque règle Zuschlag du monde et par défaut", { timeout: 60000 }, async () => {
+    const { ZUSCHLAG_DEF } = await import("../lib/lohn.js");
+    const mod = await import("../modules/lohn/components/ZuschlagRegelZusatz.jsx");
+    const composants = Object.entries(mod).filter(([n, f]) => /^[A-Z]/.test(n) && typeof f === "function");
+    expect(composants.map(([n]) => n), "ses trois composants au moins").toEqual(
+      expect.arrayContaining(["UezHinweis", "UezSchwelle", "ZuschlagEinheitWahl"]));
+    const jeux = [["monde", ((SD.zuschlaege || ZUSCHLAG_DEF).regeln) || []], ["ZUSCHLAG_DEF", ZUSCHLAG_DEF.regeln || []]];
+    expect(jeux[0][1].length, "le monde porte ses règles Zuschlag").toBeGreaterThan(0);
+    expect(jeux[1][1].length, "les règles par défaut existent").toBeGreaterThan(0);
+    const gift = [], cris = [], doublons = [], tombes = [];
+    let peints = 0;
+    for (const [jeu, regeln] of jeux) {
+      for (let i = 0; i < regeln.length; i++) {
+        let cetteRegle = 0;
+        for (const [n, C] of composants) {
+          const ou = n + " · " + jeu + "#" + i;
+          const b = await peindre(C, { r: regeln[i], regeln, i, sd: SD, drole: "lohn",
+            setStammdaten: rien, onEinheit: rien, onReferenz: rien, journal: null });
+          if (b.err) { tombes.push(ou + " — " + String((b.err && b.err.message) || b.err)); continue; }
+          if (b.html) cetteRegle++;
+          if (b.gift.length) gift.push(ou + " : " + b.gift.join(", ") + " — « " + b.extrait + " »");
+          if (b.cris.length) cris.push(ou + " : " + b.cris.join(" | "));
+          if (b.doublons.length) doublons.push(ou + " : " + b.doublons.join(", "));
+        }
+        if (cetteRegle) peints++;
+      }
+    }
+    expect(tombes, "chute(s) au rendu : " + tombes.join(" | ")).toEqual([]);
+    expect(gift, "poison(s) : " + gift.join(" | ")).toEqual([]);
+    expect(cris, "cri(s) de React : " + cris.join(" | ")).toEqual([]);
+    expect(doublons, "clef(s) dupliquée(s) : " + doublons.join(" | ")).toEqual([]);
+    expect(peints, "la toile n'est pas blanche : au moins un rendu par règle")
+      .toBe(jeux[0][1].length + jeux[1][1].length);
+  });
+});
