@@ -400,5 +400,11 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
     expect(G.protokoll.some((p) => p.rpc === "material_rueckgabe_einreichen" && p.status === 200), "die enge Tür von K1-MATERIAL-FIX-2").toBe(true);
     const r = (await server()).rueckgaben.find((x) => x.id === neu.id);
     expect(r && r.status).toBe("pruefung");
+    // jede andere MA-Schreibung des Schlüssels (sie liest ihn « en part ») : der heutige Eigen-Weg, nie die Zeilen-Tür
+    const sicht = await B.S.sGet(KEY, null);
+    try { await B.S.sSet(KEY, { ...sicht, audit: [...(sicht.audit || []), { id: "a-berta-u4", aktion: "notiz", wer: "Berta Muster", maId: "ma-berta", ts: vor(0) }] }); }
+    catch { /* das Urteil des heutigen Wegs (Eigen-Weg / trg_15) zählt hier nicht — nur, welcher Weg gefahren wird */ }
+    await ruhe();
+    expect(tuerRufe(), "keine Zeilen-Tür für die Teilsicht").toEqual([]);
   }, 240000);
 });
