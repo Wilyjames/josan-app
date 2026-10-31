@@ -2334,6 +2334,18 @@ export const AUFRUFER = {
   // ⑭ LE STATUT D'UNE AUFGABE. Le geste la nomme tantôt par son id, tantôt
   //    par son TITRE, comme la carte de l'écran l'affiche. La porte veut l'id
   //    (koordination/repository.js:391, « Aufgabe nicht gefunden »).
+  // 31.10.2026 · K1-M16-BAU — L'EMBAUCHE A UNE PORTE. `stammdaten.neuerMitarbeiterMitSpur`
+  //    est exportée par src/modules/verwaltung/mitarbeiterAnlegen.js (la même fiche que « + Mitarbeiter »,
+  //    sous une clef FIXE si le geste la nomme). Le geste nomme l'homme par `maId` (ou `id`) ; ses
+  //    autres champs sont ceux que l'écran pose un à un. La session n'entre PAS dans la fiche : elle
+  //    ne sert qu'à la garde (`stammGruppeDarf("mitarbeiter")`, celle du bouton).
+  "stammdaten.neuerMitarbeiterMitSpur": async (eingabe) => {
+    const { maId, id, ...felder } = eingabe || {};
+    const kennung = id || maId || null;
+    if (!felder.name) return { unspielbar: "Einstellung : le geste ne nomme pas la personne" };
+    return { args: [{ ...(kennung ? { id: kennung } : {}), ...felder }], objekt: { id: kennung, name: felder.name } };
+  },
+
   "koordinationRepository.todoStatus": async (eingabe, ctx) => {
     const { todos = [] } = await koordinationRepository.uebersicht({ drole: ctx.akteur.drole });
     const titre = eingabe.aufgabe || eingabe.titel || null;

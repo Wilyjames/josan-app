@@ -86,12 +86,16 @@ export const baustelleVon = (key) => {
     || b.anr === k) || null;
 };
 export const baustelleName = (key) => (baustelleVon(key) || {}).name || key;
+/** 31.10.2026 · K1-M16-BAU — les hommes que la fenêtre EMBAUCHE (`woche3.einstellung.mitarbeiter`,
+ *  M16) : hors des quinze du J0, donc hors de `mitarbeiter` et de tout ce que le sol bâtit, mais un
+ *  nom et un compte du monde. Leur fiche, c'est le geste d'embauche qui la pose dans le monde joué. */
+export const EINGESTELLT = Object.freeze([(DATENSATZ.woche3 && DATENSATZ.woche3.einstellung || {}).mitarbeiter].filter(Boolean));
 export const maVon = (id) => {
   const k = String(id || "").trim();
   const K = k.toLowerCase();
-  return DATENSATZ.mitarbeiter.find((m) =>
-    m.id === k || m.id === K || m.name === k || m.testRolle === k
-    || String(m.testRolle).toLowerCase() === K) || null;
+  const passt = (m) => m.id === k || m.id === K || m.name === k || m.testRolle === k
+    || String(m.testRolle).toLowerCase() === K;
+  return DATENSATZ.mitarbeiter.find(passt) || EINGESTELLT.find(passt) || null;
 };
 /** Le taux effectif d'un homme sur une fonction — la lecture du DATENSATZ, pas du moteur. */
 export const satzVon = (maId, funktion) => {
