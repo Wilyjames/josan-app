@@ -50,6 +50,9 @@ vi.mock("../../../lib/storage.js", () => ({
   // magasin doit donc offrir ce verrou-là aussi, sinon l'E/S simulée casse un
   // geste qui, lui, est réel.
   sSeriell: async (_k, fn) => fn(),
+  // 31.10.2026 (FEHLER 130) : lib/verlauf.js meldet beim Import die eventlog-Tür am KERN an
+  // (U1 c52, zeilenTuerSetzen). Ohne sie im Mock fällt die Datei beim Import (« no tests »).
+  zeilenTuerSetzen: () => {},
 }));
 
 const { abschlussRepository } = await import("../repository.js");

@@ -21,7 +21,11 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../b
 
 const MIGRATION = "20261029180600_r35_ma_nur_eigene_zeilen.sql";
 // Ohne den Fix : auch der Nachzug (180100) fehlt, er baut auf 180000.
-const NACH_R35 = [MIGRATION, "20261029180700_r35_ma_fahrgemeinschaft_nachzug.sql"];
+// 31.10.2026 (FEHLER 122) : auch C15 E20 (160300) fehlt ohne den Fix — ihr app_state_lesbar ist
+// « die Fassung 20261029180700, mit EINEM neuen ersten Zweig » (Kopf der Migration) und ruft das
+// r35-Urteil ; ohne r35 spielte sie die r35-Lesung halb zurück (app_state_eigen_spec_von fehlt).
+// E20 GRÜN : R15 #43 6542418657. In der Welt mit dem Fix (①, ③, E1–E9) bleibt sie gespielt.
+const NACH_R35 = [MIGRATION, "20261029180700_r35_ma_fahrgemeinschaft_nachzug.sql", "20261031160300_c15_e20_finanzen_rentabilitaet.sql"];
 const MA1 = "00000000-0000-4000-8000-0000035a0001";
 const MASTER = "00000000-0000-4000-8000-0000035a0002";
 // Fremde Namen — und Carlas Kontaktdaten : in stammdaten zeigt der alte Stand die
