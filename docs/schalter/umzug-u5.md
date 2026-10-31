@@ -84,9 +84,9 @@ Mit der Tür je Zeile kollidieren nur noch Schreibungen auf dieselbe Zeile. Das 
 | R-V2 auch beim Wiederherstellen eines Dokuments | verwaltung | `dokumentWiederherstellen` | Client bei EIN: „Der Dokumenttyp dieses Dokuments ist nicht aktiv …“, dahinter (c) | Client-Meldung, nichts geschrieben |
 | R-V2 Typ in den Papierkorb nur ohne lebende Träger | verwaltung | `dokumentTypLoeschen` | (c): ein lebendes Dokument braucht einen aktiven Typ | „D5-Regel R-V2“ |
 | R-V3 Typ endgültig löschen nur ohne Dokument | verwaltung | `dokumentTypEndgueltigLoeschen` | (c): jedes Dokument braucht einen Typ in Liste oder Papierkorb | „D5-Regel R-V3“ |
-| Urlaubskonto (Buchung, Storno, Übertrag) | verwaltung | `urlaubKonto[<ma>]` | (b) Die Konto-Zeile ist der Wächter | Benannte Kollision `urlaubKonto/<ma>` |
-| PSA-Bestand (Bestellung, Storno) | verwaltung | `psaArtikel[<id>].bestand` | (b) Die Artikel-Zeile ist der Wächter | Benannte Kollision `psaArtikel/<id>` |
-| Standard- und Dubletten-Pflege der Typen (einmalig) | verwaltung | `dokumentTypenStandardVersion` / `…DublettenVersion` | (b) Die Versions-Zeile ist der Wächter | Benannte Kollision |
+| Urlaubskonto (Buchung, Storno, Übertrag) | verwaltung | `urlaubKonto[<ma>]` | (b) Die Konto-Zeile ist der Wächter. Gleiches Ergebnis heißt dort dieselbe Buchung, also ist die Idempotenz korrekt | Benannte Kollision `urlaubKonto/<ma>` |
+| PSA-Bestand (Bestellung, Storno) | verwaltung | `psaArtikel[<id>].bestand` | (b) Die Artikel-Zeile ist der Wächter. **Offen (KERN v2d ③):** Bei gleichem Ergebnis zweier Gesten (z. B. je 1 Stück vom selben Bestand) gilt die zweite als erledigt, ein Abgang geht verloren. Gemeldet; Bank `KERN_ROT.v2d_idempotenz_zaehler` (it.fails) | Bei verschiedenem Ergebnis: benannte Kollision |
+| Standard- und Dubletten-Pflege der Typen (einmalig) | verwaltung | `dokumentTypenStandardVersion` / `…DublettenVersion` | (c) R-V1: Beide Läufe legen dieselben Namen an. Die Versions-Zeile allein schützt seit KERN v2d (Idempotenz) nicht mehr, denn beide setzen denselben Wert | „D5-Regel R-V1“ |
 | Wiederherstellen aus einem Papierkorb („bereits wiederhergestellt“) | verwaltung | Papierkorb-Eintrag | (b) Der Papierkorb-Eintrag wird mit `alt` entfernt | Benannte Kollision |
 | Austritt und Wiedereintritt, Bearbeiten derselben Fiche | stammdaten | `mitarbeiter[<id>]` + `austritte[<id>]` | (b) Die Fiche-Zeile ist der Wächter | Bank (b) je Domäne |
 | Fiche-Kennung beim Anlegen schon vergeben | stammdaten | `mitarbeiterAnlegen` | (b) Geburt mit `alt` = null | Benannte Kollision |

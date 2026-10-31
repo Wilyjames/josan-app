@@ -14,8 +14,8 @@
 //  fuhrpark, dispoprofile (die Spiegel-Domäne). AUS : alles wie heute.
 //
 //  ANMELDUNG (d5Anmelden, beim Laden dieses Moduls ; main.jsx lädt es) : wie
-//  zeilenDomaeneAnmelden des KERN v2 (schreiben mit Entfernen-Ankündigung,
-//  nachsenden in Zeilen), dazu die Meldung der D5-Regeln (d5RegelFehler) und
+//  zeilenDomaeneAnmelden des KERN v2d/v2e (schreiben mit Entfernen-Ankündigung
+//  und Prüf-Zeilen `pruefen`, nachsenden in Zeilen samt Ankündigung/Prüfung), dazu die Meldung der D5-Regeln (d5RegelFehler) und
 //  — doppelt zur Eigen-Wache des KERN (storage.js zeileEigen) — :
 //  ein Schlüssel, den DIESES Konto « en part » gelesen hat (Eigen-Weg,
 //  lib/kvEigen.js — das Mitarbeiter-Konto), bleibt beim Eigen-Weg. Die Tür
@@ -120,15 +120,15 @@ export function d5Anmelden() {
     const spec = { domaene: s.domaene, teile: s.teile };
     zeilenTuerSetzen({
       domaene: s.domaene,
-      passt: (key) => !String(key || "").startsWith("demo:") && s.re.test(String(key || "")) && !alsTeilGelesen(key),
+      passt: (key) => !/^demo:/.test(String(key || "")) && s.re.test(String(key || "")) && !alsTeilGelesen(key),   // regex wie der KERN v2d (echtzeit-karte)
       an: () => !DEMO && istTeamModus() && d5SchreibZeile(s.domaene),
-      schreiben: (key, wert, basis, ent) => zeileSchreiben(key, wert, basis, spec, ent).catch((e) => { throw d5RegelFehler(e); }),
+      schreiben: (key, wert, basis, ent, pruefen) => zeileSchreiben(key, wert, basis, spec, ent, pruefen).catch((e) => { throw d5RegelFehler(e); }),
       // wie zeilenDomaeneAnmelden (KERN v2, D5 e) : die Warteschlange geht in Zeilen nach, ab der Basis vor der Unterbrechung
       nachsenden: (key, json, eintrag) => {
         if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
         let wert, basis;
         try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
-        return zeileSchreiben(key, wert, basis, spec, null).catch((e) => { throw d5RegelFehler(e); });
+        return zeileSchreiben(key, wert, basis, spec, eintrag.entfernen || null, eintrag.zeilePruefen || null).catch((e) => { throw d5RegelFehler(e); });
       },
     });
   }

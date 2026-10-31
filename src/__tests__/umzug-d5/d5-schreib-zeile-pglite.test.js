@@ -24,7 +24,6 @@ import { WERTE } from "./_werte.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
-const kopie = (x) => JSON.parse(JSON.stringify(x));
 const gleich = async (key, teil, id, neu) =>
   (await roh("select public.d5_schreib_zeile_gleich($1, $2, $3, $4) as g", [key, teil, id, neu === undefined ? null : JSON.stringify(neu)]))[0].g;
 
@@ -34,12 +33,12 @@ const DOM = [
     hol: (w, id) => w.mitarbeiter.find((m) => m.id === id), setz: (w, id, e) => { w.mitarbeiter = w.mitarbeiter.map((m) => (m.id === id ? e : m)); },
     aend: (e, s) => ({ ...e, tel: "0170 " + s }) },
   { key: "state:verwaltung", d: "verwaltung", teil: "urlaubKonto", ids: ["ma-1", "ma-2"],
-    hol: (w, id) => w.urlaubKonto[id], setz: (w, id, e) => { w.urlaubKonto[id] = e; }, aend: (e, s) => ({ ...e, genommen: s.length }) },
+    hol: (w, id) => w.urlaubKonto[id], setz: (w, id, e) => { w.urlaubKonto = { ...w.urlaubKonto, [id]: e }; }, aend: (e, s) => ({ ...e, genommen: { A: 5, B: 7 }[s] ?? 9 }) },   // verschiedene Ergebnisse : gleiche wären idempotent (KERN v2d ③)
   { key: "state:verwaltung", d: "verwaltung", teil: "maDokumente", ids: ["d-1", "d-2"],
     hol: (w, id) => w.maDokumente.find((x) => x.id === id), setz: (w, id, e) => { w.maDokumente = w.maDokumente.map((x) => (x.id === id ? e : x)); },
     aend: (e, s) => ({ ...e, ablaufAm: s === "A" ? "2030-01-01" : "2031-01-01" }) },
   { key: "state:personalakte", d: "personalakte", teil: "dokumente", ids: ["d-1", "d-2"],
-    hol: (w, id) => w.dokumente[id], setz: (w, id, e) => { w.dokumente[id] = e; }, aend: (e, s) => ({ ...e, notiz: s }) },
+    hol: (w, id) => w.dokumente[id], setz: (w, id, e) => { w.dokumente = { ...w.dokumente, [id]: e }; }, aend: (e, s) => ({ ...e, notiz: s }) },
   { key: "state:qualis", d: "qualis", teil: "", ids: ["q-1", "q-2"],
     hol: (w, id) => w.find((x) => x.id === id), setz: (w, id, e) => { w.splice(w.findIndex((x) => x.id === id), 1, e); },
     aend: (e, s) => ({ ...e, ablauf: s === "A" ? "2030-01-01" : "2031-01-01" }) },
@@ -52,7 +51,9 @@ const DOM = [
   { key: "state:dispoprofiles", d: "dispoprofile", teil: "", ids: ["a@d5.test", "b@d5.test"],
     hol: (w, id) => w[id], setz: (w, id, e) => { w[id] = e; }, aend: (e, s) => ({ ...e, name: "Profil " + s }) },
 ];
-const mit = (x, w, id, s) => { const n = kopie(w); x.setz(n, id, x.aend(x.hol(w, id), s)); return n; };
+// Wie die Setter der Anwendung : die neue Fassung TEILT die unveränderten Knoten mit dem gelesenen Wert
+// (KERN v2c ⑤ : die Erzeugungsbasis wird an der Herkunft der Knoten erkannt ; eine tiefe Kopie wäre « unbekannt » → ganzer Wert).
+const mit = (x, w, id, s) => { const n = Array.isArray(w) ? [...w] : { ...w }; x.setz(n, id, x.aend(x.hol(w, id), s)); return n; };
 
 let S; let start;
 beforeAll(async () => { ({ S, start } = await buehne({ werte: WERTE })); }, 300000);
@@ -147,11 +148,11 @@ describe.each(DOM)("D5 · $key · $teil — KERN-Nachtrag", (x) => {
   it("(e) Entfernen über die Tür : A entfernt Entität 2, B ändert Entität 1 → beide bleiben, 0 Kollision, kein Blob", async () => {
     const r = await start(x.key, x.d, true, WERTE[x.key]);
     await bSchreibt(x.key, mit(x, WERTE[x.key], e1, "B"));
-    const ohne = kopie(r);
-    if (Array.isArray(ohne)) ohne.splice(ohne.findIndex((y) => y.id === e2), 1);
-    else if (x.teil === "") delete ohne[e2];
-    else if (Array.isArray(ohne[x.teil])) ohne[x.teil] = ohne[x.teil].filter((y) => y.id !== e2);
-    else delete ohne[x.teil][e2];
+    let ohne;   // strukturteilend, wie die Setter der Anwendung
+    if (Array.isArray(r)) ohne = r.filter((y) => y.id !== e2);
+    else if (x.teil === "") { ohne = { ...r }; delete ohne[e2]; }
+    else if (Array.isArray(r[x.teil])) ohne = { ...r, [x.teil]: r[x.teil].filter((y) => y.id !== e2) };
+    else { const t = { ...r[x.teil] }; delete t[e2]; ohne = { ...r, [x.teil]: t }; }
     // die echte Geste « Fahrzeug löschen » nimmt die Kinder mit (fuhrpark/repository.js:921 ; Regel R-F2)
     if (x.key === "state:fuhrpark" && x.teil === "fahrzeuge") ohne.versicherungen = ohne.versicherungen.filter((y) => y.fahrzeugId !== e2);
     G.protokoll.length = 0;
