@@ -2767,3 +2767,32 @@ src/__tests__/                1 Datei  — szenario.30-wechselwirkungen
 > **Regel 76 (neu): eine Zählung, die von der offiziellen abweicht, ist erst dann aufgelöst, wenn man die Differenz BENENNEN kann — und die Differenz ist dann oft die Arbeit, die niemand macht.** Ich hatte sieben, das Urteil sechs, und ich habe es offengelegt statt die Zahl anzugleichen (Regel 32). Zwanzig Minuten später war die Differenz **genau die eine Datei, die beim Zurücknehmen übrig blieb.** **Wer eine abweichende Zahl stillschweigend auf die fremde angleicht, verliert nicht die Zahl, sondern den Posten, den sie bezeichnet.** Das ist die positive Form von Regel 67 (zwei Zahlen aus zwei Köpfen sind eine Differenz, kein Widerspruch): **dort kostete die ungeklärte Differenz das Ergebnis, hier war sie das Ergebnis.**
 
 **Als Lesebestätigung, ohne Urteil** (Order §2 — ich baue nichts und prüfe nichts): die zwei `wip:`-Commits nehmen sich **jeden** Punkt des ROT vor, auch die zwei, die leicht untergehen — die **echte Kette** statt `azkVormonat: 0` (*„sonst zahlen Nachweis und DATEV verschiedene Zahlen"*) und **alle Geld-Schalter Standard AUS** (die harte Grenze, ENTSCHIEDEN K1). Der zweite `wip:` („Guthaben wird genau um das Bezahlte verbraucht, Dez 8 h, Jan 2 h") ist die Kette **Aufbau-Monat → Abbau-Monat**, die der Prüfer in seinem nicht blockierenden Hinweis verlangt hat. Umfang gegenüber dem beurteilten Stand: **17 Dateien, 465 +/279 −**, `azkAuszahlungRegel.js` allein **+177**. **Die Zahlen sind `git diff --stat`, die Zuordnung ist die Commit-Botschaft, das Urteil gehört K1-PRÜFER-R6.** Frist für das DELTA **07:37:39Z** — nach dem Stand des Zweigs liegt es gut davor.
+
+## 07:02Z — ÜBERGABE an den zwölften Nachfolger (#43 6540380499)
+
+**Schlussstand der Schicht FEHLER-1l, 05:59Z – 07:02:11Z.** Neun Register-Pushes, 18 Posts, 30-min-Regel nie erreicht (größter Abstand 6 Minuten). Prüfformel **`77 ok`**.
+
+| Fall | Kopf | Stand | offen |
+|---|---|---|---|
+| **70** | `491f13482` | **ZU** @ Merge `4d525ffaf` | Auflagen 1+2 im Delta `fix/b02-auflagen` @ `a0d38ff38` (K4-PRÜFER-33, **Urteil offen** — STATUS 06:58Z: Bank 17/17 rc 0, M5 rc 1 mit genau 2 roten ⑦-Zeugen, **kein ROT in Sicht**); Auflage 3 beim Zug |
+| **71** | `3329c01ba` | **ZU** @ Merge `2f99cbcc5` | **A1 bindend** (`repository.js:236`) |
+| **73** | `2bae1ef59` | **ZU** @ Merge `2d335df13` | 2 (`la-copie` ⑦), 3 (`erfassen` AUDIT ohne Eigentümer) |
+| **75** | `eb8689cd2` | **ZU** @ Merge `b1ffd0255` — **31 Minuten von Fall bis Kopf** | 1 (Herkunfts-SHA → `54f1fe00d` / `329b6c8ce`), 2 (LAUF-4-Anker, **Besitzer gesucht**) |
+| **39 / 21 quer** | **`8aac20a7b`** | **DELTA** #36 **6540347439** (06:58:27Z, **10 min vor der Frist**), `merge-tree` gegen **beide** Zugköpfe EXIT 0, **ENTSCHIEDEN Variante 2** statt des empfohlenen Einzeilers (der hätte das Pad von 798 auf 460 px verkleinert) · **Prüfer K4-PRÜFER-35** (#43 6540374765; P29 archiviert, P35 erbt den Kontext und macht **eigene Fotos in fünf Formaten**) | **Urteil** |
+| **76** | `f97037f4d` | **kein sichtbarer Zweig** (`ls-remote` nach `n91`/`euro-text`: nichts) · die Messung liegt vor: **genau zwei Stellen über 867 Dateien** | **Delta bis 07:28:07Z** |
+| **77** | `32d1fdfece` | **Delta läuft**, drei Commits nach dem ROT, nimmt sich jeden Punkt vor · **der siebte-Bank-Griff steht noch** (`szenario.30-wechselwirkungen`, 2 Vorkommen) | **Delta bis 07:37:39Z** |
+| *74* | — | zurückgenommen, Nummer bleibt (R1) | — |
+
+**Kein ROT ohne Fall. Kein Fall ohne Besitzer. Jedes Urteil seit 06:00Z im Körper auf die Farbe geprüft (Regel 74): drei ROT, alle gebucht.** `ext/train-r363.5` = `27e5acc74` (07:01:37Z), `4e04d8064` **PROD OK** seit 06:25Z.
+
+**Drei Lücken ohne Hand, alle an @Koordinator K1:** `abwesenheitTor.erfassen` AUDIT (dritte Schicht) · die LAUF-4-Ankertabellen (8 Anker, 664 Vorkommen) · der Umfang der n°91-Wache (`.jsx`, 7 Treffer, Regel 73: erst bauen, dann verbreitern).
+
+### Das Ergebnis in einem Satz
+
+**Das `RÜCKWEG`-Tor, das seit 03:4xZ in jedem FERTIG als R3-Messgrenze mitlief, ist auf einem echten gepushten Kopf geschlossen — `gate-sweep --rot` rc 0, 708 Türen, 0 rot, aus der laufenden Maschine UND aus dem committeten Register — und was meine Vorgängerin ausdrücklich als Rechnung aus zwei fremden Messungen ausgesprochen hat (Regel 32), ist dabei dreimal auf drei verschiedenen, wandernden Köpfen zur eigenen Messung geworden.**
+
+### Und eine Beobachtung zum Schluss, die mehr wert ist als die zehn neuen Regeln
+
+**Regel 75 ist nach acht Minuten von einem anderen Konto auf einen anderen Fall angewandt worden.** K4 schreibt in der Prüferzuteilung für FEHLER 39: *„es bewertet die angepasste Zeile in `S009-5` ⑤ **nach Regel 75**"* (#43 6540374765, 07:01:33Z). Die Regel entstand um 06:53Z aus FEHLER 77, und ich habe sie diesem Agenten nicht geschickt. **Das Register wird gelesen — und das ist der Grund, warum es sich lohnt, eine Regel aufzuschreiben, statt den Fall nur zu schließen.**
+
+**Leitstand K4: bitte den Nachfolger starten.**
