@@ -39,10 +39,10 @@
 //     einmal (`repository.js:621`) —, aber die DRITTE Prüfung hatte keinen
 //     Zeugen. ⑦ ist dieser Zeuge.
 //     WARUM DIE KLAUSEL M5 WIRKLICH FÄNGT, und nicht nur das Recht nachsagt :
-//     die `torWache` liest den AKTEUR DER SITZUNG (`torwache.js:72`,
+//     die `torWache` liest den AKTEUR DER SITZUNG (`torwache.js:67`,
 //     `verlaufAkteur()`), nicht das durchgegebene `drole` — und ausserhalb
-//     einer Sitzung SCHWEIGT sie (`if (!drole) return null`). In dieser Bank
-//     ist kein Sitzungs-Akteur gesetzt. Fällt also die Prüfung an der Tür
+//     einer Sitzung SCHWEIGT sie (`if (!drole) return null`, `:69`). In dieser
+//     Bank ist kein Sitzungs-Akteur gesetzt. Fällt also die Prüfung an der Tür
 //     weg, kommt die fremde Rolle DURCH die Tür ; erst der Einzel-Rückweg
 //     weist dann jeden Mann einzeln ab, und das ändert die FORM der Antwort :
 //     aus einem REFUS der Tür wird eine Liste `uebersprungen`. Genau diese
@@ -59,6 +59,27 @@
 //     still verworfen (`if (gesehen.has(id)) continue;`) : weder
 //     zurückgenommen noch genannt. Für Geld harmlos, aber es verfehlte das
 //     Versprechen der Tür. Vor dem Nachzug ROT.
+//
+//  ------------------------------------------------------------
+//  31.10.2026 · ZWEITER AUFLAGEN-NACHZUG (Urteil K4-PRÜFER-33, #43 6540443067
+//  — GRÜN mit drei Auflagen auf `fix/b02-auflagen` @ `a0d38ff38`).
+//
+//   ⑩ AUFLAGE 1 — DER SCHALTER HATTE KEINEN WÄCHTER. `sammelRuecknahmeAn`
+//     trägt dieselbe Überstimmung wie die Tür aus FEHLER 71
+//     (`typeof schalter === "boolean"`, K4-PRÜFER-31 A1, #43 6540049690) :
+//     ein Aufrufer kann den Schalter ERSETZEN statt ihn zu lesen. ⑥ prüft
+//     nur den NAMEN des Schalters ; keine Klausel nagelte fest, dass der
+//     Parameter der BANK gehört. Heute ohne Wirkung — die Tür hat NULL
+//     Aufrufer —, und genau darum war es eine Auflage und kein ROT ; mit dem
+//     ersten Schirm wäre es eines. ⑩ ist dieser Wächter ; der Satz an der
+//     Quelle steht in `sammelfreigabe.js` bei `sammelRuecknahmeAn`.
+//
+//   ⑧ BLEIBT, MIT SEINEM ZUSCHNITT IM NAMEN (Auflage 2). Der Prüfer hat mit
+//     einer Sonde belegt, was die Klausel NICHT sieht : ein benannter Import
+//     der rohen Tür in `scripts/` bleibt GRÜN, weil `quellen()` auf
+//     `join(WURZEL, "src")` läuft. Der Zuschnitt steht jetzt im Namen beider
+//     Klauseln und über `ERLAUBT` — dort auch, warum er nicht ausgeweitet
+//     wurde, mit der Messung dazu (Auflage 3 ebenso : unten bei ⑧).
 // ============================================================
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -361,10 +382,21 @@ describe("⑦ Das Recht AN DER SAMMEL-TÜR — der Zeuge für die dritte Prüfun
 //  das, was ENTSCHIEDEN 3 vermeiden will : einen ZWEITEN Aufrufer ausserhalb
 //  der Schlange.
 //
-//  WAS HIER ROT WIRD : eine vierte Datei, die die rohe Tür nennt oder
-//  importiert. Das ist kein Verbot, sondern eine Weiche — wer sie wirklich
-//  braucht, trägt sie unten mit Grund ein und sagt damit, dass er das Rennen
-//  auf `state:lohnfreigabe` bedacht hat.
+//  WAS HIER ROT WIRD : eine vierte Datei UNTER `src/`, die die rohe Tür nennt
+//  oder importiert. Das ist kein Verbot, sondern eine Weiche — wer sie
+//  wirklich braucht, trägt sie unten mit Grund ein und sagt damit, dass er das
+//  Rennen auf `state:lohnfreigabe` bedacht hat.
+//
+//  31.10.2026 · AUFLAGE 3 (K4-PRÜFER-33, #43 6540443067) — WAS DIESER WÄCHTER
+//  NICHT FÄNGT. Er ist TEXTLICH : er fängt NAMEN, keine BERECHNETEN Zugriffe.
+//  Die Sonde des Prüfers —
+//  `const mod = await import("./repository.js"); return mod[TEIL_A + TEIL_B](arg)`
+//  — buchstabiert den Namen nie und bleibt GRÜN, 17/17. Das ist die Grenze
+//  jedes textlichen Wächters und eine gesuchte Umgehung, kein Baufehler ; aber
+//  wer ⑧ liest, soll ihm nicht mehr zutrauen, als er kann. Was er SEHR WOHL
+//  fängt, ebenfalls mit Sonden belegt : den zweiten benannten Import, die
+//  Umbenennung beim Import (`… as x`, der `as`-Split in `importe()`) und den
+//  Re-Export (`export { … } from`, über ⑧b).
 // ============================================================
 const ROH_TUER = "freigabeZuruecknehmenRoh";
 const WURZEL = cwd();
@@ -391,7 +423,34 @@ function importe(text) {
   return raus;
 }
 
-/** Wer die rohe Tür nennen darf, und WARUM. Jede Zeile ist eine Entscheidung. */
+/** DER ZUSCHNITT DIESES WÄCHTERS IST `src/` — NICHT DAS REPO (Auflage 2,
+ *  K4-PRÜFER-33, #43 6540443067). `quellen()` läuft auf `join(WURZEL, "src")`,
+ *  also sind die ~1962 weiteren `.js/.jsx/.mjs/.cjs` der Wurzel (`scripts/`,
+ *  `supabase/`, `desktop/`, `docs/`) NICHT gemessen. Der Prüfer hat es mit
+ *  einer Sonde belegt : ein benannter Import der rohen Tür in
+ *  `scripts/p33/sonde-ausserhalb.mjs` liess die Bank 17/17 GRÜN. Wer die
+ *  Liste unten liest, liest also « genau EIN Importeur UNTER `src/` », nicht
+ *  « repo-weit ».
+ *
+ *  ENTSCHIEDEN (Inhaber-Regel #43 6538721800) : der Zuschnitt wird
+ *  GESCHRIEBEN, nicht ausgeweitet — und zwar nachgemessen, nicht geglaubt.
+ *  Dieselben Regeln über die WURZEL statt über `src/` (ohne `node_modules`,
+ *  `.git`, `dist`) : 7094 Dateien statt 5132, und die Menge, die die rohe Tür
+ *  nennt, ist DIESELBE — genau die drei unten. Ausweiten würde heute also
+ *  keine Zeile anders beurteilen. Es würde aber etwas anderes tun : es hängte
+ *  die Bank von FEHLER 70 an den GANZEN Baum, und dieser Baum trägt KOPIEN
+ *  VON `src/`. `vite.config.js` schliesst dafür `_staging-prod-mirror-*`,
+ *  `.codex_*`, `.claude/` (dort liegen die Worktrees) und auf jeder Ebene
+ *  `.{idea,git,cache,output,temp}/` aus — ein eigener Lauf mit nur den drei
+ *  Ausnahmen sieht sie. Eine solche Kopie neben dem Baum trägt
+ *  `src/modules/lohn/repository.js` ein zweites Mal, und ⑧b würde ROT für
+ *  etwas, das kein zweiter Aufrufer ist. Dazu +1962 Dateien je Klausel
+ *  (gemessen : Lauf 36 → 80 ms, Lesen 303 → 467 ms). Diese Klausel bewacht die
+ *  EINE Karte `state:lohnfreigabe`, nicht den Baum ; ihr Zuschnitt bleibt
+ *  `src/` und steht jetzt im Namen. Wer ihn später ausweitet, hat die Messung
+ *  hier und braucht die Ausnahmeliste von `vite.config.js` dazu.
+ *
+ *  Wer die rohe Tür nennen darf, und WARUM. Jede Zeile ist eine Entscheidung. */
 const ERLAUBT = Object.freeze({
   "src/modules/lohn/repository.js":
     "die Definition selbst",
@@ -401,15 +460,15 @@ const ERLAUBT = Object.freeze({
     "dieser Wächter",
 });
 
-describe("⑧ `freigabeZuruecknehmenRoh` — genau EIN Importeur (Auflage 2)", () => {
-  it("nur `sammelfreigabe.js` importiert die rohe Tür", () => {
+describe("⑧ `freigabeZuruecknehmenRoh` — genau EIN Importeur UNTER `src/` (Auflage 2)", () => {
+  it("nur `sammelfreigabe.js` importiert die rohe Tür — gemessen unter `src/`, nicht repo-weit", () => {
     const importeure = quellen().filter((f) => importe(readFileSync(join(WURZEL, f), "utf8"))
       .some((i) => i.namen.includes(ROH_TUER)));
     expect(importeure.sort(), "ein zweiter Importeur wäre ein unserialisiertes Lese-Schreib-Paar auf state:lohnfreigabe")
       .toEqual(["src/modules/lohn/sammelfreigabe.js"]);
   });
 
-  it("und niemand sonst NENNT sie — auch nicht per dynamischem `import()`", () => {
+  it("und niemand sonst UNTER `src/` NENNT sie — auch nicht per dynamischem `import()`", () => {
     const nennen = quellen().filter((f) => readFileSync(join(WURZEL, f), "utf8").includes(ROH_TUER));
     expect(nennen.sort(), "wer sie braucht, trägt sich in ERLAUBT ein — mit Grund")
       .toEqual(Object.keys(ERLAUBT).sort());
@@ -461,5 +520,77 @@ describe("⑨ Doppelt übergeben — er wird GENANNT, nicht still verworfen", ()
     expect(r.zurueckgenommen).toHaveLength(1);
     expect(r.uebersprungen[0].name, "der zweite Eintrag, mit SEINEM Namen").toBe("B");
     expect(r.uebersprungen[0].monat, "und seinem Monat").toBe(MONAT);
+  });
+});
+
+// ============================================================
+//  ⑩ AUFLAGE 1 — DER SCHALTER GEHÖRT DER BANK.
+//
+//  `sammelRuecknahmeAn` (`sammelfreigabe.js`) trägt eine ÜBERSTIMMUNG :
+//  `if (typeof schalter === "boolean") return schalter;`. Wer `schalter`
+//  mitgibt, LIEST den Schalter nicht mehr, er ERSETZT ihn — die Entscheidung
+//  wäre aus `read_from` (`backendFlag.schalterAn`) und damit aus System-Health
+//  heraus. Gebaut ist die Überstimmung für DIESE BANK, die beide Wege spielen
+//  muss (⑦-Fall 3 fährt `schalter: false`, ⑨ `schalter: true`) ; ein Schirm
+//  lässt sie weg und landet über `schalter = null` auf dem Lesepfad, dessen
+//  jeder Lesefehler AUS heißt.
+//
+//  VERLANGT von K4-PRÜFER-33 (Auflage 1, #43 6540443067 §5) nach
+//  K4-PRÜFER-31 A1 (#43 6540049690). ⑥ prüft nur den NAMEN des Schalters ;
+//  diese Klausel prüft, WER ihn setzen darf. Heute ist die Tür ohne Aufrufer
+//  — darum war es eine Auflage und kein ROT.
+//
+//  ZUSCHNITT, wie bei ⑧ : `src/`, und `__tests__` ist ausgenommen — die
+//  BÄNKE SIND die erlaubten Übergeber. Was ausserhalb `src/` liegt, sieht
+//  diese Klausel so wenig wie ⑧ ; der Grund und die Messung stehen oben bei
+//  `ERLAUBT`. Die DEFINITION fällt nicht auf : sie schreibt `schalter = null`,
+//  nie `schalter:` — und das ist unten mitgemessen, damit die Klausel nicht
+//  leer-grün und nicht dauer-rot sein kann.
+//
+//  DIE TÜR AUS FEHLER 71 trägt dieselbe Überstimmung
+//  (`abwesenheit/repository.js:236` auf `fix/rueckweg-abwesenheit`, A1 selbst).
+//  Das ist ein FREMDER Zweig und wird von hier aus nicht angefasst.
+// ============================================================
+const SAMMEL_TUER = "sammelZuruecknehmen";
+
+/** Die Argument-Listen aller `<name>(…)` einer Datei, je als Text. Klammern
+ *  werden GEZÄHLT, nicht ein festes Fenster genommen : eine Kandidatenliste
+ *  trägt Objekte und Klammern in sich. */
+function argumente(text, name) {
+  const raus = []; const re = new RegExp(`\\b${name}\\s*\\(`, "g");
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const auf = m.index + m[0].length - 1;
+    let tiefe = 0; let i = auf;
+    for (; i < text.length; i += 1) {
+      if (text[i] === "(") tiefe += 1;
+      else if (text[i] === ")") { tiefe -= 1; if (tiefe === 0) break; }
+    }
+    raus.push(text.slice(auf + 1, i));
+  }
+  return raus;
+}
+
+describe("⑩ Der Schalter gehört der BANK — kein Aufrufer unter `src/` übergibt ihn (Auflage 1)", () => {
+  it("keine Datei ausserhalb von `__tests__` übergibt `schalter:` an `sammelZuruecknehmen`", () => {
+    const uebersteuerer = quellen()
+      .filter((f) => !f.split("/").includes("__tests__"))
+      .filter((f) => argumente(readFileSync(join(WURZEL, f), "utf8"), SAMMEL_TUER)
+        .some((a) => /\bschalter\s*:/.test(a)));
+    expect(uebersteuerer.sort(),
+      "ein Schirm, der `schalter` mitgibt, nimmt die Entscheidung aus `read_from` — er lässt ihn weg (K4-PRÜFER-31 A1)")
+      .toEqual([]);
+  });
+
+  it("der Wächter greift wirklich : der Aufruf fällt auf, die Definition nicht", () => {
+    const aufruf = `await lohnSammelRepository.${SAMMEL_TUER}({ monat: MONAT, `
+      + `kandidaten: [{ name: "A", mitarbeiterId: "ma-1" }], grund: GRUND, schalter: true });`;
+    expect(argumente(aufruf, SAMMEL_TUER).some((a) => /\bschalter\s*:/.test(a)),
+      "sonst wäre die Klausel oben leer-grün").toBe(true);
+
+    const definition = `async ${SAMMEL_TUER}({ monat, kandidaten = [], grund, akteur, `
+      + `drole = null, schreibRechte = null, schalter = null }) {`;
+    expect(argumente(definition, SAMMEL_TUER).some((a) => /\bschalter\s*:/.test(a)),
+      "sonst wäre die Klausel oben dauer-rot, an ihrer eigenen Definition").toBe(false);
   });
 });
