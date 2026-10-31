@@ -29,12 +29,21 @@
 //     Zeile ; Namen brechen um statt abgeschnitten zu werden.
 //   ④ DAUMENZIELE ≥ 44 × 44 px (Kopieren, Zwilling, Löschen, Tag planen).
 //   ⑤ DER KOPF IN EINER ZEILE : Menü, Titel, Glocke, Suche, Abmelden.
+//   ⑥ DIE ANSICHT « WOCHE » AM TELEFON (31.10., Auflage von K4-PRÜFER-55,
+//     #43 6542449998) : dort stehen die sieben Tage nebeneinander, eine
+//     Spalte je Bildschirm — und die Uhrzeit war abgeschnitten
+//     (« 05:00-1… », 89 px Text in 84 px bei 390, 89 in 89 bei 430).
+//     Die Kopfzeile der Karte darf jetzt UMBRECHEN : die Uhrzeit behält ihre
+//     ganze Breite, die drei Gesten ⨿ ⟳ × rücken in die zweite Zeile und
+//     bleiben 44 × 44 px. Nichts wird kleiner, nichts verschwindet (R3).
 //
-//  Bank : scripts/r363/wochenplan-schirm-bank.mjs (390, 430, 1440).
+//  Bank : scripts/r363/wochenplan-schirm-bank.mjs (390, 430, 1440 ; T12/T13
+//  messen die Ansicht « Woche » am Telefon).
 // ============================================================
 import { C } from "./tokens.js";
 
 const T = '.wm-scroll[data-ansicht="tag"]';
+const WO = '.wm-scroll[data-ansicht="woche"]';
 
 export const WOCHENPLAN_CSS = `
 /* ---- r363.6 · Wochenplan am Telefon ---- */
@@ -131,6 +140,17 @@ export const WOCHENPLAN_CSS = `
  .wm ${T} .wm-leer .wm-tag-plus{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:${C.slate};font-weight:600}
  .wm ${T} .wm-leer .wm-tag-plus:after{content:attr(title);font-size:var(--fs-sm)}
  .wm ${T} .wm-leer:has(.wm-luecke-t) .wm-tag-plus{width:auto;flex:1 1 auto}
+
+ /* ⑥ die Ansicht « Woche » : die Uhrzeit bleibt ganz.
+    Die Spalte ist einen Bildschirm breit, in der Kopfzeile der Karte stehen
+    aber Kürzel, Uhrzeit, Statuspunkt, Lücken-Zahl UND die drei Daumenziele
+    ⨿ ⟳ × (je 44 px) : für « 05:00-13:00 » blieben 84 px, der Text braucht
+    89. Also darf die Kopfzeile umbrechen — die Uhrzeit behält ihre volle
+    Breite (min-width:max-content statt ellipsis), die Gesten rücken in die
+    zweite Zeile und bleiben 44 × 44 px. Die Karte wächst dabei in der Höhe :
+    am Telefon ist die Zelle ohnehin höhen-offen (height:auto). */
+ .wm ${WO} .wm-linien .wm-k1{flex-wrap:wrap;row-gap:var(--sp-1,4px)}
+ .wm ${WO} .wm-linien .wm-k1 .wm-zeit{min-width:max-content;overflow:visible;text-overflow:clip}
 
  /* ② die Werkzeugleiste : « ＋ Schicht » und « ⋯ », der Rest im Blatt */
  .wm .wm-band-tun:not(.wm-blatt-offen){display:flex;flex-wrap:nowrap;gap:var(--sp-2,8px);width:100%}

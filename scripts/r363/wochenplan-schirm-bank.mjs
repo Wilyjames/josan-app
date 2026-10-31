@@ -38,6 +38,15 @@
 //    T10 planstart   : der Plan (Kopf « KW … ») beginnt erst unterhalb der
 //                      ersten Bildschirmhöhe (der Planer rollt erst über
 //                      Falten und Werkzeuge, bevor er planen kann).
+//    T12 woche-zeit  : in der Ansicht « Woche » (die sieben Tage
+//                      nebeneinander, EIN Tipp entfernt, im Gerät gemerkt)
+//                      ist die Uhrzeit einer Karte abgeschnitten —
+//                      « 05:00-1… », die Beschwerde des Inhabers. Gemessen
+//                      an derselben gefüllten Karte wie T11, nachdem der
+//                      Umschalter auf « Woche » gestellt wurde ;
+//    T13 woche-ziel  : ein Knopf der Karte ist dort kleiner als 44 × 44 px
+//                      (die Daumenziele der Ansicht « Tag » dürfen in
+//                      « Woche » nicht schlechter sein).
 //  Rechner (1440×900) — die Leiste steht wie bisher :
 //    R1 querscroll, R2 knopf (wie T5, in der Werkzeugleiste),
 //    R3 direkt       : die Aktionen der Baustelle sind ohne Menü sichtbar
@@ -130,6 +139,33 @@ function messen(telefon) {
   return r;
 }
 
+/** T12/T13 · Messungen in der Ansicht « Woche » am Telefon (eigene Funktion,
+ *  damit der Standard-Durchgang unverändert bleibt). Gemessen wird nur, was
+ *  im Bild steht : die Uhrzeit jeder sichtbaren Karte und ihre Knöpfe. */
+function messenWoche() {
+  const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+  const vis = (e) => { const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; const s = getComputedStyle(e); return !(s.visibility === "hidden" || s.display === "none" || +s.opacity === 0); };
+  const imBild = (e) => { const q = e.getBoundingClientRect(); return q.bottom > 0 && q.top < H && q.right > 0 && q.left < W; };
+  const txt = (e) => (e.innerText || e.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 30);
+  const name = (e) => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "") + (txt(e) ? ` «${txt(e)}»` : "");
+  const sc = document.querySelector(".wm .wm-scroll");
+  const r = { ansicht: sc ? sc.getAttribute("data-ansicht") : null, zeit: [], ziel: [] };
+  if (r.ansicht !== "woche") { r.zeit.push(`die Ansicht « Woche » steht nicht (data-ansicht=${r.ansicht})`); return r; }
+  const zellen = [...document.querySelectorAll(".wm .wm-card .wm-zeit")].filter(vis).filter(imBild);
+  // Schutz gegen ein stummes Grün : ohne Uhrzeit im Bild ist nichts gemessen.
+  if (!zellen.length) { r.zeit.push("keine Uhrzeit einer Karte im Bild — nichts gemessen"); return r; }
+  for (const z of zellen) {
+    if (z.scrollWidth > z.clientWidth + 1) r.zeit.push(`${name(z)} abgeschnitten (${z.scrollWidth} > ${z.clientWidth})`);
+    else if (/\u2026$/.test((z.innerText || "").trim())) r.zeit.push(`${name(z)} endet auf …`);
+  }
+  for (const b of [...document.querySelectorAll(".wm .wm-card .wm-k1 button")].filter(vis).filter(imBild)) {
+    const q = b.getBoundingClientRect();
+    if (q.width < 43.5 || q.height < 43.5) r.ziel.push(`${name(b)} : ${Math.round(q.width)}×${Math.round(q.height)} px`);
+  }
+  for (const k of Object.keys(r)) if (Array.isArray(r[k])) r[k] = [...new Set(r[k])];
+  return r;
+}
+
 let server = null;
 const stop = () => { if (server && !server.killed) { try { server.kill("SIGTERM"); } catch { /* schon weg */ } } };
 process.on("exit", stop);
@@ -189,6 +225,16 @@ async function tagMitSchichten(page) {
     if (best >= 0 && getComputedStyle(k[best]).display !== "none") { k[best].click(); return best; }
     return -1;
   });
+}
+
+/** Den Umschalter auf « Woche » stellen (Telefon) — ein Tipp, wie beim
+ *  Planer. Gibt false zurück, wenn der Umschalter fehlt oder nicht greift. */
+async function zurWoche(page) {
+  const k = page.locator('[data-anker="wochenplan.ansicht"] button').filter({ hasText: /Woche/ }).first();
+  if (!await k.count() || !await k.isVisible().catch(() => false)) return false;
+  await k.click();
+  await page.waitForTimeout(700);
+  return page.evaluate(() => { const s = document.querySelector(".wm .wm-scroll"); return !!s && s.getAttribute("data-ansicht") === "woche"; });
 }
 
 async function aktionen(page, telefon) {
@@ -252,6 +298,16 @@ async function lauf() {
         : { R1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], R2_knopf: m.knopf, R4_zeit: m.zeit, R5_ueberlapp: m.ueberlapp };
       if (telefon) { b.T8_aktionen = await aktionen(page, true); await zumPlan(page); b.T7_haften = await haften(page); }
       else b.R3_direkt = await aktionen(page, false);
+      if (telefon) {
+        // T12/T13 : dieselbe Karte, nur die Ansicht « Woche » — EIN Tipp entfernt.
+        const ok = await zurWoche(page);
+        let gefuellt = false;
+        if (ok) { await zumPlan(page); gefuellt = await karteFuellen(page); await page.waitForTimeout(250); }
+        const mw = ok ? await page.evaluate(messenWoche) : { zeit: ["der Umschalter « Woche » greift nicht"], ziel: [] };
+        if (ok && !gefuellt) mw.zeit.push("keine Karte zu füllen — nichts gemessen");
+        b.T12_woche_zeit = mw.zeit; b.T13_woche_ziel = mw.ziel;
+        await page.screenshot({ path: path.join(AUS, `plan-${w}-woche.png`) });
+      }
       const n = Object.values(b).reduce((s, l) => s + l.length, 0);
       rot += n;
       console.log(`${n ? "ROT " : "GRÜN"} wochenplan ${w} — ${Object.entries(b).map(([k, l]) => `${k}=${l.length}`).join(" ")}`);
