@@ -117,7 +117,7 @@ const fakeSupabase = {
 vi.mock("../../supabase.js", () => ({ supabase: fakeSupabase, SUPABASE_SPEICHER: null }));
 
 const KARTE_AUS = { verlauf: "dual" };
-const KARTE_EIN = { verlauf: "dual", "schreib_zeile.eventlog": "ein" };
+const KARTE_EIN = { verlauf: "dual", "schreib_zeile.eventlog": "ein", "verlauf:kv": "aus" };   // v2 ③ : EIN = alle drei
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -359,5 +359,128 @@ describe("K1-UMZUG-U1 · eventlog schreibt die Zeile (Schalter schreib_zeile.eve
     expect(senden, "die Tür steht im Nachsenden").toMatch(/zeilenTuerZu\(key\)/);
     const verlauf = fs.readFileSync(path.join(wurzel, "lib", "verlauf.js"), "utf8");
     expect(verlauf, "verlauf.js meldet die Tür an").toMatch(/zeilenTuerSetzen\(/);
+  });
+  // ---------------- v2 (Deploy-Review U1 10:21Z, Befunde ① – ⑤, ⑪, ⑫) ----------------
+  const heuteIso = () => new Date().toISOString();
+  const gestern = () => new Date(Date.now() - 86400000).toISOString();
+  const eintrag = (id, ts, extra = {}) => ({ id, ts, domaene: "plan", aktion: "u1_v2", akteur: "Saat", rolle: null, ref: "v2-" + id, details: null, demo: false, ...extra });
+  const tabelleDirekt = (liste) => q("select public.verlauf_anhaengen($1::jsonb) r", [JSON.stringify(liste)]).then((r) => r[0].r);
+  const wertVon = async (k) => { const z = (await q("select value, version from public.app_state where key = $1", [k]))[0]; return z ? { liste: JSON.parse(z.value), version: Number(z.version) } : null; };
+
+  it("(o) v2 ① : 50 Einträge in EINEM Aufruf → EINE Schreibung von state:eventlog, Zähler inkrementell, Archiv vom Server über 500", async () => {
+    await frisch(KARTE_EIN);
+    await tabelleDirekt([eintrag("o-anfang", heuteIso())]);
+    const v0 = (await wertVon("state:eventlog")).version;
+    await tabelleDirekt(Array.from({ length: 50 }, (_, i) => eintrag("o-" + String(i).padStart(3, "0"), heuteIso())));
+    const w = await wertVon("state:eventlog");
+    expect(w.version - v0, "eine Schreibung je Aufruf, nicht 50").toBe(1);
+    expect(w.liste.length).toBe(51);
+    let stand = JSON.parse((await q("select value from public.app_state where key = 'state:eventlog_stand'"))[0].value);
+    expect(stand).toMatchObject({ anzahl: 51, server: true });
+    // Fenster bis knapp unter 500 auffüllen (Tranche von gestern), Archiv-Zähler bekannt.
+    await q("insert into public.app_state (key, value, version) values ('state:eventlog_archiv_stand', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify({ anzahl: 10, stand: heuteIso() })]);
+    const g = gestern();
+    for (let b = 0; b < 9; b++) await tabelleDirekt(Array.from({ length: 50 }, (_, i) => eintrag(`og-${b}-${String(i).padStart(2, "0")}`, g)));
+    stand = JSON.parse((await q("select value from public.app_state where key = 'state:eventlog_stand'"))[0].value);
+    expect(stand.anzahl, "die Fenster bleibt bei 500").toBe(500);
+    const archiv = await q("select key, value from public.app_state where key like 'state:eventlog\\_archiv\\_tag\\_%'");
+    const archiviert = archiv.reduce((n, z) => n + JSON.parse(z.value).length, 0);
+    expect(archiviert, "51 + 450 − 500 = 1 ins Archiv").toBe(1);
+    expect(archiv.every((z) => /__\d{2}$/.test(z.key)), "Archiv-Tranche je Tag und Stunde (wie archivScheibeKey)").toBe(true);
+    expect(JSON.parse((await q("select value from public.app_state where key = 'state:eventlog_archiv_stand'"))[0].value).anzahl).toBe(11);
+    // Der Zähler ist richtig : nachgezählt = geführt.
+    const live = await q("select value from public.app_state where key = 'state:eventlog' or key like 'state:eventlog\\_tag\\_%'");
+    expect(live.reduce((n, z) => n + JSON.parse(z.value).length, 0)).toBe(500);
+  });
+
+  it("(p) v2 ② : Rotation nach Server-Zeit, Eintrag eines anderen Tages direkt in seine Tranche, ts begrenzt", async () => {
+    await frisch(KARTE_EIN);
+    const g = gestern(), gTag = g.slice(0, 10), hTag = heuteIso().slice(0, 10);
+    // Die Tranche des Tages trägt noch gestern (z. B. Umschalten am Vorabend).
+    await q("insert into public.app_state (key, value, version) values ('state:eventlog', $1, 1)", [JSON.stringify([eintrag("p-alt", g)])]);
+    // Ein Offline-Eintrag von gestern kommt an : er darf die Fenster von heute NICHT nach gestern verschieben.
+    await tabelleDirekt([eintrag("p-offline", g)]);
+    let heute = (await wertVon("state:eventlog")).liste.map((e) => e.id);
+    let tagG = ((await wertVon("state:eventlog_tag_" + gTag)) || { liste: [] }).liste.map((e) => e.id);
+    expect(heute, "state:eventlog trägt nur heute").toEqual([]);
+    expect(tagG.sort()).toEqual(["p-alt", "p-offline"]);
+    await tabelleDirekt([eintrag("p-heute", heuteIso())]);
+    heute = (await wertVon("state:eventlog")).liste.map((e) => e.id);
+    expect(heute).toEqual(["p-heute"]);
+    expect(await wertVon("state:eventlog_tag_" + hTag), "keine Tranche für heute neben state:eventlog").toBeNull();
+    // ts in der Zukunft : keine Tranche 9999, sondern die Serverzeit.
+    await tabelleDirekt([eintrag("p-zukunft", "9999-12-31T00:00:00.000Z")]);
+    expect((await q("select count(*)::int n from public.app_state where key like 'state:eventlog%9999%'"))[0].n).toBe(0);
+    const z = (await wertVon("state:eventlog")).liste.find((e) => e.id === "p-zukunft");
+    expect(z.ts.slice(0, 10)).toBe(hTag);
+  });
+
+  it("(q) v2 ③ : kein Doppel beim Anhängen ; ohne verlauf:kv=aus zieht der Server nichts nach", async () => {
+    await frisch(KARTE_EIN);
+    const g = gestern(), gTag = g.slice(0, 10);
+    await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", ["state:eventlog_tag_" + gTag, JSON.stringify([eintrag("q-da", g)])]);
+    await q("insert into public.app_state (key, value, version) values ('state:eventlog', $1, 1)", [JSON.stringify([eintrag("q-da", g)])]);   // ein Dual-Client hatte ihn auch hier
+    await tabelleDirekt([eintrag("q-da", g), eintrag("q-neu", heuteIso())]);
+    const alle = (await kvEintraege()).filter((e) => e.id === "q-da");
+    expect(alle.length, "q-da genau einmal").toBe(1);
+    await frisch({ verlauf: "dual", "schreib_zeile.eventlog": "ein" });
+    await tabelleDirekt([eintrag("q-ohne", heuteIso())]);
+    expect((await kvEintraege()).some((e) => e.id === "q-ohne"), "nur mit verlauf:kv=aus").toBe(false);
+  });
+
+  it("(r) v2 ④ : unlesbare KV-Kopie → das Insert gelingt, gemeldet ; die Reparatur holt nach (Vorschau zählt)", async () => {
+    await frisch(KARTE_EIN);
+    await q("insert into public.app_state (key, value, version) values ('state:eventlog', 'kaputt{', 1)");
+    const r = await tabelleDirekt([eintrag("r-0001", heuteIso())]);
+    expect(r).toMatchObject({ neu: 1 });
+    expect((await zeilenJeRef("v2-r-0001")).size).toBe(1);
+    await q("update public.app_state set value = '[]' where key = 'state:eventlog'");
+    const v = (await q("select public.eventlog_kv_reparieren(now() - interval '1 hour', false) v"))[0].v;
+    expect(v).toMatchObject({ angewendet: false, fehlen_im_kv: 1 });
+    expect((await wertVon("state:eventlog")).liste.length, "die Vorschau schreibt nichts").toBe(0);
+    const a = (await q("select public.eventlog_kv_reparieren(now() - interval '1 hour', true) v"))[0].v;
+    expect(a).toMatchObject({ angewendet: true, fehlen_im_kv: 1 });
+    expect((await wertVon("state:eventlog")).liste.map((e) => e.id)).toEqual(["r-0001"]);
+    expect((await q("select public.eventlog_kv_paritaet(now() - interval '1 hour') p"))[0].p.fehlen_im_kv).toBe(0);
+    const src = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261031160300_u1_eventlog_v2.sql"), "utf8").replace(/--.*$/gm, "");
+    const satz = src.slice(src.indexOf("function public.eventlog_kv_nachziehen_satz"), src.indexOf("comment on function public.eventlog_kv_nachziehen_satz"));
+    expect(satz, "kein exception when others im Nachzug").not.toMatch(/exception\s+when\s+others/i);
+  });
+
+  it("(s) v2 ⑤ : Querschreiber mit ungültigem und altem Eintrag — übersprungen und gezählt, Rückspiel markiert, die Schlange hängt nicht", async () => {
+    await frisch(KARTE_EIN);
+    const A = await geraet(0, KARTE_EIN);
+    const alt = new Date(Date.now() - 60 * 86400000).toISOString();
+    const r = await imGeraet(A, () => A.S.sSet("state:eventlog_archiv", [eintrag("s-gut", heuteIso()), eintrag("x", heuteIso()), eintrag("s-alt-0001", alt), { kein: "eintrag" }]));
+    expect(r).toMatchObject({ neu: 2, ungueltig: 2 });
+    const z = (await q("select payload from public.event_log where quelle_key = 'verlauf' and payload->>'id' = 's-alt-0001'"))[0].payload;
+    expect(z).toMatchObject({ wiederhergestellt: true, ts_client: alt });
+    const kopie = (await kvEintraege()).find((e) => e.id === "s-alt-0001");
+    expect(kopie.ts, "die Kopie trägt den Original-ts").toBe(alt);
+    const n = await imGeraet(A, () => A.S.sSet("state:eventlog_stand", { anzahl: 0 }));
+    expect(n).toMatchObject({ neu: 0, ignoriert: "zaehler" });
+    // Eine wartende Schreibung mit einem ungültigen Eintrag blockiert das Nachsenden nicht.
+    netzAus = true;
+    await imGeraet(A, async () => { try { await A.S.sSet("state:eventlog", [eintrag("s-w-0001", heuteIso()), eintrag("y", heuteIso())]); } catch { /* */ } });
+    netzAus = false;
+    await imGeraet(A, () => A.S.ausstandSenden());
+    expect(imGeraet(A, () => A.S.ausstehendeSchreibungen().filter((k) => familie(k.key || k)).length)).toBe(0);
+    expect((await zeilenJeRef("v2-s-w-0001")).size).toBe(1);
+    expect(mess.setFamilie).toBe(0);
+  });
+
+  it("(t) v2 ⑪ ⑫ : vorher/nachher bleiben JSON in der Kopie ; konflikt_mit nur bei EIN im payload", async () => {
+    await frisch(KARTE_EIN);
+    await tabelleDirekt([eintrag("t-json", heuteIso(), { vorher: { a: 1 }, nachher: [1, 2] })]);
+    const k = (await kvEintraege()).find((e) => e.id === "t-json");
+    expect(k.vorher).toEqual({ a: 1 });
+    expect(k.nachher).toEqual([1, 2]);
+    // Dieselbe id zweimal im SELBEN Aufruf, anderer Inhalt : Konflikt, beide Fassungen da.
+    const d = await tabelleDirekt([eintrag("t-dup1", heuteIso(), { details: { a: 1 } }), eintrag("t-dup1", heuteIso(), { details: { a: 2 } })]);
+    expect(d).toMatchObject({ neu: 2, konflikt: 1 });
+    await frisch(KARTE_AUS);
+    await tabelleDirekt([eintrag("t-aus", heuteIso(), { konflikt_mit: "irgendwas" })]);
+    const p = (await q("select payload from public.event_log where quelle_key = 'verlauf' and payload->>'id' = 't-aus'"))[0].payload;
+    expect(p.konflikt_mit).toBeUndefined();
   });
 });
