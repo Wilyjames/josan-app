@@ -2782,6 +2782,20 @@
       "spalte:app_state_c15_schalter.tuer",
       "tabelle:app_state_c15_schalter",
       "trigger:app_state.trg_17_c15_e18_schreibluecken"
+    ],
+    "20261031160400": [
+      "constraint:app_state_c15_schalter.app_state_c15_schalter_pkey",
+      "constraint:app_state_c15_schalter.app_state_c15_schalter_tuer_check",
+      "funktion:c15_tuer_zu(p_tuer text)",
+      "index:app_state_c15_schalter_pkey",
+      "koerper:c15_tuer_zu(p_tuer text)",
+      "recht:app_state_c15_schalter anon",
+      "recht:app_state_c15_schalter authenticated",
+      "recht:app_state_c15_schalter service_role",
+      "spalte:app_state_c15_schalter.notiz",
+      "spalte:app_state_c15_schalter.scharf",
+      "spalte:app_state_c15_schalter.tuer",
+      "tabelle:app_state_c15_schalter"
     ]
   }
 }
