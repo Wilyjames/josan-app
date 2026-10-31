@@ -7,12 +7,18 @@
 //  nichts selbst : `rentabilitaetJeKunde` (logic.js) summiert die Zeilen
 //  derselben Tabelle. Die Sortierung ist die des Reiters (« Sortierung »),
 //  der Filter wählt einen Kunden oder « ohne Kunde ».
+//
+//  Zug r363.4s : ohne Lohndaten sagt diese Tabelle dasselbe Wort wie die
+//  Tabelle je Baustelle darüber — `LOHN_NICHT_SICHTBAR` aus
+//  `lohnSichtbarkeit.js` (Inhaber-Entscheid C4, `60220d982`). Vorher stand
+//  hier noch das alte « ? », und ein Schirm sprach zwei Sprachen.
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { rentabilitaetJeKunde } from "../logic.js";
+import { LOHN_NICHT_SICHTBAR } from "../lohnSichtbarkeit.js";   // QCM LOS-R1 C4 : ein Schirm, ein Wort
 
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const ALLE = "alle";
@@ -52,7 +58,7 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
                 <td data-lbl={tt("Kunde")} title={g.baustellen.join(", ")}><b>{g.ohneKunde ? tt(g.label) : g.label}</b></td>
                 <td className="r tnum" data-lbl={tt("Baustellen")}>{g.anzahlBaustellen}</td>
                 <td className="r tnum" data-lbl={tt("Erlös")}>{eur(g.erloes)}</td>
-                <td className="r tnum" data-lbl={tt("Lohn")}>{lohnUnbekannt ? "?" : eur(g.lohn)}</td>
+                <td className="r tnum" data-lbl={tt("Lohn")}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(g.lohn)}</td>
                 <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(g.kraftstoff)}</td>
                 <td className="r tnum" data-lbl={tt("Material")}>{eur(g.material)}</td>
                 <td className="r tnum" data-lbl={tt("Unterkunft")}>{eur(g.unterkunft)}</td>
