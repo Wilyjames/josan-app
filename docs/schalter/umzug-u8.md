@@ -1,7 +1,7 @@
 # UMZUG Los U8/D8 (Betrieb) — Schalter `read_from["schreib_zeile.<domaene>"] = "ein"` — Runbook
 
 Stand 31.10.2026: **AUS überall** (Standard). Nichts ist in Prod eingeschaltet.
-Branch `feat/umzug-u8-betrieb`. KERN: K1-UMZUG-U1 v2c `c52db4b7b` (Merge; Migrationen `20261031161100`–`161500`). Anmeldung U8: Migrationen
+Branch `feat/umzug-u8-betrieb`. KERN: K1-UMZUG-U1 v2e + B1 `faa4c2e47` (Merge; Migrationen `20261031161100`–`161700`). Anmeldung U8: Migrationen
 `20261031530000_umzug_u8_kv_zeilen_domaenen.sql` (Endstand, los = D8), Client `src/lib/umzug/u8Domaenen.js` (geladen in `src/main.jsx`).
 Bänke: `src/__tests__/umzug-u8/u8-zeilen-pglite.test.js`, `u8-write-skew-pglite.test.js`,
 `u8-fg-vorschlaege-stand-pglite.test.js`, `u8-ma-eigen-pglite.test.js`.
@@ -16,8 +16,9 @@ Bänke: `src/__tests__/umzug-u8/u8-zeilen-pglite.test.js`, `u8-write-skew-pglite
 > `kv_zeilen` driftet (KV bleibt richtig). Prüfen: Sitzungen/Client-Stand im event_log bzw. Geräteliste;
 > erst wenn keine Sitzung < r363.6 mehr aktiv ist, den Schalter einer Domäne umlegen.
 > Bank (u8-write-skew, « alter Client gegen Tür »): schreibt die Tür zuerst, kollidiert der alte Client am CAS des
-> ganzen Schlüssels (Regel hält); schreibt der alte Client zuerst, geht die Tür durch (it.fails, bekannte Grenze,
-> braucht KERN `pruefen`). Dasselbe gilt für Blob-Schreibungen neuer Clients bei EIN (Eigen-Weg des MA, Gesten
+> ganzen Schlüssels (Regel hält); schreibt der alte Client zuerst, geht die Tür durch (it.fails, bekannte Grenze).
+> KERN `pruefen` (161700) schließt das nicht: es prüft nur Zeilen, die die Geste nennen kann; die verletzende
+> Zeile ist eine neue fremde Zeile. Nötig wäre eine Server-Marke für Nicht-Tür-Schreibungen (KERN). Dasselbe gilt für Blob-Schreibungen neuer Clients bei EIN (Eigen-Weg des MA, Gesten
 > mit > 200 Änderungen): sie setzen keine Wächter.
 
 ## Was der Schalter ändert
@@ -48,7 +49,7 @@ Bänke: `src/__tests__/umzug-u8/u8-zeilen-pglite.test.js`, `u8-write-skew-pglite
 | fahrgemeinschaft_regeln | | — | (a) ganzer Wert |
 | koordination | state:koordination | todos, ziele, berichte, entscheidungen | Regeln je Eintrag (Zuweisung, Akzeptanz am selben Todo) ; Idempotenz clientRequestId je Gerät |
 | notation | state:notation | 3 Listen, regeln, waechter | (b) bew:Quelle\|Bezug\|Person ; nv:Quelle\|Bezug |
-| dokumentationen | state:dokumentationen | eintraege, zaehler, waechter | (b) linie:<schluesselLinie> ; Nummernkreis = Zähler-Zeile |
+| dokumentationen | state:dokumentationen | eintraege, zaehler, waechter | (b) linie:<schluesselLinie> ; Nummernkreis nk:<zähler> (ab KERN v2d : die Zähler-Zeile allein reicht nicht, zwei Geräte heben sie auf DENSELBEN Wert = Idempotenz ③) |
 | dokumentregister_zeiger | state:dokumentregister_zeiger | Wurzel-Liste | id = wurzel>art:id>rolle (eindeutig) |
 | datencenter | state:datencenter | dokumente, 3 Werte | keine |
 | rechnreg | state:rechnreg | stand | rows wartet auf `id` im KERN |
@@ -69,7 +70,7 @@ Nicht in U8: `state:akten` (U2), `state:material` (U4).
 
 **Reihenfolge:** `dokumentregister_zeiger` erst nach dem KERN-Fix 7 auf EIN (mit KERN v2c gegeben: das Entfernen
 geht angekündigt über `p_entfernen` durch die Listen-Wache). Keine Domäne vor dem Einspielen von KERN v2c
-(`20261031161100`–`161500`) und nie vor der Bedingung « alle aktiven Sitzungen ≥ r363.6 ».
+(`20261031161100`–`161700`) und nie vor der Bedingung « alle aktiven Sitzungen ≥ r363.6 ».
 
 ## Je Domäne `<d>` (eine nach der anderen, Reihenfolge: wenig geschrieben zuerst)
 
@@ -131,5 +132,5 @@ Beide sind neue Mitglieder des JSON-Werts (Objekt `{ "<bereich>": iso }`). Alte 
   entfernt werden sie nur von Kaskade/Reset (ganzer Wert). Eine Regel im KERN gibt es dafür nicht.
 - `fahrgemeinschaft_vorschlaege`: der Stand lebt je Tag × Baustelle in `staende`; `vorschlaegeStand(wert)` leitet
   den Gesamtstand beim Lesen ab (jüngster von `stand` und `staende`). Niemand las `stand`.
-- `dokumentationen.zaehler`: eine Zeile je Zähler; zwei Geburten am selben Zähler kollidieren benannt
+- `dokumentationen.zaehler`: eine Zeile je Zähler; zwei Geburten am selben Zähler kollidieren benannt an `waechter[nk:<zähler>]` (Wächter-Werte sind je Geste einmalig, Zeit + Zufall)
   (Nummern bleiben eindeutig).
