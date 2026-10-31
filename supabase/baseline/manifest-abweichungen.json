@@ -3033,6 +3033,33 @@
       "spalte:plan_kv_index.teil",
       "spalte:plan_kv_index.updated_at",
       "tabelle:plan_kv_index"
+    ],
+    "20261031151000": [
+      "funktion:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)",
+      "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
+    ],
+    "20261031151100": [
+      "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
+    ],
+    "20261031151200": [
+      "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
+    ],
+    "20261031151300": [
+      "funktion:material_name_norm(p text)",
+      "koerper:material_name_norm(p text)",
+      "funktion:material_rueckgabe_rest(p_voll jsonb, p_artikel text, p_baustelle text, p_ma_id text, p_ma_name text)",
+      "koerper:material_rueckgabe_rest(p_voll jsonb, p_artikel text, p_baustelle text, p_ma_id text, p_ma_name text)",
+      "funktion:material_freigabe_grenze()",
+      "koerper:material_freigabe_grenze()",
+      "trigger:app_state.trg_16_material_freigabe_grenze",
+      "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
+    ],
+    "20261031151400": [
+      "funktion:material_menge_zahl(p jsonb)",
+      "koerper:material_menge_zahl(p jsonb)",
+      "koerper:material_rueckgabe_rest(p_voll jsonb, p_artikel text, p_baustelle text, p_ma_id text, p_ma_name text)",
+      "koerper:material_freigabe_grenze()",
+      "funktion:material_name_norm(p text)"
     ]
   }
 }
