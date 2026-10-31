@@ -3151,6 +3151,12 @@
       "koerper:d9_plan_tabellen_fuehren()",
       "koerper:plan_woche_schreiben_zeile(p_tag text, p_woche jsonb, p_gelesen jsonb)"
     ],
-    "20261031520100": []
+    "20261031520100": [],
+    "20261031560100": [
+      "koerper:kvs_lohnsaetze(p_alt text, p_neu text, p_version bigint, p_key text)"
+    ],
+    "20261031560110": [
+      "koerper:lohnsaetze_zeile_setzen(p_liste jsonb, p_aenderungen jsonb, p_entfernen jsonb)"
+    ]
   }
 }
