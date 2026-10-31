@@ -37,7 +37,7 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
 | K1E-14 | B1.7 gegen R1 | **vom Inhaber beantwortet: „A“** (31.10. 03:45Z) | Kommentar-Delta | nein |
 | K1E-15 | FEHLER 21 Querformat (92 px) | Aktionen neben das Pad, nichts kleiner, nichts weg | ja | nein |
 | K1E-16 | UP-Regel rückwirkend? | nein, ab Stichtag; Stichtag einstellbar | ja | Einstellung |
-| K1E-17 | AZK-Abbau auszahlen? | **BERICHTIGT 31.10.:** Einstellung im Lohn-Panel „AZK-Abbau auszahlen“, Standard AUS (= heutiges Verhalten), der Lohn-Manager schaltet | ja (B-13) | Einstellung, Standard AUS |
+| K1E-17 | AZK Auf-/Abbau auszahlen? | **INHABER 31.10. ~04:35Z:** bewertet zum Grundlohn, wird bezahlt, alle Parameter beim Lohn-Manager | ja (B-13) | Einstellungen beim Lohn-Manager |
 | K1E-18 | alte PINs löschen | später (Inhaber „plus tard“), in der Version nach der Inbetriebnahme | nein (Termin) | ja (`--apply`) |
 | K1E-19 | F8.b alter Startpfad | später (QCM), erst abschalten, dann entfernen | nein (Termin) | ja (später) |
 | K1E-20 | F12.b alte Migrationskopien | in der Version nach der Inbetriebnahme (QCM) | nein (Termin) | ja (`--apply`) |
@@ -364,16 +364,16 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
 - **Was gebaut werden muss:** ja (Bauliste B-05).
 - **Schalter:** eine Einstellung (Stichtag).
 
-## K1E-17 · AZK-Abbau — auszahlen?
+## K1E-17 · AZK Auf-/Abbau — auszahlen?
 
-**BERICHTIGT K1 31.10. (ersetzt die erste Fassung dieses Abschnitts)**
-- **Fehler der ersten Fassung:** Sie berief sich auf einen „Wortlaut des Inhabers n°282: AZK Auf/Ab ne se paient jamais“. **Diesen Satz hat der Inhaber nie gesagt.** Er stammt aus einem Testnamen (`src/__tests__/szenario.30-wechselwirkungen.test.js:183`, „le verrou dur tient : AZK Auf/Ab ne se paient JAMAIS“), den ein Agent geschrieben hat; „n°282“ ist in `docs/ANFORDERUNGEN-WORTLAUT.md` ein **Defekt**-Nummer, kein Wortlaut. Der Inhaber hat das am 31.10. ausdrücklich zurückgewiesen („c'est faux je n'ai jamais dit ça“).
-- **Was der Inhaber wirklich gesagt hat:** Wortlaut (154), 19.08.: « les heures supplementaire vont au compteur » · « et sont considerer le moi d apres » — Überzeit geht ins Konto (Aufbau). Zur **Auszahlung eines Abbaus** gibt es **keinen** Wortlaut. Dazu 30.10.: « le azk aufbau ou abbau doit prendre en compte le grundlohn du mitarbeiter » und « le lohn manager doit avoir un panel ou il einstellen lui mm tout les reglage de la paie ».
-- **Frage:** Der AZK-Betrag in € (`fix/inhaber-azk-grundlohn-css`) ist heute eine Bewertung. Soll ein Abbau ausgezahlt werden?
-- **Entscheidung:** Eine **Einstellung im Lohn-Panel** „AZK-Abbau auszahlen (zum Grundlohn)“, **Standard AUS** — das ist genau das heutige Verhalten, nichts ändert sich ohne Zutun. Der Lohn-Manager kann sie einschalten; dann geht der Abbau-Betrag zum Grundlohn des Mitarbeiters in den Lohn-Monat und DATEV.
-- **Grund:** Neue Auszahlung = harte Grenze → sichere Variante hinter einer Einstellung mit Standard AUS; der Inhaber will alle Lohn-Regeln selbst einstellen. Der Test 8.4 („verrou dur … réglage ou pas“) beschreibt keine Inhaber-Regel und wird so angepasst, dass er bei Einstellung AUS weiter gilt und bei EIN die Auszahlung prüft.
-- **Was gebaut werden muss:** ja (Bauliste B-13).
-- **Schalter:** Einstellung, Standard AUS.
+**ENTSCHIEDEN DURCH DEN INHABER, 31.10. ~04:35Z** (ersetzt beide früheren Fassungen; die erste berief sich auf ein falsches Zitat, siehe #43 6539065122)
+- **Wortlaut des Inhabers, 31.10.:** « l azk ab/aufbau c est par rapport au grundlohn..c est payer mais laisse tout ces parametre au lohnmanager » und « Laisse le parametre au lohnmanager c est lui qui decide ».
+- **Entscheidung:**
+  - AZK-Aufbau und -Abbau werden **zum Grundlohn** des Mitarbeiters bewertet (wie schon am 30.10. verlangt: « le azk aufbau ou abbau doit prendre en compte le grundlohn du mitarbeiter »).
+  - **Sie werden bezahlt.** Ob und wie (je Richtung Auf/Ab, ab welchem Monat), stellt **der Lohn-Manager** im Lohn-Panel ein — er entscheidet, nicht der Code.
+  - Standardwerte (vom Lohn-Manager jederzeit änderbar): **Abbau bezahlt = EIN**; **Aufbau bezahlt = AUS**, weil Wortlaut (154) vom 19.08. gilt: « les heures supplementaire vont au compteur » — Überzeit geht ins Konto. Stichtag der Einstellungen: Standard 01.11.2026, einstellbar, damit schon gerechnete Monate nicht still verschoben werden.
+- **Was gebaut werden muss:** ja — Bauliste **B-13** `feat/azk-auszahlung-einstellungen`: Einstellungen im Lohn-Panel (Abbau bezahlt, Aufbau bezahlt, Stichtag), Bewertung zum Grundlohn, Übernahme in Lohn-Monat und DATEV; der Test 8.4 („verrou dur … réglage ou pas“) war keine Inhaber-Regel und wird auf die Einstellungen umgestellt.
+- **Schalter:** Einstellungen des Lohn-Managers.
 
 ## K1E-18 · Alte PINs ganz löschen (I-016)
 
@@ -510,4 +510,4 @@ Diese Schritte macht die Deploy-Sitzung mit Bestätigung des Inhabers. Sie sind 
 - E2-Datenschritt „zurückziehen“ (K1E-09);
 - D1/D15-Lauf nach der Vorschau (K1E-02).
 
-| B-13 | `feat/azk-abbau-auszahlen-einstellung` | Zugkopf (nach `fix/inhaber-azk-grundlohn-css`) | Einstellung „AZK-Abbau auszahlen (zum Grundlohn)“ im Lohn-Panel, Standard AUS; Test 8.4 anpassen; ~2–3 h |
+| B-13 | `feat/azk-auszahlung-einstellungen` | Zugkopf, nach `fix/inhaber-azk-grundlohn-css` | Lohn-Panel: Abbau bezahlt (Std EIN), Aufbau bezahlt (Std AUS), Stichtag (Std 01.11.2026); Bewertung Grundlohn; Lohn-Monat + DATEV; Test 8.4 umstellen; ~3 h |
