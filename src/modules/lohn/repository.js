@@ -463,7 +463,7 @@ const monatZu = async (monat) => {
     : null;
 };
 
-const _lohnRepositoryRoh = {
+export const _lohnRepositoryRoh = {
   async konfig() { return anwenden(await kv.konfig()); },
 
   /** Toutes les lignes de Freigabe (objet clé → rec). */
