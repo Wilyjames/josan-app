@@ -28,7 +28,7 @@ async function zweiGeraete(key, d, b, a, an = true) {
   const r = await start(key, d, an, WERTE[key]);
   const wb = b(kopie(WERTE[key]));
   const rb = await bSchreibt(key, wb).then((x) => x, (f) => f);
-  const e = await S.sSet(key, a(kopie(r))).then(() => null, (f) => f);
+  const e = await S.sSet(key, a(r)).then(() => null, (f) => f);   // strukturteilend (KERN v2c ⑤ Erzeugungsbasis)
   return { e, rb, w: (await zeile(key)).wert };
 }
 // Über die Tür : Fehler mit `d5Regel` und Meldung OHNE Präfix der Tür (d5Zeilen.js d5RegelFehler).
@@ -172,14 +172,40 @@ describe("D5 · (b) Wächter-Zeile — die gemeinsame Zeile kollidiert benannt",
       (v, n) => ({ ...v, urlaubKonto: { ...v.urlaubKonto, "ma-1": { ...v.urlaubKonto["ma-1"], genommen: v.urlaubKonto["ma-1"].genommen + n } } })],
     ["PSA-Bestand a-1 (Bestellung + Bestellung)", VW, "verwaltung", ["psaArtikel", "a-1"],
       (v, n) => ({ ...v, psaArtikel: v.psaArtikel.map((a) => (a.id === "a-1" ? { ...a, bestand: a.bestand - n } : a)) })],
-    ["Typen-Standardpflege (Version + Version)", VW, "verwaltung", ["dokumentTypenStandardVersion", ""],
-      (v, n) => ({ ...v, dokumentTypenStandardVersion: 1, dokumentTypen: [...v.dokumentTypen, { id: "std-" + n, name: "Standard " + n, kategorie: "sonstiges" }] })],
   ];
   it.each(faelle)("%s", async (_n, key, d, [teil, id], geste) => {
     const { e, w } = await zweiGeraete(key, d, (v) => geste(v, 1), (v) => geste(v, 3));
     expect(e && e.kollision, nachweis(e)).toBe(true);
     expect(e.zeilenKonflikt).toEqual({ teil, id });
     expect(w).toEqual(geste(kopie(WERTE[key]), 1));
+  });
+});
+
+describe("D5 · Typen-Standardpflege — zwei Geräte legen denselben Standard an", () => {
+  // Seit KERN v2d ③ (Idempotenz) kollidiert die Versions-Zeile nicht mehr, wenn beide denselben Wert setzen ;
+  // die Pflege legt dieselben NAMEN an → R-V1 (Server-Regel) hält.
+  it("A und B : Version 1 + Typ « Standard G25 » mit verschiedenen ids → genau einer bleibt", async () => {
+    const geste = (v, n) => ({ ...v, dokumentTypenStandardVersion: 1, dokumentTypen: [...v.dokumentTypen, { id: "std-" + n, name: "Standard G25", kategorie: "sonstiges" }] });
+    const { e, w } = await zweiGeraete(VW, "verwaltung", (v) => geste(v, 1), (v) => geste(v, 3));
+    expect(regel(e, "R-V1") || !!(e && e.kollision), nachweis(e)).toBe(true);
+    expect(w.dokumentTypen.filter((t) => t.name === "Standard G25").map((t) => t.id)).toEqual(["std-1"]);
+  });
+});
+
+// KERN v2d ③ : « steht ein Eintrag schon genau so da → ok ». Zwei VERSCHIEDENE Gesten mit demselben
+// Ergebnis an einer Zähler-Zeile verlieren dann eine Buchung (vorher : Kollision). Erwartet ROT, bis der
+// KERN die Idempotenz auf wirklich gleiche Gesten begrenzt (oder D5 `pruefen` nutzt) — gemeldet.
+const KERN_ROT = Object.freeze({
+  v2d_idempotenz_zaehler: "KERN v2d ③ : gleiches Ergebnis an der Wächter-Zeile gilt als erledigt — PSA-Bestand verliert eine Bestellung",
+});
+const kernIt = (name) => (KERN_ROT[name] ? it.fails : it);
+describe("D5 · Wächter-Zeile mit GLEICHEM Ergebnis (KERN v2d Idempotenz)", () => {
+  kernIt("v2d_idempotenz_zaehler")("PSA-Bestand a-1 : B und A bestellen je 1 (zwei Bestellungen) → eine benannte Kollision, kein verlorener Abgang", async () => {
+    const geste = (v, n) => ({ ...v, psaArtikel: v.psaArtikel.map((a) => (a.id === "a-1" ? { ...a, bestand: a.bestand - 1 } : a)),
+      psaBestellungen: [...v.psaBestellungen, { id: "b-" + n, artikelId: "a-1", menge: 1 }] });
+    const { e, w } = await zweiGeraete(VW, "verwaltung", (v) => geste(v, "B"), (v) => geste(v, "A"));
+    expect(e && e.kollision, nachweis(e)).toBe(true);
+    expect(w.psaBestellungen.length + w.psaArtikel[0].bestand, "Bestand + Bestellungen = 10").toBe(10);
   });
 });
 
