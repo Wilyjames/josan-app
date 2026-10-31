@@ -24,7 +24,8 @@
 -- (Liste mit Fundstelle : docs/schalter/umzug-u9.md « Write-Skew ») :
 --   chat (sendeSchluessel), nichtkonformitaeten, auditmappen, statistik_befunde,
 --   statistik_entscheidungen, ln_postfach, lnklaerung, sakrakanal, projekte,
---   nachtraege, finanzen, statistik, baustelle_delete_audit, buero, anschlaege
+--   nachtraege, finanzen, statistik, baustelle_delete_audit, buero, anschlaege,
+--   admin_reset_audit (Ruf am letzten Eintrag), woerterbuch (ein Wort, eine Bedeutung)
 --
 -- ROLLBACK :
 --   update public.app_config set value = value - array(select 'schreib_zeile.' || domaene from public.kv_zeilen_domaenen where los = 'D9') where key = 'read_from';
@@ -53,10 +54,8 @@ insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values
   ('bueroabschluss', '^state:bueroabschluss$', '[{"teil": "", "pfad": [], "form": "objekt"}]', 'D9'),
   ('buerokonfig', '^state:buerokonfig$', '[{"teil": "", "pfad": [], "form": "objekt"}]', 'D9'),
   ('monatsabschluss', '^state:monatsabschluss$', '[{"teil": "", "pfad": [], "form": "objekt"}]', 'D9'),
-  ('admin_reset_audit', '^state:admin_reset_audit$', '[{"teil": "", "pfad": [], "form": "liste"}]', 'D9'),
   ('showroom', '^state:showroom$', '[{"teil": "", "pfad": [], "form": "liste"}]', 'D9'),
   ('abschluss', '^state:abschluss$', '[{"teil": "", "pfad": [], "form": "objekt"}]', 'D9'),
   ('app_ui', '^app:ui$', '[{"teil": "lang", "pfad": ["lang"], "form": "wert"}, {"teil": "standard", "pfad": ["standard"], "form": "wert"}]', 'D9'),
-  ('woerterbuch', '^state:woerterbuch$', '[{"teil": "", "pfad": [], "form": "liste"}]', 'D9'),
   ('erloeszuordnung', '^state:erloeszuordnung$', '[{"teil": "", "pfad": [], "form": "objekt"}]', 'D9')
 on conflict (domaene) do update set muster = excluded.muster, spec = excluded.spec, los = excluded.los;

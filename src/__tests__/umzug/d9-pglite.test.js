@@ -3,7 +3,7 @@
 //  K1-UMZUG-U1 (066f9191b). Harness wie kern-schreib-zeile-pglite (Server
 //  echt : PGlite, ALLE Migrationen ; zwei Geräte = zwei Modulgraphen,
 //  `window.storage` mit der CAS-Mechanik von supabase.js).
-//  JE DOMÄNE (D9_KERN, 26 — 15 bleiben wegen Write-Skew BLOB, D9_BLOB_WRITE_SKEW) :
+//  JE DOMÄNE (D9_KERN, 24 — 17 bleiben wegen Write-Skew BLOB, D9_BLOB_WRITE_SKEW) :
 //   (a) EIN : zwei Geräte, verschiedene Einträge gleichzeitig → 0 Kollision,
 //       0 Verlust, 0 Blob-Schreibung ; Parität Zeilen = KV-Kopie ;
 //   (b) EIN : dieselbe Entität auf zwei Geräten → genau EINE benannte
@@ -535,6 +535,73 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
   });
 
   // ---------------------------------------------------------------------
+  //  N4 (Review U9) — Lese-Policy rest_kv_eintraege_lesen unter RLS : ein
+  //  Mitarbeiter sieht eine Zeile ⇔ er sieht den KV-Schlüssel ; eine dem MA
+  //  verborgene Quelle (erloeszuordnung) NICHT, eine offene (showroom) schon.
+  //  Mutationsprobe M6 : Policy using (true) → die Bank wird rot.
+  // ---------------------------------------------------------------------
+  const MA_UID = "00000000-0000-4000-8000-0000000d9a02";
+  const SIEBEN = { baustelle_delete_audit: "state:baustelle_delete_audit", admin_reset_audit: "state:admin_reset_audit", showroom: "state:showroom",
+    abschluss: "state:abschluss", app_ui: "app:ui", woerterbuch: "state:woerterbuch", erloeszuordnung: "state:erloeszuordnung" };
+  async function alsMa(fn) {
+    await q("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: MA_UID, role: "authenticated" })]);
+    await db.exec("set role authenticated");
+    try { return await fn(); } finally {
+      await db.exec("reset role");
+      await q("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: UID, role: "authenticated" })]);
+    }
+  }
+  async function maSicht() {
+    const sicht = {};
+    for (const [d, key] of Object.entries(SIEBEN)) {
+      const alle = (await q("select count(*)::int n from public.rest_kv_eintraege where quelle = $1", [key]))[0].n;
+      const kv = (await alsMa(() => q("select 1 from public.app_state where key = $1", [key]))).length > 0;
+      const n = (await alsMa(() => q("select count(*)::int n from public.rest_kv_eintraege where quelle = $1", [key])))[0].n;
+      sicht[d] = { alle, kv, n };
+    }
+    return sicht;
+  }
+  const luecken = (sicht) => Object.entries(sicht).filter(([, x]) => x.n !== (x.kv ? x.alle : 0)).map(([d, x]) => `${d}: ${x.n} von ${x.alle}, KV ${x.kv ? "ja" : "nein"}`);
+
+  it("N4 Lese-Policy rest_kv_eintraege_lesen : Mitarbeiter unter RLS — verborgene Quelle unsichtbar, offene sichtbar, Zeile ⇔ KV je Quelle (auch die Audits)", async () => {
+    if (!(await q("select 1 from auth.users where id = $1", [MA_UID])).length) {
+      await q("insert into public.mitarbeiter (name, source_key) values ('D9 Leser', 'd9-ma-1') on conflict do nothing");
+      await q("insert into auth.users (id, email) values ($1, 'd9-ma@umzug.test')", [MA_UID]);
+      await q("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'd9-ma@umzug.test', 'mitarbeiter', 'd9-ma-1', 'D9 Leser')", [MA_UID]);
+    }
+    expect(await q("select cmd, qual from pg_policies where tablename = 'rest_kv_eintraege'")).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+    const sicht = await maSicht();
+    for (const d of Object.keys(SIEBEN)) expect(sicht[d].alle, d + " : Zeilen da (NEUE SPIEGEL)").toBeGreaterThan(0);
+    // Die Policy erfindet kein eigenes Recht : sie folgt app_state_lesbar(quelle),
+    // also genau dem KV. Befund (Rechte, nicht D9) : state:admin_reset_audit und
+    // state:baustelle_delete_audit haben heute KEINE Zeile in app_state_lesematrix
+    // → app_state_lesbar = true, der MA liest sie im KV — und darum auch hier.
+    // Verborgen ist z. B. state:erloeszuordnung (Lohn/Erlös).
+    expect(sicht.admin_reset_audit.n, "admin_reset_audit : Zeile ⇔ KV").toBe(sicht.admin_reset_audit.kv ? sicht.admin_reset_audit.alle : 0);
+    expect(sicht.baustelle_delete_audit.n, "baustelle_delete_audit : Zeile ⇔ KV").toBe(sicht.baustelle_delete_audit.kv ? sicht.baustelle_delete_audit.alle : 0);
+    const zu = Object.entries(sicht).filter(([, x]) => !x.kv).map(([d]) => d);
+    expect(zu.length, "mindestens eine Quelle ist dem MA verborgen").toBeGreaterThan(0);
+    for (const d of zu) expect(sicht[d].n, d + " : MA liest KEINE Zeile").toBe(0);
+    const offen = Object.entries(sicht).filter(([, x]) => x.kv).map(([d]) => d);
+    expect(offen, "eine Quelle, die der MA lesen darf (showroom)").toContain("showroom");
+    for (const d of offen) expect(sicht[d].n, d + " : MA liest die Zeilen").toBe(sicht[d].alle);
+    expect(luecken(sicht)).toEqual([]);
+    console.log("[UMZUG-D9] N4 MA-Sicht " + JSON.stringify(sicht));
+  });
+
+  it("N4 Mutationsprobe M6 : Policy using (true) → die Lese-Bank findet die Lücke (verborgene Quelle sichtbar)", async () => {
+    await q("alter policy rest_kv_eintraege_lesen on public.rest_kv_eintraege using (true)");
+    try {
+      const l = luecken(await maSicht());
+      expect(l.length, "die Bank sieht eine offene Tabelle").toBeGreaterThan(0);
+      expect(l.some((x) => x.startsWith("erloeszuordnung:")), l.join("; ")).toBe(true);
+    } finally {
+      await q("alter policy rest_kv_eintraege_lesen on public.rest_kv_eintraege using (public.app_state_lesbar(quelle))");
+    }
+    expect(luecken(await maSicht())).toEqual([]);
+  });
+
+  // ---------------------------------------------------------------------
   //  WRITE-SKEW (Pflicht-Nachtrag 31.10.) — je Regel zwei Geräte GLEICHZEITIG
   //  (beide lesen, erst dann schreiben beide : Schranke), jede Geste prüft die
   //  Regel auf dem gelesenen Stand und versucht bei Kollision neu.
@@ -557,14 +624,15 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
     })));
   }
 
-  it("WRITE-SKEW (a) : 15 Domänen bleiben BLOB — weder Server noch Client angemeldet, Schalter EIN wirkungslos ; je Regel zwei Geräte gleichzeitig → genau einer durch, der andere kollidiert (ganzer Schlüssel), liest neu, die Regel hält", async () => {
+  it("WRITE-SKEW (a) : 17 Domänen bleiben BLOB — weder Server noch Client angemeldet, Schalter EIN wirkungslos ; je Regel zwei Geräte gleichzeitig → genau einer durch, der andere kollidiert (ganzer Schlüssel), liest neu, die Regel hält", async () => {
     rpcFehlt = false;
     const d = await domaenen();
     const kern = new Set(d.D9_KERN.map((x) => x.domaene));
     const karte = { ...KARTE_EIN, ...Object.fromEntries(d.D9_BLOB_WRITE_SKEW.map((x) => ["schreib_zeile." + x.domaene, "ein"])) };
     const G = [await geraet(10, karte), await geraet(11, karte)];
     const bericht = {};
-    expect(d.D9_BLOB_WRITE_SKEW.length).toBe(15);
+    expect(d.D9_BLOB_WRITE_SKEW.length).toBe(17);
+    expect(d.D9_KERN.length).toBe(24);
     for (const r of d.D9_BLOB_WRITE_SKEW) {
       expect(kern.has(r.domaene), r.domaene + " : nicht in D9_KERN").toBe(false);
       expect((await q("select count(*)::int n from public.kv_zeilen_domaenen where domaene = $1", [r.domaene]))[0].n, r.domaene + " : nicht am Server angemeldet").toBe(0);
@@ -574,7 +642,7 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
       await frisch(r.schluessel, r.pfad === null ? [] : { kopf: "bleibt", [r.pfad]: [] }, karte, null);
       for (const g of G) { g.kollisionen = 0; g.konflikte = []; expect(g.Z.ZEILEN_DOMAENEN.has(r.domaene), r.domaene + " : keine Tür am Client").toBe(false); }
       const liste = (w) => ((r.pfad === null ? w : w && w[r.pfad]) || []);
-      // die Regel (Form aller 15) : höchstens EIN offener Eintrag mit demselben Nicht-id-Merkmal
+      // die Regel (Form aller 17) : höchstens EIN offener Eintrag mit demselben Nicht-id-Merkmal
       const erg = await zweiGleichzeitig(G, r.schluessel,
         (alt) => liste(alt).some((e) => e && e.merkmal === "M-1" && e.status === "offen"),
         (alt, g) => setzen(alt, [t], t, "ws-" + g.d, { merkmal: "M-1", status: "offen" }));
@@ -589,6 +657,29 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
       bericht[r.domaene] = erg.join("/");
     }
     console.log("[UMZUG-D9] WRITE-SKEW (a) BLOB " + JSON.stringify(bericht));
+  });
+
+  it("WRITE-SKEW (a) woerterbuch mit dem echten annehmen (smart/woerterbuch.js:110) : zwei Geräte nehmen GLEICHZEITIG zwei Bedeutungen desselben Worts an → genau eine angenommen, der andere bekommt schon_angenommen", async () => {
+    rpcFehlt = false;
+    const d = await domaenen();
+    const W = await import("../../lib/smart/woerterbuch.js");
+    const karte = { ...KARTE_EIN, ...Object.fromEntries(d.D9_BLOB_WRITE_SKEW.map((x) => ["schreib_zeile." + x.domaene, "ein"])) };
+    const G = [await geraet(16, karte), await geraet(17, karte)];
+    let liste = [];
+    for (const name of ["Kranplatz Nord", "Kranplatz Süd"]) liste = W.vorschlagen(liste, { wort: "Kran", bedeutung: { art: "ort", name }, von: "Probe" }).liste;
+    const ids = liste.map((e) => e.id);
+    await frisch("state:woerterbuch", liste, karte, null);
+    for (const g of G) { g.kollisionen = 0; g.konflikte = []; }
+    const verweigert = [];
+    const erg = await zweiGleichzeitig(G, "state:woerterbuch",
+      () => false,   // die Regel prüft annehmen selbst, auf dem gelesenen Stand
+      (alt, g) => { const r = W.annehmen(alt, ids[g.d - 16], "Admin " + g.d); if (r.refus) { verweigert.push(r.refus.code); return alt; } return r.liste; });
+    const w = await serverWert("state:woerterbuch");
+    expect(erg, "beide Gesten enden").toEqual(["ok", "ok"]);
+    expect(w.filter((e) => e.stand === W.WB_STAND.ANGENOMMEN).length, "ein Wort, eine Bedeutung").toBe(1);
+    expect(verweigert, "der zweite liest neu und wird verweigert").toEqual(["schon_angenommen"]);
+    expect(G.flatMap((g) => g.konflikte), "genau eine Kollision, ganzer Schlüssel").toEqual(["ganzer Schlüssel"]);
+    expect(antworten.length, "keine Zeilen-RPC").toBe(0);
   });
 
   it("WRITE-SKEW Zeilen-Regeln (bleiben am KERN) : die Regel liegt IN der Zeile — zwei Geräte gleichzeitig auf denselben Eintrag → genau einer durch, der andere bekommt die benannte Kollision dieser Zeile, liest neu, die Regel hält ; kein ganzer Wert", async () => {

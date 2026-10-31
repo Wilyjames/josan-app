@@ -9,9 +9,9 @@ Kein Prod-Zugriff durch das Los. Die Schritte unten führt der Deploy-Agent aus,
 |---|---|
 | `20261031540000_d9_zeilentabelle_ohne_spiegel.sql` | Tabelle `rest_kv_eintraege` (eine Zeile je Entität, `daten jsonb`, `kv_version`) + Spiegel `kvs_<d>` / Parität / Register für die sieben Schlüssel ohne Spiegel: `baustelle_delete_audit`, `admin_reset_audit`, `showroom`, `abschluss`, `app_ui` (`app:ui`), `woerterbuch`, `erloeszuordnung` |
 | `20261031540100_d9_index_tuer.sql` | Tür `d9_index_setzen(p_key, p_ops)` für `state:fileindex` und `state:chatindex` (Listen von Kennungen, die der KERN nicht je Eintrag kann). CAS je Kennung (`erwartet`), Zeile je Kennung in `kv_zeilen`, KV-Kopie in derselben Transaktion. Prüfung `d9_index_paritaet(key, anwenden)` |
-| `20261031540200_d9_kern_anmeldung.sql` | 26 Zeilen in `kv_zeilen_domaenen` (`los = 'D9'`), damit `kv_zeilen_setzen` (KERN) diese Domänen schreibt. 15 weitere bleiben wegen Write-Skew BLOB (Abschnitt « Write-Skew ») |
+| `20261031540200_d9_kern_anmeldung.sql` | 24 Zeilen in `kv_zeilen_domaenen` (`los = 'D9'`), damit `kv_zeilen_setzen` (KERN) diese Domänen schreibt. 17 weitere bleiben wegen Write-Skew BLOB (Abschnitt « Write-Skew ») |
 
-Client: `src/lib/umzug/d9.js` meldet dieselben 26 Domänen an (`zeilenDomaeneAnmelden`) und hängt die Index-Tür an den KERN-Haken (`zeilenTuerSetzen`). Geladen wird das Modul in `src/main.jsx:12`.
+Client: `src/lib/umzug/d9.js` meldet dieselben 24 Domänen an (`zeilenDomaeneAnmelden`) und hängt die Index-Tür an den KERN-Haken (`zeilenTuerSetzen`). Geladen wird das Modul in `src/main.jsx:12`.
 
 **Querschreiber.** Kaskade, Backup/Reset, Demo, Duplikation, Löschgeste und Eigen-Weg rufen alle `sSet` auf. Bei EIN schreibt der Haken die Zeile. Die Bank prüft, dass dabei keine Blob-Schreibung entsteht. Demo-Schlüssel (`demo:`) gehen immer den heutigen Weg.
 
@@ -20,9 +20,9 @@ Client: `src/lib/umzug/d9.js` meldet dieselben 26 Domänen an (`zeilenDomaeneAnm
 `app_config.read_from["schreib_zeile.<domaene>"] = "ein"`, je Domäne. Fehlt der Eintrag oder hat er einen anderen Wert, gilt AUS: Es bleibt der heutige Weg, Byte für Byte.
 
 Domänen am KERN (`<d>` = Name in `kv_zeilen_domaenen`):
-dispomsgs, baustellenfotos, dateien_status, dateien_archiv, dokumentation_regeln, kundenkataloge, qm_freigaben, nachfassen, anschlag_lesungen, brett, brettack, ketten, lehren, steuerfaelle, distanzmatrix, aufgabenerinnerung, aufgabenerinnerung_zurueck, bueroabschluss, buerokonfig, monatsabschluss, admin_reset_audit, showroom, abschluss, app_ui, woerterbuch, erloeszuordnung.
+dispomsgs, baustellenfotos, dateien_status, dateien_archiv, dokumentation_regeln, kundenkataloge, qm_freigaben, nachfassen, anschlag_lesungen, brett, brettack, ketten, lehren, steuerfaelle, distanzmatrix, aufgabenerinnerung, aufgabenerinnerung_zurueck, bueroabschluss, buerokonfig, monatsabschluss, showroom, abschluss, app_ui, erloeszuordnung (24).
 
-**Nicht am KERN (Write-Skew, bleiben BLOB):** chat, nichtkonformitaeten, auditmappen, statistik_befunde, statistik_entscheidungen, ln_postfach, lnklaerung, sakrakanal, projekte, nachtraege, finanzen, statistik, baustelle_delete_audit, buero, anschlaege. Ein Schalter `schreib_zeile.<d>` für diese Domänen bleibt wirkungslos. Die Bank beweist das.
+**Nicht am KERN (Write-Skew, bleiben BLOB):** chat, nichtkonformitaeten, auditmappen, statistik_befunde, statistik_entscheidungen, ln_postfach, lnklaerung, sakrakanal, projekte, nachtraege, finanzen, statistik, baustelle_delete_audit, buero, anschlaege, admin_reset_audit, woerterbuch (17). Ein Schalter `schreib_zeile.<d>` für diese Domänen bleibt wirkungslos. Die Bank beweist das.
 
 Domänen an der Index-Tür: fileindex, chatindex.
 
@@ -205,6 +205,8 @@ Ergebnis je Domäne: `ok/regel`, 1 Kollision (ganzer Schlüssel), 0 Zeilen-RPC. 
 | baustelle_delete_audit | `alterVersuch`: ein Versuch je Baustelle (Kaskade) |
 | buero | `clientRequestId` / gleicher Inhalt eindeutig (`lohn/buero.js:261`, `:299`) |
 | anschlaege | `clientRequestId` / gleicher Inhalt über items (`anschlaege/repository.js:91`, `:118`); rufe hängt an items |
+| admin_reset_audit | derselbe Ruf (`clientRequestId`) = derselbe Eintrag, geprüft am **letzten** Listeneintrag (`lib/backup.js:1055-1060`, `:1347-1352`, `letzte.ruf === ruf`); neue ids tragen `Date.now()`, zwei gleichzeitige Rufe wären zwei Zeilen |
+| woerterbuch | « ein Wort, eine Bedeutung »: `annehmen` lehnt ab, wenn ein **anderer** Eintrag mit gleichem `wort` schon angenommen ist (`lib/smart/woerterbuch.js:110`, `schon_angenommen`). Zusätzlich Bank mit dem echten `annehmen`: zwei Bedeutungen gleichzeitig → genau eine angenommen, die andere `schon_angenommen` |
 
 Zurück an den KERN geht eine dieser Domänen erst, wenn eine der folgenden Bedingungen erfüllt ist:
 - Eine Wächter-Zeile (b) wird mitgeschrieben, z. B. ein Zähler- oder Merkmal-Eintrag in der Spezifikation, den jede solche Geste mitändert.
@@ -225,7 +227,41 @@ Ergebnis je Regel: `ok/regel`. Genau eine benannte Kollision `{teil, id}` dieser
 | lehren | `schon_geschlossen` (`erfahrung/repository.js:193`) | Ereignisse im Eintrag |
 | steuerfaelle | `clientRequestId` je Faden (`einsatzsteuerung/repository.js:89`) | Die Historie steht im Faden, also einem Eintrag |
 
-Ohne Regel über mehrere Einträge (nur `find` nach `id` oder Anhängen mit `uid()`): dispomsgs, baustellenfotos, dateien_status, dateien_archiv, dokumentation_regeln, kundenkataloge, qm_freigaben, anschlag_lesungen, brett, brettack, distanzmatrix, buerokonfig, admin_reset_audit, showroom, abschluss, app_ui, woerterbuch, erloeszuordnung.
+Wächter-Zeile (b) für woerterbuch und admin_reset_audit verworfen: Die Spezifikation kennt nur `id`, eine Zeile « angenommen je Wort » bzw. « letzter Ruf » wäre ein zweiter Eintragstyp in derselben Liste. Das ist nicht klein und nicht sauber, darum (a).
+
+### Nachprüfung je KERN-Domäne (Review U9, 31.10.)
+
+Gesucht im Client-Code je Schreiber (`.some(`, `.find(`, `.filter(...).length`, Summen, `max(`, Nummernkreise, « letzter Eintrag »). « Zeilenlokal » heißt: Die Prüfung liest nur den Eintrag, den die Geste auch schreibt; das CAS je Zeile schützt sie wie heute. Prüfungen über **andere** Schlüssel waren schon heute ohne gemeinsames CAS und sind unverändert.
+
+| Domäne (24 am KERN) | Regel über mehrere Einträge | gefunden | Lösung |
+|---|---|---|---|
+| dispomsgs | – (Anhängen mit eigener id) | nein (geprüft R12) | KERN |
+| baustellenfotos | Dublette über `fileId` (`dateien/repository.js:391`), `some(id)` beim Zurückholen (`:583`), Verschieben mit `schonDa` (`:660`) | nein — alle im Eintrag des Kastens; Verschieben schreibt beide Kästen in einer Tür-Schreibung (CAS auf beide Zeilen) | KERN, Zeile |
+| dateien_status | Status je `dateiId`, gleicher Status = kein Schreiben (`:128`) | nein | KERN, Zeile |
+| dateien_archiv | `alt` je id behält `entfallenAm` (`:310`); Status in `dateien_status` (anderer Schlüssel, unverändert) | nein | KERN, Zeile |
+| dokumentation_regeln | ein Wert `schwellen` | nein | KERN, Wert |
+| kundenkataloge | – | nein (geprüft R12) | KERN |
+| qm_freigaben | – | nein (geprüft R12) | KERN |
+| nachfassen | Nachfass-Nummer je Schlüssel (`audit/nachfassenRepository.js:106`) | nein — im Eintrag | KERN, Bank « Zeilen-Regeln » |
+| anschlag_lesungen | Signatur je Anschlag/Leser (`anschlaege/repository.js:421`); Gültigkeit liest `state:anschlaege` (anderer Schlüssel) | nein | KERN, Zeile |
+| brett, brettack | nur Demo-Saat (`legacy/App.jsx:2987`) und Migration lesend | nein | KERN |
+| ketten, lehren, steuerfaelle | im Eintrag | nein (geprüft) | KERN, Bank « Zeilen-Regeln » |
+| distanzmatrix | Cache je Paar `dist:art:von:nach` (`einsatzsteuerung/repository.js:282-407`), Lot-Schreibung ohne Invariante über Einträge | nein | KERN, Zeile |
+| aufgabenerinnerung, aufgabenerinnerung_zurueck | « schon erinnert heute » je `aufgabeId` (`todo/repository.js:147`, `:194`) | nein — im Eintrag | KERN, Bank « Zeilen-Regeln » |
+| bueroabschluss, monatsabschluss | im Eintrag des Monats | nein (geprüft) | KERN, Bank « Zeilen-Regeln » |
+| buerokonfig | Kondition je `maId` (`lohn/buero.js:651`, `:692`); `wennOffen` liest `bueroabschluss` (anderer Schlüssel) | nein | KERN, Zeile |
+| showroom | – | nein (geprüft R12) | KERN |
+| abschluss | « abgerechnet » je `week.tag` (`legacy/App.jsx:6418`) | nein | KERN, Zeile |
+| app_ui | zwei Werte `lang`, `standard` | nein | KERN, Wert |
+| erloeszuordnung | – | nein (geprüft R12) | KERN |
+| **admin_reset_audit** | « derselbe Ruf am letzten Eintrag » | **ja** | **(a) BLOB** (oben) |
+| **woerterbuch** | « ein Wort, eine Bedeutung » | **ja** | **(a) BLOB** (oben) |
+
+### N4 — Lese-Policy `rest_kv_eintraege_lesen` (Bank)
+
+`d9-pglite` › « N4 »: ein Mitarbeiter unter RLS (`set role authenticated`). Zeile sichtbar ⇔ KV-Schlüssel sichtbar, je der sieben Quellen; `erloeszuordnung` ist dem MA verborgen (0 Zeilen), `showroom` sichtbar. Mutationsprobe M6 (`using (true)`) → rot (Test « N4 Mutationsprobe M6 » und Lauf mit geänderter Migration).
+
+**Befund Rechte (nicht D9, nicht geändert):** `state:admin_reset_audit` und `state:baustelle_delete_audit` haben heute keine Zeile in `app_state_lesematrix`, also `app_state_lesbar = true`: Ein MA liest beide Audits schon heute im KV. Die Tabelle folgt dem KV genau (die Policy erfindet kein Recht). Sollen die Audits dem MA verborgen sein, gehört eine Zeile in `app_state_lesematrix` (eigenes Los Rechte); die Bank wird dann automatisch strenger (Zeile ⇔ KV).
 
 ### (c) Server
 

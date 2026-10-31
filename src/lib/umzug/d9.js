@@ -43,11 +43,9 @@ export const D9_KERN = Object.freeze([
   { domaene: "bueroabschluss", re: /^state:bueroabschluss$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "buerokonfig", re: /^state:buerokonfig$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "monatsabschluss", re: /^state:monatsabschluss$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
-  { domaene: "admin_reset_audit", re: /^state:admin_reset_audit$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "showroom", re: /^state:showroom$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "abschluss", re: /^state:abschluss$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "app_ui", re: /^app:ui$/, teile: [{ teil: "lang", pfad: "lang", form: "wert" }, { teil: "standard", pfad: "standard", form: "wert" }] },
-  { domaene: "woerterbuch", re: /^state:woerterbuch$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "erloeszuordnung", re: /^state:erloeszuordnung$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
 ]);
 
@@ -90,6 +88,8 @@ export const D9_BLOB_WRITE_SKEW = Object.freeze([
   { domaene: "baustelle_delete_audit", schluessel: "state:baustelle_delete_audit", pfad: null, form: "liste", regel: "alterVersuch : ein Versuch je Baustelle (Kaskade)" },
   { domaene: "buero", schluessel: "state:buero", pfad: null, form: "liste", regel: "clientRequestId / gleicher Inhalt eindeutig (lohn/buero.js:261, :299)" },
   { domaene: "anschlaege", schluessel: "state:anschlaege", pfad: "items", form: "liste", regel: "clientRequestId / gleicher Inhalt über items (anschlaege/repository.js:91, :118) ; rufe ↔ items" },
+  { domaene: "admin_reset_audit", schluessel: "state:admin_reset_audit", pfad: null, form: "liste", regel: "derselbe Ruf (clientRequestId) = derselbe Eintrag, geprüft am LETZTEN Listeneintrag ; neue ids mit Date.now() (lib/backup.js:1055, :1347)" },
+  { domaene: "woerterbuch", schluessel: "state:woerterbuch", pfad: null, form: "liste", regel: "ein Wort, eine Bedeutung : annehmen lehnt ab, wenn ein ANDERER Eintrag mit gleichem wort schon angenommen ist (smart/woerterbuch.js:110)" },
 ]);
 
 const kennung = (z) => (z && typeof z === "object" ? String(z.id || "") : String(z == null ? "" : z));
