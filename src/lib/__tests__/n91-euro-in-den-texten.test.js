@@ -58,17 +58,24 @@ describe("n°91 · aucun euro ne se compose à la main", () => {
   //  un insécable littéral dans la source est lui-même une faute (eslint,
   //  no-irregular-whitespace).
   // ============================================================
-  it("① la règle, sur tout le moteur : plus un seul `${…} €` brut, ET PAS D'€ EN DOUBLE", () => {
+  //  LA SECONDE BLINDSTELLE (K3-PRUEFER-W, GRUEN zu FEHLER 49/52, #43 6537462232) :
+  //  le banc ne regardait QUE le signe €. La mutation `${x} EUR` le laissait
+  //  vert — 6/6 — et 198 fichiers de paie verts avec lui. Or « EUR »,
+  //  « Euro » et « EURO » sont la MÊME faute : une monnaie écrite à la main
+  //  à côté d'un montant que `euro()` sait déjà rendre. Le motif les prend
+  //  toutes, et `\b` évite d'attraper « Europa » ou « europäisch ».
+  //  Mesuré sur le socle avant d'élargir : 0 occurrence des quatre formes.
+  it("① la règle, sur tout le moteur : aucune monnaie composée à la main, et aucune EN DOUBLE", () => {
     const coupables = [];
     for (const f of quellen()) {
       if (f.endsWith("lib/format.js")) continue;         // la définition d'euro()
       const src = readFileSync(f, "utf8");
-      for (const m of src.matchAll(/\$\{([^}]+)\}([ \u00a0]?)€/g)) {
-        const [, ausdruck, raum] = m;
+      for (const m of src.matchAll(/\$\{([^}]+)\}([ \u00a0]?)(€|(?:EUR|EURO|Euro|eur)\b)/g)) {
+        const [, ausdruck, raum, waehrung] = m;
         if (/^\s*euro\(/.test(ausdruck)) {
-          coupables.push(`${f} → ${m[0]}   (euro() porte déjà son € : retirer le second, sinon « 12,50 € € »)`);
+          coupables.push(`${f} → ${m[0]}   (euro() porte déjà son € : retirer le « ${waehrung} », sinon « 12,50 € ${waehrung} »)`);
         } else {
-          coupables.push(`${f} → ${m[0]}   (euro composé à la main${raum ? "" : ", sans même l'espace"} : passer par euro(…))`);
+          coupables.push(`${f} → ${m[0]}   (monnaie composée à la main${raum ? "" : ", sans même l'espace"} : passer par euro(…))`);
         }
       }
     }
