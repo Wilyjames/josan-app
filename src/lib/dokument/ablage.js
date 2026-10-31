@@ -66,6 +66,11 @@ import {
 } from "./objekt.js"; import { quittungenUebernehmen } from "./quittung.js"; import { fassungKandidatGleich } from "./fassungInhalt.js"; import { zeitraumKetteGleich, zeitraumSpur } from "./zeitraumKette.js";
 import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
 import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } from "./teilen.js";
+// K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A (#43 6533064417) — la RÈGLE de « qui
+// peut quitter la clé chaude » et les deux portes serveur vivent dans
+// versionenArchiv.js ; ce fichier ne fait que les appeler, derrière
+// read_from["dokumente:archiv"] (Standard AUS : rien ne change).
+import { archivAktiv, archivKette, ketteVereinen, haltegrundVon, auslagerPlan } from "./versionenArchiv.js";
 import {
   zonenVon, papierPflichten,
   unterschreiben as unterschreibenAufObjekt,
@@ -446,12 +451,62 @@ function unterschriftenStandVon(dok, gabarit, pflichten = undefined) {
   return unterschriftenStandRein(dok, zonenVon(gabarit, dok), { papier: p });
 }
 
+// ============================================================
+//  K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A — LA VERSION QUE LA NEUVE VIENT DE
+//  DÉPASSER S'EN VA, SI ELLE LE PEUT. UNE SEULE FOIS, ICI.
+//
+//  POURQUOI ici et pas dans chaque porte : `nachfuehren` et `versionAnlegen`
+//  créent toutes deux une version neuve, et deux copies d'une règle finissent
+//  par différer — alors deux chemins ne rangeraient plus pareil. La règle
+//  elle-même (signature, sortie, état) est dans versionenArchiv.js, et le
+//  SERVEUR la rejuge avant de déplacer quoi que ce soit : ce qui suit n'est
+//  qu'une demande, jamais une autorisation.
+//
+//  CE N'EST PAS UNE CONDITION DU GESTE. La version neuve est déjà rangée
+//  quand on arrive ici. Un départ qui n'a pas lieu — interrupteur éteint,
+//  porte absente, droit manquant, version déplacée entre-temps — laisse la
+//  fiche dans la clé, exactement comme aujourd'hui, et le geste reste bon.
+//  C'est pourquoi rien n'est jeté et pourquoi le retour n'est pas attendu par
+//  l'appelant : l'écran ne doit pas clignoter pour un ménage.
+//
+//  Elle ne part JAMAIS si elle porte une signature ou une sortie : le plan
+//  (`auslagerPlan`) la juge sur la liste TELLE QU'ELLE EST APRÈS l'écriture,
+//  donc en sachant que la neuve la dépasse.
+// ============================================================
+async function vorgaengerAuslagern(vorgaenger, listeNachher) {
+  const alt = normDokument(vorgaenger);
+  if (!alt || !alt.id) return { ok: false, grund: "ohne_id" };
+  if (!(await archivAktiv())) return { ok: false, grund: "schalter_aus" };
+  // Le verdict se prend sur la liste d'APRÈS : c'est là que la neuve dépasse
+  // l'ancienne. Sur la liste d'avant, l'ancienne faisait encore foi.
+  const eintrag = auslagerPlan(listeNachher).find((x) => x.id === alt.id);
+  if (!eintrag || eintrag.haltegrund !== null) {
+    return { ok: false, grund: "gehalten", haltegrund: (eintrag && eintrag.haltegrund) || haltegrundVon(alt) };
+  }
+  const gv = gelesenVersion(DOKUMENTE_KEY);
+  if (!gv || !gv.da || gv.v == null) return { ok: false, grund: "ohne_version" };
+  const { versionArchivieren } = await import("./versionenArchiv.js");
+  const r = await versionArchivieren(DOKUMENTE_KEY, alt.id, gv.v);
+  if (r && r.ok) dokumentSpur("ausgangsdokument_version_archiviert", alt, { wurzel: alt.wurzel || alt.id, version: alt.version });
+  return r;
+}
+
 const _ablageRoh = {
   // ---------------- lecture ----------------
   async liste() { return lies(); },
 
-  /** La chaîne complète d'un document (version 1 → dernière). */
-  async kette(wurzel) { return versionsKette(await lies(), wurzel); },
+  /** La chaîne complète d'un document (version 1 → dernière).
+   *  DOK-SCHLANK A : ce qui a quitté la clé est RECHARGÉ ici — c'est par cette
+   *  porte que « Versionen anzeigen » retrouve la chaîne entière. R3 (#36) :
+   *  SANS regarder l'interrupteur, parce que le passage du script n'en dépend
+   *  pas et qu'éteint, l'archive peut être pleine. L'archive ne remplace
+   *  jamais une fiche de la clé (ketteVereinen : la clé est la source). */
+  async kette(wurzel) {
+    const kv = versionsKette(await lies(), wurzel);
+    // Pas de garde d'interrupteur ICI : lire ne perd jamais une fassung.
+    const aus = await archivKette(wurzel);
+    return aus.length ? ketteVereinen(kv, aus) : kv;
+  },
 
   /** La version qui fait foi aujourd'hui. */
   async aktuell(wurzel) { return aktuelleVersion(await lies(), wurzel); },
@@ -587,7 +642,16 @@ const _ablageRoh = {
     zuErgaenzen = quittungenUebernehmen(letzte.zuErgaenzen, zuErgaenzen); // W2 · 26.10.2026 : la quittance du LN-Manager passe sur la fassung recomposée (dokument/quittung.js)
     // R35 · 27.10.2026 : le comparatif vit dans fassungInhalt.js — la signature (fassungStand.js) juge par LE MÊME.
     if (fassungKandidatGleich(letzte, { akte: nummer, zeitraum, felder, tabellen, zuErgaenzen }) === true) return { art: "unveraendert", dokument: letzte }; if (nurGeburt) return { art: "unveraendert", gehalten: true, dokument: letzte };   // K4-PLANFOLGER-TIEFE · 30.10.2026 (PRÜFER-25 Auflage (b)) : `nurGeburt` — der Lade-Durchgang des planFolgers (`anlass: "laden"`) legt nur Geburten an ; eine bestehende Kette wird gehalten, nie versioniert, auch wenn seine Köpfe sie nicht sahen. Gesten (LnwTab, PhaseCSchirme, ketten/repository) rufen ohne die Marke (docs/PLANFOLGER-FRISCHE.md).
-    const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
+    const r = neueVersion(letzte, { id: String(id || "").trim() || "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen,
+      nurBeiAenderung: { akte: nummer, zeitraum } });   // DOK-SCHLANK B : la seconde serrure (objekt.js#neueVersion) — le contenu doit AVOIR changé
+    // La seconde serrure dit la MÊME chose que la première, et de la même
+    // façon : « unveraendert », pas un refus. Deux serrures qui donneraient
+    // deux réponses différentes seraient un changement de comportement
+    // déguisé en garde — et le planFolger, qui lit `art`, verrait passer un
+    // refus là où il attend un non-événement. Retirer l'une OU l'autre laisse
+    // donc le comportement intact ; il faut retirer les DEUX pour refaire
+    // naître les 674 versions vides.
+    if (r.refus && r.refus.code === "inhalt_unveraendert") return { art: "unveraendert", dokument: letzte };
     if (r.refus) return r;
     // Le numéro d'AKTE a pu naître après la version précédente : la version
     // neuve le porte, et la période suit le plan.
@@ -596,6 +660,7 @@ const _ablageRoh = {
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
     dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) });
+    await vorgaengerAuslagern(letzte, setze(liste, neu));   // DOK-SCHLANK A : la dépassée s'en va si elle le peut (schalter AUS = rien)
     return { art: "neue_version", dokument: neu };
   },
 
@@ -1500,6 +1565,7 @@ const _ablageRoh = {
     await sSet(DOKUMENTE_KEY, setze(liste, r.dokument), nurDok(r.dokument));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_version", r.dokument, { vorgaenger: alt.id, vorgaengerVersion: alt.version, grund: grund || null });
+    await vorgaengerAuslagern(alt, setze(liste, r.dokument));   // DOK-SCHLANK A : idem, par le MÊME chemin
     return r;
   },
 

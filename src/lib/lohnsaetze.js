@@ -795,7 +795,7 @@ async function tabellenSpiegel(sd, drole) {
 // ============================================================
 /** Ce profil peut-il ÉCRIRE la clef de paie ? Voir la paie (garde-fou ①) ET
  *  écrire le domaine « lohn » de la matrice vivante. */
-function lohnSchreibrecht(drole) {
+export function lohnSchreibrecht(drole) {
   return darfLohnsaetzePflegen(drole) && darfSchreiben("lohn", drole, schreibRechteAktuell());   // QCM R1 : le droit propre ; la porte serveur (schreibmatrix state:lohnsaetze → lohn) reste en plus
 }
 

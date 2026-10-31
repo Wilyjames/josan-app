@@ -8604,9 +8604,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1616)",
    "tor": "dokumentAblage.archivieren",
-   "torOrt": "src/lib/dokument/ablage.js:1550",
+   "torOrt": "src/lib/dokument/ablage.js:1616",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "",
@@ -8641,7 +8641,7 @@
      "porte": "dokumentAblage.archivieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1553",
+     "zeile": "src/lib/dokument/ablage.js:1619",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -8676,9 +8676,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1616)",
    "tor": "dokumentAblage.archivieren",
-   "torOrt": "src/lib/dokument/ablage.js:1550",
+   "torOrt": "src/lib/dokument/ablage.js:1616",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
@@ -8738,7 +8738,7 @@
      "porte": "dokumentAblage.archivieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8746,14 +8746,14 @@
      "porte": "dokumentAblage.archivieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1557",
+     "zeile": "src/lib/dokument/ablage.js:1623",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_archiviert",
-      "quelle": "src/lib/dokument/ablage.js:1557"
+      "quelle": "src/lib/dokument/ablage.js:1620"
      },
      "gelesen": "une seule ligne ausgangsdokument_archiviert et une seule étape archiviert dans le verlauf de la fiche"
     },
@@ -8761,7 +8761,7 @@
      "porte": "dokumentAblage.archivieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1555",
+     "zeile": "src/lib/dokument/ablage.js:1621",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la fiche déjà archivée, la porte refuse schon_archiviert : aucune seconde étape, aucune seconde ligne",
@@ -8771,7 +8771,7 @@
      "porte": "dokumentAblage.archivieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1563",
+     "zeile": "src/lib/dokument/ablage.js:1629",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_archiviert",
@@ -8832,9 +8832,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1616)",
    "tor": "dokumentAblage.archivieren",
-   "torOrt": "src/lib/dokument/ablage.js:1550",
+   "torOrt": "src/lib/dokument/ablage.js:1616",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
@@ -8869,7 +8869,7 @@
      "porte": "dokumentAblage.archivieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben",
@@ -8916,9 +8916,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1616)",
    "tor": "dokumentAblage.archivieren",
-   "torOrt": "src/lib/dokument/ablage.js:1550",
+   "torOrt": "src/lib/dokument/ablage.js:1616",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : second onglet, même archivage",
@@ -8930,13 +8930,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_archiviert",
-    "quelle": "src/lib/dokument/ablage.js:1557",
+    "quelle": "src/lib/dokument/ablage.js:1620",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1561"
+      "clefQuelle": "src/lib/dokument/ablage.js:1627"
      },
      {
       "was": "état final",
@@ -8966,16 +8966,16 @@
      "porte": "dokumentAblage.archivieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1561",
+     "zeile": "src/lib/dokument/ablage.js:1627",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_archiviert",
-     "quelle": "src/lib/dokument/ablage.js:1557",
+     "quelle": "src/lib/dokument/ablage.js:1620",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1561"
+      "clefQuelle": "src/lib/dokument/ablage.js:1627"
      },
      "endzustand": "la fiche est archivée une seule fois, par le premier onglet ; la seconde écriture, rejouée sur l'état frais, voit archiviert et refuse"
     }
@@ -9011,9 +9011,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1691)",
    "tor": "dokumentAblage.exportieren",
-   "torOrt": "src/lib/dokument/ablage.js:1625",
+   "torOrt": "src/lib/dokument/ablage.js:1691",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -9066,7 +9066,7 @@
      "porte": "dokumentAblage.exportieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9074,7 +9074,7 @@
      "porte": "dokumentAblage.exportieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1649",
+     "zeile": "src/lib/dokument/ablage.js:1715",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -9084,7 +9084,7 @@
      "porte": "dokumentAblage.exportieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1629",
+     "zeile": "src/lib/dokument/ablage.js:1695",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente : chaque appel tire un PDF neuf (dateiId dokp-<uid>), remplace ausgabe et écrit une nouvelle ligne au Verlauf",
@@ -9094,7 +9094,7 @@
      "porte": "dokumentAblage.exportieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1655",
+     "zeile": "src/lib/dokument/ablage.js:1721",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_exportiert",
@@ -9162,9 +9162,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1691)",
    "tor": "dokumentAblage.exportieren",
-   "torOrt": "src/lib/dokument/ablage.js:1625",
+   "torOrt": "src/lib/dokument/ablage.js:1691",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -9176,7 +9176,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1652"
+     "quelle": "src/lib/dokument/ablage.js:1718"
     }
    },
    "erwartet": {
@@ -9200,7 +9200,7 @@
      "porte": "dokumentAblage.exportieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -9247,9 +9247,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1625)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1691)",
    "tor": "dokumentAblage.exportieren",
-   "torOrt": "src/lib/dokument/ablage.js:1625",
+   "torOrt": "src/lib/dokument/ablage.js:1691",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -9265,7 +9265,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1652"
+      "clefQuelle": "src/lib/dokument/ablage.js:1718"
      },
      {
       "was": "état final",
@@ -9295,14 +9295,14 @@
      "porte": "dokumentAblage.exportieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1652",
+     "zeile": "src/lib/dokument/ablage.js:1718",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1652"
+      "clefQuelle": "src/lib/dokument/ablage.js:1718"
      },
      "endzustand": "la fiche porte la ausgabe du second onglet (dernier écrit) ; les deux PDF sont au magasin d'octets et deux lignes exportiert sont au Verlauf, rien de perdu côté liste"
     }
@@ -9338,9 +9338,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:859)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:924)",
    "tor": "dokumentAblage.freigeben",
-   "torOrt": "src/lib/dokument/ablage.js:859",
+   "torOrt": "src/lib/dokument/ablage.js:924",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde"
@@ -9402,9 +9402,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:859)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:924)",
    "tor": "dokumentAblage.freigeben",
-   "torOrt": "src/lib/dokument/ablage.js:859",
+   "torOrt": "src/lib/dokument/ablage.js:924",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -9455,7 +9455,7 @@
      "porte": "dokumentAblage.freigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9463,7 +9463,7 @@
      "porte": "dokumentAblage.freigeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:865",
+     "zeile": "src/lib/dokument/ablage.js:930",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -9473,7 +9473,7 @@
      "porte": "dokumentAblage.freigeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:863",
+     "zeile": "src/lib/dokument/ablage.js:928",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une version déjà libérée, la porte rend la décision qui existe (unveraendert true) sans tirer de PDF ni écrire de ligne",
@@ -9483,7 +9483,7 @@
      "porte": "dokumentAblage.freigeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:917",
+     "zeile": "src/lib/dokument/ablage.js:982",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_freigegeben",
@@ -9538,9 +9538,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:859)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:924)",
    "tor": "dokumentAblage.freigeben",
-   "torOrt": "src/lib/dokument/ablage.js:859",
+   "torOrt": "src/lib/dokument/ablage.js:924",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Qualitätsmanagement",
@@ -9552,7 +9552,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:915"
+     "quelle": "src/lib/dokument/ablage.js:980"
     }
    },
    "erwartet": {
@@ -9576,7 +9576,7 @@
      "porte": "dokumentAblage.freigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -9627,9 +9627,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:859)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:924)",
    "tor": "dokumentAblage.freigeben",
-   "torOrt": "src/lib/dokument/ablage.js:859",
+   "torOrt": "src/lib/dokument/ablage.js:924",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Bettina Rau",
@@ -9645,7 +9645,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:915"
+      "clefQuelle": "src/lib/dokument/ablage.js:980"
      },
      {
       "was": "état final",
@@ -9675,14 +9675,14 @@
      "porte": "dokumentAblage.freigeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:915",
+     "zeile": "src/lib/dokument/ablage.js:980",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:915"
+      "clefQuelle": "src/lib/dokument/ablage.js:980"
      },
      "endzustand": "une seule décision freigabe, celle du premier onglet ; la seconde écriture, rejouée sur l'état frais, rend unveraendert avec la libération existante et n'écrit rien"
     }
@@ -9722,9 +9722,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1834)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1900)",
    "tor": "dokumentAblage.geteilt",
-   "torOrt": "src/lib/dokument/ablage.js:1834",
+   "torOrt": "src/lib/dokument/ablage.js:1900",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Marek Wolf",
@@ -9784,7 +9784,7 @@
      "porte": "dokumentAblage.geteilt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9792,7 +9792,7 @@
      "porte": "dokumentAblage.geteilt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1841",
+     "zeile": "src/lib/dokument/ablage.js:1907",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -9802,7 +9802,7 @@
      "porte": "dokumentAblage.geteilt",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1838",
+     "zeile": "src/lib/dokument/ablage.js:1904",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente : chaque appel ajoute un fait de partage et une ligne au Verlauf ; seule la marque verteilt est posée une fois (la première sortie fait foi) et l'état reste gesendet",
@@ -9812,7 +9812,7 @@
      "porte": "dokumentAblage.geteilt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1883",
+     "zeile": "src/lib/dokument/ablage.js:1949",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_gesendet",
@@ -9884,9 +9884,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1834)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1900)",
    "tor": "dokumentAblage.geteilt",
-   "torOrt": "src/lib/dokument/ablage.js:1834",
+   "torOrt": "src/lib/dokument/ablage.js:1900",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Qualitätsmanagement",
@@ -9920,7 +9920,7 @@
      "porte": "dokumentAblage.geteilt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
@@ -9971,9 +9971,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1834)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1900)",
    "tor": "dokumentAblage.geteilt",
-   "torOrt": "src/lib/dokument/ablage.js:1834",
+   "torOrt": "src/lib/dokument/ablage.js:1900",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -9988,7 +9988,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1880"
+      "clefQuelle": "src/lib/dokument/ablage.js:1946"
      },
      {
       "was": "état final",
@@ -10018,14 +10018,14 @@
      "porte": "dokumentAblage.geteilt",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1880",
+     "zeile": "src/lib/dokument/ablage.js:1946",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1880"
+      "clefQuelle": "src/lib/dokument/ablage.js:1946"
      },
      "endzustand": "umlauf porte deux faits de partage, celui de Marek Wolf et celui de Carla Ihde ; l'état est gesendet et la marque verteilt vient du premier onglet"
     }
@@ -10065,9 +10065,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1125)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1190)",
    "tor": "dokumentAblage.heruntergeladen",
-   "torOrt": "src/lib/dokument/ablage.js:1125",
+   "torOrt": "src/lib/dokument/ablage.js:1190",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Marek Wolf"
@@ -10119,7 +10119,7 @@
      "porte": "dokumentAblage.heruntergeladen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1125",
+     "zeile": "src/lib/dokument/ablage.js:1190",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10127,7 +10127,7 @@
      "porte": "dokumentAblage.heruntergeladen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1135",
+     "zeile": "src/lib/dokument/ablage.js:1200",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10137,7 +10137,7 @@
      "porte": "dokumentAblage.heruntergeladen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1127",
+     "zeile": "src/lib/dokument/ablage.js:1192",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente : chaque appel ajoute une entrée de circulation et une ligne au Verlauf ; la version n'est pas figée et aucune marque verteilt n'est posée",
@@ -10147,7 +10147,7 @@
      "porte": "dokumentAblage.heruntergeladen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1148",
+     "zeile": "src/lib/dokument/ablage.js:1213",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_heruntergeladen",
@@ -10218,9 +10218,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1125)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1190)",
    "tor": "dokumentAblage.heruntergeladen",
-   "torOrt": "src/lib/dokument/ablage.js:1125",
+   "torOrt": "src/lib/dokument/ablage.js:1190",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -10235,7 +10235,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1146"
+      "clefQuelle": "src/lib/dokument/ablage.js:1211"
      },
      {
       "was": "état final",
@@ -10265,14 +10265,14 @@
      "porte": "dokumentAblage.heruntergeladen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1146",
+     "zeile": "src/lib/dokument/ablage.js:1211",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1146"
+      "clefQuelle": "src/lib/dokument/ablage.js:1211"
      },
      "endzustand": "umlauf porte deux entrées heruntergeladen, celle de Marek Wolf et celle de Carla Ihde ; rien de perdu, la version reste corrigeable en place"
     }
@@ -10311,9 +10311,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1125)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1190)",
    "tor": "dokumentAblage.heruntergeladen",
-   "torOrt": "src/lib/dokument/ablage.js:1125",
+   "torOrt": "src/lib/dokument/ablage.js:1190",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Jonas Reuter",
@@ -10324,7 +10324,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1146"
+     "quelle": "src/lib/dokument/ablage.js:1211"
     }
    },
    "erwartet": {
@@ -10386,9 +10386,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1051)",
    "tor": "dokumentAblage.korrekturAnfordern",
-   "torOrt": "src/lib/dokument/ablage.js:986",
+   "torOrt": "src/lib/dokument/ablage.js:1051",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "feld",
@@ -10425,7 +10425,7 @@
      "porte": "dokumentAblage.korrekturAnfordern",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1003",
+     "zeile": "src/lib/dokument/ablage.js:1068",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -10464,9 +10464,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1051)",
    "tor": "dokumentAblage.korrekturAnfordern",
-   "torOrt": "src/lib/dokument/ablage.js:986",
+   "torOrt": "src/lib/dokument/ablage.js:1051",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "feld",
@@ -10527,7 +10527,7 @@
      "porte": "dokumentAblage.korrekturAnfordern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:986",
+     "zeile": "src/lib/dokument/ablage.js:1051",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10535,7 +10535,7 @@
      "porte": "dokumentAblage.korrekturAnfordern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:998",
+     "zeile": "src/lib/dokument/ablage.js:1063",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10545,7 +10545,7 @@
      "porte": "dokumentAblage.korrekturAnfordern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:996",
+     "zeile": "src/lib/dokument/ablage.js:1061",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "une demande identique encore ouverte (même version, même art, même personne, même motif, mêmes cellules) est retrouvée et rendue (wiederholung true) : rien n'est écrit, rien n'entre au journal",
@@ -10555,7 +10555,7 @@
      "porte": "dokumentAblage.korrekturAnfordern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1046",
+     "zeile": "src/lib/dokument/ablage.js:1111",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_korrektur_angefordert",
@@ -10610,9 +10610,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1051)",
    "tor": "dokumentAblage.korrekturAnfordern",
-   "torOrt": "src/lib/dokument/ablage.js:986",
+   "torOrt": "src/lib/dokument/ablage.js:1051",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "feld",
@@ -10649,7 +10649,7 @@
      "porte": "dokumentAblage.korrekturAnfordern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:992",
+     "zeile": "src/lib/dokument/ablage.js:1057",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -10700,9 +10700,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1051)",
    "tor": "dokumentAblage.korrekturAnfordern",
-   "torOrt": "src/lib/dokument/ablage.js:986",
+   "torOrt": "src/lib/dokument/ablage.js:1051",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "feld",
@@ -10720,7 +10720,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1043"
+      "clefQuelle": "src/lib/dokument/ablage.js:1108"
      },
      {
       "was": "état final",
@@ -10750,14 +10750,14 @@
      "porte": "dokumentAblage.korrekturAnfordern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1043",
+     "zeile": "src/lib/dokument/ablage.js:1108",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1043"
+      "clefQuelle": "src/lib/dokument/ablage.js:1108"
      },
      "endzustand": "deux décisions korrektur_angefordert sont ouvertes sur la version, la première et celle du second onglet (motif différent) : rejouée sur la fiche fraîche, la seconde s'ajoute, rien de perdu"
     }
@@ -10797,9 +10797,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1575)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1641)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1575",
+   "torOrt": "src/lib/dokument/ablage.js:1641",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -10856,7 +10856,7 @@
      "porte": "dokumentAblage.rueckgabe",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10864,7 +10864,7 @@
      "porte": "dokumentAblage.rueckgabe",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1581",
+     "zeile": "src/lib/dokument/ablage.js:1647",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10874,7 +10874,7 @@
      "porte": "dokumentAblage.rueckgabe",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1575",
+     "zeile": "src/lib/dokument/ablage.js:1641",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'empreinte des octets est pesée avant le dépôt : si la fiche porte déjà cette pièce pour la même version et la même semaine, elle est rendue telle quelle (wiederholung true), rien n'est déposé ni écrit ; une autre pièce remplace la précédente ; sans WebCrypto rien ne se compare",
@@ -10884,7 +10884,7 @@
      "porte": "dokumentAblage.rueckgabe",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1613",
+     "zeile": "src/lib/dokument/ablage.js:1679",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_rueckgabe",
@@ -10942,9 +10942,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1575)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1641)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1575",
+   "torOrt": "src/lib/dokument/ablage.js:1641",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -10961,7 +10961,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1611"
+     "quelle": "src/lib/dokument/ablage.js:1677"
     }
    },
    "erwartet": {
@@ -10985,7 +10985,7 @@
      "porte": "dokumentAblage.rueckgabe",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -11032,9 +11032,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1575)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1641)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1575",
+   "torOrt": "src/lib/dokument/ablage.js:1641",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -11055,7 +11055,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1611"
+      "clefQuelle": "src/lib/dokument/ablage.js:1677"
      },
      {
       "was": "état final",
@@ -11085,14 +11085,14 @@
      "porte": "dokumentAblage.rueckgabe",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1611",
+     "zeile": "src/lib/dokument/ablage.js:1677",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1611"
+      "clefQuelle": "src/lib/dokument/ablage.js:1677"
      },
      "endzustand": "la fiche porte la pièce du second onglet (une autre pièce remplace la précédente) ; l'état reste « zurück erhalten » et la porte rend hinweis gleicher_zustand ; les deux octets sont au magasin et deux lignes rueckgabe au Verlauf"
     }
@@ -11128,9 +11128,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1695)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1761)",
    "tor": "dokumentAblage.versenden",
-   "torOrt": "src/lib/dokument/ablage.js:1695",
+   "torOrt": "src/lib/dokument/ablage.js:1761",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -11193,7 +11193,7 @@
      "porte": "dokumentAblage.versenden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11201,7 +11201,7 @@
      "porte": "dokumentAblage.versenden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1794",
+     "zeile": "src/lib/dokument/ablage.js:1860",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -11211,7 +11211,7 @@
      "porte": "dokumentAblage.versenden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1699",
+     "zeile": "src/lib/dokument/ablage.js:1765",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la porte relit qui cette version a déjà atteint et ne sonne que chez les autres ; si tous l'ont déjà et que le responsable de collecte ne change pas, rien n'est tiré, rien ne sonne, rien n'est écrit (wiederholung true)",
@@ -11221,7 +11221,7 @@
      "porte": "dokumentAblage.versenden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1800",
+     "zeile": "src/lib/dokument/ablage.js:1866",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_gesendet",
@@ -11231,7 +11231,7 @@
      "porte": "dokumentAblage.versenden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1776",
+     "zeile": "src/lib/dokument/ablage.js:1842",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -11294,9 +11294,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1695)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1761)",
    "tor": "dokumentAblage.versenden",
-   "torOrt": "src/lib/dokument/ablage.js:1695",
+   "torOrt": "src/lib/dokument/ablage.js:1761",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -11317,7 +11317,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1798"
+     "quelle": "src/lib/dokument/ablage.js:1864"
     }
    },
    "erwartet": {
@@ -11341,7 +11341,7 @@
      "porte": "dokumentAblage.versenden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
@@ -11391,9 +11391,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1695)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1761)",
    "tor": "dokumentAblage.versenden",
-   "torOrt": "src/lib/dokument/ablage.js:1695",
+   "torOrt": "src/lib/dokument/ablage.js:1761",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -11418,7 +11418,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1798"
+      "clefQuelle": "src/lib/dokument/ablage.js:1864"
      },
      {
       "was": "état final",
@@ -11448,14 +11448,14 @@
      "porte": "dokumentAblage.versenden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1798",
+     "zeile": "src/lib/dokument/ablage.js:1864",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1798"
+      "clefQuelle": "src/lib/dokument/ablage.js:1864"
      },
      "endzustand": "les deux destinataires sont atteints : M01 par le premier onglet, M03 par le second qui, rejoué sur la fiche fraîche, ne sonne que chez les personnes pas encore atteintes ; umlauf porte deux faits app_gesendet et l'état est gesendet une seule fois"
     }
@@ -11494,9 +11494,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1483)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1548)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1483",
+   "torOrt": "src/lib/dokument/ablage.js:1548",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach der Unterschrift, neue Fassung ohne Unterschriften",
@@ -11558,9 +11558,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1483)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1548)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1483",
+   "torOrt": "src/lib/dokument/ablage.js:1548",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -11619,7 +11619,7 @@
      "porte": "dokumentAblage.versionAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -11627,14 +11627,14 @@
      "porte": "dokumentAblage.versionAnlegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1494",
+     "zeile": "src/lib/dokument/ablage.js:1559",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_nachfolger",
-      "quelle": "src/lib/dokument/ablage.js:1495"
+      "quelle": "src/lib/dokument/ablage.js:1557"
      },
      "gelesen": "une seule version 2 chaînée à la version 1 et une seule ligne ausgangsdokument_version ; le second clic est refusé et nomme la suite qui existe"
     },
@@ -11642,7 +11642,7 @@
      "porte": "dokumentAblage.versionAnlegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1487",
+     "zeile": "src/lib/dokument/ablage.js:1552",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une version qui a déjà une suite, la porte refuse schon_nachfolger en nommant la suite : la chaîne ne bifurque pas, rien n'est écrit",
@@ -11652,7 +11652,7 @@
      "porte": "dokumentAblage.versionAnlegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1502",
+     "zeile": "src/lib/dokument/ablage.js:1567",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_version",
@@ -11706,9 +11706,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1483)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1548)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1483",
+   "torOrt": "src/lib/dokument/ablage.js:1548",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -11743,7 +11743,7 @@
      "porte": "dokumentAblage.versionAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -11793,9 +11793,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1483)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1548)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1483",
+   "torOrt": "src/lib/dokument/ablage.js:1548",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : second onglet, même nouvelle version",
@@ -11807,13 +11807,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_nachfolger",
-    "quelle": "src/lib/dokument/ablage.js:1495",
+    "quelle": "src/lib/dokument/ablage.js:1557",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1500"
+      "clefQuelle": "src/lib/dokument/ablage.js:1565"
      },
      {
       "was": "état final",
@@ -11843,16 +11843,16 @@
      "porte": "dokumentAblage.versionAnlegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1500",
+     "zeile": "src/lib/dokument/ablage.js:1565",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_nachfolger",
-     "quelle": "src/lib/dokument/ablage.js:1495",
+     "quelle": "src/lib/dokument/ablage.js:1557",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1500"
+      "clefQuelle": "src/lib/dokument/ablage.js:1565"
      },
      "endzustand": "la chaîne porte une seule version 2, celle du premier onglet ; la seconde écriture, rejouée sur la liste fraîche, trouve la suite et refuse"
     }
@@ -11891,9 +11891,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1512)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1578)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1512",
+   "torOrt": "src/lib/dokument/ablage.js:1578",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -11955,9 +11955,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1512)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1578)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1512",
+   "torOrt": "src/lib/dokument/ablage.js:1578",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -12017,7 +12017,7 @@
      "porte": "dokumentAblage.zustand",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -12025,14 +12025,14 @@
      "porte": "dokumentAblage.zustand",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1519",
+     "zeile": "src/lib/dokument/ablage.js:1585",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "gleicher_zustand",
-      "quelle": "src/lib/dokument/objekt.js:946"
+      "quelle": "src/lib/dokument/objekt.js:947"
      },
      "gelesen": "une seule étape gesendet dans le verlauf de la fiche et une seule ligne ausgangsdokument_gesendet"
     },
@@ -12040,7 +12040,7 @@
      "porte": "dokumentAblage.zustand",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1516",
+     "zeile": "src/lib/dokument/ablage.js:1582",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée vers le même état, la grammaire des transitions refuse gleicher_zustand : aucune seconde étape, aucune seconde ligne",
@@ -12050,7 +12050,7 @@
      "porte": "dokumentAblage.zustand",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1522",
+     "zeile": "src/lib/dokument/ablage.js:1588",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_gesendet",
@@ -12104,9 +12104,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1512)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1578)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1512",
+   "torOrt": "src/lib/dokument/ablage.js:1578",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -12142,7 +12142,7 @@
      "porte": "dokumentAblage.zustand",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -12192,9 +12192,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1512)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1578)",
    "tor": "dokumentAblage.zustand",
-   "torOrt": "src/lib/dokument/ablage.js:1512",
+   "torOrt": "src/lib/dokument/ablage.js:1578",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "archiviert",
@@ -12211,7 +12211,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1520"
+      "clefQuelle": "src/lib/dokument/ablage.js:1586"
      },
      {
       "was": "état final",
@@ -12241,14 +12241,14 @@
      "porte": "dokumentAblage.zustand",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1520",
+     "zeile": "src/lib/dokument/ablage.js:1586",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1520"
+      "clefQuelle": "src/lib/dokument/ablage.js:1586"
      },
      "endzustand": "le verlauf de la fiche porte les deux étapes, Entwurf vers gesendet puis gesendet vers archiviert, et l'état final est archiviert : la seconde écriture est rejouée sur la fiche fraîche où gesendet permet archiviert"
     }
@@ -20261,9 +20261,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1125)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1190)",
    "tor": "dokumentAblage.heruntergeladen",
-   "torOrt": "src/lib/dokument/ablage.js:1125",
+   "torOrt": "src/lib/dokument/ablage.js:1190",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Marek Wolf",
@@ -20274,7 +20274,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1146"
+     "quelle": "src/lib/dokument/ablage.js:1211"
     }
    },
    "erwartet": {
@@ -21863,9 +21863,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1550)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1616)",
    "tor": "dokumentAblage.archivieren",
-   "torOrt": "src/lib/dokument/ablage.js:1550",
+   "torOrt": "src/lib/dokument/ablage.js:1616",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
@@ -21900,7 +21900,7 @@
      "porte": "dokumentAblage.archivieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben",
@@ -22050,9 +22050,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1834)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1900)",
    "tor": "dokumentAblage.geteilt",
-   "torOrt": "src/lib/dokument/ablage.js:1834",
+   "torOrt": "src/lib/dokument/ablage.js:1900",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Marek Wolf",
@@ -22086,7 +22086,7 @@
      "porte": "dokumentAblage.geteilt",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
@@ -22135,9 +22135,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1695)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1761)",
    "tor": "dokumentAblage.versenden",
-   "torOrt": "src/lib/dokument/ablage.js:1695",
+   "torOrt": "src/lib/dokument/ablage.js:1761",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -22158,7 +22158,7 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1798"
+     "quelle": "src/lib/dokument/ablage.js:1864"
     }
    },
    "erwartet": {
@@ -22182,7 +22182,7 @@
      "porte": "dokumentAblage.versenden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Dokumente in der App senden“ nicht schreiben",
@@ -24032,9 +24032,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1179)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1244)",
    "tor": "dokumentAblage.anManagerZurueck",
-   "torOrt": "src/lib/dokument/ablage.js:1179",
+   "torOrt": "src/lib/dokument/ablage.js:1244",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -24046,13 +24046,13 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1213"
+     "quelle": "src/lib/dokument/ablage.js:1278"
     }
    },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "rueckweg_nur_beteiligte",
-    "quelle": "src/lib/dokument/ablage.js:1199"
+    "quelle": "src/lib/dokument/ablage.js:1261"
    },
    "lesen": [
     {
@@ -24074,7 +24074,7 @@
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "refus",
      "motif": "rueckweg_nur_beteiligte",
-     "quelle": "src/lib/dokument/ablage.js:1199",
+     "quelle": "src/lib/dokument/ablage.js:1261",
      "erwartung": "V1 contredit par la source : le droit dateien est retiré à l'Einsatzleitung, qui n'a ni signé ni ouvert le LN ; la porte la refuse alors comme non participante, alors qu'avec le droit elle passait"
     }
    ],
@@ -29994,9 +29994,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1179)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1244)",
    "tor": "dokumentAblage.anManagerZurueck",
-   "torOrt": "src/lib/dokument/ablage.js:1179",
+   "torOrt": "src/lib/dokument/ablage.js:1244",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -30072,7 +30072,7 @@
      "porte": "dokumentAblage.anManagerZurueck",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1179",
+     "zeile": "src/lib/dokument/ablage.js:1244",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30080,7 +30080,7 @@
      "porte": "dokumentAblage.anManagerZurueck",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1199",
+     "zeile": "src/lib/dokument/ablage.js:1264",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30090,7 +30090,7 @@
      "porte": "dokumentAblage.anManagerZurueck",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1181",
+     "zeile": "src/lib/dokument/ablage.js:1246",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée tant que la version et le nombre de signatures n'ont pas bougé, la porte retrouve le retour existant : rien n'est tiré, rien ne sonne, rien n'est écrit",
@@ -30100,7 +30100,7 @@
      "porte": "dokumentAblage.anManagerZurueck",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1215",
+     "zeile": "src/lib/dokument/ablage.js:1280",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_zurueck_an_manager",
@@ -30110,7 +30110,7 @@
      "porte": "dokumentAblage.anManagerZurueck",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:435",
+     "zeile": "src/lib/dokument/ablage.js:440",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -30168,9 +30168,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1179)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1244)",
    "tor": "dokumentAblage.anManagerZurueck",
-   "torOrt": "src/lib/dokument/ablage.js:1179",
+   "torOrt": "src/lib/dokument/ablage.js:1244",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -30186,7 +30186,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:1213"
+      "clefQuelle": "src/lib/dokument/ablage.js:1278"
      },
      {
       "was": "état final",
@@ -30216,14 +30216,14 @@
      "porte": "dokumentAblage.anManagerZurueck",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:1213",
+     "zeile": "src/lib/dokument/ablage.js:1278",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:1213"
+      "clefQuelle": "src/lib/dokument/ablage.js:1278"
      },
      "endzustand": "un seul retour, celui du premier onglet ; le second, rejoué sur l'état frais, retrouve la rueckmeldung (wiederholung true) et n'écrit rien ; ses cloches d'id stable remplacent les précédentes, un PDF orphelin peut rester au magasin d'octets"
     }
@@ -30263,9 +30263,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1179)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1244)",
    "tor": "dokumentAblage.anManagerZurueck",
-   "torOrt": "src/lib/dokument/ablage.js:1179",
+   "torOrt": "src/lib/dokument/ablage.js:1244",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -30277,13 +30277,13 @@
      "filter": {
       "key": "eq.state:dokumente"
      },
-     "quelle": "src/lib/dokument/ablage.js:1213"
+     "quelle": "src/lib/dokument/ablage.js:1278"
     }
    },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_unterschrift_kein_rueckweg",
-    "quelle": "src/lib/dokument/ablage.js:1197"
+    "quelle": "src/lib/dokument/ablage.js:1259"
    },
    "lesen": [
     {
@@ -30305,7 +30305,7 @@
      "bedeutung": "Das Recht folgt einer TATSACHE des Dokuments (@recht-folgt-tatsache, im Export ohne Bereich erklärt): das Tor lehnt ab, solange die benannte Tatsache fehlt — wer handeln darf, bestimmt der Sachverhalt, kein Bereich der Matrix (Wortlaut 263 ⑥)",
      "ergebnis": "refus",
      "motif": "ohne_unterschrift_kein_rueckweg",
-     "quelle": "src/lib/dokument/ablage.js:1197",
+     "quelle": "src/lib/dokument/ablage.js:1259",
      "erwartung": "W4 : tant que le document ne porte aucune signature, la porte refuse ; dès qu'une zone est signée le même appel passe"
     }
    ],
@@ -30344,9 +30344,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:677)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:742)",
    "tor": "dokumentAblage.korrigieren",
-   "torOrt": "src/lib/dokument/ablage.js:677",
+   "torOrt": "src/lib/dokument/ablage.js:742",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -30419,9 +30419,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:677)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:742)",
    "tor": "dokumentAblage.korrigieren",
-   "torOrt": "src/lib/dokument/ablage.js:677",
+   "torOrt": "src/lib/dokument/ablage.js:742",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -30494,7 +30494,7 @@
      "porte": "dokumentAblage.korrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -30502,7 +30502,7 @@
      "porte": "dokumentAblage.korrigieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:684",
+     "zeile": "src/lib/dokument/ablage.js:749",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -30517,7 +30517,7 @@
      "porte": "dokumentAblage.korrigieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:681",
+     "zeile": "src/lib/dokument/ablage.js:746",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec les mêmes valeurs, la porte compare chaque case à la fiche, ne retient aucun ordre et refuse keine_aenderung : rien n'est écrit, rien n'entre au journal",
@@ -30527,7 +30527,7 @@
      "porte": "dokumentAblage.korrigieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:751",
+     "zeile": "src/lib/dokument/ablage.js:816",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgangsdokument_korrigiert",
@@ -30596,9 +30596,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:677)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:742)",
    "tor": "dokumentAblage.korrigieren",
-   "torOrt": "src/lib/dokument/ablage.js:677",
+   "torOrt": "src/lib/dokument/ablage.js:742",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -30646,7 +30646,7 @@
      "porte": "dokumentAblage.korrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:2075",
+     "zeile": "src/lib/dokument/ablage.js:2141",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -30700,9 +30700,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:677)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:742)",
    "tor": "dokumentAblage.korrigieren",
-   "torOrt": "src/lib/dokument/ablage.js:677",
+   "torOrt": "src/lib/dokument/ablage.js:742",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -30726,7 +30726,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumente",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/dokument/ablage.js:778"
+      "clefQuelle": "src/lib/dokument/ablage.js:843"
      },
      {
       "was": "état final",
@@ -30756,14 +30756,14 @@
      "porte": "dokumentAblage.korrigieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/dokument/ablage.js:749",
+     "zeile": "src/lib/dokument/ablage.js:814",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1575",
       "motif": "Kollision: state:dokumente",
-      "clefQuelle": "src/lib/dokument/ablage.js:778"
+      "clefQuelle": "src/lib/dokument/ablage.js:843"
      },
      "endzustand": "la fiche porte les deux corrections, baustelle et auftraggeber du premier onglet, anr du second : la porte relit la fiche fraîche et applique le lot sur elle, chaque case garde sa couche befund, son origine ln-manager et sa date, rien de perdu"
     }
@@ -38090,9 +38090,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1575)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1641)",
    "tor": "dokumentAblage.rueckgabe",
-   "torOrt": "src/lib/dokument/ablage.js:1575",
+   "torOrt": "src/lib/dokument/ablage.js:1641",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -39319,9 +39319,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1179)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1244)",
    "tor": "dokumentAblage.anManagerZurueck",
-   "torOrt": "src/lib/dokument/ablage.js:1179",
+   "torOrt": "src/lib/dokument/ablage.js:1244",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -39393,9 +39393,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:677)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:742)",
    "tor": "dokumentAblage.korrigieren",
-   "torOrt": "src/lib/dokument/ablage.js:677",
+   "torOrt": "src/lib/dokument/ablage.js:742",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -40053,9 +40053,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:986)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:1051)",
    "tor": "dokumentAblage.akzeptieren",
-   "torOrt": "src/lib/dokument/ablage.js:986",
+   "torOrt": "src/lib/dokument/ablage.js:1051",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -40122,9 +40122,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1483)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1548)",
    "tor": "dokumentAblage.archivieren",
-   "torOrt": "src/lib/dokument/ablage.js:1483",
+   "torOrt": "src/lib/dokument/ablage.js:1548",
    "eingabe": {
     "id": "<id dok-… de la version 2 rendue par versionAnlegen>",
     "grund": "LAUF 4, essai : Version zurückgezogen, sie verlässt die laufende Liste",
@@ -40190,9 +40190,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1512)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1578)",
    "tor": "dokumentAblage.versionAnlegen",
-   "torOrt": "src/lib/dokument/ablage.js:1512",
+   "torOrt": "src/lib/dokument/ablage.js:1578",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Zustand nicht rückgängig, neue Fassung statt dessen",

@@ -38,6 +38,7 @@ import { clean } from "../lib/format.js";
 import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, praesentierteEmpreinte } from "../lib/dokument/ablage.js"; import { useEinDokument, vomServer } from "../lib/dokument/useEinDokument.js";   // EXT-28 D2 : la fiche et sa chaîne par einDokument (read_from["kvs:dokumente"] = tables), sinon le catalogue
 import { ausstehendeSchreibungen, frischGelesen, gelesenVersion, kontoAktuell } from "../lib/storage.js";
 import { versionsKette, refus } from "../lib/dokument/objekt.js";
+import { useVolleVersionsKette } from "../lib/dokument/useVersionenArchiv.js";   // DOK-SCHLANK A : « Versionen » recharge ce qui a quitté la clé
 import { gabaritFuerDokument } from "../lib/dokument/gabarite.js";
 import { messeDokumentPdf, dokumentPdfDatenUrl } from "../lib/dokument/pdf.js";
 import { pdfAnsehen, pdfHerunterladen, pdfTeilen, linkOeffnen } from "../lib/dokument/geraet.js";
@@ -122,9 +123,14 @@ export default function MaDokument({
   const dokument = useMemo(
     () => (vomServer(ein) ? ein.dokument : alle === null ? null : alle.find((d) => d && d.id === clean(id)) || null),
     [alle, id, ein]);
-  const kette = useMemo(
+  const ketteRoh = useMemo(
     () => (vomServer(ein) ? ein.kette : alle === null || !dokument ? [] : versionsKette(alle, dokument.wurzel || dokument.id)),
     [alle, dokument, ein]);
+  // DOK-SCHLANK A (#43 6533064417) — LA CHAÎNE ENTIÈRE, ARCHIVE COMPRISE.
+  // Les versions dépassées quittent `state:dokumente` : sans ce rechargement,
+  // le volet « Versionen » montrerait 1 version pour une chaîne de 71.
+  // R3 (#36) : le crochet lit l'archive SANS regarder l'interrupteur — le passage du script n'en dépend pas, donc éteint, l'archive peut être pleine. Rien à ajouter ⇒ la MÊME référence, aucun re-rendu.
+  const kette = useVolleVersionsKette(ketteRoh, dokument && (dokument.wurzel || dokument.id));
   // Le gabarit se RECONSTRUIT par le modèle du document (`gabarite.js`) : un
   // champ `dokument.gabarit` n'existe sur aucun document rangé.
   const gabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]); const unterschriftKennungen = useMemo(() => new Map(), []);   // K3-LN-MITTEL (Audit 13-M3) : une Kennung par geste (document, zone, trait), la même au double toucher et au nouvel essai

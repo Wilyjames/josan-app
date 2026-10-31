@@ -56,11 +56,31 @@ describe("W1-m · 20-M1 · l'accueil vient du menu vivant", () => {
     expect(vorher.qm).toBe("lage");
     sp.setRechteZeilen(zeilen);
     for (const d of roles.ALLE_PROFILE) expect(roles.startAnsicht(d), d + " : table = code").toBe(vorher[d]);
+    //  31.10.2026 · Zug r363.4s — DIE REGEL STEHT IM TITEL, NICHT IM SCHIRMNAMEN.
+    //  Hier stand `toBe("postfach")`. Das war richtig, solange `qm` keinen
+    //  eigenen Schirm des Metiers hatte: `startAnsicht` fiel auf den ersten des
+    //  Menüs, und das war `postfach`. Mit `ef032e588` (QCM LOS-R2 ·
+    //  Inhaber-Entscheid C9, « écran QM comme écran métier ») steht
+    //  `DROLE_START.qm = "qmcockpit"` (`roles.js:648`) und `qmcockpit` zuerst in
+    //  `DISPO_ALLOW.qm` (`roles.js:540`) — `lage` entzogen landet `qm` jetzt auf
+    //  seinem Metier. Der Titel dieser Klausel sagt genau das (« lage retirée
+    //  → écran de métier »): rot war das Literal, nicht die Regel.
+    //
+    //  Darum steht hier kein Schirmname mehr. Der Schirm des Metiers wird
+    //  gefragt (`metierAnsicht`), nicht notiert — ein Inhaber-Entscheid darf ihn
+    //  verschieben, ohne diese Bank zur Lügnerin zu machen.
     sp.setRechteZeilen(ohne(zeilen, "qm", sp, "ansicht.lage"));
     expect(roles.ansichtenVon("qm")).not.toContain("lage");
-    expect(roles.startAnsicht("qm")).toBe("postfach");
-    sp.setRechteZeilen(ohne(zeilen, "qm", sp, "ansicht.lage", "ansicht.postfach"));
+    const metier = roles.metierAnsicht("qm");
+    expect(roles.startAnsicht("qm"), "lage entzogen → der Schirm des Metiers").toBe(metier);
+    //  Und das Metier dazu entzogen → der erste des LEBENDEN Menüs. Vorher nahm
+    //  dieser Schritt `ansicht.postfach` weg und ließ das Metier stehen; seit C9
+    //  prüfte er damit gar nicht mehr, was sein eigener Satz verspricht. Jetzt
+    //  fällt der Schirm des Metiers wirklich weg — und `postfach` kommt als
+    //  erster des Menüs von selbst wieder, ohne irgendwo zu stehen.
+    sp.setRechteZeilen(ohne(zeilen, "qm", sp, "ansicht.lage", "ansicht." + metier));
     const menu = roles.ansichtenVon("qm");
+    expect(menu, "der Schirm des Metiers ist wirklich entzogen").not.toContain(metier);
     expect(roles.startAnsicht("qm")).toBe(menu[0]);
     expect(menu).toContain(roles.startAnsicht("qm"));
     for (const d of roles.ALLE_PROFILE) expect(roles.ansichtenVon(d), d).toContain(roles.startAnsicht(d));

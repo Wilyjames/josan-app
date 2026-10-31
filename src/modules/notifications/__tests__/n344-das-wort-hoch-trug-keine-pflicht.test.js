@@ -190,7 +190,16 @@ describe("n°344 KETTE AVAL — écran, push client, miroir serveur, porte de la
     const nc = src("src/modules/notifications/components/NotificationCenter.jsx");
     expect(nc).toMatch(/const offen = istOffen\(n\)/);
     expect(nc).toMatch(/nc-item p-" \+ prioKlasse\(n\.prioritaet\) \+ \(offen \? "" : " erledigt"\)/);
-    expect(nc).toMatch(/const \{ zuErledigen, infos \} = gruppiere\(gefiltert\)/);
+    // QCM 30.10.2026 · E3 (« Archiver les infos après 30 jours ») — l'écran
+    // prend maintenant un TROISIÈME abschnitt, et il le prend chez
+    // `gruppiereMitArchiv` (alter.js). La clause de ce banc ne bouge pas d'un
+    // mot pour autant : la section ne se calcule toujours PAS à l'écran, et
+    // l'autorité reste CE module — `gruppiereMitArchiv` appelle `gruppiere`
+    // d'ici, elle ne la recopie pas. On le vérifie, au lieu de le supposer.
+    expect(nc).toMatch(/const \{ zuErledigen, infos, archiv \} = gruppiereMitArchiv\(gefiltert, now\)/);
+    const alt = src("src/modules/notifications/alter.js");
+    expect(alt).toMatch(/import \{ gruppiere \} from "\.\/logic\.js"/);
+    expect(alt).toMatch(/const \{ zuErledigen, infos \} = gruppiere\(rest\)/);
     // donc, pour le cas mesuré à l'écran : plus de `erledigt` sur un hoch non lu.
     const h = notif({ prioritaet: "hoch", titel: "Dokument ABGELAUFEN" });
     expect(istOffen(h)).toBe(true);

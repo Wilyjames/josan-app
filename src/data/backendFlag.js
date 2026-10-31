@@ -157,6 +157,20 @@ export function kvAus(domain) {
   return backendFuer(domain) === "tables" && !!konfig && konfig[domain + ":kv"] === "aus";
 }
 
+/** K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A — UN INTERRUPTEUR QUI N'EST PAS UN
+ *  MODE DE LECTURE. `modusFuer` ne connaît que kv / dual / tables, et
+ *  `kvAus` exige d'être DÉJÀ en tables ; l'archive des versions dépassées
+ *  (`read_from["dokumente:archiv"] = "an"`) n'est ni l'un ni l'autre : la clé
+ *  reste la source, seule la CHAÎNE se recharge et seule la version dépassée
+ *  s'en va. Absent, ou toute autre valeur : ÉTEINT — c'est le Standard et
+ *  l'état de Prod. Retour en arrière : retirer la valeur (le cache se relit
+ *  toutes les 5 minutes, sans redéploiement).
+ *  La surcharge locale `v2:read_from` vaut ici comme partout (recette). */
+export function schalterAn(domain) {
+  ladeKonfig();
+  return !!konfig && konfig[domain] === "an";
+}
+
 /** System-Health : carte actuelle (lecture fraîche, pas le cache).
  *  app_config est lisible par tout compte connecté (policy select true). */
 export async function leseReadFrom() {
@@ -278,4 +292,18 @@ export function _readFromFuerBank(neu) { geladen = true; konfigSetzen(neu || nul
  *  valeur (le cache se relit toutes les 5 minutes). */
 export function verlaufKvAus() {
   return modusFuer("verlauf") === "dual" && !!konfig && konfig["verlauf:kv"] === "aus";
+}
+
+/** QCM F9 (30.10.2026) — DIE GELADENE KARTE, OHNE ABFRAGE.
+ *  `leseReadFrom()` fragt den Server und ist damit die Wahrheit; diese
+ *  Lesung hier gibt die Karte, die dieser Browser schon hat (dieselbe, die
+ *  `modusFuer`/`dateienModus` benutzen — Auffrischung alle fünf Minuten).
+ *  Sie dient der Sperre der globalen Demo als RÜCKFALL: scheitert die
+ *  Abfrage (kein Netz), bleibt die geladene Karte das Beste, was belegt
+ *  ist. Ein leeres Objekt heißt « nichts umgestellt », wie überall sonst.
+ *  Neuer Code steht am ENDE: diese Datei wird nach Zeilennummer zitiert
+ *  (siehe die Notiz bei `dateienModus`). */
+export function readFromKarte() {
+  ladeKonfig();
+  return konfig && typeof konfig === "object" ? { ...konfig } : {};
 }

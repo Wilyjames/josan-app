@@ -237,7 +237,18 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       bewegungStornieren: revision((a) => kraftstoffRepository.bewegungStornieren(a)),
       belegverlustZuruecknehmen: revision((a) => kraftstoffRepository.belegverlustZuruecknehmen(a)),
       rueckzahlungWiederOeffnen: revision((a) => kraftstoffRepository.rueckzahlungWiederOeffnen(a)),
-      aufrechnungFreischalten: aktion((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
+      // Zug r363.4s — DIE TÜR VERLANGT DAS RECHT, DAS RELAIS LIEFERTE ES NICHT.
+      // `fix/cockpit-k4-k13-aufrechnung-tor` (`d32c6633e`, Cockpit K13.14b) hat
+      // an der Tür `entscheidungsRechtFehler(rolle, schreibRechte)` gesät
+      // (repository.js:2253) ; das Relais hier blieb `aktion`, das NUR
+      // `bearbeiter` weitergibt. Die Tür konnte also nichts ablehnen, weil sie
+      // nichts zu entscheiden bekam — genau die Lücke, die diese Bank sucht.
+      // Sie rührt den LOHN an (sie meldet dem MA die Verrechnung), also trägt
+      // sie `entscheidung` wie die drei anderen Geldentscheide. `...args` steht
+      // im Relais zuletzt : der Aufrufer, der sein `rolle` schon selbst mitgibt
+      // (LeitstandBelege.jsx:584), behält die Hand. Kein neues Recht, kein
+      // Recht gelockert — nur das bestehende kommt jetzt immer an.
+      aufrechnungFreischalten: entscheidung((a) => kraftstoffRepository.aufrechnungFreischalten(a)),
       erinnern: aktion((a) => kraftstoffRepository.erinnern(a)),
       chatSenden: aktion((a) => kraftstoffRepository.chatSenden(a)),
       rueckzahlungen: daten.rueckzahlungen || [],

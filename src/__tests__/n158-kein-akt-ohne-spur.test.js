@@ -263,12 +263,31 @@ const BEKANNT = {
   // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
   // voit pas parce qu'il ne lit que le CORPS de la methode.
   fuhrpark: ["panneStatusSetzen"],
-  // 03.09 (14 h) : berichtLoeschen — PROUVE PAR EXECUTION, pas par lecture. Le banc
-  // agenten-n158-die-sechs-die-spure-tragen.test.js appelle la methode par la
-  // porte REELLE du depot et relit la ligne ecrite au Verlauf ; la trace part
-  // du helper `spure` (ou de la porte du magasin), que le detecteur de ⑦ ne
-  // voit pas parce qu'il ne lit que le CORPS de la methode.
-  koordination: ["berichtLoeschen"],
+  // 31.10.2026 · Zug r363.4s — `berichtLoeschen` SORT. Die Freistellung vom
+  // 03.09 galt der FASSADE, nicht der Tür : `async berichtLoeschen(id, grund)`
+  // steht in `koordination/repository.js` ZWEIMAL, und die zweite (:1997,
+  // `return kv.berichtLoeschen(id, grund)`) ist die LETZTE `^  async` der
+  // Datei — ihr Rumpf läuft beim Detektor bis zum Dateiende und schluckt den
+  // ganzen Schwanz. Auf der Zugbasis `0f1b13f0c` trug dieser Schwanz ein
+  // `sSet(` (:2117) und kein `spure(`, also galt der Name als stumm. Der Zug
+  // hat mit `630c1ec3a` (Hotfix Nr. 3, #43 — Ziele an alle Abteilungen) ein
+  // `spure(` in den Schwanz gelegt (:2144) ; die Fassade gilt damit als
+  // tracend, und Klausel ⑩ verlangt den Namen heraus.
+  //
+  // Und sie hat recht, unabhängig von diesem Mechanismus : die echte Tür
+  // TRACIERT, in ihrem EIGENEN Rumpf, zweimal —
+  // `koordination/repository.js:1677` (`spure({ aktion: "bericht_geloescht",
+  // … details: { unbekannt: true } })`, der unbekannte Bericht) und
+  // `:1687` (`spure({ aktion: "bericht_geloescht", … vorher: b.titel })`,
+  // der Normalweg), beide mit `grund` als Pflicht (:1685). Eine Freistellung
+  // für einen Akt, der seine Zeile schreibt, heißt nur noch : er darf wieder
+  // verstummen, ohne dass eine Bank rot wird.
+  //
+  // Wird eines Tages eine Methode NACH der Fassade eingefügt, schrumpft deren
+  // Rumpf wieder auf `return kv.…` zurück, der Name gilt erneut als stumm,
+  // und Klausel ⑦ verlangt ihn — dann als GENANNTER Falschtreffer wie
+  // `material.rueckgabeEntscheiden`, mit genau dieser Begründung.
+  koordination: [],
   kraftstoff: [],   // 27.10.2026 (R3.2) : « lohnabzuege » SORT — pure lecture ; son corps courait jusqu’à la fin du fichier (dernière méthode de l’objet), il s’arrête désormais à la porte suivante
     // lohnabzuege : PURE LECTURE — `async lohnabzuege(monat = null)` (repository.js:1001 cote kv) ne fait que filtrer et trier S.l
   // 03.09 (14 h) : entfernen — PROUVE PAR EXECUTION, pas par lecture. Le banc

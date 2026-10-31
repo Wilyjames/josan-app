@@ -38,6 +38,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 // (gardes R25 et backup-portee).
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
+import { useVolleVersionsKette } from "../../lib/dokument/useVersionenArchiv.js";   // DOK-SCHLANK A : « Versionen » recharge ce qui a quitté la clé
 import { baustelleAusKey } from "../dateien/logic.js";
 import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE, pruefSchluessel, pruefungenDerAnr, verbrauchIndexFuer, istQuelle, checklisteNachfuehrBereit, checklistenZeitraeume, pruefAnr } from "../../lib/checkliste.js"; import { zeitraumKetteGleich, gewaehlterZeitraum, zeitraumMerkKey, zeitraumMerken, zeitraumGemerkt, gemerkteKettenAus } from "../../lib/dokument/zeitraumKette.js";
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
@@ -183,12 +184,17 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     return alleDok.find((d) => d && d.id === ziel.dokumentId) || null;
   }, [ziel, alleDok]);
 
-  const kette = useMemo(() => {
+  const ketteRoh = useMemo(() => {
     if (!dokument || alleDok === null) return [];
     const wurzel = dokument.wurzel || dokument.id;
     return alleDok.filter((d) => (d.wurzel || d.id) === wurzel)
       .sort((a, b) => (a.version || 1) - (b.version || 1));
   }, [dokument, alleDok]);
+  // DOK-SCHLANK A (#43 6533064417) — LA CHAÎNE ENTIÈRE, ARCHIVE COMPRISE.
+  // Les versions dépassées quittent `state:dokumente` ; sans ce rechargement,
+  // ce volet « Versionen » en montrerait une pour une chaîne de 71.
+  // R3 (#36) : il lit l'archive SANS regarder l'interrupteur — le passage du script n'en dépend pas, donc éteint, l'archive peut être pleine. Rien à ajouter ⇒ la MÊME référence, aucun re-rendu.
+  const kette = useVolleVersionsKette(ketteRoh, dokument && (dokument.wurzel || dokument.id));
 
   // 29.09.2026 · Wortlaut 248 — LE GABARIT D'UN DOCUMENT RANGÉ SE RECONSTRUIT
   // PAR SON MODÈLE. Cette branche passait `dokument.gabarit` : un champ que

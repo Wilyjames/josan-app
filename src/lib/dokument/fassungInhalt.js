@@ -15,11 +15,13 @@
 //
 //  REIN : liest, was man ihm gibt, schreibt nichts.
 // ============================================================
-import { normDokument } from "./objekt.js";
+import { normDokument, inhaltSpur } from "./objekt.js";
 import { quittungenUebernehmen } from "./quittung.js";
 import { dokumentLetzterStand, STAND_AKTION } from "../lnwStand.js";
 
-const inhaltVon = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
+// DOK-SCHLANK B : l'empreinte vit dans objekt.js#inhaltSpur — UNE seule, que
+// `neueVersion` pèse aussi (sa seconde serrure). La copie qui était ici a
+// disparu : deux copies d'une règle finissent par différer.
 
 /** Der Kern der Tür `nachfuehren` : die Kandidatin (die letzte Version mit
  *  dem neuen Inhalt) unter derselben Normalform wie die letzte Version.
@@ -27,7 +29,7 @@ const inhaltVon = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.f
 export function fassungKandidatGleich(letzte, { akte = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null } = {}) {
   if (!letzte) return false;
   const kandidat = normDokument({ ...letzte, akte: String(akte || "").trim() || letzte.akte || null, zeitraum, felder, tabellen, zuErgaenzen });
-  return !!kandidat && inhaltVon(kandidat) === inhaltVon(letzte);
+  return !!kandidat && inhaltSpur(kandidat) === inhaltSpur(letzte);
 }
 
 /** Les colonnes `ohne` retirées de chaque ligne (et de sa liste `frei`). */

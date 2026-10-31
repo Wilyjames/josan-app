@@ -45,7 +45,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { beweiseLaden, SEITEN } from "../../../scripts/v10/lauf4/register-spalten.mjs";
+import { join } from "node:path";
+import { beweiseLaden, SEITEN, LAUF4_DIR } from "../../../scripts/v10/lauf4/register-spalten.mjs";
 
 /** Les vingt-et-un connus au 23.10.2026, par leur geste. Chacun est nommé
  *  avec le domaine dont il relève, parce que c'est à ce domaine que sa
@@ -130,6 +131,28 @@ const CONNUS = new Map(Object.entries({
   "2026-11-26|gf|veraltet|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld gf veraltet)",
   "2026-11-30|material|recht-entzogen|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld recht-entzogen)",
   "2026-12-04|material|ohne-m2|materialRepository.uebersicht#kontrolle": "material (R33, rejoué : inventarFeld ohne-m2)",
+  // 30.10.2026, QCM B6 (Inhaber-Entscheid, commit 7183713db « fix(qcm B6) : les FAKTEN pruefen et
+  // monatPruefen passent aux quatre yeux ») : la GF valide en SECONDE personne ce que la Lohn a
+  // saisi, donc l'`akteur` des deux FAKTEN `bueroRepository.pruefen` et `bueroRepository.monatPruefen`
+  // passe de `lohn` à `gf` (kontrollen.mjs). LA PORTE N'EST PAS COUVERTE et la mesure a toujours un
+  // objet : ses gestes vivent, sous un AUTRE acteur. Les douze cellules ont donc été REJOUÉES, pas
+  // déclarées — joueur du banc (`tagSpielen`, la chaîne du jour jusqu'à elles, monde pris à
+  // SCHNAPPSCHUSS-BANC-2026-11-25 et -2026-12-02), lignes à la fin de BEWEIS-BANC-2026-11-26.jsonl
+  // et BEWEIS-BANC-2026-12-03.jsonl. LE VERDICT DES DOUZE EST INCHANGÉ au rejeu, un pour un : le
+  // changement d'acteur déplace l'identité de la preuve, pas le jugement de la porte. Les douze
+  // anciennes lignes restent nommées ici — une ligne de preuve ne s'efface pas à la main (R1).
+  "2026-11-26|lohn|buero-pruefen|M01#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M01, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M01#v3]",
+  "2026-11-26|lohn|buero-pruefen|M03#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M03, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M03#v3]",
+  "2026-11-26|lohn|buero-pruefen|M05#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M05, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M05#v3]",
+  "2026-11-26|lohn|buero-pruefen|M10#v3": "buero (QCM B6 quatre yeux, rejoué : gf buero-pruefen M10, MONDE comme avant) [rejeu: 2026-11-26|gf|buero-pruefen|M10#v3]",
+  "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf passage, FAIL comme avant) [rejeu: 2026-11-26|gf|passage|bueroRepository.monatPruefen#kontrolle]",
+  "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf passage, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|gf|passage|bueroRepository.pruefen#kontrolle]",
+  "2026-11-26|gf|veraltet|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : lohn veraltet, FAIL comme avant) [rejeu: 2026-11-26|lohn|veraltet|bueroRepository.monatPruefen#kontrolle]",
+  "2026-11-26|gf|veraltet|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : lohn veraltet, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|lohn|veraltet|bueroRepository.pruefen#kontrolle]",
+  "2026-11-26|lohn|ohne-r2|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf ohne-r2, FAIL comme avant) [rejeu: 2026-11-26|gf|ohne-r2|bueroRepository.monatPruefen#kontrolle]",
+  "2026-11-26|lohn|ohne-r2|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf ohne-r2, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|gf|ohne-r2|bueroRepository.pruefen#kontrolle]",
+  "2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, PASS comme avant) [rejeu: 2026-12-03|gf|monat-zu|bueroRepository.monatPruefen#kontrolle]",
+  "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, FEHLER comme avant) [rejeu: 2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle]",
   // Jours 2026-11-26/27/30 : hors unterkunft, hors train 6.
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege",
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle": "sonstigeAntraege",
@@ -163,6 +186,34 @@ function sceauxMorts() {
     }
   }
   return out;
+}
+
+/** LA MARQUE, LISIBLE PAR LA MACHINE : `[rejeu: <id>]` dans la déclaration.
+ *  Une déclaration qui dit « rejoué » DOIT la porter (clause ⑤) ; les autres
+ *  — les dix plus anciennes, jamais rejouées — n'en portent pas et ne sont pas
+ *  concernées. C'est la forme ÉTROITE : la garde s'applique à qui se réclame
+ *  d'un rejeu, pas à toute déclaration. */
+const MARQUE = /\[rejeu:\s*([^\]]+)\]/;
+
+/** Toutes les preuves par leur id, des deux côtés. */
+function parId() {
+  const m = new Map();
+  for (const s of SEITEN) for (const z of beweise[s].letzte) if (z && z.id) m.set(z.id, z);
+  return m;
+}
+
+/** LE VERDICT BRUT, LU LÀ OÙ LE GÉNÉRATEUR DIT QU'IL EST.
+ *  `beweiseLaden` NORMALISE : `MONDE` et `FEHLER` deviennent tous deux
+ *  `verdikt: "FAIL"`, `stand: "BLOCKED"` — mesuré. Un échange MONDE↔FEHLER
+ *  serait donc invisible sur le champ normalisé. On suit alors le POINTEUR que
+ *  le générateur a posé (`datei`:`zeile`) et on relit la ligne : ce n'est pas
+ *  un balayage maison (l'en-tête de ce fichier dit pourquoi il n'en faut pas),
+ *  c'est la ligne exacte que la preuve désigne. */
+function verdictBrut(z) {
+  const lignes = readFileSync(join(LAUF4_DIR, z.datei), "utf8").split("\n");
+  const brut = JSON.parse(lignes[z.zeile - 1]);
+  if (brut.id !== z.id) return { fehler: `le pointeur ${z.datei}:${z.zeile} ne porte plus « ${z.id} » mais « ${brut.id} »` };
+  return { verdict: brut.verdict ?? null };
 }
 
 describe("LAUF 4 · les sceaux dont le geste est mort", () => {
@@ -206,6 +257,75 @@ describe("LAUF 4 · les sceaux dont le geste est mort", () => {
     // Les domaines nommés sont ceux à qui la réparation appartient. Ce point ne
     // juge pas leur compte : il le REND LISIBLE dans la sortie du banc.
     expect(Object.keys(parDomaine).length).toBeGreaterThanOrEqual(0);
+  });
+
+  it("⑤ une déclaration qui dit « rejoué » tient sa promesse : la ligne de remplacement existe, et son verdict est le même", () => {
+    // ------------------------------------------------------------
+    //  CE QUE ② NE VOYAIT PAS (K3-FEHLER-57, auflage de la coordination)
+    // ------------------------------------------------------------
+    //  ② ne compare que des IDENTITÉS : l'ensemble des sceaux morts doit être
+    //  un sous-ensemble des connus. C'est une BARRIÈRE DE DÉCLARATION, et elle
+    //  reste verte si l'on EFFACE les douze lignes de remplacement, ou si l'on
+    //  TOURNE un verdict de MONDE à PASS — mesuré, 4/4 verts dans les deux cas.
+    //  La promesse « rejoué, verdict inchangé » n'était donc gardée par rien.
+    //
+    //  Ici, chaque déclaration qui se RÉCLAME d'un rejeu doit l'honorer :
+    //   · elle porte la marque `[rejeu: <id>]`, lisible par la machine ;
+    //   · l'id désigné EXISTE parmi les preuves ;
+    //   · il est VIVANT au Drehbuch (sinon le remplacement est lui-même mort) ;
+    //   · et son verdict BRUT est celui de la ligne qu'il remplace — c'est le
+    //     « comme avant » que la déclaration affirme, et c'est tout ce qu'elle
+    //     affirme : on ne fige pas une valeur, on tient l'ÉGALITÉ des deux.
+    //
+    //  Les dix déclarations plus anciennes ne disent pas « rejoué » et ne
+    //  portent pas de marque : elles ne sont pas touchées. Une clause qui
+    //  exigerait une marque de TOUTES tomberait sur elles.
+    const index = parId();
+    const fautes = [];
+    let geprueft = 0;
+
+    for (const [totId, texte] of CONNUS) {
+      //  LE DÉCLENCHEUR EST LA MARQUE, PAS LA PROSE — ET C'EST MESURÉ.
+      //  Premier essai : déclencher sur le mot « rejoué » du texte. Résultat,
+      //  32 déclarations rouges d'un coup : beaucoup de domaines écrivent
+      //  « rejoué » dans leur motif sans qu'une ligne de remplacement leur
+      //  appartienne. C'est exactement la forme LARGE que la coordination a
+      //  écartée, en pire (elle en comptait dix ; la liste a grandi depuis).
+      //  La forme étroite est donc un OPT-IN STRICT : seule une déclaration
+      //  qui porte la marque est tenue de l'honorer.
+      const m = MARQUE.exec(texte);
+      if (!m) continue;                     // pas de marque : hors de cette clause
+      geprueft++;
+      const neuId = m[1].trim();
+
+      const neu = index.get(neuId);
+      if (!neu) {
+        fautes.push(`[${totId}] marque « ${neuId} » : AUCUNE preuve ne porte cet id — la ligne de remplacement a disparu, ou la marque pointe dans le vide`);
+        continue;
+      }
+      if (neu.imDrehbuch === false) {
+        fautes.push(`[${totId}] marque « ${neuId} » : ce remplacement est lui-même un sceau mort (son geste a quitté le Drehbuch)`);
+        continue;
+      }
+      const tot = index.get(totId);
+      if (!tot) {
+        fautes.push(`[${totId}] la ligne déclarée morte n'est plus au relevé : la déclaration ne décrit plus rien`);
+        continue;
+      }
+      const a = verdictBrut(tot), b = verdictBrut(neu);
+      if (a.fehler) { fautes.push(`[${totId}] ${a.fehler}`); continue; }
+      if (b.fehler) { fautes.push(`[${neuId}] ${b.fehler}`); continue; }
+      if (a.verdict !== b.verdict) {
+        fautes.push(`[${totId}] verdict CHANGÉ au rejeu : la ligne morte porte « ${a.verdict} », `
+          + `son remplacement « ${neuId} » porte « ${b.verdict} ». La déclaration affirme « comme avant » ; `
+          + "soit le rejeu a déplacé le jugement de la porte — et c'est un fait à instruire, pas à déclarer — "
+          + "soit la déclaration est à corriger.");
+      }
+    }
+
+    expect(geprueft, "aucune déclaration ne porte de marque : la clause ne garderait rien")
+      .toBeGreaterThan(0);
+    expect(fautes, `${fautes.length} promesse(s) de rejeu non tenue(s) :\n${fautes.join("\n")}`).toEqual([]);
   });
 
   it("④ le correctif de la CAUSE est joint au dépôt, et il reste lisible", () => {
