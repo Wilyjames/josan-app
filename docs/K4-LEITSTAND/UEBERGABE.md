@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **11:23Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **11:27Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -25,6 +25,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 | `session_01UVC4Ss8S1NBrWjEfcSwA5w` | K4-FEHLER84-BAU | FEHLER 84 `fix/fehler84-chat-bilanz-probe` @ `10bdcde45` (#43 6542552024, 6542593190) | fertig, wartet auf **K1-Prüfer**; STATUS 11:33Z | dito |
 | `session_01UVC4StdJbq7kwMd4XeGpzT` | K4-PRÜFER-60 | U5 Kraftstoff `b5874b4ef` (+ Zusatzprüfung des Koordinators #36 6542510863: MA-Eigen-Schlüssel `fuelreq` unter RLS) | läuft | FERTIG → archivieren |
 | `session_01UVC4StrGTugcWQz8wXLLt5` | K4-PRÜFER-61 | Kraftstoff-AR DELTA `adea2b1dc` (FEHLER 86), Koordinator bestätigt P61 (TAKT 11:20, #43 6542712061); R20 prüft unabhängig mit | läuft, Urteil folgt auf #43 | FERTIG → archivieren |
+| `session_01UVC4Sswj6tqdwtARHsTRmn` | K4-PRÜFER-63 | LN-Auflage DELTA `61862a719` (#36 6542741424); Anspruch vom Leitstand vorab gepostet (#36 6542749311) | gestartet 11:25Z | FERTIG → archivieren |
 | `session_01UVC4SrBuaBBS9oAyHEKGbu` | K4-WOCHENPLAN-BAU | bindende Auflage P55: Ansicht „Woche“ am Telefon „05:00-1…“; Zweig `fix/wochenplan-woche-zeit-telefon` ab `073022f34` (#43 6542720966) | gestartet 11:21Z | DELTA → Prüfer K1; bei ROT baut er nach |
 
 **Geplante Runde:** 11:22Z (Erinnerung `trig_01BdxuQFDPAibMWtgzPPjUG5` in der K4-Sitzung). Monitor-Skript: `prompts/mon.sh`.
@@ -52,7 +53,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 - **Koordinator-Entscheide offen:** `koordination/BerichtFilterLeiste` braucht `f = {}` (Produktivcode, Nebenbefund FEHLER 83); `woche3` ⑨ prüft nur `includes(nom)`, ein Kommentar kommt durch (K4-FEHLER82-BAU bietet einen eigenen Fall an).
 
 ## Heute fertig (K4-Urteile, alle archiviert)
-GRÜN: E16, E18, E23 (P39) · c15-direkt (P38) · AZK Folge-2/-3 (P42) · E19 (P44) · Wochenplan Phase 1 (P45) und ganz (P55) · LN `1801a30d9` (P46) · E21-Server (P47) · Material B (P49) · Material A (P50) · E17=C3 b (P53) · Akten (P57) · U1 `c92853726` bei AUS (P54) · E22-14 (P56) · Postfach (P57) · U2 `463a148bb` bei AUS (P59, 3 bindende Runbook-Auflagen, #43 6542663112).
+GRÜN: E16, E18, E23 (P39) · c15-direkt (P38) · AZK Folge-2/-3 (P42) · E19 (P44) · Wochenplan Phase 1 (P45) und ganz (P55) · LN `1801a30d9` (P46) · E21-Server (P47) · Material B (P49) · Material A (P50) · E17=C3 b (P53) · Akten (P57) · U1 `c92853726` bei AUS (P54) · E22-14 (P56) · Postfach (P57) · U2 `463a148bb` bei AUS (P59, 3 bindende Runbook-Auflagen, #43 6542663112). K1-Urteile zu K4-Fällen: Unterkunft-DELTA `d90b31603` GRÜN (R19, #43 6542746581).
 ROT: FEHLER 81 `605d679ab` (P43; danach GRÜN durch K1-PRÜFER-R15 auf `3dba34334`) · Unterkunft `eeafc7c72` (P48) · Kraftstoff-AR `7fb55e6c8` und Material-AR `21e9f29cb` (P52).
 
 ## Regeln, die gelten (Kurzfassung)
