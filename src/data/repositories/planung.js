@@ -520,10 +520,10 @@ export function istRechtRefus(error) {
 async function tabellenLesen(tag) {
   const supabase = await sb();
   const { data, error } = await planLeseFrist((sig) => planAbbruch(supabase.rpc("plan_woche_lesen", { p_tag: tag }), sig), tag);   // W2 S03 — lecture bornée, fetch coupé
-  if (istRechtRefus(error)) { _gelesen.delete(tag); return null; }
+  if (istRechtRefus(error)) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
   wurf(error, "plan_woche_lesen");
-  if (!data || !data.woche) { _gelesen.delete(tag); return null; }
-  _gelesen.set(tag, data.gelesen || null);
+  if (!data || !data.woche) { _gelesen.delete(tag); _rohMerken(tag, null); return null; }
+  _gelesen.set(tag, data.gelesen || null); _rohMerken(tag, data);   // FRISCHE WOCHE (fin du fichier)
   return unpackWeek(data.woche);
 }
 
@@ -533,12 +533,12 @@ async function tabellenLesen(tag) {
 async function tabellenSchreiben(tag, week) {
   const supabase = await sb();
   const { data, error } = await supabase.rpc("plan_woche_schreiben", {
-    p_tag: tag, p_woche: packWeek(week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,
+    p_tag: tag, p_woche: kanonischPacken(tag, week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,   // FRISCHE WOCHE : la forme que la relecture rend ; un Kasten non touché part tel que le serveur l'a rendu (fin du fichier)
   });
   wurf(error, "plan_woche_schreiben");
   // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
   // empreintes, pour que l'essai suivant ne se refuse pas une seconde fois.
-  if (data && data.gelesen) _gelesen.set(tag, data.gelesen);
+  if (data && data.gelesen) { _gelesen.set(tag, data.gelesen); _rohMerken(tag, data); }   // FRISCHE WOCHE (fin du fichier)
   if (!data || data.ok !== true) {
     const code = (data && data.code) || "unbekannt";
     const e = new Error(PLAN_TABELLEN_REFUS[code] || `plan_woche_schreiben: ${code}`);
@@ -1281,8 +1281,8 @@ async function tabellenLesenViele(tags) {
   const aus = new Map();
   for (const tag of tags) {
     const d = data && data[tag];
-    if (!d || !d.woche) { _gelesen.delete(tag); aus.set(tag, null); continue; }
-    _gelesen.set(tag, d.gelesen || null);
+    if (!d || !d.woche) { _gelesen.delete(tag); _rohMerken(tag, null); aus.set(tag, null); continue; }
+    _gelesen.set(tag, d.gelesen || null); _rohMerken(tag, d);   // FRISCHE WOCHE (fin du fichier)
     aus.set(tag, unpackWeek(d.woche));
   }
   return aus;
@@ -1526,6 +1526,93 @@ export function planRejeuVerstanden(tag) { rejeuOffenErledigt(tag); }
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener("online", () => { planRejeuErneut({ nurNetz: true }).catch((e) => console.warn("[planung] rejeu erneut", e)); });
 }
+
+// ============================================================
+//  FRISCHE WOCHE (31.10.2026, Hotfix auf r363.5) — L'EMPREINTE D'UN KASTEN
+//  NON TOUCHÉ.
+//  Le serveur juge Kasten par Kasten sur md5 de la forme ENVOYÉE
+//  (`plan_kasten_hash`) et la compare à l'empreinte LUE (`_gelesen`). Une
+//  semaine bâtie en mémoire hors de `leererTag` (champ absent → `null` au
+//  paquet) était stockée avec `null` ; relue, `unpackWeek` rend `""`, et le
+//  Kasten que personne n'avait touché repartait avec une AUTRE empreinte :
+//  « changé par moi », réécrit par le premier planeur, et le second recevait
+//  `kasten_geaendert` pour des Kästen qu'aucun des deux n'avait touchés.
+//
+//  ① On envoie la forme CANONIQUE (pack∘unpack∘pack, idempotente) : celle que
+//    la relecture rend. Une semaine neuve est donc stockée sous la forme que
+//    chaque lecteur renverra.
+//  ② Une semaine DÉJÀ stockée sous l'ancienne forme (avec `null`) : on garde
+//    les Kästen rendus par le serveur à la lecture (`_gelesenRoh`, même
+//    moment que `_gelesen`). Un Kasten dont la forme canonique n'a pas changé
+//    part TEL QUE LE SERVEUR L'A RENDU — son empreinte reste celle du serveur,
+//    dès la PREMIÈRE écriture, et rien n'y est réécrit.
+//  ③ `funktion` (et `zweitfunktion`) passent INCHANGÉES : `unpackWeek` les
+//    normalise au catalogue (`normFunktion`), et un texte hors catalogue
+//    (import, semis) deviendrait `""` — une modification de données que
+//    personne n'a demandée. La forme canonique reprend le texte d'origine.
+//  Aucun code serveur, aucune migration ; les empreintes stockées restent
+//  valables.
+// ============================================================
+const _gelesenRoh = new Map();   // tag -> Kästen tels que rendus par le serveur à la dernière lecture/écriture
+function _rohMerken(tag, data) {
+  const bl = data && data.woche && Array.isArray(data.woche.blocks) ? data.woche.blocks : null;
+  if (bl && data.gelesen) _gelesenRoh.set(tag, bl); else _gelesenRoh.delete(tag);
+}
+function _kanonisch(paket) { return packWeek(unpackWeek(paket)); }
+/** ③ — reprend `funktion` (index 0) et `zweitfunktion` (index 6) du paquet
+ *  d'origine quand c'est un texte non vide. */
+function _funktionDurchreichen(kan, orig) {
+  (kan.blocks || []).forEach((b, bi) => {
+    const ob = orig.blocks && orig.blocks[bi];
+    if (!ob || !Array.isArray(ob.p)) return;
+    (b.p || []).forEach((zeile, pi) => (zeile || []).forEach((x, d) => {
+      const o = ob.p[pi] && ob.p[pi][d];
+      if (!Array.isArray(o) || !Array.isArray(x)) return;
+      if (typeof o[0] === "string" && o[0] !== "") x[0] = o[0];
+      if (typeof o[6] === "string" && o[6] !== "") { while (x.length < 6) x.push(""); x[6] = o[6]; }
+    }));
+  });
+  return kan;
+}
+export function kanonischPacken(tag, week) {
+  const orig = packWeek(week);
+  const kan = _kanonisch(orig);
+  const roh = _gelesen.get(tag) ? _gelesenRoh.get(tag) : null;
+  const rohKan = roh ? _kanonisch({ tag: kan.tag, monday: kan.monday, blocks: roh }) : null;
+  const unberuehrt = new Set();
+  if (roh) {
+    // ② — la comparaison se fait en forme canonique PURE (sans ③) : ce que
+    // l'écran voit. Égale → le Kasten n'a pas été touché. Position par
+    // position, comme le juge le serveur : un Kasten AJOUTÉ (P2) ne fait pas
+    // repartir les autres sous une autre empreinte.
+    kan.blocks.forEach((b, bi) => { if (bi < roh.length && JSON.stringify(b) === JSON.stringify(rohKan.blocks[bi])) unberuehrt.add(bi); });
+  }
+  _funktionDurchreichen(kan, orig);
+  if (roh) _funktionVomServer(kan, orig, roh, rohKan, unberuehrt);
+  unberuehrt.forEach((bi) => { kan.blocks[bi] = roh[bi]; });
+  return kan;
+}
+/** ③ bis (P1) — un Kasten TOUCHÉ : l'écran a reçu `""` pour un texte hors
+ *  catalogue (`unpackWeek` → `normFunktion`). Si la cellule de l'écran vaut
+ *  encore ce que le serveur rend une fois normalisé (même personne, même
+ *  Kasten), le planeur n'a PAS changé la fonction : le texte du serveur
+ *  repart tel quel. S'il l'a changée, la sienne gagne. */
+function _funktionVomServer(kan, orig, roh, rohKan, unberuehrt) {
+  kan.blocks.forEach((b, bi) => {
+    if (unberuehrt.has(bi) || bi >= roh.length) return;
+    const ob = orig.blocks[bi], rb = roh[bi], rk = rohKan.blocks[bi];
+    if (!ob || !rb || !rk || !Array.isArray(rb.p) || JSON.stringify(b.t) !== JSON.stringify(rk.t)) return;
+    (b.p || []).forEach((zeile, pi) => (zeile || []).forEach((x, d) => {
+      const o = ob.p && ob.p[pi] && ob.p[pi][d], r = rb.p[pi] && rb.p[pi][d], k = rk.p && rk.p[pi] && rk.p[pi][d];
+      if (!Array.isArray(x) || !Array.isArray(o) || !Array.isArray(r) || !Array.isArray(k)) return;
+      if ((o[1] || "") !== (k[1] || "")) return;   // une autre personne à cette place : on ne devine pas
+      if (typeof r[0] === "string" && r[0] !== "" && (o[0] || "") === (k[0] || "")) x[0] = r[0];
+      if (typeof r[6] === "string" && r[6] !== "" && (o[6] || "") === (k[6] || "")) { while (x.length < 6) x.push(""); x[6] = r[6]; }
+    }));
+  });
+}
+/** Banc : oublie les Kästen rendus. */
+export function _frischeWocheFuerBank() { _gelesenRoh.clear(); }
 
 // ============================================================
 //  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201) — DOMÄNE praesenz
