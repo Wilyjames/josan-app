@@ -195,7 +195,9 @@ const kv = {
    *     aucun jour n'etait decompte), plus `zurueckgezogenVon/Am` ;
    *   · le motif est du, et la trace part (n°158) ;
    *   · aucun droit neuf : la porte ne s'ouvre qu'a l'auteur de la ligne.
-   * → { ok, aus, fehlt, fremd, entschieden, antrag, antraege }
+   *   · un second clic sur SA reprise deja posee rend { ok, unveraendert }
+   *     sans ecrire (ni ecrivain, ni seconde trace) ;
+   * → { ok, unveraendert?, aus, fehlt, fremd, entschieden, antrag, antraege }
    */
   async zurueckziehen({ id, wer, grund, jetzt = null, schreibe, schalter = null } = {}) {
     const frisch = await frischeListe();
@@ -207,6 +209,10 @@ const kv = {
     if (!a || a.deletedAt) return nein({ fehlt: true });
     const ich = String(wer || "").trim().toLowerCase();
     if (!ich || String(a.name || "").trim().toLowerCase() !== ich) return nein({ fremd: true });
+    // Un second clic n'est pas une seconde reprise : SA reprise est deja posee
+    // sur l'etat frais, rien a ecrire (meme regle que `entscheiden`, l.174).
+    if (a.status === "storniert" && String(a.zurueckgezogenVon || "").trim().toLowerCase() === ich)
+      return { ok: true, unveraendert: true, aus: false, fehlt: false, fremd: false, entschieden: false, antrag: a, antraege: frisch };
     if (!abwesenheitUnentschieden(a.status)) return nein({ entschieden: true });
     const stempel = jetzt || new Date().toISOString();
     const neu = { ...a, status: "storniert", grund: String(grund).trim(),

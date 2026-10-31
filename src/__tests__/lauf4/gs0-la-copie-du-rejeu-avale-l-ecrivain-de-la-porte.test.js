@@ -139,9 +139,11 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     const a = lire(AUFRUFER);
     expect(a).toContain("const schreibe = async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; };");
     expect(a).toContain("return { args: [{ neu, schreibe }], objekt: { id: neu.id, typ: neu.typ } };");
-    // mesuré, et c'est un MINORANT : 2 adaptateurs nommés portent une fonction
-    // dans `args`, les deux du module abwesenheit.
-    expect(a.match(/const schreibe = async \(/g).length).toBe(2);
+    // mesuré, et c'est un MINORANT : 3 adaptateurs nommés portent une fonction
+    // dans `args`, les trois du module abwesenheit (31.10.2026 : +1,
+    // `zurueckziehen`, FEHLER 71 b — même écrivain, même clef).
+    expect(a.match(/const schreibe = async \(/g).length).toBe(3);
+    expect(a).toContain('"abwesenheitTor.zurueckziehen": async (eingabe, ctx) => {');
   });
 
   it("③ la porte EST idempotente — la mesure que le contrôle n'a jamais pu faire", async () => {

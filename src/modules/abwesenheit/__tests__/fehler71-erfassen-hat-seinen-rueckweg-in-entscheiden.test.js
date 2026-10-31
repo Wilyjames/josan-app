@@ -246,9 +246,29 @@ describe("④ `zurueckziehen` — le Mitarbeiter reprend SA demande ouverte, der
 
     await sSet(ABWESENHEIT_KEY, [urlaub("s-9", "in_pruefung")]);
     expect((await zurueck({ id: "s-9", wer: ADEM, schalter: true })).ok, "in_pruefung est encore ouvert").toBe(true);
-    const zwei = await zurueck({ id: "s-9", wer: ADEM, schalter: true });
-    expect([zwei.ok, zwei.entschieden], "storniert est clos : le second appel n'ecrit rien").toEqual([false, true]);
+    const vorZwei = JSON.stringify(await magazin());
+    let schreiber = 0;
+    const zwei = await zurueck({ id: "s-9", wer: ADEM, schalter: true, schreibe: async (l) => { schreiber++; return schreibe(l); } });
+    expect([zwei.ok, zwei.unveraendert, zwei.entschieden], "SA reprise est deja posee : le second clic rend ok/unveraendert").toEqual([true, true, false]);
+    expect(schreiber, "le second clic n'appelle pas l'ecrivain").toBe(0);
+    expect(JSON.stringify(await magazin()), "le magasin est intact").toBe(vorZwei);
     expect((await verlaufListe("antraege")).filter((e) => e && e.aktion === "antrag_zurueckgezogen")).toHaveLength(1);
+  });
+
+  it("allume : une ligne stornee par la Disposition (pas par lui) reste close — refus `entschieden`", async () => {
+    await sSet(ABWESENHEIT_KEY, [urlaub("d-1", "storniert")]);
+    const r = await zurueck({ id: "d-1", wer: ADEM, schalter: true });
+    expect([r.ok, !!r.unveraendert, r.entschieden]).toEqual([false, false, true]);
+  });
+
+  it("R0 : le bouton « → offen » de la Disposition (`entscheiden` → eingereicht) rouvre la demande reprise", async () => {
+    await abwesenheitTor.erfassen({ neu: urlaub("s-1"), schreibe });
+    expect((await zurueck({ id: "s-1", wer: ADEM, schalter: true })).ok).toBe(true);
+    const auf = await abwesenheitTor.entscheiden({ id: "s-1", status: "eingereicht", schreibe });
+    expect(auf.ok).toBe(true);
+    const l = await magazin();
+    expect(l.map((x) => [x.id, x.status]), "la meme ligne, rouverte").toEqual([["s-1", "eingereicht"]]);
+    expect((await zurueck({ id: "s-1", wer: ADEM, schalter: true, grund: "doch nicht" })).ok, "rouverte, elle se reprend de nouveau").toBe(true);
   });
 
   it("l'ecran ne connait pas encore cette porte : allumer le schalter ne change rien tant qu'aucun appelant n'existe", () => {
