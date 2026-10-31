@@ -31,8 +31,8 @@ zwei Geräte gleichzeitig, sie zu verletzen.
 | lohnkosten | eine Kostenliste je Periode (Geld) | Zeile = Periode |
 | lohn | keine Regel über Einträge (Lohndateien je `id`) | Zeile = Datei |
 | lohnabschluss | „abgerechnet“ je Person im Monat | Zeile = **Monat**, d. h. zwei Personen desselben Monats kollidieren benannt |
-| lohnfreigabe | eine Freigabe je Person/Monat | Zeile = `<maId>\|<monat>` |
-| lohnsonderfall | ein Fall je Schlüssel | Zeile = Fall |
+| lohnfreigabe | eine Freigabe je Person/Monat; Umhängen alter Freigaben beim Umbenennen | Zeile = `<maId>\|<monat>`; das Umhängen ist eine **BLOB-Geste** |
+| lohnsonderfall | ein Fall je Schlüssel; Umhängen beim Umbenennen (alle Fälle mit dem Präfix des alten Namens) | Zeile = Fall; das Umhängen ist eine **BLOB-Geste** (CAS auf den ganzen Schlüssel, auch bei EIN) |
 
 Regeln über Schlüssel hinweg (Monat zu → keine Freigabe oder Korrektur mehr; Klärung offen → keine Freigabe)
 hat der CAS je Schlüssel auch heute nicht geschützt. Sie bleiben unverändert, die Server-Wachen wie
@@ -45,8 +45,8 @@ Die Schritte unten gelten nur für die **8 Zeilen-Domänen**. Bei den BLOB-Domä
 ## Vor dem Schalten (Voraussetzung)
 
 Der neue KERN-SHA von K1-U1 muss da sein. Er behebt die Fehler (6) Version-CAS, (7) Entfernen über die Tür
-und (8) Rückfall bei fehlender RPC. Bis dahin **nicht schalten**: Ein Entfernen (Kaskade, Ablehnen/Löschen eines
-Antrags, LN-Kasten löschen) wird bei EIN abgelehnt (Bank c2 rot), und es geht dabei nichts verloren.
+und (8) Rückfall bei fehlender RPC. Bis dahin **nicht schalten**: Ein Entfernen (Kaskade, LN-Kasten löschen,
+Lohnfreigabe oder Sonderfall entfernen) wird bei EIN abgelehnt (Bank c2 rot), und es geht dabei nichts verloren.
 
 ## Pro Zeilen-Domäne (eine nach der anderen, kleine zuerst: lohnsonderfall, nachweis, lohnkonfig …)
 

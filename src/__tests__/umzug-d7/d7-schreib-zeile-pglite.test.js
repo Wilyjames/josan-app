@@ -231,6 +231,16 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     }
   });
 
+  it("Migration bricht ab, wenn eine FREMDE Domäne einen D7-Schlüssel fasst (R17 ②)", async () => {
+    const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    await admin("insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('fremd_breit', '^state:lohn.*$', '[{\"teil\": \"\", \"pfad\": [], \"form\": \"liste\"}]'::jsonb, 'fremd')", []);
+    try {
+      const f = await admin(sql).then(() => null, (x) => String(x.message || x));
+      expect(f).toMatch(/fremde Domäne fremd_breit/);
+    } finally { await admin("delete from public.kv_zeilen_domaenen where domaene = 'fremd_breit'", []); }
+    await admin(sql);   // ohne die fremde Zeile : wieder grün
+  });
+
   it("Rechte : 20261031520000 ändert role_permissions, Policies, Grants, Matrizen nicht", async () => {
     expect(rechteVorher).toBeTruthy();
     expect(rechteNachher).toBe(rechteVorher);
@@ -438,5 +448,40 @@ describe("D7 · Write-Skew : jede Regel über mehrere Einträge hält", () => {
       expect((await zeile(KEY)).wert, R.regel + " : nur B steht").toEqual(R.b(FAELLE[KEY].w0()));
     }
     await zeilenParitaet(KEY);
+  });
+});
+
+// ============================================================
+//  R17 ③ GELD — Umbenennen hängt ALLE Sonderfälle/Freigaben mit dem Präfix des
+//  alten Namens um (eine Regel über eine Menge von Zeilen) : BLOB-Geste, auch
+//  bei EIN. Gleichzeitig legt B einen Sonderfall unter dem ALTEN Namen an →
+//  Kollision für A, nichts still verloren.
+// ============================================================
+describe("D7 · R17 : Umhängen beim Umbenennen bleibt BLOB-Geste", () => {
+  it.each([["state:lohnsonderfall", "sonderfaelleUmhaengen", (n) => n + "|2026-11-02", (alt) => ({ art: "b", name: alt })],
+           ["state:lohnfreigabe", "freigabenUmhaengen", (n) => "2026-11|" + n, () => ({ status: "frei" })]])(
+    "%s : Umbenennen + gleichzeitig ein Eintrag unter dem alten Namen → Kollision, kein stiller Verlust", async (KEY, fnName, schluessel, wert) => {
+    const SN = await import("../../modules/lohn/sonderfallNamen.js");
+    const { namensSchluessel } = await import("../../lib/format.js");
+    const { d7BlobGeste } = await import("../../lib/umzug/d7Zeilen.js");
+    const alt = "Max Alt", neu = "Max Neu", a = namensSchluessel(alt);
+    const w0 = { ...FAELLE[KEY].w0(), [schluessel(a).replace("2026-11-02", "2026-10-30").replace("2026-11|", "2026-10|")]: wert(alt) };
+    const r = await start(KEY, D7_ZIELE[KEY].domaene, true, w0);
+    const bNeu = { ...w0, [schluessel(a)]: wert(alt) };
+    expect((await bTuer(KEY, bNeu)).ok, "B legt unter dem alten Namen an (Tür)").toBe(true);
+    const um = SN[fnName](r, alt, neu);
+    expect(um.zahl).toBe(1);
+    G.protokoll.length = 0;
+    const e = await d7BlobGeste(KEY, () => S.sSet(KEY, um.karte)).then(() => null, (x) => x);
+    expect(tuer(KEY), "nicht über die Tür").toEqual([]);
+    expect(e && e.kollision, "A : Kollision (CAS des ganzen Schlüssels) · " + nachweis(e)).toBe(true);
+    expect((await zeile(KEY)).wert, "B steht, nichts verloren").toEqual(bNeu);
+    // nach dem Neulesen hängt A beide um
+    S._resetFuerTests && S._resetFuerTests();
+    const frisch = await S.sGet(KEY, null, { frisch: true });
+    const um2 = SN[fnName](frisch, alt, neu);
+    expect(um2.zahl).toBe(2);
+    expect(await d7BlobGeste(KEY, () => S.sSet(KEY, um2.karte)).then(() => null, (x) => nachweis(x))).toBeNull();
+    expect(Object.keys((await zeile(KEY)).wert).filter((k) => k.includes(namensSchluessel(neu)))).toHaveLength(2);
   });
 });

@@ -55,6 +55,20 @@ const inTeilsicht = (key) => {
   catch { return true; }   // im Zweifel : der heutige Weg
 };
 
+/** BLOB-GESTEN (Review R17, Geld) : eine Geste, deren Regel über eine MENGE von
+ *  Zeilen geht (sonderfallNamen.js : alle Einträge mit dem Präfix des alten
+ *  Namens umhängen), läuft auch bei EIN über den heutigen Weg — CAS des GANZEN
+ *  Schlüssels : ein gleichzeitig neu angelegter Eintrag unter dem alten Namen
+ *  ergibt eine Kollision, keinen stillen Verlust. Solange `fn` läuft, passt die
+ *  Tür für diesen Schlüssel nicht. */
+const BLOB_GESTEN = new Map();
+export async function d7BlobGeste(key, fn) {
+  const k = String(key || "");
+  BLOB_GESTEN.set(k, (BLOB_GESTEN.get(k) || 0) + 1);
+  try { return await fn(); }
+  finally { const n = BLOB_GESTEN.get(k) - 1; if (n > 0) BLOB_GESTEN.set(k, n); else BLOB_GESTEN.delete(k); }
+}
+
 /** Meldet die D7-Zeilen-Domänen an (idempotent), IMMER über den Weg des KERNS
  *  (zeilenDomaeneAnmelden, Review R16 A1). eigen (ln) : das Muster schließt den
  *  Schlüssel aus, solange DIESES Konto ihn in Teilsicht liest — der MA schreibt
@@ -62,7 +76,7 @@ const inTeilsicht = (key) => {
 export function d7Anmelden() {
   for (const [key, { domaene, teile, eigen }] of Object.entries(D7_DOMAENEN)) {
     const g = genau(key);
-    const re = eigen ? { test: (k) => g.test(String(k || "")) && !inTeilsicht(k), source: g.source } : g;
+    const re = { test: (k) => g.test(String(k || "")) && !BLOB_GESTEN.has(String(k || "")) && !(eigen && inTeilsicht(k)), source: g.source };
     zeilenDomaeneAnmelden({ domaene, re, teile });
   }
 }

@@ -66,10 +66,14 @@
 -- DATEN : keine. kv_zeilen füllt erst der Deploy (kv_zeilen_rueckfuellen),
 -- Runbook docs/schalter/umzug-u7.md.
 --
--- ROLLBACK :
---   update public.app_config set value = value - array['schreib_zeile.antraege', 'schreib_zeile.sonstige_antraege', 'schreib_zeile.ln', 'schreib_zeile.lnanfragen', 'schreib_zeile.nachweis', 'schreib_zeile.lohnkonfig', 'schreib_zeile.lohnkosten', 'schreib_zeile.lohnkonditionen', 'schreib_zeile.lohn', 'schreib_zeile.lohnabschluss', 'schreib_zeile.lohnfreigabe', 'schreib_zeile.lohnklaerung', 'schreib_zeile.lohnsonderfall', 'schreib_zeile.lohnexporte', 'schreib_zeile.azkkorrektur', 'schreib_zeile.azkeinstellungen'] where key = 'read_from';
---   delete from public.kv_zeilen where domaene in ('antraege', 'sonstige_antraege', 'ln', 'lnanfragen', 'nachweis', 'lohnkonfig', 'lohnkosten', 'lohnkonditionen', 'lohn', 'lohnabschluss', 'lohnfreigabe', 'lohnklaerung', 'lohnsonderfall', 'lohnexporte', 'azkkorrektur', 'azkeinstellungen');
---   delete from public.kv_zeilen_domaenen where domaene in ('antraege', 'sonstige_antraege', 'ln', 'lnanfragen', 'nachweis', 'lohnkonfig', 'lohnkosten', 'lohnkonditionen', 'lohn', 'lohnabschluss', 'lohnfreigabe', 'lohnklaerung', 'lohnsonderfall', 'lohnexporte', 'azkkorrektur', 'azkeinstellungen');
+-- ROLLBACK (nur die 8 EIGENEN Domänen ; eine fremde gleichnamige Zeile nie, Review R17) :
+--   update public.app_config set value = value - array['schreib_zeile.ln', 'schreib_zeile.nachweis', 'schreib_zeile.lohnkonfig', 'schreib_zeile.lohnkosten', 'schreib_zeile.lohn', 'schreib_zeile.lohnabschluss', 'schreib_zeile.lohnfreigabe', 'schreib_zeile.lohnsonderfall']
+--    where key = 'read_from'
+--      and exists (select 1 from public.kv_zeilen_domaenen d where d.los = 'D7' and d.domaene = 'ln');
+--   delete from public.kv_zeilen z
+--    where z.schluessel in ('state:ln', 'state:nachweis', 'state:lohnkonfig', 'state:lohnkosten', 'state:lohn', 'state:lohnabschluss', 'state:lohnfreigabe', 'state:lohnsonderfall')
+--      and z.domaene in (select d.domaene from public.kv_zeilen_domaenen d where d.los = 'D7' and d.domaene in ('ln', 'nachweis', 'lohnkonfig', 'lohnkosten', 'lohn', 'lohnabschluss', 'lohnfreigabe', 'lohnsonderfall'));
+--   delete from public.kv_zeilen_domaenen where los = 'D7' and domaene in ('ln', 'nachweis', 'lohnkonfig', 'lohnkosten', 'lohn', 'lohnabschluss', 'lohnfreigabe', 'lohnsonderfall');
 -- =============================================================================
 
 insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values
@@ -84,7 +88,7 @@ insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values
 on conflict (domaene) do nothing;   -- nie die Zeile eines anderen Loses überschreiben (Review R16 A4)
 
 -- Steht eine gleichnamige Domäne schon da (anderes Los), muss sie GENAU dieselbe sein — sonst Abbruch.
-do $$
+do $d7$
 declare d record;
 begin
   for d in
@@ -106,5 +110,24 @@ begin
         using errcode = '23505';
     end if;
   end loop;
+  -- umgekehrt (Review R17) : ① das Muster einer FREMDEN Domäne trifft einen D7-Schlüssel ;
+  -- ② ein D7-Muster trifft einen fremden Schlüssel (ein anderer Schlüssel in app_state
+  -- oder die Muster-Wurzel einer fremden Domäne). Beides : Abbruch, nichts angemeldet.
+  for d in
+    select f.domaene, f.los, k.k from public.kv_zeilen_domaenen f,
+      (values ('state:ln'), ('state:nachweis'), ('state:lohnkonfig'), ('state:lohnkosten'), ('state:lohn'),
+              ('state:lohnabschluss'), ('state:lohnfreigabe'), ('state:lohnsonderfall')) k(k)
+     where f.domaene <> regexp_replace(k.k, '^state:', '') and k.k ~ f.muster
+  loop
+    raise exception 'umzug D7 : fremde Domäne % (Los %) fasst den D7-Schlüssel %', d.domaene, d.los, d.k using errcode = '23505';
+  end loop;
+  for d in
+    select m.domaene, x.k from public.kv_zeilen_domaenen m,
+      lateral (select a.key as k from public.app_state a
+               union select regexp_replace(regexp_replace(f.muster, '^\^', ''), '\$$', '') from public.kv_zeilen_domaenen f where f.domaene <> m.domaene) x
+     where m.los = 'D7' and regexp_replace(x.k, '^demo:', '') ~ m.muster and regexp_replace(x.k, '^demo:', '') <> 'state:' || m.domaene
+  loop
+    raise exception 'umzug D7 : D7-Muster der Domäne % fasst den fremden Schlüssel %', d.domaene, d.k using errcode = '23505';
+  end loop;
 end;
-$$;
+$d7$;
