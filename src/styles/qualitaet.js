@@ -149,9 +149,10 @@ export const QUALITAET_CSS = `
 .lohn-pruef .kf-zahlen>.kf-zahl:has(>small){order:1;flex-basis:100%}
 
 /* Q12 · MATERIAL › TEAM-MITTEILUNG (O1) : am Büro nahm die Tagesauswahl
-   (.jw) die ganze Reihe (976 px) und ließ dem Textfeld 26 px. Die Auswahl
-   nimmt ihren Inhalt, das Textfeld den Rest. */
-.mat-msg>.jw{flex:0 0 auto}
+   (.jw, width:max-content) die ganze Reihe (976 px) und ließ dem Textfeld
+   26 px. Die Auswahl bekommt eine feste Breite (12rem, wie gedacht .tsel),
+   das Textfeld den Rest. */
+.mat-msg>.jw{flex:0 0 12rem;width:12rem;max-width:100%}
 .mat-msg>input.inp{flex:1 1 12rem;min-width:0}
 
 /* Q13 · KÄSTCHEN IM LOHN-BEREICH IN HAUSFARBE (Befund 8) : neben den
@@ -161,9 +162,13 @@ export const QUALITAET_CSS = `
 [data-anker=lohnauto] :is(input[type=checkbox],input[type=radio]){accent-color:${C.prim}}
 
 /* Q14 · BAUSTELLEN-ADRESSEN ALS KARTEN (O4) : die gemeinsame Grammatik
-   .tbl-karten + data-lbl (styles.js) ; hier nur der Abstand der Felder. */
+   .tbl-karten + data-lbl (styles.js) ; hier das Etikett über dem Feld, der
+   Kartentitel über die ganze Breite (die klebende erste Spalte hatte
+   max-width:45vw) und die Zahl der Einsätze linksbündig unter ihrem Etikett. */
 @media(max-width:620px){
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten td[data-lbl]{display:block}
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten td[data-lbl]:before{display:block;margin-bottom:var(--sp-1)}
+ [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten td.b:first-child{max-width:none}
+ [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten tbody td.r{text-align:left}
 }
 `;
