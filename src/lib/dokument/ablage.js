@@ -2275,3 +2275,5 @@ async function dokumenteZaehlen(name, praedikat, { nurZahl = false } = {}) {   /
   return n;
 }
 Object.defineProperty(dokumentAblage, DOKUMENTE_ZAEHLEN, { value: dokumenteZaehlen });
+// K1-UMZUG-U2 (31.10.2026, fin de fichier : ablage.js est cité par numéro de ligne) — la porte de la ligne de state:dokumente au KERN (schreib_zeile.dokumente, AUS par défaut).
+import "./zeilenTuer.js";
