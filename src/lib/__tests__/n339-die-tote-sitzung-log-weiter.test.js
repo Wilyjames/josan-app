@@ -414,8 +414,13 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // 26.10.2026, PERF WP3 : `sGetViele` (lecture groupée) est un quatrième
     // attrapeur, et il lit le fait comme les trois autres avant de retomber
     // sur `sGet` clef par clef.
+    // 31.10.2026, FEHLER 125 : la porte des lignes du KERN (U1 c52, `zeilenTuerInDerSchlange`,
+    // GRÜN R13 #43 6543001384) attrape l'erreur de `t.schreiben` et lit le fait, elle aussi :
+    // un cinquième chemin, et il est tenu mot pour mot ci-dessous.
     expect([...ST.matchAll(/istSitzungTot\(e\)/g)].length,
-      "chacun des quatre chemins doit lire le fait").toBe(4);
+      "chacun des cinq chemins doit lire le fait").toBe(5);
+    expect(ST, "la porte des lignes lit le fait avant le refus")
+      .toContain('if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");throw e;}\n    ausstandGrundSetzen(key,"verweigert");throw e;');
     expect(ST, "le rejeu lit le fait pour le règlement automatique")
       .toContain('catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}');
   });
