@@ -957,7 +957,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .seg2 button{border:none;background:transparent;padding:9px 16px;border-radius:9px;font-weight:800;font-size:var(--fs-sm);color:var(--tx-muted);cursor:pointer;font-family:inherit}
 .seg2 button.on{background:#fff;color:var(--tx-gold);box-shadow:0 1px 5px rgba(10,27,46,.14)}
 .seg2.wide{display:flex;width:100%;margin-bottom:12px}
-.seg2.wide button{flex:1}
+.seg2.wide button{flex:1 1 auto}
 .mp{display:inline-flex;align-items:center;gap:8px}
 .mp.center{display:flex;justify-content:center;margin-bottom:14px}
 .mp button{width:34px;height:34px;border-radius:10px;border:1.5px solid ${C.line};background:#fff;font-size:var(--fs-xl);cursor:pointer;color:${C.ink};font-weight:800}
@@ -2828,8 +2828,8 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-chip{font-size:var(--fs-xxs);font-weight:var(--fw-text);padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 /* F1 (04.09) : .wchip a recu ce filet apres « Ausfallschicht unbezahlt » ; ses cinq soeurs gardaient le nowrap qui les fait deborder — un jeton de deux lignes reste un jeton. */
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
-.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}
-.sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:0 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
+.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}.tbl td>.kf-chip{display:inline-block}
+.sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:6px 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
 /* 12.10.2026 · LAUF 4, phase D · LES PASTILLES DE STATUT NE SUIVAIENT PAS LE
    THEME (M4 : 8 occurrences au Diagnose). Les cinq modifiers peignaient avec
    des constantes de build, et seul l orange avait sa reprise sombre : une
@@ -3041,7 +3041,7 @@ td.red,td.red b{color:${C.red}}
 .kf-lt-b b{font-size:var(--fs-xl);color:${C.ink}}
 .kf-lt-b.frei{background:${C.primPale};border-color:${C.primSoft}}
 .kf-lt-b.frei .inp.kf-betrag{width:130px}
-.kf-lt-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kf-lt-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kf-lt-akt>label.fns{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .kf-lt-form{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;border-top:1px dashed ${C.line};padding-top:9px}
 .kf-datei{display:inline-flex;flex-direction:column;gap:6px}
 .kf-datei-bild{max-width:min(340px,100%);border:1px solid ${C.line};border-radius:11px;box-shadow:var(--sh)}
@@ -3365,7 +3365,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .stk .st-warnhint{background:${C.amberSoft};color:${C.amber};font-weight:600}
 /* Formulaire eigene Kosten */
 .stk .st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;margin-top:10px}
-.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
+.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}.stk .st-form label.chk{flex-direction:row;align-items:center;gap:8px;min-height:var(--tap);align-self:end}
 .stk .st-form .btn{align-self:end;height:42px}
 /* Verdict Defizit-Analyse */
 .stk .st-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-size:var(--fs-md);margin-bottom:14px}
@@ -3700,7 +3700,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .sec-h{
   background:linear-gradient(180deg,#FFFFFF 0%,#FAF6EC 100%);
   border-bottom:1px solid #ECE3D2;
-  align-items:center;flex-wrap:wrap;row-gap:2px;position:relative;
+  align-items:center;flex-wrap:wrap;row-gap:2px;position:relative;padding-right:14px;
 }
 .sec-h:after{content:"";position:absolute;left:0;right:auto;bottom:-1px;
   width:48px;height:2.5px;border-radius:0 3px 3px 0;
@@ -4024,7 +4024,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    cartes crème, reliefs doux, transitions calmes. Dark inclus.
    ============================================================ */
 /* ---- Onglets du suivi (segments) : pilules raffinées, actif or ---- */
-.mat-verf .seg2{background:transparent;gap:6px;padding:0;border:none;box-shadow:none}
+.mat-verf .seg2{background:transparent;gap:6px;padding:0;border:none;box-shadow:none;align-self:stretch}
 .mat-verf .seg2 button{border:1px solid ${C.line};background:#fff;border-radius:999px;padding:8px 14px;
   font-size:var(--fs-xs);font-weight:800;letter-spacing:.02em;color:var(--tx-body);box-shadow:0 1px 2px rgba(26,39,56,.05);
   transition:border-color .15s,box-shadow .15s,transform .13s,background .15s}
@@ -4840,8 +4840,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 @media(max-width:820px){ .off-btn{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px} }
 
 /* 04.09.2026 (00 h 40), session — R07 (K-1843) : la colonne des noms de la matrice des documents reste lisible quand la grille est poussee (sticky, fond opaque, les deux themes). */
-.table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}
-[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:#1B222D}
+.table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:var(--tbl-grund,#fff)}
+[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:var(--tbl-grund,#1B222D)}
 /* 04.09.2026 (00 h 40), session — R01 (sonde a9-r01-lohn-monat-themen) : les surfaces creme (skyPale) gardaient leur creme en theme sombre ; chacune recoit son pendant sombre. */
 /* 05.09 (kommunikation) : la seconde moitie du selecteur avait perdu son
    prefixe de theme — en theme CLAIR, une notification qui prend le focus au
@@ -5259,7 +5259,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:620px){.tbl.tbl-karten td{border-bottom:0;padding:5px 0;text-align:left}.tbl.tbl-karten td.r{text-align:left}}
 @media(max-width:620px){.tbl.tbl-karten td[data-lbl]:before{content:attr(data-lbl);display:block;font-size:var(--fs-xxs);font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted);margin-bottom:3px}}
 @media(max-width:620px){.tbl.tbl-karten td .inp,.tbl.tbl-karten td .datum-feld,.tbl.tbl-karten td select.inp{width:100%;max-width:100%;min-height:44px}}
-@media(max-width:620px){.tbl.tbl-karten td:last-child{display:flex;justify-content:flex-end;padding-top:8px}.tbl.tbl-karten td:last-child .edp-del{min-width:44px;min-height:44px}}
+@media(max-width:620px){.tbl.tbl-karten td:last-child{display:flex;justify-content:flex-end;padding-top:8px}.tbl.tbl-karten td:last-child .edp-del{min-width:44px;min-height:44px}.tbl.tbl-karten tbody td[data-lbl]:last-child,.tbl.tbl-karten tbody td[data-label]:last-child{justify-content:space-between}}
 @media(max-width:620px){.tbl.tbl-karten td .konto-st{gap:10px}.tbl.tbl-karten td .konto-st .linkbtn{min-height:44px;display:inline-flex;align-items:center}}
 [data-theme=dark] .tbl.tbl-karten tbody tr{background:#1B222D;border-color:#28323F}
 /* les largeurs nommees qui remplacent les px du JSX */
@@ -5336,8 +5336,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .tbl.tbl-karten tbody tr{display:block;border:1px solid ${C.line};border-radius:12px;padding:9px 11px;margin-bottom:8px;background:${C.paper}}
  .tbl.tbl-karten tbody tr:hover td{background:transparent}
  .tbl.tbl-karten tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:break-word}
- .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted)}
- .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0}
+ .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted);text-align:left}
+ .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0;text-align:left}
  .tbl.tbl-karten tbody td:first-child{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};padding:0 0 6px;margin-bottom:5px;border-bottom:1px solid ${C.lineSoft}}
  .tbl.tbl-karten tbody td:first-child:before{content:none}
  .tbl.tbl-karten tbody td.r{text-align:right}

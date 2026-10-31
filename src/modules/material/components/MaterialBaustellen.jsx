@@ -157,7 +157,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
         <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
           <button className="btn-prim" data-anker="material-sammel-ausgabe-buchen" disabled={busy} onClick={() => ausgabeBuchen(bs)}>
             {tt("Ausgeben")}</button>
-          <button className="linkbtn" onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
+          <button className="btn-ghost" onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
         </div>
       </div>);
   };
@@ -202,13 +202,13 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                     {g.ueberfaellig > 0 && <span className="kf-chip rot">⚠ {g.ueberfaellig} {tt("überfällig")}</span>}
                     {g.aeltesteTage != null && <span className="kf-chip grau">{tt("seit")} {tageText(g.aeltesteTage)}</span>}
                     {g.personen.length > 0 && <span className="fns">👷 {g.personen.join(", ")}</span>}
-                    <span className="grow" />
+                    <span className="grow" /><span className="kf-lt-akt no-print">
                     {darfSchreiben && g.positionenOffen > 0 && (
                       <button className="btn-ghost sm no-print" data-anker="material-sammel-rueckgabe-baustelle"
                         onClick={() => (rueck ? setModus(null) : oeffne(g.baustelle, "rueckgabe"))}>↩ {tt("Sammel-Rückgabe")}</button>)}
                     {darfSchreiben && (
                       <button className="btn-ghost sm no-print" data-anker="material-sammel-ausgabe-baustelle"
-                        onClick={() => (ausg ? setModus(null) : oeffne(g.baustelle, "ausgabe"))}>↗ {tt("Sammel-Ausgabe")}</button>)}
+                        onClick={() => (ausg ? setModus(null) : oeffne(g.baustelle, "ausgabe"))}>↗ {tt("Sammel-Ausgabe")}</button>)}</span>
                   </div>
                   {(istAuf || rueck) && g.positionen.length > 0 && (
                     <div className="table-scroll tbl-karten" style={{ marginTop: 6 }}>
@@ -247,7 +247,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
                       <div className="hint">{tt("Alles gilt als ok zurück. Tragen Sie nur ab, was defekt ist oder fehlt; was fehlt, bleibt offen. Eine Teilrückgabe lässt den Rest offen.")}</div>
                       <button className="btn-prim" data-anker="material-sammel-rueckgabe-buchen" disabled={busy} onClick={() => rueckgabeBuchen(g)}>
                         {tt("Zurückbuchen")}</button>
-                      <button className="linkbtn" onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
+                      <button className="btn-ghost" onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
                     </div>)}
                   {ausg && ausgabeFormular(g.baustelle)}
                   {istAuf && g.zurueck.length > 0 && (

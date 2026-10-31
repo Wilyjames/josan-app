@@ -2223,11 +2223,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               <label key={k}>{tt(l)}
                 {ohneRegel && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}
                   title={tt("ZUSCHLAG-SÄTZE")}>{tt("Regel fehlt")}</span>}
-                <input className="inp" type="number" step="5" min="0"
+                <span className="inp-einheit"><input className="inp" type="number" step="5" min="0"
                   value={satzWert(k)} placeholder={String(k === "fz" ? 125 : NACHWEIS_SAETZE_STANDARD[k])}
                   title={ohneRegel ? tt("ZUSCHLAG-SÄTZE") : undefined}
                   {...spur(`ns|${k}`, "nachweis_satz_geaendert", { satz: l, einheit: "%" })}
-                  onChange={(e) => setNachweisSatz(k, e.target.value)} /> %
+                  onChange={(e) => setNachweisSatz(k, e.target.value)} /> <span className="inp-einheit-z">%</span></span>
               </label>);
             })}
           </div>

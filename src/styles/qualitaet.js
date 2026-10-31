@@ -28,9 +28,15 @@ export const QUALITAET_CSS = `
 .sec,.card,.kf-item,.modal,.sheet{--tbl-grund:${C.card}}
 [data-theme=dark] .content{--tbl-grund:#12171F}
 [data-theme=dark] :is(.sec,.card,.kf-item,.modal,.sheet){--tbl-grund:#1B222D}
-.table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(26,39,56,.024),rgba(26,39,56,.024))}
-.table-scroll .tbl tbody tr:hover td.b:first-child{background-image:linear-gradient(rgba(176,137,60,.07),rgba(176,137,60,.07))}
-[data-theme=dark] .table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(255,255,255,.024),rgba(255,255,255,.024))}
+/* (als Karten am Telefon ist die erste Zelle der Kartentitel, ohne Zebra) */
+@media(min-width:621px){
+ .table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(26,39,56,.024),rgba(26,39,56,.024))}
+ .table-scroll .tbl tbody tr:hover td.b:first-child{background-image:linear-gradient(rgba(176,137,60,.07),rgba(176,137,60,.07))}
+ [data-theme=dark] .table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(255,255,255,.024),rgba(255,255,255,.024))}
+}
+@media(max-width:620px){
+ .table-scroll:not(.tbl-karten) .tbl:not(.tbl-karten) tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(26,39,56,.024),rgba(26,39,56,.024))}
+}
 
 /* Q2 · LOHN › KONDITIONEN : « URLAUBSENTGELT » HATTE KEINE REGEL.
    .urlaubsentgelt-wahl war nirgends definiert : die zwei Optionen standen in
@@ -39,8 +45,9 @@ export const QUALITAET_CSS = `
    Karte, hängender Einzug, der Knopf auf der ersten Zeile. */
 .urlaubsentgelt-wahl{font-size:var(--fs-sm);color:var(--tx-body,${C.body});line-height:1.5}
 .urlaubsentgelt-wahl>b{display:block;font-size:var(--fs-md);color:${C.ink};margin-bottom:var(--sp-1)}
-.urlaubsentgelt-wahl>label{position:relative;padding:6px 0 6px 30px;min-height:var(--tap);box-sizing:border-box;cursor:pointer}
-.urlaubsentgelt-wahl>label>input[type=radio]{position:absolute;left:4px;top:7px;margin:0;width:18px;height:18px;accent-color:${C.prim}}
+.urlaubsentgelt-wahl>label{position:relative;padding:4px 0 4px 30px;box-sizing:border-box;cursor:pointer}
+.urlaubsentgelt-wahl>label>input[type=radio]{position:absolute;left:4px;top:5px;margin:0;width:18px;height:18px;accent-color:${C.prim}}
+@media(max-width:820px){.urlaubsentgelt-wahl>label{min-height:var(--tap);padding-top:var(--sp-2);padding-bottom:var(--sp-2)}.urlaubsentgelt-wahl>label>input[type=radio]{top:var(--sp-2)}}
 
 /* Q3 · DIE EINHEIT STEHT NEBEN IHREM FELD, NICHT DARUNTER.
    (.st-form label ist eine Spalte : « % » hinter dem Feld wurde eine eigene

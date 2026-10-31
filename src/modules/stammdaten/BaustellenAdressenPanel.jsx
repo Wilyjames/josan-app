@@ -51,7 +51,7 @@ function PruefZelle({ zeile, darf, schreiben }) {
       {(st === "geprueft" || (st == null && gemerkt)) && <span className="wchip green" title={tt("In der echten Adressbasis (OpenStreetMap) gefunden")}>✓ {tt("geprüft")}</span>}
       {st === "unbekannt" && <span className="wchip amber" title={tt("Nicht gefunden — Adresse prüfen oder sie ist neuer als die Karte")}>⚠ {tt("nicht gefunden")}</span>}
       {st === "laeuft" && <span className="fns">…</span>}
-      {st == null && !gemerkt && <button type="button" className="linkbtn" onClick={pruefen}>🌍 {tt("prüfen")}</button>}
+      {st == null && !gemerkt && <button type="button" className="linkbtn" style={{ whiteSpace: "nowrap" }} onClick={pruefen}>🌍 {tt("prüfen")}</button>}
       {(st === "geprueft" || st === "unbekannt" || (st == null && gemerkt)) && <button type="button" className="linkbtn" style={{ marginLeft: 4 }} onClick={pruefen} aria-label={tt("erneut prüfen")}>↻</button>}
       {gemerkt && <span className="fns" style={{ display: "block" }} data-anker="baustellen-adressen.koordinaten">{fmtKoord(f.lat)}, {fmtKoord(f.lon)}</span>}
     </span>
