@@ -33,6 +33,10 @@ export const BEDARF_STATUS = Object.freeze({
   versorgt: "Versorgt",
   ohne_bedarf: "Kein Bedarf (nah)",
 });
+/** Die Ordnungen der Sicht — eine Stelle, damit die gemeinsame Ordnungsleiste sie übernehmen kann. */
+export const BEDARF_ORDNUNGEN = Object.freeze([
+  { id: "baustelle", label: "Baustelle" }, { id: "status", label: "Status" }, { id: "keine", label: "Liste" },
+]);
 /** Was als « noch zu tun » zählt (Block « Neue Anfragen », Filter « offen »). */
 export const BEDARF_OFFEN = Object.freeze(["offen", "pruefen"]);
 

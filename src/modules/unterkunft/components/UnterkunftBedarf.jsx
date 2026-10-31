@@ -14,7 +14,7 @@
 //  Kopf = die gemeinsame Navigation (`ModulNavigation`) : KW ◀ ▶ Heute,
 //  Suche, Filter, Ordnung. Kommt die gemeinsame « Ordnungsleiste »
 //  (K1-AUSGABE-RUECKGABE), ersetzt sie genau diesen Kopf — die Ordnungen
-//  (Baustelle, Status, KW) stehen in `ORDNUNGEN`, nicht im Markup verstreut.
+//  (Baustelle, Status, KW) stehen in `BEDARF_ORDNUNGEN` (ukBedarf.js), nicht im Markup verstreut.
 //
 //  Schreiben : nur über die bestehende Tür `unterkunftZuordnen` (Recht aus
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
@@ -24,22 +24,20 @@ import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
-import { optionenAus, datumDe, zahlDe } from "../../gemeinsam/modulNavigation.js";
+import { optionenAus, datumDe, zahlDe, einheitFuer } from "../../gemeinsam/modulNavigation.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 import {
   ukBedarf, neueAnfragen, haeuserInDerNaehe, BEDARF_STATUS, BEDARF_OFFEN,
   BEDARF_PERSON_SUCHFELDER, BEDARF_PERSON_PRUEFER, kartenLink, routenLink, naeheSuchLink,
-  geoEinstellungLesen, geoEinstellungSetzen,
+  geoEinstellungLesen, geoEinstellungSetzen, BEDARF_ORDNUNGEN as ORDNUNGEN,
 } from "../ukBedarf.js";
 
 /** Status → Zeichen + Ton : nie nur Farbe. */
 const STATUS_ZEICHEN = { offen: "⚠", pruefen: "?", versorgt: "✓", ohne_bedarf: "–" };
 const STATUS_TON = { offen: "red", pruefen: "amber", versorgt: "green", ohne_bedarf: "slate" };
-/** Die Ordnungen der Sicht — eine Stelle, damit die Ordnungsleiste sie übernehmen kann. */
-export const ORDNUNGEN = Object.freeze([
-  { id: "baustelle", label: "Baustelle" }, { id: "status", label: "Status" }, { id: "keine", label: "Liste" },
-]);
+/** Kurzform für den Block « Neue Anfragen » (das volle Wort steht im title). */
+const STATUS_KURZ = { offen: "ohne Bett", pruefen: "Adresse fehlt", versorgt: "versorgt", ohne_bedarf: "kein Bedarf" };
 const neuerRuf = () => "r-uk-bedarf-" + Math.random().toString(36).slice(2, 12);
 
 function StatusChip({ s }) {
@@ -84,9 +82,9 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
               {g.eintraege.map((p) => (
                 <div key={p.kw + p.id} className="ukb-anfrage" data-anfrage={p.kw}>
                   <span className="ukb-kw">{p.kwLabel.split(" · ")[0]}</span>
-                  <span className="ukb-name">{p.name}</span>
-                  <span className="ukb-unter">{p.tageText}{p.zeiten.length ? ` · ${p.zeiten.join(", ")}` : ""}</span>
-                  <StatusChip s={p.status} />
+                  <span className="ukb-name" title={p.name}>{p.name}</span>
+                  <span className={"wchip " + (STATUS_TON[p.status] || "slate")} data-status={p.status} title={tt(BEDARF_STATUS[p.status] || p.status)}>{STATUS_ZEICHEN[p.status]} {tt(STATUS_KURZ[p.status] || p.status)}</span>
+                  <span className="ukb-unter">{p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
                 </div>))}
             </div>))}
           {onOeffnen && <button type="button" className="btn-ghost sm" data-anker="unterkunft.neue-anfragen.oeffnen" onClick={onOeffnen}>
@@ -250,8 +248,8 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
       <div className="ukb-summe" data-anker="unterkunft.bedarf.summe">
         <b data-anker="unterkunft.bedarf.kw">{lage.label}</b>
         <span>{zahlDe(S.personen)} {tt("eingeplant")}</span>
-        <span className="ukb-s-offen">⚠ {zahlDe(S.offen)} {tt("offen")}</span>
-        <span className="ukb-s-pruefen">? {zahlDe(S.pruefen)} {tt("Adresse fehlt")}</span>
+        <span className={S.offen ? "ukb-s-offen" : "ukb-s-null"}>⚠ {zahlDe(S.offen)} {tt("offen")}</span>
+        <span className={S.pruefen ? "ukb-s-pruefen" : "ukb-s-null"}>? {zahlDe(S.pruefen)} {tt("Adresse fehlt")}</span>
         <span className="ukb-s-versorgt">✓ {zahlDe(S.versorgt)} {tt("versorgt")}</span>
         <span>{zahlDe(S.baustellen)} {tt("Baustellen")}</span>
       </div>
@@ -264,7 +262,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
             <div className="ukb-gruppe" data-gruppe-art={gruppe}>
               {b && <div className="ukb-bau">
                 <span className="ukb-bau-adr">📍 {b.adresse || <span className="ukb-fehlt">{tt("Adresse fehlt")}</span>}</span>
-                <span className="ukb-unter">{datumDe(b.von)}–{datumDe(b.bis)} · {zahlDe(b.personen)} {tt("Personen")} · ⚠ {zahlDe(b.offen + b.pruefen)} {tt("offen")} · ✓ {zahlDe(b.versorgt)}</span>
+                <span className="ukb-unter">{datumDe(b.von)}–{datumDe(b.bis)} · {zahlDe(b.personen)} {tt(einheitFuer(b.personen, ["Person", "Personen"]))} · ⚠ {zahlDe(b.offen)} {tt("offen")} · ? {zahlDe(b.pruefen)} {tt("prüfen")} · ✓ {zahlDe(b.versorgt)} {tt("versorgt")}</span>
                 <span className="ukb-aktionen">
                   <Link href={kartenLink(b.adresse)}>🗺 {tt("In Karte öffnen")}</Link>
                   {!b.adresse && onAdressen && <button type="button" className="btn-ghost sm" onClick={onAdressen}>📍 {tt("Adresse eintragen")}</button>}

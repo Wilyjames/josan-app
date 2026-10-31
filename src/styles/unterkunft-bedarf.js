@@ -19,14 +19,15 @@ export const UK_BEDARF_CSS = `
 .ukb-zahl{color:${C.primDeep};font-variant-numeric:tabular-nums}
 .ukb-unter{color:${C.muted};font-size:var(--fs-sm,13px);font-weight:400}
 .ukb-leer{color:${C.green};font-size:var(--fs-sm,13px);padding:var(--sp-2) 0}
-.ukb-anfragen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--sp-3);align-items:start}
+.ukb-anfragen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--sp-3);align-items:start}
 .ukb-anfragen-liste>.btn-ghost{grid-column:1/-1;justify-self:start}
 .ukb-anfrage-gruppe{border:1px solid ${C.lineSoft};border-radius:var(--r-m,10px);padding:var(--sp-2) var(--sp-3);background:${C.paper}}
 .ukb-anfrage-bau{font-weight:600;color:${C.ink2};font-size:var(--fs-sm,13px);padding-bottom:var(--sp-1);border-bottom:1px solid ${C.lineSoft};margin-bottom:var(--sp-1)}
-.ukb-anfrage{display:grid;grid-template-columns:auto 1fr auto;column-gap:var(--sp-2);row-gap:2px;align-items:center;padding:6px 0;min-height:var(--tap,44px)}
+.ukb-anfrage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--sp-2);row-gap:0;align-items:center;padding:6px 0;min-height:var(--tap,44px)}
 .ukb-anfrage+.ukb-anfrage{border-top:1px dashed ${C.lineSoft}}
-.ukb-anfrage .ukb-unter{grid-column:2/3}
-.ukb-anfrage .wchip{grid-row:1/3;grid-column:3}
+.ukb-anfrage .ukb-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ukb-anfrage .ukb-unter{grid-column:2/4;font-size:var(--fs-xs,12px)}
+.ukb-anfrage .wchip{white-space:nowrap}
 .ukb-kw{font-variant-numeric:tabular-nums;font-size:var(--fs-xs,12px);font-weight:700;color:${C.primDeep};background:${C.primPale};border-radius:var(--r-s,6px);padding:2px 6px;grid-row:1/3}
 .ukb-name{font-weight:600;color:${C.ink}}
 /* Die Sicht « Bedarf » */
@@ -35,6 +36,7 @@ export const UK_BEDARF_CSS = `
 .ukb-s-offen{color:${C.red};font-weight:600}
 .ukb-s-pruefen{color:${C.amber};font-weight:600}
 .ukb-s-versorgt{color:${C.green};font-weight:600}
+.ukb-s-null{color:${C.muted}}
 .ukb-legende{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 .ukb-gruppe{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-2) 0 var(--sp-1)}
 .ukb-bau{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);align-items:center;padding:var(--sp-2) var(--sp-3);background:${C.paper};border-radius:var(--r-m,10px)}
@@ -62,7 +64,9 @@ export const UK_BEDARF_CSS = `
 [data-theme=dark] .ukb-unter{color:${C.nachtText}}
 @media (max-width:560px){
   .ukb-anfragen{padding:var(--sp-3);border-radius:var(--r-m,10px)}
-  .ukb-anfragen-liste{grid-template-columns:1fr}
+  .ukb-anfragen-liste{grid-template-columns:1fr;max-height:min(48vh,360px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+  .ukb-anfragen-liste>.btn-ghost{position:sticky;bottom:0;background:${C.card}}
+  .ukb-anfragen-kopf .ukb-unter{font-size:var(--fs-xs,12px)}
   .ukb-aktionen{margin-left:0}
   .ukb-link{min-height:var(--tap,44px)}
   .ukb-summe{gap:var(--sp-1) var(--sp-3);padding:var(--sp-3)}

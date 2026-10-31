@@ -2,9 +2,9 @@
 // ============================================================
 //  r363.6 · K1-UNTERKUNFT-NAVI — DIE UNTERKUNFT AM ECHTEN BILDSCHIRM.
 //
-//  Inhaber 31.10. ~09:15Z (Auftrag K1-UNTERKUNFT-NAVI) : Unterkunft-
-//  Zuweisungen geordnet (KW, dann Baustelle bzw. Unterkunft), und die
-//  Namen der Mitarbeiter mit Unterkunft sichtbar markiert.
+//  Auftrag K1-UNTERKUNFT-NAVI, korrigiert 31.10. ~09:25Z : die Arbeitssicht
+//  « Unterkunft-Bedarf » für den Unterkunft-Manager (alle Angaben je Person,
+//  KW-Navigation, Werkzeuge zum schnellen Finden, Adress-Links).
 //
 //  Nur localhost und nur der Vite-Entwicklungsserver (`?dev=dispo`, hinter
 //  `import.meta.env.DEV` verriegelt). Keine Staging- und keine Prod-Adresse.
@@ -12,13 +12,15 @@
 //    node scripts/r363/unterkunft-navi-fotos.mjs --marke vorher|nachher
 //        [--pruefen] [--port 5183] [--aus <dir>]
 //
-//  Ohne --pruefen : nur Fotos (Unterkunft › Zuweisungen/Woche/Baustellen/
+//  Ohne --pruefen : nur Fotos (Unterkunft › Bedarf/Woche/Baustellen/
 //  Unterkünfte, und der Wochenplan), bei 1440 und 390 px.
-//  Mit --pruefen : der Reiter « Zuweisungen » MUSS da sein ; er nennt die
-//  KW in der Hausschrift (« KW 44 · 26.10.–01.11. »), ◀/▶ wechselt sie,
-//  die Auswahl oben ordnet nach Baustelle bzw. Unterkunft, jeder Name trägt
-//  die Marke `.uk-name-marke` mit Zeichen (nicht nur Farbe), eine Legende
-//  steht da, und bei 390 px läuft nichts waagerecht aus dem Bild.
+//  Mit --pruefen : oben steht « Neue Anfragen von Mitarbeitern (N) » ; der
+//  Reiter « Bedarf » MUSS da sein ; er nennt die KW in der Hausschrift
+//  (« KW 44 · 26.10.–01.11.2026 »), ▶/◀ wechselt sie, je Baustelle eine
+//  Adresszeile, Personen mit Status aus Zeichen UND Wort (nie nur Farbe),
+//  Legende, Adressbuch, externe Geodienste Standard AUS, und bei 390 px
+//  läuft nichts waagerecht aus dem Bild.
+//  (Korrektur des Inhabers 31.10. ~09:25Z : KEIN Namensrahmen im Plan.)
 //  Ausgang 0 = grün, 1 = rot, 2 = Bank kaputt.
 // ============================================================
 import fs from "node:fs";
@@ -107,57 +109,50 @@ async function lauf() {
         if (await reiter(anker)) await page.screenshot({ path: path.join(AUS, `${MARKE}-${name}-${teil}.png`), fullPage: true });
       }
 
-      const daZuw = await reiter("unterkunft.seg-zuweisungen");
-      if (PRUEFEN) pruefe(`${name}:reiter-zuweisungen`, daZuw, "der Reiter « Zuweisungen » ist da");
-      if (daZuw) {
-        const wurzel = page.locator('[data-anker="unterkunft.zuweisungen"]').first();
+      // ---- Block « Neue Anfragen von Mitarbeitern (N) » oben im Modul ----
+      if (PRUEFEN) {
+        const block = page.locator('[data-anker="unterkunft.neue-anfragen"]').first();
+        const da = await block.count() > 0;
+        const txt = da ? (await block.innerText()).replace(/\s+/g, " ") : "";
+        pruefe(`${name}:neue-anfragen`, da && /Neue Anfragen von Mitarbeitern \(\d+\)/.test(txt), `« ${txt.slice(0, 120)} »`);
+      }
+      const daBed = await reiter("unterkunft.seg-bedarf");
+      if (PRUEFEN) pruefe(`${name}:reiter-bedarf`, daBed, "der Reiter « Bedarf » ist da");
+      if (daBed) {
+        const wurzel = page.locator('[data-anker="unterkunft.bedarf"]').first();
         await wurzel.waitFor({ state: "visible", timeout: 30000 }).catch(() => null);
-        await page.screenshot({ path: path.join(AUS, `${MARKE}-${name}-zuweisungen.png`), fullPage: true });
+        await page.screenshot({ path: path.join(AUS, `${MARKE}-${name}-bedarf.png`), fullPage: true });
         if (PRUEFEN) {
-          const kwText = async () => (await page.locator('[data-anker="unterkunft.zuweisungen.kw"]').first().innerText().catch(() => "")).replace(/\s+/g, " ").trim();
+          const kwText = async () => (await page.locator('[data-anker="unterkunft.bedarf.kw"]').first().innerText().catch(() => "")).replace(/\s+/g, " ").trim();
           const k0 = await kwText();
-          pruefe(`${name}:kw-hausschrift`, /KW \d{1,2} · \d{2}\.\d{2}\.(\d{4})?–\d{2}\.\d{2}\.\d{4}/.test(k0), `« ${k0} »`);
-          const zeilen = () => page.locator('[data-anker="unterkunft.zuweisungen"] [data-zuweisung]').count();
-          const n0 = await zeilen();
-          pruefe(`${name}:zuweisungen-da`, n0 > 0, `${n0} Zuweisungen in « ${k0} »`);
-          // Marke : Zeichen + Rahmen, nicht nur Farbe.
-          const marken = await page.locator('[data-anker="unterkunft.zuweisungen"] .uk-name-marke').count();
-          pruefe(`${name}:marke-am-namen`, n0 > 0 && marken >= n0, `${marken} Marken auf ${n0} Zeilen`);
-          const markeStil = await page.locator('[data-anker="unterkunft.zuweisungen"] .uk-name-marke').first()
-            .evaluate((el) => { const s = getComputedStyle(el); return { rand: s.borderTopStyle, breite: parseFloat(s.borderTopWidth), text: el.textContent }; }).catch(() => null);
-          pruefe(`${name}:marke-rahmen-und-zeichen`, !!markeStil && markeStil.rand !== "none" && markeStil.breite >= 1 && /🏠/.test(markeStil.text),
-            JSON.stringify(markeStil));
-          pruefe(`${name}:legende`, await page.locator('[data-anker="unterkunft.zuweisungen"] [data-anker="uk-marke-legende"]').count() > 0, "Legende da");
-          // Auswahl oben : nach Baustelle / nach Unterkunft.
-          const gruppenKoepfe = async () => (await page.locator('[data-anker="unterkunft.zuweisungen"] [data-gruppe-art]').evaluateAll((els) => els.map((e) => e.getAttribute("data-gruppe-art"))));
-          const nachBau = page.locator('[data-anker="unterkunft.zuweisungen.ordnung-baustelle"]').first();
-          const nachHaus = page.locator('[data-anker="unterkunft.zuweisungen.ordnung-unterkunft"]').first();
-          pruefe(`${name}:auswahl-oben`, (await nachBau.count()) > 0 && (await nachHaus.count()) > 0, "Auswahl Baustelle/Unterkunft da");
-          if (await nachHaus.count()) { await nachHaus.click(); await page.waitForTimeout(500); }
-          const gH = await gruppenKoepfe();
-          if (await nachBau.count()) { await nachBau.click(); await page.waitForTimeout(500); }
-          const gB = await gruppenKoepfe();
-          pruefe(`${name}:ordnung-wechselt`, gH.length > 0 && gB.length > 0 && gH.every((g) => g === "unterkunft") && gB.every((g) => g === "baustelle"),
-            `nach Unterkunft ${gH.length} Gruppen · nach Baustelle ${gB.length} Gruppen`);
-          // ◀ / ▶ wechselt die KW.
-          const schalter = page.locator('[data-anker="unterkunft.zuweisungen"] [data-modnav="kw"]').first();
-          if (!(await schalter.isVisible().catch(() => false))) {
-            const zahn = page.locator('[data-anker="unterkunft.zuweisungen"] button.fsearch-fbtn').first();
-            if (await zahn.count()) { await zahn.click(); await page.waitForTimeout(400); }
-          }
+          pruefe(`${name}:kw-hausschrift`, /^KW \d{1,2} · \d{2}\.\d{2}\.(\d{4})?–\d{2}\.\d{2}\.\d{4}$/.test(k0), `« ${k0} »`);
+          const zeilen = await page.locator('[data-anker="unterkunft.bedarf"] [data-person]').count();
+          pruefe(`${name}:personen-da`, zeilen > 0, `${zeilen} Personen in « ${k0} »`);
+          const mitAdresse = await page.locator('[data-anker="unterkunft.bedarf"] .ukb-bau-adr').count();
+          pruefe(`${name}:baustelle-mit-adresse`, mitAdresse > 0, `${mitAdresse} Baustellen-Köpfe mit Adresszeile`);
+          const status = await page.locator('[data-anker="unterkunft.bedarf"] [data-person] .wchip[data-status]').first().innerText().catch(() => "");
+          pruefe(`${name}:status-nicht-nur-farbe`, /^[⚠?✓–] \S/.test(status.trim()), `« ${status.trim()} »`);
+          pruefe(`${name}:legende`, await page.locator('[data-anker="unterkunft.bedarf.legende"]').count() > 0, "Legende da");
+          pruefe(`${name}:adressbuch`, await page.locator('[data-anker="unterkunft.bedarf.adressbuch"]').count() > 0, "Adressbuch da");
+          pruefe(`${name}:schnittstellen-aus`, await page.locator('[data-anker="unterkunft.bedarf.geo-schalter"]').isChecked().catch(() => null) === false, "externe Geodienste Standard AUS");
+          const gruppenArt = async () => page.locator('[data-anker="unterkunft.bedarf"] [data-gruppe-art]').evaluateAll((els) => els.map((e) => e.getAttribute("data-gruppe-art")));
+          const gB = await gruppenArt();
+          pruefe(`${name}:ordnung-baustelle`, gB.length > 0 && gB.every((g) => g === "baustelle"), `${gB.length} Gruppen je Baustelle`);
+          // ▶ wechselt die KW (am Telefon hinter « Filter »).
+          const schalter = page.locator('[data-anker="unterkunft.bedarf"] [data-modnav="kw"]').first();
           const vor = schalter.locator("button", { hasText: "▶" }).first();
           const zurueck = schalter.locator("button", { hasText: "◀" }).first();
           let k1 = "";
           if (await vor.count()) {
-            await vor.click(); await page.waitForTimeout(500);
-            const dialog = page.locator('[role="dialog"] button', { hasText: /Fertig|Schließen|Übernehmen/ }).first();
-            if (await dialog.isVisible().catch(() => false)) { await dialog.click(); await page.waitForTimeout(300); }
+            await vor.scrollIntoViewIfNeeded().catch(() => null);
+            await vor.click(); await page.waitForTimeout(600);
             k1 = await kwText();
-            if (await zurueck.isVisible().catch(() => false)) { await zurueck.click(); await page.waitForTimeout(500); }
+            await page.screenshot({ path: path.join(AUS, `${MARKE}-${name}-bedarf-naechste-kw.png`), fullPage: true });
+            await zurueck.click(); await page.waitForTimeout(600);
           }
           pruefe(`${name}:kw-wechselt`, !!k1 && k1 !== k0, `« ${k0} » → ▶ « ${k1} »`);
-          await page.keyboard.press("Escape").catch(() => null);
-          await page.screenshot({ path: path.join(AUS, `${MARKE}-${name}-zuweisungen-ende.png`), fullPage: true });
+          const k2 = await kwText();
+          pruefe(`${name}:kw-zurueck`, k2 === k0, `◀ « ${k2} »`);
           if (breite === 390) { const u = await querlauf(page); pruefe("390:kein-querlauf", u <= 2, `${u} px über die Breite`); }
         }
       }
