@@ -653,4 +653,5 @@ Je FRAGE eine Zeile auf Französisch (#20 6525754955 §6). Hat das Kapitel eine 
 | 2026-10-30 15:0x | Neue Vorgaben #20 6525754955 §5–6: Bank grün, Schirm grün und GRÜN (beides) getrennt gezählt; K4-KATALOG-Dateien je Punkt eingelesen; Abschnitt „Fragen an den Inhaber“ (37 Zeilen, Französisch, 36 von K3-AUDIT-GESAMT übersetzt) | K3-AUDIT-GESAMT |
 | 2026-10-30 15:1x | Neu gezählt mit den aktuellen Köpfen (ls-remote): K08 @ 5659def78, K09 @ ff40d9d50, K12 @ 74a383871, K23 @ eb65da8b6, dazu K07 und K29. Französische FRAGEN aus den ERGEBNIS-Dateien übernommen, auch Sammel-IDs wie K08.7/8/10/13 und K12.11/K12.12. „Schirm n/a“ zählt bei Ergebnis GRÜN als Schirm grün | K3-AUDIT-GESAMT |
 | 2026-10-30 15:1x | K18 @ c09f28115 nachgezählt (französische Zeile K18.25 aus der ERGEBNIS-Datei) | K3-AUDIT-GESAMT |
+| 2026-10-31 06:40 | **Neue PDF-Fassung:** `Josan_Cockpit_Beschreibung_DE-2026-10-31.pdf` ist NEUER als `Josan_Cockpit_Beschreibung_DE.pdf` (29.10., Inhaber, unverändert). Erzeugt aus `beschreibung.txt` nach LOS-DOC1 (`cfe9cf8a0`) und LOS-DOC2 (`a41127391`) mit `pdf_aus_beschreibung.py`; K1E-21 / Bauliste B-10 | K1-BAU-D |
 
