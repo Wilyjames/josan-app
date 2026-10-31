@@ -225,5 +225,85 @@ export const MA_START_CSS = `
 @media (max-width:620px){
  .maapp .cbar{padding-right:calc(48px + var(--sp-3) + var(--sp-2))}
 }
+/* ============================================================
+   r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z, sinngemäß : der Plan
+   am Handy war « überladen » ; zuerst der Plan, dann knappe Hinweise).
+   Zwei Zeilen unter der Schichtkarte (LN-Hinweis .warn-zeile, Josan
+   .jd-band-zeile) in derselben Form : Fläche, Haarlinie, Akzent links,
+   eine Zeile, der Pfeil rechts ; 8-px-Raster (--sp-2/--sp-3/--sp-4).
+   « Plan bestätigt » (.cbar-status) steht im Fluss, nie über der Karte.
+   Der Treffpunkt ohne Ort zeigt nur den Knopf (.tp-nur-karte).
+   Nur Jetons : kein Hex, kein rgba, keine Graisse 700/900, kein !important.
+   ============================================================ */
+/* r363.7 MA-PLAN */ .maapp .ma-plan-hinweise{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-2)}
+/* r363.7 MA-PLAN */ .maapp .warn-zeile,.maapp .jd-zeile-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:var(--tap);margin:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--t-klein);line-height:var(--lh-eng);text-align:left;box-shadow:none;cursor:pointer}
+/* r363.7 MA-PLAN */ .maapp .warn-zeile{border-left:3px solid var(--st-gefahr)}
+/* r363.7 MA-PLAN */ .maapp div.warn-zeile{cursor:default}
+/* r363.7 MA-PLAN */ .maapp .warn-zeile b{flex:0 0 auto;color:var(--st-gefahr);font-weight:var(--fw-stark);letter-spacing:0;white-space:nowrap}
+/* r363.7 MA-PLAN */ .maapp .warn-zeile-t,.maapp .jd-zeile-text{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* r363.7 MA-PLAN */ .maapp .warn-zeile-t{color:var(--tx-muted)}
+/* r363.7 MA-PLAN */ .maapp .warn-zeile-pfeil{flex:0 0 auto;margin-left:auto;color:var(--tx-muted)}
+/* r363.7 MA-PLAN */ .maapp .warn-zeile:active,.maapp .jd-zeile-knopf:active{background:var(--flaeche-tief)}
+/* r363.7 MA-PLAN */ .maapp .warn-zeile:focus-visible,.maapp .jd-zeile-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* r363.7 MA-PLAN */ .maapp .jd-band.jd-band-zeile{padding:0;margin:0 0 var(--sp-4);border:0;box-shadow:none;background:none}
+/* r363.7 MA-PLAN */ .maapp .jd-zeile-knopf{border-left:3px solid var(--akzent)}
+/* r363.7 MA-PLAN */ .maapp .jd-zeile-knopf .jd-marke{flex:0 0 auto;color:var(--akzent)}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-psa.tp-zeile.tp-nur-karte{justify-content:flex-start;padding:0;background:none;box-shadow:none;border:0}
+/* r363.7 MA-PLAN */ .maapp .next-card .tp-ort{min-width:0;overflow-wrap:break-word}
+/* r363.7 MA-PLAN */ .maapp .cbar.cbar-status{position:static;transform:none;width:100%;max-width:none;margin:0 0 var(--sp-4);padding:0;background:none}
+/* r363.7 MA-PLAN */ .maapp .cbar-status :is(.cok,.cbar-hint){display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-3);border-width:1px;border-radius:var(--r-m);font-size:var(--t-klein);font-weight:var(--fw-stark);box-shadow:none}
+@media (max-width:620px){
+/* r363.7 MA-PLAN */ .maapp .cbar.cbar-status{padding-right:0}
+/* r363.7 MA-PLAN */ .maapp .next-card :is(.next-kick,.next-count,.next-main span,.next-psa,.tp-link){font-size:var(--t-klein)}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-main b{font-size:var(--t-titel)}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-top{flex-wrap:wrap;row-gap:var(--sp-2)}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-kick{flex:0 1 auto;max-width:100%;letter-spacing:.06em}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-count{flex:0 0 auto;max-width:100%}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-main span{font-weight:var(--fw-stark);color:var(--nacht-elfenbein)}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-psa.tp-zeile{flex-wrap:nowrap;font-size:var(--t-klein);min-height:0}
+/* r363.7 MA-PLAN */ .maapp .next-card .tp-ort{flex:1 1 auto}
+}
+/* ============================================================
+   r363.7.2 · MA-PLAN RUHIG (Auflagen R56 #43 6549778142, Foto des Inhabers
+   « surchargé et moche »). Schichtkarte : Treffpunkt und « Bereitlegen » als
+   schlichte Zeilen ohne eigene Kästen, Route als leiser Umrissknopf.
+   « Erinnerungen & Anfahrt » : EINE Karte, drei Zeilen mit Strich-Icon und
+   Pfeil, Haarlinien dazwischen. « Freie Tage » : eine dezente Textzeile.
+   Josan-Zeile : Etikett der Art, Einklappen. J-Knopf : tritt beim Scrollen
+   zur Seite. Nur Jetons : kein Hex, kein rgba, kein !important.
+   ============================================================ */
+/* r363.7.2 RUHIG */ .maapp .next-card .next-psa,.maapp .next-card .next-psa.tp-zeile{margin-top:var(--sp-3);padding:0;min-height:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--nacht-dunst);font-size:var(--t-klein);font-weight:var(--fw-text)}
+/* r363.7.2 RUHIG */ .maapp .next-card .next-psa.tp-zeile{color:var(--nacht-elfenbein);gap:var(--sp-3)}
+/* r363.7.2 RUHIG */ .maapp .next-card .tp-link{background:none;color:var(--nacht-gold);border:1px solid var(--nacht-gold);box-shadow:none;padding:0 var(--sp-3)}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen{margin:0 0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);overflow:hidden}
+/* r363.7.2 RUHIG */ .maapp .ma-er-kopf{margin:0;padding:var(--sp-2) var(--sp-3) 0;font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .wecker-row{display:flex;flex-direction:column;gap:0;margin:0}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-ics,.btn-notif,.autochip){display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap);margin:0;padding:var(--sp-2) var(--sp-3);border:0;border-radius:0;background:none;box-shadow:none;color:var(--tinte);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-text);line-height:var(--lh-eng);text-align:left}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-notif,.autochip){border-top:1px solid var(--linie-weich)}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .btn-notif.on{color:var(--tinte)}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .btn-notif.on .ma-ic{color:var(--st-ok)}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-ics,.btn-notif):active:not(:disabled){background:var(--flaeche-tief);transform:none}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen :is(.btn-ics,.btn-notif):focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .ma-er-t{flex:1 1 auto;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:var(--sp-2)}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .ma-er-t small{display:inline;margin:0;font-size:var(--t-mikro);font-weight:var(--fw-text);color:var(--tx-muted);opacity:1}
+/* r363.7.2 RUHIG */ .maapp .ma-erinnerungen .autochip .ma-er-t{display:block;overflow-wrap:anywhere}
+/* r363.7.2 RUHIG */ .maapp .ma-ic{flex:0 0 auto;color:var(--akzent)}
+/* r363.7.2 RUHIG */ .maapp .frei-strip{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);margin:0 0 var(--sp-3);padding:0 var(--sp-1);border:0;border-radius:0;background:none;box-shadow:none;color:var(--tx-muted);font-size:var(--t-klein)}
+/* r363.7.2 RUHIG */ .maapp .frei-strip .ma-ic{color:var(--tx-muted)}
+/* r363.7.2 RUHIG */ .maapp .frei-strip .fs-l{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-body)}
+/* r363.7.2 RUHIG */ .maapp .frei-strip .fs-day{padding:0;border:0;border-radius:0;background:none;font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tx-muted)}
+/* r363.7.2 RUHIG */ .maapp .frei-strip .fs-day+.fs-day::before{content:"·";margin-right:var(--sp-2);color:var(--tx-muted)}
+/* r363.7.2 RUHIG */ .maapp .jd-zeile-art{flex:0 0 auto;padding:0 var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-voll);font-size:var(--t-mikro);line-height:1.6;color:var(--tx-muted);white-space:nowrap}
+/* r363.7.2 RUHIG */ .maapp .jd-band-auf{margin:0 0 var(--sp-4)}
+/* r363.7.2 RUHIG */ .maapp .jd-band-auf>.jd-band{margin-bottom:var(--sp-2)}
+/* r363.7.2 RUHIG */ .maapp .jd-einklappen{display:flex;align-items:center;justify-content:center;gap:var(--sp-1);width:100%;min-height:var(--tap);margin:0;padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tx-muted);font:inherit;font-size:var(--t-klein);cursor:pointer}
+/* r363.7.2 RUHIG */ .maapp .jd-band-zeile.jd-band-stumm .jd-zeile-knopf{border-left-color:var(--linie-stark);color:var(--tx-muted)}
+@media (max-width:620px){
+/* r363.7.2 RUHIG */ .maapp button.jd-knopf{transition:opacity .2s ease,transform .2s ease}
+/* r363.7.2 RUHIG */ .maapp button.jd-knopf.jd-knopf-rollt{opacity:0;transform:translateX(var(--sp-4));pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){
+/* r363.7.2 RUHIG */ .maapp button.jd-knopf{transition:none}
+}
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;

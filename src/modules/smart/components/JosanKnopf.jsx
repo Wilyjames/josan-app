@@ -12,6 +12,7 @@
 //  `title`. Sans `onOeffnen`, il n'est pas rendu (un bouton qui ne mène
 //  nulle part est pire qu'un manque).
 // ============================================================
+import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { JosanMarke } from "./JosanBand.jsx";
 
@@ -21,7 +22,24 @@ import { JosanMarke } from "./JosanBand.jsx";
  * @param {Function} p.onOeffnen  () => void — ouvre le tiroir de l'assistant
  * @param {string}   [p.beruf]    le poste de l'assistant pour ce profil (clé de traduction)
  */
+// r363.7.2 (R56 #43 6549778142, Auflage 3) : beim Scrollen tritt der Knopf
+// zur Seite (Klasse jd-knopf-rollt ; das CSS blendet ihn nur in der MA-App am
+// Telefon aus), damit er den rechten Rand der Kacheln nicht verdeckt ; ~0,9 s
+// nach dem letzten Scrollen ist er wieder da. Nichts entfernt.
+function useRollt(ms = 900) {
+  const [rollt, setRollt] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    let t = null;
+    const an = () => { setRollt(true); clearTimeout(t); t = setTimeout(() => setRollt(false), ms); };
+    window.addEventListener("scroll", an, { passive: true });
+    return () => { window.removeEventListener("scroll", an); clearTimeout(t); };
+  }, [ms]);
+  return rollt;
+}
+
 export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "" }) {
+  const rollt = useRollt();
   if (typeof onOeffnen !== "function") return null;
   const z = zahl && typeof zahl === "object" ? zahl : { gelesen: false, zahl: null, dringend: null };
   // Wortlaut 455, lot C : la pastille compte CET écran ; ce qui attend
@@ -33,7 +51,7 @@ export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "" }
   const dringend = z.gelesen && Number.isFinite(+z.dringend) && +z.dringend > 0;
   return (
     <button type="button"
-      className={"jd-knopf no-print" + (z.gelesen ? "" : " jd-knopf-stumm") + (dringend ? " jd-knopf-rot" : "")}
+      className={"jd-knopf no-print" + (z.gelesen ? "" : " jd-knopf-stumm") + (dringend ? " jd-knopf-rot" : "") + (rollt ? " jd-knopf-rollt" : "")}
       data-anker="josan-knopf" title={titel} aria-label={tt("Josan öffnen")}
       onClick={onOeffnen}>
       <JosanMarke gross />
