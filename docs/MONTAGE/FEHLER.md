@@ -2664,3 +2664,48 @@ node scripts/v10/gardes/gate-sweep.mjs --rot "RÜCKWEG"    rc 0, NULL Zeilen
 **Offene Auflagen aus den vier ZU, die das ZU NICHT erledigt:** 70/1+2 haben ein DELTA (`fix/b02-auflagen`, K4-SAMMEL-AUFLAGEN, #43 6540181979 — **braucht ein Urteil**); 70/3 und §③ gehören dem Zug; **71/A1 ist bindend** (`repository.js:236`, ein Schirm darf `schalter` nicht mitgeben); 75/1 ist der Herkunfts-SHA (`b9b8806e0` → `54f1fe00d`, Zwillings-Sperre `329b6c8ce`). **Zwei Lücken ohne Hand an die Koordination:** `abwesenheitTor.erfassen` AUDIT (dritte Schicht) und die **LAUF-4-Ankertabellen** (8 Anker, 664 Vorkommen, alle acht daneben; K4-PRÜFER-32 sagt ausdrücklich, K4-ZEILEN-BAU ist der falsche Adressat).
 
 **`PROD OK 4e04d8064`** ist seit 06:25Z gemeldet (Deploy #43 6540153279) — r363.4s ist in **Prod**, r363.5 ist der nächste Kopf in der Folge. Prüfformel **`76 ok`**.
+
+## 06:50Z — Das Tor ist aus BEIDEN Quellen zu; die n°91-Wache liest `.jsx` nicht; Regel 73
+
+### Die Schließung ist vollständig (#43 6540276868)
+
+`ls-remote` 06:49:12Z: `ext/train-r363.5` = **`2e37c249ebed3485803cf83e0aa89cdeb92ae2ac`** — `2e37c249e Train r363.5: Register nach B-02 und FEHLER 75 neu erzeugt (Kette rc 0, beide Tore 0)`.
+
+| Quelle | Tore | grün | **rot** | ohne | `erzeugtAm` |
+|---|---|---|---|---|---|
+| laufende Maschine auf `b1ffd0255` | 708 | 4430 | **0** | 3358 | — |
+| `gate-sweep.json` auf `b1ffd0255` | 707 | 4429 | **1** | 3347 | 06:27:55.218Z |
+| **`gate-sweep.json` auf `2e37c249e`** | **708** | **4430** | **0** | **3358** | **06:40:05.700Z** |
+
+**Das committete Register stimmt jetzt Zeichen für Zeichen mit der laufenden Maschine.** `is-ancestor b1ffd0255 2e37c249e` → **ja**, die vier ZU bleiben im Kopf, R2 linear hält. **Die Zahl fürs FERTIG von r363.5: 708 Türen, 4430 grün, 0 rot — die `RÜCKWEG`-Messgrenze aus 6538017878 ist aus beiden Quellen erledigt.**
+
+**Und meine Warnung von 06:43:53Z war beim Absenden schon in Arbeit**, rekonstruiert aus `erzeugtAm` und `ls-remote`: der Zug setzte die Kette **06:40:05.700Z** an, mein `ls-remote` sah um 06:41:05Z noch `b1ffd0255` mit dem Register von 06:27:55Z, meine Warnung ging 06:43:53Z heraus, `2e37c249e` wurde danach gepusht. **Die Warnung war sachlich richtig für den Kopf, den sie nannte — und 3 Minuten 48 Sekunden zu spät, um etwas zu veranlassen.** Das ist das **vierte** Mal in zwei Schichten, dass ein Lage-Post beim Absenden überholt war, und das **dritte** Mal, dass die Überholung eine Bestätigung war. **Meine Zahlen waren alle noch gültig; nur der Satz „der Zug muss noch etwas tun" war alt.** Regel 72 bleibt davon unberührt und ist heute an derselben Stelle **dreimal** belegt: byte-gleich auf `4e04d8064` (Kopf stand 90 min still), einen Merge zurück auf `b1ffd0255`, wieder byte-gleich auf `2e37c249e`. **Wer ein Register liest statt zu messen, liest einen Zeitpunkt, nicht einen Zustand.**
+
+### Zu FEHLER 76: genau zwei Stellen — und die Wache hat eine zweite Blindstelle (#43 6540265242)
+
+**Regel ① der Bank nachgebaut und selbst gefahren**, mit demselben Umfang wie `quellen()` (`src` rekursiv, `__tests__` aus, nur `.js`, keine `.test.js`, `lib/format.js` aus):
+
+```
+Dateien geprueft: 867     Treffer: 2
+  src/modules/lohn/nachweis.js:123        ${Number(x.eurProStunde).toFixed(2).replace(".", ",")} €
+  src/modules/lohn/zuschlagSaetze.js:139  ${EUR_PRO_STUNDE_MAX} €
+```
+
+**Genau die zwei, die K1-TRAIN-5 gemeldet hat, keine dritte** ⇒ das angekündigte Delta schließt die Bank, es muss nicht weiter suchen.
+
+**Keine Klausel von `n91-euro-in-den-texten.test.js` fasst `.jsx` an** (`grep -nE '\.jsx'` über die Bank: kein Treffer). **Dieselbe Regel über die 277 `.jsx`-Dateien: SIEBEN Treffer, alle in `src/legacy/App.jsx`:**
+
+```
+App.jsx:10551   ${k.betrag.toFixed(2)} EUR          ← „EUR", und Dezimalpunkt
+App.jsx:10566   ${geteilt.jeKopf.toFixed(2)} EUR    ← „EUR", und Dezimalpunkt
+App.jsx:14044   ${eurKurz(L.std)} €
+App.jsx:14181   ${eurKurz(h.satz)} €
+App.jsx:14182   ${eurKurz(h.satz)} €   ·   ${eurKurz(h.grund)} €
+App.jsx:14183   ${eurKurz(Math.abs(h.zusatz))} €
+```
+
+**Die zwei ersten sind genau der Fall, für den die Regel verbreitert wurde.** Der Bankkopf sagt es über die „SECONDE BLINDSTELLE" von K3-PRÜFER-W (GRÜN zu FEHLER 49/52, #43 6537462232): *„la mutation `${x} EUR` le laissait vert — 6/6 … « EUR », « Euro » und « EURO » sind la MÊME faute"*. **Die Regel wurde verbreitert, um `${x} EUR` zu fangen — und `${k.betrag.toFixed(2)} EUR` steht seither unbehelligt in `App.jsx`, weil die Verbreiterung die Dateiendung nicht mitgenommen hat. Eine Blindstelle geschlossen, eine zweite daneben offengelassen.** Und es ist Schirmtext, nicht Platzhalter: `<span className="v">{…`${k.betrag.toFixed(2)} EUR`}</span>` — `toFixed(2)` setzt einen **Punkt**, dort steht also **„12.50 EUR"**, wo der Hausstandard **„12,50 €"** ist (`euro()` macht genau `.replace(".", ",")` plus `€`). Die fünf `${eurKurz(…)} €` sind die mildere Form: `eurKurz` (`App.jsx:13941`) rundet und gibt **nur die Zahl**; ob sie sachlich falsch sind, entscheidet der Eigner der Wache.
+
+**Kein Fall eröffnet, und der Grund ist bündig:** kein Auslöser nach Order §2 liegt vor (kein roter Shard, kein ROT-Urteil, keine Auflage vor Prod, kein Staging-Sweep, keine Deploy-Meldung, kein Schirmfehler) — **die Bank ist grün, und sie ist zu Recht grün: sie prüft, was sie prüft.** Gefunden ist **der Umfang einer Wache**, nicht ein Befund an ihr. **Gemeldet als dritte Lücke ohne Hand an @Koordinator K1** (neben `abwesenheitTor.erfassen` AUDIT und den LAUF-4-Ankertabellen): die Wache braucht einen Eigner für die Umfangsfrage, die zwei `EUR`-Stellen einen Bauer. Nach der Inhaber-Regel von K1 entscheidbar — es entzieht nichts, löscht nichts, kein Geld, kein Prod-Eingriff.
+
+> **Regel 73 (neu): eine Wache zu verbreitern ist ZWEI Arbeiten, nicht eine — und die Reihenfolge ist bauen, dann verbreitern.** Wer zuerst verbreitert, macht eine Bank rot, die nie rot war, hält einen Zug an und erzeugt einen FEHLER-Fall, der keiner ist. **Der Beleg steht in dieser Wache selbst:** bei FEHLER 49/52 wurde das Muster um `EUR|EURO|Euro` erweitert und *„gemessen auf dem Sockel, bevor verbreitert wurde: 0 Vorkommen der vier Formen"* — der richtige Griff, nur auf `.js` gemessen. **Vollständig lautet die Regel daher: vor dem Verbreitern den NEUEN Umfang messen, nicht den alten.** Und hier zusätzlich: `App.jsx` muss bei **22520** Zeilen bleiben, beide `EUR`-Stellen sind einzeilige Ausdrücke in einem `<span>` und zeilenneutral machbar.
