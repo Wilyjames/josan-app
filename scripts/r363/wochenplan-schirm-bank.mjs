@@ -32,6 +32,9 @@
 //    T9 leiste       : die Werkzeugleiste einer Baustelle zeigt mehr als
 //                      zwei Hauptaktionen oder bricht in zwei Zeilen um ;
 //                      Löschen steht direkt sichtbar in der Leiste.
+//    T11 zeit        : die Uhrzeit einer Karte ist abgeschnitten (Ellipse) —
+//                      gemessen an der gefüllten Karte, die dazu ein
+//                      Schicht-Kürzel « F » trägt wie eine Karte rund um die Uhr ;
 //    T10 planstart   : der Plan (Kopf « KW … ») beginnt erst unterhalb der
 //                      ersten Bildschirmhöhe (der Planer rollt erst über
 //                      Falten und Werkzeuge, bevor er planen kann).
@@ -99,6 +102,9 @@ function messen(telefon) {
     else if (v.h > 0 && v.h < q.height - 2) r.name.push(`${name(b)} : ${Math.round(v.h)} von ${Math.round(q.height)} px Höhe sichtbar`);
     else if (v.w > 0 && v.w < q.width - 2) r.name.push(`${name(b)} : ${Math.round(v.w)} von ${Math.round(q.width)} px Breite sichtbar`);
   }
+  // Uhrzeit der Karten
+  r.zeit = [];
+  for (const z of [...wm.querySelectorAll(".wm-card .wm-zeit")].filter(vis)) { const q = z.getBoundingClientRect(); if (q.bottom < 0 || q.top > H) continue; if (z.scrollWidth > z.clientWidth + 1) r.zeit.push(`${name(z)} abgeschnitten (${z.scrollWidth} > ${z.clientWidth})`); }
   // Werkzeugleiste (Telefon)
   if (telefon) for (const t of [...wm.querySelectorAll(".wm-linie:not(.wm-linie-neu) .wm-band-tun")].filter(vis).slice(0, 4)) {
     const sichtbar = [...t.querySelectorAll("button")].filter(vis);
@@ -155,6 +161,9 @@ async function karteFuellen(page) {
     let mat = k.querySelector(".wm-mat");
     if (!mat) { mat = document.createElement("div"); mat.className = "wm-mat"; k.querySelector(".wm-foot").before(mat); }
     while (mat.children.length < 3) { const s = document.createElement("span"); s.textContent = "🧰 Erdungsgarnitur · 2"; mat.appendChild(s); }
+    const k1 = k.querySelector(".wm-k1"); const zeit = k1 && k1.querySelector(".wm-zeit");
+    if (k1 && zeit && !k1.querySelector(".wm-spur")) { const sp = document.createElement("span"); sp.className = "wm-spur s-F"; sp.textContent = "F"; k1.insertBefore(sp, k1.firstChild); }
+    if (zeit) zeit.textContent = "05:00-13:00";
     return true;
   });
 }
@@ -226,7 +235,7 @@ async function lauf() {
       const m = await page.evaluate(messen, telefon);
       await page.screenshot({ path: path.join(AUS, `plan-${w}.png`) });
       const b = telefon
-        ? { T1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], T2_kopf: m.kopf, T3_quer: m.quer, T4_ziel: m.ziel, T5_knopf: m.knopf, T6_name: m.name, T9_leiste: m.leiste, T10_planstart: planstart > h ? [`Plan beginnt bei ${planstart} px, Bildschirm ${h} px`] : [] }
+        ? { T1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], T2_kopf: m.kopf, T3_quer: m.quer, T4_ziel: m.ziel, T5_knopf: m.knopf, T6_name: m.name, T11_zeit: m.zeit, T9_leiste: m.leiste, T10_planstart: planstart > h ? [`Plan beginnt bei ${planstart} px, Bildschirm ${h} px`] : [] }
         : { R1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], R2_knopf: m.knopf };
       if (telefon) { b.T8_aktionen = await aktionen(page, true); await zumPlan(page); b.T7_haften = await haften(page); }
       else b.R3_direkt = await aktionen(page, false);
