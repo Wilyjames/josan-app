@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **11:39Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **11:51Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -21,8 +21,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 | Sitzung | Rolle | Gegenstand | Stand | Was danach |
 |---|---|---|---|---|
 | `session_01UVC4SqWVk26gpwtqjxJHjb` | FEHLER-1q | Fehler-Einheit, Register `docs/montage` | gestartet 11:07Z | Übergabe nach ~75 min → Nachfolger „FEHLER-1r“ |
-| `session_01UVC4SuXriSwLy7hyJaBECj` | K4-FEHLER82-BAU | FEHLER 82 Kl. 5/6 `fix/fehler82-woche3` @ `42071e22e` (#43 6542578152); FEHLER 83 `fix/fehler83-sans-defaut` @ `076506e9d` (#43 6542490003) | fertig, wartet auf **K1-Prüfer** | bei ROT baut er nach; bei GRÜN archivieren |
-| `session_01UVC4Ss8S1NBrWjEfcSwA5w` | K4-FEHLER84-BAU | FEHLER 84 `fix/fehler84-chat-bilanz-probe` @ `10bdcde45` (#43 6542552024, 6542593190) | fertig, wartet auf **K1-Prüfer**; STATUS 11:33Z | dito |
+| `session_01UVC4SuXriSwLy7hyJaBECj` | K4-FEHLER82-BAU | FEHLER 82 Kl. 5/6 `fix/fehler82-woche3`: R21 ROT auf `42071e22e` (#43 6542844280, torOrt-Widerspruch woche3 ⑨ gegen m16 ④). K4-Entscheid Weg (a) `torDatei` → DELTA **`cc800b999`** (#43 6542979827, 6542985321). FEHLER 83 `076506e9d`: Prüfer R21 (#36 6542727387) | wartet auf R21 | bei ROT baut er nach; bei GRÜN archivieren. Widerspricht der Koordinator Weg (a), zieht er mit Folge-Commit zurück |
 | `session_01UVC4Sswj6tqdwtARHsTRmn` | K4-PRÜFER-63 | LN-Auflage DELTA `61862a719` (#36 6542741424); Anspruch vom Leitstand vorab gepostet (#36 6542749311) | R20 hat um 11:32Z schon GRÜN (#43 6542819610); P63 schließt kurz ab (Anweisung 11:35Z) | FERTIG → archivieren |
 | `session_01UVC4SrBuaBBS9oAyHEKGbu` | K4-WOCHENPLAN-BAU | bindende Auflage P55: Ansicht „Woche“ am Telefon „05:00-1…“; Zweig `fix/wochenplan-woche-zeit-telefon` ab `073022f34` (#43 6542720966) | gestartet 11:21Z | DELTA → Prüfer K1; bei ROT baut er nach |
 
@@ -35,7 +34,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 4. **K1-Prüfer gestellt** (TAKT 11:20): R21 → FEHLER 82 Kl. 5/6 + 83 (Anspruch #36 6542727387; FEHLER-1q hatte 83 als „ohne Hand“ gemeldet, K4 hat berichtigt); R22 → FEHLER 84 + ABW `084338d82`.
 5. **ABW** `084338d82`: Prüfer K1-PRÜFER-R22.
 6. **U4 Material** `8a19713de` (#43 6542466876): K4 hat **keinen** Prüfer gestellt (Deploy prüft K1-Lose). Auf Zuruf stellen.
-7. **MA-Premium** `feat/ma-start-premium` @ `15596f01d` (#43 6542795396): „Prüfer gesucht: K1, sonst K3 und K4“. Meldet sich bis ~11:45Z kein K1-Prüfer auf #36, stellt K4 einen (Anspruch vorher selbst posten).
+7. **MA-Premium** `15596f01d`: K1-PRÜFER-R23 nimmt (#36 6542851742). K4 stellt keinen.
 8. **Parität systemisch** (#43 6542790386): `kv_zeilen_paritaet` meldet nach jeder Rückfall-Schreibung Abweichung (P59 A1 = P60 B1); Vorschlag: maßgeblich `kv_lese_paritaet` + `system.ausstand_*`, an Koordinator/Deploy/K1-DOMAENEN. Dazu P60 N7 für U1/KERN: `ZEILE_WARTET` gibt Entfernen-Ankündigung nicht zurück.
 9. **Nicht K4:** FEHLER 89 (D8 `c8db2636e`, Besitzer Deploy D8, Prüfer R18); Unterkunft-DELTA `45dce32eb` → R24; MAT3 DELTA 2/2 `817257bc5` → Deploy.
 10. **FEHLER 88** (`feat/umzug-u6-zeiten`, Los D6 = Deploy): Besitzer fehlte; gehört Deploy.
@@ -56,7 +55,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 - **Koordinator-Entscheide offen:** `koordination/BerichtFilterLeiste` braucht `f = {}` (Produktivcode, Nebenbefund FEHLER 83); `woche3` ⑨ prüft nur `includes(nom)`, ein Kommentar kommt durch (K4-FEHLER82-BAU bietet einen eigenen Fall an).
 
 ## Heute fertig (K4-Urteile, alle archiviert)
-GRÜN: E16, E18, E23 (P39) · c15-direkt (P38) · AZK Folge-2/-3 (P42) · E19 (P44) · Wochenplan Phase 1 (P45) und ganz (P55) · LN `1801a30d9` (P46) · E21-Server (P47) · Material B (P49) · Material A (P50) · E17=C3 b (P53) · Akten (P57) · U1 `c92853726` bei AUS (P54) · E22-14 (P56) · Postfach (P57) · U2 `463a148bb` bei AUS (P59, 3 bindende Runbook-Auflagen, #43 6542663112). K1-Urteile zu K4-Fällen: Unterkunft-DELTA `d90b31603` GRÜN (R19, #43 6542746581); Material-AR `4cd792378` GRÜN mit 1 bindender Auflage (R20, #43 6542775765); LN-DELTA `61862a719` GRÜN (R20, #43 6542819610). U5 `b5874b4ef` bei AUS GRÜN (P60, #43 6542776513). Kraftstoff-AR `adea2b1dc` (FEHLER 86) GRÜN (P61, #43 6542813148; nicht bindend für F87: Rückzahlungs-Zeile `status` fest „erledigt“, `kraftstoffArWorte` kennt `filter.typ` nicht).
+GRÜN: E16, E18, E23 (P39) · c15-direkt (P38) · AZK Folge-2/-3 (P42) · E19 (P44) · Wochenplan Phase 1 (P45) und ganz (P55) · LN `1801a30d9` (P46) · E21-Server (P47) · Material B (P49) · Material A (P50) · E17=C3 b (P53) · Akten (P57) · U1 `c92853726` bei AUS (P54) · E22-14 (P56) · Postfach (P57) · U2 `463a148bb` bei AUS (P59, 3 bindende Runbook-Auflagen, #43 6542663112). K1-Urteile zu K4-Fällen: Unterkunft-DELTA `d90b31603` GRÜN (R19, #43 6542746581); Material-AR `4cd792378` GRÜN mit 1 bindender Auflage (R20, #43 6542775765); LN-DELTA `61862a719` GRÜN (R20, #43 6542819610). U5 `b5874b4ef` bei AUS GRÜN (P60, #43 6542776513). FEHLER 84 `10bdcde45` GRÜN (R22, #43 6542850463; K4-FEHLER84-BAU archiviert). Unterkunft-DELTA `45dce32eb` GRÜN (R24, #43 6542961415). Kraftstoff-AR `adea2b1dc` (FEHLER 86) GRÜN (P61, #43 6542813148; nicht bindend für F87: Rückzahlungs-Zeile `status` fest „erledigt“, `kraftstoffArWorte` kennt `filter.typ` nicht).
 ROT: FEHLER 81 `605d679ab` (P43; danach GRÜN durch K1-PRÜFER-R15 auf `3dba34334`) · Unterkunft `eeafc7c72` (P48) · Kraftstoff-AR `7fb55e6c8` und Material-AR `21e9f29cb` (P52).
 
 ## Regeln, die gelten (Kurzfassung)
