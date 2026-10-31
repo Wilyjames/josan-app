@@ -1,6 +1,6 @@
 -- =============================================================================
 -- K1-UMZUG-U1 · KERN v2 (31.10.2026, Deploy-Review U1 10:21Z, Befunde ⑥ ⑦ ⑨) —
--- baut auf 20261031160000 auf (die Datei bleibt unverändert).
+-- baut auf 20261031161100 auf (die Datei bleibt unverändert).
 -- =============================================================================
 --  ⑥ Der version-CAS-Pfad lief unter SECURITY INVOKER ins Leere (kv_zeilen hat
 --     RLS ohne Policy → v_zver null → jeder Aufruf « konflikt »). Jetzt liest
@@ -19,7 +19,7 @@
 -- Rechte : keine Policy, kein bestehendes GRANT geändert (dieselben Grants an
 -- die neue Signatur). Daten : nichts gelöscht.
 --
--- ROLLBACK : 20261031160000 ⑤ (kv_zeilen_setzen(text, jsonb), kv_zeilen_buchen) wieder einspielen ;
+-- ROLLBACK : 20261031161100 ⑤ (kv_zeilen_setzen(text, jsonb), kv_zeilen_buchen) wieder einspielen ;
 --   drop function if exists public.kv_zeilen_setzen(text, jsonb, jsonb);
 --   drop function if exists public.kv_zeilen_stand(text, text, text);
 -- =============================================================================

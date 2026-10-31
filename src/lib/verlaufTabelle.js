@@ -168,7 +168,7 @@ export function verlaufNurEinfuegen() {
  *  das Insert seul ci-dessus : JEDE Schreibung der Familie state:eventlog*
  *  (Kaskade, Backup, Warteschlange) geht durch die Tür `verlauf_anhaengen`
  *  (storage.js zeilenTuerSetzen, lib/verlauf.js), und der Server zieht die
- *  KV-Kopie nach (trg_u1_eventlog_kv_satz, 20261031160300). v2 : EIN verlangt
+ *  KV-Kopie nach (trg_u1_eventlog_kv_satz, 20261031161400). v2 : EIN verlangt
  *  zusätzlich `read_from["verlauf:kv"] = "aus"` — dann schreibt kein Client mehr
  *  den KV, der Server ist sein einziger Schreiber. */
 export function verlaufZeileSchreiben() {

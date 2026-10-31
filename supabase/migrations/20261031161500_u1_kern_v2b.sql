@@ -1,27 +1,26 @@
 -- =============================================================================
 -- K1-UMZUG-U1 · KERN v2b (31.10.2026, Deploy-Review U2 K6, D7, D9 a) —
--- baut auf 20261031160000 / 20261031160200 auf (beide unverändert).
+-- baut auf 20261031161100 / 20261031161300 auf (beide unverändert).
 -- =============================================================================
 --  D7  kv_zeilen_buchen : eine gelöschte Zeile trägt SQL-NULL (nicht JSON null)
 --      → kv_zeilen_paritaet zählt sie nicht mehr.
---  K6  kv_zeilen_domaenen.tuer (Standard 'generisch') : eine Domäne mit eigener
---      Tür (dokumente, akten …) meldet sich mit tuer = '<name>' an und ist über
---      kv_zeilen_setzen NICHT schreibbar (42501). Rückfüllen/Parität gelten für alle.
+--  K6  kv_zeilen_domaenen.tuer (null = generisch) : eine Domäne mit eigener
+--      Tür (dokumente, akten …) meldet sich mit tuer = '<name>' an ; kv_zeilen_setzen
+--      antwortet dann {ok:false, grund:'aus'} und schreibt nichts. Rückfüllen/Parität gelten für alle.
 --  D9a id-Feld je Teil : spec[i].id = "nummer" (ein Feld) oder ["a","b"]
 --      (zusammengesetzt, Teile mit "|" verbunden). Ohne `id` : "id" wie bisher.
 --      Gilt in kv_zeilen_setzen, kv_zeilen_rueckfuellen, kv_zeilen_paritaet.
 -- Rechte : keine Policy, kein bestehendes GRANT geändert. Daten : nichts gelöscht.
 --
--- ROLLBACK : 20261031160200 (kv_zeilen_setzen, kv_zeilen_buchen) und 20261031160000 ⑤ ⑥ wieder einspielen ;
+-- ROLLBACK : 20261031161300 (kv_zeilen_setzen, kv_zeilen_buchen) und 20261031161100 ⑤ ⑥ wieder einspielen ;
 --   alter table public.kv_zeilen_domaenen drop column if exists tuer;
 --   drop function if exists public.kv_zeilen_liste_text(text, jsonb, text, text);
 --   drop function if exists public.kv_zeilen_eid(jsonb, jsonb);
 -- =============================================================================
 
-alter table public.kv_zeilen_domaenen add column if not exists tuer text not null default 'generisch'
-  check (tuer ~ '^[a-z0-9_]{2,40}$');
+alter table public.kv_zeilen_domaenen add column if not exists tuer text;   -- K6 : dieselbe Spalte wie U2 (20261031171400, ebenfalls if not exists) — Reihenfolge egal
 comment on column public.kv_zeilen_domaenen.tuer is
-  'K1-UMZUG-U1 KERN v2b (K6) : generisch = kv_zeilen_setzen ; sonst der Name der eigenen Tuer (dann ist kv_zeilen_setzen fuer die Domaene gesperrt).';
+  'K1-UMZUG-U1 KERN v2b (K6) : null = generisch (kv_zeilen_setzen) ; sonst der Name der eigenen Tuer — dann antwortet kv_zeilen_setzen aus und schreibt nichts.';
 
 -- D9a : die id eines Listen-Eintrags nach der Spezifikation des Teils
 create or replace function public.kv_zeilen_eid(e jsonb, s jsonb)
@@ -130,8 +129,8 @@ begin
   if v_dom.domaene is null then
     raise exception 'kv_zeilen_setzen : Schlüssel nicht angemeldet (%)', p_key using errcode = '22023';
   end if;
-  if coalesce(v_dom.tuer, 'generisch') <> 'generisch' then   -- v2b (K6) : eine Domäne mit eigener Tür ist hier nicht schreibbar
-    raise exception 'kv_zeilen_setzen : Domäne % hat eine eigene Tür (%)', v_dom.domaene, v_dom.tuer using errcode = '42501';
+  if v_dom.tuer is not null then   -- v2b (K6, Bedingung Deploy) : eine Domäne mit eigener Tür ist hier nicht schreibbar
+    return jsonb_build_object('ok', false, 'grund', 'aus', 'domaene', v_dom.domaene, 'tuer', v_dom.tuer);
   end if;
   if p_key like 'demo:%' or not public.schreib_zeile_an(v_dom.domaene) then
     return jsonb_build_object('ok', false, 'grund', 'aus', 'domaene', v_dom.domaene);
