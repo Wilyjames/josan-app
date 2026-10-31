@@ -767,7 +767,7 @@ function seriellSchreiben(key,fn){
   return lauf;
 }
 
-export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const zb=tuer?zeileErzeugungsBasis(key,val):null;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
+export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKontoAngleichen();const kGen=kontoGen;const tuer=zeilenTuerZu(key);const zb=tuer?zeileErzeugungsBasis(key,val):null;const zp=tuer?zeilePruefenListe(key,teil):null;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 (K3) : la porte de la ligne passe DANS la file de la clé, après le dépôt (plus bas) ; les retraits annoncés vont avec elle (⑦)
      // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
@@ -798,7 +798,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKont
   if(istTeamModus()){
     const json=JSON.stringify(val);
     if(gleichGeschrieben(key,json,ent,teil))return;   // EGRESS-WEITERE (29.10.2026) : `state:verwaltung` réécrit à l'identique → rien ne part, la version ne bouge pas, personne ne relit
-    const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb);if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
+    const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);if(tuer)zeileBasisMerken(key,zb,zp);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();if(tuer){const zt=await zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp);if(zt!==ZEILE_BLOB)return zt;}   // KERN v2 (K3) : déposé (localStorage + IndexedDB) PUIS la porte, dans l'ordre de la clé et sous sa borne — onglet fermé pendant la RPC = la ligne repart de la file (zeileBasis)
        // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
@@ -2747,16 +2747,18 @@ function zeileErzeugungsBasis(key,val){try{
 // KERN v2 (K3/e) : la base de la ligne entre dans la file AVEC la valeur — la première attente garde la sienne.
 function zeileBasisVerwerfen(key){try{ZEILE_STAND.delete(key);const o=ausstandLesen();if(!o[key]||typeof o[key].zeileBasis!=="string")return;const n={...o[key]};delete n.zeileBasis;ausstandSchreiben({...o,[key]:n});}catch{/* témoin */}}   // v2c ③ (U3-Review) : après une collision la base d'attente ne vaut plus rien — sinon l'attente retombe sans fin sur elle, même après rechargement
 function zeileKontoPasst(e){const k=kontoJetzt();return !e||!e.konto||!k||e.konto===k;}   // v2c ③ : l'attente d'un AUTRE compte n'est ni reprise, ni rebasée, ni retirée par la porte
-function zeileBasisMerken(key,zb){try{const o=ausstandLesen();if(!o[key]||typeof o[key].zeileBasis==="string"||typeof zb!=="string")return;ausstandSchreiben({...o,[key]:{...o[key],zeileBasis:zb}});}catch{/* témoin */}}
+function zeileBasisMerken(key,zb,zp){try{const o=ausstandLesen();if(!o[key])return;const n={...o[key]};if(typeof n.zeileBasis!=="string"&&typeof zb==="string")n.zeileBasis=zb;if(zp&&zp.length)n.zeilePruefen=zp;else delete n.zeilePruefen;if(n.zeileBasis===o[key].zeileBasis&&JSON.stringify(n.zeilePruefen)===JSON.stringify(o[key].zeilePruefen))return;ausstandSchreiben({...o,[key]:n});}catch{/* témoin */}}
+// v2e (Write-Skew) : les lignes de contrôle de la geste (`sSet(key, wert, { pruefen: [{teil, id, alt?}] })`), PLUS celles d'une attente plus ancienne de la même clé (sa valeur est reprise, sa règle aussi)
+function zeilePruefenListe(key,teil){try{const alt=ausstandLesen()[key];const a=alt&&zeileKontoPasst(alt)&&Array.isArray(alt.zeilePruefen)?alt.zeilePruefen:[];const n=teil&&Array.isArray(teil.pruefen)?teil.pruefen.filter((p)=>p&&p.id!=null).map((p)=>({teil:p.teil||"",id:String(p.id),...(p.alt!==undefined?{alt:p.alt}:{})})):[];const m=new Map();for(const p of[...a,...n])m.set(p.teil+"\u0000"+p.id,p);return m.size?[...m.values()]:null;}catch{return null;}}
 // KERN v2 (K3) : la porte, DANS seriellSchreiben, après outboxDepot. Rend ZEILE_BLOB pour que la suite (n°460, réseau) fasse le chemin d'aujourd'hui.
-async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb){
+async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp){
   const t=zeilenTuerFuer(key);if(!t)return ZEILE_BLOB;
   const wart=ausstandLesen()[key];
   const basisJson=wart&&zeileKontoPasst(wart)&&typeof wart.zeileBasis==="string"?wart.zeileBasis:typeof zb==="string"?zb:null;   // v2c ⑤ (D7-Review) : la base D'OÙ VIENT la valeur (sa génération), jamais « le dernier lu »
   if(basisJson==null&&t.basisNoetig!==false)return ZEILE_BLOB;   // v2c (Deploy-Review KERN v2 ① HOCH) : pas de base connue = le chemin d'aujourd'hui, JAMAIS une relecture comme base (elle effacerait en silence ce que d'autres ont écrit depuis la lecture d'où vient la valeur)
   const basis=basisJson!=null?JSON.parse(basisJson):undefined;   // une porte sans base (append-only, eventlog : basisNoetig:false) n'en a pas besoin
   let r;
-  try{r=await t.schreiben(key,val,basis,ent);}
+  try{r=await t.schreiben(key,val,basis,ent,wart&&Array.isArray(wart.zeilePruefen)?wart.zeilePruefen:zp);}
   catch(e){
     if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);zeileBasisVerwerfen(key);throw e;}   // comme une VRAIE collision d'aujourd'hui : rien n'est écrit, le geste le sait
     if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}

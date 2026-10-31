@@ -761,4 +761,36 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     expect(wert.map((e) => e.id).sort(), "nichts verloren").toEqual(["k2-1", "k2-x"]);
     expect(wert.find((e) => e.id === "k2-x").t).toBe("A sah B");
   });
+
+  it("(ws) v2e Write-Skew : Regel über zwei Einträge (x.an + y.an ≤ 1), zwei Geräte wollen sie verletzen → mit pruefen gewinnt genau eines ; auch offline nachgesendet", async () => {
+    await frisch(KARTE_EIN);
+    const start = [{ id: "ws-x", an: 0 }, { id: "ws-y", an: 0 }];
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify(start)]);
+    const [A, B] = [await geraet(0, KARTE_EIN), await geraet(1, KARTE_EIN)];
+    const [la, lb] = [await imGeraet(A, () => A.S.sGet(KEY, [])), await imGeraet(B, () => B.S.sGet(KEY, []))];
+    const setze = (g, l, id, anderer) => imGeraet(g, async () => {
+      try { await g.S.sSet(KEY, l.map((e) => (e.id === id ? { ...e, an: 1 } : e)), { pruefen: [{ id: anderer }] }); return "ok"; }
+      catch (e) { return e && e.kollision ? "kollision" + (e.zeilenKonflikt && e.zeilenKonflikt.pruefen ? " (pruefen " + e.zeilenKonflikt.id + ")" : "") : "fehler " + e.message; }
+    });
+    const r = await Promise.all([setze(A, la, "ws-x", "ws-y"), setze(B, lb, "ws-y", "ws-x")]);
+    const wert = await serverWert();
+    console.log("[U1-KERN] (ws) " + JSON.stringify({ r, wert, rpc: mess.rpc, setFamilie: mess.setFamilie }));
+    expect(r.filter((x) => x === "ok").length, "genau eine Geste gewinnt").toBe(1);
+    expect(r.find((x) => x !== "ok")).toMatch(/^kollision \(pruefen ws-[xy]\)/);
+    expect(wert.reduce((n, e) => n + e.an, 0), "die Regel hält").toBe(1);
+    expect(mess.setFamilie, "über die Tür").toBe(0);
+    // offline : die Prüfzeile wartet MIT der Valeur und geht beim Nachsenden mit
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify(start)]);
+    await q("delete from public.kv_zeilen where schluessel = $1", [KEY]);
+    const [la2, lb2] = [await imGeraet(A, () => A.S.sGet(KEY, [])), await imGeraet(B, () => B.S.sGet(KEY, []))];
+    netzAus = true;
+    const ra = await setze(A, la2, "ws-x", "ws-y");
+    netzAus = false;
+    expect(ra, "offline angenommen (Schlange)").toBe("ok");
+    expect(await setze(B, lb2, "ws-y", "ws-x")).toBe("ok");
+    await imGeraet(A, () => A.S.ausstandSenden());
+    const w2 = await serverWert();
+    console.log("[U1-KERN] (ws) offline " + JSON.stringify({ w2, schlange: imGeraet(A, () => A.S.ausstehendeSchreibungen().filter((x) => (x.key || x) === KEY)) }));
+    expect(w2.reduce((n, e) => n + e.an, 0), "die Regel hält auch beim Nachsenden").toBe(1);
+  });
 });

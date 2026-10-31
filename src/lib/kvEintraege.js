@@ -126,3 +126,19 @@ export function eintragAenderungenNachSpec(spec, basisText, neuText) {
   // der Server baut aus dem Text der Basis ; nur bei kompakter Basis ist `text` vorhersagbar
   return { aenderungen: aus, text: t(b) === basisText ? text : null };
 }
+
+// K1-UMZUG-U1 KERN v2e (Write-Skew) : le contenu d'UNE entrée (teil, id) dans un texte de base — pour une
+// ligne de contrôle `pruefen` (CAS sans écriture). null = l'entrée n'existe pas ; undefined = pas exprimable.
+export function eintragAltNachSpec(spec, basisText, teil, id) {
+  if (!spec || typeof basisText !== "string") return undefined;
+  let b;
+  try { b = JSON.parse(basisText); } catch { return undefined; }
+  const s = spec.teile.find((x) => (x.teil || "") === (teil || ""));
+  if (!s) return undefined;
+  const sub = s.pfad === null ? b : istObjekt(b) ? b[s.pfad] : undefined;
+  if (s.form === "wert") return sub === undefined ? null : sub;
+  const paare = s.form === "liste" ? paareListe(sub === undefined ? [] : sub, s.id) : paareObjekt(sub === undefined ? {} : sub);
+  if (!paare) return undefined;
+  const f = paare.find(([k]) => k === String(id));
+  return f ? f[1] : null;
+}
