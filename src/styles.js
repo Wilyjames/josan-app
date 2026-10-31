@@ -4840,8 +4840,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 @media(max-width:820px){ .off-btn{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px} }
 
 /* 04.09.2026 (00 h 40), session — R07 (K-1843) : la colonne des noms de la matrice des documents reste lisible quand la grille est poussee (sticky, fond opaque, les deux themes). */
-.table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:var(--tbl-grund,#fff)}
-[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:var(--tbl-grund,#1B222D)}
+.table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{position:sticky;left:0;z-index:1;background:#fff}
+[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:#1B222D}
 /* 04.09.2026 (00 h 40), session — R01 (sonde a9-r01-lohn-monat-themen) : les surfaces creme (skyPale) gardaient leur creme en theme sombre ; chacune recoit son pendant sombre. */
 /* 05.09 (kommunikation) : la seconde moitie du selecteur avait perdu son
    prefixe de theme — en theme CLAIR, une notification qui prend le focus au
@@ -9085,9 +9085,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kst-neu{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
 .kst-neu .btn-ghost{min-height:44px}
 .kst-feld{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:var(--fs-sm);color:${C.slate}}
-.kst-feld>input,.kst-feld>select,.kst-feld>textarea,.kst-feld>.gf>input,.kst-feld>.gf>textarea{min-height:44px;background:${C.paper};color:${C.ink};
+.kst-feld>input,.kst-feld>select,.kst-feld>textarea{min-height:44px;background:${C.paper};color:${C.ink};
  border:1px solid ${C.line};border-radius:10px;padding:8px 10px;font-family:inherit;font-size:var(--fs-md)}
-.kst-feld>textarea,.kst-feld>.gf>textarea{min-height:60px}.kst-feld>.gf>:is(input,textarea){display:block;width:100%;box-sizing:border-box}
+.kst-feld>textarea{min-height:60px}
 .kst-fiche{border-top:1px solid ${C.line};padding-top:12px;display:flex;flex-direction:column;gap:10px}
 .kst-fiche h4{margin:0;font-size:var(--fs-lg)}
 .kst-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}

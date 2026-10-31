@@ -32,6 +32,15 @@ export const QUALITAET_CSS = `
    rgba(176,137,60,.07) über dem jeweiligen Grund, ausgerechnet (kein Verlauf :
    die Obergrenze der Verläufe, p0.design-premium, bleibt unberührt).
    Als Karten am Telefon ist die erste Zelle der Kartentitel, ohne Zebra. */
+/* Die Grundfarbe selbst : als eigene Regel HIER (r363.6, Auflage K1-PRÜFER-R7
+   6540393702 B1) — die alte Zeile von styles.js (fest #fff / #1B222D) bleibt
+   wörtlich stehen, die Bank messung-k1843 liest sie. Gleiche Spezifität,
+   spätere Stelle : diese gewinnt. Als Karte am Telefon (styles.js :
+   .tbl.tbl-karten td.b:first-child{background:transparent}) bleibt die Zelle
+   durchsichtig, wie vorher. */
+.table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{background:var(--tbl-grund,#fff)}
+[data-theme=dark] .table-scroll .tbl td.b:first-child,[data-theme=dark] .table-scroll .tbl th:first-child{background:var(--tbl-grund,#1B222D)}
+@media(max-width:620px){.table-scroll .tbl.tbl-karten td.b:first-child{background:transparent}}
 @media(min-width:621px){
  .table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-color:var(--tbl-grund-zebra,#FAFAFA)}
  .table-scroll .tbl tbody tr:hover td.b:first-child{background-color:var(--tbl-grund-hover,#FAF7F1)}
@@ -39,6 +48,15 @@ export const QUALITAET_CSS = `
 @media(max-width:620px){
  .table-scroll:not(.tbl-karten) .tbl:not(.tbl-karten) tbody tr:nth-child(even) td.b:first-child{background-color:var(--tbl-grund-zebra,#FAFAFA)}
 }
+
+/* Q1b · STAMMDATEN › KUNDE : DIE FELDER IN EINER .gf-HÜLLE (Musterversion,
+   Bemerkung ; Auflage K1-PRÜFER-R5 6539737291) bekommen das Kleid der
+   .kst-feld-Felder. Eigene Regel HIER statt einer erweiterten Selektorliste in
+   styles.js (Auflage K1-PRÜFER-R7 6540393702 B1 : die Bank u5 liest die alte
+   Zeile wörtlich). Werte wie die Zeile .kst-feld>input in styles.js. */
+.kst-feld>.gf>input,.kst-feld>.gf>textarea{min-height:44px;background:${C.paper};color:${C.ink};
+ border:1px solid ${C.line};border-radius:10px;padding:8px 10px;font-family:inherit;font-size:var(--fs-md)}
+.kst-feld>.gf>textarea{min-height:60px}.kst-feld>.gf>:is(input,textarea){display:block;width:100%;box-sizing:border-box}
 
 /* Q2 · LOHN › KONDITIONEN : « URLAUBSENTGELT » HATTE KEINE REGEL.
    .urlaubsentgelt-wahl war nirgends definiert : die zwei Optionen standen in
