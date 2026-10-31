@@ -22,13 +22,13 @@
 //  qu'elle a quitté la maison. Sinon elle a un `haltegrund`, qui est NOMMÉ :
 //  « gehalten » sans motif ne se relit pas six mois plus tard.
 //
-//  L'INTERRUPTEUR EST FERMÉ. `read_from["dokumente:archiv"] = "an"` est ce qui
-//  allume le chemin neuf (lecture de la chaîne depuis l'archive, départ
-//  automatique de la version dépassée). Absent — c'est l'état de Prod et le
-//  Standard — RIEN ne change : la chaîne vient de la clé, comme aujourd'hui,
-//  et aucune fiche ne bouge. Le passage en masse, lui, ne dépend pas de cet
-//  interrupteur : c'est `scripts/daten/dokumente-vorversionen-auslagern.mjs`,
-//  et c'est Deploy qui le fait.
+//  L'INTERRUPTEUR NE TIENT QUE L'ÉCRITURE. Depuis R3 (#36), LIRE n'en dépend
+//  plus : `dokumentAblage.kette()` complète toujours la chaîne depuis
+//  l'archive — ÉTEINT, l'archive peut déjà être pleine, et le passage en masse
+//  (`scripts/daten/dokumente-vorversionen-auslagern.mjs`, la main de Deploy)
+//  n'en a jamais dépendu. `read_from["dokumente:archiv"] = "an"` — absent en
+//  Prod, et c'est le Standard — n'allume plus que le départ automatique de la
+//  version dépassée (`ablage.js#vorgaengerAuslagern`, `grund: "schalter_aus"`).
 //
 //  Bancs : src/__tests__/w4/k3-dokumente-vorversionen-pglite.test.js
 //          src/lib/dokument/__tests__/k3-versionen-archiv.test.js
@@ -197,12 +197,12 @@ export function ketteErgaenzt(kette, archiv) {
 // ============================================================
 
 /** L'INTERRUPTEUR. ÉTEINT au moindre doute — c'est le Standard et l'état de
- *  Prod : sans lui, la chaîne vient de la clé comme aujourd'hui et aucune
- *  fiche ne bouge. Asynchrone parce que `backendFlag` est chargé
- *  paresseusement ; les portes d'ablage.js sont asynchrones de toute façon.
- *  Les bancs passent l'interrupteur à la main (`schalter`) plutôt que de
- *  bricoler un global : une porte qui lit un global ne se mesure pas deux
- *  fois de suite dans le même processus. */
+ *  Prod : sans lui, aucune fiche ne part d'elle-même. Il ne tient que
+ *  l'ÉCRITURE ; depuis R3 (#36), LIRE ne passe plus par ici. Asynchrone parce
+ *  que `backendFlag` est chargé paresseusement ; les portes d'ablage.js sont
+ *  asynchrones de toute façon. Les bancs passent l'interrupteur à la main
+ *  (`schalter`) plutôt que de bricoler un global : une porte qui lit un global
+ *  ne se mesure pas deux fois de suite dans le même processus. */
 export async function archivAktiv({ schalter = null } = {}) {
   if (typeof schalter === "boolean") return schalter;
   try {
