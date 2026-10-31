@@ -113,7 +113,7 @@ describe("n°330 · UNIT — le nom et la date viennent de la même période", (
 describe("n°330 · KETTE — ce que le dépôt promet, ce que la carte affiche", () => {
   const poseVehicule = () => fuhrparkRepository.speichern(
     { kennzeichen: "P-TEST70-FZ", name: "P-TEST70 Kampagnenwagen v2", typ: "auto",
-      status: "werkstatt", tuevBis: "2026-09-11" });
+      status: "werkstatt", tuevBis: "2028-12-31" });   // REP.1 (QCM 30.10) : angepasste Testdaten — die Zuteilung sperrt jetzt bei abgelaufenem TÜV, und diese Bank prüft die Periode, nicht den TÜV
 
   const permis = async (maId) => fuhrparkRepository.fuehrerscheinSetzen(maId,
     { nummer: "P-TEST17-FS-0001", klasse: "B", gueltigBis: "2028-12-31" });
