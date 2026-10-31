@@ -1,11 +1,46 @@
 -- =============================================================================
 -- K1-UMZUG-D7 (31.10.2026, Los U7 = D7, Block 20261031520000–529999) — UMZUG
 -- „jede Domäne ihre Zeile“ (KV-PLAN Étape 6) für ANTRÄGE, LN und LOHN.
--- Anmeldung der 16 Domänen beim KERN (K1-UMZUG-U1, 20261031160000 :
+-- Anmeldung beim KERN (K1-UMZUG-U1, 20261031160000 :
 -- kv_zeilen_domaenen / kv_zeilen_setzen / kv_zeilen). Keine eigene Tür.
 --   (fuelreq, fuelwk, tankbelegzuordnung : NICHT hier, Los U5-kraftstoff ;
 --    lohnsaetze : Los U3.)
 -- =============================================================================
+-- WRITE-SKEW (Pflicht-Nachtrag Review U5, 31.10.) : beim Schreiben je Zeile
+-- kollidieren nur noch Gesten an DERSELBEN Zeile ; eine Regel über MEHRERE
+-- Einträge, die bisher der CAS des ganzen Schlüssels schützte, fiele weg.
+-- Inventar und Lösung je Domäne (Bank : src/__tests__/umzug-d7/, Runbook
+-- docs/schalter/umzug-u7.md) :
+--   (a) BLOB — NICHT angemeldet, der CAS des Schlüssels bleibt (heutiger Weg,
+--       auch bei gesetztem Schalter ; die Tür antwortet « nicht angemeldet ») :
+--     antraege          Überschneidung Urlaub/Abwesenheit je Person
+--                       (abwesenheitUeberschneidung), Doppel je clientRequestId
+--     sonstige_antraege ein offener Tausch je Schicht (gleicheTauschCase),
+--                       ein Check-in je zuweisungRef
+--     lnanfragen        eine offene Anforderung je Kasten, Mahnzähler
+--     lohnkonditionen   eine Kondition je Schlüssel + gültig ab (konditionAm)
+--     lohnexporte       ein « aktuell » je exportSchluessel (Ablösung)
+--     lohnklaerung      Nummernkreis K-<monat>-NNN (höchste + 1)
+--     azkkorrektur      Inhalts-Garde (gleiche Korrektur in der Minute) — die
+--                       AZK-Summe, Geld
+--     azkeinstellungen  dieselbe Inhalts-Garde
+--   ZEILE — angemeldet, jede Regel liegt IN einer Zeile :
+--     ln                Zeile = Kasten <woche>|<block>|<tag> : Eindeutigkeit je
+--                       Kasten ist die Zeile selbst (zwei Geburten desselben
+--                       Kastens : benannte Kollision) ; Ablehnungszähler,
+--                       Datei-Garde, clientRequestId im selben Kasten
+--     nachweis          Zeile = <maId>|<monat>
+--     lohnkonfig        Zeile = ein Feld, keine Regel über Felder
+--     lohnkosten        Zeile = Periode (die ganze Monatsliste)
+--     lohn              Lohndateien je id, keine Regel über Einträge
+--     lohnabschluss     Zeile = MONAT : jede Regel des Monats (abgerechnet je
+--                       Person) liegt in einer Zeile
+--     lohnfreigabe      Zeile = <maId>|<monat> : eine Freigabe je Person/Monat
+--     lohnsonderfall    Zeile = Fall-Schlüssel
+--   Regeln über SCHLÜSSEL hinweg (Monat zu → keine Freigabe/Korrektur ; Klärung
+--   offen → keine Freigabe) schützte der CAS je Schlüssel auch heute nicht :
+--   unverändert (Server-Wachen wie baustelle_lohnmonate_gesperrt bleiben).
+--
 -- WAS. Je Domäne EINE Zeile in kv_zeilen_domaenen : Schlüssel-Muster (genau
 -- der Schlüssel, verankert ^…$ — keine Überschneidung mit anderen Losen, z. B.
 -- ^state:lohn$ fasst state:lohnsaetze NICHT) und Spezifikation in der Form von
@@ -23,8 +58,8 @@
 -- Client schreibt wie heute. Diese Migration setzt KEINEN Schalter.
 --
 -- RECHTE. kv_zeilen_setzen ist INVOKER : die KV-Kopie schreibt der Aufrufer
--- mit seiner RLS und allen Wachen auf app_state, wie heute. Der Mitarbeiter,
--- der antraege / sonstige_antraege / ln nur « in Teilsicht » liest, schreibt
+-- mit seiner RLS und allen Wachen auf app_state, wie heute. Der Mitarbeiter, der
+-- ln nur « in Teilsicht » liest (antraege/sonstige_antraege : ohnehin BLOB), schreibt
 -- weiter über app_state_eigen_schreiben (der Client meldet diese Schlüssel
 -- für ihn NICHT an der Tür an, src/lib/umzug/d7Zeilen.js) : kein neues, kein
 -- verlorenes Recht. role_permissions, Policies, Grants, Matrizen : unberührt.
@@ -38,21 +73,38 @@
 -- =============================================================================
 
 insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values
-  ('antraege', '^state:antraege$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb, 'D7'),
-  ('sonstige_antraege', '^state:sonstige_antraege$', '[{"teil": "antraege", "pfad": ["antraege"], "form": "liste"}, {"teil": "checkins", "pfad": ["checkins"], "form": "liste"}]'::jsonb, 'D7'),
   ('ln', '^state:ln$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
-  ('lnanfragen', '^state:lnanfragen$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb, 'D7'),
   ('nachweis', '^state:nachweis$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
   ('lohnkonfig', '^state:lohnkonfig$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
   ('lohnkosten', '^state:lohnkosten$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
-  ('lohnkonditionen', '^state:lohnkonditionen$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb, 'D7'),
   ('lohn', '^state:lohn$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb, 'D7'),
   ('lohnabschluss', '^state:lohnabschluss$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
   ('lohnfreigabe', '^state:lohnfreigabe$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
-  ('lohnklaerung', '^state:lohnklaerung$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb, 'D7'),
-  ('lohnsonderfall', '^state:lohnsonderfall$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
-  ('lohnexporte', '^state:lohnexporte$', '[{"teil": "items", "pfad": ["items"], "form": "liste"}]'::jsonb, 'D7'),
-  ('azkkorrektur', '^state:azkkorrektur$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb, 'D7'),
-  ('azkeinstellungen', '^state:azkeinstellungen$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb, 'D7')
-on conflict (domaene) do update
-  set muster = excluded.muster, spec = excluded.spec, los = excluded.los;
+  ('lohnsonderfall', '^state:lohnsonderfall$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7')
+on conflict (domaene) do nothing;   -- nie die Zeile eines anderen Loses überschreiben (Review R16 A4)
+
+-- Steht eine gleichnamige Domäne schon da (anderes Los), muss sie GENAU dieselbe sein — sonst Abbruch.
+do $$
+declare d record;
+begin
+  for d in
+    select v.domaene, v.muster, v.spec, k.muster as k_muster, k.spec as k_spec, k.los as k_los
+      from (values
+        ('ln', '^state:ln$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
+        ('nachweis', '^state:nachweis$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
+        ('lohnkonfig', '^state:lohnkonfig$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
+        ('lohnkosten', '^state:lohnkosten$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
+        ('lohn', '^state:lohn$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb),
+        ('lohnabschluss', '^state:lohnabschluss$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
+        ('lohnfreigabe', '^state:lohnfreigabe$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
+        ('lohnsonderfall', '^state:lohnsonderfall$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb)
+      ) v(domaene, muster, spec)
+      join public.kv_zeilen_domaenen k on k.domaene = v.domaene
+  loop
+    if d.k_muster is distinct from d.muster or d.k_spec is distinct from d.spec then
+      raise exception 'umzug D7 : Domäne % schon angemeldet (Los %) mit anderem Muster/Spec — nichts überschrieben', d.domaene, d.k_los
+        using errcode = '23505';
+    end if;
+  end loop;
+end;
+$$;

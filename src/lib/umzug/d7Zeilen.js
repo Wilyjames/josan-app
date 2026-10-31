@@ -1,13 +1,13 @@
 // ============================================================
 //  K1-UMZUG-D7 (31.10.2026, Los U7 = D7) — ANTRÄGE, LN, LOHN : jede Domäne
-//  ihre Zeile (KV-PLAN Étape 6). CLIENT-ANMELDUNG der 16 Domänen beim KERN
+//  ihre Zeile (KV-PLAN Étape 6). CLIENT-ANMELDUNG beim KERN (8 Domänen ; 8 bleiben BLOB, Write-Skew)
 //  (K1-UMZUG-U1 : lib/schreibZeile.js, Haken in storage.js sSet). Server :
 //  kv_zeilen_domaenen, Migration 20261031520000 (die Bank verlangt Gleichheit).
 //
 //  Schalter je Domäne : read_from["schreib_zeile.<d>"] = "ein" (Standard AUS ;
 //  AUS = der heutige Weg, byte-gleich — die Tür ist dann nicht « zu »).
 //
-//  TEILSICHT DES MITARBEITERS (antraege, sonstige_antraege, ln : eigen) : wer
+//  TEILSICHT DES MITARBEITERS (ln : eigen ; antraege/sonstige_antraege sind BLOB) : wer
 //  den Schlüssel nur in Teilsicht liest (window.storage.alsTeilGelesen), schreibt
 //  weiter über app_state_eigen_schreiben — die Tür passt für ihn NICHT. So
 //  behält der MA genau seine heutigen Rechte (kein neues, kein verlorenes).
@@ -16,30 +16,37 @@
 //  Haken des Kerns, auch die Querschreiber (Kaskade, Backup, Demo) ; die Bank
 //  src/__tests__/umzug-d7/ prüft das per Grep.
 // ============================================================
-import { zeilenDomaeneAnmelden, zeileSchreiben, zeileSchreibenAn, ZEILEN_DOMAENEN } from "../schreibZeile.js";
-import { zeilenTuerSetzen } from "../storage.js";
+import { zeilenDomaeneAnmelden } from "../schreibZeile.js";
 
 const L = (teil = "", pfad = null) => ({ teil, pfad, form: "liste" });
 const O = { teil: "", pfad: null, form: "objekt" };
 
-/** Schlüssel → Domäne, Teile (Form von lib/kvEintraege.js), eigen. */
+/** Schlüssel → Domäne, Teile (Form von lib/kvEintraege.js), eigen — NUR die
+ *  Domänen, deren Regeln je in EINER Zeile liegen (Write-Skew-Inventar,
+ *  Migration 20261031520000 ; Bank verlangt Gleichheit mit dem Server). */
 export const D7_DOMAENEN = Object.freeze({
-  "state:antraege": { domaene: "antraege", teile: [L()], eigen: true },
-  "state:sonstige_antraege": { domaene: "sonstige_antraege", teile: [L("antraege", "antraege"), L("checkins", "checkins")], eigen: true },
-  "state:ln": { domaene: "ln", teile: [O], eigen: true },
-  "state:lnanfragen": { domaene: "lnanfragen", teile: [L()] },
-  "state:nachweis": { domaene: "nachweis", teile: [O] },
-  "state:lohnkonfig": { domaene: "lohnkonfig", teile: [O] },
-  "state:lohnkosten": { domaene: "lohnkosten", teile: [O] },
-  "state:lohnkonditionen": { domaene: "lohnkonditionen", teile: [L()] },
-  "state:lohn": { domaene: "lohn", teile: [L()] },
-  "state:lohnabschluss": { domaene: "lohnabschluss", teile: [O] },   // Zeile = Monat (Kern ohne objekt2), siehe Migration
-  "state:lohnfreigabe": { domaene: "lohnfreigabe", teile: [O] },
-  "state:lohnklaerung": { domaene: "lohnklaerung", teile: [L()] },
+  "state:ln": { domaene: "ln", teile: [O], eigen: true },          // Zeile = Kasten : Eindeutigkeit je Kasten ist die Zeile
+  "state:nachweis": { domaene: "nachweis", teile: [O] },           // Zeile = maId|monat
+  "state:lohnkonfig": { domaene: "lohnkonfig", teile: [O] },       // Zeile = Feld
+  "state:lohnkosten": { domaene: "lohnkosten", teile: [O] },       // Zeile = Periode
+  "state:lohn": { domaene: "lohn", teile: [L()] },                 // Lohndateien, keine Regel über Einträge
+  "state:lohnabschluss": { domaene: "lohnabschluss", teile: [O] }, // Zeile = Monat (alle Personen des Monats)
+  "state:lohnfreigabe": { domaene: "lohnfreigabe", teile: [O] },   // Zeile = maId|monat
   "state:lohnsonderfall": { domaene: "lohnsonderfall", teile: [O] },
-  "state:lohnexporte": { domaene: "lohnexporte", teile: [L("items", "items")] },
-  "state:azkkorrektur": { domaene: "azkkorrektur", teile: [L()] },
-  "state:azkeinstellungen": { domaene: "azkeinstellungen", teile: [L()] },
+});
+
+/** Write-Skew (a) : bleiben BLOB (CAS des ganzen Schlüssels), weil eine Regel
+ *  über MEHRERE Einträge geht. NICHT anmelden, bis der KERN `pruefen` hat oder
+ *  die Regel als Server-Wache steht. */
+export const D7_BLOB = Object.freeze({
+  "state:antraege": "Überschneidung Urlaub/Abwesenheit je Person (abwesenheitUeberschneidung) ; Doppel je clientRequestId",
+  "state:sonstige_antraege": "ein offener Tausch je Schicht (gleicheTauschCase) ; ein Check-in je zuweisungRef",
+  "state:lnanfragen": "eine offene Anforderung je Kasten ; Mahnzähler",
+  "state:lohnkonditionen": "eine Kondition je Schlüssel + gültig ab (konditionAm)",
+  "state:lohnexporte": "ein « aktuell » je exportSchluessel (Ablösung)",
+  "state:lohnklaerung": "Nummernkreis K-<monat>-NNN (höchste + 1)",
+  "state:azkkorrektur": "Inhalts-Garde (gleiche Korrektur in der Minute) — AZK-Summe",
+  "state:azkeinstellungen": "Inhalts-Garde (gleiche Einstellung in der Minute)",
 });
 
 const genau = (key) => new RegExp("^" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$");
@@ -48,20 +55,15 @@ const inTeilsicht = (key) => {
   catch { return true; }   // im Zweifel : der heutige Weg
 };
 
-/** Meldet die 16 Domänen an (idempotent). */
+/** Meldet die D7-Zeilen-Domänen an (idempotent), IMMER über den Weg des KERNS
+ *  (zeilenDomaeneAnmelden, Review R16 A1). eigen (ln) : das Muster schließt den
+ *  Schlüssel aus, solange DIESES Konto ihn in Teilsicht liest — der MA schreibt
+ *  dann weiter über app_state_eigen_schreiben (Rechte unverändert). */
 export function d7Anmelden() {
   for (const [key, { domaene, teile, eigen }] of Object.entries(D7_DOMAENEN)) {
-    const re = genau(key);
-    if (!eigen) { zeilenDomaeneAnmelden({ domaene, re, teile }); continue; }
-    // eigen : dieselbe generische Tür, nur nicht für den, der in Teilsicht liest
-    const spec = { domaene, teile };
-    ZEILEN_DOMAENEN.set(domaene, { domaene, re, teile });
-    zeilenTuerSetzen({
-      domaene,
-      passt: (k) => !String(k || "").startsWith("demo:") && re.test(String(k || "")) && !inTeilsicht(k),
-      an: () => zeileSchreibenAn(domaene),
-      schreiben: (k, wert, basis) => zeileSchreiben(k, wert, basis, spec),
-    });
+    const g = genau(key);
+    const re = eigen ? { test: (k) => g.test(String(k || "")) && !inTeilsicht(k), source: g.source } : g;
+    zeilenDomaeneAnmelden({ domaene, re, teile });
   }
 }
 d7Anmelden();

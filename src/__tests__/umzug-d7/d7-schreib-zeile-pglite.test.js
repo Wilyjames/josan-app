@@ -2,7 +2,8 @@
 //  K1-UMZUG-D7 (31.10.2026, Los U7 = D7) — ANTRÄGE, LN, LOHN : JEDE DOMÄNE
 //  IHRE ZEILE. Bank PGlite, zwei Geräte (Bühne _zwei-geraete.js : A = echtes
 //  supabase.js + storage.js, B = zweites Konto mit dem CAS von heute).
-//  Je Domäne (16) :
+//  16 Domänen : 8 je Zeile (D7_DOMAENEN), 8 bleiben BLOB (D7_BLOB, Write-Skew
+//  (a)). Je Zeilen-Domäne :
 //   (a) VERSCHIEDENE Einträge gleichzeitig (B über die Tür, A über sSet) →
 //       beide bleiben, 0 Kollision, 0 Verlust, kein Blob ;
 //   (b) DERSELBE Eintrag → genau eine gewinnt (B), A bekommt die benannte
@@ -16,6 +17,9 @@
 //  Dazu : Anmeldung Client = Server (kv_zeilen_domaenen) ; Rechte durch
 //  20261031520000 unverändert ; Teilsicht des MA bleibt beim heutigen Weg ;
 //  Grep : jede Schreibstelle steht im Inventar und läuft über sSet.
+//  Write-Skew : je Regel zwei Geräte gleichzeitig → genau eines, benannte
+//  Kollision (BLOB : CAS des Schlüssels ; Zeile : die Regel-Zeile).
+//  KERN_ROT (it.fails) : (c2) Entfernen, (f) fehlende RPC — bis zum neuen KERN.
 //  Tür und Haken : KERN K1-UMZUG-U1 (066f9191b). DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -23,8 +27,8 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { G } from "../w4/_pglite-rest.js";
-import { buehne, abbau, zeile, ganz, nachweis, admin, alsB } from "./_zwei-geraete.js";
-import { D7_DOMAENEN as D7_ZIELE, D7_SCHREIBSTELLEN } from "../../lib/umzug/d7Zeilen.js";
+import { buehne, abbau, zeile, ganz, nachweis, admin, alsB, bSchreibt } from "./_zwei-geraete.js";
+import { D7_DOMAENEN as D7_ZIELE, D7_BLOB, D7_SCHREIBSTELLEN } from "../../lib/umzug/d7Zeilen.js";
 import { eintragAenderungenNachSpec } from "../../lib/kvEintraege.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
@@ -102,7 +106,10 @@ const FAELLE = {
     e1: (w, s) => w.map((x) => (x.id === "g1" ? { ...x, grund: s } : x)),
     e2: (w, s) => w.map((x) => (x.id === "g2" ? { ...x, grund: s } : x)) },
 };
-const KEYS = Object.keys(FAELLE);
+const KEYS = Object.keys(FAELLE);                 // alle 16 Schlüssel des Loses
+const ZKEYS = Object.keys(D7_ZIELE);              // je Zeile (angemeldet)
+const BKEYS = Object.keys(D7_BLOB);               // Write-Skew (a) : BLOB
+const DN = (k) => k.slice("state:".length);       // Domäne = Spiegel-Domäne
 // Eintrag 2 (die Kaskade/Restore-Probe entfernt ihn) : Liste → id (auch für die Listen-Wache), Objekt → Schlüssel
 const ID2 = { "state:antraege": "a2", "state:sonstige_antraege": "s2", "state:ln": "26.10-01.11.26|1|2", "state:lnanfragen": "q2",
   "state:nachweis": "m2|2026-10", "state:lohnkonfig": "zielStundenWoche", "state:lohnkosten": "2026-10", "state:lohnkonditionen": "k2",
@@ -114,7 +121,7 @@ for (const k of KEYS) {
   FAELLE[k].ohne2 = (w) => {
     if (Array.isArray(w)) return w.filter((x) => x.id !== id);
     for (const t of ["antraege", "items"]) if (Array.isArray(w[t])) return { ...w, [t]: w[t].filter((x) => x.id !== id) };
-    const { [id]: _weg, ...rest } = w; return rest;
+    return Object.fromEntries(Object.entries(w).filter(([k]) => k !== id));
   };
 }
 
@@ -140,13 +147,17 @@ const zeilenParitaet = async (key) => {
   expect(p.zeilen, key + " kv_zeilen " + JSON.stringify(p)).toBe(p.kv_eintraege);
 };
 const paritaet = async (key) => {
-  const z = D7_ZIELE[key];
-  const q = (await admin("select paritaet from public.kv_spiegel_quellen where domaene = $1", [z.domaene]))[0];
+  const q = (await admin("select paritaet from public.kv_spiegel_quellen where domaene = $1", [DN(key)]))[0];
   const p = (await admin(`select public.${q.paritaet}() p`, []))[0].p;
   for (const f of ["fehlt", "ueberzaehlig", "abweichend", "unlesbar"]) if (p[f] != null) expect(Number(p[f]), key + " " + f + " " + JSON.stringify(p)).toBe(0);
   expect(Number(p.kv), key + " kv " + JSON.stringify(p)).toBe(Number(p.tabelle));
   return p;
 };
+
+/** Erwartet ROT bis zum neuen KERN-SHA (Nachtrag U1 : Fehler 7 Entfernen, 8 fehlende RPC) :
+ *  it.fails — wird einer davon grün, meldet die Bank das (dann aus der Liste nehmen). */
+const KERN_ROT_LISTE = ["(c2) Entfernen über die Tür (Fehler 7)", "(f) fehlende RPC → Blob (Fehler 8)"];
+const KERN_ROT = (name, fn, t) => it.fails(name, fn, t);
 
 let S, start0;
 /** Startwert, Schalter, kv_zeilen frisch zurückgefüllt (wie der Deploy), A liest. */
@@ -157,7 +168,7 @@ const start = async (key, d, an, wert) => {
   return r;
 };
 beforeAll(async () => {
-  const domaenen = [...new Set(KEYS.map((k) => D7_ZIELE[k].domaene))].filter((d) => d !== "azkeinstellungen");   // ohne Spiegel
+  const domaenen = KEYS.map(DN).filter((d) => d !== "azkeinstellungen");   // ohne Spiegel
   ({ S, start: start0 } = await buehne({
     domaenen, werte: Object.fromEntries(KEYS.map((k) => [k, FAELLE[k].w0()])), letzte: MIG,
     vorher: async (db) => { rechteVorher = (await db.query(RECHTE)).rows[0].h; },
@@ -170,8 +181,10 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
   it("Anmeldung Client = Server (kv_zeilen_domaenen), genau der Schlüssel, demo: nie", async () => {
     const zn = (t) => t.map((x) => ({ teil: x.teil, pfad: x.pfad === null ? [] : [x.pfad], form: x.form }));
     const dom = await admin("select domaene, muster, spec, los from public.kv_zeilen_domaenen where los = 'D7' order by domaene", []);
-    expect(dom.map((x) => x.domaene).sort()).toEqual(KEYS.map((k) => D7_ZIELE[k].domaene).sort());
-    for (const k of KEYS) {
+    expect(dom.map((x) => x.domaene).sort()).toEqual(ZKEYS.map((k) => D7_ZIELE[k].domaene).sort());
+    expect([...ZKEYS, ...BKEYS].sort(), "jede Domäne entschieden : Zeile oder BLOB").toEqual([...KEYS].sort());
+    for (const k of BKEYS) expect((await admin("select (public.kv_zeilen_domaene($1)).domaene d", [k]))[0].d, k + " bleibt BLOB").toBeNull();
+    for (const k of ZKEYS) {
       const z = (await admin("select (public.kv_zeilen_domaene($1)).*", [k]))[0];
       expect(z.domaene, k).toBe(D7_ZIELE[k].domaene);
       expect(z.spec, k).toEqual(zn(D7_ZIELE[k].teile));
@@ -180,7 +193,7 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     // ^state:lohn$ fasst state:lohnsaetze nicht ; fremde Schlüssel bleiben fremd
     for (const k of ["state:lohnsaetze", "state:lnklaerung", "state:fuelreq", "state:antraege_x"]) {
       const z = (await admin("select (public.kv_zeilen_domaene($1)).domaene d", [k]))[0];
-      expect(z.d === null || !KEYS.some((kk) => D7_ZIELE[kk].domaene === z.d), k).toBe(true);
+      expect(z.d === null || !ZKEYS.some((kk) => D7_ZIELE[kk].domaene === z.d), k).toBe(true);
     }
   }, 300000);
 
@@ -191,13 +204,40 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     }
   }, 300000);
 
+  it("main.jsx lädt die Anmeldung ; sie meldet genau die 8 Zeilen-Domänen beim KERN an, die 8 BLOB-Domänen nicht (R16 A3)", async () => {
+    const main = fs.readFileSync(path.join(process.cwd(), "src", "main.jsx"), "utf8");
+    expect(main).toMatch(/^import "\.\/lib\/umzug\/d7Zeilen\.js";/m);
+    const { ZEILEN_DOMAENEN } = await import("../../lib/schreibZeile.js");
+    const da = [...ZEILEN_DOMAENEN.keys()];
+    for (const k of ZKEYS) {
+      const z = ZEILEN_DOMAENEN.get(D7_ZIELE[k].domaene);
+      expect(z, k + " angemeldet").toBeTruthy();
+      expect(z.re.test(k), k + " passt").toBe(true);
+    }
+    for (const k of BKEYS) expect(da.some((d) => ZEILEN_DOMAENEN.get(d).re.test(k)), k + " bleibt BLOB").toBe(false);
+    expect(ZKEYS.length + BKEYS.length).toBe(16);
+  });
+
+  it("Migration überschreibt keine fremde Anmeldung : wiederholbar, bei Abweichung Abbruch (R16 A4)", async () => {
+    const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    await admin(sql);   // wiederholt : nichts ändert sich
+    await admin("update public.kv_zeilen_domaenen set spec = '[{\"teil\": \"\", \"pfad\": [], \"form\": \"objekt\"}]'::jsonb, los = 'fremd' where domaene = 'lohn'", []);
+    try {
+      const f = await admin(sql).then(() => null, (x) => String(x.message || x));
+      expect(f).toMatch(/schon angemeldet/);
+      expect((await admin("select los from public.kv_zeilen_domaenen where domaene = 'lohn'", []))[0].los, "fremde Zeile unberührt").toBe("fremd");
+    } finally {
+      await admin("update public.kv_zeilen_domaenen set spec = '[{\"teil\": \"\", \"pfad\": [], \"form\": \"liste\"}]'::jsonb, los = 'D7' where domaene = 'lohn'", []);
+    }
+  });
+
   it("Rechte : 20261031520000 ändert role_permissions, Policies, Grants, Matrizen nicht", async () => {
     expect(rechteVorher).toBeTruthy();
     expect(rechteNachher).toBe(rechteVorher);
   });
 
-  it("Teilsicht des MA (antraege, sonstige_antraege, ln) : die Tür passt nicht, der heutige Weg bleibt", async () => {
-    for (const k of KEYS.filter((x) => D7_ZIELE[x].eigen)) {
+  it("Teilsicht des MA (ln) : die Tür passt nicht, der heutige Weg bleibt", async () => {
+    for (const k of ZKEYS.filter((x) => D7_ZIELE[x].eigen)) {
       const r = await start(k, D7_ZIELE[k].domaene, true, FAELLE[k].w0());
       const vorher = window.storage.alsTeilGelesen;
       window.storage.alsTeilGelesen = (key) => key === k;
@@ -238,7 +278,7 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
   });
 });
 
-describe.each(KEYS)("D7 · %s · zwei Geräte", (KEY) => {
+describe.each(ZKEYS)("D7 · %s · zwei Geräte", (KEY) => {
   const F = FAELLE[KEY];
   const D = D7_ZIELE[KEY].domaene;
 
@@ -279,7 +319,7 @@ describe.each(KEYS)("D7 · %s · zwei Geräte", (KEY) => {
     await zeilenParitaet(KEY);
   });
 
-  it("(c2) Querschreiber bei EIN : Kaskade entfernt einen Eintrag (Listen : mit { entfernen } der Listen-Wache) → über die Tür, kein Blob [KERN-Fehler (7) : Listen-Wache schrumpfen_verboten ; Objekte : kv_zeilen.daten = JSON-null statt NULL → Parität zählt die Zeile, darf rot sein]", async () => {
+  KERN_ROT("(c2) Querschreiber bei EIN : Kaskade entfernt einen Eintrag (Listen : mit { entfernen } der Listen-Wache) → über die Tür, kein Blob [KERN-Fehler (7) : Listen-Wache schrumpfen_verboten ; Objekte : kv_zeilen.daten = JSON-null statt NULL → Parität zählt die Zeile, darf rot sein]", async () => {
     const r = await start(KEY, D, true, F.w0());
     G.protokoll.length = 0;
     const ohne = F.ohne2(r);
@@ -291,7 +331,7 @@ describe.each(KEYS)("D7 · %s · zwei Geräte", (KEY) => {
     await zeilenParitaet(KEY);
   });
 
-  it("(f) Tür fehlt am Server (RPC nicht da) → der heutige Weg (Blob), nichts verloren [KERN-Fehler (8), darf rot sein]", async () => {
+  KERN_ROT("(f) Tür fehlt am Server (RPC nicht da) → der heutige Weg (Blob), nichts verloren [KERN-Fehler (8), darf rot sein]", async () => {
     const r = await start(KEY, D, true, F.w0());
     await admin("alter function public.kv_zeilen_setzen(text, jsonb) rename to kv_zeilen_setzen_weg", []);
     try {
@@ -312,5 +352,91 @@ describe.each(KEYS)("D7 · %s · zwei Geräte", (KEY) => {
     expect((await admin("select count(*)::int n from public.kv_zeilen where schluessel = $1 and geaendert_von is not null", [KEY]))[0].n).toBe(n0);
     expect((await admin("select public.kv_zeilen_setzen($1, '[]'::jsonb) r", [KEY]).catch(() => [{ r: { grund: "aus" } }]))[0].r.grund).toBe("aus");
     if (KEY !== "state:azkeinstellungen") await paritaet(KEY);
+  });
+});
+
+// ============================================================
+//  WRITE-SKEW (Pflicht-Nachtrag Review U5) — je Regel : zwei Geräte versuchen
+//  GLEICHZEITIG, sie zu verletzen ; genau eines kommt durch, das andere bekommt
+//  eine benannte Kollision, die Regel hält. Schalter der Domäne jeweils EIN.
+// ============================================================
+const URL = (id, von, bis) => ({ id, typ: "urlaub", name: "P1", von, bis, status: "offen" });
+const REGELN_BLOB = {
+  "state:antraege": { regel: "Urlaub-Überschneidung je Person",
+    b: (w) => [...w, URL("u-b", "2026-12-01", "2026-12-05")], a: (w) => [...w, URL("u-a", "2026-12-03", "2026-12-08")] },
+  "state:sonstige_antraege": { regel: "ein offener Tausch je Schicht",
+    b: (w) => ({ ...w, antraege: [...w.antraege, { id: "t-b", typ: "tausch", status: "offen", schichtRef: "s:1|b1|t2" }] }),
+    a: (w) => ({ ...w, antraege: [...w.antraege, { id: "t-a", typ: "tausch", status: "offen", schichtRef: "s:1|b1|t2" }] }) },
+  "state:lnanfragen": { regel: "eine offene Anforderung je Kasten",
+    b: (w) => [...w, { id: "q-b", key: "k9", status: "offen", empfaenger: [] }], a: (w) => [...w, { id: "q-a", key: "k9", status: "offen", empfaenger: [] }] },
+  "state:lohnkonditionen": { regel: "eine Kondition je Schlüssel + gültig ab",
+    b: (w) => [...w, { id: "k-b", schluessel: "VA", gueltigAb: "2026-11-01", wert: 2 }], a: (w) => [...w, { id: "k-a", schluessel: "VA", gueltigAb: "2026-11-01", wert: 3 }] },
+  "state:lohnexporte": { regel: "ein « aktuell » je exportSchluessel",
+    b: (w) => ({ ...w, items: [...w.items, { id: "e-b", monat: "2026-11", typ: "lohn", status: "aktuell" }] }),
+    a: (w) => ({ ...w, items: [...w.items, { id: "e-a", monat: "2026-11", typ: "lohn", status: "aktuell" }] }) },
+  "state:lohnklaerung": { regel: "Nummernkreis K-<monat>-NNN",
+    b: (w) => [...w, kl(3, { id: "c-b", nummer: "K-2026-10-003" })], a: (w) => [...w, kl(3, { id: "c-a", nummer: "K-2026-10-003" })] },
+  "state:azkkorrektur": { regel: "Inhalts-Garde (AZK-Summe, Geld)",
+    b: (w) => [...w, { id: "z-b", maId: "m1", monat: "2026-10", stunden: 8, grund: "x", ts: T }], a: (w) => [...w, { id: "z-a", maId: "m1", monat: "2026-10", stunden: 8, grund: "x", ts: T }] },
+  "state:azkeinstellungen": { regel: "Inhalts-Garde Einstellung",
+    b: (w) => [...w, { id: "g-b", ziel: "m1", ab: "2026-11-01", werte: { soll: 30 }, ts: T }], a: (w) => [...w, { id: "g-a", ziel: "m1", ab: "2026-11-01", werte: { soll: 30 }, ts: T }] },
+};
+// je Zeile : die Regel liegt IN einer Zeile — zwei Geräte an derselben Zeile (Geburt oder Änderung)
+const REGELN_ZEILE = {
+  "state:ln": { regel: "ein Nachweis je Kasten (Geburt desselben Kastens)", id: "26.10-01.11.26|2|1",
+    b: (w) => ({ ...w, "26.10-01.11.26|2|1": { st: "hochgeladen", fileId: "f-b" } }), a: (w) => ({ ...w, "26.10-01.11.26|2|1": { st: "hochgeladen", fileId: "f-a" } }) },
+  "state:nachweis": { regel: "ein Nachweis je Person/Monat", id: "m3|2026-10",
+    b: (w) => ({ ...w, "m3|2026-10": { azkVormonat: 5 } }), a: (w) => ({ ...w, "m3|2026-10": { azkVormonat: 6 } }) },
+  "state:lohnkonfig": { regel: "ein Wert je Einstellung", id: "rundung",
+    b: (w) => ({ ...w, rundung: "viertel" }), a: (w) => ({ ...w, rundung: "halb" }) },
+  "state:lohnkosten": { regel: "eine Kostenliste je Periode (Geld)", id: "2026-11",
+    b: (w) => ({ ...w, "2026-11": { BS1: 300, _ts: T } }), a: (w) => ({ ...w, "2026-11": { BS1: 999, _ts: T } }) },
+  "state:lohnabschluss": { regel: "Monat abgerechnet : zwei Personen desselben Monats = dieselbe Zeile", id: "2026-10",
+    b: (w) => ({ ...w, "2026-10": { ...w["2026-10"], m2: T } }), a: (w) => ({ ...w, "2026-10": { ...w["2026-10"], m3: T } }) },
+  "state:lohnfreigabe": { regel: "eine Freigabe je Person/Monat", id: "m3|2026-10",
+    b: (w) => ({ ...w, "m3|2026-10": { status: "frei" } }), a: (w) => ({ ...w, "m3|2026-10": { status: "gesperrt" } }) },
+  "state:lohnsonderfall": { regel: "ein Sonderfall je Schlüssel", id: "m3|2026-10-30",
+    b: (w) => ({ ...w, "m3|2026-10-30": { art: "b" } }), a: (w) => ({ ...w, "m3|2026-10-30": { art: "a" } }) },
+  "state:lohn": { regel: "keine Regel über Einträge (Lohndateien je id) : verschiedene Dateien bleiben beide", id: null,
+    b: (w) => [...w, { id: "l-b", maId: "m3", monat: "2026-10" }], a: (w) => [...w, { id: "l-a", maId: "m3", monat: "2026-10" }] },
+};
+
+describe("D7 · Write-Skew : jede Regel über mehrere Einträge hält", () => {
+  it("Inventar vollständig : jede Domäne hat ihre Regel-Bank", () => {
+    expect(Object.keys(REGELN_BLOB).sort()).toEqual([...BKEYS].sort());
+    expect(Object.keys(REGELN_ZEILE).sort()).toEqual([...ZKEYS].sort());
+    expect(KERN_ROT_LISTE).toHaveLength(2);
+  });
+
+  it.each(BKEYS)("(a) BLOB %s : Schalter EIN ändert nichts, die Regel hält (CAS des Schlüssels), die Tür nimmt den Schlüssel nicht", async (KEY) => {
+    const R = REGELN_BLOB[KEY];
+    const r = await start0(KEY, DN(KEY), true, FAELLE[KEY].w0());
+    expect(await bSchreibt(KEY, R.b(FAELLE[KEY].w0())), "B (heute : ganzer Wert)").toHaveLength(1);
+    G.protokoll.length = 0;
+    const e = await S.sSet(KEY, R.a(r)).then(() => null, (x) => x);
+    expect(tuer(KEY), "keine Zeilen-Tür").toEqual([]);
+    expect(e && e.kollision, R.regel + " : A bekommt die Kollision · " + nachweis(e)).toBe(true);
+    expect((await zeile(KEY)).wert, R.regel + " : nur B steht").toEqual(R.b(FAELLE[KEY].w0()));
+    const tf = await admin("select public.kv_zeilen_setzen($1, '[]'::jsonb) r", [KEY]).then(() => null, (x) => String(x.message || x));
+    expect(tf, "Server : Schlüssel nicht angemeldet").toMatch(/nicht angemeldet/);
+  });
+
+  it.each(ZKEYS)("ZEILE %s : zwei Geräte gleichzeitig an der Regel-Zeile → genau eines, benannte Kollision", async (KEY) => {
+    const R = REGELN_ZEILE[KEY];
+    const D = D7_ZIELE[KEY].domaene;
+    const r = await start(KEY, D, true, FAELLE[KEY].w0());
+    expect((await bTuer(KEY, R.b(FAELLE[KEY].w0()))).ok, "B über die Tür").toBe(true);
+    G.protokoll.length = 0;
+    const e = await S.sSet(KEY, R.a(r)).then(() => null, (x) => x);
+    expect(ganz(KEY), "kein Blob").toEqual([]);
+    if (R.id === null) {   // keine Regel : beide bleiben
+      expect(nachweis(e)).toBeNull();
+      expect((await zeile(KEY)).wert).toEqual(R.a(R.b(FAELLE[KEY].w0())));
+    } else {
+      expect(e && e.kollision, R.regel + " · " + nachweis(e)).toBe(true);
+      expect(e.zeilenKonflikt && e.zeilenKonflikt.id, "die Zeile ist benannt").toBe(R.id);
+      expect((await zeile(KEY)).wert, R.regel + " : nur B steht").toEqual(R.b(FAELLE[KEY].w0()));
+    }
+    await zeilenParitaet(KEY);
   });
 });

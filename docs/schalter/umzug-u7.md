@@ -1,32 +1,46 @@
 # Umzug D7 (Los U7): Anträge, LN, Lohn — Schalter `read_from["schreib_zeile.<d>"] = "ein"` — Runbook
 
-Stand: gebaut am 31.10.2026, **nicht geschaltet** (alle 16 Schalter AUS).
+Stand: gebaut am 31.10.2026, **nicht geschaltet**. 8 Domänen ziehen je Zeile um, 8 bleiben BLOB (Write-Skew); alle Schalter stehen auf AUS.
 Migrationen: KERN `20261031160000_u1_kern_schreib_zeile.sql` (K1-UMZUG-U1, Commit 066f9191b, übernommen) und
 `20261031520000_umzug_d7_zeilen_anmelden.sql` (dieses Los). Client: `src/lib/umzug/d7Zeilen.js`, geladen von `src/main.jsx`.
 Bank: `src/__tests__/umzug-d7/d7-schreib-zeile-pglite.test.js`.
-
 Nicht in D7: `state:fuelreq`, `state:fuelwk`, `state:tankbelegzuordnung` (Los U5-kraftstoff), `state:lohnsaetze` (Los U3).
 
-## Domänen
+## Domänen und Write-Skew-Regeln (Pflicht-Nachtrag Review U5)
 
-| Domäne (`<d>`) | Schlüssel | Zeile = | Besonderheit |
-|---|---|---|---|
-| antraege | state:antraege | Antrag (`id`) | MA in Teilsicht: heutiger Weg (eigen) |
-| sonstige_antraege | state:sonstige_antraege | `antraege[].id`, `checkins[].id` | MA in Teilsicht: heutiger Weg |
-| ln | state:ln | Kasten `<woche>\|<block>\|<tag>` | MA in Teilsicht: heutiger Weg; RPCs ln_einreichen/ln_pruefen/ln_zuordnung_* schreiben Prozesstabellen, nicht den KV: unverändert |
-| lnanfragen | state:lnanfragen | Anfrage (`id`) | |
-| nachweis | state:nachweis | `<maId>\|<monat>` | |
-| lohnkonfig | state:lohnkonfig | ein Einstellungsfeld | |
-| lohnkosten | state:lohnkosten | Periode | |
-| lohnkonditionen | state:lohnkonditionen | `id` | |
-| lohn | state:lohn | `id` | Muster `^state:lohn$`, fasst lohnsaetze nicht |
-| lohnabschluss | state:lohnabschluss | **Monat** | Kern ohne `objekt2`: zwei Personen im selben Monat kollidieren (benannt, kein Verlust) |
-| lohnfreigabe | state:lohnfreigabe | `<maId>\|<monat>` | |
-| lohnklaerung | state:lohnklaerung | Fall (`id`) | |
-| lohnsonderfall | state:lohnsonderfall | Schlüssel des Falls | |
-| lohnexporte | state:lohnexporte | `items[].id` | |
-| azkkorrektur | state:azkkorrektur | `id` | |
-| azkeinstellungen | state:azkeinstellungen | `id` | kein Spiegel `kvs_*`; die Zeile ist `kv_zeilen` |
+Beim Schreiben je Zeile kollidieren nur noch Gesten an **derselben** Zeile. Jede Regel, die über mehrere
+Einträge geht, ist deshalb einzeln entschieden. Lösung (a) heißt: Die Domäne bleibt **BLOB** und wird nicht
+angemeldet, es gilt der CAS des Schlüssels wie heute, auch wenn der Schalter gesetzt ist. „Zeile“ heißt: Die
+Regel liegt ganz in einer Zeile, zwei gleichzeitige Gesten an ihr ergeben eine benannte Kollision.
+Bank: `src/__tests__/umzug-d7/d7-schreib-zeile-pglite.test.js`, Block „Write-Skew“. Dort versuchen je Regel
+zwei Geräte gleichzeitig, sie zu verletzen.
+
+| Domäne | Regel über mehrere Einträge | Lösung |
+|---|---|---|
+| antraege | Überschneidung Urlaub/Abwesenheit je Person (`abwesenheitUeberschneidung`), Doppel je `clientRequestId` | (a) BLOB |
+| sonstige_antraege | ein offener Tausch je Schicht (`gleicheTauschCase`), ein Check-in je `zuweisungRef` | (a) BLOB |
+| lnanfragen | eine offene Anforderung je Kasten, Mahnzähler | (a) BLOB |
+| lohnkonditionen | eine Kondition je Schlüssel + gültig ab (`konditionAm`) | (a) BLOB |
+| lohnexporte | ein „aktuell“ je `exportSchluessel` (Ablösung) | (a) BLOB |
+| lohnklaerung | Nummernkreis `K-<monat>-NNN` (höchste + 1) | (a) BLOB |
+| azkkorrektur | Inhalts-Garde (gleiche Korrektur in der Minute), betrifft die AZK-Summe (Geld) | (a) BLOB |
+| azkeinstellungen | Inhalts-Garde (gleiche Einstellung in der Minute) | (a) BLOB |
+| ln | ein Nachweis je Kasten (Woche/Block/Tag); Ablehnungszähler, Datei-Garde und `clientRequestId` im selben Kasten | Zeile = Kasten |
+| nachweis | ein Eintrag je Person/Monat | Zeile = `<maId>\|<monat>` |
+| lohnkonfig | keine Regel über Felder | Zeile = Feld |
+| lohnkosten | eine Kostenliste je Periode (Geld) | Zeile = Periode |
+| lohn | keine Regel über Einträge (Lohndateien je `id`) | Zeile = Datei |
+| lohnabschluss | „abgerechnet“ je Person im Monat | Zeile = **Monat**, d. h. zwei Personen desselben Monats kollidieren benannt |
+| lohnfreigabe | eine Freigabe je Person/Monat | Zeile = `<maId>\|<monat>` |
+| lohnsonderfall | ein Fall je Schlüssel | Zeile = Fall |
+
+Regeln über Schlüssel hinweg (Monat zu → keine Freigabe oder Korrektur mehr; Klärung offen → keine Freigabe)
+hat der CAS je Schlüssel auch heute nicht geschützt. Sie bleiben unverändert, die Server-Wachen wie
+`baustelle_lohnmonate_gesperrt` gelten weiter. Die BLOB-Domänen ziehen erst um, wenn der KERN `pruefen` hat
+(bei U1 angefragt) oder die Regel als Server-Wache steht.
+
+Die Schritte unten gelten nur für die **8 Zeilen-Domänen**. Bei den BLOB-Domänen bewirkt der Schalter nichts.
+
 
 ## Vor dem Schalten (Voraussetzung)
 
@@ -34,7 +48,7 @@ Der neue KERN-SHA von K1-U1 muss da sein. Er behebt die Fehler (6) Version-CAS, 
 und (8) Rückfall bei fehlender RPC. Bis dahin **nicht schalten**: Ein Entfernen (Kaskade, Ablehnen/Löschen eines
 Antrags, LN-Kasten löschen) wird bei EIN abgelehnt (Bank c2 rot), und es geht dabei nichts verloren.
 
-## Pro Domäne (eine nach der anderen, kleine zuerst: azkeinstellungen, lohnkonditionen, nachweis …)
+## Pro Zeilen-Domäne (eine nach der anderen, kleine zuerst: lohnsonderfall, nachweis, lohnkonfig …)
 
 ### 1. Vorschau (nur lesen): Zählung KV gegen Tabelle
 ```sql
@@ -81,12 +95,13 @@ erneut ausführen (Rückfüllen zählt `bereits`; abweichende Zeilen vorher mit 
 ## Rechte
 
 Die Tür ist INVOKER. Die KV-Kopie schreibt der Aufrufer mit seiner RLS und mit allen Wachen auf `app_state`.
-Wer den Schlüssel heute nicht schreiben darf, schreibt auch keine Zeile. Wer in Teilsicht liest (MA bei
-antraege, sonstige_antraege und ln), bekommt die Tür im Client nicht und schreibt weiter über `app_state_eigen_schreiben`.
+Wer den Schlüssel heute nicht schreiben darf, schreibt auch keine Zeile. Wer in Teilsicht liest (MA bei ln;
+antraege und sonstige_antraege bleiben ohnehin BLOB), bekommt die Tür im Client nicht und schreibt weiter über `app_state_eigen_schreiben`.
 `role_permissions`, Policies, Grants und Matrizen bleiben unberührt (Bank: Rechte-Hash vor/nach 20261031520000).
 
 ## Offen
 - Outbox: Die generische Tür des KERN hat kein `nachsenden`. Was offline gewartet hat, geht beim Nachsenden
   als Blob (CAS des Schlüssels, wie heute). Das wird erst mit dem KERN behoben.
 - lohnabschluss: Die Zeile ist der Monat (siehe oben).
+- Die 8 BLOB-Domänen: Sie warten auf `pruefen` im KERN oder auf Server-Wachen.
 - Ein Restore mit mehr als 200 Einträgen eines Schlüssels geht als Blob (Grenze des KERN).
