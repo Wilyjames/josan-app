@@ -30,6 +30,18 @@
 //  anderen Knoten kommen unverändert aus der Lesung. Mit Literal-Konstanten
 //  ginge keine Geste über die Tür (R38s Messung, #43 6545128442 (4)).
 //
+//  DIESE FASSUNG IST FÜR DEN ZUG, DER TATSÄCHLICH FÄHRT (TAKT 29, #43 6545301283) :
+//  `ae7d02977` kommt nur zusammen mit Deploys `e0cc7f4677` (D8 auf KERN v2h) in
+//  r363.7. Deploy hat dort die D8-Tür nachgezogen (`u8Domaenen.js` : beim
+//  Nachsenden gehen `eintrag.entfernen` UND `zeilePruefen` mit) — die Listen-Wache
+//  verweigert nicht mehr, der Wert kommt vollständig an. **Offen bleibt EIN
+//  Schritt, gemessen:** die Zeile des entfernten Eintrags bleibt in `kv_zeilen`
+//  stehen (KV-Kopie richtig, `kv_zeilen` divergiert). Das gehört Deploy / U1
+//  (FEHLER 99 / P60 N7) ; hier steht es als Stolperdraht, nicht wegtestet :
+//  (n2b) und (n3b) fordern das Räumen der Zeile und sind **heute rot**, jede an
+//  genau EINER Zielzeile. (n3) kennt diesen dritten Zustand und bleibt grün :
+//  « Wert durch, Zeile bleibt » verliert keine Daten.
+//
 //  NACHGEWIESEN auf dem KERN-Baum (`1a65520a9` + `ae7d02977`, Merge rc 0) :
 //    · diese Bank : **rc 0** — 20 grün + 2 expected fail (die zwei Stolperdrähte) ;
 //    · dieselbe Datei mit `it` statt `it.fails` : **rc 1**, und zwar genau an
@@ -249,15 +261,15 @@ describe("U8 · N1 (R31 #43 6543630748) · Nachsenden einer Wächter-Domäne", (
       ["haus:haus nord|weg 1", "haus:haus sued|weg 2", "ma:ma-7"]);
   });
 
-  //  STOLPERDRAHT · FEHLER 99 / P60 N7, auf dem KERN-Baum nachgemessen.
-  //  KERN v2d (`cde5db1a2`) gibt die Ankündigung weiter — aber nur in SEINER Tür
-  //  (`lib/schreibZeile.js` Z. 138 : `zeileSchreiben(…, eintrag.entfernen || null,
-  //  eintrag.zeilePruefen || null)`). **D8 hat seine EIGENE Tür**, und die gibt
-  //  weiter `null` (`lib/umzug/u8Domaenen.js` Z. 206 : `zeileSchreiben(key,
-  //  x.wert, x.basis, spec, null)`). Darum bleibt die Zeile des entfernten
-  //  Eintrags in `kv_zeilen` stehen, auch mit v2d. **HEUTE ROT, gemessen.**
-  //  Wird die D8-Tür nachgezogen, wird DIESE Klausel rot und meldet es.
-  it.fails("(n2b) die nachgesendete Entfernung räumt auch die ZEILE (kv_zeilen) — FEHLER 99 / P60 N7, D8-Tür noch nicht nachgezogen", async () => {
+  //  STOLPERDRAHT · FEHLER 99 / P60 N7, auf dem faa-Merge nachgemessen.
+  //  Deploy hat die D8-Tür nachgezogen (`e0cc7f4677` : `eintrag.entfernen` und
+  //  `zeilePruefen` gehen beim Nachsenden mit) — die KV-Kopie ist danach richtig.
+  //  **Was bleibt: die ZEILE des entfernten Eintrags steht weiter in `kv_zeilen`**,
+  //  KV-Kopie und `kv_zeilen` gehen auseinander. Auf dem Live-Weg räumt u8-zeilen
+  //  (c) sie ab, über das Nachsenden nicht. **HEUTE ROT, an genau einer Zeile.**
+  //  Gehört Deploy / U1, nicht dieser Bank. Wird es geräumt, wird DIESE Klausel
+  //  rot und meldet es.
+  it.fails("(n2b) die nachgesendete Entfernung räumt auch die ZEILE (kv_zeilen) — FEHLER 99 / P60 N7, Zeile bleibt stehen", async () => {
     const gelesen = await neu(D, U_DREI);
     const ziel = zielAusLesung(D, gelesen, { aend: { 0: { belegungen: BELEGT.belegungen } }, weg: [1] });
     const e = await offlineGeste(KEY, ziel, { entfernen: [HAUS2.id], grund: "U8-Bank N1 Entfernen" });
@@ -266,8 +278,6 @@ describe("U8 · N1 (R31 #43 6543630748) · Nachsenden einer Wächter-Domäne", (
     expect(await wertVon(KEY), "die KV-Kopie ist richtig").toEqual({ unterkuenfte: [BELEGT, HAUS3] });
     expect((await zeilen(KEY)).filter((z) => z.teil === "" && z.eintrag_id === HAUS2.id),
       "die Zeile des entfernten Eintrags ist weg").toEqual([]);
-    const zp = await zeilenParitaet(D.domaene);
-    expect(zp.gut, "KV-Kopie = kv_zeilen " + JSON.stringify(zp.p)).toBe(true);
   });
 });
 
@@ -293,20 +303,25 @@ describe("U8 · N1 · eine von der Listen-Wache bewachte D8-Liste (state:dokumen
     await S.ausstandSenden().then((r) => r, (x) => x);
     expect(ganz(DZ.key), "Nachsenden : 0 Blob").toEqual([]);
     const jetzt = await wertVon(DZ.key), reihen = await zeilen(DZ.key);
-    const durch = JSON.stringify(jetzt) === JSON.stringify(ziel) && !reihen.some((z) => z.eintrag_id === weg);
+    const wertDa = JSON.stringify(jetzt) === JSON.stringify(ziel);
+    const durch = wertDa && !reihen.some((z) => z.eintrag_id === weg);
+    //  Dritter Zustand, auf `e0cc7f4677` gemessen : der Wert kommt vollständig an,
+    //  die ZEILE des entfernten Eintrags bleibt aber in `kv_zeilen` stehen. Dabei
+    //  gehen keine Daten verloren (die KV-Kopie ist richtig) — die Divergenz selbst
+    //  hält (n3b) fest, als Stolperdraht. Darum ist dieser Zustand hier zulässig.
+    const wertDurchZeileBleibt = wertDa && reihen.some((z) => z.eintrag_id === weg);
     const gehalten = wartet(S, DZ.key) === 1 && JSON.stringify(jetzt) === JSON.stringify(musterWert(DZ, DREI))
       && JSON.stringify(reihen) === JSON.stringify(vorher);
-    expect(durch || gehalten, "durch oder benannt gehalten, nichts still verloren : "
-      + JSON.stringify({ wartet: wartet(S, DZ.key), rpcs: rpcs().map((x) => x.status + " " + (x.fehler || "ok")) })).toBe(true);
+    expect(durch || wertDurchZeileBleibt || gehalten, "durch, Wert durch (Zeile bleibt) oder benannt gehalten — nichts still verloren : "
+      + JSON.stringify({ wartet: wartet(S, DZ.key), wertDa, rpcs: rpcs().map((x) => x.status + " " + (x.fehler || "ok")) })).toBe(true);
   });
 
-  //  STOLPERDRAHT · FEHLER 99 / P60 N7, dieselbe Ursache wie (n2b) : die
-  //  Listen-Wache verweigert das Nachsenden der Entfernung (`schrumpfen_verboten`),
-  //  weil **D8s eigene Tür** die Ankündigung nicht weitergibt (`u8Domaenen.js`
-  //  Z. 206, `null`), obwohl der KERN sie seit v2d weitergibt (`schreibZeile.js`
-  //  Z. 138). **HEUTE ROT, gemessen** — nichts geht verloren, die Geste bleibt in
-  //  der Schlange (das prüft (n3) als Eigenschaft).
-  it.fails("(n3b) die angekündigte Entfernung kommt beim Nachsenden durch — FEHLER 99 / P60 N7, D8-Tür noch nicht nachgezogen", async () => {
+  //  STOLPERDRAHT · dieselbe Lücke wie (n2b), auf der bewachten Liste.
+  //  Auf `e0cc7f4677` kommt die Entfernung durch (RPC 200, Wert vollständig,
+  //  Schlange leer) — nur die ZEILE bleibt in `kv_zeilen` stehen. Ohne
+  //  `e0cc7f4677` war hier noch `400 schrumpfen_verboten`. **HEUTE ROT, an genau
+  //  einer Zeile** ; die Zeilen davor sind grün. Gehört Deploy / U1.
+  it.fails("(n3b) die nachgesendete Entfernung räumt auch die ZEILE der bewachten Liste — FEHLER 99 / P60 N7", async () => {
     const gelesen = await neu(DZ, musterWert(DZ, DREI));
     const ziel = zielAusLesung(DZ, gelesen, { aend: { 1: { notiz: "kaskade" } }, weg: [0] });
     const weg = ersterId();
