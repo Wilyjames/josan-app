@@ -287,7 +287,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrVon, datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx";
 import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
-import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js";
+import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
 import { mitarbeiterEntfernen } from "../lib/stammdaten.js";
@@ -15955,7 +15955,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
 }
 
 // ---------- LOHN-MONAT (Kalendermonat · Zuschläge · MA-Verlauf · Monats-Abschluss) ----------
-function ZuschlagConfig({sd,setStammdaten}){
+function ZuschlagConfig({sd,setStammdaten,drole=null}){   // K1-LOHN-ZUSCHLAG 30.10.2026 : drole für den Knopf « In ÜZ nach 8 h umwandeln » (Recht lohn.zuschlaege_bearbeiten)
   const Z=sd.zuschlaege||ZUSCHLAG_DEF;
   // n°226 : ces Regeln et cette liste de Feiertage SONT la paie (NZ/SZ/FZ et
   // la Feiertagsvergütung n°104/n°223) — même trace que LohnSaetze (n°134) :
@@ -16017,32 +16017,32 @@ function ZuschlagConfig({sd,setStammdaten}){
     setStammdaten({...sd,zuschlaege:{...Z,feiertage:(Z.feiertage||[]).filter(x=>x!==d)}});};
   return(<div>
     <Sec n="%" t="ZUSCHLAG-REGELN — BEGINN, ENDE, PROZENT: ALLES EINSTELLBAR"
-      sub="Jede Regel: Prozentsatz aufs Grundgehalt der Funktion, minutengenau. Nacht = Zeitfenster (auch über Mitternacht, Beginn/Ende frei) · Wochentag(e) = z. B. Sonntag, optional mit Zeitfenster · Feiertage = Datumsliste unten · Regeln addieren sich (Nacht + Sonntag möglich). Ausfall (bezahlt) = Grundlohn ohne Zuschläge.">
-      <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Aktiv")}</th><th>{tt("Name")}</th><th className="r">%</th><th>{tt("Art")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th>{tt("Tage")}</th><th>{tt("gültig ab")}</th><th className="r">{tt("Lohnart")}</th><th/></tr></thead>
+      sub="Jede Regel: Satz in % vom Grundlohn der Funktion oder in € pro Stunde (Einheit je Regel wählbar), minutengenau. Überstunden = erst nach X h je Einsatz (Standard 8 h). Nacht = Zeitfenster (auch über Mitternacht, Beginn/Ende frei) · Wochentag(e) = z. B. Sonntag, optional mit Zeitfenster · Feiertage = Datumsliste unten · Regeln addieren sich (Nacht + Sonntag möglich). Ausfall (bezahlt) = Grundlohn ohne Zuschläge.">
+      <div className="tbl-wrap ts-karten zr-wrap"><table className="tbl tbl-karten zr-regeln">{/* K1-LOHN-ZUSCHLAG (Foto 1) : ohne waagerechtes Scrollen bei 1440 px, gestapelte Karten bei 390 px */}
+        <thead><tr><th>{tt("Aktiv")}</th><th>{tt("Name")}</th><th className="r">{tt("Satz")}</th><th>{tt("Art")}</th><th>{tt("von")}</th><th>{tt("bis")}</th><th>{tt("Tage")}</th><th>{tt("gültig ab")}</th><th className="r">{tt("Lohnart")}</th><th/></tr></thead>
         {/* 03.09 (16 h) : les cinq `spur(…)` de cette ligne portaient encore
             « zuschlag-regel geaendert » — la clé souligné existait déjà côté
             `journal(…)`. Un acte, une clé ; le balayage lit `spur`/`pauseSpur`. */}
         <tbody>{Z.regeln.map((r,i)=>(<tr key={r.id||i}>
           {/* Meme defaut, meme remede (08.10.2026) : la case etait nue dans son
               TD, donc 24 px. L etiquette reprend le mot de l en-tete. */}
-          <td><label aria-label={tt("Aktiv")}><input type="checkbox" checked={!!r.aktiv} onChange={e=>{
+          <td data-lbl={tt("Aktiv")}><label aria-label={tt("Aktiv")}><input type="checkbox" checked={!!r.aktiv} onChange={e=>{
             journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"aktiv"},r.aktiv?"an":"aus",e.target.checked?"an":"aus");
             upd(i,"aktiv",e.target.checked);}}/></label></td>
-          <td><input className="inp cell" value={r.name} {...spur(`zr|${r.id||i}|name`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"name"})} onChange={e=>upd(i,"name",e.target.value)}/></td>
-          <td className="r"><input className="inp cell lohn" type="number" value={r.proz} {...spur(`zr|${r.id||i}|proz`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"prozent"})} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/></td>
-          <td><JosanWahl className="inp cell" value={r.typ} onChange={e=>{
+          <td className="zr-name" data-lbl={tt("Name")}><input className="inp cell w-monat" value={r.name} {...spur(`zr|${r.id||i}|name`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"name"})} onChange={e=>upd(i,"name",e.target.value)}/><UezHinweis sd={sd} regeln={Z.regeln} i={i} drole={drole} setStammdaten={setStammdaten} journal={journal}/></td>
+          <td className="r zr-satz" data-lbl={tt("Satz")}>{r.einheit==="eur"?<input className="inp cell lohn" type="number" step="0.01" min="0" aria-label={tt("€ pro Stunde")} value={r.eurProStunde??""} {...spur(`zr|${r.id||i}|eur`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"€ pro Stunde"})} onChange={e=>upd(i,"eurProStunde",e.target.value===""?"":+e.target.value)}/>:<input className="inp cell lohn" type="number" value={r.proz} {...spur(`zr|${r.id||i}|proz`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"prozent"})} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/>}<ZuschlagEinheitWahl r={r} onEinheit={v=>{journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"Einheit"},r.einheit==="eur"?"€/h":"%",v==="eur"?"€/h":"%");upd(i,"einheit",v);}}/></td>
+          <td className="zr-art" data-lbl={tt("Art")}><JosanWahl className="inp cell" value={r.typ} onChange={e=>{
             journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"art"},ZUSCHLAG_TYP[r.typ]||r.typ,ZUSCHLAG_TYP[e.target.value]||e.target.value);
             upd(i,"typ",e.target.value);}}>
             {Object.entries(ZUSCHLAG_TYP).map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl></td>
           {/* 04.09.2026, règle (3) : largeur nommée en `ch` (w-zeit) au lieu d'un
               74 px inventé sur place ; `num` aligne l'heure à droite. */}
-          <td><input className="inp cell w-zeit num" aria-label={tt("von")} placeholder={tt("––:––")} value={r.von||""} {...spur(`zr|${r.id||i}|von`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"von"})} onChange={e=>upd(i,"von",e.target.value)}/></td>
-          <td><input className="inp cell w-zeit num" aria-label={tt("bis")} placeholder={tt("––:––")} value={r.bis||""} {...spur(`zr|${r.id||i}|bis`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"bis"})} onChange={e=>upd(i,"bis",e.target.value)}/></td>
-          <td style={{whiteSpace:"nowrap"}}>{r.typ==="tag"?DAYS_S.map((d,wd)=>(
-            <label key={wd} className="chk" style={{display:"inline-flex",marginRight:4}}>
+          <td data-lbl={tt("von")}>{r.typ==="ueberstunden"?<span className="fns">—</span>:<input className="inp cell w-zeit num" aria-label={tt("von")} placeholder={tt("––:––")} value={r.von||""} {...spur(`zr|${r.id||i}|von`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"von"})} onChange={e=>upd(i,"von",e.target.value)}/>}</td>
+          <td data-lbl={tt("bis")}>{r.typ==="ueberstunden"?<span className="fns">—</span>:<input className="inp cell w-zeit num" aria-label={tt("bis")} placeholder={tt("––:––")} value={r.bis||""} {...spur(`zr|${r.id||i}|bis`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"bis"})} onChange={e=>upd(i,"bis",e.target.value)}/>}</td>
+          <td className="zr-tage" data-lbl={tt("Tage")}>{r.typ==="tag"?DAYS_S.map((d,wd)=>(
+            <label key={wd} className="chk">
               <input type="checkbox" checked={(r.tage||[]).includes(wd)} onChange={()=>updTage(i,wd)}/>{d}</label>))
-            :<span className="fns">—</span>}</td>
+            :r.typ==="ueberstunden"?<UezSchwelle r={r} onReferenz={v=>{journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"Schwelle h/Tag"},r.referenzStunden??"8",v);upd(i,"referenzStunden",v);}}/>:<span className="fns">—</span>}</td>
           {/* 05.09.2026 · DÉCISION 3 — LA DATE D'EFFET DE LA RÈGLE.
               « Champ « gültig ab » par règle ; un mois clos garde ses valeurs. »
               Vide = depuis toujours (les règles existantes n'en reçoivent
@@ -16051,13 +16051,13 @@ function ZuschlagConfig({sd,setStammdaten}){
               vigueur À SA DATE (lib/lohn.js#regelGiltAm) : dater le passage du
               Nachtzuschlag à 30 % au 01.10 laisse septembre — déjà payé, déjà
               exporté, clos — à ses 25 %, au centime. */}
-          <td><DatumFeld className="inp cell" value={gueltigAbVon(r)} aria-label={tt("gültig ab")}
+          <td data-lbl={tt("gültig ab")}><DatumFeld className="inp cell" value={gueltigAbVon(r)} aria-label={tt("gültig ab")}
             title={tt("Leer = seit jeher. Eine Schicht wird nach der Regel bewertet, die an ihrem Tag gilt.")}
             onChange={e=>{
               journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"gültig ab"},gueltigAbVon(r),e.target.value);
               upd(i,"gueltigAb",e.target.value);}}/>
             {gueltigAbVon(r)&&!regelGiltAm(r,new Date())&&<span className="wchip amber" style={{marginLeft:6}}>{tt("noch nicht in Kraft")}</span>}</td>
-          <td className="r"><input className="inp cell lohn" type="number" step="1" value={lohnartFuerRegel(r,i)} {...spur(`zr|${r.id||i}|lohnart`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"DATEV-Lohnart"})} onChange={e=>upd(i,"lohnart",e.target.value===""?"":+e.target.value)}/>
+          <td className="r" data-lbl={tt("Lohnart")}><input className="inp cell lohn zr-lohnart" type="number" step="1" value={lohnartFuerRegel(r,i)} {...spur(`zr|${r.id||i}|lohnart`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"DATEV-Lohnart"})} onChange={e=>upd(i,"lohnart",e.target.value===""?"":+e.target.value)}/>
             {kollidiert(r,i)&&<span className="wchip amber" style={{marginLeft:6}}>{tt("Nummer doppelt vergeben")}</span>}</td>
           <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}
         </tbody></table></div>
@@ -16909,7 +16909,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         {(()=>{const mi8=mindestJeTag(maMonat.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))})),{name:selMa,sonderfaelle:sfall.karte});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
-    {seg==="regeln"&&<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)} style={ZS_FS}>{!darfZuschlaegeBearbeiten(drole)&&<div className="hint">{tt(ZS_NUR_LESEN)}</div>}<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/></fieldset>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten LESEND (Rechte-Regel ②) ; Server: 20261031099700 */}
+    {seg==="regeln"&&<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)} style={ZS_FS}>{!darfZuschlaegeBearbeiten(drole)&&<div className="hint">{tt(ZS_NUR_LESEN)}</div>}<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole}/></fieldset>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten LESEND (Rechte-Regel ②) ; Server: 20261031099700 */}
     {/* ============================================================
         29.09.2026 · Z4, CLAUSE 226 — LA MÊME DONNÉE, LA PORTE `lohn`.
         Le mois affiché commande : `wochen` porte les semaines qui le

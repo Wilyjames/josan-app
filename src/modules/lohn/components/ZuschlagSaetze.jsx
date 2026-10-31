@@ -17,7 +17,7 @@ import { heuteIso } from "../../../lib/dates.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { geschlosseneMonate } from "../../abschluss/logic.js";
 import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, saetzeUebersicht, eingabePruefen, zuschlagSatzEintragen, nochNichtInKraft, datumDe,
-  ART_UEZ, ART_VMA } from "../zuschlagSaetze.js";
+  ART_UEZ, ART_VMA, EINHEIT_PROZ, EINHEIT_EUR } from "../zuschlagSaetze.js";
 
 const komma = (x) => (x == null || Number.isNaN(x) ? "—" : String(x).replace(".", ","));
 
@@ -27,6 +27,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
   const [wahl, setWahl] = useState("");
   const [wert, setWert] = useState("");
   const [referenz, setReferenz] = useState("");
+  const [einheit, setEinheit] = useState(EINHEIT_PROZ);   // K1-LOHN-ZUSCHLAG : % vom Grundlohn oder € pro Stunde (Inhaber 30.10. 20:30Z)
   const [ab, setAb] = useState(heute);
   const [fehler, setFehler] = useState([]);
   const [geschlossenGeladen, setGeschlossen] = useState([]);
@@ -39,7 +40,8 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
   const geschlossen = geschlossenProp || geschlossenGeladen;
   const zeilen = saetzeUebersicht(sd, heute);
   const gewaehlt = zeilen.find((z) => `${z.art}|${z.name}` === wahl) || null;
-  const eingabe = gewaehlt ? { art: gewaehlt.art, name: gewaehlt.name, wert, gueltigAb: ab,
+  const mitEinheit = !!gewaehlt && gewaehlt.art !== ART_VMA;
+  const eingabe = gewaehlt ? { art: gewaehlt.art, name: gewaehlt.name, wert, gueltigAb: ab, ...(mitEinheit && einheit === EINHEIT_EUR ? { einheit: EINHEIT_EUR } : {}),
     ...(gewaehlt.art === ART_UEZ ? { referenz } : {}), ...(gewaehlt.art === ART_VMA ? { schwelle: referenz } : {}) } : { art: "" };
   const uebernehmen = async () => {
     const f = eingabePruefen(eingabe, { sd, geschlossen });
@@ -58,7 +60,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
       <div className="sec-h"><span className="sec-n">%</span>
         <span className="sec-t">{tt("ZUSCHLAGSSÄTZE AB DATUM — NACHT · SONNTAG · FEIERTAG · ÜZ · VERPFLEGUNG")}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h) ; zwei Einsätze am selben Tag werden nicht zusammengezählt (Inhaber-Entscheid : je Einsatz). Die Tagesreferenz gilt für alle, auch in Teilzeit. Kein Samstagszuschlag.")}</div>
+        <div className="hint">{tt("Jeder Zuschlag in % vom Grundlohn oder in € pro Stunde. Ein neuer Satz gilt ab seinem Datum. Abrechnungen davor bleiben unverändert ; ein geschlossener Monat wird nie geändert. ÜZ = Netto-Stunden EINES Einsatzes über der Tagesreferenz (Standard 8 h) ; zwei Einsätze am selben Tag werden nicht zusammengezählt (Inhaber-Entscheid : je Einsatz). Die Tagesreferenz gilt für alle, auch in Teilzeit. Kein Samstagszuschlag.")}</div>
         {!darf && <div className="hint" data-testid="zs-nur-lesen">{tt(ZS_NUR_LESEN)}</div>}
         {darf && <div className="kf-lt-akt no-print">
           <JosanWahl className="inp w-text" value={wahl} aria-label={tt("Art")} data-testid="zs-art"
@@ -67,10 +69,15 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
             {zeilen.filter((z) => !z.gesperrt).map((z) => <option key={`${z.art}|${z.name}`} value={`${z.art}|${z.name}`}>{z.name}</option>)}
           </JosanWahl>
           <label className="fns">{tt("Satz")}{" "}
-            <input className="inp w-menge" type="number" step={gewaehlt && gewaehlt.art === ART_VMA ? "0.01" : "0.1"} min="0" inputMode="decimal"
+            <input className="inp w-menge" type="number" step={gewaehlt && (gewaehlt.art === ART_VMA || einheit === EINHEIT_EUR) ? "0.01" : "0.1"} min="0" inputMode="decimal"
               value={wert} aria-label={tt("Satz")} data-testid="zs-wert" onChange={(e) => setWert(e.target.value)} />
-            {" "}{gewaehlt ? gewaehlt.einheit : ""}
+            {" "}{gewaehlt && !mitEinheit ? gewaehlt.einheit : ""}
           </label>
+          {mitEinheit && (
+            <JosanWahl className="inp" value={einheit} aria-label={tt("Einheit")} data-testid="zs-einheit" onChange={(e) => setEinheit(e.target.value === EINHEIT_EUR ? EINHEIT_EUR : EINHEIT_PROZ)}>
+              <option value={EINHEIT_PROZ}>{tt("% vom Grundlohn")}</option>
+              <option value={EINHEIT_EUR}>{tt("€ pro Stunde")}</option>
+            </JosanWahl>)}
           {gewaehlt && gewaehlt.art === ART_UEZ && (
             <label className="fns">{tt("Tagesreferenz")}{" "}
               <input className="inp w-menge" type="number" step="0.25" min="0" inputMode="decimal" placeholder="8"
@@ -97,7 +104,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
                 {z.art === ART_VMA ? ` · ${tt("ab")} ${komma(z.schwelle)} h` : ""}</td>
               <td data-lbl={tt("Verlauf (gültig ab)")}>{z.versionen.length ? z.versionen.map((v) => (
                 <span key={v.ab || "immer"} className={`wchip${v.aktiv ? "" : " grau"}`}>
-                  {komma(v.wert)} {z.einheit}{v.referenz != null ? ` / ${komma(v.referenz)} h` : ""} {v.ab ? `${tt("ab")} ${datumDe(v.ab)}` : tt("seit jeher")}
+                  {komma(v.wert)} {v.einheit || z.einheit}{v.referenz != null ? ` / ${komma(v.referenz)} h` : ""} {v.ab ? `${tt("ab")} ${datumDe(v.ab)}` : tt("seit jeher")}
                   {!v.aktiv ? ` (${tt("aus")})` : ""}{nochNichtInKraft(v.ab, heute) ? ` · ${tt("noch nicht in Kraft")}` : ""}</span>
               )) : <span className="fns">—</span>}</td>
             </tr>

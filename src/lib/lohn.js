@@ -147,13 +147,30 @@ export const ZUSCHLAG_DEF={regeln:[
  {id:"z-fei",name:"Feiertagszuschlag",proz:125,typ:"feiertag",von:"",bis:"",tage:[],aktiv:true,lohnart:8102},
  {id:"z-sa",name:"Samstagszuschlag",proz:20,typ:"tag",von:"",bis:"",tage:[5],aktiv:false,lohnart:8103}],
  feiertage:["2026-01-01","2026-04-03","2026-04-06","2026-05-01","2026-05-14","2026-05-25","2026-10-03","2026-12-25","2026-12-26"]};
-export const ZUSCHLAG_TYP={nacht:"Zeitfenster (Nacht)",tag:"Wochentag(e)",feiertag:"Feiertage",immer:"Immer",ueberstunden:"Überstunden (über Tagesreferenz)"};
+export const ZUSCHLAG_TYP={nacht:"Zeitfenster (Nacht)",tag:"Wochentag(e)",feiertag:"Feiertage",immer:"Immer",ueberstunden:"Überstunden (nach X h/Tag)"};   // K1-LOHN-ZUSCHLAG 30.10.2026 : « le uz c'est après 8h » — der Name sagt die Schwelle
 // 30.10.2026 · K3-ZUSCHLAG-SAETZE (Inhaber Nr. 9, #20 6521778616 / 6521783276) : « der ÜZ bezieht sich auf die Referenz
 // von 8 h Arbeit ». Une règle de type `ueberstunden` majore les heures NETTES d'un Einsatz au-delà de sa Tagesreferenz
 // (`referenzStunden`, défaut 8). Elle n'est PAS dans ZUSCHLAG_DEF : sans règle saisie par le Lohnmanager, pas de ÜZ —
 // la paie d'aujourd'hui (n°282, AZK) ne bouge pas. Versions et « gültig ab » : celles des autres règles (même nom).
 export const UEZ_TYP="ueberstunden"; export const UEZ_REFERENZ_STANDARD=8;
 export const referenzStundenVon=(r)=>{const n=Number(String((r&&r.referenzStunden)??"").replace(",","."));return Number.isFinite(n)&&n>0&&n<=24?n:UEZ_REFERENZ_STANDARD;};
+// ============================================================
+//  30.10.2026 · K1-LOHN-ZUSCHLAG — JEDER ZUSCHLAG IN % ODER IN € PRO STUNDE.
+//  Inhaber 20:30Z (#43 6532799236) : « le lohnmanager peut lui-même entrer les
+//  taux en euro de tous les zuschläge » ; QCM B1.2 : « en % et en eur/h ».
+//  Eine Regel trägt wahlweise `einheit:"eur"` und `eurProStunde` (Brutto, B1.3 a).
+//  Dann ist ihr Betrag Minuten/60 × Satz in € ; sonst wie bisher h × Grundlohn × %.
+//  Mehrere Regeln addieren sich weiter (B1.5 a). OHNE gültigen €-Satz gilt der
+//  %-Wert der Regel : keine bestehende Abrechnung ändert sich. Versionen « ab
+//  Datum » und der geschlossene Monat : wie beim % (gleicher Name = Version).
+// ============================================================
+export const ZUSCHLAG_EINHEIT={proz:"% vom Grundlohn",eur:"€ pro Stunde"}; export const EUR_PRO_STUNDE_MAX=100;
+export const eurProStundeVon=(r)=>{if(!r||r.einheit!=="eur")return null;const s=String(r.eurProStunde??"").trim().replace(",",".");if(s==="")return null;const n=Number(s);return Number.isFinite(n)&&n>=0&&n<=EUR_PRO_STUNDE_MAX?Math.round(n*100)/100:null;};
+/** Der Zuschlag in € für `h` Stunden : €/h-Regel → h × Satz ; sonst h × Grundlohn × % (ORDRE PAIE n°3 : % abgeschnitten). */
+export const zuschlagEuro=(r,h,rate)=>{const e=eurProStundeVon(r);return e!=null?h*e:h*rate*prozentSatz(r&&r.proz)/100;};
+/** Zahlt die Regel etwas ? (€-Satz > 0, sonst der abgeschnittene % > 0) */
+export const zuschlagZahlt=(r)=>{const e=eurProStundeVon(r);return e!=null?e>0:!!prozentSatz(r&&r.proz);};
+const zuschlagPosten=(r,ri,h,rate,extra)=>{const e=eurProStundeVon(r),pz=e!=null?0:prozentSatz(r.proz);return{name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:zuschlagEuro(r,h,rate),...(e!=null?{eurProStunde:e}:{}),...(extra||{})};};
 // ============================================================
 //  DEFAUT S073-3 — LE FEIERTAGSZUSCHLAG S ARRETAIT AU 31.12.2026.
 //
@@ -671,10 +688,10 @@ export function zuschlaegeFuer(sd,e,date,rate){
     // DEFAUT S073-8 — une entree `null` dans `regeln` (config abimee, import
     // ancien) faisait lever un TypeError en pleine paie. Une regle illisible
     // ne se calcule pas, et elle n emporte pas les autres avec elle.
-    if(!r||!r.aktiv||!prozentSatz(r.proz))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Wilfrid dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
+    if(!r||!r.aktiv||!zuschlagZahlt(r))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Wilfrid dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
     if(ausserKraft.has(ri))continue;
     if(r.typ===UEZ_TYP){const ueber=Math.max(0,(+e.net||0)-referenzStundenVon(r)*60);   // K3-ZUSCHLAG-SAETZE : les minutes NETTES au-delà de la Tagesreferenz, sans fenêtre horaire
-      if(ueber>0){const h=ueber/60,pz=prozentSatz(r.proz);res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:h*rate*pz/100,typ:UEZ_TYP});}
+      if(ueber>0)res.push(zuschlagPosten(r,ri,ueber/60,rate,{typ:UEZ_TYP}));   // K1-LOHN-ZUSCHLAG : € pro Stunde oder %
       continue;}
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
@@ -692,7 +709,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
       if(hit)m++;}
-    if(m>0){const h=m*ratio/60,pz=prozentSatz(r.proz);res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:h*rate*pz/100});}}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
+    if(m>0)res.push(zuschlagPosten(r,ri,m*ratio/60,rate));}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
 // ============================================================
 //  RETEST P0 · DÉFAUT n°275 — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE

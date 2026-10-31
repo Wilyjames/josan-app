@@ -30,7 +30,7 @@
 //      ne gagne aucune case.
 // ============================================================
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../lib/funktionen.js";
-import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
+import { tt } from "../../i18n.js"; import { tageOhneIstzeit } from "./components/IstzeitFehltHinweis.jsx"; import { zuschlagSatzLabel } from "./nachweis.js"; // T5 #13 : la MEME question que l'ecran (456df84a0), posee une fois — pose EN FIN DE LIGNE, ce fichier est cite par numero de ligne
 
 /** 05.09.2026 · BEFUND LNS-005 — L'ÉTIQUETTE DE LA LIGNE VMA DU PANNEAU.
  *  « Lohnkosten-VMA » quand elle est VERSÉE — le nom du gabarit, inchangé ;
@@ -232,10 +232,10 @@ export function nachweisVorlageDaten(n) {
     const versionen = x.versionen || [];
     if (versionen.length > 1) {
       for (const v of versionen)
-        lz.push({ label: `${kurz} - ${v.prozent}%`, total: v.stunden, menge: null, summe: v.summe });
+        lz.push({ label: `${kurz} - ${zuschlagSatzLabel(v)}`, total: v.stunden, menge: null, summe: v.summe });
       continue;
     }
-    lz.push({ label: `${kurz} - ${x.prozent}%`, total: x.stunden, menge: null, summe: x.summe });
+    lz.push({ label: `${kurz} - ${zuschlagSatzLabel(x)}`, total: x.stunden, menge: null, summe: x.summe });
   }
   const lohnkosten = {
     spalten: ["Funktion", "Total", "Menge", "Summe"],

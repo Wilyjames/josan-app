@@ -1,0 +1,88 @@
+// ============================================================
+//  30.10.2026 · K1-LOHN-ZUSCHLAG — DIE ZUSÄTZE DER TABELLE « ZUSCHLAG-REGELN »
+//  (legacy/App.jsx#ZuschlagConfig, Inhaber-Auftrag 20:30Z mit Foto 1, #43 6532799236).
+//
+//  · ZuschlagEinheitWahl : je Regel « % vom Grundlohn » oder « € pro Stunde »
+//    (« le lohnmanager peut lui-même entrer les taux en euro de tous les
+//    zuschläge », QCM B1.2). Rechnung : lib/lohn.js#zuschlagEuro.
+//  · UezSchwelle : die Art « Überstunden (nach X h/Tag) » trägt ihre Schwelle
+//    (Standard 8 h, je Einsatz : QCM B1.1 a « par mission », B1.4 a « 8 h pour tous »).
+//  · UezHinweis : eine ÜZ-Regel, die als Wochentag Mo–So angelegt ist, zahlt auf
+//    JEDE Stunde. Rot markiert, mit dem Knopf « In ÜZ nach 8 h umwandeln » : neue
+//    Version ab Datum, nichts gelöscht (../zuschlagSaetze.js#uezNach8hUmwandeln).
+//
+//  Eigene Datei, damit App.jsx zeilenneutral bleibt und LohnBereich.jsx
+//  (K1-B1-DELTA, K1-QCM-R1B) unberührt.
+// ============================================================
+import { useEffect, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { heuteIso } from "../../../lib/dates.js";
+import { referenzStundenVon } from "../../../lib/lohn.js";
+import { abschlussRepository } from "../../abschluss/repository.js";
+import { geschlosseneMonate } from "../../abschluss/logic.js";
+import { EINHEIT_EUR, EINHEIT_PROZ, UEZ_FALSCH, UEZ_UMWANDELN, uezFalschAngelegt, uezAbloesung, uezVorschlagAb, uezUmwandelnEintragen, datumDe } from "../zuschlagSaetze.js";
+
+/** % oder €/h — schreibt nur `einheit` ; der Satz selbst steht im Feld daneben. */
+export function ZuschlagEinheitWahl({ r, onEinheit }) {
+  const wert = r && r.einheit === EINHEIT_EUR ? EINHEIT_EUR : EINHEIT_PROZ;
+  return (
+    <JosanWahl className="inp cell" value={wert} aria-label={tt("Einheit: % vom Grundlohn oder € pro Stunde")} title={tt(wert === EINHEIT_EUR ? "€ pro Stunde" : "% vom Grundlohn")} data-testid="zr-einheit"
+      onChange={(e) => onEinheit(e.target.value === EINHEIT_EUR ? EINHEIT_EUR : EINHEIT_PROZ)}>
+      <option value={EINHEIT_PROZ}>%</option>
+      <option value={EINHEIT_EUR}>€/h</option>
+    </JosanWahl>
+  );
+}
+
+/** « nach [8] h/Tag » für die Art Überstunden. */
+export function UezSchwelle({ r, onReferenz }) {
+  return (
+    <label className="fns" data-testid="zr-uez-schwelle">{tt("nach")}{" "}
+      <input className="inp cell w-menge num" type="number" step="0.25" min="0" max="24" inputMode="decimal"
+        aria-label={tt("Schwelle in Stunden pro Tag")} placeholder="8"
+        value={r && r.referenzStunden != null && r.referenzStunden !== "" ? r.referenzStunden : referenzStundenVon(r)}
+        onChange={(e) => onReferenz(e.target.value === "" ? "" : +e.target.value)} />{" "}{tt("h/Tag")}
+    </label>
+  );
+}
+
+/** Rot markiert + Knopf, nur für eine ÜZ-Regel, die als Wochentag über alle 7 Tage angelegt ist. */
+export function UezHinweis({ sd, regeln, i, drole, setStammdaten, journal = null }) {
+  const falsch = uezFalschAngelegt(regeln, i);
+  const [offen, setOffen] = useState(false);
+  const [geschlossen, setGeschlossen] = useState([]);
+  const [ab, setAb] = useState("");
+  const [fehler, setFehler] = useState("");
+  useEffect(() => {
+    if (!falsch) return undefined;
+    let aus = false;
+    Promise.resolve(abschlussRepository.list()).then((alle) => { if (!aus) setGeschlossen(geschlosseneMonate(alle)); }).catch(() => {});
+    return () => { aus = true; };
+  }, [falsch]);
+  if (!falsch) {
+    const neu = uezAbloesung(regeln, i);   // die alte Version bleibt in der Historie — sie rechnet nur noch VOR dem Datum
+    return neu ? <div className="fns zr-uez"><span className="wchip slate">{tt("abgelöst ab")} {datumDe(neu.gueltigAb)} · {tt("ÜZ nach")} {String(referenzStundenVon(neu)).replace(".", ",")} h</span></div> : null;
+  }
+  const vorschlag = uezVorschlagAb(heuteIso(), geschlossen);
+  const umwandeln = async () => {
+    setFehler("");
+    try {
+      await uezUmwandelnEintragen({ sd, i, drole, gueltigAb: ab || vorschlag, geschlossen, schreiben: setStammdaten, journal });
+      setOffen(false);
+    } catch (e) { setFehler(String((e && e.message) || e)); }
+  };
+  return (
+    <div className="fns zr-uez" data-testid="uez-falsch">
+      <span className="wchip red" role="status">{tt(UEZ_FALSCH)}</span>{" "}
+      {!offen && <button type="button" className="btn-ghost sm" data-testid="uez-umwandeln" onClick={() => setOffen(true)}>{tt(UEZ_UMWANDELN)}</button>}
+      {offen && <span className="fns">
+        <DatumFeld className="inp cell" value={ab || vorschlag} aria-label={tt("gültig ab")} onChange={(e) => setAb(clean(e.target.value))} />{" "}
+        <button type="button" className="btn-ghost sm" data-testid="uez-umwandeln-ok" onClick={umwandeln}>{tt("Ab diesem Datum umwandeln")}</button>
+      </span>}
+      {fehler && <div className="hint err" role="alert">{tt(fehler)}</div>}
+    </div>
+  );
+}
