@@ -475,3 +475,4 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 15:30:20Z Runde: N1-BAU läuft (e148f8293), FEHLER-1u läuft (ac0671ded). Keine offenen Rufe. AGENTEN-BERICHT gepostet.
 - 15:32Z FEHLER-1u Messung F100 auf Zugbaum: 71 rot (#43 6545440306) — Info, Besitzer Deploy/R40.
 - 15:34Z N1-BAU DELTA #43 6545455889: nach-kern @ ef4d32b3c (Bank rc0 20+2 xfail, M-N1 rot, eslint 0). n2b/n3b bleiben it.fails (D8-Tür u8Domaenen.js:206 gibt entfernen nicht weiter, FEHLER 99/U1). Berichtigung: 71 rote D8 = Literale statt Lesung, kein KERN-Fehler. Montage: ohne v2d 1a65520a9, mit v2d ef4d32b3c. Wartet auf K1-Urteil (R38).
+- 15:40:32Z N1-BAU Nachtrag 6545525053: ef4d32b3c rc1 auf +e0cc7f4677 (n3, Bank). kv_zeilen behält entfernte Zeile (Deploy/U1). K4 entscheidet: faa-Fassung bauen bis 16:30Z, Post an R38/Koordinator.
