@@ -35,11 +35,13 @@ import { firmenSeaue, AZK_SEAU } from "../../statistik/firmenkosten.js";
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const zeilen = (s) => s.split("\n").length - 1;
 const EIN = { abbauBezahlt: true };
+// B-13 Folge-3 (Inhaber 31.10. ~09:05Z) : Standard jetzt EIN. Grundzustand dieser Bank : alle Schalter AUS, AUSDRÜCKLICH (der Fixture-Eintrag überschreibt) ; den neuen Standard hält b13-folge3-azk.
+const ALT_AUS = { abbauBezahlt: false, aufbauAusgezahlt: false };
 const sdMit = (azkAuszahlung, bea = "buero") => normSd({
   mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "teilzeit_80" },
     { id: "b1", name: "Bea", vertrag: "teilzeit_80", ...(bea ? { einsatzbereich: bea } : {}) }],
   loehne: { m1: { std: 15, zusaetze: { 100: 3 } }, b1: { std: 15, zusaetze: { 100: 3 } } },
-  ...(azkAuszahlung ? { azkAuszahlung } : {}),
+  azkAuszahlung: { ...ALT_AUS, ...(azkAuszahlung || {}) },
 });
 const woche = (name, montagIso) => [0, 1, 2, 3, 4].map((tag) => {
   const d = new Date(montagIso + "T00:00:00.000Z"); d.setUTCDate(d.getUTCDate() + tag);
@@ -79,7 +81,7 @@ describe("① LohnabzuegeTab : die Obergrenze trägt das AZK-Geld aus derselben 
     expect(zeige(mitCache("da"), { sd, kat: null }).brutto, "ohne Kategorien-Karte (Standard null) : kein Absturz, dieselbe Zahl").toBe(mit.brutto);
     expect(() => azkAuszahlungBauer({ sd, einsaetze: E, kategorienJeMaFuer: null, azkKorrekturen: KOR })(NOV), "darum `|| undefined`").toThrow();
   });
-  it("Kette lädt / nicht geladen → Sperre (der Abzug wartet) ; Standard AUS : keine Sperre, Brutto wie bisher", () => {
+  it("Kette lädt / nicht geladen → Sperre (der Abzug wartet) ; alle Schalter AUS : keine Sperre, Brutto wie bisher", () => {
     const sd = sdMit(EIN);
     expect(zeige(mitCache("fehler"), { sd }).sperre.art).toBe("fehler");
     expect(zeige(mitCache("laedt"), { sd }).sperre.art).toBe("laedt");
@@ -101,7 +103,7 @@ describe("① LohnabzuegeTab : die Obergrenze trägt das AZK-Geld aus derselben 
 });
 
 // ------------------------------------------------------------------
-describe("② reines Büro-Personal : kein Zahlweg → Abbau nur bewertet, nie bezahlt", () => {
+describe("② reines Büro-Personal — Folge-3 (Inhaber 31.10. ~09:05Z « l'AZK est évalué seulement pour le personnel du baustelle ») : keine AZK-Bewertung, kein Geld (vorher Folge-2 : nur bewertet)", () => {
   const OHNE = { abbauBezahlt: true, abbauOhneGuthaben: true };   // ohne Guthaben-Frage : der ganze Abbau wäre Geld
   const EB = woche("Bea", "2026-11-02");   // 40 h von 80 h Soll → 40 h Abbau
   const bea = (sd) => nachweisMonat({ monat: NOV, name: "Bea", sd, einsaetze: EB, kategorien: [], ist: {} });
@@ -114,22 +116,24 @@ describe("② reines Büro-Personal : kein Zahlweg → Abbau nur bewertet, nie b
     expect(AZK_KEIN_ZAHLWEG).toBe("bewertet, nicht ausgezahlt – kein Zahlweg");
     expect(azkAuszahlungFuer(sdMit({ aufbauAusgezahlt: true }), NOV, { abbau: 0, aufbau: 5 }, 15, null, { zahlweg: false }).aufbauNichtImKonto, "der Aufbau erzeugt kein Geld : bleibt").toBe(5);
   });
-  it("Nachweis : Bea (Büro) — bewertet, nicht in Lohnkosten-Gesamt ; dieselbe Person auf der Baustelle : bezahlt", () => {
+  it("Nachweis : Bea (Büro) — Folge-3 : nicht bewertet, nicht in Lohnkosten-Gesamt ; dieselbe Person auf der Baustelle : bezahlt", () => {
     const nb = bea(sdMit(OHNE));
-    expect(nb.azk.abbau).toBeGreaterThan(0);
-    expect(nb.azk.abbauEuro, "die Bewertung bleibt").toBe(Math.round(nb.azk.abbau * 15 * 100) / 100);
-    expect(nb.azk.auszahlung).toMatchObject({ abbauStunden: 0, betrag: 0, abbauUnbezahlt: nb.azk.abbau, grund: AZK_KEIN_ZAHLWEG, keinZahlweg: true });
+    expect(nb.azk.abbau, "das Stunden-Konto bleibt").toBeGreaterThan(0);
+    expect(nb.azk.abbauEuro, "Folge-3 : keine Bewertung mehr").toBeUndefined();
+    expect(nb.azk.aufbauEuro).toBeUndefined(); expect(nb.azk.grundlohn).toBeUndefined();
+    expect(nb.azk.auszahlung, "Folge-3 : keine AZK-Zeile").toBeUndefined();
     expect(nb.lohnkosten.azkAuszahlung).toBeUndefined();
     expect(nb.lohnkosten.gesamt, "kein Geld im Gesamt").toBe(bea(sdMit(null)).lohnkosten.gesamt);
     const nbau = bea(sdMit(OHNE, null));
     expect(nbau.lohnkosten.azkAuszahlung.betrag, "mit Zahlweg (Lohn-Monat) : bezahlt").toBe(nbau.azk.abbauEuro);
     expect(nbau.lohnkosten.gesamt).toBe(nb.lohnkosten.gesamt + nbau.azk.abbauEuro);
   });
-  it("Papier (Vorlage) : „AZK Ab“ ohne Summe, nur die Bewertung ; Standard AUS : Bea wie bisher", () => {
+  it("Papier (Vorlage) : „AZK Ab“ ohne Summe und Folge-3 ohne Bewertung ; alle Schalter AUS : Bea wie bisher", () => {
     const ab = (n) => nachweisVorlageDaten(n).lohnkosten.zeilen.find((z) => z.label === "AZK Ab");
     const nb = bea(sdMit(OHNE));
-    expect(ab(nb)).toMatchObject({ summe: null, bewertung: nb.azk.abbauEuro });
-    expect(ab(bea(sdMit(OHNE, null))).summe, "mit Zahlweg : Summe").toBe(nb.azk.abbauEuro);
+    expect(ab(nb)).toMatchObject({ summe: null, bewertung: null, menge: null });
+    const bau = bea(sdMit(OHNE, null));
+    expect(ab(bau).summe, "mit Zahlweg (Baustelle) : Summe").toBe(bau.azk.abbauEuro);
     const aus = bea(sdMit(null));
     expect(aus.azk.auszahlung).toBeUndefined();
     expect(aus.lohnkosten.azkAuszahlung).toBeUndefined();
@@ -141,7 +145,8 @@ describe("② reines Büro-Personal : kein Zahlweg → Abbau nur bewertet, nie b
     expect(N).toContain('{n.azk.auszahlung && n.azk.auszahlung.abbauUnbezahlt > 0 && <tr data-testid="nachweis-azk-abbau-grund"><td colSpan={2} className="fns">{fh(n.azk.auszahlung.abbauUnbezahlt)} {tt("h Abbau nicht bezahlt")}: {tt(n.azk.auszahlung.grund)}</td></tr>}');
     expect(N).toContain("n.lohnkosten.azkAuszahlung && n.lohnkosten.azkAuszahlung.abbauStunden > 0 &&");
     const W = lies("../nachweis.js");
-    expect(W).toContain("azkAuszahlungFuer(sd, monat, azk, grundsatz, azkGuthabenBezahlbar, { zahlweg: !istBueroName(sd, name) })");
+    expect(W).toContain("const azkBaustelle = !istBueroName(sd, name) && !ohneEigenenSoll && !(+sollStunden > 0); if (grundsatz > 0 && azkBaustelle) {");   // Folge-3
+    expect(W).toContain("const azkAus = azkBaustelle ? azkAuszahlungFuer(sd, monat, azk, grundsatz, azkGuthabenBezahlbar) : null;");
   });
 });
 
@@ -172,7 +177,7 @@ describe("③ R6-Notizen", () => {
     expect(an).toContain('data-testid="lohn-azk-vormonat-ohne-grund"');
     expect(an).toContain("3 Hand-Vormonate ohne Grund – bitte prüfen");
     expect(an).toContain("Bea · 2026-08 · Lili · 2026-09 · Bea · 2026-10 (Büro)");
-    expect(html(sdMit(null), MERK), "Standard AUS : kein Hinweis").toBe(html(sdMit(null), null));
+    expect(html(sdMit(null), MERK), "alle Schalter AUS : kein Hinweis").toBe(html(sdMit(null), null));
     expect(html(sdMit(EIN), null)).not.toContain("lohn-azk-vormonat-ohne-grund");
     expect(html(sdMit(EIN), { [azkMerkKey("m1", NOV, "baustelle")]: { azkVormonat: 4, grund: "ok" } })).not.toContain("lohn-azk-vormonat-ohne-grund");
     expect(setStammdaten).not.toHaveBeenCalled(); expect(journal).not.toHaveBeenCalled();
@@ -182,7 +187,7 @@ describe("③ R6-Notizen", () => {
     expect(imPanel(sdMit(EIN), qc)).toContain("3 Hand-Vormonate ohne Grund – bitte prüfen");
     const leer = neuQc();
     expect(imPanel(sdMit(null), leer)).toBe(html(sdMit(null), null));
-    expect(leer.getQueryCache().find({ queryKey: AZK_AUSZAHLUNG_KETTE_QK }), "Standard AUS : keine Abfrage").toBeUndefined();
+    expect(leer.getQueryCache().find({ queryKey: AZK_AUSZAHLUNG_KETTE_QK }), "alle Schalter AUS : keine Abfrage").toBeUndefined();
     const L = lies("../components/LohnBereich.jsx");
     expect(zeilen(L)).toBe(2784);
     expect(L).toContain("<AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} />");

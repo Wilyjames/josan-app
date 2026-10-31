@@ -17,9 +17,21 @@
 //  Monate zweimal bezahlt, keine Auszahlung über ein echtes positives Guthaben.
 //
 //  VIER EINSTELLUNGEN in `sd.azkAuszahlung` ; ein fehlendes Feld ist der
-//  Standard (der Standard wird nicht gespeichert). Jede Einstellung, die
-//  neues Geld erzeugt, steht im Standard auf AUS — der Lohn-Manager schaltet.
-//   · abbauBezahlt       — Standard AUS. EIN : die Stunden, die das Konto im
+//  Standard (der Standard wird nicht gespeichert). Alle stellt der
+//  Lohn-Manager.
+//  31.10.2026 · B-13 Folge-3 — INHABER-ENTSCHEID ~09:05Z (vom Koordinator
+//  wörtlich übermittelt ; Nachtrag zu K1E-17 in docs/INHABER-ENTSCHEIDE/
+//  K1-ENTSCHEIDE-2026-10-31.md, origin/docs/inhaber-entscheide) :
+//      « l'AZK est évalué seulement pour le personnel du baustelle ; les
+//        interrupteurs AZK sur ON et le paiement seulement depuis le solde
+//        payable ; […] »
+//      « azk doit etre on je t ai di que le abbau/aufbau c est par rapport au
+//        grundlohn »
+//  Darum : abbauBezahlt und aufbauAusgezahlt Standard EIN ; abbauOhneGuthaben
+//  bleibt AUS (nur aus dem bezahlbaren Guthaben). Der frühere K1-Nachtrag
+//  „Standard AUS“ ist durch den Inhaber ersetzt. Bewertet und bezahlt wird
+//  nur das BAUSTELLEN-Personal (nachweis.js, `azkBaustelle`).
+//   · abbauBezahlt       — Standard EIN. EIN : die Stunden, die das Konto im
 //                          Monat abgibt (Ist unter Soll), werden zum Grundlohn
 //                          bezahlt, HÖCHSTENS bis zum bezahlbaren Guthaben :
 //                          dem Teil des positiven Saldos, der NICHT schon als
@@ -33,9 +45,9 @@
 //                          der ganze Abbau wird bezahlt, auch ohne Guthaben —
 //                          ausdrücklich Geld für nicht gearbeitete, nicht im
 //                          Konto liegende Stunden.
-//   · aufbauAusgezahlt   — Standard AUS (Wortlaut 19.08.2026,
-//                          docs/ANFORDERUNGEN-WORTLAUT.md:600 : « les heres
-//                          supplementaire vont tjrs au compteur »). EIN : die
+//   · aufbauAusgezahlt   — Standard EIN (Inhaber 31.10. ~09:05Z, ersetzt den
+//                          Standard AUS nach dem Wortlaut 19.08.2026,
+//                          docs/ANFORDERUNGEN-WORTLAUT.md:600). EIN : die
 //                          Mehrstunden gehen NICHT ins Konto — sie sind mit dem
 //                          Einsatzlohn schon ausgezahlt. KEIN zweites Geld.
 //   · ab                 — Stichtag, Standard 01.11.2026. Ein Monat folgt den
@@ -51,9 +63,9 @@
 import { geldLinie } from "../../lib/lohn.js";
 
 export const AZK_AUSZAHLUNG_AB_STANDARD = "2026-11-01";
-export const AZK_ABBAU_BEZAHLT_STANDARD = false;
+export const AZK_ABBAU_BEZAHLT_STANDARD = true;   // B-13 Folge-3 : Inhaber 31.10. ~09:05Z « les interrupteurs AZK sur ON »
 export const AZK_ABBAU_OHNE_GUTHABEN_STANDARD = false;
-export const AZK_AUFBAU_AUSGEZAHLT_STANDARD = false;
+export const AZK_AUFBAU_AUSGEZAHLT_STANDARD = true;   // B-13 Folge-3 : ebenso ; ausgezahlt = mit dem Einsatzlohn, nie ein zweites Mal
 
 const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -110,7 +122,11 @@ export const AZK_KEIN_ZAHLWEG = "bewertet, nicht ausgezahlt – kein Zahlweg";
  *  AZK-Geld. ENTSCHIEDEN K1 (sichere Wahl) : ohne Zahlweg ist der Abbau nur
  *  BEWERTET, nie bezahlt — 0 €, nicht in Lohnkosten-Gesamt, mit dem Grund
  *  in Worten. Kein neuer Zahlweg (neue Auszahlung = Entscheid des Inhabers).
- *  Der Aufbau („nicht ins Konto“) bleibt, wie er ist : er erzeugt kein Geld. */
+ *  Der Aufbau („nicht ins Konto“) bleibt, wie er ist : er erzeugt kein Geld.
+ *  B-13 Folge-3 (Inhaber 31.10. ~09:05Z « l'AZK est évalué seulement pour le
+ *  personnel du baustelle ») : nachweis.js ruft diese Regel für Büro-Personal
+ *  und den Büro-Teil gar nicht mehr (keine Bewertung, keine Zeile) ; der
+ *  Schalter `zahlweg` bleibt für Aufrufer ohne Zahlweg erhalten. */
 export function azkAuszahlungFuer(sd, monat, azk, grundlohn, guthaben = null, { zahlweg = true } = {}) {
   if (!azk || !azkAuszahlungGilt(sd, monat)) return null;
   const e = azkAuszahlungEinstellungen(sd);
