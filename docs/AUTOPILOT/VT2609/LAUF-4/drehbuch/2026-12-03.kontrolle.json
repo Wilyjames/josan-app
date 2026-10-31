@@ -342,7 +342,7 @@
      "quelle": "src/modules/abschluss/repository.js:204",
      "kollision": {
       "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1575",
+      "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: state:monatsabschluss",
       "clefQuelle": "src/modules/abschluss/repository.js:237"
      },
@@ -687,7 +687,7 @@
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1575",
+      "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -1027,7 +1027,7 @@
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1575",
+      "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -1369,7 +1369,7 @@
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1575",
+      "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: state:lohnkonditionen",
       "clefQuelle": "src/modules/lohn/repository.js:856"
      },
@@ -1830,7 +1830,7 @@
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1575",
+      "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: {key}",
       "lacune": "aucune écriture de magasin lue dans src/modules/zeitbefund/repository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
@@ -20562,7 +20562,7 @@
      "quelle": "src/modules/abschluss/repository.js:307",
      "kollision": {
       "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1575",
+      "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: state:monatsabschluss",
       "clefQuelle": "src/modules/abschluss/repository.js:361"
      },
@@ -21305,7 +21305,7 @@
      "quelle": "src/modules/lohn/repository.js:895",
      "kollision": {
       "quelle": "src/supabase.js:386",
-      "reprise": "src/lib/storage.js:1575",
+      "reprise": "src/lib/storage.js:1576",
       "motif": "Kollision: state:lohnkonditionen",
       "clefQuelle": "src/modules/lohn/repository.js:906"
      },

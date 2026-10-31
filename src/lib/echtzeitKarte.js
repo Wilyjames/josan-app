@@ -143,14 +143,13 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
   "backup:": [["chat-unread"],["kraftstoff"]],
   "chat:": [["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["koordination"],["kraftstoff"],["material"],["notifications"],["unbestaetigt"]],
   "chat:konv:": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
-  "demo:": [["eventlog"],["fuhrpark"],["kraftstoff"],["notifications"],["verwaltung"]],
+  "demo:": [["fuhrpark"],["kraftstoff"],["notifications"],["verwaltung"]],
   "file:": [["anschlaege"],["dateien"],["datencenter"],["erfahrung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["nichtkonformitaeten"],["verwaltung"]],
   "foto:": [["anschlaege"],["dateien"],["datencenter"]],
   "ln:": [["datencenter"]],
   "lohn:": [["datencenter"]],
   "plan:praesenz:": [["ketten"],["kraftstoff"],["sonstige_antraege"]],
   "plan:week:": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["sonstige_antraege"],["unterkunft"],["verwaltung"],["zeitbefund"]],
-  "state:eventlog_": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:eventlog_archiv_tag_": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:eventlog_tag_": [["abschluss"],["akten"],["anschlaege"],["auditmappen"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["einsatzsteuerung"],["erfahrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["lohnkosten"],["material"],["nachweis"],["nichtkonformitaeten"],["notation"],["notifications"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
 };
@@ -159,8 +158,11 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
 export const ECHTZEIT_OHNE_LESER = [
   "app:uk-bedarf:geo-extern",
   "backup:excel-import:latest",
+  "chat:konv:d9-ws",
   "demo:push",
   "lohn:sammelruecknahme",
+  "state:admin_reset_audit",
+  "state:baustelle_delete_audit",
   "state:dokumentkatalog",
   "state:nachfassen",
   "state:sentinelle"
