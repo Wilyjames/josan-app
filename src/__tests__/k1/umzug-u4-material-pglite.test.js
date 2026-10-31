@@ -252,7 +252,7 @@ describe("U4 material · die Zeilen-Tür am Server (Schalter AN)", () => {
     const verweigert = (r && r.fehler && r.fehler.code === "42501") || (r && r.ok === false && r.grund === "verweigert");
     expect(verweigert, t(r)).toBe(true);
     expect((await zeile()).value).toBe(vorher.value);
-    const anon = await admin(`select has_function_privilege('anon', 'public.${TUER}(text, jsonb)', 'execute') as x`).catch(() => [{ x: "fehlt" }]);
+    const anon = await admin(`select has_function_privilege('anon', 'public.${TUER}(text, jsonb, jsonb)', 'execute') as x`).catch(() => [{ x: "fehlt" }]);
     expect(anon[0].x).toBe(false);
   }, 240000);
 });
@@ -381,5 +381,24 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
     const z = await admin("select daten from public.kv_zeilen where schluessel = $1 and teil = 'bewegungen' and eintrag_id = 'b-berta-sh2'", [KEY]);
     expect(z.length === 0 || z[0].daten === null, "die Zeile ist als entfernt gebucht").toBe(true);
     // (Parität der ganzen Domäne hier nicht : zuruecksetzen() schreibt den KV als Admin an der Tür vorbei — siehe (e))
+  }, 240000);
+
+  it("(j) MA-Konto (Teilsicht) bei EIN : die Rückgabe geht wie heute über die enge Tür, nie über kv_zeilen_setzen ; sie steht in der Prüfung", async () => {
+    await zuruecksetzen(); lsMaps.clear();
+    const B = await geraet(BERTA_U, { name: "Berta Muster", drole: "mitarbeiter" });
+    B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    await B.S.sGet(KEY, null);
+    G.protokoll.length = 0;
+    let fehler = null, neu = null;
+    try {
+      neu = await B.M.rueckgabeEinreichen({ artikelId: "art-sh2", baustelle: BS, menge: 1, maId: "ma-berta", maName: "Berta Muster",
+        fotoId: "file:u4-rueck", fotoName: "rueck.jpg", notiz: null, zustand: "einsatzbereit" });
+    } catch (e) { fehler = String(e && e.message); }
+    await ruhe();
+    expect(fehler).toBe(null);
+    expect(tuerRufe(), "das MA-Konto ruft die Zeilen-Tür nicht").toEqual([]);
+    expect(G.protokoll.some((p) => p.rpc === "material_rueckgabe_einreichen" && p.status === 200), "die enge Tür von K1-MATERIAL-FIX-2").toBe(true);
+    const r = (await server()).rueckgaben.find((x) => x.id === neu.id);
+    expect(r && r.status).toBe("pruefung");
   }, 240000);
 });

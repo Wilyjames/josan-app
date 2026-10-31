@@ -27,7 +27,7 @@
 //  hier nicht. Rechte unverändert.
 // ============================================================
 import { zeilenDomaeneAnmelden, zeileSchreiben, zeileSchreibenAn } from "../../lib/schreibZeile.js";
-import { zeilenTuerSetzen } from "../../lib/storage.js";
+import { zeilenTuerSetzen, ZEILE_BLOB } from "../../lib/storage.js";
 
 export const MATERIAL_ZEILEN_TEILE = Object.freeze([
   { teil: "inventar", pfad: "inventar", form: "liste" },
@@ -62,9 +62,22 @@ const SPEC = { domaene: "material", teile: MATERIAL_ZEILEN_TEILE };
 const RE = /^state:material$/;
 zeilenDomaeneAnmelden({ domaene: "material", re: RE, teile: MATERIAL_ZEILEN_TEILE });
 // dieselbe Tür des KERNS (kv_zeilen_setzen), nur mit dem leeren Teil wie `norm` (siehe materialBasis)
+/** KERN v2 (#43 6542276989, D9 b) : ein Konto mit Teilsicht (MA liest state:material « en part ») bleibt beim
+ *  heutigen Eigen-Weg (app_state_eigen_schreiben) — die Tür würde eine unsichtbare Einheit als entfernt lesen. */
+export const materialTeilsicht = () => {
+  try { const s = typeof window !== "undefined" && window.storage; return !!(s && typeof s.alsTeilGelesen === "function" && s.alsTeilGelesen("state:material")); }
+  catch { return true; }
+};
 zeilenTuerSetzen({
   domaene: "material",
   passt: (key) => !String(key || "").startsWith("demo:") && RE.test(String(key || "")),
-  an: () => zeileSchreibenAn("material"),
-  schreiben: (key, wert, basis) => zeileSchreiben(key, wert, materialBasis(basis), SPEC),
+  an: () => zeileSchreibenAn("material") && !materialTeilsicht(),
+  schreiben: (key, wert, basis, ent) => zeileSchreiben(key, wert, materialBasis(basis), SPEC, ent),
+  // KERN v2 (D5 e) : was offline wartet, geht als Zeilen ab der Basis von vor dem Funkloch ; ohne Basis : der heutige Weg
+  nachsenden: (key, json, eintrag) => {
+    if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
+    let wert, basis;
+    try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
+    return zeileSchreiben(key, wert, materialBasis(basis), SPEC, null);
+  },
 });
