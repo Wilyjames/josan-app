@@ -50,8 +50,10 @@ export function planImKw(weeks = [], kw) {
         const name = clean(pd && (pd.abgerechnet || pd.gemeldet));
         if (!name || !tag) continue;
         const k = `${titel.toLowerCase()}\u0000${name.toLowerCase()}`;
-        const e = je.get(k) || { baustelle: titel, name, tage: [], kastenAdr: clean(b.addr) };
+        const e = je.get(k) || { baustelle: titel, name, tage: [], kastenAdr: clean(b.addr), zeiten: {} };
         if (!e.tage.includes(tag)) e.tage.push(tag);
+        // r363.6 (Unterkunft-Bedarf) : die Schichtzeit des Tages, wie der Plan sie trägt — additiv.
+        const uhr = clean(b.days && b.days[d] && b.days[d].uhrzeit); if (uhr) e.zeiten[tag] = uhr;
         je.set(k, e);
       }
     }
