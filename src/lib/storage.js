@@ -4,7 +4,7 @@
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
 import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js";
-import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
+import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen, entfernenAnkuendigen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
 // répondu, il a compris, et il a dit NON : RLS qui refuse l'écriture à ce rôle
@@ -766,8 +766,8 @@ function seriellSchreiben(key,fn){
   return lauf;
 }
 
-export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKontoAngleichen();const kGen=kontoGen;const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
-  if(zeilenTuerZu(key)){const zt=await zeilenTuerSchreiben(key,val);if(zt!==ZEILE_BLOB)return zt;}   // K1-UMZUG-U1 KERN : bei schreib_zeile.<domaene> = ein schreibt die Tür der Domäne die Zeile, nicht den Blob (fin du fichier)
+export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKontoAngleichen();const kGen=kontoGen;if(zeilenTuerZu(key)){const zt=await zeilenTuerSchreiben(key,val,teil);if(zt!==ZEILE_BLOB)return zt;}const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // K1-UMZUG-U1 KERN v2 : la porte de la ligne AVANT la prise des retraits annoncés (Deploy-Review ⑦) — elle les prend elle-même et les rend si elle passe la main (fin du fichier)
+     // R3.3 P3 : `teil` = { dok } — la SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule (window.storage.setTeil), le reste de sSet est inchangé (MEM, file, version, miroir portent la valeur entière) · 3.5.4 (Listen-Wache) `ent` : les entrées que CETTE écriture retire, annoncées (`teil.entfernen` ou `entfernenAnkuendigen`) — elles partent par la geste app_state_setzen_mit_entfernen
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
   // qu'une vraie collision. (Avant `MEM` et avant l'horodatage : ce refus ne
@@ -1442,7 +1442,7 @@ async function ausstandSendenIntern(){
     // cas où il n'a pas pu (disque plein) ou ne sait pas qui est là (personne
     // n'est connecté). Elles restent entières et repartiront pour LEUR compte.
     if(o[key]&&o[key].konto&&o[key].konto!==konto){fremd++;continue;}
-    if(zeilenTuerZu(key)){try{if(await zeilenTuerNachsenden(key,o[key])){gesendet++;continue;}}catch(f){if(!netzFehler)netzFehler=f;continue;}}   // K1-UMZUG-U1 KERN : ce qui attend part par la porte de la ligne (fin du fichier)
+    if(zeilenTuerZu(key)){try{if(await zeilenTuerNachsenden(key,o[key])){gesendet++;continue;}}catch(f){if(f&&f.kollision){ausstandGrundSetzen(key,"kollision");zurueckgehalten++;continue;}if(!netzFehler)netzFehler=f;continue;}}   // K1-UMZUG-U1 KERN : ce qui attend part par la porte de la ligne (fin du fichier)
     // n°404 : ce qu'une session morte a refusé ne repart pas seul. Il reste
     // dans la file (rien n'est perdu), visible (`wartetAufBestaetigung`), et
     // part au premier `ausstandSenden` qui suit `ausstandBestaetigen(key)`.
@@ -2688,7 +2688,8 @@ export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;con
 //    · passt(key)  — les clés qui sont les siennes ;
 //    · an()        — son interrupteur (`read_from["schreib_zeile.<d>"]`,
 //                    backendFlag.schreibZeile), STANDARD AUS ;
-//    · schreiben(key, val, basis) — la ligne part par SA porte (RPC) ; rend
+//    · schreiben(key, val, basis, ent) — la ligne part par SA porte (RPC),
+//      `ent` = les retraits annoncés de ce geste ({ids, grund} ou null) ; rend
 //      ZEILE_BLOB quand le geste ne s'exprime pas en lignes (alors le chemin
 //      d'aujourd'hui, inchangé) ; `{ nachlesen: true }` = la clé porte
 //      d'autres lignes que les nôtres : sa version n'est plus la nôtre
@@ -2708,18 +2709,26 @@ const ZEILEN_TUEREN=[];
 export function zeilenTuerSetzen(t){if(!t||!t.domaene)return;const i=ZEILEN_TUEREN.findIndex((x)=>x.domaene===t.domaene);if(i>=0)ZEILEN_TUEREN.splice(i,1,t);else ZEILEN_TUEREN.push(t);}
 function zeilenTuerFuer(key){if(DEMO||!istTeamModus())return null;for(const t of ZEILEN_TUEREN){try{if(t.passt(key)&&t.an())return t;}catch{/* porte fermée = chemin d'aujourd'hui */}}return null;}
 function zeilenTuerZu(key){return ZEILEN_TUEREN.length>0&&!!zeilenTuerFuer(key);}
-const ZEILE_STAND=new Map();function zeileGelesen(key,json){try{if(ZEILEN_TUEREN.length&&zeilenTuerFuer(key))ZEILE_STAND.set(key,json);}catch{/* témoin */}}
-async function zeilenTuerSchreiben(key,val){
+const ZEILE_STAND=new Map(),ZEILE_NACH=new Set();function zeileGelesen(key,json){try{if(ZEILE_NACH.has(key)){ZEILE_NACH.delete(key);nachKollision.delete(key);}if(ZEILEN_TUEREN.length&&zeilenTuerFuer(key))ZEILE_STAND.set(key,json);}catch{/* témoin */}}   // v2 (D9 c) : une lecture serveur après la porte rouvre le blob (valeur ET version viennent d'être lues)
+async function zeilenTuerSchreiben(key,val,teil){
   const t=zeilenTuerFuer(key);if(!t)return ZEILE_BLOB;
-  const basis=ZEILE_STAND.has(key)?JSON.parse(ZEILE_STAND.get(key)):undefined;   // ce que CE navigateur a lu ou écrit en dernier : le geste se calcule contre lui (CAS de la ligne)
-  const r=await t.schreiben(key,val,basis);
-  if(r===ZEILE_BLOB)return r;
-  if(r===ZEILE_WARTET){MEM[key]=val;LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();ausstandMerken(key,JSON.stringify(val),"netz",versionen.get(key)||spiegelStandLesen(key));return;}   // réseau tombé : la valeur attend dans la file, le rejeu la rend à la porte (zeilenTuerNachsenden)
+  const wart=ausstandLesen()[key],wartBasis=wart&&typeof wart.zeileBasis==="string"?wart.zeileBasis:null;   // v2 (D5 e) : ce qui attend déjà part AVEC ce geste, calculé depuis la base d'avant la coupure
+  if(!wartBasis&&!ZEILE_STAND.has(key)){try{await sGet(key);}catch{/* base inconnue : le chemin d'aujourd'hui */}}   // v2 (D9 d) : clé jamais lue (restauration, remise à zéro) — la base est l'état du serveur, la valeur entière part en lignes
+  const basisJson=wartBasis!=null?wartBasis:ZEILE_STAND.has(key)?ZEILE_STAND.get(key):null;
+  const basis=basisJson!=null?JSON.parse(basisJson):undefined;   // ce que CE navigateur a lu ou écrit en dernier : le geste se calcule contre lui (CAS de la ligne)
+  const ent=listenFormen(key)?entfernenNehmen(key,teil):null;   // v2 (⑦) : les retraits annoncés partent AVEC la ligne (p_entfernen)
+  let r;try{r=await t.schreiben(key,val,basis,ent);}catch(e){if(ent)entfernenAnkuendigen(key,ent.ids,ent.grund);throw e;}
+  if(r===ZEILE_BLOB){if(ent)entfernenAnkuendigen(key,ent.ids,ent.grund);return r;}   // le chemin d'aujourd'hui les reprend tels quels
+  if(r===ZEILE_WARTET){MEM[key]=val;LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();ausstandMerken(key,JSON.stringify(val),"netz",versionen.get(key)||spiegelStandLesen(key));if(basisJson!=null){const o=ausstandLesen();if(o[key]&&typeof o[key].zeileBasis!=="string")ausstandSchreiben({...o,[key]:{...o[key],zeileBasis:basisJson}});}return;}   // v2 (D5 e) : la file garde la BASE d'avant la coupure — le rejeu envoie les lignes (alt/neu), jamais la valeur entière   // réseau tombé : la valeur attend dans la file, le rejeu la rend à la porte (zeilenTuerNachsenden)
   LETZTE_LOKALE_SCHREIBUNG[key]=Date.now();try{if(schreibBeobachter)schreibBeobachter(key);}catch{/* témoin */}
-  if(r&&r.nachlesen){MEM[key]=val;ZEILE_STAND.set(key,JSON.stringify(val));versionen.delete(key);nachKollision.add(key);}   // la version de la clé a bougé (d'autres lignes) : plus de blob sur l'ancienne version (n°428), la prochaine lecture rouvre
+  if(r&&r.nachlesen){MEM[key]=val;ZEILE_STAND.set(key,JSON.stringify(val));versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);if(wart)ausstandErledigt(key);}   // v2 (D5 e) : l'attente est partie avec ce geste   // la version de la clé a bougé (d'autres lignes) : plus de blob sur l'ancienne version (n°428), la prochaine lecture rouvre
   return r;
 }
 async function zeilenTuerNachsenden(key,eintrag){
   const t=zeilenTuerFuer(key);if(!t||typeof t.nachsenden!=="function"||!eintrag)return false;
-  await t.nachsenden(key,eintrag.json);ausstandErledigt(key,eintrag.json);return true;
+  const r=await t.nachsenden(key,eintrag.json,eintrag);
+  if(r===ZEILE_BLOB||r===false)return false;   // pas de base de ligne (attente d'avant la porte) ou porte absente : le rejeu d'aujourd'hui
+  if(r===ZEILE_WARTET)throw new TypeError("Failed to fetch");   // toujours hors ligne : l'attente reste
+  if(r&&r.nachlesen){ZEILE_STAND.set(key,eintrag.json);versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
+  ausstandErledigt(key,eintrag.json);return true;
 }

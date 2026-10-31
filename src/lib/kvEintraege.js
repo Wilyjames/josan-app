@@ -39,8 +39,10 @@ function paareListe(l) {
   const ids = new Set();
   const p = [];
   for (const e of l) {
-    if (!istObjekt(e) || typeof e.id !== "string" || !e.id || ids.has(e.id)) return null;
-    ids.add(e.id); p.push([e.id, e]);
+    // K1-UMZUG-U1 KERN v2 (D5 f) : une id NOMBRE est une id (clé = son texte, l'entrée reste telle quelle)
+    const id = istObjekt(e) && (typeof e.id === "string" || (typeof e.id === "number" && Number.isFinite(e.id))) ? String(e.id) : "";
+    if (!id || ids.has(id)) return null;
+    ids.add(id); p.push([id, e]);
   }
   return p;
 }
