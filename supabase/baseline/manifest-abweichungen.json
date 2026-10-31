@@ -2821,6 +2821,14 @@
       "koerper:kv_zeilen_eid(e jsonb, s jsonb)",
       "koerper:kv_zeilen_liste_text(p_text text, p_s jsonb, p_id text, p_neu text)",
       "spalte:kv_zeilen_domaenen.tuer"
+    ],
+    "20261031161800": [
+      "funktion:kv_zeilen_blob_nachziehen()",
+      "funktion:kv_zeilen_eintraege(p_value text, p_spec jsonb)",
+      "koerper:kv_zeilen_blob_nachziehen()",
+      "koerper:kv_zeilen_eintraege(p_value text, p_spec jsonb)",
+      "spalte:kv_zeilen.geste",
+      "trigger:app_state.trg_97_u1_kv_zeilen_blob"
     ]
   }
 }

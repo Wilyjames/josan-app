@@ -27,7 +27,7 @@
 //      gehen als `p_entfernen` mit (Listen-Wache, v2 ⑦).
 //  Schalter AUS : nichts davon läuft (storage.js prüft nur `an()`).
 // ============================================================
-import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
+import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET, DEMO, istTeamModus, zeileGeste } from "./storage.js";
 import { schreibZeile } from "../data/backendFlag.js";
 import { eintragAenderungenNachSpec, eintragAltNachSpec, basisMitGespeichert } from "./kvEintraege.js";
 
@@ -64,6 +64,7 @@ export function tuerFehlt(error) {
 }
 
 export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen = null) {
+  const geste = zeileGeste();   // v2g (C) : l'identifiant de la geste, lu AVANT tout await
   if (basis === undefined) return ZEILE_BLOB;   // nichts gelesen : keine Basis, der heutige Weg
   const d = eintragAenderungenNachSpec(spec, JSON.stringify(basis === null ? leer(spec.teile) : basis), JSON.stringify(wert));
   if (!d) return ZEILE_BLOB;
@@ -89,6 +90,7 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen
     }
     if (d.aenderungen.length > 200) return ZEILE_BLOB;
   }
+  if (geste) for (const x of d.aenderungen) if (!x.pruefen) x.geste = geste;   // v2g (C) : idempotent seulement pour la MÊME geste
   const { supabase } = await import("../supabase.js");
   let antwort;
   const args = { p_key: key, p_aenderungen: d.aenderungen };
