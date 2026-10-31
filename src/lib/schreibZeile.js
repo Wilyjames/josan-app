@@ -70,7 +70,7 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null) {
     if (tuerFehlt(error)) { console.warn("[schreibZeile] kv_zeilen_setzen fehlt — der heutige Weg", key); return ZEILE_BLOB; }
     throw Object.assign(new Error("kv_zeilen_setzen : " + (error.message || error.code)), { cause: error, code: error.code });
   }
-  if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true };
+  if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true, ...(typeof data.basis === "string" ? { basis: data.basis } : {}) };   // v2d (B5) : le texte stocké quand un déclencheur a réécrit
   if (data && data.grund === "aus") return ZEILE_BLOB;   // Server noch AUS (Schalter nur hier umgelegt) : der heutige Weg
   const k = new Error(`Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
   k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "" };

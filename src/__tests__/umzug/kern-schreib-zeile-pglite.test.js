@@ -694,4 +694,40 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     expect(basen[0]).toBe("[]");
     expect(basen[1], "die wartende Geste rechnet gegen den gespeicherten Text").toBe(JSON.stringify([{ id: "b5-1", geprueft: true }]));
   });
+
+  it("(id) v2d ③ Idempotenz + ⑤ JSON-null : dieselbe Änderung zweimal (Antwort verloren) → ok ; gelöschte Zeile über version wieder anlegbar ; Auslöser-Umschreibung → basis", async () => {
+    await frisch(KARTE_EIN);
+    const alsNutzer = (sql, p) => db.transaction(async (tx) => { await tx.query("set local role authenticated"); return (await tx.query(sql, p)).rows; });
+    const setzen = (aend) => alsNutzer("select public.kv_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify(aend)]).then((r) => r[0].r);
+    const neu = JSON.stringify({ id: "i-1", t: "eins" });
+    const r1 = await setzen([{ teil: "", id: "i-1", alt: null, neu }]);
+    const r2 = await setzen([{ teil: "", id: "i-1", alt: null, neu }]);   // die Antwort von r1 ging verloren : dieselbe Geste noch einmal
+    expect(r1).toMatchObject({ ok: true });
+    expect(r2, "schon so da → ok, keine falsche Kollision").toMatchObject({ ok: true });
+    expect((await serverWert()).filter((e) => e.id === "i-1").length, "kein Doppel").toBe(1);
+    // ⑤ : entfernen, dann über die Version der (gelöschten) Zeile neu anlegen
+    const v = (await q("select version from public.kv_zeilen where schluessel = $1 and eintrag_id = 'i-1'", [KEY]))[0].version;
+    const r3 = await setzen([{ teil: "", id: "i-1", version: v, neu: null }]);
+    expect(r3).toMatchObject({ ok: true });
+    const v2 = (await q("select version, daten from public.kv_zeilen where schluessel = $1 and eintrag_id = 'i-1'", [KEY]))[0];
+    expect(v2.daten, "gelöscht = SQL-NULL").toBeNull();
+    const r4 = await setzen([{ teil: "", id: "i-1", version: v2.version, neu: JSON.stringify({ id: "i-1", t: "wieder" }) }]);
+    console.log("[U1-KERN] (id) " + JSON.stringify({ r1, r2, r3, r4 }));
+    expect(r4, "gelöschte Zeile über version wieder anlegbar").toMatchObject({ ok: true });
+    // B5 (Server) : ein Auslöser schreibt den Wert um → die Tür meldet den gespeicherten Text
+    await q(`create or replace function public.u1_bank_umschreiben() returns trigger language plpgsql as $f$
+      begin if new.key = '${KEY}' then new.value := (select coalesce(jsonb_agg(e || '{"geprueft": true}'::jsonb), '[]'::jsonb)::text from jsonb_array_elements(new.value::jsonb) e); end if; return new; end $f$`);
+    await q("create trigger u1_bank_umschreiben before update on public.app_state for each row execute function public.u1_bank_umschreiben()");
+    try {
+      const r5 = await setzen([{ teil: "", id: "i-2", alt: null, neu: JSON.stringify({ id: "i-2" }) }]);
+      expect(r5.ok).toBe(true);
+      expect(typeof r5.basis, "basis = gespeicherter Text").toBe("string");
+      expect(JSON.parse(r5.basis).every((e) => e.geprueft === true)).toBe(true);
+      const r6 = await setzen([{ teil: "", id: "i-3", alt: null, neu: JSON.stringify({ id: "i-3", geprueft: true }) }]);
+      expect(r6.ok).toBe(true);
+    } finally {
+      await q("drop trigger if exists u1_bank_umschreiben on public.app_state");
+      await q("drop function if exists public.u1_bank_umschreiben()");
+    }
+  });
 });
