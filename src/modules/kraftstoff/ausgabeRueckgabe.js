@@ -8,12 +8,22 @@
 //
 //  WAS HIER AUSGABE UND RÜCKGABE IST (ENTSCHIEDEN, K1-AUSGABE-RUECKGABE) :
 //   · AUSGABE  = Geld/Tankkarte freigegeben oder ausgezahlt (`istGenehmigt`
-//                oder eine `transaktion`). Offen, solange der Beleg nicht
-//                zurück ist — dieselbe Regel wie der rote Kasten « Tankbeleg
-//                FEHLT » (`belegFehlt`, mit ihren Gardes : Belegverlust,
-//                Rückzahlung, fehlendes Geld schließen die Jagd).
+//                oder eine `transaktion`).
 //   · RÜCKGABE = der Tankbeleg ist zurück (`beleg`, Status ≠ « fehlt ») oder
 //                das Geld ist zurückgezahlt (`rueckzahlungStatus` « erledigt »).
+//
+//  DER STAND, EIN WORTSCHATZ FÜR BEIDE SEITEN (DELTA K1-BAU-AR2, ROT #43
+//  6542285729 ③) : die Ordnungsleiste legt EINEN Stand-Filter auf beide
+//  Spalten. Jede Zeile trägt deshalb den Stand IHRES Paars, aus demselben
+//  Wortschatz `standDerAnfrage` :
+//    offen     — noch nichts zurück (kein Beleg, kein Geld, kein Belegverlust) ;
+//    zurueck   — der Beleg ist zurück und liegt zur Prüfung (« eingereicht ») ;
+//    erledigt  — Beleg geprüft, Geld zurückgezahlt oder Belegverlust erfasst.
+//  So zeigt jede Stellung auf beiden Seiten dieselben Paare : bei « zurück »
+//  steht links die Ausgabe und rechts ihr Beleg, nie « kein Beleg ».
+//  `offen` ist NICHT `belegFehlt` : dessen Gardes (keine `transaktion`,
+//  `fehlendesGeld`, `rueckzahlungStatus` « offen ») legen nur die Mahnung
+//  still, sie sagen nicht « zurück ». Der rote Kasten bleibt `belegFehlt`.
 //  Die Zeile kommt aus `kraftstoffZeile` (navigation.js, K4-KRAFTSTOFF-NAVI) :
 //  Baustelle, Person, Kennzeichen, Betrag sind dort schon gelesen. Hier wird
 //  nichts gerechnet, was das Modul schon weiß, und nichts geschrieben.
@@ -35,6 +45,34 @@ function grundzeile(a, z) {
   };
 }
 
+/** Der Stand eines Paars Ausgabe ↔ Rückgabe : « offen » | « zurueck » | « erledigt ». */
+export function standDerAnfrage(a) {
+  if (!a) return "offen";
+  if (a.beleg && a.beleg.status !== "fehlt") return a.beleg.status === "eingereicht" ? "zurueck" : "erledigt";
+  if (a.rueckzahlungStatus === "erledigt" || a.belegVerlust) return "erledigt";
+  return "offen";
+}
+
+/** Die Stand-Knöpfe der Ordnungsleiste, derselbe Wortschatz für beide Spalten. */
+export const KRAFTSTOFF_AR_STAND = Object.freeze({ id: "status", label: "Stand", optionen: Object.freeze([
+  Object.freeze({ wert: "offen", label: "offen" }),
+  Object.freeze({ wert: "zurueck", label: "zurück · zu prüfen" }),
+  Object.freeze({ wert: "erledigt", label: "erledigt" }),
+]) });
+
+/** Die Worte des Reiters. Solange ein Stand oder eine Baustelle gewählt ist,
+ *  behauptet der Leertext keine Wochen-Tatsache : er sagt nur, dass zur Auswahl
+ *  nichts passt (ROT #43 6542285729, Auflage 1). */
+export function kraftstoffArWorte(filter = {}) {
+  const gefiltert = !!(filter && (String(filter.status || "").trim() || String(filter.baustelle || "").trim()));
+  return {
+    ausgabeUnter: "Geld oder Tankkarte freigegeben bzw. ausgezahlt, je Anfrage.",
+    rueckgabeUnter: "Tankbeleg zurück oder Geld zurückgezahlt.",
+    leerAusgabe: gefiltert ? "Keine Ausgabe passt zu dieser Auswahl." : "In dieser Woche ist nichts ausgegeben.",
+    leerRueckgabe: gefiltert ? "Keine Rückgabe passt zu dieser Auswahl." : "In dieser Woche ist kein Beleg zurückgekommen.",
+  };
+}
+
 export const BELEG_MARKE = Object.freeze({
   eingereicht: { text: "Beleg zu prüfen", ton: "blue" },
   geprueft: { text: "Beleg geprüft", ton: "green" },
@@ -53,20 +91,20 @@ export function kraftstoffAusgabeRueckgabe(anfragen, { fahrzeuge = [] } = {}) {
     const belegZurueck = !!(a.beleg && a.beleg.status !== "fehlt");
     const geldZurueck = a.rueckzahlungStatus === "erledigt";
     if (istGenehmigt(a.status) || a.transaktion) {
-      const fehlt = belegFehlt(a);
+      const fehlt = belegFehlt(a), stand = standDerAnfrage(a);
       const marke = belegZurueck ? { text: "Beleg zurück", ton: "green" }
         : geldZurueck ? { text: "Geld zurückgezahlt", ton: "green" }
         : fehlt ? { text: "Beleg fehlt", ton: "red" }
         : a.belegVerlust ? { text: "Belegverlust erfasst", ton: "gold" }
         : { text: "Beleg offen", ton: "amber" };
       ausgabe.push({ ...g, id: `a:${a.id}`, meta: [euro(betrag), kmText(z.km), a.transaktion ? "ausgezahlt" : "freigegeben"].filter(Boolean),
-        marke, offen: fehlt, status: fehlt ? "offen" : "zurueck" });
+        marke, offen: stand === "offen", status: stand });
     }
     if (belegZurueck) {
       rueckgabe.push({ ...g, id: `r:${a.id}`, datum: a.beleg.createdAt || g.datum,
         meta: [euro(a.beleg.betrag != null ? a.beleg.betrag : betrag), z.tankstelle, "Tankbeleg"].filter(Boolean),
         marke: BELEG_MARKE[a.beleg.status] || { text: "Beleg zurück", ton: "green" },
-        status: a.beleg.status === "eingereicht" ? "offen" : "erledigt", typ: "beleg" });
+        status: a.beleg.status === "eingereicht" ? "zurueck" : "erledigt", typ: "beleg" });
       if (a.beleg.status === "eingereicht") {
         maAnfragen.push({ ...g, id: `mb:${a.id}`, datum: a.beleg.createdAt || g.datum, meta: [euro(a.beleg.betrag), "Tankbeleg eingereicht"].filter(Boolean), marke: BELEG_MARKE.eingereicht });
       }

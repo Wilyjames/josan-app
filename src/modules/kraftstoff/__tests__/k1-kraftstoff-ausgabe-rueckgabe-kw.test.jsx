@@ -6,8 +6,8 @@
 //  modules comme Kraftstoff … on doit bien différencier le Ausgabe et le
 //  Rückgabe. … Et ça doit être par Baustelle. »
 //
-//   ① freigegeben/ausgezahlt = Ausgabe ; offen genau dann, wenn `belegFehlt`
-//     (dieselbe Regel wie der rote Kasten), Belegverlust schließt ;
+//   ① freigegeben/ausgezahlt = Ausgabe ; offen, solange nichts zurück ist
+//     (`standDerAnfrage`, Gardes je Fall in k1-kraftstoff-ar-stand), Belegverlust schließt ;
 //   ② Beleg zurück und Geld zurückgezahlt = Rückgabe ; « fehlt » ist keine ;
 //   ③ eine offene Anfrage und ein eingereichter Beleg stehen bei « Neue
 //     Anfragen von Mitarbeitern » ;
@@ -39,7 +39,7 @@ describe("① Ausgabe = freigegeben/ausgezahlt", () => {
   it("fünf Ausgaben ; die offene und die abgelehnte Anfrage sind keine", () => {
     expect(L.ausgabe.map(idv)).toEqual(["1", "2", "3", "4", "5"]);
   });
-  it("offen nur ohne Beleg (belegFehlt) ; Belegverlust und Rückzahlung schließen", () => {
+  it("offen nur, solange nichts zurück ist ; Belegverlust und Rückzahlung schließen", () => {
     expect(Object.fromEntries(L.ausgabe.map((e) => [idv(e), e.offen]))).toEqual({ 1: false, 2: true, 3: false, 4: false, 5: false });
     expect(L.ausgabe.find((e) => idv(e) === "2").marke.text).toBe("Beleg fehlt");
     expect(L.ausgabe.find((e) => idv(e) === "4").marke.text).toBe("Belegverlust erfasst");

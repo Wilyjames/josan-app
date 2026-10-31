@@ -27,7 +27,7 @@ import KraftstoffNavigationsListe from "./KraftstoffNavigationsListe.jsx";
 import { kraftstoffNavigation, kraftstoffZeilen } from "../navigation.js";
 // La tête commune des quatre modules (K1-NAVI) porte l'état : recherche,
 // filtres, regroupement, KW — gardés par module sur cet appareil.
-import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { kraftstoffAusgabeRueckgabe } from "../ausgabeRueckgabe.js"; // K1-AUSGABE-RUECKGABE (31.10.2026)
+import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { AusgabeRueckgabe, MaAnfragen } from "../../gemeinsam/AusgabeRueckgabe.jsx"; import { useOrdnung } from "../../gemeinsam/useOrdnung.js"; import { kraftstoffAusgabeRueckgabe, kraftstoffArWorte, KRAFTSTOFF_AR_STAND } from "../ausgabeRueckgabe.js"; // K1-AUSGABE-RUECKGABE (31.10.2026)
 // Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
 import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
@@ -156,7 +156,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           Nach Baustelle gruppiert steht die Adresse am Gruppenkopf — ohne sie
           ist „165,8 km" nicht zu beurteilen. Gelesen, nie hier geschrieben. */}
       {seg === "navigation" && <KraftstoffNavigationsListe nav={modulNav} buch={baustellenAdr}
-        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === "ar" && (ar ? <AusgabeRueckgabe nav={arNav} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Buchung", "Buchungen"]} worte={{ ausgabeUnter: "Geld oder Tankkarte freigegeben bzw. ausgezahlt, je Anfrage.", rueckgabeUnter: "Tankbeleg zurück oder Geld zurückgezahlt.", leerAusgabe: "In dieser Woche ist nichts ausgegeben.", leerRueckgabe: "In dieser Woche ist kein Beleg zurückgekommen." }} status={{ id: "status", label: "Stand", optionen: [{ wert: "offen", label: "offen" }, { wert: "zurueck", label: "zurück" }, { wert: "erledigt", label: "erledigt" }] }} /> : <div className="empty" role="status">{tt("Wird geladen …")}</div>)}
+        daten={kraftstoffNavigation({ zeilen: navZeilen, nav: modulNav })} />} {seg === "ar" && (ar ? <AusgabeRueckgabe nav={arNav} ausgabe={ar.ausgabe} rueckgabe={ar.rueckgabe} einheit={["Buchung", "Buchungen"]} worte={kraftstoffArWorte(arNav.filter)} status={KRAFTSTOFF_AR_STAND} /> : <div className="empty" role="status">{tt("Wird geladen …")}</div>)}
       {seg === "bericht" && <LeitstandBericht lt={lt} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
     </div>
   );
