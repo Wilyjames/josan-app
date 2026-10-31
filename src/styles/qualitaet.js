@@ -116,7 +116,7 @@ export const QUALITAET_CSS = `
 
 /* ============================================================
    r363.6 · K1-CSS-AUDIT-2 — DIE OFFENEN MÄNGEL O1–O6 UND DIE BEFUNDE 7/8
-   DES KOORDINATORS (Inhaber 31.10. : « Le CSS est défaillant »).
+   DES KOORDINATORS (Auftrag CSS-Qualität, Fortsetzung von K1-CSS-AUDIT).
    Jede Regel ist auf ihren Schirm begrenzt ; keine wirkt auf andere.
    Bank : scripts/r363/css-qualitaet-bank.mjs (②d, ⑨–⑭).
    ============================================================ */

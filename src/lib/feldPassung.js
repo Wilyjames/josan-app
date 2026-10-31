@@ -1,12 +1,12 @@
 // ============================================================
 //  r363.6 · 31.10.2026 — K1-CSS-AUDIT-2 : ZWEI KLEINE PASSUNGEN AM SCHIRM.
 //
-//  Ursprung : der Inhaber am 31.10. : « Le CSS est défaillant ». Die offenen
+//  Ursprung : der Auftrag CSS-Qualität (K1-CSS-AUDIT, Fortsetzung). Die offenen
 //  Mängel O1, O3 und O6 aus dem RENDU von K1-CSS-AUDIT (#43 6540145470).
 //
 //  ① useKeinAnschnitt — EIN ROLLKASTEN SCHNEIDET KEINEN KNOPF MITTEN DURCH.
-//     Rollkästen tragen eine feste Höchsthöhe (Wortlaut 442 : « il doit avoir
-//     partout un system pour scroller »). Wo diese Höhe endet, ist Zufall :
+//     Rollkästen tragen eine feste Höchsthöhe (der Rollblock in styles.js,
+//     Bank wortlaut-442-scroll-ueberall). Wo diese Höhe endet, ist Zufall :
 //     beim Band « Josan denkt mit » am Telefon lag sie 8 px tief im dritten
 //     Knopf-Paar, beim Lohn-Monat mitten in « Freigabe zurücknehmen ». Ein
 //     halber Knopf liest sich als Fehler, nicht als « weiter unten ».
