@@ -65,14 +65,14 @@
 // ============================================================
 import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst, KOLLISION_MELDUNG } from "./storage.js";
 import { logEreignis, verlaufAkteur, akteurWirdErwartet, aufAkteur } from "./verlauf.js";
-import { ansichtenVon, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, fichenServerLesbar } from "./roles.js";   // J-LOHN-BLOCK : le droit d'ÉCRIRE la paie (voir en fin de fichier)
+import { ansichtenVon, istProfil, darfDokumentRegel, darfSchreiben, schreibRechteAktuell, fichenServerLesbar } from "./roles.js";   // J-LOHN-BLOCK : le droit d'ÉCRIRE la paie (voir en fin de fichier)
 // 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
 // Ce fichier est le point de passage UNIQUE des deux clés (son en-tête le dit
 // depuis le n°370) : c'est donc ici, et nulle part ailleurs, que la lecture
 // choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
-import { backendFuer } from "../data/backendFlag.js"; import { normSd } from "./lohn.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
+import { backendFuer } from "../data/backendFlag.js"; import { normSd } from "./lohn.js"; import { hatRecht } from "./rechte.js"; import { DATEV_PNR_RECHT, LOHN_WRITE_SERVER } from "./datevPersonalnr.js"; import { liveRollen, ROLLE_ZU_DROLE, rechtOderStandard } from "./rechteSpeicher.js"; import { abgleichBeimLesen } from "../data/quellenRegister.js"; import { abgleichZaehlen, abgleichListeZaehlen, lohnAbweichungsArt, abgleichBilanz } from "../data/abgleichBilanz.js";   // 26.10.2026 · S01/S02
 import { stammdatenTeilen, lohnsaetzeTeilen,
   stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben, bueroZeilenNachziehen,
   lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
@@ -148,14 +148,14 @@ export function verschmelzen(sd, ls) {
   return out;
 }
 
-/** Ce rôle peut-il RÉGLER les taux ? La même liste que l'écran (vue
- *  « loehne » = Stundenlöhne), donc jamais une copie qui vieillit. */
+/** Ce rôle peut-il LIRE les taux ? QCM R1 (Inhaber 30.10.2026) : « lecture et saisie par des droits propres, donnés à ceux qui les ont
+ *  aujourd'hui sauf QM (⚠ retrait) ». Plus le menu « loehne » : le droit `lohn.saetze_lesen`, celui que la RLS de state:lohnsaetze juge déjà (20261027040600). */
 export function darfLohnsaetze(drole) {
-  // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une
-  // fonction, et `.includes` levait une exception dans la serrure de la paie.
-  // `ansichtenVon` ne répond que pour un VRAI profil.
-  return ansichtenVon(drole).includes("loehne");
+  // R06 (02.09.2026, agents) : seul un VRAI profil répond (`DISPO_ALLOW["constructor"]` levait dans la serrure de la paie).
+  if (!istProfil(drole)) return false;
+  return rechtOderStandard("lohn.saetze_lesen", drole, ["master", "chefin", "lohn"]);   // repli sans table lue : les porteurs d'aujourd'hui, sans QM
 }
+/** QCM R1 : SAISIR les taux = le droit propre `lohn.saetze_pflegen` (20261031137000), en plus de les lire. */ export const darfLohnsaetzePflegen = (drole) => darfLohnsaetze(drole) && hatRecht("lohn.saetze_pflegen", drole);
 
 // Ce que CETTE page a lu en dernier pour la clé de paie. Sert à re-fusionner
 // quand c'est `app:stammdaten` qui bouge (temps réel) sans que les taux aient
@@ -796,7 +796,7 @@ async function tabellenSpiegel(sd, drole) {
 /** Ce profil peut-il ÉCRIRE la clef de paie ? Voir la paie (garde-fou ①) ET
  *  écrire le domaine « lohn » de la matrice vivante. */
 function lohnSchreibrecht(drole) {
-  return darfLohnsaetze(drole) && darfSchreiben("lohn", drole, schreibRechteAktuell());
+  return darfLohnsaetzePflegen(drole) && darfSchreiben("lohn", drole, schreibRechteAktuell());   // QCM R1 : le droit propre ; la porte serveur (schreibmatrix state:lohnsaetze → lohn) reste en plus
 }
 
 /** La phrase du refus — une seule, pour la porte comme pour le toast. */
@@ -844,7 +844,7 @@ function stabil(v) {
 function lohnSchluesselWeg(sd, drole) {
   // Garde-fou ① — inchangé, et la MÊME question que l'encart Stundenlöhne des
   // Stammdaten (S08) : qui ne voit pas la paie ne la touche pas.
-  if (darfLohnsaetze(drole)) {
+  if (darfLohnsaetze(drole) || ansichtenVon(drole).includes("loehne")) {   // QCM R1 : qui VOIT le menu sans lire les taux (QM) reçoit toujours le refus nommé
     if (lohnSchreibrecht(drole)) return true;
     if (lohnTeilGeaendert(sd)) {
       const e = new Error(LOHN_NUR_LESEN_TEXT);

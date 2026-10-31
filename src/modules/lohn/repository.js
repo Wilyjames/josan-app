@@ -57,7 +57,7 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // par jour : `maPlanbarFuerEinsaetze` est cette règle, et elle vit chez la
 // Verwaltung comme tout le reste du dossier.
 import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
-import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze } from "../../lib/lohnsaetze.js";
+import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze, darfLohnsaetzePflegen } from "../../lib/lohnsaetze.js";
 // 30.09.2026 · MISSION E2 (Wortlaut 219) — la règle du taux daté vit dans son
 // module PUR : la porte la DEMANDE, elle ne la recopie pas (même geste que
 // `maPlanbar` pour les documents et `offeneFaelleLesen` pour la Klärung).
@@ -712,7 +712,7 @@ const _lohnRepositoryRoh = {
   //  s'endort quand personne ne lui passe le fichier n'est pas une porte.
   // ============================================================
   async vmaRegelSetzen({ regel, akteur, drole = null, schreiben = null } = {}) {
-    if (!darfLohnsaetze(drole)) throw new Error(vmaRechtText());
+    if (!darfLohnsaetzePflegen(drole)) throw new Error(vmaRechtText());
     const ls = (await sGet(LOHNSAETZE_KEY, null)) || {};
     const neu = normVmaRegel({ ...(ls.vma || {}), ...(regel || {}) });
     // 18.10.2026 · train 4 (famille Q20, reconnue avant le verrou — n°465) —
@@ -814,7 +814,7 @@ const _lohnRepositoryRoh = {
   },
 
   async konditionenSetzen({ kondition, akteur, drole = null, buero = false } = {}) {
-    if (!darfLohnsaetze(drole)) throw new Error(konditionRechtText());
+    if (!darfLohnsaetzePflegen(drole)) throw new Error(konditionRechtText());
     // ① le refus dit POURQUOI, et il le dit avec les mots de l'écran : une
     //    seule autorité (`konditionFehler`) pour le title du bouton et pour
     //    ce throw — les deux ne peuvent plus se contredire.
@@ -887,7 +887,7 @@ const _lohnRepositoryRoh = {
    *  reste au magasin, marquée, avec son motif et son auteur, et cesse de
    *  payer. On n'efface pas une ligne d'argent (doctrine n°430). */
   async konditionenZuruecknehmen({ id, grund, akteur, drole = null } = {}) {
-    if (!darfLohnsaetze(drole)) throw new Error(konditionRechtText());
+    if (!darfLohnsaetzePflegen(drole)) throw new Error(konditionRechtText());
     if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
     const alle = await _lohnRepositoryRoh.konditionen();
     const alt = alle.find((k) => k && clean(k.id) === clean(id)) || null;

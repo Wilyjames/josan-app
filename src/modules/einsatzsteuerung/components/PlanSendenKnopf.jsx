@@ -22,14 +22,20 @@ import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx";
 import { planAnAlleSenden, planSendenLage } from "../planSenden.js";
-import { hatRecht } from "../../../lib/rechte.js";
+import { darfSchreiben } from "../../../lib/roles.js";
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
-  setMsgs, setWaState, waState, telefon = false }) {
+  setMsgs, setWaState, waState, telefon = false, schreibtPlan = false }) {
   // 27.10.2026 R3.3 (Koordinator-Entscheid, kein neues Recht) : role_permissions
   // entscheidet — `schreiben.plan`, dessen Halter gemessen genau master, chefin
   // und einsatzleiter sind (r33-schreiben-plan-halter-pglite). Vorher eine feste Liste.
-  const darf = !!drole && hatRecht("schreiben.plan", drole);
+  // 30.10.2026 · QCM C11 (Inhaber-Entscheid) : « Une seule source pour écrire et envoyer le
+  // plan — Oui ; d'ici là un message « droit d'envoi manquant » ». EINE Quelle : dieselbe Frage
+  // wie das Schreiben der Einsatztabelle (App.jsx `nurLesen` = !darfSchreiben("plan", …), roles.js
+  // SCHREIB_BEREICHE.plan) — role_permissions `schreiben.plan` zuerst, sonst die Surcharge der
+  // Stammdaten, sonst der Standard. Vorher fragte die Zeile `hatRecht("schreiben.plan")` ohne
+  // Surcharge : wer schreiben durfte, sah die Zeile manchmal ohne ein Wort verschwinden.
+  const darf = !!drole && darfSchreiben("plan", drole, (data && data.stammdaten && data.stammdaten.schreibrechte) || null);
   const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten }),
     [week, waState, data]);
   //  URGENCE KW44, second temps (ordre de Wilfrid, 24.10 au soir) : la garde
@@ -38,6 +44,17 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  hommes ne recevront rien. Elle lit donc `alle` : il y a des eingeplante,
   //  donc il y a quelque chose à dire. Le compteur et l'envoi restent sur
   //  `mitFiche` : rien ne part vers un homme sans dossier.
+  //  QCM C11 : « d'ici là un message « droit d'envoi manquant » ». Hat der Host die Zeile
+  //  montiert, WEIL das Profil den Plan schreibt (`schreibtPlan`, App.jsx `!nurLesen`), und
+  //  sagt die Frage hier trotzdem nein, schweigt die Zeile nicht : sie NENNT das fehlende Recht.
+  //  Mit der einen Quelle oben tritt das nicht mehr ein — der Satz bleibt als Sicherung.
+  if (!darf && schreibtPlan && week && lage.alle.length) return (
+    <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={null}>
+      <div className="geld-banner no-print reihe" data-testid="plan-senden-recht-fehlt">
+        <b>📨 {tt("Plan senden")}</b>
+        <span className="wchip amber">⚠ {tt("Senderecht fehlt")} — {tt("Plan senden darf, wer die Einsatztabelle schreiben darf.")}</span>
+      </div>
+    </DispoFalte>);
   if (!darf || !week || !lage.alle.length) return null;
   //  Le compteur dit les DEUX dettes : jamais reçu, et reçu AVANT une
   //  modification (le rappel d'assistance du 24.10). La seconde se montre

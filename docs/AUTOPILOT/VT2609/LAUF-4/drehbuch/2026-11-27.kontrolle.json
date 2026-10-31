@@ -5365,8 +5365,8 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
-    "quelle": "src/lib/baustelleCascade.js:104"
+    "motif": "Zum vollständigen Löschen einer Baustelle fehlt das Recht „Baustelle überall löschen“.",
+    "quelle": "src/lib/baustelleCascade.js:107"
    },
    "lesen": [
     {
@@ -5387,8 +5387,8 @@
      "zeile": "src/lib/baustelleCascade.js:2453",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
-     "quelle": "src/lib/baustelleCascade.js:104",
+     "motif": "Zum vollständigen Löschen einer Baustelle fehlt das Recht „Baustelle überall löschen“.",
+     "quelle": "src/lib/baustelleCascade.js:107",
      "sieht": false,
      "garde": "eigen"
     }
@@ -14251,8 +14251,8 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
-    "quelle": "src/lib/baustelleCascade.js:104"
+    "motif": "Zum vollständigen Löschen einer Baustelle fehlt das Recht „Baustelle überall löschen“.",
+    "quelle": "src/lib/baustelleCascade.js:107"
    },
    "lesen": [
     {
@@ -14273,8 +14273,8 @@
      "zeile": "src/lib/baustelleCascade.js:2453",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
-     "quelle": "src/lib/baustelleCascade.js:104",
+     "motif": "Zum vollständigen Löschen einer Baustelle fehlt das Recht „Baustelle überall löschen“.",
+     "quelle": "src/lib/baustelleCascade.js:107",
      "halter": "master",
      "garde": "eigen"
     }
