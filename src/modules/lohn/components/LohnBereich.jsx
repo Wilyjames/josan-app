@@ -890,7 +890,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  qui part en silence est la faute que le n°231 a corrigée dans l'autre
   //  sens. On NOMME le compte avant, et on laisse trancher.
   // ============================================================
-  const datev = async () => {
+  const datev = async () => { if (azkAbbauBezahlt && (azkKetteQ.isLoading || azkEinstQ.isLoading)) { toast && toast(tt("AZK-Kette wird geladen — DATEV-Export gleich noch einmal starten.")); return; }   // B-13 A5 (R6) : die Zeile 1007 braucht die geladene AZK-Kette ; vorher kein Export
    try {
     const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(auswahl.rows.map((A) => A.name), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast });   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei
     if (auswahl.ohneFreigabe.length) {

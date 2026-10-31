@@ -26,7 +26,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const KASTEN = { width: 19, height: 19, accentColor: C.prim, cursor: "pointer", flex: "0 0 auto", marginTop: 1 };
 const SCHALTER = [
   { feld: "abbauBezahlt", testid: "lohn-azk-abbau-bezahlt", titel: "AZK-Abbau wird bezahlt",
-    text: "Arbeitet jemand im Monat weniger als sein Soll, werden die fehlenden Stunden zum Grundlohn bezahlt (Lohnart 1007) — aber nur aus Guthaben, das noch nicht als Lohn bezahlt ist: Startsaldo und Korrekturen des Lohn-Managers. Mehrstunden aus Einsätzen sind mit dem Einsatzlohn schon bezahlt und werden nie ein zweites Mal bezahlt. Das Konto sinkt wie bisher." },
+    text: "Arbeitet jemand im Monat weniger als sein Soll, werden die fehlenden Stunden zum Grundlohn bezahlt (Lohnart 1007) — aber nur aus Guthaben, das noch nicht als Lohn bezahlt ist: Startsaldo, von Hand gesetzter Vormonat und Korrekturen des Lohn-Managers (netto, Plus und Minus gegeneinander). Mehrstunden aus Einsätzen sind mit dem Einsatzlohn schon bezahlt und werden nie ein zweites Mal bezahlt. Das Konto sinkt wie bisher." },
   { feld: "abbauOhneGuthaben", testid: "lohn-azk-abbau-ohne-guthaben", titel: "AZK-Abbau auch ohne Guthaben bezahlen",
     text: "Nur zusammen mit dem Schalter darüber: bezahlt den ganzen Abbau, auch wenn kein bezahlbares Guthaben da ist — also Geld für Stunden, die nicht gearbeitet wurden und nicht im Konto liegen. Das Konto geht ins Minus." },
   { feld: "aufbauAusgezahlt", testid: "lohn-azk-aufbau-ausgezahlt", titel: "AZK-Aufbau wird ausgezahlt",

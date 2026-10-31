@@ -123,9 +123,9 @@ export function azkAuszahlungFuer(sd, monat, azk, grundlohn, guthaben = null) {
 
 /** Das bezahlbare Guthaben VOR dem Abbau des Monats `monat`, aus dem
  *  AZK-Journal (nachweis.js#azkJournalFuer, chronologisch, bis `monat`).
- *  Bezahlbar ist nur, was nicht als Einsatzlohn bezahlt wurde : positive
+ *  Bezahlbar ist nur, was nicht als Einsatzlohn bezahlt wurde : das NETTO der
  *  Bewegungen „startsaldo“, „korrektur“ (Vormonat von Hand) und
- *  „korrektur-zeile“. Ein bezahlter Abbau verbraucht es ; am Monatsende ist es
+ *  „korrektur-zeile“ (Plus und Minus gegeneinander, über alle Monate). Ein bezahlter Abbau verbraucht es ; am Monatsende ist es
  *  nie größer als der positive Saldo. Aufbau (aus Einsätzen) erhöht es nie. */
 const HAND = new Set(["startsaldo", "korrektur", "korrektur-zeile"]);
 export function azkGuthabenAusJournal(journal, monat, sd) {
@@ -144,11 +144,11 @@ export function azkGuthabenAusJournal(journal, monat, sd) {
       if (!HAND.has(b.art)) continue;
       const d = R2((+b.danach || 0) - (+b.davor || 0));
       saldoVor = R2(saldoVor + d);
-      if (d > 0) guthaben = R2(guthaben + d);
+      guthaben = R2(guthaben + d);   // B3 (R6 #43 6540488282) : NETTO — eine Minus-Korrektur hebt eine Plus-Korrektur auf, auch über Monate
     }
     if (m === monat) return R2(Math.max(0, Math.min(guthaben, saldoVor)));
     const abbau = bew.filter((b) => b.art === "abbau").reduce((s, b) => s + (+b.stunden || 0), 0);
-    guthaben = R2(Math.max(0, guthaben - azkAbbauBezahltStunden(sd, m, { abbau, saldoVor, guthaben })));
+    guthaben = R2(guthaben - azkAbbauBezahltStunden(sd, m, { abbau, saldoVor, guthaben }));
     if (bew.length) saldo = R2(+bew[bew.length - 1].danach || 0);
     guthaben = R2(Math.min(guthaben, Math.max(0, saldo)));
   }

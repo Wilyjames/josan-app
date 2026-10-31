@@ -207,6 +207,30 @@ describe("B-13 ③ die Kette : bezahlbar ist nur, was nicht schon Einsatzlohn wa
     expect(jan.azk.auszahlung.abbauStunden, "nur der Rest : 2 h — das Aufbau-Guthaben bleibt unbezahlt").toBe(2);
     expect(azkAuszahlungJeMa({ monat: "2027-01", sd, einsaetze: E, azkKorrekturen: kor }).get("lili")).toEqual({ abbauStunden: 2, abbauEuro: 30, betrag: 30 });
   });
+  // B3 (K1-PRÜFER-R6 #43 6540488282) : ein Korrektur-Paar mit Summe 0 darf kein Geld erzeugen —
+  // das Guthaben rechnet NETTO. Im Konto liegen nur die 40 h Aufbau aus November (schon bezahlt).
+  const paar = (kor) => {
+    const sd = sdMit(EIN); const E = [...NOV120, ...DEZ40];
+    const dez = kette(sd, E, DEZ, kor);
+    const karte = azkAuszahlungJeMa({ monat: DEZ, sd, einsaetze: E, azkKorrekturen: kor });
+    const res = berechneLohnMonat({ einsaetze: E, sd, konfig: {}, monat: DEZ, azkAuszahlungJeMa: karte });
+    return { dez, karte, datev: datevZeilen(res, sd).filter((x) => x.lohnart === AZK_ABBAU_LOHNART) };
+  };
+  const k = (id, monat, stunden) => ({ id, maId: "m1", monat, stunden, grund: "Gegenzeile", akteur: "Lohn" });
+  for (const [fall, kor] of [
+    ["S1 · Dezember +10 und −10", [k("a", DEZ, 10), k("b", DEZ, -10)]],
+    ["S1b · Dezember −10 und +10", [k("a", DEZ, -10), k("b", DEZ, 10)]],
+    ["S2 · November −10, Dezember +10", [k("a", NOV, -10), k("b", DEZ, 10)]],
+  ]) {
+    it(`${fall} : Summe 0 → 0 € in Nachweis, Lohn-Monat und DATEV`, () => {
+      const { dez, karte, datev } = paar(kor);
+      expect(dez.azk.abbau).toBe(40);
+      expect(dez.azk.auszahlung.abbauStunden, "kein Geld aus einem Nullsummen-Paar").toBe(0);
+      expect(dez.lohnkosten.azkAuszahlung).toBeUndefined();
+      expect(karte.size).toBe(0);
+      expect(datev).toEqual([]);
+    });
+  }
   it("das Guthaben aus dem Journal : Aufbau erhöht es nie, eine Korrektur einmal", () => {
     const sd = sdMit(EIN); const E = [...NOV120, ...DEZ40];
     const j = azkJournalFuer({ name: "Lili", sd, einsaetze: E, maId: "m1", bisMonat: DEZ });
@@ -262,6 +286,7 @@ describe("B-13 ⑥ das Lohn-Panel (Konditionen › Absenzen & Lohn)", () => {
     expect(felder).toContain("nie ein zweites Mal bezahlt");
     expect(felder).toContain("Es gibt kein zusätzliches Geld");
     expect(felder).toContain("accentColor: C.prim");
+    expect(felder, "der Hand-Vormonat ist als Geldquelle genannt (R6 A4)").toContain("von Hand gesetzter Vormonat");
   });
   it("die Felder stehen nach dem Urlaubsentgelt, vor « Automatischer Lohn »", () => {
     const urlaub = src.indexOf('data-anker="lohn-urlaubsentgelt"');
@@ -269,6 +294,9 @@ describe("B-13 ⑥ das Lohn-Panel (Konditionen › Absenzen & Lohn)", () => {
     expect(urlaub).toBeGreaterThan(0);
     expect(block).toBeGreaterThan(urlaub);
     expect(src.indexOf("AUTOMATISCHER LOHN — REGELN")).toBeGreaterThan(block);
+  });
+  it("DATEV erst, wenn die AZK-Kette geladen ist (R6 A5)", () => {
+    expect(src).toMatch(/const datev = async \(\) => \{ if \(azkAbbauBezahlt && \(azkKetteQ\.isLoading \|\| azkEinstQ\.isLoading\)\) \{ toast && toast\(tt\("AZK-Kette wird geladen/);
   });
   it("ein Schalter schreibt Stammdaten und Verlauf ; der Standard wird nicht gespeichert", () => {
     const geschrieben = []; const spur = [];
