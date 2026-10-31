@@ -30,6 +30,7 @@ import {
   ALTER_SPEICHER, NEUE_SPEICHER_WERTE,
 } from "../neuerSpeicher.js";
 import { demoNeuerSpeicherPruefen, globalDemoAktivieren, globalDemoStatus, _demoSpeicherWacheFuerBank } from "../global.js";
+import { parameterNamen } from "../../../../scripts/v10/lauf4/banc/aufrufer.mjs";
 
 const MASTER = "Wilfrid";
 
@@ -201,9 +202,28 @@ describe("④ Die globale Demo geht nicht an, solange ein Modul den neuen Speich
   //  `undefined`, `nurMaster` wirft, und die Sperre hier wird nie erreicht.
   //  Wer der Tür wieder einen Parameter anhängt, macht `m4-rejeu` rot — diese
   //  Zeile sagt es ihm vorher, in der Datei, in der er arbeitet.
+  //  AUFLAGE (31.10.2026) — DIE KLAUSEL LIEST DIE PARAMETERLISTE, NICHT
+  //  `Function.length` UND KEIN MUSTER AUF DEN ROHTEXT. Zwei Gründe, beide
+  //  gemessen:
+  //   ① `length` ZÄHLT NUR BIS ZUM ERSTEN PARAMETER MIT VORGABE. Für
+  //     `(akteur, rolle, speicherWache = {})` gibt es ebenfalls 2, also genau
+  //     für den Zusatz, der den Rejeu umlegt. Die Zeile allein hätte den Fall
+  //     durchgelassen; gefangen hat ihn bisher nur das Muster darunter.
+  //   ② Das Muster fing ihn, war aber an die SCHREIBWEISE gebunden: ein
+  //     Zeilenumbruch zwischen den zwei Parametern — der an der Tür nichts
+  //     ändert — machte es rot und sagte dabei „die Tür nimmt drei
+  //     Parameter". Ein Wächter, der beim Umformatieren falsch anklagt,
+  //     wird abgeschaltet, und dann hütet er nichts mehr.
+  //  `parameterNamen` ist DER LESER DES SPIELERS SELBST (banc/aufrufer.mjs):
+  //  dieselbe Liste, die `argumenteNachSignatur` zu füllen versucht. Bank und
+  //  Aufrufer können so nicht auseinanderlaufen — und die Klausel prüft die
+  //  NAMEN, was strenger ist als jede Zählung.
   it("die Tür nimmt zwei stellungsgebundene Parameter, nicht drei", () => {
-    expect(globalDemoAktivieren.length).toBe(2);
-    expect(/^\s*async function globalDemoAktivieren\(akteur,\s*rolle\)/
-      .test(globalDemoAktivieren.toString())).toBe(true);
+    expect(parameterNamen(globalDemoAktivieren)).toEqual(["akteur", "rolle"]);
+    // Und der Beleg, warum nicht `length`: sie sieht einen dritten Parameter
+    // mit Vorgabe NICHT. Steht hier als Zeuge, damit niemand zurückbaut.
+    function zeuge(akteur, rolle, speicherWache = {}) { return [akteur, rolle, speicherWache]; }
+    expect(zeuge.length).toBe(2);
+    expect(parameterNamen(zeuge)).toEqual(["akteur", "rolle", "speicherWache"]);
   });
 });
