@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **15:15Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **15:19Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -48,6 +48,8 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 **N1 zu FEHLER 89 — Bereitschaft K4** (#43 6544065174): Deploy (Los D8) hat Vorrang. Eröffnet FEHLER-1 N1 als Fall (angekündigt bis 14:00Z, #43 6544010272) und hat Deploy nicht zugesagt, übernimmt K4 den Besitz und startet die Bausitzung aus `prompts/n1-bau-prompt.txt`. Dort `<FALL-ID>` durch die Kommentar-id des Fall-Posts ersetzen. Die Sitzung startet erst **nach** dem Fall-Post.
 
 **Neu (FEHLER-1t, #43 6544700328):** 96 D8-Regression (Deploy, Delta bis 15:00Z) · 97 gate-sweep « hors banc » (U1, Delta in `ae7d02977`, Prüfer R37) · 98 `kontrollen.mjs` unter nacktem node (GRÜN R36, Montage fehlt).
+
+**NEU 15:16Z — FEHLER 100 OFFEN** (FEHLER-1u, #43 6545259748): Merge `6ac0078c4` + `ae7d02977` (KERN v2d) macht die **bestehenden** D8-Bänke rot (`u8-zeilen-pglite` 51 rot, `u8-write-skew-pglite` rot), auch **ohne** die FEHLER-95-Bank (K4-N1-BAU #43 6545238326). Besitzer nach Ursache: Deploy (D8-Bänke) / K1-UMZUG-U1 (KERN). K4 verfolgt nur. Zugkopf r363.6 jetzt **`9c0bf61d7`** (Register nach FEHLER 96). `fix/fehler89-n1-nach-kern` steht noch auf dem Mess-Merge `ad1043ff0`; der Bau nach Koordinator-Regel (Gesten aus `S.sGet`) läuft, Frist 16:30Z.
 
 **MONTAGE-VORBEHALT K4 (#43 6545050444):** `ae7d02977` (KERN v2d, GRÜN R37, trägt die FEHLER 90, 92, 97 und 99) nicht in den Zug, bevor geklärt ist, warum die FEHLER-95-Bank auf dem Merge mit `ae7d02977` 21/22 rot wird (#43 6544964624). D8 ist schon im Kopf `6ac0078c4`. Entscheidender Lauf: die **bestehende** Bank `u8-zeilen-pglite` auf dem Merge-Baum `6ac0078c4` + `ae7d02977` (FEHLER-1t, #43 6545072455). **ERGEBNIS 15:03Z (#43 6545110510): ROT, nicht die Bühne.** Auf dem Merge mit `ae7d02977` werden die **bestehenden** D8-Bänke rot (`u8-zeilen` 51 rot, `u8-write-skew` 20 rot; ohne v2d grün): Die Tür wird nicht mehr benutzt. **Koordinator:** kein KERN-Fehler. Die Tür nimmt als Basis nur einen gelesenen Wert, die Bänke übergeben Literale (v2c ⑤ / D7). Für FEHLER 95 baut K4-N1-BAU die Variante `nach-kern`. Ob die bestehenden D8-Bänke (`u8-zeilen`, `u8-write-skew`) für r363.7 angepasst werden müssen, liegt bei FEHLER-1u, Deploy und U1. Saubere Nachmessung `f13645462` + `ae7d02977` folgt.
 

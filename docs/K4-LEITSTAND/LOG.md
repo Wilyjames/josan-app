@@ -468,3 +468,4 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 15:07Z FEHLER-1t Übergabe #43 6545109885 (99 ok) → archiviert. FEHLER-1u gestartet session_01UVC4StGicMcBR7oNJwfNk6 (Prompt prompts/fehler1u-prompt.txt). K4-N1-BAU: Prüfer R38 (Frist 15:45Z), Verweis FEHLER 99 nach Urteil nachtragen.
 - 15:08Z F95: R38 GRÜN 1a65520a9 nur ohne KERN v2d (#43 6545128442). Koordinator (#43 6545138437): r363.7 nur nach-kern-Variante (Gesten aus S.sGet, it.fails→it, rc 0 auf KERN-Baum, M-N1 rot), Frist 16:30Z, sonst baut K1. K4-N1-BAU beauftragt (now).
 - 15:15Z K4-N1-BAU Nachtrag #43 6545238326: f13645462+ae7d02977 rot auch ohne N1-Bank → bestehende D8-Bänke brechen mit KERN v2d (Fall bei FEHLER-1u/Deploy/U1). Inhaber: GitHub-Sicherung jetzt.
+- 15:19Z FEHLER 100 OFFEN (FEHLER-1u #43 6545259748). Zug r363.6 = 9c0bf61d7. nach-kern noch ad1043ff0 (Mess-Merge). Sicherungs-Weisung an N1-BAU + FEHLER-1u gesendet.
