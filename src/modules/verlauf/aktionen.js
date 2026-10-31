@@ -1164,6 +1164,7 @@ export const AKTION_LABEL = {
   unterkunft_el_marke_entfernt: "Unterkunft-EL-Marke entfernt",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
   papierkorb_wiederhergestellt: "Aus dem Papierkorb wiederhergestellt",
+  papierkorb_endgueltig_geloescht: "Aus dem Papierkorb endgültig gelöscht",   // QCM K12.8b (Inhaber 30.10.2026) : der ausdrückliche Griff des Administrators
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",
   buero_bearbeitet: "Büro-Eintrag bearbeitet",

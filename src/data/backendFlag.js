@@ -293,3 +293,17 @@ export function _readFromFuerBank(neu) { geladen = true; konfigSetzen(neu || nul
 export function verlaufKvAus() {
   return modusFuer("verlauf") === "dual" && !!konfig && konfig["verlauf:kv"] === "aus";
 }
+
+/** QCM F9 (30.10.2026) — DIE GELADENE KARTE, OHNE ABFRAGE.
+ *  `leseReadFrom()` fragt den Server und ist damit die Wahrheit; diese
+ *  Lesung hier gibt die Karte, die dieser Browser schon hat (dieselbe, die
+ *  `modusFuer`/`dateienModus` benutzen — Auffrischung alle fünf Minuten).
+ *  Sie dient der Sperre der globalen Demo als RÜCKFALL: scheitert die
+ *  Abfrage (kein Netz), bleibt die geladene Karte das Beste, was belegt
+ *  ist. Ein leeres Objekt heißt « nichts umgestellt », wie überall sonst.
+ *  Neuer Code steht am ENDE: diese Datei wird nach Zeilennummer zitiert
+ *  (siehe die Notiz bei `dateienModus`). */
+export function readFromKarte() {
+  ladeKonfig();
+  return konfig && typeof konfig === "object" ? { ...konfig } : {};
+}

@@ -8,6 +8,27 @@
     "constraint:profiles.profiles_role_check": "CHECK role in (disposition, mitarbeiter) non rattrapé : db-test et ~30 bancs src/__tests__ posent role='dispo'. Suivi : corriger les jeux d'essai, puis rattraper."
   },
   "ausstehend": {
+    "20261031123500": [
+      "constraint:papierkorb_verfallen.papierkorb_verfallen_pkey",
+      "index:papierkorb_verfallen_am_idx",
+      "index:papierkorb_verfallen_einmal_idx",
+      "index:papierkorb_verfallen_eintrag_idx",
+      "index:papierkorb_verfallen_pkey",
+      "policy:papierkorb_verfallen.papierkorb_verfallen_lesen",
+      "recht:papierkorb_verfallen anon",
+      "recht:papierkorb_verfallen authenticated",
+      "recht:papierkorb_verfallen service_role",
+      "spalte:papierkorb_verfallen.bezeichnung",
+      "spalte:papierkorb_verfallen.domaene",
+      "spalte:papierkorb_verfallen.eintrag_id",
+      "spalte:papierkorb_verfallen.entfernt_am",
+      "spalte:papierkorb_verfallen.id",
+      "spalte:papierkorb_verfallen.papierkorb_id",
+      "spalte:papierkorb_verfallen.schluessel",
+      "spalte:papierkorb_verfallen.verfallen_am",
+      "spalte:papierkorb_verfallen.zeile",
+      "tabelle:papierkorb_verfallen"
+    ],
     "20261029110100": [
       "funktion:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)",
       "funktion:r33_umbenennen_karte(p_karte jsonb, p_form text, p_a text, p_neu text)",
