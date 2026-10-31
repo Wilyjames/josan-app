@@ -3,7 +3,7 @@
 // aktives_dossier unter der Sperre ; Anmeldung 20261031171200), Schalter read_from["schreib_zeile.dossiers"] = "ein",
 // Standard AUS. Über die Listen-Tür (lib/zeilenListeTuer.js) : nur `alt`,
 // kein Entfernen durch die Tür, fehlende Tür → heutiger Weg. Angemeldet am
-// Ende von dossierRepository.js (der Datei der Domäne).
+// Ende der Datei der Domäne (dossierRepository.js).
 import { listenTuerAnmelden } from "../../lib/zeilenListeTuer.js";
 
 listenTuerAnmelden({ domaene: "dossiers", re: /^state:dossiers$/, rpc: "dossiers_zeilen_setzen" });

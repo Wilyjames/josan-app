@@ -126,6 +126,11 @@ export const ERLAUBTE_PREFIXE = [
   // ressortirait aussitôt hors schéma.
   "josan:plan-satz",         // lib/planung/satzPost.js (SCHLUESSEL)
   "josan-chunk-neuladung",   // lib/neuladung.js (MARKE)
+  // 31.10.2026 · r363.6 FEHLER 128 — deux familles nées avec les lots du
+  // Umzug, inscrites ici comme le banc le demande (la clé s'ajoute à la
+  // liste, jamais l'inverse). Toutes deux en localStorage, sur CET appareil :
+  "josan:d6:",               // D6 Zeiten : base de la geste en attente sur plan:index (lib/umzug/d6Anmelden.js BASIS_LS)
+  "material:rueckgaben:",    // U4/MAT3 : retours envoyés / en attente de réseau, par compte (modules/material/rueckgabeTuer.js kontoSchluessel)
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];

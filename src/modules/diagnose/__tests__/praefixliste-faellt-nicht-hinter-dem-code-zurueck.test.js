@@ -226,6 +226,11 @@ const DYNAMISCHE_STELLEN = [
   // 16.10.2026 (BUGS-947, L07) : la marque « lu » du fil d une transaction,
   //  par personne et par transaction, dans le localStorage — lu, sain.
   "modules/kraftstoff/components/TransaktionsChat.jsx  gelesenKey(von",
+  // 31.10.2026 (r363.6, FEHLER 128 · U4/MAT3) : `kontoSchluessel(basis)` vaut
+  //  « <basis>:<compte|ohne-konto> », et ses SEULS appelants (lsLesen /
+  //  lsSchreiben du même fichier) passent GESENDET_BASIS ou AUSSTAND_BASIS,
+  //  tous deux sous « material:rueckgaben: », admis (sammler.js) — lu, sain.
+  "modules/material/rueckgabeTuer.js  kontoSchluessel(basis",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {
