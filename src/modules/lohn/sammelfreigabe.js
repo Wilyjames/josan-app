@@ -244,7 +244,18 @@ const _roh = {
           grund: tt("Mitarbeiter ist Pflicht") });
         continue;
       }
-      if (gesehen.has(id)) continue;
+      // 31.10.2026 · Auflagen-Nachzug (Kleinigkeit aus dem Urteil K4-PRÜFER-30,
+      // #43 6539961510) : ein ZWEIMAL übergebener Mann wurde STILL verworfen —
+      // weder zurückgenommen noch genannt. Für Geld war das harmlos und
+      // idempotent, aber es verfehlte das Versprechen der Tür, « übersprungen
+      // UND GENANNT ». Er wird jetzt genannt, und NUR genannt : das `continue`
+      // steht weiter davor, also kein zweites Schreiben, keine zweite Spur,
+      // keine zweite Glocke — die Karte ist EINE, und sie bleibt unberührt.
+      if (gesehen.has(id)) {
+        uebersprungen.push({ monat: m, mitarbeiterId: id, name, status: null,
+          grund: tt("doppelt übergeben") });
+        continue;
+      }
       gesehen.add(id);
       try {
         const rec = await freigabeZuruecknehmenRoh({ monat: m, mitarbeiterId: id,
