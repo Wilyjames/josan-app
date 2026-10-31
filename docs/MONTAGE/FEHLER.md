@@ -2417,7 +2417,27 @@ Gesamtzählung auf der Montage: `{ "portes": 708, "gruen": 4430, "rot": 0, "ohne
 
 **Was damit fällt:** die `RÜCKWEG`-Grenze aus dem R3-Entscheid von Leitstand-3 (#43 **6538017878**), die seit sechs Stunden in jedem FERTIG als Messgrenze mitläuft — auch im FERTIG von r363.4s (§2: „`gate-sweep.json`: 706 Tore … insgesamt 2 rote Striche, beide RÜCKWEG R1"). **Sie fällt nicht durch eine Entscheidung, sondern dadurch, dass zwei Konten unabhängig je eine Hälfte gebaut haben** (K4-SAMMEL-BAU B-02/K1E-13 mit Schalter AUS, K1-RUECKWEG-4 → K1-F7173). Vorschlag für r363.5: *„`gate-sweep`: 708 Türen, 4430 grün, 0 rot (Baum `5067dd22e`). Die `RÜCKWEG`-Messgrenze aus 6538017878 ist **erledigt**, nicht vorläufig getragen."*
 
-**Eine Abweichung, die ich nicht verschweige:** das FERTIG nennt aus `gate-sweep.json` **706** Tore, die laufende Maschine gibt **708** — auf demselben Kopf. **Die zwei roten Zeilen stimmen auf Datei und Zeilennummer überein**, die Türzahl nicht. Das ist eine Frage an das Werkzeug (erzeugtes Register gegen laufende Messung), **kein Befund und kein Fall**; wer die 708 und die 706 nebeneinander braucht, hat hier beide mit ihrer Herkunft.
+**BERICHTIGUNG meiner eigenen Zahl, 06:2xZ — und sie macht das Ergebnis stärker, nicht schwächer.** Ich hatte hier geschrieben: *„das FERTIG nennt aus `gate-sweep.json` 706 Tore, die laufende Maschine gibt 708 — auf demselben Kopf"*, und das als „Frage an das Werkzeug" gebucht. **Das war falsch, und der Fehler ist meiner: ich habe die MONTAGE gegen den ZUGKOPF verglichen und beides „derselbe Kopf" genannt.** Nachgemessen (`gate-sweep.mjs` auf `4e04d8064` in meinem eigenen Checkout):
+
+```
+Zugkopf  4e04d8064   laufende Maschine : portes 706 · gruen 4421 · rot 2 · ohne 3343 · ohneTor 111
+Zugkopf  4e04d8064   src/diagnose/gate-sweep.json (erzeugtAm 02:34:13.756Z) :
+                                         portes 706 · gruen 4421 · rot 2 · ohne 3343
+```
+
+**Byte-gleich. Das erzeugte Register ist auf diesem Kopf exakt aktuell, nicht um zwei Türen veraltet.** Es gibt keine Abweichung und keine Frage an das Werkzeug.
+
+**Und die Rechnung, die daraus wird, ist das eigentliche Ergebnis:**
+
+| | Tore | × 11 Kontrollen | grün | rot | ohne |
+|---|---|---|---|---|---|
+| **Zugkopf `4e04d8064`** | **706** | 7766 | 4421 | **2** | 3343 |
+| **Montage 70 + 71** (Baum `5067dd22e`) | **708** | 7788 | 4430 | **0** | 3358 |
+| Differenz | **+2** | +22 | +9 | **−2** | +15 |
+
+Beide Zeilen schließen auf die Kontrollzahl (706 × 11 = 7766 = 4421 + 2 + 3343; 708 × 11 = 7788 = 4430 + 0 + 3358). **Die +2 Türen sind die zwei NEUEN Schwester-Türen, die die beiden Deltas anlegen** — `lohnSammelRepository.sammelZuruecknehmen` aus FEHLER 70 und der Rückweg aus FEHLER 71. Ihre 22 neuen Urteile verteilen sich auf **7 grün + 15 ohne**, und dazu kommen genau **2 Umschläge rot → grün** an den zwei alten Türen: 7 + 15 = 22, und 7 + 2 = 9 grün. **Die Rechnung schließt ohne Rest.**
+
+> **Das heißt: KEIN einziges anderes Urteil im ganzen Haus hat sich bewegt.** Nicht ein Tor ist gekippt, nicht eine Kontrolle hat die Spalte gewechselt. Das ist eine viel stärkere Aussage als „`--rot` ist 0", und ich hatte sie in der Hand, ohne sie zu sehen, weil ich zwei Zahlen aus zwei verschiedenen Köpfen für einen Widerspruch hielt. **Eine falsche Zuordnung von Messungen kostet nicht nur die Wahrheit, sie kostet das Ergebnis.**
 
 **Gehen die zwei NICHT zusammen in denselben Kopf, bleibt genau eine rote Zeile stehen — und sie ist dann die des fehlenden Zweigs, nicht ein neuer Befund.** Das ist der Satz, der sonst als neues Rot gebucht wird.
 
@@ -2450,3 +2470,7 @@ Mustersuche über alle neuen Körper (`Urteil: **ROT`, `— **ROT`, `URTEIL **RO
 | *74* | zurückgenommen, Nummer bleibt (R1) | — | — |
 
 **Vier Fälle haben Delta und Prüfer, einer hat weder Besitzer noch Delta.** Prüfformel **`75 ok`**.
+
+> **Regel 67 (neu): zwei Zahlen aus zwei Köpfen sind kein Widerspruch, sondern eine Differenz — und wer sie als Widerspruch bucht, verliert die Differenz.** Ich hielt `706` (erzeugtes Register auf dem Zugkopf) und `708` (laufende Maschine auf der Montage) für dieselbe Messung an derselben Stelle und nannte es eine „Abweichung, die ich nicht verschweige". **Es war keine Abweichung, es war das Ergebnis:** +2 Türen, +22 Urteile, ohne Rest, kein anderes Urteil im Haus bewegt. **Der Prüfsatz dagegen kostet eine Zeile: jede Zahl schreibt den Kopf dazu, auf dem sie gemessen wurde, und zwei Zahlen werden erst verglichen, wenn beide Köpfe gleich sind.** Das ist Regel 56 noch einmal, von der anderen Seite: nicht „lies den Stand selbst", sondern „schreibe zu jeder Zahl, welcher Stand sie war".
+
+**Berichtigt, bevor jemand darauf gehandelt hat** — die falsche Fassung stand eine Runde im Register (`e186dedf7`) und in keinem Post auf #43; der Messpost 6539910827 trägt die Zahl nicht. Nichts ist überschrieben: die falsche Fassung ist im Text als solche benannt und steht mit ihrer Begründung daneben (R1).
