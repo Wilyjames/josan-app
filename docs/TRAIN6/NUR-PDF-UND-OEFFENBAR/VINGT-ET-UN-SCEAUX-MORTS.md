@@ -224,3 +224,28 @@ et le 03.12 seront rejoués en entier à la pose, elles partiront avec le fichie
 cellule dont le geste a quitté le Drehbuch *sans remplaçant* —, il serait nommé
 ici seul, avec son motif et son commit. Il n'y en a pas, et c'est une mesure, pas
 une impression.
+
+## 7. 31.10.2026, K1E-11 / B-03 : vingt-six de plus, rejoués, verdict inchangé
+
+> Écrit par **K1-BAU-E**, branche `fix/b6-drehbuch-fuenf-tage` (Bauliste B-03,
+> `docs/INHABER-ENTSCHEIDE/K1-ENTSCHEIDE-2026-10-31.md` sur `origin/docs/inhaber-entscheide`).
+
+Même cause que le §6, sur les cinq jours que le §6 laissait en dette
+(`OFFEN_ANDERE_LOSE` de `qcm-b6-drehbuch-vier-augen.test.js`) : les 26 gestes
+`buero-pruefen` où la Lohn validait le Bürotag qu'elle avait saisi passent à la
+GF (27.11 ×11, 03.12 ×12, 04.12, 07.12, 08.12 ×1). L'id porte l'acteur, donc 26
+preuves perdent leur geste.
+
+**Rejoué, pas déclaré.** `tagSpielen`, la chaîne du jour jusqu'à la dernière
+cellule (224/561 le 27.11, 141/495 le 03.12, 91/561 le 04.12, 76/238 le 07.12,
+94/222 le 08.12), monde pris au `SCHNAPPSCHUSS-BANC` de la veille,
+`schreiben: false`. Les 26 lignes sont ajoutées à la fin des cinq
+`BEWEIS-BANC-<jour>.jsonl`.
+
+**Verdict : 26/26 inchangés** — MONDE ×11 (27.11), PASS ×15 (03.12, 04.12,
+07.12, 08.12), même motif, mêmes contrôles. Les 26 anciennes lignes restent
+inertes et sont déclarées dans `CONNUS` avec `[rejeu: …]` (R1).
+
+`src/diagnose/gate-sweep.json` (régénéré par son banc, `ERZEUGEN=1`) ne bouge que
+dans les pointeurs de preuve de `bueroRepository.pruefen` (geste, ligne, compte
+`n`) et les compteurs de lignes lues ; aucun `stand` ne change.

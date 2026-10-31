@@ -153,6 +153,40 @@ const CONNUS = new Map(Object.entries({
   "2026-11-26|lohn|ohne-r2|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf ohne-r2, NICHT_SPIELBAR comme avant) [rejeu: 2026-11-26|gf|ohne-r2|bueroRepository.pruefen#kontrolle]",
   "2026-12-03|lohn|monat-zu|bueroRepository.monatPruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, PASS comme avant) [rejeu: 2026-12-03|gf|monat-zu|bueroRepository.monatPruefen#kontrolle]",
   "2026-12-03|lohn|monat-zu|bueroRepository.pruefen#kontrolle": "buero (QCM B6 quatre yeux, rejoué : gf monat-zu, FEHLER comme avant) [rejeu: 2026-12-03|gf|monat-zu|bueroRepository.pruefen#kontrolle]",
+  // 31.10.2026, K1E-11 / Bauliste B-03 (docs/INHABER-ENTSCHEIDE/K1-ENTSCHEIDE-2026-10-31.md sur
+  // origin/docs/inhaber-entscheide) : les cinq jours 27.11 (11), 03.12 (12), 04.12, 07.12 et 08.12 (1 chacun)
+  // passent aux quatre yeux comme le 26.11 — la GF valide le Bürotag que la Lohn a saisi. L'`akteur` et l'id
+  // des 26 gestes `buero-pruefen` passent de `lohn` à `gf`. Les 26 cellules sont REJOUÉES par le joueur du
+  // banc (`tagSpielen`, la chaîne du jour jusqu'à la dernière cellule, monde pris au SCHNAPPSCHUSS-BANC de la
+  // veille, `schreiben: false`), lignes à la fin de BEWEIS-BANC-<jour>.jsonl. LE VERDICT DES 26 EST INCHANGÉ,
+  // un pour un (MONDE ×11 le 27.11, PASS ×15 ailleurs, même motif, mêmes contrôles). Les anciennes lignes
+  // restent nommées ici — une ligne de preuve ne s'efface pas à la main (R1).
+  "2026-11-27|lohn|buero-pruefen|M02#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M02, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M02#v3]",
+  "2026-11-27|lohn|buero-pruefen|M04#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M04, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M04#v3]",
+  "2026-11-27|lohn|buero-pruefen|M06#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M06, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M06#v3]",
+  "2026-11-27|lohn|buero-pruefen|M07#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M07, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M07#v3]",
+  "2026-11-27|lohn|buero-pruefen|M08#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M08, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M08#v3]",
+  "2026-11-27|lohn|buero-pruefen|M09#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M09, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M09#v3]",
+  "2026-11-27|lohn|buero-pruefen|M11#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M11, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M11#v3]",
+  "2026-11-27|lohn|buero-pruefen|M12#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M12, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M12#v3]",
+  "2026-11-27|lohn|buero-pruefen|M13#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M13, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M13#v3]",
+  "2026-11-27|lohn|buero-pruefen|M14#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M14, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M14#v3]",
+  "2026-11-27|lohn|buero-pruefen|M15#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M15, MONDE comme avant) [rejeu: 2026-11-27|gf|buero-pruefen|M15#v3]",
+  "2026-12-03|lohn|buero-pruefen|M01#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M01, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M01#v3]",
+  "2026-12-03|lohn|buero-pruefen|M02#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M02, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M02#v3]",
+  "2026-12-03|lohn|buero-pruefen|M04#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M04, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M04#v3]",
+  "2026-12-03|lohn|buero-pruefen|M05#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M05, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M05#v3]",
+  "2026-12-03|lohn|buero-pruefen|M06#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M06, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M06#v3]",
+  "2026-12-03|lohn|buero-pruefen|M07#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M07, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M07#v3]",
+  "2026-12-03|lohn|buero-pruefen|M08#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M08, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M08#v3]",
+  "2026-12-03|lohn|buero-pruefen|M10#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M10, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M10#v3]",
+  "2026-12-03|lohn|buero-pruefen|M11#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M11, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M11#v3]",
+  "2026-12-03|lohn|buero-pruefen|M12#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M12, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M12#v3]",
+  "2026-12-03|lohn|buero-pruefen|M13#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M13, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M13#v3]",
+  "2026-12-03|lohn|buero-pruefen|M15#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M15, PASS comme avant) [rejeu: 2026-12-03|gf|buero-pruefen|M15#v3]",
+  "2026-12-04|lohn|buero-pruefen|M09#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M09, PASS comme avant) [rejeu: 2026-12-04|gf|buero-pruefen|M09#v3]",
+  "2026-12-07|lohn|buero-pruefen|M03#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M03, PASS comme avant) [rejeu: 2026-12-07|gf|buero-pruefen|M03#v3]",
+  "2026-12-08|lohn|buero-pruefen|M14#v3": "buero (QCM B6 quatre yeux, K1E-11, rejoué : gf buero-pruefen M14, PASS comme avant) [rejeu: 2026-12-08|gf|buero-pruefen|M14#v3]",
   // Jours 2026-11-26/27/30 : hors unterkunft, hors train 6.
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragBearbeiten#kontrolle": "sonstigeAntraege",
   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle": "sonstigeAntraege",
