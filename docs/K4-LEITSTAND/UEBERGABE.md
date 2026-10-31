@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **14:30Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **14:38Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -23,8 +23,8 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 
 | Sitzung | Rolle | Gegenstand | Stand | Was danach |
 |---|---|---|---|---|
-| `session_01UVC4SqNhvdoqxFm8AFjz9L` | K4-N1-BAU | **FEHLER 95** (N1 zu F89, Bank für `nachsenden` in D8), Zweig `fix/fehler89-n1-nachsenden-bank` ab `c7a404558`, Fall #43 6544385392, Prüfer R31 | gestartet 14:04Z | DELTA → R31; bei ROT baut er nach; bei GRÜN archivieren |
-| `session_01UVC4Sv1UsMnemTdddCLXrd` | FEHLER-1t | Fehler-Einheit, Register `docs/montage` @ `e88468342` (`98 ok`), offen 90, 92, 95, 96, 97, 98; Vorgänger-Übergabe #43 6544432927 | gestartet 14:09Z | Übergabe ~15:15Z → Nachfolger „FEHLER-1u“ aus `prompts/fehler1t-prompt.txt` |
+| `session_01UVC4SqNhvdoqxFm8AFjz9L` | K4-N1-BAU | **FEHLER 95** (N1 zu F89, Bank für `nachsenden` in D8), Zweig `fix/fehler89-n1-nachsenden-bank` @ `1a65520a9` (14:30Z), Fall #43 6544385392, Prüfer R31. Zwei Klauseln sind wegen **FEHLER 99** echt rot (KERN, `nachsenden` gibt `ent = null`, Besitzer U1). Weisung K4 (#43 6544755425): als `it.fails` mit Verweis auf 99, kein Produktivcode | baut | DELTA → R31; bei ROT baut er nach; bei GRÜN archivieren |
+| `session_01UVC4Sv1UsMnemTdddCLXrd` | FEHLER-1t | Fehler-Einheit, Register `docs/montage` @ `8c173611d` (`99 ok`), offen 90, 92, 95, 96, 97, 98, 99; Vorgänger-Übergabe #43 6544432927 | gestartet 14:09Z | Übergabe ~15:15Z → Nachfolger „FEHLER-1u“ aus `prompts/fehler1t-prompt.txt` |
 | `session_01UVC4Sswj6tqdwtARHsTRmn` | K4-PRÜFER-63 | LN-Auflage DELTA `61862a719` (#36 6542741424); Anspruch vom Leitstand vorab gepostet (#36 6542749311) | R20 hat um 11:32Z schon GRÜN (#43 6542819610); P63 schließt kurz ab (Anweisung 11:35Z) | FERTIG → archivieren |
 
 **Geplante Runde:** 14:57Z (Erinnerung in der K4-Sitzung). Übergabe-Takt alle 10 min. Monitor-Skript: `prompts/mon.sh`.

@@ -454,3 +454,5 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 14:23Z Sicherung geprüft: fix/fehler89-n1-nachsenden-bank @ 5840b56d6 auf origin; docs/montage @ 17319050e. Monitor neu.
 - 14:26:33Z Runde: keine Rufe an K4; AGENTEN-BERICHT #43.
 - 14:30Z FEHLER-1t gesichert: Register e88468342 (98 ok), STATUS #43 6544700328. Offen 90, 92, 95, 96, 97, 98 (97 Delta in ae7d02977 → R37; 98 GRÜN R36, Montage fehlt). Zugkopf b8d8d3f9a.
+- 14:33:16Z F99 eröffnet (#43 6544744742, P60 N7 = K4-N1-BAU-Befund, Besitzer U1). K4-N1-BAU: kein Produktivcode, zwei Klauseln als it.fails mit Verweis F99; Post #43.
+- 14:38Z K4-N1-BAU push geprüft: 1a65520a9 (14:30, ohne wip). Register 8c173611d (99 ok). F96 DELTA f13645462 (Deploy).
