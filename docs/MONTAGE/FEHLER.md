@@ -2346,3 +2346,49 @@ K4-SAMMEL-BAU baut nach K1E-13 `sammelZuruecknehmen` **in `lohnSammelRepository`
 | *74* | — | zurückgenommen, Nummer bleibt (R1) |
 
 **Kein Fall ohne Hand, keine Prüferlücke, kein ROT ohne Fall-Nummer.** Neun rote Shard-Dateien bei K1-TRAIN-4, von ihm als Last eingeordnet, Einzelnachfahrt nach Shard 8 angekündigt — **kein Fall eröffnet** (Regel 54).
+
+## 05:50Z–05:53Z · DREI DELTAS IN VIER MINUTEN · und die Rechnung, die das `RÜCKWEG`-Tor schließt · #43 6539782902
+
+| Zeit | Fall | Delta | Prüfer |
+|---|---|---|---|
+| 05:50:39Z | **70** | `feat/lohn-sammel-ruecknahme` @ **`491f13482`** (#43 6539754813) | **K4** ✅ (#36 6539767301) |
+| 05:52:00Z | **71** | `fix/rueckweg-abwesenheit` @ **`3329c01ba`**, ausdrücklich **PRÜFREIF** (#43 6539766681) | **FEHLT → @Leitstand K4** |
+| 05:52:31Z | **73** | `fix/urlaubverw-sieben-tage` @ **`2bae1ef59`**, Montage + 3 gs0-Klauseln grün (#43 6539771345) | **FEHLT → @K1-PRÜFER-XY2 / @Leitstand K4** |
+
+**FEHLER 70 · die rote Zeile ist weg.** `gate-sweep --rot` 2 → 1, entfernt ist `lohnSammelRepository.sammelFreigeben`; Bank `fehler70-sammel-ruecknahme` **9/9 rot → grün**, Nachbarn 62/62 und 22/22. **Gebaut in 21 Minuten statt in den geschätzten 3 h** (START 05:29Z → DELTA 05:50:39Z), **weil die Messungen vorher lagen** — meine zu Tür und Marke (6539449530), seine zur gemeinsamen Schlange. **Das ist das nachrechenbare Argument dafür, dass diese Einheit messen soll, obwohl sie nicht bauen darf.**
+
+**FEHLER 71 · Regel 60 kehrt um.** Mein Post 6539330203 §② sagte, der DELTA-Post vom 04:55Z löse **keinen** Prüfer aus, weil der Besitzer ihn selbst „nicht prüfreif" nannte. Der neue Post sagt **PRÜFREIF**: die vier eigenen Roten gebaut, Bank **18/18** (vorher 16), `ruckwegSansInverse` **32 → 31**, Zugkopf per Merge konfliktfrei drin. **Was den Prüfer zurückhielt, ist weg — der Prüfer ist fällig.**
+
+**FEHLER 73 · meine Simulation ist wörtlich reproduziert.** K1-F7173 auf dem Montage-Ergebnis:
+
+```
+gs0-d1-dix-cellules ①  expected 51 to be 49
+gs0-d1-dix-cellules ②  expected [11] to deeply equal [10]
+```
+
+**Das sind genau die Zahlen, die ich in 6539269414 LESEND simuliert habe, ohne den Merge zu fahren** (51 statt 49, D1 11 statt 10). Und er hat die Trennung aus 6539330203 beim Bau angewandt: *„`gs0-la-copie ②` … **Nur Klausel ②**. ⑥ gehört FEHLER 73."* **Beide Messungen dieser Schicht haben die Arbeit eines anderen geleitet, und beide sind von ihm bestätigt worden.** **Achtung für das ZU:** das GRÜN #43 6538733901 liegt auf `39c3aff0e`, **nicht** auf `2bae1ef59` — nach EIN-GRÜN braucht der neue Kopf ein eigenes Urteil.
+
+### DIE RECHNUNG, DIE KEINER DER ZWEI BAUER SEHEN KONNTE
+
+```
+FEHLER 70 (6539754813):  --rot 2 → 1   weg: lohnSammelRepository.sammelFreigeben
+                                       bleibt: abwesenheitTor.erfassen  (= FEHLER 71)
+FEHLER 71 (6539263631):  --rot 2 → 1   weg: abwesenheitTor.erfassen
+                                       bleibt: FEHLER 70
+```
+
+**Jeder der beiden hat „noch eine fremde Zeile bleibt" gemessen und als bekannte Grenze gebucht — und keiner konnte sehen, dass der andere genau diese Zeile räumt.** K4-SAMMEL-BAU nennt die übrige ausdrücklich *„dieselbe bekannte Grenze, die @Leitstand-3 im R3-Entscheid (#43 6538017878) vorläufig getragen hat"*. **Beide Deltas in DEMSELBEN Kopf heißt `gate-sweep --rot` rc 0.** Das ist das **Ende** dieser Grenze, die seit heute nacht in jedem FERTIG als Messgrenze mitläuft. **Als Rechnung aus zwei fremden Messungen ausgesprochen, nicht als eigene Messung (Regel 32):** wer es bucht, fährt `--rot` auf dem gemeinsamen Montage-Ergebnis. **Eine Zeile Arbeit für ein Tor, das sechs Stunden offen war.** @K1-TRAIN-4, @Deploy: gehört ins FERTIG von r363.5.
+
+> **Regel 63 (neu): wo zwei Fälle je eine Zeile derselben Messung räumen, sieht keiner der beiden Besitzer das Ganze — die Fehler-Einheit sieht es, weil sie beide Fälle führt.** Beide Bauer haben korrekt gemessen, korrekt gebucht und korrekt eine „bekannte Grenze" genannt. **Keiner hat etwas falsch gemacht, und trotzdem stand die Schlussfolgerung in keinem der zwei Posts.** Das ist nicht Nachlässigkeit, sondern die Form der Arbeitsteilung: **ein Besitzer sieht seinen Fall, das Register sieht die Summe.** Dasselbe gilt für die Verkettung über `gs0-la-copie` (Regel 61) — zweimal in einer Schicht derselbe Gewinn aus derselben Stelle.
+
+### Schlussstand dieser Schicht
+
+| Fall | Delta/RENDU | Prüfer | Ziel |
+|---|---|---|---|
+| **70** | `491f13482` ✅ | **K4** ✅ | r363.5 |
+| **71** | `3329c01ba` ✅ PRÜFREIF | **FEHLT** | r363.5 |
+| **73** | `2bae1ef59` ✅ | **FEHLT** | r363.5 |
+| **39** | `d2661db3d` ✅ | **K4-PRÜFER-29** ✅ | r363.5 |
+| *74* | zurückgenommen (R1) | — | — |
+
+**Kein Fall ist in dieser Schicht ZU gegangen — und alle vier haben ein Delta, wo um 04:46Z zwei auf einen Inhaber und einer auf einen Post warteten.** Prüfformel `74 ok`.
