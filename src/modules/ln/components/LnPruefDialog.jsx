@@ -25,7 +25,10 @@ export const KORREKTUR_OHNE_MANGEL = "Ohne genannten Mangel wird keine Korrektur
 //  libre pour chaque motif, « Sonstiges » exige sa note) ; `onKorrektur(text,
 //  code)`. `onGrundListeSetzen(an)` : la ligne du réglage, seulement si
 //  l'appelant sait l'écrire.
-export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehmen, onKorrektur, grundListe = false, onGrundListeSetzen = null }) {
+//  A1 (K1-PRÜFER-R5) : `grundListeSperre` = le motif quand l'appelant voit le
+//  réglage sans pouvoir l'écrire (le serveur refuserait) — la case reste
+//  visible, cochée comme le réglage, grisée, avec ce motif.
+export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehmen, onKorrektur, grundListe = false, onGrundListeSetzen = null, grundListeSperre = "" }) {
   if (!wert) return null;
   const schliessen = () => setWert(null);
   if (wert.art === "annehmen") {
@@ -52,13 +55,16 @@ export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehme
   }
   const grund = String(wert.grund == null ? "" : wert.grund);
   const leer = !grund.trim();
-  const einstellung = typeof onGrundListeSetzen === "function" && (
-    <div className="lnp-feld" data-testid="ln-korrektur-grundliste-einstellung">
-      <label className="chk">
-        <input type="checkbox" checked={!!grundListe} disabled={laeuft} style={{ accentColor: "var(--akzent)" }}
-          data-testid="ln-korrektur-grundliste" onChange={(e) => onGrundListeSetzen(e.target.checked)} />
+  const sperre = String(grundListeSperre || "");
+  const schreibbar = !sperre && typeof onGrundListeSetzen === "function";
+  const einstellung = (schreibbar || !!sperre) && (
+    <div className="lnp-feld" data-testid="ln-korrektur-grundliste-einstellung" data-gesperrt={sperre ? "ja" : undefined}>
+      <label className="chk" style={{ minHeight: "var(--tap)" }} title={sperre ? tt(sperre) : undefined}>
+        <input type="checkbox" checked={!!grundListe} disabled={laeuft || !schreibbar} style={{ accentColor: "var(--akzent)" }}
+          data-testid="ln-korrektur-grundliste" onChange={(e) => schreibbar && onGrundListeSetzen(e.target.checked)} />
         {tt("Korrektur-Gründe als Auswahlliste anbieten")}
       </label>
+      {sperre && <span className="lnp-hinweis" role="note" data-testid="ln-korrektur-grundliste-sperre">🔒 {tt(sperre)}</span>}
       <span className="lnp-hinweis">{tt("Einstellung für das ganze LN-Postfach. Standard: freier Text. Mit der Liste bleibt die Notiz frei; „Sonstiges“ braucht eine Notiz.")}</span>
     </div>);
   return (

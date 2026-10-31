@@ -4,6 +4,7 @@
 // ============================================================
 import { ABLEHNUNG_GRUENDE, grundLabel } from "./management.js";
 import { logEreignis } from "../../lib/verlauf.js";
+import { stammGruppeDarf } from "../../lib/roles.js";
 
 /** Le texte envoyé à la porte, ou `null` tant qu'il manque quelque chose :
  *  aucun motif choisi, un motif inconnu, ou « Sonstiges » sans note. */
@@ -35,6 +36,20 @@ export const grundListeMutation = (an) => (sd) => {
   if (an) neu.lnKorrekturGrundListe = true; else delete neu.lnKorrekturGrundListe;
   return neu;
 };
+
+/** B-06 · Auflage A1 (K1-PRÜFER-R5, #43 6539831995) — LE TOR DE LA CASE ÉGAL
+ *  AU TOR DU SERVEUR. Le réglage vit dans `app:stammdaten`, groupe `stamm` :
+ *  le serveur ne l'accepte que de qui écrit ce groupe (`stammGruppeDarf`, le
+ *  miroir de roles.js). Demander une correction (`korrekturDarf`) ne suffit
+ *  pas. Sans ce droit, la case reste VISIBLE, en lecture seule, avec son
+ *  motif — rien n'est retiré, aucun droit n'est donné.
+ *  → `{ sichtbar, darf, grund }`. */
+export const GRUNDLISTE_NUR_LESEN = "Nur lesen: Umstellen dürfen Profile mit Schreibrecht auf die Stammdaten.";
+export function grundListeTor({ korrekturDarf = false, drole = "", schreibRechte = null, mutiereStammdaten = null } = {}) {
+  if (!korrekturDarf || typeof mutiereStammdaten !== "function") return { sichtbar: false, darf: false, grund: "" };
+  const darf = stammGruppeDarf("stamm", drole, schreibRechte);
+  return { sichtbar: true, darf, grund: darf ? "" : GRUNDLISTE_NUR_LESEN };
+}
 
 /** Le code envoyé avec le texte : seulement un motif connu de la liste. */
 export const korrekturGrundCode = (grundId) => {

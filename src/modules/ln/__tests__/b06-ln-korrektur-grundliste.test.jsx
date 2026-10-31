@@ -107,8 +107,39 @@ describe("③ Die Einstellung im LN-Postfach", () => {
     expect(pf).toContain("grundListe={lnKorrekturGrundListe(stammdaten)}");
     expect(pf).toContain("onKorrektur={async (grund, grundCode) =>");
     expect(pf).toContain("...(grundCode ? { grundCode } : {})");
-    expect(pf, "nur wer Korrekturen anfordern darf, stellt um").toMatch(/onGrundListeSetzen=\{rechte\.korrektur\.darf && typeof mutiereStammdaten === "function"/);
+    expect(pf, "das Tor des Kästchens ist das Tor des Servers (A1)").toContain("onGrundListeSetzen={grundListeTor({ korrekturDarf: rechte.korrektur.darf, drole, schreibRechte, mutiereStammdaten }).darf ?");
+    expect(pf, "ohne Schreibrecht: lesend mit Grund").toContain("grundListeSperre={grundListeTor({ korrekturDarf: rechte.korrektur.darf, drole, schreibRechte, mutiereStammdaten }).grund}");
     expect(SRC("src/modules/ln/components/LnManagementView.jsx")).toContain("stammdaten={data && data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}");
+  });
+});
+
+describe("⑤ Auflage A1 (K1-PRÜFER-R5, #43 6539831995) — das Kästchen nur, wo der Server die Schreibung annimmt", () => {
+  const MUT = () => {};
+  it("lnb darf Korrekturen anfordern, aber nicht umstellen: sichtbar, lesend, mit Grund", () => {
+    const t = KG.grundListeTor({ korrekturDarf: true, drole: "lnb", schreibRechte: null, mutiereStammdaten: MUT });
+    expect(t).toEqual({ sichtbar: true, darf: false, grund: KG.GRUNDLISTE_NUR_LESEN });
+  });
+  it("die Profile, deren Schreibung der Server annimmt (Gruppe stamm), stellen um", () => {
+    for (const r of ["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung"])
+      expect(KG.grundListeTor({ korrekturDarf: true, drole: r, mutiereStammdaten: MUT }).darf, r).toBe(true);
+  });
+  it("ohne Korrektur-Recht oder ohne Schreiber: kein Kästchen", () => {
+    expect(KG.grundListeTor({ korrekturDarf: false, drole: "master", mutiereStammdaten: MUT }).sichtbar).toBe(false);
+    expect(KG.grundListeTor({ korrekturDarf: true, drole: "master", mutiereStammdaten: null }).sichtbar).toBe(false);
+  });
+  it("lnb im Dialog: das Kästchen ist gesperrt, zeigt den Stand und nennt den Grund", () => {
+    const aus = html({ grundListeSperre: KG.GRUNDLISTE_NUR_LESEN });
+    expect(aus).toMatch(/disabled=""[^>]*data-testid="ln-korrektur-grundliste"|data-testid="ln-korrektur-grundliste"[^>]*disabled/);
+    expect(aus).toContain('data-testid="ln-korrektur-grundliste-sperre"');
+    expect(aus).toContain(KG.GRUNDLISTE_NUR_LESEN);
+    const an = html({ grundListe: true, grundListeSperre: KG.GRUNDLISTE_NUR_LESEN, onGrundListeSetzen: MUT });
+    expect(an, "die Sperre gewinnt auch mit Schreiber").toMatch(/disabled=""[^>]*data-testid="ln-korrektur-grundliste"|data-testid="ln-korrektur-grundliste"[^>]*disabled/);
+    expect(an).toMatch(/checked=""[^>]*data-testid="ln-korrektur-grundliste"|data-testid="ln-korrektur-grundliste"[^>]*checked/);
+  });
+  it("teamleiter im Dialog: bedienbar, kein Sperr-Hinweis", () => {
+    const h = html({ onGrundListeSetzen: MUT });
+    expect(h).not.toMatch(/disabled=""[^>]*data-testid="ln-korrektur-grundliste"|data-testid="ln-korrektur-grundliste"[^>]*disabled/);
+    expect(h).not.toContain("ln-korrektur-grundliste-sperre");
   });
 });
 
