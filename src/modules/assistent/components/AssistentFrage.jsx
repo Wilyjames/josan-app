@@ -25,7 +25,7 @@
 //  où la question part. La mémoire (historique, favoris) et l'accord de la
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { tt, ttFor } from "../../../i18n.js";
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
@@ -609,7 +609,7 @@ export default function AssistentFrage({
   // a le droit de poser. Un profil sans aucune question le lit en clair.
   const erlaubt = Object.values(FRAGEN).filter((q) => !q.darf(kontext)).map((q) => q.id);
   const liste = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
-  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …");
+  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
   const name = vorname(kontext && kontext.person && kontext.person.name);
 
   return (
@@ -803,7 +803,7 @@ export default function AssistentFrage({
 
       <div className="ja-eingabe">
         <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe"
-          value={text} placeholder={hoert ? tt("Ich höre zu …") : platzhalter}
+          value={text} placeholder={hoert ? tt("Ich höre zu …") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}
           aria-label={tt("Frage an Josan")}
           onChange={(ev) => setText(ev.target.value)}
           onKeyDown={(ev) => { if (ev.key === "Enter") stellen(); }} />

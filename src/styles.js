@@ -3,7 +3,7 @@
 
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
-import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js";
+import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js"; import { QUALITAET_CSS } from "./styles/qualitaet.js";
 export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
 // 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
 // Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
@@ -291,7 +291,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .content{padding:22px 26px 80px;max-width:1440px}
 .wp{display:flex;gap:6px;align-items:center}
 .wp select{border:1.5px solid ${C.line};border-radius:10px;padding:8px 11px;font-size:var(--fs-md);font-weight:800;background:#fff}
-.wp button{border:1.5px solid ${C.line};background:#fff;border-radius:10px;width:34px;height:36px;font-size:var(--fs-xl)}
+.wp button{border:1.5px solid ${C.line};background:#fff;border-radius:10px;width:40px;height:var(--tap);font-size:var(--fs-xl)}
 .wp button:disabled{opacity:.35}
 
 /* ---------- Cockpit ---------- */
@@ -957,7 +957,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .seg2 button{border:none;background:transparent;padding:9px 16px;border-radius:9px;font-weight:800;font-size:var(--fs-sm);color:var(--tx-muted);cursor:pointer;font-family:inherit}
 .seg2 button.on{background:#fff;color:var(--tx-gold);box-shadow:0 1px 5px rgba(10,27,46,.14)}
 .seg2.wide{display:flex;width:100%;margin-bottom:12px}
-.seg2.wide button{flex:1}
+.seg2.wide button{flex:1 1 auto}
 .mp{display:inline-flex;align-items:center;gap:8px}
 .mp.center{display:flex;justify-content:center;margin-bottom:14px}
 .mp button{width:34px;height:34px;border-radius:10px;border:1.5px solid ${C.line};background:#fff;font-size:var(--fs-xl);cursor:pointer;color:${C.ink};font-weight:800}
@@ -1719,7 +1719,7 @@ html{scroll-behavior:smooth}
  .hinweis-row{flex-wrap:wrap}
  .fin-form{flex-direction:column;align-items:stretch}
  .fin-form .inp{flex:0 0 auto;width:100%}
- .drow .w150{width:100%}
+ .drow .w150{width:100%}.drow>.ma-punkt+.w150{width:auto;flex:1 1 calc(100% - 40px);min-width:0}
  .plan-toolbar{flex-wrap:wrap;gap:8px}
  .ed-line2{flex-direction:column}
  .edp-row{flex-wrap:wrap}
@@ -2828,8 +2828,8 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-chip{font-size:var(--fs-xxs);font-weight:var(--fw-text);padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 /* F1 (04.09) : .wchip a recu ce filet apres « Ausfallschicht unbezahlt » ; ses cinq soeurs gardaient le nowrap qui les fait deborder — un jeton de deux lignes reste un jeton. */
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
-.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}
-.sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:0 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
+.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}.tbl td>:is(.kf-chip,.wchip){display:inline-block}
+.sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:6px 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
 /* 12.10.2026 · LAUF 4, phase D · LES PASTILLES DE STATUT NE SUIVAIENT PAS LE
    THEME (M4 : 8 occurrences au Diagnose). Les cinq modifiers peignaient avec
    des constantes de build, et seul l orange avait sa reprise sombre : une
@@ -3041,7 +3041,7 @@ td.red,td.red b{color:${C.red}}
 .kf-lt-b b{font-size:var(--fs-xl);color:${C.ink}}
 .kf-lt-b.frei{background:${C.primPale};border-color:${C.primSoft}}
 .kf-lt-b.frei .inp.kf-betrag{width:130px}
-.kf-lt-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kf-lt-akt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.kf-lt-akt>label.fns{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .kf-lt-form{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;border-top:1px dashed ${C.line};padding-top:9px}
 .kf-datei{display:inline-flex;flex-direction:column;gap:6px}
 .kf-datei-bild{max-width:min(340px,100%);border:1px solid ${C.line};border-radius:11px;box-shadow:var(--sh)}
@@ -3365,7 +3365,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .stk .st-warnhint{background:${C.amberSoft};color:${C.amber};font-weight:600}
 /* Formulaire eigene Kosten */
 .stk .st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;margin-top:10px}
-.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}.stk .st-form label.chk{flex-direction:row;align-items:center;gap:8px;min-height:42px;text-transform:none;letter-spacing:0;font-size:var(--fs-sm)}/* 30.10.2026 K1-LOHN-AZK-CSS (Inhaber, Foto 5) : case et legende en ligne, alignees sur les champs voisins */
+.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}.stk .st-form label.chk{flex-direction:row;align-items:center;gap:8px;min-height:42px;text-transform:none;letter-spacing:0;font-size:var(--fs-sm)}/* 30.10.2026 K1-LOHN-AZK-CSS (Inhaber, Foto 5) : case et legende en ligne, alignees sur les champs voisins */.stk .st-form label.chk{flex-direction:row;align-items:center;gap:8px;min-height:var(--tap);align-self:end}
 .stk .st-form .btn{align-self:end;height:42px}
 /* Verdict Defizit-Analyse */
 .stk .st-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-size:var(--fs-md);margin-bottom:14px}
@@ -3700,7 +3700,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .sec-h{
   background:linear-gradient(180deg,#FFFFFF 0%,#FAF6EC 100%);
   border-bottom:1px solid #ECE3D2;
-  align-items:center;flex-wrap:wrap;row-gap:2px;position:relative;
+  align-items:center;flex-wrap:wrap;row-gap:2px;position:relative;padding-right:14px;
 }
 .sec-h:after{content:"";position:absolute;left:0;right:auto;bottom:-1px;
   width:48px;height:2.5px;border-radius:0 3px 3px 0;
@@ -3772,7 +3772,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
     rien a battre, et l ecran du chat garde la sienne, plus specifique. */
  .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 0 8px 8px}
  .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:auto}
- .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}
+ .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}.sec-h>.sec-act{padding-left:14px}
 }
 
 /* ===================================================================
@@ -4024,7 +4024,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    cartes crème, reliefs doux, transitions calmes. Dark inclus.
    ============================================================ */
 /* ---- Onglets du suivi (segments) : pilules raffinées, actif or ---- */
-.mat-verf .seg2{background:transparent;gap:6px;padding:0;border:none;box-shadow:none}
+.mat-verf .seg2{background:transparent;gap:6px;padding:0;border:none;box-shadow:none;align-self:stretch}
 .mat-verf .seg2 button{border:1px solid ${C.line};background:#fff;border-radius:999px;padding:8px 14px;
   font-size:var(--fs-xs);font-weight:800;letter-spacing:.02em;color:var(--tx-body);box-shadow:0 1px 2px rgba(26,39,56,.05);
   transition:border-color .15s,box-shadow .15s,transform .13s,background .15s}
@@ -5259,7 +5259,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:620px){.tbl.tbl-karten td{border-bottom:0;padding:5px 0;text-align:left}.tbl.tbl-karten td.r{text-align:left}}
 @media(max-width:620px){.tbl.tbl-karten td[data-lbl]:before{content:attr(data-lbl);display:block;font-size:var(--fs-xxs);font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted);margin-bottom:3px}}
 @media(max-width:620px){.tbl.tbl-karten td .inp,.tbl.tbl-karten td .datum-feld,.tbl.tbl-karten td select.inp{width:100%;max-width:100%;min-height:44px}}
-@media(max-width:620px){.tbl.tbl-karten td:last-child{display:flex;justify-content:flex-end;padding-top:8px}.tbl.tbl-karten td:last-child .edp-del{min-width:44px;min-height:44px}}
+@media(max-width:620px){.tbl.tbl-karten td:last-child{display:flex;justify-content:flex-end;padding-top:8px}.tbl.tbl-karten td:last-child .edp-del{min-width:44px;min-height:44px}.tbl.tbl-karten tbody td[data-lbl]:last-child,.tbl.tbl-karten tbody td[data-label]:last-child{justify-content:space-between}}
 @media(max-width:620px){.tbl.tbl-karten td .konto-st{gap:10px}.tbl.tbl-karten td .konto-st .linkbtn{min-height:44px;display:inline-flex;align-items:center}}
 [data-theme=dark] .tbl.tbl-karten tbody tr{background:#1B222D;border-color:#28323F}
 /* les largeurs nommees qui remplacent les px du JSX */
@@ -5335,9 +5335,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .tbl.tbl-karten tbody{display:block}
  .tbl.tbl-karten tbody tr{display:block;border:1px solid ${C.line};border-radius:12px;padding:9px 11px;margin-bottom:8px;background:${C.paper}}
  .tbl.tbl-karten tbody tr:hover td{background:transparent}
- .tbl.tbl-karten tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:break-word}
- .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted)}
- .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0}
+ .tbl.tbl-karten tbody td{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:break-word}
+ .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted);text-align:left}
+ .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0;text-align:left}
  .tbl.tbl-karten tbody td:first-child{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};padding:0 0 6px;margin-bottom:5px;border-bottom:1px solid ${C.lineSoft}}
  .tbl.tbl-karten tbody td:first-child:before{content:none}
  .tbl.tbl-karten tbody td.r{text-align:right}
@@ -8071,7 +8071,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* — LA CELLULE D ACTION d une ligne de paie : ses commandes tiennent sur une
      ligne au poste, et le bouton garde sa largeur propre. — */
-.lohn-zeile-akt{white-space:nowrap}
+.lohn-zeile-akt{white-space:nowrap}td.r.lohn-zeile-akt{white-space:normal;text-align:right}td.r.lohn-zeile-akt>*{white-space:nowrap}
 .tbl.lohn-tbl td.lohn-zeile-akt>.btn-prim,
 .tbl.lohn-tbl td.lohn-zeile-akt>.btn-ghost{width:auto}
 
@@ -8103,7 +8103,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   line-height:1.25;padding:0 0 var(--sp-2);margin-bottom:var(--sp-2);
   border-bottom:var(--bd-soft)}
  /* Chaque fait tient sur une ligne : son nom a gauche, sa valeur a droite. */
- .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]{display:flex;align-items:baseline;
+ .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]{display:flex;align-items:center;
   justify-content:space-between;gap:var(--sp-3);padding:var(--sp-1) 0;text-align:right}
  .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]:before{margin-bottom:0;flex:0 0 auto;
   text-align:left}
@@ -11696,7 +11696,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    cellule de la grille et sa cible au doigt tombe sous le minimum. */
 .lnp-nur{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
 .lnp-nur input{width:18px;height:18px;flex:none}
-.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
 .lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
 .lnp-g-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
@@ -11705,13 +11705,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
 .lnp-zeile-an{border-color:${C.prim}}
 .lnp-kopf{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
-.lnp-titel{font-weight:700;color:${C.ink};text-align:left;min-height:var(--tap);
+span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align:left;min-height:var(--tap);
  overflow-wrap:break-word}
 .lnp-nr{color:${C.slate2};font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
-.lnp-meta,.lnp-lage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0}
+.lnp-meta,.lnp-lage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0;font-size:var(--fs-sm)}
 .lnp-naechste{display:flex;flex-wrap:wrap;gap:var(--sp-2);color:${C.slate};
  font-size:var(--fs-xs);overflow-wrap:break-word}
-.lnp-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lnp-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0;align-items:flex-start}.lnp-akt>.lnp-form{order:1;flex:1 1 100%}
 .lnp-akt>button{min-height:44px}
 .lnp-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  padding:var(--sp-2);border-top:1px solid ${C.line}}
@@ -12138,7 +12138,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* -- LES SIX FILTRES. Une rangee de choix discrets : le chip de la maison,
       sa cible au pouce, et son compteur en chiffres tabulaires. -- */
-.aufg-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.aufg-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}@media(min-width:621px){.modnav .aufg-filter>.lbl:first-child{flex:0 0 8.5rem;margin:0}}
 .aufg-filter .chip-pick{min-height:var(--tap);padding-left:var(--sp-3)}
 .aufg-f-z{min-width:22px;padding:0 6px;border-radius:var(--r-voll);
  background:var(--flaeche-tief);color:var(--tx-muted);
@@ -21437,4 +21437,4 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 517 ---- */
 
-`+TABLET_CSS;
+`+TABLET_CSS+QUALITAET_CSS;

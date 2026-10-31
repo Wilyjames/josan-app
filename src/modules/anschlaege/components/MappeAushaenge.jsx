@@ -41,8 +41,7 @@ export function MappeAushaengeListe({ offen = null, onGehZu = null }) {
         {offen.map((a) => (
           <li key={a.id} data-anker="sakra-mappe-aushang" data-aushang={a.id} data-grund={a.grund}>
             <span className="sm-zu-kopf"><b>{a.titel || tt("Aushang")}</b></span>
-            {" · "}
-            <span>{tt(a.grund === "geaendert" ? "geändert seit deiner Bestätigung" : "noch nicht bestätigt")}</span>
+            <span className="sm-sub">{tt(a.grund === "geaendert" ? "geändert seit deiner Bestätigung" : "noch nicht bestätigt")}</span>
           </li>))}
       </ul>
       {typeof onGehZu === "function"

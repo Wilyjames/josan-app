@@ -23,11 +23,13 @@ import { heuteIso } from "../../lib/dates.js";
 import { mitBaustellenAdresse, adresseZusammensetzen } from "../../lib/baustellen-adresse.js";
 import { adressZeilen, adressStand, darfBaustellenAdresseBearbeiten } from "./baustellenAdressen.js";
 
+// r363.6 · K1-CSS-AUDIT-2 (Befund 7 des Koordinators) : neutrale Platzhalter. « Bahnhofstr. 1 /
+// 67655 / Kaiserslautern » in jeder leeren Zeile sah aus wie eine echte Adresse und täuschte.
 const FELDER = [
-  { k: "strasse", label: "Straße Nr.", ph: "Bahnhofstr. 1" },
-  { k: "plz", label: "PLZ", ph: "67655" },
-  { k: "ort", label: "Ort", ph: "Kaiserslautern" },
-  { k: "land", label: "Land", ph: "Deutschland" },
+  { k: "strasse", label: "Straße Nr.", ph: "Straße Nr." },
+  { k: "plz", label: "PLZ", ph: "PLZ" },
+  { k: "ort", label: "Ort", ph: "Ort" },
+  { k: "land", label: "Land", ph: "Land" },
 ];
 const fmtKoord = (x) => (typeof x === "number" ? x.toLocaleString("de-DE", { minimumFractionDigits: 4, maximumFractionDigits: 4 }) : "");
 
@@ -51,7 +53,7 @@ function PruefZelle({ zeile, darf, schreiben }) {
       {(st === "geprueft" || (st == null && gemerkt)) && <span className="wchip green" title={tt("In der echten Adressbasis (OpenStreetMap) gefunden")}>✓ {tt("geprüft")}</span>}
       {st === "unbekannt" && <span className="wchip amber" title={tt("Nicht gefunden — Adresse prüfen oder sie ist neuer als die Karte")}>⚠ {tt("nicht gefunden")}</span>}
       {st === "laeuft" && <span className="fns">…</span>}
-      {st == null && !gemerkt && <button type="button" className="linkbtn" onClick={pruefen}>🌍 {tt("prüfen")}</button>}
+      {st == null && !gemerkt && <button type="button" className="linkbtn" style={{ whiteSpace: "nowrap" }} onClick={pruefen}>🌍 {tt("prüfen")}</button>}
       {(st === "geprueft" || st === "unbekannt" || (st == null && gemerkt)) && <button type="button" className="linkbtn" style={{ marginLeft: 4 }} onClick={pruefen} aria-label={tt("erneut prüfen")}>↻</button>}
       {gemerkt && <span className="fns" style={{ display: "block" }} data-anker="baustellen-adressen.koordinaten">{fmtKoord(f.lat)}, {fmtKoord(f.lon)}</span>}
     </span>
@@ -91,17 +93,18 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
         {" — "}{tt("Eine Adresse je Baustelle, für die ganze App: Unterkunft, Fahrgemeinschaft, Kraftstoff, Leistungsnachweis, Material und Karte lesen sie hier.")}
       </div>
       {!darf && <div className="hint" role="note" data-anker="baustellen-adressen.nur-lesen">🔒 {tt("Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div>}
-      {zeilen.length ? <div className="table-scroll"><table className="tbl">
+      {/* r363.6 (O4) : am Telefon Karten statt einer quer rollenden 7-Spalten-Tabelle (tbl-karten + data-lbl) */}
+      {zeilen.length ? <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
         <thead><tr><th>{tt("Baustelle")}</th>{FELDER.map((f) => <th key={f.k}>{tt(f.label)}</th>)}<th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th></tr></thead>
         <tbody>{zeilen.map((z) => (
           <tr key={z.name} data-status={z.status}>
             <td className="b">{z.name}</td>
             {FELDER.map((f) => (
-              <td key={f.k}><input className="inp cell" data-feld={f.k} aria-label={`${z.name} · ${tt(f.label)}`}
+              <td key={f.k} data-lbl={tt(f.label)}><input className="inp cell" data-feld={f.k} aria-label={`${z.name} · ${tt(f.label)}`}
                 defaultValue={z.felder[f.k] || ""} placeholder={f.ph} disabled={!darf}
                 onBlur={beimVerlassen(z)} /></td>))}
-            <td><PruefZelle zeile={z} darf={darf} schreiben={schreiben} /></td>
-            <td className="r fns">{z.einsaetze}</td>
+            <td data-lbl={tt("Prüfung")}><PruefZelle zeile={z} darf={darf} schreiben={schreiben} /></td>
+            <td className="r fns" data-lbl={tt("Einsätze")}>{z.einsaetze}</td>
           </tr>))}</tbody></table></div>
         : <div className="hint">{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</div>}
     </div>
