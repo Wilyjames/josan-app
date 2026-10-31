@@ -104,6 +104,30 @@ export function zuschlaegeErlaubt(ma) {
 //  « Noch keine AZK-Bewegung »). C'est exactement ce que la décision
 //  interdit. — défaut n°282.
 
+// ---------- B-05 · K1E-16 — LA RÈGLE UP À PARTIR D'UN STICHTAG ----------
+//  K1-Entscheide 31.10.2026, K1E-16 (b) : la règle UP de QCM B3/W1I.5
+//  (UP non payée hors Vollzeit, UP non payée hors AZK-Ist) ne vaut que pour
+//  les mois À PARTIR du Stichtag. Un mois d'avant se calcule avec l'ancienne
+//  règle (UP payée pour tous, toute UP dans l'AZK-Ist), même recalculé.
+//  Le Stichtag est un réglage des Stammdaten (`sd.upRegelAb`, "YYYY-MM-DD"),
+//  posé par le Lohn-Manager dans Lohn → Konditionen ; absent ou illisible =
+//  01.11.2026, le premier mois après la mise en service.
+//  Un mois suit la nouvelle règle si son PREMIER JOUR est au Stichtag ou
+//  après : un Stichtag en milieu de mois laisse ce mois entier à l'ancienne.
+export const UP_REGEL_AB_STANDARD = "2026-11-01";
+const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})$/;
+export function upRegelAb(sd) {
+  const v = sd && sd.upRegelAb;
+  return typeof v === "string" && ISO_TAG.test(v.trim()) ? v.trim() : UP_REGEL_AB_STANDARD;
+}
+export function upRegelNeu(sd, datum) {
+  let ym = "";
+  if (datum instanceof Date) { if (!isNaN(datum)) ym = `${datum.getFullYear()}-${String(datum.getMonth() + 1).padStart(2, "0")}`; }
+  else { const m = /^\s*(\d{4})-(\d{2})/.exec(String(datum == null ? "" : datum)); if (m) ym = `${m[1]}-${m[2]}`; }
+  if (!ym) return true;   // sans date : la règle en vigueur (grille de l'écran, standard affiché)
+  return `${ym}-01` >= upRegelAb(sd);
+}
+
 // ---------- Règles de paie des absences (n°104) ----------
 //  « on doit pouvoir einstellen flexiblement quand le urlaub est payer,
 //  quand le krankheit est payer » — une grille Vertragsart × catégorie.
@@ -111,11 +135,15 @@ export function zuschlaegeErlaubt(ma) {
 //  UP (Schulung) aussi depuis le QCM B3 ; Urlaub/Feiertag/Büro payés pour tous. sd.absenzRegeln =
 //  { [vertragsartId]: { [kategorieId]: true|false } } — une case réglée
 //  dévie du standard pour CE contrat ; case absente = standard.
-export function absenzBezahlt(sd, ma, kategorieId) {
+//  B-05 (K1E-16) : le standard UP de B3 ne vaut que pour les mois à partir du
+//  Stichtag `sd.upRegelAb` (`upRegelNeu`) ; un mois d'avant garde l'ancien
+//  standard (UP payée pour tous), même recalculé. `datum` = le jour de la
+//  catégorie (ISO) ; sans date, la règle en vigueur.
+export function absenzBezahlt(sd, ma, kategorieId, datum) {
   const vertrag = String((ma && ma.vertrag) || "");
   const regel = sd && sd.absenzRegeln && sd.absenzRegeln[vertrag];
   if (regel && regel[kategorieId] != null) return !!regel[kategorieId];
-  if (kategorieId === "krank") return krankBezahlt(ma); if (kategorieId === "up") return istVollzeit(ma);   // QCM B3 (Inhaber, 30.10.2026) : « un mitarbeiter qui va au schulung est payer que s il est vollzeit » — Standard, la grille reste réglable
+  if (kategorieId === "krank") return krankBezahlt(ma); if (kategorieId === "up") return upRegelNeu(sd, datum) ? istVollzeit(ma) : true;   // QCM B3 (Inhaber, 30.10.2026) : « un mitarbeiter qui va au schulung est payer que s il est vollzeit » — Standard, la grille reste réglable
   return true;
 }
 

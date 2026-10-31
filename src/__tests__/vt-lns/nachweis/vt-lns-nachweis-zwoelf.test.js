@@ -651,24 +651,20 @@ describe("BEFUNDE — ce que les douze feuilles ont mis au jour", () => {
     // LA SECONDE FACE, celle qui se lit sur le papier : le Krank d'un Teilzeit
     // est DOCUMENTÉ et non payé (n°64/n°104). Le damier et la ligne « Gesamt »
     // du tableau journalier comptent 190,5 h là où le premier compteur — les
-    // heures PAYÉES — en annonce 174,5 (30.10.2026 · QCM B3 : la UP de 8 h du
-    // Teilzeit n'est plus payée, 182,5 → 174,5). Ces seize heures-là (Krank 8 +
-    // UP 8) restent hors du
+    // heures PAYÉES — en annonce 182,5. Ces huit heures-là restent hors du
     // Grundlohn : c'est la règle, pas un défaut. Ce qui était un défaut, c'est
     // que la troisième case les taise en recopiant la première.
     const nw03 = dok("nw03", "baustelle", "2026-09");
-    expect(nw03.kopf.grundlohnStunden).toBe(174.5);
+    // B-05 (K1E-16, 31.10.2026) : septembre/octobre sont avant le Stichtag UP (01.11.2026) — ancienne règle, UP payée et créditée.
+    expect(nw03.kopf.grundlohnStunden).toBe(182.5);
     expect(nw03.kontrollen.summeZeilen).toBe(190.5);
     expect(nw03.zaehler.kategorien.krank).toBe(8);
     expect(nw03.lohnkosten.kategorien.krank.bezahlt).toBe(false);
-    expect(nw03.zaehler.kategorien.up).toBe(8);
-    expect(nw03.lohnkosten.kategorien.up.bezahlt, "QCM B3 : UP payée en Vollzeit seulement").toBe(false);
-    expect(E2(nw03.kontrollen.summeZeilen - nw03.kopf.grundlohnStunden)).toBe(16);
+    expect(E2(nw03.kontrollen.summeZeilen - nw03.kopf.grundlohnStunden)).toBe(8);
     // 151,5 h à Zulage — les 7,5 h du code 400 n'y sont plus : son taux est
     // EXPLICITE, il dit déjà le total, et aucun Zusatz ne se pose par-dessus
-    // (BEFUND LNS-002). 28.10.2026 · Inhaber : hors du total, qui reste 174,5
-    // (182,5 avant le QCM B3 du 30.10.2026).
-    expect([nw03.kopf.zusLohnkStunden, nw03.kopf.gesLohnStunden]).toEqual([151.5, 174.5]);
+    // (BEFUND LNS-002). 28.10.2026 · Inhaber : hors du total, qui reste 182,5.
+    expect([nw03.kopf.zusLohnkStunden, nw03.kopf.gesLohnStunden]).toEqual([151.5, 182.5]);
     // La ligne « Gesamt » du gabarit porte les 190,5 h, et la case de l'en-tête
     // porte enfin son propre total.
     const d = nachweisVorlageDaten(nw03);

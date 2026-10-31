@@ -76,7 +76,7 @@ import NachweisTab from "./NachweisTab.jsx";
 // Bloc 13 : les défauts ÜZ/NZ/SZ/FZ — placeholders de l'éditeur Konditionen.
 import { NACHWEIS_SAETZE_STANDARD } from "../nachweis.js";
 // n°104 : la grille Absenz × Vertragsart — quand l'absence est-elle payée ?
-import { VERTRAGSARTEN as VERTRAGS_KATALOG, absenzBezahlt } from "../../../lib/vertrag.js"; import { urlaubsentgelt13Wochen } from "../urlaubsentgelt.js";
+import { VERTRAGSARTEN as VERTRAGS_KATALOG, absenzBezahlt, upRegelAb, UP_REGEL_AB_STANDARD } from "../../../lib/vertrag.js"; import { urlaubsentgelt13Wochen } from "../urlaubsentgelt.js";
 import { wochenZiel } from "../vertragsWochen.js";
 import { ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
 const ABSENZ_KATEGORIEN = ZEIT_KATEGORIEN.filter((z) => z.bezahlt);
@@ -2290,6 +2290,18 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               })}</tbody>
             </table>
           </div>
+          {/* B-05 (K1E-16) : à partir de quand la règle UP (Schulung NUR bei Vollzeit
+              bezahlt, unbezahlte UP nicht im AZK-Ist) vaut. Un mois d'avant garde
+              l'ancienne règle, même recalculé. */}
+          <div className="st-form" data-testid="lohn-up-regel-ab-block" style={{ marginTop: 12 }}>
+            <label>{tt("UP-Regel (Schulung) gilt ab")}
+              <GeduldigesFeld className="inp" type="date" data-testid="lohn-up-regel-ab"
+                value={upRegelAb(sd)}
+                pruefen={(v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v || "").trim()) ? "" : "Bitte ein Datum eingeben")}
+                onCommit={(v) => upRegelAbSetzen(sd, setStammdaten, journal, v)} />
+            </label>
+          </div>
+          <div className="hint" style={{ marginTop: 4 }}>{tt("Die Regel „UP nur bei Vollzeit bezahlt, unbezahlte UP nicht im AZK-Ist“ gilt für Monate, die am oder nach diesem Tag beginnen. Frühere Monate rechnen weiter mit der alten Regel (UP für alle bezahlt und im AZK-Ist), auch wenn sie neu gerechnet werden. Standard: 01.11.2026.")}</div>
           {/* 27.10.2026 · R3.2 F1 — décision du propriétaire : une ALTERNATIVE que la
               Lohnbuchhaltung active ou non ; le standard reste 8 h × Grundlohn. */}
           <div className="urlaubsentgelt-wahl" data-anker="lohn-urlaubsentgelt" style={{ marginTop: 12 }}>
@@ -2570,6 +2582,17 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
       </section>
     </div>
   );
+}
+
+// B-05 (K1E-16, K1-Entscheide 31.10.2026) : le Stichtag de la règle UP
+// (QCM B3/W1I.5) — réglé dans Konditionen par le Lohn-Manager ; la règle
+// d'abord, le témoin ensuite (S164-5). Le standard (01.11.2026) n'est pas rangé.
+function upRegelAbSetzen(sd, setStammdaten, journal, wert) {
+  const neuWert = String(wert || "").trim(); const vorher = upRegelAb(sd);
+  if (!neuWert || neuWert === vorher) return;
+  const neu = { ...sd }; if (neuWert === UP_REGEL_AB_STANDARD) delete neu.upRegelAb; else neu.upRegelAb = neuWert;
+  setStammdaten(neu);
+  journal("up_regel_ab_geaendert", { regel: "UP-Regel (Schulung) gilt ab" }, vorher, neuWert);
 }
 
 // ============================================================

@@ -4,6 +4,9 @@
 //       → Standard der Grille Absenzen × Lohn : UP nur Vollzeit (einstellbar).
 //   W1I.5  Schulungstage ins AZK nur, wenn bezahlt.
 //  ROUGE AVANT (feat/qcm-los-b1 @ ed7a3cc1f) : UP für alle bezahlt und im AZK.
+//  B-05 (K1E-16, 31.10.2026) : die Regel gilt ab dem Stichtag `sd.upRegelAb`
+//  (Standard 01.11.2026) — die Fälle mit Datum spielen darum im November ;
+//  vor dem Stichtag : b05-up-regel-stichtag.test.js.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -32,7 +35,7 @@ describe("QCM B3 · Schulung (UP) nur bei Vollzeit bezahlt — Standard, einstel
     expect(absenzBezahlt(sd, { vertrag: "vollzeit_168" }, "up")).toBe(false);
   });
   it("Lohn: 8 h UP bringen bei Teilzeit 0 €, bei Vollzeit Geld", () => {
-    const k = [{ kuerzel: "UP", stunden: 8, datum: "2026-10-05" }];
+    const k = [{ kuerzel: "UP", stunden: 8, datum: "2026-11-05" }];
     const tz = kategorienLohn(SD("teilzeit_80"), { id: "m1", name: "Anna Muster", vertrag: "teilzeit_80" }, k);
     const vz = kategorienLohn(SD("vollzeit_168"), { id: "m1", name: "Anna Muster", vertrag: "vollzeit_168" }, k);
     expect(tz.betrag).toBe(0);
@@ -46,8 +49,8 @@ describe("QCM B3 · Schulung (UP) nur bei Vollzeit bezahlt — Standard, einstel
 });
 
 describe("QCM W1I.5 · Schulungstage ins AZK nur, wenn bezahlt", () => {
-  const nw = (vertrag) => nachweisMonat({ monat: "2026-10", name: "Anna Muster", sd: SD(vertrag),
-    kategorien: [{ kuerzel: "UP", stunden: 8, datum: "2026-10-05" }, { kuerzel: "Krank", stunden: 8, datum: "2026-10-06" }] });
+  const nw = (vertrag) => nachweisMonat({ monat: "2026-11", name: "Anna Muster", sd: SD(vertrag),
+    kategorien: [{ kuerzel: "UP", stunden: 8, datum: "2026-11-05" }, { kuerzel: "Krank", stunden: 8, datum: "2026-11-06" }] });
   it("Teilzeit: UP nicht im AZK-Ist, Krank (unbezahlt, dokumentiert) bleibt wie bisher", () => {
     expect(nw("teilzeit_80").azk.ist).toBe(8);
   });

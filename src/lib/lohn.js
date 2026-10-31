@@ -1149,7 +1149,7 @@ export function kategorienLohn(sd,ma,kategorien=[]){
   for(const k of kategorien||[]){
     const z=zeitKategorie(k&&k.kuerzel);if(!z)continue;
     const std=+(k.stunden)||0;if(!std)continue;
-    const bez=!!(z.bezahlt&&absenzBezahlt(sd,ma,z.id));
+    const bez=!!(z.bezahlt&&absenzBezahlt(sd,ma,z.id,k&&k.datum));   // B-05 (K1E-16) : le jour de la catégorie décide de la règle UP (Stichtag `sd.upRegelAb`)
     const grundK=k&&k.datum?grundlohnAm(sd,ma&&ma.id,k.datum):grundlohnAm(sd,ma&&ma.id);const satzK=z.id==="urlaub"&&k&&Number.isFinite(+k.satz)&&+k.satz>0?Math.max(+k.satz,grundK):grundK;   // 27.10.2026 (R3.2, F1) : le taux des 13 semaines, quand l'option l'a posé sur la ligne · R3.3 : jamais sous le Grundlohn DU JOUR (hausse pendant le congé)
     const rec=je[z.id]||(je[z.id]={kuerzel:z.kuerzel,stunden:0,bezahlt:bez,satz:bez?satzK:0,summe:0});
     rec.stunden=R2(rec.stunden+std);
