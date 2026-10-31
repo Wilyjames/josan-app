@@ -264,7 +264,7 @@ export function sammelMeldungen(haus, erg) {
   if (erg.gut) m.push([`🏠 ${haus.name}: ${zahlDe(erg.gut)} ${tt("zugewiesen")} ✓`, "ok"]);
   if (erg.warnungen.length) m.push([erg.warnungen.map((w) => `${w.name}: ${w.satz}`).join(" · "), "warn"]);
   if (erg.ueber > 0) m.push([`⚠ ${haus.name}: ${tt("überbelegt")} · ${zahlDe(erg.gut)} ${tt("zugewiesen")}, ${tt("frei waren")} ${zahlDe(erg.frei)}`
-    + ` (${datumDe(erg.von)}–${datumDe(erg.bis)}) — ${zahlDe(erg.ueber)} ${tt("ohne Bett")}`, "warn"]);
+    + ` (${erg.von === erg.bis ? datumDe(erg.von) : `${datumDe(erg.von)}–${datumDe(erg.bis)}`}) — ${zahlDe(erg.ueber)} ${tt("ohne Bett")}`, "warn"]);
   if (erg.fehler.length) m.push([erg.fehler.join(" · "), "err"]);
   return m;
 }

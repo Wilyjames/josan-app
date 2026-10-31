@@ -129,6 +129,11 @@ async function lauf() {
             return { ok: k.top >= unten - 1 && ueber === 0 && abgeschnitten === 0, text: `Knopf oben ${Math.round(k.top)} · Karten unten ${Math.round(unten)} · überdeckt ${ueber} · abgeschnitten ${abgeschnitten}` };
           });
           pruefe(`${name}:anfragen-knopf-unter-karten`, lage.ok, lage.text);
+          // DELTA K1-BAU-UKN2 : lange Namen brechen um, statt abgeschnitten zu werden (Telefon).
+          if (breite === 390) {
+            const ab = await block.locator(".ukb-anfrage .ukb-name").evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+            pruefe("390:anfragen-namen-ganz", ab.length === 0, ab.length ? `abgeschnitten: ${ab.slice(0, 3).join(", ")}` : "kein Name abgeschnitten");
+          }
         }
       }
       const daBed = await reiter("unterkunft.seg-bedarf");
@@ -169,6 +174,32 @@ async function lauf() {
           const k2 = await kwText();
           pruefe(`${name}:kw-zurueck`, k2 === k0, `◀ « ${k2} »`);
           if (breite === 390) { const u = await querlauf(page); pruefe("390:kein-querlauf", u <= 2, `${u} px über die Breite`); }
+          // DELTA K1-BAU-UKN2 (ROT K4-PRÜFER-48) : das Ziel des Hakens am Telefon ≥ 44 px,
+          // und das Sammel-Zuweisen SAGT die Überbelegung als « warn » neben « n zugewiesen ✓ ».
+          const ziele = await page.locator('[data-anker="unterkunft.bedarf"] .ukb-wahl').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+          if (breite === 390) pruefe("390:haken-ziel-44", ziele.length > 0 && ziele.every(([w, h]) => w >= 44 && h >= 44), `${ziele.length} Haken, kleinstes ${ziele.length ? ziele.reduce((m, z) => (z[0] * z[1] < m[0] * m[1] ? z : m)).join("×") : "—"} px`);
+          const wahl = await page.locator('[data-anker="unterkunft.bedarf"] .ukb-gruppe').evaluateAll((gs) => {
+            for (let i = 0; i < gs.length; i++) {
+              const n = gs[i].querySelectorAll(".ukb-wahl").length;
+              const haeuser = [...gs[i].querySelectorAll(".ukb-haus[data-haus]")].map((h, j) => ({ j, frei: +h.querySelector("[data-frei]").getAttribute("data-frei") }));
+              const h = haeuser.filter((x) => x.frei < n).sort((a, b) => b.frei - a.frei)[0];
+              if (h) return { g: i, j: h.j, frei: h.frei, n: Math.min(n, h.frei + 1) };
+            }
+            return null;
+          });
+          if (wahl) {
+            const g = page.locator('[data-anker="unterkunft.bedarf"] .ukb-gruppe').nth(wahl.g);
+            for (let i = 0; i < wahl.n; i++) { const l = g.locator(".ukb-wahl").nth(i); await l.scrollIntoViewIfNeeded().catch(() => null); await l.click(); }
+            const knopf = g.locator(".ukb-haus[data-haus]").nth(wahl.j).locator('[data-anker="unterkunft.bedarf.zuweisen"]');
+            await knopf.scrollIntoViewIfNeeded().catch(() => null);
+            await page.screenshot({ path: path.join(AUS, `${MARKE}-${name}-sammel-angekreuzt.png`), fullPage: false });
+            await knopf.click(); await page.waitForTimeout(900);
+            const toasts = await page.locator('[data-testid="toast"]').evaluateAll((els) => els.map((e) => [e.getAttribute("data-typ"), e.innerText.replace(/\s+/g, " ").trim()]));
+            await page.screenshot({ path: path.join(AUS, `${MARKE}-${name}-sammel-warnung.png`), fullPage: false });
+            const ok = toasts.find(([t, x]) => t === "ok" && /zugewiesen ✓/.test(x));
+            const warn = toasts.find(([t, x]) => t === "warn" && /überbelegt/.test(x));
+            pruefe(`${name}:sammel-warnung`, !!ok && !!warn, `${wahl.n} Köpfe, ${wahl.frei} frei → ${toasts.map(([t, x]) => `[${t}] ${x}`).join(" | ").slice(0, 260)}`);
+          } else pruefe(`${name}:sammel-warnung`, false, "keine Gruppe mit mehr Haken als freien Betten in den Demodaten");
         }
       }
       if (PRUEFEN) pruefe(`${name}:ohne-fehler`, kaputt.length === 0, kaputt.slice(0, 2).join(" | "));
