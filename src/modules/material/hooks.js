@@ -5,7 +5,7 @@
 //  (lagerInventar/inventarRadar), en croisant l'inventaire avec le Verlauf
 //  de la planification → suivi TEMPS RÉEL.
 // ============================================================
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react"; import { rueckgabenNachholenBeimOeffnen } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository } from "./repository.js";
@@ -19,7 +19,7 @@ export function useMaterial() {
     queryKey: ["material", "inventar"],
     queryFn: () => materialRepository.uebersicht(),
   });
-  const daten = q.data || LEER;
+  const daten = q.data || LEER; useEffect(() => { if (q.data) rueckgabenNachholenBeimOeffnen(); }, [q.data]);
 
   return useMemo(() => {
     // Une mutation Material n'est jamais locale a un seul ecran : Bestand,

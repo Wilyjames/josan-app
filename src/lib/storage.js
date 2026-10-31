@@ -2669,3 +2669,6 @@ function teilMitGrund(x){
   const teilText=!art?"vom Server abgelehnt":TEIL_GRUND_TEXT[art]||`vom Server abgelehnt (Code ${f.code||f.status||"?"})`;
   return {...x,teilGrund:art,teilText,teilVersuche:Number(e.teilVersuche)||0,teilAutoAus:teilAutoAus(e)};
 }
+// K1-MATERIAL-FIX (31.10.2026, Teil A) — l'entrée en file d'une clé pour le compte connecté : `{ json, grund, teilVersuche, server }`
+// (server = le dernier état lu du serveur, le miroir) ou null. Lecture seule : la file n'est pas touchée (src/modules/material/rueckgabeTuer.js).
+export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;kontoAngleichen();const key=echteKey(rohKey);const e=ausstandLesen()[key];if(!e||typeof e.json!=="string")return null;let server=null;try{server=typeof localStorage!=="undefined"?localStorage.getItem("spiegel:"+key):null;}catch{server=null;}return {json:e.json,grund:e.grund||"netz",teilVersuche:Number(e.teilVersuche)||0,server};}

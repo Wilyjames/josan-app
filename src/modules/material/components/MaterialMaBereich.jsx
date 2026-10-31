@@ -22,7 +22,7 @@ import { matDeepLink } from "../../../lib/qr.js";
 // il était exporté, traduit, et ce fichier ne le lisait pas.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { useMaterial } from "../hooks.js";
-import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../logic.js";
+import { meinMaterial, meinVerlauf, artikelStand, matArtikelCode, matEinheitCode, matKategorieLabel, matKategorieIcon, offeneRueckgabeMenge, geplanteAusgabe, einheitFehler, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../logic.js"; import { nichtGesendetIds, NICHT_GESENDET_WORT } from "../rueckgabeTuer.js"; import { ausstandEintrag } from "../../../lib/storage.js";   // K1-MATERIAL-FIX 31.10 : une Rückgabe seulement garée sur l'appareil le DIT
 import MaterialScan from "./MaterialScan.jsx";
 
 // Bloc 2 (mission 48) : dans le scan du matériel, JAMAIS un nom de Baustelle
@@ -93,7 +93,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
   const mat = useMaterial();
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
-  const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]);
+  const rueckgaben = useMemo(() => mat.rueckgaben || [], [mat.rueckgaben]); const ungesendet = useMemo(() => nichtGesendetIds(ausstandEintrag("state:material")), [mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps -- K1-MATERIAL-FIX : la file se relit avec le magasin
   const mein = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
   const baustellen = useMemo(() => meineBaustellen(weeks, maName), [weeks, maName]); const { openId, bsAusgabe, setBsAusgabe, bsOeffnen } = useBaustellenQrDeep({ openIdRoh, laedt: mat.laedt, nurLesen, toast, onOpenConsumed, sperrwort: MA_ANSICHT_SPERRWORT });   // Meldung 11 : ?mat=bs.<jeton> ouvre la liste d'Ausgabe de la Baustelle
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
@@ -414,14 +414,14 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             : <div className="ma-mat-grid">
                 {mein.map((m) => {
                   const a = inventar.find((x) => x.id === m.artikelId);
-                  const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: m.artikelId, baustelle: m.baustelle, maId, maName });
+                  const pending = offeneRueckgabeMenge(rueckgaben, { artikelId: m.artikelId, baustelle: m.baustelle, maId, maName }); const nichtGesendet = rueckgaben.some((r) => r && ungesendet.has(r.id) && r.artikelId === m.artikelId && clean(r.baustelle) === clean(m.baustelle));
                   return (
                     <article key={m.artikelId + "|" + m.baustelle} className="ma-mat-card">
                       <div className="ma-mat-card-top"><span className="ma-mat-card-icon">{matKategorieIcon(m.kategorie)}</span>
                         <div><b>{m.name}</b><small>{matKategorieLabel(m.kategorie)}</small></div>
                         <strong className="ma-mat-qty">{m.menge}</strong></div>
                       <div className="ma-mat-meta"><span>🚧 {m.baustelle}</span><span>🕒 {tt("seit")} {zeit(m.seit)}</span></div>
-                      {pending > 0 && <div className="okrow warte">⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>}
+                      {pending > 0 && (nichtGesendet ? <div className="warnrow">⚠ <span>{tt(NICHT_GESENDET_WORT)}</span></div> : <div className="okrow warte">⏳ <span>{pending} {tt("zur Prüfung eingereicht — Bestand noch unverändert")}</span></div>)}
                       {a && <button className="ma-mat-qr-preview no-print" onClick={() => setAktiv(a)}
                         aria-label={`${tt("QR-Code")} ${m.name}`}>
                         <QrCode value={matDeepLink(a.id)} size={92} label={matArtikelCode(a)} badge={matKategorieIcon(a.kategorie)} />
@@ -429,7 +429,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                       </button>}
                       {a && <button className="ma-mat-return no-print" disabled={nurLesen || pending >= m.menge}
                         title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
-                        onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {pending >= m.menge ? tt("Rückgabe wird geprüft") : tt("Ins Lager zurückbringen")}</button>}
+                        onClick={() => { if (nurLesen) return; setAktiv(a); }}>↩ {pending >= m.menge ? tt(nichtGesendet ? NICHT_GESENDET_WORT : "Rückgabe wird geprüft") : tt("Ins Lager zurückbringen")}</button>}
                     </article>
                   );
                 })}
@@ -450,7 +450,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                     ? (b.quelle === "storno" ? "Ausgabe storniert"
                       : b.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : "zurückgebracht")
                     : b.typ === "pruefung"
-                    ? (b.status === "akzeptiert" ? "Rückgabe akzeptiert" : b.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung")
+                    ? (b.status === "akzeptiert" ? "Rückgabe akzeptiert" : b.status === "abgelehnt" ? "Rückgabe abgelehnt" : ungesendet.has(String(b.id).replace(/^pruefung:/, "")) ? NICHT_GESENDET_WORT : "Rückgabe in Prüfung")
                     : "mitgenommen")} · {b.baustelle || "—"}</small>
                   {/* n°157 : une Ausgabe annulée le DIT — et dit pourquoi (règle du 09.08 :
                       un refus exige son motif). Le motif vit déjà sur l'écriture. */}
