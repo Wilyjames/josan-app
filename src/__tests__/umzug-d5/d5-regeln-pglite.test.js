@@ -193,10 +193,10 @@ describe("D5 · Typen-Standardpflege — zwei Geräte legen denselben Standard a
 });
 
 // KERN v2d ③ : « steht ein Eintrag schon genau so da → ok ». Zwei VERSCHIEDENE Gesten mit demselben
-// Ergebnis an einer Zähler-Zeile verlieren dann eine Buchung (vorher : Kollision). Erwartet ROT, bis der
-// KERN die Idempotenz auf wirklich gleiche Gesten begrenzt (oder D5 `pruefen` nutzt) — gemeldet.
+// Ergebnis an einer Zähler-Zeile verloren dort eine Buchung (vorher : Kollision). Behoben seit KERN v2g (C)
+// « Idempotenz je Geste » (31ca0dbe9) : KERN_ROT leer, der Fall läuft als it (R42 A1).
 const KERN_ROT = Object.freeze({
-  v2d_idempotenz_zaehler: "KERN v2d ③ : gleiches Ergebnis an der Wächter-Zeile gilt als erledigt — PSA-Bestand verliert eine Bestellung",
+  // leer seit KERN v2g (C) / v2h 31ca0dbe9 : v2d_idempotenz_zaehler behoben.
 });
 const kernIt = (name) => (KERN_ROT[name] ? it.fails : it);
 describe("D5 · Wächter-Zeile mit GLEICHEM Ergebnis (KERN v2d Idempotenz)", () => {
