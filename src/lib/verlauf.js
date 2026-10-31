@@ -23,10 +23,11 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit } from "./storage.js";
+import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich, aufSchreiben, sGetPraefixMit, zeilenTuerSetzen, ZEILE_WARTET } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
-import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen } from "./verlaufTabelle.js";
+import { verlaufModus, tabelleAnhaengen, tabelleLesen, liveGrenze, tabelleFehlt, zugriffId, verlaufNurEinfuegen, vereinigen, verlaufZeileSchreiben } from "./verlaufTabelle.js";
+import { netzFehler } from "./schreibZeile.js";
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
@@ -1536,3 +1537,42 @@ async function kvMitTabelle(kvLesen, tabelleLesenP) {
   const [kv, tab] = await Promise.all([kvLesen, tabelleLesenP]);
   return verlaufMarkiert(vereinigen(kv, tab), !!(kv && kv.unvollstaendig) || !!(tab && tab.unvollstaendig));
 }
+
+// ============================================================
+//  K1-UMZUG-U1 (31.10.2026, Koordinator #43 6541726201 / KERN #43 6542012254) —
+//  DIE TÜR DER eventlog-FAMILIE AM KERN (storage.js zeilenTuerSetzen).
+//
+//  Bei `read_from["schreib_zeile.eventlog"] = "ein"` (mit verlauf = 'dual')
+//  schreibt KEIN Gerät mehr state:eventlog* : `logEreignis` geht schon den
+//  Weg « insert seul » (verlaufNurEinfuegen), und was sonst noch einen Wert
+//  der Familie schreiben will (Kaskade, Backup, Demo, eine wartende Schlange
+//  von vor dem Umschalten) landet HIER : die Einträge einer Liste gehen als
+//  Zeilen an `verlauf_anhaengen` (idempotent über die id, ein anderer Inhalt
+//  unter derselben id = Konflikt, abgelegt, nichts verworfen) ; ein Zähler,
+//  eine leere Liste (Reset), ein Eintrag ohne id : der Server hält den KV
+//  (trg_u1_eventlog_kv_nachziehen, trg_39) — nichts wird gelöscht, nichts
+//  geht verloren, die Tabelle ist die Quelle. Netz weg : die Schlange.
+// ============================================================
+const eventlogSchluessel = (k) => { const s = String(k || ""); return s === EVENTLOG_KEY || s.startsWith("state:eventlog_"); };
+async function eventlogZurTuer(wert, { warten = false } = {}) {
+  const liste = (Array.isArray(wert) ? wert : []).filter((e) => e && typeof e === "object" && e.id != null && e.aktion);
+  let neu = 0, bereits = 0, konflikt = 0;
+  try {
+    for (let i = 0; i < liste.length; i += 50) {
+      const r = await tabelleAnhaengen(liste.slice(i, i + 50));
+      neu += Number(r && r.neu) || 0; bereits += Number(r && r.bereits) || 0; konflikt += Number(r && r.konflikt) || 0;
+    }
+  } catch (e) {
+    if (warten && netzFehler((e && e.cause) || e)) return ZEILE_WARTET;
+    throw e;
+  }
+  if (neu) { try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ } }
+  return { ok: true, tuer: "verlauf_anhaengen", neu, bereits, konflikt };
+}
+zeilenTuerSetzen({
+  domaene: "eventlog",
+  passt: eventlogSchluessel,
+  an: verlaufZeileSchreiben,
+  schreiben: (key, wert) => eventlogZurTuer(wert, { warten: true }),
+  nachsenden: (key, json) => { let w = null; try { w = JSON.parse(json); } catch { /* illisible : rien à envoyer */ } return eventlogZurTuer(w); },
+});
