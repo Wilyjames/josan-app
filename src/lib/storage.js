@@ -2789,17 +2789,17 @@ async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp){
   const t=zeilenTuerFuer(key);if(!t)return ZEILE_BLOB;
   const wart=ausstandLesen()[key];
   const basisJson=wart&&zeileKontoPasst(wart)&&typeof wart.zeileBasis==="string"?wart.zeileBasis:typeof zb==="string"?zb:null;   // v2c ⑤ (D7-Review) : la base D'OÙ VIENT la valeur (sa génération), jamais « le dernier lu »
-  if(basisJson==null&&t.basisNoetig!==false)return ZEILE_BLOB;   // v2c (Deploy-Review KERN v2 ① HOCH) : pas de base connue = le chemin d'aujourd'hui, JAMAIS une relecture comme base (elle effacerait en silence ce que d'autres ont écrit depuis la lecture d'où vient la valeur)
+  const ohne=basisJson==null&&t.basisNoetig!==false;if(ohne&&typeof t.ohneBasis!=="function")return ZEILE_BLOB;   /* r363.7.1 (Deploy LOW 1, #43 6543585902) : sans base la porte n'écrit JAMAIS ; `ohneBasis` = ce que le domaine fait d'aujourd'hui AVANT le blob (lohnsaetze : les taux par lohnsatz_schreiben), mêmes refus que la porte */   // v2c (Deploy-Review KERN v2 ① HOCH) : pas de base connue = le chemin d'aujourd'hui, JAMAIS une relecture comme base (elle effacerait en silence ce que d'autres ont écrit depuis la lecture d'où vient la valeur)
   const basis=basisJson!=null?JSON.parse(basisJson):undefined;   // une porte sans base (append-only, eventlog : basisNoetig:false) n'en a pas besoin
   let r;
-  try{ZEILE_GESTE.jetzt=(wart&&zeileKontoPasst(wart)&&wart.zeileGeste)||zeileGesteNeu();ZEILE_GESTE.basisV=wart&&zeileKontoPasst(wart)&&typeof wart.zeileBasis==="string"&&wart.zeileBasisV!=null?wart.zeileBasisV:zeileTextVersion(key,basisJson);const lauf=t.schreiben(key,val,basis,ent,wart&&Array.isArray(wart.zeilePruefen)?wart.zeilePruefen:zp);ZEILE_GESTE.jetzt=null;ZEILE_GESTE.basisV=null;r=await lauf;}
+  try{ZEILE_GESTE.jetzt=(wart&&zeileKontoPasst(wart)&&wart.zeileGeste)||zeileGesteNeu();ZEILE_GESTE.basisV=wart&&zeileKontoPasst(wart)&&typeof wart.zeileBasis==="string"&&wart.zeileBasisV!=null?wart.zeileBasisV:zeileTextVersion(key,basisJson);const lauf=ohne?t.ohneBasis(key,val):t.schreiben(key,val,basis,ent,wart&&Array.isArray(wart.zeilePruefen)?wart.zeilePruefen:zp);ZEILE_GESTE.jetzt=null;ZEILE_GESTE.basisV=null;r=await lauf;}
   catch(e){
     if(istKollision(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);zeileBasisVerwerfen(key);throw e;}   // comme une VRAIE collision d'aujourd'hui : rien n'est écrit, le geste le sait
     if(istSchrumpfRefus(e)){memZurueck(key,memGab,memVorher);ausstandErledigt(key,json);e.schrumpf=true;schrumpfRefusMelden(key);throw e;}
     if(istSitzungTot(e)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");throw e;}
     ausstandGrundSetzen(key,"verweigert");throw e;   // refus du serveur (droit, forme) : l'attente reste, nommée
   }
-  if(r===ZEILE_BLOB)return r;
+  if(ohne||r===ZEILE_BLOB)return ZEILE_BLOB;   // r363.7.1 : sans base, quoi que rende `ohneBasis`, le chemin d'aujourd'hui
   if(r===ZEILE_WARTET){console.warn("[storage] hors ligne — la ligne attend dans la file:",key);return;}
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
   const gespeichert=r&&typeof r.basis==="string"?r.basis:json;spiegel(key,json);zeileTextV(key,gespeichert,r&&r.version);zeileGeschrieben(key,json,gespeichert,r&&r.version);zeileBeobachtet(key,gespeichert,true);   /* v2e (LOW) : le miroir suit la ligne écrite, comme le blob */zeileHerkunft(key,val,gespeichert,zeileUhr());   // K1-UMZUG-U2 (cd46da526) + B5 + v2f (R13 B1) : `basis` d'une porte = l'ENVOYÉ où SEULES les lignes de la geste portent leur texte stocké (contrat des portes, kvEintraege.basisMitGespeichert ; la porte U2 le tient déjà) — jamais les lignes étrangères d'une projection. C'est la base suivante : ZEILE_STAND, attente plus récente, génération de `val`
@@ -2824,7 +2824,7 @@ async function zeilenTuerNachsenden(key,eintrag){
   if(r===ZEILE_BLOB||r===false)return false;   // pas de base de ligne (attente d'avant la porte) ou porte absente : le rejeu d'aujourd'hui
   if(r===ZEILE_WARTET)throw new TypeError("Failed to fetch");   // toujours hors ligne : l'attente reste
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
-  {const g=r&&typeof r.basis==="string"?r.basis:eintrag.json;zeileTextV(key,g,r&&r.version);zeileGeschrieben(key,eintrag.json,g,r&&r.version);}return true;   // K1-UMZUG-U2 + B5 : `basis` comme plus haut
+  if(r&&r.verworfen){const o=ausstandLesen();if(o[key]&&zeileKontoPasst(o[key])&&o[key].json===eintrag.json)ausstandErledigt(key,eintrag.json);return true;}{const g=r&&typeof r.basis==="string"?r.basis:eintrag.json;zeileTextV(key,g,r&&r.version);zeileGeschrieben(key,eintrag.json,g,r&&r.version);}return true;   // K1-UMZUG-U2 + B5 : `basis` comme plus haut · r363.7.1 (Deploy LOW 4) : une attente VERWORFEN n'a rien écrit — elle sort de la file, mais ne devient JAMAIS la base (ZEILE_STAND reste le dernier lu)
 }
 
 // ============================================================
@@ -2886,3 +2886,4 @@ function zeileBasisAusVerlauf(key,st,val){try{
   return st;
 }catch{return null;}}
 export function _zeileFensterFuerBank(ms){/* banc : le temps passe */for(const h of ZEILE_VERLAUF.values())for(const e of h.rows.values())if(e.wechsel)e.wechsel-=ms;}
+export function _zeileStandFuerBank(key){/* banc (r363.7.1, LOW 4) : lecture seule de la base de ligne */return ZEILE_STAND.get(key);}

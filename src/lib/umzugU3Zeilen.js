@@ -81,6 +81,10 @@ export function u3ZeilenAnmelden({ domaene, re, teile, fluechtig = false, saetze
       if (fluechtig && r === ZEILE_WARTET) throw fluechtigFehler(key);
       return r;
     },
+    // r363.7.1 (Deploy LOW 1, #43 6543585902) : ohne als Basis gelesenen Stand schreibt die Tür nie (KERN v2h) ;
+    // storage.js ruft dann DIES statt `schreiben` : die vorgemerkten Sätze gehen den Weg von heute (lohnZuerst :
+    // lohnsatz_schreiben mit Rechten und geaendert_von) VOR dem Blob, und die Vormerkung bleibt nicht liegen.
+    ...(saetze ? { ohneBasis: async (key, wert) => { const v = vormerkungNehmen(key, wert); if (v && v.heute) await v.heute(); return ZEILE_BLOB; } } : {}),
     nachsenden: (key, json, eintrag) => {
       if (fluechtig) return { ok: true, verworfen: true, nachlesen: true };   // Befund 2 : eine wartende Pastille wird verworfen, der Schlüssel neu gelesen
       if (!eintrag || typeof eintrag.zeileBasis !== "string" || alsTeilGelesen(key)) return ZEILE_BLOB;
