@@ -469,3 +469,5 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 15:08Z F95: R38 GRÜN 1a65520a9 nur ohne KERN v2d (#43 6545128442). Koordinator (#43 6545138437): r363.7 nur nach-kern-Variante (Gesten aus S.sGet, it.fails→it, rc 0 auf KERN-Baum, M-N1 rot), Frist 16:30Z, sonst baut K1. K4-N1-BAU beauftragt (now).
 - 15:15Z K4-N1-BAU Nachtrag #43 6545238326: f13645462+ae7d02977 rot auch ohne N1-Bank → bestehende D8-Bänke brechen mit KERN v2d (Fall bei FEHLER-1u/Deploy/U1). Inhaber: GitHub-Sicherung jetzt.
 - 15:19Z FEHLER 100 OFFEN (FEHLER-1u #43 6545259748). Zug r363.6 = 9c0bf61d7. nach-kern noch ad1043ff0 (Mess-Merge). Sicherungs-Weisung an N1-BAU + FEHLER-1u gesendet.
+- 15:20:08Z Post F100-Besitzer-Bestellung (Deploy, cc U1) + F98 MONTAGE BITTE. Register docs/montage ac0671ded (100 ok).
+- 15:21Z TAKT 29 (6545301283): F100 erwartet, gehört zu r363.7; ae7d02977 nur MIT wip/umzug-u8-kern-faa @ e0cc7f4677 (Deploy); R40 misst bis 16:45Z. F90+F92 ZU (R37). 31ca0dbe9 liegt beim Inhaber, K1 montiert nicht. → N1-BAU: Zusatzmessung mit e0cc7f4677.
