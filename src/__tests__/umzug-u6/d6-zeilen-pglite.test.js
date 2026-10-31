@@ -425,16 +425,16 @@ describe("D6 · Write-Skew : Regeln über mehrere Einträge", { timeout: 120000 
 
   it("R5 wa : « schon gesendet » je Woche+Person — zwei Geräte senden gleichzeitig → eine Kollision", async () => {
     const k = W + "_anna probe";
-    const r = await frischStart("state:wa", {});
+    await frischStart("state:wa", {});
     expect((await tuerB("state:wa", [{ id: k, alt: null, neu: "2026-10-18T10:00:00Z" }])).ok).toBe(true);
-    const e = await S.sSet("state:wa", { ...r, [k]: "2026-10-18T10:00:01Z" }).then(() => null, (x) => x);
+    const e = await S.sSet("state:wa", { [k]: "2026-10-18T10:00:01Z" }).then(() => null, (x) => x);
     expect(e && e.zeilenKonflikt).toEqual({ teil: "", id: k });
   });
 
   it("R6 durchfuehrung : Massengeste « alle durchgeführt » gegen gleichzeitiges « nicht durchgeführt » einer Schicht → alles oder nichts, B steht", async () => {
     const ka = W + "_anna probe", kb = W + "_bert probe";
     const start = { [ka]: { schichten: {} }, [kb]: { schichten: {} } };
-    const r = await frischStart("state:durchfuehrung", start);
+    await frischStart("state:durchfuehrung", start);
     const nd = { schichten: { "b8:t1": { st: "nicht_durchgefuehrt", grundId: "krank" } } };
     expect((await tuerB("state:durchfuehrung", [{ id: kb, alt: start[kb], neu: nd }])).ok).toBe(true);
     const alle = { schichten: { "b8:t1": { st: "durchgefuehrt" } } };
