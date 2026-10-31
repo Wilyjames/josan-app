@@ -4,7 +4,7 @@
 //  storage.js echt (Gerät A, Konto master). Gerät B = zweites master-Konto,
 //  das zwischen Lesen und Schreiben von A den ganzen Wert mit dem CAS von
 //  heute schreibt. M = ein Mitarbeiter-Konto (Rechte-Probe).
-//  Schalter : read_from["schreib_zeile.<d>"] = "ein" (KERN U1, 066f9191b).
+//  Schalter : read_from["schreib_zeile.<d>"] = "ein" (KERN U1).
 //  DATEN ERFUNDEN.
 // ============================================================
 import fs from "node:fs";

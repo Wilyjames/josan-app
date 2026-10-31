@@ -1,7 +1,7 @@
 // ============================================================
 //  K1-UMZUG-D5 · JEDE ENTITÄT IHRE ZEILE für app:stammdaten, state:verwaltung,
 //  state:personalakte, state:qualis, state:fuhrpark, state:dispoprofiles.
-//  Am KERN von K1-UMZUG-U1 (066f9191b, kv_zeilen_setzen + storage.js-Haken),
+//  Am KERN von K1-UMZUG-U1 (v2c, c52db4b7b : kv_zeilen_setzen + storage.js-Haken),
 //  Anmeldung 20261031500100 + lib/umzug/d5Zeilen.js. Echte supabase.js +
 //  storage.js gegen PGlite. Je Domäne :
 //   (a) zwei Geräte, VERSCHIEDENE Entitäten → beide bleiben, 0 Kollision, A
@@ -14,9 +14,8 @@
 //  Schreibrecht (Prod : 3 « verweigert » eines MA-Kontos).
 //  Dazu (k) Kaskade/Backup/Demo/Outbox schreiben über sSet : bei EIN keine
 //  Blob-Schreibung (stellvertretend : Löschkaskade-Form baustellenAdr).
-//  Basis 6da8927e0 ohne KERN : (a) und (r) ROT (« Kollision: <key> »). Mit KERN 066f9191b :
-//  alles grün ; (f) RPC fehlt → kein Rückfall (KERN-Fehler 8, Review U1) steht in
-//  KERN_ROT und läuft als it.fails. DATEN ERFUNDEN.
+//  Basis 6da8927e0 ohne KERN : (a) und (r) ROT (« Kollision: <key> »). Mit KERN v2c :
+//  alles grün, KERN_ROT leer ((f) RPC fehlt → ZEILE_BLOB, Fehler 8 behoben). DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { G } from "../w4/_pglite-rest.js";
@@ -142,7 +141,7 @@ describe("D5 · Kaskade / Backup / Demo / Outbox — bei EIN keine Blob-Schreibu
 });
 
 // KERN-Nachtrag (Review U1, Fehler 7 und 8) : Entfernen über die Tür und Rückfall bei fehlender RPC.
-// Der Client sendet nur `alt` (kein version-CAS, Fehler 6). Diese Bänke dürfen rot sein, bis der neue KERN kommt.
+// Der Client sendet nur `alt` (kein version-CAS).
 describe.each(DOM)("D5 · $key · $teil — KERN-Nachtrag", (x) => {
   const [e1, e2] = x.ids;
   it("(e) Entfernen über die Tür : A entfernt Entität 2, B ändert Entität 1 → beide bleiben, 0 Kollision, kein Blob", async () => {
@@ -167,10 +166,10 @@ describe.each(DOM)("D5 · $key · $teil — KERN-Nachtrag", (x) => {
   });
 });
 
-// Erwartet ROT, solange der KERN den Fehler trägt (Review U1). Mit dem
-// korrigierten KERN wird `it.fails` hier rot : dann den Eintrag streichen.
+// Erwartet ROT, solange der KERN einen Fehler trägt (it.fails). Ist er behoben,
+// wird it.fails rot : dann den Eintrag streichen.
 const KERN_ROT = Object.freeze({
-  f_rpc_fehlt: "KERN-Fehler 8 (066f9191b) : fehlt kv_zeilen_setzen, wirft zeileSchreiben statt ZEILE_BLOB",
+  // leer seit KERN v2c (c52db4b7b) : f_rpc_fehlt (Fehler 8) behoben — tuerFehlt → ZEILE_BLOB.
 });
 const kernIt = (name) => (KERN_ROT[name] ? it.fails : it);
 
@@ -178,13 +177,16 @@ describe("D5 · KERN-Nachtrag — RPC fehlt (Server ohne KERN-Migration)", () =>
   kernIt("f_rpc_fehlt")("(f) ohne kv_zeilen_setzen fällt der Client auf den heutigen Weg zurück (ZEILE_BLOB), die Geste geht durch", async () => {
     const x = DOM[4];   // state:qualis
     const r = await start(x.key, x.d, true, WERTE[x.key]);
-    await admin("alter function public.kv_zeilen_setzen(text, jsonb) rename to kv_zeilen_setzen_d5_weg");
+    const umbenennen = (von, nach) => admin(`do $$ declare f regprocedure; begin
+      for f in select p.oid::regprocedure from pg_proc p where p.proname = '${von}' and p.pronamespace = 'public'::regnamespace loop
+        execute format('alter function %s rename to ${nach}', f); end loop; end $$`);
+    await umbenennen("kv_zeilen_setzen", "kv_zeilen_setzen_d5_weg");   // alle Überladungen (KERN v2 : 3 Argumente)
     try {
       G.protokoll.length = 0;
       const e = await S.sSet(x.key, mit(x, r, x.ids[1], "R")).then(() => null, (f) => f);
       expect(nachweis(e), "kein Fehler für die Geste").toBeNull();
       expect(ganz(x.key).length, "heute : der ganze Wert").toBeGreaterThan(0);
       expect(x.hol((await zeile(x.key)).wert, x.ids[1])).toEqual(x.aend(x.hol(WERTE[x.key], x.ids[1]), "R"));
-    } finally { await admin("alter function public.kv_zeilen_setzen_d5_weg(text, jsonb) rename to kv_zeilen_setzen"); }
+    } finally { await umbenennen("kv_zeilen_setzen_d5_weg", "kv_zeilen_setzen"); }
   });
 });

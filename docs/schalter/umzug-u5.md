@@ -106,6 +106,6 @@ Der Rollback der Regeln steht im Kopf von `20261031500200`.
 
 ## Bekannte Grenzen
 
-- **KERN 066f9191b:** Fehlt die RPC `kv_zeilen_setzen` (Migration nicht eingespielt), fällt der Client nicht auf den heutigen Weg zurück. Die Geste scheitert dann mit einem Fehler (Fehler 8 laut Review U1). Deshalb den Schalter erst einschalten, wenn der korrigierte KERN eingespielt ist.
-- **Outbox:** Eine Schreibung, die wegen eines Netzfehlers wartet, wird für diese Domänen noch als ganzer Wert nachgesendet. Die generische Tür des KERN hat kein `nachsenden`.
+- **KERN v2c:** Fehlt die RPC `kv_zeilen_setzen` (KERN-Migration u1_kern_schreib_zeile nicht eingespielt), fällt der Client auf den heutigen Weg zurück (ZEILE_BLOB); Bank (f) grün.
+- **Outbox:** Eine wartende Schreibung geht mit der Basis vor der Unterbrechung in Zeilen nach (`nachsenden`, wie `zeilenDomaeneAnmelden` des KERN v2). Ohne gespeicherte Basis (Wartendes von vor dem Einschalten) gilt der heutige Weg.
 - **Zahl-ids:** Eine Fiche in `app:stammdaten.mitarbeiter` mit Zahl-id und ein Feld des Werts außerhalb der Spezifikation gehen den heutigen Weg (ganzer Wert). Das ist sicher, aber nicht je Zeile.

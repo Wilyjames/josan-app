@@ -55,8 +55,10 @@ describe("D5 · Schreibstellen", () => {
 
   it("der Haken des KERN steht in sSet und im Nachsenden", () => {
     const s = lies("lib/storage.js");
-    expect(s).toMatch(/export async function sSet\([^\n]*\n\s*if\(zeilenTuerZu\(key\)\)\{const zt=await zeilenTuerSchreiben\(key,val\)/);
-    expect(s).toMatch(/if\(zeilenTuerZu\(key\)\)\{try\{if\(await zeilenTuerNachsenden\(key,o\[key\]\)\)/);
+    // KERN v2 : sSet merkt die Tür (`tuer=zeilenTuerZu(key)`) und schreibt in der Schlange über zeilenTuerInDerSchlange ; das Nachsenden über zeilenTuerNachsenden
+    expect(s).toMatch(/export async function sSet\([^\n]*const tuer=zeilenTuerZu\(key\)/);
+    expect(s).toMatch(/=await zeilenTuerInDerSchlange\(key,/);
+    expect(s).toMatch(/if\(zeilenTuerZu\(key\)\)\{try\{if\(await seriellSchreiben\(key,\(\)=>zeilenTuerNachsenden\(key,/);
   });
 
   it("main.jsx lädt die Anmeldung der sechs Domänen", () => {

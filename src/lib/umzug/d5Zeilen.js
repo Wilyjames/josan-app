@@ -2,7 +2,7 @@
 //  K1-UMZUG-D5 (vormals U5, 31.10.2026) — JEDE DOMÄNE IHRE ZEILE :
 //  app:stammdaten, state:verwaltung, state:personalakte, state:qualis,
 //  state:fuhrpark, state:dispoprofiles — am KERN von K1-UMZUG-U1
-//  (066f9191b : kv_zeilen_setzen, storage.js zeilenTuerSetzen,
+//  (KERN v2c : kv_zeilen_setzen, storage.js zeilenTuerSetzen,
 //  lib/schreibZeile.js).
 //
 //  Server : je Domäne EINE Zeile in kv_zeilen_domaenen (Migration
@@ -14,7 +14,9 @@
 //  fuhrpark, dispoprofile (die Spiegel-Domäne). AUS : alles wie heute.
 //
 //  ANMELDUNG (d5Anmelden, beim Laden dieses Moduls ; main.jsx lädt es) : wie
-//  zeilenDomaeneAnmelden des KERN, mit EINER Ausnahme für diese Schlüssel :
+//  zeilenDomaeneAnmelden des KERN v2 (schreiben mit Entfernen-Ankündigung,
+//  nachsenden in Zeilen), dazu die Meldung der D5-Regeln (d5RegelFehler) und
+//  — doppelt zur Eigen-Wache des KERN (storage.js zeileEigen) — :
 //  ein Schlüssel, den DIESES Konto « en part » gelesen hat (Eigen-Weg,
 //  lib/kvEigen.js — das Mitarbeiter-Konto), bleibt beim Eigen-Weg. Die Tür
 //  schreibt die KV-Kopie mit den Rechten des Aufrufers ; ein MA-Konto hat dort
@@ -34,7 +36,7 @@
 // ============================================================
 import { schreibZeile } from "../../data/backendFlag.js";
 import { serverSpiegelAn } from "../../data/quellenRegister.js";
-import { zeilenTuerSetzen, DEMO, istTeamModus } from "../storage.js";
+import { zeilenTuerSetzen, ZEILE_BLOB, DEMO, istTeamModus } from "../storage.js";
 import { zeileSchreiben } from "../schreibZeile.js";
 const W = (teil) => ({ teil, pfad: teil, form: "wert" });
 const O = (teil) => ({ teil, pfad: teil, form: "objekt" });
@@ -120,7 +122,14 @@ export function d5Anmelden() {
       domaene: s.domaene,
       passt: (key) => !String(key || "").startsWith("demo:") && s.re.test(String(key || "")) && !alsTeilGelesen(key),
       an: () => !DEMO && istTeamModus() && d5SchreibZeile(s.domaene),
-      schreiben: (key, wert, basis) => zeileSchreiben(key, wert, basis, spec).catch((e) => { throw d5RegelFehler(e); }),
+      schreiben: (key, wert, basis, ent) => zeileSchreiben(key, wert, basis, spec, ent).catch((e) => { throw d5RegelFehler(e); }),
+      // wie zeilenDomaeneAnmelden (KERN v2, D5 e) : die Warteschlange geht in Zeilen nach, ab der Basis vor der Unterbrechung
+      nachsenden: (key, json, eintrag) => {
+        if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
+        let wert, basis;
+        try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
+        return zeileSchreiben(key, wert, basis, spec, null).catch((e) => { throw d5RegelFehler(e); });
+      },
     });
   }
 }
