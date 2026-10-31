@@ -244,11 +244,31 @@ describe("E1 ② kein Überschreiben zwischen Absendern", () => {
   });
 
   it("⑰ JEDER Aufrufer von `bestaetigungRepository.antwort` gibt die Kennung weiter", () => {
+    // Auflage 2 (#36 6536585793, Befund B2): der AUSDRUCK wird gefordert, nicht
+    // das Schlüsselwort. `/maId\s*:/` allein liess M5 (`maId:null` an
+    // App.jsx:5209) durch — die Kennung war an einer von drei Stellen still
+    // weg, und die Bank blieb grün. `||` oder `??` als Rückfall, damit eine
+    // harmlose Umschreibung kein falsches Rot gibt.
+    const KENNUNG = /maId:(ma\.id|e\.maId|\(z\.e&&z\.e\.maId\))(\|\||\?\?)null/;
+    const EINZELN = [
+      /maId:ma\.id(\|\||\?\?)null/,
+      /maId:\(z\.e&&z\.e\.maId\)(\|\||\?\?)null/,
+      /maId:e\.maId(\|\||\?\?)null/,
+    ];
+    const eng = (t) => t.replace(/\s+/g, "");
     const stellen = APP.split("bestaetigungRepository.antwort({").slice(1);
     expect(stellen.length).toBeGreaterThanOrEqual(3);
     for (const [i, st] of stellen.entries()) {
-      const kopf = st.slice(0, 400);
-      expect(kopf, `App.jsx · Aufrufer ${i + 1}`).toMatch(/maId\s*:/);
+      const kopf = eng(st.slice(0, 400));
+      expect(kopf, `App.jsx · Aufrufer ${i + 1} — der Ausdruck, nicht das Wort`).toMatch(KENNUNG);
+      expect(kopf, `App.jsx · Aufrufer ${i + 1} — keine nackte Kennung`)
+        .not.toMatch(/maId:(null|undefined|""|'')/);
+    }
+    // und jeder der drei Ausdrücke steht WIRKLICH da: so kann keine Stelle
+    // still neutralisiert werden, indem sie den Ausdruck einer anderen borgt
+    const APP_ENG = eng(APP);
+    for (const [i, r] of EINZELN.entries()) {
+      expect(APP_ENG, `Ausdruck ${i + 1} fehlt im Baum`).toMatch(r);
     }
     // die beiden Aufrufer, die sie schon hatten, bleiben belegt
     expect(BEFEHLE).toContain("maId: einsatz.maId || null");
@@ -433,5 +453,11 @@ describe("E3 das Alter einer Glocke", () => {
     expect(ZENTRUM).toContain('data-testid="glocke.hochgeholt"');
     // der Abschnitt erscheint nur, wenn er etwas zu zeigen hat
     expect(ZENTRUM).toContain("{archiv.length > 0 && (");
+    // Auflage 1 (#36 6536585793, Befund B1): der Knopf muss AUFMACHEN und die
+    // Liste muss am Schalter hängen. Ohne diese zwei Zeilen überlebten M3
+    // (Knopf ohne `onClick`) und M4 (`{false && archiv.map(…)}`) — das Archiv
+    // wäre dauerhaft unerreichbar, und keine Bank sagte etwas.
+    expect(ZENTRUM).toContain("onClick={() => setArchivOffen");
+    expect(ZENTRUM).toContain("{archivOffen && archiv.map(");
   });
 });
