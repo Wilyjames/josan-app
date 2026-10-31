@@ -87,7 +87,7 @@ export const ECHTZEIT_KARTE = {
   "state:lnanfragen": [["ln"]],
   "state:lnklaerung": [["durchfuehrung"],["ln"]],
   "state:lohn": [["dateien"],["datencenter"]],
-  "state:lohnabschluss": [["antraege"],["lohn"],["sonstige_antraege"]],
+  "state:lohnabschluss": [["antraege"],["lohn"],["nachweis"],["sonstige_antraege"]],
   "state:lohnexporte": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["lohn"],["nachweis"],["verwaltung"]],
   "state:lohnfreigabe": [["abschluss"],["lohn"],["nachweis"],["verwaltung"]],
   "state:lohnklaerung": [["lohn"]],

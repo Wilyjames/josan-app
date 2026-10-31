@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-31T07:18:36.241Z",
+  "erzeugtAm": "2026-10-31T07:36:53.148Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -1582,7 +1582,7 @@
     "ouvert": 0,
     "regle": "une fonction à un côté vide reçoit son lien, son geste au Drehbuch, ou une ligne motivée dans EXCLUSIONS-PHASE-B.md ; ouvert = hors classe, ou classée trou-du-releve"
    },
-   "sites": 1855,
+   "sites": 1858,
    "sitesNonResolus": 49,
    "ecrituresHorsPortes": 119,
    "rayesSignes": 1,
