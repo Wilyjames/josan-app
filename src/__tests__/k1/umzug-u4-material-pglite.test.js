@@ -365,4 +365,21 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
     expect(Object.keys(n.baustellenQr).sort()).toEqual(["beispielhausen", "musterstadt"]);
     expect(n.bewegungen.some((b) => b.artikelId === "art-lampe" && b.wer === "Lena Lager")).toBe(true);
   }, 240000);
+
+  it("(i) Entfernen (bewegungLoeschen) über die Tür : die Einheit ist am Server weg, KV und Zeilen gleich (Deploy-Befund 7 zum KERN)", async () => {
+    await zuruecksetzen(); lsMaps.clear();
+    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    await A.S.sGet(KEY, null);
+    G.protokoll.length = 0;
+    let fehler = null;
+    try { await A.M.bewegungLoeschen("b-berta-sh2", "Mona Lager", "Fehlbuchung (Bank)"); } catch (e) { fehler = String(e && e.message); }
+    await ruhe();
+    expect(fehler).toBe(null);
+    expect(blob().map((p) => `${p.op}:${p.zeilen}`), "kein Blob").toEqual([]);
+    const n = await server();
+    expect(n.bewegungen.some((b) => b.id === "b-berta-sh2"), "am Server entfernt").toBe(false);
+    const z = await admin("select daten from public.kv_zeilen where schluessel = $1 and teil = 'bewegungen' and eintrag_id = 'b-berta-sh2'", [KEY]);
+    expect(z.length === 0 || z[0].daten === null, "die Zeile ist als entfernt gebucht").toBe(true);
+    // (Parität der ganzen Domäne hier nicht : zuruecksetzen() schreibt den KV als Admin an der Tür vorbei — siehe (e))
+  }, 240000);
 });
