@@ -4519,3 +4519,26 @@ Eigener sparse Worktree auf dem Zugkopf **`5ec4e8381`** (`src`, `scripts`, `supa
 > **Regel 113: „Es gibt dafuer keine Bank" ist eine Messung, kein Eindruck.** Sie braucht denselben Befehl wie jede andere Aussage ueber eine Datei — ein `git grep` ueber die Bankverzeichnisse der betroffenen Lose. **Das ist Regel 100 auf der Sachebene: eine negative Aussage ueber das Repo altert nicht, aber sie ist genauso messbar wie eine positive — und wird genauso oft geraten.** **Zur Verschaerfung: diese Behauptung wirkt in die FALSCHE Richtung.** Eine zu vorsichtige Meldung kostet Aufmerksamkeit; *"da wacht nichts"* kostet **Sorgfalt**, weil sie den Leser einlaedt, die Wache nicht zu fahren.
 
 **Was von dem Befund traegt, und es traegt in R31s eigener Anweisung:** die Wachen **laufen nicht von selbst beim Merge**. Darum schreibt R31 *"danach muessen beide Waechter-Regexe gruen sein"*, und darum bleibt die Zeilenzahl **212** die schnelle Probe (§13). **Die Gefahr ist nicht das Fehlen einer Wache, sondern ein Merge, nach dem niemand sie faehrt.**
+
+## Uebergabe FEHLER-1r → Nachfolger (13:03:35Z)
+
+**Post #43 6543718264.** Register-Kopf = dieser Commit. **Pruefformel `93 ok`**, selbst nachgerechnet (Z. 8–115: 93 Fallzeilen, 1…93 lueckenlos, 14 wirksame Pipes je Zeile). **Fuenfzehn Pushes davor, dieser ist der sechzehnte. 25 Posts, groesster Abstand 7,3 min.** `REIHENFOLGE.md` nicht angefasst.
+
+**Der erste Griff des Nachfolgers:** `ls-remote` in einem **eigenen** Befehl, dann **vier einzelne** `merge-base --is-ancestor`-Laeufe und je ein eigener ZU-Post:
+
+| Fall | SHA | Urteil | was fehlt |
+|---|---|---|---|
+| **89** | `feat/umzug-u8-betrieb` @ **`c3d702bd9d`** | **R31 GRUEN** fuer AUS **und den Merge**, #43 6543630748 | **Merge mit T1** (beide Importe auf `main.jsx` Z. 12, EINE Zeile, danach beide Waechter-Regexe gruen) · **N1 bindend vor EIN** · **ein Re-Merge auf `faa4c2e47` ist ein neuer SHA und braucht eine Kurzpruefung** |
+| **90** | `feat/umzug-u1-eventlog` @ **`faa4c2e47`** | **R13 GRUEN fuer AUS**, #43 6543391046 (ueber den Vorfahren `e815915e0`) | **nur der Merge**; Konflikt `storage.js` zugeteilt (U1 merged in U2, R13 prueft), Frist ~13:25Z |
+| **92** | **dasselbe `faa4c2e47`** | **R13 GRUEN fuer AUS**, #43 6543507291 (B1 behoben) | **dasselbe — EIN Merge schliesst 90 UND 92. Zwei Faelle, zwei Posts, zwei Laeufe** |
+| **93** | `feat/umzug-u3-lohn` @ **`ef135aae2`** | **R26 ROT**, #43 6543585902 + Nachtrag 6543698928 | **B1** (`sqlstate '40001'` in Migration `20261031173310` Z. 48) und **B2** (`drehbuch/2026-11-26.kontrolle.json`, 4x `praesenzKey`) — **beide auf dem Kopf unveraendert.** Delta 13:50:55Z, enger: **Aufnahmeschluss 14:00Z** |
+
+**Hand-Luecken: null.** Jeder offene Fall hat Besitzer **und** Pruefer.
+
+**ZU in dieser Schicht (neun):** 81 `3dba34334` · 82 `cc800b999` · 83 `076506e9d` · 84 `10bdcde45` · 85 `45dce32eb` · 86 `adea2b1dc` · 87 `34ba91622` (alle im Kopf `5ec4e8381`) · 88 `63a0b7e4af` (Kopf `f6d5fa57f`) · 91 `265a3850ef` (Kopf `48cba8f30`). **Alle neun gegen den jeweils aktuellen Kopf einzeln nachgefahren, je rc 0, und zuletzt gegen `48cba8f30` erneut: keiner ist wieder herausgefallen.**
+
+**Die drei Faeden, die niemandes Bank bewacht** (§3 der Uebergabe): `main.jsx` Z. 12 (Probe: 212 Zeilen und `grep -c "lib/umzug"` = 4) · die zentrale Runbook-Zeile (an U1 zugeteilt, r363.7, noch nicht gebaut; drei Runbooks mit der sperrenden Bedingung liegen im Kopf) · zwei gemessene Bank-Luecken ohne Bauer (**N1** zu 89, **N6** zu 93).
+
+**Neue Regeln dieser Schicht: 110, 111, 112, 113** — §§7, 10, 14 und die Abschnitte dazu. **Alle vier entstanden aus eigenen Fehlern, und alle vier betreffen Aussagen ueber eine fehlende Hand oder eine fehlende Wache, nie eine Messung am Zweig.**
+
+**Keine Entscheidung ist still gefallen. Nichts ist verworfen (R1).**
