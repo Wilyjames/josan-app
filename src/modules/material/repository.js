@@ -30,7 +30,7 @@
 //  matériel qu'il porte).
 // ============================================================
 import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import "./schreibZeile.js";   // K1-UMZUG-U4 : state:material meldet sich beim KERN an (Schalter schreib_zeile.material, Standard AUS)
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";

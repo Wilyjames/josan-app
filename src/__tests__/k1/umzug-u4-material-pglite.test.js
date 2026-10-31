@@ -220,13 +220,12 @@ describe("U4 material · die Zeilen-Tür am Server (Schalter AN)", () => {
     const m0 = await zeile(), n0 = await zeile(ANDERE);
     const s = await server();
     const lampe = s.inventar.find((a) => a.id === "art-lampe");
-    const [rm, rn] = await Promise.all([
-      tuer(MONA_U, [{ teil: "inventar", id: "art-lampe", alt: lampe, neu: t({ ...lampe, mindest: 2 }) }], m0.version),
-      als(LENA_U, "update public.app_state set value = $1, version = version + 1 where key = $2 and version = $3 returning version",
-        [t({ eintraege: [...NOTATION().eintraege, { id: "n-2", text: "Zweite", ts: vor(0) }] }), ANDERE, n0.version]),
-    ]);
+    // verschränkt auf EINER Verbindung (PGlite) : beide lesen, die zweite Domäne schreibt, dann material auf seinem Stand
+    const rn = await admin("update public.app_state set value = $1, version = version + 1 where key = $2 and version = $3 returning version",
+      [t({ eintraege: [...NOTATION().eintraege, { id: "n-2", text: "Zweite", ts: vor(0) }] }), ANDERE, n0.version]);
+    const rm = await tuer(MONA_U, [{ teil: "inventar", id: "art-lampe", alt: lampe, neu: t({ ...lampe, mindest: 2 }) }], m0.version);
     expect(rm && rm.ok, t(rm)).toBe(true);
-    expect(rn.fehler, t(rn.fehler)).toBe(null);
+    expect(rn.length, "die zweite Domäne geschrieben").toBe(1);
     expect((await zeile()).version).toBe(m0.version + 1);
     expect((await zeile(ANDERE)).version).toBe(n0.version + 1);
     expect((await server(ANDERE)).eintraege.map((e) => e.id)).toEqual(["n-1", "n-2"]);
@@ -242,7 +241,7 @@ describe("U4 material · die Zeilen-Tür am Server (Schalter AN)", () => {
     const z = await admin("select version from public.kv_zeilen where schluessel = $1 and teil = 'inventar' and eintrag_id = 'art-fern'", [KEY]);
     expect(Number(z[0] && z[0].version)).toBeGreaterThan(1);
     const kp = (await admin("select public.kv_zeilen_paritaet('material') as p"))[0].p;
-    expect(kp && (kp.abweichend ?? kp.abweichungen ?? 0), t(kp)).toBe(0);
+    expect(kp && { abweichend: kp.abweichend, fehlen: kp.fehlen_in_zeilen }, t(kp)).toEqual({ abweichend: 0, fehlen: 0 });
   }, 240000);
 
   it("(f) Rechte unverändert : das MA-Konto ändert über die Tür kein Inventar ; anonym gar nichts", async () => {
@@ -330,5 +329,40 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
     if (st === 82) expect(tuerRufe().some((p) => p.status === 200), "neu gemacht über die Tür").toBe(true);
     else { expect(st).toBe(81); expect(fehler && fehler.kollision, String(fehler && fehler.message)).toBe(true); }
     expect(blob().filter((p) => p.zeilen === 1).length, "kein ganzer Wert geschrieben").toBe(0);
+  }, 240000);
+
+  it("(g) ein älterer Wert ohne Listen-Teile (verbrauch, nichtErhalten fehlen) : die Geste geht trotzdem als Zeile, kein Blob", async () => {
+    const alt = START(); delete alt.verbrauch; delete alt.nichtErhalten; delete alt.qrEinzelKategorien;
+    await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [t(alt), KEY]);
+    lsMaps.clear();
+    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    await A.S.sGet(KEY, null);
+    G.protokoll.length = 0;
+    await A.M.inventarFeld("art-fern", "mindest", 3);
+    await ruhe();
+    expect(blob().map((p) => `${p.op}:${p.zeilen}`), "kein Blob").toEqual([]);
+    expect(tuerRufe().filter((p) => p.status === 200).length).toBeGreaterThanOrEqual(1);
+    expect((await server()).inventar.find((a) => a.id === "art-fern").mindest).toBe(3);
+  }, 240000);
+
+  it("(h) Querschreiber Baustellen-QR (baustellenQr.js) : geht durch dieselbe Tür, kein Blob ; ein Lager-Gerät mit altem Stand bucht daneben ohne Kollision", async () => {
+    await zuruecksetzen(); lsMaps.clear();
+    const B = await lena(); B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    await B.S.sGet(KEY, null);
+    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
+    await A.S.sGet(KEY, null);
+    const Q = (await import("../../modules/material/baustellenQr.js")).baustellenQrRepository;
+    G.protokoll.length = 0;
+    await Q.baustellenQrErzeugen({ baustelle: "Beispielhausen", wer: "Mona Lager", rolle: "material" });
+    await ruhe();
+    B.an();
+    await B.M.bewegungBuchen({ artikelId: "art-lampe", typ: "ausgabe", baustelle: BS, menge: 1, wer: "Lena Lager",
+      empfaenger: "Berta Muster", empfaengerId: "ma-berta", gueltigeBaustellen: [BS] });
+    await ruhe();
+    expect(blob().map((p) => `${p.op}:${p.zeilen}`), "kein Blob").toEqual([]);
+    expect(kollisionen().length).toBe(0);
+    const n = await server();
+    expect(Object.keys(n.baustellenQr).sort()).toEqual(["beispielhausen", "musterstadt"]);
+    expect(n.bewegungen.some((b) => b.artikelId === "art-lampe" && b.wer === "Lena Lager")).toBe(true);
   }, 240000);
 });
