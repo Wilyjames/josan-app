@@ -91,13 +91,33 @@ const D1 = [
 const clef = (p, k) => `${p}#${k}`;
 
 describe("LAUF 4 · GS-0 · D1 : dix cellules, et non dix entrées", () => {
-  it("① le registre commis rend 51 rouges, rangés 11 · 10 · 28 et deux orphelines", () => {
+  // 31.10.2026 · GS-0 (K4-ABWESENHEIT-BAU) — LES DEUX ORPHELINES SONT FERMÉES,
+  //  ET LE TOTAL NE BOUGE PAS. Le remède d'INSTRUMENT des deux cellules
+  //  `abwesenheitTor.erfassen` (#AUDIT et #IDEMPOTENCE, les seules SANS LOT) est
+  //  posé — `banc/sandkasten.mjs` (`kopieDerArgumente`), `banc/pruefer.mjs` (le
+  //  rejeu copie les ARGUMENTS, pas un monde) et `banc/aufrufer.mjs` (l'écrivain
+  //  que l'écran donne laisse la trace de l'appelant). Aucune ligne de produit
+  //  n'a changé. Elles sont PASS au registre, donc « (sans) » disparaît.
+  //
+  //  ET D3 PASSE DE 28 À 30, POUR UNE RAISON ÉTRANGÈRE À CE REMÈDE, qu'il faut
+  //  écrire ici pour que personne ne la lui attribue : le rejeu des sept jours
+  //  (10. au 16.12), que le registre attendait depuis plusieurs montages, fait
+  //  enfin jouer `2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3`. M16
+  //  EXISTE donc dans le monde, et quinze de ses gestes passent de MONDE (rien à
+  //  mesurer) à un verdict réel ; deux cellules de
+  //  `koordinationRepository.todoStatus` (DOUBLE CLICK, IDEMPOTENCE, lot D3) en
+  //  rougissent, et BLOCKED tombe de 2777 à 2775. MESURÉ : des dix-neuf gestes
+  //  dont le verdict change au rejeu, AUCUN ne touche `abwesenheit`, `antraege`
+  //  ni le journal — tous nomment M16.
+  it("① le registre commis rend 51 rouges, rangés 11 · 10 · 30 et plus aucune orpheline", () => {
     const r = rouges();
-    // 31.10.2026 · FEHLER 73 : 49 → 51, les deux cellules nommées en tête
+    // 31.10.2026 · FEHLER 73 : 49 → 51, les deux cellules nommées en tête ;
+    // GS-0 : les deux mêmes cellules sont réparées, et deux autres rougissent
+    // au rejeu — le total reste 51.
     expect(r.length).toBe(51);
     const parLot = {};
     for (const z of r) parLot[z.lot || "(sans)"] = (parLot[z.lot || "(sans)"] || 0) + 1;
-    expect(parLot).toEqual({ D1: 11, D2: 10, D3: 28, "(sans)": 2 });
+    expect(parLot).toEqual({ D1: 11, D2: 10, D3: 30 });
   });
 
   it("② les 11 cellules de D1 sont EXACTEMENT celles que ce lot a instruites", () => {
