@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "f23fd4db9a6a735bbcb7f43a8484383ad582fcc2",
-    "kopfKurz": "f23fd4db9",
+    "kopf": "d4d4fc52f8ac8d9f34cfbd2a1c008aff5ec8a6c4",
+    "kopfKurz": "d4d4fc52f",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -32,10 +32,10 @@
     "C": 0,
     "K": 2,
     "I": 0,
-    "M": 47,
-    "OFFEN": 48
+    "M": 46,
+    "OFFEN": 49
   },
-  "offen": 64,
+  "offen": 63,
   "ohneGeste": [],
   "gesten": [
     {
@@ -437,13 +437,10 @@
     },
     {
       "id": "2026-12-14|verwaltung|unterweisung|M16#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : Schulung : aucun Mitarbeiter « Nadia Schäfer (M16, P-VT2609-M16) » dans le monde",
-      "banc": {
-        "verdict": "MONDE",
-        "motif": "Schulung : aucun Mitarbeiter « Nadia Schäfer (M16, P-VT2609-M16) » dans le monde"
-      },
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -477,7 +474,8 @@
             "soll": "Unterweisung gültig ; la limite kein_katalog reste nommée (registre.js:476)"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-14|verwaltung|aufgabe-erledigt|M16-unterweisung#woche3",

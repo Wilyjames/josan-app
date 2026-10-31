@@ -1,11 +1,9 @@
 {
   "herkunft": {
-    "kopf": "f23fd4db9a6a735bbcb7f43a8484383ad582fcc2",
-    "kopfKurz": "f23fd4db9",
-    "quellenSauber": false,
-    "quellenUnrein": [
-      "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.deckung.json"
-    ],
+    "kopf": "d4d4fc52f8ac8d9f34cfbd2a1c008aff5ec8a6c4",
+    "kopfKurz": "d4d4fc52f",
+    "quellenSauber": true,
+    "quellenUnrein": [],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-16T22:59:00.000Z"

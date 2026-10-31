@@ -1,12 +1,11 @@
 {
   "herkunft": {
-    "kopf": "8fe5ab1ef83f1e445a983b588f68a167956d117c",
-    "kopfKurz": "8fe5ab1ef",
+    "kopf": "b2b88f0b2b01870e71f308c3c7007170f020f197",
+    "kopfKurz": "b2b88f0b2",
     "quellenSauber": false,
     "quellenUnrein": [
-      "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-15.deckung.json",
-      "scripts/v10/lauf4/banc/aufrufer.mjs",
-      "src/__tests__/lauf4/f53-aufrufer-urlaubkonto-trois-positions.test.js"
+      "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-14.woche3.json",
+      "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-15.woche3.json"
     ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
@@ -36,10 +35,10 @@
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 41,
-    "OFFEN": 49
+    "M": 40,
+    "OFFEN": 50
   },
-  "offen": 70,
+  "offen": 69,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1874,13 +1873,10 @@
     },
     {
       "id": "2026-12-15|lohn|urlaubskonto-refus|M16#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : Urlaubskonto : aucun Mitarbeiter « Nadia Schäfer » dans le monde",
-      "banc": {
-        "verdict": "MONDE",
-        "motif": "Urlaubskonto : aucun Mitarbeiter « Nadia Schäfer » dans le monde"
-      },
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -1893,7 +1889,8 @@
             "soll": "2026 · Anspruch 0 · Übertrag 0"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-15|k10-teamleiter-unbest#deckung",

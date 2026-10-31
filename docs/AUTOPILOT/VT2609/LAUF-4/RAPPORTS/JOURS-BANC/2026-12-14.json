@@ -5,8 +5,8 @@
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-13.json",
   "banc": {
     "gesamt": 112,
-    "spielbar": 112,
-    "ausgeschlossen": 0,
+    "spielbar": 111,
+    "ausgeschlossen": 1,
     "ordnung": 0
   },
   "schirm": {
@@ -15,21 +15,21 @@
     "fehlerhaft": 0,
     "ursachen": {}
   },
-  "gespielt": 112,
+  "gespielt": 111,
   "summe": {
     "FAIL": 17,
-    "MONDE": 47,
+    "MONDE": 46,
     "PASS": 41,
     "NICHT_SPIELBAR": 7
   },
   "dauer": {
-    "aufbau_ms": 596,
-    "gesten_ms": 56629,
-    "gesamt_ms": 57225
+    "aufbau_ms": 613,
+    "gesten_ms": 52059,
+    "gesamt_ms": 52672
   },
   "klassen": {
     "FAIL": 17,
-    "MONDE": 47,
+    "MONDE": 46,
     "NICHT_SPIELBAR": 7
   },
   "ecarts": [
@@ -109,13 +109,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)"
-    },
-    {
-      "id": "2026-12-14|verwaltung|unterweisung|M16#woche3",
-      "tor": "verwaltungRepository.schulungSpeichern",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "Schulung : aucun Mitarbeiter « Nadia Schäfer (M16, P-VT2609-M16) » dans le monde"
     },
     {
       "id": "2026-12-14|verwaltung|aufgabe-erledigt|M16-unterweisung#woche3",
@@ -532,8 +525,14 @@
     }
   ],
   "injouables": {
-    "ausgeschlossen": 0,
-    "beispiele": []
+    "ausgeschlossen": 1,
+    "beispiele": [
+      {
+        "id": "2026-12-14|verwaltung|unterweisung|M16#woche3",
+        "tor": "verwaltungRepository.schulungSpeichern",
+        "motif": "GESTE RETIRÉE (décision R3 du Leitstand-3, 31.10.2026 — même cause, même personne que 2026-12-15|lohn|urlaubskonto-refus|M16#woche3, nommée séparément comme le Leitstand l'a demandé). Le monde du recette VT2609 NE PORTE PAS M16 : 2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3 (stammdaten.neuerMitarbeiterMitSpur) est déclarée banc.spielbar: false, et rien d'autre ne bâtit sa fiche. Cette geste rendait donc MONDE — « Schulung : aucun Mitarbeiter « Nadia Schäfer (M16, P-VT2609-M16) » dans le monde » (BEWEIS-BANC-2026-12-14.jsonl:13) — et elle le rendait DEPUIS TOUJOURS, pas depuis un correctif : le rejeu du 14.12 n'a bougé aucun verdict. CE QUI PORTE SES QUATRE CONTRÔLES À SA PLACE, mesuré sur src/diagnose/gate-sweep.json : verwaltungRepository.schulungSpeichern | GOOD ACTOR, DOUBLE CLICK, IDEMPOTENCE et AUDIT sont TOUS LES QUATRE verts et PASS sur d'autres gestes — 2026-12-04|verwaltung|schulung-erfassen|M10#v3 (BEWEIS-BANC-2026-12-04.jsonl:57) pour GOOD ACTOR, DOUBLE CLICK et IDEMPOTENCE, et la même pour AUDIT. Une ligne MONDE ne prouvait de toute façon rien : le retrait ne retire aucune couverture, il retire une orpheline. La déclaration `ecran` n'est PAS touchée (lot de F2/CET)."
+      }
+    ]
   },
   "vergleich": {
     "PASS": 0,
@@ -542,7 +541,7 @@
     "C": 0,
     "K": 2,
     "I": 0,
-    "M": 47,
-    "OFFEN": 48
+    "M": 46,
+    "OFFEN": 49
   }
 }
