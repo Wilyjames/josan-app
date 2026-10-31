@@ -13,6 +13,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
+import process from "node:process";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -26,9 +27,11 @@ vi.mock("@supabase/supabase-js", async () => {
 const ALS = new AsyncLocalStorage();
 const GERAET_A = "00000000-0000-4000-8000-0000d9a00001";
 const GERAET_B = "00000000-0000-4000-8000-0000d9a00002";
+const KONTO_MA = "00000000-0000-4000-8000-0000d9a000a1";   // Mitarbeiter : plan:week:* en part
+const KONTO_EL = "00000000-0000-4000-8000-0000d9a000a2";   // Einsatzleiter ohne lohn.betraege_lesen : Büro/Monatsabschluss en part
 let G, A, B;
 const adapter = {};
-const lsMaps = { A: new Map(), B: new Map(), _: new Map() };
+const lsMaps = { A: new Map(), B: new Map(), M: new Map(), E: new Map(), M2: new Map(), E2: new Map(), _: new Map() };
 const ls = () => lsMaps[ALS.getStore() || "_"];
 const klon = (x) => JSON.parse(JSON.stringify(x));
 const EIN = { planung: "tables", "schreib_zeile.plan_week": "ein" };
@@ -66,7 +69,13 @@ beforeAll(async () => {
     await G.db.query(`insert into auth.users (id, email) values ($1, $2)`, [id, `planer-${n}@d9.test`]);
     await G.db.query(`insert into public.profiles (id, email, role, drole) values ($1, $2, 'disposition', 'master')`, [id, `planer-${n}@d9.test`]);
   }
-  Object.defineProperty(G, "sub", { configurable: true, get: () => (ALS.getStore() === "B" ? GERAET_B : GERAET_A), set: () => {} });
+  await G.db.query(`insert into public.mitarbeiter (name, source_key) values ('Teil Probe', 'd9-ma') on conflict do nothing`).catch(() => {});
+  for (const [id, mail, role, drole, extra] of [[KONTO_MA, "ma@d9teil.test", "mitarbeiter", null, "d9-ma"], [KONTO_EL, "el@d9teil.test", "disposition", "einsatzleiter", null]]) {
+    await G.db.query(`insert into auth.users (id, email) values ($1, $2)`, [id, mail]);
+    await G.db.query(`insert into public.profiles (id, email, role, drole, mitarbeiter_id, name) values ($1, $2, $3, $4, $5, 'Teil Probe')`, [id, mail, role, drole, extra]);
+  }
+  const SUBS = { A: GERAET_A, B: GERAET_B, M: KONTO_MA, E: KONTO_EL, M2: KONTO_MA, E2: KONTO_EL };
+  Object.defineProperty(G, "sub", { configurable: true, get: () => SUBS[ALS.getStore()] || GERAET_A, set: () => {} });
   vi.stubGlobal("localStorage", {
     getItem: (k) => (ls().has(k) ? ls().get(k) : null), setItem: (k, v) => ls().set(k, String(v)),
     removeItem: (k) => ls().delete(k), key: (i) => [...ls().keys()][i] ?? null, get length() { return ls().size; },
@@ -248,6 +257,116 @@ describe("UMZUG D9 · plan:week:* — die Kopie der Woche zieht der Server nach 
     } finally {
       await G.db.exec("alter function public.plan_woche_schreiben_zeile_weg(text, jsonb, jsonb) rename to plan_woche_schreiben_zeile");
     }
+  });
+
+  const alsKonto = async (sub, sql, p) => {
+    await G.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub, role: "authenticated" })]);
+    await G.db.exec("set role authenticated");
+    try { return (await G.db.query(sql, p)).rows[0]; } catch (e) { return { fehler: e.code || e.message }; }
+    finally { await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); }
+  };
+  const rohWoche = (tag) => A.W.packWeek({ tag, monday: tag + "T00:00:00.000Z", blocks: TITEL.map((t, n) => ({ ...A.W.emptyBlock(), titles: Array(7).fill(t),
+    days: Array.from({ length: 7 }, (_, i) => ({ uhrzeit: i < 5 ? "07:00 - 16:00" : "", sid: `alt-${tag}-${n}-${i}` })), pers: [] })) });
+
+  it("R12 B2 : read_from.planung = dual → die Tür wird NICHT benutzt (der KV führt), der Server überschreibt den KV nicht", async () => {
+    await karte({ planung: "dual", "schreib_zeile.plan_week": "ein" });
+    const tag = "2027-01-11";
+    await karte({ planung: "tables", "schreib_zeile.plan_week": "ein" });
+    await wocheAnlegen(tag);
+    await karte({ planung: "dual", "schreib_zeile.plan_week": "ein" });
+    for (const D of [A, B]) D.schirm = await im(D, () => D.P.planungRepository.readWeek(tag));
+    G.protokoll.length = 0;
+    await im(A, async () => { const w = klon(A.schirm); w.blocks[0].days[0].uhrzeit = "11:00 - 12:00"; await A.P.planungRepository.writeWeek(tag, w); });
+    for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25));   // die Tabellen-Schreibung des dual-Modus läuft nach
+    expect(G.protokoll.filter((p) => p.rpc === "plan_woche_schreiben_zeile"), "keine Server-Kopie in dual").toEqual([]);
+    expect(uhr((await kvWoche(tag)).w, 0), "die Geste steht im KV").toBe("11:00 - 12:00");
+    const r = await alsKonto(GERAET_A, "select public.plan_woche_schreiben_zeile($1, $2::jsonb, null) r", [tag, JSON.stringify(rohWoche(tag))]);
+    expect(r.fehler || r.r.kv, "Server in dual : keine Kopie").not.toBe("server");
+    expect(uhr((await kvWoche(tag)).w, 0), "der KV unverändert").toBe("11:00 - 12:00");
+  });
+
+  it("R12 : null-Woche, Schalter AUS — Messung (Antwort an R12 : einmal kasten_geaendert, danach selbstheilend)", async () => {
+    await karte(AUS);
+    const tag = "2027-02-01";
+    const roh = rohWoche(tag);
+    await alsKonto(GERAET_A, "select public.plan_woche_schreiben($1, $2::jsonb, null) r", [tag, JSON.stringify(roh)]);
+    await beideOeffnen(tag);
+    const erg = await Promise.all([geste(A, tag, 0, "06:00 - 15:00"), geste(B, tag, 1, "08:00 - 17:00")]);
+    process.stdout.write("\n[D9-PLAN] null-Woche AUS " + JSON.stringify(erg) + "\n");
+    expect(erg.filter((x) => x === "ok").length).toBeGreaterThanOrEqual(1);
+    // danach : geheilt — die nächste gleichzeitige Runde ohne Kollision
+    await beideOeffnen(tag);
+    expect(await Promise.all([geste(A, tag, 2, "05:00 - 14:00"), geste(B, tag, 3, "09:00 - 18:00")])).toEqual(["ok", "ok"]);
+  });
+
+  it("R12 : eine VOR dem Fix gespeicherte Woche mit null-Feldern — zwei Planer sofort an zwei Kästen (EIN : 0 kasten_geaendert)", async () => {
+    await karte(EIN);
+    const tag = "2027-01-18";
+    const roh = rohWoche(tag);
+    const r = await alsKonto(GERAET_A, "select public.plan_woche_schreiben($1, $2::jsonb, null) r", [tag, JSON.stringify(roh)]);
+    expect(r.r && r.r.ok, JSON.stringify(r)).toBe(true);
+    await G.db.query("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", ["plan:week:" + tag, JSON.stringify(roh)]);
+    await beideOeffnen(tag);
+    const erg = await Promise.all([geste(A, tag, 0, "06:00 - 15:00"), geste(B, tag, 1, "08:00 - 17:00")]);
+    process.stdout.write("\n[D9-PLAN] null-Woche " + JSON.stringify(erg) + "\n");
+    expect(erg, "auch eine alte null-Woche : 0 kasten_geaendert").toEqual(["ok", "ok"]);
+    const w = await im(A, () => A.P.planungRepository.readWeek(tag));
+    expect([uhr(w, 0), uhr(w, 1)]).toEqual(["06:00 - 15:00", "08:00 - 17:00"]);
+  });
+
+  it("R12 RLS : plan_woche_schreiben_zeile als Rolle authenticated — ein Konto ohne plan.write schreibt weder Tabellen noch Kopie", async () => {
+    await karte(EIN);
+    const MA = "00000000-0000-4000-8000-0000d9a0000f";
+    await G.db.query("insert into auth.users (id, email) values ($1, 'ma@d9.test') on conflict do nothing", [MA]);
+    await G.db.query("insert into public.profiles (id, email, role, name) values ($1, 'ma@d9.test', 'mitarbeiter', 'MA') on conflict (id) do nothing", [MA]);
+    const tag = "2027-01-25";
+    const r = await alsKonto(MA, "select public.plan_woche_schreiben_zeile($1, $2::jsonb, null) r", [tag, JSON.stringify(rohWoche(tag))]);
+    expect(r.fehler, "42501 wie plan_woche_schreiben").toBe("42501");
+    expect((await G.db.query("select count(*)::int n from public.app_state where key = $1", ["plan:week:" + tag])).rows[0].n).toBe(0);
+    const ok = await alsKonto(GERAET_A, "select public.plan_woche_schreiben_zeile($1, $2::jsonb, null) r", [tag, JSON.stringify(rohWoche(tag))]);
+    expect(ok.r).toMatchObject({ ok: true, kv: "server" });
+  });
+
+  it("EIGEN-SCHLÜSSEL en part (D6-Befund) : MA (plan:week:*) und EL (monatsabschluss, buerokonfig, bueroabschluss) unter RLS — AUS und EIN identisch, nie eine Tür, 0 Lesefehler", async () => {
+    const d9 = await import("../../lib/umzug/d9.js");
+    expect(typeof d9.alsTeilGelesen).toBe("function");
+    const tag = "2026-11-02";   // aus (a)
+    const werte = { "state:monatsabschluss": { "2026-10": { stand: "offen", jeMitarbeiter: { x: { betrag: 1 } } } },
+      "state:buerokonfig": { "Teil Probe": { modus: "fix", fixgehalt: 3000 } }, "state:bueroabschluss": { "2026-10": { schnappschuss: { lohn: { jeMitarbeiter: {} } } } } };
+    for (const [k, v] of Object.entries(werte)) await G.db.query("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", [k, JSON.stringify(v)]);
+    const lauf = async (karteJetzt, sfx) => {
+      await G.db.query(`insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = excluded.value`, [JSON.stringify(karteJetzt)]);
+      const aus = {};
+      for (const [name0, keys] of [["M", ["plan:week:" + tag]], ["E", Object.keys(werte)]]) {
+        const name = name0 + sfx;
+        lsMaps[name].clear();
+        await G.db.query("select set_config('request.jwt.claims', '', false)");
+        for (const [k, v] of Object.entries(werte)) await G.db.query("update public.app_state set value = $2 where key = $1", [k, JSON.stringify(v)]);
+        const D = await geraetLaden(name);
+        D.BF._readFromFuerBank(karteJetzt);
+        for (const key of keys) {
+          G.protokoll.length = 0;
+          const r = { lesen: null, teil: null, schreiben: null, tuer: 0 };
+          await im(D, async () => {
+            try { const w = await D.S.sGet(key, null); r.lesen = w == null ? "leer" : "ok"; } catch (e) { r.lesen = "fehler " + (e.code || e.message); }
+            r.teil = d9.alsTeilGelesen(key);
+            try {
+              if (key.startsWith("plan:week:")) { const w = await D.P.planungRepository.readWeek(tag); w.blocks[0].days[0].uhrzeit = "13:00 - 14:00"; await D.P.planungRepository.writeWeek(tag, w); }
+              else { const w = await D.S.sGet(key, {}); await D.S.sSet(key, { ...(w || {}), d9: { probe: 1 } }); }
+              r.schreiben = "ok";
+            } catch { r.schreiben = "abgelehnt"; }
+          });
+          r.tuer = G.protokoll.filter((p) => /kv_zeilen_setzen|plan_woche_schreiben_zeile|d9_index_setzen/.test(p.rpc || "")).length;
+          aus[name0 + " " + key] = r;
+        }
+      }
+      return aus;
+    };
+    const EIN_ = await lauf({ planung: "tables", "schreib_zeile.plan_week": "ein", "schreib_zeile.monatsabschluss": "ein", "schreib_zeile.buerokonfig": "ein", "schreib_zeile.bueroabschluss": "ein" }, "");
+    const AUS_ = await lauf({ planung: "tables" }, "2");
+    process.stdout.write("\n[D9-TEIL] AUS " + JSON.stringify(AUS_) + "\n[D9-TEIL] EIN " + JSON.stringify(EIN_) + "\n");
+    expect(EIN_, "EIN = AUS für Konten mit Teilsicht").toEqual(AUS_);
+    for (const r of Object.values(EIN_)) { expect(r.tuer, "nie eine Tür").toBe(0); expect(r.lesen).not.toMatch(/^fehler/); }
   });
 
   it("Quelltext : planung.js ruft die Kopie nur ohne Server-Kopie, die Zeilen oben bleiben an ihrer Nummer", () => {

@@ -2825,13 +2825,24 @@
       "tabelle:rest_kv_eintraege"
     ],
     "20261031540100": [
+      "funktion:d9_index_kennung(p_e text)",
       "funktion:d9_index_paritaet(p_key text, p_anwenden boolean)",
       "funktion:d9_index_setzen(p_key text, p_ops jsonb)",
+      "funktion:d9_index_zeilen_folgen()",
+      "koerper:d9_index_kennung(p_e text)",
       "koerper:d9_index_paritaet(p_key text, p_anwenden boolean)",
-      "koerper:d9_index_setzen(p_key text, p_ops jsonb)"
+      "koerper:d9_index_setzen(p_key text, p_ops jsonb)",
+      "koerper:d9_index_zeilen_folgen()",
+      "trigger:app_state.trg_98_d9_index_zeilen"
     ],
     "20261031540300": [
+      "funktion:d9_null_leer(p jsonb)",
+      "funktion:d9_plan_empreinten_angleichen(p_tag text, p_kanon jsonb, p_gelesen jsonb)",
+      "funktion:d9_plan_tabellen_fuehren()",
       "funktion:plan_woche_schreiben_zeile(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:d9_null_leer(p jsonb)",
+      "koerper:d9_plan_empreinten_angleichen(p_tag text, p_kanon jsonb, p_gelesen jsonb)",
+      "koerper:d9_plan_tabellen_fuehren()",
       "koerper:plan_woche_schreiben_zeile(p_tag text, p_woche jsonb, p_gelesen jsonb)"
     ]
   }

@@ -523,7 +523,7 @@ async function tabellenLesen(tag) {
   if (istRechtRefus(error)) { _gelesen.delete(tag); return null; }
   wurf(error, "plan_woche_lesen");
   if (!data || !data.woche) { _gelesen.delete(tag); return null; }
-  _gelesen.set(tag, data.gelesen || null);
+  _gelesen.set(tag, data.gelesen || null); await d9EmpreintenAngleichen(supabase, tag, data);   // UMZUG D9 R12 : empreintes d'avant le fix (fin du fichier)
   return unpackWeek(data.woche);
 }
 
@@ -1542,13 +1542,15 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
 //  aujourd'hui. KASTEN-01 : inchangé (la copie EST la semaine du serveur).
 //  Ajouté EN FIN DE FICHIER : les lignes du haut sont citées par numéro.
 // ============================================================
-import { schreibZeile as _d9SchreibZeile } from "../backendFlag.js";
+import { schreibZeile as _d9SchreibZeile, modusFuer as _d9Modus } from "../backendFlag.js";
 import { schreibAbsichtMerken as _d9Absicht, versionVergessen as _d9VersionVergessen } from "../../lib/storage.js";
 const _d9KvServer = new Set();
 let _d9TuerFehlt = false;
-function _d9An() { try { return !_d9TuerFehlt && _d9SchreibZeile("plan_week"); } catch { return false; } }
+function _d9An(tag) { try { return !_d9TuerFehlt && _d9Modus("planung") === "tables" && _d9SchreibZeile("plan_week") && !_d9TeilGelesen("plan:week:" + tag); } catch { return false; } }   // R12 B2 : NUR in `tables` — en `dual` le KV fait foi, le serveur ne doit pas l'écraser avec les tables
+// Eigen-Schlüssel (plan:week:* steht in kvEigen EIGEN_SCHLUESSEL) : en part gelesen → nie die Tür (Wache wie D5).
+function _d9TeilGelesen(key) { try { const st = typeof window !== "undefined" && window.storage; return !!(st && typeof st.alsTeilGelesen === "function" && st.alsTeilGelesen(key)); } catch { return false; } }
 async function _d9PlanRpc(supabase, args) {
-  if (!_d9An()) return supabase.rpc("plan_woche_schreiben", args);
+  if (!_d9An(args && args.p_tag)) return supabase.rpc("plan_woche_schreiben", args);
   const r = await supabase.rpc("plan_woche_schreiben_zeile", args);
   if (r && r.error && (r.error.code === "PGRST202" || r.error.code === "42883" || r.status === 404)) { _d9TuerFehlt = true; return supabase.rpc("plan_woche_schreiben", args); }
   return r;
@@ -1579,3 +1581,28 @@ export function _d9PlanFuerBank() { _d9TuerFehlt = false; _d9KvServer.clear(); }
 //  cette forme : kvKopie = pack∘unpack, parité 57/57 en production).
 // ============================================================
 function kanonischPacken(week) { return packWeek(unpackWeek(packWeek(week))); }
+// ============================================================
+//  UMZUG D9 R12 — LES EMPREINTES D'AVANT LE FIX `kanonischPacken`.
+//  Une semaine stockée avec des `null` garde l'empreinte de la forme envoyée
+//  alors ; on la renvoie sous forme canonique (null → ""), donc « changée » aux
+//  yeux du serveur — une fois, et en conflit si deux planeurs écrivent en même
+//  temps. À la LECTURE (interrupteur schreib_zeile.plan_week seulement) : les
+//  Kästen dont la forme relue n'est pas canonique partent avec leur forme
+//  canonique à `d9_plan_empreinten_angleichen` (migration 20261031540300), qui
+//  aligne l'empreinte stockée (contenu identique à null ↔ "" près, sinon rien)
+//  et rend l'empreinte lue traduite. Un échec ne coûte rien : la lecture garde
+//  ce qu'elle avait. Aucune donnée de planification n'est écrite.
+// ============================================================
+const _d9Stabil = (x) => (Array.isArray(x) ? "[" + x.map(_d9Stabil).join(",") + "]"
+  : x && typeof x === "object" ? "{" + Object.keys(x).sort().map((k) => JSON.stringify(k) + ":" + _d9Stabil(x[k])).join(",") + "}" : JSON.stringify(x === undefined ? null : x));
+async function d9EmpreintenAngleichen(supabase, tag, data) {
+  try {
+    if (!_d9An(tag) || !data || !data.woche || !data.gelesen) return;
+    const kanon = kanonischPacken(unpackWeek(data.woche)).blocks || [];
+    const roh = data.woche.blocks || [];
+    const anders = kanon.map((k, i) => ({ i, kanon: k })).filter(({ i, kanon: k }) => roh[i] && _d9Stabil(roh[i]) !== _d9Stabil(k));
+    if (!anders.length) return;
+    const { data: gel, error } = await supabase.rpc("d9_plan_empreinten_angleichen", { p_tag: tag, p_kanon: anders, p_gelesen: data.gelesen });
+    if (!error && gel && Array.isArray(gel.bloecke)) _gelesen.set(tag, gel);
+  } catch (e) { console.warn("[planung] D9 empreintes", e); }
+}

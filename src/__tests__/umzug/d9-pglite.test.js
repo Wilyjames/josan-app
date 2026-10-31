@@ -348,6 +348,65 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
     }
   });
 
+  it("R12 B1 : der Server-Schreiber trg_97_chatindex_folgen (neuer Faden) — Zeile gebucht (Parität 0), ein Gerät mit altem Stand bekommt KEINEN falschen Konflikt", async () => {
+    const key = "state:chatindex";
+    await frisch(key, ["k-alt"], KARTE_EIN, null);
+    await q("select public.d9_index_paritaet($1, true)", [key]);   // Runbook : nachfüllen beim Einschalten
+    const g = EIN[0];
+    const stale = await imGeraet(g, () => g.S.sGet(key, []));
+    // ein anderer schreibt den Faden X : der Server hängt X selbst an den Index (r33)
+    await q("delete from public.app_state where key like 'chat:konv:d9-%'");
+    await q("insert into public.app_state (key, value, version) values ('chat:konv:d9-x', $1, 1)", [JSON.stringify({ messages: [{ id: "m1", text: "hallo" }] })]);
+    expect(await serverWert(key)).toEqual(["k-alt", "d9-x"]);
+    expect((await q("select public.d9_index_paritaet($1, false) p", [key]))[0].p, "die Zeile folgt dem Server-Schreiber").toMatchObject({ fehlt: 0, ueberzaehlig: 0 });
+    // das Gerät mit altem Stand trägt X selbst nach (chatIndexEintragen) und einen neuen Faden Y
+    let fehler = null;
+    await imGeraet(g, async () => { try { await g.S.sSet(key, [...stale, "d9-x"]); await g.S.sSet(key, [...(await g.S.sGet(key, [])), "d9-y"]); } catch (e) { fehler = e; } });
+    expect(fehler, "kein falscher Konflikt").toBe(null);
+    expect(mess.setFamilie, "kein ganzer Index").toBe(0);
+    expect((await serverWert(key)).sort()).toEqual(["d9-x", "d9-y", "k-alt"]);
+    expect((await q("select public.d9_index_paritaet($1, false) p", [key]))[0].p).toMatchObject({ fehlt: 0, ueberzaehlig: 0 });
+  });
+
+  it("R12 N2/N3 : Umbenennung an Ort und Stelle = gleiche Reihenfolge Browser/Server über die Tür ; reine Umsortierung → der ganze Wert (nie still verworfen)", async () => {
+    const key = "state:chatindex";
+    await frisch(key, ["a", "b_s_kw_b1_x", "c"], KARTE_EIN, null);
+    const g = EIN[1];
+    await imGeraet(g, async () => { await g.S.sGet(key, []); await g.S.sSet(key, ["a", "b_s_kw_b2_x", "c"]); });   // wie bloeckeVerschieben
+    expect(mess.setFamilie, "über die Tür").toBe(0);
+    expect(await serverWert(key), "dieselbe Reihenfolge wie im Browser").toEqual(["a", "b_s_kw_b2_x", "c"]);
+    expect(await imGeraet(g, () => g.S.sGet(key, []))).toEqual(["a", "b_s_kw_b2_x", "c"]);
+    await imGeraet(g, async () => { await g.S.sGet(key, []); await g.S.sSet(key, ["c", "a", "b_s_kw_b2_x"]); });
+    expect(mess.setFamilie, "Umsortierung : der ganze Wert").toBe(1);
+    expect(await serverWert(key)).toEqual(["c", "a", "b_s_kw_b2_x"]);
+  });
+
+  it("R12 RLS : d9_index_setzen als Rolle authenticated — die Tür gibt genau die Rechte von heute (direkte app_state-Schreibung unter RLS), nicht mehr, nicht weniger", async () => {
+    const MA = "00000000-0000-4000-8000-0000000d9a09";
+    await q("insert into auth.users (id, email) values ($1, 'ma@d9.test') on conflict do nothing", [MA]);
+    await q("insert into public.profiles (id, email, role, name) values ($1, 'ma@d9.test', 'mitarbeiter', 'MA Probe') on conflict (id) do nothing", [MA]);
+    const als = async (sub, sql, p) => {
+      await q("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub, role: "authenticated" })]);
+      await db.exec("set role authenticated");
+      try { return (await q(sql, p))[0]; } catch (e) { return { fehler: e.code || e.message }; } finally { await db.exec("reset role"); await q("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: UID, role: "authenticated" })]); }
+    };
+    for (const key of ["state:fileindex", "state:chatindex"]) {
+      await frisch(key, ["r0"], KARTE_EIN, null);
+      const ok = await als(UID, "select public.d9_index_setzen($1, $2::jsonb) r", [key, JSON.stringify([{ op: "dazu", id: "r1" }])]);
+      expect(ok.r, key + " Planer").toMatchObject({ ok: true });
+      expect(await serverWert(key), key).toEqual(["r0", "r1"]);
+      for (const [wer, sub] of [["MA", MA], ["Planer", UID]]) {
+        const heute = await als(sub, "update public.app_state set value = value where key = $1 returning 1 as ja", [key]);
+        const darf = !!(heute && heute.ja);
+        const vorher = await serverWert(key);
+        const t = await als(sub, "select public.d9_index_setzen($1, $2::jsonb) r", [key, JSON.stringify([{ op: "dazu", id: "r-" + wer }])]);
+        const geschrieben = !!(t.r && t.r.ok === true);
+        expect(geschrieben, `${key} ${wer} : Tür = Recht von heute (${darf})`).toBe(darf);
+        if (!darf) expect(await serverWert(key), key + " unverändert").toEqual(vorher);
+      }
+    }
+  });
+
   it("EIGENER SCHLÜSSEL file/foto/geo/geoadr/route : verschiedene Schlüssel 0 Kollision, derselbe genau eine (CAS des Schlüssels = CAS je Zeile)", async () => {
     const d = await domaenen();
     for (const e of d.D9_EIGENER_SCHLUESSEL.filter((x) => x.praefix)) {

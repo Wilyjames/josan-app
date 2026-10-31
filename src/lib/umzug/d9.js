@@ -20,7 +20,7 @@
 //  Runbook : docs/schalter/umzug-u9.md.
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET } from "../storage.js";
-import { zeilenDomaeneAnmelden, zeileSchreibenAn, netzFehler } from "../schreibZeile.js";
+import { ZEILEN_DOMAENEN, zeileSchreiben, zeileSchreibenAn, netzFehler } from "../schreibZeile.js";
 
 export const D9_KERN = Object.freeze([
   { domaene: "chat", re: /^chat:konv:.+$/, teile: [{ teil: "", pfad: "messages", form: "liste" }] },
@@ -82,13 +82,29 @@ export const D9_OFFEN = Object.freeze(["dokumentkatalog", "baustellenfotos_papie
 
 const kennung = (z) => (z && typeof z === "object" ? String(z.id || "") : String(z == null ? "" : z));
 
-/** Die Änderungen je Kennung zwischen zwei Index-Listen ; null = keine Liste. */
+/** Die Änderungen je Kennung zwischen zwei Index-Listen ; null = nicht je
+ *  Kennung ausdrückbar (keine Liste ; ein neuer Eintrag in Objekt-Form ; eine
+ *  Reihenfolge, die der Server aus den Änderungen nicht genauso bauen würde)
+ *  → der Aufrufer nimmt den heutigen Weg (ganzer Wert), nie still verworfen.
+ *  `dazu` trägt `pos` (Stelle in der Zielliste) und KEIN `erwartet` : eine
+ *  Kennung, die schon da ist (Server-Schreiber trg_97_chatindex_folgen), ist
+ *  kein Konflikt. `weg` trägt `erwartet: true` (CAS je Kennung). */
 export function indexAenderungen(basis, neu) {
   if (!Array.isArray(basis) || !Array.isArray(neu)) return null;
-  const b = new Set(basis.map(kennung).filter(Boolean)), n = new Set(neu.map(kennung).filter(Boolean));
+  const b = basis.map(kennung), n = neu.map(kennung);
+  if (n.some((x) => !x) || new Set(n).size !== n.length) return null;
+  const bs = new Set(b), ns = new Set(n);
   const ops = [];
-  for (const id of n) if (!b.has(id)) ops.push({ op: "dazu", id, erwartet: false });
-  for (const id of b) if (!n.has(id)) ops.push({ op: "weg", id, erwartet: true });
+  for (const id of new Set(b)) if (id && !ns.has(id)) ops.push({ op: "weg", id, erwartet: true });
+  n.forEach((id, pos) => { if (!bs.has(id)) { if (typeof neu[pos] !== "string") ops.push(null); else ops.push({ op: "dazu", id, pos }); } });
+  if (ops.includes(null)) return null;
+  // dieselbe Rechnung wie der Server (d9_index_setzen ② ③) : ergibt sie genau `neu` ?
+  let sim = b.filter((id) => ns.has(id));
+  for (const o of ops.filter((x) => x.op === "dazu").sort((x, y) => x.pos - y.pos)) {
+    if (sim.includes(o.id)) continue;
+    const p = Math.min(o.pos, sim.length); sim = [...sim.slice(0, p), o.id, ...sim.slice(p)];
+  }
+  if (sim.length !== n.length || sim.some((id, i) => id !== n[i])) return null;   // Reihenfolge allein geändert : der ganze Wert
   return ops;
 }
 
@@ -117,16 +133,34 @@ export async function indexSchreiben(key, wert, basis) {
   return ZEILE_BLOB;   // aus (nur hier umgelegt) / refus / unlesbar : der heutige Weg, der den Refus nennt wie bisher
 }
 
+/** Hat DIESES Konto den Schlüssel « en part » gelesen (Eigen-Weg, lib/kvEigen.js) ?
+ *  Dann NIE eine Tür : der Mitarbeiter-Teil geht den Eigen-Weg wie heute (sonst
+ *  42501 bei EIN). Gleiche Wache wie D5 (d5Zeilen.js). */
+export const alsTeilGelesen = (key) => {
+  try { const st = typeof window !== "undefined" && window.storage; return !!(st && typeof st.alsTeilGelesen === "function" && st.alsTeilGelesen(key)); }
+  catch { return false; }
+};
+
 let angemeldet = false;
-/** Meldet alle D9-Domänen am KERN an (einmal ; main.jsx). */
+/** Meldet alle D9-Domänen am KERN an (einmal ; main.jsx). Wie
+ *  zeilenDomaeneAnmelden, plus die Teil-Wache (alsTeilGelesen). */
 export function d9Anmelden() {
   if (angemeldet) return;
   angemeldet = true;
-  for (const d of D9_KERN) zeilenDomaeneAnmelden(d);
+  for (const d of D9_KERN) {
+    const spec = { domaene: d.domaene, teile: d.teile };
+    ZEILEN_DOMAENEN.set(d.domaene, { domaene: d.domaene, re: d.re, teile: d.teile });
+    zeilenTuerSetzen({
+      domaene: d.domaene,
+      passt: (key) => !String(key || "").startsWith("demo:") && d.re.test(String(key || "")) && !alsTeilGelesen(key),
+      an: () => zeileSchreibenAn(d.domaene),
+      schreiben: (key, wert, basis) => zeileSchreiben(key, wert, basis, spec),
+    });
+  }
   for (const [key, domaene] of Object.entries(D9_INDEX)) {
     zeilenTuerSetzen({
       domaene,
-      passt: (k) => k === key,
+      passt: (k) => k === key && !alsTeilGelesen(k),
       an: () => zeileSchreibenAn(domaene),
       schreiben: (k, wert, basis) => indexSchreiben(k, wert, basis),
     });

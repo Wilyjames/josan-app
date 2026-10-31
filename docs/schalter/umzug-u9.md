@@ -145,3 +145,21 @@ D9 meldet die beiden Domänen danach mit `"id": [...]` im Spec an. Das ist eine 
 *Client.* `zeileSchreiben` gibt `ZEILE_BLOB` zurück, wenn `eigenGelesen.hat(konto, key)` gilt, also wenn das Konto nur seinen Teil liest. Das ist dieselbe Wache wie im Prototyp `wip/k1-u3-prototyp`. Teilsicht-Konten gehen dann den heutigen Eigen-Weg (`app_state_eigen_schreiben`, der Server mischt). Konten mit voller Sicht schreiben je Zeile.
 
 *Server.* `kv_zeilen_setzen` antwortet `{ok:false, grund:'aus'}`, wenn `app_state_eigen_spec_von(key)` für den Aufrufer eine Teilsicht ergibt. Das ist eine zweite Sicherung, damit kein Konto mit Teilsicht einen vollen Eintrag über `alt` vergleicht.
+
+## Review R12 (K1), umgesetzt 31.10.
+
+- **B1 (chatindex, Server-Schreiber).** `trg_97_chatindex_folgen` (r33) hängt bei einem neuen Faden die Kennung selbst an `state:chatindex`. Er ist ein **Querschreiber** des Index.
+  - Neu: `trg_98_d9_index_zeilen` bucht die Zeile je Kennung in `kv_zeilen` für JEDEN Schreiber des Index (Tür, trg_97, Blob-Rückfall), in derselben Transaktion und nur bei EIN. Die Tür bucht nicht mehr selbst.
+  - `dazu` ist idempotent und hat kein `erwartet`: Eine schon vorhandene Kennung ist kein Konflikt. `weg` behält `erwartet` und damit den CAS je Kennung.
+  - Bank R12 B1: Parität 0, kein falscher Konflikt.
+- **B2 (plan_week in `dual`).** Die Tür gilt nur bei `read_from.planung = "tables"`: im Client `_d9An` (`modusFuer`), im Server `d9_plan_tabellen_fuehren`. In `dual` schreibt der Server keine Kopie, der KV führt. Bank R12 B2.
+- **N2/N3 (Reihenfolge).** `dazu` trägt `pos`, damit eine Umbenennung an Ort und Stelle (`bloeckeVerschieben`) Browser und Server in derselben Reihenfolge lässt. Ergäbe die Server-Rechnung eine andere Reihenfolge, etwa bei reiner Umsortierung oder einem neuen Eintrag in Objekt-Form, gilt der ganze Wert (Rückfall). Nichts wird still verworfen. Bank R12 N2/N3.
+- **Alte null-Wochen.** Gemeint sind Wochen, die vor dem Fix `kanonischPacken` mit `null`-Feldern gespeichert wurden.
+  - **AUS:** Die erste gleichzeitige Bearbeitung ergibt **einmal** `kasten_geaendert`, danach ist die Woche geheilt. Das ist so seit jeher und wurde gemessen.
+  - **EIN:** keine Kollision. Beim Lesen schickt der Browser die kanonische Form der betroffenen Kästen an `d9_plan_empreinten_angleichen`. Unter der Sperre der Woche und nur bei Inhaltsgleichheit (Unterschied nur null ↔ "") wird die gespeicherte Prüfsumme angeglichen und die gelesene übersetzt. Nur die Prüfsumme ändert sich, keine Planungsdaten, keine Migration.
+  - Andere Unterschiede (fehlender Tag, normierte Funktion) bleiben wie heute.
+  - Bank: null-Woche AUS (gemessen) und EIN (0 Kollisionen).
+- **RLS.** `d9_index_setzen` als Rolle authenticated: Die Tür gibt genau das Recht der direkten app_state-Schreibung unter RLS, für Planer und MA. `plan_woche_schreiben_zeile` läuft in der Plan-Bank immer als authenticated (PostgREST-Nachbildung). Ein MA ohne `plan.write` bekommt 42501, weder Tabelle noch Kopie wird geschrieben.
+- **Eigen-Schlüssel (D6-Befund).** Hat ein Konto einen Schlüssel nur zum Teil gelesen (`window.storage.alsTeilGelesen`, kvEigen), nimmt es nie eine Tür. Das gilt für alle KERN-Anmeldungen und die Index-Tür (`d9.js`, Wache wie D5) sowie für `plan_week` (`_d9An(tag)`).
+  - Bank (MA `plan:week:*`; EL ohne `lohn.betraege_lesen` mit `monatsabschluss`, `buerokonfig`, `bueroabschluss`; unter RLS): AUS = EIN, nie eine Tür, 0 Lesefehler. Die Schreibung wird in beiden Stellungen gleich abgewiesen, weil `schreiben: nein` für Teilsicht gilt.
+  - Ohne die Wache ist die Bank rot (plan_week: Tür gerufen).
