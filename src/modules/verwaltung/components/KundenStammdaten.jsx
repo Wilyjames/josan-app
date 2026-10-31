@@ -288,7 +288,7 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Musterversion")}</span>
-              <GeduldigesFeld className="inp" value={fiche.vorlageVersion || ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
+              <GeduldigesFeld value={fiche.vorlageVersion || ""} className="inp" disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
                 placeholder={tt("zu ergänzen")} data-testid="kst-version"
                 data-anker="kunden.version" ankerName="kunden.version"
                 pruefen={(v) => feldUrteil("vorlageVersion", v)}
@@ -313,7 +313,7 @@ export default function KundenStammdaten({
             {/* LN-ZUSCHLAG 30.10.2026 (Inhaber) : la ÜZ du LNW InfraGO = heures nettes au-delà de ce seuil, par Schicht ; vide = 8 h. Règle du LN, distincte de la ÜZ de la paie. */}
             <label className="kst-feld">
               <span>{tt("ÜZ im Leistungsnachweis ab (Stunden je Schicht)")}</span>
-              <GeduldigesFeld className="inp" value={fiche.lnwUezAb != null ? String(fiche.lnwUezAb).replace(".", ",") : ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
+              <GeduldigesFeld value={fiche.lnwUezAb != null ? String(fiche.lnwUezAb).replace(".", ",") : ""} className="inp" disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
                 placeholder={tt("8 (Standard)")} inputMode="decimal" data-testid="kst-lnw-uez-ab"
                 pruefen={(v) => feldUrteil("lnwUezAb", v)}
                 onCommit={(v) => feldSetzen("lnwUezAb", v)} />

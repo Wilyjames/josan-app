@@ -84,12 +84,30 @@ describe("R3.5.5 · P18 : CSS-Kommentare beim Build entfernt", () => {
     // gleich bis auf Kommentare (CSS-Semantik) ; übrig nur, was src/styles/*.js per ${…} beisteuert (unten einzeln)
     expect(cssOhneKommentare(st.ohne.css)).toBe(cssOhneKommentare(st.original.css));
     for (const k of Object.keys(st.original)) if (k !== "css") expect(JSON.stringify(st.ohne[k]), k).toBe(JSON.stringify(st.original[k]));
+    // r363.6 · FEHLER 119 (31.10.2026) : eine Datei aus src/styles/ darf eine andere aus src/styles/ einbinden
+    // (qualitaet.js ← ma-start.js, wochenplan.js ; Urteil K1-PRÜFER-R23 #43 6543071447 Punkt 3, GRÜN). Der Build
+    // entfernt die Kommentare JEDER dieser Dateien (Filter des Plugins, ④) — also auch die der eingebundenen.
+    // `lade` bindet die Geschwister im ORIGINAL ein : damit misst es nur die EIGENEN Kommentare einer Datei (rest).
+    // `wieImBuild` bindet sie ohne Kommentare ein, wie der Build : DER Text muss gleich dem Original ohne alle
+    // Kommentare sein. Kein Geschwister zählt doppelt in rest.
+    const wieImBuild = async (f) => {
+      const dir = path.join(process.cwd(), "src/styles");
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "r355-css-"));
+      try {
+        for (const g of fs.readdirSync(dir).filter((x) => /^[^.]+\.js$/.test(x))) {
+          const { code } = cssKommentareEntfernen(fs.readFileSync(path.join(dir, g), "utf8"));
+          fs.writeFileSync(path.join(tmp, g), code.replace(/(from\s+|import\()(["'])(\.\.\/[^"']+)\2/g, (_, a, q, rel) => a + q + pathToFileURL(path.join(dir, rel)).href + q));
+        }
+        return await import(pathToFileURL(path.join(tmp, f)).href + "?t=" + Date.now());
+      } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+    };
     let rest = 0;
     for (const f of fs.readdirSync(path.join(process.cwd(), "src/styles")).filter((x) => /^[^.]+\.js$/.test(x))) {
       const t = await lade("src/styles/" + f);
+      const b = await wieImBuild(f);
       for (const [k, v] of Object.entries(t.original)) {
-        if (typeof v === "string") { expect(t.ohne[k], f + "#" + k).toBe(cssOhneKommentare(v)); rest += v.length - cssOhneKommentare(v).length; }
-        else expect(JSON.stringify(t.ohne[k]), f + "#" + k).toBe(JSON.stringify(v));
+        if (typeof v === "string") { expect(b[k], f + "#" + k).toBe(cssOhneKommentare(v)); rest += v.length - t.ohne[k].length; }
+        else expect(JSON.stringify(b[k]), f + "#" + k).toBe(JSON.stringify(v));
       }
     }
     expect(st.ohne.css.length - cssOhneKommentare(st.ohne.css).length).toBeLessThanOrEqual(rest);
