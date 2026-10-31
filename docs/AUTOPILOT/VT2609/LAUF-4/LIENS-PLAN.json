@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-31T08:07:06.186Z",
+ "erzeugtAm": "2026-10-31T08:24:44.219Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,12 +24,12 @@
   ]
  },
  "summe": {
-  "liens": 3199,
+  "liens": 3203,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7467,
   "gestesPorteurs": 5547,
-  "liensOuverts": 3199,
+  "liensOuverts": 3203,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
@@ -1627,6 +1627,7 @@
      "tor": "azkEinstellungenRepository.setzen",
      "akteur": "gf",
      "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
@@ -1640,6 +1641,7 @@
      "tor": "azkEinstellungenRepository.zuruecknehmen",
      "akteur": "gf",
      "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -1653,6 +1655,7 @@
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "gf",
      "deckt": [
+      "lien:azkKorrekturRepository.korrigieren>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.korrigieren>kv:state:eventlog",
       "lien:azkKorrekturRepository.korrigieren>kv:state:notifv2",
       "lien:azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -1666,6 +1669,7 @@
      "tor": "azkKorrekturRepository.zuruecknehmen",
      "akteur": "gf",
      "deckt": [
+      "lien:azkKorrekturRepository.zuruecknehmen>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkKorrekturRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -3631,6 +3635,7 @@
      "tor": "azkEinstellungenRepository.zuruecknehmen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -3644,6 +3649,7 @@
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkKorrekturRepository.korrigieren>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.korrigieren>kv:state:eventlog",
       "lien:azkKorrekturRepository.korrigieren>kv:state:notifv2",
       "lien:azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -3657,6 +3663,7 @@
      "tor": "azkKorrekturRepository.zuruecknehmen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkKorrekturRepository.zuruecknehmen>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkKorrekturRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -3802,6 +3809,7 @@
      "tor": "azkEinstellungenRepository.setzen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
@@ -3815,6 +3823,7 @@
      "tor": "azkEinstellungenRepository.zuruecknehmen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -3828,6 +3837,7 @@
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkKorrekturRepository.korrigieren>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.korrigieren>kv:state:eventlog",
       "lien:azkKorrekturRepository.korrigieren>kv:state:notifv2",
       "lien:azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -3841,6 +3851,7 @@
      "tor": "azkKorrekturRepository.zuruecknehmen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkKorrekturRepository.zuruecknehmen>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkKorrekturRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -5788,6 +5799,7 @@
      "tor": "azkEinstellungenRepository.setzen",
      "akteur": "qm",
      "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
@@ -5801,6 +5813,7 @@
      "tor": "azkEinstellungenRepository.zuruecknehmen",
      "akteur": "qm",
      "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -5814,6 +5827,7 @@
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "qm",
      "deckt": [
+      "lien:azkKorrekturRepository.korrigieren>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.korrigieren>kv:state:eventlog",
       "lien:azkKorrekturRepository.korrigieren>kv:state:notifv2",
       "lien:azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -5827,6 +5841,7 @@
      "tor": "azkKorrekturRepository.zuruecknehmen",
      "akteur": "qm",
      "deckt": [
+      "lien:azkKorrekturRepository.zuruecknehmen>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkKorrekturRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -11682,24 +11697,28 @@
     "auditMappeRepository.anlegen>lokal:verlauf:offen",
     "auditMappeRepository.anlegen>tabelle:event_log",
     "auditMappeRepository.anlegen>tabelle:papierkorb",
+    "azkEinstellungenRepository.setzen>kv:state:azkeinstellungen",
     "azkEinstellungenRepository.setzen>kv:state:eventlog",
     "azkEinstellungenRepository.setzen>kv:state:notifv2",
     "azkEinstellungenRepository.setzen>lokal:verlauf:offen",
     "azkEinstellungenRepository.setzen>tabelle:event_log",
     "azkEinstellungenRepository.setzen>tabelle:notifications",
     "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:azkeinstellungen",
     "azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
     "azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
     "azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
     "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
     "azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
     "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
+    "azkKorrekturRepository.korrigieren>kv:state:azkkorrektur",
     "azkKorrekturRepository.korrigieren>kv:state:eventlog",
     "azkKorrekturRepository.korrigieren>kv:state:notifv2",
     "azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
     "azkKorrekturRepository.korrigieren>tabelle:event_log",
     "azkKorrekturRepository.korrigieren>tabelle:notifications",
     "azkKorrekturRepository.korrigieren>tabelle:papierkorb",
+    "azkKorrekturRepository.zuruecknehmen>kv:state:azkkorrektur",
     "azkKorrekturRepository.zuruecknehmen>kv:state:eventlog",
     "azkKorrekturRepository.zuruecknehmen>kv:state:notifv2",
     "azkKorrekturRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -54486,6 +54505,7 @@
      "tor": "azkEinstellungenRepository.setzen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
@@ -54499,6 +54519,7 @@
      "tor": "azkEinstellungenRepository.zuruecknehmen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -54512,6 +54533,7 @@
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkKorrekturRepository.korrigieren>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.korrigieren>kv:state:eventlog",
       "lien:azkKorrekturRepository.korrigieren>kv:state:notifv2",
       "lien:azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -54525,6 +54547,7 @@
      "tor": "azkKorrekturRepository.zuruecknehmen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkKorrekturRepository.zuruecknehmen>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkKorrekturRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -55057,6 +55080,7 @@
      "tor": "azkEinstellungenRepository.setzen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkEinstellungenRepository.setzen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.setzen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.setzen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.setzen>lokal:verlauf:offen",
@@ -55070,6 +55094,7 @@
      "tor": "azkEinstellungenRepository.zuruecknehmen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:azkeinstellungen",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -55083,6 +55108,7 @@
      "tor": "azkKorrekturRepository.korrigieren",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkKorrekturRepository.korrigieren>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.korrigieren>kv:state:eventlog",
       "lien:azkKorrekturRepository.korrigieren>kv:state:notifv2",
       "lien:azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
@@ -55096,6 +55122,7 @@
      "tor": "azkKorrekturRepository.zuruecknehmen",
      "akteur": "lohn",
      "deckt": [
+      "lien:azkKorrekturRepository.zuruecknehmen>kv:state:azkkorrektur",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:eventlog",
       "lien:azkKorrekturRepository.zuruecknehmen>kv:state:notifv2",
       "lien:azkKorrekturRepository.zuruecknehmen>lokal:verlauf:offen",
@@ -58628,24 +58655,28 @@
     "aktenRepository.setzen>tabelle:event_log",
     "aktenRepository.setzen>tabelle:papierkorb",
     "anschlaegeRepository.alsGelesen>kv:state:anschlag_lesungen",
+    "azkEinstellungenRepository.setzen>kv:state:azkeinstellungen",
     "azkEinstellungenRepository.setzen>kv:state:eventlog",
     "azkEinstellungenRepository.setzen>kv:state:notifv2",
     "azkEinstellungenRepository.setzen>lokal:verlauf:offen",
     "azkEinstellungenRepository.setzen>tabelle:event_log",
     "azkEinstellungenRepository.setzen>tabelle:notifications",
     "azkEinstellungenRepository.setzen>tabelle:papierkorb",
+    "azkEinstellungenRepository.zuruecknehmen>kv:state:azkeinstellungen",
     "azkEinstellungenRepository.zuruecknehmen>kv:state:eventlog",
     "azkEinstellungenRepository.zuruecknehmen>kv:state:notifv2",
     "azkEinstellungenRepository.zuruecknehmen>lokal:verlauf:offen",
     "azkEinstellungenRepository.zuruecknehmen>tabelle:event_log",
     "azkEinstellungenRepository.zuruecknehmen>tabelle:notifications",
     "azkEinstellungenRepository.zuruecknehmen>tabelle:papierkorb",
+    "azkKorrekturRepository.korrigieren>kv:state:azkkorrektur",
     "azkKorrekturRepository.korrigieren>kv:state:eventlog",
     "azkKorrekturRepository.korrigieren>kv:state:notifv2",
     "azkKorrekturRepository.korrigieren>lokal:verlauf:offen",
     "azkKorrekturRepository.korrigieren>tabelle:event_log",
     "azkKorrekturRepository.korrigieren>tabelle:notifications",
     "azkKorrekturRepository.korrigieren>tabelle:papierkorb",
+    "azkKorrekturRepository.zuruecknehmen>kv:state:azkkorrektur",
     "azkKorrekturRepository.zuruecknehmen>kv:state:eventlog",
     "azkKorrekturRepository.zuruecknehmen>kv:state:notifv2",
     "azkKorrekturRepository.zuruecknehmen>lokal:verlauf:offen",
