@@ -1,7 +1,7 @@
 // ============================================================
 //  K1-UMZUG-U2 · state:dossiers — JEDES DOSSIER SEINE ZEILE.
 //  ROTE BANK (Spezifikation) für den Umzug auf den KERN von K1-UMZUG-U1
-//  (#43 6541892984). Heute : nur kv_eintraege_setzen hinter
+//  (#43 6541892984), Schalter read_from["schreib_zeile.dossiers"]="ein". Heute : nur kv_eintraege_setzen hinter
 //  read_from["dossiers:cas"]="eintrag" (AUS in Prod), und auch dann bleiben
 //  NEUE Dossiers beim CAS des ganzen Schlüssels. Zwei Geräte (Bühne
 //  _zwei-geraete.js) :
@@ -28,11 +28,15 @@ const paritaet = async () => {
   const z = await roh("select id, daten from public.dossiers order by id");
   expect(z.map((x) => x.id), "eine Zeile je Dossier").toEqual(wert.map((d) => d.id).sort());
   for (const d of wert) expect(z.find((x) => x.id === d.id).daten, d.id).toEqual(d);
+  const kz = await roh("select eintrag_id, daten from public.kv_zeilen where schluessel = $1 and daten is not null", [KEY]);
+  for (const k of kz) expect(wert.find((d) => d.id === k.eintrag_id), "kv_zeilen " + k.eintrag_id).toEqual(k.daten);
+  return kz.length;
 };
 
 let S; let start;
 beforeAll(async () => {
-  ({ S, start } = await buehne({ domaenen: ["dossiers", "akten"], werte: { [KEY]: [doss(1), doss(2)], [AKTEN]: { eintraege: [] } } }));
+  ({ S, start } = await buehne({ domaenen: ["dossiers", "akten"], werte: { [KEY]: [doss(1), doss(2)], [AKTEN]: { eintraege: [] } },
+    anmelden: () => import("../../modules/smart/zeilenTuer.js") }));
 }, 300000);
 afterAll(abbau);
 
@@ -45,7 +49,7 @@ describe("U2 · dossiers · zwei Geräte, eine Zeile je Dossier", () => {
     expect(nachweis(e), "0 Kollision").toBeNull();
     expect(ganz(KEY), "der Client schreibt nur noch die Zeile").toEqual([]);
     expect((await zeile(KEY)).wert).toEqual([doss(1, { stand: "aufgeschoben" }), doss(2, { stand: "entschieden" })]);
-    await paritaet();
+    expect(await paritaet(), "(e) das Dossier von A hat seine Zeile").toBe(1);
   });
 
   it("(a) Geburt : A legt Dossier 3 (neuer Fakt) an, während B Dossier 1 ändert → beide bleiben", async () => {
@@ -57,6 +61,15 @@ describe("U2 · dossiers · zwei Geräte, eine Zeile je Dossier", () => {
     expect(w.map((d) => d.id).sort()).toEqual(["dos-1", "dos-2", "dos-3"]);
     expect(w.find((d) => d.id === "dos-1")).toEqual(doss(1, { stand: "aufgeschoben" }));
     await paritaet();
+  });
+
+  it("(b) dasselbe Dossier auf zwei Geräten geboren (gleiche id) : kein Doppel, Kollision gemeldet", async () => {
+    const l = await start(KEY, "dossiers", true, [doss(1), doss(2)]);
+    await bSchreibt(KEY, [doss(1), doss(2), doss(3, { stand: "von B" })]);
+    const e = await S.sSet(KEY, [...l, doss(3, { stand: "von A" })]).then(() => null, (x) => x);
+    const w = (await zeile(KEY)).wert;
+    expect(w.filter((d) => d.id === "dos-3"), "ein Dossier, das von B").toEqual([doss(3, { stand: "von B" })]);
+    expect(e && e.kollision, nachweis(e)).toBe(true);
   });
 
   it("(b) dasselbe Dossier : nie still verloren", async () => {
