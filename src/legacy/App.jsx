@@ -26,7 +26,7 @@ import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
 import { weltFuerKoordination } from "../modules/koordination/sichten.js";
-import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY } from "../lib/geraete-schluessel.js";
+import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY, WOCHENPLAN_ANSICHT_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
 import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
@@ -6485,7 +6485,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
-  const [sprung,setSprung]=useState(0);
+  const [sprung,setSprung]=useState(0);const [fokus,setFokus]=useState(0);const [ansicht,setAnsichtRoh]=useState(()=>{try{return localStorage.getItem(WOCHENPLAN_ANSICHT_KEY)==="woche"?"woche":"tag";}catch{return "tag";}});const setAnsicht=(v)=>{setAnsichtRoh(v);try{localStorage.setItem(WOCHENPLAN_ANSICHT_KEY,v);}catch{/* stockage refusé : la vue vaut pour cette visite */}};const [menu,setMenu]=useState(null);   /* r363.6 Telefon : un jour au pouce, la semaine en option, les gestes secondaires dans une feuille */
   // Wortlaut 374, lot E (concept §7) : au téléphone, la grille s'ouvre sur
   // AUJOURD'HUI, et la barre des jours colle sous l'en-tête de l'écran (qui
   // colle lui-même, et dont la hauteur varie : elle est mesurée).
@@ -6496,7 +6496,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   const [dichte,setDichteRoh]=useState(()=>{try{const v=localStorage.getItem(WOCHENPLAN_DICHTE_KEY);return ["uebersicht","normal","detail"].includes(v)?v:"detail";}catch{return "detail";}});
   const setDichte=(v)=>{setDichteRoh(v);try{localStorage.setItem(WOCHENPLAN_DICHTE_KEY,v);}catch{/* stockage refusé : la densité vaut pour cette visite */}};
   const tagFuer=(w)=>{if(!w||!w.monday)return -1;const h=isoDay(new Date());for(let d=0;d<7;d++){const dt=dayDate(w.monday,d);if(dt&&isoDay(dt)===h)return d;}return -1;};
-  const zuTag=(d)=>{try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
+  const zuTag=(d)=>{setFokus(d);try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
     if(k)sc.scrollTo({left:Math.max(0,k.offsetLeft-(zl?zl.offsetWidth+8:0)),behavior:"instant"});}catch(e){console.warn("[plan] zum Tag",e);}};
   // Wortlaut 455, lot E (concept §5.1) : « Ctrl+D sur une case sélectionnée »
   // duplique le jour, comme « ⧉ ». La case choisie est la dernière cliquée ou
@@ -6746,7 +6746,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
       <span className="wm-dichte no-print" role="group" aria-label={tt("Ansicht")} data-anker="wochenplan.dichte">
         {[["uebersicht","Übersicht"],["normal","Normal"],["detail","Detail"]].map(([k,l])=>(
           <button key={k} type="button" className={"pa2-chip"+(dichte===k?" pa2-chip-an":"")} aria-pressed={dichte===k} onClick={()=>setDichte(k)}>{tt(l)}</button>))}
-      </span>
+      </span><span className="wm-ansicht no-print" role="group" aria-label={tt("Ansicht am Telefon")} data-anker="wochenplan.ansicht">{[["tag","Tag"],["woche","Woche"]].map(([k,l])=>(<button key={k} type="button" className={"pa2-chip"+(ansicht===k?" pa2-chip-an":"")} aria-pressed={ansicht===k} onClick={()=>setAnsicht(k)}>{tt(l)}</button>))}</span>
       {unvollstaendig>0&&<span className="wm-luecken-leiste no-print" data-anker="wochenplan.unvollstaendig">
         <button type="button" className={"wm-luecken-zahl"+(nurLuecken?" an":"")} aria-pressed={nurLuecken}
           title={nurLuecken?tt("Alle Schichten zeigen"):tt("Nur unvollständige Schichten zeigen")}
@@ -6770,12 +6770,12 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         d'elles est incomplète ; un appui amène la grille sur ce jour. */}
     <div className="wm-tage-leiste no-print" role="group" aria-label={tt("Tag wählen")} data-anker="wochenplan.tage">
       {days.map(({d,dt})=>{const n=zeilen.filter(z=>z.karten[d]).length;const rot=zeilen.some(z=>z.karten[d]&&z.karten[d].luecken.length);
-        return(<button key={d} type="button" className={"wm-tag-knopf"+tagKlasse(d,dt)} onClick={()=>zuTag(d)}
+        return(<button key={d} type="button" className={"wm-tag-knopf"+tagKlasse(d,dt)+(d===fokus?" wm-fokus":"")} aria-pressed={d===fokus} onClick={()=>zuTag(d)}
           aria-label={tt(DAYS[d])+(n?" · "+n+" "+(n===1?tt("Schicht"):tt("Schichten")):"")+(rot?" · "+tt("unvollständig"):"")}>
           <b>{tt(DAYS_S[d])}</b><span>{dt?String(dt.getDate()).padStart(2,"0"):""}</span>
           <i className="wm-tag-zahl">{n||""}{rot&&<span className="wm-tag-rot" aria-hidden="true"/>}</i></button>);})}
     </div>
-    <div className="wm-scroll" ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen wm-linien" data-anker="wochenplan.raster">
+    <div className="wm-scroll" data-ansicht={ansicht} ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen wm-linien" data-anker="wochenplan.raster">
       {/* Wortlaut 411 : « la colonne baustelle n a pas sa place ». Plus de
           colonne d'étiquette : la grille ne montre que les lignes et les jours,
           et la Baustelle porte son bandeau DANS sa ligne. */}
@@ -6799,7 +6799,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
           {L.deckung.map(x=>x.befund.map((f,i)=>(
             <span key={x.d+"-"+i} className="wm-band-tag wm-zl-deckung" title={tt("Rund um die Uhr: Abdeckung der 24 Stunden")}>
               ⚠ {tt(DAYS_S[x.d])} {f.art==="luecke"?tt("Lücke"):tt("Überlappung")} {f.von}–{f.bis}</span>)))}
-          <span className="wm-band-tun no-print">
+          {menu===L.schluessel&&<div className="wm-blatt-schleier no-print" aria-hidden="true" onClick={e=>{e.stopPropagation();setMenu(null);}}/>}<span className={"wm-band-tun no-print"+(menu===L.schluessel?" wm-blatt-offen":"")} role={menu===L.schluessel?"dialog":undefined} aria-label={menu===L.schluessel?(L.titel||tt("Baustelle")):undefined} onClickCapture={e=>{if(menu!=null&&!e.target.closest(".wm-mehr"))setMenu(null);}}><b className="wm-blatt-titel">{L.titel||tt("(ohne Namen)")}</b>
             {/* Wortlaut 400 : « ou est l option programmer fruh , spaet ,
                 nacht? ». La porte se voit sur chaque ligne, avec ses mots ;
                 « ＋ Schicht » ouvre la feuille complète (ancre gardée). */}
@@ -6850,13 +6850,13 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               onClick={e=>{e.stopPropagation();onLoeschen(L.kopf.bi,true);}}>🗑 {tt("Zeile")}</button>}
             {onLoeschen&&<button type="button" className="wm-zl-plus wm-zl-loeschen" data-anker="wochenplan.baustelle-loeschen"
               title={tt("Baustelle überall löschen: alle Wochen, mit allem, was dazugehört")}
-              onClick={e=>{e.stopPropagation();onLoeschen(L.kopf.bi,false);}}>🗑 {tt("Baustelle")}</button>}
+              onClick={e=>{e.stopPropagation();onLoeschen(L.kopf.bi,false);}}>🗑 {tt("Baustelle")}</button>}<button type="button" className="wm-blatt-zu" onClick={e=>{e.stopPropagation();setMenu(null);}}>{tt("Schließen")}</button><button type="button" className="wm-mehr" data-anker="wochenplan.mehr" aria-haspopup="dialog" aria-expanded={menu===L.schluessel} title={tt("Weitere Aktionen")} aria-label={tt("Weitere Aktionen")+" · "+(L.titel||tt("Baustelle"))} onClick={e=>{e.stopPropagation();setMenu(m=>m===L.schluessel?null:L.schluessel);}}>⋯</button>
           </span>
         </div>
         {/* Wortlaut 406 : Früh, Spät et Nacht restent dans la MÊME ligne, dans
             la case du jour, chacune à sa hauteur, alignées sur les sept jours. */}
         <div className="wm-woche">
-          {days.map(({d,dt})=>(<div key={d} data-tag={d} className={"wm-fach"+tagKlasse(d,dt)}>
+          {days.map(({d,dt})=>(<div key={d} data-tag={d} className={"wm-fach"+tagKlasse(d,dt)+(d===fokus?" wm-fokus":"")}>
             {L.spuren.map(z=>{const c=z.karten[d];
               // SMART §7.4.7 : la case porte l'ancre où mène une phrase du Beifahrer
               // (lib/smart/beifahrerPlan.js fabrique la même, d'un seul fabricant).
@@ -6878,7 +6878,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         <div className="wm-band"><div className="wm-zl wm-zl-neu"><b className="wm-zl-name">＋ {tt("Neue Baustelle")}</b><span className="wm-zl-zahl">{tt("am gewählten Tag")}</span></div></div>
         <div className="wm-woche">
         {days.map(({d,dt})=>(
-          <div key={"n"+d} className={"wm-zelle wm-leer wm-neu"+tagKlasse(d,dt)}>
+          <div key={"n"+d} className={"wm-zelle wm-leer wm-neu"+tagKlasse(d,dt)+(d===fokus?" wm-fokus":"")}>
             <button type="button" className="wm-slot" disabled={!onAddDay}
               style={{font:"inherit",color:"inherit"}} title={tt("Baustelle hinzufügen")}
               onClick={()=>onAddDay&&onAddDay(d)}>

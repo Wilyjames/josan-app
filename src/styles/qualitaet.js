@@ -15,6 +15,7 @@
 //  Bank : scripts/r363/css-qualitaet-bank.mjs (vorher rot, nachher grün).
 // ============================================================
 import { C } from "./tokens.js";
+import { WOCHENPLAN_CSS } from "./wochenplan.js";   // r363.6 : der Wochenplan am Telefon und am Rechner (eigene Datei)
 
 export const QUALITAET_CSS = `
 /* Q1 · DIE KLEBENDE ERSTE SPALTE TRÄGT DEN GRUND IHRER UMGEBUNG.
@@ -173,4 +174,4 @@ export const QUALITAET_CSS = `
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten tbody td.r{text-align:left}
  [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten tbody tr:nth-child(2n) td{background:transparent}
 }
-`;
+` + WOCHENPLAN_CSS;
