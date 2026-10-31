@@ -199,6 +199,7 @@ const setzen = (o, feld, wert) => { if (wert !== "" && wert != null) o[feld] = w
  */
 export function zahlVon(v) {
   if (v === true || v === false) return null;
+  if (typeof v === "number") return Number.isFinite(v) && v >= 0 ? v : null;   // K1-KLEIN 30.10 : un VRAI nombre n'est jamais relu comme texte allemand (5.625 → 5625)
   let s = txt(v);
   if (!s) return null;
   // DEFAUTS S071-3, S071-4 et S075-4 — LE POINT DES MILLIERS.

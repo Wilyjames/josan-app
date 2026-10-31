@@ -98,14 +98,14 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON,
 } from "../postfachFile.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { unterschriftAnfordern } from "../unterschriftAnfordern.js";   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import LnEingangTafel from "./LnEingangTafel.jsx";   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
-const SICHT_DECKUNG = "deckung";
+const SICHT_DECKUNG = "deckung"; const SICHT_EINGANG = "eingang";   // K3-LN-NAVI : « on doit bien unterscheiden les Leistungsnachweis reçus »
 /** Les trois lectures, dans l'ordre où elles se présentent. La liste sert de
  *  GARDE à la lecture d'entrée : ce qui n'y est pas n'ouvre rien. */
-const SICHTEN = Object.freeze([SICHT_ZUTUN, SICHT_ZEITRAUM, SICHT_DECKUNG]);
+const SICHTEN = Object.freeze([SICHT_ZUTUN, SICHT_ZEITRAUM, SICHT_DECKUNG, SICHT_EINGANG]);
 
 /** Le libellé d'une axe de tri. Les quatre mots de Wilfrid, dans son ordre. */
 const ACHSE_LABEL = { tag: "Pro Tag", woche: "Pro Woche", monat: "Pro Monat", jahr: "Pro Jahr" };
@@ -854,7 +854,7 @@ export default function LnPostfach({
           onClick={() => setSicht(SICHT_ZEITRAUM)}>{tt("Nach Zeitraum")}</button>
         <button type="button" role="tab" aria-selected={sicht === SICHT_DECKUNG}
           className={sicht === SICHT_DECKUNG ? "on" : ""} data-anker="ln-postfach.sicht-deckung"
-          onClick={() => setSicht(SICHT_DECKUNG)}>{tt("Deckung")}</button>
+          onClick={() => setSicht(SICHT_DECKUNG)}>{tt("Deckung")}</button> <button type="button" role="tab" aria-selected={sicht === SICHT_EINGANG} className={sicht === SICHT_EINGANG ? "on" : ""} data-testid="ln-postfach.sicht-eingang" onClick={() => setSicht(SICHT_EINGANG)}>{tt("Eingang")}</button>
       </div>
 
       {/* LES SOURCES, EN TOUTES LETTRES. Une lecture partielle dit sa limite ;
@@ -867,9 +867,9 @@ export default function LnPostfach({
           {kaesten === null ? ` ${tt("Plan")} — ${tt(NICHT_GEMESSEN)}.` : ""}
         </p>)}
 
-      {zahlenBlock()}
+      {zahlenBlock()} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={lesung} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} />)}
 
-      <div className="lnp-filter" data-anker="ln-postfach.filter">
+      {sicht !== SICHT_EINGANG && (<div className="lnp-filter" data-anker="ln-postfach.filter">
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
           placeholder={tt("Baustelle, A-Nr., Kunde oder LN-Nummer")}
           aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />
@@ -900,7 +900,7 @@ export default function LnPostfach({
           data-anker="ln-postfach.filter-von" onChange={(e) => setVon(e.target.value)} />
         <DatumFeld className="inp" value={bis} aria-label={tt("Zeitraum bis")}
           data-anker="ln-postfach.filter-bis" onChange={(e) => setBis(e.target.value)} /> <MaEingangFilter dossiers={lesung.dossiers} wert={maFilter} setWert={setMaFilter} eingebettet={!!clean(baustelleKey)} />
-      </div>
+      </div>)}
 
       {fehler && <div className="lnp-refus" role="alert" data-anker="ln-postfach.refus">{fehler}</div>}
 
@@ -1217,7 +1217,7 @@ export default function LnPostfach({
                   title={tt("Den Text kopieren — gesendet wird er vom Zuständigen über seinen Kanal.")}
                   onClick={() => kopieren(anfrage && anfrage.id === offenesDossier.id ? anfrage.text : anfrageVon(offenesDossier))}>
                   ⧉ {tt("Kopieren")}
-                </button><button type="button" className="btn-ghost" data-anker="ln-postfach.anfrage-senden" disabled={!rechte.korrektur.darf || laeuft || !offenesDossier.dokumentId} title={!rechte.korrektur.darf ? rechtGrund("korrektur") : !offenesDossier.dokumentId ? tt("Dieser Eintrag hat noch kein Dokument.") : tt("Als Glocke an die Empfänger dieser Fassung senden (Sakra der Schichten, sonst das Team).")} onClick={() => mitPorte(() => unterschriftAnfordern({ dossier: offenesDossier, dokument: (dokQ.data || []).find((x) => x && x.id === offenesDossier.dokumentId) || null, data, text: anfrage && anfrage.id === offenesDossier.id ? anfrage.text : anfrageVon(offenesDossier) }), "An die Empfänger gesendet")}>🔔 {tt("An die Empfänger senden")}</button>
+                </button><button type="button" className="btn-ghost" data-anker="ln-postfach.anfrage-senden" disabled={!rechte.korrektur.darf || laeuft || !offenesDossier.dokumentId} title={!rechte.korrektur.darf ? rechtGrund("korrektur") : !offenesDossier.dokumentId ? tt("Dieser Eintrag hat noch kein Dokument.") : tt("Als Glocke an die Empfänger dieser Fassung senden (Sakra der Schichten, sonst das Team).")} onClick={() => mitPorte(async () => { const r = await unterschriftAnfordern({ dossier: offenesDossier, dokument: (dokQ.data || []).find((x) => x && x.id === offenesDossier.dokumentId) || null, data, text: anfrage && anfrage.id === offenesDossier.id ? anfrage.text : anfrageVon(offenesDossier) }); if (r && !r.refus && toast) toast(tt(anforderungMeldung(r)), r.ohneAdresse && r.ohneAdresse.length ? "warn" : undefined); return r; }, null)}>🔔 {tt("An die Empfänger senden")}</button>
               </div>
             </div>)}
         </aside>)}

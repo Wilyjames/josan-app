@@ -74,7 +74,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
  *  propre : on ne l'affiche pas comme SON objectif. */
 export function zieleMeinerAbteilung(ziele, periode, drole, anker) {
   if (!drole) return [];
-  return zieleDerPeriode(ziele, periode, anker).filter((z) => z && z.rolle === drole);
+  return zieleDerPeriode(ziele, periode, anker).filter((z) => z && (z.rolle === drole || z.an === "dispo"));   // HOTFIX Nr. 3 : « Gesamtes Dispo-Personal » (an: "dispo") vise chaque profil Dispo
 }
 
 /** Le texte de la boîte de lecture — tout ce qu'un Ziel porte, sans troncature.
@@ -218,7 +218,7 @@ export function MeineZieleTafel({ drole, ziele, anker = null, melden = null }) {
   // R3.3 — un objectif rendu `unzureichend` hier, ou posé pour demain, reste
   // lisible (et remeldable) au lieu de disparaître : voir logic.js.
   const weitereZiele = drole
-    ? zieleAusserhalbDerPeriode(ziele, heute).filter((z) => z.rolle === drole) : [];
+    ? zieleAusserhalbDerPeriode(ziele, heute).filter((z) => z.rolle === drole || z.an === "dispo") : [];   // HOTFIX Nr. 3 : comme l.77
   const nichts = () => {};
   return (
     <>

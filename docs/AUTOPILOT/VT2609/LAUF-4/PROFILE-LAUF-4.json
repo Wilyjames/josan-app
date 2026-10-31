@@ -3424,6 +3424,16 @@
      ]
     },
     {
+     "view": "todosall",
+     "label": "Alle Aufgaben",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-einsatzleiter-todosall#deckung"
+     ],
+     "qcm": "QCM C5 b (Inhaber 30.10.2026) : « Seulement attribuer des tâches » — l'EL voit « Alle Aufgaben » (LOS-R1)"
+    },
+    {
      "view": "cockpit",
      "label": "Cockpit",
      "gruppe": "STEUERUNG",
@@ -5686,6 +5696,16 @@
      "nurLesen": "Panneau Meine Aufgaben (AufgabePanel: ses tâches assignées, système et selbst, avec Frist, statut et résultat de la Prüfung) puis le dépliant TodoEcke (création, calendrier, fil d'organisation). Lit le même magasin que le Kompass et la cloche « Neue Aufgabe zugewiesen ».",
      "verweigert": [],
      "v3": []
+    },
+    {
+     "view": "urlaubverw",
+     "label": "Urlaub",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-lohn-urlaubverw#deckung"
+     ],
+     "qcm": "QCM B7 b (Inhaber 30.10.2026) : « la paie voit les jours des congés et peut lire et écrire » (LOS-R1/R1B)"
     },
     {
      "view": "lohnauto",

@@ -30,7 +30,7 @@ import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum
 // qu'elle était orpheline — ni le mot, ni le jour. `austrittsDatum` est la
 // seule source qui puisse encore le dire, la fiche ayant disparu.
 import { austrittsDatum } from "../../../lib/stammdaten.js";
-import { allEinsaetze, blockDays, FUNKTIONEN } from "../../../lib/woche.js";
+import { allEinsaetze, blockDays } from "../../../lib/woche.js";
 import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm, AUSFALL_OHNE_ZUSCHLAEGE_AB } from "../../../lib/lohn.js";
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
 // dans le champ de date de la maison, ici comme dans l'éditeur Stammdaten.
@@ -40,7 +40,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
 import { sGet } from "../../../lib/storage.js";
-import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
 // branche UNE SEULE FOIS, dans `exportSpur` — voir le bloc de cette fonction.
@@ -66,7 +66,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
 // Grundlohn sur une fonction qu'il ne tient peut-être jamais. `funktionenVon`
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
-import { funktionenVon } from "../../verwaltung/logic.js";
+import { funktionenVon } from "../../verwaltung/logic.js"; import StundensatzMatrix, { StundensatzAbweichungen } from "./StundensatzMatrix.jsx";   // Inhaber 30.10.2026 : die Matrix liest Stundenlöhne
 import { useLohnKonfig, useLohnVorschauQuellen, useLohnSonderfaelle, LOHN_KONFIG_Q } from "../hooks.js"; import { AZK_KORREKTUR_KEY } from "../azk.js"; import { AZK_EINSTELLUNGEN_KEY } from "../azkEinstellungenRegel.js"; import AzkEinstellungen from "./AzkEinstellungen.jsx"; import { aufstockungAn, aufstockungSumme, mitAufstockung } from "../aufstockungSpalte.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
@@ -90,7 +90,7 @@ import { lohnKlaerungRepository, LOHN_KLAERUNG_QK, offeneFaelleImMonat } from ".
 import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText, lohnSperrGrundText, gearbeiteteFunktionen } from "../repository.js";
 // 04.09.2026 (décision C5) — les domaines de droit de la paie : `lohn` pour la
 // Freigabe, `lohn_export` pour les quatre fichiers qui sortent d'ici.
-import { darfLohn } from "../rechte.js";
+import { darfLohn } from "../rechte.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
 import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx";
@@ -1305,7 +1305,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           n'y a rien à figer, et une clôture posée d'avance rendrait ensuite
           chaque Einsatz de ce mois-là refusé par `monatsWache`. La phrase
           remplace le bloc : le refus se LIT, il ne se devine pas. */}
-      {nurLesen
+      <AbwesenheitHinweise antraege={antraegeQ.data} sd={sd} monat={mk} />{/* QCM B5 */}{nurLesen
         ? <div className="hint">🔒 {tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.")}</div>
         : <MonatsAbschluss monat={mk} monatLabel={monthLabel(mk)} pruefung={pruefung}
           lohnRes={resA} drole={drole} toast={toast} goto={goto}
@@ -1433,7 +1433,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               seule autorite pour le nombre et pour sa provenance. */}
           <td className="r fns tnum" data-lbl={tt("Grundlohn")}>{r.L.rate ? eur(r.L.grund) : tt("kein Satz")}
             {(() => {
-              const h = satzHerkunft(sd || {}, A.maId, r.funktion);
+              const h = satzHerkunft(sd || {}, A.maId, r.funktion, r.date);   // Inhaber 30.10.2026 : der Satz DES TAGES (Stundenlöhne, gültig ab), wie der Betrag daneben — nicht die alte Matrix
               if (h.art === "kein_satz") return null;
               return (<div className="fns" style={{ opacity: .75 }}>
                 {eur(h.satz)}{tt("/h")}
@@ -1904,9 +1904,9 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
 // comparée au blur — hors composant pour rester hors du rendu React.
 const spurVorher = {};
 // Un taux en lecture : « 16,50 » (virgule allemande), ou le signe du vide.
-const satzText = (v, leer) => (v === "" || v == null ? leer : String(+v).replace(".", ","));
+// Inhaber 30.10.2026 : dit désormais `matrixZelle` (stundensatz.js) — le taux DU JOUR, « 15 (Std.) » hérité, « 0 € » marqué.
 
-function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) {
+function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = null }) { const darfZ = darfZuschlaegeBearbeiten(drole);   // K3-ZUSCHLAG-SAETZE : lohn.zuschlaege_bearbeiten — ohne Recht LESEND (Rechte-Regel 6491613069 ②, K3-PRÜFER-G 6522716428)
   const konfig = kf.konfig;
   // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
   // chaque homme exerce, pour les nommer sous son nom au tableau des
@@ -2207,8 +2207,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
      Zuschläge porte en plus son propre nom (`lohn-zuschlag-saetze`). */
   return (
     <div className="kf-lt stk" data-anker="lohn-konfig-auto">
-      {/* Bloc 13 : les quatre Zuschläge du template, réglables */}
-      <section className="sec">
+      {/* Bloc 13 : les quatre Zuschläge du template, réglables */}<ZuschlagSaetze sd={sd} setStammdaten={setStammdaten} drole={drole} toast={toast} journal={journal} />{/* K3-ZUSCHLAG-SAETZE (30.10.2026) : ohne lohn.zuschlaege_bearbeiten kein Schirm für die Sätze — der Server verweigert ohnehin. */}
+      <fieldset className="zs-lesend" disabled={!darfZ} style={ZS_FS}>{!darfZ && <div className="hint">{tt(ZS_NUR_LESEN)}</div>}<section className="sec">
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLÄGE ÜZ · NZ · SZ · FZ (% DES GRUNDLOHNS)")}</span></div>
         <div className="sec-b">
@@ -2232,7 +2232,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             })}
           </div>
         </div>
-      </section>
+      </section></fieldset>
 
       {/* n°104 : l'interaction Absenz × Lohn, réglable par Vertragsart */}
       {/* 14.10.2026, ANC3 — `lohn-absenzen-lohn` (15 cit.) : « la ligne d'une
@@ -2243,7 +2243,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
         <div className="sec-h"><span className="sec-n">🏖</span>
           <span className="sec-t">{tt("ABSENZEN & LOHN — WANN WIRD BEZAHLT? (JE VERTRAGSART)")}</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Standard = die vereinbarte Regel: Krank wird NUR bei Vollzeit bezahlt; Urlaub, Feiertag, UP und Büro immer. Jede Zelle bleibt flexibel einstellbar — Nachweis und Lohn folgen sofort. Unbezahlt bleibt trotzdem dokumentiert (Zeilen, Damier, AZK-Ist).")}</div>
+          <div className="hint">{tt("Standard = die vereinbarte Regel: Krank und UP (Schulung) werden NUR bei Vollzeit bezahlt; Urlaub, Feiertag und Büro immer. Jede Zelle bleibt flexibel einstellbar — Nachweis und Lohn folgen sofort. Unbezahlt bleibt trotzdem dokumentiert (Zeilen, Damier, AZK-Ist).")}</div>
           <div className="table-scroll ts-karten" style={{ marginTop: 8 }}>
             <table className="tbl absenz-tbl tbl-karten lohn-tbl">
               <thead><tr><th>{tt("Vertragsart")}</th>
@@ -2367,10 +2367,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
           <div className="hint" role="note" data-testid="kond-saetze-nur-lesen">🔒 {tt("Nur lesen — Stundensätze werden unter „Stundenlöhne“ geändert, mit „gültig ab“.")}
             {goto && <button type="button" className="btn-ghost sm" style={{ marginLeft: 8 }} data-testid="kond-saetze-zum-editor"
               onClick={() => goto("loehne")}>{tt("Zu den Stundenlöhnen")}</button>}</div>
-          <div className="tbl-wrap ts-karten"><table className="tbl loehne tbl-karten lohn-tbl">
-            <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Std.")}</th>
-              {FUNKTIONEN.map((f) => <th key={f} className="r" title={f}>{f.split(" ")[0]}<small>{f.split(" ").slice(1).join(" ")}</small></th>)}
-            </tr></thead>
+          <StundensatzAbweichungen sd={sd} />
+          {/* INHABER 30.10.2026 — die Matrix liest „Stundenlöhne“ (gültig ab) über `matrixZelle`
+              und denselben Store LOHN_KONDITIONEN_QK : nach dem Speichern ohne Neuladen.
+              24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) : unter dem Namen die Funktionen,
+              die DIESER Mitarbeiter ausübt (Verwaltung › Unterlagenkasten). */}
             {/* 03.09.2026 (17 h) — LE MÊME ACTE SOUS DEUX CLÉS, C'EST FINI.
                 `legacy/App.jsx` (l.6506 / l.6522, l'écran jumeau des Stammdaten)
                 écrit `grundlohn_geaendert` / `fester_stundensatz_geaendert` depuis
@@ -2380,22 +2381,21 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                 coupaient le filtre du Verlauf en deux. Les formes à espace
                 rejoignent AKTION_HISTORISCH (verlauf/aktionen.js) — le journal de
                 production en porte, elles restent lisibles pour toujours. */}
-            <tbody>{sd.mitarbeiter.map((m) => {
-              const L = (sd.loehne || {})[m.id] || {};
-              // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — la liste
-              // que la cellule du nom ne portait jamais : les fonctions que
-              // CET homme exerce (Verwaltung › Unterlagenkasten › «
-              // Funktionen »), pour savoir sur QUELLE colonne un Festsatz
-              // aurait un effet réel. Vide tant que `vwQ` n'a pas répondu ou
-              // que personne ne lui en a assigné — le tableau reste lisible.
-              const fn = funktionenVon(m, vwQ.data && vwQ.data.maFunktionen);
-              return (<tr key={m.id}><td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}
-                <div className="hint fn-liste">{fn.length ? fn.join(", ") : tt("keine Funktion hinterlegt")}</div></td>
-                <td className="r mono" data-lbl={tt("Std.")}>{satzText(L.std, "—")}</td>
-                {/* Sur téléphone (cartes), une fonction sans taux propre ne prend pas de ligne : `satz-leer` (styles.js, ≤ 620 px). */}
-                {FUNKTIONEN.map((f) => <td key={f} className={L[f] === "" || L[f] == null ? "r mono satz-leer" : "r mono"} data-lbl={f}>{satzText(L[f], "·")}</td>)}
-              </tr>);
-            })}</tbody></table></div>
+          <StundensatzMatrix sd={sd} funktionenVonMa={(m) => funktionenVon(m, vwQ.data && vwQ.data.maFunktionen)} />
+          {/* ============================================================
+              INHABER 30.10.2026 (K1-LOHN-STUNDENLOHN) — CE QUE LA MATRICE LIT.
+              Avant : `sd.loehne` brut (la vieille matrice), « · » pour un taux
+              hérité, aucune version datée, aucun abonnement à
+              LOHN_KONDITIONEN_QK — l'écran ne bougeait pas après un
+              enregistrement sous « Stundenlöhne ». La paie, elle, lisait déjà
+              le taux du jour (`sdZumTag` → `loehneAm`), case par case.
+              Maintenant : chaque case vient de `matrixZelle` (stundensatz.js),
+              la même lecture que la paie — « 15 (Std.) » gris quand le taux
+              est hérité, « 0 € » marqué quand un vrai zéro est saisi, « · »
+              seulement sans aucun taux. Rien n'est écrit d'ici ; les écarts
+              entre vieille matrice et « Stundenlöhne » sont listés au-dessus,
+              en lecture seule (`StundensatzAbweichungen`).
+              ============================================================ */}
         </div>
       </section>
 
@@ -2403,7 +2403,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
       {/* 14.10.2026, ANC3 — `lohn-zuschlag-saetze` (1 cit.) : les taux de Zuschlag
           (Bezeichnung, Prozent, Typ, Nacht, Feiertage) et la Lohnart DATEV, tous
           nus. */}
-      <section className="sec" data-anker="lohn-zuschlag-saetze">
+      <fieldset className="zs-lesend" disabled={!darfZ} style={ZS_FS}>{!darfZ && <div className="hint">{tt(ZS_NUR_LESEN)}</div>}<section className="sec" data-anker="lohn-zuschlag-saetze">
         <div className="sec-h"><span className="sec-n">%</span>
           <span className="sec-t">{tt("ZUSCHLAG-SÄTZE")}</span></div>
         <div className="sec-b">
@@ -2493,10 +2493,10 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
           <div className="hint">{tt("Nacht = Zeitfenster (z. B. 22:00–06:00) · Sonntag/Samstag/Feiertag nach Wochentag bzw. Feiertagsliste.")}</div>
           <div className="hint">{tt("Lohnart = die DATEV-Nummer dieses Zuschlags. Voreinstellung bei der Anlage: 8100 + Rang der Regel. Einmal gesetzt, ändert sie sich nie mehr von selbst — weder wenn eine andere Regel deaktiviert oder gelöscht wird, noch wenn sich die Reihenfolge ändert. Der Steuerberater kann seine eigenen Nummern eintragen.")}</div>
         </div>
-      </section>
+      </section></fieldset>
 
       {/* BEFUND LNS-005 : le VMA — versé, ou seulement imprimé. */}
-      <section className="sec">
+      <fieldset className="zs-lesend" disabled={!darfZ} style={ZS_FS}>{!darfZ && <div className="hint">{tt(ZS_NUR_LESEN)}</div>}<section className="sec">
         <div className="sec-h"><span className="sec-n">🍽</span>
           <span className="sec-t">{tt("VERPFLEGUNGSMEHRAUFWAND (VMA)")}</span></div>
         <div className="sec-b">
@@ -2536,7 +2536,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             title={vmaEntwurf ? "" : tt("Keine Änderung zu speichern")}
             onClick={vmaSpeichern}>{tt("VMA-Regel speichern")}</button>
         </div>
-      </section>
+      </section></fieldset>
 
       {/* Pausenregeln */}
       <section className="sec">

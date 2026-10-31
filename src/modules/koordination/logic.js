@@ -519,7 +519,7 @@ export function darfZielMelden(z, rolle) {
   const r = String(rolle || "");
   if (!r || !z) return false;
   if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
-  return !!z.rolle && z.rolle === r;
+  return (!!z.rolle && z.rolle === r) || z.an === "dispo";   // HOTFIX Nr. 3 : un Ziel à tout le Dispo-Personal se melde par tout profil Dispo
 }
 
 /** Ce rôle peut-il PRÜFEN ce Ziel (abschließen / rendre / juger) ? — celui
@@ -2158,4 +2158,119 @@ export function darfAufgabePruefen(t, rolle) {
   if (rechtOderStandard("sonder.koordination_ueber", r, KOORD_UEBER)) return true;
   const p = aufgabePoseur(t);
   return !!p && p === r;
+}
+
+// ============================================================
+//  30.10.2026 · HOTFIX Nr. 3 (#43) — EIN ZIEL AN MEHRERE EMPFÄNGER.
+//
+//  LE TORT MESURÉ (base r363) : le formulaire du ZieleTab était une sélection
+//  UNIQUE, et son entrée « — alle — » écrivait `rolle: null` — un Ziel qui ne
+//  sonne chez personne (`zielSpeichern` : `if (neu.rolle)`) et qu'aucune
+//  Abteilung ne voit (`zieleMeinerAbteilung` : `z.rolle === drole`). La GF
+//  devait donc poser le même Ziel N fois : N écritures concurrentes sur
+//  `state:koordination`, N lignes au Verlauf, N écritures de cloches.
+//
+//  LES EMPFÄNGER (Nachträge 1 + 2 du propriétaire) — une, plusieurs ou
+//  toutes les Abteilungen, un ou plusieurs MA, « Alle Mitarbeiter »,
+//  « Gesamtes Dispo-Personal ». Chaque cible est une ADRESSE du vocabulaire
+//  des cloches (`notifications/logic.js#passtZuWho`), pas une liste écrite ici :
+//    · Abteilung      → un Ziel par rolle (`rolle`, `dispo:<rolle>`) : chacune
+//                       sa Rückmeldung et son verdict, comme posé seul ;
+//    · MA nommé       → un Ziel par MA-ID (`an: "ma:<id>"`) ;
+//    · Alle MA        → UN Ziel `an: "ma:*"` — chaque salarié le reçoit une
+//                       fois, par la même dérivation que toute cloche `ma:*` ;
+//    · Dispo-Personal → UN Ziel `an: "dispo"` — le tronc commun, que reçoit
+//                       toute session `role === "dispo"`, quel que soit son
+//                       nombre de profils (dérivé de la session, pas d'une liste).
+//  DÉDOUBLONNAGE : par clef stable (rolle, MA-ID). Une adresse de groupe
+//  ABSORBE ses membres nommés : « Alle MA » + Max → Max ne reçoit qu'une fois ;
+//  « Dispo-Personal » + Abteilungen → une seule fois par compte Dispo.
+//
+//  « ALLE ABTEILUNGEN » = `KOORD_ROLLEN` (la liste des cibles, tenue au pas de
+//  la matrice) sans la Leitung (`KOORD_UEBER`) et sans le poseur. Ce n'est
+//  PAS un droit : le droit d'envoyer reste le domaine « ziele » de la
+//  matrice, jugé par la garde de la porte, et rien ici n'en accorde un.
+//
+//  DOUBLE CLIC / REJEU : chaque Ziel porte la clef de l'envoi suffixée de sa
+//  cible (`<clef>:<cible>`). Une clef déjà vue n'est pas reposée.
+// ============================================================
+export const ZIEL_AN_ALLE = "__alle_abteilungen__";
+export const ZIEL_AN_DISPO = "dispo";
+export const ZIEL_AN_ALLE_MA = "ma:*";
+
+/** Les Abteilungen qu'un Ziel « an alle » atteint (sans Leitung, sans poseur). */
+export function zielAnAlleEmpfaenger(poseur) {
+  const p = clean(poseur);
+  return KOORD_ROLLEN.filter((r) => !KOORD_UEBER.includes(r) && r !== p);
+}
+
+const einmal = (liste) => [...new Set((Array.isArray(liste) ? liste : []).map((x) => clean(x)).filter(Boolean))];
+
+/** La sélection du formulaire → les cibles, dédoublonnées, dans un ordre stable.
+ *  Rend `{ fehler }` si la sélection est vide ou nomme une Abteilung inconnue. */
+export function zielEmpfaengerAufloesen(auswahl, poseur) {
+  const a = auswahl || {};
+  const ziele = [];
+  if (a.dispoPersonal) ziele.push({ schluessel: ZIEL_AN_DISPO, rolle: null, an: ZIEL_AN_DISPO });
+  else {
+    const rollen = einmal([...(a.alleAbteilungen ? zielAnAlleEmpfaenger(poseur) : []), ...einmal(a.rollen)]);
+    const fremd = rollen.filter((r) => !KOORD_ROLLEN.includes(r));
+    if (fremd.length) return { fehler: "Unbekannte Abteilung: " + fremd.join(", ") };
+    for (const r of rollen) ziele.push({ schluessel: r, rolle: r, an: null });
+  }
+  if (a.alleMitarbeiter) ziele.push({ schluessel: ZIEL_AN_ALLE_MA, rolle: null, an: ZIEL_AN_ALLE_MA });
+  else for (const id of einmal(a.ma)) ziele.push({ schluessel: "ma:" + id, rolle: null, an: "ma:" + id,
+    name: clean((a.maNamen || {})[id]) || null });
+  if (!ziele.length) return { fehler: "Empfänger wählen" };
+  return { ziele };
+}
+
+/** Ce que l'écran envoie : la voie d'avant (une seule Abteilung ou aucune)
+ *  reste mot pour mot la voie d'avant ; toute sélection plus large part en
+ *  `empfaenger`, que la porte déplie. */
+export function zielSendung(form) {
+  const f = form || {};
+  const e = f.empfaenger || {};
+  const alleAbteilungen = f.rolle === ZIEL_AN_ALLE || !!e.alleAbteilungen;
+  const rollen = einmal([...(f.rolle && f.rolle !== ZIEL_AN_ALLE ? [f.rolle] : []), ...einmal(e.rollen)]);
+  const ma = einmal(e.ma);
+  const gruppe = alleAbteilungen || !!e.alleMitarbeiter || !!e.dispoPersonal || ma.length > 0 || rollen.length > 1;
+  if (!gruppe) return { rolle: rollen[0] || null, empfaenger: undefined };
+  return { rolle: null, empfaenger: { rollen, ma, alleAbteilungen,
+    alleMitarbeiter: !!e.alleMitarbeiter, dispoPersonal: !!e.dispoPersonal,
+    maNamen: Object.fromEntries(ma.map((id) => [id, clean((e.maNamen || {})[id]) || null])) } };
+}
+
+/** Le libellé d'une adresse qui n'est pas une Abteilung (chip de la liste). */
+export function zielAdresseLabel(z) {
+  const an = String((z && z.an) || "");
+  if (an === ZIEL_AN_DISPO) return "Gesamtes Dispo-Personal";
+  if (an === ZIEL_AN_ALLE_MA) return "Alle Mitarbeiter";
+  if (an.startsWith("ma:")) return clean(z.anName) || "Mitarbeiter";
+  return "";
+}
+
+/** Le plan PUR du dépliage : quels Ziele existent déjà pour cette clef,
+ *  lesquels sont à poser, et la liste complète à écrire en une fois.
+ *  `felder` = les champs déjà validés par la porte (titel, periode, …). */
+export function zielAnAllePlan(ziele, felder, { clientRequestId = null, neueId, jetztIso = null,
+  auswahl = { alleAbteilungen: true } } = {}) {
+  const aufgeloest = zielEmpfaengerAufloesen(auswahl, felder && felder.gesetztVon);
+  if (aufgeloest.fehler) throw new Error(aufgeloest.fehler);
+  const liste = Array.isArray(ziele) ? ziele : [];
+  const clef = clean(clientRequestId) || null;
+  const gruppe = clef || neueId();
+  const alle = [];
+  const angelegt = [];
+  for (const ziel of aufgeloest.ziele) {
+    const schluessel = clef ? `${clef}:${ziel.schluessel}` : null;
+    const da = schluessel && liste.find((x) => x && x.clientRequestId === schluessel);
+    if (da) { alle.push(da); continue; }
+    const neu = { id: neueId(), ...felder, rolle: ziel.rolle, ...(ziel.an ? { an: ziel.an } : {}),
+      ...(ziel.name ? { anName: ziel.name } : {}),
+      zielGruppe: gruppe, clientRequestId: schluessel, createdAt: jetztIso };
+    alle.push(neu);
+    angelegt.push(neu);
+  }
+  return { gruppe, alle, angelegt, ziele: angelegt.length ? [...liste, ...angelegt] : liste };
 }

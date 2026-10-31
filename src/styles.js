@@ -523,7 +523,7 @@ td.r,th.r{white-space:nowrap}
 .edpers{padding-left:88px}
 .edp-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .edp-row .ed-in{min-width:168px}
-.edp-del{background:transparent;border:none;color:${C.red};font-size:var(--fs-2xl);line-height:1} fieldset.nur-lesen{border:0;padding:0;margin:0;min-width:0}
+.edp-del{background:transparent;border:none;color:${C.red};font-size:var(--fs-2xl);line-height:1} fieldset.nur-lesen,fieldset.zs-lesend{border:0;padding:0;margin:0;min-width:0}
 .btn-addp{background:${C.lineSoft};border:1.5px dashed ${C.slate2};color:${C.ink2};padding:8px 14px;border-radius:10px;font-size:var(--fs-sm);font-weight:700;transition:all .13s}
 .btn-addp:hover{border-color:${C.prim};color:${C.prim}}
 
@@ -4309,7 +4309,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* -- Fuhrpark 23.07 : signature sur téléphone + clauses du protocole -- */
 .signatur-wrap{border:1.5px dashed #C9A85E;border-radius:14px;background:#FFFDF8;padding:6px}
-.signatur-pad{display:block;width:100%;border-radius:10px;background:#fff;cursor:crosshair}
+.signatur-pad{display:block;width:100%;border-radius:10px;background:#fff;cursor:crosshair;height:var(--sig-h,150px);height:min(var(--sig-h,150px),max(72px,26dvh))/* HOTFIX 4 (#43) : la hauteur voulue (--sig-h, posee par SignaturPad), bornee a 26 % d un ecran bas ; padMessen lit la hauteur reelle */}
 .signatur-fuss{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 2px}
 [data-theme=dark] .signatur-wrap{background:#171D26;border-color:#8E7135}
 [data-theme=dark] .signatur-pad{background:#E9EDF2}
@@ -5355,7 +5355,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:min(100%,18ch)}
 @media(max-width:760px){.sec-h>.lbl{flex:1 1 100%;margin:0 14px 6px}}
 /* KOMMUNIKATION (bestaetigung, durchfuehrung, abwesenheit, antraege, anschlaege, einsatzsteuerung) — la carte suit la grammaire commune ; ici ses complements */
-@media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten.lohn-tbl tbody td.satz-leer[data-lbl]{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}
+@media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten.lohn-tbl tbody td.satz-leer[data-lbl]{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}/* INHABER 30.10.2026 (K1-LOHN-STUNDENLOHN) : die Matrix liest Stundenloehne ; geerbt grau, echte 0 markiert, Kopf und Namen lesbar, 390 px als Karten */.satz-matrix .tbl.loehne td.satz-geerbt{color:var(--tx-muted)}.satz-matrix .tbl.loehne td.satz-null,.satz-abweichungen .satz-null{color:var(--st-warn);font-weight:700}.satz-matrix .tbl.loehne td.satz-stundenlohn{font-weight:600}.satz-matrix .tbl.loehne td .hint.fn-liste{background:none;border:0;box-shadow:none;padding:0;margin:2px 0 0;font-size:var(--fs-xs);color:var(--tx-muted);white-space:normal}.satz-matrix .tbl.loehne td.b{white-space:normal;overflow-wrap:break-word;min-width:10rem}.satz-matrix .tbl.loehne thead th{font-size:var(--fs-xs);vertical-align:bottom}.satz-matrix .tbl.loehne thead th small{white-space:nowrap;font-weight:600}@media(min-width:621px){.satz-matrix{overflow-x:auto}.satz-matrix .tbl.loehne td.b:first-child,.satz-matrix .tbl.loehne thead th:first-child{position:sticky;left:0;z-index:1;background:var(--flaeche)}}@media(max-width:620px){.satz-matrix .tbl.tbl-karten.lohn-tbl tbody td.b:first-child{display:block;text-align:left}}.satz-abweichungen .satz-abw-liste{margin:4px 0 6px;padding-left:18px;columns:2 18rem;column-gap:var(--sp-5)}.satz-abweichungen .satz-abw-liste li{break-inside:avoid;overflow-wrap:break-word}
 .fgrid>.lbl:has(textarea.inp.ta){grid-column:1/-1}
 .ub-meta>.fns{flex:1 1 100%;min-width:0;overflow-wrap:break-word}
 @media(max-width:820px){.ub-btns .btn-wa{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}}
@@ -21356,7 +21356,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    ============================================================ */
 .dle-mitte{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
 .dle-mitte>.dle-flaeche{flex:1 1 auto;min-height:120px}
-.dle-pad{box-sizing:border-box;flex:0 0 auto;max-height:58%;overflow-y:auto;overscroll-behavior:contain;
+.dle-pad{box-sizing:border-box;flex:0 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;/* HOTFIX 4 (#43) : 58 % coupait Fertig a 360 x 740 (778 pour 740) ; le pad prend sa hauteur, la feuille garde ses 120 px */
  padding:var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom));
  border-top:1px solid var(--linie);background:var(--flaeche)}
 .dka-kpad{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
@@ -21364,7 +21364,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dka-kpad-name>span{font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--akzent-tx)}
 .dka-kpad-name>.inp{min-height:var(--tap);font-size:var(--fs-md)}
 .dka-kpad .signatur-pad{width:100%;box-sizing:border-box}
-.dka-kpad-fertig{min-height:var(--tap);width:100%}
+.dka-kpad-fertig{min-height:var(--tap);width:100%;position:sticky;bottom:0;z-index:1}
 .dka-bauue{white-space:normal}
 .dka-unterschrift-leiste{margin-top:var(--sp-2)}
 .dka-unterschrift-leiste>.dka-e-grund{flex:1 1 100%;margin:0}
@@ -21373,9 +21373,9 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 @media (max-height:500px) and (orientation:landscape){
  .dle-mitte{flex-direction:row}
  .dle-mitte>.dle-flaeche{min-height:0}
- .dle-pad{flex:0 0 46%;max-height:none;max-width:420px;border-top:0;border-left:1px solid var(--linie);
+ .dle-pad{flex:0 0 60%;max-height:none;max-width:560px;border-top:0;border-left:1px solid var(--linie);
   padding-bottom:var(--sp-2)}
- .dka-kpad{gap:var(--sp-1)}
+ .dka-kpad{gap:var(--sp-1) var(--sp-2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-auto-flow:row dense;align-items:start}.dka-kpad>.dka-kpad-name{grid-column:1}.dka-kpad>.signatur-wrap{grid-column:2;grid-row:1/span 3}.dka-kpad>.dka-kpad-fertig{grid-column:2;grid-row:4}.dka-kpad>[role=alert]{grid-column:1/-1/* HOTFIX 4 (#43) : couche, 337 px pour 394 de pad, Fertig a 394..439 sous le bord ; les noms a gauche, le trait et Fertig a droite */}
 }
 @media (min-width:1024px) and (min-height:600px){
  .dle-voile:has(.dle-pad){background:var(--flaeche)}

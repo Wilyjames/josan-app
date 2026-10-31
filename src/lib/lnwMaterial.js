@@ -386,6 +386,7 @@ const objekt = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : nul
  *  n'est pas une quantite : il est refuse, pas rabote. */
 export function zahlVon(v) {
   if (v === true || v === false) return null;
+  if (typeof v === "number") return Number.isFinite(v) && v >= 0 ? v : null;   // K1-KLEIN 30.10 : un VRAI nombre n'est jamais relu comme texte allemand (5.625 → 5625)
   let s = txt(v);
   if (!s) return null;
   // DEFAUTS S071-3, S071-4 et S075-4 — LE POINT DES MILLIERS.
@@ -667,7 +668,7 @@ export function mengeAmTag(bestellt, gemeldet) {
 export function zahlSchreiben(n) {
   const v = zahlVon(n);
   if (v == null) return "";
-  const s = Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100);
+  const s = Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000);   // K1-KLEIN 30.10 : jusqu'a TROIS decimales (5,625 m³), comme `sollText`
   return s.replace(".", ",");
 }
 

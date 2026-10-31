@@ -99,7 +99,11 @@ describe("② La demande de Vorschuss (300 € · M01), poussée par la porte", 
     const neu = await vorschussBeantragen();
     // 27.10.2026 · R3.3 F3 (Inhaber via Koordinator) : la GF décide le Vorschuss
     // avec le Lohn (§6.17 ①) — elle reçoit désormais l'avis elle aussi.
-    expect(avisAn("antrag_neu")).toEqual(["dispo:chefin", "dispo:lohn", "dispo:verwaltung"]);
+    // 30.10.2026 · QCM Q-144 (ABW.6) : « Cloches des demandes selon l'écran
+    // Droits, pour tous les types ». La liste n'est plus écrite dans le code :
+    // elle est celle des profils qui portent `antraege.vorschuss_entscheiden`
+    // (standard master/GF/Lohn), plus la Verwaltung qui voit tout (n°96).
+    expect(avisAn("antrag_neu")).toEqual(["dispo:chefin", "dispo:lohn", "dispo:master", "dispo:verwaltung"]);
     const an = GESENDET.find((n) => n.an === "dispo:verwaltung");
     expect(an.titel).toBe("Neuer Vorschuss-Antrag");
     expect(an.text).toContain(NAME);
@@ -142,8 +146,11 @@ describe("③ La décision : accorder, refuser", () => {
     expect(spur[0].nachher).toBe("genehmigt");
 
     expect(avisAn("antrag_entschieden")).toEqual(["ma:" + M01]);
-    expect(avisAn("vorschuss_genehmigt")).toEqual(["dispo:lohn"]);
-    const anLohn = GESENDET.find((n) => n.typ === "vorschuss_genehmigt");
+    // Q-144 (ABW.6) : « vom Lohn abziehen » est le travail de QUI PEUT
+    // déduire — le domaine `lohn_abzuege` que `vorschussAbziehen` exige à sa
+    // porte (standard master/GF/Lohn), pas une adresse écrite dans le code.
+    expect(avisAn("vorschuss_genehmigt")).toEqual(["dispo:chefin", "dispo:lohn", "dispo:master"]);
+    const anLohn = GESENDET.find((n) => n.typ === "vorschuss_genehmigt" && n.an === "dispo:lohn");
     expect(anLohn.titel).toBe("Vorschuss genehmigt — vom Lohn abziehen");
     expect(anLohn.text).toContain("300");
     expect(anLohn.text).toContain(nach.abzugFaellig);
@@ -208,7 +215,9 @@ describe("④ Un Vorschuss « beantragt » SANS acte : ce que l'absence accuse",
   it("et la même demande par la PORTE laisse les deux traces (la comparaison qui tranche)", async () => {
     await vorschussBeantragen();
     expect((await verlaufListe("antraege")).length).toBeGreaterThan(0);
-    expect(GESENDET.length).toBe(3);   // Verwaltung, Lohn — et la GF depuis R3.3 · F3 (27.10.2026)
+    // Q-144 (ABW.6) : un avis PAR LECTEUR du droit — Verwaltung (n°96) plus
+    // les porteurs de `antraege.vorschuss_entscheiden` (master, GF, Lohn).
+    expect(GESENDET.length).toBe(4);
   });
 
   it("la décision prise sur une ligne semée trace quand même — la porte ne dépend pas du passé", async () => {

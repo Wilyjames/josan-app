@@ -27,7 +27,7 @@ import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
 import { DROLE_LABEL, schreibRechteAktuell } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js"; import { darfDoppelbelegFreigeben } from "../../kraftstoff/logic.js";
-import ContactActions from "../../../components/ContactActions.jsx";
+import ContactActions from "../../../components/ContactActions.jsx"; import LohnSperrenBaustelle from "../../lohn/components/LohnSperrenBaustelle.jsx";   // QCM C10 (30.10.2026) : Lohnsperren je Baustelle, ohne Beträge
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";   // EXT-04 · PF2
 import { stellungnahmenFuerBaustelle } from "../../notation/logic.js";
@@ -716,7 +716,7 @@ export default function BaustellenPostfach(props) {
   const kasten = useMemo(() => baustelleAusKey(weeks, sel), [weeks, sel]);
   const week = kasten ? weeks[kasten.wi] : null;
 
-  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();
+  const { fuelreq, tbZuordnung, fotos } = usePostfachSidecars();   // K4-NOTATION-BAU (ROT 6531963988 B2) : kein Riegel — der Server liefert ganz oder die Projektion
   const notationQ = useQuery({ queryKey: ["notation", "raw"], queryFn: () => sGet(NOTATION_KEY, { stellungnahmen: [] }) }); const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });   // PF2 : lecture seule
   const anschlaegeQ = useQuery({ queryKey: ANSCHLAEGE_QK, queryFn: () => sGet(ANSCHLAEGE_KEY, { items: [] }) });
 
@@ -1609,6 +1609,8 @@ export default function BaustellenPostfach(props) {
                 <span className="fns">{f.abfahrtZeit || ""}{f.abfahrtOrt ? " · " + f.abfahrtOrt : ""}</span>
               </div>))}
           </Sec>}
+        {/* QCM C10 · Inhaber 30.10.2026 : « QM et EL voient les blocages de paie d'un chantier — une liste sans montants » */}
+        <LohnSperrenBaustelle week={week} bi={kasten.bi} sd={data && data.stammdaten} drole={drole} />
       </>}
     </div>);
 

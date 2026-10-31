@@ -280,7 +280,7 @@ const SANS_PROP = new Set([
 const SANS_IMPORT = new Set(["diagnose/DiagnoseView"]);
 
 /** Écrans qui n'exportent pas de composant par défaut (jeux d'exports nommés). */
-const SANS_DEFAUT = new Set(["koordination/BerichtEingang"]);
+const SANS_DEFAUT = new Set(["koordination/BerichtEingang", "lohn/sammelRueckfrage"]); // Fall A (30.10.2026, K4-TRAIN-FIX) : « Rein (keine Komponente), damit die Bank sie lesen kann. » — sammelRueckfrage.jsx l.4, mot pour mot. Son seul export est `export function sammelRueckfrage(plan, monat)` (l.12) ; elle rend l objet `{titel, text, details}` que `frage()` attend, PAS un ecran. Le glob `../modules/*/components/*.jsx` la voit donc, le rendu non — c est le dessein, pas un oubli. Rien n est assoupli : le ⑧ rougit le jour ou elle exporte un defaut.
 
 const POISONS = ["undefined", "[object Object]", "NaN", "Invalid Date"];
 
@@ -501,7 +501,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // (lib/__tests__/wortlaut-263-der-ln-wird-digital, bloc « l'écran rendu
       // offre la correction »).
       "ln/LnwBearbeiten",
-      "material/MaterialWaechter",
+      "material/MaterialWaechter", "lohn/AbwesenheitHinweise", /* 30.10.2026 · LOS-B1 B5 (Nachtrag K3-B6) : `if (!krank.length && !kuerzung.length) return null` (modules/lohn/components/AbwesenheitHinweise.jsx l.36). Der Sack dieses Banks trägt weder `antraege` noch `sd`, also bleiben beide Fakten leer — ohne Krankheitswochen und ohne Kürzung hat der Hinweiskasten nichts zu sagen. Ein gemalter leerer Kasten hieße « keine 7. Krankheitswoche, keine gekürzten Tage » : eine Aussage, die dieser Schirm aus leeren Props nicht treffen kann. Er MALT genährt, GEMESSEN und nicht vermutet — modules/lohn/__tests__/k3-b6-nachtrag-abwesenheit-hinweise-genaehrt : ② füttert die echten Regeln und erwartet `data-anker="lohn-krank-7-woche"` UND `data-anker="lohn-urlaub-kuerzung-unbezahlt"` im HTML (samt der vier Gifte dieses Banks, keines davon drin), ③ jede Hälfte für sich, ④ hält das Schweigen ohne Props fest. Auf der Zeile seiner Nachbarin gesetzt: keine zitierte Zeile bewegt sich. */
       "notation/MaStellungnahme",          // `if (st.laedt || !st.liste.length) return null`
       "notation/StellungnahmeBanner",      // aucun avis ouvert sur la Baustelle
       // 30.09.2026 · P5 — `if (!bar.eintraege.length) return null`. La barre
@@ -612,7 +612,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // et son propre banc le mesure ainsi (le ⑭ de
       // modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum pour le
       // troisieme).
-      "lohn/IstzeitFehltHinweis",
+      "lohn/IstzeitFehltHinweis", "statistik/KundenAuswertung", // K20.7 (30.10.2026) : `if (!zeilen.length) return null` (KundenAuswertung.jsx l.26) — sans lignes client, l'évaluation n'a pas d'objet ; elle PEINT nourrie (__tests__/cockpit/k4-k20-7-je-kunde). Posée sur la ligne d'une voisine : aucune ligne citée ne bouge.
       "ln/IstNachAblageHinweis", "material/LagerWarnung", "material/MatCodeWarnung", // EXT-02b M1 (28.10) : `if (!doppelt.length) return null` — sans code double, rien à dire ; NOURRIE : modules/material/__tests__/ext02b-m1-doppelte-codes-werden-genannt. // r35 M2 (27.10) : `if (!h) return null` — Bestand reicht (oder keine Menge), nichts zu warnen ; ein leerer Chip hiesse « Engpass ». NOURRI : modules/material/__tests__/r35-m2-lager-im-plan
       // W2 · 26.10.2026 — la liste des Pflichtangaben d'une période et leur
       // quittance : `null` quand rien n'est ouvert ni quittancé. Elle peint dès
@@ -629,7 +629,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // NOURRI (le nom en tête, le lieu, les nuits) :
       // modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.
       "unterkunft/UnterkunftSucheAufgaben", "unterkunft/MaUnterkunftKommend", // R34 U5 : `if (!liste.length) return null` — sans séjour à venir, rien à dire ; NOURRI : modules/unterkunft/__tests__/r34-u5-ma-sieht-kommende-unterkunft
-      "verwaltung/SchulungOrtFeld", "audit/NachfassMarke", // TRAIN 5 (23.10) : `if (!eintrag || !eintrag.ts) return null` — sans relance posee, la carte du decideur n a rien a dire ; une marque vide affirmerait un pointage qui n a pas eu lieu. Elle PEINT des qu on lui passe un regard, et son banc le mesure ainsi (src/__tests__/t5a-qm-nachfassen-glocke-urlaub-leitstand, bloc ②). Posee sur la ligne de sa voisine : aucune ligne citee ne bouge.
+      "verwaltung/SchulungOrtFeld", "audit/NachfassMarke", "lohn/SammelFreigabeKnopf", /* Fall A (30.10.2026, K4-TRAIN-FIX) : `if (kandidaten.length < 2) return null` (lohn/SammelFreigabeKnopf.jsx l.26). Le sac de ce banc ne porte PAS `zeilen` : le defaut `zeilen = []` (l.19) s applique, `kandidaten` est vide, et une « Sammel »-Freigabe de moins de deux lignes n a pas d objet. CE N EST PAS le droit qui le tait, MESURE et non suppose : ce banc sert `darf: true` (l.202 de ce fichier), donc `if (!darf) return null` (l.22, defaut `darf = false` l.20) ne joue pas ici ; le droit `lohn` vaut pour l ecran reel (SammelFreigabeKnopf.jsx l.7-8), pas pour ce sac. Il PEINT des qu on lui passe deux candidats et le droit, et son banc le mesure ainsi — modules/lohn/__tests__/k3-lohn-sammelfreigabe-15-h1, qui attend `data-anker="lohn.sammelfreigabe"` dans le HTML. Pose sur la ligne de sa voisine : aucune ligne citee ne bouge. */ // TRAIN 5 (23.10) : `if (!eintrag || !eintrag.ts) return null` — sans relance posee, la carte du decideur n a rien a dire ; une marque vide affirmerait un pointage qui n a pas eu lieu. Elle PEINT des qu on lui passe un regard, et son banc le mesure ainsi (src/__tests__/t5a-qm-nachfassen-glocke-urlaub-leitstand, bloc ②). Posee sur la ligne de sa voisine : aucune ligne citee ne bouge.
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,

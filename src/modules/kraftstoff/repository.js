@@ -20,7 +20,7 @@
 //  seedeDemoKraftstoff() : 3 Anfragen (eingereicht / angenommen /
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
-import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
+import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben } from "./logic.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { backendFuer } from "../../data/backendFlag.js";
@@ -115,7 +115,7 @@ const norm = (s) => {
   for (const k of LISTEN) o[k] = ALS_LISTE(o[k]);
   o.konten = (o.konten && typeof o.konten === "object" && !Array.isArray(o.konten)) ? o.konten : {};
   return o;
-};
+};   let fuelreqLesung = null; try { aufSchreiben(() => { fuelreqLesung = null; }); } catch { /* doublure de banc sans bus d'écritures */ } const seitherGeschrieben = (ab) => { try { return kuerzlichGeschrieben(FUELREQ_KEY, Date.now() - ab + 1); } catch { return true; } }; const fuelreqGeteilt = (lesen) => { const l = fuelreqLesung; if (l && !seitherGeschrieben(l.ab)) return l.p; const e = fuelreqLesung = { ab: Date.now(), p: null }; e.p = lesen(); const fertig = () => { if (fuelreqLesung === e) fuelreqLesung = null; }; Promise.resolve(e.p).then(fertig, fertig); return e.p; };   // K4-PERF-KRAFTSTOFF (30.10.2026) : les LECTURES PURES lancées dans le même tour (le Leitstand ouvre leitstand + verbrauchRegeln + doppelVersuche ensemble) partagent UNE lecture de state:fuelreq au lieu de trois — seulement TANT QU'ELLE EST EN VOL : rendue, elle est oubliée, et toute écriture de CE poste l'oublie aussi : achevée (`aufSchreiben`) ou seulement COMMENCÉE depuis son départ (`kuerzlichGeschrieben`) — la réponse d'une lecture partie avant l'écriture porte l'état d'avant (30.10, K4-ROT : une lecture gardée jusqu'au tour suivant rendait l'état d'AVANT l'écriture) ; les écritures lisent toujours par `sGet`
 
 // ------------------------------------------------------------
 //  COUPURE SUR SALAIRE (Wortlaut 25.07, point 24)
@@ -513,7 +513,7 @@ const kv = {
   /** Tout ce que voit le MA : SES anfragen (jointes transaction + beleg),
    *  son saldo (dérivé des bewegungen — invariant §2.3) et l'historique. */
   async uebersicht(maId) {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+    const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
     const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
     // 04.09.2026 — la corbeille du Tankbeleg : une pièce retirée sort des
     // listes vivantes, elle n'est plus détruite. Sans ce filtre, elle
@@ -1081,7 +1081,7 @@ const kv = {
   /** Clause 419 ④ : le seuil d alerte, en pour cent au-dessus de
    *  l estimation de la semaine. Absent = le defaut de la maison (20 %). */
   async verbrauchRegeln() {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+    const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
     const r = S.verbrauchRegeln || {};
     return { schwelleProzent: +r.schwelleProzent > 0 ? +r.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD,
       // Weg-Toleranz (ordre du 24.10) : % ajouté au TRAJET dans le Vorschlag
@@ -1172,7 +1172,7 @@ const kv = {
   },
 
   async leitstand() {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+    const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
     const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
     // 04.09.2026 — la corbeille du Tankbeleg (voir `uebersicht`) : le Leitstand
     // ne montre pas ce qui a été retiré. Le Papierkorb a sa propre porte.
@@ -2242,15 +2242,15 @@ const kv = {
 
   /** Ce que voit la Lohnbuchhaltung : les coupures d'un mois (toutes par défaut). */
   async lohnabzuege(monat = null) {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+    const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
     return (S.lohnabzuege || [])
       .filter((l) => !monat || l.monat === monat)
       .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   },
 
   /** Freischaltung de l'Aufrechnung par MA (cahier §15) — miroir de la RPC. */
-  async aufrechnungFreischalten({ maId, an }) {
-    const S = norm(await sGet(FUELREQ_KEY, null));
+  async aufrechnungFreischalten({ maId, an, rolle = null, schreibRechte = null }) {
+    const rfAF = entscheidungsRechtFehler(rolle, schreibRechte); if (rfAF) throw new Error(rfAF); const S = norm(await sGet(FUELREQ_KEY, null));   // Cockpit K13.14b (30.10) : la porte juge le droit, pas seulement l'écran
     // 17.09.2026 (Gate Sweep ⑦) — LE MÊME ÉTAT, REPOSÉ, N'EST PAS UNE NOUVELLE
     // DÉCISION. Cette porte touche le SALAIRE et fait sonner le Mitarbeiter :
     // un second clic lui annonçait une seconde fois une compensation déjà
@@ -2858,7 +2858,7 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "doppelVersuche"],
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { versuche: 2, nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln", "doppelVersuche", "leitstand", "fahrzeuge", "lohnabzuege"],
   // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
   // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
   // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG
@@ -3396,7 +3396,7 @@ async function doppelVersuchVerwerfenTor({ versuchId, grund, bearbeiter = "", ro
 /** Ce que le Leitstand décide encore : les refus ouverts, et les libérations
  *  qui attendent leur second Beleg (elles se reprennent par « Verwerfen »). */
 async function doppelVersucheLesen() {
-  const S = norm(await sGet(FUELREQ_KEY, null));
+  const S = norm(await fuelreqGeteilt(() => sGet(FUELREQ_KEY, null)));
   const wartend = (v) => v.status === "freigegeben"
     && ALS_LISTE(S.doppelFreigaben).some((f) => f && f.id === v.freigabeId && !f.verbrauchtVon);
   return ALS_LISTE(S.doppelVersuche).filter((v) => v && (v.status === "offen" || wartend(v)))

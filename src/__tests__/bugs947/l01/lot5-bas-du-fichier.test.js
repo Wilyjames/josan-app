@@ -193,7 +193,7 @@ describe("S125-7 — setQualis accepte une mise a jour fonctionnelle", () => {
 
   it("le miroir recoit la valeur RESOLUE, et la boite fraiche la garde", () => {
     const suite = APP.slice(APP.indexOf("const setQualis="), APP.indexOf("const setQualis=") + 420);
-    expect(suite).toContain("frisch.current.qualis=n;setQualisS(n);spiegelSchreiben(\"state:qualis\",n);");
+    expect(suite).toContain("frisch.current.qualis=n;setQualisS(n);const z=spiegelSchreiben(\"state:qualis\",n);");   // W1-f (30.10) : le verdict remonte
     expect(suite).not.toContain("spiegelSchreiben(\"state:qualis\",v);");
   });
 });

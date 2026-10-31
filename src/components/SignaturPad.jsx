@@ -86,7 +86,9 @@ export default function SignaturPad({ onChange, height = 150, t = tt }) {
 
   return (
     <div className="signatur-wrap">
-      <canvas ref={canvasRef} className="signatur-pad" style={{ height, touchAction: "none" }}
+      {/* HOTFIX 4 : la hauteur voulue passe en variable ; la feuille de style
+          la borne sur un écran bas, et `padMessen` lit la hauteur réelle. */}
+      <canvas ref={canvasRef} className="signatur-pad" style={{ "--sig-h": `${height}px`, touchAction: "none" }}
         onPointerDown={start} onPointerMove={move} onPointerUp={ende} onPointerLeave={ende} />
       <div className="signatur-fuss">
         <span className="fns">{leer ? "✍ " + t("Hier mit dem Finger unterschreiben") : "✓ " + t("unterschrieben")}</span>

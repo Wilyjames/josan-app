@@ -189,8 +189,9 @@ describe("SIM5 · X05 lohn/dateien (0) — les faits mesures d'abord", () => {
     const mur = voient.filter((r) => !darfSchreiben("lohn", r, null));
     expect(voient, "qm voit bien les Löhne").toContain("qm");
     expect(mur, "…et il est le seul a voir sans ecrire").toEqual(["qm"]);
-    // …donc le droit que l'ecran lit AUJOURD'HUI dit oui pour lui.
-    expect(darfLohnsaetze("qm"), "le droit de VOIR dit oui").toBe(true);
+    // 30.10.2026 · QCM R1 (Inhaber, ⚠ retrait pour QM) : le droit de VOIR les taux n'est plus le menu —
+    // c'est `lohn.saetze_lesen`, que QM ne porte pas (20261028030300). Le menu reste, les taux non.
+    expect(darfLohnsaetze("qm"), "le droit de VOIR les taux dit non (QCM R1)").toBe(false);
     // …et la garde que la porte pousse dit non.
     session("qm");
     expect(wortDerWache("lohn", "konditionenSetzen"), "la garde de la porte dit non").toBeTruthy();

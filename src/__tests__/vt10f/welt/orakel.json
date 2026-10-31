@@ -1,6 +1,6 @@
 {
   "_": "VT10F · L'ORACLE — DÉRIVÉ, jamais posé. Chaque nombre de ce fichier a été LU dans les moteurs de l'application après avoir bâti le monde (welt.js) et rejoué le calendrier des 14 jours (kalender.js), par _orakel-ableiten.test.js (mode « orakel ») et les lecteurs partagés de messung.js ; les heures des Schichten et les Lohnsätze du DATENSATZ ont été ajustés jusqu'à ce que les MOTEURS rendent les cibles du CONTRAT.md §2. Rien ici n'est un attendu écrit à la main : les cibles du contrat, elles, sont dans `ziel`, et `ziel` et `statistik` disent le même euro — c'est cela, la dérivation réussie.",
-  "erzeugt": "2026-09-10",
+  "erzeugt": "2026-10-30",
   "lauf": "VT10F",
   "periode": {
     "von": "2026-09-24",
@@ -110,9 +110,9 @@
       "kumuliert": 3059.8
     },
     "t04": {
-      "2026-09": 3033.6,
+      "2026-09": 2745.6,
       "2026-10": 1850.88,
-      "kumuliert": 4884.48
+      "kumuliert": 4596.48
     },
     "t05": {
       "2026-09": 2428.8,
@@ -124,7 +124,7 @@
       "2026-10": 1444,
       "kumuliert": 3071.2
     },
-    "summeKumuliert": 26035.2
+    "summeKumuliert": 25747.2
   },
   "absenzenBezahlt": {
     "_": "La part du Brutto qui n'a AUCUN chantier : Krank / Urlaub / UP au Grundlohn nu (`katBetrag`). C'est exactement l'écart entre `bruttoJeMitarbeiter` et `lohnEinsatzJeMitarbeiter`.",
@@ -141,7 +141,7 @@
       "2026-10": 0
     },
     "t04": {
-      "2026-09": 288,
+      "2026-09": 0,
       "2026-10": 0
     },
     "t05": {
@@ -152,7 +152,7 @@
       "2026-09": 518.4,
       "2026-10": 518.4
     },
-    "summe": 2035.2
+    "summe": 1747.2
   },
   "zuschlaege": {
     "_": "Les lignes de Lohnart de majoration, telles que la paie les arrondit (n°230). Le pourcentage n'est écrit NULLE PART dans un banc : il se lit dans `sd.zuschlaege.regeln`. Quatre faits nommés du calendrier — le dimanche 27.09 (T01 · 150 SA, T04 · 350 HBÜP), la nuit du 01.10 (T02 · 250 BE, 22:00-06:00), le dimanche 04.10 (T02 · 275 MO LF) et le Feiertag du 03.10 (T05 · 375 HIB) — les mêmes dates que sur 21 jours.",
@@ -190,7 +190,7 @@
       "2026-10": 1383.4
     },
     "t04": {
-      "2026-09": 3033.6,
+      "2026-09": 2745.6,
       "2026-10": 1850.88
     },
     "t05": {
@@ -231,7 +231,7 @@
         "2026-10": 1383.4
       },
       "t04": {
-        "2026-09": 3033.6,
+        "2026-09": 2745.6,
         "2026-10": 1850.88
       },
       "t05": {

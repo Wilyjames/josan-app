@@ -40,7 +40,7 @@ export function useSonstigeAntraege() {
       papierkorb: qp.data || [],
       checkins: daten.checkins || [],
       refresh,
-      // EXT-09 : stellen / entscheiden — optimistisch mit Rücknahme (aktionen.js)
+      // EXT-09 : antragStellen / antragBearbeiten — optimistisch mit Rücknahme (aktionen.js)
       ...sonstigeAktionen({ refresh }),
       antragLoeschen: aktion((a, grund) => sonstigeAntraegeRepository.antragLoeschen(a, grund)),
       checkinBuchen: aktion((a) => sonstigeAntraegeRepository.checkinBuchen(a)),

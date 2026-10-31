@@ -33,6 +33,25 @@ export const darfPapierkorbLesen = (drole) =>
 export const darfPapierkorbWiederherstellen = (drole) =>
   hatRecht("sonder.vollzugriff", drole, VOLL) && hatRecht("schreiben.dateien", drole);
 
+// ============================================================
+//  QCM K12.8b (Inhaber-Entscheid 30.10.2026) — « bouton « Supprimer
+//  définitivement » réservé à l'administrateur ».
+//
+//  Der Entscheid nennt die ROLLE, nicht ein Recht, und die Serverporte
+//  `papierkorb_leeren` (20261030270000) tut dasselbe: sie verlangt
+//  'administrator' = any(aktuelle_rollen()). Dieses Modul ist der SPIEGEL
+//  der Porte und nicht die Porte — also spiegelt es, was dort steht, und
+//  erfindet kein Recht daneben. Ein Recht hätte den Kreis geöffnet, den der
+//  Inhaber ausdrücklich geschlossen hat; die Rückgängigkeit einer
+//  endgültigen Löschung gibt es nicht, und darum hat sie keinen Haken.
+//
+//  Die Rolle wird NICHT als Buchstabenfolge hingeschrieben: `ROLLE_ZU_DROLE`
+//  ist dieselbe Tabelle, die der Server als `rolle_aus_drole` führt. Ändert
+//  sich dort je der Name, ändert sich dieser Spiegel mit.
+// ============================================================
+export const darfPapierkorbEndgueltigLoeschen = (drole) =>
+  !!drole && drole === ROLLE_ZU_DROLE.administrator;
+
 const QUELLE = {
   loeschgeste: "gelöscht",
   dienst: "Systemwartung",

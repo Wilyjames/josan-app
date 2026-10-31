@@ -6,7 +6,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { notationRepository } from "./repository.js";
+import { notationRepository } from "./repository.js";   // K4-NOTATION-BAU (30.10.2026, ROT 6531963988 B2) : der Leser fragt IMMER — der Server liefert die ganze Zeile oder die Dispo-Projektion
 
 // 05.09.2026 — décision n°20 de Wilfrid (« Pünktlichkeit : proposition puis
 // décision humaine »). Le repli du hook doit porter le MÊME jeu de clefs que

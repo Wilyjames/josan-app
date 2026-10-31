@@ -818,10 +818,31 @@ Object.assign(LESER, {
     }), "écran des absences");
   },
   // Le compte de congés : ce que la Verwaltung a posé par homme.
+  //
+  // 31.10.2026 · FEHLER 53 — CE LECTEUR LISAIT UNE CLEF QUE LA MAISON N'A
+  // JAMAIS ÉCRITE. Il cherchait `urlaubskonten`, puis `urlaub` ; le magasin
+  // porte `urlaubKonto` (le défaut de `LEER`, repository.js:351, écrit
+  // l.2119 et l.2842, rendu tel quel par `uebersicht()` l.529 à travers
+  // `zusammenfuehren` l.502, qui étale `...S`). Les deux noms cherchés
+  // n'existaient NULLE PART ailleurs dans src/ ni scripts/ : la liste était
+  // donc `{}` à chaque appel, et la relecture ne pouvait trouver aucune
+  // ligne — jamais.
+  //
+  // MESURE QUI L'A MONTRÉ (les 28 jours de preuves committées) : sur les 79
+  // lectures d'écran `urlaubverw`, les 19 qui chiffrent quelque chose (`wert`
+  // ou `zustand`) ont TOUTES échoué, chacune avec `gelesen: null` et le motif
+  // « 0 ligne(s) au comptes de congés » ; les 60 vertes sont celles qui ne
+  // chiffrent rien (« rien à chiffrer au banc »), qui ne touchent pas cette
+  // liste. 19 sur 19, sur huit jours différents : ce n'est pas un monde qui
+  // manque, c'est une clef. Le voisin `schulungen`, vingt lignes plus bas,
+  // lit `u.schulungen` de la MÊME `uebersicht()` et compte 48 vertes.
+  //
+  // Le défaut ne pouvait se voir qu'à travers une relecture chiffrée, et
+  // aucune porte du compte de congés n'en avait encore une qui passe.
   async urlaubverw(l, ctx) {
     const z = zielVon(l, ctx);
     const u = await verwaltungRepository.uebersicht();
-    const konten = u.urlaubskonten || u.urlaub || {};
+    const konten = u.urlaubKonto || {};
     const liste = Array.isArray(konten) ? konten
       : Object.entries(konten).map(([maId, k]) => ({ maId, ...(k || {}) }));
     const seine = liste.filter((x) => !z.maId || x.maId === z.maId);

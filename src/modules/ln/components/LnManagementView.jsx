@@ -47,7 +47,7 @@ import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anha
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
 import { lnEntscheider } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
-import RechnungAbgleich from "./RechnungAbgleich.jsx";
+import RechnungAbgleich from "./RechnungAbgleich.jsx"; import ErloesSchirm from "./ErloesSchirm.jsx";   // G1 · QCM A1 (K1-ERLOES) : Rechnungsausgang-Nr. → Schicht, Geldeingang → Baustelle
 import { verlaufVermerk } from "../rechnung.js";
 import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
@@ -1380,7 +1380,7 @@ export default function LnManagementView(props) {
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
       {seg === "rechnung" &&
         <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast}
-          onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}
+          onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}{seg === "rechnung" && <ErloesSchirm data={data} week={week} rechnreg={rechnreg} drole={drole} toast={toast} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />}
 
       {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94/§131/§139) ---------- */}
       {/* 24.09.2026 — même domaine « ln » que `darfEntscheidungZurueck`

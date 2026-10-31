@@ -1739,7 +1739,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
 //     disait 31.03 ; `uebertragGueltig` a toujours tranché au 30.03)
 // ============================================================
 export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false }) {
-  const now = new Date(); const wacheFehler = useSchreibWache("verwaltung", "urlaubSpeichern");
+  const now = new Date(); const wacheFehler = useSchreibWache("urlaubkonto", "urlaubSpeichern");   // QCM B7 b (30.10.2026) : la même garde que la porte (carte `je`, domaine urlaubkonto)
   const [edit, setEdit] = useState(null); // maId | null
   const [entwurf, setEntwurf] = useState({});
   // n°73 : le DOSSIER par Mitarbeiter d'abord — son Anfrage, son
@@ -2178,7 +2178,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
 // ============================================================
 export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rolle = "", darfRueckweg = false }) {
   const fp = useFuhrpark(); const wacheFehler = useSchreibWache("verwaltung", "kostenSpeichern");
-  const [form, setForm] = useState(null);
+  const [form, setForm] = useState(null); const belegRef = useRef(null); const [belegLaeuft, setBelegLaeuft] = useState(false); const belegAnsicht = useDateiAnsicht({ toast }); const belegWaehlen = () => belegRef.current && belegRef.current.click(); const onBeleg = async (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f || !form) return; setBelegLaeuft(true); try { const prep = await prepFile(f); const dateiId = "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8); await saveFile(dateiId, prep); setForm((f0) => (f0 ? { ...f0, dateiId, fname: prep.name } : f0)); toast && toast("\u2713 " + tt("Datei angeh\u00e4ngt") + ": " + prep.name); } catch (err) { toast && toast(tt(err.message), "err"); } setBelegLaeuft(false); }; const belegOeffnen = async (p0) => { if (p0 && p0.dateiId) await belegAnsicht.oeffnen(p0.dateiId, p0.fname || tt("Beleg")); }; /* 30.10.2026 · FEHLER 29 (QCM K19.8b = a) — LE JUSTIFICATIF D'UNE DEPENSE AJOUTEE A LA MAIN : POSSIBLE, PAS OBLIGATOIRE. Mesure au navigateur (Cockpit K19, staging r363, 1440 px) : ce formulaire n'avait ni champ de piece ni champ de fichier, donc un justificatif n'etait pas facultatif, il etait IMPOSSIBLE. Le geste est celui de la maison, pas un neuf : `prepFile` + `saveFile` comme la piece medicale (section 5) et le formulaire d'Urlaub (section 2), la lecture par `useDateiAnsicht`, qui MONTRE le fichier au lieu de le laisser tomber dans les telechargements. La mise a jour part de l'etat COURANT (lecon S39, section 5) : entre le clic et la fin de `saveFile`, l'homme continue de saisir, et recopier le formulaire d'avant effacerait ce qu'il vient d'ecrire. TOUT TIENT SUR DES LIGNES EXISTANTES, et c'est voulu : TROIS bancs voisins epinglent le compte de lignes de ce fichier (t6p clause 6, sim5-schulung-avis, sim5-schulung-trois-portes) ; le correctif ne le fait pas bouger d'une ligne, et aucune epingle n'est recalee. */
   const [vpf, setVpf] = useState({}); // Verpflegung je Baustelle : { baustelle: betrag }
   // Verpflegung déjà saisie par chantier (kategorie verpflegung, direkt).
   const vpfSumme = useMemo(() => {
@@ -2261,7 +2261,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
         <span className="sec-t">{tt("KOSTEN")} ({vw.kostenPositionen.length})</span>
         <span className="grow" />
         {!form && !wacheFehler && <button className="btn-ghost sm no-print kos-akt"
-          onClick={() => setForm({ kategorie: "steuern", kategorieFrei: "", bezeichnung: "", betrag: "", datum: "", baustelle: "", fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "pro_kopf_tag" })}>＋ {tt("Kostenposition")}</button>}
+          onClick={() => setForm({ kategorie: "steuern", kategorieFrei: "", bezeichnung: "", betrag: "", datum: "", baustelle: "", fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "pro_kopf_tag", dateiId: null, fname: null })}>＋ {tt("Kostenposition")}</button>}
       </div>
       {/* 04.09.2026, ronde du formatage — le corps de KOSTEN empilait ses blocs
           à coups de `style={{margin:…}}` en px. Il coule maintenant dans un
@@ -2363,16 +2363,16 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
                   {form.mitarbeiterId && !mitarbeiter.some((m) => m.id === form.mitarbeiterId)
                     && <option value={form.mitarbeiterId}>{form.mitarbeiterId} · {tt("nicht mehr vorhanden")}</option>}
                   {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                </JosanWahl></label>
+                </JosanWahl></label>{/* FEHLER 29 — LE JUSTIFICATIF EST UN CHAMP, PAS UNE ACTION : il porte donc son etiquette comme les huit autres, et il reste HORS de la rangee d'actions, dont la loi (banc de formatage, clause « .kf-lt-akt ») veut que le bouton PRIMAIRE vienne en tete. L'etiquette elle-meme dit « optional », pas seulement l'infobulle. Attache, le nom du fichier remplace le libelle ; la croix le detache sans toucher au reste de la saisie. */}<label className="lbl">{tt("Beleg (optional)")}<span><button type="button" className="btn-ghost sm" disabled={belegLaeuft} onClick={belegWaehlen} data-anker="verwaltung.kosten-beleg-anhaengen" title={tt("Datei anhängen")}>📎 {form.fname ? form.fname : tt("Beleg (optional)")}</button>{form.fname && <button type="button" className="btn-ghost sm" disabled={belegLaeuft} data-anker="verwaltung.kosten-beleg-entfernen" title={tt("Beleg entfernen")} onClick={() => setForm((f0) => (f0 ? { ...f0, dateiId: null, fname: null } : f0))}>✕</button>}</span></label>
             </div>
             <div className="kf-lt-akt">
               {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>}
               <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
-            </div>
+            </div><input ref={belegRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={onBeleg} />
           </div>
         )}
 
-        {!rows.length && <div className="empty vw-leer"><span className="empty-ic">💶</span>{tt("Noch keine Kostenpositionen.")}</div>}
+        {belegAnsicht.datei && <DateiVorschau file={belegAnsicht.datei} name={belegAnsicht.datei.name} onClose={belegAnsicht.schliessen} />}{!rows.length && <div className="empty vw-leer"><span className="empty-ic">💶</span>{tt("Noch keine Kostenpositionen.")}</div>}
         {!!rows.length && (
         /* 05.09.2026, premium — SEPT COLONNES, DONT DEUX MONTANTS, NE TIENNENT
            PAS SOUS 620 px. La table garde son cadre a defilement au poste de
@@ -2398,7 +2398,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
                   <td className="kos-datum" data-lbl={tt("Datum")}>{tag(p.datum)}</td>
                   <td className="r b tnum" data-lbl={tt("Betrag")}>{euro(p.betrag)}</td>
                   <td className="no-print"><span className="kos-tab-akt">
-                    <button className="linkbtn" title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>
+                    {/* FEHLER 29 — une piece jointe se VOIT et s'ouvre d'un clic ; sans piece, rien ne s'affiche et rien ne s'invente (n°450 : absent n'est pas vide). */}{p.dateiId && <button className="linkbtn" data-anker="verwaltung.kosten-beleg-oeffnen" title={p.fname || tt("Beleg")} onClick={() => belegOeffnen(p)}>📎 {p.fname || tt("Beleg")}</button>}<button className="linkbtn" title={tt("Bearbeiten")} onClick={() => setForm({ ...p, betrag: p.betrag })}>✎</button>
                     <button className="linkbtn" title={tt("Entfernen")} onClick={() => loeschen(p.id)} data-anker="verwaltung.verwaltung.kosten-loeschen" data-verwaltung-key={p.id}>🗑</button>
                   </span></td>
                 </tr>

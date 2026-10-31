@@ -13,9 +13,11 @@ import { DROLE_LABEL, DROLE_ORDER } from "../../lib/roles.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de liste native
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht, katalogZusammen } from "../../lib/rechte.js";
+import { FESTE_ANSICHTEN } from "../../lib/rechteModule.js";
 
 // Les 16 rôles du serveur (enum `rolle`) : master = administrator, + mitarbeiter.
-export const ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];   // eslint-disable-line react-refresh/only-export-components -- seit W4 von Bänken gelesen
+// eslint-disable-next-line react-refresh/only-export-components -- la liste des 16 rôles, lue par le banc w4-rechte-matrix-16-rollen
+export const ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];
 const ART_LABEL = { sonder: "Sonderrechte", schreiben: "Schreiben", lesen: "Lesen", ansicht: "Menüs" };
 const rolleLabel = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : DROLE_LABEL[r] || r);
 
@@ -62,7 +64,10 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
   };
 
   // `rechte.write` : Administrator seul, fixe (Inhaber 27.10.2026) — jamais une case.
-  const gesperrt = (e) => e.recht === "rechte.write" || rolle === "master" || (e.unentziehbar || []).includes(rolle);
+  // K4-RECHTE-SCHIRM · 30.10.2026 : « Mein Konto » reste au menu de tout profil (roles.js, R34 · B1) — le Haken
+  // l'enlevait du tableau sans rien changer au menu. Fixe ici comme dans « Module je Profil ».
+  const gesperrt = (e) => e.recht === "rechte.write" || rolle === "master" || (e.unentziehbar || []).includes(rolle)
+    || (e.recht.startsWith("ansicht.") && FESTE_ANSICHTEN.includes(e.recht.slice(8)));
   const anzahl = katalog.filter((e) => hat(e.recht, rolle)).length;
 
   return (

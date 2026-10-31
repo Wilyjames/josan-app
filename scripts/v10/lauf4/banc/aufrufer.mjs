@@ -897,6 +897,14 @@ const SITZUNGSFELD = {
   schreibRechte: () => schreibRechteAktuell(),
 };
 
+/** LES NOMS des champs de session, pour qui MESURE (banc du Wächter des
+ *  paramètres de porte). La table elle-même reste privée : ses valeurs sont
+ *  des fonctions qui lisent le contexte, et un banc n'a rien à en appeler.
+ *  Les NOMS, eux, sont la moitié de la règle « un paramètre se remplit par la
+ *  session ou par le geste », et un banc qui les recopierait mentirait le jour
+ *  où un champ s'ajoute ici. */
+export const SITZUNGSFELDER = Object.freeze(Object.keys(SITZUNGSFELD));
+
 /** Les noms des paramètres d'une fonction, ou null si l'un n'est pas un nom
  *  simple (un paramètre déstructuré, un reste `...`, une valeur par défaut
  *  qui contient une virgule). */
@@ -2437,6 +2445,43 @@ export const AUFRUFER = {
       thema, von, bis: eingabe.bis || von, stundenProTag: eingabe.stundenProTag ?? 8,
       kosten: eingabe.kosten ?? 0, bezahlt: eingabe.bezahlt || "offen", akteur: ctx.akteur.name }],
       objekt: { maId: ma.id, thema } };
+  },
+
+  // ⑤ bis · LE COMPTE DE CONGÉS (31.10.2026 · FEHLER 53). La porte veut trois
+  //    POSITIONS — `urlaubSpeichern(maId, konto, akteur)`,
+  //    verwaltung/repository.js:2000, exposée l.3529 — et sept des huit gestes
+  //    du Drehbuch nomment bien `maId`. Le huitième nomme son homme
+  //    « mitarbeiter », comme l'écran le montre ; il n'avait aucun adaptateur
+  //    ici, et le défaut qui suit n'est pas le sien seul.
+  //
+  //    CE QUE LE BANC EN FAISAIT : `argumenteNachSignatur` exige que CHAQUE
+  //    nom de paramètre se remplisse ; `maId` manquait, le repli « objet »
+  //    prenait la main, et la porte recevait UN objet en PREMIER argument.
+  //    `konto` valait donc `undefined`, et elle levait sur `konto.jahr`
+  //    (l.2033). Le synonyme existait pourtant déjà, mais trop tard : la table
+  //    `IDENTITAET` (l.976, « l'homme : mitarbeiter → son id ») n'est appliquée
+  //    que par `mitSitzung`, c'est-à-dire sur les chemins « objet » et
+  //    « sondage » — JAMAIS avant la lecture de la signature. Un geste qui
+  //    nomme l'homme sous l'autre nom de la maison se dégradait ainsi en appel
+  //    mal formé, en silence.
+  //
+  //    POURQUOI PERSONNE NE L'AVAIT VU : la garde refusait d'abord. Le QCM B7 b
+  //    (Inhaber 30.10.2026) a donné à la Lohn le domaine `urlaubkonto`
+  //    (roles.js:1746 ; carte `je`, repository.js:3608), la garde laisse
+  //    passer, et l'appel mal formé est arrivé au corps pour la première fois.
+  //    Le droit est juste et n'est pas touché : c'est l'appel qui était faux.
+  //
+  //    L'adaptateur rend donc à cette porte ce que ses pareilles ont déjà
+  //    (règle D, « la maison, la chose, l'acteur ») : l'homme résolu sur le
+  //    monde, et un `monde` NOMMÉ quand le monde ne le porte pas — le même
+  //    verdict que les dix autres gestes de M16, dont le monde VT2609 ne
+  //    construit pas la fiche.
+  "verwaltungRepository.urlaubSpeichern": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.maId || eingabe.mitarbeiter || eingabe.maName) || maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Urlaubskonto");
+    const konto = eingabe.konto && typeof eingabe.konto === "object" ? eingabe.konto : null;
+    if (!konto) return { unspielbar: "Urlaubskonto : le geste ne porte pas le compte (jahr, anspruch, uebertrag)" };
+    return { args: [ma.id, konto, ctx.akteur.name], objekt: { maId: ma.id, jahr: konto.jahr ?? null } };
   },
 
   // ⑥ ET ⑦ LE RETOUR DE MATÉRIEL. Le geste nomme l'article par son nom (la

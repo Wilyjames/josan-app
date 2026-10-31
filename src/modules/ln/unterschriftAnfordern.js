@@ -36,13 +36,27 @@ export function unterschriftGlocken({ empfaenger = [], dossier, text }) {
 }
 
 /** Envoie. Rend `{ gesendet, an, ohneAdresse }`, ou `{ refus }` sans destinataire joignable. */
-export async function unterschriftAnfordern({ dossier, dokument, data, text }, { sende = (n) => notificationsRepository.sende(n) } = {}) {
+export async function unterschriftAnfordern({ dossier, dokument, data, text }, {
+  sende = (n) => notificationsRepository.sende(n),
+  empfaengerVon = (d, dok) => dokumentEmpfaenger(einsaetzeDesDokuments(d, dok) || [], d && d.stammdaten),
+} = {}) {
   if (!dossier || !dokument) return { refus: { code: "kein_dokument", text: "Dieser Eintrag hat noch kein Dokument." } };
   if (!txt(text)) return { refus: { code: "ohne_text", text: "Ohne Text wird nichts gesendet." } };
-  const empfaenger = dokumentEmpfaenger(einsaetzeDesDokuments(data, dokument) || [], data && data.stammdaten);
+  const empfaenger = empfaengerVon(data, dokument) || [];
   const glocken = unterschriftGlocken({ empfaenger, dossier, text });
   const ohneAdresse = empfaenger.filter((p) => p && !txt(p.an)).map((p) => txt(p.name)).filter(Boolean);
-  if (!glocken.length) return { refus: { code: "kein_empfaenger", text: KEIN_EMPFAENGER }, ohneAdresse };
+  // Nachtrag ② (K3-PRÜFER-B) : les personnes connues sans adresse de cloche sont NOMMÉES dans le refus.
+  if (!glocken.length) return { refus: { code: "kein_empfaenger", text: KEIN_EMPFAENGER + (ohneAdresse.length ? ` Ohne Personalakte: ${ohneAdresse.join(", ")}` : "") }, ohneAdresse };
   for (const g of glocken) await sende(g);
   return { gesendet: glocken.length, an: empfaenger.filter((p) => txt(p.an)).map((p) => txt(p.name)), ohneAdresse };
+}
+
+/** Nachtrag ② (K3-PRÜFER-B 6527176968) : la phrase après l'envoi — qui a reçu la cloche, et qui ne
+ *  l'a pas (pas de fiche, donc pas d'adresse) : à celui-là, le texte se copie. */
+export function anforderungMeldung(r) {
+  if (!r || r.refus) return "";
+  const an = Array.isArray(r.an) ? r.an : [];
+  const ohne = Array.isArray(r.ohneAdresse) ? r.ohneAdresse : [];
+  const teil = `An ${Number(r.gesendet) || an.length} Empfänger gesendet${an.length ? `: ${an.join(", ")}` : ""}`;
+  return ohne.length ? `${teil} — ohne Glocken-Adresse (bitte den Text kopieren): ${ohne.join(", ")}` : teil;
 }

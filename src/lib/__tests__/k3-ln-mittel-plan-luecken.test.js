@@ -67,13 +67,13 @@ describe("Audit 12-4 / 12-7 — les Baustellen sans Nachweis se nomment", () => 
     expect(VIEW).toContain("<LnPlanLuecken data={data} />");
   });
 
-  it("la phrase du planFolger nomme les sautés et les refus, même sans naissance", async () => {
-    const { planFolgerSatz } = await import("../dokument/planFolger.js");
+  it("le toast du planFolger nomme les sautés et les refus, même sans naissance (Nachtrag ③ : planFolgerMeldung)", async () => {
+    const { planFolgerMeldung } = await import("../dokument/planFolger.js");
     const leer = { ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [] };
-    expect(planFolgerSatz(leer)).toBe(null);
-    expect(planFolgerSatz({ ...leer, uebersprungen: ["Baustelle A: lnw_mit_istzeiten", "Baustelle B: checkliste_anr_0"] }))
-      .toBe("1 Baustelle(n) ohne Leistungsnachweis");
-    expect(planFolgerSatz({ ...leer, ln: { ...leer.ln, angelegt: ["d1"], refus: [{ was: "C", code: "fehler" }] } }))
-      .toBe("1 Leistungsnachweis(e) · 1 nicht gespeichert");
+    expect(planFolgerMeldung(leer)).toBe(null);
+    expect(planFolgerMeldung({ ...leer, uebersprungen: ["Baustelle A: lnw_mit_istzeiten", "Baustelle B: checkliste_anr_0"] }))
+      .toBe("Ohne Leistungsnachweis: 1 Baustelle(n)");
+    expect(planFolgerMeldung({ ...leer, ln: { ...leer.ln, angelegt: ["d1"], refus: [{ was: "C", code: "fehler" }] } }))
+      .toBe("Aus dem Wochenplan abgeleitet: 1 Leistungsnachweis(e) — Nicht gespeichert: 1");
   });
 });
