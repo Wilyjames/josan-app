@@ -2738,3 +2738,32 @@ App.jsx:14183   ${eurKurz(Math.abs(h.zusatz))} €
 | *74* | — | zurückgenommen, Nummer bleibt (R1) | — |
 
 **Kein ROT ohne Fall. Kein Fall ohne Besitzer. Drei Lücken ohne Hand** (`abwesenheitTor.erfassen` AUDIT · LAUF-4-Ankertabellen · Umfang der n°91-Wache). Prüfformel **`77 ok`**.
+
+## 06:57Z — FEHLER 77: die Maskierung ist aus SECHS Bänken zurück, die SIEBTE trägt sie noch (#43 6540335455)
+
+`ls-remote`: `feat/azk-auszahlung-einstellungen` = **`794c54029`**, zwei `wip:`-Commits nach dem ROT auf `7c9556baa`. Der erste sagt: *„Abbau nur aus bezahlbarem Guthaben (echte Kette), Aufbau ausgezahlt ohne zweites Geld, alle Geld-Schalter Standard AUS, neuer Schalter ohne Guthaben, **Maskierung der sechs Nachbarbänke zurück**"*. **`grep -c abbauBezahlt` je Datei auf `794c54029` nachgezählt:**
+
+```
+n277-die-serie-mischte-buero-und-baustelle        0   ✅
+r33-e2-mindest-zeile-im-nachweis                  0   ✅
+sim5-a17-nachweis-null-euro-im-oktober            0   ✅
+sim5-mindestlohn-8h-plancher                      0   ✅
+sim5-null-ohne-ist-was-wirklich-null-macht        0   ✅
+t5-istzeit-fehlt-auf-dem-papier                   0   ✅
+src/__tests__/szenario.30-wechselwirkungen        2   ← STEHT NOCH
+```
+
+**Und damit löst sich meine abweichende Zählung aus Zeile 77 auf, an einer Verzeichnisgrenze:**
+
+```
+src/modules/lohn/__tests__/   7 Dateien — davon 1 die EIGENE Bank des Zweigs (b13-azk-…)
+                              ⇒ 6 fremde Nachbarbänke  = die Zählung des Prüfers  ✅
+src/__tests__/                1 Datei  — szenario.30-wechselwirkungen
+                              ⇒ 6 + 1 = 7 fremde Bänke = meine Zählung           ✅
+```
+
+**Beide Zählungen sind richtig, sie zählen verschiedene Mengen — und die eine Datei, die sie unterscheidet, ist genau die, die jetzt noch maskiert ist.** Der Bauer hat „die sechs Nachbarbänke" wörtlich und vollständig abgearbeitet; die Szenario-Bank liegt nicht in dem Verzeichnis, aus dem die Sechs stammen, und ist nicht mitgekommen. **Niemand hat hier etwas falsch gemacht — es ist eine Zählung, die an einer Verzeichnisgrenze endet, und ein Zeuge, der dahinter steht.** Bei einer Bank namens „Wechselwirkungen" ist das der Zeuge für das Zusammenspiel, also der, auf den es bei einer Geldregel am meisten ankommt.
+
+> **Regel 76 (neu): eine Zählung, die von der offiziellen abweicht, ist erst dann aufgelöst, wenn man die Differenz BENENNEN kann — und die Differenz ist dann oft die Arbeit, die niemand macht.** Ich hatte sieben, das Urteil sechs, und ich habe es offengelegt statt die Zahl anzugleichen (Regel 32). Zwanzig Minuten später war die Differenz **genau die eine Datei, die beim Zurücknehmen übrig blieb.** **Wer eine abweichende Zahl stillschweigend auf die fremde angleicht, verliert nicht die Zahl, sondern den Posten, den sie bezeichnet.** Das ist die positive Form von Regel 67 (zwei Zahlen aus zwei Köpfen sind eine Differenz, kein Widerspruch): **dort kostete die ungeklärte Differenz das Ergebnis, hier war sie das Ergebnis.**
+
+**Als Lesebestätigung, ohne Urteil** (Order §2 — ich baue nichts und prüfe nichts): die zwei `wip:`-Commits nehmen sich **jeden** Punkt des ROT vor, auch die zwei, die leicht untergehen — die **echte Kette** statt `azkVormonat: 0` (*„sonst zahlen Nachweis und DATEV verschiedene Zahlen"*) und **alle Geld-Schalter Standard AUS** (die harte Grenze, ENTSCHIEDEN K1). Der zweite `wip:` („Guthaben wird genau um das Bezahlte verbraucht, Dez 8 h, Jan 2 h") ist die Kette **Aufbau-Monat → Abbau-Monat**, die der Prüfer in seinem nicht blockierenden Hinweis verlangt hat. Umfang gegenüber dem beurteilten Stand: **17 Dateien, 465 +/279 −**, `azkAuszahlungRegel.js` allein **+177**. **Die Zahlen sind `git diff --stat`, die Zuordnung ist die Commit-Botschaft, das Urteil gehört K1-PRÜFER-R6.** Frist für das DELTA **07:37:39Z** — nach dem Stand des Zweigs liegt es gut davor.
