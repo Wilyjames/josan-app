@@ -13,6 +13,9 @@
 //                    nächsten sichtbaren Kasten (Grund oder Rahmen) bzw. aus
 //                    dem Bildschirm — ausgenommen, was in einem Rollkasten
 //                    liegt (der rollt) und was fest steht ;
+//    ②c angeschnitten : ein Knopf steht in einem quer rollenden Kasten nur zum
+//                    Teil im Blick (z. B. « Lohn freigeben » am rechten Rand der
+//                    Lohn-Monat-Tabelle) — ganz verborgene Spalten zählen nicht ;
 //    ③ ueberlapp   : zwei Knöpfe/Felder überdecken sich, oder ein Knopf liegt
 //                    über einem Text, der nicht zu ihm gehört (sichtbare
 //                    Rechtecke, beschnitten von jedem Vorfahren mit overflow) ;
@@ -87,7 +90,7 @@ function messen() {
   const fest = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.position === "fixed" || (s.position === "sticky" && s.top !== "auto")) return true; } return false; };
   const sicht = (e) => { const r = e.getBoundingClientRect(); let L = r.left, T = r.top, R = r.right, B = r.bottom; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.overflowX !== "visible" || s.overflowY !== "visible") { const q = p.getBoundingClientRect(); if (s.overflowX !== "visible") { L = Math.max(L, q.left); R = Math.min(R, q.right); } if (s.overflowY !== "visible") { T = Math.max(T, q.top); B = Math.min(B, q.bottom); } } } return { left: L, top: T, right: R, bottom: B, width: R - L, height: B - T }; };
   const hatKasten = (e) => { const s = getComputedStyle(e); const bg = s.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor); const bgi = s.backgroundImage && s.backgroundImage !== "none"; const bd = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== "none"; return bg || bgi || bd; };
-  const r = { querscroll: Math.max(0, document.scrollingElement.scrollWidth - W), ausbruch: [], rand: [], ueberlapp: [], reihe: [], umbruch: [], etikett: [], klasse: [], spalteZellen: [] };
+  const r = { querscroll: Math.max(0, document.scrollingElement.scrollWidth - W), ausbruch: [], rand: [], angeschnitten: [], ueberlapp: [], reihe: [], umbruch: [], etikett: [], klasse: [], spalteZellen: [] };
   const ziele = [...document.querySelectorAll("button, a.btn, [role=tab], select, input:not([type=hidden]):not([type=checkbox]):not([type=radio]), .kf-chip, .wchip, .chip, .card, .kf-item")].filter(vis);
   // ② Ausbruch
   for (const e of ziele) {
@@ -106,6 +109,12 @@ function messen() {
     if (!karte) continue;
     const b = e.getBoundingClientRect(), q = karte.getBoundingClientRect();
     if (q.right - b.right < 4 || b.left - q.left < 4) r.rand.push(`${name(e)} am Rand von ${name(karte).slice(0, 40)} (${Math.round(b.left - q.left)} / ${Math.round(q.right - b.right)} px)`);
+  }
+  // ②c angeschnitten in einem quer rollenden Kasten
+  for (const e of ziele) {
+    if (fest(e) || !e.matches("button, a.btn")) continue;
+    const b = e.getBoundingClientRect(); const v = sicht(e);
+    if (v.width > 4 && v.width < b.width - 2) r.angeschnitten.push(`${name(e)} : ${Math.round(v.width)} von ${Math.round(b.width)} px sichtbar`);
   }
   // ③ Überlappung : Knopf/Feld gegen Knopf/Feld, und Knopf gegen fremden Text
   // Ein Knopf OHNE Kasten (linkbtn) ist am Schirm nur sein Text : gemessen wird dann das Textrechteck.
@@ -259,7 +268,7 @@ async function lauf() {
         const m = await page.evaluate(messen);
         m.spalte = await pixel(page, m.spalteZellen); delete m.spalteZellen;
         await page.screenshot({ path: path.join(AUS, `${name}-${gname}.png`), fullPage: true });
-        const befunde = { querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], ausbruch: m.ausbruch, rand: m.rand, ueberlapp: m.ueberlapp, reihe: m.reihe, umbruch: m.umbruch, etikett: m.etikett, spalte: m.spalte, klasse: m.klasse };
+        const befunde = { querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], ausbruch: m.ausbruch, rand: m.rand, angeschnitten: m.angeschnitten, ueberlapp: m.ueberlapp, reihe: m.reihe, umbruch: m.umbruch, etikett: m.etikett, spalte: m.spalte, klasse: m.klasse };
         if (fehlend.length) befunde.weg = [`Klick nicht gefunden : ${fehlend.join(", ")}`];
         const n = Object.values(befunde).reduce((s, l) => s + l.length, 0);
         if (n) rot += n;

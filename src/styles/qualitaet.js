@@ -79,4 +79,18 @@ export const QUALITAET_CSS = `
    kleine Tippfläche, ungleiche Reihe) ; jetzt ein .btn-ghost, und beide Knöpfe
    der Reihe tragen die Fingerhöhe der Maison. */
 [data-anker=material-je-baustelle] .kf-lt-akt>:is(.btn-prim,.btn-ghost){min-height:var(--tap)}
+/* Q7 · LOHN › AZK-EINSTELLUNGEN : JEDES ETIKETT ÜBER SEINEM FELD.
+   Die Auswahl (JosanWahl) nimmt die ganze Breite : ihr Etikett (« Für »,
+   « Grundlohn », « Übertrag … ») stand darüber, die Zahlenfelder hatten es
+   daneben (« Monatslohn (€) », « Arbeitstage je Woche ») — zwei Ordnungen in
+   einem Formular. Jetzt steht jedes Etikett über seinem Feld. */
+[data-testid=azk-einstellungen] .kf-lt-akt{align-items:flex-end}
+[data-testid=azk-einstellungen] .kf-lt-akt>label.fns{flex-direction:column;align-items:flex-start;gap:var(--sp-1)}
+/* Q8 · AM TELEFON STEHT DAS ETIKETT EINES FELDES IN EINER AKTIONSREIHE ÜBER
+   DEM FELD (wie in jedem Formular der Maison) : neben dem Feld quetschte es
+   das Datum auf « Sa., 31.10.2… ». */
+@media(max-width:620px){
+ .kf-lt-akt>label.fns{flex-direction:column;align-items:flex-start;gap:var(--sp-1)}
+ .kf-lt-akt>label.fns>.inp{flex:0 0 auto;max-width:100%}
+}
 `;

@@ -2828,7 +2828,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-chip{font-size:var(--fs-xxs);font-weight:var(--fw-text);padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 /* F1 (04.09) : .wchip a recu ce filet apres « Ausfallschicht unbezahlt » ; ses cinq soeurs gardaient le nowrap qui les fait deborder — un jeton de deux lignes reste un jeton. */
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
-.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}.tbl td>.kf-chip{display:inline-block}
+.kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}.tbl td>:is(.kf-chip,.wchip){display:inline-block}
 .sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:6px 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
 /* 12.10.2026 · LAUF 4, phase D · LES PASTILLES DE STATUT NE SUIVAIENT PAS LE
    THEME (M4 : 8 occurrences au Diagnose). Les cinq modifiers peignaient avec
@@ -8071,7 +8071,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* — LA CELLULE D ACTION d une ligne de paie : ses commandes tiennent sur une
      ligne au poste, et le bouton garde sa largeur propre. — */
-.lohn-zeile-akt{white-space:normal;text-align:right}.lohn-zeile-akt>*{white-space:nowrap}
+.lohn-zeile-akt{white-space:nowrap}td.r.lohn-zeile-akt{white-space:normal;text-align:right}td.r.lohn-zeile-akt>*{white-space:nowrap}
 .tbl.lohn-tbl td.lohn-zeile-akt>.btn-prim,
 .tbl.lohn-tbl td.lohn-zeile-akt>.btn-ghost{width:auto}
 
@@ -8103,7 +8103,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   line-height:1.25;padding:0 0 var(--sp-2);margin-bottom:var(--sp-2);
   border-bottom:var(--bd-soft)}
  /* Chaque fait tient sur une ligne : son nom a gauche, sa valeur a droite. */
- .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]{display:flex;align-items:baseline;
+ .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]{display:flex;align-items:center;
   justify-content:space-between;gap:var(--sp-3);padding:var(--sp-1) 0;text-align:right}
  .tbl.tbl-karten.lohn-tbl tbody td[data-lbl]:before{margin-bottom:0;flex:0 0 auto;
   text-align:left}
