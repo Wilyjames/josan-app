@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **11:15Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **11:19Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -10,6 +10,9 @@ Stand: **11:15Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird et
 - Der Prompt geht **immer als Volltext** in `create_session`. `@file:` wird nicht aufgelöst; ein Versuch ist daran gescheitert.
 - FEHLER-1 (Fehler-Einheit) läuft als Sitzung des Leitstands. Nach etwa 75 min postet sie eine Übergabe mit „Leitstand K4: bitte den Nachfolger starten“; dann den Nachfolger aus der Vorlage `prompts/fehler1q-prompt.txt` starten, mit neuem „Stand beim Start“.
 
+## Regel seit 11:19Z (Inhaber)
+Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (Push oder STATUS-Post). Fällt der Leitstand K4 aus, gehen ihre Meldungen und Hand-Rufe an **Koordinator K1**.
+
 ## Laufende K4-Sitzungen
 
 | Sitzung | Rolle | Gegenstand | Stand | Was danach |
@@ -17,16 +20,15 @@ Stand: **11:15Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird et
 | `session_01UVC4SqWVk26gpwtqjxJHjb` | FEHLER-1q | Fehler-Einheit, Register `docs/montage` | gestartet 11:07Z | Übergabe nach ~75 min → Nachfolger „FEHLER-1r“ |
 | `session_01UVC4SuXriSwLy7hyJaBECj` | K4-FEHLER82-BAU | FEHLER 82 Kl. 5/6 `fix/fehler82-woche3` @ `42071e22e` (#43 6542578152); FEHLER 83 `fix/fehler83-sans-defaut` @ `076506e9d` (#43 6542490003) | fertig, wartet auf **K1-Prüfer** | bei ROT baut er nach; bei GRÜN archivieren |
 | `session_01UVC4Ss8S1NBrWjEfcSwA5w` | K4-FEHLER84-BAU | FEHLER 84 `fix/fehler84-chat-bilanz-probe` @ `10bdcde45` (#43 6542552024, 6542593190) | fertig, wartet auf **K1-Prüfer**; STATUS 11:33Z | dito |
-| `session_01UVC4Ss1BgkSjdvTYUNcPnj` | K4-PRÜFER-57 | Postfach `baafadf87` (**GRÜN** mit 2 bindenden Auflagen, #43 6542610663) + Akten `d70d07750` (**GRÜN** mit 1 bindenden Auflage, #43 6542641613) | beide Urteile da | FERTIG → archivieren |
-| `session_01UVC4SrZsRL7ErkCZXG2gHd` | K4-PRÜFER-59 | U2 `463a148bb` — Zweig gewandert auf `69be7352b` (Deploy-Delta); angewiesen, nur noch das Urteil für `463a148bb` abzuschließen | schließt ab | FERTIG → archivieren; **kein** neuer K4-Prüfer für U2 (Deploy prüft) |
+| `session_01UVC4SrZsRL7ErkCZXG2gHd` | K4-PRÜFER-59 | U2 `463a148bb` — Zweig gewandert auf `69be7352b` (Deploy-Delta); Urteil **GRÜN bei AUS mit 3 bindenden Auflagen** (#43 6542663112) | FERTIG erwartet | FERTIG → archivieren; **kein** neuer K4-Prüfer für U2 (Deploy prüft) |
 | `session_01UVC4StdJbq7kwMd4XeGpzT` | K4-PRÜFER-60 | U5 Kraftstoff `b5874b4ef` (+ Zusatzprüfung des Koordinators #36 6542510863: MA-Eigen-Schlüssel `fuelreq` unter RLS) | läuft | FERTIG → archivieren |
 | `session_01UVC4StrGTugcWQz8wXLLt5` | K4-PRÜFER-61 | Kraftstoff-AR DELTA `adea2b1dc` (FEHLER 86) | läuft (Ich nehme #36 6542610748) | FERTIG → archivieren |
-| `session_01UVC4SrJG4bQmksgxnzMbmU` | K4-PRÜFER-62 | Unterkunft DELTA `d90b31603` (FEHLER 85) | gestartet 11:12Z; **K1-PRÜFER-R19 hat `d90b31603` um 11:12:35Z genommen** (#36 6542641094) → P62 sollte das sehen und aufhören | archivieren, sobald es sich meldet (oder sofort, wenn es kein „Ich nehme“ gepostet hat) |
+| `session_01UVC4SrJG4bQmksgxnzMbmU` | K4-PRÜFER-62 | **Material-AR DELTA `4cd792378` (FEHLER 87)**, #36 6542655463 (UKN `d90b31603` hat K1-PRÜFER-R19 genommen) | seit 11:17Z | FERTIG → archivieren |
 
 **Geplante Runde:** 11:22Z (Erinnerung `trig_01BdxuQFDPAibMWtgzPPjUG5` in der K4-Sitzung). Monitor-Skript: `prompts/mon.sh`.
 
 ## Offen, was K4 zugesagt hat
-1. **Material-AR DELTA (FEHLER 87)** von K1-BAU-AR2 (#36 6542576701, Frist 11:51:11Z): Sobald es auf #36/#43 steht, braucht es einen Prüfer (K4 hat ihn zugesagt). Vorlage: der Prompt von P61 (Kraftstoff-AR), angepasst.
+1. **Material-AR DELTA (FEHLER 87)** `4cd792378`: Prüfer ist **K4-PRÜFER-62** (erledigt).
 2. **KERN v2 / eventlog v2** (`feat/umzug-u1-eventlog` @ `96e01931f`) ist **ungeprüft** (#43 6542449366). K4 hat einen Prüfer zugesagt, sobald K1-UMZUG-U1 den Kopf per Post nennt, es sei denn, Deploy prüft selbst. Vorlage: `prompts/p54-prompt.txt`.
 3. **Migrations-Kollision `20261031160300`**: `feat/c15-e20` (`c15_e20_finanzen_rentabilitaet`, GRÜN R15) gegen `feat/umzug-u1-eventlog` (`u1_eventlog_v2`). Vorschlag K4 und FEHLER-1: U1 nummeriert um (#43 6542457527). Davon hängt die Montage und das ZU von FEHLER 81 ab.
 4. **Prüfer K1 fehlen** für die K4-Deltas FEHLER 82 Kl. 5/6, FEHLER 83 und FEHLER 84.
@@ -48,7 +50,7 @@ Stand: **11:15Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird et
 - **Koordinator-Entscheide offen:** `koordination/BerichtFilterLeiste` braucht `f = {}` (Produktivcode, Nebenbefund FEHLER 83); `woche3` ⑨ prüft nur `includes(nom)`, ein Kommentar kommt durch (K4-FEHLER82-BAU bietet einen eigenen Fall an).
 
 ## Heute fertig (K4-Urteile, alle archiviert)
-GRÜN: E16, E18, E23 (P39) · c15-direkt (P38) · AZK Folge-2/-3 (P42) · E19 (P44) · Wochenplan Phase 1 (P45) und ganz (P55) · LN `1801a30d9` (P46) · E21-Server (P47) · Material B (P49) · Material A (P50) · E17=C3 b (P53) · Akten (P57) · U1 `c92853726` bei AUS (P54) · E22-14 (P56) · Postfach (P57).
+GRÜN: E16, E18, E23 (P39) · c15-direkt (P38) · AZK Folge-2/-3 (P42) · E19 (P44) · Wochenplan Phase 1 (P45) und ganz (P55) · LN `1801a30d9` (P46) · E21-Server (P47) · Material B (P49) · Material A (P50) · E17=C3 b (P53) · Akten (P57) · U1 `c92853726` bei AUS (P54) · E22-14 (P56) · Postfach (P57) · U2 `463a148bb` bei AUS (P59).
 ROT: FEHLER 81 `605d679ab` (P43; danach GRÜN durch K1-PRÜFER-R15 auf `3dba34334`) · Unterkunft `eeafc7c72` (P48) · Kraftstoff-AR `7fb55e6c8` und Material-AR `21e9f29cb` (P52).
 
 ## Regeln, die gelten (Kurzfassung)
