@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-31T07:37:00.486Z",
+ "erzeugtAm": "2026-10-31T07:45:06.125Z",
  "source": "7467 gestes lus par liesDrehbuch()",
  "fenetre": {
   "von": "2026-11-26",
@@ -168,7 +168,7 @@
      "lecteur": 193
     },
     "2026-11-27": {
-     "akteur": 45,
+     "akteur": 56,
      "lecteur": 58
     },
     "2026-11-28": {
@@ -192,11 +192,11 @@
      "lecteur": 13
     },
     "2026-12-03": {
-     "akteur": 18,
+     "akteur": 30,
      "lecteur": 26
     },
     "2026-12-04": {
-     "akteur": 37,
+     "akteur": 38,
      "lecteur": 39
     },
     "2026-12-05": {
@@ -208,11 +208,11 @@
      "lecteur": 35
     },
     "2026-12-07": {
-     "akteur": 24,
+     "akteur": 25,
      "lecteur": 26
     },
     "2026-12-08": {
-     "akteur": 16,
+     "akteur": 17,
      "lecteur": 17
     },
     "2026-12-09": {
@@ -516,7 +516,7 @@
      "lecteur": 151
     },
     "2026-11-27": {
-     "akteur": 32,
+     "akteur": 21,
      "lecteur": 67
     },
     "2026-11-28": {
@@ -540,11 +540,11 @@
      "lecteur": 25
     },
     "2026-12-03": {
-     "akteur": 108,
+     "akteur": 96,
      "lecteur": 187
     },
     "2026-12-04": {
-     "akteur": 21,
+     "akteur": 20,
      "lecteur": 56
     },
     "2026-12-05": {
@@ -556,11 +556,11 @@
      "lecteur": 86
     },
     "2026-12-07": {
-     "akteur": 3,
+     "akteur": 2,
      "lecteur": 22
     },
     "2026-12-08": {
-     "akteur": 3,
+     "akteur": 2,
      "lecteur": 41
     },
     "2026-12-09": {

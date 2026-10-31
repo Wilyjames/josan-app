@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-31T07:36:55.490Z",
+ "erzeugtAm": "2026-10-31T07:45:01.390Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -17391,6 +17391,182 @@
      ]
     },
     {
+     "id": "2026-11-27|gf|buero-pruefen|M02#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M04#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M06#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M07#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M08#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M09#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M11#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M12#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M13#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M14#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-27|gf|buero-pruefen|M15#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "kette": "T8",
+     "glied": 2,
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "tor": "sonstigeAntraegeRepository.antragBearbeiten",
      "akteur": "gf",
@@ -17651,182 +17827,6 @@
       "lien:bueroRepository.eintragen>lokal:verlauf:offen",
       "lien:bueroRepository.eintragen>tabelle:event_log",
       "lien:bueroRepository.eintragen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M02#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M04#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M06#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M07#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M08#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M09#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M11#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M12#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M13#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M14#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-11-27|lohn|buero-pruefen|M15#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "kette": "T8",
-     "glied": 2,
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -57178,6 +57178,174 @@
      ]
     },
     {
+     "id": "2026-12-03|gf|buero-pruefen|M01#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M02#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M04#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M05#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M06#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M07#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M08#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M10#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M11#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M12#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M13#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|buero-pruefen|M15#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-03|kraftstoff|anfrage-freigeben|nr19#v3",
      "tor": "kraftstoffRepository.annehmen",
      "akteur": "kraftstoff",
@@ -57420,174 +57588,6 @@
       "lien:bueroRepository.eintragen>lokal:verlauf:offen",
       "lien:bueroRepository.eintragen>tabelle:event_log",
       "lien:bueroRepository.eintragen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M01#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M02#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M04#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M05#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M06#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M07#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M08#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M10#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M11#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M12#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M13#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-03|lohn|buero-pruefen|M15#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -65952,6 +65952,20 @@
      "voie": "par le fait, la porte déléguant son écriture à l'appelant"
     },
     {
+     "id": "2026-12-04|gf|buero-pruefen|M09#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-04|kraftstoff|anfrage-freigeben|nr15#v3",
      "tor": "kraftstoffRepository.annehmen",
      "akteur": "kraftstoff",
@@ -66040,20 +66054,6 @@
       "lien:bueroRepository.eintragen>lokal:verlauf:offen",
       "lien:bueroRepository.eintragen>tabelle:event_log",
       "lien:bueroRepository.eintragen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-04|lohn|buero-pruefen|M09#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -76327,6 +76327,20 @@
      "voie": "par le fait, la porte déléguant son écriture à l'appelant"
     },
     {
+     "id": "2026-12-07|gf|buero-pruefen|M03#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-07|kraftstoff|beleg-pruefen|nr24#v3",
      "tor": "kraftstoffRepository.belegPruefen",
      "akteur": "kraftstoff",
@@ -76391,20 +76405,6 @@
       "lien:bueroRepository.eintragen>lokal:verlauf:offen",
       "lien:bueroRepository.eintragen>tabelle:event_log",
       "lien:bueroRepository.eintragen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-07|lohn|buero-pruefen|M03#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
@@ -78960,6 +78960,20 @@
      "voie": "par le fait, la porte déléguant son écriture à l'appelant"
     },
     {
+     "id": "2026-12-08|gf|buero-pruefen|M14#v3",
+     "tor": "bueroRepository.pruefen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:bueroRepository.pruefen>kv:state:buero",
+      "lien:bueroRepository.pruefen>kv:state:eventlog",
+      "lien:bueroRepository.pruefen>kv:state:notifv2",
+      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
+      "lien:bueroRepository.pruefen>tabelle:event_log",
+      "lien:bueroRepository.pruefen>tabelle:notifications",
+      "lien:bueroRepository.pruefen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-08|gf|nachtrag-genehmigen|B03#v3",
      "tor": "projekteRepository.nachtragStatus",
      "akteur": "gf",
@@ -79026,20 +79040,6 @@
       "lien:bueroRepository.eintragen>lokal:verlauf:offen",
       "lien:bueroRepository.eintragen>tabelle:event_log",
       "lien:bueroRepository.eintragen>tabelle:papierkorb"
-     ]
-    },
-    {
-     "id": "2026-12-08|lohn|buero-pruefen|M14#v3",
-     "tor": "bueroRepository.pruefen",
-     "akteur": "lohn",
-     "deckt": [
-      "lien:bueroRepository.pruefen>kv:state:buero",
-      "lien:bueroRepository.pruefen>kv:state:eventlog",
-      "lien:bueroRepository.pruefen>kv:state:notifv2",
-      "lien:bueroRepository.pruefen>lokal:verlauf:offen",
-      "lien:bueroRepository.pruefen>tabelle:event_log",
-      "lien:bueroRepository.pruefen>tabelle:notifications",
-      "lien:bueroRepository.pruefen>tabelle:papierkorb"
      ]
     },
     {
