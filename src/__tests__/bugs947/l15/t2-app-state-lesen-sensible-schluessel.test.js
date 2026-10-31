@@ -162,6 +162,9 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     for (const w of kopf.split(/\bwhen\b/).slice(1, -1)) {
       const m = /app_state_grundschluessel\(p_key\) = '([^']+)'/.exec(w);
       expect(m, `branche avant les nommees sans cle propre : ${w}`).toBeTruthy();
+      // DELTA (R47 A1) : la condition, jusqu'a `then`, ne s'elargit par aucun `or`.
+      const bedingung = w.split(/\bthen\b/)[0];
+      expect(/\bor\b/i.test(bedingung), `branche avant les nommees elargie par « or » : ${bedingung}`).toBe(false);
       expect(["state:lohnsaetze", "state:lohnkosten"]).not.toContain(m[1]);
       const [{ lohn, personal }] = await q(
         "select public.app_state_ist_lohn($1) as lohn, public.app_state_ist_personal($1) as personal", [m[1]]);
