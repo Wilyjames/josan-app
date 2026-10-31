@@ -1303,7 +1303,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // `alleWochenListe` (S154-4) : la liste de TOUTES les semaines, que le
     // panneau du §8.1 lit pour le Mehrerlöspotenzial.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, alleWochenListe, ausgabeRueckgabe, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]);
+  }, [liste, alleWochenListe, boxen, ausgabeRueckgabe, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]);
 }
 
 // ============================================================
