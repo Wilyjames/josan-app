@@ -175,11 +175,57 @@ describe("HOTFIX frische Woche — unberührte Kästen kollidieren nicht", { tim
     expect(await gespeicherteFunktion(tagAlt), "alte Woche, Geste an Kasten 1").toBe(SAAT_FUNKTION);
   });
 
+  it("⑤ P1 : der Planer ändert GENAU den Kasten mit funktion ausserhalb des Katalogs (anderes Feld) → funktion bleibt ; ändert er die funktion selbst → seine", async () => {
+    for (const [tag, anlegen] of [["2027-02-08", anlegenNeu], ["2027-02-15", anlegenAlt]]) {
+      await anlegen(tag);
+      await beideOeffnen(tag);
+      // was der Schirm zeigt : der Text ausserhalb des Katalogs kommt als "" an (unpackWeek → normFunktion)
+      expect(A.schirm.blocks[3].pers[0].perDay[0].funktion, "Schirm " + tag).toBe("");
+      expect(await geste(A, tag, 3, "05:00 - 14:00"), tag).toBe("ok");
+      expect(await gespeicherteFunktion(tag), "Geste im selben Kasten, " + tag).toBe(SAAT_FUNKTION);
+      // die eigene Änderung der funktion gewinnt
+      const r = await im(A, async () => { const w = klon(A.schirm); w.blocks[3].pers[0].perDay[0].funktion = "300 SAS"; try { await A.P.planungRepository.writeWeekZusammengefuehrt(tag, w); return "ok"; } catch (e) { return e.code || e.message; } });
+      expect(r).toBe("ok");
+      expect(await gespeicherteFunktion(tag), "funktion selbst geändert, " + tag).toBe("300 SAS");
+    }
+  });
+
+  it("⑥ P2 : alte null-Woche, A fügt einen Kasten hinzu (B gleichzeitig an Kasten 1) → kein kasten_geaendert ; unberührte Kästen nicht neu geschrieben", async () => {
+    const tag = "2027-02-22";
+    await anlegenAlt(tag);
+    const vorher = await hashes(tag);
+    await beideOeffnen(tag);
+    const hinzu = () => im(A, async () => {
+      const w = klon(A.schirm); w.blocks.push({ ...A.W.emptyBlock(), titles: Array(7).fill("Epsilon") });
+      try { const r = await A.P.planungRepository.writeWeekZusammengefuehrt(tag, w); if (r && r.woche) A.schirm = r.woche; return "ok"; } catch (e) { return { code: e.code || e.message, kaesten: e.kaesten || null }; }
+    });
+    const erg = await Promise.all([hinzu(), geste(B, tag, 1, "08:00 - 17:00")]);
+    expect(erg.filter((x) => x && x.code === "kasten_geaendert"), JSON.stringify(erg)).toEqual([]);
+    const nachher = await hashes(tag);
+    expect(nachher.length).toBe(5);
+    expect([nachher[0], nachher[2], nachher[3]], "unberührt = nicht neu geschrieben").toEqual([vorher[0], vorher[2], vorher[3]]);
+    const w = await im(A, () => A.P.planungRepository.readWeek(tag));
+    expect(w.blocks.map((b) => b.titles[0])).toEqual(["Alpha", "Beta", "Gamma", "Delta", "Epsilon"]);
+
+    // allein, nacheinander : A fügt hinzu, dann B (hat vorher gelesen) an Kasten 2
+    const tag2 = "2027-03-01";
+    await anlegenAlt(tag2);
+    const v2 = await hashes(tag2);
+    await beideOeffnen(tag2);
+    const r1 = await im(A, async () => { const x = klon(A.schirm); x.blocks.push({ ...A.W.emptyBlock(), titles: Array(7).fill("Epsilon") }); try { await A.P.planungRepository.writeWeekZusammengefuehrt(tag2, x); return "ok"; } catch (e) { return e.code; } });
+    expect(r1).toBe("ok");
+    const h2 = await hashes(tag2);
+    expect(h2.slice(0, 4), "Kasten hinzu : alte Kästen nicht neu geschrieben").toEqual(v2);
+    const r2 = await geste(B, tag2, 2, "09:00 - 18:00");
+    expect(r2 === "ok" || (r2 && r2.code === "struktur_geaendert"), JSON.stringify(r2)).toBe(true);
+  });
+
   it("④ kanonischPacken ist idempotent und reicht funktion durch (ohne Server)", () => {
     const w = rohWoche("2027-02-01");
     const k1 = A.P.kanonischPacken("2027-02-01-x", w);
     const k2 = A.P.kanonischPacken("2027-02-01-x", A.W.unpackWeek(k1));
     expect(k1.blocks[3].p[0][0][0]).toBe(SAAT_FUNKTION);
+    // Kasten 3 (Saat-Funktion) : ohne gelesene Server-Form kann eine Relesung den Text nicht kennen — das deckt ⑤ mit Server ab
     expect(JSON.stringify(k1.blocks.slice(0, 3))).toBe(JSON.stringify(k2.blocks.slice(0, 3)));
     expect(JSON.stringify(k1.blocks[0])).not.toContain("null");
   });

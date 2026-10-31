@@ -1577,17 +1577,39 @@ function _funktionDurchreichen(kan, orig) {
 export function kanonischPacken(tag, week) {
   const orig = packWeek(week);
   const kan = _kanonisch(orig);
-  const roh = _gelesenRoh.get(tag);
+  const roh = _gelesen.get(tag) ? _gelesenRoh.get(tag) : null;
+  const rohKan = roh ? _kanonisch({ tag: kan.tag, monday: kan.monday, blocks: roh }) : null;
   const unberuehrt = new Set();
-  if (roh && _gelesen.get(tag) && roh.length === kan.blocks.length) {
+  if (roh) {
     // ② — la comparaison se fait en forme canonique PURE (sans ③) : ce que
-    // l'écran voit. Égale → le Kasten n'a pas été touché.
-    const rohKan = _kanonisch({ tag: kan.tag, monday: kan.monday, blocks: roh });
-    kan.blocks.forEach((b, bi) => { if (JSON.stringify(b) === JSON.stringify(rohKan.blocks[bi])) unberuehrt.add(bi); });
+    // l'écran voit. Égale → le Kasten n'a pas été touché. Position par
+    // position, comme le juge le serveur : un Kasten AJOUTÉ (P2) ne fait pas
+    // repartir les autres sous une autre empreinte.
+    kan.blocks.forEach((b, bi) => { if (bi < roh.length && JSON.stringify(b) === JSON.stringify(rohKan.blocks[bi])) unberuehrt.add(bi); });
   }
   _funktionDurchreichen(kan, orig);
+  if (roh) _funktionVomServer(kan, orig, roh, rohKan, unberuehrt);
   unberuehrt.forEach((bi) => { kan.blocks[bi] = roh[bi]; });
   return kan;
+}
+/** ③ bis (P1) — un Kasten TOUCHÉ : l'écran a reçu `""` pour un texte hors
+ *  catalogue (`unpackWeek` → `normFunktion`). Si la cellule de l'écran vaut
+ *  encore ce que le serveur rend une fois normalisé (même personne, même
+ *  Kasten), le planeur n'a PAS changé la fonction : le texte du serveur
+ *  repart tel quel. S'il l'a changée, la sienne gagne. */
+function _funktionVomServer(kan, orig, roh, rohKan, unberuehrt) {
+  kan.blocks.forEach((b, bi) => {
+    if (unberuehrt.has(bi) || bi >= roh.length) return;
+    const ob = orig.blocks[bi], rb = roh[bi], rk = rohKan.blocks[bi];
+    if (!ob || !rb || !rk || !Array.isArray(rb.p) || JSON.stringify(b.t) !== JSON.stringify(rk.t)) return;
+    (b.p || []).forEach((zeile, pi) => (zeile || []).forEach((x, d) => {
+      const o = ob.p && ob.p[pi] && ob.p[pi][d], r = rb.p[pi] && rb.p[pi][d], k = rk.p && rk.p[pi] && rk.p[pi][d];
+      if (!Array.isArray(x) || !Array.isArray(o) || !Array.isArray(r) || !Array.isArray(k)) return;
+      if ((o[1] || "") !== (k[1] || "")) return;   // une autre personne à cette place : on ne devine pas
+      if (typeof r[0] === "string" && r[0] !== "" && (o[0] || "") === (k[0] || "")) x[0] = r[0];
+      if (typeof r[6] === "string" && r[6] !== "" && (o[6] || "") === (k[6] || "")) { while (x.length < 6) x.push(""); x[6] = r[6]; }
+    }));
+  });
 }
 /** Banc : oublie les Kästen rendus. */
 export function _frischeWocheFuerBank() { _gelesenRoh.clear(); }
