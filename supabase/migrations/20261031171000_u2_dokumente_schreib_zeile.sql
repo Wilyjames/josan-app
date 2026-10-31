@@ -17,9 +17,9 @@
 --       · die Zeile des Schlüssels wird gesperrt (for update) : zwei Geräte
 --         reihen sich, sie kollidieren nicht ;
 --       · CAS JE ZEILE : die Fiche der KV-Kopie (erste ihrer id) = `alt`
---         (jsonb-gleich ; null = neu geboren, keine Fiche dieser id), oder —
---         wenn gesendet — `version` = Version der Zeile in kv_zeilen. Weicht
---         eine ab → {ok:false, grund:'konflikt', id} und NICHTS geschrieben ;
+--         (jsonb-gleich ; null = neu geboren, keine Fiche dieser id) — NUR
+--         dieser Weg (Deploy-Prüfung des Kerns ⑥ : der Weg über `version` liest
+--         kv_zeilen, das INVOKER nicht sieht). Weicht eine ab → {ok:false, grund:'konflikt', id} und NICHTS geschrieben ;
 --       · `neu` = null (Entfernen) geht NICHT hier durch ({grund:'aus'}) : der
 --         Rückzug hat seine Geste (dokumente_entfernen, Notbremse trg_19) ;
 --       · jede Fiche geht durch dokument_setzen auf der AKTUELLEN Version :
@@ -56,7 +56,6 @@ declare
   v_nt     text;
   v_nj     jsonb;
   v_ist    text;
-  v_zver   bigint;
   v_ids    text[] := '{}';
   v_texte  text[] := '{}';
   v_zeilen jsonb := '[]'::jsonb;
@@ -101,12 +100,7 @@ begin
     v_ist := null;
     select e::text into v_ist from json_array_elements(v_alt::json) with ordinality t(e, o)
      where json_typeof(e) = 'object' and e ->> 'id' = v_id order by o limit 1;
-    if a ? 'version' and jsonb_typeof(a -> 'version') = 'number' then
-      v_zver := public.kv_zeilen_basis(p_key, '', v_id);
-      if v_zver is distinct from (a ->> 'version')::bigint then
-        return jsonb_build_object('ok', false, 'grund', 'konflikt', 'teil', '', 'id', v_id, 'version', v_zver);
-      end if;
-    elsif (v_ist is null) is distinct from (a -> 'alt' is null or jsonb_typeof(a -> 'alt') = 'null')
+    if (v_ist is null) is distinct from (a -> 'alt' is null or jsonb_typeof(a -> 'alt') = 'null')
        or (v_ist is not null and v_ist::jsonb is distinct from (a -> 'alt')) then
       return jsonb_build_object('ok', false, 'grund', 'konflikt', 'teil', '', 'id', v_id);
     end if;
@@ -136,4 +130,4 @@ $$;
 revoke all on function public.dokumente_zeilen_setzen(text, jsonb) from public, anon;
 grant execute on function public.dokumente_zeilen_setzen(text, jsonb) to authenticated, service_role;
 comment on function public.dokumente_zeilen_setzen(text, jsonb) is
-  'K1-UMZUG-U2 : state:dokumente Fiche je Zeile (Kern kv_zeilen, CAS je Zeile alt/version), Schluessel gesperrt, KV-Kopie ueber dokument_setzen auf der aktuellen Version (RLS/Wachen des Aufrufers) ; Schalter schreib_zeile.dokumente (20261031171000).';
+  'K1-UMZUG-U2 : state:dokumente Fiche je Zeile (Kern kv_zeilen, CAS je Zeile ueber alt), Schluessel gesperrt, KV-Kopie ueber dokument_setzen auf der aktuellen Version (RLS/Wachen des Aufrufers) ; Schalter schreib_zeile.dokumente (20261031171000).';

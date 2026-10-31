@@ -1,7 +1,7 @@
 // ============================================================
 //  K1-UMZUG-U2 · state:akten — JEDER EINTRAG (Akte, `nummer`) SEINE ZEILE.
 //  ROTE BANK (Spezifikation) für den Umzug auf den KERN von K1-UMZUG-U1
-//  (#43 6541892984). Zwei Geräte (Bühne _zwei-geraete.js) :
+//  (#43 6541892984), Schalter read_from["schreib_zeile.akten"]="ein". Zwei Geräte (Bühne _zwei-geraete.js) :
 //   (a) zwei VERSCHIEDENE Akten (Änderung, Geburt) → beide bleiben, 0 Kollision,
 //       der Client schreibt nicht mehr den ganzen Wert ;
 //   (b) dieselbe Akte → Kollision gemeldet oder beide Fassungen sichtbar,
@@ -27,11 +27,15 @@ const paritaet = async () => {
   const z = await roh("select nummer, daten from public.akten where daten is not null order by nummer");
   expect(z.map((x) => x.nummer), "eine Zeile je Akte").toEqual(wert.eintraege.map((e) => e.nummer).sort());
   for (const e of wert.eintraege) expect(z.find((x) => x.nummer === e.nummer).daten, e.nummer).toEqual(e);
+  const kz = await roh("select eintrag_id, daten from public.kv_zeilen where schluessel = $1 and daten is not null", [KEY]);
+  for (const k of kz) expect(wert.eintraege.find((e) => e.nummer === k.eintrag_id), "kv_zeilen " + k.eintrag_id).toEqual(k.daten);
+  return kz.length;
 };
 
 let S; let start;
 beforeAll(async () => {
-  ({ S, start } = await buehne({ domaenen: ["akten", "dokumente"], werte: { [KEY]: reg(akte(1), akte(2)), [DOK]: [] } }));
+  ({ S, start } = await buehne({ domaenen: ["akten", "dokumente"], werte: { [KEY]: reg(akte(1), akte(2)), [DOK]: [] },
+    anmelden: () => import("../../modules/projekte/zeilenTuer.js") }));
 }, 300000);
 afterAll(abbau);
 
@@ -45,7 +49,7 @@ describe("U2 · akten · zwei Geräte, eine Zeile je Akte", () => {
     expect(ganz(KEY).filter((p) => p.status >= 400), "kein abgelehnter Schreibversuch").toEqual([]);
     expect(ganz(KEY), "der Client schreibt nur noch die Zeile").toEqual([]);
     expect((await zeile(KEY)).wert).toEqual(reg(akte(1, { kunde: "B" }), akte(2, { kunde: "A" })));
-    await paritaet();
+    expect(await paritaet(), "(e) die Akte von A hat ihre Zeile").toBe(1);
   });
 
   it("(a) Geburt : A legt Akte 3 an, während B Akte 1 ändert → beide bleiben", async () => {

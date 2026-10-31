@@ -2737,6 +2737,14 @@
     "20261031127000": [
       "koerper:app_state_ma_verborgen(p_key text)"
     ],
+    "20261031171100": [
+      "funktion:akten_zeilen_paritaet()",
+      "funktion:akten_zeilen_rueckfuellen(p_anwenden boolean)",
+      "funktion:akten_zeilen_setzen(p_key text, p_aenderungen jsonb)",
+      "koerper:akten_zeilen_paritaet()",
+      "koerper:akten_zeilen_rueckfuellen(p_anwenden boolean)",
+      "koerper:akten_zeilen_setzen(p_key text, p_aenderungen jsonb)"
+    ],
     "20261031171000": [
       "funktion:dokumente_zeilen_setzen(p_key text, p_aenderungen jsonb)",
       "koerper:dokumente_zeilen_setzen(p_key text, p_aenderungen jsonb)"

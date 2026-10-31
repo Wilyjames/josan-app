@@ -34,7 +34,7 @@ export const ganz = (key) => G.protokoll.filter((p) => p.tabelle === "app_state"
 export const nachweis = (e) => (e ? String(e.message || e) : null);
 
 /** Bühne : Konten A und B (master), Spiegel `domaenen` an, Startwerte, Browser von A. */
-export async function buehne({ domaenen, werte }) {
+export async function buehne({ domaenen, werte, anmelden = null }) {
   G.db = new PGlite({ extensions: { pgcrypto } });
   await G.db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(G.db, f);
@@ -66,19 +66,21 @@ export async function buehne({ domaenen, werte }) {
   await import("../../supabase.js");
   const S = await import("../../lib/storage.js");
   const flag = await import("../../data/backendFlag.js");
+  if (anmelden) await anmelden();   // die Anmeldung der Tür der Domäne (in der App am Ende der Datei der Domäne)
   S.setDemo(false);
   await ruhe();
-  /** Schalter `<domaene>:schreib_zeile` (Server UND Karte dieses Browsers) ; der Kern darf ihn umbenennen. */
+  /** Schalter `schreib_zeile.<domaene>` = "ein" (KERN 066f9191b), Server UND Karte dieses Browsers. */
   const schalter = async (domaene, an) => {
     await admin(an
-      ? `insert into public.app_config (key, value) values ('read_from', '{"${domaene}:schreib_zeile":"an"}'::jsonb) on conflict (key) do update set value = excluded.value`
+      ? `insert into public.app_config (key, value) values ('read_from', '{"schreib_zeile.${domaene}":"ein"}'::jsonb) on conflict (key) do update set value = excluded.value`
       : "delete from public.app_config where key = 'read_from'");
-    flag._readFromFuerBank(an ? { [domaene + ":schreib_zeile"]: "an" } : null);
+    flag._readFromFuerBank(an ? { ["schreib_zeile." + domaene]: "ein" } : null);
   };
   /** Startwert setzen, Schalter, und A liest frisch. */
   const start = async (key, domaene, an, wert) => {
     await schalter(domaene, an);
     await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), key]);
+    await admin("delete from public.kv_zeilen where schluessel = $1", [key]);
     S._resetFuerTests && S._resetFuerTests();
     return S.sGet(key, null, { frisch: true });
   };
