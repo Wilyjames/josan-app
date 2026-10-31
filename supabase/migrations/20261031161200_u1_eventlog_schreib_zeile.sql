@@ -18,7 +18,7 @@
 --
 -- NEU HIER :
 --  ① eventlog_schreib_zeile_an() — der Schalter des KERNS (schreib_zeile_an,
---     20261031160000) für eventlog : read_from["schreib_zeile.eventlog"] = "ein",
+--     20261031161100) für eventlog : read_from["schreib_zeile.eventlog"] = "ein",
 --     wirksam NUR mit read_from.verlauf = "dual", wie der Client.
 --  ② verlauf_anhaengen — bei EIN wird eine schon bekannte id mit ANDEREM
 --     Inhalt nicht mehr still verworfen : sie wird als KONFLIKT erkannt, als
@@ -53,7 +53,7 @@
 --   drop index if exists public.event_log_verlauf_idem_idx;
 -- =============================================================================
 
--- ① (schreib_zeile_an steht im KERN, 20261031160000) ---------------------------
+-- ① (schreib_zeile_an steht im KERN, 20261031161100) ---------------------------
 create or replace function public.eventlog_schreib_zeile_an()
 returns boolean
 language sql
