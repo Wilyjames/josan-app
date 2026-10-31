@@ -195,7 +195,7 @@ export const WOCHENPLAN_CSS = `
  .wm .wm-linien .wm-band .wm-zl-name{font-size:var(--fs-md);font-weight:800;letter-spacing:-.01em;color:var(--tinte)}
  /* der goldene Strich vor dem Namen, wie vor dem Titel der Seite */
  .wm .wm-linien .wm-linie:not(.wm-linie-neu) .wm-band .wm-zl{position:relative;padding-left:12px}
- .wm .wm-linien .wm-linie:not(.wm-linie-neu) .wm-band .wm-zl:before{content:"";position:absolute;left:0;top:50%;width:3px;height:16px;margin-top:-8px;border-radius:2px;background:linear-gradient(to bottom,var(--akzent),color-mix(in srgb,var(--akzent) 55%,var(--flaeche)))}
+ .wm .wm-linien .wm-linie:not(.wm-linie-neu) .wm-band .wm-zl:before{content:"";position:absolute;left:0;top:50%;width:3px;height:16px;margin-top:-8px;border-radius:2px;background:var(--akzent)}
  .wm .wm-linien .wm-band .wm-zl-meta{color:var(--tx-muted);font-variant-numeric:tabular-nums}
  .wm .wm-linien .wm-band .wm-span{margin:0;align-self:center}
 
