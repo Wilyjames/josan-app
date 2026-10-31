@@ -76,7 +76,7 @@ describe("② Plan-Schirm-Reihenfolge : Schichtkarte vor LN-Hinweis und Josan-Ze
     const beifahrer = { gelesen: true, grund: "hier", weitere: 0, saetze: [{ id: "s1", dimension: "antraege", text: "Ein Antrag von dir wartet noch auf eine Antwort.", namen: ["urlaub"], aktion: { view: "antr" } }] };
     const html = renderToStaticMarkup(createElement(JosanBand, { beifahrer, kompakt: true, onGehZu: () => {} }));
     expect(html).toContain("jd-band-zeile");
-    expect(html).toContain("Ein Antrag von dir wartet noch auf eine Antwort.");
+    expect(html).toContain("Ein Antrag von dir wartet noch auf eine Antwort"); // r363.7.2 : ohne Schlusspunkt (Auflage 4, Bank ⑧)
     expect(html).not.toContain('class="jd-liste"');
     const voll = renderToStaticMarkup(createElement(JosanBand, { beifahrer, onGehZu: () => {} }));
     expect(voll).toContain('class="jd-liste"');
@@ -108,8 +108,16 @@ describe("③ keine leere Adresszeile ; Karte bleibt", () => {
 
 describe("④ « Plan bestätigt » ohne Überlappung ; der J-Knopf deckt nichts", () => {
   const mobil = css.slice(css.indexOf("@media (max-width:620px){\n /* 1 · L ECHELLE DU TELEPHONE"));
-  it("die Leiste trägt im Status « bestätigt » (und bei reinen Hinweisen) die Klasse cbar-status ; nur der Knopf klebt", () => {
-    expect(MAPLAN).toContain('className={"cbar"+(week&&!(best.faellige.length&&!best.alleGruen&&eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))?" cbar-status":"")}');
+  it("die Leiste trägt im Status « bestätigt » (und bei reinen Hinweisen) die Klasse cbar-status ; nur der Knopf klebt (Render, r363.7.2 Auflage 6)", async () => {
+    const { cbarKlasse } = await import("../modules/ma/maPlanSchirm.jsx");
+    const leiste = (p) => renderToStaticMarkup(createElement("div", { className: cbarKlasse(p) }));
+    const week = { monday: new Date(2026, 9, 26) };
+    const offen = { faellige: [{ id: 1 }], alleGruen: false };
+    expect(leiste({ week, best: offen, eins: [{ wirk: { zaehlt: true } }] })).toBe('<div class="cbar"></div>');
+    expect(leiste({ week, best: { faellige: [], alleGruen: true }, eins: [{ wirk: { zaehlt: true } }] })).toBe('<div class="cbar cbar-status"></div>');
+    expect(leiste({ week, best: offen, eins: [{ wirk: { zaehlt: false } }] })).toBe('<div class="cbar cbar-status"></div>');
+    expect(leiste({ week: null, best: offen, eins: [] })).toBe('<div class="cbar"></div>');
+    expect(MAPLAN).toContain("<div className={cbarKlasse({week,best,eins})}>");
   });
   it("cbar-status klebt nicht (position:static) und hat keinen Schleier", () => {
     expect(mobil).toMatch(/\.maapp \.cbar\.cbar-status\{position:static;[^}]*background:none/);
@@ -121,5 +129,114 @@ describe("④ « Plan bestätigt » ohne Überlappung ; der J-Knopf deckt nichts
     const neu = mobil.match(/\/\* r363\.7 MA-PLAN \*\/[^\n]*/g) || [];
     expect(neu.length).toBeGreaterThan(0);
     for (const z of neu) expect(z).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3,6}\b/);
+  });
+});
+
+// ============================================================
+//  r363.7.2 · MA-PLAN RUHIG — Auflagen R56 (#43 6549778142) 1, 3, 4, 5, 6.
+// ============================================================
+const satz = (text, namen) => ({ id: "s1", dimension: "antraege", text, namen, aktion: { view: "antr" } });
+
+describe("⑥ Auflage 1 : Josan kompakt — auch « nicht gelesen » EINE Zeile ; aufgeklappt wieder einklappbar", () => {
+  it("nicht gelesen + kompakt : eine Zeile, kein voller Block", async () => {
+    const { default: JosanBand } = await import("../modules/smart/components/JosanBand.jsx");
+    const html = renderToStaticMarkup(createElement(JosanBand, { beifahrer: { gelesen: false, saetze: [] }, kompakt: true }));
+    expect(html).toContain("jd-band-zeile");
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).not.toContain("jd-kopf");
+    expect(html).not.toContain('class="jd-leer"');
+    expect((html.match(/<button/g) || []).length).toBe(1);
+    // ohne kompakt bleibt der Block wie vorher
+    const voll = renderToStaticMarkup(createElement(JosanBand, { beifahrer: { gelesen: false, saetze: [] } }));
+    expect(voll).toContain("jd-kopf");
+  });
+  it("aufgeklappt : die volle Bande und ein Knopf « Einklappen » (aria-expanded=true)", async () => {
+    const { default: JosanBand } = await import("../modules/smart/components/JosanBand.jsx");
+    const beifahrer = { gelesen: true, grund: "hier", weitere: 0, saetze: [satz("Ein Antrag von dir wartet noch auf eine Antwort.", ["tausch"])] };
+    const html = renderToStaticMarkup(createElement(JosanBand, { beifahrer, kompakt: true, anfangsAuf: true, onGehZu: () => {} }));
+    expect(html).toContain('class="jd-liste"');
+    expect(html).toMatch(/<button[^>]*class="jd-einklappen"[^>]*aria-expanded="true"/);
+    expect(html).toContain("Einklappen");
+    expect(html).not.toContain("jd-band-zeile");
+  });
+});
+
+describe("⑦ Auflage 3 : der J-Knopf verdeckt beim Scrollen nichts", () => {
+  it("JosanKnopf trägt die Scroll-Wache, das CSS blendet ihn in der MA-App am Telefon beim Scrollen aus", async () => {
+    const mod = await import("../modules/smart/components/JosanKnopf.jsx");
+    expect(typeof mod.useRollt).toBe("function");
+    const html = renderToStaticMarkup(createElement(mod.default, { zahl: { gelesen: true, zahl: 2 }, onOeffnen: () => {} }));
+    expect(html).toMatch(/class="jd-knopf no-print"/); // in Ruhe sichtbar, ohne jd-knopf-rollt
+    expect(lies("modules/smart/components/JosanKnopf.jsx")).toContain('(rollt ? " jd-knopf-rollt" : "")');
+    expect(css).toMatch(/@media \(max-width:620px\)\{\n\/\* r363\.7\.2 RUHIG \*\/ \.maapp button\.jd-knopf\{[^}]*\}\n\/\* r363\.7\.2 RUHIG \*\/ \.maapp button\.jd-knopf\.jd-knopf-rollt\{opacity:0;[^}]*pointer-events:none\}/);
+  });
+});
+
+describe("⑧ Auflage 4 : Josan-Zeile sauber gekürzt, die Art als Etikett", () => {
+  it("kein Schlusspunkt vor der Ellipse, der Name als kleines Etikett, kein « · name » im Satz", async () => {
+    const { default: JosanBand } = await import("../modules/smart/components/JosanBand.jsx");
+    const beifahrer = { gelesen: true, grund: "hier", weitere: 0, saetze: [satz("Ein Antrag von dir wartet noch auf eine Antwort.", ["tausch"])] };
+    const html = renderToStaticMarkup(createElement(JosanBand, { beifahrer, kompakt: true, onGehZu: () => {} }));
+    expect(html).toContain('<span class="jd-zeile-text">Ein Antrag von dir wartet noch auf eine Antwort</span>');
+    expect(html).toMatch(/<span class="jd-zeile-art"[^>]*>tausch<\/span>/);
+    expect(html).not.toContain(" · tausch");
+    expect(html).not.toMatch(/\.…|…/);
+  });
+});
+
+describe("⑨ Auflage 5 : ruhiger — Karte ohne Kästen, « Erinnerungen & Anfahrt » als eine Gruppe, Freie Tage dezent, keine Emojis", () => {
+  const EMOJI = /[⏰🔔🔕🚗🌿]/u;
+  it("MaErinnerungen : EINE Gruppe mit Wecker, Push, Fahrzeug — alles antippbar, Wortlaute, keine Emojis", async () => {
+    const { MaErinnerungen } = await import("../modules/ma/maPlanSchirm.jsx");
+    const html = renderToStaticMarkup(createElement(MaErinnerungen, { notif: "inaktiv", onIcs: () => {}, onNotif: () => {}, fahrzeugStart: "Musterallee 1" }));
+    expect(html).toMatch(/^<section class="ma-erinnerungen"/);
+    expect(html).toContain("Erinnerungen &amp; Anfahrt");
+    expect((html.match(/class="wecker-row"/g) || []).length).toBe(1);
+    expect(html).toMatch(/<button type="button" class="btn-ics"/);
+    expect(html).toMatch(/<button type="button" class="btn-notif "[^>]*data-anker="ma-plan.push"/);
+    expect(html).not.toMatch(/class="btn-notif "[^>]*disabled/);
+    expect(html).toContain("Wecker laden (.ics)");
+    expect(html).toContain("3 Tage · 1 Tag · 2 Std vorher");
+    expect(html).toContain("Push aufs Handy");
+    expect(html).toContain("Musterallee 1");
+    expect(html).toContain('class="autochip"');
+    expect((html.match(/class="ma-ic"/g) || []).length).toBe(3);
+    expect(html).not.toMatch(EMOJI);
+    const aktiv = renderToStaticMarkup(createElement(MaErinnerungen, { notif: "aktiv", onIcs: () => {}, onNotif: () => {} }));
+    expect(aktiv).toContain("Push ist aktiv");
+    expect(aktiv).not.toContain("autochip");
+    expect(aktiv).not.toMatch(EMOJI);
+    const gesperrt = renderToStaticMarkup(createElement(MaErinnerungen, { notif: "aktiv", nurLesen: true, sperrwort: "Nur Ansicht", onIcs: () => {} }));
+    expect(gesperrt).toMatch(/class="btn-notif on"[^>]*title="Nur Ansicht"[^>]*disabled/);
+  });
+  it("MaFreieTage : eine dezente Zeile ohne Emoji ; ohne freie Tage nichts", async () => {
+    const { MaFreieTage } = await import("../modules/ma/maPlanSchirm.jsx");
+    const html = renderToStaticMarkup(createElement(MaFreieTage, { tage: [{ key: 2, label: "Mi 28.10.26" }, { key: 6, label: "So 01.11.26" }] }));
+    expect(html).toContain('class="frei-strip"');
+    expect(html).toContain("Freie Tage:");
+    expect((html.match(/class="fs-day"/g) || []).length).toBe(2);
+    expect(html).not.toMatch(EMOJI);
+    expect(renderToStaticMarkup(createElement(MaFreieTage, { tage: [] }))).toBe("");
+  });
+  it("MaPlan nutzt die Gruppe ; keine Emoji-Kacheln mehr direkt in App.jsx", () => {
+    expect(MAPLAN).toContain("<MaErinnerungen ");
+    expect(MAPLAN).toContain("<MaFreieTage ");
+    expect(MAPLAN).not.toContain('{tt("⏰ Wecker laden (.ics)")}');
+    expect(MAPLAN).not.toContain('"🔕 "+tt("Push aufs Handy")');
+    expect(MAPLAN).not.toContain("🌿 {tt(\"Freie Tage:\")}");
+  });
+  it("CSS : Treffpunkt und « Bereitlegen » ohne eigene Kästen, Gruppe als eine Karte, Freie Tage ohne Fläche — nur Jetons", () => {
+    expect(css).toMatch(/\/\* r363\.7\.2 RUHIG \*\/ \.maapp \.next-card \.next-psa,\.maapp \.next-card \.next-psa\.tp-zeile\{[^}]*padding:0;[^}]*border:0;[^}]*background:none;box-shadow:none/);
+    expect(css).toMatch(/\.maapp \.ma-erinnerungen \.wecker-row\{display:flex;flex-direction:column/);
+    expect(css).toMatch(/\.maapp \.frei-strip\{[^}]*border:0;[^}]*background:none/);
+    const neu = css.match(/\/\* r363\.7\.2 RUHIG \*\/[^\n]*/g) || [];
+    expect(neu.length).toBeGreaterThan(10);
+    for (const z of neu) expect(z).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3,6}\b|!important/);
+  });
+});
+
+describe("⑩ Auflage 6 : die doppelte .cbar-Regel ist bereinigt", () => {
+  it("« .maapp .cbar{padding-right…} » steht genau einmal im CSS", () => {
+    expect((css.match(/\.maapp \.cbar\{padding-right:calc\(48px \+ var\(--sp-3\) \+ var\(--sp-2\)\)\}/g) || []).length).toBe(1);
   });
 });

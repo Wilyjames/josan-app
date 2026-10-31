@@ -109,12 +109,12 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
  * @param {Function} [p.onLage]   () => void — ouvre la Lage (ou l'écran du Kompass)
  * @param {Function} [p.onDossier] (satz) => void — ouvre la page du dossier (lot F) ; sans porte, pas de bouton
  */
-export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null, kompakt = false }) {
+export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null, kompakt = false, anfangsAuf = false }) {
   const [offen, setOffen] = useState(null); const listeRef = useKeinAnschnitt(); // r363.6 : die Kante des Rollkastens schneidet keinen Knopf (O3)
   // r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : `kompakt` = auf dem
   // Plan-Reiter des Mitarbeiters EINE dezente Zeile unter der Schichtkarte.
   // Antippen klappt die ganze Bande auf (Warum?, Erledigen) : nichts entfernt.
-  const [auf, setAuf] = useState(false);
+  const [auf, setAuf] = useState(!!anfangsAuf); // anfangsAuf : nur der Anfangszustand (Bank, Render ohne DOM)
   const b = beifahrer || null;
   if (!b) return null;
   // r363.7.2 (R56 #43 6549778142, Auflagen 1 und 4) : auch « noch nicht gelesen »
