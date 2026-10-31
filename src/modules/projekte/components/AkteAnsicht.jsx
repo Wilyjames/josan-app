@@ -95,7 +95,7 @@ import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
-import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
 
 /** LA PASTILLE D'UNE LIGNE DE L'AUDIT-PROBE. Trois états, trois mots, et
  *  jamais une couleur seule : « non évalué » n'est pas « ouvert », et c'est
@@ -152,7 +152,7 @@ export default function AkteAnsicht({
 }) {
   const [fehler, setFehler] = useState("");
   // 02.10.2026 · SMART v1 §6 : la chaîne de fin de chantier, ouverte ou non.
-  const [endeOffen, setEndeOffen] = useState(false);
+  const [endeOffen, setEndeOffen] = useState(false); const [dokOrdnung, setDokOrdnung] = useState("kw");   // K1-AUSGABE-RUECKGABE : « tout soit classé, bien trié » — nach KW (Standard), nach Typ, oder die bisherige Liste
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
 
   // Le Kasten cliqué, puis LA GRAPPE à laquelle il appartient : un dossier
@@ -594,9 +594,9 @@ export default function AkteAnsicht({
         titel={tt("Dokumente und Versionen")}
         eintraege={dokumente}
         leerText={tt("Noch kein Dokument in dieser Akte.")}
-      >
+      > <div className="aufg-filter" role="group" aria-label={tt("Dokumente ordnen")} data-ordnung="akte-dokumente" style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", margin: "0 0 var(--sp-2)" }}> {AKTE_ORDNUNG.map((o) => <button key={o.id} type="button" data-anker="akte.dokumente-ordnen" data-wert={o.id} className={"chip-pick" + (dokOrdnung === o.id ? " on" : "")} aria-pressed={dokOrdnung === o.id} onClick={() => setDokOrdnung(o.id)}>{tt(o.label)}</button>)} </div> {(akteDokumenteOrdnen(dokumente, dokOrdnung) || []).map((g) => (<div key={g.schluessel} data-ordnung="akte-gruppe" data-gruppe={g.schluessel}> {g.label ? <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-2) 0 var(--sp-1)" }}><h5>{tt(g.label)}</h5><span className="lnp-zahl"><b>{g.anzahl}</b>{g.anzahl === 1 ? tt("Dokument") : tt("Dokumente")}</span></div> : null}
         <ul className="akt-dok">
-          {(dokumente || []).map((d) => (
+          {g.eintraege.map((d) => (
             <li key={d.id}>
               <button
                 type="button" className="akt-d-btn" data-anker="akte.dokument-oeffnen"
@@ -611,7 +611,7 @@ export default function AkteAnsicht({
               </button>
             </li>
           ))}
-        </ul>
+        </ul></div>))}
       </Liste>
 
       {/* ④ CONTRÔLES */}
