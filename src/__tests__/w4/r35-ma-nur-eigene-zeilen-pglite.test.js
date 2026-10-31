@@ -10,7 +10,7 @@
 //   ② ROT OHNE DEN FIX : dieselbe Messung ohne die Migration zählt mehr ;
 //   ③ je Schlüssel : eine Schreibung über die Projektion verliert keinen
 //     fremden Eintrag und kein verborgenes Feld ;
-//   ④ chat:konv:* nur bei Beteiligung ; Dispo liest unverändert ganz.
+//   ④ chat:konv:* : seit C1.b (K1-RECHTE-27, 20261031127000) wie am 27.10. ; Dispo liest unverändert ganz.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -229,10 +229,13 @@ describe("r35 · MA nur eigene Zeilen — Lesen", () => {
     expect(fremd).toEqual({ id: "fg2", datum: tagIso(0), baustelle: "Süd", status: "Bestätigt", plaetze: 4, freiePlaetze: 3 });
   });
 
-  it("④ chat:konv : lesbar nur bei Beteiligung", async () => {
-    for (const [k, soll] of Object.entries(KONV)) {
+  // K1-RECHTE-27 (30.10.2026) : C1.b « retire » (Inhaber, QCM 30.10. ; Koordinator #43 6527959803) —
+  // 20261031127000 nimmt die Beteiligungs-Prüfung zurück : chat:konv:* liest der MA wie am 27.10.
+  // (KONV nennt weiter, wo er beteiligt ist ; gelesen wird jetzt jeder Faden).
+  it("④ chat:konv : seit C1.b (20261031127000) lesbar wie am 27.10., auch ohne Beteiligung", async () => {
+    for (const k of Object.keys(KONV)) {
       const n = await A.als(MA1, () => A.q("select count(*)::int n from public.app_state where key = $1", [k]));
-      expect([k, n[0].n]).toEqual([k, soll ? 1 : 0]);
+      expect([k, n[0].n]).toEqual([k, 1]);
     }
   });
 
