@@ -209,8 +209,8 @@ describe("B-13 ③ die Kette : bezahlbar ist nur, was nicht schon Einsatzlohn wa
   });
   // B3 (K1-PRÜFER-R6 #43 6540488282) : ein Korrektur-Paar mit Summe 0 darf kein Geld erzeugen —
   // das Guthaben rechnet NETTO. Im Konto liegen nur die 40 h Aufbau aus November (schon bezahlt).
-  const paar = (kor) => {
-    const sd = sdMit(EIN); const E = [...NOV120, ...DEZ40];
+  const paar = (kor, sd = sdMit(EIN)) => {
+    const E = [...NOV120, ...DEZ40];
     const dez = kette(sd, E, DEZ, kor);
     const karte = azkAuszahlungJeMa({ monat: DEZ, sd, einsaetze: E, azkKorrekturen: kor });
     const res = berechneLohnMonat({ einsaetze: E, sd, konfig: {}, monat: DEZ, azkAuszahlungJeMa: karte });
@@ -226,6 +226,13 @@ describe("B-13 ③ die Kette : bezahlbar ist nur, was nicht schon Einsatzlohn wa
       const { dez, karte, datev } = paar(kor);
       expect(dez.azk.abbau).toBe(40);
       expect(dez.azk.auszahlung.abbauStunden, "kein Geld aus einem Nullsummen-Paar").toBe(0);
+      expect(dez.lohnkosten.azkAuszahlung).toBeUndefined();
+      expect(karte.size).toBe(0);
+      expect(datev).toEqual([]);
+    });
+    it(`${fall} — Standard (alle Schalter AUS, ohne jede Fixture-Zeile) : keine Rechnung, 0 €`, () => {
+      const { dez, karte, datev } = paar(kor, sdMit(null));
+      expect(dez.azk.auszahlung).toBeUndefined();
       expect(dez.lohnkosten.azkAuszahlung).toBeUndefined();
       expect(karte.size).toBe(0);
       expect(datev).toEqual([]);
