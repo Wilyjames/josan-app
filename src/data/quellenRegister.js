@@ -201,7 +201,9 @@ export const QUELLEN_REGISTER = Object.freeze({
         tables: { autoritativ: "rpc:lohnsatz_schreiben", version: "gelesener Wert je Satz (`alt`)",
           schreiber: [{ wer: "lohnZuerst", bedingung: "read_from=tables" }],
           kopie: "kv:state:lohnsaetze (im selben Geste)", topic: [KV_RT] },
-        code: [{ datei: "src/lib/lohnsaetze.js", muster: "await lohnZuerst\\(letzteLohnsaetze, neu\\);" }],
+        // K1-UMZUG-U3 (r363.6 FEHLER 124) : la Fiche passe par lohnZuerstOderMitZeile ; AUS (défaut) = lohnZuerst comme avant.
+        code: [{ datei: "src/lib/lohnsaetze.js", muster: "await lohnZuerstOderMitZeile\\(letzteLohnsaetze, neu\\);" },
+          { datei: "src/lib/lohnsaetze.js", muster: "if \\(!an\\) return lohnZuerst\\(altLs, neuLs\\);" }],
       },
       // Le module Lohn (konfig, Abrechnung) ne lit QUE le KV, drapeau ou non.
       lohnKonfig: {
@@ -382,6 +384,9 @@ export const KV_SPIEGEL = Object.freeze({
     migration: "20261026231200_kvs_lohnsaetze.sql", readFrom: "lohn" },
   verwaltung: { quelle: "kv:state:verwaltung (urlaubKonto)", tabelle: "urlaub_konto",
     migration: "20261026231400_kvs_verwaltung_urlaubkonto.sql" },
+  // D6 Zeiten (K1-UMZUG-D6, 31.10.2026 ; docs/schalter/umzug-u6.md, ligne plan:index) : la copie
+  // serveur de plan:index, AUS par défaut, le KV reste la source (r363.6 FEHLER 116/124).
+  plan_index: { quelle: "kv:plan:index", tabelle: "plan_kv_index", migration: "20261031510000_umzug_d6_zeilen_ziele.sql" },
   // Stufe C du DB-Agent (27.10.2026) : src/data/kvSpiegelKv3.js.
   ...KV_SPIEGEL_KV3,
   // Lots 4 et 5 (27.10.2026) : src/data/kvSpiegelKv4.js.
