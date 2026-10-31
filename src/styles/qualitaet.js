@@ -23,19 +23,21 @@ export const QUALITAET_CSS = `
    weiße Spalte auf Elfenbein, und in jeder Karte brach sie das Zebra (die
    geraden Zeilen waren ab der zweiten Spalte grau, die erste weiß).
    Der Grund kommt jetzt aus der Umgebung (--tbl-grund) und bleibt deckend ;
-   das Zebra und das Hover-Licht liegen als Bild darüber. */
-.content{--tbl-grund:${C.paper}}
-.sec,.card,.kf-item,.modal,.sheet{--tbl-grund:${C.card}}
-[data-theme=dark] .content{--tbl-grund:#12171F}
-[data-theme=dark] :is(.sec,.card,.kf-item,.modal,.sheet){--tbl-grund:#1B222D}
-/* (als Karten am Telefon ist die erste Zelle der Kartentitel, ohne Zebra) */
+   das Zebra und das Hover-Licht als deckende Mischfarbe. */
+.content{--tbl-grund:${C.paper};--tbl-grund-zebra:#F5F3F0;--tbl-grund-hover:#F5F0E7}
+.sec,.card,.kf-item,.modal,.sheet{--tbl-grund:${C.card};--tbl-grund-zebra:#FAFAFA;--tbl-grund-hover:#FAF7F1}
+[data-theme=dark] .content{--tbl-grund:#12171F;--tbl-grund-zebra:#181D25;--tbl-grund-hover:#1C2028}
+[data-theme=dark] :is(.sec,.card,.kf-item,.modal,.sheet){--tbl-grund:#1B222D;--tbl-grund-zebra:#212833;--tbl-grund-hover:#252A32}
+/* deckende Mischfarben : das Zebra rgba(26,39,56,.024) und das Hover-Licht
+   rgba(176,137,60,.07) über dem jeweiligen Grund, ausgerechnet (kein Verlauf :
+   die Obergrenze der Verläufe, p0.design-premium, bleibt unberührt).
+   Als Karten am Telefon ist die erste Zelle der Kartentitel, ohne Zebra. */
 @media(min-width:621px){
- .table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(26,39,56,.024),rgba(26,39,56,.024))}
- .table-scroll .tbl tbody tr:hover td.b:first-child{background-image:linear-gradient(rgba(176,137,60,.07),rgba(176,137,60,.07))}
- [data-theme=dark] .table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(255,255,255,.024),rgba(255,255,255,.024))}
+ .table-scroll .tbl tbody tr:nth-child(even) td.b:first-child{background-color:var(--tbl-grund-zebra,#FAFAFA)}
+ .table-scroll .tbl tbody tr:hover td.b:first-child{background-color:var(--tbl-grund-hover,#FAF7F1)}
 }
 @media(max-width:620px){
- .table-scroll:not(.tbl-karten) .tbl:not(.tbl-karten) tbody tr:nth-child(even) td.b:first-child{background-image:linear-gradient(rgba(26,39,56,.024),rgba(26,39,56,.024))}
+ .table-scroll:not(.tbl-karten) .tbl:not(.tbl-karten) tbody tr:nth-child(even) td.b:first-child{background-color:var(--tbl-grund-zebra,#FAFAFA)}
 }
 
 /* Q2 · LOHN › KONDITIONEN : « URLAUBSENTGELT » HATTE KEINE REGEL.
@@ -72,4 +74,9 @@ export const QUALITAET_CSS = `
 @media screen and (max-width:620px){
  .plan-toolbar>.seg2:not(.ln-reiter):not(.mat-reiter){flex:1 1 100%;width:100%;box-sizing:border-box}
 }
+/* Q6 · MATERIAL JE BAUSTELLE : « Abbrechen » NEBEN « Zurückbuchen » / « Ausgeben ».
+   Abbrechen war ein Textlink von 15 px Höhe neben einem 45-px-Knopf (zu
+   kleine Tippfläche, ungleiche Reihe) ; jetzt ein .btn-ghost, und beide Knöpfe
+   der Reihe tragen die Fingerhöhe der Maison. */
+[data-anker=material-je-baustelle] .kf-lt-akt>:is(.btn-prim,.btn-ghost){min-height:var(--tap)}
 `;

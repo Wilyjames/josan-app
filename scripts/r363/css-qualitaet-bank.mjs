@@ -140,6 +140,9 @@ function messen() {
   for (const [e] of kn) {
     if (!e.matches("button, a.btn, [role=tab]")) continue;
     const t = (e.innerText || "").replace(/\s+/g, " ").trim(); if (!t || t.length > 28) continue;
+    // gewollt gestapelt (Spalte, Raster, oder Kinder als Blöcke : Name über Chip) ist kein Umbruch
+    const es = getComputedStyle(e); if ((/flex/.test(es.display) && /column/.test(es.flexDirection)) || /grid/.test(es.display)) continue;
+    if ([...e.children].filter((c) => /^(block|flex|grid)$/.test(getComputedStyle(c).display)).length >= 2) continue;
     const lh = parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.25;
     const tw = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); const mitten = [];
     for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.nodeValue.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) if (q.width > 1) mitten.push((q.top + q.bottom) / 2); }
@@ -248,6 +251,9 @@ async function lauf() {
         const page = view === "@ma" ? await oeffneMa(browser, w, h) : await oeffneDispo(browser, view, w, h);
         const fehlend = [];
         for (const k of klicks) if (!await klick(page, k)) fehlend.push(k);
+        // Die App muss STEHEN : kein Ladeschirm (.boot) — sonst misst die Bank einen leeren Schirm.
+        const steht = await page.waitForFunction(() => !document.querySelector(".boot") && !!document.querySelector("main, .maapp"), null, { timeout: 60000 }).then(() => true, () => false);
+        if (!steht) fehlend.push("(App lädt nicht)");
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.waitForTimeout(700);
         const m = await page.evaluate(messen);

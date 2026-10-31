@@ -5335,7 +5335,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .tbl.tbl-karten tbody{display:block}
  .tbl.tbl-karten tbody tr{display:block;border:1px solid ${C.line};border-radius:12px;padding:9px 11px;margin-bottom:8px;background:${C.paper}}
  .tbl.tbl-karten tbody tr:hover td{background:transparent}
- .tbl.tbl-karten tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:break-word}
+ .tbl.tbl-karten tbody td{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:break-word}
  .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted);text-align:left}
  .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0;text-align:left}
  .tbl.tbl-karten tbody td:first-child{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};padding:0 0 6px;margin-bottom:5px;border-bottom:1px solid ${C.lineSoft}}
@@ -11708,7 +11708,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align:left;min-height:var(--tap);
  overflow-wrap:break-word}
 .lnp-nr{color:${C.slate2};font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
-.lnp-meta,.lnp-lage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0}
+.lnp-meta,.lnp-lage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0;font-size:var(--fs-sm)}
 .lnp-naechste{display:flex;flex-wrap:wrap;gap:var(--sp-2);color:${C.slate};
  font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0;align-items:flex-start}.lnp-akt>.lnp-form{order:1;flex:1 1 100%}
@@ -12138,7 +12138,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 
 /* -- LES SIX FILTRES. Une rangee de choix discrets : le chip de la maison,
       sa cible au pouce, et son compteur en chiffres tabulaires. -- */
-.aufg-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.aufg-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}@media(min-width:621px){.modnav .aufg-filter>.lbl:first-child{flex:0 0 8.5rem;margin:0}}
 .aufg-filter .chip-pick{min-height:var(--tap);padding-left:var(--sp-3)}
 .aufg-f-z{min-width:22px;padding:0 6px;border-radius:var(--r-voll);
  background:var(--flaeche-tief);color:var(--tx-muted);
