@@ -124,7 +124,7 @@ export const WOCHENPLAN_CSS = `
  .wm ${T} .wm-crew{gap:6px;margin:var(--sp-1,4px) 0 var(--sp-1,4px);padding-bottom:var(--sp-1,4px)}
  .wm ${T} .wm-crow{align-items:baseline;gap:10px;min-height:24px}
  .wm ${T} .wm-crow .wm-fn{flex:0 0 64px;font-size:var(--fs-xxs);overflow:hidden;text-overflow:ellipsis}
- .wm ${T} .wm-crow b{flex:1 1 auto;min-width:0;font-size:var(--fs-md);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}
+ .wm ${T} .wm-crow b{flex:1 1 auto;min-width:0;font-size:var(--fs-md);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;line-height:1.3}
  .wm ${T} .wm-mat{gap:6px 12px;font-size:var(--fs-xs)}
  .wm ${T} .wm-leer{min-height:56px;border-radius:12px}
  .wm ${T} .wm-leer .wm-tag-plus{width:100%;min-height:var(--tap,44px);opacity:1}
@@ -184,7 +184,7 @@ export const WOCHENPLAN_CSS = `
  .wm .wm-band-tun.wm-blatt-offen{position:fixed;left:0;right:0;bottom:0;z-index:1001;margin:0;width:auto;max-height:82vh;overflow-y:auto;overscroll-behavior:contain;
   display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2,8px);padding:var(--sp-4,16px) var(--sp-4,16px) calc(var(--sp-4,16px) + env(safe-area-inset-bottom));
   background:${C.card};border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(12,24,38,.24)}
- .wm .wm-blatt-offen>.wm-blatt-titel{display:block;grid-column:1/-1;font-size:var(--fs-lg);font-weight:800;color:${C.ink};padding:4px 2px 8px;border-bottom:1px solid ${C.lineSoft};margin-bottom:4px;overflow-wrap:anywhere}
+ .wm .wm-blatt-offen>.wm-blatt-titel{display:block;grid-column:1/-1;font-size:var(--fs-lg);font-weight:800;color:${C.ink};padding:4px 2px 8px;border-bottom:1px solid ${C.lineSoft};margin-bottom:4px;overflow-wrap:break-word;min-width:0}
  .wm .wm-blatt-offen>.wm-blatt-titel:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:${C.line};margin:-6px auto 12px}
  .wm .wm-blatt-offen .wm-schicht-tuer{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2,8px);border:0;background:none;box-shadow:none;padding:0}
  .wm .wm-blatt-offen .wm-schicht-tuer>.wm-tuer-kopf{grid-column:1/-1}
