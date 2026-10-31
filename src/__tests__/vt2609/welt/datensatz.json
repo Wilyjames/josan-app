@@ -1421,7 +1421,7 @@
       "datum": "2026-12-10",
       "porte": "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
       "regel": "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre",
-      "tuer": "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus et orakel.json sont mesurés avant",
+      "tuer": "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
       "mitarbeiter": {
         "id": "m16",
         "testRolle": "M16",

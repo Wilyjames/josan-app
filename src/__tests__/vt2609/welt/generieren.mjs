@@ -430,7 +430,7 @@ const WOCHE3 = {
     // du J0 restent quinze (le sol, la paie, l'oracle n'en voient pas un de plus) ; `welt.js` `maVon`
     // le résout en second, et c'est le geste d'embauche, joué par la porte
     // `modules/verwaltung/mitarbeiterAnlegen.js`, qui pose sa fiche dans le monde joué.
-    tuer: "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus et orakel.json sont mesurés avant",
+    tuer: "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
     mitarbeiter: { id: "m16", testRolle: "M16", code: "M16", name: "Nadia Schäfer", personalnr: "P-VT2609-M16",
       startpunkt: "Pirmasenser Str. 12, 67655 Kaiserslautern", sprache: "de", vertrag: "vollzeit_168", steuerklasse: "1",
       funktionen: ["150 SA", "200 ARB"], eintritt: "2026-12-14", email: "p-vt2609-m16@josan-test.invalid", austritt: null } },
