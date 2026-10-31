@@ -15,31 +15,30 @@
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { JosanMarke } from "./JosanBand.jsx";
+import { rolltWache } from "../../../lib/smart/rolltWache.js";
 
 /**
  * @param {object}   p
  * @param {object}   p.zahl       ce que `josanZahl` a rendu : { gelesen, zahl, dringend }
  * @param {Function} p.onOeffnen  () => void — ouvre le tiroir de l'assistant
  * @param {string}   [p.beruf]    le poste de l'assistant pour ce profil (clé de traduction)
+ * @param {boolean}  [p.rolltWeg] r363.8 : beim Scrollen zur Seite treten (nur MA-Ansicht ; Vorgabe aus)
  */
 // r363.7.2 (R56 #43 6549778142, Auflage 3) : beim Scrollen tritt der Knopf
 // zur Seite (Klasse jd-knopf-rollt ; das CSS blendet ihn nur in der MA-App am
 // Telefon aus), damit er den rechten Rand der Kacheln nicht verdeckt ; ~0,9 s
 // nach dem letzten Scrollen ist er wieder da. Nichts entfernt.
-function useRollt(ms = 900) {
+// r363.8 (R56 #43 6550056847, Auflage 2) : die Wache läuft nur mit `rolltWeg`
+// (setzt nur die MA-Ansicht) ; ohne den Prop kein Listener, kein Re-Render —
+// die Dispo-Schale bleibt wie vorher.
+function useRollt(aktiv, ms = 900) {
   const [rollt, setRollt] = useState(false);
-  useEffect(() => {
-    if (typeof window === "undefined") return undefined;
-    let t = null;
-    const an = () => { setRollt(true); clearTimeout(t); t = setTimeout(() => setRollt(false), ms); };
-    window.addEventListener("scroll", an, { passive: true });
-    return () => { window.removeEventListener("scroll", an); clearTimeout(t); };
-  }, [ms]);
-  return rollt;
+  useEffect(() => (aktiv && typeof window !== "undefined" ? rolltWache(window, setRollt, ms) : undefined), [aktiv, ms]);
+  return aktiv && rollt;
 }
 
-export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "" }) {
-  const rollt = useRollt();
+export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "", rolltWeg = false }) {
+  const rollt = useRollt(!!rolltWeg);
   if (typeof onOeffnen !== "function") return null;
   const z = zahl && typeof zahl === "object" ? zahl : { gelesen: false, zahl: null, dringend: null };
   // Wortlaut 455, lot C : la pastille compte CET écran ; ce qui attend
