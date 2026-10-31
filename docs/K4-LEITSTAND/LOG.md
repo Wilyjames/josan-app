@@ -435,3 +435,4 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 12:29Z F91: zwei Besitzer (K1-BAU-BANK6 lieferte RENDU 265a3850e auf demselben Zweignamen, #43 6543359195). K4-FEHLER91-BAU gestoppt + archiviert (nichts gepusht). K4 nimmt Prüfung: Anspruch #36 6543366562, K4-PRÜFER-64 session_01UVC4Su5vjsopDgNtoY1c7e, Urteil bis 13:30Z.
 - 12:32Z Wochenplan-Telefon 1074a2c33 GRÜN R28 (#43 6543390711) → Auflage P55 erledigt; K4-WOCHENPLAN-BAU archiviert.
 - 12:40Z F91 265a3850e GRÜN R32 (#43 6543463427) → P64 angewiesen, kurz abzuschließen. FEHLER 92 offen (KERN B5-basis, U1/R13). Zug r363.6 f6d5fa57f (34 Merges).
+- 12:54Z F88 ZU @ 63a0b7e4a, F91 ZU @ 265a3850e. F90+92 Fix faa4c2e47 nicht montiert (Konflikt storage.js, U1/U2/Koordinator). Zug 48cba8f30. Monitor bzv28tu26.
