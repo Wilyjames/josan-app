@@ -2737,6 +2737,9 @@
     "20261031151000": [
       "funktion:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)",
       "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
+    ],
+    "20261031151100": [
+      "koerper:material_rueckgabe_einreichen(p_rueckgabe jsonb, p_audit jsonb)"
     ]
   }
 }
