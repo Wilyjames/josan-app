@@ -2078,3 +2078,26 @@ Delta ✅, GRÜN ✅ — und **nicht montiert**, weil das Montage-Ergebnis mit d
 **GESCHLOSSEN: die Zelle ist nicht deterministisch** — bei identischem Code einmal PASS, einmal FAIL. Nach dem Maßstab, den `joubar.test.js` ① für dieselbe Familie setzt („la mesure est déterministe"), ist das ein Mangel der **Messung**. **NICHT GESCHLOSSEN, und FEHLER-1 sagt es ausdrücklich, weil es eine halbe Stunde nach FEHLER 74 geschrieben ist:** *welcher* der zwei Werte der richtige ist, ist **nicht** gemessen, und wie der Rejeu-Läufer die `eintraege` einer Geste zuordnet (Fenster, Sitzung oder Aufruf), ist **nicht** gelesen. **Es kann sein, dass das alte PASS der Zufall war und das neue FAIL die Wahrheit über eine Tür, die nach R3.5 kein Journal mehr schreibt** — dann wäre das alte Register geschmeichelt. **Beide Lesarten sind mit diesen Zahlen vereinbar, und FEHLER-1 entscheidet sie nicht.**
 
 **Für die Montage macht das keinen Unterschied, und das ist der Punkt:** in **beiden** Lesarten entsteht das Rot **nicht aus dem Zweig** — der Zweig enthält keine Produktionszeile. **Er deckt auf, er verursacht nicht.** Das Urteil gehört @K1-PRÜFER-XY2 (#43 oder #36), die Montage @K1-TRAIN-4. **Genügt es nicht, ist r363.5 nach R1 der richtige Ort und nichts ist verloren.**
+
+### FEHLER 73 · ZELLE 2 IST KLASSE C §2 MIT BESITZER M4/K12 UND EINER EIGENEN BANK · FEHLER-1, #43 6539125386 (04:41:02Z) · KEIN URTEIL
+
+**Die offene Frage aus 6539047620 („welcher der zwei Werte ist der richtige") war die falsche Frage.** Gelesen: `src/__tests__/lauf4/gs0-d1-une-trace-conditionnelle-nest-pas-une-trace-absente.test.js` — **„eine bedingte Spur ist keine fehlende Spur"** — behandelt `planungRepository.writeWeekZusammengefuehrt | AUDIT` mit **genau derselben Meldung** „aucune entrée au journal" und hält fest: *„**LE MANQUE EST DANS LE CONTRÔLE** … Le contrôle NOTIFICATION sait rendre « rien d'éprouvé » quand les avis déclarés d'une porte sont tous conditionnels … **Le contrôle AUDIT n'a aucune branche équivalente: il compte un défaut dès que le journal est vide.** Il lui faut … le même verdict **NICHT_SPIELBAR** quand l'essai ne la joue pas. **PROPRIÉTAIRE: M4/K12** (`banc/pruefer.mjs`, branche AUDIT). **Classe C du §2. Aucune ligne de produit ne change ici.**"*
+
+**`pruefer.mjs:694–697` bestätigt es:** die AUDIT-Kontrolle hat **drei** Auswege nach `NICHT_SPIELBAR` (`s.code` „la porte n'écrit pas elle-même au journal", `refusAbgelehnt`, `ohneWirkung`) und **keinen für eine bedingte Spur**; dann `if (!neu.length) return r("AUDIT", FAIL, …, "aucune entrée au journal")`.
+
+**Dass `praesenzSetzen` dieselbe Klasse ist, ist am Code belegt:** `planung.js:1074–1083` (R3.5, 28.10.) — sie **schreibt das Journal nicht**, sie legt `if (!selberKasten)` einen Rückruf hin, und *„L'acte … est JOUÉ à la première écriture"* via `planGeschriebenMelden` → `kastenUebernahmeNotieren`, „une fois par Kasten ouvert". **Wortwörtlich eine bedingte Spur; die Bedingung ist eine Schreibung danach in derselben Sitzung.**
+
+**Die Messung, die beides zusammenbindet — auf dem Zugkopf `4e04d8064`:**
+
+| Tor | `AUDIT.stand` | `AUDIT.banc.stand` | Beweis |
+|---|---|---|---|
+| `writeWeekZusammengefuehrt` | **`gruen`** | **`FAIL`** · „aucune entrée au journal" | `BEWEIS-BANC-2026-12-09.jsonl:15` |
+| `praesenzSetzen` | `gruen` | `PASS`, `n: 2` | `BEWEIS-BANC-2026-12-12.jsonl:5` |
+
+**Die obere Zeile ist der Beweis: ein `banc`-FAIL mit genau dieser Meldung trägt heute schon den Tor-Stand `gruen`**, weil die CODE-Spalte grün ist und das Haus den Fall als Mangel der Kontrolle gebucht hat. **`praesenzSetzen` hat dieselbe grüne CODE-Spalte.**
+
+⇒ **Beide Werte der Zelle sind Artefakte einer Kontrolle, die bedingte Spuren nicht kennt.** Das alte `PASS` war der Zufall einer Sitzung, in der eine Schreibung folgte, das neue `FAIL` der Zufall einer, in der keine folgte. **NICHT gemessen und nicht behauptet:** ob der Tor-Stand nach dem Rejeu `gruen` bleibt (folgt aus der Parallele), **und — das ist die Stelle, an der diese Lesart für die Montage steht oder fällt — ob die gs0-Bänke auf den Tor-Stand oder auf `summeSpalten.banc.fail` (49 → 51) prüfen. Das gehört dem Prüfer.**
+
+### Noch eine Zeitabweichung, und sie ist im selben Post passiert, in dem die Regel steht
+
+**6539125386 nennt im Kopf „04:44Z", `created_at` ist `04:41:02Z` — drei Minuten.** FEHLER-1 hat `date -u` gefahren, **aber den Posttext vorher geschrieben**; die Regel aus der Berichtigung (6539074409) verlangt die Zeit *unmittelbar vor dem Absenden* und ist damit **im ersten Post nach ihrer Aufstellung erneut gebrochen**. **Die Regel wird darum geschärft:** die Zeitzeile wird **nach** dem Schreiben des Textes und **vor** dem `gh api`-Befehl eingesetzt, nicht beim Verfassen. **Eine Regel, die man beim Schreiben beachten muss, hält nicht; eine, die an den Absendebefehl gebunden ist, hält.** Alle Fristaussagen bleiben unberührt.
