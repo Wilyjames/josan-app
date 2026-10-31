@@ -1145,3 +1145,18 @@ function gleicherWert(a, b) {
     : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, norm(v[k])])) : v);
   return JSON.stringify(norm(a ?? null)) === JSON.stringify(norm(b ?? null));
 }
+
+// ============================================================
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201) — DOMÄNE lohnsaetze
+//  AM KERN (K1-UMZUG-U1, lib/schreibZeile.js, #43 6542012254). Bei
+//  read_from["schreib_zeile.lohnsaetze"] = "ein" (Standard AUS) schreibt
+//  JEDES sSet(state:lohnsaetze) — Fiche (oben), VMA (modules/lohn/repository.js),
+//  Kaskade, Backup — nur die geänderten Zeilen (eine je Person, je ein Wert-Teil)
+//  an kv_zeilen_setzen, nicht mehr den Blob ; der Server zieht die KV-Kopie nach.
+//  Spezifikation = lib/kvEintraege.js SPEC (= Migration 20261031163310).
+//  Ajouté EN FIN DE FICHIER (les liens citent lohnsaetze.js par numéro de ligne).
+// ============================================================
+import { zeilenDomaeneAnmelden } from "./schreibZeile.js";
+import { eintragSpec } from "./kvEintraege.js";
+try { zeilenDomaeneAnmelden({ domaene: "lohnsaetze", re: /^state:lohnsaetze$/, teile: eintragSpec(LOHNSAETZE_KEY).teile }); }
+catch (e) { console.warn("[umzug-u3] lohnsaetze nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg

@@ -1,282 +1,189 @@
 // ============================================================
-//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201, Deploy « KV-PLAN
-//  Étape 6 ») — DOMÄNE lohnsaetze : SCHREIB-TÜR JE ZEILE.
-//  PGlite, alle Migrationen, Spiegel lohnsaetze/dossiers an ; Browser =
-//  echtes supabase.js + storage.js gegen die PostgREST-Nachbildung.
-//   (a) zwei Geräte, dieselbe gelesene Version, VERSCHIEDENE Personen →
-//       beide bleiben, 0 Kollisionen, kein Schreiben des ganzen Werts ;
-//   (b) zwei Geräte, DIESELBE Person → Kollision erkannt (teil/id genannt),
-//       nichts überschrieben, kein Rückfall auf den ganzen Wert ;
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201, KERN 066f9191b
+//  #43 6542012254) — DOMÄNE lohnsaetze (state:lohnsaetze) AM KERN :
+//  Anmeldung `kv_zeilen_domaenen` (Migration 20261031163310) und
+//  `zeilenDomaeneAnmelden` (lib/lohnsaetze.js, Ende), Schalter
+//  read_from["schreib_zeile.lohnsaetze"] = "ein", Standard AUS.
+//  Zwei Geräte (zwei Modulgraphen, je ein Konto, RLS echt), alle Migrationen :
+//   (a) verschiedene Personen gleichzeitig → beide bleiben, 0 Kollisionen,
+//       kein ganzer Wert ;
+//   (b) dieselbe Person → Konflikt erkannt (teil/id), nichts überschrieben ;
 //   (c) zwei Domänen gleichzeitig (lohnsaetze je Zeile, dossiers ganz) →
 //       keine Wechselwirkung ;
-//   (d) Schalter AUS → heutiger Weg, Tür schreibt nichts, Text zeichengleich ;
-//   (e) Parität : Zeilen = KV-Kopie (kv_lese_paritaet), je Zeile geprüft ;
-//   (f) Rechte : wer den Schlüssel nicht ändern darf, schreibt auch keine
-//       Zeile ; anon ohne Zugang ; INVOKER ; role_permissions unberührt ;
-//   (g) Abnahme Deploy ①: kein Schreibweg auf state:lohnsaetze an der Tür
-//       vorbei (setTeil / setMitEntfernen / eigen / direkte REST-Schreibung).
-//  ERFUNDENE DATEN.
+//   (d) Schalter AUS → heutiger Weg, Text zeichengleich, keine Zeile ;
+//   (e) Parität : kv_zeilen = KV-Kopie = Spiegel lohnsatz_kv_eintraege ;
+//   (f) Rechte : Mitarbeiter schreibt auch über die Tür nichts ;
+//   (g) Abnahme Deploy ① : kein Schreibweg an der Tür vorbei.
+//  Alle Daten erfunden.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { PGlite } from "@electric-sql/pglite";
-import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
-import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
-import { G } from "../w4/_pglite-rest.js";
+import { H, KONTO, q, alsKonto, aufbauen, abbauen, serverKarte, geraet, imGeraet, serverWert, serverZeile, nachklingen, geste, kernRoh, messNeu, schlafen, zufall } from "./_zwei-geraete.js";
 
-vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
+vi.mock("../../supabase.js", async () => (await import("./_zwei-geraete.js")).supabaseMock());
+vi.setConfig({ testTimeout: 600000, hookTimeout: 600000 });
 
-const MIG = "supabase/migrations/20261031153300_umzug_u3_lohnsaetze_schreib_zeile.sql";
-const A = "00000000-0000-4000-8000-000000003a01";
-const B = "00000000-0000-4000-8000-000000003b02";
-const MA = "00000000-0000-4000-8000-000000003c03";
 const LK = "state:lohnsaetze", DK = "state:dossiers";
+const MIG = "supabase/migrations/20261031163310_u3_lohnsaetze_zeile_anmelden.sql";
+const EIN = { "schreib_zeile.lohnsaetze": "ein" };
+const N = 6;   // Personen je Gerät
 const W0 = () => ({
-  loehne: { m1: { std: 14.5, VA: 2.25 }, m2: { std: 15.1234 }, m3: { std: 13 } },
+  loehne: Object.fromEntries(Array.from({ length: 2 * N }, (_, i) => ["m" + i, { std: 13 + i / 4 }])),
   funktionsZusaetze: { VA: 1 }, zuschlaege: { nacht: 25, sonntag: 50 }, vma: { lohnart: 900, satz: 14 },
 });
+const laden = () => import("../../lib/lohnsaetze.js");
+const lesen = [[LK, null]];
 const dos = (i, extra = {}) => ({ id: "do-" + i, nr: "D-" + i, faktId: "f-" + i, woche: "KW44", version: 1, stand: "offen", verlauf: [], ...extra });
 
-const roh = async (text, p) => (await G.db.query(text, p)).rows;
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
-const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); return p ? (await G.db.query(text, p)).rows : G.db.exec(text); };
-const zeile = async (key = LK) => { const r = await roh("select value, version from public.app_state where key = $1", [key]); return { wert: JSON.parse(r[0].value), text: r[0].value, v: Number(r[0].version) }; };
-const zeilen = async () => Object.fromEntries((await admin("select teil, eintrag_id, daten from public.lohnsatz_kv_eintraege where quelle = $1 order by 1, 2", [LK]))
-  .map((z) => [z.teil + "|" + z.eintrag_id, z.daten]));
-const paritaet = async () => (await admin("select public.kv_lese_paritaet('lohnsaetze', false) p", []))[0].p;
-const tuer = () => G.protokoll.filter((p) => p.rpc === "kv_zeile_schreiben");
-const ganz = (key = LK) => G.protokoll.filter((p) => p.tabelle === "app_state" && p.op !== "select" && (!p.key || p.key === key));
-const alsText = (z) => z.map((x) => ({ ...x, neu: x.neu == null ? null : JSON.stringify(x.neu) }));
-// Gerät B (oder ein anderes Konto) ruft die Tür direkt, mit seinen Rechten
-async function alsKonto(sub, fn) {
-  await ruhe();
-  await G.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub, role: "authenticated" })]);
-  await G.db.exec("set role authenticated");
-  try { return await fn(); } finally { await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); }
+async function frisch(karte, wert = W0()) {
+  H.mess = messNeu(); H.antworten.length = 0; H.netzAus = false;
+  await q("update public.app_state set value = $2, version = version + 1 where key = $1", [LK, JSON.stringify(wert)]);
+  await q("update public.app_state set value = $2, version = version + 1 where key = $1", [DK, JSON.stringify([dos(1), dos(2)])]);
+  try { await q("delete from public.kv_zeilen where schluessel in ($1, $2)", [LK, DK]); } catch { /* vorher : kein Kern */ }
+  await serverKarte(karte);
 }
-const tuerB = (zl, basis, sub = B, key = LK) => alsKonto(sub, async () => {
-  try { return (await roh("select public.kv_zeile_schreiben($1, $2::jsonb, $3) r", [key, JSON.stringify(alsText(zl)), basis]))[0].r; }
-  catch (e) { return { fehler: e.code || e.message }; }
-});
-const schalter = async (karte) => {
-  BF._readFromFuerBank(karte);   // die Karte DIESES Browsers ; der Server liest app_config
-  await admin(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
-     on conflict (key) do update set value = excluded.value`, [JSON.stringify(karte || {})]);
-};
-const AN = { "schreib_zeile.lohnsaetze": "an" };
-
-let S, SP, BF;
-const frisch = async (wert = W0(), key = LK) => {
-  await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), key]);
-  S._resetFuerTests && S._resetFuerTests();
-  SP && window.storage._zeileFuerBank && window.storage._zeileFuerBank();
-  return S.sGet(key, null, { frisch: true });
-};
 
 beforeAll(async () => {
-  G.db = new PGlite({ extensions: { pgcrypto } });
-  await G.db.exec(DECOR);
-  for (const f of migrationsListe()) await spielen(G.db, f);
-  await G.db.exec(fs.readFileSync(SEED, "utf8"));
-  await supabaseTischrechte(G.db);
-  await roh(`insert into public.mitarbeiter (name, source_key) values ('Probe Person', 'u3-ma')`);
-  for (const [id, mail, drole] of [[A, "a@u3.test", "master"], [B, "b@u3.test", "master"]]) {
-    await roh("insert into auth.users (id, email) values ($1, $2)", [id, mail]);
-    await roh("insert into public.profiles (id, email, role, drole) values ($1, $2, 'disposition', $3)", [id, mail, drole]);
-  }
-  await roh("insert into auth.users (id, email) values ($1, 'ma@u3.test')", [MA]);
-  await roh("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'ma@u3.test', 'mitarbeiter', 'u3-ma', 'Probe Person')", [MA]);
-  await roh(`insert into public.app_config (key, value) values ('kv_spiegel', '{"lohnsaetze":"an","dossiers":"an"}'::jsonb)
-             on conflict (key) do update set value = excluded.value`);
-  await roh("insert into public.app_state (key, value, version) values ($1, $2, 1)", [LK, JSON.stringify(W0())]);
-  await roh("insert into public.app_state (key, value, version) values ($1, $2, 1)", [DK, JSON.stringify([dos(1), dos(2)])]);
-  G.sub = A;
-  const ls = new Map();
-  vi.stubGlobal("localStorage", {
-    getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)),
-    removeItem: (k) => ls.delete(k), key: (i) => [...ls.keys()][i] ?? null, get length() { return ls.size; },
-  });
-  vi.stubGlobal("navigator", { onLine: true });
-  vi.stubGlobal("window", { addEventListener: () => {}, removeEventListener: () => {},
-    dispatchEvent: () => true, location: { search: "", hostname: "localhost" }, localStorage: globalThis.localStorage });
-  vi.spyOn(console, "warn").mockImplementation(() => {});
-  vi.spyOn(console, "log").mockImplementation(() => {});
-  vi.spyOn(console, "info").mockImplementation(() => {});
-  SP = await import("../../supabase.js");
-  S = await import("../../lib/storage.js");
-  S.setDemo(false);
-  BF = await import("../../data/backendFlag.js");
-  await ruhe();   // die dynamischen Importe am Ende von supabase.js
-}, 300000);
-afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) await G.db.close(); });
+  H.familie = (k) => String(k) === LK;
+  await aufbauen({ spiegel: { lohnsaetze: "an", dossiers: "an" } });
+  await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [LK, JSON.stringify(W0())]);
+  await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [DK, JSON.stringify([dos(1), dos(2)])]);
+});
+afterAll(abbauen);
 
-describe("K1-UMZUG-U3 · lohnsaetze · Schreib-Tür je Zeile", { timeout: 180000 }, () => {
-  it("Manifest : neue Migration mit Kopf, Tür, Schalter, Rollback ; INVOKER ; kein Recht berührt", () => {
+describe("K1-UMZUG-U3 · lohnsaetze · Zeile statt Blob (KERN)", () => {
+  it("Anmeldung : neue Migration, eine Zeile in kv_zeilen_domaenen, kein Recht berührt", async () => {
     const sql = fs.readFileSync(path.join(process.cwd(), MIG), "utf8");
-    for (const s of ["MANIFEST", "ROLLBACK", "schreib_zeile.lohnsaetze", "security invoker", "kv_eintraege_setzen"]) expect(sql).toContain(s);
     const code = sql.split("\n").filter((z) => !/^\s*--/.test(z)).join("\n");
-    expect(code).not.toMatch(/role_permissions|create policy|alter policy|(insert into|update|delete from) public\.app_config/i);
-    expect(code).not.toMatch(/(insert into|update|delete from) public\.(app_state|lohnsatz_kv_eintraege|lohn_stundensaetze)\b/i);
+    expect(code).toContain("kv_zeilen_domaenen");
+    expect(code).not.toMatch(/role_permissions|create policy|alter policy|grant |revoke |(insert into|update|delete from) public\.(app_config|app_state)\b/i);
+    const d = await q("select muster, spec, los from public.kv_zeilen_domaenen where domaene = 'lohnsaetze'");
+    expect(d).toHaveLength(1);
+    expect(d[0].muster).toBe("^state:lohnsaetze$");
+    expect(d[0].los).toBe("U3");
+    expect((await q("select (public.kv_zeilen_domaene('state:lohnsaetze')).domaene d"))[0].d).toBe("lohnsaetze");
+    expect((await q("select (public.kv_zeilen_domaene('state:lohnsaetze_x')).domaene d"))[0].d).toBeNull();
   });
 
-  it("(a) zwei Geräte, dieselbe Version, VERSCHIEDENE Personen → beide bleiben, 0 Kollisionen, kein ganzer Wert", async () => {
-    await schalter(AN);
-    const w = await frisch();
-    const { v } = await zeile();
-    // Gerät B : m2 über die Tür, auf derselben gelesenen Version
-    const m2 = { std: 15.5 };
-    expect(await tuerB([{ teil: "loehne", id: "m2", alt: w.loehne.m2, neu: m2 }], v)).toEqual({ ok: true, version: v + 1, zeilen: 1 });
-    // Gerät A (Browser) : m1, gebaut auf dem alten Stand
-    G.protokoll.length = 0;
-    const m1 = { std: 14.75, VA: 2.25 };
-    await S.sSet(LK, { ...w, loehne: { ...w.loehne, m1 } });
-    expect(tuer().map((p) => p.status)).toEqual([200]);
-    expect(ganz(), "keine Schreibung des ganzen Werts").toEqual([]);
-    const z = await zeile();
-    expect(z.v).toBe(v + 2);
-    expect(z.wert).toEqual({ ...W0(), loehne: { m1, m2, m3: { std: 13 } } });
-    expect(await S.sGet(LK, null), "nach cas fiche neu gelesen").toEqual(z.wert);
-    const t = await zeilen();
-    expect(t["loehne|m1"]).toEqual(m1);
-    expect(t["loehne|m2"]).toEqual(m2);
-    // die nächste Geste : genaue Version, ohne Neulesen, der Eintrag des anderen bleibt
-    G.protokoll.length = 0;
-    await S.sSet(LK, { ...z.wert, vma: { lohnart: 900, satz: 15 } });
-    const z2 = await zeile();
-    expect(z2.wert.loehne.m2).toEqual(m2);
-    expect(z2.wert.vma).toEqual({ lohnart: 900, satz: 15 });
-    expect(z2.text, "der Text ist der des Browsers").toBe(JSON.stringify({ ...z.wert, vma: { lohnart: 900, satz: 15 } }));
-    expect(tuer()).toHaveLength(1);
-    expect(ganz()).toEqual([]);
-    expect((await zeilen())["vma|"]).toEqual({ lohnart: 900, satz: 15 });
+  it("(a)+(e) EIN : zwei Geräte, verschiedene Personen gleichzeitig → 0 Kollisionen, 0 Verlust, Zeilen = KV = Spiegel", async () => {
+    await frisch(EIN);
+    const geraete = [await geraet(0, EIN, { laden, lesen }), await geraet(1, EIN, { laden, lesen })];
+    await Promise.all(geraete.map((g) => imGeraet(g, async () => {
+      for (let i = 0; i < N; i++) {
+        await schlafen(zufall() * 15);
+        const id = "m" + (g.d * N + i);
+        await geste(g, LK, null, (alt) => ({ ...alt, loehne: { ...alt.loehne, [id]: { std: 20 + g.d + i / 10 } } }));
+      }
+    })));
+    await nachklingen(geraete);
+    const wert = await serverWert(LK);
+    const fehlt = geraete.flatMap((g) => Array.from({ length: N }, (_, i) => ["m" + (g.d * N + i), 20 + g.d + i / 10]))
+      .filter(([id, std]) => !wert.loehne[id] || wert.loehne[id].std !== std).map(([id]) => id);
+    const r = { blob: H.mess.setFamilie, kollServer: H.mess.kollisionFamilie, kollGeste: geraete.reduce((n, g) => n + g.kollisionen, 0),
+      fehlt, fehler: geraete.flatMap((g) => g.fehler), rpc: H.mess.rpc };
+    console.log("[U3-lohnsaetze] (a) " + JSON.stringify(r));
+    expect(r.fehler).toEqual([]);
+    expect(r.blob, "kein Gerät schreibt den ganzen Wert").toBe(0);
+    expect(r.kollServer).toBe(0);
+    expect(r.kollGeste, "0 Kollisionen").toBe(0);
+    expect(r.fehlt, "0 Verlust").toEqual([]);
+    expect(r.rpc).toBe(2 * N);
+    expect(wert.vma).toEqual(W0().vma);
+    // (e) Parität : Kern-Zeilen = KV-Kopie, und der Spiegel (Lesequelle) folgt
+    expect((await q("select count(*)::int n from public.kv_zeilen where schluessel = $1", [LK]))[0].n).toBe(2 * N);
+    const vorschau = (await q("select public.kv_zeilen_rueckfuellen('lohnsaetze', false) v"))[0].v;
+    expect(vorschau).toMatchObject({ angewendet: false, bereits: 2 * N });
+    await q("select public.kv_zeilen_rueckfuellen('lohnsaetze', true)");
+    const p = (await q("select public.kv_zeilen_paritaet('lohnsaetze') p"))[0].p;
+    console.log("[U3-lohnsaetze] (e) " + JSON.stringify(p));
+    expect(p).toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0, schalter: true });
+    expect(p.gleich).toBe(p.kv_eintraege);
+    const sp = (await q("select public.kv_lese_paritaet('lohnsaetze', false) p"))[0].p;
+    expect(sp).toMatchObject({ abweichend: 0, unlesbar: 0 });
+    const spiegel = await q("select eintrag_id, daten from public.lohnsatz_kv_eintraege where quelle = $1 and teil = 'loehne'", [LK]);
+    expect(Object.fromEntries(spiegel.map((z) => [z.eintrag_id, z.daten]))).toEqual(wert.loehne);
   });
 
-  it("(b) zwei Geräte, DIESELBE Person → Kollision erkannt und genannt, nichts überschrieben, kein Rückfall", async () => {
-    await schalter(AN);
-    const w = await frisch();
-    const { v } = await zeile();
-    const vonB = { std: 16 };
-    expect(await tuerB([{ teil: "loehne", id: "m1", alt: w.loehne.m1, neu: vonB }], v)).toMatchObject({ ok: true });
-    const vorher = await zeile();
-    const zVorher = await zeilen();
-    G.protokoll.length = 0;
-    const e = await S.sSet(LK, { ...w, loehne: { ...w.loehne, m1: { std: 17, VA: 2.25 } } }).then(() => null, (x) => x);
-    expect(e && e.kollision, String(e)).toBe(true);
-    expect(tuer().map((p) => p.status)).toEqual([200]);
-    expect(ganz(), "kein Rückfall auf den ganzen Wert").toEqual([]);
-    expect(await zeile()).toEqual(vorher);
-    expect(await zeilen()).toEqual(zVorher);
-    expect((await zeile()).wert.loehne.m1).toEqual(vonB);
-    // Server : die Tür nennt die Zeile ; die andere Zeile im selben Aufruf geht NICHT durch (alles oder nichts)
-    const r = await tuerB([{ teil: "loehne", id: "m3", alt: w.loehne.m3, neu: { std: 1 } }, { teil: "loehne", id: "m1", alt: w.loehne.m1, neu: { std: 18 } }], v, A);
-    expect(r).toEqual({ ok: false, grund: "kollision", teil: "loehne", id: "m1" });
-    expect(await zeile()).toEqual(vorher);
-    // gleichzeitig angelegt : dieselbe neue Person zweimal → die zweite ist eine Kollision
-    expect(await tuerB([{ teil: "loehne", id: "m9", alt: null, neu: { std: 12 } }], vorher.v)).toMatchObject({ ok: true });
-    expect(await tuerB([{ teil: "loehne", id: "m9", alt: null, neu: { std: 13 } }], vorher.v, A)).toMatchObject({ ok: false, grund: "kollision", id: "m9" });
-    expect((await zeile()).wert.loehne.m9).toEqual({ std: 12 });
+  it("(b) EIN : dieselbe Person auf zwei Geräten → Konflikt erkannt, nichts überschrieben", async () => {
+    await frisch(EIN);
+    const geraete = [await geraet(0, EIN, { laden, lesen }), await geraet(1, EIN, { laden, lesen })];
+    const erg = await Promise.all(geraete.map((g) => imGeraet(g, async () => {
+      const alt = await g.S.sGet(LK, null);
+      try { await g.S.sSet(LK, { ...alt, loehne: { ...alt.loehne, m1: { std: 30 + g.d } } }); return "ok"; }
+      catch (e) { return e && e.kollision ? { kollision: e.zeilenKonflikt } : "fehler " + e.message; }
+    })));
+    console.log("[U3-lohnsaetze] (b) " + JSON.stringify(erg));
+    expect(erg.filter((x) => x === "ok")).toHaveLength(1);
+    expect(erg.find((x) => x !== "ok")).toEqual({ kollision: { teil: "loehne", id: "m1" } });
+    const sieger = erg.indexOf("ok");
+    const w = await serverWert(LK);
+    expect(w.loehne.m1, "der Stand des Siegers, nicht still überschrieben").toEqual({ std: 30 + sieger });
+    expect(w.loehne.m2).toEqual(W0().loehne.m2);
+    expect(H.mess.setFamilie, "kein Rückfall auf den ganzen Wert").toBe(0);
+    // der Verlierer liest neu und spielt die Geste noch einmal : jetzt geht sie durch
+    const g = geraete[1 - sieger];
+    await imGeraet(g, () => geste(g, LK, null, (alt) => ({ ...alt, loehne: { ...alt.loehne, m1: { std: 40 } } })));
+    expect((await serverWert(LK)).loehne.m1).toEqual({ std: 40 });
+    expect(Number((await q("select version from public.kv_zeilen where schluessel = $1 and teil = 'loehne' and eintrag_id = 'm1'", [LK]))[0].version)).toBe(2);
+    // Wert-Teil (vma) gleichzeitig : ebenso eine Zeile, ebenso CAS
+    const alt = JSON.parse((await serverZeile(LK)).value).vma;
+    expect(await kernRoh(KONTO.A, LK, [{ teil: "vma", alt, neu: JSON.stringify({ lohnart: 900, satz: 15 }) }])).toMatchObject({ ok: true });
+    expect(await kernRoh(KONTO.B, LK, [{ teil: "vma", alt, neu: JSON.stringify({ lohnart: 900, satz: 16 }) }])).toMatchObject({ ok: false, grund: "konflikt", teil: "vma" });
+    expect((await serverWert(LK)).vma).toEqual({ lohnart: 900, satz: 15 });
   });
 
-  it("(c) zwei Domänen gleichzeitig : lohnsaetze je Zeile, dossiers ganz → keine Wechselwirkung", async () => {
-    await schalter(AN);
-    const w = await frisch();
-    const l = await zeile(LK), d = await zeile(DK);
-    const dVorher = await admin("select id, daten from public.dossiers order by id", []);
-    const ra = await tuerB([{ teil: "loehne", id: "m3", alt: w.loehne.m3, neu: { std: 13.5 } }], l.v);
-    const neuD = JSON.stringify([dos(1, { stand: "erledigt" }), dos(2)]);
-    const rd = await alsKonto(B, async () => (await roh("update public.app_state set value = $2, version = version + 1 where key = $1 and version = $3 returning version", [DK, neuD, d.v])).length);
-    expect(ra).toMatchObject({ ok: true, version: l.v + 1 });
-    expect(rd).toBe(1);
-    expect((await zeile(DK)).text).toBe(neuD);
-    expect((await zeile(LK)).wert.loehne.m3).toEqual({ std: 13.5 });
-    const dNach = await admin("select id, daten from public.dossiers order by id", []);
-    expect(dNach.find((x) => x.id === "do-1").daten.stand).toBe("erledigt");
-    expect(dNach.length).toBe(dVorher.length);
-    // die Lohnzeilen tragen nur state:lohnsaetze, die Dossier-Schreibung hat keine angefasst
-    expect((await admin("select count(*)::int n from public.lohnsatz_kv_eintraege where quelle <> $1", [LK]))[0].n).toBe(0);
-    // die Tür nimmt keinen fremden Schlüssel
-    expect(await tuerB([{ id: "do-1", alt: dos(1), neu: dos(1) }], d.v, B, DK)).toEqual({ fehler: "22023" });
+  it("(c) EIN : zwei Domänen gleichzeitig (lohnsaetze je Zeile, dossiers ganz) → keine Wechselwirkung", async () => {
+    await frisch(EIN);
+    const [A, B] = [await geraet(0, EIN, { laden, lesen }), await geraet(1, EIN, { laden, lesen: [[DK, []]] })];
+    await Promise.all([
+      imGeraet(A, async () => { for (let i = 0; i < N; i++) { await schlafen(zufall() * 8); await geste(A, LK, null, (alt) => ({ ...alt, loehne: { ...alt.loehne, ["c" + i]: { std: 11 } } })); } }),
+      imGeraet(B, async () => { for (let i = 0; i < N; i++) { await schlafen(zufall() * 8); await geste(B, DK, [], (alt) => [...alt.filter((x) => x.id !== "do-x" + i), dos("x" + i)]); } }),
+    ]);
+    const l = await serverWert(LK), d = await serverWert(DK);
+    expect(Array.from({ length: N }, (_, i) => l.loehne["c" + i])).toEqual(Array(N).fill({ std: 11 }));
+    expect(d.map((x) => x.id)).toEqual(["do-1", "do-2", ...Array.from({ length: N }, (_, i) => "do-x" + i)]);
+    expect(H.mess.setAndere[DK], "die andere Domäne schreibt wie heute").toBeGreaterThanOrEqual(N);
+    expect(H.mess.setFamilie).toBe(0);
+    expect((await q("select count(*)::int n from public.kv_zeilen where schluessel = $1", [DK]))[0].n).toBe(0);
+    expect((await q("select count(*)::int n from public.lohnsatz_kv_eintraege where quelle <> $1", [LK]))[0].n).toBe(0);
   });
 
-  it("(d) Schalter AUS → heutiger Weg zeichengleich, Tür wird nicht gerufen und schreibt selbst nichts", async () => {
-    for (const karte of [{}, { "schreib_zeile.lohnsaetze": "aus" }, { "schreib_zeile.lohnsaetze": "AN" }, { "lohnsaetze:cas": "schluessel" }]) {
-      await schalter(karte);
-      const w = await frisch();
-      const { v } = await zeile();
-      // die Tür am Server : nichts geschrieben
-      expect(await tuerB([{ teil: "loehne", id: "m1", alt: w.loehne.m1, neu: { std: 1 } }], v)).toEqual({ ok: false, grund: "schalter_aus" });
-      expect((await zeile()).v).toBe(v);
-      // der Browser : der ganze Wert wie heute, genau ein REST-Update, Text zeichengleich
-      G.protokoll.length = 0;
-      const neu = { ...w, loehne: { ...w.loehne, m1: { std: 14.9, VA: 2.25 } } };
-      await S.sSet(LK, neu);
-      expect(tuer(), JSON.stringify(karte)).toEqual([]);
-      expect(ganz().map((p) => [p.op, p.status])).toEqual([["update", 200]]);
-      expect((await zeile()).text).toBe(JSON.stringify(neu));
-      // und ein fremder Eintrag auf bewegter Version : die Kollision von heute
-      await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify({ ...neu, loehne: { ...neu.loehne, m2: { std: 1 } } }), LK]);
-      const e = await S.sSet(LK, { ...neu, loehne: { ...neu.loehne, m3: { std: 2 } } }).then(() => null, (x) => x);
-      expect(e && e.kollision, String(e)).toBe(true);
+  it("(d) AUS (Standard) : der ganze Wert wie heute, Text zeichengleich, keine Zeile, der Server sagt « aus »", async () => {
+    for (const karte of [{}, { "schreib_zeile.lohnsaetze": "aus" }, { "schreib_zeile.lohnsaetze": "an" }, { "schreib_zeile.lohnsaetze": "EIN" }]) {
+      await frisch(karte);
+      const A = await geraet(0, karte, { laden, lesen });
+      let neu;
+      await imGeraet(A, async () => {
+        expect(A.Z ? A.Z.zeileSchreibenAn("lohnsaetze") : false, JSON.stringify(karte)).toBe(false);
+        const alt = await A.S.sGet(LK, null);
+        neu = { ...alt, loehne: { ...alt.loehne, m3: { std: 14.9 } } };
+        await A.S.sSet(LK, neu);
+      });
+      expect(H.mess.setFamilie, "der ganze Wert, wie heute").toBe(1);
+      expect(H.antworten, "keine Zeilen-RPC").toEqual([]);
+      expect((await serverZeile(LK)).value, "zeichengleich").toBe(JSON.stringify(neu));
+      expect((await q("select count(*)::int n from public.kv_zeilen where schluessel = $1", [LK]))[0].n).toBe(0);
+      const v = await serverZeile(LK);
+      expect(await kernRoh(KONTO.A, LK, [{ teil: "loehne", id: "m1", alt: W0().loehne.m1, neu: "{}" }])).toMatchObject({ ok: false, grund: "aus" });
+      expect((await serverZeile(LK)).version).toBe(v.version);
     }
-    // Spiegel aus : die Tür schreibt auch mit Schalter nicht
-    await schalter(AN);
-    await admin(`update public.app_config set value = value || '{"lohnsaetze":"aus"}'::jsonb where key = 'kv_spiegel'`);
-    const w = await frisch();
-    const { v } = await zeile();
-    expect(await tuerB([{ teil: "loehne", id: "m1", alt: w.loehne.m1, neu: { std: 1 } }], v)).toEqual({ ok: false, grund: "spiegel_aus" });
-    expect((await zeile()).v).toBe(v);
-    await admin(`update public.app_config set value = value || '{"lohnsaetze":"an"}'::jsonb where key = 'kv_spiegel'`);
   });
 
-  it("(e) Parität : Zeilen = KV-Kopie nach Schreiben, Anlegen, Entfernen und Wert-Teilen", async () => {
-    await schalter(AN);
-    const w = await frisch();
-    await admin("select public.kv_lese_paritaet('lohnsaetze', true)");
-    const { v } = await zeile();
-    expect(await tuerB([
-      { teil: "loehne", id: "m4", alt: null, neu: { std: 12.25 } },
-      { teil: "loehne", id: "m3", alt: w.loehne.m3, neu: null },
-      { teil: "zuschlaege", alt: w.zuschlaege, neu: { nacht: 30, sonntag: 50 } },
-      { teil: "funktionsZusaetze", alt: w.funktionsZusaetze, neu: { VA: 1.25, SAKRA: 0.5 } },
-    ], v)).toMatchObject({ ok: true, version: v + 1, zeilen: 4 });
-    const t = await zeilen();
-    expect(t["loehne|m4"]).toEqual({ std: 12.25 });
-    expect(t["loehne|m3"]).toBeUndefined();
-    expect(t["zuschlaege|"]).toEqual({ nacht: 30, sonntag: 50 });
-    const p = await paritaet();
-    expect(p).toMatchObject({ schluessel: 1, abweichend: 0, unlesbar: 0 });
-    expect(p.fehlt ?? 0).toBe(0);
-    expect(p.ueberzaehlig ?? 0).toBe(0);
-    // weicht die Zeile nach dem Schreiben ab (Spiegel schreibt nicht), rollt die Tür ALLES zurück
-    await admin("create or replace function public.u3_kaputt() returns trigger language plpgsql as $$ begin return null; end $$");
-    await admin("create trigger u3_kaputt before insert or update on public.lohnsatz_kv_eintraege for each row execute function public.u3_kaputt()");
-    try {
-      const vor = await zeile();
-      expect(await tuerB([{ teil: "loehne", id: "m1", alt: vor.wert.loehne.m1, neu: { std: 99 } }], vor.v)).toEqual({ ok: false, grund: "spiegel_fehler" });
-      expect(await zeile()).toEqual(vor);
-    } finally { await admin("drop trigger u3_kaputt on public.lohnsatz_kv_eintraege; drop function public.u3_kaputt()"); }
-  });
-
-  it("(f) Rechte : Mitarbeiter ohne Schreibrecht → refus, nichts geschrieben ; anon ohne Zugang ; INVOKER", async () => {
-    await schalter(AN);
-    const w = await frisch();
-    const vor = await zeile();
-    const r = await tuerB([{ teil: "loehne", id: "m1", alt: w.loehne.m1, neu: { std: 1 } }], vor.v, MA);
+  it("(f) Rechte : wer state:lohnsaetze nicht ändern darf, ändert über die Tür auch nichts", async () => {
+    await frisch(EIN);
+    const vor = await serverZeile(LK);
+    const r = await kernRoh(KONTO.MA, LK, [{ teil: "loehne", id: "m1", alt: W0().loehne.m1, neu: JSON.stringify({ std: 1 }) }]);
     expect(r.ok === true, JSON.stringify(r)).toBe(false);
-    expect(await zeile()).toEqual(vor);
-    const anon = await admin(`select has_function_privilege('anon', 'public.kv_zeile_schreiben(text, jsonb, bigint)', 'execute') a,
-      has_function_privilege('anon', 'public.kv_schreib_zeile_gleich(text, text, text, text, text)', 'execute') b`, []);
-    expect(anon[0]).toEqual({ a: false, b: false });
-    const def = await admin("select prosecdef from pg_proc where proname = 'kv_zeile_schreiben'", []);
-    expect(def[0].prosecdef).toBe(false);
-    // die Zeilentabelle bleibt ohne Schreib-Policy (nur der Spiegel schreibt)
-    const pol = await admin("select cmd from pg_policies where tablename = 'lohnsatz_kv_eintraege'", []);
-    expect(pol.map((x) => x.cmd)).toEqual(["SELECT"]);
+    expect(await serverZeile(LK)).toEqual(vor);
+    expect((await q("select count(*)::int n from public.kv_zeilen where schluessel = $1", [LK]))[0].n).toBe(0);
+    // dasselbe Urteil wie die ganze Ersetzung durch dieses Konto
+    const ganz = await alsKonto(KONTO.MA, "update public.app_state set value = value where key = $1 returning 1", [LK]).catch((e) => "refus:" + e.code);
+    expect(ganz === "refus:42501" || (Array.isArray(ganz) && ganz.length === 0), JSON.stringify(ganz)).toBe(true);
   });
 
-  it("(g) Abnahme Deploy ① : kein Schreibweg auf state:lohnsaetze an der Tür vorbei", () => {
+  it("(g) Abnahme Deploy ① : kein Schreibweg auf state:lohnsaetze an der Tür vorbei ; die App meldet die Domäne an", () => {
     const src = path.join(process.cwd(), "src");
     const dateien = [];
     const lauf = (d) => { for (const n of fs.readdirSync(d, { withFileTypes: true })) {
@@ -287,20 +194,15 @@ describe("K1-UMZUG-U3 · lohnsaetze · Schreib-Tür je Zeile", { timeout: 180000
     lauf(src);
     const umgehen = [];
     for (const f of dateien) {
-      const t = fs.readFileSync(f, "utf8").split("\n");
-      t.forEach((zeile, i) => {
+      fs.readFileSync(f, "utf8").split("\n").forEach((zeile, i) => {
         if (!/state:lohnsaetze|LOHNSAETZE_KEY/.test(zeile)) return;
-        if (/setTeil|setMitEntfernen|eigenSchreiben|app_state_eigen_schreiben|from\(["']app_state["']\)\.(update|upsert|insert)/.test(zeile))
+        if (/setTeil|setMitEntfernen|eigenSchreiben|app_state_eigen_schreiben|window\.storage\.set|from\(["']app_state["']\)\.(update|upsert|insert)/.test(zeile))
           umgehen.push(path.relative(process.cwd(), f) + ":" + (i + 1));
       });
     }
     expect(umgehen).toEqual([]);
-    // jeder Browser-Schreibweg des Schlüssels geht über sSet → window.storage.set, das die Tür trägt
-    const eigen = fs.readFileSync(path.join(src, "lib", "kvEigen.js"), "utf8");
-    expect(eigen).not.toContain('"state:lohnsaetze"');
-    const kve = fs.readFileSync(path.join(src, "lib", "kvEintraege.js"), "utf8");
-    expect(kve).toContain("/^state:lohnsaetze$/");
-    const sb = fs.readFileSync(path.join(src, "supabase.js"), "utf8");
-    expect(sb.lastIndexOf("kv_zeile_schreiben")).toBeGreaterThan(sb.lastIndexOf("teilRueckfallSet"));
+    expect(fs.readFileSync(path.join(src, "lib", "kvEigen.js"), "utf8")).not.toContain('"state:lohnsaetze"');
+    const ls = fs.readFileSync(path.join(src, "lib", "lohnsaetze.js"), "utf8");
+    expect(ls).toMatch(/zeilenDomaeneAnmelden\(\{ domaene: "lohnsaetze"/);
   });
 });
