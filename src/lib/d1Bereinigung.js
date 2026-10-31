@@ -131,6 +131,61 @@ export function testKonten(profile = [], muster = []) {
     .map((p) => ({ konto_id: String(p.id), merkmal: m.find((x) => String(p.email).toLowerCase().includes(x)) }));
 }
 
+/** K1E-02 (Bauliste B-08) — das Standardmuster aus der Konfiguration
+ *  (`scripts/v10/daten/d15-testkonten-muster.json`). Nur bauliche Merkmale
+ *  einer E-Mail (eine Domäne `@…` oder ein Plus-Zusatz `+…`), NIE ein Name:
+ *  alles andere wird verworfen und gemeldet. */
+export function testMusterAusKonfig(konfig) {
+  const roh = konfig && Array.isArray(konfig.muster) ? konfig.muster : [];
+  const muster = [], verworfen = [];
+  for (const x of roh) {
+    const s = String(x == null ? "" : x).trim().toLowerCase();
+    if (/^[@+][a-z0-9._+-]{3,}$/.test(s)) muster.push(s);
+    else verworfen.push(String(x));
+  }
+  return { muster: [...new Set(muster)], verworfen };
+}
+
+/** K1E-02 (Bauliste B-08) — D15, DIE KANDIDATEN. Ein Konto ist nur dann
+ *  Kandidat, wenn ALLE DREI Merkmale zutreffen; trifft eines nicht zu, BLEIBT
+ *  es, mit Grund:
+ *   1. es passt auf das Testkonto-Muster (`testKonten`);
+ *   2. es hat KEINEN Bezug — keine Schicht, kein Lohn, keine Unterschrift,
+ *      keine Geste, kein Dokument. `kontoBezug` sind die Konto-IDs bzw.
+ *      E-Mails, die dort vorkommen (vom Export geliefert). `kontoBezug`
+ *      `null` heißt UNGEPRÜFT: dann bleibt jedes Konto;
+ *   3. es ist mit KEINER echten Personalakte verknüpft — weder über
+ *      `mitarbeiter_id` noch über dieselbe E-Mail. Zeigt `mitarbeiter_id`
+ *      irgendwohin und liegen keine Akten vor, gilt das als nicht geprüft.
+ *  Diese Funktion löscht nichts; sie sagt nur, wer Kandidat wäre. */
+export function testKontoKandidaten({ profile = [], muster = [], mitarbeiter = [], kontoBezug = null } = {}) {
+  const treffer = testKonten(profile, muster);
+  const nachId = new Map((Array.isArray(profile) ? profile : [])
+    .filter((p) => p && voll(p.id)).map((p) => [String(p.id), p]));
+  const akten = (Array.isArray(mitarbeiter) ? mitarbeiter : []).filter((m) => m && voll(m.id));
+  const aktenIds = new Set(akten.map((m) => String(m.id)));
+  const aktenMails = new Set(akten.filter((m) => voll(m.email)).map((m) => String(m.email).trim().toLowerCase()));
+  const bezug = kontoBezug == null ? null
+    : new Set([...kontoBezug].map((x) => String(x == null ? "" : x).trim().toLowerCase()).filter(Boolean));
+  const kandidaten = [], bleiben = [];
+  for (const t of treffer) {
+    const p = nachId.get(t.konto_id) || {};
+    const mail = String(p.email || "").trim().toLowerCase();
+    const gruende = [];
+    if (bezug == null) gruende.push("Bezug nicht geprüft (kontoBezug fehlt)");
+    else if (bezug.has(t.konto_id.toLowerCase()) || (mail && bezug.has(mail)))
+      gruende.push("hat Bezug (Schicht, Lohn, Unterschrift, Geste oder Dokument)");
+    if (voll(p.mitarbeiter_id)) {
+      if (!akten.length) gruende.push("Akte nicht geprüft (keine Akten im Export)");
+      else if (aktenIds.has(String(p.mitarbeiter_id))) gruende.push("mit einer Personalakte verknüpft");
+    }
+    if (mail && aktenMails.has(mail)) gruende.push("E-Mail einer Personalakte");
+    if (gruende.length) bleiben.push({ ...t, grund: gruende });
+    else kandidaten.push(t);
+  }
+  return { kandidaten, bleiben };
+}
+
 /** C12 — Akten mit mehr als einem Konto. Spiegel von `c12_doppelte_konten()`,
  *  damit die Liste auch ohne Datenbank gerechnet werden kann. */
 export function doppelteKonten(profile = []) {
@@ -185,12 +240,16 @@ export function schluesselTabelle(ids = []) {
 /** D14 (und C12 zweiter Teil) — DIE BEZIFFERTE LISTE FÜR DEN INHABER.
  *  Nummern, Zahlen und Kürzel. KEINE Namen, keine E-Mail, keine Telefonnummer
  *  und KEINE Klartext-ID (die IDs tragen hier Namen, siehe `kuerzel`). */
-export function bezifferteListe({ mitarbeiter = [], profile = [], bezug = new Set(), testMuster = [] } = {}) {
+export function bezifferteListe({ mitarbeiter = [], profile = [], bezug = new Set(), testMuster = [], kontoBezug = new Set() } = {}) {
   const doppel = doppelteAkten(mitarbeiter);
   const persNr = doppeltePersonalnummern(mitarbeiter);
   const ohne = ohneBezug(mitarbeiter, profile, bezug);
   const probe = probeAkten(mitarbeiter, bezug);
-  const tests = testKonten(profile, testMuster);
+  // K1E-02 : Testkonten nur mit allen drei Merkmalen. `bezug` zählt für Konten
+  // mit (enger, nie weiter) ; `kontoBezug: null` (Export ohne Angabe) hält alle.
+  const d15 = testKontoKandidaten({ profile, muster: testMuster, mitarbeiter,
+    kontoBezug: kontoBezug == null ? null : [...kontoBezug, ...bezug] });
+  const tests = d15.kandidaten;
   const konten = doppelteKonten(profile);
   const k = kuerzel;
   return {
@@ -203,6 +262,7 @@ export function bezifferteListe({ mitarbeiter = [], profile = [], bezug = new Se
       aktenOhneAlles: ohne.akteOhneAlles.length,
       leereProbeAkten: probe.length,
       testKonten: tests.length,
+      testKontenBleiben: d15.bleiben.length,
       aktenMitMehrerenKonten: konten.length,
     },
     // Ab hier nur Nummern und Kürzel: diese Liste darf das Haus verlassen.
@@ -214,6 +274,7 @@ export function bezifferteListe({ mitarbeiter = [], profile = [], bezug = new Se
     aktenOhneAlles: ohne.akteOhneAlles.map((x, i) => ({ nr: i + 1, akte: k(x.id) })),
     leereProbeAkten: probe.map((x, i) => ({ nr: i + 1, akte: k(x.id), grund: x.grund })),
     testKonten: tests.map((x, i) => ({ nr: i + 1, konto: k(x.konto_id), merkmal: x.merkmal })),
+    testKontenBleiben: d15.bleiben.map((x, i) => ({ nr: i + 1, konto: k(x.konto_id), merkmal: x.merkmal, grund: x.grund })),
     aktenMitMehrerenKonten: konten.map((x, i) => ({ nr: i + 1, akte: k(x.mitarbeiter_id),
       konten: x.konten, aktive_konten: x.aktive_konten, konto_ids: x.konto_ids.map(k) })),
   };

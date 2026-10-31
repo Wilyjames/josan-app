@@ -1,0 +1,5 @@
+{
+  "zweck": "QCM D15 / K1E-02 (Bauliste B-08): das Standardmuster der Testkonten fuer scripts/v10/daten/d1-bereinigung.mjs liste. Nur bauliche Merkmale einer E-Mail (eine Domaene @... oder ein Plus-Zusatz +...), niemals ein Name. Ein Treffer allein macht kein Konto zum Kandidaten: es braucht dazu keinen Bezug und keine verknuepfte Personalakte.",
+  "quelle": "Die Testkonten des Hauses tragen die Domaene @josan-test.invalid (scripts/production-factory-reset.mjs, scripts/kollision/retest-spur.mjs).",
+  "muster": ["@josan-test.invalid"]
+}
