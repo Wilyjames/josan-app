@@ -2736,6 +2736,18 @@
     ],
     "20261031127000": [
       "koerper:app_state_ma_verborgen(p_key text)"
+    ],
+    "20261031160000": [
+      "funktion:app_state_ma_karte_norm(p jsonb)",
+      "funktion:app_state_ma_leer(p jsonb)",
+      "funktion:app_state_ma_namensschluessel(p text)",
+      "funktion:ext28_dokument_kette_wurzel(p_id text, p_daten jsonb)",
+      "funktion:kv_aenderungen(p_alt text, p_neu text, p_form text)",
+      "funktion:kv_eintraege(p_text text, p_form text)",
+      "funktion:kv_lesbar(p_text text, p_form text)",
+      "funktion:tankbeleg_doppel_gelesen(t jsonb, feld text)",
+      "funktion:tankbeleg_doppel_sha(p_datei text)",
+      "funktion:tankbeleg_doppel_zahl(x jsonb)"
     ]
   }
 }
