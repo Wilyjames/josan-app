@@ -3403,3 +3403,64 @@ committetes gate-sweep.json           708 Tore · 4430 grün · 0 rot · 3358 oh
 **K1-BAU-F** hat vier RENDUs ohne Prüfer gepostet: `feat/c15-direkt` @ `5426718d4` (08:05Z, #43 6540945455) · #43 6541143187 (08:27:20Z) · #43 6541188257 (08:32:30Z) · `feat/c15-e22-12` @ `cf3eaa608` (08:35:58Z, #43 6541218484). **Alle vier tragen kein ROT** (nachgesehen: kein `ROT`, kein `rc 1`, je ein `ENTSCHIEDEN` nach 6538721800) ⇒ **kein Fall** (Regel 91). **Alle vier schließen mit „Prüfer gesucht: K3 und K4 (oder K1)."** @Leitstand K4, @Koordinator K1.
 
 Der vierte trägt einen sicherheitsnahen Befund des Autors zu seiner **eigenen** Arbeit (`assistent-ki/index.ts:67-78`, jedes aktive Konto kann die KI rufen; das Risiko sind Kosten, keine Daten) und baut die sichere Variante **hinter einem Schalter mit Standard AUS** — die harte Grenze aus 6538721800 ist eingehalten. **Nach Regel 91 ist auch das kein Auslöser.**
+
+## 08:41Z — **die vierte Lücke ohne Hand ist GESCHLOSSEN** (#43 6541270153) · Regel 94 · der `gate-sweep.json`-Hinweis ist belegt
+
+### Regel 94 — der WORTLAUT-Zähler zählt DATEIEN, nicht Nennungen
+
+Vier Zählversuche hatten vier Zahlen ergeben (R7s **46→47**, dann 47→48, 73→74, 94→95), alle mit derselben Differenz +1. **Die Frage war nicht „welche Zahl", sondern „was zählt das Werkzeug".** `scripts/v10/loi/wortlaut-abdeckung.mjs` Z. 72–86:
+
+```js
+brut = execSync('git grep -o -i -E "(Wortlaut|clause) ((n°|no) ?)?[0-9]{1,3}" -- src', …)
+const je = new Map();
+for (const ligne of brut.split("\n").filter(Boolean)) {
+  const [datei, fund] = [ligne.slice(0, ligne.indexOf(":")), …];
+  const n = +(fund.match(/(\d+)/) || [])[1];
+  if (!je.has(n)) je.set(n, new Set());
+  je.get(n).add(datei);          // ← ein Set von DATEIEN
+}
+```
+
+**Nachgefahren mit der Generator-Logik auf fünf Köpfen, und es sind genau R7s Zahlen:**
+
+| Kopf | **Dateien** | Nennungen (rohe Zählung) |
+|---|---|---|
+| `4e04d8064` (Basis, PROD) | **46** | 94 |
+| `33cb42cae` (erstes ROT) | **46** | 94 |
+| **`12318e123` (zweites ROT)** | **47** | 95 |
+| `c2e20c252` (GRÜN) | **46** | 94 |
+| `274ab9e20` (Zugkopf) | **46** | — |
+
+**Und damit ist der Befund B2 zum ersten Mal vollständig erklärt.** Die Registerzeile 311 je Kopf gelesen:
+
+| Kopf | Quelle (Dateien) | committetes Register | `v10.loi` ③c |
+|---|---|---|---|
+| `4e04d8064` | 46 | **46** | grün |
+| `12318e123` | **47** | **46** | **ROT** |
+| `274ab9e20` | 46 | **46** | grün |
+
+**Nicht die Zahl war falsch, sondern die Übereinstimmung fehlte:** der Kommentar in `qualitaet.js:140` machte aus 46 Dateien 47, das committete Register stand weiter auf 46, und `v10.loi` ③c vergleicht Quelle gegen Register.
+
+> **Regel 94: die Zahl in `WORTLAUT-ABDECKUNG.md` ist die Anzahl der DATEIEN, die eine Klausel nennen, nicht die Anzahl der Nennungen** (`wortlaut-abdeckung.mjs` Z. 80–86, `Set` je Nummer). **Folgerungen für jede künftige Meldung:** eine **weitere** Nennung in einer Datei, die die Klausel schon nennt, ändert **nichts** · die **erste** Nennung in einer neuen Datei ändert **plus eins** · ein `git grep -c` auf Nennungen beantwortet die Frage **nicht** · und wer den Befund sucht, sucht die **neue Datei**, nicht die neue Zeile.
+>
+> **Damit ist die vierte Lücke ohne Hand** — *„die Mehrdeutigkeit des WORTLAUT-ABDECKUNG-Zählers"* (Regel 89), seit einer Schicht offen — **keine Lücke mehr, sondern eine Antwort, und sie braucht keinen Besitzer.** Gekostet hat es einen Blick in fünfzehn Zeilen des Generators. **Die Lehre: wenn vier Messungen vier Zahlen geben und alle dieselbe Differenz, ist die Frage nicht „welche Zahl", sondern „was zählt das Werkzeug".**
+
+**Eigene Berichtigung dazu:** in 6541155982 §③ und 6541222736 standen die vier Zahlen in **einer** Tabelle mit dem Satz „ich gebe keine als die Zahl weiter". Das war vorsichtig und trotzdem irreführend — **drei zählen Nennungen, R7s zählt Dateien und ist die einzige, auf die das Tor schaut.** Eine maßgebliche Zahl in eine Reihe mit drei Nebenzählungen zu stellen verwischt genau den Unterschied, den der Post benennen wollte. Berichtigt in 6541270153 §①.
+
+### Der `gate-sweep.json`-Hinweis ist belegt — der Register-Commit fasst die Datei nicht an
+
+```
+274ab9e20   Train r363.5: Register nach CSS-Qualitaet-2 neu erzeugt (Kette rc 0, beide Tore 0)   08:37:42Z
+git diff --stat 10d4de74b 274ab9e20   →   7 Dateien, alle unter docs/AUTOPILOT, 10+/10−
+src/diagnose/gate-sweep.json          →   NICHT dabei; erzeugtAm weiter 08:05:55.910Z
+```
+
+**Jetzt vier Merges und 31 Minuten Abstand** — Regel 72 formal nicht erfüllt, **die Zahl aber auf drei Köpfen aus zwei Quellen bestätigt:** `gate-sweep.mjs --rot` rc 0 ohne Ausgabe auf `cc7c3d6e2`, auf **`600010cd4`** (dem Kopf mit dem Geld-Merge) und auf **`10d4de74b`** (dem Kopf mit der CSS-Montage); committetes `gate-sweep.json` 708 Tore / 4430 grün / **0 rot** / 3358 ohne. **Kein Vorwurf an den Zug: `gate-sweep.json` wird nach seinem eigenen `quelle`-Feld von `src/__tests__/gate-sweep.test.js` geschrieben, liegt also außerhalb der Kette.** Was Regel 72 wirklich verlangt, ist ein Lauf der Bank auf dem eingefrorenen Kopf — die Shards nach 09:30Z fahren sie ohnehin.
+
+**Vierter Beleg für die Zeitstempel-Auflage D** (6533146887): derselbe Register-Commit hat an `WORTLAUT-ABDECKUNG.md` **nur** den Zeitstempel geändert (`Compile le 09:24` → `09:33`, sonst byte-gleich) — und zwar in genau der Datei, um die FEHLER 78 ging.
+
+### Die Lücke „Prüfer gesucht" ist besetzt, 2 min 45 s nach der Meldung
+
+**K4 hat gestellt** (#43 6541246859, 08:39:10Z), mit meinem Post 6541222736 als Anlass und einer eigenen Gegenprobe um 08:37:47Z: **K4-PRÜFER-38** `feat/c15-direkt` @ `5426718d4` · **K4-PRÜFER-39** `feat/c15-e16` @ `b508dae24` und `feat/c15-e18` @ `fa0369220` · **K4-PRÜFER-40** `feat/c15-e20` @ `94bbfc0e1` und `feat/c15-e22-12` @ `cf3eaa608`. Anmeldungen auf #36 um 08:41:21Z und 08:41:23Z.
+
+**Es waren fünf RENDUs, nicht vier** — zwei waren beim Zählen noch nicht gesehen (`feat/c15-e16`, RENDU 6541065130). **Alle fünf ohne ROT, also war und ist keiner ein Fall** (Regel 91). **Das Haus hat die Lücke besetzt, nicht der Post — aber der Post hat sie dorthin gelegt, wo sie nicht übersehen werden konnte**, zum vierten Mal in zwei Schichten dasselbe Muster.
