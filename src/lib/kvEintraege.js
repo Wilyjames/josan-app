@@ -66,7 +66,12 @@ function teilAendern(teil, form, b, n, aus) {
 }
 
 export function eintragAenderungen(key, basisText, neuText) {
-  const spec = eintragSpec(key);
+  return eintragAenderungenNachSpec(eintragSpec(key), basisText, neuText);
+}
+
+/** K1-UMZUG-U1 · KERN (31.10.2026) : dieselbe Rechnung für eine Spezifikation,
+ *  die nicht in SPEC steht (Anmeldung einer Domäne bei lib/schreibZeile.js). */
+export function eintragAenderungenNachSpec(spec, basisText, neuText) {
   if (!spec || typeof basisText !== "string" || typeof neuText !== "string") return null;
   let b, n;
   try { b = JSON.parse(basisText); n = JSON.parse(neuText); } catch { return null; }
