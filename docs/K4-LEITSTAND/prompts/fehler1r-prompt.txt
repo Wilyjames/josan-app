@@ -48,7 +48,7 @@ Arbeite in Runden, ohne sleep-Schleifen über 10 min. Nach etwa 75 min, oder wen
 ## Register
 Nur `docs/MONTAGE/FEHLER.md` auf `docs/montage`. `REIHENFOLGE.md` fasst du nicht an, die gehört K1-MONTAGE. Vor jedem Commit `git pull --rebase`. **Kein `git stash`.** Die Prüfformel des Registers steht in der Übergabe. Commit-Trailer:
 ```
-Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Co-Authored-By: <Modell> <noreply@anthropic.com>
 ```
 
 ## Posten
