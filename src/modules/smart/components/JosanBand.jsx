@@ -109,10 +109,26 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
  * @param {Function} [p.onLage]   () => void — ouvre la Lage (ou l'écran du Kompass)
  * @param {Function} [p.onDossier] (satz) => void — ouvre la page du dossier (lot F) ; sans porte, pas de bouton
  */
-export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null }) {
+export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null, kompakt = false }) {
   const [offen, setOffen] = useState(null); const listeRef = useKeinAnschnitt(); // r363.6 : die Kante des Rollkastens schneidet keinen Knopf (O3)
+  // r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : `kompakt` = auf dem
+  // Plan-Reiter des Mitarbeiters EINE dezente Zeile unter der Schichtkarte.
+  // Antippen klappt die ganze Bande auf (Warum?, Erledigen) : nichts entfernt.
+  const [auf, setAuf] = useState(false);
   const b = beifahrer || null;
   if (!b) return null;
+  if (kompakt && !auf && b.gelesen && b.saetze && b.saetze.length) {
+    const s0 = b.saetze[0]; const mehr = b.saetze.length - 1 + (b.weitere || 0);
+    return (
+      <section className="jd-band jd-band-zeile no-print" data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
+        <button type="button" className="jd-zeile-knopf" data-anker="josan-band-zeile" aria-expanded="false" onClick={() => setAuf(true)}>
+          <JosanMarke /><span className="jd-zeile-text">{tt(s0.text)}{s0.namen && s0.namen.length ? " · " + s0.namen.join(" · ") : ""}</span>
+          {mehr > 0 ? <span className="sm-chip" data-anker="josan-band-weitere">+{mehr}</span> : null}
+          <span className="warn-zeile-pfeil" aria-hidden="true">›</span>
+        </button>
+      </section>
+    );
+  }
 
   if (!b.gelesen) {
     return (

@@ -27,7 +27,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../i18n.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { C } from "../styles/tokens.js";
-import { MA_REITER, schaleFuer } from "./maSchale.js";
+import { MA_REITER, MA_START_REITER, schaleFuer } from "./maSchale.js";
 
 const ladeApp = () => import("../legacy/App.jsx");
 const App = faul(ladeApp);
@@ -54,10 +54,10 @@ export default function MaSchlank(props) {
   if (voll) return <App {...props} />;
 
   const waehlen = (id) => {
-    try { if (typeof window !== "undefined" && window.history) window.history.pushState(null, "", "/ma/" + id); } catch { /* Adresse gesperrt : App öffnet « heute » */ }
+    try { if (typeof window !== "undefined" && window.history) window.history.pushState(null, "", "/ma/" + id); } catch { /* Adresse gesperrt : App öffnet den Start-Reiter (plan) */ }
     setVoll(true);
   };
-  const jetzt = (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || "heute";
+  const jetzt = (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || MA_START_REITER;
   const name = (account && (account.name || account.anzeigename)) || "";
   return (
     <div className="ma-schlank" data-anker="ma-schlank">

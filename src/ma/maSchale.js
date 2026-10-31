@@ -5,6 +5,8 @@
 // ============================================================
 
 // App.jsx l.19915 (Reihenfolge, IDs, Wörter) ; adresse.js MA_ADRESS_TABS
+// r363.7 · MA-PLAN : der Start-Reiter ohne Adresse (wie lib/maStartPlan.js MA_START_REITER ; keine Importe hier).
+export const MA_START_REITER = "plan";
 export const MA_REITER = Object.freeze([["heute", "Heute"], ["plan", "Plan"], ["stunden", "Stunden"], ["chat", "Chat"], ["material", "Material"], ["antr", "Anträge"], ["profil", "Profil"]]);
 
 // K3-MA (28.10.2026) : die Schale kennt nur /, /ma und /ma/<reiter> (wie adresse.js

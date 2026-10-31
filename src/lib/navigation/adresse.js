@@ -34,6 +34,7 @@
 //  RÈGLE 1 : une adresse n'est pas un droit. Ce module ne fait que lire et
 //  écrire des chemins ; l'écran passe toujours par `go`, qui juge.
 // ============================================================
+import { MA_START_REITER } from "../maStartPlan.js";
 import { isoWeek, revDate } from "../dates.js";
 
 /** Les écrans qui portent une semaine (le sélecteur de semaine de la coque). */
@@ -214,6 +215,14 @@ export function akteObjekt(weeks, baustelleKey) {
 //  l'onglet d'avant au lieu de fermer l'app.
 // ============================================================
 export const MA_ADRESS_TABS = Object.freeze(["heute", "plan", "stunden", "chat", "material", "antr", "profil"]);
+// r363.7 · MA-PLAN (Auftrag Inhaber 31.10. ~21:30Z) : der Mitarbeiter landet
+// nach dem Login und beim Öffnen auf seinem PLAN. lib/maStartPlan.js (r363.2)
+// stellt dafür die Adresse auf /ma/plan, aber nur über AuthGate ; ohne diese
+// Adresse (anderer Einstieg, Adresse gesperrt) öffnete App.jsx « heute ». Jetzt
+// ist auch der Reiter OHNE Adresse der Plan. Eine Adresse `/ma/<reiter>`
+// (Zurück-Geste, Deep-Link) gewinnt weiterhin. Eine Quelle : MA_START_REITER ;
+// `ma/maSchale.js` (ohne Importe) trägt dieselbe Konstante, die Bank vergleicht.
+export const MA_START_TAB = MA_START_REITER;
 
 export function maAdresseBauen(tab) {
   return MA_ADRESS_TABS.includes(tab) ? `/ma/${tab}` : "/ma";
