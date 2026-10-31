@@ -19,8 +19,8 @@
 //  Grep : jede Schreibstelle steht im Inventar und läuft über sSet.
 //  Write-Skew : je Regel zwei Geräte gleichzeitig → genau eines, benannte
 //  Kollision (BLOB : CAS des Schlüssels ; Zeile : die Regel-Zeile).
-//  KERN_ROT (it.fails) : (c2) Entfernen, (f) fehlende RPC — bis zum neuen KERN.
-//  Tür und Haken : KERN K1-UMZUG-U1 (066f9191b). DATEN ERFUNDEN.
+//  KERN_ROT_LISTE leer seit KERN v2c : (c2) Entfernen und (f) fehlende RPC grün.
+//  Tür und Haken : KERN K1-UMZUG-U1 v2c (c52db4b7b, gemergt). DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
@@ -117,7 +117,8 @@ const ID2 = { "state:antraege": "a2", "state:sonstige_antraege": "s2", "state:ln
   "state:lohnsonderfall": "m2|2026-10-30", "state:lohnexporte": "e2", "state:azkkorrektur": "z2", "state:azkeinstellungen": "g2" };
 for (const k of KEYS) {
   const id = ID2[k];
-  FAELLE[k].id2 = Array.isArray(FAELLE[k].w0()) ? id : null;
+  // Entfernen-Ankündigung wie die echte Geste : Listen und state:ln (ln/repository.js : sSet(LN_KEY, neu, { entfernen: [key] }))
+  FAELLE[k].id2 = Array.isArray(FAELLE[k].w0()) || k === "state:ln" ? id : null;
   FAELLE[k].ohne2 = (w) => {
     if (Array.isArray(w)) return w.filter((x) => x.id !== id);
     for (const t of ["antraege", "items"]) if (Array.isArray(w[t])) return { ...w, [t]: w[t].filter((x) => x.id !== id) };
@@ -154,10 +155,10 @@ const paritaet = async (key) => {
   return p;
 };
 
-/** Erwartet ROT bis zum neuen KERN-SHA (Nachtrag U1 : Fehler 7 Entfernen, 8 fehlende RPC) :
- *  it.fails — wird einer davon grün, meldet die Bank das (dann aus der Liste nehmen). */
-const KERN_ROT_LISTE = ["(c2) Entfernen über die Tür (Fehler 7)", "(f) fehlende RPC → Blob (Fehler 8)"];
-const KERN_ROT = (name, fn, t) => it.fails(name, fn, t);
+/** Erwartet ROT wegen des KERNS (it.fails über KERN_ROT). Seit KERN v2c
+ *  (c52db4b7b, gemergt) LEER : (c2) Entfernen (Fehler 7, JSON-null) und (f)
+ *  fehlende RPC (Fehler 8) sind grün und laufen als normale `it`. */
+const KERN_ROT_LISTE = [];
 
 let S, start0;
 /** Startwert, Schalter, kv_zeilen frisch zurückgefüllt (wie der Deploy), A liest. */
@@ -329,7 +330,7 @@ describe.each(ZKEYS)("D7 · %s · zwei Geräte", (KEY) => {
     await zeilenParitaet(KEY);
   });
 
-  KERN_ROT("(c2) Querschreiber bei EIN : Kaskade entfernt einen Eintrag (Listen : mit { entfernen } der Listen-Wache) → über die Tür, kein Blob [KERN-Fehler (7) : Listen-Wache schrumpfen_verboten ; Objekte : kv_zeilen.daten = JSON-null statt NULL → Parität zählt die Zeile, darf rot sein]", async () => {
+  it("(c2) Querschreiber bei EIN : Kaskade entfernt einen Eintrag (Listen : mit { entfernen } der Listen-Wache) → über die Tür, kein Blob [war KERN-Fehler 7 + JSON-null, grün seit KERN v2c c52db4b7b]", async () => {
     const r = await start(KEY, D, true, F.w0());
     G.protokoll.length = 0;
     const ohne = F.ohne2(r);
@@ -341,14 +342,14 @@ describe.each(ZKEYS)("D7 · %s · zwei Geräte", (KEY) => {
     await zeilenParitaet(KEY);
   });
 
-  KERN_ROT("(f) Tür fehlt am Server (RPC nicht da) → der heutige Weg (Blob), nichts verloren [KERN-Fehler (8), darf rot sein]", async () => {
+  it("(f) Tür fehlt am Server (RPC nicht da) → der heutige Weg (Blob), nichts verloren [war KERN-Fehler 8, grün seit KERN v2c c52db4b7b]", async () => {
     const r = await start(KEY, D, true, F.w0());
-    await admin("alter function public.kv_zeilen_setzen(text, jsonb) rename to kv_zeilen_setzen_weg", []);
+    await admin("alter function public.kv_zeilen_setzen(text, jsonb, jsonb) rename to kv_zeilen_setzen_weg", []);
     try {
       const e = await S.sSet(KEY, F.e1(r, "A")).then(() => null, (x) => x);
       expect(nachweis(e), "Rückfall auf den Blob").toBeNull();
       expect((await zeile(KEY)).wert).toEqual(F.e1(F.w0(), "A"));
-    } finally { await admin("alter function public.kv_zeilen_setzen_weg(text, jsonb) rename to kv_zeilen_setzen", []); }
+    } finally { await admin("alter function public.kv_zeilen_setzen_weg(text, jsonb, jsonb) rename to kv_zeilen_setzen", []); }
   });
 
   it("(d) Schalter AUS → der ganze Wert wie heute, die Tür schreibt nichts ; (e) Spiegel-Parität", async () => {
@@ -415,7 +416,7 @@ describe("D7 · Write-Skew : jede Regel über mehrere Einträge hält", () => {
   it("Inventar vollständig : jede Domäne hat ihre Regel-Bank", () => {
     expect(Object.keys(REGELN_BLOB).sort()).toEqual([...BKEYS].sort());
     expect(Object.keys(REGELN_ZEILE).sort()).toEqual([...ZKEYS].sort());
-    expect(KERN_ROT_LISTE).toHaveLength(2);
+    expect(KERN_ROT_LISTE, "KERN v2c : nichts mehr erwartet rot").toEqual([]);
   });
 
   it.each(BKEYS)("(a) BLOB %s : Schalter EIN ändert nichts, die Regel hält (CAS des Schlüssels), die Tür nimmt den Schlüssel nicht", async (KEY) => {

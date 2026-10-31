@@ -1,7 +1,7 @@
 # Umzug D7 (Los U7): Anträge, LN, Lohn — Schalter `read_from["schreib_zeile.<d>"] = "ein"` — Runbook
 
 Stand: gebaut am 31.10.2026, **nicht geschaltet**. 8 Domänen ziehen je Zeile um, 8 bleiben BLOB (Write-Skew); alle Schalter stehen auf AUS.
-Migrationen: KERN `20261031160000_u1_kern_schreib_zeile.sql` (K1-UMZUG-U1, Commit 066f9191b, übernommen) und
+Migrationen: KERN `20261031161100`–`20261031161500` (K1-UMZUG-U1 v2c, Commit c52db4b7b, gemergt) und
 `20261031520000_umzug_d7_zeilen_anmelden.sql` (dieses Los). Client: `src/lib/umzug/d7Zeilen.js`, geladen von `src/main.jsx`.
 Bank: `src/__tests__/umzug-d7/d7-schreib-zeile-pglite.test.js`.
 Nicht in D7: `state:fuelreq`, `state:fuelwk`, `state:tankbelegzuordnung` (Los U5-kraftstoff), `state:lohnsaetze` (Los U3).
@@ -44,9 +44,10 @@ Die Schritte unten gelten nur für die **8 Zeilen-Domänen**. Bei den BLOB-Domä
 
 ## Vor dem Schalten (Voraussetzung)
 
-Der neue KERN-SHA von K1-U1 muss da sein. Er behebt die Fehler (6) Version-CAS, (7) Entfernen über die Tür
-und (8) Rückfall bei fehlender RPC. Bis dahin **nicht schalten**: Ein Entfernen (Kaskade, LN-Kasten löschen,
-Lohnfreigabe oder Sonderfall entfernen) wird bei EIN abgelehnt (Bank c2 rot), und es geht dabei nichts verloren.
+Der KERN v2c (c52db4b7b) ist gemergt. Er behebt die Fehler (6) Version-CAS, (7) Entfernen über die Tür (auch
+`kv_zeilen.daten` NULL statt JSON-null) und (8) Rückfall bei fehlender RPC. Die D7-Bank hat keinen erwarteten
+roten Fall mehr (`KERN_ROT_LISTE` leer). Ein Entfernen (Kaskade, LN-Kasten löschen, Lohnfreigabe oder
+Sonderfall entfernen) geht bei EIN über die Tür, mit der Entfernen-Ankündigung der Listen-Wache.
 
 ## Pro Zeilen-Domäne (eine nach der anderen, kleine zuerst: lohnsonderfall, nachweis, lohnkonfig …)
 
@@ -100,8 +101,8 @@ antraege und sonstige_antraege bleiben ohnehin BLOB), bekommt die Tür im Client
 `role_permissions`, Policies, Grants und Matrizen bleiben unberührt (Bank: Rechte-Hash vor/nach 20261031520000).
 
 ## Offen
-- Outbox: Die generische Tür des KERN hat kein `nachsenden`. Was offline gewartet hat, geht beim Nachsenden
-  als Blob (CAS des Schlüssels, wie heute). Das wird erst mit dem KERN behoben.
+- Outbox: Seit KERN v2 geht, was offline gewartet hat, in Zeilen nach (Basis von vor dem Ausfall). Ein Eintrag aus
+  der Zeit vor der Tür geht weiter als Blob.
 - lohnabschluss: Die Zeile ist der Monat (siehe oben).
 - Die 8 BLOB-Domänen: Sie warten auf `pruefen` im KERN oder auf Server-Wachen.
 - Ein Restore mit mehr als 200 Einträgen eines Schlüssels geht als Blob (Grenze des KERN).
