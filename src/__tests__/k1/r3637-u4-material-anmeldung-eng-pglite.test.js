@@ -123,7 +123,7 @@ describe("r363.7.1 U4E · material : Anmeldung am KERN eng (R27 A1)", () => {
       { teil: "geloeschteStammdaten", pfad: ["geloeschteStammdaten"], form: "wert" },
     ]);
     // gegen den Client nachgerechnet : MATERIAL_ZEILEN_TEILE minus MATERIAL_REGEL_TEILE (Quelltext, unverändert)
-    const src = fs.readFileSync(path.join(process.cwd(), "src/modules/material/schreibZeile.js"), "utf8");
+    const src = fs.readFileSync(new URL("../../modules/material/schreibZeile.js", import.meta.url), "utf8");
     const alle = [...src.match(/MATERIAL_ZEILEN_TEILE = Object\.freeze\(\[([\s\S]*?)\]\);/)[1].matchAll(/teil: "([^"]+)"/g)].map((m) => m[1]);
     const regel = [...src.match(/MATERIAL_REGEL_TEILE = Object\.freeze\(\[([^\]]*)\]\)/)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
     expect(regel.sort()).toEqual([...REGEL].sort());
