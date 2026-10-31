@@ -1,0 +1,135 @@
+// ============================================================
+//  UMZUG D9 (31.10.2026, Los U9/D9 « Rest ») — JEDE DOMÄNE IHRE ZEILE.
+//  Auf dem KERN K1-UMZUG-U1 (066f9191b : kv_zeilen_setzen, storage.js
+//  zeilenTuerSetzen, lib/schreibZeile.js). Schalter je Domäne :
+//  read_from["schreib_zeile.<d>"] = "ein", Standard AUS (heutiger Weg).
+//
+//  ① D9_KERN : die Domänen, die über die GENERISCHE Tür schreiben
+//    (kv_zeilen_setzen) — dieselben Spezifikationen wie die Server-Anmeldung
+//    (Migration 20261031540200, kv_zeilen_domaenen, los 'D9').
+//  ② die INDEX-Tür für state:fileindex / state:chatindex (Listen von
+//    Kennungen, d9_index_setzen, Migration 20261031540100), am selben Haken
+//    (zeilenTuerSetzen) : jeder Schreiber (lib/files.js, chat, Kaskade,
+//    Backup) schickt bei EIN nur die geänderten Kennungen.
+//  ③ D9_EIGENER_SCHLUESSEL : file:/foto:/geo:/geoadr:/route: — jede
+//    Entität ist schon ein eigener KV-Schlüssel ; der CAS des Schlüssels IST
+//    der CAS je Zeile (Zeilen : kv_dateien_stand, geo_cache). Nichts zu bauen,
+//    Beweis in der Bank. Ebenso statistik_wirtschaftregeln (ein Wert).
+//  QUERSCHREIBER (Kaskade, Backup/Reset, Demo, Duplikation, Löschgeste) gehen
+//  alle durch sSet → den Haken ; demo: bleibt immer beim heutigen Weg.
+//  Runbook : docs/schalter/umzug-u9.md.
+// ============================================================
+import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET } from "../storage.js";
+import { zeilenDomaeneAnmelden, zeileSchreibenAn, netzFehler } from "../schreibZeile.js";
+
+export const D9_KERN = Object.freeze([
+  { domaene: "chat", re: /^chat:konv:.+$/, teile: [{ teil: "", pfad: "messages", form: "liste" }] },
+  { domaene: "dispomsgs", re: /^state:dispomsgs$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "baustellenfotos", re: /^state:baustellenfotos$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "dateien_status", re: /^state:dateien_status$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "dateien_archiv", re: /^state:dateien_archiv$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "dokumentation_regeln", re: /^state:dokumentation_regeln$/, teile: [{ teil: "schwellen", pfad: "schwellen", form: "wert" }] },
+  { domaene: "ln_postfach", re: /^state:ln_postfach$/, teile: [{ teil: "kwAbschluesse", pfad: "kwAbschluesse", form: "liste" }, { teil: "erwartungen", pfad: "erwartungen", form: "liste" }] },
+  { domaene: "statistik", re: /^state:statistik$/, teile: [{ teil: "zuordnungen", pfad: "zuordnungen", form: "objekt" }, { teil: "eigeneKosten", pfad: "eigeneKosten", form: "liste" }, { teil: "papierkorb", pfad: "papierkorb", form: "liste" }, { teil: "einstellungen", pfad: "einstellungen", form: "wert" }] },
+  { domaene: "statistik_befunde", re: /^state:statistik_befunde$/, teile: [{ teil: "befunde", pfad: "befunde", form: "liste" }] },
+  { domaene: "statistik_entscheidungen", re: /^state:statistik_entscheidungen$/, teile: [{ teil: "entscheidungen", pfad: "entscheidungen", form: "liste" }] },
+  { domaene: "projekte", re: /^state:projekte$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "nachtraege", re: /^state:nachtraege$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "kundenkataloge", re: /^state:kundenkataloge$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "qm_freigaben", re: /^state:qm_freigaben$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "nichtkonformitaeten", re: /^state:nichtkonformitaeten$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "nachfassen", re: /^state:nachfassen$/, teile: [{ teil: "eintraege", pfad: "eintraege", form: "objekt" }] },
+  { domaene: "auditmappen", re: /^state:auditmappen$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "anschlaege", re: /^state:anschlaege$/, teile: [{ teil: "items", pfad: "items", form: "liste" }, { teil: "rufe", pfad: "rufe", form: "wert" }] },
+  { domaene: "anschlag_lesungen", re: /^state:anschlag_lesungen$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "brett", re: /^state:brett$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "brettack", re: /^state:brettack$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "ketten", re: /^state:ketten$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "lehren", re: /^state:lehren$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "steuerfaelle", re: /^state:steuerfaelle$/, teile: [{ teil: "faeden", pfad: "faeden", form: "objekt" }] },
+  { domaene: "distanzmatrix", re: /^state:distanzmatrix$/, teile: [{ teil: "eintraege", pfad: "eintraege", form: "objekt" }] },
+  { domaene: "finanzen", re: /^state:finanzen$/, teile: [{ teil: "rechnungen", pfad: "rechnungen", form: "liste" }, { teil: "ausgaben", pfad: "ausgaben", form: "liste" }, { teil: "kostenmodell", pfad: "kostenmodell", form: "liste" }, { teil: "matpreise", pfad: "matpreise", form: "objekt" }, { teil: "reglinks", pfad: "reglinks", form: "objekt" }, { teil: "regZeit", pfad: "regZeit", form: "objekt" }] },
+  { domaene: "aufgabenerinnerung", re: /^state:aufgabenerinnerung$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "aufgabenerinnerung_zurueck", re: /^state:aufgabenerinnerung-zurueck$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "buero", re: /^state:buero$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "bueroabschluss", re: /^state:bueroabschluss$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "buerokonfig", re: /^state:buerokonfig$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "monatsabschluss", re: /^state:monatsabschluss$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "lnklaerung", re: /^state:lnklaerung$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "sakrakanal", re: /^state:sakrakanal$/, teile: [{ teil: "messages", pfad: "messages", form: "liste" }] },
+  { domaene: "baustelle_delete_audit", re: /^state:baustelle_delete_audit$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "admin_reset_audit", re: /^state:admin_reset_audit$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "showroom", re: /^state:showroom$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "abschluss", re: /^state:abschluss$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+  { domaene: "app_ui", re: /^app:ui$/, teile: [{ teil: "lang", pfad: "lang", form: "wert" }, { teil: "standard", pfad: "standard", form: "wert" }] },
+  { domaene: "woerterbuch", re: /^state:woerterbuch$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { domaene: "erloeszuordnung", re: /^state:erloeszuordnung$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
+]);
+
+export const D9_INDEX = Object.freeze({ "state:fileindex": "fileindex", "state:chatindex": "chatindex" });
+
+export const D9_EIGENER_SCHLUESSEL = Object.freeze([
+  { domaene: "file", praefix: "file:", tabelle: "kv_dateien_stand" },
+  { domaene: "foto", praefix: "foto:", tabelle: "kv_dateien_stand" },
+  { domaene: "geo", praefix: "geo:", tabelle: "geo_cache" },
+  { domaene: "geoadr", praefix: "geoadr:", tabelle: "geo_cache" },
+  { domaene: "route", praefix: "route:", tabelle: "geo_cache" },
+  { domaene: "statistik_wirtschaftregeln", schluessel: "state:statistik_wirtschaftregeln", tabelle: "statistik_kv_eintraege" },
+]);
+
+/** Offen (Runbook) : zusammengesetzte Kennung, der KERN kennt nur `id`. */
+export const D9_OFFEN = Object.freeze(["dokumentkatalog", "baustellenfotos_papierkorb"]);
+
+const kennung = (z) => (z && typeof z === "object" ? String(z.id || "") : String(z == null ? "" : z));
+
+/** Die Änderungen je Kennung zwischen zwei Index-Listen ; null = keine Liste. */
+export function indexAenderungen(basis, neu) {
+  if (!Array.isArray(basis) || !Array.isArray(neu)) return null;
+  const b = new Set(basis.map(kennung).filter(Boolean)), n = new Set(neu.map(kennung).filter(Boolean));
+  const ops = [];
+  for (const id of n) if (!b.has(id)) ops.push({ op: "dazu", id, erwartet: false });
+  for (const id of b) if (!n.has(id)) ops.push({ op: "weg", id, erwartet: true });
+  return ops;
+}
+
+/** Die Index-Tür (am KERN-Haken). */
+export async function indexSchreiben(key, wert, basis) {
+  if (basis === undefined) return ZEILE_BLOB;   // nichts gelesen : der heutige Weg (wie der KERN)
+  const ops = indexAenderungen(basis === null ? [] : basis, wert);
+  if (!ops || ops.length > 200) return ZEILE_BLOB;
+  if (!ops.length) return { ok: true, nachlesen: true };
+  const { supabase } = await import("../../supabase.js");
+  let antwort;
+  try { antwort = await supabase.rpc("d9_index_setzen", { p_key: key, p_ops: ops }); }
+  catch (e) { if (netzFehler(e)) return ZEILE_WARTET; throw e; }
+  const { data, error, status } = antwort || {};
+  if (error) {
+    if (netzFehler(error)) return ZEILE_WARTET;
+    if (error.code === "PGRST202" || error.code === "42883" || status === 404) return ZEILE_BLOB;   // Tür nicht eingespielt
+    throw Object.assign(new Error("d9_index_setzen : " + (error.message || error.code)), { cause: error, code: error.code });
+  }
+  if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true };
+  if (data && data.grund === "konflikt") {
+    const k = new Error(`Kollision: ${key} — Kennung ${data.id || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
+    k.kollision = true; k.zeilenKonflikt = { teil: "", id: data.id || "" };
+    throw k;
+  }
+  return ZEILE_BLOB;   // aus (nur hier umgelegt) / refus / unlesbar : der heutige Weg, der den Refus nennt wie bisher
+}
+
+let angemeldet = false;
+/** Meldet alle D9-Domänen am KERN an (einmal ; main.jsx). */
+export function d9Anmelden() {
+  if (angemeldet) return;
+  angemeldet = true;
+  for (const d of D9_KERN) zeilenDomaeneAnmelden(d);
+  for (const [key, domaene] of Object.entries(D9_INDEX)) {
+    zeilenTuerSetzen({
+      domaene,
+      passt: (k) => k === key,
+      an: () => zeileSchreibenAn(domaene),
+      schreiben: (k, wert, basis) => indexSchreiben(k, wert, basis),
+    });
+  }
+}
+d9Anmelden();

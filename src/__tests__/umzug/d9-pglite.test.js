@@ -1,0 +1,477 @@
+// ============================================================
+//  UMZUG D9 (31.10.2026, Los U9/D9 « Rest ») — BANK JE DOMÄNE auf dem KERN
+//  K1-UMZUG-U1 (066f9191b). Harness wie kern-schreib-zeile-pglite (Server
+//  echt : PGlite, ALLE Migrationen ; zwei Geräte = zwei Modulgraphen,
+//  `window.storage` mit der CAS-Mechanik von supabase.js).
+//  JE DOMÄNE (D9_KERN, 41) :
+//   (a) EIN : zwei Geräte, verschiedene Einträge gleichzeitig → 0 Kollision,
+//       0 Verlust, 0 Blob-Schreibung ; Parität Zeilen = KV-Kopie ;
+//   (b) EIN : dieselbe Entität auf zwei Geräten → genau EINE benannte
+//       Kollision (teil/id), der Sieger steht, nichts still überschrieben ;
+//   (d) AUS : der ganze Wert wie heute, keine Zeilen-RPC.
+//  INDEX (fileindex, chatindex) : dieselben drei über d9_index_setzen ; der
+//  echte Schreiber lib/files.js dateiIndexieren.
+//  EIGENER SCHLÜSSEL (file/foto/geo/geoadr/route) : der CAS des Schlüssels
+//  ist der CAS je Zeile — verschiedene Schlüssel 0 Kollision, derselbe 1.
+//  QUERSCHREIBER : duplikationSchreiben, loeschGesteSchreiben, sicherungAblegen
+//  (backup), kvEigen — bei EIN keine Blob-Schreibung ; Grep : keiner schreibt
+//  app_state an sSet vorbei.
+//  NEUE SPIEGEL (20261031540000) : kv4-Parität der sieben Schlüssel = 0.
+//  Alle Daten erfunden.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import fs from "node:fs";
+import { execSync } from "node:child_process";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
+
+vi.setConfig({ testTimeout: 600000, hookTimeout: 600000 });
+
+const UID = "00000000-0000-4000-8000-0000000d9a01";
+const M = 3;                        // Einträge je Gerät und Domäne
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const als = new AsyncLocalStorage();
+const fallbackLs = new Map();
+const lsMap = () => (als.getStore() && als.getStore().ls) || fallbackLs;
+const lsProxy = {
+  getItem: (k) => (lsMap().has(k) ? lsMap().get(k) : null),
+  setItem: (k, v) => { lsMap().set(k, String(v)); },
+  removeItem: (k) => { lsMap().delete(k); },
+  key: (i) => [...lsMap().keys()][i] ?? null,
+  get length() { return lsMap().size; },
+  clear: () => lsMap().clear(),
+};
+let saat = 7;
+const zufall = () => { saat = (saat * 1103515245 + 12345) % 2147483648; return saat / 2147483648; };
+const schlafen = (ms) => new Promise((r) => setTimeout(r, ms));
+const latenz = () => schlafen(2 + zufall() * 8);
+let KEY = "state:showroom";
+const familie = (k) => String(k) === KEY;
+
+let mess, netzAus = false;
+const messNeu = () => ({ setFamilie: 0, kollisionFamilie: 0, setAndere: {}, kollisionAndere: 0 });
+const speicher = {
+  async get(key) {
+    await latenz();
+    const r = (await q("select value, version, updated_at from public.app_state where key = $1", [key]))[0];
+    return r ? { value: r.value, version: r.version, updated_at: r.updated_at ? new Date(r.updated_at).toISOString() : null } : null;
+  },
+  async getPraefix(p) {
+    await latenz();
+    const zeilen = await q("select key, value, version from public.app_state where starts_with(key, $1) order by key", [p]);
+    return { zeilen, abgeschnitten: false };
+  },
+  async set(key, value, erw) {
+    await latenz();
+    if (netzAus) throw new TypeError("Failed to fetch");
+    if (familie(key)) mess.setFamilie++; else mess.setAndere[key] = (mess.setAndere[key] || 0) + 1;
+    const kollision = async () => {
+      if (familie(key)) mess.kollisionFamilie++; else mess.kollisionAndere++;
+      const z = (await q("select value, version, updated_at from public.app_state where key = $1", [key]))[0];
+      const k = new Error("Kollision: " + key); k.kollision = true;
+      k.serverStand = z ? { value: z.value, version: z.version, updated_at: z.updated_at ? new Date(z.updated_at).toISOString() : null } : null;
+      throw k;
+    };
+    if (erw && erw.da && erw.v != null) {
+      const r = await q("update public.app_state set value = $2, version = version + 1, updated_at = now() where key = $1 and version = $3 returning version", [key, value, erw.v]);
+      if (!r.length) return kollision();
+      return { version: r[0].version };
+    }
+    if (erw && erw.da === false) {
+      const r = await q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do nothing returning version", [key, value]);
+      if (!r.length) return kollision();
+      return { version: r[0].version };
+    }
+    const r = await q(`insert into public.app_state (key, value, version) values ($1, $2, 1)
+      on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1, updated_at = now() returning version`, [key, value]);
+    return { version: r[0].version };
+  },
+  subscribe() { return () => {}; },
+};
+const antworten = [];
+let rpcFehlt = false;   // NACHTRAG (8) : die Tür ist auf dem Server (noch) nicht eingespielt
+const fakeSupabase = {
+  async rpc(name, args) {
+    await latenz();
+    if (rpcFehlt && (name === "kv_zeilen_setzen" || name === "d9_index_setzen")) return { data: null, error: { message: "Could not find the function", code: "PGRST202" }, status: 404 };
+    if (netzAus) return { data: null, error: { message: "Failed to fetch", code: "" } };
+    try {
+      if (name === "kv_zeilen_setzen") {
+        mess.rpc = (mess.rpc || 0) + 1;
+        const r = await q("select public.kv_zeilen_setzen($1, $2::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen)]);
+        antworten.push(r[0].r);
+        return { data: r[0].r, error: null };
+      }
+      if (name === "d9_index_setzen") {
+        mess.rpc = (mess.rpc || 0) + 1;
+        const r = await q("select public.d9_index_setzen($1, $2::jsonb) r", [args.p_key, JSON.stringify(args.p_ops)]);
+        antworten.push(r[0].r);
+        return { data: r[0].r, error: null };
+      }
+      if (name === "verlauf_anhaengen") {
+        const r = await q("select public.verlauf_anhaengen($1::jsonb) r", [JSON.stringify(args.p_eintraege)]);
+        antworten.push(r[0].r);
+        return { data: r[0].r, error: null };
+      }
+      if (name === "verlauf_seite") {
+        const r = await q("select * from public.verlauf_seite($1,$2,$3,$4,$5,$6,$7)",
+          [args.p_domaene, args.p_von, args.p_bis, args.p_ref, args.p_vor_am, args.p_vor_id, args.p_limit]);
+        return { data: r, error: null };
+      }
+      return { data: { ok: true }, error: null };
+    } catch (e) { return { data: null, error: { message: String(e.message || e), code: e.code || "" } }; }
+  },
+};
+vi.mock("../../supabase.js", () => ({ supabase: fakeSupabase, SUPABASE_SPEICHER: null }));
+
+
+let D9;
+const domaenen = async () => (D9 || (D9 = await import("../../lib/umzug/d9.js")));
+const KARTE_AUS = {};
+let KARTE_EIN = {};
+
+// Der Ausgangswert einer Domäne (nach ihrer Spezifikation) und eine Geste je Gerät.
+const leerTeil = (f) => (f === "liste" ? [] : f === "objekt" ? {} : { stufe: 0 });
+function anfang(teile) {
+  if (teile[0].pfad === null) return leerTeil(teile[0].form);
+  const o = { kopf: "bleibt" };
+  for (const t of teile) o[t.pfad] = leerTeil(t.form);
+  return o;
+}
+const eintragTeil = (teile) => teile.find((t) => t.form !== "wert") || null;
+function setzen(wert, teile, t, id, inhalt) {
+  const w = JSON.parse(JSON.stringify(wert));
+  const tragen = (c) => {
+    if (t.form === "liste") { const l = Array.isArray(c) ? c : []; const i = l.findIndex((e) => e.id === id); const e = { id, ...inhalt }; if (i >= 0) l[i] = e; else l.push(e); return l; }
+    if (t.form === "objekt") return { ...(c || {}), [id]: inhalt };
+    return inhalt;
+  };
+  if (t.pfad === null) return tragen(w);
+  w[t.pfad] = tragen(w[t.pfad]);
+  return w;
+}
+function lesen(wert, t, id) {
+  const c = t.pfad === null ? wert : wert && wert[t.pfad];
+  if (t.form === "liste") return (Array.isArray(c) ? c : []).find((e) => e.id === id) || null;
+  if (t.form === "objekt") return (c || {})[id] || null;
+  return c;
+}
+
+beforeAll(async () => {
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  for (const f of migrationsListe()) await spielen(db, f);
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await supabaseTischrechte(db);
+  await q("insert into auth.users (id, email) values ($1, 'd9@umzug.test')", [UID]);
+  await q("insert into public.profiles (id, email, role, drole, name) values ($1, 'd9@umzug.test', 'disposition', 'master', 'D9 Prüferin')", [UID]);
+  await q("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: UID, role: "authenticated" })]);
+  vi.stubGlobal("localStorage", lsProxy);
+  vi.stubGlobal("window", { storage: speicher });
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+  const d = await domaenen();
+  KARTE_EIN = Object.fromEntries([...d.D9_KERN.map((x) => x.domaene), ...Object.values(d.D9_INDEX)].map((x) => ["schreib_zeile." + x, "ein"]));
+});
+afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (db) await db.close(); });
+
+async function serverKarte(karte) {
+  await q(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+    on conflict (key) do update set value = excluded.value`, [JSON.stringify(karte)]);
+}
+async function frisch(key, wert, karte, domaene) {
+  KEY = key; mess = messNeu(); antworten.length = 0; netzAus = false;
+  await q("delete from public.app_state where key = $1", [key]);
+  await q("delete from public.kv_zeilen where schluessel = $1", [key]);
+  await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [key, JSON.stringify(wert)]);
+  if (domaene) await q("select public.kv_zeilen_rueckfuellen($1, true)", [domaene]);   // Runbook : Rückfüllen vor dem Einschalten
+  await serverKarte(karte);
+}
+async function geraet(d, karte) {
+  const ctx = { ls: new Map() };
+  return als.run(ctx, async () => {
+    vi.resetModules();
+    const B = await import("../../data/backendFlag.js");
+    B._readFromFuerBank(karte);
+    const S = await import("../../lib/storage.js");
+    S.setDemo(false);
+    const Z = await import("../../lib/schreibZeile.js");
+    await import("../../lib/umzug/d9.js");   // meldet die D9-Domänen an DIESEM Modulgraphen an
+    // die echten Schreiber, im SELBEN Modulgraphen (sonst sähen sie das storage.js eines anderen Geräts)
+    const F = await import("../../lib/files.js");
+    const Dup = await import("../../lib/duplikationSchreiben.js");
+    const L = await import("../../lib/dokument/loeschGeste.js");
+    const Bk = await import("../../lib/backup.js");
+    return { S, B, Z, F, Dup, L, Bk, ctx, d, fehler: [] };
+  });
+}
+const imGeraet = (g, fn) => als.run(g.ctx, fn);
+const serverWert = async (k = KEY) => JSON.parse((await q("select value from public.app_state where key = $1", [k]))[0].value);
+async function geste(g, fn) {
+  for (let v = 0; v < 6; v++) {
+    const alt = await g.S.sGet(KEY, null);
+    try { await g.S.sSet(KEY, fn(alt)); return; }
+    catch (e) { if (!e || !e.kollision) throw e; g.kollisionen = (g.kollisionen || 0) + 1; }
+  }
+  g.fehler.push("aufgegeben");
+}
+
+let EIN, AUS;
+describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_setzen)", () => {
+  it("Anmeldung : Server (kv_zeilen_domaenen, los D9) = Client (D9_KERN), Muster passen nur ihren Schlüssel", async () => {
+    const d = await domaenen();
+    const server = await q("select domaene, muster, spec from public.kv_zeilen_domaenen where los = 'D9' order by 1");
+    expect(server.map((z) => z.domaene)).toEqual(d.D9_KERN.map((x) => x.domaene).sort());
+    for (const c of d.D9_KERN) {
+      const s = server.find((z) => z.domaene === c.domaene);
+      expect(s.muster, c.domaene).toBe(c.re.source);
+      expect(s.spec.map((t) => ({ teil: t.teil, pfad: t.pfad.length ? t.pfad[0] : null, form: t.form })), c.domaene).toEqual(c.teile);
+      const lese = (await q("select spec from public.kv_lese_quellen where domaene = $1", [c.domaene]))[0];
+      expect(lese && lese.spec.map((t) => ({ teil: t.teil, pfad: t.pfad, form: t.form })), c.domaene + " = kv_lese_quellen").toEqual(s.spec);
+    }
+    // kein Muster greift über : jede Domäne trifft genau sich selbst
+    for (const c of d.D9_KERN) {
+      const key = c.re.source.replace(/^\^/, "").replace(/\$$/, "").replace(".+", "x1");
+      expect((await q("select (public.kv_zeilen_domaene($1)).domaene d", [key]))[0].d, key).toBe(c.domaene);
+    }
+    EIN = [await geraet(0, KARTE_EIN), await geraet(1, KARTE_EIN)];
+    AUS = await geraet(2, KARTE_AUS);
+  });
+
+  it("je Domäne (a) EIN zwei Geräte verschiedene Einträge → 0/0, Parität 0 · (b) dieselbe Entität → genau eine benannte Kollision · (d) AUS = heute", async () => {
+    const d = await domaenen();
+    const bericht = {};
+    for (const c of d.D9_KERN) {
+      const key = c.re.source.replace(/^\^/, "").replace(/\$$/, "").replace(".+", "d9-faden");
+      const t = eintragTeil(c.teile);
+      const r = {};
+      // (a)
+      await frisch(key, anfang(c.teile), KARTE_EIN, c.domaene);
+      for (const g of EIN) g.kollisionen = 0;
+      if (t) {
+        await Promise.all(EIN.map((g) => imGeraet(g, async () => {
+          for (let i = 0; i < M; i++) { await schlafen(zufall() * 6); await geste(g, (alt) => setzen(alt, c.teile, t, `g${g.d}-${i}`, { text: "E" + i })); }
+        })));
+        const w = await serverWert(key);
+        r.fehlt = EIN.flatMap((g) => Array.from({ length: M }, (_, i) => `g${g.d}-${i}`)).filter((id) => !lesen(w, t, id)).length;
+      } else {
+        // nur Wert-Teile (app_ui, dokumentation_regeln) : zwei Geräte an zwei verschiedenen Teilen, sonst nacheinander
+        const wt = c.teile;
+        await Promise.all(EIN.map((g) => imGeraet(g, async () => {
+          const teil = wt[g.d % wt.length];
+          if (wt.length > 1 || g.d === 0) await geste(g, (alt) => setzen(alt, wt, teil, null, { stufe: 10 + g.d }));
+        })));
+        const w = await serverWert(key);
+        r.fehlt = (wt.length > 1 ? EIN : EIN.slice(0, 1)).filter((g) => JSON.stringify(lesen(w, wt[g.d % wt.length])) !== JSON.stringify({ stufe: 10 + g.d })).length;
+      }
+      r.blob = mess.setFamilie; r.kollisionen = EIN.reduce((n, g) => n + (g.kollisionen || 0), 0);
+      r.fehler = EIN.flatMap((g) => g.fehler.splice(0));
+      r.paritaet = (await q("select public.kv_zeilen_paritaet($1) p", [c.domaene]))[0].p;
+      if (t || c.teile.length > 1) {
+        expect(r.fehler, c.domaene).toEqual([]);
+        expect(r.blob, c.domaene + " : kein ganzer Wert").toBe(0);
+        expect(r.kollisionen, c.domaene + " : 0 Kollision").toBe(0);
+        expect(r.fehlt, c.domaene + " : 0 Verlust").toBe(0);
+      }
+      expect(r.paritaet, c.domaene + " : Zeilen = KV-Kopie").toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0 });
+      // (b) dieselbe Entität
+      const tb = t || c.teile[0];
+      const idb = t ? "gleich" : null;
+      await frisch(key, setzen(anfang(c.teile), c.teile, tb, idb, { text: "Anfang" }), KARTE_EIN, c.domaene);
+      const vorher = await Promise.all(EIN.map((g) => imGeraet(g, () => g.S.sGet(key, null))));
+      const erg = await Promise.all(EIN.map((g, i) => imGeraet(g, async () => {
+        try { await g.S.sSet(key, setzen(vorher[i], c.teile, tb, idb, { text: "von " + g.d })); return "ok"; }
+        catch (e) { return e && e.kollision ? { kollision: e.zeilenKonflikt } : "fehler " + e.message; }
+      })));
+      r.b = erg;
+      expect(erg.filter((x) => x === "ok").length, c.domaene + " : einer gewinnt").toBe(1);
+      expect(erg.find((x) => x !== "ok"), c.domaene + " : benannte Kollision nur dieser Zeile").toEqual({ kollision: { teil: tb.teil, id: idb || "" } });
+      expect(lesen(await serverWert(key), tb, idb), c.domaene).toEqual(t && t.form === "liste" ? { id: idb, text: "von " + erg.indexOf("ok") } : { text: "von " + erg.indexOf("ok") });
+      expect(mess.setFamilie, c.domaene + " : kein ganzer Wert").toBe(0);
+      // (d) AUS
+      await frisch(key, anfang(c.teile), KARTE_AUS, null);
+      await imGeraet(AUS, async () => {
+        expect(AUS.Z.zeileSchreibenAn(c.domaene), c.domaene).toBe(false);
+        await geste(AUS, (alt) => setzen(alt, c.teile, tb, t ? "aus-1" : null, { text: "aus" }));
+      });
+      expect(mess.setFamilie, c.domaene + " : AUS = der ganze Wert wie heute").toBe(1);
+      expect(antworten.length, c.domaene + " : AUS = keine Zeilen-RPC").toBe(0);
+      expect((await q("select public.kv_zeilen_setzen($1, $2::jsonb) r", [key, JSON.stringify([{ teil: tb.teil, id: idb || "", alt: null, neu: "1" }])]))[0].r, c.domaene)
+        .toMatchObject({ ok: false, grund: "aus" });
+      bericht[c.domaene] = { a: `${r.kollisionen}/${r.fehlt}/${r.blob}`, b: "1 Kollision", d: "Blob" };
+    }
+    console.log("[UMZUG-D9] je Domäne (a Kollision/Verlust/Blob) " + JSON.stringify(bericht));
+    expect(Object.keys(bericht).length).toBe(d.D9_KERN.length);
+  });
+
+  it("INDEX fileindex/chatindex : (a) zwei Geräte verschiedene Kennungen 0/0 (echter Schreiber lib/files.js) · (b) dieselbe Kennung genau eine Kollision · (d) AUS = heute · Parität", async () => {
+    for (const key of ["state:fileindex", "state:chatindex"]) {
+      // (a)
+      await frisch(key, ["alt-1", { id: "alt-2", name: "frühe Form" }], KARTE_EIN, null);
+      for (const g of EIN) g.kollisionen = 0;
+      await Promise.all(EIN.map((g) => imGeraet(g, async () => {
+        if (key === "state:fileindex") {
+          const F = g.F;
+          for (let i = 0; i < M; i++) { await schlafen(zufall() * 6); await g.S.sGet(key, []); await F.dateiIndexieren(`f${g.d}-${i}`); }
+        } else {
+          for (let i = 0; i < M; i++) { await schlafen(zufall() * 6); await geste(g, (alt) => [...(alt || []), `k${g.d}-${i}`]); }
+        }
+      })));
+      const w = await serverWert(key);
+      const ids = w.map((z) => (typeof z === "string" ? z : z.id));
+      const erwartet = ["alt-1", "alt-2", ...EIN.flatMap((g) => Array.from({ length: M }, (_, i) => `${key === "state:fileindex" ? "f" : "k"}${g.d}-${i}`))];
+      expect(erwartet.filter((x) => !ids.includes(x)), key + " : 0 Verlust").toEqual([]);
+      expect(ids.length, key + " : keine Dublette").toBe(new Set(ids).size);
+      expect(w[1], key + " : die alte Objekt-Form bleibt zeichengenau").toEqual({ id: "alt-2", name: "frühe Form" });
+      expect(mess.setFamilie, key + " : kein ganzer Index").toBe(0);
+      expect(EIN.reduce((n, g) => n + (g.kollisionen || 0), 0), key + " : 0 Kollision").toBe(0);
+      expect((await q("select public.d9_index_paritaet($1, true) p", [key]))[0].p, key).toMatchObject({ fehlt: 0, ueberzaehlig: 0 });
+      // (b) dieselbe Kennung entfernen, zwei Geräte
+      const vorher = await Promise.all(EIN.map((g) => imGeraet(g, () => g.S.sGet(key, []))));
+      const erg = await Promise.all(EIN.map((g, i) => imGeraet(g, async () => {
+        try { await g.S.sSet(key, vorher[i].filter((z) => z !== "alt-1")); return "ok"; }
+        catch (e) { return e && e.kollision ? { kollision: e.zeilenKonflikt } : "fehler " + e.message; }
+      })));
+      expect(erg.filter((x) => x === "ok").length, key).toBe(1);
+      expect(erg.find((x) => x !== "ok"), key).toEqual({ kollision: { teil: "", id: "alt-1" } });
+      const z = await q("select version, daten from public.kv_zeilen where schluessel = $1 and eintrag_id = 'alt-1'", [key]);
+      expect(z[0].daten, key + " : die Zeile trägt das Entfernen").toBe(null);
+      expect((await q("select public.d9_index_paritaet($1, false) p", [key]))[0].p, key).toMatchObject({ fehlt: 0, ueberzaehlig: 0 });
+      // (d) AUS
+      await frisch(key, ["x"], KARTE_AUS, null);
+      await imGeraet(AUS, () => geste(AUS, (alt) => [...alt, "y"]));
+      expect(mess.setFamilie, key + " : AUS = der ganze Wert").toBe(1);
+      expect(antworten.length).toBe(0);
+      expect((await q("select public.d9_index_setzen($1, $2::jsonb) r", [key, JSON.stringify([{ op: "dazu", id: "z" }])]))[0].r).toMatchObject({ ok: false, grund: "aus" });
+    }
+  });
+
+  it("EIGENER SCHLÜSSEL file/foto/geo/geoadr/route : verschiedene Schlüssel 0 Kollision, derselbe genau eine (CAS des Schlüssels = CAS je Zeile)", async () => {
+    const d = await domaenen();
+    for (const e of d.D9_EIGENER_SCHLUESSEL.filter((x) => x.praefix)) {
+      KEY = "__nie__"; mess = messNeu();
+      await q("delete from public.app_state where starts_with(key, $1)", [e.praefix]);
+      await Promise.all(EIN.map((g) => imGeraet(g, async () => {
+        for (let i = 0; i < M; i++) await g.S.sSet(`${e.praefix}d9-${g.d}-${i}`, { name: "x" + i, data: "data:text/plain;base64,eA==" });
+      })));
+      expect(mess.kollisionAndere, e.domaene).toBe(0);
+      expect((await q("select count(*)::int n from public.app_state where starts_with(key, $1)", [e.praefix]))[0].n, e.domaene).toBe(2 * M);
+      const k = `${e.praefix}d9-gleich`;
+      await q("insert into public.app_state (key, value, version) values ($1, '\"a\"', 1)", [k]);
+      await Promise.all(EIN.map((g) => imGeraet(g, () => g.S.sGet(k, null))));
+      const erg = await Promise.all(EIN.map((g) => imGeraet(g, async () => { try { await g.S.sSet(k, "von " + g.d); return "ok"; } catch (x) { return x && x.kollision ? "kollision" : "fehler"; } })));
+      expect(erg.sort(), e.domaene).toEqual(["kollision", "ok"]);
+    }
+    const stand = await q("select count(*)::int n from public.kv_dateien_stand where starts_with(key, 'file:d9-') or starts_with(key, 'foto:d9-')");
+    expect(stand[0].n, "kv_dateien_stand : eine Zeile je Datei").toBe(2 * (2 * M + 1));
+  });
+
+  it("QUERSCHREIBER bei EIN : duplikationSchreiben, loeschGesteSchreiben, sicherungAblegen (backup) → keine Blob-Schreibung ; Grep : kein app_state an sSet vorbei", async () => {
+    const key = "state:showroom";
+    await frisch(key, [{ id: "p1", text: "a" }, { id: "p2", text: "b" }], KARTE_EIN, "showroom");
+    const g = EIN[0];
+    await imGeraet(g, async () => {
+      await g.S.sGet(key, []);
+      const { Dup, L, Bk } = g;
+      const r = await Dup.duplikationSchreiben([[key, [{ id: "p1", text: "a" }, { id: "p2", text: "b2" }]]], {});
+      expect(r[0].status, JSON.stringify(r[0].reason && r[0].reason.message)).toBe("fulfilled");
+      await L.loeschGesteSchreiben(key, (alt) => alt.filter((p) => p.id !== "p1"));
+      await g.S.sGet(key, []);
+      await Bk.sicherungAblegen(key, [{ id: "p2", text: "b2" }, { id: "p3", text: "c" }, { id: "p4", text: "d" }]);
+    });
+    expect(mess.setFamilie, "kein ganzer Wert aus den Querschreibern").toBe(0);
+    expect(antworten.filter((a) => a && a.ok).length).toBeGreaterThanOrEqual(3);
+    expect((await serverWert(key)).map((p) => p.id)).toEqual(["p2", "p3", "p4"]);
+    expect((await q("select public.kv_zeilen_paritaet('showroom') p"))[0].p).toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0 });
+    const QUER = ["src/lib/baustelleCascade.js", "src/lib/backup.js", "src/modules/demo/global.js", "src/lib/duplikationSchreiben.js",
+      "src/lib/dokument/loeschGeste.js", "src/lib/kvEigen.js", "src/lib/files.js", "src/modules/chat/repository.js"];
+    for (const f of QUER) {
+      const code = fs.readFileSync(f, "utf8");
+      expect(code, f + " : app_state nur über sSet").not.toMatch(/from\(\s*["']app_state["']\s*\)\s*\.(upsert|update|insert|delete)/);
+      if (f.endsWith("kvEigen.js")) continue;   // der Eigen-Weg ist ein TRANSPORT unter dem Haken (supabase.js SUPABASE_SPEICHER.set), siehe unten
+      expect(code, f + " : keine Blob-RPC an der Tür vorbei").not.toMatch(/rpc\(\s*["'](app_state_setzen|app_state_eigen_schreiben|kv_eintraege_setzen)["']/);
+    }
+  });
+
+  it("Eigen-Weg (kvEigen) : eigenSchreiben wird NUR von supabase.js (unter dem sSet-Haken) gerufen", () => {
+    const treffer = execSync("grep -rln \"eigenSchreiben\" src --include=*.js --include=*.jsx | grep -v __tests__ || true").toString().trim().split("\n").sort();
+    expect(treffer).toEqual(["src/lib/kvEigen.js", "src/supabase.js"]);
+  });
+
+  it("NACHTRAG (7) Entfernen über die Tür, je Domäne : Eintrag weg, kein ganzer Wert, Zeile trägt das Entfernen, Parität 0", async () => {
+    const d = await domaenen();
+    const rot = [];
+    for (const c of d.D9_KERN) {
+      const t = eintragTeil(c.teile);
+      if (!t) continue;
+      const key = c.re.source.replace(/^\^/, "").replace(/\$$/, "").replace(".+", "d9-faden");
+      let w0 = setzen(anfang(c.teile), c.teile, t, "bleibt", { text: "b" });
+      w0 = setzen(w0, c.teile, t, "weg", { text: "w" });
+      await frisch(key, w0, KARTE_EIN, c.domaene);
+      const g = EIN[0];
+      try {
+        await imGeraet(g, async () => {
+          const alt = await g.S.sGet(key, null);
+          const c2 = JSON.parse(JSON.stringify(alt));
+          const sub = t.pfad === null ? c2 : c2[t.pfad];
+          if (t.form === "liste") { const l = sub.filter((e) => e.id !== "weg"); if (t.pfad === null) await g.S.sSet(key, l); else { c2[t.pfad] = l; await g.S.sSet(key, c2); } }
+          else { delete sub.weg; await g.S.sSet(key, c2); }
+        });
+      } catch (e) { rot.push(c.domaene + " : " + e.message); continue; }
+      const w = await serverWert(key);
+      if (lesen(w, t, "weg") || !lesen(w, t, "bleibt") || mess.setFamilie !== 0) { rot.push(c.domaene + " : Blob " + mess.setFamilie); continue; }
+      const z = (await q("select daten from public.kv_zeilen where schluessel = $1 and teil = $2 and eintrag_id = 'weg'", [key, t.teil]))[0];
+      if (!z || (z.daten !== null && JSON.stringify(z.daten) !== "null")) rot.push(c.domaene + " : Zeile ohne Entfernen");
+      const p = (await q("select public.kv_zeilen_paritaet($1) p", [c.domaene]))[0].p;
+      if (p.abweichend || p.fehlen_in_zeilen) rot.push(c.domaene + " : Parität " + JSON.stringify(p));
+    }
+    expect(rot, "Entfernen über die Tür").toEqual([]);
+  });
+
+  it("NACHTRAG (8) Tür fehlt auf dem Server (PGRST202) : der heutige Weg (ganzer Wert), keine Fehlermeldung an die Geste — KERN-Domäne und Index", async () => {
+    const ergebnis = {};
+    for (const [key, domaene, wert, neu] of [
+      ["state:showroom", "showroom", [{ id: "a" }], (alt) => [...alt, { id: "b" }]],
+      ["state:fileindex", null, ["a"], (alt) => [...alt, "b"]],
+    ]) {
+      await frisch(key, wert, KARTE_EIN, domaene);
+      const g = await geraet(5, KARTE_EIN);   // frisches Gerät : kein Rest früherer Türantworten
+      rpcFehlt = true;
+      try {
+        await imGeraet(g, async () => { await g.S.sSet(key, neu(await g.S.sGet(key, null))); });
+        ergebnis[key] = { blob: mess.setFamilie, wert: await serverWert(key) };
+      } catch (e) { ergebnis[key] = { fehler: e.message }; }
+      finally { rpcFehlt = false; }
+    }
+    expect(ergebnis["state:fileindex"], "Index-Tür fehlt → Blob").toEqual({ blob: 1, wert: ["a", "b"] });
+    expect(ergebnis["state:showroom"], "KERN-Tür fehlt → Blob (rot bis zum neuen KERN)").toEqual({ blob: 1, wert: [{ id: "a" }, { id: "b" }] });
+  });
+
+  it("NEUE SPIEGEL (20261031540000) : sieben Schlüssel, kv4-Parität 0 nach Angleichen ; Index-Tür INVOKER, anon ohne Zugang ; keine Policy auf bestehenden Tabellen geändert", async () => {
+    const neu = ["baustelle_delete_audit", "admin_reset_audit", "showroom", "abschluss", "app_ui", "woerterbuch", "erloeszuordnung"];
+    const werte = { baustelle_delete_audit: [{ id: "bst-audit-1", wer: "x" }], admin_reset_audit: [{ id: "admin-reset-1" }], showroom: [{ id: "s1", text: "t" }],
+      abschluss: { "KW44": { ok: true } }, app_ui: { lang: "de", standard: { schrift: 1 } }, woerterbuch: [{ id: "w1", wort: "Kran" }], erloeszuordnung: { "KW44|0|1": { betrag: 1 } } };
+    const keys = { app_ui: "app:ui" };
+    await q(`insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value`,
+      [JSON.stringify(Object.fromEntries(neu.map((x) => [x, "an"])))]);
+    for (const x of neu) {
+      const key = keys[x] || "state:" + x;
+      await q("delete from public.app_state where key = $1", [key]);
+      await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [key, JSON.stringify(werte[x])]);
+      const p = (await q("select public.kv_spiegel_angleichen($1, false) p", [x]))[0].p;
+      expect(JSON.stringify(p), x).not.toMatch(/"(abweichend|fehlt|ueberzaehlig)":[1-9]/);
+      const n = (await q("select count(*)::int n from public.rest_kv_eintraege where quelle = $1", [key]))[0].n;
+      expect(n, x + " : eine Zeile je Eintrag").toBeGreaterThan(0);
+    }
+    expect((await q("select count(*)::int n from public.kv_spiegel_fehler where domaene = any($1)", [neu]))[0].n).toBe(0);
+    expect((await q("select prosecdef from pg_proc where proname = 'd9_index_setzen'"))[0].prosecdef).toBe(false);
+    expect((await q("select has_function_privilege('anon', 'public.d9_index_setzen(text, jsonb)', 'execute') a"))[0].a).toBe(false);
+    for (const f of ["20261031540000_d9_zeilentabelle_ohne_spiegel.sql", "20261031540100_d9_index_tuer.sql", "20261031540200_d9_kern_anmeldung.sql"]) {
+      const code = fs.readFileSync("supabase/migrations/" + f, "utf8").split("\n").filter((z) => !/^\s*--/.test(z)).join("\n");
+      expect(code, f).not.toMatch(/role_permissions|alter policy|(insert into|update|delete from) public\.app_config/i);
+      expect([...code.matchAll(/create policy (\w+) on public\.(\w+)/g)].map((m) => m[2]).filter((t) => t !== "rest_kv_eintraege"), f).toEqual([]);
+    }
+  });
+});

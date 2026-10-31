@@ -237,6 +237,14 @@ export const KV_LESE_QUELLEN = Object.freeze({
   anschlaege: { schluessel: "state:anschlaege", zeilen: "kv4", tabelle: "anschlag_kv_eintraege", sperre: null,
     spec: [{ teil: "items", pfad: ["items"], form: "liste" }, { teil: "rufe", pfad: ["rufe"], form: "wert" }] },
   anschlag_lesungen: { schluessel: "state:anschlag_lesungen", spec: [O([])], zeilen: "kv4", tabelle: "anschlag_kv_eintraege", sperre: null },
+  // --- 31.10.2026 UMZUG D9 (20261031540000) : die sieben Schlüssel ohne Spiegel ; Standard kv ---
+  baustelle_delete_audit: { schluessel: "state:baustelle_delete_audit", spec: [{ teil: "", pfad: [], form: "liste" }], zeilen: "kv4", tabelle: "rest_kv_eintraege", sperre: null },
+  admin_reset_audit: { schluessel: "state:admin_reset_audit", spec: [{ teil: "", pfad: [], form: "liste" }], zeilen: "kv4", tabelle: "rest_kv_eintraege", sperre: null },
+  showroom: { schluessel: "state:showroom", spec: [{ teil: "", pfad: [], form: "liste" }], zeilen: "kv4", tabelle: "rest_kv_eintraege", sperre: null },
+  abschluss: { schluessel: "state:abschluss", spec: [{ teil: "", pfad: [], form: "objekt" }], zeilen: "kv4", tabelle: "rest_kv_eintraege", sperre: null },
+  app_ui: { schluessel: "app:ui", spec: [{ teil: "lang", pfad: ["lang"], form: "wert" }, { teil: "standard", pfad: ["standard"], form: "wert" }], zeilen: "kv4", tabelle: "rest_kv_eintraege", sperre: null },
+  woerterbuch: { schluessel: "state:woerterbuch", spec: [{ teil: "", pfad: [], form: "liste" }], zeilen: "kv4", tabelle: "rest_kv_eintraege", sperre: null },
+  erloeszuordnung: { schluessel: "state:erloeszuordnung", spec: [{ teil: "", pfad: [], form: "objekt" }], zeilen: "kv4", tabelle: "rest_kv_eintraege", sperre: null },
 });
 
 /** Le domaine de lecture d'une clé KV, ou null (clé non miroitée). */
