@@ -12,6 +12,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 
 const SRC = path.join(process.cwd(), "src");
 const lies = (p) => fs.readFileSync(path.join(SRC, p), "utf8");
@@ -23,6 +24,27 @@ function alle(dir, aus = []) {
   }
   return aus;
 }
+
+describe("D5 · d5EinSchreiber — still nur mit Schalter UND Spiegel an", () => {
+  it.each([
+    ["fuhrpark", { "schreib_zeile.fuhrpark": "ein" }, { fuhrpark: "an" }, true],
+    ["fuhrpark", { "schreib_zeile.fuhrpark": "ein" }, null, false],
+    ["fuhrpark", { "schreib_zeile.fuhrpark": "ein" }, { fuhrpark: "aus" }, false],
+    ["fuhrpark", {}, { fuhrpark: "an" }, false],
+    ["verwaltung", { "schreib_zeile.verwaltung": "ein" }, { verwaltung: "an", verwaltung_dokumente: "an" }, true],
+    ["verwaltung", { "schreib_zeile.verwaltung": "ein" }, { verwaltung: "an" }, false],
+    ["verwaltung", { "schreib_zeile.verwaltung": "ein" }, { verwaltung_dokumente: "an" }, false],
+    ["verwaltung", { "schreib_zeile.verwaltung": "an" }, { verwaltung: "an", verwaltung_dokumente: "an" }, false],
+    ["qualis", { "schreib_zeile.qualis": "ein" }, { qualis: "an" }, false],
+  ])("%s · read_from %j · kv_spiegel %j → %s", async (d, rf, sp, soll) => {
+    const flag = await import("../../data/backendFlag.js");
+    const reg = await import("../../data/quellenRegister.js");
+    const { d5EinSchreiber } = await import("../../lib/umzug/d5Zeilen.js");
+    flag._readFromFuerBank(rf); reg.spiegelStandSetzen(sp);
+    try { expect(d5EinSchreiber(d)).toBe(soll); }
+    finally { flag._readFromFuerBank(null); reg.spiegelStandSetzen(null); }
+  });
+});
 
 describe("D5 · Schreibstellen", () => {
   it("niemand ausser supabase.js schreibt app_state direkt", () => {

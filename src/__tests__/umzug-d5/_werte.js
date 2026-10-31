@@ -13,8 +13,10 @@ export const WERTE = {
     urlaubKonto: { "ma-1": { jahr: 2026, anspruch: 30, genommen: 2 }, "ma-2": { jahr: 2026, anspruch: 30, genommen: 0 } },
     maDokumente: [{ id: "d-1", mitarbeiterId: "ma-1", typId: "t-1", ablaufAm: "2029-01-01" },
                   { id: "d-2", mitarbeiterId: "ma-2", typId: "t-1", ablaufAm: "2029-01-01" }],
-    dokumentTypen: [{ id: "t-1", name: "G25", kategorie: "sonstiges" }],
-    maFunktionen: { "ma-1": ["HW"] }, schulungen: [], kostenPositionen: [], psaArtikel: [], psaBestellungen: [],
+    dokumentTypen: [{ id: "t-1", name: "G25", kategorie: "sonstiges" }, { id: "t-2", name: "Ersthelfer", kategorie: "sonstiges" }],
+    dokumentTypenPapierkorb: [{ id: "t-9", name: "Alt", kategorie: "sonstiges" }],
+    maFunktionen: { "ma-1": ["HW"] }, schulungen: [], kostenPositionen: [],
+    psaArtikel: [{ id: "a-1", name: "Helm", bestand: 10 }], psaBestellungen: [],
     medizinischZugriffe: [],
   },
   "state:personalakte": {

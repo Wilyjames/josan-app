@@ -21,15 +21,19 @@
 //  kein Schreibrecht (Prod : 3 « verweigert » auf app:stammdaten) und verlöre
 //  sonst seinen heutigen Weg. Es gewinnt nichts, es verliert nichts.
 //
-//  Ist der Schalter an, schreiben die alten Doppel-Schreiber (Testflagge
-//  `v2:write_to = "tables"`) nicht mehr in die Spiegel-Tabellen fahrzeuge /
-//  dokument_typen (d5EinSchreiber) : eine Hand je Zeile.
+//  Ist der Schalter an UND der Spiegel der Tabelle an (app_config.kv_spiegel :
+//  fuhrpark ; verwaltung + verwaltung_dokumente), schreiben die alten
+//  Doppel-Schreiber (Testflagge `v2:write_to = "tables"`) nicht mehr in die
+//  Spiegel-Tabellen fahrzeuge / dokument_typen (d5EinSchreiber) : eine Hand je
+//  Zeile. Spiegel aus oder unbekannt : der Doppel-Schreiber bleibt wie heute.
 //
 //  Grenze (KERN) : app:stammdaten.mitarbeiter kennt Zahl-ids (sd_id, S04) ;
 //  kvEintraege.paareListe nimmt nur Zeichenketten — eine Geste an einer
-//  solchen Fiche geht den heutigen Weg (ZEILE_BLOB), sicher, nicht je Zeile.
+//  solchen Fiche geht den heutigen Weg (ZEILE_BLOB), sicher, nicht je Zeile
+//  (Grenze des KERN, hier nur dokumentiert).
 // ============================================================
 import { schreibZeile } from "../../data/backendFlag.js";
+import { serverSpiegelAn } from "../../data/quellenRegister.js";
 import { zeilenTuerSetzen, DEMO, istTeamModus } from "../storage.js";
 import { zeileSchreiben } from "../schreibZeile.js";
 const W = (teil) => ({ teil, pfad: teil, form: "wert" });
@@ -38,7 +42,7 @@ const L = (teil) => ({ teil, pfad: teil, form: "liste" });
 
 export const D5_SPEC = Object.freeze([
   { re: /^app:stammdaten$/, domaene: "stammdaten", teile: [
-    { ...L("mitarbeiter"), idAuchZahl: true }, O("austritte"), O("baustellenAdr"), O("rollen"), O("schreibrechte"),
+    L("mitarbeiter"), O("austritte"), O("baustellenAdr"), O("rollen"), O("schreibrechte"),
     O("nachweisSaetze"), O("psa"), W("kunden"), W("funktionen"), W("pausenregel"), W("imports"), W("preis"),
     W("chefTel"), W("dispoPin"), W("verbrauch"), W("fuelBudget"), W("urlaubTage"), W("istToleranz"),
     W("zielStunden"), W("dokumentRegel"),
@@ -53,11 +57,16 @@ export const D5_SPEC = Object.freeze([
   { re: /^state:personalakte$/, domaene: "personalakte", teile: [O("dokumente"), L("medizinischZugriffe")] },
   { re: /^state:qualis$/, domaene: "qualis", teile: [{ teil: "", pfad: null, form: "liste" }] },
   { re: /^state:fuhrpark$/, domaene: "fuhrpark", teile: [
-    L("fahrzeuge"), L("zuordnungen"), W("einstellungen"), L("ereignisse"), L("kfzKosten"), L("versicherungen"),
+    L("fahrzeuge"), W("einstellungen"), L("ereignisse"), L("kfzKosten"), L("versicherungen"),
     O("fuehrerscheine"), L("protokolle"), L("dokumente"), L("fahrzeugAnfragen"),
   ] },
   { re: /^state:dispoprofiles$/, domaene: "dispoprofile", teile: [{ teil: "", pfad: null, form: "objekt" }] },
 ]);
+
+/** BEWUSST BLOB (Write-Skew, Lösung (a)) : diese Teile stehen NICHT in der
+ *  Spezifikation — eine Geste, die sie ändert, geht ganz mit dem CAS des
+ *  Schlüssels (der heutige Schutz). Liste und Begründung : docs/schalter/umzug-u5.md. */
+export const D5_BLOB = Object.freeze({ "state:fuhrpark": ["zuordnungen"] });
 
 export const D5_SCHLUESSEL = Object.freeze(["app:stammdaten", "state:verwaltung", "state:personalakte",
   "state:qualis", "state:fuhrpark", "state:dispoprofiles"]);
@@ -74,9 +83,17 @@ export function d5SchreibZeile(domaene) {
   try { return schreibZeile(domaene); } catch { return false; }
 }
 
+/** Die Spiegel der Doppel-Schreiber-Tabellen je Domäne (app_config.kv_spiegel). */
+export const D5_TABELLEN_SPIEGEL = Object.freeze({ fuhrpark: ["fuhrpark"], verwaltung: ["verwaltung", "verwaltung_dokumente"] });
+
 /** Die Spiegel-Tabelle gehört der Tür (eine Hand je Zeile) : der alte
- *  Doppel-Schreiber hält still, sobald der Schalter der Domäne an ist. */
-export const d5EinSchreiber = (domaene) => d5SchreibZeile(domaene);
+ *  Doppel-Schreiber hält NUR still, wenn der Schalter der Domäne an ist UND
+ *  der Spiegel, der die Tabelle schreibt, an ist (sonst schriebe niemand). */
+export function d5EinSchreiber(domaene) {
+  const sp = D5_TABELLEN_SPIEGEL[domaene];
+  if (!sp || !d5SchreibZeile(domaene)) return false;
+  try { return sp.every((m) => serverSpiegelAn(m)); } catch { return false; }
+}
 
 /** Hat DIESES Konto den Schlüssel « en part » gelesen (Eigen-Weg) ? */
 const alsTeilGelesen = (key) => {

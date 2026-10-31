@@ -29,6 +29,11 @@
 --   Eintrag nur im KV) und `domaene` (Spiegel-Domäne = Schalter-Suffix).
 --   demo:-Schlüssel sind nie ein Ziel. Ein Feld des Werts, das hier fehlt,
 --   ist nicht je Zeile ausdrückbar : der Client bleibt beim heutigen Weg.
+--   BEWUSST BLOB (Write-Skew, Regeln über mehrere Einträge, Lösung (a)) :
+--   fuhrpark.zuordnungen (ein Halter je Fahrzeug, Perioden ohne
+--   Überlappung, zweites Fahrzeug nur mit Grund) — jede Geste, die
+--   Zuordnungen ändert, schreibt den ganzen Wert mit dem CAS des Schlüssels.
+--   Die übrigen Regeln : 20261031500200.
 -- ② d5_schreib_zeile_gleich(p_key, p_teil, p_id, p_neu) : PARITÄT JE ZEILE
 --   nach dem Schreiben : hat der Spiegel die Entitätstabelle genau so
 --   abgelegt ? (Bänke, Runbook ; kv_zeilen_paritaet des KERN prüft kv_zeilen.) true/false ; null = nicht prüfbar (keine Tabelle für den
@@ -113,7 +118,6 @@ as $$
         {"teil": "", "pfad": [], "form": "liste", "struktur": ["maId"], "tabelle": "ma_kv_qualis"}]}'::jsonb
     when 'state:fuhrpark' then '{"domaene": "fuhrpark", "teile": [
         {"teil": "fahrzeuge", "pfad": ["fahrzeuge"], "form": "liste", "tabelle": "fahrzeuge"},
-        {"teil": "zuordnungen", "pfad": ["zuordnungen"], "form": "liste", "tabelle": "fuhrpark_kv_eintraege"},
         {"teil": "einstellungen", "pfad": ["einstellungen"], "form": "wert", "tabelle": "fuhrpark_kv_eintraege"},
         {"teil": "ereignisse", "pfad": ["ereignisse"], "form": "liste", "tabelle": "fuhrpark_kv_eintraege"},
         {"teil": "kfzKosten", "pfad": ["kfzKosten"], "form": "liste", "tabelle": "fuhrpark_kv_eintraege"},

@@ -70,6 +70,35 @@ update public.app_config set value = value - 'schreib_zeile.<d>' where key = 're
 
 Die KV bleibt durchgehend gültig, denn die Tür zieht sie in derselben Transaktion nach. `kv_zeilen` bleibt als Spur stehen. Die Anmeldung muss nur dann entfernt werden, wenn der KERN selbst zurückgerollt wird: `delete from kv_zeilen_domaenen where los = 'D5'`.
 
+## Write-Skew: Regeln über mehrere Einträge
+
+Mit der Tür je Zeile kollidieren nur noch Schreibungen auf dieselbe Zeile. Das Inventar unten kommt aus dem Repository-Code (Prüfungen auf der ganzen Liste vor dem Schreiben). Jede Regel hat eine Lösung und eine Bank: `src/__tests__/umzug-d5/d5-regeln-pglite.test.js`, Fall „zwei Geräte gleichzeitig“.
+
+| Regel | Domäne | Quelle im Code | Lösung | Bank-Ergebnis |
+|---|---|---|---|---|
+| R-F1 Kennzeichen eindeutig | fuhrpark | `fuhrpark/logic.js` `fahrzeugFehler` | (c) Server-Regel `trg_41_d5_regeln` | Eines geht durch, das andere bekommt „D5-Regel R-F1“ (23505) |
+| R-F2 Kinder (Ereignisse, Kosten, Versicherungen, Dokumente, Protokolle) nur mit Fahrzeug | fuhrpark | Löschen `repository.js:921` | (c) | „D5-Regel R-F2“ (23503) |
+| Ein Halter je Fahrzeug, Perioden ohne Überlappung, zweites Fahrzeug nur mit Grund | fuhrpark | `zuordnen`, `zuordnungPeriodeFehler`, `fahrzeugAndersBesetzt` | (a) `zuordnungen` bleibt BLOB (CAS des Schlüssels) | Kollision des Schlüssels wie heute |
+| R-V1 Dokumenttyp-Name eindeutig | verwaltung | `verwaltung/logic.js` `dokumentTypFehler` | (c) | „D5-Regel R-V1“ |
+| R-V2 Typ in den Papierkorb nur ohne lebende Träger | verwaltung | `dokumentTypLoeschen` | (c): ein lebendes Dokument braucht einen aktiven Typ | „D5-Regel R-V2“ |
+| R-V3 Typ endgültig löschen nur ohne Dokument | verwaltung | `dokumentTypEndgueltigLoeschen` | (c): jedes Dokument braucht einen Typ in Liste oder Papierkorb | „D5-Regel R-V3“ |
+| Urlaubskonto (Buchung, Storno, Übertrag) | verwaltung | `urlaubKonto[<ma>]` | (b) Die Konto-Zeile ist der Wächter | Benannte Kollision `urlaubKonto/<ma>` |
+| PSA-Bestand (Bestellung, Storno) | verwaltung | `psaArtikel[<id>].bestand` | (b) Die Artikel-Zeile ist der Wächter | Benannte Kollision `psaArtikel/<id>` |
+| Standard- und Dubletten-Pflege der Typen (einmalig) | verwaltung | `dokumentTypenStandardVersion` / `…DublettenVersion` | (b) Die Versions-Zeile ist der Wächter | Benannte Kollision |
+| Wiederherstellen aus einem Papierkorb („bereits wiederhergestellt“) | verwaltung | Papierkorb-Eintrag | (b) Der Papierkorb-Eintrag wird mit `alt` entfernt | Benannte Kollision |
+| Austritt und Wiedereintritt, Bearbeiten derselben Fiche | stammdaten | `mitarbeiter[<id>]` + `austritte[<id>]` | (b) Die Fiche-Zeile ist der Wächter | Bank (b) je Domäne |
+| Fiche-Kennung beim Anlegen schon vergeben | stammdaten | `mitarbeiterAnlegen` | (b) Geburt mit `alt` = null | Benannte Kollision |
+| Doppelte Anlage über `clientRequestId` (Schulung, Kosten, PSA, Dokument) | verwaltung | Idempotenz | Kein Write-Skew: Der Schlüssel stammt aus EINEM Browser, und die Basis enthält die erste Anlage | Keine eigene Bank |
+| Personalnummer und E-Mail eindeutig | stammdaten | Keine Regel im Code (grep) | Nicht neu eingeführt. Es gibt nichts zu schützen, das je-Zeile-Schreiben schwächt nichts | Keine Bank |
+| Qualis, Personalakte, Dispo-Profile | — | Keine Regel über mehrere Einträge gefunden | — | — |
+
+Zu den Server-Regeln (c):
+- Sie greifen nur bei `schreib_zeile.<d>` = `ein`. Bei AUS bleibt das Verhalten unverändert; die Bank „Schalter AUS“ prüft das.
+- Sie lehnen nur ab, was eine Schreibung NEU verletzt. Altlasten (Prod: 3 Dokumente ohne Typ) blockieren nichts.
+- Weil alle Schreiber die Zeile `app_state` sperren, sieht die Prüfung immer den letzten Stand.
+
+Der Rollback der Regeln steht im Kopf von `20261031500200`.
+
 ## Bekannte Grenzen
 
 - **KERN 066f9191b:** Fehlt die RPC `kv_zeilen_setzen` (Migration nicht eingespielt), fällt der Client nicht auf den heutigen Weg zurück. Die Geste scheitert dann mit einem Fehler (Fehler 8 laut Review U1). Deshalb den Schalter erst einschalten, wenn der korrigierte KERN eingespielt ist.

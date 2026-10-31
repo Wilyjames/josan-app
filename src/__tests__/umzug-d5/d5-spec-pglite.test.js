@@ -9,9 +9,9 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { G } from "../w4/_pglite-rest.js";
 import { datenbank, roh, als, A, M } from "./_buehne.js";
 import { WERTE } from "./_werte.js";
-import { D5_SPEC, D5_SCHLUESSEL, d5Spec } from "../../lib/umzug/d5Zeilen.js";
+import { D5_SPEC, D5_SCHLUESSEL, D5_BLOB, d5Spec } from "../../lib/umzug/d5Zeilen.js";
 
-const MIG = ["20261031500000_umzug_d5_stammdaten_zeilen.sql", "20261031500100_umzug_d5_domaenen_anmelden.sql"];
+const MIG = ["20261031500000_umzug_d5_stammdaten_zeilen.sql", "20261031500100_umzug_d5_domaenen_anmelden.sql", "20261031500200_umzug_d5_regeln.sql"];
 const RECHTE = `select md5(coalesce((select string_agg(r::text, '|' order by r::text) from public.role_permissions r), '')
   || coalesce((select string_agg(schemaname || tablename || policyname || cmd || coalesce(qual, '') || coalesce(with_check, ''), '|' order by 1)
                from pg_policies), '')
@@ -66,7 +66,10 @@ describe("D5 · domänenspezifisches SQL", () => {
     for (const key of D5_SCHLUESSEL) {
       const t = d5Spec(key).teile;
       if (t[0].pfad === null) continue;
-      for (const f of Object.keys(WERTE[key])) expect(t.map((x) => x.pfad), key + "." + f).toContain(f);
+      for (const f of Object.keys(WERTE[key])) {
+        if ((D5_BLOB[key] || []).includes(f)) expect(t.map((x) => x.pfad), key + "." + f + " bleibt BLOB").not.toContain(f);
+        else expect(t.map((x) => x.pfad), key + "." + f).toContain(f);
+      }
     }
   });
 

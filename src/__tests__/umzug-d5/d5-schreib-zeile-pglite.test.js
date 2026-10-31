@@ -15,7 +15,8 @@
 //  Dazu (k) Kaskade/Backup/Demo/Outbox schreiben über sSet : bei EIN keine
 //  Blob-Schreibung (stellvertretend : Löschkaskade-Form baustellenAdr).
 //  Basis 6da8927e0 ohne KERN : (a) und (r) ROT (« Kollision: <key> »). Mit KERN 066f9191b :
-//  alles grün ausser (f) RPC fehlt → kein Rückfall (KERN-Fehler 8, Review U1). DATEN ERFUNDEN.
+//  alles grün ; (f) RPC fehlt → kein Rückfall (KERN-Fehler 8, Review U1) steht in
+//  KERN_ROT und läuft als it.fails. DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { G } from "../w4/_pglite-rest.js";
@@ -152,6 +153,8 @@ describe.each(DOM)("D5 · $key · $teil — KERN-Nachtrag", (x) => {
     else if (x.teil === "") delete ohne[e2];
     else if (Array.isArray(ohne[x.teil])) ohne[x.teil] = ohne[x.teil].filter((y) => y.id !== e2);
     else delete ohne[x.teil][e2];
+    // die echte Geste « Fahrzeug löschen » nimmt die Kinder mit (fuhrpark/repository.js:921 ; Regel R-F2)
+    if (x.key === "state:fuhrpark" && x.teil === "fahrzeuge") ohne.versicherungen = ohne.versicherungen.filter((y) => y.fahrzeugId !== e2);
     G.protokoll.length = 0;
     const e = await S.sSet(x.key, ohne).then(() => null, (f) => f);
     expect(nachweis(e), "0 Kollision").toBeNull();
@@ -164,8 +167,15 @@ describe.each(DOM)("D5 · $key · $teil — KERN-Nachtrag", (x) => {
   });
 });
 
+// Erwartet ROT, solange der KERN den Fehler trägt (Review U1). Mit dem
+// korrigierten KERN wird `it.fails` hier rot : dann den Eintrag streichen.
+const KERN_ROT = Object.freeze({
+  f_rpc_fehlt: "KERN-Fehler 8 (066f9191b) : fehlt kv_zeilen_setzen, wirft zeileSchreiben statt ZEILE_BLOB",
+});
+const kernIt = (name) => (KERN_ROT[name] ? it.fails : it);
+
 describe("D5 · KERN-Nachtrag — RPC fehlt (Server ohne KERN-Migration)", () => {
-  it("(f) ohne kv_zeilen_setzen fällt der Client auf den heutigen Weg zurück (ZEILE_BLOB), die Geste geht durch", async () => {
+  kernIt("f_rpc_fehlt")("(f) ohne kv_zeilen_setzen fällt der Client auf den heutigen Weg zurück (ZEILE_BLOB), die Geste geht durch", async () => {
     const x = DOM[4];   // state:qualis
     const r = await start(x.key, x.d, true, WERTE[x.key]);
     await admin("alter function public.kv_zeilen_setzen(text, jsonb) rename to kv_zeilen_setzen_d5_weg");

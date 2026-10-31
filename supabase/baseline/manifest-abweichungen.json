@@ -2786,6 +2786,13 @@
       "funktion:d5_schreib_zeile_spec(p_key text)",
       "koerper:d5_schreib_zeile_gleich(p_key text, p_teil text, p_id text, p_neu text)",
       "koerper:d5_schreib_zeile_spec(p_key text)"
+    ],
+    "20261031500200": [
+      "funktion:d5_regeln_pruefen(p_key text, p_alt jsonb, p_neu jsonb)",
+      "funktion:d5_regeln_trg()",
+      "koerper:d5_regeln_pruefen(p_key text, p_alt jsonb, p_neu jsonb)",
+      "koerper:d5_regeln_trg()",
+      "trigger:app_state.trg_41_d5_regeln"
     ]
   }
 }
