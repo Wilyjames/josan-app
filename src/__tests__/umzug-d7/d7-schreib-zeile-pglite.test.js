@@ -24,6 +24,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import process from "node:process";
 import { G } from "../w4/_pglite-rest.js";
@@ -34,6 +35,9 @@ import { eintragAenderungenNachSpec } from "../../lib/kvEintraege.js";
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
 const MIG = "20261031520000_umzug_d7_zeilen_anmelden.sql";
+// 20261031520000 ist mit r363.6 (ext/train-r363.6 @ 9c0bf61d7) ausgeliefert und kann eingespielt sein :
+// eine eingespielte Migration wird nie geändert (R42 A1). Abdruck der ausgelieferten Fassung :
+const MIG_R3636_SHA256 = "968a802b826a033fc8e5a03e723dc5840bf600b3c3fd4e85a088639bdf0a0eed";
 const T = "2026-10-30T08:00:00.000Z";
 const kl = (i, extra = {}) => ({ id: "c" + i, nummer: String(i), monat: "2026-10", name: "Person " + i, grund: "Grund " + i,
   status: "Klärung erforderlich", ...extra });
@@ -240,6 +244,11 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
       expect(f).toMatch(/fremde Domäne fremd_breit/);
     } finally { await admin("delete from public.kv_zeilen_domaenen where domaene = 'fremd_breit'", []); }
     await admin(sql);   // ohne die fremde Zeile : wieder grün
+  });
+
+  it("20261031520000 ist ausgeliefert (r363.6) : byte-gleich zu dieser Fassung, nie geändert (R42 A1)", () => {
+    const roh = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG));
+    expect(createHash("sha256").update(roh).digest("hex"), MIG + " gegenüber r363.6 geändert").toBe(MIG_R3636_SHA256);
   });
 
   it("Rechte : 20261031520000 ändert role_permissions, Policies, Grants, Matrizen nicht", async () => {
