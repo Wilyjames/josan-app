@@ -180,13 +180,35 @@ describe("8 · le panneau n°104 — quand l'absence est-elle payée, par Vertra
     expect(n.lohnkosten.grundlohn.summe, "l'argent ne suit pas").toBe(0);
   });
 
-  it("8.4 · le verrou dur tient : AZK Auf/Ab ne se paient JAMAIS, réglage ou pas", () => {
-    const sdBoese = normSd({
+  // 31.10.2026 · B-13 (K1E-17) — UMGESTELLT UND UMBENANNT. Dieser Test hieß
+  // « le verrou dur tient : AZK Auf/Ab ne se paient JAMAIS, réglage ou pas ».
+  // Das war KEINE Inhaber-Regel : n°282 ist eine Defekt-Nummer (der
+  // Rückbau des Regimes « ÜZ ausbezahlt », 20.08), kein Wort des Inhabers.
+  // Der Inhaber hat am 31.10.2026 entschieden (K1-ENTSCHEIDE-2026-10-31.md,
+  // K1E-17) : « l azk ab/aufbau c est par rapport au grundlohn..c est payer
+  // mais laisse tout ces parametre au lohnmanager ». Ob AZK Auf/Ab bezahlt
+  // werden, entscheiden also die Einstellungen des Lohn-Managers
+  // (`sd.azkAuszahlung` : Abbau bezahlt, Aufbau ausgezahlt, gilt ab) — nie die
+  // Absenz-Grille n°104, und vor dem Stichtag nie.
+  it("8.4 · AZK Auf/Ab folgen den Einstellungen des Lohn-Managers (B-13), nicht der Absenz-Grille", () => {
+    const sdGrille = normSd({
       mitarbeiter: [{ id: "m1", name: "Lili", vertrag: "vollzeit_168" }],
       loehne: { m1: { std: 15 } },
       absenzRegeln: { vollzeit_168: { azk_auf: true, azk_ab: true } } });
-    const n = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdBoese, einsaetze: [] });
-    expect(n.lohnkosten.gesamt).toBe(0);
+    // vor dem Stichtag (Standard 01.11.2026) : die Grille bezahlt nichts, kein AZK-Geld
+    const aug = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdGrille, einsaetze: [] });
+    expect(aug.lohnkosten.gesamt).toBe(0);
+    expect(aug.lohnkosten.azkAuszahlung).toBeUndefined();
+    // ab dem Stichtag : 8 h Krank (bezahlt) gegen 168 h Soll → 160 h Abbau ; bezahlt wird
+    // er nach der Einstellung « AZK-Abbau wird bezahlt » (Standard EIN), zum Grundlohn 15 €.
+    const kat = [{ datum: "2026-11-03", kuerzel: "Krank", stunden: 8 }];
+    const ein = nachweisMonat({ monat: "2026-11", name: "Lili", sd: sdGrille, einsaetze: [], kategorien: kat });
+    expect(ein.azk.abbau).toBe(160);
+    expect(ein.lohnkosten.azkAuszahlung.abbauEuro, "160 h × 15 €").toBe(2400);
+    expect(ein.lohnkosten.gesamt, "8 h Krank × 15 € + 2400 €").toBe(2520);
+    const aus = nachweisMonat({ monat: "2026-11", name: "Lili", sd: { ...sdGrille, azkAuszahlung: { abbauBezahlt: false } }, einsaetze: [], kategorien: kat });
+    expect(aus.lohnkosten.azkAuszahlung, "ausgeschaltet : die Grille allein bezahlt AZK nie").toBeUndefined();
+    expect(aus.lohnkosten.gesamt).toBe(120);
   });
 });
 
