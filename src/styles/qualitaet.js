@@ -113,4 +113,57 @@ export const QUALITAET_CSS = `
  .kf-lt-akt>label.fns>.datum-feld{min-width:12.5rem}
  .kf-lt-akt:has(>label.fns){align-items:flex-end;margin-bottom:var(--sp-3)}
 }
+
+/* ============================================================
+   r363.6 · K1-CSS-AUDIT-2 — DIE OFFENEN MÄNGEL O1–O6 UND DIE BEFUNDE 7/8
+   DES KOORDINATORS (Inhaber 31.10. : « Le CSS est défaillant »).
+   Jede Regel ist auf ihren Schirm begrenzt ; keine wirkt auf andere.
+   Bank : scripts/r363/css-qualitaet-bank.mjs (②d, ⑨–⑭).
+   ============================================================ */
+/* Q10 · DAS MONATSFELD (O5) : components/MonatFeld.jsx deckt das native
+   input[type=month] mit der deutschen Anzeige zu, wie DatumFeld das Datum.
+   Dieselben Regeln wie .datum-feld input[type=date] (styles.js), für month. */
+.monat-feld{min-width:min(100%,calc(13ch + 52px))}
+.monat-feld input[type=month]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;
+ font-variant-numeric:tabular-nums;border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;
+ appearance:none;-webkit-appearance:none}
+.monat-feld.inp input[type=month]{position:absolute;inset:0;width:100%;height:100%;min-height:44px;
+ min-width:0;padding:0;padding-inline:inherit;border-radius:inherit;box-sizing:border-box}
+.monat-feld input[type=month]:focus{color:inherit;background:${C.card}}
+.monat-feld input[type=month]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
+.monat-feld.aus input[type=month]{cursor:not-allowed}
+[data-theme=dark] .monat-feld input[type=month]:focus{background:#1B222D}
+
+/* Q11 · KPI-KACHELN (O2).
+   LN : vier Kacheln « Zahl und Wort » standen am Telefon untereinander (die
+   Regel ≤ 420 px setzt jede .kpis auf eine Spalte, ausgenommen der
+   Datencenter, clause 311). Dieselbe Ausnahme für die LN-Übersicht, ohne
+   die gemeinsame Regel zu ändern : als Flex-Reihe zu zweit.
+   Prüfassistent : die Kachel « Stunden » trägt Hinweise (⏳, ✋) und streckte
+   ihre Nachbarinnen (641,53 € mit 79–153 px leerer Fläche). Sie steht jetzt
+   in eigener voller Zeile nach den kurzen Kacheln. */
+@media(max-width:420px){
+ .ln-mgmt>.kpis{display:flex;flex-wrap:wrap}
+ .ln-mgmt>.kpis>.kpi{flex:1 1 calc(50% - var(--sp-2));min-width:0}
+}
+.lohn-pruef .kf-zahlen>.kf-zahl:has(>small){order:1;flex-basis:100%}
+
+/* Q12 · MATERIAL › TEAM-MITTEILUNG (O1) : am Büro nahm die Tagesauswahl
+   (.jw) die ganze Reihe (976 px) und ließ dem Textfeld 26 px. Die Auswahl
+   nimmt ihren Inhalt, das Textfeld den Rest. */
+.mat-msg>.jw{flex:0 0 auto}
+.mat-msg>input.inp{flex:1 1 12rem;min-width:0}
+
+/* Q13 · KÄSTCHEN IM LOHN-BEREICH IN HAUSFARBE (Befund 8) : neben den
+   goldenen Kästchen (Absenzen, Urlaubsentgelt) standen « Nur bestätigte
+   Stunden zählen », « Ausgetretene zeigen », « auch freigegebene … zeigen »
+   und andere im Systemblau. Nur unter [data-anker=lohnauto]. */
+[data-anker=lohnauto] :is(input[type=checkbox],input[type=radio]){accent-color:${C.prim}}
+
+/* Q14 · BAUSTELLEN-ADRESSEN ALS KARTEN (O4) : die gemeinsame Grammatik
+   .tbl-karten + data-lbl (styles.js) ; hier nur der Abstand der Felder. */
+@media(max-width:620px){
+ [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten td[data-lbl]{display:block}
+ [data-anker="baustellen-adressen.panel"] .tbl.tbl-karten td[data-lbl]:before{display:block;margin-bottom:var(--sp-1)}
+}
 `;

@@ -12,7 +12,7 @@ import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CO
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
-import { C, css, FONT_STACK } from "../styles.js";
+import { C, css, FONT_STACK } from "../styles.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
 import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben } from "../lib/ui-schrift.js";
 // 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
 // La logique vit hors de l ecran (`lib/menue.js`) : App.jsx n appelle que des
@@ -15357,7 +15357,7 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
   const[md,setMd]=useState(days[0]??0);
   const[txt,setTxt]=useState("");
   useEffect(()=>{if(days.length&&!days.includes(+md))setMd(days[0]);},[days.join("|")]);
-  const team=[...new Set(E.filter(x=>x.tag===+md).map(x=>x.name))];
+  const team=[...new Set(E.filter(x=>x.tag===+md).map(x=>x.name))]; const [teamFeld,teamPh,teamTitel]=usePasstPlatzhalter(`An das Team des Tages (${team.length} MA${team.length?": "+team.map(n=>n.split(" ")[0]).join(", "):""}) …`,`An das Team (${team.length} MA) …`);/* r363.6 (O1) : im schmalen Feld die Kurzform, die Namen im title */
   const send=()=>{const t=clean(txt);if(!t)return;
     if(!team.length)return toast(tt("An diesem Tag war niemand auf der Baustelle"),"warn");
     const dd=dayDate(week.monday,+md);
@@ -15380,7 +15380,7 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
   return(<div className="mat-msg no-print">
     <JosanWahl className="inp tsel" value={md} onChange={e=>setMd(+e.target.value)}>
       {days.map(d=>{const dd=dayDate(week.monday,d);return<option key={d} value={d}>{tt(DAYS_S[d])}{dd?" "+dateLabel(dd):""}</option>;})}</JosanWahl>
-    <input className="inp" placeholder={`An das Team des Tages (${team.length} MA${team.length?": "+team.map(n=>n.split(" ")[0]).join(", "):""}) …`}
+    <input className="inp" placeholder={teamPh} ref={teamFeld} title={teamTitel}
       value={txt} onChange={e=>setTxt(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()}/>
     <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
   </div>);
@@ -18264,7 +18264,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const sd=data.stammdaten;
   // 09.10.2026 : « dans la liste des Mitarbeiter on doit pouvoir faire la
   // recherche ». Le nom vit dans un champ de saisie, que Strg+F ne lit pas.
-  const [maSuche,setMaSuche]=useState("");
+  const [maSuche,setMaSuche]=useState(""); const [maSucheFeld,maSuchePh,maSucheTitel]=usePasstPlatzhalter(tt("Mitarbeiter suchen (Name, E-Mail, Telefon) …"),tt("Mitarbeiter suchen …"));/* r363.6 (O1) */
   // ============================================================
   //  01.10.2026 · W7 (Wortlaut 259) — LA ZUORDNUNG DE LA VERWALTUNG, LUE ICI
   //  PARCE QUE LA LISTE DES FONCTIONS EN A BESOIN.
@@ -19299,7 +19299,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       {(()=>{const n=(sd.mitarbeiter||[]).filter(m=>maPasst(m,maSuche)).length;const alle=(sd.mitarbeiter||[]).length;
         return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
           <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
-            placeholder={tt("Mitarbeiter suchen (Name, E-Mail, Telefon) …")} aria-label={tt("Mitarbeiter suchen")}
+            placeholder={maSuchePh} ref={maSucheFeld} title={maSucheTitel} aria-label={tt("Mitarbeiter suchen")}
             style={{flex:"1 1 auto"}}/><button type="button" className="btn-addp" style={{width:"auto",marginTop:0}} onClick={add}>{tt("+ Mitarbeiter")}</button>{/* 25.10 (Wilfrid) : le MEME geste qu en bas de la liste. Avec 87 fiches en cartes sur un telephone, le bouton du bas est a des ecrans de distance — un geste qu on ne peut pas atteindre est un geste qui « ne marche pas ». Pose ICI, juste apres le champ de recherche : sa ligne ne porte AUCUNE garde, et le banc S21 ⑨ lit exactement cela. */}
           {maSuche.trim()?<span className="muted" style={{fontSize:13}}>{n} / {alle}</span>:null}
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}

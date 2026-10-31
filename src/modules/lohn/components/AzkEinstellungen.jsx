@@ -13,7 +13,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -101,7 +101,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
               </JosanWahl>
             </label>
             <label className="fns">{tt("gültig ab")}{" "}
-              <input className="inp" type="month" value={ab} aria-label={tt("gültig ab")} onChange={(e) => setAb(e.target.value)} />
+              <MonatFeld className="inp" value={ab} aria-label={tt("gültig ab")} onChange={(e) => setAb(e.target.value)} />
             </label>
           </div>
 

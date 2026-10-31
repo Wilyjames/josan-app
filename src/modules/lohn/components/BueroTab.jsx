@@ -8,7 +8,7 @@
 //  Accessible : Lohn, GF, Admin — et Einsatzleitung en LECTURE (Bloc 15).
 // ============================================================
 import { Fragment, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -550,7 +550,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
             /* Le refus se LIT, il ne se devine pas — même phrase, déjà traduite,
                que les quatre exports du Lohn-Monat (LohnBereich.jsx). */
             : <span className="hint no-print">{tt("Export nur für die Lohnbuchhaltung")}</span>}
-          <input className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} />
+          <MonatFeld className="inp no-print" type="month" value={monat} onChange={(e) => setMonat(e.target.value)} aria-label={tt("Monat")} />
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.")}</div><BueroHinweis sd={sd} eintraege={liste} drole={drole} mutiere={mutiereStammdaten} toast={toast} />

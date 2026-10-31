@@ -26,7 +26,7 @@
 //  QUAND ELLE NE REND RIEN. Sur l'écran du Kompass, et quand il n'y a rien
 //  nulle part : `null`. Le silence est une phrase du concept.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { tt } from "../../../i18n.js";
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
@@ -110,7 +110,7 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
  * @param {Function} [p.onDossier] (satz) => void — ouvre la page du dossier (lot F) ; sans porte, pas de bouton
  */
 export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null }) {
-  const [offen, setOffen] = useState(null);
+  const [offen, setOffen] = useState(null); const listeRef = useKeinAnschnitt(); // r363.6 : die Kante des Rollkastens schneidet keinen Knopf (O3)
   const b = beifahrer || null;
   if (!b) return null;
 
@@ -132,7 +132,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
         {b.weitere > 0 ? <span className="sm-chip" data-anker="josan-band-weitere" title={tt("Weitere Punkte auf diesem Bildschirm")}>+{b.weitere}</span> : null}
       </div>
       {b.saetze.length
-        ? <ul className="jd-liste">
+        ? <ul className="jd-liste" ref={listeRef}>
           {b.saetze.map((s) => (
             <Satz key={s.id} s={s} offen={offen === s.id} onWarum={setOffen}
               onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />

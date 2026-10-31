@@ -34,7 +34,7 @@
 //  native (clause 459) ; aucun hook dans le composant : tout l'état vit
 //  dans `nav`, ce qui le rend jouable au banc sans DOM.
 // ============================================================
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { usePasstPlatzhalter } from "../../lib/feldPassung.js";
 import { kwLabel, kwVon, kwVerschieben, zahlDe, zaehlerText, einheitFuer, optionenNorm } from "./modulNavigation.js";
 
 const ZEILE = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", margin: "var(--sp-2) 0 0" };
@@ -102,6 +102,7 @@ function KwSchalter({ nav, onKw }) {
  */
 export default function ModulNavigation({ nav, suche = true, filter = [], gruppen = [], kw = false, onKw,
   zaehler, leer, kinder = null }) {
+  const [suchFeld, suchPh, suchTitel] = usePasstPlatzhalter(typeof suche === "string" ? suche : tt("Suchen …"), tt("Suchen …")); // r363.6 (O1) : am Telefon die Kurzform, der lange Text im title
   if (!nav) return null;
   const id = `modnav-${nav.modulId || "modul"}-filter`;
   const hatFacetten = (filter && filter.length > 0) || (gruppen && gruppen.length > 0);
@@ -120,7 +121,7 @@ export default function ModulNavigation({ nav, suche = true, filter = [], gruppe
       {suche !== false && (
         <div className="fsearch-bar" role="search">
           <span className="fsearch-ic" aria-hidden="true">🔍</span>
-          <input type="search" value={nav.suche || ""} placeholder={platzhalter} aria-label={platzhalter}
+          <input type="search" value={nav.suche || ""} placeholder={suchPh} aria-label={platzhalter} ref={suchFeld} title={suchTitel}
             onChange={(e) => nav.setSuche(e.target.value)} />
           {nav.schmal && hatFacetten && (
             <button type="button" className={"fsearch-fbtn" + (nav.sheetOffen || n ? " on" : "")}

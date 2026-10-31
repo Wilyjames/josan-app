@@ -66,7 +66,7 @@
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
 import { clean } from "../../../lib/format.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
 import { dateLabel, revDate } from "../../../lib/dates.js";
@@ -185,7 +185,7 @@ export default function LnPostfach({
     SICHTEN.includes(sichtAnfang) ? sichtAnfang : SICHT_ZUTUN);
   const [achse, setAchse] = useState(
     ACHSEN.includes(achseAnfang) ? achseAnfang : ACHSE_WOCHE);
-  const [suche, setSuche] = useState("");
+  const [suche, setSuche] = useState(""); const [suchFeld, suchPh, suchTitel] = usePasstPlatzhalter(tt("Baustelle, A-Nr., Kunde oder LN-Nummer"), tt("Suchen …")); // r363.6 (O1)
   const [fModell, setFModell] = useState("");
   const [fTraeger, setFTraeger] = useState("");
   const [fKontrolle, setFKontrolle] = useState("");
@@ -871,7 +871,7 @@ export default function LnPostfach({
 
       {sicht !== SICHT_EINGANG && (<div className="lnp-filter" data-anker="ln-postfach.filter">
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
-          placeholder={tt("Baustelle, A-Nr., Kunde oder LN-Nummer")}
+          placeholder={suchPh} ref={suchFeld} title={suchTitel}
           aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />
         <JosanWahl className="inp" value={fModell} aria-label={tt("Vorlage")}
           data-anker="ln-postfach.filter-modell" onChange={(e) => setFModell(e.target.value)}>

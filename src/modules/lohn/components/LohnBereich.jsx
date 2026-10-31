@@ -37,7 +37,7 @@ import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFue
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // Wortlaut 249 : le champ qui attend la fin du nombre au lieu de sauvegarder
 // (et de toaster) à chaque touche, et la porte pure qu'il appelle au commit.
-import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
 import { sGet } from "../../../lib/storage.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
@@ -359,7 +359,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // TOUJOURS, même vide : on doit pouvoir y lire le zéro, qui est la réponse
   // juste. `monateVerfuegbar` reste PURE (ses bancs ne dépendent d'aucune
   // horloge) ; c'est ici que l'horloge entre, à un seul endroit.
-  const monateMitDaten = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]);
+  const monateMitDaten = useMemo(() => monateVerfuegbar(einsaetze), [einsaetze]); const personenRef = useKeinAnschnitt(); // r363.6 (O6) : die Kante der Personenliste schneidet keinen Knopf
   const monatJetzt = monthKey(new Date());
   const monateMitJetzt = useMemo(
     () => (monateMitDaten.includes(monatJetzt) ? monateMitDaten : [...monateMitDaten, monatJetzt].sort()),
@@ -1212,7 +1212,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                renommé : `.tbl`, `.tbl-wrap`, `tr.lm-row`, `tr.st-sum` restent en
                place — les sondes lisent le même DOM, et le téléphone lit enfin
                les montants entiers au lieu de les faire défiler colonne à colonne. */
-            <div className="tbl-wrap ts-karten">
+            <div className="tbl-wrap ts-karten" ref={personenRef}>
               <table className="tbl tbl-karten lohn-tbl">
                 <thead><tr>
                   <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th>

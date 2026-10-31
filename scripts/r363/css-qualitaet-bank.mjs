@@ -105,7 +105,6 @@ export const SCHIRME = [
   // r363.6 · K1-CSS-AUDIT-2 : die Schirme der offenen Mängel
   ["lohn-monat", "lohnauto", ["Lohn-Monat"]],
   ["lohn-klaerung", "lohnauto", ["Klärung"]],
-  ["assistent", "assistent", []],
 ];
 const GROESSEN = [[1440, 900, "1440"], [390, 844, "390"]];
 
