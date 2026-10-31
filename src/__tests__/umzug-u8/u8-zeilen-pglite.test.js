@@ -153,14 +153,14 @@ for (const d of U8_ANGEMELDET.filter((x) => !wartet(x))) {
       expect((await zeilenParitaet(d.domaene)).gut).toBe(true);
     });
 
-    // ROT mit KERN 066f9191b (NACHTRAG U1 Fehler 7) : Entfernen über die Tür — die KV-Kopie stimmt und kein
-    // Blob geht, aber kv_zeilen behält die entfernte Zeile mit daten = JSON-null (kv_zeilen_buchen : z -> 'daten'),
-    // die Parität zählt sie ; dokumentregister_zeiger : Listen-Wache « schrumpfen_verboten » (entfernenNehmen vor der Tür).
+    // Mit KERN v2c (c52db4b7b) grün : Entfernen über die Tür (Fehler 7 behoben, p_entfernen für die Listen-Wache).
     it("(c) Kaskaden-Geste (Entfernen von 1 + Ändern von 2) bei EIN : durch die Tür, kein Blob", async () => {
       await neu(d, true);
       G.protokoll.length = 0;
       const ziel = wert(d, { weg: [1], 2: { notiz: "kaskade" } });
-      const e = await S.sSet(KEY, ziel, { entfernen: [] }).then(() => null, (x) => x);
+      const h = hauptTeil(d), samm = h.pfad === null ? wert(d) : wert(d)[h.pfad];
+      const weg = h.form === "objekt" ? "k1" : samm[0].id;   // angekündigt wie die Kaskade (Listen-Wache 3.5.4)
+      const e = await S.sSet(KEY, ziel, { entfernen: [weg], grund: "U8-Bank Kaskade" }).then(() => null, (x) => x);
       expect(nachweis(e)).toBeNull();
       expect(ganz(KEY), "keine Blob-Schreibung").toEqual([]);
       expect((await zeile(KEY)).wert).toEqual(ziel);
@@ -183,19 +183,19 @@ for (const d of U8_ANGEMELDET.filter((x) => !wartet(x))) {
 }
 
 describe("U8 · (h) Tür fehlt am Server (RPC nicht da) : bei EIN fällt jede Domäne auf den heutigen Weg zurück", () => {
-  // ROT mit KERN 066f9191b (NACHTRAG U1 Fehler 8) : schreibZeile.js wirft statt ZEILE_BLOB.
+  // Mit KERN v2c grün : tuerFehlt → ZEILE_BLOB (Fehler 8 behoben).
   it("alle angemeldeten Domänen : kein Fehler, der ganze Wert wie heute, nichts verloren", async () => {
     const fehler = [];
     for (const d of U8_ANGEMELDET.filter((x) => !wartet(x))) {
       await neu(d, true);
-      await admin("alter function public.kv_zeilen_setzen(text, jsonb) rename to kv_zeilen_setzen_u8_weg");
+      await admin("alter function public.kv_zeilen_setzen(text, jsonb, jsonb) rename to kv_zeilen_setzen_u8_weg");
       try {
         G.protokoll.length = 0;
         const e = await S.sSet(d.key, wert(d, { 1: { notiz: "ohne-tuer" } })).then(() => null, (x) => x);
         if (e) fehler.push(d.domaene + ": " + nachweis(e));
         else if (JSON.stringify((await zeile(d.key)).wert) !== JSON.stringify(wert(d, { 1: { notiz: "ohne-tuer" } }))) fehler.push(d.domaene + ": Wert");
       } finally {
-        await admin("alter function public.kv_zeilen_setzen_u8_weg(text, jsonb) rename to kv_zeilen_setzen");
+        await admin("alter function public.kv_zeilen_setzen_u8_weg(text, jsonb, jsonb) rename to kv_zeilen_setzen");
       }
     }
     expect(fehler).toEqual([]);
@@ -254,7 +254,7 @@ describe("U8 · (e) Geschäftsauslöser feuern nicht doppelt : weder Blob noch T
 
 describe("U8 · (f) Anmeldung : Server (kv_zeilen_domaenen) = Client (u8Domaenen.js)", () => {
   it("genau die angemeldeten Domänen von U8, gleiche Spezifikation, Muster trifft nur den eigenen Schlüssel", async () => {
-    const z = await admin("select domaene, muster, spec from public.kv_zeilen_domaenen where los = 'U8' order by domaene", []);
+    const z = await admin("select domaene, muster, spec from public.kv_zeilen_domaenen where los = 'D8' order by domaene", []);
     expect(z.map((x) => x.domaene)).toEqual(U8_ANGEMELDET.map((d) => d.domaene).sort());
     for (const d of U8_ANGEMELDET) {
       const r = z.find((x) => x.domaene === d.domaene);
@@ -266,7 +266,7 @@ describe("U8 · (f) Anmeldung : Server (kv_zeilen_domaenen) = Client (u8Domaenen
     }
   });
   it("die Migrationen ändern keine Rechte", () => {
-    for (const f of ["20261031530000_umzug_u8_kv_zeilen_domaenen.sql", "20261031530100_umzug_u8_write_skew.sql"]) {
+    for (const f of ["20261031530000_umzug_u8_kv_zeilen_domaenen.sql"]) {
       const mig = fs.readFileSync("supabase/migrations/" + f, "utf8").replace(/--.*$/gm, "");
       expect(mig, f).not.toMatch(/role_permissions|policy|grant|revoke|row level|create function|create or replace/i);
     }

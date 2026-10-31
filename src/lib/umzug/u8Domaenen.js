@@ -27,7 +27,7 @@
 //  state:akten gehört zu U2, state:material zu U4 : nicht hier.
 // ============================================================
 import { zeileSchreiben, zeileSchreibenAn, ZEILEN_DOMAENEN } from "../schreibZeile.js";
-import { zeilenTuerSetzen } from "../storage.js";
+import { zeilenTuerSetzen, ZEILE_BLOB } from "../storage.js";
 
 const L = (teil, pfad, extra = {}) => ({ teil, pfad, form: "liste", ...extra });
 const O = (teil, pfad) => ({ teil, pfad, form: "objekt" });
@@ -92,7 +92,7 @@ export const U8_DOMAENEN = Object.freeze([
     { waechter: { "": beide((g) => [...B("quelle", g.quelleVorschlagId), ...B("tag-bs", g.datum, g.baustelle),
       ...[g.fahrer, ...(g.mitfahrer || [])].flatMap((p) => B("tag-ma", g.datum, p && (p.maId || p.name)))]) } }),
   D("fahrgemeinschaft_vorschlaege", "state:fahrgemeinschaft_vorschlaege", [L("vorschlaege", "vorschlaege"), W("stand"), O("staende", "staende")],
-    ["src/modules/fahrgemeinschaft/repository.js"], "Stand je Tag × Baustelle (staende, Migration 20261031530100) ; `stand` wird nicht mehr geschrieben, vorschlaegeStand() leitet ihn ab"),
+    ["src/modules/fahrgemeinschaft/repository.js"], "Stand je Tag × Baustelle (staende, Migration 20261031530000) ; `stand` wird nicht mehr geschrieben, vorschlaegeStand() leitet ihn ab"),
   D("fahrgemeinschaft_probleme", "state:fahrgemeinschaft_probleme", [L("", "probleme")], ["src/modules/fahrgemeinschaft/repository.js"], "",
     { waechter: { "": beide((pr) => B("fg", pr.fgId)) } }),
   D("fahrgemeinschaft_papierkorb", "state:fahrgemeinschaft_papierkorb", [L("", null)], ["src/modules/fahrgemeinschaft/repository.js"]),
@@ -175,7 +175,8 @@ export const alsTeilGelesen = (key) => {
 };
 
 const GESEHEN = new Map();
-/** Anmeldung wie zeilenDomaeneAnmelden des KERN, mit der Wache des Eigen-Wegs und den Wächter-Zeilen. */
+/** Anmeldung wie zeilenDomaeneAnmelden des KERN (v2c), mit den Wächter-Zeilen. Die Wache des Eigen-Wegs
+ *  steht seit KERN v2c ZENTRAL in storage.js (zeileEigen) ; sie bleibt hier zusätzlich (Koordinator R13 A1). */
 export function u8Anmelden() {
   for (const d of U8_ANGEMELDET) {
     const re = reFuer(d.key), teile = u8Teile(d), spec = { domaene: d.domaene, teile };
@@ -184,16 +185,25 @@ export function u8Anmelden() {
       domaene: d.domaene,
       passt: (key) => !String(key || "").startsWith("demo:") && re.test(String(key || "")) && !alsTeilGelesen(key),
       an: () => zeileSchreibenAn(d.domaene),
-      schreiben: async (key, wert, basis) => {
-        if (!d.waechter || basis === undefined) return zeileSchreiben(key, wert, basis, spec);
+      schreiben: async (key, wert, basis, ent) => {
+        if (!d.waechter || basis === undefined) return zeileSchreiben(key, wert, basis, spec, ent);
         // Was dieser Browser zuletzt geschrieben hat, kennt storage.js ohne die Wächter (ZEILE_STAND = der Wert
         // der Geste) : sie kommen aus GESEHEN, solange die Basis genau dieser Wert ist ; sonst aus der Basis.
         const m = GESEHEN.get(key);
         const g = m && JSON.stringify(basis) === m.text ? m.waechter : null;
         const x = mitWaechter(d, basis, wert, g);
-        const r = await zeileSchreiben(key, x.wert, x.basis, spec);
+        const r = await zeileSchreiben(key, x.wert, x.basis, spec, ent);
         if (r && r.ok) GESEHEN.set(key, { text: JSON.stringify(wert), waechter: x.wert.waechter });
         return r;
+      },
+      // KERN v2 (D5 e) : die wartende Schreibung geht als Zeilen nach, von der Basis vor der Unterbrechung
+      // (mit Wächter-Zeilen wie die Geste) ; ohne Basis der heutige Rejeu.
+      nachsenden: (key, json, eintrag) => {
+        if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
+        let wert, basis;
+        try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
+        const x = mitWaechter(d, basis, wert, null);
+        return zeileSchreiben(key, x.wert, x.basis, spec, null);
       },
     });
   }

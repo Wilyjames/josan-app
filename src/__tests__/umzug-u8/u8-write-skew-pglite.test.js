@@ -11,7 +11,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { G } from "../w4/_pglite-rest.js";
-import { buehne, abbau, zeile, nachweis, admin, A, B } from "./_zwei-geraete.js";
+import { buehne, abbau, zeile, nachweis, admin, alsB, A, B } from "./_zwei-geraete.js";
 import { eintragAenderungenNachSpec } from "../../lib/kvEintraege.js";
 
 vi.setConfig({ testTimeout: 180000 });
@@ -178,5 +178,58 @@ describe("U8 · Write-Skew : Inventar", () => {
       const z = (await admin("select spec from public.kv_zeilen_domaenen where domaene = $1", [d.domaene]))[0];
       expect(z && z.spec.map((t) => t.teil), d.domaene).toContain("waechter");
     }
+  });
+});
+
+describe("U8 · `waechter` im KV-Wert : alte Leser unberührt (R18-Nachprüfung a)", () => {
+  it("die Spiegel kvs_* spiegeln ihn nicht in Fachtabellen : Parität 0, kein Spiegelfehler, keine Fachzeile trägt einen Bereich", async () => {
+    for (const r of REGELN) {
+      const d = dom(r);
+      const w = JSON.parse((await admin("select value from public.app_state where key = $1", [d.key]))[0].value);
+      if (!w.waechter) { await start(d.key, d.domaene, true, r.start); await S.sSet(d.key, r.aAnders(r.start)).catch(() => null); }
+      const nachher = JSON.parse((await admin("select value from public.app_state where key = $1", [d.key]))[0].value);
+      if (r.bereich) expect(Object.keys(nachher.waechter || {}).length, d.domaene + " trägt Wächter").toBeGreaterThan(0);
+      const p = (await admin("select public.kv_spiegel_angleichen($1, false) r", [d.domaene]))[0].r.paritaet;
+      const schlecht = ["fehlt", "ueberzaehlig", "abweichend", "unlesbar", "ohne_id"].filter((k) => Number(p[k] || 0) !== 0);
+      expect(schlecht, d.domaene + " " + JSON.stringify(p)).toEqual([]);
+      expect((await admin("select count(*)::int n from public.kv_spiegel_fehler where domaene = $1", [d.domaene]))[0].n, d.domaene).toBe(0);
+    }
+    const q = await admin("select tabelle from public.kv_lese_quellen where spiegel = any($1)", [[...new Set(REGELN.map((r) => r.d))]]);
+    for (const { tabelle } of q) for (const t of tabelle.split("+").map((x) => x.trim())) {
+      const n = (await admin(`select count(*)::int n from public.${t} where daten::text like '%"tag-bs:%' or daten::text like '%"haus:%' or daten::text like '%"u-monat:%'`, []))[0].n;
+      expect(n, t + " : keine Wächter-Zeile als Fachzeile").toBe(0);
+    }
+  });
+});
+
+// ------------------------------------------------------------
+//  ALTER CLIENT GEGEN TÜR (R18 zu A1). Gerät B = alter Client (r363.5, Schalter für ihn AUS) :
+//  schreibt den GANZEN Wert ohne `waechter`, mit dem CAS der Version. Gerät A = neuer Client, Tür + Wächter.
+// ------------------------------------------------------------
+const KEY_U = "state:unterkunft";
+const HAUS = (id) => ({ id, name: "Haus Nord", adresse: "Weg 1", belegungen: [] });
+async function bAlt(wert, version) {
+  return alsB("update public.app_state set value = $1, version = version + 1 where key = $2 and version = $3 returning key",
+    [JSON.stringify(wert), KEY_U, version]);
+}
+describe("U8 · Write-Skew : alter Client (ganzer Wert, ohne Wächter) gegen die Tür", () => {
+  it("Tür zuerst, dann der alte Client auf seiner gelesenen Version → Kollision über das CAS des ganzen Schlüssels, Regel hält", async () => {
+    const gelesen = await start(KEY_U, "unterkunft", true, { unterkuenfte: [] });
+    const v0 = Number((await admin("select version from public.app_state where key = $1", [KEY_U]))[0].version);
+    expect(nachweis(await S.sSet(KEY_U, { ...gelesen, unterkuenfte: [HAUS("h-a")] }).then(() => null, (x) => x))).toBeNull();
+    expect(await bAlt({ unterkuenfte: [HAUS("h-b")] }, v0), "der alte Client kollidiert (0 Zeilen)").toHaveLength(0);
+    const w = JSON.parse((await admin("select value from public.app_state where key = $1", [KEY_U]))[0].value);
+    expect(w.unterkuenfte.map((h) => h.id), "ein Haus Nord").toEqual(["h-a"]);
+  });
+  // ROT, bekannte Grenze (Runbook « EIN erst, wenn alle aktiven Sitzungen ≥ r363.6 ») : schreibt der alte Client
+  // ZUERST, setzt er keinen Wächter ; die Tür prüft nur die Zeilen, die A ändert (Geburt h-a, Wächter-Zeile, beide
+  // unverändert seit A's Lesen) und läßt A durch. Abhilfe braucht die KERN-Erweiterung `pruefen` (CAS ohne
+  // Schreiben, bei U1 angefragt) oder die Bedingung des Runbooks.
+  it.fails("alter Client zuerst, dann die Tür → Kollision erwartet (heute : zwei « Haus Nord »)", async () => {
+    const gelesen = await start(KEY_U, "unterkunft", true, { unterkuenfte: [] });
+    const v0 = Number((await admin("select version from public.app_state where key = $1", [KEY_U]))[0].version);
+    expect(await bAlt({ unterkuenfte: [HAUS("h-b")] }, v0)).toHaveLength(1);
+    const e = await S.sSet(KEY_U, { ...gelesen, unterkuenfte: [HAUS("h-a")] }).then(() => null, (x) => x);
+    expect(e && e.kollision, "keine stille Verletzung").toBe(true);
   });
 });

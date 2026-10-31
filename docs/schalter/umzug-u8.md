@@ -1,16 +1,24 @@
 # UMZUG Los U8/D8 (Betrieb) — Schalter `read_from["schreib_zeile.<domaene>"] = "ein"` — Runbook
 
 Stand 31.10.2026: **AUS überall** (Standard). Nichts ist in Prod eingeschaltet.
-Branch `feat/umzug-u8-betrieb`. KERN: K1-UMZUG-U1 `066f9191b` (cherry-pick, Migration
-`20261031160000_u1_kern_schreib_zeile.sql`). Anmeldung U8: Migrationen
-`20261031530000_umzug_u8_kv_zeilen_domaenen.sql` und `20261031530100_umzug_u8_write_skew.sql` (Stand), Client `src/lib/umzug/u8Domaenen.js` (geladen in `src/main.jsx`).
+Branch `feat/umzug-u8-betrieb`. KERN: K1-UMZUG-U1 v2c `c52db4b7b` (Merge; Migrationen `20261031161100`–`161500`). Anmeldung U8: Migrationen
+`20261031530000_umzug_u8_kv_zeilen_domaenen.sql` (Endstand, los = D8), Client `src/lib/umzug/u8Domaenen.js` (geladen in `src/main.jsx`).
 Bänke: `src/__tests__/umzug-u8/u8-zeilen-pglite.test.js`, `u8-write-skew-pglite.test.js`,
 `u8-fg-vorschlaege-stand-pglite.test.js`, `u8-ma-eigen-pglite.test.js`.
 
-> **Nicht einschalten, solange der KERN-Nachtrag fehlt.** Mit `066f9191b` ist Entfernen über die Tür
-> fehlerhaft (Fehler 7: `kv_zeilen` behält die entfernte Zeile mit `daten` = JSON-null; Listen-Wache
-> `schrumpfen_verboten` bei `dokumentregister_zeiger`), und eine fehlende RPC fällt nicht auf den Blob zurück
-> (Fehler 8). Bank (c) und (h) sind dafür rot. Erst mit dem neuen KERN-SHA (cherry-pick) und grüner Bank.
+> KERN v2c behebt die Fehler 7 (Entfernen über die Tür, Listen-Wache über `p_entfernen`) und 8 (fehlende RPC →
+> heutiger Weg); die Bänke (c) und (h) sind grün. Die Eigen-Wache (MA « en part ») steht zentral in storage.js
+> und zusätzlich in `u8Anmelden`.
+
+> **Bedingung gemischter Betrieb: EIN erst, wenn alle aktiven Sitzungen ≥ r363.6.** Ein älterer Client
+> (r363.5) schreibt bei EIN den ganzen Wert (er kennt die Tür nicht) und setzt keine Wächter-Zeilen: die
+> Regeln über mehrere Einträge (Write-Skew, Tabelle unten) gelten dann nur zwischen neuen Clients, und
+> `kv_zeilen` driftet (KV bleibt richtig). Prüfen: Sitzungen/Client-Stand im event_log bzw. Geräteliste;
+> erst wenn keine Sitzung < r363.6 mehr aktiv ist, den Schalter einer Domäne umlegen.
+> Bank (u8-write-skew, « alter Client gegen Tür »): schreibt die Tür zuerst, kollidiert der alte Client am CAS des
+> ganzen Schlüssels (Regel hält); schreibt der alte Client zuerst, geht die Tür durch (it.fails, bekannte Grenze,
+> braucht KERN `pruefen`). Dasselbe gilt für Blob-Schreibungen neuer Clients bei EIN (Eigen-Weg des MA, Gesten
+> mit > 200 Änderungen): sie setzen keine Wächter.
 
 ## Was der Schalter ändert
 - Bei EIN schickt `sSet` einer Domäne nur die geänderten Einträge an `kv_zeilen_setzen` (CAS je Zeile über `alt`).
@@ -59,8 +67,9 @@ fahrgemeinschaften, fahrgemeinschaft_vorschlaege, fahrgemeinschaft_probleme), ge
 
 Nicht in U8: `state:akten` (U2), `state:material` (U4).
 
-**Reihenfolge:** `dokumentregister_zeiger` erst nach dem KERN-Fix 7 (Entfernen über die Tür; Listen-Wache
-`schrumpfen_verboten`) auf EIN. Keine Domäne vor dem neuen KERN-SHA (Fehler 7 und 8).
+**Reihenfolge:** `dokumentregister_zeiger` erst nach dem KERN-Fix 7 auf EIN (mit KERN v2c gegeben: das Entfernen
+geht angekündigt über `p_entfernen` durch die Listen-Wache). Keine Domäne vor dem Einspielen von KERN v2c
+(`20261031161100`–`161500`) und nie vor der Bedingung « alle aktiven Sitzungen ≥ r363.6 ».
 
 ## Je Domäne `<d>` (eine nach der anderen, Reihenfolge: wenig geschrieben zuerst)
 
@@ -104,6 +113,18 @@ update public.app_config set value = value - 'schreib_zeile.<d>' where key = 're
 Wirkt ohne Deploy. Die KV war durchgehend gültig (jede Zeilen-Schreibung zieht sie in derselben Transaktion nach);
 alte Leser und der Blob-Weg arbeiten sofort weiter. `kv_zeilen` bleibt stehen und wird beim nächsten Einschalten
 neu rückgefüllt (Schritt 3 nach Löschen der Zeilen der Domäne).
+
+## `waechter` und `staende` im KV-Wert (R18-Nachprüfung)
+Beide sind neue Mitglieder des JSON-Werts (Objekt `{ "<bereich>": iso }`). Alte Leser bleiben unberührt:
+- r363.5-Client: die Repositories lesen benannte Felder (`unterkuenfte`, `fahrten`, …); Kaskade, kw41-Löschplan
+  und Rückbau iterieren nur Listen (`Array.isArray`). Ein alter Blob-Schreiber, der den Wert neu baut, lässt die
+  Wächter fallen: die KV bleibt gültig, die nächste Zeilen-Geste im Bereich kollidiert einmal und liest neu.
+- Spiegel kvs_* (trg_95): die Spezifikationen (`kv_lese_quellen`) kennen `waechter`/`staende` nicht; sie landen in
+  der Lese-Form (Rest), nie in einer Fachtabelle (Bank u8-write-skew: Parität 0, 0 Spiegelfehler, keine Fachzeile
+  mit Bereich).
+- Server-Projektionen (MA `app_state_eigen_lesen`, r35): projizieren nur benannte Teile — `waechter`/`staende`
+  bleiben dem MA verborgen; `app_state_eigen_schreiben` lässt Ungesehenes unverändert.
+- Backup/Restore: sichert und schreibt den ganzen Wert; die Wächter reisen mit und sind nach dem Restore gültig.
 
 ## Fachregeln, die die Tür nicht kennt
 - Unterkunft-Entscheidungen und -Verträge werden nie gelöscht, nur markiert: das Repository entfernt sie nie;
