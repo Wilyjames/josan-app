@@ -53,7 +53,7 @@ import { akteurAus, akteurVonDrole, alsSitzung, falscherProfil, ALLE_PROFILE } f
 import { torAufloesen, torBereich, kontrollStand, rueckwegTor } from "./tore.mjs";
 import { aufrufen, istKollisionsMotif } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
-import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie } from "./sandkasten.mjs";
+import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch, tiefeKopie, kopieDerArgumente } from "./sandkasten.mjs";
 import { LESER } from "./leser.mjs";
 // 18.10.2026 — le juge lit les FICHES en lecture seule : une glocke déclarée
 // AVEC sa condition (`bedingung` ou `wenn`, les deux noms vivent dans la
@@ -667,8 +667,21 @@ export const PRUEFER = {
     //  le geste depuis un écran frais est un second acte délibéré, pas une
     //  idempotence. Copie profonde : une porte qui annote son entrée ne doit
     //  pas transmettre ses annotations au rejeu.
+    //
+    //  31.10.2026 · GS-0 — ET C'EST LA COPIE DES ARGUMENTS, PAS CELLE D'UN
+    //  MONDE. `tiefeKopie` rend délibérément une fonction à `structuredClone`
+    //  pour que la copie d'un MONDE portant une fonction lève. Appliquée ici,
+    //  elle retirait `schreibe` — l'unique écrivain que la porte EXIGE
+    //  (`src/modules/abwesenheit/repository.js:68-69`) — et le rejeu levait
+    //  « could not be cloned » : un FAIL qui nommait le code source d'un
+    //  argument, pas un état du monde. `kopieDerArgumente` partage les
+    //  fonctions et copie tout le reste, donc l'annotation reste gardée ; la
+    //  garde du MONDE, elle, reste armée dans `tiefeKopie`. Laisser TOMBER la
+    //  fonction aurait été la fausse réparation : la porte aurait dit « der
+    //  Schreiber fehlt » et le banc l'aurait accusée de ce que sa propre copie
+    //  avait retiré.
     // ------------------------------------------------------------
-    const b = { ...k.built, args: tiefeKopie(k.built.args) };
+    const b = { ...k.built, args: kopieDerArgumente(k.built.args) };
     const h = await rufen(k.tor, k.akteur, b);
     const nach = await zustandNehmen();
     const ab = abweichung(k.nach, nach);

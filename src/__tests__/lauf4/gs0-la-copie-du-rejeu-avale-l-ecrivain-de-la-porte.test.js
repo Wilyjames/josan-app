@@ -51,8 +51,21 @@
 //  PROPRIÉTAIRE DU REMÈDE : **M4/K12** (`scripts/v10/lauf4/banc/pruefer.mjs`) —
 //  la copie des ARGUMENTS doit partager les fonctions, là où la copie d'un
 //  MONDE doit continuer de lever. La clause ⑤ joue le remède candidat et montre
-//  qu'il ne désarme pas la garde du monde. Il n'est PAS posé : le fichier est
-//  celui d'un autre lot.
+//  qu'il ne désarme pas la garde du monde.
+//
+//  31.10.2026 · LE REMÈDE EST POSÉ (K4-ABWESENHEIT-BAU, lacune confiée par la
+//  coordination : #43 6541349165 et 6541362092). Il est exactement celui que la
+//  clause ⑤ avait joué : `kopieDerArgumente` dans `banc/sandkasten.mjs` partage
+//  les fonctions et copie le reste, `banc/pruefer.mjs` l'emploie pour le rejeu
+//  d'IDEMPOTENCE, et `tiefeKopie` n'est PAS touchée — la garde du MONDE reste
+//  armée (clause ②, inchangée). La sœur AUDIT est réparée du même coup, dans
+//  `banc/aufrufer.mjs` : l'écrivain que l'ÉCRAN donne laisse la trace de
+//  l'appelant, comme le Drehbuch l'attend sur la ligne 93 (`werte` :
+//  « Verlauf → antrag_eingereicht »). **Aucune ligne de produit n'a changé**, et
+//  la clause ⑦ continue de le mesurer. Les clauses ①, ②, ④, ⑥ et ⑦ disaient
+//  « le rouge est encore là » : elles disent maintenant ce que la MÊME mesure
+//  rend, le remède posé. Le banc du remède, avec ses cinq mutations, est
+//  `gs0-abwesenheit-erfassen-audit-und-idempotence.test.js`.
 //
 //  FAUSSE RÉPARATION NOMMÉE, et c'est la plus tentante : faire que la copie
 //  LAISSE TOMBER la fonction au lieu de lever. La porte dirait alors « der
@@ -121,9 +134,11 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
       .find((o) => o.id === GESTE);
     expect(ligne, `la geste ${GESTE} n'est plus dans la preuve`).toBeTruthy();
     const idem = ligne.kontrollen.find((k) => k.kontrolle === "IDEMPOTENCE");
-    expect(idem.verdict).toBe("FAIL");
-    expect(idem.motif).toContain("could not be cloned");
-    expect(idem.motif).toContain("l'essai a levé");
+    // 31.10.2026 · le remède est posé : la MÊME geste, rejouée par son
+    // générateur, ne porte plus le rouge. Ce que la copie du MONDE fait, lui,
+    // n'a pas changé d'un signe — c'est mesuré juste au-dessus.
+    expect(idem.verdict).toBe("PASS");
+    expect(idem.motif).toBe("rejoué, rien ne double");
     // et le geste de la preuve est bien celui-ci
     expect(ligne.tor).toBe("abwesenheitTor.erfassen");
     expect(ligne.id).toBe("2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3");
@@ -140,7 +155,12 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     expect(p).toContain("if (typeof schreibe !== \"function\")");
     // et l'adaptateur du banc lui en donne un, en le disant
     const a = lire(AUFRUFER);
-    expect(a).toContain("const schreibe = async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; };");
+    // 31.10.2026 · l'écrivain de l'écran est le même, avec la trace de
+    // l'appelant DANS son corps (la sœur AUDIT) : il n'est donc plus sur une
+    // seule ligne. Ce que cette clause mesure — l'adaptateur DONNE une
+    // fonction, et il le dit — est inchangé.
+    expect(a).toContain("const schreibe = async (liste) => {");
+    expect(a).toContain("      await sSet(ABWESENHEIT_KEY, liste);");
     expect(a).toContain("return { args: [{ neu, schreibe }], objekt: { id: neu.id, typ: neu.typ } };");
     // mesuré, et c'est un MINORANT : 3 adaptateurs nommés portent une fonction
     // dans `args`, les trois du module abwesenheit (31.10.2026 : +1,
@@ -174,7 +194,9 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     const i = p.indexOf("async IDEMPOTENCE(k)");
     const finI = p.indexOf("\n  async ", i + 10);
     expect(finI).toBeGreaterThan(i);
-    expect(p.slice(i, finI)).toContain("args: tiefeKopie(k.built.args)");
+    // 31.10.2026 · le remède : la copie des ARGUMENTS, et non celle d'un MONDE.
+    expect(p.slice(i, finI)).toContain("args: kopieDerArgumente(k.built.args)");
+    expect(p.slice(i, finI)).not.toContain("args: tiefeKopie(k.built.args)");
     // DOUBLE CLICK rejoue `k.built` tel quel
     const d = p.indexOf('async "DOUBLE CLICK"(k)');
     const finD = p.indexOf("\n  async ", d + 10);
@@ -203,7 +225,10 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
   });
 
   it("⑥ la cellule et sa sœur AUDIT sont les DEUX des 51 sans lot, et le piège est latent chez entscheiden", () => {
-    expect(colonne("abwesenheitTor.erfassen", "IDEMPOTENCE").banc.stand).toBe("FAIL");
+    // 31.10.2026 · remède posé : la cellule est PASS. Le piège chez
+    // `entscheiden` reste LATENT (« ohne Objekt »), mais il est désarmé à la
+    // source : le rejeu n'applique plus la garde du monde aux arguments.
+    expect(colonne("abwesenheitTor.erfassen", "IDEMPOTENCE").banc.stand).toBe("PASS");
     expect(colonne("abwesenheitTor.erfassen", "GOOD ACTOR").banc.stand).toBe("PASS");
     // la sœur porte le même écrivain et ne rougit pas : « ohne Objekt ». Le
     // même piège est donc LATENT chez elle, pas tiré.
@@ -218,10 +243,14 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     // 31.10.2026 · FEHLER 73 (K1-F7173) : 49 → 51. Le rejeu des sept jours
     // rend le geste 12-14 M06 MESURABLE, et son AUDIT passe de BLOCKED à FAIL :
     // une seconde cellule SANS LOT, sur la MÊME porte et le MÊME geste — voir ⑦.
+    // GS-0, le même jour : les deux sont réparées, et il n'y a PLUS de cellule
+    // sans lot. Le total reste 51 parce que deux cellules de
+    // `koordinationRepository.todoStatus` (lot D3) rougissent au rejeu des sept
+    // jours, pour une raison étrangère à ce remède : M16 existe désormais dans
+    // le monde (même constat dans `gs0-d1…`, clause ①).
     expect(rouges.length).toBe(51);
     const sansLot = rouges.filter((z) => !z.lot);
-    expect(sansLot.map((z) => `${z.porte}#${z.kontrolle}`).sort())
-      .toEqual(["abwesenheitTor.erfassen#AUDIT", "abwesenheitTor.erfassen#IDEMPOTENCE"]);
+    expect(sansLot.map((z) => `${z.porte}#${z.kontrolle}`).sort()).toEqual([]);
     // le module n'est pas dans le partage, et le producteur nomme le vide au
     // lieu d'inventer un propriétaire
     expect(PARTAGE_S3.abwesenheit).toBeUndefined();
@@ -230,7 +259,7 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     // et les trois lots, tels que ce registre les rend aujourd'hui
     const parLot = {};
     for (const z of rouges) parLot[z.lot || "(sans)"] = (parLot[z.lot || "(sans)"] || 0) + 1;
-    expect(parLot).toEqual({ D1: 11, D2: 10, D3: 28, "(sans)": 2 });
+    expect(parLot).toEqual({ D1: 11, D2: 10, D3: 30 });
   });
 
   // 31.10.2026 · FEHLER 73 (K1-F7173) — LA SECONDE ORPHELINE, INSTRUITE.
@@ -249,14 +278,17 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
   //  restant à M4/K12. **Aucune ligne de produit ne change.**
   it("⑦ la seconde orpheline : la trace du dépôt d'écran est chez l'appelant, pas dans la porte", async () => {
     expect(colonne("abwesenheitTor.erfassen", "AUDIT").stand).toBe("gruen");
-    expect(colonne("abwesenheitTor.erfassen", "AUDIT").banc.stand).toBe("FAIL");
+    // 31.10.2026 · remède posé : l'adaptateur joue la VRAIE geste d'écran, donc
+    // la cellule est PASS. Ce que cette clause a établi reste vrai et reste
+    // mesuré plus bas : la PORTE, elle, est muette sur ce chemin-là.
+    expect(colonne("abwesenheitTor.erfassen", "AUDIT").banc.stand).toBe("PASS");
     // la preuve, au même geste que la cellule d'IDEMPOTENCE
     const GESTE = "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3";
     const ligne = lire(BEWEIS).split("\n").filter(Boolean).map((l) => JSON.parse(l)).find((o) => o.id === GESTE);
     expect(ligne, `la geste ${GESTE} n'est plus dans la preuve`).toBeTruthy();
     const audit = ligne.kontrollen.find((k) => k.kontrolle === "AUDIT");
-    expect(audit.verdict).toBe("FAIL");
-    expect(audit.motif).toBe("aucune entrée au journal");
+    expect(audit.verdict).toBe("PASS");
+    expect(audit.motif).toBe("antrag_eingereicht au nom de Andrei Popescu");
     // la porte, jouée comme l'adaptateur la joue (chemin d'écran) : écrite, et muette
     const { verlaufListe } = await import("../../lib/verlauf.js");
     const r = await abwesenheitTor.erfassen(ARGS()[0]);

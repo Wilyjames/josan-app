@@ -75,6 +75,7 @@ import { maUnterkunftAm } from "../../../../src/modules/unterkunft/logic.js";
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { lohnExportEintrag } from "../../../../src/modules/dateien/lohnexport.js";
 import { sSet, MEM } from "../../../../src/lib/storage.js";
+import { logEreignis } from "../../../../src/lib/verlauf.js";
 import { baustelleName, maVon, DATENSATZ } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { wochenBauen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
 
@@ -1990,7 +1991,42 @@ export const AUFRUFER = {
       grund: eingabe.grund || eingabe.titel || eingabe.thema || null,
       createdAt: new Date(ctx.geste.uhr).toISOString() };
     if (eingabe.ohneAu) neu.ohneAu = true;
-    const schreibe = async (liste) => { await sSet(ABWESENHEIT_KEY, liste); return true; };
+    // 31.10.2026 · GS-0 — L'ÉCRIVAIN DE L'ÉCRAN LAISSE AUSSI LA TRACE DE
+    // L'APPELANT, parce que la VRAIE geste la laisse. La porte ne tient la
+    // plume que sur son chemin `direkt` (`repository.js:81-88`,
+    // `antrag_aus_durchfuehrung`) ; sur le chemin de l'ÉCRAN la trace est
+    // posée par l'appelant, juste après la porte — `App.jsx:13321`
+    // « antrag_telefonisch » pour la saisie bureau, `App.jsx:19731`
+    // « antrag_eingereicht » pour le dépôt du Mitarbeiter. L'adaptateur
+    // appelait la porte NUE : la cellule AUDIT rendait « aucune entrée au
+    // journal » et accusait la porte de ce que l'instrument ne jouait pas,
+    // alors que le Drehbuch l'attend lui-même (geste
+    // `2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3`, `werte` :
+    // « Verlauf → antrag_eingereicht »).
+    //
+    // ELLE EST DANS L'ÉCRIVAIN, ET C'EST CE QUI LA REND JUSTE : l'écrivain ne
+    // part que quand la porte écrit VRAIMENT — jamais sur `doppelt`, jamais
+    // sur un conflit, jamais sur une date fautive. C'est mot pour mot la garde
+    // de l'appelant (`App.jsx:13320` et `:19727`, « if(!tor.ok||tor.doppelt)
+    // return; »), et c'est la forme que `direktSchreiber` a déjà. Un
+    // `nachlauf` l'aurait posée APRÈS la porte, donc AUSSI au rejeu
+    // d'IDEMPOTENCE, où la porte retombe sur `doppelt` : le monde aurait
+    // changé et la cellule serait redevenue rouge par l'autre bout.
+    //
+    // QUI DÉPOSE, ET DONC QUEL MOT. L'acteur de la session est-il le
+    // Mitarbeiter de la ligne ? Alors c'est SON dépôt. Sinon c'est le bureau
+    // qui saisit pour lui. Le rôle vient de l'acteur, il n'est pas écrit ici.
+    const selbst = !!(ctx.akteur && ctx.akteur.maId && ctx.akteur.maId === ma.id);
+    const spur = { domaene: "antraege", aktion: selbst ? "antrag_eingereicht" : "antrag_telefonisch",
+      akteur: (ctx.akteur && ctx.akteur.name) || null, rolle: (ctx.akteur && ctx.akteur.drole) || null,
+      nachher: neu.status,
+      ref: { antragId: neu.id, typ: neu.typ, name: neu.name, von: neu.von, bis: neu.bis },
+      ...(neu.grund ? { grund: neu.grund } : {}) };
+    const schreibe = async (liste) => {
+      await sSet(ABWESENHEIT_KEY, liste);
+      await logEreignis(spur).catch((e) => console.warn("[banc] Verlauf", e));
+      return true;
+    };
     return { args: [{ neu, schreibe }], objekt: { id: neu.id, typ: neu.typ } };
   },
 

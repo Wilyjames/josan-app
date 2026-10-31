@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-11",
-  "kopf": "f23fd4db9",
+  "kopf": null,
   "gemessenAm": "2026-12-11T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-10.json",
   "banc": {
@@ -17,20 +17,20 @@
   },
   "gespielt": 129,
   "summe": {
-    "MONDE": 44,
-    "FAIL": 36,
+    "MONDE": 42,
+    "FAIL": 38,
     "PASS": 37,
     "NICHT_SPIELBAR": 10,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 545,
-    "gesten_ms": 55795,
-    "gesamt_ms": 56340
+    "aufbau_ms": 880,
+    "gesten_ms": 89457,
+    "gesamt_ms": 90337
   },
   "klassen": {
-    "MONDE": 44,
-    "FAIL": 36,
+    "MONDE": 42,
+    "FAIL": 38,
     "NICHT_SPIELBAR": 10,
     "FEHLER": 2
   },
@@ -166,7 +166,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : neu, offen) ; 5 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : offen, erledigt)"
+      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « 4 Aufgaben M16 » (états vus : neu, offen) ; 7 ligne(s) au tableau de surveillance, aucune ne porte « Verwaltung in Arbeit » (états vus : offen, geprueft)"
     },
     {
       "id": "2026-12-11|verwaltung|pflichten-deckung|M16#woche3",
@@ -234,9 +234,9 @@
     {
       "id": "2026-12-11|verwaltung|aufgabe-erledigt|onboarding-M16#woche3",
       "tor": "koordinationRepository.todoStatus",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Aufgabe « Eintritt M16: Dokumente und Konto (Teamleiter, 10. » au monde (5 au registre)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
     },
     {
       "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3",
@@ -570,9 +570,9 @@
     {
       "id": "2026-12-11|teamleiter|aufgabe-pruefen|onboarding-M16#woche3",
       "tor": "koordinationRepository.todoStatus",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Aufgabe « Eintritt M16: Dokumente und Konto » au monde (5 au registre)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung ) ; IDEMPOTENCE (le geste rejoué change le monde : state:koordination.todos[2].statusVerlauf : [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung  → [{\"nach\":\"erledigt\",\"rolle\":\"verwaltung\",\"von\":\"offen\",\"wer\":\"VT2609 Verwaltung )"
     },
     {
       "id": "2026-12-11|teamleiter|wirkung-erfassen|B04#woche3",
@@ -600,14 +600,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Lohn-Monat 2026-12 (partiel), aucune ne porte « Dezember partiel » ; 120 ligne(s) au données de base, aucune ne porte « M16 40,80 € ab 14.12 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « Dezember » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "0 ligne(s) au Lohn-Monat 2026-12 (partiel), aucune ne porte « Dezember partiel » ; 121 ligne(s) au données de base, aucune ne porte « M16 40,80 € ab 14.12 » (aucun montant sur ces lignes) ; 121 ligne(s) au données de base, aucune ne porte « Dezember » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-11|gf|wochenbilanz|KW50#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "87 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
+      "zitat": "89 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen) ; 89 ligne(s) au cloche, aucune ne porte « Liste der Woche » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 07.12-13.12.26 » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-11|statistiker|rentab-lesen|B03#woche3",
@@ -642,7 +642,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert) ; 455 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)"
+      "zitat": "475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « 11.12.2026 » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst) ; 475 ligne(s) au journal, aucune ne porte « kontrolle_abgeschlossen » (états vus : aufgabe_status_geaendert, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst)"
     },
     {
       "id": "2026-12-11|mitarbeiter|vorschuss-lesen|abzug-dezember-M14#woche3",
@@ -686,12 +686,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 35,
+    "A": 36,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 2,
     "I": 2,
-    "M": 44,
+    "M": 42,
     "OFFEN": 47
   }
 }

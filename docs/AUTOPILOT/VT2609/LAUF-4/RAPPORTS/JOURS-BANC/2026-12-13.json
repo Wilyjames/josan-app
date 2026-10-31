@@ -17,19 +17,19 @@
   },
   "gespielt": 74,
   "summe": {
-    "MONDE": 24,
-    "FAIL": 11,
-    "PASS": 37,
+    "MONDE": 21,
+    "FAIL": 13,
+    "PASS": 38,
     "NICHT_SPIELBAR": 2
   },
   "dauer": {
-    "aufbau_ms": 656,
-    "gesten_ms": 38798,
-    "gesamt_ms": 39454
+    "aufbau_ms": 599,
+    "gesten_ms": 34521,
+    "gesamt_ms": 35120
   },
   "klassen": {
-    "MONDE": 24,
-    "FAIL": 11,
+    "MONDE": 21,
+    "FAIL": 13,
     "NICHT_SPIELBAR": 2
   },
   "ecarts": [
@@ -52,14 +52,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "89 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 89 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)"
+      "zitat": "91 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 91 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "89 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 89 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 89 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)"
+      "zitat": "91 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 91 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 91 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)"
     },
     {
       "id": "2026-12-13|gf|digest|KW01-2027#woche3",
@@ -185,14 +185,14 @@
       "tor": "rueckRepository.erinnern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (452 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))"
+      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (472 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, antrag_eingereicht, eingestiegen))"
     },
     {
       "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
       "tor": "planungRepository.writeWeek",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Schicht setzen : aucun Mitarbeiter « M16 Nadia Schäfer » dans le monde"
+      "zitat": "relecture en échec : plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M16 · 200 ARB » (états vus : offen)) ; plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 04.01 · 5 » (états vus : offen))"
     },
     {
       "id": "2026-12-13|verwaltung|pflichten-lesen|M16#stoerung",
@@ -213,35 +213,28 @@
       "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger (Rolle) wählen"
-    },
-    {
-      "id": "2026-12-13|verwaltung|glocke-lesen|aufgabe-M16#stoerung",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "5 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : offen, erledigt)"
+      "zitat": "relecture en échec : todos (8 ligne(s) au boîte « zu erledigen », aucune ne porte « Frist 14.12 07:30 » (états vus : offen, geprueft))"
     },
     {
       "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-0401-M16#stoerung",
       "tor": "planungRepository.writeWeek",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "Schicht setzen : aucun Mitarbeiter « M16 Nadia Schäfer » dans le monde"
+      "zitat": "relecture en échec : plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M04 · M06 · M09 · M10 » (états vus : offen)) ; plan (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 04.01 · 4 » (états vus : offen))"
     },
     {
       "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-0401#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 · 3 Personen »"
+      "zitat": "1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 · 3 Personen » (états vus : offen)"
     },
     {
       "id": "2026-12-13|teamleiter|glocke-lesen|plan-B08#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Nadia Schäfer · rien à confirmer »"
+      "zitat": "1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Nadia Schäfer · rien à confirmer » (états vus : offen)"
     },
     {
       "id": "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
@@ -262,7 +255,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 0 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 15 cellules bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt »"
+      "zitat": "1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 15 cellules bestätigt » (états vus : offen) ; 1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » (états vus : offen) ; 1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » (états vus : offen)"
     },
     {
       "id": "2026-12-13|einsatzleiter|kontrolle-vorbereiten|B08#woche3",
@@ -283,14 +276,14 @@
       "tor": "dokumentAblage.nachfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « sans droit d'écriture ») ; plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 1 »)"
+      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « sans droit d'écriture » (états vus : offen)) ; plan › kontrolle-vorbereiten (1 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 1 » (états vus : offen))"
     },
     {
       "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "454 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 454 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
+      "zitat": "475 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt) ; 475 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, aufgabe_angelegt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt)"
     }
   ],
   "injouables": {
@@ -299,12 +292,12 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 11,
+    "A": 13,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 24,
-    "OFFEN": 39
+    "M": 21,
+    "OFFEN": 40
   }
 }
