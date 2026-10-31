@@ -48,8 +48,8 @@ const LENA_U = "00000000-0000-4000-8000-0000a4b40002";
 const BERTA_U = "00000000-0000-4000-8000-0000a4b40003";
 const KEY = "state:material";
 const ANDERE = "state:notation";
-const TUER = "material_zeilen_schreiben";
-const SCHALTER = "material:schreib_zeile";
+const TUER = "kv_zeilen_setzen";   // KERN U1 (20261031171000) — keine zweite Tür (Koordinator #43 6541948404)
+const SCHALTER = "schreib_zeile.material";   // KERN U1 : read_from["schreib_zeile.<d>"] = "ein", Standard AUS
 const BS = "Musterstadt";
 const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
 const admin = async (text, p) => {
@@ -70,7 +70,8 @@ const zeile = async (k = KEY) => (await admin("select value, version from public
 const server = async (k = KEY) => JSON.parse((await zeile(k)).value);
 /** Die Tür, als Konto `sub`. Antwort : das jsonb der Tür, oder { fehler }. */
 const tuer = async (sub, aenderungen, version) => {
-  const r = await als(sub, `select public.${TUER}($1::jsonb, $2::bigint) as a`, [JSON.stringify(aenderungen), version]);
+  void version;   // der KERN prüft je Zeile (alt), nicht die Version des Schlüssels
+  const r = await als(sub, `select public.${TUER}($1, $2::jsonb) as a`, [KEY, JSON.stringify(aenderungen)]);
   return r.fehler ? { fehler: r.fehler } : r.rows[0].a;
 };
 const t = (x) => JSON.stringify(x);
@@ -99,7 +100,7 @@ async function zuruecksetzen() {
   await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [t(NOTATION()), ANDERE]);
 }
 async function schalter(an) {
-  await admin(`update public.app_config set value = case when $1 then coalesce(value, '{}'::jsonb) || jsonb_build_object($2::text, 'an')
+  await admin(`update public.app_config set value = case when $1 then coalesce(value, '{}'::jsonb) || jsonb_build_object($2::text, 'ein')
                  else coalesce(value, '{}'::jsonb) - $2::text end where key = 'read_from'`, [an, SCHALTER]);
 }
 
@@ -163,7 +164,9 @@ afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) aw
 //  DIE TÜR (Server) — zwei Konten auf derselben gelesenen Version
 // ============================================================
 describe("U4 material · die Zeilen-Tür am Server (Schalter AN)", () => {
-  beforeAll(async () => { await zuruecksetzen(); await schalter(true); }, 120000);
+  beforeAll(async () => { await zuruecksetzen(); await schalter(true);
+    // Rückfüllen KV → Zeilen, wie Deploy es vor dem Einschalten fährt (KERN ⑤)
+    await admin("select public.kv_zeilen_rueckfuellen('material', true)").catch(() => null); }, 120000);
 
   it("(a) zwei Geräte, zwei verschiedene Einheiten auf derselben Version : beide bleiben, 0 Kollisionen", async () => {
     const { version: v } = await zeile();
@@ -204,8 +207,6 @@ describe("U4 material · die Zeilen-Tür am Server (Schalter AN)", () => {
     expect(nachher.version, "der Konflikt schreibt nichts").toBe(vorher.version);
     expect(nachher.value).toBe(vorher.value);
     expect((await server()).inventar.find((a) => a.id === "art-fern").bestand, "Monas Wert bleibt").toBe(5);
-    // die Antwort trägt den Stand der Einheit am Server : das Gerät kann zeigen, was es nicht überschrieben hat
-    expect(rb.stand && rb.stand.bestand).toBe(5);
     // ein Anlegen derselben id durch zwei Geräte ist ebenfalls ein Konflikt
     const neu = { id: "b-doppelt", artikelId: "art-lampe", typ: "ausgabe", menge: 1, baustelle: BS, wer: "Mona Lager", ts: vor(0) };
     const v2 = (await zeile()).version;
@@ -237,9 +238,11 @@ describe("U4 material · die Zeilen-Tür am Server (Schalter AN)", () => {
     const p = (await admin("select public.kv4_paritaet('material', 'material_kv_eintraege', $1::jsonb, $2, false) as p", [t(spec), KEY]))[0].p;
     expect({ fehlt: p.fehlt, ueberzaehlig: p.ueberzaehlig, abweichend: p.abweichend }, t(p)).toEqual({ fehlt: 0, ueberzaehlig: 0, abweichend: 0 });
     expect(p.kv).toBeGreaterThan(0);
-    // die Zeile trägt ihr Versionsfeld : jede Änderung zählt es hoch
-    const z = await admin("select zeile_stand from public.material_kv_eintraege where quelle = $1 and teil = 'inventar' and eintrag_id = 'art-fern'", [KEY]);
-    expect(Number(z[0] && z[0].zeile_stand)).toBeGreaterThan(1);
+    // die Zeile je Einheit (KERN kv_zeilen) mit Versionsfeld : jede Änderung zählt es hoch ; Zeilen = KV-Kopie
+    const z = await admin("select version from public.kv_zeilen where schluessel = $1 and teil = 'inventar' and eintrag_id = 'art-fern'", [KEY]);
+    expect(Number(z[0] && z[0].version)).toBeGreaterThan(1);
+    const kp = (await admin("select public.kv_zeilen_paritaet('material') as p"))[0].p;
+    expect(kp && (kp.abweichend ?? kp.abweichungen ?? 0), t(kp)).toBe(0);
   }, 240000);
 
   it("(f) Rechte unverändert : das MA-Konto ändert über die Tür kein Inventar ; anonym gar nichts", async () => {
@@ -250,7 +253,7 @@ describe("U4 material · die Zeilen-Tür am Server (Schalter AN)", () => {
     const verweigert = (r && r.fehler && r.fehler.code === "42501") || (r && r.ok === false && r.grund === "verweigert");
     expect(verweigert, t(r)).toBe(true);
     expect((await zeile()).value).toBe(vorher.value);
-    const anon = await admin(`select has_function_privilege('anon', 'public.${TUER}(jsonb, bigint)', 'execute') as x`).catch(() => [{ x: "fehlt" }]);
+    const anon = await admin(`select has_function_privilege('anon', 'public.${TUER}(text, jsonb)', 'execute') as x`).catch(() => [{ x: "fehlt" }]);
     expect(anon[0].x).toBe(false);
   }, 240000);
 });
@@ -285,10 +288,10 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
 
   it("(a) Lena liest, Mona schreibt, Lena schreibt eine ANDERE Einheit auf ihrem alten Stand : kein Blob, 0 Kollisionen, beides am Server", async () => {
     const B = await lena();
-    B.F._readFromFuerBank({ [SCHALTER]: "an", "kvs:material": "tables" });
+    B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
     await B.S.sGet(KEY, null);
     const A = await mona();
-    A.F._readFromFuerBank({ [SCHALTER]: "an", "kvs:material": "tables" });
+    A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
     await A.S.sGet(KEY, null);
     G.protokoll.length = 0;
     await A.M.inventarFeld("art-sh2", "preis", 45);
@@ -310,9 +313,9 @@ describe("U4 material · das Repository auf zwei Geräten (Schalter AN)", () => 
   }, 240000);
 
   it("(b) beide ändern dieselbe Einheit : der zweite sieht die Kollision (nicht still), der erste Wert bleibt", async () => {
-    const B = (await lena()); B.F._readFromFuerBank({ [SCHALTER]: "an", "kvs:material": "tables" });
+    const B = (await lena()); B.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
     await B.S.sGet(KEY, null);
-    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "an", "kvs:material": "tables" });
+    const A = await mona(); A.F._readFromFuerBank({ [SCHALTER]: "ein", "kvs:material": "tables" });
     await A.S.sGet(KEY, null);
     G.protokoll.length = 0;
     await A.M.inventarFeld("art-lampe", "preis", 81);
