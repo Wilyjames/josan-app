@@ -185,6 +185,14 @@ describe("② les quatre compteurs", () => {
     expect(kraftstoffZaehler(zs).ohneBeleg).toBe(0);
   });
 
+  it("un statut que la maison ne connaît pas reste au total, sans case — jamais « offen » (K4-PRÜFER-13 §4)", () => {
+    const zs = kraftstoffZeilen([{ ...anfrage({ id: "u0" }), status: null }, anfrage({ id: "u1", status: "kuenftig" })], { fahrzeuge: FAHRZEUGE });
+    expect(zs.map((x) => x.lage)).toEqual([null, null]);
+    expect(kraftstoffZaehler(zs)).toEqual({ gesamt: 2, offen: 0, freigegeben: 0, abgelehnt: 0, ohneBeleg: 0 });
+    //  Le filtre « offen » ne lui invente pas une décision en attente.
+    for (const w of ["offen", "freigegeben", "abgelehnt"]) expect(zs.filter((z) => KRAFTSTOFF_PRUEFER.status(z, w))).toEqual([]);
+  });
+
   it("non lu n'est pas zéro : `undefined` tant que la liste n'est pas revenue du dépôt", () => {
     expect(kraftstoffZaehler(undefined)).toBe(undefined);
     expect(kraftstoffZaehler(null)).toBe(undefined);
