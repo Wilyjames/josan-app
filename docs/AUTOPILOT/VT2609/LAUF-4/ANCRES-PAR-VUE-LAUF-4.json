@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-31T20:08:37.689Z",
+ "erzeugtAm": "2026-10-31T23:27:52.642Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,11 +13,11 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2653,
-  "vues": 71,
+  "ancresDansLeCode": 2663,
+  "vues": 64,
   "ancresIntrouvables": 573,
-  "avecCandidate": 281,
-  "sansCandidate": 292,
+  "avecCandidate": 265,
+  "sansCandidate": 308,
   "lecturesConcernees": 1710,
   "lecturesTotales": 13560
  },
@@ -602,6 +602,26 @@
     "anker": "assistent.zustimmung-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 786
+   },
+   {
+    "anker": "bestaetigung.ja",
+    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "bestaetigung.nein",
+    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
+    "zeile": 151
+   },
+   {
+    "anker": "bestaetigung.uhrzeit-geaendert",
+    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "bestaetigung.zeile",
+    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
+    "zeile": 72
    },
    {
     "anker": "checkliste.abgleich",
@@ -1374,6 +1394,11 @@
     "zeile": 29
    },
    {
+    "anker": "fuhrpark-qr-selfservice-ma",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20428
+   },
+   {
     "anker": "glocke.ablehnung-grund-korrigieren",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
     "zeile": 123
@@ -1402,6 +1427,11 @@
     "anker": "glocke.korrektur-grund",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
     "zeile": 88
+   },
+   {
+    "anker": "heute.abweichung.tor",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19991
    },
    {
     "anker": "import-vorschau",
@@ -1506,27 +1536,47 @@
    {
     "anker": "josan-anderswo",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 143
+    "zeile": 174
    },
    {
     "anker": "josan-anderswo-zahl",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 145
+    "zeile": 176
    },
    {
     "anker": "josan-band",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 119
+    "zeile": 137
+   },
+   {
+    "anker": "josan-band-art",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 140
+   },
+   {
+    "anker": "josan-band-auf",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 126
+   },
+   {
+    "anker": "josan-band-einklappen",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 128
    },
    {
     "anker": "josan-band-kopf",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 120
+    "zeile": 151
    },
    {
     "anker": "josan-band-weitere",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 132
+    "zeile": 141
+   },
+   {
+    "anker": "josan-band-zeile",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 138
    },
    {
     "anker": "josan-dimension",
@@ -1546,17 +1596,17 @@
    {
     "anker": "josan-knopf",
     "datei": "src/modules/smart/components/JosanKnopf.jsx",
-    "zeile": 37
+    "zeile": 55
    },
    {
     "anker": "josan-knopf-zahl",
     "datei": "src/modules/smart/components/JosanKnopf.jsx",
-    "zeile": 41
+    "zeile": 59
    },
    {
     "anker": "josan-nicht-gelesen",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 121
+    "zeile": 152
    },
    {
     "anker": "josan-satz",
@@ -1994,9 +2044,34 @@
     "zeile": 59
    },
    {
+    "anker": "kraftstoff.meine-anfragen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+    "zeile": 28
+   },
+   {
+    "anker": "kraftstoff.meine-woche",
+    "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "kraftstoff.motiv-",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 634
+   },
+   {
+    "anker": "kraftstoff.motiv-schicht",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 621
+   },
+   {
     "anker": "kraftstoff.navi-zeile",
     "datei": "src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
     "zeile": 78
+   },
+   {
+    "anker": "kraftstoff.neue-anfrage",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+    "zeile": 29
    },
    {
     "anker": "kraftstoff.reiter-anfragen",
@@ -2042,6 +2117,21 @@
     "anker": "kraftstoff.saldo",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
     "zeile": 570
+   },
+   {
+    "anker": "kraftstoff.schicht-heute",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 644
+   },
+   {
+    "anker": "kraftstoff.schicht-heute-uebernehmen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 647
+   },
+   {
+    "anker": "kraftstoff.treffpunkt-uebernehmen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 112
    },
    {
     "anker": "kraftstoff.verbrauch",
@@ -2094,6 +2184,36 @@
     "zeile": 153
    },
    {
+    "anker": "kundenmodus.an-sakra",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 363
+   },
+   {
+    "anker": "kundenmodus.anfrage",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 480
+   },
+   {
+    "anker": "kundenmodus.anfrage-senden",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 495
+   },
+   {
+    "anker": "kundenmodus.anfrage-zurueck",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 500
+   },
+   {
+    "anker": "kundenmodus.angabe",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 419
+   },
+   {
+    "anker": "kundenmodus.ansehen",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 384
+   },
+   {
     "anker": "kundenmodus.ausgang",
     "datei": "src/components/KundenModus.jsx",
     "zeile": 132
@@ -2104,9 +2224,94 @@
     "zeile": 145
    },
    {
+    "anker": "kundenmodus.ausstehend",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 525
+   },
+   {
+    "anker": "kundenmodus.bestaetigen",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 471
+   },
+   {
+    "anker": "kundenmodus.blockschrift-hinweis",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 413
+   },
+   {
+    "anker": "kundenmodus.dokument",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 373
+   },
+   {
+    "anker": "kundenmodus.entscheidung",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 427
+   },
+   {
     "anker": "kundenmodus.entsperren",
     "datei": "src/components/KundenModus.jsx",
     "zeile": 149
+   },
+   {
+    "anker": "kundenmodus.fehler",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 504
+   },
+   {
+    "anker": "kundenmodus.fertig",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 519
+   },
+   {
+    "anker": "kundenmodus.gespeichert",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 524
+   },
+   {
+    "anker": "kundenmodus.grund",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 487
+   },
+   {
+    "anker": "kundenmodus.kopf",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 360
+   },
+   {
+    "anker": "kundenmodus.korrektur",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 439
+   },
+   {
+    "anker": "kundenmodus.kundenname",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 408
+   },
+   {
+    "anker": "kundenmodus.lesen-vor-unterschrift",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 454
+   },
+   {
+    "anker": "kundenmodus.name",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 402
+   },
+   {
+    "anker": "kundenmodus.ohne-netz",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 368
+   },
+   {
+    "anker": "kundenmodus.pad",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 449
+   },
+   {
+    "anker": "kundenmodus.papier",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 443
    },
    {
     "anker": "kundenmodus.passwort",
@@ -2114,9 +2319,34 @@
     "zeile": 141
    },
    {
+    "anker": "kundenmodus.rueckgabe",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 540
+   },
+   {
+    "anker": "kundenmodus.seiten",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 385
+   },
+   {
     "anker": "kundenmodus.sperre",
     "datei": "src/components/KundenModus.jsx",
     "zeile": 172
+   },
+   {
+    "anker": "kundenmodus.unterschreiben",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 432
+   },
+   {
+    "anker": "kundenmodus.zoom",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 390
+   },
+   {
+    "anker": "kundenmodus.zurueck",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 475
    },
    {
     "anker": "kundenmodus.zurueck-zum-kunden",
@@ -2127,6 +2357,56 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "lage-ma",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "lage-ma-dimension",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "lage-ma-dimension-oeffnen",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "lage-ma-grund",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "lage-ma-horizont",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 27
+   },
+   {
+    "anker": "lage-ma-nachweis",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 60
+   },
+   {
+    "anker": "lage-ma-offen",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 37
+   },
+   {
+    "anker": "lage-ma-punkt",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "lage-ma-stumm",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "lage-ma.tor",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19961
    },
    {
     "anker": "ln-unterwegs",
@@ -2374,9 +2654,244 @@
     "zeile": 276
    },
    {
+    "anker": "ma-antrag-kraftstoff",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21510
+   },
+   {
+    "anker": "ma-antrag-urlaub",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21517
+   },
+   {
+    "anker": "ma-anwesenheit-",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20956
+   },
+   {
+    "anker": "ma-chat-oeffnen-fehler",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 201
+   },
+   {
+    "anker": "ma-chat.fil.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 212
+   },
+   {
+    "anker": "ma-chat.lesung-zuruecknehmen",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 481
+   },
+   {
+    "anker": "ma-chat.nachricht-bearbeiten.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 548
+   },
+   {
+    "anker": "ma-chat.nachricht-speichern.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 568
+   },
+   {
+    "anker": "ma-chat.nachricht-text.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 564
+   },
+   {
+    "anker": "ma-chat.nachricht-zurueckziehen.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 550
+   },
+   {
+    "anker": "ma-chat.nachricht.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 532
+   },
+   {
+    "anker": "ma-dokument",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "ma-dokument-ohne-netz",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 475
+   },
+   {
+    "anker": "ma-dokument-ohne-vorlage",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 283
+   },
+   {
+    "anker": "ma-dokument-tor",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19999
+   },
+   {
+    "anker": "ma-dokument-ungelesen",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 273
+   },
+   {
+    "anker": "ma-dokument-unterwegs",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 480
+   },
+   {
+    "anker": "ma-dokument-unterwegs-geste",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 482
+   },
+   {
+    "anker": "ma-dokument-weg",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 278
+   },
+   {
+    "anker": "ma-dokument-zurueck",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 77
+   },
+   {
+    "anker": "ma-fg-abgesprungen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20272
+   },
+   {
+    "anker": "ma-fz-adac",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20438
+   },
+   {
+    "anker": "ma-fz-tuev",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20438
+   },
+   {
+    "anker": "ma-gruss",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19794
+   },
+   {
+    "anker": "ma-ist-abgerechnet",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21095
+   },
+   {
+    "anker": "ma-ln-monat-zu",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21081
+   },
+   {
+    "anker": "ma-material-scan",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+    "zeile": 201
+   },
+   {
+    "anker": "ma-plan-beleg-zeile",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "ma-plan-erinnerungen",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "ma-plan-fahrzeug",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 91
+   },
+   {
+    "anker": "ma-plan-freie-tage",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "ma-plan-ln-zeile",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "ma-plan-naechste",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20850
+   },
+   {
+    "anker": "ma-plan-treffpunkt",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "ma-plan.push",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "ma-profil.benachrichtigungen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21852
+   },
+   {
+    "anker": "ma-profil.profilwahl",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21855
+   },
+   {
+    "anker": "ma-profilwahl",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21857
+   },
+   {
+    "anker": "ma-sakra-zeit",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20797
+   },
+   {
+    "anker": "ma-schicht-adresse",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "ma-schicht-fahrzeug",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 63
+   },
+   {
+    "anker": "ma-schicht-material",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "ma-schicht-sap",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "ma-schicht-share",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "ma-schicht-team",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 54
+   },
+   {
+    "anker": "ma-schicht-unterkunft",
+    "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "ma-schlank",
     "datei": "src/ma/MaSchlank.jsx",
     "zeile": 63
+   },
+   {
+    "anker": "ma-stunden-kopf",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21259
    },
    {
     "anker": "ma-tab-",
@@ -2387,6 +2902,31 @@
     "anker": "ma-tabbar",
     "datei": "src/legacy/App.jsx",
     "zeile": 19914
+   },
+   {
+    "anker": "ma-tutorial",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19798
+   },
+   {
+    "anker": "ma-unterkunft-kommend",
+    "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "ma-unterkunft-kommend.eintrag",
+    "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "ma-unterkunft-problem",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20149
+   },
+   {
+    "anker": "ma-verfuegbarkeit",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21838
    },
    {
     "anker": "ma.abweichung",
@@ -2509,6 +3049,26 @@
     "zeile": 44
    },
    {
+    "anker": "material.baustellen-ausgabe",
+    "datei": "src/modules/material/components/BaustellenQr.jsx",
+    "zeile": 124
+   },
+   {
+    "anker": "material.baustellen-ausgabe-buchen",
+    "datei": "src/modules/material/components/BaustellenQr.jsx",
+    "zeile": 140
+   },
+   {
+    "anker": "material.kamera-code",
+    "datei": "src/modules/material/components/MaterialScan.jsx",
+    "zeile": 133
+   },
+   {
+    "anker": "material.kamera-fehler",
+    "datei": "src/modules/material/components/MaterialScan.jsx",
+    "zeile": 131
+   },
+   {
     "anker": "menue-eintrag-",
     "datei": "src/legacy/App.jsx",
     "zeile": 5358
@@ -2562,6 +3122,66 @@
     "anker": "menue-tutorial",
     "datei": "src/legacy/App.jsx",
     "zeile": 5267
+   },
+   {
+    "anker": "mitarbeiter-checkin",
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "mitarbeiter-fahrgemeinschaft",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20217
+   },
+   {
+    "anker": "mitarbeiter-gespraech",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21519
+   },
+   {
+    "anker": "mitarbeiter-ist-zeit",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21103
+   },
+   {
+    "anker": "mitarbeiter-kraftstoff-beleg",
+    "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
+    "zeile": 470
+   },
+   {
+    "anker": "mitarbeiter-notfall",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21173
+   },
+   {
+    "anker": "mitarbeiter-psa",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21126
+   },
+   {
+    "anker": "mitarbeiter-schwarzes-brett",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "mitarbeiter-sonstige",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21525
+   },
+   {
+    "anker": "mitarbeiter-stunden",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21257
+   },
+   {
+    "anker": "mitarbeiter-tausch",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21526
+   },
+   {
+    "anker": "mitarbeiter-tausch-antwort",
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "zeile": 408
    },
    {
     "anker": "mobbar",
@@ -2662,6 +3282,16 @@
     "anker": "plan.import-vorschau",
     "datei": "src/legacy/App.jsx",
     "zeile": 3207
+   },
+   {
+    "anker": "push.aktiv",
+    "datei": "src/modules/notifications/components/PushOptIn.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "push.aktivieren",
+    "datei": "src/modules/notifications/components/PushOptIn.jsx",
+    "zeile": 98
    },
    {
     "anker": "pw-eigene-akte",
@@ -3397,6 +4027,456 @@
     "anker": "vorlage-unterschrift-flaeche",
     "datei": "src/components/VorlageUnterschrift.jsx",
     "zeile": 80
+   },
+   {
+    "anker": "ze-abr",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1472
+   },
+   {
+    "anker": "ze-abr-abbrechen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1635
+   },
+   {
+    "anker": "ze-abr-abweichung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1494
+   },
+   {
+    "anker": "ze-abr-beleg",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1531
+   },
+   {
+    "anker": "ze-abr-blick",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1550
+   },
+   {
+    "anker": "ze-abr-eingabe-beleg",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1618
+   },
+   {
+    "anker": "ze-abr-eingabe-kategorie",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1591
+   },
+   {
+    "anker": "ze-abr-euro",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1506
+   },
+   {
+    "anker": "ze-abr-form",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1573
+   },
+   {
+    "anker": "ze-abr-gesehen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1562
+   },
+   {
+    "anker": "ze-abr-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1522
+   },
+   {
+    "anker": "ze-abr-minuten",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1487
+   },
+   {
+    "anker": "ze-abr-nachtrag",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1647
+   },
+   {
+    "anker": "ze-abr-nachtrag-hinweis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1575
+   },
+   {
+    "anker": "ze-abr-nachtrag-marke",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1539
+   },
+   {
+    "anker": "ze-abr-oeffnen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1641
+   },
+   {
+    "anker": "ze-abr-offen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1488
+   },
+   {
+    "anker": "ze-abr-ohne-basis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1514
+   },
+   {
+    "anker": "ze-abr-ohne-vorschlag",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1477
+   },
+   {
+    "anker": "ze-abr-speichern",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1631
+   },
+   {
+    "anker": "ze-abr-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1407
+   },
+   {
+    "anker": "ze-abr-vorschlag",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1474
+   },
+   {
+    "anker": "ze-abr-wert",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1484
+   },
+   {
+    "anker": "ze-abr-zurueck",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1654
+   },
+   {
+    "anker": "ze-abschluss",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 824
+   },
+   {
+    "anker": "ze-abschluss-ungesehen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 854
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-frei",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 864
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-keine",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 859
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-offen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 872
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 856
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-zahl",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 862
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-zeile",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 868
+   },
+   {
+    "anker": "ze-abwesenheit",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1051
+   },
+   {
+    "anker": "ze-alle-anwesend",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 977
+   },
+   {
+    "anker": "ze-chip-abweichung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1194
+   },
+   {
+    "anker": "ze-chip-abwesenheit",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1132
+   },
+   {
+    "anker": "ze-chip-durchfuehrung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1251
+   },
+   {
+    "anker": "ze-chip-korrekturen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1294
+   },
+   {
+    "anker": "ze-chip-praesenz",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1207
+   },
+   {
+    "anker": "ze-detail",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1303
+   },
+   {
+    "anker": "ze-detail-ohne-quelle",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1312
+   },
+   {
+    "anker": "ze-detail-quelle",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1310
+   },
+   {
+    "anker": "ze-doppelt-eingeteilt",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1141
+   },
+   {
+    "anker": "ze-durch-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1265
+   },
+   {
+    "anker": "ze-durch-wahl",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1257
+   },
+   {
+    "anker": "ze-export-lnw",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 819
+   },
+   {
+    "anker": "ze-export-nachweis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 814
+   },
+   {
+    "anker": "ze-filter",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 884
+   },
+   {
+    "anker": "ze-filter-baustelle",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 899
+   },
+   {
+    "anker": "ze-filter-kanal",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 915
+   },
+   {
+    "anker": "ze-filter-person",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 907
+   },
+   {
+    "anker": "ze-gitter",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 956
+   },
+   {
+    "anker": "ze-gruppe",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 958
+   },
+   {
+    "anker": "ze-historie",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1275
+   },
+   {
+    "anker": "ze-historie-tafel",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1676
+   },
+   {
+    "anker": "ze-historie-zu",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1680
+   },
+   {
+    "anker": "ze-ist-bis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1154
+   },
+   {
+    "anker": "ze-ist-freigeben",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1182
+   },
+   {
+    "anker": "ze-ist-gemeldet",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1147
+   },
+   {
+    "anker": "ze-ist-geprueft",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1189
+   },
+   {
+    "anker": "ze-ist-korrigiert",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1189
+   },
+   {
+    "anker": "ze-ist-speichern",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1156
+   },
+   {
+    "anker": "ze-ist-von",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1151
+   },
+   {
+    "anker": "ze-journal-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1741
+   },
+   {
+    "anker": "ze-kanal",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1247
+   },
+   {
+    "anker": "ze-kasten",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 973
+   },
+   {
+    "anker": "ze-kasten-durchgefuehrt",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 987
+   },
+   {
+    "anker": "ze-klaerung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1280
+   },
+   {
+    "anker": "ze-klaerung-liste",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1725
+   },
+   {
+    "anker": "ze-klaerung-n",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1290
+   },
+   {
+    "anker": "ze-klaerung-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1719
+   },
+   {
+    "anker": "ze-kopf",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 808
+   },
+   {
+    "anker": "ze-kopf-abrechnung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1006
+   },
+   {
+    "anker": "ze-korrektur",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1277
+   },
+   {
+    "anker": "ze-leer-filter",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 947
+   },
+   {
+    "anker": "ze-leer-sicht",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 935
+   },
+   {
+    "anker": "ze-leer-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 940
+   },
+   {
+    "anker": "ze-meldung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 924
+   },
+   {
+    "anker": "ze-nach-plan",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 982
+   },
+   {
+    "anker": "ze-ohne-befund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1242
+   },
+   {
+    "anker": "ze-praesenz-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1225
+   },
+   {
+    "anker": "ze-praesenz-grund-hinweis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1237
+   },
+   {
+    "anker": "ze-praesenz-wahl",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1213
+   },
+   {
+    "anker": "ze-ruecknahme",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1055
+   },
+   {
+    "anker": "ze-schirm",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 807
+   },
+   {
+    "anker": "ze-unten",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1050
+   },
+   {
+    "anker": "ze-wo",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 834
+   },
+   {
+    "anker": "ze-zeile",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1128
+   },
+   {
+    "anker": "ze-zelle-schliessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1315
+   },
+   {
+    "anker": "ze-zusatz-fehlt",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 926
    }
   ],
   "*ma": [
@@ -3816,6 +4896,426 @@
     "zeile": 786
    },
    {
+    "anker": "bestaetigung.ja",
+    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "bestaetigung.nein",
+    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
+    "zeile": 151
+   },
+   {
+    "anker": "bestaetigung.uhrzeit-geaendert",
+    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "bestaetigung.zeile",
+    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "dokument.abgelehnt",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1161
+   },
+   {
+    "anker": "dokument.aktionen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1075
+   },
+   {
+    "anker": "dokument.app-senden",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1140
+   },
+   {
+    "anker": "dokument.archivieren",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1130
+   },
+   {
+    "anker": "dokument.bearbeiten",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1083
+   },
+   {
+    "anker": "dokument.blockschrift-hinweis",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1645
+   },
+   {
+    "anker": "dokument.dimensionen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1189
+   },
+   {
+    "anker": "dokument.drucken",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1126
+   },
+   {
+    "anker": "dokument.empfaenger",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1368
+   },
+   {
+    "anker": "dokument.empfaenger-waehlen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1382
+   },
+   {
+    "anker": "dokument.freigeben",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1095
+   },
+   {
+    "anker": "dokument.kopf",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 994
+   },
+   {
+    "anker": "dokument.korrektur-anfordern",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1109
+   },
+   {
+    "anker": "dokument.korrekturanfragen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1296
+   },
+   {
+    "anker": "dokument.kunde-angabe",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1810
+   },
+   {
+    "anker": "dokument.kunde-fehler",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1813
+   },
+   {
+    "anker": "dokument.kunde-fertig",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1819
+   },
+   {
+    "anker": "dokument.kunde-name",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1801
+   },
+   {
+    "anker": "dokument.kunde-name-hinweis",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1803
+   },
+   {
+    "anker": "dokument.kunde-pad",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1797
+   },
+   {
+    "anker": "dokument.kundenmodus-oeffnen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1608
+   },
+   {
+    "anker": "dokument.leser",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 391
+   },
+   {
+    "anker": "dokument.leser-blatt",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 409
+   },
+   {
+    "anker": "dokument.leser-feld",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 413
+   },
+   {
+    "anker": "dokument.leser-flaeche",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 407
+   },
+   {
+    "anker": "dokument.leser-ohne-original",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 394
+   },
+   {
+    "anker": "dokument.leser-pad",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 385
+   },
+   {
+    "anker": "dokument.leser-quer",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 457
+   },
+   {
+    "anker": "dokument.leser-schliessen",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 378
+   },
+   {
+    "anker": "dokument.leser-seite",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 446
+   },
+   {
+    "anker": "dokument.leser-seite-vor",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 453
+   },
+   {
+    "anker": "dokument.leser-seite-zurueck",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 449
+   },
+   {
+    "anker": "dokument.leser-unterschreiben",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 475
+   },
+   {
+    "anker": "dokument.leser-zone",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 468
+   },
+   {
+    "anker": "dokument.leser-zoom-breite",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 431
+   },
+   {
+    "anker": "dokument.leser-zoom-minus",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 442
+   },
+   {
+    "anker": "dokument.leser-zoom-plus",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 439
+   },
+   {
+    "anker": "dokument.leser-zoom-seite",
+    "datei": "src/components/DokumentLeser.jsx",
+    "zeile": 435
+   },
+   {
+    "anker": "dokument.neue-version",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1165
+   },
+   {
+    "anker": "dokument.offen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1441
+   },
+   {
+    "anker": "dokument.pdf",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1121
+   },
+   {
+    "anker": "dokument.pdf-ansehen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1116
+   },
+   {
+    "anker": "dokument.pdf-ansicht",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1330
+   },
+   {
+    "anker": "dokument.pdf-ansicht.bauueberwacher",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1064
+   },
+   {
+    "anker": "dokument.pdf-ansicht.bauueberwacher-grund",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1070
+   },
+   {
+    "anker": "dokument.pdf-ansicht.gekuerzt",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1350
+   },
+   {
+    "anker": "dokument.pdf-ansicht.herunterladen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1335
+   },
+   {
+    "anker": "dokument.pdf-ansicht.lesen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1341
+   },
+   {
+    "anker": "dokument.pdf-ansicht.schliessen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1348
+   },
+   {
+    "anker": "dokument.pdf-ansicht.unterschreiben",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1060
+   },
+   {
+    "anker": "dokument.pdf-ansicht.unterschreiben-grund",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1068
+   },
+   {
+    "anker": "dokument.refus",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1034
+   },
+   {
+    "anker": "dokument.rueckgabe",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1716
+   },
+   {
+    "anker": "dokument.rueckgabe-waehlen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1732
+   },
+   {
+    "anker": "dokument.sammelverantwortlicher",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1410
+   },
+   {
+    "anker": "dokument.sammelverantwortlicher-waehlen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1422
+   },
+   {
+    "anker": "dokument.schirm",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 993
+   },
+   {
+    "anker": "dokument.schliessen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1029
+   },
+   {
+    "anker": "dokument.synthese",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1210
+   },
+   {
+    "anker": "dokument.system-erzeugt",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1041
+   },
+   {
+    "anker": "dokument.umlauf",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1267
+   },
+   {
+    "anker": "dokument.unterschrieben",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1157
+   },
+   {
+    "anker": "dokument.unterschrift-abbrechen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1670
+   },
+   {
+    "anker": "dokument.unterschrift-fehler",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1674
+   },
+   {
+    "anker": "dokument.unterschrift-leiste",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1056
+   },
+   {
+    "anker": "dokument.unterschrift-lesen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1615
+   },
+   {
+    "anker": "dokument.unterschrift-lesen-im-pad",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1627
+   },
+   {
+    "anker": "dokument.unterschrift-oeffnen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1620
+   },
+   {
+    "anker": "dokument.unterschrift-pad",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1624
+   },
+   {
+    "anker": "dokument.unterschrift-speichern",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1668
+   },
+   {
+    "anker": "dokument.unterschrift-titel",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1624
+   },
+   {
+    "anker": "dokument.unterschrift-zone",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1592
+   },
+   {
+    "anker": "dokument.unterschriften",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1585
+   },
+   {
+    "anker": "dokument.verlauf",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1762
+   },
+   {
+    "anker": "dokument.versenden",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1152
+   },
+   {
+    "anker": "dokument.version-oeffnen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1749
+   },
+   {
+    "anker": "dokument.versionen",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1743
+   },
+   {
+    "anker": "dokument.vorschau",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1460
+   },
+   {
+    "anker": "dokument.whatsapp",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1134
+   },
+   {
+    "anker": "dokument.zurueck-an-manager",
+    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "zeile": 1147
+   },
+   {
     "anker": "fuhrpark-qr-selfservice-ma",
     "datei": "src/legacy/App.jsx",
     "zeile": 20428
@@ -3849,6 +5349,11 @@
     "anker": "glocke.korrektur-grund",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",
     "zeile": 88
+   },
+   {
+    "anker": "heute.abweichung.tor",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19991
    },
    {
     "anker": "import-vorschau",
@@ -3953,27 +5458,47 @@
    {
     "anker": "josan-anderswo",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 143
+    "zeile": 174
    },
    {
     "anker": "josan-anderswo-zahl",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 145
+    "zeile": 176
    },
    {
     "anker": "josan-band",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 119
+    "zeile": 137
+   },
+   {
+    "anker": "josan-band-art",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 140
+   },
+   {
+    "anker": "josan-band-auf",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 126
+   },
+   {
+    "anker": "josan-band-einklappen",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 128
    },
    {
     "anker": "josan-band-kopf",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 120
+    "zeile": 151
    },
    {
     "anker": "josan-band-weitere",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 132
+    "zeile": 141
+   },
+   {
+    "anker": "josan-band-zeile",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 138
    },
    {
     "anker": "josan-dimension",
@@ -3993,17 +5518,17 @@
    {
     "anker": "josan-knopf",
     "datei": "src/modules/smart/components/JosanKnopf.jsx",
-    "zeile": 37
+    "zeile": 55
    },
    {
     "anker": "josan-knopf-zahl",
     "datei": "src/modules/smart/components/JosanKnopf.jsx",
-    "zeile": 41
+    "zeile": 59
    },
    {
     "anker": "josan-nicht-gelesen",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 121
+    "zeile": 152
    },
    {
     "anker": "josan-satz",
@@ -4031,6 +5556,51 @@
     "zeile": 83
    },
    {
+    "anker": "kraftstoff.meine-anfragen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+    "zeile": 28
+   },
+   {
+    "anker": "kraftstoff.meine-woche",
+    "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "kraftstoff.motiv-",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 634
+   },
+   {
+    "anker": "kraftstoff.motiv-schicht",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 621
+   },
+   {
+    "anker": "kraftstoff.neue-anfrage",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "kraftstoff.schicht-heute",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 644
+   },
+   {
+    "anker": "kraftstoff.schicht-heute-uebernehmen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 647
+   },
+   {
+    "anker": "kraftstoff.treffpunkt-uebernehmen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 112
+   },
+   {
+    "anker": "kraftstoff.verbrauch-quelle",
+    "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+    "zeile": 47
+   },
+   {
     "anker": "kundenmodus",
     "datei": "src/components/KundenModus.jsx",
     "zeile": 81
@@ -4039,6 +5609,36 @@
     "anker": "kundenmodus.abmelden",
     "datei": "src/components/KundenModus.jsx",
     "zeile": 153
+   },
+   {
+    "anker": "kundenmodus.an-sakra",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 363
+   },
+   {
+    "anker": "kundenmodus.anfrage",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 480
+   },
+   {
+    "anker": "kundenmodus.anfrage-senden",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 495
+   },
+   {
+    "anker": "kundenmodus.anfrage-zurueck",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 500
+   },
+   {
+    "anker": "kundenmodus.angabe",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 419
+   },
+   {
+    "anker": "kundenmodus.ansehen",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 384
    },
    {
     "anker": "kundenmodus.ausgang",
@@ -4051,9 +5651,94 @@
     "zeile": 145
    },
    {
+    "anker": "kundenmodus.ausstehend",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 525
+   },
+   {
+    "anker": "kundenmodus.bestaetigen",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 471
+   },
+   {
+    "anker": "kundenmodus.blockschrift-hinweis",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 413
+   },
+   {
+    "anker": "kundenmodus.dokument",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 373
+   },
+   {
+    "anker": "kundenmodus.entscheidung",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 427
+   },
+   {
     "anker": "kundenmodus.entsperren",
     "datei": "src/components/KundenModus.jsx",
     "zeile": 149
+   },
+   {
+    "anker": "kundenmodus.fehler",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 504
+   },
+   {
+    "anker": "kundenmodus.fertig",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 519
+   },
+   {
+    "anker": "kundenmodus.gespeichert",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 524
+   },
+   {
+    "anker": "kundenmodus.grund",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 487
+   },
+   {
+    "anker": "kundenmodus.kopf",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 360
+   },
+   {
+    "anker": "kundenmodus.korrektur",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 439
+   },
+   {
+    "anker": "kundenmodus.kundenname",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 408
+   },
+   {
+    "anker": "kundenmodus.lesen-vor-unterschrift",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 454
+   },
+   {
+    "anker": "kundenmodus.name",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 402
+   },
+   {
+    "anker": "kundenmodus.ohne-netz",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 368
+   },
+   {
+    "anker": "kundenmodus.pad",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 449
+   },
+   {
+    "anker": "kundenmodus.papier",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 443
    },
    {
     "anker": "kundenmodus.passwort",
@@ -4061,9 +5746,34 @@
     "zeile": 141
    },
    {
+    "anker": "kundenmodus.rueckgabe",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 540
+   },
+   {
+    "anker": "kundenmodus.seiten",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 385
+   },
+   {
     "anker": "kundenmodus.sperre",
     "datei": "src/components/KundenModus.jsx",
     "zeile": 172
+   },
+   {
+    "anker": "kundenmodus.unterschreiben",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 432
+   },
+   {
+    "anker": "kundenmodus.zoom",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 390
+   },
+   {
+    "anker": "kundenmodus.zurueck",
+    "datei": "src/components/KundenModus.jsx",
+    "zeile": 475
    },
    {
     "anker": "kundenmodus.zurueck-zum-kunden",
@@ -4074,6 +5784,56 @@
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "lage-ma",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "lage-ma-dimension",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 102
+   },
+   {
+    "anker": "lage-ma-dimension-oeffnen",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 105
+   },
+   {
+    "anker": "lage-ma-grund",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "lage-ma-horizont",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 27
+   },
+   {
+    "anker": "lage-ma-nachweis",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 60
+   },
+   {
+    "anker": "lage-ma-offen",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 37
+   },
+   {
+    "anker": "lage-ma-punkt",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "lage-ma-stumm",
+    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "lage-ma.tor",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19961
    },
    {
     "anker": "ln-unterwegs",
@@ -4261,6 +6021,171 @@
     "zeile": 316
    },
    {
+    "anker": "lnw-bearbeiten",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "lnw-bearbeiten.feld",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 204
+   },
+   {
+    "anker": "lnw-bearbeiten.feld-zuruecksetzen",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 208
+   },
+   {
+    "anker": "lnw-bearbeiten.gesperrt",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "lnw-bearbeiten.refus",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 187
+   },
+   {
+    "anker": "lnw-bearbeiten.schliessen",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "lnw-bearbeiten.speichern",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 291
+   },
+   {
+    "anker": "lnw-bearbeiten.tabelle-oeffnen",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 220
+   },
+   {
+    "anker": "lnw-bearbeiten.verwerfen",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 299
+   },
+   {
+    "anker": "lnw-bearbeiten.zeile",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 234
+   },
+   {
+    "anker": "lnw-bearbeiten.zelle",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 272
+   },
+   {
+    "anker": "lnw-bearbeiten.zelle-zuruecksetzen",
+    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "zeile": 276
+   },
+   {
+    "anker": "ma-antrag-kraftstoff",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21510
+   },
+   {
+    "anker": "ma-antrag-urlaub",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21517
+   },
+   {
+    "anker": "ma-anwesenheit-",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20956
+   },
+   {
+    "anker": "ma-chat-oeffnen-fehler",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 201
+   },
+   {
+    "anker": "ma-chat.fil.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 212
+   },
+   {
+    "anker": "ma-chat.lesung-zuruecknehmen",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 481
+   },
+   {
+    "anker": "ma-chat.nachricht-bearbeiten.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 548
+   },
+   {
+    "anker": "ma-chat.nachricht-speichern.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 568
+   },
+   {
+    "anker": "ma-chat.nachricht-text.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 564
+   },
+   {
+    "anker": "ma-chat.nachricht-zurueckziehen.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 550
+   },
+   {
+    "anker": "ma-chat.nachricht.",
+    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+    "zeile": 532
+   },
+   {
+    "anker": "ma-dokument",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "ma-dokument-ohne-netz",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 475
+   },
+   {
+    "anker": "ma-dokument-ohne-vorlage",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 283
+   },
+   {
+    "anker": "ma-dokument-tor",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 19999
+   },
+   {
+    "anker": "ma-dokument-ungelesen",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 273
+   },
+   {
+    "anker": "ma-dokument-unterwegs",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 480
+   },
+   {
+    "anker": "ma-dokument-unterwegs-geste",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 482
+   },
+   {
+    "anker": "ma-dokument-weg",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 278
+   },
+   {
+    "anker": "ma-dokument-zurueck",
+    "datei": "src/components/MaDokument.jsx",
+    "zeile": 77
+   },
+   {
+    "anker": "ma-fg-abgesprungen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20272
+   },
+   {
     "anker": "ma-fz-adac",
     "datei": "src/legacy/App.jsx",
     "zeile": 20438
@@ -4276,9 +6201,124 @@
     "zeile": 19794
    },
    {
+    "anker": "ma-ist-abgerechnet",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21095
+   },
+   {
+    "anker": "ma-ln-monat-zu",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21081
+   },
+   {
+    "anker": "ma-material-scan",
+    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+    "zeile": 201
+   },
+   {
+    "anker": "ma-plan-beleg-zeile",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "ma-plan-erinnerungen",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "ma-plan-fahrzeug",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 91
+   },
+   {
+    "anker": "ma-plan-freie-tage",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "ma-plan-ln-zeile",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "ma-plan-naechste",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20850
+   },
+   {
+    "anker": "ma-plan-treffpunkt",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 24
+   },
+   {
+    "anker": "ma-plan.push",
+    "datei": "src/modules/ma/maPlanSchirm.jsx",
+    "zeile": 87
+   },
+   {
+    "anker": "ma-profil.benachrichtigungen",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21852
+   },
+   {
+    "anker": "ma-profil.profilwahl",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21855
+   },
+   {
+    "anker": "ma-profilwahl",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21857
+   },
+   {
+    "anker": "ma-sakra-zeit",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20797
+   },
+   {
+    "anker": "ma-schicht-adresse",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "ma-schicht-fahrzeug",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 63
+   },
+   {
+    "anker": "ma-schicht-material",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "ma-schicht-sap",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "ma-schicht-share",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "ma-schicht-team",
+    "datei": "src/components/MaSchichtInfo.jsx",
+    "zeile": 54
+   },
+   {
+    "anker": "ma-schicht-unterkunft",
+    "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+    "zeile": 26
+   },
+   {
     "anker": "ma-schlank",
     "datei": "src/ma/MaSchlank.jsx",
     "zeile": 63
+   },
+   {
+    "anker": "ma-stunden-kopf",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21259
    },
    {
     "anker": "ma-tab-",
@@ -4294,6 +6334,26 @@
     "anker": "ma-tutorial",
     "datei": "src/legacy/App.jsx",
     "zeile": 19798
+   },
+   {
+    "anker": "ma-unterkunft-kommend",
+    "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+    "zeile": 43
+   },
+   {
+    "anker": "ma-unterkunft-kommend.eintrag",
+    "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "ma-unterkunft-problem",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20149
+   },
+   {
+    "anker": "ma-verfuegbarkeit",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21838
    },
    {
     "anker": "ma.abweichung",
@@ -4416,9 +6476,99 @@
     "zeile": 44
    },
    {
+    "anker": "material.baustellen-ausgabe",
+    "datei": "src/modules/material/components/BaustellenQr.jsx",
+    "zeile": 124
+   },
+   {
+    "anker": "material.baustellen-ausgabe-buchen",
+    "datei": "src/modules/material/components/BaustellenQr.jsx",
+    "zeile": 140
+   },
+   {
+    "anker": "material.kamera-code",
+    "datei": "src/modules/material/components/MaterialScan.jsx",
+    "zeile": 133
+   },
+   {
+    "anker": "material.kamera-fehler",
+    "datei": "src/modules/material/components/MaterialScan.jsx",
+    "zeile": 131
+   },
+   {
+    "anker": "mitarbeiter-checkin",
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "mitarbeiter-fahrgemeinschaft",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20217
+   },
+   {
+    "anker": "mitarbeiter-gespraech",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21519
+   },
+   {
+    "anker": "mitarbeiter-ist-zeit",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21103
+   },
+   {
+    "anker": "mitarbeiter-kraftstoff-beleg",
+    "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
+    "zeile": 470
+   },
+   {
+    "anker": "mitarbeiter-notfall",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21173
+   },
+   {
+    "anker": "mitarbeiter-psa",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21126
+   },
+   {
+    "anker": "mitarbeiter-schwarzes-brett",
+    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "mitarbeiter-sonstige",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21525
+   },
+   {
+    "anker": "mitarbeiter-stunden",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21257
+   },
+   {
+    "anker": "mitarbeiter-tausch",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21526
+   },
+   {
+    "anker": "mitarbeiter-tausch-antwort",
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "zeile": 408
+   },
+   {
     "anker": "plan.import-vorschau",
     "datei": "src/legacy/App.jsx",
     "zeile": 3207
+   },
+   {
+    "anker": "push.aktiv",
+    "datei": "src/modules/notifications/components/PushOptIn.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "push.aktivieren",
+    "datei": "src/modules/notifications/components/PushOptIn.jsx",
+    "zeile": 98
    },
    {
     "anker": "pw-eigene-akte",
@@ -5024,6 +7174,481 @@
     "anker": "tutorial.zurueck",
     "datei": "src/modules/tutorial/TutorialSpieler.jsx",
     "zeile": 315
+   },
+   {
+    "anker": "vorlage-unterschrift",
+    "datei": "src/components/VorlageUnterschrift.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "vorlage-unterschrift-blatt",
+    "datei": "src/components/VorlageUnterschrift.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "vorlage-unterschrift-blatt-schalter",
+    "datei": "src/components/VorlageUnterschrift.jsx",
+    "zeile": 69
+   },
+   {
+    "anker": "vorlage-unterschrift-feld",
+    "datei": "src/components/VorlageUnterschrift.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "vorlage-unterschrift-flaeche",
+    "datei": "src/components/VorlageUnterschrift.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "ze-abr",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1472
+   },
+   {
+    "anker": "ze-abr-abbrechen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1635
+   },
+   {
+    "anker": "ze-abr-abweichung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1494
+   },
+   {
+    "anker": "ze-abr-beleg",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1531
+   },
+   {
+    "anker": "ze-abr-blick",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1550
+   },
+   {
+    "anker": "ze-abr-eingabe-beleg",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1618
+   },
+   {
+    "anker": "ze-abr-eingabe-kategorie",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1591
+   },
+   {
+    "anker": "ze-abr-euro",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1506
+   },
+   {
+    "anker": "ze-abr-form",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1573
+   },
+   {
+    "anker": "ze-abr-gesehen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1562
+   },
+   {
+    "anker": "ze-abr-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1522
+   },
+   {
+    "anker": "ze-abr-minuten",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1487
+   },
+   {
+    "anker": "ze-abr-nachtrag",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1647
+   },
+   {
+    "anker": "ze-abr-nachtrag-hinweis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1575
+   },
+   {
+    "anker": "ze-abr-nachtrag-marke",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1539
+   },
+   {
+    "anker": "ze-abr-oeffnen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1641
+   },
+   {
+    "anker": "ze-abr-offen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1488
+   },
+   {
+    "anker": "ze-abr-ohne-basis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1514
+   },
+   {
+    "anker": "ze-abr-ohne-vorschlag",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1477
+   },
+   {
+    "anker": "ze-abr-speichern",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1631
+   },
+   {
+    "anker": "ze-abr-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1407
+   },
+   {
+    "anker": "ze-abr-vorschlag",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1474
+   },
+   {
+    "anker": "ze-abr-wert",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1484
+   },
+   {
+    "anker": "ze-abr-zurueck",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1654
+   },
+   {
+    "anker": "ze-abschluss",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 824
+   },
+   {
+    "anker": "ze-abschluss-ungesehen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 854
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-frei",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 864
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-keine",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 859
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-offen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 872
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 856
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-zahl",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 862
+   },
+   {
+    "anker": "ze-abschluss-ungesehen-zeile",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 868
+   },
+   {
+    "anker": "ze-abwesenheit",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1051
+   },
+   {
+    "anker": "ze-alle-anwesend",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 977
+   },
+   {
+    "anker": "ze-chip-abweichung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1194
+   },
+   {
+    "anker": "ze-chip-abwesenheit",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1132
+   },
+   {
+    "anker": "ze-chip-durchfuehrung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1251
+   },
+   {
+    "anker": "ze-chip-korrekturen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1294
+   },
+   {
+    "anker": "ze-chip-praesenz",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1207
+   },
+   {
+    "anker": "ze-detail",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1303
+   },
+   {
+    "anker": "ze-detail-ohne-quelle",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1312
+   },
+   {
+    "anker": "ze-detail-quelle",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1310
+   },
+   {
+    "anker": "ze-doppelt-eingeteilt",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1141
+   },
+   {
+    "anker": "ze-durch-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1265
+   },
+   {
+    "anker": "ze-durch-wahl",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1257
+   },
+   {
+    "anker": "ze-export-lnw",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 819
+   },
+   {
+    "anker": "ze-export-nachweis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 814
+   },
+   {
+    "anker": "ze-filter",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 884
+   },
+   {
+    "anker": "ze-filter-baustelle",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 899
+   },
+   {
+    "anker": "ze-filter-kanal",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 915
+   },
+   {
+    "anker": "ze-filter-person",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 907
+   },
+   {
+    "anker": "ze-gitter",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 956
+   },
+   {
+    "anker": "ze-gruppe",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 958
+   },
+   {
+    "anker": "ze-historie",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1275
+   },
+   {
+    "anker": "ze-historie-tafel",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1676
+   },
+   {
+    "anker": "ze-historie-zu",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1680
+   },
+   {
+    "anker": "ze-ist-bis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1154
+   },
+   {
+    "anker": "ze-ist-freigeben",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1182
+   },
+   {
+    "anker": "ze-ist-gemeldet",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1147
+   },
+   {
+    "anker": "ze-ist-geprueft",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1189
+   },
+   {
+    "anker": "ze-ist-korrigiert",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1189
+   },
+   {
+    "anker": "ze-ist-speichern",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1156
+   },
+   {
+    "anker": "ze-ist-von",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1151
+   },
+   {
+    "anker": "ze-journal-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1741
+   },
+   {
+    "anker": "ze-kanal",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1247
+   },
+   {
+    "anker": "ze-kasten",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 973
+   },
+   {
+    "anker": "ze-kasten-durchgefuehrt",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 987
+   },
+   {
+    "anker": "ze-klaerung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1280
+   },
+   {
+    "anker": "ze-klaerung-liste",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1725
+   },
+   {
+    "anker": "ze-klaerung-n",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1290
+   },
+   {
+    "anker": "ze-klaerung-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1719
+   },
+   {
+    "anker": "ze-kopf",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 808
+   },
+   {
+    "anker": "ze-kopf-abrechnung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1006
+   },
+   {
+    "anker": "ze-korrektur",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1277
+   },
+   {
+    "anker": "ze-leer-filter",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 947
+   },
+   {
+    "anker": "ze-leer-sicht",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 935
+   },
+   {
+    "anker": "ze-leer-ungemessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 940
+   },
+   {
+    "anker": "ze-meldung",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 924
+   },
+   {
+    "anker": "ze-nach-plan",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 982
+   },
+   {
+    "anker": "ze-ohne-befund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1242
+   },
+   {
+    "anker": "ze-praesenz-grund",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1225
+   },
+   {
+    "anker": "ze-praesenz-grund-hinweis",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1237
+   },
+   {
+    "anker": "ze-praesenz-wahl",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1213
+   },
+   {
+    "anker": "ze-ruecknahme",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1055
+   },
+   {
+    "anker": "ze-schirm",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 807
+   },
+   {
+    "anker": "ze-unten",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1050
+   },
+   {
+    "anker": "ze-wo",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 834
+   },
+   {
+    "anker": "ze-zeile",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1128
+   },
+   {
+    "anker": "ze-zelle-schliessen",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 1315
+   },
+   {
+    "anker": "ze-zusatz-fehlt",
+    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+    "zeile": 926
    }
   ],
   "abweichungen": [
@@ -17347,2635 +19972,6 @@
     "zeile": 926
    }
   ],
-  "ma:antr": [
-   {
-    "anker": "kraftstoff.meine-anfragen",
-    "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
-    "zeile": 28
-   },
-   {
-    "anker": "kraftstoff.meine-woche",
-    "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
-    "zeile": 78
-   },
-   {
-    "anker": "kraftstoff.motiv-",
-    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 634
-   },
-   {
-    "anker": "kraftstoff.motiv-schicht",
-    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 621
-   },
-   {
-    "anker": "kraftstoff.neue-anfrage",
-    "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
-    "zeile": 29
-   },
-   {
-    "anker": "kraftstoff.schicht-heute",
-    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 644
-   },
-   {
-    "anker": "kraftstoff.schicht-heute-uebernehmen",
-    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 647
-   },
-   {
-    "anker": "kraftstoff.treffpunkt-uebernehmen",
-    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 112
-   },
-   {
-    "anker": "kraftstoff.verbrauch-quelle",
-    "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "zeile": 47
-   },
-   {
-    "anker": "lade.wache",
-    "datei": "src/components/LadeWache.jsx",
-    "zeile": 19
-   },
-   {
-    "anker": "ma-antrag-kraftstoff",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21510
-   },
-   {
-    "anker": "ma-antrag-urlaub",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21517
-   },
-   {
-    "anker": "mitarbeiter-checkin",
-    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "zeile": 57
-   },
-   {
-    "anker": "mitarbeiter-gespraech",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21519
-   },
-   {
-    "anker": "mitarbeiter-kraftstoff-beleg",
-    "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
-    "zeile": 470
-   },
-   {
-    "anker": "mitarbeiter-sonstige",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21525
-   },
-   {
-    "anker": "mitarbeiter-tausch",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21526
-   },
-   {
-    "anker": "mitarbeiter-tausch-antwort",
-    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-    "zeile": 408
-   }
-  ],
-  "ma:chat": [
-   {
-    "anker": "lade.wache",
-    "datei": "src/components/LadeWache.jsx",
-    "zeile": 19
-   },
-   {
-    "anker": "ma-chat-oeffnen-fehler",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 201
-   },
-   {
-    "anker": "ma-chat.fil.",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 212
-   },
-   {
-    "anker": "ma-chat.lesung-zuruecknehmen",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 481
-   },
-   {
-    "anker": "ma-chat.nachricht-bearbeiten.",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 548
-   },
-   {
-    "anker": "ma-chat.nachricht-speichern.",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 568
-   },
-   {
-    "anker": "ma-chat.nachricht-text.",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 564
-   },
-   {
-    "anker": "ma-chat.nachricht-zurueckziehen.",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 550
-   },
-   {
-    "anker": "ma-chat.nachricht.",
-    "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-    "zeile": 532
-   },
-   {
-    "anker": "mitarbeiter-schwarzes-brett",
-    "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
-    "zeile": 82
-   }
-  ],
-  "ma:heute": [
-   {
-    "anker": "assistent.auftraege",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 53
-   },
-   {
-    "anker": "assistent.auftraege.leer",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 71
-   },
-   {
-    "anker": "assistent.auftraege.ungelesen",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 69
-   },
-   {
-    "anker": "assistent.auftraege.wartet",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 64
-   },
-   {
-    "anker": "assistent.auftraege.zahl",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 57
-   },
-   {
-    "anker": "assistent.auftrag",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 80
-   },
-   {
-    "anker": "assistent.auftrag.annehmen",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 97
-   },
-   {
-    "anker": "assistent.auftrag.grund",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 91
-   },
-   {
-    "anker": "assistent.auftrag.stand",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 84
-   },
-   {
-    "anker": "assistent.auftrag.stufe",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 82
-   },
-   {
-    "anker": "assistent.auftrag.verwerfen",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 101
-   },
-   {
-    "anker": "assistent.auftrag.wer",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 86
-   },
-   {
-    "anker": "assistent.auftrag.zeit",
-    "datei": "src/modules/assistent/components/AuftraegeListe.jsx",
-    "zeile": 87
-   },
-   {
-    "anker": "assistent.befehl",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 52
-   },
-   {
-    "anker": "assistent.befehl.bericht",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 81
-   },
-   {
-    "anker": "assistent.befehl.fehlt",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 55
-   },
-   {
-    "anker": "assistent.befehl.ja",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 68
-   },
-   {
-    "anker": "assistent.befehl.nein",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 71
-   },
-   {
-    "anker": "assistent.befehl.verworfen",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 75
-   },
-   {
-    "anker": "assistent.befehl.vorschau",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 62
-   },
-   {
-    "anker": "assistent.befehl.zurueck",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 90
-   },
-   {
-    "anker": "assistent.befehl.zurueck-bericht",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 97
-   },
-   {
-    "anker": "assistent.befehl.zurueck-vorschau",
-    "datei": "src/modules/assistent/components/AuftragKarte.jsx",
-    "zeile": 86
-   },
-   {
-    "anker": "assistent.beispiel",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 796
-   },
-   {
-    "anker": "assistent.beispiele",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 794
-   },
-   {
-    "anker": "assistent.block",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 115
-   },
-   {
-    "anker": "assistent.briefing",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 716
-   },
-   {
-    "anker": "assistent.buehne",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 618
-   },
-   {
-    "anker": "assistent.dauer",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 107
-   },
-   {
-    "anker": "assistent.dauer.anlegen",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 135
-   },
-   {
-    "anker": "assistent.dauer.beenden",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 118
-   },
-   {
-    "anker": "assistent.dauer.faellig",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 92
-   },
-   {
-    "anker": "assistent.dauer.leer",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 125
-   },
-   {
-    "anker": "assistent.dauer.neu",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 127
-   },
-   {
-    "anker": "assistent.dauer.pause",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 115
-   },
-   {
-    "anker": "assistent.dauer.vorbereiten",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 99
-   },
-   {
-    "anker": "assistent.eingabe",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 805
-   },
-   {
-    "anker": "assistent.ergebnis",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 766
-   },
-   {
-    "anker": "assistent.faden",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 688
-   },
-   {
-    "anker": "assistent.favoriten",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 655
-   },
-   {
-    "anker": "assistent.feld",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 616
-   },
-   {
-    "anker": "assistent.frage",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 719
-   },
-   {
-    "anker": "assistent.fragen",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 817
-   },
-   {
-    "anker": "assistent.geste-",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 301
-   },
-   {
-    "anker": "assistent.gesten",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 298
-   },
-   {
-    "anker": "assistent.grenze",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 249
-   },
-   {
-    "anker": "assistent.heute",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 60
-   },
-   {
-    "anker": "assistent.heute.abend",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 75
-   },
-   {
-    "anker": "assistent.heute.dauer",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 87
-   },
-   {
-    "anker": "assistent.heute.morgen",
-    "datei": "src/modules/assistent/components/HeuteReiter.jsx",
-    "zeile": 61
-   },
-   {
-    "anker": "assistent.hinweise",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 247
-   },
-   {
-    "anker": "assistent.kennzahl",
-    "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
-    "zeile": 54
-   },
-   {
-    "anker": "assistent.kennzahl.ohne",
-    "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
-    "zeile": 56
-   },
-   {
-    "anker": "assistent.kennzahl.quelle",
-    "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
-    "zeile": 63
-   },
-   {
-    "anker": "assistent.mehr",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 140
-   },
-   {
-    "anker": "assistent.mikro",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 811
-   },
-   {
-    "anker": "assistent.plan-satz",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 743
-   },
-   {
-    "anker": "assistent.plan-satz-oeffnen",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 744
-   },
-   {
-    "anker": "assistent.quelle",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 145
-   },
-   {
-    "anker": "assistent.reiter",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 630
-   },
-   {
-    "anker": "assistent.reiter-",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 633
-   },
-   {
-    "anker": "assistent.relais",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 280
-   },
-   {
-    "anker": "assistent.relais-an",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 284
-   },
-   {
-    "anker": "assistent.relais-antwort",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 704
-   },
-   {
-    "anker": "assistent.relais-ja",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 288
-   },
-   {
-    "anker": "assistent.rueckfrage",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 253
-   },
-   {
-    "anker": "assistent.rueckmeldung",
-    "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
-    "zeile": 30
-   },
-   {
-    "anker": "assistent.rueckmeldung.dank",
-    "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
-    "zeile": 47
-   },
-   {
-    "anker": "assistent.rueckmeldung.hilfreich",
-    "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
-    "zeile": 34
-   },
-   {
-    "anker": "assistent.rueckmeldung.nicht",
-    "datei": "src/modules/assistent/components/RueckmeldungLeiste.jsx",
-    "zeile": 41
-   },
-   {
-    "anker": "assistent.satz",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 123
-   },
-   {
-    "anker": "assistent.stern",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 722
-   },
-   {
-    "anker": "assistent.stimme-code",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 827
-   },
-   {
-    "anker": "assistent.stimme-fehlt",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 825
-   },
-   {
-    "anker": "assistent.verfeinern",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 266
-   },
-   {
-    "anker": "assistent.verlauf",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 669
-   },
-   {
-    "anker": "assistent.verlauf-leeren",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 681
-   },
-   {
-    "anker": "assistent.verstanden",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 185
-   },
-   {
-    "anker": "assistent.verstanden-ok",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 199
-   },
-   {
-    "anker": "assistent.vorlesen",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 231
-   },
-   {
-    "anker": "assistent.vorschlag",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 258
-   },
-   {
-    "anker": "assistent.zustimmung",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 783
-   },
-   {
-    "anker": "assistent.zustimmung-ja",
-    "datei": "src/modules/assistent/components/AssistentFrage.jsx",
-    "zeile": 786
-   },
-   {
-    "anker": "dokument.abgelehnt",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1161
-   },
-   {
-    "anker": "dokument.aktionen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1075
-   },
-   {
-    "anker": "dokument.app-senden",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1140
-   },
-   {
-    "anker": "dokument.archivieren",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1130
-   },
-   {
-    "anker": "dokument.bearbeiten",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1083
-   },
-   {
-    "anker": "dokument.blockschrift-hinweis",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1645
-   },
-   {
-    "anker": "dokument.dimensionen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1189
-   },
-   {
-    "anker": "dokument.drucken",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1126
-   },
-   {
-    "anker": "dokument.empfaenger",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1368
-   },
-   {
-    "anker": "dokument.empfaenger-waehlen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1382
-   },
-   {
-    "anker": "dokument.freigeben",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1095
-   },
-   {
-    "anker": "dokument.kopf",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 994
-   },
-   {
-    "anker": "dokument.korrektur-anfordern",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1109
-   },
-   {
-    "anker": "dokument.korrekturanfragen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1296
-   },
-   {
-    "anker": "dokument.kunde-angabe",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1810
-   },
-   {
-    "anker": "dokument.kunde-fehler",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1813
-   },
-   {
-    "anker": "dokument.kunde-fertig",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1819
-   },
-   {
-    "anker": "dokument.kunde-name",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1801
-   },
-   {
-    "anker": "dokument.kunde-name-hinweis",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1803
-   },
-   {
-    "anker": "dokument.kunde-pad",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1797
-   },
-   {
-    "anker": "dokument.kundenmodus-oeffnen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1608
-   },
-   {
-    "anker": "dokument.leser",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 391
-   },
-   {
-    "anker": "dokument.leser-blatt",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 409
-   },
-   {
-    "anker": "dokument.leser-feld",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 413
-   },
-   {
-    "anker": "dokument.leser-flaeche",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 407
-   },
-   {
-    "anker": "dokument.leser-ohne-original",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 394
-   },
-   {
-    "anker": "dokument.leser-pad",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 385
-   },
-   {
-    "anker": "dokument.leser-quer",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 457
-   },
-   {
-    "anker": "dokument.leser-schliessen",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 378
-   },
-   {
-    "anker": "dokument.leser-seite",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 446
-   },
-   {
-    "anker": "dokument.leser-seite-vor",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 453
-   },
-   {
-    "anker": "dokument.leser-seite-zurueck",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 449
-   },
-   {
-    "anker": "dokument.leser-unterschreiben",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 475
-   },
-   {
-    "anker": "dokument.leser-zone",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 468
-   },
-   {
-    "anker": "dokument.leser-zoom-breite",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 431
-   },
-   {
-    "anker": "dokument.leser-zoom-minus",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 442
-   },
-   {
-    "anker": "dokument.leser-zoom-plus",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 439
-   },
-   {
-    "anker": "dokument.leser-zoom-seite",
-    "datei": "src/components/DokumentLeser.jsx",
-    "zeile": 435
-   },
-   {
-    "anker": "dokument.neue-version",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1165
-   },
-   {
-    "anker": "dokument.offen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1441
-   },
-   {
-    "anker": "dokument.pdf",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1121
-   },
-   {
-    "anker": "dokument.pdf-ansehen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1116
-   },
-   {
-    "anker": "dokument.pdf-ansicht",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1330
-   },
-   {
-    "anker": "dokument.pdf-ansicht.bauueberwacher",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1064
-   },
-   {
-    "anker": "dokument.pdf-ansicht.bauueberwacher-grund",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1070
-   },
-   {
-    "anker": "dokument.pdf-ansicht.gekuerzt",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1350
-   },
-   {
-    "anker": "dokument.pdf-ansicht.herunterladen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1335
-   },
-   {
-    "anker": "dokument.pdf-ansicht.lesen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1341
-   },
-   {
-    "anker": "dokument.pdf-ansicht.schliessen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1348
-   },
-   {
-    "anker": "dokument.pdf-ansicht.unterschreiben",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1060
-   },
-   {
-    "anker": "dokument.pdf-ansicht.unterschreiben-grund",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1068
-   },
-   {
-    "anker": "dokument.refus",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1034
-   },
-   {
-    "anker": "dokument.rueckgabe",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1716
-   },
-   {
-    "anker": "dokument.rueckgabe-waehlen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1732
-   },
-   {
-    "anker": "dokument.sammelverantwortlicher",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1410
-   },
-   {
-    "anker": "dokument.sammelverantwortlicher-waehlen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1422
-   },
-   {
-    "anker": "dokument.schirm",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 993
-   },
-   {
-    "anker": "dokument.schliessen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1029
-   },
-   {
-    "anker": "dokument.synthese",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1210
-   },
-   {
-    "anker": "dokument.system-erzeugt",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1041
-   },
-   {
-    "anker": "dokument.umlauf",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1267
-   },
-   {
-    "anker": "dokument.unterschrieben",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1157
-   },
-   {
-    "anker": "dokument.unterschrift-abbrechen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1670
-   },
-   {
-    "anker": "dokument.unterschrift-fehler",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1674
-   },
-   {
-    "anker": "dokument.unterschrift-leiste",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1056
-   },
-   {
-    "anker": "dokument.unterschrift-lesen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1615
-   },
-   {
-    "anker": "dokument.unterschrift-lesen-im-pad",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1627
-   },
-   {
-    "anker": "dokument.unterschrift-oeffnen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1620
-   },
-   {
-    "anker": "dokument.unterschrift-pad",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1624
-   },
-   {
-    "anker": "dokument.unterschrift-speichern",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1668
-   },
-   {
-    "anker": "dokument.unterschrift-titel",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1624
-   },
-   {
-    "anker": "dokument.unterschrift-zone",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1592
-   },
-   {
-    "anker": "dokument.unterschriften",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1585
-   },
-   {
-    "anker": "dokument.verlauf",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1762
-   },
-   {
-    "anker": "dokument.versenden",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1152
-   },
-   {
-    "anker": "dokument.version-oeffnen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1749
-   },
-   {
-    "anker": "dokument.versionen",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1743
-   },
-   {
-    "anker": "dokument.vorschau",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1460
-   },
-   {
-    "anker": "dokument.whatsapp",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1134
-   },
-   {
-    "anker": "dokument.zurueck-an-manager",
-    "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "zeile": 1147
-   },
-   {
-    "anker": "heute.abweichung.tor",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 19991
-   },
-   {
-    "anker": "kundenmodus",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 81
-   },
-   {
-    "anker": "kundenmodus.abmelden",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 153
-   },
-   {
-    "anker": "kundenmodus.an-sakra",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 363
-   },
-   {
-    "anker": "kundenmodus.anfrage",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 480
-   },
-   {
-    "anker": "kundenmodus.anfrage-senden",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 495
-   },
-   {
-    "anker": "kundenmodus.anfrage-zurueck",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 500
-   },
-   {
-    "anker": "kundenmodus.angabe",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 419
-   },
-   {
-    "anker": "kundenmodus.ansehen",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 384
-   },
-   {
-    "anker": "kundenmodus.ausgang",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 132
-   },
-   {
-    "anker": "kundenmodus.ausgang-fehler",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 145
-   },
-   {
-    "anker": "kundenmodus.ausstehend",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 525
-   },
-   {
-    "anker": "kundenmodus.bestaetigen",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 471
-   },
-   {
-    "anker": "kundenmodus.blockschrift-hinweis",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 413
-   },
-   {
-    "anker": "kundenmodus.dokument",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 373
-   },
-   {
-    "anker": "kundenmodus.entscheidung",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 427
-   },
-   {
-    "anker": "kundenmodus.entsperren",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 149
-   },
-   {
-    "anker": "kundenmodus.fehler",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 504
-   },
-   {
-    "anker": "kundenmodus.fertig",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 519
-   },
-   {
-    "anker": "kundenmodus.gespeichert",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 524
-   },
-   {
-    "anker": "kundenmodus.grund",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 487
-   },
-   {
-    "anker": "kundenmodus.kopf",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 360
-   },
-   {
-    "anker": "kundenmodus.korrektur",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 439
-   },
-   {
-    "anker": "kundenmodus.kundenname",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 408
-   },
-   {
-    "anker": "kundenmodus.lesen-vor-unterschrift",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 454
-   },
-   {
-    "anker": "kundenmodus.name",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 402
-   },
-   {
-    "anker": "kundenmodus.ohne-netz",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 368
-   },
-   {
-    "anker": "kundenmodus.pad",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 449
-   },
-   {
-    "anker": "kundenmodus.papier",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 443
-   },
-   {
-    "anker": "kundenmodus.passwort",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 141
-   },
-   {
-    "anker": "kundenmodus.rueckgabe",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 540
-   },
-   {
-    "anker": "kundenmodus.seiten",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 385
-   },
-   {
-    "anker": "kundenmodus.unterschreiben",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 432
-   },
-   {
-    "anker": "kundenmodus.zoom",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 390
-   },
-   {
-    "anker": "kundenmodus.zurueck",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 475
-   },
-   {
-    "anker": "kundenmodus.zurueck-zum-kunden",
-    "datei": "src/components/KundenModus.jsx",
-    "zeile": 157
-   },
-   {
-    "anker": "lade.wache",
-    "datei": "src/components/LadeWache.jsx",
-    "zeile": 19
-   },
-   {
-    "anker": "lage-ma",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 76
-   },
-   {
-    "anker": "lage-ma-dimension",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 102
-   },
-   {
-    "anker": "lage-ma-dimension-oeffnen",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 105
-   },
-   {
-    "anker": "lage-ma-grund",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 125
-   },
-   {
-    "anker": "lage-ma-horizont",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "lage-ma-nachweis",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 60
-   },
-   {
-    "anker": "lage-ma-offen",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 37
-   },
-   {
-    "anker": "lage-ma-punkt",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 49
-   },
-   {
-    "anker": "lage-ma-stumm",
-    "datei": "src/modules/smart/components/LageMitarbeiter.jsx",
-    "zeile": 78
-   },
-   {
-    "anker": "lage-ma.tor",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 19961
-   },
-   {
-    "anker": "ln-unterwegs",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 219
-   },
-   {
-    "anker": "ln-unterwegs-abgelehnt",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 287
-   },
-   {
-    "anker": "ln-unterwegs-bestaetigt",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 306
-   },
-   {
-    "anker": "ln-unterwegs-dokument",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 91
-   },
-   {
-    "anker": "ln-unterwegs-dokument-oeffnen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 94
-   },
-   {
-    "anker": "ln-unterwegs-dokumente-leer",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 86
-   },
-   {
-    "anker": "ln-unterwegs-dokumente-ungelesen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 84
-   },
-   {
-    "anker": "ln-unterwegs-ergebnis",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 329
-   },
-   {
-    "anker": "ln-unterwegs-fehler",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 330
-   },
-   {
-    "anker": "ln-unterwegs-fremd",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 308
-   },
-   {
-    "anker": "ln-unterwegs-gelesen-am",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 232
-   },
-   {
-    "anker": "ln-unterwegs-gemeldet",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 284
-   },
-   {
-    "anker": "ln-unterwegs-geste",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 268
-   },
-   {
-    "anker": "ln-unterwegs-geste-zeit",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 274
-   },
-   {
-    "anker": "ln-unterwegs-gesten",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 266
-   },
-   {
-    "anker": "ln-unterwegs-gesten-unlesbar",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 263
-   },
-   {
-    "anker": "ln-unterwegs-kontakt",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 79
-   },
-   {
-    "anker": "ln-unterwegs-kopie",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 244
-   },
-   {
-    "anker": "ln-unterwegs-kopie-fehlt",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 248
-   },
-   {
-    "anker": "ln-unterwegs-laedt",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 240
-   },
-   {
-    "anker": "ln-unterwegs-lesestand",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 226
-   },
-   {
-    "anker": "ln-unterwegs-nicht-gelesen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 235
-   },
-   {
-    "anker": "ln-unterwegs-offen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 221
-   },
-   {
-    "anker": "ln-unterwegs-papierkorb",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 311
-   },
-   {
-    "anker": "ln-unterwegs-reexamen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 280
-   },
-   {
-    "anker": "ln-unterwegs-schicht",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 72
-   },
-   {
-    "anker": "ln-unterwegs-schichten",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 254
-   },
-   {
-    "anker": "ln-unterwegs-schichten-leer",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 259
-   },
-   {
-    "anker": "ln-unterwegs-status",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 269
-   },
-   {
-    "anker": "ln-unterwegs-uebertragen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 323
-   },
-   {
-    "anker": "ln-unterwegs-verwerfen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 300
-   },
-   {
-    "anker": "ln-unterwegs-verwerfen-abbrechen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 297
-   },
-   {
-    "anker": "ln-unterwegs-verwerfen-bestaetigen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 296
-   },
-   {
-    "anker": "ln-unterwegs-verwerfen-grund",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 292
-   },
-   {
-    "anker": "ln-unterwegs-verworfen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 313
-   },
-   {
-    "anker": "ln-unterwegs-wartet",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 278
-   },
-   {
-    "anker": "ln-unterwegs-wiederherstellen",
-    "datei": "src/components/UnterwegsLeiste.jsx",
-    "zeile": 316
-   },
-   {
-    "anker": "lnw-bearbeiten",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 174
-   },
-   {
-    "anker": "lnw-bearbeiten.feld",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 204
-   },
-   {
-    "anker": "lnw-bearbeiten.feld-zuruecksetzen",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 208
-   },
-   {
-    "anker": "lnw-bearbeiten.gesperrt",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 74
-   },
-   {
-    "anker": "lnw-bearbeiten.refus",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 187
-   },
-   {
-    "anker": "lnw-bearbeiten.schliessen",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 78
-   },
-   {
-    "anker": "lnw-bearbeiten.speichern",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 291
-   },
-   {
-    "anker": "lnw-bearbeiten.tabelle-oeffnen",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 220
-   },
-   {
-    "anker": "lnw-bearbeiten.verwerfen",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 299
-   },
-   {
-    "anker": "lnw-bearbeiten.zeile",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 234
-   },
-   {
-    "anker": "lnw-bearbeiten.zelle",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 272
-   },
-   {
-    "anker": "lnw-bearbeiten.zelle-zuruecksetzen",
-    "datei": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "zeile": 276
-   },
-   {
-    "anker": "ma-dokument",
-    "datei": "src/components/MaDokument.jsx",
-    "zeile": 71
-   },
-   {
-    "anker": "ma-dokument-ohne-netz",
-    "datei": "src/components/MaDokument.jsx",
-    "zeile": 475
-   },
-   {
-    "anker": "ma-dokument-ohne-vorlage",
-    "datei": "src/components/MaDokument.jsx",
-    "zeile": 283
-   },
-   {
-    "anker": "ma-dokument-tor",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 19999
-   },
-   {
-    "anker": "ma-dokument-ungelesen",
-    "datei": "src/components/MaDokument.jsx",
-    "zeile": 273
-   },
-   {
-    "anker": "ma-dokument-unterwegs",
-    "datei": "src/components/MaDokument.jsx",
-    "zeile": 480
-   },
-   {
-    "anker": "ma-dokument-unterwegs-geste",
-    "datei": "src/components/MaDokument.jsx",
-    "zeile": 482
-   },
-   {
-    "anker": "ma-dokument-weg",
-    "datei": "src/components/MaDokument.jsx",
-    "zeile": 278
-   },
-   {
-    "anker": "ma-dokument-zurueck",
-    "datei": "src/components/MaDokument.jsx",
-    "zeile": 77
-   },
-   {
-    "anker": "ma.abweichung",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 154
-   },
-   {
-    "anker": "ma.abweichung.abbrechen",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 215
-   },
-   {
-    "anker": "ma.abweichung.fall",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 233
-   },
-   {
-    "anker": "ma.abweichung.foto",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 205
-   },
-   {
-    "anker": "ma.abweichung.keine",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 230
-   },
-   {
-    "anker": "ma.abweichung.meine",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 226
-   },
-   {
-    "anker": "ma.abweichung.oeffnen",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 164
-   },
-   {
-    "anker": "ma.abweichung.panel",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 169
-   },
-   {
-    "anker": "ma.abweichung.senden",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 217
-   },
-   {
-    "anker": "ma.abweichung.stand",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 236
-   },
-   {
-    "anker": "ma.abweichung.text",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 197
-   },
-   {
-    "anker": "ma.abweichung.ungelesen",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 228
-   },
-   {
-    "anker": "ma.abweichung.wann",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 192
-   },
-   {
-    "anker": "ma.abweichung.was",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 170
-   },
-   {
-    "anker": "ma.abweichung.wo",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 176
-   },
-   {
-    "anker": "ma.abweichung.wo-quelle",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 187
-   },
-   {
-    "anker": "ma.abweichung.zahl",
-    "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "zeile": 157
-   },
-   {
-    "anker": "sakra-mappe",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 217
-   },
-   {
-    "anker": "sakra-mappe-anr",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 274
-   },
-   {
-    "anker": "sakra-mappe-aushaenge",
-    "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
-    "zeile": 33
-   },
-   {
-    "anker": "sakra-mappe-aushaenge-anzahl",
-    "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
-    "zeile": 35
-   },
-   {
-    "anker": "sakra-mappe-aushaenge-geaendert",
-    "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
-    "zeile": 37
-   },
-   {
-    "anker": "sakra-mappe-aushaenge-oeffnen",
-    "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
-    "zeile": 48
-   },
-   {
-    "anker": "sakra-mappe-aushang",
-    "datei": "src/modules/anschlaege/components/MappeAushaenge.jsx",
-    "zeile": 42
-   },
-   {
-    "anker": "sakra-mappe-chat",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 510
-   },
-   {
-    "anker": "sakra-mappe-chat-oeffnen",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 512
-   },
-   {
-    "anker": "sakra-mappe-chat-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 517
-   },
-   {
-    "anker": "sakra-mappe-checkliste",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 349
-   },
-   {
-    "anker": "sakra-mappe-checkliste-leer",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 355
-   },
-   {
-    "anker": "sakra-mappe-checkliste-oeffnen",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 367
-   },
-   {
-    "anker": "sakra-mappe-checkliste-punkt",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 360
-   },
-   {
-    "anker": "sakra-mappe-checkliste-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 373
-   },
-   {
-    "anker": "sakra-mappe-checkliste-vollstaendig",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 363
-   },
-   {
-    "anker": "sakra-mappe-datum",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 236
-   },
-   {
-    "anker": "sakra-mappe-dokument",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 408
-   },
-   {
-    "anker": "sakra-mappe-dokument-oeffnen",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 430
-   },
-   {
-    "anker": "sakra-mappe-dokumente",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 403
-   },
-   {
-    "anker": "sakra-mappe-dokumente-leer",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 439
-   },
-   {
-    "anker": "sakra-mappe-dokumente-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 442
-   },
-   {
-    "anker": "sakra-mappe-eigentum",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 320
-   },
-   {
-    "anker": "sakra-mappe-eigentum-feld",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 323
-   },
-   {
-    "anker": "sakra-mappe-eigentum-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 330
-   },
-   {
-    "anker": "sakra-mappe-einweisung",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 334
-   },
-   {
-    "anker": "sakra-mappe-einweisung-leer",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 342
-   },
-   {
-    "anker": "sakra-mappe-einweisung-stand",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 337
-   },
-   {
-    "anker": "sakra-mappe-einweisung-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 345
-   },
-   {
-    "anker": "sakra-mappe-fakten",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 269
-   },
-   {
-    "anker": "sakra-mappe-frei",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 246
-   },
-   {
-    "anker": "sakra-mappe-funktion",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 271
-   },
-   {
-    "anker": "sakra-mappe-hinweis",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 306
-   },
-   {
-    "anker": "sakra-mappe-hinweise",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 301
-   },
-   {
-    "anker": "sakra-mappe-hinweise-leer",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 313
-   },
-   {
-    "anker": "sakra-mappe-hinweise-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 316
-   },
-   {
-    "anker": "sakra-mappe-kontakt",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 286
-   },
-   {
-    "anker": "sakra-mappe-kontakte",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 282
-   },
-   {
-    "anker": "sakra-mappe-kontakte-leer",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 294
-   },
-   {
-    "anker": "sakra-mappe-kontakte-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 297
-   },
-   {
-    "anker": "sakra-mappe-kopf",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 218
-   },
-   {
-    "anker": "sakra-mappe-kopfpunkt",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 97
-   },
-   {
-    "anker": "sakra-mappe-kopfpunkte",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 87
-   },
-   {
-    "anker": "sakra-mappe-kopfpunkte-anzahl",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 91
-   },
-   {
-    "anker": "sakra-mappe-kopfpunkte-leer",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 81
-   },
-   {
-    "anker": "sakra-mappe-kopfpunkte-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 77
-   },
-   {
-    "anker": "sakra-mappe-kopfpunkte-ungemessen",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 108
-   },
-   {
-    "anker": "sakra-mappe-kunde",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 273
-   },
-   {
-    "anker": "sakra-mappe-material",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 446
-   },
-   {
-    "anker": "sakra-mappe-material-beimir",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 497
-   },
-   {
-    "anker": "sakra-mappe-material-beimir-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 496
-   },
-   {
-    "anker": "sakra-mappe-material-eigentum",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 489
-   },
-   {
-    "anker": "sakra-mappe-material-eigentum-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 494
-   },
-   {
-    "anker": "sakra-mappe-material-erwartet",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 455
-   },
-   {
-    "anker": "sakra-mappe-material-erwartet-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 453
-   },
-   {
-    "anker": "sakra-mappe-material-nicht-erhalten",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 465
-   },
-   {
-    "anker": "sakra-mappe-material-oeffnen",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 502
-   },
-   {
-    "anker": "sakra-mappe-material-posten",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 457
-   },
-   {
-    "anker": "sakra-mappe-material-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 506
-   },
-   {
-    "anker": "sakra-mappe-nachweis",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 377
-   },
-   {
-    "anker": "sakra-mappe-nachweis-oeffnen",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 384
-   },
-   {
-    "anker": "sakra-mappe-nachweis-stand",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 378
-   },
-   {
-    "anker": "sakra-mappe-nachweis-stumm",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 389
-   },
-   {
-    "anker": "sakra-mappe-schicht",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 255
-   },
-   {
-    "anker": "sakra-mappe-schicht-kopf",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 258
-   },
-   {
-    "anker": "sakra-mappe-stumm-zeile",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 524
-   },
-   {
-    "anker": "sakra-mappe-treffpunkt",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 270
-   },
-   {
-    "anker": "sakra-mappe-ungelesen",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 222
-   },
-   {
-    "anker": "sakra-mappe-unterwegs-tor",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 138
-   },
-   {
-    "anker": "sakra-mappe-zeit",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 260
-   },
-   {
-    "anker": "sakra-mappe-zu-anzahl",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 166
-   },
-   {
-    "anker": "sakra-mappe-zu-dokument",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 170
-   },
-   {
-    "anker": "sakra-mappe-zu-kenntnis",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 194
-   },
-   {
-    "anker": "sakra-mappe-zu-oeffnen",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 200
-   },
-   {
-    "anker": "sakra-mappe-zu-wartet",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 189
-   },
-   {
-    "anker": "sakra-mappe-zur-unterschrift",
-    "datei": "src/components/SakraMappe.jsx",
-    "zeile": 164
-   },
-   {
-    "anker": "vorlage-unterschrift",
-    "datei": "src/components/VorlageUnterschrift.jsx",
-    "zeile": 64
-   },
-   {
-    "anker": "vorlage-unterschrift-blatt",
-    "datei": "src/components/VorlageUnterschrift.jsx",
-    "zeile": 74
-   },
-   {
-    "anker": "vorlage-unterschrift-blatt-schalter",
-    "datei": "src/components/VorlageUnterschrift.jsx",
-    "zeile": 69
-   },
-   {
-    "anker": "vorlage-unterschrift-feld",
-    "datei": "src/components/VorlageUnterschrift.jsx",
-    "zeile": 83
-   },
-   {
-    "anker": "vorlage-unterschrift-flaeche",
-    "datei": "src/components/VorlageUnterschrift.jsx",
-    "zeile": 80
-   }
-  ],
-  "ma:material": [
-   {
-    "anker": "lade.wache",
-    "datei": "src/components/LadeWache.jsx",
-    "zeile": 19
-   },
-   {
-    "anker": "ma-material-scan",
-    "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-    "zeile": 201
-   },
-   {
-    "anker": "material.baustellen-ausgabe",
-    "datei": "src/modules/material/components/BaustellenQr.jsx",
-    "zeile": 124
-   },
-   {
-    "anker": "material.baustellen-ausgabe-buchen",
-    "datei": "src/modules/material/components/BaustellenQr.jsx",
-    "zeile": 140
-   },
-   {
-    "anker": "material.kamera-code",
-    "datei": "src/modules/material/components/MaterialScan.jsx",
-    "zeile": 133
-   },
-   {
-    "anker": "material.kamera-fehler",
-    "datei": "src/modules/material/components/MaterialScan.jsx",
-    "zeile": 131
-   }
-  ],
-  "ma:plan": [
-   {
-    "anker": "bestaetigung.ja",
-    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 138
-   },
-   {
-    "anker": "bestaetigung.nein",
-    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 151
-   },
-   {
-    "anker": "bestaetigung.uhrzeit-geaendert",
-    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 93
-   },
-   {
-    "anker": "bestaetigung.zeile",
-    "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 72
-   },
-   {
-    "anker": "ma-anwesenheit-",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 20956
-   },
-   {
-    "anker": "ma-ist-abgerechnet",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21095
-   },
-   {
-    "anker": "ma-ln-monat-zu",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21081
-   },
-   {
-    "anker": "ma-plan-naechste",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 20850
-   },
-   {
-    "anker": "ma-plan.push",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 20864
-   },
-   {
-    "anker": "ma-sakra-zeit",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 20797
-   },
-   {
-    "anker": "ma-schicht-adresse",
-    "datei": "src/components/MaSchichtInfo.jsx",
-    "zeile": 44
-   },
-   {
-    "anker": "ma-schicht-fahrzeug",
-    "datei": "src/components/MaSchichtInfo.jsx",
-    "zeile": 63
-   },
-   {
-    "anker": "ma-schicht-material",
-    "datei": "src/components/MaSchichtInfo.jsx",
-    "zeile": 72
-   },
-   {
-    "anker": "ma-schicht-sap",
-    "datei": "src/components/MaSchichtInfo.jsx",
-    "zeile": 49
-   },
-   {
-    "anker": "ma-schicht-share",
-    "datei": "src/components/MaSchichtInfo.jsx",
-    "zeile": 50
-   },
-   {
-    "anker": "ma-schicht-team",
-    "datei": "src/components/MaSchichtInfo.jsx",
-    "zeile": 54
-   },
-   {
-    "anker": "ma-schicht-unterkunft",
-    "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-    "zeile": 26
-   },
-   {
-    "anker": "mitarbeiter-ist-zeit",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21103
-   },
-   {
-    "anker": "mitarbeiter-notfall",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21173
-   },
-   {
-    "anker": "mitarbeiter-psa",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21126
-   },
-   {
-    "anker": "ze-abr",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1472
-   },
-   {
-    "anker": "ze-abr-abbrechen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1635
-   },
-   {
-    "anker": "ze-abr-abweichung",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1494
-   },
-   {
-    "anker": "ze-abr-beleg",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1531
-   },
-   {
-    "anker": "ze-abr-blick",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1550
-   },
-   {
-    "anker": "ze-abr-eingabe-beleg",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1618
-   },
-   {
-    "anker": "ze-abr-eingabe-kategorie",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1591
-   },
-   {
-    "anker": "ze-abr-euro",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1506
-   },
-   {
-    "anker": "ze-abr-form",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1573
-   },
-   {
-    "anker": "ze-abr-gesehen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1562
-   },
-   {
-    "anker": "ze-abr-grund",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1522
-   },
-   {
-    "anker": "ze-abr-minuten",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1487
-   },
-   {
-    "anker": "ze-abr-nachtrag",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1647
-   },
-   {
-    "anker": "ze-abr-nachtrag-hinweis",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1575
-   },
-   {
-    "anker": "ze-abr-nachtrag-marke",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1539
-   },
-   {
-    "anker": "ze-abr-oeffnen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1641
-   },
-   {
-    "anker": "ze-abr-offen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1488
-   },
-   {
-    "anker": "ze-abr-ohne-basis",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1514
-   },
-   {
-    "anker": "ze-abr-ohne-vorschlag",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1477
-   },
-   {
-    "anker": "ze-abr-speichern",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1631
-   },
-   {
-    "anker": "ze-abr-ungemessen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1407
-   },
-   {
-    "anker": "ze-abr-vorschlag",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1474
-   },
-   {
-    "anker": "ze-abr-wert",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1484
-   },
-   {
-    "anker": "ze-abr-zurueck",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1654
-   },
-   {
-    "anker": "ze-abschluss",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 824
-   },
-   {
-    "anker": "ze-abschluss-ungesehen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 854
-   },
-   {
-    "anker": "ze-abschluss-ungesehen-frei",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 864
-   },
-   {
-    "anker": "ze-abschluss-ungesehen-keine",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 859
-   },
-   {
-    "anker": "ze-abschluss-ungesehen-offen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 872
-   },
-   {
-    "anker": "ze-abschluss-ungesehen-ungemessen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 856
-   },
-   {
-    "anker": "ze-abschluss-ungesehen-zahl",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 862
-   },
-   {
-    "anker": "ze-abschluss-ungesehen-zeile",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 868
-   },
-   {
-    "anker": "ze-abwesenheit",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1051
-   },
-   {
-    "anker": "ze-alle-anwesend",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 977
-   },
-   {
-    "anker": "ze-chip-abweichung",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1194
-   },
-   {
-    "anker": "ze-chip-abwesenheit",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1132
-   },
-   {
-    "anker": "ze-chip-durchfuehrung",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1251
-   },
-   {
-    "anker": "ze-chip-korrekturen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1294
-   },
-   {
-    "anker": "ze-chip-praesenz",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1207
-   },
-   {
-    "anker": "ze-detail",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1303
-   },
-   {
-    "anker": "ze-detail-ohne-quelle",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1312
-   },
-   {
-    "anker": "ze-detail-quelle",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1310
-   },
-   {
-    "anker": "ze-doppelt-eingeteilt",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1141
-   },
-   {
-    "anker": "ze-durch-grund",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1265
-   },
-   {
-    "anker": "ze-durch-wahl",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1257
-   },
-   {
-    "anker": "ze-export-lnw",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 819
-   },
-   {
-    "anker": "ze-export-nachweis",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 814
-   },
-   {
-    "anker": "ze-filter",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 884
-   },
-   {
-    "anker": "ze-filter-baustelle",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 899
-   },
-   {
-    "anker": "ze-filter-kanal",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 915
-   },
-   {
-    "anker": "ze-filter-person",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 907
-   },
-   {
-    "anker": "ze-gitter",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 956
-   },
-   {
-    "anker": "ze-gruppe",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 958
-   },
-   {
-    "anker": "ze-historie",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1275
-   },
-   {
-    "anker": "ze-historie-tafel",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1676
-   },
-   {
-    "anker": "ze-historie-zu",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1680
-   },
-   {
-    "anker": "ze-ist-bis",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1154
-   },
-   {
-    "anker": "ze-ist-freigeben",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1182
-   },
-   {
-    "anker": "ze-ist-gemeldet",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1147
-   },
-   {
-    "anker": "ze-ist-geprueft",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
-   },
-   {
-    "anker": "ze-ist-korrigiert",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
-   },
-   {
-    "anker": "ze-ist-speichern",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1156
-   },
-   {
-    "anker": "ze-ist-von",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1151
-   },
-   {
-    "anker": "ze-journal-ungemessen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1741
-   },
-   {
-    "anker": "ze-kanal",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1247
-   },
-   {
-    "anker": "ze-kasten",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 973
-   },
-   {
-    "anker": "ze-kasten-durchgefuehrt",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 987
-   },
-   {
-    "anker": "ze-klaerung",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1280
-   },
-   {
-    "anker": "ze-klaerung-liste",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1725
-   },
-   {
-    "anker": "ze-klaerung-n",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1290
-   },
-   {
-    "anker": "ze-klaerung-ungemessen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1719
-   },
-   {
-    "anker": "ze-kopf",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 808
-   },
-   {
-    "anker": "ze-kopf-abrechnung",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1006
-   },
-   {
-    "anker": "ze-korrektur",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1277
-   },
-   {
-    "anker": "ze-leer-filter",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 947
-   },
-   {
-    "anker": "ze-leer-sicht",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 935
-   },
-   {
-    "anker": "ze-leer-ungemessen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 940
-   },
-   {
-    "anker": "ze-meldung",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 924
-   },
-   {
-    "anker": "ze-nach-plan",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 982
-   },
-   {
-    "anker": "ze-ohne-befund",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1242
-   },
-   {
-    "anker": "ze-praesenz-grund",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1225
-   },
-   {
-    "anker": "ze-praesenz-grund-hinweis",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1237
-   },
-   {
-    "anker": "ze-praesenz-wahl",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1213
-   },
-   {
-    "anker": "ze-ruecknahme",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1055
-   },
-   {
-    "anker": "ze-schirm",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 807
-   },
-   {
-    "anker": "ze-unten",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1050
-   },
-   {
-    "anker": "ze-wo",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 834
-   },
-   {
-    "anker": "ze-zeile",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1128
-   },
-   {
-    "anker": "ze-zelle-schliessen",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1315
-   },
-   {
-    "anker": "ze-zusatz-fehlt",
-    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 926
-   }
-  ],
-  "ma:profil": [
-   {
-    "anker": "ma-fg-abgesprungen",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 20272
-   },
-   {
-    "anker": "ma-profil.benachrichtigungen",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21852
-   },
-   {
-    "anker": "ma-profil.profilwahl",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21855
-   },
-   {
-    "anker": "ma-profilwahl",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21857
-   },
-   {
-    "anker": "ma-unterkunft-kommend",
-    "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-    "zeile": 43
-   },
-   {
-    "anker": "ma-unterkunft-kommend.eintrag",
-    "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-    "zeile": 46
-   },
-   {
-    "anker": "ma-unterkunft-problem",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 20149
-   },
-   {
-    "anker": "ma-verfuegbarkeit",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21838
-   },
-   {
-    "anker": "mitarbeiter-fahrgemeinschaft",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 20217
-   },
-   {
-    "anker": "push.aktiv",
-    "datei": "src/modules/notifications/components/PushOptIn.jsx",
-    "zeile": 76
-   },
-   {
-    "anker": "push.aktivieren",
-    "datei": "src/modules/notifications/components/PushOptIn.jsx",
-    "zeile": 98
-   }
-  ],
-  "ma:stunden": [
-   {
-    "anker": "ma-stunden-kopf",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21259
-   },
-   {
-    "anker": "mitarbeiter-stunden",
-    "datei": "src/legacy/App.jsx",
-    "zeile": 21257
-   }
-  ],
   "material": [
    {
     "anker": "chefin-material-admin",
@@ -22157,27 +22153,47 @@
    {
     "anker": "josan-anderswo",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 143
+    "zeile": 174
    },
    {
     "anker": "josan-anderswo-zahl",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 145
+    "zeile": 176
    },
    {
     "anker": "josan-band",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 119
+    "zeile": 137
+   },
+   {
+    "anker": "josan-band-art",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 140
+   },
+   {
+    "anker": "josan-band-auf",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 126
+   },
+   {
+    "anker": "josan-band-einklappen",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 128
    },
    {
     "anker": "josan-band-kopf",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 120
+    "zeile": 151
    },
    {
     "anker": "josan-band-weitere",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 132
+    "zeile": 141
+   },
+   {
+    "anker": "josan-band-zeile",
+    "datei": "src/modules/smart/components/JosanBand.jsx",
+    "zeile": 138
    },
    {
     "anker": "josan-dimension",
@@ -22197,7 +22213,7 @@
    {
     "anker": "josan-nicht-gelesen",
     "datei": "src/modules/smart/components/JosanBand.jsx",
-    "zeile": 121
+    "zeile": 152
    },
    {
     "anker": "josan-satz",
@@ -26971,22 +26987,22 @@
    {
     "anker": "recht.",
     "datei": "src/modules/rechte/RechteMatrix.jsx",
-    "zeile": 104
+    "zeile": 116
    },
    {
     "anker": "rechte.matrix",
     "datei": "src/modules/rechte/RechteMatrix.jsx",
-    "zeile": 75
+    "zeile": 87
    },
    {
     "anker": "rechte.rolle",
     "datei": "src/modules/rechte/RechteMatrix.jsx",
-    "zeile": 78
+    "zeile": 90
    },
    {
     "anker": "rechte.vorschau",
     "datei": "src/modules/rechte/RechteMatrix.jsx",
-    "zeile": 91
+    "zeile": 103
    },
    {
     "anker": "schreibrecht.",
@@ -30571,22 +30587,22 @@
      {
       "anker": "recht.",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 104
+      "zeile": 116
      },
      {
       "anker": "rechte.matrix",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 75
+      "zeile": 87
      },
      {
       "anker": "rechte.rolle",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 78
+      "zeile": 90
      },
      {
       "anker": "rechte.vorschau",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 91
+      "zeile": 103
      },
      {
       "anker": "stammdaten.alle_rechte",
@@ -30953,49 +30969,8 @@
      "2026-12-13|einsatzleiter|chat-antwort|B08-anfahrt-M10#woche3",
      "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3"
     ],
-    "ancresDeLaVue": 10,
-    "candidates": [
-     {
-      "anker": "ma-chat-oeffnen-fehler",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 201
-     },
-     {
-      "anker": "ma-chat.fil.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 212
-     },
-     {
-      "anker": "ma-chat.lesung-zuruecknehmen",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 481
-     },
-     {
-      "anker": "ma-chat.nachricht-bearbeiten.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 548
-     },
-     {
-      "anker": "ma-chat.nachricht-speichern.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 568
-     },
-     {
-      "anker": "ma-chat.nachricht-text.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 564
-     },
-     {
-      "anker": "ma-chat.nachricht-zurueckziehen.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 550
-     },
-     {
-      "anker": "ma-chat.nachricht.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 532
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "chat-post-zeile": {
@@ -31811,22 +31786,22 @@
      {
       "anker": "recht.",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 104
+      "zeile": 116
      },
      {
       "anker": "rechte.matrix",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 75
+      "zeile": 87
      },
      {
       "anker": "rechte.rolle",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 78
+      "zeile": 90
      },
      {
       "anker": "rechte.vorschau",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 91
+      "zeile": 103
      },
      {
       "anker": "schreibrecht.",
@@ -31895,7 +31870,8 @@
      "2026-12-14|verwaltung|unterweisung|M16#woche3",
      "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3"
     ],
-    "ancresDeLaVue": 11
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "dcb-r1": {
@@ -32597,7 +32573,7 @@
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 558,
+    "ancresDeLaVue": 562,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -32650,7 +32626,7 @@
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle",
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle"
     ],
-    "ancresDeLaVue": 558,
+    "ancresDeLaVue": 562,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -32710,7 +32686,7 @@
      "2026-11-26|einsatzleiter|ohne-s3|planungRepository.writeWeekZusammengefuehrt#kontrolle",
      "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle"
     ],
-    "ancresDeLaVue": 558,
+    "ancresDeLaVue": 562,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -33734,7 +33710,8 @@
      "2026-11-27|statistiker|falscher-akteur|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle",
      "2026-11-27|mitarbeiter|veraltet|fuhrparkRepository.fahrzeugAnfrageStellen#kontrolle"
     ],
-    "ancresDeLaVue": 11
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "fuhrpark-ereignis-loeschen": {
@@ -33851,7 +33828,8 @@
      "2026-11-27|mitarbeiter|veraltet|fuhrparkRepository.panneMelden#kontrolle",
      "2026-11-27|mitarbeiter|veraltet|fuhrparkRepository.panneMelden#kontrolle"
     ],
-    "ancresDeLaVue": 11
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "fuhrpark-protokoll-widerrufen": {
@@ -35433,7 +35411,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 558,
+    "ancresDeLaVue": 562,
     "candidates": [
      {
       "anker": "wochenplan.zeile-hoch",
@@ -36132,7 +36110,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 558,
+    "ancresDeLaVue": 562,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -39536,7 +39514,7 @@
      {
       "anker": "recht.",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 104
+      "zeile": 116
      },
      {
       "anker": "schreibrecht.",
@@ -39915,34 +39893,8 @@
      "2026-12-15|material|materiallage|B08#woche3",
      "2026-12-16|material|lage|B08-B03#woche3"
     ],
-    "ancresDeLaVue": 6,
-    "candidates": [
-     {
-      "anker": "ma-material-scan",
-      "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-      "zeile": 201
-     },
-     {
-      "anker": "material.baustellen-ausgabe",
-      "datei": "src/modules/material/components/BaustellenQr.jsx",
-      "zeile": 124
-     },
-     {
-      "anker": "material.baustellen-ausgabe-buchen",
-      "datei": "src/modules/material/components/BaustellenQr.jsx",
-      "zeile": 140
-     },
-     {
-      "anker": "material.kamera-code",
-      "datei": "src/modules/material/components/MaterialScan.jsx",
-      "zeile": 133
-     },
-     {
-      "anker": "material.kamera-fehler",
-      "datei": "src/modules/material/components/MaterialScan.jsx",
-      "zeile": 131
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "material-ma-mitnehmen": {
@@ -40599,49 +40551,8 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 10,
-    "candidates": [
-     {
-      "anker": "ma-chat-oeffnen-fehler",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 201
-     },
-     {
-      "anker": "ma-chat.fil.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 212
-     },
-     {
-      "anker": "ma-chat.lesung-zuruecknehmen",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 481
-     },
-     {
-      "anker": "ma-chat.nachricht-bearbeiten.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 548
-     },
-     {
-      "anker": "ma-chat.nachricht-speichern.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 568
-     },
-     {
-      "anker": "ma-chat.nachricht-text.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 564
-     },
-     {
-      "anker": "ma-chat.nachricht-zurueckziehen.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 550
-     },
-     {
-      "anker": "ma-chat.nachricht.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 532
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    },
    "msgs": {
     "gestes": [
@@ -40670,49 +40581,8 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 10,
-    "candidates": [
-     {
-      "anker": "ma-chat-oeffnen-fehler",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 201
-     },
-     {
-      "anker": "ma-chat.fil.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 212
-     },
-     {
-      "anker": "ma-chat.lesung-zuruecknehmen",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 481
-     },
-     {
-      "anker": "ma-chat.nachricht-bearbeiten.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 548
-     },
-     {
-      "anker": "ma-chat.nachricht-speichern.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 568
-     },
-     {
-      "anker": "ma-chat.nachricht-text.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 564
-     },
-     {
-      "anker": "ma-chat.nachricht-zurueckziehen.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 550
-     },
-     {
-      "anker": "ma-chat.nachricht.",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 532
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-cloche": {
@@ -40764,14 +40634,8 @@
      "2026-12-11|mitarbeiter|fahrzeug-lesen|MA-VT2602-M09#woche3",
      "2026-12-14|fuhrpark|ereignisse-lesen|KA-VT2603#woche3"
     ],
-    "ancresDeLaVue": 11,
-    "candidates": [
-     {
-      "anker": "mitarbeiter-fahrgemeinschaft",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20217
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-ganze-woche": {
@@ -40789,24 +40653,8 @@
      "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.wocheBestaetigen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.wocheBestaetigen#kontrolle"
     ],
-    "ancresDeLaVue": 110,
-    "candidates": [
-     {
-      "anker": "mitarbeiter-ist-zeit",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21103
-     },
-     {
-      "anker": "mitarbeiter-notfall",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21173
-     },
-     {
-      "anker": "mitarbeiter-psa",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21126
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-hors-ligne": {
@@ -40848,49 +40696,8 @@
      "2026-11-26|statistiker|falscher-akteur|kraftstoffRepository.einreichen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|kraftstoffRepository.einreichen#kontrolle"
     ],
-    "ancresDeLaVue": 18,
-    "candidates": [
-     {
-      "anker": "kraftstoff.meine-anfragen",
-      "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
-      "zeile": 28
-     },
-     {
-      "anker": "kraftstoff.neue-anfrage",
-      "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
-      "zeile": 29
-     },
-     {
-      "anker": "mitarbeiter-kraftstoff-beleg",
-      "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
-      "zeile": 470
-     },
-     {
-      "anker": "kraftstoff.meine-woche",
-      "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
-      "zeile": 78
-     },
-     {
-      "anker": "kraftstoff.motiv-",
-      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 634
-     },
-     {
-      "anker": "kraftstoff.motiv-schicht",
-      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 621
-     },
-     {
-      "anker": "kraftstoff.schicht-heute",
-      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 644
-     },
-     {
-      "anker": "kraftstoff.schicht-heute-uebernehmen",
-      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 647
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-krank": {
@@ -40938,24 +40745,8 @@
      "2026-11-29|mitarbeiter|veraltet|lnRepository.einreichen#kontrolle",
      "2026-11-29|mitarbeiter|veraltet|lnRepository.einreichen#kontrolle"
     ],
-    "ancresDeLaVue": 110,
-    "candidates": [
-     {
-      "anker": "mitarbeiter-ist-zeit",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21103
-     },
-     {
-      "anker": "mitarbeiter-notfall",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21173
-     },
-     {
-      "anker": "mitarbeiter-psa",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21126
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-lohnabrechnung": {
@@ -40976,14 +40767,8 @@
      "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
      "2026-12-15|mitarbeiter|lohnabrechnung-lesen|M01#woche3"
     ],
-    "ancresDeLaVue": 11,
-    "candidates": [
-     {
-      "anker": "mitarbeiter-fahrgemeinschaft",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20217
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-material-qr": {
@@ -41014,34 +40799,8 @@
      "2026-11-28|statistiker|falscher-akteur|materialRepository.uebergabeBestaetigen#kontrolle",
      "2026-11-28|mitarbeiter|veraltet|materialRepository.uebergabeBestaetigen#kontrolle"
     ],
-    "ancresDeLaVue": 6,
-    "candidates": [
-     {
-      "anker": "ma-material-scan",
-      "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-      "zeile": 201
-     },
-     {
-      "anker": "material.baustellen-ausgabe",
-      "datei": "src/modules/material/components/BaustellenQr.jsx",
-      "zeile": 124
-     },
-     {
-      "anker": "material.baustellen-ausgabe-buchen",
-      "datei": "src/modules/material/components/BaustellenQr.jsx",
-      "zeile": 140
-     },
-     {
-      "anker": "material.kamera-code",
-      "datei": "src/modules/material/components/MaterialScan.jsx",
-      "zeile": 133
-     },
-     {
-      "anker": "material.kamera-fehler",
-      "datei": "src/modules/material/components/MaterialScan.jsx",
-      "zeile": 131
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-material-zurueck": {
@@ -41052,34 +40811,8 @@
      "2026-11-28|mitarbeiter|veraltet|materialRepository.rueckgabeEinreichen#kontrolle",
      "2026-11-28|mitarbeiter|veraltet|materialRepository.rueckgabeEinreichen#kontrolle"
     ],
-    "ancresDeLaVue": 6,
-    "candidates": [
-     {
-      "anker": "ma-material-scan",
-      "datei": "src/modules/material/components/MaterialMaBereich.jsx",
-      "zeile": 201
-     },
-     {
-      "anker": "material.baustellen-ausgabe",
-      "datei": "src/modules/material/components/BaustellenQr.jsx",
-      "zeile": 124
-     },
-     {
-      "anker": "material.baustellen-ausgabe-buchen",
-      "datei": "src/modules/material/components/BaustellenQr.jsx",
-      "zeile": 140
-     },
-     {
-      "anker": "material.kamera-code",
-      "datei": "src/modules/material/components/MaterialScan.jsx",
-      "zeile": 133
-     },
-     {
-      "anker": "material.kamera-fehler",
-      "datei": "src/modules/material/components/MaterialScan.jsx",
-      "zeile": 131
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-meine-daten": {
@@ -41106,14 +40839,8 @@
     "gestes": [
      "2026-12-11|mitarbeiter|nachweise-lesen|dokumente-M06#woche3"
     ],
-    "ancresDeLaVue": 11,
-    "candidates": [
-     {
-      "anker": "mitarbeiter-fahrgemeinschaft",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20217
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-neue-version": {
@@ -41133,34 +40860,8 @@
      "2026-11-29|mitarbeiter|ohne-s3|durchfuehrungRepository.sakraMeldung#kontrolle",
      "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.sakraMeldung#kontrolle"
     ],
-    "ancresDeLaVue": 110,
-    "candidates": [
-     {
-      "anker": "ma-sakra-zeit",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20797
-     },
-     {
-      "anker": "ma-schicht-team",
-      "datei": "src/components/MaSchichtInfo.jsx",
-      "zeile": 54
-     },
-     {
-      "anker": "mitarbeiter-ist-zeit",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21103
-     },
-     {
-      "anker": "mitarbeiter-notfall",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21173
-     },
-     {
-      "anker": "mitarbeiter-psa",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21126
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-sans-fiche": {
@@ -41190,49 +40891,8 @@
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.antwort#kontrolle"
     ],
-    "ancresDeLaVue": 110,
-    "candidates": [
-     {
-      "anker": "ma-schicht-adresse",
-      "datei": "src/components/MaSchichtInfo.jsx",
-      "zeile": 44
-     },
-     {
-      "anker": "ma-schicht-fahrzeug",
-      "datei": "src/components/MaSchichtInfo.jsx",
-      "zeile": 63
-     },
-     {
-      "anker": "ma-schicht-material",
-      "datei": "src/components/MaSchichtInfo.jsx",
-      "zeile": 72
-     },
-     {
-      "anker": "ma-schicht-sap",
-      "datei": "src/components/MaSchichtInfo.jsx",
-      "zeile": 49
-     },
-     {
-      "anker": "ma-schicht-share",
-      "datei": "src/components/MaSchichtInfo.jsx",
-      "zeile": 50
-     },
-     {
-      "anker": "ma-schicht-team",
-      "datei": "src/components/MaSchichtInfo.jsx",
-      "zeile": 54
-     },
-     {
-      "anker": "ma-schicht-unterkunft",
-      "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-      "zeile": 26
-     },
-     {
-      "anker": "mitarbeiter-ist-zeit",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21103
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-sprache-notfall": {
@@ -41262,29 +40922,8 @@
      "2026-11-27|mitarbeiter|falscher-akteur|unterkunft.problemMelden#kontrolle",
      "2026-11-27|mitarbeiter|ohne-s3|unterkunft.problemMelden#kontrolle"
     ],
-    "ancresDeLaVue": 11,
-    "candidates": [
-     {
-      "anker": "ma-unterkunft-kommend",
-      "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-      "zeile": 43
-     },
-     {
-      "anker": "ma-unterkunft-kommend.eintrag",
-      "datei": "src/modules/unterkunft/components/MaUnterkunftKommend.jsx",
-      "zeile": 46
-     },
-     {
-      "anker": "ma-unterkunft-problem",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20149
-     },
-     {
-      "anker": "mitarbeiter-fahrgemeinschaft",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 20217
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-urlaub": {
@@ -41327,39 +40966,8 @@
      "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragStellen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|sonstigeAntraegeRepository.antragStellen#kontrolle"
     ],
-    "ancresDeLaVue": 18,
-    "candidates": [
-     {
-      "anker": "mitarbeiter-checkin",
-      "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-      "zeile": 57
-     },
-     {
-      "anker": "mitarbeiter-gespraech",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21519
-     },
-     {
-      "anker": "mitarbeiter-kraftstoff-beleg",
-      "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
-      "zeile": 470
-     },
-     {
-      "anker": "mitarbeiter-sonstige",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21525
-     },
-     {
-      "anker": "mitarbeiter-tausch",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 21526
-     },
-     {
-      "anker": "mitarbeiter-tausch-antwort",
-      "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-      "zeile": 408
-     }
-    ]
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "mitarbeiter-wecker": {
@@ -44260,22 +43868,22 @@
      {
       "anker": "recht.",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 104
+      "zeile": 116
      },
      {
       "anker": "rechte.matrix",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 75
+      "zeile": 87
      },
      {
       "anker": "rechte.rolle",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 78
+      "zeile": 90
      },
      {
       "anker": "rechte.vorschau",
       "datei": "src/modules/rechte/RechteMatrix.jsx",
-      "zeile": 91
+      "zeile": 103
      },
      {
       "anker": "schreibrecht.",
