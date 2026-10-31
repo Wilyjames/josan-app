@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **15:02Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **15:04Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -49,7 +49,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 
 **Neu (FEHLER-1t, #43 6544700328):** 96 D8-Regression (Deploy, Delta bis 15:00Z) · 97 gate-sweep « hors banc » (U1, Delta in `ae7d02977`, Prüfer R37) · 98 `kontrollen.mjs` unter nacktem node (GRÜN R36, Montage fehlt).
 
-**MONTAGE-VORBEHALT K4 (#43 6545050444):** `ae7d02977` (KERN v2d, GRÜN R37, trägt die FEHLER 90, 92, 97 und 99) nicht in den Zug, bevor geklärt ist, warum die FEHLER-95-Bank auf dem Merge mit `ae7d02977` 21/22 rot wird (#43 6544964624). D8 ist schon im Kopf `6ac0078c4`. Entscheidender Lauf: die **bestehende** Bank `u8-zeilen-pglite` auf dem Merge-Baum `6ac0078c4` + `ae7d02977` (FEHLER-1t, #43 6545072455). K4-N1-BAU fährt ihn. Grün → Vorbehalt aufheben, es lag an der Bühne; rot → Befund an U1.
+**MONTAGE-VORBEHALT K4 (#43 6545050444):** `ae7d02977` (KERN v2d, GRÜN R37, trägt die FEHLER 90, 92, 97 und 99) nicht in den Zug, bevor geklärt ist, warum die FEHLER-95-Bank auf dem Merge mit `ae7d02977` 21/22 rot wird (#43 6544964624). D8 ist schon im Kopf `6ac0078c4`. Entscheidender Lauf: die **bestehende** Bank `u8-zeilen-pglite` auf dem Merge-Baum `6ac0078c4` + `ae7d02977` (FEHLER-1t, #43 6545072455). **ERGEBNIS 15:03Z (#43 6545110510): ROT, nicht die Bühne.** Auf dem Merge mit `ae7d02977` werden die **bestehenden** D8-Bänke rot (`u8-zeilen` 51 rot, `u8-write-skew` 20 rot; ohne v2d grün): Die Tür wird nicht mehr benutzt. **Vorbehalt gilt.** Der Befund liegt bei U1 und beim Koordinator. Der Zweig `fix/fehler89-n1-nach-kern` wird **nicht** gebaut. Saubere Nachmessung `f13645462` + `ae7d02977` folgt.
 
 ## Bindende Auflagen ohne Hand (keine Fälle, aber vor dem Umlegen bzw. vor r363.6)
 - **U5** `b5874b4ef` (P60, #43 6542776513): GRÜN nur bei AUS; B1–B3 Runbook (B1 = Paritäts-Befund oben).

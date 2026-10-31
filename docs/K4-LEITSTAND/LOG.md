@@ -464,3 +464,4 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 14:58:36Z Runde: R37 GRÜN ae7d02977 (6545018314); Warnung Montage ae7d02977+D8 bis Klärung K4-N1-BAU; AGENTEN-BERICHT #43.
 - 15:00Z FEHLER-1t MONTAGE BITTE ae7d02977 (90/92/97/99, #43 6545041384). D8 schon in r363.6 → K4-N1-BAU (now): bestehende D8-Bänke auf Testmerge fahren, Befund sofort auf #43.
 - 15:02Z FEHLER-1t (#43 6545072455) stützt Vorbehalt: Entscheidungs-Lauf u8-zeilen-pglite auf Merge-Baum 5fad14ef4 (6ac0078c4 + ae7d02977). K4-N1-BAU fährt ihn.
+- 15:04Z MONTAGE-BEFUND K4-N1-BAU #43 6545110510: echte Unverträglichkeit KERN v2d (ae7d02977) × D8 — u8-zeilen 51 rot, u8-write-skew 20 rot (ohne v2d grün); Tür wird nicht mehr benutzt. Vorbehalt BESTÄTIGT. nach-kern-Zweig NICHT gebaut (zu Recht). Saubere Messung f13645462+ae7d02977 folgt.
