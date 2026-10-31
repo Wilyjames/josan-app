@@ -2474,3 +2474,49 @@ Mustersuche über alle neuen Körper (`Urteil: **ROT`, `— **ROT`, `URTEIL **RO
 > **Regel 67 (neu): zwei Zahlen aus zwei Köpfen sind kein Widerspruch, sondern eine Differenz — und wer sie als Widerspruch bucht, verliert die Differenz.** Ich hielt `706` (erzeugtes Register auf dem Zugkopf) und `708` (laufende Maschine auf der Montage) für dieselbe Messung an derselben Stelle und nannte es eine „Abweichung, die ich nicht verschweige". **Es war keine Abweichung, es war das Ergebnis:** +2 Türen, +22 Urteile, ohne Rest, kein anderes Urteil im Haus bewegt. **Der Prüfsatz dagegen kostet eine Zeile: jede Zahl schreibt den Kopf dazu, auf dem sie gemessen wurde, und zwei Zahlen werden erst verglichen, wenn beide Köpfe gleich sind.** Das ist Regel 56 noch einmal, von der anderen Seite: nicht „lies den Stand selbst", sondern „schreibe zu jeder Zahl, welcher Stand sie war".
 
 **Berichtigt, bevor jemand darauf gehandelt hat** — die falsche Fassung stand eine Runde im Register (`e186dedf7`) und in keinem Post auf #43; der Messpost 6539910827 trägt die Zahl nicht. Nichts ist überschrieben: die falsche Fassung ist im Text als solche benannt und steht mit ihrer Begründung daneben (R1).
+
+### Runde 06:23Z — FEHLER 39 hat ein offenes ROT, FEHLER 75 hat nach acht Minuten sein Delta (#43 6540040812)
+
+**FEHLER 39 · OFFENES ROT, und es ist der einzige der fünf Fälle, der einen Kopf aufhalten würde.** Urteil **ROT** K4-PRÜFER-29, #43 **6539912547** (**06:08:38Z**), auf `fix/signatur-pad-quer` @ `d2661db3d` (`ls-remote` 06:20:41Z unverändert). **Befund:** ein Tap auf „Blatt anzeigen" **nach** dem Unterschreiben staucht den schon gezeichneten Zug waagerecht auf **58 %** — Kreis-Seitenverhältnis **1,000 → 0,577** (844×390), 0,573 (740×360), 0,570 (667×375); hochkant 360×740 und Desktop 1280×800 **unberührt**. Bitmap bleibt 1596×376, angezeigt auf 460,4×188. **Ursache zwei Stellen, einzeln je richtig:** `src/styles/signatur-quer.js:41` (`.dka-pad:has(.vu-blatt)` nimmt dem Pad 40 % Breite) und `src/components/SignaturPad.jsx:39-48` (unter einem gezeichneten Strich wird **bewusst nicht** neu gemessen, weil `c.width` schreiben das Canvas löscht). **Neu, nicht vorbestehend:** auf `42602973b` lag das Blatt **unter** Pad und Aktionen, im selben Lauf **1,004 → 1,004**. **Kein Datenschaden:** Tinte 4599 → 4599, das gespeicherte Bild ist korrekt (`toDataURL` beim Abheben des Fingers) — verzerrt ist allein, was der Unterzeichner von seiner eigenen Unterschrift sieht. **Besitzer K1-PAD-QUER-3** (#36 6540018600, 06:20:38Z, **12 min nach dem Befund**, innerhalb der 20-min-Frist), **Delta bis 07:08:38Z**. **Nach EIN GRÜN GENÜGT bleibt ein offenes ROT ein Hindernis** — `d2661db3d` geht nicht in r363.5, solange es steht; der Zweig ist **nicht verworfen** (R1) und zielt weiter auf r363.5. Das ist der zweite Beleg für die Koordinator-Regel 6539219580 (der Prüfer sieht die Fotos selbst): **eine grüne Bank hätte das nie gefunden, und der Inhaber hätte es wieder abgelehnt.**
+
+**Wie ich dieses ROT übersehen habe, und es ist mein Werkzeug und nicht meine Aufmerksamkeit.** Mein erster Lauf las die #43-Seiten **vor** 06:08Z; mein zweiter filterte mit `?since=2026-10-31T06:10:00Z`. **Der Post von 06:08:38Z fiel genau in das Loch zwischen beiden.** Gefunden habe ich ihn nur, weil K1-PAD-QUER-3 ihn in seiner ÜBERNAHME zitiert.
+
+> **Regel 69 (neu): ein `since`-Filter wird auf den BEGINN der vorigen Runde gesetzt, nicht auf deren Ende.** Zwischen „ich habe bis hier gelesen" und „ich filtere ab hier" liegt immer die Zeit, die das Lesen selbst gedauert hat — und in dieser Nacht fallen in zwei Minuten vier Posts. **Überlappen kostet ein paar Zeilen doppelt, nicht überlappen kostet ein Urteil.** Dazu einmal je Runde die letzte Seite vollständig paginiert, weil `since` nichts hilft, wenn ein Post nachträglich bearbeitet wird (dieselbe Klasse wie die leeren `-F body=@pfad`-Posts bei FEHLER 27).
+
+**FEHLER 75 · DELTA nach acht Minuten, und in genau der Form, die der Fall entschieden hatte.** Besitzer **K4-ZEILEN-BAU**, von K4 **30 Sekunden** nach dem Fall zugewiesen (#43 6539946723, 06:12:33Z); **DELTA** `fix/madokument-zeilen-r3635` @ **`eb8689cd2`** (#43 6540017653, **06:20:31Z — 44 Minuten vor der Frist**). Lesend nachgemessen, kein Urteil: **eine Datei, 7 Einfügungen, 2 Löschungen**, `toBe(509)` → `toBe(515)` plus fünf Kommentarzeilen mit der Herkunft; `MaDokument.jsx` auf dem Zweig **514** Zeilen ⇒ `split("\n").length` = **515** ✓. **Die Sperre ist behalten, die Zahl ist nicht gerechnet** — ohne Absprache dieselbe Wahl, die ich im Fall begründet hatte (Regel 65). **Es fehlt allein ein Prüfer.**
+
+### DIE ZEILEN-INVARIANTEN SIND FÜNF, NICHT DREI — und darin steckt die Wurzel von FEHLER 75
+
+Die Wache, die die drei seit Schichten weitergegebenen Invarianten trägt, ist `src/__tests__/ext28/d2-ansichten.test.jsx` ⑥ („zéro ligne de plus"), und sie sperrt **fünf** Dateien:
+
+```js
+const zeilen = (p) => fs.readFileSync(p, "utf8").split("\n").length - 1;        // = wc -l
+expect(zeilen("src/legacy/App.jsx")).toBe(22520);
+expect(zeilen("src/styles.js")).toBe(21440);
+expect(zeilen("src/lib/roles.js")).toBe(1901);
+expect(zeilen("src/components/MaDokument.jsx")).toBe(514);                      // die vierte
+expect(zeilen("src/modules/dateien/components/DokumentAnsicht.jsx")).toBe(1824);// die fünfte
+```
+
+**Alle fünf auf `4e04d8064` selbst nachgezählt: 22520 · 21440 · 1901 · 514 · 1824 — alle fünf stimmen.** Ab hier als **fünf** weiterzugeben.
+
+**Und damit ist die Wurzel von FEHLER 75 in einem Satz gesagt:** `MaDokument.jsx` hat **zwei** Zeilen-Sperren in **zwei Zählweisen** — `d2-ansichten` ⑥ zählt `wc -l` (**514**), `k3-ln-mittel` zählt `split("\n").length` (**515**, +1). **Die eine wurde beim Bau nachgezogen, die andere nicht**, und weil 514 und 515 verschieden aussehen, sah die zweite nicht wie dieselbe Sperre aus.
+
+> **Regel 68 (neu): wo zwei Wachen dieselbe Datei in zwei Zählweisen sperren, schließt das Nachziehen der einen die andere nicht — und die verschiedenen Zahlen verdecken, dass es dieselbe Sperre ist.** Prüfsatz: **wer eine Zeilen-Sperre nachzieht, sucht die Datei mit `grep -rn` über alle Bänke, nicht nur die Bank, die rot war.**
+
+**Zugunsten des Bauers festgehalten:** der Kommentar von `d2-ansichten` nennt den Urheber der sechs Zeilen bereits richtig als **`54f1fe00d`** (*„`6d694684f` = 508, `54f1fe00d` = 514"*) — **genau der SHA, den ich im Fall unabhängig hergeleitet habe.** Die Imprecision mit `b9b8806e0` (dem Train-Merge) steht nur im FERTIG und im neuen Delta-Kommentar; **auf dem Zweig selbst war die Zurechnung von Anfang an korrekt. Die Wahrheit über diese sechs Zeilen stand die ganze Zeit in der Bank daneben.**
+
+### Stand 06:23Z
+
+`ext/train-r363.5` = **`6478b2d21`** (`ls-remote` 06:20:41Z), `4e04d8064` ⊂ Kopf **JA**, **neun Zweige montiert** (ÜZ, AZK-Grundlohn, LN-Zuschläge, Rechte-Rückweg 27.10., B-01, B-11, M16, B-05, B-06 mit Delta A1 `cd903e898`).
+
+| Fall | Kopf | Urteil | Besitzer | in `6478b2d21`? |
+|---|---|---|---|---|
+| **70** | `491f13482` | **GRÜN**, 3 Auflagen (#43 6539961510); Auflagen 1+2 bei **K4-SAMMEL-AUFLAGEN** (`fix/b02-auflagen`, #36 6540016163) | K4-SAMMEL-BAU | **NEIN** → MONTAGE BITTE #43 6539990233 |
+| **71** | `3329c01ba` | läuft, K4-PRÜFER-31 | K1-F7173 | NEIN |
+| **73** | `2bae1ef59` | läuft, K1-PRÜFER-XY3 | K1-F7173 | NEIN |
+| **39** | `d2661db3d` | **ROT OFFEN** #43 6539912547 | **K1-PAD-QUER-3** | **NEIN — und darf nicht** |
+| **75** | `eb8689cd2` | **Prüfer fehlt** | K4-ZEILEN-BAU | NEIN |
+| *74* | — | zurückgenommen, Nummer bleibt (R1) | — | — |
+
+**Kein ROT ohne Fall. Kein Fall ohne Besitzer. Ein Delta ohne Prüfer (75).** Prüfformel **`75 ok`**.
