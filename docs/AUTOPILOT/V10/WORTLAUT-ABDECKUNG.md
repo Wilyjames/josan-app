@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-31 02:51.
+Compile le 2026-10-31 03:02.
 
 ## Le compte
 
@@ -320,7 +320,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 144 | LE REPORT (UEBERTRAG) VERFAELLT AM 30.03 — TRANCHE PAR WILFRID. | code | R4 | 1 | — |
 | 152 | FEIERTAG — TROIS CAS, ET LE BÜRO FAIT EXCEPTION. CORRECTION DE | code | R1 | 6 | — |
 | 153 | URLAUB ET KRANKSCHREIBUNG — LE SEUL CONTRAT VOLLZEIT Y A DROIT. | code | R4 | 1 | — |
-| 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | code | R4 | 13 | — |
+| 154 | ÜBERZEIT — TOUJOURS AU COMPTEUR, ET REPORTÉES AU MOIS SUIVANT. | code | R4 | 14 | — |
 | 155 | UNE FACTURE, UN CHANTIER, UNE SEULE AUTORITÉ. | code+dossier | R19 | 14 | R19 |
 | 156 | LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss se fait | Revier seul | R5 | 0 | — |
 | 157 | BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre. | Revier seul | R1 | 0 | — |
