@@ -35,16 +35,13 @@ const A = "00000000-0000-4000-8000-0000000d6a01";
 const B = "00000000-0000-4000-8000-0000000d6b02";
 const MA = "00000000-0000-4000-8000-0000000d6c03";
 const SPIEGEL = [...new Set(FAELLE.map((f) => f.spiegel))];
-// ERWARTET ROT bis zum neuen KERN (NACHTRAG KERN.txt, Review U1) — als it.fails geführt :
+// ERWARTET ROT bis zum neuen KERN (NACHTRAG KERN.txt, Review U1) — als it.fails geführt (Liste seit KERN v2c leer) :
 // wird einer davon grün, schlägt die Bank an (dann von der Liste nehmen).
 //  (f) zeitbefunde : Entfernen über die Tür (Listen-Wache, Nachtrag 7) ;
 //  (g) generische Tür ohne RPC fällt nicht auf ZEILE_BLOB zurück (Nachtrag 8) ;
 //  (h) generische Tür ohne `nachsenden` : die Schlange sendet den Blob (Verlust fremder Änderung).
-const GENERISCH = FAELLE.filter((f) => !f.menge).map((f) => f.key);
 const KERN_ROT = Object.freeze(new Set([
-  "(f) state:zeitbefunde",
-  ...GENERISCH.map((k) => "(g) " + k),
-  ...GENERISCH.map((k) => "(h) " + k),
+  // leer seit KERN v2c (c52db4b7b, Auflage A1) : (f) Entfernen angekündigt (⑦), (g) tuerFehlt → ZEILE_BLOB, (h) `nachsenden` je Zeile
 ]));
 const fall = (tag, key) => (KERN_ROT.has(tag + " " + key) ? it.fails : it);
 
@@ -276,10 +273,11 @@ for (const f of FAELLE) {
       G.protokoll.length = 0;
       const leer = Array.isArray(f.start()) ? [] : {};
       if (f.key === "state:zeitbefunde") {
-        // Listen-Wache : Entfernen nur ANGEKÜNDIGT (Lösch-Geste) → der heutige Weg, bis der KERN ankündigt
+        // Listen-Wache : Entfernen nur ANGEKÜNDIGT (Lösch-Geste) → seit KERN v2 (⑦ p_entfernen) durch die Tür, kein ganzer Wert
         const e = await S.sSet(f.key, leer, { entfernen: f.ids }).then(() => null, (x) => x);
         expect(nachweis(e)).toBeNull();
-        expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen"), "nicht durch die Tür").toEqual([]);
+        expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen").length, "durch die Tür, angekündigt").toBeGreaterThan(0);
+        expect(ganz(f.key), "kein ganzer Wert").toEqual([]);
         expect((await zeile(f.key)).wert).toEqual(leer);
         // ohne Ankündigung : verweigert wie heute, nichts entfernt
         await start(f, true);
@@ -312,7 +310,7 @@ for (const f of FAELLE) {
 
     // NACHTRAG KERN (8) : fehlt die RPC der Tür, fällt der Client auf den heutigen Weg zurück — darf rot sein
     fall("(g)", f.key)("(g) Tür-RPC fehlt (Server ohne Migration) → der heutige Weg, nichts verloren", async () => {
-      const fn = f.menge ? "plan_index_setzen(jsonb, jsonb)" : "kv_zeilen_setzen(text, jsonb)";
+      const fn = f.menge ? "plan_index_setzen(jsonb, jsonb)" : "kv_zeilen_setzen(text, jsonb, jsonb)";   // KERN v2 : drei Argumente (p_entfernen)
       const r = await start(f, true);
       await roh(`alter function public.${fn} rename to ${fn.split("(")[0]}_weg`);
       try {

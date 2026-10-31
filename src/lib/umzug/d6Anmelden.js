@@ -29,15 +29,16 @@ export const alsTeilGelesen = (key) => {
 // state:zeitbefunde steht unter der Listen-Wache (trg_19, 20261030290000) : ein
 // Entfernen gilt dort nur, wenn die Lösch-Geste es ANKÜNDIGT
 // (app_state_setzen_mit_entfernen setzt josan.eintraege_entfernen). Die Tür
-// des KERNS kündigt nicht an → der Server verweigert (schrumpfen_verboten).
-// Bis der KERN das kann : eine Geste, die Befunde ENTFERNT, nimmt den heutigen
-// Weg (Lösch-Geste mit Ankündigung, CAS des Schlüssels) ; jede andere Geste die
-// Zeile. Nichts geht verloren, nichts wird doppelt gelöscht.
+// des KERNS kündigt seit v2 (⑦, p_entfernen) an, was die Geste ankündigt
+// (`ent`, aus sSet … { entfernen }). Ein Entfernen OHNE Ankündigung nimmt den
+// heutigen Weg (der Server verweigert es dort wie heute) ; ein angekündigtes
+// Entfernen und jede andere Geste die Zeile.
 export const D6_LISTEN_WACHE = Object.freeze(["state:zeitbefunde"]);
-export function entferntEintraege(basis, wert) {
+export function entferntEintraege(basis, wert, ent = null) {
   if (!basis || typeof basis !== "object" || Array.isArray(basis)) return false;
   if (!wert || typeof wert !== "object" || Array.isArray(wert)) return true;
-  return Object.keys(basis).some((k) => !Object.prototype.hasOwnProperty.call(wert, k));
+  const angekuendigt = new Set(ent && Array.isArray(ent.ids) ? ent.ids.map(String) : []);
+  return Object.keys(basis).some((k) => !Object.prototype.hasOwnProperty.call(wert, k) && !angekuendigt.has(k));
 }
 
 // WRITE-SKEW (Pflicht-Nachtrag Review U5) : state:warueck — « derselbe Rückruf
@@ -77,7 +78,15 @@ for (const [key, z] of Object.entries(D6_ZIELE)) {
     domaene: z.domaene,
     passt: (k) => String(k || "") === key && !alsTeilGelesen(k),
     an: () => zeileSchreibenAn(z.domaene),
-    schreiben: (k, wert, basis) => (blob && blob(basis, wert) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec)),
+    schreiben: (k, wert, basis, ent) => (blob && blob(basis, wert, ent) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec, ent)),
+    // KERN v2 (D5 e) : eine offline an der Tür gehangene Geste geht als ZEILE nach, gegen ihre Basis von
+    // vor der Unterbrechung ; dieselben Gesten des heutigen Wegs (R2, R8, R9, Listen-Wache) bleiben Blob.
+    nachsenden: (k, json, eintrag) => {
+      if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
+      let wert, basis;
+      try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
+      return blob && blob(basis, wert, null) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec, null);
+    },
   });
 }
 

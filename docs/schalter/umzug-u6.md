@@ -1,9 +1,9 @@
 # Umzug D6 (U6): Bestätigung, Zeit, Durchführung. Jede Domäne schreibt ihre Zeile.
 
-Branch `feat/umzug-u6-zeiten`. KERN `066f9191b` von K1-UMZUG-U1 ist per Cherry-pick übernommen.
+Branch `feat/umzug-u6-zeiten`. KERN von K1-UMZUG-U1: zuerst `066f9191b` per Cherry-pick, seit Auflage A1 KERN v2c (`c52db4b7b`) per Merge. Die KERN-Migrationen liegen auf `20261031161100`–`161500`; die alte `20261031160000` ist entfernt.
 Migration `20261031510000_umzug_d6_zeilen_ziele.sql`.
 Client: `src/lib/umzug/d6Ziele.js` und `src/lib/umzug/d6Anmelden.js`. `src/main.jsx:145` lädt die Anmeldung.
-Bank: `src/__tests__/umzug-u6/d6-zeilen-pglite.test.js` (178 Fälle, davon 29 als `it.fails` in der Liste `KERN_ROT`), `d6-ma-eigen-pglite.test.js` (6) und `d6-schreibstellen.test.js` (6).
+Bank: `src/__tests__/umzug-u6/d6-zeilen-pglite.test.js` (178 Fälle; die Liste `KERN_ROT` ist seit KERN v2c leer, kein `it.fails` mehr), `d6-ma-eigen-pglite.test.js` (6) und `d6-schreibstellen.test.js` (6).
 
 ## Domänen
 
@@ -15,7 +15,7 @@ Jeder Schalter steht standardmäßig auf **AUS**. Er wird mit `app_config.read_f
 | state:conf | bestaetigungen_v1 | kv_zeilen_setzen | bestaetigung_kv_eintraege | je `<woche>_<name>` | 0 |
 | state:ist | ist | kv_zeilen_setzen | ist_zeiten | je Einsatz | 19 |
 | state:anwesen | anwesen | kv_zeilen_setzen | durchfuehrung_kv_eintraege | je Einsatz | 1 |
-| state:zeitbefunde | zeitbefunde | kv_zeilen_setzen. Ausnahme Entfernen, siehe „Offen“ ① | zeitbefunde | je Befund | 7 |
+| state:zeitbefunde | zeitbefunde | kv_zeilen_setzen. Entfernen nur angekündigt (`p_entfernen`, KERN v2 ⑦), siehe ① | zeitbefunde | je Befund | 7 |
 | state:verf | verf | kv_zeilen_setzen | ma_verfuegbarkeit | je Person (gröber als die Tabelle mit Person und Tag) | 0 |
 | state:elkontrolle | elkontrolle | kv_zeilen_setzen | einsatz_kontrollen | je `tag\|bi\|d` | 1 |
 | state:durchfuehrung | durchfuehrung | kv_zeilen_setzen | durchfuehrung_kv_eintraege | je `<woche>_<name>` | 0 |
@@ -142,20 +142,15 @@ update public.app_config set value = value - 'schreib_zeile.<domäne>' where key
 - `kv_zeilen` bleibt liegen und schadet nicht.
 - Vollständiger Rückbau der Migration: siehe den ROLLBACK-Kopf der Migration.
 
-## Offen (bewusst, mit roter Bank)
+## Offen
 
-- **① Entfernen bei `state:zeitbefunde`.**
-  - Ursache: Der Schlüssel steht unter der Listen-Wache (trg_19). Die KERN-Tür kündigt Entfernungen nicht an (`josan.eintraege_entfernen`). Der Server lehnt deshalb mit `schrumpfen_verboten` ab.
-  - Heutige Lösung in D6: `d6Anmelden.js` schickt eine Geste, die einen Befund entfernt, auf den heutigen Weg. Das ist die Lösch-Geste mit Ankündigung. Jede andere Geste geht durch die Tür.
-  - Folge: Bank (f) für zeitbefunde ist rot. Das Entfernen kollidiert wie heute auf dem Schlüssel, geht aber nicht verloren.
-  - Gehört zu KERN-Nachtrag (7).
-- **② Fehlende Tür-RPC.**
-  - Wenn `kv_zeilen_setzen` fehlt, wirft der KERN-Client einen Fehler, statt auf `ZEILE_BLOB` zurückzufallen. Bank (g) ist für 14 Domänen rot (KERN-Nachtrag (8)).
-  - plan:index (eigene Tür) fällt korrekt zurück.
-- **③ Schlange.**
-  - Die generische Tür (`zeilenDomaeneAnmelden`) bietet kein `nachsenden`. Eine Geste, die offline an der Tür hing, geht als Blob nach. Dabei **überschreibt sie die Änderung eines anderen Geräts an einem anderen Eintrag**.
-  - Bank (h) ist für 14 Domänen rot und zeigt den Verlust.
-  - plan:index (eigene Tür, gemerkte Basis) ist grün.
-  - **Erst einschalten, wenn der neue KERN ① bis ③ behebt.**
+Durch KERN v2c (Merge `c52db4b7b`, Auflage A1) erledigt, die Bänke sind grün:
+
+- **① Entfernen bei `state:zeitbefunde`.** Die Tür kündigt an (`p_entfernen`). `d6Anmelden.js` schickt nur noch ein **nicht angekündigtes** Entfernen auf den heutigen Weg, wo der Server es wie heute verweigert. Bank (f) und (e) sind grün.
+- **② Fehlende Tür-RPC.** `tuerFehlt` ergibt `ZEILE_BLOB`. Bank (g) ist für alle 14 Domänen grün.
+- **③ Schlange.** Die D6-Tür bietet `nachsenden` je Zeile gegen die Basis von vor der Unterbrechung. Gesten des heutigen Wegs (R2, R8, R9, Listen-Wache) bleiben auch beim Nachsenden Blob. Bank (h) ist für alle 14 Domänen grün.
+
+Weiter offen:
+
 - **R8, Restfall.** Die ABA-Regel prüft die Basis des Geräts. Wird ein Inhalt erst **nach** dem Lesen an einem zweiten Index gleich (dritte gleichzeitige Geste plus Kaskade), bleibt ein ABA möglich. Schließen lässt es sich mit dem CAS auf die Zeilen-Version (`version` in `kv_zeilen_setzen`), sobald der Client sie mitführt (KERN), oder mit `pruefen`.
 - verf und erinner sind beim KERN gröber angemeldet (objekt), weil der KERN `objekt2` und `objektliste` nicht kennt. Zwei Geräte an derselben Person bekommen eine benannte Kollision dieser Zeile.

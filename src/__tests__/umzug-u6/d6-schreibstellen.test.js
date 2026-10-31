@@ -46,7 +46,7 @@ describe("D6 · Schreibstellen", () => {
     const sset = st.slice(st.indexOf("export async function sSet("));
     expect(sset.indexOf("zeilenTuerZu(key)")).toBeGreaterThan(-1);
     expect(sset.indexOf("zeilenTuerZu(key)")).toBeLessThan(sset.indexOf("await window.storage.set"));
-    expect(st).toMatch(/if\(zeilenTuerZu\(key\)\)\{try\{if\(await zeilenTuerNachsenden/);
+    expect(st).toMatch(/if\(zeilenTuerZu\(key\)\)\{try\{if\(await seriellSchreiben\(key,\(\)=>zeilenTuerNachsenden/);   // KERN v2c : in der Datei des Schlüssels
   });
 
   it("die Anmeldung lädt beim Start und meldet JEDE D6-Domäne an", async () => {
