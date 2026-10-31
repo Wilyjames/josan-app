@@ -410,3 +410,5 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 11:22Z K4 übernimmt bindende Auflage P55 Wochenplan „05:00-1…“ (#43 6542720966) → K4-WOCHENPLAN-BAU session_01UVC4SrBuaBBS9oAyHEKGbu, Zweig fix/wochenplan-woche-zeit-telefon ab 073022f34. Monitor neu bnr? (re-armed 11:22).
 - 11:23Z Runde 11:22: Bericht #43 6542736645 (6 Agenten laufen). Nächste Runde 11:54 trig_01NQH41Hjj92xTY7SqhJERSo; Übergabe-Takt 11:26 trig_01Gm92taXiuhuXBnm4oCCQM8. Monitor btfrdhanf bis ~11:52.
 - 11:25Z LN DELTA 61862a719 (#36 6542741424, LN-Auflage 1) → Anspruch zuerst auf #36 6542749311, dann P63 session_01UVC4Sswj6tqdwtARHsTRmn. R22 nahm F84+ABW (6542729445). FEHLER-1q 6542742958: alle 8 Fälle besetzt.
+- 11:28Z P60 U5 b5874b4ef GRÜN (#43 6542776513). R20 Material-AR 4cd792378 GRÜN (#43 6542775765).
+- 11:29Z P60 FERTIG U5 GRÜN bei AUS (#43 6542776513), B1–B3 Runbook (B1 Parität wie P59-A1; systemisch über alle U-Lose!), N7 an U1/KERN: ZEILE_WARTET gibt Entfernen-Ankündigung nicht zurück, nachsenden ent=null — für bewachte Schlüssel (lnanfragen, antraege, zeitbefunde) relevant. → archiviert.
