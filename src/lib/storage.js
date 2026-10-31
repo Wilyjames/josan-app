@@ -2704,6 +2704,10 @@ function teilMitGrund(x){
 // K1-MATERIAL-FIX (31.10.2026, Teil A) — l'entrée en file d'une clé pour le compte connecté : `{ json, grund, teilVersuche, server }`
 // (server = le dernier état lu du serveur, le miroir) ou null ; sans entrée en file, la saisie « automatisch beiseitegelegt » au Papierkorb
 // (grund « beiseitegelegt », K1-MATERIAL-FIX-2 : c'est là que Prod les a mises, 3 × le 30.10). Lecture seule : ni la file ni le Papierkorb ne sont touchés.
+// K1-BAU-MAT3 (M1) : le Papierkorb est une liste par clé — `alle` porte les AUTRES saisies mises de côté de la clé (la plus récente reste `json`).
+export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;const key=echteKey(rohKey);const id=kontoAngleichen();const beiseite=(korbListenLesen()[key]||[]).filter((k)=>k.verworfenGrund===BEISEITE_GRUND&&typeof k.json==="string"&&(!k.konto||!id||k.konto===id));let e=ausstandLesen()[key];if(!e||typeof e.json!=="string"){const k=beiseite[beiseite.length-1];e=k?{...k,grund:"beiseitegelegt"}:null;}if(!e)return null;const alle=beiseite.map((k)=>k.json).filter((j)=>j!==e.json);let server=null;try{server=typeof localStorage!=="undefined"?localStorage.getItem("spiegel:"+key):null;}catch{/* miroir illisible : server reste null */}return {json:e.json,grund:e.grund||"netz",teilVersuche:Number(e.teilVersuche)||0,server,alle};}
+
+// ============================================================
 //  K1-UMZUG-U1 · KERN (31.10.2026, Koordinator #43 6541892984, KV-PLAN
 //  « Étape 6 ») — LA PORTE DE LA LIGNE, POUR CHAQUE DOMAINE.
 //
@@ -2784,8 +2788,3 @@ async function zeilenTuerNachsenden(key,eintrag){
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
   zeileGeschrieben(key,eintrag.json);return true;
 }
-=======
-// K1-BAU-MAT3 (M1) : le Papierkorb est une liste par clé — `alle` porte les AUTRES saisies mises de côté de la clé (la plus récente reste `json`).
-export function ausstandEintrag(rohKey){if(DEMO||!istTeamModus())return null;const key=echteKey(rohKey);const id=kontoAngleichen();const beiseite=(korbListenLesen()[key]||[]).filter((k)=>k.verworfenGrund===BEISEITE_GRUND&&typeof k.json==="string"&&(!k.konto||!id||k.konto===id));let e=ausstandLesen()[key];if(!e||typeof e.json!=="string"){const k=beiseite[beiseite.length-1];e=k?{...k,grund:"beiseitegelegt"}:null;}if(!e)return null;const alle=beiseite.map((k)=>k.json).filter((j)=>j!==e.json);let server=null;try{server=typeof localStorage!=="undefined"?localStorage.getItem("spiegel:"+key):null;}catch{/* miroir illisible : server reste null */}return {json:e.json,grund:e.grund||"netz",teilVersuche:Number(e.teilVersuche)||0,server,alle};}
-
-// =====================================================
