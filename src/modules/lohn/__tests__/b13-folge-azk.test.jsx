@@ -61,6 +61,7 @@ describe("① Hand-Vormonat als Geldquelle : Pflichtgrund, Akteur, Verlauf", () 
     const ab = fragen({ ok: false });
     expect(await azkVormonatGrundFragen({ sd, monat: NOV, eingabe: "10", name: "Lili", frageFn: ab })).toEqual({ ok: false });
     expect(ab.mock.calls[0][0].eingabe).toEqual({ label: "Grund", pflicht: true });
+    expect(ab.mock.calls[0][0].gefahr, "setzen ist kein Löschen").toBe(false);
     expect(await azkVormonatGrundFragen({ sd, monat: NOV, eingabe: "10", frageFn: fragen({ ok: true, text: "   " }) })).toEqual({ ok: false });
     expect(await azkVormonatGrundFragen({ sd, monat: NOV, eingabe: "10", frageFn: fragen({ ok: true, text: "  Übertrag Altsystem " }) }))
       .toEqual({ ok: true, grund: "Übertrag Altsystem" });

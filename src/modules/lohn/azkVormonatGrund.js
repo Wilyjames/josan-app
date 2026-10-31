@@ -65,6 +65,7 @@ export async function azkVormonatGrundFragen({ sd, monat, eingabe, handWert = nu
     text: `${name ? name + " · " : ""}${monat}: ${zurueck ? tt("zurück auf die Kette") : zahl(eingabe).toLocaleString("de-DE") + " h"} — ${tt("der Vormonat ist Quelle des bezahlten AZK-Abbaus (Lohn-Einstellung). Grund, Akteur und Datum gehen in den Verlauf und ins AZK-Journal.")}`,
     eingabe: { label: tt("Grund"), pflicht: true },
     okLabel: zurueck ? tt("Zurücksetzen") : tt("Setzen"),
+    gefahr: zurueck,   // setzen ist kein Löschen : kein Papierkorb, kein roter Knopf ; zurück auf automatisch entfernt den Hand-Wert
   });
   if (!a || !a.ok || leer(a.text)) return { ok: false };
   return { ok: true, grund: String(a.text).trim() };
