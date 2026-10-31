@@ -85,8 +85,9 @@ const txt = (v) => String(v == null ? "" : v).trim();
 export const FWD_ZEILEN_PRO_BLATT = ZEILEN_PRO_BLATT;
 export const INFRAGO_ZEILEN_PRO_BLATT = ZEILEN_PRO_BLATT;
 
-export const INFRAGO_BUERO_HINWEIS =
-  "Spalten SVS, NK, ÜZ, NZ, SZ, FZ und PKW / km: *** Im Büro auszufüllen!!! *** — nicht vom Sakra, und vom System nie gefüllt. LE: Leistungseinheit = NK + ÜZ.";
+// LN-ZUSCHLAG (Inhaber-Entscheid 30.10.2026) : SVS, ÜZ, NZ et FZ se remplissent
+// désormais ; seules NK, SZ et PKW/km restent au bureau.
+export const INFRAGO_BUERO_HINWEIS = "NK, SZ und PKW/km: im Büro auszufüllen";
 
 export const MATERIAL_HINWEIS =
   "Materialspalten und Bemerkung stehen nur auf der Zeile der Sakra, an jedem Tag, an dem das Material da ist. Grundlage ist die Bestellung der Baustelle; eine höhere von der Sakra gemeldete Menge ersetzt sie und wird in der Bemerkung erklärt.";
@@ -153,18 +154,21 @@ export const INFRAGO_SPALTEN = [
   { feld: "gsmr", label: "GSM-R", gewicht: 45, ausrichtung: "right" },
   { feld: "eg", label: "EG", gewicht: 45, ausrichtung: "right" },
   { feld: "sh2", label: "Sh2", gewicht: 45, ausrichtung: "right" },
-  // LES SEPT COLONNES DU BUREAU — `art: "frei"`, donc BLANCHES. Le formulaire
-  // le crie lui-même : « *** Im Büro auszufüllen!!! *** ». Clause 238 ② :
-  // « là où la colonne SVS, et NK ça doit rester vide … tu retires ça ». Le
-  // système n'y écrit rien, et ne réclame rien non plus : ces cases ne lui
-  // appartiennent pas.
-  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 45, ausrichtung: "right", art: "frei" },
-  { feld: "svs", label: "SVS", gewicht: 25, ausrichtung: "right", art: "frei" },
-  { feld: "nk", label: "NK", gewicht: 20, ausrichtung: "right", art: "frei" },
-  { feld: "uez", label: "ÜZ", gewicht: 20, ausrichtung: "right", art: "frei" },
-  { feld: "nz", label: "NZ", gewicht: 20, ausrichtung: "right", art: "frei" },
-  { feld: "sz", label: "SZ", gewicht: 19, ausrichtung: "right", art: "frei" },
-  { feld: "fz", label: "FZ", gewicht: 19, ausrichtung: "right", art: "frei" },
+  // LA ZONE DU BUREAU. Clause 238 ② la voulait vide en entier ; le
+  // Inhaber-Entscheid LN-ZUSCHLAG (30.10.2026, ~20:25Z) la lève pour SVS, ÜZ,
+  // NZ et FZ, que la Vorbereitung remplit (`lnw.js#lnwStunden`) et que le
+  // LN-Manager peut corriger. NK, SZ et PKW/km gardent `art: "frei"` : BLANCHES,
+  // jamais réclamées, non corrigeables (« rester vides »).
+  // Les quatre colonnes remplies passent à 28 (« 10,25 » doit tenir sans
+  // débordement) ; la largeur vient des trois colonnes qui restent blanches
+  // (PKW/km 45 → 26, NK 20 → 15, SZ 19 → 15) : la somme ne change pas.
+  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 26, ausrichtung: "right", art: "frei" },
+  { feld: "svs", label: "SVS", gewicht: 28, ausrichtung: "right" },
+  { feld: "nk", label: "NK", gewicht: 15, ausrichtung: "right", art: "frei" },
+  { feld: "uez", label: "ÜZ", gewicht: 28, ausrichtung: "right" },
+  { feld: "nz", label: "NZ", gewicht: 28, ausrichtung: "right" },
+  { feld: "sz", label: "SZ", gewicht: 15, ausrichtung: "right", art: "frei" },
+  { feld: "fz", label: "FZ", gewicht: 28, ausrichtung: "right" },
   { feld: "bemerkungen", label: "Bemerkungen", gewicht: 100 },
 ];
 

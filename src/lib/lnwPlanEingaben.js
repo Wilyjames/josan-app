@@ -244,7 +244,7 @@ export function lnwPlanGrundlage(data, gruppe) {
   }
   return {
     bund, baustellen, baustelleKey: baustellen[0], kundeName, kp, einsaetze, eingaben,
-    personalnummern: lnwPersonalnummern(sd), kopf, offen,
+    personalnummern: lnwPersonalnummern(sd), kopf, offen, sd, // LN-ZUSCHLAG : les règles de Zuschlag de l'App, jusqu'à la ligne
   };
 }
 
@@ -262,7 +262,7 @@ export function lnwPlanVorbereitenArgs(g, kunde) {
     kunde, einsaetze: g.einsaetze, personalnummern: g.personalnummern,
     material: g.eingaben.material, sakraProTag: g.eingaben.sakraProTag,
     gemeldetProTag: g.eingaben.gemeldetProTag, bemerkungProTag: g.eingaben.bemerkungProTag,
-    baustelleKey: g.baustelleKey, kopf: g.kopf,
+    baustelleKey: g.baustelleKey, kopf: g.kopf, sd: g.sd || null,
   };
 }
 

@@ -243,14 +243,16 @@ describe("UNITÉ · §4 — chaque élément du bloc des signatures porte son AR
     const zeile = pf.find((p) => p.quelle === "spalte");
     expect(zeile.wer).toBe("mitarbeiter");
     expect(zeile.zeilen, "la ligne vide du vordruck a été comptée").toBe(4);
-    // LES SEPT COLONNES DU BUREAU DU DONNEUR D'ORDRE PORTENT LE MÊME
+    // LES COLONNES DU BUREAU DU DONNEUR D'ORDRE PORTENT LE MÊME
     // `art: "frei"` et NE SONT PAS des obligations de la maison : les compter
     // ferait attendre un dossier que personne chez nous ne peut fermer.
     const infrago = lnw(LNW_INFRAGO);
     expect(U.papierPflichten(infrago.gabarit, infrago.dok), "une colonne du bureau est comptée comme notre obligation")
       .toEqual([]);
     const buero = VOR.INFRAGO_SPALTEN.filter((c) => c.art === "frei");
-    expect(buero.length, "les sept colonnes du bureau ont changé de nombre").toBe(7);
+    // LN-ZUSCHLAG (Inhaber 30.10.2026) : SVS, ÜZ, NZ et FZ se remplissent ; il
+    // reste NK, SZ et PKW/km au bureau.
+    expect(buero.map((c) => c.feld), "les colonnes du bureau ont changé").toEqual(["pkwKm", "nk", "sz"]);
     for (const c of buero) expect(c.papierpflicht, c.feld).toBeUndefined();
   });
 
