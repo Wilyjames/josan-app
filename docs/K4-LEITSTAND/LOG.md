@@ -478,3 +478,6 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 15:40:32Z N1-BAU Nachtrag 6545525053: ef4d32b3c rc1 auf +e0cc7f4677 (n3, Bank). kv_zeilen behält entfernte Zeile (Deploy/U1). K4 entscheidet: faa-Fassung bauen bis 16:30Z, Post an R38/Koordinator.
 - 15:42Z FEHLER-1u Gegenprobe F100 EXIT 0 (#43 6545552576).
 - 15:45Z Takt: 2bc27f25d refs/heads/docs/montage;9c0bf61d7 refs/heads/ext/train-r363.6;ef4d32b3c refs/heads/fix/fehler89-n1-nach-kern;c1a6ebbaf refs/heads/fix/fehler89-n1-nach-kern-faa;
+- 15:48Z N1-BAU DELTA faa #43 6545613430: c1a6ebbaf, Bank rc0 (20+2 xfail), M-N1 19 rot, eslint 0, 0 Produktivcode; merge-tree vs Zugkopf rc1 nur erzeugte Dateien (besteht auch ohne Delta). Montage: ohne v2d 1a65520a9; mit ae7d02977+e0cc7f4677 nur c1a6ebbaf. Wartet R38.
+- 15:48:40Z F101 OFFEN (FEHLER-1u 6545618394, Besitzer U1, frei). Post: U1 für 101 + Prüfer R38 für c1a6ebbaf gesucht.
+- 15:51Z U1 nimmt F101 (6545642192, fix/fehler101-zeile-raeumen, Delta 16:40Z). TAKT 30 (6545642386): 31ca0dbe9 freigegeben (R39 AUS GRÜN); F98 → erstes Stück r363.7; F95 nur c1a6ebbaf, Prüfer R41 Frist 17:00Z (R38 beendet); F100 R40 16:45Z.
