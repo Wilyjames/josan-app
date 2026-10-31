@@ -448,3 +448,4 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 13:52Z F94 DELTA c7a404558, R31 GRÜN gilt weiter (#43 6544228080); N1 weiter offen, kein Fall, keine Deploy-Zusage. Koordinator quittiert zwei Rote auf Kopf (#43 6544215570).
 - 13:55:30Z AGENTEN-BERICHT #43. Keine Rufe an K4. Monitor b5c3f2c38.
 - 14:04:46Z FEHLER 95 (N1) eröffnet #43 6544385392, K4 Besitzer. K4-N1-BAU gestartet session_01UVC4SqNhvdoqxFm8AFjz9L (prompts/n1-bau-prompt.txt + Fall-ID). Prüfer R31.
+- 14:09:59Z FEHLER-1s Übergabe #43 6544432927 (95 ok; offen 90/92 ae7d02977 ohne Prüfer, 95 K4) → archiviert. FEHLER-1t gestartet session_01UVC4Sv1UsMnemTdddCLXrd. Hand-Lücke ae7d02977 an Koordinator (K4 nimmt KERN-Prüfung wegen Nutzung nicht).
