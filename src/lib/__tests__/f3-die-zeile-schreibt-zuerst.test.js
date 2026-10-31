@@ -43,6 +43,11 @@ vi.mock("../storage.js", () => ({
   // `storage.js` les tient séparés.
   dualSchreiben: () => globalThis.__f3zMagazin.spiegel,
   zeilenZuerst: () => globalThis.__f3zMagazin.zeilenWeg,
+  // 31.10.2026 (r363.6, wie FEHLER 130) : lohnsaetze.js importiert verlauf.js, und verlauf.js
+  // meldet beim Import die eventlog-Tür am KERN an (U1 c52, zeilenTuerSetzen auf Modulebene).
+  // Ohne sie im Mock fällt jeder Import von lohnsaetze.js (7/20 rot). Stub = Tür nie angemeldet,
+  // also der Weg von heute ; keine Erwartung geändert.
+  zeilenTuerSetzen: () => {},
 }));
 
 beforeEach(() => {
