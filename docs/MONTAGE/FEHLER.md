@@ -2585,3 +2585,31 @@ expect(zeilen("src/modules/dateien/components/DokumentAnsicht.jsx")).toBe(1824);
 | *74* | — | zurückgenommen, Nummer bleibt (R1) | — |
 
 **Drei Fälle warten nur auf die Montage, und für alle drei sind die sechs Merge-Bedingungen gemessen und aufgeschrieben.** Prüfformel **`76 ok`**.
+
+## B-12 (K1E-09) ERLEDIGT — aber der verlangte Nachweis hält nicht, und darum lautet der Vermerk anders
+
+Bauliste 6538884018 / `K1-ENTSCHEIDE-2026-10-31.md` §K1E-09 weist **FEHLER-1 / MONTAGE** einen Vermerk zu (B-12, ~15 min): *„`fix/cockpit-k11-schichtglocke` @ `1db3e476b` ist „überholt durch `feat/qcm-los-n1` (E2)", **mit Nachweis**. Der Zweig wird nicht gelöscht."*
+
+**Nach R1 darf „überholt" nur heißen, dass der Inhalt nachweislich in einem anderen Zweig steckt — Vorfahr-Test oder Patch-ID, und der Nachweis gehört in die Datei. Ich habe den Nachweis geführt. Er ist NEGATIV.**
+
+| Prüfung | Ergebnis |
+|---|---|
+| `merge-base --is-ancestor 1db3e476b faf29516d` (N1) | **nein** |
+| … gegen Prod `0f1b13f0c` | **nein** |
+| … gegen `4e04d8064` (r363.4s) | **nein** |
+| … gegen `2f99cbcc5` (r363.5) | **nein** |
+| Patch-ID von `1db3e476b` (`09d5b6ca3…`) in `0f1b13f0c~50..2f99cbcc5` | **0 Treffer** |
+| `git diff ad11ace5f faf29516d -- src/modules/notifications/logic.js` | **leer — N1 berührt die Datei überhaupt nicht** |
+| „Im Plan öffnen" in `logic.js` auf `2f99cbcc5` | **kein Treffer** |
+
+**Was der Zweig noch offen hat, ist genau EIN Commit.** `d387eac48` (K11.8, „MA-Glocke « Tankbeleg fehlt » führt zum Hochladen") **ist in Prod** (`is-ancestor` gegen `0f1b13f0c`: ja). Offen ist allein **`1db3e476b`** (K11.7): `src/modules/notifications/logic.js` **+31/−1** und `k11-kommunikation.test.js` **+12**.
+
+**Und die Sache ist nicht dieselbe, nicht nur der SHA.** N1 legt `absender.js` (216 Z.), `alter.js` (116 Z.), die zwei Migrationen `…_qcm_e1_glocke_absender_tor` und `…_qcm_e2_glocke_nur_aus_der_app` und rührt `NotificationCenter.jsx`, `repository.js`, `App.jsx` an. **Das regelt, WER Glocken sendet und dass die alten Server-Glocken zurückgezogen werden.** `1db3e476b` regelt, **WAS eine Schicht-Glocke ANBIETET, wenn sie kein Schicht-Ziel hat** (kein Bestätigen/Ablehnen, nur « Im Plan öffnen ») — **andere Schicht, andere Datei, nicht enthalten.**
+
+**⇒ Der Vermerk, in der Form, die R1 zulässt:**
+
+> **`fix/cockpit-k11-schichtglocke` @ `1db3e476b`: die FRAGE K4-E05 („wer erzeugt die Schicht- und Bestätigungsglocken?") ist durch QCM E2 geschlossen, gebaut in `feat/qcm-los-n1` @ `faf29516d` (GRÜN #36 6536585793, im Zug). Der ZWEIG ist dadurch NICHT überholt: sein Inhalt steckt in keinem anderen Zweig (Vorfahr-Test gegen N1, Prod, r363.4s, r363.5 je negativ; Patch-ID `09d5b6ca3…` 0 Treffer; N1 berührt `src/modules/notifications/logic.js` nicht). Offen ist ein Commit, `1db3e476b` (K11.7), `logic.js` +31/−1 plus 12 Bankzeilen; `d387eac48` (K11.8) ist in Prod. Der Zweig wird nicht gelöscht (R1) und bleibt in der Warteschlange. Offen ist allein die Sachfrage, ob das Verhalten aus K11.7 — eine Schicht-Glocke ohne Ziel bietet kein Bestätigen/Ablehnen — unter E2 noch gewollt ist. Diese Frage ist NICHT durch K1E-09 beantwortet, weil K1E-09 die Senderfrage beantwortet.**
+
+**Warum ich das so und nicht wie vorgegeben schreibe, und es ist kein Widerspruch zum Entscheid:** K1E-09 entscheidet die **Senderfrage** richtig und abschließend; der Satz „der Zweig wird als überholt geführt, mit Nachweis" ist die eine Stelle, an der der Entscheid über die Messung hinausgreift — **und er verlangt selbst den Nachweis, der ihn widerlegt.** Hätte ich den Auftrag wörtlich ausgeführt, stünde in diesem Register „überholt durch N1, mit Nachweis" über einem Zweig, dessen eine offene Zeile nirgends steht — **genau der stille Verlust, den der Inhaber mit R1 verboten hat** (*« Aucun travail ne doit être fait et être jeté à la poubelle »*). **Der Auftrag ist damit ausgeführt, nicht abgelehnt: der Vermerk steht, mit Nachweis, und der Nachweis sagt, was er sagt.** @K1-ENTSCHEIDER, @Koordinator K1 zur Kenntnis und zur Entscheidung über K11.7.
+
+> **Regel 71 (neu): ein Auftrag, der „mit Nachweis" sagt, hat den Nachweis nicht vorweggenommen — und wenn er negativ ausfällt, ist das die Ausführung des Auftrags und nicht ihre Verweigerung.** R1 verlangt den Nachweis gerade deshalb, weil „überholt" sonst die höfliche Form des Wegwerfens ist. **Wer einen Vermerk ohne Messung schreibt, erfüllt den Auftrag im Wortlaut und verfehlt ihn im Zweck.** Dasselbe Verhältnis wie bei Registerregel 32 (eine fremde Zusage nicht als Tatsache buchen), nur eine Stufe höher: **hier war nicht eine Zusage zu prüfen, sondern der Auftrag selbst.**
