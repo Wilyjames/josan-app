@@ -168,8 +168,20 @@ describe("SPEICHER · apres une collision, le tunnel", () => {
 
   it("① SOURCE — la garde s'arme sur `nachKollision`, et une lecture tombee oublie la version", () => {
     // La garde (l.250) : elle exige que la version soit ABSENTE pour refuser.
+    // 31.10.2026 (r363.6, K1-BAU-3636-A) — KERN v2 (U1, merge e857b9fd5,
+    // GRÜN pour AUS #43 6543001384) pose `!tuer&&` devant : sous la porte de
+    // la LIGNE, le CAS est celui de la ligne. La garde reste mot pour mot
+    // derrière, et `tuer` ne peut être vrai que si une porte est INSCRITE
+    // (`ZEILEN_TUEREN.length>0`) ET allumée (`t.an()`) : schalter AUS = la
+    // garde d'avant, intacte (②–⑤ la rejouent sans porte).
     expect(SPEICHER_SRC).toMatch(
-      /if\(!DEMO&&istTeamModus\(\)&&nachKollision\.has\(key\)&&!versionen\.has\(key\)\)/);
+      /if\(!tuer&&!DEMO&&istTeamModus\(\)&&nachKollision\.has\(key\)&&!versionen\.has\(key\)\)/);
+    expect(SPEICHER_SRC).toMatch(
+      /export async function sSet\(rohKey,val,teil\)\{const key=echteKey\(rohKey\);[^\n]*?const tuer=zeilenTuerZu\(key\);/);
+    expect(SPEICHER_SRC).toMatch(
+      /function zeilenTuerZu\(key\)\{return ZEILEN_TUEREN\.length>0&&!!zeilenTuerFuer\(key\);\}/);
+    expect(SPEICHER_SRC).toMatch(
+      /function zeilenTuerFuer\(key\)\{if\(DEMO\|\|!istTeamModus\(\)\)return null;[^\n]*?if\(t\.passt\(key\)&&t\.an\(\)\)return t;/);
     // Et la lecture tombee (l.134) : elle SUPPRIME la version, sans jamais
     // toucher `nachKollision`. Les deux phrases se croisent : hors ligne, la
     // condition de la garde est vraie pour toujours.

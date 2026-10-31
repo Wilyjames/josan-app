@@ -131,7 +131,7 @@ export const AKTION_LABEL = {
   antrag_telefonisch: "Antrag telefonisch aufgenommen", antrag_aus_durchfuehrung: "Krankmeldung aus der Durchführung (zu klären)",
   artikel_angelegt: "Artikel angelegt",
   artikel_geaendert: "Artikel geändert",
-  artikel_geloescht: "Artikel gelöscht",
+  artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",
   aufgabe_angelegt: "Aufgabe angelegt",
   // 29.09.2026 — MISSION D2 (F6), concept update 8. Trois verbes neufs, et

@@ -140,14 +140,33 @@ describe("T2 — la lecture des cles sensibles de app_state", () => {
     const [{ src }] = await q(
       "select pg_get_functiondef(p.oid) as src from pg_proc p join pg_namespace n on n.oid = p.pronamespace"
       + " where n.nspname = 'public' and p.proname = 'app_state_lesbar'");
+    // 31.10.2026 (r363.6, K1-BAU-3636-A) — C15 E20 (merge 27e9d894d, GRÜN
+    // #43 6542418657) pose DEVANT une branche à clé propre, `state:finanzen`,
+    // derrière son schalter (AUS par défaut), qui appelle `app_state_lese_urteil`
+    // à l'intérieur. Le marqueur nu tombait donc sur elle. On mesure la branche
+    // GÉNÉRIQUE elle-même (`when … app_state_lese_urteil(p_key) is not null`),
+    // et on exige en plus que TOUT ce qui précède les branches nommées soit une
+    // branche à clé propre qui n'est ni paie, ni taux, ni coûts, ni personal.
     const ordre = ["= 'state:lohnsaetze'", "= 'state:lohnkosten'", "app_state_ist_lohn",
-                   "app_state_ist_personal", "app_state_lese_urteil"];
+                   "app_state_ist_personal",
+                   "when public.app_state_lese_urteil(p_key) is not null"];
     let pos = -1;
     for (const marke of ordre) {
       const i = src.indexOf(marke);
       expect(i, `la branche ${marke} existe`).toBeGreaterThan(-1);
       expect(i, `la branche ${marke} vient apres la precedente`).toBeGreaterThan(pos);
       pos = i;
+    }
+    const kopf = src.slice(src.indexOf("select case"), src.indexOf("= 'state:lohnsaetze'"));
+    expect(kopf.length, "le CASE est lisible").toBeGreaterThan(0);
+    for (const w of kopf.split(/\bwhen\b/).slice(1, -1)) {
+      const m = /app_state_grundschluessel\(p_key\) = '([^']+)'/.exec(w);
+      expect(m, `branche avant les nommees sans cle propre : ${w}`).toBeTruthy();
+      expect(["state:lohnsaetze", "state:lohnkosten"]).not.toContain(m[1]);
+      const [{ lohn, personal }] = await q(
+        "select public.app_state_ist_lohn($1) as lohn, public.app_state_ist_personal($1) as personal", [m[1]]);
+      expect(lohn, `${m[1]} est une cle de paie : elle passerait avant sa branche nommee`).toBe(false);
+      expect(personal, `${m[1]} est une cle personal : elle passerait avant sa branche nommee`).toBe(false);
     }
   });
 

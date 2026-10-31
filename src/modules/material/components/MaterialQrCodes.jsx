@@ -78,7 +78,7 @@ export function QrCodeAendern({ artikel, inventar = [], mat, drole, toast = null
       <div className={`mat-qr-aendern-hinweis ${fehler ? "fehler" : wert ? "ok" : ""}`} role={fehler ? "alert" : undefined}>
         {fehler ? `⚠ ${tt(fehler)}` : wert ? `✓ ${tt("Frei")} · ${tt("Das alte Etikett wird ungültig.")}` : tt(MAT_QR_WUNSCH_FORM)}</div>
       <div className="mat-qr-aendern-akt">
-        <button className="btn-ghost sm" disabled={busy || !wert || !!fehler} onClick={los}>{tt("Übernehmen")}</button>
+        <button className="btn-ghost sm" disabled={busy || !wert || !!fehler} title={fehler ? tt(fehler) : !wert ? tt(MAT_QR_WUNSCH_FORM) : ""} onClick={los}>{tt("Übernehmen")}</button>
         <button className="linkbtn" disabled={busy} onClick={() => { setOffen(false); setWert(""); }}>{tt("Abbrechen")}</button>
       </div>
     </div>
