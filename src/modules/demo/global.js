@@ -77,7 +77,7 @@ let imFlugAktivierung = null;
  *  des six lettres apparie « aktivi » a « deakti » et les manque) : la paire
  *  se declare, et l'instrument la VERIFIE contre le code.
  *  @rueckweg globalDemoDeaktivieren */
-export async function globalDemoAktivieren(akteur, rolle, speicherWache = {}) {   // QCM F9 : `speicherWache` nur für die Bank (karte/geladen) — die Tür selbst ruft ohne Argument, und die Sperre liest dann den Server
+export async function globalDemoAktivieren(akteur, rolle) {   // QCM F9 / FEHLER 55 : die Tuer behaelt ihre ZWEI stellungsgebundenen Parameter. Ein dritter (`speicherWache`) liess `argumenteNachSignatur` abtreten (banc/aufrufer.mjs:1277 — `akteur` und `rolle` sind Sitzungsfelder, der dritte Name war durch kein Drehbuch zu fuellen), und der Rejeu rief die Tuer danach als OBJEKT auf: `rolle` war undefined und `nurMaster` wies ab. Die Bank steuert die Sperre ueber `_demoSpeicherWacheFuerBank` am Dateiende.
   nurMaster(rolle);
   // ============================================================
   //  R25 (03.09.2026, agents) — RALLUMER DEUX FOIS ÉCRIVAIT DANS LA COPIE.
@@ -105,7 +105,7 @@ export async function globalDemoAktivieren(akteur, rolle, speicherWache = {}) { 
   // voient les autres. Le geste devient idempotent — recliquer sur un ecran qui
   // n a pas encore repondu ne detruit plus le monde parallele.
   const durable = await globalDemoStatus();
-  if (durable && durable.aktiv) return { kopiert: 0, schonAktiv: true, seit: durable.ts || null }; await demoNeuerSpeicherPruefen(speicherWache);   // QCM F9 : nach dem Freibrief der laufenden Demo, VOR jeder Fotografie — eine laufende Demo wird nicht gestört, eine neue nicht eingeschaltet (Aufruf auf der bestehenden Zeile: global.js ist nach Zeile zitiert)
+  if (durable && durable.aktiv) return { kopiert: 0, schonAktiv: true, seit: durable.ts || null }; await demoNeuerSpeicherPruefen(BANK_WACHE || {});   // QCM F9 : nach dem Freibrief der laufenden Demo, VOR jeder Fotografie — eine laufende Demo wird nicht gestört, eine neue nicht eingeschaltet (Aufruf auf der bestehenden Zeile: global.js ist nach Zeile zitiert)
   // 18.10.2026 · train 4 — DEUX CLICS EN VOL NE FONT QU'UNE PHOTOGRAPHIE. Le
   // drapeau durable (Q2) protège le second clic d'APRÈS ; deux appels partis
   // AVANT la première écriture lisaient tous deux « inactif » et
@@ -1009,3 +1009,57 @@ export async function demoNeuerSpeicherPruefen({ karte = leseReadFrom, geladen =
   if (leser.length) throw new Error(neueSpeicherSatz(leser));
   return { leser: [], quelle };
 }
+
+// ============================================================
+//  FEHLER 55 (31.10.2026) — DIE SPERRE BEHÄLT IHRE ABSICHT, DIE TÜR IHRE
+//  SIGNATUR.
+//
+//  WAS GEMESSEN WAR. `5ad5ed3c6` hat die Sperre F9 richtig gesetzt, ihr aber
+//  einen DRITTEN Parameter an die Tür geschrieben (`speicherWache = {}`), nur
+//  damit die Bank die Karte einspeisen kann. Dieser Parameter hat den Rejeu
+//  von M4 umgelegt, und zwar nicht an der Sperre, sondern am AUFRUF:
+//  `argumenteNachSignatur` (scripts/v10/lauf4/banc/aufrufer.mjs:1277) füllt die
+//  Parameternamen der Tür aus der Sitzung und dem Drehbuch — `akteur` und
+//  `rolle` sind Sitzungsfelder (:871, :875), `speicherWache` ist keines und
+//  steht in keinem Drehbuch. Damit war `ganz = false`, der zweite Weg über
+//  zerlegte Parameter greift bei einem schlichten Namen ohne Felder auch nicht
+//  (:1294), und der Spieler fiel auf `modus: "objet"` zurück (:3146). Die Tür
+//  bekam EIN Objekt: `akteur` war das Objekt, `rolle` war `undefined`, und
+//  `nurMaster(rolle)` wies ab — „Nur der Administrator (Master) darf das."
+//  Der Refus kam also nie von F9. Die Sperre wurde auf diesem Weg nicht ein
+//  einziges Mal erreicht.
+//
+//  Das ist genau die Falle, die das Haus schon benannt hat:
+//  `scripts/v10/lauf4/k12-fail-banc-fuer-m4.mjs:168` — „la porte prend des
+//  paramètres POSITIONNELS et le banc l'a appelée en mode `objet`". Dort ist
+//  der Besitzer die Bank, weil die Tür zwei Parameter hatte und die Bank mit
+//  einem Objekt rief. HIER liegt es umgekehrt: die Bank ruft richtig, und die
+//  Tür hat ihre Signatur verlassen. Darum wird der Produktionscode repariert
+//  und die Befundzeile von M4 NICHT umgeschrieben.
+//
+//  DIE EINSPEISUNG LEBT JETZT NEBEN DER TÜR, NICHT IN IHR. Das ist das Idiom,
+//  das das Haus für genau diesen Zweck schon führt: `_readFromFuerBank`
+//  (data/backendFlag.js am Dateiende) setzt die Karte dieses Browsers für die
+//  Bank, ohne dass eine Tür dafür einen Parameter tragen muss. Die Sperre
+//  selbst bleibt unangetastet: sie steht an derselben Zeile, in derselben
+//  Reihenfolge (nur Master, dann der Freibrief der laufenden Demo, dann die
+//  Sperre), und sie wirft denselben Satz. Was wegfällt, ist allein ein
+//  Parameter, den die Tür selbst nie benutzt hat — ihr eigener Kommentar sagte
+//  es: „nur für die Bank".
+//
+//  KEIN WEG IN DIE PRODUKTION. Der Halter ist `null`, solange ihn niemand
+//  setzt, und `demoNeuerSpeicherPruefen` liest dann seine eigenen Vorgaben
+//  (`leseReadFrom` am Server, `readFromKarte` als Rückfall). Produktionscode
+//  ruft diesen Setzer nirgends — die einzige Nennung außerhalb dieser Datei
+//  ist die Bank.
+// ============================================================
+
+/** Der Halter der Einspeisung. `null` heißt: die Sperre liest selbst. */
+let BANK_WACHE = null;
+
+/** Bank: die Sperre der globalen Demo von außen beliefern (`karte`,
+ *  `geladen`), ohne der Tür einen Parameter zu geben. Ohne Argument wieder
+ *  abräumen — die Bank räumt in ihrem `afterEach` ab, damit keine Klausel die
+ *  Karte einer anderen erbt.
+ *  @param {{karte?: function, geladen?: function}|null} [opts] */
+export function _demoSpeicherWacheFuerBank(opts) { BANK_WACHE = opts || null; }

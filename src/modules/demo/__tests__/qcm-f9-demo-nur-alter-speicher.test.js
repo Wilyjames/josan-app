@@ -29,7 +29,7 @@ import {
   neueSpeicherLeser, nurAlterSpeicher, neueSpeicherSatz, schalterName,
   ALTER_SPEICHER, NEUE_SPEICHER_WERTE,
 } from "../neuerSpeicher.js";
-import { demoNeuerSpeicherPruefen, globalDemoAktivieren, globalDemoStatus } from "../global.js";
+import { demoNeuerSpeicherPruefen, globalDemoAktivieren, globalDemoStatus, _demoSpeicherWacheFuerBank } from "../global.js";
 
 const MASTER = "Wilfrid";
 
@@ -173,12 +173,37 @@ describe("④ Die globale Demo geht nicht an, solange ein Modul den neuen Speich
   it("die Fahne bleibt unten und nichts wird fotografiert", async () => {
     await sSet("app:stammdaten", { mitarbeiter: [{ id: "ma-1", name: "Muster" }] });
     await sSet("state:eventlog", []);
-    await expect(globalDemoAktivieren(MASTER, "master",
-      { karte: serverKarte({ "kvs:zeitbefunde": "tables" }) })).rejects.toThrow(/zeitbefunde = tables/);
+    //  FEHLER 55 (31.10.2026) — DIE KARTE KOMMT NEBEN DER TÜR HEREIN, NICHT
+    //  ALS DRITTER PARAMETER. Ein dritter Parameter an `globalDemoAktivieren`
+    //  hat den Rejeu von M4 umgelegt: `argumenteNachSignatur`
+    //  (banc/aufrufer.mjs:1277) konnte den Namen aus keinem Drehbuch füllen,
+    //  der Spieler fiel auf `modus: "objet"` zurück, und die Tür bekam EIN
+    //  Objekt — `rolle` war `undefined` und `nurMaster` wies ab, lange vor
+    //  dieser Sperre. Die Klausel prüft unverändert DIE TÜR; nur der Weg der
+    //  Karte ist der des Hauses (`_readFromFuerBank`-Idiom).
+    _demoSpeicherWacheFuerBank({ karte: serverKarte({ "kvs:zeitbefunde": "tables" }) });
+    await expect(globalDemoAktivieren(MASTER, "master")).rejects.toThrow(/zeitbefunde = tables/);
     expect(istGlobalDemo()).toBe(false);
     const stand = await globalDemoStatus();
     expect(stand && stand.aktiv).toBeFalsy();
     // Kein Branchen im Journal: die Entscheidung ist nie gefallen.
     expect((MEM["state:eventlog"] || []).map((e) => e.aktion)).not.toContain("demo_global_an");
+    _demoSpeicherWacheFuerBank(null);
+  });
+
+  //  FEHLER 55 · DIE TÜR BEHÄLT IHRE ZWEI STELLUNGSGEBUNDENEN PARAMETER.
+  //  Diese Klausel ist der Wächter des Rückfalls, und sie ist nicht nach
+  //  Augenschein gesetzt: der Rejeu von M4 (`m4-rejeu-des-presumes`) füllt die
+  //  Parameternamen der Tür aus der Sitzung (`akteur`, `rolle` —
+  //  banc/aufrufer.mjs:871 und :875) und aus dem Drehbuch. Ein dritter Name,
+  //  den kein Drehbuch kennt, lässt `argumenteNachSignatur` abtreten (:1277),
+  //  und der Spieler ruft die Tür dann als OBJEKT (:3146): `rolle` ist
+  //  `undefined`, `nurMaster` wirft, und die Sperre hier wird nie erreicht.
+  //  Wer der Tür wieder einen Parameter anhängt, macht `m4-rejeu` rot — diese
+  //  Zeile sagt es ihm vorher, in der Datei, in der er arbeitet.
+  it("die Tür nimmt zwei stellungsgebundene Parameter, nicht drei", () => {
+    expect(globalDemoAktivieren.length).toBe(2);
+    expect(/^\s*async function globalDemoAktivieren\(akteur,\s*rolle\)/
+      .test(globalDemoAktivieren.toString())).toBe(true);
   });
 });
