@@ -17,6 +17,9 @@
 //  Push 1b (Deploy zu d591f00b2) : ⓖ createdAt vom Server ; ⓗ ohne auffindbaren
 //  Namen « MA <id> », nie der Name vom Gerät ; ⓘ p_audit : nur die id (wenn neu),
 //  kein fremder Schlüssel, eine bestehende Journal-Zeile wird nie überschrieben.
+//  Push 2b (Mengengrenze) : ⓙ 4 ausgegeben, 3 + 3 gleichzeitig → genau eine ;
+//  ⓚ nie gehabt / 9999 → abgelehnt ; ⓛ Freigabe zweier Rückgaben über dem, was
+//  draußen ist → abgelehnt (23514), eine allein geht, die zweite danach nicht.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
@@ -46,10 +49,17 @@ const START = () => ({
   inventar: [
     { id: "art-sh2", name: "Sh2 Schutzhaltscheibe", kategorie: "Signale", einheit: "Stück", bestand: 10, mindest: 2 },
     { id: "art-fern", name: "Funkgerät", kategorie: "Kommunikation", einheit: "Stück", bestand: 6, mindest: 1 },
+    { id: "art-kabel", name: "Kabel", kategorie: "Sonstiges", einheit: "Meter", bestand: 300000, mindest: 0 },
+    { id: "art-lampe", name: "Warnleuchte", kategorie: "Sicherung", einheit: "Stück", bestand: 5, mindest: 1 },
   ],
   bewegungen: [
-    { id: "b-berta-sh2", artikelId: "art-sh2", typ: "ausgabe", menge: 4, baustelle: BS, wer: "Mona Lager", empfaenger: "Berta Muster", empfaengerId: "ma-berta", ts: "2026-10-20T08:00:00.000Z" },
+    // 2b : die Tür prüft jetzt die Menge gegen die bewegungen — Berta trägt genug für die Fälle ⓐ–ⓘ
+    { id: "b-berta-sh2", artikelId: "art-sh2", typ: "ausgabe", menge: 100, baustelle: BS, wer: "Mona Lager", empfaenger: "Berta Muster", empfaengerId: "ma-berta", ts: "2026-10-20T08:00:00.000Z" },
     { id: "b-dora-sh2", artikelId: "art-sh2", typ: "ausgabe", menge: 2, baustelle: BS, wer: "Mona Lager", empfaenger: "Dora Muster", empfaengerId: "ma-dora", ts: "2026-10-20T08:00:00.000Z" },
+    { id: "b-berta-kabel", artikelId: "art-kabel", typ: "ausgabe", menge: 200000, baustelle: BS, wer: "Mona Lager", empfaenger: "Berta Muster", empfaengerId: "ma-berta", ts: "2026-10-20T08:00:00.000Z" },
+    { id: "b-berta-fern", artikelId: "art-fern", typ: "ausgabe", menge: 4, baustelle: BS, wer: "Mona Lager", empfaenger: "Berta Muster", empfaengerId: "ma-berta", ts: "2026-10-20T08:00:00.000Z" },
+    { id: "b-cleo-fern", artikelId: "art-fern", typ: "ausgabe", menge: 2, baustelle: BS, wer: "Mona Lager", empfaenger: "Cleo", empfaengerId: "ma-cleo", ts: "2026-10-20T08:00:00.000Z" },
+    { id: "b-dora-fern-neben", artikelId: "art-fern", typ: "ausgabe", menge: 4, baustelle: "Nebenstadt", wer: "Mona Lager", empfaenger: "Dora Muster", empfaengerId: "ma-dora", ts: "2026-10-20T08:00:00.000Z" },
   ],
   rueckgaben: [], verbrauch: [], nichtErhalten: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {},
   audit: [{ id: "a-1", aktion: "ausgabe_gebucht", zielId: "b-berta-sh2", wer: "Mona Lager", ts: "2026-10-20T08:00:00.000Z" }],
@@ -112,7 +122,7 @@ describe("K1-BAU-MAT3 · die enge Rückgabe-Tür nimmt vom MA-Gerät nur, was ih
     }, 120000);
   }
   it("ⓑ M3 : menge 100000 (die Obergrenze selbst) geht durch", async () => {
-    const x = await einreichen(BERTA_U, rueck({ menge: 100000 }));
+    const x = await einreichen(BERTA_U, rueck({ menge: 100000, artikelId: "art-kabel" }));
     expect(x.error, JSON.stringify(x.error)).toBeNull();
     expect(x.abgelegt && x.abgelegt.menge).toBe(100000);
   }, 120000);
@@ -193,5 +203,54 @@ describe("K1-BAU-MAT3 · die enge Rückgabe-Tür nimmt vom MA-Gerät nur, was ih
     const r2 = rueck();
     const x2 = await einreichen(BERTA_U, r2, { id: "a-frisch-1" });
     expect(x2.audit[0].id, "eine neue id vom Gerät bleibt").toBe("a-frisch-1");
+  }, 120000);
+
+  // ---- Push 2b ------------------------------------------------------------------
+  it("ⓙ 2b : 4 ausgegeben, zwei Rückgaben 3 + 3 gleichzeitig → genau eine wird angenommen", async () => {
+    const sb = await als(BERTA_U);
+    const a = rueck({ artikelId: "art-fern", menge: 3 }), b = rueck({ artikelId: "art-fern", menge: 3 });
+    const [ra, rb] = await Promise.all([a, b].map((r) => sb.rpc("material_rueckgabe_einreichen", { p_rueckgabe: r, p_audit: null })));
+    const fehler = [ra, rb].filter((x) => x.error);
+    expect(fehler.length, JSON.stringify([ra.error, rb.error])).toBe(1);
+    expect(fehler[0].error.code).toBe("22023");
+    expect(fehler[0].error.message).toMatch(/höher als die noch zugeordnete Menge/);
+    const s = JSON.parse((await stand()).value);
+    expect(s.rueckgaben.filter((x) => x.id === a.id || x.id === b.id).length, "genau eine am Server").toBe(1);
+  }, 120000);
+
+  it("ⓚ 2b : nie gehabt → abgelehnt ; 9999 von 100 → abgelehnt ; nichts geschrieben", async () => {
+    const nie = await einreichen(BERTA_U, rueck({ artikelId: "art-lampe", menge: 1 }));
+    expect(nie.error && nie.error.code, JSON.stringify(nie.error)).toBe("22023");
+    expect(nie.unveraendert).toBe(true);
+    const viel = await einreichen(BERTA_U, rueck({ menge: 9999 }));
+    expect(viel.error && viel.error.code, JSON.stringify(viel.error)).toBe("22023");
+    expect(viel.unveraendert).toBe(true);
+  }, 120000);
+
+  it("ⓛ 2b : Freigabe — zwei Rückgaben 3 + 3 bei 4 draußen in EINER Schreibung → 23514 ; eine allein geht ; die zweite danach nicht", async () => {
+    const r1 = { id: "r-frei-1", artikelId: "art-fern", baustelle: "Nebenstadt", menge: 3, maId: "ma-dora", maName: "Dora Muster", fotoId: "file:f1", status: "pruefung", createdAt: "2026-10-31T09:00:00.000Z" };
+    const r2 = { ...r1, id: "r-frei-2", fotoId: "file:f2" };
+    const v0 = JSON.parse((await stand()).value);
+    v0.rueckgaben.push(r1, r2);
+    await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(v0), KEY]);
+    const freigeben = (v, ids) => ({ ...v,
+      rueckgaben: v.rueckgaben.map((r) => (ids.includes(r.id) ? { ...r, status: "akzeptiert", pruefer: "Mona Lager" } : r)),
+      bewegungen: [...v.bewegungen, ...ids.map((id) => ({ id: "b-" + id, artikelId: "art-fern", typ: "rueckgabe", menge: 3, baustelle: "Nebenstadt", wer: "Dora Muster", rueckgabeId: id, ts: "2026-10-31T11:00:00.000Z" }))] });
+    const schreiben = async (wert) => {
+      await G.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: MONA_U, role: "authenticated" })]);
+      await G.db.exec("set role authenticated");
+      try { await G.db.query("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), KEY]); return null; }
+      catch (e) { return { code: e.code, message: String(e.message) }; }
+      finally { await G.db.exec("reset role"); }
+    };
+    const beide = await schreiben(freigeben(v0, ["r-frei-1", "r-frei-2"]));
+    expect(beide && beide.code, JSON.stringify(beide)).toBe("23514");
+    expect(beide.message).toMatch(/bereits zurückgebucht/);
+    const eine = await schreiben(freigeben(JSON.parse((await stand()).value), ["r-frei-1"]));
+    expect(eine, JSON.stringify(eine)).toBeNull();
+    const zweite = await schreiben(freigeben(JSON.parse((await stand()).value), ["r-frei-2"]));
+    expect(zweite && zweite.code, JSON.stringify(zweite)).toBe("23514");
+    const s = JSON.parse((await stand()).value);
+    expect(s.rueckgaben.filter((r) => r.id.startsWith("r-frei-")).map((r) => r.status)).toEqual(["akzeptiert", "pruefung"]);
   }, 120000);
 });
