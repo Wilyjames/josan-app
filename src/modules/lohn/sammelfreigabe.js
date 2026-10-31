@@ -33,7 +33,7 @@ import { tt } from "../../i18n.js";
 import {
   LOHN_KONFIG_KEY, LOHN_FREIGABE_KEY, LOHN_FREIGABE_QK, FREIGEGEBEN,
   freigabeSchluessel, lohnDokumentSperrText, lohnKlaerungSperrText,
-  lohnOhneSatzSperrText, lohnZeilenVon, gearbeiteteFunktionen,
+  lohnOhneSatzSperrText, lohnZeilenVon, gearbeiteteFunktionen, freigabeZuruecknehmenRoh,
 } from "./repository.js";
 import * as klaerung from "./klaerung.js";
 import { lohnBlocker } from "./pruefassistent.js";
@@ -188,7 +188,92 @@ const _roh = {
     try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); } catch { /* hors React */ }
     return { freigegeben: recs.map((x) => x.rec), draussen, schon: plan.schon };
   },
+
+  /**
+   * 31.10.2026 · FEHLER 70 / B-02 (Entscheid K1E-13) — DER RÜCKWEG DER
+   * SAMMEL-FREIGABE. Hinter dem Schalter `read_from["lohn:sammelruecknahme"]`
+   * = "an", STANDARD AUS : fehlt er oder steht etwas anderes drin, rührt die
+   * Tür nichts an und der Zustand von Prod bleibt, wie er ist.
+   *
+   * SIE ERFINDET KEINE ZWEITE REGEL. Je Mann fährt sie DEN BESTEHENDEN
+   * Einzel-Rückweg `freigabeZuruecknehmen` (`repository.js:620`) — dieselbe
+   * Karte `LOHN_FREIGABE_KEY`, derselbe Schlüssel `freigabeSchluessel`,
+   * derselbe Pflichtgrund, derselbe Verlauf, dieselbe Glocke. Damit steht die
+   * Schwester im SELBEN Korpus wie `sammelFreigeben`, und genau das verlangt
+   * `gate-sweep.mjs:2004` — eine `@rueckweg`-Marke allein hätte nicht gegriffen.
+   *
+   * WARUM DIE ROHE FORM (`freigabeZuruecknehmenRoh`) UND NICHT `lohnRepository` :
+   * beide Repositories hängen an `seriellesRepository(LOHN_KONFIG_KEY, …)`,
+   * also an DERSELBEN Schlange. Diese Methode läuft schon IN dieser Schlange ;
+   * der umwickelte Aufruf würde sich auf den eigenen Abschluss einreihen und
+   * stillstehen (`storage.js:1648`, `sSeriell` kettet auf `schlangen.get(key)`).
+   * Das Recht ist dadurch nicht schwächer und es ist KEIN neues : die
+   * `torWache("lohn")` steht an der Sammel-Tür (unten), und der Einzel-Rückweg
+   * prüft `lohnRolleFehler("lohn", …)` selbst, je Mann — dasselbe Recht wie
+   * `sammelFreigeben` und wie die Einzel-Freigabe.
+   *
+   * TEILERFOLG — JE MANN EINZELN, NIE HALB : jeder Mann ist sein eigener
+   * Lese-Schreib-Schritt des bestehenden Rückwegs. Wer scheitert (nicht
+   * freigegeben, schon zurückgenommen, Monat zu), wird ÜBERSPRUNGEN UND
+   * GENANNT ; die anderen gehen durch. Sequentiell und NICHT `Promise.all` :
+   * die Karte ist EINE, zwei gleichzeitige Lese-Schreib-Schritte würden
+   * einander überschreiben.
+   *
+   * NICHTS ZAHLT NEU AUS, NICHTS WIRD GELÖSCHT : eine Rücknahme nimmt eine
+   * Freigabe zurück, sie zahlt nicht ; die Zeile bleibt stehen, markiert
+   * (`zurückgenommen`) und mit ihrem Verlauf — wie beim Einzel-Rückweg.
+   * → { aus, monat, zurueckgenommen: […], uebersprungen: [{…, grund}] }
+   */
+  async sammelZuruecknehmen({ monat, kandidaten = [], grund, akteur, drole = null,
+    schreibRechte = null, schalter = null }) {
+    // Der Schalter ZUERST : ist er aus, gibt es diese Tür nicht — kein Refus,
+    // keine Forderung, kein Schreiben (Muster `abwesenheit:selbstrueckzug`).
+    if (!(await sammelRuecknahmeAn(schalter)))
+      return { aus: true, monat: null, zurueckgenommen: [], uebersprungen: [] };
+    const rf = lohnRolleFehler("lohn", drole, schreibRechte);
+    if (rf) throw new Error(rf);
+    const m = clean(monat);
+    if (!m) throw new Error(tt("Monat ist Pflicht"));
+    if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
+    const zurueckgenommen = []; const uebersprungen = []; const gesehen = new Set();
+    for (const k of kandidaten || []) {
+      const name = clean(k && k.name);
+      const id = clean(k && k.mitarbeiterId);
+      if (!id) {
+        uebersprungen.push({ monat: m, mitarbeiterId: id, name, status: null,
+          grund: tt("Mitarbeiter ist Pflicht") });
+        continue;
+      }
+      if (gesehen.has(id)) continue;
+      gesehen.add(id);
+      try {
+        const rec = await freigabeZuruecknehmenRoh({ monat: m, mitarbeiterId: id,
+          grund, akteur, drole, schreibRechte });
+        zurueckgenommen.push({ monat: m, mitarbeiterId: id, name: name || (rec && rec.name) || "",
+          status: rec && rec.status });
+      } catch (e) {
+        // Ein gescheiterter Mann hält den Lauf nicht auf — er wird genannt.
+        uebersprungen.push({ monat: m, mitarbeiterId: id, name, status: null,
+          grund: (e && e.message) || String(e) });
+      }
+    }
+    return { aus: false, monat: m, zurueckgenommen, uebersprungen };
+  },
 };
+
+/** Der Schalter der Sammel-Rücknahme — STANDARD AUS. Ein Boolean vom Aufrufer
+ *  (Bank) gilt vor allem ; sonst `read_from` (`backendFlag.schalterAn`), und
+ *  jeder Lesefehler gilt als AUS. Dasselbe Muster wie
+ *  `abwesenheit:selbstrueckzug` (K1-RUECKWEG-4, FEHLER 71). Umlegen ist ein
+ *  Menschen-Geste in System-Health, kein Deploy. */
+export const SAMMEL_RUECKNAHME_SCHALTER = "lohn:sammelruecknahme";
+async function sammelRuecknahmeAn(schalter) {
+  if (typeof schalter === "boolean") return schalter;
+  try {
+    const { schalterAn } = await import("../../data/backendFlag.js");
+    return schalterAn(SAMMEL_RUECKNAHME_SCHALTER) === true;
+  } catch { return false; }
+}
 
 export const lohnSammelRepository = seriellesRepository(LOHN_KONFIG_KEY, _roh, {
   nurLesen: ["sammelPruefen"],
