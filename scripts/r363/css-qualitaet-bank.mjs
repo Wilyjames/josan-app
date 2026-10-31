@@ -13,9 +13,11 @@
 //                    nächsten sichtbaren Kasten (Grund oder Rahmen) bzw. aus
 //                    dem Bildschirm — ausgenommen, was in einem Rollkasten
 //                    liegt (der rollt) und was fest steht ;
-//    ②c angeschnitten : ein Knopf steht in einem quer rollenden Kasten nur zum
-//                    Teil im Blick (z. B. « Lohn freigeben » am rechten Rand der
-//                    Lohn-Monat-Tabelle) — ganz verborgene Spalten zählen nicht ;
+//    ②c angeschnitten : ein Knopf steht in einem quer rollenden Kasten zu
+//                    ≥ 30 % und doch nicht ganz im Blick (z. B. « Lohn freigeben »
+//                    am rechten Rand der Lohn-Monat-Tabelle). Nicht gezählt :
+//                    Reiterleisten (der angeschnittene Reiter ist ihr Rollhinweis)
+//                    und Spalten, die nur mit einem Rand hereinragen ;
 //    ③ ueberlapp   : zwei Knöpfe/Felder überdecken sich, oder ein Knopf liegt
 //                    über einem Text, der nicht zu ihm gehört (sichtbare
 //                    Rechtecke, beschnitten von jedem Vorfahren mit overflow) ;
@@ -68,6 +70,8 @@ export const SCHIRME = [
   ["ln-start", "ln", []],
   ["ln-eingang", "ln", ["Postfach", "Eingang"]],
   ["kraftstoff", "fuel", []],
+  ["kraftstoff-navigation", "fuel", ["Navigation"]],
+  ["ln-postfach", "ln", ["Postfach"]],
   ["lohn-pruefassistent", "lohnauto", []],
   ["lohn-konditionen", "lohnauto", ["Konditionen"]],
   ["lohn-azk", "lohnauto", ["AZK-Einstellungen"]],
@@ -114,7 +118,10 @@ function messen() {
   for (const e of ziele) {
     if (fest(e) || !e.matches("button, a.btn")) continue;
     const b = e.getBoundingClientRect(); const v = sicht(e);
-    if (v.width > 4 && v.width < b.width - 2) r.angeschnitten.push(`${name(e)} : ${Math.round(v.width)} von ${Math.round(b.width)} px sichtbar`);
+    // Reiterleisten rollen mit Absicht quer : der angeschnittene Nachbarreiter ist ihr Rollhinweis.
+    // Gezählt wird ein Knopf, der zu mindestens 30 % im Blick steht und doch beschnitten ist.
+    if (e.closest(".seg2, [role=tablist], .ln-reiter, .mat-reiter")) continue;
+    if (v.width >= b.width * 0.3 && v.width < b.width - 2) r.angeschnitten.push(`${name(e)} : ${Math.round(v.width)} von ${Math.round(b.width)} px sichtbar`);
   }
   // ③ Überlappung : Knopf/Feld gegen Knopf/Feld, und Knopf gegen fremden Text
   // Ein Knopf OHNE Kasten (linkbtn) ist am Schirm nur sein Text : gemessen wird dann das Textrechteck.
