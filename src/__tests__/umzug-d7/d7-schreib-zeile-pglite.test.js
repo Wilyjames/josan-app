@@ -2,7 +2,7 @@
 //  K1-UMZUG-D7 (31.10.2026, Los U7 = D7) — ANTRÄGE, LN, LOHN : JEDE DOMÄNE
 //  IHRE ZEILE. Bank PGlite, zwei Geräte (Bühne _zwei-geraete.js : A = echtes
 //  supabase.js + storage.js, B = zweites Konto mit dem CAS von heute).
-//  16 Domänen : 8 je Zeile (D7_DOMAENEN), 8 bleiben BLOB (D7_BLOB, Write-Skew
+//  16 Domänen : 7 je Zeile (D7_DOMAENEN), 9 bleiben BLOB (D7_BLOB, Write-Skew
 //  (a)). Je Zeilen-Domäne :
 //   (a) VERSCHIEDENE Einträge gleichzeitig (B über die Tür, A über sSet) →
 //       beide bleiben, 0 Kollision, 0 Verlust, kein Blob ;
@@ -205,7 +205,7 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     }
   }, 300000);
 
-  it("main.jsx lädt die Anmeldung ; sie meldet genau die 8 Zeilen-Domänen beim KERN an, die 8 BLOB-Domänen nicht (R16 A3)", async () => {
+  it("main.jsx lädt die Anmeldung ; sie meldet genau die Zeilen-Domänen beim KERN an, die BLOB-Domänen nicht (R16 A3)", async () => {
     const main = fs.readFileSync(path.join(process.cwd(), "src", "main.jsx"), "utf8");
     expect(main).toMatch(/^import "\.\/lib\/umzug\/d7Zeilen\.js";/m);
     const { ZEILEN_DOMAENEN } = await import("../../lib/schreibZeile.js");
@@ -319,15 +319,25 @@ describe.each(ZKEYS)("D7 · %s · zwei Geräte", (KEY) => {
     await zeilenParitaet(KEY);
   });
 
-  it("(c1) Querschreiber bei EIN : Restore eines ganzen Werts (≤ 200 Einträge, Backup/Demo) → kein Blob", async () => {
+  it("(c1) Querschreiber bei EIN : Restore, das gelesene Einträge weiterträgt (Erzeugungsbasis erkannt) → Zeile, kein Blob", async () => {
     const r = await start(KEY, D, true, F.w0());
     G.protokoll.length = 0;
-    const neu = F.e2(F.e1(r, "R"), "R");   // der gesicherte Stand : beide Einträge anders
+    const neu = F.e1(r, "R");   // ein Eintrag aus der Sicherung, der andere so, wie gelesen
     const e = await S.sSet(KEY, neu).then(() => null, (x) => x);
     expect(nachweis(e)).toBeNull();
-    expect(ganz(KEY), "Restore : kein Blob").toEqual([]);
+    expect(ganz(KEY), "kein Blob").toEqual([]);
     expect((await zeile(KEY)).wert).toEqual(neu);
     await zeilenParitaet(KEY);
+  });
+
+  it("(c1b) Restore eines GANZ neu gebauten Werts (Backup-Datei, kein gelesener Knoten) → KERN v2d : heutiger Weg (CAS des Schlüssels), nichts verloren", async () => {
+    const r = await start(KEY, D, true, F.w0());
+    G.protokoll.length = 0;
+    const neu = JSON.parse(JSON.stringify(F.e2(F.e1(r, "R"), "R")));   // keine Knoten aus der Lesung
+    const e = await S.sSet(KEY, neu).then(() => null, (x) => x);
+    expect(nachweis(e)).toBeNull();
+    expect(tuer(KEY), "nicht über die Tür (Erzeugungsbasis unbekannt)").toEqual([]);
+    expect((await zeile(KEY)).wert).toEqual(neu);
   });
 
   it("(c2) Querschreiber bei EIN : Kaskade entfernt einen Eintrag (Listen : mit { entfernen } der Listen-Wache) → über die Tür, kein Blob [war KERN-Fehler 7 + JSON-null, grün seit KERN v2c c52db4b7b]", async () => {
@@ -389,6 +399,8 @@ const REGELN_BLOB = {
     b: (w) => [...w, kl(3, { id: "c-b", nummer: "K-2026-10-003" })], a: (w) => [...w, kl(3, { id: "c-a", nummer: "K-2026-10-003" })] },
   "state:azkkorrektur": { regel: "Inhalts-Garde (AZK-Summe, Geld)",
     b: (w) => [...w, { id: "z-b", maId: "m1", monat: "2026-10", stunden: 8, grund: "x", ts: T }], a: (w) => [...w, { id: "z-a", maId: "m1", monat: "2026-10", stunden: 8, grund: "x", ts: T }] },
+  "state:lohnkonfig": { regel: "ein Wert je Einstellung (BLOB : Werte ohne Objekt-Knoten, KERN v2d)",
+    b: (w) => ({ ...w, rundung: "viertel" }), a: (w) => ({ ...w, rundung: "halb" }) },
   "state:azkeinstellungen": { regel: "Inhalts-Garde Einstellung",
     b: (w) => [...w, { id: "g-b", ziel: "m1", ab: "2026-11-01", werte: { soll: 30 }, ts: T }], a: (w) => [...w, { id: "g-a", ziel: "m1", ab: "2026-11-01", werte: { soll: 30 }, ts: T }] },
 };
@@ -398,8 +410,6 @@ const REGELN_ZEILE = {
     b: (w) => ({ ...w, "26.10-01.11.26|2|1": { st: "hochgeladen", fileId: "f-b" } }), a: (w) => ({ ...w, "26.10-01.11.26|2|1": { st: "hochgeladen", fileId: "f-a" } }) },
   "state:nachweis": { regel: "ein Nachweis je Person/Monat", id: "m3|2026-10",
     b: (w) => ({ ...w, "m3|2026-10": { azkVormonat: 5 } }), a: (w) => ({ ...w, "m3|2026-10": { azkVormonat: 6 } }) },
-  "state:lohnkonfig": { regel: "ein Wert je Einstellung", id: "rundung",
-    b: (w) => ({ ...w, rundung: "viertel" }), a: (w) => ({ ...w, rundung: "halb" }) },
   "state:lohnkosten": { regel: "eine Kostenliste je Periode (Geld)", id: "2026-11",
     b: (w) => ({ ...w, "2026-11": { BS1: 300, _ts: T } }), a: (w) => ({ ...w, "2026-11": { BS1: 999, _ts: T } }) },
   "state:lohnabschluss": { regel: "Monat abgerechnet : zwei Personen desselben Monats = dieselbe Zeile", id: "2026-10",

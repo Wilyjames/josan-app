@@ -1,6 +1,6 @@
 // ============================================================
 //  K1-UMZUG-D7 (31.10.2026, Los U7 = D7) — ANTRÄGE, LN, LOHN : jede Domäne
-//  ihre Zeile (KV-PLAN Étape 6). CLIENT-ANMELDUNG beim KERN (8 Domänen ; 8 bleiben BLOB, Write-Skew)
+//  ihre Zeile (KV-PLAN Étape 6). CLIENT-ANMELDUNG beim KERN (7 Domänen ; 9 bleiben BLOB, Write-Skew / KERN v2d)
 //  (K1-UMZUG-U1 : lib/schreibZeile.js, Haken in storage.js sSet). Server :
 //  kv_zeilen_domaenen, Migration 20261031520000 (die Bank verlangt Gleichheit).
 //
@@ -27,7 +27,6 @@ const O = { teil: "", pfad: null, form: "objekt" };
 export const D7_DOMAENEN = Object.freeze({
   "state:ln": { domaene: "ln", teile: [O], eigen: true },          // Zeile = Kasten : Eindeutigkeit je Kasten ist die Zeile
   "state:nachweis": { domaene: "nachweis", teile: [O] },           // Zeile = maId|monat
-  "state:lohnkonfig": { domaene: "lohnkonfig", teile: [O] },       // Zeile = Feld
   "state:lohnkosten": { domaene: "lohnkosten", teile: [O] },       // Zeile = Periode
   "state:lohn": { domaene: "lohn", teile: [L()] },                 // Lohndateien, keine Regel über Einträge
   "state:lohnabschluss": { domaene: "lohnabschluss", teile: [O] }, // Zeile = Monat (alle Personen des Monats)
@@ -47,6 +46,7 @@ export const D7_BLOB = Object.freeze({
   "state:lohnklaerung": "Nummernkreis K-<monat>-NNN (höchste + 1)",
   "state:azkkorrektur": "Inhalts-Garde (gleiche Korrektur in der Minute) — AZK-Summe",
   "state:azkeinstellungen": "Inhalts-Garde (gleiche Einstellung in der Minute)",
+  "state:lohnkonfig": "Werte ohne Objekt-Knoten : die Erzeugungsbasis des KERNS v2d erkennt sie nie (immer heutiger Weg)",
 });
 
 const genau = (key) => new RegExp("^" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$");
