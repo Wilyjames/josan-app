@@ -232,6 +232,39 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     if (derive.length) console.warn(`⑨ ${derive.length} citation(s) de torOrt ont glissé :\n  ${derive.join("\n  ")}`);
   });
 
+  it("⑨ bis une citation doit tomber sur la DÉFINITION de l'écrivain : une mention, un commentaire ou un bout de nom ne suffisent pas (FEHLER 91)", () => {
+    // 31.10.2026 · FEHLER 91 (#43 6543267558, auflage N1 de K1-PRÜFER-R21
+    // 6543053954 ; sa mutation MA3 : torOrt = mitarbeiterAnlegen.js:23, une
+    // ligne de COMMENTAIRE, rendait ⑨ vert). `torOrtPruefen` jugeait par
+    // `includes` : dans la fenêtre de la ligne citée, puis « n'importe où dans
+    // le fichier ». Une porte renommée, déplacée ou supprimée restait verte
+    // tant qu'un commentaire portait son ancien nom, ou qu'un autre nom le
+    // contenait. Ce qui compte maintenant, c'est la définition (const, let,
+    // function, class, méthode, `nom: (…) =>`, `as nom`, branche d'action).
+    const signiert = signierteNamen();
+    const TUER = "src/modules/verwaltung/mitarbeiterAnlegen.js";
+    const tuerZeilen = readFileSync(join(RACINE, TUER), "utf8").split("\n");
+    const kommentar = tuerZeilen.findIndex((l) => l.includes("mutiereStammdaten") && /^\s*\/\//.test(l)) + 1;
+    expect(kommentar, "le module NOMME l'écrivain signé dans un commentaire").toBeGreaterThan(0);
+    const wurzel = GESTEN.find((g) => g.id === "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3");
+    expect(wurzel.tor).toBe("stammdaten.neuerMitarbeiterMitSpur");
+    const app = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8").split("\n");
+    const defZeile = app.findIndex((l) => /const mutiereStammdaten=/.test(l)) + 1;
+    expect(defZeile).toBeGreaterThan(0);
+    const probe = (torOrt, tor = wurzel.tor) => torOrtPruefen({ id: "probe", tor, torOrt }, signiert);
+    // MA3 : la ligne citée est un commentaire, et le fichier ne DÉFINIT pas l'écrivain → rouge
+    expect(probe(`${TUER}:${kommentar}`).art, "MA3 : une mention en commentaire n'est pas une porte").toBe("regression");
+    // la citation juste (FEHLER 82, voie (a)) tient
+    expect(probe(wurzel.torOrt).art, `${wurzel.torOrt} : la définition de mutiereStammdaten`).toBe("ok");
+    expect(probe(`src/legacy/App.jsx:${defZeile}`).art).toBe("ok");
+    // une ligne qui a glissé reste une DÉRIVE, et elle pointe la définition, pas la première mention
+    const glisse = probe("src/legacy/App.jsx:1");
+    expect([glisse.art, glisse.zeile]).toEqual(["derive", defZeile]);
+    // un bout de nom n'est pas le nom : « Stammdaten » est dans « mutiereStammdaten »,
+    // mais sa définition (function Stammdaten) est ailleurs → dérive, pas « ok »
+    expect(probe(`src/legacy/App.jsx:${defZeile}`, "probe.Stammdaten").art).toBe("derive");
+  });
+
   it("⑩ ce que chaque geste couvre et lit existe : registres, écrans, ancres du code", () => {
     const tokens = quellTokens();
     const fautes = [];
