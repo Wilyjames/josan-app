@@ -67,9 +67,11 @@ async function spiegelParitaet(domaene) {
 
 // ---- Muster-Werte (erfunden) ----
 const HAUS = { id: "u8n-h1", name: "Haus Nord", adresse: "Weg 1", belegungen: [] };
+const HAUS2 = { id: "u8n-h2", name: "Haus Sued", adresse: "Weg 2", belegungen: [] };
 const BEWOHNT = { ...HAUS, belegungen: [{ id: "u8n-b1", maId: "MA-7", name: "Nour" }] };
 const U_START = { unterkuenfte: [HAUS] };
 const U_OFFLINE = { unterkuenfte: [BEWOHNT] };
+const U_ZWEI = { unterkuenfte: [HAUS, HAUS2] };
 
 /** Startwert je Domäne der Reihe (a) : zwei Entitäten im Hauptteil. */
 const hauptTeil = (d) => u8Teile(d).find((t) => t.form !== "wert") || d.teile.find((t) => t.form !== "wert");
@@ -172,4 +174,72 @@ describe("U8 · N1 (R31 #43 6543630748) · Nachsenden einer Wächter-Domäne", (
     const sp = await spiegelParitaet(D.domaene);
     expect(sp.schlecht, "KV-Kopie = Spiegel " + JSON.stringify(sp.p)).toEqual([]);
   });
+
+  it("(n2) Offline-Geste mit Entfernen (Kaskade) : das Nachsenden nimmt die Entfernung mit, mit Wächter-Zeile, 0 Blob", async () => {
+    expect(await neu(D, U_ZWEI)).toEqual(U_ZWEI);
+    G.protokoll.length = 0;
+
+    //  Die Geste entfernt Haus 2 UND belegt Haus 1 — angekündigt wie die Kaskade (Listen-Wache 3.5.4).
+    const e = await offlineGeste(KEY, U_OFFLINE, { entfernen: [HAUS2.id], grund: "U8-Bank N1 Kaskade" });
+    expect(nachweis(e), "offline : die Geste wird angenommen").toBeNull();
+    expect(ganz(KEY), "offline : KEINE Blob-Schreibung").toEqual([]);
+    expect(wartet(S, KEY), "die Geste liegt in der Schlange").toBe(1);
+    expect((await zeilen(KEY)).some((z) => z.eintrag_id === HAUS2.id), "offline : Haus 2 steht noch").toBe(true);
+
+    G.protokoll.length = 0;
+    await S.ausstandSenden();
+    expect(ganz(KEY), "Nachsenden : 0 Blob").toEqual([]);
+    expect(rpcs().length, "Nachsenden : über die Tür").toBeGreaterThan(0);
+    expect(await wertVon(KEY), "die Entfernung ist mitgekommen, 0 Verlust").toEqual(U_OFFLINE);
+    expect(await zeilen(KEY), "die Zeile von Haus 2 ist weg, die Bereiche beider Häuser sind bewacht").toEqual([
+      { teil: "", eintrag_id: "u8n-h1" },
+      { teil: "waechter", eintrag_id: "haus:haus nord|weg 1" },
+      { teil: "waechter", eintrag_id: "haus:haus sued|weg 2" },
+      { teil: "waechter", eintrag_id: "ma:ma-7" },
+    ]);
+    const zp = await zeilenParitaet(D.domaene);
+    expect(zp.gut, "KV-Kopie = kv_zeilen " + JSON.stringify(zp.p)).toBe(true);
+  });
+
+  it("(n3) SONDE Listen-Wache", async () => {
+    const dz = u8Domaene("state:dokumentregister_zeiger");
+    const w = musterWert(dz), h = hauptTeil(dz);
+    const samm = h.pfad === null ? w : w[h.pfad];
+    await neu(dz, w);
+    const ziel = musterWert(dz, { weg: [1], 2: { notiz: "kaskade" } });
+    G.protokoll.length = 0;
+    const e1 = await offlineGeste(dz.key, ziel, { entfernen: [samm[0].id], grund: "U8-Bank N1 Sonde" });
+    const mess = { geste: nachweis(e1), wartet: wartet(S, dz.key), blobOffline: ganz(dz.key).length };
+    G.protokoll.length = 0;
+    const e2 = await S.ausstandSenden().then((r) => r, (x) => "WURF " + nachweis(x));
+    mess.senden = typeof e2 === "string" ? e2 : JSON.stringify(e2);
+    mess.blobNach = ganz(dz.key).length;
+    mess.rpcs = rpcs().map((p) => p.status + " " + (p.fehler || "ok"));
+    mess.wartetNach = wartet(S, dz.key);
+    mess.wert = JSON.stringify(await wertVon(dz.key));
+    mess.zeilen = (await zeilen(dz.key)).map((z) => z.teil + "/" + z.eintrag_id);
+    expect(JSON.stringify(mess)).toBe("SONDE");
+  });
+});
+
+describe("U8 · N1 · das Nachsenden gilt für JEDE angemeldete D8-Domäne", () => {
+  for (const d of U8_ANGEMELDET.filter((x) => !nurWert(x))) {
+    it(`(n4) ${d.domaene} : Offline-Geste → Nachsenden über die Tür, 0 Blob, 0 Verlust`, async () => {
+      await neu(d, musterWert(d));
+      const ziel = musterWert(d, { 2: { notiz: "offline" } });
+      G.protokoll.length = 0;
+      const e = await offlineGeste(d.key, ziel);
+      expect(nachweis(e), "offline : angenommen").toBeNull();
+      expect(ganz(d.key), "offline : KEINE Blob-Schreibung").toEqual([]);
+      expect(wartet(S, d.key), "in der Schlange").toBe(1);
+      G.protokoll.length = 0;
+      await S.ausstandSenden();
+      expect(ganz(d.key), "Nachsenden : 0 Blob (N1)").toEqual([]);
+      expect(rpcs().length, "Nachsenden : über die Tür").toBeGreaterThan(0);
+      expect(wartet(d.key ? S : S, d.key), "die Schlange ist leer").toBe(0);
+      expect(await wertVon(d.key), "0 Verlust").toEqual(ziel);
+      const zp = await zeilenParitaet(d.domaene);
+      expect(zp.gut, "KV-Kopie = kv_zeilen " + JSON.stringify(zp.p)).toBe(true);
+    });
+  }
 });
