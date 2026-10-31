@@ -148,7 +148,7 @@ export const MA_START_CSS = `
 /* Δ2 (K1, 31.10. 11:30Z) · die Tageskarte als ruhiges Raster — keine Funktion entfällt, nur Anordnung.
    Treffpunkt mit « 🗺 Route » rechts in derselben Zeile. */
 .maapp .macontent .mcard .tp-zeile{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1) 6px}
-.maapp .macontent .mcard .tp-zeile .tp-link{margin:0 0 0 auto;min-height:36px;padding:0 var(--sp-3);font-size:var(--t-klein)}
+.maapp .macontent .mcard .tp-zeile .tp-link{margin:0 0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--t-klein)}
 /* SAP-Nr. / Share-ID : bleiben (A4), aber als zwei kleine Angaben in EINER Zeile */
 .maapp .macontent .mcard :is([data-anker=ma-schicht-sap],[data-anker=ma-schicht-share]){display:inline-flex;align-items:baseline;gap:4px;
  margin:var(--sp-1) var(--sp-4) 0 0;font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-eng)}
