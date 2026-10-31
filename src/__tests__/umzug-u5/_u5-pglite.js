@@ -19,7 +19,7 @@ import { G } from "../w4/_pglite-rest.js";
 export { G };
 // die Tür des gemeinsamen KERNS (K1-UMZUG-U1) und ihr Schalter je Domäne
 export const TUER = "kv_zeilen_setzen";
-export const TUER_SIG = "(text, jsonb)";
+export const TUER_SIG = "(text, jsonb, jsonb)";   // KERN v2 : p_entfernen (default null)
 export const EIN = "ein";
 export const schalterName = (d) => "schreib_zeile." + d;
 
@@ -69,6 +69,7 @@ export async function schalter(karte) {
 /** Neuer Stand am Server, Browser vergisst alles und liest frisch. */
 export async function frisch(key, wert) {
   await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), key]);
+  await admin("delete from public.kv_zeilen where schluessel = $1", [key]);   // frischer Stand : keine Zeilen eines früheren Falls (KERN v2 ⑥ prüft Zeile gegen KV)
   U.S._resetFuerTests && U.S._resetFuerTests();
   window.storage && window.storage._zeileFuerBank && window.storage._zeileFuerBank();
   window.storage && window.storage._eintragFuerBank && window.storage._eintragFuerBank();
@@ -120,7 +121,7 @@ export async function abnahme(expect, D, grepMuster) {
   const repo = fs.readFileSync(path.join(src, "modules", "kraftstoff", "repository.js"), "utf8");
   expect(repo).toMatch(/import "\.\/schreibZeile\.js";/);
   const st = fs.readFileSync(path.join(src, "lib", "storage.js"), "utf8");
-  expect(st).toMatch(/export async function sSet\([^\n]*\n\s*if\(zeilenTuerZu\(key\)\)/);
+  expect(st, "die Tür steht im Kopf von sSet").toMatch(/export async function sSet\([^\n]*if\(zeilenTuerZu\(key\)\)/);
   const M = await import("../../modules/kraftstoff/schreibZeile.js");
   const c = M.KRAFTSTOFF_ZEILEN.find((x) => x.domaene === D);
   expect(c, D + " ist im Client angemeldet").toBeTruthy();

@@ -21,7 +21,7 @@
 //  kraftstoff/repository.js (Ende der Datei), das App.jsx statisch lädt.
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB } from "../../lib/storage.js";
-import { zeileSchreibenAn, zeileSchreiben } from "../../lib/schreibZeile.js";
+import { zeileSchreibenAn, zeileSchreiben, ZEILEN_DOMAENEN } from "../../lib/schreibZeile.js";
 
 const L = (teil) => ({ teil, pfad: teil, form: "liste" });
 
@@ -45,12 +45,21 @@ export function alsTeilGelesen(key) {
   } catch { return true; }
 }
 
+// Wie zeilenDomaeneAnmelden (lib/schreibZeile.js, KERN v2), dazu nur : ZEILE_BLOB (heutiger Weg) für einen
+// Part-Leser (KERN v2 #43 6542276989, Punkt b « Teilsicht » : das Los schaltet für ihn ab ; an() kennt den Schlüssel nicht).
 for (const d of KRAFTSTOFF_ZEILEN) {
   const spec = { domaene: d.domaene, teile: d.teile };
+  ZEILEN_DOMAENEN.set(d.domaene, { domaene: d.domaene, re: d.re, teile: d.teile });
   zeilenTuerSetzen({
     domaene: d.domaene,
     passt: (key) => !String(key || "").startsWith("demo:") && d.re.test(String(key || "")),
     an: () => zeileSchreibenAn(d.domaene),
-    schreiben: (key, wert, basis) => (alsTeilGelesen(key) ? ZEILE_BLOB : zeileSchreiben(key, wert, basis, spec)),
+    schreiben: (key, wert, basis, ent) => (alsTeilGelesen(key) ? ZEILE_BLOB : zeileSchreiben(key, wert, basis, spec, ent)),
+    nachsenden: (key, json, eintrag) => {
+      if (!eintrag || typeof eintrag.zeileBasis !== "string" || alsTeilGelesen(key)) return ZEILE_BLOB;
+      let wert, basis;
+      try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
+      return zeileSchreiben(key, wert, basis, spec, null);
+    },
   });
 }
