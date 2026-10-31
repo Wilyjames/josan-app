@@ -1,0 +1,75 @@
+// ============================================================
+//  B-04 v2 (FEHLER 21 quer) · 31.10.2026 — DIE UNTERSCHRIFT IM QUERFORMAT
+//  ALS VOLLBILD-ANSICHT.
+//
+//  Vorher (42602973b) wurde der Block « Pad + Aktionen » quer in die Seite
+//  gequetscht : er brach aus der 520-px-Spalte aus, lag über dem dunklen
+//  Kopf, die Knöpfe schwebten rechts, der Rest der Seite schaute darunter
+//  hervor. Jetzt : auf einem niedrigen Querbildschirm (dieselbe Abfrage wie
+//  das ganze Haus, max-height 500 px) wird `.dka-pad` eine eigene,
+//  fixierte Ansicht über der App, über Kopf und Tab-Leiste :
+//
+//    ┌ Unterschrift  Dokument · Zone ……   Blatt anzeigen  Vor dem … ganz lesen ┐
+//    │ ┌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ Pad (volle Breite und Höhe) ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐ │
+//    │ ╎ ✓ unterschrieben                                       Löschen    ╎ │
+//    │ └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘ │
+//    └ Abbrechen                                      Unterschrift speichern ┘
+//
+//  Nichts ist weg : « Blatt anzeigen » und « Vor dem Unterschreiben ganz
+//  lesen » stehen als Textlinks oben rechts ; das aufgeklappte Blatt und
+//  der Name des Unterzeichners beim Kunden stehen links neben dem Pad. Der
+//  Lesemodus (DokumentLeser, z-index 10050) liegt weiter darüber.
+//  Hochformat und Tablett : keine Regel greift, kein Pixel ändert sich
+//  (einzige Regel außerhalb der Abfrage : der Dokumentname im Kopf der
+//  Ansicht ist sonst unsichtbar).
+//
+//  Eigene Datei wie styles/tablet.js, damit styles.js zeilenneutral bleibt.
+//  Nur Jetons der Feuille (Flächen, Linien, Abstände, Radien, Schrift).
+// ============================================================
+
+export const SIGNATUR_QUER_MEDIA = "(max-height:500px) and (orientation:landscape)";
+
+export const SIGNATUR_QUER_CSS = `
+/* B-04 v2 — Unterschrift quer im Vollbild (src/styles/signatur-quer.js). */
+.dka-pad-dok{display:none}
+@media ${SIGNATUR_QUER_MEDIA}{
+html:has(.dka-pad),html:has(.dka-pad) body{overflow:hidden;overscroll-behavior:none}
+.dka-pad{position:fixed;inset:0;z-index:10040;box-sizing:border-box;margin:0;gap:0;
+ display:grid;grid-template-columns:0 minmax(0,1fr) auto auto;grid-template-rows:auto auto minmax(0,1fr) auto auto;
+ padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+ background:var(--grund);color:var(--tinte);border-radius:0;box-shadow:none;overflow:auto;overscroll-behavior:contain}
+.dka-pad:has(>.dka-pad-name),.dka-pad:has(.vu-blatt){grid-template-columns:minmax(0,40%) minmax(0,1fr) auto auto}
+.dka-pad::before,.dka-pad::after{content:"";grid-column:1/-1;background:var(--flaeche)}
+.dka-pad::before{grid-row:1;border-bottom:1px solid var(--linie)}
+.dka-pad::after{grid-row:5;border-top:1px solid var(--linie)}
+.dka-pad>.vu,.dka-pad>.vu>.vu-pad{display:contents}
+.dka-pad>.vu>.vu-pad>.lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dka-pad>.dka-pad-dok{grid-row:1;grid-column:1/3;display:flex;align-items:baseline;gap:var(--sp-2);min-width:0;margin:0;
+ padding:calc(var(--sp-1) + env(safe-area-inset-top)) var(--sp-2) var(--sp-1) var(--sp-4);align-self:center}
+.dka-pad-dok>b{flex:0 0 auto;font-size:var(--fs-lg);font-weight:var(--fw-stark);color:var(--tinte)}
+.dka-pad-dok>span{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+ font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--tx-muted)}
+.dka-pad>.vu>button,.dka-pad>.dka-lesen{grid-row:1;align-self:center;box-sizing:border-box;width:auto;min-height:var(--tap);
+ margin:calc(var(--sp-1) + env(safe-area-inset-top)) 0 var(--sp-1);padding:0 var(--sp-3);border:0;border-radius:var(--r-s);
+ background:none;box-shadow:none;color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:var(--fw-text);
+ text-decoration:underline;text-underline-offset:3px;white-space:nowrap;transform:none}
+.dka-pad>.vu>button{grid-column:3}
+.dka-pad>.dka-lesen{grid-column:4;margin-right:var(--sp-2)}
+.dka-pad>.dka-pad-name{grid-row:2/4;grid-column:1;align-self:start;min-height:0;max-height:100%;overflow:auto;
+ margin:0;padding:var(--sp-3) 0 var(--sp-3) var(--sp-4);box-sizing:border-box}
+.dka-pad:has(.vu-blatt)>.dka-pad-name{grid-row:2;max-height:none}
+.dka-pad>.vu>.vu-blatt{grid-row:2/4;grid-column:1;align-self:stretch;min-height:0;overflow:auto;overscroll-behavior:contain;
+ margin:var(--sp-3) 0 var(--sp-3) var(--sp-4);background:var(--flaeche)}
+.dka-pad:has(>.dka-pad-name)>.vu>.vu-blatt{grid-row:3}
+.dka-pad>.vu>.vu-pad>.signatur-wrap{grid-row:2/4;grid-column:2/-1;display:flex;flex-direction:column;min-width:0;min-height:0;
+ box-sizing:border-box;margin:var(--sp-3) var(--sp-4)}
+.dka-pad .signatur-pad{flex:1 1 0;min-height:0;height:auto}
+.dka-pad>[role=alert]{grid-row:4;grid-column:1/-1;margin:0 var(--sp-4) var(--sp-2)}
+.dka-pad>.dka-pad-akt{grid-row:5;grid-column:1/-1;display:flex;flex-direction:row-reverse;flex-wrap:nowrap;
+ justify-content:space-between;align-items:center;gap:var(--sp-3);margin:0;
+ padding:var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom))}
+.dka-pad>.dka-pad-akt>button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+ width:auto;min-width:11rem;height:var(--tap);min-height:var(--tap);margin:0;padding:0 var(--sp-5);
+ border-radius:var(--r-s);font-size:var(--fs-md);line-height:1;white-space:nowrap}
+}
+`;

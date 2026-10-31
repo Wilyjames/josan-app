@@ -1621,7 +1621,7 @@ export default function DokumentAnsicht({
                       onClick={() => { setRefusText(""); setZeichnen({ zone: z.id, bild: null, kundenName: "" }); }}>
                       ✍ {kunde ? tt("Kunde unterschreibt auf diesem Gerät") : tt("In der App unterschreiben")}</button>}
                   {kann && hier &&
-                    <div className="dka-pad" data-anker="dokument.unterschrift-pad" ref={padRef}>
+                    <div className="dka-pad" data-anker="dokument.unterschrift-pad" ref={padRef}><p className="dka-pad-dok" data-anker="dokument.unterschrift-titel"><b>{tt("Unterschrift")}</b><span>{tt(G.titel)} · {tt(z.label)}</span></p>{/* B-04 v2 : quer ist das Pad eine Vollbild-Ansicht, das ist ihr Kopf (styles/signatur-quer.js) ; hochkant unsichtbar */}
                       {seitenDa &&
                         <button type="button" className="btn-ghost dka-lesen" disabled={laeuft}
                           data-anker="dokument.unterschrift-lesen-im-pad"
