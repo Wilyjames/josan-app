@@ -3162,6 +3162,11 @@
       "koerper:eventlog_kv_anfuegen(p_eintraege jsonb)",
       "koerper:eventlog_kv_tranche_anhaengen(p_key text, p_eintraege jsonb)",
       "koerper:verlauf_seite(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
+    ],
+    "20261101563800": [
+      "funktion:verlauf_ohne_betraege(p jsonb)",
+      "koerper:verlauf_ohne_betraege(p jsonb)",
+      "koerper:verlauf_seite(p_domaene text, p_von timestamp with time zone, p_bis timestamp with time zone, p_ref text, p_vor_am timestamp with time zone, p_vor_id bigint, p_limit integer)"
     ]
   }
 }
