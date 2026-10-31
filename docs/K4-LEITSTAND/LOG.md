@@ -445,3 +445,4 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 13:29Z U4 f44400c9c GRÜN R27 (#43 6543933798). F90/92 neuer Träger-Zweig, keine Frist heute (#43 6543928298). T1-Probe berichtigt: grep -c = 3 (#43 6543981801). R35 ROT auf wip/k1-train-8.
 - 13:36:02Z N1 zu F89: K4 bietet Besitz an, falls Deploy nicht zusagt und FEHLER-1 Fall eröffnet (#43). Bausitzung erst nach Fall-Post.
 - 13:40Z Zug 928c0b803 (43 Merges, U4 drin). Bereitschaft N1 (K4 #43 6544065174), Prompt prompts/n1-bau-prompt.txt fertig.
+- 13:52Z F94 DELTA c7a404558, R31 GRÜN gilt weiter (#43 6544228080); N1 weiter offen, kein Fall, keine Deploy-Zusage. Koordinator quittiert zwei Rote auf Kopf (#43 6544215570).
