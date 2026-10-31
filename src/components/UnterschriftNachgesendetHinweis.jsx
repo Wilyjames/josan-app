@@ -21,7 +21,7 @@ export default function UnterschriftNachgesendetHinweis({ ohneAkte = false } = {
   const akteHinweis = ohneAkte ? (
     <div className="off-leiste no-print" role="alert" data-testid="konto-ohne-akte-hinweis" style={{ background: C.amber }}>
       <span className="off-punkt" />
-      <b>{tt(KONTO_OHNE_AKTE_TEXT)}</b>
+      <b style={{ flex: "1 1 0", minWidth: 0 }}>{tt(KONTO_OHNE_AKTE_TEXT)}</b>
     </div>) : null;
   if (!Array.isArray(liste) || !liste.length) return akteHinweis;
   const was = liste.map((e) => `${e.u && e.u.name ? e.u.name : "?"} (${tt("Zone")} ${e.u && e.u.zone ? e.u.zone : "?"})`).join(", ");
