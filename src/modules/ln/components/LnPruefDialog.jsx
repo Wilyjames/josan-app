@@ -61,18 +61,13 @@ export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehme
       </label>
       <span className="lnp-hinweis">{tt("Einstellung für das ganze LN-Postfach. Standard: freier Text. Mit der Liste bleibt die Notiz frei; „Sonstiges“ braucht eine Notiz.")}</span>
     </div>);
-  if (grundListe) {
-    return (
-      <div role="dialog" data-anker="ln-postfach.pruef-dialog" data-art="korrektur" data-grundliste="an">
+  return (
+    <div className={grundListe ? undefined : "lnp-form"} role="dialog" data-anker="ln-postfach.pruef-dialog" data-art="korrektur" data-grundliste={grundListe ? "an" : undefined}>
+      {grundListe ? (
         <KorrekturGrundFeld vorschlag={grund} laeuft={laeuft} tt={tt}
           onSenden={(text, code) => onKorrektur(text, code)} onAbbrechen={schliessen}>
           {einstellung || null}
-        </KorrekturGrundFeld>
-      </div>
-    );
-  }
-  return (
-    <div className="lnp-form" role="dialog" data-anker="ln-postfach.pruef-dialog" data-art="korrektur">
+        </KorrekturGrundFeld>) : (<>
       <label className="lnp-feld lnp-breit">
         <span className="lnp-label">{tt("Welcher Mangel soll korrigiert werden?")}</span>
         <textarea className="inp" rows={3} value={grund} data-anker="ln-postfach.korrektur-text"
@@ -90,6 +85,7 @@ export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehme
         </button>
       </div>
       {einstellung || null}
+      </>)}
     </div>
   );
 }
