@@ -83,16 +83,16 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
         </JosanWahl>
         <input className="inp" type="search" placeholder={tt("Suchen …")} value={suche}
           onChange={(ev) => setSuche(ev.target.value)} style={{ flex: "1 1 160px", minWidth: 0 }} />
-        <label className="lbl" style={{ margin: 0, display: "flex", gap: 4, alignItems: "center" }}>
+        <label className="chk" style={{ flex: "1 1 220px", minWidth: 0 }}>{/* 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 4) : la légende en majuscules (.lbl) ne pouvait pas se replier et sortait du cadre à droite. Case + texte (.chk), le texte dans un span qui se replie, la ligne peut rétrécir. */}
           <input type="checkbox" checked={nurVorschau} onChange={(ev) => setNurVorschau(ev.target.checked)} />
-          {tt("Vorschau: nur was diese Rolle hat")}</label>
+          <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{tt("Vorschau: nur was diese Rolle hat")}</span></label>
       </div>
       <div className="muted" data-anker="rechte.vorschau">
         {`${tt(rolleLabel(rolle))}: ${anzahl} / ${katalog.length} ${tt("Rechte")}`}
         {!live && " · " + tt("Standard aus dem Code (Server-Tabelle nicht geladen) — Änderungen erst nach dem Laden möglich.")}
       </div>
-      {[...gruppen.entries()].map(([g, liste]) => (
-        <details key={g} open={!!suche || nurVorschau}>
+      <div className="kf-liste ganz">{/* Foto 4 : des <details> nus, triangles collés — chaque groupe devient une carte (kf-item) d'une liste (kf-liste). */}{[...gruppen.entries()].map(([g, liste]) => (
+        <div key={g} className="kf-item"><details open={!!suche || nurVorschau}>
           <summary><b>{tt(g)}</b> <span className="muted">({liste.filter((e) => hat(e.recht, rolle)).length}/{liste.length})</span></summary>
           <ul style={{ listStyle: "none", padding: 0, margin: "6px 0", display: "flex", flexDirection: "column", gap: 6 }}>
             {liste.map((e) => {
@@ -113,6 +113,6 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
                 </li>);
             })}
           </ul>
-        </details>))}
+        </details></div>))}</div>
     </div>);
 }

@@ -304,7 +304,7 @@ export function zeichneSeite(doc, autoTable, d) {
       z.menge == null ? "" : eu(z.menge), z.summe == null ? (z.imGrundlohn ? "im Grundlohn" : "") : eu(z.summe)]),   // ÉCRAN G1 : l'euro d'une catégorie payée est dans Grundlohn
     ["", "", "", ""], // la ligne vide du gabarit avant le bloc AZK
     ...lz.slice(azkStart).map((z) => [z.label, fh(z.total),
-      z.menge == null ? "" : eu(z.menge), z.summe == null ? "" : eu(z.summe)]),
+      z.menge == null ? "" : eu(z.menge), z.summe == null ? (z.bewertung ? `(${eu(z.bewertung)})` : "") : eu(z.summe)]),   // K1-LOHN-AZK-CSS : AZK Auf/Ab — Bewertung mit dem Grundlohn, in Klammern (keine Lohnzeile)
     ["Lohnkosten-Std. + Zulagen", "", "", eu(d.lohnkosten.stdUndZulagen)], ...(d.lohnkosten.mindest ? [[mindestLabel(d.lohnkosten), d.lohnkosten.mindestMin ? fh(d.lohnkosten.mindestMin / 60) : "", "", eu(d.lohnkosten.mindest)]] : []),   // R3.3 : le plancher de 8 h est DANS « Lohnkosten-Gesamt » — sa ligne le dit, sinon Std.+Zulagen + VMA ne font pas le total
     // 05.09.2026 · BEFUND LNS-005 — LA GRILLE NE BOUGE PAS, L'ÉTIQUETTE DIT
     // LA VÉRITÉ. Même ligne, même place, mêmes quatre cellules ; en régime

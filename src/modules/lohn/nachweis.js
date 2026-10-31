@@ -34,7 +34,7 @@ import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrec
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
 // réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
-import { karteOder } from "../zeitbefund/leser.js"; import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
+import { karteOder } from "../zeitbefund/leser.js"; import { azkEinstellungAm, azkStartpunkte, azkMerkmale, azkEinstellungenFuer, azkStandardReferenz } from "./azkEinstellungenRegel.js";   // 30.10.2026 · K1-AZK : les réglages de l'AZK (Soll, Startsaldo, Grenzen), « gültig ab » — sans ligne, rien ne change
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -649,11 +649,11 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // est retiré avec le régime. n°227 : un mois sans la moindre saisie (un
   // férié auto-généré n'en est pas une) ne meut PAS le compte — il traverse.
   const gefuehrt = zeilen.some((z) =>
-    z.art === "einsatz" || (z.art === "kategorie" && z.kategorie !== "feiertag"));
-  const azk = vertrag && gefuehrt
-    ? azkMonat({ soll: vertrag.stunden, ist: azkIstStunden, vormonat: azkVormonat })
-    : vertrag
-    ? { soll: vertrag.stunden, ist: azkIstStunden, vormonat: +azkVormonat || 0,
+    z.art === "einsatz" || (z.art === "kategorie" && z.kategorie !== "feiertag")); const stdRef = !vertrag && !ohneEigenenSoll && grundsatz > 0 ? azkStandardReferenz(sd, monat) : null, azkSoll = vertrag || (stdRef ? { label: "Standard-Referenz", stunden: stdRef.sollMonat, sollQuelle: "standard-referenz" } : null);   // 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 2) : sans Vertragsart mais AVEC Grundlohn, le compte calcule contre la Standard-Referenz (8 h × 5 jours, réglable : règle ÜZ, AZK-Einstellung « Standard ») au lieu de se taire ; sans Grundlohn ou au Büro (n°63), le silence d'hier
+  const azk = azkSoll && gefuehrt
+    ? azkMonat({ soll: azkSoll.stunden, ist: azkIstStunden, vormonat: azkVormonat })
+    : azkSoll
+    ? { soll: azkSoll.stunden, ist: azkIstStunden, vormonat: +azkVormonat || 0,
       aufbau: 0, abbau: 0, neu: +azkVormonat || 0,
       unterdeckung: (+azkVormonat || 0) < 0, nichtGefuehrt: true }
     // n°63 : deux silences — « aucun contrat » vs « pas de Soll pour CE document » ; l'écran nomme la bonne cause.
@@ -668,7 +668,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   if (azkKorr.length) {
     azk.korrektur = R2(azkKorr.reduce((s, k) => s + (+k.stunden || 0), 0));
     azk.neu = R2(azk.neu + azk.korrektur); azk.unterdeckung = azk.neu < 0;
-  } if (vertrag && vertrag.sollQuelle) azk.sollQuelle = vertrag.sollQuelle; Object.assign(azk, azkMerkmale(azk.neu, azkEin.werte));   // K1-AZK : la source du Soll, et les bornes réglées comme MARQUES (elles ne coupent rien)
+  } if (azkSoll && azkSoll.sollQuelle) azk.sollQuelle = azkSoll.sollQuelle; Object.assign(azk, azkMerkmale(azk.neu, azkEin.werte)); if (stdRef) azk.standardReferenz = stdRef; if (grundsatz > 0) { azk.grundlohn = grundsatz; azk.aufbauEuro = geldLinie(azk.aufbau * grundsatz); azk.abbauEuro = geldLinie(azk.abbau * grundsatz); }   // K1-AZK : la source du Soll, et les bornes réglées comme MARQUES (elles ne coupent rien) · K1-LOHN-AZK-CSS (Inhaber : « le azk aufbau ou abbau doit prendre en compte le grundlohn du mitarbeiter ») : Aufbau/Abbau en euro = heures × Grundlohn (`grundsatz` = grundlohnAm, le taux de la ligne Grundlohn, sans Zuschläge) — une ÉVALUATION, hors Lohnkosten-Gesamt (n°282) ; écran, PDF et Sammel-PDF lisent ces champs
 
   // ---------- 5. L'en-tête + les contrôles du template ----------
   const zusatzStunden = R2(Object.values(lohnkosten.funktionen).filter((x) => x.zusatz).reduce((s, x) => s + x.stunden, 0));
@@ -677,7 +677,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     mitarbeiter: ma.name, monat, jahr: monat.slice(0, 4),
     // n°63 : le document Büro imprimait « Vollzeit 168 h » — le contrat de
     // CHANTIER — en tête d'un relevé de bureau. Il dit maintenant ce qui manque.
-    standArbeitsvertrag: vertrag ? vertragStand(vertrag) : (ohneEigenenSoll ? "Büro-Soll nicht hinterlegt" : "—"),
+    standArbeitsvertrag: vertrag ? vertragStand(vertrag) : stdRef ? `Vertragsart fehlt · Standard-Referenz ${stdRef.sollMonat.toLocaleString("de-DE")} h` : (ohneEigenenSoll ? "Büro-Soll nicht hinterlegt" : "—"),
     // 05.09.2026 · LNS-N01 avait fait du troisième compteur la somme des deux
     // premiers (Grundlohn + Zus.-Stunden). 28.10.2026 · INHABER-ENTSCHEID :
     // « Zulage-Stunden zählen nicht in Ges. Lohn Stunden ». Une heure à Zulage

@@ -2294,18 +2294,18 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               Lohnbuchhaltung active ou non ; le standard reste 8 h × Grundlohn. */}
           <div className="urlaubsentgelt-wahl" data-anker="lohn-urlaubsentgelt" style={{ marginTop: 12 }}>
             <b>{tt("Urlaubsentgelt — womit wird ein Urlaubstag bezahlt?")}</b>
-            <label style={{ display: "block", marginTop: 6 }}>
-              <input type="radio" name="urlaubsentgelt" checked={!urlaubsentgelt13Wochen(sd)}
-                onChange={() => urlaubsentgeltSetzen(false)} />{" "}
-              <b>{tt("Standard: 8 Std. × Grundlohn")}</b>
-              {" — "}{tt("ein Urlaubstag wird wie ein normaler Arbeitstag ohne Zuschläge bezahlt (Grundlohn am Urlaubstag).")}
-            </label>
-            <label style={{ display: "block", marginTop: 4 }}>
-              <input type="radio" name="urlaubsentgelt" checked={urlaubsentgelt13Wochen(sd)}
-                onChange={() => urlaubsentgeltSetzen(true)} />{" "}
-              <b>{tt("Durchschnitt der letzten 13 Wochen (§ 11 BUrlG)")}</b>
-              {" — "}{tt("der Stundensatz eines Urlaubstags ist der durchschnittliche Verdienst pro bezahlter Stunde in den 13 Wochen vor Urlaubsbeginn: Grundlohn plus regelmäßige Zuschläge (Nacht, Sonntag, Feiertag), ohne Überstunden. Bezahlt werden weiter 8 Std. pro Urlaubstag. Nie weniger als der Grundlohn; ohne Einsätze in den 13 Wochen gilt der Grundlohn.")}
-            </label>
+            {/* 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 5) : deux options en texte courant → deux cartes de choix (kf-item, la choisie liserée bleu). */}
+            <div className="kf-liste ganz" style={{ marginTop: 8 }}>
+              <label className={"kf-item" + (!urlaubsentgelt13Wochen(sd) ? " blau" : "")} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
+                <input type="radio" name="urlaubsentgelt" checked={!urlaubsentgelt13Wochen(sd)}
+                  onChange={() => urlaubsentgeltSetzen(false)} />
+                <span className="kf-item-t"><b>{tt("Standard: 8 Std. × Grundlohn")}</b><br /><span className="fns">{tt("ein Urlaubstag wird wie ein normaler Arbeitstag ohne Zuschläge bezahlt (Grundlohn am Urlaubstag).")}</span></span>
+              </label>
+              <label className={"kf-item" + (urlaubsentgelt13Wochen(sd) ? " blau" : "")} style={{ flexDirection: "row", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
+                <input type="radio" name="urlaubsentgelt" checked={urlaubsentgelt13Wochen(sd)} onChange={() => urlaubsentgeltSetzen(true)} />
+                <span className="kf-item-t"><b>{tt("Durchschnitt der letzten 13 Wochen (§ 11 BUrlG)")}</b><br /><span className="fns">{tt("der Stundensatz eines Urlaubstags ist der durchschnittliche Verdienst pro bezahlter Stunde in den 13 Wochen vor Urlaubsbeginn: Grundlohn plus regelmäßige Zuschläge (Nacht, Sonntag, Feiertag), ohne Überstunden. Bezahlt werden weiter 8 Std. pro Urlaubstag. Nie weniger als der Grundlohn; ohne Einsätze in den 13 Wochen gilt der Grundlohn.")}</span></span>
+              </label>
+            </div>
             <div className="hint" style={{ marginTop: 4 }}>{tt("Beispiel: Grundlohn 18 €/Std., in den 13 Wochen davor viele Nachtschichten — Durchschnitt 21 €/Std. Standard: 8 × 18 € = 144 € pro Urlaubstag. Durchschnitt: 8 × 21 € = 168 € pro Urlaubstag. Die Zahl der Urlaubstage auf dem Urlaubskonto ändert sich dadurch nicht.")}</div>
           </div>
         </div>

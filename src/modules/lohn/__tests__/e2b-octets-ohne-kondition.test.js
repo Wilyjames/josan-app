@@ -26,6 +26,7 @@ import { oktette, MA_A } from "./e2b-welt.js";
 import { berlinTag, isoDay } from "../../../lib/dates.js";
 import { konditionenAnwenden } from "../konditionen.js";
 import { csvDeutsch } from "../../../lib/export/brand.js";
+import { geldLinie } from "../../../lib/lohn.js";
 
 const HIER = JSON.parse(readFileSync(new URL("./e2b-octets-hier.json", import.meta.url), "utf8"));
 const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
@@ -49,7 +50,24 @@ const nachInhaberGesLohn = (s) => {
   o.kopf.gesLohnStunden = o.kopf.grundlohnStunden;
   return JSON.stringify(o);
 };
-const nachRegeln = (roh) => nachInhaberGesLohn(nachSigleRegel(roh));
+// 31.10.2026 — LA TROISIÈME RÉÉCRITURE ADMISE, même procédé : l'Inhaber-Entscheid
+// « l azk ab/aufbau c est par rapport au grundlohn » (30.10., confirmé le 31.10.,
+// `fix/inhaber-azk-grundlohn-css`). Elle ne touche QUE l'objet `azk` des deux
+// Stundenzettel et n'y fait qu'AJOUTER trois champs, tirés des octets d'hier eux-mêmes :
+// `grundlohn` = le taux de la ligne Grundlohn imprimée, `aufbauEuro`/`abbauEuro` = les
+// heures d'hier × ce taux (`geldLinie`). Pas une heure, pas un autre euro ; toute autre
+// différence rougit. Sans Grundlohn (taux 0), rien n'est ajouté, comme dans `nachweis.js`.
+const nachInhaberAzkGrundlohn = (s) => {
+  let o; try { o = JSON.parse(s); } catch { return s; }
+  if (!o || !o.kopf || !o.azk || !o.lohnkosten || !o.lohnkosten.grundlohn) return s;
+  const satz = Number(o.lohnkosten.grundlohn.satz) || 0;
+  if (!(satz > 0)) return s;
+  o.azk.grundlohn = satz;
+  o.azk.aufbauEuro = geldLinie(o.azk.aufbau * satz);
+  o.azk.abbauEuro = geldLinie(o.azk.abbau * satz);
+  return JSON.stringify(o);
+};
+const nachRegeln = (roh) => nachInhaberAzkGrundlohn(nachInhaberGesLohn(nachSigleRegel(roh)));
 // ============================================================
 //  16.10.2026 · BUGS-947 / L12 — CE BANC ÉTAIT ROUGE SUR LA BASE INTACTE
 //  SOUS TZ=UTC, ET VERT SOUS TZ=EUROPE/BERLIN.

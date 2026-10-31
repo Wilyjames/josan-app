@@ -61,7 +61,7 @@ describe("K1-AZK · die Regel in Nachweis und Kette", () => {
   it("② Soll aus Wochenstunden : Standard, MA vor Standard, vor `ab` der Vertrag", () => {
     const L = [zeile(ZIEL_STANDARD, "2026-11", { wochenstunden: 40 })];
     expect(nw("2026-11", L, { sd: SD0 }).azk).toMatchObject({ soll: 173.33, ist: 8, abbau: 165.33, neu: -165.33, sollQuelle: "azk-einstellung" });
-    expect(nw("2026-10", L, { sd: SD0 }).azk.soll).toBe(0);   // vor `ab` : wie heute (ohne Vertrag kein Soll)
+    expect(nw("2026-10", L, { sd: SD0 }).azk).toMatchObject({ soll: 173.33, sollQuelle: "standard-referenz" });   // vor `ab` : ohne Vertrag, MIT Grundlohn (20 €) seit dem Inhaber-Auftrag 30.10 (K1-LOHN-AZK-CSS) die Standard-Referenz statt 0
     expect(nw("2026-10", L).azk.soll).toBe(168);
     const M = [...L, zeile(MA_ID, "2026-11", { wochenstunden: 20 })];
     expect(nw("2026-11", M).azk.soll).toBe(86.67);

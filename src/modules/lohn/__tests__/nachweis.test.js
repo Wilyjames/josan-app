@@ -165,10 +165,15 @@ describe("la chaîne AZK sur le Nachweis", () => {
   });
 
   it("sans contrat réglé : pas d'AZK inventé", () => {
-    const sdOhne = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15 } } });
+    // 30.10.2026 · K1-LOHN-AZK-CSS — Inhaber (21:30 Paris) : ce silence ne vaut plus que SANS Grundlohn. Avec un
+    // Grundlohn, le compte calcule contre la Standard-Referenz (8 h × 5 jours) et le dit (k1-inhaber-azk-grundlohn ③).
+    const sdOhne = normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: {} });
     const n = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: sdOhne, einsaetze: [einsatz()], azkVormonat: 4 });
     expect(n.azk.ohneVertrag).toBe(true);
     expect(n.azk.neu, "le solde traverse, immobile").toBe(4);
+    const mit = nachweisMonat({ monat: "2026-08", name: "Lili Muster", sd: normSd({ mitarbeiter: [{ id: "m1", name: "Lili Muster" }], loehne: { m1: { std: 15 } } }), einsaetze: [einsatz()], azkVormonat: 4 });
+    expect(mit.azk.ohneVertrag, "mit Grundlohn : Standard-Referenz").toBeFalsy();
+    expect(mit.azk).toMatchObject({ soll: 173.33, sollQuelle: "standard-referenz" });
   });
 });
 

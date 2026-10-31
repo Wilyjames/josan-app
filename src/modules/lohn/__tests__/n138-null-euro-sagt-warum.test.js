@@ -96,4 +96,11 @@ describe("n°138 · la symétrie avec l'AZK, qui parlait déjà", () => {
     expect(PHRASE).toMatch(/die Stunden stehen/);
     expect(PHRASE).toMatch(/rechnet erst, wenn/);
   });
+
+  it("⑪ Inhaber 30.10.2026 (21:30 Paris, Foto 2) : MIT Grundlohn rechnet das AZK ohne Vertragsart mit der Standard-Referenz und sagt es ; ohne Grundlohn bleibt der Satz von ⑨", () => {
+    expect(VUE).toContain("Vertragsart fehlt — gerechnet mit der Standard-Referenz");
+    expect(VUE).toContain("bitte Vertrag setzen.");
+    expect(VUE).toMatch(/\{n\.azk\.standardReferenz &&/);
+    expect(VUE, "der alte Satz hängt weiter an ohneVertrag (kein Grundlohn)").toMatch(/\{n\.azk\.ohneVertrag &&\s*<div className="hint">\{tt\("Kein Vertrag hinterlegt/);
+  });
 });
