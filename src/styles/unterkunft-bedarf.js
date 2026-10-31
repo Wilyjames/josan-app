@@ -20,7 +20,7 @@ export const UK_BEDARF_CSS = `
 .ukb-unter{color:${C.muted};font-size:var(--fs-sm,13px);font-weight:400}
 .ukb-leer{color:${C.green};font-size:var(--fs-sm,13px);padding:var(--sp-2) 0}
 .ukb-anfragen-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--sp-3);align-items:start}
-.ukb-anfragen-liste>.btn-ghost{grid-column:1/-1;justify-self:start}
+.ukb-anfragen-fuss{display:flex;justify-content:flex-start}
 .ukb-anfrage-gruppe{border:1px solid ${C.lineSoft};border-radius:var(--r-m,10px);padding:var(--sp-2) var(--sp-3);background:${C.paper}}
 .ukb-anfrage-bau{font-weight:600;color:${C.ink2};font-size:var(--fs-sm,13px);padding-bottom:var(--sp-1);border-bottom:1px solid ${C.lineSoft};margin-bottom:var(--sp-1)}
 .ukb-anfrage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--sp-2);row-gap:0;align-items:center;padding:6px 0;min-height:var(--tap,44px)}
@@ -64,8 +64,8 @@ export const UK_BEDARF_CSS = `
 [data-theme=dark] .ukb-unter{color:${C.nachtText}}
 @media (max-width:560px){
   .ukb-anfragen{padding:var(--sp-3);border-radius:var(--r-m,10px)}
-  .ukb-anfragen-liste{grid-template-columns:1fr;max-height:min(48vh,360px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
-  .ukb-anfragen-liste>.btn-ghost{position:sticky;bottom:0;background:${C.card}}
+  .ukb-anfragen-liste{grid-template-columns:1fr}
+  .ukb-anfragen-fuss .btn-ghost{min-height:var(--tap,44px);width:100%;justify-content:center}
   .ukb-anfragen-kopf .ukb-unter{font-size:var(--fs-xs,12px)}
   .ukb-aktionen{margin-left:0}
   .ukb-link{min-height:var(--tap,44px)}

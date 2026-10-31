@@ -75,6 +75,7 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
         <span className="ukb-unter">{tt("Aus dem Plan : eingeplant, noch ohne Unterkunft — diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
       </div>
       {n === 0 ? <div className="ukb-leer">✓ {tt("Keine offenen Anfragen.")}</div> : (
+        <>
         <div className="ukb-anfragen-liste">
           {gruppen.map((g) => (
             <div key={g.baustelle} className="ukb-anfrage-gruppe" data-baustelle={g.baustelle}>
@@ -87,9 +88,11 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
                   <span className="ukb-unter">{p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
                 </div>))}
             </div>))}
-          {onOeffnen && <button type="button" className="btn-ghost sm" data-anker="unterkunft.neue-anfragen.oeffnen" onClick={onOeffnen}>
-            {n > gezeigt.length ? `${tt("Alle")} ${zahlDe(n)} ${tt("im Bedarf öffnen")} →` : `${tt("Im Bedarf bearbeiten")} →`}</button>}
-        </div>)}
+        </div>
+        {/* r363.6 DELTA : der Knopf steht UNTER den Karten, im Fluss — nie über einer Karte. */}
+        {onOeffnen && <div className="ukb-anfragen-fuss"><button type="button" className="btn-ghost sm" data-anker="unterkunft.neue-anfragen.oeffnen" onClick={onOeffnen}>
+          {n > gezeigt.length ? `${tt("Alle")} ${zahlDe(n)} ${tt("im Bedarf öffnen")} →` : `${tt("Im Bedarf bearbeiten")} →`}</button></div>}
+        </>)}
     </section>);
 }
 

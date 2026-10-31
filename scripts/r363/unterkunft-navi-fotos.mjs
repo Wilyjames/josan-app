@@ -115,6 +115,21 @@ async function lauf() {
         const da = await block.count() > 0;
         const txt = da ? (await block.innerText()).replace(/\s+/g, " ") : "";
         pruefe(`${name}:neue-anfragen`, da && /Neue Anfragen von Mitarbeitern \(\d+\)/.test(txt), `« ${txt.slice(0, 120)} »`);
+        // DELTA (Koordinator, Foto 390) : der Knopf « Alle … öffnen » darf keine Karte überdecken —
+        // er steht im Fluss UNTER der letzten Karte, und jede Karte zeigt ihre volle Höhe.
+        if (da) {
+          const lage = await block.evaluate((el) => {
+            const knopf = el.querySelector('[data-anker="unterkunft.neue-anfragen.oeffnen"]');
+            const karten = [...el.querySelectorAll(".ukb-anfrage-gruppe")];
+            if (!knopf || !karten.length) return { ok: !knopf, text: "kein Knopf oder keine Karte" };
+            const k = knopf.getBoundingClientRect();
+            const unten = Math.max(...karten.map((c) => c.getBoundingClientRect().bottom));
+            const abgeschnitten = karten.filter((c) => c.scrollHeight > c.clientHeight + 1 || (c.parentElement && c.parentElement.scrollHeight > c.parentElement.clientHeight + 1)).length;
+            const ueber = karten.filter((c) => { const r = c.getBoundingClientRect(); return k.top < r.bottom - 1 && k.bottom > r.top + 1 && k.left < r.right && k.right > r.left; }).length;
+            return { ok: k.top >= unten - 1 && ueber === 0 && abgeschnitten === 0, text: `Knopf oben ${Math.round(k.top)} · Karten unten ${Math.round(unten)} · überdeckt ${ueber} · abgeschnitten ${abgeschnitten}` };
+          });
+          pruefe(`${name}:anfragen-knopf-unter-karten`, lage.ok, lage.text);
+        }
       }
       const daBed = await reiter("unterkunft.seg-bedarf");
       if (PRUEFEN) pruefe(`${name}:reiter-bedarf`, daBed, "der Reiter « Bedarf » ist da");
