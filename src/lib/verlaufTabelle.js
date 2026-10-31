@@ -51,6 +51,7 @@ export function zeileAusEintrag(ev) {
     akteur: ev.akteur ?? null, rolle: ev.rolle ?? null, ref: ev.ref ?? null,
     vorher: ev.vorher ?? null, nachher: ev.nachher ?? null, grund: ev.grund ?? null,
     details: ev.details ?? null, dateien: ev.dateien ?? null, demo: !!ev.demo,
+    ...(ev.wiederhergestellt === true ? { wiederhergestellt: true } : {}),   // K1-UMZUG-U1 v2 ⑤ : Rückspiel (nur die Tür setzt es, nur bei EIN)
   };
 }
 
@@ -167,8 +168,10 @@ export function verlaufNurEinfuegen() {
  *  das Insert seul ci-dessus : JEDE Schreibung der Familie state:eventlog*
  *  (Kaskade, Backup, Warteschlange) geht durch die Tür `verlauf_anhaengen`
  *  (storage.js zeilenTuerSetzen, lib/verlauf.js), und der Server zieht die
- *  KV-Kopie nach (trg_u1_eventlog_kv_nachziehen, 20261031160100). */
+ *  KV-Kopie nach (trg_u1_eventlog_kv_satz, 20261031161400). v2 : EIN verlangt
+ *  zusätzlich `read_from["verlauf:kv"] = "aus"` — dann schreibt kein Client mehr
+ *  den KV, der Server ist sein einziger Schreiber. */
 export function verlaufZeileSchreiben() {
   if (verlaufModus() !== "dual") return false;
-  try { return schreibZeile("eventlog"); } catch { return false; }
+  try { return schreibZeile("eventlog") && verlaufKvAus(); } catch { return false; }   // v2 (Deploy-Review ③) : wie der Server (eventlog_schreib_zeile_an) — auch verlauf:kv = aus
 }
