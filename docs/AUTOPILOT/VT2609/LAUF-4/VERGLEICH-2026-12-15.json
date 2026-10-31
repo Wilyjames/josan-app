@@ -1,9 +1,13 @@
 {
   "herkunft": {
-    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
-    "kopfKurz": "1f97d04bc",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "8fe5ab1ef83f1e445a983b588f68a167956d117c",
+    "kopfKurz": "8fe5ab1ef",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-15.deckung.json",
+      "scripts/v10/lauf4/banc/aufrufer.mjs",
+      "src/__tests__/lauf4/f53-aufrufer-urlaubkonto-trois-positions.test.js"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2026-12-15T22:59:00.000Z"
@@ -27,12 +31,12 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 30,
+    "A": 29,
     "B": 0,
     "C": 0,
     "K": 0,
     "I": 0,
-    "M": 40,
+    "M": 41,
     "OFFEN": 49
   },
   "offen": 70,
@@ -761,11 +765,11 @@
       "id": "2026-12-15|mitarbeiter|urlaub-antrag|M12#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Antrag offen » (états vus : 2026))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)"
+        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Antrag offen » (états vus : 2026))"
       },
       "ecran": null,
       "orakel": {
@@ -885,11 +889,11 @@
       "id": "2026-12-15|mitarbeiter|urlaub-antrag|M07#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Antrag offen » (états vus : 2026))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)"
+        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « Antrag offen » (états vus : 2026))"
       },
       "ecran": null,
       "orakel": {
@@ -1858,36 +1862,35 @@
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
         "verdict": "PASS",
-        "ergebnis": "refus",
+        "ergebnis": "still",
         "motif": "vert"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "still",
         "werte": []
       },
       "fehlt": "ecran"
     },
     {
       "id": "2026-12-15|lohn|urlaubskonto-refus|M16#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Refus, nur lesen ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « unverändert »)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : Urlaubskonto : aucun Mitarbeiter « Nadia Schäfer » dans le monde",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Refus, nur lesen ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « unverändert »)"
+        "verdict": "MONDE",
+        "motif": "Urlaubskonto : aucun Mitarbeiter « Nadia Schäfer » dans le monde"
       },
       "ecran": null,
       "orakel": {
-        "ergebnis": "refus",
+        "ergebnis": "ok",
         "werte": [
           {
             "was": "Urlaubskonto M16",
-            "wert": "unverändert",
+            "wert": "2026 · Anspruch 0 · Übertrag 0",
             "orakel": null,
             "orakelDokument": null,
-            "soll": "unverändert"
+            "soll": "2026 · Anspruch 0 · Übertrag 0"
           }
         ]
       }
@@ -2584,11 +2587,11 @@
       "id": "2026-12-15|gf|urlaub-entscheiden|M12#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
+        "motif": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
       },
       "ecran": null,
       "orakel": {
@@ -2622,11 +2625,11 @@
       "id": "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
+        "motif": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « gebucht » (états vus : 2026)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
       },
       "ecran": null,
       "orakel": {
