@@ -4,7 +4,7 @@
 // Palette « Atelier » : ivoire chaud + or profond + neutres tièdes + statuts raffinés.
 // (Recolore toute l'app d'un coup — toutes les règles CSS passent par cet objet.)
 import { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA } from "./styles/tokens.js"; import { TABLET_CSS } from "./styles/tablet.js"; import { QUALITAET_CSS } from "./styles/qualitaet.js";
-export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
+export { C, FONT_STACK, FONT_MONO, FS_SKALA, SEITE_SKALA }; import { SIGNATUR_QUER_CSS } from "./styles/signatur-quer.js"; import { UK_BEDARF_CSS } from "./styles/unterkunft-bedarf.js"; // B-04 v2 (Zeile 6 ist durch r35 ⑥ gepinnt)
 // 26.10.2026 · P18 — LA PALETTE A QUITTÉ CETTE FEUILLE.
 // Cette feuille est un gabarit de 1,4 Mo (21 000 lignes, dont 40 % de
 // commentaires). main.jsx n'en voulait que la couleur C, et l'importait
@@ -21382,7 +21382,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .dle-pad{max-height:46%}
 }
 /* ---- fin WORTLAUT 513 ---- */
-/* B-04 v2 : Unterschrift quer im Vollbild, eigene Datei (src/styles/signatur-quer.js) */${SIGNATUR_QUER_CSS}
+/* B-04 v2 : Unterschrift quer im Vollbild, eigene Datei (src/styles/signatur-quer.js) */${SIGNATUR_QUER_CSS}${UK_BEDARF_CSS}
 /* ============================================================
    WORTLAUT 512, 08.10.2026 : LES LISTES RENDENT LEURS LIGNES ECRASEES.
    « regarde les erreur c est a corriger....il ya bcp d erreur comme ca
