@@ -570,7 +570,19 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // preventDefault, aucun stopPropagation — relu ci-dessous. Fond neutre relu :
       // src/__tests__/r355-geo-cache-erst-mit-geste.test.js.
       "lib/geo.js": ["pointerdown"],
+      // 31.10.2026 · Hotfix 4 (#43), fix/signatur-pad-layout 2552117ad : la garde du pad
+      // de signature (`padImBlick`). Posee seulement pendant que le pad est ouvert
+      // (DokumentAnsicht.jsx:353), retiree par `stopp` ; `pointerdown` sur le PAD (pas
+      // global), `touchstart` en capture passive, `pointerup` n agit qu apres un trait
+      // commence dans `.signatur-wrap`. Elle ne fait que se taire ou reposer le champ
+      // dans la bande : aucun preventDefault, aucun stopPropagation — relu ci-dessous.
+      "components/padInSicht.js": ["pointerdown", "pointerup", "touchstart"],
     });
+    const pad = readFileSync(join(SRC, "components", "padInSicht.js"), "utf8");
+    const garde = pad.slice(pad.indexOf("export function padImBlick("));
+    expect(garde).toMatch(/addEventListener\("touchstart", beruehrt, \{ capture: true, passive: true \}\)/);
+    expect(garde).toMatch(/pad\.addEventListener\("pointerdown"/);
+    expect(garde).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
     const geo = readFileSync(join(SRC, "lib", "geo.js"), "utf8");
     const geste = geo.slice(geo.indexOf("export function geoCacheGeste("), geo.indexOf("return l.length; }", geo.indexOf("export function geoCacheGeste(")));
     expect(geste).toMatch(/ev\.isTrusted === false/);
