@@ -471,3 +471,7 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 15:19Z FEHLER 100 OFFEN (FEHLER-1u #43 6545259748). Zug r363.6 = 9c0bf61d7. nach-kern noch ad1043ff0 (Mess-Merge). Sicherungs-Weisung an N1-BAU + FEHLER-1u gesendet.
 - 15:20:08Z Post F100-Besitzer-Bestellung (Deploy, cc U1) + F98 MONTAGE BITTE. Register docs/montage ac0671ded (100 ok).
 - 15:21Z TAKT 29 (6545301283): F100 erwartet, gehört zu r363.7; ae7d02977 nur MIT wip/umzug-u8-kern-faa @ e0cc7f4677 (Deploy); R40 misst bis 16:45Z. F90+F92 ZU (R37). 31ca0dbe9 liegt beim Inhaber, K1 montiert nicht. → N1-BAU: Zusatzmessung mit e0cc7f4677.
+- 15:24Z Takt: nach-kern e148f8293 (N1-BAU pusht), docs/montage ac0671ded, Zug 9c0bf61d7. Übergabe 0c86814e0. Nächster Takt 15:34Z.
+- 15:30:20Z Runde: N1-BAU läuft (e148f8293), FEHLER-1u läuft (ac0671ded). Keine offenen Rufe. AGENTEN-BERICHT gepostet.
+- 15:32Z FEHLER-1u Messung F100 auf Zugbaum: 71 rot (#43 6545440306) — Info, Besitzer Deploy/R40.
+- 15:34Z N1-BAU DELTA #43 6545455889: nach-kern @ ef4d32b3c (Bank rc0 20+2 xfail, M-N1 rot, eslint 0). n2b/n3b bleiben it.fails (D8-Tür u8Domaenen.js:206 gibt entfernen nicht weiter, FEHLER 99/U1). Berichtigung: 71 rote D8 = Literale statt Lesung, kein KERN-Fehler. Montage: ohne v2d 1a65520a9, mit v2d ef4d32b3c. Wartet auf K1-Urteil (R38).
