@@ -1,9 +1,12 @@
 {
   "herkunft": {
-    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
-    "kopfKurz": "1f97d04bc",
-    "quellenSauber": true,
-    "quellenUnrein": [],
+    "kopf": "fe8bbe3431018f70b8710d67eb6ad7cb5ea0561b",
+    "kopfKurz": "fe8bbe343",
+    "quellenSauber": false,
+    "quellenUnrein": [
+      "scripts/v10/lauf4/banc/aufrufer.mjs",
+      "src/__tests__/lauf4/urlaubverw-tage-aufrufer-urlaubjahr-trois-positions.test.js"
+    ],
     "arbeitsbaumSauber": false,
     "richter": "vergleich.mjs:db65399cc3df",
     "geschrieben": "2027-01-04T22:59:00.000Z"
@@ -42,11 +45,11 @@
       "id": "2027-01-04|verwaltung|urlaub-jahreswechsel|M01#regression",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 2027 ouvert, reste reporté, date de péremption du report affichée ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même reste que la Verwaltung ») ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « le reste lu pour décider un Urlaub de 2027 est le même » (états vus : beantragt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « 2027 ouvert, reste reporté, date de péremption du report affichée » (états vus : 2026)) ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même reste que la Verwaltung ») ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « le reste lu pour décider un Urlaub de 2027 est le même » (états vus : beantragt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 2027 ouvert, reste reporté, date de péremption du report affichée ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même reste que la Verwaltung ») ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « le reste lu pour décider un Urlaub de 2027 est le même » (états vus : beantragt))"
+        "motif": "relecture en échec : urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « 2027 ouvert, reste reporté, date de péremption du report affichée » (états vus : 2026)) ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même reste que la Verwaltung ») ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « le reste lu pour décider un Urlaub de 2027 est le même » (états vus : beantragt))"
       },
       "ecran": null,
       "orakel": {

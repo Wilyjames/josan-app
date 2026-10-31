@@ -3112,7 +3112,13 @@
     "lohn › verwaltung"
    ],
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "GESTE RETIRÉE (décision R3 du Leitstand-3, 31.10.2026, suite au jugement de K3-PRÜFER-XY sur FEHLER 53, §7). Le monde du recette VT2609 NE PORTE PAS M16 : aucune geste n'y bâtit sa fiche, et 2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3 (stammdaten.neuerMitarbeiterMitSpur) est elle-même déclarée banc.spielbar: false. Jouée, cette geste rendait donc MONDE : « Urlaubskonto : aucun Mitarbeiter « Nadia Schäfer » dans le monde » : depuis que FEHLER 53 a rendu ses trois positions à la porte (avant, l'appel mal formé levait et masquait l'absence). LES DEUX VOIES ÉTAIENT OUVERTES (§7) : donner la personne au monde du recette, ou retirer la geste en écrivant pourquoi. Le Leitstand-3 a tranché pour le retrait : on ne déplace pas une base de mesure. CE QUI PORTE LA COUVERTURE À SA PLACE, et c'est mesuré, pas supposé : la cellule verwaltungRepository.urlaubSpeichern | GOOD ACTOR du gate-sweep est VERTE sur BEWEIS-BANC-2026-11-27.jsonl:354 (2026-11-27|verwaltung|passage|verwaltungRepository.urlaubSpeichern#kontrolle) ; la mesure propre au profil « lohn » : que le gate-sweep ne suit pas par profil : est figée dans la banque src/__tests__/lauf4/f53-aufrufer-urlaubkonto-trois-positions.test.js, dont la quatrième clause joue TOUT en akteurVonDrole(\"lohn\") et écrit le compte par la vraie porte. Aucune cellule ne perd donc son témoin. La déclaration `ecran` n'est PAS touchée : la table des jouables est le lot de F2/CET, à eux de la refléter s'ils le veulent.",
+    "zurueckgezogen": {
+     "am": "2026-10-31",
+     "durch": "R3 Leitstand-3",
+     "quelle": "#36 6537387851 §7 (Urteil K3-PRÜFER-XY zu FEHLER 53)"
+    }
    },
    "ecran": {
     "spielbar": true
