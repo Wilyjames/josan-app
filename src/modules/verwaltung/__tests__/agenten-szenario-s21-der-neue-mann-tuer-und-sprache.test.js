@@ -33,7 +33,7 @@
 // ------------------------------------------------------------
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../mitarbeiterAnlegen.js";
+import { neuerMitarbeiterMitSpur as ficheMitSpur } from "../mitarbeiterAnlegen.js";   // K1-BAU-BANK6 : la fabrique de « + Mitarbeiter » depuis M16
 
 const VW = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -153,19 +153,20 @@ describe("S21 — faux rouge : le bouton de creation existe", () => {
     // change (hotfix STAMM-NEUE-FICHE-ZWEIMAL : elle est idempotente, la file
     // rejoue le rappel dix fois) ; les deux faits mesures ici, non.
     expect(APP).toMatch(/const add=\(\)=>\{const m=neuerMitarbeiterMitSpur\(\);[^\n]*mitarbeiterSchreiben\(frisch=>\(\{\.\.\.frisch,/);
-    // 31.10.2026 — M16 (`5f227f484`) a porte l'anlage dans
-    // src/modules/verwaltung/mitarbeiterAnlegen.js : epingler le TEXTE de la
-    // trace dans App.jsx ne mesurait plus rien (FEHLER 82). La « premiere
-    // borne au Verlauf » que ce titre promet se mesure au COMPORTEMENT, par la
-    // porte que `add` appelle (modele m16-kette-wurzel:72) — et l'appel
-    // lui-meme reste epingle, sinon le fait ne parlerait plus de `add`.
-    const spuren = [];
-    ficheMitSpurAnlegen({ sperre: null, uid: () => "f82-b1",
-      logEreignis: (z) => { spuren.push(z); return Promise.resolve(); } });
-    expect(spuren.map((z) => z.aktion), "la fiche neuve pose sa premiere borne")
-      .toEqual(["mitarbeiter_angelegt"]);
-    expect(spuren[0]).toMatchObject({ domaene: "stammdaten", ref: "f82-b1", nachher: "Neuer Mitarbeiter" });
-    expect(APP, "`add` passe par l'anlage du module M16")
-      .toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    // 31.10.2026 · K1-BAU-BANK6 (r363.5) — LE LIEU A CHANGÉ, PAS LE FAIT.
+    // Depuis M16 (`fix/m16-kette-wurzel` 5f227f484) la fabrique de la fiche et
+    // sa borne `mitarbeiter_angelegt` vivent dans
+    // modules/verwaltung/mitarbeiterAnlegen.js ; la fermeture d'App.jsx
+    // l'appelle avec sa propre uid, son logEreignis et sa sperre. Le banc
+    // lisait ces deux textes dans App.jsx : il les lit là où ils sont, et il
+    // JOUE la fabrique au lieu de croire un commentaire.
+    expect(APP, "App.jsx importe la fabrique").toContain('import { neuerMitarbeiterMitSpur as ficheMitSpurAnlegen } from "../modules/verwaltung/mitarbeiterAnlegen.js";');
+    expect(APP, "et sa fermeture l'appelle, avec sa uid, sa fonction standard et son journal")
+      .toMatch(/const neuerMitarbeiterMitSpur=\(\)=>ficheMitSpurAnlegen\(\{sperre:stammNeueFiche,uid,standardFunktion,logEreignis\b/);
+    const borne = [];
+    const fiche = ficheMitSpur({ sperre: null, uid: () => "neu-1", logEreignis: (z) => { borne.push(z); return Promise.resolve(); } });
+    expect(fiche.id).toBe("neu-1");
+    expect(borne.map((z) => [z.aktion, z.ref, z.nachher]), "la premiere borne au Verlauf")
+      .toEqual([["mitarbeiter_angelegt", "neu-1", "Neuer Mitarbeiter"]]);
   });
 });
