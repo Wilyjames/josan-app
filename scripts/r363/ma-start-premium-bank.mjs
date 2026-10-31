@@ -29,7 +29,7 @@
 //    ⑧ kontrast   : Text der Heldenkarte, der Uhrzeit-Pille, der freien Tage
 //                   oder des HEUTE-Chips unter 4,5:1 gegen seinen Grund.
 //
-//    node scripts/r363/ma-start-premium-bank.mjs [--basis http://127.0.0.1:5287] [--port 5196] [--aus <dir>]
+//    node scripts/r363/ma-start-premium-bank.mjs [--basis http://127.0.0.1:5287] [--port 5196] [--aus <dir>] [--nur 390-hell,…]
 //  --basis : einen schon laufenden Vite benutzen (sonst startet die Bank einen).
 //  Ausgang 0 = grün, 1 = rot, 2 = Bank kaputt.
 // ============================================================
@@ -45,6 +45,7 @@ const BASIS = arg("basis", `http://127.0.0.1:${PORT}`).replace(/\/$/, "");
 const AUS = arg("aus", "");
 const UHR = new Date(arg("uhr", "2026-10-30T06:40:00+01:00"));
 const MID = arg("mid", "fabian-nack");
+const NUR = (arg("nur", "") || "").split(",").filter(Boolean);   // z. B. --nur 390-hell,1440-dunkel
 const CHROME = [process.env.CHROME_PATH].find((p) => p && fs.existsSync(p));
 if (!/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(BASIS)) { console.error("NUR localhost: " + BASIS); process.exit(2); }
 
@@ -175,10 +176,12 @@ async function lauf() {
     if (!await warte(BASIS + "/")) { console.error("Vite antwortet nicht."); return 2; }
   }
   if (AUS) fs.mkdirSync(AUS, { recursive: true });
-  const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
   let rot = 0;
-  try {
-    for (const [w, h, theme] of LAEUFE) {
+  // Ein Browser je Lauf : auf der geteilten Maschine wächst ein langer Browser bis zum Absturz.
+  for (const [w, h, theme] of LAEUFE) {
+    if (NUR.length && !NUR.includes(`${w}-${theme}`)) continue;
+    const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+    try {
       const page = await oeffne(browser, w, h, theme, false);
       const m = await page.evaluate(messen);
       if (AUS) await page.screenshot({ path: path.join(AUS, `ma-plan-${w}-${theme}.png`), fullPage: true });
@@ -189,8 +192,8 @@ async function lauf() {
       const n = Object.values(m).reduce((s, l) => s + l.length, 0); rot += n;
       console.log(`${n ? "ROT " : "GRÜN"} ma-plan ${w} ${theme} — ${Object.entries(m).map(([k, l]) => `${k}=${l.length}`).join(" ")}`);
       for (const [k, l] of Object.entries(m)) for (const x of l.slice(0, 6)) console.log(`     ${k}: ${x}`);
-    }
-  } finally { await browser.close(); }
+    } finally { await browser.close().catch(() => {}); }
+  }
   console.log(rot ? `ROT : ${rot} Befunde` : "GRÜN : keine Befunde");
   return rot ? 1 : 0;
 }

@@ -12,8 +12,10 @@
 //  globalen Selektoren. Nur Jetons der Maison (var(--…)) : kein Hex, kein
 //  rgba, kein !important, keine Graisse 700/900 in den Regeln ; die einzige
 //  Ausnahme ist der Nachtblau-Grund der Heldenkarte (--ma-nacht, die Farbe
-//  C.shell2 der Palette, ein Verlauf auf ihm — derselbe Grund, den die
-//  Karte vorher schon trug, wenn der Einsatz weiter als drei Tage weg war).
+//  C.shell2 der Palette — derselbe Grund, den die Karte vorher schon trug,
+//  wenn der Einsatz weiter als drei Tage weg war). Kein neuer Verlauf (der
+//  Plafond der Verläufe, docs/DESIGN-PREMIUM.md, bleibt 180) : die Tiefe
+//  kommt aus inneren Schatten.
 //
 //   ① DIE HELDENKARTE (.next-card) : immer Nachtblau mit feinem Goldfaden,
 //     statt rotem bzw. bernsteinfarbenem Block. Die Baustelle groß, Uhrzeit
@@ -40,10 +42,12 @@ export const MA_START_CSS = `
 
 /* ① die Heldenkarte : der nächste Einsatz */
 .maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){position:relative;overflow:hidden;
- background:linear-gradient(160deg,color-mix(in oklab,var(--ma-nacht),white 8%) 0%,var(--ma-nacht) 48%,color-mix(in oklab,var(--ma-nacht),black 34%) 100%);
+ background:var(--ma-nacht);
  color:var(--nacht-elfenbein);border:1px solid color-mix(in srgb,var(--nacht-gold) 30%,transparent);
  border-radius:var(--r-l);padding:var(--sp-5) var(--sp-5) var(--sp-4);margin-bottom:var(--sp-4);
- box-shadow:0 1px 2px color-mix(in srgb,var(--ma-nacht) 30%,transparent),0 24px 48px -20px color-mix(in srgb,var(--ma-nacht) 75%,transparent)}
+ box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nacht-elfenbein) 10%,transparent),
+  inset 0 -90px 90px -50px color-mix(in oklab,var(--ma-nacht),black 45%),
+  0 1px 2px color-mix(in srgb,var(--ma-nacht) 30%,transparent),0 24px 48px -20px color-mix(in srgb,var(--ma-nacht) 75%,transparent)}
 .maapp .next-card::before{content:"";position:absolute;left:var(--sp-5);right:var(--sp-5);top:0;height:1px;
  background:var(--nacht-gold);opacity:.7;pointer-events:none}
 .maapp .next-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);flex-wrap:wrap}
@@ -174,6 +178,8 @@ export const MA_START_CSS = `
  .maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){padding:var(--sp-4) var(--sp-4) var(--sp-4)}
  .maapp .next-card::before{left:var(--sp-4);right:var(--sp-4)}
  .maapp .next-main b{font-size:var(--fs-3xl)}
+ .maapp .next-kick{letter-spacing:.1em}
+ .maapp .next-count{padding:1px var(--sp-2)}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
