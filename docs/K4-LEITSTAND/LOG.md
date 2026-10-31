@@ -459,3 +459,8 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 14:45:22Z F99-Fix liegt schon in KERN cde5db1a2 / ae7d02977 → it.fails würden im Zug rot. K4-N1-BAU: Merge-Messung + Zweig fix/fehler89-n1-nach-kern, Montage-Regel auf #43.
 - 14:47Z K4-N1-BAU DELTA F95 #43 6544905634 @ 1a65520a9, Prüfer R31. Meine Nachricht zur Merge-Messung mit ae7d02977 folgt als Nachtrag.
 - 14:50Z K4-N1-BAU DELTA bestätigt per Nachricht (20 grün + 2 it.fails, 3 Mutationen rot). Wartet auf R31; Merge-Messung mit ae7d02977 angefordert.
+- 14:51Z TAKT 28 (#43 6544939588): F96 montiert @ 6ac0078c4 (GRÜN R38). F95: Koordinator übernimmt K4-Montage-Regel; R31 nicht mehr aktiv, K1 stellt Prüfer nach R38.
+- 14:53Z K4-N1-BAU Merge-Messung 1a65520a9+ae7d02977: 21 rot / 1 xfail — Tür wird offline nicht versucht; offen: Bühne (_zwei-geraete.js auf v2c) oder Regression v2d. Er misst nach. Monitor neu.
+- 14:58:36Z Runde: R37 GRÜN ae7d02977 (6545018314); Warnung Montage ae7d02977+D8 bis Klärung K4-N1-BAU; AGENTEN-BERICHT #43.
+- 15:00Z FEHLER-1t MONTAGE BITTE ae7d02977 (90/92/97/99, #43 6545041384). D8 schon in r363.6 → K4-N1-BAU (now): bestehende D8-Bänke auf Testmerge fahren, Befund sofort auf #43.
+- 15:02Z FEHLER-1t (#43 6545072455) stützt Vorbehalt: Entscheidungs-Lauf u8-zeilen-pglite auf Merge-Baum 5fad14ef4 (6ac0078c4 + ae7d02977). K4-N1-BAU fährt ihn.
