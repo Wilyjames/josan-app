@@ -60,10 +60,11 @@ async function stammGesten({ schreiben }) {
   const koerper = schnitt("const add=()=>{", ";const neueFicheZeigen=");
   let n = 0;
   const fn = await modul("../../lib/funktionen.js");   // Meldung 10 (30.10) : la fiche neuve naît Helfer — `standardFunktion` est un import de App.jsx
-  const fabrik = new Function("mitarbeiterSchreiben", "setMaSuche", "toast", "tt", "schreibFehlerText", "neueFicheZeigen", "uid", "logEreignis", "stammNeueFiche", "standardFunktion",
+  const an = await modul("../../modules/verwaltung/mitarbeiterAnlegen.js");   // K1-M16-BAU (31.10) : die Anlage ist ein Import von App.jsx (`ficheMitSpurAnlegen`)
+  const fabrik = new Function("mitarbeiterSchreiben", "setMaSuche", "toast", "tt", "schreibFehlerText", "neueFicheZeigen", "uid", "logEreignis", "stammNeueFiche", "standardFunktion", "ficheMitSpurAnlegen",
     `${koerper};\nreturn { add };`);
   return fabrik(schreiben, () => {}, () => {}, (s) => s, (e) => String(e), () => {}, () => "neu" + (++n),
-    () => Promise.resolve(), sperre, fn.standardFunktion);
+    () => Promise.resolve(), sperre, fn.standardFunktion, an.neuerMitarbeiterMitSpur);
 }
 
 describe("K4-BUERO-NAME ①–③ · « + Mitarbeiter » legt bei Doppelklick EINE Fiche an", () => {

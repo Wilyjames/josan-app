@@ -601,10 +601,11 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(au.stammdatenNachher, "et lui retire la fiche").toBe(au.stammdatenVorher - 1);
     expect(au.nochImStamm, "elle n'y est plus").toBe(false);
     expect(au.dieFuenfzehnUnberuehrt, "et aucun des quinze du cahier n'est touché (concept §12 décision 4)").toBe(true);
-    // ④ L'embauche n'a AUCUNE porte : le banc ne peut pas la jouer, et c'est une limite du banc.
-    expect(bg.pforten.einstellung.exporte, "`neuerMitarbeiterMitSpur` n'est exporté nulle part").toBe(0);
-    expect(bg.pforten.einstellung.vorkommen, "elle n'existe que dans l'écran").toBeGreaterThan(0);
-    expect(bg.pforten.einstellung.spielbarAmBanc).toBe(false);
+    // ④ L'embauche A une porte depuis le 31.10.2026 (K1-M16-BAU) : mitarbeiterAnlegen.js l'exporte,
+    //    App.jsx l'appelle, le banc la joue. (Jusque-là : « exportée nulle part, une limite du banc ».)
+    expect(bg.pforten.einstellung.exporte, "`neuerMitarbeiterMitSpur` est exporté par mitarbeiterAnlegen.js").toBeGreaterThan(0);
+    expect(bg.pforten.einstellung.vorkommen, "l'écran l'appelle toujours").toBeGreaterThan(0);
+    expect(bg.pforten.einstellung.spielbarAmBanc).toBe(true);
     // ⑤ ET L'EURO : aucun des quatre gestes n'en bouge un seul, mesuré avant et après.
     // Aucun euro, aucune facture, aucune ligne de Rentabilität. Stammdaten, lui, BOUGE d'une fiche :
     // c'est l'Austritt, et c'est le seul effet des quatre gestes sur le monde. Le premier relevé

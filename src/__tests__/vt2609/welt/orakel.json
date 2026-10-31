@@ -1,6 +1,6 @@
 {
   "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
-  "erzeugt": "2026-10-30",
+  "erzeugt": "2026-10-31",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
   "periode": {
@@ -4429,10 +4429,11 @@
       },
       "einstellung": {
         "porte": "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
-        "spielbarAmBanc": false,
-        "exporte": 0,
-        "vorkommen": 3,
-        "grund": "la fonction est une fermeture locale de src/legacy/App.jsx (déclarée à la ligne 18254) ; aucun module ne l'exporte, donc aucune porte ne l'atteint"
+        "tuer": "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
+        "spielbarAmBanc": true,
+        "exporte": 2,
+        "vorkommen": 5,
+        "grund": "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
       }
     },
     "nachher": {

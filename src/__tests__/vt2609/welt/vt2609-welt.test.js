@@ -572,7 +572,7 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     // Les trois faits que K5 à K7 doivent savoir avant d'écrire le 15 et le 16.12.
     expect(b.pforten.schlussrechnung.je.filter((x) => x.ergebnis === "refusé").length,
       "la relecture du Leistungszeitraum refuse pour sept factures sur huit : leur période commence dans novembre clos").toBe(7);
-    expect(b.pforten.einstellung.spielbarAmBanc, "l'embauche n'a aucune porte : le banc ne peut pas la jouer").toBe(false);
+    expect(b.pforten.einstellung.spielbarAmBanc, "l'embauche a sa porte depuis le 31.10 (K1-M16-BAU, mitarbeiterAnlegen.js) : le banc la joue").toBe(true);
     expect(b.pforten.austritt.dieFuenfzehnUnberuehrt, "et aucun des quinze n'est touché par l'Austritt").toBe(true);
     W = await mondeMitLohn(DATENSATZ.periode.bis);
   }, 600000);

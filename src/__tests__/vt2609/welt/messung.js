@@ -667,10 +667,14 @@ export async function beschriebeneGestenMessen(W) {
   //    « stammdaten.neuerMitarbeiterMitSpur » et le place à App.jsx:2416 ; ce nom n'est exporté
   //    nulle part et la fonction est une fermeture locale de l'écran. Aucun banc ne peut jouer ce
   //    geste par une porte : c'est une limite du banc, pas un défaut de l'app.
-  out.pforten.einstellung = { porte: w3.einstellung.porte, spielbarAmBanc: false,
-    exporte: wortZaehlen(["src"], /export[^\n]*neuerMitarbeiterMitSpur/),
+  //    31.10.2026 · K1-M16-BAU — LA PORTE EXISTE DÉSORMAIS (src/modules/verwaltung/mitarbeiterAnlegen.js,
+  //    `stammdaten.neuerMitarbeiterMitSpur`) : la mesure le DIT au lieu de répéter l'ancien constat.
+  const exporte = wortZaehlen(["src"], /export[^\n]*neuerMitarbeiterMitSpur/);
+  out.pforten.einstellung = { porte: w3.einstellung.porte, tuer: w3.einstellung.tuer || null, spielbarAmBanc: exporte > 0,
+    exporte,
     vorkommen: wortZaehlen(["src/legacy/App.jsx"], /neuerMitarbeiterMitSpur/),
-    grund: "la fonction est une fermeture locale de src/legacy/App.jsx (déclarée à la ligne 18254) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };
+    grund: exporte > 0 ? "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
+      : "la fonction est une fermeture locale de src/legacy/App.jsx (déclarée à la ligne 18254) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };
 
   // L'ARGENT APRÈS : c'est ici que « aucun euro » se prouve ou tombe.
   out.nachher = await geld();

@@ -881,7 +881,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "aufgabe": "Sicherheitsunterweisung M16 am 14.12 vor dem ersten Einsatz",
     "status": "erledigt",
     "nachweis": "Schulung Sicherheitsunterweisung 14.12.2026"
    },
@@ -974,6 +974,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "grund": "der Titel, den 2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung schreibt (dieselbe Aufgabe)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -1603,7 +1608,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "aufgabe": "Sicherheitsunterweisung M16 am 14.12 vor dem ersten Einsatz",
     "status": "geprueft"
    },
    "erwartet": {
@@ -1677,6 +1682,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Sicherheitsunterweisung Nadia Schäfer (M16) vor dem ersten Einsatz",
+    "grund": "der Titel, den 2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung schreibt (dieselbe Aufgabe)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {

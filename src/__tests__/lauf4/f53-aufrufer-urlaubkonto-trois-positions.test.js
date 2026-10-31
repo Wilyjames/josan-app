@@ -131,14 +131,17 @@ describe("FEHLER 53 · l'appel de urlaubSpeichern", () => {
     expect(u.urlaubKonto[MA].jahr).toBe(KONTO.jahr);
   });
 
+  // 31.10.2026 · K1-M16-BAU — l'exemple change, pas la clause : « Nadia Schäfer » (M16) est
+  //  désormais un homme du monde (woche3.einstellung, m16-kette-wurzel ②). L'homme que le monde ne
+  //  porte pas est donc un nom qu'aucun geste ni aucun sol ne connaît.
   it("un homme que le monde NE porte pas : un « monde » nommé, et aucun compte écrit", async () => {
-    const e = eingabeDuGeste("Nadia Schäfer");
+    const e = eingabeDuGeste("Niemand Unbekannt (M99)");
     const built = await alsSitzung(akteur, () => argumenteBauen(TOR, e, { ...ctx, geste: { ...ctx.geste, eingabe: e } }));
-    expect(String(built.monde || "")).toMatch(/aucun Mitarbeiter « Nadia Schäfer » dans le monde/);
+    expect(String(built.monde || "")).toMatch(/aucun Mitarbeiter « Niemand Unbekannt \(M99\) » dans le monde/);
     expect(built.args ?? null).toBe(null);
-    // Et rien n'a été posé sous une clef inventée : ni le nom, ni « m16 ».
+    // Et rien n'a été posé sous une clef inventée : ni le nom, ni « m99 ».
     const u = await verwaltungRepository.uebersicht();
-    expect(Object.keys(u.urlaubKonto || {})).not.toContain("Nadia Schäfer");
-    expect(Object.keys(u.urlaubKonto || {})).not.toContain("m16");
+    expect(Object.keys(u.urlaubKonto || {})).not.toContain("Niemand Unbekannt (M99)");
+    expect(Object.keys(u.urlaubKonto || {})).not.toContain("m99");
   });
 });
