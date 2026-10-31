@@ -58,6 +58,13 @@ const speicher = {
     const r = (await q("select value, version, updated_at from public.app_state where key = $1", [key]))[0];
     return r ? { value: r.value, version: r.version, updated_at: r.updated_at ? new Date(r.updated_at).toISOString() : null } : null;
   },
+  async getViele(keys) {
+    await latenz();
+    const out = {};
+    for (const k of keys) { const r = (await q("select value, version, updated_at from public.app_state where key = $1", [k]))[0];
+      out[k] = r ? { value: r.value, version: r.version, updated_at: r.updated_at ? new Date(r.updated_at).toISOString() : null } : null; }
+    return out;
+  },
   async getPraefix(p) {
     await latenz();
     const zeilen = await q("select key, value, version from public.app_state where starts_with(key, $1) order by key", [p]);
@@ -360,7 +367,7 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     expect((await serverWert()).map((e) => e.id)).toEqual(["k-1", "k-2"]);
   });
 
-  it("(l) v2 (D9 d) : nie gelesener Schlüssel (Restore/Reset-Form) — der ganze Wert geht als Zeilen durch die Tür", async () => {
+  it("(l) v2c (Deploy-Review KERN v2 ① HOCH, ersetzt D9 d) : nie gelesener Schlüssel → der heutige Weg (Blob mit CAS), NIE eine Nachlesung als Basis", async () => {
     await frisch(KARTE_EIN);
     await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "alt-1" }, { id: "alt-2" }])]);
     const ctx = { ls: new Map() };
@@ -373,9 +380,47 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
       try { await S.sSet(KEY, [{ id: "alt-1" }, { id: "neu-1" }]); return "ok"; } catch (e) { return "fehler " + e.message; }
     });
     expect(r).toBe("ok");
-    expect(mess.setFamilie, "kein ganzer Wert").toBe(0);
-    expect((await serverWert()).map((e) => e.id).sort()).toEqual(["alt-1", "neu-1"]);
+    expect(antworten.length, "die Tür wird ohne Basis nicht gerufen").toBe(0);
+    expect(mess.setFamilie, "der ganze Wert, wie heute").toBe(1);
   });
+
+  it("(u) v2c ① a : Lesung über sGetViele, fremde Änderung dazwischen → nie still zurückgesetzt", async () => {
+    await frisch(KARTE_EIN);
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "x", t: "alt" }])]);
+    const A = { ctx: { ls: new Map() } };   // ein Tab, der den Schlüssel NUR über sGetViele liest (wie fuelwk, App.jsx)
+    await imGeraet(A, async () => {
+      vi.resetModules();
+      const B = await import("../../data/backendFlag.js"); B._readFromFuerBank(KARTE_EIN);
+      A.S = await import("../../lib/storage.js"); A.S.setDemo(false);
+      const Z = await import("../../lib/schreibZeile.js");
+      Z.zeilenDomaeneAnmelden({ domaene: "u1kern", re: /^state:u1kern$/, teile: SPEC_CLIENT });
+    });
+    const r = await imGeraet(A, async () => {
+      const v = (await A.S.sGetViele([KEY], []))[KEY];
+      await q("update public.app_state set value = $2, version = version + 1 where key = $1", [KEY, JSON.stringify([{ id: "x", t: "fremd" }])]);   // ein anderes Gerät
+      try { await A.S.sSet(KEY, [...v, { id: "y" }]); return "ok"; } catch (e) { return e && e.kollision ? "kollision" : "fehler " + e.message; }
+    });
+    const wert = await serverWert();
+    expect(wert.find((e) => e.id === "x").t, "die fremde Änderung bleibt").toBe("fremd");
+    expect(["ok", "kollision"]).toContain(r);
+    if (r === "ok") expect(wert.map((e) => e.id)).toEqual(["x", "y"]);
+  });
+
+  it("(v) v2c ① b : Schalter mitten in der Sitzung EIN → keine fremde Änderung wird zurückgesetzt", async () => {
+    await frisch(KARTE_AUS);
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "x", t: "alt" }])]);
+    const A = await geraet(8, KARTE_AUS);
+    const r = await imGeraet(A, async () => {
+      const v = await A.S.sGet(KEY, []);
+      await q("update public.app_state set value = $2, version = version + 1 where key = $1", [KEY, JSON.stringify([{ id: "x", t: "fremd" }])]);
+      await serverKarte(KARTE_EIN); A.B._readFromFuerBank(KARTE_EIN);   // Deploy legt um, der Tab ist offen
+      try { await A.S.sSet(KEY, [...v, { id: "y" }]); return "ok"; } catch (e) { return e && e.kollision ? "kollision" : "fehler " + e.message; }
+    });
+    const wert = await serverWert();
+    expect(wert.find((e) => e.id === "x").t, "die fremde Änderung bleibt").toBe("fremd");
+    expect(["ok", "kollision"]).toContain(r);
+  });
+
   it("(m) v2 (D5 e) : Gerät offline schreibt Zeile A, Gerät 2 Zeile B, Nachsenden → je Zeile, 0 Kollision, 0 Verlust", async () => {
     await frisch(KARTE_EIN);
     const [A, B] = [await geraet(0, KARTE_EIN), await geraet(1, KARTE_EIN)];
@@ -484,8 +529,9 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     await frisch(KARTE_EIN);
     await q("insert into public.kv_zeilen_domaenen (domaene, muster, spec, los, tuer) values ('u1eigen', '^state:u1eigen$', '[{\"teil\": \"\", \"pfad\": [], \"form\": \"liste\"}]', 'U1-Bank', 'dokument_setzen') on conflict (domaene) do nothing");
     await serverKarte({ ...KARTE_EIN, "schreib_zeile.u1eigen": "ein" });
-    const r = await q("select public.kv_zeilen_setzen('state:u1eigen', $1::jsonb) r", [JSON.stringify([{ teil: "", id: "x", alt: null, neu: JSON.stringify({ id: "x" }) }])]).then(() => "durch", (e) => String(e.message));
-    expect(r).toMatch(/eigene Tür/);
+    const r = (await q("select public.kv_zeilen_setzen('state:u1eigen', $1::jsonb) r", [JSON.stringify([{ teil: "", id: "x", alt: null, neu: JSON.stringify({ id: "x" }) }])]))[0].r;
+    expect(r, "Bedingung Deploy : tuer gesetzt → aus").toMatchObject({ ok: false, grund: "aus", tuer: "dokument_setzen" });
+    expect((await q("select count(*)::int n from public.app_state where key = 'state:u1eigen'"))[0].n, "nichts geschrieben").toBe(0);
   });
 
   it("(s) D9 a : id-Feld je Teil — eigenes Feld (nummer) und zusammengesetzt (woche|ma)", async () => {

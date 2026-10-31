@@ -1,6 +1,6 @@
 -- =============================================================================
 -- K1-UMZUG-U1 · eventlog v2 (31.10.2026, Deploy-Review U1 10:21Z, Befunde ① – ⑤, ⑩ – ⑫) —
--- baut auf 20261031160100 auf (die Datei bleibt unverändert). Alles nur bei EIN.
+-- baut auf 20261031161200 auf (die Datei bleibt unverändert). Alles nur bei EIN.
 -- =============================================================================
 --  ③ EIN verlangt jetzt DREI Werte in read_from : verlauf = 'dual',
 --     'schreib_zeile.eventlog' = 'ein' UND 'verlauf:kv' = 'aus' — dann schreibt
@@ -34,7 +34,7 @@
 --  ⑫ konflikt_mit (und ⑪/⑤) landen nur bei EIN im payload.
 -- Rechte : keine Policy, kein bestehendes GRANT geändert. Daten : nichts gelöscht.
 --
--- ROLLBACK : 20261031160100 ② ③ wieder einspielen (verlauf_anhaengen, eventlog_kv_eintrag,
+-- ROLLBACK : 20261031161200 ② ③ wieder einspielen (verlauf_anhaengen, eventlog_kv_eintrag,
 --   eventlog_schreib_zeile_an, Zeilen-Trigger) ; 20261030390100 (eventlog_stand_nachfuehren) ;
 --   drop trigger if exists trg_u1_eventlog_kv_satz on public.event_log;
 --   drop function if exists public.eventlog_kv_nachziehen_satz();
