@@ -36,7 +36,7 @@ const t = (x) => JSON.stringify(x);
 // [[id, text]] einer Liste (id eindeutig) bzw. eines Objekts ; null = nicht ausdrückbar
 // K1-UMZUG-U1 KERN v2b (D9 a) : l'id d'une entrée selon le champ du TEIL — `id` (défaut),
 // un autre champ ("nummer"), ou plusieurs (["a","b"], joints par "|", comme kv_zeilen_eid).
-const idWert = (x) => (typeof x === "string" || (typeof x === "number" && Number.isFinite(x)) ? String(x) : null);
+const idWert = (x) => (typeof x === "string" ? x : typeof x === "number" && Number.isSafeInteger(x) ? String(x) : null);   // v2e (LOW) : 1e21, 1e-7, 1.5 → pas exprimable (le serveur écrirait le nombre autrement) → le chemin d'aujourd'hui
 export function eintragIdNach(e, idFeld) {
   if (!istObjekt(e)) return "";
   if (Array.isArray(idFeld)) {
@@ -115,7 +115,7 @@ export function eintragAenderungenNachSpec(spec, basisText, neuText) {
         if (!hatN && hatB) return null;   // ein ganzer Objekt-Teil verschwindet : nicht je Eintrag
         if (!hatN) continue;
         const vorher = aus.length;
-        const x = teilAendern(s.teil, s.form, hatB ? b[s.pfad] : {}, n[s.pfad], aus, s.id);
+        const x = teilAendern(s.teil, s.form, hatB ? b[s.pfad] : s.form === "liste" ? [] : {}, n[s.pfad], aus, s.id);   // v2e (LOW) : un teil liste absent = liste vide
         if (x === null) return null;
         if (aus.length > vorher) setze(s.pfad, x);
       }

@@ -793,4 +793,16 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     console.log("[U1-KERN] (ws) offline " + JSON.stringify({ w2, schlange: imGeraet(A, () => A.S.ausstehendeSchreibungen().filter((x) => (x.key || x) === KEY)) }));
     expect(w2.reduce((n, e) => n + e.an, 0), "die Regel hält auch beim Nachsenden").toBe(1);
   });
+
+  it("(lo) v2e LOW : fehlender Listen-Teil = leere Liste ; Zahl-ids außerhalb der sicheren Ganzzahlen → nicht ausdrückbar (heutiger Weg)", async () => {
+    const K = await import("../../lib/kvEintraege.js");
+    const spec = { domaene: "u1lo", teile: [{ teil: "a", pfad: "a", form: "liste" }, { teil: "b", pfad: "b", form: "objekt" }] };
+    const d = K.eintragAenderungenNachSpec(spec, JSON.stringify({ b: {} }), JSON.stringify({ a: [{ id: "n1" }], b: {} }));
+    expect(d && d.aenderungen.map((x) => [x.teil, x.id, x.alt])).toEqual([["a", "n1", null]]);
+    expect(d.text, "der Server baut eine LISTE").toBe(JSON.stringify({ b: {}, a: [{ id: "n1" }] }));
+    const flach = { domaene: "u1kern", teile: SPEC_CLIENT };
+    expect(K.eintragAenderungenNachSpec(flach, "[]", JSON.stringify([{ id: 1e21 }]))).toBeNull();
+    expect(K.eintragAenderungenNachSpec(flach, "[]", JSON.stringify([{ id: 1.5 }]))).toBeNull();
+    expect(K.eintragAenderungenNachSpec(flach, "[]", JSON.stringify([{ id: 42 }]))).not.toBeNull();
+  });
 });

@@ -2768,7 +2768,7 @@ async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher,zb,zp){
   if(r===ZEILE_BLOB)return r;
   if(r===ZEILE_WARTET){console.warn("[storage] hors ligne — la ligne attend dans la file:",key);return;}
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
-  const gespeichert=r&&typeof r.basis==="string"?r.basis:json;zeileGeschrieben(key,json,gespeichert);zeileHerkunft(key,val,gespeichert,zeileUhr());   // K1-UMZUG-U2 (cd46da526) + Deploy B5 : `basis` = le texte STOCKÉ quand un déclencheur a réécrit — c'est LUI la base suivante (ZEILE_STAND, attente plus récente, génération de `val`) ; la file juge toujours sur `json`
+  const gespeichert=r&&typeof r.basis==="string"?r.basis:json;spiegel(key,json);zeileGeschrieben(key,json,gespeichert);   /* v2e (LOW) : le miroir suit la ligne écrite, comme le blob */zeileHerkunft(key,val,gespeichert,zeileUhr());   // K1-UMZUG-U2 (cd46da526) + Deploy B5 : `basis` = le texte STOCKÉ quand un déclencheur a réécrit — c'est LUI la base suivante (ZEILE_STAND, attente plus récente, génération de `val`) ; la file juge toujours sur `json`
   return r;
 }
 // KERN v2b : la ligne est écrite. La base devient `json` — pour CE navigateur (ZEILE_STAND, et pas une

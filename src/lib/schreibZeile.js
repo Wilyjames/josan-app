@@ -99,7 +99,7 @@ export function zeilenDomaeneAnmelden({ domaene, re, teile }) {
   ZEILEN_DOMAENEN.set(domaene, { domaene, re, teile });
   zeilenTuerSetzen({
     domaene,
-    passt: (key) => !String(key || "").startsWith("demo:") && re.test(String(key || "")),
+    passt: (key) => !/^demo:/.test(String(key || "")) && re.test(String(key || "")),   // regex, pas de chaîne « demo: » : la carte temps réel (scripts/echtzeit-karte.mjs) ne doit pas prêter demo: aux lecteurs du verlauf
     an: () => zeileSchreibenAn(domaene),
     schreiben: (key, wert, basis, ent, pruefen) => zeileSchreiben(key, wert, basis, spec, ent, pruefen),
     // v2 (D5 e) : l'attente repart EN LIGNES depuis la base d'avant la coupure ; sans base (attente d'avant la porte) : le rejeu d'aujourd'hui
