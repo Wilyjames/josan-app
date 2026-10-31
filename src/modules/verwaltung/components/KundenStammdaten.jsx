@@ -313,7 +313,7 @@ export default function KundenStammdaten({
             {/* LN-ZUSCHLAG 30.10.2026 (Inhaber) : la ÜZ du LNW InfraGO = heures nettes au-delà de ce seuil, par Schicht ; vide = 8 h. Règle du LN, distincte de la ÜZ de la paie. */}
             <label className="kst-feld">
               <span>{tt("ÜZ im Leistungsnachweis ab (Stunden je Schicht)")}</span>
-              <GeduldigesFeld value={fiche.lnwUezAb != null ? String(fiche.lnwUezAb).replace(".", ",") : ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
+              <GeduldigesFeld className="inp" value={fiche.lnwUezAb != null ? String(fiche.lnwUezAb).replace(".", ",") : ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
                 placeholder={tt("8 (Standard)")} inputMode="decimal" data-testid="kst-lnw-uez-ab"
                 pruefen={(v) => feldUrteil("lnwUezAb", v)}
                 onCommit={(v) => feldSetzen("lnwUezAb", v)} />
