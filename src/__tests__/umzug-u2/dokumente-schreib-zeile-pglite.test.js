@@ -323,35 +323,145 @@ describe("U2 · dokumente · zwei Geräte, eine Zeile je Fiche", () => {
     expect((await zeile()).liste.map((d) => d.id), "nichts kehrt zurück").toEqual(["dok-1", "dok-3"]);
   });
 
-  it("(l) N2 : MA-Kaskade über eine UNTERSCHRIEBENE Fiche — die Tür urteilt GENAU wie die Schreibung von heute (Auslöser/MA-Wache auf app_state)", async () => {
-    const C = "00000000-0000-4000-8000-0000000c2203";
+  const C = "00000000-0000-4000-8000-0000000c2203";
+  const alsC = async (text, p) => {
+    await ruhe();
+    await G.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: C, role: "authenticated" })]);
+    await G.db.exec("set role authenticated");
+    try { return { rows: (await G.db.query(text, p)).rows, fehler: null }; } catch (e) { return { rows: null, fehler: String(e.message || e) }; } finally { await G.db.exec("reset role"); }
+  };
+  const kontoC = async () => {
     await admin("insert into auth.users (id, email) values ($1, 'c@u2.test') on conflict do nothing", [C]);
     await admin("insert into public.profiles (id, email, role) values ($1, 'c@u2.test', 'mitarbeiter') on conflict (id) do nothing", [C]);
-    const unterschrieben = dok(3, { zustand: "unterschrieben", unterschriften: [{ rolle: "bauleiter", von: "X", am: "2026-10-30T10:00:00.000Z" }] });
+  };
+  const unterschrieben = dok(3, { zustand: "unterschrieben", unterschriften: [{ rolle: "bauleiter", von: "X", am: "2026-10-30T10:00:00.000Z" }] });
+
+  it("(l) A-N2 : MA-Kaskade über eine UNTERSCHRIEBENE Fiche — AUS wie heute ; EIN : Konflikt « unterschrieben » unter der Sperre, nichts geschrieben", async () => {
+    await kontoC();
     const basis = [dok(1), dok(2), unterschrieben];
     const kaskade = [dok(1, { zustand: "abgelehnt" }), dok(2), { ...unterschrieben, zustand: "Entwurf", unterschriften: [] }];
-    const alsC = async (text, p) => {
-      await ruhe();
-      await G.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: C, role: "authenticated" })]);
-      await G.db.exec("set role authenticated");
-      try { return { rows: (await G.db.query(text, p)).rows, fehler: null }; } catch (e) { return { rows: null, fehler: String(e.message || e) }; } finally { await G.db.exec("reset role"); }
-    };
-    // heute : die ganze Liste mit dem CAS des Schlüssels
+    // heute (AUS) : die ganze Liste mit dem CAS des Schlüssels — unverändert
     await start(false, basis);
-    let { v } = await zeile();
+    const { v } = await zeile();
     const heute = await alsC("update public.app_state set value = $1, version = version + 1, updated_at = now() where key = $2 and version = $3 returning version", [JSON.stringify(kaskade), KEY, v]);
-    const nachHeute = (await zeile()).liste;
-    // EIN : dieselbe Kaskade durch die Tür (zwei Fiches → EIN Update)
+    // AUS : die Tür antwortet « aus » und schreibt nichts
+    const vAus = (await zeile()).v;
+    const aus = await alsC("select public.dokumente_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify([{ teil: "", id: "dok-2", alt: dok(2), neu: JSON.stringify(dok(2, { zustand: "gesendet" })) }])]);
+    expect(aus.rows && aus.rows[0].r, aus.fehler).toMatchObject({ ok: false, grund: "aus" });
+    expect((await zeile()).v).toBe(vAus);
+    // EIN : dieselbe Kaskade durch die Tür → Konflikt, nichts geschrieben
     await start(true, basis);
+    const v0 = (await zeile()).v;
     const tuer = await alsC("select public.dokumente_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify([
       { teil: "", id: "dok-1", alt: dok(1), neu: JSON.stringify(kaskade[0]) },
       { teil: "", id: "dok-3", alt: unterschrieben, neu: JSON.stringify(kaskade[2]) }])]);
-    const nachTuer = (await zeile()).liste;
-    globalThis.process.stderr.write(`[U2-BANK] (l) heute: ${heute.fehler || "ok"} · Tür: ${tuer.fehler || JSON.stringify(tuer.rows[0].r).slice(0, 160)}\n`);
-    expect(!!tuer.fehler, "abgelehnt genau dann, wenn heute abgelehnt").toBe(!!heute.fehler);
-    expect(nachTuer, "gespeichert wird dasselbe wie heute").toEqual(nachHeute);
-    if (!tuer.fehler && JSON.stringify(nachTuer.find((d) => d.id === "dok-3")) !== JSON.stringify(kaskade[2])) {
-      expect(tuer.rows[0].r.umgeschrieben.map((u) => u.id), "die Wache hat umgeschrieben : die Tür meldet es").toContain("dok-3");
+    globalThis.process.stderr.write(`[U2-BANK] (l) heute: ${heute.fehler || "ok (MA-Wache schreibt um)"} · Tür EIN: ${tuer.fehler || JSON.stringify(tuer.rows[0].r).slice(0, 160)}\n`);
+    expect(tuer.fehler).toBeNull();
+    expect(tuer.rows[0].r).toMatchObject({ ok: false, grund: "konflikt", id: "dok-3", regel: "unterschrieben" });
+    const z = await zeile();
+    expect(z.v, "nichts geschrieben").toBe(v0);
+    expect(z.liste).toEqual(basis);
+    // dieselbe Kaskade OHNE die unterschriebene Fiche geht durch
+    const ohne = await alsC("select public.dokumente_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify([
+      { teil: "", id: "dok-1", alt: dok(1), neu: JSON.stringify(kaskade[0]) }])]);
+    expect(ohne.rows && ohne.rows[0].r, ohne.fehler).toMatchObject({ ok: true });
+  });
+
+  it("(l′) A-N2 : nur das MA-Konto ; das reine HINZUFÜGEN einer Kundenunterschrift (gesendet → unterschrieben) bleibt erlaubt", async () => {
+    await kontoC();
+    const gesendet = dok(2, { zustand: "gesendet", unterschriften: [] });
+    await start(true, [dok(1), gesendet, unterschrieben]);
+    // MA : eine bestehende Unterschrift ändern → Konflikt
+    const geaendert = { ...unterschrieben, unterschriften: [{ ...unterschrieben.unterschriften[0], von: "Y" }] };
+    const r1 = await alsC("select public.dokumente_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify([{ teil: "", id: "dok-3", alt: unterschrieben, neu: JSON.stringify(geaendert) }])]);
+    expect(r1.rows && r1.rows[0].r, r1.fehler).toMatchObject({ ok: false, grund: "konflikt", regel: "unterschrieben" });
+    // MA : gesendet → zurück erhalten ohne Unterschrift → Konflikt
+    const r2 = await alsC("select public.dokumente_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify([{ teil: "", id: "dok-2", alt: gesendet, neu: JSON.stringify({ ...gesendet, zustand: "zurück erhalten" }) }])]);
+    expect(r2.rows && r2.rows[0].r, r2.fehler).toMatchObject({ ok: false, grund: "konflikt", regel: "unterschrieben" });
+    // MA : eine Kundenunterschrift HINZU (gesendet → unterschrieben) → kein Riegel (die MA-Wache urteilt wie heute)
+    const kunde = { ...gesendet, zustand: "unterschrieben", unterschriften: [{ rolle: "kunde", von: "Sakra C", maId: null, modus: "kundenmodus", am: "2026-10-31T09:00:00.000Z" }] };
+    const r3 = await alsC("select public.dokumente_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify([{ teil: "", id: "dok-2", alt: gesendet, neu: JSON.stringify(kunde) }])]);
+    expect(r3.fehler).toBeNull();
+    expect(r3.rows[0].r.regel, JSON.stringify(r3.rows[0].r)).toBeUndefined();
+    expect(r3.rows[0].r.ok).toBe(true);
+    // kein MA (Konto B, disposition) : dieselbe Änderung einer Unterschrift → kein Riegel
+    const { liste } = await zeile();
+    const alt3 = liste.find((d) => d.id === "dok-3");
+    expect(await tuerB([{ teil: "", id: "dok-3", alt: alt3, neu: JSON.stringify({ ...alt3, unterschriften: [{ ...alt3.unterschriften[0], von: "Y" }] }) }])).toMatchObject({ ok: true });
+  });
+
+  // ---------- Deploy-Review cd46da526 B1 : N1 auf der ENDLISTE ----------
+  it("(i′) B1 : X (bestehender Nachfolger, korrekt alt) und Y (neu, derselbe vorgaenger) im SELBEN Stapel → Konflikt, genau ein Nachfolger", async () => {
+    const x = dok(11, { wurzel: "dok-1", vorgaenger: "dok-1", version: 2, vorlage: dok(1).vorlage });
+    await start(true, [dok(1), dok(2), x]);
+    const v0 = (await zeile()).v;
+    const y = dok(12, { wurzel: "dok-1", vorgaenger: "dok-1", version: 2, vorlage: dok(1).vorlage });
+    const r = await tuerB([{ teil: "", id: x.id, alt: x, neu: JSON.stringify({ ...x, zustand: "gesendet" }) },
+      { teil: "", id: y.id, alt: null, neu: JSON.stringify(y) }]);
+    expect(r, JSON.stringify(r)).toMatchObject({ ok: false, grund: "konflikt", id: y.id, regel: "nachfolger" });
+    const z = await zeile();
+    expect(z.v, "nichts geschrieben").toBe(v0);
+    expect(z.liste.filter((d) => d.vorgaenger === "dok-1").map((d) => d.id)).toEqual(["dok-11"]);
+    // dasselbe vom Gerät A (ganze Liste, Kaskade) : Kollision
+    const e = await S.sSet(KEY, [dok(1), dok(2), { ...x, zustand: "gesendet" }, y]).then(() => null, (k) => k);
+    expect(e && e.kollision, nachweis(e)).toBe(true);
+    expect((await zeile()).liste.filter((d) => d.vorgaenger === "dok-1").map((d) => d.id)).toEqual(["dok-11"]);
+    // X allein (vorgaenger unverändert) geht durch
+    expect(await tuerB([{ teil: "", id: x.id, alt: x, neu: JSON.stringify({ ...x, zustand: "gesendet" }) }])).toMatchObject({ ok: true });
+  });
+
+  it("(i″) B1 : vorgaenger per Update UMHÄNGEN auf eine Fiche, die schon einen Nachfolger hat → Konflikt ; auf eine freie geht durch", async () => {
+    const n1 = dok(11, { wurzel: "dok-1", vorgaenger: "dok-1", version: 2, vorlage: dok(1).vorlage });
+    const n2 = dok(12, { wurzel: "dok-2", vorgaenger: "dok-2", version: 2, vorlage: dok(2).vorlage });
+    await start(true, [dok(1), dok(2), dok(3), n1, n2]);
+    const v0 = (await zeile()).v;
+    const r = await tuerB([{ teil: "", id: n2.id, alt: n2, neu: JSON.stringify({ ...n2, vorgaenger: "dok-1" }) }]);
+    expect(r, JSON.stringify(r)).toMatchObject({ ok: false, grund: "konflikt", id: n2.id, regel: "nachfolger" });
+    expect((await zeile()).v, "nichts geschrieben").toBe(v0);
+    expect(await tuerB([{ teil: "", id: n2.id, alt: n2, neu: JSON.stringify({ ...n2, vorgaenger: "dok-3" }) }])).toMatchObject({ ok: true });
+  });
+
+  // ---------- Deploy-Review cd46da526 B2 : keine Doppelschreibung nach einer Umschreibung ----------
+  it("(g′) B2 : nach der Umschreibung durch eine Wache schickt die NÄCHSTE Geste (alter Query-Cache) die umgeschriebene Fiche nicht noch einmal", async () => {
+    await admin(`create table if not exists public.u2_bank_zaehler (n int not null);
+      delete from public.u2_bank_zaehler; insert into public.u2_bank_zaehler values (0);
+      create or replace function public.u2_bank_wache() returns trigger language plpgsql security definer as $f$
+      begin
+        if new.key = 'state:dokumente' then
+          if exists (select 1 from jsonb_array_elements(new.value::jsonb) e where e ->> 'id' = 'dok-3' and not (e ? 'stempel')) then
+            update public.u2_bank_zaehler set n = n + 1;   -- die Wache musste umschreiben : dok-3 kam OHNE Stempel
+          end if;
+          new.value := (select coalesce(jsonb_agg(case when e ->> 'id' = 'dok-3' then jsonb_set(e, '{stempel}', '"wache"') else e end order by o), '[]'::jsonb)::text
+                          from jsonb_array_elements(new.value::jsonb) with ordinality t(e, o));
+        end if;
+        return new;
+      end $f$;
+      create trigger trg_00_u2_bank_wache before update on public.app_state for each row execute function public.u2_bank_wache();`);
+    const umschreibungen = async () => Number((await roh("select n from public.u2_bank_zaehler"))[0].n);
+    try {
+      const liste = await start(true);
+      await admin("update public.u2_bank_zaehler set n = 0");
+      const l1 = setze(liste, dok(3, { zustand: "unterschrieben" }));
+      expect(nachweis(await S.sSet(KEY, l1).then(() => null, (x) => x))).toBeNull();
+      expect(await umschreibungen(), "die erste Geste : eine Umschreibung").toBe(1);
+      const v1 = (await zeile()).v;
+      // die nächste Geste auf dem Query-Cache (dok-3 ohne Stempel) ändert NUR dok-1
+      const l2 = setze(l1, dok(1, { zustand: "gesendet" }));
+      expect(nachweis(await S.sSet(KEY, l2).then(() => null, (x) => x)), "keine Kollision").toBeNull();
+      expect(await umschreibungen(), "dok-3 ging NICHT noch einmal an den Server").toBe(1);
+      const z = await zeile();
+      expect(z.v, "eine Schreibung").toBe(v1 + 1);
+      expect(z.liste.find((d) => d.id === "dok-1").zustand).toBe("gesendet");
+      expect(z.liste.find((d) => d.id === "dok-3")).toMatchObject({ zustand: "unterschrieben", stempel: "wache" });
+      // eine Geste, die NUR den alten Cache trägt : keine Schreibung
+      expect(nachweis(await S.sSet(KEY, l2).then(() => null, (x) => x))).toBeNull();
+      expect((await zeile()).v, "kein Schreibversuch").toBe(v1 + 1);
+      // ändert der Nutzer dok-3 wirklich, geht es (alt = gespeichert, kein falscher Konflikt)
+      const l3 = setze(l2, dok(3, { zustand: "archiviert" }));
+      expect(nachweis(await S.sSet(KEY, l3).then(() => null, (x) => x))).toBeNull();
+      expect((await zeile()).liste.find((d) => d.id === "dok-3")).toMatchObject({ zustand: "archiviert", stempel: "wache" });
+    } finally {
+      await admin("drop trigger if exists trg_00_u2_bank_wache on public.app_state; drop function if exists public.u2_bank_wache(); drop table if exists public.u2_bank_zaehler");
     }
   });
 });
