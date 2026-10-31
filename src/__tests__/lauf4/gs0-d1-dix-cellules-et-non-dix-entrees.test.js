@@ -13,6 +13,21 @@
 //   ② les 10 cellules de D1, nommées une à une ;
 //   ③ chacune des 10 porte un verdict, et le banc qui le tient EXISTE.
 //
+//  31.10.2026 · FEHLER 73 (K1-F7173) — LE REGISTRE A BOUGÉ, LE BANC LE SUIT,
+//  CELLULE PAR CELLULE. Le rejeu des sept jours 12-10 … 12-16 (zweig
+//  `fix/urlaubverw-sieben-tage`, sur le code d'aujourd'hui) rend 51 rouges au
+//  lieu de 49 (`ERZEUGEN=1` gate-sweep sur le montage avec le Zugkopf
+//  4e04d8064, mesure K1-TRAIN-4 #43 6538892724, décomposée par FEHLER-1
+//  6539269414). Deux cellules NOUVELLES, aucune ligne de produit :
+//   · `planungRepository.praesenzSetzen` | AUDIT (module data → **D1**) : la
+//     trace est DIFFÉRÉE depuis R3.5 (ouvrir un Kasten n'est pas le prendre en
+//     main) — instruite par son banc, `gs0-d1-ouvrir-un-kasten-…` ; c'est la
+//     11e cellule de D1 et le 9e banc ;
+//   · `abwesenheitTor.erfassen` | AUDIT (module abwesenheit, **sans lot**) :
+//     instruite dans `gs0-la-copie-du-rejeu-…` ⑥, sœur de l'orpheline d'avant.
+//  ⑧ ⑨ ⑩ restent inexistants comme ENTRÉES du tableau : la 11e cellule a son
+//  banc, pas une entrée numérotée.
+//
 //  LE COMPTE, POSÉ :
 //   · les sept entrées numérotées D1 ①-⑦ portent HUIT cellules, parce que
 //     D1 ③ en couvre DEUX — les deux de `kraftstoffRepository.einreichen`
@@ -68,33 +83,38 @@ const D1 = [
     "gs0-la-garde-ecartee-ne-juge-rien.test.js"],
   ["dokumentAblage.korrekturAnfordern", "LIVE RIGHT REMOVED",
     "gs0-la-garde-ecartee-ne-juge-rien.test.js"],
+  // 31.10.2026 · FEHLER 73 — née du rejeu du 12-12 sur le code d'aujourd'hui
+  ["planungRepository.praesenzSetzen", "AUDIT",
+    "gs0-d1-ouvrir-un-kasten-nest-pas-le-prendre-en-main.test.js"],
 ];
 
 const clef = (p, k) => `${p}#${k}`;
 
 describe("LAUF 4 · GS-0 · D1 : dix cellules, et non dix entrées", () => {
-  it("① le registre commis rend 49 rouges, rangés 10 · 10 · 28 et une orpheline", () => {
+  it("① le registre commis rend 51 rouges, rangés 11 · 10 · 28 et deux orphelines", () => {
     const r = rouges();
-    expect(r.length).toBe(49);
+    // 31.10.2026 · FEHLER 73 : 49 → 51, les deux cellules nommées en tête
+    expect(r.length).toBe(51);
     const parLot = {};
     for (const z of r) parLot[z.lot || "(sans)"] = (parLot[z.lot || "(sans)"] || 0) + 1;
-    expect(parLot).toEqual({ D1: 10, D2: 10, D3: 28, "(sans)": 1 });
+    expect(parLot).toEqual({ D1: 11, D2: 10, D3: 28, "(sans)": 2 });
   });
 
-  it("② les 10 cellules de D1 sont EXACTEMENT celles que ce lot a instruites", () => {
+  it("② les 11 cellules de D1 sont EXACTEMENT celles que ce lot a instruites", () => {
     const duRegistre = rouges().filter((z) => z.lot === "D1").map((z) => clef(z.porte, z.kontrolle));
     const duLot = D1.map(([p, k]) => clef(p, k));
     expect(duRegistre.slice().sort()).toEqual(duLot.slice().sort());
-    expect(new Set(duLot).size).toBe(10);          // dix cellules distinctes
+    expect(new Set(duLot).size).toBe(11);          // onze cellules distinctes (31.10 : +praesenzSetzen AUDIT)
   });
 
-  it("③ chacune des 10 a un banc, et il existe sur le disque", () => {
+  it("③ chacune des 11 a un banc, et il existe sur le disque", () => {
     const manquants = D1.filter(([, , f]) => !existsSync(BANCS + f));
     expect(manquants).toEqual([]);
     // HUIT bancs pour DIX cellules — sept entrées numérotées (dont une qui en
     // couvre deux) plus le banc d'ouverture du lot : c'est tout l'écart de
-    // comptage qui a fait croire à un ⑧.
-    expect(new Set(D1.map(([, , f]) => f)).size).toBe(8);
+    // comptage qui a fait croire à un ⑧. 31.10.2026 · FEHLER 73 : NEUF bancs
+    // pour ONZE cellules — la 11e (praesenzSetzen AUDIT) apporte le sien.
+    expect(new Set(D1.map(([, , f]) => f)).size).toBe(9);
   });
 
   it("④ les deux entrées qui couvrent deux cellules chacune", () => {

@@ -200,7 +200,7 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     expect(() => tiefeKopie({ "state:antraege": () => {} })).toThrow(/could not be cloned/);
   });
 
-  it("⑥ la cellule est la SEULE des 49 sans lot, et le piège est latent chez sa sœur", () => {
+  it("⑥ la cellule et sa sœur AUDIT sont les DEUX des 51 sans lot, et le piège est latent chez entscheiden", () => {
     expect(colonne("abwesenheitTor.erfassen", "IDEMPOTENCE").banc.stand).toBe("FAIL");
     expect(colonne("abwesenheitTor.erfassen", "GOOD ACTOR").banc.stand).toBe("PASS");
     // la sœur porte le même écrivain et ne rougit pas : « ohne Objekt ». Le
@@ -213,11 +213,13 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
       for (const [k, c] of Object.entries(t.kontrollen))
         if (c.banc && c.banc.stand === "FAIL")
           rouges.push({ porte: t.porte, kontrolle: k, lot: PARTAGE_S3[t.modul] || "" });
-    expect(rouges.length).toBe(49);
+    // 31.10.2026 · FEHLER 73 (K1-F7173) : 49 → 51. Le rejeu des sept jours
+    // rend le geste 12-14 M06 MESURABLE, et son AUDIT passe de BLOCKED à FAIL :
+    // une seconde cellule SANS LOT, sur la MÊME porte et le MÊME geste — voir ⑦.
+    expect(rouges.length).toBe(51);
     const sansLot = rouges.filter((z) => !z.lot);
-    expect(sansLot.length).toBe(1);
-    expect(sansLot[0].porte).toBe("abwesenheitTor.erfassen");
-    expect(sansLot[0].kontrolle).toBe("IDEMPOTENCE");
+    expect(sansLot.map((z) => `${z.porte}#${z.kontrolle}`).sort())
+      .toEqual(["abwesenheitTor.erfassen#AUDIT", "abwesenheitTor.erfassen#IDEMPOTENCE"]);
     // le module n'est pas dans le partage, et le producteur nomme le vide au
     // lieu d'inventer un propriétaire
     expect(PARTAGE_S3.abwesenheit).toBeUndefined();
@@ -226,6 +228,50 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     // et les trois lots, tels que ce registre les rend aujourd'hui
     const parLot = {};
     for (const z of rouges) parLot[z.lot || "(sans)"] = (parLot[z.lot || "(sans)"] || 0) + 1;
-    expect(parLot).toEqual({ D1: 10, D2: 10, D3: 28, "(sans)": 1 });
+    expect(parLot).toEqual({ D1: 11, D2: 10, D3: 28, "(sans)": 2 });
+  });
+
+  // 31.10.2026 · FEHLER 73 (K1-F7173) — LA SECONDE ORPHELINE, INSTRUITE.
+  //  `abwesenheitTor.erfassen` | AUDIT, au même geste 12-14 M06 : « aucune
+  //  entrée au journal ». La colonne CODE est verte parce que la porte PORTE un
+  //  logEreignis — mais dans `direktSchreiber`, le seul chemin où elle tient la
+  //  plume elle-même (Krankmeldung née d'un constat de Durchführung, sans
+  //  écran). Sur le chemin de l'ÉCRAN (`schreibe` = setAntraege), la trace
+  //  `antrag_eingereicht` est posée par l'APPELANT, juste après la porte
+  //  (App.jsx, `abwesenheitTor.erfassen({neu,schreibe:setAntraege})` puis
+  //  `logEreignis({domaene:"antraege",aktion:"antrag_eingereicht"…`). L'adaptateur
+  //  du banc appelle la porte nue, sans l'appelant : la boîte reste vide, et
+  //  c'est juste. Même famille que D1 ④ (une trace conditionnelle n'est pas
+  //  une trace absente) ; PROPRIÉTAIRE de la cellule : à signer par la
+  //  coordination (module absent du partage du §3), la branche AUDIT du juge
+  //  restant à M4/K12. **Aucune ligne de produit ne change.**
+  it("⑦ la seconde orpheline : la trace du dépôt d'écran est chez l'appelant, pas dans la porte", async () => {
+    expect(colonne("abwesenheitTor.erfassen", "AUDIT").stand).toBe("gruen");
+    expect(colonne("abwesenheitTor.erfassen", "AUDIT").banc.stand).toBe("FAIL");
+    // la preuve, au même geste que la cellule d'IDEMPOTENCE
+    const GESTE = "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3";
+    const ligne = lire(BEWEIS).split("\n").filter(Boolean).map((l) => JSON.parse(l)).find((o) => o.id === GESTE);
+    expect(ligne, `la geste ${GESTE} n'est plus dans la preuve`).toBeTruthy();
+    const audit = ligne.kontrollen.find((k) => k.kontrolle === "AUDIT");
+    expect(audit.verdict).toBe("FAIL");
+    expect(audit.motif).toBe("aucune entrée au journal");
+    // la porte, jouée comme l'adaptateur la joue (chemin d'écran) : écrite, et muette
+    const { verlaufListe } = await import("../../lib/verlauf.js");
+    const r = await abwesenheitTor.erfassen(ARGS()[0]);
+    expect(r.ok).toBe(true);
+    await new Promise((res) => setTimeout(res, 0));
+    expect(((await verlaufListe("antraege")) || []).filter(Boolean)).toEqual([]);
+    // la plume de la porte n'écrit qu'au chemin direkt…
+    const p = lire(PORTE);
+    expect(p).toContain('aktion: "antrag_aus_durchfuehrung"');
+    expect(p).toContain("const direktSchreiber = (neu, akteur) => async (liste) => {");
+    // …et la trace du dépôt d'écran vit chez l'appelant, juste après la porte :
+    // aux DEUX appels d'écran (saisie téléphonique, dépôt du Mitarbeiter)
+    const app = lire("src/legacy/App.jsx");
+    const APPEL = "const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});";
+    const spuren = [];
+    for (let i = app.indexOf(APPEL); i >= 0; i = app.indexOf(APPEL, i + 1))
+      spuren.push((app.slice(i, i + 2000).match(/logEreignis\(\{domaene:"antraege",aktion:"(antrag_\w+)"/) || [])[1] || null);
+    expect(spuren).toEqual(["antrag_telefonisch", "antrag_eingereicht"]);
   });
 });
