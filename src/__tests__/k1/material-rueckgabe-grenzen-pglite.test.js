@@ -20,6 +20,10 @@
 //  Push 2b (Mengengrenze) : ⓙ 4 ausgegeben, 3 + 3 gleichzeitig → genau eine ;
 //  ⓚ nie gehabt / 9999 → abgelehnt ; ⓛ Freigabe zweier Rückgaben über dem, was
 //  draußen ist → abgelehnt (23514), eine allein geht, die zweite danach nicht.
+//  151400 (Deploy zu 0bd6d5df3) : ⓝ der Freigabe-Trigger ist linear (5000 Rückgaben
+//  unter fester Zeitgrenze) und steigt ohne Änderung der rueckgaben früh aus ;
+//  ⓞ die Hilfsfunktionen sind für authenticated nicht aufrufbar ; ⓟ « draußen »
+//  wie im Client (andere Bewegungstypen zählen dazu, Mengen wie mengeZahl).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
@@ -252,5 +256,79 @@ describe("K1-BAU-MAT3 · die enge Rückgabe-Tür nimmt vom MA-Gerät nur, was ih
     expect(zweite && zweite.code, JSON.stringify(zweite)).toBe("23514");
     const s = JSON.parse((await stand()).value);
     expect(s.rueckgaben.filter((r) => r.id.startsWith("r-frei-")).map((r) => r.status)).toEqual(["akzeptiert", "pruefung"]);
+  }, 120000);
+
+  // ---- 151400 ---------------------------------------------------------------------
+  const alsLager = async (text, params) => {
+    await G.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: MONA_U, role: "authenticated" })]);
+    await G.db.exec("set role authenticated");
+    try { await G.db.query(text, params); return null; }
+    catch (e) { return { code: e.code, message: String(e.message) }; }
+    finally { await G.db.exec("reset role"); }
+  };
+  it("ⓝ 151400 : Freigabe-Trigger linear — 5000 Rückgaben (Verlauf freigegeben), eine Freigabe unter fester Zeitgrenze ; ohne Änderung der rueckgaben früher Ausstieg", async () => {
+    const N = 5000;
+    const v = JSON.parse((await stand()).value);
+    v.bewegungen.push({ id: "b-massen", artikelId: "art-kabel", typ: "ausgabe", menge: 5, baustelle: "Massenstadt", wer: "Mona Lager", empfaenger: "Dora Muster", empfaengerId: "ma-dora", ts: "2026-10-20T08:00:00.000Z" });
+    // ein Lager mit Geschichte : N längst freigegebene Rückgaben, dazu drei offene zu je 2
+    for (let i = 0; i < N; i++) v.rueckgaben.push({ id: "r-alt-" + i, artikelId: "art-sh2", baustelle: "Altstadt", menge: 1, maId: "ma-dora", maName: "Dora Muster", fotoId: "f", status: "akzeptiert", createdAt: "2026-09-01T09:00:00.000Z" });
+    for (const i of [1, 2, 3]) v.rueckgaben.push({ id: "r-m-" + i, artikelId: "art-kabel", baustelle: "Massenstadt", menge: 2, maId: "ma-dora", maName: "Dora Muster", fotoId: "f", status: "pruefung", createdAt: "2026-10-31T09:00:00.000Z" });
+    await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(v), KEY]);
+    const schreib = async (aendern) => {
+      const w = JSON.parse((await stand()).value); aendern(w);
+      const t = performance.now();
+      const f = await alsLager("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(w), KEY]);
+      return { f, ms: performance.now() - t };
+    };
+    const freigeben = (id) => (w) => { w.rueckgaben = w.rueckgaben.map((r) => (r.id === id ? { ...r, status: "akzeptiert" } : r));
+      w.bewegungen.push({ id: "b-" + id, artikelId: "art-kabel", typ: "rueckgabe", menge: 2, baustelle: "Massenstadt", wer: "Dora Muster", ts: "2026-10-31T11:00:00.000Z" }); };
+    // Bezug : dieselbe Art Schreibung ohne den Trigger (übrige Trigger + JSON), damit die Grenze nicht an der Maschine hängt
+    await admin("alter table public.app_state disable trigger trg_16_material_freigabe_grenze");
+    const ohne = await schreib((w) => { w.audit.push({ id: "a-bezug", aktion: "notiz", ts: "2026-10-31T11:00:00.000Z" }); w.rueckgaben.push({ id: "r-bezug", artikelId: "art-sh2", baustelle: "Altstadt", menge: 1, maName: "Dora Muster", status: "abgelehnt" }); });
+    await admin("alter table public.app_state enable trigger trg_16_material_freigabe_grenze");
+    const frei = await schreib(freigeben("r-m-1"));
+    expect(frei.f, JSON.stringify(frei.f)).toBeNull();
+    const gleich = await schreib((w) => { w.audit.push({ id: "a-massen", aktion: "notiz", wer: "Mona Lager", ts: "2026-10-31T11:01:00.000Z" }); });
+    expect(gleich.f, JSON.stringify(gleich.f)).toBeNull();
+    // die Grenze greift weiter : 5 ausgegeben, 2 zurück → 3 draußen ; r-m-2 + r-m-3 (4) auf einmal → 23514
+    const beide = await schreib((w) => { freigeben("r-m-2")(w); freigeben("r-m-3")(w); });
+    expect(beide.f && beide.f.code, JSON.stringify(beide.f)).toBe("23514");
+    console.error(`[ⓝ] ${N} Rückgaben : Freigabe ${frei.ms.toFixed(0)} ms · ohne Änderung ${gleich.ms.toFixed(0)} ms · abgewiesen ${beide.ms.toFixed(0)} ms · Bezug ohne Trigger ${ohne.ms.toFixed(0)} ms`);
+    expect(frei.ms, "Freigabe : höchstens 1,5 s über dem Bezug").toBeLessThan(ohne.ms + 1500);
+    expect(beide.ms, "Abweisung : höchstens 1,5 s über dem Bezug").toBeLessThan(ohne.ms + 1500);
+    expect(gleich.ms, "früher Ausstieg : höchstens 1 s über dem Bezug").toBeLessThan(ohne.ms + 1000);
+    // aufräumen : die übrigen Fälle lesen einen kleinen Stand
+    const v5 = JSON.parse((await stand()).value);
+    v5.rueckgaben = v5.rueckgaben.filter((r) => !/^r-(alt|m)-|^r-bezug$/.test(r.id));
+    await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(v5), KEY]);
+  }, 240000);
+
+  it("ⓞ 151400 : material_rueckgabe_rest, material_freigabe_grenze, material_name_norm, material_menge_zahl — für authenticated nicht aufrufbar", async () => {
+    for (const aufruf of ["select public.material_rueckgabe_rest('{}'::jsonb, 'a', 'b', null, 'c')", "select public.material_name_norm('X')",
+      "select public.material_menge_zahl('1'::jsonb)"]) {
+      const f = await alsLager(aufruf, []);
+      expect(f && f.code, aufruf + " " + JSON.stringify(f)).toBe("42501");
+    }
+    const r = await admin("select has_function_privilege('authenticated', 'public.material_freigabe_grenze()', 'execute') as darf");
+    expect(r[0].darf).toBe(false);
+    const sp = await admin("select proconfig from pg_proc where proname = 'material_name_norm'");
+    expect(String(sp[0].proconfig)).toMatch(/search_path/);
+  }, 120000);
+
+  it("ⓟ 151400 : « draußen » wie im Client — ein anderer Bewegungstyp zählt dazu, « 2,5 » ist 2,5", async () => {
+    const v = JSON.parse((await stand()).value);
+    v.bewegungen.push(
+      { id: "b-ost-1", artikelId: "art-fern", typ: "ausgabe", menge: 2, baustelle: "Oststadt", wer: "Mona Lager", empfaenger: "Dora Muster", empfaengerId: "ma-dora", ts: "2026-10-20T08:00:00.000Z" },
+      { id: "b-ost-2", artikelId: "art-fern", typ: "material_offen_nach_austritt", menge: "2,5", baustelle: "Oststadt", wer: "Mona Lager", ts: "2026-10-21T08:00:00.000Z" });
+    v.rueckgaben.push({ id: "r-ost", artikelId: "art-fern", baustelle: "Oststadt", menge: 4, maId: "ma-dora", maName: "Dora Muster", fotoId: "f", status: "pruefung", createdAt: "2026-10-31T09:00:00.000Z" });
+    await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(v), KEY]);
+    // Client (artikelStand) : 2 + 2,5 = 4,5 draußen → eine Freigabe von 4 ist erlaubt ; der Server darf nicht strenger sein
+    const v1 = JSON.parse((await stand()).value);
+    v1.rueckgaben = v1.rueckgaben.map((r) => (r.id === "r-ost" ? { ...r, status: "akzeptiert" } : r));
+    const f = await alsLager("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(v1), KEY]);
+    expect(f, JSON.stringify(f)).toBeNull();
+    const L = await import("../../modules/material/logic.js");
+    const st = L.artikelStand(v.inventar.find((a) => a.id === "art-fern"), v.bewegungen);
+    expect(st.jeBaustelle.Oststadt, "der Client zählt genauso").toBe(4.5);
   }, 120000);
 });

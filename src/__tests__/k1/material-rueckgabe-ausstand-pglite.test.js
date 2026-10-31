@@ -16,6 +16,9 @@
 //  Ⓛ3 der Hinweis « Nicht gesendet » verschwindet, sobald der MA dieselbe
 //     Position erfolgreich neu eingereicht hat (der geparkte Stand bleibt).
 //  Ⓛ4 das Runbook nennt den Schalterwert genau ("an", nicht "ein").
+//  Deploy zu 0bd6d5df3 : Ⓜ2b eine endgültig abgelehnte wartende Rückgabe zählt nicht
+//     mehr « in Prüfung » ; Ⓜ2c 401/5xx bleiben in der Liste und gehen erneut ;
+//     ⓁⓂ4 eine wartende Rückgabe meldet sich (Verlauf, Glocke) erst nach dem Senden.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
@@ -29,7 +32,7 @@ vi.mock("@supabase/supabase-js", async () => {
 });
 const { G } = globalThis.__k1MatAusRest || (globalThis.__k1MatAusRest = await import("../w4/_pglite-rest.js"));
 vi.mock("../../modules/notifications/repository.js", () => ({
-  notificationsRepository: { async sendeAlle(l) { return l; }, async sende(n) { return n; } },
+  notificationsRepository: { async sendeAlle(l) { return l; }, async sende(n) { (globalThis.__k1Glocke || (globalThis.__k1Glocke = [])).push(n); return n; } },
 }));
 
 const BERTA_U = "00000000-0000-4000-8000-00004b1e0201";
@@ -240,4 +243,78 @@ describe("K1-BAU-MAT3 · Papierkorb als Liste, Netz-Ausstand über die Tür, Mer
     const flag = fs.readFileSync(new URL("../../data/backendFlag.js", import.meta.url), "utf8");
     expect(flag, "der Leser, auf den sich das Runbook beruft").toMatch(/konfig\[domain\] === "an"/);
   });
+
+  // ---- Deploy zu 0bd6d5df3 -------------------------------------------------------
+  /** Die Tür antwortet, wie man es ihr sagt ; sonst der echte Server. */
+  const tuerAntwort = (B) => {
+    const echt = B.SB.supabase.rpc; let antwort = null;
+    B.SB.supabase.rpc = (name, args) => (antwort && name === "material_rueckgabe_einreichen" ? Promise.resolve(antwort) : echt(name, args));
+    return { setze: (a) => { antwort = a; }, zurueck: () => { B.SB.supabase.rpc = echt; } };
+  };
+  const NETZ = { data: null, error: { message: "TypeError: Failed to fetch", details: "", hint: "", code: "" }, status: 0 };
+  const verlaufSpur = () => G.protokoll.filter((p) => /verlauf|event/i.test(`${p.rpc || ""} ${p.key || ""} ${p.tabelle || ""}`));
+  async function offlineEinreichen(B, x = {}) {
+    await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(START()), KEY]);
+    await B.S.sGet(KEY, null);
+    return B.M.rueckgabeEinreichen({ artikelId: "art-fern", baustelle: BS, menge: 1, maId: "ma-berta", maName: "Berta Muster",
+      fotoId: "file:dep", fotoName: "rueck.jpg", zustand: "einsatzbereit", ...x });
+  }
+
+  it("Ⓜ2b eine endgültig abgelehnte wartende Rückgabe (22023) zählt nicht mehr « in Prüfung » und bleibt sichtbar abgelehnt", async () => {
+    lsMaps.delete(BERTA_U);
+    const B = await berta();
+    const tuer = tuerAntwort(B);
+    tuer.setze(NETZ);
+    const neu = await offlineEinreichen(B);
+    expect(neu.wartetAufNetz).toBe(true);
+    tuer.setze({ data: null, error: { code: "22023", message: "Rückgabemenge ist höher als die noch zugeordnete Menge" }, status: 400 });
+    const r = await B.T.ausstehendeSenden();
+    expect(r).toEqual({ gesendet: 0, offen: 0, abgelehnt: 1 });
+    expect(B.T.ausstehendeRueckgaben(), "zählt nicht mehr").toEqual([]);
+    const sicht = await B.M.uebersicht();
+    expect(sicht.rueckgaben.some((x) => x.id === neu.id && x.status === "pruefung"), "nicht « in Prüfung » am Telefon").toBe(false);
+    expect(B.T.abgelehnteAusstehende().map((x) => [x.id, x.code])).toEqual([[neu.id, "22023"]]);
+    tuer.zurueck();
+  }, 240000);
+
+  it("Ⓜ2c 401 und 503 sind nicht endgültig : die Rückgabe bleibt in der Liste und geht beim nächsten Mal", async () => {
+    lsMaps.delete(BERTA_U);
+    const B = await berta();
+    const tuer = tuerAntwort(B);
+    tuer.setze(NETZ);
+    const neu = await offlineEinreichen(B);
+    for (const a of [{ data: null, error: { code: "PGRST301", message: "JWT expired" }, status: 401 }, { data: null, error: { code: "", message: "Service Unavailable" }, status: 503 }]) {
+      tuer.setze(a);
+      const r = await B.T.ausstehendeSenden();
+      expect(r, JSON.stringify(a.status)).toEqual({ gesendet: 0, offen: 1, abgelehnt: 0 });
+      expect(B.T.ausstehendeRueckgaben().map((x) => x.id)).toEqual([neu.id]);
+    }
+    tuer.setze(null);
+    const ok = await B.T.ausstehendeSenden();
+    expect(ok).toEqual({ gesendet: 1, offen: 0, abgelehnt: 0 });
+    expect((await server()).rueckgaben.filter((x) => x.id === neu.id).length).toBe(1);
+    tuer.zurueck();
+  }, 240000);
+
+  it("ⓁⓂ4 eine wartende Rückgabe meldet sich (Glocke des Lagers, Verlauf) erst NACH dem Senden, genau einmal", async () => {
+    lsMaps.delete(BERTA_U);
+    const B = await berta();
+    const tuer = tuerAntwort(B);
+    tuer.setze(NETZ);
+    globalThis.__k1Glocke = [];
+    G.protokoll.length = 0;
+    const neu = await offlineEinreichen(B);
+    await ruhe();
+    const glocke = () => (globalThis.__k1Glocke || []).filter((n) => JSON.stringify(n).includes("Funkgerät"));
+    expect(glocke().length, "offline : keine Glocke").toBe(0);
+    expect(verlaufSpur().length, "offline : kein Verlauf").toBe(0);
+    tuer.setze(null);
+    const r = await B.T.ausstehendeSenden();
+    await ruhe();
+    expect(r.gesendet).toBe(1);
+    expect(glocke().length, "nach dem Senden : genau eine Glocke").toBe(1);
+    expect(verlaufSpur().length, "nach dem Senden : der Verlauf").toBeGreaterThan(0);
+    expect((await server()).rueckgaben.some((x) => x.id === neu.id)).toBe(true);
+    tuer.zurueck();
+  }, 240000);
 });

@@ -29,7 +29,7 @@
 //  vrac) et `rueckgabeEntscheiden` (la seule porte qui décharge un homme du
 //  matériel qu'il porte).
 // ============================================================
-import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite
+import { sGet, sSet as sSetRoh, DEMO, seriellesRepository, istTeamModus, ausstandEintrag } from "../../lib/storage.js"; import { rueckgabeTuerSenden, mitGesendeten, gesendetAufraeumen, nichtGesendetIds, ohneUngesendete, ausstehendMerken, ausstehendMeldungSetzen, rueckgabeNachSendenSetzen } from "./rueckgabeTuer.js"; rueckgabeNachSendenSetzen(async (m) => { if (m && m.verlauf) await logEreignis(m.verlauf); if (m && m.notiz) materialMelden(materialRueckgabePruefungNotif(m.notiz)); });   // K1-MATERIAL-FIX 31.10 (Teil A) : la Rückgabe du MA par sa porte étroite ; Deploy L4 : une Rückgabe en attente de réseau ne s'annonce qu'une fois envoyée
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
@@ -1843,13 +1843,13 @@ const kv = {
     // demande n'en avait aucune. Six mois plus tard, on lisait la réponse sans
     // jamais trouver la question. (Voir l'en-tête l.24 : `audit` sert le
     // module, `logEreignis` sert la maison — les deux, pas l'un OU l'autre.)
-    await logEreignis({ domaene: "material", aktion: "rueckgabe_eingereicht",
+    const meldeVerlauf = { domaene: "material", aktion: "rueckgabe_eingereicht",
       akteur: neu.maName, ref: neu.id,
       vorher: "bei Mitarbeiter", nachher: "Rückgabe in Prüfung",
       grund: neu.notiz || null, dateien: neu.fotoId ? [neu.fotoId] : null,
       details: { artikel: artikel.name, artikelId, menge: m, einheitNr: unit,
-        baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } });
-    materialMelden(materialRueckgabePruefungNotif({ artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName })); if (wartet) return { ...neu, wartetAufNetz: true }; if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
+        baustelle: neu.baustelle, zustand: neu.zustand, maId: neu.maId } }; if (!wartet) await logEreignis(meldeVerlauf);
+    const meldeNotiz = { artikel: artikel.name, menge: m, baustelle: neu.baustelle, maName: neu.maName }; if (wartet) ausstehendMeldungSetzen(neu.id, { verlauf: meldeVerlauf, notiz: meldeNotiz }); else materialMelden(materialRueckgabePruefungNotif(meldeNotiz)); if (wartet) return { ...neu, wartetAufNetz: true }; if (!(tuer && tuer.gesendet) && nichtGesendetIds(ausstandEintrag(MATERIAL_KEY)).has(neu.id)) return { ...neu, nichtGesendet: true };   // K1-MATERIAL-FIX-2 : restée sur l'appareil — l'écran ne dit pas « eingereicht »
     return neu;
   },
 
