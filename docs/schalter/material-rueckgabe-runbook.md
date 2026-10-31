@@ -30,6 +30,22 @@
 **Nur mit `"an"`:**
 - Beim Öffnen holt das Gerät die **geparkten** Rückgaben über die Tür nach: aus der Warteschlange (`teil_verweigert`/`verweigert`) und aus dem Papierkorb („automatisch beiseitegelegt“, auch frühere Einträge derselben Liste). Die Tür ist idempotent je `id`. Hat der MA die Menge inzwischen selbst neu eingereicht, bleibt die alte geparkte liegen und wird als „überholt“ gezählt. Der geparkte Stand selbst wird nicht angefasst.
 
+## 2a. « Draußen » und Grenzen: Server und Client (Migration `20261031151400`)
+- **Draußen an einer Position** (Artikel × Baustelle), am Server gerechnet wie `artikelStand` (`src/modules/material/logic.js`, Schleife über `bewegungen`):
+  - `verbrauch` und `defekt_erledigt` zählen nicht;
+  - `rueckgabe`, `verlust` und `schaden` ziehen ab;
+  - **jeder andere Typ zählt dazu**, so wie im Client;
+  - Mengen liest der Server wie `mengeZahl` (Zahl oder Text, Tausenderpunkt, Komma).
+- **Saldo eines MA** wie `meinMaterial`: `ausgabe` an ihn (Name oder `empfaengerId`) zählt dazu, `rueckgabe` durch ihn zieht ab.
+- **Bewusst NICHT am Server:** die Abzüge aus dem Verbrauchs-Tiroir (`verbrauchSaldo`), die Verteilung auf Träger (`traegerAnteile`, `traegerBestand`) und das Register der QR-Einheiten. Diese Teile senken die Menge im Client nur. Der Server bleibt damit eine **Obergrenze**: Er sperrt nie, was der Client erlaubt, und lässt nichts darüber hinaus durch.
+- **Einreichen** (Tür): Menge ≤ min(Saldo, draußen) − eigene Rückgaben „pruefung“ (22023).
+- **Freigabe** (Trigger `trg_16_material_freigabe_grenze`): Die Summe je Position darf nicht über dem liegen, was vorher draußen war (23514).
+  - Der Trigger steigt sofort aus, wenn `rueckgaben` gleich bleibt.
+  - Bei UPDATE liest er `OLD`.
+  - Gerechnet wird linear.
+- **Wartende Rückgaben (M2):** Endgültig ist eine Absage nur bei 22023, 42501 oder 23514. Die Rückgabe bleibt dann als „nicht gesendet / abgelehnt“ auf dem Gerät und zählt nicht mehr „in Prüfung“. 401, 5xx und Zeitüberschreitung bleiben in der Liste und gehen erneut. Verlauf und Glocke des Lagers gehen erst nach dem Senden.
+- **Einspielreihenfolge:** `20261031151000` → `151100` → `151200` → `151300` → `151400`, dann der Client, Schalter AUS.
+
 ## 3. Umlegen und Rückweg (nur Deploy-Agent, je Ref, Staging vor Prod)
 
 Umlegen:

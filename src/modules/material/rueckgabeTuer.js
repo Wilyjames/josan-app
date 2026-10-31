@@ -54,7 +54,16 @@ function lsSchreiben(l, basis = GESENDET_BASIS) {
 }
 
 /** M2 — die Rückgaben, die auf das Netz warten (dieses Konto). */
-export function ausstehendeRueckgaben() { return lsLesen(AUSSTAND_BASIS).filter((x) => x && x.rueckgabe && x.rueckgabe.id).map((x) => ({ ...x.rueckgabe, status: "pruefung" })); }
+// Deploy zu 0bd6d5df3 (M2) : eine vom Server ENDGÜLTIG abgelehnte zählt nicht mehr « in Prüfung » (sie sperrte sonst den Knopf und die Menge).
+export function ausstehendeRueckgaben() { return lsLesen(AUSSTAND_BASIS).filter((x) => x && x.rueckgabe && x.rueckgabe.id && !x.abgelehnt).map((x) => ({ ...x.rueckgabe, status: "pruefung" })); }
+/** Die endgültig abgelehnten (22023/42501/23514) — bleiben auf dem Gerät (nichts wird gelöscht), mit Grund, für die Anzeige. */
+export function abgelehnteAusstehende() { return lsLesen(AUSSTAND_BASIS).filter((x) => x && x.rueckgabe && x.rueckgabe.id && x.abgelehnt).map((x) => ({ ...x.rueckgabe, status: "nicht gesendet / abgelehnt", grund: x.abgelehnt, code: x.code || null })); }
+/** Nur diese Antworten des Servers sind endgültig ; 401, 5xx, Zeitüberschreitung und alles andere bleibt in der Liste und geht beim nächsten Mal erneut. */
+export const ENDGUELTIG = Object.freeze(["22023", "42501", "23514"]);
+/** L4 : die Meldungen (Verlauf, Glocke des Lagers) einer wartenden Rückgabe gehen erst NACH dem Senden — der Aufrufer legt sie hier ab. */
+let nachSenden = null;
+export function rueckgabeNachSendenSetzen(fn) { nachSenden = typeof fn === "function" ? fn : null; }
+export function ausstehendMeldungSetzen(id, meldung) { const l = lsLesen(AUSSTAND_BASIS); const i = l.findIndex((y) => y && y.rueckgabe && y.rueckgabe.id === id); if (i < 0) return false; l[i] = { ...l[i], meldung }; return lsSchreiben(l, AUSSTAND_BASIS); }
 /** M2 — legt EINE Rückgabe (und ihre Journal-Zeile) in die eigene Ausstandsliste. Rend false, wenn das Gerät sie nicht nahm. */
 export function ausstehendMerken(rueckgabe, audit = null) {
   if (!rueckgabe || !rueckgabe.id) return false;
@@ -72,11 +81,17 @@ export function ausstehendeSenden({ senden = (a) => rueckgabeTuerSenden(a) } = {
   senden_laeuft = (async () => {
     const aus = { gesendet: 0, offen: 0, abgelehnt: 0 };
     for (const x of lsLesen(AUSSTAND_BASIS)) {
-      if (!x || !x.rueckgabe || !x.rueckgabe.id || x.abgelehnt) { if (x && x.abgelehnt) aus.abgelehnt++; continue; }
+      if (!x || !x.rueckgabe || !x.rueckgabe.id || x.abgelehnt) { if (x && x.abgelehnt) aus.abgelehnt++; continue; }   // eine endgültig abgelehnte geht nicht von selbst erneut
       let r;
       try { r = await senden({ rueckgabe: x.rueckgabe, audit: x.audit || null }); }
-      catch (e) { const l = lsLesen(AUSSTAND_BASIS).map((y) => (y && y.rueckgabe && y.rueckgabe.id === x.rueckgabe.id ? { ...y, abgelehnt: String((e && e.message) || e) } : y)); lsSchreiben(l, AUSSTAND_BASIS); aus.abgelehnt++; continue; }
-      if (r && r.gesendet) { lsSchreiben(lsLesen(AUSSTAND_BASIS).filter((y) => !(y && y.rueckgabe && y.rueckgabe.id === x.rueckgabe.id)), AUSSTAND_BASIS); aus.gesendet++; }
+      catch (e) {
+        if (!ENDGUELTIG.includes(String(e && e.code))) break;   // M2 : 401/5xx/Zeit — bleibt, geht beim nächsten Online-Gang erneut
+        const l = lsLesen(AUSSTAND_BASIS).map((y) => (y && y.rueckgabe && y.rueckgabe.id === x.rueckgabe.id ? { ...y, abgelehnt: String((e && e.message) || e), code: String(e.code) } : y)); lsSchreiben(l, AUSSTAND_BASIS); aus.abgelehnt++; continue;
+      }
+      if (r && r.gesendet) {
+        lsSchreiben(lsLesen(AUSSTAND_BASIS).filter((y) => !(y && y.rueckgabe && y.rueckgabe.id === x.rueckgabe.id)), AUSSTAND_BASIS); aus.gesendet++;
+        if (x.meldung && nachSenden) { try { await nachSenden(x.meldung, x.rueckgabe); } catch { /* die Meldung fehlt, die Rückgabe ist am Server */ } }   // L4
+      }
       else break;   // Netz weg oder Tür fehlt : beim nächsten Online-Gang
     }
     aus.offen = lsLesen(AUSSTAND_BASIS).filter((x) => x && x.rueckgabe && !x.abgelehnt).length;
