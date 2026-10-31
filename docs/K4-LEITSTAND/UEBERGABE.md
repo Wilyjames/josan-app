@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **13:06Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **13:07Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -12,6 +12,9 @@ Stand: **13:06Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird et
 
 ## LEHRE Prüfer-Rennen
 K1-Prüfer prüfen auf Anweisung des Koordinators bewusst doppelt; K4-Prüfer treten bei Kollision zurück und laufen leer (P62 zweimal in 5 min, Abstand 4 s bzw. 15 s). **Wer einen Prüfer startet, postet das „Ich nehme“ auf #36 selbst VOR dem Start** und gibt der Sitzung den gesicherten Anspruch mit.
+
+## LEHRE Nachrichten-Verzug
+`send_message` an eine laufende Sitzung kann sehr spät ankommen (heute 52 min: 12:12Z abgeschickt, 13:05Z angekommen). **Eilige Berichtigungen deshalb zusätzlich auf #43 posten**, nicht nur per Nachricht.
 
 ## Regel seit 11:19Z (Inhaber)
 Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (Push oder STATUS-Post). Fällt der Leitstand K4 aus, gehen ihre Meldungen und Hand-Rufe an **Koordinator K1**.

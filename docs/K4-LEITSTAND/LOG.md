@@ -438,3 +438,4 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 12:54Z F88 ZU @ 63a0b7e4a, F91 ZU @ 265a3850e. F90+92 Fix faa4c2e47 nicht montiert (Konflikt storage.js, U1/U2/Koordinator). Zug 48cba8f30. Monitor bzv28tu26.
 - 12:57:40Z P64 idle seit 12:40 ohne Urteil → archiviert (F91 ZU). AGENTEN-BERICHT #43. Nur FEHLER-1r läuft.
 - 13:06Z FEHLER-1r Übergabe #43 6543718264 (93 ok; offen 89, 90, 92, 93; drei unbewachte Fäden) → archiviert. FEHLER-1s gestartet session_01UVC4Sr8PVZyGGVX1ezpMbQ (Prompt prompts/fehler1s-prompt.txt).
+- 13:07Z FEHLER-1r Schlussmeldung (Schlusszeile #43 6543727307, Register a373a2ac3, 93 ok, Hand-Lücken null). LEHRE: send_message an eine laufende Sitzung kam 52 min verspätet an (12:12 → 13:05). Eilige Berichtigungen zusätzlich auf #43 posten.
