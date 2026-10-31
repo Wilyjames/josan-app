@@ -145,6 +145,8 @@ export const MA_START_CSS = `
 .maapp .mcard .anw{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);
  padding:0 var(--sp-4);border-radius:var(--r-voll);border:1px solid var(--linie);background:var(--flaeche);
  color:var(--tx-body);font-weight:var(--fw-text)}
+/* « Kann nicht » : vorher fest Creme im Stil-Attribut, auch im dunklen Modus ; jetzt der Bernstein-Status beider Modi */
+.maapp .btn-problem.ma-kann-nicht{background:var(--st-warn-fl);border-color:color-mix(in srgb,var(--st-warn) 32%,transparent);color:var(--st-warn)}
 .maapp .mcard .anw.on{background:var(--akzent-weich);border-color:color-mix(in srgb,var(--akzent) 60%,transparent);
  color:var(--akzent-tx);font-weight:var(--fw-stark)}
 
