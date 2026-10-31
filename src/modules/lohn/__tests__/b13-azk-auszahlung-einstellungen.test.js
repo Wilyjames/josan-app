@@ -184,6 +184,24 @@ describe("B-13 ③ die Kette : bezahlbar ist nur, was nicht schon Einsatzlohn wa
     expect(kette(sd, E, NOV, kor).azk.auszahlung.abbauStunden).toBe(0);
     expect(azkAuszahlungJeMa({ monat: NOV, sd, einsaetze: E, azkKorrekturen: kor }).size).toBe(0);
   });
+  it("verbraucht wird genau, was bezahlt ist : +10 Korrektur, 40 h Aufbau, dann 8 h + 8 h Abbau → 8 h, dann 2 h", () => {
+    const sd = sdMit(EIN);
+    // n Werktage zu 8 h ab einem Montag (Mo–Fr, dann Mo–… der Folgewoche)
+    const tage = (montag, n) => Array.from({ length: n }, (_, i) => {
+      const off = i < 5 ? i : i + 2; const mo = new Date(montag + "T00:00:00.000Z"); mo.setUTCDate(mo.getUTCDate() + (off >= 7 ? 7 : 0));
+      const d = new Date(mo); d.setUTCDate(d.getUTCDate() + (off % 7));
+      return { ...woche("Lili", montag)[0], id: `Lili-${montag}-t${i}`, monday: mo.toISOString(), tag: off % 7, date: d };
+    });
+    const E = [...NOV120, ...tage("2026-12-07", 9), ...tage("2027-01-04", 9)];
+    const kor = [{ id: "k1", maId: "m1", monat: NOV, stunden: 10, grund: "Übertrag", akteur: "Lohn" }];
+    const dez = kette(sd, E, DEZ, kor), jan = kette(sd, E, "2027-01", kor);
+    expect(dez.azk.vormonat, "+10 Korrektur + 40 Aufbau").toBe(50);
+    expect(dez.azk.abbau).toBe(8);
+    expect(dez.azk.auszahlung.abbauStunden, "8 h aus 10 h Korrektur-Guthaben").toBe(8);
+    expect(jan.azk.abbau).toBe(8);
+    expect(jan.azk.auszahlung.abbauStunden, "nur der Rest : 2 h — das Aufbau-Guthaben bleibt unbezahlt").toBe(2);
+    expect(azkAuszahlungJeMa({ monat: "2027-01", sd, einsaetze: E, azkKorrekturen: kor }).get("lili")).toEqual({ abbauStunden: 2, abbauEuro: 30, betrag: 30 });
+  });
   it("das Guthaben aus dem Journal : Aufbau erhöht es nie, eine Korrektur einmal", () => {
     const sd = sdMit(EIN); const E = [...NOV120, ...DEZ40];
     const j = azkJournalFuer({ name: "Lili", sd, einsaetze: E, maId: "m1", bisMonat: DEZ });
