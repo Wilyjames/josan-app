@@ -113,6 +113,7 @@ begin
     return null;   -- die Tür schreibt : sie bucht ihre Zeilen selbst
   end if;
   if new.key like 'demo:%' then return null; end if;
+  if to_regprocedure('public.schreib_zeile_an(text)') is null then return null; end if;   -- KERN-Schalter fehlt (Rückbau) : wie AUS, nie eine Schreibung blockieren
   v_dom := public.kv_zeilen_domaene(new.key);
   if v_dom.domaene is null or v_dom.tuer is not null or not public.schreib_zeile_an(v_dom.domaene) then
     return null;   -- nicht angemeldet, eigene Tür, oder Schalter AUS : nichts (AUS = heute)
