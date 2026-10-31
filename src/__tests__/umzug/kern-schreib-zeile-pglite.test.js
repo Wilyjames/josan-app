@@ -730,4 +730,35 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
       await q("drop function if exists public.u1_bank_umschreiben()");
     }
   });
+
+  it("(k2) Deploy K2 : Lesung in DERSELBEN Millisekunde vor bzw. nach der eigenen Buchung — vor = nie Basis, nach = Basis (Sequenz statt ms)", async () => {
+    await frisch(KARTE_EIN);
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "k2-x", t: "alt" }])]);
+    const [A, B] = [await geraet(0, KARTE_EIN), await geraet(1, KARTE_EIN)];
+    const jetzt = Date.now();
+    const uhr = vi.spyOn(Date, "now").mockReturnValue(jetzt);   // alles in derselben Millisekunde
+    let r;
+    try {
+      r = await imGeraet(A, async () => {
+        const alt = await A.S.sGet(KEY, []);
+        getVeraltet = 40;
+        const vorLesung = A.S.sGet(KEY, []);                       // startet VOR der Buchung, antwortet mit dem Stand davor
+        await schlafen(5);
+        await A.S.sSet(KEY, [...alt, { id: "k2-1" }]);             // die eigene Buchung (Tür)
+        const vor = await vorLesung;
+        await imGeraet(B, async () => { const b = await B.S.sGet(KEY, []); await B.S.sSet(KEY, b.map((e) => (e.id === "k2-x" ? { ...e, t: "B" } : e))); });   // fremd, danach
+        const nach = await A.S.sGet(KEY, []);                       // startet NACH der Buchung (gleiche ms)
+        const aus = [];
+        try { await A.S.sSet(KEY, nach.map((e) => (e.id === "k2-x" ? { ...e, t: "A sah B" } : e))); aus.push("ok"); } catch (e) { aus.push("fehler " + e.message); }
+        aus.push(vor.some((e) => e.id === "k2-1") ? "vor-Lesung kennt k2-1 ?!" : "vor-Lesung zeigt den Stand davor");
+        return aus;
+      });
+    } finally { uhr.mockRestore(); }
+    const wert = await serverWert();
+    console.log("[U1-KERN] (k2) " + JSON.stringify({ r, wert: wert.map((e) => e.id) }));
+    expect(r[0], "Lesung nach der Buchung (gleiche ms) ist Basis : keine falsche Kollision").toBe("ok");
+    expect(r[1], "die Lesung VOR der Buchung zeigt den Stand davor (Probe greift)").toBe("vor-Lesung zeigt den Stand davor");
+    expect(wert.map((e) => e.id).sort(), "nichts verloren").toEqual(["k2-1", "k2-x"]);
+    expect(wert.find((e) => e.id === "k2-x").t).toBe("A sah B");
+  });
 });
