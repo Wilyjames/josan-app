@@ -11,8 +11,10 @@
 --   R-F1 fuhrpark   Kennzeichen eindeutig (fuhrpark/logic.js fahrzeugFehler :
 --                   upper(trim), ausser sich selbst).
 --   R-F2 fuhrpark   ein Kind (ereignisse, kfzKosten, versicherungen, dokumente,
---                   protokolle) mit fahrzeugId nennt ein Fahrzeug, das es gibt
---                   (Fahrzeug löschen nimmt die Kinder mit, repository.js:921).
+--                   protokolle ; fahrzeugAnfragen nur mit status « offen ») mit
+--                   fahrzeugId nennt ein Fahrzeug, das es gibt (Fahrzeug löschen
+--                   nimmt die Kinder mit und schliesst offene Anfragen,
+--                   repository.js:921 ; erledigte Alt-Anfragen blockieren nichts).
 --   R-V1 verwaltung Name des Dokumenttyps eindeutig (verwaltung/logic.js
 --                   dokumentTypFehler : lower(trim) in dokumentTypen).
 --   R-V2 verwaltung ein lebendes Dokument (ohne deletedAt) hat einen AKTIVEN Typ
@@ -21,8 +23,12 @@
 --                   (dokumentTypEndgueltigLoeschen : erst ohne Dokument).
 --  Geprüft wird NUR, was die Schreibung NEU verletzt (Zustand vorher gegen
 --  nachher) : Altlasten (Prod : 3 Dokumente ohne Typ) blockieren nichts.
---  Nur bei Schalter schreib_zeile.<d> = "ein" (KERN, schreib_zeile_an) — AUS :
---  der Auslöser tut nichts, Verhalten unverändert. Alle Schreibungen auf den
+--  Nur bei Schalter schreib_zeile.<d> = "ein" (KERN, schreib_zeile_an) — AUS,
+--  oder KERN-Migration noch nicht eingespielt (schreib_zeile_an fehlt) : der
+--  Auslöser tut nichts, Verhalten unverändert. Alter Zustand bei INSERT : der
+--  vorhandene Wert des Schlüssels (insert … on conflict do update, der
+--  Upsert-Rückfall des Clients, feuert BEFORE INSERT vor der Konflikterkennung),
+--  sonst leer. Alle Schreibungen auf den
 --  Schlüssel (Tür und ganzer Wert) halten die Sperre der Zeile app_state : die
 --  Prüfung sieht immer den letzten Stand, zwei gleichzeitige Gesten können die
 --  Regel nicht gemeinsam brechen. Verletzt : Fehler 23505 (eindeutig) bzw.
@@ -73,12 +79,14 @@ begin
     -- R-F2 : keine NEUEN Kinder ohne Fahrzeug
     with fz_n as (select e ->> 'id' id from jsonb_array_elements(public.als_array(p_neu -> 'fahrzeuge')) e),
          fz_a as (select e ->> 'id' id from jsonb_array_elements(public.als_array(p_alt -> 'fahrzeuge')) e),
-         t(teil) as (values ('ereignisse'), ('kfzKosten'), ('versicherungen'), ('dokumente'), ('protokolle')),
+         t(teil) as (values ('ereignisse'), ('kfzKosten'), ('versicherungen'), ('dokumente'), ('protokolle'), ('fahrzeugAnfragen')),
          wn as (select t.teil, e ->> 'id' id from t, jsonb_array_elements(public.als_array(p_neu -> t.teil)) e
                  where jsonb_typeof(e) = 'object' and coalesce(e ->> 'fahrzeugId', '') <> ''
+                   and (t.teil <> 'fahrzeugAnfragen' or coalesce(e ->> 'status', '') = 'offen')
                    and not exists (select 1 from fz_n where fz_n.id = e ->> 'fahrzeugId')),
          wa as (select t.teil, e ->> 'id' id from t, jsonb_array_elements(public.als_array(p_alt -> t.teil)) e
                  where jsonb_typeof(e) = 'object' and coalesce(e ->> 'fahrzeugId', '') <> ''
+                   and (t.teil <> 'fahrzeugAnfragen' or coalesce(e ->> 'status', '') = 'offen')
                    and not exists (select 1 from fz_a where fz_a.id = e ->> 'fahrzeugId'))
     select wn.teil into v_treffer from wn
      where not exists (select 1 from wa where wa.teil = wn.teil and wa.id is not distinct from wn.id) limit 1;
@@ -88,14 +96,14 @@ begin
 
   if p_key = 'state:verwaltung' then
     -- R-V1 : Typname eindeutig
-    with n as (select lower(btrim(e ->> 'name')) nm, count(*) c
+    with n as (select lower(btrim(e ->> 'name')) nm, count(*) c, min(btrim(e ->> 'name')) roh
                  from jsonb_array_elements(public.als_array(p_neu -> 'dokumentTypen')) e
                 where jsonb_typeof(e) = 'object' and btrim(coalesce(e ->> 'name', '')) <> '' group by 1),
          a as (select lower(btrim(e ->> 'name')) nm, count(*) c
                  from jsonb_array_elements(public.als_array(p_alt -> 'dokumentTypen')) e
                 where jsonb_typeof(e) = 'object' and btrim(coalesce(e ->> 'name', '')) <> '' group by 1)
-    select n.nm into v_treffer from n left join a on a.nm = n.nm where n.c > greatest(1, coalesce(a.c, 0)) limit 1;
-    if v_treffer is not null then return 'R-V1 : Dokumenttyp-Name bereits vergeben'; end if;
+    select n.roh into v_treffer from n left join a on a.nm = n.nm where n.c > greatest(1, coalesce(a.c, 0)) limit 1;
+    if v_treffer is not null then return 'R-V1 : Dokumenttyp-Name bereits vergeben (' || v_treffer || ')'; end if;
     -- R-V2 / R-V3 : neue Dokumente ohne (aktiven) Typ
     for k in select x from unnest(array['R-V2', 'R-V3']) x loop
       with tn as (select e ->> 'id' id from jsonb_array_elements(public.als_array(p_neu -> 'dokumentTypen')
@@ -131,12 +139,25 @@ set search_path = public, pg_temp
 as $$
 declare
   v_d   text := case new.key when 'state:fuhrpark' then 'fuhrpark' when 'state:verwaltung' then 'verwaltung' end;
+  v_an  boolean;
+  v_alt text;
   v_r   text;
 begin
-  if v_d is null or not public.schreib_zeile_an(v_d) then return new; end if;
-  if tg_op = 'UPDATE' and new.value is not distinct from old.value then return new; end if;
+  if v_d is null then return new; end if;
+  -- Deploy-Reihenfolge : ohne KERN (schreib_zeile_an fehlt) wie AUS
+  if to_regprocedure('public.schreib_zeile_an(text)') is null then return new; end if;
+  execute 'select public.schreib_zeile_an($1)' into v_an using v_d;
+  if not coalesce(v_an, false) then return new; end if;
+  if tg_op = 'UPDATE' then
+    if new.value is not distinct from old.value then return new; end if;
+    v_alt := old.value;
+  else
+    -- insert … on conflict do update feuert BEFORE INSERT vor der Konflikterkennung :
+    -- der vorhandene Wert ist der alte Zustand (sonst wäre jede Altlast « neu »)
+    select a.value into v_alt from public.app_state a where a.key = new.key;
+  end if;
   begin
-    v_r := public.d5_regeln_pruefen(new.key, case when tg_op = 'UPDATE' then old.value::jsonb end, new.value::jsonb);
+    v_r := public.d5_regeln_pruefen(new.key, v_alt::jsonb, new.value::jsonb);
   exception when invalid_text_representation then
     return new;   -- kein JSON : nicht unsere Frage (die Wachen von heute urteilen)
   end;

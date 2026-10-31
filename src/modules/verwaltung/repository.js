@@ -24,7 +24,7 @@ import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "
 import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
-import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
+import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js"; import { befaehigungsFelder } from "../../lib/befaehigungen.js";
@@ -722,7 +722,7 @@ const kv = {
     const korb = Array.isArray(S.dokumentTypenPapierkorb) ? S.dokumentTypenPapierkorb : [];
     const alt = korb.find((x) => x && x.id === id) || null;
     if (!alt) throw new Error("Dokumenttyp nicht im Papierkorb");
-    if (S.dokumentTypen.some((t) => t.id === id)) throw new Error("Dokumenttyp ist bereits wiederhergestellt");
+    if (S.dokumentTypen.some((t) => t.id === id)) throw new Error("Dokumenttyp ist bereits wiederhergestellt");   if (d5SchreibZeile("verwaltung") && S.dokumentTypen.some((t) => t && clean(t.name).toLowerCase() === clean(alt.name).toLowerCase())) throw new Error(`Ein aktiver Dokumenttyp heißt schon „${clean(alt.name)}“ — erst umbenennen, dann wiederherstellen`);   // K1-UMZUG-D5 (Regel R-V1 des Servers) : même ligne
     const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, ...rein } = alt;
     void geloescht; void geloeschtVon; void geloeschtGrund;
     const neu = { ...rein, wiederhergestelltVon: akteur || null,
@@ -1051,7 +1051,7 @@ const kv = {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = S.maDokumente.find((d) => d.id === id) || null;
     if (!alt) throw new Error("Dokument nicht gefunden");
-    if (!alt.deletedAt) throw new Error("Dokument ist nicht entfernt — nichts wiederherzustellen");
+    if (!alt.deletedAt) throw new Error("Dokument ist nicht entfernt — nichts wiederherzustellen");   if (d5SchreibZeile("verwaltung") && !S.dokumentTypen.some((t) => t && t.id === alt.typId)) throw new Error("Der Dokumenttyp dieses Dokuments ist nicht aktiv — erst den Dokumenttyp wiederherstellen, dann das Dokument");   // K1-UMZUG-D5 (Regel R-V2 des Servers bei schreib_zeile.verwaltung = ein) : même ligne
     await monatsWache(alt.deletedAt);
     const neu = { ...alt, deletedAt: null,
       wiederhergestelltVon: akteur || null,

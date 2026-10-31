@@ -1,6 +1,6 @@
 -- =============================================================================
 -- K1-UMZUG-D5 (vormals U5, 31.10.2026) — DIE SECHS DOMÄNEN VON D5 MELDEN SICH
--- BEIM KERN AN (K1-UMZUG-U1, 20261031160000 : kv_zeilen_domaenen,
+-- BEIM KERN AN (K1-UMZUG-U1, KERN-Migration (u1_kern_schreib_zeile) : kv_zeilen_domaenen,
 -- kv_zeilen_setzen, Schalter read_from["schreib_zeile.<d>"] = "ein").
 -- =============================================================================
 --   domaene       Schlüssel              Spiegel-Tabelle(n) (folgen über trg_95)

@@ -4,7 +4,7 @@
 -- state:fuhrpark, state:dispoprofiles. DOMÄNENSPEZIFISCHES SQL für die
 -- gemeinsame Schreib-Tür je Zeile (KERN von K1-UMZUG-U1, KV-PLAN „Étape 6“).
 -- =============================================================================
--- STAND. Die Tür ist die des KERN (K1-UMZUG-U1, 20261031160000,
+-- STAND. Die Tür ist die des KERN (K1-UMZUG-U1, KERN-Migration (u1_kern_schreib_zeile),
 -- kv_zeilen_setzen) ; keine eigene generische Tür. Diese Migration liefert NUR,
 -- was je Domäne zu wissen ist : die Teile (Quelle der Anmeldung
 -- 20261031500100) und die Parität je Zeile gegen die Spiegel-Tabellen.

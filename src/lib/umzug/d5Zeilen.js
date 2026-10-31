@@ -101,6 +101,17 @@ const alsTeilGelesen = (key) => {
   catch { return false; }
 };
 
+/** Eine Server-Regel von D5 (trg_41_d5_regeln, « D5-Regel R-.. : … ») kommt
+ *  aus der Tür des KERN als « kv_zeilen_setzen : D5-Regel … » : die Meldung
+ *  ohne das Präfix der Tür, die Regel benannt (`d5Regel`), Code und Ursache
+ *  bleiben. Jeder andere Fehler unverändert. */
+export function d5RegelFehler(e) {
+  const m = String((e && e.message) || "");
+  const t = /D5-Regel (R-[A-Z]\d+) : (.*)$/s.exec(m);
+  if (!t) return e;
+  return Object.assign(new Error(t[2]), { d5Regel: t[1], code: e.code, cause: e.cause || e });
+}
+
 /** Meldet die sechs Domänen beim KERN an (idempotent : zeilenTuerSetzen ersetzt je Domäne). */
 export function d5Anmelden() {
   for (const s of D5_SPEC) {
@@ -109,7 +120,7 @@ export function d5Anmelden() {
       domaene: s.domaene,
       passt: (key) => !String(key || "").startsWith("demo:") && s.re.test(String(key || "")) && !alsTeilGelesen(key),
       an: () => !DEMO && istTeamModus() && d5SchreibZeile(s.domaene),
-      schreiben: (key, wert, basis) => zeileSchreiben(key, wert, basis, spec),
+      schreiben: (key, wert, basis) => zeileSchreiben(key, wert, basis, spec).catch((e) => { throw d5RegelFehler(e); }),
     });
   }
 }

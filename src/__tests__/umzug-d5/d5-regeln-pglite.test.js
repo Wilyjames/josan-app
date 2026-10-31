@@ -11,7 +11,7 @@
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
-import { buehne, abbau, zeile, bSchreibt, nachweis } from "./_buehne.js";
+import { buehne, abbau, zeile, bSchreibt, nachweis, admin, als, B } from "./_buehne.js";
 import { WERTE } from "./_werte.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
@@ -31,7 +31,9 @@ async function zweiGeraete(key, d, b, a, an = true) {
   const e = await S.sSet(key, a(kopie(r))).then(() => null, (f) => f);
   return { e, rb, w: (await zeile(key)).wert };
 }
-const regel = (e, name) => !!e && new RegExp("D5-Regel " + name).test(nachweis(e));
+// Über die Tür : Fehler mit `d5Regel` und Meldung OHNE Präfix der Tür (d5Zeilen.js d5RegelFehler).
+const regel = (e, name) => !!e && (e.d5Regel === name || new RegExp("D5-Regel " + name).test(nachweis(e)))
+  && !/^kv_zeilen_setzen/.test(nachweis(e));
 
 describe("D5 · (c) Server-Regeln — Schalter EIN", () => {
   it("R-F1 Kennzeichen eindeutig : B legt « B-DF 9 » an, A gleichzeitig « b-df 9 » → genau eines", async () => {
@@ -55,6 +57,8 @@ describe("D5 · (c) Server-Regeln — Schalter EIN", () => {
       (v) => ({ ...v, dokumentTypen: [...v.dokumentTypen, { id: "t-3", name: "Neu", kategorie: "sonstiges" }] }),
       (v) => ({ ...v, dokumentTypen: [...v.dokumentTypen, { id: "t-4", name: " neu", kategorie: "sonstiges" }] }));
     expect(regel(e, "R-V1"), nachweis(e)).toBe(true);
+    expect(e.d5Regel, "über die Tür benannt").toBe("R-V1");
+    expect(nachweis(e), "die Meldung nennt den Typnamen").toMatch(/Dokumenttyp-Name bereits vergeben \((Neu|neu)\)/);
     expect(w.dokumentTypen.map((t) => t.id)).toEqual(["t-1", "t-2", "t-3"]);
   });
 
@@ -83,6 +87,82 @@ describe("D5 · (c) Server-Regeln — Schalter EIN", () => {
     const r = await S.sGet(VW, null, { frisch: true });
     const e = await S.sSet(VW, { ...r, maDokumente: r.maDokumente.map((d) => (d.id === "d-1" ? { ...d, ablaufAm: "2031-01-01" } : d)) }).then(() => null, (f) => f);
     expect(nachweis(e)).toBeNull();
+  });
+});
+
+describe("D5 · R-F2 Fahrzeug-Anfragen", () => {
+  it("neue OFFENE Anfrage für f-2 gleichzeitig mit dem Löschen von f-2 → Regel hält", async () => {
+    const { e, w } = await zweiGeraete(FP, "fuhrpark",
+      (v) => ({ ...v, fahrzeuge: v.fahrzeuge.filter((f) => f.id !== "f-2"), versicherungen: v.versicherungen.filter((x) => x.fahrzeugId !== "f-2") }),
+      (v) => ({ ...v, fahrzeugAnfragen: [...v.fahrzeugAnfragen, { id: "an-1", fahrzeugId: "f-2", status: "offen" }] }));
+    expect(regel(e, "R-F2"), nachweis(e)).toBe(true);
+    expect(w.fahrzeugAnfragen).toEqual([]);
+  });
+  it("eine ERLEDIGTE Alt-Anfrage auf f-2 blockiert das Löschen von f-2 nicht", async () => {
+    const alt = kopie(WERTE[FP]); alt.fahrzeugAnfragen = [{ id: "an-alt", fahrzeugId: "f-2", status: "erledigt" }];
+    await start(FP, "fuhrpark", true, alt);
+    const rb = await bSchreibt(FP, { ...alt, fahrzeuge: alt.fahrzeuge.filter((f) => f.id !== "f-2"), versicherungen: alt.versicherungen.filter((x) => x.fahrzeugId !== "f-2") });
+    expect(rb).toHaveLength(1);
+  });
+});
+
+describe("D5 · Auslöser : Upsert, echtes INSERT, KERN fehlt", () => {
+  it("Upsert mit Altlast (insert … on conflict do update, Rückfall des Clients) : alter Zustand = vorhandener Wert, die Altlast blockiert nicht", async () => {
+    const alt = kopie(WERTE[VW]); alt.maDokumente.push({ id: "d-alt", mitarbeiterId: "ma-1", typId: "t-unbekannt" });
+    await start(VW, "verwaltung", false, alt);
+    await schalter("verwaltung", true);
+    const neu = { ...alt, maDokumente: alt.maDokumente.map((d) => (d.id === "d-1" ? { ...d, ablaufAm: "2032-01-01" } : d)) };
+    const r = await als(B, `insert into public.app_state (key, value, version) values ($1, $2, 1)
+      on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1 returning key`, [VW, JSON.stringify(neu)]);
+    expect(r).toHaveLength(1);
+    expect((await zeile(VW)).wert.maDokumente.find((d) => d.id === "d-1").ablaufAm).toBe("2032-01-01");
+  });
+  it("Upsert, der eine Regel NEU verletzt, wird abgelehnt", async () => {
+    await start(VW, "verwaltung", true, WERTE[VW]);
+    const neu = { ...WERTE[VW], dokumentTypen: [...WERTE[VW].dokumentTypen, { id: "t-7", name: "g25" }] };
+    await expect(als(B, `insert into public.app_state (key, value, version) values ($1, $2, 1)
+      on conflict (key) do update set value = excluded.value, version = public.app_state.version + 1`, [VW, JSON.stringify(neu)])).rejects.toThrow(/D5-Regel R-V1/);
+  });
+  it("echtes INSERT (Schlüssel fehlt) : alter Zustand leer, ein doppeltes Kennzeichen wird abgelehnt", async () => {
+    await start(FP, "fuhrpark", true, WERTE[FP]);
+    await admin("delete from public.app_state where key = 'state:fuhrpark'");
+    try {
+      const dop = { ...WERTE[FP], fahrzeuge: [...WERTE[FP].fahrzeuge, { id: "f-6", kennzeichen: "B-DF 1" }] };
+      await expect(admin("insert into public.app_state (key, value, version) values ($1, $2, 1)", ["state:fuhrpark", JSON.stringify(dop)])).rejects.toThrow(/D5-Regel R-F1/);
+      await admin("insert into public.app_state (key, value, version) values ($1, $2, 1)", ["state:fuhrpark", JSON.stringify(WERTE[FP])]);
+    } finally {
+      await admin("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do nothing", ["state:fuhrpark", JSON.stringify(WERTE[FP])]);
+    }
+    expect((await zeile(FP)).wert).toEqual(WERTE[FP]);
+  });
+  it("KERN-Migration fehlt (schreib_zeile_an nicht da) : wie AUS, nichts blockiert", async () => {
+    await start(FP, "fuhrpark", true, WERTE[FP]);
+    await admin("alter function public.schreib_zeile_an(text) rename to schreib_zeile_an_d5_weg");
+    try {
+      const rb = await bSchreibt(FP, { ...WERTE[FP], fahrzeuge: [...WERTE[FP].fahrzeuge, { id: "f-7", kennzeichen: "B-DF 2" }] });
+      expect(rb).toHaveLength(1);
+    } finally { await admin("alter function public.schreib_zeile_an_d5_weg(text) rename to schreib_zeile_an"); }
+  });
+});
+
+describe("D5 · Client so streng wie der Server (Rückweg der Verwaltung)", () => {
+  it("dokumentWiederherstellen : Typ nicht aktiv → verständliche Meldung im Client (R-V2), nichts geschrieben", async () => {
+    const alt = kopie(WERTE[VW]); alt.maDokumente.push({ id: "d-5", mitarbeiterId: "ma-1", typId: "t-9", deletedAt: "2026-10-30T10:00:00.000Z" });
+    await start(VW, "verwaltung", true, alt);
+    const vor = await zeile(VW);
+    const { verwaltungRepository } = await import("../../modules/verwaltung/repository.js");
+    const e = await verwaltungRepository.dokumentWiederherstellen({ id: "d-5", grund: "Irrtum", akteur: "A", drole: "master" }).then(() => null, (f) => f);
+    expect(nachweis(e)).toMatch(/Dokumenttyp dieses Dokuments ist nicht aktiv/);
+    expect(await zeile(VW)).toEqual(vor);
+  });
+  it("dokumentTypWiederherstellen : aktiver Typ gleichen Namens → verständliche Meldung im Client (R-V1), nichts geschrieben", async () => {
+    const alt = kopie(WERTE[VW]); alt.dokumentTypenPapierkorb = [{ id: "t-8", name: " g25 ", kategorie: "sonstiges" }];
+    await start(VW, "verwaltung", true, alt);
+    const vor = await zeile(VW);
+    const { verwaltungRepository } = await import("../../modules/verwaltung/repository.js");
+    const e = await verwaltungRepository.dokumentTypWiederherstellen({ id: "t-8", grund: "Irrtum", akteur: "A", drole: "master" }).then(() => null, (f) => f);
+    expect(nachweis(e)).toMatch(/Ein aktiver Dokumenttyp heißt schon „g25“/);
+    expect(await zeile(VW)).toEqual(vor);
   });
 });
 

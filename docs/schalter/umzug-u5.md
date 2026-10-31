@@ -1,6 +1,6 @@
 # Umzug D5 (vormals U5): Stammdaten, Verwaltung, Personalakte, Qualis, Fuhrpark, Dispo-Profile
 
-Jede Entität dieser sechs Schlüssel bekommt ihre Zeile. Geschrieben wird über die Tür des KERN (`kv_zeilen_setzen`, K1-UMZUG-U1, Migration `20261031160000`). Die Anmeldung steht in `20261031500100`, die Teile und die Parität je Zeile in `20261031500000`. Der Client meldet die Domänen in `src/lib/umzug/d5Zeilen.js` an.
+Jede Entität dieser sechs Schlüssel bekommt ihre Zeile. Geschrieben wird über die Tür des KERN (`kv_zeilen_setzen`, K1-UMZUG-U1, KERN-Migration `u1_kern_schreib_zeile`). Die Anmeldung steht in `20261031500100`, die Teile und die Parität je Zeile in `20261031500000`. Der Client meldet die Domänen in `src/lib/umzug/d5Zeilen.js` an.
 
 | Domäne (Schalter) | Schlüssel | Entitätstabelle(n), über den Spiegel trg_95 im selben Statement |
 |---|---|---|
@@ -77,9 +77,11 @@ Mit der Tür je Zeile kollidieren nur noch Schreibungen auf dieselbe Zeile. Das 
 | Regel | Domäne | Quelle im Code | Lösung | Bank-Ergebnis |
 |---|---|---|---|---|
 | R-F1 Kennzeichen eindeutig | fuhrpark | `fuhrpark/logic.js` `fahrzeugFehler` | (c) Server-Regel `trg_41_d5_regeln` | Eines geht durch, das andere bekommt „D5-Regel R-F1“ (23505) |
-| R-F2 Kinder (Ereignisse, Kosten, Versicherungen, Dokumente, Protokolle) nur mit Fahrzeug | fuhrpark | Löschen `repository.js:921` | (c) | „D5-Regel R-F2“ (23503) |
+| R-F2 Kinder (Ereignisse, Kosten, Versicherungen, Dokumente, Protokolle, OFFENE Fahrzeug-Anfragen) nur mit Fahrzeug | fuhrpark | Löschen `repository.js:921` (schliesst offene Anfragen) | (c); erledigte Alt-Anfragen blockieren das Löschen nicht | „D5-Regel R-F2“ (23503) |
 | Ein Halter je Fahrzeug, Perioden ohne Überlappung, zweites Fahrzeug nur mit Grund | fuhrpark | `zuordnen`, `zuordnungPeriodeFehler`, `fahrzeugAndersBesetzt` | (a) `zuordnungen` bleibt BLOB (CAS des Schlüssels) | Kollision des Schlüssels wie heute |
-| R-V1 Dokumenttyp-Name eindeutig | verwaltung | `verwaltung/logic.js` `dokumentTypFehler` | (c) | „D5-Regel R-V1“ |
+| R-V1 Dokumenttyp-Name eindeutig | verwaltung | `verwaltung/logic.js` `dokumentTypFehler` | (c), Meldung nennt den Namen | „D5-Regel R-V1“ |
+| R-V1 auch beim Wiederherstellen eines Typs aus dem Papierkorb | verwaltung | `dokumentTypWiederherstellen` | Client bei EIN: „Ein aktiver Dokumenttyp heißt schon …“, dahinter (c) | Client-Meldung, nichts geschrieben |
+| R-V2 auch beim Wiederherstellen eines Dokuments | verwaltung | `dokumentWiederherstellen` | Client bei EIN: „Der Dokumenttyp dieses Dokuments ist nicht aktiv …“, dahinter (c) | Client-Meldung, nichts geschrieben |
 | R-V2 Typ in den Papierkorb nur ohne lebende Träger | verwaltung | `dokumentTypLoeschen` | (c): ein lebendes Dokument braucht einen aktiven Typ | „D5-Regel R-V2“ |
 | R-V3 Typ endgültig löschen nur ohne Dokument | verwaltung | `dokumentTypEndgueltigLoeschen` | (c): jedes Dokument braucht einen Typ in Liste oder Papierkorb | „D5-Regel R-V3“ |
 | Urlaubskonto (Buchung, Storno, Übertrag) | verwaltung | `urlaubKonto[<ma>]` | (b) Die Konto-Zeile ist der Wächter | Benannte Kollision `urlaubKonto/<ma>` |
@@ -93,6 +95,9 @@ Mit der Tür je Zeile kollidieren nur noch Schreibungen auf dieselbe Zeile. Das 
 | Qualis, Personalakte, Dispo-Profile | — | Keine Regel über mehrere Einträge gefunden | — | — |
 
 Zu den Server-Regeln (c):
+- Über die Tür kommt die Ablehnung als Fehler mit `d5Regel` = `R-..` und der Meldung ohne das Präfix der Tür (`d5RegelFehler`, `src/lib/umzug/d5Zeilen.js`).
+- Der alte Zustand bei INSERT ist der vorhandene Wert des Schlüssels. So gilt beim Upsert-Rückfall des Clients (`insert … on conflict do update`) eine Altlast nicht als neue Verletzung. Ein echtes INSERT prüft gegen leer.
+- Fehlt die KERN-Migration (u1_kern_schreib_zeile), also `schreib_zeile_an`, verhält sich der Auslöser wie bei AUS.
 - Sie greifen nur bei `schreib_zeile.<d>` = `ein`. Bei AUS bleibt das Verhalten unverändert; die Bank „Schalter AUS“ prüft das.
 - Sie lehnen nur ab, was eine Schreibung NEU verletzt. Altlasten (Prod: 3 Dokumente ohne Typ) blockieren nichts.
 - Weil alle Schreiber die Zeile `app_state` sperren, sieht die Prüfung immer den letzten Stand.
