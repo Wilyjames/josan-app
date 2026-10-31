@@ -23,6 +23,9 @@
 //  ④ Rechte : Berta kann über die Tür keine Rückgabe für Dora einreichen (42501).
 //  ⑤ Gerät ohne geparkten Stand : die Rückgabe geht über die enge Tür, nicht über
 //     den ganzen Schlüssel ; das Lager gibt frei → « akzeptiert ».
+//  K1-MATERIAL-FIX-2 : ⑥ nur geparkt ist NIE « wird geprüft » ; ⑦ der Prod-Fall
+//     Papierkorb (« automatisch beiseitegelegt ») : sichtbar, AUS holt nichts, AN
+//     holt einmal nach ; ⑧ hat der MA neu eingereicht, keine Dublette.
 //  Lesemodus : tables (Prod seit 29.10) und kv.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -256,5 +259,75 @@ for (const MODUS of ["tables", "kv"]) describe(`K1-MATERIAL-FIX Teil A · jede M
     const s = await server();
     expect(s.rueckgaben.find((x) => x.id === neu.id).status).toBe("akzeptiert");
     expect(pruefListe(s).some((x) => x.id === neu.id)).toBe(false);
+  }, 240000);
+
+  // ---- K1-MATERIAL-FIX-2 ------------------------------------------------------------
+  it("⑥ das Telefon sagt bei einer nur geparkten Rückgabe NIE « wird geprüft » : nicht gezählt, Knopf frei, Wort « nicht gesendet »", async () => {
+    const B = await berta();
+    const T = B.T;
+    const r = (id, menge) => ({ id, artikelId: "art-x", baustelle: BS, menge, maId: "ma-berta", maName: "Berta Muster", status: "pruefung" });
+    const nur = T.maRueckgabeAnzeige({ rueckgaben: [r("p1", 2)], ungesendet: new Set(["p1"]), artikelId: "art-x", baustelle: BS, maId: "ma-berta", maName: "Berta Muster", menge: 2 });
+    expect(nur).toEqual({ pending: 0, ungesendet: 2, gesperrt: false, knopf: "Ins Lager zurückbringen", zeile: T.NICHT_GESENDET_WORT });
+    expect(T.NICHT_GESENDET_WORT).not.toMatch(/geprüft|Prüfung|nachgeholt/);
+    const gemischt = T.maRueckgabeAnzeige({ rueckgaben: [r("p1", 1), r("s1", 1)], ungesendet: new Set(["p1"]), artikelId: "art-x", baustelle: BS, maId: "ma-berta", maName: "Berta Muster", menge: 2 });
+    expect({ pending: gemischt.pending, gesperrt: gemischt.gesperrt, zeile: gemischt.zeile }).toEqual({ pending: 1, gesperrt: false, zeile: T.NICHT_GESENDET_WORT });
+    const gesendet = T.maRueckgabeAnzeige({ rueckgaben: [r("s1", 2)], ungesendet: new Set(), artikelId: "art-x", baustelle: BS, maId: "ma-berta", maName: "Berta Muster", menge: 2 });
+    expect(gesendet.knopf, "gesendet bleibt « wird geprüft » (heutiges Verhalten)").toBe("Rückgabe wird geprüft");
+    expect(T.ohneUngesendete([r("p1", 1), r("s1", 1)], new Set(["p1"])).map((x) => x.id)).toEqual(["s1"]);
+    // der Schirm liest genau diese Regel — Zähler, Karte, Knopf, Blatt, Toast
+    const jsx = fs.readFileSync(new URL("../../modules/material/components/MaterialMaBereich.jsx", import.meta.url), "utf8");
+    expect(jsx).toMatch(/const pruefung = useMemo\(\(\) => ohneUngesendete\(rueckgaben, ungesendet\)/);
+    expect(jsx).toMatch(/const anz = maRueckgabeAnzeige\(/);
+    expect(jsx).toMatch(/↩ \{tt\(anz\.knopf\)\}/);
+    expect(jsx).toMatch(/rueckgaben=\{ohneUngesendete\(rueckgaben, ungesendet\)\}/);
+    expect(jsx).toMatch(/rg && rg\.nichtGesendet/);
+    expect(jsx).not.toMatch(/pending >= m\.menge \? tt\(/);
+  }, 240000);
+
+  const KORB_GRUND = "Vom Server abgelehnt (keine Berechtigung) — automatisch beiseitegelegt";
+  const R_KORB = { id: "r-berta-korb", artikelId: "art-fern", baustelle: BS, menge: 1, maId: "ma-berta", maName: "Berta Muster",
+    fotoId: "file:korb", fotoName: "rueck.jpg", zustand: "einsatzbereit", einheitNr: null, status: "pruefung", createdAt: vor(1) };
+  /** Wie in Prod (Deploy #43 6541356749 : 3 × ausstand_automatisch_beiseitegelegt) : die Eingabe liegt im Papierkorb, nicht in der Warteschlange. */
+  async function inDenKorb(rueck) {
+    lsMaps.delete(BERTA_U);
+    const B0 = await berta();
+    await B0.S.sGet(KEY, null);
+    const sv = await server();
+    B0.ls.set("ausstand:papierkorb", JSON.stringify({ [KEY]: { json: JSON.stringify({ ...sv, vorschlagEntscheidungen: {}, rueckgaben: [...sv.rueckgaben, ...rueck] }),
+      ts: Date.now() - 3600000, grund: "verweigert", konto: BERTA_U, verworfenAm: Date.now() - 3600000, verworfenGrund: KORB_GRUND, verworfenVon: null, gesehen: false } }));
+    B0.ls.set("spiegel:" + KEY, JSON.stringify(sv));
+    return berta();
+  }
+
+  it("⑦ Papierkorb (« automatisch beiseitegelegt ») : das Telefon zeigt die Rückgabe « nicht gesendet » ; AUS holt nichts, AN holt sie einmal nach", async () => {
+    const B = await inDenKorb([R_KORB]);
+    await B.S.sGet(KEY, null);
+    const e = B.S.ausstandEintrag(KEY);
+    expect(e && e.grund).toBe("beiseitegelegt");
+    expect([...B.T.nichtGesendetIds(e)]).toEqual([R_KORB.id]);
+    const sicht = B.T.mitGeparkten((await B.M.uebersicht()).rueckgaben, e);
+    expect(sicht.some((x) => x.id === R_KORB.id), "der MA sieht sie").toBe(true);
+    B.T._nachholenFuerBank();
+    const aus = await B.T.rueckgabenNachholenBeimOeffnen();
+    expect(aus && aus.an).toBe(false);
+    expect((await server()).rueckgaben.some((x) => x.id === R_KORB.id)).toBe(false);
+    B.T._nachholenFuerBank();
+    const an = await B.T.rueckgabenNachholenBeimOeffnen({ an: true });
+    await ruhe();
+    expect(an && { gesendet: an.gesendet, fehler: an.fehler }).toEqual({ gesendet: 1, fehler: [] });
+    expect(pruefListe(await server()).filter((x) => x.id === R_KORB.id).length).toBe(1);
+    expect(JSON.parse(B.ls.get("ausstand:papierkorb"))[KEY].verworfenGrund, "der Papierkorb bleibt unangetastet").toBe(KORB_GRUND);
+  }, 240000);
+
+  it("⑧ keine Dublette : hat der MA seither neu eingereicht, holt AN die alte geparkte NICHT nach (« überholt »)", async () => {
+    // Berta trägt 3 Funkgeräte ; am Server in Prüfung : ① (1) + ⑦ (1) → offen 1 ; die geparkte will 2
+    const R_ALT = { ...R_KORB, id: "r-berta-korb-alt", menge: 2 };
+    const B = await inDenKorb([R_ALT]);
+    await B.S.sGet(KEY, null);
+    B.T._nachholenFuerBank();
+    const an = await B.T.rueckgabenNachholenBeimOeffnen({ an: true });
+    await ruhe();
+    expect(an && { gesendet: an.gesendet, ueberholt: an.ueberholt }).toEqual({ gesendet: 0, ueberholt: 1 });
+    expect((await server()).rueckgaben.some((x) => x.id === R_ALT.id)).toBe(false);
   }, 240000);
 });
