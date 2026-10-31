@@ -11,7 +11,7 @@ import { clean } from "../../../lib/format.js";
 import { scanArtikel, MAT_QR_ERSETZT } from "../logic.js";
 import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";
 import { plattformVon } from "../../assistent/stimme.js"; import { qrLeserErstellen } from "../qrLeser.js"; // 11-M5 : BarcodeDetector ou jsQR
-import { bsQrTokenAusText } from "../baustellenQrLogik.js";   // Meldung 11 : Ausgabe-QR je Baustelle
+import { bsQrTokenAusText, BS_QR_AUS, BS_QR_SCHALTER } from "../baustellenQrLogik.js"; import { schalterAn } from "../../../data/backendFlag.js";   // Meldung 11 : Ausgabe-QR je Baustelle
 
 export default function MaterialScan({ inventar = [], onErkannt, onClose, toast, onBaustelle = null }) {
   const [code, setCode] = useState("");
@@ -42,6 +42,7 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast,
     // Meldung 11 : un QR d'Ausgabe de Baustelle ouvre la liste de cette Baustelle.
     const bsToken = bsQrTokenAusText(text);
     if (bsToken) {
+      if (!schalterAn(BS_QR_SCHALTER)) { toast && toast(tt(BS_QR_AUS), "warn"); return false; }   // K1-MATERIAL-FIX-2 : Schalter AUS
       if (!onBaustelle) { toast && toast(tt("Baustellen-QR-Code — die Ausgabe je Baustelle bucht man unter „Mein Material“"), "warn"); return false; }
       letzterScan.current = { code: clean(text), ts: jetzt }; stopKamera(); setKamera(false); onBaustelle(bsToken); return true;
     }

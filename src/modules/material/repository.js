@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER } from "./logic.js";   // K4-QR-NEU
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -3083,15 +3083,17 @@ function artikelIdMitEindeutigemCode(artikel, inventar, altbestand) {
 // ============================================================
 async function qrNeuErzeugen(alt, artikel, S, rolle) {
   if (artikel.qrErsetzt !== undefined && String(artikel.qrErsetzt || "").toUpperCase() !== matQrKennung(alt)) return alt;
-  const neu = matQrNeu(alt, S.inventar);
+  const wunsch = artikel.qrWunsch ? String(artikel.qrWunsch) : "";   // K1-MATERIAL-FIX-2 : le code choisi à la main (« QR-Code ändern »)
+  if (wunsch) { const f = matQrWunschFehler(wunsch, alt, S.inventar); if (f) throw new Error(f); }
+  const neu = matQrNeu(alt, S.inventar, { wunsch });
   if (!neu) throw new Error(MAT_QR_KEIN_FREIER);
   const ts = neu.qrNeuAm;
   const wer = akteurPerson(verlaufAkteur()) || null;
   const audit = [...S.audit, { id: uid(), aktion: "material_qr_neu", zielId: alt.id, artikelId: alt.id,
-    artikel: alt.name, wer, ts, vorher: { code: matArtikelCode(alt) }, nachher: { code: matArtikelCode(neu) } }];
+    artikel: alt.name, wer, ts, vorher: { code: matArtikelCode(alt) }, nachher: { code: matArtikelCode(neu), art: wunsch ? "gewaehlt" : "gezogen" } }];
   await sSet(MATERIAL_KEY, { ...S, inventar: S.inventar.map((a) => (a && a.id === alt.id ? neu : a)), audit });
   await logEreignis({ domaene: "material", aktion: "artikel_qr_neu", akteur: wer, rolle: rolle || null, ref: alt.id,
     vorher: `${alt.name} · ${matArtikelCode(alt)}`, nachher: `${neu.name} · ${matArtikelCode(neu)}`,
-    details: { name: alt.name, codeVorher: matArtikelCode(alt), codeNachher: matArtikelCode(neu) } });
+    details: { name: alt.name, codeVorher: matArtikelCode(alt), codeNachher: matArtikelCode(neu), art: wunsch ? "gewaehlt" : "gezogen" } });
   return neu;
 }

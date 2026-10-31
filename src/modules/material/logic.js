@@ -3132,6 +3132,7 @@ export function matQrKennung(artikel) {
  *  tirages ratés — l'appelant refuse en le disant, il ne boucle pas. */
 export function matQrKennungNeu(artikel, inventar = [], zufall = Math.random, versuche = 24) {
   const belegt = new Set((inventar || []).filter((a) => a && (!artikel || a.id !== artikel.id)).map(matArtikelCode));
+  for (const a of inventar || []) for (const alt of (a && a.qrKennungAlt) || []) belegt.add("M-" + String(alt).toUpperCase());   // K1-MATERIAL-FIX-2 : ni l'ancien code d'un AUTRE article (son étiquette pend encore)
   if (artikel) {
     belegt.add(matArtikelCode(artikel));
     belegt.add(matArtikelCode({ id: artikel.id }));
@@ -3148,8 +3149,8 @@ export function matQrKennungNeu(artikel, inventar = [], zufall = Math.random, ve
 
 /** L'article après un nouveau QR : la Kennung neuve, l'ancienne rangée dans
  *  `qrKennungAlt` (elle ne revient jamais). null si aucun code libre. */
-export function matQrNeu(artikel, inventar = [], { zufall = Math.random, jetzt = new Date() } = {}) {
-  const k = matQrKennungNeu(artikel, inventar, zufall);
+export function matQrNeu(artikel, inventar = [], { zufall = Math.random, jetzt = new Date(), wunsch = "" } = {}) {
+  const k = wunsch ? (matQrWunschFehler(wunsch, artikel, inventar) ? "" : matQrWunschNorm(wunsch)) : matQrKennungNeu(artikel, inventar, zufall);   // K1-MATERIAL-FIX-2 : ou le code choisi à la main (fin du fichier)
   if (!k) return null;
   const vorher = matQrKennung(artikel) || matArtikelCode({ id: artikel.id }).slice(2);
   const alt = [...(artikel.qrKennungAlt || []), vorher].filter(Boolean).slice(-20);
@@ -3176,4 +3177,44 @@ export function matDeepZiel(wert, inventar = []) {
   const a = (inventar || []).find((x) => x && x.id === id) || null;
   if (!a) return { artikel: null, ersetzt: false };
   return matLinkGilt(a, kennung) ? { artikel: a, ersetzt: false } : { artikel: null, ersetzt: true };
+}
+
+// ============================================================
+//  K1-MATERIAL-FIX-2 · 31.10.2026 (Teil B) — DER QR-CODE GEHÖRT ZUM MATERIAL.
+//  Inhaber, 31.10. ~08:45Z : « Le QR code, c'est par matériel. Mais s'il
+//  advienne que deux matériels ont le même QR code, il fallait que nous soyons
+//  capables de erzeugen nous-mêmes le QR code pour un matériel et le changer
+//  nous-mêmes. »
+//  Zum Ziehen (matQrNeu, K4-QR-NEU) kommt das SELBST GEWÄHLTE Code-Wort :
+//  `matQrWunschFehler` urteilt, `matQrNeu(…, { wunsch })` setzt es. Ein Code ist
+//  frei, wenn KEIN Artikel ihn trägt — weder als gültigen Code, noch als den aus
+//  der id abgeleiteten, noch als einen früheren (alte Etiketten hängen noch).
+//  `matQrVerlauf` liest die früheren Codes eines Artikels, ältester zuerst.
+// ============================================================
+export const MAT_QR_WUNSCH_FORM = "Der QR-Code hat genau 6 Zeichen: Buchstaben A–Z und Ziffern 0–9.";
+
+/** Le mot-code saisi, normalisé (« m-ab12cd » → « AB12CD »). */
+export function matQrWunschNorm(text) {
+  return String(text == null ? "" : text).trim().toUpperCase().replace(/^M-/, "").replace(/[\s-]/g, "");
+}
+
+/** Le motif d'un code choisi à la main qui ne va pas, "" s'il est libre. */
+export function matQrWunschFehler(wunsch, artikel, inventar = []) {
+  const k = matQrWunschNorm(wunsch);
+  if (!/^[A-Z0-9]{6}$/.test(k)) return MAT_QR_WUNSCH_FORM;
+  const code = "M-" + k;
+  if (artikel && matArtikelCode(artikel) === code) return "Das ist schon der gültige QR-Code dieses Artikels.";
+  if (artikel && (artikel.qrKennungAlt || []).some((x) => String(x).toUpperCase() === k))
+    return `M-${k} war früher der QR-Code dieses Artikels — alte Etiketten gelten nicht mehr, bitte einen neuen Code wählen.`;
+  for (const a of inventar || []) {
+    if (!a || (artikel && a.id === artikel.id)) continue;
+    if (matArtikelCode(a) === code || matArtikelCode({ id: a.id }) === code || (a.qrKennungAlt || []).some((x) => String(x).toUpperCase() === k))
+      return `QR-Code ${code} ist schon vergeben (${clean(a.name) || a.id}) — ein QR-Code muss eindeutig sein.`;
+  }
+  return "";
+}
+
+/** Les codes antérieurs d'un article (« M-XXXXXX »), le plus ancien d'abord. */
+export function matQrVerlauf(artikel) {
+  return ((artikel && artikel.qrKennungAlt) || []).map((x) => "M-" + String(x).toUpperCase());
 }
