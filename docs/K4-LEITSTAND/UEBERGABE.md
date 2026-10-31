@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **12:06Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **12:19Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -21,7 +21,6 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 | Sitzung | Rolle | Gegenstand | Stand | Was danach |
 |---|---|---|---|---|
 | `session_01UVC4SsZQRPNbUs4ESrKthP` | FEHLER-1r | Fehler-Einheit, Register `docs/montage` (`90 ok`), Fälle 81–90; Vorgänger-Übergabe #43 6543121720 | gestartet 12:05Z | Übergabe nach ~75 min (~13:20Z) → Nachfolger „FEHLER-1s“ aus `prompts/fehler1r-prompt.txt` |
-| `session_01UVC4SuXriSwLy7hyJaBECj` | K4-FEHLER82-BAU | FEHLER 82 Kl. 5/6 `fix/fehler82-woche3`: R21 ROT auf `42071e22e` (#43 6542844280, torOrt-Widerspruch woche3 ⑨ gegen m16 ④). K4-Entscheid Weg (a) `torDatei` → DELTA **`cc800b999`** (#43 6542979827, 6542985321). FEHLER 83 `076506e9d`: Prüfer R21 (#36 6542727387) | wartet auf R21 | bei ROT baut er nach; bei GRÜN archivieren. Widerspricht der Koordinator Weg (a), zieht er mit Folge-Commit zurück |
 | `session_01UVC4Sswj6tqdwtARHsTRmn` | K4-PRÜFER-63 | LN-Auflage DELTA `61862a719` (#36 6542741424); Anspruch vom Leitstand vorab gepostet (#36 6542749311) | R20 hat um 11:32Z schon GRÜN (#43 6542819610); P63 schließt kurz ab (Anweisung 11:35Z) | FERTIG → archivieren |
 | `session_01UVC4SrBuaBBS9oAyHEKGbu` | K4-WOCHENPLAN-BAU | bindende Auflage P55: Ansicht „Woche“ am Telefon „05:00-1…“; Zweig `fix/wochenplan-woche-zeit-telefon` ab `073022f34` (#43 6542720966) | gestartet 11:21Z | DELTA → Prüfer K1; bei ROT baut er nach |
 
@@ -31,7 +30,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 1. **Material-AR `4cd792378` (FEHLER 87) und Kraftstoff-AR `adea2b1dc` (FEHLER 86):** Prüfer ist **K1-PRÜFER-R20** (beide). K4 stellt keinen mehr.
 2. **KERN v2 / eventlog v2** (`feat/umzug-u1-eventlog` @ `96e01931f`) ist **ungeprüft** (#43 6542449366). K4 hat einen Prüfer zugesagt, sobald K1-UMZUG-U1 den Kopf per Post nennt, es sei denn, Deploy prüft selbst. Vorlage: `prompts/p54-prompt.txt`.
 3. **Zwei Migrations-Kollisionen auf U1** (`20261031160000` gegen `feat/c15-direkt`, #43 6542681679; `20261031160300` gegen `feat/c15-e20`):: `feat/c15-e20` (`c15_e20_finanzen_rentabilitaet`, GRÜN R15) gegen `feat/umzug-u1-eventlog` (`u1_eventlog_v2`). Vorschlag K4 und FEHLER-1: U1 nummeriert um (#43 6542457527). Davon hängt die Montage und das ZU von FEHLER 81 ab.
-4. **K1-Prüfer gestellt** (TAKT 11:20): R21 → FEHLER 82 Kl. 5/6 + 83 (Anspruch #36 6542727387; FEHLER-1q hatte 83 als „ohne Hand“ gemeldet, K4 hat berichtigt); R22 → FEHLER 84 + ABW `084338d82`.
+4. **ERLEDIGT** — K1-Prüfer gestellt (TAKT 11:20): R21 → FEHLER 82 Kl. 5/6 + 83 (Anspruch #36 6542727387; FEHLER-1q hatte 83 als „ohne Hand“ gemeldet, K4 hat berichtigt); R22 → FEHLER 84 + ABW `084338d82`.
 5. **ABW** `084338d82`: Prüfer K1-PRÜFER-R22.
 6. **U4 Material** `8a19713de` (#43 6542466876): K4 hat **keinen** Prüfer gestellt (Deploy prüft K1-Lose). Auf Zuruf stellen.
 7. **MA-Premium** `15596f01d`: K1-PRÜFER-R23 nimmt (#36 6542851742). K4 stellt keinen.
@@ -39,7 +38,7 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 9. **Nicht K4:** FEHLER 89 (D8 `c8db2636e`, Besitzer Deploy D8, Prüfer R18); Unterkunft-DELTA `45dce32eb` → R24; MAT3 DELTA 2/2 `817257bc5` → Deploy.
 10. **FEHLER 88** (`feat/umzug-u6-zeiten`, Los D6 = Deploy): Besitzer fehlte; gehört Deploy.
 
-**Zug:** r363.5 FERTIG auf `6da8927e0` (#43 6543031129). K1-TRAIN-8 montiert `ext/train-r363.6`, Aufnahmeschluss 14:00Z (#36 6543065357). Fertig zur Montage: F81, 84, 85, 86, 87, 88. Offen: F82 (Weg (a) vom Koordinator bestätigt, R21 prüft `cc800b999`), F83 (R21), F89 (D8, R18), F90 (KERN v2c, U1, R13).
+**Zug:** r363.5 FERTIG auf `6da8927e0` (#43 6543031129). K1-TRAIN-8 montiert `ext/train-r363.6`, Aufnahmeschluss 14:00Z (#36 6543065357). Kopf um 12:10Z `5ec4e8381` (29 Merges). **FEHLER 81–87 ZU** (FEHLER-1r, #43 6543212043 … 6543213018; F82 GRÜN R21 6543053954, F83 GRÜN R21 6543065901). Offen: F88 (D6, neuer Kopf `63a0b7e4a` mit KERN-Nachzug, R14 nimmt #36 6543153616, Urteil bis 13:30Z), F89 (D8, GRÜN mit bindender Merge-Auflage), F90 (KERN v2c, U1, R13, Delta-Frist 12:51Z).
 
 ## Bindende Auflagen ohne Hand (keine Fälle, aber vor dem Umlegen bzw. vor r363.6)
 - **U5** `b5874b4ef` (P60, #43 6542776513): GRÜN nur bei AUS; B1–B3 Runbook (B1 = Paritäts-Befund oben).
