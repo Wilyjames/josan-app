@@ -46,7 +46,7 @@ import { KV_SPIEGEL_KV3 } from "./kvSpiegelKv3.js";
 import { KV_SPIEGEL_KV4 } from "./kvSpiegelKv4.js";
 import { KV_SPIEGEL_KV92 } from "./kvSpiegelKv92.js";
 import { KV_SPIEGEL_KV950 } from "./kvSpiegelKv950.js";
-import { KV_SPIEGEL_D9 } from "./kvSpiegelD9.js";
+import { KV_SPIEGEL_KV540 } from "./kvSpiegelKv540.js";
 // 27.10.2026 · W4 Lese-Umstellung : comment chaque copie se RELIT (read_from["kvs:<d>"]) — feuille elle aussi.
 export { KV_LESE_QUELLEN, LESE_PRAEFIX } from "./kvLeseQuellen.js";
 
@@ -109,8 +109,8 @@ export const QUELLEN_REGISTER = Object.freeze({
             { wer: "queueTablesWrite (Spiegel 'dual')", bedingung: "write_to=tables" }], kopie: null, topic: [KV_RT] },
         tables: { autoritativ: "rpc:plan_woche_schreiben", version: "Empreintes `gelesen` je Kasten (plan_wochen)",
           schreiber: [{ wer: "wocheAblage.ablegen → tabellenSchreiben", bedingung: "read_from=tables" }],
-          kopie: "kv:plan:week:<tag> (kvKopie)", topic: [KV_RT] },
-        code: [{ datei: "src/data/repositories/planung.js", muster: "const gespeichert = await tabellenSchreiben\\(tag, week\\);\\s*await kvKopie\\(tag, gespeichert\\);" }],
+          kopie: "kv:plan:week:<tag> (kvKopie ; UMZUG D9, schreib_zeile.plan_week = ein, Standard AUS : serverseitig in plan_woche_schreiben_zeile)", topic: [KV_RT] },
+        code: [{ datei: "src/data/repositories/planung.js", muster: "const gespeichert = await tabellenSchreiben\\(tag, week\\);\\s*if \\(!kvVomServerNehmen\\(tag\\)\\) await kvKopie\\(tag, gespeichert\\);" }],   // r363.7 : D9 (9e712e5a3, R40 GRÜN) — AUS = kvKopie wie zuvor
       },
       wochenListe: {
         kv: { autoritativ: "kv:plan:index", version: KV_VERSION,
@@ -396,8 +396,8 @@ export const KV_SPIEGEL = Object.freeze({
   ...KV_SPIEGEL_KV92,
   // EXT Plan F2 · Dateien-Register (29.10.2026) : src/data/kvSpiegelKv950.js.
   ...KV_SPIEGEL_KV950,
-  // UMZUG D9 (31.10.2026) : die sieben Schlüssel ohne Spiegel, src/data/kvSpiegelD9.js.
-  ...KV_SPIEGEL_D9,
+  // UMZUG D9 (31.10.2026) : die sieben Schlüssel ohne Spiegel, src/data/kvSpiegelKv540.js.
+  ...KV_SPIEGEL_KV540,
 });
 
 /** W2 Stufe D + W4 Storage (27.10.2026) — LES BINAIRES. `file:*`/`foto:*`
