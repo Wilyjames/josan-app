@@ -2,7 +2,7 @@
 //  LAUF 4 · GS-0 · LA CELLULE ORPHELINE — `abwesenheitTor.erfassen` ·
 //  IDEMPOTENCE : LA COPIE DU REJEU AVALE L'ÉCRIVAIN DE LA PORTE.
 //
-//  CE QUE LA PREUVE DIT. `BEWEIS-BANC-2026-12-14.jsonl:94`, geste
+//  CE QUE LA PREUVE DIT. `BEWEIS-BANC-2026-12-14.jsonl` (cherchée par son id), geste
 //  `2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3`. Le geste principal passe
 //  (`erwartet: "ok"`, `erhalten: "ok"`), GOOD ACTOR est vert, AUDIT et
 //  NOTIFICATION tombent en NICHT_SPIELBAR par code L — et IDEMPOTENCE est le
@@ -116,7 +116,10 @@ describe("LAUF 4 · GS-0 · la copie du rejeu avale l'écrivain de la porte", ()
     expect(leve).not.toBeNull();
     expect(leve.message).toContain("could not be cloned");
     // la preuve du banc porte la même queue de message, mot pour mot
-    const ligne = JSON.parse(lire(BEWEIS).split("\n")[93]);
+    const GESTE = "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3";
+    const ligne = lire(BEWEIS).split("\n").filter(Boolean).map((l) => JSON.parse(l))
+      .find((o) => o.id === GESTE);
+    expect(ligne, `la geste ${GESTE} n'est plus dans la preuve`).toBeTruthy();
     const idem = ligne.kontrollen.find((k) => k.kontrolle === "IDEMPOTENCE");
     expect(idem.verdict).toBe("FAIL");
     expect(idem.motif).toContain("could not be cloned");

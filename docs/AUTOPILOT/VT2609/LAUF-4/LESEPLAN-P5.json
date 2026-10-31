@@ -1,12 +1,12 @@
 {
-  "erzeugt": "2026-10-30T23:57:59.294Z",
+  "erzeugt": "2026-10-31T03:39:00.361Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
     "tage": 22,
-    "passagen": 1319,
+    "passagen": 1320,
     "lesungen": 1504,
-    "mit_wirtschirm": 461,
+    "mit_wirtschirm": 462,
     "ueberall": 858,
     "ohne_tuer": 0,
     "ohne_konto": 0,
@@ -37104,16 +37104,6 @@
               "zustand": "relance de M16 inchangée",
               "kontoFehler": null,
               "entschuldigt": null
-            },
-            {
-              "geste": "2026-12-16|unterkunft|nachfass|U01-M16#woche3",
-              "uhr": "2026-12-16T11:20",
-              "p5": "unterkunft-uebersicht",
-              "anker": "unterkunft.uebersicht.nachfassen.geste",
-              "wert": null,
-              "zustand": "relance soldée",
-              "kontoFehler": null,
-              "entschuldigt": null
             }
           ],
           "fehlt": null,
@@ -37149,6 +37139,33 @@
         },
         {
           "nr": 27,
+          "konto": "p-rolle-unterkunft",
+          "profil": "unterkunft",
+          "wirtSchirm": "unterkunft",
+          "pfad": "/unterkunft",
+          "ueberall": false,
+          "nach": "2026-12-16|unterkunft|nachfass|U01-M16#woche3",
+          "voletAnker": [
+            "unterkunft.seg-uebersicht"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-12-16|unterkunft|nachfass|U01-M16#woche3",
+              "uhr": "2026-12-16T11:20",
+              "p5": "unterkunft-uebersicht",
+              "anker": "unterkunft.uebersicht.nachfassen.geste",
+              "wert": null,
+              "zustand": "relance soldée",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": "vue hôte nommée par le lecteur : accordée à la table (sicht « unterkunft »)",
+          "entschuldigt": null
+        },
+        {
+          "nr": 28,
           "konto": "p-rolle-einsatzleiter",
           "profil": "einsatzleiter",
           "wirtSchirm": "unterkunft",
@@ -37175,7 +37192,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 28,
+          "nr": 29,
           "konto": "p-rolle-verwaltung",
           "profil": "verwaltung",
           "wirtSchirm": "unterkunft",
@@ -37202,7 +37219,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 29,
+          "nr": 30,
           "konto": "p-rolle-einsatzleiter",
           "profil": "einsatzleiter",
           "wirtSchirm": "durchfuehrung",
@@ -37231,7 +37248,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 30,
+          "nr": 31,
           "konto": "p-rolle-lnb",
           "profil": "lnb",
           "wirtSchirm": "ln",
@@ -37259,7 +37276,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 31,
+          "nr": 32,
           "konto": "p-rolle-lohn",
           "profil": "lohn",
           "wirtSchirm": "lohnauto",
@@ -37289,7 +37306,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 32,
+          "nr": 33,
           "konto": "p-rolle-lohn",
           "profil": "lohn",
           "wirtSchirm": "lohnauto",
@@ -37319,7 +37336,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 33,
+          "nr": 34,
           "konto": "p-vt2609-m11",
           "profil": "mitarbeiter",
           "wirtSchirm": "ma/profil",
@@ -37346,7 +37363,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 34,
+          "nr": 35,
           "konto": "p-rolle-unterkunft",
           "profil": "unterkunft",
           "wirtSchirm": "unterkunft",
@@ -37373,7 +37390,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 35,
+          "nr": 36,
           "konto": "p-rolle-qm",
           "profil": "qm",
           "wirtSchirm": "qmcockpit",
@@ -37410,7 +37427,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 36,
+          "nr": 37,
           "konto": "p-rolle-chefin",
           "profil": "gf",
           "wirtSchirm": "qmcockpit",
@@ -37437,7 +37454,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 37,
+          "nr": 38,
           "konto": "p-rolle-statistiker",
           "profil": "statistiker",
           "wirtSchirm": "defizit",
