@@ -101,7 +101,17 @@ export function azkAbbauBezahltStunden(sd, monat, { abbau = 0, saldoVor = 0, gut
  *  wenn nichts eingeschaltet / nichts zu tun ist. `azk` = das Konto des
  *  Monats (aufbau/abbau/vormonat/korrektur in Stunden), `grundlohn` = €/h der
  *  Grundlohn-Zeile, `guthaben` = bezahlbares Guthaben (null = unbekannt = 0). */
-export function azkAuszahlungFuer(sd, monat, azk, grundlohn, guthaben = null) {
+export const AZK_KEIN_ZAHLWEG = "bewertet, nicht ausgezahlt – kein Zahlweg";
+/*  31.10.2026 · B-13 Folge-2 (r363.6, R6-Bedingung vor dem ersten Einschalten) :
+ *  `zahlweg` = zahlt ein Lohnweg dieses AZK-Geld ? Nur Lohn-Monat (und sein
+ *  DATEV, Lohnart 1007) zahlt es, für das Baustellen-Personal (auch dessen
+ *  Büro-Teil). Reines Büro-Personal wird über den Büro-Lohn bezahlt
+ *  (`bueroLohnMonat` → „DATEV (Büro)“ `bueroCsvDatev`), und der kennt kein
+ *  AZK-Geld. ENTSCHIEDEN K1 (sichere Wahl) : ohne Zahlweg ist der Abbau nur
+ *  BEWERTET, nie bezahlt — 0 €, nicht in Lohnkosten-Gesamt, mit dem Grund
+ *  in Worten. Kein neuer Zahlweg (neue Auszahlung = Entscheid des Inhabers).
+ *  Der Aufbau („nicht ins Konto“) bleibt, wie er ist : er erzeugt kein Geld. */
+export function azkAuszahlungFuer(sd, monat, azk, grundlohn, guthaben = null, { zahlweg = true } = {}) {
   if (!azk || !azkAuszahlungGilt(sd, monat)) return null;
   const e = azkAuszahlungEinstellungen(sd);
   const abbau = R2(Math.max(0, +azk.abbau || 0));
@@ -111,14 +121,17 @@ export function azkAuszahlungFuer(sd, monat, azk, grundlohn, guthaben = null) {
   if (!abbauFrage && !aufbauNichtImKonto) return null;
   const satz = +grundlohn > 0 ? +grundlohn : 0;
   const saldoVor = R2((+azk.vormonat || 0) + (+azk.korrektur || 0));
-  const abbauStunden = abbauFrage && satz ? azkAbbauBezahltStunden(sd, monat, { abbau, saldoVor, guthaben }) : 0;
+  const abbauStunden = abbauFrage && satz && zahlweg ? azkAbbauBezahltStunden(sd, monat, { abbau, saldoVor, guthaben }) : 0;
   const abbauEuro = geldLinie(abbauStunden * satz);
   const abbauUnbezahlt = abbauFrage ? R2(abbau - abbauStunden) : 0;
   const grund = !abbauUnbezahlt ? null
+    : !zahlweg ? AZK_KEIN_ZAHLWEG
     : !satz ? "kein Grundlohn"
     : abbauStunden > 0 ? "nur so viel bezahlbares Guthaben (Startsaldo/Korrekturen) — Aufbau-Stunden sind mit dem Einsatzlohn schon bezahlt"
     : "kein bezahlbares Guthaben — Aufbau-Stunden sind mit dem Einsatzlohn schon bezahlt";
-  return { ab: e.ab, grundlohn: satz, abbauStunden, abbauEuro, abbauUnbezahlt, grund, aufbauNichtImKonto, betrag: abbauEuro };
+  const aus = { ab: e.ab, grundlohn: satz, abbauStunden, abbauEuro, abbauUnbezahlt, grund, aufbauNichtImKonto, betrag: abbauEuro };
+  if (!zahlweg && abbauFrage) aus.keinZahlweg = true;
+  return aus;
 }
 
 /** Das bezahlbare Guthaben VOR dem Abbau des Monats `monat`, aus dem

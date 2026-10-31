@@ -7173,7 +7173,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .frage-t{margin:var(--sp-2) 0 0;font-size:var(--fs-lg);line-height:1.5}
 .frage-det{margin-top:var(--sp-3);white-space:pre-line}
 .frage-blk{margin-top:var(--sp-3)}
-.frage-lbl{margin-bottom:var(--sp-2)}
+.frage-lbl{margin-bottom:var(--sp-2)}.frage-blk>.hint.frage-lbl{background:transparent;padding:0;margin-top:0;border-radius:0;font-weight:600}/* B-13 Folge-2 (R6) : das Etikett über dem Feld ist ein Etikett, kein graues Kästchen, das wie ein zweites Eingabefeld aussieht */
 .frage-geheim{display:flex;gap:var(--sp-2);align-items:stretch}
 .inp.frage-voll{width:100%;max-width:100%}
 @media(max-width:560px){

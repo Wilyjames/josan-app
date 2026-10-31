@@ -186,7 +186,7 @@ describe("③ Lohn › Büro und Statistik : dieselbe Zahl wie Lohn-Monat und DA
     expect(mit.summe.lohn).toBe(870); expect(mit.summe.kosten).toBe(870); expect(mit.summe.gewinn).toBe(130);
     expect(mit.summe.seaue).toEqual([{ schluessel: "#ohneBaustelle:azk", art: "azk", betrag: 150 }]);
     expect(mit.zeilen).toEqual(res.zeilen);
-    expect(seauExportZeilen(mit)).toEqual([expect.objectContaining({ art: "azk", lohn: 150, kosten: 150, baustelle: "AZK-Abbau bezahlt (Grundlohn, ohne Baustelle)" })]);
+    expect(seauExportZeilen(mit)).toEqual([expect.objectContaining({ art: "azk", lohn: 150, kosten: 150, baustelle: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)" })]);
   });
   it("Statistik : mitFirmenSeaue reicht die Kette durch ; ohne AZK-Geld bleibt das Agregat wie bisher", () => {
     vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-12-20T10:00:00.000Z"));
@@ -213,7 +213,7 @@ describe("③ Lohn › Büro und Statistik : dieselbe Zahl wie Lohn-Monat und DA
     const Q = lies("../../statistik/firmenQuellen.js");
     expect(Q).toContain('sGet("state:nachweis", {})'); expect(Q).toContain("sGet(AZK_KORREKTUR_KEY, [])"); expect(Q).toContain("sGet(AZK_EINSTELLUNGEN_KEY, [])");
     const ST = lies("../../statistik/components/StatistikBereich.jsx");
-    expect(ST).toContain('azk: "AZK-Abbau bezahlt (Grundlohn, ohne Baustelle)"');
+    expect(ST).toContain('azk: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)"');
     expect(ST).toContain("quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker, ist, befund });");
     const APP = lies("../../../legacy/App.jsx");
     expect(APP.split("\n").length - 1).toBe(22520);
