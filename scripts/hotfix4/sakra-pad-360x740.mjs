@@ -45,7 +45,8 @@ import path from "node:path";
 import process from "node:process";
 
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
-const VP = arg("vp", "360x740").split(",").map((x) => x.split("x").map(Number));
+// B-04 K1E-15 : le couche (844 x 390, FEHLER 21 quer) fait partie du banc par defaut.
+const VP = arg("vp", "360x740,844x390").split(",").map((x) => x.split("x").map(Number));
 const MID = arg("mid", "fabian-nack");
 const DUMP = arg("dump", "");
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));
