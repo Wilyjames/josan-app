@@ -77,7 +77,8 @@ describe("K1-UMZUG-U5 · fuelreq · Schreib-Tür je Zeile", { timeout: 180000 },
     expect(z.wert.chats).toEqual([chB, chA]);
     expect(z.wert.verbrauchRegeln).toEqual({ standard: 6.5 });
     expect(z.wert.anfragen).toEqual(W0().anfragen);
-    expect(await S.sGet(FK, null), "nach der Tür neu gelesen").toEqual(z.wert);
+    const gelesen = await S.sGet(FK, null);   // FEHLER 100 (KERN v2h, v2c⑤) : die nächste Geste baut auf DIESER Lesung (ihren Knoten), nicht auf der Bank-Abfrage z.wert
+    expect(gelesen, "nach der Tür neu gelesen").toEqual(z.wert);
     const t = await zeilen();
     expect(t["chats|ch-B"]).toEqual(chB);
     expect(t["chats|ch-A"]).toEqual(chA);
@@ -85,7 +86,7 @@ describe("K1-UMZUG-U5 · fuelreq · Schreib-Tür je Zeile", { timeout: 180000 },
     // die nächste Geste : eine Nachricht, genau eine Tür, kein ganzer Wert, der Eintrag des anderen bleibt
     G.protokoll.length = 0;
     const ch2 = { id: "ch-A2", transaktionId: "tx-1", text: "nochmal" };
-    await S.sSet(FK, { ...z.wert, chats: [...z.wert.chats, ch2] });
+    await S.sSet(FK, { ...gelesen, chats: [...gelesen.chats, ch2] });
     expect(tuer(FK)).toHaveLength(1);
     expect(ganz(FK)).toEqual([]);
     expect((await zeile(FK)).wert.chats).toEqual([chB, chA, ch2]);
