@@ -89,6 +89,15 @@ revoke all on function public.c15_e16_schluessel(text) from public, anon;
 grant execute on function public.c15_e16_schluessel(text) to authenticated, service_role;
 
 -- Das MA-Urteil: der erste Zweig ist der von 20261029180700, wörtlich.
+-- Nur in einer Welt mit r35 (app_state_ma_verborgen) : ein Banc, der r35
+-- auslässt, hat dieses Urteil gar nicht — dort bleibt alles, wie es ist.
+do $do$
+begin
+  if to_regprocedure('public.app_state_ma_verborgen(text)') is null then
+    raise notice 'C15 E16 : app_state_ma_verborgen fehlt in dieser Welt, Urteil unveraendert';
+    return;
+  end if;
+  execute $fn$
 create or replace function public.app_state_ma_lese_urteil(p_key text)
 returns boolean
 language sql
@@ -99,4 +108,8 @@ as $$
   select case when public.app_state_ma_verborgen(p_key) then false
               when public.c15_tuer_zu('e16') and public.c15_e16_schluessel(p_key)
                    and public.app_state_ma_sitzung() then false end;
-$$;
+$$
+$fn$;
+  revoke all on function public.app_state_ma_lese_urteil(text) from public, anon, authenticated;
+end
+$do$;
