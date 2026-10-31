@@ -93,7 +93,7 @@ describe("K1-RECHTE-27c · main() : --erwartung sichtbar und in der Prüfsumme, 
     expect(ueber(n.zeilen)).toEqual([]);
     const o = await aufruf(["--vorschau"]);
     expect(o.e && o.e.exit).toBe(2);
-    expect(o.b.erwartung.abweichungen).toContain("Journal, Code-Zeilen 0 < 29 (zu wenige)");
+    expect(o.b.erwartung.abweichungen).toContain("Journal, Code-Zeilen 0 < 25 (zu wenige)");
     const x = await aufruf(["--vorschau", "--nachher", "--erwartung", "journalCode=29"]);
     expect(x.e && x.e.exit).toBe(2);
     expect(ueber(x.zeilen)).toEqual(["ERWARTUNG ÜBERSCHRIEBEN: journalCode 0 → 29"]);

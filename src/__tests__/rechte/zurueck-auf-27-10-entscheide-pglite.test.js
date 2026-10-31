@@ -84,12 +84,16 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(vorschau.diff.zurueck).not.toContain("geschaeftsfuehrung|ansicht.unterkunft");
     expect(vorschau.diff.faellt).not.toContain("lohn|sonder.antrag_sonstige");
     expect(vorschau.zaehlung).toMatchObject({ qcmEntscheide: 3, qcmRetraits: 1, heuteBleibt: 2, heuteDa: 1, heuteWeg: 1, standard: 3, qcmSchalter: 34 });
-    expect(vorschau.zaehlung.rueckkehr).toBe(29 + vorschau.erwartung.ohneCode);
+    // K4-RECHTE-ZURUECK-2 : 25 statt 29 Code-Zeilen auf dem Zugkopf b0df45d7a — K05.4b
+    // (20261031123700) hält 37 einsatzplaner-Zeilen als Retrait zurück, darunter die 3
+    // einsatzplaner|*.daten_lesen, die vorher mitgezählt haben ; lohn|verwaltung.daten_lesen
+    // gibt QCM R1 heute schon zurück (FEHLER 69, « R1 geht vor »).
+    expect(vorschau.zaehlung.rueckkehr).toBe(25 + vorschau.erwartung.ohneCode);
     expect(vorschau.diff.psr).toEqual([]);
     expect(vorschau.diff.psrBleibt).toHaveLength(1);
     expect(Object.fromEntries(SCHALTER.map((s) => [s.id, vorschau.diff.schalter[s.id].length]))).toEqual({ "C1.c": 19, "C1.b": 13, "C1.d.2": 1, "C1.d.5": 1 });
     expect(vorschau.erwartung.abweichungen).toEqual([]);
-    expect(vorschau.erwartung.code).toBe(29);
+    expect(vorschau.erwartung.code).toBe(25);
     expect(vorschau.erwartung.ohneCode).toBe(ERW.journalSchirm);
     expect(vorschau.hinweise).toEqual([]);
     expect(vorschau.probe).toEqual({ codeNichtJournal: [], journalNichtCode: [] });
@@ -145,7 +149,11 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(Object.values(sch["C1.c"]).every((v) => v === false)).toBe(true);
     expect(Object.values(sch["C1.b"]).filter((v) => v.spec && "ma" in v.spec)).toEqual([]);
     for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
-    expect(Object.keys(sch["C1.b"]).filter((k) => !(k in W.S27.schalter["C1.b"]))).toEqual([]);
+    // K4-RECHTE-ZURUECK-2 : QCM C3 b (20261031138200) legt nach dem Stichtag zwei Zeilen an.
+    // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
+    // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).
+    expect(Object.keys(sch["C1.b"]).filter((k) => !(k in W.S27.schalter["C1.b"])).sort())
+      .toEqual(["state:bueroabschluss", "state:buerokonfig"]);
     expect(sch["C1.d.2"]).toEqual(W.S27.schalter["C1.d.2"]);
     expect(sch["C1.d.5"]).toEqual(W.S27.schalter["C1.d.5"]);
   });
@@ -171,7 +179,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     expect(v2.erwartung.abweichungen).toEqual([]);
     const e = await fehlerVon(lauf(W.exec, { modus: "vorschau", stichtag: W.stichtag, behaltenAb: W.heuteAb, erwartet: ERW, log: still }));
     expect(e && e.exit).toBe(2);
-    expect(e.bericht.erwartung.abweichungen).toContain("Journal, Code-Zeilen 0 < 29 (zu wenige)");
+    expect(e.bericht.erwartung.abweichungen).toContain("Journal, Code-Zeilen 0 < 25 (zu wenige)");
   });
 
   it("⑦ --rollback : wieder genau heute — Zeilen, Plan-Spalten, Standard und Schalter", async () => {

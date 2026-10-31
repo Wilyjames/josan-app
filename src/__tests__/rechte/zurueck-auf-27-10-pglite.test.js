@@ -23,7 +23,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import {
   lauf, sqlHerstellen, hashRp, hashPsr, hashStd, SQL_HASH_RP, SQL_HASH_STD, SQL_IST_STD, STANDARD_27_10, CODE_DELTA,
-  entscheideAnwenden, schalterZiele, erwartungLesen, NACHHER,
+  entscheideAnwenden, schalterZiele, erwartungLesen, NACHHER, ENTSCHEIDE,
 } from "../../../scripts/rechte/zurueck-auf-27-10.mjs";
 import { LISTE, still, NIE, fehlerVon, welt } from "./_zurueck-welt.js";
 
@@ -88,7 +88,13 @@ beforeAll(async () => {
     expect(await W.schalter()).toEqual(Object.fromEntries(Object.entries(zs).map(([id, l]) => [id, Object.fromEntries(l.filter((r) => r.v !== null).map((r) => [r.k, r.v]))])));
     expect(await W.std()).toEqual(STANDARD_27_10);
     expect(await W.fingerabdruck()).toEqual(vor);
-    for (const k of CODE_DELTA.zurueck) expect((await W.rp()).includes(k), k).toBe(true);
+    // K4-RECHTE-ZURUECK-2 : jede Zeile des Code-Deltas kommt zurück — AUSSER denen, die ein
+    // Retrait des Inhabers nach dem Stichtag festhält (K05.4b, 20261031123700 : « Ne pas le
+    // re-semer »). Die müssen weg BLEIBEN, sonst vergibt der Rückweg sie still wieder.
+    const retrait = new Set(ENTSCHEIDE.filter((e) => !e.soll).map((e) => `${e.rolle}|${e.permission}`));
+    const jetztRp = await W.rp();
+    for (const k of CODE_DELTA.zurueck) expect([k, jetztRp.includes(k)]).toEqual([k, !retrait.has(k)]);
+    expect(CODE_DELTA.zurueck.filter((k) => retrait.has(k))).toHaveLength(37);
     const s = await W.q(`select art::text, welt, quelle, inhalt from public.sicherungen where id = '${sicherung}'`);
     expect([s[0].art, s[0].welt, s[0].quelle]).toEqual(["vor_wiederherstellung", "zugaenge", "rechte-zurueck-27-10"]);
     expect(s[0].inhalt.role_permissions.map((r) => `${r.rolle}|${r.permission}`).sort()).toEqual(W.SH.rp);
