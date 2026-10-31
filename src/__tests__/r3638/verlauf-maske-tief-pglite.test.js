@@ -9,8 +9,10 @@
 //   ② zweimal einspielbar (create or replace), Ergebnis gleich ;
 //   ③ Leistung : Seite mit 200 Einträgen, alte Maske (560300) gegen neue ;
 //   ④ gleiche Signatur, SECURITY DEFINER, search_path, Rechte ; Hilfsfunktion
-//     intern ; role_permissions unverändert.
-//  ROT OHNE DIE MIGRATION (MASKE_OHNE=1) : ①. ERFUNDENE DATEN.
+//     intern ; role_permissions unverändert ;
+//   ⑤ dieselbe Lücke in der Fixgehalt-Maske (buero_kondition, vorher/nachher) :
+//     verschachtelt/Array ohne Recht "—", mit Recht sichtbar ; flache Form wie vorher.
+//  ROT OHNE DIE MIGRATION (MASKE_OHNE=1) : ① ⑤. ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -66,6 +68,16 @@ const lese = (r) => als(r, async () => {
   return { euro, nachRef: Object.fromEntries(z.map((x) => [x.ref, x.details])) };
 });
 
+// [fall, vorher (Text), erwartet ohne Recht (geparst oder Text)]
+const KOND = [
+  ["k-flach", JSON.stringify({ modus: "fix", fixgehalt: 3210 }), { modus: "fix", fixgehalt: "—" }],
+  ["k-null", JSON.stringify({ modus: "stunden", fixgehalt: null }), { modus: "stunden", fixgehalt: null }],
+  ["k-tief", JSON.stringify({ modus: "fix", alt: { fixgehalt: 3000 }, liste: [{ fixgehalt: 2900, ab: "2026-01" }] }),
+    { modus: "fix", alt: { fixgehalt: "—" }, liste: [{ fixgehalt: "—", ab: "2026-01" }] }],
+  ["k-array", JSON.stringify([{ fixgehalt: 2800 }, 1]), [{ fixgehalt: "—" }, 1]],
+  ["k-ohne", JSON.stringify({ modus: "x" }), { modus: "x" }],
+];
+
 let rpVorher;
 beforeAll(async () => {
   db = await r32Base(OHNE ? { ohne: [MIGRATION] } : undefined);
@@ -79,6 +91,12 @@ beforeAll(async () => {
         `insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, ref_text, payload, demo, quelle_key)
          values (now(), 'plan.mt_test', 'plan', 'mt_test', $1, $2, $3, $4, $5::jsonb, false, 'verlauf')`,
         [uid(i), `Test ${r}`, r, `mt-${fall}-${r}`, JSON.stringify({ details })]);
+    }
+    for (const [fall, vorher] of KOND) {
+      await db.query(
+        `insert into public.event_log (am, typ, domaene, aktion, akteur, akteur_name, rolle, ref_text, vorher, nachher, payload, demo, quelle_key)
+         values (now(), 'lohn.mt_kond', 'lohn', 'buero_kondition', $1, $2, $3, $4, $5, $5, '{}'::jsonb, false, 'verlauf')`,
+        [uid(i), `Test ${r}`, r, `mk-${fall}-${r}`, vorher]);
     }
   }
   rpVorher = await rp();
@@ -100,6 +118,30 @@ describe("r3638 · verlauf_seite : Betragsmaske auf allen Ebenen", () => {
       }
     }
     expect(rot, "Rollen mit Fehler").toEqual([]);
+  }, 300000);
+
+  it("⑤ Fixgehalt-Maske : verschachtelt/Array ohne Recht « — », mit Recht sichtbar ; flach wie vorher", async () => {
+    const rot = [];
+    for (const r of ROLLEN) {
+      let z;
+      const f = await fehler(() => als(r, async () => {
+        z = await q("select ref, vorher, nachher from public.verlauf_seite(p_domaene => 'lohn', p_limit => 500) where ref like $1", [`mk-%-${r}`]);
+      }));
+      if (f) { rot.push(`${r}:${f}`); continue; }
+      const nachRef = Object.fromEntries(z.map((x) => [x.ref, x]));
+      expect(Object.keys(nachRef).length, `${r} sieht ${KOND.length} Zeilen`).toBe(KOND.length);
+      for (const [fall, vorher, ohne] of KOND) {
+        const soll = MIT_RECHT.includes(r) ? JSON.parse(vorher) : ohne;
+        expect(JSON.parse(nachRef[`mk-${fall}-${r}`].vorher), `${r} ${fall} vorher`).toEqual(soll);
+        expect(JSON.parse(nachRef[`mk-${fall}-${r}`].nachher), `${r} ${fall} nachher`).toEqual(soll);
+      }
+    }
+    expect(rot, "Rollen mit Fehler").toEqual([]);
+    const fn = async (x) => (await q("select public.verlauf_ohne_fixgehalt($1) r", [x]))[0].r;
+    for (const [ein, aus] of [[null, null], ["kein json", "—"], ["5", "—"], ["[1]", "[1]"], ['{"modus":"x"}', '{"modus":"x"}'], ["null", "null"]])
+      expect(await fn(ein), String(ein)).toBe(aus);
+    const h = "public.verlauf_ohne_fixgehalt(text)";
+    expect((await q(`select has_function_privilege('authenticated', '${h}', 'execute') x`))[0].x).toBe(false);
   }, 300000);
 
   it("② zweimal einspielbar : die Migration noch einmal, Ergebnis gleich", async () => {

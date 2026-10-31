@@ -30,6 +30,9 @@
 --     Aufruf durch (Leistung). Sonst Wort für Wort 20261031560300 : gleiche
 --     Signatur und RETURNS, STABLE SECURITY DEFINER, search_path public, pg_temp,
 --     gleiche Rechte (REVOKE public, anon / GRANT authenticated, service_role).
+--   · verlauf_ohne_fixgehalt (QCM C3 b) : dieselbe Lücke (nur oberste Ebene von
+--     vorher/nachher) — jetzt auf allen Ebenen ; gleiche Signatur und Rechte.
+--     Mitgezogen wie die Client-Maske gehaltMaskieren (src/modules/verlauf/lohnMaske.js).
 -- Rechte : keine Policy, kein GRANT an Rollen neu, keine Zeile von
 --   role_permissions ändert sich ; wer lohn.betraege_lesen hat, sieht alles wie bisher.
 -- Daten : nichts gelöscht, nichts umgeschrieben.
@@ -37,6 +40,7 @@
 -- Rejouable : create or replace.
 -- ROLLBACK :
 --   verlauf_seite aus 20261031560300 wieder einspielen ;
+--   verlauf_ohne_fixgehalt aus 20261031138300 wieder einspielen ;
 --   drop function if exists public.verlauf_ohne_betraege(jsonb);
 -- =============================================================================
 
@@ -75,6 +79,49 @@ revoke all on function public.verlauf_ohne_betraege(jsonb) from public, anon, au
 grant execute on function public.verlauf_ohne_betraege(jsonb) to service_role;
 comment on function public.verlauf_ohne_betraege(jsonb) is
   'r3638 01.11.2026 : details eines Verlaufseintrags ohne abweichungCent/satzCentProStunde, auf allen Ebenen (Objekte und Arrays). Interne à verlauf_seite.';
+
+-- Dieselbe Lücke in der Fixgehalt-Maske (QCM C3 b, 20261031138300) : sie ersetzte
+-- fixgehalt nur auf der obersten Ebene von vorher/nachher. Jetzt auf jeder Ebene,
+-- in Objekten und Arrays. Text ohne "fixgehalt" geht wie bisher unverändert durch ;
+-- Nicht-JSON und Skalare wie bisher "—" ; die flache Form gibt dasselbe wie vorher.
+-- Gleiche Signatur, immutable, search_path, Rechte (intern, nur service_role).
+create or replace function public.verlauf_ohne_fixgehalt(p text)
+returns text
+language plpgsql immutable
+set search_path = public, pg_temp
+as $$
+declare
+  o jsonb;
+begin
+  if p is null then
+    return null;
+  end if;
+  begin
+    o := p::jsonb;
+  exception when others then
+    return '—';   -- pas du JSON : on ne montre rien de ce qu'on ne sait pas lire (lohnMaske.js)
+  end;
+  if jsonb_typeof(o) in ('string', 'number', 'boolean') then
+    return '—';
+  end if;
+  -- r3638 : ohne "fixgehalt" im Text unverändert (auch kein Abstieg) ; sonst auf allen Ebenen.
+  if jsonb_typeof(o) = 'null' or o::text not like '%fixgehalt%' then
+    return p;
+  end if;
+  if jsonb_typeof(o) = 'object' then
+    return coalesce((select jsonb_object_agg(e.k,
+             case when e.k = 'fixgehalt' then case when jsonb_typeof(e.v) = 'null' then 'null'::jsonb else to_jsonb('—'::text) end
+                  when jsonb_typeof(e.v) in ('object', 'array') then public.verlauf_ohne_fixgehalt(e.v::text)::jsonb
+                  else e.v end)
+                       from jsonb_each(o) e(k, v)), '{}'::jsonb)::text;
+  end if;
+  return coalesce((select jsonb_agg(case when jsonb_typeof(t.x) in ('object', 'array')
+                                         then public.verlauf_ohne_fixgehalt(t.x::text)::jsonb else t.x end order by t.n)
+                     from jsonb_array_elements(o) with ordinality t(x, n)), '[]'::jsonb)::text;
+end;
+$$;
+revoke all on function public.verlauf_ohne_fixgehalt(text) from public, anon, authenticated;
+grant execute on function public.verlauf_ohne_fixgehalt(text) to service_role;
 
 create or replace function public.verlauf_seite(p_domaene text DEFAULT NULL::text, p_von timestamp with time zone DEFAULT NULL::timestamp with time zone, p_bis timestamp with time zone DEFAULT NULL::timestamp with time zone, p_ref text DEFAULT NULL::text, p_vor_am timestamp with time zone DEFAULT NULL::timestamp with time zone, p_vor_id bigint DEFAULT NULL::bigint, p_limit integer DEFAULT 200)
  RETURNS TABLE(server_id bigint, id text, ts timestamp with time zone, domaene text, aktion text, akteur text, rolle text, ref text, vorher text, nachher text, grund text, details jsonb, dateien jsonb, demo boolean)

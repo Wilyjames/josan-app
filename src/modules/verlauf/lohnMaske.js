@@ -11,11 +11,15 @@ import { siehtLohnJePerson } from "../../lib/roles.js";
 
 export const GEHALT_AKTIONEN = Object.freeze(["buero_kondition", "buero_kondition_entfernt"]);
 
+// r3638 (01.11.2026, R61 A1) : le Fixgehalt se tait à TOUS les niveaux (objets et tableaux), plus seulement en surface ;
+// la forme plate rend exactement ce qu'elle rendait. Même règle côté serveur (verlauf_ohne_fixgehalt, 20261101563800).
+const tief = (x) => (Array.isArray(x) ? x.map(tief) : x && typeof x === "object"
+  ? Object.fromEntries(Object.entries(x).map(([k, w]) => [k, k === "fixgehalt" ? (w == null ? null : "—") : tief(w)])) : x);
 const ohneBetrag = (v) => {
   if (v == null) return v;
   try {
     const o = JSON.parse(v);
-    if (o && typeof o === "object" && "fixgehalt" in o) return JSON.stringify({ ...o, fixgehalt: o.fixgehalt == null ? null : "—" });
+    if (o && typeof o === "object") { const m = JSON.stringify(tief(o)); return m === JSON.stringify(o) ? v : m; }
   } catch { /* pas du JSON : on ne montre rien de ce qu'on ne sait pas lire */ return "—"; }
   return v;
 };
