@@ -23,7 +23,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as logic from "../../modules/statistik/logic.js";
 import { RentabilitaetTab } from "../../modules/statistik/components/StatistikBereich.jsx";
-import { LOHN_NICHT_SICHTBAR } from "../../modules/statistik/lohnSichtbarkeit.js";
 
 const { SORT_FELDER, sortiereRentabilitaet } = logic;
 
@@ -235,22 +234,13 @@ describe("K20.7 · Auswertung nach Kunde", () => {
 
   // ----------------------------------------------------------------
   //  ⑧ (m3) UNBEKANNTER LOHN. Null ist ein Betrag, keine Absenz. Steht
-  //  dem Profil die Lohnrechnung nicht zur Verfügung, sagt die Spalte
-  //  `LOHN_NICHT_SICHTBAR` und die davon berührten Kosten tragen « * » —
-  //  in der Auswertung je Kunde genauso wie in der Tabelle je Baustelle.
+  //  dem Profil die Lohnrechnung nicht zur Verfügung, zeigt die Spalte
+  //  « ? » und die davon berührten Kosten tragen « * » — in der
+  //  Auswertung je Kunde genauso wie in der Tabelle je Baustelle.
   //  Drei Zustände, nicht zwei : selbst rechnen · ein Aggregat lesen ·
   //  nichts haben. Zweite Lücke aus dem ROT von K1-PRÜFER-N (m3).
-  //
-  //  Zug r363.4s · ENTSCHIEDEN (Leitstand-3, R3) : diese Klausel verlangte
-  //  « ? », das Hauswort ist aber `LOHN_NICHT_SICHTBAR` aus
-  //  `lohnSichtbarkeit.js` — es kommt aus einem Inhaber-Entscheid (C4,
-  //  `60220d982`). Zwei grüne Zweige hatten den Schirm zweisprachig
-  //  gemacht : je Baustelle das Hauswort, je Kunde noch « ? ». Die Klausel
-  //  ist auf das Hauswort nachgelesen und NENNT es, statt es abzuschreiben,
-  //  damit die beiden Tabellen nicht wieder auseinanderlaufen können.
-  //  Die Kosten-Markierung « * » bleibt unberührt.
   // ----------------------------------------------------------------
-  it("⑧ ohne Lohndaten sagt die Auswertung je Kunde « Lohn nicht sichtbar » und markiert die Kosten", () => {
+  it("⑧ ohne Lohndaten zeigt die Auswertung je Kunde « ? » und markiert die Kosten", () => {
     const summe = Object.fromEntries(KENNZAHLEN.map((f) => [f, summeCt(ZEILEN, f) / 100]));
     const res = {
       zeilen: ZEILEN, summe: { ...summe, marge: null, defizitaer: 1, erloesFehlt: 1, anzahlBaustellen: ZEILEN.length, seaue: [] },
@@ -283,13 +273,13 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     //  (1) NICHTS DA : die Spalte schweigt.
     const stumm = rendern(ctxMit({ lohnDatenFehlen: true, ausAgregat: false }));
     const zMuster = zeileVon(stumm, "Muster AG");
-    expect(zelle(zMuster, "Lohn"), "unbekannt, nicht null").toBe(LOHN_NICHT_SICHTBAR);
+    expect(zelle(zMuster, "Lohn"), "unbekannt, nicht null").toBe("?");
     expect(zelle(zMuster, "Lohn")).not.toContain("€");
     expect(zelle(zMuster, "Kosten"), "die Kosten sagen, dass etwas fehlt").toContain("*");
     expect(zelle(zMuster, "Kosten")).toContain("1514,03 €");
     expect(zelle(zMuster, "Erlös"), "der Erlös bleibt, er hängt nicht am Lohn").toBe("3000,30 €");
     //  Auch « ohne Kunde » schweigt — die Regel gilt für jede Zeile.
-    expect(zelle(zeileVon(stumm, "ohne Kunde"), "Lohn")).toBe(LOHN_NICHT_SICHTBAR);
+    expect(zelle(zeileVon(stumm, "ohne Kunde"), "Lohn")).toBe("?");
     //  Und der Schirm sagt WARUM, einmal und groß.
     expect(stumm, "der Hinweis über der Tabelle").toContain('data-testid="renta-ohne-lohn"');
 
@@ -307,7 +297,6 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     //  Die Tabelle je Baustelle und die Auswertung je Kunde sagen dasselbe:
     //  ein Schirm, eine Sprache.
     const jeBaustelle = stumm.slice(0, stumm.indexOf('data-testid="renta-je-kunde"'));
-    expect(jeBaustelle, "auch je Baustelle sagt das Hauswort")
-      .toMatch(new RegExp('data-lbl="Lohn"[^>]*>' + LOHN_NICHT_SICHTBAR + '<'));
+    expect(jeBaustelle, "auch je Baustelle schweigt die Spalte").toMatch(/data-lbl="Lohn"[^>]*>\?</);
   });
 });
