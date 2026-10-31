@@ -21,7 +21,10 @@
 //      `k.zeilenKonflikt`), NICHTS wird überschrieben ;
 //    · nicht als Einträge ausdrückbar (Struktur, kein gelesener Stand) oder
 //      Server noch AUS : der heutige Weg (ZEILE_BLOB), unverändert ;
-//    · Netz weg : die Schlange wie heute (ZEILE_WARTET).
+//    · Netz weg : die Schlange wie heute (ZEILE_WARTET) ; die RPC fehlt
+//      (PGRST202/42883) : der heutige Weg (ZEILE_BLOB, v2 ⑧) ;
+//    · angekündigte Entfernungen (entfernenAnkuendigen / teil.entfernen)
+//      gehen als `p_entfernen` mit (Listen-Wache, v2 ⑦).
 //  Schalter AUS : nichts davon läuft (storage.js prüft nur `an()`).
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
@@ -45,17 +48,26 @@ export function netzFehler(error) {
 const leer = (teile) => (teile[0] && teile[0].pfad === null && teile[0].form === "liste" ? [] : {});
 
 /** Die Tür der generischen Domäne : Änderungen je Eintrag → kv_zeilen_setzen. */
-export async function zeileSchreiben(key, wert, basis, spec) {
+/** v2 (Deploy-Review ⑧) : la porte MANQUE (client plus neuf que la base, rollback) — le chemin d'aujourd'hui. */
+export function tuerFehlt(error) {
+  const c = String((error && error.code) || (error && error.cause && error.cause.code) || "");
+  return c === "PGRST202" || c === "42883";
+}
+
+export async function zeileSchreiben(key, wert, basis, spec, ent = null) {
   if (basis === undefined) return ZEILE_BLOB;   // nichts gelesen : keine Basis, der heutige Weg
   const d = eintragAenderungenNachSpec(spec, JSON.stringify(basis === null ? leer(spec.teile) : basis), JSON.stringify(wert));
   if (!d) return ZEILE_BLOB;
   const { supabase } = await import("../supabase.js");
   let antwort;
-  try { antwort = await supabase.rpc("kv_zeilen_setzen", { p_key: key, p_aenderungen: d.aenderungen }); }
-  catch (e) { if (netzFehler(e)) return ZEILE_WARTET; throw e; }
+  const args = { p_key: key, p_aenderungen: d.aenderungen };
+  if (ent && Array.isArray(ent.ids) && ent.ids.length) args.p_entfernen = { ids: ent.ids, grund: ent.grund ?? null };   // v2 (⑦) : pour la Listen-Wache
+  try { antwort = await supabase.rpc("kv_zeilen_setzen", args); }
+  catch (e) { if (netzFehler(e)) return ZEILE_WARTET; if (tuerFehlt(e)) return ZEILE_BLOB; throw e; }
   const { data, error } = antwort || {};
   if (error) {
     if (netzFehler(error)) return ZEILE_WARTET;
+    if (tuerFehlt(error)) { console.warn("[schreibZeile] kv_zeilen_setzen fehlt — der heutige Weg", key); return ZEILE_BLOB; }
     throw Object.assign(new Error("kv_zeilen_setzen : " + (error.message || error.code)), { cause: error, code: error.code });
   }
   if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true };
@@ -74,6 +86,13 @@ export function zeilenDomaeneAnmelden({ domaene, re, teile }) {
     domaene,
     passt: (key) => !String(key || "").startsWith("demo:") && re.test(String(key || "")),
     an: () => zeileSchreibenAn(domaene),
-    schreiben: (key, wert, basis) => zeileSchreiben(key, wert, basis, spec),
+    schreiben: (key, wert, basis, ent) => zeileSchreiben(key, wert, basis, spec, ent),
+    // v2 (D5 e) : l'attente repart EN LIGNES depuis la base d'avant la coupure ; sans base (attente d'avant la porte) : le rejeu d'aujourd'hui
+    nachsenden: (key, json, eintrag) => {
+      if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
+      let wert, basis;
+      try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
+      return zeileSchreiben(key, wert, basis, spec, null);
+    },
   });
 }

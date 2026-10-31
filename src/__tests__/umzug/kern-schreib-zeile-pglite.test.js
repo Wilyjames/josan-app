@@ -43,8 +43,9 @@ const schlafen = (ms) => new Promise((r) => setTimeout(r, ms));
 const latenz = () => schlafen(2 + zufall() * 8);
 const familie = (k) => String(k) === KEY;
 const KEY = "state:u1kern";
+const WKEY = "state:lnanfragen";   // von der Listen-Wache bewacht (LISTEN_FORMEN)
 
-let mess, netzAus = false;
+let mess, netzAus = false, rpcFehlt = false;
 const messNeu = () => ({ setFamilie: 0, kollisionFamilie: 0, setAndere: {}, kollisionAndere: 0 });
 const speicher = {
   async get(key) {
@@ -92,7 +93,10 @@ const fakeSupabase = {
     try {
       if (name === "kv_zeilen_setzen") {
         mess.rpc = (mess.rpc || 0) + 1;
-        const r = await q("select public.kv_zeilen_setzen($1, $2::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen)]);
+        if (rpcFehlt) return { data: null, error: { message: "Could not find the function public.kv_zeilen_setzen", code: "PGRST202" } };
+        const r = args.p_entfernen
+          ? await q("select public.kv_zeilen_setzen($1, $2::jsonb, $3::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen), JSON.stringify(args.p_entfernen)])
+          : await q("select public.kv_zeilen_setzen($1, $2::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen)]);
         antworten.push(r[0].r);
         return { data: r[0].r, error: null };
       }
@@ -128,6 +132,7 @@ beforeAll(async () => {
   // Die Anmeldung der Probe-Domäne, wie ein U-Los sie in seiner Migration setzt.
   try { await q(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('u1kern', '^state:u1kern$', '[{"teil": "", "pfad": [], "form": "liste"}]', 'U1-Bank')`); }
   catch (e) { console.warn("[U1-KERN] ohne Kern : " + e.message); }   // vorher (Basis) : die Bänke laufen und zeigen den heutigen Blob
+  try { await q(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('u1wache', '^state:lnanfragen$', '[{"teil": "", "pfad": [], "form": "liste"}]', 'U1-Bank')`); } catch { /* vorher */ }
   vi.stubGlobal("localStorage", lsProxy);
   vi.stubGlobal("window", { storage: speicher });
 });
@@ -154,6 +159,7 @@ async function geraet(d, karte) {
     S.setDemo(false);
     const Z = await import("../../lib/schreibZeile.js").catch(() => null);   // vorher (Basis) : kein Kern
     if (Z) Z.zeilenDomaeneAnmelden({ domaene: "u1kern", re: /^state:u1kern$/, teile: SPEC_CLIENT });
+    if (Z) Z.zeilenDomaeneAnmelden({ domaene: "u1wache", re: /^state:lnanfragen$/, teile: SPEC_CLIENT });
     await S.sGet(KEY, []);
     return { S, B, Z, ctx, d, fehler: [] };
   });
@@ -267,11 +273,134 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
   it("(f) Rechte : INVOKER, kv_zeilen nicht offen, keine Grants an anon", async () => {
     const f = (await q("select prosecdef from pg_proc where proname = 'kv_zeilen_setzen'"))[0];
     expect(f.prosecdef, "die KV-Kopie wird mit den Rechten des Aufrufers geschrieben").toBe(false);
-    const anon = (await q("select has_function_privilege('anon', 'public.kv_zeilen_setzen(text, jsonb)', 'execute') a"))[0].a;
+    const anon = (await q("select has_function_privilege('anon', 'public.kv_zeilen_setzen(text, jsonb, jsonb)', 'execute') a"))[0].a;
     expect(anon).toBe(false);
     const pol = (await q("select count(*)::int n from pg_policies where tablename in ('kv_zeilen', 'kv_zeilen_domaenen')"))[0].n;
     expect(pol, "keine Policy : nur die Türen schreiben").toBe(0);
     const rls = await q("select relname, relrowsecurity from pg_class where relname in ('kv_zeilen', 'kv_zeilen_domaenen')");
     expect(rls.every((r) => r.relrowsecurity)).toBe(true);
+  });
+  it("(h) v2 ⑥ : version-CAS als authenticated (INVOKER) — passende Version geht durch, alte Version oder Blob daneben = Konflikt", async () => {
+    await frisch(KARTE_EIN);
+    const A = await geraet(0, KARTE_EIN);
+    await imGeraet(A, () => hinzufuegen(A, { id: "v", text: "eins" }));
+    const alsNutzer = (sql, p) => db.transaction(async (tx) => { await tx.query("set local role authenticated"); return (await tx.query(sql, p)).rows; });
+    const setzen = (aend) => alsNutzer("select public.kv_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify(aend)]).then((r) => r[0].r);
+    const r1 = await setzen([{ teil: "", id: "v", version: 1, neu: JSON.stringify({ id: "v", text: "zwei" }) }]);
+    expect(r1, "Version 1 = Stand der Zeile → geht durch").toMatchObject({ ok: true });
+    const r2 = await setzen([{ teil: "", id: "v", version: 1, neu: JSON.stringify({ id: "v", text: "drei" }) }]);
+    expect(r2, "alte Version → Konflikt").toMatchObject({ ok: false, grund: "konflikt", id: "v", version: 2 });
+    // Ein alter Client schreibt den Blob daneben : die Version der Zeile ist nichts mehr wert.
+    await q("update public.app_state set value = $2, version = version + 1 where key = $1", [KEY, JSON.stringify([{ id: "v", text: "vom Blob" }])]);
+    const r3 = await setzen([{ teil: "", id: "v", version: 2, neu: JSON.stringify({ id: "v", text: "vier" }) }]);
+    expect(r3, "Zeile weicht vom KV ab → Konflikt, nichts überschrieben").toMatchObject({ ok: false, grund: "konflikt" });
+    expect((await serverWert()).find((e) => e.id === "v").text).toBe("vom Blob");
+    // kv_zeilen_buchen allein : verweigert.
+    const direkt = await alsNutzer("select public.kv_zeilen_buchen($1, 'u1kern', '[]'::jsonb, 1) r", [KEY]).then(() => "durch", (e) => String(e.message));
+    expect(direkt).toMatch(/nicht in dieser Transaktion/);
+  });
+
+  it("(i) v2 ⑦ : eine angekündigte Entfernung geht durch die Tür (Listen-Wache), eine nicht angekündigte bleibt verweigert", async () => {
+    await frisch({ "schreib_zeile.u1wache": "ein" });
+    await q("delete from public.app_state where key = '" + WKEY + "'");
+    await q("delete from public.kv_zeilen where schluessel = '" + WKEY + "'");
+    await q("insert into public.app_state (key, value, version) values ('" + WKEY + "', $1, 1)", [JSON.stringify([{ id: "a1", t: "A" }, { id: "b1", t: "B" }])]);
+    const wache = (await q("select count(*)::int n from public.app_state_listen_wache where grundschluessel = '" + WKEY + "' and scharf"))[0].n;
+    expect(wache, "der Schlüssel ist von der Listen-Wache bewacht").toBeGreaterThan(0);
+    const A = await geraet(0, { "schreib_zeile.u1wache": "ein" });
+    const r = await imGeraet(A, async () => {
+      await A.S.sGet(WKEY, []);
+      try { await A.S.sSet(WKEY, [{ id: "a1", t: "A" }], { entfernen: ["b1"], grund: "U1-Bank" }); return "ok"; }
+      catch (e) { return "fehler " + e.message; }
+    });
+    expect(r).toBe("ok");
+    expect((await serverWert(WKEY)).map((e) => e.id)).toEqual(["a1"]);
+    expect(mess.setAndere[WKEY] || 0, "über die Tür, nicht über den Blob").toBe(0);
+    const r2 = await imGeraet(A, async () => { try { await A.S.sSet(WKEY, []); return "ok"; } catch (e) { return String(e.message); } });
+    expect(r2, "nicht angekündigt : die Wache verweigert wie heute").toMatch(/schrumpfen_verboten/);
+    expect((await serverWert(WKEY)).map((e) => e.id)).toEqual(["a1"]);
+  });
+
+  it("(j) v2 ⑧ : fehlt die RPC (PGRST202), schreibt der Client den heutigen Weg statt zu scheitern", async () => {
+    await frisch(KARTE_EIN);
+    const A = await geraet(0, KARTE_EIN);
+    rpcFehlt = true;
+    let r;
+    try { r = await imGeraet(A, async () => { try { await hinzufuegen(A, { id: "j-1" }); return "ok"; } catch (e) { return "fehler " + e.message; } }); }
+    finally { rpcFehlt = false; }
+    expect(r).toBe("ok");
+    expect(mess.setFamilie, "der Blob wie heute").toBe(1);
+    expect((await serverWert()).map((e) => e.id)).toEqual(["j-1"]);
+  });
+  it("(k) v2 (D9 c) : nach der Tür und Schalter AUS — neu gelesen, dann der Blob ohne falsche Kollision", async () => {
+    await frisch(KARTE_EIN);
+    const A = await geraet(0, KARTE_EIN);
+    await imGeraet(A, () => hinzufuegen(A, { id: "k-1" }));
+    expect(mess.setFamilie).toBe(0);
+    imGeraet(A, () => A.B._readFromFuerBank(KARTE_AUS));
+    const r = await imGeraet(A, async () => {
+      const alt = await A.S.sGet(KEY, []);
+      try { await A.S.sSet(KEY, [...alt, { id: "k-2" }]); return "ok"; } catch (e) { return "fehler " + e.message; }
+    });
+    expect(r, "keine falsche Kollision").toBe("ok");
+    expect((await serverWert()).map((e) => e.id)).toEqual(["k-1", "k-2"]);
+  });
+
+  it("(l) v2 (D9 d) : nie gelesener Schlüssel (Restore/Reset-Form) — der ganze Wert geht als Zeilen durch die Tür", async () => {
+    await frisch(KARTE_EIN);
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "alt-1" }, { id: "alt-2" }])]);
+    const ctx = { ls: new Map() };
+    const r = await als.run(ctx, async () => {
+      vi.resetModules();
+      const B = await import("../../data/backendFlag.js"); B._readFromFuerBank(KARTE_EIN);
+      const S = await import("../../lib/storage.js"); S.setDemo(false);
+      const Z = await import("../../lib/schreibZeile.js");
+      Z.zeilenDomaeneAnmelden({ domaene: "u1kern", re: /^state:u1kern$/, teile: SPEC_CLIENT });
+      try { await S.sSet(KEY, [{ id: "alt-1" }, { id: "neu-1" }]); return "ok"; } catch (e) { return "fehler " + e.message; }
+    });
+    expect(r).toBe("ok");
+    expect(mess.setFamilie, "kein ganzer Wert").toBe(0);
+    expect((await serverWert()).map((e) => e.id).sort()).toEqual(["alt-1", "neu-1"]);
+  });
+  it("(m) v2 (D5 e) : Gerät offline schreibt Zeile A, Gerät 2 Zeile B, Nachsenden → je Zeile, 0 Kollision, 0 Verlust", async () => {
+    await frisch(KARTE_EIN);
+    const [A, B] = [await geraet(0, KARTE_EIN), await geraet(1, KARTE_EIN)];
+    netzAus = true;
+    const ra = await imGeraet(A, async () => { const alt = await A.S.sGet(KEY, []); try { await A.S.sSet(KEY, [...alt, { id: "m-A", text: "offline" }]); return "ok"; } catch (e) { return "fehler " + e.message; } });
+    netzAus = false;
+    expect(ra, "offline : die Geste wird angenommen (Schlange)").toBe("ok");
+    expect(imGeraet(A, () => A.S.ausstehendeSchreibungen().filter((k) => (k.key || k) === KEY).length)).toBe(1);
+    await imGeraet(B, () => hinzufuegen(B, { id: "m-B", text: "online" }));
+    const vorher = { ...mess };
+    await imGeraet(A, () => A.S.ausstandSenden());
+    const wert = await serverWert();
+    console.log("[U1-KERN] (m) " + JSON.stringify({ wert, setFamilie: mess.setFamilie, kollision: mess.kollisionFamilie }));
+    expect(wert.map((e) => e.id).sort(), "beide Zeilen bleiben").toEqual(["m-A", "m-B"]);
+    expect(mess.setFamilie, "kein ganzer Wert beim Nachsenden").toBe(0);
+    expect(mess.kollisionFamilie - vorher.kollisionFamilie).toBe(0);
+    expect(imGeraet(A, () => A.S.ausstehendeSchreibungen().filter((k) => (k.key || k) === KEY).length), "die Schlange ist leer").toBe(0);
+    // Zwei Offline-Gesten nacheinander, dann online : beide gehen mit, berechnet von der Basis vor dem Funkloch.
+    netzAus = true;
+    await imGeraet(A, async () => { const alt = await A.S.sGet(KEY, []); await A.S.sSet(KEY, [...alt, { id: "m-A2" }]); await A.S.sSet(KEY, [...alt, { id: "m-A2" }, { id: "m-A3" }]); });
+    netzAus = false;
+    await imGeraet(B, () => hinzufuegen(B, { id: "m-B2" }));
+    await imGeraet(A, () => A.S.ausstandSenden());
+    expect((await serverWert()).map((e) => e.id).sort()).toEqual(["m-A", "m-A2", "m-A3", "m-B", "m-B2"]);
+    expect(mess.setFamilie).toBe(0);
+  });
+
+  it("(n) v2 (D5 f) : Zahl-ids werden Einträge (Schlüssel = Text, Eintrag unverändert)", async () => {
+    const K = await import("../../lib/kvEintraege.js");
+    const spec = { domaene: "u1kern", teile: SPEC_CLIENT };
+    const d = K.eintragAenderungenNachSpec(spec, JSON.stringify([{ id: 1, t: "a" }, { id: 2, t: "b" }]), JSON.stringify([{ id: 1, t: "a" }, { id: 2, t: "B" }, { id: 3, t: "c" }]));
+    expect(d).not.toBeNull();
+    expect(d.aenderungen.map((x) => [x.id, x.alt, x.neu])).toEqual([["2", { id: 2, t: "b" }, JSON.stringify({ id: 2, t: "B" })], ["3", null, JSON.stringify({ id: 3, t: "c" })]]);
+    expect(K.eintragAenderungenNachSpec(spec, JSON.stringify([{ id: 1 }, { id: "1" }]), "[]"), "1 und \"1\" sind dieselbe id : nicht ausdrückbar").toBeNull();
+    // Über die Tür : der Server nimmt die Zahl-id an.
+    await frisch(KARTE_EIN);
+    const A = await geraet(0, KARTE_EIN);
+    await imGeraet(A, () => hinzufuegen(A, { id: 7, t: "sieben" }));
+    expect(await serverWert()).toEqual([{ id: 7, t: "sieben" }]);
+    expect(mess.setFamilie).toBe(0);
   });
 });

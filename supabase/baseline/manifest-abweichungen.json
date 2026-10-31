@@ -2794,6 +2794,12 @@
       "koerper:eventlog_kv_tag(p_ts text)",
       "koerper:eventlog_schreib_zeile_an()",
       "trigger:event_log.trg_u1_eventlog_kv_nachziehen"
+    ],
+    "20261031160200": [
+      "funktion:kv_zeilen_setzen(p_key text, p_aenderungen jsonb, p_entfernen jsonb)",
+      "funktion:kv_zeilen_stand(p_key text, p_teil text, p_id text)",
+      "koerper:kv_zeilen_setzen(p_key text, p_aenderungen jsonb, p_entfernen jsonb)",
+      "koerper:kv_zeilen_stand(p_key text, p_teil text, p_id text)"
     ]
   }
 }
