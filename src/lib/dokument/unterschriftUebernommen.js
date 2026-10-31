@@ -49,9 +49,9 @@ export function traegtUnterschrift(dok, u) {
  *  `lies` liest den Katalog frisch, `wartet` sagt, ob die Schlüssel-Schreibung
  *  noch in der Warteschlange steht.
  */
-export async function uebernahmePruefen({ id, u, person = null, kundenModus = null, lies, wartet }) {
+export async function uebernahmePruefen({ id, u, person = null, kundenModus = null, lies, wartet, vormerken = null }) {
   if (!mussPruefen({ person, kundenModus })) return null;
-  try { if (wartet()) return null; } catch { return null; }
+  try { if (wartet()) { if (typeof vormerken === "function") { try { vormerken(); } catch { /* Merkzettel voll */ } } return null; } } catch { return null; }   // K1-BAU-SIGNATUR : hängt sie in der Warteschlange, wird sie nach dem Nachsenden geprüft (unterschriftNachpruefen.js)
   let liste;
   try { liste = await lies(); } catch { return null; }   // Lesefehler : die Schreibung ist durch, L6 sagt den Rest
   const dok = Array.isArray(liste) ? liste.find((d) => d && d.id === id) : null;

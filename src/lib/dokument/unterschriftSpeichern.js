@@ -18,6 +18,23 @@ export const UNTERSCHRIFT_NICHT_HIER =
 export const UNTERSCHRIFT_OHNE_ANTWORT =
   "Die Unterschrift wurde nicht gespeichert: keine Antwort. Der Strich bleibt — bitte erneut versuchen.";
 export const FREIGABE_DURCH_LN = "Freigeben kann das LN-Management; danach lässt sich unterschreiben.";
+// K1-BAU-SIGNATUR (31.10.2026, Diagnose #43 6549525164 ⑦) — DIE REGEL A-N2
+// (20261031171600…:181-211, Schalter `schreib_zeile.dokumente` EIN) lehnt für
+// ein MA-Konto jede Änderung an einer schon unterschriebenen bzw. versendeten
+// Fiche ab, die nicht REIN eine Unterschrift hinzufügt. Weicht ein alter
+// Unterschrift-Eintrag auf dem Gerät vom Server ab, kam nach zehn Versuchen
+// « Kollision: … nichts wurde überschrieben » als Toast — laut, aber
+// irreführend, und nicht unter dem Pad. Der Server nennt die Regel
+// (`regel: "unterschrieben"`, zeilenListeTuer.js) : der Satz sagt, was ist.
+export const UNTERSCHRIFT_REGEL_UNTERSCHRIEBEN =
+  "Die Unterschrift wurde nicht gespeichert: Das Dokument ist schon unterschrieben oder versendet, "
+  + "und eine vorhandene Unterschrift auf diesem Gerät weicht vom Server ab. "
+  + "Bitte das Dokument neu laden und erneut unterschreiben.";
+
+/** Die Ablehnung der Regel A-N2 (Konflikt `unterschrieben`) ? */
+export function istRegelUnterschrieben(e) {
+  return !!(e && e.kollision && e.zeilenKonflikt && e.zeilenKonflikt.regel === "unterschrieben");
+}
 
 /** La phrase d'un refus de signature : son motif, les champs ou personnes
  *  qu'il nomme, et qui libère quand c'est la libération qui manque.
@@ -35,7 +52,9 @@ export function unterschriftRefusText(n, t = (x) => x) {
  *  (et au toast) quand rien n'a été enregistré, sinon `null`. */
 export async function unterschriftSpeichernAusfuehren(onUnterschreiben, dokId, angaben, t = (x) => x) {
   if (typeof onUnterschreiben !== "function") return { r: null, nein: t(UNTERSCHRIFT_NICHT_HIER) };
-  const r = await onUnterschreiben(dokId, angaben);
+  let r;
+  try { r = await onUnterschreiben(dokId, angaben); }
+  catch (e) { if (istRegelUnterschrieben(e)) return { r: null, nein: t(UNTERSCHRIFT_REGEL_UNTERSCHRIEBEN) }; throw e; }
   if (!r) return { r: null, nein: t(UNTERSCHRIFT_OHNE_ANTWORT) };
   if (r.refus) return { r, nein: unterschriftRefusText(r.refus, t) };
   return { r, nein: null };
