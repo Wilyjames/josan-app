@@ -165,9 +165,41 @@ export const SERVER_GEPRUEFT = Object.freeze([
   "sonder.fuehrerschein_pflegen", "sonder.zeit_abrechnen", "lohn.zuschlaege_bearbeiten", "sonder.papierkorb_lesen",
 ]);
 
-/** C15 · E21 : wahr, wenn das Recht ein Sonderrecht ist, das der Server nicht prüft. */
-export function ohneServerpruefung(e) {
-  return !!e && e.art === "sonder" && !SERVER_GEPRUEFT.includes(e.recht);
+// C15 · E19/E21 (K1-BAU-E21K, 31.10.2026, Inhaber „alles einschalten" #43 6549378566) :
+// die Sonderrechte, die der Server ERST prüft, wenn die Tür scharf ist
+// (`update app_state_c15_schalter set scharf = true where tuer = '<tür>'`).
+// Je Tür eine Liste ; Standard bleibt AUS (SERVER_GEPRUEFT allein), der Editor
+// liest den Zustand über c15_tuer_zu. Gemessen in PGlite je Tür von der Bank
+// rechte/c15/c15-e21-kennzeichnung-ohne-serverpruefung (Messung „scharf").
+//   e19 (20261031160500) : c15_e19_urteil → authorize('sonder.chat_alle_abteilungen')
+//   e21 (20261031160600) : c15_e21_garde → c15_e21_typ_recht (Antrag) und sonder.woche_abrechnen
+export const SERVER_GEPRUEFT_WENN_SCHARF = Object.freeze({
+  e19: Object.freeze(["sonder.chat_alle_abteilungen"]),
+  e21: Object.freeze(["sonder.antrag_krank", "sonder.antrag_sonstige", "sonder.antrag_tausch", "sonder.antrag_urlaub",
+    "sonder.woche_abrechnen"]),
+});
+
+/** C15 · die Sonderrechte, die der Server bei diesen scharfen Türen prüft (ohne Tür: SERVER_GEPRUEFT). */
+export function serverGeprueft(scharfeTueren = []) {
+  const s = new Set(SERVER_GEPRUEFT);
+  for (const t of scharfeTueren || []) for (const r of SERVER_GEPRUEFT_WENN_SCHARF[t] || []) s.add(r);
+  return s;
+}
+
+/** C15 · liest über c15_tuer_zu (EXECUTE für authenticated), welche Türen mit Sonderrechten scharf
+ *  sind. Nicht lesbar (kein Client, Fehler, alter Server) = AUS: das Zeichen bleibt wie heute. */
+export async function c15ScharfeTuerenLesen(supabase) {
+  if (!supabase || typeof supabase.rpc !== "function") return [];
+  const lies = async (t) => {
+    try { const { data, error } = await supabase.rpc("c15_tuer_zu", { p_tuer: t }); return !error && data === true ? t : null; } catch { return null; }
+  };
+  return (await Promise.all(Object.keys(SERVER_GEPRUEFT_WENN_SCHARF).map(lies))).filter(Boolean);
+}
+
+/** C15 · E21 : wahr, wenn das Recht ein Sonderrecht ist, das der Server nicht prüft.
+ *  scharfeTueren : die C15-Türen, deren Schalter scharf ist (Standard keine = AUS, wie die Saat). */
+export function ohneServerpruefung(e, scharfeTueren = []) {
+  return !!e && e.art === "sonder" && !serverGeprueft(scharfeTueren).has(e.recht);
 }
 
 const DROLES_MIT_MA = [...ALLE_PROFILE, "mitarbeiter"];
