@@ -61,7 +61,7 @@ begin
   on conflict (schluessel) do update set version = case when tg_op = 'INSERT' then excluded.version else greatest(f.version, excluded.version) end, am = now();   -- neu angelegter Schlüssel : die Zählung beginnt neu
   v_teile := array(select coalesce(s ->> 'teil', '') from jsonb_array_elements(v_dom.spec) s where (s ->> 'form') in ('liste', 'objekt', 'wert'));
   insert into public.kv_zeilen as k (schluessel, teil, eintrag_id, domaene, daten, version, geaendert_am, geaendert_von, geste)
-  select new.key, e.teil, e.eintrag_id, v_dom.domaene, nullif(e.daten, 'null'::jsonb), 1, now(), auth.uid(), null
+  select new.key, e.teil, e.eintrag_id, v_dom.domaene, e.daten, 1, now(), auth.uid(), null   -- v2h : ein vorhandener Eintrag behält seinen Wert (auch JSON-null eines `wert`-Teils) ; entfernt = SQL-NULL (unten)
     from public.kv_zeilen_eintraege(new.value, v_dom.spec) e
   on conflict (schluessel, teil, eintrag_id) do update
     set daten = excluded.daten, version = k.version + 1, geaendert_am = now(), geaendert_von = auth.uid(), geste = null,
