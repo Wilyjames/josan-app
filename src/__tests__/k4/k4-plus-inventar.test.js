@@ -93,6 +93,7 @@ const INVENTAR = {
   "modules/verwaltung/components/VerwaltungBereich.jsx | Kostenposition": "FORMULAR — speichern : RUF (VerwaltungBereich.jsx:2222)",
   "modules/verwaltung/components/VerwaltungBereich.jsx | PSA-Artikel": "FORMULAR — artSpeichern : RUF (D-IDEM)",
   "modules/verwaltung/components/VerwaltungBereich.jsx | Schulung": "FORMULAR — speichern : RUF (VerwaltungBereich.jsx:1519)",
+  "modules/unterkunft/components/UnterkunftBedarf.jsx | Neue Unterkunft anlegen": "ZUSTAND — onNeu wechselt nur in die Sicht « Häuser » (UnterkunftBereich.jsx:359 : setFokusHaus(null) ; setSeg(\"haeuser\")) und legt nichts an ; die Bedarf-Sicht ist danach weg. Das Anlegen ist dort « Anlegen » (UnterkunftHaeuser.jsx:255). r363.6 UKN FEHLER 85, GRÜN K1-PRÜFER-R24 #43 6542961415",
   "modules/verwaltung/components/VerwaltungBereich.jsx | Typ": "FORMULAR — speichern : PORTE (Name eindeutig, verwaltung/logic.js:686, Porte serialisiert)",
 };
 

@@ -28,7 +28,7 @@ export const UK_BEDARF_CSS = `
 .ukb-anfrage .ukb-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ukb-anfrage .ukb-unter{grid-column:2/4;font-size:var(--fs-xs,12px)}
 .ukb-anfrage .wchip{white-space:nowrap}
-.ukb-kw{font-variant-numeric:tabular-nums;font-size:var(--fs-xs,12px);font-weight:700;color:${C.primDeep};background:${C.primPale};border-radius:var(--r-s,6px);padding:2px 6px;grid-row:1/3}
+.ukb-kw{font-variant-numeric:tabular-nums;font-size:var(--fs-xs,12px);font-weight:700;color:var(--tx-gold);background:${C.primPale};border-radius:var(--r-s,6px);padding:2px 6px;grid-row:1/3}
 .ukb-name{font-weight:600;color:${C.ink}}
 /* Die Sicht « Bedarf » */
 .ukb-summe{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:baseline;background:${C.card};border:1px solid ${C.line};border-radius:var(--r-m,10px);padding:var(--sp-3) var(--sp-4);font-variant-numeric:tabular-nums;color:${C.body}}

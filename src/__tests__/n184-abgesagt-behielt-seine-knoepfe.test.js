@@ -78,9 +78,15 @@ describe("n°184 · KETTE — les trois actions de la carte lisent le statut", (
   // `{...gesperrt}` entre leur classe et leur `onClick`. La garde de CE banc —
   // `geplanteSchicht(e)&&`, « une Schicht annulée ne garde pas ses actions » —
   // est intacte et reste vérifiée telle quelle.
+  // r363.6 (31.10) — LE LITTÉRAL DE « Kann nicht » A BOUGÉ UNE SECONDE FOIS,
+  // PAS LA RÈGLE. MA-Premium (`feat/ma-start-premium`, GRÜN K1-PRÜFER-R23,
+  // #43 6543071447 : « Die Klasse `ma-kann-nicht` ersetzt die feste Creme im
+  // `style=` ») remplace le style en ligne par la classe `ma-kann-nicht`. La
+  // garde `geplanteSchicht(e)&&` devant le bouton est intacte : on suit le
+  // littéral, on ne desserre rien (toujours deux boutons gardés, ni plus ni moins).
   it("⑤ ⭐ les deux boutons d'action sont gardés par la MÊME règle", () => {
     const problem = CODE.indexOf('{geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick=');
-    const kann = CODE.indexOf('{geplanteSchicht(e)&&<button className="btn-problem" style=');
+    const kann = CODE.indexOf('{geplanteSchicht(e)&&<button className="btn-problem ma-kann-nicht" {...gesperrt}');
     expect(problem, "« Problem melden » doit être gardé").toBeGreaterThan(0);
     expect(kann, "« Kann nicht » doit être gardé").toBeGreaterThan(0);
     expect(problem).not.toBe(kann);
@@ -114,12 +120,12 @@ describe("n°184 · KETTE — les trois actions de la carte lisent le statut", (
     const gardes = [
       "if(!darfLn||!geplanteSchicht(e))return null;",
       '{geplanteSchicht(e)&&<button className="btn-problem" {...gesperrt} onClick=',
-      '{geplanteSchicht(e)&&<button className="btn-problem" style=',
+      '{geplanteSchicht(e)&&<button className="btn-problem ma-kann-nicht" {...gesperrt}',
     ];
     for (const g of gardes)
       expect(CODE.includes(g), `garde manquante : ${g.slice(0, 46)}…`).toBe(true);
     // et aucune quatrième garde ne s'est glissée dans la carte
-    const inDerKarte = (CODE.match(/geplanteSchicht\(e\)\)?&&<button className="btn-problem"/g) || []).length;
+    const inDerKarte = (CODE.match(/geplanteSchicht\(e\)\)?&&<button className="btn-problem[ "]/g) || []).length;
     expect(inDerKarte, "deux boutons gardés, pas trois").toBe(2);
   });
 });
