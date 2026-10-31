@@ -2381,6 +2381,24 @@ export const AUFRUFER = {
       objekt: { id: a.id, status: eingabe.entscheidung || eingabe.status } };
   },
 
+  // ①b 31.10.2026 · FEHLER 71 (b) — LA REPRISE PAR SON AUTEUR. Le geste dit
+  //    l'homme et le TYPE ; la porte veut l'id de SA demande ouverte, son nom
+  //    (`wer`), l'unique écrivain de la clef, et le schalter tel que le geste
+  //    le porte (Standard AUS : sans `schalter: true`, la porte rend `aus`).
+  "abwesenheitTor.zurueckziehen": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.maId || eingabe.mitarbeiter) || maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Abwesenheit");
+    const typ = eingabe.art || eingabe.typ || null;
+    const liste = await abwesenheitTor.liste();
+    const seine = liste.filter((a) => a && a.mitarbeiterId === ma.id && (!typ || a.typ === typ));
+    if (!seine.length) return { monde: `aucune demande${typ ? ` « ${typ} »` : ""} de ${ma.name} au registre des absences (${liste.length} en tout)` };
+    const a = seine[seine.length - 1];
+    const schreibe = async (l) => { await sSet(ABWESENHEIT_KEY, l); return true; };
+    return { args: [{ id: a.id, wer: a.name || ma.name, grund: eingabe.grund || null,
+      jetzt: new Date(ctx.geste.uhr).toISOString(), schreibe, schalter: eingabe.schalter === true }],
+      objekt: { id: a.id, status: a.status } };
+  },
+
   // ② ET ③ LE TANKBELEG. Le geste nomme l'Anfrage par son NUMÉRO ; la porte
   //    veut l'id de la transaction (repository.js:639) pour le dépôt, et l'id
   //    du Beleg (repository.js:1538) pour la vérification.
