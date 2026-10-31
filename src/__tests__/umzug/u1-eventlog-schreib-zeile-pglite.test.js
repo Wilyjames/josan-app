@@ -442,7 +442,7 @@ describe("K1-UMZUG-U1 · eventlog schreibt die Zeile (Schalter schreib_zeile.eve
     expect(a).toMatchObject({ angewendet: true, fehlen_im_kv: 1 });
     expect((await wertVon("state:eventlog")).liste.map((e) => e.id)).toEqual(["r-0001"]);
     expect((await q("select public.eventlog_kv_paritaet(now() - interval '1 hour') p"))[0].p.fehlen_im_kv).toBe(0);
-    const src = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261031160300_u1_eventlog_v2.sql"), "utf8").replace(/--.*$/gm, "");
+    const src = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20261031161400_u1_eventlog_v2.sql"), "utf8").replace(/--.*$/gm, "");
     const satz = src.slice(src.indexOf("function public.eventlog_kv_nachziehen_satz"), src.indexOf("comment on function public.eventlog_kv_nachziehen_satz"));
     expect(satz, "kein exception when others im Nachzug").not.toMatch(/exception\s+when\s+others/i);
   });

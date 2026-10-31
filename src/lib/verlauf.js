@@ -1550,7 +1550,7 @@ async function kvMitTabelle(kvLesen, tabelleLesenP) {
 //  Zeilen an `verlauf_anhaengen` (idempotent über die id, ein anderer Inhalt
 //  unter derselben id = Konflikt, abgelegt, nichts verworfen) ; ein Zähler,
 //  eine leere Liste (Reset), ein Eintrag ohne id : der Server hält den KV
-//  (trg_u1_eventlog_kv_satz, 20261031160300) — nichts wird gelöscht, nichts
+//  (trg_u1_eventlog_kv_satz, 20261031161400) — nichts wird gelöscht, nichts
 //  geht verloren, die Tabelle ist die Quelle. Netz weg : die Schlange.
 // ============================================================
 const eventlogSchluessel = (k) => { const s = String(k || ""); return s === EVENTLOG_KEY || s.startsWith("state:eventlog_"); };
@@ -1600,6 +1600,7 @@ async function eventlogZurTuer(key, wert, { warten = false } = {}) {
 }
 zeilenTuerSetzen({
   domaene: "eventlog",
+  basisNoetig: false,   // append-only : la ligne ne se calcule pas contre une lecture (KERN v2c)
   passt: eventlogSchluessel,
   an: verlaufZeileSchreiben,
   schreiben: (key, wert) => eventlogZurTuer(key, wert, { warten: true }),

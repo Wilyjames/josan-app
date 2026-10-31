@@ -8,7 +8,7 @@
 //      teile: [{ teil: "", pfad: null, form: "liste" }] });
 //
 //  (dieselbe Spezifikation wie lib/kvEintraege.js SPEC ; auf dem Server
-//  dieselbe Zeile in `kv_zeilen_domaenen`, Migration 20261031160000, in der
+//  dieselbe Zeile in `kv_zeilen_domaenen`, Migration 20261031161100, in der
 //  Migration DES LOSES). Danach gilt, NUR bei
 //  `read_from["schreib_zeile.<domaene>"] = "ein"` (Standard AUS) :
 //    · `sSet(key, wert)` rechnet die Änderungen je Eintrag gegen den Wert, den

@@ -524,7 +524,7 @@ export async function sGetViele(rohKeys,fb){
       if(frisch)nachKollision.delete(key);
       const wartend=ausstandWert(key);
       if(wartend!=null){aus[k]=withFallback(JSON.parse(wartend),fb);return;}
-      if(z&&z.value!=null){spiegelGelesen(key,z.value);versionWertMerken(key,z,stand);aus[k]=withFallback(JSON.parse(z.value),fb);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
+      if(z&&z.value!=null){spiegelGelesen(key,z.value);versionWertMerken(key,z,stand);if(frisch)zeileGelesen(key,z.value,losAm);aus[k]=withFallback(JSON.parse(z.value),fb);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
       geprueftWerte.delete(key);aus[k]=repliKopie(fb);});
   }}}export async function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return null;try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
 // ============================================================
@@ -813,7 +813,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKont
       // dans le même onglet passent sans relire.
       const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}if(!fremdKonto&&!ent&&teil&&teil.dok&&r&&r.teil===true)ficheMelden(key,teil.dok,vorV,r);   // K4-WELLE (Köpfe-Delta)
       if(!fremdKonto)spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
-      if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
+      if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto)zeileBlobGeschrieben(key,json);if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
       // COLLISION ≠ hors ligne. Quelqu'un a écrit entre notre lecture et notre
       // écriture : surtout ne pas mettre en file (on réécrirait l'état périmé).
@@ -2705,18 +2705,23 @@ function teilMitGrund(x){
 export const ZEILE_BLOB=Symbol("zeile-blob"),ZEILE_WARTET=Symbol("zeile-wartet");
 const ZEILEN_TUEREN=[];
 export function zeilenTuerSetzen(t){if(!t||!t.domaene)return;const i=ZEILEN_TUEREN.findIndex((x)=>x.domaene===t.domaene);if(i>=0)ZEILEN_TUEREN.splice(i,1,t);else ZEILEN_TUEREN.push(t);}
-function zeilenTuerFuer(key){if(DEMO||!istTeamModus())return null;for(const t of ZEILEN_TUEREN){try{if(t.passt(key)&&t.an())return t;}catch{/* porte fermée = chemin d'aujourd'hui */}}return null;}
+// v2c : la base est PAR COMPTE (un téléphone de chantier change de main) ; une clé lue « en part » (Eigen) n'a jamais de porte.
+let zeileKonto;function zeileKontoPruefen(){const k=kontoJetzt();if(k!==zeileKonto){ZEILE_STAND.clear();ZEILE_ZEIT.clear();ZEILE_NACH.clear();zeileKonto=k;}}
+function zeileEigen(key){try{return typeof window.storage.alsTeilGelesen==="function"&&!!window.storage.alsTeilGelesen(key);}catch{return true;}}   // PFLICHT (Deploy D6 #43 6542491639) : la part de CE compte s'écrit par app_state_eigen_schreiben, jamais par la porte
+function zeilenTuerAngemeldet(key){for(const t of ZEILEN_TUEREN){try{if(t.passt(key))return t;}catch{/* */}}return null;}
+function zeilenTuerFuer(key){if(DEMO||!istTeamModus())return null;zeileKontoPruefen();if(zeileEigen(key))return null;for(const t of ZEILEN_TUEREN){try{if(t.passt(key)&&t.an())return t;}catch{/* porte fermée = chemin d'aujourd'hui */}}return null;}
 function zeilenTuerZu(key){return ZEILEN_TUEREN.length>0&&!!zeilenTuerFuer(key);}
-const ZEILE_STAND=new Map(),ZEILE_NACH=new Set();function zeileGelesen(key,json,losAm){try{if(losAm!=null&&ZEILE_ZEIT.has(key)&&losAm<=ZEILE_ZEIT.get(key))return;   /* K2 : une lecture partie AVANT notre dernière ligne écrite ne dit rien de la base */if(ZEILE_NACH.has(key)){ZEILE_NACH.delete(key);nachKollision.delete(key);}if(ZEILEN_TUEREN.length&&zeilenTuerFuer(key))ZEILE_STAND.set(key,json);}catch{/* témoin */}}   // v2 (D9 c) : une lecture serveur après la porte rouvre le blob (valeur ET version viennent d'être lues)
+const ZEILE_STAND=new Map(),ZEILE_NACH=new Set();function zeileGelesen(key,json,losAm){try{if(!ZEILEN_TUEREN.length||DEMO||!istTeamModus())return;zeileKontoPruefen();if(losAm!=null&&ZEILE_ZEIT.has(key)&&losAm<=ZEILE_ZEIT.get(key))return;   /* K2 : une lecture partie AVANT notre dernière ligne écrite ne dit rien de la base */if(zeileEigen(key)||!zeilenTuerAngemeldet(key))return;if(ZEILE_NACH.has(key)){ZEILE_NACH.delete(key);nachKollision.delete(key);}ZEILE_STAND.set(key,json);}catch{/* témoin */}}   // v2c ① : toute lecture fraîche d'une clé ANNONCÉE (porte ouverte ou non) — un interrupteur posé en cours de session part de la lecture d'où vient la valeur
+function zeileBlobGeschrieben(key,json){try{if(!ZEILEN_TUEREN.length)return;zeileKontoPruefen();if(zeileEigen(key)||!zeilenTuerAngemeldet(key))return;ZEILE_STAND.set(key,json);ZEILE_ZEIT.set(key,Date.now());}catch{/* témoin */}}   // v2c : le blob écrit EST la base suivante   // v2 (D9 c) : une lecture serveur après la porte rouvre le blob (valeur ET version viennent d'être lues)
 // KERN v2 (K3/e) : la base de la ligne entre dans la file AVEC la valeur — la première attente garde la sienne.
 function zeileBasisMerken(key){try{const o=ausstandLesen();if(!o[key]||typeof o[key].zeileBasis==="string"||!ZEILE_STAND.has(key))return;ausstandSchreiben({...o,[key]:{...o[key],zeileBasis:ZEILE_STAND.get(key)}});}catch{/* témoin */}}
 // KERN v2 (K3) : la porte, DANS seriellSchreiben, après outboxDepot. Rend ZEILE_BLOB pour que la suite (n°460, réseau) fasse le chemin d'aujourd'hui.
 async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher){
   const t=zeilenTuerFuer(key);if(!t)return ZEILE_BLOB;
-  let wart=ausstandLesen()[key];
-  if(!(wart&&typeof wart.zeileBasis==="string")&&!ZEILE_STAND.has(key)){try{const r=await window.storage.get(key,true);if(!ZEILE_STAND.has(key))ZEILE_STAND.set(key,r&&r.value!=null?r.value:"null");}catch{/* base inconnue : le chemin d'aujourd'hui */}zeileBasisMerken(key);wart=ausstandLesen()[key];}   // v2 (D9 d) : clé jamais lue — la base est l'état du SERVEUR (lu tel quel, pas la file : sGet rendrait notre propre attente)
+  const wart=ausstandLesen()[key];
   const basisJson=wart&&typeof wart.zeileBasis==="string"?wart.zeileBasis:ZEILE_STAND.has(key)?ZEILE_STAND.get(key):null;
-  const basis=basisJson!=null?JSON.parse(basisJson):undefined;
+  if(basisJson==null&&t.basisNoetig!==false)return ZEILE_BLOB;   // v2c (Deploy-Review KERN v2 ① HOCH) : pas de base connue = le chemin d'aujourd'hui, JAMAIS une relecture comme base (elle effacerait en silence ce que d'autres ont écrit depuis la lecture d'où vient la valeur)
+  const basis=basisJson!=null?JSON.parse(basisJson):undefined;   // une porte sans base (append-only, eventlog : basisNoetig:false) n'en a pas besoin
   let r;
   try{r=await t.schreiben(key,val,basis,ent);}
   catch(e){
