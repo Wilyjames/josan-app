@@ -78,3 +78,21 @@ export function azkAuszahlungFuer(sd, monat, azk, grundlohn) {
   return { ab: e.ab, grundlohn: +grundlohn, abbauStunden, abbauEuro, aufbauStunden, aufbauEuro,
     betrag: geldLinie(abbauEuro + aufbauEuro) };
 }
+
+// Der Schreiber der drei Felder (components/AzkAuszahlungFelder.jsx).
+const STANDARD = { abbauBezahlt: AZK_ABBAU_BEZAHLT_STANDARD, aufbauAusgezahlt: AZK_AUFBAU_AUSGEZAHLT_STANDARD, ab: AZK_AUSZAHLUNG_AB_STANDARD };
+const TEXT = { abbauBezahlt: "AZK-Abbau wird bezahlt", aufbauAusgezahlt: "AZK-Aufbau wird ausgezahlt", ab: "AZK-Auszahlung gilt ab" };
+
+/** Die Regel zuerst, der Zeuge danach (S164-5). Ein Wert gleich dem Standard
+ *  wird nicht gespeichert ; ohne Feld gilt der Standard. */
+export function azkAuszahlungSetzen(sd, setStammdaten, journal, feld, wert) {
+  if (feld === "ab" && !ISO_TAG.test(String(wert || ""))) return;
+  const vorher = azkAuszahlungEinstellungen(sd)[feld];
+  if (wert === vorher) return;
+  const roh = { ...((sd && sd.azkAuszahlung) || {}) };
+  if (wert === STANDARD[feld]) delete roh[feld]; else roh[feld] = wert;
+  const neu = { ...sd }; if (Object.keys(roh).length) neu.azkAuszahlung = roh; else delete neu.azkAuszahlung;
+  setStammdaten(neu);
+  const wort = (x) => (typeof x === "boolean" ? (x ? "ja" : "nein") : x);
+  if (journal) journal("azk_auszahlung_geaendert", { regel: TEXT[feld] }, wort(vorher), wort(wert));
+}

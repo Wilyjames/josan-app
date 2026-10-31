@@ -56,7 +56,7 @@ const lies = (p) => { try { return readFileSync(new URL(p, import.meta.url), "ut
 
 const sd = normSd({
   mitarbeiter: [{ id: "m1", name: "Alice Muster", vertrag: "vollzeit" }],
-  loehne: { m1: { std: 20 } },
+  loehne: { m1: { std: 20 } }, azkAuszahlung: { abbauBezahlt: false },   // B-13 (K1E-17) : diese Bank misst nicht das AZK-Geld — der Abbau-Schalter (Standard EIN ab 01.11.2026) ist hier aus, damit ihre Zahl bleibt ; die Wechselwirkung hält b13-azk-auszahlung-einstellungen
 });
 const schicht = (tag, over = {}) => ({
   name: "Alice Muster", monday: new Date("2026-11-02T00:00:00.000Z").toISOString(), tag,

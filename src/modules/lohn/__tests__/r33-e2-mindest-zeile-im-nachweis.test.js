@@ -19,7 +19,7 @@ import { setLohnSonderfaelle } from "../logic.js";
 
 const NAME = "P-R33-MINDEST";
 const SD = normSd({ mitarbeiter: [{ id: "m1", name: NAME, personalnr: "P-1", vertrag: "vollzeit_168" }],
-  loehne: { m1: { std: 20 } }, zuschlaege: { regeln: [], feiertage: [] } });
+  loehne: { m1: { std: 20 } }, zuschlaege: { regeln: [], feiertage: [] }, azkAuszahlung: { abbauBezahlt: false } });   // B-13 (K1E-17) : diese Bank misst nicht das AZK-Geld — der Abbau-Schalter (Standard EIN ab 01.11.2026) ist hier aus, damit ihre Zahl bleibt ; die Wechselwirkung hält b13-azk-auszahlung-einstellungen
 const MONTAG = new Date("2026-11-02T00:00:00.000Z").toISOString();
 const E = (tag, von, bis, net) => ({ id: `e-${tag}`, name: NAME, monday: MONTAG, tag, funktion: "225 ARB W",
   von, bis, net, baustelle: "Speyer Bf", wirk: statusWirkung(""), uhrzeit: `${von}-${bis}`, date: new Date(Date.UTC(2026, 10, 2 + tag)) });

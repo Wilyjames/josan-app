@@ -25,7 +25,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { normSd, statusWirkung } from "../../../lib/lohn.js";
-import { nachweisMonat, azkAuszahlungJeMa, azkJournalFuer } from "../nachweis.js";
+import { nachweisMonat, azkJournalFuer } from "../nachweis.js";
+import { azkAuszahlungJeMa } from "../azkAuszahlungMonat.js";
 import { berechneLohnMonat, datevZeilen } from "../logic.js";
 import { azkAuszahlungEinstellungen, azkAuszahlungGilt, AZK_AUSZAHLUNG_AB_STANDARD } from "../azkAuszahlungRegel.js";
 import { AZK_ABBAU_LOHNART, AZK_AUFBAU_LOHNART } from "../../../lib/lohnarten.js";
@@ -177,20 +178,35 @@ describe("B-13 ⑤ Lohn-Monat und DATEV übernehmen dieselbe Zahl", () => {
 });
 
 describe("B-13 ⑥ das Lohn-Panel trägt die drei Felder (Konditionen › Absenzen & Lohn)", () => {
+  const felder = readFileSync(new URL("../components/AzkAuszahlungFelder.jsx", import.meta.url), "utf8");
   const src = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
   it("zwei Schalter und ein Datum, mit ihren Beschriftungen", () => {
     for (const id of ["lohn-azk-auszahlung-block", "lohn-azk-abbau-bezahlt", "lohn-azk-aufbau-ausgezahlt", "lohn-azk-auszahlung-ab"])
-      expect(src, id).toContain(`data-testid="${id}"`);
-    for (const t of ["AZK-Abbau wird bezahlt", "AZK-Aufbau wird ausgezahlt", "AZK-Auszahlung gilt ab"]) expect(src, t).toContain(`tt("${t}")`);
+      expect(felder, id).toContain(`data-testid="${id}"`);
+    for (const t of ["AZK-Abbau wird bezahlt", "AZK-Aufbau wird ausgezahlt", "AZK-Auszahlung gilt ab"]) expect(felder, t).toContain(`tt("${t}")`);
   });
   it("die Felder stehen im Abschnitt « Absenzen & Lohn », nach dem Urlaubsentgelt", () => {
     const abschnitt = src.indexOf("ABSENZEN & LOHN — WANN WIRD BEZAHLT?");
     const urlaub = src.indexOf('data-anker="lohn-urlaubsentgelt"');
-    const block = src.indexOf('data-testid="lohn-azk-auszahlung-block"');
+    const block = src.indexOf("<AzkAuszahlungFelder sd={sd} setStammdaten={setStammdaten} journal={journal} />");
     const naechster = src.indexOf("AUTOMATISCHER LOHN — REGELN");
     expect(abschnitt).toBeGreaterThan(0);
     expect(block).toBeGreaterThan(urlaub);
     expect(urlaub).toBeGreaterThan(abschnitt);
     expect(naechster).toBeGreaterThan(block);
+  });
+  it("ein Schalter schreibt die Stammdaten und den Verlauf ; der Standard wird nicht gespeichert", async () => {
+    const { azkAuszahlungSetzen } = await import("../azkAuszahlungRegel.js");
+    const geschrieben = []; const spur = [];
+    const setStammdaten = (x) => geschrieben.push(x); const journal = (...a) => spur.push(a);
+    azkAuszahlungSetzen({ a: 1 }, setStammdaten, journal, "aufbauAusgezahlt", true);
+    expect(geschrieben[0]).toEqual({ a: 1, azkAuszahlung: { aufbauAusgezahlt: true } });
+    expect(spur[0]).toEqual(["azk_auszahlung_geaendert", { regel: "AZK-Aufbau wird ausgezahlt" }, "nein", "ja"]);
+    azkAuszahlungSetzen({ a: 1, azkAuszahlung: { aufbauAusgezahlt: true } }, setStammdaten, journal, "aufbauAusgezahlt", false);
+    expect(geschrieben[1], "zurück auf den Standard : kein Feld").toEqual({ a: 1 });
+    azkAuszahlungSetzen({}, setStammdaten, journal, "ab", "01.12.2026");
+    expect(geschrieben, "ein unlesbares Datum schreibt nichts").toHaveLength(2);
+    azkAuszahlungSetzen({}, setStammdaten, journal, "abbauBezahlt", true);
+    expect(geschrieben, "gleich dem Stand : nichts").toHaveLength(2);
   });
 });
