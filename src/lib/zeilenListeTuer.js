@@ -21,6 +21,8 @@
 //    · von einem Auslöser umgeschriebene Einträge (`umgeschrieben`) : die
 //      Antwort trägt `basis` (Kopie mit dem gespeicherten Text), der Kern merkt
 //      sie statt des gesendeten Werts ;
+//    · der alte Cache eines umgeschriebenen Eintrags (neu = gesendet, alt =
+//      gespeichert) geht NICHT noch einmal an die Tür (B2, keine Doppelschreibung) ;
 //    · `anreichern(aenderungen, basis)` : Prüfangaben der Domäne für die Regeln
 //      über mehrere Einträge, die ihre Tür unter der Sperre prüft (Write-Skew).
 //  Ein Fall je Domäne, angemeldet in der Datei der Domäne.
@@ -63,21 +65,52 @@ export function listenAenderungen(basis, wert, { idFeld = "id", pfad = null } = 
   return { aenderungen };
 }
 
-/** Die von einem Auslöser (MA-Wache) umgeschriebenen Einträge : die BASIS, die
- *  der Kern sich merken soll (Deploy-Review Befund 5), als Text — aus einer
- *  KOPIE des geschriebenen Werts (der übergebene Wert, oft der Query-Cache,
- *  wird nicht verändert ; Deploy-Re-Review 69be7352b). null = nichts umgeschrieben. */
-function basisNachSpeichern(wert, umgeschrieben, { idFeld, pfad }) {
-  if (!Array.isArray(umgeschrieben) || !umgeschrieben.length) return null;
+/** Die BASIS, die der Kern sich merken soll (Deploy-Review Befund 5), als Text :
+ *  eine KOPIE des geschriebenen Werts (der übergebene Wert, oft der Query-Cache,
+ *  wird nicht verändert ; Deploy-Re-Review 69be7352b), in der jeder umgeschriebene
+ *  Eintrag (`ersatz` : [{ id, text }]) den GESPEICHERTEN Text trägt. null = keiner. */
+function basisNachSpeichern(wert, ersatz, { idFeld, pfad }) {
+  if (!Array.isArray(ersatz) || !ersatz.length) return null;
   let kopie; try { kopie = JSON.parse(JSON.stringify(wert)); } catch { return null; }
   const liste = pfad ? kopie && kopie[pfad] : kopie;
   if (!Array.isArray(liste)) return null;
-  for (const u of umgeschrieben) {
+  for (const u of ersatz) {
     let d; try { d = JSON.parse(u.text); } catch { continue; }
     const k = liste.findIndex((e) => istObjekt(e) && e[idFeld] === u.id);
     if (k >= 0) liste[k] = d;
   }
   return JSON.stringify(kopie);
+}
+
+// Deploy-Review cd46da526 B2 : nach einer Umschreibung hält der Query-Cache (der Wert
+// der nächsten Geste) noch den GESENDETEN Text ; die Basis trägt den GESPEICHERTEN.
+// Je Schlüssel und id gemerkt : { gesendet, gespeichert } (normalisiert). Eine Änderung,
+// deren neu = gesendet und deren alt = gespeichert ist, ist KEINE Änderung des Nutzers,
+// sondern der alte Cache : sie geht nicht noch einmal an die Tür (keine Doppelschreibung),
+// die Basis behält den gespeicherten Text.
+const UMGESCHRIEBEN = new Map();
+const norm = (t) => { try { return JSON.stringify(JSON.parse(t)); } catch { return null; } };
+function umschreibungMerken(key, aenderungen, umgeschrieben) {
+  if (!Array.isArray(umgeschrieben) || !umgeschrieben.length) return;
+  let m = UMGESCHRIEBEN.get(key);
+  if (!m) { m = new Map(); UMGESCHRIEBEN.set(key, m); }
+  for (const u of umgeschrieben) {
+    const a = aenderungen.find((x) => x.id === u.id);
+    const gespeichert = norm(u.text), gesendet = a ? norm(a.neu) : null;
+    if (gespeichert && gesendet) m.set(u.id, { gesendet, gespeichert, text: u.text });
+  }
+  while (m.size > 500) m.delete(m.keys().next().value);
+}
+function alterCache(key, aenderungen) {
+  const m = UMGESCHRIEBEN.get(key);
+  if (!m || !m.size) return { bleiben: aenderungen, ersatz: [] };
+  const bleiben = [], ersatz = [];
+  for (const a of aenderungen) {
+    const u = m.get(a.id);
+    if (u && a.alt && norm(a.neu) === u.gesendet && JSON.stringify(a.alt) === u.gespeichert) ersatz.push({ id: a.id, text: u.text });
+    else bleiben.push(a);
+  }
+  return { bleiben, ersatz };
 }
 
 /** Meldet die Listen-Tür einer Domäne am Kern an. `netz: "blob"` : bei
@@ -88,6 +121,9 @@ export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = nul
   const senden = async (key, wert, basis) => {
     const plan = listenAenderungen(basis, wert, { idFeld, pfad });
     if (!plan) return ZEILE_BLOB;
+    const { bleiben, ersatz } = alterCache(key, plan.aenderungen);   // B2 : der alte Cache eines umgeschriebenen Eintrags geht nicht noch einmal
+    if (!bleiben.length) return { ok: true, zeilen: [], basis: basisNachSpeichern(wert, ersatz, { idFeld, pfad }) };
+    plan.aenderungen = bleiben;
     if (anreichern) anreichern(plan.aenderungen, basis);   // Prüfangaben der Domäne für ihre Regeln über mehrere Einträge (Write-Skew)
     const { supabase } = await import("../supabase.js");
     const offline = netz === "blob" ? ZEILE_BLOB : ZEILE_WARTET;
@@ -101,12 +137,14 @@ export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = nul
       throw Object.assign(new Error(rpc + " : " + (error.message || error.code)), { cause: error, code: error.code });
     }
     if (data && data.ok) {
-      const neueBasis = basisNachSpeichern(wert, data.umgeschrieben, { idFeld, pfad });
+      const um = Array.isArray(data.umgeschrieben) ? data.umgeschrieben : [];
+      umschreibungMerken(key, plan.aenderungen, um);
+      const neueBasis = basisNachSpeichern(wert, [...ersatz.filter((x) => !um.some((u) => u.id === x.id)), ...um], { idFeld, pfad });
       return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true, ...(neueBasis ? { basis: neueBasis } : {}) };
     }
     if (data && data.grund === "aus") return ZEILE_BLOB;
     const k = new Error(`Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
-    k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "" };
+    k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "", ...(data && data.regel ? { regel: data.regel } : {}) };
     throw k;
   };
   zeilenTuerSetzen({

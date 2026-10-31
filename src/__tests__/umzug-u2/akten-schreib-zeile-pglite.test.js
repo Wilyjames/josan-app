@@ -145,5 +145,32 @@ describe("U2 · akten · zwei Geräte, eine Zeile je Akte", () => {
     expect(e && e.kollision, nachweis(e)).toBe(true);
     expect((await zeile(KEY)).wert.eintraege.filter((x) => x.nummer === "AKTE-2026-0003")).toEqual([b3]);
   });
-});
 
+  // Deploy-Review cd46da526 B3 : die Regel schluessel auf der ENDLISTE (Bestand + Stapel nach Anwendung)
+  it("(g″) B3 : derselbe neue Schlüssel in ZWEI Änderungen desselben Stapels → Konflikt, nichts geschrieben", async () => {
+    const r = await start(KEY, "akten", true, reg(akte(1), akte(2)));
+    const v0 = (await zeile(KEY)).v;
+    const a1 = { ...r.eintraege[0], schluessel: [...r.eintraege[0].schluessel, "n:gruppe-5"] };
+    const a6 = akte(6, { schluessel: ["n:gruppe-5"] });
+    const antwort = await tuerB([{ teil: "", id: a1.nummer, alt: r.eintraege[0], neu: JSON.stringify(a1) },
+      { teil: "", id: a6.nummer, alt: null, neu: JSON.stringify(a6) }]);
+    expect(antwort, JSON.stringify(antwort)).toMatchObject({ ok: false, grund: "konflikt", regel: "schluessel" });
+    const z = await zeile(KEY);
+    expect(z.v, "nichts geschrieben").toBe(v0);
+    expect(z.wert.eintraege.filter((x) => (x.schluessel || []).includes("n:gruppe-5"))).toEqual([]);
+  });
+
+  it("(g‴) B3 : eine Akte des Stapels TRÄGT den Schlüssel schon, eine zweite Änderung nimmt ihn neu dazu → Konflikt ; Umzug eines Schlüssels geht", async () => {
+    const r = await start(KEY, "akten", true, reg(akte(1), akte(2)));
+    const a1 = { ...r.eintraege[0], kunde: "A" };   // trägt n:bs-1 schon (alt und neu)
+    const a2 = { ...r.eintraege[1], schluessel: [...r.eintraege[1].schluessel, "n:bs-1"] };
+    const antwort = await tuerB([{ teil: "", id: a1.nummer, alt: r.eintraege[0], neu: JSON.stringify(a1) },
+      { teil: "", id: a2.nummer, alt: r.eintraege[1], neu: JSON.stringify(a2) }]);
+    expect(antwort, JSON.stringify(antwort)).toMatchObject({ ok: false, grund: "konflikt", regel: "schluessel" });
+    // derselbe Stapel, aber Akte 1 GIBT n:bs-1 ab : am Ende trägt ihn genau eine → geht durch
+    const ab = { ...r.eintraege[0], schluessel: [] };
+    expect(await tuerB([{ teil: "", id: ab.nummer, alt: r.eintraege[0], neu: JSON.stringify(ab) },
+      { teil: "", id: a2.nummer, alt: r.eintraege[1], neu: JSON.stringify(a2) }])).toMatchObject({ ok: true });
+    expect((await zeile(KEY)).wert.eintraege.filter((x) => (x.schluessel || []).includes("n:bs-1")).map((x) => x.nummer)).toEqual(["AKTE-2026-0002"]);
+  });
+});

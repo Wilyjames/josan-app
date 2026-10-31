@@ -111,5 +111,14 @@ describe("U2 · dossiers · zwei Geräte, eine Zeile je Dossier", () => {
     const aktiv = (await zeile(KEY)).wert.filter((d) => d.faktId === "fakt-9" && d.stand !== "erledigt");
     expect(aktiv.map((d) => d.id), "genau ein aktives Dossier").toEqual(["dos-f9-1"]);
   });
-});
 
+  it("(g′) B6 : derselbe Fakt mit Leerzeichen in faktId (« fakt-9 ») zählt als derselbe → genau EIN aktives", async () => {
+    const d1 = { id: "dos-f9-1", nr: 1, faktId: "fakt-9", woche: "2026-W44", stand: "offen", fakt: { regel: "R9" }, verlauf: [] };
+    await start(KEY, "dossiers", true, [doss(1), d1]);
+    const v0 = (await zeile(KEY)).v;
+    const d2 = { id: "dos-f9-2", nr: 2, faktId: " fakt-9 ", woche: "2026-W44", stand: "offen", fakt: { regel: "R9" }, verlauf: [] };
+    const antwort = (await alsB("select public.dossiers_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify([{ teil: "", id: d2.id, alt: null, neu: JSON.stringify(d2) }])]))[0].r;
+    expect(antwort, JSON.stringify(antwort)).toMatchObject({ ok: false, grund: "konflikt", regel: "aktives_dossier", id: d2.id });
+    expect((await zeile(KEY)).v, "nichts geschrieben").toBe(v0);
+  });
+});
