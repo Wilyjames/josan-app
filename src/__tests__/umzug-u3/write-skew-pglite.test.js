@@ -17,6 +17,21 @@
 //   N1 notifv2 — « dieselbe id ersetzt » (sende) : zwei Geräte senden
 //      dieselbe Glocke gleichzeitig → genau ein Eintrag, die zweite Sendung
 //      sieht die erste (Konflikt, dann Ersetzung), nie zwei Einträge.
+//  Delta 2 (Deploy-Urteil U3 @ 7a9136ea3, Inventar ergänzt) :
+//   L5 lohnsaetze — eigener Zusatz (loehne[id].zusaetze) ↔ globaler Zusatz
+//      (funktionsZusaetze) : KEINE Regel über beide Einträge beim Schreiben ;
+//      der Vorrang (eigen vor global, lib/lohn.js zusatzFuer) wird beim
+//      RECHNEN gelesen. Zwei Geräte → beide gewinnen, die Rechnung stimmt ;
+//   L6 lohnsaetze — Stammdaten-Löschung (mitarbeiterEntfernen nimmt
+//      loehne[id] weg) ↔ Änderung derselben Person : genau eines, eine
+//      gelöschte Person kommt nie durch eine alte Änderung zurück. Der Teil
+//      über ZWEI Schlüssel (stammdaten ↔ lohnsaetze) ist wie heute (Blob :
+//      ebenfalls zwei Schreibungen) ; eine Waise zeigt verwaisteLohnsaetze ;
+//   L7 lohnsaetze — Tabelle ↔ KV unter read_from.lohn = tables : EINE
+//      Transaktion (Migration 20261031173310), Bank
+//      lohnsaetze-tabelle-kv-pglite.test.js ;
+//   P0 praesenz — keine Regel über mehrere Einträge : jede Sitzung schreibt
+//      nur ihre Pastille, Aufräumen ist tolerant (praesenz-…-pglite (b)).
 //  PGlite, alle Migrationen, RLS echt, Schalter EIN. Alle Daten erfunden.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -84,6 +99,32 @@ describe("K1-UMZUG-U3 · Write-Skew · Regeln über mehrere Einträge : genau ei
     await frisch(LK, L0());
     const { erg } = await gleichzeitig(LK, null, ladenL, (w, d) => ({ ...w, loehne: { ...w.loehne, m9: { std: 12 + d } } }));
     expect((await serverWert(LK)).loehne.m9).toEqual({ std: 12 + genauEines(erg) });
+  });
+
+  it("L5 lohnsaetze : eigener Zusatz ↔ globaler Zusatz gleichzeitig → beide gewinnen, Vorrang beim Rechnen", async () => {
+    await frisch(LK, { ...L0(), loehne: { m1: { std: 14 }, m2: { std: 15 } }, funktionsZusaetze: { 150: 1 } });
+    const { erg } = await gleichzeitig(LK, null, ladenL, (w, d) => (d
+      ? { ...w, funktionsZusaetze: { ...w.funktionsZusaetze, 150: 2 } }
+      : { ...w, loehne: { ...w.loehne, m1: { ...w.loehne.m1, zusaetze: { 150: 3 } } } }));
+    expect(erg).toEqual(["ok", "ok"]);
+    const w = await serverWert(LK);
+    const { zusatzFuer } = await import("../../lib/lohn.js");
+    expect([zusatzFuer("150", w.loehne.m1, w), zusatzFuer("150", w.loehne.m2, w)], "m1 eigen, m2 global").toEqual([3, 2]);
+  });
+
+  it("L6 lohnsaetze : Person gelöscht ↔ dieselbe Person geändert → genau eines, nie eine Auferstehung", async () => {
+    for (let r = 0; r < 3; r++) {
+      await frisch(LK, L0());
+      const { erg } = await gleichzeitig(LK, null, ladenL, (w, d) => {
+        const loehne = { ...w.loehne };
+        if (d) loehne.m1 = { ...loehne.m1, std: 16 }; else delete loehne.m1;
+        return { ...w, loehne };
+      });
+      const s = genauEines(erg);
+      const m1 = (await serverWert(LK)).loehne.m1;
+      if (s === 0) expect(m1, "gelöscht bleibt gelöscht").toBeUndefined();
+      else expect(m1).toEqual({ std: 16, VA: 2, zusaetze: { N: 1 } });
+    }
   });
 
   it("K1 kaskade_journal : dieselbe Absicht gleichzeitig angelegt → eine Geburt, die zweite tritt bei, nie zwei offene", async () => {

@@ -175,6 +175,35 @@ describe("K1-UMZUG-U3 · kaskade_journal · Zeile statt Blob (KERN)", () => {
     }
   });
 
+  it("(h) Delta 2 (Deploy U3 @ 7a9136ea3, niedrig) : doppelte id im Wert → Blob-Rückfall, zwei Geräte, 0 Verlust, keine Zeile", async () => {
+    const doppelt = [{ id: "x", offen: false, erledigt: {} }, { id: "x", offen: false, erledigt: {} }];
+    await frisch(EIN, doppelt);
+    const geraete = [await geraet(0, EIN, { laden, lesen }), await geraet(1, EIN, { laden, lesen })];
+    await Promise.all(geraete.map((g) => imGeraet(g, () => nochmal(g, () => g.M.absichtSchreiben({ id: "h:" + g.d, art: "h", ziele: ["h" + g.d], zweige: ["y"] })))));
+    await nachklingen(geraete);
+    const wert = await serverWert(KK);
+    console.log("[U3-kaskade] (h) " + JSON.stringify({ blob: H.mess.setFamilie, koll: H.mess.kollisionFamilie, rpc: H.mess.rpc, ids: wert.map((e) => e.id) }));
+    expect(geraete.flatMap((g) => g.fehler)).toEqual([]);
+    expect(wert.map((e) => e.id).sort(), "beide neu, die Doppelten bleiben").toEqual(["h:0", "h:1", "x", "x"]);
+    expect(H.mess.setFamilie, "der ganze Wert (Rückfall)").toBeGreaterThanOrEqual(2);
+    expect(H.antworten.filter((a) => a && a.ok), "keine Zeile geschrieben").toEqual([]);
+  });
+
+  it("(i) Delta 2 : beschneiden — Gleichstand im Archiv mit EIN nach begonnenAm, nicht nach Position ; AUS wie heute", async () => {
+    const liste = Array.from({ length: 22 }, (_, i) => ({ id: "i" + i, offen: false, beendetAm: "2026-10-31T09:00:00.000Z",
+      begonnenAm: i < 2 ? `2026-10-31T08:0${i}:00.000Z` : new Date(Date.parse("2026-10-30T00:00:00.000Z") + i * 60000).toISOString() }));
+    const weg = {};
+    for (const [name, karte] of [["aus", {}], ["ein", EIN]]) {
+      await frisch(karte);
+      const A = await geraet(0, karte, { laden, lesen });
+      const r = await imGeraet(A, () => A.M._beschneidenFuerBank(liste));
+      const bleibt = new Set(r.map((e) => e.id));
+      weg[name] = liste.filter((e) => !bleibt.has(e.id)).map((e) => e.id);
+    }
+    expect(weg.aus, "AUS : nach Position, wie heute").toEqual(["i0", "i1"]);
+    expect(weg.ein, "EIN : die zwei ältesten nach begonnenAm").toEqual(["i2", "i3"]);
+  });
+
   it("(f) Rechte : die Tür urteilt wie die ganze Ersetzung, je Konto", async () => {
     await frisch(EIN, [{ id: "f:1", offen: true, erledigt: {} }]);
     for (const sub of [KONTO.A, KONTO.MA]) {

@@ -180,6 +180,25 @@ describe("K1-UMZUG-U3 · notifv2 · K : die KV-Kopie am KERN", () => {
     }
   });
 
+  it("(h) Delta 2 (Deploy U3 @ 7a9136ea3, niedrig) : kuerzen wählt das Älteste mit EIN nach created_at, nicht nach Position ; AUS wie heute", async () => {
+    const SK = "state:notifstatus";
+    const liste = Array.from({ length: 2002 }, (_, i) => ({ id: "h" + i, an: "dispo", typ: "nachricht", titel: "erfunden",
+      created_at: i < 2 ? `2026-10-31T10:0${i}:00.000Z` : new Date(Date.parse("2026-10-01T00:00:00.000Z") + i * 60000).toISOString() }));
+    const status = Object.fromEntries(liste.map((x) => [x.id, { g: 1 }]));
+    await q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", [SK, JSON.stringify(status)]);
+    const weg = {};
+    for (const [name, karte] of [["aus", {}], ["ein", EIN]]) {
+      await frisch(karte);
+      const A = await geraet(0, karte, { laden, lesen: [[NK, []], [SK, {}]] });
+      const r = await imGeraet(A, () => A.M._kuerzenFuerBank(liste));
+      const bleibt = new Set(r.map((x) => x.id));
+      weg[name] = liste.filter((x) => !bleibt.has(x.id)).map((x) => x.id);
+      expect(r.map((x) => x.id), name + " : die Reihenfolge der Liste bleibt").toEqual(liste.map((x) => x.id).filter((id) => bleibt.has(id)));
+    }
+    expect(weg.aus, "AUS : nach Position, wie heute").toEqual(["h0", "h1"]);
+    expect(weg.ein, "EIN : die zwei ältesten nach created_at").toEqual(["h2", "h3"]);
+  });
+
   it("(f) Rechte : die Tür urteilt wie die ganze Ersetzung, je Konto", async () => {
     for (const sub of [KONTO.A, KONTO.MA]) {
       await frisch(EIN, [glocke("f-1")]);

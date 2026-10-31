@@ -1024,7 +1024,7 @@ async function kuerzen(liste) {
   }
   const zuViel = liste.length - NOTIF_WEICH;
   const weg = new Set();
-  for (const x of liste) {                    // du plus ancien au plus récent
+  for (const x of nachAlter(liste)) {         // du plus ancien au plus récent — K1-UMZUG-U3 Delta 2 : mit EIN nach created_at (Dateiende)
     if (weg.size >= zuViel) break;
     if (behandelt.has(x.id)) weg.add(x.id);
   }
@@ -2307,3 +2307,16 @@ export function zuweisungIstNeuAufDerZelle({ stammdaten = null, zelle = null, zu
 import { u3ZeilenAnmelden } from "../../lib/umzugU3Zeilen.js";
 try { u3ZeilenAnmelden({ domaene: "notifv2", re: /^state:notifv2$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
 catch (e) { console.warn("[umzug-u3] notifv2 nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
+
+// K1-UMZUG-U3 Delta 2 (Deploy-Urteil U3 @ 7a9136ea3, niedrig) — mit EIN ist
+// die Reihenfolge von state:notifv2 die der Zeilen (KERN), nicht die Ankunft :
+// `kuerzen` wählt das Älteste dann nach created_at (stabil, Position als
+// Gleichstand). Die Liste selbst bleibt in ihrer Reihenfolge. AUS : wie heute.
+import { zeileSchreibenAn as notifZeileAn } from "../../lib/schreibZeile.js";
+function nachAlter(liste) {
+  const an = (() => { try { return notifZeileAn("notifv2"); } catch { return false; } })();
+  if (!an) return liste;
+  const t = (x) => { const v = Date.parse((x && x.created_at) || ""); return Number.isFinite(v) ? v : -Infinity; };
+  return liste.map((x, i) => [x, i]).sort((a, b) => (t(a[0]) - t(b[0])) || (a[1] - b[1])).map(([x]) => x);
+}
+export const _kuerzenFuerBank = (liste) => kuerzen(liste);
