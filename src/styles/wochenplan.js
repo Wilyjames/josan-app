@@ -41,7 +41,7 @@
 //  Bank : scripts/r363/wochenplan-schirm-bank.mjs (390, 430, 1440 ; T12/T13
 //  messen die Ansicht « Woche » am Telefon).
 // ============================================================
-import { C } from "./tokens.js";
+// r363.6 · FEHLER 123 (Digue wortlaut-444) : nur Jetons der Maison (var(--…)) — keine Farbe aus C mehr, also kein Import.
 
 const T = '.wm-scroll[data-ansicht="tag"]';
 const WO = '.wm-scroll[data-ansicht="woche"]';
@@ -86,14 +86,14 @@ export const WOCHENPLAN_CSS = `
  .wm .wm-head>.wm-navi>.wm-navi-knopf{justify-content:center;text-align:center}
 
  /* der Umschalter Tag | Woche */
- .wm .wm-ansicht{display:inline-flex;gap:4px;padding:2px;border-radius:999px;background:${C.lineSoft};border:1px solid ${C.line};margin-left:auto}
+ .wm .wm-ansicht{display:inline-flex;gap:4px;padding:2px;border-radius:999px;background:var(--linie-weich);border:1px solid var(--linie);margin-left:auto}
  .wm .wm-ansicht .pa2-chip{min-height:var(--tap,44px);min-width:52px;padding:0 12px;justify-content:center}
 
  /* ① die Tag-Leiste : der gewählte Tag ist voll, heute bleibt golden umrandet */
  .wm .wm-tage-leiste .wm-tag-knopf{min-height:var(--tap,44px)}
- .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus{background:${C.ink};border-color:${C.ink};color:${C.card};box-shadow:0 4px 12px rgba(26,39,56,.22)}
- .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus b,.wm .wm-tage-leiste .wm-tag-knopf.wm-fokus span,.wm .wm-tage-leiste .wm-tag-knopf.wm-fokus i{color:${C.card}}
- .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus.today{box-shadow:0 0 0 2px ${C.prim},0 4px 12px rgba(26,39,56,.22)}
+ .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);box-shadow:0 4px 12px color-mix(in srgb,var(--schleier) 44%,transparent)}
+ .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus b,.wm .wm-tage-leiste .wm-tag-knopf.wm-fokus span,.wm .wm-tage-leiste .wm-tag-knopf.wm-fokus i{color:var(--flaeche)}
+ .wm .wm-tage-leiste .wm-tag-knopf.wm-fokus.today{box-shadow:0 0 0 2px var(--akzent),0 4px 12px color-mix(in srgb,var(--schleier) 44%,transparent)}
 
  /* ① ein Tag im Fokus : kein Quer-Rollen, die Schichten untereinander */
  /* kein Quer-Rollen ; nur wenn der Kasten offen ist (maxH am Element), rollt
@@ -133,12 +133,12 @@ export const WOCHENPLAN_CSS = `
  .wm .wm-linien .wm-k1 .wm-dup,.wm .wm-linien .wm-k1 .wm-del{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap,44px);min-height:var(--tap,44px);opacity:1;border-radius:12px;margin:0}
  .wm .wm-linien .wm-leer .wm-tag-plus{min-width:var(--tap,44px);min-height:var(--tap,44px)}
  .wm ${T} .wm-card{padding-top:var(--sp-1,4px)}
- .wm ${T} .wm-k1 .wm-dup,.wm ${T} .wm-k1 .wm-del{font-size:var(--fs-xl);color:${C.slate};transition:background .12s,color .12s}
- .wm ${T} .wm-k1 .wm-dup:active,.wm ${T} .wm-k1 .wm-del:active{background:${C.lineSoft}}
- .wm ${T} .wm-k1 .wm-del.kaskade{color:${C.amber}}
+ .wm ${T} .wm-k1 .wm-dup,.wm ${T} .wm-k1 .wm-del{font-size:var(--fs-xl);color:var(--tx-muted);transition:background .12s,color .12s}
+ .wm ${T} .wm-k1 .wm-dup:active,.wm ${T} .wm-k1 .wm-del:active{background:var(--linie-weich)}
+ .wm ${T} .wm-k1 .wm-del.kaskade{color:var(--st-warn)}
  /* der leere Tag sagt, was der Tipp tut (Text aus seinem title) */
  .wm ${T} .wm-leer{flex-direction:row;align-items:center;justify-content:center;gap:var(--sp-2,8px)}
- .wm ${T} .wm-leer .wm-tag-plus{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:${C.slate};font-weight:600}
+ .wm ${T} .wm-leer .wm-tag-plus{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--tx-muted);font-weight:600}
  .wm ${T} .wm-leer .wm-tag-plus:after{content:attr(title);font-size:var(--fs-sm)}
  .wm ${T} .wm-leer:has(.wm-luecke-t) .wm-tag-plus{width:auto;flex:1 1 auto}
 
@@ -174,37 +174,37 @@ export const WOCHENPLAN_CSS = `
  .wm .wm-band-tun:not(.wm-blatt-offen)>.wm-zl-plus{display:none}
  .wm .wm-band-tun:not(.wm-blatt-offen) .wm-schicht-tuer{display:flex;flex:1 1 auto;border:0;background:none;box-shadow:none;padding:0}
  .wm .wm-band-tun:not(.wm-blatt-offen) .wm-schicht-tuer>button:not(.wm-tuer-kopf){display:none}
- .wm .wm-band-tun .wm-schicht-tuer>.wm-tuer-kopf{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:var(--tap,44px);border-radius:12px;border:0;background:${C.ink};color:${C.card};font-weight:700;font-size:var(--fs-md)}
- .wm .wm-band-tun .wm-mehr{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:var(--tap,44px);height:var(--tap,44px);border-radius:12px;border:1px solid ${C.line};background:${C.card};color:${C.ink};font:inherit;font-size:var(--fs-xl);font-weight:800;line-height:1;cursor:pointer}
+ .wm .wm-band-tun .wm-schicht-tuer>.wm-tuer-kopf{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:var(--tap,44px);border-radius:12px;border:0;background:var(--tinte);color:var(--flaeche);font-weight:700;font-size:var(--fs-md)}
+ .wm .wm-band-tun .wm-mehr{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:var(--tap,44px);height:var(--tap,44px);border-radius:12px;border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-xl);font-weight:800;line-height:1;cursor:pointer}
  .wm .wm-band-tun:not(.wm-blatt-offen)>.wm-band-tag{flex:0 0 auto;align-self:center}
 
  /* das Blatt von unten */
  .wm .wm-band:has(.wm-blatt-offen){z-index:1000}
- .wm .wm-blatt-schleier{display:block;position:fixed;inset:0;z-index:1000;background:rgba(12,24,38,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+ .wm .wm-blatt-schleier{display:block;position:fixed;inset:0;z-index:1000;background:color-mix(in srgb,var(--schleier) 84%,transparent);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
  .wm .wm-band-tun.wm-blatt-offen{position:fixed;left:0;right:0;bottom:0;z-index:1001;margin:0;width:auto;max-height:82vh;overflow-y:auto;overscroll-behavior:contain;
   display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2,8px);padding:var(--sp-4,16px) var(--sp-4,16px) calc(var(--sp-4,16px) + env(safe-area-inset-bottom));
-  background:${C.card};border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(12,24,38,.24)}
- .wm .wm-blatt-offen>.wm-blatt-titel{display:block;grid-column:1/-1;font-size:var(--fs-lg);font-weight:800;color:${C.ink};padding:4px 2px 8px;border-bottom:1px solid ${C.lineSoft};margin-bottom:4px;overflow-wrap:break-word;min-width:0}
- .wm .wm-blatt-offen>.wm-blatt-titel:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:${C.line};margin:-6px auto 12px}
+  background:var(--flaeche);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px color-mix(in srgb,var(--schleier) 48%,transparent)}
+ .wm .wm-blatt-offen>.wm-blatt-titel{display:block;grid-column:1/-1;font-size:var(--fs-lg);font-weight:800;color:var(--tinte);padding:4px 2px 8px;border-bottom:1px solid var(--linie-weich);margin-bottom:4px;overflow-wrap:break-word;min-width:0}
+ .wm .wm-blatt-offen>.wm-blatt-titel:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--linie);margin:-6px auto 12px}
  .wm .wm-blatt-offen .wm-schicht-tuer{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-2,8px);border:0;background:none;box-shadow:none;padding:0}
  .wm .wm-blatt-offen .wm-schicht-tuer>.wm-tuer-kopf{grid-column:1/-1}
- .wm .wm-blatt-offen .wm-schicht-tuer>button{min-height:var(--tap,44px);border:1px solid ${C.line};border-radius:12px;background:${C.paper};color:${C.ink};font-weight:700}
+ .wm .wm-blatt-offen .wm-schicht-tuer>button{min-height:var(--tap,44px);border:1px solid var(--linie);border-radius:12px;background:var(--grund);color:var(--tinte);font-weight:700}
  .wm .wm-blatt-offen .wm-schicht-tuer>button .wm-kurz{display:inline}
  .wm .wm-blatt-offen .wm-schicht-tuer>button .wm-lang{display:none}
  .wm .wm-blatt-offen>.wm-zl-plus{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:var(--tap,44px);border-radius:12px;margin:0;font-size:var(--fs-md)}
- .wm .wm-blatt-offen>.wm-zl-plus.wm-zl-loeschen{color:${C.red};border-color:${C.redSoft};background:${C.card}}
+ .wm .wm-blatt-offen>.wm-zl-plus.wm-zl-loeschen{color:var(--st-gefahr);border-color:var(--st-gefahr-fl);background:var(--flaeche)}
  .wm .wm-blatt-offen>.wm-zl-plus[data-anker="wochenplan.zeile-loeschen"]{margin-top:var(--sp-2,8px)}
  .wm .wm-blatt-offen>.wm-zl-plus[data-anker="wochenplan.zeile-loeschen"]~.wm-zl-plus[data-anker="wochenplan.baustelle-loeschen"]{margin-top:var(--sp-2,8px)}
  .wm .wm-blatt-offen>.wm-band-tag{grid-column:1/-1;justify-self:start}
- .wm .wm-blatt-offen>.wm-blatt-zu{display:inline-flex;align-items:center;justify-content:center;grid-column:1/-1;min-height:var(--tap,44px);border-radius:12px;border:0;background:${C.lineSoft};color:${C.ink};font:inherit;font-weight:700;font-size:var(--fs-md);cursor:pointer;margin-top:var(--sp-1,4px)}
+ .wm .wm-blatt-offen>.wm-blatt-zu{display:inline-flex;align-items:center;justify-content:center;grid-column:1/-1;min-height:var(--tap,44px);border-radius:12px;border:0;background:var(--linie-weich);color:var(--tinte);font:inherit;font-weight:700;font-size:var(--fs-md);cursor:pointer;margin-top:var(--sp-1,4px)}
  .wm .wm-blatt-offen>.wm-mehr{display:none}
  /* Zeile hoch / runter : im Blatt mit ihrem Wort (aus aria-label) */
  .wm .wm-blatt-offen>.wm-zl-plus[aria-label]:after{content:attr(aria-label);margin-left:6px;font-weight:600}
  .wm .wm-blatt-offen>.wm-zl-plus:disabled{opacity:.45}
- [data-theme=dark] .wm .wm-band-tun.wm-blatt-offen{background:${C.nachtFlaeche}}
- [data-theme=dark] .wm .wm-blatt-offen>.wm-blatt-titel{color:${C.card};border-bottom-color:${C.nachtLinie}}
- [data-theme=dark] .wm .wm-blatt-offen .wm-schicht-tuer>button,[data-theme=dark] .wm .wm-band-tun .wm-mehr{background:${C.nachtTief};border-color:${C.nachtLinie};color:${C.card}}
- [data-theme=dark] .wm .wm-blatt-offen>.wm-blatt-zu{background:${C.nachtLinie};color:${C.card}}
+ [data-theme=dark] .wm .wm-band-tun.wm-blatt-offen{background:var(--flaeche-tief)}
+ [data-theme=dark] .wm .wm-blatt-offen>.wm-blatt-titel{color:var(--tinte);border-bottom-color:var(--linie)}
+ [data-theme=dark] .wm .wm-blatt-offen .wm-schicht-tuer>button,[data-theme=dark] .wm .wm-band-tun .wm-mehr{background:var(--grund);border-color:var(--linie);color:var(--tinte)}
+ [data-theme=dark] .wm .wm-blatt-offen>.wm-blatt-zu{background:var(--linie);color:var(--tinte)}
 }
 
 /* ---- r363.6 · Wochenplan am Rechner : ruhig und hochwertig ----
