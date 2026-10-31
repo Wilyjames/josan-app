@@ -23,24 +23,14 @@ import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET } from "../storage.js";
 import { ZEILEN_DOMAENEN, zeileSchreiben, zeileSchreibenAn, netzFehler } from "../schreibZeile.js";
 
 export const D9_KERN = Object.freeze([
-  { domaene: "chat", re: /^chat:konv:.+$/, teile: [{ teil: "", pfad: "messages", form: "liste" }] },
   { domaene: "dispomsgs", re: /^state:dispomsgs$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "baustellenfotos", re: /^state:baustellenfotos$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "dateien_status", re: /^state:dateien_status$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "dateien_archiv", re: /^state:dateien_archiv$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "dokumentation_regeln", re: /^state:dokumentation_regeln$/, teile: [{ teil: "schwellen", pfad: "schwellen", form: "wert" }] },
-  { domaene: "ln_postfach", re: /^state:ln_postfach$/, teile: [{ teil: "kwAbschluesse", pfad: "kwAbschluesse", form: "liste" }, { teil: "erwartungen", pfad: "erwartungen", form: "liste" }] },
-  { domaene: "statistik", re: /^state:statistik$/, teile: [{ teil: "zuordnungen", pfad: "zuordnungen", form: "objekt" }, { teil: "eigeneKosten", pfad: "eigeneKosten", form: "liste" }, { teil: "papierkorb", pfad: "papierkorb", form: "liste" }, { teil: "einstellungen", pfad: "einstellungen", form: "wert" }] },
-  { domaene: "statistik_befunde", re: /^state:statistik_befunde$/, teile: [{ teil: "befunde", pfad: "befunde", form: "liste" }] },
-  { domaene: "statistik_entscheidungen", re: /^state:statistik_entscheidungen$/, teile: [{ teil: "entscheidungen", pfad: "entscheidungen", form: "liste" }] },
-  { domaene: "projekte", re: /^state:projekte$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
-  { domaene: "nachtraege", re: /^state:nachtraege$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "kundenkataloge", re: /^state:kundenkataloge$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "qm_freigaben", re: /^state:qm_freigaben$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
-  { domaene: "nichtkonformitaeten", re: /^state:nichtkonformitaeten$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "nachfassen", re: /^state:nachfassen$/, teile: [{ teil: "eintraege", pfad: "eintraege", form: "objekt" }] },
-  { domaene: "auditmappen", re: /^state:auditmappen$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
-  { domaene: "anschlaege", re: /^state:anschlaege$/, teile: [{ teil: "items", pfad: "items", form: "liste" }, { teil: "rufe", pfad: "rufe", form: "wert" }] },
   { domaene: "anschlag_lesungen", re: /^state:anschlag_lesungen$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "brett", re: /^state:brett$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "brettack", re: /^state:brettack$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
@@ -48,16 +38,11 @@ export const D9_KERN = Object.freeze([
   { domaene: "lehren", re: /^state:lehren$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "steuerfaelle", re: /^state:steuerfaelle$/, teile: [{ teil: "faeden", pfad: "faeden", form: "objekt" }] },
   { domaene: "distanzmatrix", re: /^state:distanzmatrix$/, teile: [{ teil: "eintraege", pfad: "eintraege", form: "objekt" }] },
-  { domaene: "finanzen", re: /^state:finanzen$/, teile: [{ teil: "rechnungen", pfad: "rechnungen", form: "liste" }, { teil: "ausgaben", pfad: "ausgaben", form: "liste" }, { teil: "kostenmodell", pfad: "kostenmodell", form: "liste" }, { teil: "matpreise", pfad: "matpreise", form: "objekt" }, { teil: "reglinks", pfad: "reglinks", form: "objekt" }, { teil: "regZeit", pfad: "regZeit", form: "objekt" }] },
   { domaene: "aufgabenerinnerung", re: /^state:aufgabenerinnerung$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "aufgabenerinnerung_zurueck", re: /^state:aufgabenerinnerung-zurueck$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
-  { domaene: "buero", re: /^state:buero$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "bueroabschluss", re: /^state:bueroabschluss$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "buerokonfig", re: /^state:buerokonfig$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
   { domaene: "monatsabschluss", re: /^state:monatsabschluss$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
-  { domaene: "lnklaerung", re: /^state:lnklaerung$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
-  { domaene: "sakrakanal", re: /^state:sakrakanal$/, teile: [{ teil: "messages", pfad: "messages", form: "liste" }] },
-  { domaene: "baustelle_delete_audit", re: /^state:baustelle_delete_audit$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "admin_reset_audit", re: /^state:admin_reset_audit$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "showroom", re: /^state:showroom$/, teile: [{ teil: "", pfad: null, form: "liste" }] },
   { domaene: "abschluss", re: /^state:abschluss$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
@@ -79,6 +64,33 @@ export const D9_EIGENER_SCHLUESSEL = Object.freeze([
 
 /** Offen (Runbook) : zusammengesetzte Kennung, der KERN kennt nur `id`. */
 export const D9_OFFEN = Object.freeze(["dokumentkatalog", "baustellenfotos_papierkorb"]);
+
+// WRITE-SKEW (Pflicht-Nachtrag 31.10.) — diese Domänen bleiben BLOB (Lösung a) :
+// eine Regel geht über MEHRERE Einträge desselben Schlüssels (Eindeutigkeit
+// über ein Nicht-id-Feld, « schon offen / schon vorgeschlagen », Nummernkreis,
+// Summe). Heute hält sie das CAS des GANZEN Schlüssels (zwei gleichzeitige
+// Gesten : die zweite kollidiert, liest neu, die Regel greift) ; je Zeile
+// kollidierten nur noch Gesten auf DERSELBEN Zeile. Darum NICHT am KERN
+// angemeldet (weder Migration 20261031540200 noch D9_KERN) : ein Schalter
+// read_from["schreib_zeile.<d>"] = "ein" bliebe wirkungslos (Bank).
+// Zurück an den KERN erst mit einer Wächter-Zeile (b) oder `pruefen` (U1).
+export const D9_BLOB_WRITE_SKEW = Object.freeze([
+  { domaene: "chat", schluessel: "chat:konv:d9-ws", pfad: "messages", form: "liste", regel: "sendeSchluessel eindeutig je Faden (chat/repository.js schonGesendet) ; CHAT_MAX-Rückhalt" },
+  { domaene: "nichtkonformitaeten", schluessel: "state:nichtkonformitaeten", pfad: null, form: "liste", regel: "schon_erfasst : eine offene NK je Objekt (lib/audit/nichtkonformitaeten.js)" },
+  { domaene: "auditmappen", schluessel: "state:auditmappen", pfad: null, form: "liste", regel: "schon_angelegt : Titel eindeutig (data/repositories/auditMappe.js:181)" },
+  { domaene: "statistik_befunde", schluessel: "state:statistik_befunde", pfad: "befunde", form: "liste", regel: "ein offener Befund je Gegenstand (statistik/befunde.js:119)" },
+  { domaene: "statistik_entscheidungen", schluessel: "state:statistik_entscheidungen", pfad: "entscheidungen", form: "liste", regel: "ein Vorschlag « Vorgeschlagen » je Gegenstand (statistik/entscheidungen.js:90)" },
+  { domaene: "ln_postfach", schluessel: "state:ln_postfach", pfad: "kwAbschluesse", form: "liste", regel: "woche_schon_abgeschlossen : ein offener Abschluss je KW (ln/postfachRepository.js:200)" },
+  { domaene: "lnklaerung", schluessel: "state:lnklaerung", pfad: null, form: "liste", regel: "schonGefragt : eine offene Klärung je Datei (ln/klaerung.js:82)" },
+  { domaene: "sakrakanal", schluessel: "state:sakrakanal", pfad: "messages", form: "liste", regel: "clientRequestId / Zwilling eindeutig (ln/kanalRepository.js:91)" },
+  { domaene: "projekte", schluessel: "state:projekte", pfad: null, form: "liste", regel: "Projekt-Referenz eindeutig (Doublon-Prüfung über die Liste)" },
+  { domaene: "nachtraege", schluessel: "state:nachtraege", pfad: null, form: "liste", regel: "Nummernkreis / Kandidat « schon gestellt » (nachtragKandidaten)" },
+  { domaene: "finanzen", schluessel: "state:finanzen", pfad: "rechnungen", form: "liste", regel: "Rechnungsnummern, Summen über Teile (rechnungen ↔ ausgaben ↔ kostenmodell)" },
+  { domaene: "statistik", schluessel: "state:statistik", pfad: "eigeneKosten", form: "liste", regel: "Summen über zuordnungen/eigeneKosten, einstellungen ↔ Teile" },
+  { domaene: "baustelle_delete_audit", schluessel: "state:baustelle_delete_audit", pfad: null, form: "liste", regel: "alterVersuch : ein Versuch je Baustelle (Kaskade)" },
+  { domaene: "buero", schluessel: "state:buero", pfad: null, form: "liste", regel: "clientRequestId / gleicher Inhalt eindeutig (lohn/buero.js:261, :299)" },
+  { domaene: "anschlaege", schluessel: "state:anschlaege", pfad: "items", form: "liste", regel: "clientRequestId / gleicher Inhalt über items (anschlaege/repository.js:91, :118) ; rufe ↔ items" },
+]);
 
 const kennung = (z) => (z && typeof z === "object" ? String(z.id || "") : String(z == null ? "" : z));
 

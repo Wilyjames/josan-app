@@ -9,9 +9,9 @@ Kein Prod-Zugriff durch das Los. Die Schritte unten führt der Deploy-Agent aus,
 |---|---|
 | `20261031540000_d9_zeilentabelle_ohne_spiegel.sql` | Tabelle `rest_kv_eintraege` (eine Zeile je Entität, `daten jsonb`, `kv_version`) + Spiegel `kvs_<d>` / Parität / Register für die sieben Schlüssel ohne Spiegel: `baustelle_delete_audit`, `admin_reset_audit`, `showroom`, `abschluss`, `app_ui` (`app:ui`), `woerterbuch`, `erloeszuordnung` |
 | `20261031540100_d9_index_tuer.sql` | Tür `d9_index_setzen(p_key, p_ops)` für `state:fileindex` und `state:chatindex` (Listen von Kennungen, die der KERN nicht je Eintrag kann). CAS je Kennung (`erwartet`), Zeile je Kennung in `kv_zeilen`, KV-Kopie in derselben Transaktion. Prüfung `d9_index_paritaet(key, anwenden)` |
-| `20261031540200_d9_kern_anmeldung.sql` | 41 Zeilen in `kv_zeilen_domaenen` (`los = 'D9'`), damit `kv_zeilen_setzen` (KERN) diese Domänen schreibt |
+| `20261031540200_d9_kern_anmeldung.sql` | 26 Zeilen in `kv_zeilen_domaenen` (`los = 'D9'`), damit `kv_zeilen_setzen` (KERN) diese Domänen schreibt. 15 weitere bleiben wegen Write-Skew BLOB (Abschnitt « Write-Skew ») |
 
-Client: `src/lib/umzug/d9.js` meldet dieselben 41 Domänen an (`zeilenDomaeneAnmelden`) und hängt die Index-Tür an den KERN-Haken (`zeilenTuerSetzen`). Geladen wird das Modul in `src/main.jsx:12`.
+Client: `src/lib/umzug/d9.js` meldet dieselben 26 Domänen an (`zeilenDomaeneAnmelden`) und hängt die Index-Tür an den KERN-Haken (`zeilenTuerSetzen`). Geladen wird das Modul in `src/main.jsx:12`.
 
 **Querschreiber.** Kaskade, Backup/Reset, Demo, Duplikation, Löschgeste und Eigen-Weg rufen alle `sSet` auf. Bei EIN schreibt der Haken die Zeile. Die Bank prüft, dass dabei keine Blob-Schreibung entsteht. Demo-Schlüssel (`demo:`) gehen immer den heutigen Weg.
 
@@ -20,7 +20,9 @@ Client: `src/lib/umzug/d9.js` meldet dieselben 41 Domänen an (`zeilenDomaeneAnm
 `app_config.read_from["schreib_zeile.<domaene>"] = "ein"`, je Domäne. Fehlt der Eintrag oder hat er einen anderen Wert, gilt AUS: Es bleibt der heutige Weg, Byte für Byte.
 
 Domänen am KERN (`<d>` = Name in `kv_zeilen_domaenen`):
-chat, dispomsgs, baustellenfotos, dateien_status, dateien_archiv, dokumentation_regeln, ln_postfach, statistik, statistik_befunde, statistik_entscheidungen, projekte, nachtraege, kundenkataloge, qm_freigaben, nichtkonformitaeten, nachfassen, auditmappen, anschlaege, anschlag_lesungen, brett, brettack, ketten, lehren, steuerfaelle, distanzmatrix, finanzen, aufgabenerinnerung, aufgabenerinnerung_zurueck, buero, bueroabschluss, buerokonfig, monatsabschluss, lnklaerung, sakrakanal, baustelle_delete_audit, admin_reset_audit, showroom, abschluss, app_ui, woerterbuch, erloeszuordnung.
+dispomsgs, baustellenfotos, dateien_status, dateien_archiv, dokumentation_regeln, kundenkataloge, qm_freigaben, nachfassen, anschlag_lesungen, brett, brettack, ketten, lehren, steuerfaelle, distanzmatrix, aufgabenerinnerung, aufgabenerinnerung_zurueck, bueroabschluss, buerokonfig, monatsabschluss, admin_reset_audit, showroom, abschluss, app_ui, woerterbuch, erloeszuordnung.
+
+**Nicht am KERN (Write-Skew, bleiben BLOB):** chat, nichtkonformitaeten, auditmappen, statistik_befunde, statistik_entscheidungen, ln_postfach, lnklaerung, sakrakanal, projekte, nachtraege, finanzen, statistik, baustelle_delete_audit, buero, anschlaege. Ein Schalter `schreib_zeile.<d>` für diese Domänen bleibt wirkungslos. Die Bank beweist das.
 
 Domänen an der Index-Tür: fileindex, chatindex.
 
@@ -163,3 +165,72 @@ D9 meldet die beiden Domänen danach mit `"id": [...]` im Spec an. Das ist eine 
 - **Eigen-Schlüssel (D6-Befund).** Hat ein Konto einen Schlüssel nur zum Teil gelesen (`window.storage.alsTeilGelesen`, kvEigen), nimmt es nie eine Tür. Das gilt für alle KERN-Anmeldungen und die Index-Tür (`d9.js`, Wache wie D5) sowie für `plan_week` (`_d9An(tag)`).
   - Bank (MA `plan:week:*`; EL ohne `lohn.betraege_lesen` mit `monatsabschluss`, `buerokonfig`, `bueroabschluss`; unter RLS): AUS = EIN, nie eine Tür, 0 Lesefehler. Die Schreibung wird in beiden Stellungen gleich abgewiesen, weil `schreiben: nein` für Teilsicht gilt.
   - Ohne die Wache ist die Bank rot (plan_week: Tür gerufen).
+
+## Write-Skew (Pflicht-Nachtrag 31.10.), umgesetzt
+
+**Problem.** Heute schützt das CAS auf den ganzen Schlüssel auch Regeln über mehrere Einträge. Je Zeile kollidieren nur noch Schreibungen auf dieselbe Zeile.
+
+**Inventar.** Gesucht wurde in den Repositories jeder D9-Domäne nach Prüfungen auf der ganzen Liste vor dem Schreiben (`.some(`, `.find(`, `filter(...).length`, Summen, `max(`, « schon / bereits », Nummern).
+
+**Lösungen.**
+- (a) Die Domäne bleibt BLOB: nicht in `kv_zeilen_domaenen`, nicht in `D9_KERN`. Liste in `D9_BLOB_WRITE_SKEW` (`src/lib/umzug/d9.js`).
+- (c) Server: Die Regel wird in der Tür selbst durchgesetzt.
+- Zeile: Die Regel liegt in einem einzigen Eintrag. Das CAS je Zeile schützt sie genauso wie heute.
+
+**Bank** in `src/__tests__/umzug/d9-pglite.test.js`, Tests « WRITE-SKEW ». Ablauf je Regel:
+1. Zwei Geräte lesen gleichzeitig (Schranke).
+2. Beide prüfen die Regel auf ihrem Stand.
+3. Beide schreiben.
+
+Erwartet wird, dass genau eines durchkommt. Das andere bekommt eine benannte Kollision, liest neu, und die Regel greift.
+
+### (a) BLOB — Regel über mehrere Einträge
+
+Ergebnis je Domäne: `ok/regel`, 1 Kollision (ganzer Schlüssel), 0 Zeilen-RPC. Mit Schalter EIN antwortet `kv_zeilen_setzen` mit « nicht angemeldet ».
+
+| Domäne | Regel (Fundstelle) |
+|---|---|
+| chat | `sendeSchluessel` eindeutig je Faden (`chat/repository.js` `schonGesendet`); `CHAT_MAX`-Rückhalt |
+| nichtkonformitaeten | `schon_erfasst`: eine offene NK je Objekt (`lib/audit/nichtkonformitaeten.js`) |
+| auditmappen | `schon_angelegt`: Titel eindeutig (`data/repositories/auditMappe.js:181`) |
+| statistik_befunde | ein offener Befund je Gegenstand (`statistik/befunde.js:119`) |
+| statistik_entscheidungen | ein Vorschlag « Vorgeschlagen » je Gegenstand (`statistik/entscheidungen.js:90`) |
+| ln_postfach | `woche_schon_abgeschlossen`: ein offener Abschluss je KW (`ln/postfachRepository.js:200`) |
+| lnklaerung | `schonGefragt`: eine offene Klärung je Datei (`ln/klaerung.js:82`) |
+| sakrakanal | `clientRequestId` / Zwilling eindeutig (`ln/kanalRepository.js:91`) |
+| projekte | Projekt-Referenz eindeutig (Doublon-Prüfung über die Liste) |
+| nachtraege | Nummernkreis; Kandidat « schon gestellt » (`nachtragKandidaten`) |
+| finanzen | Rechnungsnummern; Summen über die Teile rechnungen, ausgaben und kostenmodell |
+| statistik | Summen über zuordnungen und eigeneKosten; einstellungen hängt an den anderen Teilen |
+| baustelle_delete_audit | `alterVersuch`: ein Versuch je Baustelle (Kaskade) |
+| buero | `clientRequestId` / gleicher Inhalt eindeutig (`lohn/buero.js:261`, `:299`) |
+| anschlaege | `clientRequestId` / gleicher Inhalt über items (`anschlaege/repository.js:91`, `:118`); rufe hängt an items |
+
+Zurück an den KERN geht eine dieser Domänen erst, wenn eine der folgenden Bedingungen erfüllt ist:
+- Eine Wächter-Zeile (b) wird mitgeschrieben, z. B. ein Zähler- oder Merkmal-Eintrag in der Spezifikation, den jede solche Geste mitändert.
+- Für chat: Die Nachrichten-Kennung wird aus `sendeSchluessel` abgeleitet. Dann wird die Eindeutigkeit zur Eindeutigkeit der Kennung.
+- Die KERN-Erweiterung `pruefen` (U1) ist da.
+
+### Zeilen-Regeln — bleiben am KERN, die Regel liegt in der Zeile
+
+Ergebnis je Regel: `ok/regel`. Genau eine benannte Kollision `{teil, id}` dieser Zeile. Die Nummer zählt genau um +1. Kein ganzer Wert, Parität 0.
+
+| Domäne | Regel | Warum zeilenlokal |
+|---|---|---|
+| monatsabschluss | « Monat bereits geschlossen » (`abschluss/repository.js:204`) | Der Status steht im Eintrag des Monats |
+| bueroabschluss | « Büro-Monat bereits geschlossen » (`lohn/buero.js:717`) | dito. Die Prüfung, dass `buero`-Einträge im Monat liegen, geht über Schlüssel hinweg und war schon heute ohne gemeinsames CAS (unverändert) |
+| aufgabenerinnerung, aufgabenerinnerung_zurueck | « schon erledigt / schon zurück » je Aufgabe | ein Eintrag je Aufgabe |
+| nachfassen | Nachfass-Nummer je Schlüssel (`audit/nachfassenRepository.js:106`) | Die Nummer steht im Eintrag desselben Schlüssels |
+| ketten | `schon_erledigt` / `schon_abgebrochen` (`ketten/repository.js:724`, `:1022`) | Die Schritte stehen in der Kette, also einem Eintrag. Abwesenheiten werden über Schlüssel hinweg gelesen (unverändert) |
+| lehren | `schon_geschlossen` (`erfahrung/repository.js:193`) | Ereignisse im Eintrag |
+| steuerfaelle | `clientRequestId` je Faden (`einsatzsteuerung/repository.js:89`) | Die Historie steht im Faden, also einem Eintrag |
+
+Ohne Regel über mehrere Einträge (nur `find` nach `id` oder Anhängen mit `uid()`): dispomsgs, baustellenfotos, dateien_status, dateien_archiv, dokumentation_regeln, kundenkataloge, qm_freigaben, anschlag_lesungen, brett, brettack, distanzmatrix, buerokonfig, admin_reset_audit, showroom, abschluss, app_ui, woerterbuch, erloeszuordnung.
+
+### (c) Server
+
+- **fileindex, chatindex**: Jede Kennung steht höchstens einmal in der Liste. `d9_index_setzen` fügt mit `dazu` idempotent ein. Bank: Zwei Geräte fügen gleichzeitig dieselbe Kennung ein. Beide sind ok, die Kennung steht genau einmal, kein ganzer Wert.
+- **plan_week**:
+  - Das CAS je Kasten (`plan_woche_schreiben`, `p_gelesen`) ist schon heute die Regel im Tabellen-Modus. D9 legt nur die KV-Kopie auf den Server.
+  - Bank `d9-plan-week-pglite`: gleicher Kasten → genau ein `kasten_geaendert`.
+  - Dieselbe Person in zwei verschiedenen Kästen gleichzeitig ist im Tabellen-Modus heute schon möglich und durch D9 unverändert. Es ist kein neuer Write-Skew. Vermerkt als offener Punkt Planung, nicht D9.

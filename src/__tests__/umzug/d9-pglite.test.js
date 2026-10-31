@@ -3,7 +3,7 @@
 //  K1-UMZUG-U1 (066f9191b). Harness wie kern-schreib-zeile-pglite (Server
 //  echt : PGlite, ALLE Migrationen ; zwei Geräte = zwei Modulgraphen,
 //  `window.storage` mit der CAS-Mechanik von supabase.js).
-//  JE DOMÄNE (D9_KERN, 41) :
+//  JE DOMÄNE (D9_KERN, 26 — 15 bleiben wegen Write-Skew BLOB, D9_BLOB_WRITE_SKEW) :
 //   (a) EIN : zwei Geräte, verschiedene Einträge gleichzeitig → 0 Kollision,
 //       0 Verlust, 0 Blob-Schreibung ; Parität Zeilen = KV-Kopie ;
 //   (b) EIN : dieselbe Entität auf zwei Geräten → genau EINE benannte
@@ -531,6 +531,115 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
       const code = fs.readFileSync("supabase/migrations/" + f, "utf8").split("\n").filter((z) => !/^\s*--/.test(z)).join("\n");
       expect(code, f).not.toMatch(/role_permissions|alter policy|(insert into|update|delete from) public\.app_config/i);
       expect([...code.matchAll(/create policy (\w+) on public\.(\w+)/g)].map((m) => m[2]).filter((t) => t !== "rest_kv_eintraege"), f).toEqual([]);
+    }
+  });
+
+  // ---------------------------------------------------------------------
+  //  WRITE-SKEW (Pflicht-Nachtrag 31.10.) — je Regel zwei Geräte GLEICHZEITIG
+  //  (beide lesen, erst dann schreiben beide : Schranke), jede Geste prüft die
+  //  Regel auf dem gelesenen Stand und versucht bei Kollision neu.
+  // ---------------------------------------------------------------------
+  const schranke = (n) => { let z = 0, auf; const p = new Promise((r) => { auf = r; }); return () => { if (++z >= n) auf(); return p; }; };
+  async function zweiGleichzeitig(G, key, pruefen, aendern) {
+    const warten = schranke(G.length);
+    return Promise.all(G.map((g) => imGeraet(g, async () => {
+      for (let v = 0; v < 6; v++) {
+        const alt = await g.S.sGet(key, null);
+        if (v === 0) await warten();
+        if (pruefen(alt)) return "regel";
+        try { await g.S.sSet(key, aendern(alt, g)); return "ok"; }
+        catch (e) {
+          if (!e || !e.kollision) return "fehler " + (e && e.message);
+          g.kollisionen = (g.kollisionen || 0) + 1; g.konflikte.push(e.zeilenKonflikt || "ganzer Schlüssel");
+        }
+      }
+      return "aufgegeben";
+    })));
+  }
+
+  it("WRITE-SKEW (a) : 15 Domänen bleiben BLOB — weder Server noch Client angemeldet, Schalter EIN wirkungslos ; je Regel zwei Geräte gleichzeitig → genau einer durch, der andere kollidiert (ganzer Schlüssel), liest neu, die Regel hält", async () => {
+    rpcFehlt = false;
+    const d = await domaenen();
+    const kern = new Set(d.D9_KERN.map((x) => x.domaene));
+    const karte = { ...KARTE_EIN, ...Object.fromEntries(d.D9_BLOB_WRITE_SKEW.map((x) => ["schreib_zeile." + x.domaene, "ein"])) };
+    const G = [await geraet(10, karte), await geraet(11, karte)];
+    const bericht = {};
+    expect(d.D9_BLOB_WRITE_SKEW.length).toBe(15);
+    for (const r of d.D9_BLOB_WRITE_SKEW) {
+      expect(kern.has(r.domaene), r.domaene + " : nicht in D9_KERN").toBe(false);
+      expect((await q("select count(*)::int n from public.kv_zeilen_domaenen where domaene = $1", [r.domaene]))[0].n, r.domaene + " : nicht am Server angemeldet").toBe(0);
+      const lese = (await q("select spec from public.kv_lese_quellen where domaene = $1", [r.domaene]))[0];
+      expect(lese && lese.spec.some((t) => (t.pfad.length ? t.pfad[0] : null) === r.pfad && t.form === r.form), r.domaene + " : Teil wie kv_lese_quellen").toBe(true);
+      const t = { teil: "", pfad: r.pfad, form: r.form };
+      await frisch(r.schluessel, r.pfad === null ? [] : { kopf: "bleibt", [r.pfad]: [] }, karte, null);
+      for (const g of G) { g.kollisionen = 0; g.konflikte = []; expect(g.Z.ZEILEN_DOMAENEN.has(r.domaene), r.domaene + " : keine Tür am Client").toBe(false); }
+      const liste = (w) => ((r.pfad === null ? w : w && w[r.pfad]) || []);
+      // die Regel (Form aller 15) : höchstens EIN offener Eintrag mit demselben Nicht-id-Merkmal
+      const erg = await zweiGleichzeitig(G, r.schluessel,
+        (alt) => liste(alt).some((e) => e && e.merkmal === "M-1" && e.status === "offen"),
+        (alt, g) => setzen(alt, [t], t, "ws-" + g.d, { merkmal: "M-1", status: "offen" }));
+      const offen = liste(await serverWert(r.schluessel)).filter((e) => e.merkmal === "M-1" && e.status === "offen").length;
+      expect(erg.slice().sort(), r.domaene).toEqual(["ok", "regel"]);
+      expect(offen, r.domaene + " : die Regel hält").toBe(1);
+      expect(G.flatMap((g) => g.konflikte), r.domaene + " : genau eine Kollision, ganzer Schlüssel").toEqual(["ganzer Schlüssel"]);
+      expect(antworten.length, r.domaene + " : keine Zeilen-RPC").toBe(0);
+      expect(mess.setFamilie, r.domaene + " : der ganze Wert, zweimal versucht").toBe(2);
+      await expect(q("select public.kv_zeilen_setzen($1, $2::jsonb) r", [r.schluessel, JSON.stringify([{ teil: "", id: "x", alt: null, neu: "1" }])]), r.domaene)
+        .rejects.toThrow(/nicht angemeldet/);
+      bericht[r.domaene] = erg.join("/");
+    }
+    console.log("[UMZUG-D9] WRITE-SKEW (a) BLOB " + JSON.stringify(bericht));
+  });
+
+  it("WRITE-SKEW Zeilen-Regeln (bleiben am KERN) : die Regel liegt IN der Zeile — zwei Geräte gleichzeitig auf denselben Eintrag → genau einer durch, der andere bekommt die benannte Kollision dieser Zeile, liest neu, die Regel hält ; kein ganzer Wert", async () => {
+    rpcFehlt = false;
+    const d = await domaenen();
+    const spec = (dom) => d.D9_KERN.find((x) => x.domaene === dom).teile;
+    // Regel → (Domäne, Eintrag, Prüfung auf dem gelesenen Eintrag)
+    const REGELN = [
+      { domaene: "monatsabschluss", key: "state:monatsabschluss", id: "2026-10", regel: "Monat bereits geschlossen (abschluss/repository.js:204)" },
+      { domaene: "bueroabschluss", key: "state:bueroabschluss", id: "2026-10", regel: "Büro-Monat bereits geschlossen (lohn/buero.js:717)" },
+      { domaene: "aufgabenerinnerung", key: "state:aufgabenerinnerung", id: "todo-1", regel: "Erinnerung je Aufgabe schon erledigt" },
+      { domaene: "aufgabenerinnerung_zurueck", key: "state:aufgabenerinnerung-zurueck", id: "todo-1", regel: "Rückmeldung je Aufgabe schon gegeben" },
+      { domaene: "nachfassen", key: "state:nachfassen", id: "art|ref-1", regel: "Nachfass-Nummer je Schlüssel (audit/nachfassenRepository.js:106)" },
+      { domaene: "ketten", key: "state:ketten", id: "kette-1", regel: "schon_erledigt / schon_abgebrochen in der Kette (ketten/repository.js:724, :1022)" },
+      { domaene: "lehren", key: "state:lehren", id: "lehre-1", regel: "schon_geschlossen (erfahrung/repository.js:193)" },
+      { domaene: "steuerfaelle", key: "state:steuerfaelle", id: "fall-1", regel: "clientRequestId je Faden (einsatzsteuerung/repository.js:89)" },
+    ];
+    const G = [await geraet(12, KARTE_EIN), await geraet(13, KARTE_EIN)];
+    const bericht = {};
+    for (const r of REGELN) {
+      const teile = spec(r.domaene);
+      const t = eintragTeil(teile);
+      await frisch(r.key, setzen(anfang(teile), teile, t, r.id, { status: "offen", nummer: 1 }), KARTE_EIN, r.domaene);
+      for (const g of G) { g.kollisionen = 0; g.konflikte = []; }
+      const erg = await zweiGleichzeitig(G, r.key,
+        (alt) => (lesen(alt, t, r.id) || {}).status === "geschlossen",
+        (alt, g) => setzen(alt, teile, t, r.id, { status: "geschlossen", nummer: ((lesen(alt, t, r.id) || {}).nummer || 0) + 1, von: g.d }));
+      const e = lesen(await serverWert(r.key), t, r.id);
+      expect(erg.slice().sort(), r.domaene).toEqual(["ok", "regel"]);
+      expect(e, r.domaene + " : der Sieger steht, Nummer genau +1").toMatchObject({ status: "geschlossen", nummer: 2, von: G[erg.indexOf("ok")].d });
+      expect(G.flatMap((g) => g.konflikte), r.domaene + " : genau EINE benannte Kollision dieser Zeile").toEqual([{ teil: t.teil, id: r.id }]);
+      expect(mess.setFamilie, r.domaene + " : kein ganzer Wert").toBe(0);
+      expect((await q("select public.kv_zeilen_paritaet($1) p", [r.domaene]))[0].p, r.domaene).toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0 });
+      bericht[r.domaene] = erg.join("/");
+    }
+    console.log("[UMZUG-D9] WRITE-SKEW Zeilen-Regeln " + JSON.stringify(bericht));
+  });
+
+  it("WRITE-SKEW (c) Index : Kennung eindeutig in der Liste — zwei Geräte fügen GLEICHZEITIG dieselbe Kennung ein → sie steht genau einmal (Server d9_index_setzen, dazu idempotent), 0 Fehler, kein ganzer Wert", async () => {
+    rpcFehlt = false;
+    const G = [await geraet(14, KARTE_EIN), await geraet(15, KARTE_EIN)];
+    for (const key of ["state:fileindex", "state:chatindex"]) {
+      await frisch(key, ["alt-1"], KARTE_EIN, null);
+      await q("select public.d9_index_paritaet($1, true)", [key]);
+      for (const g of G) { g.kollisionen = 0; g.konflikte = []; }
+      const erg = await zweiGleichzeitig(G, key, () => false, (alt) => (alt.includes("gleich-1") ? alt : [...alt, "gleich-1"]));
+      const w = await serverWert(key);
+      expect(erg, key).toEqual(["ok", "ok"]);
+      expect(w.filter((x) => x === "gleich-1").length, key + " : genau einmal").toBe(1);
+      expect(w, key).toEqual(["alt-1", "gleich-1"]);
+      expect(mess.setFamilie, key + " : kein ganzer Wert").toBe(0);
     }
   });
 });
