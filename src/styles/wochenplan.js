@@ -29,12 +29,22 @@
 //     Zeile ; Namen brechen um statt abgeschnitten zu werden.
 //   ④ DAUMENZIELE ≥ 44 × 44 px (Kopieren, Zwilling, Löschen, Tag planen).
 //   ⑤ DER KOPF IN EINER ZEILE : Menü, Titel, Glocke, Suche, Abmelden.
+//   ⑥ DIE ANSICHT « WOCHE » AM TELEFON (31.10., Auflage von K4-PRÜFER-55,
+//     #43 6542449998) : dort stehen die sieben Tage nebeneinander, eine
+//     Spalte je Bildschirm — und die Uhrzeit war abgeschnitten
+//     (« 05:00-1… », 89 px Text in 84 px bei 390, 89 in 89 bei 430).
+//     Die Kopfzeile bekommt 4 px Abstand statt 6 : damit steht sie in EINER
+//     Zeile, die Uhrzeit ganz, die drei Gesten ⧉ ⟳ × unverändert
+//     44 × 44 px. Reicht es einmal doch nicht, bricht sie um und die Karte
+//     wächst mit. Nichts wird kleiner, nichts verschwindet (R3).
 //
-//  Bank : scripts/r363/wochenplan-schirm-bank.mjs (390, 430, 1440).
+//  Bank : scripts/r363/wochenplan-schirm-bank.mjs (390, 430, 1440 ; T12/T13
+//  messen die Ansicht « Woche » am Telefon).
 // ============================================================
 import { C } from "./tokens.js";
 
 const T = '.wm-scroll[data-ansicht="tag"]';
+const WO = '.wm-scroll[data-ansicht="woche"]';
 
 export const WOCHENPLAN_CSS = `
 /* ---- r363.6 · Wochenplan am Telefon ---- */
@@ -131,6 +141,33 @@ export const WOCHENPLAN_CSS = `
  .wm ${T} .wm-leer .wm-tag-plus{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:${C.slate};font-weight:600}
  .wm ${T} .wm-leer .wm-tag-plus:after{content:attr(title);font-size:var(--fs-sm)}
  .wm ${T} .wm-leer:has(.wm-luecke-t) .wm-tag-plus{width:auto;flex:1 1 auto}
+
+ /* ⑥ die Ansicht « Woche » : die Uhrzeit bleibt ganz.
+    Die Spalte ist einen Bildschirm breit, in der Kopfzeile der Karte stehen
+    aber Kürzel, Uhrzeit, Statuspunkt, Lücken-Zahl UND die drei Daumenziele
+    ⧉ ⟳ × (je 44 px) : das sind 267 px, mit 6 px Abstand 303 in 300 px
+    Innenbreite — drei Pixel zu viel, und die Uhrzeit kürzte.
+    Mit 4 px Abstand sind es 291 : die Kopfzeile bleibt EINE Zeile, die
+    Uhrzeit steht ganz, kein Ziel wird kleiner. Nur der Zwischenraum wird
+    enger. Dazu zwei Sicherungen, falls es einmal doch nicht reicht
+    (schmaleres Gerät, ein Zeichen mehr) : die Zeile darf umbrechen
+    (flex-wrap) und die Uhrzeit behält dabei ihre volle Breite
+    (min-width:max-content statt ellipsis). */
+ .wm ${WO} .wm-linien .wm-k1{gap:4px;flex-wrap:wrap;row-gap:var(--sp-1,4px)}
+ .wm ${WO} .wm-linien .wm-k1 .wm-zeit{min-width:max-content;overflow:visible;text-overflow:clip}
+ /* Damit die zweite Zeile nichts verdrängt : die Karte gibt ihre feste Höhe
+    (height:100%) auf und streckt sich nur noch über die Zelle (align-items:
+    stretch). Die Mindesthöhe (min-height:var(--wm-karte-h)) bleibt
+    unangetastet : reicht der Platz, steht alles auf den Pixel wie bisher ;
+    braucht die Karte mehr — eine umgebrochene Kopfzeile, eine vierte
+    Person —, wächst die Zelle mit, statt den Namen oder den Fuß
+    abzuschneiden. Dazu gehört, dass die Mannschaft nicht mehr
+    gestaucht wird (flex:1 → flex:0 0 auto) : das ist genau ③ aus Phase 1
+    (« die Karte zeigt alle Personen ganz »), hier für die Ansicht « Woche ».
+    Nichts wird kleiner (R3). */
+ .wm ${WO} .wm-linien .wm-linie:not(.wm-linie-neu) .wm-zelle{height:auto;max-height:none;overflow:visible}
+ .wm ${WO} .wm-linien .wm-linie:not(.wm-linie-neu) .wm-card{height:auto;max-height:none}
+ .wm ${WO} .wm-linien .wm-linie:not(.wm-linie-neu) .wm-crew{flex:0 0 auto;max-height:none;overflow:visible}
 
  /* ② die Werkzeugleiste : « ＋ Schicht » und « ⋯ », der Rest im Blatt */
  .wm .wm-band-tun:not(.wm-blatt-offen){display:flex;flex-wrap:nowrap;gap:var(--sp-2,8px);width:100%}
