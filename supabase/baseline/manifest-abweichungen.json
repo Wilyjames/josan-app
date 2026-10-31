@@ -2737,6 +2737,10 @@
     "20261031127000": [
       "koerper:app_state_ma_verborgen(p_key text)"
     ],
+    "20261031171000": [
+      "funktion:dokumente_zeilen_setzen(p_key text, p_aenderungen jsonb)",
+      "koerper:dokumente_zeilen_setzen(p_key text, p_aenderungen jsonb)"
+    ],
     "20261031160000": [
       "constraint:kv_zeilen.kv_zeilen_pkey",
       "constraint:kv_zeilen_domaenen.kv_zeilen_domaenen_domaene_check",

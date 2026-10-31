@@ -4,8 +4,7 @@
 //  sie fragt nur nach dem VERHALTEN, nicht nach dem Namen der Tür.
 //  PGlite, alle Migrationen, Spiegel an, supabase.js + storage.js echt
 //  (Gerät A), Gerät B = ein zweites Konto, das in der Zwischenzeit schreibt.
-//  Schalter read_from["dokumente:schreib_zeile"] = "an" (Muster read_from ;
-//  der Kern darf ihn umbenennen — dann hier mitziehen).
+//  Schalter read_from["schreib_zeile.dokumente"] = "ein" (KERN 066f9191b).
 //   (a) zwei Geräte, zwei VERSCHIEDENE Fiches (Geste, ganze Liste, Geburt) →
 //       beide bleiben, 0 Kollision ;
 //   (b) dieselbe Fiche → Kollision gemeldet, kein stiller Verlust ;
@@ -28,7 +27,7 @@ const A = "00000000-0000-4000-8000-0000000a2201";
 const B = "00000000-0000-4000-8000-0000000b2202";
 const KEY = "state:dokumente";
 const DOSS = "state:dossiers";
-const SCHALTER = "dokumente:schreib_zeile";
+const SCHALTER = "schreib_zeile.dokumente";
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
 const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
 const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); return p ? (await G.db.query(text, p)).rows : G.db.exec(text); };
@@ -49,19 +48,24 @@ const paritaet = async () => {
   const zeilen = await roh("select id, daten from public.ausgangsdokumente order by id");
   expect(zeilen.map((z) => z.id), "eine Zeile je Fiche").toEqual(liste.map((d) => d.id).sort());
   for (const d of liste) expect(zeilen.find((z) => z.id === d.id).daten, d.id).toEqual(d);
+  // die Zeilen des Kerns (kv_zeilen), soweit durch die Tür gebucht, = die KV-Kopie
+  const kz = await roh("select eintrag_id, daten from public.kv_zeilen where schluessel = $1 and daten is not null", [KEY]);
+  for (const z of kz) expect(liste.find((d) => d.id === z.eintrag_id), "kv_zeilen " + z.eintrag_id).toEqual(z.daten);
+  return kz.length;
 };
 const nachweis = (e) => (e ? String(e.message || e) : null);
 
 let S; let flag;
 const schalter = async (an) => {
   await admin(an
-    ? `insert into public.app_config (key, value) values ('read_from', '{"${SCHALTER}":"an"}'::jsonb) on conflict (key) do update set value = excluded.value`
+    ? `insert into public.app_config (key, value) values ('read_from', '{"${SCHALTER}":"ein"}'::jsonb) on conflict (key) do update set value = excluded.value`
     : "delete from public.app_config where key = 'read_from'");
-  flag._readFromFuerBank(an ? { [SCHALTER]: "an" } : null);
+  flag._readFromFuerBank(an ? { [SCHALTER]: "ein" } : null);
 };
 const start = async (an, liste = [dok(1), dok(2), dok(3)]) => {
   await schalter(an);
   await admin("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(liste), KEY]);
+  await admin("delete from public.kv_zeilen where schluessel = $1", [KEY]);
   S._resetFuerTests && S._resetFuerTests();
   return S.sGet(KEY, [], { frisch: true });
 };
@@ -97,6 +101,7 @@ beforeAll(async () => {
   await import("../../supabase.js");
   S = await import("../../lib/storage.js");
   flag = await import("../../data/backendFlag.js");
+  await import("../../lib/dokument/zeilenTuer.js");   // die Anmeldung der Domäne (sonst am Ende von ablage.js)
   S.setDemo(false);
   await ruhe();
 }, 300000);
@@ -113,7 +118,7 @@ describe("U2 · dokumente · zwei Geräte, eine Zeile je Fiche", () => {
     const e = await S.sSet(KEY, setze(liste, neu), { dok: neu }).then(() => null, (x) => x);
     expect(nachweis(e), "0 Kollision").toBeNull();
     expect((await zeile()).liste).toEqual([fremd, dok(2), neu]);
-    await paritaet();
+    expect(await paritaet(), "(e) die Fiche von A hat ihre Zeile").toBe(1);
   });
 
   it("(a) ganze Liste (Kaskade, Sicherung, Duplikation schreiben ohne `dok`) : B schrieb eine andere Fiche → beide bleiben", async () => {
@@ -121,11 +126,11 @@ describe("U2 · dokumente · zwei Geräte, eine Zeile je Fiche", () => {
     const fremd = dok(1, { zustand: "abgelehnt" });
     await bSchreibt(fremd);
     G.protokoll.length = 0;
-    const neu = [liste[0], dok(2, { zustand: "kaskade" }), liste[2], dok(5)];
+    const neu = [liste[0], dok(2, { zustand: "unterschrieben" }), liste[2], dok(5)];
     const e = await S.sSet(KEY, neu).then(() => null, (x) => x);
     expect(nachweis(e), "0 Kollision").toBeNull();
     expect(ganz(), "nicht mehr der ganze KV-Wert").toEqual([]);
-    expect((await zeile()).liste).toEqual([fremd, dok(2, { zustand: "kaskade" }), dok(3), dok(5)]);
+    expect((await zeile()).liste).toEqual([fremd, dok(2, { zustand: "unterschrieben" }), dok(3), dok(5)]);
     await paritaet();
   });
 
