@@ -33,6 +33,7 @@ import { join } from "node:path";
 import { liesDrehbuch, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { akteurAus } from "../../../scripts/v10/lauf4/banc/akteure.mjs";
 import { torAufloesen } from "../../../scripts/v10/lauf4/banc/tore.mjs";
+import { ortDatei } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
 import { MEM, setDemo, sSet } from "../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../lib/verlauf.js";
 import { standardFunktion } from "../../lib/funktionen.js";
@@ -176,8 +177,18 @@ describe("LAUF 4 · M16 · ④ la racine se joue au banc", () => {
     expect(g.banc.hinweis).toMatch(/porte inexistante/);   // le motif d'avant est gardé
     expect(g.eingabe.maId).toBe("m16");
     expect(g.eingabe.name).toBe("Nadia Schäfer");
-    expect(g.torOrt).toBe(TUER);
-    const tor = await torAufloesen(g.tor, { torDatei: TUER });
+    //  31.10.2026 · FEHLER 82 (clauses 5/6) — OÙ EST LA PORTE, ET OÙ EST SA
+    //  CITATION : deux questions, et elles n'ont pas la même réponse depuis
+    //  M16. Le registre SIGNÉ nomme encore `App.mutiereStammdaten` comme
+    //  écrivain de cette porte, donc `torOrt` cite sa définition
+    //  (src/legacy/App.jsx), et c'est ce que le ⑨ de woche3 vérifie. Le
+    //  JOUEUR, lui, a besoin du fichier qui EXPORTE la porte : il lit
+    //  `geste.torDatei` d'abord, et seulement sinon le fichier de la
+    //  citation (spieler.mjs:264). Ce banc demande donc la même chose que le
+    //  joueur, par le même chemin — sinon il mesurerait l'un et le banc
+    //  l'autre.
+    expect(g.torDatei || ortDatei(g.torOrt), "le joueur résout la porte dans le module").toBe(TUER);
+    const tor = await torAufloesen(g.tor, { torDatei: g.torDatei || ortDatei(g.torOrt) });
     expect(tor.datei).toBe(TUER);
     expect(typeof tor.fn).toBe("function");
   });

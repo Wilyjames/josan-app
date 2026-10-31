@@ -63,7 +63,36 @@ export function torOrtPruefen(geste, signiert, { fenster = 3 } = {}) {
   if (!geste || !geste.tor) return { art: "ok" };
   const m = /^([^:]+):(\d+)$/.exec(geste.torOrt || "");
   if (!geste.torOrt) return { art: "sans-citation" };
-  if (!m) return { art: "citation-illisible", grund: `torOrt illisible : ${geste.torOrt}` };
+  if (!m) {
+    //  31.10.2026 · FEHLER 82 (clauses 5/6) — UNE CITATION SANS LIGNE ÉTAIT UN
+    //  CUL-DE-SAC. M16 a repointé `stammdaten.neuerMitarbeiterMitSpur` vers
+    //  `src/modules/verwaltung/mitarbeiterAnlegen.js` SANS ligne : le banc
+    //  rendait « torOrt illisible : <fichier> » et s'arrêtait là. Rouge, oui,
+    //  mais muet — il ne disait ni si la porte est dans ce fichier, ni quelle
+    //  ligne citer, ni que le registre signé nomme un AUTRE écrivain. Rien
+    //  n'est assoupli : le verdict reste `citation-illisible`, donc rouge. Ce
+    //  qui change est ce qu'il dit, et qu'une ligne manquante puisse se
+    //  recaler quand l'écrivain est VRAIMENT défini là (`nachtragen`).
+    const kurz = String(geste.torOrt).split(":")[0];
+    const zeilen0 = zeilenVon(kurz);
+    const nom0 = schreiberVon(geste.tor, signiert);
+    if (!zeilen0)
+      return { art: "citation-illisible",
+        grund: `torOrt sans ligne : ${geste.torOrt} — et ce fichier n'est pas dans cet arbre` };
+    const def0 = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(nom0)
+      ? new RegExp(`(?:const|let|function|async)\\s+${nom0}\\b|\\b${nom0}\\s*[:(]\\s*(?:async\\s*)?\\(`)
+      : null;
+    let defZeile = -1;
+    if (def0) for (let i = 0; i < zeilen0.length; i++) if (def0.test(zeilen0[i])) { defZeile = i + 1; break; }
+    if (defZeile > 0)
+      return { art: "citation-illisible", nom: nom0, nachtragen: `${kurz}:${defZeile}`,
+        grund: `torOrt sans ligne : ${geste.torOrt} — « ${nom0} » y est défini à la ligne ${defZeile}, cite-la (--recaler)` };
+    const erwaehnt = zeilen0.findIndex((l) => l.includes(nom0)) + 1;
+    return { art: "citation-illisible", nom: nom0,
+      grund: `torOrt sans ligne : ${geste.torOrt} — et « ${nom0} » n'y est pas défini`
+        + (erwaehnt > 0 ? ` (seulement mentionné à la ligne ${erwaehnt}) : la citation désigne le mauvais fichier, ou le registre signé nomme un autre écrivain`
+          : ` : la citation désigne le mauvais fichier, ou le registre signé nomme un autre écrivain`) };
+  }
   const zeilen = zeilenVon(m[1]);
   if (!zeilen) return { art: "fichier-absent", grund: `${m[1]} n'est pas dans cet arbre` };
   const n = +m[2];
@@ -107,15 +136,20 @@ export function torOrteLesen({ dir = DREHBUCH_DIR, lot = null, fenster = 3 } = {
     if (r.art === "ok") { ok++; continue; }
     if (r.art === "sans-citation") { ohne.push({ id: g.id, tor: g.tor }); continue; }
     if (r.art === "derive") { derive.push({ id: g.id, tor: g.tor, von: g.torOrt, nach: `${g.torOrt.split(":")[0]}:${r.zeile}` }); continue; }
-    fehler.push({ id: g.id, tor: g.tor, art: r.art, grund: r.grund || r.art });
+    fehler.push({ id: g.id, tor: g.tor, art: r.art, grund: r.grund || r.art,
+      ...(r.nachtragen ? { nachtragen: r.nachtragen } : {}) });
   }
   return { gesten: mien.length, ok, ohne, derive, fehler };
 }
 
 /** Réécrit les `torOrt` qui ont dérivé, lot par lot. Rend le nombre de gestes touchés. */
 export function torOrteRecaleren({ dir = DREHBUCH_DIR, lot = null, fenster = 3 } = {}) {
-  const { derive } = torOrteLesen({ dir, lot, fenster });
-  const parId = new Map(derive.map((d) => [d.id, d.nach]));
+  const { derive, fehler } = torOrteLesen({ dir, lot, fenster });
+  //  31.10.2026 · FEHLER 82 — une citation SANS ligne dont l'écrivain est
+  //  vraiment défini dans le fichier cité : il n'y a rien à juger, seulement
+  //  un nombre à écrire. Celle dont l'écrivain n'y est PAS reste à juger.
+  const parId = new Map([...derive.map((d) => [d.id, d.nach]),
+    ...fehler.filter((f) => f.nachtragen).map((f) => [f.id, f.nachtragen])]);
   let geschrieben = 0;
   for (const datei of readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
     const p = join(dir, datei);
