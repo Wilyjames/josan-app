@@ -29,9 +29,18 @@
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET, DEMO, istTeamModus } from "./storage.js";
 import { schreibZeile } from "../data/backendFlag.js";
-import { eintragAenderungenNachSpec } from "./kvEintraege.js";
+import { eintragAenderungenNachSpec, eintragAltNachSpec, basisMitGespeichert } from "./kvEintraege.js";
 
 export const ZEILEN_DOMAENEN = new Map();
+
+// v2f : les lignes réécrites par un déclencheur, par clé : { gesendet (texte envoyé), gespeichert (texte stocké) }
+const UMGESCHRIEBEN = new Map();
+function umschreibungMerken(key, unterschiede) {
+  let m = UMGESCHRIEBEN.get(key);
+  if (!m) { m = new Map(); UMGESCHRIEBEN.set(key, m); }
+  for (const u of unterschiede) if (u.alt != null && u.neu != null) m.set((u.teil || "") + "\u0000" + u.id, { gesendet: JSON.stringify(u.alt), gespeichert: u.neu });
+  while (m.size > 500) m.delete(m.keys().next().value);
+}
 
 /** Der Schalter der Domäne, für DIESEN Browser (nur im Team-Modus). */
 export function zeileSchreibenAn(domaene) {
@@ -54,10 +63,32 @@ export function tuerFehlt(error) {
   return c === "PGRST202" || c === "42883";
 }
 
-export async function zeileSchreiben(key, wert, basis, spec, ent = null) {
+export async function zeileSchreiben(key, wert, basis, spec, ent = null, pruefen = null) {
   if (basis === undefined) return ZEILE_BLOB;   // nichts gelesen : keine Basis, der heutige Weg
   const d = eintragAenderungenNachSpec(spec, JSON.stringify(basis === null ? leer(spec.teile) : basis), JSON.stringify(wert));
   if (!d) return ZEILE_BLOB;
+  // v2f (U2 B2, généralisé) : une ligne que le déclencheur a réécrite et que la geste porte encore telle qu'ENVOYÉE
+  // (vieux cache) n'est pas un changement de la personne — elle ne repart pas (pas de double écriture, la réécriture reste)
+  const um = UMGESCHRIEBEN.get(key);
+  if (um && um.size) {
+    d.aenderungen = d.aenderungen.filter((x) => { const u = um.get((x.teil || "") + "\u0000" + x.id); return !(u && x.alt != null && x.neu === u.gesendet && JSON.stringify(x.alt) === u.gespeichert); });
+    if (!d.aenderungen.length) return { ok: true, zeilen: [], nichts: true };
+  }
+  // v2e (Write-Skew) : lignes de CONTRÔLE — {teil, id, alt?} ; alt absent = l'entrée telle que la base de génération la montre
+  if (Array.isArray(pruefen) && pruefen.length) {
+    const basisText = JSON.stringify(basis === null ? leer(spec.teile) : basis);
+    const schon = new Set(d.aenderungen.map((x) => (x.teil || "") + "\u0000" + x.id));
+    for (const p of pruefen) {
+      if (!p || p.id == null) continue;
+      const teil = p.teil || "", id = String(p.id);
+      if (schon.has(teil + "\u0000" + id)) continue;   // déjà écrite par la geste : son CAS la couvre
+      const alt = p.alt !== undefined ? p.alt : eintragAltNachSpec(spec, basisText, teil, id);
+      if (alt === undefined) return ZEILE_BLOB;           // pas exprimable : le chemin d'aujourd'hui (CAS de la clé)
+      d.aenderungen.push({ teil, id, alt, pruefen: true });
+      schon.add(teil + "\u0000" + id);
+    }
+    if (d.aenderungen.length > 200) return ZEILE_BLOB;
+  }
   const { supabase } = await import("../supabase.js");
   let antwort;
   const args = { p_key: key, p_aenderungen: d.aenderungen };
@@ -70,10 +101,22 @@ export async function zeileSchreiben(key, wert, basis, spec, ent = null) {
     if (tuerFehlt(error)) { console.warn("[schreibZeile] kv_zeilen_setzen fehlt — der heutige Weg", key); return ZEILE_BLOB; }
     throw Object.assign(new Error("kv_zeilen_setzen : " + (error.message || error.code)), { cause: error, code: error.code });
   }
-  if (data && data.ok) return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true };
+  if (data && data.ok) {
+    // v2d (B5) + v2f (R13 B1) : un déclencheur a réécrit → la base suivante = l'ENVOYÉ, où seules NOS lignes prennent le texte stocké
+    let basisNeu;
+    if (typeof data.basis === "string") {
+      const schreib = d.aenderungen.filter((x) => !x.pruefen);
+      // la base D'OÙ la geste est partie (G), où ses lignes écrites prennent leur texte stocké — les autres lignes restent celles de G
+      // (une réécriture connue y reste ; les lignes étrangères du texte stocké n'y entrent jamais)
+      basisNeu = basisMitGespeichert(spec, JSON.stringify(basis === null ? leer(spec.teile) : basis), data.basis, schreib);
+      const k = eintragAenderungenNachSpec(spec, JSON.stringify(wert), basisNeu || "null");
+      if (k) umschreibungMerken(key, k.aenderungen);
+    }
+    return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true, ...(typeof basisNeu === "string" ? { basis: basisNeu } : {}) };
+  }
   if (data && data.grund === "aus") return ZEILE_BLOB;   // Server noch AUS (Schalter nur hier umgelegt) : der heutige Weg
   const k = new Error(`Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
-  k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "" };
+  k.kollision = true; k.zeilenKonflikt = { teil: (data && data.teil) || "", id: (data && data.id) || "", ...(data && data.pruefen ? { pruefen: true } : {}) };
   throw k;
 }
 
@@ -84,15 +127,15 @@ export function zeilenDomaeneAnmelden({ domaene, re, teile }) {
   ZEILEN_DOMAENEN.set(domaene, { domaene, re, teile });
   zeilenTuerSetzen({
     domaene,
-    passt: (key) => !String(key || "").startsWith("demo:") && re.test(String(key || "")),
+    passt: (key) => !/^demo:/.test(String(key || "")) && re.test(String(key || "")),   // regex, pas de chaîne « demo: » : la carte temps réel (scripts/echtzeit-karte.mjs) ne doit pas prêter demo: aux lecteurs du verlauf
     an: () => zeileSchreibenAn(domaene),
-    schreiben: (key, wert, basis, ent) => zeileSchreiben(key, wert, basis, spec, ent),
+    schreiben: (key, wert, basis, ent, pruefen) => zeileSchreiben(key, wert, basis, spec, ent, pruefen),
     // v2 (D5 e) : l'attente repart EN LIGNES depuis la base d'avant la coupure ; sans base (attente d'avant la porte) : le rejeu d'aujourd'hui
     nachsenden: (key, json, eintrag) => {
       if (!eintrag || typeof eintrag.zeileBasis !== "string") return ZEILE_BLOB;
       let wert, basis;
       try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
-      return zeileSchreiben(key, wert, basis, spec, null);
+      return zeileSchreiben(key, wert, basis, spec, eintrag.entfernen || null, eintrag.zeilePruefen || null);   // v2c ② : l'annonce attend AVEC la valeur (Listen-Wache)
     },
   });
 }
