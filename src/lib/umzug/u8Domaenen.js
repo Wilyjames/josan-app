@@ -186,7 +186,7 @@ export const alsTeilGelesen = (key) => {
   catch { return false; }
 };
 
-const GESEHEN = new Map();
+const GESEHEN = new Map(); const mitBlobPruefung = (p) => [...(Array.isArray(p) ? p.filter((x) => x && x.teil !== "*blob") : []), { teil: "*blob", id: "" }];   // KERN v2h (D) : Wächter-Gesten prüfen « *blob »
 /** Anmeldung wie zeilenDomaeneAnmelden des KERN (v2c), mit den Wächter-Zeilen. Die Wache des Eigen-Wegs
  *  steht seit KERN v2c ZENTRAL in storage.js (zeileEigen) ; sie bleibt hier zusätzlich (Koordinator R13 A1). */
 export function u8Anmelden() {
@@ -204,7 +204,7 @@ export function u8Anmelden() {
         const m = GESEHEN.get(key);
         const g = m && JSON.stringify(basis) === m.text ? m.waechter : null;
         const x = mitWaechter(d, basis, wert, g);
-        const r = await zeileSchreiben(key, x.wert, x.basis, spec, ent, pruefen);
+        const r = await zeileSchreiben(key, x.wert, x.basis, spec, ent, mitBlobPruefung(pruefen));   // v2h (D) : keine Schreibung an der Tür vorbei seit meiner Basis
         if (r && r.ok) GESEHEN.set(key, { text: JSON.stringify(wert), waechter: x.wert.waechter });
         return r;
       },
@@ -215,7 +215,7 @@ export function u8Anmelden() {
         let wert, basis;
         try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
         const x = mitWaechter(d, basis, wert, null);
-        return zeileSchreiben(key, x.wert, x.basis, spec, eintrag.entfernen || null, eintrag.zeilePruefen || null);   // wie KERN v2c ② / v2e
+        return zeileSchreiben(key, x.wert, x.basis, spec, eintrag.entfernen || null, d.waechter ? mitBlobPruefung(eintrag.zeilePruefen) : eintrag.zeilePruefen || null);   // wie KERN v2c ② / v2e / v2h (D)
       },
     });
   }

@@ -98,7 +98,7 @@ const REGELN = [
     b: (w) => ({ ...w, eintraege: [...w.eintraege, { id: "d-b", nummer: "AK-5", schluesselLinie: "x|1" }], zaehler: { ...w.zaehler, "akte|2026": 5 } }),
     a: (w) => ({ ...w, eintraege: [...w.eintraege, { id: "d-a", nummer: "AK-5", schluesselLinie: "x|2" }], zaehler: { ...w.zaehler, "akte|2026": 5 } }),
     aAnders: (w) => ({ ...w, eintraege: [...w.eintraege, { id: "d-a", nummer: "PR-1", schluesselLinie: "x|2" }], zaehler: { ...w.zaehler, "proj|2026": 1 } }),
-    bereich: "nk:akte|2026" },
+    bereich: "nk:akte|2026", konflikt: { teil: "zaehler", id: "akte|2026" } },   // KERN v2h (C) : die Kollision nennt die Zähler-Zeile, nichts geschrieben
 ];
 
 // KERN v2e/B1 : die Basis einer Geste kommt aus der HERKUNFT des gesendeten Werts (Knoten aus sGet). Eine
@@ -153,7 +153,7 @@ describe("U8 · Write-Skew : zwei Geräte verletzen gleichzeitig eine Regel übe
         const e = await S.sSet(d.key, r.a(gelesen)).then(() => null, (x) => x);
         expect(erg.r && erg.r.ok, "B : " + JSON.stringify(erg.r)).toBe(true);
         expect(e && e.kollision, "A : " + nachweis(e)).toBe(true);
-        expect(e.zeilenKonflikt).toEqual(r.bereich ? { teil: "waechter", id: r.bereich } : { teil: r.teil, id: r.id });
+        expect(e.zeilenKonflikt).toEqual(r.konflikt ? r.konflikt : r.bereich ? { teil: "waechter", id: r.bereich } : { teil: r.teil, id: r.id });
         const w = (await zeile(d.key)).wert;
         const { waechter, ...ohne } = w;
         expect(ohne, "nur B steht").toEqual(r.b(r.start));
@@ -232,14 +232,14 @@ describe("U8 · Write-Skew : alter Client (ganzer Wert, ohne Wächter) gegen die
     const w = JSON.parse((await admin("select value from public.app_state where key = $1", [KEY_U]))[0].value);
     expect(w.unterkuenfte.map((h) => h.id), "ein Haus Nord").toEqual(["saat-unterkuenfte", "h-a"]);
   });
-  // ROT, bekannte Grenze (Runbook « EIN erst, wenn alle aktiven Sitzungen ≥ r363.6 ») : schreibt der alte Client
+  // GESCHLOSSEN durch KERN v2h (D) + u8Anmelden (Wächter-Gesten senden pruefen « *blob », Mutationsprobe rot ohne). Früher : schreibt der alte Client
   // ZUERST, setzt er keinen Wächter ; die Tür prüft nur die Zeilen, die A nennt (Geburt h-a, Wächter-Zeile, beide
   // unverändert seit A's Lesen) und läßt A durch. Auch `pruefen` (KERN v2e, 161700) schließt das nicht : es prüft nur
   // Zeilen, die A NENNEN kann ; die verletzende Zeile ist eine NEUE fremde Zeile (h-b), und der alte Client berührt
   // keine Zeile, die A kennt. Schließen ließe es sich mit einer Server-Marke für Nicht-Tür-Schreibungen (Wächter
   // « *blob », vom Auslöser bei jeder Blob-Schreibung gesetzt, von der Tür per `pruefen` geprüft) ; dafür müßte der
   // KERN seine Schreibung VOR dem UPDATE kennzeichnen (josan.kv_zeilen_tuer wird erst danach gesetzt) — KERN-Sache.
-  it.fails("alter Client zuerst, dann die Tür → Kollision erwartet (heute : zwei « Haus Nord »)", async () => {
+  it("alter Client zuerst, dann die Tür → Kollision (KERN v2h (D) : Wächter-Gesten prüfen « *blob »)", async () => {
     const gelesen = await start(KEY_U, "unterkunft", true, SAAT_U);
     const v0 = Number((await admin("select version from public.app_state where key = $1", [KEY_U]))[0].version);
     expect(await bAlt({ unterkuenfte: [...SAAT_U.unterkuenfte, HAUS("h-b")] }, v0)).toHaveLength(1);
