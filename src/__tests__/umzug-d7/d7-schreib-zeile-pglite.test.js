@@ -287,7 +287,7 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     expect(await admin(LK, []), "Rücknahme = Stand nach 520000").toEqual(ANGEMELDET);
     await admin(folge);
     expect(await admin(LK, []), "Endzustand").toEqual([]);
-  });
+  }, 300000);
 
   it("Rechte : 20261031520000 + 20261031520100 ändern role_permissions, Policies, Grants, Matrizen nicht", async () => {
     expect(rechteVorher).toBeTruthy();

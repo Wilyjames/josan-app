@@ -2,7 +2,9 @@
 
 Stand: gebaut am 31.10.2026, **nicht geschaltet**. 7 Domänen ziehen je Zeile um, 9 bleiben BLOB (Write-Skew bzw. KERN v2d); alle Schalter stehen auf AUS.
 Migrationen: KERN `20261031161100`–`20261031161500` (K1-UMZUG-U1 v2c, Commit c52db4b7b, gemergt) und
-`20261031520000_umzug_d7_zeilen_anmelden.sql` (dieses Los). Client: `src/lib/umzug/d7Zeilen.js`, geladen von `src/main.jsx`.
+`20261031520000_umzug_d7_zeilen_anmelden.sql` (dieses Los, byte-gleich zur Fassung aus r363.6, meldet noch lohnkonfig an) und
+`20261031520100_umzug_d7_lohnkonfig_abmelden.sql` (Folge-Migration: meldet lohnkonfig/D7 wieder ab, ZEILE → BLOB; eine
+eingespielte Migration wird nie geändert, Review R42 A1). Client: `src/lib/umzug/d7Zeilen.js`, geladen von `src/main.jsx`.
 Bank: `src/__tests__/umzug-d7/d7-schreib-zeile-pglite.test.js`.
 Nicht in D7: `state:fuelreq`, `state:fuelwk`, `state:tankbelegzuordnung` (Los U5-kraftstoff), `state:lohnsaetze` (Los U3).
 
@@ -98,7 +100,7 @@ erneut ausführen (Rückfüllen zählt `bereits`; abweichende Zeilen vorher mit 
 Die Tür ist INVOKER. Die KV-Kopie schreibt der Aufrufer mit seiner RLS und mit allen Wachen auf `app_state`.
 Wer den Schlüssel heute nicht schreiben darf, schreibt auch keine Zeile. Wer in Teilsicht liest (MA bei ln;
 antraege und sonstige_antraege bleiben ohnehin BLOB), bekommt die Tür im Client nicht und schreibt weiter über `app_state_eigen_schreiben`.
-`role_permissions`, Policies, Grants und Matrizen bleiben unberührt (Bank: Rechte-Hash vor/nach 20261031520000).
+`role_permissions`, Policies, Grants und Matrizen bleiben unberührt (Bank: Rechte-Hash vor/nach 20261031520000 + 20261031520100).
 
 ## Offen
 - Outbox: Seit KERN v2 geht, was offline gewartet hat, in Zeilen nach (Basis von vor dem Ausfall). Ein Eintrag aus
