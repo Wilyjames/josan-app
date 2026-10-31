@@ -716,7 +716,7 @@ export default function DokumentAnsicht({
     if (toast) toast(text, "warn");
   };
   const unterschriftSpeichern = () => mitLauf(async () => {
-    if (!zeichnen || !zeichnen.bild) { setRefusText(DOKUMENT_REFUS.ohne_strich); return; }
+    if (!zeichnen || !zeichnen.bild) { padNein(tt(DOKUMENT_REFUS.ohne_strich)); return; }   // K1-BAU-SIGNATUR : « ohne Strich » UNTER den Pad (R35-Muster), nicht in den Kopf
     setZeichnen((alt) => (alt ? { ...alt, fehler: "" } : alt));
     const { r, nein } = await unterschriftSpeichernAusfuehren(onUnterschreiben, d.id,
       { zone: zeichnen.zone, bild: zeichnen.bild, kundenName: zeichnen.kundenName }, tt);

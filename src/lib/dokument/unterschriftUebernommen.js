@@ -29,6 +29,10 @@ export const UNTERSCHRIFT_NICHT_UEBERNOMMEN_TEXT =
   + "Bitte auf Papier unterschreiben lassen und den Leistungsnachweis-Manager informieren.";
 
 const txt = (v) => String(v == null ? "" : v).trim();
+// K1-BAU-SIGNATUR (Koordinator 22:06Z) : ein Konto ohne Akte am Server (Person
+// `ohneAkte`, unterschriftKennung.js) bekommt den Grund statt des allgemeinen Satzes.
+export const UNTERSCHRIFT_OHNE_AKTE_TEXT = "Dein Konto ist keinem Mitarbeiter-Datensatz zugeordnet. Bitte Büro informieren. "
+  + "Die Unterschrift ist NICHT gespeichert; der Strich bleibt auf diesem Gerät.";
 
 /** Prüft dieses Gerät nach dem Schreiben ? Mitarbeiter-Gerät (eigene Zone)
  *  oder Kundenmodus : nur dort kann die Wache still umnähen. */
@@ -49,16 +53,17 @@ export function traegtUnterschrift(dok, u) {
  *  `lies` liest den Katalog frisch, `wartet` sagt, ob die Schlüssel-Schreibung
  *  noch in der Warteschlange steht.
  */
-export async function uebernahmePruefen({ id, u, person = null, kundenModus = null, lies, wartet }) {
+export async function uebernahmePruefen({ id, u, person = null, kundenModus = null, lies, wartet, vormerken = null }) {
   if (!mussPruefen({ person, kundenModus })) return null;
-  try { if (wartet()) return null; } catch { return null; }
+  try { if (wartet()) { if (typeof vormerken === "function") { try { vormerken(); } catch { /* Merkzettel voll */ } } return null; } } catch { return null; }   // K1-BAU-SIGNATUR : hängt sie in der Warteschlange, wird sie nach dem Nachsenden geprüft (unterschriftNachpruefen.js)
   let liste;
   try { liste = await lies(); } catch { return null; }   // Lesefehler : die Schreibung ist durch, L6 sagt den Rest
   const dok = Array.isArray(liste) ? liste.find((d) => d && d.id === id) : null;
   if (dok && traegtUnterschrift(dok, u)) return null;
   return {
     refus: {
-      code: UNTERSCHRIFT_NICHT_UEBERNOMMEN, text: UNTERSCHRIFT_NICHT_UEBERNOMMEN_TEXT,
+      code: UNTERSCHRIFT_NICHT_UEBERNOMMEN, text: person && person.ohneAkte ? UNTERSCHRIFT_OHNE_AKTE_TEXT : UNTERSCHRIFT_NICHT_UEBERNOMMEN_TEXT,
+      ...(person && person.ohneAkte ? { ohneAkte: true } : {}),
       zone: u.zone, name: u.name, gespeichert: false,
     },
   };
