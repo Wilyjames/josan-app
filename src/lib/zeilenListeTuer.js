@@ -18,8 +18,11 @@
 //      `k.zeilenKonflikt`), NICHTS wird überschrieben ;
 //    · Netz weg : die Schlange des Kerns mit ihrer Basis (ZEILE_WARTET,
 //      Nachsenden als Zeilen) bzw. bei `netz: "blob"` der heutige Weg ;
-//    · von einem Auslöser umgeschriebene Einträge (`umgeschrieben`) werden
-//      in den geschriebenen Wert eingesetzt : die Basis ist der gespeicherte Text.
+//    · von einem Auslöser umgeschriebene Einträge (`umgeschrieben`) : die
+//      Antwort trägt `basis` (Kopie mit dem gespeicherten Text), der Kern merkt
+//      sie statt des gesendeten Werts ;
+//    · `anreichern(aenderungen, basis)` : Prüfangaben der Domäne für die Regeln
+//      über mehrere Einträge, die ihre Tür unter der Sperre prüft (Write-Skew).
 //  Ein Fall je Domäne, angemeldet in der Datei der Domäne.
 // ============================================================
 import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET } from "./storage.js";
@@ -60,28 +63,32 @@ export function listenAenderungen(basis, wert, { idFeld = "id", pfad = null } = 
   return { aenderungen };
 }
 
-/** Die von einem Auslöser (MA-Wache) umgeschriebenen Einträge an ihre Stelle im
- *  geschriebenen Wert : der Kern merkt danach GENAU diesen Wert als Basis
- *  (Deploy-Review Befund 5) — und das Gerät zeigt, was gespeichert ist. */
-function umgeschriebenEinsetzen(wert, umgeschrieben, { idFeld, pfad }) {
-  if (!Array.isArray(umgeschrieben) || !umgeschrieben.length) return;
-  const liste = pfad ? wert && wert[pfad] : wert;
-  if (!Array.isArray(liste)) return;
+/** Die von einem Auslöser (MA-Wache) umgeschriebenen Einträge : die BASIS, die
+ *  der Kern sich merken soll (Deploy-Review Befund 5), als Text — aus einer
+ *  KOPIE des geschriebenen Werts (der übergebene Wert, oft der Query-Cache,
+ *  wird nicht verändert ; Deploy-Re-Review 69be7352b). null = nichts umgeschrieben. */
+function basisNachSpeichern(wert, umgeschrieben, { idFeld, pfad }) {
+  if (!Array.isArray(umgeschrieben) || !umgeschrieben.length) return null;
+  let kopie; try { kopie = JSON.parse(JSON.stringify(wert)); } catch { return null; }
+  const liste = pfad ? kopie && kopie[pfad] : kopie;
+  if (!Array.isArray(liste)) return null;
   for (const u of umgeschrieben) {
     let d; try { d = JSON.parse(u.text); } catch { continue; }
-    const i = liste.findIndex((e) => istObjekt(e) && e[idFeld] === u.id);
-    if (i >= 0) liste[i] = d;
+    const k = liste.findIndex((e) => istObjekt(e) && e[idFeld] === u.id);
+    if (k >= 0) liste[k] = d;
   }
+  return JSON.stringify(kopie);
 }
 
 /** Meldet die Listen-Tür einer Domäne am Kern an. `netz: "blob"` : bei
  *  Netzausfall der heutige Weg (Schlange mit seiner Fiche-Basis, dokumente) ;
  *  sonst wartet der Wert in der Schlange des Kerns MIT seiner Basis
  *  (KERN v2 D5 e) und geht beim Nachsenden als Zeilen durch die Tür. */
-export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = null, netz = "warten" }) {
+export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = null, netz = "warten", anreichern = null }) {
   const senden = async (key, wert, basis) => {
     const plan = listenAenderungen(basis, wert, { idFeld, pfad });
     if (!plan) return ZEILE_BLOB;
+    if (anreichern) anreichern(plan.aenderungen, basis);   // Prüfangaben der Domäne für ihre Regeln über mehrere Einträge (Write-Skew)
     const { supabase } = await import("../supabase.js");
     const offline = netz === "blob" ? ZEILE_BLOB : ZEILE_WARTET;
     let antwort;
@@ -94,8 +101,8 @@ export function listenTuerAnmelden({ domaene, re, rpc, idFeld = "id", pfad = nul
       throw Object.assign(new Error(rpc + " : " + (error.message || error.code)), { cause: error, code: error.code });
     }
     if (data && data.ok) {
-      umgeschriebenEinsetzen(wert, data.umgeschrieben, { idFeld, pfad });
-      return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true };
+      const neueBasis = basisNachSpeichern(wert, data.umgeschrieben, { idFeld, pfad });
+      return { ok: true, version: data.version, zeilen: data.zeilen || [], nachlesen: true, ...(neueBasis ? { basis: neueBasis } : {}) };
     }
     if (data && data.grund === "aus") return ZEILE_BLOB;
     const k = new Error(`Kollision: ${key} — Eintrag ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);

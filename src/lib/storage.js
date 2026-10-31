@@ -2728,7 +2728,7 @@ async function zeilenTuerInDerSchlange(key,val,json,ent,memGab,memVorher){
   if(r===ZEILE_BLOB)return r;
   if(r===ZEILE_WARTET){console.warn("[storage] hors ligne — la ligne attend dans la file:",key);return;}
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
-  zeileGeschrieben(key,json);
+  zeileGeschrieben(key,json);if(r&&typeof r.basis==="string")ZEILE_STAND.set(key,r.basis);   // K1-UMZUG-U2 (Deploy-Review Befund 5) : `basis` = der GESPEICHERTE Text, wenn ein Auslöser umschrieb — die Schlange urteilt weiter über `json`
   return r;
 }
 // KERN v2b : la ligne est écrite. La base devient `json` — pour CE navigateur (ZEILE_STAND, et pas une
@@ -2748,5 +2748,5 @@ async function zeilenTuerNachsenden(key,eintrag){
   if(r===ZEILE_BLOB||r===false)return false;   // pas de base de ligne (attente d'avant la porte) ou porte absente : le rejeu d'aujourd'hui
   if(r===ZEILE_WARTET)throw new TypeError("Failed to fetch");   // toujours hors ligne : l'attente reste
   if(r&&r.nachlesen){versionen.delete(key);nachKollision.add(key);ZEILE_NACH.add(key);}
-  zeileGeschrieben(key,eintrag.json);return true;
+  zeileGeschrieben(key,eintrag.json);if(r&&typeof r.basis==="string")ZEILE_STAND.set(key,r.basis);return true;   // K1-UMZUG-U2 : `basis` wie oben
 }

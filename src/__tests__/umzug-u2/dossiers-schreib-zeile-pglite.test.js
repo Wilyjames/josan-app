@@ -15,7 +15,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { G } from "../w4/_pglite-rest.js";
-import { buehne, abbau, zeile, bSchreibt, ganz, nachweis, roh } from "./_zwei-geraete.js";
+import { buehne, abbau, zeile, bSchreibt, ganz, nachweis, roh, alsB } from "./_zwei-geraete.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
@@ -96,6 +96,20 @@ describe("U2 · dossiers · zwei Geräte, eine Zeile je Dossier", () => {
     G.protokoll.length = 0;
     await S.sSet(KEY, [l[0], doss(2, { stand: "entschieden" })]);
     expect(ganz(KEY).length, "heute : der ganze Wert").toBeGreaterThan(0);
-    expect(G.protokoll.filter((p) => p.rpc === "kv_eintraege_setzen"), "ohne dossiers:cas : die Eintrag-Tür ruht").toEqual([]);
+    expect(G.protokoll.filter((p) => p.rpc === "kv_eintraege_setzen" || p.rpc === "dossiers_zeilen_setzen"), "AUS : keine der Türen").toEqual([]);
+  });
+
+  // ---------- Write-Skew : je Fakt höchstens EIN aktives Dossier, zwei Geräte → genau eines ----------
+  it("(g) Gerät B öffnet Dossier 1 wieder, Gerät A legt für denselben Fakt Dossier 2 an → genau EIN aktives", async () => {
+    const d1 = { id: "dos-f9-1", nr: 1, faktId: "fakt-9", woche: "2026-W44", stand: "erledigt", fakt: { regel: "R9" }, verlauf: [] };
+    const l = await start(KEY, "dossiers", true, [doss(1), d1]);
+    const auf = { ...d1, stand: "offen" };
+    expect((await alsB("select public.dossiers_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify([{ teil: "", id: d1.id, alt: d1, neu: JSON.stringify(auf) }])]))[0].r).toMatchObject({ ok: true });
+    const d2 = { id: "dos-f9-2", nr: 2, faktId: "fakt-9", woche: "2026-W44", stand: "offen", vorgaenger: d1.id, fakt: { regel: "R9" }, verlauf: [] };
+    const e = await S.sSet(KEY, [...l, d2]).then(() => null, (x) => x);
+    expect(e && e.kollision, nachweis(e)).toBe(true);
+    const aktiv = (await zeile(KEY)).wert.filter((d) => d.faktId === "fakt-9" && d.stand !== "erledigt");
+    expect(aktiv.map((d) => d.id), "genau ein aktives Dossier").toEqual(["dos-f9-1"]);
   });
 });
+

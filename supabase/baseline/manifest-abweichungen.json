@@ -2737,6 +2737,10 @@
     "20261031127000": [
       "koerper:app_state_ma_verborgen(p_key text)"
     ],
+    "20261031171500": [
+      "funktion:dossiers_zeilen_setzen(p_key text, p_aenderungen jsonb)",
+      "koerper:dossiers_zeilen_setzen(p_key text, p_aenderungen jsonb)"
+    ],
     "20261031171400": [
       "spalte:kv_zeilen_domaenen.tuer"
     ],

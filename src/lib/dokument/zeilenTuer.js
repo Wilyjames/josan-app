@@ -6,5 +6,18 @@
 // damit durch dieselbe Tür.
 import { listenTuerAnmelden } from "../zeilenListeTuer.js";
 
-// netz "blob" : bei Netzausfall die Schlange von heute MIT ihrer Fiche-Basis (dokumenteNachspielen, Fiche für Fiche) — Deploy-Review Befund 4
-listenTuerAnmelden({ domaene: "dokumente", re: /^state:dokumente$/, rpc: "dokumente_zeilen_setzen", netz: "blob" });
+// Netzausfall : die Schlange des KERN v2b mit ihrer Basis (zeileBasis, Fiche-Basis vor der Tür),
+// Nachsenden als Zeilen — Deploy-Re-Review 69be7352b, Rest Befund 4 (n°428 parkte sonst als « kollision »).
+// anreichern : für eine neue WURZEL die ids der Wurzeln gleicher Vorlage, die DIESES Gerät gelesen hat
+// (kasten_basis) — die Tür prüft damit « eine Kette je Kasten » unter der Sperre (Write-Skew).
+const t = (x) => String(x == null ? "" : x).trim();
+function kastenBasis(aenderungen, basis) {
+  if (!Array.isArray(basis)) return;
+  for (const a of aenderungen) {
+    if (a.alt) continue;
+    let d; try { d = JSON.parse(a.neu); } catch { continue; }
+    if (t(d.vorgaenger)) continue;
+    a.kasten_basis = basis.filter((e) => e && typeof e === "object" && !t(e.vorgaenger) && t(e.vorlage) === t(d.vorlage)).map((e) => e.id);
+  }
+}
+listenTuerAnmelden({ domaene: "dokumente", re: /^state:dokumente$/, rpc: "dokumente_zeilen_setzen", anreichern: kastenBasis });

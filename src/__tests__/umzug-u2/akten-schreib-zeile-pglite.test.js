@@ -13,7 +13,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { G } from "../w4/_pglite-rest.js";
-import { buehne, abbau, zeile, bSchreibt, ganz, nachweis, roh } from "./_zwei-geraete.js";
+import { buehne, abbau, zeile, bSchreibt, ganz, nachweis, roh, alsB } from "./_zwei-geraete.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
@@ -113,4 +113,37 @@ describe("U2 · akten · zwei Geräte, eine Zeile je Akte", () => {
     expect((await zeile(KEY)).wert).toEqual(reg(akte(1, { kunde: "B" }), akte(2, { kunde: "A offline" })));
     await paritaet();
   });
+
+  // ---------- Write-Skew : Regeln über mehrere Akten, zwei Geräte → genau eine gewinnt ----------
+  const tuerB = async (aend) => (await alsB("select public.akten_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify(aend)]))[0].r;
+
+  it("(g) eine Gruppe, eine Akte : zwei Geräte legen für DIESELBE Gruppe je eine neue Akte an → genau eine", async () => {
+    const r = await start(KEY, "akten", true, reg(akte(1), akte(2)));
+    const b3 = akte(3, { schluessel: ["n:gruppe-9"] });
+    expect(await tuerB([{ teil: "", id: b3.nummer, alt: null, neu: JSON.stringify(b3) }])).toMatchObject({ ok: true });
+    const a4 = akte(4, { schluessel: ["n:gruppe-9"] });
+    const e = await S.sSet(KEY, reg(...r.eintraege, a4)).then(() => null, (x) => x);
+    expect(e && e.kollision, nachweis(e)).toBe(true);
+    expect((await zeile(KEY)).wert.eintraege.filter((x) => (x.schluessel || []).includes("n:gruppe-9")).map((x) => x.nummer)).toEqual(["AKTE-2026-0003"]);
+  });
+
+  it("(g′) eine Akte wächst um einen Schlüssel, den ein anderes Gerät gerade einer neuen Akte gab → genau eine trägt ihn", async () => {
+    const r = await start(KEY, "akten", true, reg(akte(1), akte(2)));
+    const b5 = akte(5, { schluessel: ["n:gruppe-7"] });
+    expect(await tuerB([{ teil: "", id: b5.nummer, alt: null, neu: JSON.stringify(b5) }])).toMatchObject({ ok: true });
+    const a1 = { ...r.eintraege[0], schluessel: [...r.eintraege[0].schluessel, "n:gruppe-7"] };
+    const e = await S.sSet(KEY, reg(a1, r.eintraege[1])).then(() => null, (x) => x);
+    expect(e && e.kollision, nachweis(e)).toBe(true);
+    expect((await zeile(KEY)).wert.eintraege.filter((x) => (x.schluessel || []).includes("n:gruppe-7")).map((x) => x.nummer)).toEqual(["AKTE-2026-0005"]);
+  });
+
+  it("(h) nummer eindeutig : zwei Geräte vergeben dieselbe Nummer → genau eine Akte", async () => {
+    const r = await start(KEY, "akten", true, reg(akte(1), akte(2)));
+    const b3 = akte(3, { kunde: "B", schluessel: ["n:b"] });
+    expect(await tuerB([{ teil: "", id: b3.nummer, alt: null, neu: JSON.stringify(b3) }])).toMatchObject({ ok: true });
+    const e = await S.sSet(KEY, reg(...r.eintraege, akte(3, { kunde: "A", schluessel: ["n:a"] }))).then(() => null, (x) => x);
+    expect(e && e.kollision, nachweis(e)).toBe(true);
+    expect((await zeile(KEY)).wert.eintraege.filter((x) => x.nummer === "AKTE-2026-0003")).toEqual([b3]);
+  });
 });
+
