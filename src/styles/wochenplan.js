@@ -169,4 +169,79 @@ export const WOCHENPLAN_CSS = `
  [data-theme=dark] .wm .wm-blatt-offen .wm-schicht-tuer>button,[data-theme=dark] .wm .wm-band-tun .wm-mehr{background:${C.nachtTief};border-color:${C.nachtLinie};color:${C.card}}
  [data-theme=dark] .wm .wm-blatt-offen>.wm-blatt-zu{background:${C.nachtLinie};color:${C.card}}
 }
+
+/* ---- r363.6 · Wochenplan am Rechner : ruhig und hochwertig ----
+   Gold/Navy der Maison, die Token der App (--linie, --flaeche, --sh-*, --r-*),
+   keine neue Farbwelt. Nur Darstellung. */
+@media screen and (min-width:621px){
+ /* die Werkzeuge der Woche : eine ruhige Reihe, Bestätigt und neue Woche rechtsbündig */
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar{align-items:center;row-gap:var(--sp-2,8px)}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.conf-pill{margin-left:auto}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek{margin-left:auto}
+
+ /* der Kopf des Plans : die Woche groß, der Zeitraum leise */
+ .wm .wm-head>.wm-kw{font-size:var(--fs-xl);font-weight:800;letter-spacing:-.02em;color:var(--tinte)}
+ .wm .wm-head>.wm-range{color:var(--tx-muted);font-weight:500}
+
+ /* die Tage : Ziffer und Wochentag auf einer Linie, heute in Gold */
+ .wm .wm-linien .wm-kopf{padding-bottom:var(--sp-2,8px)}
+ .wm .wm-linien .wm-kopf.we .wm-n{color:var(--tx-muted)}
+
+ /* die Baustelle : eine Karte mit klarer Kopfzeile */
+ .wm .wm-linien .wm-linie{border:1px solid var(--linie-weich);border-radius:var(--r-m,14px);box-shadow:var(--sh-1);transition:box-shadow var(--tr),border-color var(--tr)}
+ .wm .wm-linien .wm-linie:not(.wm-linie-neu):hover{box-shadow:var(--sh-2);border-color:var(--linie)}
+ .wm .wm-linien .wm-band{align-items:center;padding:var(--sp-3,12px) var(--sp-4,16px);gap:var(--sp-2,8px) var(--sp-3,12px);border-bottom:1px solid var(--linie-weich)}
+ .wm .wm-linien .wm-band .wm-zl{align-items:baseline;gap:var(--sp-2,8px)}
+ .wm .wm-linien .wm-band .wm-zl-name{font-size:var(--fs-md);font-weight:800;letter-spacing:-.01em;color:var(--tinte)}
+ /* der goldene Strich vor dem Namen, wie vor dem Titel der Seite */
+ .wm .wm-linien .wm-linie:not(.wm-linie-neu) .wm-band .wm-zl{position:relative;padding-left:12px}
+ .wm .wm-linien .wm-linie:not(.wm-linie-neu) .wm-band .wm-zl:before{content:"";position:absolute;left:0;top:50%;width:3px;height:16px;margin-top:-8px;border-radius:2px;background:linear-gradient(to bottom,var(--akzent),color-mix(in srgb,var(--akzent) 55%,var(--flaeche)))}
+ .wm .wm-linien .wm-band .wm-zl-meta{color:var(--tx-muted);font-variant-numeric:tabular-nums}
+ .wm .wm-linien .wm-band .wm-span{margin:0;align-self:center}
+
+ /* die Werkzeugleiste : Schicht-Tür als feines Segment, der Rest als leise Knöpfe,
+    Löschen bleibt grau und wird erst unter dem Zeiger rot */
+ .wm .wm-linien .wm-band-tun{gap:4px}
+ .wm .wm-linien .wm-schicht-tuer{border:1px solid var(--linie);border-radius:var(--r-s,10px);background:var(--flaeche);box-shadow:var(--sh-1);margin-right:var(--sp-2,8px)}
+ .wm .wm-linien .wm-schicht-tuer>button{min-height:32px;padding:0 var(--sp-3,12px);border:0;border-left:1px solid var(--linie-weich);background:none;font-size:var(--fs-xs);transition:background var(--tr-fix,120ms),color var(--tr-fix,120ms)}
+ .wm .wm-linien .wm-schicht-tuer>button:first-child{border-left:0}
+ .wm .wm-linien .wm-schicht-tuer>.wm-tuer-kopf{font-weight:700;color:var(--tinte)}
+ .wm .wm-linien .wm-band .wm-zl-plus{min-height:32px;border-color:transparent;background:transparent;color:var(--tx-muted);transition:background var(--tr-fix,120ms),color var(--tr-fix,120ms),border-color var(--tr-fix,120ms)}
+ .wm .wm-linien .wm-band .wm-zl-plus:hover:not(:disabled){background:var(--flaeche-tief);color:var(--tinte);border-color:var(--linie)}
+ .wm .wm-linien .wm-band .wm-zl-plus:disabled{opacity:.35}
+ .wm .wm-linien .wm-band .wm-zl-plus.wm-zl-loeschen:hover{background:var(--st-gefahr-fl);border-color:var(--st-gefahr-fl);color:var(--st-gefahr)}
+ .wm .wm-linien .wm-band .wm-zl-plus[data-anker="wochenplan.zeile-loeschen"]{margin-left:var(--sp-2,8px)}
+ .wm .wm-linien .wm-band-tun button:focus-visible,.wm .wm-linien .wm-card:focus-visible,.wm .wm-linien .wm-k1 button:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+ /* die Woche der Baustelle : Luft */
+ .wm .wm-linien .wm-woche{padding:var(--sp-3,12px) var(--sp-3,12px) var(--sp-4,16px)}
+ .wm .wm-linien .wm-spur{opacity:.9}
+ .wm .wm-linien .wm-leer .wm-spur{opacity:.35}
+
+ /* die Schicht-Karte : weiße Fläche, feine Kante, weicher Schatten, Hebung unter dem Zeiger */
+ .wm .wm-linien .wm-card{border:1px solid var(--linie);border-radius:12px;background:var(--flaeche);box-shadow:var(--sh-1);transition:box-shadow var(--tr),transform var(--tr),border-color var(--tr)}
+ .wm .wm-linien .wm-k1{gap:4px;padding:6px 6px 3px}
+ .wm .wm-linien .wm-k1 .wm-zeit{letter-spacing:-.02em}
+ .wm .wm-linien .wm-k1 .wm-spur{width:16px;min-width:16px;padding:0}
+ .wm .wm-linien .wm-foot{border-top:1px solid var(--linie-weich)}
+
+ /* ⧉ ⟳ × : unter dem Zeiger (oder mit dem Fokus) schwebend über dem Fuß der Karte,
+    rechts über der Bestätigt-Zahl — nie über der Uhrzeit oder einem Namen */
+ .wm .wm-linien .wm-card .wm-k1 .wm-ztag{display:none}
+ .wm .wm-linien .wm-card .wm-k1 .wm-del,.wm .wm-linien .wm-card .wm-k1 .wm-dup{position:absolute;top:auto;bottom:3px;z-index:2;width:24px;height:24px;min-width:24px;min-height:24px;padding:0;margin:0;
+  align-items:center;justify-content:center;border:1px solid var(--linie);border-radius:7px;background:var(--flaeche);color:var(--tx-muted);font-size:var(--fs-xs);line-height:1;box-shadow:var(--sh-2);opacity:1;cursor:pointer}
+ .wm .wm-linien .wm-card .wm-k1 .wm-del{right:5px}
+ .wm .wm-linien .wm-card .wm-k1 .wm-ztag{right:33px}
+ .wm .wm-linien .wm-card .wm-k1 .wm-dup:not(.wm-ztag){right:61px}
+ .wm .wm-linien .wm-card .wm-k1 .wm-dup:hover{background:color-mix(in srgb,var(--akzent) 14%,var(--flaeche));border-color:color-mix(in srgb,var(--akzent) 45%,var(--flaeche));color:var(--tinte)}
+ .wm .wm-linien .wm-card .wm-k1 .wm-del:hover{background:var(--st-gefahr-fl);border-color:var(--st-gefahr-fl);color:var(--st-gefahr)}
+ .wm .wm-linien .wm-card:hover .wm-k1 .wm-ztag,.wm .wm-linien .wm-card:focus-within .wm-k1 .wm-ztag{display:inline-flex}
+}
+@media screen and (min-width:621px) and (hover:hover){
+ .wm .wm-linien .wm-card:hover{box-shadow:var(--sh-2);border-color:var(--linie-stark);transform:translateY(-1px)}
+}
+/* ohne Zeiger (Tablet) : die Gesten bleiben sichtbar und stehen in der Zeile */
+@media screen and (min-width:621px) and (hover:none){
+ .wm .wm-linien .wm-card .wm-k1 .wm-del,.wm .wm-linien .wm-card .wm-k1 .wm-dup,.wm .wm-linien .wm-card .wm-k1 .wm-ztag{display:inline-flex;position:static;box-shadow:none;width:auto;min-width:44px;min-height:44px}
+}
 `;

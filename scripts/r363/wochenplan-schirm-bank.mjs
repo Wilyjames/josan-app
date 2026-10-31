@@ -41,7 +41,11 @@
 //  Rechner (1440×900) — die Leiste steht wie bisher :
 //    R1 querscroll, R2 knopf (wie T5, in der Werkzeugleiste),
 //    R3 direkt       : die Aktionen der Baustelle sind ohne Menü sichtbar
-//                      (kein « ⋯ » am Rechner).
+//                      (kein « ⋯ » am Rechner) ;
+//    R4 zeit         : wie T11 — die Uhrzeit der gefüllten Karte (mit
+//                      Kürzel « F ») ist abgeschnitten ;
+//    R5 ueberlapp    : ein Knopf der Karte (⧉, ⟳, ×) liegt ohne Survol über
+//                      der Uhrzeit oder einem Namen.
 //
 //    node scripts/r363/wochenplan-schirm-bank.mjs [--basis http://127.0.0.1:5231]
 //         [--port 5196] [--aus <dir>] [--nur 390,430,1440]
@@ -105,6 +109,15 @@ function messen(telefon) {
   // Uhrzeit der Karten
   r.zeit = [];
   for (const z of [...wm.querySelectorAll(".wm-card .wm-zeit")].filter(vis)) { const q = z.getBoundingClientRect(); if (q.bottom < 0 || q.top > H) continue; if (z.scrollWidth > z.clientWidth + 1) r.zeit.push(`${name(z)} abgeschnitten (${z.scrollWidth} > ${z.clientWidth})`); }
+  // Knöpfe der Karte über Uhrzeit oder Namen (ohne Survol)
+  r.ueberlapp = [];
+  const schnitt = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+  for (const k of [...wm.querySelectorAll(".wm-card")].filter(vis)) {
+    const q = k.getBoundingClientRect(); if (q.bottom < 0 || q.top > H) continue;
+    const kn = [...k.querySelectorAll(".wm-k1 button")].filter(vis);
+    const texte = [...k.querySelectorAll(".wm-zeit, .wm-crow b, .wm-leer-t, .wm-niemand")].filter(vis);
+    for (const b of kn) for (const t of texte) { const tr = document.createRange(); tr.selectNodeContents(t); const rr = tr.getBoundingClientRect(); if (schnitt(b.getBoundingClientRect(), rr.width ? rr : t.getBoundingClientRect())) r.ueberlapp.push(`${name(b)} über ${name(t)}`); }
+  }
   // Werkzeugleiste (Telefon)
   if (telefon) for (const t of [...wm.querySelectorAll(".wm-linie:not(.wm-linie-neu) .wm-band-tun")].filter(vis).slice(0, 4)) {
     const sichtbar = [...t.querySelectorAll("button")].filter(vis);
@@ -236,7 +249,7 @@ async function lauf() {
       await page.screenshot({ path: path.join(AUS, `plan-${w}.png`) });
       const b = telefon
         ? { T1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], T2_kopf: m.kopf, T3_quer: m.quer, T4_ziel: m.ziel, T5_knopf: m.knopf, T6_name: m.name, T11_zeit: m.zeit, T9_leiste: m.leiste, T10_planstart: planstart > h ? [`Plan beginnt bei ${planstart} px, Bildschirm ${h} px`] : [] }
-        : { R1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], R2_knopf: m.knopf };
+        : { R1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], R2_knopf: m.knopf, R4_zeit: m.zeit, R5_ueberlapp: m.ueberlapp };
       if (telefon) { b.T8_aktionen = await aktionen(page, true); await zumPlan(page); b.T7_haften = await haften(page); }
       else b.R3_direkt = await aktionen(page, false);
       const n = Object.values(b).reduce((s, l) => s + l.length, 0);
