@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { lnAusgabeRueckgabe } from "./ausgabeRueckgabe.js";
 import { prepFile, saveFile } from "../../lib/files.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { uid, clean, euro } from "../../lib/format.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : les deux portes partagées de ce fichier
@@ -170,6 +170,10 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // P4-Korr : file par Baustellenbox (1 LN sur un Leistungszeitraum von→bis).
   const boxen = useMemo(() => lnBaustellenboxen(week, lnState, sd, dokumente),
     [week, lnState, sd, dokumente]);
+  // K1-AUSGABE-RUECKGABE (31.10.2026) : Ausgabe ↔ Rückgabe aller Wochen, je
+  // Baustelle — dieselbe Box-Regel, eine Woche nach der anderen.
+  const ausgabeRueckgabe = useMemo(() => lnAusgabeRueckgabe((data && data.weeks) || [], lnState, sd, dokumente),
+    [data, lnState, sd, dokumente]);
   const qualitaet = useMemo(() => sakraQualitaet(data, lnState),
     [data, lnState]);
   const tankbelege = useMemo(() => tankbelegDateien(fuelreqQ.data, sd, tbZuordnungQ.data || {}),
@@ -1267,6 +1271,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       liste,
       // S154-4 : toutes les semaines, pour le Mehrerlöspotenzial du §8.1.
       alleWochenListe,
+      ausgabeRueckgabe,
       arbeit: arbeitsliste(liste),
       pruef: pruefliste(liste),
       bilanz: mgmtBilanz(liste),
@@ -1303,7 +1308,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // `alleWochenListe` (S154-4) : la liste de TOUTES les semaines, que le
     // panneau du §8.1 lit pour le Mehrerlöspotenzial.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liste, alleWochenListe, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]);
+  }, [liste, alleWochenListe, ausgabeRueckgabe, boxen, qualitaet, tankbelege, verlaufQ.data, verlaufQ.isLoading, abgleich, rechnungFremdeWochen, rechnreg, data]);
 }
 
 // ============================================================
