@@ -25,10 +25,11 @@
 //     de la liste. Les gestes joués par « p-vt2609-m16 » restent donc MONDE,
 //     que la racine se joue ou non.
 //
-//  ③ LES TÂCHES CHERCHÉES NE SONT ÉCRITES PAR AUCUN GESTE. Les gestes
+//  ③ NEUF TÂCHES CHERCHÉES NE SONT ÉCRITES PAR AUCUN GESTE. Neuf gestes
 //     `todoStatus` de la chaîne cherchent des titres (« Eintritt M16: Dokumente
-//     und Konto », …) qu'aucun geste `todoSpeichern` n'écrit : les gestes qui
-//     écrivent posent d'autres titres. C'est le Drehbuch, pas la racine.
+//     und Konto », …) qu'aucun geste `todoSpeichern` n'écrit ; cinq autres
+//     trouvent le leur. Les gestes qui écrivent posent d'autres titres. C'est
+//     le Drehbuch, pas la racine.
 //
 //  ET LA PLUPART DES ROUGES DE LA CHAÎNE N'ONT AUCUN MOTIF M16 : semaine
 //  absente du plan, lignes absentes d'autres registres, les mêmes motifs que
@@ -104,17 +105,35 @@ describe("LAUF 4 · M16 · la chaîne d'embauche est une limite de mesure", () =
     expect(parCompte.length).toBeGreaterThan(0);
   });
 
-  it("③ les tâches que la chaîne cherche ne sont écrites par aucun geste", () => {
+  it("③ neuf tâches que la chaîne cherche ne sont écrites par aucun geste", () => {
+    // la règle du banc, recopiée de `banc/aufrufer.mjs` (todoStatus) : le titre
+    // égal, ou contenant les 40 premiers caractères du titre cherché
     const titresEcrits = gesten
       .filter((g) => /todoSpeichern$/.test(String(g.tor)) && g.eingabe && g.eingabe.titel)
       .map((g) => String(g.eingabe.titel));
-    const cherches = kette
-      .filter((g) => /todoStatus$/.test(String(g.tor)) && g.eingabe)
-      .map((g) => ({ id: g.id, titel: String(g.eingabe.titel || g.eingabe.id || "") }))
-      .filter((x) => x.titel);
-    expect(cherches.length).toBeGreaterThan(0);
-    const trouves = cherches.filter((x) => titresEcrits.some((t) => t.startsWith(x.titel) || x.titel.startsWith(t)));
-    expect(trouves, "un titre cherché est désormais écrit : remesurer la chaîne").toEqual([]);
+    const ecrit = (titre) => titresEcrits.some((t) => t === titre || t.includes(titre.slice(0, 40)));
+    const ORPHELINES = [
+      "2026-12-11|verwaltung|aufgabe-erledigt|onboarding-M16#woche3",
+      "2026-12-11|teamleiter|aufgabe-pruefen|onboarding-M16#woche3",
+      "2026-12-14|verwaltung|aufgabe-erledigt|M16-unterweisung#woche3",
+      "2026-12-14|teamleiter|aufgabe-pruefen|M16-unterweisung#woche3",
+      "2026-12-15|einsatzleiter|aufgabe-erledigt|M16-onboarding#woche3",
+      "2026-12-15|einsatzleiter|aufgabe-pruefen-refus|M16-onboarding#woche3",
+      "2026-12-15|teamleiter|aufgabe-pruefen|M16-onboarding#woche3",
+      "2026-12-16|verwaltung|aufgabe-erledigt|M16#woche3",
+      "2026-12-16|teamleiter|aufgabe-pruefen|M16#woche3",
+    ];
+    for (const id of ORPHELINES) {
+      const g = parId.get(id);
+      expect(g, `${id} n'est plus au Drehbuch`).toBeTruthy();
+      expect(g.tor).toBe("koordinationRepository.todoStatus");
+      const titre = String(g.eingabe.aufgabe || g.eingabe.titel || "");
+      expect(titre, id).not.toBe("");
+      expect(ecrit(titre), `${id} : « ${titre} » est désormais écrit, remesurer la chaîne`).toBe(false);
+    }
+    // la règle n'est pas aveugle : les tâches que le Drehbuch écrit, elle les trouve
+    const temoin = parId.get("2026-12-10|lohn|aufgabe-erledigt|M16#woche3");
+    expect(ecrit(String(temoin.eingabe.aufgabe || temoin.eingabe.titel))).toBe(true);
   });
 
   it("④ la plupart des rouges de la chaîne n'ont AUCUN motif M16 : la racine ne les porte pas", () => {
