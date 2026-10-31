@@ -1,9 +1,9 @@
 # Umzug D6 (U6): Bestätigung, Zeit, Durchführung. Jede Domäne schreibt ihre Zeile.
 
-Branch `feat/umzug-u6-zeiten`. KERN von K1-UMZUG-U1: zuerst `066f9191b` per Cherry-pick, seit Auflage A1 KERN v2c (`c52db4b7b`) per Merge. Die KERN-Migrationen liegen auf `20261031161100`–`161500`; die alte `20261031160000` ist entfernt.
+Branch `feat/umzug-u6-zeiten`. KERN von K1-UMZUG-U1: zuerst `066f9191b` per Cherry-pick, seit Auflage A1 KERN v2c (`c52db4b7b`), auf diesem Stand KERN v2d/v2e/B1 (`faa4c2e47`) per Merge. Die KERN-Migrationen liegen auf `20261031161100`–`161700`; die alte `20261031160000` ist entfernt.
 Migration `20261031510000_umzug_d6_zeilen_ziele.sql`.
 Client: `src/lib/umzug/d6Ziele.js` und `src/lib/umzug/d6Anmelden.js`. `src/main.jsx:145` lädt die Anmeldung.
-Bank: `src/__tests__/umzug-u6/d6-zeilen-pglite.test.js` (178 Fälle; die Liste `KERN_ROT` ist seit KERN v2c leer, kein `it.fails` mehr), `d6-ma-eigen-pglite.test.js` (6) und `d6-schreibstellen.test.js` (6).
+Bank: `src/__tests__/umzug-u6/d6-zeilen-pglite.test.js` (193 Fälle, davon 22 als `it.fails` in `KERN_ROT`, siehe „Offen“ ④; jeder Fall beginnt als frisches Gerät mit neuen Modulen), `d6-ma-eigen-pglite.test.js` (6) und `d6-schreibstellen.test.js` (6).
 
 ## Domänen
 
@@ -152,5 +152,10 @@ Durch KERN v2c (Merge `c52db4b7b`, Auflage A1) erledigt, die Bänke sind grün:
 
 Weiter offen:
 
+- **④ Domänen mit einfachen Werten (KERN v2c ⑤ / v2d, Frage an U1).**
+  - Die Erzeugungsbasis erkennt eine Basis nur an Objekten, die `sGet` zurückgab. `state:conf`, `state:wa`, `state:hinweise` (Texte, Zeitstempel) und `plan:index` (Liste von Texten) tragen nach einer Geste kein erkennbares Objekt.
+  - Folge: Diese vier schreiben bei EIN immer über den heutigen Weg (CAS des ganzen Schlüssels). Nichts geht verloren, aber die Tür läuft nie.
+  - Bank: (a), (b), (e), (f), (h) dieser vier sowie R7 und R7b stehen als `it.fails` in `KERN_ROT` (22 Fälle).
+  - Ein ganz neuer Wert ohne erkennbare Herkunft (Reset auf leer) nimmt in jeder Domäne den heutigen Weg. Bank (e2). Querschreiber, die aus dem Gelesenen bauen (Kaskade), gehen durch die Tür. Bank (e).
 - **R8, Restfall.** Die ABA-Regel prüft die Basis des Geräts. Wird ein Inhalt erst **nach** dem Lesen an einem zweiten Index gleich (dritte gleichzeitige Geste plus Kaskade), bleibt ein ABA möglich. Schließen lässt es sich mit dem CAS auf die Zeilen-Version (`version` in `kv_zeilen_setzen`), sobald der Client sie mitführt (KERN), oder mit `pruefen`.
 - verf und erinner sind beim KERN gröber angemeldet (objekt), weil der KERN `objekt2` und `objektliste` nicht kennt. Zwei Geräte an derselben Person bekommen eine benannte Kollision dieser Zeile.

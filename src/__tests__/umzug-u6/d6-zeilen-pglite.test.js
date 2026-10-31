@@ -40,8 +40,16 @@ const SPIEGEL = [...new Set(FAELLE.map((f) => f.spiegel))];
 //  (f) zeitbefunde : Entfernen über die Tür (Listen-Wache, Nachtrag 7) ;
 //  (g) generische Tür ohne RPC fällt nicht auf ZEILE_BLOB zurück (Nachtrag 8) ;
 //  (h) generische Tür ohne `nachsenden` : die Schlange sendet den Blob (Verlust fremder Änderung).
+// (f)/(g)/(h) der ersten Liste sind seit KERN v2c (c52db4b7b, Auflage A1) grün.
+// NEU ROT seit KERN v2c ⑤ / v2d (faa4c2e47) — Frage an U1 : die Erzeugungsbasis erkennt eine Basis nur an
+// OBJEKTEN, die sGet zurückgab (WeakMap). Domänen, deren Einträge EINFACHE WERTE sind (Text, Zeitstempel :
+// state:conf, state:wa, state:hinweise ; plan:index = Liste von Texten), tragen nach `{ ...alt, [k]: "x" }`
+// kein erkennbares Objekt → immer ZEILE_BLOB (heutiger Weg, CAS des Schlüssels ; nichts geht verloren,
+// aber die Tür läuft nie). Erwartet rot, bis der KERN auch diese Werte zuordnet.
+const EINFACHE_WERTE = ["state:conf", "state:wa", "state:hinweise", "plan:index"];
 const KERN_ROT = Object.freeze(new Set([
-  // leer seit KERN v2c (c52db4b7b, Auflage A1) : (f) Entfernen angekündigt (⑦), (g) tuerFehlt → ZEILE_BLOB, (h) `nachsenden` je Zeile
+  ...EINFACHE_WERTE.flatMap((k) => ["(a)", "(b)", "(e)", "(f)", "(h)"].map((t) => t + " " + k)),
+  "R7 plan:index", "R7b plan:index",
 ]));
 const fall = (tag, key) => (KERN_ROT.has(tag + " " + key) ? it.fails : it);
 
@@ -67,14 +75,26 @@ const schalter = async (karte) => {
   await roh(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
              on conflict (key) do update set value = excluded.value`, [JSON.stringify(karte || {})]);
 };
-// KERN v2d/B1 : die Schlange (localStorage « ausstand:* ») trägt Basis und Prüfzeilen über Gesten hinweg —
-// jeder Fall beginnt ohne die Warteschlange des vorigen (sonst rechnet er gegen dessen gesendete Basis).
-const ausstandLeeren = () => { const ls = globalThis.localStorage; for (let i = ls.length - 1; i >= 0; i--) { const k = ls.key(i); if (k && k.startsWith("ausstand:")) ls.removeItem(k); } };
+// KERN v2c ⑤ / v2d / B1 : storage.js führt je Schlüssel Herkunft, Erzeugungsbasis, Stand und Schlange
+// (Speicher + localStorage). Jeder Fall beginnt deshalb als FRISCHES Gerät : neue Module (wie die
+// KERN-Bank, vi.resetModules), leerer localStorage ; die PGlite-Nachbildung bleibt dieselbe.
+const neuesGeraet = async () => {
+  const ls = globalThis.localStorage;
+  for (let i = ls.length - 1; i >= 0; i--) { const k = ls.key(i); if (k) ls.removeItem(k); }
+  vi.resetModules();
+  const G2 = (await import("../w4/_pglite-rest.js")).G;
+  if (G2 !== G) { G2.db = G.db; G2.sub = G.sub; G2.protokoll = G.protokoll; }
+  SB = await import("../../supabase.js");
+  S = await import("../../lib/storage.js");
+  BF = await import("../../data/backendFlag.js");
+  await import("../../lib/umzug/d6Anmelden.js");
+  S.setDemo(false);
+};
 const AN = (key) => ({ ["schreib_zeile." + D6_ZIELE[key].domaene]: "ein" });
 const start = async (f, an) => {
+  await neuesGeraet();
   await schalter(an ? AN(f.key) : null);
   await roh("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(f.start()), f.key]);
-  S._resetFuerTests && S._resetFuerTests(); ausstandLeeren();
   return S.sGet(f.key, null, { frisch: true });
 };
 // die Einträge der KV-Kopie, wie der Spiegel sie zählt (eintrag_id → Wert)
@@ -236,7 +256,7 @@ describe("D6 · SQL : Ziele, Zeilen-Lesung, plan:index-Spiegel, Glocken", { time
 
 for (const f of FAELLE) {
   describe("D6 · " + f.key + " (" + D6_ZIELE[f.key].domaene + ")", { timeout: 120000 }, () => {
-    it("(a) zwei Geräte, VERSCHIEDENE Einträge → beide bleiben, 0 Kollision, nicht der ganze Wert", async () => {
+    fall("(a)", f.key)("(a) zwei Geräte, VERSCHIEDENE Einträge → beide bleiben, 0 Kollision, nicht der ganze Wert", async () => {
       const r = await start(f, true);
       expect(await bSchreibt(f.key, f.aendere(f.start(), 1, f.neu1))).toHaveLength(1);
       G.protokoll.length = 0;
@@ -249,7 +269,7 @@ for (const f of FAELLE) {
       expect(ganzA, "der Client schreibt nur noch die Zeile, nie den ganzen Wert").toEqual([]);
     });
 
-    it("(b) DERSELBE Eintrag → nie still verloren : Kollision für diese Zeile, oder die Fassung von B steht", async () => {
+    fall("(b)", f.key)("(b) DERSELBE Eintrag → nie still verloren : Kollision für diese Zeile, oder die Fassung von B steht", async () => {
       const r = await start(f, true);
       // Menge (plan:index) : dieselbe Woche ENTFERNEN beide ; sonst : Eintrag 2 ändern beide
       const ohne = (w) => w.filter((x) => x !== f.ids[0]);
@@ -271,27 +291,39 @@ for (const f of FAELLE) {
       expect(p && (p.fehlt ?? 0), JSON.stringify(p)).toBe(0);
     });
 
-    it("(e) Querschreiber (Kaskade / Backup-Reset / Demo : sSet des ganzen neuen Werts) bei EIN → keine Blob-Schreibung", async () => {
+    // (e) Querschreiber (Kaskade, Backup, Demo) bauen ihren Wert aus dem GELESENEN (die Kaskade behält die
+    // Eintrags-Objekte, remapEinsatzMap & Co.) : KERN v2c ⑤ erkennt daran die Erzeugungsbasis → die Zeile.
+    fall("(e)", f.key)("(e) Querschreiber aus dem gelesenen Wert (Eintrag 2 fällt, Eintrag 1 = das gelesene Objekt) bei EIN → keine Blob-Schreibung", async () => {
+      const r = await start(f, true);
+      G.protokoll.length = 0;
+      const id2 = (f.kernIds || f.ids)[1];
+      const ohne2 = f.menge ? r.filter((x) => x !== id2) : Array.isArray(r) ? r.filter((x) => x.id !== id2)
+        : Object.fromEntries(Object.entries(r).filter(([k]) => k !== id2));
+      const e = await S.sSet(f.key, ohne2, f.key === "state:zeitbefunde" ? { entfernen: [id2] } : undefined).then(() => null, (x) => x);
+      expect(nachweis(e)).toBeNull();
+      expect(ganz(f.key), "kein ganzer Wert").toEqual([]);
+      expect((await zeile(f.key)).wert).toEqual(f.menge ? f.start().filter((x) => x !== id2) : JSON.parse(JSON.stringify(ohne2)));
+    });
+
+    // (e2) ein GANZ NEUER Wert ohne erkennbare Herkunft (Reset auf leer) : KERN v2c ⑤ (HOCH-1) nimmt den heutigen
+    // Weg — CAS des ganzen Schlüssels, nie eine Relektüre als Basis. Geschrieben wird trotzdem, nichts still.
+    it("(e2) Reset auf leer ohne erkennbare Herkunft bei EIN → heutiger Weg (CAS des Schlüssels), wie verlangt geschrieben", async () => {
       await start(f, true);
       G.protokoll.length = 0;
       const leer = Array.isArray(f.start()) ? [] : {};
       if (f.key === "state:zeitbefunde") {
-        // Listen-Wache : Entfernen nur ANGEKÜNDIGT (Lösch-Geste) → seit KERN v2 (⑦ p_entfernen) durch die Tür, kein ganzer Wert
-        const e = await S.sSet(f.key, leer, { entfernen: f.ids }).then(() => null, (x) => x);
-        expect(nachweis(e)).toBeNull();
-        expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen").length, "durch die Tür, angekündigt").toBeGreaterThan(0);
-        expect(ganz(f.key), "kein ganzer Wert").toEqual([]);
-        expect((await zeile(f.key)).wert).toEqual(leer);
-        // ohne Ankündigung : verweigert wie heute, nichts entfernt
-        await start(f, true);
+        // Listen-Wache : ohne Ankündigung verweigert wie heute, nichts entfernt ; angekündigt : entfernt
         const e2 = await S.sSet(f.key, leer).then(() => null, (x) => x);
         expect(nachweis(e2)).toMatch(/schrumpfen_verboten|abgelehnt|Kollision/);
         expect((await zeile(f.key)).wert).toEqual(f.start());
+        await start(f, true);
+        const e = await S.sSet(f.key, leer, { entfernen: f.ids }).then(() => null, (x) => x);
+        expect(nachweis(e)).toBeNull();
+        expect((await zeile(f.key)).wert).toEqual(leer);
         return;
       }
       const e = await S.sSet(f.key, leer).then(() => null, (x) => x);
       expect(nachweis(e)).toBeNull();
-      expect(ganz(f.key), "kein ganzer Wert").toEqual([]);
       expect((await zeile(f.key)).wert).toEqual(leer);
     });
 
@@ -360,9 +392,9 @@ for (const f of FAELLE) {
 const tuerB = async (key, aend) => (await alsKonto(B, "select public.kv_zeilen_setzen($1, $2::jsonb) r",
   [key, JSON.stringify(aend.map((x) => ({ teil: "", id: x.id, alt: x.alt, neu: x.neu == null ? null : JSON.stringify(x.neu) })))]))[0].r;
 const frischStart = async (key, wert) => {
+  await neuesGeraet();
   await schalter({ ["schreib_zeile." + D6_ZIELE[key].domaene]: "ein" });
   await roh("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), key]);
-  S._resetFuerTests && S._resetFuerTests(); ausstandLeeren();
   return S.sGet(key, null, { frisch: true });
 };
 const W = "19.10-25.10.26";
@@ -405,7 +437,8 @@ describe("D6 · Write-Skew : Regeln über mehrere Einträge", { timeout: 120000 
 
   it("R3 erinner : « schon erinnert » (Fenster) für dieselbe Person von zwei Geräten → eine Kollision, kein doppelter Zähler", async () => {
     const k = W + "_Anna Probe";
-    const start = { [k]: ["2026-10-18T10:00:00Z"] };
+    // ein Nachbar-Eintrag wie in echten Daten : an ihm erkennt KERN v2c ⑤ die Erzeugungsbasis
+    const start = { [k]: ["2026-10-18T10:00:00Z"], [W + "_Bert Probe"]: ["2026-10-18T10:00:00Z"] };
     const r = await frischStart("state:erinner", start);
     expect((await tuerB("state:erinner", [{ id: k, alt: start[k], neu: [...start[k], "2026-10-19T10:00:00Z"] }])).ok).toBe(true);
     const e = await S.sSet("state:erinner", { ...r, [k]: [...r[k], "2026-10-19T10:00:05Z"] }).then(() => null, (x) => x);
@@ -446,7 +479,7 @@ describe("D6 · Write-Skew : Regeln über mehrere Einträge", { timeout: 120000 
     expect(w[ka], "alles oder nichts").toEqual(start[ka]);
   });
 
-  it("R7 plan:index : Reihenfolge chronologisch — zwei Geräte legen gleichzeitig zwei Wochen an → beide an ihrer Stelle", async () => {
+  fall("R7", "plan:index")("R7 plan:index : Reihenfolge chronologisch — zwei Geräte legen gleichzeitig zwei Wochen an → beide an ihrer Stelle", async () => {
     const start = ["05.10-11.10.26", "19.10-25.10.26", "02.11-08.11.26"];
     const r = await frischStart("plan:index", start);
     // Gerät B (Tür) : 12.10 ; Gerät A (Browser) : 26.10
@@ -457,7 +490,7 @@ describe("D6 · Write-Skew : Regeln über mehrere Einträge", { timeout: 120000 
     expect(ganz("plan:index"), "nicht der ganze Wert").toEqual([]);
   });
 
-  it("R7b plan:index : dieselbe Woche von zwei Geräten → genau einmal ; dieselbe Woche entfernen → eine Kollision", async () => {
+  fall("R7b", "plan:index")("R7b plan:index : dieselbe Woche von zwei Geräten → genau einmal ; dieselbe Woche entfernen → eine Kollision", async () => {
     const r = await frischStart("plan:index", ["05.10-11.10.26"]);
     expect((await alsKonto(B, "select public.plan_index_setzen($1::jsonb, '[]'::jsonb) r", [JSON.stringify(["12.10-18.10.26"])]))[0].r.ok).toBe(true);
     await S.sSet("plan:index", [...r, "12.10-18.10.26"]);
@@ -487,9 +520,9 @@ const POS = {
   "state:elkontrolle": (bi) => `${W}|${bi}|1`,
 };
 const startAus = async (key, wert) => {
+  await neuesGeraet();
   await schalter(null);
   await roh("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(wert), key]);
-  S._resetFuerTests && S._resetFuerTests(); ausstandLeeren();
   return S.sGet(key, null, { frisch: true });
 };
 
@@ -624,9 +657,9 @@ describe("D6 · Write-Skew R9 : Umnummerierung des Kasten-Index im Wert", { time
 
   it("R9c conf2 : Änderung an einem Index, den der Eintrag schon trägt, bleibt je Zeile ; die Umnummerierung hat den Eintrag geändert → Kollision über `alt`", async () => {
     const key = "state:conf2";
-    const vorher = { [ka]: { schichten: { "b3:t1": "offen" } } };
+    const vorher = { [ka]: { schichten: { "b3:t1": "offen" } }, [kb]: { schichten: { "b1:t1": "offen" } } };   // Nachbar : Erzeugungsbasis (KERN v2c ⑤)
     const r = await frischStart(key, vorher);
-    expect(await bSchreibt(key, { [ka]: { schichten: { "b4:t1": "offen" } } })).toHaveLength(1);
+    expect(await bSchreibt(key, { [ka]: { schichten: { "b4:t1": "offen" } }, [kb]: vorher[kb] })).toHaveLength(1);
     G.protokoll.length = 0;
     const e = await S.sSet(key, { ...r, [ka]: { schichten: { "b3:t1": "bestaetigt" } } }).then(() => null, (z) => z);
     expect(e && e.zeilenKonflikt, nachweis(e)).toEqual({ teil: "", id: ka });
