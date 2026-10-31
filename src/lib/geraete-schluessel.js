@@ -69,6 +69,11 @@ export const RECHTE_STAND_KEY = "josan:rechte-stand";
  *  bureau et un téléphone n'ont pas la même. Une préférence d'affichage, pas
  *  du cache, et rien qu'un autre appareil doive voir. */
 export const WOCHENPLAN_DICHTE_KEY = "josan:wochenplan:dichte";
+/** 31.10.2026 · r363.6 (Wochenplan am Telefon) — die Ansicht am Telefon :
+ *  « tag » (ein Tag im Fokus, die Schichten untereinander) oder « woche »
+ *  (die sieben Tage nebeneinander, wie vorher). Eine Anzeige-Vorliebe dieses
+ *  Geräts wie die Dichte, kein Cache. */
+export const WOCHENPLAN_ANSICHT_KEY = "josan:wochenplan:ansicht";
 /** 01.10.2026 · L6, concept LN digital §8 — LE TERRAIN SANS RÉSEAU. Trois
  *  clés de nature différente, et c'est pourquoi elles ne sont PAS du cache :
  *    · la Mappe du jour est une COPIE de lecture, mais datée et liée à un
