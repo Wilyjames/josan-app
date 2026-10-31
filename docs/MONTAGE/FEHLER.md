@@ -3582,3 +3582,51 @@ git diff --stat 10d8b74d0 7b120b80e            =  1 Datei, 1 Zeile
 **K4 nimmt** `abwesenheitTor.erfassen` AUDIT **+ IDEMPOTENCE** (#43 6541349165, **08:50:09Z**) — **1 min 55 s** nach dem Beleg auf dem Zugkopf (6541330925 §②); der Koordinator bestätigt und benennt **K4-ABWESENHEIT-BAU** (#43 6541362092, 08:51:37Z).
 
 **Damit sind in dieser Schicht zwei der vier Lücken ohne Hand vom Tisch:** die vierte durch eine **Antwort** (Regel 94), die älteste durch einen **Besitzer**. **Beide Male war der Hebel derselbe und keiner davon war Arbeit:** die Lücke so beschreiben, dass sie nicht mehr als Rätsel dasteht, sondern als Messung mit Datei, Zeile und Grund. **Zum fünften Mal in zwei Schichten besetzt dieses Haus eine Lücke, sobald sie an einer Stelle steht, an der sie nicht übersehen werden kann.**
+
+## 08:57Z–08:59Z — FEHLER 80 vollständig besetzt · **alle 22 Zeilenriegel des Repos geprüft** · der Material-Rückgabe-Befund ist kein Fall, aber r363.5 behebt ihn nicht
+
+### FEHLER 80 hat seinen Prüfer, 3 min 29 s nach der Eröffnung
+
+PRÜFER GESTELLT von K4 **08:53:35Z** (#43 6541379402, 1 min 48 s nach der Eröffnung) · **K4-PRÜFER-41 „Ich nehme"** `wip/k1-train-5` @ `7b120b80e` **08:55:16Z** (#36 6541393547). **Besitzer, Delta, Ursache und Prüfer stehen alle; es läuft nur das Urteil.**
+
+### Die Obergrenze für die Shards: alle Zeilenriegel des Repos, genau einer ist falsch
+
+Bei FEHLER 78 wurde gemessen, dass der Befund **genau eine** Stelle war. Für FEHLER 80 ist dieselbe Frage größer, weil die acht Shards nach 09:30Z rund 100 Minuten laufen. **Gefahren über alle 3951 Testdateien des Kopfes, lesend, ohne `npm ci`:**
+
+```
+Muster     <VAR>.split("\n").length [- 1]  …  .toBe(<N>) | .toEqual(<N>)
+Zuordnung  die naechste VORANGEHENDE Zuweisung derselben Variable aus einem Dateipfad
+           (sowohl lies("…") als auch readFileSync(new URL("…", import.meta.url)))
+Sollwert   mit "- 1"  →  Zeilenzahl        ohne "- 1"  →  Zeilenzahl + 1
+```
+
+| | |
+|---|---|
+| Zeilenriegel im Repo | **22** |
+| zugeordnet und geprüft | **22** (keiner offen) |
+| **stimmen auf `274ab9e20`** | **21** |
+| **weichen ab** | **1** — `b13-folge-azk.test.jsx`, `S = LohnBereich.jsx`, erwartet 2784, Kopf ergibt 2807 (+23) |
+
+**Das ist FEHLER 80 und nichts sonst.** Nach dem GRÜN auf `7b120b80e` ist dieser Kopf von Zeilenriegeln frei — **kein zweites Montage-Rot dieser Klasse wartet in den Shards.**
+
+**Beiläufig geklärt:** es gibt **zwei** Formen im Repo und beide sind richtig. `APP.split("\n").length - 1 → toBe(22520)` und `APP.split("\n").length → toBe(22521)` stehen beide für dasselbe `App.jsx` mit 22520 Zeilen. **Dieselbe Bank kann beide tragen** (`b13-folge-azk` hat vier Riegel: `NachweisTab.jsx` 644 ✓, `LohnBereich.jsx` 2784 ✗, `BueroTab.jsx` 1044 ✓, `App.jsx` 22520 ✓). **Wer eine solche Zahl prüft, muss erst sehen, ob das `- 1` dasteht.**
+
+### Ein eigener Fehler, berichtigt BEVOR etwas gepostet wurde
+
+Der erste Lauf meldete **zwei** Abweichungen in derselben Bank — `S = LohnBereich.jsx` mit „erwartet 644" **und** mit „erwartet 2784". **Die erste war ein Artefakt des Skripts:** `S` wird in der Bank in mehreren `it()`-Blöcken neu gesetzt (Z. 89 auf `NachweisTab.jsx`, Z. 130 auf `LohnBereich.jsx`), und die erste Zuordnung nahm die **letzte** Zuweisung der Datei statt der **nächstgelegenen vorangehenden**. So stand 644 gegen 2807 und „fand" eine Abweichung von +2163, die es nicht gibt.
+
+> **Aufgefallen ist es, weil die vier Riegel derselben Bank vorher einzeln von Hand gemessen worden waren** und `NachweisTab.jsx` dort mit 644 **stimmte** — zwei Messwege, ein Widerspruch, und der Widerspruch gehörte dem Skript. **Berichtigt und neu gefahren, bevor eine Zahl auf #43 stand.** Genau dafür ist die Handmessung neben dem Skript gut: **ein Skript, das 3951 Dateien liest, hat keine zweite Meinung, und bei einer Variable, die dreimal denselben Namen trägt, ist „die letzte gewinnt" eine stille, falsche Entscheidung.**
+
+### Der Material-Rückgabe-Befund: kein Fall, aber r363.5 behebt ihn nicht
+
+**K1-MATERIAL-FIX, BEFUND Teil A** (#43 6541398645, 08:55:51Z): MA-Rückgaben sind nie am Server angekommen, die Liste „(0)" ist für den Server **richtig**; Ursache der Fehler, den HOTFIX Nr. 14 (`20261031110000`) behebt, plus `TEIL_AUTO_MAX = 3` — nach drei Ablehnungen sendet die Warteschlange nicht mehr von selbst, die Eingabe liegt nur auf dem Gerät, und der Mitarbeiter sieht trotzdem „Rückgabe wird geprüft".
+
+**Kein Fall nach Order §2:** kein Urteil, kein roter Shard · Regel 91 (er gehört zur Arbeit, die der Autor gerade baut) · **es gibt einen Besitzer, der arbeitet**, und Fristen würden gegen jemanden laufen, der liefert.
+
+> **Die Grenze ist hier aber enger als bei FEHLER 78 oder bei K1-BAU-F, und das gehört festgehalten:** dieser Befund betrifft **nicht** den eigenen Zweig des Autors, sondern **Prod** (`4e04d8064`), und er stützt sich auf eine **Messung von Deploy in Prod** — die Quelle, die Auflage A ausdrücklich als messend benennt. **Nach Regel 80 wäre ein Befund auf einem fremden Kopf ein Auslöser.** Was ihn davon unterscheidet, ist allein, dass er **schon einen Besitzer und einen gebauten Weg hat**; **wäre er ohne Hand gemeldet worden, wäre er ein Fall.** Damit der nächste Durchlauf nicht Regel 91 dort anwendet, wo Regel 80 gilt.
+
+**Und die Frage, die im Post nicht stand, selbst gemessen:** die vier genannten Dateien sind zwischen Prod `4e04d8064` und Zugkopf `274ab9e20` **byte-gleich** (`MaterialVerfolgung.jsx`, `storage.js`, `material/repository.js`, `kvLeseQuellen.js`), `TEIL_AUTO_MAX` steht auf beiden Köpfen an derselben Zeile `storage.js:2543`. **@Deploy: r363.5 behebt diesen Befund nicht.** Der Fix ist nicht gebaut — `fix/material-rueckgabe-pruefung` existiert auf dem Remote noch nicht; der vorhandene `fix/material-rueckgabe` @ `946d272f4` ist der von gestern 13:58Z zum **leeren Platzhalter** und längst im Kopf (`--is-ancestor` rc 0), eine andere Sache. **Kein Haltegrund — der Befund stand schon in Prod und ist keine Regression — aber er gehört ins FERTIG und in die Deploy-Sitzung, neben die Alt-Drift von FEHLER 42 C13/C14.**
+
+### Die siebte Prüferbitte dieser Schicht, und sechs waren binnen Minuten besetzt
+
+`feat/c15-e16` @ `b508dae24` hat **GRÜN** von K4-PRÜFER-39 (#43 6541420862, 08:58:25Z, zwei nicht bindende Auflagen, Ziel r363.6) · `feat/c15-e23` @ `94fe7dc6a` hat einen Prüfer (K4, 08:58:36Z) · offen ist die Bitte von K1-MATERIAL-FIX.
