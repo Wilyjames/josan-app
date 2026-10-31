@@ -288,7 +288,7 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Musterversion")}</span>
-              <GeduldigesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
+              <GeduldigesFeld className="inp" value={fiche.vorlageVersion || ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
                 placeholder={tt("zu ergänzen")} data-testid="kst-version"
                 data-anker="kunden.version" ankerName="kunden.version"
                 pruefen={(v) => feldUrteil("vorlageVersion", v)}
