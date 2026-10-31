@@ -1047,3 +1047,74 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
     return r;
   }
 };
+// K1-UMZUG-U2 (31.10.2026, fin de fichier : liens LAUF 4) — state:dokumente,
+// JEDE FICHE IHRE ZEILE. Derrière `read_from["dokumente:schreib_zeile"] = "an"`
+// (backendFlag.schalterAn), ÉTEINT par défaut : sans lui, `set`/`setTeil` sont
+// ceux d'avant, rien n'est retenu, rien de plus ne part (byte-gleich).
+// Allumé : l'hôte garde la dernière liste lue/écrite avec sa version (la base) ;
+// TOUTE écriture de la clé — geste, cascade, sauvegarde, duplication, file —
+// passe par ici (storage.js → window.storage), envoie seulement les fiches
+// changées (lib/dokument/zeilenPlan.js) à rpc dokumente_zeilen_schreiben
+// (migration 20261031171200 : CAS de la fiche sur SA ligne ausgangsdokumente,
+// clé verrouillée, KV-Kopie dans la même transaction). Deux appareils sur deux
+// fiches : plus de collision. `konflikt` (même fiche) et tout autre refus :
+// le chemin d'aujourd'hui, qui NOMME la collision comme aujourd'hui.
+let dokZeilePlanFn = null; let dokZeileSchalterFn = null; let dokZeileTuerFehlt = false;
+import("./lib/dokument/zeilenPlan.js").then((m) => { dokZeilePlanFn = m.dokZeilenPlan; }).catch((e) => console.warn("[u2-dokumente] zeilenPlan nicht ladbar — die Liste schreibt ganz, wie heute", e));
+import("./data/backendFlag.js").then((m) => { dokZeileSchalterFn = m.schalterAn; }).catch((e) => console.warn("[u2-dokumente] backendFlag nicht ladbar — Schalter dokumente:schreib_zeile gilt als aus", e));
+const DOK_ZEILE_SCHLUESSEL = "state:dokumente";
+const DOK_ZEILE_UMGEHEN = Symbol("dokZeileUmgehen");
+const dokZeileBasis = new Map();
+const dokZeileAn = (key) => key === DOK_ZEILE_SCHLUESSEL && !dokZeileTuerFehlt && typeof dokZeilePlanFn === "function"
+  && typeof dokZeileSchalterFn === "function" && dokZeileSchalterFn("dokumente:schreib_zeile");
+const dokZeileMerken = (key, r) => {
+  if (r && r.da !== false && typeof r.value === "string" && r.version != null && !eigenGelesen.hat(aktuellesKonto, key)) dokZeileBasis.set(key, { konto: aktuellesKonto, value: r.value, version: r.version });
+  else dokZeileBasis.delete(key);
+};
+async function dokZeileVersuch(key, value, erwartung) {
+  const b = dokZeileBasis.get(key);
+  dokZeileBasis.delete(key);
+  if (!(typeof value === "string" && versionSpalteDa === true && erwartung && erwartung.da && erwartung.v != null && b
+    && b.konto === aktuellesKonto && b.version === erwartung.v && !eigenGelesen.hat(aktuellesKonto, key))) return null;
+  const plan = dokZeilePlanFn(b.value, value);
+  if (!plan) return null;
+  const { data, error, status } = await supabase.rpc("dokumente_zeilen_schreiben", { p_key: key, p_aenderungen: plan.aenderungen, p_version: erwartung.v });
+  if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) { dokZeileTuerFehlt = true; return null; }
+  if (error) throw mitStatus(error, status);
+  if (!data || !data.ok) { if (data && data.grund === "konflikt") kollisionMerken(key); return null; }
+  if (data.cas === "fiche") return { version: data.version, cas: "fiche" };
+  dokZeileBasis.set(key, { konto: aktuellesKonto, value, version: data.version });
+  return { version: data.version };
+}
+const dokZeileGet = SUPABASE_SPEICHER.get;
+SUPABASE_SPEICHER.get = async function dokZeileLesen(key, frisch, opts) {
+  const r = await dokZeileGet.call(this, key, frisch, opts);
+  if (dokZeileAn(key)) dokZeileMerken(key, r); else if (dokZeileBasis.size) dokZeileBasis.clear();
+  return r;
+};
+const dokZeileGetViele = SUPABASE_SPEICHER.getViele;
+SUPABASE_SPEICHER.getViele = async function dokZeileVieleLesen(keys, opts) {
+  const aus = await dokZeileGetViele.call(this, keys, opts);
+  if (Array.isArray(keys) && keys.includes(DOK_ZEILE_SCHLUESSEL) && dokZeileAn(DOK_ZEILE_SCHLUESSEL)) dokZeileMerken(DOK_ZEILE_SCHLUESSEL, aus ? aus[DOK_ZEILE_SCHLUESSEL] : null);
+  return aus;
+};
+const dokZeileSetGanz = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = async function dokZeileSchreiben(key, value, erwartung) {
+  if (!dokZeileAn(key) || (erwartung && erwartung[DOK_ZEILE_UMGEHEN])) return dokZeileSetGanz.call(this, key, value, erwartung);
+  const r = await dokZeileVersuch(key, value, erwartung);
+  if (r) return r;
+  const g = await dokZeileSetGanz.call(this, key, value, erwartung);
+  if (g && g.version != null && !g.cas) dokZeileMerken(key, { value, version: g.version });
+  return g;
+};
+const dokZeileSetTeil = SUPABASE_SPEICHER.setTeil;
+SUPABASE_SPEICHER.setTeil = async function dokZeileTeil(key, value, erwartung, teil) {
+  if (!dokZeileAn(key)) return dokZeileSetTeil.call(this, key, value, erwartung, teil);
+  const r = await dokZeileVersuch(key, value, erwartung);
+  if (r) return r;
+  const g = await dokZeileSetTeil.call(this, key, value, erwartung ? { ...erwartung, [DOK_ZEILE_UMGEHEN]: true } : erwartung, teil);
+  if (g && g.version != null && !g.cas && g.teil !== true) dokZeileMerken(key, { value, version: g.version });
+  return g;
+};
+/** Banc : la base et la porte comme au premier appel. */
+SUPABASE_SPEICHER._dokZeileFuerBank = () => { dokZeileBasis.clear(); dokZeileTuerFehlt = false; return dokZeileBasis; };
