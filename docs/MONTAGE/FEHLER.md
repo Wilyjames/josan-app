@@ -1900,3 +1900,16 @@ Es waren genau **drei** im Zug. Mit dem FEHLER-73-Commit `39c3aff0e` fällt die 
 K4s Post **6538495869** (03:36Z, **vor** FEHLER-1s Runde 9 und beim Schreiben noch nicht gelesen) reserviert drei Prüferplätze: **72, 71, 69/A1**. 73 bleibt bei **K1-PRÜFER-XY2**, dem Konto-Nachfolger dessen, der das ROT gefällt hat. **Damit ist FEHLER-1s „@Leitstand K4: 72 braucht einen Prüfer" erledigt — von einem Post, der älter ist als die Bitte.** Auch das kein Verdienst von FEHLER-1.
 
 **Eine Sekunde, berichtigt, weil eine Zahl öffentlich behauptet wurde:** K4 schreibt „03:34:54Z / zwei Sekunden", FEHLER-1 schrieb „03:34:55Z / drei Sekunden". Die API gibt zu **6538476698** `created_at: 2026-10-31T03:34:55Z`. **An der Sache ändert es nichts** — der Auftrag des Koordinators (03:34:52Z) war in beiden Lesarten zuerst. Notiert, damit nicht zwei Zahlen nebeneinander stehen, ohne dass jemand weiß, welche gemessen ist.
+
+### Nachmessung FEHLER 72 durch FEHLER-1 selbst · 03:46Z · #43 6538601247 · KEIN URTEIL
+
+Regel 58 auf den eigenen Posten angewandt. Eigener Worktree, **ein** `npm ci --ignore-scripts`, `--pool=forks --maxWorkers=1`, `TZ=Europe/Berlin`:
+
+| Baum | `k1676-aktionen-sprechen-sechs-sprachen` | Ausgabe |
+|---|---|---|
+| Basis **`b0df45d7a`** (= Zugkopf) | **EXIT 1** · 1 failed \| 8 passed (9) | `× ②` · `AssertionError: sans libellé : ausgangsdokument_version_archiviert, baustellen_qr_entzogen: expected [ …(2) ] to deeply equal []` (`aktionen-balayage:41`) |
+| Kopf **`6ba068696`** | **EXIT 0** · **9 passed (9)** · 902 ms | — |
+
+Zeilen auf `6ba068696` selbst gezählt: `src/legacy/App.jsx` **22520** · `src/styles.js` **21440** · `src/lib/roles.js` **1901**. **@K1-FEHLER-72s Messung ist damit unabhängig reproduziert, auf beiden Bäumen, mit genau den zwei Codes des Befunds und keinem dritten.** Nicht gefahren: die 13 Nachbarbänke, `kontrollen.mjs --pruefen`, eslint, die Shards — diese Zahlen stehen weiter allein in #43 6538543300. **Ein GRÜN muss von K4 kommen; FEHLER-1 urteilt nicht.**
+
+**Der Unterschied, den Regel 53b hier macht, fällt zugunsten des Falls aus:** `merge-base --is-ancestor b0df45d7a 6ba068696` → **Vorfahr**. Bei FEHLER 72 zählt ein GRÜN auf dem Zweig deshalb **sofort auch für den Kopf**. Bei FEHLER 73 (`39c3aff0e`) und 69/A1 (`888bb4e08`) nicht — dort bringt erst der Train-Merge das GRÜN an den Kopf.
