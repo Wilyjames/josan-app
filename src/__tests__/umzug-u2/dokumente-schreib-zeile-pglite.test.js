@@ -403,7 +403,10 @@ describe("U2 · dokumente · zwei Geräte, eine Zeile je Fiche", () => {
     expect(z.v, "nichts geschrieben").toBe(v0);
     expect(z.liste.filter((d) => d.vorgaenger === "dok-1").map((d) => d.id)).toEqual(["dok-11"]);
     // dasselbe vom Gerät A (ganze Liste, Kaskade) : Kollision
-    const e = await S.sSet(KEY, [dok(1), dok(2), { ...x, zustand: "gesendet" }, y]).then(() => null, (k) => k);
+    // KERN v2f (Erzeugungsbasis ⑤) : die Geste baut wie die App aus dem gelesenen Stand (flache Kopie), nicht aus Literalen —
+    // ein Wert ohne erkennbare Herkunft ginge den heutigen Weg (Schlüssel-CAS), nie als Zeilen-Diff
+    const gelesen = await S.sGet(KEY, []);
+    const e = await S.sSet(KEY, [...gelesen.map((d) => (d.id === x.id ? { ...d, zustand: "gesendet" } : d)), y]).then(() => null, (k) => k);
     expect(e && e.kollision, nachweis(e)).toBe(true);
     expect((await zeile()).liste.filter((d) => d.vorgaenger === "dok-1").map((d) => d.id)).toEqual(["dok-11"]);
     // X allein (vorgaenger unverändert) geht durch

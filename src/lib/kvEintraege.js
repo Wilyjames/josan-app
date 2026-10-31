@@ -36,7 +36,7 @@ const t = (x) => JSON.stringify(x);
 // [[id, text]] einer Liste (id eindeutig) bzw. eines Objekts ; null = nicht ausdrückbar
 // K1-UMZUG-U1 KERN v2b (D9 a) : l'id d'une entrée selon le champ du TEIL — `id` (défaut),
 // un autre champ ("nummer"), ou plusieurs (["a","b"], joints par "|", comme kv_zeilen_eid).
-const idWert = (x) => (typeof x === "string" || (typeof x === "number" && Number.isFinite(x)) ? String(x) : null);
+const idWert = (x) => (typeof x === "string" ? x : typeof x === "number" && Number.isSafeInteger(x) ? String(x) : null);   // v2e (LOW) : 1e21, 1e-7, 1.5 → pas exprimable (le serveur écrirait le nombre autrement) → le chemin d'aujourd'hui
 export function eintragIdNach(e, idFeld) {
   if (!istObjekt(e)) return "";
   if (Array.isArray(idFeld)) {
@@ -115,7 +115,7 @@ export function eintragAenderungenNachSpec(spec, basisText, neuText) {
         if (!hatN && hatB) return null;   // ein ganzer Objekt-Teil verschwindet : nicht je Eintrag
         if (!hatN) continue;
         const vorher = aus.length;
-        const x = teilAendern(s.teil, s.form, hatB ? b[s.pfad] : {}, n[s.pfad], aus, s.id);
+        const x = teilAendern(s.teil, s.form, hatB ? b[s.pfad] : s.form === "liste" ? [] : {}, n[s.pfad], aus, s.id);   // v2e (LOW) : un teil liste absent = liste vide
         if (x === null) return null;
         if (aus.length > vorher) setze(s.pfad, x);
       }
@@ -125,4 +125,56 @@ export function eintragAenderungenNachSpec(spec, basisText, neuText) {
   if (!aus.length || aus.length > EINTRAEGE_MAX) return null;
   // der Server baut aus dem Text der Basis ; nur bei kompakter Basis ist `text` vorhersagbar
   return { aenderungen: aus, text: t(b) === basisText ? text : null };
+}
+
+// K1-UMZUG-U1 KERN v2e (Write-Skew) : le contenu d'UNE entrée (teil, id) dans un texte de base — pour une
+// ligne de contrôle `pruefen` (CAS sans écriture). null = l'entrée n'existe pas ; undefined = pas exprimable.
+export function eintragAltNachSpec(spec, basisText, teil, id) {
+  if (!spec || typeof basisText !== "string") return undefined;
+  let b;
+  try { b = JSON.parse(basisText); } catch { return undefined; }
+  const s = spec.teile.find((x) => (x.teil || "") === (teil || ""));
+  if (!s) return undefined;
+  const sub = s.pfad === null ? b : istObjekt(b) ? b[s.pfad] : undefined;
+  if (s.form === "wert") return sub === undefined ? null : sub;
+  const paare = s.form === "liste" ? paareListe(sub === undefined ? [] : sub, s.id) : paareObjekt(sub === undefined ? {} : sub);
+  if (!paare) return undefined;
+  const f = paare.find(([k]) => k === String(id));
+  return f ? f[1] : null;
+}
+
+// K1-UMZUG-U1 KERN v2f (R13 B1 × U2 Befund 5) : LE CONTRAT `basis` D'UNE PORTE. Quand un déclencheur a
+// réécrit, la base suivante est la base de la geste (`jText` : d'où elle est partie) où SEULES les lignes qu'elle a changées
+// (`aenderungen`) prennent leur texte STOCKÉ (`kText`). Jamais les lignes étrangères du texte stocké
+// (projection de champs, r32_feldprojektion_*) : elles ne viennent pas de la valeur de la geste, et la
+// geste suivante du même état React les remettrait ou les effacerait en silence (P3). null = pas exprimable.
+export function basisMitGespeichert(spec, jText, kText, aenderungen) {
+  if (!spec || typeof jText !== "string" || typeof kText !== "string" || !Array.isArray(aenderungen)) return null;
+  let j, k;
+  try { j = JSON.parse(jText); k = JSON.parse(kText); } catch { return null; }
+  const hat = (o, x) => istObjekt(o) && Object.prototype.hasOwnProperty.call(o, x);
+  for (const a of aenderungen) {
+    const s = spec.teile.find((x) => (x.teil || "") === (a.teil || ""));
+    if (!s) return null;
+    if (s.form === "wert") {
+      if (s.pfad === null) { j = k; continue; }
+      if (!istObjekt(j)) return null;
+      if (hat(k, s.pfad)) j[s.pfad] = k[s.pfad]; else delete j[s.pfad];
+      continue;
+    }
+    let jSub = s.pfad === null ? j : hat(j, s.pfad) ? j[s.pfad] : undefined;
+    const kSub = s.pfad === null ? k : hat(k, s.pfad) ? k[s.pfad] : undefined;
+    if (jSub === undefined) { if (!istObjekt(j)) return null; jSub = s.form === "liste" ? [] : {}; j[s.pfad] = jSub; }
+    const id = String(a.id);
+    if (s.form === "liste") {
+      if (!Array.isArray(jSub)) return null;
+      const kw = Array.isArray(kSub) ? kSub.find((e) => eintragIdNach(e, s.id) === id) : undefined;
+      const i = jSub.findIndex((e) => eintragIdNach(e, s.id) === id);
+      if (kw !== undefined) { if (i >= 0) jSub[i] = kw; else jSub.push(kw); } else if (i >= 0) jSub.splice(i, 1);
+    } else {
+      if (!istObjekt(jSub)) return null;
+      if (hat(kSub, id)) jSub[id] = kSub[id]; else delete jSub[id];
+    }
+  }
+  return JSON.stringify(j);
 }
