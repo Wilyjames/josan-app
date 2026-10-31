@@ -897,6 +897,14 @@ const SITZUNGSFELD = {
   schreibRechte: () => schreibRechteAktuell(),
 };
 
+/** LES NOMS des champs de session, pour qui MESURE (banc du Wächter des
+ *  paramètres de porte). La table elle-même reste privée : ses valeurs sont
+ *  des fonctions qui lisent le contexte, et un banc n'a rien à en appeler.
+ *  Les NOMS, eux, sont la moitié de la règle « un paramètre se remplit par la
+ *  session ou par le geste », et un banc qui les recopierait mentirait le jour
+ *  où un champ s'ajoute ici. */
+export const SITZUNGSFELDER = Object.freeze(Object.keys(SITZUNGSFELD));
+
 /** Les noms des paramètres d'une fonction, ou null si l'un n'est pas un nom
  *  simple (un paramètre déstructuré, un reste `...`, une valeur par défaut
  *  qui contient une virgule). */
