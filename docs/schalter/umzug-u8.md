@@ -2,9 +2,10 @@
 
 Stand 31.10.2026: **AUS überall** (Standard). Nichts ist in Prod eingeschaltet.
 Branch `feat/umzug-u8-betrieb`. KERN: K1-UMZUG-U1 `066f9191b` (cherry-pick, Migration
-`20261031160000_u1_kern_schreib_zeile.sql`). Anmeldung U8: Migration
-`20261031530000_umzug_u8_kv_zeilen_domaenen.sql`, Client `src/lib/umzug/u8Domaenen.js` (geladen in `src/main.jsx`).
-Bank: `src/__tests__/umzug-u8/u8-zeilen-pglite.test.js`.
+`20261031160000_u1_kern_schreib_zeile.sql`). Anmeldung U8: Migrationen
+`20261031530000_umzug_u8_kv_zeilen_domaenen.sql` und `20261031530100_umzug_u8_write_skew.sql` (Stand), Client `src/lib/umzug/u8Domaenen.js` (geladen in `src/main.jsx`).
+Bänke: `src/__tests__/umzug-u8/u8-zeilen-pglite.test.js`, `u8-write-skew-pglite.test.js`,
+`u8-fg-vorschlaege-stand-pglite.test.js`, `u8-ma-eigen-pglite.test.js`.
 
 > **Nicht einschalten, solange der KERN-Nachtrag fehlt.** Mit `066f9191b` ist Entfernen über die Tür
 > fehlerhaft (Fehler 7: `kv_zeilen` behält die entfernte Zeile mit `daten` = JSON-null; Listen-Wache
@@ -22,36 +23,44 @@ Bank: `src/__tests__/umzug-u8/u8-zeilen-pglite.test.js`.
   `trg_60_stell_aktiv`, rechnung_zuordnungen `trg_45_erloes`) schreibt weder der Blob- noch der Zeilen-Weg.
 
 ## Domänen
-| Domäne | Schlüssel | Teile (KERN) | wartet auf `id` im KERN |
+| Domäne | Schlüssel | Teile (KERN) | Write-Skew |
 |---|---|---|---|
-| unterkunft | state:unterkunft | unterkuenfte | |
-| unterkunft_elmarke | state:unterkunft:elmarke | marken | |
-| unterkunft_entscheidungen | state:unterkunft_entscheidungen | entscheidungen, kandidaten | |
-| unterkunft_entscheidung_regeln | state:unterkunft_entscheidung_regeln | Wurzel-Objekt (Zeile je Feld) | |
-| unterkunft_regeln | state:unterkunft_regeln | Wurzel-Objekt (Zeile je Feld) | |
-| unterkunft_vertraege | state:unterkunft_vertraege | vertraege | |
-| unterkunft_zahlungen | state:unterkunft_zahlungen | zahlungen | |
-| unterkunft_zuordnungen | state:unterkunft_zuordnungen | zuordnungen | |
-| fahrgemeinschaft | state:fahrgemeinschaft | fahrten | |
-| fahrgemeinschaften | state:fahrgemeinschaften | fahrgemeinschaften | |
-| fahrgemeinschaft_vorschlaege | state:fahrgemeinschaft_vorschlaege | vorschlaege, stand (Wert) | |
-| fahrgemeinschaft_probleme | state:fahrgemeinschaft_probleme | probleme | |
-| fahrgemeinschaft_papierkorb | state:fahrgemeinschaft_papierkorb | Wurzel-Liste | |
-| fahrgemeinschaft_regeln | state:fahrgemeinschaft_regeln | Wurzel-Objekt (Zeile je Feld) | |
-| koordination | state:koordination | todos, ziele, berichte, entscheidungen | entscheidungAufschuebe (lfd) |
-| notation | state:notation | bewertungEreignisse, stellungnahmen, notenVorschlaege, regeln (Wert) | |
-| dokumentationen | state:dokumentationen | eintraege, zaehler (Objekt) | |
-| dokumentregister_zeiger | state:dokumentregister_zeiger | Wurzel-Liste | |
-| datencenter | state:datencenter | dokumente (Objekt), sortFeld, sortRichtung, kategorien | |
-| rechnreg | state:rechnreg | stand (Wert) | rows (nr) |
-| rechnungzuordnung | state:rechnungzuordnung | Wurzel-Objekt | |
-| planungsfaelle | state:planungsfaelle | Wurzel-Liste | |
-| smart_bilanz | state:smart-bilanz | v (Wert) | wochen (woche) |
-| bareme | state:bareme | — nicht angemeldet | historie (abIso\|baremId) |
-| sentinelle | state:sentinelle | — nicht angemeldet | konstate (art\|schluessel\|am) |
-| dokumentregister | state:dokumentregister | — nicht angemeldet | Wurzel-Liste (wurzel) |
+| unterkunft | state:unterkunft | unterkuenfte, waechter | (b) haus:name\|adresse ; ma:<Person> je geänderter Belegung |
+| unterkunft_elmarke | state:unterkunft:elmarke | marken | id = Person\|Baustelle (eindeutig) |
+| unterkunft_entscheidungen | state:unterkunft_entscheidungen | entscheidungen, kandidaten, waechter | (b) e-n/e-i:Person\|Baustelle\|Beginn ; k:Person\|Baustelle\|Beginn |
+| unterkunft_vertraege | state:unterkunft_vertraege | vertraege, waechter | (b) u:Unterkunft |
+| unterkunft_zahlungen | state:unterkunft_zahlungen | zahlungen, waechter | (b) u-monat:Unterkunft\|Monat (Plan-ids uz:<vertrag>:<monat> eindeutig) |
+| unterkunft_zuordnungen | state:unterkunft_zuordnungen | zuordnungen, waechter | (b) u:Unterkunft (Anteile = 100 %, Kapazität) |
+| unterkunft_regeln, unterkunft_entscheidung_regeln | | — | (a) ganzer Wert (Schwellen über mehrere Felder) |
+| fahrgemeinschaft | state:fahrgemeinschaft | fahrten, waechter | (b) tag-bs:Tag\|Baustelle (zweites Fahrzeug nur mit Grund) ; tag-ma:Tag\|Person (Plätze, eine Fahrt je Tag) |
+| fahrgemeinschaften | state:fahrgemeinschaften | fahrgemeinschaften, waechter | (b) quelle:Vorschlag (einmal bestätigt) ; tag-bs ; tag-ma |
+| fahrgemeinschaft_vorschlaege | state:fahrgemeinschaft_vorschlaege | vorschlaege, stand, staende | (b) staende[Tag\|Baustelle] (Ersatz je Bereich) ; `stand` wird nicht mehr geschrieben |
+| fahrgemeinschaft_probleme | state:fahrgemeinschaft_probleme | probleme, waechter | (b) fg:Fahrgemeinschaft |
+| fahrgemeinschaft_papierkorb | state:fahrgemeinschaft_papierkorb | Wurzel-Liste | keine Regel über mehrere Einträge |
+| fahrgemeinschaft_regeln | | — | (a) ganzer Wert |
+| koordination | state:koordination | todos, ziele, berichte, entscheidungen | Regeln je Eintrag (Zuweisung, Akzeptanz am selben Todo) ; Idempotenz clientRequestId je Gerät |
+| notation | state:notation | 3 Listen, regeln, waechter | (b) bew:Quelle\|Bezug\|Person ; nv:Quelle\|Bezug |
+| dokumentationen | state:dokumentationen | eintraege, zaehler, waechter | (b) linie:<schluesselLinie> ; Nummernkreis = Zähler-Zeile |
+| dokumentregister_zeiger | state:dokumentregister_zeiger | Wurzel-Liste | id = wurzel>art:id>rolle (eindeutig) |
+| datencenter | state:datencenter | dokumente, 3 Werte | keine |
+| rechnreg | state:rechnreg | stand | rows wartet auf `id` im KERN |
+| rechnungzuordnung | state:rechnungzuordnung | Wurzel-Objekt | Schlüssel = Rechnung (eindeutig) |
+| planungsfaelle | | — | (a) ganzer Wert (Doppelt-Prüfung offener Fälle) |
+| smart_bilanz | state:smart-bilanz | v | wochen wartet auf `id` im KERN |
+| bareme, sentinelle, dokumentregister | | — nicht angemeldet | Entität nicht an `id` (KERN) |
+
+(b) = Wächter-Zeile `waechter[<bereich>]`: die Anmeldung (`u8Anmelden`) schreibt sie bei jeder Geste mit, die einen
+Eintrag des Bereichs anlegt, ändert oder entfernt. Zwei gleichzeitige Gesten im selben Bereich kollidieren benannt
+(`zeilenKonflikt {teil: "waechter", id: <bereich>}`), die Wiederholung rechnet auf dem frischen Stand. Die Regeln
+gelten zwischen Geräten, die über die Tür schreiben; ein Blob-Schreiber (Schalter aus, Eigen-Weg) setzt keine Wächter.
+
+Eigen-Weg: ein Schlüssel, den das Konto « en part » gelesen hat (MA, `lib/kvEigen.js`: notation, fahrgemeinschaft,
+fahrgemeinschaften, fahrgemeinschaft_vorschlaege, fahrgemeinschaft_probleme), geht nie durch die Tür, auch bei EIN.
 
 Nicht in U8: `state:akten` (U2), `state:material` (U4).
+
+**Reihenfolge:** `dokumentregister_zeiger` erst nach dem KERN-Fix 7 (Entfernen über die Tür; Listen-Wache
+`schrumpfen_verboten`) auf EIN. Keine Domäne vor dem neuen KERN-SHA (Fehler 7 und 8).
 
 ## Je Domäne `<d>` (eine nach der anderen, Reihenfolge: wenig geschrieben zuerst)
 
@@ -99,7 +108,7 @@ neu rückgefüllt (Schritt 3 nach Löschen der Zeilen der Domäne).
 ## Fachregeln, die die Tür nicht kennt
 - Unterkunft-Entscheidungen und -Verträge werden nie gelöscht, nur markiert: das Repository entfernt sie nie;
   entfernt werden sie nur von Kaskade/Reset (ganzer Wert). Eine Regel im KERN gibt es dafür nicht.
-- `fahrgemeinschaft_vorschlaege.stand` ändert jede Geste: zwei gleichzeitige Gesten kollidieren an dieser Zeile
-  (benannt, nichts verloren), wie heute am ganzen Schlüssel.
+- `fahrgemeinschaft_vorschlaege`: der Stand lebt je Tag × Baustelle in `staende`; `vorschlaegeStand(wert)` leitet
+  den Gesamtstand beim Lesen ab (jüngster von `stand` und `staende`). Niemand las `stand`.
 - `dokumentationen.zaehler`: eine Zeile je Zähler; zwei Geburten am selben Zähler kollidieren benannt
   (Nummern bleiben eindeutig).

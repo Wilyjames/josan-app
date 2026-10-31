@@ -658,17 +658,48 @@ async function meldeTeilnehmer(fg, typ, titel, extra = "", { ausser = null, ohne
 //  DÉTERMINISTES (datum + Baustelle + conducteur) — un refresh remplace,
 //  n'empile pas (§14 : chaque changement de planning relance l'analyse).
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  UMZUG U8 (31.10.2026) — `stand` WAR EINE HEISSE ZEILE. Jede Geste
+//  (speichern, entfernen) setzte `stand` = jetzt : mit der Zeilen-Tür
+//  (schreib_zeile.fahrgemeinschaft_vorschlaege) kollidierten zwei gleichzeitige
+//  Gesten an GENAU dieser Zeile, auch an zwei verschiedenen Tagen/Baustellen.
+//  Gelesen wurde `stand` von niemandem (nur der Spiegel trägt ihn).
+//  Jetzt : der Stand lebt JE BEREICH (Tag × Baustelle, dieselbe Grenze wie
+//  der Ersatz in `speichern`) in `staende` ; zwei Gesten an zwei Bereichen
+//  berühren zwei Zeilen. Der alte `stand` wird nicht mehr geschrieben (er
+//  bleibt, wie er war) ; der Gesamtstand wird beim Lesen abgeleitet :
+//  vorschlaegeStand(wert) = der jüngste von `stand` und allen `staende`.
+// ------------------------------------------------------------
+export const vorschlagBereich = (datum, baustelle) => `${datum || ""}|${slugig(baustelle)}`;
+function vorschlagWert(roh, vorschlaege, bereich) {
+  const staende = roh.staende && typeof roh.staende === "object" && !Array.isArray(roh.staende) ? roh.staende : {};
+  return { ...roh, vorschlaege, staende: { ...staende, [bereich]: new Date().toISOString() } };
+}
+/** Der Stand der Vorschläge (jüngste Neuberechnung/Entfernung), beim Lesen abgeleitet. */
+export function vorschlaegeStand(wert) {
+  const w = wert && typeof wert === "object" ? wert : {};
+  const alle = [w.stand, ...Object.values(w.staende && typeof w.staende === "object" ? w.staende : {})]
+    .filter((x) => typeof x === "string" && Number.isFinite(Date.parse(x)));
+  return alle.length ? alle.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a)) : null;
+}
+
 const _vorschlaege = {
   async liste() {
     const s = await sGet(FAHRG_VORSCHLAG_KEY, {});
     return Array.isArray(s.vorschlaege) ? s.vorschlaege : [];
+  },
+  /** UMZUG U8 : der ganze Wert (Liste + Stände je Tag × Baustelle). */
+  async roh() {
+    const s = await sGet(FAHRG_VORSCHLAG_KEY, {});
+    return s && typeof s === "object" && !Array.isArray(s) ? s : {};
   },
 
   /** Remplace les Vorschläge d'UN jour × UNE Baustelle par le calcul frais.
    *  Une liste vide NETTOIE (le planning a changé, plus rien à proposer). */
   async speichern({ datum, baustelle, vorschlaege = [] }, akteur) {
     if (!datum || !clean(baustelle)) throw new Error("Datum und Baustelle sind Pflicht.");
-    const alt = await _vorschlaege.liste();
+    const roh = await _vorschlaege.roh();
+    const alt = Array.isArray(roh.vorschlaege) ? roh.vorschlaege : [];
     // le filtre de remplacement et l'id parlent la MÊME langue (slugig) —
     // sinon deux graphies voisines fabriquent deux entrées au même id.
     const fremd = alt.filter((v) => !(v.datum === datum
@@ -691,7 +722,7 @@ const _vorschlaege = {
       && slugig(v.baustelle) === slugig(baustelle));
     const zusammen = vorschlaegeMitEntschiedenen(bisher, neu); if (zusammen.length === bisher.length // 27.10.2026 · audit FG n°4
       && zusammen.every((v, i) => bisher[i] && bisher[i].id === v.id && vorschlagInhaltGleich(bisher[i], v))) return bisher;
-    await sSet(FAHRG_VORSCHLAG_KEY, { vorschlaege: [...fremd, ...zusammen], stand: new Date().toISOString() });
+    await sSet(FAHRG_VORSCHLAG_KEY, vorschlagWert(roh, [...fremd, ...zusammen], vorschlagBereich(datum, baustelle)));
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "vorschlaege_berechnet", akteur,
       details: { datum, baustelle: clean(baustelle), anzahl: neu.length } });
     invalidiereAlles();
@@ -714,8 +745,10 @@ const _vorschlaege = {
     // 17.09.2026 (Gate Sweep ⑤) — retirer une proposition se motive : les deux
     // appelants de la maison le font déjà (« bestätigt », « abgelehnt »).
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    if (!alt.some((v) => v.id === id)) return false;
-    await sSet(FAHRG_VORSCHLAG_KEY, { vorschlaege: alt.filter((v) => v.id !== id), stand: new Date().toISOString() });
+    const weg = alt.find((v) => v.id === id);
+    if (!weg) return false;
+    const roh = await _vorschlaege.roh();
+    await sSet(FAHRG_VORSCHLAG_KEY, vorschlagWert(roh, alt.filter((v) => v.id !== id), vorschlagBereich(weg.datum, weg.baustelle)));
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "vorschlag_entfernt", akteur,
       grund: grund || null, ref: id });
     invalidiereAlles();
@@ -723,7 +756,7 @@ const _vorschlaege = {
   },
 };
 export const fgVorschlagRepository =
-  seriellesRepository(FAHRG_VORSCHLAG_KEY, _vorschlaege, { nurLesen: ["liste"],
+  seriellesRepository(FAHRG_VORSCHLAG_KEY, _vorschlaege, { nurLesen: ["liste", "roh"],
   wache: torWache("fahrgemeinschaft"),
 });
 

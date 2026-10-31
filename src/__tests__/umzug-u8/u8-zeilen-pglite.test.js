@@ -1,5 +1,5 @@
 // ============================================================
-//  UMZUG Los U8/D8 (31.10.2026) — BETRIEB : 26 Domänen, JEDE ENTITÄT IHRE
+//  UMZUG Los U8/D8 (31.10.2026) — BETRIEB : 26 Domänen (19 angemeldet), JEDE ENTITÄT IHRE
 //  ZEILE, über den KERN von K1-UMZUG-U1 (kv_zeilen_setzen, Haken in sSet).
 //  PGlite, ALLE Migrationen, supabase.js + storage.js echt (Gerät A) ; Gerät B
 //  = ein zweites Konto, das zwischen Lesen und Schreiben von A dieselbe Tür
@@ -25,8 +25,11 @@
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { G } from "../w4/_pglite-rest.js";
-import { buehne, abbau, zeile, ganz, nachweis, roh, admin, alsB } from "./_zwei-geraete.js";
-import { U8_DOMAENEN, U8_ANGEMELDET, U8_WARTET_AUF_ID, u8Teile, u8ServerSpec } from "../../lib/umzug/u8Domaenen.js";
+import { buehne, abbau, zeile as zeileRoh, ganz, nachweis, roh, admin, alsB } from "./_zwei-geraete.js";
+
+/** Der KV-Wert ohne die Wächter-Zeilen (Write-Skew, eigene Bank u8-write-skew-pglite). */
+const zeile = async (k) => { const z = await zeileRoh(k); if (z.wert && typeof z.wert === "object" && !Array.isArray(z.wert)) delete z.wert.waechter; return z; };
+import { U8_DOMAENEN, U8_ANGEMELDET, U8_WARTET_AUF_ID, U8_BLOB, u8Teile, u8ServerSpec, mitWaechter } from "../../lib/umzug/u8Domaenen.js";
 import { eintragAenderungenNachSpec } from "../../lib/kvEintraege.js";
 
 vi.setConfig({ testTimeout: 180000 });
@@ -34,7 +37,7 @@ vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.j
 
 // ---- Muster-Entitäten (Mindestfelder der eigenen Spiegel-Tabellen) ----
 const FELDER = {
-  bareme: (i) => ({ strategie: "ausgewogen", wer: "u8" }),
+  bareme: () => ({ strategie: "ausgewogen", wer: "u8" }),
   dokumentationen: (i) => ({ nummer: "DOK-U8-" + i, abteilungId: "a", art: "x", schluessel: "s" + i, erstelltAm: "2026-10-0" + i + "T08:00:00.000Z" }),
   dokumentregister: (i) => ({ kategorie: "k", typ: "t", name: "Register " + i, versionen: [], erstelltAm: "2026-10-0" + i + "T08:00:00.000Z" }),
   dokumentregister_zeiger: (i) => ({ wurzel: "u8-dokumentregister-" + i, ziel: { art: "person", id: "p" + i }, rolle: "betrifft", gesetztAm: "2026-10-0" + i + "T08:00:00.000Z" }),
@@ -64,7 +67,7 @@ function wert(d, aend = {}) {
   };
   if (haupt.pfad === null) return samm(haupt);
   const o = {};
-  for (const t of d.teile) o[t.pfad] = t.form === "wert" ? WERT[t.pfad] : t === haupt ? samm(t) : [];
+  for (const t of d.teile) o[t.pfad] = t.form === "wert" ? WERT[t.pfad] : t === haupt ? samm(t) : t.form === "objekt" ? {} : [];
   if (d.domaene === "dokumentationen") o.zaehler = { "akte|2026": 2 };
   return o;
 }
@@ -79,8 +82,9 @@ async function zeilenParitaet(domaene) {
 }
 /** Gerät B schreibt über DIESELBE Tür (kv_zeilen_setzen), auf dem Stand, den es liest. */
 async function bTuer(d, neu) {
-  const { wert: jetzt } = await zeile(d.key);
-  const plan = eintragAenderungenNachSpec({ domaene: d.domaene, teile: u8Teile(d) }, JSON.stringify(jetzt), JSON.stringify(neu));
+  const { wert: jetzt } = await zeileRoh(d.key);
+  const x = mitWaechter(d, jetzt, neu, null);   // B schreibt wie die Anmeldung : mit Wächter-Zeilen
+  const plan = eintragAenderungenNachSpec({ domaene: d.domaene, teile: u8Teile(d) }, JSON.stringify(x.basis), JSON.stringify(x.wert));
   expect(plan, "B : je Zeile ausdrückbar").not.toBeNull();
   const r = (await alsB("select public.kv_zeilen_setzen($1, $2::jsonb) r", [d.key, JSON.stringify(plan.aenderungen)]))[0].r;
   expect(r.ok, JSON.stringify(r)).toBe(true);
@@ -198,6 +202,22 @@ describe("U8 · (h) Tür fehlt am Server (RPC nicht da) : bei EIN fällt jede Do
   });
 });
 
+describe("U8 · Write-Skew (a) : Domänen mit Regeln über mehrere Einträge bleiben beim ganzen Wert", () => {
+  it("genau diese", () => {
+    expect([...U8_BLOB].sort()).toEqual(["fahrgemeinschaft_regeln", "planungsfaelle", "unterkunft_entscheidung_regeln", "unterkunft_regeln"]);
+  });
+  for (const d of U8_DOMAENEN.filter((x) => U8_BLOB.includes(x.domaene))) {
+    it(`${d.domaene} : bei EIN der ganze Wert (CAS des Schlüssels), keine Tür`, async () => {
+      await neu(d, true);
+      G.protokoll.length = 0;
+      await S.sSet(d.key, wert(d, { 1: { notiz: "blob" } }));
+      expect(ganz(d.key).length).toBeGreaterThan(0);
+      expect(G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen")).toEqual([]);
+      expect((await zeile(d.key)).wert).toEqual(wert(d, { 1: { notiz: "blob" } }));
+    });
+  }
+});
+
 describe("U8 · Wartende Domänen (Entität nicht an `id`) : bei EIN heutiger Weg, nichts verloren", () => {
   it("die Liste der Wartenden ist genau diese (offen beim KERN)", () => {
     expect([...U8_WARTET_AUF_ID].sort()).toEqual(["bareme", "dokumentregister", "koordination.entscheidungAufschuebe",
@@ -245,9 +265,11 @@ describe("U8 · (f) Anmeldung : Server (kv_zeilen_domaenen) = Client (u8Domaenen
       expect((await roh("select (public.kv_zeilen_domaene($1)).domaene d", [k]))[0].d, k).toBeNull();
     }
   });
-  it("die Migration ändert keine Rechte", () => {
-    const mig = fs.readFileSync("supabase/migrations/20261031530000_umzug_u8_kv_zeilen_domaenen.sql", "utf8").replace(/--.*$/gm, "");
-    expect(mig).not.toMatch(/role_permissions|policy|grant|revoke|row level|create function|create or replace/i);
+  it("die Migrationen ändern keine Rechte", () => {
+    for (const f of ["20261031530000_umzug_u8_kv_zeilen_domaenen.sql", "20261031530100_umzug_u8_write_skew.sql"]) {
+      const mig = fs.readFileSync("supabase/migrations/" + f, "utf8").replace(/--.*$/gm, "");
+      expect(mig, f).not.toMatch(/role_permissions|policy|grant|revoke|row level|create function|create or replace/i);
+    }
   });
   it("main.jsx lädt die Anmeldung", () => {
     expect(fs.readFileSync("src/main.jsx", "utf8")).toMatch(/import "\.\/lib\/umzug\/u8Domaenen\.js";/);
