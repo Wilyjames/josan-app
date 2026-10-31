@@ -29,7 +29,7 @@
 //  Keine Datumsangabe steht hier fest: alles zählt von `Date.now()` aus
 //  (Haus-Bank `v10.keine-sonde-friert-ein-datum-ein`).
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { berlinTag } from "../../../lib/dates.js";
 import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
@@ -58,6 +58,18 @@ import { FAHRT_GESPERRTE_STATUS } from "../../fahrgemeinschaft/logic.js";
 const heuteBerlin = () => berlinTag(new Date());
 const abMittag = (tagText) => new Date(`${tagText}T12:00:00Z`);
 const tag = (t) => { const d = abMittag(heuteBerlin()); d.setUTCDate(d.getUTCDate() + t); return d.toISOString().slice(0, 10); };
+/** Ein Berliner Tag plus `n` Jahre, über die Datumsrechnung des Laufzeitsystems.
+ *  B-01 / K1E-12 (`docs/INHABER-ENTSCHEIDE/K1-ENTSCHEIDE-2026-10-31.md`): gibt
+ *  es den Tag im Zieljahr nicht (29.02. → kein Schaltjahr), gilt der LETZTE
+ *  Tag des Zielmonats, also der 28.02. — nicht der 01.03., auf den
+ *  `setUTCFullYear` überlaufen würde. */
+const jahrePlus = (tagText, n) => {
+  const d = abMittag(tagText);
+  const monat = d.getUTCMonth();
+  d.setUTCFullYear(d.getUTCFullYear() + n);
+  if (d.getUTCMonth() !== monat) d.setUTCDate(0);
+  return d.toISOString().slice(0, 10);
+};
 const QUELLE = readFileSync(new URL("../logic.js", import.meta.url), "utf8");
 const WAECHTER = readFileSync(new URL("../components/FuhrparkWaechter.jsx", import.meta.url), "utf8");
 const SCHIRM = readFileSync(new URL("../components/FuhrparkBereich.jsx", import.meta.url), "utf8");
@@ -217,11 +229,7 @@ describe("REP.4 · das Ereignisdatum reicht höchstens heute + 5 Jahre", () => {
      (logic.js:1431) setzt den Jahresteil als Text zusammen; hier läuft es
      über die Datumsrechnung des Laufzeitsystems. Nur die Zeitzonen-Frage ist
      dieselbe (`berlinTag`) — sonst prüfte die Klausel sich selbst. */
-  const jahre = (n) => {
-    const d = abMittag(heuteBerlin());
-    d.setUTCFullYear(d.getUTCFullYear() + n);
-    return d.toISOString().slice(0, 10);
-  };
+  const jahre = (n) => jahrePlus(heuteBerlin(), n);
 
   it("① die Zahl des Entscheids steht benannt im Code: fünf Jahre", () => {
     expect(FP.EREIGNIS_ZUKUNFT_JAHRE).toBe(5);
@@ -251,6 +259,62 @@ describe("REP.4 · das Ereignisdatum reicht höchstens heute + 5 Jahre", () => {
       datum: "2206-03-14", beschreibung: "Ölwechsel", wer: "Fuhrpark-Manager" }))
       .rejects.toThrow(FP.EREIGNIS_ZUKUNFT_REFUS);
     expect((await sGet(FUHRPARK_KEY, null)).ereignisse, "nichts geschrieben").toEqual([]);
+  });
+});
+
+// ════════════════════════════════════════════════════════════
+//  REP.4 am 29.02. — B-01 / K1E-12, ENTSCHIEDEN K1 31.10.: der 28.02.
+//
+//  `ereignisDatumGrenze` hängt +5 an die Jahreszahl. Am 29.02.2028 entstand
+//  „2033-02-29“, ein Tag, den es nicht gibt (K3-PRÜFER-W #36 6536316796 §3,
+//  Auflage 1). Wirksam war schon heute der 28.02.: „2033-02-28“ ging durch,
+//  „2033-02-29“ und „2033-03-01“ nicht. Die Grenze wird darauf geklemmt; an
+//  allen anderen Tagen ändert sich nichts.
+//
+//  GESTELLTE UHR, mit Absicht: nur Date wird gefälscht, keine Zeitgeber —
+//  das Depot und die Promesse bleiben echt. Der Kalendertag ist hier der
+//  Gegenstand der Bank, nicht ein eingefrorenes Datum aus Bequemlichkeit.
+// ════════════════════════════════════════════════════════════
+describe("REP.4 · am 29.02.2028 ist die Grenze der 28.02.2033 (K1E-12)", () => {
+  // 29.02.2028, 12:00 Berlin (MEZ, UTC+1) — weit weg von jedem Tagesrand.
+  const SCHALTTAG = new Date("2028-02-29T11:00:00Z");
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(SCHALTTAG); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it("① die Uhr steht wirklich auf dem 29.02.2028 (Berlin)", () => {
+    expect(heuteBerlin()).toBe("2028-02-29");
+  });
+
+  it("② die Grenze ist ein Tag, den es gibt: der 28.02.2033 (REP.4 ①)", () => {
+    const g = FP.ereignisDatumGrenze();
+    expect(g, "nicht „2033-02-29“").toBe("2033-02-28");
+    expect(Number.isNaN(Date.parse(`${g}T00:00:00Z`)), "ein gültiges Datum").toBe(false);
+    expect(new Date(`${g}T00:00:00Z`).toISOString().slice(0, 10), "kein Überlauf").toBe(g);
+    expect(g).toBe(jahrePlus("2028-02-29", 5));
+  });
+
+  it("③ das Verhalten bleibt genau wie vorher: 28.02. geht durch, 29.02. und 01.03. nicht (REP.4 ②)", () => {
+    expect(FP.ereignisDatumFehler("2033-02-28")).toBe(null);
+    expect(FP.ereignisDatumFehler("2033-03-01")).toBe(FP.EREIGNIS_ZUKUNFT_REFUS);
+    expect(FP.ereignisDatumFehler("2028-02-29"), "heute selbst").toBe(null);
+    expect(FP.ereignisFehler({ fahrzeugId: "F1", typ: "wartung", datum: "2033-02-28", beschreibung: "Ölwechsel" })).toBe(null);
+  });
+
+  it("④ 400 Tage, stündlich, ab dem 01.01.2028: Grenze = gültiger Tag = unabhängige Rechnung", () => {
+    const start = Date.parse("2028-01-01T00:30:00Z");
+    const abweichungen = [];
+    let geprueft = 0;
+    for (let h = 0; h < 400 * 24; h++) {
+      vi.setSystemTime(new Date(start + h * 3600000));
+      const heute = heuteBerlin();
+      const g = FP.ereignisDatumGrenze();
+      const soll = jahrePlus(heute, 5);
+      const gueltig = !!g && new Date(`${g}T00:00:00Z`).toISOString().slice(0, 10) === g;
+      if (g !== soll || !gueltig) abweichungen.push(`${heute}: ${g} statt ${soll}`);
+      geprueft++;
+    }
+    expect(geprueft).toBe(9600);
+    expect(abweichungen.slice(0, 5), `${abweichungen.length} Abweichungen`).toEqual([]);
   });
 });
 

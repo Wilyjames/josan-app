@@ -1474,12 +1474,17 @@ export function fuhrparkWarnStufe(tage) {
 export const EREIGNIS_ZUKUNFT_JAHRE = 5;
 export const EREIGNIS_ZUKUNFT_REFUS = "Datum liegt zu weit in der Zukunft (höchstens heute + 5 Jahre)";
 
-/** Die Obergrenze als ISO-Tag (Berlin): heute + `EREIGNIS_ZUKUNFT_JAHRE`. */
+/** Die Obergrenze als ISO-Tag (Berlin): heute + `EREIGNIS_ZUKUNFT_JAHRE`.
+ *  B-01 / K1E-12 (K1-Entscheid 31.10.): gibt es den Tag im Zieljahr nicht
+ *  (29.02. → kein Schaltjahr), gilt der letzte Tag des Zielmonats, der 28.02.
+ *  So wirkte die Grenze schon vorher; nur das errechnete Datum wird gültig. */
 export function ereignisDatumGrenze(now = new Date()) {
   const heute = berlinTag(now);
   if (!heute) return null;
   const [j, m, t] = String(heute).split("-");
-  return `${String(+j + EREIGNIS_ZUKUNFT_JAHRE).padStart(4, "0")}-${m}-${t}`;
+  const zielJahr = +j + EREIGNIS_ZUKUNFT_JAHRE;
+  const letzter = new Date(Date.UTC(zielJahr, +m, 0)).getUTCDate();
+  return `${String(zielJahr).padStart(4, "0")}-${m}-${String(Math.min(+t, letzter)).padStart(2, "0")}`;
 }
 
 /** null = in Ordnung, sonst der Refus (tt-Schlüssel). */
