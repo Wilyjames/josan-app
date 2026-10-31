@@ -2796,8 +2796,9 @@ async function zeilenTuerNachsenden(key,eintrag){
 
 // ============================================================
 //  K1-UMZUG-U1 KERN v2g (A) — L'ORIGINE DES VALEURS SIMPLES (Koordinator 13:38Z, D6/D7/D9).
-//  Une valeur sans objet reconnu (textes, nombres, horodatages : state:conf, state:wa, state:hinweise ;
-//  listes de textes : plan:index, fileindex, chatindex ; copies) ne dit pas de quelle lecture elle vient.
+//  Une valeur aux lignes SIMPLES (textes, nombres, horodatages : state:conf, state:wa, state:hinweise ;
+//  listes de textes : plan:index, fileindex, chatindex) ne dit pas de quelle lecture elle vient. (Des lignes
+//  OBJETS sans nœud lu — copie profonde, fichier — vont, elles, en valeur entière avec CAS : Deploy c1b.)
 //  Règle des LIGNES (sans spécification : liste d'objets à `id` → par id, sinon par contenu ; objet → par
 //  clé) : chaque lecture fraîche et chaque écriture propre sont OBSERVÉES ligne par ligne. Une ligne
 //  dont une LECTURE a montré un changement qui n'est pas le nôtre (`wechsel`) depuis moins de
@@ -2836,6 +2837,7 @@ function zeileBeobachtet(key,text,eigen){try{
 function zeileBasisAusVerlauf(key,st,val){try{
   const rk=zeileGrob(st),rv=zeileGrob(JSON.stringify(val));if(!rk||!rv)return null;
   if(!rv.size)return null;   // (e) une valeur vide toute neuve : la valeur entière, exprès (CAS de la clé)
+  for(const t of rv.values())if(t[0]==="{"||t[0]==="[")return null;   // Deploy c1b : des lignes OBJETS sans aucun nœud lu (copie profonde, fichier) = la valeur entière avec CAS ; la règle des lignes ne vaut que pour les valeurs SIMPLES
   const h=ZEILE_VERLAUF.get(key);const jetzt=Date.now();
   for(const k of new Set([...rk.keys(),...rv.keys()])){   // D'ABORD l'ambiguïté : elle vaut aussi pour le chemin de la valeur entière (qui remettrait la ligne en silence)
     if(rk.get(k)===rv.get(k))continue;

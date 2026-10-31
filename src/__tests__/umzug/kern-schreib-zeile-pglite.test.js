@@ -664,13 +664,11 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     if (r === "ok") expect(wert.map((e) => e.id).sort()).toEqual(["z-w", "z-x", "z-y"]);
     else expect(r).toMatch(/^kollision true/);
     expect(mess.setFamilie, "über die Tür").toBe(0);
-    // v2g (A) : ein tiefer Klon des LETZTEN Stands (keine Objekt-Herkunft) geht über die Zeilen-Regel durch die Tür —
-    // nur z-k ist geändert ; z-x (eben von B geändert) steht im Klon wie im letzten Stand und wird nicht berührt
+    // Deploy c1b : ein tiefer Klon (Objekt-Zeilen ohne gelesenen Knoten) geht NIE als Zeilen-Diff — der ganze Wert mit CAS
     const rpcVor = mess.rpc;
     const geklont = JSON.parse(JSON.stringify(await imGeraet(A, () => A.S.sGet(KEY, []))));
-    await imGeraet(A, async () => { await A.S.sSet(KEY, [...geklont, { id: "z-k" }]); });
-    expect(mess.rpc, "Klon des letzten Stands : die Tür").toBe(rpcVor + 1);
-    expect((await serverWert()).find((e) => e.id === "z-x").t, "x von B bleibt").toBe("B");
+    await imGeraet(A, async () => { try { await A.S.sSet(KEY, [...geklont, { id: "z-k" }]); } catch { /* der heutige Weg darf kollidieren */ } });
+    expect(mess.rpc, "ohne erkennbare Basis : nicht die Tür").toBe(rpcVor);
   });
 
   it("(b5) Deploy B5 + U2 : schreibt ein Auslöser EIGENE Zeilen um (Tür meldet `basis` nach Vertrag), ist das die nächste Basis — auch für die wartende Geste dahinter", async () => {
