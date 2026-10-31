@@ -121,14 +121,23 @@ describe("K1-UMZUG-U3 · notifv2 · K : die KV-Kopie am KERN", () => {
     expect(wert.map((x) => x.id).sort(), "0 Verlust").toEqual([0, 1].flatMap((d) => Array.from({ length: N }, (_, i) => `k-${d}-${i}`)).sort());
     const p = (await q("select public.kv_zeilen_paritaet('notifv2') p"))[0].p;
     expect(p).toMatchObject({ kv_eintraege: 2 * N, gleich: 2 * N, abweichend: 0, fehlen_in_zeilen: 0, schalter: true });
-    // Rückfüllen (der fehlende Spiegel) : eine Glocke, die nur im KV steht (alter Client), zählt die Vorschau, schreibt nichts
+    // Rückfüllen (der fehlende Spiegel) : eine Glocke, die nur im KV steht (alter Client), zählt die Vorschau, schreibt nichts.
+    // FEHLER 100 (KERN v2g (B), 161800) : unter EIN zieht der Auslöser jede Schreibung an der Tür vorbei SOFORT nach ;
+    // eine Glocke NUR im KV entsteht also, solange der Schalter AUS ist (alter Client vor dem Umlegen) — so gespielt :
     const w = await serverZeile(NK);
+    await serverKarte({});
     await q("update public.app_state set value = $2, version = version + 1 where key = $1", [NK, JSON.stringify([...JSON.parse(w.value), glocke("alt-1")])]);
+    await serverKarte(EIN);
     const v = (await q("select public.kv_zeilen_rueckfuellen('notifv2', false) v"))[0].v;
     expect(v).toMatchObject({ angewendet: false, neu: 1, bereits: 2 * N });
     expect((await q("select public.kv_zeilen_paritaet('notifv2') p"))[0].p).toMatchObject({ fehlen_in_zeilen: 1 });
     await q("select public.kv_zeilen_rueckfuellen('notifv2', true)");
     expect((await q("select public.kv_zeilen_paritaet('notifv2') p"))[0].p).toMatchObject({ gleich: 2 * N + 1, fehlen_in_zeilen: 0, abweichend: 0 });
+    // … und unter EIN : der alte Client schreibt an der Tür vorbei → sofort nachgezogen (0 Verlust, nichts zum Rückfüllen)
+    const w2 = await serverZeile(NK);
+    await q("update public.app_state set value = $2, version = version + 1 where key = $1", [NK, JSON.stringify([...JSON.parse(w2.value), glocke("alt-2")])]);
+    expect((await q("select public.kv_zeilen_rueckfuellen('notifv2', false) v"))[0].v).toMatchObject({ angewendet: false, neu: 0, bereits: 2 * N + 2 });
+    expect((await q("select public.kv_zeilen_paritaet('notifv2') p"))[0].p).toMatchObject({ gleich: 2 * N + 2, fehlen_in_zeilen: 0, abweichend: 0 });
   });
 
   it("(b) EIN : dieselbe Glocke auf zwei Geräten → Konflikt erkannt, nichts überschrieben ; Zurückziehen bleibt je Zeile", async () => {

@@ -1671,8 +1671,8 @@ catch (e) { console.warn("[umzug-u3] praesenz nicht an der Zeilen-Tür angemelde
 async function praesenzSchreiben(tag, alt, neu, sz) {
   const an = (() => { try { return zeileSchreibenAn("praesenz"); } catch { return false; } })();
   if (!an) return sSet(praesenzKey(tag), neu);
-  const basis = alt && typeof alt === "object" ? alt : {};
-  const eigen = { ...basis };
+  // FEHLER 100 (KERN v2h, v2c⑤) : die Tür erkennt die Basis nur an GELESENEN Knoten. Eine Kopie { ...alt }, deren einzige geänderte Zeile neu ist, trägt keinen → ganzer Wert. Darum die eigene Zeile IN die Lesung `alt` (sGet gibt je Aufruf eine eigene Kopie ; nach sSet nie mehr verändert).
+  const eigen = alt && typeof alt === "object" && !Array.isArray(alt) ? alt : {};
   if (neu && Object.prototype.hasOwnProperty.call(neu, sz)) eigen[sz] = neu[sz]; else delete eigen[sz];
   await sSet(praesenzKey(tag), eigen);   // ① die eigene Zeile : muss durchgehen (Fehler wie heute an den Aufrufer)
   const weg = Object.keys(eigen).filter((k) => k !== sz && !(neu && Object.prototype.hasOwnProperty.call(neu, k)));

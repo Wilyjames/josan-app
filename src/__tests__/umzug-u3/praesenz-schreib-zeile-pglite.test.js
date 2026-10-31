@@ -120,12 +120,28 @@ describe("K1-UMZUG-U3 · praesenz · Zeile statt Blob (KERN)", () => {
     await imGeraet(B, () => B.S.sGet(PK, {}));
     const gelesen = await Promise.all(geraete.map((g) => imGeraet(g, () => g.S.sGet(PK, {}))));
     const erg = await Promise.all(geraete.map((g) => imGeraet(g, async () => {
-      try { await g.S.sSet(PK, { ...gelesen[g.d], "sz-x": { ...gelesen[g.d]["sz-x"], kasten: g.d + "|9" } }); return "ok"; }
+      // FEHLER 100 (KERN v2h, v2c⑤) : die Basis ist die LESUNG selbst (ihr Knoten), wie in praesenzSchreiben — die Zeile wird in ihr gesetzt
+      const w = gelesen[g.d]; w["sz-x"] = { ...w["sz-x"], kasten: g.d + "|9" };
+      try { await g.S.sSet(PK, w); return "ok"; }
       catch (e) { return e && e.kollision ? { kollision: e.zeilenKonflikt } : "fehler " + e.message; }
     })));
     expect(erg.filter((x) => x === "ok")).toHaveLength(1);
     expect(erg.find((x) => x !== "ok")).toEqual({ kollision: { teil: "", id: "sz-x" } });
     expect((await serverWert(PK))["sz-x"].kasten).toBe(erg.indexOf("ok") + "|9");
+    expect(H.mess.setFamilie, "über die Tür, kein ganzer Wert").toBe(0);
+    // Gegenprobe (Verhalten KERN v2c⑤ / Deploy c1b) : eine flache Kopie, deren EINZIGE Zeile neu gebaut ist, trägt keinen gelesenen
+    // Knoten → ganzer Wert mit CAS des Schlüssels : genau einer geht durch, der andere erfährt die Kollision, nichts geht verloren
+    await frisch(EIN, { "sz-x": { name: "X", kasten: "0|0", seit: "2026-10-26T10:00:00.000Z", bis: 1893456000000 } });
+    const kopie = [await geraet(0, EIN, { laden, lesen }), await geraet(1, EIN, { laden, lesen })];
+    const gelesen2 = await Promise.all(kopie.map((g) => imGeraet(g, () => g.S.sGet(PK, {}))));
+    const erg2 = await Promise.all(kopie.map((g) => imGeraet(g, async () => {
+      try { await g.S.sSet(PK, { ...gelesen2[g.d], "sz-x": { ...gelesen2[g.d]["sz-x"], kasten: g.d + "|7" } }); return "ok"; }
+      catch (e) { return e && e.kollision ? { kollision: true, zeile: e.zeilenKonflikt || null, schluessel: String(e.message).includes(PK) } : "fehler " + e.message; }
+    })));
+    expect(erg2.filter((x) => x === "ok")).toHaveLength(1);
+    expect(erg2.find((x) => x !== "ok")).toEqual({ kollision: true, zeile: null, schluessel: true });
+    expect((await serverWert(PK))["sz-x"].kasten).toBe(erg2.indexOf("ok") + "|7");
+    expect({ blob: H.mess.setFamilie, koll: H.mess.kollisionFamilie, rpc: H.mess.rpc }).toEqual({ blob: 2, koll: 1, rpc: 0 });
   });
 
   it("(c) EIN : zwei Domänen gleichzeitig (praesenz je Zeile, state:hinweise ganz) → keine Wechselwirkung", async () => {
