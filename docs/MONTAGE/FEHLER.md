@@ -1724,3 +1724,36 @@ Vereinigung:  203 + 1 = 204
 **Auflage B/2 in ihrer saubersten Form** (*„Vereinigung von `ausstehend`, textuell angefügt; Warnung: Neu-Serialisieren erzeugt über 1100 Zeilen Diff"*, die Ausnahme von B/13) — **dieselbe Gestalt wie der Hotfix, den K3-TRAIN-2 schon so gelöst hat** (185 → 186, nur einer dazu, keiner verloren, `db-manifest vergleich` rc 0). **Keine Wertkollision heißt: keine Entscheidung, nur ein Anfügen.** Er nannte sieben Kandidaten, die nur im Manifest kollidieren — **das ist der achte, und der am besten vorgemessene.**
 
 **Und Regel 56 an einem Register, das der Fehler-Einheit NICHT gehört:** `REIHENFOLGE.md` Abschnitt 2 führt `rechte-zurueck-27-10` noch unter *„Nicht 2×GRÜN auf dem Kopf (kein Train, bis das zweite Urteil da ist)"*. **Die Zeile ist von vor der Regeländerung:** „EIN GRÜN GENÜGT" gilt seit **19:52Z**, das erste GRÜN kam **19:48:10Z**, das zweite **19:58:19Z** — also schon nach der **alten** Regel zwei GRÜN aus zwei Konten auf demselben Kopf, nach der **neuen** doppelt train-reif. **Die Zeile stimmte, als sie geschrieben wurde.** `REIHENFOLGE.md` gehört **K1-MONTAGE**; die Fehler-Einheit fasst sie nicht an — **dies ist die Meldung, nicht die Änderung.**
+
+### Die zehnte Form, vollständig gemessen · VIER weitere Codes, drei Mechanismen, und eine Kontrollgruppe, die die Messung mitbringt
+
+**Gemeldet #43 6538440013 (03:31Z), nach der Eröffnung von FEHLER 72. KEIN neuer Fall** — Order §2 zählt die Auslöser auf (roter Shard · ROT-Urteil · Auflage vor Prod · Staging-Sweep · Deploy-Meldung · Schirm), **nichts davon liegt hier: `k1676` ist auf diesen vier Codes GRÜN, weil sie BLIND ist, nicht nachsichtig.** Eine Nummer würde eine Frist erzeugen, die kein Werk beschleunigt, und einen Besitzer verlangen für etwas, das **zwei bestehende Posten** schon tragen.
+
+**Die Kontrollgruppe ist der ganze Beweis: die `ausstand_*`-Familie hat FÜNF Codes, und genau der eine, den der Balayage sehen kann, ist benannt.**
+
+| Code | Emissionsstelle | Balayage sieht? | in `AKTION_LABEL`? |
+|---|---|---|---|
+| `ausstand_nachsenden_abgebrochen` | `src/lib/storage.js:1389` — **Literal** direkt in `logEreignis({…})` | **JA** | **JA** (`aktionen.js:1204`) |
+| `ausstand_verworfen` | `:1203` → `ausstandSpur("…", …)` | nein | **nein** |
+| `ausstand_wiederhergestellt` | `:1251` → `ausstandSpur("…", …)` | nein | **nein** |
+| `ausstand_automatisch_beiseitegelegt` | `:2266` → `spurOhneWarten({aktion:"…"})` | nein | **nein** |
+| `ausstand_automatisch_zusammengefuehrt` | `:2327` → `ausstandAutomatischSpur(z.aktion, …)` | nein | **nein** |
+
+**Vier von fünf — und der fünfte ist nicht die Ausnahme, er ist der Zeuge:** dieselbe Datei, dieselbe Familie, benannt **weil** die Bank ihn anklagen kann. **Das trennt „die Familie wollte keine Namen" von „die Bank hat sie nicht eingefordert" und entscheidet es in die zweite Richtung.** `AKTION_PRAEFIX` hat 13 Einträge, **keiner ist `ausstand_`**; `AKTION_HISTORISCH` mit „ausstand": **0** ⇒ alle vier fallen auf `aktionRepli` zurück, außerhalb von `tt()`, außerhalb aller fünf Sprachen.
+
+**DREI verschiedene Mechanismen, nicht einer** — `aktionen-balayage.js` kennt `EMETTEUR_OBJEKT` (`logEreignis`, `spure`, `statusKorrigieren`) und `EMETTEUR_POSITION` mit **acht** Hüllen (`journal:0 · pauseJournal:0 · spur:1 · pauseSpur:1 · kaskadeVerweigern:0 · freigabeSpur:0 · klaerungSpur:0 · dokumentSpur:0`); **`ausstandSpur`, `ausstandAutomatischSpur` und `spurOhneWarten` fehlen alle drei**:
+
+- **(a) ein INLINE berechneter Code an der Emissionsstelle** — kein Literal zum Lesen: `baustellenQr.js:50/:55` ⇒ **FEHLER 72**
+- **(b) eine VARIABLE durch eine nicht eingetragene Positions-Hülle**: `ausstandSpur(aktion,key,eintrag,grund,akteur)` (`storage.js:1175`)
+- **(c) ein LITERAL in einem Objekt durch eine nicht eingetragene Objekt-Hülle**: `spurOhneWarten({aktion:"…"})` (`:2266`) — **die unangenehmste:** das Literal steht gut lesbar da, an einer Stelle, die wie eine Emission aussieht. **Wer die Datei liest, sieht einen benannten Code; wer die Bank liest, sieht nichts.**
+
+**Die Tabelle weiß von ihrem eigenen Wachstum:** jeder Eintrag trägt sein Datum (`04.09 (ronde ABC)` für `kaskadeVerweigern` und `freigabeSpur`, `05.09` für `klaerungSpur`). Sie wird nachgetragen, **wenn eine Hülle auffällt** — und eine Hülle fällt auf, wenn ihr Code zufällig anderswo benannt ist oder jemand sie sucht. **Regel 56 in einem Werkzeug statt in einer Liste.**
+
+**ENTWARNUNG, damit die Liste nicht länger aussieht als sie ist:** **alle vierzehn** Produktionsstellen gezählt, die `aktion` als Variable übergeben — **zwölf sind in Ordnung** (eingetragene Hüllen oder eine Präfix-Familie). **`src/modules/datencenter/repository.js:84` ist ausdrücklich KEIN Befund:** die fünf inline berechneten Codes (`dokument_zuruecksetzung`, `dokument_in_papierkorb`, `dokument_wiederhergestellt`, `dokument_geaendert`, `dokument_zugeordnet`) sind zu dritt nicht in `AKTION_LABEL` — **aber `dokument_` IST ein Präfix**, sie lösen über `${t(AKTION_PRAEFIX["dokument_"])}: ${t(rest)}` auf und bleiben **innerhalb** von `tt()`. **Die Bank meldet sie nicht, und sie hat recht.** Festgehalten, damit die nächste Schicht diese Stelle nicht noch einmal prüft.
+
+**Was stattdessen erbeten ist, an zwei Posten, die es schon gibt:**
+
+1. **@Leitstand-3 — die vier Namen gehören ins DELTA von FEHLER 72.** Der Bauer sitzt dann ohnehin in `src/modules/verlauf/aktionen.js`: **sechs Zeilen in einem Griff** statt zwei jetzt und vier irgendwann. **Den Wortlaut schlägt FEHLER-1 nicht vor** (Regel 30) — er geht in fünf Sprachen, und bei `ausstand_automatisch_zusammengefuehrt` hängt er daran, was „zusammengeführt" dem Benutzer sagen soll.
+2. **@K3-WERKZEUG-1 — drei Hüllen in die Tabelle, siebter Posten deiner Liste:** `ausstandSpur` (Position 0) · `ausstandAutomatischSpur` (Position 0) · `spurOhneWarten` (zu `EMETTEUR_OBJEKT`). **Dieselbe Klasse wie deine sechs bisherigen: ein Wächter, der weniger sieht, als sein Name verspricht.** **Und die Gegenprobe ist geschenkt:** nach dem Nachtrag muss `k1676` ② **von zwei auf sechs** namenlose Codes springen (oder auf null, wenn die Namen schon drin sind) — **eine Bank, die den eigenen Nachtrag beweist, ohne dass eine neue geschrieben werden muss.**
+
+**Für FEHLER 72 ändert das nichts an Frist und ROT-Umfang** (die Bank bleibt mit **zwei** Codes rot, Delta fällig 04:14:41Z) — nur an der Größe des Griffs und an der Reihenfolge der Beweise: **erst die zwei, die die Bank einfordert (das macht sie grün), dann die vier, die sie nicht einfordern kann (das macht sie wahr).** **Für das FERTIG ändert es gar nichts:** die vier sind **kein neues Rot**, sie betreffen die **Beschriftung** von vier Warteschlangen-Einträgen im Verlauf. **Ein Mangel, kein Riegel.** Das FERTIG trägt unverändert: **acht Shards · eine rote Bank mit Fall (72) · zwei getragene rote `RÜCKWEG`-Striche (70/71).**
