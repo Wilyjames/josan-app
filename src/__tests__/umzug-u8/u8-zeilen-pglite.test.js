@@ -60,7 +60,7 @@ const wartet = (d) => !u8Teile(d).some((t) => t.form !== "wert");
 function wert(d, aend = {}) {
   const haupt = hauptTeil(d);
   const samm = (t) => {
-    const nr = [1, 2].filter((i) => t !== haupt || !(aend.weg || []).includes(i));
+    const nr = (t === haupt && aend.drei ? [1, 2, 3] : [1, 2]).filter((i) => t !== haupt || !(aend.weg || []).includes(i));
     const mk = (i) => (t.form === "objekt" && t.pfad === null ? { notiz: "start", ...(t === haupt ? aend[i] || {} : {}) }
       : eintrag(d.domaene, t, i, t === haupt ? aend[i] || {} : {}));
     return t.form === "objekt" ? Object.fromEntries(nr.map((i) => ["k" + i, mk(i)])) : nr.map(mk);
@@ -95,6 +95,19 @@ async function bBlob(key, w) {
   return alsB("update public.app_state set value = $1, version = version + 1 where key = $2 and version = $3 returning key", [JSON.stringify(w), key, v]);
 }
 
+/** KERN B1 (faa4c2e47) : die Basis einer Geste ist die HERKUNFT des gesendeten Werts (Knoten aus sGet).
+ *  Wie die App behält A die gelesenen Knoten für das, was es nicht ändert ; nur Geändertes ist neu. */
+function teilen(g, z) {
+  if (JSON.stringify(g) === JSON.stringify(z)) return g;
+  if (Array.isArray(g) && Array.isArray(z)) {
+    const nachId = new Map(g.filter((e) => e && e.id != null).map((e) => [e.id, e]));
+    return z.map((e, i) => teilen(e && e.id != null ? nachId.get(e.id) : g[i], e));
+  }
+  if (g && z && typeof g === "object" && typeof z === "object" && !Array.isArray(g) && !Array.isArray(z))
+    return Object.fromEntries(Object.entries(z).map(([k, v]) => [k, teilen(g[k], v)]));
+  return z;
+}
+
 let S; let start;
 /** Startwert, Schalter, kv_zeilen frisch aus dem KV (Rückfüllen wie im Runbook), A liest. */
 async function neu(d, an, w = wert(d)) {
@@ -126,10 +139,11 @@ for (const d of U8_ANGEMELDET.filter((x) => !wartet(x))) {
   const KEY = d.key;
   describe(`U8 · ${d.domaene} (${KEY}) · Schalter EIN, zwei Geräte`, () => {
     it("(a) B ändert Entität 1, A Entität 2 → beide bleiben, 0 Kollision, kein Blob, Parität 0", async () => {
-      expect(await neu(d, true)).toEqual(wert(d));
+      const g = await neu(d, true);
+      expect(g).toEqual(wert(d));
       await bTuer(d, wert(d, { 1: { notiz: "B" } }));
       G.protokoll.length = 0;
-      const e = await S.sSet(KEY, wert(d, { 2: { notiz: "A" } })).then(() => null, (x) => x);
+      const e = await S.sSet(KEY, teilen(g, wert(d, { 2: { notiz: "A" } }))).then(() => null, (x) => x);
       expect(nachweis(e), "0 Kollision").toBeNull();
       expect(ganz(KEY), "A schreibt nie den ganzen Wert").toEqual([]);
       expect((await zeile(KEY)).wert, "0 Verlust").toEqual(wert(d, { 1: { notiz: "B" }, 2: { notiz: "A" } }));
@@ -140,10 +154,10 @@ for (const d of U8_ANGEMELDET.filter((x) => !wartet(x))) {
     });
 
     it("(b) dieselbe Entität → B gewinnt, A bekommt die benannte Kollision dieser Zeile, nichts überschrieben", async () => {
-      await neu(d, true);
+      const g = await neu(d, true);
       await bTuer(d, wert(d, { 2: { notiz: "B" } }));
       G.protokoll.length = 0;
-      const e = await S.sSet(KEY, wert(d, { 2: { notiz: "A" } })).then(() => null, (x) => x);
+      const e = await S.sSet(KEY, teilen(g, wert(d, { 2: { notiz: "A" } }))).then(() => null, (x) => x);
       expect(e && e.kollision, nachweis(e)).toBe(true);
       const h = hauptTeil(d);
       const samm = h.pfad === null ? wert(d) : wert(d)[h.pfad];
@@ -155,9 +169,11 @@ for (const d of U8_ANGEMELDET.filter((x) => !wartet(x))) {
 
     // Mit KERN v2c (c52db4b7b) grün : Entfernen über die Tür (Fehler 7 behoben, p_entfernen für die Listen-Wache).
     it("(c) Kaskaden-Geste (Entfernen von 1 + Ändern von 2) bei EIN : durch die Tür, kein Blob", async () => {
-      await neu(d, true);
+      // KERN B1 : eine Geste, die KEINEN gelesenen Knoten mehr trägt (alles entfernt oder geändert), geht
+      // den heutigen Weg (ZEILE_BLOB, sicher). Wie im Betrieb bleibt hier eine dritte Entität unberührt.
+      const g = await neu(d, true, wert(d, { drei: true }));
       G.protokoll.length = 0;
-      const ziel = wert(d, { weg: [1], 2: { notiz: "kaskade" } });
+      const ziel = teilen(g, wert(d, { drei: true, weg: [1], 2: { notiz: "kaskade" } }));
       const h = hauptTeil(d), samm = h.pfad === null ? wert(d) : wert(d)[h.pfad];
       const weg = h.form === "objekt" ? "k1" : samm[0].id;   // angekündigt wie die Kaskade (Listen-Wache 3.5.4)
       const e = await S.sSet(KEY, ziel, { entfernen: [weg], grund: "U8-Bank Kaskade" }).then(() => null, (x) => x);
