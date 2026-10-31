@@ -32,6 +32,9 @@
 //    T9 leiste       : die Werkzeugleiste einer Baustelle zeigt mehr als
 //                      zwei Hauptaktionen oder bricht in zwei Zeilen um ;
 //                      Löschen steht direkt sichtbar in der Leiste.
+//    T10 planstart   : der Plan (Kopf « KW … ») beginnt erst unterhalb der
+//                      ersten Bildschirmhöhe (der Planer rollt erst über
+//                      Falten und Werkzeuge, bevor er planen kann).
 //  Rechner (1440×900) — die Leiste steht wie bisher :
 //    R1 querscroll, R2 knopf (wie T5, in der Werkzeugleiste),
 //    R3 direkt       : die Aktionen der Baustelle sind ohne Menü sichtbar
@@ -216,13 +219,14 @@ async function lauf() {
   try {
     for (const [w, h, telefon] of GROESSEN) {
       const page = await oeffne(browser, w, h, telefon);
+      const planstart = await page.evaluate(() => { window.scrollTo(0, 0); const e = document.querySelector(".wm .wm-head") || document.querySelector(".wm"); return Math.round(e.getBoundingClientRect().top + window.scrollY); });
       if (telefon) await tagMitSchichten(page);
       await zumPlan(page);
       await karteFuellen(page); await page.waitForTimeout(200);
       const m = await page.evaluate(messen, telefon);
       await page.screenshot({ path: path.join(AUS, `plan-${w}.png`) });
       const b = telefon
-        ? { T1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], T2_kopf: m.kopf, T3_quer: m.quer, T4_ziel: m.ziel, T5_knopf: m.knopf, T6_name: m.name, T9_leiste: m.leiste }
+        ? { T1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], T2_kopf: m.kopf, T3_quer: m.quer, T4_ziel: m.ziel, T5_knopf: m.knopf, T6_name: m.name, T9_leiste: m.leiste, T10_planstart: planstart > h ? [`Plan beginnt bei ${planstart} px, Bildschirm ${h} px`] : [] }
         : { R1_querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], R2_knopf: m.knopf };
       if (telefon) { b.T8_aktionen = await aktionen(page, true); await zumPlan(page); b.T7_haften = await haften(page); }
       else b.R3_direkt = await aktionen(page, false);

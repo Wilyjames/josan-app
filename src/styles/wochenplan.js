@@ -49,9 +49,35 @@ export const WOCHENPLAN_CSS = `
  .main:has(.wm)>.mainbar>.mainbar-tools{order:2;margin-left:0}
  .main:has(.wm)>.mainbar>.wp{order:3;flex:1 0 100%}
 
+ /* ⑥ der Plan zuerst : Werkzeuge der Woche geordnet, die Falten (Plan senden,
+    Josan denkt mit, Qualität …) unter dem Plan — alle bleiben, nur weiter unten */
+ [data-anker="plan"]:has(>.wm){display:flex;flex-direction:column}
+ [data-anker="plan"]:has(>.wm)>.dispo-falte,[data-anker="plan"]:has(>.wm)>.dispo-falten{order:1;margin-top:var(--sp-3,12px)}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar{display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--sp-2,8px);margin-bottom:var(--sp-3,12px)}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>button{flex:1 1 auto;justify-content:center;min-height:var(--tap,44px);margin:0}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.btn-dark{flex-basis:100%}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.conf-pill{flex:1 1 100%;justify-content:center;text-align:center;margin:0}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek{flex:1 1 100%;display:flex;flex-wrap:nowrap;gap:var(--sp-2,8px);margin:0;width:auto}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek>*{margin:0}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek>:first-child{flex:1 1 auto;min-width:0;width:auto}
+ [data-anker="plan"]:has(>.wm)>.plan-toolbar>.addweek>button{flex:0 0 auto;min-height:var(--tap,44px);justify-content:center}
+
+ /* ⑦ der Kopf des Plans : Dichte und Ansicht in EINER Zeile, die Lücken bündig */
+ .wm .wm-head{gap:var(--sp-2,8px);margin-bottom:var(--sp-2,8px)}
+ .wm .wm-head>.wm-kw{flex:0 0 auto}
+ .wm .wm-head>.wm-range{flex:1 1 200px;min-width:0;font-size:var(--fs-xs);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .wm .wm-head>.wm-dichte .pa2-chip{padding:0 10px}
+ .wm .wm-head>.wm-luecken-leiste{margin-left:0;flex:1 1 100%;display:flex;flex-wrap:nowrap}
+ .wm .wm-head>.wm-luecken-leiste>.wm-luecken-zahl{flex:1 1 auto;min-width:0}
+ .wm .wm-head>.wm-luecken-leiste>.wm-luecken-sprung{flex:0 0 auto}
+ .wm .wm-head>.wm-navi{flex:1 1 100%;display:flex;gap:var(--sp-2,8px)}
+ .wm .wm-head>.wm-navi>*{flex:1 1 0;min-width:0}
+ .wm .wm-head>.wm-navi>.wm-inhalt>summary{width:100%;justify-content:center}
+ .wm .wm-head>.wm-navi>.wm-navi-knopf{justify-content:center;text-align:center}
+
  /* der Umschalter Tag | Woche */
- .wm .wm-ansicht{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:${C.lineSoft};border:1px solid ${C.line}}
- .wm .wm-ansicht .pa2-chip{min-height:var(--tap,44px);min-width:64px;justify-content:center}
+ .wm .wm-ansicht{display:inline-flex;gap:4px;padding:2px;border-radius:999px;background:${C.lineSoft};border:1px solid ${C.line};margin-left:auto}
+ .wm .wm-ansicht .pa2-chip{min-height:var(--tap,44px);min-width:52px;padding:0 12px;justify-content:center}
 
  /* ① die Tag-Leiste : der gewählte Tag ist voll, heute bleibt golden umrandet */
  .wm .wm-tage-leiste .wm-tag-knopf{min-height:var(--tap,44px)}
