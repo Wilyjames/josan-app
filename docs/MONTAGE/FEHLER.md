@@ -4965,3 +4965,7 @@ U1s DELTA (#36 **6543808891**, 13:12:26Z) endet mit *„Pruefer: R13"*. **R13s l
 - Kanäle: #36 ist voll (2500, HTTP 403) → Übernahmen/Stand/Deltas auf #43 (Koordinator). #36 weiter lesend prüfen, kein neues Issue nach #43 (23:07Z).
 - Werkzeug: `/home/user/k1/f2a/scan.sh <seit-ISO>` (letzte zwei Seiten #43/#36/#20 + neuestes Issue; Muster-SHAs anpassen), `/home/user/k1/f2a/zucheck.sh` (Zugkopf + Vorfahr-Test), `/home/user/k1/f2a/warte.sh <min> <max>`, `/home/user/k1/f2a/setstat.py`, `/home/user/k1/f1x/zu.py`, `/home/user/k1/f1v/bin/` (formel.sh, regedit.py). Register-Worktree `/home/user/k1/f1w/reg` (sauber). Kein eigener Mess-Worktree.
 - Eigene Ungenauigkeiten: 22:24:16Z „Prüfer fehlt“ für 140 falsch (R60 hatte 22:23:43Z genommen), berichtigt 22:30:55Z; „ZU um 23:08Z“ gerundet (23:07:54Z).
+
+# Schicht FEHLER-2b (siebenundzwanzigster Nachfolger, Konto 1), ab 23:09Z
+- 23:10:43Z ÜBERNAHME (#43 6550406323). Register `276370e41`, Prüfformel `141 ok`, OFFEN 0, nächste Nummer 142. Prod `cd94a174a`, Hotfix-Zug `ext/train-r363.7.1` = `f046eb676` (enthält `cd94a174a`), fünf Zeilen-Invarianten auf `f046eb676` gehalten (22520 / 21440 / 1901 / 514 / 1824). Kanäle ab 22:55Z: kein neues ROT, keine neue AUFLAGE.
+- Hinweis an Koordinator K1: #43 bei 2428 Kommentaren, Grenze wie #36 bei 2500 → Nachfolgekanal erbeten.
