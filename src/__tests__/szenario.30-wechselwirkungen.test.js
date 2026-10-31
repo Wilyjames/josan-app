@@ -199,15 +199,18 @@ describe("8 · le panneau n°104 — quand l'absence est-elle payée, par Vertra
     const aug = nachweisMonat({ monat: "2026-08", name: "Lili", sd: sdGrille, einsaetze: [] });
     expect(aug.lohnkosten.gesamt).toBe(0);
     expect(aug.lohnkosten.azkAuszahlung).toBeUndefined();
-    // ab dem Stichtag : 8 h Krank (bezahlt) gegen 168 h Soll → 160 h Abbau. Standard : NICHTS
-    // bezahlt (jede Geld-Einstellung steht auf AUS, Delta zu ROT K1-PRÜFER-R6 #43 6540168103) ;
-    // « AZK-Abbau wird bezahlt » EIN : nur aus bezahlbarem Guthaben — hier keins → 0 € ;
-    // erst « auch ohne Guthaben » bezahlt die 160 h zum Grundlohn 15 €.
+    // ab dem Stichtag : 8 h Krank (bezahlt) gegen 168 h Soll → 160 h Abbau. B-13 Folge-3
+    // (Inhaber 31.10. ~09:05Z) : der Standard ist « AZK-Abbau wird bezahlt » EIN (und Aufbau
+    // ausgezahlt EIN), « auch ohne Guthaben » AUS — bezahlt wird nur aus bezahlbarem Guthaben,
+    // hier keins → 0 €, im Standard wie mit dem Schalter (vorher : Standard alles AUS) ;
+    // ausdrücklich AUS : nichts ; erst « auch ohne Guthaben » bezahlt die 160 h zum Grundlohn 15 €.
     const kat = [{ datum: "2026-11-03", kuerzel: "Krank", stunden: 8 }];
     const nov = (azkAuszahlung) => nachweisMonat({ monat: "2026-11", name: "Lili", sd: { ...sdGrille, ...(azkAuszahlung ? { azkAuszahlung } : {}) }, einsaetze: [], kategorien: kat });
     const std = nov(null);
     expect(std.azk.abbau).toBe(160);
-    expect(std.lohnkosten.azkAuszahlung, "Standard : kein AZK-Geld").toBeUndefined();
+    expect(std.lohnkosten.azkAuszahlung, "Standard (Abbau bezahlt EIN, ohne Guthaben) : kein AZK-Geld").toBeUndefined();
+    expect(std.azk.auszahlung, "Folge-3 : der Standard rechnet — 160 h unbezahlt, mit Grund").toMatchObject({ abbauStunden: 0, abbauUnbezahlt: 160, betrag: 0 });
+    expect(nov({ abbauBezahlt: false, aufbauAusgezahlt: false }).azk.auszahlung, "ausdrücklich AUS : keine Rechnung").toBeUndefined();
     expect(std.lohnkosten.gesamt, "8 h Krank × 15 €").toBe(120);
     expect(nov({ abbauBezahlt: true }).lohnkosten.gesamt, "ohne Guthaben : nichts").toBe(120);
     const ohne = nov({ abbauBezahlt: true, abbauOhneGuthaben: true });
