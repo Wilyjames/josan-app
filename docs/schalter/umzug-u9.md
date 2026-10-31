@@ -88,3 +88,38 @@ Die KV bleibt durchgehend gültig, denn der Server zieht sie bei jeder Zeilen-Sc
 - **KERN `066f9191b`, Nachtrag (8).** Fehlt `kv_zeilen_setzen` auf dem Server (PGRST202), wirft die generische Tür, statt auf den Blob zurückzufallen. Die Bank `d9-pglite` › NACHTRAG (8) ist dafür absichtlich ROT und wird mit dem neuen KERN grün. Die Index-Tür fällt schon heute zurück (grün). **Vor dem Einspielen von 20261031540200 keinen Schalter einschalten.**
 - **Beobachtung für K1-U1.** Ein Gerät, das zuvor über die Tür geschrieben hat (`nachlesen`, `nachKollision`), bekommt beim späteren Rückfall auf den Blob `Kollision: <k>`, obwohl es den Schlüssel neu gelesen hat. Mit einem frischen Gerät läuft der Rückfall sauber durch.
 - **Nachtrag (6).** D9 sendet nur `alt`, nie `version`. **Nachtrag (7).** Entfernen über die Tür ist für alle D9-Domänen mit Einträgen grün: Keiner ihrer Schlüssel steht in `LISTEN_FORMEN`, `entfernenNehmen` greift also nicht.
+
+## plan:week:* (Domäne `plan_week`, Nachtrag 31.10.)
+
+**Heute.** Ein Planer-Geste schreibt zuerst die Tabellen über `plan_woche_schreiben`. Das läuft schon je Kasten: der CAS je Kasten geht über `p_gelesen`, ein Refus heißt `kasten_geaendert` und nennt die Liste der Kästen. Danach schreibt der Browser die **ganze Woche** als Kopie `plan:week:<tag>` (`kvKopie`, planung.js:559–563), mit dem CAS des Schlüssels. Gemessen in der Bank, Basis AUS: zwei Planer an zwei Kästen erzeugen 3 Blob-Schreibungen der Woche, darunter eine Wiederholung. Ein später Wiederholer kann die Kopie mit einem älteren Stand überschreiben.
+
+**Neu.** Migration `20261031540300_d9_plan_woche_zeile.sql` bringt `plan_woche_schreiben_zeile(p_tag, p_woche, p_gelesen)`.
+- Die Funktion ist INVOKER und ruft `plan_woche_schreiben` unverändert auf: gleiche Rechte, gleiche Refus.
+- Danach schreibt sie in **derselben Transaktion** und unter der Sperre der Woche die Kopie: `plan:week:<tag>` = die Woche, die der Server rendert. Das geschieht mit der RLS des Aufrufers.
+- Scheitert die Kopie, bleibt die Tabellen-Schreibung bestehen (Unter-Transaktion). Die Antwort ist dann `kv:'fehler'`, und der Browser macht `kvKopie` wie heute.
+
+**Client** (`src/data/repositories/planung.js`): Die Zeilen 535, 538 und 863 sind an Ort und Stelle geändert, der Rest steht am Dateiende. Die zitierten Zeilennummern verschieben sich nicht.
+- Bei EIN ruft `tabellenSchreiben` die neue Tür auf. Bei `kv:'server'` fällt `kvKopie` weg; die Schreibabsicht wird gemerkt, damit das Echo nicht als fremde Änderung zählt.
+- Bei PGRST202 gilt der heutige Weg.
+
+**KASTEN-01 bleibt erhalten.** Die Kopie ist die Woche des Servers selbst. Die Lese-Garde ist unverändert, und eine ärmere Kopie geht nie in die Tabellen zurück (Bank).
+
+**Schalter:** `read_from["schreib_zeile.plan_week"] = "ein"`, nur wirksam bei `read_from.planung = tables`. Rollback: den Wert entfernen.
+
+**Runbook:**
+1. Vorschau: `select count(*) from app_state where key like 'plan:week:%'`.
+2. Sicherung: Export der `plan:week:%`-Zeilen.
+3. Schalter an.
+4. Prüfung: 24 h lang `ausstand_*` für `plan:week:*` = 0; Abgleichzähler `planung.nachgezogen` unverändert.
+5. Rollback: Schalter aus. Kein Rückfüllen nötig, die Kopie ist bei jeder Geste vollständig.
+
+**Bank** `src/__tests__/umzug/d9-plan-week-pglite.test.js` (7/7 grün):
+- EIN, zwei Planer an zwei Kästen gleichzeitig: 0 Kollisionen, 0 Verlust, 0 Browser-Schreibungen von `plan:week`, Kopie = Tabellen. Auch die nächste Geste geht durch.
+- Derselbe Kasten: genau ein `kasten_geaendert [0]`. Der Sieger steht in Tabellen und Kopie.
+- AUS: heutiger Weg.
+- KASTEN-01 bleibt.
+- Fehlt die Tür: heutiger Weg.
+
+**Offen und Befund:**
+- Die Ablage beim Seitentod (`vormerkenWeek`, planung.js:1134) und Backup-Restore schreiben weiter die ganze Woche. Das ist das Sicherheitsnetz von heute: Beim nächsten Start übernimmt die Lese-Abgleichung sie in die Tabellen.
+- **Befund, unabhängig von D9.** Die erste gleichzeitige Bearbeitung einer frisch angelegten, noch nie über den Bildschirm normalisierten Woche ergibt `kasten_geaendert` auch für unberührte Kästen. Ursache: `plan_kasten_hash` der neu gepackten Kästen ≠ gespeicherter `inhalt_hash`, der erste Schreiber schreibt alle Kästen neu. Gemessen mit AUS und EIN gleich. Die Bank normalisiert die Woche deshalb einmal vor dem Szenario.

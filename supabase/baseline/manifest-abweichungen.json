@@ -2829,6 +2829,10 @@
       "funktion:d9_index_setzen(p_key text, p_ops jsonb)",
       "koerper:d9_index_paritaet(p_key text, p_anwenden boolean)",
       "koerper:d9_index_setzen(p_key text, p_ops jsonb)"
+    ],
+    "20261031540300": [
+      "funktion:plan_woche_schreiben_zeile(p_tag text, p_woche jsonb, p_gelesen jsonb)",
+      "koerper:plan_woche_schreiben_zeile(p_tag text, p_woche jsonb, p_gelesen jsonb)"
     ]
   }
 }
