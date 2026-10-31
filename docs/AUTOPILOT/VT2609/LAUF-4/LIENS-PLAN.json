@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-31T06:17:12.224Z",
+ "erzeugtAm": "2026-10-31T06:30:45.317Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7459
+   "gestes": 7466
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 3195,
+  "liens": 3199,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7459,
-  "gestesPorteurs": 5539,
-  "liensOuverts": 3195,
+  "gestes": 7466,
+  "gestesPorteurs": 5546,
+  "liensOuverts": 3199,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 538,
+  "portesEcriture": 539,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13557,
+  "lectures": 13559,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -16575,18 +16575,6 @@
      ]
     },
     {
-     "id": "2026-11-27|verwaltung|recht-entzogen|abwesenheitTor.erfassen#kontrolle",
-     "tor": "abwesenheitTor.erfassen",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:abwesenheitTor.erfassen>kv:state:antraege",
-      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
-      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
-      "lien:abwesenheitTor.erfassen>tabelle:event_log",
-      "lien:abwesenheitTor.erfassen>tabelle:papierkorb"
-     ]
-    },
-    {
      "id": "2026-11-27|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
      "tor": "verwaltungRepository.urlaubJahrUebernehmen",
      "akteur": "verwaltung",
@@ -16609,6 +16597,19 @@
       "lien:verwaltungRepository.urlaubSpeichern>tabelle:event_log",
       "lien:verwaltungRepository.urlaubSpeichern>tabelle:papierkorb"
      ]
+    },
+    {
+     "id": "2026-11-27|verwaltung|rueckweg|abwesenheitTor.erfassen#kontrolle",
+     "tor": "abwesenheitTor.entscheiden",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
+      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
+     ],
+     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
     },
     {
      "id": "2026-11-27|verwaltung|rueckweg|funktionenRepository.funktionenBestaetigen#kontrolle",
@@ -42294,11 +42295,44 @@
      ]
     },
     {
+     "id": "2026-11-30|mitarbeiter|ohne-grund|abwesenheitTor.zurueckziehen#kontrolle",
+     "tor": "abwesenheitTor.zurueckziehen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:event_log",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
      "tor": "notificationsRepository.ablehnungGrundKorrigieren",
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:notificationsRepository.ablehnungGrundKorrigieren>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-30|mitarbeiter|ohne-s3|abwesenheitTor.zurueckziehen#kontrolle",
+     "tor": "abwesenheitTor.zurueckziehen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:event_log",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-30|mitarbeiter|passage|abwesenheitTor.zurueckziehen#kontrolle",
+     "tor": "abwesenheitTor.zurueckziehen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:event_log",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:papierkorb"
      ]
     },
     {
@@ -42910,6 +42944,17 @@
       "lien:verlaufRepository.richtigstellen>tabelle:event_log",
       "lien:verlaufRepository.richtigstellen>tabelle:notifications",
       "lien:verlaufRepository.richtigstellen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-30|statistiker|falscher-akteur|abwesenheitTor.zurueckziehen#kontrolle",
+     "tor": "abwesenheitTor.zurueckziehen",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:event_log",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:papierkorb"
      ]
     },
     {
@@ -43943,6 +43988,29 @@
       "lien:unterkunftZahlungRepository.loeschen>lokal:verlauf:offen",
       "lien:unterkunftZahlungRepository.loeschen>tabelle:event_log",
       "lien:unterkunftZahlungRepository.loeschen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitTor.erfassen#kontrolle",
+     "tor": "abwesenheitTor.erfassen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitTor.erfassen>kv:state:antraege",
+      "lien:abwesenheitTor.erfassen>kv:state:eventlog",
+      "lien:abwesenheitTor.erfassen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.erfassen>tabelle:event_log",
+      "lien:abwesenheitTor.erfassen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-30|verwaltung|recht-entzogen|abwesenheitTor.zurueckziehen#kontrolle",
+     "tor": "abwesenheitTor.zurueckziehen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:event_log",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:papierkorb"
      ]
     },
     {
@@ -46631,6 +46699,10 @@
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
     "abwesenheitTor.erfassen>tabelle:event_log",
     "abwesenheitTor.erfassen>tabelle:papierkorb",
+    "abwesenheitTor.zurueckziehen>kv:state:eventlog",
+    "abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
+    "abwesenheitTor.zurueckziehen>tabelle:event_log",
+    "abwesenheitTor.zurueckziehen>tabelle:papierkorb",
     "anschlaegeRepository.erstellen>kv:state:anschlaege",
     "anschlaegeRepository.erstellen>kv:state:anschlag_lesungen",
     "anschlaegeRepository.erstellen>kv:state:eventlog",
@@ -63910,6 +63982,17 @@
      ]
     },
     {
+     "id": "2026-12-04|mitarbeiter|ohne-m2|abwesenheitTor.zurueckziehen#kontrolle",
+     "tor": "abwesenheitTor.zurueckziehen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:abwesenheitTor.zurueckziehen>kv:state:eventlog",
+      "lien:abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:event_log",
+      "lien:abwesenheitTor.zurueckziehen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-04|mitarbeiter|ohne-m2|anschlaegeRepository.alsGelesen#kontrolle",
      "tor": "anschlaegeRepository.alsGelesen",
      "akteur": "mitarbeiter",
@@ -66471,6 +66554,10 @@
     "abwesenheitTor.erfassen>lokal:verlauf:offen",
     "abwesenheitTor.erfassen>tabelle:event_log",
     "abwesenheitTor.erfassen>tabelle:papierkorb",
+    "abwesenheitTor.zurueckziehen>kv:state:eventlog",
+    "abwesenheitTor.zurueckziehen>lokal:verlauf:offen",
+    "abwesenheitTor.zurueckziehen>tabelle:event_log",
+    "abwesenheitTor.zurueckziehen>tabelle:papierkorb",
     "aktenRepository.konsolidieren>kv:state:akten",
     "aktenRepository.konsolidieren>kv:state:dokumentationen",
     "aktenRepository.konsolidieren>kv:state:eventlog",
@@ -91326,6 +91413,8 @@
     "abschlussRepository.schliessen>tabelle:papierkorb",
     "abwesenheitTor.erfassen>tabelle:event_log",
     "abwesenheitTor.erfassen>tabelle:papierkorb",
+    "abwesenheitTor.zurueckziehen>tabelle:event_log",
+    "abwesenheitTor.zurueckziehen>tabelle:papierkorb",
     "aktenRepository.konsolidieren>tabelle:event_log",
     "aktenRepository.konsolidieren>tabelle:papierkorb",
     "aktenRepository.punktGeprueft>tabelle:event_log",
