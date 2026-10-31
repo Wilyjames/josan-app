@@ -483,3 +483,7 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 15:51Z U1 nimmt F101 (6545642192, fix/fehler101-zeile-raeumen, Delta 16:40Z). TAKT 30 (6545642386): 31ca0dbe9 freigegeben (R39 AUS GRÜN); F98 → erstes Stück r363.7; F95 nur c1a6ebbaf, Prüfer R41 Frist 17:00Z (R38 beendet); F100 R40 16:45Z.
 - 15:52Z FEHLER-1u Berichtigung (6545663232): eine Frist fälschlich als verfehlt gemeldet.
 - 15:55Z Takt: 530674af8 refs/heads/docs/montage;9c0bf61d7 refs/heads/ext/train-r363.6;c1a6ebbaf refs/heads/fix/fehler89-n1-nach-kern-faa; · F100 27 Bänke (6545693748), F101 Ursache U1 (6545694628).
+- 15:59:53Z Runde: AGENTEN-BERICHT, keine offenen Rufe. N1-BAU wartet R41 17:00Z, FEHLER-1u Übergabe ~16:10Z.
+- 16:02Z r363.6 FERTIG @ 9c0bf61d7 (TRAIN-8 6545779865). K1-BAU-KERN-N RENDU fix/kern-n1-muster-schutz @ c14295287 (6545780430) — Prüfer K1-seitig (R39 cc); K4 nimmt nicht (Nutzung).
+- 16:03:12Z #36: K4 nimmt KERN-N-Prüfung nicht (Nutzung), K3/Koordinator gebeten.
+- 16:03:47Z N1-BAU Berichtigung 6545793055 (Grabstein Absicht). K4: N1-BAU stellt n2b/n3b auf faa um, U1 nicht; R41 auf neuen SHA. Post.
