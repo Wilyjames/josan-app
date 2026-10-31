@@ -3189,6 +3189,7 @@
    "modul": "stammdaten",
    "tor": "stammdaten.neuerMitarbeiterMitSpur",
    "torOrt": "src/legacy/App.jsx:2441",
+   "torDatei": "src/modules/verwaltung/mitarbeiterAnlegen.js",
    "eingabe": {
     "maId": "m16",
     "name": "Nadia Schäfer",
