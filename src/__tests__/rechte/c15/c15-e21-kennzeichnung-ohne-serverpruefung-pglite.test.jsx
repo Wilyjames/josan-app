@@ -13,6 +13,14 @@
 //    PGlite über ALLE Migrationen, dazu die Rechte-Abfragen der Edge
 //    Functions)? Genau diese Menge muss SERVER_GEPRUEFT sein — sonst lügt die
 //    Kennzeichnung, in die eine oder die andere Richtung.
+//    SCHALTER (R3637A, Entscheid Koordinator): ein Recht, dessen Prüfung
+//    hinter `c15_tuer_zu('<tür>')` steht, zählt nur, wenn diese Tür in der
+//    Saat/Fixture scharf ist (Saat: alle AUS). „Hinter" heißt: die Funktion
+//    beginnt mit `if not c15_tuer_zu('<tür>') then return …; end if;`, oder
+//    sie ist kein Einstieg (kein EXECUTE für anon/authenticated, kein Trigger,
+//    keine Policy) und wird nur aus solchen Funktionen gerufen. Gemessen in
+//    PGlite (prosrc, has_function_privilege, pg_trigger), nicht abgeschrieben.
+//    SCHARF_IN_FIXTURE legt Türen für diese Fixture scharf (Standard: keine).
 //  ② der Editor zeigt das Zeichen bei jedem anderen Sonderrecht, und nur dort ;
 //  ③ nichts anderes ändert sich: dieselben Haken, dieselbe Zahl.
 // ============================================================================
@@ -30,12 +38,59 @@ import RechteMatrix from "../../../modules/rechte/RechteMatrix.jsx";
 
 const FUNCS = path.join(process.cwd(), "supabase", "functions");
 let gemessen;
+let hinterSchalter; // Recht → Türen, deren Schalter AUS ist und hinter denen es allein steht
+let tafel;          // Türen der Schaltertafel → scharf (gelesen über c15_tuer_zu)
+
+// Türen, die diese Fixture scharf stellt — Standard keine, wie die Saat.
+const SCHARF_IN_FIXTURE = Object.freeze([]);
+
+// Erste Anweisung `if not [public.]c15_tuer_zu('<tür>') then return …; end if;`
+const TUER_ZUERST = /^\s*(?:declare\b[\s\S]*?)?\bbegin\s+if\s+not\s+(?:public\.)?c15_tuer_zu\(\s*'([a-z0-9_]+)'\s*\)\s+then\s+return\b[^;]*;(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;
 
 beforeAll(async () => {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
+  for (const t of SCHARF_IN_FIXTURE) {
+    await db.query(`insert into public.app_state_c15_schalter (tuer, scharf) values ($1, true)
+        on conflict (tuer) do update set scharf = true`, [t]);
+  }
+  tafel = new Map();
+  for (const { tuer } of (await db.query(`select tuer from public.app_state_c15_schalter order by tuer`)).rows) {
+    tafel.set(tuer, (await db.query(`select public.c15_tuer_zu($1) z`, [tuer])).rows[0].z === true);
+  }
+  // Jede Funktion in public: Körper, Einstieg (EXECUTE für anon/authenticated,
+  // Trigger, Policy) und ob ihre erste Anweisung eine C15-Tür ist.
+  const pols = (await db.query(`select coalesce(qual, '') || ' ' || coalesce(with_check, '') t from pg_policies`)).rows
+    .map((r) => r.t).join("\n");
+  const ruf = (name) => new RegExp(`(^|[^a-z0-9_])${name}\\s*\\(`, "i");
+  const funcs = (await db.query(`select p.oid::int oid, p.proname, p.prosrc,
+        (has_function_privilege('anon', p.oid, 'execute') or has_function_privilege('authenticated', p.oid, 'execute')) offen,
+        exists (select 1 from pg_trigger t where t.tgfoid = p.oid) trig
+      from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`)).rows
+    .map((f) => ({ ...f, tuer: (f.prosrc.match(TUER_ZUERST) || [])[1] || null, einstieg: f.offen || f.trig || ruf(f.proname).test(pols) }));
+  // wirkt(f) : greift die Prüfung in f heute ? { an, tueren } — an = sie greift,
+  // tueren = die AUS-Türen, hinter denen sie allein steht.
+  const memo = new Map();
+  const wirkt = (f, unterwegs = new Set()) => {
+    if (memo.has(f.oid)) return memo.get(f.oid);
+    let r;
+    if (f.tuer) r = { an: tafel.get(f.tuer) === true, tueren: [f.tuer] };
+    else if (f.einstieg) r = { an: true, tueren: [] };
+    else {
+      const rufer = funcs.filter((g) => g.oid !== f.oid && !unterwegs.has(g.oid) && ruf(f.proname).test(g.prosrc));
+      if (!rufer.length) r = { an: true, tueren: [] };   // kein Rufer gefunden : vorsichtig als Prüfung zählen
+      else {
+        const u = new Set([...unterwegs, f.oid]);
+        const rs = rufer.map((g) => wirkt(g, u));
+        r = rs.some((x) => x.an) ? { an: true, tueren: [] } : { an: false, tueren: [...new Set(rs.flatMap((x) => x.tueren))].sort() };
+      }
+    }
+    if (!unterwegs.size) memo.set(f.oid, r);
+    return r;
+  };
+  hinterSchalter = new Map();
   const tabs = (await db.query(`select table_name from information_schema.tables where table_schema = 'public'
       and table_name in ('app_state_lesematrix', 'app_state_schreibmatrix', 'app_state_eigen_spec', 'app_state_teilrecht')`)).rows
     .map((r) => r.table_name);
@@ -44,14 +99,15 @@ beforeAll(async () => {
   gemessen = new Set();
   for (const { recht } of SONDERRECHTE) {
     const lit = "'" + recht + "'";
-    const fn = (await db.query(`select count(*)::int n from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-        where n.nspname = 'public' and position($1 in p.prosrc) > 0`, [lit])).rows[0].n;
+    const treffer = funcs.filter((f) => f.prosrc.includes(lit)).map((f) => wirkt(f));
+    const fn = treffer.filter((x) => x.an).length;
     const pol = (await db.query(`select count(*)::int n from pg_policies
         where position($1 in coalesce(qual, '') || ' ' || coalesce(with_check, '')) > 0`, [lit])).rows[0].n;
     let mt = 0;
     for (const t of tabs) mt += (await db.query(`select count(*)::int n from public.${t} x where position($1 in x::text) > 0`, [recht])).rows[0].n;
     const ed = new RegExp(`(rechtFuer|p_recht:)\\s*\\(?\\s*"${recht.replace(/\./g, "\\.")}"`).test(edge);
     if (fn + pol + mt > 0 || ed) gemessen.add(recht);
+    else if (treffer.length) hinterSchalter.set(recht, [...new Set(treffer.flatMap((x) => x.tueren))].sort());
   }
   await db.close();
 }, 900_000);
@@ -60,6 +116,17 @@ afterAll(() => {});
 describe("C15 · E21 · ① die Liste ist gemessen", () => {
   it("SERVER_GEPRUEFT ist genau die Menge der Sonderrechte, die der Server nennt", () => {
     expect([...SERVER_GEPRUEFT].sort()).toEqual([...gemessen].sort());
+  });
+  it("ein Recht hinter einer Tür zählt nur, wenn ihr Schalter in der Fixture scharf ist", () => {
+    for (const t of SCHARF_IN_FIXTURE) expect(tafel.get(t), "Schalter " + t).toBe(true);
+    for (const [recht, tueren] of hinterSchalter) {
+      expect(tueren.length, recht).toBeGreaterThan(0);
+      for (const t of tueren) {
+        expect(tafel.has(t), recht + " → Tür " + t + " fehlt in der Schaltertafel").toBe(true);
+        expect(tafel.get(t), recht + " → Tür " + t).toBe(false);
+      }
+      expect(SERVER_GEPRUEFT.includes(recht), recht + " steht hinter " + tueren.join("/") + " (AUS)").toBe(false);
+    }
   });
   it("jedes Recht aus SERVER_GEPRUEFT ist ein Sonderrecht des Katalogs", () => {
     const s = new Set(SONDERRECHTE.map((x) => x.recht));
