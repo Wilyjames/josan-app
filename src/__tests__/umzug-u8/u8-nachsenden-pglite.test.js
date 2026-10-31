@@ -30,6 +30,18 @@
 //  anderen Knoten kommen unverändert aus der Lesung. Mit Literal-Konstanten
 //  ginge keine Geste über die Tür (R38s Messung, #43 6545128442 (4)).
 //
+//  NACHGEWIESEN auf dem KERN-Baum (`1a65520a9` + `ae7d02977`, Merge rc 0) :
+//    · diese Bank : **rc 0** — 20 grün + 2 expected fail (die zwei Stolperdrähte) ;
+//    · dieselbe Datei mit `it` statt `it.fails` : **rc 1**, und zwar genau an
+//      « die Zeile des entfernten Eintrags ist weg » bzw. « die Entfernung ist
+//      angekommen » — die Zeilen davor sind grün, es ist kein Aufbaufehler ;
+//    · Mutation M-N1 (`nachsenden:` aus `u8Anmelden` entfernt) : **rc 1**,
+//      20 Klauseln rot, 18× « Nachsenden : 0 Blob (N1) ». Danach `git checkout --`,
+//      md5 von `u8Domaenen.js` wieder `2e67edf9637319b407cdb8d32e7edc4a`.
+//  Die Fassung OHNE KERN v2d steht auf `fix/fehler89-n1-nachsenden-bank`
+//  @ `1a65520a9` (GRÜN K1-PRÜFER-R38, #43 6545128442) ; dort sind die beiden
+//  Stolperdrähte aus demselben Grund rot, nur eine Stufe früher.
+//
 //  Bühne : _zwei-geraete.js (PGlite, ALLE Migrationen, supabase.js +
 //  storage.js echt). Das Netz fällt NUR auf der Tür aus (die RPC antwortet
 //  « Failed to fetch », ohne Code — `netzFehler()` in lib/schreibZeile.js) ;
