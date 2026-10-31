@@ -55,7 +55,7 @@ export const MA_START_CSS = `
  font-weight:var(--fw-stark);letter-spacing:.14em;text-transform:uppercase;color:var(--nacht-gold);line-height:var(--lh-eng)}
 .maapp .next-card.far .next-kick{color:var(--nacht-dunst)}
 .maapp .next-card.today .next-kick::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:var(--r-voll);
- background:var(--nacht-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--nacht-gold) 28%,transparent),0 0 10px 1px var(--nacht-gold);
+ background:var(--nacht-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--nacht-gold) 22%,transparent),0 0 6px var(--nacht-gold);
  animation:ma-glimmen 2.4s ease-in-out infinite}
 .maapp .next-count{font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--nacht-dunst);
  font-variant-numeric:tabular-nums;padding:2px var(--sp-3);border-radius:var(--r-voll);white-space:nowrap;flex:0 0 auto;
@@ -180,7 +180,7 @@ export const MA_START_CSS = `
 
 /* ⑤ Bewegung : gestaffeltes Einblenden, weiches Aufleuchten, ruhiger Puls, Druck */
 @keyframes ma-auf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes ma-glimmen{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.8;transform:scale(1.3)}}
+@keyframes ma-glimmen{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(1.2)}}
 @keyframes ma-puls{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
 @keyframes ma-leuchten{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 @keyframes ma-heben{0%,100%{transform:none}25%{transform:scale(1.012)}}
