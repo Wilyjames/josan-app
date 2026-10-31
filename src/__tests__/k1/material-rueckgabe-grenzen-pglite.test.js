@@ -14,6 +14,9 @@
 //  ⓓ M3 : p_audit « gefälscht » (wer, maId, ts) → die Zeile trägt die Server-Werte.
 //  ⓔ L1/A3 : leere maId + eigener Name → die eigene maId ; fremde maId + eigener Name → 42501.
 //  ⓕ Lager-Sitzung (Recht schreiben.material) : wer = eigener Name, maId der Rückgabe.
+//  Push 1b (Deploy zu d591f00b2) : ⓖ createdAt vom Server ; ⓗ ohne auffindbaren
+//  Namen « MA <id> », nie der Name vom Gerät ; ⓘ p_audit : nur die id (wenn neu),
+//  kein fremder Schlüssel, eine bestehende Journal-Zeile wird nie überschrieben.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
@@ -29,6 +32,7 @@ const { G } = globalThis.__k1MatGrenzRest || (globalThis.__k1MatGrenzRest = awai
 
 const BERTA_U = "00000000-0000-4000-8000-00004b1e0101";
 const MONA_U = "00000000-0000-4000-8000-00004b1e0102";
+const CLEO_U = "00000000-0000-4000-8000-00004b1e0103";   // 1b : MA-Konto, dessen Name nirgends steht
 const KEY = "state:material";
 const BS = "Musterstadt";
 const admin = async (text, p) => {
@@ -83,6 +87,8 @@ beforeAll(async () => {
   await admin("insert into auth.users (id, email) values ($1, 'berta@grenz.test'), ($2, 'mona@grenz.test')", [BERTA_U, MONA_U]);
   await admin("insert into public.profiles (id, email, role, drole, mitarbeiter_id) values ($1, 'berta@grenz.test', 'mitarbeiter', 'mitarbeiter', 'ma-berta')", [BERTA_U]);
   await admin("insert into public.profiles (id, email, role, drole, name) values ($1, 'mona@grenz.test', 'material', 'material', 'Mona Lager')", [MONA_U]);
+  await admin("insert into auth.users (id, email) values ($1, 'cleo@grenz.test')", [CLEO_U]);
+  await admin("insert into public.profiles (id, email, role, drole, mitarbeiter_id) values ($1, 'cleo@grenz.test', 'mitarbeiter', 'mitarbeiter', 'ma-cleo')", [CLEO_U]);
   await admin("insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 1) on conflict (key) do update set value = excluded.value",
     [JSON.stringify({ mitarbeiter: [{ id: "ma-berta", name: "Berta Muster", email: "berta@grenz.test" }, { id: "ma-dora", name: "Dora Muster", email: "" }] })]);
   await admin("insert into public.app_state (key, value, version) values ($1, $2, 7) on conflict (key) do update set value = excluded.value, version = 7", [KEY, JSON.stringify(START())]);
@@ -155,5 +161,37 @@ describe("K1-BAU-MAT3 · die enge Rückgabe-Tür nimmt vom MA-Gerät nur, was ih
     expect({ maId: x.abgelegt.maId, maName: x.abgelegt.maName }).toEqual({ maId: "ma-dora", maName: "Dora Muster" });
     expect({ wer: x.audit[0].wer, maId: x.audit[0].maId }).toEqual({ wer: "Mona Lager", maId: "ma-dora" });
     expect(x.audit[0].ts).not.toBe("2000-01-01T00:00:00.000Z");
+  }, 120000);
+
+  it("ⓖ 1b : createdAt setzt der Server — ein Gerät legt seine Rückgabe nicht in einen anderen Monat", async () => {
+    const vorher = Date.now();
+    const r = rueck({ createdAt: "2020-01-15T10:00:00.000Z" });
+    const x = await einreichen(BERTA_U, r);
+    expect(x.error, JSON.stringify(x.error)).toBeNull();
+    expect(x.abgelegt.createdAt).not.toBe("2020-01-15T10:00:00.000Z");
+    expect(Date.parse(x.abgelegt.createdAt), x.abgelegt.createdAt).toBeGreaterThanOrEqual(vorher - 120000);
+  }, 120000);
+
+  it("ⓗ 1b : kein eigener Name auffindbar → « MA <id> », nie der Name vom Gerät (Rückgabe und Journal)", async () => {
+    const r = rueck({ maId: "ma-cleo", maName: "Dora Muster", artikelId: "art-fern" });
+    const x = await einreichen(CLEO_U, r, { wer: "Dora Muster" });
+    expect(x.error, JSON.stringify(x.error)).toBeNull();
+    expect({ maId: x.abgelegt.maId, maName: x.abgelegt.maName, wer: x.audit[0].wer }).toEqual({ maId: "ma-cleo", maName: "MA ma-cleo", wer: "MA ma-cleo" });
+  }, 120000);
+
+  it("ⓘ 1b : p_audit — nur erlaubte Schlüssel, eine bestehende Journal-id wird nie überschrieben", async () => {
+    const r1 = rueck();
+    const x1 = await einreichen(BERTA_U, r1, { id: "a-1", boese: "x", status: "akzeptiert", pruefer: "Berta Muster", nachher: { status: "akzeptiert" } });
+    expect(x1.error, JSON.stringify(x1.error)).toBeNull();
+    const z = x1.audit[0];
+    expect(z.id, "die vorhandene id a-1 wird nicht wiederverwendet").not.toBe("a-1");
+    expect(Object.keys(z)).not.toEqual(expect.arrayContaining(["boese"]));
+    expect({ status: z.status, pruefer: z.pruefer, nachher: z.nachher }).toEqual({ status: undefined, pruefer: undefined, nachher: { status: "Rückgabe in Prüfung" } });
+    const s = JSON.parse((await stand()).value);
+    const a1 = s.audit.filter((a) => a.id === "a-1");
+    expect(a1, "die alte Zeile a-1 bleibt genau einmal und unverändert").toEqual([START().audit[0]]);
+    const r2 = rueck();
+    const x2 = await einreichen(BERTA_U, r2, { id: "a-frisch-1" });
+    expect(x2.audit[0].id, "eine neue id vom Gerät bleibt").toBe("a-frisch-1");
   }, 120000);
 });
