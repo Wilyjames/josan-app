@@ -109,7 +109,7 @@ describe("③ keine leere Adresszeile ; Karte bleibt", () => {
 describe("④ « Plan bestätigt » ohne Überlappung ; der J-Knopf deckt nichts", () => {
   const mobil = css.slice(css.indexOf("@media (max-width:620px){\n /* 1 · L ECHELLE DU TELEPHONE"));
   it("die Leiste trägt im Status « bestätigt » (und bei reinen Hinweisen) die Klasse cbar-status ; nur der Knopf klebt (Render, r363.7.2 Auflage 6)", async () => {
-    const { cbarKlasse } = await import("../modules/ma/maPlanSchirm.jsx");
+    const { cbarKlasse } = await import("../modules/ma/maPlanLogik.js");
     const leiste = (p) => renderToStaticMarkup(createElement("div", { className: cbarKlasse(p) }));
     const week = { monday: new Date(2026, 9, 26) };
     const offen = { faellige: [{ id: 1 }], alleGruen: false };
@@ -164,7 +164,7 @@ describe("⑥ Auflage 1 : Josan kompakt — auch « nicht gelesen » EINE Zeile 
 describe("⑦ Auflage 3 : der J-Knopf verdeckt beim Scrollen nichts", () => {
   it("JosanKnopf trägt die Scroll-Wache, das CSS blendet ihn in der MA-App am Telefon beim Scrollen aus", async () => {
     const mod = await import("../modules/smart/components/JosanKnopf.jsx");
-    expect(typeof mod.useRollt).toBe("function");
+    expect(lies("modules/smart/components/JosanKnopf.jsx")).toMatch(/addEventListener\("scroll"/);
     const html = renderToStaticMarkup(createElement(mod.default, { zahl: { gelesen: true, zahl: 2 }, onOeffnen: () => {} }));
     expect(html).toMatch(/class="jd-knopf no-print"/); // in Ruhe sichtbar, ohne jd-knopf-rollt
     expect(lies("modules/smart/components/JosanKnopf.jsx")).toContain('(rollt ? " jd-knopf-rollt" : "")');

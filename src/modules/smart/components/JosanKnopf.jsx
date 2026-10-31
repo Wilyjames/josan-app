@@ -26,7 +26,7 @@ import { JosanMarke } from "./JosanBand.jsx";
 // zur Seite (Klasse jd-knopf-rollt ; das CSS blendet ihn nur in der MA-App am
 // Telefon aus), damit er den rechten Rand der Kacheln nicht verdeckt ; ~0,9 s
 // nach dem letzten Scrollen ist er wieder da. Nichts entfernt.
-export function useRollt(ms = 900) {
+function useRollt(ms = 900) {
   const [rollt, setRollt] = useState(false);
   useEffect(() => {
     if (typeof window === "undefined") return undefined;

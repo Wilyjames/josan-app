@@ -13,6 +13,7 @@
 import { tt } from "../../i18n.js";
 import { dateLabel, revDate } from "../../lib/dates.js";
 import { treffpunktTeile, treffpunktLinkLabel, treffpunktRoute } from "../../lib/treffpunkt.js";
+import { ohneEmoji } from "./maPlanLogik.js";
 
 /** Der Treffpunkt der Schichtkarte : Ort nur wenn vorhanden, ein Knopf. */
 export function MaTreffpunkt({ tp }) {
@@ -63,8 +64,6 @@ export function MaLnZeile({ lnFehlt = [], belege = [], onLn = null, onBeleg = nu
 //  Emoji wird nicht mehr gezeigt). « Freie Tage » als dezente Zeile.
 // ============================================================
 
-/** Führendes Emoji (und Leerraum) eines Wortlauts weglassen ; der Text bleibt. */
-export const ohneEmoji = (s) => String(s == null ? "" : s).replace(/^[\p{Extended_Pictographic}️‍\s]+/u, "");
 
 const PFADE = {
   uhr: <><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3" /></>,
@@ -104,10 +103,4 @@ export function MaFreieTage({ tage = [] }) {
       {tage.map((x) => <span key={x.key} className="fs-day">{x.label}</span>)}
     </div>
   );
-}
-
-/** Die Leiste unter dem Plan klebt NUR, wenn « Wochenplan bestätigen » zu zeigen ist ; sonst steht sie im Fluss. */
-export function cbarKlasse({ week, best, eins = [] }) {
-  const knopf = !!(best && best.faellige && best.faellige.length && !best.alleGruen && eins.some((e) => (e.wirk && e.wirk.zaehlt) || e.unbestaetigt));
-  return "cbar" + (week && !knopf ? " cbar-status" : "");
 }
