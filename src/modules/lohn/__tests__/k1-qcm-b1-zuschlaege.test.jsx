@@ -134,7 +134,11 @@ describe("B1.7 · die drei Profile und jeder, der heute die Paie schreibt", () =
     expect(darfZuschlaegeBearbeiten("qm")).toBe(false);
     expect(darfZuschlaegeBearbeiten("verwaltung")).toBe(false);
   });
-  /* OFFEN beim Inhaber (Widerspruch B1.7/R1, Leitstand-3 6537628637) — vorläufig R1; bei Antwort „B1.7 geht vor" diese Klausel umkehren und darfZuschlaegeBearbeiten um eine zweite Tür ergänzen. */
+  /* OFFEN beim Inhaber (Widerspruch B1.7/R1, Leitstand-3 6537628637) — vorläufig R1; bei Antwort „B1.7 geht vor" diese Klausel umkehren und darfZuschlaegeBearbeiten um eine zweite Tür ergänzen.
+     Auflage 69/A1 (K3-PRÜFER-XY, #36 6538065375 §2) : Mit der Umkehrung hat diese Klausel die einzige Wache von B1.7s zweiter Hälfte
+     (`String(drole)` in zuschlagSaetze.js:54) verloren; sie ist in diesem Regime nicht wieder herstellbar (ohne Tabelle sind
+     master/chefin/lohn schon in der Basisliste). Bei der Antwort „B1.7 geht vor" gehört hierher auch eine Klausel,
+     die eine Rolle MIT Satzrechten durch die zweite Tür lässt. */
   it("bekommt QM das Schreiben der Paie, darf QM die Zuschläge dennoch NICHT ändern (R1 ⚠ retrait)", () => {
     setSchreibRechteAktuell({ lohn: ["chefin", "lohn", "qm"] });
     // Die Tür, auf die B1.7 sich beruft, ist OFFEN : QM schreibt den Bereich « lohn ».
