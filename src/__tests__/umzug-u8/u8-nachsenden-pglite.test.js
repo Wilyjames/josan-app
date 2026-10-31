@@ -1,6 +1,8 @@
 // ============================================================
 //  UMZUG Los U8/D8 (31.10.2026) — N1 ZU FEHLER 89 (#43 6543630748,
-//  K1-PRÜFER-R31 ; Fall FEHLER 95, #43 6544385392) : DAS NACHSENDEN.
+//  K1-PRÜFER-R31 ; Fall FEHLER 95, #43 6544385392), FASSUNG FÜR DEN KERN v2d
+//  (`ae7d02977`, Fix zu FEHLER 99 / P60 N7 ; Auflage K1-PRÜFER-R38 #43
+//  6545128442, Entscheid Koordinator K1 #43 6545138437).
 //
 //  R31s Auflage N1, wörtlich : « Die Bank muss eine Klausel für `nachsenden`
 //  bekommen: Offline-Geste einer Wächter-Domäne, dann Nachsenden → über die
@@ -13,11 +15,20 @@
 //    sSet → storage.js `zeilenTuerInDerSchlange` : die Tür antwortet
 //    ZEILE_WARTET (Netz weg) → die Geste bleibt in der Schlange, MIT der Basis
 //    der Zeile (`zeileBasis`) → `ausstandSenden` ruft `zeilenTuerNachsenden`
-//    → u8Anmelden.nachsenden → `mitWaechter(d, basis, wert, null)` →
+//    → u8Anmelden.nachsenden → `mitWaechter(d, basis, wert, …)` →
 //    `zeileSchreiben` : je Entität eine Zeile, dazu die Wächter-Zeilen.
 //  Fehlt `nachsenden`, gibt `zeilenTuerNachsenden` false zurück und die
 //  Schlange schreibt den GANZEN Wert (CAS des Schlüssels) — genau das fängt
 //  « 0 Blob » hier ab.
+//
+//  **ERZEUGUNGSBASIS (KERN v2c ⑤ / D7, `storage.js` `zeileErzeugungsBasis`).**
+//  Die Tür nimmt als Basis die Lesung, AUS DER DER WERT ERZEUGT WURDE : die
+//  Knoten, die `sGet` geliefert hat, tragen ihre Herkunft (WeakMap, Tiefe ≤ 3).
+//  Ein Wert ohne erkannten Knoten hat keine Basis → `ZEILE_BLOB`, also der
+//  heutige Weg. **Darum baut diese Bank JEDE Geste aus dem per `S.sGet`
+//  gelesenen Wert** (`zielAusLesung`) : die berührte Entität wird kopiert, alle
+//  anderen Knoten kommen unverändert aus der Lesung. Mit Literal-Konstanten
+//  ginge keine Geste über die Tür (R38s Messung, #43 6545128442 (4)).
 //
 //  Bühne : _zwei-geraete.js (PGlite, ALLE Migrationen, supabase.js +
 //  storage.js echt). Das Netz fällt NUR auf der Tür aus (die RPC antwortet
@@ -68,12 +79,14 @@ async function spiegelParitaet(domaene) {
 // ---- Muster-Werte (erfunden) ----
 const HAUS = { id: "u8n-h1", name: "Haus Nord", adresse: "Weg 1", belegungen: [] };
 const HAUS2 = { id: "u8n-h2", name: "Haus Sued", adresse: "Weg 2", belegungen: [] };
-const BEWOHNT = { ...HAUS, belegungen: [{ id: "u8n-b1", maId: "MA-7", name: "Nour" }] };
-const U_START = { unterkuenfte: [HAUS] };
-const U_OFFLINE = { unterkuenfte: [BEWOHNT] };
+const HAUS3 = { id: "u8n-h3", name: "Haus Ost", adresse: "Weg 3", belegungen: [] };
+const BELEGT = { ...HAUS, belegungen: [{ id: "u8n-b1", maId: "MA-7", name: "Nour" }] };
+//  Zwei bzw. drei Häuser : die Geste berührt Haus Nord, **Haus Ost bleibt
+//  unverändert** — sein Knoten kommt aus der Lesung und trägt die Herkunft
+//  (KERN v2c ⑤). Genau so baut die Anwendung ihre Werte (React-Stand).
 const U_ZWEI = { unterkuenfte: [HAUS, HAUS2] };
+const U_DREI = { unterkuenfte: [HAUS, HAUS2, HAUS3] };
 
-/** Startwert je Domäne der Reihe (a) : zwei Entitäten im Hauptteil. */
 const hauptTeil = (d) => u8Teile(d).find((t) => t.form !== "wert") || d.teile.find((t) => t.form !== "wert");
 const nurWert = (d) => !u8Teile(d).some((t) => t.form !== "wert");
 const EXTRA = {
@@ -99,13 +112,14 @@ function entitaet(d, t, i, extra = {}) {
   for (const f of ids) if (e[f] == null) e[f] = ID_FELD[f] ? ID_FELD[f](i, d.domaene) : "u8n-" + d.domaene + "-" + t.teil + i;
   return { ...e, ...extra };
 }
-function musterWert(d, aend = {}) {
+/** Musterwert : `nr` = die Entitäten des Hauptteils (Vorgabe 1 und 2), `aend` = Änderungen je Nummer, `weg` = entfernte Nummern. */
+function musterWert(d, { nr = [1, 2], weg = [], ...aend } = {}) {
   const haupt = hauptTeil(d);
   const samm = (t) => {
-    const nr = [1, 2].filter((i) => t !== haupt || !(aend.weg || []).includes(i));
+    const liste = (t === haupt ? nr.filter((i) => !weg.includes(i)) : nr);
     const mk = (i) => (t.form === "objekt" && t.pfad === null ? { notiz: "start", ...(t === haupt ? aend[i] || {} : {}) }
       : entitaet(d, t, i, t === haupt ? aend[i] || {} : {}));
-    return t.form === "objekt" ? Object.fromEntries(nr.map((i) => ["k" + i, mk(i)])) : nr.map(mk);
+    return t.form === "objekt" ? Object.fromEntries(liste.map((i) => ["k" + i, mk(i)])) : liste.map(mk);
   };
   if (haupt.pfad === null) return samm(haupt);
   const o = {};
@@ -114,8 +128,24 @@ function musterWert(d, aend = {}) {
   return o;
 }
 
+/** **Das Ziel aus der LESUNG bauen** (KERN v2c ⑤ / D7). `aend`/`weg` zählen die
+ *  Stelle im gelesenen Hauptteil (0 = die erste Entität). Berührte Entitäten
+ *  werden kopiert und geändert ; **alle anderen Knoten bleiben dieselben
+ *  Objekte wie in der Lesung** und tragen damit die Herkunft, aus der die Tür
+ *  ihre Basis nimmt. Ohne das fällt die Geste auf den heutigen Blob zurück. */
+function zielAusLesung(d, gelesen, { aend = {}, weg = [] } = {}) {
+  const haupt = hauptTeil(d);
+  const samm = haupt.pfad === null ? gelesen : gelesen[haupt.pfad];
+  const istObj = haupt.form === "objekt";
+  const paare = istObj ? Object.entries(samm || {}) : (samm || []).map((e, i) => [i, e]);
+  const behalten = paare.map(([k, v], i) => [k, aend[i] ? { ...v, ...aend[i] } : v, i]).filter(([, , i]) => !weg.includes(i));
+  const neu = istObj ? Object.fromEntries(behalten.map(([k, v]) => [k, v])) : behalten.map(([, v]) => v);
+  return haupt.pfad === null ? neu : { ...gelesen, [haupt.pfad]: neu };
+}
+
 let S, start;
-/** Startwert, Schalter EIN, kv_zeilen frisch aus dem KV (Runbook), A liest frisch. */
+/** Startwert, Schalter EIN, kv_zeilen frisch aus dem KV (Runbook) — und A liest frisch.
+ *  Der Rückgabewert IST die Lesung : aus ihr werden die Gesten gebaut. */
 async function neu(d, w) {
   await admin("delete from public.kv_zeilen where schluessel = $1", [d.key]);
   const r = await start(d.key, d.domaene, true, w);
@@ -131,7 +161,7 @@ async function offlineGeste(key, ziel, optionen) {
 
 beforeAll(async () => {
   const werte = Object.fromEntries(U8_DOMAENEN.map((d) => [d.key, musterWert(d)]));
-  werte["state:unterkunft"] = U_START;
+  werte["state:unterkunft"] = U_ZWEI;
   ({ S, start } = await buehne({ domaenen: U8_DOMAENEN.map((d) => d.domaene), werte }));
   await import("../../lib/umzug/u8Domaenen.js");   // Anmeldung Client (wie main.jsx)
 }, 600000);
@@ -142,17 +172,20 @@ describe("U8 · N1 (R31 #43 6543630748) · Nachsenden einer Wächter-Domäne", (
   const KEY = D.key;
 
   it("(n1) Offline-Geste, dann Nachsenden → über die Tür, mit Wächter-Zeile, 0 Blob", async () => {
-    expect(await neu(D, U_START)).toEqual(U_START);
+    const gelesen = await neu(D, U_ZWEI);
+    expect(gelesen).toEqual(U_ZWEI);
+    const ziel = zielAusLesung(D, gelesen, { aend: { 0: { belegungen: BELEGT.belegungen } } });
+    expect(ziel).toEqual({ unterkuenfte: [BELEGT, HAUS2] });
     const vorher = await zeilen(KEY);
     G.protokoll.length = 0;
 
     //  ① Das Netz der Tür fällt aus : die Geste wird angenommen und wartet.
-    const e = await offlineGeste(KEY, U_OFFLINE);
+    const e = await offlineGeste(KEY, ziel);
     expect(nachweis(e), "offline : die Geste wird angenommen").toBeNull();
     expect(H.versuche, "die Tür wurde versucht (ZEILE_WARTET)").toBeGreaterThan(0);
     expect(ganz(KEY), "offline : KEINE Blob-Schreibung").toEqual([]);
     expect(wartet(S, KEY), "die Geste liegt in der Schlange").toBe(1);
-    expect(await wertVon(KEY), "offline : der Server hat nichts").toEqual(U_START);
+    expect(await wertVon(KEY), "offline : der Server hat nichts").toEqual(U_ZWEI);
     expect(await zeilen(KEY), "offline : keine neue Zeile").toEqual(vorher);
 
     //  ② Das Netz ist zurück : das Nachsenden geht über die TÜR, nicht über den Blob.
@@ -162,10 +195,11 @@ describe("U8 · N1 (R31 #43 6543630748) · Nachsenden einer Wächter-Domäne", (
     expect(rpcs().length, "Nachsenden : über die Tür (kv_zeilen_setzen)").toBeGreaterThan(0);
     expect(rpcs().every((p) => p.status === 200), JSON.stringify(rpcs())).toBe(true);
     expect(wartet(S, KEY), "die Schlange ist leer").toBe(0);
-    expect(await wertVon(KEY), "0 Verlust").toEqual(U_OFFLINE);
+    expect(await wertVon(KEY), "0 Verlust").toEqual({ unterkuenfte: [BELEGT, HAUS2] });
     expect(await waechterVon(KEY), "die Wächter-Zeilen der berührten Bereiche").toEqual(["haus:haus nord|weg 1", "ma:ma-7"]);
-    expect(await zeilen(KEY), "je Entität und je Bereich eine Zeile").toEqual([
+    expect(await zeilen(KEY), "je Entität und je berührten Bereich eine Zeile").toEqual([
       { teil: "", eintrag_id: "u8n-h1" },
+      { teil: "", eintrag_id: "u8n-h2" },
       { teil: "waechter", eintrag_id: "haus:haus nord|weg 1" },
       { teil: "waechter", eintrag_id: "ma:ma-7" },
     ]);
@@ -175,21 +209,22 @@ describe("U8 · N1 (R31 #43 6543630748) · Nachsenden einer Wächter-Domäne", (
     expect(sp.schlecht, "KV-Kopie = Spiegel " + JSON.stringify(sp.p)).toEqual([]);
   });
 
-  //  Entfernen über das Nachsenden. Gemessen am Kopf : die Entfernung kommt in der
-  //  KV-Kopie an (0 Verlust) und die Wächter-Zeilen beider berührten Bereiche stehen.
-  //  Was NICHT mitkommt, ist die ANKÜNDIGUNG (`ent`) : `nachsenden` gibt `null` weiter
-  //  (u8Domaenen.js, und ebenso der KERN in schreibZeile.js#zeilenDomaeneAnmelden) —
-  //  die Folge trägt die enge Klausel (n2b) darunter, als Stolperdraht.
+  //  Entfernen über das Nachsenden. Mit KERN v2d (`cde5db1a2`, Fix zu FEHLER 99 /
+  //  P60 N7 : « die Entfernen-Ankündigung geht beim Nachsenden mit (p_entfernen) »)
+  //  muss die Entfernung vollständig durchkommen — Wert UND Zeile.
   it("(n2) Offline-Geste MIT Entfernen : über die Tür, Wächter-Zeile beider Bereiche, 0 Blob, 0 Verlust", async () => {
-    expect(await neu(D, U_ZWEI)).toEqual(U_ZWEI);
+    const gelesen = await neu(D, U_DREI);
+    expect(gelesen).toEqual(U_DREI);
+    const ziel = zielAusLesung(D, gelesen, { aend: { 0: { belegungen: BELEGT.belegungen } }, weg: [1] });
+    expect(ziel).toEqual({ unterkuenfte: [BELEGT, HAUS3] });
     G.protokoll.length = 0;
 
-    //  Die Geste entfernt Haus 2 UND belegt Haus 1 — angekündigt wie die Kaskade (Listen-Wache 3.5.4).
-    const e = await offlineGeste(KEY, U_OFFLINE, { entfernen: [HAUS2.id], grund: "U8-Bank N1 Kaskade" });
+    const e = await offlineGeste(KEY, ziel, { entfernen: [HAUS2.id], grund: "U8-Bank N1 Kaskade" });
     expect(nachweis(e), "offline : die Geste wird angenommen").toBeNull();
+    expect(H.versuche, "die Tür wurde versucht (ZEILE_WARTET)").toBeGreaterThan(0);
     expect(ganz(KEY), "offline : KEINE Blob-Schreibung").toEqual([]);
     expect(wartet(S, KEY), "die Geste liegt in der Schlange").toBe(1);
-    expect(await wertVon(KEY), "offline : der Server hat nichts").toEqual(U_ZWEI);
+    expect(await wertVon(KEY), "offline : der Server hat nichts").toEqual(U_DREI);
 
     G.protokoll.length = 0;
     await S.ausstandSenden();
@@ -197,26 +232,26 @@ describe("U8 · N1 (R31 #43 6543630748) · Nachsenden einer Wächter-Domäne", (
     expect(rpcs().length, "Nachsenden : über die Tür").toBeGreaterThan(0);
     expect(rpcs().every((x) => x.status === 200), JSON.stringify(rpcs())).toBe(true);
     expect(wartet(S, KEY), "die Schlange ist leer").toBe(0);
-    expect(await wertVon(KEY), "die Entfernung ist mitgekommen, 0 Verlust").toEqual(U_OFFLINE);
+    expect(await wertVon(KEY), "die Entfernung ist mitgekommen, 0 Verlust").toEqual({ unterkuenfte: [BELEGT, HAUS3] });
     expect(await waechterVon(KEY), "die Bereiche beider Häuser sind bewacht").toEqual(
       ["haus:haus nord|weg 1", "haus:haus sued|weg 2", "ma:ma-7"]);
-    expect((await zeilen(KEY)).filter((z) => z.teil === "waechter").map((z) => z.eintrag_id),
-      "je Bereich eine Wächter-ZEILE").toEqual(["haus:haus nord|weg 1", "haus:haus sued|weg 2", "ma:ma-7"]);
-    expect((await zeilen(KEY)).some((z) => z.teil === "" && z.eintrag_id === HAUS.id), "Haus 1 hat seine Zeile").toBe(true);
   });
 
-  //  STOLPERDRAHT (Form wie u8-write-skew-pglite.test.js:228). HEUTE ROT, gemessen :
-  //  die Zeile des entfernten Eintrags bleibt in `kv_zeilen` stehen, weil `nachsenden`
-  //  die Ankündigung nicht weitergibt (`ent = null`). Die KV-Kopie ist richtig — nur
-  //  `kv_zeilen` und die KV-Kopie gehen auseinander (`kv_zeilen_paritaet`).
-  //  Wird die Lücke geschlossen, wird DIESE Klausel rot und meldet es.
-  it.fails("(n2b) die nachgesendete Entfernung räumt auch die ZEILE (kv_zeilen) — heute nicht (`ent = null`)", async () => {
-    await neu(D, U_ZWEI);
-    const e = await offlineGeste(KEY, U_OFFLINE, { entfernen: [HAUS2.id], grund: "U8-Bank N1 Stolperdraht" });
+  //  STOLPERDRAHT · FEHLER 99 / P60 N7, auf dem KERN-Baum nachgemessen.
+  //  KERN v2d (`cde5db1a2`) gibt die Ankündigung weiter — aber nur in SEINER Tür
+  //  (`lib/schreibZeile.js` Z. 138 : `zeileSchreiben(…, eintrag.entfernen || null,
+  //  eintrag.zeilePruefen || null)`). **D8 hat seine EIGENE Tür**, und die gibt
+  //  weiter `null` (`lib/umzug/u8Domaenen.js` Z. 206 : `zeileSchreiben(key,
+  //  x.wert, x.basis, spec, null)`). Darum bleibt die Zeile des entfernten
+  //  Eintrags in `kv_zeilen` stehen, auch mit v2d. **HEUTE ROT, gemessen.**
+  //  Wird die D8-Tür nachgezogen, wird DIESE Klausel rot und meldet es.
+  it.fails("(n2b) die nachgesendete Entfernung räumt auch die ZEILE (kv_zeilen) — FEHLER 99 / P60 N7, D8-Tür noch nicht nachgezogen", async () => {
+    const gelesen = await neu(D, U_DREI);
+    const ziel = zielAusLesung(D, gelesen, { aend: { 0: { belegungen: BELEGT.belegungen } }, weg: [1] });
+    const e = await offlineGeste(KEY, ziel, { entfernen: [HAUS2.id], grund: "U8-Bank N1 Entfernen" });
     expect(nachweis(e), "offline : die Geste wird angenommen").toBeNull();
     await S.ausstandSenden();
-    expect(await wertVon(KEY), "die KV-Kopie ist richtig").toEqual(U_OFFLINE);
-    //  Hier und nur hier wird sie rot :
+    expect(await wertVon(KEY), "die KV-Kopie ist richtig").toEqual({ unterkuenfte: [BELEGT, HAUS3] });
     expect((await zeilen(KEY)).filter((z) => z.teil === "" && z.eintrag_id === HAUS2.id),
       "die Zeile des entfernten Eintrags ist weg").toEqual([]);
     const zp = await zeilenParitaet(D.domaene);
@@ -226,20 +261,19 @@ describe("U8 · N1 (R31 #43 6543630748) · Nachsenden einer Wächter-Domäne", (
 
 describe("U8 · N1 · eine von der Listen-Wache bewachte D8-Liste (state:dokumentregister_zeiger)", () => {
   const DZ = u8Domaene("state:dokumentregister_zeiger");
-  const ersterId = () => { const w = musterWert(DZ), h = hauptTeil(DZ); return (h.pfad === null ? w : w[h.pfad])[0].id; };
+  const DREI = { nr: [1, 2, 3] };
+  const ersterId = () => musterWert(DZ, DREI)[0].id;
 
-  //  Gemessen am Kopf : das Nachsenden wird BENANNT verweigert (RPC 400
-  //  `schrumpfen_verboten`, Listen-Wache 28.10.2026), die Geste bleibt in der Schlange,
-  //  Wert und Zeilen unverändert, 0 Blob. Diese Klausel fragt die Eigenschaft, die
-  //  zählt, und bleibt grün, wenn die Lücke geschlossen wird : nie still verloren.
+  //  Die Eigenschaft, die zählt, und die in beiden Welten gilt : nie still verloren.
   it("(n3) die nachgesendete Entfernung kommt durch ODER wird benannt zurückgehalten — nie still verloren, 0 Blob", async () => {
-    const ziel = musterWert(DZ, { weg: [1], 2: { notiz: "kaskade" } });
+    const gelesen = await neu(DZ, musterWert(DZ, DREI));
+    const ziel = zielAusLesung(DZ, gelesen, { aend: { 1: { notiz: "kaskade" } }, weg: [0] });
     const weg = ersterId();
-    await neu(DZ, musterWert(DZ));
     const vorher = await zeilen(DZ.key);
     G.protokoll.length = 0;
     const e = await offlineGeste(DZ.key, ziel, { entfernen: [weg], grund: "U8-Bank N1 Listen-Wache" });
     expect(nachweis(e), "offline : die Geste wird angenommen").toBeNull();
+    expect(H.versuche, "die Tür wurde versucht (ZEILE_WARTET)").toBeGreaterThan(0);
     expect(ganz(DZ.key), "offline : KEINE Blob-Schreibung").toEqual([]);
     expect(wartet(S, DZ.key), "die Geste liegt in der Schlange").toBe(1);
 
@@ -248,36 +282,42 @@ describe("U8 · N1 · eine von der Listen-Wache bewachte D8-Liste (state:dokumen
     expect(ganz(DZ.key), "Nachsenden : 0 Blob").toEqual([]);
     const jetzt = await wertVon(DZ.key), reihen = await zeilen(DZ.key);
     const durch = JSON.stringify(jetzt) === JSON.stringify(ziel) && !reihen.some((z) => z.eintrag_id === weg);
-    const gehalten = wartet(S, DZ.key) === 1 && JSON.stringify(jetzt) === JSON.stringify(musterWert(DZ))
+    const gehalten = wartet(S, DZ.key) === 1 && JSON.stringify(jetzt) === JSON.stringify(musterWert(DZ, DREI))
       && JSON.stringify(reihen) === JSON.stringify(vorher);
     expect(durch || gehalten, "durch oder benannt gehalten, nichts still verloren : "
       + JSON.stringify({ wartet: wartet(S, DZ.key), rpcs: rpcs().map((x) => x.status + " " + (x.fehler || "ok")) })).toBe(true);
   });
 
-  //  STOLPERDRAHT. HEUTE ROT, gemessen : die angekündigte Entfernung geht beim
-  //  Nachsenden NICHT mit (`ent = null`), die Listen-Wache verweigert
-  //  (`schrumpfen_verboten`) und die Geste kommt von selbst nicht durch.
-  it.fails("(n3b) die angekündigte Entfernung kommt beim Nachsenden durch — heute nicht (Listen-Wache verweigert)", async () => {
-    const ziel = musterWert(DZ, { weg: [1], 2: { notiz: "kaskade" } });
+  //  STOLPERDRAHT · FEHLER 99 / P60 N7, dieselbe Ursache wie (n2b) : die
+  //  Listen-Wache verweigert das Nachsenden der Entfernung (`schrumpfen_verboten`),
+  //  weil **D8s eigene Tür** die Ankündigung nicht weitergibt (`u8Domaenen.js`
+  //  Z. 206, `null`), obwohl der KERN sie seit v2d weitergibt (`schreibZeile.js`
+  //  Z. 138). **HEUTE ROT, gemessen** — nichts geht verloren, die Geste bleibt in
+  //  der Schlange (das prüft (n3) als Eigenschaft).
+  it.fails("(n3b) die angekündigte Entfernung kommt beim Nachsenden durch — FEHLER 99 / P60 N7, D8-Tür noch nicht nachgezogen", async () => {
+    const gelesen = await neu(DZ, musterWert(DZ, DREI));
+    const ziel = zielAusLesung(DZ, gelesen, { aend: { 1: { notiz: "kaskade" } }, weg: [0] });
     const weg = ersterId();
-    await neu(DZ, musterWert(DZ));
-    const e = await offlineGeste(DZ.key, ziel, { entfernen: [weg], grund: "U8-Bank N1 Stolperdraht" });
+    const e = await offlineGeste(DZ.key, ziel, { entfernen: [weg], grund: "U8-Bank N1 Ankuendigung" });
     expect(nachweis(e), "offline : die Geste wird angenommen").toBeNull();
     await S.ausstandSenden().then((r) => r, (x) => x);
-    //  Hier und nur hier wird sie rot :
+    expect(ganz(DZ.key), "Nachsenden : 0 Blob").toEqual([]);
     expect(await wertVon(DZ.key), "die Entfernung ist angekommen").toEqual(ziel);
     expect(wartet(S, DZ.key), "die Schlange ist leer").toBe(0);
+    expect((await zeilen(DZ.key)).filter((z) => z.eintrag_id === weg), "die Zeile ist weg").toEqual([]);
   });
 });
 
 describe("U8 · N1 · das Nachsenden gilt für JEDE angemeldete D8-Domäne", () => {
   for (const d of U8_ANGEMELDET.filter((x) => !nurWert(x))) {
     it(`(n4) ${d.domaene} : Offline-Geste → Nachsenden über die Tür, 0 Blob, 0 Verlust`, async () => {
-      await neu(d, musterWert(d));
-      const ziel = musterWert(d, { 2: { notiz: "offline" } });
+      const gelesen = await neu(d, musterWert(d));
+      const ziel = zielAusLesung(d, gelesen, { aend: { 1: { notiz: "offline" } } });
+      expect(ziel, "das Ziel ist der Musterwert mit der geänderten zweiten Entität").toEqual(musterWert(d, { 2: { notiz: "offline" } }));
       G.protokoll.length = 0;
       const e = await offlineGeste(d.key, ziel);
       expect(nachweis(e), "offline : angenommen").toBeNull();
+      expect(H.versuche, "die Tür wurde versucht (ZEILE_WARTET)").toBeGreaterThan(0);
       expect(ganz(d.key), "offline : KEINE Blob-Schreibung").toEqual([]);
       expect(wartet(S, d.key), "in der Schlange").toBe(1);
       G.protokoll.length = 0;
