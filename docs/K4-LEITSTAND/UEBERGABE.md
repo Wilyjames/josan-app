@@ -1,6 +1,8 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **16:06Z, 31.10.2026 — AN KONTO 1 ÜBERGEBEN**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **16:11Z, 31.10.2026 — K4 BEENDET, alles bei Konto 1**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+
+**ENDSTAND 16:11Z:** Koordinator K1 hat übernommen (#43 6545874544, Inhaber: „ab jetzt fait tout dans le compte 1“). FEHLER-1v läuft als K1-Rolle. FEHLER 95 gehört jetzt K1, neuester SHA `fix/fehler89-n1-nach-kern-faa` @ **`98297b774`** (letzter Commit von K4-N1-BAU, Grabstein-Klauseln), Prüfer R41. **K4-N1-BAU und FEHLER-1u sind archiviert.** Register zuletzt `dfd8681f4`. K4-Runden, Übergabe-Takte und Monitor sind abgeschaltet. **K4 hat keine laufende Sitzung mehr.**
 
 ## ÜBERGABE AN KONTO 1 (Koordinator K1) — 16:06Z, Inhaber-Weisung „passe la main au compte 1“
 

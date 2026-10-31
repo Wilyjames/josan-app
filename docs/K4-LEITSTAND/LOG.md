@@ -489,3 +489,4 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 16:03:47Z N1-BAU Berichtigung 6545793055 (Grabstein Absicht). K4: N1-BAU stellt n2b/n3b auf faa um, U1 nicht; R41 auf neuen SHA. Post.
 - 16:03Z FEHLER-1u 6545790156: F100 ist kein reiner D8-Befund — auch U6-Bank d6-z… betroffen (Umfang breiter, R40/R42/Koordinator).
 - 16:06Z INHABER: an Konto 1 übergeben. N1-BAU + FEHLER-1u: letzter Push, Post an K1, Stopp.
+- 16:11Z ENDE K4: K1 übernimmt (6545874544). N1-BAU (letzter SHA 98297b774) + FEHLER-1u archiviert. Trigger + Monitor aus.
