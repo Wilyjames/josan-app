@@ -5,8 +5,8 @@
  "zaehler": {
   "tor": 45,
   "admin_fest": 14,
-  "empfaenger": 59,
-  "kein_recht": 19,
+  "empfaenger": 61,
+  "kein_recht": 20,
   "standardliste": 29,
   "zuordnung": 19
  },
@@ -2164,6 +2164,35 @@
    "einordnung": "standardliste",
    "recht": "bestehend: funktionen.write",
    "notiz": "Rückfall von rechtOderStandard(\"funktionen.write\") — im Train r356 hinzugekommen, nachgetragen 29.10 (PRÜFER-7 6494796021)"
+  },
+  {
+   "sig": "src/modules/antraege/logic.js#konstante#ANTRAG_SICHT_FEST = [\"verwaltung\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/antraege/logic.js:364",
+   "rollen": [
+    "verwaltung"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: sonder.antraege_alle_sehen",
+   "notiz": "antragGlockenEmpfaenger : die Glocke jeder Demande auch an verwaltung (n°96, R3 nicht entzogen) — nur Adressierung, die Sicht entscheidet SICHTBAR_ALLE"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#verwendung#KOORD_UEBER.includes(r)#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/logic.js:2204",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "bestehend: sonder.koordination_ueber",
+   "notiz": "zielAnAlleEmpfaenger : ein Ziel « an alle » erreicht die Leitung nicht (Hotfix 3) — nur Adressierung"
+  },
+  {
+   "sig": "src/modules/koordination/logic.js#verwendung#KOORD_ROLLEN.includes(r)#1",
+   "art": "verwendung",
+   "ort": "src/modules/koordination/logic.js:2217",
+   "rollen": [],
+   "einordnung": "kein_recht",
+   "recht": "—",
+   "notiz": "Werteliste der Abteilungen (Empfänger wählbar), kein Zugang"
   }
  ],
  "nachtraege": [
@@ -2172,6 +2201,12 @@
    "basis": "ext/train-r356 @ 77cb471a7",
    "stellen": 1,
    "grund": "PRÜFER-7 6494796021 Befund 1"
+  },
+  {
+   "am": "2026-10-31",
+   "basis": "ext/train-r363.4s @ deea68a79",
+   "stellen": 3,
+   "grund": "K3-TRAIN-2 6536781030, ENTSCHIEDEN Leitstand-3 6536798706 (Adressierung → Bestand, nichts gelockert)"
   }
  ]
 }
