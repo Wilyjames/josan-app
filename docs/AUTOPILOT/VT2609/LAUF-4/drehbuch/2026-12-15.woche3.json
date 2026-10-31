@@ -4709,7 +4709,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Aufgabe der Einsatzleitung zur Ankunft M16 (vom Teamleiter am 10.12)",
+    "aufgabe": "Nadia Schäfer einarbeiten: Unterweisung am 14.12 lesen, erste Schicht auf VT2609-B08 am 04.01.2027",
     "status": "erledigt",
     "rolle": "einsatzleiter",
     "nachweis": "Unterweisung am 14.12 gelesen, Aushang am 15.12 bestätigt, erste Schicht auf B08 für den 04.01.2027 vorgesehen"
@@ -4800,6 +4800,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Aufgabe der Einsatzleitung zur Ankunft M16 (vom Teamleiter am 10.12)",
+    "grund": "der Titel, den 2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3 schreibt (die Aufgabe der Einsatzleitung vom 10.12)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -4816,7 +4821,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "aufgabe": "Nadia Schäfer einarbeiten: Unterweisung am 14.12 lesen, erste Schicht auf VT2609-B08 am 04.01.2027",
     "status": "geprueft",
     "rolle": "einsatzleiter",
     "basis": {
@@ -4881,6 +4886,11 @@
     ],
     "ankerQuelle": "src/modules/todo/aufgabe.js:396",
     "schirm": "todosall"
+   },
+   "titelAngeglichen": {
+    "vorher": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "grund": "der Titel, den 2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3 schreibt (die Aufgabe der Einsatzleitung vom 10.12)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
@@ -4979,7 +4989,7 @@
    "tor": "koordinationRepository.todoStatus",
    "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
-    "aufgabe": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "aufgabe": "Nadia Schäfer einarbeiten: Unterweisung am 14.12 lesen, erste Schicht auf VT2609-B08 am 04.01.2027",
     "status": "geprueft",
     "rolle": "teamleiter",
     "wer": "Teamleiter"
@@ -5062,6 +5072,11 @@
      }
     ],
     "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "titelAngeglichen": {
+    "vorher": "Aufgabe der Einsatzleitung zur Ankunft M16",
+    "grund": "der Titel, den 2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3 schreibt (die Aufgabe der Einsatzleitung vom 10.12)",
+    "quelle": "31.10.2026 · K1-M16-BAU (#43 6538676852 ③)"
    }
   },
   {
