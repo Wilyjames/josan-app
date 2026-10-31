@@ -54,6 +54,7 @@
 --   drop function if exists public.dokumente_zeilen_schreiben(text, jsonb, bigint);
 --   drop function if exists public.u2_dokument_geburt_konflikt(jsonb, bigint, text[]);
 --   drop function if exists public.u2_dokument_zeile(text);
+--   drop function if exists public.u2_dokumente_spiegel_bereit();
 --   drop trigger if exists trg_u2_zeile_stand on public.ausgangsdokumente;
 --   drop function if exists public.u2_ausgangsdokumente_zeile_stand();
 --   drop function if exists public.u2_schreib_zeile_an(text);
@@ -111,6 +112,20 @@ as $$
 $$;
 revoke all on function public.u2_dokument_zeile(text) from public, anon;
 grant execute on function public.u2_dokument_zeile(text) to authenticated, service_role;
+
+-- ③b der Spiegel kann die Zeilen tragen (an, ohne Fehler seit quittiert_am) — ext28_dokumente_spiegel_grund
+--    ist authenticated verschlossen ; diese Hülle sagt nur ja/nein, und nur dem, der den Schlüssel ganz liest.
+create or replace function public.u2_dokumente_spiegel_bereit()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select public.app_state_lesbar('state:dokumente') and public.ext28_dokumente_spiegel_grund('state:dokumente') is null
+$$;
+revoke all on function public.u2_dokumente_spiegel_bereit() from public, anon;
+grant execute on function public.u2_dokumente_spiegel_bereit() to authenticated, service_role;
 
 -- ④ eine Geburt, die seit p_version schon jemand anders in derselben Kette / demselben Kasten gemacht hat
 create or replace function public.u2_dokument_geburt_konflikt(p_neu jsonb, p_version bigint, p_ids text[])
@@ -173,7 +188,7 @@ begin
   if not public.app_state_lesbar(p_key) then
     return jsonb_build_object('ok', false, 'grund', 'verweigert');
   end if;
-  if public.ext28_dokumente_spiegel_grund(p_key) is not null then
+  if not public.u2_dokumente_spiegel_bereit() then
     return jsonb_build_object('ok', false, 'grund', 'spiegel');
   end if;
 
