@@ -115,8 +115,11 @@ describe("S01 · le registre des sources par domaine et opération", () => {
     for (const [d, e] of Object.entries(KV_SPIEGEL)) {
       expect(mig(e.migration), `${d} → ${e.migration}`).toMatch(new RegExp(`insert into public\\.kv_spiegel_quellen[^;]*'${d}'`));
     }
+    // r363.7 (K1-BAU-3637-R) : chaque LIGNE d'un insert multi-lignes compte (D9, 20261031540000 : sept
+    // domaines dans un seul `values`) — avant, seule la première ligne de chaque insert était lue.
     const alle = fs.readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql"))
-      .flatMap((f) => [...mig(f).matchAll(/insert into public\.kv_spiegel_quellen[^;]*?values \('([a-z0-9_]+)'/g)].map((m) => m[1]));
+      .flatMap((f) => [...mig(f).matchAll(/insert into public\.kv_spiegel_quellen[^;]*?values([^;]*)/g)]
+        .flatMap((m) => [...("values" + m[1]).matchAll(/(?:values|\),)\s*\(\s*'([a-z0-9_]+)'/g)].map((x) => x[1])));
     expect([...new Set(alle)].sort()).toEqual(Object.keys(KV_SPIEGEL).sort());
     // Étapes 8/10 : un rapprochement à la lecture qui a son miroir serveur le nomme,
     // et ce miroir est au registre ; le rapprochement reste allumé tant que le miroir est coupé (⑤).
