@@ -2304,6 +2304,6 @@ export function zuweisungIstNeuAufDerZelle({ stammdaten = null, zelle = null, zu
 //  laufen die Glocken schon je Zeile über glocke_senden ; das bleibt.
 //  Migration 20261031163340. Ajouté EN FIN DE FICHIER.
 // ============================================================
-import { zeilenDomaeneAnmelden } from "../../lib/schreibZeile.js";
-try { zeilenDomaeneAnmelden({ domaene: "notifv2", re: /^state:notifv2$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
+import { u3ZeilenAnmelden } from "../../lib/umzugU3Zeilen.js";
+try { u3ZeilenAnmelden({ domaene: "notifv2", re: /^state:notifv2$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
 catch (e) { console.warn("[umzug-u3] notifv2 nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg

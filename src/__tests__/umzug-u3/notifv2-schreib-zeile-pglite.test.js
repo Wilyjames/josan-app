@@ -210,6 +210,6 @@ describe("K1-UMZUG-U3 · notifv2 · K : die KV-Kopie am KERN", () => {
     });
     expect(umgehen).toEqual([]);
     expect(fs.readFileSync(path.join(src, "lib", "kvEigen.js"), "utf8")).not.toContain('"state:notifv2"');
-    expect(fs.readFileSync(path.join(src, "modules", "notifications", "repository.js"), "utf8")).toMatch(/zeilenDomaeneAnmelden\(\{ domaene: "notifv2"/);
+    expect(fs.readFileSync(path.join(src, "modules", "notifications", "repository.js"), "utf8")).toMatch(/u3ZeilenAnmelden\(\{ domaene: "notifv2"/);
   });
 });

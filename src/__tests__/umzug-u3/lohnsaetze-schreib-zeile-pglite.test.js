@@ -203,6 +203,6 @@ describe("K1-UMZUG-U3 · lohnsaetze · Zeile statt Blob (KERN)", () => {
     expect(umgehen).toEqual([]);
     expect(fs.readFileSync(path.join(src, "lib", "kvEigen.js"), "utf8")).not.toContain('"state:lohnsaetze"');
     const ls = fs.readFileSync(path.join(src, "lib", "lohnsaetze.js"), "utf8");
-    expect(ls).toMatch(/zeilenDomaeneAnmelden\(\{ domaene: "lohnsaetze"/);
+    expect(ls).toMatch(/u3ZeilenAnmelden\(\{ domaene: "lohnsaetze"/);
   });
 });

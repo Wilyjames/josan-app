@@ -1540,8 +1540,9 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
 //       stehen — nichts wird überschrieben, die Geste scheitert nicht daran.
 //  Ajouté EN FIN DE FICHIER (planung.js est cité par numéro de ligne).
 // ============================================================
-import { zeilenDomaeneAnmelden, zeileSchreibenAn } from "../../lib/schreibZeile.js";
-try { zeilenDomaeneAnmelden({ domaene: "praesenz", re: /^plan:praesenz:.+$/, teile: [{ teil: "", pfad: null, form: "objekt" }] }); }
+import { zeileSchreibenAn } from "../../lib/schreibZeile.js";
+import { u3ZeilenAnmelden } from "../../lib/umzugU3Zeilen.js";
+try { u3ZeilenAnmelden({ domaene: "praesenz", re: /^plan:praesenz:.+$/, teile: [{ teil: "", pfad: null, form: "objekt" }] }); }
 catch (e) { console.warn("[umzug-u3] praesenz nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
 async function praesenzSchreiben(tag, alt, neu, sz) {
   const an = (() => { try { return zeileSchreibenAn("praesenz"); } catch { return false; } })();

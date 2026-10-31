@@ -1156,7 +1156,7 @@ function gleicherWert(a, b) {
 //  Spezifikation = lib/kvEintraege.js SPEC (= Migration 20261031163310).
 //  Ajouté EN FIN DE FICHIER (les liens citent lohnsaetze.js par numéro de ligne).
 // ============================================================
-import { zeilenDomaeneAnmelden } from "./schreibZeile.js";
+import { u3ZeilenAnmelden } from "./umzugU3Zeilen.js";
 import { eintragSpec } from "./kvEintraege.js";
-try { zeilenDomaeneAnmelden({ domaene: "lohnsaetze", re: /^state:lohnsaetze$/, teile: eintragSpec(LOHNSAETZE_KEY).teile }); }
+try { u3ZeilenAnmelden({ domaene: "lohnsaetze", re: /^state:lohnsaetze$/, teile: eintragSpec(LOHNSAETZE_KEY).teile }); }
 catch (e) { console.warn("[umzug-u3] lohnsaetze nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg

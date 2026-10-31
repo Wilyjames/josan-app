@@ -94,6 +94,7 @@ const speicher = {
     return { version: r[0].version };
   },
   subscribe() { return () => {}; },
+  alsTeilGelesen(key) { return !!(H.teil && H.teil.has(key)); },   // Bank : dieser Browser liest den Schlüssel « en part » (MA, Eigen-Weg)
 };
 
 const fakeSupabase = {

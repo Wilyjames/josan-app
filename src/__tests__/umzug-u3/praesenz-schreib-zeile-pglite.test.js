@@ -188,6 +188,6 @@ describe("K1-UMZUG-U3 · praesenz · Zeile statt Blob (KERN)", () => {
     expect(helfer).toBeGreaterThan(0);
     expect(treffer.every((t) => t.startsWith("src/data/repositories/planung.js:") && Number(t.split(":")[1]) > helfer), JSON.stringify(treffer)).toBe(true);
     expect(treffer.length).toBe(3);
-    expect(pl.join("\n")).toMatch(/zeilenDomaeneAnmelden\(\{ domaene: "praesenz"/);
+    expect(pl.join("\n")).toMatch(/u3ZeilenAnmelden\(\{ domaene: "praesenz"/);
   });
 });

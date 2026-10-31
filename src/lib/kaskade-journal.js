@@ -451,6 +451,6 @@ export async function kaskadenWiederaufnahme(art = null, laeufer = null,
 //  überschrieben. Doppelte id in der Liste : heutiger Weg (nicht je Zeile).
 //  Migration 20261031163320. Ajouté EN FIN DE FICHIER.
 // ============================================================
-import { zeilenDomaeneAnmelden } from "./schreibZeile.js";
-try { zeilenDomaeneAnmelden({ domaene: "kaskade_journal", re: /^state:kaskade_journal$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
+import { u3ZeilenAnmelden } from "./umzugU3Zeilen.js";
+try { u3ZeilenAnmelden({ domaene: "kaskade_journal", re: /^state:kaskade_journal$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
 catch (e) { console.warn("[umzug-u3] kaskade_journal nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg

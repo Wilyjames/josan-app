@@ -204,7 +204,7 @@ describe("K1-UMZUG-U3 · kaskade_journal · Zeile statt Blob (KERN)", () => {
     });
     expect(umgehen).toEqual([]);
     expect(fs.readFileSync(path.join(src, "lib", "kvEigen.js"), "utf8")).not.toContain('"state:kaskade_journal"');
-    expect(fs.readFileSync(path.join(src, "lib", "kaskade-journal.js"), "utf8")).toMatch(/zeilenDomaeneAnmelden\(\{ domaene: "kaskade_journal"/);
+    expect(fs.readFileSync(path.join(src, "lib", "kaskade-journal.js"), "utf8")).toMatch(/u3ZeilenAnmelden\(\{ domaene: "kaskade_journal"/);
     const spec = { domaene: "kaskade_journal", teile: [{ teil: "", pfad: null, form: "liste" }] };
     const doppelt = JSON.stringify([{ id: "x", offen: false }, { id: "x", offen: true }]);
     expect(eintragAenderungenNachSpec(spec, doppelt, JSON.stringify([{ id: "x", offen: false }, { id: "x", offen: false }]))).toBeNull();
