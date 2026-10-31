@@ -11,8 +11,10 @@
 //  Nommage : `<domaine>.select|write` (droits serveur historiques),
 //  `schreiben.<bereich>`, `ansicht.<vue>`, `lesen.<…>`, `sonder.<nom>`.
 // ============================================================
-import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
+import { liveRollen, setRechteZeilen, setRechteKatalog, rechteGeladen, rechteAbonnieren, setRechteBedarf, rechteRoh, DROLE_ZU_ROLLE } from "./rechteSpeicher.js";
 import { standardRollen, rechteKatalog } from "./rechteKatalog.js";
+import { gemerkteWelt, WELT_MA } from "./profil-laden.js";
+import { ANMELDE_WELT_KEY, RECHTE_STAND_KEY } from "./geraete-schluessel.js";
 
 export { rechteGeladen, rechteAbonnieren };
 
@@ -48,7 +50,11 @@ export function rechteVorschau(drole, katalog = rechteKatalog()) {
 // ------------------------------------------------------------
 //  Lecture + temps réel. Un échec garde l'état d'avant (jamais « personne »).
 // ------------------------------------------------------------
-export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
+// K4-RECHTE-SCHIRM · 30.10.2026 : deux lectures en vol (un Haken, puis un autre ; ou le Haken et l'écho
+// Realtime) — la plus ANCIENNE ne recouvre jamais une plus récente déjà posée (le Haken « sautait » en arrière).
+let LESUNG_NR = 0, GESETZT_NR = 0;
+export async function rechteLaden(supabase, seite = 1000) {
+  const nr = ++LESUNG_NR;   // 27.10.2026 (R3.2) : par pages — PostgREST coupe à max-rows=1000 (1833 lignes en 3.2 : menus et droits manquants)
   // R3.4 · 28.10.2026 (perf login, Staging 3.4) : les pages partent PAR DEUX, en parallèle — la 2e page
   // (au-delà de 1000 lignes) attendait la 1re, un aller-retour de plus sur le chemin du menu (2676–3022 puis 3028–3513 ms).
   const lies = async (ab) => { const { data, error } = await supabase.from("role_permissions").select("rolle, permission").order("rolle").order("permission").range(ab, ab + seite - 1); if (error) throw error; return data || []; };
@@ -58,12 +64,51 @@ export async function rechteLaden(supabase, seite = 1000) {   // 27.10.2026 (R3.
     if (error) throw error; k.push(...(data || []).map((z) => z && z.recht)); if (!data || data.length < seite) return k; } } catch (e) { console.warn("[rechte] catalogue", e); return null; } })();
   const zeilen = []; for (let ab = 0; ; ab += 2 * seite) { const [a, b] = await Promise.all([lies(ab), lies(ab + seite)]);
     zeilen.push(...a); if (a.length < seite) break; zeilen.push(...b); if (b.length < seite) break; }
-  setRechteKatalog(await katalog);
+  const k = await katalog;
+  if (nr < GESETZT_NR) return rechteGeladen();
+  GESETZT_NR = nr;
+  setRechteKatalog(k);
+  return setRechteZeilen(zeilen);
+}
+
+/** K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M7) : la session ouverte par
+ *  l'onglet « Mitarbeiter » (choix rangé par AuthGate AVANT la porte). La vue
+ *  salarié ne juge aucun menu : elle ne lit la table qu'à la PREMIÈRE question
+ *  d'un droit (`liveRollen`), jamais au login. Sans choix rangé : comme avant. */
+function maWeltSitzung(s) {
+  try { return gemerkteWelt(JSON.parse(localStorage.getItem(ANMELDE_WELT_KEY) || "null"), s && s.user && s.user.email) === WELT_MA; }
+  catch { return false; }
+}
+
+/** K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-K4) : la table lue en dernier,
+ *  gardée dans l'appareil POUR CE COMPTE. Hors ligne, ou quand la lecture
+ *  échoue avant toute table, on pose celle-ci au lieu du standard du code :
+ *  un menu que le propriétaire a retiré ne revient pas avec le réseau qui
+ *  tombe. Jamais à la place d'une lecture réussie ; jamais pour un autre compte. */
+export function rechteStandMerken(konto) {
+  const { zeilen, katalog } = rechteRoh();
+  if (!konto || !Array.isArray(zeilen) || !zeilen.length) return false;
+  const rechte = {};
+  for (const z of zeilen) if (z && z.rolle && typeof z.permission === "string") (rechte[z.rolle] = rechte[z.rolle] || []).push(z.permission);
+  try { localStorage.setItem(RECHTE_STAND_KEY, JSON.stringify({ konto, am: new Date().toISOString(), rechte, katalog: katalog || null })); return true; }
+  catch { return false; }   // stockage plein ou refusé : rien de pire qu'avant
+}
+export function rechteStandNehmen(konto) {
+  if (!konto || rechteGeladen()) return false;
+  let roh;
+  try { roh = JSON.parse(localStorage.getItem(RECHTE_STAND_KEY) || "null"); } catch { return false; }
+  if (!roh || roh.konto !== konto || !roh.rechte || typeof roh.rechte !== "object") return false;
+  const zeilen = [];
+  for (const [rolle, l] of Object.entries(roh.rechte)) if (Array.isArray(l)) for (const permission of l) zeilen.push({ rolle, permission });
+  setRechteKatalog(Array.isArray(roh.katalog) ? roh.katalog : null);
   return setRechteZeilen(zeilen);
 }
 
 let KANAL = null;
-export function starteRechte(supabase) {
+/** `entprellen` (ms) : les événements temps réel d'une même rafale (un
+ *  « Speichern » de 20 droits = 40+ lignes) se lisent en UNE lecture, au plus
+ *  `entprellen` après le premier (Audit 20-M7). */
+export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   if (!supabase || KANAL) return;
   // R3.4 · 28.10.2026 (perf boot) — UNE lecture au démarrage, pas deux.
   // Boot-bank (RTT 250) : `role_permissions` (60 Ko) lu deux fois de suite —
@@ -74,7 +119,8 @@ export function starteRechte(supabase) {
   let imFlug = null, gelesenFuer = null;
   const lesen = (konto) => {
     const p = rechteLaden(supabase)
-      .then(() => { gelesenFuer = konto; }, (e) => { console.warn("[rechte] lecture", e); })
+      .then((ok) => { gelesenFuer = konto; if (ok) rechteStandMerken(konto); else rechteStandNehmen(konto); },
+        (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto); })   // 20-K4 : hors ligne, la table lue en dernier
       .finally(() => { if (imFlug === p) imFlug = null; });
     imFlug = p;
     return p;
@@ -84,14 +130,26 @@ export function starteRechte(supabase) {
     if (konto && gelesenFuer === konto) return Promise.resolve();
     return lesen(konto);
   };
-  const geaendert = () => (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer));
+  // 20-M7 · la vue salarié dort : ni lecture au login, ni relecture temps réel,
+  // tant qu'aucun écran n'a demandé un droit. La première question la réveille.
+  let ruhend = null;   // konto de la session « Mitarbeiter » pas encore lue, sinon null
+  const sitzung = (s) => {
+    const konto = s.user && s.user.id;
+    if (maWeltSitzung(s) && gelesenFuer !== konto) { ruhend = konto; setRechteBedarf(() => { if (ruhend === konto) { ruhend = null; setRechteBedarf(null); neu(konto); } }); return; }
+    ruhend = null; setRechteBedarf(null); neu(konto);
+  };
+  let uhr = null;
+  const geaendert = () => {
+    if (ruhend || uhr) return;
+    uhr = setTimeout(() => { uhr = null; (imFlug || Promise.resolve()).then(() => lesen(gelesenFuer)); }, entprellen);
+  };
   try {
-    supabase.auth.onAuthStateChange((evt, s) => { if (s) neu(s.user && s.user.id); else { gelesenFuer = null; setRechteZeilen([]); } });
+    supabase.auth.onAuthStateChange((evt, s) => { if (s) sitzung(s); else { gelesenFuer = null; ruhend = null; setRechteBedarf(null); setRechteZeilen([]); } });
     KANAL = supabase.channel("rechte_rt")
       .on("postgres_changes", { event: "*", schema: "public", table: "role_permissions" }, geaendert)
       .subscribe();
   } catch (e) { console.warn("[rechte] temps réel", e); }
-  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) neu(r.data.session.user && r.data.session.user.id); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
+  Promise.resolve(supabase.auth.getSession?.()).then((r) => { if (r?.data?.session) sitzung(r.data.session); }).catch(() => {});   // 27.10.2026 : pas de lecture anon avant login (401 role_permissions)
 }
 
 /** Change des droits côté serveur, en une transaction. `aenderungen` =

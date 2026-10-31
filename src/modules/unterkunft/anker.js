@@ -174,13 +174,15 @@ export const UNTERKUNFT_HAEUSER_ANKER = Object.freeze([
   "unterkunft.haeuser.zahlung.speichern",
 ]);
 
-/** Les cinq onglets du module, par où chaque écran s'ouvre. */
+/** Les onglets du module (cinq, plus Woche et Baustellen-Adressen depuis le 30.10), par où chaque écran s'ouvre. */
 export const UNTERKUNFT_SEG_ANKER = Object.freeze([
   "unterkunft.seg-entscheidung", // l'onglet Entscheidung (atterrissage, décision 51)
   "unterkunft.seg-haeuser", // l'onglet Unterkünfte
   "unterkunft.seg-uebersicht", // l'onglet Übersicht
   "unterkunft.seg-vertraege", // l'onglet Verträge & Zahlungen
   "unterkunft.seg-zuordnungen", // l'onglet Baustellen
+  "unterkunft.seg-woche", // K1 30.10 : l'onglet Woche (KW für KW)
+  "unterkunft.seg-adressen", // K1 30.10 : l'onglet Baustellen-Adressen (panneau central)
 ]);
 
 /** LES ANCRES INVITÉES — posées dans mes écrans par un composant d un AUTRE

@@ -170,7 +170,7 @@ describe("r35 · A4 Dispo-Projektion", () => {
       }
     }
     expect(falsch).toEqual([]);
-    for (const r of Object.values(RECHT)) expect(await recht("lohn", r), "lohn : " + r).toBe(false);
+    for (const r of Object.values(RECHT)) expect(await recht("lohn", r), "lohn : " + r).toBe(r === "verwaltung.daten_lesen");   // QCM B7 b (30.10.2026) : le Lohn porte le menu « urlaubverw » → verwaltung.daten_lesen (20261031150000)
   });
 
   it("① ganz lesen nur mit Menü oder benannter Ausnahme (A4, ohne Journal)", async () => {

@@ -25,7 +25,11 @@ import {
 } from "../../lib/roles.js";
 import { rechteKatalog, ANSICHT_BRAUCHT } from "../../lib/rechteKatalog.js";
 import { setRechteZeilen, DROLE_ZU_ROLLE, KOPPLUNG_NIE } from "../../lib/rechteSpeicher.js";
-import { saatBlock, saatAusMigration, SERVER_VORHANDEN, saatFehlt, NACH_W4 } from "../../../scripts/w4/rechte-saat.mjs";
+import { saatBlock, saatAusMigration, SERVER_VORHANDEN, saatFehlt, NACH_W4, STANDARD_NACH_W4 } from "../../../scripts/w4/rechte-saat.mjs";
+// 30.10.2026 · QCM LOS-R1 : les standards gagnés APRÈS la W4 jouée (STANDARD_NACH_W4) — la W4 ne les sème pas, leur migration les porte.
+const W4_STAND = (e) => (STANDARD_NACH_W4[e.recht] ? e.standard.filter((d) => !STANDARD_NACH_W4[e.recht].neu.includes(d)) : e.standard);
+const NACH_W4_ZEILEN = Object.entries(STANDARD_NACH_W4).flatMap(([recht, { neu }]) => neu.flatMap((d) =>
+  [recht, ...(recht.startsWith("ansicht.") ? ANSICHT_BRAUCHT[recht.slice(8)] || [] : [])].map((p) => ({ rolle: DROLE_ZU_ROLLE[d], permission: p }))));   // + ce que le menu lit (couplage, même migration)
 
 const NEU = "20261028030000_w4_rechte_einheit.sql";
 const ENTSCHEID = "20261028030100_w4_rechte_inhaber_entscheide.sql";
@@ -110,11 +114,11 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     const abw = [];
     // Les droits serveur historiques (rechte.write, mitarbeiter.write) ne sont
     // pas ressemés : leur égalité est le test suivant, ligne à ligne.
-    for (const e of rechteKatalog().filter((x) => !SERVER_VORHANDEN.has(x.recht))) {
+    for (const e of rechteKatalog().filter((x) => !SERVER_VORHANDEN.has(x.recht) && !NACH_W4.has(x.recht))) {   // NACH_W4 (30.10.2026, QCM B7 b schreiben.urlaubkonto) : semé APRÈS la W4 par SA migration — sa bank est la sienne (qcm/los-r1b-urlaubkonto-pglite)
       for (const d of ROLLEN) {
         const alt = e.art === "schreiben"
           ? schreibRollen(e.recht.slice(10), OVERRIDE).includes(d)
-          : e.standard.includes(d);
+          : W4_STAND(e).includes(d);
         if (alt !== hatZeile(vorher.nachW4, d, e.recht)) abw.push(`${e.recht} × ${d}: alt=${alt}`);
       }
     }
@@ -197,7 +201,7 @@ describe("W4 — eine Quelle für alle Rechte", () => {
     await spielen(db, MENUE);
   });
   it("② der Bildschirm antwortet mit der geladenen Tabelle (nach allen W4-Migrationen) wie der Code vorher", async () => {
-    const rows = await q("select rolle::text as rolle, permission from public.role_permissions");
+    const rows = [...await q("select rolle::text as rolle, permission from public.role_permissions"), ...NACH_W4_ZEILEN];   // QCM LOS-R1 : + les standards d'après la W4 (leur migration)
     const urteile = () => Object.fromEntries(ALLE_PROFILE.map((d) => [d, JSON.stringify({
       a: ansichtenVon(d), b: bilanzAbschnitte(d), t: themenVon(d), i: istAdmin(d), l: siehtLohnJePerson(d),
       f: fichenServerLesbar(d), r: darfDokumentRegel(d), e: darfMitarbeiterEinladen(d), x: darfBetriebsregeln(d),

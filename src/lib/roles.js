@@ -96,7 +96,7 @@ export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordi
   // chantier (3), les écarts et leurs mesures (4 et 5), la qualité des
   // données (9). Aucun segment ne promet un pouvoir : « il ne donne pas
   // d'ordre il vorschlagen ».
-  qm:"Baustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"};
+  qm:"QM-Übersicht · Baustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"};
 // Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
 export function dpAvatarId(email){return "d:"+emLow(email);}       // clé photo réutilisant le mécanisme foto:
 export function dispoName(email,dispoProfiles,konten){
@@ -276,7 +276,7 @@ export const DISPO_ALLOW={
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
  // 30.09.2026 . Wortlaut 264 : « le Einsaztleiter doit avoir acces a tout ce qui concerne le material » : la vue « material » entre dans son menu, a cote de Material-QR.
- einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom","stamm"],  // §0 bis 23 h 25 (Wilfrid) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ; l'ecriture du registre reste au domaine « verwaltung » [master, chefin, verwaltung]
+ einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom","stamm","todosall"],  // §0 bis 23 h 25 (Wilfrid) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ; l'ecriture du registre reste au domaine « verwaltung » [master, chefin, verwaltung]   // QCM C5 (Inhaber b, 30.10.2026) : « Seulement attribuer des tâches » — Alle Aufgaben + Zuweisen ; die Ziele bleiben zu
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten
@@ -351,7 +351,7 @@ export const DISPO_ALLOW={
  // C'est un droit de VOIR. Le droit d'écrire reste séparé (`rechteDienst`) :
  // seul `durchfuehrung` a été ouvert à l'écriture, parce que Wilfrid l'a
  // nommé — « vue ET bearbeitet ».
- lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","unbest","durchfuehrung","fuel","antr","abwesenheiten","msgs","todos","konto","showroom"],
+ lohn:[...STATS_BASE,"lohnauto","lohnmonat","lohn","loehne","unbest","durchfuehrung","fuel","antr","abwesenheiten","msgs","todos","konto","showroom","urlaubverw"],   // QCM B7 (Inhaber b, 30.10.2026) : « la paie voit les jours des congés »
  material:[...STATS_BASE,"material","matverfolgung","msgs","todos","konto","showroom"],
  lnb:[...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"],
  // n°108 : le Projektmanager — Projekte & Nachträge + le socle commun.
@@ -645,7 +645,7 @@ export const DROLE_START={
   // porte par laquelle il entre. L'Übersicht est donc en TÊTE de son groupe de
   // menu, à un clic, et l'atterrissage revient où la clause le met. Le jour où
   // Wilfrid dira le contraire, cette ligne changera, et pas avant.
-  qm:"postfach"};
+  qm:"qmcockpit"};   // QCM C9 · INHABER-ENTSCHEID 30.10.2026 : « écran QM comme écran métier » — la décision que la ligne ci-dessus attendait ; l atterrissage reste la Lage (startAnsicht), la Lage mène désormais à la QM-Übersicht
 /** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
 export function startAnsicht(drole){
   // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une
@@ -667,8 +667,8 @@ export function startAnsicht(drole){
   // pour cet écran et pour lui seul : la Lage porte le Kompass du profil et
   // mène à son écran de métier en un clic. L'écran de métier, lui, reste
   // déclaré dans DROLE_START et se lit par `metierAnsicht`.
-  if(allow.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
-  return (s&&allow.includes(s))?s:(allow[0]||"cockpit");}
+  const menu=ansichtenVon(drole);   /* K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M1) : l'accueil se choisit dans le menu VIVANT (role_permissions) — un écran retiré n'est plus jamais l'accueil ; sans table, le menu est la liste du code, et rien ne change */if(menu.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
+  return (s&&menu.includes(s))?s:(menu[0]||(allow.length?"konto":"cockpit"));}
 /** L'écran de MÉTIER d'un profil (la table DROLE_START), celui par lequel il
  *  entrait avant la Lage et vers lequel sa Lage mène. */
 export function metierAnsicht(drole){
@@ -1371,7 +1371,7 @@ export const SCHREIB_BEREICHE = {
   // ------------------------------------------------------------
   anschlaege: { label: "Schwarzes Brett (Aushänge)",
     standard: ["master", "chefin", "teamleiter", "einsatzleiter", "material", "unterkunft", "verwaltung", "projektmanager"] },
-  kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] }, lohnkosten_ablage: { label: "Lohnkosten-Ablage (Statistik)", standard: ["master", "chefin", "lohn"] },   // 27.10.2026 R3.3 Inhaber-Entscheid : l agregat state:lohnkosten par son droit nomme (migration 20261029140000)
+  kosten: { label: "Kosten-Zuordnung", standard: ["master", "chefin", "statistiker"] }, erloes_zuordnung: { label: "Erlös-Zuordnung (Rechnung → Schicht)", standard: ["master", "chefin", "statistiker", "lnb"] }, lohnkosten_ablage: { label: "Lohnkosten-Ablage (Statistik)", standard: ["master", "chefin", "lohn"] },   // 27.10.2026 R3.3 Inhaber-Entscheid : l agregat state:lohnkosten par son droit nomme (migration 20261029140000) ; 30.10.2026 QCM A1 (K1-ERLOES) : erloes_zuordnung = state:erloeszuordnung, la Nr. du Rechnungsausgang posee sur la Schicht — NOUVEAU droit, standard Statistiker + LN-Manager (Inhaber), master/chefin comme partout, migration 20261031099910
   entscheidung: { label: "Entscheidungen umsetzen", standard: ["master", "chefin", "teamleiter"] },
   // ------------------------------------------------------------
   //  23.09.2026 · BLOC BE, OBJECTIF 100 % — PROPOSER N EST PAS TRANCHER. LE
@@ -1743,7 +1743,7 @@ export const SCHREIB_BEREICHE = {
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },
   //  vues « dokumente / schulungen / urlaubverw / psakleidung / medizinisch /
   //  bestaetigungen » — le dossier du personnel, d'un seul tenant.
-  verwaltung: { label: "Personalakte & Verwaltung", standard: ["master", "chefin", "verwaltung"] }, stammdaten_import: { label: "Stammdaten-Import (Excel, SharePoint)", standard: ["master", "chefin", "teamleiter"] },   // r35 (28.10.2026, Inhaber) : le Teamleiter garde l import des Stammdaten ; seul qm (lecteur) le perd
+  verwaltung: { label: "Personalakte & Verwaltung", standard: ["master", "chefin", "verwaltung"] }, urlaubkonto: { label: "Urlaubskonten (Anspruch, Übertrag)", standard: ["master", "chefin", "verwaltung", "lohn"] } /* 30.10.2026 QCM B7 b (Inhaber : « la paie voit les jours des congés et peut lire et écrire ») : les deux portes du compte de congés (urlaubSpeichern, urlaubJahrUebernehmen, carte `je` de verwaltung/repository.js) ; standard = `verwaltung` + lohn, personne ne perd rien ; migration 20261031138100 */, stammdaten_import: { label: "Stammdaten-Import (Excel, SharePoint)", standard: ["master", "chefin", "teamleiter"] },   // r35 (28.10.2026, Inhaber) : le Teamleiter garde l import des Stammdaten ; seul qm (lecteur) le perd
   //  la cloche : chaque module en envoie une, donc les quatorze.
   meldungen: { label: "Benachrichtigungen", standard: ALLE_PROFILE },
   //  « gelesen und verstanden » : l'accusé de lecture est l'acte de son

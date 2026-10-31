@@ -386,6 +386,7 @@ const objekt = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : nul
  *  n'est pas une quantite : il est refuse, pas rabote. */
 export function zahlVon(v) {
   if (v === true || v === false) return null;
+  if (typeof v === "number") return Number.isFinite(v) && v >= 0 ? v : null;   // K1-KLEIN 30.10 : un VRAI nombre n'est jamais relu comme texte allemand (5.625 → 5625)
   let s = txt(v);
   if (!s) return null;
   // DEFAUTS S071-3, S071-4 et S075-4 — LE POINT DES MILLIERS.
@@ -440,10 +441,9 @@ export function artikelVon(id) {
  *  (cent barrieres) pour cent metres. Toute la famille metre de la maison
  *  (`einheitFamilie`, materialName.js) se lit donc « m » ; une autre unite
  *  reste telle qu'ecrite. */
-function einheitLesen(e) {
-  const s = txt(e);
-  return s && einheitFamilie(s) === "meter" ? "m" : s;
-}
+function einheitLesen(e) { const s = txt(e); return s && einheitFamilie(s) === "meter" ? "m" : s; }
+/** K4-FA-METER · l'unite du PLAN ne remplace le catalogue que s'il compte en pieces (FA « st » → « Meter ») ou dans sa famille : « 8 h MFW » ne devient jamais « 8 x MFW ». */
+export const planEinheit = (artikel, e) => { const s = txt(e), k = artikelVon(artikel), f = k && einheitFamilie(k.einheit); return !s || !f || f === "stück" || f === einheitFamilie(s) ? s : ""; };
 
 /** La lecture d'une ligne de commande, sans aucun repli. Rend `null` quand il
  *  n'y a rien a lire — `null` et `[]` ne se confondent pas. */
@@ -668,7 +668,7 @@ export function mengeAmTag(bestellt, gemeldet) {
 export function zahlSchreiben(n) {
   const v = zahlVon(n);
   if (v == null) return "";
-  const s = Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100);
+  const s = Number.isInteger(v) ? String(v) : String(Math.round(v * 1000) / 1000);   // K1-KLEIN 30.10 : jusqu'a TROIS decimales (5,625 m³), comme `sollText`
   return s.replace(".", ",");
 }
 

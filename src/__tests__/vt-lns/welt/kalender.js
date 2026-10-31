@@ -228,7 +228,7 @@ export async function kalenderSpielen(bisDatum = "2026-10-31") {
         maId: b.maId, datum: b.datum, von: b.von, bis: b.bis,
         notiz: "Bürotag", akteur: AKTEURE.lohn.name,
       });
-      await bueroRepository.pruefen(eintrag.id, AKTEURE.lohn.name);
+      await bueroRepository.pruefen(eintrag.id, AKTEURE.lohn.name + " · Prüfung");   // QCM B6 : vier Augen — validiert wird von einer zweiten Person
     }
   });
 

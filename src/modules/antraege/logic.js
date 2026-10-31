@@ -16,6 +16,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { ALLE_PROFILE } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -310,8 +311,8 @@ export function statusInfo(status) {
 // pour les Urlaub ou Vorschuss » — le Lohn ne DÉCIDE plus le Vorschuss,
 // il le VOIT (comme la Verwaltung et l'Einsatzplanung).
 // 27.10.2026 — Inhaber (§6.17 ①) : le Vorschuss se décide par la GF et le Lohn
-export function nurUrlaubKrank(drole) { return !!(kannBearbeiten(drole, "urlaub") || kannBearbeiten(drole, "krank")) && !kannBearbeiten(drole, "sonstige"); }   // wer Urlaub/Krank entscheidet, aber keine sonstigen Anträge, sieht nur Urlaub/Krank (Standard: einsatzleiter, lohn) · seuls ; le Teamleiter le voit sans montant. Côté serveur :
-const ENTSCHEID_RECHT = { urlaub: ["sonder.antrag_urlaub", ["chefin", "teamleiter", "master", "lohn"]], krank: ["sonder.antrag_krank", ["einsatzleiter", "chefin", "teamleiter", "master"]], sonstige: ["sonder.antrag_sonstige", ["chefin", "teamleiter", "master"]], gespraech: ["sonder.antrag_sonstige", ["chefin", "teamleiter", "master"]], vorschuss: ["antraege.vorschuss_entscheiden", ["master", "chefin", "lohn"]], tausch: ["sonder.antrag_tausch", ["einsatzleiter", "teamleiter", "chefin", "master"]] };   // antraege.vorschuss_entscheiden (trg_17, 20261027040785). — Typ → Recht, Koordinator #36 6493013719
+export function nurUrlaubKrank(drole) { return !!(kannBearbeiten(drole, "urlaub") || kannBearbeiten(drole, "krank")) && !kannBearbeiten(drole, "sonstige") && !rechtOderStandard("schreiben.verwaltung", drole, ["master", "chefin", "verwaltung"]); }   /* QCM B7 (30.10) : la Verwaltung décide l Urlaub et garde toute sa liste (Personalakte : schreiben.verwaltung) — rien n est retiré */   // wer Urlaub/Krank entscheidet, aber keine sonstigen Anträge, sieht nur Urlaub/Krank (Standard: einsatzleiter, lohn) · seuls ; le Teamleiter le voit sans montant. Côté serveur :
+const ENTSCHEID_RECHT = { urlaub: ["sonder.antrag_urlaub", ["chefin", "teamleiter", "master", "lohn", "verwaltung"]], krank: ["sonder.antrag_krank", ["einsatzleiter", "chefin", "teamleiter", "master"]], sonstige: ["sonder.antrag_sonstige", ["chefin", "teamleiter", "master"]], gespraech: ["sonder.antrag_sonstige", ["chefin", "teamleiter", "master"]], vorschuss: ["antraege.vorschuss_entscheiden", ["master", "chefin", "lohn"]], tausch: ["sonder.antrag_tausch", ["einsatzleiter", "teamleiter", "chefin", "master"]] };   // antraege.vorschuss_entscheiden (trg_17, 20261027040785). — Typ → Recht, Koordinator #36 6493013719
 export function zustaendigFuer(typ) {
   return typ === "vorschuss" ? ["chefin", "lohn"] : ["einsatzleiter"];
 }
@@ -320,9 +321,70 @@ export function siehtAltAntrag(drole, typ) { return typ !== "tausch" && typ !== 
 /** Ce profil traite-t-il ce type d'Antrag ? */
 export function kannBearbeiten(drole, typ) {
   if (ENTSCHEID_RECHT[typ]) return rechtOderStandard(ENTSCHEID_RECHT[typ][0], drole, ENTSCHEID_RECHT[typ][1]);   // Koordinator #36 6493013719 (29.10) : urlaub/krank/sonstige/gespraech/vorschuss fragen das Recht, das der Server prüft — Standard wie vorher
-  if (drole === "master" || drole === "teamleiter" || drole === "chefin") return true;   // ein unbekannter Typ : wie vorher. Tausch → sonder.antrag_tausch (Koordinator 6493588078, 20261031097000)
+  if (rechtOderStandard("sonder.antrag_sonstige", drole, ["chefin", "teamleiter", "master"])) return true;   // K3-FIX-W1M-RECHTE · 30.10.2026 (Audit 20-M5) : ein unbekannter Typ fragt sonder.antrag_sonstige (Standard = die alte feste Liste). Tausch → sonder.antrag_tausch (Koordinator 6493588078, 20261031097000)
   return zustaendigFuer(typ).includes(drole);
 }
+
+// ============================================================
+//  30.10.2026 · QCM Q-144 (ABW.6) — DIE GLOCKEN DER DEMANDES FOLGEN DEM
+//  RECHTE-SCHIRM, FÜR JEDEN TYP.
+//
+//  Entscheid des Inhabers, Wortlaut: « Cloches des demandes selon l'écran
+//  Droits » → « a) Oui, lot suivant pour tous les types ».
+//
+//  DER BEFUND. Die Glocken des Kreislaufs trugen ihre Empfänger fest im Code
+//  (`repository.js`): die Verwaltung für jeden neuen Antrag, dazu Lohn und GF
+//  beim Vorschuss, die Einsatzleitung für „beide einverstanden“ und „jetzt
+//  eintragen“. `kannBearbeiten` fragt seit dem 29.10 das Recht, das auch der
+//  Server prüft — die Glocke tat es nicht. Wer entscheiden durfte, erfuhr
+//  nichts; wer nichts mehr durfte, läutete weiter. Ein Klick am Rechte-Schirm
+//  hatte auf die Glocke keine Wirkung.
+//
+//  DIE REGEL, EINE EINZIGE FRAGE: `kannBearbeiten(profil, typ)` — dieselbe,
+//  die der Knopf am Schirm stellt. Ein Typ, den der Code nicht kennt, fragt
+//  `sonder.antrag_sonstige`, wie überall sonst: „pour tous les types“ gilt
+//  also auch für den Typ von morgen, ohne eine Zeile Code.
+//
+//  DIE VERWALTUNG BLEIBT. n°96 gibt ihr die Sicht auf JEDE Demande; der
+//  Inhaber hat ihr nichts entzogen, und ohne Entscheid wird nichts entzogen.
+//
+//  EIN SCHLÜSSEL JE LESER. Zwei Empfänger unter EINEM Schlüssel überschreiben
+//  einander im Magazin — dieselbe Lehre wie `uk-bedarf:<leser>:<baustelle>`.
+//  Die drei Schlüssel, die es schon gibt (`antrag:<id>`, `…:lohn`, `…:gf`),
+//  bleiben bei ihren alten Lesern: eine Glocke, die hängt, soll beim nächsten
+//  Lauf nicht neben sich selbst stehen. Jeder weitere Leser bekommt `:p:<profil>`.
+// ============================================================
+/** Die Profile, die diesen Antragstyp nach dem Rechte-Schirm ENTSCHEIDEN. */
+export function antragEntscheider(typ) {
+  return ALLE_PROFILE.filter((d) => kannBearbeiten(d, typ)).sort();
+}
+
+/** n°96 — wer jede Demande sieht, ohne sie zu entscheiden. Nicht entzogen,
+ *  also unverändert (Inhaber-Regel R3: nichts entziehen ohne Entscheid). */
+export const ANTRAG_SICHT_FEST = Object.freeze(["verwaltung"]);
+
+/** Wer die Glocke einer Demande bekommt: Entscheider + feste Sicht. */
+export function antragGlockenEmpfaenger(typ) {
+  return [...new Set([...ANTRAG_SICHT_FEST, ...antragEntscheider(typ)])].sort();
+}
+
+/** Die Schlüssel, die vor dem 30.10 schon im Magazin lagen, mit ihrem Leser. */
+const ANTRAG_ALT_SCHLUESSEL = Object.freeze({ verwaltung: "", lohn: ":lohn", chefin: ":gf" });
+/** Der Schlüssel der Antrags-Glocke dieses Lesers. */
+export const antragGlockenId = (antragId, drole) => "antrag:" + antragId
+  + (ANTRAG_ALT_SCHLUESSEL[drole] !== undefined ? ANTRAG_ALT_SCHLUESSEL[drole] : ":p:" + drole);
+/** Alle Schlüssel, die diese Demande bei IRGENDEINEM Profil haben kann — für
+ *  den Rückzug. Über alle Profile, nicht nur die von heute: ein Recht, das
+ *  gestern galt, hat gestern eine Glocke gehängt, und sie überlebt sonst. */
+export const antragGlockenIds = (antragId) => ALLE_PROFILE.map((d) => antragGlockenId(antragId, d));
+
+/** Die übrigen Glocken des Kreislaufs (`tausch-entscheiden:<id>`,
+ *  `tausch-umsetzen:<id>`, `antrag-entfallen:<id>:dispo`): der Leser, der sie
+ *  bisher allein bekam, behält den kurzen Schlüssel. */
+export const kreisGlockenId = (basis, drole, altLeser = null) =>
+  (drole === altLeser ? String(basis) : basis + ":p:" + drole);
+export const kreisGlockenIds = (basis, altLeser = null) =>
+  ALLE_PROFILE.map((d) => kreisGlockenId(basis, d, altLeser));
 
 // n°96 : « tout doit être visible par ces Abteilungen (Verwaltung,
 // Einsatzplanung, Lohn) » — la VISIBILITÉ est plus large que la décision.

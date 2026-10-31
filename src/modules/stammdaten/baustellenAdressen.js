@@ -1,0 +1,61 @@
+// ============================================================
+//  K1-UNTERKUNFT-ADRESSEN · 30.10.2026 — LE PANNEAU CENTRAL DES ADRESSES DE
+//  CHANTIER, sans React (le banc le lit tel quel).
+//
+//  Inhaber, 30.10 ~22:55 : « il doit aussi pouvoir de son module mettre les
+//  adresses des Baustellen pour que ça marche et cela doit être mis dans un
+//  panel central pour toute l'app ».
+//
+//  UNE source : `stammdaten.baustellenAdr` (le texte que tout le monde lit,
+//  `baustellenAdresse`) et, à côté, `stammdaten.baustellenAdrFelder` (les
+//  champs). L'écriture passe par `mitBaustellenAdresse` (lib/baustellen-adresse.js),
+//  le droit par `baustellen.adresse_bearbeiten` — table vivante d'abord, standard
+//  du catalogue ensuite, et le serveur le vérifie (20261031146100).
+// ============================================================
+import { hatRecht } from "../../lib/rechte.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+import { clean } from "../../lib/format.js";
+import { baustellenAdresseFelder } from "../../lib/baustellen-adresse.js";
+
+export const BAUSTELLEN_ADRESSE_RECHT = "baustellen.adresse_bearbeiten";
+
+/** Ce profil peut-il écrire une adresse de chantier ? */
+export const darfBaustellenAdresseBearbeiten = (drole) =>
+  !!clean(drole) && hatRecht(BAUSTELLEN_ADRESSE_RECHT, clean(drole));
+
+const norm = (v) => String(v ?? "").replace(/\s+/g, " ").trim().toLowerCase()
+  .normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+/** L'état d'une adresse : « vollstaendig » (Straße, PLZ, Ort), « unvollstaendig », « fehlt ». */
+export function adressStatus(f) {
+  if (!f || !clean(f.text)) return "fehlt";
+  return clean(f.strasse) && clean(f.plz) && clean(f.ort) ? "vollstaendig" : "unvollstaendig";
+}
+
+/** Les lignes du panneau : chaque chantier du plan (avec son nombre d'Einsätze)
+ *  PLUS chaque chantier que le carnet connaît déjà — un nom ne disparaît pas du
+ *  panneau parce que le plan ne le porte plus. Un seul rang par chantier (norme
+ *  du nom). Tri alphabétique, comme Kraftstoff › Adressen. */
+export function adressZeilen({ weeks = [], stammdaten = {} } = {}) {
+  const je = new Map();
+  const dazu = (name, n) => {
+    const b = clean(name);
+    if (!b || b === "—") return;
+    const k = norm(b);
+    const z = je.get(k) || { name: b, einsaetze: 0 };
+    z.einsaetze += n;
+    je.set(k, z);
+  };
+  for (const w of weeks || []) for (const e of weekEinsaetze(w) || []) dazu(e && e.baustelle, 1);
+  for (const k of Object.keys((stammdaten && stammdaten.baustellenAdr) || {})) dazu(k, 0);
+  return [...je.values()]
+    .map((z) => { const f = baustellenAdresseFelder(stammdaten, z.name); return { ...z, felder: f, status: adressStatus(f) }; })
+    .sort((a, b) => a.name.localeCompare(b.name, "de"));
+}
+
+/** Le compte du panneau : « 7/9 Adressen vollständig ». */
+export function adressStand(zeilen = []) {
+  const s = { gesamt: zeilen.length, vollstaendig: 0, unvollstaendig: 0, fehlt: 0 };
+  for (const z of zeilen) s[z.status] = (s[z.status] || 0) + 1;
+  return s;
+}

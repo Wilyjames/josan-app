@@ -261,7 +261,7 @@ describe("n309 KETTE · la tuile de la direction et le radar du magasin", () => 
     expect(KOORD).toContain("planDraussenVorwochen");
     // L'écran du magasin garde le nom ET le calcul de l'entrée 160.
     expect(APP).toContain("RÜCKGABE-RADAR (");
-    expect(APP).toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute).filter(r=>r.ueberfaellig)");
+    expect(APP).toContain("offeneRueckgaben(mat.inventar,mat.bewegungen,data.weeks,heute,mat.rueckgaben).filter(r=>r.ueberfaellig)");
   });
 
   });

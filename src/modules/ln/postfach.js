@@ -1399,3 +1399,27 @@ export function postfachQuellen(lesung, deckungsStand = null) {
 }
 
 export { Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT };
+
+// ------------------------------------------------------------
+//  K3-LN-MITTEL · 30.10.2026 (Audit 13-M2) — CE QUI RESTE OUVERT AVANT
+//  L'ANNAHME. « Annehmen » s'ouvrait dès une signature et acceptait sans un
+//  mot sur le reste. Ce qui est ouvert se NOMME avant le geste, et le motif
+//  de l'annahme le porte au Verlauf. Une complétude non mesurée le dit : elle
+//  n'est pas « rien d'ouvert ». Les obligations papier ne se ferment que par
+//  un retour papier (`vollstaendigkeit`, plus haut).
+// ------------------------------------------------------------
+export function offenVorAnnahme(d) {
+  const v = d && d.nachweise && d.nachweise.vollstaendigkeit;
+  const out = [];
+  if (!v || !v.gemessen) out.push("Vollständigkeit nicht gemessen");
+  else {
+    for (const z of v.offenImApp || []) out.push(`Unterschrift fehlt: ${z}`);
+    if (!(d.nachweise && d.nachweise.papier)) {
+      for (const z of v.papierZonen || []) out.push(`Papierpflicht ohne Papier-Rückgabe: ${z}`);
+    }
+  }
+  for (const p of (d && d.offenePflicht) || []) out.push(`Pflichtangabe fehlt: ${p}`);
+  return out;
+}
+export const annahmeGrund = (offen) =>
+  (Array.isArray(offen) && offen.length ? `Angenommen trotz offener Punkte: ${offen.join("; ")}` : "");

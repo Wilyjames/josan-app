@@ -74,7 +74,9 @@ export function istLeseFunktion(name, body) {
 //   · wochenbild: die Wochen-Momentaufnahme der Lage, je Kalenderwoche ;
 //   · lohnkosten_ablage: das Lohn-Aggregat der Periode, nur bei Änderung.
 //   · glocken_waechter: die Glocken-Wächter ziehen beim Mounten nur HINFÄLLIGE
-//     Glocken zurück, nie eine im Soll (K4-NOTIF-WERKZEUGE, 29.10.2026).
+//     Glocken zurück, nie eine im Soll (K4-NOTIF-WERKZEUGE, 29.10.2026) ;
+//   · glocken_waechter_senden: beim Start sendet je Wächter, was heute fällig
+//     wurde — nur dessen Familien, höchstens 2 je Seitenladung (30.10.2026).
 //  Das Dispo-Verzeichnis ist KEINE Ausnahme: der Eintrag entsteht serverseitig
 //  (Trigger auf profiles, Migration 20261029165000), der Client schreibt ihn nicht.
 // ============================================================
@@ -132,7 +134,43 @@ export const BENANNTE_AUSNAHMEN = Object.freeze([
   // Rückzüge je Seitenladung (Material : Rückgabe fällig, Übernahme, Mindestbestand, Material geplant ; Fuhrpark : TÜV).
   // Ein Senden (glocke_senden) ist hier NICHT gedeckt. Die Bank sieht den Aufrufer nicht : die Obergrenze ist die Grenze.
   Object.freeze({ name: "glocken_waechter", schluessel: /^rpc\/glocke_zurueckziehen$/, jeSchluessel: 5, nurBoot: false }),
+  // K4-GLOCKE-AUSNAHME — 30.10.2026 (#43 6511094666, K4-AUDIT-29) : `glocken_waechter_senden`. Beim START senden zehn
+  // Stellen der Dispo-Hülle, was HEUTE fällig geworden ist und der Server noch nicht hat (serverHatSchon) — App.jsx
+  // ablaufAmBootMelden und die neun `sendeAlle` der Wächter (GLOCKEN_WAECHTER_FAMILIEN). Gedeckt ist NUR ein
+  // `rpc/glocke_senden` beim Start (nurBoot), dessen Lot GANZ aus den Familien EINES Wächters besteht (`detail` =
+  // glockenWaechterQuelle, von der Boot-Bank gelesen) ; höchstens 2 je Wächter und Seitenladung (der erste Versuch und
+  // der eine sofortige Rejeu, den notifications/repository.js `senden` vor der Pause zulässt). Fremde Familien, ein
+  // gemischtes Lot, die Kopie state:notifv2 (kv an) und jede Sendung nach dem Start : Versuch. Der Rückzug bleibt oben.
+  Object.freeze({ name: "glocken_waechter_senden", schluessel: /^rpc\/glocke_senden$/, jeSchluessel: 2, jeDetail: true, nurBoot: true }),
 ]);
+
+/** K4-GLOCKE-AUSNAHME — die Id-Familien, die die Start-Wächter senden, und ihr Wächter. */
+export const GLOCKEN_WAECHTER_FAMILIEN = Object.freeze({
+  "dok-ablauf:": "ablauf", "dok-ablauf-ma:": "ablauf",                          // App.jsx ablaufAmBootMelden → verwaltung/repository.js dokumentAblaufMelden
+  "material-rg-faellig:": "material", "material-bestand:": "material",          // MaterialWaechter.jsx
+  "fz-tuev:": "fuhrpark",                                                       // FuhrparkWaechter.jsx
+  "ks-beleg-mahnung:": "kraftstoff",                                            // KraftstoffWaechter.jsx
+  "au-fehlt:": "abwesenheit",                                                   // AbwesenheitWaechter.jsx
+  "uk-pruefung:": "unterkunft-pruefung", "uk-leerstand:": "unterkunft-leerstand",
+  "uk-bedarf:": "unterkunft-bedarf", "uk-freigabe:": "unterkunft-freigabe",     // UnterkunftWaechter.jsx (vier Tore)
+  "aufgabe-eskal:": "koordination",                                             // KoordinationWaechter.jsx
+});
+/** Der Wächter hinter einem `glocke_senden`-Körper (`{ p_liste }`, roh oder gelesen) — oder `null`, sobald eine
+ *  Glocke keiner seiner Familien angehört, zwei Wächter sich mischen oder das Lot leer ist. */
+export function glockenWaechterQuelle(body) {
+  let b = body;
+  if (typeof b === "string") { try { b = JSON.parse(b); } catch { return null; } }
+  const liste = b && Array.isArray(b.p_liste) ? b.p_liste : [];
+  let quelle = null;
+  for (const n of liste) {
+    const id = String((n && n.id) || "");
+    const praefix = Object.keys(GLOCKEN_WAECHTER_FAMILIEN).find((p) => id.startsWith(p));
+    const q = praefix ? GLOCKEN_WAECHTER_FAMILIEN[praefix] : null;
+    if (!q || (quelle && q !== quelle)) return null;
+    quelle = q;
+  }
+  return quelle;
+}
 
 /** Die Ausnahme, unter die dieser Versuch fällt — oder `null`. `zaehler` = Map je Seitenladung. */
 export function benannteAusnahme(schluessel, { boot = false, vorlauf = false, zaehler = new Map(), detail = null } = {}) {   // R3.5.5 : `detail` = die Identität hinter dem Schlüssel (planfolger_geburt : Wurzel der geborenen Fiche)

@@ -234,7 +234,8 @@ describe("④ l'écran Leistungsnachweise et le Postfach comptent le document d�
     expect(v).toMatch(/phaseCOeffnen\(\{ schirm: PHASEC_SCHIRME\.DOKUMENT, dokumentId: box\.dokument\.id \}\)/);
     expect(v).toMatch(/data-anker="ln\.dateien\.abgeleitet"/);
     const h = lies("src/modules/ln/hooks.js");
-    expect(h).toMatch(/queryKey: \["dokumente"\]/);
+    expect(h).toMatch(/useQuery\(dokumenteListeAbfrage\(\)\)/);   // K4-GPT-PERF-D2 : la même clé ["dokumente"] (kv/dual) ou ["dokumente","koepfe"] (tables), par listenLeser.js
+    expect(lies("src/lib/dokument/listenLeser.js")).toMatch(/queryKey: DOKUMENTE_QK, queryFn: \(\) => dokumentAblage\.liste\(\)/);
     expect(h).toMatch(/lnManagementListe\(week, lnState, sd, dokumente\)/);
   });
 });

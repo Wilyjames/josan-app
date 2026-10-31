@@ -89,7 +89,7 @@ import {
   deckung, kwSchliessbar, kwVonIso, kwSpanneVonTag,
   ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN, quelleStandWort,
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
-  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, baustellenAuswahl,
+  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT, EINGANG_MITARBEITER, MA_STATUS, MA_STATUS_TEXT, MA_HINWEIS_ZU, MA_HINWEIS_SIGNIERT, vonMitarbeiter, maStatusTrifft, mitarbeiterAuswahl, baustellenAuswahl, offenVorAnnahme, annahmeGrund,
 } from "../postfach.js";
 import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js";
 import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js";
@@ -98,14 +98,14 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON,
 } from "../postfachFile.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LnPruefDialog from "./LnPruefDialog.jsx"; import { unterschriftAnfordern, anforderungMeldung } from "../unterschriftAnfordern.js"; import LnEingangTafel from "./LnEingangTafel.jsx";   // K3-LN-MITTEL (Audit 13-M1, 13-M2, 13-K1) · K3-LN-NAVI (#43 6534206218) : la vue de l'EINGANG
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
-const SICHT_DECKUNG = "deckung";
+const SICHT_DECKUNG = "deckung"; const SICHT_EINGANG = "eingang";   // K3-LN-NAVI : « on doit bien unterscheiden les Leistungsnachweis reçus »
 /** Les trois lectures, dans l'ordre où elles se présentent. La liste sert de
  *  GARDE à la lecture d'entrée : ce qui n'y est pas n'ouvre rien. */
-const SICHTEN = Object.freeze([SICHT_ZUTUN, SICHT_ZEITRAUM, SICHT_DECKUNG]);
+const SICHTEN = Object.freeze([SICHT_ZUTUN, SICHT_ZEITRAUM, SICHT_DECKUNG, SICHT_EINGANG]);
 
 /** Le libellé d'une axe de tri. Les quatre mots de Wilfrid, dans son ordre. */
 const ACHSE_LABEL = { tag: "Pro Tag", woche: "Pro Woche", monat: "Pro Monat", jahr: "Pro Jahr" };
@@ -197,7 +197,7 @@ export default function LnPostfach({
   // rien ne la déclenchait, pour la troisième fois de la journée.
   const [nurOffen, setNurOffen] = useState(false);
   const [von, setVon] = useState("");
-  const [bis, setBis] = useState(""); const [maFilter, setMaFilter] = useState({ nurMa: false, status: "", person: "", baustelle: "" });   // K3-LN-FILTER (#20 6521767178, Punkt 8) : « Von Mitarbeitern eingegangen »
+  const [bis, setBis] = useState(""); const [maFilter, setMaFilter] = useState({ nurMa: false, status: "", person: "", baustelle: "" }); const [pruefDialog, setPruefDialog] = useState(null);   // K3-LN-FILTER (#20 6521767178, Punkt 8) : « Von Mitarbeitern eingegangen »
   // LA SÉLECTION VIT ICI, avec les filtres : ouvrir un dossier puis revenir
   // retrouve la période et les filtres, sur téléphone comme sur ordinateur
   // (§3, « sur mobile, le détail s'ouvre en conservant la période »).
@@ -685,8 +685,8 @@ export default function LnPostfach({
                 : d.kontrolle.stand === KONTROLLE_ANGENOMMEN ? tt("Diese Fassung ist bereits angenommen — eine erneute Annahme schreibt nichts.")
                   : (!d.nachweise.papier && !d.nachweise.digital) ? tt("Zu dieser Fassung liegt noch nichts vor, was geprüft werden könnte.")
                     : tt("Die geprüfte Fassung und ihre Nachweise annehmen.")}
-            onClick={() => d.dokumentId && mitPorte(
-              () => dokumentAblage.akzeptieren(d.dokumentId, { von: wer }), "Leistungsnachweis angenommen")}>
+            onClick={() => { if (!d.dokumentId) return; const offen = offenVorAnnahme(d); if (offen.length) setPruefDialog({ art: "annehmen", id: d.id, dokumentId: d.dokumentId, offen }); else mitPorte(
+              () => dokumentAblage.akzeptieren(d.dokumentId, { von: wer }), "Leistungsnachweis angenommen"); }}>
             ✔ {tt("Annehmen")}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.korrektur"
@@ -694,10 +694,10 @@ export default function LnPostfach({
             title={!rechte.korrektur.darf ? rechtGrund("korrektur")
               : !d.dokumentId ? tt("Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.")
                 : tt("Den fehlenden Punkt benennen und die Korrektur anfordern.")}
-            onClick={() => d.dokumentId && mitPorte(() => dokumentAblage.korrekturAnfordern(d.dokumentId, {
-              von: wer, grund: korrekturGrund(d) }), "Korrektur angefordert")}>
+            onClick={() => d.dokumentId && setPruefDialog({ art: "korrektur", id: d.id, dokumentId: d.dokumentId, grund: korrekturGrund(d) })}
+              aria-expanded={!!(pruefDialog && pruefDialog.id === d.id && pruefDialog.art === "korrektur")}>
             ✎ {tt("Korrektur anfordern")}
-          </button>
+          </button>{pruefDialog && pruefDialog.id === d.id && <LnPruefDialog wert={pruefDialog} setWert={setPruefDialog} laeuft={laeuft} onAnnehmen={async (offen) => { if (await mitPorte(() => dokumentAblage.akzeptieren(pruefDialog.dokumentId, { von: wer, grund: annahmeGrund(offen) }), "Leistungsnachweis angenommen")) setPruefDialog(null); }} onKorrektur={async (grund) => { if (await mitPorte(() => dokumentAblage.korrekturAnfordern(pruefDialog.dokumentId, { von: wer, grund }), "Korrektur angefordert")) setPruefDialog(null); }} />}
           {/* §10 — L'ARCHIVAGE EST UNE PROPOSITION. Le bouton ne s'ouvre qu'une
               fois le dossier accepté, sa semaine close et sa file vide ; sinon
               il reste là, grisé, et dit ce qui l'empêche. Rien ne s'efface. */}
@@ -785,7 +785,7 @@ export default function LnPostfach({
     if (d.offenePflicht.length) {
       return `${tt("Pflichtangaben fehlen")}: ${d.offenePflicht.join(", ")}`;
     }
-    return tt("Der Manager hat einen Mangel festgestellt.");
+    return "";   // K3-LN-MITTEL (13-M1, K3-COCKPIT-10 6525714125) : sans manque connu, le champ s'ouvre vide — le manager nomme le sien
   };
 
   // ------------------------------------------------------------
@@ -854,7 +854,7 @@ export default function LnPostfach({
           onClick={() => setSicht(SICHT_ZEITRAUM)}>{tt("Nach Zeitraum")}</button>
         <button type="button" role="tab" aria-selected={sicht === SICHT_DECKUNG}
           className={sicht === SICHT_DECKUNG ? "on" : ""} data-anker="ln-postfach.sicht-deckung"
-          onClick={() => setSicht(SICHT_DECKUNG)}>{tt("Deckung")}</button>
+          onClick={() => setSicht(SICHT_DECKUNG)}>{tt("Deckung")}</button> <button type="button" role="tab" aria-selected={sicht === SICHT_EINGANG} className={sicht === SICHT_EINGANG ? "on" : ""} data-testid="ln-postfach.sicht-eingang" onClick={() => setSicht(SICHT_EINGANG)}>{tt("Eingang")}</button>
       </div>
 
       {/* LES SOURCES, EN TOUTES LETTRES. Une lecture partielle dit sa limite ;
@@ -867,9 +867,9 @@ export default function LnPostfach({
           {kaesten === null ? ` ${tt("Plan")} — ${tt(NICHT_GEMESSEN)}.` : ""}
         </p>)}
 
-      {zahlenBlock()}
+      {zahlenBlock()} {sicht === SICHT_EINGANG && (<LnEingangTafel lesung={lesung} deckungsStand={rechnung.deck} kaesten={kaesten} vorFilter={{ baustelleKey }} achse={achse} />)}
 
-      <div className="lnp-filter" data-anker="ln-postfach.filter">
+      {sicht !== SICHT_EINGANG && (<div className="lnp-filter" data-anker="ln-postfach.filter">
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
           placeholder={tt("Baustelle, A-Nr., Kunde oder LN-Nummer")}
           aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />
@@ -900,7 +900,7 @@ export default function LnPostfach({
           data-anker="ln-postfach.filter-von" onChange={(e) => setVon(e.target.value)} />
         <DatumFeld className="inp" value={bis} aria-label={tt("Zeitraum bis")}
           data-anker="ln-postfach.filter-bis" onChange={(e) => setBis(e.target.value)} /> <MaEingangFilter dossiers={lesung.dossiers} wert={maFilter} setWert={setMaFilter} eingebettet={!!clean(baustelleKey)} />
-      </div>
+      </div>)}
 
       {fehler && <div className="lnp-refus" role="alert" data-anker="ln-postfach.refus">{fehler}</div>}
 
@@ -1217,7 +1217,7 @@ export default function LnPostfach({
                   title={tt("Den Text kopieren — gesendet wird er vom Zuständigen über seinen Kanal.")}
                   onClick={() => kopieren(anfrage && anfrage.id === offenesDossier.id ? anfrage.text : anfrageVon(offenesDossier))}>
                   ⧉ {tt("Kopieren")}
-                </button>
+                </button><button type="button" className="btn-ghost" data-anker="ln-postfach.anfrage-senden" disabled={!rechte.korrektur.darf || laeuft || !offenesDossier.dokumentId} title={!rechte.korrektur.darf ? rechtGrund("korrektur") : !offenesDossier.dokumentId ? tt("Dieser Eintrag hat noch kein Dokument.") : tt("Als Glocke an die Empfänger dieser Fassung senden (Sakra der Schichten, sonst das Team).")} onClick={() => mitPorte(async () => { const r = await unterschriftAnfordern({ dossier: offenesDossier, dokument: (dokQ.data || []).find((x) => x && x.id === offenesDossier.dokumentId) || null, data, text: anfrage && anfrage.id === offenesDossier.id ? anfrage.text : anfrageVon(offenesDossier) }); if (r && !r.refus && toast) toast(tt(anforderungMeldung(r)), r.ohneAdresse && r.ohneAdresse.length ? "warn" : undefined); return r; }, null)}>🔔 {tt("An die Empfänger senden")}</button>
               </div>
             </div>)}
         </aside>)}

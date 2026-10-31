@@ -15,17 +15,22 @@ import { clean, euro } from "../../lib/format.js";
 import { berlinTag } from "../../lib/dates.js";
 import { betragZahl,
   antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
-  schonEingecheckt, antragOffen, kannBearbeiten,
+  antragOffen, kannBearbeiten,   // `schonEingecheckt` war hier importiert und nirgends benutzt (eslint no-unused-vars, schon auf der Basis rot) — der Schirm liest sie weiter aus logic.js
   // 06.09.2026 · S30 — ⑫ la porte de la DÉCISION juge enfin le rôle qu'on lui
   // nomme, et son refus NOMME l'Abteilung compétente (voir plus bas).
-  zustaendigFuer, typInfo } from "./logic.js";
+  zustaendigFuer, typInfo,
+  // Q-144 (ABW.6, 30.10.2026) : die Empfänger einer Antrags-Glocke stehen
+  // nicht mehr hier, sondern im Rechte-Schirm — `logic.js` stellt dieselbe
+  // Frage wie der Knopf am Schirm, und sie allein nennt die Schlüssel.
+  antragEntscheider, antragGlockenEmpfaenger, antragGlockenId, antragGlockenIds,
+  kreisGlockenId, kreisGlockenIds } from "./logic.js";
 // 04.09.2026 — les portes de RETOUR (voir plus bas). Le droit se lit dans la
 // matrice de la maison, jamais dans une liste recopiée ; le verrou du mois de
 // paie refuse de défaire une coupe dans un mois arrêté.
-import { darfSchreiben, DROLE_LABEL } from "../../lib/roles.js";
+import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // 05.09.2026 · S19 — couper un Vorschuss est le domaine « lohn_abzuege », et
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
-import { darfLohn, rechtEntzogenText } from "../lohn/rechte.js";
+import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
@@ -158,17 +163,27 @@ const schichtSchluessel = (ref) => {
   return o ? `${o.weekTag}|${o.block}|${o.tag}` : null;
 }; const zeileVon = (ref) => (ref && typeof ref === "object" && ref.pi != null && ref.pi !== "" && Number.isFinite(+ref.pi) ? +ref.pi : null); const gleicheTauschCase = (r1, r2) => { const k = schichtSchluessel(r1); if (!k || k !== schichtSchluessel(r2)) return false; const p1 = zeileVon(r1), p2 = zeileVon(r2); return p1 == null || p2 == null || p1 === p2; };   // R3.3 : la même case = même Schicht ET même ligne du Kasten (deux hommes de la même équipe ne se bloquent plus) ; une référence ancienne sans `pi` reste comparée au bloc
 
-/** À qui l'on rend compte d'une demande tombée : celui qui l'aurait tranchée
- *  (n°96 — Tausch → Einsatzleitung, Vorschuss → Verwaltung/GF). */
-const entscheiderAdresse = (typ) =>
-  typ === "vorschuss" ? "dispo:verwaltung" : "dispo:einsatzleiter";
+/** Le lecteur HISTORIQUE d'une demande tombée : celui qui portait seul la
+ *  clé courte avant Q-144. Il la garde ; les autres reçoivent la leur. */
+const entfallenAltLeser = (typ) => (typ === "vorschuss" ? "verwaltung" : "einsatzleiter");
+
+/** Q-144 (ABW.6) : wer den Vorschuss vom Lohn abzieht — das Recht, das
+ *  `vorschussAbziehen` an seiner Tür prüft, nicht eine Liste im Code. */
+const abzugLeser = () => lohnSchreibRollen("lohn_abzuege", null).filter(istProfil);
 
 /** LES CLOCHES SEMÉES PAR LE CYCLE D'UNE DEMANDE — la liste du n°Q33
  *  (`antragLoeschen`), réutilisée telle quelle : une demande tombée est un
  *  fait réglé, exactement comme une demande supprimée. */
-const zyklusMeldungen = (id) => ["antrag:" + id, "antrag:" + id + ":lohn", "antrag:" + id + ":gf",
-  "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
-  "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id];
+//  Q-144 (ABW.6) : seit die Empfänger aus dem Rechte-Schirm kommen, hängt die
+//  Glocke bei JEDEM Profil unter einem eigenen Schlüssel. Der Rückzug geht
+//  darum über ALLE Profile und nicht über die von heute: ein Recht, das
+//  gestern galt, hat gestern eine Glocke gehängt, und sie überlebte sonst
+//  ihren Antrag (§11.1, n°266).
+const zyklusMeldungen = (id) => [...antragGlockenIds(id),
+  "tausch-anfrage:" + id, "tausch-kollege:" + id,
+  ...kreisGlockenIds("tausch-entscheiden:" + id, "einsatzleiter"),
+  ...kreisGlockenIds("tausch-umsetzen:" + id, "einsatzleiter"),
+  ...kreisGlockenIds("antrag-lohn:" + id, "lohn"), "antrag-rueckfrage:" + id];
 
 /** L'ÉCRIVAIN UNIQUE DE `entfallen` (voir l'en-tête ci-dessus).
  *
@@ -232,10 +247,12 @@ async function entfallenFolgen(treffer, { grund, akteur = null, demandeurMelden 
         titel: `${was} entfallen`, text: grund, ziel: { tab: "antr" } });
     // …et UNE au décideur : sa liste vient de perdre une ligne, il doit
     // savoir pourquoi plutôt que de la chercher.
-    await melde({ an: entscheiderAdresse(alt.typ), typ: "antrag_entfallen",
-      prioritaet: "info", id: "antrag-entfallen:" + alt.id + ":dispo",
-      titel: `${was} entfallen`,
-      text: `${alt.name || "Mitarbeiter"} · ${grund}`, ziel: { view: "antr" } });
+    for (const drole of antragGlockenEmpfaenger(alt.typ))
+      await melde({ an: "dispo:" + drole, typ: "antrag_entfallen",
+        prioritaet: "info",
+        id: kreisGlockenId("antrag-entfallen:" + alt.id + ":dispo", drole, entfallenAltLeser(alt.typ)),
+        titel: `${was} entfallen`,
+        text: `${alt.name || "Mitarbeiter"} · ${grund}`, ziel: { view: "antr" } });
   }
 }
 
@@ -395,10 +412,13 @@ const kv = {
         + (neu.grund ? ` · ${neu.grund}` : ""),
       ziel: { view: "antr" },
     };
-    await melde({ ...meldung, an: "dispo:verwaltung", id: "antrag:" + neu.id });
-    // n°114 : le Vorschuss retombe AUSSI chez le Lohn — il doit le considérer.
-    if (neu.typ === "vorschuss")
-      { await melde({ ...meldung, an: "dispo:lohn", id: "antrag:" + neu.id + ":lohn" }); await melde({ ...meldung, an: "dispo:chefin", id: "antrag:" + neu.id + ":gf" }); }   // R3.3 · F3 (Inhaber via Koordinator) : la GF décide le Vorschuss avec le Lohn — elle reçoit la cloche
+    // Q-144 (ABW.6, 30.10.2026) : « Cloches des demandes selon l'écran Droits,
+    // pour tous les types ». Wer den Typ entscheiden darf, erfährt von ihm —
+    // dazu die Verwaltung, die jede Demande sieht (n°96). Die drei alten
+    // Schlüssel bleiben bei ihren alten Lesern (`antrag:<id>` Verwaltung,
+    // `:lohn` n°114, `:gf` R3.3 · F3), jeder weitere bekommt `:p:<profil>`.
+    for (const drole of antragGlockenEmpfaenger(neu.typ))
+      await melde({ ...meldung, an: "dispo:" + drole, id: antragGlockenId(neu.id, drole) });
     // 11.08 — LE COLLÈGUE NOMMÉ N'APPRENAIT RIEN. `zielMitarbeiterId` était
     // stocké et affiché à la Disposition, mais celui qu'on voulait faire
     // travailler à sa place ne recevait aucune notification. Il doit répondre
@@ -452,11 +472,12 @@ const kv = {
         ziel: { tab: "antr" } });
     // Et l'Einsatzleitung : c'est maintenant à elle de trancher.
     if (antwort === "ja")
-      await melde({ an: "dispo:einsatzleiter", typ: "tausch_entscheiden", prioritaet: "wichtig",
-        id: "tausch-entscheiden:" + neu.id,
-        titel: "Schichttausch — beide sind einverstanden",
-        text: `${neu.name || "Mitarbeiter"} ↔ Kollege${neu.grund ? ` · ${neu.grund}` : ""}`,
-        ziel: { view: "antr" } });
+      for (const drole of antragEntscheider("tausch"))
+        await melde({ an: "dispo:" + drole, typ: "tausch_entscheiden", prioritaet: "wichtig",
+          id: kreisGlockenId("tausch-entscheiden:" + neu.id, drole, "einsatzleiter"),
+          titel: "Schichttausch — beide sind einverstanden",
+          text: `${neu.name || "Mitarbeiter"} ↔ Kollege${neu.grund ? ` · ${neu.grund}` : ""}`,
+          ziel: { view: "antr" } });
     return neu;
   },
 
@@ -589,13 +610,14 @@ const kv = {
     // bouge dans son dos ; c'est SON geste qui change le plan.
     if (neu.typ === "tausch" && status === "genehmigt") {
       const r = neu.schichtRef || {};
-      await melde({ an: "dispo:einsatzleiter", typ: "tausch_umsetzen", prioritaet: "wichtig",
-        id: "tausch-umsetzen:" + neu.id,
-        titel: "Schichttausch genehmigt — jetzt im Plan eintragen",
-        text: `${neu.name || "Mitarbeiter"}${r.label ? ` · ${r.label}` : ""}`,
-        ziel: r.weekTag
-          ? { view: "plan", weekTag: r.weekTag, bi: r.block, tag: r.tag }
-          : { view: "antr" } });
+      for (const drole of antragEntscheider("tausch"))
+        await melde({ an: "dispo:" + drole, typ: "tausch_umsetzen", prioritaet: "wichtig",
+          id: kreisGlockenId("tausch-umsetzen:" + neu.id, drole, "einsatzleiter"),
+          titel: "Schichttausch genehmigt — jetzt im Plan eintragen",
+          text: `${neu.name || "Mitarbeiter"}${r.label ? ` · ${r.label}` : ""}`,
+          ziel: r.weekTag
+            ? { view: "plan", weekTag: r.weekTag, bi: r.block, tag: r.tag }
+            : { view: "antr" } });
       // 03.09.2026 — LA PREMIÈRE ACCEPTÉE GAGNE LA CASE. Toute AUTRE demande
       // encore ouverte sur la même Schicht tombe ici, avec son motif et sa
       // cloche : sans ce balayage, son demandeur attendrait une décision sur
@@ -608,13 +630,18 @@ const kv = {
           grund: ENTFALLEN_SCHON_GETAUSCHT, akteur: bearbeitetVon || null, ausser: id });
     }
     // n°114 : un Vorschuss GENEHMIGT re-sonne chez le Lohn — à déduire.
+    // Q-144 (ABW.6) : « à déduire » est le travail de QUI PEUT déduire — le
+    // domaine `lohn_abzuege`, exactement das Recht, das `vorschussAbziehen`
+    // an der Tür prüft (`darfLohn`). Nicht `antraege.vorschuss_entscheiden`:
+    // die GF entscheidet den Vorschuss, sie schneidet ihn nicht vom Lohn.
     if (neu.typ === "vorschuss" && status === "genehmigt")
-      await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
-        id: "antrag-lohn:" + neu.id,
-        titel: "Vorschuss genehmigt — vom Lohn abziehen",
-        text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${euro(neu.betrag)}` : ""}`
-          + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
-        ziel: { view: "lohnauto" } });
+      for (const drole of abzugLeser())
+        await melde({ an: "dispo:" + drole, typ: "vorschuss_genehmigt", prioritaet: "wichtig",
+          id: kreisGlockenId("antrag-lohn:" + neu.id, drole, "lohn"),
+          titel: "Vorschuss genehmigt — vom Lohn abziehen",
+          text: `${neu.name || "Mitarbeiter"}${neu.betrag != null ? ` — ${euro(neu.betrag)}` : ""}`
+            + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
+          ziel: { view: "lohnauto" } });
     return neu;
   },
 
@@ -711,8 +738,10 @@ const kv = {
         ziel: { tab: "plan" } });
     // §11.1 : le fait est réglé — la cloche « jetzt im Plan eintragen » n'a
     // plus d'objet. La laisser sonner ferait chercher un travail déjà fait.
-    try { await notificationsRepository.zurueckziehen("tausch-umsetzen:" + neu.id); }
-    catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+    for (const mId of kreisGlockenIds("tausch-umsetzen:" + neu.id, "einsatzleiter")) {
+      try { await notificationsRepository.zurueckziehen(mId); }
+      catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
+    }
     return neu;
   },
 
@@ -948,7 +977,8 @@ const kv = {
     // §11.1 — le travail annoncé n'a plus lieu d'être : les deux cloches de
     // l'accord se retirent, sinon le Lohn cherche une coupe à faire et
     // l'Einsatzleitung un plan à écrire pour une décision qui n'existe plus.
-    for (const mId of ["antrag-lohn:" + id, "tausch-umsetzen:" + id]) {
+    for (const mId of [...kreisGlockenIds("antrag-lohn:" + id, "lohn"),
+      ...kreisGlockenIds("tausch-umsetzen:" + id, "einsatzleiter")]) {
       try { await notificationsRepository.zurueckziehen(mId); }
       catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
     }
@@ -1166,12 +1196,13 @@ const kv = {
         text: `${euro(z.betrag)} (${z.monat || "—"}) wurde storniert — ${clean(grund)}.`,
         ziel: { tab: "antr" } });
     // …et le Lohn retrouve le travail à faire : la cloche de l'accord revient.
-    await melde({ an: "dispo:lohn", typ: "vorschuss_genehmigt", prioritaet: "wichtig",
-      id: "antrag-lohn:" + id,
-      titel: "Vorschuss genehmigt — vom Lohn abziehen",
-      text: `${a.name || "Mitarbeiter"}${a.betrag != null ? ` — ${euro(a.betrag)}` : ""}`
-        + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
-      ziel: { view: "lohnauto" } });
+    for (const drole of abzugLeser())
+      await melde({ an: "dispo:" + drole, typ: "vorschuss_genehmigt", prioritaet: "wichtig",
+        id: kreisGlockenId("antrag-lohn:" + id, drole, "lohn"),
+        titel: "Vorschuss genehmigt — vom Lohn abziehen",
+        text: `${a.name || "Mitarbeiter"}${a.betrag != null ? ` — ${euro(a.betrag)}` : ""}`
+          + (neu.abzugFaellig ? ` · fällig ${neu.abzugFaellig}` : ""),
+        ziel: { view: "lohnauto" } });
     return neu;
   },
 
@@ -1229,10 +1260,7 @@ const kv = {
     //  (la famille du n°220).
     // ------------------------------------------------------------
     if (alt) {
-      for (const mId of ["antrag:" + id, "antrag:" + id + ":lohn", "antrag:" + id + ":gf",
-        "tausch-anfrage:" + id, "tausch-kollege:" + id, "tausch-entscheiden:" + id,
-        "tausch-umsetzen:" + id, "antrag-lohn:" + id, "antrag-rueckfrage:" + id,
-        "antrag-entscheid:" + id]) {
+      for (const mId of [...zyklusMeldungen(id), "antrag-entscheid:" + id]) {
         try { await notificationsRepository.zurueckziehen(mId); }
         catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
       }
@@ -1371,7 +1399,7 @@ const kv = {
       details: { antwortAlt: ruecknahme.antwort, kollegeGrundAlt: ruecknahme.kollegeGrund } });
     // §11.1 — l'Einsatzleitung n'a plus rien à trancher tant que la réponse
     // manque : sa cloche se retire, sinon elle chercherait un dossier vide.
-    for (const mId of ["tausch-entscheiden:" + id]) {
+    for (const mId of kreisGlockenIds("tausch-entscheiden:" + id, "einsatzleiter")) {
       try { await notificationsRepository.zurueckziehen(mId); }
       catch (e) { console.warn("[antraege] Meldung zurückziehen", e); }
     }

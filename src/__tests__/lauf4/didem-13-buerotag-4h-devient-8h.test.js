@@ -114,7 +114,7 @@ describe(`LAUF 4 · D-IDEM ⑬ · ${PORTE} — une matinée saisie deux fois fai
   it("④ ET LA MESURE VA JUSQU'À LA PAIE : la matinée n'est payable qu'une fois", async () => {
     await deuxFois(bueroRepository.eintragen, { ...SAISIE, clientRequestId: RUF });
     const l = await lignes();
-    for (const e of l) await bueroRepository.pruefen(e.id, AKTEUR);
+    for (const e of l) await bueroRepository.pruefen(e.id, AKTEUR + " · Prüfung");   // QCM B6 : vier Augen
     const controlees = (await lignes()).filter((e) => e.geprueft);
     // Une journée contrôlée est une journée payable. Deux lignes contrôlées
     // pour une matinée, c'est la matinée payée deux fois.

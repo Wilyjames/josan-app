@@ -192,7 +192,7 @@ const CHEMINS = [
   // seulement pour les cinq gestes que le contrat mesure. Elles ne portent
   // aucune instance SIM5 — elles portent le MEME domaine, donc le MEME mur.
   {
-    id: "SŒUR-URLAUB", nom: "Urlaub-Verwaltung", porte: "urlaubSpeichern",
+    id: "SŒUR-URLAUB", nom: "Urlaub-Verwaltung", porte: "urlaubSpeichern", bereich: "urlaubkonto",   // QCM B7 b (Inhaber 30.10.2026) : le compte de congés a son domaine (verwaltung + lohn) — même mur, autre domaine
     Composant: UrlaubTab, refus: "verwaltung-urlaub-schreibwache-refus",
     ouvreur: (m) => m.includes('data-anker="verwaltung-urlaubskonto-bearbeiten"'),
     props: () => ({ vw: vwAttrappe(), mitarbeiter: [MA], toast: null, akteur: "Verwaltung", rolle: REFUSE, darfRueckweg: false }),
@@ -225,7 +225,8 @@ const worte = (m) => String(m)
 
 /** Le mot EXACT de la garde pour cette porte, pour la session posee a
  *  l'instant. On ne le recopie pas : on le DEMANDE. */
-const wortDerWache = (porte) => torWache("verwaltung")(porte);
+const bereichVon = (c) => c.bereich || "verwaltung";   // QCM B7 b : SŒUR-URLAUB → urlaubkonto
+const wortDerWache = (c) => torWache(bereichVon(c))(c.porte);
 
 /** L'ecran monte dans SON contexte, pas dans un contexte de banc : `KostenTab`
  *  appelle `useFuhrpark()` (modules/fuhrpark/hooks.js:16), qui exige le
@@ -261,10 +262,10 @@ describe("SIM5 · X05 (A) — les cinq portes refusent A VOIX HAUTE", () => {
   for (const c of CHEMINS) {
     it(`① ${c.id} · ${c.porte} — le refus LEVE avec le mot exact de la garde, et rien n'est ecrit`, async () => {
       session(REFUSE);
-      const attendu = wortDerWache(c.porte);
+      const attendu = wortDerWache(c);
       expect(attendu, "la garde refuse bien ce profil a cette porte").toBe(
         `Keine Berechtigung: Rolle „${DROLE_LABEL[REFUSE]}“`
-        + ` darf im Bereich „${SCHREIB_BEREICHE.verwaltung.label}“ nicht schreiben`);
+        + ` darf im Bereich „${SCHREIB_BEREICHE[bereichVon(c)].label}“ nicht schreiben`);
 
       const avant = JSON.stringify(MEM[VERWALTUNG_KEY] === undefined ? null : MEM[VERWALTUNG_KEY]);
       // Le geste part avec un objet quelconque : la garde est posee DEVANT le
@@ -280,7 +281,7 @@ describe("SIM5 · X05 (A) — les cinq portes refusent A VOIX HAUTE", () => {
 
   it("② et sous le profil qui a le droit, aucune de ces portes ne refuse", () => {
     session("verwaltung");
-    for (const c of CHEMINS) expect(wortDerWache(c.porte), `${c.id} · ${c.porte}`).toBeNull();
+    for (const c of CHEMINS) expect(wortDerWache(c), `${c.id} · ${c.porte}`).toBeNull();
   });
 });
 
@@ -298,7 +299,7 @@ describe("SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE", () =
 
     it(`④ ${c.id} · ${c.nom} — sous « qm » : le mot EXACT de la garde a demeure, et AUCUN geste d'ecriture`, () => {
       session(REFUSE);
-      const refus = wortDerWache(c.porte);
+      const refus = wortDerWache(c);
       expect(refus, "la garde refuse bien").toBeTruthy();
 
       const m = monter(c, REFUSE);
@@ -322,7 +323,7 @@ describe("SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE", () =
       // sinon les bancs, les semis et l'ecran du Mitarbeiter perdent un ecran.
       for (const drole of [null, "mitarbeiter"]) {
         session(drole);
-        expect(wortDerWache(c.porte), `la garde se tait (${drole || "hors session"})`).toBeNull();
+        expect(wortDerWache(c), `la garde se tait (${drole || "hors session"})`).toBeNull();
         const m = monter(c, drole || "");
         expect(m, `aucun refus affiche (${drole || "hors session"})`).not.toContain("Keine Berechtigung");
         expect(c.ouvreur(m), `le geste reste offert (${drole || "hors session"})`).toBe(true);
@@ -335,8 +336,8 @@ describe("SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE", () =
     expect(refuses.length, "la maison a bien des profils refuses").toBeGreaterThan(0);
     for (const r of refuses) {
       session(r);
-      for (const c of CHEMINS) {
-        const refus = wortDerWache(c.porte);
+      for (const c of CHEMINS.filter((x) => !darfSchreiben(bereichVon(x), r, null))) {   // QCM B7 b : le Lohn écrit le compte de congés
+        const refus = wortDerWache(c);
         expect(refus, `la garde refuse ${r} a ${c.porte}`).toBeTruthy();
         const m = monter(c, r);
         expect(worte(m), `${c.id} dit le mot de la garde pour ${r}`).toContain(refus);
@@ -350,9 +351,9 @@ describe("SIM5 · X05 (B) — les cinq sections disent le refus A DEMEURE", () =
     // « verwaltung » du domaine « verwaltung » (master et chefin, eux, sont
     // indecochables). Un ecran qui lirait la matrice FIGEE resterait vert ici.
     session("verwaltung");
-    setSchreibRechteAktuell({ verwaltung: ["master", "chefin"] });
+    setSchreibRechteAktuell({ verwaltung: ["master", "chefin"], urlaubkonto: ["master", "chefin"] });   // QCM B7 b : la surcharge de chaque domaine
     for (const c of CHEMINS) {
-      const refus = wortDerWache(c.porte);
+      const refus = wortDerWache(c);
       expect(refus, `la garde suit la surcharge (${c.id})`).toBeTruthy();
       const m = monter(c, "verwaltung");
       expect(worte(m), `${c.id} suit la garde, pas la matrice figee`).toContain(refus);

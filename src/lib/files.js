@@ -109,7 +109,7 @@ export async function dateiIndexieren(id){
 export async function dateiEntfernen(id){
   const dateiId=String(id||"");
   if(!dateiId)return{datei:false,zeile:false};
-  const vorher=await sGet("file:"+dateiId,null);
+  const kopf=await sKopf("file:"+dateiId),vorher=kopf?null:await sGet("file:"+dateiId,null);   // K1-KLEIN 30.10 : le reçu (quelques octets) au lieu du binaire entier, comme `saveFile` (W2 P09) ; sans reçu, la relecture entière d'avant
   await sSet("file:"+dateiId,null);
   const zeile=await sSeriell(FILEINDEX_KEY,async()=>{
     const roh=await sGet(FILEINDEX_KEY,[]);
@@ -125,7 +125,7 @@ export async function dateiEntfernen(id){
     await sSet(FILEINDEX_KEY,bleibt);
     return true;
   });
-  return{datei:!!(vorher&&vorher.data),zeile};
+  return{datei:kopf?kopf.da:!!(vorher&&vorher.data),zeile};
 }
 export async function getFile(id){return await sGet("file:"+id,null);}
 // 30.09.2026 · K0 (clause 267) — LE VERDICT D'INTÉGRITÉ D'UN FICHIER, SANS RIEN
@@ -195,4 +195,33 @@ export async function dateiNamen(ids,einzeln=getFile){
     }
   }
   return out;
+}
+
+// ============================================================
+//  30.10.2026 · K1-OFFLINE — Audit 02-H3 (GESAMT Nr. 12) : LA KRANKMELDUNG
+//  AVEC PHOTO PART AUSSI DANS LE FUNKLOCH.
+//
+//  Mesuré par l'audit (App.jsx, dépôt du Mitarbeiter) : `saveFile` passe
+//  AVANT la demande ; hors ligne, le binaire ne peut pas attendre (n°416,
+//  storage.js) et lève — la demande n'était donc PAS écrite non plus, et le
+//  Mitarbeiter malade lisait `err.message` (« TypeError: Failed to fetch »).
+//  Sans photo, la même demande serait entrée dans la file.
+//
+//  La règle, et seulement pour la Krankmeldung : si la pièce jointe tombe
+//  parce qu'il n'y a PAS DE RÉSEAU (`istNetzAusfall`), la demande part sans
+//  elle (elle attend dans la file comme toute saisie) et l'écran le dit en
+//  allemand. Un refus du serveur (taille, droit, session) lève comme avant :
+//  rien n'est écrit, le motif est dit. Le binaire n'entre toujours PAS dans
+//  la file (n°416 inchangé).
+//  Banc : src/lib/__tests__/k1-offline-krank-foto-funkloch.test.js
+// ============================================================
+import { istNetzAusfall } from "./netzAusfall.js";
+export const KRANK_AU_OHNE_NETZ_TEXT = "Krankmeldung gespeichert — sie wird gesendet, sobald Netz da ist. Das AU-Foto konnte ohne Netz nicht hochgeladen werden: bitte die AU nachreichen.";
+export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (kein Netz)";
+/** La pièce jointe d'une Krankmeldung : `{ gespeichert: true }`, ou
+ *  `{ gespeichert: false, ohneNetz: true }` quand le réseau manque. Tout
+ *  autre échec lève, comme `saveFile`. */
+export async function anhangOderOhneNetz(id,f){
+  try{await saveFile(id,f);return{gespeichert:true};}
+  catch(e){if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}
 }

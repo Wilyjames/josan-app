@@ -812,7 +812,7 @@ SUPABASE_SPEICHER.setTeil = async function setTeil(key, value, erwartung, teil) 
     && erwartung && erwartung.da && erwartung.v != null && !eigenGelesen.hat(aktuellesKonto, key);
   if (passt) {
     const { data, error, status } = await supabase.rpc("dokument_setzen", { p_key: key, p_dok: JSON.stringify(teil.dok), p_version: erwartung.v });
-    if (!error && data && data.ok) return data.cas === "fiche" ? { version: data.version, cas: "fiche" } : { version: data.version };   // EXT-28 D2 : `cas: fiche` = écrite sur la version courante (CAS de la fiche) — storage.js relit
+    if (!error && data && data.ok) return data.cas === "fiche" ? { version: data.version, cas: "fiche" } : { version: data.version, teil: true };   // EXT-28 D2 : `cas: fiche` = écrite sur la version courante (CAS de la fiche) — storage.js relit
     if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) dokTeilTuerFehlt = true;
     else if (error) throw mitStatus(error, status);
     if (data && data.grund === "kollision") kollisionMerken(key);   // « kollision » (ou ligne cachée par la RLS) : la clé entière rejoue et nomme le cas. 29.10 : la Kollisions-Spur en garde le nom (Schalter AUS = rien)
@@ -934,7 +934,7 @@ function intentKlient(key, wert) {
         b[m] = (...a) => { const r = f(...a); return r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; };
       }
       return b;
-    },
+    }, rpc(fn, args, o) { const r = basis.rpc(fn, args, o); return fn === "app_state_eigen_schreiben" && r && typeof r.setHeader === "function" ? r.setHeader("x-schreib-intent", String(intent)) : r; },   // K3-GPT-S03 (30.10) : l'écriture EN PART (lib/kvEigen.js) porte aussi l'intention — sinon jamais de quittance pour elle
   });
 }
 SUPABASE_SPEICHER.quittung = async function quittung(intent) {
@@ -1032,3 +1032,18 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
 };
 /** Banc : la base et la porte comme au premier appel. */
 SUPABASE_SPEICHER._eintragFuerBank = () => { eintragBasis.clear(); eintragTuerFehlt = false; return eintragBasis; };
+// K3-COCKPIT-08 · K08.3b (30.10.2026, fin de fichier : liens LAUF 4) — la
+// première écriture d'une clé « à part » dont la ligne manque encore part par
+// REST et tombe sur la SELECT-Policy (403) ; après ce refus, la part l'écrit
+// (lib/kvEigen.js#teilRueckfall). Le refus d'une clé lue entière reste un refus.
+const teilRueckfallSet = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
+  try { return await teilRueckfallSet.call(this, key, value, erwartung); }
+  catch (e) {
+    const { teilRueckfall } = await import("./lib/kvEigen.js");   // pas d'import statique ici : la ligne 12 est celle que les trains complètent, et des bancs relisent cette fin de fichier par new Function
+    if (!teilRueckfall(key, e, erwartung)) throw e;
+    const r = await eigenSchreiben(intentKlient(key, value), key, value, erwartung, { mitStatus });
+    eigenGelesen.merken(aktuellesKonto, key);
+    return r;
+  }
+};

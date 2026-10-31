@@ -162,6 +162,10 @@ export const AKTION_LABEL = {
   // voisins, qui nomment les pièces ENTRANTES du dossier d'un salarié.
   ausgangsdokument_erzeugt: "Ausgangsdokument erzeugt",
   ausgangsdokument_version: "Neue Version des Ausgangsdokuments",
+  // 31.10.2026 · FEHLER 72 — DOK-SCHLANK (`lib/dokument/ablage.js#vorgaengerAuslagern`) :
+  // la version précédente, dépassée par la neuve et sans signature ni sortie,
+  // part aux archives. Le balayage voyait le code, la table non (k1676 ②).
+  ausgangsdokument_version_archiviert: "Vorversion des Ausgangsdokuments archiviert",
   ausgangsdokument_exportiert: "Ausgangsdokument als PDF ausgegeben",
   ausgangsdokument_gesendet: "Ausgangsdokument versendet",
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
@@ -249,6 +253,9 @@ export const AKTION_LABEL = {
   // Lohnmanager a ses deux codes — poser et reprendre se lisent sous leur nom.
   azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
   azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
+  // 30.10.2026 · K1-AZK : les réglages de l'AZK (« gültig ab », append-only — lohn/azkEinstellungen.js).
+  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert",
+  azk_einstellung_zurueckgenommen: "AZK-Einstellung zurückgenommen",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
   // 25.09.2026 — LE FILET QUI N A PAS PU ETRE POSE. Une restauration ecrit
@@ -274,11 +281,17 @@ export const AKTION_LABEL = {
   baustelle_name_entfernt: "Baustellen-Name entfernt",
   baustelle_teilweise_geloescht: "Baustelle teilweise gelöscht", // 03.09 (19 h), K-1691 : cascade partielle nommee
   baustelle_umbenannt: "Baustelle umbenannt",
+  // 31.10.2026 · FEHLER 72 — Meldung 11, la porte de retour du Ausgabe-QR
+  // (`material/baustellenQr.js#baustellenQrEntziehen`) : le jeton de la
+  // Baustelle est retiré, il ne vaut plus. Libellé pris au toast de l'écran
+  // (« Ausgabe-QR-Code gesperrt — er gilt nicht mehr »).
+  baustellen_qr_entzogen: "Ausgabe-QR-Code der Baustelle gesperrt",
   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
   kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
+  baustellen_adresse_kopiert: "Baustellen-Adresse übernommen", // 30.10.2026 W1-h 06-H1 : l ancien nom vit encore ailleurs, l adresse est copiée
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
@@ -761,7 +774,7 @@ export const AKTION_LABEL = {
   psa_bestellung_geloescht: "PSA-Bestellung gelöscht",
   qr_einzel_kategorie_gesetzt: "QR-Kategorie gesetzt",
   re_gesetzt: "Rechnungsnummer gesetzt",
-  rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet",
+  rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet", erloes_schicht_zugeordnet: "Rechnung der Schicht zugeordnet (Erlös)", erloes_schicht_entfernt: "Rechnung von der Schicht entfernt (Erlös)",   // QCM A1 · K1-ERLOES
   rechnung_manuell_entfernt: "Von Hand erfasste Rechnung entfernt",
   rechnung_manuell_erfasst: "Rechnung von Hand erfasst",
   rechnung_manuell_zugeordnet: "Rechnung von Hand zugeordnet",
@@ -1160,6 +1173,7 @@ export const AKTION_LABEL = {
   unterkunft_el_marke_entfernt: "Unterkunft-EL-Marke entfernt",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
   papierkorb_wiederhergestellt: "Aus dem Papierkorb wiederhergestellt",
+  papierkorb_endgueltig_geloescht: "Aus dem Papierkorb endgültig gelöscht",   // QCM K12.8b (Inhaber 30.10.2026) : der ausdrückliche Griff des Administrators
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",
   buero_bearbeitet: "Büro-Eintrag bearbeitet",

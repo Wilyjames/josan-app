@@ -301,7 +301,7 @@ export function matKategorieIcon(k) {
 /** Aplati le matériel programmé dans la mosaïque en lignes de mouvement,
  *  enrichies (Baustelle, date du jour, statut du jour). Plus récentes d'abord. */
 export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckgaben = [] } = {}) {
-  const out = [];
+  const out = []; const statusJe = new Map(); // K4-PERF-MATERIAL 30.10 : materialPlanStatus ne lit de `m` que `name` et `artikelId` — un calcul par (artikelId, nom, Baustelle), pas par ligne (la chaîne était quadratique)
   (weeks || []).forEach((w, wi) => {
     // AUDIT G16 — UN BLOC NULL NE DOIT PAS ÉTEINDRE TOUT LE MATÉRIEL.
     // Le reste de la chaîne (weekEinsaetze, packWeek, les boucles LN, le
@@ -319,7 +319,7 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
         if (!clean(m && m.name)) return; // keine leeren Platzhalter im Verlauf
         const dtag = m.tag ?? 0;
         const date = dayDate(w.monday, dtag);
-        const ableitung = materialPlanStatus(m, titel(dtag), inventar, bewegungen, rueckgaben);
+        const sk = `${typeof (m && m.artikelId)}:${m && m.artikelId}\u0001${typeof (m && m.name)}:${m && m.name}\u0001${titel(dtag)}`; if (!statusJe.has(sk)) statusJe.set(sk, materialPlanStatus(m, titel(dtag), inventar, bewegungen, rueckgaben)); const ableitung = statusJe.get(sk);
         out.push({
           wi, bi, mi, tag: w.tag, monday: revDate(w.monday), baustelle: titel(dtag),
           dtag, date, dateIso: date ? isoDay(date) : null,
@@ -355,10 +355,10 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
  * nach Abschluss der Prüfung nachvollziehbar bleiben.
  */
 export function materialDokumentVerlauf(weeks, {
-  inventar = [], bewegungen = [], rueckgaben = [], audit = [],
+  inventar = [], bewegungen = [], rueckgaben = [], audit = [], plan: planGerechnet = null,   // K4-PERF-MATERIAL : `plan` = le `materialVerlauf` des MÊMES entrées, déjà calculé par l'appelant
 } = {}) {
   const artikel = new Map((inventar || []).map((a) => [a.id, a]));
-  const plan = materialVerlauf(weeks, { inventar, bewegungen, rueckgaben }).map((v) => ({
+  const plan = (Array.isArray(planGerechnet) ? planGerechnet : materialVerlauf(weeks, { inventar, bewegungen, rueckgaben })).map((v) => ({
     ...v, id: `plan:${v.wi}:${v.bi}:${v.mi}`, quelle: "planung", aktion: "Planung",
     ts: v.date ? v.date.toISOString() : v.monday ? v.monday.toISOString() : null,
     dokumentation: null, fotoId: null, fotoName: null,
@@ -1788,7 +1788,7 @@ export function baustelleEnde(weeks, baustelleName) {
   for (const w of weeks || []) {
     const monday = w && w.monday ? revDate(w.monday) : null;
     if (!monday || isNaN(monday)) continue;
-    for (const b of w.blocks || []) {
+    for (const b of w.blocks || []) { if (!b) continue;   // K4-FIX-ENGPASS-NULL (AUDIT G16) : un bloc null se saute, comme dans materialVerlauf
       const titel = (b.titles || []).find(Boolean) || "";
       if (normName(titel) !== ziel) continue;
       for (let d = 0; d < 7; d++) {
@@ -2872,7 +2872,7 @@ export function materialKachel(weeks, { matmin = {}, inventar = null, bewegungen
   // reellement dehors (draussen/nachbestellen faux).
   const inv = hatInventar ? lagerInventar(inventar, verlauf, { now, bewegungen, verbrauch }) : [];
   return {
-    positionen: (weeks || []).reduce((s, w) => s + (w.blocks || []).reduce((x, b) => x + (b.mat || []).length, 0), 0),
+    positionen: (weeks || []).reduce((s, w) => s + ((w && w.blocks) || []).reduce((x, b) => x + ((b && b.mat) || []).length, 0), 0),   // K4-FIX-ENGPASS-NULL (AUDIT G16) : semaine ou bloc null = 0
     materialien: hatInventar ? inv.length : bestand.length,
     radar: planDraussenVorwochen(bestand, now).length,
     nachbestellen: hatInventar ? inventarRadar(inv).length : nachbestellRadar(bestand, matmin).length,

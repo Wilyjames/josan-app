@@ -658,16 +658,21 @@ await alsServer();
 await erwarte("re-Bestätigung MA comptée avec les horaires courants (07:05–16:00 = 505)", aggMin(M1, "2026-07-20"), [], 505);
 await erwarte("total M1 après toute la séquence = 1615", aggTotal(M1), [], 1615);
 
-// — einsatzplaner : métadonnées de Bestätigung OUI, colonnes techniques NON —
-await als("einsatzplaner", U.planer);
-await erwarteAffected("einsatzplaner repousse une deadline (bestaetigung_meta)", `update public.zuweisungen set deadline_am = now() + interval '2 days' where id = $1`, [Z1], 1);
+// — einsatzleiter : métadonnées de Bestätigung OUI, colonnes techniques NON —
+//   30.10.2026 (K05.4b) : l'acteur était `einsatzplaner`, rôle désactivé par
+//   défaut depuis le retrait. Les droits visés ici (plan.write, mitarbeiter
+//   quelle='migration', material.planen) sont portés dans le standard par
+//   `einsatzleiter` (seed.sql, mêmes lignes que l'ancien rôle). Zusicherungen
+//   signe pour signe les mêmes — seul l'acteur change.
+await als("einsatzleiter", U.leiter);
+await erwarteAffected("einsatzleiter repousse une deadline (bestaetigung_meta)", `update public.zuweisungen set deadline_am = now() + interval '2 days' where id = $1`, [Z1], 1);
 await erwarteFehler("PERSONNE ne force la version d'un Schicht (technique)", `update public.schichten set version = 99 where id = '${S1}'`, [], "Technische Spalten");
 await erwarteFehler("… ni son source_key", `update public.schichten set source_key = 'plan:forge' where id = '${S1}'`, [], "Technische Spalten");
 
 // — chemin dual du repository (§6) : fiches minimales & catalogue à la volée —
-await erwarteAffected("einsatzplaner crée une fiche minimale quelle='migration'", `insert into public.mitarbeiter (name, quelle, migration_status, source_key) values ('Neu Ausdemplan', 'migration', 'review', 'ma:neu-ausdemplan')`, [], 1);
+await erwarteAffected("einsatzleiter crée une fiche minimale quelle='migration'", `insert into public.mitarbeiter (name, quelle, migration_status, source_key) values ('Neu Ausdemplan', 'migration', 'review', 'ma:neu-ausdemplan')`, [], 1);
 await erwarteFehler("… mais pas de fiche régulière (réservé mitarbeiter.write)", `insert into public.mitarbeiter (name) values ('Regulaer')`, [], "row-level security");
-await erwarteAffected("einsatzplaner crée une entrée de catalogue (material.planen)", `insert into public.material_katalog (name) values ('Schrankenzaun')`, [], 1);
+await erwarteAffected("einsatzleiter crée une entrée de catalogue (material.planen)", `insert into public.material_katalog (name) values ('Schrankenzaun')`, [], 1);
 await erwarteAffected("… mais ne gère pas le catalogue (min_bestand : 0 ligne)", `update public.material_katalog set min_bestand = 5 where name = 'Schrankenzaun'`, [], 0);
 await alsServer();
 
@@ -742,18 +747,51 @@ await erwarte("check-in horodaté par le serveur (am = maintenant)", `select am 
 await erwarteAffected("MA tente d'antidater un check-in (Z3)", `insert into public.checkins (zuweisung_id, am) values ($1, timestamptz '2020-01-01 07:00+00')`, [Z3], 1);
 await erwarte("… l'antidatage est écrasé côté serveur (puenktlichkeit fiable)", `select am > now() - interval '1 minute' from public.checkins where zuweisung_id = $1`, [Z3], "true");
 
-// — einsatzplaner : lit TOUT le planning, mais ni Verlauf ni agrégats —
+// — einsatzleiter : lit TOUT le planning, mais ni Verlauf ni agrégats —
+//   30.10.2026 (K05.4b) : les LECTURES étaient mesurées sous `einsatzplaner`,
+//   désactivé par défaut depuis le retrait. Elles passent sur `einsatzleiter`,
+//   qui porte plan.select/mitarbeiter.select/presence.select/material.select
+//   dans le standard. Les attentes sont inchangées (mêmes totaux).
 await alsServer();
 const totP2 = await wert(`select count(*) from public.presence`); // le MA vient d'en déposer une
+await als("einsatzleiter", U.leiter);
+await erwarte(`einsatzleiter lit tous les Schichten (${totS})`, `select count(*) from public.schichten`, [], totS);
+await erwarte(`einsatzleiter lit toutes les Zuweisungen (${totZ})`, `select count(*) from public.zuweisungen`, [], totZ);
+await erwarte(`einsatzleiter lit toutes les Baustellen (${totB})`, `select count(*) from public.baustellen`, [], totB);
+await erwarte(`einsatzleiter lit toutes les presences (${totP2}, y c. la nouvelle du MA)`, `select count(*) from public.presence`, [], totP2);
+await erwarte(`einsatzleiter lit le matériel (${totMB})`, `select count(*) from public.material_bewegungen`, [], totMB);
+// Les deux refus portés sur l'acteur QUI LIT le planning : sans cela ils
+// seraient vrais pour rien (un rôle sans droit ne lit de toute façon rien).
+await erwarte("einsatzleiter ne lit pas le Verlauf global (0 ligne)", `select count(*) from public.event_log`, [], 0);
+await erwarteFehler("einsatzleiter ne lit pas les tables agg_* (§3.4 — vues stats plus tard)", `select count(*) from public.agg_ma_stunden`, [], "permission denied");
+// Les invariants NÉGATIFS gardent leur acteur d'origine : `einsatzplaner`.
+// Les porter sur `einsatzleiter` AFFAIBLIRAIT la mesure — planungs_faelle est
+// justement réservé à Einsatzleiter/direction et passerait de 0 à 3.
 await als("einsatzplaner", U.planer);
-await erwarte(`einsatzplaner lit tous les Schichten (${totS})`, `select count(*) from public.schichten`, [], totS);
-await erwarte(`einsatzplaner lit toutes les Zuweisungen (${totZ})`, `select count(*) from public.zuweisungen`, [], totZ);
-await erwarte(`einsatzplaner lit toutes les Baustellen (${totB})`, `select count(*) from public.baustellen`, [], totB);
-await erwarte(`einsatzplaner lit toutes les presences (${totP2}, y c. la nouvelle du MA)`, `select count(*) from public.presence`, [], totP2);
-await erwarte(`einsatzplaner lit le matériel (${totMB})`, `select count(*) from public.material_bewegungen`, [], totMB);
 await erwarte("einsatzplaner ne lit pas le Verlauf global (0 ligne)", `select count(*) from public.event_log`, [], 0);
 await erwarteFehler("einsatzplaner ne lit pas les tables agg_* (§3.4 — vues stats plus tard)", `select count(*) from public.agg_ma_stunden`, [], "permission denied");
 await erwarte("einsatzplaner ne voit pas les planungs_faelle (réservés Einsatzleiter/direction)", `select count(*) from public.planungs_faelle`, [], 0);
+
+// — K05.4b : LE RETRAIT LUI-MÊME (Inhaber, QCM 30.10.2026) —
+//   « einsatzplaner » est désactivé par défaut : zéro droit dans
+//   role_permissions, et chaque porte le refuse. Cet essai tient le retrait
+//   contre une RE-SEMAILLE : si `supabase/seed.sql` lui rend une seule ligne,
+//   il tombe. C'est la même propriété que la clause ⑦ du banc
+//   src/__tests__/rechte/k05-4b-einsatzplaner-pglite.test.js, mesurée ici dans
+//   l'ordre du réel (db-test joue toutes les migrations, PUIS la graine).
+await alsServer();
+await erwarte("K05.4b : einsatzplaner ne porte AUCUN droit dans role_permissions",
+  `select count(*) from public.role_permissions where rolle = 'einsatzplaner'::public.rolle`, [], 0);
+await erwarte("K05.4b : … et aucun droit d'ÉCRITURE non plus",
+  `select count(*) from public.role_permissions where rolle = 'einsatzplaner'::public.rolle and permission ~ '\\.(write|anlegen|planen|erfassen)$'`, [], 0);
+await erwarte("K05.4b : la valeur d'enum reste (une valeur d'enum ne se retire pas)",
+  `select count(*) from pg_enum e join pg_type t on t.oid = e.enumtypid where t.typname = 'rolle' and e.enumlabel = 'einsatzplaner'`, [], 1);
+await als("einsatzplaner", U.planer);
+await erwarte("K05.4b : à la porte, il ne lit plus un seul Schicht (0 ligne)", `select count(*) from public.schichten`, [], 0);
+await erwarte("K05.4b : … ni une seule Baustelle", `select count(*) from public.baustellen`, [], 0);
+await erwarteAffected("K05.4b : … et il n'écrit plus le planning (0 ligne touchée)",
+  `update public.schichten set datum = datum where id = '${S1}'`, [], 0);
+await alsServer();
 
 // — einsatzleiter : voit et traite les planungs_faelle —
 await als("einsatzleiter", U.leiter);
@@ -1109,8 +1147,10 @@ await erwarte(
 // Visibilité RLS des erinnerungen
 await als("mitarbeiter", U.ma1);
 await erwarte("le MA ne lit pas les erinnerungen (RLS → 0)", `select count(*) from public.erinnerungen`, [], 0);
-await als("einsatzplaner", U.planer);
-await erwarte("l'Einsatzplaner lit les erinnerungen", `select count(*) > 0 from public.erinnerungen`, [], "true");
+// 30.10.2026 (K05.4b) : lecture portée sur `einsatzleiter` (erinnerungen.select
+// au standard) — `einsatzplaner` est désactivé par défaut depuis le retrait.
+await als("einsatzleiter", U.leiter);
+await erwarte("l'Einsatzleiter lit les erinnerungen", `select count(*) > 0 from public.erinnerungen`, [], "true");
 await alsServer();
 
 // ===========================================================================
@@ -1152,17 +1192,20 @@ await db.query(`delete from public.push_subscriptions where endpoint = 'https://
 await als("mitarbeiter", U.ma1);
 
 // created_by forcé à auth.uid() pour les clients JWT (durcissement P1)
-await als("einsatzplaner", U.planer);
+// 30.10.2026 (K05.4b) : l'acteur était `einsatzplaner`. Ce durcissement veut un
+// compte qui PEUT insérer, sinon il ne prouve rien ; c'est `einsatzleiter`
+// depuis le retrait. La propriété mesurée est la même : auth.uid() écrase.
+await als("einsatzleiter", U.leiter);
 await erwarte(
   "INSERT schichten : created_by forgé → écrasé par auth.uid()",
   `insert into public.schichten (baustelle_id, datum, created_by) values ('${B3}', date '2026-08-20', '${U.ma1}') returning created_by`,
-  [], U.planer
+  [], U.leiter
 );
 const SL1 = await wert(`select id from public.schichten where baustelle_id = $1 and datum = date '2026-08-20'`, [B3]);
 await erwarte(
   "INSERT zuweisungen : created_by forgé → écrasé par auth.uid()",
   `insert into public.zuweisungen (schicht_id, mitarbeiter_id, created_by) values ('${SL1}', '${M3}', '${U.ma1}') returning created_by`,
-  [], U.planer
+  [], U.leiter
 );
 await als("einsatzleiter", U.leiter);
 await erwarte(
@@ -3072,6 +3115,11 @@ abschnitt("EXT-33 E01 — backfill_woche_ersetzen : une semaine, une transaction
 // porte x-schreib-intent ; absente si l'écriture est annulée ; un en-tête
 // absent ou mal formé ne gêne jamais l'écriture ; lisible par son seul auteur.
 // ---------------------------------------------------------------------------
+// 30.10.2026 (K05.4b) : l'AUTEUR de l'écriture était `U.planer` (einsatzplaner),
+// désactivé par défaut depuis le retrait — il ne peut plus écrire app_state, et le
+// bloc tombait sur un 42501 non rattrapé. C'est `U.leiter` (einsatzleiter) qui tient
+// ce rôle désormais. La propriété est inchangée : la quittance n'est lisible que par
+// son auteur, `U.tl` restant « l'autre compte ».
 abschnitt("EXT-33 S03 — schreib_quittung : l'écriture arrivée laisse sa quittance");
 {
   const I1 = "6f1c2b9e-3a4d-4e5f-8a7b-0c1d2e3f4a51", I2 = "6f1c2b9e-3a4d-4e5f-8a7b-0c1d2e3f4a52", I3 = "6f1c2b9e-3a4d-4e5f-8a7b-0c1d2e3f4a53";
@@ -3083,7 +3131,7 @@ abschnitt("EXT-33 S03 — schreib_quittung : l'écriture arrivée laisse sa quit
   try { await quittungen(); } catch { tabelleDa = false; }
   if (tabelleDa) ok("la table schreib_quittungen existe"); else ko("la table schreib_quittungen n'existe pas");
 
-  await alsMitClaims(U.planer);
+  await alsMitClaims(U.leiter);
   await kopf({ "x-schreib-intent": I1, "content-type": "application/json" });
   await db.query(`insert into public.app_state (key, value, version) values ($1, '{"n":1}'::jsonb, 1)`, [K]);
   await erwarte("écriture validée → quittance posée, version 1",
@@ -3110,14 +3158,14 @@ abschnitt("EXT-33 S03 — schreib_quittung : l'écriture arrivée laisse sa quit
   await db.query(`update public.app_state set value = '{"n":5}'::jsonb, version = 5 where key = $1`, [K]);
   await kopf(null);
 
-  await als("disposition", U.planer);
+  await als("disposition", U.leiter);
   await erwarte("l'auteur demande : I3 arrivée, version 5",
     `select (public.schreib_quittung($1::uuid) ->> 'version')`, [I3], "5");
   await erwarte("… une intention inconnue : angekommen = false",
     `select (public.schreib_quittung($1::uuid) ->> 'angekommen')`, [I2], "false");
   await erwarte("l'auteur lit SES quittances (RLS)", `select count(*) from public.schreib_quittungen where key = $1`, [K], 2);
   await erwarteFehler("aucune écriture cliente dans schreib_quittungen",
-    `insert into public.schreib_quittungen (intent, key, profil) values (gen_random_uuid(), 'x', $1)`, [U.planer], "permission denied");
+    `insert into public.schreib_quittungen (intent, key, profil) values (gen_random_uuid(), 'x', $1)`, [U.leiter], "permission denied");
   await als("teamleiter", U.tl);
   await erwarte("un AUTRE compte ne voit pas ces quittances (RLS)", `select count(*) from public.schreib_quittungen where key = $1`, [K], 0);
   await erwarte("… et sa question sur I3 dit « pas arrivée »",

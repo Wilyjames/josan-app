@@ -50,6 +50,10 @@ import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrg
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
+//  30.10.2026 · QCM Q-143 (W1K.2) : die drei Glocken dieses Wächters sind
+//  genau die, die der Befund 08-B2/B9 beim Namen nennt. Geht eine Familie
+//  an den Server, schweigt sie hier — eine Familie hat einen Besitzer.
+import { waechterUhrLesen, serverFuehrt, WAECHTER_FAMILIEN } from "../../notifications/waechterUhr.js";
 import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR,
   laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js";
@@ -91,7 +95,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     queryFn: () => fgVorschlagRepository.liste(), enabled: !!aktiv });
   const qD = useQuery({ queryKey: DISTANZ_QK,
     queryFn: () => distanzRepository.lesen(), enabled: !!aktiv });
-  const verbrauch = useVerbrauchEinstellungen();
+  const verbrauch = useVerbrauchEinstellungen({ enabled: !!aktiv });   // W1-k : éteint, il ne lit rien
   // Lot G du 455 : les deux avis du concept §16 (besoin ouvert, Leerstand) lisent
   // les contrats et les réglages du module, sous les MÊMES clés que l'écran.
   const qVt = useQuery({ queryKey: ["unterkunft", "vertraege"],
@@ -228,7 +232,9 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     const regeln = qRg.isSuccess && qRg.data ? qRg.data : REGELN_STANDARD;
     const heute = heuteIso();
     (async () => {
-      if (unterkuenfte && zuordnungen && vertraege) {
+      const uhr = await waechterUhrLesen();
+      if (unterkuenfte && zuordnungen && vertraege
+        && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_LEERSTAND)) {
         const l = leerstandGlocken({ unterkuenfte, zuordnungen, vertraege, heute,
           warnAuslastung: regeln.warnAuslastung, tt });
         await tore.leerstand.lauf(sollSignatur(l.lot, l.sollIds), async () => {
@@ -237,7 +243,8 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
             typen: [UK_LEERSTAND_TYP], sollIds: l.sollIds });
         });
       }
-      if (unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)) {
+      if (unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)
+        && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_BEDARF)) {
         const b = bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
           baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,
           regeln, heute, tt });
@@ -273,11 +280,14 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       mitarbeiter: Array.isArray(mitarbeiter) ? mitarbeiter : [], tt });
     if (f.ohneKonto.length)
       console.warn("[unterkunft] freigegeben ohne Mitarbeiter-ID — kein Empfänger:", f.ohneKonto);
-    tore.freigabe.lauf(sollSignatur(f.lot, f.sollIds), async () => {
-      if (f.lot.length) await notificationsRepository.sendeAlle(f.lot);
-      await notificationsRepository.raeumeAuf({ praefix: UK_FREIGABE_PRAEFIX,
-        typen: [UK_FREIGABE_TYP], sollIds: f.sollIds });
-    }).catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
+    (async () => {
+      if (serverFuehrt(await waechterUhrLesen(), WAECHTER_FAMILIEN.UK_FREIGABE)) return;
+      await tore.freigabe.lauf(sollSignatur(f.lot, f.sollIds), async () => {
+        if (f.lot.length) await notificationsRepository.sendeAlle(f.lot);
+        await notificationsRepository.raeumeAuf({ praefix: UK_FREIGABE_PRAEFIX,
+          typen: [UK_FREIGABE_TYP], sollIds: f.sollIds });
+      });
+    })().catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
   }, [aktiv, mitarbeiter, qEnt.isSuccess, qEnt.data]);
 
   return null;

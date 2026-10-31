@@ -190,9 +190,10 @@ describe("S08 · KONF2 ⑤ — un champ d'argent n'est plus offert a qui ne peut
   
   it("le garde lit LA MEME regle que la serrure, sans imiter la porte du reseau", () => {
     const serrure = lies("src/lib/lohnsaetze.js");
-    // `darfLohnsaetze` EST `ansichtenVon(drole).includes("loehne")`
-    expect(serrure).toContain('return ansichtenVon(drole).includes("loehne");');
-    expect(serrure).toContain("if (darfLohnsaetze(drole)) {");
+    // 30.10.2026 · QCM R1 (Inhaber) : `darfLohnsaetze` lit le droit propre `lohn.saetze_lesen` ;
+    // la serrure refuse toujours, nommément, qui VOIT le menu sans écrire.
+    expect(serrure).toContain('return rechtOderStandard("lohn.saetze_lesen", drole, ["master", "chefin", "lohn"]);');
+    expect(serrure).toContain('if (darfLohnsaetze(drole) || ansichtenVon(drole).includes("loehne")) {');
     // etalon n°155 : le client n'imite pas la serrure sur le chemin de LECTURE
     expect(APP).toContain("await stammdatenLesen()");
     expect(APP).not.toMatch(/darfLohnsaetze[\s\S]{0,200}stammdatenLesen/);
@@ -220,7 +221,7 @@ describe("S08 · KONF2 ⑤ — un champ d'argent n'est plus offert a qui ne peut
 describe("S08 · KONF2 ④ — ce que la premiere passe a pose reste pose", () => {
   it("la composition geerbt/eigen tient dans les DEUX vues", () => {
     expect(APP).toContain("const h=satzHerkunft(sd,id,r.funktion,r.date);");
-    expect(BEREICH).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion);");
+    expect(BEREICH).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion, r.date);");   // Inhaber 30.10.2026 : der Satz des Tages, wie APP
     for (const src of [APP, BEREICH]) {
       expect(src).toContain('tt("geerbt")');
       expect(src).toContain('tt("fest")');

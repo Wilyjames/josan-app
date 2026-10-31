@@ -50,7 +50,7 @@ import { clean, euro } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { darfLohnsaetze } from "../../../lib/lohnsaetze.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
+import { darfLohnsaetzePflegen } from "../../../lib/lohnsaetze.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
 import {
   KONDITION_ARTEN, KONDITION_ART_LABEL,
   konditionFehler, konditionHistorie, konditionSerien,
@@ -85,7 +85,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
   // refusait. L'ecran demande donc aussi la garde qu'il pousse — pas une
   // seconde liste de roles, LA MEME garde, qui lit la surcharge vivante.
   const wacheFehler = useSchreibWache("lohn", "konditionenSetzen");
-  const darf = darfLohnsaetze(drole) && !wacheFehler;
+  const darf = darfLohnsaetzePflegen(drole) && !wacheFehler;   // QCM R1 : saisir = `lohn.saetze_pflegen`
   // Le refus se dit AVANT le clic : `title` porte la phrase, jamais une
   // chaîne vide qui laisserait le bouton muet (règle de la maison, 09.08).
   // Et c'est LA MÊME phrase que celle que la porte jette (`konditionRechtText`)

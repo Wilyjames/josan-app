@@ -3074,12 +3074,11 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "ergebnis": "ok",
     "werte": [
      {
       "was": "Urlaubskonto M16",
-      "wert": "unverändert"
+      "wert": "2026 · Anspruch 0 · Übertrag 0"
      }
     ]
    },
@@ -3088,21 +3087,21 @@
      "profil": "lohn",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten",
-     "zustand": "Refus, nur lesen"
+     "zustand": "Konto gesetzt (Lohn schreibt, QCM B7 b)"
     },
     {
      "profil": "verwaltung",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten",
-     "zustand": "unverändert"
+     "zustand": "Konto 2026 · Anspruch 0 · Übertrag 0"
     }
    ],
    "kontrollen": [
-    "WRONG ACTOR"
+    "GOOD ACTOR"
    ],
    "deckt": [
     "tor:verwaltungRepository.urlaubSpeichern",
-    "kontrolle:verwaltungRepository.urlaubSpeichern|WRONG ACTOR",
+    "kontrolle:verwaltungRepository.urlaubSpeichern|GOOD ACTOR",
     "ansicht:urlaubverw",
     "kette:T17"
    ],
@@ -3118,9 +3117,9 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Lohnbuchhaltung, en relisant M16, essaie de poser elle-même son Urlaubskonto 2026 : le domaine est celui de la Verwaltung, la porte refuse et nomme le domaine",
+   "text": "La Lohnbuchhaltung, en relisant M16, pose elle-même son Urlaubskonto 2026 : depuis le QCM B7 b (Inhaber 30.10.2026 : « la paie voit les jours des congés et peut lire et écrire ») la porte est celle du domaine « urlaubkonto » et la laisse passer ; la Verwaltung relit le même konto. (L'id garde « refus » : il porte les preuves du banc.)",
    "rezept": {
-    "familie": "urlaubskonto-refus",
+    "familie": "urlaubskonto-setzen",
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ]

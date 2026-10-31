@@ -21,7 +21,7 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { sGet } from "../../../lib/storage.js";
-import { isoDay } from "../../../lib/dates.js";
+import { isoDay, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
 import { FUNKTIONS_KATALOG, funktionsCode, normFunktion } from "../../../lib/funktionen.js";
 import { kategorienAusDaten, nachweisReihe } from "../../../modules/lohn/nachweis.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
@@ -31,7 +31,7 @@ import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
 import { unterkunftRepository } from "../../../modules/unterkunft/repository.js";
 import { materialRepository } from "../../../modules/material/repository.js";
 import { ct } from "../../../modules/statistik/logic.js";
-import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
+import { weltBauen, WELT_J0, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
   winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen, winterJalonMessen } from "./messung.js";
@@ -724,5 +724,92 @@ describe("le monde est rejouable", () => {
     expect(b.ids.dokumente.length).toBe(a.ids.dokumente.length);
     W = await mondeMitLohn(DATENSATZ.periode.bis);
     expect([...basis(W).values()].reduce((s, r) => s + r.lohnCt, 0)).toBe(ct(91500));
+  }, 300000);
+});
+
+// ============================================================
+//  REP.1 DANS LE MONDE — la serrure du TÜV aux DEUX portes de la Zuordnung
+//
+//  31.10.2026 · train r363.4s. REP.1 (`cf332e112`, décision de l'Inhaber
+//  « REP.1 an beiden Zuordnungstüren ») est arrivée par le train, et la
+//  WELT EST PLUS VIEILLE QU'ELLE : deux des huit véhicules portent un TÜV
+//  qui expire DANS la fenêtre — exprès, les chaînes T10 ⑤ et ⑥ du Drehbuch
+//  s'appuient dessus (ancres `fuhrpark-tuev`, `fuhrpark-nachuntersuchung`).
+//  Jusqu'ici AUCUNE clause du monde ne mesurait la serrure : elle se
+//  manifestait seulement en JETANT au milieu de la pose (étape ⑤) dès qu'un
+//  rebâti tombait après le 03.12. Le monde couvre donc REP.1 lui-même
+//  désormais, aux DEUX portes, au mot près.
+//
+//  Les jours viennent du SOL (`tuevBis` du véhicule, `berlinTagPlus`) :
+//  jamais un « aujourd'hui » réel, jamais `toISOString` pour un jour.
+// ============================================================
+describe("REP.1 · le TÜV périmé ferme les deux portes de la Zuordnung", () => {
+  /** Minuit LOCAL d'un jour calendaire, par ses trois nombres. */
+  const tagUhr = (tag) => { const [j, m, t] = tag.split("-").map(Number); return new Date(j, m - 1, t); };
+  const SPERRE = "TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)";
+
+  // Le J0 n'est pas un littéral choisi ici : c'est le stand du SEMIS DE SEPTEMBRE, le
+  // même fichier et le même mot que `generieren.mjs` exige (l. 322). Sans cette clause,
+  // n'importe quel jour antérieur au premier TÜV périmé rendrait le banc vert, et la
+  // constante aurait pu dériver loin de sa source sans que rien ne le dise.
+  it("WELT_J0 est le stand du semis de septembre, lu dans WELT-D0-DUMP.json", () => {
+    const dump = JSON.parse(readFileSync(new URL("../../../../docs/AUTOPILOT/VT2609/WELT-D0-DUMP.json", import.meta.url), "utf8"));
+    const tagImStand = (/(\d{4}-\d{2}-\d{2})/.exec(String(dump.stand)) || [])[1];
+    expect(tagImStand, `le stand « ${dump.stand} » ne nomme pas de jour`).toBeTruthy();
+    expect(WELT_J0).toBe(berlinTag(tagImStand));
+    // et il précède bien la fenêtre : le stock est posé AVANT que le monde ne joue.
+    expect(WELT_J0 < DATENSATZ.periode.von).toBe(true);
+  });
+
+  it("un véhicule du monde dont le TÜV est périmé est refusé par `zuordnen` ET par `zuordnungPeriodeSpeichern`, au mot près", async () => {
+    // Le véhicule le plus tôt périmé du SOL, et la preuve qu'il expire DANS la fenêtre.
+    const fzSol = [...DATENSATZ.fahrzeuge].sort((a, b) => String(a.tuevBis).localeCompare(String(b.tuevBis)))[0];
+    expect(berlinTag(fzSol.tuevBis), "le SOL porte un TÜV qui expire dans la fenêtre").toBe(fzSol.tuevBis);
+    expect(fzSol.tuevBis >= DATENSATZ.periode.von && fzSol.tuevBis <= DATENSATZ.periode.bis).toBe(true);
+
+    // Le lendemain de l'expiration : le premier jour où la serrure doit mordre.
+    const tagNach = berlinTagPlus(fzSol.tuevBis, 1);
+    expect(tagNach > fzSol.tuevBis).toBe(true);
+
+    const uhrVorher = new Date();
+    try {
+      const w = await weltBauen();
+      const fahrzeugId = w.ids.fahrzeuge[fzSol.id];
+      expect(fahrzeugId, `le monde porte ${fzSol.kennzeichen}`).toBeTruthy();
+      // Un conducteur du monde AUTRE que le titulaire, donc porteur d'un permis valable
+      // (2029-12-31) : c'est bien le TÜV qui refuse, pas le permis.
+      const autre = maVon(DATENSATZ.fahrzeugZuordnung.find((z) => z.fahrzeugId !== fzSol.id).maId);
+
+      // ① porte immédiate — `fuhrparkRepository.zuordnen` (logic.js#fahrzeugNutzungssperre).
+      vi.setSystemTime(tagUhr(tagNach));
+      await expect(fuhrparkRepository.zuordnen({
+        fahrzeugId, mitarbeiterId: autre.id, mitarbeiterName: autre.name,
+        akteur: AKTEURE.fuhrpark.name, rolle: "fuhrpark",
+      })).rejects.toThrow(SPERRE);
+
+      // ② porte par PÉRIODE — jugée sur toute la période, donc même au jour du monde
+      //    l'horloge ne la sauve pas : `von` est après l'expiration. `grund` est donné
+      //    pour que le chevauchement (R12 §IV) ne refuse pas AVANT la serrure.
+      vi.setSystemTime(tagUhr(fzSol.tuevBis));
+      await expect(fuhrparkRepository.zuordnungPeriodeSpeichern({
+        fahrzeugId, mitarbeiterId: autre.id, mitarbeiterName: autre.name,
+        von: tagNach, bis: berlinTagPlus(tagNach, 3), akteur: AKTEURE.fuhrpark.name,
+        grund: "Bank REP.1 — Überschneidung mit Motiv, damit die TÜV-Sperre antwortet",
+        rolle: "fuhrpark",
+      })).rejects.toThrow(SPERRE);
+
+      // ③ LA CONTRE-ÉPREUVE, sans laquelle les deux premières prouveraient un refus
+      //    quelconque : AU JOUR DU MONDE (J0) le TÜV tient encore, et la même porte
+      //    avec le même couple ACCEPTE. La serrure mord sur la DATE, pas sur le geste.
+      vi.setSystemTime(tagUhr(WELT_J0));
+      expect(WELT_J0 < fzSol.tuevBis).toBe(true);
+      await expect(fuhrparkRepository.zuordnen({
+        fahrzeugId, mitarbeiterId: autre.id, mitarbeiterName: autre.name,
+        akteur: AKTEURE.fuhrpark.name, rolle: "fuhrpark",
+        grund: "Bank REP.1 — zweites Fahrzeug mit Motiv (R33)",
+      })).resolves.toBeTruthy();
+    } finally {
+      vi.setSystemTime(uhrVorher);
+    }
   }, 300000);
 });
