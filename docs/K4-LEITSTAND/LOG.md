@@ -412,3 +412,8 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 11:25Z LN DELTA 61862a719 (#36 6542741424, LN-Auflage 1) → Anspruch zuerst auf #36 6542749311, dann P63 session_01UVC4Sswj6tqdwtARHsTRmn. R22 nahm F84+ABW (6542729445). FEHLER-1q 6542742958: alle 8 Fälle besetzt.
 - 11:28Z P60 U5 b5874b4ef GRÜN (#43 6542776513). R20 Material-AR 4cd792378 GRÜN (#43 6542775765).
 - 11:29Z P60 FERTIG U5 GRÜN bei AUS (#43 6542776513), B1–B3 Runbook (B1 Parität wie P59-A1; systemisch über alle U-Lose!), N7 an U1/KERN: ZEILE_WARTET gibt Entfernen-Ankündigung nicht zurück, nachsenden ent=null — für bewachte Schlüssel (lnanfragen, antraege, zeitbefunde) relevant. → archiviert.
+- 11:31Z Paritäts-Befund systemisch gepostet (#43 6542790386). Übergabe 11:31Z gepusht (290f49fdd8). MA-Premium 15596f01d RENDU: Prüfer K1 zuerst; K4 stellt einen ab ~11:45Z, falls kein K1-Anspruch.
+- 11:32Z P61 Urteil Kraftstoff-AR adea2b1dc (FEHLER 86) GRÜN (#43 6542813148); wartet auf FERTIG, dann archivieren. P63 STATUS 11:32 (#36 6542817169).
+- 11:33Z P61 FERTIG 6542813148 GRÜN (FEHLER 86 adea2b1dc); 4 nicht bindende Befunde (Rückzahlungs-Zeile status fest 'erledigt', kraftstoffArWorte kennt filter.typ nicht → für F87 mitnehmen). gemeinsam-Tree 3b650cc21 byte-gleich auf LN 61862a719 + Material 4cd792378. → archiviert.
+- 11:35Z R20 GRÜN LN 61862a719 (#43 6542819610) → P63 angewiesen, kurz abzuschließen. FEHLER-1q meldete F83 ohne Prüfer; falsch: R21 nahm 82+83 um 11:22 (#36 6542727387) → FEHLER-1q berichtigt per send_message.
+- 11:38Z FEHLER 89 (D8 u8-betrieb c8db2636e, MA-Eigen-Schlüssel ohne Wache) → Besitzer Deploy D8, kein K4-Auftrag. Unterkunft-DELTA 45dce32eb → R24 nimmt. MAT3 DELTA 2/2 817257bc5 → Deploy.
