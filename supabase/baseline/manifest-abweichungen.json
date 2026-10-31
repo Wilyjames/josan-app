@@ -2780,6 +2780,12 @@
       "spalte:kv_zeilen_domaenen.spec",
       "tabelle:kv_zeilen",
       "tabelle:kv_zeilen_domaenen"
+    ],
+    "20261031500000": [
+      "funktion:d5_schreib_zeile_gleich(p_key text, p_teil text, p_id text, p_neu text)",
+      "funktion:d5_schreib_zeile_spec(p_key text)",
+      "koerper:d5_schreib_zeile_gleich(p_key text, p_teil text, p_id text, p_neu text)",
+      "koerper:d5_schreib_zeile_spec(p_key text)"
     ]
   }
 }

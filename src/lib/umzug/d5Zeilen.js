@@ -1,0 +1,99 @@
+// ============================================================
+//  K1-UMZUG-D5 (vormals U5, 31.10.2026) — JEDE DOMÄNE IHRE ZEILE :
+//  app:stammdaten, state:verwaltung, state:personalakte, state:qualis,
+//  state:fuhrpark, state:dispoprofiles — am KERN von K1-UMZUG-U1
+//  (066f9191b : kv_zeilen_setzen, storage.js zeilenTuerSetzen,
+//  lib/schreibZeile.js).
+//
+//  Server : je Domäne EINE Zeile in kv_zeilen_domaenen (Migration
+//  20261031500100), Spezifikation = d5_schreib_zeile_spec (20261031500000) =
+//  D5_SPEC hier ; die Bank umzug-d5/d5-spec-pglite vergleicht alle drei.
+//
+//  Schalter je Domäne : app_config.read_from["schreib_zeile.<d>"] = "ein"
+//  (KERN), Standard AUS. <d> = stammdaten, verwaltung, personalakte, qualis,
+//  fuhrpark, dispoprofile (die Spiegel-Domäne). AUS : alles wie heute.
+//
+//  ANMELDUNG (d5Anmelden, beim Laden dieses Moduls ; main.jsx lädt es) : wie
+//  zeilenDomaeneAnmelden des KERN, mit EINER Ausnahme für diese Schlüssel :
+//  ein Schlüssel, den DIESES Konto « en part » gelesen hat (Eigen-Weg,
+//  lib/kvEigen.js — das Mitarbeiter-Konto), bleibt beim Eigen-Weg. Die Tür
+//  schreibt die KV-Kopie mit den Rechten des Aufrufers ; ein MA-Konto hat dort
+//  kein Schreibrecht (Prod : 3 « verweigert » auf app:stammdaten) und verlöre
+//  sonst seinen heutigen Weg. Es gewinnt nichts, es verliert nichts.
+//
+//  Ist der Schalter an, schreiben die alten Doppel-Schreiber (Testflagge
+//  `v2:write_to = "tables"`) nicht mehr in die Spiegel-Tabellen fahrzeuge /
+//  dokument_typen (d5EinSchreiber) : eine Hand je Zeile.
+//
+//  Grenze (KERN) : app:stammdaten.mitarbeiter kennt Zahl-ids (sd_id, S04) ;
+//  kvEintraege.paareListe nimmt nur Zeichenketten — eine Geste an einer
+//  solchen Fiche geht den heutigen Weg (ZEILE_BLOB), sicher, nicht je Zeile.
+// ============================================================
+import { schreibZeile } from "../../data/backendFlag.js";
+import { zeilenTuerSetzen, DEMO, istTeamModus } from "../storage.js";
+import { zeileSchreiben } from "../schreibZeile.js";
+const W = (teil) => ({ teil, pfad: teil, form: "wert" });
+const O = (teil) => ({ teil, pfad: teil, form: "objekt" });
+const L = (teil) => ({ teil, pfad: teil, form: "liste" });
+
+export const D5_SPEC = Object.freeze([
+  { re: /^app:stammdaten$/, domaene: "stammdaten", teile: [
+    { ...L("mitarbeiter"), idAuchZahl: true }, O("austritte"), O("baustellenAdr"), O("rollen"), O("schreibrechte"),
+    O("nachweisSaetze"), O("psa"), W("kunden"), W("funktionen"), W("pausenregel"), W("imports"), W("preis"),
+    W("chefTel"), W("dispoPin"), W("verbrauch"), W("fuelBudget"), W("urlaubTage"), W("istToleranz"),
+    W("zielStunden"), W("dokumentRegel"),
+  ] },
+  { re: /^state:verwaltung$/, domaene: "verwaltung", teile: [
+    O("urlaubKonto"), L("maDokumente"), L("dokumentTypen"), L("dokumentTypenPapierkorb"), O("maFunktionen"),
+    L("schulungen"), L("schulungenPapierkorb"), L("psaArtikel"), L("psaArtikelPapierkorb"), L("psaBestellungen"),
+    L("psaBestellungenPapierkorb"), L("kostenPositionen"), L("kostenPapierkorb"), L("medizinischZugriffe"),
+    O("urlaubFreigaben"), O("uebertragVerfallGebucht"), W("urlaubVorlage"), W("dokumentTypenStandardVersion"),
+    W("dokumentTypenDublettenVersion"),
+  ] },
+  { re: /^state:personalakte$/, domaene: "personalakte", teile: [O("dokumente"), L("medizinischZugriffe")] },
+  { re: /^state:qualis$/, domaene: "qualis", teile: [{ teil: "", pfad: null, form: "liste" }] },
+  { re: /^state:fuhrpark$/, domaene: "fuhrpark", teile: [
+    L("fahrzeuge"), L("zuordnungen"), W("einstellungen"), L("ereignisse"), L("kfzKosten"), L("versicherungen"),
+    O("fuehrerscheine"), L("protokolle"), L("dokumente"), L("fahrzeugAnfragen"),
+  ] },
+  { re: /^state:dispoprofiles$/, domaene: "dispoprofile", teile: [{ teil: "", pfad: null, form: "objekt" }] },
+]);
+
+export const D5_SCHLUESSEL = Object.freeze(["app:stammdaten", "state:verwaltung", "state:personalakte",
+  "state:qualis", "state:fuhrpark", "state:dispoprofiles"]);
+export const D5_DOMAENEN = Object.freeze(D5_SPEC.map((s) => s.domaene));
+
+/** Die Spezifikation eines Schlüssels ; demo: und fremde Schlüssel : null. */
+export function d5Spec(key) {
+  const s = D5_SPEC.find((x) => x.re.test(String(key || "")));
+  return s ? { domaene: s.domaene, teile: s.teile } : null;
+}
+
+/** Schalter `schreib_zeile.<domaene>` = "ein" (geladene Karte, kein Netz). Standard AUS. */
+export function d5SchreibZeile(domaene) {
+  try { return schreibZeile(domaene); } catch { return false; }
+}
+
+/** Die Spiegel-Tabelle gehört der Tür (eine Hand je Zeile) : der alte
+ *  Doppel-Schreiber hält still, sobald der Schalter der Domäne an ist. */
+export const d5EinSchreiber = (domaene) => d5SchreibZeile(domaene);
+
+/** Hat DIESES Konto den Schlüssel « en part » gelesen (Eigen-Weg) ? */
+const alsTeilGelesen = (key) => {
+  try { const st = typeof window !== "undefined" && window.storage; return !!(st && typeof st.alsTeilGelesen === "function" && st.alsTeilGelesen(key)); }
+  catch { return false; }
+};
+
+/** Meldet die sechs Domänen beim KERN an (idempotent : zeilenTuerSetzen ersetzt je Domäne). */
+export function d5Anmelden() {
+  for (const s of D5_SPEC) {
+    const spec = { domaene: s.domaene, teile: s.teile };
+    zeilenTuerSetzen({
+      domaene: s.domaene,
+      passt: (key) => !String(key || "").startsWith("demo:") && s.re.test(String(key || "")) && !alsTeilGelesen(key),
+      an: () => !DEMO && istTeamModus() && d5SchreibZeile(s.domaene),
+      schreiben: (key, wert, basis) => zeileSchreiben(key, wert, basis, spec),
+    });
+  }
+}
+d5Anmelden();
