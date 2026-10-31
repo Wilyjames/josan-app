@@ -36,7 +36,30 @@
 //                    Zelle, Abstand > 6 je Kanal) ;
 //    ⑧ klasse      : ein sichtbares Element trägt NUR Klassen, die keine Regel
 //                    der Seite kennt, und keinen style= (der Fall
-//                    .urlaubsentgelt-wahl).
+//                    .urlaubsentgelt-wahl) ;
+//  r363.6 · K1-CSS-AUDIT-2 (die offenen Mängel O1–O6 und zwei Befunde des
+//  Koordinators) :
+//    ②d angeschnitten (senkrecht) : ein Knopf steht in einem senkrecht
+//                    rollenden oder beschnittenen Kasten nur halb im Blick
+//                    (der Rollkasten « Josan denkt mit », die Personenliste
+//                    des Lohn-Monats am Telefon) ;
+//    ⑨ platzhalter : der Platzhalter eines leeren Felds ist breiter als das
+//                    Feld (gemessen mit der Schrift des ::placeholder) ;
+//    ⑩ kachel      : KPI-Kacheln (.kpis, .kf-zahlen) stehen am Telefon zu
+//                    dritt oder mehr untereinander, obwohl ihr Inhalt keine
+//                    halbe Breite braucht — oder eine Kachel wird von ihrer
+//                    Nachbarin gestreckt (> 32 px leere Fläche) ;
+//    ⑪ querrollen  : am Telefon rollt eine Tabelle mit Eingabefeldern quer
+//                    in ihrem Kasten, statt als Karten zu stehen ;
+//    ⑫ monat       : ein Monatsfeld (input[type=month]) zeigt die native
+//                    Darstellung des Browsers (« October 2026 ») statt der
+//                    deutschen Anzeige der Maison ;
+//    ⑬ taeuschend  : ein leeres Textfeld in einer Tabelle trägt einen
+//                    Platzhalter, der wie echte Daten aussieht (Ziffern, oder
+//                    der Wert einer anderen Zeile derselben Spalte) ;
+//    ⑭ kasten      : Kästchen und Radioknöpfe ohne Hausfarbe (accent-color
+//                    auto = Systemblau) im Lohn-Bereich, oder gemischt mit
+//                    Kästchen in Hausfarbe auf demselben Schirm.
 //  Fotos jedes Schirms nach --aus (Standard $BANK_TMP/css-qualitaet).
 //
 //    node scripts/r363/css-qualitaet-bank.mjs [--port 5195] [--basis http://localhost:5193]
@@ -79,6 +102,10 @@ export const SCHIRME = [
   ["stundenloehne-matrix", "loehne", []],
   ["stamm-rechte", "stamm", ["Rechte"]],
   ["ma-heute", "@ma", []],
+  // r363.6 · K1-CSS-AUDIT-2 : die Schirme der offenen Mängel
+  ["lohn-monat", "lohnauto", ["Lohn-Monat"]],
+  ["lohn-klaerung", "lohnauto", ["Klärung"]],
+  ["assistent", "assistent", []],
 ];
 const GROESSEN = [[1440, 900, "1440"], [390, 844, "390"]];
 
@@ -94,7 +121,13 @@ function messen() {
   const fest = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.position === "fixed" || (s.position === "sticky" && s.top !== "auto")) return true; } return false; };
   const sicht = (e) => { const r = e.getBoundingClientRect(); let L = r.left, T = r.top, R = r.right, B = r.bottom; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.overflowX !== "visible" || s.overflowY !== "visible") { const q = p.getBoundingClientRect(); if (s.overflowX !== "visible") { L = Math.max(L, q.left); R = Math.min(R, q.right); } if (s.overflowY !== "visible") { T = Math.max(T, q.top); B = Math.min(B, q.bottom); } } } return { left: L, top: T, right: R, bottom: B, width: R - L, height: B - T }; };
   const hatKasten = (e) => { const s = getComputedStyle(e); const bg = s.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor); const bgi = s.backgroundImage && s.backgroundImage !== "none"; const bd = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== "none"; return bg || bgi || bd; };
-  const r = { querscroll: Math.max(0, document.scrollingElement.scrollWidth - W), ausbruch: [], rand: [], angeschnitten: [], ueberlapp: [], reihe: [], umbruch: [], etikett: [], klasse: [], spalteZellen: [] };
+  const r = { querscroll: Math.max(0, document.scrollingElement.scrollWidth - W), ausbruch: [], rand: [], angeschnitten: [], ueberlapp: [], reihe: [], umbruch: [], etikett: [], klasse: [], platzhalter: [], kachel: [], querrollen: [], monat: [], taeuschend: [], kasten: [], hinweis: [], spalteZellen: [] };
+  // Auftragsziele von K1-CSS-AUDIT-2 : ②d, ⑪ und ⑭ zählen dort als Befund. Außerhalb dieser Ziele
+  // misst die Bank dieselbe Regel und meldet sie als HINWEIS (sichtbar, nicht gezählt) : der Auftrag
+  // verbietet eine globale Regel, die andere Schirme verändert — ihre Fälle stehen offen im RENDU.
+  const ZIEL_ROLL = ".jd-band .jd-liste, .tbl-wrap.ts-karten:has(> .lohn-tbl)";
+  const ZIEL_KARTEN = '[data-anker="baustellen-adressen.panel"]';
+  const ZIEL_KASTEN = '[data-anker="lohnauto"]';
   const ziele = [...document.querySelectorAll("button, a.btn, [role=tab], select, input:not([type=hidden]):not([type=checkbox]):not([type=radio]), .kf-chip, .wchip, .chip, .card, .kf-item")].filter(vis);
   // ② Ausbruch
   for (const e of ziele) {
@@ -122,6 +155,9 @@ function messen() {
     // Gezählt wird ein Knopf, der zu mindestens 30 % im Blick steht und doch beschnitten ist.
     if (e.closest(".seg2, [role=tablist], .ln-reiter, .mat-reiter")) continue;
     if (v.width >= b.width * 0.3 && v.width < b.width - 2) r.angeschnitten.push(`${name(e)} : ${Math.round(v.width)} von ${Math.round(b.width)} px sichtbar`);
+    // ②d senkrecht : ein Kasten mit overflow schneidet den Knopf oben oder unten (auch nur ein Rand von 4 px
+    // ist ein halber Knopf, der wie ein Fehler aussieht ; ganz verborgen ist er nur « weiter unten »).
+    else if (v.width > 2 && v.height >= 4 && v.height < b.height - 2) (e.closest(ZIEL_ROLL) ? r.angeschnitten : r.hinweis).push(`senkrecht angeschnitten : ${name(e)} : ${Math.round(v.height)} von ${Math.round(b.height)} px Höhe sichtbar`);
   }
   // ③ Überlappung : Knopf/Feld gegen Knopf/Feld, und Knopf gegen fremden Text
   // Ein Knopf OHNE Kasten (linkbtn) ist am Schirm nur sein Text : gemessen wird dann das Textrechteck.
@@ -179,6 +215,58 @@ function messen() {
     r.spalteZellen.push({ a: { x: ra.left + 2, y: ra.top + 2 }, b: { x: rb.right - 3, y: rb.top + 2 }, wer: name(a).slice(0, 40) });
     if (r.spalteZellen.length >= 6) break;
   }
+  // ⑨ Platzhalter breiter als ihr Feld
+  const cv = document.createElement("canvas").getContext("2d");
+  for (const e of document.querySelectorAll("input[placeholder]")) {
+    if (!vis(e) || e.value || !e.placeholder.trim() || /^(checkbox|radio|hidden|date|month|time|datetime-local|range|color|file)$/.test(e.type)) continue;
+    let ps = getComputedStyle(e, "::placeholder"); if (!ps || !ps.fontSize) ps = getComputedStyle(e);
+    cv.font = `${ps.fontStyle} ${ps.fontWeight} ${ps.fontSize} ${ps.fontFamily}`;
+    const ls = parseFloat(ps.letterSpacing) || 0;
+    const breite = cv.measureText(e.placeholder).width + ls * e.placeholder.length;
+    const s = getComputedStyle(e); const innen = e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+    if (breite > innen + 1) r.platzhalter.push(`${name(e).slice(0, 70)} : ${Math.round(breite)} px Text in ${Math.round(innen)} px`);
+  }
+  // ⑩ KPI-Kacheln : die Fläche des TEXTES (Textknoten), nicht der Blöcke, die die Breite füllen
+  const textFlaeche = (k) => { const tw = document.createTreeWalker(k, NodeFilter.SHOW_TEXT); let L = 1e9, T = 1e9, R = -1e9, B = -1e9;
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.nodeValue.trim() || !vis(n.parentElement)) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { if (q.width < 1) continue; L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); } }
+    return R > L ? { width: R - L, height: B - T } : null; };
+  for (const g of document.querySelectorAll(".kpis, .kf-zahlen")) {
+    if (!vis(g)) continue; const kids = [...g.children].filter(vis); if (kids.length < 2) continue;
+    const links = new Set(kids.map((k) => Math.round(k.getBoundingClientRect().left)));
+    if (W <= 620 && kids.length >= 3 && links.size === 1) {
+      const breit = Math.max(...kids.map((k) => (textFlaeche(k) || { width: 0 }).width)); const kw = kids[0].getBoundingClientRect().width;
+      if (breit < kw * 0.45) r.kachel.push(`${name(g).slice(0, 40)} : ${kids.length} Kacheln untereinander, Inhalt ${Math.round(breit)} von ${Math.round(kw)} px`);
+    }
+    for (const k of kids) { const t = textFlaeche(k); if (!t) continue; const s = getComputedStyle(k);
+      const frei = k.getBoundingClientRect().height - t.height - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom) - parseFloat(s.borderTopWidth) - parseFloat(s.borderBottomWidth);
+      if (frei > 32) r.kachel.push(`${name(k).slice(0, 50)} : ${Math.round(frei)} px leere Fläche (gestreckt)`); }
+  }
+  // ⑪ am Telefon : eine Tabelle mit Eingabefeldern rollt quer in ihrem Kasten
+  if (W <= 620) for (const t of document.querySelectorAll("main table, .maapp table")) {
+    if (!vis(t) || !t.querySelector("tbody input:not([type=checkbox]):not([type=radio]), tbody select, tbody textarea")) continue;
+    for (let p = t.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/auto|scroll/.test(s.overflowX)) { if (p.scrollWidth > p.clientWidth + 2) (t.closest(ZIEL_KARTEN) ? r.querrollen : r.hinweis).push(`${name(t).slice(0, 40)} rollt quer : ${p.scrollWidth} von ${p.clientWidth} px`); break; } }
+  }
+  // ⑫ Monatsfelder : die native Darstellung (Sprache des Browsers) ohne deutsche Anzeige darüber
+  for (const e of document.querySelectorAll("input[type=month]")) {
+    if (!vis(e)) continue;
+    const anzeige = e.parentElement && e.parentElement.querySelector(":scope > .datum-anzeige");
+    if (!anzeige || getComputedStyle(e).color === getComputedStyle(anzeige).color) r.monat.push(`${name(e).slice(0, 50)} «${e.value}» : native Monatsanzeige`);
+  }
+  // ⑬ Platzhalter, die wie Daten aussehen (Textfelder in Tabellen)
+  for (const tb of document.querySelectorAll("main table, .maapp table")) {
+    const spalten = {};
+    for (const e of tb.querySelectorAll("tbody td input")) { if (!/^(text|search|)$/.test(e.getAttribute("type") || "")) continue; const k = e.dataset.feld || e.closest("td").cellIndex; (spalten[k] = spalten[k] || []).push(e); }
+    for (const liste of Object.values(spalten)) { const werte = new Set(liste.map((e) => e.value.trim()).filter(Boolean));
+      for (const e of liste) { if (!vis(e) || e.value || !e.placeholder) continue; const ph = e.placeholder.trim();
+        // Zahlenzellen zeigen als Platzhalter den geerbten Wert (Stundenlohn-Matrix) ; « +49 … » ist ein Formathinweis.
+        if (/^(z\.\s?B\.|e\.g\.)/i.test(ph) || /^(numeric|decimal|tel)$/.test(e.inputMode) || /…$/.test(ph) || e.classList.contains("lohn")) continue;
+        if (/\d/.test(ph) || werte.has(ph)) r.taeuschend.push(`${name(e).slice(0, 60)} : Platzhalter «${ph}» sieht aus wie echte Daten`); } }
+  }
+  // ⑭ Kästchen ohne Hausfarbe
+  const kaest = [...document.querySelectorAll("main input[type=checkbox], main input[type=radio], .maapp input[type=checkbox], .maapp input[type=radio]")].filter(vis);
+  const auto = kaest.filter((e) => getComputedStyle(e).accentColor === "auto");
+  const gemischt = auto.length && auto.length < kaest.length;
+  for (const e of auto) if (gemischt || e.closest(ZIEL_KASTEN)) (e.closest(ZIEL_KASTEN) ? r.kasten : r.hinweis).push(`${e.type} «${((e.closest("label") || e.parentElement).innerText || "").replace(/\s+/g, " ").trim().slice(0, 36)}» : Systemblau${gemischt ? ` neben ${kaest.length - auto.length} in Hausfarbe` : " im Lohn-Bereich"}`);
   // ⑧ Klassen ohne Regel
   const bekannt = new Set();
   for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch { continue; } const lauf = (rs) => { for (const ru of rs) { if (ru.selectorText) for (const m of ru.selectorText.matchAll(/\.([A-Za-z0-9_-]+)/g)) bekannt.add(m[1]); if (ru.cssRules) lauf(ru.cssRules); } }; lauf(rules); }
@@ -192,6 +280,7 @@ function messen() {
     r.klasse.push(`${name(e).slice(0, 70)}`);
   }
   for (const k of Object.keys(r)) if (Array.isArray(r[k]) && k !== "spalteZellen") r[k] = [...new Set(r[k])];
+  r.hinweis = r.hinweis.slice(0, 12);
   return r;
 }
 
@@ -275,13 +364,15 @@ async function lauf() {
         const m = await page.evaluate(messen);
         m.spalte = await pixel(page, m.spalteZellen); delete m.spalteZellen;
         await page.screenshot({ path: path.join(AUS, `${name}-${gname}.png`), fullPage: true });
-        const befunde = { querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], ausbruch: m.ausbruch, rand: m.rand, angeschnitten: m.angeschnitten, ueberlapp: m.ueberlapp, reihe: m.reihe, umbruch: m.umbruch, etikett: m.etikett, spalte: m.spalte, klasse: m.klasse };
+        const befunde = { querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], ausbruch: m.ausbruch, rand: m.rand, angeschnitten: m.angeschnitten, ueberlapp: m.ueberlapp, reihe: m.reihe, umbruch: m.umbruch, etikett: m.etikett, spalte: m.spalte, klasse: m.klasse, platzhalter: m.platzhalter, kachel: m.kachel, querrollen: m.querrollen, monat: m.monat, taeuschend: m.taeuschend, kasten: m.kasten };
+        const hinweise = m.hinweis || [];
         if (fehlend.length) befunde.weg = [`Klick nicht gefunden : ${fehlend.join(", ")}`];
         const n = Object.values(befunde).reduce((s, l) => s + l.length, 0);
         if (n) rot += n;
         console.log(`${n ? "ROT " : "GRÜN"} ${name} ${gname} — ${Object.entries(befunde).map(([k, l]) => `${k}=${l.length}`).join(" ")}`);
         for (const [k, l] of Object.entries(befunde)) for (const x of l.slice(0, 8)) console.log(`     ${k}: ${x}`);
-        ergebnis.push({ name, groesse: gname, befunde });
+        for (const x of hinweise) console.log(`     HINWEIS (nicht gezählt) ${x}`);
+        ergebnis.push({ name, groesse: gname, befunde, hinweise });
         await page.context().close();
       }
     }
