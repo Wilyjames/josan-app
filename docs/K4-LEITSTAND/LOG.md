@@ -453,3 +453,4 @@ G43/G44 (STAMM): check where LUECKEN-STAND puts them (likely K3)
 - 14:21:59Z INHABER: alle Agenten sofort auf GitHub sichern → send_message (now) an K4-N1-BAU + FEHLER-1t, dazu Post #43. Leitstand-Übergabe gepusht.
 - 14:23Z Sicherung geprüft: fix/fehler89-n1-nachsenden-bank @ 5840b56d6 auf origin; docs/montage @ 17319050e. Monitor neu.
 - 14:26:33Z Runde: keine Rufe an K4; AGENTEN-BERICHT #43.
+- 14:30Z FEHLER-1t gesichert: Register e88468342 (98 ok), STATUS #43 6544700328. Offen 90, 92, 95, 96, 97, 98 (97 Delta in ae7d02977 → R37; 98 GRÜN R36, Montage fehlt). Zugkopf b8d8d3f9a.
