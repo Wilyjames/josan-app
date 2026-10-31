@@ -8,11 +8,19 @@
 //  sie beiseite.
 //  REGEL : MA-Sitzung → kein sGet/sSet auf state:sentinelle ; Büro und
 //  „noch kein Profil" → wie heute. Die MA-Sitzung erkennt der vorhandene
-//  Merker `josan:letzteRolle` (lib/maSchlank.js, von AuthGate nach JEDEM
+//  Merker `josan:letzteRolle` (lib/letzteRolle.js, von AuthGate nach JEDEM
 //  geladenen Profil gesetzt) — Rolle des Kontos « mitarbeiter ».
+//  URTEIL R36 (#43 6544560882) : ⑦ die Marke wird im Schreibweg freigegeben,
+//  ⑧ geurteilt wird schon beim Anstoß, ⑨ die Sentinelle lädt unter nacktem
+//  node (kontrollen.mjs → … → planungsAssistent.js → sentinelle.js stürzte
+//  über maSchlank.js / import.meta.env.DEV).
 //  DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect, beforeEach, afterAll, vi } from "vitest";
+import { spawnSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
+import path from "node:path";
+import process from "node:process";
 
 vi.mock("../storage.js", async (orig) => {
   const m = await orig();
@@ -30,7 +38,7 @@ afterAll(() => { globalThis.localStorage = vorher; });
 
 const { sSet, sGet, setDemo, MEM } = await import("../storage.js");
 const { konstatiere, bewaffneLadewache, beobachteSchreiben, SENTINELLE_KEY } = await import("../sentinelle.js");
-const { letzteRolleMerken, LETZTE_ROLLE_KEY } = await import("../maSchlank.js");
+const { letzteRolleMerken, LETZTE_ROLLE_KEY } = await import("../letzteRolle.js");
 
 const warte = () => new Promise((r) => setTimeout(r, 20));
 const sentinelleSchreibungen = () => sSet.mock.calls.filter((c) => c[0] === SENTINELLE_KEY);
@@ -96,4 +104,34 @@ describe("R3637A · MA-Sitzung → die Sentinelle schreibt nicht", () => {
     await warte();
     expect(sentinelleSchreibungen()).toHaveLength(0);
   });
+
+  it("⑦ im Schreibweg ausgelassen gibt die Marke frei : derselbe Befund schreibt danach als Büro", async () => {
+    const k = fall();
+    letzteRolleMerken("disposition");
+    const p = konstatiere("banc_frei", k);
+    letzteRolleMerken("mitarbeiter");
+    expect(await p).toBeNull();
+    letzteRolleMerken("disposition");
+    expect(await konstatiere("banc_frei", k)).toBeTruthy();
+    expect(sentinelleSchreibungen()).toHaveLength(1);
+  });
+
+  it("⑧ geurteilt schon beim Anstoß : angestoßen als MA, beim Schreiben Büro → kein sSet", async () => {
+    letzteRolleMerken("mitarbeiter");
+    const p = konstatiere("banc_anstoss", fall());
+    letzteRolleMerken("disposition");
+    expect(await p).toBeNull();
+    expect(sentinelleSchreibungen()).toHaveLength(0);
+  });
+});
+
+describe("R3637A · ⑨ die Sentinelle lädt unter nacktem node (Skripte, kontrollen.mjs)", () => {
+  it("node importiert sentinelle.js und planungsAssistent.js ohne Absturz", () => {
+    const url = (f) => pathToFileURL(path.join(process.cwd(), "src", "lib", f)).href;
+    const r = spawnSync(process.execPath, ["--input-type=module", "-e",
+      `await import(${JSON.stringify(url("sentinelle.js"))}); await import(${JSON.stringify(url("planungsAssistent.js"))}); console.log("GELADEN");`],
+    { encoding: "utf8", timeout: 60_000 });
+    expect(r.status, String(r.stderr).split("\n").slice(0, 6).join("\n")).toBe(0);
+    expect(r.stdout).toContain("GELADEN");
+  }, 70_000);
 });

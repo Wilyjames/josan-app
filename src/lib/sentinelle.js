@@ -31,7 +31,9 @@ import { sGet, sSet } from "./storage.js";
 // ÉCRIT, elles ne sont plus recopiées ici (voir `ABZUG_LOHNARTEN` plus bas).
 // 03.09 (midi) : la constante vit dans lib — plus d inversion de couche.
 import { ABZUG_LOHNARTEN } from "./lohnarten.js";
-import { letzteRolleLesen } from "./maSchlank.js";
+// R3637A (Urteil R36) : der Merker aus dem Modul OHNE Seiteneffekt — nie maSchlank.js
+// (liest beim Laden import.meta.env, unter nacktem node undefiniert : kontrollen.mjs stürzte).
+import { letzteRolleLesen } from "./letzteRolle.js";
 
 export const SENTINELLE_KEY = "state:sentinelle";
 const JOURNAL_MAX = 200;
@@ -53,10 +55,14 @@ let schlange = Promise.resolve();
 // MA-Sitzung (app_state_ma_sitzung : keine Rolle mit role_permissions) die Schreibung
 // dieses Schlüssels ; die Ausstand-Schlange legte sie beiseite. In einer MA-Sitzung
 // schweigt der Zeuge also : kein sGet, kein sSet, nichts in der Schlange.
-// Erkennung : der vorhandene Merker `josan:letzteRolle` (lib/maSchlank.js), den
-// AuthGate nach JEDEM geladenen Profil setzt — Rolle des Kontos « mitarbeiter »,
-// dieselbe Unterscheidung wie die Weiche `maSchlankFuer`. Kein Merker (Bänke, erster
-// Start vor dem Profil) und jedes Büro-Konto : wie bisher.
+// Erkennung : der vorhandene Merker `josan:letzteRolle` (lib/letzteRolle.js, von
+// maSchlank.js weitergereicht), den AuthGate nach JEDEM geladenen Profil setzt —
+// Rolle des Kontos « mitarbeiter », dieselbe Unterscheidung wie die Weiche
+// `maSchlankFuer`. Kein Merker (Bänke, erster Start vor dem Profil) und jedes
+// Büro-Konto : wie bisher.
+// GRENZE : eine MA-Sitzung vor ihrem ersten eigenen Profil-Laden (kein Merker, oder
+// ein Büro-Merker auf diesem Gerät) schreibt weiter wie heute ; umgekehrt schweigt
+// ein Büro-Konto auf einem Gerät mit MA-Merker bis zu seinem Profil-Laden.
 // ENTSCHIEDEN (R3637A) : nicht `verlaufAkteur()` — lib/verlauf.js steht nicht im
 // Einstiegs-Chunk (main.jsx → sentinelle.js) und zöge ~1 800 Zeilen dorthin.
 export function sentinelleSchweigt(rolle = letzteRolleLesen()) {

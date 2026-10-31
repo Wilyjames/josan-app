@@ -17,8 +17,9 @@
 //  Bank : src/__tests__/r355-ma-schlank-weiche.test.js
 // ============================================================
 import { umgebungVonHost } from "./umgebung.js";
-
-export const LETZTE_ROLLE_KEY = "josan:letzteRolle";
+// R3637A · 31.10.2026 : der Merker lebt in lib/letzteRolle.js (ohne Seiteneffekt) ; hier weitergereicht.
+import { letzteRolleLesen } from "./letzteRolle.js";
+export { LETZTE_ROLLE_KEY, letzteRolleMerken, letzteRolleLesen } from "./letzteRolle.js";
 export const UEBERSTEUERUNG_KEY = "v2:ma_schlank";
 
 /** Der Schalter, rein : `env` = VITE_MA_SCHLANK, `umgebung` = die Welt des Hosts, `ueber` = der Merker (nur Staging). */
@@ -62,13 +63,6 @@ export function schaleNehmen({ role, konto, appBereit, an = MA_SCHLANK_AN } = {}
 }
 /** Pour les bancs. */
 export function _schaleVergessen() { schaleKonto = null; }
-
-export function letzteRolleMerken(role) {
-  try { if (role) localStorage.setItem(LETZTE_ROLLE_KEY, String(role)); } catch { /* Speicher gesperrt : nichts gemerkt */ }
-}
-export function letzteRolleLesen() {
-  try { return localStorage.getItem(LETZTE_ROLLE_KEY) || null; } catch { return null; }
-}
 
 /** Was vor dem Profil vorgeladen wird : "app" (Schalter AUS : immer, wie bisher), "ma", oder null. */
 export function vorladenZiel({ an = MA_SCHLANK_AN, letzteRolle = letzteRolleLesen() } = {}) {
