@@ -12,7 +12,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { rentabilitaetJeKunde } from "../logic.js";
+import { rentabilitaetJeKunde } from "../logic.js"; import { LOHN_NICHT_SICHTBAR } from "../lohnSichtbarkeit.js";   // Inhaber C4 : dasselbe Wort wie die Tabelle je Baustelle
 
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const ALLE = "alle";
@@ -52,7 +52,7 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
                 <td data-lbl={tt("Kunde")} title={g.baustellen.join(", ")}><b>{g.ohneKunde ? tt(g.label) : g.label}</b></td>
                 <td className="r tnum" data-lbl={tt("Baustellen")}>{g.anzahlBaustellen}</td>
                 <td className="r tnum" data-lbl={tt("Erlös")}>{eur(g.erloes)}</td>
-                <td className="r tnum" data-lbl={tt("Lohn")}>{lohnUnbekannt ? "?" : eur(g.lohn)}</td>
+                <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(g.lohn)}</td>
                 <td className="r tnum" data-lbl={tt("Kraftstoff")}>{eur(g.kraftstoff)}</td>
                 <td className="r tnum" data-lbl={tt("Material")}>{eur(g.material)}</td>
                 <td className="r tnum" data-lbl={tt("Unterkunft")}>{eur(g.unterkunft)}</td>

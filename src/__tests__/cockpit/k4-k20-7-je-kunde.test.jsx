@@ -22,7 +22,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as logic from "../../modules/statistik/logic.js";
-import { RentabilitaetTab } from "../../modules/statistik/components/StatistikBereich.jsx";
+import { RentabilitaetTab } from "../../modules/statistik/components/StatistikBereich.jsx"; import { LOHN_NICHT_SICHTBAR } from "../../modules/statistik/lohnSichtbarkeit.js";
 
 const { SORT_FELDER, sortiereRentabilitaet } = logic;
 
@@ -234,13 +234,13 @@ describe("K20.7 · Auswertung nach Kunde", () => {
 
   // ----------------------------------------------------------------
   //  ⑧ (m3) UNBEKANNTER LOHN. Null ist ein Betrag, keine Absenz. Steht
-  //  dem Profil die Lohnrechnung nicht zur Verfügung, zeigt die Spalte
-  //  « ? » und die davon berührten Kosten tragen « * » — in der
+  //  dem Profil die Lohnrechnung nicht zur Verfügung, zeigt die Spalte das
+  //  Hauswort LOHN_NICHT_SICHTBAR (Inhaber C4, nicht « ? ») und die davon berührten Kosten tragen « * » — in der
   //  Auswertung je Kunde genauso wie in der Tabelle je Baustelle.
   //  Drei Zustände, nicht zwei : selbst rechnen · ein Aggregat lesen ·
   //  nichts haben. Zweite Lücke aus dem ROT von K1-PRÜFER-N (m3).
   // ----------------------------------------------------------------
-  it("⑧ ohne Lohndaten zeigt die Auswertung je Kunde « ? » und markiert die Kosten", () => {
+  it("⑧ ohne Lohndaten zeigt die Auswertung je Kunde « Lohn nicht sichtbar » und markiert die Kosten", () => {
     const summe = Object.fromEntries(KENNZAHLEN.map((f) => [f, summeCt(ZEILEN, f) / 100]));
     const res = {
       zeilen: ZEILEN, summe: { ...summe, marge: null, defizitaer: 1, erloesFehlt: 1, anzahlBaustellen: ZEILEN.length, seaue: [] },
@@ -273,13 +273,13 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     //  (1) NICHTS DA : die Spalte schweigt.
     const stumm = rendern(ctxMit({ lohnDatenFehlen: true, ausAgregat: false }));
     const zMuster = zeileVon(stumm, "Muster AG");
-    expect(zelle(zMuster, "Lohn"), "unbekannt, nicht null").toBe("?");
+    expect(zelle(zMuster, "Lohn"), "unbekannt, nicht null — und sagt warum (Inhaber C4)").toBe(LOHN_NICHT_SICHTBAR);
     expect(zelle(zMuster, "Lohn")).not.toContain("€");
     expect(zelle(zMuster, "Kosten"), "die Kosten sagen, dass etwas fehlt").toContain("*");
     expect(zelle(zMuster, "Kosten")).toContain("1514,03 €");
     expect(zelle(zMuster, "Erlös"), "der Erlös bleibt, er hängt nicht am Lohn").toBe("3000,30 €");
     //  Auch « ohne Kunde » schweigt — die Regel gilt für jede Zeile.
-    expect(zelle(zeileVon(stumm, "ohne Kunde"), "Lohn")).toBe("?");
+    expect(zelle(zeileVon(stumm, "ohne Kunde"), "Lohn")).toBe(LOHN_NICHT_SICHTBAR);
     //  Und der Schirm sagt WARUM, einmal und groß.
     expect(stumm, "der Hinweis über der Tabelle").toContain('data-testid="renta-ohne-lohn"');
 
@@ -297,6 +297,6 @@ describe("K20.7 · Auswertung nach Kunde", () => {
     //  Die Tabelle je Baustelle und die Auswertung je Kunde sagen dasselbe:
     //  ein Schirm, eine Sprache.
     const jeBaustelle = stumm.slice(0, stumm.indexOf('data-testid="renta-je-kunde"'));
-    expect(jeBaustelle, "auch je Baustelle schweigt die Spalte").toMatch(/data-lbl="Lohn"[^>]*>\?</);
+    expect(zelle(jeBaustelle, "Lohn"), "auch je Baustelle dasselbe Wort").toBe(zelle(zMuster, "Lohn"));
   });
 });
