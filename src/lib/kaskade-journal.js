@@ -439,3 +439,18 @@ export async function kaskadenWiederaufnahme(art = null, laeufer = null,
   }
   return raus;
 }
+
+// ============================================================
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201) — DOMÄNE
+//  kaskade_journal AM KERN (K1-UMZUG-U1, lib/schreibZeile.js, #43 6542012254).
+//  Bei read_from["schreib_zeile.kaskade_journal"] = "ein" (Standard AUS)
+//  schreibt `journalSchreiben` (und jeder andere sSet dieses Schlüssels) nur
+//  die geänderten Absichten an kv_zeilen_setzen (eine Zeile je id), nicht mehr
+//  die ganze Liste ; der Server zieht die KV-Kopie nach. Zwei Kaskaden auf
+//  zwei Geräten kollidieren nicht mehr ; dieselbe Absicht : Kollision, nichts
+//  überschrieben. Doppelte id in der Liste : heutiger Weg (nicht je Zeile).
+//  Migration 20261031163320. Ajouté EN FIN DE FICHIER.
+// ============================================================
+import { zeilenDomaeneAnmelden } from "./schreibZeile.js";
+try { zeilenDomaeneAnmelden({ domaene: "kaskade_journal", re: /^state:kaskade_journal$/, teile: [{ teil: "", pfad: null, form: "liste" }] }); }
+catch (e) { console.warn("[umzug-u3] kaskade_journal nicht an der Zeilen-Tür angemeldet — der heutige Weg gilt", e); }   // Bänke mit gestelltem storage.js : ohne Tür = heutiger Weg
