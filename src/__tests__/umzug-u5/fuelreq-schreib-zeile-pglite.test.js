@@ -20,13 +20,13 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { G, TUER, TUER_SIG, schalterName, B, MA, FK, TK, WK, admin, zeile, tuer, ganz, tuerB, alsKonto, roh,
-  schalter, frisch, paritaet, aufbauen, abbauen, umgehungen, U } from "./_u5-pglite.js";
+import { G, TUER, TUER_SIG, EIN, schalterName, B, MA, FK, TK, WK, admin, zeile, tuer, ganz, tuerB, alsKonto, roh,
+  schalter, frisch, paritaet, zeilenParitaet, rueckfuellen, aufbauen, abbauen, abnahme, teilLeser } from "./_u5-pglite.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
 const D = "fuelreq";
-const AN = { [schalterName(D)]: "an" };
+const AN = { [schalterName(D)]: EIN };
 const an = (i, extra = {}) => ({ id: "an-" + i, maId: "u5-ma", status: "eingereicht", kmEinfach: 10 + i, ...extra });
 const W0 = () => ({
   anfragen: [an(1), an(2)], transaktionen: [{ id: "tx-1", maId: "u5-ma", betrag: 40.5 }], belege: [{ id: "be-1", transaktionId: "tx-1", betrag: 40.5 }],
@@ -106,11 +106,11 @@ describe("K1-UMZUG-U5 · fuelreq · Schreib-Tür je Zeile", { timeout: 180000 },
     // die Tür nennt die Zeile ; die andere Zeile im selben Aufruf geht NICHT durch (alles oder nichts)
     const r = await tuerB(FK, [{ teil: "belege", id: "be-1", alt: w.belege[0], neu: { ...w.belege[0], betrag: 1 } },
       { teil: "anfragen", id: "an-1", alt: w.anfragen[0], neu: an(1, { status: "x" }) }], v);
-    expect(r).toMatchObject({ ok: false, grund: "kollision", teil: "anfragen", id: "an-1" });
+    expect(r).toMatchObject({ ok: false, grund: "konflikt", teil: "anfragen", id: "an-1" });
     expect(await zeile(FK)).toEqual(vorher);
     // gleichzeitig angelegt : dieselbe neue id zweimal → die zweite ist eine Kollision
     expect(await tuerB(FK, [{ teil: "chats", id: "ch-9", alt: null, neu: { id: "ch-9", text: "eins" } }], vorher.v)).toMatchObject({ ok: true });
-    expect(await tuerB(FK, [{ teil: "chats", id: "ch-9", alt: null, neu: { id: "ch-9", text: "zwei" } }], vorher.v)).toMatchObject({ ok: false, grund: "kollision", id: "ch-9" });
+    expect(await tuerB(FK, [{ teil: "chats", id: "ch-9", alt: null, neu: { id: "ch-9", text: "zwei" } }], vorher.v)).toMatchObject({ ok: false, grund: "konflikt", id: "ch-9" });
     expect((await zeile(FK)).wert.chats).toEqual([{ id: "ch-9", text: "eins" }]);
   });
 
@@ -129,15 +129,16 @@ describe("K1-UMZUG-U5 · fuelreq · Schreib-Tür je Zeile", { timeout: 180000 },
     const tz = await admin("select eintrag_id from public.kraftstoff_kv_eintraege where quelle = $1 order by 1", [TK]);
     expect(tz.map((r) => r.eintrag_id)).toEqual(["be-1", "be-2"]);
     // die Tür nimmt keinen fremden Schlüssel ohne eigenen Schalter
-    expect(await tuerB("state:lohnsaetze", [{ teil: "vma", alt: null, neu: { satz: 1 } }], 1)).toMatchObject({ ok: false });
+    const fremd = await tuerB("state:lohnsaetze", [{ teil: "vma", alt: null, neu: JSON.stringify({ satz: 1 }) }], 1);
+    expect(fremd.ok === true, JSON.stringify(fremd)).toBe(false);
   });
 
   it("(d) Schalter AUS → heutiger Weg zeichengleich, Tür wird nicht gerufen und schreibt selbst nichts", async () => {
-    for (const karte of [{}, { [schalterName(D)]: "aus" }, { [schalterName(D)]: "AN" }, { "fuelreq:cas": "schluessel" }]) {
+    for (const karte of [{}, { [schalterName(D)]: "aus" }, { [schalterName(D)]: "an" }, { [schalterName(D)]: "EIN" }, { "fuelreq:cas": "eintrag" }]) {
       await schalter(karte);
       const w = await frisch(FK, W0());
       const { v } = await zeile(FK);
-      expect(await tuerB(FK, [{ teil: "anfragen", id: "an-1", alt: w.anfragen[0], neu: an(1, { status: "z" }) }], v)).toEqual({ ok: false, grund: "schalter_aus" });
+      expect(await tuerB(FK, [{ teil: "anfragen", id: "an-1", alt: w.anfragen[0], neu: an(1, { status: "z" }) }], v)).toMatchObject({ ok: false, grund: "aus" });
       expect((await zeile(FK)).v).toBe(v);
       G.protokoll.length = 0;
       const neu = { ...w, anfragen: [...w.anfragen, an(4)] };
@@ -148,16 +149,24 @@ describe("K1-UMZUG-U5 · fuelreq · Schreib-Tür je Zeile", { timeout: 180000 },
     }
   });
 
-  it("(e) Parität : Zeilen = KV-Kopie nach Anlegen, Ändern, Konto und Wert-Teil", async () => {
+  it("(e) Parität : Zeilen = KV-Kopie nach Rückfüllen, Anlegen, Ändern, Konto, Wert-Teil und Doppelbeleg-Liste", async () => {
     await schalter(AN);
     const w = await frisch(FK, W0());
     const { v } = await zeile(FK);
+    const n0 = 2 + 1 + 1 + 1 + 1;   // anfragen 2, transaktionen 1, belege 1, konten 1, verbrauchRegeln 1
+    await admin("delete from public.kv_zeilen where domaene = $1", [D]);
+    expect(await rueckfuellen(D, false)).toMatchObject({ angewendet: false, gelesen: n0, neu: n0, bereits: 0 });
+    expect((await zeilenParitaet(D)).fehlen_in_zeilen).toBe(n0);
+    expect(await rueckfuellen(D, true)).toMatchObject({ angewendet: true, neu: n0 });
+    expect(await zeilenParitaet(D)).toMatchObject({ kv_eintraege: n0, gleich: n0, abweichend: 0, fehlen_in_zeilen: 0 });
     expect(await tuerB(FK, [
       { teil: "anfragen", id: "an-5", alt: null, neu: an(5) },
       { teil: "transaktionen", id: "tx-1", alt: w.transaktionen[0], neu: { ...w.transaktionen[0], betrag: 41 } },
       { teil: "konten", id: "u5-ma", alt: w.konten["u5-ma"], neu: { saldo: 0 } },
       { teil: "verbrauchRegeln", alt: w.verbrauchRegeln, neu: { standard: 6.5 } },
+      { teil: "doppelVersuche", id: "dv-1", alt: null, neu: { id: "dv-1", status: "offen", gegenBelegId: "be-1" } },
     ], v)).toMatchObject({ ok: true, version: v + 1 });
+    expect(await zeilenParitaet(D)).toMatchObject({ kv_eintraege: n0 + 2, gleich: n0 + 2, abweichend: 0, fehlen_in_zeilen: 0 });
     const t = await zeilen();
     expect(t["anfragen|an-5"]).toEqual(an(5));
     expect(t["transaktionen|tx-1"].betrag).toBe(41);
@@ -184,11 +193,11 @@ describe("K1-UMZUG-U5 · fuelreq · Schreib-Tür je Zeile", { timeout: 180000 },
     expect(pol.map((x) => x.cmd)).not.toContain("UPDATE");
   });
 
-  it("(g) Abnahme Deploy ① : kein Schreibweg auf state:fuelreq an der Tür vorbei", () => {
-    const src = path.join(process.cwd(), "src");
-    expect(umgehungen(src, /state:fuelreq|FUELREQ_KEY/)).toEqual([]);
-    const sb = fs.readFileSync(path.join(src, "supabase.js"), "utf8");
-    expect(sb.lastIndexOf(TUER)).toBeGreaterThan(sb.lastIndexOf("teilRueckfallSet"));
-    expect(U.SP).toBeTruthy();
+  it("(g) Abnahme Deploy ① : kein Schreibweg auf state:fuelreq an der Tür vorbei ; angemeldet wie am Server", async () => {
+    await abnahme(expect, D, /state:fuelreq|FUELREQ_KEY/);
+  });
+
+  it("(h) Mitarbeiter liest « en part » : mit Schalter EIN bleibt sein Schreiben beim heutigen Weg", async () => {
+    await teilLeser(expect, D, FK, W0, (w) => ({ ...w, anfragen: [...w.anfragen, an(7)] }));
   });
 });

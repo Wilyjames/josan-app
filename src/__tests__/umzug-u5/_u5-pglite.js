@@ -18,8 +18,9 @@ import { G } from "../w4/_pglite-rest.js";
 
 export { G };
 // die Tür des gemeinsamen KERNS (K1-UMZUG-U1) und ihr Schalter je Domäne
-export const TUER = "kv_zeile_schreiben";
-export const TUER_SIG = "(text, jsonb, bigint)";
+export const TUER = "kv_zeilen_setzen";
+export const TUER_SIG = "(text, jsonb)";
+export const EIN = "ein";
 export const schalterName = (d) => "schreib_zeile." + d;
 
 export const A = "00000000-0000-4000-8000-000000005a01";   // Disposition, Gerät A (Browser)
@@ -52,12 +53,14 @@ export async function alsKonto(sub, fn) {
   try { return await fn(); } finally { await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); }
 }
 /** Gerät B (oder ein anderes Konto) : die Tür direkt. Fehlt sie, { fehler }. */
-export const tuerB = (key, zl, basis, sub = B) => alsKonto(sub, async () => {
-  try { return (await roh(`select public.${TUER}($1, $2::jsonb, $3) r`, [key, JSON.stringify(alsText(zl)), basis]))[0].r; }
+export const tuerB = (key, zl, _basis, sub = B) => alsKonto(sub, async () => {   // _basis : der KERN prüft je Zeile (alt), nicht die Version des Schlüssels
+  try { return (await roh(`select public.${TUER}($1, $2::jsonb) r`, [key, JSON.stringify(alsText(zl))]))[0].r; }
   catch (e) { return { fehler: e.code || e.message }; }
 });
 
-export const U = { S: null, SP: null, BF: null };
+export const U = { S: null, SP: null, BF: null, KR: null };
+export const zeilenParitaet = async (d) => (await admin("select public.kv_zeilen_paritaet($1) p", [d]))[0].p;
+export const rueckfuellen = async (d, an) => (await admin("select public.kv_zeilen_rueckfuellen($1, $2) r", [d, an]))[0].r;
 export async function schalter(karte) {
   U.BF._readFromFuerBank(karte);   // die Karte DIESES Browsers ; der Server liest app_config
   await admin(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
@@ -106,8 +109,40 @@ export async function aufbauen(start) {
   U.S = await import("../../lib/storage.js");
   U.S.setDemo(false);
   U.BF = await import("../../data/backendFlag.js");
+  U.KR = await import("../../modules/kraftstoff/repository.js");   // wie in der App (App.jsx lädt es statisch) : meldet die Kraftstoff-Domänen an
   await ruhe();   // die dynamischen Importe am Ende von supabase.js
   return U;
+}
+/** Abnahme ① + Anmeldung Client = Server (Spezifikation gleich). */
+export async function abnahme(expect, D, grepMuster) {
+  const src = path.join(process.cwd(), "src");
+  expect(umgehungen(src, grepMuster)).toEqual([]);
+  const repo = fs.readFileSync(path.join(src, "modules", "kraftstoff", "repository.js"), "utf8");
+  expect(repo).toMatch(/import "\.\/schreibZeile\.js";/);
+  const st = fs.readFileSync(path.join(src, "lib", "storage.js"), "utf8");
+  expect(st).toMatch(/export async function sSet\([^\n]*\n\s*if\(zeilenTuerZu\(key\)\)/);
+  const M = await import("../../modules/kraftstoff/schreibZeile.js");
+  const c = M.KRAFTSTOFF_ZEILEN.find((x) => x.domaene === D);
+  expect(c, D + " ist im Client angemeldet").toBeTruthy();
+  const srv = (await admin("select muster, spec from public.kv_zeilen_domaenen where domaene = $1", [D]))[0];
+  expect(srv, D + " ist am Server angemeldet").toBeTruthy();
+  expect(srv.muster).toBe(c.re.source);
+  expect(srv.spec.map((s) => [s.teil, s.form, (s.pfad || [])[0] ?? null])).toEqual(c.teile.map((s) => [s.teil, s.form, s.pfad || null]));
+}
+/** (h) Ein Browser, der « en part » liest (Mitarbeiter), bleibt mit Schalter EIN beim heutigen Weg. */
+export async function teilLeser(expect, D, KEY, W0, neuId, neuWert) {
+  await schalter({ [schalterName(D)]: EIN });
+  const w = await frisch(KEY, W0());
+  const vorher = window.storage.alsTeilGelesen;
+  window.storage.alsTeilGelesen = (k) => k === KEY;
+  try {
+    G.protokoll.length = 0;
+    const neu = typeof neuId === "function" ? neuId(w) : { ...w, [neuId]: neuWert };
+    await U.S.sSet(KEY, neu);
+    expect(tuer(KEY), "Part-Leser : keine Tür").toEqual([]);
+    expect(ganz(KEY).length).toBe(1);
+    expect((await zeile(KEY)).text).toBe(JSON.stringify(neu));
+  } finally { window.storage.alsTeilGelesen = vorher; }
 }
 export async function abbauen() { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) await G.db.close(); }
 
@@ -134,7 +169,7 @@ export function umgehungen(src, muster) {
  *  tankbelegzuordnung (Beleg → Zuordnung), fuelwk (Woche → Berechnung).
  *  (a)–(g) wie fuelreq ; `zeilenSql` liest die Zeilen der Domäne (id, daten). */
 export function objektDomaeneBank({ it, expect, D, KEY, W0, neuId, neuWert, aendern, zeilenSql, nachbarKey, nachbarNeu, migMuster, grepMuster }) {
-  const AN = { [schalterName(D)]: "an" };
+  const AN = { [schalterName(D)]: EIN };
   const zeilen = async () => Object.fromEntries((await admin(zeilenSql, [KEY])).map((z) => [z.id, z.daten]));
   const ids = () => Object.keys(W0());
   it("Manifest : eine NEUE Migration nennt " + D + ", Schalter, Rollback ; kein Recht, keine Daten", () => {
@@ -194,10 +229,10 @@ export function objektDomaeneBank({ it, expect, D, KEY, W0, neuId, neuWert, aend
     expect(await zeile(KEY)).toEqual(vorher);
     expect(await zeilen()).toEqual(zVorher);
     const r = await tuerB(KEY, [{ teil: "", id: i2, alt: w[i2], neu: aendern(w[i2], "x") }, { teil: "", id: i1, alt: w[i1], neu: aendern(w[i1], "y") }], v);
-    expect(r).toMatchObject({ ok: false, grund: "kollision", id: i1 });
+    expect(r).toMatchObject({ ok: false, grund: "konflikt", id: i1 });
     expect(await zeile(KEY)).toEqual(vorher);
     expect(await tuerB(KEY, [{ teil: "", id: "neu-9", alt: null, neu: neuWert }], vorher.v)).toMatchObject({ ok: true });
-    expect(await tuerB(KEY, [{ teil: "", id: "neu-9", alt: null, neu: aendern(neuWert, "z") }], vorher.v)).toMatchObject({ ok: false, grund: "kollision", id: "neu-9" });
+    expect(await tuerB(KEY, [{ teil: "", id: "neu-9", alt: null, neu: aendern(neuWert, "z") }], vorher.v)).toMatchObject({ ok: false, grund: "konflikt", id: "neu-9" });
     expect((await zeile(KEY)).wert["neu-9"]).toEqual(neuWert);
   });
 
@@ -219,12 +254,12 @@ export function objektDomaeneBank({ it, expect, D, KEY, W0, neuId, neuWert, aend
   });
 
   it("(d) Schalter AUS → heutiger Weg zeichengleich, Tür wird nicht gerufen und schreibt selbst nichts", async () => {
-    for (const karte of [{}, { [schalterName(D)]: "aus" }, { [schalterName(D)]: "AN" }, { [D + ":cas"]: "schluessel" }]) {
+    for (const karte of [{}, { [schalterName(D)]: "aus" }, { [schalterName(D)]: "an" }, { [schalterName(D)]: "EIN" }, { [D + ":cas"]: "eintrag" }]) {
       await schalter(karte);
       const w = await frisch(KEY, W0());
       const { v } = await zeile(KEY);
       const [i1] = ids();
-      expect(await tuerB(KEY, [{ teil: "", id: i1, alt: w[i1], neu: aendern(w[i1], "d") }], v)).toEqual({ ok: false, grund: "schalter_aus" });
+      expect(await tuerB(KEY, [{ teil: "", id: i1, alt: w[i1], neu: aendern(w[i1], "d") }], v)).toMatchObject({ ok: false, grund: "aus" });
       expect((await zeile(KEY)).v).toBe(v);
       G.protokoll.length = 0;
       const neu = { ...w, [neuId]: neuWert };
@@ -235,17 +270,25 @@ export function objektDomaeneBank({ it, expect, D, KEY, W0, neuId, neuWert, aend
     }
   });
 
-  it("(e) Parität : Zeilen = KV-Kopie nach Anlegen, Ändern und Entfernen", async () => {
+  it("(e) Parität : Zeilen = KV-Kopie nach Rückfüllen, Anlegen, Ändern und Entfernen", async () => {
     await schalter(AN);
     const w = await frisch(KEY, W0());
     const { v } = await zeile(KEY);
     const [i1, i2] = ids();
-    const r = await tuerB(KEY, [{ teil: "", id: neuId, alt: null, neu: neuWert }, { teil: "", id: i1, alt: w[i1], neu: aendern(w[i1], "e") }], v);
+    await admin("delete from public.kv_zeilen where domaene = $1", [D]);
+    // Runbook Deploy : Vorschau zählt und schreibt nichts, dann Rückfüllen, dann Abgleich
+    expect(await rueckfuellen(D, false)).toMatchObject({ angewendet: false, gelesen: ids().length, neu: ids().length, bereits: 0 });
+    expect((await zeilenParitaet(D)).fehlen_in_zeilen).toBe(ids().length);
+    expect(await rueckfuellen(D, true)).toMatchObject({ angewendet: true, neu: ids().length });
+    expect(await zeilenParitaet(D)).toMatchObject({ kv_eintraege: ids().length, gleich: ids().length, abweichend: 0, fehlen_in_zeilen: 0 });
+    const r = await tuerB(KEY, [{ teil: "", id: neuId, alt: null, neu: neuWert }, { teil: "", id: i1, alt: w[i1], neu: aendern(w[i1], "e") }, { teil: "", id: i2, alt: w[i2], neu: null }], v);
     expect(r).toMatchObject({ ok: true, version: v + 1 });
     const t = await zeilen();
     expect(t[neuId]).toEqual(neuWert);
     expect(t[i1]).toEqual(aendern(w[i1], "e"));
-    expect(t[i2]).toEqual(w[i2]);
+    expect(t[i2]).toBeUndefined();
+    expect((await zeile(KEY)).wert).toEqual({ [i1]: aendern(w[i1], "e"), [neuId]: neuWert });
+    expect(await zeilenParitaet(D)).toMatchObject({ kv_eintraege: 2, gleich: 2, abweichend: 0, fehlen_in_zeilen: 0, zeilen: 2 });
     const p = await paritaet(D);
     expect(p).toMatchObject({ abweichend: 0, unlesbar: 0 });
     expect(p.fehlt ?? 0).toBe(0);
@@ -266,10 +309,11 @@ export function objektDomaeneBank({ it, expect, D, KEY, W0, neuId, neuWert, aend
     expect(def.map((x) => x.prosecdef)).toEqual([false]);
   });
 
-  it("(g) Abnahme Deploy ① : kein Schreibweg auf " + KEY + " an der Tür vorbei", () => {
-    const src = path.join(process.cwd(), "src");
-    expect(umgehungen(src, grepMuster)).toEqual([]);
-    const sb = fs.readFileSync(path.join(src, "supabase.js"), "utf8");
-    expect(sb.lastIndexOf(TUER)).toBeGreaterThan(sb.lastIndexOf("teilRueckfallSet"));
+  it("(g) Abnahme Deploy ① : kein Schreibweg auf " + KEY + " an der Tür vorbei ; angemeldet wie am Server", async () => {
+    await abnahme(expect, D, grepMuster);
+  });
+
+  it("(h) Part-Leser (Mitarbeiter) : mit Schalter EIN bleibt sein Schreiben beim heutigen Weg", async () => {
+    await teilLeser(expect, D, KEY, W0, neuId, neuWert);
   });
 }

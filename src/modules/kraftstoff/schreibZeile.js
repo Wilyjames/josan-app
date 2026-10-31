@@ -1,0 +1,52 @@
+// ============================================================
+//  K1-UMZUG-U5 (31.10.2026, Koordinator #43 6541726201, Deploy « KV-PLAN
+//  Étape 6 ») — KRAFTSTOFF : DIE ZEILE STATT DES BLOBS.
+//
+//  Meldet die Domänen des Loses U5 beim KERN von K1-UMZUG-U1 an
+//  (lib/schreibZeile.js, lib/storage.js zeilenTuerSetzen ; Server
+//  kv_zeilen_setzen, Migration 20261031160000) — dieselbe Spezifikation wie
+//  die Anmeldung in kv_zeilen_domaenen (Migrationen 2026103119xxxx_umzug_u5_*).
+//  Je Domäne ein Schalter `read_from["schreib_zeile.<domaene>"] = "ein"`,
+//  STANDARD AUS : ohne ihn schreibt sSet den ganzen Wert, byte-gleich wie heute.
+//
+//  ENTSCHIEDEN (Inhaber-Regel « die Variante, die das heutige Verhalten
+//  behält ») : ein Browser, der den Schlüssel « en part » liest (Mitarbeiter,
+//  window.storage.alsTeilGelesen), bleibt beim heutigen Weg
+//  (app_state_eigen_schreiben) — die Tür des KERNS schreibt mit der RLS des
+//  Aufrufers, und die Part ist nicht die ganze Zeile.
+//
+//  Alle Schreiber der Schlüssel gehen über sSet (kraftstoff/repository.js,
+//  ln/managementRepository.js, legacy/App.jsx spiegelSchreiben, Demo nur
+//  `demo:`) : die Tür in storage.js fängt sie alle. Geladen über
+//  kraftstoff/repository.js (Ende der Datei), das App.jsx statisch lädt.
+// ============================================================
+import { zeilenTuerSetzen, ZEILE_BLOB } from "../../lib/storage.js";
+import { zeileSchreibenAn, zeileSchreiben } from "../../lib/schreibZeile.js";
+
+const L = (teil) => ({ teil, pfad: teil, form: "liste" });
+
+export const KRAFTSTOFF_ZEILEN = Object.freeze([
+  { domaene: "fuelreq", re: /^state:fuelreq$/, teile: [
+    L("anfragen"), L("transaktionen"), L("belege"), L("bewegungen"), { teil: "konten", pfad: "konten", form: "objekt" },
+    L("chats"), L("rueckzahlungen"), L("lohnabzuege"), L("belegverluste"), { teil: "verbrauchRegeln", pfad: "verbrauchRegeln", form: "wert" },
+    L("doppelFreigaben"), L("doppelVersuche"),
+  ] },
+]);
+
+/** Liest DIESER Browser den Schlüssel « en part » (Mitarbeiter) ? Im Zweifel ja. */
+export function alsTeilGelesen(key) {
+  try {
+    const s = typeof window !== "undefined" ? window.storage : null;
+    return !!(s && typeof s.alsTeilGelesen === "function" && s.alsTeilGelesen(key));
+  } catch { return true; }
+}
+
+for (const d of KRAFTSTOFF_ZEILEN) {
+  const spec = { domaene: d.domaene, teile: d.teile };
+  zeilenTuerSetzen({
+    domaene: d.domaene,
+    passt: (key) => !String(key || "").startsWith("demo:") && d.re.test(String(key || "")),
+    an: () => zeileSchreibenAn(d.domaene),
+    schreiben: (key, wert, basis) => (alsTeilGelesen(key) ? ZEILE_BLOB : zeileSchreiben(key, wert, basis, spec)),
+  });
+}
