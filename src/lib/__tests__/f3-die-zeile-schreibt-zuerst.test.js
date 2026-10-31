@@ -32,8 +32,10 @@ vi.mock("../../supabase.js", () => ({
   get supabase() { return globalThis.__f3zSupabase; },
 }));
 
-// Le faux magasin : `lohnsaetze.js` n'importe de `storage.js` que ces quatre
-// choses, et le banc les tient toutes — sinon il mesurerait le vrai reseau.
+// Le faux magasin : la chaîne n'attend de `storage.js` que ces six choses —
+// cinq que `lohnsaetze.js` lit pendant les gestes mesurés, plus
+// `zeilenTuerSetzen` que `verlauf.js` (importé par `lohnsaetze.js`) appelle
+// au chargement — et le banc les tient toutes, sinon il mesurerait le vrai reseau.
 vi.mock("../storage.js", () => ({
   get DEMO() { return false; },
   sGet: (...a) => globalThis.__f3zMagazin.sGet(...a),
