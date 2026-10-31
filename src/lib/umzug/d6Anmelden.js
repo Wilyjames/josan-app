@@ -1,0 +1,111 @@
+// ============================================================
+//  K1-UMZUG-D6 (U6, 31.10.2026) — DIE ANMELDUNG DER D6-DOMÄNEN AM KERN
+//  (066f9191b, lib/schreibZeile.js + storage.js zeilenTuerSetzen).
+//
+//  Seiteneffekt beim Import (main.jsx) : 14 Domänen über
+//  zeilenDomaeneAnmelden (generische Tür kv_zeilen_setzen), plan:index über
+//  seine eigene Tür plan_index_setzen (Liste von Texten, keine Form des
+//  KERNS ; Muster : eventlog in U1). Danach gilt NUR bei
+//  read_from["schreib_zeile.<domaene>"] = "ein" (Standard AUS) : jede
+//  Schreibstelle, die über sSet geht — Repositories, App.jsx
+//  (spiegelSchreiben), Kaskade, Backup/Reset, Demo, Nachsenden der Schlange —
+//  schreibt die Zeile, nicht den Blob. Schalter AUS : nichts ändert sich.
+// ============================================================
+import { zeilenDomaeneAnmelden, zeileSchreibenAn, zeileSchreiben, netzFehler } from "../schreibZeile.js";
+import { zeilenTuerSetzen, ZEILE_BLOB, ZEILE_WARTET } from "../storage.js";
+import { D6_ZIELE, planIndexAenderung } from "./d6Ziele.js";
+
+const reVon = (key) => new RegExp("^" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$");
+
+for (const [key, z] of Object.entries(D6_ZIELE)) {
+  if (!z.form) continue;
+  zeilenDomaeneAnmelden({ domaene: z.domaene, re: reVon(key), teile: [{ teil: "", pfad: null, form: z.form }] });
+}
+
+// state:zeitbefunde steht unter der Listen-Wache (trg_19, 20261030290000) : ein
+// Entfernen gilt dort nur, wenn die Lösch-Geste es ANKÜNDIGT
+// (app_state_setzen_mit_entfernen setzt josan.eintraege_entfernen). Die Tür
+// des KERNS kündigt nicht an → der Server verweigert (schrumpfen_verboten).
+// Bis der KERN das kann : eine Geste, die Befunde ENTFERNT, nimmt den heutigen
+// Weg (Lösch-Geste mit Ankündigung, CAS des Schlüssels) ; jede andere Geste die
+// Zeile. Nichts geht verloren, nichts wird doppelt gelöscht.
+export const D6_LISTEN_WACHE = Object.freeze(["state:zeitbefunde"]);
+export function entferntEintraege(basis, wert) {
+  if (!basis || typeof basis !== "object" || Array.isArray(basis)) return false;
+  if (!wert || typeof wert !== "object" || Array.isArray(wert)) return true;
+  return Object.keys(basis).some((k) => !Object.prototype.hasOwnProperty.call(wert, k));
+}
+for (const key of D6_LISTEN_WACHE) {
+  const z = D6_ZIELE[key];
+  const spec = { domaene: z.domaene, teile: [{ teil: "", pfad: null, form: z.form }] };
+  zeilenTuerSetzen({
+    domaene: z.domaene,
+    passt: (k) => String(k || "") === key,
+    an: () => zeileSchreibenAn(z.domaene),
+    schreiben: (k, wert, basis) => (entferntEintraege(basis, wert) ? ZEILE_BLOB : zeileSchreiben(k, wert, basis, spec)),
+  });
+}
+
+/** Die Tür von plan:index (Migration 20261031510000 ⑦). */
+async function planIndexRpc(key, d) {
+  const { supabase } = await import("../../supabase.js");
+  let antwort;
+  try { antwort = await supabase.rpc("plan_index_setzen", { p_hinzu_j: d.hinzu, p_weg_j: d.weg }); }
+  catch (e) { if (netzFehler(e)) return ZEILE_WARTET; throw e; }
+  const { data, error } = antwort || {};
+  if (error) {
+    if (netzFehler(error)) return ZEILE_WARTET;
+    if (error.code === "PGRST202" || error.code === "42883") return ZEILE_BLOB;   // Tür noch nicht eingespielt : der heutige Weg
+    throw Object.assign(new Error("plan_index_setzen : " + (error.message || error.code)), { cause: error, code: error.code });
+  }
+  if (data && data.ok) return { ok: true, version: data.version, nachlesen: true };
+  if (data && data.grund === "aus") return ZEILE_BLOB;
+  const k = new Error(`Kollision: ${key} — Woche ${(data && data.id) || "?"} wurde inzwischen geändert, nichts wurde überschrieben`);
+  k.kollision = true; k.zeilenKonflikt = { teil: "", id: (data && data.id) || "" };
+  throw k;
+}
+
+// Die Schlange : hängt eine Geste offline an der Tür (ZEILE_WARTET), merkt sich
+// die Tür die BASIS dieser Geste (die erste, solange nichts gesendet ist ;
+// localStorage, überlebt das Neuladen). Nur dann bietet sie `nachsenden` an :
+// die wartende Fassung geht als Wochen-Tags nach, nicht als Blob (der Blob
+// würde die Wochen eines anderen Geräts überschreiben). Ohne gemerkte Basis :
+// der heutige Weg der Schlange, unverändert.
+const BASIS_LS = "josan:d6:plan_index_basis";
+const basisLesen = () => { try { const t = globalThis.localStorage && globalThis.localStorage.getItem(BASIS_LS); return t ? JSON.parse(t) : undefined; } catch { return undefined; } };
+const basisSetzen = (b) => { try { if (!globalThis.localStorage) return; if (b === undefined) globalThis.localStorage.removeItem(BASIS_LS); else globalThis.localStorage.setItem(BASIS_LS, JSON.stringify(b)); } catch { /* ohne Gedächtnis : der heutige Weg */ } };
+
+export async function planIndexSchreiben(key, wert, basis) {
+  if (basis === undefined || basis === null) return ZEILE_BLOB;
+  const gemerkt = basisLesen();
+  const b = gemerkt !== undefined ? gemerkt : basis;   // eine wartende Geste : die neue rechnet gegen DIESELBE Basis
+  const d = planIndexAenderung(b, wert);
+  if (!d) return ZEILE_BLOB;
+  const r = await planIndexRpc(key, d);
+  if (r === ZEILE_WARTET) { if (gemerkt === undefined) basisSetzen(b); anmelden(); }
+  else if (r !== ZEILE_BLOB && gemerkt !== undefined) { basisSetzen(undefined); anmelden(); }
+  return r;
+}
+
+export async function planIndexNachsenden(key, json) {
+  const b = basisLesen();
+  const d = b === undefined ? null : planIndexAenderung(b, JSON.parse(json));
+  if (d) {
+    const r = await planIndexRpc(key, d).catch((e) => { if (e && e.kollision) { basisSetzen(undefined); anmelden(); } throw e; });
+    if (r === ZEILE_WARTET) throw new TypeError("Failed to fetch");   // noch offline : bleibt in der Schlange
+    if (r === ZEILE_BLOB) { basisSetzen(undefined); anmelden(); throw new Error("plan_index : Tür aus — nächster Lauf über den heutigen Weg"); }
+  }
+  basisSetzen(undefined); anmelden();
+}
+
+function anmelden() {
+  const tuer = {
+    domaene: "plan_index",
+    passt: (key) => String(key || "") === "plan:index",
+    an: () => zeileSchreibenAn("plan_index"),
+    schreiben: planIndexSchreiben,
+  };
+  if (basisLesen() !== undefined) tuer.nachsenden = planIndexNachsenden;
+  zeilenTuerSetzen(tuer);
+}
+anmelden();

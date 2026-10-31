@@ -142,7 +142,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 // V10 · LA SENTINELLE S'ARME AU DÉMARRAGE (concept 6.3) : la fenêtre de
 // chargement s'ouvre, l'observateur d'écritures s'inscrit au crochet du
 // storage. Témoin partout (prod ET démo), jamais acteur, jamais bloquant.
-import { setzeSchreibBeobachter } from "./lib/storage.js";
+import { setzeSchreibBeobachter } from "./lib/storage.js"; import "./lib/umzug/d6Anmelden.js";   // K1-UMZUG-D6 : Zeilen-Tür der D6-Domänen am KERN (Schalter schreib_zeile.<d>, Standard AUS) ; auf dieser Zeile, damit sich keine Zitierung verschiebt
 import { beobachteSchreiben, bewaffneLadewache } from "./lib/sentinelle.js";
 bewaffneLadewache();
 setzeSchreibBeobachter(beobachteSchreiben);

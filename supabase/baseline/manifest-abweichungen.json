@@ -2780,6 +2780,33 @@
       "spalte:kv_zeilen_domaenen.spec",
       "tabelle:kv_zeilen",
       "tabelle:kv_zeilen_domaenen"
+    ],
+    "20261031510000": [
+      "constraint:plan_kv_index.plan_kv_index_pkey",
+      "funktion:kvs_plan_index(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "funktion:kvs_plan_index_paritaet()",
+      "funktion:plan_index_setzen(p_hinzu_j jsonb, p_weg_j jsonb)",
+      "funktion:umzug_d6_vorschau()",
+      "funktion:umzug_d6_zeile(p_key text, p_teil text, p_id text)",
+      "funktion:umzug_d6_ziel(p_key text)",
+      "index:plan_kv_index_pkey",
+      "koerper:kvs_plan_index(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:kvs_plan_index_paritaet()",
+      "koerper:plan_index_setzen(p_hinzu_j jsonb, p_weg_j jsonb)",
+      "koerper:umzug_d6_vorschau()",
+      "koerper:umzug_d6_zeile(p_key text, p_teil text, p_id text)",
+      "koerper:umzug_d6_ziel(p_key text)",
+      "policy:plan_kv_index.plan_kv_index_lesen",
+      "recht:plan_kv_index anon",
+      "recht:plan_kv_index authenticated",
+      "recht:plan_kv_index service_role",
+      "spalte:plan_kv_index.daten",
+      "spalte:plan_kv_index.eintrag_id",
+      "spalte:plan_kv_index.kv_version",
+      "spalte:plan_kv_index.quelle",
+      "spalte:plan_kv_index.teil",
+      "spalte:plan_kv_index.updated_at",
+      "tabelle:plan_kv_index"
     ]
   }
 }

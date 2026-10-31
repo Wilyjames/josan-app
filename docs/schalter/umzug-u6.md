@@ -1,0 +1,136 @@
+# Umzug D6 (U6): Bestätigung, Zeit, Durchführung. Jede Domäne schreibt ihre Zeile.
+
+Branch `feat/umzug-u6-zeiten`. KERN `066f9191b` von K1-UMZUG-U1 ist per Cherry-pick übernommen.
+Migration `20261031510000_umzug_d6_zeilen_ziele.sql`.
+Client: `src/lib/umzug/d6Ziele.js` und `src/lib/umzug/d6Anmelden.js`. `src/main.jsx:145` lädt die Anmeldung.
+Bank: `src/__tests__/umzug-u6/d6-zeilen-pglite.test.js` (126 Fälle) und `d6-schreibstellen.test.js` (6 Fälle).
+
+## Domänen
+
+Jeder Schalter steht standardmäßig auf **AUS**. Er wird mit `app_config.read_from["schreib_zeile.<domäne>"] = "ein"` eingeschaltet.
+
+| Schlüssel | Domäne (Schalter) | Tür | Entitätstabelle (Spiegel trg_95) | Zeile beim KERN | Prod 7 T zus/abbr |
+|---|---|---|---|---|---|
+| state:conf2 | bestaetigungen | kv_zeilen_setzen | bestaetigung_kv_eintraege (+ wochen_/schicht_bestaetigungen über uebernahme_bestaetigungen) | je `<woche>_<name>` | 5/1 |
+| state:conf | bestaetigungen_v1 | kv_zeilen_setzen | bestaetigung_kv_eintraege | je `<woche>_<name>` | 0 |
+| state:ist | ist | kv_zeilen_setzen | ist_zeiten | je Einsatz | 19 |
+| state:anwesen | anwesen | kv_zeilen_setzen | durchfuehrung_kv_eintraege | je Einsatz | 1 |
+| state:zeitbefunde | zeitbefunde | kv_zeilen_setzen. Ausnahme Entfernen, siehe „Offen“ ① | zeitbefunde | je Befund | 7 |
+| state:verf | verf | kv_zeilen_setzen | ma_verfuegbarkeit | je Person (gröber als die Tabelle mit Person und Tag) | 0 |
+| state:elkontrolle | elkontrolle | kv_zeilen_setzen | einsatz_kontrollen | je `tag\|bi\|d` | 1 |
+| state:durchfuehrung | durchfuehrung | kv_zeilen_setzen | durchfuehrung_kv_eintraege | je `<woche>_<name>` | 0 |
+| state:warueck | warueck | kv_zeilen_setzen | bestaetigung_kv_rueckmeldungen (nicht whatsapp_rueckmeldungen, daher läutet keine Glocke) | je Rückmeldung (`id`) | 0 |
+| state:erinner | erinner | kv_zeilen_setzen | bestaetigung_erinnerungen (nicht erinnerungen) | je `<woche>_<name>` (gröber als die Tabelle) | 0 |
+| state:wa | wa | kv_zeilen_setzen | wochenplan_versand | je `<woche>_<name>` | 0 |
+| state:psaq | psaq | kv_zeilen_setzen | psa_quittungen | je Einsatz | 0 |
+| state:hinweise | hinweise | kv_zeilen_setzen | baustellen_kv_hinweise | je `wi_bi` | 0 |
+| state:msgs | msgs | kv_zeilen_setzen | chat_kv_nachrichten | je Nachricht (`id`) | 3 |
+| plan:index | plan_index | **plan_index_setzen** (eigene Tür: eine Liste von Texten passt in keine Form des KERNS) | **plan_kv_index** (neu, Spiegel `plan_index`, standardmäßig AUS) | je Wochen-Tag | 0 |
+
+### Schreibstellen
+
+Alle Schreibstellen gehen über `sSet`. Der KERN-Haken steht in `src/lib/storage.js` im `sSet`, vor dem Blob, und im Nachsenden.
+
+- `src/modules/bestaetigung/repository.js`: Zeilen 198, 254, 427, 516, 517, 569, 650, 716, 744, 745, 792, 798, 848, 945, 1034, 1053, 1055.
+- `src/modules/bestaetigung/namenUmhaengen.js:32`
+- `src/modules/zeitbefund/repository.js`: Zeilen 220, 248, 274, 293. Die Datei `seriellesRepository` steht in Zeile 1336.
+- `src/modules/zeitbefund/namenUmhaengen.js:58`
+- `src/modules/durchfuehrung/kontrolle.js:187`
+- `src/modules/durchfuehrung/repository.js`: Zeilen 315 und 587.
+- `src/legacy/App.jsx`: Zeilen 1509, 1952, 1963, 1964, 1965 (msgs über `planSenden.js:216`), 2060, 2061, 2082, 2093, 2169, 3050, 9488.
+- `src/lib/bugs947/frischerWert.js:20`
+- `src/data/repositories/planung.js:199`, aufgerufen von `src/lib/laufendeWoche.js:91`.
+- `src/modules/kraftstoff/repository.js:2902`
+- Querschreiber, ebenfalls über `sSet`:
+  - `src/lib/baustelleCascade.js`: Zeilen 1117, 1357, 1362, 1427 und 2521;
+  - `src/lib/backup.js`: Restore und Reset, Zeilen 1023 und 1103;
+  - `src/modules/demo/global.js:855`. `demo:` geht nie durch die Tür.
+
+  Wie der KERN es verlangt, ist hier nichts umgebaut. Die Bank prüft in Fall (e), dass bei EIN kein Blob geschrieben wird.
+- `src/lib/kvEigen.js` ist ein reiner Lesepfad. `kvEigen.js` und `src/lib/duplikationSchreiben.js` schreiben keinen D6-Schlüssel.
+- `src/lib/dokument/loeschGeste.js` schreibt keinen D6-Schlüssel.
+
+Die Grep-Bank `d6-schreibstellen` prüft zwei Dinge:
+- Nur `src/supabase.js` schreibt direkt in `app_state`.
+- Kein Modul ruft `window.storage.set` mit einem D6-Schlüssel an `sSet` vorbei.
+
+## Vorschau (nur lesen, service_role / SQL-Editor)
+
+```sql
+select public.umzug_d6_vorschau();          -- je Schlüssel: Spiegel an?, Schalter, Parität Spiegel, Parität kv_zeilen
+select public.kv_zeilen_paritaet('ist');    -- je Domäne (KERN)
+select public.kv_zeilen_rueckfuellen('ist', false);   -- Vorschau Rückfüllen (zählt nur)
+select public.kvs_plan_index_paritaet();    -- plan:index (erst nach Spiegel an)
+```
+
+Bedingung zum Einschalten:
+- Der Spiegel der Domäne ist an.
+- Die Spiegel-Parität zeigt `fehlt` = 0 und `fehler_24h` = 0.
+
+Für plan:index wird zuerst der Spiegel eingeschaltet:
+
+```sql
+update app_config set value = value || '{"plan_index":"an"}' where key = 'kv_spiegel';
+select kv_spiegel_angleichen('plan_index', true);
+```
+
+## Sicherung
+
+```sql
+select key, version, value from public.app_state where key in
+ ('state:conf2','state:conf','state:ist','state:anwesen','state:zeitbefunde','state:verf','state:elkontrolle',
+  'state:durchfuehrung','state:warueck','state:erinner','state:wa','state:psaq','state:hinweise','state:msgs','plan:index');
+```
+
+Das Ergebnis wird als JSON exportiert und neben das Deploy-Protokoll gelegt.
+
+## Schalter an (je Domäne, eine nach der anderen; zuerst Staging, dann Prod)
+
+Für die gewählte Domäne werden diese Schritte nacheinander ausgeführt. Das Beispiel ist `ist`, die Domäne mit den meisten Kollisionen.
+
+1. Rückfüllen:
+   ```sql
+   select public.kv_zeilen_rueckfuellen('<domäne>', true);
+   ```
+2. Schalter an:
+   ```sql
+   update public.app_config set value = value || '{"schreib_zeile.<domäne>":"ein"}' where key = 'read_from';
+   ```
+   Der Client liest den Schalter innerhalb von 5 Minuten. Der Server liest ihn sofort.
+
+## Zählprüfung (nach 1 h und nach 24 h)
+
+```sql
+select public.kv_zeilen_paritaet('<domäne>');   -- abweichend = 0, fehlen_in_zeilen = 0
+select public.umzug_d6_vorschau() -> '<schlüssel>';   -- Spiegel fehlt = 0
+```
+
+Zusätzlich die Kollisions-Zähler der Domäne in der Deploy-Messung prüfen. Sie sollten sinken.
+
+## Rollback
+
+```sql
+update public.app_config set value = value - 'schreib_zeile.<domäne>' where key = 'read_from';
+```
+
+- Die KV-Kopie ist durchgehend gültig, weil die Tür sie in derselben Transaktion schreibt.
+- Alte Leser und der heutige Weg arbeiten sofort weiter.
+- `kv_zeilen` bleibt liegen und schadet nicht.
+- Vollständiger Rückbau der Migration: siehe den ROLLBACK-Kopf der Migration.
+
+## Offen (bewusst, mit roter Bank)
+
+- **① Entfernen bei `state:zeitbefunde`.**
+  - Ursache: Der Schlüssel steht unter der Listen-Wache (trg_19). Die KERN-Tür kündigt Entfernungen nicht an (`josan.eintraege_entfernen`). Der Server lehnt deshalb mit `schrumpfen_verboten` ab.
+  - Heutige Lösung in D6: `d6Anmelden.js` schickt eine Geste, die einen Befund entfernt, auf den heutigen Weg. Das ist die Lösch-Geste mit Ankündigung. Jede andere Geste geht durch die Tür.
+  - Folge: Bank (f) für zeitbefunde ist rot. Das Entfernen kollidiert wie heute auf dem Schlüssel, geht aber nicht verloren.
+  - Gehört zu KERN-Nachtrag (7).
+- **② Fehlende Tür-RPC.**
+  - Wenn `kv_zeilen_setzen` fehlt, wirft der KERN-Client einen Fehler, statt auf `ZEILE_BLOB` zurückzufallen. Bank (g) ist für 14 Domänen rot (KERN-Nachtrag (8)).
+  - plan:index (eigene Tür) fällt korrekt zurück.
+- **③ Schlange.**
+  - Die generische Tür (`zeilenDomaeneAnmelden`) bietet kein `nachsenden`. Eine Geste, die offline an der Tür hing, geht als Blob nach. Dabei **überschreibt sie die Änderung eines anderen Geräts an einem anderen Eintrag**.
+  - Bank (h) ist für 14 Domänen rot und zeigt den Verlust.
+  - plan:index (eigene Tür, gemerkte Basis) ist grün.
+  - **Erst einschalten, wenn der neue KERN ① bis ③ behebt.**
+- verf und erinner sind beim KERN gröber angemeldet (objekt), weil der KERN `objekt2` und `objektliste` nicht kennt. Zwei Geräte an derselben Person bekommen eine benannte Kollision dieser Zeile.
