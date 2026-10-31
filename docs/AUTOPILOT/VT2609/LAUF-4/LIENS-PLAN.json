@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-31T00:19:03.250Z",
+ "erzeugtAm": "2026-10-31T01:12:47.296Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7445
+   "gestes": 7457
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 3185,
+  "liens": 3195,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7445,
-  "gestesPorteurs": 5525,
-  "liensOuverts": 3185,
+  "gestes": 7457,
+  "gestesPorteurs": 5537,
+  "liensOuverts": 3195,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 536,
+  "portesEcriture": 538,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13537,
+  "lectures": 13555,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -1684,6 +1684,30 @@
       "lien:baremRepository.wechseln>lokal:verlauf:offen",
       "lien:baremRepository.wechseln>tabelle:event_log",
       "lien:baremRepository.wechseln>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|gf|veraltet|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
      ]
     },
     {
@@ -4587,6 +4611,30 @@
      ]
     },
     {
+     "id": "2026-11-26|material|passage|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|passage|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle",
      "tor": "materialRepository.ausgabeStornieren",
      "akteur": "material",
@@ -4720,6 +4768,30 @@
       "lien:materialRepository.verlustBuchen>tabelle:event_log",
       "lien:materialRepository.verlustBuchen>tabelle:notifications",
       "lien:materialRepository.verlustBuchen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|rueckweg|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|material|rueckweg|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
      ]
     },
     {
@@ -7372,6 +7444,30 @@
       "lien:entscheidungRepository.vorschlagen>tabelle:event_log",
       "lien:entscheidungRepository.vorschlagen>tabelle:notifications",
       "lien:entscheidungRepository.vorschlagen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|teamleiter|falscher-akteur|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-26|teamleiter|falscher-akteur|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
      ]
     },
     {
@@ -11602,6 +11698,16 @@
     "baremRepository.wechseln>lokal:verlauf:offen",
     "baremRepository.wechseln>tabelle:event_log",
     "baremRepository.wechseln>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+    "baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+    "baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
     "befundRepository.aufgabeTrennen>lokal:verlauf:offen",
@@ -41810,6 +41916,30 @@
      ]
     },
     {
+     "id": "2026-11-30|material|recht-entzogen|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-11-30|material|recht-entzogen|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-11-30|material|recht-entzogen|materialRepository.ausgabeStornieren#kontrolle",
      "tor": "materialRepository.ausgabeStornieren",
      "akteur": "material",
@@ -46513,6 +46643,16 @@
     "auditMappeRepository.anlegen>tabelle:event_log",
     "auditMappeRepository.anlegen>tabelle:papierkorb",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+    "baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+    "baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
     "befundRepository.aufgabeTrennen>lokal:verlauf:offen",
@@ -63608,6 +63748,30 @@
      ]
     },
     {
+     "id": "2026-12-04|material|ohne-m2|baustellenQrRepository.baustellenQrEntziehen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrEntziehen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb"
+     ]
+    },
+    {
+     "id": "2026-12-04|material|ohne-m2|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
+     "tor": "baustellenQrRepository.baustellenQrErzeugen",
+     "akteur": "material",
+     "deckt": [
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+      "lien:baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb"
+     ]
+    },
+    {
      "id": "2026-12-04|material|ohne-m2|koordinationRepository.entscheidungAblehnen#kontrolle",
      "tor": "koordinationRepository.entscheidungAblehnen",
      "akteur": "material",
@@ -66463,6 +66627,16 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schichten",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:tankbelege",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:zuweisungen",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+    "baustellenQrRepository.baustellenQrEntziehen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:eventlog",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
+    "baustellenQrRepository.baustellenQrErzeugen>lokal:verlauf:offen",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
     "befundRepository.aufgabeTrennen>lokal:verlauf:offen",
@@ -89886,7 +90060,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:222"
+    "src/data/backendFlag.js:236"
    ],
    "parCeQuElleAppelle": [
     "cacheQuelle",
@@ -89952,7 +90126,7 @@
     "schreiber": null
    },
    "definiEn": [
-    "src/data/backendFlag.js:209"
+    "src/data/backendFlag.js:223"
    ],
    "parCeQuElleAppelle": [
     "edgeFehler",
@@ -91113,6 +91287,10 @@
     "baremRepository.wechseln>tabelle:papierkorb",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:event_log",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>tabelle:event_log",
     "befundRepository.aufgabeTrennen>tabelle:papierkorb",
     "befundRepository.aufgabeVerknuepfen>tabelle:event_log",
@@ -92159,6 +92337,10 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:papierkorb",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:rechte_katalog",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:role_permissions",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrEntziehen>tabelle:papierkorb",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:event_log",
+    "baustellenQrRepository.baustellenQrErzeugen>tabelle:papierkorb",
     "befundRepository.aufgabeTrennen>tabelle:event_log",
     "befundRepository.aufgabeTrennen>tabelle:papierkorb",
     "befundRepository.aufgabeVerknuepfen>tabelle:event_log",
@@ -93116,6 +93298,8 @@
     "backup.adminProtokolleLoeschen>kv:state:material",
     "backup.dashboardsZuruecksetzen>kv:state:material",
     "backup.dashboardsZuruecksetzen>kv:state:verwaltung",
+    "baustellenQrRepository.baustellenQrEntziehen>kv:state:material",
+    "baustellenQrRepository.baustellenQrErzeugen>kv:state:material",
     "fuhrparkRepository.fuehrerscheinSetzen>kv:state:verwaltung",
     "funktionenRepository.funktionenBestaetigen>kv:state:verwaltung",
     "funktionenRepository.funktionenZuruecknehmen>kv:state:verwaltung",

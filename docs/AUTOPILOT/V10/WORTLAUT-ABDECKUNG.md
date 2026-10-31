@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-31 01:19.
+Compile le 2026-10-31 02:12.
 
 ## Le compte
 
@@ -463,7 +463,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 298 | TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL | code+dossier | — | 1 | REPRISE-ET-FENETRES-2026-10-01 |
 | 299 | UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 300 | LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 301 | TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON | code+dossier | — | 10 | REPRISE-ET-FENETRES-2026-10-01 |
+| 301 | TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON | code+dossier | — | 11 | REPRISE-ET-FENETRES-2026-10-01 |
 | 302 | LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 303 | LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 304 | ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La | dossier | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
