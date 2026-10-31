@@ -52,6 +52,9 @@ vi.mock("../../../lib/storage.js", () => ({
   // jusqu'à la limite de temps — une panne d'instrument qui ressemble à une
   // lenteur. Le miroir reste COUPÉ ici, comme en production.
   dualSchreiben: () => false,
+  // 31.10.2026 (FEHLER 130) : lib/verlauf.js meldet beim Import die eventlog-Tür am KERN an
+  // (U1 c52, zeilenTuerSetzen). Ohne sie im Mock fällt die Datei beim Import (« no tests »).
+  zeilenTuerSetzen: () => {},
 }));
 
 const { abschlussRepository } = await import("../../abschluss/repository.js");
