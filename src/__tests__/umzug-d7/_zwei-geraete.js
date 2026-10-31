@@ -39,10 +39,11 @@ export const nachweis = (e) => (e ? String(e.message || e) : null);
 export async function buehne({ domaenen, werte, vorher = null, nachher = null, letzte = null }) {
   G.db = new PGlite({ extensions: { pgcrypto } });
   await G.db.exec(DECOR);
-  // `letzte` : diese Migration zuletzt, davor `vorher(db)` (Rechte-Abdruck vor dem Los)
+  // `letzte` : diese Migration(en) zuletzt, in dieser Reihenfolge, davor `vorher(db)` (Rechte-Abdruck vor dem Los)
+  const zuletzt = [].concat(letzte || []);
   const liste = migrationsListe();
-  for (const f of liste) if (f !== letzte) await spielen(G.db, f);
-  if (letzte) { if (vorher) await vorher(G.db); await spielen(G.db, letzte); if (nachher) await nachher(G.db); }
+  for (const f of liste) if (!zuletzt.includes(f)) await spielen(G.db, f);
+  if (zuletzt.length) { if (vorher) await vorher(G.db); for (const f of zuletzt) await spielen(G.db, f); if (nachher) await nachher(G.db); }
   await G.db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(G.db);
   for (const [id, m] of [[A, "a@d7.test"], [B, "b@d7.test"]]) {

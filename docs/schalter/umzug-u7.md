@@ -1,8 +1,10 @@
 # Umzug D7 (Los U7): Anträge, LN, Lohn — Schalter `read_from["schreib_zeile.<d>"] = "ein"` — Runbook
 
-Stand: gebaut am 31.10.2026, **nicht geschaltet**. 8 Domänen ziehen je Zeile um, 8 bleiben BLOB (Write-Skew); alle Schalter stehen auf AUS.
+Stand: gebaut am 31.10.2026, **nicht geschaltet**. 7 Domänen ziehen je Zeile um, 9 bleiben BLOB (Write-Skew bzw. KERN v2d); alle Schalter stehen auf AUS.
 Migrationen: KERN `20261031161100`–`20261031161500` (K1-UMZUG-U1 v2c, Commit c52db4b7b, gemergt) und
-`20261031520000_umzug_d7_zeilen_anmelden.sql` (dieses Los). Client: `src/lib/umzug/d7Zeilen.js`, geladen von `src/main.jsx`.
+`20261031520000_umzug_d7_zeilen_anmelden.sql` (dieses Los, byte-gleich zur Fassung aus r363.6, meldet noch lohnkonfig an) und
+`20261031520100_umzug_d7_lohnkonfig_abmelden.sql` (Folge-Migration: meldet lohnkonfig/D7 wieder ab, ZEILE → BLOB; eine
+eingespielte Migration wird nie geändert, Review R42 A1). Client: `src/lib/umzug/d7Zeilen.js`, geladen von `src/main.jsx`.
 Bank: `src/__tests__/umzug-d7/d7-schreib-zeile-pglite.test.js`.
 Nicht in D7: `state:fuelreq`, `state:fuelwk`, `state:tankbelegzuordnung` (Los U5-kraftstoff), `state:lohnsaetze` (Los U3).
 
@@ -25,9 +27,9 @@ zwei Geräte gleichzeitig, sie zu verletzen.
 | lohnklaerung | Nummernkreis `K-<monat>-NNN` (höchste + 1) | (a) BLOB |
 | azkkorrektur | Inhalts-Garde (gleiche Korrektur in der Minute), betrifft die AZK-Summe (Geld) | (a) BLOB |
 | azkeinstellungen | Inhalts-Garde (gleiche Einstellung in der Minute) | (a) BLOB |
+| lohnkonfig | keine Regel über Felder, aber die Werte sind Zahlen und Texte ohne Objekt-Knoten. Die Erzeugungsbasis des KERN v2d erkennt sie nie, die Geste ginge immer den heutigen Weg | (a) BLOB |
 | ln | ein Nachweis je Kasten (Woche/Block/Tag); Ablehnungszähler, Datei-Garde und `clientRequestId` im selben Kasten | Zeile = Kasten |
 | nachweis | ein Eintrag je Person/Monat | Zeile = `<maId>\|<monat>` |
-| lohnkonfig | keine Regel über Felder | Zeile = Feld |
 | lohnkosten | eine Kostenliste je Periode (Geld) | Zeile = Periode |
 | lohn | keine Regel über Einträge (Lohndateien je `id`) | Zeile = Datei |
 | lohnabschluss | „abgerechnet“ je Person im Monat | Zeile = **Monat**, d. h. zwei Personen desselben Monats kollidieren benannt |
@@ -39,17 +41,17 @@ hat der CAS je Schlüssel auch heute nicht geschützt. Sie bleiben unverändert,
 `baustelle_lohnmonate_gesperrt` gelten weiter. Die BLOB-Domänen ziehen erst um, wenn der KERN `pruefen` hat
 (bei U1 angefragt) oder die Regel als Server-Wache steht.
 
-Die Schritte unten gelten nur für die **8 Zeilen-Domänen**. Bei den BLOB-Domänen bewirkt der Schalter nichts.
+Die Schritte unten gelten nur für die **7 Zeilen-Domänen**. Bei den BLOB-Domänen bewirkt der Schalter nichts.
 
 
 ## Vor dem Schalten (Voraussetzung)
 
-Der KERN v2c (c52db4b7b) ist gemergt. Er behebt die Fehler (6) Version-CAS, (7) Entfernen über die Tür (auch
+Der KERN v2e (faa4c2e47, mit v2d, `pruefen` und B1) ist gemergt. Er behebt die Fehler (6) Version-CAS, (7) Entfernen über die Tür (auch
 `kv_zeilen.daten` NULL statt JSON-null) und (8) Rückfall bei fehlender RPC. Die D7-Bank hat keinen erwarteten
 roten Fall mehr (`KERN_ROT_LISTE` leer). Ein Entfernen (Kaskade, LN-Kasten löschen, Lohnfreigabe oder
 Sonderfall entfernen) geht bei EIN über die Tür, mit der Entfernen-Ankündigung der Listen-Wache.
 
-## Pro Zeilen-Domäne (eine nach der anderen, kleine zuerst: lohnsonderfall, nachweis, lohnkonfig …)
+## Pro Zeilen-Domäne (eine nach der anderen, kleine zuerst: lohnsonderfall, nachweis, lohnfreigabe …)
 
 ### 1. Vorschau (nur lesen): Zählung KV gegen Tabelle
 ```sql
@@ -98,11 +100,13 @@ erneut ausführen (Rückfüllen zählt `bereits`; abweichende Zeilen vorher mit 
 Die Tür ist INVOKER. Die KV-Kopie schreibt der Aufrufer mit seiner RLS und mit allen Wachen auf `app_state`.
 Wer den Schlüssel heute nicht schreiben darf, schreibt auch keine Zeile. Wer in Teilsicht liest (MA bei ln;
 antraege und sonstige_antraege bleiben ohnehin BLOB), bekommt die Tür im Client nicht und schreibt weiter über `app_state_eigen_schreiben`.
-`role_permissions`, Policies, Grants und Matrizen bleiben unberührt (Bank: Rechte-Hash vor/nach 20261031520000).
+`role_permissions`, Policies, Grants und Matrizen bleiben unberührt (Bank: Rechte-Hash vor/nach 20261031520000 + 20261031520100).
 
 ## Offen
 - Outbox: Seit KERN v2 geht, was offline gewartet hat, in Zeilen nach (Basis von vor dem Ausfall). Ein Eintrag aus
   der Zeit vor der Tür geht weiter als Blob.
 - lohnabschluss: Die Zeile ist der Monat (siehe oben).
 - Die 8 BLOB-Domänen: Sie warten auf `pruefen` im KERN oder auf Server-Wachen.
-- Ein Restore mit mehr als 200 Einträgen eines Schlüssels geht als Blob (Grenze des KERN).
+- Restore: Ein Wert, der ganz neu aus der Sicherungsdatei gebaut ist (kein gelesener Knoten), hat für den KERN v2d
+  keine Erzeugungsbasis. Er geht den heutigen Weg (CAS auf den ganzen Schlüssel), es geht nichts verloren. Dasselbe
+  gilt für mehr als 200 Einträge.

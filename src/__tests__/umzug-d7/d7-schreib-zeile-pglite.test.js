@@ -2,7 +2,7 @@
 //  K1-UMZUG-D7 (31.10.2026, Los U7 = D7) — ANTRÄGE, LN, LOHN : JEDE DOMÄNE
 //  IHRE ZEILE. Bank PGlite, zwei Geräte (Bühne _zwei-geraete.js : A = echtes
 //  supabase.js + storage.js, B = zweites Konto mit dem CAS von heute).
-//  16 Domänen : 8 je Zeile (D7_DOMAENEN), 8 bleiben BLOB (D7_BLOB, Write-Skew
+//  16 Domänen : 7 je Zeile (D7_DOMAENEN), 9 bleiben BLOB (D7_BLOB, Write-Skew
 //  (a)). Je Zeilen-Domäne :
 //   (a) VERSCHIEDENE Einträge gleichzeitig (B über die Tür, A über sSet) →
 //       beide bleiben, 0 Kollision, 0 Verlust, kein Blob ;
@@ -24,6 +24,7 @@
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import process from "node:process";
 import { G } from "../w4/_pglite-rest.js";
@@ -34,6 +35,14 @@ import { eintragAenderungenNachSpec } from "../../lib/kvEintraege.js";
 vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.js")).supabaseModul());
 
 const MIG = "20261031520000_umzug_d7_zeilen_anmelden.sql";
+// 20261031520000 ist mit r363.6 (ext/train-r363.6 @ 9c0bf61d7) ausgeliefert und kann eingespielt sein :
+// eine eingespielte Migration wird nie geändert (R42 A1). Abdruck der ausgelieferten Fassung :
+const MIG_R3636_SHA256 = "968a802b826a033fc8e5a03e723dc5840bf600b3c3fd4e85a088639bdf0a0eed";
+// Die Herausnahme von lohnkonfig (ZEILE → BLOB) ist die NEUE Folge-Migration ; die D7-Kette läuft in dieser Reihenfolge.
+const MIG_FOLGE = "20261031520100_umzug_d7_lohnkonfig_abmelden.sql";
+const MIGS = [MIG, MIG_FOLGE];
+const migSql = (f) => fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", f), "utf8");
+const kette = async () => { for (const f of MIGS) await admin(migSql(f)); };
 const T = "2026-10-30T08:00:00.000Z";
 const kl = (i, extra = {}) => ({ id: "c" + i, nummer: String(i), monat: "2026-10", name: "Person " + i, grund: "Grund " + i,
   status: "Klärung erforderlich", ...extra });
@@ -171,9 +180,9 @@ const start = async (key, d, an, wert) => {
 beforeAll(async () => {
   const domaenen = KEYS.map(DN).filter((d) => d !== "azkeinstellungen");   // ohne Spiegel
   ({ S, start: start0 } = await buehne({
-    domaenen, werte: Object.fromEntries(KEYS.map((k) => [k, FAELLE[k].w0()])), letzte: MIG,
+    domaenen, werte: Object.fromEntries(KEYS.map((k) => [k, FAELLE[k].w0()])), letzte: MIGS,
     vorher: async (db) => { rechteVorher = (await db.query(RECHTE)).rows[0].h; },
-    nachher: async (db) => { rechteNachher = (await db.query(RECHTE)).rows[0].h; },   // direkt nach 20261031520000, vor Seed/Tischrechten
+    nachher: async (db) => { rechteNachher = (await db.query(RECHTE)).rows[0].h; },   // direkt nach 20261031520000 + 20261031520100, vor Seed/Tischrechten
   }));
 }, 600000);
 afterAll(abbau);
@@ -205,7 +214,7 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
     }
   }, 300000);
 
-  it("main.jsx lädt die Anmeldung ; sie meldet genau die 8 Zeilen-Domänen beim KERN an, die 8 BLOB-Domänen nicht (R16 A3)", async () => {
+  it("main.jsx lädt die Anmeldung ; sie meldet genau die Zeilen-Domänen beim KERN an, die BLOB-Domänen nicht (R16 A3)", async () => {
     const main = fs.readFileSync(path.join(process.cwd(), "src", "main.jsx"), "utf8");
     expect(main).toMatch(/^import "\.\/lib\/umzug\/d7Zeilen\.js";/m);
     const { ZEILEN_DOMAENEN } = await import("../../lib/schreibZeile.js");
@@ -220,8 +229,8 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
   });
 
   it("Migration überschreibt keine fremde Anmeldung : wiederholbar, bei Abweichung Abbruch (R16 A4)", async () => {
-    const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
-    await admin(sql);   // wiederholt : nichts ändert sich
+    const sql = migSql(MIG);
+    await kette();   // wiederholt (520000, dann 520100) : nichts ändert sich
     await admin("update public.kv_zeilen_domaenen set spec = '[{\"teil\": \"\", \"pfad\": [], \"form\": \"objekt\"}]'::jsonb, los = 'fremd' where domaene = 'lohn'", []);
     try {
       const f = await admin(sql).then(() => null, (x) => String(x.message || x));
@@ -233,16 +242,54 @@ describe("D7 · Zielkarte, Spiegel, Rechte, Grep", () => {
   });
 
   it("Migration bricht ab, wenn eine FREMDE Domäne einen D7-Schlüssel fasst (R17 ②)", async () => {
-    const sql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG), "utf8");
+    const sql = migSql(MIG);
     await admin("insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('fremd_breit', '^state:lohn.*$', '[{\"teil\": \"\", \"pfad\": [], \"form\": \"liste\"}]'::jsonb, 'fremd')", []);
     try {
       const f = await admin(sql).then(() => null, (x) => String(x.message || x));
       expect(f).toMatch(/fremde Domäne fremd_breit/);
     } finally { await admin("delete from public.kv_zeilen_domaenen where domaene = 'fremd_breit'", []); }
-    await admin(sql);   // ohne die fremde Zeile : wieder grün
+    await kette();   // ohne die fremde Zeile : wieder grün
   });
 
-  it("Rechte : 20261031520000 ändert role_permissions, Policies, Grants, Matrizen nicht", async () => {
+  it("20261031520000 ist ausgeliefert (r363.6) : byte-gleich zu dieser Fassung, nie geändert (R42 A1)", () => {
+    const roh = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", MIG));
+    expect(createHash("sha256").update(roh).digest("hex"), MIG + " gegenüber r363.6 geändert").toBe(MIG_R3636_SHA256);
+  });
+
+  it("Folge-Migration 20261031520100 : lohnkonfig/D7 abgemeldet, nur die eigene Zeile, wiederholbar, kv_zeilen unberührt, Rücknahme-Kopf = Stand nach 520000 (R42 A1)", async () => {
+    const LK = "select domaene, muster, spec, los from public.kv_zeilen_domaenen where domaene = 'lohnkonfig'";
+    const ANGEMELDET = [{ domaene: "lohnkonfig", muster: "^state:lohnkonfig$", spec: [{ teil: "", pfad: [], form: "objekt" }], los: "D7" }];
+    const folge = migSql(MIG_FOLGE);
+    expect(await admin(LK, []), "nach der Kette : lohnkonfig nicht angemeldet (Client = Server)").toEqual([]);
+    // Server, auf dem 20261031520000 (r363.6) schon lief : die Folge meldet ab, wiederholt ändert sich nichts
+    await admin(migSql(MIG));
+    expect(await admin(LK, []), "520000 (r363.6) meldet lohnkonfig an").toEqual(ANGEMELDET);
+    await admin("insert into public.kv_zeilen (schluessel, teil, eintrag_id, domaene, daten) values ('state:lohnkonfig', '', 'satz', 'lohnkonfig', '1'::jsonb)", []);
+    try {
+      await admin(folge);
+      expect(await admin(LK, []), "520100 meldet ab").toEqual([]);
+      await admin(folge);
+      expect(await admin(LK, []), "wiederholbar").toEqual([]);
+      expect((await admin("select count(*)::int n from public.kv_zeilen where schluessel = 'state:lohnkonfig'", []))[0].n, "kv_zeilen nicht gelöscht").toBe(1);
+    } finally { await admin("delete from public.kv_zeilen where schluessel = 'state:lohnkonfig' and eintrag_id = 'satz'", []); }
+    // fremde gleichnamige Zeile (anderes Los) : unberührt
+    await admin("insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('lohnkonfig', '^state:lohnkonfig$', '[{\"teil\": \"\", \"pfad\": [], \"form\": \"objekt\"}]'::jsonb, 'fremd')", []);
+    try {
+      await admin(folge);
+      expect((await admin(LK, [])).map((x) => x.los), "fremde Zeile bleibt").toEqual(["fremd"]);
+    } finally { await admin("delete from public.kv_zeilen_domaenen where domaene = 'lohnkonfig' and los = 'fremd'", []); }
+    // Rücknahme-Kopf : stellt genau die Anmeldung von 520000 wieder her ; danach wieder abgemeldet
+    const kopf = folge.split("\n");
+    const ab = kopf.findIndex((z) => /^-- ROLLBACK/.test(z));
+    const rueck = kopf.slice(ab + 1).filter((z) => /^-- {3}/.test(z)).map((z) => z.replace(/^-- {3}/, "")).join("\n");
+    expect(ab, "Rücknahme-Kopf").toBeGreaterThan(0);
+    await admin(rueck);
+    expect(await admin(LK, []), "Rücknahme = Stand nach 520000").toEqual(ANGEMELDET);
+    await admin(folge);
+    expect(await admin(LK, []), "Endzustand").toEqual([]);
+  }, 300000);
+
+  it("Rechte : 20261031520000 + 20261031520100 ändern role_permissions, Policies, Grants, Matrizen nicht", async () => {
     expect(rechteVorher).toBeTruthy();
     expect(rechteNachher).toBe(rechteVorher);
   });
@@ -319,15 +366,25 @@ describe.each(ZKEYS)("D7 · %s · zwei Geräte", (KEY) => {
     await zeilenParitaet(KEY);
   });
 
-  it("(c1) Querschreiber bei EIN : Restore eines ganzen Werts (≤ 200 Einträge, Backup/Demo) → kein Blob", async () => {
+  it("(c1) Querschreiber bei EIN : Restore, das gelesene Einträge weiterträgt (Erzeugungsbasis erkannt) → Zeile, kein Blob", async () => {
     const r = await start(KEY, D, true, F.w0());
     G.protokoll.length = 0;
-    const neu = F.e2(F.e1(r, "R"), "R");   // der gesicherte Stand : beide Einträge anders
+    const neu = F.e1(r, "R");   // ein Eintrag aus der Sicherung, der andere so, wie gelesen
     const e = await S.sSet(KEY, neu).then(() => null, (x) => x);
     expect(nachweis(e)).toBeNull();
-    expect(ganz(KEY), "Restore : kein Blob").toEqual([]);
+    expect(ganz(KEY), "kein Blob").toEqual([]);
     expect((await zeile(KEY)).wert).toEqual(neu);
     await zeilenParitaet(KEY);
+  });
+
+  it("(c1b) Restore eines GANZ neu gebauten Werts (Backup-Datei, kein gelesener Knoten) → KERN v2d : heutiger Weg (CAS des Schlüssels), nichts verloren", async () => {
+    const r = await start(KEY, D, true, F.w0());
+    G.protokoll.length = 0;
+    const neu = JSON.parse(JSON.stringify(F.e2(F.e1(r, "R"), "R")));   // keine Knoten aus der Lesung
+    const e = await S.sSet(KEY, neu).then(() => null, (x) => x);
+    expect(nachweis(e)).toBeNull();
+    expect(tuer(KEY), "nicht über die Tür (Erzeugungsbasis unbekannt)").toEqual([]);
+    expect((await zeile(KEY)).wert).toEqual(neu);
   });
 
   it("(c2) Querschreiber bei EIN : Kaskade entfernt einen Eintrag (Listen : mit { entfernen } der Listen-Wache) → über die Tür, kein Blob [war KERN-Fehler 7 + JSON-null, grün seit KERN v2c c52db4b7b]", async () => {
@@ -389,6 +446,8 @@ const REGELN_BLOB = {
     b: (w) => [...w, kl(3, { id: "c-b", nummer: "K-2026-10-003" })], a: (w) => [...w, kl(3, { id: "c-a", nummer: "K-2026-10-003" })] },
   "state:azkkorrektur": { regel: "Inhalts-Garde (AZK-Summe, Geld)",
     b: (w) => [...w, { id: "z-b", maId: "m1", monat: "2026-10", stunden: 8, grund: "x", ts: T }], a: (w) => [...w, { id: "z-a", maId: "m1", monat: "2026-10", stunden: 8, grund: "x", ts: T }] },
+  "state:lohnkonfig": { regel: "ein Wert je Einstellung (BLOB : Werte ohne Objekt-Knoten, KERN v2d)",
+    b: (w) => ({ ...w, rundung: "viertel" }), a: (w) => ({ ...w, rundung: "halb" }) },
   "state:azkeinstellungen": { regel: "Inhalts-Garde Einstellung",
     b: (w) => [...w, { id: "g-b", ziel: "m1", ab: "2026-11-01", werte: { soll: 30 }, ts: T }], a: (w) => [...w, { id: "g-a", ziel: "m1", ab: "2026-11-01", werte: { soll: 30 }, ts: T }] },
 };
@@ -398,8 +457,6 @@ const REGELN_ZEILE = {
     b: (w) => ({ ...w, "26.10-01.11.26|2|1": { st: "hochgeladen", fileId: "f-b" } }), a: (w) => ({ ...w, "26.10-01.11.26|2|1": { st: "hochgeladen", fileId: "f-a" } }) },
   "state:nachweis": { regel: "ein Nachweis je Person/Monat", id: "m3|2026-10",
     b: (w) => ({ ...w, "m3|2026-10": { azkVormonat: 5 } }), a: (w) => ({ ...w, "m3|2026-10": { azkVormonat: 6 } }) },
-  "state:lohnkonfig": { regel: "ein Wert je Einstellung", id: "rundung",
-    b: (w) => ({ ...w, rundung: "viertel" }), a: (w) => ({ ...w, rundung: "halb" }) },
   "state:lohnkosten": { regel: "eine Kostenliste je Periode (Geld)", id: "2026-11",
     b: (w) => ({ ...w, "2026-11": { BS1: 300, _ts: T } }), a: (w) => ({ ...w, "2026-11": { BS1: 999, _ts: T } }) },
   "state:lohnabschluss": { regel: "Monat abgerechnet : zwei Personen desselben Monats = dieselbe Zeile", id: "2026-10",
