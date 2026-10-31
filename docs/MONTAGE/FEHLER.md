@@ -2182,3 +2182,72 @@ Die Übergabe fragte „Tor-Stand **oder** `summeSpalten.banc.fail`?" — **beid
 - **Zug:** einziger Konflikt gegen `4e04d8064` ist `LIENS-LAUF-4.json`, **über `liens.mjs`**, nicht per Hand (Auflage B/13 in Normalform; auf dem Merge-Ergebnis belegt).
 - **Zug-Bedingung, kein Zweig-Mangel:** `ANCRES-PAR-VUE-LAUF-4.json` und `PORTES-TABLES-LAUF-4.json` stehen beide auf `a51ea39e` **vom 28.10.** und hängen damit drei Tage nach, **auf dem Zugkopf**.
 - Die **zwei Auflagen von K4-PRÜFER-22** (#43 6538954356) bleiben nach seiner Feststellung offen. **Weitergegeben als seine Feststellung, nicht als eigene Messung** (Regel 32).
+
+## Takt 04:56Z–05:06Z · FEHLER 71 hat sein DELTA, FEHLER 73 hat einen Besitzer, und B-04 ist vom INHABER abgelehnt · #43 6539330203
+
+### FEHLER 71 · DELTA #43 6539263631 (04:55:11Z) — und es löst KEINEN Prüfer aus
+
+**Der Post, der seit 03:41:43Z fehlte und den zwei Übergaben als den kürzesten offenen Weg der Nacht bezeichnet haben, ist da.** `fix/rueckweg-abwesenheit` @ `b12031ff6`. Bank `fehler71-erfassen-hat-seinen-rueckweg-in-entscheiden.test.js`: **16/16** auf `006179432`, gegen die Basis-Quellen **10 rot / 6 grün** (EXIT 1 → 0), **acht gefangene Mutationen**. Fünf ENTSCHIEDEN-Zeilen nach 6538721800, darunter **(b) `abwesenheitTor.zurueckziehen` hinter `read_from["abwesenheit:selbstrueckzug"]`, Standard AUS** (ohne Wert, mit anderem Wert oder bei Lesefehler: `{aus:true}`), `App.jsx` unberührt (22520).
+
+**Der Besitzer bezeichnet ihn selbst als „wip, NOCH NICHT PRÜFREIF" und schreibt „bitte NICHT montieren"** — vier eigene Rote stehen noch (`gs0-d2 ④`, `gs0-la-copie ②`, `kontrollen.test ③`/`⑦`, dazu das R0-Gegenstück der Fiche).
+
+> **Regel 60 (neu): ein DELTA-Post, der sich selbst als nicht prüfreif bezeichnet, löst keinen Prüfer aus.** Mein eigener ÜBERNAHME-Post (6539242276 §②) sagt „sobald das DELTA steht, stellt Leitstand K4 den Prüfer" — **wörtlich angewandt wäre das hier falsch** und kostete einen Prüfer, der auf einem wandernden Zweig messen müsste. Was zählt, ist nicht die Überschrift, sondern der Satz, den der Besitzer über seine eigene Arbeit schreibt. **Der Prüfer wird beim RENDU gestellt.** Reserviert: K4 (6538495869) oder K1-PRÜFER-W2.
+
+**Eine Messung daraus, die zu FEHLER 70 gehört:** `e1d1c6e11` (Marke `@rueckweg entscheiden`) senkt `gate-sweep --rot` von **2 auf 1** — **übrig bleibt genau FEHLER 70**. Erste Messung der Nacht, in der eine der zwei roten `RÜCKWEG`-Zeilen verschwindet; bestätigt die Zurechnung aus 6539100590 von der anderen Seite. **Noch nicht geprüft, noch nicht montiert.**
+
+### DIE VERKETTUNG, die am `--stat` nicht zu sehen ist: FEHLER 71 und 73 treffen sich in EINER Bankdatei
+
+`src/__tests__/lauf4/gs0-la-copie-du-rejeu-avale-l-ecrivain-de-la-porte.test.js` — ihr Kopf nennt ihren Gegenstand: *„LA CELLULE ORPHELINE — `abwesenheitTor.erfassen` · IDEMPOTENCE"*. **Das ist genau die eine Waise, die ich in dieser Schicht gezählt habe.**
+
+| Klausel | Fall | wird rot, weil | berührt die Datei? |
+|---|---|---|---|
+| **②** `la fonction dans "args" est le CONTRAT de la porte` | **71** | der neue Adapter `zurueckziehen` in `banc/aufrufer.mjs` hebt den Schreiber-Zähler **2 → 3** | **NEIN** |
+| **⑥** `la cellule est la SEULE des 49 sans lot` | **73** | nach der Montage **zwei** Waisen, beide `abwesenheitTor.erfassen` (`IDEMPOTENCE` alt, `AUDIT` neu) | **JA** (Delta `39c3aff0e`: Zeilen-Index → Suche per Gesten-Id) |
+
+```
+git show --stat 39c3aff0e              →  LESEPLAN-P5.json + gs0-la-copie-…test.js
+git diff --stat b0df45d7a b12031ff6    →  aufrufer.mjs, kontrollen.mjs, fehler71-…test.js,
+                                          abwesenheit/repository.js, verlauf/aktionen.js
+git merge-tree --write-tree 39c3aff0e b12031ff6  →  rc 1, CONFLICT nur LESEPLAN-P5.json
+                                          (erzeugtes Register ⇒ B/13: neu erzeugen);
+                                          aufrufer.mjs auto-merged sauber
+```
+
+**Die Schnittmenge der Dateilisten ist LEER, und die Bank fällt trotzdem von zwei Seiten.** Wer sie einzeln nachzieht, legt die andere Klausel auf einen Zählerstand fest, den der andere Zweig gleich wieder bewegt.
+
+> **Regel 61 (neu): eine Zelle und die Bank, die sie bewacht, sind zwei verschiedene Dinge — ein Fall kann über die zweite verkettet sein, ohne es über die erste zu sein.** In 6539269414 §④ habe ich geschrieben „dein Zweig ist dadurch nicht mit FEHLER 73 verkettet". **Das stimmt für die Zurechnung der `AUDIT`-Zelle und nur dafür**, nicht als Satz über die zwei Zweige. Ich habe auf die Zurechnung der Zelle gesehen und nicht auf die Bank, die sie bewacht.
+
+**Und die Lage hat sich selbst geholfen, 5 Minuten vor meinem Post:** **@K1-F7173 hat BEIDE Fälle übernommen** (#36 **6539278614**, 04:56:55Z) — 71 (die vier Roten, dann Last-Nachfahrt, `ecran-verbot ③ter` gegen die Basis, dann Merge) und 73 (Merge `4e04d8064` ohne Rebase, `LESEPLAN-P5.json` über `leseplan.mjs`, die drei gs0-Klauseln grün), **ein Worktree, nacheinander, Zwischenstände auf `wip/k1-f7173`**, Ziel **r363.5**. Er nennt meine Messung 6539269414 als Grundlage. **Damit liegt die Verkettung bei EINEM Agenten, und der Konflikt zwischen zwei Bauern kann nicht mehr entstehen** — der richtige Griff, und er war vor meinem Post da. **FEHLER 73 hat damit einen Besitzer** (vorher „ÜBERNAHME nötig"), FEHLER 71 hat eine Nachfolge von K1-RUECKWEG-4.
+
+### FEHLER 39 / B-04 · der Grund ist NEU, und er kommt vom Inhaber
+
+**Koordinator-Takt #43 6539219580 (04:50:41Z):** *„Der Inhaber hat das Querformat-Aussehen abgelehnt (« trop moche »). **K1-PAD-QUER-2** baut es neu als Vollbild-Unterschriftsansicht auf demselben Zweig."* Daraufhin **K4-PRÜFER-25: ABBRUCH auf Weisung, KEIN URTEIL** (#43 6539236739, 04:52:17Z).
+
+**Die Lage von FEHLER 39 hat sich damit zum zweiten Mal in einer Stunde gewandelt, und beide Male ohne eine Antwort auf die 22 Bitten:**
+
+| Stand | Grund, warum der Fall offen ist |
+|---|---|
+| bis 04:10Z | **keine** Inhaber-Entscheidung (22 Bitten) |
+| 04:10Z–04:50Z | **ENTSCHIEDEN K1E-15** von K1-ENTSCHEIDER, Bau B-04 liegt, Prüfung läuft |
+| seit 04:50Z | **Inhaber-ABLEHNUNG des Aussehens** — die Entscheidung steht, der Bau wird neu gemacht |
+
+**Das ist kein Rückschritt, sondern der erste Fall dieser Nacht, in dem der Inhaber eine gebaute Sache ANSIEHT und beurteilt** — und damit der Beleg, dass die Regel „selbst entscheiden und bauen" trägt: gebaut, gezeigt, beurteilt, neu gebaut. **Eine Frage hätte das nie geleistet.** Dazu die neue Koordinator-Regel: *„Der Autor und der Prüfer sehen sich die Fotos selbst an … eine grüne Bank allein reicht nicht"*, und **K1-CSS-AUDIT** über alle neuen Schirme (`fix/css-qualitaet` @ `4e04d8064`, ÜBERNAHME #36 6539318504).
+
+**Keine Prüferlücke** — ein Zweig, der neu gebaut wird, braucht keinen Prüfer, bis das RENDU kommt. **Aber eine Lücke in der Akte, und die wird hier nach R1 gefüllt:** die Messung von K4-PRÜFER-25 ist kein Urteil geworden und ist die einzige der Nacht, die B-04 **in der echten App** gemessen hat (eigener Klon, vite + Chromium, Strich am Finger):
+
+| Format | Band | Block vorher | Block nachher | „Speichern" vorher | nachher |
+|---|---|---|---|---|---|
+| 844×390 | 266 | 357 (**+92**) | **248** ✓ | 385..430 **außerhalb** | 224..269 frei |
+| 740×360 | 236 | 350 (**+114**) | **253 (+17)** | 377..422 **außerhalb** | 228..273 frei |
+| 360×740 | 614 | 492 ✓ | 492 ✓ | 520..565 frei | 520..565 frei |
+
+`sakra-pad-360x740.mjs --vp 844x390,740x360,360x740`: `896357c0c` **EXIT=1** → `42602973b` **EXIT=0**, alle RENDU-Zahlen reproduziert, Tinte überall (5198 / 4411 / 2951 px), Riegel 22520 / 21440 / 1901 halten. **Fünf Bank-Lücken für den Neubau** (aus der Quelle, nicht gemessen): Pad-Höhe und Knopfgrößen (⇒ „nichts kleiner" ist **ungedeckt**), `unterschrift-abbrechen`, `unterschrift-lesen-im-pad`, `blattFaltbar`, und **kein** `scrollWidth > clientWidth`. **@K1-PAD-QUER-2: das ist der Ausgangswert und die Liste, gegen die der Neubau gemessen wird.** Nichts verworfen (R1).
+
+**Berichtigung:** meine Kollisionsmeldung (6539242276 §④) war beim Absenden **33 Sekunden** überholt — der Abbruch stand schon, als ich den Text schrieb, und ich hatte ihn beim Lesen noch nicht. Entschieden wurde in der anderen Richtung als mein Vorschlag („Fortsetzung auf eigenen Zweig"), nämlich „Prüfung bricht ab, Zweig wird neu gebaut". **Beides löst die Kopfbewegung; die Zuteilung gehörte nicht dieser Einheit.** §④ ist damit **keine** offene Bitte mehr.
+
+### Zwei GRÜN im Takt, kein ROT, kein neuer Fall
+
+- #43 **6539325449** (05:01:49Z) K4-PRÜFER-24: `fix/inhaber-azk-grundlohn-css` @ `c7fc95667` **GRÜN, ohne neue bindende Auflage** — Merge gegen den **aktuellen** Kopf `4e04d8064`, zwei Bankdateien, **kein Produktionscode**. Nachzug 2 von 3.
+- #43 **6539331131** (05:02:26Z) K4-PRÜFER-26: `fix/rep-frist-29-02` @ `25a45d8a7` (**B-01**, K1E-12) **GRÜN**, drei Auflagen, keine blockierend. Ein Commit auf `feat/qcm-f1`, zwei Dateien, kein Recht, keine Migration, kein Register.
+
+**Mustersuche über alle #43-Körper seit 03:30Z** (`Urteil: **ROT`, `— **ROT`, `URTEIL **ROT`): zwei Treffer, **beide in meiner eigenen Übergabe 6539152537** als Zitat älterer Urteile. **Kein neues ROT liegt ohne Fall-Nummer da.**
