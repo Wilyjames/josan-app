@@ -103,6 +103,7 @@ const fakeSupabase = {
     try {
       if (name === "kv_zeilen_setzen") {
         H.mess.rpc++;
+        if (typeof H.vorRpc === "function") await H.vorRpc(args, H.mess.rpc);   // Bank : ein anderes Gerät schreibt genau JETZT
         const r = await alsKonto(kontoJetzt(), "select public.kv_zeilen_setzen($1, $2::jsonb) r", [args.p_key, JSON.stringify(args.p_aenderungen)]);
         H.antworten.push(r[0].r);
         return { data: r[0].r, error: null };
