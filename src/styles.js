@@ -291,7 +291,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .content{padding:22px 26px 80px;max-width:1440px}
 .wp{display:flex;gap:6px;align-items:center}
 .wp select{border:1.5px solid ${C.line};border-radius:10px;padding:8px 11px;font-size:var(--fs-md);font-weight:800;background:#fff}
-.wp button{border:1.5px solid ${C.line};background:#fff;border-radius:10px;width:34px;height:36px;font-size:var(--fs-xl)}
+.wp button{border:1.5px solid ${C.line};background:#fff;border-radius:10px;width:40px;height:var(--tap);font-size:var(--fs-xl)}
 .wp button:disabled{opacity:.35}
 
 /* ---------- Cockpit ---------- */
@@ -3772,7 +3772,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
     rien a battre, et l ecran du chat garde la sienne, plus specifique. */
  .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 0 8px 8px}
  .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:auto}
- .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}
+ .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}.sec-h>.sec-act{padding-left:14px}
 }
 
 /* ===================================================================
@@ -8071,7 +8071,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* — LA CELLULE D ACTION d une ligne de paie : ses commandes tiennent sur une
      ligne au poste, et le bouton garde sa largeur propre. — */
-.lohn-zeile-akt{white-space:nowrap}
+.lohn-zeile-akt{white-space:normal;text-align:right}.lohn-zeile-akt>*{white-space:nowrap}
 .tbl.lohn-tbl td.lohn-zeile-akt>.btn-prim,
 .tbl.lohn-tbl td.lohn-zeile-akt>.btn-ghost{width:auto}
 
@@ -11696,7 +11696,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    cellule de la grille et sa cible au doigt tombe sous le minimum. */
 .lnp-nur{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
 .lnp-nur input{width:18px;height:18px;flex:none}
-.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;padding:0;list-style:none}
 .lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
 .lnp-g-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
@@ -11705,13 +11705,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
 .lnp-zeile-an{border-color:${C.prim}}
 .lnp-kopf{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
-.lnp-titel{font-weight:700;color:${C.ink};text-align:left;min-height:var(--tap);
+span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align:left;min-height:var(--tap);
  overflow-wrap:break-word}
 .lnp-nr{color:${C.slate2};font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
 .lnp-meta,.lnp-lage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0}
 .lnp-naechste{display:flex;flex-wrap:wrap;gap:var(--sp-2);color:${C.slate};
  font-size:var(--fs-xs);overflow-wrap:break-word}
-.lnp-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lnp-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0;align-items:flex-start}.lnp-akt>.lnp-form{order:1;flex:1 1 100%}
 .lnp-akt>button{min-height:44px}
 .lnp-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  padding:var(--sp-2);border-top:1px solid ${C.line}}

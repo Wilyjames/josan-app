@@ -16,8 +16,12 @@
 //    ③ ueberlapp   : zwei Knöpfe/Felder überdecken sich, oder ein Knopf liegt
 //                    über einem Text, der nicht zu ihm gehört (sichtbare
 //                    Rechtecke, beschnitten von jedem Vorfahren mit overflow) ;
-//    ④ reihe       : Knöpfe MIT Kasten (Grund oder Rahmen) in derselben Reihe
-//                    desselben Elternteils sind ungleich hoch (> 2,5 px) ;
+//    ②b rand       : ein Knopf oder Chip klebt (< 4 px) am linken/rechten Rand
+//                    seiner Karte (.sec, .card, .kf-item) — er liegt im Rund
+//                    der Ecke und liest sich als abgeschnitten ;
+//    ④ reihe       : Knöpfe MIT Kasten (Grund oder Rahmen) nebeneinander in
+//                    einer Reihe (gleiche Mitte, Abstand ≤ 16 px, auch über
+//                    verschiedene Eltern) sind ungleich hoch (> 2,5 px) ;
 //    ⑤ umbruch     : eine kurze Beschriftung (≤ 28 Zeichen) in einem Knopf
 //                    oder Reiter läuft auf zwei Zeilen ;
 //    ⑥ etikett     : in einer Tabelle als Karten (Telefon) steht ein Etikett
@@ -78,10 +82,12 @@ function messen() {
   const vis = (e) => { const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; const s = getComputedStyle(e); if (s.visibility === "hidden" || s.display === "none" || +s.opacity === 0) return false; if (e.closest("details:not([open]) > :not(summary)")) return false; if (e.closest(AUS_KLASSEN)) return false; return true; };
   const txt = (e) => (e.innerText || e.value || e.placeholder || "").replace(/\s+/g, " ").trim().slice(0, 36);
   const name = (e) => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 3).join(".") : "") + (txt(e) ? ` «${txt(e)}»` : "");
-  const fest = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).position === "fixed") return true; return false; };
+  // fest : position fixed, oder oben klebend (Kopfleisten). Ein UNTEN klebender Fuß wird gemessen :
+  // er wird über den Inhalt seiner Sektion gezogen (MA-Mappe), genau das soll die Bank sehen.
+  const fest = (e) => { for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.position === "fixed" || (s.position === "sticky" && s.top !== "auto")) return true; } return false; };
   const sicht = (e) => { const r = e.getBoundingClientRect(); let L = r.left, T = r.top, R = r.right, B = r.bottom; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.overflowX !== "visible" || s.overflowY !== "visible") { const q = p.getBoundingClientRect(); if (s.overflowX !== "visible") { L = Math.max(L, q.left); R = Math.min(R, q.right); } if (s.overflowY !== "visible") { T = Math.max(T, q.top); B = Math.min(B, q.bottom); } } } return { left: L, top: T, right: R, bottom: B, width: R - L, height: B - T }; };
   const hatKasten = (e) => { const s = getComputedStyle(e); const bg = s.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor); const bgi = s.backgroundImage && s.backgroundImage !== "none"; const bd = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== "none"; return bg || bgi || bd; };
-  const r = { querscroll: Math.max(0, document.scrollingElement.scrollWidth - W), ausbruch: [], ueberlapp: [], reihe: [], umbruch: [], etikett: [], klasse: [], spalteZellen: [] };
+  const r = { querscroll: Math.max(0, document.scrollingElement.scrollWidth - W), ausbruch: [], rand: [], ueberlapp: [], reihe: [], umbruch: [], etikett: [], klasse: [], spalteZellen: [] };
   const ziele = [...document.querySelectorAll("button, a.btn, [role=tab], select, input:not([type=hidden]):not([type=checkbox]):not([type=radio]), .kf-chip, .wchip, .chip, .card, .kf-item")].filter(vis);
   // ② Ausbruch
   for (const e of ziele) {
@@ -92,8 +98,19 @@ function messen() {
     if (k && !k.roll) { const q = k.p.getBoundingClientRect(); if (b.left < q.left - 1.5 || b.right > q.right + 1.5) r.ausbruch.push(`${name(e)} ⊄ ${name(k.p).slice(0, 48)} (${Math.round(b.left)}–${Math.round(b.right)} / ${Math.round(q.left)}–${Math.round(q.right)})`); }
     else if (!k && (b.right > W + 1 || b.left < -1)) r.ausbruch.push(`${name(e)} ⊄ Bildschirm (${Math.round(b.left)}–${Math.round(b.right)} / ${W})`);
   }
+  // ②b am Rand der Karte
+  for (const e of ziele) {
+    if (fest(e) || !e.matches("button, a.btn, .kf-chip, .wchip, .chip")) continue;
+    let karte = null;
+    for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { if (getComputedStyle(p).overflowX !== "visible" && !p.matches(".sec, .card, .kf-item")) break; if (p.matches(".sec, .card, .kf-item")) { karte = p; break; } }
+    if (!karte) continue;
+    const b = e.getBoundingClientRect(), q = karte.getBoundingClientRect();
+    if (q.right - b.right < 4 || b.left - q.left < 4) r.rand.push(`${name(e)} am Rand von ${name(karte).slice(0, 40)} (${Math.round(b.left - q.left)} / ${Math.round(q.right - b.right)} px)`);
+  }
   // ③ Überlappung : Knopf/Feld gegen Knopf/Feld, und Knopf gegen fremden Text
-  const kn = ziele.filter((e) => e.matches("button, a.btn, [role=tab], select, input") && !fest(e)).map((e) => [e, sicht(e)]).filter(([, s]) => s.width > 2 && s.height > 2);
+  // Ein Knopf OHNE Kasten (linkbtn) ist am Schirm nur sein Text : gemessen wird dann das Textrechteck.
+  const flaeche = (e) => { const s = sicht(e); if (hatKasten(e) || e.matches("select, input")) return s; const rg = document.createRange(); rg.selectNodeContents(e); const t = rg.getBoundingClientRect(); const L = Math.max(s.left, t.left), R = Math.min(s.right, t.right), T = Math.max(s.top, t.top), B = Math.min(s.bottom, t.bottom); return { left: L, right: R, top: T, bottom: B, width: R - L, height: B - T }; };
+  const kn = ziele.filter((e) => e.matches("button, a.btn, [role=tab], select, input") && !fest(e)).map((e) => [e, flaeche(e)]).filter(([, s]) => s.width > 2 && s.height > 2);
   const schnitt = (a, b) => [Math.min(a.right, b.right) - Math.max(a.left, b.left), Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)];
   for (let i = 0; i < kn.length; i++) for (let j = i + 1; j < kn.length; j++) {
     const [a, ra] = kn[i], [b, rb] = kn[j]; if (a.contains(b) || b.contains(a)) continue;
@@ -109,13 +126,15 @@ function messen() {
       const [ox, oy] = schnitt(rk, box); if (ox > 4 && oy > 4) r.ueberlapp.push(`${name(k)} über Text ${name(t).slice(0, 60)} (${Math.round(ox)}×${Math.round(oy)})`);
     }
   }
-  // ④ Reihen : Knöpfe mit Kasten, gleicher Elternteil, gleiche Zeile
-  const gruppen = new Map();
-  for (const [e, s] of kn) { if (!e.matches("button, a.btn, [role=tab]") || !hatKasten(e)) continue; const p = e.parentElement; if (!gruppen.has(p)) gruppen.set(p, []); gruppen.get(p).push([e, s]); }
-  for (const [p, l] of gruppen) {
-    const zeilen = [];
-    for (const [e] of l) { const b = e.getBoundingClientRect(); const m = b.top + b.height / 2; let z = zeilen.find((z) => Math.abs(z.m - m) < Math.max(8, b.height / 3)); if (!z) zeilen.push(z = { m, el: [] }); z.el.push([e, b]); }
-    for (const z of zeilen) { if (z.el.length < 2) continue; const hs = z.el.map(([, b]) => b.height); if (Math.max(...hs) - Math.min(...hs) > 2.5) r.reihe.push(`${name(p).slice(0, 40)} : Höhen ${hs.map(Math.round).join("/")} [${z.el.map(([e]) => txt(e).slice(0, 18)).join(" | ")}]`); }
+  // ④ Reihen : Knöpfe mit Kasten, nebeneinander (gleiche Mitte, Abstand ≤ 16 px)
+  const kaesten = kn.filter(([e]) => e.matches("button, a.btn, [role=tab]") && hatKasten(e)).map(([e]) => [e, e.getBoundingClientRect()]);
+  for (let i = 0; i < kaesten.length; i++) for (let j = 0; j < kaesten.length; j++) {
+    if (i === j) continue; const [a, ra] = kaesten[i], [b, rb] = kaesten[j];
+    if (a.contains(b) || b.contains(a)) continue;
+    const luecke = rb.left - ra.right; if (luecke < -1 || luecke > 16) continue;
+    if (Math.abs((ra.top + ra.height / 2) - (rb.top + rb.height / 2)) > 4 && Math.abs(ra.top - rb.top) > 4) continue;
+    // Höhe aus dem Layout (offsetHeight) : eine laufende Animation (die Glocke « ruft ») skaliert nur das Bild
+    if (Math.abs(a.offsetHeight - b.offsetHeight) > 2.5) r.reihe.push(`Höhen ${a.offsetHeight}/${b.offsetHeight} [${txt(a).slice(0, 20)} | ${txt(b).slice(0, 20)}] @${name(a.parentElement).slice(0, 30)}`);
   }
   // ⑤ Umbruch kurzer Beschriftungen
   for (const [e] of kn) {
@@ -234,7 +253,7 @@ async function lauf() {
         const m = await page.evaluate(messen);
         m.spalte = await pixel(page, m.spalteZellen); delete m.spalteZellen;
         await page.screenshot({ path: path.join(AUS, `${name}-${gname}.png`), fullPage: true });
-        const befunde = { querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], ausbruch: m.ausbruch, ueberlapp: m.ueberlapp, reihe: m.reihe, umbruch: m.umbruch, etikett: m.etikett, spalte: m.spalte, klasse: m.klasse };
+        const befunde = { querscroll: m.querscroll > 0 ? [`${m.querscroll} px`] : [], ausbruch: m.ausbruch, rand: m.rand, ueberlapp: m.ueberlapp, reihe: m.reihe, umbruch: m.umbruch, etikett: m.etikett, spalte: m.spalte, klasse: m.klasse };
         if (fehlend.length) befunde.weg = [`Klick nicht gefunden : ${fehlend.join(", ")}`];
         const n = Object.values(befunde).reduce((s, l) => s + l.length, 0);
         if (n) rot += n;
