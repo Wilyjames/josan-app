@@ -43,7 +43,9 @@
 //                      ist die Uhrzeit einer Karte abgeschnitten —
 //                      « 05:00-1… », die Beschwerde des Inhabers. Gemessen
 //                      an derselben gefüllten Karte wie T11, nachdem der
-//                      Umschalter auf « Woche » gestellt wurde ;
+//                      Umschalter auf « Woche » gestellt wurde. Gemessen wird
+//                      beides : die Kürzung im Element (scrollWidth) UND der
+//                      Zuschnitt durch die Karte (overflow) ;
 //    T13 woche-ziel  : ein Knopf der Karte ist dort kleiner als 44 × 44 px
 //                      (die Daumenziele der Ansicht « Tag » dürfen in
 //                      « Woche » nicht schlechter sein).
@@ -146,6 +148,10 @@ function messenWoche() {
   const W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
   const vis = (e) => { const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false; const s = getComputedStyle(e); return !(s.visibility === "hidden" || s.display === "none" || +s.opacity === 0); };
   const imBild = (e) => { const q = e.getBoundingClientRect(); return q.bottom > 0 && q.top < H && q.right > 0 && q.left < W; };
+  // Wie in messen() : was von der Zelle nach dem Zuschnitt der Vorfahren
+  // (overflow) und des Bildschirms übrig bleibt. Ohne das wäre die Messung
+  // blind, sobald die Uhrzeit nicht mehr kürzt, sondern AUS der Karte ragt.
+  const sicht = (e) => { const r = e.getBoundingClientRect(); let L = Math.max(0, r.left), T = r.top, R = Math.min(W, r.right), B = r.bottom; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const st = getComputedStyle(p); const q = p.getBoundingClientRect(); if (st.overflowX !== "visible") { L = Math.max(L, q.left); R = Math.min(R, q.right); } if (st.overflowY !== "visible") { T = Math.max(T, q.top); B = Math.min(B, q.bottom); } } return { w: R - L, h: B - T }; };
   const txt = (e) => (e.innerText || e.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 30);
   const name = (e) => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className.trim() ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : "") + (txt(e) ? ` «${txt(e)}»` : "");
   const sc = document.querySelector(".wm .wm-scroll");
@@ -155,8 +161,11 @@ function messenWoche() {
   // Schutz gegen ein stummes Grün : ohne Uhrzeit im Bild ist nichts gemessen.
   if (!zellen.length) { r.zeit.push("keine Uhrzeit einer Karte im Bild — nichts gemessen"); return r; }
   for (const z of zellen) {
+    const q = z.getBoundingClientRect(); const v = sicht(z);
     if (z.scrollWidth > z.clientWidth + 1) r.zeit.push(`${name(z)} abgeschnitten (${z.scrollWidth} > ${z.clientWidth})`);
     else if (/\u2026$/.test((z.innerText || "").trim())) r.zeit.push(`${name(z)} endet auf …`);
+    else if (v.w > 0 && v.w < q.width - 1) r.zeit.push(`${name(z)} ragt aus ihrem Kasten (${Math.round(v.w)} von ${Math.round(q.width)} px sichtbar)`);
+    else if (v.h > 0 && v.h < q.height - 1) r.zeit.push(`${name(z)} unten beschnitten (${Math.round(v.h)} von ${Math.round(q.height)} px sichtbar)`);
   }
   for (const b of [...document.querySelectorAll(".wm .wm-card .wm-k1 button")].filter(vis).filter(imBild)) {
     const q = b.getBoundingClientRect();
