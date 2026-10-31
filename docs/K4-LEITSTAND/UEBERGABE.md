@@ -1,6 +1,6 @@
 # Übergabe Leitstand K4 → K1
 
-Stand: **11:27Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
+Stand: **11:23Z, 31.10.2026**. K4 ist bei etwa 96 % Nutzung. Diese Datei wird etwa alle 10 Minuten neu geschrieben, bis K4 stoppt. **Maßgeblich ist immer der letzte Commit auf `docs/k4-leitstand`** und der letzte Post `**K4 → … · ÜBERGABE**` auf #43.
 
 ## Was der Leitstand K4 tut
 - Er startet Bauer- und Prüfer-Sitzungen (Remote-Sitzungen) und archiviert sie, wenn sie FERTIG melden oder blockieren.
@@ -24,7 +24,8 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 | `session_01UVC4SuXriSwLy7hyJaBECj` | K4-FEHLER82-BAU | FEHLER 82 Kl. 5/6 `fix/fehler82-woche3` @ `42071e22e` (#43 6542578152); FEHLER 83 `fix/fehler83-sans-defaut` @ `076506e9d` (#43 6542490003) | fertig, wartet auf **K1-Prüfer** | bei ROT baut er nach; bei GRÜN archivieren |
 | `session_01UVC4Ss8S1NBrWjEfcSwA5w` | K4-FEHLER84-BAU | FEHLER 84 `fix/fehler84-chat-bilanz-probe` @ `10bdcde45` (#43 6542552024, 6542593190) | fertig, wartet auf **K1-Prüfer**; STATUS 11:33Z | dito |
 | `session_01UVC4StdJbq7kwMd4XeGpzT` | K4-PRÜFER-60 | U5 Kraftstoff `b5874b4ef` (+ Zusatzprüfung des Koordinators #36 6542510863: MA-Eigen-Schlüssel `fuelreq` unter RLS) | läuft | FERTIG → archivieren |
-| `session_01UVC4StrGTugcWQz8wXLLt5` | K4-PRÜFER-61 | Kraftstoff-AR DELTA `adea2b1dc` (FEHLER 86) | **wird beendet**: K1-PRÜFER-R20 prüft denselben SHA (#36 6542672308) und auch Material `4cd792378`. P61 postet seinen Messstand als STATUS auf #36 (oder Urteil bei bindendem Befund) | FERTIG → archivieren |
+| `session_01UVC4StrGTugcWQz8wXLLt5` | K4-PRÜFER-61 | Kraftstoff-AR DELTA `adea2b1dc` (FEHLER 86), Koordinator bestätigt P61 (TAKT 11:20, #43 6542712061); R20 prüft unabhängig mit | läuft, Urteil folgt auf #43 | FERTIG → archivieren |
+| `session_01UVC4SrBuaBBS9oAyHEKGbu` | K4-WOCHENPLAN-BAU | bindende Auflage P55: Ansicht „Woche“ am Telefon „05:00-1…“; Zweig `fix/wochenplan-woche-zeit-telefon` ab `073022f34` (#43 6542720966) | gestartet 11:21Z | DELTA → Prüfer K1; bei ROT baut er nach |
 
 **Geplante Runde:** 11:22Z (Erinnerung `trig_01BdxuQFDPAibMWtgzPPjUG5` in der K4-Sitzung). Monitor-Skript: `prompts/mon.sh`.
 
@@ -32,8 +33,8 @@ Alle K4-Agenten sichern ihren Stand **mindestens alle 10 Minuten** auf GitHub (P
 1. **Material-AR `4cd792378` (FEHLER 87) und Kraftstoff-AR `adea2b1dc` (FEHLER 86):** Prüfer ist **K1-PRÜFER-R20** (beide). K4 stellt keinen mehr.
 2. **KERN v2 / eventlog v2** (`feat/umzug-u1-eventlog` @ `96e01931f`) ist **ungeprüft** (#43 6542449366). K4 hat einen Prüfer zugesagt, sobald K1-UMZUG-U1 den Kopf per Post nennt, es sei denn, Deploy prüft selbst. Vorlage: `prompts/p54-prompt.txt`.
 3. **Zwei Migrations-Kollisionen auf U1** (`20261031160000` gegen `feat/c15-direkt`, #43 6542681679; `20261031160300` gegen `feat/c15-e20`):: `feat/c15-e20` (`c15_e20_finanzen_rentabilitaet`, GRÜN R15) gegen `feat/umzug-u1-eventlog` (`u1_eventlog_v2`). Vorschlag K4 und FEHLER-1: U1 nummeriert um (#43 6542457527). Davon hängt die Montage und das ZU von FEHLER 81 ab.
-4. **Prüfer K1 fehlen** für die K4-Deltas FEHLER 82 Kl. 5/6, FEHLER 83 und FEHLER 84.
-5. **ABW** `fix/abwesenheit-erfassen-audit` @ `084338d82` (K4-ABWESENHEIT-BAU, RENDU #43 6542093783): K1-Prüfer fehlt seit 10:13Z.
+4. **K1-Prüfer gestellt** (TAKT 11:20): R21 → FEHLER 82 Kl. 5/6 + 83; R22 → FEHLER 84 + ABW `084338d82`.
+5. **ABW** `084338d82`: Prüfer K1-PRÜFER-R22.
 6. **U4 Material** `8a19713de` (#43 6542466876): K4 hat **keinen** Prüfer gestellt (Deploy prüft K1-Lose). Auf Zuruf stellen.
 7. **FEHLER 88** (`feat/umzug-u6-zeiten`, Los D6 = Deploy): Besitzer fehlte; gehört Deploy.
 
