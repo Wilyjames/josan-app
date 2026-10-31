@@ -288,7 +288,12 @@ export function objektDomaeneBank({ it, expect, D, KEY, W0, neuId, neuWert, aend
     expect(t[i1]).toEqual(aendern(w[i1], "e"));
     expect(t[i2]).toBeUndefined();
     expect((await zeile(KEY)).wert).toEqual({ [i1]: aendern(w[i1], "e"), [neuId]: neuWert });
-    expect(await zeilenParitaet(D)).toMatchObject({ kv_eintraege: 2, gleich: 2, abweichend: 0, fehlen_in_zeilen: 0, zeilen: 2 });
+    expect(await zeilenParitaet(D)).toMatchObject({ kv_eintraege: 2, gleich: 2, abweichend: 0, fehlen_in_zeilen: 0 });
+    // die entfernte Zeile bleibt mit Version, ihr Inhalt ist « gelöscht » (KERN : daten = JSON null ; kv_zeilen_paritaet zählt sie in `zeilen` mit — Befund an U1)
+    const weg = await admin("select daten, version from public.kv_zeilen where domaene = $1 and eintrag_id = $2", [D, i2]);
+    expect(weg).toHaveLength(1);
+    expect(weg[0].daten).toBeNull();
+    expect(Number(weg[0].version)).toBe(2);
     const p = await paritaet(D);
     expect(p).toMatchObject({ abweichend: 0, unlesbar: 0 });
     expect(p.fehlt ?? 0).toBe(0);

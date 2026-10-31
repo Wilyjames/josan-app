@@ -31,6 +31,8 @@ export const KRAFTSTOFF_ZEILEN = Object.freeze([
     L("chats"), L("rueckzahlungen"), L("lohnabzuege"), L("belegverluste"), { teil: "verbrauchRegeln", pfad: "verbrauchRegeln", form: "wert" },
     L("doppelFreigaben"), L("doppelVersuche"),
   ] },
+  // eine Zeile je Beleg (Schlüssel = Beleg-id) ; Schreiber : Leitstand-Zuordnung und LN-Management
+  { domaene: "tankbelegzuordnung", re: /^state:tankbelegzuordnung$/, teile: [{ teil: "", pfad: null, form: "objekt" }] },
 ]);
 
 /** Liest DIESER Browser den Schlüssel « en part » (Mitarbeiter) ? Im Zweifel ja. */
