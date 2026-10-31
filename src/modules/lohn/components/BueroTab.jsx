@@ -17,7 +17,7 @@ import { euro } from "../../../lib/format.js";
 // (KonditionenGueltigAb) — jamais « 2026-09-28 », la clé brute du magasin.
 import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import { lohnDateiname } from "../../../lib/export/brand.js";
-import { berechneLohnMonat } from "../logic.js";
+import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlungBuero } from "../useAzkAuszahlung.js";   // B-13 Folge r363.6
 // n°392 : qui peut LIRE les taux se lit à la source, jamais recopié ici.
 import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
 // R05/A1 (03.09.2026) : qui FERME le mois se lit dans la matrice, comme au
@@ -351,10 +351,10 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   const korb = useMemo(() => ((q.data && q.data.papierkorb) || [])
     .filter((e) => String(e.datum || "").slice(0, 7) === monat), [q.data, monat]);
 
-  // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur.
+  const { fuer: azkAuszahlungFuer } = useAzkAuszahlungBuero({ sd, einsaetze, ist, befund });   // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur. · B-13 Folge r363.6 : + das AZK-Geld (Abbau bezahlt) aus DERSELBEN Quelle wie Lohn-Monat und DATEV (useAzkAuszahlung.js)
   const baustelle = useMemo(
-    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle }),
-    [einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle]
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, azkAuszahlungJeMa: azkAuszahlungFuer(monat) }),
+    [einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, azkAuszahlungFuer]
   );
   // Bloc 15 : le Büro FOI — heures VALIDÉES (et salaire fixe si réglé).
   const abwQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) }); const abwVwQ = useQuery({ queryKey: ["verwaltung", "uebersicht"], queryFn: () => verwaltungRepository.uebersicht() }); const buero = useMemo(() => bueroMitFoto(bueroAbwesenheitDazu(bueroLohnMonat(liste, sd, monat, bkonfig), sd, monat, bueroKategorienJeMa({ sd, monat, eintraege: liste, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [], konfig: bkonfig })), bFoto), [liste, sd, monat, bkonfig, abwQ.data, abwVwQ.data, bFoto]); const kontoJe = useMemo(() => Object.fromEntries(((sd && sd.mitarbeiter) || []).filter((m) => m && m.einsatzbereich === "buero").map((m) => [m.id, bueroStundenkonto({ sd, maId: m.id, bisMonat: monat, eintraege: liste, antraege: abwQ.data || [], schulungen: (abwVwQ.data && abwVwQ.data.schulungen) || [], konfig: bkonfig }).pop()]).filter(([, k]) => k)), [sd, monat, liste, abwQ.data, abwVwQ.data, bkonfig]);   // F0 (R354) : die bezahlten Abwesenheiten im Stundenlohn — dieselben Schlüssel wie LohnBereich (Q_ANTRAEGE, Q_VERWALTUNG)
@@ -398,7 +398,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
     for (const r of baustelle.rows) {
       const schluessel = r.maId || r.name;
       je.set(schluessel, { name: r.name, maId: r.maId,
-        bst: { stunden: r.netMin / 60, betrag: r.brutto } });
+        bst: { stunden: r.netMin / 60, betrag: r.brutto, azk: r.azkAuszahlung || 0 } });   // B-13 Folge : `azk` = der Teil von `brutto`, der AZK-Abbau bezahlt ist
       if (!r.maId && r.name) ohneId.set(r.name, schluessel);
     }
     // (a) les deux mondes du Büro : ce qui est VALIDÉ et ce qui est seulement
@@ -1008,7 +1008,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     <td className="r">{!euroJePerson ? STRICH : bstOk ? euro(z.v.baustelle.betrag)
                       : bstFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bstFoto)} <span className="fns">📷</span></span>
-                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}</td>
+                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}{euroJePerson && bstOk && z.bst && z.bst.azk > 0 && <span className="wchip" data-testid="lohn-buero-azk-chip" style={{ marginLeft: 6 }} title={tt("Im Baustellen-Betrag enthalten — dieselbe Zahl wie Lohn-Monat und DATEV (Lohnart 1007)")}>{tt("AZK bez.")} {euro(z.bst.azk)}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Büro (h)")}>{z.v.buero.stunden ? fh(z.v.buero.stunden) : "—"}
                       {z.erfasst > (z.v.buero.stunden || 0) &&
                         <span className="wchip red" style={{ marginLeft: 4 }} title={tt("erfasst, aber noch nicht validiert")}>+{fh(z.erfasst - (z.v.buero.stunden || 0))}</span>}{kontoJe[z.maId] && <span className="fns" data-anker="lohn.buero.konto" style={{ marginLeft: 4 }} title={`${tt("Stundenkonto (nur Anzeige)")} · Soll ${fh(kontoJe[z.maId].soll)} h · Ist ${fh(kontoJe[z.maId].ist)} h · ${tt("Vortrag")} ${fh(kontoJe[z.maId].vortrag)} h`}>{tt("Konto")} {kontoJe[z.maId].stand > 0 ? "+" : ""}{fh(kontoJe[z.maId].stand)} h</span>}</td>

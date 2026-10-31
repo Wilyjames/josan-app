@@ -173,3 +173,27 @@ export function azkAuszahlungSetzen(sd, setStammdaten, journal, feld, wert) {
   const wort = (x) => (typeof x === "boolean" ? (x ? "ja" : "nein") : x);
   if (journal) journal("azk_auszahlung_geaendert", { regel: AZK_AUSZAHLUNG_TEXT[feld] }, wort(vorher), wort(wert));
 }
+
+/*  31.10.2026 · B-13 Folge (r363.6) — DER DATEV-EXPORT WARTET AUF DIE
+ *  AZK-KETTE, UND ER STEHT AUCH, WENN SIE NICHT GELADEN WERDEN KONNTE.
+ *  Die Zeile 1007 (AZK-Abbau bezahlt) rechnet aus der echten Kette
+ *  (Hand-Vormonat `state:nachweis`, Korrekturzeilen, AZK-Einstellungen).
+ *  Lädt sie noch → kein Export (R6 A5). Ist das Laden FEHLGESCHLAGEN, wäre
+ *  die Kette leer und die Zeile falsch (zu wenig oder zu viel Geld) → kein
+ *  Export, mit dem Grund in Worten. Ohne „Abbau bezahlen“ : keine Sperre
+ *  (es gibt keine Zeile 1007), wie bisher.
+ *  `abfragen` = die Abfragen der Kette (react-query : isLoading, isError, error).
+ *  Rend null (frei) oder `{ art: "laedt" | "fehler", text }`. */
+export const AZK_DATEV_LAEDT = "AZK-Kette wird geladen — DATEV-Export gleich noch einmal starten.";
+export const AZK_DATEV_FEHLER = "AZK-Kette konnte nicht geladen werden — DATEV-Export gesperrt, sonst wäre die Zeile „AZK-Abbau (bezahlt)“ falsch. Seite neu laden oder Verbindung prüfen.";
+export function azkDatevSperre(abbauBezahlt, abfragen = []) {
+  if (!abbauBezahlt) return null;
+  const qs = (abfragen || []).filter(Boolean);
+  const fehler = qs.find((q) => q.isError);
+  if (fehler) {
+    const m = fehler.error && fehler.error.message ? String(fehler.error.message) : "";
+    return { art: "fehler", text: AZK_DATEV_FEHLER, detail: m };
+  }
+  if (qs.some((q) => q.isLoading)) return { art: "laedt", text: AZK_DATEV_LAEDT };
+  return null;
+}

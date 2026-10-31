@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import { azkAuszahlungBauer } from "../azkAuszahlungMonat.js"; import { azkAuszahlungEinstellungen } from "../azkAuszahlungRegel.js";   // EXT-15 · B-13 (K1E-17)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js";   // EXT-15 · B-13 (K1E-17)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -460,7 +460,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // prétend dire ce qui a été versé.
   const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze }),
     [antraegeQ.data, vwQ.data, sd, einsaetze]);
-  const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk), [kategorienJeMaFuer, mk]); const azkEinstQ = useQuery({ queryKey: ["nachweis", "azk-einstellungen"], queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) }); const azkAbbauBezahlt = azkAuszahlungEinstellungen(sd).abbauBezahlt; const azkKetteQ = useQuery({ queryKey: ["nachweis", "azk-auszahlung-kette"], enabled: azkAbbauBezahlt, queryFn: async () => { const [merk, azkKorrekturen] = await Promise.all([sGet("state:nachweis", {}), sGet(AZK_KORREKTUR_KEY, [])]); return { merk, azkKorrekturen }; } }); const azkAuszahlungFuer = useMemo(() => azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstellungen: azkEinstQ.data || [], merk: (azkKetteQ.data && azkKetteQ.data.merk) || {}, azkKorrekturen: (azkKetteQ.data && azkKetteQ.data.azkKorrekturen) || [] }), [sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstQ.data, azkKetteQ.data]);   // 31.10.2026 · B-13 (K1E-17) : das AZK-Geld je Mitarbeiter (Abbau bezahlt aus bezahlbarem Guthaben, zum Grundlohn, mit der echten Kette : Vormonat, Hand-Vormonat, Korrekturen) — gerechnet vom Nachweis, nur wenn der Lohn-Manager den Abbau bezahlen lässt und ab dem Stichtag ; sonst eine leere Karte
+  const kategorienJeMa = useMemo(() => kategorienJeMaFuer(mk), [kategorienJeMaFuer, mk]); const { fuer: azkAuszahlungFuer, sperre: azkSperre } = useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund });   // 31.10.2026 · B-13 (K1E-17) : das AZK-Geld je Mitarbeiter (Abbau bezahlt aus bezahlbarem Guthaben, zum Grundlohn, mit der echten Kette : Vormonat, Hand-Vormonat, Korrekturen) — gerechnet vom Nachweis, nur wenn der Lohn-Manager den Abbau bezahlen lässt und ab dem Stichtag ; sonst eine leere Karte · Folge r363.6 : die Abfragen und der Bauer leben in ../useAzkAuszahlung.js (Lohn › Büro liest denselben Hook)
 
   const res = useMemo(
     () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund, sonderfaelle, azkAuszahlungJeMa: azkAuszahlungFuer(mk) }),
@@ -890,7 +890,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  qui part en silence est la faute que le n°231 a corrigée dans l'autre
   //  sens. On NOMME le compte avant, et on laisse trancher.
   // ============================================================
-  const datev = async () => { if (azkAbbauBezahlt && (azkKetteQ.isLoading || azkEinstQ.isLoading)) { toast && toast(tt("AZK-Kette wird geladen — DATEV-Export gleich noch einmal starten.")); return; }   // B-13 A5 (R6) : die Zeile 1007 braucht die geladene AZK-Kette ; vorher kein Export
+  const datev = async () => { if (azkSperre) { toast && toast(tt(azkSperre.text) + (azkSperre.detail ? ` (${azkSperre.detail})` : ""), azkSperre.art === "fehler" ? "err" : undefined); return; }   // B-13 A5 (R6) + Folge r363.6 : die Zeile 1007 braucht die geladene AZK-Kette ; lädt sie noch ODER ist das Laden fehlgeschlagen → kein Export, mit Grund (azkAuszahlungRegel.js#azkDatevSperre)
    try {
     const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(auswahl.rows.map((A) => A.name), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast });   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei
     if (auswahl.ohneFreigabe.length) {
@@ -1121,7 +1121,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               <button className="btn" onClick={pdf} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
               <button className="btn" onClick={excel} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
               <button className="btn" onClick={csv} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : ""}>{tt("CSV")}</button>
-              <button className="btn" onClick={datev} disabled={nurLesen} data-anker="lohn-export-datev" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
+              <button className="btn" onClick={datev} disabled={nurLesen} data-anker="lohn-export-datev" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : azkSperre ? tt(azkSperre.text) : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>{azkSperre && azkSperre.art === "fehler" && <span className="wchip red" data-testid="lohn-azk-datev-sperre" style={{ marginLeft: 6 }}>{tt("DATEV gesperrt: AZK-Kette nicht geladen")}</span>}{/* B-13 Folge r363.6 */}
               {/* Décision 42 : le troisième fichier, à côté des deux autres,
                   jamais à leur place. */}
               <button className="btn" onClick={gesamt} disabled={nurLesen} data-anker="lohn.export-gesamt" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Lohn-CSV und die Spalte Abgerechnet in einer Datei, mit Erstellungsdatum im Namen — ersetzt keine der beiden anderen Dateien")}>{tt("Gesamt")}</button>
