@@ -2780,6 +2780,26 @@
       "spalte:kv_zeilen_domaenen.spec",
       "tabelle:kv_zeilen",
       "tabelle:kv_zeilen_domaenen"
+    ],
+    "20261031160100": [
+      "funktion:eventlog_kv_eintrag(l event_log)",
+      "funktion:eventlog_kv_nachziehen()",
+      "funktion:eventlog_kv_paritaet(p_seit timestamp with time zone)",
+      "funktion:eventlog_kv_tag(p_ts text)",
+      "funktion:eventlog_schreib_zeile_an()",
+      "index:event_log_verlauf_idem_idx",
+      "koerper:eventlog_kv_eintrag(l event_log)",
+      "koerper:eventlog_kv_nachziehen()",
+      "koerper:eventlog_kv_paritaet(p_seit timestamp with time zone)",
+      "koerper:eventlog_kv_tag(p_ts text)",
+      "koerper:eventlog_schreib_zeile_an()",
+      "trigger:event_log.trg_u1_eventlog_kv_nachziehen"
+    ],
+    "20261031160200": [
+      "funktion:kv_zeilen_setzen(p_key text, p_aenderungen jsonb, p_entfernen jsonb)",
+      "funktion:kv_zeilen_stand(p_key text, p_teil text, p_id text)",
+      "koerper:kv_zeilen_setzen(p_key text, p_aenderungen jsonb, p_entfernen jsonb)",
+      "koerper:kv_zeilen_stand(p_key text, p_teil text, p_id text)"
     ]
   }
 }
