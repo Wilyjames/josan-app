@@ -1047,3 +1047,53 @@ SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
     return r;
   }
 };
+// ============================================================
+//  K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201, Deploy « KV-PLAN
+//  Étape 6 ») — SCHREIB-TÜR JE ZEILE pour state:lohnsaetze (Ziele :
+//  kv_schreib_zeile_ziel, migration 20261031153300). Derrière
+//  `read_from["schreib_zeile.<d>"] = "an"` (data/backendFlag.js schreibZeile),
+//  ÉTEINT par défaut : sans lui, `set` est exactement celui d'avant.
+//  Allumé : seules les lignes changées partent (lib/kvEintraege.js, base =
+//  dernière valeur lue/écrite de CET onglet), CAS par ligne au serveur, la
+//  copie KV suit au serveur, jamais le blob depuis le navigateur.
+//   · ok → version ; `cas: "fiche"` (lignes des autres) → storage.js relit ;
+//   · kollision (MÊME ligne changée par un autre) → l'erreur de collision
+//     d'aujourd'hui, nommée, SANS repli sur la clé entière : rien d'écrasé ;
+//   · schalter_aus / spiegel_aus / spiegel_fehler / refus, porte absente,
+//     changement non exprimable par ligne → le chemin d'aujourd'hui (CAS de
+//     la clé, refus nommé comme avant).
+//  Ajouté EN FIN DE FICHIER (supabase.js cité par numéro de ligne, LAUF 4).
+// ============================================================
+let schreibZeileFn = null; let zeileTuerFehlt = false;
+import("./data/backendFlag.js").then((m) => { schreibZeileFn = m.schreibZeile; }).catch((e) => console.warn("[schreib-zeile] backendFlag nicht ladbar — Schalter schreib_zeile.<d> gilt als aus", e));
+const ZEILE_DOMAENEN = new Set(["lohnsaetze"]);   // gleich kv_schreib_zeile_ziel (Server)
+const zeileSet = SUPABASE_SPEICHER.set;
+SUPABASE_SPEICHER.set = async function set(key, value, erwartung) {
+  const spec = eintragSpecFuer(key);
+  const b = spec ? eintragBasis.get(key) : null;
+  const an = !!spec && ZEILE_DOMAENEN.has(spec.domaene) && !/^demo:/.test(String(key)) && !zeileTuerFehlt
+    && typeof schreibZeileFn === "function" && schreibZeileFn(spec.domaene) && typeof value === "string"
+    && versionSpalteDa === true && !!erwartung && erwartung.da === true && !!b && b.konto === aktuellesKonto
+    && !eigenGelesen.hat(aktuellesKonto, key);
+  const plan = an ? kvEintraegeModul.eintragAenderungen(key, b.value, value) : null;
+  if (!plan) return zeileSet.call(this, key, value, erwartung);
+  const { data, error, status } = await supabase.rpc("kv_zeile_schreiben", { p_key: key, p_zeilen: plan.aenderungen, p_basis: b.version });
+  if (error && (error.code === "PGRST202" || error.code === "42883" || status === 404)) { zeileTuerFehlt = true; return zeileSet.call(this, key, value, erwartung); }
+  if (error) throw mitStatus(error, status);
+  if (data && data.ok) {
+    if (data.cas !== "fiche" && plan.text === value) { eintragBasis.set(key, { konto: aktuellesKonto, value, version: data.version }); return { version: data.version }; }
+    eintragBasis.delete(key);
+    return { version: data.version, cas: "fiche" };
+  }
+  if (data && data.grund === "kollision") {
+    kollisionMerken(key);
+    const f = new Error("Kollision: " + key); f.kollision = true;
+    if (data.teil != null) f.zeile = { teil: data.teil, id: data.id == null ? null : data.id };
+    try { const z = await SUPABASE_SPEICHER.get(key, true); if (z) f.serverStand = { value: z.value, version: z.version == null ? null : z.version }; }
+    catch (x) { console.warn("[schreib-zeile] Serverstand nach Kollision nicht lesbar", x); }
+    throw f;
+  }
+  return zeileSet.call(this, key, value, erwartung);
+};
+/** Banc : la porte comme au premier appel. */
+SUPABASE_SPEICHER._zeileFuerBank = () => { zeileTuerFehlt = false; };

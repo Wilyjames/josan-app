@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/user/wt/k1-u3-lohn
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  10:50:45
+   Duration  88.55s (transform 3.85s, setup 77ms, import 569ms, tests 87.63s, environment 0ms)
+

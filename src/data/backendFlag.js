@@ -307,3 +307,15 @@ export function readFromKarte() {
   ladeKonfig();
   return konfig && typeof konfig === "object" ? { ...konfig } : {};
 }
+
+/** K1-UMZUG-U3 (31.10.2026, Koordinator #43 6541726201, Deploy « KV-PLAN
+ *  Étape 6 ») — SCHREIB-TÜR JE ZEILE : `read_from["schreib_zeile.<domaine>"]
+ *  = "an"`, ÉTEINT par défaut (absent ou autre valeur = le chemin d'aujourd'hui,
+ *  octet pour octet). Allumé : le navigateur n'envoie que les lignes changées à
+ *  rpc kv_zeile_schreiben (migration 20261031153300), CAS par ligne, la copie
+ *  KV suit au serveur. Le serveur relit le même interrupteur
+ *  (kv_schreib_zeile_modus). Domaines : kv_schreib_zeile_ziel. */
+export function schreibZeile(domain) {
+  ladeKonfig();
+  return !!konfig && konfig["schreib_zeile." + domain] === "an";
+}

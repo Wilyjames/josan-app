@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/user/wt/k1-u3-proto
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  10:55:56
+   Duration  86.63s (transform 3.06s, setup 84ms, import 470ms, tests 85.55s, environment 0ms)
+
