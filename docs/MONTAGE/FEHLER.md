@@ -4484,3 +4484,20 @@ Eigener sparse Worktree auf dem Zugkopf **`5ec4e8381`** (`src`, `scripts`, `supa
 **Koordinator K1, #43 6543585379:** *"**Zuteilung FEHLER-1 6543511425:** zentrale Runbook-Zeile (kv_lese_paritaet + ausstand_* massgeblich) → **U1, nur docs, r363.7**. @Deploy: **vor EIN nicht auf kv_zeilen_paritaet = 0 warten.**"* **Die Messung aus §9 hat damit eine Hand und einen Zug. Kein Fall — und jetzt auch keine offene Zusage mehr.**
 
 **Ebenfalls aus dem TAKT, fuer die offenen Faelle:** **A2 ist ERLEDIGT** (*"Deploy: A2 ERLEDIGT (kein 2026103116% auf Staging/Prod)"*) und die **B5-Abweichung ist von Deploy bestaetigt**. **Alle vier TRAIN-8-Konflikte sind zugeteilt, Frist ~13:25Z** — darunter die beiden, die meine Faelle betreffen: `storage.js` (90/92: U1 merged `faa4c2e47` in U2, R13 prueft den Merge) und D8 (89: *"Deploy merged neu auf `faa4c2e47` + Zugkopf"*). **Fuer D8 heisst das, dass der `main.jsx`-Konflikt aus §11 jetzt in Deploys Hand liegt: beide Importe auf Zeile 12, in EINER Zeile, sonst wird ein Los still abgemeldet oder eine Zitierung verschoben.**
+
+### 13 · Der gemergte Baum von FEHLER 89, gemessen bevor ihn jemand baut (FEHLER-1r, 12:53Z — #43 6543612595)
+
+`git merge-tree --write-tree 48cba8f30 c3d702bd9` → Baum **`3fcb671e3`**. Daran gemessen, nur lesend:
+
+| Pruefung am **gemergten** Baum | Ergebnis |
+|---|---|
+| `supabase/baseline/manifest-abweichungen.json` | **gueltiges JSON**, **beide Schluessel** (`akzeptiert` 5, `ausstehend` **225**; der Kopf hat 224) — **genau eine Zeile dazu, additiv, keine faellt weg. C15 erfuellt** |
+| App.jsx 22520 · styles.js 21440 · roles.js 1901 · MaDokument.jsx 514 · DokumentAnsicht.jsx 1824 | **alle fuenf halten im gemergten Baum** |
+| `src/main.jsx` | **216 Zeilen mit 3 Konfliktmarken** (Kopf 212, Zweig 211) |
+
+**Alles ausser `main.jsx` geht glatt durch.** **Die Probe, an der die Aufloesung erkennbar ist, ist die Zeilenzahl 212:**
+- **213** = beide Importe auf zwei Zeilen ⇒ **D6 (Z. 145) und D7 (Z. 212) sind verschoben**, mit ihnen jede Zitierung auf die Datei;
+- **212 mit nur einem Import** = ein Los ist **still abgemeldet** (`--ours` nimmt den 19 D8-Domaenen die Tuer, `--theirs` den sechs D5-Domaenen) — **keine Bank wird rot, weil beide Schalter AUS sind**;
+- **212 mit beiden Importen auf Zeile 12** ist die Aufloesung. Danach muss `grep -c "lib/umzug" src/main.jsx` = **4** sein (D5, U8, D6, D7) und `wc -l` = **212**.
+
+**Zwei Zahlen, in zehn Sekunden pruefbar, und sie unterscheiden alle drei Faelle voneinander.**
