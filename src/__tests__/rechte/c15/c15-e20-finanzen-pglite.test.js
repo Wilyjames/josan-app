@@ -8,7 +8,10 @@
 //    und Tür) ist byte-gleich wie ohne die Migration ;
 //  ② EIN: state:finanzen (auch demo:) nur mit rentabilitaet.select ; alles
 //    andere wie heute ;
-//  ③ der Schalter: Zeile e20 AUS ; AUS → EIN → AUS kehrt zurück.
+//  ③ der Schalter: Zeile e20 AUS ; AUS → EIN → AUS kehrt zurück ;
+//  ④ nur Entzug, nie ein Zugewinn (FEHLER 81, #43 6541459136 B1): ein Profil
+//    mit rentabilitaet.select, dem finanzen.daten_lesen genommen wurde, liest
+//    state:finanzen weder bei AUS noch bei EIN.
 // ============================================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -70,10 +73,10 @@ async function bauen(mitNeu) {
     return r;
   };
   const schalte = (an) => q("update public.app_state_c15_schalter set scharf = $1 where tuer = 'e20'", [an]);
-  return { db, q, messen, schalte };
+  return { db, q, liest, messen, schalte };
 }
 
-let A, heute, aus, ein, rent;
+let A, heute, aus, ein, rent, sondeAus, sondeEin;
 beforeAll(async () => {
   const OHNE = await bauen(false);
   heute = await OHNE.messen();
@@ -82,6 +85,16 @@ beforeAll(async () => {
   aus = await A.messen();
   await A.schalte(true); ein = await A.messen(); await A.schalte(false);
   rent = (await A.q("select array_agg(rolle::text order by rolle) r from public.role_permissions where permission = 'rentabilitaet.select'"))[0].r;
+  // ④ Sonde (Prüfer K4-PRÜFER-40): dem Statistiker im Rechte-Editor finanzen.daten_lesen nehmen, rentabilitaet.select bleibt.
+  const genommen = await A.q("delete from public.role_permissions where rolle = 'statistiker' and permission = 'finanzen.daten_lesen' returning rolle");
+  const sonde = async () => {
+    const r = { genommen: genommen.length };
+    for (const k of FIN) r[k] = await A.liest(U.statistiker, k);
+    return r;
+  };
+  sondeAus = await sonde();
+  await A.schalte(true); sondeEin = await sonde(); await A.schalte(false);
+  await A.q("insert into public.role_permissions (rolle, permission) values ('statistiker', 'finanzen.daten_lesen') on conflict do nothing");
 }, 900_000);
 afterAll(async () => { if (A) await A.db.close(); });
 
@@ -95,8 +108,11 @@ describe("C15 · E20 · ⓪ wörtlich", () => {
     const alt = koerper(fs.readFileSync(path.join(MIG, ALT), "utf8"));
     const neu = koerper(fs.readFileSync(path.join(MIG, NEU), "utf8"));
     expect(alt && neu).toBeTruthy();
+    // UND-verknüpft mit dem heutigen Spruch (FEHLER 81): die Tür entzieht nur.
     const zweig = "  select case when public.c15_tuer_zu('e20') and public.app_state_grundschluessel(p_key) = 'state:finanzen'\n"
-      + "                   then public.authorize('rentabilitaet.select')\n";
+      + "                   then public.authorize('rentabilitaet.select')\n"
+      + "                    and coalesce(public.app_state_ma_lese_urteil(p_key),\n"
+      + "                                 public.app_state_lese_urteil(p_key), true)\n";
     expect(neu.startsWith("\n" + zweig)).toBe(true);
     expect(neu.replace(zweig + "              when", "  select case when")).toBe(alt);
   });
@@ -137,5 +153,13 @@ describe("C15 · E20 · ③ der Schalter", () => {
   it("AUS → EIN → AUS: wieder wie heute", async () => {
     await A.schalte(true); await A.schalte(false);
     expect(await A.messen()).toEqual(heute);
+  });
+});
+
+describe("C15 · E20 · ④ nur Entzug, nie ein Zugewinn (FEHLER 81)", () => {
+  it("Statistiker mit rentabilitaet.select ohne finanzen.daten_lesen: bei AUS zu, und bei EIN genauso zu", () => {
+    expect(sondeAus.genommen).toBe(1);
+    for (const k of FIN) expect(sondeAus[k], "AUS " + k).toEqual({ zeile: null, tuer: null });
+    expect(sondeEin).toEqual(sondeAus);
   });
 });

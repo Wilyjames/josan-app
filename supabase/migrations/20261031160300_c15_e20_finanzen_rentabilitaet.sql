@@ -15,8 +15,10 @@
 -- SCHALTER AUS (Standard): der erste Zweig ist `c15_tuer_zu('e20') and …` und
 -- bleibt false — app_state_lesbar rechnet wie heute.
 -- SCHALTER EIN: state:finanzen (auch demo:) liest nur, wer
--- rentabilitaet.select hat. Kein Rollenname, das Recht bleibt im Rechte-Editor
--- einstellbar.
+-- rentabilitaet.select hat UND wer es heute liest (Lesematrix
+-- finanzen.daten_lesen, armiert) — UND-verknüpft, nicht ersetzt: die Tür
+-- entzieht nur, sie gibt nie (FEHLER 81, #43 6541459136 B1). Kein Rollenname,
+-- beide Rechte bleiben im Rechte-Editor einstellbar.
 -- NUR LESEN: das Schreiben (die EL kann state:finanzen schreiben, 38-8) fasst
 -- diese Tür nicht an.
 --
@@ -69,7 +71,9 @@ revoke all on function public.c15_tuer_zu(text) from public, anon;
 grant execute on function public.c15_tuer_zu(text) to authenticated, service_role;
 
 insert into public.app_state_c15_schalter (tuer, scharf, notiz) values
-  ('e20', false, 'C15 E20 (38-8) : state:finanzen nur mit rentabilitaet.select. Standard AUS.')
+  ('e20', false, 'C15 E20 (38-8) : state:finanzen nur mit rentabilitaet.select UND finanzen.daten_lesen (wie heute). '
+          'EIN entzieht die Lesung jedem Profil ohne rentabilitaet.select (Saat: EL, UK, FG, KS, FP, Vw, Mat, LN ; Postfach, Dokumentation, LN-Erloese, Finanzen sehen dort keine Erloese mehr) ; '
+          'nur Entzug, kein Zugewinn ; vor dem Umlegen pruefen, dass r35 (app_state_ma_lese_urteil) in der Zielwelt steht. Standard AUS.')
 on conflict (tuer) do nothing;
 
 -- Die Fassung 20261029180700, mit EINEM neuen ersten Zweig. Nur in einer Welt
@@ -91,6 +95,8 @@ set search_path to 'public', 'pg_temp'
 as $$
   select case when public.c15_tuer_zu('e20') and public.app_state_grundschluessel(p_key) = 'state:finanzen'
                    then public.authorize('rentabilitaet.select')
+                    and coalesce(public.app_state_ma_lese_urteil(p_key),
+                                 public.app_state_lese_urteil(p_key), true)
               when public.app_state_grundschluessel(p_key) = 'state:lohnsaetze'
                    then public.authorize('lohnsatz.select') and public.app_state_lohn_enger(p_key)
               when public.app_state_grundschluessel(p_key) = 'state:lohnkosten'
