@@ -32,15 +32,17 @@
 //
 //  DIESE FASSUNG IST FÜR DEN ZUG, DER TATSÄCHLICH FÄHRT (TAKT 29, #43 6545301283) :
 //  `ae7d02977` kommt nur zusammen mit Deploys `e0cc7f4677` (D8 auf KERN v2h) in
-//  r363.7. Deploy hat dort die D8-Tür nachgezogen (`u8Domaenen.js` : beim
-//  Nachsenden gehen `eintrag.entfernen` UND `zeilePruefen` mit) — die Listen-Wache
-//  verweigert nicht mehr, der Wert kommt vollständig an. **Offen bleibt EIN
-//  Schritt, gemessen:** die Zeile des entfernten Eintrags bleibt in `kv_zeilen`
-//  stehen (KV-Kopie richtig, `kv_zeilen` divergiert). Das gehört Deploy / U1
-//  (FEHLER 99 / P60 N7) ; hier steht es als Stolperdraht, nicht wegtestet :
-//  (n2b) und (n3b) fordern das Räumen der Zeile und sind **heute rot**, jede an
-//  genau EINER Zielzeile. (n3) kennt diesen dritten Zustand und bleibt grün :
-//  « Wert durch, Zeile bleibt » verliert keine Daten.
+//  r363.7. Deploy hat dort die D8-Tür nachgezogen (beim Nachsenden gehen
+//  `eintrag.entfernen` UND `zeilePruefen` mit) — die Listen-Wache verweigert nicht
+//  mehr, der Wert kommt vollständig an.
+//
+//  GRABSTEINE (FEHLER 101). Ein entfernter Eintrag behält seine Zeile mit
+//  `daten IS NULL` und erhöhter Version — **live genauso wie nachgesendet**,
+//  gemessen von K1-UMZUG-U1 (#43 6545694628) und von mir nachgemessen (#43
+//  6545793055). Er ist der CAS-Anker des entfernten Eintrags. Meine frühere
+//  Erwartung « die Zeile wird geräumt » war falsch ; (n2b) und (n3b) schreiben
+//  jetzt das Richtige fest : keine LEBENDE Zeile mehr, und der Grabstein trägt die
+//  neue Version. Es gibt in dieser Bank daher **kein `it.fails`**.
 //
 //  NACHGEWIESEN auf dem KERN-Baum (`1a65520a9` + `ae7d02977`, Merge rc 0) :
 //    · diese Bank : **rc 0** — 20 grün + 2 expected fail (die zwei Stolperdrähte) ;
@@ -87,7 +89,17 @@ vi.mock("@supabase/supabase-js", async () => {
 const ohneW = (w) => { if (w && typeof w === "object" && !Array.isArray(w)) { const r = { ...w }; delete r.waechter; return r; } return w; };
 const wertVon = async (k) => ohneW((await zeileRoh(k)).wert);
 const waechterVon = async (k) => { const w = (await zeileRoh(k)).wert; return Object.keys((w && w.waechter) || {}).sort(); };
-const zeilen = (k) => admin("select teil, eintrag_id from public.kv_zeilen where schluessel = $1 order by 1, 2", [k]);
+//  `kv_zeilen` kennt GRABSTEINE : ein entfernter Eintrag behält seine Zeile mit
+//  `daten IS NULL` und erhöhter Version (KERN seit v2, `kv_zeilen_buchen`). Das ist
+//  der CAS-Anker des entfernten Eintrags — ein Gerät mit altem Stand läuft in die
+//  Version und bekommt eine benannte Kollision, statt den Eintrag still
+//  wiederzubeleben. Gemessen (FEHLER 101, U1 #43 6545694628, von mir nachgemessen)
+//  auf BEIDEN Wegen gleich : live wie nachgesendet. Die Bank fragt darum die
+//  LEBENDEN Zeilen und prüft den Grabstein eigens.
+const zeilenRoh = (k) => admin("select teil, eintrag_id, daten is null as tot, version from public.kv_zeilen where schluessel = $1 order by 1, 2", [k]);
+const zeilen = async (k) => (await zeilenRoh(k)).filter((z) => !z.tot).map((z) => ({ teil: z.teil, eintrag_id: z.eintrag_id }));
+const grabstein = async (k, id) => (await zeilenRoh(k)).find((z) => z.tot && z.eintrag_id === id) || null;
+const versionVon = async (k, id) => { const z = (await zeilenRoh(k)).find((x) => x.eintrag_id === id); return z ? Number(z.version) : null; };
 const rpcs = () => G.protokoll.filter((p) => p.rpc === "kv_zeilen_setzen");
 const wartet = (S, k) => S.ausstehendeSchreibungen().filter((e) => (e.key || e) === k).length;
 
@@ -261,23 +273,28 @@ describe("U8 · N1 (R31 #43 6543630748) · Nachsenden einer Wächter-Domäne", (
       ["haus:haus nord|weg 1", "haus:haus sued|weg 2", "ma:ma-7"]);
   });
 
-  //  STOLPERDRAHT · FEHLER 99 / P60 N7, auf dem faa-Merge nachgemessen.
-  //  Deploy hat die D8-Tür nachgezogen (`e0cc7f4677` : `eintrag.entfernen` und
-  //  `zeilePruefen` gehen beim Nachsenden mit) — die KV-Kopie ist danach richtig.
-  //  **Was bleibt: die ZEILE des entfernten Eintrags steht weiter in `kv_zeilen`**,
-  //  KV-Kopie und `kv_zeilen` gehen auseinander. Auf dem Live-Weg räumt u8-zeilen
-  //  (c) sie ab, über das Nachsenden nicht. **HEUTE ROT, an genau einer Zeile.**
-  //  Gehört Deploy / U1, nicht dieser Bank. Wird es geräumt, wird DIESE Klausel
-  //  rot und meldet es.
-  it.fails("(n2b) die nachgesendete Entfernung räumt auch die ZEILE (kv_zeilen) — FEHLER 99 / P60 N7, Zeile bleibt stehen", async () => {
+  //  FEHLER 101 (U1 #43 6545694628, von mir nachgemessen) : der entfernte Eintrag
+  //  behält seine Zeile als GRABSTEIN (`daten IS NULL`, Version erhöht) — auf dem
+  //  Live-Weg genauso wie über das Nachsenden. Das ist Absicht : der Grabstein ist
+  //  der CAS-Anker des entfernten Eintrags. Diese Klausel schreibt beides fest :
+  //  keine LEBENDE Zeile mehr, UND der Grabstein trägt die neue Version. (Die
+  //  frühere Fassung forderte das Räumen der Zeile — das war meine falsche
+  //  Erwartung, berichtigt in #43 6545793055.)
+  it("(n2b) die nachgesendete Entfernung lässt keine lebende Zeile und setzt den Grabstein (FEHLER 101)", async () => {
     const gelesen = await neu(D, U_DREI);
+    const vVorher = await versionVon(KEY, HAUS2.id);
+    expect(vVorher, "Haus Süd hat vor der Geste eine Zeile").not.toBeNull();
     const ziel = zielAusLesung(D, gelesen, { aend: { 0: { belegungen: BELEGT.belegungen } }, weg: [1] });
     const e = await offlineGeste(KEY, ziel, { entfernen: [HAUS2.id], grund: "U8-Bank N1 Entfernen" });
     expect(nachweis(e), "offline : die Geste wird angenommen").toBeNull();
     await S.ausstandSenden();
     expect(await wertVon(KEY), "die KV-Kopie ist richtig").toEqual({ unterkuenfte: [BELEGT, HAUS3] });
-    expect((await zeilen(KEY)).filter((z) => z.teil === "" && z.eintrag_id === HAUS2.id),
-      "die Zeile des entfernten Eintrags ist weg").toEqual([]);
+    expect((await zeilen(KEY)).filter((z) => z.eintrag_id === HAUS2.id), "keine LEBENDE Zeile mehr").toEqual([]);
+    const g = await grabstein(KEY, HAUS2.id);
+    expect(g, "der Grabstein steht").not.toBeNull();
+    expect(Number(g.version), "der Grabstein trägt die neue Version (> " + vVorher + ")").toBeGreaterThan(vVorher);
+    const zp = await zeilenParitaet(D.domaene);
+    expect(zp.gut, "KV-Kopie = lebende Zeilen " + JSON.stringify(zp.p)).toBe(true);
   });
 });
 
@@ -304,34 +321,36 @@ describe("U8 · N1 · eine von der Listen-Wache bewachte D8-Liste (state:dokumen
     expect(ganz(DZ.key), "Nachsenden : 0 Blob").toEqual([]);
     const jetzt = await wertVon(DZ.key), reihen = await zeilen(DZ.key);
     const wertDa = JSON.stringify(jetzt) === JSON.stringify(ziel);
+    //  « durch » heißt : der Wert ist da und der entfernte Eintrag hat keine LEBENDE
+    //  Zeile mehr (sein Grabstein bleibt — das prüft (n3b) eigens).
     const durch = wertDa && !reihen.some((z) => z.eintrag_id === weg);
-    //  Dritter Zustand, auf `e0cc7f4677` gemessen : der Wert kommt vollständig an,
-    //  die ZEILE des entfernten Eintrags bleibt aber in `kv_zeilen` stehen. Dabei
-    //  gehen keine Daten verloren (die KV-Kopie ist richtig) — die Divergenz selbst
-    //  hält (n3b) fest, als Stolperdraht. Darum ist dieser Zustand hier zulässig.
-    const wertDurchZeileBleibt = wertDa && reihen.some((z) => z.eintrag_id === weg);
     const gehalten = wartet(S, DZ.key) === 1 && JSON.stringify(jetzt) === JSON.stringify(musterWert(DZ, DREI))
       && JSON.stringify(reihen) === JSON.stringify(vorher);
-    expect(durch || wertDurchZeileBleibt || gehalten, "durch, Wert durch (Zeile bleibt) oder benannt gehalten — nichts still verloren : "
+    expect(durch || gehalten, "durch oder benannt gehalten — nichts still verloren : "
       + JSON.stringify({ wartet: wartet(S, DZ.key), wertDa, rpcs: rpcs().map((x) => x.status + " " + (x.fehler || "ok")) })).toBe(true);
   });
 
-  //  STOLPERDRAHT · dieselbe Lücke wie (n2b), auf der bewachten Liste.
-  //  Auf `e0cc7f4677` kommt die Entfernung durch (RPC 200, Wert vollständig,
-  //  Schlange leer) — nur die ZEILE bleibt in `kv_zeilen` stehen. Ohne
-  //  `e0cc7f4677` war hier noch `400 schrumpfen_verboten`. **HEUTE ROT, an genau
-  //  einer Zeile** ; die Zeilen davor sind grün. Gehört Deploy / U1.
-  it.fails("(n3b) die nachgesendete Entfernung räumt auch die ZEILE der bewachten Liste — FEHLER 99 / P60 N7", async () => {
+  //  Dieselbe Festschreibung auf der von der Listen-Wache bewachten Liste. Mit
+  //  `e0cc7f4677` geht die angekündigte Entfernung beim Nachsenden mit (D8-Tür gibt
+  //  `eintrag.entfernen` weiter) : RPC 200, Wert vollständig, Schlange leer, keine
+  //  lebende Zeile, Grabstein mit neuer Version. Ohne `e0cc7f4677` war hier noch
+  //  `400 schrumpfen_verboten` — darum gehört diese Klausel zu diesem Zweig.
+  it("(n3b) die angekündigte Entfernung kommt beim Nachsenden durch und setzt den Grabstein (FEHLER 101)", async () => {
     const gelesen = await neu(DZ, musterWert(DZ, DREI));
-    const ziel = zielAusLesung(DZ, gelesen, { aend: { 1: { notiz: "kaskade" } }, weg: [0] });
     const weg = ersterId();
+    const vVorher = await versionVon(DZ.key, weg);
+    expect(vVorher, "der Zeiger hat vor der Geste eine Zeile").not.toBeNull();
+    const ziel = zielAusLesung(DZ, gelesen, { aend: { 1: { notiz: "kaskade" } }, weg: [0] });
     const e = await offlineGeste(DZ.key, ziel, { entfernen: [weg], grund: "U8-Bank N1 Ankuendigung" });
     expect(nachweis(e), "offline : die Geste wird angenommen").toBeNull();
     await S.ausstandSenden().then((r) => r, (x) => x);
     expect(ganz(DZ.key), "Nachsenden : 0 Blob").toEqual([]);
     expect(await wertVon(DZ.key), "die Entfernung ist angekommen").toEqual(ziel);
     expect(wartet(S, DZ.key), "die Schlange ist leer").toBe(0);
-    expect((await zeilen(DZ.key)).filter((z) => z.eintrag_id === weg), "die Zeile ist weg").toEqual([]);
+    expect((await zeilen(DZ.key)).filter((z) => z.eintrag_id === weg), "keine LEBENDE Zeile mehr").toEqual([]);
+    const g = await grabstein(DZ.key, weg);
+    expect(g, "der Grabstein steht").not.toBeNull();
+    expect(Number(g.version), "der Grabstein trägt die neue Version (> " + vVorher + ")").toBeGreaterThan(vVorher);
   });
 });
 
