@@ -25,7 +25,7 @@
 //  Le retour en arrière = remettre le drapeau ; le KV n'est jamais vidé ici.
 // ============================================================
 import { istTeamModus, DEMO } from "./storage.js";
-import { modusFuer, verlaufKvAus } from "../data/backendFlag.js";
+import { modusFuer, verlaufKvAus, schreibZeile } from "../data/backendFlag.js";
 
 export const VERLAUF_DOMAENE = "verlauf";
 /** Plafond d'une lecture entière (pages de 500) : au-delà, on le DIT. */
@@ -75,6 +75,7 @@ export async function tabelleAnhaengen(eintraege) {
   const supabase = await sb();
   const { data, error } = await supabase.rpc("verlauf_anhaengen", { p_eintraege: liste });
   if (error) throw Object.assign(new Error("verlauf_anhaengen : " + (error.message || error.code)), { cause: error });
+  if (data && Number(data.konflikt) > 0) console.warn("[verlauf] " + data.konflikt + " Eintrag/Einträge mit schon vergebener id und anderem Inhalt : als Konflikt abgelegt, nichts verworfen (K1-UMZUG-U1)");
   return data || { neu: 0, bereits: 0 };
 }
 
@@ -158,5 +159,16 @@ export function zugriffId(schluessel) {
  *  inchangé. Runbook : docs/schalter/verlauf-nur-insert.md. */
 export function verlaufNurEinfuegen() {
   if (verlaufModus() !== "dual") return false;
-  try { return verlaufKvAus(); } catch { return false; }
+  try { return verlaufKvAus() || schreibZeile("eventlog"); } catch { return false; }
+}
+
+/** K1-UMZUG-U1 (31.10.2026, #43 6541726201) — `read_from["schreib_zeile.eventlog"] = "ein"`
+ *  (Schalter des KERNS, Standard AUS), nur in 'dual' wie `verlauf:kv`. Dazu
+ *  das Insert seul ci-dessus : JEDE Schreibung der Familie state:eventlog*
+ *  (Kaskade, Backup, Warteschlange) geht durch die Tür `verlauf_anhaengen`
+ *  (storage.js zeilenTuerSetzen, lib/verlauf.js), und der Server zieht die
+ *  KV-Kopie nach (trg_u1_eventlog_kv_nachziehen, 20261031160100). */
+export function verlaufZeileSchreiben() {
+  if (verlaufModus() !== "dual") return false;
+  try { return schreibZeile("eventlog"); } catch { return false; }
 }
