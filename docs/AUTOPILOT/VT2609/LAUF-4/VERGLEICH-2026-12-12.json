@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
-    "kopfKurz": "1f97d04bc",
+    "kopf": "f23fd4db9a6a735bbcb7f43a8484383ad582fcc2",
+    "kopfKurz": "f23fd4db9",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -27,10 +27,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 21,
+    "A": 20,
     "B": 0,
     "C": 0,
-    "K": 1,
+    "K": 2,
     "I": 0,
     "M": 18,
     "OFFEN": 40
@@ -204,13 +204,13 @@
     },
     {
       "id": "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (457 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : plan_kasten_uebernommen, backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))",
+      "klasse": "K",
+      "stand": "K",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s) ») ; verlauf (457 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : plan_kasten_uebernommen, backup_erstellt, zugriff_verweigert, zahlung_erfasst, bericht_erstellt, ausgangsdokument_erzeugt))"
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -238,7 +238,10 @@
             "soll": "unveraendert, aucune écriture"
           }
         ]
-      }
+      },
+      "kontrollen": [
+        "AUDIT"
+      ]
     },
     {
       "id": "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3",
@@ -1957,11 +1960,11 @@
       "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : IDEMPOTENCE",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
       },
       "ecran": null,
       "orakel": {
@@ -2005,6 +2008,7 @@
         ]
       },
       "kontrollen": [
+        "AUDIT",
         "IDEMPOTENCE"
       ]
     },
@@ -2152,11 +2156,11 @@
       "id": "2026-12-12|gf|bilanz|2026-W50#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 88 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 15 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 88 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "88 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 15 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
+        "motif": "88 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 88 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen) ; 70 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : gelesen, ungelesen) ; 19 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : gelesen, ungelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -2217,11 +2221,11 @@
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 484 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 484 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 484 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 483 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt, zahlung_erfasst) ; 483 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt, zahlung_erfasst) ; 483 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt, zahlung_erfasst)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "484 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 484 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt) ; 484 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt)"
+        "motif": "483 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt, zahlung_erfasst) ; 483 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt, zahlung_erfasst) ; 483 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, backup_erstellt, zahlung_erfasst)"
       },
       "ecran": null,
       "orakel": {

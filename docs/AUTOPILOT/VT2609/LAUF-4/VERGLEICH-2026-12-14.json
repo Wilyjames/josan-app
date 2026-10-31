@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
-    "kopfKurz": "1f97d04bc",
+    "kopf": "60c802af9bf815a2919dcb482bad4b7f30101817",
+    "kopfKurz": "60c802af9",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -32,10 +32,10 @@
     "C": 0,
     "K": 2,
     "I": 0,
-    "M": 47,
-    "OFFEN": 48
+    "M": 46,
+    "OFFEN": 49
   },
-  "offen": 64,
+  "offen": 63,
   "ohneGeste": [],
   "gesten": [
     {
@@ -437,13 +437,10 @@
     },
     {
       "id": "2026-12-14|verwaltung|unterweisung|M16#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : Schulung : aucun Mitarbeiter « Nadia Schäfer (M16, P-VT2609-M16) » dans le monde",
-      "banc": {
-        "verdict": "MONDE",
-        "motif": "Schulung : aucun Mitarbeiter « Nadia Schäfer (M16, P-VT2609-M16) » dans le monde"
-      },
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -477,7 +474,8 @@
             "soll": "Unterweisung gültig ; la limite kein_katalog reste nommée (registre.js:476)"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-14|verwaltung|aufgabe-erledigt|M16-unterweisung#woche3",
@@ -2686,11 +2684,11 @@
       "id": "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : IDEMPOTENCE",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
       },
       "ecran": null,
       "orakel": {
@@ -2727,6 +2725,7 @@
         ]
       },
       "kontrollen": [
+        "AUDIT",
         "IDEMPOTENCE"
       ]
     },
@@ -2936,11 +2935,11 @@
       "id": "2026-12-14|gf|urlaub-entscheiden|M06#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « genommen débité ») ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « genommen débité » (états vus : 2026)) ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « genommen débité ») ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))"
+        "motif": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « genommen débité » (états vus : 2026)) ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))"
       },
       "ecran": null,
       "orakel": {

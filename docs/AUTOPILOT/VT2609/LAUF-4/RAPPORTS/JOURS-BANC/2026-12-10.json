@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-10",
-  "kopf": null,
+  "kopf": "f23fd4db9",
   "gemessenAm": "2026-12-10T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-09.json",
   "banc": {
@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 5
   },
   "dauer": {
-    "aufbau_ms": 666,
-    "gesten_ms": 79406,
-    "gesamt_ms": 80073
+    "aufbau_ms": 1919,
+    "gesten_ms": 93223,
+    "gesamt_ms": 95143
   },
   "klassen": {
     "FAIL": 39,
@@ -444,7 +444,7 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « débité ») ; abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : beantragt, genehmigt))"
+      "zitat": "relecture en échec : abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « débité » (états vus : 2026)) ; abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : beantragt, genehmigt))"
     },
     {
       "id": "2026-12-10|teamleiter|aufgabe-pruefen|M16-verwaltung#woche3",
@@ -486,7 +486,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au comptes de congés, aucune ne porte « même solde »"
+      "zitat": "1 ligne(s) au comptes de congés, aucune ne porte « même solde » (états vus : 2026)"
     },
     {
       "id": "2026-12-10|mitarbeiter|ln-anfrage-lesen|M11#woche3",

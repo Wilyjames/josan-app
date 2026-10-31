@@ -2496,6 +2496,45 @@ export const AUFRUFER = {
     return { args: [ma.id, konto, ctx.akteur.name], objekt: { maId: ma.id, jahr: konto.jahr ?? null } };
   },
 
+  // ⑤ ter · LE PASSAGE D'ANNÉE DU MÊME COMPTE (31.10.2026 · nachlauf FEHLER
+  //    53). La SŒUR de la porte ci-dessus, sur le MÊME domaine `urlaubkonto`
+  //    (carte `je`, verwaltung/repository.js:3608, qui les nomme toutes les
+  //    deux) et avec la même forme : trois POSITIONS —
+  //    `urlaubJahrUebernehmen(maId, jahr, akteur)`, repository.js:2144,
+  //    exposée l.3532. Elle n'avait pas d'adaptateur non plus.
+  //
+  //    LE CORPUS : sept gestes appellent cette porte. SIX nomment `maId`
+  //    (« m03 ») et passaient donc par la lecture de signature — mesuré,
+  //    `modus: "signature"`, sur 2026-11-26 z570/z572/z573/z894/z928,
+  //    2026-11-27 z509 et 2026-12-04 z446. Le SEPTIÈME,
+  //    2027-01-04|verwaltung|urlaub-jahreswechsel|M01#regression, nomme son
+  //    homme « mitarbeiter » et ne nomme aucun acteur : `maId` ne se
+  //    remplissait pas, le repli « objet » prenait la main.
+  //
+  //    ET CELLE-CI EST PIRE QUE SA SŒUR, parce qu'elle NE LÈVE PAS.
+  //    `urlaubSpeichern` jetait sur `konto.jahr`, et un jet se voit. Ici la
+  //    garde `if (!maId) throw` (l.2145) ne mord pas — un OBJET est vrai ;
+  //    l'objet sert ensuite de clef dans `(S.urlaubKonto || {})[maId]`
+  //    (l.2148), ne trouve rien, et l.2149 rend posément
+  //    `{ uebernommen: 0, konto: null }`. Mesuré sur la ligne de preuve du
+  //    04.01.2027 : `aufruf.modus: "objet"`, cette rückgabe exacte, et
+  //    `ergebnis: ok`. LE REGISTRE A DONC INSCRIT « ok » POUR UNE PORTE QUI
+  //    N'A RIEN FAIT, et aucune colonne ne pouvait le dire : un silence qui
+  //    passe pour un succès ne se distingue pas d'un vrai passage d'année.
+  //
+  //    LES SIX AUTRES NE PERDENT RIEN, et ce n'est pas une espérance : par la
+  //    signature, `akteur` est un champ de SESSION (SITZUNGSFELD, l.871), donc
+  //    le nom que le geste écrit lui-même n'a jamais été celui qui part à la
+  //    porte. Les trois positions sont les mêmes des deux côtés. La
+  //    contre-épreuve est JOUÉE sur le 26.11, qui en porte cinq.
+  "verwaltungRepository.urlaubJahrUebernehmen": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.maId || eingabe.mitarbeiter || eingabe.maName) || maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Urlaubskonto");
+    const jahr = +eingabe.jahr || null;
+    if (!jahr) return { unspielbar: "Urlaubskonto : le geste ne nomme pas l'année que l'on ouvre" };
+    return { args: [ma.id, jahr, ctx.akteur.name], objekt: { maId: ma.id, jahr } };
+  },
+
   // ⑥ ET ⑦ LE RETOUR DE MATÉRIEL. Le geste nomme l'article par son nom (la
   //    porte veut son id, material/repository.js:1458) ; la décision se prend
   //    sur l'id de la Rückgabe (l.1510), et le geste la nomme par son objet.

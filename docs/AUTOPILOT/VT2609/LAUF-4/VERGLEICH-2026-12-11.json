@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
-    "kopfKurz": "1f97d04bc",
+    "kopf": "f23fd4db9a6a735bbcb7f43a8484383ad582fcc2",
+    "kopfKurz": "f23fd4db9",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -848,11 +848,11 @@
       "id": "2026-12-11|mitarbeiter|urlaub-antrag|M13-2026-12-21#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M13 Antrag 9 Tage ») ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « M13 21.12 bis 31.12 » (états vus : beantragt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « M13 Antrag 9 Tage » (états vus : 2026)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « M13 21.12 bis 31.12 » (états vus : beantragt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M13 Antrag 9 Tage ») ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « M13 21.12 bis 31.12 » (états vus : beantragt))"
+        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; urlaubverw (1 ligne(s) au comptes de congés, aucune ne porte « M13 Antrag 9 Tage » (états vus : 2026)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « M13 21.12 bis 31.12 » (états vus : beantragt))"
       },
       "ecran": null,
       "orakel": {
@@ -1528,11 +1528,11 @@
       "id": "2026-12-11|gf|urlaub-entscheiden|M05#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M05 +9 Tage ») ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M05 abwesend 21.12 bis 31.12 » (états vus : beantragt, genehmigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M05 +9 Tage » (états vus : 2026)) ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M05 abwesend 21.12 bis 31.12 » (états vus : beantragt, genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M05 +9 Tage ») ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M05 abwesend 21.12 bis 31.12 » (états vus : beantragt, genehmigt))"
+        "motif": "relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M05 +9 Tage » (états vus : 2026)) ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M05 abwesend 21.12 bis 31.12 » (états vus : beantragt, genehmigt))"
       },
       "ecran": null,
       "orakel": {
@@ -1617,11 +1617,11 @@
       "id": "2026-12-11|gf|urlaub-entscheiden|M13#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M13 +9 Tage ») ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M13 Urlaub bezahlt 21.12 bis 31.12 » (états vus : beantragt, genehmigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M13 +9 Tage » (états vus : 2026)) ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M13 Urlaub bezahlt 21.12 bis 31.12 » (états vus : beantragt, genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M13 +9 Tage ») ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M13 Urlaub bezahlt 21.12 bis 31.12 » (états vus : beantragt, genehmigt))"
+        "motif": "relecture en échec : ma:antr (19 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « M13 +9 Tage » (états vus : 2026)) ; abwesenheiten (18 ligne(s) au écran des absences, aucune ne porte « M13 Urlaub bezahlt 21.12 bis 31.12 » (états vus : beantragt, genehmigt))"
       },
       "ecran": null,
       "orakel": {
