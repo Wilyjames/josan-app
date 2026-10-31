@@ -2748,6 +2748,23 @@
       "funktion:tankbeleg_doppel_gelesen(t jsonb, feld text)",
       "funktion:tankbeleg_doppel_sha(p_datei text)",
       "funktion:tankbeleg_doppel_zahl(x jsonb)"
+    ],
+    "20261031160100": [
+      "constraint:app_state_c15_schalter.app_state_c15_schalter_pkey",
+      "constraint:app_state_c15_schalter.app_state_c15_schalter_tuer_check",
+      "funktion:c15_e16_schluessel(p_key text)",
+      "funktion:c15_tuer_zu(p_tuer text)",
+      "index:app_state_c15_schalter_pkey",
+      "koerper:app_state_ma_lese_urteil(p_key text)",
+      "koerper:c15_e16_schluessel(p_key text)",
+      "koerper:c15_tuer_zu(p_tuer text)",
+      "recht:app_state_c15_schalter anon",
+      "recht:app_state_c15_schalter authenticated",
+      "recht:app_state_c15_schalter service_role",
+      "spalte:app_state_c15_schalter.notiz",
+      "spalte:app_state_c15_schalter.scharf",
+      "spalte:app_state_c15_schalter.tuer",
+      "tabelle:app_state_c15_schalter"
     ]
   }
 }
