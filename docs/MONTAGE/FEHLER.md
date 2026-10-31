@@ -3771,3 +3771,30 @@ Vierzehn Messungen aus mehreren Schichten hantierten mit drei „Nicht-Befunden"
 | Platz | „etwa 2 G" | **2,8 G** gesamt, davon `node_modules` nur **478 M** |
 
 **Der Checkout ist der teure Teil, nicht die Installation** (16 930 Dateien). **Vier Bänke haben zusammen unter einer Minute Laufzeit gebraucht.** Bei 28 G freier Platte ist das kein Grund, eine Bank unmessbar zu lassen — **eine einzelne rote Bank selbst nachzufahren kostet gut zwei Minuten, nicht eine Viertelstunde.**
+
+### Regel 99 — eine Bank, die von der Zeitzone abhängt, und die Konfiguration legt keine fest (FEHLER-1, #43 6541888669, 09:50:08Z)
+
+```
+git grep -n -iE 'TZ=|process.env.TZ|timezone'  auf 6da8927e0,
+  in vite.config.js / vitest* / package.json / scripts/**/*.sh / .github
+  ->  GENAU EIN Treffer im ganzen Repo:  scripts/pose/pose-cloud.sh:37   export TZ="${TZ:-Europe/Berlin}"
+```
+
+**`vite.config.js` setzt keine Zeitzone.** Die Zeitzone eines Shard- oder Bank-Laufs ist das, was in der Umgebung des Ausführenden steht — **und jeder Agent, der nach Auflage D `export TZ=UTC` setzt, um Zeitstempel richtig zu lesen, ändert damit das Ergebnis.** Selbst gemessen, derselbe Baum, dasselbe Commit:
+
+| Lauf auf `6da8927e0`, `--pool=forks --maxWorkers=1` | `TZ=Europe/Berlin` | `TZ=UTC` |
+|---|---|---|
+| `src/modules/lohn/__tests__/r33-lohn-betraege.test.js` | **11 passed (11)** | **2 failed \| 9 passed** |
+| **das ganze Lohn-Modul, 215 Dateien** | **215 passed · 2244 Tests passed** | **1 failed \| 214 passed · 2 failed \| 2242 passed** |
+
+Die zwei roten sind `R3.3 ⑥ freigegebene Ist-Zeit in der Nacht der Zeitumstellung (25.10.2026)`: *„expected 450 to be 495"* und *„expected 150 to be close to 165, difference 15"*. **Die Bank prüft eine Nacht mit Zeitumstellung und braucht eine Zeitzone, die umstellt** — unter UTC hat der 25.10. 24 Stunden, die Schicht zählt 450 statt 495 Minuten, der Lohn fällt um 15 €. **Die Bank hat recht, die Zeitzone ist falsch.**
+
+> **Regel 99: eine Zeitzone, von der eine Bank abhängt, gehört in `vite.config.js` (`test.env.TZ`) und nicht in die Umgebung des Ausführenden.** Solange sie dort nicht steht, hängt ein grünes Ergebnis davon ab, **wer** es fährt. **Die Obergrenze ist für `src/modules/lohn` gemessen: genau eine Datei, genau zwei Tests, keine zweite.** Über die übrigen Shards ist **nichts** gemessen — eine Grobsuche nach „Zeitumstellung / Sommerzeit / 25.10.2026 / DST" trifft **331** Testdateien und ist zu grob für eine Zahl.
+
+**Zur Herkunft, weil ein Urteil nicht weitergegeben wird:** die Spur stammt aus einer Nebennotiz im GRÜN von K4-PRÜFER-42 (*„Unter `TZ=UTC` sind `r33-lohn-betraege` ② zwei Tests rot … reines Prüfstands-Artefakt"*). **FEHLER-1 hat sie nachgefahren, nicht übernommen**, und zwei Dinge ergänzt, die die Notiz nicht hatte: **die Obergrenze** über 215 Dateien und **dass die Konfiguration des Hauses die Zeitzone nicht festlegt.** Seine Abschnittsnummer ② ist nach der Messung **⑥** — ändert nichts an der Sache, nur am Suchweg.
+
+### `feat/azk-auszahlung-folge-2` @ `b8e260b23` ist GRÜN, ohne bindende Auflage — kein Fall (K4-PRÜFER-42, #43 6541829948, 09:43:21Z)
+
+**Geldwirkung, und der AUS-Beleg ist die Form, die der INHABER-ENTSCHEID AZK braucht.** Ein Dump über **alle** Geld-Ausgaben (Nachweis, Vorlage, Lohn-Monat, DATEV, Bauer-Karte, `firmenSeaue`, Panel-HTML, LohnabzuegeTab-HTML) × 3 Mitarbeiter × 3 Monate × 3 AUS-Varianten: **SHA256 auf Basis `c76a514ae` und Kopf identisch, 403 857 Bytes.** **Und die Gegenprobe zeigt, dass der Beleg nicht leer ist:** mit Abbau EIN unterscheiden sich Basis und Kopf doch (137 186 vs 137 631 B). ⇒ **r363.5 liefert AUS aus, und AUS ist nachweislich das Heute.** `merge-tree` gegen den **eingefrorenen** Kopf `6da8927e0`: **EXIT 0, 0 Konflikte, Baum `1ec92c8e3`** — der Prüfer hat den gewanderten Kopf selbst bemerkt und gegen den neuen gemessen. **Zehn Mutationen, alle rc 1, zwei davon eigene** (Büro bekommt doch 1007 → 3 rot; laufender Monat zählt → 1 rot). **Regel 75 eingehalten:** zwei Zeilen in einer fremden Bank, beide einzeln begründet, keine Zusicherung gelockert, kein `skip`. **Vier nicht bindende Auflagen**, darunter: `useAzkAuszahlung` ruft `einstQ` ohne `enabled`, also **eine Abfrage mehr auch im Standard AUS** — *„Standard AUS ändert nichts" gilt für die Ausgaben, nicht wörtlich für die Abfragen.*
+
+**Die fünf Zeilen-Invarianten sind damit heute von DREI Seiten unabhängig bestätigt** — FEHLER-1 auf `6da8927e0`, K4-PRÜFER-39 im E23-GRÜN, K4-PRÜFER-42 hier: **22520 / 21440 / 1901 / 514 / 1824**, fünfzehn Zahlen, kein Widerspruch.
