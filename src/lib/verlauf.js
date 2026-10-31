@@ -1553,7 +1553,7 @@ async function kvMitTabelle(kvLesen, tabelleLesenP) {
 //  (trg_u1_eventlog_kv_satz, 20261031161400) — nichts wird gelöscht, nichts
 //  geht verloren, die Tabelle ist die Quelle. Netz weg : die Schlange.
 // ============================================================
-const eventlogSchluessel = (k) => { const s = String(k || ""); return s === EVENTLOG_KEY || s.startsWith(`${EVENTLOG_KEY}_`); };
+const eventlogSchluessel = (k) => { const s = String(k || ""); return s === EVENTLOG_KEY || s === EVENTLOG_STAND_KEY || s === EVENTLOG_ARCHIV_KEY || s === EVENTLOG_ARCHIV_STAND_KEY || s.startsWith(EVENTLOG_TAG_PRAEFIX) || s.startsWith(EVENTLOG_ARCHIV_TAG_PRAEFIX); };   // U3 87412feb1 : la famille NOMMÉE (constantes), pas le préfixe nu « state:eventlog_ » — sinon la carte temps réel (scripts/echtzeit-karte.mjs) prête toute clé inconnue de la famille aux ~40 lecteurs de ce fichier
 // v2 (Deploy-Review ⑤) : ce que la porte refuserait (verlauf_anhaengen) est SAUTÉ et COMPTÉ, jamais
 // le lot entier ; une entrée plus vieille que 34 jours (restauration, sauvegarde) part MARQUÉE
 // `wiederhergestellt` (le serveur garde son ts d'origine dans la copie) ; ce qui n'est pas une liste
