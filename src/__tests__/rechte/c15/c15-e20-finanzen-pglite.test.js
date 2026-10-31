@@ -11,7 +11,11 @@
 //  ③ der Schalter: Zeile e20 AUS ; AUS → EIN → AUS kehrt zurück ;
 //  ④ nur Entzug, nie ein Zugewinn (FEHLER 81, #43 6541459136 B1): ein Profil
 //    mit rentabilitaet.select, dem finanzen.daten_lesen genommen wurde, liest
-//    state:finanzen weder bei AUS noch bei EIN.
+//    state:finanzen weder bei AUS noch bei EIN ;
+//  ⑤ das Schreiben (FEHLER 81, #43 6542045464 B2): app_state_schreibbar bleibt,
+//    aber ein update muss auch die SELECT-Policy (app_state_lesbar) passieren —
+//    bei EIN verliert die EL auch das Schreiben auf state:finanzen (auch demo:).
+//    Gemessen je Profil bei AUS und EIN ; Kopf und Tafel-Notiz sagen es.
 // ============================================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -72,18 +76,30 @@ async function bauen(mitNeu) {
     for (const [n, sub] of Object.entries(U)) for (const k of [...FIN, ...ANDERE]) r[n + "|" + k] = await liest(sub, k);
     return r;
   };
+  const schreibt = (sub, key) => als(sub, async () => {
+    const [u] = await q("select public.app_state_schreibbar($1) s", [key]);
+    const z = await q("update public.app_state set value = value where key = $1 returning key", [key]);
+    return { urteil: u.s, zeilen: z.length };
+  });
+  const schreibMessen = async () => {
+    const r = {};
+    for (const [n, sub] of Object.entries(U)) for (const k of FIN) r[n + "|" + k] = await schreibt(sub, k);
+    return r;
+  };
   const schalte = (an) => q("update public.app_state_c15_schalter set scharf = $1 where tuer = 'e20'", [an]);
-  return { db, q, liest, messen, schalte };
+  return { db, q, liest, messen, schreibMessen, schalte };
 }
 
-let A, heute, aus, ein, rent, sondeAus, sondeEin;
+let A, heute, aus, ein, rent, sondeAus, sondeEin, schreibHeute, schreibAus, schreibEin;
 beforeAll(async () => {
   const OHNE = await bauen(false);
   heute = await OHNE.messen();
+  schreibHeute = await OHNE.schreibMessen();
   await OHNE.db.close();
   A = await bauen(true);
   aus = await A.messen();
-  await A.schalte(true); ein = await A.messen(); await A.schalte(false);
+  schreibAus = await A.schreibMessen();
+  await A.schalte(true); ein = await A.messen(); schreibEin = await A.schreibMessen(); await A.schalte(false);
   rent = (await A.q("select array_agg(rolle::text order by rolle) r from public.role_permissions where permission = 'rentabilitaet.select'"))[0].r;
   // ④ Sonde (Prüfer K4-PRÜFER-40): dem Statistiker im Rechte-Editor finanzen.daten_lesen nehmen, rentabilitaet.select bleibt.
   const genommen = await A.q("delete from public.role_permissions where rolle = 'statistiker' and permission = 'finanzen.daten_lesen' returning rolle");
@@ -161,5 +177,35 @@ describe("C15 · E20 · ④ nur Entzug, nie ein Zugewinn (FEHLER 81)", () => {
     expect(sondeAus.genommen).toBe(1);
     for (const k of FIN) expect(sondeAus[k], "AUS " + k).toEqual({ zeile: null, tuer: null });
     expect(sondeEin).toEqual(sondeAus);
+  });
+});
+
+describe("C15 · E20 · ⑤ das Schreiben auf state:finanzen (FEHLER 81, B2)", () => {
+  // Gemessene Wahrheit (Saat), je Profil { Schreib-Urteil, Zeilen eines echten
+  // update … returning } für state:finanzen und demo:state:finanzen. Bei EIN
+  // bleibt das Urteil der EL true, das update erreicht die Zeile aber nicht
+  // mehr (SELECT-Policy app_state_lesbar) ; die GF (rentabilitaet.select)
+  // schreibt weiter.
+  const SOLL = {
+    einsatzleiter: { aus: { urteil: true, zeilen: 1 }, ein: { urteil: true, zeilen: 0 } },
+    chefin: { aus: { urteil: true, zeilen: 1 }, ein: { urteil: true, zeilen: 1 } },
+    unterkunft: { aus: { urteil: false, zeilen: 0 }, ein: { urteil: false, zeilen: 0 } },
+    statistiker: { aus: { urteil: false, zeilen: 0 }, ein: { urteil: false, zeilen: 0 } },
+    ma: { aus: { urteil: false, zeilen: 0 }, ein: { urteil: false, zeilen: 0 } },
+  };
+  it("AUS: Schreiben byte-gleich wie ohne die Migration, je Profil die gemessene Wahrheit", () => {
+    expect(schreibAus).toEqual(schreibHeute);
+    for (const n of Object.keys(U)) for (const k of FIN) expect(schreibAus[n + "|" + k], n + " " + k).toEqual(SOLL[n].aus);
+  });
+  it("EIN: die EL verliert auch das Schreiben (Urteil true, 0 Zeilen), sonst niemand etwas", () => {
+    for (const n of Object.keys(U)) for (const k of FIN) expect(schreibEin[n + "|" + k], n + " " + k).toEqual(SOLL[n].ein);
+  });
+  it("Kopf und Tafel-Notiz nennen den Schreib-Entzug der EL, kein Satz behauptet das Gegenteil", () => {
+    const sql = fs.readFileSync(path.join(MIG, NEU), "utf8");
+    const kopf = sql.slice(0, sql.indexOf("create table"));
+    expect(kopf).not.toMatch(/fasst\s*(--\s*)?diese\s+T[üu]r\s+nicht\s+an/);
+    expect(kopf).toMatch(/EL[\s\S]{0,80}auch das Schreiben/);
+    const notiz = sql.match(/\('e20', false, ([\s\S]*?)\)\s*on conflict \(tuer\)/)[1];
+    expect(notiz).toMatch(/EL[\s\S]{0,80}auch das Schreiben/);
   });
 });

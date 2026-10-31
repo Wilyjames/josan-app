@@ -19,8 +19,14 @@
 -- finanzen.daten_lesen, armiert) — UND-verknüpft, nicht ersetzt: die Tür
 -- entzieht nur, sie gibt nie (FEHLER 81, #43 6541459136 B1). Kein Rollenname,
 -- beide Rechte bleiben im Rechte-Editor einstellbar.
--- NUR LESEN: das Schreiben (die EL kann state:finanzen schreiben, 38-8) fasst
--- diese Tür nicht an.
+-- SCHREIBEN (gemessen, FEHLER 81, #43 6542045464 B2): die Tür ändert nur
+-- app_state_lesbar ; das Schreib-Urteil app_state_schreibbar bleibt. Ein update
+-- muss aber auch die SELECT-Policy (app_state_lesbar) passieren. Darum verliert
+-- bei EIN, wer state:finanzen schreibt, aber rentabilitaet.select nicht hat,
+-- auch das Schreiben: in der Saat die EL (Erlöse erfassen, auch demo:) — die
+-- EL verliert bei EIN Lesen und auch das Schreiben. Wer rentabilitaet.select
+-- hat (GF), schreibt weiter. Ein Schreibweg wird entzogen, keiner gegeben ;
+-- hinter dem Schalter, Standard AUS (K1E-03: Lesung oder Schreibweg).
 --
 -- VOR DEM UMLEGEN: die Lesematrix-Notiz (20261027040770:386) nennt die Leser
 -- „postfach, dokumentation, LN, finanzen" — Profile ohne rentabilitaet.select
@@ -73,6 +79,7 @@ grant execute on function public.c15_tuer_zu(text) to authenticated, service_rol
 insert into public.app_state_c15_schalter (tuer, scharf, notiz) values
   ('e20', false, 'C15 E20 (38-8) : state:finanzen nur mit rentabilitaet.select UND finanzen.daten_lesen (wie heute). '
           'EIN entzieht die Lesung jedem Profil ohne rentabilitaet.select (Saat: EL, UK, FG, KS, FP, Vw, Mat, LN ; Postfach, Dokumentation, LN-Erloese, Finanzen sehen dort keine Erloese mehr) ; '
+          'die EL verliert bei EIN auch das Schreiben auf state:finanzen (auch demo:), das update erreicht die Zeile nicht mehr (SELECT-Policy) ; '
           'nur Entzug, kein Zugewinn ; vor dem Umlegen pruefen, dass r35 (app_state_ma_lese_urteil) in der Zielwelt steht. Standard AUS.')
 on conflict (tuer) do nothing;
 
