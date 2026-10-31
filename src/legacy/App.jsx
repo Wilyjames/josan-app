@@ -21133,7 +21133,7 @@ function MaPlan({wocheFreigegeben=true,data,name,wi,setWi,week,me,hinweise,conf,
         </div>);}):<Empty quelle="plan:week:*">{tt("Noch keine Wochen geplant.")}</Empty>}
       {week&&!eins.length&&!DAYS.some((_,d)=>isAbsent(abs,name,dayDate(week.monday,d)))&&<Empty>{tt("Diese Woche hast du keine Einsätze — genieß die freie Zeit. 🌿")}</Empty>}
     </div>
-    <div className={"cbar"+(week&&best.alleGruen?" cbar-status":"")}>{week&&(()=>{  /* r363.7 · MA-PLAN : « bestätigt » ist ein Status im Fluss (cbar-status), keine klebende Leiste über der Karte. P2 : barre récap du tri-état (l'action passe par le repository) */
+    <div className={"cbar"+(week&&!(best.faellige.length&&!best.alleGruen&&eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))?" cbar-status":"")}>{week&&(()=>{  /* r363.7 · MA-PLAN : nur der Knopf « Wochenplan bestätigen » klebt ; « bestätigt » und die Hinweise sind ein Status im Fluss (cbar-status), nie über der Karte. P2 : barre récap du tri-état (l'action passe par le repository) */
       // Test final 09.08 · S-002 : une Schicht PAS ENCORE confirmée porte
       // `zaehlt:false` — c'est la porte de confirmation (woche.js:215), pas une
       // absence de Schicht. En ne testant que `zaehlt`, cette barre annonçait

@@ -108,8 +108,8 @@ describe("③ keine leere Adresszeile ; Karte bleibt", () => {
 
 describe("④ « Plan bestätigt » ohne Überlappung ; der J-Knopf deckt nichts", () => {
   const mobil = css.slice(css.indexOf("@media (max-width:620px){\n /* 1 · L ECHELLE DU TELEPHONE"));
-  it("die Leiste trägt im Status « bestätigt » die Klasse cbar-status", () => {
-    expect(MAPLAN).toMatch(/className=\{"cbar"\+\(week&&best\.alleGruen\?" cbar-status":""\)\}/);
+  it("die Leiste trägt im Status « bestätigt » (und bei reinen Hinweisen) die Klasse cbar-status ; nur der Knopf klebt", () => {
+    expect(MAPLAN).toContain('className={"cbar"+(week&&!(best.faellige.length&&!best.alleGruen&&eins.some(e=>e.wirk.zaehlt||e.unbestaetigt))?" cbar-status":"")}');
   });
   it("cbar-status klebt nicht (position:static) und hat keinen Schleier", () => {
     expect(mobil).toMatch(/\.maapp \.cbar\.cbar-status\{position:static;[^}]*background:none/);

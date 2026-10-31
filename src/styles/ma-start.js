@@ -251,12 +251,18 @@ export const MA_START_CSS = `
 /* r363.7 MA-PLAN */ .maapp .next-card .next-psa.tp-zeile.tp-nur-karte{justify-content:flex-start;padding:0;background:none;box-shadow:none;border:0}
 /* r363.7 MA-PLAN */ .maapp .next-card .tp-ort{min-width:0;overflow-wrap:break-word}
 /* r363.7 MA-PLAN */ .maapp .cbar.cbar-status{position:static;transform:none;width:100%;max-width:none;margin:0 0 var(--sp-4);padding:0;background:none}
-/* r363.7 MA-PLAN */ .maapp .cbar-status .cok{display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-3);border-width:1px;border-radius:var(--r-m);font-size:var(--t-klein);font-weight:var(--fw-stark);box-shadow:none}
+/* r363.7 MA-PLAN */ .maapp .cbar-status :is(.cok,.cbar-hint){display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:var(--sp-2) var(--sp-3);border-width:1px;border-radius:var(--r-m);font-size:var(--t-klein);font-weight:var(--fw-stark);box-shadow:none}
 @media (max-width:620px){
 /* r363.7 MA-PLAN */ .maapp .cbar{padding-right:calc(48px + var(--sp-3) + var(--sp-2))}
 /* r363.7 MA-PLAN */ .maapp .cbar.cbar-status{padding-right:0}
 /* r363.7 MA-PLAN */ .maapp .next-card :is(.next-kick,.next-count,.next-main span,.next-psa,.tp-link){font-size:var(--t-klein)}
 /* r363.7 MA-PLAN */ .maapp .next-card .next-main b{font-size:var(--t-titel)}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-top{flex-wrap:wrap;row-gap:var(--sp-2)}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-kick{flex:0 1 auto;max-width:100%;letter-spacing:.06em}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-count{flex:0 0 auto;max-width:100%}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-main span{font-weight:var(--fw-stark);color:var(--nacht-elfenbein)}
+/* r363.7 MA-PLAN */ .maapp .next-card .next-psa.tp-zeile{flex-wrap:nowrap;font-size:var(--t-klein);min-height:0}
+/* r363.7 MA-PLAN */ .maapp .next-card .tp-ort{flex:1 1 auto}
 }
 /* ---- fin r363.6 · MA-Start premium ---- */
 `;
