@@ -1,7 +1,7 @@
 {
   "herkunft": {
-    "kopf": "1f97d04bc4673ab5e1e416408726b2827169335b",
-    "kopfKurz": "1f97d04bc",
+    "kopf": "f23fd4db9a6a735bbcb7f43a8484383ad582fcc2",
+    "kopfKurz": "f23fd4db9",
     "quellenSauber": true,
     "quellenUnrein": [],
     "arbeitsbaumSauber": false,
@@ -2686,11 +2686,11 @@
       "id": "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3",
       "klasse": "K",
       "stand": "K",
-      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : IDEMPOTENCE",
+      "motif": "l'issue et les valeurs sont conformes, et seul le contrôle tombe : AUDIT, IDEMPOTENCE",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
       },
       "ecran": null,
       "orakel": {
@@ -2727,6 +2727,7 @@
         ]
       },
       "kontrollen": [
+        "AUDIT",
         "IDEMPOTENCE"
       ]
     },
@@ -2936,11 +2937,11 @@
       "id": "2026-12-14|gf|urlaub-entscheiden|M06#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « genommen débité ») ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « genommen débité » (états vus : 2026)) ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « genommen débité ») ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))"
+        "motif": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « genommen débité » (états vus : 2026)) ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))"
       },
       "ecran": null,
       "orakel": {

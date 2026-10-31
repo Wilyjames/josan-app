@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-14",
-  "kopf": null,
+  "kopf": "f23fd4db9",
   "gemessenAm": "2026-12-14T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-13.json",
   "banc": {
@@ -23,9 +23,9 @@
     "NICHT_SPIELBAR": 7
   },
   "dauer": {
-    "aufbau_ms": 677,
-    "gesten_ms": 61273,
-    "gesamt_ms": 61950
+    "aufbau_ms": 596,
+    "gesten_ms": 56629,
+    "gesamt_ms": 57225
   },
   "klassen": {
     "FAIL": 17,
@@ -451,7 +451,7 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; IDEMPOTENCE (l'essai a levé : async (liste) => { await (0,__vite_ssr_import_24__.sSet)((0,__vite_ssr_import_17__.ABWESENHEIT_KEY), liste); return true; } could not be cloned.)"
     },
     {
       "id": "2026-12-14|mitarbeiter|aushang-gelesen|M01#woche3",
@@ -479,7 +479,7 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « genommen débité ») ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))"
+      "zitat": "relecture en échec : urlaubverw (15 ligne(s) au comptes de congés, aucune ne porte « genommen débité » (états vus : 2026)) ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))"
     },
     {
       "id": "2026-12-14|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
