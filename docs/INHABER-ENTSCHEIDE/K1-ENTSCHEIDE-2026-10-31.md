@@ -373,6 +373,7 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
   - **Sie werden bezahlt.** Ob und wie (je Richtung Auf/Ab, ab welchem Monat), stellt **der Lohn-Manager** im Lohn-Panel ein — er entscheidet, nicht der Code.
   - Standardwerte (vom Lohn-Manager jederzeit änderbar): **Abbau bezahlt = EIN**; **Aufbau bezahlt = AUS**, weil Wortlaut vom 19.08.2026 gilt (ANFORDERUNGEN-WORTLAUT.md:600): « les heres supplementaire vont tjrs au compteur » — Überzeit geht ins Konto. Stichtag der Einstellungen: Standard 01.11.2026, einstellbar, damit schon gerechnete Monate nicht still verschoben werden.
 - **Was gebaut werden muss:** ja — Bauliste **B-13** `feat/azk-auszahlung-einstellungen`: Einstellungen im Lohn-Panel (Abbau bezahlt, Aufbau bezahlt, Stichtag), Bewertung zum Grundlohn, Übernahme in Lohn-Monat und DATEV; der Test 8.4 („verrou dur … réglage ou pas“) war keine Inhaber-Regel und wird auf die Einstellungen umgestellt.
+- **NACHTRAG K1 31.10. ~07:20Z (Koordinator, kein Inhaber-Wort):** Prüfer K1-PRÜFER-R6 (#43 6540168103) hat gemessen: Mit „Abbau bezahlt“ = EIN wurde auch ohne Guthaben gezahlt (faktischer Mindestlohn auf Soll), und „Aufbau ausgezahlt“ zahlte Stunden doppelt, weil der Einsatzlohn jede Ist-Stunde schon bezahlt. **ENTSCHIEDEN K1** (harte Grenze „neue Auszahlungen“, Inhaber-Wortlaut « laisse tout ces parametre au lohnmanager » / « c est lui qui decide »): keine Stunde wird doppelt bezahlt; Abbau nur aus bezahlbarem Guthaben (Startsaldo, Hand-Vormonat, Korrektur des Lohn-Managers); **alle Geld-Schalter Standard AUS**, also auch „Abbau bezahlt“ (abweichend von der ersten Bauliste); neuer Schalter „Abbau auch ohne Guthaben“ Standard AUS. Der Lohn-Manager schaltet ein. Delta `32d1fdfec` (#36 6540396679). Dem Inhaber am 31.10. gemeldet.
 - **Schalter:** Einstellungen des Lohn-Managers.
 
 ## K1E-18 · Alte PINs ganz löschen (I-016)
@@ -510,4 +511,4 @@ Diese Schritte macht die Deploy-Sitzung mit Bestätigung des Inhabers. Sie sind 
 - E2-Datenschritt „zurückziehen“ (K1E-09);
 - D1/D15-Lauf nach der Vorschau (K1E-02).
 
-| B-13 | `feat/azk-auszahlung-einstellungen` | Zugkopf, nach `fix/inhaber-azk-grundlohn-css` | Lohn-Panel: Abbau bezahlt (Std EIN), Aufbau bezahlt (Std AUS), Stichtag (Std 01.11.2026); Bewertung Grundlohn; Lohn-Monat + DATEV; Test 8.4 umstellen; ~3 h |
+| B-13 | `feat/azk-auszahlung-einstellungen` | Zugkopf, nach `fix/inhaber-azk-grundlohn-css` | Lohn-Panel: Abbau bezahlt (Std ~~EIN~~ **AUS**, s. Nachtrag K1E-17), Aufbau ausgezahlt (Std AUS, ohne zweites Geld), Abbau ohne Guthaben (Std AUS), Stichtag (Std 01.11.2026); Bewertung Grundlohn; Lohn-Monat + DATEV; Test 8.4 umstellen; ~3 h |
