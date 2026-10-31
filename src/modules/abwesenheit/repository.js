@@ -106,6 +106,15 @@ const kv = {
    *     faute ;
    *   · `ok` faux sans conflit : l'ecriture elle-meme n'a pas tenu, et
    *     `spiegelSchreiben` l'a deja dit a l'utilisateur.
+   *
+   * 31.10.2026 · FEHLER 71 — CE QUE CETTE PORTE POSE, SA SOEUR LE REPREND.
+   * @rueckweg entscheiden
+   *   Une absence deposee ne s'efface jamais : la decision la CLOT, sur la
+   *   meme cle, dans la meme file, par le meme ecrivain — `abgelehnt` pour
+   *   une demande ouverte, `storniert` (motif obligatoire a l'ecran) pour une
+   *   absence accordee. Ces statuts n'occupent plus aucun jour
+   *   (`abwesenheitUeberschneidung`), la ligne reste. Le balayage ne lisait
+   *   pas cette paire : le nom `entscheiden` ne dit pas « retour ».
    */
   async erfassen({ neu, schreibe, akteur = null } = {}) {
     if (!neu || !neu.id) throw new Error("Antrag ohne Kennung");
