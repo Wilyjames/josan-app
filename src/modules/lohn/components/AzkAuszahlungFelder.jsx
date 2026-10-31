@@ -21,6 +21,9 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles/tokens.js";
 import { azkAuszahlungEinstellungen, azkAuszahlungSetzen } from "../azkAuszahlungRegel.js";
+import { useQuery } from "@tanstack/react-query";
+import { azkVormonateOhneGrund, azkVormonateOhneGrundText } from "../azkVormonatGrund.js";
+import { AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const KASTEN = { width: 19, height: 19, accentColor: C.prim, cursor: "pointer", flex: "0 0 auto", marginTop: 1 };
@@ -33,7 +36,27 @@ const SCHALTER = [
     text: "Mehrstunden gehen nicht ins Konto, weil sie mit dem Einsatzlohn schon ausgezahlt sind. Es gibt kein zusätzliches Geld. Aus: Mehrstunden gehen ins Konto (Standard)." },
 ];
 
-export default function AzkAuszahlungFelder({ sd, setStammdaten, journal = null }) {
+// B-13 Folge-2 (r363.6, R6-Notiz) : alte Hand-Vormonate OHNE GRUND, sobald
+// „Abbau bezahlen“ EIN ist — sie sind jetzt Geldquelle. Nur ein Hinweis :
+// nichts wird geändert. `merk` = state:nachweis, gelesen mit DERSELBEN
+// Abfrage wie die AZK-Kette von Lohn-Monat (useAzkAuszahlung.js, ein Cache) ;
+// die Abfrage läuft nur, wenn der Schalter EIN ist (Standard AUS : nichts).
+function OhneGrundHinweis({ sd, merk }) {
+  const ohneGrund = merk ? azkVormonateOhneGrund(merk, sd) : [];
+  if (!ohneGrund.length) return null;
+  return (
+    <div className="hint orange" data-testid="lohn-azk-vormonat-ohne-grund" style={{ marginTop: 10 }}>
+      <b>{azkVormonateOhneGrundText(ohneGrund.length)}</b>
+      <div className="fns" style={{ marginTop: 4 }}>{tt("Von Hand gesetzt, als „Abbau bezahlen“ aus war — jetzt Quelle des bezahlbaren Guthabens. Im Nachweis prüfen und mit Grund neu setzen oder zurück auf automatisch.")}</div>
+      <div className="fns" style={{ marginTop: 4 }}>{ohneGrund.map((x) => `${x.name} · ${x.monat}${x.bereich === "buero" ? " (Büro)" : ""}`).join(" · ")}</div>
+    </div>);
+}
+function OhneGrundAusKette({ sd }) {
+  const q = useQuery({ queryKey: AZK_AUSZAHLUNG_KETTE_QK, queryFn: azkAuszahlungKetteLesen });
+  return <OhneGrundHinweis sd={sd} merk={q.data ? q.data.merk : null} />;
+}
+
+export default function AzkAuszahlungFelder({ sd, setStammdaten, journal = null, merk = undefined }) {
   const e = azkAuszahlungEinstellungen(sd);
   return (
     <div data-testid="lohn-azk-auszahlung-block" style={{ marginTop: 12 }}>
@@ -49,6 +72,7 @@ export default function AzkAuszahlungFelder({ sd, setStammdaten, journal = null 
             </label>);
         })}
       </div>
+      {e.abbauBezahlt && (merk !== undefined ? <OhneGrundHinweis sd={sd} merk={merk} /> : <OhneGrundAusKette sd={sd} />)}
       <div className="st-form" style={{ marginTop: 10 }}>
         <label>{tt("AZK-Auszahlung gilt ab")}
           <GeduldigesFeld className="inp" type="date" data-testid="lohn-azk-auszahlung-ab"
