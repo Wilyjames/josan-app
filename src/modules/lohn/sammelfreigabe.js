@@ -223,6 +223,10 @@ const _roh = {
    * Freigabe zurück, sie zahlt nicht ; die Zeile bleibt stehen, markiert
    * (`zurückgenommen`) und mit ihrem Verlauf — wie beim Einzel-Rückweg.
    * → { aus, monat, zurueckgenommen: […], uebersprungen: [{…, grund}] }
+   *
+   * `schalter` IST EIN BANK-PARAMETER (Auflage 1, siehe `sammelRuecknahmeAn`
+   * unten) : ein Schirm lässt ihn weg, damit die Entscheidung bei `read_from`
+   * bleibt. Festgenagelt in Klausel ⑩ der Bank.
    */
   async sammelZuruecknehmen({ monat, kandidaten = [], grund, akteur, drole = null,
     schreibRechte = null, schalter = null }) {
@@ -276,7 +280,26 @@ const _roh = {
  *  (Bank) gilt vor allem ; sonst `read_from` (`backendFlag.schalterAn`), und
  *  jeder Lesefehler gilt als AUS. Dasselbe Muster wie
  *  `abwesenheit:selbstrueckzug` (K1-RUECKWEG-4, FEHLER 71). Umlegen ist ein
- *  Menschen-Geste in System-Health, kein Deploy. */
+ *  Menschen-Geste in System-Health, kein Deploy.
+ *
+ *  31.10.2026 · AUFLAGE 1 (K4-PRÜFER-31 A1, #43 6540049690 ; nachgetragen auf
+ *  Verlangen von K4-PRÜFER-33, #43 6540443067 §5) — DER PARAMETER `schalter`
+ *  GEHÖRT DER BANK, NICHT DEM SCHIRM. Die Zeile darunter
+ *  (`typeof schalter === "boolean"`) ist eine ÜBERSTIMMUNG : wer `schalter`
+ *  mitgibt, LIEST den Schalter nicht mehr, er ERSETZT ihn. Gebaut ist sie für
+ *  DIESE BANK, die beide Wege spielen muss (`schalter: true` für den
+ *  angezündeten, `schalter: false` für den ausgeschalteten) ; ein Schirm, der
+ *  sie mitgäbe, nähme die Entscheidung aus `read_from` heraus und damit aus
+ *  System-Health. Ein Schirm übergibt `schalter` also NICHT — er lässt ihn
+ *  weg, und `schalter = null` (`typeof null !== "boolean"`) führt auf den
+ *  Lesepfad, dessen jeder Lesefehler AUS heißt. Festgenagelt ist das in
+ *  Klausel ⑩ der Bank, gemessen unter `src/` : kein Aufrufer ausserhalb von
+ *  `__tests__` übergibt `schalter:`.
+ *  Heute hat diese Tür NULL Aufrufer — darum war es eine Auflage und kein ROT ;
+ *  mit dem ersten Schirm entsteht zugleich die Foto-Pflicht (#43 6539219580).
+ *  Dieselbe Überstimmung trägt die Tür aus FEHLER 71
+ *  (`abwesenheit/repository.js:236` auf `fix/rueckweg-abwesenheit`, A1 selbst) —
+ *  fremder Zweig, hier wird dort nichts gebaut. */
 export const SAMMEL_RUECKNAHME_SCHALTER = "lohn:sammelruecknahme";
 async function sammelRuecknahmeAn(schalter) {
   if (typeof schalter === "boolean") return schalter;
