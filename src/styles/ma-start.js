@@ -1,0 +1,179 @@
+// ============================================================
+//  r363.6 · 31.10.2026 — K1-MA-PREMIUM : DER START DES MITARBEITERS.
+//
+//  Auftrag des Inhabers, 31.10. ~10:40Z (K1-Auftrag k1mapremium) : der
+//  Plan, den der Mitarbeiter nach dem Anmelden sieht (Reiter « plan »,
+//  lib/maStartPlan.js), soll « plus premium, plus raffiné, plus beau »
+//  werden und « donner envie ».
+//
+//  Nur Darstellung : keine Daten, keine Rechte, kein Schreibweg, keine
+//  Bestätigungslogik, keine data-anker / ids. Nichts wird ausgeblendet.
+//  Alle Regeln hängen am Wurzelelement der MA-App (.maapp) ; keine
+//  globalen Selektoren. Nur Jetons der Maison (var(--…)) : kein Hex, kein
+//  rgba, kein !important, keine Graisse 700/900 in den Regeln ; die einzige
+//  Ausnahme ist der Nachtblau-Grund der Heldenkarte (--ma-nacht, die Farbe
+//  C.shell2 der Palette, ein Verlauf auf ihm — derselbe Grund, den die
+//  Karte vorher schon trug, wenn der Einsatz weiter als drei Tage weg war).
+//
+//   ① DIE HELDENKARTE (.next-card) : immer Nachtblau mit feinem Goldfaden,
+//     statt rotem bzw. bernsteinfarbenem Block. Die Baustelle groß, Uhrzeit
+//     und Funktion darunter, der Treffpunkt als ruhige Zeile mit einem
+//     echten Knopf (Karte / Route), « HEUTE » mit einem ruhigen Puls.
+//   ② DIE TAGESKARTEN (.mcard) : Fläche, Haarlinie, weicher Schatten, ein
+//     Radius ; der Status als feiner farbiger Strich links (bestätigt =
+//     Gold, geändert = Bernstein, abgelehnt / kritisch = Rot, storniert =
+//     Grau) statt eines 4-px-Rahmens ; die Uhrzeit als Pille.
+//   ③ DER TAGESKOPF (.mday-h) : Datum als weiches Plättchen, heute in Gold.
+//   ④ FREIE TAGE als feine Chips, Wecker / Push als ruhige Kacheln.
+//   ⑤ BEWEGUNG : die Karten blenden beim Start gestaffelt ein, die heutige
+//     Karte leuchtet weich auf (statt des grellen Rings), Druck-Feedback.
+//     Nur transform und opacity ; unter prefers-reduced-motion aus.
+//
+//  Bank : scripts/r363/ma-start-premium-bank.mjs (390 und 1440, hell und
+//  dunkel, reduced-motion) ; vorher rot, nachher grün.
+// ============================================================
+import { C } from "./tokens.js";
+
+export const MA_START_CSS = `
+/* ---- r363.6 · MA-Start premium (K1-MA-PREMIUM) ---- */
+.maapp{--ma-nacht:${C.shell2};--ma-ein:cubic-bezier(.2,.7,.3,1)}
+
+/* ① die Heldenkarte : der nächste Einsatz */
+.maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){position:relative;overflow:hidden;
+ background:linear-gradient(160deg,color-mix(in oklab,var(--ma-nacht),white 8%) 0%,var(--ma-nacht) 48%,color-mix(in oklab,var(--ma-nacht),black 34%) 100%);
+ color:var(--nacht-elfenbein);border:1px solid color-mix(in srgb,var(--nacht-gold) 30%,transparent);
+ border-radius:var(--r-l);padding:var(--sp-5) var(--sp-5) var(--sp-4);margin-bottom:var(--sp-4);
+ box-shadow:0 1px 2px color-mix(in srgb,var(--ma-nacht) 30%,transparent),0 24px 48px -20px color-mix(in srgb,var(--ma-nacht) 75%,transparent)}
+.maapp .next-card::before{content:"";position:absolute;left:var(--sp-5);right:var(--sp-5);top:0;height:1px;
+ background:var(--nacht-gold);opacity:.7;pointer-events:none}
+.maapp .next-top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);flex-wrap:wrap}
+.maapp .next-kick{display:inline-flex;align-items:center;gap:var(--sp-2);min-width:0;font-size:var(--t-klein);
+ font-weight:var(--fw-stark);letter-spacing:.14em;text-transform:uppercase;color:var(--nacht-gold);line-height:var(--lh-eng)}
+.maapp .next-card.far .next-kick{color:var(--nacht-dunst)}
+.maapp .next-card.today .next-kick::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:var(--r-voll);
+ background:var(--nacht-gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--nacht-gold) 20%,transparent);
+ animation:ma-puls 2.6s ease-in-out infinite}
+.maapp .next-count{font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--nacht-dunst);
+ font-variant-numeric:tabular-nums;padding:2px var(--sp-3);border-radius:var(--r-voll);white-space:nowrap;
+ border:1px solid color-mix(in srgb,var(--nacht-dunst) 30%,transparent)}
+.maapp .next-main{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-top:var(--sp-4)}
+.maapp .next-main b{font-size:var(--fs-4xl);letter-spacing:-.015em;line-height:1.15;color:var(--nacht-elfenbein)}
+.maapp .next-main span{font-size:var(--t-kopf);font-weight:var(--fw-text);color:var(--nacht-creme);opacity:1;
+ font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:var(--lh-eng)}
+.maapp .next-card .next-psa{margin-top:var(--sp-3);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-m);
+ background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent);color:var(--nacht-creme);
+ border:1px solid color-mix(in srgb,var(--nacht-elfenbein) 10%,transparent);font-size:var(--t-klein);line-height:var(--lh-text)}
+.maapp .next-card .next-psa.soft{background:transparent}
+.maapp .next-card .next-psa.tp-zeile{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-3);
+ flex-wrap:wrap;margin-top:var(--sp-4);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);min-height:calc(var(--tap) + var(--sp-4));
+ background:color-mix(in srgb,var(--nacht-elfenbein) 9%,transparent);font-size:var(--t-text);
+ font-weight:var(--fw-text);color:var(--nacht-elfenbein)}
+.maapp .next-card .tp-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);
+ padding:0 var(--sp-4);margin-left:auto;border-radius:var(--r-voll);background:var(--nacht-gold);color:var(--auf-akzent);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);text-decoration:none;white-space:nowrap;
+ box-shadow:0 8px 18px -10px color-mix(in srgb,var(--nacht-gold) 85%,black)}
+
+/* ④ Wecker und Push : zwei ruhige Kacheln */
+.maapp .wecker-row{gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.maapp :is(.btn-ics,.btn-notif){min-height:var(--tap);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-m);
+ background:var(--flaeche);border:1px solid var(--linie-weich);color:var(--tinte);box-shadow:var(--sh-1);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.maapp .btn-ics{border-color:color-mix(in srgb,var(--akzent) 45%,var(--linie-weich))}
+.maapp :is(.btn-ics,.btn-notif) small{color:var(--tx-muted);opacity:1;font-weight:var(--fw-text);margin-top:var(--sp-1)}
+.maapp .btn-notif.on{border-color:color-mix(in srgb,var(--st-ok) 50%,var(--linie-weich));color:var(--st-ok)}
+.maapp .autochip{display:flex;align-items:center;gap:var(--sp-2);width:fit-content;max-width:100%;
+ padding:var(--sp-2) var(--sp-4);border-radius:var(--r-voll);background:var(--flaeche);
+ border:1px solid var(--linie-weich);color:var(--tx-body);font-size:var(--t-klein);margin-bottom:var(--sp-3)}
+
+/* ④ freie Tage : feine Chips, kein Kasten */
+.maapp .frei-strip{background:none;border:0;padding:0;margin:0 0 var(--sp-4);gap:var(--sp-2);box-shadow:none}
+.maapp .frei-strip .fs-l{font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tx-muted);margin-right:var(--sp-1)}
+.maapp .frei-strip .fs-day{display:inline-flex;align-items:center;min-height:28px;padding:0 var(--sp-3);
+ border-radius:var(--r-voll);background:var(--st-ok-fl);color:var(--st-ok);
+ border:1px solid color-mix(in srgb,var(--st-ok) 20%,transparent);font-size:var(--t-klein);
+ font-weight:var(--fw-text);font-variant-numeric:tabular-nums}
+
+/* ③ der Tageskopf */
+.maapp .mday{margin-bottom:var(--sp-5)}
+.maapp .mday-h{gap:var(--sp-3);padding:0 2px var(--sp-3)}
+.maapp .mday-date{width:44px;height:44px;gap:1px;border:0;border-radius:var(--r-m);background:var(--flaeche);
+ box-shadow:var(--sh-1),inset 0 0 0 1px var(--linie-weich)}
+.maapp .mday-date b{font-size:var(--t-kopf);color:var(--tinte);letter-spacing:-.01em}
+.maapp .mday-date em{font-size:var(--t-mikro);font-weight:var(--fw-text);color:var(--tx-muted);letter-spacing:.06em}
+.maapp .mday-name{display:inline-flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);
+ font-weight:var(--fw-text);letter-spacing:.14em;text-transform:uppercase;color:var(--tx-muted)}
+.maapp .mday.today .mday-date{background:var(--akzent);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--akzent) 80%,transparent)}
+.maapp .mday.today .mday-date b,.maapp .mday.today .mday-date em{color:var(--auf-akzent)}
+.maapp .mday.today .mday-name{color:var(--akzent-tx);font-weight:var(--fw-stark)}
+.maapp .today-dot{display:inline-flex;align-items:center;gap:6px;margin-left:0;padding:2px var(--sp-3) 2px var(--sp-2);
+ border-radius:var(--r-voll);background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--t-klein);
+ letter-spacing:.1em;font-style:normal}
+.maapp .today-dot::before{content:"";width:6px;height:6px;border-radius:var(--r-voll);background:var(--akzent);
+ animation:ma-puls 2.6s ease-in-out infinite}
+
+/* ② die Tageskarten */
+.maapp .mcard{--ma-akz:var(--akzent);position:relative;background:var(--flaeche);border:1px solid var(--linie-weich);
+ border-radius:var(--r-l);padding:var(--sp-4) var(--sp-4) var(--sp-3) calc(var(--sp-4) + 4px);margin-bottom:var(--sp-3);
+ box-shadow:var(--sh-2)}
+.maapp .mcard::before{content:"";position:absolute;left:0;top:var(--sp-4);bottom:var(--sp-4);width:3px;
+ border-radius:0 var(--r-voll) var(--r-voll) 0;background:var(--ma-akz);pointer-events:none}
+.maapp .mcard.bst-geaendert{--ma-akz:var(--st-warn)}
+.maapp .mcard.bst-abgelehnt,.maapp .mcard:has(>.ma-warn){--ma-akz:var(--st-gefahr)}
+.maapp .mcard.storno{--ma-akz:var(--st-neutral)}
+.maapp .mday.today .mcard{border-color:color-mix(in srgb,var(--akzent) 40%,var(--linie-weich));box-shadow:var(--sh-3)}
+.maapp .mc-t{align-items:baseline;gap:var(--sp-1) var(--sp-3);margin-bottom:var(--sp-2)}
+.maapp .mc-t b{font-size:var(--fs-xl);letter-spacing:-.01em;color:var(--tinte)}
+.maapp .mc-time{font-size:var(--t-klein);color:var(--akzent-tx);background:var(--akzent-weich);
+ padding:2px var(--sp-3);border-radius:var(--r-voll);letter-spacing:.02em}
+.maapp .mcard.bst-geaendert .mc-time{color:var(--st-warn);background:var(--st-warn-fl)}
+.maapp .mc-r{gap:var(--sp-2);margin-bottom:var(--sp-1)}
+.maapp .mcard .mc-line{margin-top:var(--sp-1);line-height:var(--lh-text);color:var(--tx-body)}
+.maapp .mcard .mc-r+.mc-line{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.maapp .mcard .tp-zeile .tp-link{display:flex;align-items:center;width:fit-content;gap:6px;min-height:var(--tap);
+ margin:var(--sp-2) 0 0;padding:0 var(--sp-4);border-radius:var(--r-voll);border:1px solid var(--linie);
+ background:var(--flaeche);color:var(--akzent-tx);font-weight:var(--fw-stark);text-decoration:none;box-shadow:var(--sh-1)}
+.maapp .mcard .ma-warn{border-radius:var(--r-s);border-left:2px solid var(--st-gefahr);background:var(--st-gefahr-fl);
+ color:var(--st-gefahr);padding:var(--sp-2) var(--sp-3)}
+.maapp .mc-actions{gap:var(--sp-2);margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.maapp .mc-actions>.linkbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);
+ padding:0 var(--sp-4);border-radius:var(--r-voll);border:1px solid var(--linie);background:var(--flaeche);
+ color:var(--akzent-tx);text-decoration:none;box-shadow:var(--sh-1)}
+.maapp .mcard .anw{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);
+ padding:0 var(--sp-4);border-radius:var(--r-voll);border:1px solid var(--linie);background:var(--flaeche);
+ color:var(--tx-body);font-weight:var(--fw-text)}
+.maapp .mcard .anw.on{background:var(--akzent-weich);border-color:color-mix(in srgb,var(--akzent) 60%,transparent);
+ color:var(--akzent-tx);font-weight:var(--fw-stark)}
+
+/* ⑤ Bewegung : gestaffeltes Einblenden, weiches Aufleuchten, ruhiger Puls, Druck */
+@keyframes ma-auf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ma-puls{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+@keyframes ma-leuchten{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@keyframes ma-heben{0%,100%{transform:none}25%{transform:scale(1.012)}}
+.maapp .next-card,.maapp .wecker-row,.maapp .mdays>.mday{animation:ma-auf 420ms var(--ma-ein) backwards}
+.maapp .wecker-row{animation-delay:60ms}
+.maapp .mdays>.mday:nth-child(1){animation-delay:100ms}
+.maapp .mdays>.mday:nth-child(2){animation-delay:150ms}
+.maapp .mdays>.mday:nth-child(3){animation-delay:200ms}
+.maapp .mdays>.mday:nth-child(4){animation-delay:250ms}
+.maapp .mdays>.mday:nth-child(n+5){animation-delay:300ms}
+.maapp .mcard::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;
+ box-shadow:0 0 0 2px color-mix(in srgb,var(--akzent) 70%,transparent),0 16px 36px -14px color-mix(in srgb,var(--akzent) 65%,transparent)}
+.maapp .mcard.mcard-flash{animation:ma-heben 1.6s var(--ma-ein)}
+.maapp .mcard.mcard-flash::after{animation:ma-leuchten 1.6s var(--ma-ein)}
+.maapp .tp-link{transition:transform var(--tr-fix)}
+.maapp .tp-link:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){
+ .maapp .next-card,.maapp .wecker-row,.maapp .mdays>.mday,.maapp .mcard.mcard-flash{animation:none}
+ .maapp .today-dot::before,.maapp .next-card.today .next-kick::before{animation:none}
+ .maapp .mcard.mcard-flash::after{animation:none;opacity:1}
+ .maapp .tp-link:active{transform:none}
+}
+
+/* Telefon : die Heldenkarte etwas enger, nichts bricht aus */
+@media (max-width:430px){
+ .maapp .next-card,.maapp .next-card:is(.today,.d1,.d3){padding:var(--sp-4) var(--sp-4) var(--sp-4)}
+ .maapp .next-card::before{left:var(--sp-4);right:var(--sp-4)}
+ .maapp .next-main b{font-size:var(--fs-3xl)}
+}
+/* ---- fin r363.6 · MA-Start premium ---- */
+`;

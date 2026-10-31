@@ -16,7 +16,7 @@
 // ============================================================
 import { C } from "./tokens.js";
 
-export const QUALITAET_CSS = `
+import { MA_START_CSS } from "./ma-start.js"; export const QUALITAET_CSS = MA_START_CSS + `
 /* Q1 · DIE KLEBENDE ERSTE SPALTE TRÄGT DEN GRUND IHRER UMGEBUNG.
    .table-scroll .tbl td.b:first-child bekam fest #fff : auf dem Seitengrund
    (Unterkunft › Woche, Baustellen-Adressen, Bedarf aus dem Plan) stand eine
