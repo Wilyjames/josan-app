@@ -95,6 +95,27 @@ describe("18-H3 · die Glocke „Urlaubskonto prüfen“ hat für jede Rolle ein
       //  Ein Ziel, das die Rolle hat, ist auch ein Schirm, den sie hat.
       if (n.ziel) expect(ansichtenVon(rolle), `« ${rolle} » hat ${n.ziel.view} im Menü`).toContain(n.ziel.view);
     }
+    //  UND DAS ZIEL WIRD WIRKLICH JE ROLLE GERECHNET, nicht notiert.
+    //  Gemessene Lücke (31.10.2026, Mutation M5 dieser Nachlese): schreibt man
+    //  in die Glocke ein festes `ziel: { view: "urlaubverw" }`, bleiben alle
+    //  Zusicherungen oben GRÜN — denn beide Empfänger (`KRANK_IM_URLAUB_
+    //  EMPFAENGER`) erreichen diesen Schirm heute zufällig beide. Auf den
+    //  Daten dieser Glocke ist „je Rolle gerechnet“ von „fest auf den Wert,
+    //  den beide teilen“ nicht zu unterscheiden. Also wird es dort geprüft,
+    //  wo es steht: die Glocke muss ihr Ziel aus `ansichtenVon(rolle)`
+    //  holen. Der Tag, an dem ein Empfänger den Schirm verliert oder ein
+    //  dritter ohne ihn dazukommt, wäre sonst ein toter Klick, den keine Bank
+    //  gesehen hätte.
+    //  Nur DIESE Glocke: die Freigabe-Glocke (:92) trägt mit Recht ein festes
+    //  Ziel, sie schreibt genau eine Rolle an.
+    const quelle = readFileSync("src/modules/abwesenheit/wirkung.js", "utf8");
+    const i0 = quelle.indexOf("for (const rolle of KRANK_IM_URLAUB_EMPFAENGER)");
+    expect(i0, "die Schleife der Glocke steht in wirkung.js").toBeGreaterThan(-1);
+    const glocke = quelle.slice(i0, quelle.indexOf("\n  sage(", i0) + 1 || undefined);
+    expect(glocke, "die Glocke rechnet ihr Ziel je Rolle")
+      .toMatch(/ziel: urlaubKontoZiel\(ansichtenVon\(rolle\)\)/);
+    expect(glocke, "und notiert keinen Schirm fest")
+      .not.toMatch(/ziel: \{ view: "/);
   });
 
   //  Und die Regel gilt für ALLE Profile, nicht nur für die angeschriebenen:
