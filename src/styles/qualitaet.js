@@ -137,7 +137,7 @@ export const QUALITAET_CSS = `
 /* Q11 · KPI-KACHELN (O2).
    LN : vier Kacheln « Zahl und Wort » standen am Telefon untereinander (die
    Regel ≤ 420 px setzt jede .kpis auf eine Spalte, ausgenommen der
-   Datencenter, clause 311). Dieselbe Ausnahme für die LN-Übersicht, ohne
+   Datencenter). Dieselbe Ausnahme für die LN-Übersicht, ohne
    die gemeinsame Regel zu ändern : als Flex-Reihe zu zweit.
    Prüfassistent : die Kachel « Stunden » trägt Hinweise (⏳, ✋) und streckte
    ihre Nachbarinnen (641,53 € mit 79–153 px leerer Fläche). Sie steht jetzt
