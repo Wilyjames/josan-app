@@ -95,3 +95,52 @@ export function azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist = {}
     return jeMonat.get(monat);
   };
 }
+
+/*  31.10.2026 · B-13 Folge (r363.6) — DIESELBE ZAHL FÜR LOHN › BÜRO UND DIE
+ *  STATISTIK. Beide lesen `azkAuszahlungBauer` (wie Lohn-Monat und DATEV),
+ *  mit denselben Kategorien je Monat wie `kategorienJeMaBauer`
+ *  (LohnBereich.jsx — dort in docs zitiert, daher hier gespiegelt ; der Bank
+ *  `b13-folge` prüft, dass beide dieselbe Karte geben). */
+export function azkKategorienJeMaBauer({ antraege = null, schulungen = [], sd, einsaetze = [] } = {}) {
+  const jeMonat = new Map();
+  return (monat) => {
+    if (jeMonat.has(monat)) return jeMonat.get(monat);
+    const map = new Map();
+    const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
+    for (const ma of baustellenPersonal((sd && sd.mitarbeiter) || [])) {
+      const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], feiertage, einsaetze, sd });
+      if (kats.length) map.set(namensSchluessel(ma.name), kats);
+    }
+    jeMonat.set(monat, map);
+    return map;
+  };
+}
+
+/** Das AZK-Geld (Abbau bezahlt) über mehrere Monate — die Summe der Zeilen,
+ *  die Lohn-Monat setzt (`A.azkAuszahlung = geldLinie(abbauEuro)`, logic.js)
+ *  und DATEV als Lohnart 1007 schreibt. `fuer` = `azkAuszahlungBauer(...)`.
+ *  Rend `{ betrag, abbauStunden, jeMonat }` (Euro, Stunden). */
+export function azkAuszahlungSumme(fuer, monate = []) {
+  let ct = 0, st = 0; const jeMonat = {};
+  for (const m of monate || []) {
+    const karte = typeof fuer === "function" ? fuer(m) : null;
+    if (!(karte instanceof Map)) continue;
+    let mct = 0;
+    for (const a of karte.values()) { if (!a || !(+a.betrag > 0)) continue; mct += Math.round((+a.abbauEuro || 0) * 100); st += +a.abbauStunden || 0; }
+    if (mct) jeMonat[m] = mct / 100;
+    ct += mct;
+  }
+  return { betrag: ct / 100, abbauStunden: R2(st), jeMonat };
+}
+
+/** Die Statistik (firmenkosten.js, Seau „azk“) : das AZK-Geld der Monate,
+ *  mit denselben Eingaben wie Lohn-Monat (Kategorien je Monat, Kette aus
+ *  `state:nachweis` + Korrekturzeilen + AZK-Einstellungen). Ohne „Abbau
+ *  bezahlen“ : 0, keine Rechnung. */
+export function azkAuszahlungStatistik({ sd, einsaetze = [], antraege = [], schulungen = [], ist = {}, befund = null,
+  merk = {}, azkKorrekturen = [], azkEinstellungen = [], monate = [] } = {}) {
+  if (!azkAuszahlungEinstellungen(sd).abbauBezahlt || !(monate || []).length) return { betrag: 0, abbauStunden: 0, jeMonat: {} };
+  const kategorienJeMaFuer = azkKategorienJeMaBauer({ antraege, schulungen, sd, einsaetze });
+  const fuer = azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund, azkEinstellungen, azkKorrekturen, merk });
+  return azkAuszahlungSumme(fuer, monate);
+}

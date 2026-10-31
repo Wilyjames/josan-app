@@ -25,14 +25,19 @@
 // ============================================================
 import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
-import { bueroLohnMonat } from "../lohn/buero.js";
+import { bueroLohnMonat } from "../lohn/buero.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js"; import { namensSchluessel } from "../../lib/format.js";
 import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell } from "./logic.js";
 import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
 import { buildGeld } from "../../lib/geld.js"; import { mitLohnkosten } from "./lohnkosten.js"; import { unterkunftBelegungenAufloesen } from "./sammler.js";
 
 export const FIRMEN_SEAUE = ["mindest", "kategorien", "buero", "gemeinkosten", "offen"];
-const LOHN_SEAUE = new Set(["mindest", "kategorien", "buero"]);
+// 31.10.2026 · B-13 Folge (r363.6) : das AZK-Geld (Abbau bezahlt, Lohnart 1007) — ein Lohn-Seau ohne
+// Baustelle, nur wenn der Lohn-Manager den Abbau bezahlen lässt (Standard AUS) ; dieselbe Rechnung wie
+// Lohn-Monat und DATEV (`azkAuszahlungStatistik` → `azkAuszahlungBauer`). Eigene Konstante : die fünf
+// Seaux oben bleiben, wie sie sind.
+export const AZK_SEAU = "azk";
+const LOHN_SEAUE = new Set(["mindest", "kategorien", "buero", AZK_SEAU]);
 
 const p2 = (x) => String(x).padStart(2, "0");
 const isoTag = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
@@ -58,7 +63,7 @@ export function ohneBaustelleVon(res) {
 
 /** Les seaux de la période, en euros. `geld` absent : pas de plancher. */
 export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [], schulungen = [], buero = [],
-  bueroKonfig = {}, periode, anker, gemeinkosten = 0, offen = 0 } = {}) {
+  bueroKonfig = {}, periode, anker, gemeinkosten = 0, offen = 0, ist = {}, befund = null, azk = null } = {}) {
   const tage = new Set(tageDerPeriode(periode, anker));
   const drin = (iso) => tage.has(String(iso || "").slice(0, 10));
   const monate = [...new Set([...tage].map((t) => t.slice(0, 7)))];
@@ -109,14 +114,20 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     for (const v of Object.values(je)) bueroEur += geldLinie(v.betrag);
   }
 
+  // B-13 Folge : das AZK-Geld ist ein MONATS-Geld (wie der Büro-Fixlohn) — nur ganze, begonnene Monate.
+  // `azk` = { merk, azkKorrekturen, azkEinstellungen } (firmenQuellen) ; ohne : 0.
+  const azkMonate = azk && ganzeMonate ? monate.filter((m) => m <= jetzt) : [];
+  const azkEur = azkMonate.length ? azkAuszahlungStatistik({ sd, einsaetze, antraege, schulungen, ist, befund,
+    merk: azk.merk || {}, azkKorrekturen: azk.azkKorrekturen || [], azkEinstellungen: azk.azkEinstellungen || [], monate: azkMonate }).betrag : 0;
+
   return { mindest: geldLinie(mindest), kategorien: geldLinie(kategorien), buero: geldLinie(bueroEur),
-    gemeinkosten: geldLinie(+gemeinkosten || 0), offen: geldLinie(+offen || 0) };
+    gemeinkosten: geldLinie(+gemeinkosten || 0), offen: geldLinie(+offen || 0), ...(azkEur ? { [AZK_SEAU]: geldLinie(azkEur) } : {}) };
 }
 
 /** Ajoute les seaux au TOTAL de l'entreprise ; aucune ligne de chantier ne bouge. */
 export function mitFirmenKosten(res, seaue = {}) {
   if (!res || !res.summe) return res;
-  const neu = FIRMEN_SEAUE.filter((art) => ct(seaue[art]) !== 0)
+  const neu = [...FIRMEN_SEAUE, AZK_SEAU].filter((art) => ct(seaue[art]) !== 0)
     .map((art) => ({ schluessel: "#ohneBaustelle:" + art, art, betrag: geldLinie(+seaue[art]) }));
   if (!neu.length) return res;
   const s = res.summe;
@@ -171,25 +182,27 @@ export function lohnDatenFehlenIn(geld, res) {
 /** Les seaux de l'entreprise posés sur un résultat. `quellen` absent (pas
  *  encore lu) ou taux absents : aucun seau de paie calculé ici, et
  *  `lohnSeaue` reste null — le dépôt n'emporte jamais un seau incomplet. */
-export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false, periode, anker }) {
+export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false, periode, anker, ist = {}, befund = null }) {
   if (!res) return { res, lohnSeaue: null };
   const ankerIso = anker instanceof Date ? isoTag(anker) : String(anker || "").slice(0, 10);
   const mitLohn = !!quellen && !lohnDatenFehlen;
   const lohn = mitLohn
     ? firmenSeaue({ geld, sd: sd || {}, einsaetze: (geld && geld.all) || [], antraege: quellen.antraege || [],
-      schulungen: quellen.schulungen || [], buero: quellen.buero || [], bueroKonfig: quellen.bueroKonfig || {}, periode, anker: ankerIso })
+      schulungen: quellen.schulungen || [], buero: quellen.buero || [], bueroKonfig: quellen.bueroKonfig || {}, periode, anker: ankerIso,
+      ist: ist || {}, befund, azk: quellen.azk || null })
     : { mindest: 0, kategorien: 0, buero: 0 };
-  const lohnSeaue = mitLohn ? { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero } : null;
-  return { res: mitFirmenKosten(res, { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero, ...ohneBaustelleVon(res) }), lohnSeaue };
+  const azkTeil = lohn[AZK_SEAU] ? { [AZK_SEAU]: lohn[AZK_SEAU] } : {};   // B-13 Folge : nur wenn es AZK-Geld gibt (sonst bleibt das Agregat wie bisher)
+  const lohnSeaue = mitLohn ? { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero, ...azkTeil } : null;
+  return { res: mitFirmenKosten(res, { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero, ...azkTeil, ...ohneBaustelleVon(res) }), lohnSeaue };
 }
 
 /** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */
-export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null }) {
+export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null }) {
   const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung });   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
   // 27.10.2026 (liste des modules n°6) : le calcul d'une période vit dans
   // `ergebnisAusGeld` (fin de fichier) — `firmenErgebnisse` le rejoue sur
   // plusieurs périodes sans refaire `buildGeld`. Une règle, plusieurs lecteurs.
-  return ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode, anker, sortBy });
+  return ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode, anker, sortBy, ist, befund });
 }
 
 /** Les postes du Cockpit, lus sur le résultat de l'année : leur somme fait
@@ -236,10 +249,10 @@ export function mitLohnAgregat(roh, agregate) {
 
 /** Le résultat d'UNE période sur un `geld` déjà construit — le cœur de
  *  `firmenErgebnis`, mot pour mot. */
-export function ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate = null, periode = "jahr", anker = new Date(), sortBy = "gewinn" }) {
+export function ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate = null, periode = "jahr", anker = new Date(), sortBy = "gewinn", ist = {}, befund = null }) {
   const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
   const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh); const lk = mitLohnAgregat({ geld, res: roh, lohnDatenFehlen }, lohnAgregate);   // 27.10.2026 · Smoke R3 : sans taux, l'agrégat déposé — la règle de la Statistik
-  const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker });
+  const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker, ist, befund });
   return { geld, res, lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat };
 }
 
@@ -253,8 +266,8 @@ export function ohneLohnKeinGewinn(ergebnisse) {
 }
 
 /** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
-export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null }) {
+export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null }) {
   const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung });   // QCM A1 (K1-ERLOES)
-  return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy }));
+  return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund }));
 }
 

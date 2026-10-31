@@ -1692,11 +1692,11 @@ export function csvFeld(v) {
   return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-const CSV_LOHN_SEAUE = new Set(["mindest", "kategorien", "buero"]);
+const CSV_LOHN_SEAUE = new Set(["mindest", "kategorien", "buero", "azk"]);   // B-13 Folge r363.6 : + AZK-Abbau bezahlt
 const CSV_SEAU_WORT = {
   kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)", mindest: "Mindestlohn-Aufstockung (ohne Baustelle)",
   buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)",
-  offen: "Nicht zugeordnet / ohne aktive Baustelle",
+  offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Abbau bezahlt (Grundlohn, ohne Baustelle)",
 };
 /** R3.3 — les seaux « ohne Baustelle » comme LIGNES d'export, aux colonnes de
  *  la Rentabilität : la Summe les contient, les lignes doivent les porter

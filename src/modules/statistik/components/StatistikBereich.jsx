@@ -256,11 +256,11 @@ function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
 // ============================================================
 const SEAU_WORT = {
   kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)",
-  mindest: "Mindestlohn-Aufstockung (ohne Baustelle)", buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)", offen: "Nicht zugeordnet / ohne aktive Baustelle",   // 26.10.2026 : firmenkosten.js
+  mindest: "Mindestlohn-Aufstockung (ohne Baustelle)", buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)", offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Abbau bezahlt (Grundlohn, ohne Baustelle)",   // 26.10.2026 : firmenkosten.js · B-13 Folge r363.6 : `azk` (Lohnart 1007, dieselbe Zahl wie Lohn-Monat/DATEV)
 };
 
 // Assemble toutes les données de rentabilité (buildGeld + Kosten + carburant).
-function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy }) {
+function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, periode, anker, sortBy, befund = null }) {
   const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const roh = useMemo(() => {   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
     const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, schichtRechnung: schichtRechnungKarte(ezQ.data) });
     // 26.10.2026 — LES BESONDERE FAHRTEN NE SE COMPTENT PLUS DEUX FOIS. `kostenAusKraftstoff` (sammler.js) range déjà toute
@@ -349,7 +349,7 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
     // if (!ag) return { ...roh, ausAgregat: false, fehlend: (roh.res && roh.res.zeilen ? roh.res.zeilen.length : 0), agregatTs: null };
     // const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, ag);
     // return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: ag._ts || null };
-  }, [roh, lkQ.data]); const fertig = useFirmenKosten(fertigOhne, roh, fkQ, data, periode, anker);   // 26.10.2026 : TOUS les Kosten au total de l'entreprise (firmenkosten.js)
+  }, [roh, lkQ.data]); const fertig = useFirmenKosten(fertigOhne, roh, fkQ, data, periode, anker, ist, befund);   // 26.10.2026 : TOUS les Kosten au total de l'entreprise (firmenkosten.js)
 
   //  LE DEPOT. Il n'a lieu que chez qui CALCULE vraiment (taux en main), et
   //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
@@ -2043,7 +2043,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // 04.09.2026, ronde ABC — la matrice RÉGLÉE des droits d'écriture
   // (`state:stammdaten.schreibrechte`). Absente, `darfSchreiben` retombe sur la
   // liste par défaut du domaine : le comportement d'hier, mot pour mot.
-  schreibRechte = null }) {
+  schreibRechte = null, befund = null }) {   // B-13 Folge r363.6 : `befund` (Durchführung) wie Lohn-Monat — nur für das AZK-Geld
   const st = useStatistik();
   const ks = useLeitstand();
   // S76, bord (3) : l'ecran s'ouvre sur la periode que cet onglet a choisie
@@ -2055,7 +2055,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
 
   const rentab = useRentabilitaet({
     data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
-    periode, anker, sortBy,
+    periode, anker, sortBy, befund,
   });
   const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st };
 
@@ -2134,11 +2134,11 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
 //  `lohnSeaue` (null tant que les sources ne sont pas lues, ou sans les taux)
 //  est ce que le dépôt transporte au Statistiker.
 // ============================================================
-function useFirmenKosten(basis, roh, fkQ, data, periode, anker) {
+function useFirmenKosten(basis, roh, fkQ, data, periode, anker, ist = {}, befund = null) {   // B-13 Folge r363.6 : `ist`/`befund` wie Lohn-Monat — für das AZK-Geld (Seau „azk“)
   return useMemo(() => {
     if (!basis || !basis.res) return { ...basis, lohnSeaue: null };
     const { res, lohnSeaue } = mitFirmenSeaue(basis.res, { geld: roh.geld, sd: (data && data.stammdaten) || {},
-      quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker });
+      quellen: fkQ.data, lohnDatenFehlen: roh.lohnDatenFehlen, periode, anker, ist, befund });
     return { ...basis, res, lohnSeaue };
-  }, [basis, roh.lohnDatenFehlen, roh.geld, fkQ.data, data, periode, anker]);
+  }, [basis, roh.lohnDatenFehlen, roh.geld, fkQ.data, data, periode, anker, ist, befund]);
 }

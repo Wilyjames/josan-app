@@ -303,7 +303,8 @@ describe("B-13 ⑥ das Lohn-Panel (Konditionen › Absenzen & Lohn)", () => {
     expect(src.indexOf("AUTOMATISCHER LOHN — REGELN")).toBeGreaterThan(block);
   });
   it("DATEV erst, wenn die AZK-Kette geladen ist (R6 A5)", () => {
-    expect(src).toMatch(/const datev = async \(\) => \{ if \(azkAbbauBezahlt && \(azkKetteQ\.isLoading \|\| azkEinstQ\.isLoading\)\) \{ toast && toast\(tt\("AZK-Kette wird geladen/);
+    // Folge r363.6 : die Regel lebt in `azkDatevSperre` (lädt ODER Ladefehler) — Bank b13-folge-azk ②
+    expect(src).toMatch(/const datev = async \(\) => \{ if \(azkSperre\) \{ toast && toast\(tt\(azkSperre\.text\)/);
   });
   it("ein Schalter schreibt Stammdaten und Verlauf ; der Standard wird nicht gespeichert", () => {
     const geschrieben = []; const spur = [];

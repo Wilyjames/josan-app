@@ -5912,7 +5912,7 @@ function Dispo(props){
         {["statzuord","rentab","statkosten","defizit"].includes(view)&&
           <StatistikBereich view={view} data={data} fin={props.fin} setFin={props.setFin} fuelwk={props.fuelwk}
             rechnreg={props.rechnreg} ist={props.ist} toast={props.toast} goto={go} drole={drole}
-            schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>}
+            schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} befund={props.befund}/>}
         {/* ============================================================
             30.09.2026 · E3 (update 11, clause 219) — LE LN-DOSSIER ENTRE DANS
             L'ÉCRAN, ET L'ENTRÉE DU MENU NE BOUGE PAS (n°60). Le concept dit
