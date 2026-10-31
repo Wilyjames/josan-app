@@ -14,7 +14,7 @@ import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de l
 import { rechteTabelle, rechteAbonnieren } from "../../lib/rechteSpeicher.js";
 import { rechteSetzen, rollenMitRecht, katalogZusammen } from "../../lib/rechte.js";
 import { FESTE_ANSICHTEN } from "../../lib/rechteModule.js";
-import { ohneServerpruefung } from "../../lib/rechteKatalog.js";
+import { ohneServerpruefung, c15ScharfeTuerenLesen } from "../../lib/rechteKatalog.js";
 
 // Les 16 rôles du serveur (enum `rolle`) : master = administrator, + mitarbeiter.
 // eslint-disable-next-line react-refresh/only-export-components -- la liste des 16 rôles, lue par le banc w4-rechte-matrix-16-rollen
@@ -22,7 +22,10 @@ export const ROLLEN = ["master", ...DROLE_ORDER, "mitarbeiter"];
 const ART_LABEL = { sonder: "Sonderrechte", schreiben: "Schreiben", lesen: "Lesen", ansicht: "Menüs" };
 const rolleLabel = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : DROLE_LABEL[r] || r);
 
-export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s, darf = true, rolleStart = "teamleiter" }) {
+// C15 · E19/E21 (K1-BAU-E21K, 31.10.2026) : c15Scharf = die scharfen C15-Türen. Fehlt es, liest der
+// Editor jede Tür mit Sonderrechten über c15_tuer_zu (EXECUTE für authenticated) ; nicht lesbar = AUS,
+// das Zeichen „Ohne Serverprüfung" bleibt wie heute.
+export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s, darf = true, rolleStart = "teamleiter", c15Scharf }) {
   const [rolle, setRolle] = useState(rolleStart);
   const [art, setArt] = useState("alle");
   const [suche, setSuche] = useState("");
@@ -30,6 +33,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
   const [serverKatalog, setServerKatalog] = useState([]);
   const [, setStand] = useState(0);
   const [laeuft, setLaeuft] = useState("");
+  const [scharfGelesen, setScharfGelesen] = useState([]);
 
   useEffect(() => rechteAbonnieren(() => setStand((n) => n + 1)), []);
   useEffect(() => {
@@ -38,6 +42,14 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
       .then(({ data }) => { if (Array.isArray(data)) setServerKatalog(data); })
       .catch(() => {});
   }, [supabase]);
+
+  useEffect(() => {
+    if (c15Scharf || !supabase) return undefined;
+    let weg = false;
+    c15ScharfeTuerenLesen(supabase).then((l) => { if (!weg) setScharfGelesen(l); }, () => {});
+    return () => { weg = true; };
+  }, [supabase, c15Scharf]);
+  const scharf = c15Scharf || scharfGelesen;
 
   const katalog = useMemo(() => katalogZusammen(serverKatalog), [serverKatalog]);
   const live = !!rechteTabelle();
@@ -107,7 +119,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
                   <div style={{ minWidth: 0 }}>
                     <div><b>{tt(e.label)}</b> <code className="muted" style={{ fontSize: "0.8em" }}>{e.recht}</code></div>
                     <div className="muted" style={{ fontSize: "0.9em" }}>{tt(e.erklaerung)}</div>
-                    {ohneServerpruefung(e) && <div className="muted" data-c15="ohne-server" style={{ fontSize: "0.8em" }}>
+                    {ohneServerpruefung(e, scharf) && <div className="muted" data-c15="ohne-server" style={{ fontSize: "0.8em" }}>
                       {"⚠ " + tt("Ohne Serverprüfung: ein Entzug blendet nur die Oberfläche aus.")}</div>}
                     <div className="muted" style={{ fontSize: "0.8em", overflowWrap: "anywhere" }}>
                       {andere.length ? tt("Auch:") + " " + andere.map((r) => tt(rolleLabel(r))).join(", ") : tt("Keine andere Rolle")}
