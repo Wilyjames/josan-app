@@ -5188,17 +5188,17 @@
    }
   },
   {
-   "id": "2026-12-04|lohn|buero-pruefen|M09#v3",
+   "id": "2026-12-04|gf|buero-pruefen|M09#v3",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T12:40",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-04/lohn/0",
    "prosa": "Bürotag M09 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M09 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M09 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",

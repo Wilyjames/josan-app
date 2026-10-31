@@ -10258,11 +10258,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M02#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M02#v3",
    "uhr": "2026-11-27T14:01",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/0",
    "tor": "bueroRepository.pruefen",
@@ -10309,7 +10309,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M02 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M02 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -10389,11 +10389,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M04#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M04#v3",
    "uhr": "2026-11-27T14:03",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/1",
    "tor": "bueroRepository.pruefen",
@@ -10440,7 +10440,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M04 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M04 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -10575,11 +10575,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M06#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M06#v3",
    "uhr": "2026-11-27T14:05",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/2",
    "tor": "bueroRepository.pruefen",
@@ -10626,7 +10626,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M06 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M06 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -10762,11 +10762,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M07#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M07#v3",
    "uhr": "2026-11-27T14:07",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/3",
    "tor": "bueroRepository.pruefen",
@@ -10813,7 +10813,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M07 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M07 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -10893,11 +10893,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M08#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M08#v3",
    "uhr": "2026-11-27T14:09",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/4",
    "tor": "bueroRepository.pruefen",
@@ -10944,7 +10944,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M08 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M08 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -11085,11 +11085,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M09#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M09#v3",
    "uhr": "2026-11-27T14:11",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/5",
    "tor": "bueroRepository.pruefen",
@@ -11136,7 +11136,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M09 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M09 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -11276,11 +11276,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M11#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M11#v3",
    "uhr": "2026-11-27T14:13",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/6",
    "tor": "bueroRepository.pruefen",
@@ -11327,7 +11327,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M11 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M11 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -11407,11 +11407,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M12#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M12#v3",
    "uhr": "2026-11-27T14:15",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/7",
    "tor": "bueroRepository.pruefen",
@@ -11458,7 +11458,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M12 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M12 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -11538,11 +11538,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M13#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M13#v3",
    "uhr": "2026-11-27T14:17",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/8",
    "tor": "bueroRepository.pruefen",
@@ -11589,7 +11589,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M13 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M13 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -11669,11 +11669,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M14#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M14#v3",
    "uhr": "2026-11-27T14:19",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/9",
    "tor": "bueroRepository.pruefen",
@@ -11720,7 +11720,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M14 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M14 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
@@ -11800,11 +11800,11 @@
     "spielbar": false,
     "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : le bouton « Validieren » de src/modules/lohn/components/BueroTab.jsx (l.649-652, dans le tableau des écritures du mois, onClick appelle bueroRepository.pruefen(e.id, wer)) ne porte ni data-anker ni data-testid — et chaque ligne du tableau rend le MÊME bouton sans distinction stable par maId/datum, donc même une ancre de secours (classe, texte) ne viserait pas la bonne ligne. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
-   "id": "2026-11-27|lohn|buero-pruefen|M15#v3",
+   "id": "2026-11-27|gf|buero-pruefen|M15#v3",
    "uhr": "2026-11-27T14:21",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/lohn/10",
    "tor": "bueroRepository.pruefen",
@@ -11851,7 +11851,7 @@
    ],
    "kette": "T8",
    "glied": 2,
-   "text": "Bürotag M15 08:00-12:00 contrôlé (bloc 15)",
+   "text": "Bürotag M15 08:00-12:00 contrôlé par la GF (QCM B6 : quatre yeux, saisi par la Lohn) (bloc 15)",
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [

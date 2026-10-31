@@ -6818,17 +6818,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M01#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M01#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:40",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/0",
    "prosa": "Bürotag M01 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M01 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M01 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -6998,17 +6998,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M02#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M02#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:44",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/1",
    "prosa": "Bürotag M02 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M02 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M02 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -7178,17 +7178,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M04#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M04#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:48",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/2",
    "prosa": "Bürotag M04 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M04 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M04 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -7358,17 +7358,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M05#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M05#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:52",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/3",
    "prosa": "Bürotag M05 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M05 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M05 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -7538,17 +7538,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M06#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M06#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:56",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/4",
    "prosa": "Bürotag M06 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M06 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M06 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -8714,17 +8714,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M07#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M07#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:00",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/5",
    "prosa": "Bürotag M07 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M07 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M07 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -8948,17 +8948,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M08#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M08#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:04",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/6",
    "prosa": "Bürotag M08 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M08 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M08 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -9128,17 +9128,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M10#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M10#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:08",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/7",
    "prosa": "Bürotag M10 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M10 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M10 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -9308,17 +9308,17 @@
    }
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M11#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M11#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:12",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/8",
    "prosa": "Bürotag M11 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M11 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M11 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -9558,17 +9558,17 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M12#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M12#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:16",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/9",
    "prosa": "Bürotag M12 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M12 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M12 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -9796,17 +9796,17 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M13#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M13#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:20",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/10",
    "prosa": "Bürotag M13 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M13 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M13 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
@@ -10041,17 +10041,17 @@
    ]
   },
   {
-   "id": "2026-12-03|lohn|buero-pruefen|M15#v3",
+   "id": "2026-12-03|gf|buero-pruefen|M15#v3",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:24",
    "akteur": {
-    "profil": "lohn",
-    "konto": "p-rolle-lohn"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-03/lohn/11",
    "prosa": "Bürotag M15 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
-   "text": "Le Lohn contrôle le Bürotag de M15 : les 4 heures font foi",
+   "text": "La GF contrôle le Bürotag de M15 : les 4 heures font foi (QCM B6 : quatre yeux, saisi par la Lohn)",
    "tor": "bueroRepository.pruefen",
    "torOrt": "src/modules/lohn/buero.js:379",
    "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
