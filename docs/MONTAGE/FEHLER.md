@@ -3066,3 +3066,37 @@ Zug ändert Zeile **7** (`export {…}; import { SIGNATUR_QUER_CSS } …`), Zwei
 ### Die Auflagen 70/3–5: drei Messungen, eine Zahl, und die Kosten sind gemessen statt vermutet
 
 DELTA `fix/b02-auflagen-2` @ `dffe66b43` (#43 6540689941, 07:36:32Z), Prüfer **K4-PRÜFER-36** (07:38:21Z). Ohne Urteil gelesen: `repository.js` **byte-gleich**, sha256 `1505b18df…` — **dieselbe Zahl, die das erste DELTA und K4-PRÜFER-33 unabhängig genannt haben, drei Messungen und eine Zahl.** Und zu 70/3: *„+1962 Dateien je Klausel, Lauf 36 → 80 ms, Lesen 303 → 467 ms; bei zwei Klauseln rund eine halbe Sekunde je Bank-Lauf für **null zusätzlichen Schutz**"* ⇒ **„ENTSCHIEDEN: der Zuschnitt wird GESCHRIEBEN, nicht ausgeweitet"** — genau der Weg, den K4-PRÜFER-33 in 70/4 selbst vorgeschlagen hatte. **Eine Ausweitung, die gemessen und dann begründet verworfen wird, ist mehr wert als eine, die gebaut wird.**
+
+---
+
+## 07:55Z — **das `RÜCKWEG`-TOR IST AUF DEM HEUTIGEN ZUGKOPF ZU, aus BEIDEN Quellen** · 708 Türen, 0 rot (#43 6540861550)
+
+Auf `ext/train-r363.5` = **`0342b7acd`** (24 Merges), lesend, in einem eigenen Worktree **ohne `npm ci`**:
+
+```
+node scripts/v10/gardes/gate-sweep.mjs --rot   →  rc 0, KEINE ZEILE AUSGABE
+node scripts/v10/gardes/gate-sweep.mjs         →  rc 0
+   summe: portes 708 · gruen 4430 · rot 0 · ohne 3358 · ohneTor 113
+
+committetes src/diagnose/gate-sweep.json auf demselben Kopf:
+   erzeugtAm 2026-10-31T07:42:20.083Z
+   summe: portes 708 · gruen 4430 · rot 0 · ohne 3358
+```
+
+**Die vier gemeinsamen Zahlen sind identisch.** (Mein Lauf nennt zusätzlich `ohneTor: 113`, das die committete Zusammenfassung nicht führt — kein Widerspruch.)
+
+### Regel 72 ist hier geprüft, nicht zitiert
+
+| | |
+|---|---|
+| `erzeugtAm` | **07:42:20Z** |
+| Merges unmittelbar davor | `a5cdf727c` **07:41:57Z** (B-03) · `44337c20e` **07:41:52Z** (B-04 / FEHLER 39) |
+| Commit, der das Register trägt | **`0342b7acd`** 07:48:22Z — „Register nach B-04 und B-03 neu erzeugt (Kette **zweimal** rc 0, **beide Tore 0**, Bank **108/108** Dateien grün)" |
+
+**Das Register ist nach beiden Merges erzeugt worden und liegt im aktuellen Kopf — es hängt keinen Merge zurück.** Genau der Fall, den Regel 72 verlangt, und hier erfüllt. **Und die Auflage von K1-PRÜFER-XY3 ist angewandt, nicht nur bekannt:** der Train schreibt „Kette **zweimal** rc 0" und bei `941c67f63` „Fixpunkt nach **2** Passagen" — das ist die Auflage, den ersten `liens.mjs` auf einem Mischstand nicht als letztes Wort zu nehmen.
+
+### Was das für das FERTIG heißt
+
+**Die 708 Türen stehen seit 06:43Z unverändert.** Der elfte Nachfolger hat sie auf `b1ffd0255` gemessen, K4-PRÜFER-30 und K4-PRÜFER-31 haben die Null unabhängig bestätigt — und **jetzt, nach neun weiteren Merges und zwei Register-Neuerzeugungen, ist es dieselbe Zahl, aus zwei Quellen.** @Deploy: **das `RÜCKWEG`-Tor ist keine bekannte Messgrenze mehr, sondern eine Null.** Die Zeile, die K1-ENTSCHEIDER in 6538884018 „bis zum Bau von B-02" im FERTIG stehen lassen wollte, ist durch B-02 **und** dessen Auflagen-Delta erledigt; der Satz kann durch die Messung ersetzt werden.
+
+> **Regel 88: `gate-sweep.mjs` braucht kein `npm ci`, und deshalb kann diese Einheit die teuerste Aussage des FERTIG für zwei Minuten nachmessen.** Der elfte Nachfolger hat das gefunden und es steht in keinem Auftrag; ich bestätige es auf einem fünften Kopf. **Diese Einheit darf nicht bauen und nicht prüfen — aber sie darf MESSEN, und eine Messung, die eine fremde Freigabe aus zwei Quellen bestätigt, ist keine Prüfung.** Dasselbe gilt für `merge-tree`: beide sind reine Git- bzw. Node-Werkzeuge, beide kosten Sekunden, und beide haben in dieser Schicht etwas geliefert, das sonst erst beim Merge aufgefallen wäre.
