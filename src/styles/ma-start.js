@@ -158,18 +158,23 @@ export const MA_START_CSS = `
 .maapp .macontent .mcard .bst-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;padding:4px;margin-top:var(--sp-2);
  background:var(--flaeche-tief);border:1px solid var(--linie-weich);border-radius:var(--r-l)}
 .maapp .macontent .mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){flex:1 1 0;min-width:0;min-height:var(--tap);margin:0;
- display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:var(--sp-1) var(--sp-2);border:0;border-radius:var(--r-m);
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:var(--sp-1) 6px;border:1px solid transparent;border-radius:var(--r-m);
  background:transparent;box-shadow:none;font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-eng);
- text-align:center;white-space:normal;letter-spacing:0;order:1}
-.maapp .macontent .mcard .bst-row>.bst-pill{background:var(--flaeche);box-shadow:var(--sh-1)}
+ text-align:center;white-space:normal;letter-spacing:0}
+/* Δ3 : das gewählte Segment trägt eine Haarlinie in seiner Statusfarbe (≥ 3:1 gegen die Reihe) und ist leicht getönt */
+.maapp .macontent .mcard .bst-row>.bst-pill{background:color-mix(in srgb,currentColor 10%,var(--flaeche));border-color:currentColor;box-shadow:var(--sh-1)}
 .maapp .macontent .mcard .bst-row>.bst-ok{background:var(--st-ok);color:var(--flaeche)}
-.maapp .macontent .mcard .bst-row>.bst-later{order:2;color:var(--st-warn)}
-.maapp .macontent .mcard .bst-row>.bst-nein{order:3;color:var(--st-gefahr)}
+.maapp .macontent .mcard .bst-row>.bst-later{flex-grow:1.45;color:var(--st-warn)}
+.maapp .macontent .mcard .bst-row>.bst-nein{color:var(--st-gefahr)}
+/* Δ3 : die Knöpfe folgen dem DOM (Tab = Lesefolge) ; Fokus in Tinte, außerhalb des Segments über dem Reihengrund */
+.maapp .macontent .mcard .bst-row>button:focus-visible{outline:2px solid var(--tinte);outline-offset:2px}
 .maapp .macontent .mcard .bst-row>:is(.bst-later,.bst-nein):hover:not(:disabled){background:var(--flaeche);box-shadow:none}
-.maapp .macontent .mcard .bst-row:has(>.bst-ok)>.bst-pill:not(.orange),.maapp .macontent .mcard .bst-row>.bst-pill.orange{flex:1 1 100%;order:0;
- min-height:0;justify-content:flex-start;padding:2px var(--sp-2);background:none;box-shadow:none}
-.maapp .macontent .mcard .bst-row>.bst-grund{flex:1 1 100%;order:0;padding:2px var(--sp-2)}
-.maapp .macontent .mcard .bst-row>.bst-hint{flex:1 1 100%;order:4;padding:2px var(--sp-2);font-size:var(--t-klein)}
+.maapp .macontent .mcard .bst-row:has(>.bst-ok)>.bst-pill:not(.orange),.maapp .macontent .mcard .bst-row>.bst-pill.orange{flex:1 1 100%;order:-1;
+ min-height:0;justify-content:flex-start;padding:2px var(--sp-2);background:none;border-color:transparent;box-shadow:none}
+.maapp .macontent .mcard .bst-row>.bst-grund{flex:1 1 100%;order:-1;padding:2px var(--sp-2)}
+.maapp .macontent .mcard .bst-row>.bst-hint{flex:1 1 100%;padding:2px var(--sp-2);font-size:var(--t-klein)}
+/* Δ3 : ohne Route, Telefon und Anwesenheit (Tage außer heute) bleibt kein leeres Band */
+.maapp .macontent .mcard .mc-actions:empty{display:none}
 /* unterwegs · vor Ort · feierabend : eine gleichmäßige 3er-Zeile */
 .maapp .macontent .mcard .mc-actions>.anw-btns{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
 .maapp .macontent .mcard .mc-actions>.anw-btns>.anw{min-width:0;padding:2px var(--sp-1);font-size:var(--t-klein);line-height:var(--lh-eng);text-align:center;white-space:normal}
@@ -211,6 +216,10 @@ export const MA_START_CSS = `
  .maapp .next-main b{font-size:var(--fs-3xl)}
  .maapp .next-kick{letter-spacing:.1em}
  .maapp .next-count{padding:1px var(--sp-2)}
+}
+/* Δ3 · « Noch unsicher » einzeilig am Telefon : das Segment ist breiter, die Schrift der Reihe die kleinste erlaubte */
+@media (max-width:430px){
+ .maapp .macontent .mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){font-size:var(--t-mikro);padding:var(--sp-1) 4px;gap:3px}
 }
 /* Δ2 · die Hinweisleiste (.cbar) endet vor dem runden J-Knopf (48 px, rechts var(--sp-3)) */
 @media (max-width:620px){

@@ -38,6 +38,14 @@
 //    ⑪ ueberdeckt : die Hinweisleiste (.cbar-hint) liegt unter dem J-Knopf ;
 //    ⑫ punkt      : der Statuspunkt vor « HEUTE » ist grau (Buntheit < 60),
 //                   pulsiert nicht oder verblasst im Puls unter 60 % Deckkraft.
+//  Δ3 (K1, 31.10. 12:10Z), auf jeder Tageskarte mit Bestätigungsreihe :
+//    ⑬ segment    : das gewählte Segment (Status) hebt sich mit Rand oder Fläche
+//                   nicht ≥ 3:1 von der Reihe ab ;
+//    ⑭ fokus      : ein Knopf der Reihe hat mit Tastatur-Fokus keine Outline
+//                   ≥ 2 px mit ≥ 3:1 gegen den Reihengrund ;
+//    ⑮ tabfolge   : die Tab-Folge der Knöpfe ist nicht die sichtbare (links → rechts) ;
+//    ⑯ leerband   : eine Aktionszeile (.mc-actions) ohne Inhalt ist sichtbar ;
+//    ⑰ einzeilig  : « Noch unsicher » bricht ab 390 px um.
 //
 //    node scripts/r363/ma-start-premium-bank.mjs [--basis http://127.0.0.1:5287] [--port 5196] [--aus <dir>] [--nur 390-hell,…]
 //  --basis : einen schon laufenden Vite benutzen (sonst startet die Bank einen).
@@ -64,7 +72,7 @@ const LAEUFE = [[390, 844, "hell"], [390, 844, "dunkel"], [1440, 900, "hell"], [
 /** Die Messung im Browser (ohne Wunsch nach Ruhe). */
 function messen() {
   const W = document.documentElement.clientWidth;
-  const r = { querscroll: [], ausbruch: [], ziel: [], route: [], akzent: [], bewegung: [], kontrast: [], raster: [], countdown: [], ueberdeckt: [], punkt: [] };
+  const r = { querscroll: [], ausbruch: [], ziel: [], route: [], akzent: [], bewegung: [], kontrast: [], raster: [], countdown: [], ueberdeckt: [], punkt: [], segment: [], fokus: [], tabfolge: [], leerband: [], einzeilig: [] };
   const sw = document.scrollingElement.scrollWidth - W; if (sw > 0) r.querscroll.push(`${sw} px`);
   const vis = (e) => { const b = e.getBoundingClientRect(); const s = getComputedStyle(e); return b.width > 1 && b.height > 1 && s.display !== "none" && s.visibility !== "hidden"; };
   const nm = (e) => e.tagName.toLowerCase() + "." + String(e.className || "").trim().split(/\s+/).slice(0, 2).join(".") + " «" + (e.innerText || "").replace(/\s+/g, " ").trim().slice(0, 26) + "»";
@@ -162,6 +170,38 @@ function messen() {
       if (kf) for (const f of kf.cssRules) { const o = f.style.opacity; if (o !== "" && Number(o) < 0.6) { r.punkt.push(`Puls verblasst auf ${o}`); break; } }
     }
   }
+  // ⑬–⑰ die Bestätigungsreihen
+  const gesehen = new Set();
+  for (const reihe of document.querySelectorAll(".maapp .mcard .bst-row")) {
+    if (!vis(reihe)) continue;
+    const id = reihe.closest(".mcard").id; const g = grund(reihe);
+    const pill = reihe.querySelector(":scope > .bst-pill:not(.orange)");
+    const knoepfe = [...reihe.querySelectorAll(":scope > button")].filter(vis);
+    if (pill && vis(pill) && !reihe.querySelector(":scope > .bst-ok")) {
+      const ps = getComputedStyle(pill);
+      const rand = parseFloat(ps.borderTopWidth) >= 1 && rgb(ps.borderTopColor) && rgb(ps.borderTopColor).a > 0.5 ? kr(misch(rgb(ps.borderTopColor), g), g) : 0;
+      const flaeche = kr(grund(pill), g);
+      if (Math.max(rand, flaeche) < 3 && !gesehen.has("s")) { gesehen.add("s"); r.segment.push(`${id} : Rand ${rand.toFixed(2)}:1, Fläche ${flaeche.toFixed(2)}:1`); }
+    }
+    for (const b of knoepfe) {
+      if (b.disabled) continue;
+      b.focus(); const fs = getComputedStyle(b); const oc = rgb(fs.outlineColor);
+      const k = fs.outlineStyle === "none" || !oc ? 0 : kr(misch(oc, g), g);
+      if ((parseFloat(fs.outlineWidth) < 2 || k < 3) && !gesehen.has("f" + b.className)) { gesehen.add("f" + b.className); r.fokus.push(`${id} ${b.className} : ${fs.outlineStyle} ${fs.outlineWidth} ${k.toFixed(2)}:1`); }
+      b.blur();
+    }
+    const zeile = knoepfe;
+    const sichtbar = [...zeile].sort((a, b) => { const x = a.getBoundingClientRect(), y = b.getBoundingClientRect(); return Math.abs(x.top - y.top) > 4 ? x.top - y.top : x.left - y.left; });
+    if (sichtbar.some((b, i) => b !== zeile[i]) && !gesehen.has("t")) { gesehen.add("t"); r.tabfolge.push(`${id} : Tab ${zeile.map((b) => b.className).join(",")} ≠ sichtbar ${sichtbar.map((b) => b.className).join(",")}`); }
+    const spaet = reihe.querySelector(":scope > .bst-later");
+    if (W >= 390 && spaet && vis(spaet) && !gesehen.has("e")) {
+      const tn = [...spaet.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim());
+      const rg = document.createRange(); rg.selectNodeContents(spaet);
+      const tops = new Set([...rg.getClientRects()].filter((q) => q.width > 1).map((q) => Math.round(q.top / 4)));
+      if (tn.length && tops.size > 1) { gesehen.add("e"); r.einzeilig.push(`${id} : « Noch unsicher » auf ${tops.size} Zeilen`); }
+    }
+  }
+  for (const a of document.querySelectorAll(".maapp .mcard .mc-actions")) if (vis(a) && !a.children.length) { r.leerband.push(`${a.closest(".mcard").id} : leere Aktionszeile`); }
   return r;
 }
 
@@ -226,6 +266,7 @@ async function lauf() {
     const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
     try {
       const page = await oeffne(browser, w, h, theme, false);
+      await page.keyboard.press("Shift");   // Tastatur-Modalität : :focus-visible gilt für den Fokus der Messung
       const m = await page.evaluate(messen);
       if (AUS) await page.screenshot({ path: path.join(AUS, `ma-plan-${w}-${theme}.png`), fullPage: true });
       await page.context().close();
