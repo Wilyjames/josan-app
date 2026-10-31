@@ -71,7 +71,7 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
   - D1: die Zahl aus dem QCM übernehmen oder vor dem Lauf zählen;
   - D15: ein festes Namensmuster, eine Liste von Hand oder eine Regel aus mehreren Merkmalen.
 - **Entscheidung:**
-  - **D1:** Die Sollzahl ist **6**, wörtlich aus dem QCM D1 („6 fiches d'essai vides“). Weicht die Zählung ab, hält das Skript an. Das ist schon gebaut. Gelöscht wird dann nichts, und die abweichende Vorschau-Liste geht an den Inhaber.
+  - **D1:** Die Sollzahl ist **6**, wörtlich aus dem QCM D1 (Fragetitel „Doublons « groupe F » : 6 fiches d'essai vides“, vom Inhaber mit a) beantwortet; `QCM-2026-10-30.md:65`). Weicht die Zählung ab, hält das Skript an. Das ist schon gebaut. Gelöscht wird dann nichts, und die abweichende Vorschau-Liste geht an den Inhaber.
   - **D15:** Ein Konto ist nur dann Kandidat, wenn **alle drei** Merkmale zutreffen:
     1. Es passt auf das Testkonto-Muster des Hauses, das als Konfiguration im Depot steht, ohne echte Namen.
     2. Es hat **keinen Bezug**: keine Schicht, keinen Lohn, keine Unterschrift, keine Geste, kein Dokument.
@@ -86,16 +86,16 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
 
 ## K1E-03 · C15 — was ist der „lot de 9 points“?
 
-**ENTSCHIEDEN K1 31.10.**
-- **Frage:** QCM C15 sagt „Fermer les portes côté serveur (lot de 9 points), en commençant par l'accès anonyme“. Welche neun Punkte sind gemeint?
+**ENTSCHIEDEN K1 31.10. · BERICHTIGT K1 31.10. (Zitat-Prüfung):** Die erste Fassung schrieb dem Inhaber „Inhaber 02.09.: EL sieht €“ (Q23) zu. Das ist **kein Inhaber-Wortlaut**: Es steht in keiner Inhaber-Quelle (`ANFORDERUNGEN-WORTLAUT.md`, QCM, #43), sondern nur im Kopfkommentar der Migration `20260902190000_q23_lohn_lesen_einsatzleitung.sql` und in einer Umschreibung des Leitstands K4 (#43 6522430609); „sieht €“ ist eine Folgerung von Agenten. Außerdem war das C15-Zitat aus Frage und Antwort zusammengesetzt. Die Entscheidung (b) bleibt, denn sie ruhte nicht auf Q23: Ein Entzug ist eine harte Grenze, darum Schalter, Standard AUS. Der einschlägige echte Inhaber-Entscheid zu E17 ist **QCM C3 b** (`QCM-2026-10-30.md:51`): „b) L'EL voit heures et totaux par chantier, pas le salaire de chaque personne (⚠ retrait)“.
+- **Frage:** QCM C15 (`QCM-2026-10-30.md:63`) fragt „Fermer les « portes » côté serveur (lot de 9 points)“, die Antwort des Inhabers ist „a) Tout fermer en un lot, en commençant par l'accès anonyme“. Welche neun Punkte sind gemeint?
 - **Ursprung:** K3-PRÜFER-Z 6532684789 („BLOQUÉ · C15“), Leitstand-3 6532411779 §2, Urteil K3-PRÜFER-QCM 6533964353.
-- **Gefunden (neu):** Die neun Punkte sind die neun Rechte-Entscheide **K4-E15 bis K4-E23** aus `docs/AUDIT-BUSINESS-2026-10-30/LUECKEN-STAND.md` §3 (Commit `bb3da088c`). Sie stammen alle aus Bereich 38 („Server-Türen“). K4-E22 sagt wörtlich „gebündelt, `anon` zuerst“, und das ist genau der Wortlaut von C15.
+- **Gefunden (neu):** Die neun Punkte sind die neun Rechte-Entscheide **K4-E15 bis K4-E23** aus `docs/AUDIT-BUSINESS-2026-10-30/LUECKEN-STAND.md` §3 (Commit `bb3da088c`). Sie stammen alle aus Bereich 38 („Server-Türen“). K4-E22 (Register, nicht Inhaber) sagt „a) gebündelt, `anon` zuerst.“ (`LUECKEN-STAND.md:259` @ `bb3da088c`). Das entspricht dem **Sinn** von C15 a, nicht seinem Wortlaut.
 
 | K4-E | Lücke | Tür | Wirkung beim Schließen |
 |---|---|---|---|
 | E15 | 38-2, 38-13 | mehrere Konten auf einer Akte | = C12, schon gebaut (Schalter) |
 | E16 | 38-3 | MA liest `dispomsgs`, `notifv2`, `file:dokp-*` ganz | entzieht dem MA eine Lesung |
-| E17 | 38-4 | Einsatzleitung liest Lohnschlüssel mit € | entzieht eine Lesung; **gegen Q23 (Inhaber 02.09.: EL sieht €)** |
+| E17 | 38-4 | Einsatzleitung liest Lohnschlüssel mit € | entzieht eine Lesung. Q23 (Migration vom 02.09., Kopfkommentar: EL behält die Lesung) ist **kein Inhaber-Wortlaut**; der Inhaber-Entscheid dazu ist QCM C3 b (⚠ retrait: kein Lohn je Person) |
 | E18 | 38-5 | Schlüssel ohne Zeile in der Schreibmatrix sind schreibbar | entzieht Schreibwege |
 | E19 | 38-6 | Chat-Abteilungspostfächer für alle 15 Dispo-Profile lesbar | entzieht eine Lesung |
 | E20 | 38-8 | `state:finanzen` ohne `rentabilitaet.select` | entzieht eine Lesung |
@@ -115,9 +115,9 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
   - Alles, was eine Lesung oder einen Schreibweg eines angemeldeten Profils wegnimmt, kommt hinter **je einen eigenen Schalter, Standard AUS**: E16, E17, E18, E19, E20, die Serverprüfung aus E21, E22/38-12, E22/38-14 und E23.
   - E15 ist C12 (K1E-04).
 - **Grund:**
-  - QCM C15 a sagt „tout fermer en un lot“, trägt aber **kein ⚠ retrait**. Ein Entzug ist eine harte Grenze.
-  - E17 widerspricht einem älteren ausdrücklichen Inhaber-Entscheid (Q23). Auch deshalb darf nichts still umgelegt werden.
-  - Die Schalter liegen „in einem Los“ beieinander, so dass der Inhaber sie einzeln oder zusammen umlegen kann.
+  - QCM C15 a sagt „Tout fermer en un lot“, trägt aber **kein ⚠ retrait**. Ein Entzug ist eine harte Grenze.
+  - E17: Q23 ist kein Inhaber-Wortlaut (siehe BERICHTIGT oben). Für E17 gilt QCM C3 b (⚠ retrait): kein Lohn je Person für die EL, Stunden und Summen je Baustelle bleiben. Der Schalter E17 bleibt trotzdem Standard AUS, weil C3 laut Koordinator ein eigenes Paket ist (#43 6532620014) und ein Entzug nicht still umgelegt wird; umlegen der Inhaber oder die Deploy-Sitzung mit seiner Bestätigung (Regel im Kopf dieser Datei).
+  - Die Schalter liegen in einem Los beieinander (C15 a: „en un lot“), so dass der Inhaber sie einzeln oder zusammen umlegen kann.
 - **Was gebaut werden muss:** Los C15-REST (Bauliste B-07).
 - **Schalter:** ja, einer je Tür.
 
@@ -155,7 +155,7 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
   2. Den Schalter auf Staging legen und `app_state_ma_sitzung` sowie die Rechte-Bänke am Schirm nachspielen.
   3. Den Schalter in Prod legen.
   - Der Rückweg ist: Schlüssel löschen, dann gilt wieder die Union.
-- **Grund:** QCM C14 a trägt ausdrücklich „⚠ retrait des droits des autres profils“. Der Entzug ist damit vom Inhaber gewollt (Kopf des QCM: „ausdrücklich gewollte Rechte-Rücknahmen“).
+- **Grund:** QCM C14 a trägt ausdrücklich „⚠ retrait des droits des autres profils“. Der Entzug ist damit vom Inhaber gewollt (Regel des Koordinators im Kopf des QCM, `QCM-2026-10-30.md:7`: „ausdrücklich gewollte Rechte-Rücknahmen“; das ist kein Inhaber-Wortlaut).
 - **Was gebaut werden muss:** nichts. Den Schlüssel legt die Deploy-Sitzung mit Bestätigung des Inhabers.
 - **Schalter:** vorhanden, Standard AUS (kein Schlüssel heißt AUS).
 
@@ -244,7 +244,7 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
 - **Entscheidung:** (b), bestätigt.
 - **Grund:**
   - Der Sinn von QCM E1 ist „pas d'écrasement entre expéditeurs“. Das hält (b) ein.
-  - (a) würde Funktionen, die der Inhaber selbst bestellt hat, ohne sichtbaren Fehler abschalten („rien ne doit être oublié“).
+  - (a) würde Funktionen, die der Inhaber selbst bestellt hat, ohne sichtbaren Fehler abschalten. Umschreibung (BERICHTIGT K1 31.10., Zitat-Prüfung): Die erste Fassung zitierte „rien ne doit être oublié“; wörtlich sagt der Inhaber « … que rien ne soit oublié … » (Koordinator-Wortlaut #43 6530794733).
 - **Was gebaut werden muss:** nichts. Es ist gebaut auf `feat/qcm-los-n1` (GRÜN, im Zug).
 - **Schalter:** nein.
 
@@ -330,7 +330,7 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
 - **Frage:** Quer fehlen 92 px, „Unterschrift speichern“ liegt außerhalb. Darf das Pad unter 101 px schrumpfen, scrollt man, oder wird „Vor dem Unterschreiben ganz lesen“ ausgeblendet?
 - **Ursprung:** FEHLER-1 #43 6533330163 §3, Koordinator 6533606814; `fix/signatur-pad-layout`, hochkant grün.
 - **Optionen:**
-  - (a) Das Pad schrumpft. Das ist durch den Entscheid „nie unter 180 px“ untersagt.
+  - (a) Das Pad schrumpft. Das ist durch den Entscheid des Leitstands K4 untersagt (#43 6532719755: „mindestens 180 px“; kein Inhaber-Wortlaut).
   - (b) Den Lese-Knopf ausblenden. Das ist ein Entzug.
   - (c) Die Person scrollt.
   - (d) Im Querformat stehen die Aktionen neben dem Pad statt darunter.
@@ -360,7 +360,7 @@ Test-, Drehbuch- und Fixture-Fragen entscheidet der Agent immer selbst.
 - **Grund:**
   - Eine rückwirkende Änderung verschiebt Geld und AZK in Monaten, die schon gezahlt sind.
   - Der Stichtag ändert an keinem schon gerechneten Monat etwas und ist einstellbar.
-  - Der Inhaber will die Lohn-Regeln selbst einstellen können (Notiz zu B1.2: „le lohn manager doit avoir un panel ou il einstellen lui mm tout les reglage de la paie“).
+  - Der Inhaber will die Lohn-Regeln selbst einstellen können (Notiz des Inhabers zu B1.2, `QCM-2026-10-30.md:26`, wörtlich: „le lohn manger doit avoir un panel ou il einstellen lui mm tout les reglage de la paie..en % et en eur/ h“; die erste Fassung hatte die Schreibweise geglättet).
 - **Was gebaut werden muss:** ja (Bauliste B-05).
 - **Schalter:** eine Einstellung (Stichtag).
 
@@ -482,7 +482,7 @@ Für jeden Posten gilt die Bau-Vorlage (`bau-vorlage.txt`, `k1disk.txt`):
   - E21: die Kennzeichnung „ohne Serverprüfung“ im Rechte-Editor.
 - **Je ein Schalter, Standard AUS:**
   - E16: MA-Lesung von `dispomsgs`, `notifv2`, `file:dokp-*`. **Nicht** die Lesungen aus K06.17: Die bleiben gewollt.
-  - E17: EL-Lohn ohne €. Der Schalter bleibt wegen Q23 AUS, bis der Inhaber umlegt.
+  - E17: EL ohne Lohn je Person, Umfang nach QCM C3 b („L'EL voit heures et totaux par chantier, pas le salaire de chaque personne (⚠ retrait)“). Standard AUS; umlegen der Inhaber oder die Deploy-Sitzung mit seiner Bestätigung. (Berichtigt: früher „wegen Q23“; Q23 ist kein Inhaber-Wortlaut.)
   - E18: Schreibmatrix-Lücken (`plan:week:*` an `plan.write`, Journale nur anhängen, Ziele an `schreiben.ziele`).
   - E19: Chat-Abteilungspostfächer.
   - E20: `state:finanzen` an `rentabilitaet.select`.
