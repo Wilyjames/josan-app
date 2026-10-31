@@ -15,8 +15,8 @@
 //  CHARTE 4B : nur bestehende Klassen (`kvb-`, `chip-pick`, `inp`, Knöpfe),
 //  jedes Wort durch `tt()`.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { tt } from "../../../i18n.js"; import { entwurfAbmelden } from "../../../lib/entwurfWache.js"; import { entwurfStart, istGeaendert, entwurfSichern, nachGespeichert, nachNeuemStand, entwurfVerwerfen } from "../kontrolleEntwurf.js"; // AUDIT 14-H2 : en fin de ligne, la l.35 (getFile) est citée par LAUF-4/liens
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { prepFile, getFile } from "../../../lib/files.js";
@@ -42,15 +42,32 @@ function FotoVorschau({ id }) {
 
 export default function KontrolleErfassung({ dokument, darfSchreiben = false, onSpeichern, onFoto, toast }) {
   const gespeichert = useMemo(() => erfassungLesen(dokument), [dokument]);
-  const [e, setE] = useState(gespeichert);
+  // AUDIT 14-H2 (30.10.2026, delta H) — la saisie ne se perd plus sans un mot.
+  // Les décisions vivent dans `../kontrolleEntwurf.js` (pures, au banc) ; ici
+  // on ne fait que les appeler aux bons moments.
+  const schluessel = dokument && dokument.id ? `kontrolle:${dokument.id}` : null;
+  const [z, setZ] = useState(() => entwurfStart(dokument, schluessel));
+  const e = z.e;
+  const setE = (f) => setZ((alt) => ({ ...alt, e: typeof f === "function" ? f(alt.e) : f, gespeichertStand: null }));
+  const ueberholt = z.ueberholt;
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState("");
-  // Ein anderer Bogen, oder eine neue Fassung desselben : das Formular folgt.
-  useEffect(() => { setE(gespeichert); setFehler(""); }, [gespeichert]);
+  const zRef = useRef(z);
+  useEffect(() => { zRef.current = z; });
+  const vorherRef = useRef(gespeichert);
+  // Ein anderer Bogen, oder eine neue Fassung desselben : das Formular folgt —
+  // AUSSER es trägt ungespeicherte Eingaben (dann „überholt“).
+  useEffect(() => {
+    const vorher = vorherRef.current; vorherRef.current = gespeichert;
+    if (vorher === gespeichert) return;
+    setZ(nachNeuemStand(dokument, zRef.current, schluessel)); setFehler("");
+  }, [gespeichert, dokument, schluessel]);
 
   const gesperrt = !!(dokument && Array.isArray(dokument.unterschriften) && dokument.unterschriften.length);
   const kannAendern = darfSchreiben && !gesperrt && typeof onSpeichern === "function";
-  const geaendert = JSON.stringify(e) !== JSON.stringify(gespeichert);
+  const geaendert = istGeaendert(dokument, z);
+  useEffect(() => { entwurfSichern(dokument, z, schluessel); }, [dokument, z, schluessel]);
+  useEffect(() => () => { if (schluessel) entwurfAbmelden(schluessel); }, [schluessel]);
 
   const speichern = async (naechste = e) => {
     if (!kannAendern || laeuft) return;
@@ -58,13 +75,14 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
     try {
       const r = await onSpeichern(naechste);
       if (r && r.refus) { setFehler(tt(r.refus.text || "Speichern abgelehnt.")); return; }
+      setZ((alt) => nachGespeichert(alt, naechste, schluessel));
       if (toast) {
         const nk = r && r.nk;
         const n = nk ? nk.erfasst.length + nk.massnahmen.length : 0;
         toast(n ? `${tt("Erfassung gespeichert")} · ${tt("Nichtkonformitäten-Register nachgeführt")}` : tt("Erfassung gespeichert"));
         if (nk && nk.ohneRecht.length) toast(tt("Mängel mit Frist bleiben auf dem Bogen: das Recht für das Nichtkonformitäten-Register fehlt."), "warn");
       }
-    } catch (err) {
+    } catch {
       setFehler(tt("Speichern fehlgeschlagen."));
     } finally { setLaeuft(false); }
   };
@@ -199,11 +217,17 @@ export default function KontrolleErfassung({ dokument, darfSchreiben = false, on
       </>}
 
       {fehler && <p className="kvb-warn" role="alert">{fehler}</p>}
+      {kannAendern && geaendert && <p className="kvb-warn" data-testid="kvb-erfassung-ungespeichert">
+        {ueberholt
+          ? tt("Der Bogen wurde inzwischen geändert — deine Eingaben sind noch nicht gespeichert.")
+          : tt("Ungespeichert — die Eingaben bleiben als Entwurf in diesem Tab.")}</p>}
       {kannAendern && app &&
         <div className="kvb-akt">
           <button type="button" className="btn-prim" disabled={laeuft || !geaendert} data-testid="kvb-erfassung-speichern"
             title={laeuft ? tt("Wird gespeichert …") : !geaendert ? tt("Nichts geändert.") : ""}
             onClick={() => speichern()}>💾 {tt("Erfassung speichern")}</button>
+          {geaendert && <button type="button" className="btn-ghost" disabled={laeuft} data-testid="kvb-erfassung-verwerfen"
+            onClick={() => setZ(entwurfVerwerfen(dokument, schluessel))}>{tt("Entwurf verwerfen")}</button>}
         </div>}
     </section>
   );

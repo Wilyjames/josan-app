@@ -63,14 +63,14 @@ const BEREICH_GRUPPE = {
   zeitbefund: "Lohn", nachtrag: "Projekte", nachtrag_entscheiden: "Projekte", abschluss: "Lohn", ln: "Leistungsnachweise",
   ln_anforderung: "Leistungsnachweise", einsatz_freigabe: "Planung", buero: "Lohn", kraftstoff: "Kraftstoff",
   tankbeleg_zuordnung: "Kraftstoff", unterkunft: "Unterkunft & Fahrten", fahrgemeinschaft: "Unterkunft & Fahrten",
-  dateien: "Kommunikation", anschlaege: "Kommunikation", kosten: "Statistik", lohnkosten_ablage: "Statistik", entscheidung: "Smart",
+  dateien: "Kommunikation", anschlaege: "Kommunikation", kosten: "Statistik", erloes_zuordnung: "Statistik", lohnkosten_ablage: "Statistik", entscheidung: "Smart",
   entscheidung_vorschlag: "Smart", lohn: "Lohn", lohn_abzuege: "Lohn", lohn_export: "Lohn", berichte_lesen: "Geschäftsführung",
   dokumentation: "Protokoll", antraege: "Kommunikation", abwesenheit: "Kommunikation", nachrichten: "Kommunikation",
   sakra: "Kommunikation", koordination: "Koordination", ziele: "Koordination", notation: "Planung", projekte: "Projekte",
   akte: "Personal & Kosten", "dokument-senden": "Kommunikation", qm_freigabe: "Qualität", nachfassen: "Qualität",
   dokument_archivieren: "Leistungsnachweise", nichtkonformitaet_melden: "Qualität", nichtkonformitaet: "Qualität",
   nichtkonformitaet_massnahme: "Qualität", nichtkonformitaet_abschluss: "Qualität", audit_mappe: "Qualität",
-  kette: "Koordination", erfahrung: "Koordination", verlauf: "Protokoll", verwaltung: "Personal & Kosten", stammdaten_import: "Personal & Kosten",
+  kette: "Koordination", erfahrung: "Koordination", verlauf: "Protokoll", verwaltung: "Personal & Kosten", urlaubkonto: "Personal & Kosten", stammdaten_import: "Personal & Kosten",
   meldungen: "Kommunikation", lesequittung: "Kommunikation",
 };
 
@@ -124,9 +124,9 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.postfach_foto", "Planung", "Baustellen-Postfach: Foto hochladen", "Lädt Baustellenfotos ins Baustellen-Postfach.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
     ["sonder.antraege_alle_sehen", "Kommunikation", "Alle Anträge sehen", "Sieht alle Anträge (Tausch, Vorschuss …), auch ohne sie entscheiden zu dürfen.", ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"]],
     ["sonder.antrag_krank", "Kommunikation", "Krankmeldung entscheiden", "Entscheidet über Krankmeldungen.", ["einsatzleiter", "chefin", "teamleiter", "master"]],
-    ["sonder.antrag_urlaub", "Kommunikation", "Urlaubsantrag entscheiden", "Entscheidet über Urlaubsanträge.", ["chefin", "teamleiter", "master", "lohn"]],
+    ["sonder.antrag_urlaub", "Kommunikation", "Urlaubsantrag entscheiden", "Entscheidet über Urlaubsanträge.", ["chefin", "teamleiter", "master", "lohn", "verwaltung"]],
     ["sonder.antrag_sonstige", "Kommunikation", "Sonstige Anträge entscheiden", "Entscheidet über die übrigen Anträge.", ["chefin", "teamleiter", "master"]],
-    ["sonder.uk_suche_sehen", "Unterkunft & Fahrten", "Unterkunft: Suchaufgaben sehen", "Sieht die Tafel der offenen Unterkunfts-Suchen.", ["unterkunft"]],
+    ["sonder.uk_suche_sehen", "Unterkunft & Fahrten", "Unterkunft: Suchaufgaben sehen", "Sieht die Tafel der offenen Unterkunfts-Suchen.", ["unterkunft"]], ["baustellen.adresse_bearbeiten", "Planung", "Baustellen-Adressen bearbeiten", "Trägt die Adresse jeder Baustelle ein (Straße, PLZ, Ort, Land) — im zentralen Panel, aus den Stammdaten, der Unterkunft und Kraftstoff. Prüft der Server.", ["master", "chefin", "einsatzleiter", "teamleiter", "verwaltung", "unterkunft"]],   // 30.10.2026 K1-UNTERKUNFT-ADRESSEN (Inhaber 22:55) : neu, Standard = wer heute Baustellen schreibt (plan, verwaltung, stammdaten_import) + Unterkunft ; Saat 20261031146100
     ["sonder.doku_alle_abteilungen", "Protokoll", "Dokumentation aller Abteilungen", "Erstellt die Dokumentation für jede Abteilung, nicht nur die eigene.", ["master", "chefin"]],
     ["sonder.wochenabschluss_sehen", "Planung", "Wochen-Abschluss sehen", "Sieht im Monat den Block „Wochen-Abschluss“.", ["master", "chefin", "einsatzleiter"]],
     ["sonder.woche_abrechnen", "Planung", "Woche als abgerechnet markieren", "Markiert eine Woche als abgerechnet oder setzt sie zurück.", ["master", "chefin"]],
@@ -140,10 +140,17 @@ export const SONDERRECHTE = Object.freeze([
     ["sonder.werksreset", "System", "Werksreset, Demo-Welt und Sicherung zurückspielen", "Setzt Daten zurück, schaltet die Demo-Welt und spielt Sicherungen zurück.", ["master"]],
     // 27.10.2026 : Stundenkonto nach Vertrag (20261028040000) — Inhaber « ce réglage est à laisser au
     // Lohnmanager » ; saat 1:1 de qui écrit aujourd'hui (schreiben.lohn : administrator, GF, lohn).
-    ["lohn.vertragsstunden_pflegen", "Lohn", "Vertragliche Wochenstunden pflegen", "Stellt je Mitarbeiter die vertraglichen Wochenstunden (Stundenkonto) mit „gültig ab“ ein.", ["master", "chefin", "lohn"]],
+    ["lohn.vertragsstunden_pflegen", "Lohn", "Vertragliche Wochenstunden pflegen", "Stellt je Mitarbeiter die vertraglichen Wochenstunden (Stundenkonto) mit „gültig ab“ ein.", ["master", "chefin", "lohn"]], ["lohn.zuschlaege_bearbeiten", "Lohn", "Zuschlagssätze bearbeiten", "Trägt die Zuschlagssätze (Nacht, Sonntag, Feiertag, ÜZ mit Tagesreferenz, Verpflegung) mit „gültig ab“ ein. Abrechnungen vor dem Datum bleiben unverändert.", ["master", "chefin", "lohn"]],   // 30.10.2026 · K3-ZUSCHLAG-SAETZE (Inhaber Nr. 9) : semé par 20261031099700
     // 27.10.2026 · r33 (décision d de la coordination) : les seuils de la Dokumentation, une liste écrite
     // dans le module (["master","chefin"]) devient un droit nommé (20261029130000) ; saat 1:1.
     ["sonder.doku_schwellen", "Protokoll", "Dokumentation: Schwellen regeln", "Stellt die Schwellen der Dokumentation ein (ab wann eine Abweichung im Buch erscheint).", ["master", "chefin"]], ["sonder.papierkorb_lesen", "Personal & Kosten", "Papierkorb: gelöschte Dokumente sehen", "Sieht im Papierkorb die gelöschten Dokumente (braucht zusätzlich das Schreibrecht „Dateien“). Voller Zugriff sieht alles.", ["master", "verwaltung"]],   // 29.10.2026 · Koordinator #36 6493013719 (A5) : semé par 20261031097010
+    // 30.10.2026 · QCM LOS-R2 (Inhaber-Entscheide C8, C9, C10, R1) : vier neue Einzelrechte, gesät von
+    // 20261031137000 aus den HEUTIGEN Haltern (C8 : wer sonder.vollzugriff hat ; R1 : schreiben.lohn ∩
+    // lohn.saetze_lesen, ohne QM). Der Standard hier ist nur der Rückfall ohne gelesene Tabelle.
+    ["sonder.baustelle_ueberall_loeschen", "Planung", "Baustelle überall löschen", "Löscht eine Baustelle vollständig: alle Wochen und ihre Nebendaten (Chat, Dateien, Glocken, Tabellen). Abgeschlossene Lohnmonate und fremde Daten bleiben gesperrt.", ["master", "chefin"]],
+    ["sonder.kontrolle_vorbereiten", "Qualität", "Baustellenkontrolle vorbereiten", "Bereitet den Kontrollbogen einer Baustelle aus dem aktuellen Plan vor und legt ihn ab, auch ohne das Schreibrecht „Dateien & Postfach“.", ["master", "einsatzleiter", "qm", "projektmanager"]],
+    ["sonder.lohnsperren_baustelle", "Qualität", "Lohnsperren einer Baustelle sehen (ohne Beträge)", "Sieht im Baustellen-Postfach, wessen Lohn-Freigabe gesperrt ist und warum (fehlende, abgelaufene oder ungeprüfte Nachweise). Keine Euro-Beträge.", ["master", "chefin", "einsatzleiter", "qm"]],
+    ["lohn.saetze_pflegen", "Lohn", "Stundensätze pflegen", "Ändert Stundenlöhne, Zuschläge, Funktionszuschläge, VMA und Konditionen mit „gültig ab“. Braucht zusätzlich das Leserecht der Stundensätze (lohn.saetze_lesen).", ["master", "chefin", "lohn"]],
   ].map(([recht, gruppe, label, erklaerung, standard]) => ({ recht, gruppe, label, erklaerung, standard })),
 ]);
 

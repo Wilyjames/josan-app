@@ -166,7 +166,7 @@ export const AKTION_LABEL = {
   ausgangsdokument_gesendet: "Ausgangsdokument versendet",
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
   // 30.09.2026 · Wortlaut 260 — une zone signée dans l'app, par sa personne.
-  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben",
+  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben", ausgangsdokument_unterschrift_nicht_uebernommen: "Unterschrift vom Server nicht übernommen",
   // 30.09.2026 · Wortlaut 263 — LE LN DIGITAL : la correction à la main du
   // Leistungsnachweis-Manager (②) et le retour du LN signé chez lui (⑥).
   ausgangsdokument_korrigiert: "Leistungsnachweis von Hand korrigiert",
@@ -249,6 +249,9 @@ export const AKTION_LABEL = {
   // Lohnmanager a ses deux codes — poser et reprendre se lisent sous leur nom.
   azk_korrektur_gesetzt: "AZK-Korrektur gebucht",
   azk_korrektur_zurueckgenommen: "AZK-Korrektur zurückgenommen",
+  // 30.10.2026 · K1-AZK : les réglages de l'AZK (« gültig ab », append-only — lohn/azkEinstellungen.js).
+  azk_einstellung_gesetzt: "AZK-Einstellung gespeichert",
+  azk_einstellung_zurueckgenommen: "AZK-Einstellung zurückgenommen",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
   // 25.09.2026 — LE FILET QUI N A PAS PU ETRE POSE. Une restauration ecrit
@@ -279,6 +282,7 @@ export const AKTION_LABEL = {
   kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
   datei_status_entfernt: "Dateistatus entfernt", // 03.09 (19 h), K-1727 : cascade du statut de suivi
   baustellen_adresse_verschoben: "Baustellen-Adresse verschoben",
+  baustellen_adresse_kopiert: "Baustellen-Adresse übernommen", // 30.10.2026 W1-h 06-H1 : l ancien nom vit encore ailleurs, l adresse est copiée
   beleg_ergaenzt: "Beleg ergänzt",
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
@@ -761,7 +765,7 @@ export const AKTION_LABEL = {
   psa_bestellung_geloescht: "PSA-Bestellung gelöscht",
   qr_einzel_kategorie_gesetzt: "QR-Kategorie gesetzt",
   re_gesetzt: "Rechnungsnummer gesetzt",
-  rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet",
+  rechnung_anr_zugeordnet: "Rechnung der ANR zugeordnet", erloes_schicht_zugeordnet: "Rechnung der Schicht zugeordnet (Erlös)", erloes_schicht_entfernt: "Rechnung von der Schicht entfernt (Erlös)",   // QCM A1 · K1-ERLOES
   rechnung_manuell_entfernt: "Von Hand erfasste Rechnung entfernt",
   rechnung_manuell_erfasst: "Rechnung von Hand erfasst",
   rechnung_manuell_zugeordnet: "Rechnung von Hand zugeordnet",
@@ -1160,6 +1164,7 @@ export const AKTION_LABEL = {
   unterkunft_el_marke_entfernt: "Unterkunft-EL-Marke entfernt",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
   papierkorb_wiederhergestellt: "Aus dem Papierkorb wiederhergestellt",
+  papierkorb_endgueltig_geloescht: "Aus dem Papierkorb endgültig gelöscht",   // QCM K12.8b (Inhaber 30.10.2026) : der ausdrückliche Griff des Administrators
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",
   buero_bearbeitet: "Büro-Eintrag bearbeitet",

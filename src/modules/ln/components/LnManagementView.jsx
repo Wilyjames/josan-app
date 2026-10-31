@@ -47,7 +47,7 @@ import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anha
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
 import { lnEntscheider } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
-import RechnungAbgleich from "./RechnungAbgleich.jsx";
+import RechnungAbgleich from "./RechnungAbgleich.jsx"; import ErloesSchirm from "./ErloesSchirm.jsx";   // G1 · QCM A1 (K1-ERLOES) : Rechnungsausgang-Nr. → Schicht, Geldeingang → Baustelle
 import { verlaufVermerk } from "../rechnung.js";
 import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
@@ -75,7 +75,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { sGet } from "../../../lib/storage.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
-import { projekteRepository } from "../../projekte/repository.js";
+import { projekteRepository } from "../../projekte/repository.js"; import LnPlanLuecken from "./LnPlanLuecken.jsx";   // K3-LN-MITTEL (Audit 12-4, 12-7)
 // 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
 // Phase C, comme le dossier de la Baustelle.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
@@ -1166,7 +1166,7 @@ export default function LnManagementView(props) {
           <div className="hint" style={{ marginTop: 4 }}>
             {[...new Set(fehltAndereWochen.map((x) => x.weekTag))].slice(0, 6).join(" · ")}
           </div>
-        </div>}
+        </div>}<LnPlanLuecken data={data} />
 
       {/* §8.1 — PAR QUOI COMMENCER : la priorité (argent bloqué, ancienneté,
           refus), les différences des LN reçus, et ce qui a été fait sans
@@ -1280,7 +1280,7 @@ export default function LnManagementView(props) {
                l'écriture ne l'est pas. */
             drole={drole}
             schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
-            toast={toast}/>
+            toast={toast} onZuStammdaten={props.goto ? () => props.goto("stamm", { anker: "stammdaten.kunden" }) : undefined}/>
         </Sec>}
 
       {/* ---------- 30.09.2026 · Wortlaut 266 : LE LEISTUNGSNACHWEIS-POSTFACH ---------- */}
@@ -1380,7 +1380,7 @@ export default function LnManagementView(props) {
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
       {seg === "rechnung" &&
         <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast}
-          onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}
+          onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}{seg === "rechnung" && <ErloesSchirm data={data} week={week} rechnreg={rechnreg} drole={drole} toast={toast} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />}
 
       {/* ---------- Tankbelege → Baustellenkasten (Wortlaut §94/§131/§139) ---------- */}
       {/* 24.09.2026 — même domaine « ln » que `darfEntscheidungZurueck`

@@ -10,7 +10,7 @@
 //  service) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
 import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
-import { tuevMeldungStufen } from "../logic.js";
+import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 
@@ -45,7 +45,7 @@ export default function FuhrparkWaechter() {
     const sig = []; // ce que la règle dirait, cache compris : la signature du tour
     for (const f of fp.fahrzeuge) {
       if (f.status === "stillgelegt") continue;
-      for (const { stufe, tage, abgelaufen } of tuevMeldungStufen(f)) {
+      for (const { stufe, tage, abgelaufen } of tuevMeldungStufen(f).slice(-1)) {   // Audit 09-M1 (30.10.2026) : nur die TIEFSTE erreichte Stufe steht im Soll — die höheren räumt `raeumeAuf` ab (vorher bis 6 Glocken je Fahrzeug)
         // ============================================================
         //  BUGS-947 S137-2 / S137-1 — LA CLE DISAIT MOINS QUE LA CLOCHE.
         //
@@ -63,7 +63,7 @@ export default function FuhrparkWaechter() {
         //  l etat (etage franchi, ou perime).
         // ============================================================
         const key = `fz-tuev:${f.id}:${f.tuevBis || "-"}:${abgelaufen ? "abgelaufen" : stufe}`;
-        const empfaenger = ["dispo:fuhrpark", "dispo:chefin"];
+        const empfaenger = fuhrparkGlockeEmpfaenger(f, fp.protokolle, { abgelaufen });   /* FP.2 (QCM 30.10) : der Mann per Protokoll auf jeder Sprosse — und ohne Protokoll der Mann aus dem Spiegel, sobald der TÜV abgelaufen ist (Audit 09-M2, Auflage (b) K3-PRÜFER-W) */
         for (const an of empfaenger) soll.push(`${key}:${an}`);
         sig.push(`${key}|${f.kennzeichen || ""}|${f.name || ""}`);
         if (gesendet.current.has(key)) continue;
@@ -82,7 +82,7 @@ export default function FuhrparkWaechter() {
             // et texte lisent maintenant la MÊME chose (`abgelaufen`/`tage`).
             prioritaet: abgelaufen || stufe <= 7 ? "kritisch" : stufe <= 30 ? "hoch" : "normal",
             titel: abgelaufen ? "TÜV ist ABGELAUFEN" : stufe <= 7 ? "TÜV läuft JETZT ab" : "TÜV-Termin planen",
-            text, ziel: { view: "fzwartung" },
+            text, ziel: an.startsWith("ma:") ? { tab: "profil" } : { view: "fzwartung" },   // 09-M2 : der Fahrer landet auf « MEIN FAHRZEUG »
           });
         }
       }
@@ -101,7 +101,7 @@ export default function FuhrparkWaechter() {
       for (const k of neueKeys) gesendet.current.add(k);
       await notificationsRepository.raeumeAuf({ praefix: "fz-tuev:", typen: ["fz_tuev"], sollIds: soll });
     }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
-  }, [fp.fahrzeuge, fp.geladen]);
+  }, [fp.fahrzeuge, fp.protokolle, fp.geladen]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
 
   return null;
 }

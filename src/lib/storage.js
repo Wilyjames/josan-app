@@ -421,14 +421,14 @@ function versionAusLesung(key,r,losAm){
 //  lecture GROUPÉE (`sGetViele` : démarrage, filet `leseBuendel`) applique la
 //  même règle — elle relisait ces valeurs en entier à chaque passe.
 // ============================================================
-const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung","state:notifv2","state:conf2"]);   // EGRESS-NOTIF-2 : notifv2 (299 kB), conf2 (120 kB) — et `sGetViele` suit la même règle (plus bas)
+const VERSIONS_GEPRUEFT=new Set(["state:fuhrpark","state:fuelreq","state:koordination","state:conf","state:verwaltung","state:notifv2","state:conf2","state:dokumente","state:material","app:stammdaten","state:personalakte"]);   // EGRESS-NOTIF-2 : notifv2 (299 kB), conf2 (120 kB) — et `sGetViele` suit la même règle (plus bas) · K3-FIX-W1C-VERSIONEN (30.10.2026, Audit « Muster A ») : + dokumente (4,4–11,9 Mo, relu à chaque signature), material, stammdaten, personalakte — `dokument_setzen` et `dokumente_entfernen` montent version et heure
 const geprueftWerte=new Map();
 function versionWertMerken(key,r,stand){
   if(!VERSIONS_GEPRUEFT.has(key))return;
   if(r&&r.am&&stand&&stand.da&&stand.v!=null)geprueftWerte.set(key,{v:stand.v,am:r.am,raw:r.value});else geprueftWerte.delete(key);}
 async function gleicheVersion(key){
   const g=geprueftWerte.get(key);if(!g)return undefined;
-  const k=await sKopf(key);
+  const vorher=versionen.get(key);if(!vorher||vorher.v!==g.v){geprueftWerte.delete(key);return undefined;}const k=await sKopf(key);   // W1-c : eigene Schreibung (Version schon anders) → kein Kopf-Rundweg, gleich die volle Lesung
   const bekannt=versionen.get(key);
   if(!k||!k.da||k.v==null||k.v!==g.v||k.am!==g.am||!bekannt||bekannt.v!==g.v){geprueftWerte.delete(key);return undefined;}
   try{return JSON.parse(g.raw);}catch{geprueftWerte.delete(key);return undefined;}}
@@ -447,7 +447,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
     if(VERSIONS_GEPRUEFT.has(key)){const g=await gleicheVersion(key);if(g!==undefined)return withFallback(g,fb);}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
     const losAm=Date.now();   // n°460 ② — l'instant où CETTE lecture est partie
     try{const r=await mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key);if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
-      sitzungWiederDa();       // la lecture est passée : la session est vivante
+      sitzungWiederDa();leseFehlerFrei(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
       const {stand,frisch}=versionAusLesung(key,r,losAm);
       versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
       spiegelStandMerken(key,stand);   // S50 : le miroir est daté
@@ -470,7 +470,7 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       // n°339 — SAUF quand ce n'est pas le réseau. Un 401 arrivait ici et
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
-      if(istSitzungTot(e))sitzungTotMelden();
+      if(istSitzungTot(e))sitzungTotMelden();else leseFehlerMelden(key,e);   // G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien »
       versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
@@ -605,7 +605,7 @@ export async function sGetPraefix(rohPraefix){werteKontoAngleichen();
 // tous ne font pas (p. ex. fahrzeugDokumentAnlegen). sSet étant le point de
 // passage UNIQUE de toute écriture, on notifie ici : n'importe quel écran peut
 // réagir à n'importe quelle écriture, sans rien câbler dans chaque repository.
-const schreibHorcher=new Set();
+const schreibHorcher=new Set();const ficheHorcher=new Set();export function aufFicheGeschrieben(fn){if(typeof fn!=="function")return()=>{};ficheHorcher.add(fn);return()=>ficheHorcher.delete(fn);}function ficheMelden(key,dok,vor,r){for(const fn of ficheHorcher){try{fn({key,dok,vor:vor&&vor.v!=null?vor.v:null,nach:r.version,konto:kontoJetzt()});}catch(e){console.warn("[storage] Fiche-Horcher",e);}}}   // K4-WELLE 30.10 (Audit 33 H2) : une fiche posée par dokument_setzen (`r.teil`), avec la version d'avant et d'après — kopfStand.js en recoud la tête sans relire le stand
 export function aufSchreiben(fn){
   if(typeof fn!=="function")return()=>{};
   schreibHorcher.add(fn);
@@ -756,7 +756,7 @@ export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "f
 //  Un autre appareil qui écrit entre-temps est refusé comme avant, dit comme
 //  avant, et sa valeur est préservée comme avant.
 // ============================================================
-const schreibSchlangen=new Map();async function dokumenteNachspielen(key,json,erw){const kol=()=>{const k=new Error("Kollision: "+key);k.kollision=true;return k;};let liste;try{liste=JSON.parse(json);}catch{liste=null;}if(!Array.isArray(liste))throw kol();const frisch=await window.storage.get(key,true);if(erw&&erw.v!=null&&frisch&&frisch.version!=null&&frisch.version!==erw.v)throw kol();let server;try{server=frisch&&frisch.value!=null?JSON.parse(frisch.value):[];}catch{throw kol();}const da=new Map((Array.isArray(server)?server:[]).filter((d)=>d&&d.id).map((d)=>[d.id,JSON.stringify(d)]));let v=frisch?frisch.version:null,fiche=false;for(const d of liste){if(!d||typeof d!=="object"||!d.id||da.get(d.id)===JSON.stringify(d))continue;const r=await window.storage.dokSetzen(key,d,v);if(!r||!r.ok)throw kol();v=r.version;if(r.cas==="fiche")fiche=true;}return fiche?{version:v,cas:"fiche"}:{version:v};}export async function sEntfernen(rohKey,ids){const key=echteKey(rohKey);if(!SCHRUMPF_SCHLUESSEL.test(key))throw new Error("sEntfernen: "+key);const weg=[...new Set((ids||[]).filter(Boolean))];if(!weg.length)return{ok:true,entfernt:[]};if(DEMO||!istTeamModus()||typeof window.storage.entfernen!=="function"){const alt=await sGet(key,[]);await sSet(key,(Array.isArray(alt)?alt:[]).filter((d)=>!(d&&weg.includes(d.id))));return{ok:true,entfernt:weg};}return seriellSchreiben(key,async()=>{let r=null;for(let i=0;i<2&&!(r&&r.ok);i++){await sGet(key,[]);r=await window.storage.entfernen(key,weg,versionen.get(key));if(r&&r.grund==="kollision")kollisionMerken(key);versionen.delete(key);}await sGet(key,[]);meldeSchreiben(key);if(!r||!r.ok){const k=new Error("Kollision: "+key);k.kollision=true;throw k;}return r;});}   // EXT-19 (3.5.2) : LA GESTE DE SUPPRESSION — seule porte qui retire des fiches de state:dokumente (RPC dokumente_entfernen, ids nommés) . La liste est relue ensuite. Les gestes qui l'emploient : lib/dokument/loeschGeste.js. dokumenteNachspielen : le rejeu de la file pour state:dokumente — FICHE PAR FICHE (dokument_setzen), les fiches qui diffèrent du serveur ; jamais la liste entière, jamais un retrait
+const schreibSchlangen=new Map();async function dokumenteNachspielen(key,json,erw,fb){const kol=(id)=>{const k=new Error(id?"Kollision: Dokument "+id+" wurde inzwischen von jemand anderem geändert — die wartende Änderung wurde NICHT darübergeschrieben":"Kollision: "+key);k.kollision=true;if(id)k.ficheKonflikt=id;return k;};let liste;try{liste=JSON.parse(json);}catch{liste=null;}if(!Array.isArray(liste))throw kol();const eigen=fb&&Array.isArray(fb.e)&&fb.e.length?new Set(fb.e.map(String)):null,basis=eigen&&fb.b&&typeof fb.b==="object"?fb.b:null,hat=(o,id)=>!!o&&Object.prototype.hasOwnProperty.call(o,id),wz=(d)=>String((d&&(d.wurzel||d.id))||""),geschrieben=new Set();let fiche=false;for(let runde=0;;runde++){const frisch=await window.storage.get(key,true);let server;try{server=frisch&&frisch.value!=null?JSON.parse(frisch.value):[];}catch{throw kol();}if(!Array.isArray(server))server=[];const da=new Map(server.filter((d)=>d&&d.id).map((d)=>[d.id,JSON.stringify(d)]));const bewegt=!!(erw&&erw.v!=null&&frisch&&frisch.version!=null&&frisch.version!==erw.v);let v=frisch?frisch.version:null,offen=false,nochmal=false;if(bewegt)fiche=true;for(const d of liste){if(!d||typeof d!=="object"||!d.id||geschrieben.has(d.id)||da.get(d.id)===JSON.stringify(d))continue;if(!bewegt){const r=await window.storage.dokSetzen(key,d,v);if(!r||!r.ok)throw kol();v=r.version;geschrieben.add(d.id);if(r.cas==="fiche")fiche=true;continue;}if(eigen&&!eigen.has(String(d.id)))continue;if(hat(basis,d.id)){const w=wz(d);if((da.has(d.id)?da.get(d.id):null)!==basis[d.id]||server.some((x)=>x&&x.id&&wz(x)===w&&!geschrieben.has(x.id)&&(!hat(basis,x.id)||da.get(x.id)!==basis[x.id])))throw kol(d.id);const r=await window.storage.dokSetzen(key,d,v);if(r&&r.ok){v=r.version;geschrieben.add(d.id);continue;}if(r&&r.grund==="kollision"&&runde<NACHSPIEL_RUNDEN){nochmal=true;break;}throw kol(d.id);}let r=null;for(let i=0;i<NACHSPIEL_RUNDEN&&!(r&&r.ok);i++){r=await window.storage.dokSetzen(key,d,erw.v);if(!r||r.grund!=="kollision")break;}if(r&&r.ok){v=r.version;geschrieben.add(d.id);continue;}if(!r||r.grund!=="kollision")throw kol();if(eigen)throw kol(d.id);offen=true;}if(nochmal)continue;if(offen)throw kol();return fiche?{version:v,cas:"fiche"}:{version:v};}}const NACHSPIEL_RUNDEN=3;function ficheBasisVorher(key){if(!SCHRUMPF_SCHLUESSEL.test(key))return undefined;const alt=ausstandLesen()[key];return alt?(alt.fb||null):undefined;}function ficheBasisMerken(key,teil,fbAlt){if(!SCHRUMPF_SCHLUESSEL.test(key)||fbAlt===null)return;const o=ausstandLesen();if(!o[key])return;const id=teil&&teil.dok&&typeof teil.dok==="object"&&teil.dok.id?String(teil.dok.id):"";if(!id){if(o[key].fb){const n={...o[key]};delete n.fb;ausstandSchreiben({...o,[key]:n});}return;}const fb={e:[...new Set([...(fbAlt&&Array.isArray(fbAlt.e)?fbAlt.e:[]),id])]};if(fbAlt&&fbAlt.b&&typeof fbAlt.b==="object")fb.b=fbAlt.b;ausstandSchreiben({...o,[key]:{...o[key],fb}});}function ficheBasisNachtragen(key,teil){const o=ausstandLesen(),fb=o[key]&&o[key].fb,id=teil&&teil.dok&&typeof teil.dok==="object"&&teil.dok.id?String(teil.dok.id):"";if(!SCHRUMPF_SCHLUESSEL.test(key)||!fb||!Array.isArray(fb.e)||!id||!fb.e.includes(id)||(fb.b&&Object.prototype.hasOwnProperty.call(fb.b,id)))return;let l;try{l=JSON.parse(localStorage.getItem("spiegel:"+key)||"null");}catch{l=null;}if(!Array.isArray(l))return;const b={...(fb.b||{})},w=String(teil.dok.wurzel||id);for(const x of l)if(x&&x.id&&(x.id===id||String(x.wurzel||x.id)===w)&&!Object.prototype.hasOwnProperty.call(b,x.id))b[x.id]=JSON.stringify(x);if(!Object.prototype.hasOwnProperty.call(b,id))b[id]=null;ausstandSchreiben({...o,[key]:{...o[key],fb:{...fb,b}}});}export async function sEntfernen(rohKey,ids){const key=echteKey(rohKey);if(!SCHRUMPF_SCHLUESSEL.test(key))throw new Error("sEntfernen: "+key);const weg=[...new Set((ids||[]).filter(Boolean))];if(!weg.length)return{ok:true,entfernt:[]};if(DEMO||!istTeamModus()||typeof window.storage.entfernen!=="function"){const alt=await sGet(key,[]);await sSet(key,(Array.isArray(alt)?alt:[]).filter((d)=>!(d&&weg.includes(d.id))));return{ok:true,entfernt:weg};}return seriellSchreiben(key,async()=>{let r=null;for(let i=0;i<2&&!(r&&r.ok);i++){await sGet(key,[]);r=await window.storage.entfernen(key,weg,versionen.get(key));if(r&&r.grund==="kollision")kollisionMerken(key);versionen.delete(key);}await sGet(key,[]);meldeSchreiben(key);if(!r||!r.ok){const k=new Error("Kollision: "+key);k.kollision=true;throw k;}return r;});}   // EXT-19 (3.5.2) : LA GESTE DE SUPPRESSION — seule porte qui retire des fiches de state:dokumente (RPC dokumente_entfernen, ids nommés) . La liste est relue ensuite. Les gestes qui l'emploient : lib/dokument/loeschGeste.js. dokumenteNachspielen : le rejeu de la file pour state:dokumente — FICHE PAR FICHE (dokument_setzen), les fiches qui diffèrent du serveur ; jamais la liste entière, jamais un retrait
 function seriellSchreiben(key,fn){
   const vorher=schreibSchlangen.get(key)||Promise.resolve();
   const starten=()=>mitSchreibFrist(fn(),key),lauf=vorher.then(starten,starten);   // un échec précédent ne bloque jamais la file ; la BORNE est en fin de fichier
@@ -795,7 +795,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKont
   if(istTeamModus()){
     const json=JSON.stringify(val);
     if(gleichGeschrieben(key,json,ent,teil))return;   // EGRESS-WEITERE (29.10.2026) : `state:verwaltung` réécrit à l'identique → rien ne part, la version ne bouge pas, personne ne relit
-    ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();   // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
+    const fbAlt=ficheBasisVorher(key);ausstandMerken(key,json,"netz",versionen.get(key)||spiegelStandLesen(key));if(ent)ausstandEntfernenMerken(key,ent);ficheBasisMerken(key,teil,fbAlt);return seriellSchreiben(key,async()=>{if(outboxIdbAn())await outboxDepot();   // EXT-31 P06 : déposé en IndexedDB avant le réseau. SIM5 : DEPOSER AVANT D'ATTENDRE (doctrine B). Un geste retenu DEVANT le reseau n'existait que dans la memoire de l'onglet : le fermer perdait la saisie. C'est mot pour mot la doctrine de `schreibungVormerken` (plus bas) — `localStorage` est synchrone, il est ecrit avant que la page ne meure — et le depot ne fait jamais doublon : `ausstandErledigt(key)` le retire des que l'ecriture aboutit. Pose SUR CETTE LIGNE et non au-dessus : `storage.js` est cite par numero de ligne par le LAUF 4.
     // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
     // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
     // donc AVANT que celle qui nous précède dans la file ait répondu. On la
@@ -804,11 +804,11 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKont
     if(memUnsicher.has(key)&&!(teil&&teil.dok))nachKollision.add(key);if(!versionen.has(key)&&!nachKollision.has(key)&&zuletztBekannt.has(key))versionen.set(key,zuletztBekannt.get(key));zuletztBekannt.delete(key);if(nachKollision.has(key)&&!versionen.has(key)){   // SIM5 conf2 : jamais d'upsert aveugle sur une cle deja lue
       const warSchon460=ausstandHat(key);ausstandMerken(key,json,"kollision");ausstandBasisMerken(key,spiegelLesen(key,undefined),warSchon460);
       const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
-    try{const r=ent&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,json,versionen.get(key),ent.ids,ent.grund):teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
+    try{const vorV=versionen.get(key);const r=ent&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,json,versionen.get(key),ent.ids,ent.grund):teil&&teil.dok&&typeof window.storage.setTeil==="function"?await window.storage.setTeil(key,json,versionen.get(key),teil):await window.storage.set(key,json,versionen.get(key));
       sitzungWiederDa();       // l'écriture est passée : la session est vivante
       // Notre écriture devient la nouvelle référence : deux écritures de suite
       // dans le même onglet passent sans relire.
-      const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}
+      const fremdKonto=kGen!==kontoGen||kontoJetzt()!==werteKonto;if(!fremdKonto){versionen.set(key,{da:true,v:r&&r.version!=null?r.version:null});memVersion.set(key,versionen.get(key).v);memUnsicher.delete(key);}if(!fremdKonto&&!ent&&teil&&teil.dok&&r&&r.teil===true)ficheMelden(key,teil.dok,vorV,r);   // K4-WELLE (Köpfe-Delta)
       if(!fremdKonto)spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
       if(!fremdKonto)spiegel(key,json);ausstandErledigt(key,json);if(!fremdKonto&&r&&r.cas==="fiche"){versionen.delete(key);memUnsicher.add(key);nachKollision.add(key);await sGet(key);}}   /* EXT-28 D2 : écrite par le CAS de la fiche (read_from["dokumente:cas"]) — la version neuve porte les fiches des autres, que `json` n'a pas : relire la clé, valeur et version ensemble */   // S010 : `json` À DESSEIN — une réponse qui arrive APRÈS sa borne ne retire que CE QU'ELLE A ENVOYÉ, jamais la saisie suivante (le garde est l.1186). Sur le chemin normal, le dépôt de la l.711 EST ce `json` : il sort comme avant.
     catch(e){
@@ -869,7 +869,7 @@ export async function sSet(rohKey,val,teil){const key=echteKey(rohKey);werteKont
       // démarrage à froid sans réseau produisait une entrée de file SANS
       // attente — donc un rejeu inconditionnel, qui écrase (en-tête plus
       // haut, `spiegelStandLesen`).
-      const gemerkt=ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));
+      const gemerkt=ausstandErwartungMerken(key,versionen.get(key)||spiegelStandLesen(key));if(teil&&teil.dok)ficheBasisNachtragen(key,teil);
       spiegel(key,json);   // l'écran garde ce que l'utilisateur vient de saisir
       // Le refus définitif est ANNONCÉ, après la mise en file : rien n'est
       // perdu, mais l'écran ne dira pas « enregistré » pour un « non » ferme.
@@ -1089,7 +1089,7 @@ function ausstandMerken(key,json,grund="netz",erwartung=undefined){
   // n°404 : UNE entrée par clé, et la cause de la DERNIÈRE écriture fait foi.
   o[key]={json,ts:Date.now(),grund:BEKANNTE_GRUENDE.has(grund)?grund:"netz"};
   // R24/A10⑧ : la signature du compte, seulement quand elle est CONNUE.
-  if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
+  if(konto)o[key].konto=konto;{const alt=ausstandLesen()[key];const i=schreibQuittungAn()?(alt&&alt.intent&&alt.json===json?alt.intent:neueIntent()):null;if(i)o[key].intent=i;}/* EXT-33 S03 : l'intention naît au dépôt (même saisie, même intention) */if(ausstandLesen()[key]&&ausstandLesen()[key].entfernen)o[key].entfernen=ausstandLesen()[key].entfernen;{const a=ausstandLesen()[key];if(a&&a.fb&&a.json===json)o[key].fb=a.fb;}/* K4-NACHSPIELEN (r363.1) : la base des fiches reste avec la MÊME saisie */if(erwartung&&typeof erwartung==="object")o[key].erw={da:!!erwartung.da,v:erwartung.v==null?null:erwartung.v};   // W2 P06 (26.10.2026) : l'attente voyage dans le MÊME dépôt — une écriture de la file globale par saisie au lieu de deux (en ligne : dépôt + retrait, plus trois). SUITE NOMMÉE, pas cette vague : la file dans IndexedDB, une entrée par clef, avec reprise de la file `ausstand:schreiben` existante
   return ausstandSchreiben(o);
 }function ausstandEntfernenMerken(key,ent){const o={...ausstandLesen()};if(!o[key])return;const alt=o[key].entfernen;o[key]={...o[key],entfernen:{ids:[...new Set([...(alt?alt.ids:[]),...ent.ids])],grund:ent.grund!=null?ent.grund:alt?alt.grund:null}};ausstandSchreiben(o);}   // 3.5.4 (Listen-Wache) : la file garde les entrées annoncées — le rejeu repart par la geste, jamais par une écriture entière qui perd
 // 03.09.2026, agents — LA VERSION LUE VOYAGE AVEC LA SAISIE (`erw`), et le
@@ -1459,7 +1459,7 @@ async function ausstandSendenIntern(){
       // S085-4 : on retient CE qu'on envoie, pour ne retirer de la file que
       // cela — et pas une saisie arrivee entre-temps.
       const gesendetJson=o[key].json;
-      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;return o[key].entfernen&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,o[key].json,o[key].erw&&o[key].erw.v!=null?o[key].erw:null,o[key].entfernen.ids,o[key].entfernen.grund):SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
+      const r=await seriellSchreiben(key,async()=>{await teilVorlesen(key);const jetzt=ausstandLesen()[key];if(!jetzt||jetzt.json!==gesendetJson)return UEBERHOLT;return o[key].entfernen&&typeof window.storage.setMitEntfernen==="function"?await window.storage.setMitEntfernen(key,o[key].json,o[key].erw&&o[key].erw.v!=null?o[key].erw:null,o[key].entfernen.ids,o[key].entfernen.grund):SCHRUMPF_SCHLUESSEL.test(key)&&typeof window.storage.dokSetzen==="function"?await dokumenteNachspielen(key,o[key].json,o[key].erw,o[key].fb):await window.storage.set(key,o[key].json,o[key].erw);});if(r===UEBERHOLT)continue;   // r35 : la part d'abord (fin du fichier). R3.4 (Kraftstoff zu langsam) : `sSet` dépose AVANT le réseau ; le rejeu qui tombe pendant voyait ce dépôt et le RENVOYAIT (même valeur, même version → 2e PATCH à 0 ligne / PT409, puis fusion et 3e écriture). Jugé À SON TOUR dans la file de la clé, APRÈS la lecture de la part et juste avant l'envoi : ce que l'écriture vivante a déjà envoyé (ou remplacé) n'est plus à nous.
       // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
       // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
       // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour
@@ -1508,13 +1508,13 @@ async function ausstandSendenIntern(){
       // en differe. Elle reste dans la file (rien n'est perdu), elle porte
       // desormais son motif, et — comme au n°404 — elle attend un geste
       // (`ausstandBestaetigen`) au lieu de repartir seule par-dessus l'autre.
-      if(istKollision(e)){ausstandGrundSetzen(key,"kollision");try{if(await ausstandSelbstErledigen(key,{...o[key],grund:"kollision"},{serverStand:e.serverStand||null})==="gesendet"){gesendet++;continue;}}catch{/* repart seule au tour suivant */}zurueckgehalten++;
+      if(istKollision(e)&&e.ficheKonflikt){teilVerweigertMerken(key);zurueckgehalten++;if(!abbruch)abbruch={grund:"kollision",key};console.warn("[storage] "+e.message+":",key);continue;}if(istKollision(e)){ausstandGrundSetzen(key,"kollision");try{if(await ausstandSelbstErledigen(key,{...o[key],grund:"kollision"},{serverStand:e.serverStand||null})==="gesendet"){gesendet++;continue;}}catch{/* repart seule au tour suivant */}zurueckgehalten++;
         // La collision RETIENT une saisie qui ne repartira plus seule : c'est
         // une coupure, même si la boucle continue. La PREMIÈRE fait foi — la
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
         if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
-      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
+      if(istSchrumpfRefus(e))schrumpfRefusMelden(key);if(istVerweigert(e)&&teilSchluessel(key)){teilVerweigertMerken(key,e);zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};continue;}if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
       // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
       // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
       if(!netzFehler)netzFehler=key;
@@ -2351,7 +2351,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   spiegelStandMerken(key,versionen.get(key));
   nachKollision.delete(key);MEM[key]=wert;memVersion.set(key,versionen.get(key).v);spiegel(key,json);
   sitzungWiederDa();
-  ausstandErledigt(key,eintrag.json);basisVergessen(key);if(!h.durch)rejeuMelden(key,json);
+  ausstandErledigt(key,eintrag.json);basisVergessen(key);rejeuMelden(key,json);   // K1-OFFLINE G36 (Befund 4) : passée par l'envoi conditionnel (`h.durch`), la semaine rejoint AUSSI les tables
   meldeSchreiben(key);
   if(!imVerlauf)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
   return"gesendet";
@@ -2540,23 +2540,23 @@ async function teilVorlesen(key){
   if(s&&typeof s.teilVorlesen==="function"&&teilSchluessel(key))await s.teilVorlesen(key);
 }
 function teilWartet(eintrag){
-  return !!eintrag&&eintrag.grund==="teil_verweigert"&&Number.isFinite(eintrag.teilAm)&&Date.now()-eintrag.teilAm<TEIL_PAUSE_MS;
+  return !!eintrag&&eintrag.grund==="teil_verweigert"&&(teilAutoAus(eintrag)||Number.isFinite(eintrag.teilAm)&&Date.now()-eintrag.teilAm<TEIL_PAUSE_MS);   // K4-TEIL-ABGELEHNT : après TEIL_AUTO_MAX refus, plus de relance seule (fin du fichier)
 }
-function teilVerweigertMerken(key){
+function teilVerweigertMerken(key,e){
   const o=ausstandLesen();
   if(!o[key])return;
-  ausstandSchreiben({...o,[key]:{...o[key],grund:"teil_verweigert",teilAm:Date.now()}});
+  ausstandSchreiben({...o,[key]:{...o[key],grund:"teil_verweigert",teilAm:Date.now(),teilFehler:teilFehlerArt(e),teilVersuche:(Number(o[key].teilVersuche)||0)+1}});
   console.warn("[storage] Teil-Schreibung abgelehnt — bleibt in der Warteschlange:",key);
 }
 /** Les saisies d'une clé « à part » que le serveur a refusées : elles restent
  *  dans la file, le bandeau les dit. */
 export function teilAbgelehnteSchreibungen(){
-  return ausstehendeSchreibungen().filter((x)=>x.grund==="teil_verweigert");
+  return ausstehendeSchreibungen().filter((x)=>x.grund==="teil_verweigert").map(teilMitGrund);   // K4-TEIL-ABGELEHNT : avec le motif en allemand (fin du fichier)
 }
 /** « Erneut versuchen » : la pause tombe, la file repart maintenant. */
 export async function teilErneutSenden(){
   const o=ausstandLesen();let n=false;
-  for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0};n=true;}
+  for(const k of Object.keys(o))if(o[k]&&o[k].grund==="teil_verweigert"){o[k]={...o[k],teilAm:0,teilVersuche:0};n=true;}
   if(n)ausstandSchreiben({...o});
   return ausstandSenden();
 }
@@ -2564,7 +2564,7 @@ export async function teilErneutSenden(){
 // ============================================================
 //  28.10.2026 · EXT-33 · S03 (Audit 26.10 ; Koordinator #20, point 6) —
 //  L'INTENTION D'ÉCRITURE ET SA QUITTANCE. Schalter `v2:schreib_quittung`
-//  (localStorage, "1" = allumé), ÉTEINT par défaut : éteint, aucune intention ne naît
+//  (localStorage "1", ou app_config `schreib_quittung`="an" ; "aus" freine tout), ÉTEINT par défaut : éteint, aucune intention ne naît
 //  (aucun en-tête) et `quittungErledigt` ne demande rien — le chemin
 //  d'aujourd'hui, à l'identique.
 //  Allumé : chaque écriture de la file porte une intention stable (`intent`, née
@@ -2578,11 +2578,11 @@ export async function teilErneutSenden(){
 //  Banc : __tests__/ext33-s03-schreib-quittung.test.js
 // ============================================================
 const SCHREIB_QUITTUNG_SCHALTER="v2:schreib_quittung";
-function schreibQuittungAn(){try{return typeof localStorage!=="undefined"&&localStorage.getItem(SCHREIB_QUITTUNG_SCHALTER)==="1";}catch{return false;}}
+let schreibQuittungTeam=null;export function schreibQuittungTeamSetzen(w){schreibQuittungTeam=w==="an"?"an":w==="aus"?"aus":null;}function schreibQuittungAn(){if(schreibQuittungTeam==="aus")return false;let l;try{l=typeof localStorage!=="undefined"?localStorage.getItem(SCHREIB_QUITTUNG_SCHALTER):null;}catch{l=null;}return l==="1"||(schreibQuittungTeam==="an"&&l!=="0");}   // K3-GPT-S03 (30.10) : + le Schalter d'ÉQUIPE app_config `schreib_quittung` (backendFlag.js) — "aus" = frein pour tous, prime sur le local ; absent = le local seul, comme avant
 function neueIntent(){try{return typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():null;}catch{return null;}}
 // L'adaptateur (supabase.js) lit l'intention de la clé au moment d'écrire ; Schalter éteint : rien.
 intentQuelleSetzen((key,wert)=>{if(!schreibQuittungAn())return null;const e=ausstandLesen()[key];return e&&e.intent&&e.json===wert?e.intent:null;});   // seule la saisie de CETTE intention la porte
-import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre)
+import { intentQuelleSetzen } from "./schreibIntent.js"; import { kollisionMerken } from "./kollisionSpur.js"; import { leseFehlerMelden, leseFehlerFrei, leseFehlerLeserSetzen } from "./leseFehler.js"; leseFehlerLeserSetzen(sGet);   // 29.10 Kollisions-Spur · 30.10 G6 Lesefehler (ligne neutre)
 async function quittungErledigt(key,e){
   if(!schreibQuittungAn()||!e||!e.intent||typeof window==="undefined"||!window.storage||typeof window.storage.quittung!=="function")return false;
   let q;try{q=await window.storage.quittung(e.intent);}catch{return false;}
@@ -2637,3 +2637,35 @@ export async function sChatBilanz(rohGruppen,mich=null,dedup=true){if(DEMO||!ist
 let werteKonto=null,kontoGen=0;
 export function kontoWerteVergessen(){kontoGen++;geprueftWerte.clear();Map.prototype.clear.call(versionen);versionen.parken=null;zuletztBekannt.clear();}
 function werteKontoAngleichen(){const id=kontoJetzt();if(id===werteKonto)return;const vorher=werteKonto;werteKonto=id;kontoWerteVergessen();if(vorher!==null){for(const k of Object.keys(MEM))delete MEM[k];memVersion.clear();memUnsicher.clear();spiegelVergessen();}}
+// ============================================================
+//  30.10.2026 · K4-TEIL-ABGELEHNT (r363.1, Koordinator #43 6522210824 /
+//  6522328030) — LE BANDEAU DIT POURQUOI, ET LA FILE NE MARTÈLE PLUS.
+//  « 1 Eingabe konnte nicht gesendet werden — Material » ne disait que la clé.
+//  `teil_verweigert` naît à UN seul endroit : le rejeu d'une clé « à part »
+//  (kvEigen.js, EIGEN_SCHLUESSEL) que le serveur refuse par un 4xx
+//  (`istVerweigert`, dans `ausstandSenden`). On garde désormais la NATURE du
+//  refus (code et statut, jamais le texte du serveur) et le bandeau la dit en
+//  allemand. Un refus qui revient TEIL_AUTO_MAX fois ne repart plus seul
+//  (« Automatisch wird es nicht mehr versucht ») ; « Erneut versuchen »
+//  remet le compteur à zéro. Une collision n'arrive pas ici (`istKollision`
+//  passe avant) ; `state:dokumente` et `state:lohnsaetze` ne sont pas des clés
+//  « à part ». Banc : lib/__tests__/k4-teil-abgelehnt-grund.test.js
+// ============================================================
+export const TEIL_AUTO_MAX=3;
+function teilAutoAus(eintrag){return !!eintrag&&(Number(eintrag.teilVersuche)||0)>=TEIL_AUTO_MAX;}
+function teilFehlerArt(e){
+  const code=String(e&&e.code||"").slice(0,12),st=Number(e&&e.status),msg=String(e&&e.message||"");
+  const art=e&&e.kollision?"kollision":code==="42501"||st===403||/Keine Berechtigung/i.test(msg)?"recht"
+    :code==="PGRST202"||code==="42883"||st===404?"fehlt":code==="54000"||st===413?"zu_gross"
+    :/^(22|23)/.test(code)?"form":"sonst";
+  return {art,code:code||null,status:Number.isFinite(st)?st:null};
+}
+const TEIL_GRUND_TEXT={recht:"keine Berechtigung für diesen Eintrag",kollision:"jemand anderes hat diesen Eintrag geändert",
+  form:"der Server hat den Inhalt als ungültig abgelehnt",zu_gross:"die Eingabe ist für den Server zu groß",
+  fehlt:"die Server-Funktion fehlt noch (Update ausstehend)"};
+function teilMitGrund(x){
+  const e=ausstandLesen()[x.key]||{},f=e.teilFehler||null;
+  const art=f&&f.art?f.art:null;
+  const teilText=!art?"vom Server abgelehnt":TEIL_GRUND_TEXT[art]||`vom Server abgelehnt (Code ${f.code||f.status||"?"})`;
+  return {...x,teilGrund:art,teilText,teilVersuche:Number(e.teilVersuche)||0,teilAutoAus:teilAutoAus(e)};
+}

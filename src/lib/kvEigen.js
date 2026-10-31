@@ -23,7 +23,7 @@
  *  exige l'égalité. */
 export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation", "state:fuhrpark", "state:verwaltung",
   // 27.10.2026 — sans montants par personne pour qui n'a pas lohn.betraege_lesen (20261027040400)
-  "state:monatsabschluss", "state:zeitbefunde",
+  "state:monatsabschluss", "state:zeitbefunde", "state:buerokonfig", "state:bueroabschluss",   // + QCM C3 b 30.10.2026 : Fixgehalt et photo Büro par personne (20261031138200)
   // 27.10.2026 — sans PIN ni part personnelle des autres fiches (20261027040750)
   "app:stammdaten",
   // 27.10.2026 — Anträge (MA : les siens, l'absence des autres), dispoprofiles (20261027040770)
@@ -40,6 +40,8 @@ export const eigenSchluessel = (key) => { const g = grund(key);
   return EIGEN_SCHLUESSEL.some((k) => (k.endsWith("*") ? g.startsWith(k.slice(0, -1)) : g === k)); };
 
 const OHNE_RPC = (error, status) => !!error && (error.code === "PGRST202" || error.code === "42883" || status === 404);
+/** Das Bündel war dem Server zu schwer (statement timeout, 5xx) : stückeln statt aufgeben. */
+const ZU_SCHWER = (error, status) => !!error && (error.code === "57014" || [500, 502, 503, 504].includes(Number(status != null ? status : error.status)));
 
 /** La mémoire « lu en part » d'un magasin : `merken`, `hat`, `vergessen`. */
 export function eigenGedaechtnis() {
@@ -86,11 +88,23 @@ export async function eigenVieleLesen(client, keys, { abbruch = (q) => q, mitSta
   const teile = [];
   for (let i = 0; i < liste.length; i += EIGEN_VIELE_MAX) teile.push(liste.slice(i, i + EIGEN_VIELE_MAX));
   const rest = [];
-  await Promise.all(teile.map(async (teil) => {
+  // K1-FEHLER-EIGEN-VIELE (30.10.2026) : ein Bündel, das am Server scheitert (statement timeout 57014 / 5xx),
+  // wird halbiert und erneut gelesen, zuletzt einzeln (je Schlüssel ein eigenes Budget) — nichts fällt weg ;
+  // erst ein Fehler des Einzelaufrufs kommt beim Aufrufer an. Andere Fehler wie bisher.
+  const lesen = async (teil) => {
+    if (vieleFehlt) { rest.push(...teil); return; }
     const { data, error, status } = await abbruch(client.rpc("app_state_eigen_viele_lesen", { p_keys: teil }));
-    if (error) { if (OHNE_RPC(error, status)) { vieleFehlt = true; rest.push(...teil); return; } throw mitStatus(error, status); }
+    if (error) {
+      if (OHNE_RPC(error, status)) { vieleFehlt = true; rest.push(...teil); return; }
+      if (!ZU_SCHWER(error, status)) throw mitStatus(error, status);
+      if (teil.length === 1) { aus[teil[0]] = await einzeln(teil[0]); return; }
+      const h = Math.ceil(teil.length / 2);
+      await lesen(teil.slice(0, h)); await lesen(teil.slice(h));
+      return;
+    }
     for (const k of teil) aus[k] = teilAusAntwort(k, data && typeof data === "object" ? data[k] : null);
-  }));
+  };
+  await Promise.all(teile.map(lesen));
   if (rest.length) await alleEinzeln(rest);
   return aus;
 }
@@ -132,3 +146,22 @@ export function quelleWiederDa(key) { if (QUELLE_FEHLT.delete(grund(key))) quell
 export const quelleFehltListe = () => [...QUELLE_FEHLT];
 /** Hört auf « Quelle fehlt » ; rend la fonction qui se désabonne. */
 export function aufQuelleFehlt(f) { QUELLE_HOERER.add(f); return () => QUELLE_HOERER.delete(f); }
+
+// ============================================================
+//  K3-COCKPIT-08 · K08.3b (30.10.2026) — DIE ERSTE SCHREIBUNG EINES
+//  TEIL-SCHLÜSSELS, DESSEN ZEILE NOCH FEHLT.
+//
+//  Gemessen am Schirm (Staging, Einsatzleitung) : state:zeitbefunde fehlte,
+//  app_state_eigen_lesen rendet `null`, `eigenGelesen` blieb leer — `set` nahm
+//  REST (`insert … select("version")`), das RETURNING scheiterte an der
+//  SELECT-Policy (Lesematrix scharf) : 403, Herkunft und Korrekturen verloren.
+//  Der Server legt die Zeile über die Part selbst an (20261029180600). Die
+//  Regel : nur ein Teil-Schlüssel, nur wenn die Sitzung die Zeile NICHT ganz
+//  gelesen hat, nur nach einem Rechte-Refus (42501/403) — sonst bleibt er.
+//  Banc : src/__tests__/cockpit-k08/k08-3b-zusatz-erstschreiben-*.test.js
+// ============================================================
+export function teilRueckfall(key, fehler, erwartung) {
+  if (!eigenSchluessel(key) || !fehler || fehler.kollision) return false;
+  if (erwartung && erwartung.da) return false;
+  return fehler.code === "42501" || fehler.status === 403;
+}

@@ -137,6 +137,10 @@ export const DOKUMENT_REFUS = {
   pflichtfelder_offen:   "Pflichtangaben fehlen — das Dokument kann so nicht hinausgehen",
   keine_unterschrift_ohne_rueckgabe:
     "Ohne hinterlegte Rückgabe wird keine Unterschrift angenommen",
+  // DOK-SCHLANK B (#43 6533064417) — « neueVersion nur bei echter
+  // Inhaltsänderung ». Mesuré en Prod : 674 des 880 versions dépassées sont
+  // nées en une semaine sans qu'un contenu ait bougé.
+  inhalt_unveraendert:   "Der Inhalt ist unverändert — es entsteht keine neue Version",
   eingefroren:           "Unterschriebene und archivierte Dokumente werden nicht überschrieben",
   unbekannte_schicht:    "Unbekannte Wahrheitsschicht",
   kein_feldname:         "Ohne Feldnamen",
@@ -1018,6 +1022,33 @@ export function rueckgabeHinterlegen(dok, eintrag, { jetzt = null } = {}) {
 }
 
 // ------------------------------------------------------------
+//  L'EMPREINTE DU CONTENU — UNE SEULE, POUR TOUT LE MONDE.
+//
+//  DOK-SCHLANK B (#43 6533064417, mesure de Prod du 30.10) : sur 880 versions
+//  dépassées, 674 sont nées dans la seule semaine du 26.10 par le défaut du
+//  planFolger — sans qu'un contenu ait bougé. « Veraltet » veut dire « le
+//  contenu a changé », pas « le plan a été enregistré plus tard » (décision du
+//  Inhaber, R35, 27.10).
+//
+//  CE QUI COMPTE COMME CONTENU : l'AKTE, la période, les champs, les tableaux
+//  et la liste « zu ergänzen ». Rien d'autre — ni l'heure, ni qui a écrit, ni
+//  le rang de version : ce sont des faits SUR la version, pas son contenu.
+//  Les deux côtés passent par `normDokument` avant d'être pesés : un champ que
+//  la forme normale complète ne doit pas passer pour un changement.
+//
+//  Elle vivait en DEUX exemplaires — `fassungInhalt.js#inhaltVon` pour la
+//  porte `nachfuehren`, et nulle part pour `neueVersion`, qui ne regardait
+//  rien. Deux copies d'une règle finissent par différer ; celle-ci est
+//  désormais ici, et `fassungInhalt.js` l'importe.
+// ------------------------------------------------------------
+/** L'empreinte du contenu d'une fiche. Égalité d'empreinte = même contenu. */
+export function inhaltSpur(dok) {
+  const d = normDokument(dok);
+  if (!d) return "";
+  return JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
+}
+
+// ------------------------------------------------------------
 //  LES VERSIONS CHAÎNÉES.
 // ------------------------------------------------------------
 /**
@@ -1026,10 +1057,34 @@ export function rueckgabeHinterlegen(dok, eintrag, { jetzt = null } = {}) {
  *  La version de départ n'est PAS modifiée (F4 : « toute régénération crée une
  *  version neuve reliée, jamais une réécriture »).
  */
-export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", felder = null, tabellen = null, zuErgaenzen = null } = {}) {
+export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", felder = null, tabellen = null, zuErgaenzen = null, nurBeiAenderung = null } = {}) {
   const d = normDokument(dok);
   if (!d) return { refus: refus("unbekannter_zustand", { zustand: null }) };
   if (!txt(id)) return { refus: refus("kein_feldname") };
+  // DOK-SCHLANK B — LA SECONDE SERRURE. `nachfuehren` compare DÉJÀ le contenu
+  // avant d'arriver ici (fassungInhalt.js#fassungKandidatGleich) ; cette garde
+  // ne la remplace pas, elle la DOUBLE, pour que retirer la première ne
+  // suffise pas à refaire naître 674 versions vides. Elle est OPTIONNELLE :
+  // `versionAnlegen` (un clic humain sur « Neue Version ») et la régénération
+  // de F4 (« toute régénération crée une version neuve reliée ») gardent leur
+  // comportement — on ne leur impose pas une règle qu'elles n'ont pas demandée.
+  // `nurBeiAenderung` porte l'AKTE et la période du candidat, sans quoi une
+  // chaîne dont le numéro d'AKTE naît après la version précédente serait
+  // refusée alors que quelque chose a bien changé.
+  if (nurBeiAenderung) {
+    const ctx = typeof nurBeiAenderung === "object" ? nurBeiAenderung : {};
+    const kandidat = normDokument({
+      ...d,
+      akte: txt(ctx.akte) || d.akte || null,
+      zeitraum: ctx.zeitraum === undefined ? d.zeitraum : (ctx.zeitraum || null),
+      felder: felder === null ? d.felder : felder,
+      tabellen: tabellen === null ? d.tabellen : tabellen,
+      zuErgaenzen: zuErgaenzen === null ? d.zuErgaenzen : zuErgaenzen,
+    });
+    if (inhaltSpur(kandidat) === inhaltSpur(d)) {
+      return { refus: refus("inhalt_unveraendert", { id: d.id, version: d.version }) };
+    }
+  }
   const neu = normDokument({
     ...d,
     id: txt(id),

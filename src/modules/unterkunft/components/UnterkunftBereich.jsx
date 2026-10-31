@@ -14,14 +14,14 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
-  unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK } from "../repository.js"; import { planFreigaben, sucheSichtbarFuer } from "../planFreigabe.js"; import { ortDesDossiers } from "../planFreigabe.js"; import { mitElBerechtigung } from "../elPrime.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js";
+  unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK, UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY, UNTERKUNFT_REGELN_KEY } from "../repository.js"; import { planFreigaben, sucheSichtbarFuer } from "../planFreigabe.js"; import { ortDesDossiers } from "../planFreigabe.js"; import { mitElBerechtigung } from "../elPrime.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../elMarke.js";
 // 01.10.2026 — `bettFuerBaustelle` remplace `maUnterkunftAm` NU : un lit
 // rattaché à un AUTRE chantier n'est pas un lit ici, et cet écran le prenait
 // pour tel (le dossier sortait en « Unterkunft vorhanden » sans comparaison).
 import { REGELN_STANDARD } from "../logic.js";
 import { niemandVorOrt } from "../../../lib/woche.js";
 import { gleicherName } from "../../../lib/format.js";
-import { heuteIso } from "../../../lib/dates.js";
+import { heuteIso } from "../../../lib/dates.js"; import { leseZustand } from "../../../lib/leseZustand.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";
 // F2 (update 13, Wortlaut 219) : la Schicht de nuit se lit dans l'horaire du
 // plan, et pas ailleurs. La règle est pure, donc le banc la joue telle quelle.
 // WORTLAUT 269 — « le module unterkunft doit être également lié au
@@ -52,11 +52,11 @@ import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
 import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
-import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // EXT-15 : Büro-Personal wohnt nicht auf Montage
+import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import UnterkunftWoche from "./UnterkunftWoche.jsx"; import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx";   /* K1 30.10 : KW für KW + zentrales Adressen-Panel */   // EXT-15 : Büro-Personal wohnt nicht auf Montage
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
-  kraftstoffStamm = null }) {
+  kraftstoffStamm = null, stammdaten = null, mutiereStammdaten = null }) {
   // DÉCISION 51 du 01.10.2026 — L'ATTERRISSAGE SE FAIT SUR LA DÉCISION.
   // C'est le premier onglet, c'est l'objet du module, et l'Übersicht se
   // rejoint d'un clic. Une ligne, et le retour en arrière est la même ligne.
@@ -123,7 +123,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   //  (Ce drapeau est distinct de la prop `geladen` de l'Übersicht, qui garde
   //   l'ÉMISSION des avis — n°316 — et compte cinq sources différentes.)
   // ============================================================
-  const alleGeladen = qU.isSuccess && qZ.isSuccess && qV.isSuccess && qZa.isSuccess && qR.isSuccess;
+  const lese = leseZustand([qU, qZ, qV, qZa, qR]); const alleGeladen = lese.zustand === "bereit"; const ukQuellen = [UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY, UNTERKUNFT_REGELN_KEY]; const lf = useLeseFehler(ukQuellen); const ukErneut = () => Promise.all([quelleNeuLaden(ukQuellen), lese.erneut()]); // W1-j (08-B1): `isSuccess` allein liess das Skelett OHNE ENDE stehen; Fehler → Text und „Erneut versuchen“, offline → letzter Stand
 
   // §6 — qui est planifié où : l'Einsatzplanung nourrit le calcul du besoin.
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
@@ -298,10 +298,10 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <button className={seg === "uebersicht" ? "on" : ""} data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
         <button className={seg === "haeuser" ? "on" : ""} data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
         <button className={seg === "zuordnungen" ? "on" : ""} data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
-        <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
+        <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button> <button className={seg === "woche" ? "on" : ""} data-anker="unterkunft.seg-woche" onClick={() => setSeg("woche")}>📅 {tt("Woche")}</button> <button className={seg === "adressen" ? "on" : ""} data-anker="unterkunft.seg-adressen" onClick={() => setSeg("adressen")}>📍 {tt("Baustellen-Adressen")}</button>{/* K1 30.10 (Inhaber 22:55) : KW für KW + Baustellen-Adressen aus dem Modul ; 1:1 (sim5-a15 ⑤) */}
       </div>
 
-      {!alleGeladen &&
+      {lese.zustand === "fehler" && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Die Unterkünfte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} />}{alleGeladen && (lese.veraltet || !!lf) && <LeseFehlerHinweis fehler onErneut={ukErneut} className="hint" text={tt("Nicht alle Unterkunfts-Daten wurden gelesen — angezeigt wird der zuletzt bekannte Stand.")} />}{lese.zustand === "laedt" &&
         <div className="skel-karte" role="status" aria-busy="true" aria-label={tt("Lädt …")}>
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />
@@ -356,7 +356,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du
              versé, suppression d'une échéance, réouverture d'un contrat)
              consultent la même matrice que l'écran des maisons. */
-          drole={drole} />}
+          drole={drole} />} {alleGeladen && seg === "woche" && <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{seg === "adressen" && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}
     </div>
   );
 }

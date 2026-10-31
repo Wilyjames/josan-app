@@ -133,7 +133,8 @@ describe("QM1 ① le profil existe de bout en bout", () => {
 
   it("sa fiche COMMENCE par son écran d'accueil (n°156) et nomme ses Aufgaben", () => {
     expect(DROLE_DESC[QM]).toBeTruthy();
-    expect(DROLE_DESC[QM].split("·")[0].trim()).toMatch(/Postfach/);
+    expect(DROLE_DESC[QM].split("·")[0].trim()).toMatch(/QM-Übersicht/);   // 30.10.2026 · QCM C9 : son écran de métier
+    expect(DROLE_DESC[QM], "le Postfach reste nommé").toContain("Baustellen-Postfach");
     for (const mot of ["Audit-Probe", "Baustellenkontrollen", "QM-Freigabe", "Datenqualität"]) {
       expect(DROLE_DESC[QM], mot).toContain(mot);
     }
@@ -154,12 +155,14 @@ describe("QM1 ① le profil existe de bout en bout", () => {
   //  a changer la porte par laquelle il entre.
   //  CE POINT TIENT DONC LES DEUX : l atterrissage est celui de la clause, et
   //  l Ubersicht existe, en TETE de sa liste de vues, a un clic de son menu.
-  it("il atterrit sur son Baustellen-Postfach, et jamais sur le module des Projekte", () => {
-    expect(DROLE_START[QM]).toBe("postfach");
+  it("son écran de métier est la QM-Übersicht (QCM C9), et jamais le module des Projekte", () => {
+    // 30.10.2026 · QCM C9 (Inhaber-Entscheid) : « écran QM comme écran métier » — la décision que
+    // roles.js (DROLE_START.qm) attendait. Avant : le Postfach (clause 287).
+    expect(DROLE_START[QM]).toBe("qmcockpit");
     // 07.10.2026 · clause 384 (réponse 1) : il ARRIVE sur sa Lage ; son écran de
-    // MÉTIER, celui de la clause 287, reste le Postfach et se lit par metierAnsicht.
+    // MÉTIER se lit par metierAnsicht.
     expect(startAnsicht(QM)).toBe(LAGE_ANSICHT);
-    expect(metierAnsicht(QM)).toBe("postfach");
+    expect(metierAnsicht(QM)).toBe("qmcockpit");
     expect(DROLE_START[QM], "projekte signerait ses gestes « Projektmanager »").not.toBe("projekte");
     expect(DISPO_ALLOW[QM], "le Postfach est son plan de travail").toContain("postfach");
     expect(DISPO_ALLOW[QM][0], "et son Ubersicht ouvre sa liste").toBe("qmcockpit");
@@ -333,10 +336,14 @@ const SEIT_QM1 = Object.freeze([
   "auditmappe",
 ]);
 
+// 30.10.2026 · QCM LOS-R1 (Inhaber-Entscheide) : une vue EXISTANTE donnée à un profil de plus,
+// nommée ici avec sa décision — C5 b (l'Einsatzleitung attribue des tâches), B7 b (la paie voit les congés).
+const GEWAEHRT_QCM = Object.freeze({ einsatzleiter: ["todosall"], lohn: ["urlaubverw"] });
+
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
   for (const [profil, [vues, start]] of Object.entries(AUTRES)) {
     it(`${profil} garde ses ${vues} vues et son accueil « ${start} »`, () => {
-      const avantQM2 = DISPO_ALLOW[profil].filter((v) => !SEIT_QM1.includes(v));
+      const avantQM2 = DISPO_ALLOW[profil].filter((v) => !SEIT_QM1.includes(v) && !(GEWAEHRT_QCM[profil] || []).includes(v));
       expect(avantQM2, `${profil} a gagné ou perdu une vue hors de SEIT_QM1`)
         .toHaveLength(vues);
       // 07.10.2026 · clause 384 (réponse 1) : l'arrivée est la Lage pour tous ;

@@ -581,24 +581,24 @@ export default function DiagnoseView(props) {
   const backfillStarten = async () => {
     if (DEMO) { toast && toast(tt("Im Demo-Modus nicht verfügbar"), "warn"); return; }
     if (!await frage({ titel: tt("Tables aus dem KV befüllen?"), gefahr: false,
-      details: tt("Idempotent — kann mehrfach laufen."), okLabel: tt("Befüllen") })) return;
+      details: tt("Idempotent — kann mehrfach laufen. Phase 1 läuft nur, wenn die Lesequelle der Planung „kv“ ist; sonst startet nichts."), okLabel: tt("Befüllen") })) return;
     setBfBusy(true); setBfErgebnis(null);
     try {
       const { supabase } = await import("../../../supabase.js");
       // 01.10.2026 · PLAN-42, fiche 25 : UNE phase par appel. « alle » en un seul
       // appel dépassait le délai du serveur (150 s) puis sa limite de ressources.
-      const { backfillInPhasen } = await import("../backfill.js");
-      const { edgeFehler } = await import("../../../data/backendFlag.js");
-      const r = await backfillInPhasen(
+      // 30.10 · K3-DIAG-BACKFILL : phase 1 seulement sous read_from.planung = "kv" LUE ICI (PRÜFER-24 #43 6510523788, Hinweis 1 + 4).
+      const { backfillInPhasenGeschuetzt } = await import("../backfill.js");
+      const { edgeFehler, leseReadFrom } = await import("../../../data/backendFlag.js");
+      const { DIAG_BACKFILL_TABLES_AN } = await import("../../../lib/diagBackfillSchalter.js");
+      const r = await backfillInPhasenGeschuetzt(
         (phase) => supabase.functions.invoke("backfill", { body: { phase } }),
-        { fehlerText: edgeFehler });
-      // Les compteurs atteints AVANT un échec s'affichent : ils disent à quelle
-      // phase le remplissage a cassé.
-      if (!r.ok) {
-        if (r.stats) setBfErgebnis(r.stats);
-        throw new Error(`Phase ${r.phase}: ${r.fehler}`);
-      }
-      setBfErgebnis(r.stats ? r.stats : { ok: 1 });
+        { fehlerText: edgeFehler, tablesWeiter: DIAG_BACKFILL_TABLES_AN,
+          lesePlanung: async () => (await leseReadFrom()).planung });
+      // Les compteurs atteints AVANT un échec s'affichent, avec le statut :
+      // l'écran ne dit « ✓ » que pour « fertig ».
+      setBfErgebnis({ status: r.status, meldung: r.meldung, stats: r.stats });
+      if (!r.ok) throw new Error(r.meldung);
       toast && toast("✓ " + tt("Backfill abgeschlossen"));
     } catch (e) { toast && toast(tt(e.message || "Backfill fehlgeschlagen"), "err"); }
     setBfBusy(false);
@@ -1230,7 +1230,7 @@ export default function DiagnoseView(props) {
               🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phase 1+2)")}</button>
           </div>
           {bfErgebnis && <div className="fns dg-mono">
-            ✓ {Object.entries(bfErgebnis).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ")}</div>}
+            {bfErgebnis.status === "fertig" ? "✓" : "⚠ " + bfErgebnis.status} {tt(bfErgebnis.meldung || "")}{bfErgebnis.stats ? " · " + Object.entries(bfErgebnis.stats).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ") : ""}</div>}
           {/* Levier d'ÉQUIPE (24.07) : lecture kv|tables PAR DOMAINE — app_config
               read_from, appliqué à tous les navigateurs au prochain chargement
               (cache client 5 min). Retour sur KV = rollback immédiat. */}

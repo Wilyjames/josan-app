@@ -25,7 +25,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { einsaetzeImZeitraum } from "../../lib/woche.js";
 import { feiertageFuerJahr, maByName } from "../../lib/lohn.js";
 import { clean } from "../../lib/format.js";
-import { tt, ttFor } from "../../i18n.js";
+import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung,
   krankMitAU } from "./logic.js";
 
@@ -113,7 +113,7 @@ export function krankImUrlaubWirkung(a, { antraege = [], sage = stumm } = {}) {
     notificationsRepository.sende({ an: "dispo:" + rolle, typ: "krank_im_urlaub",
       prioritaet: "wichtig", id: `krank-im-urlaub:${rolle}:${a.id}${au ? ":au" : ""}`,
       titel: tt("Krank im genehmigten Urlaub — Urlaubskonto prüfen"),
-      text: txt, ziel: { view: "urlaubverw" } }).catch(() => {});
+      text: txt, ...(urlaubKontoZiel(ansichtenVon(rolle)) ? { ziel: urlaubKontoZiel(ansichtenVon(rolle)) } : {}) }).catch(() => {});   // 18-H3 (W1-e) : die Glocke zeigt je Rolle auf einen Schirm, den die Rolle öffnen kann — sonst auf keinen (Zug r363.4s : seit QCM B7, `60220d982`, hat auch Lohn „Urlaub“ im Menü ; die Wahl trifft `urlaubKontoZiel`, nicht eine feste Liste)
   sage(`⚠ ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung — Urlaubskonto prüfen")}`, "warn");
   return { tage, au };
 }

@@ -531,8 +531,14 @@
     }
    },
    "erwartet": {
-    "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+    "ergebnis": "still",
+    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80",
+    "still": {
+     "seit": "2026-10-28",
+     "grund": "R3.3 P2 : porte silencieuse — sans le droit, sautée, rien écrit ({ gesetzt: false, still: true }) ; Inhaber 28.10.2026",
+     "beleg": "src/data/repositories/planung.js:1172 déclare still: [\"praesenzSetzen\", \"praesenzVerlassen\"] (W4, 27.10.2026 : la pastille « wer plant gerade » est celle de qui PEUT planifier) ; scripts/v10/lauf4/banc/ergebnis.mjs:107 classe { gesetzt: false, still: true } en « still ». Le geste frère 2026-11-26|statistiker|falscher-akteur|planungRepository.praesenzSetzen#kontrolle porte déjà cette forme, et sa ligne de preuve porte art: \"still\" ; celui-ci attendait encore le refus d'avant r35 et sa preuve n'avait jamais été rejouée depuis."
+    }
    },
    "deckt": [
     "ansicht:plan",
@@ -541,7 +547,7 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Lohnbuchhaltung essaie planungRepository.praesenzSetzen depuis « Wochenplan » : refusé.",
+   "text": "Lohnbuchhaltung essaie planungRepository.praesenzSetzen depuis « Wochenplan » : sans le droit la porte est SAUTÉE en silence, rien n'est écrit et la pastille « wer plant gerade » ne se pose pas (R3.3 P2, Inhaber 28.10.2026).",
    "rezept": {
     "anker": [
      "plan-praesenz-tuer"

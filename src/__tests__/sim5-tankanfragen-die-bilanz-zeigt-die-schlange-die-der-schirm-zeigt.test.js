@@ -46,8 +46,11 @@ describe("Tankanfragen · la Bilanz charge la file sur la matrice", () => {
     expect(m, "la ligne de bilanzLt est lisible").toBeTruthy();
     expect(m[1], "une liste de profils recopiée décide encore du chargement")
       .not.toMatch(/\["master"/);
-    expect(m[1], "elle doit LIRE la matrice").toMatch(/ansichtenVon\(/);
-    expect(m[1], "et la vue qu'elle lit est celle de la file de carburant")
+    // QCM LOS-R1 C6 (Inhaber a, 30.10.2026) : la règle vit dans src/lib/bilanzKraftstoff.js
+    // — elle LIT toujours la matrice (« fuel »), et en plus le bloc 04 de la Bilanz.
+    const regel = m[1].includes("bilanzBrauchtKraftstoff(") ? readFileSync("src/lib/bilanzKraftstoff.js", "utf8") : m[1];
+    expect(regel, "elle doit LIRE la matrice").toMatch(/ansichtenVon\(/);
+    expect(regel, "et la vue qu'elle lit est celle de la file de carburant")
       .toMatch(/"fuel"/);
   });
 

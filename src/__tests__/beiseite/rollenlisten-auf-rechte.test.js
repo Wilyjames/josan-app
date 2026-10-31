@@ -132,7 +132,8 @@ describe("⑥ Anträge — entscheiden, sehen, zählen (antraege/logic.js, App.j
     expect(kannBearbeiten("einsatzleiter", "urlaub")).toBe(false);
   });
   it("Standard je Typ = heutige Listen (darfEntscheiden in App.jsx, Katalog)", () => {
-    const STD = { urlaub: ["chefin", "teamleiter", "master", "lohn"], krank: ["einsatzleiter", "chefin", "teamleiter", "master"], sonstige: ["chefin", "teamleiter", "master"], gespraech: ["chefin", "teamleiter", "master"], vorschuss: ["master", "chefin", "lohn"] };
+    const STD = { urlaub: ["chefin", "teamleiter", "master", "lohn", "verwaltung"],   // QCM B7 b (30.10.2026) : la Verwaltung approuve aussi
+      krank: ["einsatzleiter", "chefin", "teamleiter", "master"], sonstige: ["chefin", "teamleiter", "master"], gespraech: ["chefin", "teamleiter", "master"], vorschuss: ["master", "chefin", "lohn"] };
     for (const [typ, rollen] of Object.entries(STD))
       for (const d of ["master", "chefin", "teamleiter", "einsatzleiter", "lohn", "verwaltung", "qm"])
         expect(kannBearbeiten(d, typ), `${d} ${typ}`).toBe(rollen.includes(d));

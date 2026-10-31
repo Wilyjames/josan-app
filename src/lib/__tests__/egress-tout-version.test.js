@@ -50,7 +50,7 @@ describe("EGRESS-TOUT · le filet lit les versions d'abord", () => {
     const src = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
     expect(src).not.toMatch(/document\.hidden\)return;refresh\(\{\}\);\},120000\)/);
     expect(src).toMatch(/setInterval\(toutTick,120000\)/);
-    expect(src).toMatch(/!document\.hidden\)toutTick\(\);/);
+    expect(src).toMatch(/!document\.hidden\)toutTick\(\{sichtbar:true\}\);/);   // TOUT-FEINSCHLIFF : le retour au premier plan se signale
   });
 });
 

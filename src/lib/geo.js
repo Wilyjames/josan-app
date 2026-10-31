@@ -194,14 +194,14 @@ async function geoFrage(url,lesen){
  *  connait cette adresse », et c est un fait. */
 export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grund:"leer"};
   const key=await cacheSchluessel("geo:",slug(q));
-  if(GEO[key]!==undefined)return{punkt:GEO[key],grund:null};
+  if(GEO[key]!==undefined)return{punkt:GEO[key],grund:null,beantwortet:true};
   const st=await sGet(key,undefined);
-  if(st!==undefined&&st!==null){GEO[key]=st;return{punkt:st,grund:null};}
-  let p,grund=null;
+  if(st!==undefined&&st!==null){GEO[key]=st;return{punkt:st,grund:null,beantwortet:true};}
+  let p,grund=null,beantwortet=false; // AUDIT 10-H1 (delta C) : une source a-t-elle REPONDU (même « rien », même « pas DE ») ? `grund` ne le dit pas
   await geoPause();
   { const a=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(q),
       (j)=>(j&&j[0]?{lat:+j[0].lat,lon:+j[0].lon}:null));
-    p=a.punkt;if(a.grund)grund=a.grund;}
+    p=a.punkt;if(a.grund)grund=a.grund;else beantwortet=true;}
   // ============================================================
   //  14.08 · DÉFAUT n°140 — LE REPLI ROUVRAIT LA FRONTIÈRE.
   //
@@ -231,12 +231,12 @@ export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grun
         let p=null;
         if(f&&land==="DE")p={lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]};
         return p;});
-    p=b.punkt;if(b.grund)grund=b.grund;}
+    p=b.punkt;if(b.grund)grund=b.grund;else beantwortet=true;}
   if(!p){const simp=simplifyAddr(q);
     if(simp&&simp.toLowerCase()!==q.toLowerCase()){await geoPause();
       const c=await geoFrage("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=de&q="+encodeURIComponent(simp),
         (j)=>(j&&j[0]?{lat:+j[0].lat,lon:+j[0].lon}:null));
-      p=c.punkt;if(c.grund)grund=c.grund;}}
+      p=c.punkt;if(c.grund)grund=c.grund;else beantwortet=true;}}
   // UN POINT TROUVE EFFACE TOUT MOTIF : une source qui a refuse n a plus rien
   // a dire quand une autre a repondu.
   if(p)grund=null;
@@ -257,7 +257,7 @@ export async function geocodeMitGrund(q){q=clean(q);if(!q)return{punkt:null,grun
   // le faisait ? verifie que rien n a ECRIT cet etat juste avant ». Ici
   // c etait la ligne precedente, et c etait moi.)
   if(!grund){GEO[key]=p;if(p)cacheSchreiben(key,p);}
-  return{punkt:p,grund};}
+  return{punkt:p,grund,beantwortet};}
 
 /** Le geocodage, contrat inchange : le point, ou `null`. */
 export async function geocode(q){return (await geocodeMitGrund(q)).punkt;}
@@ -396,7 +396,7 @@ export const NAEHE_BONUS={nah:40,mittel:15,fern:-8};
 export async function adressePruefen(adresse){
   const q=clean(adresse);
   if(!q)return{status:"leer",grund:null,geprueft:false};
-  const { punkt, grund }=await geocodeMitGrund(q);
+  const { punkt, grund, beantwortet }=await geocodeMitGrund(q);
   if(punkt)return{status:"geprueft",lat:punkt.lat,lon:punkt.lon,grund:null,geprueft:true};
   // S128-6 — LE MOTIF VOYAGE. `status` ne change PAS de vocabulaire : les
   // trois ecrans qui le lisent (KraftstoffAnfrage l.131 et l.359,
@@ -406,5 +406,10 @@ export async function adressePruefen(adresse){
   // `grund` dit donc la difference a cote : `null` = « les sources ont
   // repondu, aucune ne connait cette adresse » (un fait) ; sinon le motif du
   // refus, et `geprueft: false` dit que rien n'a ete mesure.
-  return{status:"unbekannt",grund:grund||null,geprueft:false};
+  return{status:"unbekannt",grund:grund||null,geprueft:false,beantwortet:!!beantwortet}; // 10-H1 delta : `beantwortet` = une source a dit « pas en Allemagne »
 }
+// AUDIT 10-H1 (30.10.2026) — LA REGLE DE REPLI, UNE SEULE. Bloquer seulement
+// ce qui est SU : une adresse vide, ou une adresse que les sources ont
+// declaree inconnue (`grund === null`, ou une source a REPONDU : delta C, n°140 — Nominatim muet et Photon
+// « FR » ne rouvre pas la frontière). Seul le silence de TOUTES les sources continue comme hors ligne.
+export const adresseBlockiert=(r)=>!r||r.status==="leer"||(r.status!=="geprueft"&&(!r.grund||!!r.beantwortet));

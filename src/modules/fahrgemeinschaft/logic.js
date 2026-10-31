@@ -10,7 +10,7 @@
 //      fahrzeugId, fahrerId, fahrerName, plaetze,      — places PASSAGERS
 //      mitfahrer: [{ maId, name }] }
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 
 const norm = (s) => clean(s).toLowerCase();
 
@@ -289,7 +289,7 @@ export function planVorschlaege({ weeks = [], datumIso, mitarbeiter = [],
         // Liage SIMPLE : une seule paire de chantiers proches suffit — le
         // premier de chaque groupe n est plus la seule ancre.
         const nah = [...gruppen[i].baustellen].some((a) => [...gruppen[j].baustellen].some((b) => {
-          const adrA = baustellenAdr[a], adrB = baustellenAdr[b];
+          const adrA = baustellenAdresse(baustellenAdr, a), adrB = baustellenAdresse(baustellenAdr, b);   // K1 30.10 : die Lesefunktion, nicht der Schlüssel aufs Zeichen
           if (!adrA || !adrB) return false;
           const st = naehe(adrA, adrB).stufe;
           return st === "nah" || st === "mittel";
@@ -400,6 +400,20 @@ export function sitzplaetze(fahrzeug) {
   const s = +(fahrzeug && fahrzeug.sitze);
   if (s > 0) return Math.floor(s);
   return SITZE_STANDARD[clean(fahrzeug && fahrzeug.typ)] || SITZE_STANDARD.auto;
+}
+
+/** AUDIT 07-B-02 (30.10.2026) — LES PLACES D'UNE FAHRT QUAND PERSONNE NE LES
+ *  DIT. `+plaetze || 0` donnait 0 à un champ vide : chaque « Einsteigen »
+ *  finissait sur « Auto ist voll ». Un nombre > 0 vaut ; sinon les places du
+ *  véhicule (`sitzplaetze`, comme `fahrtAusVorschlag`) ; un Privatauto ou un
+ *  véhicule hors liste prend la valeur « auto ». Seule une Fahrt SANS
+ *  véhicule reste à 0. */
+export function plaetzeVorgabe(plaetze, fahrzeugId, fahrzeuge) {
+  const n = +plaetze;
+  if (n > 0) return Math.floor(n);
+  if (!fahrzeugId) return 0;
+  const fz = (Array.isArray(fahrzeuge) ? fahrzeuge : []).find((x) => x && x.id === fahrzeugId);
+  return fz ? sitzplaetze(fz) : SITZE_STANDARD.auto;
 }
 
 /** La clé de zone d'habitation : la PLZ si on l'a, sinon le nom de la ville. */

@@ -106,7 +106,7 @@ const LOHN_ANSICHTEN = ["lohn", "lohnauto", "lohnmonat", "loehne"];
  *  la faute qu'il doit attraper. C'est la seule chose que ce lot promet aux
  *  quatorze autres profils : pas un octet de changement. */
 const BASELINE_AUTRES = {
-  "plan": ["chefin","einsatzleiter","master"], "stammdaten_import": ["chefin","master"],   // r35 (28.10.2026, Inhaber) : domaine NEUF, le Teamleiter garde l import ; les quatorze autres : master, chefin
+  "plan": ["chefin","einsatzleiter","master"], "urlaubkonto": ["chefin","lohn","master","verwaltung"] /* 30.10.2026 QCM B7 b (Inhaber) : domaine NEUF, le Teamleiter n y est pas */, "stammdaten_import": ["chefin","master"],   // r35 (28.10.2026, Inhaber) : domaine NEUF, le Teamleiter garde l import ; les quatorze autres : master, chefin
   "material": ["chefin","einsatzleiter","master","material"],
   "fuhrpark": ["chefin","fuhrpark","master"],
   "bestaetigung": ["chefin","einsatzleiter","master"],
@@ -127,7 +127,7 @@ const BASELINE_AUTRES = {
   "anschlaege": ["chefin","einsatzleiter","master","material","projektmanager","unterkunft","verwaltung"],
   "kosten": ["chefin","master","statistiker"],
   // 27.10.2026 R3.3 Inhaber-Entscheid : domaine NEUF (le dépôt de l agregat state:lohnkosten), pas un domaine qui bouge.
-  "lohnkosten_ablage": ["chefin","lohn","master"],
+  "lohnkosten_ablage": ["chefin","lohn","master"], "erloes_zuordnung": ["chefin","lnb","master","statistiker"],   // 30.10.2026 QCM A1 (K1-ERLOES) : domaine NEUF, le Teamleiter n y est pas
   // 28.10.2026 · Koordinator 28.10, 13:3x (PR #18) : neue Domäne `dossier`, qm verpasst vier statt drei Schreibrechte — Lücke state:dossiers ohne Matrixzeile geschlossen ; les quatorze profils sans qm (les autres que le Teamleiter : les treize ci-dessous)
   "dossier": ["chefin","einsatzleiter","fahrgemeinschaft","fuhrpark","kraftstoff","lnb","lohn","master","material","projektmanager","statistiker","unterkunft","verwaltung"],
   "entscheidung": ["chefin","master"],
@@ -365,7 +365,7 @@ describe("⑷ SIM5 — l'Administrator peut cocher/decocher le Teamleiter, Berei
 // ============================================================
 describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit", () => {
   it("les 53 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
-    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(55);   // 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)
+    expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(57);   // 57 (Vereinigung K3-TRAIN-2, aus roles.js gezaehlt: Object.keys(SCHREIB_BEREICHE).length === 57) ; 30.10.2026 QCM B7 b (Inhaber) : + urlaubkonto ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)  +  30.10.2026 QCM A1 : + erloes_zuordnung ; 27.10.2026 : + checkliste_abzeichnen (A14) ; 27.10.2026 R3.3 Inhaber-Entscheid : + lohnkosten_ablage ; 28.10.2026 r35 Inhaber : + stammdaten_import ; 28.10.2026 Koordinator 13:3x : + dossier (Lücke state:dossiers)
     // 6 + 26 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
     expect(NUR_LESEN.length + EIGEN.length).toBe(32);
     expect(new Set([...NUR_LESEN, ...EIGEN]).size).toBe(32);
@@ -396,9 +396,11 @@ describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit
   it("aucun profil ne perd une VUE : DISPO_ALLOW n'est pas touche par ce lot", () => {
     expect(ALLE_PROFILE).toHaveLength(15);
     const TAILLES = {
-      master: 68, chefin: 67, teamleiter: 36, einsatzleiter: 36, unterkunft: 17,
+      master: 68, chefin: 67, teamleiter: 36, einsatzleiter: 37, unterkunft: 17,   // QCM C5 b (30.10.2026) : einsatzleiter 36 → 37 (todosall)
+     
       fahrgemeinschaft: 19, statistiker: 20, kraftstoff: 26, fuhrpark: 26,
-      verwaltung: 27, lohn: 23, material: 16, lnb: 16, projektmanager: 16, qm: 68,   // R33 · 27.10.2026 (Koordinator b) : qm 35 → 44, neun Fuhrpark-Menüs nur lesend ; r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : 44 → 68
+      verwaltung: 27, lohn: 24,   // QCM B7 b (30.10.2026) : lohn 23 → 24 (urlaubverw)
+      material: 16, lnb: 16, projektmanager: 16, qm: 68,   // R33 · 27.10.2026 (Koordinator b) : qm 35 → 44, neun Fuhrpark-Menüs nur lesend ; r35 Q4 (28.10.2026) : QM sieht alle Menüs NUR LESEND — Inhaber 27.10, 20261028030300 : 44 → 68
     };
     for (const [r, n] of Object.entries(TAILLES)) {
       expect(DISPO_ALLOW[r], r).toHaveLength(n);
