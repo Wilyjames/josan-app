@@ -38,7 +38,9 @@ html:has(.dka-pad),html:has(.dka-pad) body{overflow:hidden;overscroll-behavior:n
  display:grid;grid-template-columns:0 minmax(0,1fr) auto auto;grid-template-rows:auto auto minmax(0,1fr) auto auto;
  padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
  background:var(--grund);color:var(--tinte);border-radius:0;box-shadow:none;overflow:auto;overscroll-behavior:contain}
-.dka-pad:has(>.dka-pad-name),.dka-pad:has(.vu-blatt){grid-template-columns:minmax(0,40%) minmax(0,1fr) auto auto}
+/* B-04 v3 : die linke Spalte (Blatt, Name) nimmt höchstens 40 % — und nie so viel, dass das Pad unter die
+   Basis-Breite 896357c0c (430 px, K1E-15 « nichts kleiner ») fällt ; 3rem = Rand, Polster und Rahmen des Pads. */
+.dka-pad:has(>.dka-pad-name),.dka-pad:has(.vu-blatt){grid-template-columns:minmax(0,min(40%,calc(100% - var(--sig-quer-min-b,430px) - 3rem))) minmax(0,1fr) auto auto}
 .dka-pad::before,.dka-pad::after{content:"";grid-column:1/-1;background:var(--flaeche)}
 /* die beiden Leisten-Flächen malen VOR den Knöpfen (order:-1), sonst deckt die untere sie zu */
 .dka-pad::before{grid-row:1;border-bottom:1px solid var(--linie)}
@@ -66,7 +68,12 @@ html:has(.dka-pad),html:has(.dka-pad) body{overflow:hidden;overscroll-behavior:n
 .dka-pad>.vu>.vu-blatt>.vu-legende{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .dka-pad>.vu>.vu-pad>.signatur-wrap{grid-row:2/4;grid-column:2/-1;display:flex;flex-direction:column;min-width:0;min-height:0;
  box-sizing:border-box;margin:var(--sp-3) var(--sp-4)}
-.dka-pad .signatur-pad{flex:1 1 0;min-height:0;height:auto}
+/* B-04 v3 : nie niedriger als hochkant auf einem niedrigen Schirm (Basis 896357c0c) ; drückt ein langer Fehler
+   mit Name-Kasten mehr, greift overflow:auto der Ansicht — der Rückfall « scrollen » aus K1E-15. */
+.dka-pad .signatur-pad{flex:1 1 0;min-height:min(var(--sig-h,150px),max(72px,26dvh));height:auto}
+.dka-pad>.vu>.vu-pad>.signatur-wrap{min-height:auto}
+/* B-04 v3 : Toasts über der Ansicht (sie lag bei 10040 über .toasts 100), oben, damit sie die Fußleiste nicht decken. */
+html:has(.dka-pad) .toasts{z-index:10045;top:calc(var(--sp-7) + env(safe-area-inset-top));bottom:auto}
 .dka-pad>[role=alert]{grid-row:4;grid-column:1/-1;margin:0 var(--sp-4) var(--sp-2)}
 .dka-pad>.dka-pad-akt{grid-row:5;grid-column:1/-1;display:flex;flex-direction:row-reverse;flex-wrap:nowrap;
  justify-content:space-between;align-items:center;gap:var(--sp-3);margin:0;

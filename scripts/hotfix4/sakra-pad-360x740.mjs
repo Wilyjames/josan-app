@@ -48,6 +48,17 @@
 //        es liegt am Schirm, (7) und (8) gelten weiter.
 //  Hochkant gelten (1)–(5) wie bisher.
 //
+//  B-04 v3 (31.10.2026, Urteil K4-PRÜFER-29 #43 6539912547) :
+//    (10) Kreis → Kreis : ein gezeichneter Kreis bleibt am Schirm ein Kreis
+//         (Seitenverhältnis 1,0 ± 0,02), nach « Blatt anzeigen » und nach
+//         « Blatt ausblenden », und die Tinte geht dabei nicht verloren.
+//         In allen Formaten, hochkant eingeschlossen.
+//    (11) Nichts kleiner (K1E-15) : quer ist das Pad mit UND ohne Blatt
+//         mindestens so groß wie auf der Basis 896357c0c.
+//    (6) misst jetzt zusätzlich die Geometrie : z-index der Ansicht über
+//         Kopf und Tab-Leiste, deckender Grund — nicht nur den Treffer, der
+//         « vakuum » grün war, wenn der Kopf weggescrollt ist.
+//
 //    node scripts/hotfix4/sakra-pad-360x740.mjs [--vp 360x740,844x390,740x360,667x375] [--mid fabian-nack] [--dump <dir>]
 //
 //  Sortie 0 = tout vert · 1 = ROT (une mesure échoue) · 2 = banc cassé
@@ -72,6 +83,31 @@ const rot = (s) => { code = Math.max(code, 1); sag("ROT  " + s); };
 const gruen = (s) => sag("grün " + s);
 const kaputt = (s) => { code = 2; sag("BANK " + s); };
 const nr = (x) => Math.round(x);
+// K1E-15 « nichts kleiner » : die Pad-Fläche der Basis 896357c0c (Urteil K4-PRÜFER-29, §3).
+const BASIS = { "844x390": [430, 101], "740x360": [430, 94], "667x375": [430, 98] };
+const ASPEKT_TOL = 0.02;
+
+/** (10) Der Zug am Schirm : Begrenzungsrahmen der Tinte im Bitmap, umgerechnet
+ *  in CSS-Pixel mit der waagerechten UND der senkrechten Anzeige-Skala. */
+const ZUG = () => {
+  const cv = document.querySelector("canvas.signatur-pad");
+  if (!cv) return { fehlt: true };
+  const r = cv.getBoundingClientRect();
+  let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1, tinte = 0;
+  try {
+    const d = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+    for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+      const i = (y * cv.width + x) * 4;
+      if (d[i + 3] > 16 && (d[i] < 240 || d[i + 1] < 240 || d[i + 2] < 240)) {
+        tinte++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+  } catch (e) { return { fehlt: true }; }
+  if (!tinte) return { tinte: 0, pw: r.width, ph: r.height, cw: cv.width, ch: cv.height };
+  const sx = r.width / cv.width, sy = r.height / cv.height;
+  const bw = (x1 - x0 + 1) * sx, bh = (y1 - y0 + 1) * sy;
+  return { tinte, pw: r.width, ph: r.height, cw: cv.width, ch: cv.height, bw, bh, aspekt: bw / bh };
+};
 
 /** Les rectangles, la bande libre, l'encre, et qui reçoit le clic au centre du bouton. */
 const MESSEN = () => {
@@ -130,7 +166,11 @@ const MESSEN = () => {
         frei: !!t && (t === e || e.contains(t)) };   // streng : der Block selbst (oder sein ::after) zählt NICHT als frei
     });
     const ab = block.querySelector('[data-anker="dokument.unterschrift-abbrechen"]');
+    const zi = (e) => { const z = e ? parseInt(getComputedStyle(e).zIndex, 10) : NaN; return Number.isFinite(z) ? z : 0; };
+    const bg = getComputedStyle(block).backgroundColor;
+    const alpha = /rgba?\(([^)]*)\)/.test(bg) ? (bg.match(/rgba?\(([^)]*)\)/)[1].split(",")[3] ?? "1") : "0";
     voll = { pos: getComputedStyle(block).position, rect: R(block), kopf: mitteTrifft(kopf), fuss: mitteTrifft(fuss), kn,
+      z: zi(block), zKopf: zi(kopf), zFuss: zi(fuss), deckend: Number(alpha) >= 0.999, bg,
       sh: block.scrollHeight, ch: block.clientHeight, sw: block.scrollWidth, cw: block.clientWidth,
       ab: ab ? R(ab) : null, blatt: (() => { const f = block.querySelector(".vu-blatt"); return f && f.getClientRects().length ? R(f) : null; })() };
     band.o = 0; band.u = innerHeight;
@@ -276,8 +316,9 @@ async function lauf() {
           const pruefeVoll = (v, wo) => {
             if (!v) { rot(`${w}x${h} ⑥${wo} der Block fehlt`); return; }
             const deckt = v.pos === "fixed" && v.rect.l <= 0.5 && v.rect.t <= 0.5 && v.rect.r >= m.vw - 0.5 && v.rect.b >= m.vh - 0.5;
-            if (!deckt || v.kopf !== "Ansicht" || v.fuss !== "Ansicht") rot(`${w}x${h} ⑥${wo} keine Vollbild-Ansicht: position ${v.pos}, Block ${txt(v.rect)}, Mitte Kopf trifft ${v.kopf}, Mitte Tab-Leiste trifft ${v.fuss}`);
-            else gruen(`${w}x${h} ⑥${wo} Vollbild-Ansicht ${txt(v.rect)} deckt Kopf und Tab-Leiste`);
+            if (!deckt || !(v.z > v.zKopf && v.z > v.zFuss) || !v.deckend) rot(`${w}x${h} ⑥${wo} Geometrie: position ${v.pos}, Block ${txt(v.rect)}, z ${v.z} gegen Kopf ${v.zKopf} / Tab-Leiste ${v.zFuss}, Grund ${v.bg}`);
+            else if (v.kopf !== "Ansicht" || v.fuss !== "Ansicht") rot(`${w}x${h} ⑥${wo} keine Vollbild-Ansicht: position ${v.pos}, Block ${txt(v.rect)}, Mitte Kopf trifft ${v.kopf}, Mitte Tab-Leiste trifft ${v.fuss}`);
+            else gruen(`${w}x${h} ⑥${wo} Vollbild-Ansicht ${txt(v.rect)} fixiert, z ${v.z} über Kopf ${v.zKopf} und Tab-Leiste ${v.zFuss}, Grund deckend`);
             const schlecht = v.kn.filter((x) => !x.ganz || !x.frei);
             if (schlecht.length) rot(`${w}x${h} ⑦${wo} nicht ganz sichtbar oder verdeckt: ${schlecht.map((x) => `« ${x.text} » ${txt(x.q)}${x.ganz ? "" : " (ragt hinaus)"}${x.frei ? "" : " (verdeckt)"}`).join(" · ")}`);
             else if (v.sh > v.ch + 1 || v.sw > v.cw + 1) rot(`${w}x${h} ⑦${wo} die Ansicht muss scrollen: ${v.sw}x${v.sh} für ${v.cw}x${v.ch}`);
@@ -300,10 +341,46 @@ async function lauf() {
             else if (m3.voll.blatt.w < 40 || m3.voll.blatt.h < 40 || m3.voll.blatt.b > m.vh + 0.5) rot(`${w}x${h} ⑨ das Blatt liegt nicht sichtbar in der Ansicht: ${txt(m3.voll.blatt)}`);
             else gruen(`${w}x${h} ⑨ das Blatt ${txt(m3.voll.blatt)} liegt neben dem Pad ${txt(m3.pad)}`);
             if (m3.voll) pruefeVoll(m3.voll, "+Blatt");
+            const b = BASIS[`${w}x${h}`];
+            if (b) {
+              const zu = [["ohne Blatt", m.pad], ["mit Blatt", m3.pad]].filter(([, q]) => q.w < b[0] - 0.5 || q.h < b[1] - 0.5);
+              if (zu.length) rot(`${w}x${h} ⑪ das Pad ist kleiner als die Basis ${b[0]}x${b[1]}: ${zu.map(([n, q]) => `${n} ${nr(q.w)}x${nr(q.h)}`).join(" · ")}`);
+              else gruen(`${w}x${h} ⑪ nichts kleiner: ohne Blatt ${nr(m.pad.w)}x${nr(m.pad.h)}, mit Blatt ${nr(m3.pad.w)}x${nr(m3.pad.h)} ≥ Basis ${b[0]}x${b[1]}`);
+            }
             if (DUMP) await page.screenshot({ path: path.join(DUMP, `sakra-pad-${w}x${h}-blatt.png`) });
             const sb2 = await sch.boundingBox();
             if (sb2) { await page.touchscreen.tap(sb2.x + sb2.width / 2, sb2.y + sb2.height / 2); await warte(600); }
           } else sag(`     ${w}x${h} ⑨ kein Blatt-Schalter (keine Feuille geladen)`);
+        }
+
+        // (10) KREIS → KREIS. Löschen, einen Kreis ziehen, das Blatt auf- und
+        // wieder zuklappen : der Kreis bleibt am Schirm rund, die Tinte bleibt.
+        {
+          const sch = page.locator('[data-anker="vorlage-unterschrift-blatt-schalter"]').first();
+          const lo = page.locator(".signatur-fuss .linkbtn").first();
+          if (!await sch.count() || !await lo.count()) sag(`     ${w}x${h} ⑩ nicht beurteilbar: kein Blatt-Schalter oder kein « Löschen »`);
+          else {
+            const tap = async (l) => { const q = await l.boundingBox(); await page.touchscreen.tap(q.x + q.width / 2, q.y + q.height / 2); };
+            await tap(lo); await warte(500);
+            const pb = await page.locator("canvas.signatur-pad").boundingBox();
+            const cx = pb.x + pb.width / 2, cy = pb.y + pb.height / 2, rad = Math.min(pb.width, pb.height) * 0.34;
+            await page.mouse.move(cx + rad, cy); await page.mouse.down();
+            for (let i = 1; i <= 64; i++) await page.mouse.move(cx + rad * Math.cos(2 * Math.PI * i / 64), cy + rad * Math.sin(2 * Math.PI * i / 64));
+            await page.mouse.up(); await warte(800);
+            const z0 = await page.evaluate(ZUG);
+            await tap(sch); await warte(1200);
+            const z1 = await page.evaluate(ZUG);
+            if (DUMP) await page.screenshot({ path: path.join(DUMP, `sakra-pad-${w}x${h}-kreis-blatt.png`) });
+            await tap(sch); await warte(1200);
+            const z2 = await page.evaluate(ZUG);
+            if (DUMP) await page.screenshot({ path: path.join(DUMP, `sakra-pad-${w}x${h}-kreis.png`) });
+            const f = (z) => (z.fehlt ? "nicht lesbar" : !z.tinte ? `keine Tinte (Pad ${nr(z.pw)}x${nr(z.ph)})` : `${z.aspekt.toFixed(3)} (Kreis ${nr(z.bw)}x${nr(z.bh)} auf Pad ${nr(z.pw)}x${nr(z.ph)}, Bitmap ${z.cw}x${z.ch})`);
+            const ok = (z) => !z.fehlt && z.tinte > 0 && Math.abs(z.aspekt - 1) <= ASPEKT_TOL;
+            const txt3 = `ohne Blatt ${f(z0)} · nach « Blatt anzeigen » ${f(z1)} · nach « Blatt ausblenden » ${f(z2)}`;
+            if (!ok(z0)) kaputt(`${w}x${h} ⑩ der Kreis ist schon vor dem Umschalten kein Kreis: ${txt3}`);
+            else if (!ok(z1) || !ok(z2)) rot(`${w}x${h} ⑩ der Zug wird verzerrt oder geht verloren: ${txt3}`);
+            else gruen(`${w}x${h} ⑩ Kreis bleibt Kreis (±${ASPEKT_TOL}): ${txt3}`);
+          }
         }
 
         if (fehler.length) sag(`     ${w}x${h}: ${fehler.length} Seitenfehler, erster: ${fehler[0]}`);
