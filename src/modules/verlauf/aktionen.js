@@ -166,6 +166,10 @@ export const AKTION_LABEL = {
   // voisins, qui nomment les pièces ENTRANTES du dossier d'un salarié.
   ausgangsdokument_erzeugt: "Ausgangsdokument erzeugt",
   ausgangsdokument_version: "Neue Version des Ausgangsdokuments",
+  // 31.10.2026 · FEHLER 72 — DOK-SCHLANK (`lib/dokument/ablage.js#vorgaengerAuslagern`) :
+  // la version précédente, dépassée par la neuve et sans signature ni sortie,
+  // part aux archives. Le balayage voyait le code, la table non (k1676 ②).
+  ausgangsdokument_version_archiviert: "Vorversion des Ausgangsdokuments archiviert",
   ausgangsdokument_exportiert: "Ausgangsdokument als PDF ausgegeben",
   ausgangsdokument_gesendet: "Ausgangsdokument versendet",
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
@@ -281,6 +285,11 @@ export const AKTION_LABEL = {
   baustelle_name_entfernt: "Baustellen-Name entfernt",
   baustelle_teilweise_geloescht: "Baustelle teilweise gelöscht", // 03.09 (19 h), K-1691 : cascade partielle nommee
   baustelle_umbenannt: "Baustelle umbenannt",
+  // 31.10.2026 · FEHLER 72 — Meldung 11, la porte de retour du Ausgabe-QR
+  // (`material/baustellenQr.js#baustellenQrEntziehen`) : le jeton de la
+  // Baustelle est retiré, il ne vaut plus. Libellé pris au toast de l'écran
+  // (« Ausgabe-QR-Code gesperrt — er gilt nicht mehr »).
+  baustellen_qr_entzogen: "Ausgabe-QR-Code der Baustelle gesperrt",
   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
   kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
