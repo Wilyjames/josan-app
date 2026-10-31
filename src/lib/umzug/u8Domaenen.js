@@ -110,7 +110,12 @@ export const U8_DOMAENEN = Object.freeze([
     } }),
   D("dokumentationen", "state:dokumentationen", [L("eintraege", "eintraege"), O("zaehler", "zaehler")],
     ["src/modules/dokumentation/repository.js", "src/modules/projekte/repository.js"], "zaehler (nicht gespiegelt) : eine Zeile je Zähler — zwei Geburten am selben Zähler kollidieren benannt",
-    { waechter: { eintraege: beide((e) => B("linie", e.schluesselLinie || e.nummer)) } }),
+    { waechter: {
+      eintraege: beide((e) => B("linie", e.schluesselLinie || e.nummer)),
+      // KERN v2d ③ (Idempotenz) : zwei Geräte, die denselben Zähler auf DENSELBEN Wert heben, wären beide « ok »
+      // (doppelte Nummer). Der Nummernkreis bekommt deshalb seine Wächter-Zeile (Wert einmalig je Geste).
+      zaehler: beide((z) => B("nk", z.id)),
+    } }),
   D("dokumentregister", "state:dokumentregister", [L("", null, { id: "wurzel" })], ["src/modules/datencenter/registerRepository.js"]),
   D("dokumentregister_zeiger", "state:dokumentregister_zeiger", [L("", null)], ["src/modules/datencenter/registerRepository.js"]),
   D("datencenter", "state:datencenter", [O("dokumente", "dokumente"), W("sortFeld"), W("sortRichtung"), W("kategorien")],
@@ -137,7 +142,11 @@ export const U8_ANGEMELDET = Object.freeze(U8_DOMAENEN.filter((d) => !d.blob && 
 export const U8_BLOB = Object.freeze(U8_DOMAENEN.filter((d) => d.blob).map((d) => d.domaene));
 
 const istObjekt = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
-const sammlung = (wert, t) => { const s = t.pfad == null ? wert : istObjekt(wert) ? wert[t.pfad] : null; return Array.isArray(s) ? s : []; };
+const sammlung = (wert, t) => {
+  const s = t.pfad == null ? wert : istObjekt(wert) ? wert[t.pfad] : null;
+  if (t.form === "objekt") return istObjekt(s) ? Object.entries(s).map(([id, w]) => ({ id, wert: w })) : [];   // Objekt-Teil : eine Zeile je Schlüssel
+  return Array.isArray(s) ? s : [];
+};
 /** Die Bereiche, die eine Geste (basis → wert) berührt. */
 export function waechterBereiche(d, basis, wert) {
   const aus = new Set();
@@ -153,7 +162,10 @@ export function waechterBereiche(d, basis, wert) {
 }
 /** Basis und Wert mit Wächter-Zeilen : die Wächter, die dieser Browser kennt (`gesehen`), bleiben ; jeder
  *  berührte Bereich bekommt `jetzt`. Nur für Domänen mit Wächter und Werte-Objekte ; sonst unverändert. */
-export function mitWaechter(d, basis, wert, gesehen, jetzt = new Date().toISOString()) {
+// Der Wert einer Wächter-Zeile ist je Geste EINMALIG (Zeit + Zufall) : KERN v2d ③ nimmt eine Zeile, die schon
+// genau so dasteht, als erledigt an — zwei Gesten in derselben Millisekunde dürfen sich nicht gleichen.
+const einmalig = () => new Date().toISOString() + "~" + Math.random().toString(36).slice(2, 10);
+export function mitWaechter(d, basis, wert, gesehen, jetzt = einmalig()) {
   if (!d.waechter || !istObjekt(wert) || (basis != null && !istObjekt(basis))) return { basis, wert, bereiche: [] };
   const w = istObjekt(gesehen) ? gesehen : istObjekt(basis) && istObjekt(basis.waechter) ? basis.waechter : {};
   const bereiche = waechterBereiche(d, basis, wert);
@@ -174,7 +186,7 @@ export const alsTeilGelesen = (key) => {
   catch { return false; }
 };
 
-const GESEHEN = new Map();
+const GESEHEN = new Map(); const mitBlobPruefung = (p) => [...(Array.isArray(p) ? p.filter((x) => x && x.teil !== "*blob") : []), { teil: "*blob", id: "" }];   // KERN v2h (D) : Wächter-Gesten prüfen « *blob »
 /** Anmeldung wie zeilenDomaeneAnmelden des KERN (v2c), mit den Wächter-Zeilen. Die Wache des Eigen-Wegs
  *  steht seit KERN v2c ZENTRAL in storage.js (zeileEigen) ; sie bleibt hier zusätzlich (Koordinator R13 A1). */
 export function u8Anmelden() {
@@ -183,16 +195,16 @@ export function u8Anmelden() {
     ZEILEN_DOMAENEN.set(d.domaene, { domaene: d.domaene, re, teile });
     zeilenTuerSetzen({
       domaene: d.domaene,
-      passt: (key) => !String(key || "").startsWith("demo:") && re.test(String(key || "")) && !alsTeilGelesen(key),
+      passt: (key) => !/^demo:/.test(String(key || "")) && re.test(String(key || "")) && !alsTeilGelesen(key),
       an: () => zeileSchreibenAn(d.domaene),
-      schreiben: async (key, wert, basis, ent) => {
-        if (!d.waechter || basis === undefined) return zeileSchreiben(key, wert, basis, spec, ent);
+      schreiben: async (key, wert, basis, ent, pruefen) => {
+        if (!d.waechter || basis === undefined) return zeileSchreiben(key, wert, basis, spec, ent, pruefen);
         // Was dieser Browser zuletzt geschrieben hat, kennt storage.js ohne die Wächter (ZEILE_STAND = der Wert
         // der Geste) : sie kommen aus GESEHEN, solange die Basis genau dieser Wert ist ; sonst aus der Basis.
         const m = GESEHEN.get(key);
         const g = m && JSON.stringify(basis) === m.text ? m.waechter : null;
         const x = mitWaechter(d, basis, wert, g);
-        const r = await zeileSchreiben(key, x.wert, x.basis, spec, ent);
+        const r = await zeileSchreiben(key, x.wert, x.basis, spec, ent, mitBlobPruefung(pruefen));   // v2h (D) : keine Schreibung an der Tür vorbei seit meiner Basis
         if (r && r.ok) GESEHEN.set(key, { text: JSON.stringify(wert), waechter: x.wert.waechter });
         return r;
       },
@@ -203,7 +215,7 @@ export function u8Anmelden() {
         let wert, basis;
         try { wert = JSON.parse(json); basis = JSON.parse(eintrag.zeileBasis); } catch { return ZEILE_BLOB; }
         const x = mitWaechter(d, basis, wert, null);
-        return zeileSchreiben(key, x.wert, x.basis, spec, null);
+        return zeileSchreiben(key, x.wert, x.basis, spec, eintrag.entfernen || null, d.waechter ? mitBlobPruefung(eintrag.zeilePruefen) : eintrag.zeilePruefen || null);   // wie KERN v2c ② / v2e / v2h (D)
       },
     });
   }

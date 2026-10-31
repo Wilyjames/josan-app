@@ -94,12 +94,20 @@ const REGELN = [
     a: (w) => ({ ...w, eintraege: [...w.eintraege, { id: "d-a", nummer: "AK-2", schluesselLinie: "akte|bs-1", version: 1 }] }),
     aAnders: (w) => ({ ...w, eintraege: [...w.eintraege, { id: "d-a", nummer: "AK-2", schluesselLinie: "akte|bs-2", version: 1 }] }),
     bereich: "linie:akte|bs-1" },
-  { regel: "Dokumentationen : Nummernkreis (Zähler) — die Zähler-Zeile selbst", d: "dokumentationen", start: { eintraege: [], zaehler: { "akte|2026": 4 } },
+  { regel: "Dokumentationen : Nummernkreis (Zähler) — Wächter nk:<zähler> (KERN v2d ③ nimmt den gleichen Zählerstand als erledigt an)", d: "dokumentationen", start: { eintraege: [], zaehler: { "akte|2026": 4 } },
     b: (w) => ({ ...w, eintraege: [...w.eintraege, { id: "d-b", nummer: "AK-5", schluesselLinie: "x|1" }], zaehler: { ...w.zaehler, "akte|2026": 5 } }),
     a: (w) => ({ ...w, eintraege: [...w.eintraege, { id: "d-a", nummer: "AK-5", schluesselLinie: "x|2" }], zaehler: { ...w.zaehler, "akte|2026": 5 } }),
     aAnders: (w) => ({ ...w, eintraege: [...w.eintraege, { id: "d-a", nummer: "PR-1", schluesselLinie: "x|2" }], zaehler: { ...w.zaehler, "proj|2026": 1 } }),
-    bereich: null, teil: "zaehler", id: "akte|2026" },
+    bereich: "nk:akte|2026", konflikt: { teil: "zaehler", id: "akte|2026" } },   // KERN v2h (C) : die Kollision nennt die Zähler-Zeile, nichts geschrieben
 ];
+
+// KERN v2e/B1 : die Basis einer Geste kommt aus der HERKUNFT des gesendeten Werts (Knoten aus sGet). Eine
+// Geburt in eine LEERE Liste trägt keinen gelesenen Knoten und geht den heutigen Weg ; jede Liste der
+// Startwerte bekommt deshalb einen Saat-Eintrag ohne Bereich (wie im Betrieb : Listen sind selten leer).
+// Die Saat trägt die Pflichtfelder des Spiegels ihrer Domäne (kvs_dokumentationen : nummer, abteilung, art…).
+const SAAT_FELDER = { dokumentationen: { nummer: "SAAT-1", abteilungId: "a", art: "x", schluessel: "saat", erstelltAm: "2026-10-01T08:00:00.000Z" } };
+const mitSaat = (d, w) => Object.fromEntries(Object.entries(w).map(([k, v]) => [k, Array.isArray(v) ? [{ id: "saat-" + k, ...(SAAT_FELDER[d] || {}) }, ...v] : v]));
+for (const r of REGELN) r.start = mitSaat(r.d, r.start);
 
 let S, start, U8;
 let dazwischen = null;
@@ -145,7 +153,7 @@ describe("U8 · Write-Skew : zwei Geräte verletzen gleichzeitig eine Regel übe
         const e = await S.sSet(d.key, r.a(gelesen)).then(() => null, (x) => x);
         expect(erg.r && erg.r.ok, "B : " + JSON.stringify(erg.r)).toBe(true);
         expect(e && e.kollision, "A : " + nachweis(e)).toBe(true);
-        expect(e.zeilenKonflikt).toEqual(r.bereich ? { teil: "waechter", id: r.bereich } : { teil: r.teil, id: r.id });
+        expect(e.zeilenKonflikt).toEqual(r.konflikt ? r.konflikt : r.bereich ? { teil: "waechter", id: r.bereich } : { teil: r.teil, id: r.id });
         const w = (await zeile(d.key)).wert;
         const { waechter, ...ohne } = w;
         expect(ohne, "nur B steht").toEqual(r.b(r.start));
@@ -208,28 +216,61 @@ describe("U8 · `waechter` im KV-Wert : alte Leser unberührt (R18-Nachprüfung 
 // ------------------------------------------------------------
 const KEY_U = "state:unterkunft";
 const HAUS = (id) => ({ id, name: "Haus Nord", adresse: "Weg 1", belegungen: [] });
+const SAAT_U = { unterkuenfte: [{ id: "saat-unterkuenfte" }] };
 async function bAlt(wert, version) {
   return alsB("update public.app_state set value = $1, version = version + 1 where key = $2 and version = $3 returning key",
     [JSON.stringify(wert), KEY_U, version]);
 }
 describe("U8 · Write-Skew : alter Client (ganzer Wert, ohne Wächter) gegen die Tür", () => {
   it("Tür zuerst, dann der alte Client auf seiner gelesenen Version → Kollision über das CAS des ganzen Schlüssels, Regel hält", async () => {
-    const gelesen = await start(KEY_U, "unterkunft", true, { unterkuenfte: [] });
+    const gelesen = await start(KEY_U, "unterkunft", true, SAAT_U);
     const v0 = Number((await admin("select version from public.app_state where key = $1", [KEY_U]))[0].version);
-    expect(nachweis(await S.sSet(KEY_U, { ...gelesen, unterkuenfte: [HAUS("h-a")] }).then(() => null, (x) => x))).toBeNull();
-    expect(await bAlt({ unterkuenfte: [HAUS("h-b")] }, v0), "der alte Client kollidiert (0 Zeilen)").toHaveLength(0);
+    G.protokoll.length = 0;
+    expect(nachweis(await S.sSet(KEY_U, { ...gelesen, unterkuenfte: [...gelesen.unterkuenfte, HAUS("h-a")] }).then(() => null, (x) => x))).toBeNull();
+    expect(G.protokoll.some((p) => p.rpc === "kv_zeilen_setzen"), "A über die Tür").toBe(true);
+    expect(await bAlt({ unterkuenfte: [...SAAT_U.unterkuenfte, HAUS("h-b")] }, v0), "der alte Client kollidiert (0 Zeilen)").toHaveLength(0);
     const w = JSON.parse((await admin("select value from public.app_state where key = $1", [KEY_U]))[0].value);
-    expect(w.unterkuenfte.map((h) => h.id), "ein Haus Nord").toEqual(["h-a"]);
+    expect(w.unterkuenfte.map((h) => h.id), "ein Haus Nord").toEqual(["saat-unterkuenfte", "h-a"]);
   });
-  // ROT, bekannte Grenze (Runbook « EIN erst, wenn alle aktiven Sitzungen ≥ r363.6 ») : schreibt der alte Client
-  // ZUERST, setzt er keinen Wächter ; die Tür prüft nur die Zeilen, die A ändert (Geburt h-a, Wächter-Zeile, beide
-  // unverändert seit A's Lesen) und läßt A durch. Abhilfe braucht die KERN-Erweiterung `pruefen` (CAS ohne
-  // Schreiben, bei U1 angefragt) oder die Bedingung des Runbooks.
-  it.fails("alter Client zuerst, dann die Tür → Kollision erwartet (heute : zwei « Haus Nord »)", async () => {
-    const gelesen = await start(KEY_U, "unterkunft", true, { unterkuenfte: [] });
+  // GESCHLOSSEN durch KERN v2h (D) + u8Anmelden (Wächter-Gesten senden pruefen « *blob », Mutationsprobe rot ohne). Früher : schreibt der alte Client
+  // ZUERST, setzt er keinen Wächter ; die Tür prüft nur die Zeilen, die A nennt (Geburt h-a, Wächter-Zeile, beide
+  // unverändert seit A's Lesen) und läßt A durch. Auch `pruefen` (KERN v2e, 161700) schließt das nicht : es prüft nur
+  // Zeilen, die A NENNEN kann ; die verletzende Zeile ist eine NEUE fremde Zeile (h-b), und der alte Client berührt
+  // keine Zeile, die A kennt. Schließen ließe es sich mit einer Server-Marke für Nicht-Tür-Schreibungen (Wächter
+  // « *blob », vom Auslöser bei jeder Blob-Schreibung gesetzt, von der Tür per `pruefen` geprüft) ; dafür müßte der
+  // KERN seine Schreibung VOR dem UPDATE kennzeichnen (josan.kv_zeilen_tuer wird erst danach gesetzt) — KERN-Sache.
+  it("alter Client zuerst, dann die Tür → Kollision (KERN v2h (D) : Wächter-Gesten prüfen « *blob »)", async () => {
+    const gelesen = await start(KEY_U, "unterkunft", true, SAAT_U);
     const v0 = Number((await admin("select version from public.app_state where key = $1", [KEY_U]))[0].version);
-    expect(await bAlt({ unterkuenfte: [HAUS("h-b")] }, v0)).toHaveLength(1);
-    const e = await S.sSet(KEY_U, { ...gelesen, unterkuenfte: [HAUS("h-a")] }).then(() => null, (x) => x);
+    expect(await bAlt({ unterkuenfte: [...SAAT_U.unterkuenfte, HAUS("h-b")] }, v0)).toHaveLength(1);
+    const e = await S.sSet(KEY_U, { ...gelesen, unterkuenfte: [...gelesen.unterkuenfte, HAUS("h-a")] }).then(() => null, (x) => x);
     expect(e && e.kollision, "keine stille Verletzung").toBe(true);
+  });
+});
+
+// ------------------------------------------------------------
+//  N1 (R31) : `nachsenden` — eine wartende Geste (Netz weg) geht beim Nachsenden als ZEILEN durch die Tür,
+//  mit Wächter-Zeile, nie als ganzer Wert. Mutationsprobe : ohne `nachsenden` in u8Anmelden geht sie als Blob
+//  (app_state-Update) — diese Klausel wird rot.
+// ------------------------------------------------------------
+describe("U8 · N1 : Nachsenden einer wartenden Geste geht als Zeilen (u8Anmelden.nachsenden)", () => {
+  it("Netz weg → wartet ; Netz da → ausstandSenden schreibt über kv_zeilen_setzen, kein Blob, Wächter gesetzt", async () => {
+    const { supabase } = await import("../../supabase.js");
+    const gelesen = await start(KEY_U, "unterkunft", true, SAAT_U);
+    const echt = supabase.rpc;
+    supabase.rpc = (fn, args, o) => (fn === "kv_zeilen_setzen"
+      ? Promise.resolve({ data: null, error: { message: "Failed to fetch", code: "" } }) : echt.call(supabase, fn, args, o));
+    let e;
+    try { e = await S.sSet(KEY_U, { ...gelesen, unterkuenfte: [...gelesen.unterkuenfte, { id: "h-ost", name: "Haus Ost", adresse: "Weg 3", belegungen: [] }] }).then(() => null, (x) => x); }
+    finally { supabase.rpc = echt; }
+    expect(nachweis(e), "die Geste wartet, kein Fehler").toBeNull();
+    expect(S.ausstehendeSchreibungen().some((x) => x && x.key === KEY_U), "in der Schlange").toBe(true);
+    G.protokoll.length = 0;
+    await S.ausstandSenden();
+    expect(G.protokoll.some((p) => p.rpc === "kv_zeilen_setzen"), "nachgesendet über die Tür").toBe(true);
+    expect(G.protokoll.filter((p) => p.tabelle === "app_state" && p.op !== "select"), "kein ganzer Wert").toEqual([]);
+    const w = JSON.parse((await admin("select value from public.app_state where key = $1", [KEY_U]))[0].value);
+    expect(w.unterkuenfte.map((h) => h.id)).toEqual(["saat-unterkuenfte", "h-ost"]);
+    expect(Object.keys(w.waechter || {}), "Wächter-Zeile auch beim Nachsenden").toContain("haus:haus ost|weg 3");
   });
 });
