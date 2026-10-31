@@ -148,7 +148,8 @@ beforeAll(async () => {
   try { await q(`insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ('u1wache', '^state:lnanfragen$', '[{"teil": "", "pfad": [], "form": "liste"}]', 'U1-Bank')`); } catch { /* vorher */ }
   for (const [d, m, sp] of [["u1zb", "^state:zeitbefunde$", '[{"teil": "", "pfad": [], "form": "objekt"}]'],
     ["u1nr", "^state:u1nummer$", '[{"teil": "", "pfad": [], "form": "liste", "id": "nummer"}]'],
-    ["u1zus", "^state:u1zus$", '[{"teil": "", "pfad": [], "form": "liste", "id": ["woche", "ma"]}]']]) {
+    ["u1zus", "^state:u1zus$", '[{"teil": "", "pfad": [], "form": "liste", "id": ["woche", "ma"]}]'],
+    ["u1conf", "^state:u1conf$", '[{"teil": "", "pfad": [], "form": "objekt"}]']]) {
     try { await q("insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values ($1, $2, $3::jsonb, 'U1-Bank')", [d, m, sp]); } catch { /* vorher */ }
   }
   vi.stubGlobal("localStorage", lsProxy);
@@ -181,6 +182,7 @@ async function geraet(d, karte, ls = null) {   // ls : derselbe localStorage = d
     if (Z) Z.zeilenDomaeneAnmelden({ domaene: "u1zb", re: /^state:zeitbefunde$/, teile: [{ teil: "", pfad: null, form: "objekt" }] });
     if (Z) Z.zeilenDomaeneAnmelden({ domaene: "u1nr", re: /^state:u1nummer$/, teile: [{ teil: "", pfad: null, form: "liste", id: "nummer" }] });
     if (Z) Z.zeilenDomaeneAnmelden({ domaene: "u1zus", re: /^state:u1zus$/, teile: [{ teil: "", pfad: null, form: "liste", id: ["woche", "ma"] }] });
+    if (Z) Z.zeilenDomaeneAnmelden({ domaene: "u1conf", re: /^state:u1conf$/, teile: [{ teil: "", pfad: null, form: "objekt" }] });
     await S.sGet(KEY, []);
     return { S, B, Z, ctx, d, fehler: [] };
   });
@@ -250,7 +252,7 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     const g = geraete[1 - sieger];
     await imGeraet(g, async () => { const alt = await g.S.sGet(KEY, []); await g.S.sSet(KEY, alt.map((e) => (e.id === "x" ? { ...e, text: "zweiter Versuch" } : e))); });
     expect((await serverWert()).find((e) => e.id === "x").text).toBe("zweiter Versuch");
-    expect(Number((await q("select version from public.kv_zeilen where schluessel = $1 and eintrag_id = 'x'", [KEY]))[0].version)).toBe(2);
+    expect(Number((await q("select version from public.kv_zeilen where schluessel = $1 and eintrag_id = 'x'", [KEY]))[0].version), "v2g (B) : der Anfangswert (ganzer Wert unter EIN) bucht die Zeile (1), dann Sieger (2) und zweiter Versuch (3)").toBe(3);
   });
 
   it("(c) EIN : zwei Domänen gleichzeitig → keine Wechselwirkung", async () => {
@@ -559,7 +561,7 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     expect(mess.setAndere["state:u1nummer"] || 0).toBe(0);
     expect((await q("select eintrag_id from public.kv_zeilen where schluessel = 'state:u1zus' order by 1")).map((z) => z.eintrag_id)).toEqual(["2026-W44|m1", "2026-W44|m2"]);
     const v = (await q("select public.kv_zeilen_rueckfuellen('u1nr', false) v"))[0].v;
-    expect(v).toMatchObject({ gelesen: 3, neu: 1, bereits: 2 });
+    expect(v, "v2g (B) : die ganzen Werte unter EIN haben die Zeilen schon nachgezogen").toMatchObject({ gelesen: 3, neu: 0, bereits: 3 });
   });
 
   it("(t) D6 h : zeitbefunde (Form objekt) — angekündigtes Entfernen geht durch die Tür, nicht angekündigtes bleibt verweigert", async () => {
@@ -662,14 +664,14 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     if (r === "ok") expect(wert.map((e) => e.id).sort()).toEqual(["z-w", "z-x", "z-y"]);
     else expect(r).toMatch(/^kollision true/);
     expect(mess.setFamilie, "über die Tür").toBe(0);
-    // Ganz neu gebaute Werte (keine Herkunft erkennbar) gehen NIE als Zeilen-Diff gegen « zuletzt gelesen »
+    // Deploy c1b : ein tiefer Klon (Objekt-Zeilen ohne gelesenen Knoten) geht NIE als Zeilen-Diff — der ganze Wert mit CAS
     const rpcVor = mess.rpc;
     const geklont = JSON.parse(JSON.stringify(await imGeraet(A, () => A.S.sGet(KEY, []))));
     await imGeraet(A, async () => { try { await A.S.sSet(KEY, [...geklont, { id: "z-k" }]); } catch { /* der heutige Weg darf kollidieren */ } });
     expect(mess.rpc, "ohne erkennbare Basis : nicht die Tür").toBe(rpcVor);
   });
 
-  it("(b5) Deploy B5 + U2, korrigiert nach R13 B1 : schreibt ein Auslöser um (Tür meldet `basis`), rechnet die wartende Geste gegen das, WORAUS sie gebaut ist (das Gesendete) — die Umschreibung bleibt stehen", async () => {
+  it("(b5) Deploy B5 + U2 : schreibt ein Auslöser EIGENE Zeilen um (Tür meldet `basis` nach Vertrag), ist das die nächste Basis — auch für die wartende Geste dahinter", async () => {
     await frisch(KARTE_EIN);
     const BK = "state:u1b5";
     await q("delete from public.app_state where key = $1", [BK]);
@@ -692,7 +694,7 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     });
     console.log("[U1-KERN] (b5) " + JSON.stringify({ basen, wert: await serverWert(BK) }));
     expect(basen[0]).toBe("[]");
-    expect(basen[1], "die wartende Geste rechnet gegen das Gesendete (P3 : der gespeicherte Text trägt fremde Zeilen)").toBe(JSON.stringify([{ id: "b5-1" }]));
+    expect(basen[1], "die wartende Geste rechnet gegen die Basis der Tür (eigene Zeile mit ihrem gespeicherten Text)").toBe(JSON.stringify([{ id: "b5-1", geprueft: true }]));
     expect(await serverWert(BK), "die Umschreibung des Auslösers bleibt").toEqual([{ id: "b5-1", geprueft: true }, { id: "b5-2", geprueft: true }]);
   });
 
@@ -701,10 +703,13 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     const alsNutzer = (sql, p) => db.transaction(async (tx) => { await tx.query("set local role authenticated"); return (await tx.query(sql, p)).rows; });
     const setzen = (aend) => alsNutzer("select public.kv_zeilen_setzen($1, $2::jsonb) r", [KEY, JSON.stringify(aend)]).then((r) => r[0].r);
     const neu = JSON.stringify({ id: "i-1", t: "eins" });
-    const r1 = await setzen([{ teil: "", id: "i-1", alt: null, neu }]);
-    const r2 = await setzen([{ teil: "", id: "i-1", alt: null, neu }]);   // die Antwort von r1 ging verloren : dieselbe Geste noch einmal
+    const r1 = await setzen([{ teil: "", id: "i-1", alt: null, neu, geste: "g-i1" }]);
+    const r2 = await setzen([{ teil: "", id: "i-1", alt: null, neu, geste: "g-i1" }]);   // die Antwort von r1 ging verloren : DIESELBE Geste noch einmal
     expect(r1).toMatchObject({ ok: true });
-    expect(r2, "schon so da → ok, keine falsche Kollision").toMatchObject({ ok: true });
+    expect(r2, "dieselbe Geste, schon so da → ok, keine falsche Kollision").toMatchObject({ ok: true });
+    const r2b = await setzen([{ teil: "", id: "i-1", alt: null, neu, geste: "g-ANDERE" }]);   // v2g (C) : eine ANDERE Geste mit gleichem Ergebnis
+    expect(r2b, "andere Geste → CAS → Kollision (nie still « schon erledigt »)").toMatchObject({ ok: false, grund: "konflikt" });
+    expect((await setzen([{ teil: "", id: "i-1", alt: null, neu }])), "ohne Kennung : immer CAS").toMatchObject({ ok: false, grund: "konflikt" });
     expect((await serverWert()).filter((e) => e.id === "i-1").length, "kein Doppel").toBe(1);
     // ⑤ : entfernen, dann über die Version der (gelöschten) Zeile neu anlegen
     const v = (await q("select version from public.kv_zeilen where schluessel = $1 and eintrag_id = 'i-1'", [KEY]))[0].version;
@@ -871,5 +876,171 @@ describe("K1-UMZUG-U1 · KERN · Zeilen-Tür (kv_zeilen_setzen, Schalter schreib
     console.log("[U1-KERN] (w2) " + JSON.stringify({ konflikte: konflikte(), rpc: mess.rpc, rpc1, wert: await serverWert() }));
     expect(konflikte(), "keine zweite Kollision gegen die verworfene Basis").toBe(1);
     expect(mess.rpc, "die Tür wird für diese Attente nicht mehr gerufen (der heutige Weg der Bestätigung)").toBe(rpc1);
+  });
+
+  it("(gs) v2f Vertrag der Tür-Basis : ein Auslöser stempelt die EIGENE Zeile → nächste Änderung ohne falsche Kollision, der alte Cache geht nicht noch einmal ; fremde Zeilen der Projektion nie in der Basis", async () => {
+    await q("create table if not exists public.u1_gs_zaehler (n int)");
+    await q("delete from public.u1_gs_zaehler"); await q("insert into public.u1_gs_zaehler values (0)");
+    await q(`create or replace function public.u1_gs_wache() returns trigger language plpgsql as $f$
+      begin
+        if new.key = '${KEY}' then
+          if exists (select 1 from jsonb_array_elements(new.value::jsonb) e where e ->> 'id' = 'gs-3' and not (e ? 'stempel')) then update public.u1_gs_zaehler set n = n + 1; end if;
+          new.value := (select coalesce(jsonb_agg(case when e ->> 'id' = 'gs-3' then e || '{"stempel": "wache"}'::jsonb else e end), '[]'::jsonb)::text from jsonb_array_elements(new.value::jsonb) e);
+        end if;
+        return new;
+      end $f$`);
+    await q("drop trigger if exists u1_gs_wache on public.app_state");
+    await q("create trigger u1_gs_wache before update on public.app_state for each row execute function public.u1_gs_wache()");
+    const umschreibungen = async () => Number((await q("select n from public.u1_gs_zaehler"))[0].n);
+    try {
+      await frisch(KARTE_EIN);
+      await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "gs-1", z: "neu" }, { id: "gs-3", z: "neu" }])]);
+      await q("update public.u1_gs_zaehler set n = 0");
+      const A = await geraet(0, KARTE_EIN);
+      const setze = (l, d) => l.map((e) => (e.id === d.id ? d : e));
+      const r = await imGeraet(A, async () => {
+        const l0 = await A.S.sGet(KEY, []);
+        const l1 = setze(l0, { id: "gs-3", z: "unterschrieben" });
+        const aus = [];
+        const g = async (l) => { try { await A.S.sSet(KEY, l); aus.push("ok"); } catch (e) { aus.push("fehler " + e.message); } };
+        await g(l1);                                                   // die Wache stempelt gs-3
+        const u1 = await umschreibungen();
+        const l2 = setze(l1, { id: "gs-1", z: "gesendet" });
+        await g(l2);                                                   // alter Cache (gs-3 ohne Stempel), ändert NUR gs-1
+        const u2 = await umschreibungen();
+        await g(setze(l2, { id: "gs-3", z: "archiviert" }));           // gs-3 wirklich geändert (wie die App : flache Kopie des Caches)
+        return { aus, u1, u2 };
+      });
+      const wert = await serverWert();
+      console.log("[U1-KERN] (gs) " + JSON.stringify({ r, wert }));
+      expect(r.aus, "keine falsche Kollision").toEqual(["ok", "ok", "ok"]);
+      expect(r.u1).toBe(1);
+      expect(r.u2, "gs-3 ging mit dem alten Cache NICHT noch einmal an den Server").toBe(1);
+      expect(wert.find((e) => e.id === "gs-1").z).toBe("gesendet");
+      expect(wert.find((e) => e.id === "gs-3")).toMatchObject({ z: "archiviert", stempel: "wache" });
+    } finally {
+      await q("drop trigger if exists u1_gs_wache on public.app_state");
+      await q("drop function if exists public.u1_gs_wache()");
+      await q("drop table if exists public.u1_gs_zaehler");
+    }
+  });
+
+  // ---------------- KERN v2g (Koordinator 13:38Z : A Herkunft einfacher Werte, B Blob zieht Zeilen nach, C Idempotenz je Geste) ----------------
+  const CK = "state:u1conf";
+  const KARTE_CONF = { "schreib_zeile.u1conf": "ein" };
+  const confStart = async (wert) => {
+    await frisch(KARTE_CONF);
+    await q("delete from public.app_state where key = $1", [CK]);
+    await q("delete from public.kv_zeilen where schluessel = $1", [CK]);
+    await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [CK, JSON.stringify(wert)]);
+  };
+  const bSchreibtGanz = async (key, f) => {   // Gerät B : der ganze Wert mit dem CAS von heute, zwischen Lesen und Schreiben von A
+    const z = (await q("select value, version from public.app_state where key = $1", [key]))[0];
+    await q("update public.app_state set value = $2, version = version + 1 where key = $1 and version = $3", [key, JSON.stringify(f(JSON.parse(z.value))), z.version]);
+  };
+
+  it("(pr) v2g (A) einfache Werte (D6 conf/wa) : flache Kopie { ...alt, a } — die Tür läuft, B's Eintrag bleibt, 0 Kollision ; derselbe Eintrag → Kollision", async () => {
+    await confStart({ a: "1", b: "1", c: "1" });
+    const A = await geraet(0, KARTE_CONF);
+    const rpcVor = mess.rpc || 0;
+    const r = await imGeraet(A, async () => {
+      const alt = await A.S.sGet(CK, {});
+      await bSchreibtGanz(CK, (w) => ({ ...w, b: "B" }));
+      try { await A.S.sSet(CK, { ...alt, a: "A" }); return "ok"; } catch (e) { return "fehler " + e.message; }
+    });
+    const w = await serverWert(CK);
+    console.log("[U1-KERN] (pr) " + JSON.stringify({ r, w, rpc: (mess.rpc || 0) - rpcVor, set: mess.setAndere[CK] || 0 }));
+    expect(r).toBe("ok");
+    expect(w).toEqual({ a: "A", b: "B", c: "1" });
+    expect((mess.rpc || 0) - rpcVor, "über die Tür").toBe(1);
+    expect(mess.setAndere[CK] || 0, "kein ganzer Wert").toBe(0);
+    // derselbe Eintrag : B ändert c, A (ohne Neulesen) auch c → Kollision nur dieser Zeile, B's Fassung steht
+    const r2 = await imGeraet(A, async () => {
+      const alt = await A.S.sGet(CK, {});
+      await bSchreibtGanz(CK, (x) => ({ ...x, c: "B" }));
+      try { await A.S.sSet(CK, { ...alt, c: "A" }); return "ok"; } catch (e) { return e && e.kollision ? "kollision" : "fehler " + e.message; }
+    });
+    expect(r2).toBe("kollision");
+    expect((await serverWert(CK)).c).toBe("B");
+  });
+
+  it("(pm) v2g (A) mehrdeutig : React-Stand v1, B ändert b (v2), A liest im Hintergrund neu, A setzt { ...v1, a } → benannte Kollision, b bleibt", async () => {
+    await confStart({ a: "1", b: "1" });
+    const A = await geraet(0, KARTE_CONF);
+    const r = await imGeraet(A, async () => {
+      const react = await A.S.sGet(CK, {});
+      await bSchreibtGanz(CK, (w) => ({ ...w, b: "B" }));
+      await A.S.sGet(CK, {});                                     // Hintergrund-Lesung : der letzte Stand ist v2
+      try { await A.S.sSet(CK, { ...react, a: "A" }); return "ok"; } catch (e) { return e && e.kollision ? "kollision " + (e.mehrdeutig || "") : "fehler " + e.message; }
+    });
+    const w = await serverWert(CK);
+    console.log("[U1-KERN] (pm) " + JSON.stringify({ r, w }));
+    expect(w.b, "b von B nie still zurückgesetzt").toBe("B");
+    expect(r).toMatch(/^kollision/);
+  });
+
+  it("(e) v2g : ein ganz neuer leerer Wert geht absichtlich als ganzer Schlüssel (CAS) ; ein ganz neu gebauter (Datei) ebenso", async () => {
+    await confStart({ a: "1", b: "1" });
+    const A = await geraet(0, KARTE_CONF);
+    const rpcVor = mess.rpc || 0;
+    await imGeraet(A, async () => { await A.S.sGet(CK, {}); await A.S.sSet(CK, {}); });
+    expect(mess.rpc || 0, "leer : nicht die Tür").toBe(rpcVor);
+    expect(mess.setAndere[CK] || 0, "der ganze Wert").toBe(1);
+    expect(await serverWert(CK)).toEqual({});
+    await q("update public.app_state set value = $2, version = version + 1 where key = $1", [CK, JSON.stringify({ a: "1", b: "1" })]);
+    const A2 = await geraet(0, KARTE_CONF);   // ein frisches Gerät (der Stand eben kam von « außen »)
+    await imGeraet(A2, async () => { await A2.S.sGet(CK, {}); await A2.S.sSet(CK, JSON.parse('{"x":"aus Datei","y":"aus Datei"}')); });
+    expect(mess.rpc || 0, "nichts gemeinsam mit dem Gelesenen (Datei) : nicht die Tür").toBe(rpcVor);
+    expect(await serverWert(CK)).toEqual({ x: "aus Datei", y: "aus Datei" });
+  });
+
+  it("(bl) v2g (B) : fällt eine Schreibung unter EIN auf den ganzen Wert zurück, zieht der Server die Zeilen nach — Parität 0 ; AUS nicht", async () => {
+    await confStart({ a: "1", b: "1" });
+    const A = await geraet(0, KARTE_CONF);
+    await imGeraet(A, async () => { const alt = await A.S.sGet(CK, {}); await A.S.sSet(CK, { ...alt, a: "zwei" }); });   // Tür : Zeilen gebucht
+    await imGeraet(A, async () => { await A.S.sGet(CK, {}); await A.S.sSet(CK, JSON.parse('{"x":"neu"}')); });       // ganzer Wert (kein gemeinsamer Eintrag)
+    const p = (await q("select public.kv_zeilen_paritaet('u1conf') p"))[0].p;
+    const zeilen = await q("select eintrag_id, daten from public.kv_zeilen where schluessel = $1 order by eintrag_id", [CK]);
+    console.log("[U1-KERN] (bl) " + JSON.stringify({ p, zeilen }));
+    expect(p).toMatchObject({ abweichend: 0, fehlen_in_zeilen: 0, zeilen: 1 });
+    expect(zeilen.find((z) => z.eintrag_id === "a").daten, "verschwundener Eintrag = SQL-NULL").toBeNull();
+    // AUS : der Auslöser tut nichts
+    await serverKarte({});
+    await q("update public.app_state set value = $2, version = version + 1 where key = $1", [CK, JSON.stringify({ x: "aus", z: "aus" })]);
+    expect((await q("select count(*)::int n from public.kv_zeilen where schluessel = $1 and eintrag_id = 'z'", [CK]))[0].n, "AUS : keine Zeile").toBe(0);
+  });
+
+  it("(zc) v2g (C) Deploy D5 : zwei VERSCHIEDENE Gesten setzen denselben Bestand 5→4 → die zweite kollidiert (nie still « schon erledigt »)", async () => {
+    await confStart({ psa1: { bestand: 5 }, psa2: { bestand: 9 } });   // psa2 bleibt (Objekt-Herkunft) : die Geste läuft durch die Tür
+    const [A, B] = [await geraet(0, KARTE_CONF), await geraet(1, KARTE_CONF)];
+    const [la, lb] = [await imGeraet(A, () => A.S.sGet(CK, {})), await imGeraet(B, () => B.S.sGet(CK, {}))];
+    const ab = (g, l) => imGeraet(g, async () => { try { await g.S.sSet(CK, { ...l, psa1: { ...l.psa1, bestand: l.psa1.bestand - 1 } }); return "ok"; } catch (e) { return e && e.kollision ? "kollision" : "fehler " + e.message; } });
+    const ra = await ab(A, la);
+    const rb = await ab(B, lb);
+    console.log("[U1-KERN] (zc) " + JSON.stringify({ ra, rb, w: await serverWert(CK) }));
+    expect(ra).toBe("ok");
+    expect(rb, "die zweite Bestellung zählt nicht still als « schon erledigt »").toBe("kollision");
+  });
+
+  it("(fr) v2h (D) Deploy/D8 « alter Client zuerst » : Schreibung an der Tür vorbei, dann eine Geste mit Regel (pruefen *blob) → Kollision ; ohne Regel → durch (D6 a)", async () => {
+    await frisch(KARTE_EIN);
+    await q("update public.app_state set value = $2 where key = $1", [KEY, JSON.stringify([{ id: "fr-0", name: "Saat" }])]);
+    const A = await geraet(0, KARTE_EIN);
+    const alt = await imGeraet(A, () => A.S.sGet(KEY, []));
+    await bSchreibtGanz(KEY, (w) => [...w, { id: "fr-b", name: "Haus Nord" }]);   // der alte Client, ganzer Wert, ohne Wächter
+    const r1 = await imGeraet(A, async () => { try { await A.S.sSet(KEY, [...alt, { id: "fr-a", name: "Haus Nord" }], { pruefen: [{ teil: "*blob" }] }); return "ok"; } catch (e) { return e && e.kollision ? "kollision " + JSON.stringify(e.zeilenKonflikt) : "fehler " + e.message; } });
+    const w1 = await serverWert();
+    console.log("[U1-KERN] (fr) " + JSON.stringify({ r1, w1, fremd: await q("select * from public.kv_zeilen_fremd where schluessel = $1", [KEY]) }));
+    expect(r1, "keine stille Verletzung : die Regel-Geste sieht die Schreibung an der Tür vorbei").toMatch(/^kollision/);
+    expect(w1.map((e) => e.id), "nichts geschrieben").toEqual(["fr-0", "fr-b"]);
+    // nach dem Neulesen geht die Geste durch (die Regel entscheidet jetzt auf dem echten Stand)
+    const r2 = await imGeraet(A, async () => { const neu = await A.S.sGet(KEY, []); try { await A.S.sSet(KEY, [...neu, { id: "fr-c", name: "Haus Süd" }], { pruefen: [{ teil: "*blob" }] }); return "ok"; } catch (e) { return "fehler " + e.message; } });
+    expect(r2).toBe("ok");
+    // ohne Prüfzeile : verschiedene Einträge neben einem alten Client bleiben ohne Kollision (D6 (a))
+    const alt3 = await imGeraet(A, () => A.S.sGet(KEY, []));
+    await bSchreibtGanz(KEY, (w) => [...w, { id: "fr-d", name: "B" }]);
+    const r3 = await imGeraet(A, async () => { try { await A.S.sSet(KEY, [...alt3, { id: "fr-e", name: "A" }]); return "ok"; } catch (e) { return "fehler " + e.message; } });
+    expect(r3).toBe("ok");
+    expect((await serverWert()).map((e) => e.id).sort()).toEqual(["fr-0", "fr-b", "fr-c", "fr-d", "fr-e"]);
   });
 });

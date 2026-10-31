@@ -142,3 +142,39 @@ export function eintragAltNachSpec(spec, basisText, teil, id) {
   const f = paare.find(([k]) => k === String(id));
   return f ? f[1] : null;
 }
+
+// K1-UMZUG-U1 KERN v2f (R13 B1 × U2 Befund 5) : LE CONTRAT `basis` D'UNE PORTE. Quand un déclencheur a
+// réécrit, la base suivante est la base de la geste (`jText` : d'où elle est partie) où SEULES les lignes qu'elle a changées
+// (`aenderungen`) prennent leur texte STOCKÉ (`kText`). Jamais les lignes étrangères du texte stocké
+// (projection de champs, r32_feldprojektion_*) : elles ne viennent pas de la valeur de la geste, et la
+// geste suivante du même état React les remettrait ou les effacerait en silence (P3). null = pas exprimable.
+export function basisMitGespeichert(spec, jText, kText, aenderungen) {
+  if (!spec || typeof jText !== "string" || typeof kText !== "string" || !Array.isArray(aenderungen)) return null;
+  let j, k;
+  try { j = JSON.parse(jText); k = JSON.parse(kText); } catch { return null; }
+  const hat = (o, x) => istObjekt(o) && Object.prototype.hasOwnProperty.call(o, x);
+  for (const a of aenderungen) {
+    const s = spec.teile.find((x) => (x.teil || "") === (a.teil || ""));
+    if (!s) return null;
+    if (s.form === "wert") {
+      if (s.pfad === null) { j = k; continue; }
+      if (!istObjekt(j)) return null;
+      if (hat(k, s.pfad)) j[s.pfad] = k[s.pfad]; else delete j[s.pfad];
+      continue;
+    }
+    let jSub = s.pfad === null ? j : hat(j, s.pfad) ? j[s.pfad] : undefined;
+    const kSub = s.pfad === null ? k : hat(k, s.pfad) ? k[s.pfad] : undefined;
+    if (jSub === undefined) { if (!istObjekt(j)) return null; jSub = s.form === "liste" ? [] : {}; j[s.pfad] = jSub; }
+    const id = String(a.id);
+    if (s.form === "liste") {
+      if (!Array.isArray(jSub)) return null;
+      const kw = Array.isArray(kSub) ? kSub.find((e) => eintragIdNach(e, s.id) === id) : undefined;
+      const i = jSub.findIndex((e) => eintragIdNach(e, s.id) === id);
+      if (kw !== undefined) { if (i >= 0) jSub[i] = kw; else jSub.push(kw); } else if (i >= 0) jSub.splice(i, 1);
+    } else {
+      if (!istObjekt(jSub)) return null;
+      if (hat(kSub, id)) jSub[id] = kSub[id]; else delete jSub[id];
+    }
+  }
+  return JSON.stringify(j);
+}
