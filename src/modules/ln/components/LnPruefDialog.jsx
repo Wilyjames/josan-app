@@ -55,7 +55,7 @@ export default function LnPruefDialog({ wert, setWert, laeuft = false, onAnnehme
   const einstellung = typeof onGrundListeSetzen === "function" && (
     <div className="lnp-feld" data-testid="ln-korrektur-grundliste-einstellung">
       <label className="chk">
-        <input type="checkbox" checked={!!grundListe} disabled={laeuft}
+        <input type="checkbox" checked={!!grundListe} disabled={laeuft} style={{ accentColor: "var(--akzent)" }}
           data-testid="ln-korrektur-grundliste" onChange={(e) => onGrundListeSetzen(e.target.checked)} />
         {tt("Korrektur-Gründe als Auswahlliste anbieten")}
       </label>
