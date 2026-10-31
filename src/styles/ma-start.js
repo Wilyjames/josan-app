@@ -157,14 +157,14 @@ export const MA_START_CSS = `
    steht « Bestätigen » zur Wahl, wird er die Überschrift der Zeile. Grund, Vertretung und Sperre darunter. */
 .maapp .macontent .mcard .bst-row{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;padding:4px;margin-top:var(--sp-2);
  background:var(--flaeche-tief);border:1px solid var(--linie-weich);border-radius:var(--r-l)}
-.maapp .macontent .mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){flex:1 1 auto;min-width:0;min-height:var(--tap);margin:0;
+.maapp .macontent .mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){flex:1 1 0;min-width:0;min-height:var(--tap);margin:0;
  display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:var(--sp-1) 6px;border:1px solid transparent;border-radius:var(--r-m);
  background:transparent;box-shadow:none;font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-eng);
  text-align:center;white-space:normal;letter-spacing:0}
 /* Δ3 : das gewählte Segment trägt eine Haarlinie in seiner Statusfarbe (≥ 3:1 gegen die Reihe) und ist leicht getönt */
 .maapp .macontent .mcard .bst-row>.bst-pill{background:color-mix(in srgb,currentColor 10%,var(--flaeche));border-color:currentColor;box-shadow:var(--sh-1)}
 .maapp .macontent .mcard .bst-row>.bst-ok{background:var(--st-ok);color:var(--flaeche)}
-.maapp .macontent .mcard .bst-row>.bst-later{color:var(--st-warn)}
+.maapp .macontent .mcard .bst-row>.bst-later{flex-grow:1.45;color:var(--st-warn)}
 .maapp .macontent .mcard .bst-row>.bst-nein{color:var(--st-gefahr)}
 /* Δ3 : die Knöpfe folgen dem DOM (Tab = Lesefolge) ; Fokus in Tinte, außerhalb des Segments über dem Reihengrund */
 .maapp .macontent .mcard .bst-row>button:focus-visible{outline:2px solid var(--tinte);outline-offset:2px}
@@ -216,6 +216,10 @@ export const MA_START_CSS = `
  .maapp .next-main b{font-size:var(--fs-3xl)}
  .maapp .next-kick{letter-spacing:.1em}
  .maapp .next-count{padding:1px var(--sp-2)}
+}
+/* Δ3 · « Noch unsicher » einzeilig am Telefon : das Segment ist breiter, die Schrift der Reihe die kleinste erlaubte */
+@media (max-width:430px){
+ .maapp .macontent .mcard .bst-row>:is(.bst-pill,.bst-ok,.bst-later,.bst-nein){font-size:var(--t-mikro);padding:var(--sp-1) 4px;gap:3px}
 }
 /* Δ2 · die Hinweisleiste (.cbar) endet vor dem runden J-Knopf (48 px, rechts var(--sp-3)) */
 @media (max-width:620px){
