@@ -143,7 +143,7 @@ export const ECHTZEIT_KARTE_PRAEFIX = {
   "backup:": [["chat-unread"],["kraftstoff"]],
   "chat:": [["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["koordination"],["kraftstoff"],["material"],["notifications"],["unbestaetigt"]],
   "chat:konv:": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
-  "demo:": [["fuhrpark"],["kraftstoff"],["notifications"],["verwaltung"]],
+  "demo:": [["kraftstoff"],["notifications"]],
   "file:": [["anschlaege"],["dateien"],["datencenter"],["erfahrung"],["erloeszuordnung"],["eventlog"],["fin"],["kraftstoff"],["ln"],["nichtkonformitaeten"],["verwaltung"]],
   "foto:": [["anschlaege"],["dateien"],["datencenter"]],
   "ln:": [["datencenter"]],
