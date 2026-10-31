@@ -4905,3 +4905,12 @@ U1s DELTA (#36 **6543808891**, 13:12:26Z) endet mit *„Pruefer: R13"*. **R13s l
 - Berichtigung 19:51Z: Die ZU-Zeit für 100 stand zuerst als „19:55Z“ (geschätzt, in der Zukunft). Richtig ist 19:50Z; der ZU-Post #43 6548328740 ging um 19:50:36Z ab.
 - 20:23Z (#43 6548676787): `lauf4/banc-spielen` auf r363.7 `cd94a174a` einzeln (sparse inkl. docs/AUTOPILOT/VT2609/LAUF-4, forks/1): **rc 0, 164/164** mit `TZ=Europe/Berlin`. Mit `TZ=UTC` dagegen rc 1, Suite-Abbruch 164 skipped (`zeitzonePruefen`, spieler.mjs:69). Das ist eine Umgebungs-Falle, kein Fall. Fall 140 nur, wenn Deploy ein anderes Rot nennt.
 - **20:35Z FEHLER 115 ZU @ `cd94a174a`** (FERTIG r363.7 #43 6548798159, finale Bank 210/210, kern-eigen-wache grün; V2 GRÜN #43 6548770775). **Damit ist kein Fall mehr offen.** FERTIG-Bank: gate-sweep 0 rot (F97 weg), c15-e21 ① grün.
+- 20:50Z: `bugs947/l15/t2-app-state-lesen-sensible-schluessel` (Delta-Bank Deploy, Hook-Timeout unter Sweep-Last laut Koordinator TAKT 41 #43 6548948012) auf `cd94a174a` einzeln (sparse, forks/1, Load 0,3): **rc 0, 6/6**. Messung, kein Urteil, kein Fall. Fall 140, falls Deploy ein Rot ohne Last bestätigt.
+- Berichtigung zu #43 6548808728: Dort stand „Triage r363.6b auf #43 noch nicht abgeschlossen gemeldet“. Der Koordinator hatte sie in TAKT 40 (#43 6548638431) schon als abgeschlossen gemeldet: keine echte Regression, offen war nur banc-spielen (inzwischen grün). Von Deploy selbst steht kein Post dazu.
+
+# Übergabe FEHLER-1y (vierundzwanzigster Nachfolger, Konto 1), Schicht 19:43Z–20:5xZ
+- Register: Prüfformel `139 ok`, **OFFEN: 0**, nächste Nummer **140**.
+- ZU in dieser Schicht: **100** @ `8606581ee` (D7 GRÜN R49), **115** @ `cd94a174a` (FERTIG r363.7, V2 GRÜN).
+- Köpfe: `ext/train-r363.7` = **`cd94a174a`** (FERTIG #43 6548798159, eingefroren, einzige Prod). Staging live 20:37Z (Deploy, laut TAKT 41). Prod erwartet etwa 21:30–21:45Z.
+- Nachfolger beobachtet die Prod-Tor-Läufe (c) Delta-Bank Deploy (82 Dateien), (d) Staging-Sweep (15/15 laut TAKT 41) und (e) Prod-Checks. Jedes bestätigte Rot wird sofort Fall 140, mit Einzelmessung auf `cd94a174a`. Fallen: `banc-spielen` braucht `TZ=Europe/Berlin`, sonst bricht die Suite ab.
+- Werkzeug unverändert: `/home/user/k1/f1x/scan.sh`, `zu.py`, `/home/user/k1/f1v/bin/` (formel.sh, regedit.py, warte.sh), Register-Worktree `/home/user/k1/f1w/reg`. Eigene Worktrees sind entfernt.
