@@ -24,16 +24,13 @@
 --     azkkorrektur      Inhalts-Garde (gleiche Korrektur in der Minute) — die
 --                       AZK-Summe, Geld
 --     azkeinstellungen  dieselbe Inhalts-Garde
---     lohnkonfig        keine Regel über Felder, aber die Werte sind Zahlen/Texte
---                       ohne Objekt-Knoten : die Erzeugungsbasis des KERNS v2d
---                       (WeakMap der gelesenen Knoten) erkennt sie nie, die Geste
---                       ginge ohnehin immer den heutigen Weg → ehrlich als BLOB
 --   ZEILE — angemeldet, jede Regel liegt IN einer Zeile :
 --     ln                Zeile = Kasten <woche>|<block>|<tag> : Eindeutigkeit je
 --                       Kasten ist die Zeile selbst (zwei Geburten desselben
 --                       Kastens : benannte Kollision) ; Ablehnungszähler,
 --                       Datei-Garde, clientRequestId im selben Kasten
 --     nachweis          Zeile = <maId>|<monat>
+--     lohnkonfig        Zeile = ein Feld, keine Regel über Felder
 --     lohnkosten        Zeile = Periode (die ganze Monatsliste)
 --     lohn              Lohndateien je id, keine Regel über Einträge
 --     lohnabschluss     Zeile = MONAT : jede Regel des Monats (abgerechnet je
@@ -70,18 +67,19 @@
 -- Runbook docs/schalter/umzug-u7.md.
 --
 -- ROLLBACK (nur die 8 EIGENEN Domänen ; eine fremde gleichnamige Zeile nie, Review R17) :
---   update public.app_config set value = value - array['schreib_zeile.ln', 'schreib_zeile.nachweis', 'schreib_zeile.lohnkosten', 'schreib_zeile.lohn', 'schreib_zeile.lohnabschluss', 'schreib_zeile.lohnfreigabe', 'schreib_zeile.lohnsonderfall']
+--   update public.app_config set value = value - array['schreib_zeile.ln', 'schreib_zeile.nachweis', 'schreib_zeile.lohnkonfig', 'schreib_zeile.lohnkosten', 'schreib_zeile.lohn', 'schreib_zeile.lohnabschluss', 'schreib_zeile.lohnfreigabe', 'schreib_zeile.lohnsonderfall']
 --    where key = 'read_from'
 --      and exists (select 1 from public.kv_zeilen_domaenen d where d.los = 'D7' and d.domaene = 'ln');
 --   delete from public.kv_zeilen z
---    where z.schluessel in ('state:ln', 'state:nachweis', 'state:lohnkosten', 'state:lohn', 'state:lohnabschluss', 'state:lohnfreigabe', 'state:lohnsonderfall')
---      and z.domaene in (select d.domaene from public.kv_zeilen_domaenen d where d.los = 'D7' and d.domaene in ('ln', 'nachweis', 'lohnkosten', 'lohn', 'lohnabschluss', 'lohnfreigabe', 'lohnsonderfall'));
---   delete from public.kv_zeilen_domaenen where los = 'D7' and domaene in ('ln', 'nachweis', 'lohnkosten', 'lohn', 'lohnabschluss', 'lohnfreigabe', 'lohnsonderfall');
+--    where z.schluessel in ('state:ln', 'state:nachweis', 'state:lohnkonfig', 'state:lohnkosten', 'state:lohn', 'state:lohnabschluss', 'state:lohnfreigabe', 'state:lohnsonderfall')
+--      and z.domaene in (select d.domaene from public.kv_zeilen_domaenen d where d.los = 'D7' and d.domaene in ('ln', 'nachweis', 'lohnkonfig', 'lohnkosten', 'lohn', 'lohnabschluss', 'lohnfreigabe', 'lohnsonderfall'));
+--   delete from public.kv_zeilen_domaenen where los = 'D7' and domaene in ('ln', 'nachweis', 'lohnkonfig', 'lohnkosten', 'lohn', 'lohnabschluss', 'lohnfreigabe', 'lohnsonderfall');
 -- =============================================================================
 
 insert into public.kv_zeilen_domaenen (domaene, muster, spec, los) values
   ('ln', '^state:ln$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
   ('nachweis', '^state:nachweis$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
+  ('lohnkonfig', '^state:lohnkonfig$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
   ('lohnkosten', '^state:lohnkosten$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
   ('lohn', '^state:lohn$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb, 'D7'),
   ('lohnabschluss', '^state:lohnabschluss$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb, 'D7'),
@@ -98,6 +96,7 @@ begin
       from (values
         ('ln', '^state:ln$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
         ('nachweis', '^state:nachweis$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
+        ('lohnkonfig', '^state:lohnkonfig$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
         ('lohnkosten', '^state:lohnkosten$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
         ('lohn', '^state:lohn$', '[{"teil": "", "pfad": [], "form": "liste"}]'::jsonb),
         ('lohnabschluss', '^state:lohnabschluss$', '[{"teil": "", "pfad": [], "form": "objekt"}]'::jsonb),
@@ -116,7 +115,7 @@ begin
   -- oder die Muster-Wurzel einer fremden Domäne). Beides : Abbruch, nichts angemeldet.
   for d in
     select f.domaene, f.los, k.k from public.kv_zeilen_domaenen f,
-      (values ('state:ln'), ('state:nachweis'), ('state:lohnkosten'), ('state:lohn'),
+      (values ('state:ln'), ('state:nachweis'), ('state:lohnkonfig'), ('state:lohnkosten'), ('state:lohn'),
               ('state:lohnabschluss'), ('state:lohnfreigabe'), ('state:lohnsonderfall')) k(k)
      where f.domaene <> regexp_replace(k.k, '^state:', '') and k.k ~ f.muster
   loop
