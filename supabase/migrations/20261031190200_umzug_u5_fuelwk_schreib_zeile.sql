@@ -1,7 +1,7 @@
 -- =============================================================================
 -- K1-UMZUG-U5 (31.10.2026) — UMZUG DOMÄNE FÜR DOMÄNE, Los U5 (kraftstoff),
 -- Domäne fuelwk : SCHREIB-TÜR JE ZEILE auf dem KERN von K1-UMZUG-U1
--- (#43 6542012254, 20261031160000). Koordinator #43 6541726201, Deploy-Messung
+-- (#43 6542012254, 20261031161100). Koordinator #43 6541726201, Deploy-Messung
 -- #43 6541757205, KV-PLAN « Étape 6 ».
 -- =============================================================================
 -- MANIFEST

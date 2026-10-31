@@ -4,7 +4,7 @@
 //
 //  Meldet die Domänen des Loses U5 beim KERN von K1-UMZUG-U1 an
 //  (lib/schreibZeile.js, lib/storage.js zeilenTuerSetzen ; Server
-//  kv_zeilen_setzen, Migration 20261031160000) — dieselbe Spezifikation wie
+//  kv_zeilen_setzen, Migration 20261031161100) — dieselbe Spezifikation wie
 //  die Anmeldung in kv_zeilen_domaenen (Migrationen 2026103119xxxx_umzug_u5_*).
 //  Je Domäne ein Schalter `read_from["schreib_zeile.<domaene>"] = "ein"`,
 //  STANDARD AUS : ohne ihn schreibt sSet den ganzen Wert, byte-gleich wie heute.

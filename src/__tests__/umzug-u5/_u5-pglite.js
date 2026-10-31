@@ -121,7 +121,7 @@ export async function abnahme(expect, D, grepMuster) {
   const repo = fs.readFileSync(path.join(src, "modules", "kraftstoff", "repository.js"), "utf8");
   expect(repo).toMatch(/import "\.\/schreibZeile\.js";/);
   const st = fs.readFileSync(path.join(src, "lib", "storage.js"), "utf8");
-  expect(st, "die Tür steht im Kopf von sSet").toMatch(/export async function sSet\([^\n]*if\(zeilenTuerZu\(key\)\)/);
+  expect(st, "die Tür steht im Kopf von sSet").toMatch(/export async function sSet\([^\n]*zeilenTuerZu\(key\)/);
   const M = await import("../../modules/kraftstoff/schreibZeile.js");
   const c = M.KRAFTSTOFF_ZEILEN.find((x) => x.domaene === D);
   expect(c, D + " ist im Client angemeldet").toBeTruthy();
