@@ -78,7 +78,7 @@ import { PostfachDownload } from "../../dokumentation/components/DokumentationBe
 // dans le graphe de ce fichier (le bouton juste au-dessus en vient) ; on lui
 // emprunte sa règle plutôt que d'en écrire une seconde, qui divergerait.
 import { datumVon } from "../../dokumentation/logic.js";
-import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
+import { postfachGeordnet, postfachNachbarn } from "../postfachOrdnung.js"; /* K1-AUSGABE-RUECKGABE (31.10.2026) : Baustelle → KW */ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
 // master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
@@ -1203,14 +1203,14 @@ export default function BaustellenPostfach(props) {
           <label className="lbl grow">
             🗂 {tt("Baustelle")}
             <JosanWahl className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
-              {gefiltert.map((b) => (
+              {postfachGeordnet(gefiltert).map((b) => (
                 <option key={b.key} value={b.key}>
-                  {b.title}{b.von ? ` · ${dateLabel(b.von)}` : ""}{b.kunde ? ` · ${b.kunde}` : ""}
+                  {b.title}{b.kw ? ` · KW ${b.kw.kw}` : ""}{b.von ? ` · ${dateLabel(b.von)}` : ""}{b.kunde ? ` · ${b.kunde}` : ""}
                 </option>))}
               {!gefiltert.length && <option value="">{tt("Keine Treffer")}</option>}
             </JosanWahl>
           </label>
-          {suche && <span className="fns">{gefiltert.length}/{baustellen.length}</span>}
+          {suche && <span className="fns">{gefiltert.length}/{baustellen.length}</span>} {(() => { const nb = postfachNachbarn(baustellen, sel); if (!nb.hier) return null; return ( <span className="wm-navi" role="group" aria-label={tt("Kalenderwoche dieser Baustelle")} data-ordnung="postfach-kw" style={{ marginLeft: 0, flexBasis: "100%", flexWrap: "wrap" }}> <button type="button" className="wm-navi-knopf" disabled={!nb.vorige} aria-label={tt("Vorige Woche dieser Baustelle")} title={nb.vorige ? nb.vorige.kwText : tt("Keine frühere Woche dieser Baustelle")} onClick={() => nb.vorige && setSel(nb.vorige.key)}>◀</button> <span className="wm-kw">{nb.hier.kw ? `KW ${nb.hier.kw.kw}` : "—"}</span> <button type="button" className="wm-navi-knopf" disabled={!nb.naechste} aria-label={tt("Nächste Woche dieser Baustelle")} title={nb.naechste ? nb.naechste.kwText : tt("Keine spätere Woche dieser Baustelle")} onClick={() => nb.naechste && setSel(nb.naechste.key)}>▶</button> <button type="button" className="wm-navi-knopf" disabled={!nb.dieseKw || nb.dieseKw.key === sel} title={nb.dieseKw ? tt("Zur laufenden Woche dieser Baustelle") : tt("Diese Baustelle hat in der laufenden Woche keinen Kasten")} onClick={() => nb.dieseKw && setSel(nb.dieseKw.key)}>{tt("Diese KW")}</button> <span className="wm-range">{(nb.hier.kwText.split(" · ")[1] || "")}{` · ${nb.anzahl} ${nb.anzahl === 1 ? tt("Woche") : tt("Wochen")} ${tt("dieser Baustelle")}`}</span> </span>); })()}
           {embedded && onClose && <button className="btn-ghost" style={{ marginLeft: "auto" }} onClick={onClose}>✕ {tt("Schließen")}</button>}
         </div>}
 
@@ -1399,7 +1399,7 @@ export default function BaustellenPostfach(props) {
             <div className="kpi"><div className="ka" style={{ background: C.prim }} /><div className="kpi-row"><div className="kv">{Math.round(kraftstoff.km)} km</div></div><div className="kl">{tt("Strecke")}</div></div>
             {kraftstoff.hatLiter && <div className="kpi"><div className="ka" style={{ background: C.blue }} /><div className="kpi-row"><div className="kv">{(Math.round(kraftstoff.liter * 10) / 10)} L</div></div><div className="kl">{tt("Verbrauch")}</div></div>}
             <div className="kpi"><div className="ka" style={{ background: C.amber }} /><div className="kpi-row"><div className="kv">{eur(kraftstoff.betrag)}</div></div><div className="kl">{tt("Kosten")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.slate }} /><div className="kpi-row"><div className="kv">{kraftstoff.belege.length}</div></div><div className="kl">{tt("Tankbelege")}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: C.slate }} /><div className="kpi-row"><div className="kv">{kraftstoff.belege.length}</div></div><div className="kl">{tt("Tankbelege")}</div></div> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-ausgabe" style={{ marginTop: "var(--sp-3)", justifyContent: "space-between" }}> <h5>{tt("Ausgabe")} ({kraftstoff.anfragenAnzahl || 0})</h5> <span className="lnp-zahl"><b>{eur(kraftstoff.betrag)}</b>{tt("genehmigte Kraftstoff-Anfragen dieser Baustelle")}</span> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-rueckgabe" style={{ margin: "var(--sp-3) 0 var(--sp-2)", justifyContent: "space-between" }}> <h5>{tt("Rückgabe")} ({kraftstoff.belege.length})</h5> <span className="lnp-zahl">{tt("zugeordnete Tankbelege")}</span>
           </div>
           {kraftstoff.belege.length
             ? kraftstoff.belege.map((b) => (
